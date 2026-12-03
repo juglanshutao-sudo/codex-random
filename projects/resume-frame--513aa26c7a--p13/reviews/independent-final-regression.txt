@@ -1,0 +1,47 @@
+test_clause_runs_outside_its_delimiter (__main__.Checks.test_clause_runs_outside_its_delimiter) ... ok
+test_cli_roundtrip (__main__.Checks.test_cli_roundtrip) ... ok
+test_escaped_path_and_limit (__main__.Checks.test_escaped_path_and_limit) ... ok
+test_forward_capture (__main__.Checks.test_forward_capture) ... ok
+test_hand_worked (__main__.Checks.test_hand_worked) ... ok
+test_lexical_scope_and_nearest_handler (__main__.Checks.test_lexical_scope_and_nearest_handler) ... ok
+test_reuse_and_no_handler (__main__.Checks.test_reuse_and_no_handler) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.863s
+
+OK
+{"programs": 2028, "outcomes": {"integer": 1111, "unhandled-effect": 716, "used-handle": 201}, "disagreements": 0}
+{
+  "same-name": {
+    "code": 2,
+    "source_intact": true
+  },
+  "hard-link": {
+    "code": 2,
+    "source_intact": true
+  },
+  "symbolic-link": {
+    "code": 2,
+    "source_intact": true
+  },
+  "distinct": {
+    "code": 0,
+    "source_intact": true,
+    "replay_code": 0
+  },
+  "short-write": {
+    "code": 2,
+    "archive_intact": true,
+    "replay_code": 0,
+    "temporary_files_left": 0
+  }
+}
+test_boundaries_and_filter (__main__.Inspection.test_boundaries_and_filter) ... ok
+test_interruption_and_unhandled_effect (__main__.Inspection.test_interruption_and_unhandled_effect) ... ok
+test_legacy_archive_and_tampering (__main__.Inspection.test_legacy_archive_and_tampering) ... ok
+test_policy_variants_and_original_semantics (__main__.Inspection.test_policy_variants_and_original_semantics) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.980s
+
+OK

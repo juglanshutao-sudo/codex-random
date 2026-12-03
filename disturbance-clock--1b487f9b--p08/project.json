@@ -1,0 +1,21 @@
+{
+  "project_id": "20261202-1b487f9b-P08",
+  "batch_id": "20261202-1b487f9b",
+  "title": "录波分段时标簿",
+  "category": "C",
+  "core_mechanism": "按分段采样率积分样本时刻，和显式时间戳对账并定位缺号",
+  "owner": "P08 独立负责人",
+  "keywords": [
+    "COMTRADE",
+    "分段采样",
+    "时标",
+    "CFG",
+    "DAT"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python3 clock.py examples/switch.cfg",
+  "demo": "evidence/boundary-witnesses.txt",
+  "review": "reviews/README.md",
+  "validated_source_commit": "feb02422575fd38baf26b4c3bbd161c73f14ce02"
+}

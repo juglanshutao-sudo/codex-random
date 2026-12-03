@@ -1,0 +1,213 @@
+{
+  "format": "crumb-parity/1",
+  "profile_sha256": "c3671f5ea8db6dfcfc6ae35fbd1bc4f97996674068f1c628e0ef9b2e90ab1b4e",
+  "events": [
+    {
+      "op": "thirds",
+      "phase": "main",
+      "actor": "A",
+      "span": [
+        "0",
+        "1"
+      ],
+      "target": "1/3",
+      "cuts": [
+        "1/3",
+        "2/3"
+      ],
+      "ids": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    {
+      "op": "trim",
+      "actor": "B",
+      "values": {
+        "M1": "2",
+        "M2": "1",
+        "M3": "1/3"
+      },
+      "maximizers": [
+        "M1"
+      ],
+      "piece": "M1",
+      "target": "1",
+      "cut": "1/6"
+    },
+    {
+      "op": "take",
+      "phase": "main",
+      "actor": "C",
+      "rule": "favorite",
+      "values": {
+        "M1": "1",
+        "M2": "1/3",
+        "M3": "1/3"
+      },
+      "maximizers": [
+        "M1"
+      ],
+      "piece": "M1"
+    },
+    {
+      "op": "take",
+      "phase": "main",
+      "actor": "B",
+      "rule": "favorite",
+      "values": {
+        "M2": "1",
+        "M3": "1/3"
+      },
+      "maximizers": [
+        "M2"
+      ],
+      "piece": "M2"
+    },
+    {
+      "op": "take",
+      "phase": "main",
+      "actor": "A",
+      "rule": "remainder",
+      "values": {
+        "M3": "1/3"
+      },
+      "maximizers": [
+        "M3"
+      ],
+      "piece": "M3"
+    },
+    {
+      "op": "thirds",
+      "phase": "tail",
+      "actor": "B",
+      "span": [
+        "1/6",
+        "1/3"
+      ],
+      "target": "1/3",
+      "cuts": [
+        "2/9",
+        "5/18"
+      ],
+      "ids": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    {
+      "op": "take",
+      "phase": "tail",
+      "actor": "C",
+      "rule": "favorite",
+      "values": {
+        "T1": "1/3",
+        "T2": "1/3",
+        "T3": "1/3"
+      },
+      "maximizers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "piece": "T3"
+    },
+    {
+      "op": "take",
+      "phase": "tail",
+      "actor": "A",
+      "rule": "favorite",
+      "values": {
+        "T1": "1/18",
+        "T2": "1/18"
+      },
+      "maximizers": [
+        "T1",
+        "T2"
+      ],
+      "piece": "T2"
+    },
+    {
+      "op": "take",
+      "phase": "tail",
+      "actor": "B",
+      "rule": "remainder",
+      "values": {
+        "T1": "1/3"
+      },
+      "maximizers": [
+        "T1"
+      ],
+      "piece": "T1"
+    }
+  ],
+  "allocation": {
+    "A": [
+      {
+        "id": "M3",
+        "span": [
+          "2/3",
+          "1"
+        ]
+      },
+      {
+        "id": "T2",
+        "span": [
+          "2/9",
+          "5/18"
+        ]
+      }
+    ],
+    "B": [
+      {
+        "id": "M2",
+        "span": [
+          "1/3",
+          "2/3"
+        ]
+      },
+      {
+        "id": "T1",
+        "span": [
+          "1/6",
+          "2/9"
+        ]
+      }
+    ],
+    "C": [
+      {
+        "id": "M1",
+        "span": [
+          "0",
+          "1/6"
+        ]
+      },
+      {
+        "id": "T3",
+        "span": [
+          "5/18",
+          "1/3"
+        ]
+      }
+    ]
+  },
+  "values": {
+    "A": {
+      "A": "7/18",
+      "B": "7/18",
+      "C": "2/9"
+    },
+    "B": {
+      "A": "2/3",
+      "B": "4/3",
+      "C": "4/3"
+    },
+    "C": {
+      "A": "2/3",
+      "B": "2/3",
+      "C": "4/3"
+    }
+  }
+}

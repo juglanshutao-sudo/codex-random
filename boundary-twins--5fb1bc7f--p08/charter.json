@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P08",
+  "slot": "P08",
+  "name": "Boundary Twins",
+  "category": "C",
+  "owner": "/root/p08",
+  "claim_event_id": "20261202-5fb1bc7f/P08/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1509,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "建筑能耗模型交换维护者",
+  "main_user_action": "输入 gbXML 核对两个空间间的界面",
+  "core_mechanism": "空间相邻声明与三维共面多边形、容差及反向法线配对",
+  "inputs_outputs": "热区面与邻接引用→不配对或重叠证据",
+  "distinct_from_related_projects": [
+    "依据传热空间界面几何，区别一般模型语法检查"
+  ],
+  "project_path": "boundary-twins--5fb1bc7f--p08",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.933416+00:00"
+}

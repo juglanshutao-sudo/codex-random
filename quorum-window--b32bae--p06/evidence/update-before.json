@@ -1,0 +1,153 @@
+{
+  "format": "quorum-window/1",
+  "timezone": "UTC",
+  "start": "2026-11-02T14:00:00Z",
+  "end": "2026-11-02T18:00:00Z",
+  "minutes": 60,
+  "people": [
+    "A",
+    "B"
+  ],
+  "sources": [
+    {
+      "ref": "A-1.1",
+      "person": "A",
+      "method": "LOCAL-PUBLISH",
+      "complete": true,
+      "coverage_source": "DTSTART/DTEND",
+      "start": "2026-11-02T14:00:00Z",
+      "end": "2026-11-02T18:00:00Z",
+      "sha256": "5ae37863bd103df551b107650fc68d28a4c4f3ff3af30e689fb79985c0147255",
+      "periods": [
+        {
+          "ref": "A-1.1/1",
+          "fbtype": "BUSY",
+          "start": "2026-11-02T14:00:00Z",
+          "end": "2026-11-02T16:30:00Z"
+        }
+      ],
+      "binding": {
+        "profile": "busy-veil",
+        "person": "A",
+        "reference": "Handoff17",
+        "sha256": "5ae37863bd103df551b107650fc68d28a4c4f3ff3af30e689fb79985c0147255"
+      }
+    },
+    {
+      "ref": "B-1.1",
+      "person": "B",
+      "method": "PUBLISH",
+      "complete": true,
+      "coverage_source": "DTSTART/DTEND",
+      "start": "2026-11-02T14:00:00Z",
+      "end": "2026-11-02T18:00:00Z",
+      "sha256": "c7d61b8b10f27e49d242f65efdcbfd032870f10075b2ab51fadae467e8a43b39",
+      "periods": []
+    }
+  ],
+  "timeline": [
+    {
+      "start": "2026-11-02T14:00:00Z",
+      "end": "2026-11-02T16:30:00Z",
+      "seconds": 9000,
+      "people": {
+        "A": {
+          "state": "busy",
+          "evidence": {
+            "covered": [
+              "A-1.1"
+            ],
+            "busy": [
+              "A-1.1/1"
+            ]
+          }
+        },
+        "B": {
+          "state": "covered",
+          "evidence": {
+            "covered": [
+              "B-1.1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "start": "2026-11-02T16:30:00Z",
+      "end": "2026-11-02T18:00:00Z",
+      "seconds": 5400,
+      "people": {
+        "A": {
+          "state": "covered",
+          "evidence": {
+            "covered": [
+              "A-1.1"
+            ]
+          }
+        },
+        "B": {
+          "state": "covered",
+          "evidence": {
+            "covered": [
+              "B-1.1"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "policies": {
+    "strict": {
+      "policy": "strict",
+      "windows": [
+        {
+          "start": "2026-11-02T16:30:00Z",
+          "end": "2026-11-02T18:00:00Z",
+          "seconds": 5400,
+          "start_range_inclusive": [
+            "2026-11-02T16:30:00Z",
+            "2026-11-02T17:00:00Z"
+          ]
+        }
+      ],
+      "excluded": [
+        {
+          "start": "2026-11-02T14:00:00Z",
+          "end": "2026-11-02T16:30:00Z",
+          "seconds": 9000,
+          "blockers": [
+            "A"
+          ]
+        }
+      ],
+      "blocked_seconds": 9000,
+      "short_free_seconds": 0
+    },
+    "lenient": {
+      "policy": "lenient",
+      "windows": [
+        {
+          "start": "2026-11-02T16:30:00Z",
+          "end": "2026-11-02T18:00:00Z",
+          "seconds": 5400,
+          "start_range_inclusive": [
+            "2026-11-02T16:30:00Z",
+            "2026-11-02T17:00:00Z"
+          ]
+        }
+      ],
+      "excluded": [
+        {
+          "start": "2026-11-02T14:00:00Z",
+          "end": "2026-11-02T16:30:00Z",
+          "seconds": 9000,
+          "blockers": [
+            "A"
+          ]
+        }
+      ],
+      "blocked_seconds": 9000,
+      "short_free_seconds": 0
+    }
+  }
+}

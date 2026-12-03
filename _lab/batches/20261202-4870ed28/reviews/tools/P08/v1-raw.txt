@@ -1,0 +1,204 @@
+$ tic -V
+ncurses 6.5.20250216
+  exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/run.py /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/before.ti /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/after.ti --term ci-site --term ci-kiosk --cap cols --cap bel
+比较 2 个终端名，其中 1 个受到影响（包含别名）。
+
+ci-kiosk  生效值一致  [ci-kiosk → ci-kiosk]
+  bel          缺失 → 缺失
+  cols         80 → 80
+
+ci-site  生效值改变  [ci-field → ci-field]
+  bel          「^G」 → 缺失
+  cols         80 → 132
+
+每项能力受影响的终端名
+  bel          ci-site
+  cols         ci-site
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  ci-base          bel=^G  cols#80
+  ci-field         use=ci-vt (ci-base)
+  ci-kiosk         use=ci-base (ci-base)  bel@  cols#80
+after
+  ci-base          cols#132
+  ci-field         use=ci-vt (ci-base)
+  ci-kiosk         use=ci-base (ci-base)  bel@  cols#80
+  exit 0
+$ tic -x -o /tmp/tmpojolceps/0 /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/before.ti
+  exit 0
+tput 0 ci-site cols bytes= 38300a rc= 0
+tput 0 ci-site bel bytes= 07 rc= 0
+tput 0 ci-kiosk cols bytes= 38300a rc= 0
+tput 0 ci-kiosk bel bytes=  rc= 1
+$ tic -x -o /tmp/tmpojolceps/1 /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/after.ti
+  exit 0
+tput 1 ci-site cols bytes= 3133320a rc= 0
+tput 1 ci-site bel bytes=  rc= 1
+tput 1 ci-kiosk cols bytes= 38300a rc= 0
+tput 1 ci-kiosk bel bytes=  rc= 1
+$ infocmp -d -x -A /tmp/tmpojolceps/0 -B /tmp/tmpojolceps/1 ci-site ci-site
+comparing ci-site to ci-site.
+    comparing booleans.
+    comparing numbers.
+	cols: 80, 132.
+    comparing strings.
+	bel: '^G', NULL.
+  exit 0
+$ infocmp -d -x -A /tmp/tmpojolceps/0 -B /tmp/tmpojolceps/1 ci-kiosk ci-kiosk
+comparing ci-kiosk to ci-kiosk.
+    comparing booleans.
+    comparing numbers.
+    comparing strings.
+  exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/run.py /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/before.ti /tmp/tmpojolceps/missing.ti
+ 错误：after (/tmp/tmpojolceps/missing.ti): rr-site 的 use=no-such-term 未在本侧源文件定义
+ exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/run.py /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/before.ti /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/examples/after.ti --term rr-absent
+ 错误：两侧均无终端名 'rr-absent'
+ exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/cap-inheritance--4870ed28--p08/run.py /tmp/tmpojolceps/old.ti /tmp/tmpojolceps/new.ti --term rr-0 --cap cols
+比较 1 个终端名，其中 1 个受到影响（包含别名）。
+
+rr-0  生效值改变  [rr-0 → rr-0]
+  cols         80 → 200
+
+每项能力受影响的终端名
+  cols         rr-0
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  rr-0             cols#80
+after
+  rr-0             cols#200
+  exit 0
+infocmp_calls 128 native_binary /usr/bin/infocmp
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-0
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-1
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-2
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-3
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-4
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-5
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-6
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-7
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-8
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-9
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-10
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-11
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-12
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-13
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-14
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-15
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-16
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-17
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-18
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-19
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-20
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-21
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-22
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-23
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-24
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-25
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-26
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-27
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-28
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-29
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-30
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-31
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-32
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-33
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-34
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-35
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-36
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-37
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-38
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-39
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-40
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-41
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-42
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-43
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-44
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-45
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-46
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-47
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-48
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-49
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-50
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-51
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-52
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-53
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-54
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-55
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-56
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-57
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-58
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-59
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-60
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-61
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-62
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/before/db rr-63
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-0
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-1
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-2
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-3
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-4
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-5
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-6
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-7
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-8
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-9
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-10
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-11
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-12
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-13
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-14
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-15
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-16
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-17
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-18
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-19
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-20
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-21
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-22
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-23
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-24
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-25
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-26
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-27
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-28
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-29
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-30
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-31
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-32
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-33
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-34
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-35
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-36
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-37
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-38
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-39
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-40
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-41
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-42
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-43
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-44
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-45
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-46
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-47
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-48
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-49
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-50
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-51
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-52
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-53
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-54
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-55
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-56
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-57
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-58
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-59
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-60
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-61
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-62
+-x -1 -T -A /tmp/cap-inheritance-8lsf8913/after/db rr-63

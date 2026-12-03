@@ -1,0 +1,65 @@
+{
+  "policy": "strict",
+  "start": "2026-12-03T09:40:00Z",
+  "end": "2026-12-03T10:20:00Z",
+  "minutes": 40,
+  "available": false,
+  "blockers": [
+    "B"
+  ],
+  "segments": [
+    {
+      "start": "2026-12-03T09:40:00Z",
+      "end": "2026-12-03T10:05:00Z",
+      "seconds": 1500,
+      "people": {
+        "A": {
+          "state": "covered",
+          "evidence": {
+            "covered": [
+              "A-1.1"
+            ]
+          }
+        },
+        "B": {
+          "state": "tentative",
+          "evidence": {
+            "covered": [
+              "B-1.1"
+            ],
+            "tentative": [
+              "B-1.1/1"
+            ]
+          }
+        }
+      },
+      "blockers": [
+        "B"
+      ]
+    },
+    {
+      "start": "2026-12-03T10:05:00Z",
+      "end": "2026-12-03T10:20:00Z",
+      "seconds": 900,
+      "people": {
+        "A": {
+          "state": "covered",
+          "evidence": {
+            "covered": [
+              "A-1.1"
+            ]
+          }
+        },
+        "B": {
+          "state": "covered",
+          "evidence": {
+            "covered": [
+              "B-1.1"
+            ]
+          }
+        }
+      },
+      "blockers": []
+    }
+  ]
+}

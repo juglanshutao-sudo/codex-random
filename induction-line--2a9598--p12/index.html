@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17242d"><link rel="icon" href="data:,"><title>试牌者 · Induction Line</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap mast"><div class="brand"><i aria-hidden="true">✺</i><div>星纹牌社<small>THE ORRERY CLUB</small></div></div><nav><button id="help">玩法</button><button id="journal">局谱</button><button id="new">新牌局 ↗</button></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="series">单人归纳纸牌 <span></span> <b id="case"></b></div><h1>试牌者 <em>Induction Line</em></h1><p>从通过与拒绝的牌例里，找出支配主线的秘密规则。</p></div><div class="meters"><div><small>剩余试牌</small><strong id="trials"></strong><span> / 6</span></div><div><small>裁定印</small><strong id="seals"></strong><span> / 2</span></div></div></section>
+<div class="layout">
+<section class="table panel"><canvas id="sky" aria-hidden="true"></canvas><div class="tablehead"><h2>主线牌桌</h2><span id="tablecount"></span></div><div class="rail" id="rail" tabindex="0" aria-label="主线及各前驱下方的拒绝记录"></div><div class="message" id="message" tabindex="-1" role="status"></div></section>
+<section class="notebook"><div class="notetop"><span>HYPOTHESIS</span><i aria-hidden="true">✧</i></div><h2>假说手册</h2><p>对照桌面证据，择一规则盖印。</p><label for="rule">我的假说</label><select id="rule"></select><div class="ruletext" id="ruletext"></div><button class="seal" id="claim">盖印裁定 <span>→</span></button><button class="ledger" id="ledger">核对全部规则 <span>↗</span></button></section>
+<section class="rack"><div class="rackhead"><div><div class="series">EXPERIMENT DECK</div><h2>选择一张试牌</h2></div><div class="racktools"><p>点击牌面即试验 · 每张 1 次</p><button id="plan">比较试牌预测 ↗</button></div></div><div id="hand"></div></section>
+</div><footer><span>✺　星纹牌社</span><button id="replay">查看本局记录 ↗</button></footer>
+</main><dialog id="dialog"><div class="modalhead"><span>THE ORRERY CLUB</span><button id="close" aria-label="关闭">×</button></div><div id="modal"></div></dialog>
+<script src="game.js"></script><script src="art.js"></script><script src="ui.js"></script></body></html>

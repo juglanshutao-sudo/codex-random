@@ -1,0 +1,52 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P15",
+  "slot": "P15",
+  "writer": "/root/p15",
+  "path": "onix-rights--aab35e--p15",
+  "category": "C",
+  "selection": {
+    "slug": "onix-rights",
+    "name": "图书发行地域声明核对",
+    "role": "备选",
+    "person": "出版发行方在提交渠道元数据前核对销售地域的编辑",
+    "goal": "在给定国家清单中，检查每个 ONIX 产品所声明的销售权类别是否重叠、互相矛盾或没有说明。",
+    "mechanism": "逐产品展开 PublishingDetail/SalesRights 下指定国家和 WORLD 及国家排除；对明确国家逐条记录适用的声明序号，最后按 ROWSalesRightsType 仅补尚未匹配的国家。输出排他/非排他/不可售、冲突或信息不全。",
+    "input": "本地 ONIX 3 参考长标签 XML、拟交付的 ISO 两字母国家列表；首版只支持国家和 WORLD 子集",
+    "output": "逐产品、逐市场 CSV 和包含 RecordReference、声明号、原始 type、纳入/排除原因的 JSON 审查清单",
+    "hard": [
+      "WORLD 减排除国和仅列出某国的声明可交叠；任何重复或冲突需要列出双向来源，不能按最后声明覆盖。",
+      "ROW 仅适用于其余领地；无法解释的子国家地区、特别限制或类别要标成待核，不能声称该国实际可销售。"
+    ],
+    "uncertainty": "零售商对价格与供货另有条件，工具的产物限于出版方声明；不同版本/短标签可渐次扩展。",
+    "validation": "用 WORLD-minus-CA、CA 单独、两条 CA 类型冲突、ROW 补缺、未知区域五份夹具；交换原声明次序结果分类恒定。",
+    "conditions": "只对显式传入的审阅国家列表工作；不审合同、不推测平台架上库存或地域可售性。",
+    "value": "编辑可在上传前定位到导致同国重复类别或遗漏的具体复合元素，修订分发数据。",
+    "evidence": [
+      {
+        "url": "https://booknetcanada.ca/blog/2015/08/17/onix-21-to-30-sales-rights/",
+        "observed": "BookNet Canada 直接指出同一 ISBN 的地域声明须互斥，举加拿大同时标排他和非排他为错误。",
+        "inferred": "在一批书的指定市场内生成逐国证据表能帮助提交流程，未量化错误发生率。"
+      }
+    ],
+    "refs": [
+      [
+        "Google Play Books Partner Center",
+        "https://support.google.com/books/partner/answer/6374180?hl=en-GB",
+        "明确列出可重复 SalesRights、类别与 WORLD 写法；本题在渠道接收前展开本地 XML 并给出行项证据。"
+      ],
+      [
+        "Kobo Content Operations",
+        "https://kobocontentoperations.zendesk.com/hc/en-us/articles/23350305230875-Sales-Rights",
+        "给出 WORLD、国家码及不可销售的录入方法；本题批量核对相互重叠及遗漏。"
+      ],
+      [
+        "De Marque Cantook Edition",
+        "https://confluence.demarque.com/confluence/cantook-edition/en/gerer-votre-catalogue/ajouter-des-publications/ajouter-des-publications-par-importation/importer-des-metadonnees-en-format-onix-3-0",
+        "公布其平台接收的 01/03、国家与 WORLD 字段；本题显示输入的声明及来源，不把渠道子集硬编码为通用权利规则。"
+      ]
+    ],
+    "spec": "https://www.editeur.org/files/ONIX%20for%20books%20-%20code%20lists/ONIX_BookProduct_Codelists_Issue_66.html"
+  },
+  "distinct_from_related_projects": "onix-offer-audit 抽取市场供应方、价格及时点；此工具核对出版社 SalesRights 的国家可售授权、排他与非排他权利、互斥声明和 ROW 补集，输出逐国权利依据。"
+}

@@ -1,0 +1,5 @@
++ cc -shared -nostdlib -fPIC consumer.c -Wl,-soname,fixture.so -o debian/floor-replay/usr/lib/old.so -lz
++ readelf --dyn-syms --wide debian/floor-replay/usr/lib/old.so
++ readelf --version-info --wide debian/floor-replay/usr/lib/old.so
++ dpkg-shlibdeps -O debian/floor-replay/usr/lib/old.so
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory

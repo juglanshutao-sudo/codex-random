@@ -1,0 +1,18 @@
+test_read_fits_and_compare_1008_memberships (test_cfitsio.FitsReference.test_read_fits_and_compare_1008_memberships) ... ok
+test_annulus_two_closed_boundaries (test_core.Membership.test_annulus_two_closed_boundaries) ... ok
+test_oblique_ellipse_axes (test_core.Membership.test_oblique_ellipse_axes) ... ok
+test_one_based_corner_and_closed_boundary (test_core.Membership.test_one_based_corner_and_closed_boundary) ... ok
+test_rotated_box_full_width_and_axis (test_core.Membership.test_rotated_box_full_width_and_axis) ... ok
+test_bad_input_never_publishes (test_edition.Editions.test_bad_input_never_publishes) ... ok
+test_corrupt_edition (test_edition.Editions.test_corrupt_edition) ... ok
+test_end_to_end_write_probe_repeat_and_exclusive_output (test_edition.Editions.test_end_to_end_write_probe_repeat_and_exclusive_output) ... ok
+test_partial_write_cleanup (test_edition.Editions.test_partial_write_cleanup) ... ok
+test_all_negative_and_disjoint (test_edition.RegionSyntax.test_all_negative_and_disjoint) ... ok
+test_global_and_local_signs_and_quoted_text (test_edition.RegionSyntax.test_global_and_local_signs_and_quoted_text) ... ok
+test_reject_frame_units_empty_invalid_geometry (test_edition.RegionSyntax.test_reject_frame_units_empty_invalid_geometry) ... ok
+test_union_difference_with_order_and_clipping (test_edition.RegionSyntax.test_union_difference_with_order_and_clipping) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.479s
+
+OK

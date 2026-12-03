@@ -1,0 +1,27 @@
+{
+  "rules": [
+    [
+      "seed",
+      "a"
+    ],
+    [
+      "a",
+      "b"
+    ],
+    [
+      "b",
+      "a"
+    ]
+  ],
+  "before": [
+    "a",
+    "b",
+    "seed"
+  ],
+  "withdraw": "seed",
+  "supported_edge_baseline": [
+    "a",
+    "b"
+  ],
+  "least_closure": []
+}

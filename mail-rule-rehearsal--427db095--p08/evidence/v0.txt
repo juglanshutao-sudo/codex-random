@@ -1,0 +1,5 @@
+{"field": "Subject", "values": ["Weekly digest"], "key": "weekly digest", "expected": true, "actual": true}
+{"field": "X-Team", "values": ["finance", "print"], "key": "print", "expected": true, "actual": true}
+{"field": "X-Empty", "values": [""], "key": "", "expected": true, "actual": true}
+{"field": "X-Missing", "values": [], "key": "", "expected": false, "actual": false}
+4/4 cases match hand labels (ASCII fixtures).

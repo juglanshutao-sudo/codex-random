@@ -1,0 +1,43 @@
+{
+  "browser": "Chromium / Playwright",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "actions": [
+        "current- and next-phase exposure",
+        "reload failed position",
+        "undo",
+        "hint",
+        "shadow layer swap",
+        "reload",
+        "restart",
+        "keyboard solve all 6",
+        "reload completion",
+        "replay backward & forward",
+        "download and verify action sheet"
+      ],
+      "wins": 6,
+      "overflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "actions": [
+        "tap move",
+        "reload",
+        "undo",
+        "open handbook",
+        "select court 4",
+        "wait",
+        "enter exposure overlap"
+      ],
+      "overflow": false
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,46 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P10",
+  "slot": "P10",
+  "writer": "/root/p10",
+  "path": "heirloom-lexicon--aab35e--p10",
+  "category": "B",
+  "selection": {
+    "slug": "heirloom-lexicon",
+    "title": "《遗词渡口》纸上语言接力",
+    "priority": "首选",
+    "audience": "语言兴趣小组、社团活动带领人，三至五人逐代传递",
+    "experience": "玩家接手一盒无字的渡口货物图和上一代只留下的六张名签。取走名签后给见过及没见过的货物命名。下一位先按口信找出指定货物，随后决定在六张名签里留下哪些给后人。末代才打开创始人的名录，比对词根从哪里存活或转义。",
+    "input": "十二种图案货物，把三种外形、两种纹饰和两种封口组合；原创虚构音节、每代知情范围、六张继承名签、秘密交付事件。",
+    "output": "两套可独立玩的港口图卡、三代遮挡信封与继承表、规则、一次完整演示记录、按世代并排的词族谱与货物识别得分。",
+    "mechanism": "传递容量小于货物种类。玩家要在保留旧名、让新名具有可推断的组合规律和解释相似图形之间取舍；见过与未见过的指认题分别计分。词源连线由游戏者勾选，拼写相似的猜测单独标注。",
+    "hard_parts": [
+      "每套抽样在未看过的组合里保留可泛化的规律，同时给个别易混货物留下决策空间。",
+      "严格隔离上一代完备词表和下一代题卡，并保证少人场次及绕过同一玩家记忆的演示仍能解释结果。"
+    ],
+    "uncertainty": "真实玩家可能很快统一词缀，也可能保留大量任意词；单次试玩不能说明语言演化规律。",
+    "validation": "穷举每份种子牌的已见与未见货物、属性覆盖、答案泄漏；用纯随机名、属性组合名、重名合并三种策略跑同一交付题并核对得分；打印剪卡复核图案与背面可辨性。把真人与模拟记录明确标出。",
+    "spike": "12 种货物的六张奇偶筛选样本在三种属性上分别覆盖 3、2、2 种取值，留下六件未见货物。纸上抽样有可用起点。",
+    "conditions": "规则可用纸笔完成。Python 标准库可穷举封包和基线，Inkscape/Chromium 可离线排印；完整互动试玩需要至少三位分角色参与，一人可复盘附带演示。",
+    "value": "参与者亲历教得会的名字和能区分的名字之间的取舍，最后带走自己留下的三代词谱。",
+    "history": "whisper-table 研究固定座位上的秘密传播并判胜；本题会修改接下来可说的词以传给下一代。folio-language 是已有文字的语言判别。",
+    "references": [
+      {
+        "name": "Kirby、Cornish、Smith 的迭代学习实验",
+        "url": "https://www.research.ed.ac.uk/en/publications/cumulative-cultural-evolution-in-the-laboratory-an-experimental-a/",
+        "distinction": "让人工语言在不同人之间迭代学习并观察结构变化。新作加入货物送达得分、继承选择及个人可带走的语言家谱。"
+      },
+      {
+        "name": "Thorny Games《Dialect》",
+        "url": "https://thornygames.com/products/dialect",
+        "distinction": "随孤立社群的历史创造并失去词语。新作将有限继承张数与未见图案的实际识别绑定。"
+      },
+      {
+        "name": "Thorny Games《Sign》",
+        "url": "https://thornygames.com/products/sign-a-game-about-being-understood",
+        "distinction": "参与者在无声角色扮演中共同创造手语。新作在隔代传递的书面虚构名签上追踪哪些区分存活。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": "whisper-table 研究固定座位上的秘密传播并判胜；本题会修改接下来可说的词以传给下一代。folio-language 是已有文字的语言判别。"
+}

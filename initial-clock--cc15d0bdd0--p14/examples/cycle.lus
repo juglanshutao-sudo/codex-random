@@ -1,0 +1,5 @@
+node cycle() returns (alto, bass: int);
+let
+  alto = 1 -> bass;
+  bass = 4 -> alto;
+tel

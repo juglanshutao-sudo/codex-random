@@ -1,0 +1,66 @@
+{
+  "format": "buffer-litmus/1",
+  "program": {
+    "memory": {
+      "x": 0,
+      "y": 0
+    },
+    "threads": [
+      [
+        [
+          "write",
+          "x",
+          1
+        ],
+        [
+          "read",
+          "y",
+          "rax"
+        ]
+      ],
+      [
+        [
+          "write",
+          "y",
+          1
+        ],
+        [
+          "read",
+          "x",
+          "rax"
+        ]
+      ]
+    ]
+  },
+  "model": "TSO",
+  "steps": [
+    [
+      "issue",
+      0
+    ],
+    [
+      "issue",
+      0
+    ],
+    [
+      "issue",
+      1
+    ],
+    [
+      "flush",
+      1
+    ],
+    [
+      "issue",
+      1
+    ],
+    [
+      "flush",
+      0
+    ]
+  ],
+  "outcome": {
+    "T0.rax": 0,
+    "T1.rax": 0
+  }
+}

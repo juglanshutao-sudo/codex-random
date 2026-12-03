@@ -1,0 +1,373 @@
+{
+  "commit": "9f76541b29056150cf57d69569a14a59e13995c7",
+  "source_sha256": "e0e8c31a1772dbf34fc76c7733d64db7313df62c5178170d6684d42385a9a082",
+  "cases": {
+    "rolling": {
+      "session": {
+        "term": 40,
+        "mode": "default",
+        "rules": [
+          {
+            "keys": [
+              "A",
+              "B",
+              "C"
+            ],
+            "action": "Tab"
+          }
+        ],
+        "events": [
+          {
+            "t": 100,
+            "key": "A",
+            "edge": "down"
+          },
+          {
+            "t": 130,
+            "key": "B",
+            "edge": "down"
+          },
+          {
+            "t": 160,
+            "key": "C",
+            "edge": "down"
+          },
+          {
+            "t": 260,
+            "key": "A",
+            "edge": "up"
+          },
+          {
+            "t": 265,
+            "key": "B",
+            "edge": "up"
+          },
+          {
+            "t": 270,
+            "key": "C",
+            "edge": "up"
+          }
+        ]
+      },
+      "output": [
+        {
+          "t": 201,
+          "key": "Tab",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 270,
+          "key": "Tab",
+          "edge": "up",
+          "kind": "combo"
+        }
+      ]
+    },
+    "strict": {
+      "session": {
+        "term": 40,
+        "mode": "strict",
+        "rules": [
+          {
+            "keys": [
+              "A",
+              "B",
+              "C"
+            ],
+            "action": "Tab"
+          }
+        ],
+        "events": [
+          {
+            "t": 100,
+            "key": "A",
+            "edge": "down"
+          },
+          {
+            "t": 130,
+            "key": "B",
+            "edge": "down"
+          },
+          {
+            "t": 160,
+            "key": "C",
+            "edge": "down"
+          },
+          {
+            "t": 260,
+            "key": "A",
+            "edge": "up"
+          },
+          {
+            "t": 265,
+            "key": "B",
+            "edge": "up"
+          },
+          {
+            "t": 270,
+            "key": "C",
+            "edge": "up"
+          }
+        ]
+      },
+      "output": [
+        {
+          "t": 141,
+          "key": "A",
+          "edge": "down",
+          "kind": "key"
+        },
+        {
+          "t": 141,
+          "key": "B",
+          "edge": "down",
+          "kind": "key"
+        },
+        {
+          "t": 201,
+          "key": "C",
+          "edge": "down",
+          "kind": "key"
+        },
+        {
+          "t": 260,
+          "key": "A",
+          "edge": "up",
+          "kind": "key"
+        },
+        {
+          "t": 265,
+          "key": "B",
+          "edge": "up",
+          "kind": "key"
+        },
+        {
+          "t": 270,
+          "key": "C",
+          "edge": "up",
+          "kind": "key"
+        }
+      ]
+    },
+    "nested": {
+      "session": {
+        "term": 40,
+        "mode": "default",
+        "rules": [
+          {
+            "keys": [
+              "A",
+              "B"
+            ],
+            "action": "Esc"
+          },
+          {
+            "keys": [
+              "A",
+              "B",
+              "C"
+            ],
+            "action": "Tab"
+          }
+        ],
+        "events": [
+          {
+            "t": 100,
+            "key": "A",
+            "edge": "down"
+          },
+          {
+            "t": 110,
+            "key": "B",
+            "edge": "down"
+          },
+          {
+            "t": 120,
+            "key": "C",
+            "edge": "down"
+          },
+          {
+            "t": 260,
+            "key": "A",
+            "edge": "up"
+          },
+          {
+            "t": 265,
+            "key": "B",
+            "edge": "up"
+          },
+          {
+            "t": 270,
+            "key": "C",
+            "edge": "up"
+          }
+        ]
+      },
+      "output": [
+        {
+          "t": 161,
+          "key": "Tab",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 270,
+          "key": "Tab",
+          "edge": "up",
+          "kind": "combo"
+        }
+      ]
+    },
+    "equal": {
+      "session": {
+        "term": 40,
+        "mode": "default",
+        "rules": [
+          {
+            "keys": [
+              "A",
+              "B"
+            ],
+            "action": "Esc"
+          },
+          {
+            "keys": [
+              "A",
+              "B",
+              "C"
+            ],
+            "action": "Tab"
+          }
+        ],
+        "events": [
+          {
+            "t": 100,
+            "key": "A",
+            "edge": "down"
+          },
+          {
+            "t": 130,
+            "key": "B",
+            "edge": "down"
+          },
+          {
+            "t": 170,
+            "key": "C",
+            "edge": "down"
+          },
+          {
+            "t": 260,
+            "key": "A",
+            "edge": "up"
+          },
+          {
+            "t": 265,
+            "key": "B",
+            "edge": "up"
+          },
+          {
+            "t": 270,
+            "key": "C",
+            "edge": "up"
+          }
+        ]
+      },
+      "output": [
+        {
+          "t": 211,
+          "key": "Tab",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 270,
+          "key": "Tab",
+          "edge": "up",
+          "kind": "combo"
+        }
+      ]
+    },
+    "over_by_one": {
+      "session": {
+        "term": 40,
+        "mode": "default",
+        "rules": [
+          {
+            "keys": [
+              "A",
+              "B"
+            ],
+            "action": "Esc"
+          },
+          {
+            "keys": [
+              "A",
+              "B",
+              "C"
+            ],
+            "action": "Tab"
+          }
+        ],
+        "events": [
+          {
+            "t": 100,
+            "key": "A",
+            "edge": "down"
+          },
+          {
+            "t": 130,
+            "key": "B",
+            "edge": "down"
+          },
+          {
+            "t": 171,
+            "key": "C",
+            "edge": "down"
+          },
+          {
+            "t": 260,
+            "key": "A",
+            "edge": "up"
+          },
+          {
+            "t": 265,
+            "key": "B",
+            "edge": "up"
+          },
+          {
+            "t": 270,
+            "key": "C",
+            "edge": "up"
+          }
+        ]
+      },
+      "output": [
+        {
+          "t": 171,
+          "key": "Esc",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 212,
+          "key": "C",
+          "edge": "down",
+          "kind": "key"
+        },
+        {
+          "t": 265,
+          "key": "Esc",
+          "edge": "up",
+          "kind": "combo"
+        },
+        {
+          "t": 270,
+          "key": "C",
+          "edge": "up",
+          "kind": "key"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "project_id": "20261202-4870ed28-P05",
+  "batch_id": "20261202-4870ed28",
+  "slot": "P05",
+  "category": "C",
+  "title": "署名迁移簿 · Byline Roll",
+  "summary": "比较两份 Git mailmap 在同一提交范围中的作者合并、拆分和归属变化，每股流附带可定位的见证提交。",
+  "version": "V3",
+  "status": "V3 完成，独立终验通过",
+  "owner": "/root/p05",
+  "run": "python -B demo.py",
+  "demo": "evidence/demo.txt",
+  "project_path": "byline-roll--4870ed28--p05",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P05.md",
+  "reviewed_commit": "5773dd3e5752bd992ac1401cca7a350446c2a535",
+  "core_mechanism": "按同一原始作者集合构造前后规范身份的分裂合并流及见证提交"
+}

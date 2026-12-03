@@ -1,0 +1,7 @@
+{"case": "output-output", "json": "report", "text": "report", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: path conflict: --text (report) and --json (report)"}
+{"case": "output-lexical", "json": "report", "text": "nested/../report", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: path conflict: --text (nested/../report) and --json (report)"}
+{"case": "left-scenario", "json": "arm64.json", "text": "report", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: path conflict: --json (arm64.json) and left (arm64.json)"}
+{"case": "right-manifest-hardlink", "json": "report", "text": "hard", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: path conflict: --text (hard) and right manifest (x86.refs.json)"}
+{"case": "include-symlink", "json": "report", "text": "alias", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: path conflict: --text (alias) and R snapshot/include (<fixture>/revised.symbols)"}
+{"case": "root-snapshot", "json": "B.symbols", "text": "report", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: path conflict: --json (B.symbols) and R snapshot/include (<fixture>/B.symbols)"}
+{"case": "invalid-second-parent", "json": "report", "text": "absent/out", "status": 1, "changed": [], "retry": 0, "stderr": "symbol-floor: --text: destination directory does not exist: absent"}

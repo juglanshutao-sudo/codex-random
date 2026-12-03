@@ -1,0 +1,122 @@
+{
+  "role": "supplemental",
+  "reference_terms": 1024,
+  "ratio_domain": [
+    1,
+    32
+  ],
+  "torque_nm": 1.0,
+  "tolerance_pct": 0.002,
+  "methods": {
+    "thin_strip": {
+      "J": {
+        "status": "all_outside",
+        "crossings": [],
+        "within_intervals": []
+      },
+      "twist": {
+        "status": "all_outside",
+        "crossings": [],
+        "within_intervals": []
+      }
+    },
+    "green_eq10": {
+      "J": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              2.665469259384251,
+              2.6654693444642783
+            ],
+            "search_segment": [
+              2,
+              2.7137029986916894
+            ]
+          },
+          {
+            "direction": "leave",
+            "bracket": [
+              2.7739011468497186,
+              2.7739012151082427
+            ],
+            "search_segment": [
+              2.7137029986916894,
+              3
+            ]
+          },
+          {
+            "direction": "enter",
+            "bracket": [
+              13.074063062667847,
+              13.074063122272491
+            ],
+            "search_segment": [
+              12,
+              16
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            2.6654693444642783,
+            2.7739011468497186
+          ],
+          [
+            13.074063122272491,
+            32
+          ]
+        ]
+      },
+      "twist": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              2.665470195264552,
+              2.6654702803445796
+            ],
+            "search_segment": [
+              2,
+              2.7137029986916894
+            ]
+          },
+          {
+            "direction": "leave",
+            "bracket": [
+              2.7739025120202037,
+              2.773902580278728
+            ],
+            "search_segment": [
+              2.7137029986916894,
+              3
+            ]
+          },
+          {
+            "direction": "enter",
+            "bracket": [
+              13.073814153671265,
+              13.07381421327591
+            ],
+            "search_segment": [
+              12,
+              16
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            2.6654702803445796,
+            2.7739025120202037
+          ],
+          [
+            13.07381421327591,
+            32
+          ]
+        ]
+      }
+    }
+  }
+}

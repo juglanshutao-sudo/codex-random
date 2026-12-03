@@ -1,0 +1,7 @@
+cascade 0 True {'desk': 17, 'clearing': 17, 'ledger': 17} 5 {'undo': 3, 'send-': 2, 'hold-': 0, 'annihilate': 0}
+anti-first 0 True {'desk': 17, 'clearing': 17, 'ledger': 17} 5 {'undo': 1, 'send-': 1, 'hold-': 1, 'annihilate': 1}
+suppress-order 0 True {'stock': 4, 'dock': 0} 2 {'undo': 2, 'send-': 1, 'hold-': 0, 'annihilate': 0}
+31 schedules mismatch 0 undos 22
+invalid third command 2 '输入或调度错误：脚本第 3 项 ["deliver", "+x"]：message is not in flight: +x；在途 [\'+z#1\', \'+y#3\']\n' stdout ''
+duplicate op 2 None "输入或调度错误：重复 JSON 键 'op'\n"
+budget 2 '输入或调度错误：自动排空已用尽步数预算 1 (step limit 1 reached)\n'

@@ -1,0 +1,229 @@
+{
+  "grid": [
+    1808,
+    804
+  ],
+  "image_width_mm": 260,
+  "mirror": "horizontal, entire block",
+  "base_pressure": 0.92,
+  "grain_seed": 91,
+  "inks": [
+    {
+      "name": "ochre",
+      "rgb": [
+        239,
+        178,
+        91
+      ],
+      "opacity": 0.84
+    },
+    {
+      "name": "clay",
+      "rgb": [
+        210,
+        98,
+        67
+      ],
+      "opacity": 0.85
+    },
+    {
+      "name": "estuary",
+      "rgb": [
+        73,
+        147,
+        146
+      ],
+      "opacity": 0.87
+    },
+    {
+      "name": "midnight",
+      "rgb": [
+        35,
+        52,
+        57
+      ],
+      "opacity": 0.94
+    }
+  ],
+  "paper": [
+    248,
+    239,
+    213
+  ],
+  "states": [
+    {
+      "stage": 1,
+      "ink": "ochre",
+      "new_cut": 84618,
+      "remaining": 1369014,
+      "offset": [
+        0,
+        0
+      ],
+      "nominal_prefix_rgb": [
+        239,
+        185,
+        106
+      ]
+    },
+    {
+      "stage": 2,
+      "ink": "clay",
+      "new_cut": 307036,
+      "remaining": 1061978,
+      "offset": [
+        2,
+        -1
+      ],
+      "nominal_prefix_rgb": [
+        211,
+        104,
+        62
+      ]
+    },
+    {
+      "stage": 3,
+      "ink": "estuary",
+      "new_cut": 207812,
+      "remaining": 854166,
+      "offset": [
+        -2,
+        1
+      ],
+      "nominal_prefix_rgb": [
+        87,
+        117,
+        104
+      ]
+    },
+    {
+      "stage": 4,
+      "ink": "midnight",
+      "new_cut": 691985,
+      "remaining": 162181,
+      "offset": [
+        1,
+        1
+      ],
+      "nominal_prefix_rgb": [
+        31,
+        47,
+        50
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "case": "aligned",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "pressure": 0.92,
+      "mean_abs_rgb": 6.711,
+      "changed_over_12": 164354
+    },
+    {
+      "case": "edition",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pressure": 0.92,
+      "mean_abs_rgb": 0.0,
+      "changed_over_12": 0
+    },
+    {
+      "case": "slip-12",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          -8
+        ],
+        [
+          -12,
+          6
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "pressure": 0.92,
+      "mean_abs_rgb": 14.2716,
+      "changed_over_12": 374106
+    },
+    {
+      "case": "dry-pull",
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pressure": 0.53,
+      "mean_abs_rgb": 30.0432,
+      "changed_over_12": 1381957
+    }
+  ],
+  "witness": {
+    "paper": [
+      396,
+      265
+    ],
+    "designed_depth": 4,
+    "actual_bits": 11,
+    "nonprefix_aligned": 0,
+    "nonprefix_registered": 47043,
+    "source_depths": [
+      4,
+      4,
+      1,
+      4
+    ]
+  }
+}

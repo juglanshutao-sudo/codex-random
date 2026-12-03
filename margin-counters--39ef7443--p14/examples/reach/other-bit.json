@@ -1,0 +1,54 @@
+{
+  "format": "margin-counters/reach-v1",
+  "origin": "o0.1",
+  "target_weight": 1,
+  "factors": [
+    7,
+    7
+  ],
+  "side": 4,
+  "prefix_steps": 8,
+  "starting_counter": "o0.1",
+  "starting_weight": 2,
+  "budget": 64,
+  "visited": [
+    {
+      "weight": 2,
+      "arrivals": 2,
+      "can_remain": false,
+      "can_carry": true
+    },
+    {
+      "weight": 4,
+      "arrivals": 4,
+      "can_remain": false,
+      "can_carry": true
+    },
+    {
+      "weight": 8,
+      "arrivals": 4,
+      "can_remain": false,
+      "can_carry": true
+    },
+    {
+      "weight": 16,
+      "arrivals": 3,
+      "can_remain": true,
+      "can_carry": true
+    },
+    {
+      "weight": 32,
+      "arrivals": 1,
+      "can_remain": true,
+      "can_carry": false
+    }
+  ],
+  "destinations_seen": [
+    16,
+    32
+  ],
+  "all_destinations_known": true,
+  "witness": null,
+  "status": "unreachable",
+  "reason": "all_marked_destinations_enumerated"
+}

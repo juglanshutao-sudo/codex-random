@@ -1,0 +1,38 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P07",
+  "slot": "P07",
+  "category": "D",
+  "owner": "/root/p07",
+  "project_path": "glif-correspondence--713f--p07",
+  "title": "轮廓对位",
+  "summary": "字体设计者修复两母版的点与轮廓对应",
+  "core_mechanism": "匹配兼容闭合轮廓及循环起点，保留曲线拓扑且将不唯一映射显式呈现",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "run": "python3 demo.py",
+  "demo": "evidence/ambiguity-review.html",
+  "tests": "python -m unittest -v",
+  "evidence": [
+    "evidence/v0-tests.txt",
+    "evidence/v1-compile.json",
+    "evidence/v2-probe.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-compile.json",
+    "evidence/v3-browser.json",
+    "evidence/ambiguity-review.png",
+    "evidence/ambiguity-review-mobile.png",
+    "evidence/ambiguity-review-detail.png"
+  ],
+  "keywords": [
+    "GLIF",
+    "UFO",
+    "designspace",
+    "字体插值",
+    "轮廓配对"
+  ],
+  "preview": "evidence/real-review.html",
+  "browser_demo": "evidence/ambiguity-review.html",
+  "reviewed_implementation": "d363059d7c8745f2396ab9e7a5137d1beec14b57",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P07/final.md"
+}

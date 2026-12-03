@@ -1,0 +1,87 @@
+{
+  "item": "press_check",
+  "counts": {
+    "unchanged": 8,
+    "score_changed": 3,
+    "became_illegal": 5
+  },
+  "differences": [
+    {
+      "choices": [
+        "poster"
+      ],
+      "change": "score_changed",
+      "old": "0.5",
+      "new": "0"
+    },
+    {
+      "choices": [
+        "bleed",
+        "poster"
+      ],
+      "change": "score_changed",
+      "old": "1.5",
+      "new": "1"
+    },
+    {
+      "choices": [
+        "fonts",
+        "poster"
+      ],
+      "change": "score_changed",
+      "old": "1.5",
+      "new": "1"
+    },
+    {
+      "choices": [
+        "bleed",
+        "delete",
+        "fonts"
+      ],
+      "change": "became_illegal",
+      "old": "0.5",
+      "new": null
+    },
+    {
+      "choices": [
+        "bleed",
+        "delete",
+        "poster"
+      ],
+      "change": "became_illegal",
+      "old": "0",
+      "new": null
+    },
+    {
+      "choices": [
+        "bleed",
+        "fonts",
+        "poster"
+      ],
+      "change": "became_illegal",
+      "old": "2",
+      "new": null
+    },
+    {
+      "choices": [
+        "delete",
+        "fonts",
+        "poster"
+      ],
+      "change": "became_illegal",
+      "old": "0",
+      "new": null
+    },
+    {
+      "choices": [
+        "bleed",
+        "delete",
+        "fonts",
+        "poster"
+      ],
+      "change": "became_illegal",
+      "old": "1",
+      "new": null
+    }
+  ]
+}

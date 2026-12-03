@@ -1,0 +1,17 @@
+examples/retry-leak.asm  exception-leak
+  runtime-fault: replayed
+    python3 ledger.py run examples/retry-leak.asm --fail-at 'read#1:IO' --fail-at 'read#2:IO' --steps 1000
+    fault | exception-leak | releases={'1': 0}
+examples/join.asm  join
+  first-incoming-frame: replayed
+    python3 ledger.py run examples/join.asm --choices 1 --steps 1000
+    fault | empty-owner | releases={'1': 0}
+  second-incoming-frame: replayed
+    python3 ledger.py run examples/join.asm --choices 0 --steps 1000
+    returned | None | releases={'1': 1}
+examples/conservative.asm  join
+  first-incoming-frame: replayed
+    python3 ledger.py run examples/conservative.asm --steps 1000
+    returned | None | releases={'1': 1}
+  second-incoming-frame: infeasible-path
+    pc 4: expected False, computed True

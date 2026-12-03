@@ -1,0 +1,33 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P10",
+  "slot": "P10",
+  "category": "B",
+  "owner": "/root/p10",
+  "project_path": "gap-jump--713f--p10",
+  "title": "隔石跳棋",
+  "summary": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "core_mechanism": "合法开局后同向连跳可中止，带残局推演、可复盘走谱及可重复的对手",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "schema_version": "1.0",
+  "purpose": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "main_user_action": "玩家与对手完成从开局抽子到无步可走的一局Kōnane",
+  "inputs_outputs": "尺寸与走法 → 完整对局、残局策略与可还原走谱",
+  "exploratory": false,
+  "run": "python3 -m http.server 8010 --bind 127.0.0.1",
+  "demo": "index.html",
+  "test_command": [
+    "node",
+    "tests/rules.cjs"
+  ],
+  "review": "../_lab/batches/20261202-713f199d/reviews/P10/final.md",
+  "independent_reviews": [
+    {
+      "reviewer": "/root",
+      "role": "视觉盲读与流程实操",
+      "path": "_lab/batches/20261202-713f199d/reviews/P10/review.md"
+    }
+  ],
+  "reviewed_implementation": "a1183726bb423e278d9de240042280b014ec7ec9"
+}

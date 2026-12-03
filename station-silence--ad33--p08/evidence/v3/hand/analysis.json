@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2023-12-29",
+    "end": "2024-01-03",
+    "days": 6
+  },
+  "elements": [
+    "PRCP"
+  ],
+  "stations": [
+    "TEST000000A",
+    "TEST000000B",
+    "TEST000000C"
+  ],
+  "min_stations": 2,
+  "min_days": 1,
+  "quality": "reject",
+  "coverage_mode": "declared",
+  "coverage_source": {
+    "name": "coverage.csv",
+    "sha256": "3e977305928dcd85ebad7c4a1c0d5f6529b619bd217477de6f0f0114f2f5a5bf"
+  },
+  "data_sources": [
+    {
+      "id": "D1",
+      "name": "TEST000000A.dly",
+      "sha256": "d747b387f57650a72009481b3c4e2c3da508b00b71b3ef556f4995b8fbc43214",
+      "rows": 2
+    },
+    {
+      "id": "D2",
+      "name": "TEST000000B.dly",
+      "sha256": "fef86999b52b847d5f9dc98288a861e8cec5bc9911f91174806760d1cebfbea8",
+      "rows": 2
+    },
+    {
+      "id": "D3",
+      "name": "TEST000000C.dly",
+      "sha256": "4713542e5b8ca28a9c88f8f2b45365b88ea37487a548d25dd87eabb991e16bd0",
+      "rows": 2
+    }
+  ],
+  "station_gap_count": 3,
+  "event_count": 1,
+  "unknown_station_intervals": 0,
+  "insufficient_intervals": 0,
+  "station_sensitivity": "station_sensitivity.jsonl"
+}

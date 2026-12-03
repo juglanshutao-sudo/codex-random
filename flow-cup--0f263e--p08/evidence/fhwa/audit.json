@@ -1,0 +1,87 @@
+{
+  "input": "fhwa.csv",
+  "input_sha256": "ea5409dabd73c6631a416c70c4789b514c627fd91246e766ef4da3f718b926df",
+  "pl_spread_limit_pp": 2.0,
+  "fit_method": "OLS of water % on log10(blows), equal tin weights",
+  "samples": [
+    {
+      "sample": "FHWA-B122",
+      "status": "HOLD",
+      "ll_pct": 35.373053008793576,
+      "ll_whole": 35,
+      "pl_pct": null,
+      "pl_whole": null,
+      "pl_span_pp": null,
+      "pi": null,
+      "pi_basis": "PENDING",
+      "fit": {
+        "slope": -20.172002707591506,
+        "intercept": 63.572302648776414,
+        "diagnostic_ll25": 35.373053008793576,
+        "min_blows": 17,
+        "max_blows": 27
+      },
+      "issues": [
+        {
+          "scope": "PL",
+          "code": "PL_REPEATS_REQUIRED",
+          "lines": []
+        }
+      ],
+      "observations": [
+        {
+          "sample": "FHWA-B122",
+          "test": "LL",
+          "tin": "1",
+          "blows": "27",
+          "tare_g": "22.59",
+          "wet_g": "29.81",
+          "dry_g": "27.95",
+          "note": "Module B p122",
+          "line": 2,
+          "errors": [],
+          "water_g": 1.86,
+          "soil_g": 5.36,
+          "moisture_pct": 34.701492537313435,
+          "n": 27,
+          "residual_pp": 0.0026636147004879263
+        },
+        {
+          "sample": "FHWA-B122",
+          "test": "LL",
+          "tin": "2",
+          "blows": "22",
+          "tare_g": "23.22",
+          "wet_g": "34.18",
+          "dry_g": "31.25",
+          "note": "Module B p122",
+          "line": 3,
+          "errors": [],
+          "water_g": 2.93,
+          "soil_g": 8.03,
+          "moisture_pct": 36.48816936488169,
+          "n": 22,
+          "residual_pp": -0.004779331616930449
+        },
+        {
+          "sample": "FHWA-B122",
+          "test": "LL",
+          "tin": "3",
+          "blows": "17",
+          "tare_g": "17.13",
+          "wet_g": "26.26",
+          "dry_g": "23.71",
+          "note": "Module B p122",
+          "line": 4,
+          "errors": [],
+          "water_g": 2.55,
+          "soil_g": 6.58,
+          "moisture_pct": 38.753799392097264,
+          "n": 17,
+          "residual_pp": 0.0021157169164354173
+        }
+      ],
+      "chart": "curve-001.svg"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "电台通联方格成绩单",
+  "project_id": "20261202-1a2cc08d37-P07",
+  "batch_id": "20261202-1a2cc08d37",
+  "category": "C",
+  "core_mechanism": "用 ADI 长度、相邻格与规范化本台身份构建方格工作表，按同一地点和波段逐格核查纸卡及 LoTW。双档仅关联两侧唯一可归属的通联，保留格号交集、两个原始记录号与指纹。",
+  "version": "V3",
+  "status": "V3 已通过独立终验",
+  "run": "python -B run.py list examples/field-day.adi",
+  "demo": "evidence/reconciled/grids.csv",
+  "review": "reviews/acceptance.md"
+}

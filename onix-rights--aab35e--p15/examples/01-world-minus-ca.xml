@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Product>
+    <RecordReference>WORLD-EXCEPT-CA</RecordReference>
+    <PublishingDetail>
+      <SalesRights>
+        <SalesRightsType>01</SalesRightsType>
+        <Territory>
+          <RegionsIncluded>WORLD</RegionsIncluded>
+          <CountriesExcluded>CA</CountriesExcluded>
+        </Territory>
+      </SalesRights>
+    </PublishingDetail>
+  </Product>
+</ONIXMessage>

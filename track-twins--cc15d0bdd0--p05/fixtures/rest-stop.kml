@@ -1,0 +1,28 @@
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:t="http://www.google.com/kml/ext/2.2">
+  <Document><Placemark><name>河岸 &amp; 步桥</name>
+    <t:MultiTrack><t:interpolate>1</t:interpolate>
+      <t:Track>
+        <altitudeMode>absolute</altitudeMode>
+        <when>2024-02-29T23:59:57.123456789+08:00</when>
+        <when>2024-02-29T23:59:58+08:00</when>
+        <when>2024-02-29T23:59:59+08:00</when>
+        <t:coord>120.1 31.1 2.5</t:coord>
+        <t:coord/>
+        <t:coord>120.3 31.3 0</t:coord>
+      </t:Track>
+      <t:Track>
+        <when>2024-03-01T01:00:00+08:00</when>
+        <t:coord>120.4 31.4</t:coord>
+        <when>2024-03-01T01:00:01+08:00</when>
+        <t:coord>120.5 31.5</t:coord>
+      </t:Track>
+      <t:Track>
+        <when>2024-03-01T02:00:01+08:00</when>
+        <when>2024-03-01T02:00:02+08:00</when>
+        <when>2024-03-01T02:00:03+08:00</when>
+        <t:coord>121 32</t:coord>
+        <t:coord>121.8 32.8</t:coord>
+      </t:Track>
+    </t:MultiTrack>
+  </Placemark></Document>
+</kml>

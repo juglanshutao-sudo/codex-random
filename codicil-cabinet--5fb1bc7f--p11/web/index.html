@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#193a32"><title>遗嘱柜 · 南浦寄存所</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><header><div class="bar"><div class="brand"><span class="sigil" aria-hidden="true">柜</span><div><strong>南浦寄存所</strong><small>NANPU DEPOSITORY</small></div></div><div class="tools"><label class="case-label"><span>换卷</span> <select id="casepick" aria-label="选择案卷"></select></label><button id="help">办案手册</button><button id="files">卷宗管理</button></div></div></header>
+<main>
+<section class="plate" id="plate" aria-labelledby="title"></section>
+<div class="desklayout"><section class="work" aria-label="调查工作台"><nav id="tabs" aria-label="工作页"></nav><div id="work"></div></section><aside id="ledger" aria-label="起始清册和办案进度"></aside></div>
+</main><footer><span>南浦寄存所 · 遗嘱柜</span><span>CODICIL CABINET</span></footer>
+<dialog id="dialog"><div class="dialogbar"><strong id="dlgTitle"></strong><button id="close" aria-label="关闭对话框">关闭 ×</button></div><div id="dlg"></div></dialog>
+<input type="file" id="importer" accept=".json,application/json" hidden>
+<p id="notice" role="status" aria-live="polite"></p></body></html>

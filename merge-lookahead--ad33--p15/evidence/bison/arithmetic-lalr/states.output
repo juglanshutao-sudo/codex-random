@@ -1,0 +1,242 @@
+Grammar
+
+    0 $accept: E $end
+
+    1 E: E plus T
+    2  | E minus T
+    3  | T
+
+    4 T: T times F
+    5  | T div F
+    6  | F
+
+    7 F: lp E rp
+    8  | n
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    n (258) 8
+    plus (259) 1
+    minus (260) 2
+    times (261) 4
+    div (262) 5
+    lp (263) 7
+    rp (264) 7
+
+
+Nonterminals, with rules where they appear
+
+    $accept (10)
+        on left: 0
+    E (11)
+        on left: 1 2 3
+        on right: 0 1 2 7
+    T (12)
+        on left: 4 5 6
+        on right: 1 2 3 4 5
+    F (13)
+        on left: 7 8
+        on right: 4 5 6
+
+
+State 0
+
+    0 $accept: . E $end
+
+    n   shift, and go to state 1
+    lp  shift, and go to state 2
+
+    E  go to state 3
+    T  go to state 4
+    F  go to state 5
+
+
+State 1
+
+    8 F: n .  [$end, plus, minus, times, div, rp]
+
+    $end   reduce using rule 8 (F)
+    plus   reduce using rule 8 (F)
+    minus  reduce using rule 8 (F)
+    times  reduce using rule 8 (F)
+    div    reduce using rule 8 (F)
+    rp     reduce using rule 8 (F)
+
+
+State 2
+
+    7 F: lp . E rp
+
+    n   shift, and go to state 1
+    lp  shift, and go to state 2
+
+    E  go to state 6
+    T  go to state 4
+    F  go to state 5
+
+
+State 3
+
+    0 $accept: E . $end
+    1 E: E . plus T
+    2  | E . minus T
+
+    $end   shift, and go to state 7
+    plus   shift, and go to state 8
+    minus  shift, and go to state 9
+
+
+State 4
+
+    3 E: T .  [$end, plus, minus, rp]
+    4 T: T . times F
+    5  | T . div F
+
+    times  shift, and go to state 10
+    div    shift, and go to state 11
+
+    $end   reduce using rule 3 (E)
+    plus   reduce using rule 3 (E)
+    minus  reduce using rule 3 (E)
+    rp     reduce using rule 3 (E)
+
+
+State 5
+
+    6 T: F .  [$end, plus, minus, times, div, rp]
+
+    $end   reduce using rule 6 (T)
+    plus   reduce using rule 6 (T)
+    minus  reduce using rule 6 (T)
+    times  reduce using rule 6 (T)
+    div    reduce using rule 6 (T)
+    rp     reduce using rule 6 (T)
+
+
+State 6
+
+    1 E: E . plus T
+    2  | E . minus T
+    7 F: lp E . rp
+
+    plus   shift, and go to state 8
+    minus  shift, and go to state 9
+    rp     shift, and go to state 12
+
+
+State 7
+
+    0 $accept: E $end .
+
+    $default  accept
+
+
+State 8
+
+    1 E: E plus . T
+
+    n   shift, and go to state 1
+    lp  shift, and go to state 2
+
+    T  go to state 13
+    F  go to state 5
+
+
+State 9
+
+    2 E: E minus . T
+
+    n   shift, and go to state 1
+    lp  shift, and go to state 2
+
+    T  go to state 14
+    F  go to state 5
+
+
+State 10
+
+    4 T: T times . F
+
+    n   shift, and go to state 1
+    lp  shift, and go to state 2
+
+    F  go to state 15
+
+
+State 11
+
+    5 T: T div . F
+
+    n   shift, and go to state 1
+    lp  shift, and go to state 2
+
+    F  go to state 16
+
+
+State 12
+
+    7 F: lp E rp .  [$end, plus, minus, times, div, rp]
+
+    $end   reduce using rule 7 (F)
+    plus   reduce using rule 7 (F)
+    minus  reduce using rule 7 (F)
+    times  reduce using rule 7 (F)
+    div    reduce using rule 7 (F)
+    rp     reduce using rule 7 (F)
+
+
+State 13
+
+    1 E: E plus T .  [$end, plus, minus, rp]
+    4 T: T . times F
+    5  | T . div F
+
+    times  shift, and go to state 10
+    div    shift, and go to state 11
+
+    $end   reduce using rule 1 (E)
+    plus   reduce using rule 1 (E)
+    minus  reduce using rule 1 (E)
+    rp     reduce using rule 1 (E)
+
+
+State 14
+
+    2 E: E minus T .  [$end, plus, minus, rp]
+    4 T: T . times F
+    5  | T . div F
+
+    times  shift, and go to state 10
+    div    shift, and go to state 11
+
+    $end   reduce using rule 2 (E)
+    plus   reduce using rule 2 (E)
+    minus  reduce using rule 2 (E)
+    rp     reduce using rule 2 (E)
+
+
+State 15
+
+    4 T: T times F .  [$end, plus, minus, times, div, rp]
+
+    $end   reduce using rule 4 (T)
+    plus   reduce using rule 4 (T)
+    minus  reduce using rule 4 (T)
+    times  reduce using rule 4 (T)
+    div    reduce using rule 4 (T)
+    rp     reduce using rule 4 (T)
+
+
+State 16
+
+    5 T: T div F .  [$end, plus, minus, times, div, rp]
+
+    $end   reduce using rule 5 (T)
+    plus   reduce using rule 5 (T)
+    minus  reduce using rule 5 (T)
+    times  reduce using rule 5 (T)
+    div    reduce using rule 5 (T)
+    rp     reduce using rule 5 (T)

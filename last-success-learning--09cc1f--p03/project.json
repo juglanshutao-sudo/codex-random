@@ -1,0 +1,41 @@
+{
+  "project_id": "20261202-09cc1fc359-P03",
+  "batch_id": "20261202-09cc1fc359",
+  "title": "有限历史能学准末次成功停止点吗",
+  "category": "F",
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "owner": "/root/p03",
+  "directory": "last-success-learning--09cc1f--p03",
+  "user": "研究有限时域最优停止与样本效率的概率实验者",
+  "action": "用成批历史训练停止阈值，检查确切胜率、配对差与阈值直方图",
+  "core_mechanism": "用相同历史比较末次成功阈值规则，以后缀递推计算胜率，并用二项尾概率解析评估多样本论文规则的 ε 敏感性。",
+  "form": "Python 标准库 CLI、可复现实验、逐次原始数据",
+  "keywords": [
+    "末次成功",
+    "赔率算法",
+    "最优停时",
+    "伯努利序列",
+    "ASLS",
+    "配对实验"
+  ],
+  "run": "python3 -B run.py demo samples/shift.json",
+  "demo": "results/demo.json",
+  "protocol": "PROTOCOL.md",
+  "evidence": {
+    "V0": "results/v0.json",
+    "V1": "EVIDENCE.md",
+    "V2": "results/audit.json",
+    "V3": "EXTENSION.md"
+  },
+  "slot": "P03",
+  "project_path": "last-success-learning--09cc1f--p03",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "a28fe1f5c040ef42117912268362f9a5ec648434",
+  "verified_source_tree": "f34c1b53a61fe28c606bd76dc4bc19135ee3a051"
+}

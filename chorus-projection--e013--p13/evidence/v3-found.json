@@ -1,0 +1,27 @@
+{
+  "channel": "Desk->Courier",
+  "depth": 2,
+  "capacity_per_channel": 2,
+  "max_configs": 100000,
+  "status": "found",
+  "explored": 4,
+  "discovered": 5,
+  "length": 4,
+  "trace": [
+    "Buyer ! Desk order",
+    "Desk ? Buyer order",
+    "Desk ! Courier ticket",
+    "Desk ! Courier route"
+  ],
+  "queues": {
+    "Desk->Courier": [
+      "ticket",
+      "route"
+    ]
+  },
+  "cursors": {
+    "Buyer": 1,
+    "Desk": 3,
+    "Courier": 0
+  }
+}

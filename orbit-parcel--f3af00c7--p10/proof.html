@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星核分野 · 反证题纸</title><link rel="stylesheet" href="style.css">
+<style>
+body{margin:0 auto;padding:24px 16px;max-width:700px}nav{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}h1{font-size:32px;border-top:2px solid;padding-top:15px}.caption{margin:10px 0 15px}article{border-top:1px solid var(--line);padding-top:9px}article .witness{print-color-adjust:exact;-webkit-print-color-adjust:exact}.proof-leaf .conclusion{font-size:16px}
+@page{size:A4;margin:18mm}@media print{nav{display:none}body{padding:0;max-width:none;background:white}.proof-leaf{break-inside:avoid}.proof-leaf:not(:last-child){break-after:page}.proof-leaf .witness{width:88mm}}
+</style>
+<nav><a href="index.html">返回星图</a><button id="print" hidden>打印反证题纸</button></nav><h1>星核分野 ／ 反证题纸</h1><p id="caption" class="caption"></p><section id="sheets"></section>
+<script src="engine.js"></script><script src="levels.js"></script><script src="view.js"></script><script>
+'use strict';
+function openProof(){
+  const query=new URLSearchParams(location.search),p=Levels.find(v=>v.id===query.get('id'));
+  if(!p)return false;
+  const raw=query.get('marks')||'',seeds=Orbit.base(p);
+  if(raw.length!==seeds.length||!/^[A-Z.]+$/.test(raw))return false;
+  const a=[...raw].map(v=>v==='.'?-1:v.charCodeAt(0)-65);
+  if(!a.every((k,i)=>k<p.cores.length&&(seeds[i]<0||seeds[i]===k)&&(k<0||a[Orbit.partner(p,i,k)]===k)))return false;
+  const h=Orbit.hint(p,a),proof=h.proofs?.find(q=>Orbit.letter(q.k)===query.get('core'));
+  if(!proof)return false;
+  document.getElementById('caption').textContent=p.name+' · '+h.text+' 本页检验另一种归属 '+Orbit.letter(proof.k)+'。';
+  const leaves=Orbit.proofLeaves(p,a,proof);
+  leaves.forEach((leaf,i)=>drawProof(document.getElementById('sheets'),p,leaf,i+1,leaves.length));
+  const button=document.getElementById('print');button.hidden=false;button.onclick=()=>window.print();return true;
+}
+if(!openProof())document.getElementById('caption').textContent='这份题纸的局面或星核无效。返回星图，重新打开提示中的反证题纸。';
+</script></html>

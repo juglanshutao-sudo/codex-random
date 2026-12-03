@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首幕桌排 · 24 拍原型</title><body style="max-width:44em;margin:2em auto;padding:0 1em;font:16px/1.7 system-ui"><h1>首幕桌排</h1><p>脚边星花伴舞，月牙送台位 3 的小号手（第 7–8 拍），折扇送台位 1 的鼓手（第 13–15 拍）。手先动，所有盘再同时减速。</p><pre id="board" style="white-space:pre-wrap"></pre><div id="keys"></div><button id="again">重排</button><script src="../engine.js"></script><script>
+let state=Supper.start(0),hint="";
+function paint(){document.querySelector("#board").textContent=["第 "+state.beat+" / 24 拍 · "+Supper.station(state.pos)+" · 手中 "+(state.held?Supper.motifs[state.held][1]:"空"),...state.plates.map((p,i)=>Supper.station(i)+" "+Supper.motifs[p.id].join(" ").split("#")[0]+" · "+({rod:"在杆",fed:"已送",hand:"在手",broken:"碎盘"}[p.where])+" · 转速 "+p.speed+" · 倾 "+p.lean+"/"+p.grace),hint||state.line,state.ended?Supper.curtain(state).title+" · "+Supper.score(state)+" 分":""].join("\n");}
+for(const a of Supper.actions){const b=document.createElement("button");b.style.padding="8px";b.textContent=Supper.labels[a];b.onclick=()=>{const r=Supper.step(state,a);state=r.state;hint=r.message;paint()};document.querySelector("#keys").append(b)}
+document.querySelector("#again").onclick=()=>{state=Supper.start(0);hint="";paint()};paint()
+</script></body></html>

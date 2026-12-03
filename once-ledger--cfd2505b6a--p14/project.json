@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P14",
+  "slot": "P14",
+  "slug": "once-ledger",
+  "title": "只交一次",
+  "category": "G",
+  "category_name": "语言与证明系统",
+  "core_mechanism": "在直觉主义线性证明项上核验张量的上下文不交分割、局部绑定核销与持久规则复用；从声明有界合成后独立重建推导或守恒反证。多原子反证用精确有理消元发现，核验器逐条重算整数权重。",
+  "keywords": [
+    "线性逻辑",
+    "张量",
+    "线性蕴含",
+    "上下文分割",
+    "证明项",
+    "证书重放",
+    "整数守恒见证"
+  ],
+  "status": "已通过独立复验",
+  "version": "3.0.0",
+  "run": "python3 ledger.py check examples/counter.once",
+  "demo": "demo.py",
+  "verify": "python3 -m unittest discover -s tests -v",
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+  "showcase": {
+    "outcome": "两种票券以 2 换 3 的规则产生组合守恒量，可重验库存 6 与目标 4 不相等的反证。",
+    "evidence": "evidence/exchange-ratio.json",
+    "preview": "evidence/v3-demo.txt",
+    "limit": "有界搜证遇到 UNKNOWN 时仍无结论。",
+    "exploratory": false,
+    "demand_supported": false
+  }
+}

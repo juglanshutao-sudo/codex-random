@@ -1,0 +1,7 @@
+scikit-learn 1.8.0, vendored liac-arff 2.4.0
+DENSE ordinals=False [[0.0, 'west', 0], [None, 'east', 3], [0.0, 'west', 0]]
+DENSE ordinals=True [[0.0, 0, 0], [None, 1, 3], [0.0, 0, 0]]
+LOD ordinals=False [{0: 0.0, 1: 'west'}, {0: None, 1: 'east', 2: 3}, {}]
+LOD ordinals=True [{0: 0.0, 1: 0}, {0: None, 1: 1, 2: 3}, {}]
+COO ordinals=False ([0.0, 'west', None, 'east', 3], [0, 0, 1, 1, 1], [0, 1, 0, 1, 2])
+COO ordinals=True ([0.0, 0, None, 1, 3], [0, 0, 1, 1, 1], [0, 1, 0, 1, 2])

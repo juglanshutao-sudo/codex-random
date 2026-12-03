@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P04",
+  "slot": "P04",
+  "name": "Fin Tip Ledger",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261202-5fb1bc7f/P04/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1505,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "传热数值研究者",
+  "main_user_action": "选择长宽、换热系数和网格判定尖端近似误差",
+  "core_mechanism": "绝热尖端和修正长度法对流尖端解析及有限体积平衡对照",
+  "inputs_outputs": "尺寸、材料和对流→基部热流、误差和收敛数据",
+  "distinct_from_related_projects": [
+    "与建筑热账本不同，分析有限翅片边界近似误差"
+  ],
+  "project_path": "fin-tip-ledger--5fb1bc7f--p04",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.932744+00:00"
+}

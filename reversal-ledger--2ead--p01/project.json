@@ -1,0 +1,18 @@
+{
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P01",
+  "slot": "P01",
+  "title": "回转称量台",
+  "category": "F",
+  "owner": "/root/p01",
+  "run": "python -B ledger.py examples/one-hole.json --nonnegative",
+  "demo": "evidence/v3/one-hole.json",
+  "review": "reviews/README.md",
+  "status": "研究已复验",
+  "version": "V3",
+  "core_mechanism": "从正饱和出发，降至 r 后升至 h。双稳继电元上下阈值为 u、l，且 l<u；由饱和差得到 D(r,h)=Σ[l≥r 且 u>h]w，再对这个离散尾和取混合差，获得每个权重。独立逐步翻转引擎重放留出嵌套路径。",
+  "inputs_outputs": "整数阈值网格、权重或反转观测、留出驱动 → 反演权重三角表、不可测单元、预测和逐点误差。",
+  "research_verdict": "在声明的离散模型或有限实验范围内获得支持",
+  "directory": "reversal-ledger--2ead--p01",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552"
+}

@@ -1,0 +1,6 @@
+greedy / 9 operations / fixed max_open=1
++0 zones=2 accepted=8 refused=1 copied=0  first failure at step 8: {"code": "capacity", "needed": 2, "outside_available": 0, "victim": 0}
++1 zones=3 accepted=9 refused=0 copied=2  all operations accepted
++2 zones=4 accepted=9 refused=0 copied=2  all operations accepted
++3 zones=5 accepted=9 refused=0 copied=2  all operations accepted
+minimum passing extra zones: 1

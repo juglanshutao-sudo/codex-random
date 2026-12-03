@@ -1,0 +1,28 @@
+direct file launch: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/lark-art-v1/comma-tide--4870ed28--p10/index.html
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /player.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /cues.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /audio/comma-tide.flac HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /audio/drift.flac HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /audio/mooring.flac HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /audio/weft.flac HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 11:02:45] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 11:02:45] "GET /favicon.ico HTTP/1.1" 404 -
+stdlib HTTP, requested second cue 20.80s {'time': 0.635031, 'ready': 4, 'seekable': [[0, 0]], 'display': '序 · 标桩'}
+Range HTTP seekable [[0, 43.96]]
+cue 1 {'t': 11.564352, 'cue': 'I · 引潮', 'cents': 'C\u3000+21.5 ¢', 'src': 'comma-tide.flac'}
+cue 2 {'t': 21.080646, 'cue': 'II · 折帆', 'cents': 'C\u3000+43.0 ¢', 'src': 'comma-tide.flac'}
+cue 3 {'t': 32.036193, 'cue': 'III · 满汐', 'cents': 'C\u3000+64.5 ¢', 'src': 'comma-tide.flac'}
+cue 4 {'t': 36.333747, 'cue': 'IV · 解缆', 'cents': 'C\u3000+61.7 ¢', 'src': 'comma-tide.flac'}
+switch 漂移簧管 drift.flac -0.084 s
+switch 回归簧管 mooring.flac 0.0 s
+switch 弦与敲壳 weft.flac 0.008 s
+switch 合奏 comma-tide.flac 0.0 s
+restart via keyboard Home 0:00 width 390 errors []
+sample rate, duration, residual 24000 43.96 0
+FFT excerpt 11.6 reed fundamentals 259.2 256.0 beat Hz 3.2
+FFT excerpt 21.2 reed fundamentals 262.45 256.0 beat Hz 6.45
+FFT excerpt 32.1 reed fundamentals 265.7 256.0 beat Hz 9.7
+FFT excerpt 40.9 reed fundamentals 256.0 256.0 beat Hz 0.0

@@ -1,0 +1,120 @@
+{
+  "schema": "ssd-batchwater/1",
+  "case_id": "synthetic-audit-edges",
+  "mass_unit": "kg",
+  "moisture_basis": "total_water_over_oven_dry",
+  "absorption_basis": "absorbed_water_over_oven_dry",
+  "max_sample_age_minutes": 30,
+  "recipes": [
+    {
+      "id": "R1",
+      "effective_water": "3",
+      "bins": [
+        {
+          "bin": "sand",
+          "ssd_mass": "101",
+          "absorption_pct": "1"
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "initial",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T08:00:00+08:00",
+      "effective_at": "2026-06-12T08:00:00+08:00",
+      "total_moisture_pct": "1"
+    },
+    {
+      "id": "late",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T08:20:00+08:00",
+      "effective_at": "2026-06-12T08:20:00+08:00",
+      "total_moisture_pct": "2",
+      "released_at": "2026-06-12T08:35:00+08:00",
+      "valid_until": "2026-06-12T09:00:00+08:00"
+    },
+    {
+      "id": "late-copy",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T08:20:00+08:00",
+      "effective_at": "2026-06-12T08:20:00+08:00",
+      "total_moisture_pct": "2.00",
+      "released_at": "2026-06-12T08:36:00+08:00",
+      "valid_until": "2026-06-12T09:00:00+08:00"
+    },
+    {
+      "id": "late-disputed",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T08:20:00+08:00",
+      "effective_at": "2026-06-12T08:20:00+08:00",
+      "total_moisture_pct": "3",
+      "released_at": "2026-06-12T08:40:00+08:00",
+      "valid_until": "2026-06-12T09:00:00+08:00"
+    },
+    {
+      "id": "soaked",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T09:00:00+08:00",
+      "effective_at": "2026-06-12T09:00:00+08:00",
+      "total_moisture_pct": "6",
+      "valid_until": "2026-06-12T09:05:00+08:00"
+    },
+    {
+      "id": "drying",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T09:15:00+08:00",
+      "effective_at": "2026-06-12T09:15:00+08:00",
+      "total_moisture_pct": "0"
+    }
+  ],
+  "batches": [
+    {
+      "id": "no-history",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T07:59:59+08:00"
+    },
+    {
+      "id": "at-age-limit",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T08:30:00+08:00"
+    },
+    {
+      "id": "stale-before-release",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T08:30:00.001+08:00"
+    },
+    {
+      "id": "late-arrives",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T08:35:00+08:00"
+    },
+    {
+      "id": "duplicate-agrees",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T08:36:00+08:00"
+    },
+    {
+      "id": "conflict-arrives",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T08:40:00+08:00"
+    },
+    {
+      "id": "negative",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T09:00:00+08:00"
+    },
+    {
+      "id": "expired",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T09:05:00+08:00"
+    },
+    {
+      "id": "recovered-half",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T09:15:00+08:00",
+      "scale": "0.5"
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "selected_pair": [
+    "A",
+    "D"
+  ],
+  "blocks": {
+    "B1": [
+      "A",
+      "B"
+    ],
+    "B2": [
+      "B",
+      "C"
+    ],
+    "B3": [
+      "C",
+      "A"
+    ],
+    "B4": [
+      "D",
+      "E"
+    ],
+    "B5": [
+      "E",
+      "F"
+    ],
+    "B6": [
+      "F",
+      "D"
+    ],
+    "B7": [
+      "A",
+      "D"
+    ]
+  },
+  "cut_certificate": {
+    "pair": [
+      "A",
+      "D"
+    ],
+    "minimum_lost_blocks": 1,
+    "guaranteed_survivable_losses": 0,
+    "cut_blocks": [
+      "B7"
+    ],
+    "reachable_after_cut": [
+      "A",
+      "B",
+      "C"
+    ],
+    "block_disjoint_paths": [
+      {
+        "treatments": [
+          "A",
+          "D"
+        ],
+        "blocks": [
+          "B7"
+        ]
+      }
+    ]
+  },
+  "all_pair_certificates": [
+    {
+      "pair": [
+        "A",
+        "B"
+      ],
+      "minimum_lost_blocks": 2,
+      "guaranteed_survivable_losses": 1,
+      "cut_blocks": [
+        "B1",
+        "B3"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "A",
+            "B"
+          ],
+          "blocks": [
+            "B1"
+          ]
+        },
+        {
+          "treatments": [
+            "A",
+            "C",
+            "B"
+          ],
+          "blocks": [
+            "B3",
+            "B2"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "A",
+        "C"
+      ],
+      "minimum_lost_blocks": 2,
+      "guaranteed_survivable_losses": 1,
+      "cut_blocks": [
+        "B1",
+        "B3"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "D",
+        "E",
+        "F"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "A",
+            "C"
+          ],
+          "blocks": [
+            "B3"
+          ]
+        },
+        {
+          "treatments": [
+            "A",
+            "B",
+            "C"
+          ],
+          "blocks": [
+            "B1",
+            "B2"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "A",
+        "D"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "A",
+            "D"
+          ],
+          "blocks": [
+            "B7"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "A",
+        "E"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "A",
+            "D",
+            "E"
+          ],
+          "blocks": [
+            "B7",
+            "B4"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "A",
+        "F"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "A",
+            "D",
+            "F"
+          ],
+          "blocks": [
+            "B7",
+            "B6"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "B",
+        "C"
+      ],
+      "minimum_lost_blocks": 2,
+      "guaranteed_survivable_losses": 1,
+      "cut_blocks": [
+        "B1",
+        "B2"
+      ],
+      "reachable_after_cut": [
+        "B"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "B",
+            "C"
+          ],
+          "blocks": [
+            "B2"
+          ]
+        },
+        {
+          "treatments": [
+            "B",
+            "A",
+            "C"
+          ],
+          "blocks": [
+            "B1",
+            "B3"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "B",
+        "D"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "B",
+            "A",
+            "D"
+          ],
+          "blocks": [
+            "B1",
+            "B7"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "B",
+        "E"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "B",
+            "A",
+            "D",
+            "E"
+          ],
+          "blocks": [
+            "B1",
+            "B7",
+            "B4"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "B",
+        "F"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "B",
+            "A",
+            "D",
+            "F"
+          ],
+          "blocks": [
+            "B1",
+            "B7",
+            "B6"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "C",
+        "D"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "C",
+            "A",
+            "D"
+          ],
+          "blocks": [
+            "B3",
+            "B7"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "C",
+        "E"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "C",
+            "A",
+            "D",
+            "E"
+          ],
+          "blocks": [
+            "B3",
+            "B7",
+            "B4"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "C",
+        "F"
+      ],
+      "minimum_lost_blocks": 1,
+      "guaranteed_survivable_losses": 0,
+      "cut_blocks": [
+        "B7"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "C",
+            "A",
+            "D",
+            "F"
+          ],
+          "blocks": [
+            "B3",
+            "B7",
+            "B6"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "D",
+        "E"
+      ],
+      "minimum_lost_blocks": 2,
+      "guaranteed_survivable_losses": 1,
+      "cut_blocks": [
+        "B4",
+        "B6"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "D",
+            "E"
+          ],
+          "blocks": [
+            "B4"
+          ]
+        },
+        {
+          "treatments": [
+            "D",
+            "F",
+            "E"
+          ],
+          "blocks": [
+            "B6",
+            "B5"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "D",
+        "F"
+      ],
+      "minimum_lost_blocks": 2,
+      "guaranteed_survivable_losses": 1,
+      "cut_blocks": [
+        "B4",
+        "B6"
+      ],
+      "reachable_after_cut": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "D",
+            "F"
+          ],
+          "blocks": [
+            "B6"
+          ]
+        },
+        {
+          "treatments": [
+            "D",
+            "E",
+            "F"
+          ],
+          "blocks": [
+            "B4",
+            "B5"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "E",
+        "F"
+      ],
+      "minimum_lost_blocks": 2,
+      "guaranteed_survivable_losses": 1,
+      "cut_blocks": [
+        "B4",
+        "B5"
+      ],
+      "reachable_after_cut": [
+        "E"
+      ],
+      "block_disjoint_paths": [
+        {
+          "treatments": [
+            "E",
+            "F"
+          ],
+          "blocks": [
+            "B5"
+          ]
+        },
+        {
+          "treatments": [
+            "E",
+            "D",
+            "F"
+          ],
+          "blocks": [
+            "B4",
+            "B6"
+          ]
+        }
+      ]
+    }
+  ],
+  "design_breakdown_number": 1,
+  "most_vulnerable_pairs": [
+    [
+      "A",
+      "D"
+    ],
+    [
+      "A",
+      "E"
+    ],
+    [
+      "A",
+      "F"
+    ],
+    [
+      "B",
+      "D"
+    ],
+    [
+      "B",
+      "E"
+    ],
+    [
+      "B",
+      "F"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "C",
+      "E"
+    ],
+    [
+      "C",
+      "F"
+    ]
+  ]
+}

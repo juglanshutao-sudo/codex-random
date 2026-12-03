@@ -1,0 +1,82 @@
+{
+  "designs": {
+    "reversal": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "balanced": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "1/2",
+      "new_mix": "1/2",
+      "target_mix": "1/2"
+    },
+    "near_boundary": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "5/8",
+      "target_mix": "1/2"
+    }
+  },
+  "seeds": [
+    173,
+    3121,
+    7001
+  ],
+  "n_per_version": [
+    16,
+    48,
+    128
+  ],
+  "runs_per_seed": 2000,
+  "witness": {
+    "risks": {
+      "old_by_load": [
+        "1/10",
+        "4/5"
+      ],
+      "new_by_load": [
+        "2/11",
+        "8/9"
+      ],
+      "crude": [
+        "5/8",
+        "71/198"
+      ],
+      "standardized": [
+        "9/20",
+        "53/99"
+      ]
+    },
+    "odds_ratios": {
+      "conditional": "2",
+      "standardized": "583/414",
+      "crude": "213/635"
+    },
+    "crude_decomposition": {
+      "conditional": "2",
+      "noncollapsibility": "583/828",
+      "composition": "88182/370205"
+    },
+    "log_terms": [
+      0.6931471805599453,
+      -0.3508259680347674,
+      -1.4346540457084451
+    ],
+    "boundary": {
+      "risk_difference_at_new_mix_zero": "-39/88",
+      "slope": "70/99",
+      "risk_difference_at_new_mix_one": "19/72",
+      "root": "351/560",
+      "region": "interior"
+    }
+  },
+  "phase_grid_step": "1/20"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "vat": "Futernick §4.3 • numerical replay",
+  "profile": {
+    "id": "F83",
+    "fiber_batch": "Original batch code unreported",
+    "additives": "Unreported in the example",
+    "press_dry": "Pressed and dried test rectangle, §4.3"
+  },
+  "trial": {
+    "id": "§4.3 sample",
+    "profile": "F83",
+    "length_cm": 20,
+    "width_cm": 25,
+    "thickness_mm": 0.125,
+    "dry_g": 4
+  },
+  "stock": {
+    "id": "1% w/v example",
+    "profile": "F83",
+    "dry_g_per_ml": 0.01
+  },
+  "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 15,
+    "h": 10,
+    "width_cm": 15,
+    "height_cm": 10,
+    "check_x": {
+      "pixels": 10,
+      "length_cm": 10,
+      "tolerance_cm": 0.01
+    },
+    "check_y": {
+      "pixels": 8,
+      "length_cm": 8,
+      "tolerance_cm": 0.01
+    }
+  },
+  "leaves": [
+    {
+      "id": "150 cm² loss",
+      "mask": "masks/literature.pbm",
+      "target_mm": 0.17,
+      "profile": "F83",
+      "review": {
+        "by": "Computational replay",
+        "note": "Artificial all-loss aperture reproduces the published area. No historical mask survives in this dataset."
+      }
+    }
+  ],
+  "layout_note": "Single computational aperture reconstructing the paper's numerical example."
+}

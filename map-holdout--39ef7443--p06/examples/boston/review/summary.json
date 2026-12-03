@@ -1,0 +1,41 @@
+{
+  "annotation": "9e8b16102ca3f159",
+  "image": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9s161b03w/full/full/0/default.jpg",
+  "selector": {
+    "type": "SvgSelector",
+    "value": "<svg width=\"2589\" height=\"4088\"><polygon points=\"0,0 2589,0 2589,4088 0,4088\" /></svg>"
+  },
+  "source_transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "model": "first-order affine",
+  "projection": {
+    "method": "WGS84 local topocentric East/North",
+    "origin": [
+      -71.06,
+      42.36
+    ],
+    "height_m": 0,
+    "max_chord_m": 100000
+  },
+  "controls": 8,
+  "full_rank": 3,
+  "full_singular_ratio": 0.31152519921919847,
+  "rank_cutoff": 1e-08,
+  "valid_holdouts": 8,
+  "fit_rmse_m": 7.045846942475732,
+  "held_rmse_m": 10.69548444962189,
+  "same_subset_fit_rmse_m": 7.045846942475732,
+  "geojson_vectors": 8,
+  "neighborhood": {
+    "radius_px": 150.0,
+    "valid_anchors": 8,
+    "total_anchors": 8,
+    "anchor_rmse_m": 8.926231543745132,
+    "geojson_vectors": 8
+  },
+  "input_sha256": "1c3a309b647f14265982817a1bb07f4dea96f48375c59330e5202705e0d17937"
+}

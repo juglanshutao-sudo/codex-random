@@ -1,0 +1,26 @@
+{
+  "seconds": 20,
+  "rate": 48000,
+  "anchors": [
+    {
+      "frame": 288000,
+      "source": "01-braid",
+      "sha256_pcm": "b1bb94a8a2fd6a8a2e40dcb9f48fece24fc56e279ca4a348bc9babbe54fceba5"
+    },
+    {
+      "frame": 672000,
+      "source": "04-wood",
+      "sha256_pcm": "642324713e65855995f7e23cb863b491cc9b95291231c92d4b76d97bf91b87e2"
+    }
+  ],
+  "scenes": {
+    "A": {
+      "peak_pcm": 14974,
+      "subtraction_max_error": 0
+    },
+    "B": {
+      "peak_pcm": 14932,
+      "subtraction_max_error": 0
+    }
+  }
+}

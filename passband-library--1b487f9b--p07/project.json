@@ -1,0 +1,21 @@
+{
+  "title": "光谱过带台",
+  "category": "C",
+  "core_mechanism": "源带与高斯或分段线性目标响应的交叠积分，按有效源测量归一并列示逐项贡献、区间并集覆盖",
+  "project_id": "20261202-1b487f9b-P07",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "/root/p07",
+  "keywords": [
+    "ENVI谱库",
+    "FWHM",
+    "遥感",
+    "波段积分",
+    "光谱重采样"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python3 passband.py examples/teaching.hdr --response-curves examples/asymmetric-response.csv",
+  "demo": "examples/curve-demo.json",
+  "review": "reviews/README.md",
+  "validated_source_commit": "68f1330fbf4bca44b83967572bdfdc9a350f0957"
+}

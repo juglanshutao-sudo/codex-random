@@ -1,0 +1,122 @@
+{
+  "input": [
+    {
+      "codec_name": "cdgraphics",
+      "width": 300,
+      "height": 216,
+      "time_base": "1/300",
+      "duration": "16.000000"
+    }
+  ],
+  "input_sha256": "656d4ec9c1b15012793b212e87ad27e8f29722d7311a829c36fca5a08932c269",
+  "command_count": 1386,
+  "samples": [
+    {
+      "target_packet": 1350,
+      "ffmpeg_pts": 1229,
+      "total_pixels": 55296,
+      "different_rgb_pixels": 0,
+      "ours_rgb": "ac4018e064cfa2a572a729d5a96f681acd2735b43f08cd3ea6167b9349e7696a",
+      "ffmpeg_rgb": "ac4018e064cfa2a572a729d5a96f681acd2735b43f08cd3ea6167b9349e7696a"
+    },
+    {
+      "target_packet": 2070,
+      "ffmpeg_pts": 2070,
+      "total_pixels": 55296,
+      "different_rgb_pixels": 5484,
+      "ours_rgb": "44dbbff65a20e5470cd56cba4af38bc7bb6096679576347aea821b44c536950e",
+      "ffmpeg_rgb": "13d5f465c2a588ac2350105b95810d2d6b95a850a23c7323b46c9ce788ed952b"
+    },
+    {
+      "target_packet": 2090,
+      "ffmpeg_pts": 2090,
+      "total_pixels": 55296,
+      "different_rgb_pixels": 4536,
+      "ours_rgb": "db88ccc1e04e59666adbd331a86e5db26b08d929a47acffdc3104409b759eb17",
+      "ffmpeg_rgb": "8c5d71bfd348c2f509fa6593fa9dd5a73b89e7e641729c6174dcb018112f0ac2"
+    },
+    {
+      "target_packet": 2170,
+      "ffmpeg_pts": 2170,
+      "total_pixels": 55296,
+      "different_rgb_pixels": 3456,
+      "ours_rgb": "97c43ce23f50f6403157e5c8d99bbc98de554378318561226bf6201b34817f50",
+      "ffmpeg_rgb": "f0bb6b3b3741e93e9934e03aa6472c9d73938c53376d65fd5513acd5579ca577"
+    },
+    {
+      "target_packet": 3750,
+      "ffmpeg_pts": 3627,
+      "total_pixels": 55296,
+      "different_rgb_pixels": 0,
+      "ours_rgb": "f2eeeca90c9531931b57ae4fe6dfb5c3a5adbae79fb6be8c6981e0f657985c0d",
+      "ffmpeg_rgb": "f2eeeca90c9531931b57ae4fe6dfb5c3a5adbae79fb6be8c6981e0f657985c0d"
+    },
+    {
+      "target_packet": 4580,
+      "ffmpeg_pts": 4580,
+      "total_pixels": 55296,
+      "different_rgb_pixels": 0,
+      "ours_rgb": "adf17281070f6002d53e134da5019b3024fb7c6b974557163c888f4811d77bb9",
+      "ffmpeg_rgb": "adf17281070f6002d53e134da5019b3024fb7c6b974557163c888f4811d77bb9"
+    }
+  ],
+  "mp4": [
+    {
+      "codec_name": "h264",
+      "width": 576,
+      "height": 384,
+      "time_base": "1/15360",
+      "duration": "16.000000",
+      "nb_frames": "240"
+    },
+    {
+      "codec_name": "aac",
+      "time_base": "1/22050",
+      "duration": "16.000000",
+      "nb_frames": "346"
+    }
+  ],
+  "diagnostics": [
+    {
+      "packet": 0,
+      "seconds": "0.000000",
+      "byte": 0,
+      "instruction": "MemoryPreset",
+      "status": "ok",
+      "detail": "index=1"
+    },
+    {
+      "packet": 2,
+      "seconds": "0.006667",
+      "byte": 48,
+      "instruction": "Unknown",
+      "status": "warning",
+      "detail": "instruction=45"
+    },
+    {
+      "packet": 3,
+      "seconds": "0.010000",
+      "byte": 72,
+      "instruction": "TileBlock",
+      "status": "warning",
+      "detail": "row=18 col=50 channel=0 indices=0,1 outside VRAM"
+    },
+    {
+      "packet": 4,
+      "seconds": "0.013333",
+      "byte": 96,
+      "instruction": "ScrollPreset",
+      "status": "warning",
+      "detail": "coarse=3,0 offset=0,0 fill=3 reserved scroll value"
+    },
+    {
+      "packet": 5,
+      "seconds": "0.016667",
+      "byte": 120,
+      "instruction": "BorderPreset",
+      "status": "ok",
+      "detail": "index=2"
+    }
+  ],
+  "truncated": "phosphor: invalid track length 145: 6 full packets plus 1 trailing bytes"
+}

@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P10",
+  "title": "Pallet Contents Replay",
+  "category": "C",
+  "core_mechanism": "Reconstruct EPCIS parent-child edges at event-time cutoffs and compare serialized pallet paths, tracing every visible membership change to recorded events.",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 -B compare.py examples/repack-shift.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --from 2024-01-02T08:00:00Z --to 2024-01-02T14:00:00Z --format csv",
+  "demo": "examples/repack-difference.json",
+  "review": "reviews/README.md",
+  "validated_source_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+  "independent_review": {
+    "frozen_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      {
+        "reviewer": "/root/data_review",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
+}

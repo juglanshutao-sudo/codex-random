@@ -1,0 +1,131 @@
+Grammar
+
+    0 $accept: S $end
+
+    1 S: A B C
+
+    2 A: a
+
+    3 B: %empty
+    4  | b
+
+    5 C: D
+
+    6 D: %empty
+    7  | c
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    a (258) 2
+    b (259) 4
+    c (260) 7
+
+
+Nonterminals, with rules where they appear
+
+    $accept (6)
+        on left: 0
+    S (7)
+        on left: 1
+        on right: 0
+    A (8)
+        on left: 2
+        on right: 1
+    B (9)
+        on left: 3 4
+        on right: 1
+    C (10)
+        on left: 5
+        on right: 1
+    D (11)
+        on left: 6 7
+        on right: 5
+
+
+State 0
+
+    0 $accept: . S $end
+
+    a  shift, and go to state 1
+
+    S  go to state 2
+    A  go to state 3
+
+
+State 1
+
+    2 A: a .  [$end, b, c]
+
+    $end  reduce using rule 2 (A)
+    b     reduce using rule 2 (A)
+    c     reduce using rule 2 (A)
+
+
+State 2
+
+    0 $accept: S . $end
+
+    $end  shift, and go to state 4
+
+
+State 3
+
+    1 S: A . B C
+
+    b  shift, and go to state 5
+
+    $end  reduce using rule 3 (B)
+    c     reduce using rule 3 (B)
+
+    B  go to state 6
+
+
+State 4
+
+    0 $accept: S $end .
+
+    $default  accept
+
+
+State 5
+
+    4 B: b .  [$end, c]
+
+    $end  reduce using rule 4 (B)
+    c     reduce using rule 4 (B)
+
+
+State 6
+
+    1 S: A B . C
+
+    c  shift, and go to state 7
+
+    $end  reduce using rule 6 (D)
+
+    C  go to state 8
+    D  go to state 9
+
+
+State 7
+
+    7 D: c .  [$end]
+
+    $end  reduce using rule 7 (D)
+
+
+State 8
+
+    1 S: A B C .  [$end]
+
+    $end  reduce using rule 1 (S)
+
+
+State 9
+
+    5 C: D .  [$end]
+
+    $end  reduce using rule 5 (C)

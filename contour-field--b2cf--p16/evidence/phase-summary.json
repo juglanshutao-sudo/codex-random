@@ -1,0 +1,88 @@
+{
+  "texture_size": 24,
+  "half_range": 6,
+  "viewport_span": 104.0,
+  "phase_divisions_per_axis": 8,
+  "phase_indices": "(ix,iy), right and up in eighths of one texel",
+  "phase_count": 64,
+  "center_open_count": 13,
+  "center_filled_count": 51,
+  "window_open_count": 40,
+  "window_filled_count": 24,
+  "tip_best": 0.4512195121951237,
+  "tip_best_indices": [
+    [
+      1,
+      6
+    ]
+  ],
+  "tip_worst": 3.86944444444444,
+  "tip_worst_indices": [
+    [
+      4,
+      3
+    ]
+  ],
+  "cases": {
+    "origin": {
+      "ix": 0,
+      "iy": 0,
+      "phase_x": 0.0,
+      "phase_y": 0.0,
+      "xmin": -2.0,
+      "ymin": -1.0,
+      "center_decode": 0.29112426035503347,
+      "center_open": false,
+      "window_min": -0.0705882352941174,
+      "window_open": true,
+      "minimum_at_x": 73.83333333333333,
+      "minimum_at_y": 14.166666666666671,
+      "tip_retreat": 1.0316091954022966,
+      "window_negative_region": {
+        "centroid_x": 73.83809213789682,
+        "centroid_y": 14.296347966269842,
+        "offset_world": 1.7113282583548153,
+        "area_world2": 0.06008148193359375,
+        "window_samples_per_axis": 512
+      }
+    },
+    "open": {
+      "ix": 0,
+      "iy": 3,
+      "phase_x": 0.0,
+      "phase_y": 0.375,
+      "xmin": -2.0,
+      "ymin": 0.625,
+      "center_decode": -1.3396449704141942,
+      "center_open": true,
+      "window_min": -1.6705882352941177,
+      "window_open": true,
+      "minimum_at_x": 73.83333333333333,
+      "minimum_at_y": 15.791666666666671,
+      "tip_retreat": 1.1588541666666714,
+      "window_negative_region": {
+        "centroid_x": 73.913632760721,
+        "centroid_y": 15.886967896808892,
+        "offset_world": 0.14225173592080043,
+        "area_world2": 7.0507049560546875,
+        "window_samples_per_axis": 512
+      }
+    },
+    "sealed": {
+      "ix": 4,
+      "iy": 7,
+      "phase_x": 0.5,
+      "phase_y": 0.875,
+      "xmin": 0.16666666666666652,
+      "ymin": 2.7916666666666665,
+      "center_decode": 1.0241211277410378,
+      "center_open": false,
+      "window_min": 0.7438914027149308,
+      "window_open": false,
+      "minimum_at_x": 76.5,
+      "minimum_at_y": 17.95833333333334,
+      "tip_retreat": 3.739942528735625,
+      "window_negative_region": null
+    }
+  }
+}

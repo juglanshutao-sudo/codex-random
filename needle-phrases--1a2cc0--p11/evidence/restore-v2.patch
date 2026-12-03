@@ -1,0 +1,204 @@
+--- app.js
++++ app.js
+@@ -8,24 +8,8 @@
+ function option(value,label){return new Option(label,String(value));}
+ D.presets.forEach((p,i)=>$("preset").add(option(i,p.name)));
+ const custom=option("edited","Edited score");$("preset").add(custom);
+-function tickName(t){return t===16 ? "End of bar" : "Beat "+(1+Math.floor(t/4))+[""," e"," &"," a"][t%4];}
+-function timeSlots(){
+-  const timing=D.times(score), control=$("time");
+-  const low=selected===0?0:selected===8?16:timing[selected-1]+1;
+-  const high=selected===0?0:selected===8?16:timing[selected+1]-1;
+-  control.replaceChildren();
+-  for(let t=low;t<=high;t++) control.add(option(t,tickName(t)));
+-  control.value=timing[selected];control.disabled=low===high;
+-}
+-function retime(tick){
+-  const timing=Array.from(D.times(score));
+-  if(selected===0||selected===8||tick<=timing[selected-1]||tick>=timing[selected+1]) return;
+-  timing[selected]=tick;
+-  score.version=2;score.timing=timing;commit();
+-  message("Point "+(selected+1)+" moved to "+tickName(tick)+".");
+-}
+-$("time").onchange=()=>{if(validFields())retime(+$("time").value);};
+-
++const beats=["1","1 &","2","2 &","3","3 &","4","4 &","End"];
++beats.forEach((b,k)=>$("point").add(option(k,b==="End"?"End of bar":"Beat "+b)));
+ for(let i=0;i<16;i++){
+   const pad=document.createElement("button");pad.type="button";pad.textContent=["1","e","+","a"][i%4];
+   if(i%4===0)pad.textContent=String(1+(i>>2));
+@@ -35,12 +19,11 @@
+ }
+ let restored=false;
+ try{const s=localStorage.getItem(storageKey);if(s){score=D.check(JSON.parse(s));restored=true;}}catch{}
+-function presetMatch(){return D.presets.findIndex(p=>p.name===score.name&&p.bpm===score.bpm&&p.gates===score.gates&&D.times(p).every((v,i)=>v===D.times(score)[i])&&p.positions.every((v,i)=>v===score.positions[i]));}
++function presetMatch(){return D.presets.findIndex(p=>p.name===score.name&&p.bpm===score.bpm&&p.gates===score.gates&&p.positions.every((v,i)=>v===score.positions[i]));}
+ function refreshGraph(){
+   width=Math.max(210,Math.round($("plot").getBoundingClientRect().width));
+   $("plot").innerHTML=N.drawing(score,width,selected);
+-  $("point").replaceChildren(...D.times(score).map((t,k)=>option(k,"P"+(k+1)+" · "+tickName(t))));
+-  $("point").value=selected;timeSlots();
++  $("point").value=selected;
+   $("position").value=score.positions[selected];
+   const diff=selected===8 ? null : score.positions[selected+1]-score.positions[selected];
+   $("direction").textContent=diff===null?"End of bar":diff===0?"— Hold":(diff>0?"↗ Push ":"↘ Pull ")+Math.abs(diff).toFixed(1)+"%";
+@@ -117,8 +100,7 @@
+ function hit(e,start){
+   const rect=$("plot").getBoundingClientRect(),g=N.geometry(width);
+   const x=(e.clientX-rect.left)*width/rect.width,y=(e.clientY-rect.top)*260/rect.height;
+-  if(start){if(y<g.top-12||y>g.bottom+12)return false;const tick=(x-g.left)*16/(g.right-g.left);
+-    const times=D.times(score);selected=times.reduce((best,t,i)=>Math.abs(t-tick)<Math.abs(times[best]-tick)?i:best,0);}
++  if(start){if(y<g.top-12||y>g.bottom+12)return false;selected=Math.min(8,Math.max(0,Math.round((x-g.left)*8/(g.right-g.left))));}
+   const pos=Math.round(Math.max(0,Math.min(100,100*(g.bottom-y)/(g.bottom-g.top))));
+   score.positions[selected]=pos;commit();return true;
+ }
+@@ -127,13 +109,9 @@
+ $("plot").onlostpointercapture=()=>{if(dragging){dragging=false;message("Keyframe set to "+score.positions[selected]+"%.");}};
+ $("plot").onkeydown=e=>{
+   if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)||!validFields())return;
+-  e.preventDefault();
+-  if(e.altKey && (e.key==="ArrowLeft"||e.key==="ArrowRight")){
+-    retime(D.times(score)[selected]+(e.key==="ArrowRight"?1:-1));return;
+-  }
+-  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){selected=Math.max(0,Math.min(8,selected+(e.key==="ArrowLeft"?-1:1)));refreshGraph();}
++  e.preventDefault();if(e.key==="ArrowLeft"||e.key==="ArrowRight"){selected=Math.max(0,Math.min(8,selected+(e.key==="ArrowLeft"?-1:1)));refreshGraph();}
+   else{score.positions[selected]=Math.max(0,Math.min(100,score.positions[selected]+(e.key==="ArrowUp"?1:-1)*(e.shiftKey?10:1)));commit();}
+-  message(tickName(D.times(score)[selected])+" · "+score.positions[selected]+"%.");
++  message((selected===8?"End":"Beat "+beats[selected])+" · "+score.positions[selected]+"%.");
+ };
+ function download(filename,data,mime){
+   const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
+@@ -159,7 +137,6 @@
+     if(file.size>100000)throw Error("Score exceeds 100 kB.");
+     const incoming=D.check(JSON.parse(await file.text()));
+     score={version:incoming.version,name:incoming.name,source:incoming.source,bpm:incoming.bpm,positions:incoming.positions.slice(),gates:incoming.gates};
+-    if(incoming.version===2) score.timing=incoming.timing.slice();
+     selected=2;commit();message("Opened "+score.name+".");
+   }catch(e){message("Could not open score. "+e.message,true);}
+   $("file").value="";
+--- dsp.js
++++ dsp.js
+@@ -8,36 +8,13 @@
+     ["Open pendulum", [8,76,8,76,8,76,8,76,8], "1111111111111111"],
+     ["Copper stencil", [8,76,8,76,8,76,8,76,8], "1100110011001100"]
+   ].map(([name, positions, gates]) => ({version:1, name, source:"wax-syllable-1", bpm:96, positions, gates}));
+-  presets.push({...presets[1],version:2,name:"Afterbeat hinge",timing:[0,3,4,6,8,10,12,14,16]});
+-  const even = Object.freeze([0,2,4,6,8,10,12,14,16]);
+-  function times(score) { return score.version===1 ? even : score.timing; }
+   function check(score) {
+-    if (!score || ![1,2].includes(score.version) || score.source !== "wax-syllable-1") throw Error("Use a version 1 or 2 Wax syllable score.");
+-    if(score.version===2){
+-      const t=score.timing;
+-      if(!Array.isArray(t)||t.length!==9||t[0]!==0||t[8]!==16||
+-        !t.every((v,k)=>Number.isInteger(v)&&(k===0||v>t[k-1]))) {
+-        throw Error("Use nine strictly increasing sixteenth-note times from 0 to 16.");
+-      }
+-    }
++    if (!score || score.version !== 1 || score.source !== "wax-syllable-1") throw Error("Use a version 1 Wax syllable score.");
+     if (typeof score.name !== "string" || !score.name.trim() || score.name.length > 64) throw Error("Give the phrase a name of 1–64 characters.");
+     if (!Number.isInteger(score.bpm) || score.bpm < 45 || score.bpm > 180) throw Error("Tempo must be a whole number from 45 to 180 BPM.");
+     if (!Array.isArray(score.positions) || score.positions.length !== 9 || !score.positions.every(n => Number.isFinite(n) && n >= 0 && n <= 100)) throw Error("Use nine source positions between 0 and 100 percent.");
+     if (typeof score.gates !== "string" || !/^[01]{16}$/.test(score.gates)) throw Error("The fader needs sixteen open or closed steps.");
+     return score;
+-  }
+-  function segmentAt(timing, tick) {
+-    let segment=0;
+-    while(segment<7 && tick>=timing[segment+1]) segment++;
+-    return segment;
+-  }
+-  function interpolate(positions,timing,segment,tick) {
+-    const fraction=(tick-timing[segment])/(timing[segment+1]-timing[segment]);
+-    return positions[segment]+(positions[segment+1]-positions[segment])*fraction;
+-  }
+-  function positionAt(score,tick){
+-    const t=times(score);
+-    return interpolate(score.positions,t,segmentAt(t,tick),tick);
+   }
+   function source() {
+     const samples = new Float32Array(rate);
+@@ -74,9 +51,7 @@
+     const frames = Math.round(sampleRate*240/score.bpm), audio = new Float32Array(frames);
+     const edges = Array.from({length:17}, (_,k)=>Math.ceil(k*frames/16));
+     const positions = score.positions.map(n=>n/100*(input.length-1));
+-    const timing=times(score);
+-    const segments=Array.from({length:16},(_,k)=>segmentAt(timing,k));
+-    const active = [...score.gates].map((g,k)=>g==="1" && positions[segments[k]] !== positions[segments[k]+1]);
++    const active = [...score.gates].map((g,k)=>g==="1" && positions[k>>1] !== positions[(k>>1)+1]);
+     const fadeFrames = Math.round(edgeMs*sampleRate/1000);
+     for (let cell=0;cell<16;) {
+       if (!active[cell]) { cell++; continue; }
+@@ -84,8 +59,8 @@
+       while(cell<16 && active[cell]) cell++;
+       const start=edges[first], end=edges[cell];
+       for(let i=start;i<end;i++) {
+-        const tick=i*16/frames;
+-        const p=interpolate(positions,timing,segments[Math.floor(tick)],tick);
++        const step = i*8/frames, seg=Math.min(7,Math.floor(step));
++        const p = positions[seg]+(positions[seg+1]-positions[seg])*(step-seg);
+         const envelope = fadeFrames ? Math.min(1,(i-start)/fadeFrames,(end-1-i)/fadeFrames) : 1;
+         audio[i]=sampleAt(input,p)*envelope;
+       }
+@@ -102,6 +77,6 @@
+     samples.forEach((v,i)=>dv.setInt16(44+2*i,Math.round(Math.max(-1,Math.min(1,v))*32767),true));
+     return new Uint8Array(buf);
+   }
+-  const api={rate,clone,presets,times,positionAt,source,check,sampleAt,render,wav};
++  const api={rate,clone,presets,source,check,sampleAt,render,wav};
+   if(typeof module!=="undefined" && module.exports) module.exports=api; else root.Needle=api;
+ })(globalThis);
+--- index.html
++++ index.html
+@@ -12,8 +12,8 @@
+ <section class="work">
+ <div class="sectionhead"><div><p class="kicker">MOTION SCORE</p><h2>Read head</h2></div><p class="legend"><i></i> Source position</p></div>
+ <div id="plot" tabindex="0" role="group" aria-label="Motion score. Left or right selects a keyframe. Up or down moves it."></div>
+-<p class="instructions">Drag a point to move the needle. Use ← → to select and ↑ ↓ to adjust. Alt + ← → moves the selected point in time.</p>
+-<div class="controls"><label>Keyframe <select id="point"></select></label><label>Point time<select id="time" aria-label="Point time, sixteenths"></select></label><label>Source position <span><input type="number" id="position" min="0" max="100" step="any" required aria-describedby="position-error"> %</span><small class="field-error" id="position-error" aria-live="polite" hidden></small></label><div class="motion"><span>Next stroke</span><strong id="direction"></strong></div></div>
++<p class="instructions">Drag a point to move the needle. Use ← → to select and ↑ ↓ to adjust.</p>
++<div class="controls"><label>Keyframe <select id="point"></select></label><label>Source position <span><input type="number" id="position" min="0" max="100" step="any" required aria-describedby="position-error"> %</span><small class="field-error" id="position-error" aria-live="polite" hidden></small></label><div class="motion"><span>Next stroke</span><strong id="direction"></strong></div></div>
+ <div class="sectionhead faderhead"><div><p class="kicker">CUT PATTERN</p><h2>Crossfader</h2></div><p class="legend"><i></i> Open <i class="closed-key"></i> Closed</p></div>
+ <div id="pads" aria-label="Sixteenth-note fader switches"></div>
+ <p class="instructions">Each switch opens or closes one sixteenth note.</p>
+--- score.js
++++ score.js
+@@ -1,6 +1,5 @@
+ (function(root) {
+   "use strict";
+-  const dsp=typeof module!=="undefined" && module.exports ? require("./dsp.js") : root.Needle;
+   const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+   function geometry(width) {
+     const left=44,right=width-18,top=27,bottom=183;
+@@ -22,13 +21,12 @@
+       str+=line(x(k),top,x(k),bottom,grid,k%2?1:1.5,k%2?'stroke-dasharray="2,5"':'');
+       if(k%2===0) str+=txt(x(k),15,k===8?'END':'0'+(k/2+1),pale,10,k===8?'end':'middle');
+     }
+-    const timing=dsp.times(score), pointX=k=>x(timing[k]/2);
+-    const points=score.positions.map((p,k)=>pointX(k)+','+y(p)).join(' ');
++    const points=score.positions.map((p,k)=>x(k)+','+y(p)).join(' ');
+     str+='<polygon points="'+left+','+bottom+' '+points+' '+right+','+bottom+'" fill="'+accent+'" opacity=".075"/>';
+     str+='<polyline points="'+points+'" fill="none" stroke="'+accent+'" stroke-width="3" stroke-linejoin="round"/>';
+     score.positions.forEach((p,k)=>{
+-      if(k===selected) str+='<circle cx="'+pointX(k)+'" cy="'+y(p)+'" r="10" fill="none" stroke="'+pale+'" stroke-width="1.5"/>';
+-      str+='<circle cx="'+pointX(k)+'" cy="'+y(p)+'" r="4.3" fill="'+(k===selected?pale:accent)+'" stroke="'+black+'" stroke-width="1.4"/>';
++      if(k===selected) str+='<circle cx="'+x(k)+'" cy="'+y(p)+'" r="10" fill="none" stroke="'+pale+'" stroke-width="1.5"/>';
++      str+='<circle cx="'+x(k)+'" cy="'+y(p)+'" r="4.3" fill="'+(k===selected?pale:accent)+'" stroke="'+black+'" stroke-width="1.4"/>';
+     });
+     str+=txt(left,207,'FADER',pale,10);
+     [...score.gates].forEach((g,k)=>{
+@@ -73,7 +71,7 @@
+         }
+         blocks++;
+       }
+-      const result=[beat+1,dsp.positionAt(score,beat*4),dsp.positionAt(score,(beat+1)*4),[...score.gates.slice(beat*4,beat*4+4)].filter(g=>g==="1").length];
++      const result=[beat+1,score.positions[beat*2],score.positions[beat*2+2],[...score.gates.slice(beat*4,beat*4+4)].filter(g=>g==="1").length];
+       rows.push(result.concat([Math.sqrt(energy/(end-start)),peak,...bands.map(v=>Math.sqrt(v/blocks))].map(v=>v.toFixed(6))).join(','));
+     }
+     return rows.join('\n')+'\n';
+--- style.css
++++ style.css
+@@ -6,5 +6,3 @@
+ .project-select{min-width:0;max-width:min(50vw,560px)}.project-select select{max-width:100%;text-overflow:ellipsis}.play::before{content:"";display:inline-block;margin-right:9px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}.play.playing::before{border:0;width:8px;height:8px;background:currentColor}input:invalid{border-color:#ae391e;box-shadow:inset 0 -2px #ae391e}@media(max-width:525px){.project-select{max-width:100%}}
+ 
+ .field-error{font:600 12px/1.35 Arial,sans-serif;color:#8b2b14;max-width:25ch}.topline:has(.field-error:not([hidden])){align-items:start}.faderhead .legend .closed-key{background:#d2d0c4;border-color:#76786e}.legend .closed-key{margin-left:3px}@media(max-width:525px){.tempo .field-error{max-width:13ch}}
+-
+-.controls{flex-wrap:wrap}.controls select:disabled{opacity:.68;cursor:default}@media(max-width:525px){.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.controls select{width:100%}.motion strong{margin-top:12px}}

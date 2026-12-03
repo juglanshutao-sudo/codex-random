@@ -1,0 +1,61 @@
+$ python -m unittest discover -s tests -v  test_checked_in_evidence (test_rim.CommandTests.test_checked_in_evidence) ... ok
+test_measured_without_truth_and_invalid_radii (test_rim.CommandTests.test_measured_without_truth_and_invalid_radii) ... ok
+test_classifier_and_refinement (test_rim.GeometryTests.test_classifier_and_refinement) ... ok
+test_disk_and_units (test_rim.GeometryTests.test_disk_and_units) ... ok
+test_penalty_stationarity_and_gain (test_rim.GeometryTests.test_penalty_stationarity_and_gain) ... ok
+test_quadratic_emission_against_line_integral (test_rim.GeometryTests.test_quadratic_emission_against_line_integral) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.262s
+
+OK
+$ python rim.py study /tmp/tmprjnsj4ux/study {
+  "H1": {
+    "32": {
+      "mean_paired_rmse_change": -0.0829590415519627,
+      "improved_trials": 20,
+      "trials": 20,
+      "passed": true
+    },
+    "64": {
+      "mean_paired_rmse_change": -0.10931320201804058,
+      "improved_trials": 20,
+      "trials": 20,
+      "passed": true
+    },
+    "supported": true
+  },
+  "H2": {
+    "32": {
+      "baseline_resolved": 1,
+      "strong_resolved": 0,
+      "trials": 20,
+      "passed": true
+    },
+    "64": {
+      "baseline_resolved": 1,
+      "strong_resolved": 0,
+      "trials": 20,
+      "passed": true
+    },
+    "supported": true
+  }
+} 
+$ python rim.py synth /tmp/tmprjnsj4ux/obs.csv --cells 32 --separation 0 --width 1.35 --noise 0  
+$ python rim.py invert /tmp/tmprjnsj4ux/obs.csv /tmp/tmprjnsj4ux/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 2.776235105222822e-17, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 1.35 0.5423698821238662 0.5422093836072795 0.00029600837137633285 0.00032372183797204973
+$ python rim.py synth /tmp/tmprjnsj4ux/obs.csv --cells 32 --separation 0 --width 0.65 --noise 0  
+$ python rim.py invert /tmp/tmprjnsj4ux/obs.csv /tmp/tmprjnsj4ux/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 6.009380652846381e-18, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.65 0.3321271368499437 0.33183913558115324 0.0008678942231634679 0.0008841306415386113
+$ python rim.py synth /tmp/tmprjnsj4ux/obs.csv --cells 32 --separation 0 --width 0.12 --noise 0  
+$ python rim.py invert /tmp/tmprjnsj4ux/obs.csv /tmp/tmprjnsj4ux/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 2.810573257811611e-18, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.12 0.13411321470314913 0.13441113042330097 -0.00221645126570702 0.00221645126570702
+$ python rim.py synth /tmp/tmprjnsj4ux/obs.csv --cells 32 --separation 0 --width 0.03 --noise 0  
+$ python rim.py invert /tmp/tmprjnsj4ux/obs.csv /tmp/tmprjnsj4ux/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 9.071086184000245e-19, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.03 0.06392157456596254 0.06707475074543355 -0.04700988292059638 0.047009882920596366
+$ python rim.py synth /tmp/tmprjnsj4ux/obs.csv --cells 32 --separation 0 --width 0.01 --noise 0  
+$ python rim.py invert /tmp/tmprjnsj4ux/obs.csv /tmp/tmprjnsj4ux/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 2.42434975903054e-19, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.01 0.018734117598855474 0.03870881758104817 -0.5160245450631462 0.5160245450631461
+$ python rim.py synth /tmp/tmprjnsj4ux/obs.csv --cells 32 --separation 0 --width 0.001 --noise 0  
+$ python rim.py invert /tmp/tmprjnsj4ux/obs.csv /tmp/tmprjnsj4ux/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 1.2655696251674504e-71, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.001 6.141923597370191e-55 0.012238410198970828 -1.0 1.0

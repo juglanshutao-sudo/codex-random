@@ -1,0 +1,99 @@
+    0  539  FDSN:GE_WLF__B_H_Z  7edc67ef
+  539  539  FDSN:GE_WLF__B_H_Z  04d04dba
+ 1078  539  FDSN:GE_WLF__B_H_Z  9c8df5e4
+ 1617  539  FDSN:GE_WLF__B_H_Z  9f5461cb
+ 2156  539  FDSN:GE_WLF__B_H_Z  ee8eb4a1
+ 2695  539  FDSN:GE_WLF__B_H_Z  17932472
+ 3234  539  FDSN:GE_WLF__B_H_Z  0dc2663c
+ 3773  539  FDSN:GE_WLF__B_H_Z  cf28f3d0
+ 4312  539  FDSN:GE_WLF__B_H_Z  e2294ac4
+ 4851  539  FDSN:GE_WLF__B_H_Z  b229a5b1
+ 5390  539  FDSN:GE_WLF__B_H_N  1a19c79e
+ 5929  539  FDSN:GE_WLF__B_H_N  3be87315
+ 6468  539  FDSN:GE_WLF__B_H_N  eea8aeb8
+ 7007  539  FDSN:GE_WLF__B_H_N  8c3589b4
+ 7546  539  FDSN:GE_WLF__B_H_N  ff8528d3
+ 8085  539  FDSN:GE_WLF__B_H_N  c68fd548
+ 8624  539  FDSN:GE_WLF__B_H_N  48b01350
+ 9163  539  FDSN:GE_WLF__B_H_N  4c22db4d
+ 9702  539  FDSN:GE_WLF__B_H_N  554286a6
+10241  539  FDSN:GE_WLF__B_H_N  f37be259
+10780  539  FDSN:GE_WLF__B_H_E  5815b0aa
+11319  539  FDSN:GE_WLF__B_H_E  7b146c95
+11858  539  FDSN:GE_WLF__B_H_E  b436772d
+12397  539  FDSN:GE_WLF__B_H_E  1662f8f0
+12936  539  FDSN:GE_WLF__B_H_E  b5b65ae9
+13475  539  FDSN:GE_WLF__B_H_E  1cb8e58c
+14014  539  FDSN:GE_WLF__B_H_E  cf908fb6
+14553  539  FDSN:GE_WLF__B_H_E  5a30eb34
+15092  539  FDSN:GE_WLF__B_H_E  33112447
+15631 bytes; 29 verified frames; {'FDSN:GE_WLF__B_H_Z': 10, 'FDSN:GE_WLF__B_H_N': 10, 'FDSN:GE_WLF__B_H_E': 9}
+29 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  10 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=1000 ns
+within_tolerance FDSN:GE_WLF__B_H_E data/ge-wlf.ms3@10780 -> data/ge-wlf.ms3@11319 start_utc=2024-05-01T00:00:15.350000000Z end_utc=2024-05-01T00:00:15.350001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N data/ge-wlf.ms3@5390 -> data/ge-wlf.ms3@5929 start_utc=2024-05-01T00:00:04.200000000Z end_utc=2024-05-01T00:00:04.200001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_Z data/ge-wlf.ms3@0 -> data/ge-wlf.ms3@539 start_utc=2024-05-01T00:00:01.150000000Z end_utc=2024-05-01T00:00:01.150001000Z duration_ns=1000 signed_delta_ns=1000
+28 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  9 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=20550001000 ns
+within_tolerance FDSN:GE_WLF__B_H_E demo/scenarios/removed.ms3@10241 -> demo/scenarios/removed.ms3@10780 start_utc=2024-05-01T00:00:15.350000000Z end_utc=2024-05-01T00:00:15.350001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N demo/scenarios/removed.ms3@4851 -> demo/scenarios/removed.ms3@5390 start_utc=2024-05-01T00:00:04.200000000Z end_utc=2024-05-01T00:00:04.200001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_Z demo/scenarios/removed.ms3@0 -> demo/scenarios/removed.ms3@539 start_utc=2024-05-01T00:00:01.150000000Z end_utc=2024-05-01T00:00:01.150001000Z duration_ns=1000 signed_delta_ns=1000
+gap FDSN:GE_WLF__B_H_Z demo/scenarios/removed.ms3@539 -> demo/scenarios/removed.ms3@1078 start_utc=2024-05-01T00:00:22.800001000Z end_utc=2024-05-01T00:00:43.350001000Z duration_ns=20550000000 signed_delta_ns=20550000000
+30 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  11 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  10 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=1000 ns
+within_tolerance FDSN:GE_WLF__B_H_E demo/scenarios/duplicate.ms3@11319 -> demo/scenarios/duplicate.ms3@11858 start_utc=2024-05-01T00:00:15.350000000Z end_utc=2024-05-01T00:00:15.350001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N demo/scenarios/duplicate.ms3@5390 -> demo/scenarios/duplicate.ms3@5929 start_utc=2024-05-01T00:00:04.200000000Z end_utc=2024-05-01T00:00:04.200001000Z duration_ns=1000 signed_delta_ns=1000
+duplicate FDSN:GE_WLF__B_H_N demo/scenarios/duplicate.ms3@7007 -> demo/scenarios/duplicate.ms3@7546 duration_ns=20950000000
+within_tolerance FDSN:GE_WLF__B_H_Z demo/scenarios/duplicate.ms3@0 -> demo/scenarios/duplicate.ms3@539 start_utc=2024-05-01T00:00:01.150000000Z end_utc=2024-05-01T00:00:01.150001000Z duration_ns=1000 signed_delta_ns=1000
+29 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  10 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=1000 ns
+within_tolerance FDSN:GE_WLF__B_H_E demo/scenarios/shuffled.ms3@10780 -> demo/scenarios/shuffled.ms3@11319 start_utc=2024-05-01T00:00:15.350000000Z end_utc=2024-05-01T00:00:15.350001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N demo/scenarios/shuffled.ms3@5390 -> demo/scenarios/shuffled.ms3@5929 start_utc=2024-05-01T00:00:04.200000000Z end_utc=2024-05-01T00:00:04.200001000Z duration_ns=1000 signed_delta_ns=1000
+out_of_order FDSN:GE_WLF__B_H_Z demo/scenarios/shuffled.ms3@1617 -> demo/scenarios/shuffled.ms3@2156 
+within_tolerance FDSN:GE_WLF__B_H_Z demo/scenarios/shuffled.ms3@0 -> demo/scenarios/shuffled.ms3@539 start_utc=2024-05-01T00:00:01.150000000Z end_utc=2024-05-01T00:00:01.150001000Z duration_ns=1000 signed_delta_ns=1000
+29 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  10 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=1000 ns
+within_tolerance FDSN:GE_WLF__B_H_E demo/scenarios/rate.ms3@10780 -> demo/scenarios/rate.ms3@11319 start_utc=2024-05-01T00:00:15.350000000Z end_utc=2024-05-01T00:00:15.350001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N demo/scenarios/rate.ms3@5390 -> demo/scenarios/rate.ms3@5929 start_utc=2024-05-01T00:00:04.200000000Z end_utc=2024-05-01T00:00:04.200001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_Z demo/scenarios/rate.ms3@0 -> demo/scenarios/rate.ms3@539 start_utc=2024-05-01T00:00:01.150000000Z end_utc=2024-05-01T00:00:01.150001000Z duration_ns=1000 signed_delta_ns=1000
+rate_change FDSN:GE_WLF__B_H_Z demo/scenarios/rate.ms3@2695 -> demo/scenarios/rate.ms3@3234 old_period_ns=50000000 new_period_ns=100000000
+rate_change FDSN:GE_WLF__B_H_Z demo/scenarios/rate.ms3@3234 -> demo/scenarios/rate.ms3@3773 old_period_ns=100000000 new_period_ns=50000000
+overlap FDSN:GE_WLF__B_H_Z demo/scenarios/rate.ms3@3234 -> demo/scenarios/rate.ms3@3773 start_utc=2024-05-01T00:02:06.550001000Z end_utc=2024-05-01T00:02:27.350001000Z duration_ns=20800000000 signed_delta_ns=-20800000000
+overlap FDSN:GE_WLF__B_H_Z demo/scenarios/rate.ms3@3234 -> demo/scenarios/rate.ms3@4312 start_utc=2024-05-01T00:02:27.350001000Z end_utc=2024-05-01T00:02:27.550001000Z duration_ns=200000000 signed_delta_ns=-200000000
+29 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  9 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=20550001000 ns
+within_tolerance FDSN:GE_WLF__B_H_E demo/scenarios/bad-crc.ms3@10780 -> demo/scenarios/bad-crc.ms3@11319 start_utc=2024-05-01T00:00:15.350000000Z end_utc=2024-05-01T00:00:15.350001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N demo/scenarios/bad-crc.ms3@5390 -> demo/scenarios/bad-crc.ms3@5929 start_utc=2024-05-01T00:00:04.200000000Z end_utc=2024-05-01T00:00:04.200001000Z duration_ns=1000 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_Z demo/scenarios/bad-crc.ms3@0 -> demo/scenarios/bad-crc.ms3@539 start_utc=2024-05-01T00:00:01.150000000Z end_utc=2024-05-01T00:00:01.150001000Z duration_ns=1000 signed_delta_ns=1000
+gap FDSN:GE_WLF__B_H_Z demo/scenarios/bad-crc.ms3@539 -> demo/scenarios/bad-crc.ms3@1617 start_utc=2024-05-01T00:00:22.800001000Z end_utc=2024-05-01T00:00:43.350001000Z duration_ns=20550000000 signed_delta_ns=20550000000
+excluded demo/scenarios/bad-crc.ms3@1078 crc_mismatch crc=9c8df5e4/57db8e41
+test_capacity (test_review.ReviewRegression.test_capacity) ... ok
+test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) ... ok
+test_cli_bad_input_still_returns_json (test_seamseed.Boundaries.test_cli_bad_input_still_returns_json) ... ok
+test_header_only_fractional_period (test_seamseed.Boundaries.test_header_only_fractional_period) ... ok
+test_invalid_framing_and_semantics (test_seamseed.Boundaries.test_invalid_framing_and_semantics) ... ok
+test_leap_day_leap_second (test_seamseed.Boundaries.test_leap_day_leap_second) ... ok
+test_nested_frontier_and_multiple_files (test_seamseed.Boundaries.test_nested_frontier_and_multiple_files) ... ok
+test_observed_and_jitter (test_seamseed.Boundaries.test_observed_and_jitter) ... ok
+test_removed_duplicate_shuffled_bad_crc_rate (test_seamseed.Boundaries.test_removed_duplicate_shuffled_bad_crc_rate) ... ok
+test_crossing_midnight_witness_and_expected_channel (test_window.WindowCases.test_crossing_midnight_witness_and_expected_channel) ... ok
+test_duplicate_reordering_and_crc_exclusion (test_window.WindowCases.test_duplicate_reordering_and_crc_exclusion) ... ok
+test_empty_whole_leap_day_and_touching_window_edges (test_window.WindowCases.test_empty_whole_leap_day_and_touching_window_edges) ... ok
+test_fractional_boundary_and_csv_cli (test_window.WindowCases.test_fractional_boundary_and_csv_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.227s
+
+OK

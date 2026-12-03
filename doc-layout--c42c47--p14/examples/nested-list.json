@@ -1,0 +1,183 @@
+{
+  "op": "group",
+  "id": "rows",
+  "doc": {
+    "op": "concat",
+    "items": [
+      {
+        "op": "text",
+        "s": "[",
+        "id": "rows/open"
+      },
+      {
+        "op": "nest",
+        "by": 2,
+        "doc": {
+          "op": "concat",
+          "items": [
+            {
+              "op": "softline",
+              "id": "rows/after-open"
+            },
+            {
+              "op": "group",
+              "id": "first",
+              "doc": {
+                "op": "concat",
+                "items": [
+                  {
+                    "op": "text",
+                    "s": "[",
+                    "id": "first/open"
+                  },
+                  {
+                    "op": "nest",
+                    "by": 2,
+                    "doc": {
+                      "op": "concat",
+                      "items": [
+                        {
+                          "op": "softline",
+                          "id": "first/after-open"
+                        },
+                        {
+                          "op": "text",
+                          "s": "2",
+                          "id": "prime2"
+                        },
+                        {
+                          "op": "text",
+                          "s": ",",
+                          "id": "first/comma1"
+                        },
+                        {
+                          "op": "line",
+                          "id": "first/gap1"
+                        },
+                        {
+                          "op": "text",
+                          "s": "3",
+                          "id": "prime3"
+                        },
+                        {
+                          "op": "text",
+                          "s": ",",
+                          "id": "first/comma2"
+                        },
+                        {
+                          "op": "line",
+                          "id": "first/gap2"
+                        },
+                        {
+                          "op": "text",
+                          "s": "5",
+                          "id": "prime5"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "op": "softline",
+                    "id": "first/before-close"
+                  },
+                  {
+                    "op": "text",
+                    "s": "]",
+                    "id": "first/close"
+                  }
+                ]
+              }
+            },
+            {
+              "op": "text",
+              "s": ",",
+              "id": "rows/comma1"
+            },
+            {
+              "op": "line",
+              "id": "rows/gap1"
+            },
+            {
+              "op": "group",
+              "id": "second",
+              "doc": {
+                "op": "concat",
+                "items": [
+                  {
+                    "op": "text",
+                    "s": "[",
+                    "id": "second/open"
+                  },
+                  {
+                    "op": "nest",
+                    "by": 2,
+                    "doc": {
+                      "op": "concat",
+                      "items": [
+                        {
+                          "op": "softline",
+                          "id": "second/after-open"
+                        },
+                        {
+                          "op": "text",
+                          "s": "7",
+                          "id": "prime7"
+                        },
+                        {
+                          "op": "text",
+                          "s": ",",
+                          "id": "second/comma1"
+                        },
+                        {
+                          "op": "line",
+                          "id": "second/gap1"
+                        },
+                        {
+                          "op": "text",
+                          "s": "11",
+                          "id": "prime11"
+                        },
+                        {
+                          "op": "text",
+                          "s": ",",
+                          "id": "second/comma2"
+                        },
+                        {
+                          "op": "line",
+                          "id": "second/gap2"
+                        },
+                        {
+                          "op": "text",
+                          "s": "13",
+                          "id": "prime13"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "op": "softline",
+                    "id": "second/before-close"
+                  },
+                  {
+                    "op": "text",
+                    "s": "]",
+                    "id": "second/close"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "softline",
+        "id": "rows/before-close"
+      },
+      {
+        "op": "text",
+        "s": "]",
+        "id": "rows/close"
+      }
+    ]
+  }
+}

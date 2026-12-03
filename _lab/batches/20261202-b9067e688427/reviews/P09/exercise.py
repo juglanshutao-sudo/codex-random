@@ -1,0 +1,86 @@
+"""Independent reader play through the shipped browser entry point."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import json, sys, threading
+from playwright.sync_api import sync_playwright
+
+root = Path(sys.argv[1])
+class Silent(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Silent,directory=root))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+address=f'http://127.0.0.1:{server.server_port}/'
+with sync_playwright() as driver:
+    browser=driver.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+    page.goto(address)
+    page.locator('#course-name').wait_for()
+    def hit(i): page.locator(f'[data-ball="{i}"]').click()
+    def split(blue,other):
+        page.locator('#dest-blue').select_option(label=blue)
+        page.locator('#dest-other').select_option(label=other)
+        page.locator('#split').click()
+    def snap(label):
+        print(json.dumps(dict(label=label,score=page.locator('#score').inner_text(),strokes=page.locator('#strokes').inner_text(),note=page.locator('#note').inner_text(),control=page.locator('#controls').inner_text(),focused=page.evaluate('document.activeElement.id||document.activeElement.tagName')),ensure_ascii=False))
+    hit(1)
+    split('D5','C4')
+    page.locator('#gate').click()
+    snap('after hoop 1 / fresh player red C4')
+    hit(2)
+    split('F4','I5')
+    page.locator('#gate').click()
+    snap('course 1 win / chosen route')
+    page.locator('#review').click()
+    for i in range(6): page.locator('#next').click()
+    print('final replay:',page.locator('#frame').inner_text())
+    page.locator('#prev').click()
+    page.keyboard.press('Escape')
+    page.locator('[data-i="1"]').click()
+    hit(1)
+    split('D5','C6')
+    page.locator('#gate').click()
+    snap('course 2 adverse red C6')
+    page.locator('#undo').click()
+    page.locator('#undo').click()
+    snap('undo x2')
+    split('D5','F5')
+    page.locator('#gate').click()
+    hit(1)
+    split('F4','F6')
+    page.locator('#gate').click()
+    snap('course 2 recovered')
+    page.reload()
+    snap('reload')
+    page.locator('[data-i="2"]').click()
+    print('AX opening:',page.locator('.playarea').aria_snapshot())
+    hit(1)
+    before=page.locator('#controls').inner_text()
+    page.locator('#end').click()
+    page.locator('#undo').click()
+    assert page.locator('#controls').inner_text()==before
+    print('manual end from split and undo: recovered')
+    page.on('dialog',lambda d:d.accept())
+    page.locator('#reset').click()
+    assert page.locator('#strokes').inner_text()=='00'
+    hit(1)
+    split('C6','B5')
+    hit(2)
+    split('D6','E5')
+    page.locator('#gate').click()
+    hit(2)
+    split('F5','H5')
+    page.locator('#gate').click()
+    hit(2)
+    split('H4','I5')
+    hit(3)
+    split('G3','E3')
+    page.locator('#gate').click()
+    hit(3)
+    split('D3','E2')
+    page.locator('#gate').click()
+    snap('course 3 chosen 4-hoop break')
+    assert '巡回赛全通' in page.locator('#controls').inner_text()
+    browser.close()
+server.shutdown()

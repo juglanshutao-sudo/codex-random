@@ -1,0 +1,53 @@
+{
+  "meter": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01",
+  "reading_type": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/ReadingType/3",
+  "multiplier": 0,
+  "origin": "2014-01-01T05:00:00Z",
+  "minutes": 120,
+  "period_start": "2014-01-01T09:00:00Z",
+  "period_end": "2014-01-01T13:00:00Z",
+  "stated_kw": "1.37",
+  "verdict": "observed_below_statement",
+  "expected_blocks": 2,
+  "complete_blocks": 2,
+  "excluded": [],
+  "observed_max_kw": "1.365",
+  "observed_minus_stated_kw": "-0.005",
+  "peaks": [
+    {
+      "start": "2014-01-01T11:00:00Z",
+      "end": "2014-01-01T13:00:00Z",
+      "records": [
+        "B1#7",
+        "B1#8"
+      ],
+      "wh": "2730",
+      "kw": "1.365",
+      "contributors": [
+        {
+          "id": "B1#7",
+          "start": "2014-01-01T11:00:00Z",
+          "end": "2014-01-01T12:00:00Z",
+          "raw": 1365
+        },
+        {
+          "id": "B1#8",
+          "start": "2014-01-01T12:00:00Z",
+          "end": "2014-01-01T13:00:00Z",
+          "raw": 1365
+        }
+      ]
+    }
+  ],
+  "source_blocks": {
+    "B1": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/177",
+    "B2": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/178",
+    "B3": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/179",
+    "B4": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/17A",
+    "B5": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/17B",
+    "B6": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/17C",
+    "B7": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/17D",
+    "B8": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/17E",
+    "B9": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/2/UsagePoint/2/MeterReading/01/IntervalBlock/17F"
+  }
+}

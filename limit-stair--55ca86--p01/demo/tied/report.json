@@ -1,0 +1,42 @@
+{
+  "n": 3,
+  "nondetects": 1,
+  "p": 0.1,
+  "floor": 0.0,
+  "rkm": {
+    "point": null,
+    "point_status": "bounded",
+    "point_bounds": [
+      0.0,
+      1.0
+    ],
+    "tail_mass": 0.3333333333333333,
+    "tail_cap": 1.0,
+    "ci95": [
+      0.0,
+      2.0
+    ],
+    "ci_sources": [
+      "physical_floor",
+      "band"
+    ],
+    "ci_type": "lower_open"
+  },
+  "sample_completion": {
+    "rank": 1,
+    "bounds": [
+      0.0,
+      1.0
+    ],
+    "upper_attained": false
+  },
+  "threshold_audit": [
+    {
+      "id": "s1",
+      "batch": "b",
+      "value": 1.0,
+      "limit": 1.0,
+      "status": "lt"
+    }
+  ]
+}

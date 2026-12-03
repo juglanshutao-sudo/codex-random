@@ -1,0 +1,176 @@
+Frozen batch tree 006ea998755442fbf19cf1ad8219c34e1734f888
+Project subtree c92aefaa1678055b959b9677a81c392d4c78d998
+Verified every input against its Git blob before copying into separate directory.
+
+$ unzip -oq versions/v2/source.zip -d ../v2p03
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache3 XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg3
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache3
++ XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg3
++ python -m unittest -v
+test_fixed_bridge_pair_only_changes_packet (test_interventions.InterventionTests.test_fixed_bridge_pair_only_changes_packet) ... ok
+test_pure_bridge_marker_reproduces_entire_original_difference (test_interventions.InterventionTests.test_pure_bridge_marker_reproduces_entire_original_difference) ... ok
+test_silence_positive_control (test_interventions.InterventionTests.test_silence_positive_control) ... ok
+test_blindness_and_positive_controls (test_quietbridge.QuietBridgeTests.test_blindness_and_positive_controls) ... ok
+test_global_and_burst_alignment (test_quietbridge.QuietBridgeTests.test_global_and_burst_alignment) ... ok
+test_heap_phase_tone_transport (test_quietbridge.QuietBridgeTests.test_heap_phase_tone_transport) ... ok
+test_oracle_independent_full_observations (test_quietbridge.QuietBridgeTests.test_oracle_independent_full_observations) ... ok
+test_relative_fit_and_matched_cost (test_quietbridge.QuietBridgeTests.test_relative_fit_and_matched_cost) ... ok
+test_transform_boundary_impulses_and_roundtrip (test_quietbridge.QuietBridgeTests.test_transform_boundary_impulses_and_roundtrip) ... ok
+test_validation (test_quietbridge.QuietBridgeTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.208s
+
+OK
++ PYTHONPATH=.
++ python ../p03/docs/reviews/repro-v1-check.py
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 7 0.0323331180861484 0.0323331180861484 0.0501655440521478 0
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 733 0.0323342650051155 0.0323342650051155 0.0475631653902179 0
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 796 0.0323954465903497 0.0323954465903497 0.0568225917836512 0
++ python interventions.py --out ../out3/archived-v2
+{
+  "template_rows": 384,
+  "changed_frame_rows": 648,
+  "fixed_bridge_checkpoints": 864
+}
++ python ../p03/docs/reviews/repro-compare.py ../p03/controls ../out3/archived-v2
+fixed-reconstruction.csv 864 rows identical excluding timing
+frames.csv 648 rows identical excluding timing
+summary.csv 16 rows identical excluding timing
+templates.csv 384 rows identical excluding timing
+
+V3 project root
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache3 XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg3
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache3
++ XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg3
++ python -m unittest -v
+test_actual_window_counts_explain_observed_differences (test_geometry.GeometryTests.test_actual_window_counts_explain_observed_differences) ... ok
+test_endpoints_and_alignment (test_geometry.GeometryTests.test_endpoints_and_alignment) ... ok
+test_fixed_bridge_pair_only_changes_packet (test_interventions.InterventionTests.test_fixed_bridge_pair_only_changes_packet) ... ok
+test_pure_bridge_marker_reproduces_entire_original_difference (test_interventions.InterventionTests.test_pure_bridge_marker_reproduces_entire_original_difference) ... ok
+test_silence_positive_control (test_interventions.InterventionTests.test_silence_positive_control) ... ok
+test_blindness_and_positive_controls (test_quietbridge.QuietBridgeTests.test_blindness_and_positive_controls) ... ok
+test_global_and_burst_alignment (test_quietbridge.QuietBridgeTests.test_global_and_burst_alignment) ... ok
+test_heap_phase_tone_transport (test_quietbridge.QuietBridgeTests.test_heap_phase_tone_transport) ... ok
+test_oracle_independent_full_observations (test_quietbridge.QuietBridgeTests.test_oracle_independent_full_observations) ... ok
+test_relative_fit_and_matched_cost (test_quietbridge.QuietBridgeTests.test_relative_fit_and_matched_cost) ... ok
+test_transform_boundary_impulses_and_roundtrip (test_quietbridge.QuietBridgeTests.test_transform_boundary_impulses_and_roundtrip) ... ok
+test_validation (test_quietbridge.QuietBridgeTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.190s
+
+OK
++ python study.py study --out ../out3/main
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "template_seeds": 8,
+  "draws": 128,
+  "oracle_rows": 1632,
+  "checkpoint_rows": 3888,
+  "predicted_error_count": 25250.580297251672,
+  "observed_error_count": 25308,
+  "calibration_z": 0.4904715145526517,
+  "exact_tie_cases": 216,
+  "counterexample_count": 482,
+  "example": {
+    "family": "tone",
+    "gap": 192,
+    "bridge": 0.01,
+    "window": "gaussian",
+    "hop": 32,
+    "sigma": 0.0,
+    "shape": "steady",
+    "seed": 7,
+    "sign": -1,
+    "oracle_correct": 1,
+    "method": "heap-fast",
+    "correct": 0.0,
+    "global_error": 1.409347718563891,
+    "burst_error": 0.17841626196430732,
+    "iteration": 128,
+    "residual": 0.001077713527223894,
+    "clean_residual": 0.001077713527223894,
+    "init_ms": 2.982712999994419
+  }
+}
++ python interventions.py --out ../out3/controls
+{
+  "template_rows": 384,
+  "changed_frame_rows": 648,
+  "fixed_bridge_checkpoints": 864
+}
++ python geometry.py scan --out ../out3/geometry
+{
+  "cases": 4320,
+  "exact_equal": 1808,
+  "support_mismatches": 0
+}
++ python geometry.py intervals --controls ../out3/controls --out ../out3/geometry
++ python study.py case --flip packet --family tone --gap 192 --bridge .01 --sigma .03 --seed 7 --out ../out3/fixed
+{
+  "command": "case",
+  "seed": 7,
+  "flip": "packet",
+  "gap": 192,
+  "size": 128,
+  "hop": 32,
+  "window": "gaussian",
+  "family": "tone",
+  "bridge": 0.01,
+  "shape": "steady",
+  "sign": -1,
+  "sigma": 0.03,
+  "distance": 0.05016554405214784,
+  "numerical_tie": false,
+  "probability_error": 0.20155146154425868,
+  "oracle_sign": -1,
+  "negative_observation_fraction": 0.40093240093240096
+}
++ python docs/reviews/repro-compare.py results ../out3/main
+findings.png byte identical
+oracle.csv 1632 rows identical excluding timing
+reconstruction.csv 3888 rows identical excluding timing
+summary.json identical excluding timing
++ python docs/reviews/repro-compare.py controls ../out3/controls
+fixed-reconstruction.csv 864 rows identical excluding timing
+frames.csv 648 rows identical excluding timing
+summary.csv 16 rows identical excluding timing
+templates.csv 384 rows identical excluding timing
++ python docs/reviews/repro-compare.py geometry-results ../out3/geometry
+alignment.png byte identical
+alignments.csv 4320 rows identical excluding timing
+fixed-intervals.csv 16 rows identical excluding timing
+summary.csv 180 rows identical excluding timing
++ python docs/reviews/repro-compare.py fixed-example ../out3/fixed
+case.png byte identical
+checkpoints.csv 9 rows identical excluding timing
+fast.wav byte identical
+gl.wav byte identical
+heap-fast.wav byte identical
+minus.wav byte identical
+model.json identical excluding timing
+plus.wav byte identical
+samples.npz plus (1024,) exact equality
+samples.npz minus (1024,) exact equality
+samples.npz gl (1024,) exact equality
+samples.npz fast (1024,) exact equality
+samples.npz heap-fast (1024,) exact equality
+samples.npz mu_plus (33, 65) exact equality
+samples.npz mu_minus (33, 65) exact equality
+samples.npz observation (33, 65) exact equality
++ PYTHONPATH=.
++ python docs/reviews/repro-v1-check.py
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 7 0.0323331180861484 0.0323331180861484 0.0501655440521478 0
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 733 0.0323342650051155 0.0323342650051155 0.0475631653902179 0
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 796 0.0323954465903497 0.0323954465903497 0.0568225917836512 0
+
+$ OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python docs/reviews/repro-final-check.py ../out3
+closed-form two-impulse DFT: equal / all, maximum distance difference 1808 4320 8.049116928532385e-16
+fixed bridge .01: theoretical mean / observed errors / draws 0.19111439969997615 586 3072

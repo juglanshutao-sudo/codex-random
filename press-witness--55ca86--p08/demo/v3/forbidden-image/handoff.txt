@@ -1,0 +1,19 @@
+PRESS WITNESS 3.0  |  image-pattern.pdf
+SUBSET INTAKE  HOLD   {'pass': 9, 'fail': 2}
+Full ISO 15930-7 conformance requires separate validation.
+
+pass    document   3 0 R        pdfx.xmp
+pass    document   1 0 R        intent.cmyk
+pass    document   5 0 R        job.pages
+pass    page 1     7 0 R        box.trim
+pass    page 1     7 0 R        box.bounds
+pass    page 1     7 0 R        box.bleed
+pass    page 1     7 0 R        job.trim
+pass    page 1     7 0 R        font.program
+pass    page 1     7 0 R        content.coverage
+fail    page 1     7 0 R        ink.declared
+        {"declared": {"Image/Ruby": [{"resource": "/ColorSpace", "object": "11 0 R", "context": "page/Photo", "kind": "image"}], "Shade Violet": [{"resource": "/ColorSpace", "object": "12 0 R", "context": "page/Tile/Grad/Shading", "kind": "shading"}]}, "selected": [], "unexpected": ["Image/Ruby"], "allowed": ["Shade Violet"]}
+fail    page 1     7 0 R        ink.rendered
+        {"reason": null, "plates": [{"ink": "Black", "kind": "process", "colorant_bytes_hex": "426c61636b", "file": "page-0001/plate(Black).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "Cyan", "kind": "process", "colorant_bytes_hex": "4379616e", "file": "page-0001/plate(Cyan).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "Image/Ruby", "kind": "spot", "colorant_bytes_hex": "496d6167652f52756279", "file": "page-0001/plate(Image%2FRuby).tif", "dimensions_px": [240, 160], "marked_pixels": 1200, "min_sample": 0}, {"ink": "Magenta", "kind": "process", "colorant_bytes_hex": "4d6167656e7461", "file": "page-0001/plate(Magenta).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}, {"ink": "Shade Violet", "kind": "spot", "colorant_bytes_hex": "53686164652056696f6c6574", "file": "page-0001/plate(Shade Violet).tif", "dimensions_px": [240, 160], "marked_pixels": 3200, "min_sample": 0}, {"ink": "Yellow", "kind": "process", "colorant_bytes_hex": "59656c6c6f77", "file": "page-0001/plate(Yellow).tif", "dimensions_px": [240, 160], "marked_pixels": 0, "min_sample": 255}], "unexpected": ["Image/Ruby"]}
+
+JSON contains coordinates, object references, ICC digest and ink evidence. inks.csv lists allowed, declared and rendered inks. paint-sources.csv traces image and pattern color-space evidence.

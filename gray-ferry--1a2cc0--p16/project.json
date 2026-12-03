@@ -1,0 +1,23 @@
+{
+  "title": "双时钟渡口 · Gray Ferry",
+  "project_id": "20261202-1a2cc08d37-P16",
+  "project_path": "gray-ferry--1a2cc0--p16",
+  "batch_id": "20261202-1a2cc08d37",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "category": "G",
+  "purpose": "以逐边沿重放观察异步 FIFO 的反压、顺序与指针绕回",
+  "core_mechanism": "Gray 指针双级跨域采样、本地寄存满空标志、独立队列及双时钟 RTL 对拍",
+  "version": "V3",
+  "status": "V3 已通过独立终验",
+  "research": false,
+  "demand_evidence": false,
+  "keywords": [
+    "异步 FIFO",
+    "Gray 码",
+    "数字电路验证"
+  ],
+  "run": "python3 -B ferry.py examples/harbor.json",
+  "demo": "evidence/harbor.txt",
+  "review": "reviews/acceptance.md"
+}

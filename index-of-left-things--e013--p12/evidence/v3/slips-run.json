@@ -1,0 +1,79 @@
+{
+  "pairs": [
+    [
+      "window",
+      [
+        "01",
+        "09"
+      ],
+      "both sources returned"
+    ],
+    [
+      "door",
+      [
+        "03",
+        "02"
+      ],
+      "both sources returned"
+    ],
+    [
+      "sleeve",
+      [
+        "06",
+        "05"
+      ],
+      "both sources returned"
+    ]
+  ],
+  "mobile": [
+    [
+      320,
+      "03→门的衣裳→02→批注恢复"
+    ],
+    [
+      390,
+      "03→门的衣裳→02→批注恢复"
+    ]
+  ],
+  "blank_pdf": [
+    {
+      "page": 1,
+      "width": 420,
+      "height": 595,
+      "quote_sources": [
+        "01",
+        "09"
+      ]
+    },
+    {
+      "page": 2,
+      "width": 420,
+      "height": 595,
+      "quote_sources": [
+        "03",
+        "02"
+      ]
+    },
+    {
+      "page": 3,
+      "width": 420,
+      "height": 595,
+      "quote_sources": [
+        "06",
+        "05"
+      ]
+    }
+  ],
+  "marked_pdf": [
+    {
+      "page": 1,
+      "width": 420,
+      "height": 595,
+      "quote_sources": [
+        "03",
+        "02"
+      ]
+    }
+  ],
+  "annotation": "reload, per-slip isolation, clear and reload, printed note matched"
+}

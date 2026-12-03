@@ -1,0 +1,39 @@
+[
+  {
+    "arguments": [
+      "replay",
+      "evidence/revision/duplicate-root.json"
+    ],
+    "exit": 0,
+    "stdout": "Replay verified · source and analysis agree\nRANKED · strict winners explained\nLevel 1   NoCoda | Fill\nLevel 2   Parse\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tNoCoda\tParse\tFill\tdecision\n/pat/\t[pa]@2\t[pat]@3\tW\tL\t=\tlevel 1 · NoCoda\n/pat/\t[pa]@2\t[pa.tə]@4\t=\tL\tW\tlevel 1 · Fill\n/pa/\t[pa]@6\t[p]@7\tW\tW\t=\tlevel 1 · NoCoda\n/pa/\t[pa]@6\t[pa.ə]@8\t=\t=\tW\tlevel 1 · Fill\n",
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "replay",
+      "evidence/revision/duplicate-nested.json"
+    ],
+    "exit": 0,
+    "stdout": "Replay verified · source and analysis agree\nRANKED · strict winners explained\nLevel 1   NoCoda | Fill\nLevel 2   Parse\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tNoCoda\tParse\tFill\tdecision\n/pat/\t[pa]@2\t[pat]@3\tW\tL\t=\tlevel 1 · NoCoda\n/pat/\t[pa]@2\t[pa.tə]@4\t=\tL\tW\tlevel 1 · Fill\n/pa/\t[pa]@6\t[p]@7\tW\tW\t=\tlevel 1 · NoCoda\n/pa/\t[pa]@6\t[pa.ə]@8\t=\t=\tW\tlevel 1 · Fill\n",
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "solve",
+      "examples/prediction-training.tsv"
+    ],
+    "exit": 0,
+    "stdout": "RANKED · strict winners explained\nLevel 1   A | B\nLevel 2   C\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tA\tB\tC\tdecision\n/known/\t[k]@2\t[g]@3\tW\tW\tL\tlevel 1 · A | B\n",
+    "stderr": ""
+  },
+  {
+    "arguments": [
+      "predict",
+      "examples/prediction-training.tsv",
+      "examples/unseen.tsv"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr": "usage: strata.py [-h] {solve,replay,oracle,revise} ...\nstrata.py: error: argument command: invalid choice: 'predict' (choose from solve, replay, oracle, revise)\n"
+  }
+]

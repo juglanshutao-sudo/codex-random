@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193e34"><title>折线球场 · Paper Soccer</title>
+<link rel="stylesheet" href="./style.css">
+</head><body>
+<header class="mast"><div class="wrap mastin"><span class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 1 36 7v15c0 8-11 14-16 17C15 36 4 30 4 22V7z"/><g stroke="#f6f2de" fill="none" stroke-width="2"><path d="m10 24 7-9 6 4 7-10M24 9h6v6"/><circle cx="10" cy="24" r="2"/></g></svg>折线球场</span><span class="wordmark">PAPER SOCCER CLUB</span><div class="nav"><button id="help" class="quiet">比赛规则</button><button id="new" class="ink">＋ 新对局</button></div></div></header>
+<main class="wrap">
+<div class="heading"><div><div class="kicker"><i></i>MATCHDAY <b>/</b> 纸笔足球</div><h1>比赛现场<span>.</span></h1></div><div class="match-id"><small>对局种子</small><b id="match-seed">#0208</b></div></div>
+<div class="layout">
+<section class="pitch-card" aria-label="互动球场">
+<div class="pitch-top"><strong><i class="live"></i><span id="field-state">比赛进行中</span></strong><span id="opening"></span></div>
+<svg id="pitch" role="group" aria-label="球场，点选球旁的标记移动" viewBox="0 0 660 435" preserveAspectRatio="xMidYMid meet"></svg>
+<div class="field-key"><span><i class="ring"></i>换手点</span><span><i class="diamond"></i>反弹点</span><span><b class="win-symbol">★</b>进球</span><span><b class="loss-symbol">×</b>失分</span><span class="ball-key"><i></i>当前球位</span></div>
+</section>
+<aside class="panel">
+<div class="panel-heading"><h2>场边指挥</h2><span>TOUCHLINE</span></div>
+<div id="status-wrap" role="status" aria-live="polite"><div class="turn"><i id="shirt"></i><b id="turn"></b></div><p id="status"></p></div>
+<div class="controls"><div class="pad" id="pad" aria-label="八方向移动"></div><div class="how"><b id="direction-label">出球方向</b><span id="howtext">点选球旁标记<br>或使用方向盘</span></div></div>
+<div class="replay"><div class="replay-head"><h3>球路回放</h3><b id="count"></b></div><input type="range" aria-label="回放步数" id="scrub" min="0" max="0" value="0"><div class="transport"><button id="prev" aria-label="前一步">‹</button><button id="next" aria-label="后一步">›</button><button id="analyze">比较出球</button><button id="rejoin">回到现场</button></div></div>
+</aside></div>
+<footer class="below"><span><i class="dot blue"></i>蓝队攻东门 <b>→</b></span><span><i class="dot orange"></i>橙队攻西门 <b>←</b></span><em id="mode-label"></em></footer>
+</main>
+<dialog id="tactics" aria-labelledby="tactics-title"><div class="modalhead"><div><div id="analysis-location"></div><h2 id="tactics-title">三笔推演</h2></div><button id="close-tactics" class="close" aria-label="关闭推演">×</button></div><p class="tactic-intro">选一个方向比较后续。若一方能应对所有合法反击并在三笔内赢球，标为“可锁胜”。</p><div id="candidates" aria-label="比较首笔方向"></div><div class="line-box" aria-live="polite"><h3 id="line-heading"></h3><ol id="line-steps"></ol></div></dialog>
+<dialog id="rules"><form method="dialog"><div class="modalhead"><h2>比赛规则</h2><button aria-label="关闭规则" class="close">×</button></div><ol><li>每步选相邻的一点，横、竖、斜均可。画过的线和边线都不能重走；两条斜线可以交叉。</li><li>圆圈是新点，走到后换手。菱形落点会反弹，原队继续。星形直接进球，叉形会乌龙或受困，方向盘会注明原因。</li><li>蓝队向右，橙队向左。进入任一球门立即结算，乌龙球算给对方。轮到行动却无路可走的一方输。</li></ol><p>键盘八方向按 Q W E / A D / Z X C 排列，也可用方向键或数字小键盘。回放会暂停电脑，回到现场即可续局。</p><button class="ink primary">回到球场</button></form></dialog>
+<dialog id="setup"><form id="settings"><div class="modalhead"><h2>新对局</h2><button type="button" aria-label="关闭设置" class="close" id="cancel">×</button></div><label>开局位置<select id="kind"><option value="midfield">中场接力 · 接手已有球路</option><option value="finish">门前残局 · 三步内连续得分</option><option value="kickoff">中圈开球 · 从空白球场开始</option></select></label><label>对手<select id="mode"><option value="ai">对战电脑 · 你执蓝队</option><option value="local">同屏双人 · 轮流出球</option></select></label><label>对局种子<input id="seed" type="number" min="0" max="4294967295" step="1" required></label><p>相同种子重现同一开局和电脑应对。开赛后替换当前棋谱。</p><button class="ink primary" type="submit">开赛</button></form></dialog>
+<script type="module" src="./app.mjs"></script></body></html>

@@ -1,0 +1,40 @@
+{
+  "project_id": "20261202-aab35e60dc-P07",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P07",
+  "name": "补纸槽的浆量单",
+  "category": "C",
+  "path": "leafcast-dose--aab35e--p07",
+  "writer": "/root/p07",
+  "stage": "V3",
+  "status": "V3 独立复验通过",
+  "exploratory": false,
+  "demand_driven": true,
+  "entrypoint": "node leafcast.cjs inspect examples/two-leaf.json",
+  "verify": "python3 verify.py",
+  "mechanism": "物理裁框计量、同批试片成形比体积标定与同槽分叶投料核算",
+  "references": "docs/method.md",
+  "evidence": [
+    "evidence/v3-cli.txt",
+    "evidence/print-check.txt",
+    "evidence/teaching-1to1.pdf",
+    "evidence/overlap-1to1.svg",
+    "evidence/futernick.txt",
+    "docs/delivery.md"
+  ],
+  "limitations": "文献数值回放与合成掩模已验证。缺损语义、原件与实际沉积仍需修复师实测。",
+  "schema_version": "1.0",
+  "title": "补纸槽的浆量单",
+  "version": "V3",
+  "core_mechanism": "用试片换算各叶所需浆量，在同一坐标框内标记纸张轮廓和缺损掩模重叠的位置。",
+  "run": "node leafcast.cjs inspect examples/overlap.json --format json",
+  "demo": "evidence/teaching-1to1.pdf",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "补纸槽",
+    "浆量",
+    "缺损掩模",
+    "试片标定"
+  ],
+  "owner": "/root/p07"
+}

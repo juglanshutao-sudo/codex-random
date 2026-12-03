@@ -1,0 +1,46 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P11",
+  "slot": "P11",
+  "title": "引文经纬",
+  "category": "D",
+  "owner": "/root/p11",
+  "purpose": "给英文纸面谜题编者制作小型双离合字谜，避免反复手对字母和题号。",
+  "main_user_action": "编者输入原创引文、署名关键词、候选答案/提示，锁住几题，再查完整余题；导出空白题纸、谜底和编号键。",
+  "core_mechanism": "把引文字母做多重集，按题首字母限制，每槽从候选库选一个不同答案；记忆化回溯让全部答案的字母精确耗尽原文。以出现位置构造答案格与引文格的一一映射，保留标点间距。",
+  "inputs_outputs": "英文短引文、首字母串、原创答案与释义、锁定槽 → 可重开稿件、编号字谜题纸与谜底、库存/矛盾报告。",
+  "keywords": [
+    "字谜",
+    "精确覆盖",
+    "编排"
+  ],
+  "project_path": "projects/quote-weft--513aa26c7a--p11",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python -B quote_weft.py solve examples/ember.json --unlock A",
+  "demo": "editions/workshop-choice-2/worksheet.svg",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "verify.py"
+    ],
+    [
+      "verify_layout.py"
+    ],
+    [
+      "verify_selection.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P11.json",
+  "source_commits": {
+    "V1": "d5af461b23895e359444f82d0e7ce40c5dbbad4a",
+    "V2": "fbda44e04a6a2eae5c88baa29b03cf7ede272f0c",
+    "V3": "8e01c7ef2b6fe4393350df4204a46a9af33f0c99"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "六槽题面可在候选答案间比较、选版和重开。两套长题的 54 个字母逐格回填，末排与页脚保留填写空间。",
+  "counts_toward_demand_quota": true
+}

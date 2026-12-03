@@ -1,0 +1,13 @@
+﻿local_records,lotw_records,call,utc,mode,submode,logged_grids,report_grids,supported_grids,result
+,8,,,,,,,,报告身份资料异常：本台呼号冲突：STATION_CALLSIGN 与 APP_LOTW_OWNCALL 不同
+1,4,DEMO1,2026-04-12 13:01:00Z,SSB,,FN42,FN31,,两档格号无交集，请核对地点
+11,9,DEMO11,2026-04-12 13:11:00Z,SSB,,FN42,,,待核对：报告未确认此通联
+12,,DEMO12,2026-04-12 13:12:00Z,SSB,,,,,无完全匹配报告
+13,5 6,DEMO13,2026-04-12 13:13:00Z,SSB,,FN41,FN41,,重复身份键，需人工区分
+2,3,DEMO2,2026-04-12 13:02:00Z,SSB,,FN42,FN42,FN42,逐格一致
+3,2,DEMO3,2026-04-12 13:03:00Z,SSB,,EM97 EM98 FM07 FM08,EM98 FM08,EM98 FM08,部分一致，请核对差异格
+4,1,DEMO4,2026-04-12 13:04:00Z,SSB,,FN43,FN43,FN43,逐格一致
+7,,DEMO7,2026-04-12 13:07:00Z,SSB,,,,,无完全匹配报告
+8,,DEMO8,2026-04-12 13:08:00Z,SSB,,,,,无完全匹配报告
+9,,DEMO9,2026-04-12 13:09:00Z,SSB,,,,,无完全匹配报告
+,7,DEMO99,2026-04-12 13:11:00Z,SSB,,,FN53,,仅在 LoTW 报告中出现

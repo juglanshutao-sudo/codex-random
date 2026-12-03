@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-d79ca99cb0-P02",
+  "slot": "P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "project_path": "band-area--d79ca99cb0--p02",
+  "inputs_outputs": "Spectra and sample coordinates → paired integral and baseline errors.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "波数间距与红外谱带面积",
+  "core_mechanism": "在非均匀波数轴上比较三种去基线方法对有限窗谱峰面积的影响。",
+  "version": "V4",
+  "status": "V4 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python -B band_area.py --out reproduced",
+  "demo": "sensitivity/summary.csv",
+  "verified_source_commit": "b725d03af589298e81cd3f30316ee006ad3b3f53",
+  "review": "REVIEW.md",
+  "research_or_design": "README.md",
+  "iteration_log": "README.md",
+  "verification_summary": "波数等距重采样对边缘峰有益，对重叠峰也可能放大面积误差。V4 经三种平滑参数及微弱扰动复核，保留了公开的胜负结果。",
+  "research_result": "仅部分获得支持"
+}

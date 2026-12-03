@@ -1,0 +1,62 @@
+{
+  "certificate": {
+    "schema": 1,
+    "kind": "2+2",
+    "chains": [
+      [
+        "c",
+        "b"
+      ],
+      [
+        "a",
+        "f"
+      ]
+    ]
+  },
+  "verification": {
+    "verified": true,
+    "kind": "2+2",
+    "distinct_pairs_checked": 12
+  },
+  "chain_paths": [
+    {
+      "chain": [
+        "c",
+        "b"
+      ],
+      "direct_path": [
+        "c",
+        "e",
+        "b"
+      ]
+    },
+    {
+      "chain": [
+        "a",
+        "f"
+      ],
+      "direct_path": [
+        "a",
+        "f"
+      ]
+    }
+  ],
+  "cross_incomparable": [
+    [
+      "c",
+      "a"
+    ],
+    [
+      "c",
+      "f"
+    ],
+    [
+      "b",
+      "a"
+    ],
+    [
+      "b",
+      "f"
+    ]
+  ]
+}

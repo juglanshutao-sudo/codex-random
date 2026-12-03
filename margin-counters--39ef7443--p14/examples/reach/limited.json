@@ -1,0 +1,28 @@
+{
+  "format": "margin-counters/reach-v1",
+  "origin": "o0.1",
+  "target_weight": 32,
+  "factors": [
+    7,
+    7
+  ],
+  "side": 4,
+  "prefix_steps": 8,
+  "starting_counter": "o0.1",
+  "starting_weight": 2,
+  "budget": 1,
+  "visited": [
+    {
+      "weight": 2,
+      "arrivals": 2,
+      "can_remain": false,
+      "can_carry": true
+    }
+  ],
+  "destinations_seen": [],
+  "all_destinations_known": false,
+  "witness": null,
+  "status": "budget_exhausted",
+  "reason": "more_marked_levels_to_examine",
+  "next_weight": 4
+}

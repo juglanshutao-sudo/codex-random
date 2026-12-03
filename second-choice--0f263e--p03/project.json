@@ -1,0 +1,37 @@
+{
+  "title": "缺货后的第二选择",
+  "project_id": "20261202-0f263ef70aef-P03",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "F",
+  "status": "独立终验通过",
+  "version": "V4",
+  "summary": "双品缺货转购的可识别性、替代服务代价与容量约束下重新订货的留出成本和服务率",
+  "core_mechanism": "按可售状态估计方向转购率、Bellman 递推枚举容量配置、整数前推反例",
+  "keywords": [
+    "库存",
+    "替代需求",
+    "可识别性",
+    "配对实验"
+  ],
+  "run": "python3 -B study.py fit examples/sales.csv",
+  "demo": "evidence/v3/service-cost.png",
+  "review": "reviews/accepted.md",
+  "author": "/root/p03",
+  "evidence": [
+    "STUDY.md",
+    "evidence/summary.csv",
+    "evidence/witness.json",
+    "evidence/verification.txt",
+    "STAGES.md",
+    "evidence/v2/baselines.csv",
+    "evidence/v3/oracle-frontier.csv",
+    "evidence/v3/repriced-summary.csv",
+    "evidence/v3/checks.txt"
+  ],
+  "independent_reviewers": [
+    "/root/research_context",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ],
+  "reviewed_source": "ca5f84664b228a3a2f355355abe0e7e0be8d2bf2"
+}

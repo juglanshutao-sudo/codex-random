@@ -1,0 +1,7 @@
+{
+  "verified": true,
+  "policy": "strict",
+  "goal": "Eq(Pair(List(Int),List(Bool)))",
+  "nodes": 5,
+  "dictionary": "eqPair(eqList(eqInt),eqList(eqBool))"
+}

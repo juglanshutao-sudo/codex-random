@@ -1,0 +1,43 @@
+FR 1934 HHH 1/16 and 3/16 correct; 1/8 undetermined
+FR 1935 HSH 1/16 and 3/16 correct; 1/8 undetermined
+FR 1936 SHH 1/16 and 3/16 correct; 1/8 undetermined
+FR 1937 HHS 1/16 and 3/16 correct; 1/8 undetermined
+FR 1938 SSH 1/16 and 3/16 correct; 1/8 undetermined
+FR 1939 HSS 1/16 and 3/16 correct; 1/8 undetermined
+DE 1934 SSS 1/16 and 3/16 correct; 1/8 undetermined
+DE 1935 OSO 1/16 and 3/16 correct; 1/8 undetermined
+DE 1936 SOO 1/16 and 3/16 correct; 1/8 undetermined
+DE 1937 OOS 1/16 and 3/16 correct; 1/8 undetermined
+DE 1938 SOS 1/16 and 3/16 correct; 1/8 undetermined
+DE 1939 SSO 1/16 and 3/16 correct; 1/8 undetermined
+Contradictory nested verification -> code 2; stdout empty.
+US circle triangle [1923, 1943, 1963]
+US O O O [1928, 1948]
+US ++ [1968]
+UK + [1929, 1948, 1969]
+CA diamond circle [1932, 1943]
+acquired by 1958: evidence_conflict []
+contradictory duplicate mark fields: return 2 years edge-year: duplicate JSON key 'mark'
+Hoogerhyde catalogue circle ambiguous [1936, 1956, 1976]
+physical origin US glyph ++ status one_in_scope candidate years [1968]
+physical origin US glyph OOO status ambiguous candidate years [1928, 1948]
+physical origin DE glyph OSO status one_in_scope candidate years [1935]
+physical origin US glyph OSO status one_in_scope candidate years [2002]
+physical origin None glyph OSO status ambiguous candidate years [1935, 2002]
+physical origin FR glyph HSH status one_in_scope candidate years [1935]
+test_acquisition_range_and_evidence (test_edge_year.EdgeYear.test_acquisition_range_and_evidence) ... ok
+test_archive_example_and_cli_determinism (test_edge_year.EdgeYear.test_archive_example_and_cli_determinism) ... ok
+test_country_cycles_and_union (test_edge_year.EdgeYear.test_country_cycles_and_union) ... ok
+test_duplicate_json_fields_never_emit_partial_report (test_edge_year.EdgeYear.test_duplicate_json_fields_never_emit_partial_report) ... ok
+test_film_m_gap_is_evidence_for_local_rows_only (test_edge_year.EdgeYear.test_film_m_gap_is_evidence_for_local_rows_only) ... ok
+test_france_and_germany (test_edge_year.EdgeYear.test_france_and_germany) ... ok
+test_source_rows (test_edge_year.EdgeYear.test_source_rows) ... ok
+test_table_has_one_code_per_covered_year_origin (test_edge_year.EdgeYear.test_table_has_one_code_per_covered_year_origin) ... ok
+test_unicode_and_literal_stock_letters (test_edge_year.EdgeYear.test_unicode_and_literal_stock_letters) ... ok
+test_unknowns_keep_transcription (test_edge_year.EdgeYear.test_unknowns_keep_transcription) ... ok
+test_validation (test_edge_year.EdgeYear.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.436s
+
+OK

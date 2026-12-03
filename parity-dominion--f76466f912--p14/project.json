@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P14",
+  "slot": "P14",
+  "title": "胜区契约 · Parity Dominion",
+  "category": "G",
+  "core_mechanism": "双层吸引子递归求无记忆策略，逐优先级阈值查找可能失败的子环",
+  "keywords": [
+    "奇偶博弈",
+    "无记忆策略",
+    "Zielonka",
+    "PGSolver",
+    "反例套索"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V3",
+  "run": "python3 -B demo.py",
+  "demo": "evidence/v3-demo.txt",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P14/README.md",
+  "audience": "博弈与验证学习者检查图上无限策略",
+  "main_user_action": "更改优先级与边、求胜区、再独立验双方证书",
+  "inputs_outputs": "有限全出边图 → 胜区、策略与证书检查",
+  "path": "parity-dominion--f76466f912--p14",
+  "owner": "/root/p14",
+  "delivery_summary": "求无限路径奇偶胜区，返回能独立核验的策略，并在任意起点回放导致胜负的循环。",
+  "limits": "有限全出边图、最大无限出现优先级判胜。",
+  "reviewed_tree": "6a2cf7e15fec8bc7f1f736ab6784067cbe01ab57",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_literature",
+      "report": "reviews/P14/literature/final.md"
+    }
+  ],
+  "verified_code_commit": "48f46ce1f5fd0866773b8e376dfcedc9f00c9d8a"
+}

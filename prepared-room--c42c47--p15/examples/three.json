@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "title": "三名参与者全票同意",
+  "tx": "R57",
+  "participants": [
+    "A",
+    "B",
+    "D"
+  ],
+  "events": [
+    "request A",
+    "deliver C A PREPARE",
+    "vote A YES",
+    "ballot A",
+    "deliver A C YES",
+    "request B",
+    "deliver C B PREPARE",
+    "vote B YES",
+    "ballot B",
+    "deliver B C YES",
+    "request D",
+    "deliver C D PREPARE",
+    "vote D YES",
+    "ballot D",
+    "deliver D C YES",
+    "decide",
+    "tell A",
+    "deliver C A COMMIT",
+    "apply A",
+    "tell D",
+    "deliver C D COMMIT",
+    "apply D",
+    "tell B",
+    "deliver C B COMMIT",
+    "apply B"
+  ]
+}

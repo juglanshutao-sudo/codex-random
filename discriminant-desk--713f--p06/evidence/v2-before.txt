@@ -1,0 +1,95 @@
+FFFFFFFFFF
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"original":[1,1,1]', mode='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"original":[1,1,1]', mode='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":{"x":1,"x":2}', mode='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":{"x":1,"x":2}', mode='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":[NaN]', mode='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":[NaN]', mode='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":Infinity', mode='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":Infinity', mode='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":-Infinity', mode='pipe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+======================================================================
+FAIL: test_strict_json_file_and_pipe (test_cli.CLITests.test_strict_json_file_and_pipe) (field='"metadata":-Infinity', mode='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-713f199d/discriminant-desk--713f--p06/test_cli.py", line 81, in test_strict_json_file_and_pipe
+    self.assertEqual(run.returncode, 2, run.stdout)
+AssertionError: 0 != 2 : {"valid": true, "discriminant": -83, "reduced": [1, 1, 21]}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.320s
+
+FAILED (failures=10)

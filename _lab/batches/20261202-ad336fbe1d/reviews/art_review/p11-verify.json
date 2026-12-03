@@ -1,0 +1,81 @@
+{
+  "frames": 8352000,
+  "seconds": 174.0,
+  "rate_hz": 48000,
+  "channels": 2,
+  "metrics": {
+    "harbor": {
+      "sample_peak_dBFS": -6.617,
+      "rms_dBFS": -25.681,
+      "max_reconstruction_error": 0
+    },
+    "galley": {
+      "sample_peak_dBFS": -5.403,
+      "rms_dBFS": -26.933,
+      "max_reconstruction_error": 0
+    }
+  },
+  "mono_rms_dBFS": -28.873,
+  "channel_correlation": 0.0972,
+  "anchors": [
+    {
+      "id": "01-braid",
+      "start_frame": 864000,
+      "length": 114240,
+      "sha256": "b1bb94a8a2fd6a8a2e40dcb9f48fece24fc56e279ca4a348bc9babbe54fceba5",
+      "harbor_dry_over_context_db": 7.65,
+      "galley_dry_over_context_db": 8.823
+    },
+    {
+      "id": "02-lid",
+      "start_frame": 2136000,
+      "length": 79200,
+      "sha256": "9c6c6b0c7d64f4997ce266cea4f4403635cf828103ff36c8860c74141b11d393",
+      "harbor_dry_over_context_db": 19.325,
+      "galley_dry_over_context_db": 20.411
+    },
+    {
+      "id": "03-fold",
+      "start_frame": 3420000,
+      "length": 97920,
+      "sha256": "2fb3f2bdbefb02ae3b6707dba31c3e4ded4d6eb4e9bf429e81a727ea632480fc",
+      "harbor_dry_over_context_db": 20.148,
+      "galley_dry_over_context_db": 13.719
+    },
+    {
+      "id": "04-wood",
+      "start_frame": 4644000,
+      "length": 58080,
+      "sha256": "642324713e65855995f7e23cb863b491cc9b95291231c92d4b76d97bf91b87e2",
+      "harbor_dry_over_context_db": 6.183,
+      "galley_dry_over_context_db": 16.081
+    },
+    {
+      "id": "05-sieve",
+      "start_frame": 6144000,
+      "length": 143040,
+      "sha256": "619690524a0c3db8f183b372b1e3600886c86d0d433e9585ad6d8313d60cdb58",
+      "harbor_dry_over_context_db": 16.594,
+      "galley_dry_over_context_db": 24.0
+    },
+    {
+      "id": "06-bowls",
+      "start_frame": 7992000,
+      "length": 114240,
+      "sha256": "2d6c69481f13f99d57da33cee1e0b39e2b09f2d56b3ab69befbf776488185bce",
+      "harbor_dry_over_context_db": 17.468,
+      "galley_dry_over_context_db": 21.26
+    }
+  ],
+  "rejected_inputs": {
+    "overlap": "invalid anchor timing, order or mono source: 02-lid",
+    "unknown_gesture": "invalid galley cue: 0 misc",
+    "negative_time": "invalid harbor cue: -1 surf",
+    "outside_duration": "invalid harbor cue: 162.7 chain",
+    "source_path": "invalid or repeated source ID",
+    "missing_source": "[Errno 2] No such file or directory: '<temp>/source/01-braid.wav'",
+    "silent_source": "silent source: 01-braid",
+    "stereo_source": "invalid anchor timing, order or mono source: 01-braid",
+    "truncated_pcm": "truncated PCM: <temp>/source/01-braid.wav"
+  }
+}

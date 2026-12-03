@@ -1,0 +1,72 @@
+{
+  "schema": "descent-seal/1",
+  "source_sha256": "146f5c08277b6cbcedff0a023fd05442b7f17ad9d2a612a4f334532d9aafc9e9",
+  "status": "proved",
+  "nodes": [
+    {
+      "from": "left",
+      "to": "right",
+      "matrix": [
+        ".<",
+        "=."
+      ],
+      "prefix": null,
+      "site": "left.p"
+    },
+    {
+      "from": "right",
+      "to": "left",
+      "matrix": [
+        ".=",
+        "=."
+      ],
+      "prefix": null,
+      "site": "right"
+    },
+    {
+      "from": "left",
+      "to": "left",
+      "matrix": [
+        "<.",
+        ".="
+      ],
+      "prefix": 0,
+      "site": "right"
+    },
+    {
+      "from": "right",
+      "to": "right",
+      "matrix": [
+        "=.",
+        ".<"
+      ],
+      "prefix": 1,
+      "site": "left.p"
+    },
+    {
+      "from": "right",
+      "to": "left",
+      "matrix": [
+        ".=",
+        "<."
+      ],
+      "prefix": 3,
+      "site": "right"
+    }
+  ],
+  "loops": [
+    {
+      "node": 2,
+      "strict": [
+        0
+      ]
+    },
+    {
+      "node": 3,
+      "strict": [
+        1
+      ]
+    }
+  ],
+  "witness": null
+}

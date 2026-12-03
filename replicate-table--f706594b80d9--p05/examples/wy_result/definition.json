@@ -1,0 +1,9 @@
+{
+  "title": "Wyoming · Residents aged 90 or older among residents aged 85 or older, 2023 ACS 1-year PUMS",
+  "universe": "AGEP >= 85",
+  "target": "AGEP >= 90",
+  "groups": {
+    "Male (SEX=1)": "SEX == 1",
+    "Female (SEX=2)": "SEX == 2"
+  }
+}

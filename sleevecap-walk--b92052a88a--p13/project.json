@@ -1,0 +1,24 @@
+{
+  "title": "袖山走缝台 · Sleevewalk",
+  "category": "D",
+  "core_mechanism": "开放缝线按弧长测量局部吃势，以规定的袖窿走距和吃势反求成对刀口；精确拆分原曲线并导出毫米图纸。",
+  "keywords": [
+    "袖山",
+    "袖窿",
+    "刀口",
+    "吃势",
+    "stitching lines",
+    "seam walking"
+  ],
+  "project_id": "20261202-b92052a88a-P13",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python3 -m http.server 8130 --bind 127.0.0.1",
+  "demo": "evidence/v3-desktop.png",
+  "review": "REVIEW.md",
+  "reviewed_commit": "dcc0c2b4e0853350065c56e686b774c296442d7a",
+  "independent_reviewers": [
+    "/root"
+  ]
+}

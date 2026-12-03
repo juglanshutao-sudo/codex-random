@@ -1,0 +1,29 @@
+test_aggregates (test_study.ExperimentTests.test_aggregates) ... ok
+test_archive_shape_and_primary_replay (test_study.ExperimentTests.test_archive_shape_and_primary_replay) ... ok
+test_archived_reference_psis (test_study.ExperimentTests.test_archived_reference_psis) ... ok
+test_clipping_and_shift_invariance (test_study.ExperimentTests.test_clipping_and_shift_invariance) ... ok
+test_equal_weights_and_tail_ties (test_study.ExperimentTests.test_equal_weights_and_tail_ties) ... ok
+test_invalid_inputs (test_study.ExperimentTests.test_invalid_inputs) ... ok
+test_paired_reproducibility_and_edge_mixtures (test_study.ExperimentTests.test_paired_reproducibility_and_edge_mixtures) ... ok
+test_truth_and_proposal_normalization (test_study.ExperimentTests.test_truth_and_proposal_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.269s
+
+OK
+
+cells.csv 57 rows identical excluding timing
+paired.csv 684 rows identical excluding timing
+risk.png byte identical
+run.json identical excluding timing
+summary.csv 798 rows identical excluding timing
+trials.csv.gz byte identical
+
+fresh1 base n/nohit/bad/bad-and-nohit/silent 400 353 400 353 353
+fresh1 defense n/nohit/bad/bad-and-nohit/silent 400 357 128 110 0
+fresh1 direct n/nohit/bad/bad-and-nohit/silent 400 0 0 0 0
+fresh1 independent n/nohit/bad/bad-and-nohit 400 352 400 352
+weak1 base n/nohit/bad/bad-and-nohit/silent 400 364 36 0 0
+weak1 defense n/nohit/bad/bad-and-nohit/silent 400 367 0 0 0
+weak1 direct n/nohit/bad/bad-and-nohit/silent 400 0 0 0 0
+weak1 independent n/nohit/bad/bad-and-nohit 400 352 48 0

@@ -1,0 +1,87 @@
+{
+  "format": "borrowed-atoms/1",
+  "status": "solved",
+  "trace": [
+    {
+      "rule": "constructor",
+      "source": "L2",
+      "goal": "lam([a]pair(a, X)) = lam([b]pair(b, Y))",
+      "produces": [
+        "[a]pair(a, X) = [b]pair(b, Y)"
+      ]
+    },
+    {
+      "rule": "rename-binder",
+      "source": "L2.1",
+      "goal": "[a]pair(a, X) = [b]pair(b, Y)",
+      "produces": [
+        "a # pair(b, Y)",
+        "pair(a, X) = pair(a, (a b)*Y)"
+      ]
+    },
+    {
+      "rule": "fresh-constructor",
+      "source": "L2.1.guard",
+      "goal": "a # pair(b, Y)",
+      "produces": [
+        "a # b",
+        "a # Y"
+      ]
+    },
+    {
+      "rule": "fresh-atom",
+      "source": "L2.1.guard.1",
+      "goal": "a # b",
+      "produces": []
+    },
+    {
+      "rule": "fresh-suspension",
+      "source": "L2.1.guard.2",
+      "goal": "a # Y",
+      "residual": "a # Y"
+    },
+    {
+      "rule": "constructor",
+      "source": "L2.1.body",
+      "goal": "pair(a, X) = pair(a, (a b)*Y)",
+      "produces": [
+        "a = a",
+        "X = (a b)*Y"
+      ]
+    },
+    {
+      "rule": "same-atom",
+      "source": "L2.1.body.1",
+      "goal": "a = a",
+      "produces": []
+    },
+    {
+      "rule": "bind",
+      "source": "L2.1.body.2",
+      "goal": "X = (a b)*Y",
+      "binding": "X := (a b)*Y",
+      "recheck": []
+    },
+    {
+      "rule": "fresh-suspension",
+      "source": "L3",
+      "goal": "d # (c d)*Y",
+      "residual": "c # Y"
+    }
+  ],
+  "substitution": {
+    "X": "(a b)*Y"
+  },
+  "parameters": [
+    "Y"
+  ],
+  "freshness": [
+    "a # Y",
+    "c # Y"
+  ],
+  "witness": {
+    "X": "[w]w",
+    "Y": "[w]w"
+  },
+  "verified_goals": 2
+}

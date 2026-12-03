@@ -1,0 +1,46 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P09",
+  "slot": "P09",
+  "title": "潮汐邮栈",
+  "category": "B",
+  "owner": "/root/p09",
+  "purpose": "给纸笔独游者一盘能印出来、用九到十二张牌玩完的渡邮牌局。",
+  "main_user_action": "沿河放置各有纹章与邮重的卡堆；将相邻同纹章或同邮重邮堆并起，每次合并选择由哪一堆留在上面；按到站清单依次封存恰好达标的堆。",
+  "core_mechanism": "每次拼堆后累加重量、保留可选顶章并使序列收拢。可封存的仅是顶章和总重均等于下一张订单的堆。穷举局面图核实是否能全数送达，按有解初始分支占比筛选关卡。",
+  "inputs_outputs": "种子、重量及纹章范围、三张到站单 → 可剪邮票牌与订单、纸面记录页、终端对局/存档和单步提示。",
+  "keywords": [
+    "单人纸牌",
+    "求解器",
+    "裁纸"
+  ],
+  "project_path": "projects/tidal-post-stacks--513aa26c7a--p09",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python3 -B post.py play examples/ferry.json",
+  "demo": "examples/cards.svg",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "verify.py"
+    ],
+    [
+      "verify_pack.py"
+    ],
+    [
+      "verify_replay.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P09.json",
+  "source_commits": {
+    "V1": "3f215186c8ae5312d52afbd70145a943fbd147af",
+    "V2": "ee30d10885dac961449c498fef125e526987a09a",
+    "V3": "10a301fd6ace8e5c84b99571fdcc71c8eee86d2e"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "可打印、可重玩的封栈纸牌。导入纸面动作后能回到首次失去胜线前的状态，十牌案例第九步出现分叉。",
+  "counts_toward_demand_quota": false
+}

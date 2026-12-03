@@ -1,0 +1,36 @@
+handoff exit 0 ready: 1 pulls / 14 frames; saved 8; warnings=2 errors=0 
+pulls [{'pull_id': 'P00001', 'reel': 'R', 'in_tc': '00:00:59;26', 'out_tc': '00:01:00;12', 'in_frame': '1796', 'out_frame': '1810', 'frames': '14'}] recut [('2', 'full', '2', '7'), ('3', 'full', '6', '11')] diagnostics [('2', 'HANDLE_SHORT'), ('3', 'HANDLE_SHORT')]
+saved summary {'requested_available_frames': 22, 'pull_frames': 14, 'saved_frames': 8, 'pulls': 1, 'mapped_rows': 2, 'conflicting_events': 0, 'status': 'ready', 'errors': 0, 'warnings': 2, 'rate': '29.97df', 'pre_frames': 3, 'post_frames': 4}
+invalid-df exit 1 incomplete: 1 pulls / 11 frames; saved 0; warnings=1 errors=1 
+pulls [{'pull_id': 'P00001', 'reel': 'R', 'in_tc': '00:00:59;26', 'out_tc': '00:01:00;09', 'in_frame': '1796', 'out_frame': '1807', 'frames': '11'}] recut [('2', 'full', '2', '7')] diagnostics [('3', 'UNSUPPORTED_ROW'), ('2', 'HANDLE_SHORT')]
+saved summary {'requested_available_frames': 11, 'pull_frames': 11, 'saved_frames': 0, 'pulls': 1, 'mapped_rows': 1, 'conflicting_events': 0, 'status': 'incomplete', 'errors': 1, 'warnings': 1, 'rate': '29.97df', 'pre_frames': 3, 'post_frames': 4}
+motion exit 1 incomplete: 1 pulls / 11 frames; saved 0; warnings=1 errors=1 
+pulls [{'pull_id': 'P00001', 'reel': 'R', 'in_tc': '00:00:59;26', 'out_tc': '00:01:00;09', 'in_frame': '1796', 'out_frame': '1807', 'frames': '11'}] recut [('2', 'full', '2', '7')] diagnostics [('4', 'MOTION'), ('2', 'HANDLE_SHORT')]
+saved summary {'requested_available_frames': 11, 'pull_frames': 11, 'saved_frames': 0, 'pulls': 1, 'mapped_rows': 1, 'conflicting_events': 0, 'status': 'incomplete', 'errors': 1, 'warnings': 1, 'rate': '29.97df', 'pre_frames': 3, 'post_frames': 4}
+freeze exit 1 incomplete: 1 pulls / 11 frames; saved 0; warnings=1 errors=1 
+pulls [{'pull_id': 'P00001', 'reel': 'R', 'in_tc': '00:00:59;26', 'out_tc': '00:01:00;09', 'in_frame': '1796', 'out_frame': '1807', 'frames': '11'}] recut [('2', 'full', '2', '7')] diagnostics [('4', 'FREEZE_FRAME'), ('2', 'HANDLE_SHORT')]
+saved summary {'requested_available_frames': 11, 'pull_frames': 11, 'saved_frames': 0, 'pulls': 1, 'mapped_rows': 1, 'conflicting_events': 0, 'status': 'incomplete', 'errors': 1, 'warnings': 1, 'rate': '29.97df', 'pre_frames': 3, 'post_frames': 4}
+overlap exit 1 incomplete: 1 pulls / 14 frames; saved 8; warnings=2 errors=2 
+pulls [{'pull_id': 'P00001', 'reel': 'R', 'in_tc': '00:00:59;26', 'out_tc': '00:01:00;12', 'in_frame': '1796', 'out_frame': '1810', 'frames': '14'}] recut [('2', 'full', '2', '7'), ('3', 'full', '6', '11')] diagnostics [('2', 'RECORD_OVERLAP'), ('2', 'HANDLE_SHORT'), ('3', 'RECORD_OVERLAP'), ('3', 'HANDLE_SHORT')]
+saved summary {'requested_available_frames': 22, 'pull_frames': 14, 'saved_frames': 8, 'pulls': 1, 'mapped_rows': 2, 'conflicting_events': 2, 'status': 'incomplete', 'errors': 2, 'warnings': 2, 'rate': '29.97df', 'pre_frames': 3, 'post_frames': 4}
+handoff exit 2  reelpulls: output directory already exists; choose a new path
+pulls [{'pull_id': 'P00001', 'reel': 'R', 'in_tc': '00:00:59;26', 'out_tc': '00:01:00;12', 'in_frame': '1796', 'out_frame': '1810', 'frames': '14'}] recut [('2', 'full', '2', '7'), ('3', 'full', '6', '11')] diagnostics [('2', 'HANDLE_SHORT'), ('3', 'HANDLE_SHORT')]
+saved summary {'requested_available_frames': 22, 'pull_frames': 14, 'saved_frames': 8, 'pulls': 1, 'mapped_rows': 2, 'conflicting_events': 0, 'status': 'ready', 'errors': 0, 'warnings': 2, 'rate': '29.97df', 'pre_frames': 3, 'post_frames': 4}
+test_all_minute_boundaries (__main__.Reels.test_all_minute_boundaries) ... ok
+test_drop_frame_cli (__main__.Reels.test_drop_frame_cli) ... ok
+test_effect_annotations (__main__.Reels.test_effect_annotations) ... ok
+test_enumerated_requests (__main__.Reels.test_enumerated_requests) ... ok
+test_fatal_and_empty_inputs (__main__.Reels.test_fatal_and_empty_inputs) ... ok
+test_receiver_integrity (__main__.Reels.test_receiver_integrity) ... ok
+test_record_conflicts (__main__.Reels.test_record_conflicts) ... ok
+test_reopen_incomplete_demo (__main__.Reels.test_reopen_incomplete_demo) ... ok
+test_reopen_valid_demo (__main__.Reels.test_reopen_valid_demo) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.196s
+
+OK
+pull.py exit 0 ready: 3 pulls / 50 frames; saved 28; warnings=3 errors=0
+handoff.py exit 0 verified four files; planning status=ready
+reconstructed 42 placed frames; 5 cuts; sha256=594398572647fc1878a7d442211fadd5e7e40b528d398f47c6b4ccffe5f52db4
+handoff.py exit 2 handoff: integrity mismatch: recut.csv

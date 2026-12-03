@@ -1,0 +1,65 @@
+{
+  "name": "架旁多等一拍",
+  "tapes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "params": {
+    "mount": 3,
+    "unload": 2,
+    "seek": 1,
+    "read": 1,
+    "aging": 12
+  },
+  "jobs": [
+    {
+      "id": "J1",
+      "at": 0,
+      "tape": "B",
+      "pos": 2,
+      "size": 2,
+      "due": 17
+    },
+    {
+      "id": "J2",
+      "at": 3,
+      "tape": "B",
+      "pos": 1,
+      "size": 2,
+      "due": 20
+    },
+    {
+      "id": "J3",
+      "at": 10,
+      "tape": "A",
+      "pos": 0,
+      "size": 3,
+      "due": 27
+    },
+    {
+      "id": "J4",
+      "at": 1,
+      "tape": "C",
+      "pos": 3,
+      "size": 2,
+      "due": 22
+    },
+    {
+      "id": "J5",
+      "at": 8,
+      "tape": "C",
+      "pos": 2,
+      "size": 3,
+      "due": 21
+    },
+    {
+      "id": "J6",
+      "at": 3,
+      "tape": "A",
+      "pos": 1,
+      "size": 1,
+      "due": 24
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"title":"同一对锁的相反加锁顺序","jobs":[
+ {"id":"L","arrival":0,"priority":1,"script":[["lock","A"],["cpu",1],["lock","B"],["unlock","B"],["unlock","A"]]},
+ {"id":"H","arrival":1,"priority":9,"script":[["lock","B"],["lock","A"],["unlock","A"],["unlock","B"]]}
+]}

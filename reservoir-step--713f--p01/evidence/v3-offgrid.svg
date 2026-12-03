@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="655" viewBox="0 0 1080 655" role="img" aria-labelledby="title desc">
+<title id="title">端点出流与数值退水</title><desc id="desc">同一步长的整步脉冲与固定暴雨。横轴时间，纵轴末端出流。圆点标出计算时刻，折线连接离散端点。</desc>
+<rect width="1080" height="655" fill="#faf9f4"/>
+<g font-family="sans-serif" fill="#192d33">
+<text x="38.0" y="49.0" font-size="30" text-anchor="start" fill="#233a40">数值水库何时出现负出流？   Δt/R = 4.0</text>
+<text x="39.0" y="80.0" font-size="17" text-anchor="start" fill="#233a40">圆点标出步末瞬时出流，菱形标出原始入流的解析峰值。负出流来自数值计算。</text>
+<line x1="43.00" y1="111.00" x2="83.00" y2="111.00" stroke="#955b10" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="93.0" y="117.0" font-size="15" text-anchor="start" fill="#233a40">原始入流解析解</text>
+<line x1="290.00" y1="111.00" x2="330.00" y2="111.00" stroke="#00756c" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="340.0" y="117.0" font-size="15" text-anchor="start" fill="#233a40">分箱入流解析解</text>
+<line x1="537.00" y1="111.00" x2="577.00" y2="111.00" stroke="#a33759" stroke-width="3"/>
+<text x="587.0" y="117.0" font-size="15" text-anchor="start" fill="#233a40">梯形差分</text>
+<text x="41.0" y="155.0" font-size="20" text-anchor="start" fill="#233a40">整步单位脉冲</text>
+<text x="230.0" y="155.0" font-size="14" text-anchor="start" fill="#233a40">Q [m³/h]</text>
+<line x1="91.00" y1="325.95" x2="1032.00" y2="325.95" stroke="#d9dfdc" stroke-width="1"/>
+<text x="83.0" y="330.9" font-size="13" text-anchor="end" fill="#233a40">-0.444</text>
+<line x1="91.00" y1="292.47" x2="1032.00" y2="292.47" stroke="#97a6a7" stroke-width="1"/>
+<text x="83.0" y="297.5" font-size="13" text-anchor="end" fill="#233a40">0</text>
+<line x1="91.00" y1="242.26" x2="1032.00" y2="242.26" stroke="#d9dfdc" stroke-width="1"/>
+<text x="83.0" y="247.3" font-size="13" text-anchor="end" fill="#233a40">0.667</text>
+<line x1="91.00" y1="192.05" x2="1032.00" y2="192.05" stroke="#d9dfdc" stroke-width="1"/>
+<text x="83.0" y="197.1" font-size="13" text-anchor="end" fill="#233a40">1.33</text>
+<line x1="91.00" y1="180.00" x2="91.00" y2="338.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="91.0" y="359.0" font-size="13" text-anchor="middle" fill="#233a40">0</text>
+<line x1="326.25" y1="180.00" x2="326.25" y2="338.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="326.2" y="359.0" font-size="13" text-anchor="middle" fill="#233a40">8</text>
+<line x1="561.50" y1="180.00" x2="561.50" y2="338.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="561.5" y="359.0" font-size="13" text-anchor="middle" fill="#233a40">16</text>
+<line x1="796.75" y1="180.00" x2="796.75" y2="338.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="796.8" y="359.0" font-size="13" text-anchor="middle" fill="#233a40">24</text>
+<line x1="1032.00" y1="180.00" x2="1032.00" y2="338.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="1032.0" y="359.0" font-size="13" text-anchor="middle" fill="#233a40">32</text>
+<text x="1032.0" y="378.0" font-size="13" text-anchor="end" fill="#233a40">t [h]</text>
+<polyline points="91.00,292.47 208.62,218.54 326.25,291.12 443.88,292.45 561.50,292.47 679.12,292.47 796.75,292.47 914.38,292.47 1032.00,292.47" fill="none" stroke="#955b10" stroke-width="2.4" stroke-dasharray="3 6"/>
+<circle cx="91.00" cy="292.47" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="208.62" cy="218.54" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="326.25" cy="291.12" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="443.88" cy="292.45" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="561.50" cy="292.47" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="679.12" cy="292.47" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="796.75" cy="292.47" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="914.38" cy="292.47" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="1032.00" cy="292.47" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<polyline points="91.00,292.47 208.62,218.54 326.25,291.12 443.88,292.45 561.50,292.47 679.12,292.47 796.75,292.47 914.38,292.47 1032.00,292.47" fill="none" stroke="#00756c" stroke-width="2.4" stroke-dasharray="8 4"/>
+<circle cx="91.00" cy="292.47" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="208.62" cy="218.54" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="326.25" cy="291.12" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="443.88" cy="292.45" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="561.50" cy="292.47" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="679.12" cy="292.47" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="796.75" cy="292.47" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="914.38" cy="292.47" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="1032.00" cy="292.47" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<polyline points="91.00,292.47 208.62,192.05 326.25,325.95 443.88,281.32 561.50,296.19 679.12,291.23 796.75,292.89 914.38,292.34 1032.00,292.52" fill="none" stroke="#a33759" stroke-width="2.4"/>
+<circle cx="91.00" cy="292.47" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="208.62" cy="192.05" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="326.25" cy="325.95" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="443.88" cy="281.32" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="561.50" cy="296.19" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="679.12" cy="291.23" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="796.75" cy="292.89" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="914.38" cy="292.34" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="1032.00" cy="292.52" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<polygon points="208.62,212.54 214.62,218.54 208.62,224.54 202.62,218.54" fill="#ffc765" stroke="#6f480d" stroke-width="1.6"/>
+<text x="41.0" y="407.0" font-size="20" text-anchor="start" fill="#233a40">固定物理历时暴雨</text>
+<text x="230.0" y="407.0" font-size="14" text-anchor="start" fill="#233a40">Q [m³/h]</text>
+<line x1="91.00" y1="577.95" x2="1032.00" y2="577.95" stroke="#97a6a7" stroke-width="1"/>
+<text x="83.0" y="582.9" font-size="13" text-anchor="end" fill="#233a40">0</text>
+<line x1="91.00" y1="511.00" x2="1032.00" y2="511.00" stroke="#d9dfdc" stroke-width="1"/>
+<text x="83.0" y="516.0" font-size="13" text-anchor="end" fill="#233a40">0.0476</text>
+<line x1="91.00" y1="444.05" x2="1032.00" y2="444.05" stroke="#d9dfdc" stroke-width="1"/>
+<text x="83.0" y="449.1" font-size="13" text-anchor="end" fill="#233a40">0.0952</text>
+<line x1="91.00" y1="432.00" x2="91.00" y2="590.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="91.0" y="611.0" font-size="13" text-anchor="middle" fill="#233a40">0</text>
+<line x1="326.25" y1="432.00" x2="326.25" y2="590.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="326.2" y="611.0" font-size="13" text-anchor="middle" fill="#233a40">1</text>
+<line x1="561.50" y1="432.00" x2="561.50" y2="590.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="561.5" y="611.0" font-size="13" text-anchor="middle" fill="#233a40">2</text>
+<line x1="796.75" y1="432.00" x2="796.75" y2="590.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="796.8" y="611.0" font-size="13" text-anchor="middle" fill="#233a40">3</text>
+<line x1="1032.00" y1="432.00" x2="1032.00" y2="590.00" stroke="#e2e6e2" stroke-width="1"/>
+<text x="1032.0" y="611.0" font-size="13" text-anchor="middle" fill="#233a40">4</text>
+<text x="1032.0" y="630.0" font-size="13" text-anchor="end" fill="#233a40">t [h]</text>
+<polyline points="91.00,577.95 1032.00,574.95" fill="none" stroke="#955b10" stroke-width="2.4" stroke-dasharray="3 6"/>
+<circle cx="91.00" cy="577.95" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="1032.00" cy="574.95" r="4.8" stroke="#955b10" fill="#faf9f4" stroke-width="1.6"/>
+<polyline points="91.00,577.95 1032.00,543.42" fill="none" stroke="#00756c" stroke-width="2.4" stroke-dasharray="8 4"/>
+<circle cx="91.00" cy="577.95" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="1032.00" cy="543.42" r="2.7" stroke="#00756c" fill="#faf9f4" stroke-width="1.6"/>
+<polyline points="91.00,577.95 1032.00,531.05" fill="none" stroke="#a33759" stroke-width="2.4"/>
+<circle cx="91.00" cy="577.95" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<circle cx="1032.00" cy="531.05" r="2.7" stroke="#a33759" fill="#faf9f4" stroke-width="1.6"/>
+<polygon points="138.05,438.05 144.05,444.05 138.05,450.05 132.05,444.05" fill="#ffc765" stroke="#6f480d" stroke-width="1.6"/>
+<text x="1010.0" y="408.0" font-size="14" text-anchor="end" fill="#85530c">解析峰 0.09516，采样峰 0.002129 m³/h</text>
+</g>
+</svg>

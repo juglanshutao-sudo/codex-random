@@ -1,0 +1,7 @@
+100 independent five-key weighted cases, all 120 insertion orders per case: matched
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 3 key:1 200000005 key:0 100000006
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 7 key:3 300000017 key:0 100000021
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 31 key:15 500000129 key:0 100000155
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 127 key:63 700000769 key:0 100000889
+exit 1 stderr ["UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 252: surrogates not allowed"]
+exit 1 stderr ['ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit']

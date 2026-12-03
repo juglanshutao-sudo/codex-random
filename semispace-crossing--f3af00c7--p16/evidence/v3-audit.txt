@@ -1,0 +1,9 @@
+identity clean export {'steps': 5, 'collections': 1, 'events': 5}
+  REJECT @20 line 5.result: expected '@22', saw '@20'
+  REJECT @2 line 5.result: expected '@22', saw '@2'
+crossing clean export {'steps': 23, 'collections': 2, 'events': 24}
+  REJECT reuse destination line 14.collections[0].events[2].new: expected 20, saw -1
+transit clean export {'steps': 5, 'collections': 1, 'events': 3}
+  REJECT temporary root line 5.collections[0].events[1].source: expected 'argument 0', saw 'root only'
+recovery clean export {'steps': 6, 'collections': 2, 'events': 4}
+  REJECT OOM rollback line 3.roots.pin: expected '@6', saw '@0'

@@ -1,0 +1,11 @@
+obstacle=coordinates.csv rc=2 changed=['plate.svg', 'proof.pdf', 'report.json']
+obstacle=plate.svg rc=2 changed=['report.json']
+obstacle=proof.pdf rc=2 changed=['plate.svg', 'report.json']
+obstacle=report.json rc=2 changed=[]
+Traceback (most recent call last):
+  File "verify_publish.py", line 68, in <module>
+    main()
+  File "verify_publish.py", line 42, in main
+    assert not failure, 'failed export changed previous artifacts'
+           ^^^^^^^^^^^
+AssertionError: failed export changed previous artifacts

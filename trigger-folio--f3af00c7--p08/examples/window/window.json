@@ -1,0 +1,115 @@
+{
+  "format": "trigger-folio/3",
+  "station": "Yunhe Lab",
+  "device": "R3",
+  "start": "2026-11-30T23:59:59.999000",
+  "trigger": "2026-12-01T00:00:00.001250",
+  "trigger_offset_ms": "2.25",
+  "timemult_us": "2",
+  "rate_segments": [
+    {
+      "hz": "1000",
+      "end_sample": 3
+    },
+    {
+      "hz": "2000",
+      "end_sample": 6
+    }
+  ],
+  "requested_basis": "recorded",
+  "chosen_basis": "recorded",
+  "unavailable_reason": {
+    "recorded": null,
+    "nominal": null
+  },
+  "closed_window_ms": [
+    "-1/4",
+    "3/4"
+  ],
+  "analog": [
+    {
+      "key": "A1",
+      "name": "IA",
+      "phase": "A",
+      "circuit": "Feeder",
+      "unit": "A",
+      "gain": "0.25",
+      "bias": "-2",
+      "skew_us": "0",
+      "primary": "400",
+      "secondary": "5",
+      "side": "S",
+      "raw_min": "-32767",
+      "raw_max": "32767"
+    },
+    {
+      "key": "A2",
+      "name": "VA",
+      "phase": "A",
+      "circuit": "Bus",
+      "unit": "kV",
+      "gain": "0.02",
+      "bias": "0.5",
+      "skew_us": "0",
+      "primary": "110",
+      "secondary": "1",
+      "side": "P",
+      "raw_min": "-32767",
+      "raw_max": "32767"
+    }
+  ],
+  "digital": [
+    {
+      "key": "D1",
+      "name": "Trip",
+      "phase": "",
+      "circuit": "Feeder",
+      "normal": 0
+    },
+    {
+      "key": "D2",
+      "name": "52a",
+      "phase": "",
+      "circuit": "Breaker",
+      "normal": 1
+    }
+  ],
+  "predecessor": {
+    "sample": 2,
+    "time_ms_exact": "-5/4",
+    "states": {
+      "D1": 0,
+      "D2": 1
+    }
+  },
+  "edges": [
+    {
+      "channel": "D1",
+      "name": "Trip",
+      "before": 0,
+      "after": 1,
+      "from_sample": 3,
+      "from_time_ms_exact": "-31/125",
+      "sample": 4,
+      "time_ms_exact": "63/250"
+    },
+    {
+      "channel": "D2",
+      "name": "52a",
+      "before": 1,
+      "after": 0,
+      "from_sample": 4,
+      "from_time_ms_exact": "63/250",
+      "sample": 5,
+      "time_ms_exact": "3/4"
+    }
+  ],
+  "selected_count": 3,
+  "analog_exceptions": [],
+  "sha256": {
+    "cfg": "6a0bb6cae657cc6791f81c5260199a37e3a93a280f76510dcc73bf07ba936b52",
+    "dat": "ca4f850bb8020842fc0524c29e1095c33b52775fbb5b3c743c80d330ea4f8299",
+    "waveform.csv": "6d74c26f5574f4bfdc81161c90273dfcb59bd965096771bcfb712de7b8f8854a"
+  },
+  "metadata_sha256": "ac398e9a80f9922f9efd95334fb17e58066e3e3dd66061c1e20968ac296ce752"
+}

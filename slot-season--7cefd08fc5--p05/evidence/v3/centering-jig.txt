@@ -1,0 +1,61 @@
+SLOT SEASON  /  Centering jig repeatability
+Decision            feasible
+Fit required        assembly at shop MC + dry/wet service
+Units               mm
+Panel               white_fir · tangential
+DCC per 1% MC       0.00245
+Model               USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5
+MC dry / shop / wet 6 / 10 / 14 %
+Opening ± error     400 ± 0.25
+Grooves L / R       12 / 11 ± 0.15 each
+Minimum per edge    hold 3, gap 2
+Cut tolerance       ±0.2
+Center (+ right)    0 ± 0.5 mm
+Lower bound         ≈411.48055  (dry/left, dry/right)
+Upper bound         ≈412.20840  (wet/right)
+Grid                0.5 mm × integer; 2 permissible cuts
+Allowed marks       411.5 to 412
+
+NOMINAL CUT   412 mm   PASS
+  Installation targets with ±0.5 error: -0.25718 to 0.10522 mm (+ right)
+  Closest usable target: 0 mm
+  Maximum ± centering error at requested target: 0.60522 mm
+  dry  width 407.76436 .. 408.16044 mm
+    left  min hold 3.25718, min gap 7.14478 mm
+          surplus hold 0.25718, gap 5.14478
+    right min hold 3.25718, min gap 6.14478 mm
+          surplus hold 0.25718, gap 4.14478
+  shop  width 411.8 .. 412.2 mm
+    left  min hold 5.275, min gap 5.125 mm
+          surplus hold 2.275, gap 3.125
+    right min hold 5.275, min gap 4.125 mm
+          surplus hold 2.275, gap 2.125
+  wet  width 415.83564 .. 416.23956 mm
+    left  min hold 7.29282, min gap 3.10522 mm
+          surplus hold 4.29282, gap 1.10522
+    right min hold 7.29282, min gap 2.10522 mm
+          surplus hold 4.29282, gap 0.10522
+
+MEASURED TRIAL   412 mm   PASS
+Measured width at shop MC; on cutting grid: True
+  Installation targets with ±0.5 error: -0.3562 to 0.2062 mm (+ right)
+  Closest usable target: 0 mm
+  Maximum ± centering error at requested target: 0.7062 mm
+  dry  width 407.9624 .. 407.9624 mm
+    left  min hold 3.3562, min gap 7.2438 mm
+          surplus hold 0.3562, gap 5.2438
+    right min hold 3.3562, min gap 6.2438 mm
+          surplus hold 0.3562, gap 4.2438
+  shop  width 412 .. 412 mm
+    left  min hold 5.375, min gap 5.225 mm
+          surplus hold 2.375, gap 3.225
+    right min hold 5.375, min gap 4.225 mm
+          surplus hold 2.375, gap 2.225
+  wet  width 416.0376 .. 416.0376 mm
+    left  min hold 7.3938, min gap 3.2062 mm
+          surplus hold 4.3938, gap 1.2062
+    right min hold 7.3938, min gap 2.2062 mm
+          surplus hold 4.3938, gap 0.2062
+
+Assume a fixed opening and a restraint maintaining the stated center range.
+USDA estimates describe species averages at 6–14% wood MC.

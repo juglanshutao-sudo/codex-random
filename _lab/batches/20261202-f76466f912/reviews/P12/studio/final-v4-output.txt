@@ -1,0 +1,37 @@
+default exported 274 nominal 2.1 u min vertex pair (distance upper bound) (0.6754628043053263, (366.675, 197.985), (367.35, 197.96))
+split/reload/export 274 -> 275 child pigments ['#40443d', '#3f433c']
+return preset 留空 12 处 · 内弯翻折 9 / 石片相交 3。可缩小行宽或拉平曲线。
+legacy draft 最窄缝 · 0.174 u 同在第 9 行。亮边标出参与量测的两片。
+after locate + ]: 所选石片 · 第 1 行 / 第 1 片 material= 第 1 行 · 铁锈 · 27.6 u can split True
+keyboard paint changed only ['0-0.0000000'] split creates child; preview, material, highlight agree
+reverse select from seam 所选石片 · 第 9 行 / 第 30 片
+change preset dismisses seam loupe; undo restores original geometry
+target 2.1 u; exported 271→271; undo identical to original, reload identical to repaired
+page errors []
+desktop mouse: old draft min seam row 9 -> keyboard ] row 1 / [ final row, pointer row 1, color + split and new preset all match lens, tools and status
+mobile touch: old draft min seam row 9 -> keyboard ] row 1 / [ final row, pointer row 1, color + split and new preset all match lens, tools and status
+f764-studio-before.svg GEOS 3.13.1-CAPI-1.19.2 valid 271 interior overlaps 0 closest (0.1740459709386929, '8-0.4333333', '8-0.4000000')
+f764-studio-after.svg GEOS 3.13.1-CAPI-1.19.2 valid 271 interior overlaps 0 closest (2.100018433784255, '3-0.7666667', '3-0.7333333')
+GEOS 3.13.1-CAPI-1.19.2
+river        repair=0 n=274 pairs=37401 target=2.10 geos=0.67546280
+river        repair=1 n=274 pairs=37401 target=2.10 geos=2.10001870
+ridge        repair=0 n=239 pairs=28441 target=2.10 geos=0.77448886
+ridge        repair=1 n=239 pairs=28441 target=2.10 geos=2.10001872
+return       repair=0 n=278 pairs=38503 target=2.10 geos=0.88960272
+return       repair=1 n=278 pairs=38503 target=2.10 geos=2.10000124
+review-case  repair=0 n=271 pairs=36585 target=2.10 geos=0.17404597
+review-case  repair=1 n=271 pairs=36585 target=2.10 geos=2.10001843
+crossing     repair=0 n=165 pairs=13530 target=2.10 geos=0.23609788
+crossing     repair=1 n=165 pairs=13530 target=2.10 geos=2.10001883
+width-0      repair=0 n=274 pairs=37401 target=1.00 geos=0.11253503
+width-0      repair=1 n=274 pairs=37401 target=1.00 geos=1.00001836
+width-1      repair=0 n=241 pairs=28920 target=1.75 geos=0.71439555
+width-1      repair=1 n=241 pairs=28920 target=1.75 geos=1.75001871
+width-2      repair=0 n=277 pairs=38226 target=2.50 geos=0.25240048
+width-2      repair=1 n=277 pairs=38226 target=2.50 geos=2.50001821
+width-3      repair=0 n=272 pairs=36856 target=3.25 geos=0.34009410
+width-3      repair=1 n=272 pairs=36856 target=3.25 geos=3.25000768
+width-4      repair=0 n=232 pairs=26796 target=4.00 geos=1.15086446
+width-4      repair=1 n=232 pairs=26796 target=4.00 geos=4.00001867
+browser file edited-river.svg n=271 min=0.17404597
+browser file repaired-river.svg n=271 min=2.10001843

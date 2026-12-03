@@ -1,0 +1,61 @@
+Independent 24-stop circuits checked 34712 directional traces across 800 seeded positions.
+
+Single loop · B6 N
+6 . J . . . .
+5 . . R . . .
+4 . . . . . .
+3 . . . . . .
+2 . . . . . .
+1 . . . . . .
+  A B C D E F
+(NW arc) A5 → B5 → C5
+
+Multiple loops · B5 N
+6 . . . . . .
+5 . J . . . .
+4 . . . . . .
+3 . . . . . .
+2 . . . . . .
+1 . . . . R .
+  A B C D E F
+B6 → (NW arc) A5 → B5 → C5 → D5 → E5 → F5 → (NE arc) E6 → E5 → E4 → E3 → E2 → E1
+
+No loop before enemy · B5 S
+6 . . . . . .
+5 . J . . . .
+4 . R . . . .
+3 . . . . . .
+2 . . . . . .
+1 . . . . . .
+  A B C D E F
+Capture rejected.
+
+Friendly obstruction · B5 N
+6 . . . . . .
+5 J J R . . .
+4 . . . . . .
+3 . . . . . .
+2 . . . . . .
+1 . . . . . .
+  A B C D E F
+Capture rejected.
+
+Stop on first enemy · B5 N
+6 . . . . . .
+5 . J R R . .
+4 . . . . . .
+3 . . . . . .
+2 . . . . . .
+1 . . . . . .
+  A B C D E F
+B6 → (NW arc) A5 → B5 → C5
+
+Pass vacated origin · B5 N
+6 . . . . . .
+5 . J R . . .
+4 . . . . . .
+3 . . . . . .
+2 . . . . . .
+1 . . . . . .
+  A B C D E F
+B6 → (NW arc) A5 → B5 → C5

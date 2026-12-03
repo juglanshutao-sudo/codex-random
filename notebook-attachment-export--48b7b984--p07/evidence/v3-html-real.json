@@ -1,0 +1,30 @@
+{
+  "original_fixture_sha256": "51ae8d8de92a030cda35422316dd7882dde395f7a329867b43fcc9dcf731568d",
+  "case": "published HTML layout reconstructed with both original cell-scoped bundles",
+  "export": "2 cells, 2 image references, 0 unresolved, 0 warnings, 0 unused attachments",
+  "verify": "verified 2 exported references and 2 image files",
+  "reopened_html": [
+    {
+      "cell": 1,
+      "html_attributes": {
+        "src": "images/5c9063b436cedf0567480fe487ece0d1479ea9545f310cba93fa184ccbab290d.png",
+        "alt": "panel 1"
+      },
+      "mime": "image/png",
+      "source_sha256": "5c9063b436cedf0567480fe487ece0d1479ea9545f310cba93fa184ccbab290d",
+      "bytes": 2180
+    },
+    {
+      "cell": 2,
+      "html_attributes": {
+        "src": "images/fec84a811b702cea424fe63b10cdf85583f04a0bf3d738f2d184344acd2e1c02.svg",
+        "align": "right",
+        "width": "500",
+        "alt": "panel 2"
+      },
+      "mime": "image/svg+xml",
+      "source_sha256": "fec84a811b702cea424fe63b10cdf85583f04a0bf3d738f2d184344acd2e1c02",
+      "bytes": 11002
+    }
+  ]
+}

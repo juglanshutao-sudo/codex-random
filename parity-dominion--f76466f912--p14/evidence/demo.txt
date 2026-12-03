@@ -1,0 +1,4 @@
+original                 Even [0, 1, 2, 3, 4]   Odd [5, 6]
+priority(3): 4 -> 5      Even []   Odd [0, 1, 2, 3, 4, 5, 6]
+edge(1): 3 -> 5          Even [3]   Odd [0, 1, 2, 4, 5, 6]
+tampered strategy: {"valid": false, "reason": "losing-cycle", "player": 0, "max_priority": 1, "prefix": [0, 1, 2], "cycle": [2, 1, 2]}

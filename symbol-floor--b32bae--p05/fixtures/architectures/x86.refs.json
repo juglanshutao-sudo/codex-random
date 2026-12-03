@@ -1,0 +1,23 @@
+[
+  {
+    "binary": "usr/bin/consumer",
+    "soname": "libfloor.so.2",
+    "symbol": "base",
+    "abi": "LIB_1",
+    "binding": "strong"
+  },
+  {
+    "binary": "usr/bin/consumer",
+    "soname": "libfloor.so.2",
+    "symbol": "fast",
+    "abi": "LIB_2",
+    "binding": "strong"
+  },
+  {
+    "binary": "usr/bin/consumer",
+    "soname": "libfloor.so.2",
+    "symbol": "twin",
+    "abi": "LIB_2",
+    "binding": "strong"
+  }
+]

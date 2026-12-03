@@ -1,0 +1,47 @@
+{
+  "name": "Target notch · 8 mm front ease",
+  "units": "mm",
+  "totalEase": 0,
+  "outOfRange": 1,
+  "sections": [
+    {
+      "from": "Front",
+      "to": "Ease mark",
+      "capLength": 30.999999999999996,
+      "armLength": 25,
+      "ease": 5.9999999999999964,
+      "range": [
+        6,
+        6
+      ],
+      "miss": -3.552713678800501e-15,
+      "status": "within"
+    },
+    {
+      "from": "Ease mark",
+      "to": "Shoulder",
+      "capLength": 27.000000000000004,
+      "armLength": 25,
+      "ease": 2.0000000000000036,
+      "range": [
+        2,
+        2
+      ],
+      "miss": 3.552713678800501e-15,
+      "status": "within"
+    },
+    {
+      "from": "Shoulder",
+      "to": "Back",
+      "capLength": 42,
+      "armLength": 50,
+      "ease": -8,
+      "range": [
+        0,
+        0
+      ],
+      "miss": -8,
+      "status": "short"
+    }
+  ]
+}

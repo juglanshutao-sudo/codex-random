@@ -1,0 +1,49 @@
+task /root/qa_field; batch 20261202-f76466f912; independent external reviewer
+
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]; Linux-6.18.64-x86_64-with-glibc2.41
+
+git commit 8f2491b1d27456e38a33b428407cf0fb0b8757a2
+
+30 frozen project blobs verified with git ls-tree and SHA1(blob envelope).
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_blank_and_zero_fields (test_seam.WorksheetTests.test_blank_and_zero_fields) ... ok
+test_can_minimum_mixed_units_and_ties (test_seam.WorksheetTests.test_can_minimum_mixed_units_and_ties) ... ok
+test_complete (test_seam.WorksheetTests.test_complete) ... ok
+test_export_roundtrip_no_overwrite (test_seam.WorksheetTests.test_export_roundtrip_no_overwrite) ... ok
+test_header_only (test_seam.WorksheetTests.test_header_only) ... ok
+test_incomplete_and_zero_minima (test_seam.WorksheetTests.test_incomplete_and_zero_minima) ... ok
+test_independent_failures (test_seam.WorksheetTests.test_independent_failures) ... ok
+test_minimum_never_combines_across_marks (test_seam.WorksheetTests.test_minimum_never_combines_across_marks) ... ok
+test_missing_number_and_fraction (test_seam.WorksheetTests.test_missing_number_and_fraction) ... ok
+test_negative_export_numeric_columns_and_original_text (test_seam.WorksheetTests.test_negative_export_numeric_columns_and_original_text) ... ok
+test_observed_zero_keeps_line_and_limit (test_seam.WorksheetTests.test_observed_zero_keeps_line_and_limit) ... ok
+test_plan_geometry (test_seam.WorksheetTests.test_plan_geometry) ... ok
+test_template (test_seam.WorksheetTests.test_template) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.205s
+
+OK
+
+exit 0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /workspace/batch-20261202-f76466f912/_lab/batches/20261202-f76466f912/reviews/P07/external/reproduce.py.log /tmp/f764-field-external/p07-v4/seam-teardown--f76466f912--p07
+run template field.json exit 0
+run inspect field.json complete.csv --export complete.zip exit 0
+run inspect plan.json original.csv --export complete-reopen.zip exit 0
+ties and inclusive spec 0.4760 0.254 60° BH line 2 [sensor-60] + CH line 3 [sensor-60] + plate foil77 - W line 4 [sensor-60] | 180° BH line 7 [sensor-180] + CH line 8 [sensor-180] + plate foil77 - W line 9 [sensor-180] 45° optical reading line 18 [sensor-45] | 225° optical reading line 22 [sensor-225]
+run inspect field.json partial.csv --export partial.zip exit 1
+run inspect plan.json original.csv --export partial-reopen.zip exit 1
+run inspect field.json duplicates.csv --export duplicates.zip exit 1
+run inspect plan.json original.csv --export duplicates-reopen.zip exit 1
+zero, missing, duplicates, wrong can and ZIP re-open verified
+run inspect field.json negative.csv --export negative.zip exit 1
+run inspect plan.json original.csv --export negative-reopen.zip exit 1
+derived negative mm, JSON '-0.794' CSV '-0.794'
+point CSV negative mm '-0.794'
+run inspect field.json textfields.csv --export textfields.zip exit 1
+run inspect plan.json original.csv --export textfields-reopen.zip exit 1
+both signed numeric columns, independent parse, original bytes, protected CSV text fields verified
+
+exit 0

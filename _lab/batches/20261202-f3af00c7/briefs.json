@@ -1,0 +1,657 @@
+[
+  {
+    "slug": "foldover-bench",
+    "title": "翻面试验台 · Foldover Bench",
+    "goal": "帮助试验设计学习者识别一个看似显著的主效应究竟来自哪项交互。",
+    "mechanism": "用 ±1 列的乘积构造正规二水平分部析因设计、建立有符号别名组；添加折叠实验行后重新计算列内积和模型秩。",
+    "io": "输入生成元、真实效应、噪声种子、待翻转因子；输出试验次序、别名表、对比估计和追加前后的可估性。",
+    "difference": "strata-orchard 以拉丁超立方降低积分方差；本研究量化分部析因设计内主效应与交互效应的完全混杂，以及增加试验对解混的作用。",
+    "difficulties": "必须区分完全别名、部分相关、不同符号和完全可估；追加试验未必能分开每一对效应。",
+    "uncertainty": "部分折叠时简单的别名等价表可能暗示过高的可估性。",
+    "test": "以 D=ABC 的八次设计检验 AB=CD，翻转 D 后全析因十六次的列正交；对所有追加前后矩阵用独立整数秩或穷举列核查。",
+    "conditions": "先限制独立基因子数量与二阶项，固定试验预算，保留零噪声精确对照；含噪估计标出生成假设。",
+    "value": "让学习者用实际增加的试验行数换取识别能力，看到一次折叠能消除哪些歧义。",
+    "refs": [
+      {
+        "title": "NIST/SEMATECH · Mirror-Image foldover designs",
+        "url": "https://itl.nist.gov/div898/handbook/pri/section3/pri3381.htm",
+        "use": "查阅表3.34与增广符号矩阵，以分辨率III半分数设计的主效应和双因子混杂作为对照。"
+      },
+      {
+        "title": "NIST/SEMATECH · Alternative foldover designs",
+        "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3382.htm",
+        "use": "查阅表3.36单独反向X4的例子，用于检验选择性解混时其他项仍有别名。"
+      },
+      {
+        "title": "Penn State STAT 503 · 2-level Fractional Factorial Designs, §8.3",
+        "url": "https://online.stat.psu.edu/stat503/Lesson08",
+        "use": "检索页所示折叠实验矩阵及不同因子选项用于核对增广行数、列取值与别名方向。"
+      }
+    ],
+    "category": "F",
+    "slot": "P01",
+    "project_id": "20261202-f3af00c7-P01",
+    "project_path": "foldover-bench--f3af00c7--p01",
+    "owner": "/root/p01",
+    "research": true,
+    "batch_id": "20261202-f3af00c7"
+  },
+  {
+    "slug": "dimer-parity",
+    "title": "同样多的阻塞格，空档奇偶会让环上二聚体少铺多少？",
+    "goal": "在固定阻塞点数与空格总数的环上，比较均长 4 格的空档与 3、5 格各半的空档。假设后者会使可用面积中的平均铺满比例至少降低 5 个百分点，再用均长 6 与等量 5、7 的设计检验效应随尺度的变化。",
+    "mechanism": "阻塞点隔出独立的路径段。按随机无放回键序访问环边，两端都空时不可逆放置二聚体。另以第一条成功边为条件将路径分为左右两段，动态规划求每段的末态占用数期望，再相加；用最大匹配给出几何容量上界。",
+    "io": "输入空档长度、偶数个阻塞点、重复数及种子。输出每种布局的理论容量、解析期望、随机铺放均值、接受损失与可用格覆盖率差。",
+    "difference": "测量固定空格数、固定障碍数时的空档长度分布效应；区别于开放沙堆崩塌统计、排样优化与可逆晶格气体。登记库未发现随机顺序吸附/二聚体同题。",
+    "difficulties": "环首尾的边不能漏算或穿过阻塞点；须区分可用格与全部格作为分母；奇偶布局同时改变方差，结论限于所比较的具体分布。",
+    "uncertainty": "以独立随机边序为重复单位，对均值差给置信区间并对照解析值。相同空档长度多重集换序后解析期望须相同。",
+    "test": "小路径逐一枚举边排列，核对递推 U(0)=U(1)=0、U(2)=2、U(3)=2、U(4)=10/3。所有末态均无相邻空可用格；固定两个主要尺度并报告各自阈值结果。",
+    "refs": [
+      {
+        "title": "Four Lectures on Non-Equilibrium Statistical Physics, random sequential adsorption section",
+        "url": "https://boulderschool.yale.edu/sites/default/files/files/boulder-lectures-sr_02.pdf",
+        "use": "格上不可逆二聚体与堵塞覆盖率"
+      },
+      {
+        "title": "Effects of impurities in random sequential adsorption on a one-dimensional substrate",
+        "url": "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.55.3731",
+        "use": "一维杂质初态改变最终覆盖率"
+      },
+      {
+        "title": "Random sequential adsorption on imprecise lattice",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27369530/",
+        "use": "基底微观安排能够改变堵塞行为，作为边界条件参照"
+      }
+    ],
+    "slot": "P02",
+    "project_id": "20261202-f3af00c7-P02",
+    "project_path": "dimer-parity--f3af00c7--p02",
+    "category": "F",
+    "owner": "/root/p02",
+    "research": true,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "deal-bias",
+    "title": "切牌有偏时，往返发牌仍能减小三家手牌的颜色偏差吗？",
+    "goal": "检验在 12 张牌、前 6 红后 6 黑、三家各 4 张时，对称往返座次是否在切牌概率 q=1/4、1/2、3/4 的每一档都比循环座次更接近完全随机的三家红牌数。逆转或持平即推翻严格普适优势。",
+    "mechanism": "从 Binomial(12,q) 取切点，保持每叠内部次序做均匀交错。枚举 2^12 个左右出牌串，k 个左标记决定切点，每串概率 q^k(1−q)^(12−k)。分别做循环、往返及连续分块发牌；将三家红牌数联合分布与多元超几何基线做总变差比较。",
+    "io": "输入红黑起始牌序、三家座次模板、切牌概率。输出联合计数分布、各座位边际偏差、总变差、发牌规则排名与最坏切点参数。",
+    "difference": "研究切牌有偏的单次正向交错洗牌怎样影响发牌规则的排名，区别于一般随机数检测和整副牌置换混合时间。登记库未发现发牌/洗牌/riffle 同题。",
+    "difficulties": "正向交错与逆向稳定分组会得到不同的手牌统计。超几何基准必须保留玩家的联合依赖；以整副牌概率代替公平手牌概率会失真。",
+    "uncertainty": "有理 q 可用精确算术消除抽样误差。进一步做 q 敏感性网格与反向起始牌序，报告不同参数和起点的适用范围。",
+    "test": "枚举小牌堆的所有标号排列，独立核对完全随机基线；q=0 或 1 应退化原牌序；各分布质量总和为 1。公开两个发牌规则在三点的有符号 TV 差及反例。",
+    "refs": [
+      {
+        "title": "Trailing the Dovetail Shuffle to Its Lair",
+        "url": "https://www.stat.berkeley.edu/~aldous/157/Papers/bayer_diaconis.pdf",
+        "use": "正向 GSR 切牌与洗牌模型的原始分析"
+      },
+      {
+        "title": "A Better Way to Deal the Cards",
+        "url": "https://websites.umich.edu/~mconger/monthly686-700.pdf",
+        "use": "循环和往返发牌对游戏随机性的影响"
+      },
+      {
+        "title": "Riffle Shuffles of Decks with Repeated Cards",
+        "url": "https://websites.umich.edu/divakar/8-CongerViswanath2006.pdf",
+        "use": "相同牌类与分手观察会改变混合问题"
+      }
+    ],
+    "slot": "P03",
+    "project_id": "20261202-f3af00c7-P03",
+    "project_path": "deal-bias--f3af00c7--p03",
+    "category": "F",
+    "owner": "/root/p03",
+    "research": true,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "bowedge-index",
+    "title": "有限角分辨率会把液滴虹角向内推多少？",
+    "goal": "在球形单色液滴的几何射线模型中，检验用理想折叠焦散预报的峰位修正，能否使折射率反演的中位绝对误差至少减半。比较对象为把模糊后亮峰直接当作几何虹角。",
+    "mechanism": "入射光按截面面积均匀，归一冲量参数 b 的权重为 2b。带一次内反射的出射角 θ=4 asin(b/n)−2 asin(b)。在 θ 最大点的两侧分别做射线角度映射后以高斯仪器角响应卷积。独立地卷积理想折叠密度 1/sqrt(θmax−θ) 得到单位模糊宽度的峰位偏移系数，不用试验折射率做拟合。分别以观测峰和修正峰对几何角到 n 的单调关系求逆。",
+    "io": "输入折射率、角响应标准差、探测器分箱与种子，输出标准化角强度、两种折射率估计及误差、分辨率敏感性和未改善的工况。",
+    "difference": "已查登记中的 catacaustic-folios 是镜面曲线反射的制图，ripple-lantern 是水面折射的底面纹理，refracted-arrival 求平界面最短时间路径。本题研究球形液滴内反射的角度极值和有限响应下的折射率反演偏差。",
+    "difficulties": "极值附近两条射线分支汇合，直接按角度匀采样会错计光线；不能混用反太阳点虹角和散射角。此纯几何模型没有衍射、偏振与背景多次散射，仅能检验仪器模糊的独立影响。",
+    "uncertainty": "对角度与 b 采样两次加密，记录网格误差。分层标出不同 n 与模糊宽度，另将像素网格平移半格测量离散峰位误差。",
+    "test": "对 n={1.30,1.33,1.36,1.40}，高斯 σ={0.05,0.15,0.4,0.8}° 的 16 工况做独立比较。解析驻点 b*=sqrt((4−n²)/3)，n=4/3 时虹角约 42°。检验面积权重归一与网格收敛，并报告修正前后中位绝对误差的比值。",
+    "refs": [
+      {
+        "title": "Practical Meteorology, Atmospheric Optics, Liquid-Drop Optics",
+        "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch22-Optics.pdf",
+        "use": "一次内反射的冲量参数与出射角几何公式"
+      },
+      {
+        "title": "Rainbows: Mie computations and the Airy approximation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20581954/",
+        "use": "更完整的波动光学参照，可界定几何单色模型的解释范围"
+      },
+      {
+        "title": "Right partial rainbow refractometry for measuring droplet refractive index and size",
+        "url": "https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2023.1326332/full",
+        "use": "从角向虹图反演液滴折射率的原始研究"
+      }
+    ],
+    "slot": "P04",
+    "project_id": "20261202-f3af00c7-P04",
+    "project_path": "bowedge-index--f3af00c7--p04",
+    "category": "F",
+    "owner": "/root/p04",
+    "research": true,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "phone-verdict",
+    "title": "音界复核 · Phone Verdict",
+    "goal": "语音标注员将同一话段的人工和自动 TextGrid 放在一起，优先回听有争议的音素边界。",
+    "mechanism": "解析原生长/短文本的 IntervalTier；用有序动态规划按标签编辑数再按边界时间代价配准。仅在两侧音素均连续对齐时计算一次内部边界差，插入、删除、替换及多解另列。",
+    "io": "参考和待审 TextGrid、层名、毫秒阈值 → 逐对音素 TSV、一次计数的内部边界差、越阈优先复核清单与可在 Praat 打开的复核点层。",
+    "difference": "Label Weave 将 Audacity 时间标签交给 Praat；Needle Align 学习双语句段对应。此处需要在两个同时间域语音标注间解释标签编辑及其对可测边界的影响。",
+    "difficulties": [
+      "长短格式中的独立标记、引号转义、无声区和层连续性。",
+      "重复音素导致多种最优配对，编辑切口附近不能凭空配对边界。"
+    ],
+    "uncertainty": "连续相同标签和插入短停顿时，能否给出稳定而且不过度报告的越阈复核条目。",
+    "test": "原生双 TextGrid 的已知偏移、重复音素、插入、缺失、短暂停顿、转义和空标签。对小例用穷举枚举顺序匹配核对最优值/多解，复读输出点层并核实例中每一内部边界只计一次。",
+    "refs": [
+      {
+        "title": "Praat TextGrid file formats",
+        "url": "https://praat.org/manual/TextGrid_file_formats.html",
+        "lesson": "独立数字与引号文本是格式数据；IntervalTier 的相邻及正时长约束。",
+        "difference": "将解析后的两个层配准并生成可定位的复核点。"
+      },
+      {
+        "title": "Montreal Forced Aligner evaluation",
+        "url": "https://montreal-forced-aligner.readthedocs.io/en/v3.4.0/user_guide/implementations/alignment_evaluation.html",
+        "lesson": "标签映射与起止时间能共同约束候选对；参考文档解释插删替换。",
+        "difference": "输出两侧邻居都可比较的内部边界及每次放弃比较的理由，不复刻 MFA 指标。"
+      },
+      {
+        "title": "Update on Montreal Forced Aligner performance",
+        "url": "https://memcauliffe.com/update-on-montreal-forced-aligner-performance.html",
+        "lesson": "手工 Buckeye 边界对照显示邻接静音、标签集选择会改变误差解释。",
+        "difference": "将研究汇总量落成可重新打开的单话段审阅文件。"
+      }
+    ],
+    "demand": [
+      {
+        "date": "2021-08-03",
+        "url": "https://memcauliffe.com/update-on-montreal-forced-aligner-performance.html",
+        "claim": "MFA 开发者在人工标注的 Buckeye 语料上逐词逐音素核对边界，解释发音变体与标签集差异对配对的影响。"
+      }
+    ],
+    "slot": "P05",
+    "project_id": "20261202-f3af00c7-P05",
+    "project_path": "phone-verdict--f3af00c7--p05",
+    "category": "C",
+    "owner": "/root/p05",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "locator-galley",
+    "title": "索引页码校样 · Locator Galley",
+    "goal": "书籍编辑在送印前，从 LaTeX 的原始索引记录查清一个页码范围怎样形成、覆盖了哪些输入行。",
+    "mechanism": "读取默认 MakeIndex 语法的 .idx，保留各级 sort@display 键与行号；区分显式起止范围和连续页的隐式合并，跟踪封装样式和页码类型，给出成对证据和冲突。",
+    "io": "默认格式 .idx 和隐式合并开关 → 逐词条校样、每个定位符或范围的形成理由、起止行号和诊断 JSON。",
+    "difference": "Page Crosswalk 对齐 EPUB 纸电页码，Cue Parts 处理发言事件。本项目从索引编排指令恢复同词条的页码形成与排印冲突。",
+    "difficulties": [
+      "必须先理解引号转义、嵌套 TeX 花括号、层次和封装符，再拆分标记。",
+      "显式范围包裹普通条目、罗马/阿拉伯页混用、同页不同封装及无对应开闭的可追溯性。"
+    ],
+    "uncertainty": "默认模式和关闭隐式范围时，在手工索引混用显式范围的场景下，能否逐段与 makeindex 输出对应。",
+    "test": "用原生 .idx 件验证 2 页/3 页阈值、-r、显式范围、层级同名、引号字面 !、不匹配起止、同页异体与罗马页码。选用可复现 makeindex 输出或独立手算逐项比对表。",
+    "refs": [
+      {
+        "title": "CTAN MakeIndex distribution and regression suite",
+        "url": "https://ctan.org/tex-archive/indexing/makeindex?lang=en",
+        "lesson": "发行目录附测试输入和预期 .ilg/.inx，保留独立参照。",
+        "difference": "把源行对应关系做成编辑可阅读的校样。"
+      },
+      {
+        "title": "Leslie Lamport, MakeIndex: An Index Processor for LaTeX",
+        "url": "https://mirrors.ctan.org/indexing/makeindex/doc/makeindex.pdf",
+        "lesson": "未闭合范围、错误封装和同页相互冲突记录需要不同诊断。",
+        "difference": "在正常与异常范围上均输出来源行。"
+      },
+      {
+        "title": "TeX Live makeindex manual",
+        "url": "https://man.archlinux.org/man/extra/texlive-doc/makeindex.1.en",
+        "lesson": "核对默认引号、层级、封装字符与页码种类。",
+        "difference": "项目可聚焦默认语法，在校样上标示覆盖范围；排除自定义 .ist。"
+      }
+    ],
+    "demand": [
+      {
+        "date": "2020-01-02",
+        "url": "https://tex.stackexchange.com/questions/522728/how-to-disable-ranges-with-makeindex-instead-showing-list-of-pages",
+        "claim": "实际书籍索引作者询问为何 5、6、7 被合为一段以及如何回到逐页输出，揭示编辑需要理解隐式范围形成。"
+      }
+    ],
+    "slot": "P06",
+    "project_id": "20261202-f3af00c7-P06",
+    "project_path": "locator-galley--f3af00c7--p06",
+    "category": "C",
+    "owner": "/root/p06",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "ordinate-relay",
+    "title": "谱线接点 · Ordinate Relay",
+    "goal": "红外光谱资料维护者将厂商导出的 JCAMP-DX 单谱还原成带单位的 XY 表，并确认差分压缩跨行时没有插错一个采样点。",
+    "mechanism": "为 (X++(Y..Y)) 重建递增/递减等距坐标，解释 AFFN/PAC/SQZ/DIF/DUP；在 DIF 记录行首交叉核对上一行的绝对末值，识别终结检查行，保留源行及比例因子。",
+    "io": "单块 JCAMP-DX 4.24 红外 .jdx → 有量纲坐标 CSV、样点数、压缩记录和 X/Y 接点检查报告，校验失败时报告源行。",
+    "difference": "Port Paper 解算 Touchstone 复参量，LogStride 处理 LAS 深度和测井可信区间。本项目解决光谱差分及重复操作、递减轴、跨行重复检查点。",
+    "difficulties": [
+      "DUP 累计包含前一次差分的应用次数，Y 检查点不可作为新样本重复输出。",
+      "负梯度轴和缩放因子须与 FIRSTX/LASTX/NPOINTS 一致，X 坐标容许文本舍入而 Y 中继值需按原始值核对。"
+    ],
+    "uncertainty": "同一人工光谱采用明码、绝对值压缩和跨行 DIFDUP 表示时，能否恢复完全一致的样点、可靠定位单个损坏接点。",
+    "test": "制作自有下降波数的小型完整 .jdx，成对明码与压缩，包含正负差分/重复/终结接点；用手算数组交叉核对，分别篡改接点、点数和横轴。",
+    "refs": [
+      {
+        "title": "McDonald and Wilks, JCAMP-DX 4.24 (1988)",
+        "url": "https://iupac.org/wp-content/uploads/2021/08/JCAMP-DX_IR_1988.pdf",
+        "lesson": "5.8 对差分行的绝对值检查和收尾行有可检验的定义。",
+        "difference": "把检查结果和原始行位置交付到数据交换工作流。"
+      },
+      {
+        "title": "JCAMPDXir.jl reader",
+        "url": "https://manarom.github.io/JCAMPDXir.jl/JCAMPDXir/",
+        "lesson": "示例逐种解释 PAC/SQZ/DIF 与数据缓冲和验证点。",
+        "difference": "以单份原始数据生成可复核的 CSV 及跨行记录。"
+      },
+      {
+        "title": "NIST Quantitative Infrared Database",
+        "url": "https://webbook.nist.gov/chemistry/quant-ir/index.html.en-us.en",
+        "lesson": "真实分发工作流用 JCAMP-DX 交换带物理单位的谱列。",
+        "difference": "选用自编解析夹具，保留原始单位和坐标次序。"
+      }
+    ],
+    "demand": [
+      {
+        "date": "2004-12",
+        "url": "https://www.nist.gov/system/files/documents/srd/35_204jcmp-revised.pdf",
+        "claim": "NIST/EPA 用户指南说明如何分发和使用 5,228 组气相红外谱的 JCAMP-DX 单文件和合并文件。此原型仅支持单谱；夹具自行编写。"
+      }
+    ],
+    "slot": "P07",
+    "project_id": "20261202-f3af00c7-P07",
+    "project_path": "ordinate-relay--f3af00c7--p07",
+    "category": "C",
+    "owner": "/root/p07",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "trigger-folio",
+    "title": "触发窗 · Trigger Folio",
+    "goal": "录波分析人员从成对的 COMTRADE 文件抽取触发前后的指定时间窗，检查同一采样时刻的物理量和数字状态变化。",
+    "mechanism": "读取 1999 CFG 与 ASCII DAT，将原始样值按每通道 a*x+b 换为记录物理单位；从时戳倍率、记录起始/触发时刻恢复实际时间，另按分段采样率/末样号构建名义时间轴并单列偏差，按指定时间依据提取并定位数字边沿。",
+    "io": "1999 .cfg/.dat、起止毫秒、时基选项 → 时间窗 CSV、每通道单位、带前态的数字边沿与时间依据 JSON；对缺失时戳或采样率报告可用依据。",
+    "difference": "EpochWeave 将地震元数据时段与采样覆盖求交，Take Roll 汇总音频元数据；本项目关联录波配置系数、触发时差、分段时基和接点历史。 同期 disturbance-clock 稽核时基与缺号；本项目交付以触发点为原点的物理量波形和开关跃变窗，可裁剪并重开核对。",
+    "difficulties": [
+      "触发不必与样点重合，窗口边界和第一条数字边沿必须考虑窗前最后已知的值。",
+      "多采样率、原始时戳倍率和合法首样零时刻需要分开处理，遇到无法恢复的时轴给出清晰原因。"
+    ],
+    "uncertainty": "发生采样率切换或时戳量化偏差时，用户能否依据报告还原每一行的时间来源并识别真正的数字跃变。",
+    "test": "两份原生 CFG/DAT 夹具，一份两个采样率跨触发，另一份仅用非均匀显式时间；同时含非零偏置、倍率、窗边数字跃变。用有理数手算和逐行真值核对，再注入不递增时戳与表长错误。",
+    "refs": [
+      {
+        "title": "SEL, Understanding the Limitations of Replaying Relay-Created COMTRADE Event Files",
+        "url": "https://selinc.com/api/download/119832/",
+        "lesson": "文章区分配置分段采样率、末样号、记录时间和通道偏移。",
+        "difference": "只分析已存记录，把名义与记录时基的偏差分开。"
+      },
+      {
+        "title": "python-comtrade",
+        "url": "https://github.com/dparrini/python-comtrade/blob/master/README.md",
+        "lesson": "CFG/DAT 读取示例区分记录单位与一次/二次折算单位，可作局部交叉校验。",
+        "difference": "为触发窗中的数字边沿保留窗外前态和时间来源。"
+      },
+      {
+        "title": "National Grid TS3.24.71, System Monitoring – Fault Recording",
+        "url": "https://www.nationalgrid.com/sites/default/files/documents/TS_3.24.71_RES_i1.pdf",
+        "lesson": "明确提出故障记录时间、触发和 COMTRADE/CSV 交换需求。",
+        "difference": "提供便携、可复算的时间窗交换件。"
+      }
+    ],
+    "demand": [
+      {
+        "date": "2018-02",
+        "url": "https://www.nationalgrid.com/sites/default/files/documents/TS_3.24.71_RES_i1.pdf",
+        "claim": "运营方的故障录波技术规范要求记录可定时、可触发并支持 COMTRADE 或 CSV 数据交换。"
+      },
+      {
+        "date": "2017-05",
+        "url": "https://selinc.com/api/download/119832/",
+        "claim": "SEL 工程师在 Georgia Tech 故障分析会议展示采样时间与触发前记录长度如何影响事件解释。"
+      }
+    ],
+    "slot": "P08",
+    "project_id": "20261202-f3af00c7-P08",
+    "project_path": "trigger-folio--f3af00c7--p08",
+    "category": "C",
+    "owner": "/root/p08",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "switchback-post",
+    "title": "折线邮车 · Switchback Post",
+    "category": "B",
+    "goal": "在三张可打印的原创邮路格图上控制惯性，用尽可能少的笔划按顺序穿过检查门并冲过终点。",
+    "mechanism": "从静止起步，每步改动横纵速度各至多一格，再平移新速度。整条线段须留在路内，依相交的先后方向通过邮门。越界本次挑战结束；玩家可重开、复盘或挑战最短步数。",
+    "io": "格点赛道、加速度指令或手写坐标→可重放路线、过门/触墙裁决、完赛步数、可印赛道与路线答案。",
+    "difference": "历史 apex-line 管理单路线能量，tack-signals 依靠风向与同时决策；本作的选择来自平面离散速度和线段交门顺序。",
+    "difficulties": [
+      "用精确整数或分数处理掠角、贴壁、同一步跨多个门与终点的先后。",
+      "在位置、速度、邮门进度的状态图上求最短步数，并设计必须提前减速的弯道。"
+    ],
+    "uncertainty": "易读且在纸上可判断的地图能否让最少步数路线和直观贪心路线明显不同。",
+    "test": "独立逐段交点裁决和小场穷举对最短回放；至少三条路线，包括成功、撞墙、逆向过门，打印版可按同样规则手算。",
+    "refs": [
+      {
+        "title": "Mathematical Association of America — Racetrack",
+        "url": "https://connect.maa.org/viewdocument/racetrack?CommunityKey=23b1e210-33fb-4cc6-b294-019eb20eba58&tab=librarydocuments",
+        "use": "读活动说明与方格玩法；采用每个速度分量可调一格的口径。"
+      },
+      {
+        "title": "Bekos 等，Algorithms and Insights for RaceTrack",
+        "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FUN.2016.6",
+        "use": "读作者研究摘要及状态图分析。用于给各原创赛道生成可验证最短路线。"
+      },
+      {
+        "title": "NRICH，Vector Racer 可印规则",
+        "url": "https://nrich.maths.org/content/id/8039/Vector%20racer%20-%20rules.pdf",
+        "use": "读一页移动示例、从静止出发和越界约定；参照其纸上讲解，保留本作的一格加速度。"
+      }
+    ],
+    "slot": "P09",
+    "project_id": "20261202-f3af00c7-P09",
+    "project_path": "switchback-post--f3af00c7--p09",
+    "owner": "/root/p09",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "orbit-parcel",
+    "title": "星核分野 · Orbit Parcel",
+    "category": "B",
+    "goal": "从半格坐标上的星核划出只能旋转半周仍与自身重合的领地，边解边拿到可以用纸笔复核的下一步证据。",
+    "mechanism": "为每个格子标记星核；同核格四邻连通，含唯一星核，且绕星核的半转伙伴也须属于它。交卷检查覆盖、连通和对称。若卡住，在当前标记下寻找所有合法解共同拥有的一对格。",
+    "io": "原创星核格图、认领/擦除/提示/交卷命令→带坐标棋盘、矛盾或强制对的解释、单页谜题与解答。",
+    "difference": "halfturn-courier 在莫比乌斯带上寻路；lantern-nono 解行列游程；本作需用指定中心成对覆盖且保持每区连通。",
+    "difficulties": [
+      "奇偶坐标统一处理格心、边中与角点，排除镜对飞出边界或包含第二个星核。",
+      "约束搜索证明关卡唯一，并区分局部矛盾、有多个延伸和对称但断开的区域。"
+    ],
+    "uncertainty": "原创关卡能否产生需要连通性推理的步骤，并在较大关卡上及时得到可信提示。",
+    "test": "小图枚举标签对照解数（0、1、至少2），再独立复核每张解图的对称性、连通性、每核占区；检查故意错误后的提示以及撤销重玩。",
+    "refs": [
+      {
+        "title": "Simon Tatham’s Portable Puzzle Collection — Galaxies",
+        "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/galaxies.html",
+        "use": "查阅规则及保存、恢复、撤销、交换谜题的控件，参照独立复盘。"
+      },
+      {
+        "title": "Grandmaster Puzzles — Spiral Galaxies Rules and Info",
+        "url": "https://www.gmpuzzles.com/blog/spiral-galaxies-rules-info/",
+        "use": "查阅作者提供的示例与书面解题规则，作为纸上格图与规则可读性参照。"
+      },
+      {
+        "title": "Fertin 等，Towards an Algorithmic Guide to Spiral Galaxies",
+        "url": "https://fpt.akt.tu-berlin.de/publications/galaxies-fun.pdf",
+        "use": "查阅形式化定义和精确搜索目标；依据半转和连通性设计独立验解。"
+      }
+    ],
+    "slot": "P10",
+    "project_id": "20261202-f3af00c7-P10",
+    "project_path": "orbit-parcel--f3af00c7--p10",
+    "owner": "/root/p10",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "conditions": "Offline CPU/Linux, project-specific prerequisites and versioned sources in this brief and owner README"
+  },
+  {
+    "slug": "arctic-weave",
+    "title": "钻石里的冬线 · Arctic Weave",
+    "goal": "让版画创作者逐阶生长一幅骨牌镶嵌，在冻结的外缘与变动的内核之间选择印刷色层。",
+    "mechanism": "Aztec diamond 洗牌逐阶删除迎面相撞的骨牌、平移幸存者、随机填充空出的二乘二方块；按方向与出生阶着色。",
+    "io": "输入阶数、种子、色版、阶段；输出可逐步倒看的生成记录与独立 SVG 印稿。",
+    "difference": "domino-scorebook 与 twist-domino 经营点数牌链；tile-quotient 分类既成图案的对称性。这里每阶构造整块区域的完美匹配，空洞填充决定图像结构。",
+    "difficulties": "奇偶坐标决定方向；碰撞对须同时删除；SVG 需避免相邻边叠印。",
+    "uncertainty": "若方向约定不一致，最初几阶仍可能看似合理，却已产生重叠或孔洞。",
+    "test": "枚举前两阶随机选择并与独立铺砖穷举核对六十四分支以内的小例；每阶核查每格一次覆盖、格数为 2n(n+1)、同种子回放和 SVG 格数。",
+    "conditions": "离线浏览器即可，先证明 n=1、2 全部结果与均匀概率，再提高阶数；画面预设限定在可交互范围。",
+    "value": "同一张作品同时展现全局轮廓与每块骨牌的生成史，适合演示或分层印刷。",
+    "refs": [
+      {
+        "title": "UCLouvain · Aztec Diamond, Algorithm description",
+        "url": "https://sites.uclouvain.be/aztecdiamond/algorithm/",
+        "use": "查阅四种颜色与滑动方向、奇偶性、相撞销毁的对应。方向色版取自算法，出生阶另编码。"
+      },
+      {
+        "title": "Shuffling Algorithm for Coupled Tilings of the Aztec Diamond §4.1",
+        "url": "https://link.springer.com/article/10.1007/s00023-023-01407-w",
+        "use": "查阅单色情形的滑移、销毁与独立填充二乘二空区。使用等权特例构造小阶样本。"
+      },
+      {
+        "title": "Jockusch, Propp & Shor · Random Domino Tilings and the Arctic Circle Theorem",
+        "url": "https://arxiv.org/abs/math/9801068",
+        "use": "查阅冻结四角、中心混合区及大阶极限的范围，有限阶作品展示单一样本。"
+      }
+    ],
+    "category": "A",
+    "slot": "P11",
+    "project_id": "20261202-f3af00c7-P11",
+    "project_path": "arctic-weave--f3af00c7--p11",
+    "owner": "/root/p11",
+    "research": false,
+    "batch_id": "20261202-f3af00c7"
+  },
+  {
+    "slug": "third-or-fourth",
+    "title": "三败四胜 · Third or Fourth",
+    "goal": "让双人棋玩家解几道看似能连珠、实则会立即自陷的六角格残局。 以原创残局构成战术练习册，重放分支并用可核验的应对树解释为何必须如此行棋；明确标注原规则出处。",
+    "mechanism": "两人交替落子，沿三个轴凑成连续四枚即胜；若同手只形成三连则负，四连优先。限小盘终局由完整博弈树标明每个落点结果。",
+    "io": "输入棋谱、落点及残局；输出当前胜负、构成判定的线段、可回放变化及残局解。",
+    "difference": "quarterfall 在方盘上轮转重力并检测四连；本题的核心选择来自主动造三会输与同手成四优先之间的矛盾。",
+    "difficulties": "同时出现三连和四连、多轴见证、六角边界与回合所有权。",
+    "uncertainty": "原创残局可能靠一眼可见的四连取胜，而没有需要预判的落点。",
+    "test": "预先构造横跨两轴的胜负优先级例，独立遍历所有直线核对增量判断；替换一处空位检验唯一可保胜的两手残局。",
+    "conditions": "只使用原创小盘局面，限定剩余空格确保能穷举；认可致胜、致败与平局三个结局。",
+    "value": "一次落子就体会到短线和长线奖励相反，棋谱说明可供双人复盘。",
+    "category": "B",
+    "slot": "P12",
+    "project_id": "20261202-f3af00c7-P12",
+    "project_path": "third-or-fourth--f3af00c7--p12",
+    "owner": "/root/p12",
+    "research": false,
+    "batch_id": "20261202-f3af00c7",
+    "refs": [
+      {
+        "title": "Cameron Browne, Yavalath, chapter 7",
+        "url": "https://human-competitive.org/sites/default/files/browne-paper-3-yavalath-07.pdf",
+        "use": "Original rules: forcing sequences, simultaneous four-before-three priority and swap rule; attribute provenance."
+      },
+      {
+        "title": "Ludii — Yavalath",
+        "url": "https://ludii.games/details.php?keyword=Yavalath",
+        "use": "Declarative rules and replayable move semantics; use as model for an independently checkable tactical study."
+      },
+      {
+        "title": "Red Blob Games — Hexagonal Grids",
+        "url": "https://www.redblobgames.com/grids/hexagons/",
+        "use": "Axial/cube coordinates, directions, and mapping between displayed cells and move records."
+      }
+    ]
+  },
+  {
+    "slug": "instant-knot",
+    "title": "同拍回路 · Instant Knot",
+    "goal": "给学同步语言的人一个可直接修改的逻辑回路，判断给定输入在同一拍内能否从已知输入推出每根线的值，并追到卡住的门。",
+    "mechanism": "针对具名布尔方程，从全未知出发在三值信息偏序上求最小不动点，记录门级强制取值理由，再枚举二值解，区分无解、多解、唯一自洽和可构造。",
+    "io": "输入带常量、外部输入、AND/OR/NOT 的小型方程组和输入位向量，输出每轮传播、未决信号、二值解计数及见证、分类及规模上限。",
+    "difference": "pin-register 拒绝组合环，fault-choir 研究固定电平故障。本项的分析对象正是瞬时回路，比较循环方程的逻辑自洽性和构造性。",
+    "difficulties": [
+      "将未知与假分开并保留可回放的短路依据。",
+      "面对唯一二值解但各门仍未知的回路，独立建立两种语义及其诊断。"
+    ],
+    "uncertainty": "对未知环只列全部依赖会淹没根因，先对未知子图求环并展示导致一个悬置信号的链。",
+    "test": "x=NOT x 无解，x=x 两解，x=x OR NOT x 唯一但悬置，x=x AND 0 可构造；随机小回路核验所有已证位在每个经典解中一致，乱序执行与同步扫描到达同一结果。",
+    "conditions": "Python 3 标准库，离线命令行，二值穷举设置显式规模上限。",
+    "value": "知识价值，辨析逻辑等式的解与同步信号可计算性。",
+    "refs": [
+      [
+        "G. Berry · The Constructive Semantics of Pure Esterel",
+        "https://www.college-de-france.fr/sites/default/files/documents/gerard-berry/UPL1145408506344059076_Berry_EsterelConstructiveBook.pdf",
+        "已阅第4及10章相关段落，采用自洽但悬置的回路对照。"
+      ],
+      [
+        "S. Malik · Analysis of Cyclic Combinational Circuits",
+        "https://collaborate.princeton.edu/en/publications/analysis-of-cyclic-combinational-circuits/",
+        "已阅论文摘要，借用有环电路功能分析的问题设定。"
+      ],
+      [
+        "O. Neiroukh 等 · An Efficient Algorithm for the Analysis of Cyclic Circuits",
+        "https://www.cs.columbia.edu/~sedwards/papers/neiroukh2006efficient.pdf",
+        "已阅论文定义2、SCC和三值传播一节，目标是给出单个输入的可回放诊断。"
+      ]
+    ],
+    "slot": "P13",
+    "project_id": "20261202-f3af00c7-P13",
+    "project_path": "instant-knot--f3af00c7--p13",
+    "category": "G",
+    "owner": "/root/p13",
+    "research": false,
+    "batch_id": "20261202-f3af00c7"
+  },
+  {
+    "slug": "macro-birthmark",
+    "title": "临时变量从哪来 · Macro Birthmark",
+    "goal": "编写固定参数的 S 表达式模板宏并查看展开结果，追查同名变量在宏定义处和调用处分别指向哪个绑定。",
+    "mechanism": "每个语法标识符携带作用域集合与来源，词法绑定和每次宏引入分配新作用域，代入参数保留调用处信息；通过包含关系选出最具体的绑定，再在小型纯表达式解释器中执行。",
+    "io": "输入整数、加法、词法 let、固定形参模板宏和嵌套调用，输出扩展为核心语法的带绑定编号的树、绑定与引用表、宏栈和结果；对照朴素文本代换。",
+    "difference": "binder-trace/debruijn-lock 处理 lambda 项已存在的绑定及 beta 代换；本项聚焦语法扩展跨越定义环境和调用环境生成的绑定及自由标识符。",
+    "difficulties": [
+      "模板自由标识符要回到定义点，宏参数穿过引入的同名绑定仍须回到调用点。",
+      "嵌套两次展开应各有独立的临时绑定，来源和递归展开预算须稳定。"
+    ],
+    "uncertainty": "小型语言的绑定边界是否足以显现用处，优先覆盖定义处自由名、使用处同名、连续嵌套及宏体引入绑定。",
+    "test": "宏将 1 绑定给临时 t 再使用参数 e；外层 t=10 时传 t 应得 10，文本代换得 1。另测定义处 k=5 而调用处 k=50 的自由名，重命名局部绑定和手写无捕获展开核对结果。",
+    "conditions": "Python 3 标准库，离线运行，单阶段、一套固定参数模板语法。",
+    "value": "知识价值，阅读宏生成的源程序并解释绑定。",
+    "refs": [
+      [
+        "M. Flatt · Binding as Sets of Scopes",
+        "https://www-old.cs.utah.edu/plt/publications/popl16-f.pdf",
+        "查阅原论文的词法和宏作用域说明，作为语法对象机制依据。"
+      ],
+      [
+        "Racket Reference · Syntax Model",
+        "https://docs.racket-lang.org/reference/syntax-model.html",
+        "查阅标识符解析、作用域子集和最具体绑定，作为绑定选择依据。"
+      ],
+      [
+        "R7RS-small §4.3 Macros",
+        "https://standards.scheme.org/corrected-r7rs/r7rs-Z-H-6.html",
+        "查阅卫生与指称透明规则，采用定义点引用和防捕获例作为行为基线。"
+      ]
+    ],
+    "slot": "P14",
+    "project_id": "20261202-f3af00c7-P14",
+    "project_path": "macro-birthmark--f3af00c7--p14",
+    "category": "G",
+    "owner": "/root/p14",
+    "research": false,
+    "batch_id": "20261202-f3af00c7"
+  },
+  {
+    "slug": "mint-gap",
+    "title": "铸数棋 · Mint Gap",
+    "goal": "让数学游戏玩家逼对方留下最后一个禁忌数字，同时看清哪些选择已由旧币值拼出。",
+    "mechanism": "限定 1 到 M 的 Sylver Coinage 变体。落子必须是其他已选币值不能用非负整数和表示的数；选 1 即负。每手更新可表示和并给出具体组合，残局可穷举。",
+    "io": "输入上限、局面及落子；输出禁选覆盖、每数的硬币表示、可回放棋谱和小盘胜负证明。",
+    "difference": "Kayles-stage 的局部拆行允许以异或组合子局；这里一种新币值会全局改变许多数值的可表示性，边界 M 明确属于自定义规则。",
+    "difficulties": "同一次闭包传播允许重复用新币值；M 的截断会改变策略，不能套用无限规则的经验结论。",
+    "uncertainty": "可重复使用硬币的闭包若按一次性背包更新，将生成错误合法走法。",
+    "test": "对子集和币值逐一用独立 BFS 与完全背包比对，验证每个证书之和；M≤10 全树重放，检查必败证明的所有合法回应。",
+    "conditions": "公开标明有限版规则；大 M 提供双人模式，小 M 提供精确提示；终局仅剩 1 时明确轮到谁负。",
+    "value": "玩家可以点开被锁数字，看到对手哪步棋使它可表示，直到理解策略。",
+    "refs": [
+      {
+        "title": "J. H. Conway · More Games of No Chance, p. 32",
+        "url": "https://library2.msri.org/books/Book42/files/conway.pdf#page=2",
+        "use": "原作者叙述双方选取无法由旧数相加得到的正数，选 1 者负；本项目另设上限 M。"
+      },
+      {
+        "title": "George Sicherman · Theory and Practice of Sylver Coinage",
+        "url": "https://math.colgate.edu/~integers/cg2/cg2.pdf",
+        "use": "§1 给出选过 4 与 5 后的六个合法数，可直接用作上限≥11的闭包核验样例。"
+      },
+      {
+        "title": "Tree of Numerical Semigroups and Sylver Coinage · research manuscript",
+        "url": "https://vadim.sdsu.edu/bamp3.pdf",
+        "use": "查阅图1的 4、5 决策树，以及 N/P 递推。小盘按自身限额逐子局验证。"
+      }
+    ],
+    "category": "B",
+    "slot": "P15",
+    "project_id": "20261202-f3af00c7-P15",
+    "project_path": "mint-gap--f3af00c7--p15",
+    "owner": "/root/p15",
+    "research": false,
+    "batch_id": "20261202-f3af00c7"
+  },
+  {
+    "slug": "semispace-crossing",
+    "title": "翻堆时刻 · Semispace Crossing",
+    "goal": "逐步执行一个小型堆操作程序，看见一次垃圾收集怎样搬迁对象，又怎样保持共享尾指针、自环及多个根的身份。",
+    "mechanism": "两块定长半区、带标签的强引用与非引用字段、旧对象转发地址和新半区 scan/free 双游标；真实重写根与字段，交换半区后继续分配、写入和读取。",
+    "io": "输入分配、绑定/丢弃根、读写字段、观察别名和触发 GC 的操作序列与容量，输出用户观察、每轮搬迁映射、游标轨迹、可达图、堆满诊断。",
+    "difference": "weak-key-heap 针对 ephemeron 的条件可达性，thunk-ledger 针对延迟求值更新。本项实现会改变实体地址的连续空间复制及其对后续读写的影响。",
+    "difficulties": [
+      "前向装填与线性扫描在遇到共享、自环时必须各复制一次，同时区分数值和地址。",
+      "触发 GC 的分配尚未写入时保留其活参数，满堆边界和连续两次翻区亦要保持身份。"
+    ],
+    "uncertainty": "仅看地址表无法证明变更后别名仍有效，需配套可观察的写入—读取操作和独立的稳定 ID 解释器。",
+    "test": "菱形共享、可达环、死亡环、根别名、数字等于地址、自动回收中的唯一临时引用、精确满堆及两次翻区；用稳定 ID 解释器独立重放并按根遍历核对有序边、标量和别名等价类。",
+    "conditions": "Python 3 标准库，离线固定字数的有限堆虚拟机。",
+    "value": "知识价值，观察地址移动与可达对象身份之间的区别。",
+    "refs": [
+      [
+        "C. J. Cheney · A Nonrecursive List Compacting Algorithm",
+        "https://bernsteinbear.com/assets/img/cheney.pdf",
+        "已阅原论文两页，依据线性扫描已复制区域与回路转发。"
+      ],
+      [
+        "SICP §5.3.2 · Maintaining the Illusion of Infinite Memory",
+        "https://sicp.sourceacademy.org/chapters/5.3.2.html",
+        "已阅 stop-and-copy 寄存器机器与根搬迁的例子，作为逐步回放参照。"
+      ],
+      [
+        "PLAI · GC2 Collector",
+        "https://docs.racket-lang.org/plai/gc2-collector.html",
+        "已阅 read-root/set-root!、分配与根处理契约，核对收集过程中临时根的行为。"
+      ]
+    ],
+    "slot": "P16",
+    "project_id": "20261202-f3af00c7-P16",
+    "project_path": "semispace-crossing--f3af00c7--p16",
+    "category": "G",
+    "owner": "/root/p16",
+    "research": false,
+    "batch_id": "20261202-f3af00c7"
+  }
+]

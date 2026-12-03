@@ -1,0 +1,11 @@
+python tone.py examples/baseline.csv --target examples/near-nodes.csv --out /tmp/tmp4f5svdgm/proof
+SIM-B01  |  4 nodes  |  /tmp/tmp4f5svdgm/proof/lut.csv
+No paired reprint interior measurements; predicted_pct is model output.
+
+
+exit=0
+python verify_lut.py /tmp/tmp4f5svdgm/proof
+
+verification failed: invalid LUT order
+
+exit=1

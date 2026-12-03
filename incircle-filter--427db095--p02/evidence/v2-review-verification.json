@@ -1,0 +1,223 @@
+{
+  "literature_2^53": {
+    "args": [
+      "--offset",
+      "9007199254740992",
+      "--count",
+      "48",
+      "--reps",
+      "1"
+    ],
+    "ring": {
+      "coordinate_changed_cases": 48,
+      "label_changed_cases": 47,
+      "label_transitions": {
+        "on->outside": 28,
+        "on->inside": 16,
+        "on->degenerate": 3,
+        "on->on": 1
+      },
+      "orientation_transitions": {
+        "-1->-1": 26,
+        "1->1": 19,
+        "-1->0": 1,
+        "1->0": 2
+      }
+    },
+    "line": {
+      "coordinate_changed_cases": 48,
+      "label_changed_cases": 48,
+      "label_transitions": {
+        "degenerate->inside": 48
+      },
+      "orientation_transitions": {
+        "0->-1": 48
+      }
+    },
+    "same_world_bits": 34,
+    "nonzero_local_steps_lost": 34,
+    "filtered_errors": 0
+  },
+  "method_zero": {
+    "args": [
+      "--steps",
+      "0",
+      "--offset",
+      "0",
+      "--count",
+      "6",
+      "--reps",
+      "1"
+    ],
+    "ring": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "on->on": 6
+      },
+      "orientation_transitions": {
+        "-1->-1": 3,
+        "1->1": 3
+      }
+    },
+    "line": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "degenerate->degenerate": 6
+      },
+      "orientation_transitions": {
+        "0->0": 6
+      }
+    },
+    "same_world_bits": 6,
+    "nonzero_local_steps_lost": 0,
+    "filtered_errors": 0
+  },
+  "method_positive": {
+    "args": [
+      "--count",
+      "40",
+      "--reps",
+      "3",
+      "--scale",
+      "7",
+      "--steps",
+      "2",
+      "--offset",
+      "137438953472",
+      "--seed",
+      "3819"
+    ],
+    "ring": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "on->on": 40
+      },
+      "orientation_transitions": {
+        "1->1": 18,
+        "-1->-1": 22
+      }
+    },
+    "line": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "degenerate->degenerate": 40
+      },
+      "orientation_transitions": {
+        "0->0": 40
+      }
+    },
+    "same_world_bits": 40,
+    "nonzero_local_steps_lost": 40,
+    "filtered_errors": 0
+  },
+  "repro_2^53": {
+    "args": [
+      "--offset",
+      "9007199254740992",
+      "--count",
+      "24",
+      "--seed",
+      "7",
+      "--reps",
+      "1"
+    ],
+    "ring": {
+      "coordinate_changed_cases": 23,
+      "label_changed_cases": 23,
+      "label_transitions": {
+        "on->inside": 10,
+        "on->on": 1,
+        "on->outside": 11,
+        "on->degenerate": 2
+      },
+      "orientation_transitions": {
+        "1->1": 10,
+        "-1->-1": 12,
+        "1->0": 2
+      }
+    },
+    "line": {
+      "coordinate_changed_cases": 24,
+      "label_changed_cases": 24,
+      "label_transitions": {
+        "degenerate->inside": 24
+      },
+      "orientation_transitions": {
+        "0->-1": 24
+      }
+    },
+    "same_world_bits": 20,
+    "nonzero_local_steps_lost": 20,
+    "filtered_errors": 0
+  },
+  "default": {
+    "args": [
+      "--count",
+      "48",
+      "--reps",
+      "1"
+    ],
+    "ring": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "on->on": 48
+      },
+      "orientation_transitions": {
+        "-1->-1": 27,
+        "1->1": 21
+      }
+    },
+    "line": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "degenerate->degenerate": 48
+      },
+      "orientation_transitions": {
+        "0->0": 48
+      }
+    },
+    "same_world_bits": 0,
+    "nonzero_local_steps_lost": 0,
+    "filtered_errors": 0
+  },
+  "offset_2^40": {
+    "args": [
+      "--offset",
+      "1099511627776",
+      "--count",
+      "48",
+      "--reps",
+      "1"
+    ],
+    "ring": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "on->on": 48
+      },
+      "orientation_transitions": {
+        "-1->-1": 27,
+        "1->1": 21
+      }
+    },
+    "line": {
+      "coordinate_changed_cases": 0,
+      "label_changed_cases": 0,
+      "label_transitions": {
+        "degenerate->degenerate": 48
+      },
+      "orientation_transitions": {
+        "0->0": 48
+      }
+    },
+    "same_world_bits": 48,
+    "nonzero_local_steps_lost": 48,
+    "filtered_errors": 0
+  }
+}

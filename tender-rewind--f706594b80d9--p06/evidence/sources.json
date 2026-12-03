@@ -1,0 +1,261 @@
+{
+  "retrieved_on": "2026-12-02",
+  "sources": [
+    {
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "4718c275f21633215cc31d87f4bd1891ad3eb48bca7f02c625f132092e0e95e1"
+    },
+    {
+      "url": "https://standard.open-contracting.org/schema/1__1__5/release-schema.json",
+      "sha256": "bf701ac26180756de4c4ada8a94a86a24174f3025345a8b99fda9927de896f80"
+    },
+    {
+      "url": "https://standard.open-contracting.org/latest/en/schema/merging/",
+      "sha256": "8c9a00c01d63c7f66a33ef74c16ad8ede434a08396d164fa94ff533c28aa36bf"
+    },
+    {
+      "url": "https://standard.open-contracting.org/latest/en/schema/records_reference/",
+      "sha256": "94f6f1842f8af5d4d9e8152d01add01c7030f0f1124b8ffd941dde45e6db545c"
+    },
+    {
+      "url": "https://codeload.github.com/open-contracting/ocds-merge/tar.gz/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c",
+      "sha256": "9709926d6460932bd395c7d208f0eb9b187d0ec75d2b456152b83aa94ae5d4a1"
+    }
+  ],
+  "files": [
+    {
+      "path": "examples/releases/01-tender.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "d5e7df5b6e8374db81f1c6b4b9130de1dac3f17225c496b0e888cd7b088c720c",
+      "extraction": "HTML pre[0], parsed JSON, 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "examples/releases/02-update.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "dcb1ade6f3266b2d76042ea541fcb107ac06df78c8758a21b1668ccce375f5dd",
+      "extraction": "HTML pre[1], parsed JSON, 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "examples/releases/03-amendment.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "7c10c98dad436a5e98667a24a9dcaf98881d61eebffa7cd8c1e3fd44680efd1d",
+      "extraction": "HTML pre[2], parsed JSON, 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "examples/releases/04-award.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "faaef9d7321fd93f647a6123f447e84eda67a13817074fbe294807002a312962",
+      "extraction": "HTML pre[3], parsed JSON, 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "examples/releases/05-award.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "ce0568d586699f614864f60a419eee5aa764158b055614fc4740fda31ef6eb61",
+      "extraction": "HTML pre[4], parsed JSON, 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "tests/fixtures/guidance.expected",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "59f3f6aad100b1a74914605247ef7ceb37f84f3ed97a4b90654db49dd49342ed",
+      "extraction": "HTML pre[5], records[0].compiledRelease, 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "tests/fixtures/contextual-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/contextual-compiled.json",
+      "sha256": "b622ba05d9e656d768ca5b1143cbff9f0d312d1e44c0a9081a384bb24735f77a"
+    },
+    {
+      "path": "tests/fixtures/contextual.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/contextual.json",
+      "sha256": "2d8c188bfe380eb0d6525117092dfb44f647af713274674d0df8e535e4bc9133"
+    },
+    {
+      "path": "tests/fixtures/empty-identifiermerge-array-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/empty-identifiermerge-array-compiled.json",
+      "sha256": "3584dd09471be57f0a704d462fd348c48d62e9b2e5bb457197e254ad72d4679b"
+    },
+    {
+      "path": "tests/fixtures/empty-identifiermerge-array.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/empty-identifiermerge-array.json",
+      "sha256": "5c45b0727cb90cf780f56333b0bc12948a5a890542301b383981e05974c975d2"
+    },
+    {
+      "path": "tests/fixtures/empty-object-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/empty-object-compiled.json",
+      "sha256": "f3a1f82313c18db0ca2a74baaaedf08d1cefbd41e164c7f4c01c10f5f2827865"
+    },
+    {
+      "path": "tests/fixtures/empty-object.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/empty-object.json",
+      "sha256": "b87896c27dbcf9e674c107ff466ab24fbc2de2c118963b2cac0e44a6c06bbc18"
+    },
+    {
+      "path": "tests/fixtures/empty-wholelistmerge-array-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/empty-wholelistmerge-array-compiled.json",
+      "sha256": "098a60f8c1ee951b9f85b2e354b425007f4821f50a6488f0a3a1409db293fe0d"
+    },
+    {
+      "path": "tests/fixtures/empty-wholelistmerge-array.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/empty-wholelistmerge-array.json",
+      "sha256": "44bb70821759a0d23f46e1004d2ae9e51ffdbb24eb22ca4ae640655afebc3323"
+    },
+    {
+      "path": "tests/fixtures/fill-identifiermerge-array-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/fill-identifiermerge-array-compiled.json",
+      "sha256": "3584dd09471be57f0a704d462fd348c48d62e9b2e5bb457197e254ad72d4679b"
+    },
+    {
+      "path": "tests/fixtures/fill-identifiermerge-array.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/fill-identifiermerge-array.json",
+      "sha256": "718c7c93f56f4dafab4504a1609ca36dec7fe1076960992ccc9f78520f3ae443"
+    },
+    {
+      "path": "tests/fixtures/fill-object-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/fill-object-compiled.json",
+      "sha256": "3491e3c380fb3a6202ef8a5f9e506fa4eacbcc950db4f52b29bee4393edddc74"
+    },
+    {
+      "path": "tests/fixtures/fill-object.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/fill-object.json",
+      "sha256": "6ef5557d69abbcfe5e8022d681b80a3e3eb276d79f2c0e94b8d41b343c8e1596"
+    },
+    {
+      "path": "tests/fixtures/fill-wholelistmerge-array-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/fill-wholelistmerge-array-compiled.json",
+      "sha256": "f3ae0f2add021a72a97b4ee56ebe9b99c4308e54b5684334f24e09ee344d2f39"
+    },
+    {
+      "path": "tests/fixtures/fill-wholelistmerge-array.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/fill-wholelistmerge-array.json",
+      "sha256": "097a142edc02cac0bae66b92d80582ab53917ba8e5d4be45ea2f98988f8cf164"
+    },
+    {
+      "path": "tests/fixtures/initial-null-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/initial-null-compiled.json",
+      "sha256": "07206189c0e7b084c9e649a1425a1391f9b8fe857993b7369220903393fb174e"
+    },
+    {
+      "path": "tests/fixtures/initial-null.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/initial-null.json",
+      "sha256": "a30cba57689d289800095444c2859f06136464c14a0374420e41018842ac9a10"
+    },
+    {
+      "path": "tests/fixtures/lists-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/lists-compiled.json",
+      "sha256": "7c924bb53fd05a71dc70b162e23bd535b38b36663b468c618590d2ba13dccf2b"
+    },
+    {
+      "path": "tests/fixtures/lists.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/lists.json",
+      "sha256": "a80f27cf60b3edc0851a122fa1f76ec3fe1efb7da6a0eaf9b9f665ba5248610e"
+    },
+    {
+      "path": "tests/fixtures/mergeid-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/mergeid-compiled.json",
+      "sha256": "55abece17dcfe8b3c9cf642461e8990352fb811e06ac5920a36170572ae6a7bb"
+    },
+    {
+      "path": "tests/fixtures/mergeid.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/mergeid.json",
+      "sha256": "592b473c2406c41e942b57c69d94f09cf2dc5942f0e5e892b4baaec9cfbe2bca"
+    },
+    {
+      "path": "tests/fixtures/null-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/null-compiled.json",
+      "sha256": "37aeacd368fe0e98cfda24763a4ff3bd3ffd1f65622e045831b9899b4b680b10"
+    },
+    {
+      "path": "tests/fixtures/null.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/null.json",
+      "sha256": "71954f396702a417eb71130a9cef205c64184b20f91b86c1590a2c61932d426d"
+    },
+    {
+      "path": "tests/fixtures/simple-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/simple-compiled.json",
+      "sha256": "a1c520ed3050a9a7ec645a4d2c645fba8868d656087aecbcdde43a8577dfdb37"
+    },
+    {
+      "path": "tests/fixtures/simple.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/simple.json",
+      "sha256": "ddfa04c46446fe6b6f44f4a05cf38c83dcce56ee4868858d7e2744c19cb7c944"
+    },
+    {
+      "path": "tests/fixtures/single-empty-identifiermerge-array-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/single-empty-identifiermerge-array-compiled.json",
+      "sha256": "64b701db6136a4265c513a99ca17870bc72becf537829c7353d3cfe0d489e8a7"
+    },
+    {
+      "path": "tests/fixtures/single-empty-identifiermerge-array.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/single-empty-identifiermerge-array.json",
+      "sha256": "051c63d734a57b498bcbbca69658e633248fc6ae5d838d73b45a6d88e9059561"
+    },
+    {
+      "path": "tests/fixtures/single-empty-object-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/single-empty-object-compiled.json",
+      "sha256": "64b701db6136a4265c513a99ca17870bc72becf537829c7353d3cfe0d489e8a7"
+    },
+    {
+      "path": "tests/fixtures/single-empty-object.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/single-empty-object.json",
+      "sha256": "2a7b27d39b1b25c666b194b17bb69e3dab06b565c7cc399b9dc0572451e2da35"
+    },
+    {
+      "path": "tests/fixtures/single-empty-wholelistmerge-array-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/single-empty-wholelistmerge-array-compiled.json",
+      "sha256": "a4bef21c8227974fabb80152457a57a316b7319da6c73a467c6e2f0f2036ee4c"
+    },
+    {
+      "path": "tests/fixtures/single-empty-wholelistmerge-array.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/single-empty-wholelistmerge-array.json",
+      "sha256": "1a46076fb0b4f0effcd21ae0b245df39189c4992a141381eb2233966f33ee24b"
+    },
+    {
+      "path": "tests/fixtures/string-list-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/string-list-compiled.json",
+      "sha256": "c7534ff552959663475f0e4df8c0f1435638d903693094c1f9f70dac8e257720"
+    },
+    {
+      "path": "tests/fixtures/string-list.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/string-list.json",
+      "sha256": "ac6a1112886c0968808d20898149376332b64aa2f4aadac9ba4a065d5502d411"
+    },
+    {
+      "path": "tests/fixtures/unit-compiled.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/unit-compiled.json",
+      "sha256": "179377cbaa850e2f0b1d731e8d6b00007a5101a1f0ee872275c3ec3f79a38cd6"
+    },
+    {
+      "path": "tests/fixtures/unit.json",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/tests/fixtures/1.1/unit.json",
+      "sha256": "d060751bc541ed6070a44f5e2b58d2d1c6b5c5ae3810895897ad80a65ff6042d"
+    },
+    {
+      "path": "tests/fixtures/LICENSE",
+      "url": "https://raw.githubusercontent.com/open-contracting/ocds-merge/a75d1f6d5d2dc413c4ca6c83646af41d9e839e9c/LICENSE",
+      "sha256": "8f7ef168fe2af6d84c655fce5ad8ec5aebecd83f6c2d070e3f13e7d224dcc836"
+    },
+    {
+      "path": "resources/release-schema-1.1.5.json",
+      "url": "https://standard.open-contracting.org/schema/1__1__5/release-schema.json",
+      "sha256": "bf701ac26180756de4c4ada8a94a86a24174f3025345a8b99fda9927de896f80"
+    },
+    {
+      "path": "examples/zambia/01-award.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "a84fde59b81529d0e70e879d7ea2d9b8665755914d952b0df2e303907faddb3c",
+      "extraction": "HTML pre[12], 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "examples/zambia/02-amendment.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "5e9a81bd88da793ddd5f10f7fea85cb91bcd03027f185c0bf923b044d0affeeb",
+      "extraction": "HTML pre[13], 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "tests/fixtures/zambia.expected",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "9f23c00d4c7d817514de7cecf35f7962be431665995f063e6a50d62a6bd46185",
+      "extraction": "HTML pre[14], records[0].compiledRelease, 2-space UTF-8 serialization with LF"
+    }
+  ]
+}

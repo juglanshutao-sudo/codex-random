@@ -1,0 +1,80 @@
+{
+  "verdict": "nonempty",
+  "reachable_states": 3,
+  "reachable_edges": 6,
+  "components": [
+    {
+      "states": [
+        [
+          "waiting",
+          "waiting"
+        ]
+      ],
+      "cyclic": false,
+      "left_marks": [],
+      "right_marks": [],
+      "excluded_by": [
+        "no cycle",
+        "no left acceptance",
+        "no right acceptance"
+      ]
+    },
+    {
+      "states": [
+        [
+          "hit-a",
+          "waiting"
+        ],
+        [
+          "waiting",
+          "hit-b"
+        ]
+      ],
+      "cyclic": true,
+      "left_marks": [
+        [
+          "hit-a",
+          "waiting"
+        ]
+      ],
+      "right_marks": [
+        [
+          "waiting",
+          "hit-b"
+        ]
+      ],
+      "excluded_by": []
+    }
+  ],
+  "witness": {
+    "prefix": {
+      "symbols": [
+        "a"
+      ],
+      "left": [
+        "waiting",
+        "hit-a"
+      ],
+      "right": [
+        "waiting",
+        "waiting"
+      ]
+    },
+    "loop": {
+      "symbols": [
+        "b",
+        "a"
+      ],
+      "left": [
+        "hit-a",
+        "waiting",
+        "hit-a"
+      ],
+      "right": [
+        "waiting",
+        "hit-b",
+        "waiting"
+      ]
+    }
+  }
+}

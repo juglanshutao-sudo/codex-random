@@ -1,0 +1,125 @@
+{
+  "seconds": 71.5,
+  "frames": 3432000,
+  "master_pcm_sha256": "2d7abebb1d327fcdd1956421cd4fd3fc0c1e66a5c4e4c81754b84c8c1f4eda12",
+  "opus_vs_master_error_rms": 0.003154427008195226,
+  "decoded_peak": 0.8187835812568665,
+  "peak_dbfs": -1.7366174931519347,
+  "all_clock_events_checked": 1665,
+  "max_phase_error_beats": 5.736547592505303e-08,
+  "root_hz": 146.83238396,
+  "buoy_fft_hz": 146.875,
+  "intervals": [
+    {
+      "chapter": 1,
+      "first_interval": 0.3329559,
+      "last_interval": 0.1731271000000003,
+      "stem_first_interval": 0.33289583333333334,
+      "stem_last_interval": 0.17312499999999975,
+      "stem_method": "12% of 55-ms local peak"
+    },
+    {
+      "chapter": 2,
+      "first_interval": 0.33295590000000175,
+      "last_interval": 0.17312709999999853,
+      "stem_first_interval": 0.33295833333333336,
+      "stem_last_interval": 0.17306250000000034,
+      "stem_method": "12% of 55-ms local peak"
+    },
+    {
+      "chapter": 3,
+      "first_interval": 0.33295590000000175,
+      "last_interval": 0.1731271000000021,
+      "stem_first_interval": 0.3302083333333334,
+      "stem_last_interval": 0.17210416666666717,
+      "stem_method": "12% of 55-ms local peak"
+    }
+  ],
+  "octave_exchanges": [
+    {
+      "from_layer": -2,
+      "to_layer": -1,
+      "hz_before": 1.4787139835987446,
+      "hz_after": 1.47871399,
+      "gain_after": 0.5
+    },
+    {
+      "from_layer": -1,
+      "to_layer": 0,
+      "hz_before": 2.9574279736199953,
+      "hz_after": 2.95742797,
+      "gain_after": 1.0
+    },
+    {
+      "from_layer": 0,
+      "to_layer": 1,
+      "hz_before": 5.91485594207671,
+      "hz_after": 5.91485594,
+      "gain_after": 0.5
+    }
+  ],
+  "chapter_rms": [
+    0.05303539642859655,
+    0.06042843055078513,
+    0.08896666919137729
+  ],
+  "seams": [
+    {
+      "t": 7.5,
+      "step": 5.443114787340164e-05,
+      "rms_80ms_before": 0.015406756579718853,
+      "rms_80ms_after": 0.20736849499144833
+    },
+    {
+      "t": 15.0,
+      "step": 0.0010662227869033813,
+      "rms_80ms_before": 0.02996462182397392,
+      "rms_80ms_after": 0.2318049921806145
+    },
+    {
+      "t": 22.5,
+      "step": 0.0008092522621154785,
+      "rms_80ms_before": 0.022434131806070935,
+      "rms_80ms_after": 0.1369155920483616
+    },
+    {
+      "t": 30.0,
+      "step": 2.0755687728524208e-05,
+      "rms_80ms_before": 0.01865412427306808,
+      "rms_80ms_after": 0.17760501810671858
+    },
+    {
+      "t": 37.5,
+      "step": 0.00016182009130716324,
+      "rms_80ms_before": 0.018406150963700907,
+      "rms_80ms_after": 0.19030332553512008
+    },
+    {
+      "t": 45.0,
+      "step": 0.00018957559950649738,
+      "rms_80ms_before": 0.008002117755867342,
+      "rms_80ms_after": 0.27208398628690883
+    },
+    {
+      "t": 52.5,
+      "step": 0.0013981685042381287,
+      "rms_80ms_before": 0.018298152858846475,
+      "rms_80ms_after": 0.3291462665210255
+    },
+    {
+      "t": 60.0,
+      "step": 0.001037362962961197,
+      "rms_80ms_before": 0.01341720564967533,
+      "rms_80ms_after": 0.24675306747922018
+    },
+    {
+      "t": 67.5,
+      "step": 0.0003260662779211998,
+      "rms_80ms_before": 0.004791204821660782,
+      "rms_80ms_after": 0.04136880286615028
+    }
+  ],
+  "loop_frames": 360000,
+  "loop_wrap_step": 0.000244140625,
+  "max_circular_reconstruction_error_lsb": 1
+}

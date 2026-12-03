@@ -1,0 +1,198 @@
+--- a/engine.js
++++ b/engine.js
+@@ -32,25 +32,3 @@
+   }
+   return best;
+ }
+-
+-/* Counterfactual keeps traveller identities. Only the adjacent departure order changes. */
+-function compareNeighbours(board, plan, left) {
+-  const order = board.entries.map((_, i) => i);
+-  [order[left], order[left+1]] = [order[left+1], order[left]];
+-  const baseline = traceRoute(board,plan);
+-  const alternative = traceRoute({...board, entries:order.map(i=>board.entries[i]), goals:order.map(i=>board.goals[i])},plan);
+-  const identities = order.map((_,id) => {
+-    const position = order.indexOf(id);
+-    return {id, actual:baseline.arrivals[id], alternative:alternative.arrivals[position]};
+-  });
+-  let witness = null;
+-  for (const event of alternative.events) {
+-    const id = order[event.traveller];
+-    const original = baseline.events[id * board.rungs.length + event.rung];
+-    if (event.from === original.from && event.crossed !== original.crossed) {
+-      witness = {id, original, changed:event};
+-      break;
+-    }
+-  }
+-  return {order,identities,witness};
+-}
+--- a/game.js
++++ b/game.js
+@@ -123,34 +123,6 @@
+   $('terminals').innerHTML = signs;
+   $('switches').innerHTML = controls;
+ }
+-let selectedRung = 0, selectedPair = 0;
+-function inspectMemory(board, state, recent, finished) {
+-  const select = $('memoryRung');
+-  select.innerHTML = board.rungs.map((l,i) => '<option value="'+i+'">R'+(i+1)+' · '+lane(l)+'–'+lane(l+1)+'</option>').join('');
+-  select.value = selectedRung;
+-  const visited = recent.filter(e=>e.rung===selectedRung);
+-  $('memoryRows').innerHTML = visited.map(e => '<tr><th scope="row">'+names[e.traveller]+'</th><td>'+lane(e.from)+' → '+lane(e.to)+'</td><td>'+arrow(e.before)+' / '+arrow(e.after)+'</td><td>'+(e.crossed?'Reversed':'Held')+'</td></tr>').join('');
+-  $('memoryTable').hidden = !visited.length;
+-  $('memoryEmpty').hidden = !!visited.length;
+-  $('swap').hidden = !finished;
+-  $('swapWait').hidden = finished;
+-  if (!finished) return;
+-  const control = $('pair');
+-  control.innerHTML = board.entries.slice(1).map((_,i)=>'<option value="'+i+'">'+names[i]+' ↔ '+names[i+1]+'</option>').join('');
+-  control.value = selectedPair;
+-  const {order,identities,witness} = compareNeighbours(board,state.plan,selectedPair);
+-  $('swapQueue').textContent = order.map(i=>names[i]).join(' → ');
+-  $('swappedRows').innerHTML = identities.map(p=>'<tr><th scope="row">'+names[p.id]+'</th><td>'+lane(p.actual)+'</td><td>'+lane(p.alternative)+'</td><td>'+(p.actual===p.alternative?'Same':'Changed')+'</td></tr>').join('');
+-  if (witness) {
+-    const {id,original,changed} = witness;
+-    $('witness').textContent = 'First changed crossing: '+names[id]+' approaches R'+(changed.rung+1)+' from '+lane(changed.from)+'. In the original queue the arrow points '+arrow(original.before)+' and '+names[id]+' exits this rung on '+lane(original.to)+'. In the swapped queue it points '+arrow(changed.before)+' and '+names[id]+' exits on '+lane(changed.to)+'.';
+-  } else {
+-    $('witness').textContent = 'Both travellers encounter the same crossing opportunities. Their reorder leaves all paths unchanged.';
+-  }
+-}
+-$('memoryRung').onchange = event => { selectedRung=Number(event.target.value); render(); };
+-$('pair').onchange = event => { selectedPair=Number(event.target.value); render(); };
+-
+ function render() {
+   const board = CASES[index], state = saves[index];
+   const {events, arrivals, success} = traceRoute(board, state.plan);
+@@ -169,10 +141,8 @@
+   diagram(board, state, recent, bits);
+   const last = recent.at(-1);
+   const current = last?.traveller ?? 0;
+-  const ticketHolder = state.tick && state.tick % board.rungs.length === 0 && !finished ? current+1 : current;
+-  const prefixText = ticketHolder !== current ? 'Next: ' : '';
+-  const destination = prefixText + names[ticketHolder] + '’s ticket: ' + lane(board.entries[ticketHolder]) + ' → ' + lane(board.goals[ticketHolder]) + '.';
+-  $('readout').textContent = last ? lineText(last) + ' Arrow ' + arrow(last.before) + ' before, ' + arrow(last.after) + ' after. ' + destination :
++  const destination = names[current] + '’s ticket: ' + lane(board.entries[current]) + ' → ' + lane(board.goals[current]) + '.';
++  $('readout').textContent = last ? lineText(last) + ' ' + destination :
+     'First up: ' + names[0] + ', platform ' + lane(board.entries[0]) + ' to exit ' + lane(board.goals[0]) + '. Flip a rung to plan.';
+   $('passengers').innerHTML = board.entries.map((a,i) => {
+     const settled = i < arrived;
+@@ -198,29 +168,17 @@
+     $('result').innerHTML = '<strong>' + (success ? complete === CASES.length ? 'All eight services complete' : 'Service complete' : 'Missed connection') +
+       '</strong><p>' + count + ' of ' + arrivals.length + ' passengers at their assigned exits. ' + (success ? complete + ' / 8 services complete.' : 'Rewind to inspect, or edit your plan.') +
+       '</p>' + (success && next >= 0 ? '<button id="next" class="primary">Next service →</button>' : '');
+-    $('result').insertAdjacentHTML('beforeend','<button id="compareLaunch">Compare queue order</button>');
+-    $('compareLaunch').onclick = () => { $('inspection').open = true; $('pair').focus(); };
+     if ($('next')) $('next').onclick = () => changeBoard(next);
+   }
+-  inspectMemory(board,state,recent,finished);
+   $('saveState').textContent = storageOK ? 'Local progress enabled' : 'Storage unavailable';
+ }
+-function changeBoard(to) {
+-  stop();
+-  index = to;
+-  selectedRung = 0;
+-  selectedPair = 0;
+-  restore(index);
+-  rememberPage();
+-  announce('');
+-  render();
+-}
++function changeBoard(to) { stop(); index = to; restore(index); rememberPage(); announce(''); render(); }
+ function advance() {
+   return editState(() => {
+-    const s = saves[index], b = CASES[index], limit = b.rungs.length*b.entries.length;
+-    s.tick = Math.min(limit, s.tick+1);
+-    if (s.tick >= limit) stop();
+-    announce('');
++  const s = saves[index], b = CASES[index], limit = b.rungs.length*b.entries.length;
++  s.tick = Math.min(limit, s.tick+1);
++  if (s.tick >= limit) stop();
++  announce('');
+   });
+ }
+ $('switches').onclick = event => {
+@@ -228,10 +186,10 @@
+   if (!btn || btn.disabled) return;
+   const r = Number(btn.dataset.r);
+   Promise.resolve(editState(() => {
+-    const s = saves[index];
+-    if (s.tick) return;
+-    s.history.push([...s.plan]); if (s.history.length > 64) s.history.shift();
+-    s.plan[r] = 1-s.plan[r]; announce('Rung ' + (r+1) + ' flipped.');
++  const s = saves[index];
++  if (s.tick) return;
++  s.history.push([...s.plan]); if (s.history.length > 64) s.history.shift();
++  s.plan[r] = 1-s.plan[r]; announce('Rung ' + (r+1) + ' flipped.');
+   })).then(() => $('switches').querySelector('[data-r="' + r + '"]')?.focus({preventScroll:true}));
+ };
+ $('switches').onkeydown = e => {
+--- a/style.css
++++ b/style.css
+@@ -659,50 +659,3 @@
+   -webkit-tap-highlight-color:transparent;
+ }
+ 
+-
+-.inside {
+-  background: #fffbed;
+-  color: var(--ink);
+-  border: 1px solid var(--rule);
+-  padding: 12px 14px;
+-  margin-bottom: 14px;
+-}
+-.inside label, .inside caption {
+-  font-size: .85rem;
+-  font-weight: bold;
+-}
+-.inside select {
+-  max-width: 100%;
+-  min-height: 44px;
+-  padding: 4px 10px;
+-  margin-left: 8px;
+-  border: 1px solid #829080;
+-  border-radius: 4px;
+-  background: #f1f1e4;
+-}
+-.inside p {
+-  margin-block: 9px;
+-  font-size: .87rem;
+-}
+-.inside h3 {
+-  font: normal 21px Georgia, serif;
+-  margin: 15px 0 9px;
+-}
+-.inside table {
+-  width: 100%;
+-  border-collapse: collapse;
+-  margin-top: 12px;
+-  font-size: .86rem;
+-}
+-.inside caption {
+-  text-align: left;
+-  margin-bottom: 5px;
+-}
+-.inside th, .inside td {
+-  text-align: left;
+-  border-bottom: 1px dotted #a9b29c;
+-  padding: 5px 3px;
+-}
+-#compareLaunch {
+-  margin-left: 3px;
+-}
+--- a/index.html
++++ b/index.html
+@@ -7,13 +7,7 @@
+ <section class="panel" aria-label="Ladder control board"><div class="panelhead"><div><span class="kicker">LADDER DIAGRAM</span><h2 id="boardTitle"></h2></div><span id="phase" class="phase"></span></div>
+ <div class="diagram" id="diagram"><div class="trackArea" id="trackArea"><svg id="rails" preserveAspectRatio="none" aria-hidden="true"></svg><div id="terminals"></div><div id="switches"></div></div></div>
+ <div class="readout" aria-live="polite"><span class="light"></span><span id="readout"></span></div></section>
+-<nav aria-label="Route controls" class="controls"><button id="run" class="primary">Run service</button><button id="step">Step ↓</button><button id="back">← Back</button><button id="edit">Edit plan</button></nav>
+-<section class="inspection"><details id="inspection"><summary>Inspect rung memory</summary><div class="inside"><label for="memoryRung">Trace one rung</label><select id="memoryRung"></select>
+-<p id="memoryEmpty">Step past this rung to see the direction each passenger inherits.</p>
+-<table id="memoryTable"><caption>Observed crossings</caption><thead><tr><th>Passenger</th><th>Path</th><th>Before / after</th><th>Rung</th></tr></thead><tbody id="memoryRows"></tbody></table>
+-<h3>What if two passengers traded places?</h3><p id="swapWait">Finish the queue to compare its order with a different departure.</p><div id="swap"><label for="pair">Swap neighbours</label><select id="pair"></select><p id="swapQueue"></p>
+-<table><caption>Exits with the same starting arrows</caption><thead><tr><th>Passenger</th><th>Original</th><th>Swapped</th><th>Exit</th></tr></thead><tbody id="swappedRows"></tbody></table><p id="witness"></p></div></div></details></section>
+-</div>
++<nav aria-label="Route controls" class="controls"><button id="run" class="primary">Run service</button><button id="step">Step ↓</button><button id="back">← Back</button><button id="edit">Edit plan</button></nav></div>
+ <aside><section class="ticket" aria-labelledby="manifestTitle"><div class="tickethead"><span class="kicker">PASSENGER MANIFEST</span><span class="service" id="service"></span></div><h2 id="manifestTitle">Boarding order</h2><div id="passengers"></div><div class="ticketfoot"><span>Plan changes <strong id="cost"></strong></span><span>Minimum <strong id="par"></strong></span></div></section>
+ <div class="asideActions"><button id="hint">Hint</button><button id="undo">Undo flip</button><button id="reset">Restart</button></div>
+ <div id="notice" role="status"></div><section id="result" aria-live="polite"></section>

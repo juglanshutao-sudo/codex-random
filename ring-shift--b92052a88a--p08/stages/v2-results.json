@@ -1,0 +1,86 @@
+{
+  "frozen_commit": "fb63539e53651235ed0aab5847d44fcb4414f364",
+  "challenge": "seven exact same-tree radius copies added to injected target",
+  "v1": [
+    {
+      "core": "CORT-S-190",
+      "start": 1925,
+      "end": 1954,
+      "status": "zero_best",
+      "best_shifts": [
+        0
+      ],
+      "zero_r": 1.0,
+      "gain": 0.0
+    },
+    {
+      "core": "CORT-S-190",
+      "start": 1935,
+      "end": 1964,
+      "status": "zero_best",
+      "best_shifts": [
+        0
+      ],
+      "zero_r": 1.0,
+      "gain": 0.0
+    },
+    {
+      "core": "CORT-S-190",
+      "start": 1945,
+      "end": 1974,
+      "status": "zero_best",
+      "best_shifts": [
+        0
+      ],
+      "zero_r": 1.0,
+      "gain": 0.0
+    }
+  ],
+  "v2": [
+    {
+      "core": "CORT-S-190",
+      "start": 1925,
+      "end": 1954,
+      "status": "remeasure",
+      "best_shifts": [
+        1
+      ],
+      "zero_r": -0.19377605988586338,
+      "gain": 0.7959335219792714
+    },
+    {
+      "core": "CORT-S-190",
+      "start": 1935,
+      "end": 1964,
+      "status": "remeasure",
+      "best_shifts": [
+        1
+      ],
+      "zero_r": -0.1973842237571098,
+      "gain": 0.740428785822346
+    },
+    {
+      "core": "CORT-S-190",
+      "start": 1945,
+      "end": 1974,
+      "status": "remeasure",
+      "best_shifts": [
+        1
+      ],
+      "zero_r": -0.17318441849181032,
+      "gain": 0.7056835478292294
+    }
+  ],
+  "injected_conflicts": [
+    {
+      "id": "C1",
+      "core": "CORT-S-190",
+      "overlap_start": "1925",
+      "overlap_end": "1944",
+      "first": "R1",
+      "first_shift": "-2",
+      "second": "R2",
+      "second_shift": "1"
+    }
+  ]
+}

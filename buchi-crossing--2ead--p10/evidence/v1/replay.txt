@@ -1,0 +1,10 @@
+Verified common infinite word. * marks an accepting state.
+phase	step	symbol	left	right
+prefix	0	·	"waiting"	"waiting"
+prefix	1	"a"	"hit-a"*	"waiting"
+loop 1	0	·	"hit-a"*	"waiting"
+loop 1	1	"b"	"waiting"	"hit-b"*
+loop 1	2	"a"	"hit-a"*	"waiting"
+loop 2	0	·	"hit-a"*	"waiting"
+loop 2	1	"b"	"waiting"	"hit-b"*
+loop 2	2	"a"	"hit-a"*	"waiting"

@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双缝纸锁 · 折信侦探台</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><b class="brandmark">折</b>纸证物室 <span>POSTAL ARCHIVE</span></div><a href="demo/V3/dossier.pdf" download>↓　打印案卷 PDF</a></header><main>
+<nav><a class="tablink" href="index.html">← 折信案卷</a><strong class="tablink">03　双缝纸锁</strong></nav>
+<section class="title"><div><div class="kicker">折信侦探台　/　LOCK INVESTIGATION</div><h1>双缝纸锁</h1></div><div class="folio">DOSSIER / 03</div></section>
+<div class="spread"><article class="board"><div class="boardHead"><b>桌上复折</b><span>↑ 原纸北边</span></div><div class="mat" id="lockDiagram"></div>
+<div class="caption"><div class="trialrow"><label>折翼次序 <select id="history"><option value="LR">先左后右</option><option value="RL">先右后左</option></select></label><label>穿带方向 <select id="direction"><option value="E">从西向东</option><option value="W">从东向西</option></select></label></div><p id="trial" aria-live="polite"></p></div><div class="boardFoot"><span>棕色实带在上　┄ 虚线段在背面</span></div></article>
+<section class="ledger"><p class="kicker" id="level"></p><h2 id="lockTitle"></h2><p id="evidence"></p><form id="lockForm"><fieldset id="options"><legend>勾选所有相容的折翼与穿带组合</legend></fieldset><button class="primary">签署鉴定单　→</button></form><p id="result" role="status"></p><button class="next" id="open" hidden>启封箭尖记录　↗</button></section></div>
+<section class="instruction"><h2>把锁带穿给搭档看</h2><p>第 5 页提供信纸与开窗锁带。将墨记描到纸背，割开两翼和中栏上的短缝，再折翼。从底面送入箭尖，通过第一缝上到封面，再穿第二缝回到底面。把带上两道虚标对准两缝，窗便落在两枚候选墨记之一。用第 6 页签署两轮鉴定。</p></section>
+<footer><span>纸证物室　/　复折研究案卷</span><button id="restart">重新调查纸锁</button></footer></main><script src="src/model.js"></script><script src="src/lock.js"></script><script src="src/lock-draw.js"></script><script src="src/lock-app.js"></script></html>

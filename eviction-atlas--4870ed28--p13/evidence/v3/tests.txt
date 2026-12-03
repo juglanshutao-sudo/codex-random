@@ -1,0 +1,21 @@
+test_cli (test_contract.Contract.test_cli) ... ok
+test_empty_and_invalid (test_contract.Contract.test_empty_and_invalid) ... ok
+test_golden_file (test_contract.Contract.test_golden_file) ... ok
+test_oversized_witness (test_contract.Contract.test_oversized_witness) ... ok
+test_suboptimal_but_legal (test_contract.Contract.test_suboptimal_but_legal) ... ok
+test_tampered_traces (test_contract.Contract.test_tampered_traces) ... ok
+test_truncated_component (test_contract.Contract.test_truncated_component) ... ok
+test_feasible_input (test_core.MinimalCore.test_feasible_input) ... ok
+test_invalid_horizon (test_core.MinimalCore.test_invalid_horizon) ... ok
+test_multigraph_families (test_core.MinimalCore.test_multigraph_families) ... ok
+test_nonminimal_connected_witness (test_core.MinimalCore.test_nonminimal_connected_witness) ... ok
+test_replay_cli (test_modes.Modes.test_replay_cli) ... ok
+test_safe_unicode (test_modes.Modes.test_safe_unicode) ... ok
+test_tie (test_modes.Modes.test_tie) ... ok
+test_tie_with_moves (test_modes.Modes.test_tie_with_moves) ... ok
+test_v1_compatibility (test_modes.Modes.test_v1_compatibility) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.152s
+
+OK

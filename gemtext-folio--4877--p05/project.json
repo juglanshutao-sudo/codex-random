@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P05",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P05",
+  "title": "双子文集",
+  "category": "C",
+  "core_mechanism": "同源 Gemini 链接、章节与标题定位转换，保留预排版语义并生成 EPUB 阅读顺序与导航。",
+  "user_action": "胶囊出版者把本机有序 Gemtext 章稿打包供离线阅读，检查断链并重开书档。",
+  "input_output": "清单和本机 .gmi → EPUB 与逐行诊断",
+  "path": "gemtext-folio--4877--p05",
+  "owner": "/root/p05",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "v1_commit": "246588676c9ff9bc0362f8289ec793401291f79f",
+  "demo": "example/fog-radio.epub",
+  "run": "python3 -B folio.py build example/folio.json fog-radio.epub",
+  "review": "reviews/README.md",
+  "source_commit": "4292acc17e111f554e23778977ff7e1aa02b6eef",
+  "verified_commits": {
+    "review_practical": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
+}

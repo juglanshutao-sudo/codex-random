@@ -1,0 +1,50 @@
+{
+  "mask_relative": 1e-09,
+  "mask_abs_threshold": 1e-89,
+  "h_max_abs": 1e-80,
+  "h_min_abs": 1e-80,
+  "h_min_retained_abs": 1e-80,
+  "retained_condition": 1.0,
+  "max_retained_zf_gain": 1e+80,
+  "computed_zero_bins": "",
+  "masked_nonzero_bins": "",
+  "n": 32,
+  "cp": 8,
+  "channel": "custom",
+  "taps": "[[0,1e-80,0.0]]",
+  "seed": 7,
+  "offset": 0,
+  "snr_db": 25.0,
+  "noise_draw": 0,
+  "usable_bins": 32,
+  "safe": true,
+  "equalizers": {
+    "zf": {
+      "bias_mse": 0.0,
+      "boundary_mse": 2.5753759850848735e-32,
+      "bias_boundary_cross": 0.0,
+      "expected_mse": 3.1622776601683796e+157,
+      "expected_noise_mse": 3.1622776601683796e+157,
+      "conditional_variance": null,
+      "noise_mse": 3.361118132121763e+157,
+      "signal_noise_cross": -2.829727996054393e+62,
+      "active_mse": 3.361118132121763e+157,
+      "all_bin_mse": 3.361118132121763e+157,
+      "closure_scaled": 0.0,
+      "conditional_variance_status": "exceeds_float64_range"
+    },
+    "regularized": {
+      "bias_mse": 1.0,
+      "boundary_mse": 0.0,
+      "bias_boundary_cross": -2.617136644436292e-175,
+      "expected_mse": 1.0,
+      "expected_noise_mse": 3.162277660168379e-158,
+      "conditional_variance": 1.9764235376052369e-159,
+      "noise_mse": 3.3611181321217628e-158,
+      "signal_noise_cross": -1.0609470322880115e-79,
+      "active_mse": 1.0,
+      "all_bin_mse": 1.0,
+      "closure_scaled": 0.0
+    }
+  }
+}

@@ -1,0 +1,114 @@
+--- v2/app.js
++++ v3/app.js
+@@ -114,6 +114,7 @@
+   $("explain").textContent=explained?"收起最佳变化":"查看这手的最佳变化";
+   $("explain").setAttribute("aria-expanded",explained);
+   $("exampleLine").hidden=!explained;
++  $("proofOpen").hidden=!explained;
+   if(!explained)return;
+   const line=Lesson.principal(node),end=Hex.replay(base.concat(line)).end;
+   const reply=line.length>1 ? (passed?"对方最佳应手":"对方可以应")+line[1]+"。" : "";
+@@ -143,3 +144,59 @@
+ }
+ try{const saved=localStorage.getItem(storageKey);if(saved)restore(saved);else base=studies[0].base.slice()}catch{base=studies[0].base.slice()}
+ render();
++
++// The modal has its own cursor. Closing it restores the learner's live variation.
++let proofState=null;
++function showProofStep() {
++  const {path,step}=proofState;
++  const {board,end}=Hex.replay(base.concat(path.slice(0,step)));
++  const last=path[step-1];
++  const preview=$("proofPreview");preview.replaceChildren();
++  for(const [i,c] of Hex.cells.entries()) {
++    const cell=document.createElement("span");
++    cell.className="cell proofCell"+(last===c.id?" last":"");
++    cell.style.left=(50+19.6*(c.q+c.r/2))+"%";
++    cell.style.top=(50+18.8*c.r)+"%";
++    for(const l of end?.lines||[])if(l.includes(i))cell.classList.add(l.length>=4?"win":"loss");
++    const stone=document.createElement("span");
++    stone.className="stone "+["empty","white","black"][board[i]];
++    stone.textContent=c.id;cell.append(stone);preview.append(cell);
++  }
++  $("proofAt").textContent="第 "+step+" / "+path.length+" 手 · "+last+
++    (end? " · "+(end.winner?color(end.winner)+"方胜":"满盘和棋"):"");
++  $("proofPrev").disabled=step<=1;$("proofNext").disabled=step>=path.length;
++}
++function selectExample(idx) {
++  const {node,turn}=proofState;
++  const reply=node.replies?.[idx];
++  const path=reply?[node.move,...Lesson.principal(reply)]:[node.move];
++  proofState.path=path;proofState.step=1;
++  const {end}=Hex.replay(base.concat(path));
++  const lines=end.lines.map(l=>l.map(i=>Hex.cells[i].id).join("–")).join(" / ");
++  const explain=end.reason==="three"?"三连自陷":end.reason==="four"?"四连取胜":"盘满无连线";
++  $("proofSummary").textContent="例证："+path.map((m,i)=>color(i%2?3-turn:turn)+m).join(" → ")+
++    "。收束于"+explain+(lines?"（"+lines+"）":"")+"。";
++  showProofStep();
++}
++$("proofOpen").onclick=()=>{
++  const study=studies.find(s=>s.id===active);
++  const {node,turn}=Lesson.assess(study,variation[0]);
++  proofState={node,turn};
++  $("proofHeading").textContent=node.move+" 的应对表";
++  $("proofIntro").textContent=node.replies?
++    "列出对方全部 "+node.replies.length+" 个应手，结果从首手"+color(turn)+"方看。选择任意应手，逐手检查双方此后最佳行棋的一条例证。":
++    "首手已终局。检查棋盘上的判定线段。";
++  const sel=$("replyChoice");sel.replaceChildren();sel.disabled=!node.replies;
++  if(node.replies) {
++    const best=Hex.preferred(node.replies);
++    node.replies.forEach((r,i)=>{
++      sel.add(option(String(i),color(3-turn)+r.move+" · "+color(turn)+"方"+outlook(-r.score)+" · "+r.plies+"手"+(r===best?"（最佳应手例）":"")));
++      if(r===best)sel.value=String(i);
++    });
++  }else sel.add(option("0","已终局，无后续应手"));
++  selectExample(Number(sel.value));$("proofDialog").showModal();
++};
++$("replyChoice").onchange=e=>selectExample(Number(e.target.value));
++$("proofPrev").onclick=()=>{proofState.step--;showProofStep()};
++$("proofNext").onclick=()=>{proofState.step++;showProofStep()};
++$("closeProof").onclick=()=>$("proofDialog").close();
+--- v2/index.html
++++ v3/index.html
+@@ -1,6 +1,6 @@
+ <!doctype html>
+ <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>三败四胜 · 六角战术练习册</title><link rel="stylesheet" href="style.css">
++<link rel="icon" href="data:,"><title>三败四胜 · 六角战术练习册</title><link rel="stylesheet" href="style.css">
+ <header><div class="mast"><span class="sigil" aria-hidden="true">⬡</span> 三败四胜 <span class="english">Third or Fourth</span></div><button id="rulesBtn" aria-expanded="false" aria-controls="rules">对局规则</button></header>
+ <section id="rules" hidden><h2>对局规则</h2><p>白先黑后，轮流在空格落一子。沿任一条直轴连续四枚或更多即胜；只连成三枚就负。同一手兼有四连与三连，四连优先。盘满无连线则和。</p><p>这是边长三格的双人练习变体，固定执色。Yavalath 原作出自 Ludi 与 Cameron Browne，标准盘边长五格，开局可选择换色。</p></section>
+ <main>
+@@ -11,12 +11,22 @@
+ <section class="notes"><label for="study">选择局面</label><select id="study"></select>
+ <h1 id="title"></h1><p id="goal"></p>
+ <aside id="assessment" hidden aria-label="练习反馈"><strong id="verdict" role="status"></strong><p id="reason"></p>
+-<button id="explain" aria-expanded="false">查看这手的最佳变化</button><div id="exampleLine" hidden></div></aside>
++<button id="explain" aria-expanded="false">查看这手的最佳变化</button><div id="exampleLine" hidden></div>
++<button id="proofOpen" hidden>逐项复盘应手</button></aside>
+ <div class="sectionrow"><h2>变化记录</h2><span id="count"></span></div><div id="trail"></div>
+ <button class="primary" id="reveal" aria-expanded="false">展开落点评析</button>
+ <div id="analysis" hidden><p id="analysisNote"></p><div id="branches"></div><a id="download" download>导出此局完整应对树 ↓</a></div>
+ <details><summary>棋谱导入与导出</summary><label for="record">起局着手与后续变化以 | 分隔，@ 后为回放手数。</label><textarea id="record" rows="3" spellcheck="false"></textarea><div class="recordBtns"><button id="exportRec">写出当前棋谱</button><button id="importRec">载入棋谱</button></div><p role="status" id="feedback"></p></details>
+ </section></div>
+-</main><footer><span>规则源自 Yavalath</span><span>双人 · 十九格</span></footer>
++</main>
++<dialog id="proofDialog" aria-labelledby="proofHeading">
++<div class="sectionrow"><h2 id="proofHeading"></h2><button id="closeProof">返回练习</button></div>
++<p id="proofIntro"></p>
++<label for="replyChoice">选择对方应手</label><select id="replyChoice"></select>
++<div id="proofPreview" aria-label="例证预览棋盘"></div>
++<p id="proofAt" aria-live="polite"></p>
++<div class="recordBtns"><button id="proofPrev">← 上一手</button><button id="proofNext">下一手 →</button></div>
++<p id="proofSummary"></p>
++</dialog><footer><span>规则源自 Yavalath</span><span>双人 · 十九格</span></footer>
+ <script src="engine.js"></script><script src="studies.js"></script><script src="lesson.js"></script><script src="app.js"></script>
+ </html>
+--- v2/style.css
++++ v3/style.css
+@@ -14,3 +14,6 @@
+ #assessment p,#exampleLine{font-size:14px;line-height:1.55;margin:5px 0 9px}
+ #explain{font-size:13px;min-height:38px}#exampleLine{margin:12px 0 0}
+ @media(max-width:680px){#assessment{margin:0}}
++dialog{background:var(--ivory);color:var(--ink);width:min(500px,94vw);max-height:92dvh;overflow:auto;border:1px solid var(--ink);border-radius:5px;padding:18px 22px}
++dialog::backdrop{background:#12251ed4}dialog .sectionrow{border:0;padding:0}dialog h2{font-family:"Noto Serif CJK SC",serif;font-size:24px;margin:0}dialog p,dialog label{font-size:14px;line-height:1.5}dialog select{display:block;width:100%;margin:6px 0 10px}#proofPreview{margin:auto;background:var(--board);border-radius:4px;position:relative;width:min(100%,360px);aspect-ratio:1.16}.proofCell{pointer-events:none}#proofSummary{margin-bottom:0}#proofOpen{margin:8px 0 0;font-size:14px}button[hidden]{display:none}
++@media(max-width:680px){dialog{padding:12px}dialog h2{font-size:20px}}

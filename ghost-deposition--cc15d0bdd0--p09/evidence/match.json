@@ -1,0 +1,201 @@
+{
+  "mode": "duo",
+  "names": [
+    "Player One",
+    "Player Two"
+  ],
+  "turn": 0,
+  "score": [
+    5,
+    3
+  ],
+  "finished": true,
+  "rounds": [
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": "GHOST"
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "proof",
+        "score": [
+          0,
+          1
+        ],
+        "challenger": 1,
+        "proof": "GHOST"
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "G",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          0,
+          2
+        ],
+        "challenger": 0,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "G",
+          "proof": ""
+        },
+        {
+          "player": 0,
+          "prefix": "GA",
+          "proof": ""
+        },
+        {
+          "player": 1,
+          "prefix": "GAM",
+          "proof": ""
+        },
+        {
+          "player": 0,
+          "prefix": "GAME",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "terminal",
+        "score": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "X",
+          "proof": ""
+        },
+        {
+          "player": 1,
+          "prefix": "XX",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          1,
+          3
+        ],
+        "challenger": 0,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "A",
+          "proof": "APPLE"
+        },
+        {
+          "player": 0,
+          "prefix": "AB",
+          "proof": "BIRCH"
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "unsupported",
+        "score": [
+          2,
+          3
+        ],
+        "challenger": 1,
+        "proof": "BIRCH"
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "unsupported",
+        "score": [
+          3,
+          3
+        ],
+        "challenger": 1,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "unsupported",
+        "score": [
+          4,
+          3
+        ],
+        "challenger": 1,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 0,
+        "reason": "unsupported",
+        "score": [
+          5,
+          3
+        ],
+        "challenger": 1,
+        "proof": ""
+      }
+    }
+  ],
+  "version": 27,
+  "entries": 2854,
+  "maxword": 9
+}

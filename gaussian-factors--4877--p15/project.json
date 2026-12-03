@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P15",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P15",
+  "title": "方格素因子",
+  "category": "G",
+  "core_mechanism": "范数分解联动高斯欧几里得算法和分裂有理素数的平方和表示，输出逐因子整除证书与见证。",
+  "user_action": "学习者输入非零高斯整数，分解为单位及指定象限内的规范高斯素因子，核验乘回与范数。",
+  "input_output": "整数格点 → 单位、规范因子、重数、乘回校验",
+  "path": "gaussian-factors--4877--p15",
+  "owner": "/root/p15",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "examples/111-plus-78i.txt",
+  "run": "python3 -B gaussian.py factor 111 78",
+  "review": "reviews/README.md",
+  "v1_commit": "896714f85f919fd4a6289f899f063f889d2a8225",
+  "source_commit": "b0726defab1c04ebee88a45225553006b4fbb881",
+  "verified_commits": {
+    "review_systems": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
+}

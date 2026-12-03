@@ -1,0 +1,1050 @@
+{
+  "format": "symbol-floor/1",
+  "scenarios": {
+    "L": {
+      "name": "arm64",
+      "architecture": "arm64",
+      "snapshot": "A.symbols",
+      "manifest": "arm.refs.json",
+      "build_floors": {}
+    },
+    "R": {
+      "name": "amd64",
+      "architecture": "amd64",
+      "snapshot": "B.symbols",
+      "manifest": "x86.refs.json",
+      "build_floors": {
+        "libfloor-dev": "1:2.0~rc1-1",
+        "libfloor-tools": "2:0.1-1"
+      }
+    }
+  },
+  "cells": {
+    "L/L/L": {
+      "context": "L",
+      "snapshot": "L",
+      "manifest": "L",
+      "status": "complete",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:1.0-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "common.symbols",
+                "line": 1,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "common.symbols",
+                "line": 1,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:1.0-1",
+          "depends": "libfloor2 (>= 1:1.0-1)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "L/L/R": {
+      "context": "L",
+      "snapshot": "L",
+      "manifest": "R",
+      "status": "partial",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:2.0-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "common.symbols",
+                "line": 3,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "common.symbols",
+                "line": 1,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "common.symbols",
+                "line": 3,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:2.0-1",
+          "depends": "libfloor2 (>= 1:2.0-1)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [
+        {
+          "kind": "architecture_excluded",
+          "detail": "fast@LIB_2",
+          "reference": {
+            "binary": "usr/bin/consumer",
+            "soname": "libfloor.so.2",
+            "symbol": "fast",
+            "abi": "LIB_2",
+            "binding": "strong"
+          },
+          "excluded": [
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": true,
+              "tags": "arch=amd64|optional",
+              "source": {
+                "file": "common.symbols",
+                "line": 2,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "unresolved_weak": []
+    },
+    "L/R/L": {
+      "context": "L",
+      "snapshot": "R",
+      "manifest": "L",
+      "status": "complete",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:1.4-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.4-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "revised.symbols",
+                "line": 1,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.4-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "revised.symbols",
+                "line": 1,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:1.4-1",
+          "depends": "libfloor2 (>= 1:1.4-1)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "L/R/R": {
+      "context": "L",
+      "snapshot": "R",
+      "manifest": "R",
+      "status": "partial",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:2.0-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "revised.symbols",
+                "line": 3,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.4-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "revised.symbols",
+                "line": 1,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "revised.symbols",
+                "line": 3,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:2.0-1",
+          "depends": "libfloor2 (>= 1:2.0-1)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [
+        {
+          "kind": "architecture_excluded",
+          "detail": "fast@LIB_2",
+          "reference": {
+            "binary": "usr/bin/consumer",
+            "soname": "libfloor.so.2",
+            "symbol": "fast",
+            "abi": "LIB_2",
+            "binding": "strong"
+          },
+          "excluded": [
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": true,
+              "tags": "arch=amd64|optional",
+              "source": {
+                "file": "revised.symbols",
+                "line": 2,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "unresolved_weak": []
+    },
+    "R/L/L": {
+      "context": "R",
+      "snapshot": "L",
+      "manifest": "L",
+      "status": "complete",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:1.0-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "common.symbols",
+                "line": 1,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "common.symbols",
+                "line": 1,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": "2:0.1-1",
+          "build_witnesses": [
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "A.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "selected_build": [
+            {
+              "dev_package": "libfloor-dev",
+              "version": "1:2.0~rc1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "A.symbols",
+                "line": 2
+              }
+            },
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "A.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "known_floor": "2:0.1-1",
+          "depends": "libfloor2 (>= 2:0.1-1)",
+          "driver": "build"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "R/L/R": {
+      "context": "R",
+      "snapshot": "L",
+      "manifest": "R",
+      "status": "complete",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:2.0-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": true,
+              "tags": "arch=amd64|optional",
+              "source": {
+                "file": "common.symbols",
+                "line": 2,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "fast",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "common.symbols",
+                "line": 3,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "common.symbols",
+                "line": 1,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": true,
+              "tags": "arch=amd64|optional",
+              "source": {
+                "file": "common.symbols",
+                "line": 2,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "fast",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "common.symbols",
+                "line": 3,
+                "includes": [
+                  "A.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "A.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": "2:0.1-1",
+          "build_witnesses": [
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "A.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "selected_build": [
+            {
+              "dev_package": "libfloor-dev",
+              "version": "1:2.0~rc1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "A.symbols",
+                "line": 2
+              }
+            },
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "A.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "known_floor": "2:0.1-1",
+          "depends": "libfloor2 (>= 2:0.1-1)",
+          "driver": "build"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "R/R/L": {
+      "context": "R",
+      "snapshot": "R",
+      "manifest": "L",
+      "status": "complete",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:1.4-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.4-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "revised.symbols",
+                "line": 1,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.4-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "revised.symbols",
+                "line": 1,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": "2:0.1-1",
+          "build_witnesses": [
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "B.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "selected_build": [
+            {
+              "dev_package": "libfloor-dev",
+              "version": "1:2.0~rc1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "B.symbols",
+                "line": 2
+              }
+            },
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "B.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "known_floor": "2:0.1-1",
+          "depends": "libfloor2 (>= 2:0.1-1)",
+          "driver": "build"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "R/R/R": {
+      "context": "R",
+      "snapshot": "R",
+      "manifest": "R",
+      "status": "complete",
+      "packages": {
+        "libfloor2": {
+          "symbol_floor": "1:2.0-1",
+          "symbol_witnesses": [
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": true,
+              "tags": "arch=amd64|optional",
+              "source": {
+                "file": "revised.symbols",
+                "line": 2,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "fast",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "revised.symbols",
+                "line": 3,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.4-1",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "revised.symbols",
+                "line": 1,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "base",
+                "abi": "LIB_1",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": true,
+              "tags": "arch=amd64|optional",
+              "source": {
+                "file": "revised.symbols",
+                "line": 2,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "fast",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            },
+            {
+              "version": "1:2.0-1",
+              "template": 0,
+              "optional": false,
+              "tags": "arch=linux-any",
+              "source": {
+                "file": "revised.symbols",
+                "line": 3,
+                "includes": [
+                  "B.symbols:3"
+                ]
+              },
+              "reference": {
+                "binary": "usr/bin/consumer",
+                "soname": "libfloor.so.2",
+                "symbol": "twin",
+                "abi": "LIB_2",
+                "binding": "strong"
+              },
+              "template_source": {
+                "file": "B.symbols",
+                "line": 1
+              }
+            }
+          ],
+          "build_floor": "2:0.1-1",
+          "build_witnesses": [
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "B.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "selected_build": [
+            {
+              "dev_package": "libfloor-dev",
+              "version": "1:2.0~rc1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "B.symbols",
+                "line": 2
+              }
+            },
+            {
+              "dev_package": "libfloor-tools",
+              "version": "2:0.1-1",
+              "soname": "libfloor.so.2",
+              "source": {
+                "file": "B.symbols",
+                "line": 2
+              }
+            }
+          ],
+          "known_floor": "2:0.1-1",
+          "depends": "libfloor2 (>= 2:0.1-1)",
+          "driver": "build"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    }
+  },
+  "actual": {
+    "L": "L/L/L",
+    "R": "R/R/R"
+  },
+  "effects": [
+    {
+      "factor": "snapshot",
+      "from": "L/L/L",
+      "to": "L/R/L",
+      "package": "libfloor2",
+      "changes": {
+        "symbol_floor": [
+          "1:1.0-1",
+          "1:1.4-1"
+        ],
+        "known_floor": [
+          "1:1.0-1",
+          "1:1.4-1"
+        ]
+      },
+      "partial": false
+    },
+    {
+      "factor": "manifest",
+      "from": "L/L/L",
+      "to": "L/L/R",
+      "package": "libfloor2",
+      "changes": {
+        "symbol_floor": [
+          "1:1.0-1",
+          "1:2.0-1"
+        ],
+        "known_floor": [
+          "1:1.0-1",
+          "1:2.0-1"
+        ]
+      },
+      "partial": true
+    },
+    {
+      "factor": "manifest",
+      "from": "L/R/L",
+      "to": "L/R/R",
+      "package": "libfloor2",
+      "changes": {
+        "symbol_floor": [
+          "1:1.4-1",
+          "1:2.0-1"
+        ],
+        "known_floor": [
+          "1:1.4-1",
+          "1:2.0-1"
+        ]
+      },
+      "partial": true
+    },
+    {
+      "factor": "snapshot",
+      "from": "R/L/L",
+      "to": "R/R/L",
+      "package": "libfloor2",
+      "changes": {
+        "symbol_floor": [
+          "1:1.0-1",
+          "1:1.4-1"
+        ]
+      },
+      "partial": false
+    },
+    {
+      "factor": "manifest",
+      "from": "R/L/L",
+      "to": "R/L/R",
+      "package": "libfloor2",
+      "changes": {
+        "symbol_floor": [
+          "1:1.0-1",
+          "1:2.0-1"
+        ]
+      },
+      "partial": false
+    },
+    {
+      "factor": "manifest",
+      "from": "R/R/L",
+      "to": "R/R/R",
+      "package": "libfloor2",
+      "changes": {
+        "symbol_floor": [
+          "1:1.4-1",
+          "1:2.0-1"
+        ]
+      },
+      "partial": false
+    }
+  ]
+}

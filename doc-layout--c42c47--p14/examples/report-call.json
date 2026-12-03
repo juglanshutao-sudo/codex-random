@@ -1,0 +1,125 @@
+{
+  "op": "concat",
+  "items": [
+    {
+      "op": "text",
+      "s": "print",
+      "id": "print"
+    },
+    {
+      "op": "group",
+      "id": "print-call",
+      "doc": {
+        "op": "concat",
+        "items": [
+          {
+            "op": "text",
+            "s": "(",
+            "id": "print-call/open"
+          },
+          {
+            "op": "nest",
+            "by": 2,
+            "doc": {
+              "op": "concat",
+              "items": [
+                {
+                  "op": "softline",
+                  "id": "print-call/after-open"
+                },
+                {
+                  "op": "concat",
+                  "items": [
+                    {
+                      "op": "text",
+                      "s": "json.dumps",
+                      "id": "function"
+                    },
+                    {
+                      "op": "group",
+                      "id": "json-args",
+                      "doc": {
+                        "op": "concat",
+                        "items": [
+                          {
+                            "op": "text",
+                            "s": "(",
+                            "id": "json-args/open"
+                          },
+                          {
+                            "op": "nest",
+                            "by": 2,
+                            "doc": {
+                              "op": "concat",
+                              "items": [
+                                {
+                                  "op": "softline",
+                                  "id": "json-args/after-open"
+                                },
+                                {
+                                  "op": "text",
+                                  "s": "report",
+                                  "id": "arg1"
+                                },
+                                {
+                                  "op": "text",
+                                  "s": ",",
+                                  "id": "json-args/comma1"
+                                },
+                                {
+                                  "op": "line",
+                                  "id": "json-args/gap1"
+                                },
+                                {
+                                  "op": "text",
+                                  "s": "indent=2",
+                                  "id": "arg2"
+                                },
+                                {
+                                  "op": "text",
+                                  "s": ",",
+                                  "id": "json-args/comma2"
+                                },
+                                {
+                                  "op": "line",
+                                  "id": "json-args/gap2"
+                                },
+                                {
+                                  "op": "text",
+                                  "s": "ensure_ascii=True",
+                                  "id": "arg3"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "op": "softline",
+                            "id": "json-args/before-close"
+                          },
+                          {
+                            "op": "text",
+                            "s": ")",
+                            "id": "json-args/close"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "op": "softline",
+            "id": "print-call/before-close"
+          },
+          {
+            "op": "text",
+            "s": ")",
+            "id": "print-call/close"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+canonical 21 states | lalr 19 states | 44 LR(1) items
+canonical: 0 conflict cells
+lalr: 1 conflict cells
+  state 2 on comma | r6 type → id • / r7 name → id •
+    [0] reduce 6
+      canonical 9: r6 type → id •, comma
+    [1] reduce 7
+      canonical 2: r7 name → id •, comma
+    pair [0, 1] → merge; common canonical states []
+    actions [1] from canonical 2
+      grammar-symbol path: id
+      canonical states: [0, 2] | lalr states: [0, 2]
+      verified token prefix: id | next (unconsumed): comma
+    actions [0] from canonical 9
+      grammar-symbol path: param_spec id
+      canonical states: [0, 5, 9] | lalr states: [0, 5, 2]
+      verified token prefix: id id | next (unconsumed): comma

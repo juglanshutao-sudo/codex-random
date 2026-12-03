@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-1a2cc08d37",
+  "project_id": "20261202-1a2cc08d37-P01",
+  "slot": "P01",
+  "title": "岸槛上的静水",
+  "path": "sill-balance--1a2cc0--p01",
+  "category": "F",
+  "owner": "/root/p01",
+  "purpose": "量化非平底浅水计算的静水伪流与脉冲可辨幅度",
+  "core_mechanism": "静水重构与中心床坡对照，并用湿台阶长波解析单元平均、界面特征通量和 Ritter 干床解分别核验透射及静水伪流",
+  "inputs_outputs": "河床形状、初始湖面、扰动幅值、网格与时间 → 配对流量剖面、背景与信号、守恒和网格对照",
+  "research": true,
+  "version": "V3",
+  "status": "V3 已通过独立终验",
+  "run": "python -B run.py case examples/sill.json --out /tmp/sill-example",
+  "demo": "evidence/comparison.png",
+  "review": "reviews/acceptance.md"
+}

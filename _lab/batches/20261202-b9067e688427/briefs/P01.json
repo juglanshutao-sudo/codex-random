@@ -1,0 +1,51 @@
+{
+  "slug": "rook-embargo",
+  "title": "禁格如何挤掉排班",
+  "category": "F",
+  "goal": "研究禁配数量相同的任务表，判断冲突的行列位置怎样改变完整排列的个数。",
+  "action": "移动同数目的禁格，使其集中或散开，比较仍可行的排班比例并查看一个最小反例。",
+  "mechanism": "在禁格上计数每阶非攻击车数 r_k，交错求和 Σ(-1)^k r_k(n-k)!；按允许格逐行做位集 DP，穷举小排列给独立真值。",
+  "io": "输入方形禁止矩阵及重排族，输出车数、容斥各项、精确可排总数、占 n! 比例和等密度反例。",
+  "novelty": "核对 20261201-8c7d55fa-P15 的指派与对偶证书、20261201-68f0cdf3-P03 的结构秩上界。两者回答是否存在或秩的上界，本研究测量整个排班集合在禁格移动后缩减几何。",
+  "risks": [
+    "容斥大数抵消必须用任意精度整数。",
+    "把受限棋盘和允许棋盘弄反会使两种算法表面上给出截然不同的计数。"
+  ],
+  "unknown": "相同禁格数的矩阵中，哪些移动会增加或减少可排比例，哪组边际信息足以预测？",
+  "check": "4×4 两格禁用，同一行有 12 种可排，分属不同行列有 14 种。逐个比较 n≤7 的小表与枚举排列；行列重标号结果保持。",
+  "conditions": "空禁格、禁整行、对角禁格、同密度聚集与分散；对小表按行列度序列分组并寻找同组反例。",
+  "value": "排班设计者可分辨约束的数量与相互重叠程度，知道哪次换位保留更多可行方案。",
+  "refs": [
+    {
+      "title": "Holzmann, Permutations with Restricted Positions",
+      "url": "https://www.cs.uleth.ca/~holzmann/notes/rook.pdf",
+      "observation": "给出把禁格中非攻击车的放置数乘剩余阶乘，再容斥计数的公式。"
+    },
+    {
+      "title": "NIST DLMF §26.15",
+      "url": "https://dlmf.nist.gov/26.15",
+      "observation": "用排列矩阵解释禁位置问题，主对角线禁用提供错排控制组。"
+    },
+    {
+      "title": "MathWorld, Rook Polynomial",
+      "url": "https://mathworld.wolfram.com/RookPolynomial.html",
+      "observation": "完整矩形棋盘的系数是两项二项式与 k! 的乘积，可单独验证系数计算。"
+    }
+  ],
+  "query": "rook polynomial|rook-embargo|forbidden position|restricted permutation|车多项式|禁格|禁配排列|禁位|错排|二分指派",
+  "group": "science",
+  "selected": true,
+  "slot": "P01",
+  "directory": "rook-embargo--b9067e--p01",
+  "history_lookup": {
+    "query": "rook polynomial|rook-embargo|forbidden position|restricted permutation|车多项式|禁格|禁配排列|禁位|错排|二分指派",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "projects/match-dual--8c7d55fa--p15"
+    ],
+    "registry_hits": [
+      "registry/20261201-8c7d55fa/P15.json"
+    ]
+  }
+}

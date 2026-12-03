@@ -1,0 +1,592 @@
+{
+  "dpi": null,
+  "calibration": {
+    "method": "axis_references",
+    "kind": "inherited_scale",
+    "source": "Original 300-pixel spans at stated 600 dpi (=12.7 mm); spans mapped to the resized scan. No physical ruler on the original.",
+    "references": {
+      "x": {
+        "start_px": [
+          90.0,
+          45.0
+        ],
+        "end_px": [
+          540.0,
+          45.0
+        ],
+        "span_px": 450.0,
+        "length_mm": 12.7,
+        "endpoint_error_px": 0.5,
+        "length_error_mm": 0.0,
+        "px_per_mm": 35.43307086614173,
+        "px_per_mm_range": [
+          35.35433070866142,
+          35.51181102362205
+        ]
+      },
+      "y": {
+        "start_px": [
+          90.0,
+          45.0
+        ],
+        "end_px": [
+          90.0,
+          270.0
+        ],
+        "span_px": 225.0,
+        "length_mm": 12.7,
+        "endpoint_error_px": 0.5,
+        "length_error_mm": 0.0,
+        "px_per_mm": 17.716535433070867,
+        "px_per_mm_range": [
+          17.637795275590552,
+          17.79527559055118
+        ]
+      }
+    },
+    "dpi_x": 900.0,
+    "dpi_y": 450.0,
+    "assumptions": [
+      "uniform scale along each image axis",
+      "orthogonal image axes"
+    ],
+    "scale_verification": "source-scale assumption propagated through resampling",
+    "embedded_dpi": null,
+    "jfif_density_unit": null
+  },
+  "size_px": [
+    891,
+    482
+  ],
+  "box_xyxy_exclusive": [
+    40,
+    21,
+    852,
+    466
+  ],
+  "background_rgb": [
+    231,
+    230,
+    235
+  ],
+  "background_threshold": 22,
+  "edges": {
+    "top": {
+      "status": "insufficient",
+      "observations": [],
+      "reason": "too few distinct notches or no sufficiently regular, dense lattice"
+    },
+    "bottom": {
+      "status": "insufficient",
+      "observations": [],
+      "reason": "too few distinct notches or no sufficiently regular, dense lattice"
+    },
+    "left": {
+      "status": "measured",
+      "observations": [
+        [
+          75,
+          62
+        ],
+        [
+          75,
+          98
+        ],
+        [
+          75,
+          135
+        ],
+        [
+          74,
+          171
+        ],
+        [
+          74,
+          206
+        ],
+        [
+          76,
+          242
+        ],
+        [
+          75,
+          278
+        ],
+        [
+          77,
+          316
+        ],
+        [
+          78,
+          352
+        ],
+        [
+          77,
+          389
+        ],
+        [
+          78,
+          424
+        ]
+      ],
+      "gauge_range_scale_only": [
+        9.7323,
+        9.8192
+      ],
+      "gauge": 9.7757,
+      "pitch_mm": 2.045879,
+      "pitch_px": 36.2472,
+      "fit_rms_px": 0.699,
+      "tips": [
+        {
+          "between_slots": [
+            0,
+            1
+          ],
+          "xy": [
+            48,
+            80
+          ]
+        },
+        {
+          "between_slots": [
+            1,
+            2
+          ],
+          "xy": [
+            44,
+            116
+          ]
+        },
+        {
+          "between_slots": [
+            2,
+            3
+          ],
+          "xy": [
+            41,
+            153
+          ]
+        },
+        {
+          "between_slots": [
+            3,
+            4
+          ],
+          "xy": [
+            45,
+            188
+          ]
+        },
+        {
+          "between_slots": [
+            4,
+            5
+          ],
+          "xy": [
+            43,
+            224
+          ]
+        },
+        {
+          "between_slots": [
+            5,
+            6
+          ],
+          "xy": [
+            43,
+            262
+          ]
+        },
+        {
+          "between_slots": [
+            6,
+            7
+          ],
+          "xy": [
+            47,
+            297
+          ]
+        },
+        {
+          "between_slots": [
+            7,
+            8
+          ],
+          "xy": [
+            49,
+            332
+          ]
+        },
+        {
+          "between_slots": [
+            8,
+            9
+          ],
+          "xy": [
+            49,
+            370
+          ]
+        },
+        {
+          "between_slots": [
+            9,
+            10
+          ],
+          "xy": [
+            44,
+            403
+          ]
+        }
+      ],
+      "used": [
+        {
+          "slot": 0,
+          "xy": [
+            75,
+            62
+          ]
+        },
+        {
+          "slot": 1,
+          "xy": [
+            75,
+            98
+          ]
+        },
+        {
+          "slot": 2,
+          "xy": [
+            75,
+            135
+          ]
+        },
+        {
+          "slot": 3,
+          "xy": [
+            74,
+            171
+          ]
+        },
+        {
+          "slot": 4,
+          "xy": [
+            74,
+            206
+          ]
+        },
+        {
+          "slot": 5,
+          "xy": [
+            76,
+            242
+          ]
+        },
+        {
+          "slot": 6,
+          "xy": [
+            75,
+            278
+          ]
+        },
+        {
+          "slot": 7,
+          "xy": [
+            77,
+            316
+          ]
+        },
+        {
+          "slot": 8,
+          "xy": [
+            78,
+            352
+          ]
+        },
+        {
+          "slot": 9,
+          "xy": [
+            77,
+            389
+          ]
+        },
+        {
+          "slot": 10,
+          "xy": [
+            78,
+            424
+          ]
+        }
+      ],
+      "unused": [],
+      "missing_internal_slots": []
+    },
+    "right": {
+      "status": "measured",
+      "observations": [
+        [
+          831,
+          62
+        ],
+        [
+          834,
+          99
+        ],
+        [
+          845,
+          115
+        ],
+        [
+          834,
+          134
+        ],
+        [
+          834,
+          171
+        ],
+        [
+          833,
+          207
+        ],
+        [
+          835,
+          242
+        ],
+        [
+          833,
+          278
+        ],
+        [
+          834,
+          314
+        ],
+        [
+          834,
+          351
+        ],
+        [
+          843,
+          369
+        ],
+        [
+          836,
+          386
+        ],
+        [
+          834,
+          424
+        ]
+      ],
+      "gauge_range_scale_only": [
+        9.78391,
+        9.87127
+      ],
+      "gauge": 9.8276,
+      "pitch_mm": 2.035087,
+      "pitch_px": 36.0552,
+      "fit_rms_px": 0.632,
+      "tips": [
+        {
+          "between_slots": [
+            0,
+            1
+          ],
+          "xy": [
+            846,
+            78
+          ]
+        },
+        {
+          "between_slots": [
+            1,
+            2
+          ],
+          "xy": [
+            850,
+            110
+          ]
+        },
+        {
+          "between_slots": [
+            2,
+            3
+          ],
+          "xy": [
+            845,
+            149
+          ]
+        },
+        {
+          "between_slots": [
+            3,
+            4
+          ],
+          "xy": [
+            847,
+            189
+          ]
+        },
+        {
+          "between_slots": [
+            4,
+            5
+          ],
+          "xy": [
+            847,
+            224
+          ]
+        },
+        {
+          "between_slots": [
+            5,
+            6
+          ],
+          "xy": [
+            851,
+            257
+          ]
+        },
+        {
+          "between_slots": [
+            6,
+            7
+          ],
+          "xy": [
+            850,
+            296
+          ]
+        },
+        {
+          "between_slots": [
+            7,
+            8
+          ],
+          "xy": [
+            848,
+            332
+          ]
+        },
+        {
+          "between_slots": [
+            8,
+            9
+          ],
+          "xy": [
+            848,
+            366
+          ]
+        },
+        {
+          "between_slots": [
+            9,
+            10
+          ],
+          "xy": [
+            850,
+            407
+          ]
+        }
+      ],
+      "used": [
+        {
+          "slot": 0,
+          "xy": [
+            831,
+            62
+          ]
+        },
+        {
+          "slot": 1,
+          "xy": [
+            834,
+            99
+          ]
+        },
+        {
+          "slot": 2,
+          "xy": [
+            834,
+            134
+          ]
+        },
+        {
+          "slot": 3,
+          "xy": [
+            834,
+            171
+          ]
+        },
+        {
+          "slot": 4,
+          "xy": [
+            833,
+            207
+          ]
+        },
+        {
+          "slot": 5,
+          "xy": [
+            835,
+            242
+          ]
+        },
+        {
+          "slot": 6,
+          "xy": [
+            833,
+            278
+          ]
+        },
+        {
+          "slot": 7,
+          "xy": [
+            834,
+            314
+          ]
+        },
+        {
+          "slot": 8,
+          "xy": [
+            834,
+            351
+          ]
+        },
+        {
+          "slot": 9,
+          "xy": [
+            836,
+            386
+          ]
+        },
+        {
+          "slot": 10,
+          "xy": [
+            834,
+            424
+          ]
+        }
+      ],
+      "unused": [
+        [
+          845,
+          115
+        ],
+        [
+          843,
+          369
+        ]
+      ],
+      "missing_internal_slots": []
+    }
+  },
+  "axes": {
+    "horizontal": {
+      "status": "insufficient"
+    },
+    "vertical": {
+      "status": "opposing_edges_agree",
+      "gauge": 9.802
+    }
+  },
+  "source_sha256": "df463f12ec0be1b0cd31a5cc5f33fd7a3445f1979e07aec4a61af33c4e7cfd1d"
+}

@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_damaged_dynamic_elf_must_not_be_skipped_as_static (test_package.PackageTests.test_damaged_dynamic_elf_must_not_be_skipped_as_static)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-b32bae84e856/work/symbol-floor--b32bae--p05/tests/test_package.py", line 67, in test_damaged_dynamic_elf_must_not_be_skipped_as_static
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 0 != 1 : 1 dynamic ELF objects, 1 imported references
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.083s
+
+FAILED (failures=1)

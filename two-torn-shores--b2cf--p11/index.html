@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一张纸的两岸 · 渡口版画室</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="atelier"><span class="mark" aria-hidden="true">≋</span> 渡口版画室</div><div class="english">FERRY PRINT STUDIO</div></header>
+<div class="title-row"><h1>一张纸的两岸</h1><p class="subtitle" lang="en">Two torn shores</p></div>
+<nav aria-label="选择原纸"><button data-scene="departure"><i>01</i> 出发</button><button data-scene="missed"><i>02</i> 失约</button><button data-scene="home"><i>03</i> 返航</button></nav>
+<div class="studio">
+<section class="proof" aria-label="版画与撕纸手势">
+  <div class="mat"><canvas id="stage" width="1152" height="664" aria-label="渡口版画。可从版画上沿拖至下沿撕纸，也可使用示范撕线按钮">渡口原纸与撕开的两岸</canvas></div>
+  <div class="caption"><span id="plate-label"></span><span id="dimensions">1000 × 600</span></div>
+</section>
+<aside><div class="scene"><div class="eyebrow" id="chapter"></div><h2 id="name"></h2><p id="letter"></p></div>
+<div class="tools"><label class="heading" for="gap">撕开这张纸</label><p class="hint">从画面上边缘按住，拖到下边缘。也可以选一条示范撕线。</p>
+<div class="pair"><button id="straight">直渡 ↓</button><button id="bend">绕行 ⤵</button></div>
+<div class="range"><label for="gap">两岸间距</label><output id="gap-value" for="gap"></output></div><input type="range" min="0" max="120" step="1" value="0" id="gap">
+<div class="pair thin"><button id="replay">↻ 重演撕纸</button><button id="reset">换回原纸</button></div></div>
+<p id="status" role="status" aria-live="polite"></p>
+</aside></div>
+<section class="edition" aria-label="保存作品与版谱"><h2>收存这份双联画</h2>
+<div class="save-actions"><button id="poster" class="solid">下载合装 PNG ↓</button><button id="west">左片 PNG</button><button id="east">右片 PNG</button><button id="recipe">存版谱 JSON</button><button id="restore">读入版谱</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<div class="stock"><label for="seed">纸纹种子</label><input id="seed" type="number" min="0" max="999999" step="1"><button id="apply">换纸纹</button><label for="finish">断口工艺</label><select id="finish"><option value="fiber/3">顺纹纸边</option><option value="pulp/1">初版短纤</option></select><span>同一版谱可重新撕出相同的断口。</span></div>
+</section></main><script src="tear.js"></script><script src="studio.js"></script>
+</body></html>

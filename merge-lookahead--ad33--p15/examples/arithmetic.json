@@ -1,0 +1,1 @@
+{"start":"E","tokens":["n","plus","minus","times","div","lp","rp"],"rules":[["E",["E","plus","T"]],["E",["E","minus","T"]],["E",["T"]],["T",["T","times","F"]],["T",["T","div","F"]],["T",["F"]],["F",["lp","E","rp"]],["F",["n"]]]}

@@ -1,0 +1,36 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] canvas-register--ad33--p07
+geometry.py 7d8b80ab65b78fb83a4a2703988770dccc180aa4b64b9c30b1777a0b6d4a5e74
+register.py 81178b36bfa505223da8330ab9cce83ddfe4ce8f1e59f93f532fc3162890fc16
+$ python -B -m unittest discover -s tests -v
+exit 0 test_ambiguous_ids_skip_both (test_registration.Files.test_ambiguous_ids_skip_both) ... ok
+test_cli_pending_exit (test_registration.Files.test_cli_pending_exit) ... ok
+test_defer_missing_and_unregistered_canvases (test_registration.Files.test_defer_missing_and_unregistered_canvases) ... ok
+test_defer_unsupported_cases (test_registration.Files.test_defer_unsupported_cases) ... ok
+test_invalid_xml_and_existing_out (test_registration.Files.test_invalid_xml_and_existing_out) ... ok
+test_tesseract_manifest_and_stable_ids (test_registration.Files.test_tesseract_manifest_and_stable_ids) ... ok
+test_units_mm10_and_inch1200 (test_registration.Files.test_units_mm10_and_inch1200) ... ok
+test_eight_orientations_against_independent_pixel_raster (test_registration.GeometryTests.test_eight_orientations_against_independent_pixel_raster) ... ok
+test_fractional_outward_and_canvas_edges (test_registration.GeometryTests.test_fractional_outward_and_canvas_edges) ... ok
+test_v0_raw_replayed (test_registration.GeometryTests.test_v0_raw_replayed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.196s
+
+OK
+$ python -B register.py <scratch>/original.json examples/registration.json --out <scratch>/original
+exit 0 
+{"written": 2, "omitted": 2, "pending_lines": 0, "pending_pages": 0}
+
+None
+reopen ID True
+boxes [[103, 92, 21, 330], [53, 94, 21, 328]] text ['The ferry dock opened at dawn.', 'Lanterns shine across the quay.'] counts [1161, 1149] missed 0
+$ python -B register.py <scratch>/array-one.json examples/registration.json --out <scratch>/array-one
+exit 3 
+{"written": 0, "omitted": 0, "pending_lines": 0, "pending_pages": 1}
+
+expected one embedded painting annotation
+$ python -B register.py <scratch>/array-two.json examples/registration.json --out <scratch>/array-two
+exit 0 
+{"written": 2, "omitted": 2, "pending_lines": 0, "pending_pages": 0}
+
+None

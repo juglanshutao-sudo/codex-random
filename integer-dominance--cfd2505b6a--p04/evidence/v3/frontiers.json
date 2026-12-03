@@ -1,0 +1,1723 @@
+{
+  "bend": {
+    "capacity": [
+      24,
+      18
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "b": [
+      7,
+      5
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "7/24",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          4,
+          2
+        ],
+        "minimum": "4/9",
+        "work": "6",
+        "signed_share_A_minus_B": "-5/36",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 6,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "6",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          4,
+          2
+        ],
+        "minimum": "4/9",
+        "work": "6",
+        "signed_share_A_minus_B": "-5/36",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 6,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "6",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "cpu": {
+        "counts": [
+          6,
+          1
+        ],
+        "minimum": "7/24",
+        "work": "7",
+        "signed_share_A_minus_B": "3/8",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 7,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "11",
+            "1"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "9",
+            "allocations": [
+              [
+                9,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1/4"
+            ]
+          },
+          {
+            "minimum": "7/24",
+            "work": "7",
+            "allocations": [
+              [
+                6,
+                1
+              ]
+            ],
+            "fair_weight_interval": null
+          },
+          {
+            "minimum": "4/9",
+            "work": "6",
+            "allocations": [
+              [
+                4,
+                2
+              ]
+            ],
+            "fair_weight_interval": [
+              "1/4",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "7/24",
+          "work": "7",
+          "allocations": [
+            [
+              6,
+              1
+            ]
+          ],
+          "fair_weight_interval": null
+        }
+      }
+    ]
+  },
+  "bend_half": {
+    "capacity": [
+      24,
+      18
+    ],
+    "a": [
+      1,
+      2
+    ],
+    "b": [
+      7,
+      5
+    ],
+    "split": 2,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "7/24",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          8,
+          4
+        ],
+        "minimum": "4/9",
+        "work": "6",
+        "signed_share_A_minus_B": "-5/36",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 12,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "6",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          5,
+          5
+        ],
+        "minimum": "5/18",
+        "work": "5",
+        "signed_share_A_minus_B": "-65/144",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 10,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "4",
+            "1/2"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            13,
+            2
+          ],
+          "minimum_gain": "1/72",
+          "work_gain": "5/2"
+        },
+        "prefix_witness": {
+          "counts": [
+            13,
+            2
+          ],
+          "minimum_gain": "1/72",
+          "work_gain": "5/2"
+        }
+      },
+      "cpu": {
+        "counts": [
+          13,
+          2
+        ],
+        "minimum": "7/24",
+        "work": "15/2",
+        "signed_share_A_minus_B": "31/72",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 15,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "21/2",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "9",
+            "allocations": [
+              [
+                18,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "16/79"
+            ]
+          },
+          {
+            "minimum": "7/48",
+            "work": "8",
+            "allocations": [
+              [
+                15,
+                1
+              ]
+            ],
+            "fair_weight_interval": null
+          },
+          {
+            "minimum": "7/24",
+            "work": "15/2",
+            "allocations": [
+              [
+                13,
+                2
+              ]
+            ],
+            "fair_weight_interval": [
+              "16/79",
+              "64/253"
+            ]
+          },
+          {
+            "minimum": "7/16",
+            "work": "13/2",
+            "allocations": [
+              [
+                10,
+                3
+              ]
+            ],
+            "fair_weight_interval": [
+              "64/253",
+              "32/41"
+            ]
+          },
+          {
+            "minimum": "4/9",
+            "work": "6",
+            "allocations": [
+              [
+                8,
+                4
+              ]
+            ],
+            "fair_weight_interval": [
+              "32/41",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "7/24",
+          "work": "15/2",
+          "allocations": [
+            [
+              13,
+              2
+            ]
+          ],
+          "fair_weight_interval": [
+            "16/79",
+            "64/253"
+          ]
+        }
+      }
+    ]
+  },
+  "rect": {
+    "capacity": [
+      6,
+      12
+    ],
+    "a": [
+      1,
+      1
+    ],
+    "b": [
+      1,
+      3
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "1/2",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          4,
+          2
+        ],
+        "minimum": "1/2",
+        "work": "6",
+        "signed_share_A_minus_B": "1/6",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 6,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "2"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          3,
+          3
+        ],
+        "minimum": "1/2",
+        "work": "6",
+        "signed_share_A_minus_B": "-1/4",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 6,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "cpu": {
+        "counts": [
+          3,
+          3
+        ],
+        "minimum": "1/2",
+        "work": "6",
+        "signed_share_A_minus_B": "-1/4",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 6,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "1/2",
+            "work": "6",
+            "allocations": [
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "1/2",
+          "work": "6",
+          "allocations": [
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "fair_weight_interval": [
+            "0",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "coarse_half": {
+    "capacity": [
+      13,
+      11
+    ],
+    "a": [
+      5,
+      2
+    ],
+    "b": [
+      1,
+      4
+    ],
+    "split": 2,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "1/2",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          3,
+          4
+        ],
+        "minimum": "15/26",
+        "work": "7/2",
+        "signed_share_A_minus_B": "-43/286",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 7,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "7/2",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          4,
+          3
+        ],
+        "minimum": "6/11",
+        "work": "7/2",
+        "signed_share_A_minus_B": "32/143",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 7,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "3/2",
+            "1"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            3,
+            4
+          ],
+          "minimum_gain": "9/286",
+          "work_gain": "0"
+        },
+        "prefix_witness": {
+          "counts": [
+            3,
+            4
+          ],
+          "minimum_gain": "9/286",
+          "work_gain": "0"
+        }
+      },
+      "cpu": {
+        "counts": [
+          1,
+          5
+        ],
+        "minimum": "5/26",
+        "work": "3",
+        "signed_share_A_minus_B": "-205/286",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 6,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "8",
+            "0"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            3,
+            4
+          ],
+          "minimum_gain": "5/13",
+          "work_gain": "1/2"
+        },
+        "prefix_witness": {
+          "counts": [
+            3,
+            4
+          ],
+          "minimum_gain": "5/13",
+          "work_gain": "1/2"
+        }
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "15/26",
+            "work": "7/2",
+            "allocations": [
+              [
+                3,
+                4
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "15/26",
+          "work": "7/2",
+          "allocations": [
+            [
+              3,
+              4
+            ]
+          ],
+          "fair_weight_interval": [
+            "0",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "both_now": {
+    "capacity": [
+      12,
+      12
+    ],
+    "a": [
+      6,
+      1
+    ],
+    "b": [
+      1,
+      1
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "1/2",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          1,
+          6
+        ],
+        "minimum": "1/2",
+        "work": "7",
+        "signed_share_A_minus_B": "0",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 7,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          1,
+          6
+        ],
+        "minimum": "1/2",
+        "work": "7",
+        "signed_share_A_minus_B": "0",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 7,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "cpu": {
+        "counts": [
+          1,
+          6
+        ],
+        "minimum": "1/2",
+        "work": "7",
+        "signed_share_A_minus_B": "0",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 7,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "12",
+            "allocations": [
+              [
+                0,
+                12
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "5/17"
+            ]
+          },
+          {
+            "minimum": "1/2",
+            "work": "7",
+            "allocations": [
+              [
+                1,
+                6
+              ]
+            ],
+            "fair_weight_interval": [
+              "5/17",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "1/2",
+          "work": "7",
+          "allocations": [
+            [
+              1,
+              6
+            ]
+          ],
+          "fair_weight_interval": [
+            "5/17",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "b_late": {
+    "capacity": [
+      12,
+      12
+    ],
+    "a": [
+      6,
+      1
+    ],
+    "b": [
+      1,
+      1
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      2
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "1/2",
+    "last_arrival_tick": 2,
+    "policies": {
+      "dominant": {
+        "counts": [
+          2,
+          0
+        ],
+        "minimum": "0",
+        "work": "2",
+        "signed_share_A_minus_B": "1",
+        "prefix": [
+          2,
+          0
+        ],
+        "termination": {
+          "tick": 2,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "10"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            0,
+            12
+          ],
+          "minimum_gain": "0",
+          "work_gain": "10"
+        },
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          2,
+          0
+        ],
+        "minimum": "0",
+        "work": "2",
+        "signed_share_A_minus_B": "1",
+        "prefix": [
+          2,
+          0
+        ],
+        "termination": {
+          "tick": 2,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "10"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            0,
+            12
+          ],
+          "minimum_gain": "0",
+          "work_gain": "10"
+        },
+        "prefix_witness": null
+      },
+      "cpu": {
+        "counts": [
+          2,
+          0
+        ],
+        "minimum": "0",
+        "work": "2",
+        "signed_share_A_minus_B": "1",
+        "prefix": [
+          2,
+          0
+        ],
+        "termination": {
+          "tick": 2,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "0",
+            "10"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            0,
+            12
+          ],
+          "minimum_gain": "0",
+          "work_gain": "10"
+        },
+        "prefix_witness": null
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "12",
+            "allocations": [
+              [
+                0,
+                12
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "5/17"
+            ]
+          },
+          {
+            "minimum": "1/2",
+            "work": "7",
+            "allocations": [
+              [
+                1,
+                6
+              ]
+            ],
+            "fair_weight_interval": [
+              "5/17",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "1/2",
+          "work": "7",
+          "allocations": [
+            [
+              1,
+              6
+            ]
+          ],
+          "fair_weight_interval": [
+            "5/17",
+            "1"
+          ]
+        }
+      },
+      {
+        "prefix": [
+          2,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "2",
+            "allocations": [
+              [
+                2,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": null
+      }
+    ]
+  },
+  "blocked_stop": {
+    "capacity": [
+      6,
+      6
+    ],
+    "a": [
+      1,
+      1
+    ],
+    "b": [
+      1,
+      2
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "stop",
+    "floor": "1/3",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          3,
+          1
+        ],
+        "minimum": "1/3",
+        "work": "4",
+        "signed_share_A_minus_B": "1/6",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 4,
+          "reason": "selected_blocked",
+          "blocked_tenant": "B",
+          "ready": "AB",
+          "ready_and_fit": "A",
+          "remaining": [
+            "2",
+            "1"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      },
+      "count": {
+        "counts": [
+          2,
+          2
+        ],
+        "minimum": "1/3",
+        "work": "4",
+        "signed_share_A_minus_B": "-1/3",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 4,
+          "reason": "selected_blocked",
+          "blocked_tenant": "A",
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "2",
+            "0"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      },
+      "cpu": {
+        "counts": [
+          2,
+          2
+        ],
+        "minimum": "1/3",
+        "work": "4",
+        "signed_share_A_minus_B": "-1/3",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 4,
+          "reason": "selected_blocked",
+          "blocked_tenant": "A",
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "2",
+            "0"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "6",
+            "allocations": [
+              [
+                6,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1/7"
+            ]
+          },
+          {
+            "minimum": "1/3",
+            "work": "5",
+            "allocations": [
+              [
+                4,
+                1
+              ]
+            ],
+            "fair_weight_interval": [
+              "1/7",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "1/3",
+          "work": "5",
+          "allocations": [
+            [
+              4,
+              1
+            ]
+          ],
+          "fair_weight_interval": [
+            "1/7",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "blocked_skip": {
+    "capacity": [
+      6,
+      6
+    ],
+    "a": [
+      1,
+      1
+    ],
+    "b": [
+      1,
+      2
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "1/3",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          4,
+          1
+        ],
+        "minimum": "1/3",
+        "work": "5",
+        "signed_share_A_minus_B": "1/3",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 5,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "1",
+            "0"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          2,
+          2
+        ],
+        "minimum": "1/3",
+        "work": "4",
+        "signed_share_A_minus_B": "-1/3",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 4,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "2",
+            "0"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      },
+      "cpu": {
+        "counts": [
+          2,
+          2
+        ],
+        "minimum": "1/3",
+        "work": "4",
+        "signed_share_A_minus_B": "-1/3",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 4,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "2",
+            "0"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            4,
+            1
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "6",
+            "allocations": [
+              [
+                6,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1/7"
+            ]
+          },
+          {
+            "minimum": "1/3",
+            "work": "5",
+            "allocations": [
+              [
+                4,
+                1
+              ]
+            ],
+            "fair_weight_interval": [
+              "1/7",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": {
+          "minimum": "1/3",
+          "work": "5",
+          "allocations": [
+            [
+              4,
+              1
+            ]
+          ],
+          "fair_weight_interval": [
+            "1/7",
+            "1"
+          ]
+        }
+      }
+    ]
+  },
+  "exclusive": {
+    "capacity": [
+      8,
+      8
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "b": [
+      1,
+      7
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "AB",
+    "admission": "skip",
+    "floor": "1/2",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          2,
+          0
+        ],
+        "minimum": "0",
+        "work": "2",
+        "signed_share_A_minus_B": "3/4",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 2,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "6",
+            "2"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "count": {
+        "counts": [
+          2,
+          0
+        ],
+        "minimum": "0",
+        "work": "2",
+        "signed_share_A_minus_B": "3/4",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 2,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "6",
+            "2"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      },
+      "cpu": {
+        "counts": [
+          2,
+          0
+        ],
+        "minimum": "0",
+        "work": "2",
+        "signed_share_A_minus_B": "3/4",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 2,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "AB",
+          "ready_and_fit": "",
+          "remaining": [
+            "6",
+            "2"
+          ]
+        },
+        "offline_witness": null,
+        "prefix_witness": null
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "2",
+            "allocations": [
+              [
+                2,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": null
+      }
+    ]
+  },
+  "exclusive_ba": {
+    "capacity": [
+      8,
+      8
+    ],
+    "a": [
+      1,
+      3
+    ],
+    "b": [
+      1,
+      7
+    ],
+    "split": 1,
+    "arrival": [
+      0,
+      0
+    ],
+    "tie": "BA",
+    "admission": "skip",
+    "floor": "1/2",
+    "last_arrival_tick": 0,
+    "policies": {
+      "dominant": {
+        "counts": [
+          0,
+          1
+        ],
+        "minimum": "0",
+        "work": "1",
+        "signed_share_A_minus_B": "-7/8",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 1,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "BA",
+          "ready_and_fit": "",
+          "remaining": [
+            "7",
+            "1"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            2,
+            0
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            2,
+            0
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      },
+      "count": {
+        "counts": [
+          0,
+          1
+        ],
+        "minimum": "0",
+        "work": "1",
+        "signed_share_A_minus_B": "-7/8",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 1,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "BA",
+          "ready_and_fit": "",
+          "remaining": [
+            "7",
+            "1"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            2,
+            0
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            2,
+            0
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      },
+      "cpu": {
+        "counts": [
+          0,
+          1
+        ],
+        "minimum": "0",
+        "work": "1",
+        "signed_share_A_minus_B": "-7/8",
+        "prefix": [
+          0,
+          0
+        ],
+        "termination": {
+          "tick": 1,
+          "reason": "no_fit",
+          "blocked_tenant": null,
+          "ready": "BA",
+          "ready_and_fit": "",
+          "remaining": [
+            "7",
+            "1"
+          ]
+        },
+        "offline_witness": {
+          "counts": [
+            2,
+            0
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        },
+        "prefix_witness": {
+          "counts": [
+            2,
+            0
+          ],
+          "minimum_gain": "0",
+          "work_gain": "1"
+        }
+      }
+    },
+    "boundaries": [
+      {
+        "prefix": [
+          0,
+          0
+        ],
+        "rows": [
+          {
+            "minimum": "0",
+            "work": "2",
+            "allocations": [
+              [
+                2,
+                0
+              ]
+            ],
+            "fair_weight_interval": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "at_floor": null
+      }
+    ]
+  }
+}

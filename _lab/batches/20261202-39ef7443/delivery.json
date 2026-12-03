@@ -1,0 +1,184 @@
+{
+  "batch_id": "20261202-39ef7443",
+  "mode": "create_batch",
+  "projects": [
+    {
+      "slot": "P01",
+      "project": "unseen-mode--39ef7443--p01",
+      "source": "006ea998755442fbf19cf1ad8219c34e1734f888",
+      "integrated": "d2f727a469736333c1dbacd3c35c6912dc59a654",
+      "readback": "d2f727a469736333c1dbacd3c35c6912dc59a654",
+      "run": "python run.py --out run/local",
+      "demo": "results/threshold-audit/thresholds.png",
+      "review": "docs/reviews/README.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P02",
+      "project": "thermal-transport--39ef7443--p02",
+      "source": "d4768c61a85e9c94831c82a4d7011ecc7152b7a7",
+      "integrated": "d2f727a469736333c1dbacd3c35c6912dc59a654",
+      "readback": "d2f727a469736333c1dbacd3c35c6912dc59a654",
+      "run": "python choose.py --cloud samples/crossing.json --budget 64",
+      "demo": "evidence/v3/temperature.png",
+      "review": "docs/reviews/README.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P03",
+      "project": "quiet-bridge--39ef7443--p03",
+      "source": "b44cd518f28db221fd06dd3d4a7fbe489c1d3951",
+      "integrated": "d2f727a469736333c1dbacd3c35c6912dc59a654",
+      "readback": "d2f727a469736333c1dbacd3c35c6912dc59a654",
+      "run": "python study.py case --family tone --gap 192 --bridge .01 --sigma 0 --seed 7 --sign=-1 --out run/local",
+      "demo": "geometry-results/alignment.png",
+      "review": "docs/reviews/README.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P04",
+      "project": "shrinkage-score--39ef7443--p04",
+      "source": "dc6941be67e5214c8c8f5b69c61b91ec987548b2",
+      "integrated": "3ab06b11722716fe46a6aa90b837b2bc7ed1ae8f",
+      "readback": "3ab06b11722716fe46a6aa90b837b2bc7ed1ae8f",
+      "run": "python decisions.py case --archive evidence/v1 --p 16 --n 21 --spectrum spike --rep 0 --a OAS --b CV",
+      "demo": "evidence/v4/decision_cost.png",
+      "review": "docs/reviews/README.md",
+      "version": "V4"
+    },
+    {
+      "slot": "P05",
+      "project": "side-index--39ef7443--p05",
+      "source": "db9d6dd32cd908f2609938772d2ea28d82e1a3cc",
+      "integrated": "548d79caa52c46a60913220b8a7aebbb8ce7a7c5",
+      "readback": "548d79caa52c46a60913220b8a7aebbb8ce7a7c5",
+      "run": "python3 side_index.py check examples/river.json examples/river.csv",
+      "demo": "examples/review/resolved.csv",
+      "review": "docs/reviews/practical-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P06",
+      "project": "map-holdout--39ef7443--p06",
+      "source": "1d811ae5a1fbeec051e834732491ef0e5d22a76f",
+      "integrated": "b995c9e18b95de1492691118b278f78c7c85bad9",
+      "readback": "b995c9e18b95de1492691118b278f78c7c85bad9",
+      "run": "python map_holdout.py examples/boston/annotation.json --origin -71.06 42.36 --neighbor-radius-px 150",
+      "demo": "examples/boston/review/neighborhood.csv",
+      "review": "docs/reviews/practical-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P07",
+      "project": "switch-rehearsal--39ef7443--p07",
+      "source": "e3f3e11ff874bc0bc9845480a54d0beed0b7f981",
+      "integrated": "ccbdcc0888ebe6a10dc771ef9e1307b02502059d",
+      "readback": "ccbdcc0888ebe6a10dc771ef9e1307b02502059d",
+      "run": "python replay.py examples/pause.obf examples/log.json examples/600.json examples/850.json --timing edge 25",
+      "demo": "evidence/v3-summary.txt",
+      "review": "docs/reviews/timing-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P08",
+      "project": "edge-year--39ef7443--p08",
+      "source": "5246d52c93e456b38dc033d219e9d609f6a43af0",
+      "integrated": "ccf927d9740c9237fbc2248538fbb6f2c80f255a",
+      "readback": "ccf927d9740c9237fbc2248538fbb6f2c80f255a",
+      "run": "python edge_year.py examples/border.json",
+      "demo": "evidence/border.txt",
+      "review": "docs/reviews/archivist-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P09",
+      "project": "announcement-stage--39ef7443--p09",
+      "source": "9141a7cb8351c982f4336011914ad9803db8532a",
+      "integrated": "edb898121383ed079d01b8a6f2c536483437b3f9",
+      "readback": "edb898121383ed079d01b8a6f2c536483437b3f9",
+      "run": "python stage.py cut examples/bell-signoff.json",
+      "demo": "results/bell-cut.txt",
+      "review": "docs/reviews/arts-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P10",
+      "project": "line-window--39ef7443--p10",
+      "source": "af88ef6bc32c7547c803fccf7b8872fcab2b104f",
+      "integrated": "ccbdcc0888ebe6a10dc771ef9e1307b02502059d",
+      "readback": "ccbdcc0888ebe6a10dc771ef9e1307b02502059d",
+      "run": "python line_window.py examples/hi4pi-fits.json",
+      "demo": "examples/hi4pi-fits-report.json",
+      "review": "docs/reviews/fits-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P11",
+      "project": "psalm-pointer--39ef7443--p11",
+      "source": "64c1365eede06fb275e3510ec45e3969b65da6ec",
+      "integrated": "038c6b01291489987a14e8e0752cde8d990d85a8",
+      "readback": "038c6b01291489987a14e8e0752cde8d990d85a8",
+      "run": "python pointer.py verify demo/held-light --parent demo/held-still",
+      "demo": "demo/echo/drill.wav",
+      "review": "docs/reviews/arts-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P12",
+      "project": "line-of-three--39ef7443--p12",
+      "source": "ba9eb1a573cd02c72127e967987ed25a3fcca81e",
+      "integrated": "038c6b01291489987a14e8e0752cde8d990d85a8",
+      "readback": "038c6b01291489987a14e8e0752cde8d990d85a8",
+      "run": "python press.py read demo/ink/plate.svg 4 5",
+      "demo": "demo/ink/budget/budget.pdf",
+      "review": "docs/reviews/arts-v4.md",
+      "version": "V4"
+    },
+    {
+      "slot": "P13",
+      "project": "heatwork-relay--39ef7443--p13",
+      "source": "061ed81f009327898875ef157fba6d01d4265377",
+      "integrated": "edb898121383ed079d01b8a6f2c536483437b3f9",
+      "readback": "edb898121383ed079d01b8a6f2c536483437b3f9",
+      "run": "python -m http.server 8013 --bind 127.0.0.1",
+      "demo": "evidence/v3/mobile-fork.png",
+      "review": "docs/reviews/game-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P14",
+      "project": "margin-counters--39ef7443--p14",
+      "source": "a50987254fea4523f81236ffb585a9f762facc38",
+      "integrated": "edb898121383ed079d01b8a6f2c536483437b3f9",
+      "readback": "edb898121383ed079d01b8a6f2c536483437b3f9",
+      "run": "python counters.py reach examples/seven/exchange.json o0.1 32",
+      "demo": "examples/print-cases/seed-1.pdf",
+      "review": "docs/reviews/arts-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P15",
+      "project": "fold-alley--39ef7443--p15",
+      "source": "7e56f4c70a5267043093b4889d71b612b90ee5ab",
+      "integrated": "038c6b01291489987a14e8e0752cde8d990d85a8",
+      "readback": "038c6b01291489987a14e8e0752cde8d990d85a8",
+      "run": "python -m http.server 8015 --bind 127.0.0.1",
+      "demo": "examples/mercer-lane.pdf",
+      "review": "docs/reviews/visual-final.md",
+      "version": "V3"
+    },
+    {
+      "slot": "P16",
+      "project": "mirror-reel--39ef7443--p16",
+      "source": "915c68c81067f20da9d2b28c9718dbabb48de779",
+      "integrated": "3ab06b11722716fe46a6aa90b837b2bc7ed1ae8f",
+      "readback": "3ab06b11722716fe46a6aa90b837b2bc7ed1ae8f",
+      "run": "python -m http.server 8016 --bind 127.0.0.1",
+      "demo": "evidence/registration-demo.png",
+      "review": "docs/reviews/visual-v4.md",
+      "version": "V4"
+    }
+  ],
+  "coordination_commit": "1297c02cd4ec1c6fd5ecd972f97f169b5f6a86db",
+  "project_readback_main": "038c6b01291489987a14e8e0752cde8d990d85a8"
+}

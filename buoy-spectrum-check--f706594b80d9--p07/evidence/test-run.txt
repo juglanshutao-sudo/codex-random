@@ -1,0 +1,16 @@
+test_invalid_tolerance (test_spectrum.AuditCLI.test_invalid_tolerance) ... ok
+test_offline_record_and_reference_limits (test_spectrum.AuditCLI.test_offline_record_and_reference_limits) ... ok
+test_offset_snapshot (test_spectrum.AuditCLI.test_offset_snapshot) ... ok
+test_equidistant_and_tolerance (test_spectrum.Matching.test_equidistant_and_tolerance) ... ok
+test_same_station_partial_reference (test_spectrum.Matching.test_same_station_partial_reference) ... ok
+test_unsupported_grid (test_spectrum.Matching.test_unsupported_grid) ... ok
+test_utc_normalization (test_spectrum.Matching.test_utc_normalization) ... ok
+test_ambiguous_and_missing (test_spectrum.Moments.test_ambiguous_and_missing) ... ok
+test_density_peak_differs_from_energy_peak (test_spectrum.Moments.test_density_peak_differs_from_energy_peak) ... ok
+test_field_specific_fill (test_spectrum.Moments.test_field_specific_fill) ... ok
+test_single_bin (test_spectrum.Moments.test_single_bin) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.315s
+
+OK

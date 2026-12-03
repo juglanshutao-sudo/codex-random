@@ -1,0 +1,44 @@
+{
+  "status": "prefix",
+  "steps": [
+    {
+      "line": 1,
+      "event": "Buyer ! Desk order",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 1
+    },
+    {
+      "line": 2,
+      "event": "Desk ? Buyer order",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 0
+    },
+    {
+      "line": 3,
+      "event": "Desk ! Courier ticket",
+      "from": 1,
+      "to": 2,
+      "channel_depth": 1
+    },
+    {
+      "line": 4,
+      "event": "Desk ! Courier route",
+      "from": 2,
+      "to": 3,
+      "channel_depth": 2
+    }
+  ],
+  "cursors": {
+    "Buyer": 1,
+    "Desk": 3,
+    "Courier": 0
+  },
+  "queues": {
+    "Desk->Courier": [
+      "ticket",
+      "route"
+    ]
+  }
+}

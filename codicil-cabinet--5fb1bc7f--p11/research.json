@@ -1,0 +1,36 @@
+{
+  "name": "Codicil Cabinet",
+  "slug": "codicil-cabinet",
+  "category": "B",
+  "user": "偏好纸笔推理的单人玩家",
+  "goal": "调查一份虚构遗产记录，判定准确的补遗版本并恢复财物归属",
+  "mechanism": "若干有顺序的赠予/交换/失效条款组成候选历史；玩家花有限印章调取某一步留下的收据或一次转移的观察，最终提交完整归属和补遗。只用明确给定的虚构规则。",
+  "input": "原创案件、取证选择、最终版本和物件到角色的陈述",
+  "output": "调查笔记、剩余调查次数、胜负/结局、可恢复存档和可重播调查记录",
+  "hard": "同一终局可能对应不同条款，证物须真正区分；调查上限内提供可证明的获胜路径",
+  "unknown": "平衡证物信息量，避免只读第一条就解出或所有历史无法区分",
+  "accept": "候选模拟枚举与真实答案一致；每案可用限定成本解开，错误判决可失败，保存重开相同；给出至少一个可产生非唯一归属的压力用例",
+  "difference": "普通逻辑表/固定事实谜题推断静态真值。本题从有序可执行规则及局部转移观察同时恢复规则和终局。",
+  "conditions": "本地通用 Python 3；有限离线样本、原创算例或剧本；无远端服务依赖。",
+  "value": "体验与推理",
+  "refs": [
+    {
+      "name": "Turing Machine 规则",
+      "url": "https://turingmachine.info/files/rules/rules_EN.pdf",
+      "observation": "验证者只回答提案的一方面，并限制每轮查询数；此处以证物选择形成决策成本。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    },
+    {
+      "name": "Return of the Obra Dinn",
+      "url": "https://obradinn.com/",
+      "observation": "以保险调查重构船员命运，强调从证据复原责任；本题通过可执行的虚构物件流核对答案。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    },
+    {
+      "name": "The Case of the Golden Idol",
+      "url": "https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/",
+      "observation": "从场景证物重构人物与事件；本题要求整份结案陈述与转移过程吻合。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    }
+  ]
+}

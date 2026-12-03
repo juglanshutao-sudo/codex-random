@@ -1,0 +1,52 @@
+{
+  "p_A": 0.49,
+  "p_B": 0.29,
+  "raw": [
+    0.9489795918367347,
+    0.05172413793103453
+  ],
+  "switch": [
+    0.9489795918367347,
+    0.05172413793103453
+  ],
+  "issues": [],
+  "identified": true,
+  "support": {
+    "A_to_B": {
+      "both_slots": 1000,
+      "both_source_sales": 490,
+      "single_state": "B",
+      "single_slots": 1000,
+      "single_sales": 755,
+      "clipped": false,
+      "simultaneous_bound": [
+        0.6740715720669986,
+        1.0
+      ],
+      "warnings": []
+    },
+    "B_to_A": {
+      "both_slots": 1000,
+      "both_source_sales": 290,
+      "single_state": "A",
+      "single_slots": 1000,
+      "single_sales": 505,
+      "clipped": false,
+      "simultaneous_bound": [
+        0.0,
+        0.4830409018158195
+      ],
+      "warnings": []
+    }
+  },
+  "order": [
+    0,
+    8
+  ],
+  "predicted_daily_cost": 9.931653623922083,
+  "naive_order": [
+    4,
+    4
+  ],
+  "naive_predicted_daily_cost": 8.386264173193869
+}

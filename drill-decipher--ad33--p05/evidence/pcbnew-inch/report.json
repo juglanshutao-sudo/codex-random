@@ -1,0 +1,186 @@
+{
+  "status": "unique_geometry",
+  "header_zero_means": "retained",
+  "declarations": [
+    {
+      "line": 2,
+      "key": "unit",
+      "value": "inch",
+      "command": ";FORMAT={-:-/ ABSOLUTE / INCH / DECIMAL}"
+    },
+    {
+      "line": 2,
+      "key": "decimal",
+      "value": true,
+      "command": ";FORMAT={-:-/ ABSOLUTE / INCH / DECIMAL}"
+    },
+    {
+      "line": 4,
+      "key": "unit",
+      "value": "inch",
+      "command": "INCH,TZ"
+    },
+    {
+      "line": 4,
+      "key": "zero_tag",
+      "value": "TZ",
+      "command": "INCH,TZ"
+    },
+    {
+      "line": 9,
+      "key": "unit",
+      "value": "inch",
+      "command": "M72"
+    }
+  ],
+  "survivors": [
+    "G001"
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "unit": "mm",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "left",
+      "group": null,
+      "passed": false,
+      "reasons": [
+        "与单位声明不符"
+      ]
+    },
+    {
+      "id": "C002",
+      "unit": "mm",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "right",
+      "group": null,
+      "passed": false,
+      "reasons": [
+        "与单位声明不符"
+      ]
+    },
+    {
+      "id": "C003",
+      "unit": "mm",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "left",
+      "group": null,
+      "passed": false,
+      "reasons": [
+        "与单位声明不符"
+      ]
+    },
+    {
+      "id": "C004",
+      "unit": "mm",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "right",
+      "group": null,
+      "passed": false,
+      "reasons": [
+        "与单位声明不符"
+      ]
+    },
+    {
+      "id": "C005",
+      "unit": "inch",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "left",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C006",
+      "unit": "inch",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "right",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C007",
+      "unit": "inch",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "left",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C008",
+      "unit": "inch",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "right",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    }
+  ],
+  "references": [
+    {
+      "kind": "distance",
+      "lines": [
+        11,
+        12
+      ],
+      "mm": "88.9",
+      "tolerance_mm": "0",
+      "source": "KiCad 公开 Pcbnew 样本前两孔，3.500 in 换算交叉检验（格式回归，不是独立实测）"
+    }
+  ],
+  "groups": {
+    "G001": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            11,
+            12
+          ],
+          "mm": "88.9",
+          "tolerance_mm": "0",
+          "source": "KiCad 公开 Pcbnew 样本前两孔，3.500 in 换算交叉检验（格式回归，不是独立实测）",
+          "actual_mm": "88.9",
+          "error_mm": "0",
+          "passed": true
+        }
+      ],
+      "candidates": [
+        "C005",
+        "C006",
+        "C007",
+        "C008"
+      ],
+      "passed": true,
+      "hole_count": 2,
+      "coords": "G001-holes.csv",
+      "svg": "G001.svg"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format": "support-score/1",
+  "title": "八小节排练",
+  "meter": 4,
+  "bpm": 76,
+  "initial": "R",
+  "bars": 8,
+  "stride": 1,
+  "instructions": "",
+  "events": [
+    {
+      "id": "s1",
+      "lane": "LS",
+      "kind": "move",
+      "dir": "F",
+      "at": "0",
+      "dur": "1/3"
+    },
+    {
+      "id": "s2",
+      "lane": "RS",
+      "kind": "move",
+      "dir": "F",
+      "at": "31",
+      "dur": "1"
+    }
+  ]
+}

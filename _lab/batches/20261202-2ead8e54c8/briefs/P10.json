@@ -1,0 +1,43 @@
+{
+  "slug": "buchi-crossing",
+  "title": "双机循环词见证",
+  "category": "G",
+  "value": "形式语言教学，可在同一个可复演反例上观察无限接受。",
+  "purpose": "形式语言学习者判定两台 Büchi 自动机是否接受某个共同无限词，并核对两边的运行。",
+  "action": "编写两台带有限显式字母表的非确定自动机，构造交集并逐字回放公共前缀和重复周期，或检查所有可达强连通分量被排除的原因。",
+  "mechanism": "按相同字母同步生成可达乘积，对含非空回路且分别访问两侧接受集的强连通分量构造前缀与闭合游走，输出两条投影路径。",
+  "io": "双自动机 JSON → 两侧共享的 u·v^ω 见证与状态轨迹，或分量划分、循环性和缺失接受集。",
+  "differences": [
+    "20261201-55f5acddbf-P13 Trace Lantern 计算给定有限轨迹的 LTL 子式真值。本题从两个自动机直接合成无限词，产生双侧状态路径。",
+    "20261202-8fd9f3ac07-P13 Token Reach 的目标是有限可达标识或死锁，无限反复访问两类接受状态改变了判定条件。"
+  ],
+  "difficulties": [
+    "两个接受集可能在周期的不同时刻出现，求交集不能要求同一状态对同时接受。",
+    "非确定同标签多出边、不可达接受分量、无自环的单点和必须重复节点的闭合游走都会影响正确性。"
+  ],
+  "risk": "只报告一个强连通分量可能掩盖错误字母或不存在的周期边；必须独立重放证书。",
+  "validation": "比较采用带阶段位的普通 Büchi 乘积与广义接受 SCC 算法；对二字母、少量状态的实例穷举或生成，检查各个见证逐条转移、端点闭合和两边接受访问。包含两边接受永不同步的交替回路及空交集。",
+  "dependencies": "Python 3 标准库，小型显式状态自动机。",
+  "refs": [
+    {
+      "name": "Carnegie Mellon, Model Checking LTL with Büchi Automata",
+      "url": "https://www.cs.cmu.edu/~15414/lectures/19-buchi.pdf",
+      "insight": "研读交集构造及无限多 a、无限多 b 的例子，阶段式构造可作为独立基线。"
+    },
+    {
+      "name": "Spot ω-Automata concepts",
+      "url": "https://spot.lre.epita.fr/concepts.html",
+      "insight": "核对状态接受、转移接受和广义接受中各集分别无限访问的定义。"
+    },
+    {
+      "name": "NuSMV tutorial, cyclic counterexamples",
+      "url": "https://nusmv.fbk.eu/userman/v21/nusmv_2.html",
+      "insight": "核对循环开始标记与有限表示无限反例的展示方式，据此分开输出前缀和有效周期。"
+    }
+  ],
+  "reserve": false,
+  "novelty": "已比较共享登记及历史主目录的用途、核心机制与输入输出，此处的新意限于实验室历史。",
+  "group": "systems",
+  "slot": "P10",
+  "directory": "buchi-crossing--2ead--p10"
+}

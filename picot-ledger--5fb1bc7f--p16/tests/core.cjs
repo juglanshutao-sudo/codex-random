@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {compile,witness}=require('../engine');
+const src='R A 0 0 0 -60 20 : 2 -p 2\nRW\nC B 0 0 20 25 40 0 : 2 +A.p 3\nRW\nR C 40 0 40 -60 20 : 2 +A.p 2';
+const m=compile(src);
+assert.equal(m.ds,13); assert.equal(m.units.size,3);
+assert.deepEqual(m.joins.map(j=>[j.use,j.target.event,j.face,j.target.face]),[[1,3,1,0],[2,3,0,0]]);
+const future=compile(src.replace('2 -p 2','1 +A.p 1 -p 2'));
+assert.equal(future.errors[0].status,'future');
+const missing=compile(src.replace('2 +A.p 3','2 +Z.p 3'));
+assert.equal(missing.errors[0].status,'missing');
+for(const j of [...m.joins,...future.errors,...missing.errors]) console.log(witness(j));
+console.log('V0 passed: 13 DS, 3 units, 2 reversals, 2 legal shared joins.');

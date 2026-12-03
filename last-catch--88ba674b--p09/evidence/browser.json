@@ -1,0 +1,276 @@
+{
+  "browser": "Chromium",
+  "cases": [
+    {
+      "device": "keyboard",
+      "act": 1,
+      "phase": "won",
+      "falls": 0,
+      "run": {
+        "act": 0,
+        "windows": [
+          [
+            240,
+            338
+          ]
+        ],
+        "drops": [
+          180
+        ],
+        "status": "won",
+        "end": 241,
+        "reason": ""
+      }
+    },
+    {
+      "device": "keyboard",
+      "act": 2,
+      "phase": "won",
+      "falls": 0,
+      "run": {
+        "act": 1,
+        "windows": [
+          [
+            300,
+            398
+          ]
+        ],
+        "drops": [
+          240
+        ],
+        "status": "won",
+        "end": 316,
+        "reason": ""
+      }
+    },
+    {
+      "device": "keyboard",
+      "act": 3,
+      "phase": "won",
+      "falls": 0,
+      "run": {
+        "act": 2,
+        "windows": [
+          [
+            240,
+            338
+          ],
+          [
+            660,
+            758
+          ]
+        ],
+        "drops": [
+          180,
+          660
+        ],
+        "status": "won",
+        "end": 681,
+        "reason": ""
+      }
+    },
+    {
+      "device": "keyboard",
+      "act": 4,
+      "phase": "curtain",
+      "falls": 0,
+      "run": {
+        "act": 3,
+        "windows": [
+          [
+            180,
+            278
+          ]
+        ],
+        "drops": [
+          120,
+          600
+        ],
+        "status": "won",
+        "end": 700,
+        "reason": ""
+      }
+    },
+    {
+      "curtain_exports": {
+        "last_act": 4,
+        "programme": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "movie_frames": 214
+    },
+    {
+      "device": "touch",
+      "act": 1,
+      "phase": "miss",
+      "falls": 1,
+      "run": {
+        "act": 0,
+        "windows": [
+          [
+            300,
+            360
+          ]
+        ],
+        "drops": [
+          180
+        ],
+        "status": "miss",
+        "end": 331,
+        "reason": "搭档收着手臂"
+      }
+    },
+    {
+      "touch_three_falls": "over"
+    },
+    {
+      "device": "touch",
+      "act": 1,
+      "phase": "miss",
+      "falls": 1,
+      "run": {
+        "act": 0,
+        "windows": [
+          [
+            300,
+            360
+          ]
+        ],
+        "drops": [
+          180
+        ],
+        "status": "miss",
+        "end": 331,
+        "reason": "搭档收着手臂"
+      }
+    },
+    {
+      "touch_repaired_catcher": {
+        "act": 0,
+        "windows": [
+          [
+            240,
+            338
+          ]
+        ],
+        "drops": [
+          180
+        ],
+        "status": "won",
+        "end": 241,
+        "reason": ""
+      },
+      "preserved_flyer": [
+        180
+      ]
+    },
+    {
+      "mobile_replay_seek": 186,
+      "same_act_comparison": "catcher 6 to 5; flyer stayed on 4",
+      "campaign_preserved": true
+    },
+    {
+      "portable_records": "download verified; invalid JSON schema rejected; four-act fixture replayed"
+    },
+    {
+      "device": "touch",
+      "act": 1,
+      "phase": "miss",
+      "falls": 1,
+      "run": {
+        "act": 0,
+        "windows": [
+          [
+            240,
+            338
+          ]
+        ],
+        "drops": [
+          240
+        ],
+        "status": "miss",
+        "end": 360,
+        "reason": "手腕未会合"
+      }
+    },
+    {
+      "touch_repaired_flyer": {
+        "act": 0,
+        "windows": [
+          [
+            240,
+            338
+          ]
+        ],
+        "drops": [
+          180
+        ],
+        "status": "won",
+        "end": 241,
+        "reason": ""
+      },
+      "preserved_catcher": [
+        [
+          240,
+          338
+        ]
+      ]
+    },
+    {
+      "device": "touch",
+      "act": 1,
+      "phase": "miss",
+      "falls": 1,
+      "run": {
+        "act": 0,
+        "windows": [],
+        "drops": [],
+        "status": "miss",
+        "end": 360,
+        "reason": "没有放手"
+      }
+    },
+    {
+      "both_inputs_missing": "two-role retake opened with one fall retained"
+    },
+    {
+      "realtime": {
+        "act": 0,
+        "windows": [
+          [
+            245,
+            343
+          ]
+        ],
+        "drops": [
+          184
+        ],
+        "status": "won",
+        "end": 248,
+        "reason": ""
+      }
+    },
+    {
+      "browser_frame_rate": 30,
+      "frames": 486,
+      "result": "4/4"
+    },
+    {
+      "browser_frame_rate": 60,
+      "frames": 971,
+      "result": "4/4"
+    },
+    {
+      "browser_frame_rate": 120,
+      "frames": 1939,
+      "result": "4/4"
+    }
+  ],
+  "page_errors": []
+}

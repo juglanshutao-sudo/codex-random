@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "镜鼓放映所",
+  "project_id": "20261202-39ef7443-P16",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P16",
+  "category": "A",
+  "purpose": "观看原创循环动作如何在多面转镜鼓中停止游动，将其输出为成套可印帧条",
+  "core_mechanism": "按面镜法线把观察射线反射到同节距的转鼓带，比较镜面中帧相接和印刷方向，呈现镜鼓循环",
+  "user_action": "选择转角和观看位置，重放原画帧，导出帧条与反射几何尺寸",
+  "input_output": "镜鼓尺寸、面数、观看点和原画动作 → 模拟放映、射线和可印画带",
+  "status": "已通过独立终审",
+  "version": "V4",
+  "reviewed_code": "915c68c81067f20da9d2b28c9718dbabb48de779",
+  "owner": "/root/p16",
+  "path": "mirror-reel--39ef7443--p16",
+  "run": "python -m http.server 8016 --bind 127.0.0.1",
+  "demo": "evidence/registration-demo.png",
+  "review": "docs/reviews/visual-v4.md",
+  "keywords": [
+    "mirror-reel",
+    "镜鼓放映所"
+  ]
+}

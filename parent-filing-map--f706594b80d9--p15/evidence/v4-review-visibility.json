@@ -1,0 +1,387 @@
+{
+  "verified_cli_cases": 15,
+  "exports_per_case": [
+    "json",
+    "csv"
+  ],
+  "cases": [
+    {
+      "before": "MISSING",
+      "after": "CONFLICT",
+      "scope_changed": false,
+      "observation": "REVIEW_REQUIRED",
+      "review_sides": [
+        "after"
+      ],
+      "missing_sides": [
+        "before"
+      ],
+      "evidence_refs": {
+        "before": [],
+        "after": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[3]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 1,
+        "before": {},
+        "after": {
+          "CONFLICT": 1
+        }
+      }
+    },
+    {
+      "before": "CONFLICT",
+      "after": "MISSING",
+      "scope_changed": false,
+      "observation": "REVIEW_REQUIRED",
+      "review_sides": [
+        "before"
+      ],
+      "missing_sides": [
+        "after"
+      ],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[4]"
+        ],
+        "after": []
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 1,
+        "before": {
+          "CONFLICT": 1
+        },
+        "after": {}
+      }
+    },
+    {
+      "before": "MISSING",
+      "after": "AMBIGUOUS",
+      "scope_changed": false,
+      "observation": "REVIEW_REQUIRED",
+      "review_sides": [
+        "after"
+      ],
+      "missing_sides": [
+        "before"
+      ],
+      "evidence_refs": {
+        "before": [],
+        "after": [
+          "rr:RelationshipRecord[1]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 1,
+        "before": {},
+        "after": {
+          "AMBIGUOUS": 1
+        }
+      }
+    },
+    {
+      "before": "AMBIGUOUS",
+      "after": "MISSING",
+      "scope_changed": false,
+      "observation": "REVIEW_REQUIRED",
+      "review_sides": [
+        "before"
+      ],
+      "missing_sides": [
+        "after"
+      ],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]"
+        ],
+        "after": []
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 1,
+        "before": {
+          "AMBIGUOUS": 1
+        },
+        "after": {}
+      }
+    },
+    {
+      "before": "CONFLICT",
+      "after": "AMBIGUOUS",
+      "scope_changed": false,
+      "observation": "REVIEW_REQUIRED",
+      "review_sides": [
+        "before",
+        "after"
+      ],
+      "missing_sides": [],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[4]"
+        ],
+        "after": [
+          "rr:RelationshipRecord[1]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 1,
+        "before": {
+          "CONFLICT": 1
+        },
+        "after": {
+          "AMBIGUOUS": 1
+        }
+      }
+    },
+    {
+      "before": "AMBIGUOUS",
+      "after": "CONFLICT",
+      "scope_changed": false,
+      "observation": "REVIEW_REQUIRED",
+      "review_sides": [
+        "before",
+        "after"
+      ],
+      "missing_sides": [],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]"
+        ],
+        "after": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[3]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 1,
+        "before": {
+          "AMBIGUOUS": 1
+        },
+        "after": {
+          "CONFLICT": 1
+        }
+      }
+    },
+    {
+      "before": "MISSING",
+      "after": "REPORTED",
+      "scope_changed": false,
+      "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
+      "evidence_refs": {
+        "before": [],
+        "after": [
+          "rr:RelationshipRecord[1]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 0,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {}
+      }
+    },
+    {
+      "before": "REPORTED",
+      "after": "MISSING",
+      "scope_changed": false,
+      "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]"
+        ],
+        "after": []
+      },
+      "review_summary": {
+        "required_slots": 0,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {}
+      }
+    },
+    {
+      "before": "MISSING",
+      "after": "EXCEPTION",
+      "scope_changed": false,
+      "observation": "EVIDENCE_FIRST_OBSERVED",
+      "review_sides": [],
+      "missing_sides": [
+        "before"
+      ],
+      "evidence_refs": {
+        "before": [],
+        "after": [
+          "repex:Exception[2]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 0,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {}
+      }
+    },
+    {
+      "before": "EXCEPTION",
+      "after": "MISSING",
+      "scope_changed": false,
+      "observation": "EVIDENCE_ABSENT_AFTER",
+      "review_sides": [],
+      "missing_sides": [
+        "after"
+      ],
+      "evidence_refs": {
+        "before": [
+          "repex:Exception[1]"
+        ],
+        "after": []
+      },
+      "review_summary": {
+        "required_slots": 0,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {}
+      }
+    },
+    {
+      "before": "OUTSIDE",
+      "after": "CONFLICT",
+      "scope_changed": false,
+      "observation": "WATCHLIST_ENTERED",
+      "review_sides": [
+        "after"
+      ],
+      "missing_sides": [],
+      "evidence_refs": {
+        "after": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[3]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {
+          "CONFLICT": 1
+        }
+      }
+    },
+    {
+      "before": "AMBIGUOUS",
+      "after": "OUTSIDE",
+      "scope_changed": false,
+      "observation": "WATCHLIST_LEFT",
+      "review_sides": [
+        "before"
+      ],
+      "missing_sides": [],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 0,
+        "before": {
+          "AMBIGUOUS": 1
+        },
+        "after": {}
+      }
+    },
+    {
+      "before": "MISSING",
+      "after": "CONFLICT",
+      "scope_changed": true,
+      "observation": "PUBLICATION_SCOPE_CHANGED",
+      "review_sides": [
+        "after"
+      ],
+      "missing_sides": [
+        "before"
+      ],
+      "evidence_refs": {
+        "before": [],
+        "after": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[3]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {
+          "CONFLICT": 1
+        }
+      }
+    },
+    {
+      "before": "AMBIGUOUS",
+      "after": "MISSING",
+      "scope_changed": true,
+      "observation": "PUBLICATION_SCOPE_CHANGED",
+      "review_sides": [
+        "before"
+      ],
+      "missing_sides": [
+        "after"
+      ],
+      "evidence_refs": {
+        "before": [
+          "rr:RelationshipRecord[1]"
+        ],
+        "after": []
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 0,
+        "before": {
+          "AMBIGUOUS": 1
+        },
+        "after": {}
+      }
+    },
+    {
+      "before": "OUTSIDE",
+      "after": "CONFLICT",
+      "scope_changed": true,
+      "observation": "WATCHLIST_ENTERED",
+      "review_sides": [
+        "after"
+      ],
+      "missing_sides": [],
+      "evidence_refs": {
+        "after": [
+          "rr:RelationshipRecord[1]",
+          "rr:RelationshipRecord[3]"
+        ]
+      },
+      "review_summary": {
+        "required_slots": 1,
+        "comparable_review_slots": 0,
+        "before": {},
+        "after": {
+          "CONFLICT": 1
+        }
+      }
+    }
+  ]
+}

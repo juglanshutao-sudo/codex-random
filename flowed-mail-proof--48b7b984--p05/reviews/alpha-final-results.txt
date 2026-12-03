@@ -1,0 +1,12 @@
+Mozilla bytes,sha256 817 ab360a7d195c97ed77ae5d2c2c2dbd212bbab257901dd8614e35342df818ac9e
+real width/source/units/line7-end/line7-payload/roundtrip 24 11 10 8 30 True
+real width/source/units/line7-end/line7-payload/roundtrip 72 11 10 8 30 True
+nested-quote-signature [('paragraph', 2, 'a b'), ('fixed', 1, '>literal'), ('signature', 1, '-- ')] warnings [{'line': 3, 'code': 'fixed-over-width'}] display '>> a b\n> >literal\n> -- \n'
+qp-literal-padding [('fixed', 0, 'A'), ('fixed', 0, 'B')] warnings [] display 'A\nB\n'
+qp-real-marker [('paragraph', 0, 'AB')] warnings [] display 'AB\n'
+cte-comment [('fixed', 0, 'A')] warnings [] display 'A\n'
+quoted-width [('paragraph', 1, 'abcdefg')] warnings [{'line': 1, 'code': 'unbreakable-over-width'}] display '> abcdefg\n'
+included multipart/parts ['1\ttext/plain\tutf-8\tbody', '2\ttext/plain\tus-ascii\tattachment']
+selected attachment 2 fixed
+trim [('paragraph', 'A B', 1), ('signature', '-- ', 1)]
+pad [('paragraph', 'A B', 1), ('signature', '-- ', 1)]

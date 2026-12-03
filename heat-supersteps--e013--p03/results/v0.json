@@ -1,0 +1,50 @@
+{
+  "n": 16,
+  "s": 4,
+  "nu": 0.02,
+  "dense_fft_relative_gap": 5.986530801253374e-16,
+  "long_first": [
+    {
+      "tau": 0.01704326435995996,
+      "max_stage_disagreement": 2.6645352591003757e-15,
+      "max_prefix_gain": 16.452302704599
+    },
+    {
+      "tau": 0.003028240514257458,
+      "max_stage_disagreement": 5.329070518200751e-15,
+      "max_prefix_gain": 34.5649436087647
+    },
+    {
+      "tau": 0.001400059734062501,
+      "max_stage_disagreement": 4.440892098500626e-15,
+      "max_prefix_gain": 14.98947380617029
+    },
+    {
+      "tau": 0.0010143985822057197,
+      "max_stage_disagreement": 2.220446049250313e-15,
+      "max_prefix_gain": 1.0
+    }
+  ],
+  "short_first": [
+    {
+      "tau": 0.0010143985822057197,
+      "max_stage_disagreement": 1.1102230246251565e-16,
+      "max_prefix_gain": 1.0
+    },
+    {
+      "tau": 0.001400059734062501,
+      "max_stage_disagreement": 2.220446049250313e-16,
+      "max_prefix_gain": 1.0
+    },
+    {
+      "tau": 0.003028240514257458,
+      "max_stage_disagreement": 1.1102230246251565e-16,
+      "max_prefix_gain": 1.0
+    },
+    {
+      "tau": 0.01704326435995996,
+      "max_stage_disagreement": 1.3877787807814457e-15,
+      "max_prefix_gain": 1.0
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Cut an edge by ID. Type help for more.
+hint  /  auto  /  undo  /  save FILE
+
+DYADIC GROVE   /   move 2
+Value 1/2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ R  a2
+  │ B  a1
+  ┴─ 1/2
+BLUE to cut  /  a1
+grove> 03  BLUE cut a1  /  1/2 -> 0
+    Fell: a2
+
+DYADIC GROVE   /   move 3
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> 

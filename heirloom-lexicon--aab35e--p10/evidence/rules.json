@@ -1,0 +1,251 @@
+{
+  "assertions": 11573,
+  "games": 396,
+  "questions": 4752,
+  "coverage": [
+    {
+      "mask": 1,
+      "seen": [
+        "D",
+        "G",
+        "H",
+        "I",
+        "J",
+        "L"
+      ],
+      "unseen": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F",
+        "K"
+      ]
+    },
+    {
+      "mask": 2,
+      "seen": [
+        "A",
+        "C",
+        "F",
+        "G",
+        "J",
+        "K"
+      ],
+      "unseen": [
+        "B",
+        "D",
+        "E",
+        "H",
+        "I",
+        "L"
+      ]
+    },
+    {
+      "mask": 3,
+      "seen": [
+        "A",
+        "G",
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "unseen": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    {
+      "mask": 4,
+      "seen": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H"
+      ],
+      "unseen": [
+        "A",
+        "G",
+        "I",
+        "J",
+        "K",
+        "L"
+      ]
+    },
+    {
+      "mask": 5,
+      "seen": [
+        "B",
+        "D",
+        "E",
+        "H",
+        "I",
+        "L"
+      ],
+      "unseen": [
+        "A",
+        "C",
+        "F",
+        "G",
+        "J",
+        "K"
+      ]
+    },
+    {
+      "mask": 6,
+      "seen": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F",
+        "K"
+      ],
+      "unseen": [
+        "D",
+        "G",
+        "H",
+        "I",
+        "J",
+        "L"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "port": "苇湾",
+      "seed": 41,
+      "mode": "weave",
+      "scores": [
+        {
+          "seen": 2,
+          "unseen": 2
+        },
+        {
+          "seen": 2,
+          "unseen": 2
+        },
+        {
+          "seen": 2,
+          "unseen": 2
+        }
+      ]
+    },
+    {
+      "port": "苇湾",
+      "seed": 41,
+      "mode": "drift",
+      "scores": [
+        {
+          "seen": 2,
+          "unseen": 1
+        },
+        {
+          "seen": 2,
+          "unseen": 1
+        },
+        {
+          "seen": 2,
+          "unseen": 1
+        }
+      ]
+    },
+    {
+      "port": "苇湾",
+      "seed": 41,
+      "mode": "merge",
+      "scores": [
+        {
+          "seen": 0,
+          "unseen": 0
+        },
+        {
+          "seen": 0,
+          "unseen": 0
+        },
+        {
+          "seen": 0,
+          "unseen": 1
+        }
+      ]
+    },
+    {
+      "port": "雾屿",
+      "seed": 73,
+      "mode": "weave",
+      "scores": [
+        {
+          "seen": 2,
+          "unseen": 2
+        },
+        {
+          "seen": 2,
+          "unseen": 2
+        },
+        {
+          "seen": 2,
+          "unseen": 2
+        }
+      ]
+    },
+    {
+      "port": "雾屿",
+      "seed": 73,
+      "mode": "drift",
+      "scores": [
+        {
+          "seen": 2,
+          "unseen": 0
+        },
+        {
+          "seen": 2,
+          "unseen": 1
+        },
+        {
+          "seen": 2,
+          "unseen": 0
+        }
+      ]
+    },
+    {
+      "port": "雾屿",
+      "seed": 73,
+      "mode": "merge",
+      "scores": [
+        {
+          "seen": 1,
+          "unseen": 0
+        },
+        {
+          "seen": 1,
+          "unseen": 1
+        },
+        {
+          "seen": 0,
+          "unseen": 0
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "weave": [
+      792,
+      792
+    ],
+    "drift": [
+      792,
+      123
+    ],
+    "merge": [
+      187,
+      214
+    ]
+  }
+}

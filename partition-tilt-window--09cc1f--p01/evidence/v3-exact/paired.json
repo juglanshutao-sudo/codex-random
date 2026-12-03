@@ -1,0 +1,130 @@
+[
+  {
+    "n": 32,
+    "k": 0,
+    "batch": 32,
+    "method": "whole",
+    "bit_ratio_old_over_new_min_median_max": [
+      26.39344893852318,
+      45.5955056218793,
+      54.44740590695243
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -16.491382,
+      -13.6116125,
+      -7.426821
+    ]
+  },
+  {
+    "n": 32,
+    "k": 2,
+    "batch": 32,
+    "method": "window",
+    "bit_ratio_old_over_new_min_median_max": [
+      40.88508604206501,
+      58.748662146979484,
+      125.92507350704653
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -2.427832,
+      -1.096912,
+      1.361721
+    ]
+  },
+  {
+    "n": 128,
+    "k": 0,
+    "batch": 1,
+    "method": "whole",
+    "bit_ratio_old_over_new_min_median_max": [
+      64.12157964798106,
+      415.434896446845,
+      1221.1541785375118
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -22.636619,
+      -5.39492,
+      -0.147229
+    ]
+  },
+  {
+    "n": 128,
+    "k": 4,
+    "batch": 1,
+    "method": "window",
+    "bit_ratio_old_over_new_min_median_max": [
+      64.19335511982571,
+      219.20917407670981,
+      2057.106239460371
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -0.826957,
+      -0.3325435,
+      0.508625
+    ]
+  },
+  {
+    "n": 128,
+    "k": 0,
+    "batch": 32,
+    "method": "whole",
+    "bit_ratio_old_over_new_min_median_max": [
+      111.03269711283313,
+      157.91974835554743,
+      217.2376560214429
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -247.439507,
+      -166.215872,
+      -88.889168
+    ]
+  },
+  {
+    "n": 128,
+    "k": 4,
+    "batch": 32,
+    "method": "window",
+    "bit_ratio_old_over_new_min_median_max": [
+      126.84022079420004,
+      210.77426667062898,
+      293.9506334643949
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -10.837221,
+      -6.1842465,
+      -2.478026
+    ]
+  },
+  {
+    "n": 256,
+    "k": 0,
+    "batch": 32,
+    "method": "whole",
+    "bit_ratio_old_over_new_min_median_max": [
+      255.31918217221673,
+      349.40846720657066,
+      437.11079055002745
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -1533.981079,
+      -745.0366195,
+      -443.176436
+    ]
+  },
+  {
+    "n": 256,
+    "k": 8,
+    "batch": 32,
+    "method": "window",
+    "bit_ratio_old_over_new_min_median_max": [
+      349.0015886607928,
+      465.69932524391857,
+      538.1914619866133
+    ],
+    "total_ms_new_minus_old_min_median_max": [
+      -20.188356,
+      -10.6452605,
+      -7.611985
+    ]
+  }
+]

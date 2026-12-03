@@ -1,0 +1,113 @@
+{
+  "winnow": {
+    "selected": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "windows": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "joined": {
+      "candidates": 81,
+      "verified": 81,
+      "false_collisions": 0,
+      "examples": [],
+      "collision_examples": [],
+      "group_work": {
+        "shared_join_buckets": 1,
+        "distinct_grams": [
+          1,
+          1
+        ],
+        "gram_lookups_in_shared_buckets": 1
+      }
+    },
+    "span": {
+      "same_selection_value": true,
+      "same_join_key": true,
+      "same_gram": true,
+      "relative_anchors": [
+        2
+      ]
+    }
+  },
+  "robust": {
+    "selected": [
+      2,
+      5,
+      8
+    ],
+    "windows": [
+      2,
+      2,
+      2,
+      5,
+      5,
+      5,
+      8,
+      8,
+      8
+    ],
+    "joined": {
+      "candidates": 9,
+      "verified": 9,
+      "false_collisions": 0,
+      "examples": [],
+      "collision_examples": [],
+      "group_work": {
+        "shared_join_buckets": 1,
+        "distinct_grams": [
+          1,
+          1
+        ],
+        "gram_lookups_in_shared_buckets": 1
+      }
+    },
+    "span": {
+      "same_selection_value": true,
+      "same_join_key": true,
+      "same_gram": true,
+      "relative_anchors": []
+    }
+  },
+  "robust_selection_collision": {
+    "docs": [
+      "ash ash ash ash ink ash",
+      "ash ash ink ash ash ash"
+    ],
+    "starts": [
+      2,
+      0
+    ],
+    "length": 4,
+    "selected": [
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "span": {
+      "same_selection_value": true,
+      "same_join_key": false,
+      "same_gram": false,
+      "relative_anchors": []
+    }
+  }
+}

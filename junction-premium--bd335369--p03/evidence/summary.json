@@ -1,0 +1,218 @@
+{
+  "cases": 130,
+  "grid_at_least_20": 12,
+  "direct_prices_at_least_20": {
+    "2": [],
+    "3": [
+      8
+    ],
+    "4": [
+      7,
+      8
+    ],
+    "5": [
+      6,
+      7,
+      8
+    ],
+    "6": [
+      6,
+      7,
+      8
+    ],
+    "7": [
+      6,
+      7,
+      8
+    ]
+  },
+  "perturbed": {
+    "1": {
+      "samples": 32,
+      "at_least_20": 15,
+      "min": "24/23",
+      "median": "25/21",
+      "max": "24/17"
+    },
+    "2": {
+      "samples": 32,
+      "at_least_20": 1,
+      "min": "1",
+      "median": "647/612",
+      "max": "22/17"
+    }
+  },
+  "primary": {
+    "kmb": {
+      "cost": 28,
+      "edges": [
+        [
+          "A",
+          "B",
+          7
+        ],
+        [
+          "A",
+          "C",
+          7
+        ],
+        [
+          "A",
+          "D",
+          7
+        ],
+        [
+          "A",
+          "E",
+          7
+        ]
+      ],
+      "closure_sum": 28,
+      "paths": [
+        {
+          "terminals": [
+            "A",
+            "B"
+          ],
+          "distance": 7,
+          "path": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "terminals": [
+            "A",
+            "C"
+          ],
+          "distance": 7,
+          "path": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "terminals": [
+            "A",
+            "D"
+          ],
+          "distance": 7,
+          "path": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "terminals": [
+            "A",
+            "E"
+          ],
+          "distance": 7,
+          "path": [
+            "A",
+            "E"
+          ]
+        }
+      ],
+      "expanded_union_cost": 28
+    },
+    "one_hub": {
+      "cost": 20,
+      "edges": [
+        [
+          "A",
+          "H",
+          4
+        ],
+        [
+          "B",
+          "H",
+          4
+        ],
+        [
+          "C",
+          "H",
+          4
+        ],
+        [
+          "D",
+          "H",
+          4
+        ],
+        [
+          "E",
+          "H",
+          4
+        ]
+      ]
+    },
+    "optimum": {
+      "cost": 20,
+      "edges": [
+        [
+          "A",
+          "H",
+          4
+        ],
+        [
+          "B",
+          "H",
+          4
+        ],
+        [
+          "C",
+          "H",
+          4
+        ],
+        [
+          "D",
+          "H",
+          4
+        ],
+        [
+          "E",
+          "H",
+          4
+        ]
+      ]
+    },
+    "tie_rule": "first",
+    "ratio": "7/5",
+    "premium": 8,
+    "at_least_20_percent": true
+  },
+  "max_ratio": {
+    "group": "grid",
+    "k": 7,
+    "spoke": 4,
+    "direct": 8,
+    "delta": 0,
+    "seed": 0,
+    "kmb": 48,
+    "one_hub": 28,
+    "optimum": 28,
+    "closure_sum": 48,
+    "ratio": "12/7",
+    "premium": 20,
+    "at_least_20_percent": true
+  },
+  "max_premium": {
+    "group": "grid",
+    "k": 7,
+    "spoke": 4,
+    "direct": 8,
+    "delta": 0,
+    "seed": 0,
+    "kmb": 48,
+    "one_hub": 28,
+    "optimum": 28,
+    "closure_sum": 48,
+    "ratio": "12/7",
+    "premium": 20,
+    "at_least_20_percent": true
+  },
+  "tie_boundary_k5": {
+    "first": 32,
+    "many": 20
+  }
+}

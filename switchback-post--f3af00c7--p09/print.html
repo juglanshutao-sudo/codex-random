@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>折线邮车 · 纸上路书</title><link rel="stylesheet" href="style.css"><style>
+body{background:#d9ded0}.tools,.paper{max-width:770px;margin:14px auto;background:#fff;padding:18px 28px}.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}.paper{--road:#fff;break-after:page}.paper h1{font:700 32px var(--serif);margin:4px 0}.paper h2{font-size:16px;margin:8px 0}.paper p{margin:5px 0}.paper .map{max-height:365px;background:#edf0e7;border:1px solid var(--edge);margin:10px 0}.coords{font:12px/1.8 var(--mono)}table{border-collapse:collapse;width:100%;margin-top:9px;font-size:12px}td,th{border:1px solid #819087;text-align:center;padding:3px;height:24px}.padnote{font-size:13px;color:var(--muted)}.n{color:var(--orange);font:11px var(--mono);letter-spacing:.1em}
+@page{size:A4 portrait;margin:13mm}@media print{body{background:white}.tools{display:none}.paper{max-width:none;margin:0;padding:0}.paper:last-child{break-after:auto}.paper .map{height:104mm;max-height:none}.padnote{color:#123}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}@media(max-width:500px){.tools,.paper{padding:12px;margin:8px}.paper h1{font-size:25px}}
+</style><body><nav class="tools"><a href="index.html">← 返回驾驶</a><a href="examples/route-book.pdf" download>下载 A4 PDF</a><button onclick="window.print()">打印六页路书</button></nav><div id="pages"></div>
+<script src="courses.js"></script><script src="engine.js"></script><script src="answers.js"></script><script src="map.js"></script><script>
+for(const answer of [false,true])for(const c of courses){
+ const fs=PostEngine.replay(c,optimal[c.id]),page=document.createElement('article');
+ page.className='paper';
+ const sample='例：上一步速度 (2, 0)，本笔调 (−1, +1)，新速度为 (1, 1)。在当前位置向右一格、向下一格。';
+ const rules='方框起点速度 (0, 0)。每笔两轴各调 −1、0 或 +1，再平移新速度。右 +x，下 +y；静止也计数。线段全长须在路上，沿边和擦角合法。任意越界立即结束，包括冲线后的越界。各门按相交先后和箭头依序盖戳，逆向或跳号忽略，门端点有效。最后穿 F 比总笔数。';
+ let rows='<tr><th>笔</th><th>落点 x,y</th><th>速度 x,y</th><th>笔</th><th>落点 x,y</th><th>速度 x,y</th></tr>';
+ const n=answer?Math.ceil((fs.length-1)/2):12;
+ for(let i=1;i<=n;i++){
+  rows+='<tr>';
+  for(const k of [i,i+n])rows+=answer&&k>=fs.length?'<td></td><td></td><td></td>':'<td>'+k+'</td><td>'+(answer?fs[k].p.join(', '):'')+'</td><td>'+(answer?fs[k].v.join(', '):'')+'</td>';
+  rows+='</tr>';
+ }
+ page.innerHTML='<p class="n">SWITCHBACK POST / '+c.code+' / '+c.region.toUpperCase()+'</p><h1>'+c.name+' · '+(answer?'路线答案':'行车单')+'</h1><p>'+c.note+'</p>'+PostMap.chart(c,answer?fs:[],'p'+c.id+answer)+'<p class="padnote">方框＝起点　编号箭头＝依序穿过　F＝终点　原点在左上角</p><h2>'+(answer?'最短 '+(fs.length-1)+' 笔 · 一条可重放解':'裁判规则')+'</h2><p class="padnote">'+(answer?'从 '+c.start.join(', ')+' 静止出发。以相邻落点相减检查速度，再以相邻速度相减检查加速度。':rules)+'</p><p class="padnote">'+(answer?'橙色线段连接每笔落点；空心小圆为落点。':sample)+'</p><table>'+rows+'</table>';
+ document.getElementById('pages').append(page);
+}
+</script></body></html>

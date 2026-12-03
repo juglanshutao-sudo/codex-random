@@ -1,0 +1,47 @@
+{
+  "slug": "move-sieve",
+  "title": "步法筛 · 置换群成员分解",
+  "category": "G",
+  "goal": "换位谜题设计者给出允许的动作，判断目标排列能否得到，并得到以原始动作表达的过程。",
+  "action": "载入命名置换和目标，对可达目标回放动作表达式，对不可达目标检查首个失败的基点及相应轨道。",
+  "mechanism": "确定性建立基点稳定子链，每层 BFS 构造轨道及代表，用 Schreier 引理导出下一层生成元，随链保留指向原输入生成元的直线程序。目标依次筛除其基点位移；轨道长度乘积给群阶。",
+  "io": "有限点集、生成元排列及目标 → 群阶、分层筛查、可重放的原始生成元与逆元表达式，或经认证的失败轨道。",
+  "novelty": "20261201-7e91ac-P14 对预定的环面平移和二面体作用枚举彩砖轨道；20261202-3eeb2655-P16 用自同构比较辫词。本题接受用户任意有限置换生成元，查询这些动作生成的子群和构造性成员证明。",
+  "risks": [
+    "左右作用约定混用会让分解词倒置，部分交换群测试无法发现。",
+    "冗余 Schreier 生成元和原始动作长词会膨胀，必须去重并以带来源的 DAG 存词。"
+  ],
+  "unknown": "多大程度的无冗余化足以让非平凡的小型换位谜题完成链构造？",
+  "check": "用非交换 S4 的手写实例核验复合方向，枚举小度数群的闭包和所有候选比对成员、群阶。篡改轨道代表、删除下一层必需生成元或改词节点后须被独立链校验拒绝。",
+  "conditions": "明确固定点、空生成集、逆动作语义、点集和搜索预算。拒绝结论需要已核的完整链（各层轨道闭合、Schreier 余子降级归零和最终稳定子平凡），有解时直接重放目标。",
+  "value": "SymPy 暴露余类分解和 Schreier–Sims 接口，GAP 手册专门区分已验证的链，Sage 教程用魔方群展示用动作生成有限置换群的实际教学场景。",
+  "refs": [
+    {
+      "title": "SymPy Permutation Groups",
+      "url": "https://docs.sympy.org/latest/modules/combinatorics/perm_groups.html",
+      "note": "解释剩余置换筛查成功/失败、稳定子链和强生成元。"
+    },
+    {
+      "title": "GAP Reference, Permutation Groups",
+      "url": "https://gap-system.github.io/gap/doc/ref/chap43.html",
+      "note": "说明错误的链可产生假阴性，并区分构造和验证过程。"
+    },
+    {
+      "title": "Sage Constructions, Groups",
+      "url": "https://www.sagemath.org/doc/constructions/groups.html",
+      "note": "以固定面块编号的魔方群展示 Sage/GAP 的生成元建模。"
+    }
+  ],
+  "query": "Schreier|stabilizer.?chain|permutation.?group|置换群|稳定子链|强生成元|筛除基点",
+  "group": "systems",
+  "selected": true,
+  "slot": "P15",
+  "directory": "move-sieve--b9067e--p15",
+  "history_lookup": {
+    "query": "Schreier|stabilizer.?chain|permutation.?group|置换群|稳定子链|强生成元|筛除基点",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [],
+    "registry_hits": []
+  }
+}

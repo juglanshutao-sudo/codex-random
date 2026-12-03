@@ -1,0 +1,35 @@
+three editor MATCH
+a CLI = Lee, Jim Roy, Meer 2020 | PANDOC = Lee, Jim Roy, Meer 2020
+b CLI = Lee, John Roy, et al. 2020 | PANDOC = Lee, John Roy, et al. 2020
+c CLI = Lee, Jim Roy, Meer, et al. 2020 | PANDOC = Lee, Jim Roy, Meer, et al. 2020
+steps ['add-author', 'given-initials', 'given-full', 'add-author']
+three suffix MATCH
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+b CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+c CLI = Lee et al. 2020c | PANDOC = Lee et al. 2020c
+without-middle editor MATCH
+a CLI = Lee, Roy, Jan van Meer 2020 | PANDOC = Lee, Roy, Jan van Meer 2020
+c CLI = Lee, Roy, Judy Meer, et al. 2020 | PANDOC = Lee, Roy, Judy Meer, et al. 2020
+steps ['add-author', 'add-author', 'given-initials', 'given-full']
+without-middle suffix MATCH
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+c CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+same-three-reversed editor MATCH
+c CLI = Lee, Jim Roy, Meer, et al. 2020 | PANDOC = Lee, Jim Roy, Meer, et al. 2020
+b CLI = Lee, John Roy, et al. 2020 | PANDOC = Lee, John Roy, et al. 2020
+a CLI = Lee, Jim Roy, Meer 2020 | PANDOC = Lee, Jim Roy, Meer 2020
+steps ['add-author', 'given-initials', 'given-full', 'add-author']
+same-three-reversed suffix MATCH
+c CLI = Lee et al. 2020c | PANDOC = Lee et al. 2020c
+b CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+revised-third-family editor MATCH
+a CLI = Lee, Jim Roy, Meer 2020 | PANDOC = Lee, Jim Roy, Meer 2020
+b CLI = Lee, John Roy, et al. 2020 | PANDOC = Lee, John Roy, et al. 2020
+c CLI = Lee, Jim Roy, Lane, et al. 2020 | PANDOC = Lee, Jim Roy, Lane, et al. 2020
+steps ['add-author', 'given-initials', 'given-full', 'add-author']
+revised-third-family suffix MATCH
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+b CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+c CLI = Lee et al. 2020c | PANDOC = Lee et al. 2020c
+comparison [('c', ['author'], 'Lee, Jim Roy, Meer, et al. 2020', 'Lee, Jim Roy, Lane, et al. 2020')]

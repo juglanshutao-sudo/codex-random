@@ -1,0 +1,41 @@
+{
+  "spectra": 12,
+  "matched": 12,
+  "counts": {
+    "within": 2,
+    "exceeds": 10,
+    "incomplete": 0
+  },
+  "max_time_offset_s": 2400.0,
+  "absolute_tolerances": {
+    "dH_m": 0.02,
+    "dTp_s": 0.05,
+    "dTm02_s": 0.1
+  },
+  "integration_centers_Hz": [
+    0.0325,
+    0.485
+  ],
+  "integration_bandwidth_Hz": 0.465,
+  "residuals": {
+    "dH_m": {
+      "n": 12,
+      "mae": 0.16812043282908365,
+      "max_abs": 0.39602345052869303
+    },
+    "dTp_s": {
+      "n": 12,
+      "mae": 2.015158150858002,
+      "max_abs": 6.653103448275863
+    },
+    "dTm02_s": {
+      "n": 12,
+      "mae": 0.17945765586119178,
+      "max_abs": 0.38432499480999205
+    }
+  },
+  "plotted": [
+    "46042",
+    "2023-01-01T10:00:00Z"
+  ]
+}

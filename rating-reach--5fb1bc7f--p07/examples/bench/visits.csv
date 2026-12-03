@@ -1,0 +1,7 @@
+id,station,time,basis,stage_ft,measured_cfs,source
+before,99999999,2020-01-31T23:59:59Z,sensor_raw,1.005,12,时段边界前 1 秒
+edge,99999999,2020-01-31T19:00:00-05:00,sensor_raw,1.005,12,边界时刻等同 UTC 二月一日零时
+zero,99999999,2020-02-02T00:00:00Z,sensor_raw,1.03,0,实测零流量
+outside,99999999,2020-02-02T00:00:00Z,sensor_raw,1.04,30,仪器修正表越界
+wrong,99999998,2020-02-02T00:00:00Z,sensor_raw,1.01,12,错站
+expired,99999999,2020-03-01T00:00:00Z,sensor_raw,1.01,12,覆盖终点

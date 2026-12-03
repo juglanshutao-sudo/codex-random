@@ -1,0 +1,63 @@
+{
+  "id": "lots_of_stuff",
+  "format": "open-board-0.1",
+  "locale": "en",
+  "name": "Lots of Stuff Board",
+  "grid": {
+    "rows": 2,
+    "columns": 3,
+    "order": [
+      [
+        "b1",
+        "b3",
+        "b6"
+      ],
+      [
+        "b4",
+        "b2",
+        "b5"
+      ]
+    ]
+  },
+  "buttons": [
+    {
+      "id": "b1",
+      "label": "feelings",
+      "vocalization": "I have some feelings",
+      "load_board": {
+        "id": "example-linked-board"
+      }
+    },
+    {
+      "id": "b2",
+      "label": "kitty",
+      "load_board": {
+        "id": "example-linked-board"
+      }
+    },
+    {
+      "id": "b3",
+      "label": "+less",
+      "action": "+less"
+    },
+    {
+      "id": "b5",
+      "label": "No way",
+      "hidden": true
+    },
+    {
+      "id": "b4",
+      "action": ":clear",
+      "label": "Clear Text"
+    },
+    {
+      "id": "b6",
+      "label": "living things",
+      "load_board": {
+        "id": "example-linked-board"
+      }
+    }
+  ],
+  "images": [],
+  "sounds": []
+}

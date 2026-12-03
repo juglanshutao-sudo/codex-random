@@ -1,0 +1,5 @@
+{
+  "title":"断网后各子网的三种边界状态",
+  "nodes":[{"id":"R","head":30},{"id":"J","demand":2},{"id":"U","demand":-3},{"id":"V","demand":3},{"id":"X","demand":1}],
+  "edges":[{"id":"RJ","from":"R","to":"J","r":1},{"id":"UV","from":"V","to":"U","r":2}]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "河流基流分割台",
+  "project_id": "20261202-1a2cc08d37-P05",
+  "batch_id": "20261202-1a2cc08d37",
+  "category": "C",
+  "core_mechanism": "按连续观测段的极小值转折分割基流与快流，在所有分块相位的共有日期上对比体积和基流指数。",
+  "version": "V3",
+  "status": "V3 已通过独立终验",
+  "run": "python baseflow.py examples/difficult-run.csv my-water-year",
+  "demo": "examples/water-year-2002/hydrograph.svg",
+  "review": "reviews/acceptance.md"
+}

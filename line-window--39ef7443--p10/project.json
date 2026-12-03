@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "谱线窗界",
+  "project_id": "20261202-39ef7443-P10",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P10",
+  "category": "C",
+  "purpose": "给射电光谱使用者把速度选窗转换为不等宽频率道的有效覆盖",
+  "core_mechanism": "反演射电、光学及相对论速度约定，对升序或降序通道按频率测度求重叠，拒绝未转换的参考系",
+  "user_action": "提供频带边界、静止频率、参考系和速度定义，筛出整道与边道",
+  "input_output": "速度范围、谱线与通道界 → 分数覆盖、争议边道与溯源",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "af88ef6bc32c7547c803fccf7b8872fcab2b104f",
+  "owner": "/root/p10",
+  "path": "line-window--39ef7443--p10",
+  "run": "python line_window.py examples/hi4pi-fits.json",
+  "demo": "examples/hi4pi-fits-report.json",
+  "review": "docs/reviews/fits-final.md",
+  "keywords": [
+    "line-window",
+    "谱线窗界"
+  ]
+}

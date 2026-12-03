@@ -1,0 +1,36 @@
+{
+  "label": "Synthetic worksheet: specified central terminal interval and tolerances",
+  "lambda": 0.16666666666666666,
+  "speed_m_s": 0.0015,
+  "F_faxen5": 0.6588083011831276,
+  "stokes_Pa_s": 1.6707625925925924,
+  "faxen_Pa_s": 1.1007122653062438,
+  "Re_using_faxen": 0.003406884903709747,
+  "dln_mu_dln_D": 0.4892757976310398,
+  "dln_mu_dln_d": 1.5107242023689602,
+  "D_perturb_mu_change_pct": {
+    "minus_1pct": -0.4937862478448962,
+    "plus_1pct": 0.48484376827144793
+  },
+  "input_box_bounds": {
+    "stokes_Pa_s": [
+      1.575151145204459,
+      1.771875663295006
+    ],
+    "faxen_Pa_s": [
+      1.034282411558293,
+      1.1710737190093268
+    ],
+    "lambda": [
+      0.16229508196721312,
+      0.1711864406779661
+    ]
+  },
+  "conditions": {
+    "temperature_C": 21.5,
+    "eccentricity_mm": 0,
+    "nearest_end_clearance_mm": 70,
+    "timing": "checked_terminal"
+  },
+  "warnings": []
+}

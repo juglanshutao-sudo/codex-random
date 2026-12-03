@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P14",
+  "project_owner": "/root/p14",
+  "versions": [
+    {
+      "stage": "V1",
+      "commit": "5087460fb60aecc3fccd624b31d42e0dfde6e226"
+    },
+    {
+      "stage": "V2",
+      "commit": "54620ffee5ee61c66a3ecf85c7b2e2ff5427facc"
+    },
+    {
+      "stage": "V3",
+      "commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/review_language",
+      "role": "读者体验与语言规则",
+      "evidence": "reviews/language-final.md",
+      "commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+      "result": "pass"
+    }
+  ]
+}

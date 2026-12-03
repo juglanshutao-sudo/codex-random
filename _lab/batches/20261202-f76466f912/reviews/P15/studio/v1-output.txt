@@ -1,0 +1,8 @@
+729 exhaustive weight vectors and independent analytic oracle passed
+Downloaded native proof agrees with supplied example True
+0 VERIFIED mean=13/2 cycle_weight=13 steps=2 inequalities=6
+shift 0 VERIFIED mean=13/2 cycle_weight=13 steps=2 inequalities=6
+invalid noncycle upper bound 2 REJECTED: upper bound fails on edge 'stroke': scaled slack -53
+broken witness 2 REJECTED: cycle is not a directed closed walk in the given order
+incorrect fraction 2 REJECTED: cycle lower bound 13/2 disagrees with claimed mean
+large-weight ring exit= 2 error= ERROR: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit

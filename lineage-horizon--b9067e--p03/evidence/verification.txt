@@ -1,0 +1,14 @@
+Validated 9018 generation rows and 72 complete distributions
+Max probability-partition discrepancy = 3.6E-63
+Max exact vs. decimal discrepancy on zero mass or mean = 0
+Analytic roots for all six laws and n=1,2,5: passed
+Near-critical quadratic root = 0.999999999996000000
+Geometric survival after 500 generations = 1e-500
+negative: exit 2, input error: x: use nonnegative plain decimals with up to 12 places
+empty_array: exit 2, input error: number of probability entries must be in 1..33
+non_normalized: exit 2, input error: x: probabilities must sum to exactly 1, got 9/10
+nan: exit 2, input error: x: use nonnegative plain decimals with up to 12 places
+extra_precision: exit 2, input error: x: use nonnegative plain decimals with up to 12 places
+founders_zero: exit 2, input error: founders must be in 1..64
+horizon_negative: exit 2, input error: generations must be in 0..2000
+support_above_128: exit 2, input error: full support exceeds 128; reduce founders or generation

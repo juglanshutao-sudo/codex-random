@@ -1,0 +1,100 @@
+{
+  "objective": "sum_of_proper_intermediate_rows",
+  "plan": [
+    "R",
+    "S",
+    "T",
+    "U"
+  ],
+  "intermediate_total": 30,
+  "intermediate_rows": [
+    12,
+    18
+  ],
+  "subsets": [
+    {
+      "tables": [
+        "R",
+        "S"
+      ],
+      "rows": 12,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "R",
+        "T"
+      ],
+      "rows": 28,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "R",
+        "U"
+      ],
+      "rows": 16,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "S",
+        "T"
+      ],
+      "rows": 25,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "S",
+        "U"
+      ],
+      "rows": 68,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "T",
+        "U"
+      ],
+      "rows": 7,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "R",
+        "S",
+        "T"
+      ],
+      "rows": 18,
+      "method": "trie_count"
+    },
+    {
+      "tables": [
+        "R",
+        "S",
+        "U"
+      ],
+      "rows": 48,
+      "method": "trie_count"
+    },
+    {
+      "tables": [
+        "R",
+        "T",
+        "U"
+      ],
+      "rows": 28,
+      "method": "trie_count"
+    },
+    {
+      "tables": [
+        "S",
+        "T",
+        "U"
+      ],
+      "rows": 25,
+      "method": "trie_count"
+    }
+  ]
+}

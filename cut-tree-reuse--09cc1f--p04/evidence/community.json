@@ -1,0 +1,273 @@
+{
+  "method": "all",
+  "stats": {
+    "queries": 16,
+    "hits": 9,
+    "warm_flows": 7,
+    "initial_flows": 8,
+    "cold_flows": 15,
+    "warm_ns": 2051789,
+    "initial_ns": 1766353,
+    "cold_ns": 3818142
+  },
+  "answers": [
+    {
+      "query": [
+        1,
+        2
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        1
+      ],
+      "tree_edge": [
+        1,
+        4
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        1,
+        3
+      ],
+      "value": 4,
+      "source": "flow",
+      "side": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "query": [
+        2,
+        4
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        2
+      ],
+      "tree_edge": [
+        2,
+        4
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        1,
+        4
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        1
+      ],
+      "tree_edge": [
+        1,
+        4
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        2,
+        3
+      ],
+      "value": 4,
+      "source": "flow",
+      "side": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "query": [
+        0,
+        1
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        1
+      ],
+      "tree_edge": [
+        4,
+        1
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        0,
+        2
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        2
+      ],
+      "tree_edge": [
+        4,
+        2
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        1,
+        8
+      ],
+      "value": 4,
+      "source": "flow",
+      "side": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "query": [
+        1,
+        5
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        1
+      ],
+      "tree_edge": [
+        1,
+        4
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        2,
+        8
+      ],
+      "value": 4,
+      "source": "flow",
+      "side": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "query": [
+        0,
+        4
+      ],
+      "value": 5,
+      "source": "flow",
+      "side": [
+        0,
+        1
+      ]
+    },
+    {
+      "query": [
+        3,
+        4
+      ],
+      "value": 4,
+      "source": "flow",
+      "side": [
+        3
+      ]
+    },
+    {
+      "query": [
+        0,
+        3
+      ],
+      "value": 4,
+      "source": "flow",
+      "side": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "query": [
+        1,
+        7
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        1
+      ],
+      "tree_edge": [
+        1,
+        4
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        2,
+        5
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        2
+      ],
+      "tree_edge": [
+        2,
+        4
+      ],
+      "old_value": 5
+    },
+    {
+      "query": [
+        2,
+        7
+      ],
+      "value": 4,
+      "source": "old-witness",
+      "side": [
+        2
+      ],
+      "tree_edge": [
+        2,
+        4
+      ],
+      "old_value": 5
+    }
+  ],
+  "verified_by": "exhaustive"
+}

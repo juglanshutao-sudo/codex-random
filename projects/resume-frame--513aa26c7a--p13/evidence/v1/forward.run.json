@@ -1,0 +1,182 @@
+{
+  "format": "resume-frame/1",
+  "program": {
+    "handle": {
+      "body": {
+        "handle": {
+          "body": {
+            "add": [
+              {
+                "perform": [
+                  "ask",
+                  {
+                    "int": 1
+                  }
+                ]
+              },
+              {
+                "perform": [
+                  "tick",
+                  {
+                    "int": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "return": [
+            "v",
+            {
+              "add": [
+                {
+                  "var": "v"
+                },
+                {
+                  "int": 1
+                }
+              ]
+            }
+          ],
+          "ops": {
+            "tick": [
+              "n",
+              "t",
+              {
+                "resume": [
+                  "t",
+                  {
+                    "var": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "return": [
+        "v",
+        {
+          "add": [
+            {
+              "var": "v"
+            },
+            {
+              "int": 100
+            }
+          ]
+        }
+      ],
+      "ops": {
+        "ask": [
+          "a",
+          "outer",
+          {
+            "resume": [
+              "outer",
+              {
+                "int": 4
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "limit": 100000,
+  "result": {
+    "value": 107,
+    "trace": [
+      {
+        "event": "perform",
+        "op": "ask",
+        "path": "/handle/body/handle/body/add/0",
+        "arg": 1,
+        "handler": 1,
+        "handle": 1,
+        "captured": [
+          {
+            "id": 1,
+            "kind": "handler",
+            "path": ""
+          },
+          {
+            "id": 2,
+            "kind": "handler",
+            "path": "/handle/body"
+          },
+          {
+            "id": 3,
+            "kind": "add-left",
+            "path": "/handle/body/handle/body"
+          }
+        ]
+      },
+      {
+        "event": "resume",
+        "path": "/handle/ops/ask/2",
+        "value": 4,
+        "handle": 1,
+        "restored": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "event": "perform",
+        "op": "tick",
+        "path": "/handle/body/handle/body/add/1",
+        "arg": 2,
+        "handler": 2,
+        "handle": 2,
+        "captured": [
+          {
+            "id": 2,
+            "kind": "handler",
+            "path": "/handle/body"
+          },
+          {
+            "id": 7,
+            "kind": "add-right",
+            "path": "/handle/body/handle/body"
+          }
+        ]
+      },
+      {
+        "event": "resume",
+        "path": "/handle/body/handle/ops/tick/2",
+        "value": 2,
+        "handle": 2,
+        "restored": [
+          2,
+          7
+        ]
+      },
+      {
+        "event": "return",
+        "handler": 2,
+        "path": "/handle/body",
+        "value": 6
+      },
+      {
+        "event": "resume-return",
+        "path": "/handle/body/handle/ops/tick/2",
+        "value": 7,
+        "handle": 2
+      },
+      {
+        "event": "return",
+        "handler": 1,
+        "path": "",
+        "value": 7
+      },
+      {
+        "event": "resume-return",
+        "path": "/handle/ops/ask/2",
+        "value": 107,
+        "handle": 1
+      }
+    ],
+    "steps": 32
+  }
+}

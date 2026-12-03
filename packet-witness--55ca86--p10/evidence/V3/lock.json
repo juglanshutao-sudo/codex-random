@@ -1,0 +1,112 @@
+{
+  "routes": [
+    {
+      "key": "LRE",
+      "history": "LR",
+      "direction": "E",
+      "entry": 65,
+      "exit": 85,
+      "tipX": 98,
+      "tip": "E",
+      "windowX": 80,
+      "original": [
+        120,
+        33
+      ],
+      "window": "○",
+      "top": "R−",
+      "conflict": "T"
+    },
+    {
+      "key": "LRW",
+      "history": "LR",
+      "direction": "W",
+      "entry": 85,
+      "exit": 65,
+      "tipX": 52,
+      "tip": "W",
+      "windowX": 70,
+      "original": [
+        130,
+        33
+      ],
+      "window": "△",
+      "top": "R−",
+      "conflict": "K"
+    },
+    {
+      "key": "RLE",
+      "history": "RL",
+      "direction": "E",
+      "entry": 65,
+      "exit": 85,
+      "tipX": 98,
+      "tip": "E",
+      "windowX": 80,
+      "original": [
+        20,
+        33
+      ],
+      "window": "△",
+      "top": "L−",
+      "conflict": "K"
+    },
+    {
+      "key": "RLW",
+      "history": "RL",
+      "direction": "W",
+      "entry": 85,
+      "exit": 65,
+      "tipX": 52,
+      "tip": "W",
+      "windowX": 70,
+      "original": [
+        30,
+        33
+      ],
+      "window": "○",
+      "top": "L−",
+      "conflict": null
+    }
+  ],
+  "otherWitnesses": [
+    {
+      "observed": [
+        "○",
+        "E"
+      ],
+      "solutions": [
+        "LRE"
+      ]
+    },
+    {
+      "observed": [
+        "△",
+        "W"
+      ],
+      "solutions": [
+        "LRW"
+      ]
+    },
+    {
+      "observed": [
+        "△",
+        "E"
+      ],
+      "solutions": [
+        "RLE"
+      ]
+    },
+    {
+      "observed": [
+        "○",
+        "W"
+      ],
+      "solutions": [
+        "RLW"
+      ]
+    }
+  ],
+  "slotClearanceMM": 2,
+  "windowSideMarginMM": 2
+}

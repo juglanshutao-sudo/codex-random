@@ -1,0 +1,24 @@
+{
+  "format": "grove/1",
+  "ground": "ground",
+  "edges": [
+    {
+      "id": "s1",
+      "u": "ground",
+      "v": "s1",
+      "color": "B"
+    },
+    {
+      "id": "s2",
+      "u": "s1",
+      "v": "s2",
+      "color": "R"
+    },
+    {
+      "id": "s3",
+      "u": "s2",
+      "v": "s3",
+      "color": "B"
+    }
+  ]
+}

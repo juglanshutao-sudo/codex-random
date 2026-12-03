@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "scene": {
+    "name": "架旁多等一拍",
+    "tapes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "params": {
+      "mount": 3,
+      "unload": 2,
+      "seek": 1,
+      "read": 1,
+      "aging": 12
+    },
+    "jobs": [
+      {
+        "id": "J1",
+        "tape": "B",
+        "at": 0,
+        "pos": 2,
+        "size": 2,
+        "due": 17,
+        "order": 0
+      },
+      {
+        "id": "J2",
+        "tape": "B",
+        "at": 3,
+        "pos": 1,
+        "size": 2,
+        "due": 20,
+        "order": 1
+      },
+      {
+        "id": "J3",
+        "tape": "A",
+        "at": 10,
+        "pos": 0,
+        "size": 3,
+        "due": 27,
+        "order": 2
+      },
+      {
+        "id": "J4",
+        "tape": "C",
+        "at": 1,
+        "pos": 3,
+        "size": 2,
+        "due": 22,
+        "order": 3
+      },
+      {
+        "id": "J5",
+        "tape": "C",
+        "at": 8,
+        "pos": 2,
+        "size": 3,
+        "due": 21,
+        "order": 4
+      },
+      {
+        "id": "J6",
+        "tape": "A",
+        "at": 3,
+        "pos": 1,
+        "size": 1,
+        "due": 24,
+        "order": 5
+      }
+    ]
+  },
+  "actions": [
+    {
+      "t": 0,
+      "command": "mount D1 B"
+    },
+    {
+      "t": 0,
+      "command": "wait"
+    },
+    {
+      "t": 1,
+      "command": "wait"
+    },
+    {
+      "t": 3,
+      "command": "read D1 J1"
+    },
+    {
+      "t": 3,
+      "command": "mount D2 C"
+    },
+    {
+      "t": 3,
+      "command": "wait"
+    },
+    {
+      "t": 5,
+      "command": "wait"
+    },
+    {
+      "t": 6,
+      "command": "read D2 J4"
+    },
+    {
+      "t": 6,
+      "command": "wait"
+    },
+    {
+      "t": 7,
+      "command": "read D1 J2"
+    },
+    {
+      "t": 7,
+      "command": "wait"
+    },
+    {
+      "t": 8,
+      "command": "wait"
+    },
+    {
+      "t": 9,
+      "command": "wait"
+    },
+    {
+      "t": 10,
+      "command": "wait"
+    },
+    {
+      "t": 11,
+      "command": "unload D2"
+    },
+    {
+      "t": 11,
+      "command": "wait"
+    },
+    {
+      "t": 12,
+      "command": "wait"
+    },
+    {
+      "t": 13,
+      "command": "mount D2 A"
+    },
+    {
+      "t": 13,
+      "command": "wait"
+    },
+    {
+      "t": 16,
+      "command": "read D2 J6"
+    },
+    {
+      "t": 16,
+      "command": "unload D1"
+    },
+    {
+      "t": 16,
+      "command": "wait"
+    },
+    {
+      "t": 17,
+      "command": "wait"
+    },
+    {
+      "t": 18,
+      "command": "mount D1 C"
+    },
+    {
+      "t": 18,
+      "command": "read D2 J3"
+    },
+    {
+      "t": 18,
+      "command": "wait"
+    },
+    {
+      "t": 20,
+      "command": "wait"
+    },
+    {
+      "t": 21,
+      "command": "read D1 J5"
+    },
+    {
+      "t": 21,
+      "command": "wait"
+    },
+    {
+      "t": 22,
+      "command": "wait"
+    },
+    {
+      "t": 23,
+      "command": "wait"
+    }
+  ]
+}

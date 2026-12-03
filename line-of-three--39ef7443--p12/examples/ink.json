@@ -1,0 +1,80 @@
+{
+  "title": "Ink on paper",
+  "note": "A wet-film volume gauge for the print bench.",
+  "formula": "Area × wet film = volume",
+  "axes": {
+    "A": {
+      "name": "Printed area",
+      "unit": "m²",
+      "kind": "log",
+      "gain": 1,
+      "offset": 0,
+      "domain": [
+        1,
+        24
+      ]
+    },
+    "B": {
+      "name": "Wet film",
+      "unit": "µm",
+      "kind": "log",
+      "gain": 1,
+      "offset": 0,
+      "domain": [
+        2,
+        12
+      ]
+    },
+    "C": {
+      "name": "Wet volume",
+      "unit": "mL",
+      "kind": "log",
+      "gain": -1,
+      "offset": 0,
+      "domain": [
+        2,
+        200
+      ]
+    }
+  },
+  "paper_mm": [
+    210,
+    297
+  ],
+  "min_tick_mm": 1.25,
+  "contact_mm": [
+    0.35,
+    0.55
+  ],
+  "target_abs": 1,
+  "checks": [
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      24,
+      12
+    ]
+  ]
+}

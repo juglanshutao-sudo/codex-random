@@ -1,0 +1,74 @@
+{
+  "format": "dictionary-trail/1",
+  "policy": "strict",
+  "choices": {},
+  "limits": {
+    "depth": 24,
+    "nodes": 512
+  },
+  "tree": {
+    "path": "root",
+    "goal": "Eq(Pair(List(Int),List(Bool)))",
+    "matches": [
+      "eqPair"
+    ],
+    "instance": "eqPair",
+    "bindings": {
+      "?a": "List(Int)",
+      "?b": "List(Bool)"
+    },
+    "children": [
+      {
+        "path": "root.0",
+        "goal": "Eq(List(Int))",
+        "matches": [
+          "eqList"
+        ],
+        "instance": "eqList",
+        "bindings": {
+          "?a": "Int"
+        },
+        "children": [
+          {
+            "path": "root.0.0",
+            "goal": "Eq(Int)",
+            "matches": [
+              "eqInt"
+            ],
+            "instance": "eqInt",
+            "bindings": {},
+            "children": [],
+            "status": "proved"
+          }
+        ],
+        "status": "proved"
+      },
+      {
+        "path": "root.1",
+        "goal": "Eq(List(Bool))",
+        "matches": [
+          "eqList"
+        ],
+        "instance": "eqList",
+        "bindings": {
+          "?a": "Bool"
+        },
+        "children": [
+          {
+            "path": "root.1.0",
+            "goal": "Eq(Bool)",
+            "matches": [
+              "eqBool"
+            ],
+            "instance": "eqBool",
+            "bindings": {},
+            "children": [],
+            "status": "proved"
+          }
+        ],
+        "status": "proved"
+      }
+    ],
+    "status": "proved"
+  }
+}

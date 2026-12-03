@@ -1,0 +1,22 @@
+$ python mint.py play --save <temp>/game.json [stdin '4\nq\n']
+exit 0
+铸数棋 · 双人对局　输入数字落子，? N 查封锁，hint 查胜负，q 离开。
+轮到玩家 1。可选 1 2 3 4 5 6 7 8 9 10 11 12（1 为毒币）
+铸币> 轮到玩家 2。可选 1 2 3 5 6 7 9 10 11（1 为毒币）
+铸币>
+$ python mint.py play --save <temp>/game.json [stdin '']
+exit 1
+输入或文件错误：文件已存在：<temp>/game.json。请另选新路径，或用 --resume 续局。
+sha256 before and after refused new game: 0aefad7b76c66917a939854834c79a3b8b4030ef7520cd5c7e1da73170576dd9
+$ python mint.py play --resume <temp>/game.json --save <temp>/game.json [stdin '5\nq\n']
+exit 0
+铸数棋 · 双人对局　输入数字落子，? N 查封锁，hint 查胜负，q 离开。
+轮到玩家 2。可选 1 2 3 5 6 7 9 10 11（1 为毒币）
+铸币> 轮到玩家 1。可选 1 2 3 6 7 11（1 为毒币）
+铸币>
+$ python mint.py replay <temp>/game.json [stdin '']
+exit 0
+铸数棋 · 棋谱回放　M=12
+ 1. 玩家 1 → 4　新增封锁 4 8 12
+ 2. 玩家 2 → 5　新增封锁 5 9 10
+轮到玩家 1。可选 1 2 3 6 7 11（1 为毒币）

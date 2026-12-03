@@ -1,0 +1,79 @@
+→ preview
+{
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "cae9f6941ce63703b475fee1010ff3eb0b9803cedb041c1843f97a108e2f5f1a"
+  },
+  "selected": [
+    {
+      "original": "@LANTERN@",
+      "shared": "@I1@",
+      "generation": 0,
+      "name": "雾灯 /榆/"
+    },
+    {
+      "original": "@DRIFT@",
+      "shared": "@I2@",
+      "generation": 1,
+      "name": "浮简 /榆/"
+    },
+    {
+      "original": "@LEAF@",
+      "shared": "@I3@",
+      "generation": 2,
+      "name": "芦尺 /榆/"
+    }
+  ],
+  "explicit_private": [
+    "@POCKET@"
+  ],
+  "record_restrictions": {
+    "people": [
+      "@SEALED@"
+    ],
+    "families": []
+  },
+  "omitted": {
+    "other_records": 1
+  }
+}
+→ export
+{
+  "share": "/workspace/lab-dec02/kin-parcel--2a9598--p05/evidence/sample/share/tree.ged",
+  "private_audit": "/workspace/lab-dec02/kin-parcel--2a9598--p05/evidence/sample/private/audit.json",
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "cae9f6941ce63703b475fee1010ff3eb0b9803cedb041c1843f97a108e2f5f1a"
+  }
+}
+→ verify
+{
+  "people": 3,
+  "families": 2,
+  "membership_edges": 4,
+  "sha256": "cae9f6941ce63703b475fee1010ff3eb0b9803cedb041c1843f97a108e2f5f1a",
+  "audit_digest_matches": true
+}
+→ list
+[
+  {
+    "id": "@I1@",
+    "name": "雾灯 /榆/",
+    "restricted": false
+  },
+  {
+    "id": "@I2@",
+    "name": "浮简 /榆/",
+    "restricted": false
+  },
+  {
+    "id": "@I3@",
+    "name": "芦尺 /榆/",
+    "restricted": false
+  }
+]
+亲属只接收 /workspace/lab-dec02/kin-parcel--2a9598--p05/evidence/sample/share/tree.ged

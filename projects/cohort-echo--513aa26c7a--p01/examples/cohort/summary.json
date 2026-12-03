@@ -1,0 +1,193 @@
+{
+  "years": [
+    2010,
+    2011
+  ],
+  "gap": 1,
+  "window": [
+    23,
+    62
+  ],
+  "whipple": {
+    "2010": {
+      "window_population": 4000,
+      "preferred_population": 2080,
+      "index": 260.0
+    },
+    "2011": {
+      "window_population": 4000,
+      "preferred_population": 480,
+      "index": 60.0
+    }
+  },
+  "digit_profile": {
+    "2010": [
+      {
+        "digit": 0,
+        "count": 1040,
+        "share": 0.26
+      },
+      {
+        "digit": 1,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 2,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 3,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 4,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 5,
+        "count": 1040,
+        "share": 0.26
+      },
+      {
+        "digit": 6,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 7,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 8,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 9,
+        "count": 240,
+        "share": 0.06
+      }
+    ],
+    "2011": [
+      {
+        "digit": 0,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 1,
+        "count": 1040,
+        "share": 0.26
+      },
+      {
+        "digit": 2,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 3,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 4,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 5,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 6,
+        "count": 1040,
+        "share": 0.26
+      },
+      {
+        "digit": 7,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 8,
+        "count": 240,
+        "share": 0.06
+      },
+      {
+        "digit": 9,
+        "count": 240,
+        "share": 0.06
+      }
+    ]
+  },
+  "diagnosis": "cohort_locked",
+  "reason": "lower_residual_distance",
+  "scores": {
+    "age_distance": 1.281025230440697,
+    "birth_distance": 0.0,
+    "signal": 0.807655676825027
+  },
+  "signal_rms": {
+    "first": 0.807655676825027,
+    "second_at_same_age": 0.807655676825027,
+    "second_at_same_cohort": 0.807655676825027
+  },
+  "score_first_ages": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+  ],
+  "edges": {
+    "exiting_population_first": 60,
+    "entering_population_second": 60,
+    "exiting_cohorts": [
+      1948
+    ],
+    "entering_cohorts": [
+      1988
+    ]
+  },
+  "five_year_phase_overlap": false
+}

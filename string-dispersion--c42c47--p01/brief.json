@@ -1,0 +1,48 @@
+{
+  "slug": "string-dispersion",
+  "title": "弦模色散尺",
+  "category": "F",
+  "purpose": "给弹性波有限元学习者一个可量化的网格设计依据：同样数量的一维线性单元，质量矩阵怎样改变固有频率？",
+  "action": "固定弦长与波速，选网格和模态，扫一致质量占比，对照连续解；再给节点位置加入交替扰动。",
+  "mechanism": "直接装配固定两端的 P1 刚度 K、一致质量 M、逐单元行和质量 D，解 Kx=ω²[(1−a)D+aM]x。基线 a=0 与 1；待验 a=1/2 在均匀网格固定低阶模态抵消二阶相对频率误差。用非均匀网格及逼近网格极限的模态找失效边界。",
+  "io": "弦长 m、波速 m/s、单元数、节点、模态序号、混合权重 → Hz、带符号相对误差、跨网格观测阶、残差及原始 CSV。",
+  "related": [
+    "目录 spoke-fork--a83f6b--p04 与 registry/20261202-a83f6b/P04.json 从多阶频率反演简支梁的材料参数；此处材料已知，改变离散质量并测量本征频率偏差。",
+    "目录 projects/heat-compass--a77c75db--p02 研究二维扩散差分的角向时空截断误差；本项目使用广义质量本征方程并扰动网格。"
+  ],
+  "difficulties": [
+    "固定端必须先对完整单元作行和集总再消元，否则端点邻接质量发生变化。",
+    "高阶模态、过密网格舍入底噪和固定物理波数不同，误把模态比例固定会得到虚假的收敛阶。"
+  ],
+  "unknown": "半混合的低频优势在规则交替单元长度 h(1±ε) 上能保持到什么网格扰动、模态和误差量级？",
+  "validation": "独立闭式符号 ω²=(4c²/h²)sin²(θ/2)/(1−(2a/3)sin²(θ/2)) 对齐均匀装配；预设模态 2、N=12,24,48,96，比较两端方法约二阶和半混合约四阶，输出观测值与否证判据；加 ε=0.25、0.5 及高模态，保存反例或无反例范围。验证单位缩放和正定性。",
+  "requirements": "已确认本机 Python、NumPy、SciPy 可用，eigh 与闭式可各自运行；固定端、小振幅、均匀材料；无需硬件、外部样本。",
+  "value": "把省网格的低频改进与它可能失效的网格或模态区分开，研究价值取决于跨网格证据。",
+  "refs": [
+    {
+      "title": "Ainsworth & Wajid, Optimally blended spectral-finite element scheme",
+      "url": "https://strathprints.strath.ac.uk/28107/",
+      "read": "读作者机构库摘要中的一致/集总加权与低波数结论。",
+      "benchmark": "只复现 P1 半离散弦的频率阶，额外量化非均匀网格。"
+    },
+    {
+      "title": "Wess, Mass lumping for the wave equation",
+      "url": "https://markuswess.github.io/waves/explicit_methods/mass_lumping.html",
+      "read": "读线性一维单元质量项、梯形积分推导。",
+      "benchmark": "逐单元复核集总权重与一致矩阵的区别，导出可查矩阵。"
+    },
+    {
+      "title": "Langtangen, 1D wave equation with finite elements",
+      "url": "https://hplgit.github.io/num-methods-for-PDEs/doc/pub/web-INF5620/fem1D_project.html",
+      "read": "读 P1 组装及色散分析练习。",
+      "benchmark": "把其时空离散问题限定为半离散频率，避免掺杂时间步误差。"
+    }
+  ],
+  "backup": false,
+  "screened_coordination_commit": "d0028e90",
+  "pool": "research",
+  "slot": "P01",
+  "project_id": "20261202-c42c47b00d5e-P01",
+  "project_path": "string-dispersion--c42c47--p01",
+  "owner": "/root/p01"
+}

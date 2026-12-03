@@ -1,0 +1,20 @@
+test_disjoint_top_pairs (test_draw.DrawTest.test_disjoint_top_pairs) ... ok
+test_invalid_rankings_and_certificate (test_draw.DrawTest.test_invalid_rankings_and_certificate) ... ok
+test_named_example (test_draw.DrawTest.test_named_example) ... ok
+test_renaming_equivariance (test_draw.DrawTest.test_renaming_equivariance) ... ok
+test_symmetry_and_simultaneous_exits (test_draw.DrawTest.test_symmetry_and_simultaneous_exits) ... ok
+test_three_agent_profiles_have_no_rsd_trade (test_draw.DrawTest.test_three_agent_profiles_have_no_rsd_trade) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.043s
+
+OK
+{
+  "profiles": 13824,
+  "rsd_cycle": 2874,
+  "rsd_envy_failure": 9924,
+  "different_matrices": 10812,
+  "ps_cycle": 0,
+  "ps_envy_failure": 0
+}
+Census files identical

@@ -1,0 +1,17 @@
+索引页码校样
+隐式合并开启 · 接受 4 行 · 4 条诊断
+
+paper
+  \emph{4}  单页  L3
+  \textbf{2–8}  显式范围  L1, L4  [L1 → L4]
+  9  单页  L5
+
+需复核
+  L2 [syntax] 参数缺少右花括号
+    \indexentry{broken}{4
+  L3 [range-style] Inconsistent page encapsulator emph within range.
+    \indexentry{paper|emph}{4}
+  L4 [range-style] Range closing operator has an inconsistent encapsulator emph.
+    \indexentry{paper|)emph}{8}
+  L5 [orphan-close] Unmatched range closing operator ).
+    \indexentry{paper|)}{9}

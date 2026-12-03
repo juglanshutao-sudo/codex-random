@@ -1,0 +1,21 @@
+9e8b16102ca3f159  |  8/8 usable holdouts
+RMSE (m)  all controls 7.046  |  held out 10.695
+point    image x,y (px)         fit m      held m    training hull     status
+    7     1445.38,706.00      13.918      20.835    outside           ok
+    6     1534.62,635.50      10.395      15.865    outside           ok
+    8      918.75,1656.50      6.413       9.141    outside           ok
+    2      768.75,1725.00      4.673       7.507    outside           ok
+    5     1403.38,750.25       4.346       6.363    outside           ok
+    4     1884.12,873.25       2.741       5.184    outside           ok
+    3     1782.25,1091.25      1.917       4.114    outside           ok
+    1      835.25,1667.50      1.530       2.267    inside            ok
+Neighborhood radius 150 px  |  8/8 usable anchors
+point     held m    training hull     withheld point IDs    status
+    1     14.544    outside           1 2 8                 ok
+    2     11.148    outside           1 2                   ok
+    8     10.825    outside           1 8                   ok
+    7      8.223    outside           5 6 7                 ok
+    6      7.110    outside           6 7                   ok
+    4      5.184    outside           4                     ok
+    5      4.741    outside           5 7                   ok
+    3      4.114    outside           3                     ok

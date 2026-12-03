@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "machine": "clockj",
+  "status": "verified",
+  "manifest": "examples/input/list.xml",
+  "sources": [
+    {
+      "machine": "clockj",
+      "archive": "examples/input/clockj.zip"
+    },
+    {
+      "machine": "clock",
+      "archive": "examples/input/clock.zip"
+    }
+  ],
+  "ancestry": [
+    {
+      "machine": "clockj",
+      "relationship": "romof",
+      "source": "clock"
+    },
+    {
+      "machine": "clockj",
+      "relationship": "cloneof",
+      "source": "clock"
+    }
+  ],
+  "members": [
+    {
+      "name": "boot.u2",
+      "merge": [],
+      "expected": {
+        "size": 2628,
+        "crc": "69f8a30a",
+        "sha1": "040a0557a65b796a0342713e50f74b4e98e8cf21"
+      },
+      "name_mismatches": [],
+      "selected": {
+        "source_id": 0,
+        "machine": "clockj",
+        "archive": "examples/input/clockj.zip",
+        "ordinal": 0,
+        "member": "boot.u2",
+        "size": 2628,
+        "crc": "69f8a30a",
+        "sha1": "040a0557a65b796a0342713e50f74b4e98e8cf21"
+      },
+      "match": "name"
+    },
+    {
+      "name": "tiles-j.u4",
+      "merge": [
+        "tiles-p.u4"
+      ],
+      "expected": {
+        "size": 1332,
+        "crc": "da6a7443",
+        "sha1": "06ed6411d33fd6f52cc8afe57d1c6d4a7ea38ddc"
+      },
+      "name_mismatches": [],
+      "selected": {
+        "source_id": 1,
+        "machine": "clock",
+        "archive": "examples/input/clock.zip",
+        "ordinal": 0,
+        "member": "tiles-p.u4",
+        "size": 1332,
+        "crc": "da6a7443",
+        "sha1": "06ed6411d33fd6f52cc8afe57d1c6d4a7ea38ddc"
+      },
+      "match": "merge"
+    },
+    {
+      "name": "pattern.u8",
+      "merge": [
+        "pattern.u8"
+      ],
+      "expected": {
+        "size": 1645,
+        "crc": "a0db23cc",
+        "sha1": "72bddd846c3a184e496bf9a43f1fc62ad13f4a44"
+      },
+      "name_mismatches": [
+        {
+          "source_id": 0,
+          "machine": "clockj",
+          "archive": "examples/input/clockj.zip",
+          "ordinal": 1,
+          "member": "pattern.u8",
+          "size": 2628,
+          "crc": "8b36be22",
+          "sha1": "bc63063627bdf863b682741f27b4976b9eea634f"
+        }
+      ],
+      "selected": {
+        "source_id": 1,
+        "machine": "clock",
+        "archive": "examples/input/clock.zip",
+        "ordinal": 1,
+        "member": "blue-label.bin",
+        "size": 1645,
+        "crc": "a0db23cc",
+        "sha1": "72bddd846c3a184e496bf9a43f1fc62ad13f4a44"
+      },
+      "match": "content_alias"
+    }
+  ],
+  "blockers": [],
+  "mame_build": "fixture-1",
+  "source_scope": [
+    "clockj",
+    "clock"
+  ],
+  "device_refs_checked": [
+    "fixture_cpu"
+  ],
+  "archive": "clockj.zip",
+  "archive_sha256": "5326e6364c10ee750d3e65dcdfafd0fc527d28deb3f61bc2389b4b47be4d3d19"
+}

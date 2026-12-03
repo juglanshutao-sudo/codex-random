@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "kind": "pipe",
+      "entity": "RA",
+      "residual": 0.0,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "kind": "pipe",
+      "entity": "AT",
+      "residual": 0.0,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "kind": "pipe",
+      "entity": "RB",
+      "residual": 0.0,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "kind": "pipe",
+      "entity": "TB",
+      "residual": 0.0,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "kind": "fixed_head",
+      "entity": "R",
+      "residual": 0.0,
+      "unit": "m",
+      "passed": true
+    },
+    {
+      "kind": "mass",
+      "entity": "B",
+      "residual": 0.0,
+      "unit": "L/s",
+      "passed": true
+    },
+    {
+      "kind": "mass",
+      "entity": "A",
+      "residual": 0.0,
+      "unit": "L/s",
+      "passed": true
+    },
+    {
+      "kind": "mass",
+      "entity": "T",
+      "residual": 0.0,
+      "unit": "L/s",
+      "passed": true
+    },
+    {
+      "kind": "cycle",
+      "entity": "+RA +AT +TB -RB",
+      "residual": 0.0,
+      "unit": "m",
+      "passed": true
+    }
+  ]
+}

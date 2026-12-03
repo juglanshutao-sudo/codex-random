@@ -1,0 +1,58 @@
+{
+  "mode": "apply",
+  "changed": 3,
+  "unresolved": 0,
+  "counts": {
+    "unsupported_source": 1,
+    "bound": 2,
+    "mapped": 1,
+    "external": 1
+  },
+  "entries": [
+    {
+      "source_index": 0,
+      "name": "Scene",
+      "uuid": "71ef5bee-a5c6-4608-929e-670e1e3cc32b",
+      "kind": "scene",
+      "status": "unsupported_source"
+    },
+    {
+      "source_index": 1,
+      "name": "Amber card",
+      "uuid": "61e489dc-0458-475f-b5e8-91fc7fad4edc",
+      "kind": "image_source",
+      "pointer": "/sources/1/settings/file",
+      "old": "/tmp/obs07-test/old-media/prelude/title.png",
+      "status": "bound",
+      "new": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/amber/title.png"
+    },
+    {
+      "source_index": 2,
+      "name": "Teal card",
+      "uuid": "f4df624b-9ff2-4ee0-aa3e-62b490380d4d",
+      "kind": "image_source",
+      "pointer": "/sources/2/settings/file",
+      "old": "/tmp/obs07-test/old-media/outro/title.png",
+      "status": "bound",
+      "new": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/teal/title.png"
+    },
+    {
+      "source_index": 3,
+      "name": "Intro clip",
+      "uuid": "cfd64c45-4a09-4ba0-901e-eba05390d9ab",
+      "kind": "ffmpeg_source",
+      "pointer": "/sources/3/settings/local_file",
+      "old": "/tmp/obs07-test/old-media/motion/intro.mp4",
+      "attempted_mapping": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/clips/intro.mp4",
+      "status": "mapped",
+      "new": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/clips/intro.mp4"
+    },
+    {
+      "source_index": 4,
+      "name": "Network placeholder",
+      "uuid": "7cf3776a-5bed-4834-bc32-1579444e1e65",
+      "kind": "ffmpeg_source",
+      "status": "external"
+    }
+  ]
+}

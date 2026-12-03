@@ -1,0 +1,18 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport_desktop": [
+    1280,
+    900
+  ],
+  "viewport_mobile": [
+    390,
+    844
+  ],
+  "seed": "none; deterministic fixed levels",
+  "actions": [
+    "duet: rules open/Escape, B fails 0 vs 1, undo, keyboard A then B wins, next",
+    "counter: CBD → desktop 1280×900; export, reload, reset, reimport, replay frame 3/2, reject wrong signature atomically, DA wins",
+    "vigil: mobile 390×844, tap map C → 4 sink chips; AAEDC wins, burn gate passes; reset, hint C; no horizontal overflow"
+  ],
+  "page_errors": []
+}

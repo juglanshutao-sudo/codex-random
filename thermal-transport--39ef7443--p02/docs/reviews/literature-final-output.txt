@@ -1,0 +1,42 @@
+----------------------------------------------------------------------
+Ran 11 tests in 0.256s
+
+OK
+temperature 0.6 exact 0.15886910488091516 observed 0.15886910488091516 marginal L1 0.0
+temperature 0.13 exact 0.0004561157640564606 observed 0.0004561157640564602 marginal L1 0.0
+temperature 0.031 exact 9.78364269872631e-15 observed 9.783642698726317e-15 marginal L1 0.0
+{
+  "ratio": 0.3,
+  "lower": 1.3235567209844956,
+  "upper": 1.4838621862122678,
+  "width": 0.16030546522777223,
+  "scale": 4.48,
+  "entry_visits": 852,
+  "seconds": 0.0011512610000181667,
+  "candidates": [
+    {
+      "ratio": 0.001,
+      "budget": 17,
+      "lower": 1.0068176845699237,
+      "upper": 1.7071428571428575,
+      "passes": 48
+    },
+    {
+      "ratio": 0.03,
+      "budget": 17,
+      "lower": 1.2045303194722958,
+      "upper": 1.7071400812383601,
+      "passes": 48
+    },
+    {
+      "ratio": 0.3,
+      "budget": 16,
+      "lower": 1.3235567209844956,
+      "upper": 1.4838621862122678,
+      "passes": 46
+    }
+  ]
+}
+Two locations 1 unit apart; required cross mass 3e-6. Budget 64, interval [7.7786416197e-11,3e-06].
+Two locations 1 unit apart; required cross mass 3e-6. Budget 128, interval [1.8164846016e-10,3e-06].
+Two locations 1 unit apart; required cross mass 3e-6. Budget 512, interval [6.0127561263e-10,3e-06].

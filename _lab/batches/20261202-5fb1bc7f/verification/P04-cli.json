@@ -1,0 +1,14 @@
+{
+  "project": "P04",
+  "tested_commit": "49f707c9e3828c4d473888c24d01df0ab17a34b1",
+  "command": [
+    "python",
+    "ledger.py",
+    "solve",
+    "examples/pin.json",
+    "--out",
+    "demo"
+  ],
+  "exit": 0,
+  "stdout": "Robin 0.945246683 W，有限体积 0.94521533 W，收支差 -6.66e-16 W\ndemo\n"
+}

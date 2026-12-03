@@ -1,0 +1,54 @@
+{
+  "slot": "P08",
+  "name": "Boundary Twins",
+  "slug": "boundary-twins",
+  "category": "C",
+  "value": "需求",
+  "user": "校核从 BIM 输出的建筑热区模型的技术员",
+  "mechanism": "解析 gbXML 房间和 Surface 邻接声明、各房间壳面共面多边形，在几何容差内比较重合面积和房间归属；辨别缺邻、错邻与部分覆盖。",
+  "input_output": "gbXML、长度/共面容差 → 边界面 ID、声明与几何侧房间、残余面积及歧义报告。",
+  "novelty": "室内/建筑热几何关系在索引中无同机制；差异在面域覆盖与声明的双向核对。",
+  "technical_challenges": [
+    "单位及法向，独立坐标平面投影、近共面但不相交",
+    "整面、分片面、退化或多重候选避免误报为完整内部边界"
+  ],
+  "largest_uncertainty": "部分模型没有足够的空间壳几何，只能给出无法核实并保留声明。",
+  "acceptance": "官方 gbXML 几何案例并加一个已知错邻/漏邻变体；倒序顶点和单位转换保留结果；只接触边不得判共面重合面积。",
+  "conditions": "离线 XML；明确支持的多边形和容差，需要标签几何才能做双向判断。",
+  "need": {
+    "observed": "gbXML 组织定义并发布建筑几何交付测试；Honeybee 的邻面求解依赖实际相接几何。",
+    "inference": "可以在能耗仿真前定位内表面错作外表面的输入错误。",
+    "primary_source": "https://gbxml.org/TestCases_for_GreenBuildingXML_gbXML.html",
+    "access_date": "2026-12-02 UTC"
+  },
+  "references": [
+    {
+      "name": "gbXML geometry benchmark test cases",
+      "url": "https://gbxml.org/TestCases_for_GreenBuildingXML_gbXML.html",
+      "observed": "查看公开案例与测试资源列表。",
+      "benchmark": "选至少一项真实公开几何核对，保存出处。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "gbXML schemas SpaceBoundary",
+      "url": "https://github.com/GreenBuildingXML/gbXML_Schemas/blob/master/GreenBuildingXML_Ver6.01.xsd",
+      "observed": "查阅 SpaceBoundary、PlanarGeometry、surfaceIdRef 和 oppositeIdRef。",
+      "benchmark": "保留源 Surface/Space 标识。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "Honeybee Room geometry and adjacency",
+      "url": "https://www.ladybug.tools/honeybee-core/docs/honeybee.room.html",
+      "observed": "选读 Room 几何和邻接方法，容差影响闭合与方向检查。",
+      "benchmark": "统一单位，说明面域与容差。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "EnergyPlus Thermal Zone Description Geometry",
+      "url": "https://bigladdersoftware.com/epx/docs/24-1/input-output-reference/group-thermal-zone-description-geometry.html",
+      "observed": "查看热区边界建模和对象定义。",
+      "benchmark": "输出能辨别内部、外部以及无法核实的情况。",
+      "access": "document or source inspection; no local run claimed"
+    }
+  ]
+}

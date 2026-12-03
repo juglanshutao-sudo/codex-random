@@ -1,0 +1,8 @@
+prefix editor match CLI ['Cole, Park, Singh 2024', 'Cole, Park, Singh, Wu 2024'] PANDOC ['Cole, Park, Singh 2024', 'Cole, Park, Singh, Wu 2024']
+prefix suffix match CLI ['Cole et al. 2024a', 'Cole et al. 2024b'] PANDOC ['Cole et al. 2024a', 'Cole et al. 2024b']
+revised [{'id': 'a', 'edited': [], 'before': 'Cole, Park, Singh 2024', 'after': 'Cole et al. 2024a', 'label_changed': True}, {'id': 'b', 'edited': ['author'], 'before': 'Cole, Park, Singh, Wu 2024', 'after': 'Cole et al. 2024b', 'label_changed': True}]
+initial editor match CLI ['J. Cole 2024a', 'J. Cole 2024b'] PANDOC ['J. Cole 2024a', 'J. Cole 2024b']
+initial suffix match CLI ['Cole 2024a', 'Cole 2024b'] PANDOC ['Cole 2024a', 'Cole 2024b']
+standard editor match CLI ['J. Cole 2024', 'M. Cole 2024'] PANDOC ['J. Cole 2024', 'M. Cole 2024']
+standard suffix match CLI ['Cole 2024a', 'Cole 2024b'] PANDOC ['Cole 2024a', 'Cole 2024b']
+unknown ID exit 2 lens: unknown citation ID 'absent'

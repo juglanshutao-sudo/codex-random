@@ -1,0 +1,40 @@
+{
+  "format": "chamber-arrows/branch-proof/1",
+  "id": "keyhole",
+  "prefix": [
+    [
+      6,
+      5,
+      6
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  "board": "B##.#W###..####.",
+  "side": "W",
+  "move": [
+    5,
+    9,
+    5
+  ],
+  "win": true,
+  "plies": 1,
+  "continuation": {
+    "board": "B##.#####W.####.",
+    "side": "B",
+    "win": false,
+    "plies": 0,
+    "line": [],
+    "alternatives": [],
+    "nodes": {
+      "BB##.#####W.####.": {
+        "win": false,
+        "choices": []
+      }
+    },
+    "examined": 1
+  }
+}

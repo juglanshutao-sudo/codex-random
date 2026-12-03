@@ -1,0 +1,45 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] tmx-stitches--ad33--p06
+stitches.py c1e0cb4fe98e51b254e415a5b3b3637500fddabbc97bc4348e81d8fc2bf9f403
+$ python -B -m unittest discover -s tests -v
+exit 0 test_atomic_output_and_input_preservation (test_stitches.CliTests.test_atomic_output_and_input_preservation) ... ok
+test_csv_json_and_clean_directory (test_stitches.CliTests.test_csv_json_and_clean_directory) ... ok
+test_invalid_rules (test_stitches.CliTests.test_invalid_rules) ... ok
+test_allowed_overlapping_ranges (test_stitches.InlineTests.test_allowed_overlapping_ranges) ... ok
+test_counts_and_type_direction (test_stitches.InlineTests.test_counts_and_type_direction) ... ok
+test_explicit_type_change (test_stitches.InlineTests.test_explicit_type_change) ... ok
+test_invalid_structure (test_stitches.InlineTests.test_invalid_structure) ... ok
+test_lang_selection_and_all (test_stitches.InlineTests.test_lang_selection_and_all) ... ok
+test_local_defects (test_stitches.InlineTests.test_local_defects) ... ok
+test_missing_and_duplicate_variants (test_stitches.InlineTests.test_missing_and_duplicate_variants) ... ok
+test_nested_subflow_and_scope (test_stitches.InlineTests.test_nested_subflow_and_scope) ... ok
+test_numeric_identity_and_hi (test_stitches.InlineTests.test_numeric_identity_and_hi) ... ok
+test_parcel_acceptance (test_stitches.InlineTests.test_parcel_acceptance) ... ok
+test_target_rule_does_not_relax_local_checks (test_stitches.InlineTests.test_target_rule_does_not_relax_local_checks) ... ok
+test_uncertainty_is_scoped (test_stitches.InlineTests.test_uncertainty_is_scoped) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.260s
+
+OK
+$ python -B stitches.py examples/parcel.tmx
+exit 0 
+dispatch-17 fr pass []
+dispatch-17 de defect [('unclosed-bpt', 'target', ['seg/bpt[2]'])]
+dispatch-18 fr review [('unanchored', 'source', ['seg/ph[1]']), ('unanchored', 'target', ['seg/ph[1]'])]
+dispatch-18 de review [('unanchored', 'source', ['seg/ph[1]']), ('unanchored', 'target', ['seg/ph[1]'])]
+$ python -B stitches.py examples/lights.tmx --rules examples/fr-rules.json
+exit 0 
+lamp-31 fr difference [('missing-anchor', None, None), ('extra-anchor', None, None), ('missing-anchor', None, None)]
+lamp-32 fr pass []
+lamp-33 fr difference [('reused-x', 'target', ['seg/ph[1]', 'seg/ph[2]']), ('extra-anchor', None, None)]
+$ python -B stitches.py examples/parcel.tmx --target fr --format csv -o /tmp/tmpqivbgqq5/parcel.csv
+exit 0 
+CSV [('dispatch-17', 'pass'), ('dispatch-18', 'review')]
+$ python -B stitches.py /tmp/tmpqivbgqq5/check.tmx
+exit 0 
+tooltip fr pass []
+open fr defect [('unclosed-bpt', 'target', ['seg/bpt[1]'])]
+open de pass []
+$ python -B stitches.py /tmp/tmpqivbgqq5/check.tmx -o /tmp/tmpqivbgqq5/old
+exit 2 TMX 审计失败：no element found: line 10, column 15
+retained previous audit

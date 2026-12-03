@@ -1,0 +1,4 @@
+linear permit : Parcel -o Signed;
+linear box : Parcel;
+goal Signed;
+proof (app permit box);

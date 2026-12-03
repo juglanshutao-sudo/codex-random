@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-88ba674b-P03",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P03",
+  "title": "Pattern Race Odds · 重叠硬币串的胜率",
+  "category": "F",
+  "path": "pattern-race-odds--88ba674b--p03",
+  "owner": "/root/p03",
+  "core_mechanism": "状态保存已读串末尾能匹配任一目标前缀的最长部分；对有理偏币解吸收概率和等待步数，用独立共享串仿真及公平币 Conway 重叠公式交叉检查。",
+  "summary": "在同一串抛币中，两种图案谁先出现及什么时候分出结果均可精确计算。",
+  "user_action": "挑选两种等长硬币串并改变正面概率，找出单串等待时间无法预测胜负的配对。",
+  "inputs_outputs": "两种 H/T 模式、正面概率、种子 → 有理胜率、单串均值、胜率矩阵、循环或预测失败证书。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "77296caf459ff455b81b147a6d1e2ab24b8b637d",
+  "run": "python -B race.py HHTT HTHH --horizon 12",
+  "demo": "data/matrices.md",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P03-literature.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P03-literature.md",
+    "../_lab/batches/20261202-88ba674b/reviews/P03-methods.md",
+    "../_lab/batches/20261202-88ba674b/reviews/P03-replication.md"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "keywords": [
+    "模式竞争",
+    "吸收链",
+    "精确概率"
+  ]
+}

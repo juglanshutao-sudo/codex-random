@@ -1,0 +1,17 @@
+001 OK      {"op":"write","key":"A","value":"A0"}  {"address": [0, 0]}
+002 OK      {"op":"write","key":"B","value":"B0"}  {"address": [0, 1]}
+003 OK      {"op":"write","key":"C","value":"C0"}  {"address": [0, 2]}
+004 OK      {"op":"write","key":"D","value":"D0"}  {"address": [0, 3]}
+005 OK      {"op":"write","key":"E","value":"E0"}  {"address": [1, 0]}
+006 OK      {"op":"write","key":"F","value":"F0"}  {"address": [1, 1]}
+007 OK      {"op":"write","key":"G","value":"G0"}  {"address": [1, 2]}
+008 OK      {"op":"write","key":"H","value":"H0"}  {"address": [1, 3]}
+009 OK      {"op":"write","key":"A","value":"A1"}  {"address": [2, 0]}
+010 OK      {"op":"write","key":"E","value":"E1"}  {"address": [2, 1]}
+011 OK      {"op":"write","key":"F","value":"F1"}  {"address": [2, 2]}
+012 OK      {"op":"write","key":"G","value":"G1"}  {"address": [2, 3]}
+013 OK      {"op":"clean"}  {"victim": 1, "moves": [{"key": "H", "from": [1, 3], "to": [3, 0]}]}
+014 OK      {"op":"read","key":"H"}  {"found": true, "address": [3, 0], "value": "H0"}
+015 OK      {"op":"trim","key":"A"}  {"removed": [2, 0]}
+016 OK      {"op":"read","key":"A"}  {"found": false, "address": null, "value": null}
+greedy  host=12  copied=1  physical=13  WA=1.083  resets=1  refused=0

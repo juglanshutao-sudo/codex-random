@@ -1,0 +1,15 @@
+PASS 1 24 attackers, 12 defenders, 1 king
+PASS 2 ordinary active capture and original board untouched
+PASS 3 one mover captures in two directions
+PASS 4 moving into the sandwich is legal
+PASS 5 throne may be crossed but only king may rest there
+PASS 6 occupied throne protects defender and armed king anchors capture
+PASS 7 empty throne and corner are hostile, ordinary edge is neutral
+PASS 8 near throne three sides suffice; ordinary interior needs four
+PASS 9 edge king needs sole remaining white and three attackers
+PASS 10 all defenders enclosed, gap stays open, outside defender prevents award
+PASS 11 only the king may occupy corners; noncorner board edge remains live
+PASS 12 immobility is loss independently of ring or king capture
+PASS 13 threefold uses same actor and full placement
+PASS 14 replay validates legality, terminal history, and version
+14 rule groups passed.

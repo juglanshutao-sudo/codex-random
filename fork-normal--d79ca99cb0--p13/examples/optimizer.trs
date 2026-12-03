@@ -1,0 +1,5 @@
+# Two routes to compiling zero inside a boxing operation.
+fold: compile(box(zero)) -> literal(zero)
+unbox: box(zero) -> zero
+emit: compile(zero) -> imm(zero)
+lower: imm(?n) -> literal(?n)

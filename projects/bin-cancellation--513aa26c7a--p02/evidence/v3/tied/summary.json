@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "edges": [
+    "0",
+    "1"
+  ],
+  "scores": {
+    "fine": "0",
+    "coarse": "0",
+    "cancelled": "0",
+    "brier": "1/4",
+    "n": 100,
+    "events": 50
+  },
+  "binning": {
+    "width": null,
+    "edges": null,
+    "quantiles": 4,
+    "quantile_rule": "nearest"
+  },
+  "null_reps": 0,
+  "seed": 20261202,
+  "quantile_balance": {
+    "requested_bins": 4,
+    "occupied_bins": 1,
+    "missing_bins": 3,
+    "max_possible_bins": 1,
+    "target_count": "25",
+    "max_abs_count_gap": "75",
+    "equal_counts_possible": false
+  }
+}

@@ -1,0 +1,234 @@
+{
+ "sha256": "4f9c9eadb511f21ec4f769db568bec2792b8247575286603ad023b2723ea2d94",
+ "document": {
+  "format": "strip-break/1",
+  "batch": "异常批次 · 复位上载与零载通道",
+  "members": {
+   "MD-01": {
+    "id": "MD-01",
+    "direction": "MD",
+    "method": "Analytic bench",
+    "x_unit": "mm",
+    "y_unit": "N",
+    "width_mm": 15.0,
+    "span_mm": 180.0,
+    "thickness_mm": null,
+    "grammage_g_m2": 80.0,
+    "speed_mm_min": 20.0,
+    "temp_c": 23.0,
+    "rh_pct": 50.0,
+    "observation": "模拟试验记录：样点 7 观察到断裂；随后夹头复位并再次上载。",
+    "x_mode": "force-extension",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.3,
+      3.0
+     ],
+     [
+      1.1,
+      11.0
+     ],
+     [
+      3.0,
+      30.0
+     ],
+     [
+      3.1,
+      30.0
+     ],
+     [
+      3.4,
+      15.0
+     ],
+     [
+      3.7,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.8,
+      40.0
+     ]
+    ],
+    "review": {
+     "status": "accept",
+     "start": 1,
+     "stop": 7,
+     "fracture": 7,
+     "reason": "",
+     "note": "依据模拟断裂观察选用首次加载，保留样点 8、9 的复位和再加载。"
+    }
+   },
+   "MD-02": {
+    "id": "MD-02",
+    "direction": "MD",
+    "method": "Analytic bench",
+    "x_unit": "um",
+    "y_unit": "mN",
+    "width_mm": 15.0,
+    "span_mm": 180.0,
+    "thickness_mm": null,
+    "grammage_g_m2": 80.0,
+    "speed_mm_min": 20.0,
+    "temp_c": 23.0,
+    "rh_pct": 50.0,
+    "observation": "模拟试验记录：位移通道运行，载荷全程为零；复查传感器并重测。",
+    "x_mode": "force-extension",
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      400.0,
+      0.0
+     ],
+     [
+      1400.0,
+      0.0
+     ],
+     [
+      3000.0,
+      0.0
+     ],
+     [
+      4000.0,
+      0.0
+     ]
+    ],
+    "review": {
+     "status": "reject",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "载荷通道无响应",
+     "note": "现场记录显示夹头运行，检查载荷通道后重测。"
+    }
+   },
+   "CD-01": {
+    "id": "CD-01",
+    "direction": "CD",
+    "method": "Analytic bench",
+    "x_unit": "mm",
+    "y_unit": "N",
+    "width_mm": 15.0,
+    "span_mm": 180.0,
+    "thickness_mm": null,
+    "grammage_g_m2": 80.0,
+    "speed_mm_min": 20.0,
+    "temp_c": 23.0,
+    "rh_pct": 50.0,
+    "observation": "模拟记录含预载段，起算样点 2。",
+    "x_mode": "force-extension",
+    "points": [
+     [
+      -0.1,
+      0.5
+     ],
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.5,
+      10.0
+     ],
+     [
+      3.7,
+      16.0
+     ],
+     [
+      5.1,
+      19.0
+     ],
+     [
+      5.8,
+      1.0
+     ]
+    ],
+    "review": {
+     "status": "accept",
+     "start": 2,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": "依据模拟预载记录从 1 N 起算。"
+    }
+   }
+  },
+  "history": [
+   {
+    "revision": 1,
+    "id": "MD-01",
+    "before": {
+     "status": "pending",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": ""
+    },
+    "after": {
+     "status": "accept",
+     "start": 1,
+     "stop": 7,
+     "fracture": 7,
+     "reason": "",
+     "note": "依据模拟断裂观察选用首次加载，保留样点 8、9 的复位和再加载。"
+    }
+   },
+   {
+    "revision": 2,
+    "id": "MD-02",
+    "before": {
+     "status": "pending",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": ""
+    },
+    "after": {
+     "status": "reject",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "载荷通道无响应",
+     "note": "现场记录显示夹头运行，检查载荷通道后重测。"
+    }
+   },
+   {
+    "revision": 3,
+    "id": "CD-01",
+    "before": {
+     "status": "pending",
+     "start": 1,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": ""
+    },
+    "after": {
+     "status": "accept",
+     "start": 2,
+     "stop": null,
+     "fracture": null,
+     "reason": "",
+     "note": "依据模拟预载记录从 1 N 起算。"
+    }
+   }
+  ],
+  "source": "人工构造的故障复核演练，涵盖位移回程后二次加载、全零载荷通道和有预载的正常试条；现场观察文字为演练设定。",
+  "input_sha256": {
+   "specimens.csv": "93f80ebb64877d244127cce37e312a0ee667e06048eecad8ecc25636d36f737d",
+   "curves.csv": "25322e81efc879166dd6361e32a514e59dc48ab60c9be524314faab37859924e"
+  }
+ }
+}

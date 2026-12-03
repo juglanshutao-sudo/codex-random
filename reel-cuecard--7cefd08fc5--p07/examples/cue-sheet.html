@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>After the Last Train</title><style>*{box-sizing:border-box}html{color:#192429;background:#e6e8e3;font:16px/1.45 "Inter",Arial,sans-serif}body{margin:0}main{max-width:1060px;margin:auto;padding:0 42px 60px}nav{display:flex;align-items:center;gap:16px;padding:23px 0 17px;border-bottom:3px solid #18282f;font-size:21px;font-weight:750;letter-spacing:-.04em}nav span{font:12px/1.2 monospace;letter-spacing:.04em;color:#3b515c;border-left:1px solid #768286;padding-left:16px}
+form{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;padding:18px 0 4px}.field{min-width:0}.field>label:first-of-type{display:block;font-size:12px;font-weight:750;margin-bottom:5px}.field>input{max-width:100%;border:1px solid #829490;background:#fafbf7;border-radius:2px;height:36px;padding:6px 8px}.field small,td small,.stats small{display:block;color:#4b5a60;font-size:12px}.field small,.check{margin-top:5px}.check{display:flex;gap:5px;align-items:center;font-size:12px}.actions{display:flex;gap:5px;margin-top:22px}button{border:1px solid #7b8b88;border-radius:2px;background:transparent;padding:8px 12px;color:#1d343e;font:650 13px/18px Arial,sans-serif;cursor:pointer}button:first-child{color:white;background:#173c51;border-color:#173c51}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1974ab;outline-offset:2px}#state{font-size:12px;margin:5px 0 15px;color:#42545c}article,body:has(main>.sheethead) main{background:#fffef8;border:1px solid #b6bdb6;padding:26px 30px;box-shadow:0 3px 12px #22332910}article:empty{display:none}.sheethead{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font:700 11px/1.4 monospace;color:#385463;margin:0 0 6px}h1{font:normal clamp(32px,4vw,52px)/1.03 "Baskervville",Georgia,serif;letter-spacing:-.04em;margin:0}.identity,.trace p,.reel header p{font-family:monospace;overflow-wrap:anywhere}.identity{color:#617073;font-size:11px;margin:8px 0 0}.stats{text-align:right;flex:none}.stats b{font:700 23px/1.4 monospace}.subline{border-block:1px solid #acb4ad;margin:18px 0;padding:7px 0;font:12px/1.5 monospace}
+.reel{margin:20px 0 26px}.reel header{display:flex;gap:14px;align-items:center;margin:0 0 9px}.reel-no{display:grid;align-content:center;justify-items:center;background:#203c47;color:white;font:700 9px/1.1 monospace;letter-spacing:.12em;width:53px;min-height:48px;flex:none}.reel-no strong{font-size:25px;line-height:1.05;letter-spacing:-.05em}.reel h2,aside h2{margin:0;font:normal 24px/1.2 Georgia,serif}.reel header p{margin:3px 0 0;font-size:12px;color:#4b5a60}table{border-collapse:collapse;width:100%;table-layout:fixed}th{text-align:left;border-block:1px solid #aeb8b6;background:#eef1ec;color:#42545c;font-size:11px}th:first-child{width:29%}th:nth-child(2){width:21%}th:nth-child(3){width:21%}th:nth-child(4){width:15%}td,th{padding:7px 8px;vertical-align:top;overflow-wrap:anywhere}td{border-bottom:1px solid #d8ded7;font:14px/1.4 monospace}td b{font-size:15px}td small{font-family:Arial,sans-serif}td.clock{color:#174d62;font-weight:bold}summary{cursor:pointer;color:#315867;font:12px/1.6 Arial,sans-serif}.trace{margin:5px 0}.trace p,td details p{font-size:12px;margin:4px 0}.trace summary{color:#536166}aside{border-left:4px solid #a55c29;background:#f7efe3;padding:13px 15px;margin-top:20px}aside h2{font-size:20px;color:#6a391b}aside ul{padding-left:17px;margin:6px 0;font-size:13px}
+@media screen and (max-width:700px){main{padding:0 12px 26px}nav{padding-top:14px}form{gap:8px 12px}.field,.field>input{width:100%}.actions{margin-top:3px}.sheethead{align-items:flex-start;flex-wrap:wrap}.stats{text-align:left;display:flex;gap:12px;align-items:center}.stats b{font-size:16px}article,body:has(main>.sheethead) main{padding:16px 13px}th{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid #aeb8b6;padding:5px 0}td{border:0;min-width:0;padding:3px 4px}td::before{content:attr(data-col);display:block;font:10px/1.4 Arial,sans-serif;color:#526369}td[data-col="Marker"]{grid-column:1/-1}td[data-col="Marker"] b,td[data-col="Marker"] small{display:inline;margin-right:8px}td[data-col="Marker"]::before,td[data-col="Cue details"]::before{display:none}.reel{margin-bottom:18px}.reel header{gap:10px}}
+@media print{html,body{background:white;color:black}main,article,body:has(main>.sheethead) main{margin:0;padding:0;max-width:none;box-shadow:none;border:0}nav,form,#state,td:last-child,th:last-child,.trace{display:none}.reel{break-inside:auto}.reel header,tr,aside{break-inside:avoid}.reel header{break-after:avoid}.reel-no{background:white;color:black;border:1px solid black}table{table-layout:auto}.sheethead{margin-top:0}thead{display:table-header-group}h1{font-size:30px}@page{size:A4;margin:12mm}}
+.previous{align-self:flex-start;max-width:100%}.previous summary{padding:4px 0;font-weight:700}.previous label{display:block;font-size:12px;margin:4px 0}.previous[open] input{max-width:235px}.editions{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.editions div{border-left:3px solid #68818b;padding-left:10px;min-width:0}.editions b{font-size:12px}.editions p{margin:3px 0;font-family:Georgia,serif}.editions small{display:block;font:11px/1.35 monospace;overflow-wrap:anywhere}.comparison th:first-child{width:18%}.comparison th:nth-child(4){width:15%}.comparison td[data-col="Evidence"]{font:12px/1.45 Arial,sans-serif;color:#42545c}.location+.location{border-top:1px dashed #acb4ad;padding-top:4px;margin-top:4px}.location b{font-size:14px}.diff b{font:700 13px/1.5 Arial,sans-serif}.ambiguous,.unverified{color:#81411f;background:#fbf1df}.moved,.changed{color:#174d62}
+@media screen and (max-width:700px){.previous[open] input{max-width:100%}.editions{grid-template-columns:1fr}.comparison td[data-col="Evidence"]{grid-column:1/-1}.comparison td[data-col="Change"]{grid-column:1/-1}.comparison td[data-col="Change"] b,.comparison td[data-col="Change"] small{display:inline;margin-right:8px}}
+@media print{.comparison td:last-child,.comparison th:last-child{display:table-cell}.comparison th{width:auto!important}.editions{break-inside:avoid}.comparison td{font-size:11px}}
+@media print{.comparison{table-layout:fixed}.comparison th:first-child{width:17%!important}.comparison th:nth-child(2),.comparison th:nth-child(3){width:22%!important}.comparison th:nth-child(4){width:16%!important}.comparison td,.comparison th{padding:5px}.comparison .diff b{white-space:nowrap;font-size:11px}.comparison small{font-size:10px}}
+</style><body><main><div class="sheethead"><div><p class="eyebrow">Projection cue sheet</p><h1>After the Last Train</h1>
+<p class="identity">urn:uuid:06000000-0000-4000-8000-000000000001</p></div><div class="stats"><b>00:00:20</b><small>2 reels · 5 cues</small></div></div>
+<p class="subline">First frame &nbsp; <b>23:59:53</b></p>
+<section class="reel"><header><div class="reel-no">REEL <strong>01</strong></div>
+<div><h2>Departure</h2><p>In 00:00:00 &nbsp; / &nbsp; Length 00:00:10</p></div></header>
+<table><thead><tr><th>Marker</th><th>Composition</th><th>Show clock</th><th>Source unit</th><th>Cue details</th></tr></thead><tbody><tr>
+<td data-col="Marker"><b>FFOC</b><small>First content</small></td>
+<td data-col="Composition">00:00:00</td>
+<td data-col="Show clock" class="clock">23:59:53<small> </small></td>
+<td data-col="Source unit">36</td>
+<td data-col="Cue details"><details><summary>Inspect</summary><p>Standard scope<br>Marker unit 0 · origin 0 · rate 24<br>Reel +0 s</p></details></td>
+</tr></tbody></table>
+<details class="trace"><summary>Reel source and trim</summary><p>Reel urn:uuid:07000000-0000-4000-8000-000000000001<br>Picture urn:uuid:09000000-0000-4000-8000-000000000001<br>
+240 units from Duration, source in 36, native length 300, edit rate 24.</p></details></section><section class="reel"><header><div class="reel-no">REEL <strong>02</strong></div>
+<div><h2>Terminus</h2><p>In 00:00:10 &nbsp; / &nbsp; Length 00:00:10</p></div></header>
+<table><thead><tr><th>Marker</th><th>Composition</th><th>Show clock</th><th>Source unit</th><th>Cue details</th></tr></thead><tbody><tr>
+<td data-col="Marker"><b>FFEC</b><small>End credits begin</small></td>
+<td data-col="Composition">00:00:12</td>
+<td data-col="Show clock" class="clock">00:00:05<small> +1 day</small></td>
+<td data-col="Source unit">168</td>
+<td data-col="Cue details"><details><summary>Inspect</summary><p>Standard scope<br>Marker unit 48 · origin 0 · rate 24<br>Reel +2 s</p></details></td>
+</tr><tr>
+<td data-col="Marker"><b>LIGHTS</b><small>House lights to half</small></td>
+<td data-col="Composition">00:00:13</td>
+<td data-col="Show clock" class="clock">00:00:06<small> +1 day</small></td>
+<td data-col="Source unit">192</td>
+<td data-col="Cue details"><details><summary>Inspect</summary><p>urn:booth:house<br>Marker unit 72 · origin 0 · rate 24<br>Reel +3 s</p></details></td>
+</tr><tr>
+<td data-col="Marker"><b>FFMC</b><small>Moving credits begin</small></td>
+<td data-col="Composition">00:00:13.500</td>
+<td data-col="Show clock" class="clock">00:00:06.500<small> +1 day</small></td>
+<td data-col="Source unit">204</td>
+<td data-col="Cue details"><details><summary>Inspect</summary><p>Standard scope<br>Marker unit 84 · origin 0 · rate 24<br>Reel +7/2 s</p></details></td>
+</tr><tr>
+<td data-col="Marker"><b>LFOC</b><small>Last content</small></td>
+<td data-col="Composition">00:00:19.958</td>
+<td data-col="Show clock" class="clock">00:00:12.958<small> +1 day</small></td>
+<td data-col="Source unit">359</td>
+<td data-col="Cue details"><details><summary>Inspect</summary><p>Standard scope<br>Marker unit 239 · origin 0 · rate 24<br>Reel +239/24 s</p></details></td>
+</tr></tbody></table>
+<details class="trace"><summary>Reel source and trim</summary><p>Reel urn:uuid:07000000-0000-4000-8000-000000000002<br>Picture urn:uuid:09000000-0000-4000-8000-000000000002<br>
+240 units from IntrinsicDuration - EntryPoint, source in 120, native length 360, edit rate 24.</p></details></section>
+<aside><h2>Check before show</h2><ul><li><b>Reel 2</b> &nbsp;Picture Duration absent. Using IntrinsicDuration minus EntryPoint (ST 429-7 fallback).</li></ul></aside></main></body></html>

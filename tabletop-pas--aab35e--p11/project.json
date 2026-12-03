@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P11",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P11",
+  "category": "A",
+  "name": "交班",
+  "title": "交班",
+  "path": "tabletop-pas--aab35e--p11",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "两人共用一支铅笔，按六段舞谱交接。静音舞台并排显示当前拍位与纸谱动作起拍。",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "evidence/v3/paper-practice.pdf",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "双人舞谱",
+    "静音跟拍",
+    "共握",
+    "桌面排练"
+  ],
+  "owner": "/root/p11",
+  "evidence": [
+    "evidence/v3/guide-short.png",
+    "docs/delivery.md"
+  ]
+}

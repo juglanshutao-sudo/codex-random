@@ -1,0 +1,267 @@
+{
+  "seed": 1741,
+  "exhaustive_trees": 108,
+  "random_trees": 400,
+  "legal_layouts": 1388,
+  "width_comparisons": 6096,
+  "sha256": "f1af42d97147a75bd5ea1e4372b8f898f226d02b16344dd01ec8ce9fb374f7c0",
+  "reimported_widths_per_example": 60,
+  "changes": {
+    "closing-suffix": [
+      [
+        1,
+        "args",
+        null,
+        "break"
+      ],
+      [
+        7,
+        "args",
+        "break",
+        "flat"
+      ]
+    ],
+    "report-call": [
+      [
+        1,
+        "print-call",
+        null,
+        "break"
+      ],
+      [
+        1,
+        "json-args",
+        null,
+        "break"
+      ],
+      [
+        49,
+        "json-args",
+        "break",
+        "flat"
+      ],
+      [
+        54,
+        "print-call",
+        "break",
+        "flat"
+      ],
+      [
+        54,
+        "json-args",
+        "flat",
+        "flat*"
+      ]
+    ],
+    "nested-list": [
+      [
+        1,
+        "rows",
+        null,
+        "break"
+      ],
+      [
+        1,
+        "first",
+        null,
+        "break"
+      ],
+      [
+        1,
+        "second",
+        null,
+        "break"
+      ],
+      [
+        12,
+        "first",
+        "break",
+        "flat"
+      ],
+      [
+        13,
+        "second",
+        "break",
+        "flat"
+      ],
+      [
+        24,
+        "rows",
+        "break",
+        "flat"
+      ],
+      [
+        24,
+        "first",
+        "flat",
+        "flat*"
+      ],
+      [
+        24,
+        "second",
+        "flat",
+        "flat*"
+      ]
+    ]
+  },
+  "boundaries": {
+    "empty": {
+      "width": 1,
+      "text": "",
+      "groups": [],
+      "overflows": []
+    },
+    "inner-hardline": {
+      "width": 9,
+      "text": "a\nb",
+      "groups": [
+        {
+          "source": "#",
+          "path": "#",
+          "mode": "break",
+          "inherited": false,
+          "line": 1,
+          "column": 1,
+          "remaining": 9,
+          "witness": {
+            "fits": false,
+            "reason": "hardline",
+            "source": "#/doc/items/1",
+            "scope": "group",
+            "column": 2
+          }
+        }
+      ],
+      "overflows": []
+    },
+    "long-atom": {
+      "width": 3,
+      "text": "longword",
+      "groups": [
+        {
+          "source": "#",
+          "path": "#",
+          "mode": "break",
+          "inherited": false,
+          "line": 1,
+          "column": 1,
+          "remaining": 3,
+          "witness": {
+            "fits": false,
+            "reason": "overflow",
+            "source": "#/doc",
+            "scope": "group",
+            "column": 4,
+            "token_offset": 3,
+            "token_start": 1
+          }
+        }
+      ],
+      "overflows": [
+        {
+          "source": "#/doc",
+          "kind": "atom",
+          "line": 1,
+          "start_column": 1,
+          "end_column": 8,
+          "first_over": 4,
+          "intrinsic": true
+        }
+      ]
+    },
+    "context-overflow": {
+      "width": 3,
+      "text": "aabb",
+      "groups": [],
+      "overflows": [
+        {
+          "source": "#/items/1",
+          "kind": "atom",
+          "line": 1,
+          "start_column": 3,
+          "end_column": 4,
+          "first_over": 4,
+          "intrinsic": false
+        }
+      ]
+    },
+    "indent-overflow": {
+      "width": 3,
+      "text": "\n     x",
+      "groups": [],
+      "overflows": [
+        {
+          "source": "#/doc/items/0",
+          "kind": "indent",
+          "line": 2,
+          "start_column": 1,
+          "end_column": 5,
+          "first_over": 4,
+          "intrinsic": true
+        },
+        {
+          "source": "#/doc/items/1",
+          "kind": "atom",
+          "line": 2,
+          "start_column": 6,
+          "end_column": 6,
+          "first_over": 6,
+          "intrinsic": false
+        }
+      ]
+    },
+    "past-end": {
+      "width": 3,
+      "text": "longword",
+      "groups": [
+        {
+          "source": "#/items/1",
+          "path": "#/items/1",
+          "mode": "break",
+          "inherited": false,
+          "line": 1,
+          "column": 9,
+          "remaining": -5,
+          "witness": {
+            "fits": false,
+            "reason": "already_overfull",
+            "column": 9,
+            "scope": "prefix"
+          }
+        }
+      ],
+      "overflows": [
+        {
+          "source": "#/items/0",
+          "kind": "atom",
+          "line": 1,
+          "start_column": 1,
+          "end_column": 8,
+          "first_over": 4,
+          "intrinsic": true
+        }
+      ]
+    },
+    "softline-empty": {
+      "width": 2,
+      "text": "ab",
+      "groups": [
+        {
+          "source": "#",
+          "path": "#",
+          "mode": "flat",
+          "inherited": false,
+          "line": 1,
+          "column": 1,
+          "remaining": 2,
+          "witness": {
+            "fits": true,
+            "reason": "end",
+            "column": 3
+          }
+        }
+      ],
+      "overflows": []
+    }
+  }
+}

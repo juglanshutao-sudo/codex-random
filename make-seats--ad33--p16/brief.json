@@ -1,0 +1,60 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P16",
+    "slot": "P16",
+    "owner": "/root/p16",
+    "name": "构建作业席",
+    "category": "G",
+    "claim_event_id": "ad33-claim-de2e23798-P16",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1284,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "构建作业席 · 接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+    "main_user_action": "任务描述和 make 管道，运行并检查受全局并发约束的执行及事件记录",
+    "core_mechanism": "接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+    "inputs_outputs": "任务描述和 make 管道→受全局并发约束的执行及事件记录",
+    "distinct_from_related_projects": [
+      "不同于独立线程池，和父 make 与兄弟进程共用预算"
+    ],
+    "project_path": "make-seats--ad33--p16",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.003482+00:00"
+  },
+  "research": {
+    "slug": "make-fifo-job-client",
+    "title": "遵守 GNU Make 全局并发上限的批处理执行器",
+    "status": "拟选",
+    "purpose": "构建脚本需要并行执行多个独立的生成命令，同时与外层 make 及其他递归构建共享并发额度，避免单个配方重复占满机器。",
+    "mechanism": "实现 POSIX GNU Make 4.4+ 命名 FIFO jobserver 客户端，读取 MAKEFLAGS 中生效的认证参数。第一份工作使用配方已有的隐式槽位，额外子进程取得单字节令牌后才启动，结束后原样归还。独立调用可显式设置本地并发度。",
+    "io": "输入逐行 argv 数组和继承的构建环境，直接启动进程；输出每项退出状态、汇总退出码和可选的领取/归还事件。",
+    "difficulties": [
+      "等待新令牌的同时必须回收已经退出的孩子。所有竞争者都在等待令牌时，仍应能用释放的隐式槽继续工作。",
+      "令牌在取得、创建子进程、子进程退出或收到终止请求之间须有唯一归属。启动失败也要原样归还；隐式槽永不写入 FIFO。"
+    ],
+    "risk": "时序偶然正确掩盖死锁或令牌泄漏。以控制管道给工作进程设置屏障，在领取后、启动失败和正常回收时分别观察计数；明确可处理的终止方式为正常退出及可捕获信号。",
+    "validation_conditions": "Linux 或其他 POSIX 环境、GNU Make 4.4+，显式使用 FIFO jobserver。两条配方各自启动执行器，另用预填不同字节的私有 FIFO 验证字节守恒。",
+    "validation_method": "以 make -j3 同时执行两组工作，用带文件锁的计数器逐次测量活跃叶进程，设置可达三路并发的屏障并检查峰值恰为 3。再注入不存在的程序、非零退出、SIGTERM，比较私有 FIFO 初末字节多重集，并以超时发现死锁。",
+    "value": "外层 make 可以直接调用成品，验证要同时体现并发限额、实际并行与终止后的资源归还。",
+    "demand": "Cargo 的构建脚本继承一个作业槽，需要额外 CPU 时应与 jobserver 协调；Ninja 在 POSIX 上已接入 Make 的 FIFO 协议。",
+    "references": [
+      [
+        "GNU Make 手册源稿",
+        "https://raw.githubusercontent.com/mirror/make/master/doc/make.texi",
+        "按 POSIX Jobserver 条目实现隐式槽、认证和同字节归还语义。"
+      ],
+      [
+        "Ninja 手册",
+        "https://ninja-build.org/manual.html",
+        "采用其 POSIX FIFO 兼容范围，区分 Make 4.4+ 的 FIFO 与旧式描述符对。"
+      ],
+      [
+        "Cargo 构建脚本与 jobserver",
+        "https://doc.rust-lang.org/cargo/reference/build-scripts.html#jobserver",
+        "参考构建脚本继承单个槽位并申请额外并发的调用方式设计兄弟配方。"
+      ]
+    ]
+  }
+}

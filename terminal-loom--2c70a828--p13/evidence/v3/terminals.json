@@ -1,0 +1,154 @@
+{
+  "terms": [
+    {
+      "term": "vt100",
+      "cap": "cup",
+      "args": [
+        2,
+        9
+      ],
+      "expanded": "1b5b333b313048243c353e",
+      "tput": "1b5b333b313048",
+      "events": 8,
+      "all_bytes_located": 11
+    },
+    {
+      "term": "linux",
+      "cap": "cup",
+      "args": [
+        37,
+        41
+      ],
+      "expanded": "1b5b33383b343248",
+      "tput": "1b5b33383b343248",
+      "events": 8,
+      "all_bytes_located": 8
+    },
+    {
+      "term": "screen-256color",
+      "cap": "setaf",
+      "args": [
+        196
+      ],
+      "expanded": "1b5b33383b353b3139366d",
+      "tput": "1b5b33383b353b3139366d",
+      "events": 15,
+      "all_bytes_located": 11
+    },
+    {
+      "term": "xterm-256color",
+      "cap": "setaf",
+      "args": [
+        7
+      ],
+      "expanded": "1b5b33376d",
+      "tput": "1b5b33376d",
+      "events": 12,
+      "all_bytes_located": 5
+    },
+    {
+      "term": "xterm-256color",
+      "cap": "setaf",
+      "args": [
+        8
+      ],
+      "expanded": "1b5b39306d",
+      "tput": "1b5b39306d",
+      "events": 18,
+      "all_bytes_located": 5
+    },
+    {
+      "term": "xterm-256color",
+      "cap": "setaf",
+      "args": [
+        16
+      ],
+      "expanded": "1b5b33383b353b31366d",
+      "tput": "1b5b33383b353b31366d",
+      "events": 15,
+      "all_bytes_located": 10
+    }
+  ],
+  "color7_vs_16": {
+    "first_route_divergence": {
+      "kind": "branch",
+      "left": {
+        "offset": 13,
+        "source": "2574",
+        "op": "t",
+        "before": [
+          1
+        ],
+        "after": [],
+        "emitted": "",
+        "next": 15,
+        "output_start": 2,
+        "output_end": 2
+      },
+      "right": {
+        "offset": 13,
+        "source": "2574",
+        "op": "t",
+        "before": [
+          0
+        ],
+        "after": [],
+        "emitted": "",
+        "next": 23,
+        "output_start": 2,
+        "output_end": 2
+      }
+    },
+    "first_output_difference": 3,
+    "left_length": 5,
+    "right_length": 10,
+    "left_producer": {
+      "index": 3,
+      "hex": "37",
+      "instruction": {
+        "offset": 19,
+        "source": "2564",
+        "op": "format",
+        "before": [
+          7
+        ],
+        "after": [],
+        "emitted": "37",
+        "next": 21,
+        "output_start": 3,
+        "output_end": 4
+      },
+      "branch_route": [
+        [
+          13,
+          15
+        ]
+      ]
+    },
+    "right_producer": {
+      "index": 3,
+      "hex": "38",
+      "instruction": {
+        "offset": 49,
+        "source": "33383b353b",
+        "op": "literal",
+        "before": [],
+        "after": [],
+        "emitted": "33383b353b",
+        "next": 54,
+        "output_start": 2,
+        "output_end": 7
+      },
+      "branch_route": [
+        [
+          13,
+          23
+        ],
+        [
+          33,
+          49
+        ]
+      ]
+    }
+  }
+}

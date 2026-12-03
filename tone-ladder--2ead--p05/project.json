@@ -1,0 +1,28 @@
+{
+  "slot": "P05",
+  "title": "墨阶回正",
+  "slug": "tone-ladder",
+  "category": "C",
+  "owner": "/root/p05",
+  "directory": "tone-ladder--2ead--p05",
+  "status": "完成并通过独立复验",
+  "entry": "python tone.py examples/baseline.csv --target examples/target.csv --reprint examples/reprint.csv --out build/proof",
+  "mechanism": "Per-sheet Murray–Davies conversion, weighted isotonic fit, interval inversion and paired reprint verification",
+  "evidence": [
+    "reviews/independent.md",
+    "evidence/v3-tests.txt",
+    "evidence/v3-cli.txt",
+    "evidence/v3-example/sensitivity.csv",
+    "evidence/v3-reference/run.json",
+    "docs/stages.md"
+  ],
+  "limits": "Single ink. Paired reprint and sheet-omission demonstrations use synthetic readings. CGATS TR006 is published characterization data with derived luminance density; no physical press validation.",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P05",
+  "version": "V3",
+  "run": "python tone.py examples/baseline.csv --target examples/target.csv --out first-run",
+  "demo": "evidence/v3-cli.txt",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "Per-sheet Murray–Davies conversion, weighted isotonic fit, interval inversion and paired reprint verification"
+}

@@ -1,0 +1,101 @@
+{
+  "source_file_sha256": "8b3660e135006dcb70ba1e9325837f5a60dd01f7a6554f0b97cb4f5164c813fe",
+  "v1_commit": "137e4cb9649344ee1f22071e40b4a9a67d0b7687",
+  "v1_calibration_frames": 4090,
+  "v3_calibration_frames": 396680,
+  "v1_rms_cut": 77.25346784806754,
+  "v3_rms_cut": 77.12243912034364,
+  "kept_counts": [
+    218,
+    218
+  ],
+  "changed_channel_mask_indices": [],
+  "dm_comparisons": [
+    {
+      "dm": 0.0,
+      "v1_peak": 91,
+      "v3_peak": 91,
+      "v1_metric": 30.317135747515565,
+      "v3_metric": 34.815810872788866,
+      "v1_valid": 86446650,
+      "v3_valid": 86446650
+    },
+    {
+      "dm": 20.0,
+      "v1_peak": 80,
+      "v3_peak": 80,
+      "v1_metric": 119.95906903273215,
+      "v3_metric": 124.41891956147704,
+      "v1_valid": 86446650,
+      "v3_valid": 86446650
+    },
+    {
+      "dm": 26.8644275665,
+      "v1_peak": 77,
+      "v3_peak": 77,
+      "v1_metric": 178.84137196359518,
+      "v3_metric": 189.8864673482407,
+      "v1_valid": 86446650,
+      "v3_valid": 86446650
+    },
+    {
+      "dm": 34.0,
+      "v1_peak": 73,
+      "v3_peak": 73,
+      "v1_metric": 96.67960973127937,
+      "v3_metric": 103.1802281236559,
+      "v1_valid": 86446650,
+      "v3_valid": 86446650
+    }
+  ],
+  "v1_archive_correlation": 0.9551788636651304,
+  "v3_archive_correlation": 0.9557934138344487,
+  "final-alias": {
+    "spectra": 8192,
+    "real_input": "alias.fil",
+    "good_channels": 8,
+    "metrics": {
+      "dm": 0.0,
+      "peak_bin": 1,
+      "off_rms": 4.965068306494546e-17,
+      "peak_over_off_rms": null,
+      "valid": 65536,
+      "halves": [
+        {
+          "peak_bin": 1,
+          "off_rms": 2.482534153247273e-17,
+          "peak_over_off_rms": null
+        },
+        {
+          "peak_bin": 1,
+          "off_rms": 2.482534153247273e-17,
+          "peak_over_off_rms": null
+        }
+      ]
+    }
+  },
+  "final-alias-noise": {
+    "spectra": 8192,
+    "real_input": "alias_noise.fil",
+    "good_channels": 8,
+    "metrics": {
+      "dm": 0.0,
+      "peak_bin": 1,
+      "off_rms": 0.005756558348043707,
+      "peak_over_off_rms": 620.2100697278229,
+      "valid": 65536,
+      "halves": [
+        {
+          "peak_bin": 1,
+          "off_rms": 0.004775232232769825,
+          "peak_over_off_rms": 739.0169124499922
+        },
+        {
+          "peak_bin": 1,
+          "off_rms": 0.008696857441333507,
+          "peak_over_off_rms": 415.566544788011
+        }
+      ]
+    }
+  }
+}

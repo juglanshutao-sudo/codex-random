@@ -1,0 +1,200 @@
+[
+  {
+    "name": "Residue Loom",
+    "slug": "residue-loom",
+    "category": "F",
+    "selection": "primary",
+    "goal": "离线比较有遮挡干涉相位图各自可识别的区域与错圈传播。",
+    "user": "成像实验人员与信号处理学生",
+    "mechanism": "给定 wrapped-radian 二维数组、mask、独立于真值的像素置信度，排可靠度最大生成森林，在各分量独立积分。对非树边输出闭环的整圈失配及高残差地图。",
+    "io": "二维相位/置信度/掩膜 JSON → 解缠相位、分量 ID、圈数证书、条件误差表",
+    "difficulties": "树上逐行传播会将一处错圈传至大片区域；掩膜断开的各分量有独立的 2π 整数自由度。",
+    "uncertainty": "置信度尺度误校准会强化错误边。",
+    "hypothesis": "在指定噪声条带 + 孔洞集合上，加权森林相对固定顺序森林降低分量对齐后相差整圈的像素比例。",
+    "baseline": "固定 BFS 森林（相同掩膜及锚点）；另列无噪声连续栅格 sanity。",
+    "preregistered_plan": "主实验格尺寸 48×48，平滑斜坡+曲面；10 种子×2噪声级×3掩膜。对齐按每个分量整数圈偏移的中位数，不把高噪边从测试集合移除；记录配对差值、中位数和负例。补测权重反转、超 π 邻接与断开的岛。若配对差中位数不优则不支持。",
+    "conditions": "Python CPU，合成真值和单独生成的观测置信度；不需实物。",
+    "observed_reference_date_utc": "2026-12-02",
+    "references": [
+      {
+        "url": "https://scikit-image.org/docs/stable/auto_examples/filters/plot_phase_unwrap.html",
+        "observation": "skimage 示例实际读取 mask 切断斜坡及 wrap_around，启发独立分量对齐。其周期边界较广。"
+      },
+      {
+        "url": "https://numpy.org/doc/stable/reference/generated/numpy.unwrap.html",
+        "observation": "NumPy unwrap API 实际读取沿单轴的周期补偿规则。作为干净 1D 校核和顺序误差传播对照。"
+      },
+      {
+        "url": "https://web.stanford.edu/group/radar/softwareandlinks/sw/snaphu/",
+        "observation": "SNAPHU 官方项目说明与参考论文列表实际读取。其统计代价、网络流优化面向 SAR；本题集中于局部环证书，没有模型等价性。"
+      }
+    ],
+    "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+    "value": "研究；候选阶段没有实验结果"
+  },
+  {
+    "name": "Abel Rim",
+    "slug": "abel-rim",
+    "category": "F",
+    "selection": "primary",
+    "goal": "估计线积分投影中薄圆壳的径向密度、双层分辨力与噪声增益。",
+    "user": "轴对称发射成像研究人员",
+    "mechanism": "同心环带与视线的弦长生成前向矩阵，对比外向内回代与一阶差分 Tikhonov。以相同投影和观测噪声重建、回投和记录丢失的双峰。",
+    "io": "径向投影或合成参数 → 径向剖面、残差、误差与双峰可辨曲线",
+    "difficulties": "噪声放大与真实尖峰衰减竞争；避免真值与重建共用离散化导致逆犯罪。",
+    "uncertainty": "中等平滑改善整体误差时可能已消掉可辨结构。",
+    "hypothesis": "预先指定噪声下，差分正则化相对回代降低光滑壳的径向 RMSE，但过强正则化降低近间距双壳可辨率。",
+    "baseline": "逐层回代；无噪声均匀实心圆柱解析投影校准，前向生成用高倍率细网格或解析弦长。",
+    "preregistered_plan": "固定 32/64 格、两种薄壳宽度和 2/4/8 格双壳间距，0/1/5% 独立投影噪声×20种子；在分析前用 ||A||、||D|| 正规化固定 λ，报告完整扫描与主点。双峰用预定峰距与谷深阈值；两子假设分别接受/反驳。",
+    "conditions": "CPU Python（可选 NumPy）；模型仅轴对称，输入投影范围闭合。",
+    "observed_reference_date_utc": "2026-12-02",
+    "references": [
+      {
+        "url": "https://github.com/PyAbel/PyAbel/blob/master/abel/transform.py",
+        "observation": "阅读 PyAbel transform 方法选择源码文档，观察其多种基函数/前处理；本题只处理径向投影、专注可分辨率。"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20720732/",
+        "observation": "阅读 Dasch 论文摘要，onion peeling 与不同 Abel 方法的噪声响应为对照。"
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16799677/",
+        "observation": "阅读 Daun 等人的 Tikhonov 论文摘要，包括加噪重建及采样间距比较；本题报告双壳可辨失败区。"
+      }
+    ],
+    "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+    "value": "研究；候选阶段没有实验结果"
+  },
+  {
+    "name": "Duct Quarter",
+    "slug": "duct-quarter",
+    "category": "F",
+    "selection": "primary",
+    "goal": "比较无耗管道突变与带中段的压力反射，预测截面和长度公差何时破坏匹配带。",
+    "user": "工程声学与波动课程实验者",
+    "mechanism": "以声压/体积速度为状态，阻抗为ρc/S。由均匀中段的复传输矩阵求反射、反向核算透射功率，搜索设计频点处相连的阈值带。",
+    "io": "各段截面/声速/密度/设计频率/公差 → 逐频反射功率、能量守恒与匹配带边缘",
+    "difficulties": "不能以压强透射振幅代替功率；阈值带被扫频边界截断时标注删失。",
+    "uncertainty": "改善设计频点能否同时保住容差下整个目标带。",
+    "hypothesis": "无耗单一平面模中，几何平均截面及四分之一波长中段在 f0 消除设计反射；在相同长度误差下大阻抗比的连续匹配带更窄。",
+    "baseline": "直连突变及同长度但中段面积算术平均，另以双界面干涉公式交叉核对矩阵解。",
+    "preregistered_plan": "面积比 2/4/9/16，长度误差−10/−5/0/5/10%，面积误差±10%；在 0.1–1.9 f0 扫频并二分阈值，预定 |R|²≤0.05，报告所有结果。f0 残差>1e−10、能量守恒失败或预定顺序反例均单独标注。",
+    "conditions": "CPU Python 标准库复数；仅限平面波、无耗、无流、理想接头，未验证真实管路。",
+    "observed_reference_date_utc": "2026-12-02",
+    "references": [
+      {
+        "url": "https://ecs.syr.edu/faculty/zigunov/teaching/MAE600_Acoustics/files/06%20-%20Surface%20Reflection%20and%20Transmission.pdf",
+        "observation": "阅读课程中直管面积突变与体积速度，校对特性阻抗。"
+      },
+      {
+        "url": "https://ntrs.nasa.gov/api/citations/20140017344/downloads/20140017344.pdf",
+        "observation": "阅读 NASA 技术报告的几何平均阻抗层与四分之一波长条件；映射到同介质不同面积。"
+      },
+      {
+        "url": "https://essay.utwente.nl/fileshare/file/80945/harmsen2018bsc.pdf",
+        "observation": "阅读附录 C 的传输矩阵与零反射条件。聚焦尺寸公差下的带宽，并离线交叉验证。"
+      }
+    ],
+    "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+    "value": "研究；候选阶段没有实验结果"
+  },
+  {
+    "name": "Fin Tip Ledger",
+    "slug": "fin-tip-ledger",
+    "category": "F",
+    "selection": "primary",
+    "goal": "验证短翅片尖端换热边界近似对基底热流的误差以及细化网格能否掩盖模型误差。",
+    "user": "传热设计与建模课程研究人员",
+    "mechanism": "恒截面侧面对流翅片，Robin 尖端解析解与保守体积平衡独立实现，对比实际长度绝热解与 L+A/P 修正长度解。将边界模型误差与空间离散误差分别导出。",
+    "io": "长径、导热、侧面对流、尖端对流、网格 → 温度剖面、基底热流 W、能量平衡、近似误差",
+    "difficulties": "半单元边界热阻与侧面热损守恒；端部换热系数与侧面不同时修正长度存在系统偏差。",
+    "uncertainty": "只知道小横向 Bi 数时，修正长度预测何时超过 1% 热流误差。",
+    "hypothesis": "h_tip=h_side 且低横向 Bi 时修正长度比按真实长度绝热更接近解析 Robin 热流；当 h_tip=0 时修正可过估并输给原绝热。",
+    "baseline": "Robin 精确解为基准；有限体积解检验，两个明确近似作对照。",
+    "preregistered_plan": "mL={0.2,0.5,1,2,4}、Bi=h_side A/(kP)={0.001,0.01,0.05}、h_tip/h_side={0,0.25,1,4}；N=16,32,64,128。检查收支平衡、网格误差及参数扫描，给出最坏参数和超过1%区域；无普遍改进必须给反例。",
+    "conditions": "CPU Python 标准库三对角求解；仅稳态一维模型、定系数、无接触热阻或辐射。",
+    "observed_reference_date_utc": "2026-12-02",
+    "references": [
+      {
+        "url": "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/6/1810/files/2024/04/AHTTv600.pdf",
+        "observation": "阅读 A Heat Transfer Textbook 6th 第四章尖部换热与无量纲群，校对 Robin 边界。"
+      },
+      {
+        "url": "https://courses.washington.edu/mengr503/Fins_Incropera.pdf",
+        "observation": "阅读教材修正长度以及矩形/圆针翅片取值，作为工程近似基线。"
+      },
+      {
+        "url": "https://experts.umn.edu/en/publications/analytically-determined-fin-tip-heat-transfer-coefficients/",
+        "observation": "阅读原研究摘要中尖端与侧面换热系数的差异及耦合，限定本题参数扫描只能代表给定系数的一维模型。"
+      }
+    ],
+    "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+    "value": "研究；候选阶段没有实验结果"
+  },
+  {
+    "name": "Spectrum Splice",
+    "slug": "spectrum-splice",
+    "category": "F",
+    "selection": "reserve",
+    "goal": "研究不同采样窗口下，允许拒绝判定能否减少周期别名误报。",
+    "user": "处理不规则测量的时间序列研究者",
+    "mechanism": "在不均匀采样上拟合正弦+常数，分块留出验证前两候选频率；差距不足即输出歧义，绘制频谱窗口。",
+    "io": "时间/观测值/可选误差 → 候选周期、分块损失、歧义与覆盖风险曲线",
+    "difficulties": "有规律的采样间隙造成真实混叠；调节拒绝阈值会改变回答覆盖率。",
+    "uncertainty": "长间隔内两个候选都能预测，难以作出判定。",
+    "hypothesis": "在同等有效答复比例下分块验证比只看谱峰高差有更低错别名率。",
+    "baseline": "同样候选频率与网格下以全样本最高峰和谱峰差拒绝为基线。",
+    "preregistered_plan": "三种采样模式（整日/抖动/季节性停顿）、三种 SNR、各20种子；偏移容忍 1/T，公布接受/拒绝和条件错误率，覆盖率固定约75%；无改善或完全整日采样退化则标明。",
+    "conditions": "Python CPU 最小二乘；可用 NumPy；不要求天文实测。",
+    "observed_reference_date_utc": "2026-12-02",
+    "references": [
+      {
+        "url": "https://docs.astropy.org/en/stable/timeseries/lombscargle.html",
+        "observation": "Astropy LombScargle 官方教程已查阅，可作频率单位、别名与周期网格基准。"
+      },
+      {
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.lombscargle.html",
+        "observation": "SciPy lombscargle 文档已查阅，浮动均值与角频率参数供实现核对。"
+      },
+      {
+        "url": "https://arxiv.org/abs/1703.09824",
+        "observation": "VanderPlas 原论文摘要已读，关注估计器的适用假设和周期解释。"
+      }
+    ],
+    "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+    "value": "研究；候选阶段没有实验结果"
+  },
+  {
+    "name": "Stokes Compass",
+    "slug": "stokes-compass",
+    "category": "F",
+    "selection": "reserve",
+    "goal": "比较偏振片分析角与有限消光比条件下 I/Q/U 反演的噪声与方向性。",
+    "user": "光学计量学生",
+    "mechanism": "将各分析角的线性分析器写入 3 列观测矩阵，估计 I/Q/U并计算奇异角组、协方差预测和蒙特卡洛偏差。",
+    "io": "分析角、平行/垂直透射率、噪声 → 可识别性、预测/实测不确定性、误差椭圆数据",
+    "difficulties": "消光不足会缩小 Q/U 灵敏度；偏振度与方位是非线性量，零偏振时方位无意义。",
+    "uncertainty": "在读出噪声与固定总曝光条件下，等隔三角相对聚簇角组的表现以及光子噪声下的外推限制。",
+    "hypothesis": "相同曝光与高斯读噪下，0/60/120°组的 Q/U 最坏方向方差低于0/10/20°，在降低消光比时两组均退化。",
+    "baseline": "理想无噪几何公式与三重角解；重复/共线分析角列为不可识别。",
+    "preregistered_plan": "固定曝光、旋转真值 0..165°、三种消光比、20批×200 噪声重画，同样随机种子，同报经验与线性预测；检查零偏振、奇异角组。",
+    "conditions": "CPU Python，合成强度，不估计圆偏振。",
+    "observed_reference_date_utc": "2026-12-02",
+    "references": [
+      {
+        "url": "https://hst-docs.stsci.edu/acsihb/chapter-6-polarimetry-coronagraphy-prism-and-grism-spectroscopy/6-1-polarimetry",
+        "observation": "实际读取 HST ACS 三个偏振器和 Stokes I/Q/U 工作流。"
+      },
+      {
+        "url": "https://doi.org/10.1364/AO.58.004277",
+        "observation": "Optimum angles for a full-Stokes scanning polarimeter 论文索引摘要，采用条件数判断角组。本题仅测线偏振，方法覆盖范围不同。"
+      },
+      {
+        "url": "https://www.mpe.mpg.de/853179/IlhamNasiroglu_PhD-Thesis2012.pdf",
+        "observation": "阅读仪器博士论文中分析器强度与三未知量线性反演式。"
+      }
+    ],
+    "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+    "value": "研究；候选阶段没有实验结果"
+  }
+]

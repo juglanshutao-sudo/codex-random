@@ -1,0 +1,31 @@
+canonical 14 states | lalr 13 states | 26 LR(1) items
+canonical: 0 conflict cells
+lalr: 2 conflict cells
+  state 6 on d | r5 A → c • / r6 B → c •
+    [0] reduce 5
+      canonical 6: r5 A → c •, d
+    [1] reduce 6
+      canonical 9: r6 B → c •, d
+    pair [0, 1] → merge; common canonical states []
+    actions [0] from canonical 6
+      grammar-symbol path: a c
+      canonical states: [0, 2, 6] | lalr states: [0, 2, 6]
+      token prefix unverified: token_budget (limit 1)
+    actions [1] from canonical 9
+      grammar-symbol path: b c
+      canonical states: [0, 3, 9] | lalr states: [0, 3, 6]
+      token prefix unverified: token_budget (limit 1)
+  state 6 on e | r5 A → c • / r6 B → c •
+    [0] reduce 5
+      canonical 9: r5 A → c •, e
+    [1] reduce 6
+      canonical 6: r6 B → c •, e
+    pair [0, 1] → merge; common canonical states []
+    actions [1] from canonical 6
+      grammar-symbol path: a c
+      canonical states: [0, 2, 6] | lalr states: [0, 2, 6]
+      token prefix unverified: token_budget (limit 1)
+    actions [0] from canonical 9
+      grammar-symbol path: b c
+      canonical states: [0, 3, 9] | lalr states: [0, 3, 6]
+      token prefix unverified: token_budget (limit 1)

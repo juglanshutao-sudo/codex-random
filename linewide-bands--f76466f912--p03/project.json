@@ -1,0 +1,48 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P03",
+  "title": "整线置信带",
+  "category": "F",
+  "core_mechanism": "Working–Hotelling 回归带与点态 t 带，整线解析最坏方向和有限区间检验",
+  "keywords": [
+    "regression",
+    "Working–Hotelling",
+    "simultaneous confidence band",
+    "均值回归",
+    "连续域覆盖"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V3",
+  "run": "python3 -B run.py --n 12 --interval -1 1",
+  "demo": "evidence/v3/demo.json",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P03/README.md",
+  "validation": "python -B -m unittest -v",
+  "audience": "统计教学者比较整线与点态覆盖",
+  "main_user_action": "变更设计和截断范围，比较同时与逐点覆盖",
+  "inputs_outputs": "设计、误差律与种子 → 配对覆盖率和宽度",
+  "path": "linewide-bands--f76466f912--p03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "delivery_summary": "将整线问题缩到有限区间可收紧临界值；n=12、一个设计标准差半径时宽度减少 4.16%。",
+  "limits": "理论覆盖针对固定设计、同方差高斯误差与均值线。",
+  "reviewed_tree": "7db9f90e1e97951961d68ff545dd9921f2fb5f15",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_literature",
+      "report": "reviews/P03/literature/final.md"
+    },
+    {
+      "reviewer": "/root/qa_methods",
+      "report": "reviews/P03/methods/final.md"
+    },
+    {
+      "reviewer": "/root/qa_reproduction",
+      "report": "reviews/P03/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P03/reproduction/final.md"
+    }
+  ],
+  "verified_code_commit": "732a2cf10a3a6541cb01129a4b214d4682d2b42a"
+}

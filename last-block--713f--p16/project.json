@@ -1,0 +1,50 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P16",
+  "slot": "P16",
+  "category": "A",
+  "owner": "/root/p16",
+  "project_path": "last-block--713f--p16",
+  "title": "最后一块版",
+  "summary": "观者观看同一木版不可逆地逐次减刻怎样累积一组彩印",
+  "core_mechanism": "不可逆存留掩模、逐层叠印与套印偏移，通过阶段试样展示被后续刻除的色层",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "form": "原创数字减版木刻三联、交互图册、A4 PDF、镜像刻制单、分色 CLI",
+  "name": "最后一块版 · 过汊",
+  "purpose": "观者观看同一木版不可逆地逐次减刻怎样累积一组彩印",
+  "interaction": "从成品选一道墨、翻转纸版、逐格查看受墨历程、下载镜像刻制单",
+  "keywords": [
+    "reduction woodcut",
+    "progressive proof",
+    "misregistration",
+    "heron",
+    "减版木刻"
+  ],
+  "run": "python3 -m http.server 8016 --bind 127.0.0.1",
+  "demo": "index.html",
+  "entry": "index.html",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P16/final.md",
+  "verification": "python3 -B verify.py",
+  "examples": [
+    "output/folio.pdf",
+    "output/edition.jpg",
+    "examples/target.png",
+    "examples/fitted/fit.json"
+  ],
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1-edition.jpg",
+    "evidence/v2-edition.jpg",
+    "evidence/verification.json",
+    "evidence/browser.json",
+    "output/witness.png"
+  ],
+  "stages": {
+    "V0": "probe.py",
+    "V1": "evidence/v1-states.json",
+    "V2": "review.md",
+    "V3": "witness.py"
+  },
+  "reviewed_implementation": "84f3c8f1359cbc755e055ae59010b8dfde06b1c7"
+}

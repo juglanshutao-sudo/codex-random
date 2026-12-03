@@ -1,0 +1,104 @@
+{
+  "role": "supplemental",
+  "reference_terms": 1024,
+  "ratio_domain": [
+    1,
+    32
+  ],
+  "torque_nm": 1.0,
+  "tolerance_pct": 5.0,
+  "methods": {
+    "thin_strip": {
+      "J": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              13.235226392745972,
+              13.235226452350616
+            ],
+            "search_segment": [
+              12,
+              16
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            13.235226452350616,
+            32
+          ]
+        ]
+      },
+      "twist": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              12.604977488517761,
+              12.604977548122406
+            ],
+            "search_segment": [
+              12,
+              16
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            12.604977548122406,
+            32
+          ]
+        ]
+      }
+    },
+    "green_eq10": {
+      "J": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              1.1860450506210327,
+              1.1860451102256775
+            ],
+            "search_segment": [
+              1,
+              1.25
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            1.1860451102256775,
+            32
+          ]
+        ]
+      },
+      "twist": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              1.1965623497962952,
+              1.19656240940094
+            ],
+            "search_segment": [
+              1,
+              1.25
+            ]
+          }
+        ],
+        "within_intervals": [
+          [
+            1.19656240940094,
+            32
+          ]
+        ]
+      }
+    }
+  }
+}

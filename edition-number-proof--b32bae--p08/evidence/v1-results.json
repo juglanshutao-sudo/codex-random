@@ -1,0 +1,55 @@
+{
+  "browser": "156.0.8078.79",
+  "demo_summary": {
+    "editions": 7,
+    "needs_review": 5
+  },
+  "swap_matches": {
+    "COAST-HB": [
+      "COAST-PB"
+    ],
+    "COAST-PB": [
+      "COAST-HB"
+    ]
+  },
+  "fix_and_reimport_needs_review": 3,
+  "extra_assertions": {
+    "otherCover": true,
+    "duplicate": true,
+    "expectedUnavailable": true,
+    "sharedAssignment": true,
+    "unlisted": true,
+    "addonSeparate": true,
+    "displayHyphens": true,
+    "wrongPrefix": true,
+    "csvQuotes": true,
+    "overlap": true
+  },
+  "screens": [
+    {
+      "file": "desktop.png",
+      "viewport": [
+        1400,
+        1000
+      ]
+    },
+    {
+      "file": "mobile.png",
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "print_reopened_articles": 7,
+  "page_errors": [],
+  "agency_check": {
+    "serial": "868078b2-3b3c-4a2f-a02b-714b66fcdebc",
+    "date": "Thu, 3 Dec 2026 10:23:48 UTC",
+    "group_count": 287,
+    "specimen": "978-0-306-40615-7",
+    "url": "https://www.isbn-international.org/export_rangemessage.xml",
+    "sha256": "2e74c2e34fb3d267788e5e25ae20d6056ed435e9138c17963acf326de3b674b3",
+    "bytes": 228009
+  }
+}

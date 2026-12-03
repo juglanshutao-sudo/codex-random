@@ -1,0 +1,15 @@
+test_output_reserved_during_export (test_moc.SpaceAlgebra.test_output_reserved_during_export) ... FAIL
+
+======================================================================
+FAIL: test_output_reserved_during_export (test_moc.SpaceAlgebra.test_output_reserved_during_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-obs/survey-moc-overlap--48b7b984--p06/test_moc.py", line 83, in test_output_reserved_during_export
+    with self.assertRaises(FileExistsError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.045s
+
+FAILED (failures=1)

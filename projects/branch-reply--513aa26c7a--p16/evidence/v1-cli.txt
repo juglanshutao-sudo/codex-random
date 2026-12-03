@@ -1,0 +1,66 @@
+$ python3 -B branch_reply.py compare examples/late.json examples/early.json -o /tmp/p16-v1-xgdi16n8/proof.json
+强互模拟失败。证书已写入 /tmp/p16-v1-xgdi16n8/proof.json
+
+exit 0
+
+$ python3 -B branch_reply.py check examples/late.json examples/early.json /tmp/p16-v1-xgdi16n8/proof.json
+证书有效。强互模拟失败。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/late.json examples/early.json /tmp/p16-v1-xgdi16n8/proof.json --choose 1
+结点 0 · 第 2 轮 · ("start", "start")
+  左方 #0 "a" → "both"
+  [1] 应答 #0 → "b-only"；结点 1，第 1 轮
+  [2] 应答 #1 → "c-only"；结点 2，第 1 轮
+结点 1 · 第 1 轮 · ("both", "b-only")
+  左方 #2 "c" → "done"
+  对方没有同标号出边。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/late.json examples/early.json /tmp/p16-v1-xgdi16n8/proof.json --choose 2
+结点 0 · 第 2 轮 · ("start", "start")
+  左方 #0 "a" → "both"
+  [1] 应答 #0 → "b-only"；结点 1，第 1 轮
+  [2] 应答 #1 → "c-only"；结点 2，第 1 轮
+结点 2 · 第 1 轮 · ("both", "c-only")
+  左方 #1 "b" → "done"
+  对方没有同标号出边。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/late.json examples/early.json /tmp/p16-v1-xgdi16n8/proof.json --choose 3
+结点 0 · 第 2 轮 · ("start", "start")
+  左方 #0 "a" → "both"
+  [1] 应答 #0 → "b-only"；结点 1，第 1 轮
+  [2] 应答 #1 → "c-only"；结点 2，第 1 轮
+错误：结点 0 无第 3 个应答
+exit 2
+
+$ python3 -B branch_reply.py compare examples/loop-split.json examples/loop-single.json -o /tmp/p16-v1-xgdi16n8/proof.json
+强互模拟成立。证书已写入 /tmp/p16-v1-xgdi16n8/proof.json
+
+exit 0
+
+$ python3 -B branch_reply.py check examples/loop-split.json examples/loop-single.json /tmp/p16-v1-xgdi16n8/proof.json
+证书有效。强互模拟成立。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/loop-split.json examples/loop-single.json /tmp/p16-v1-xgdi16n8/proof.json
+强互模拟成立。最大关系中共有 3 对状态。
+当前状态对 ("idle", "ready")
+  左方 #0 "open" → "north"；可闭合至 ("north", "running")
+  左方 #1 "open" → "south"；可闭合至 ("south", "running")
+  右方 #0 "open" → "running"；可闭合至 ("north", "running")、("south", "running")
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/loop-split.json examples/loop-single.json /tmp/p16-v1-xgdi16n8/proof.json --pair 1 1
+强互模拟成立。最大关系中共有 3 对状态。
+当前状态对 ("north", "running")
+  左方 #2 "tick" → "north"；可闭合至 ("north", "running")
+  右方 #1 "tick" → "running"；可闭合至 ("north", "running")
+
+exit 0

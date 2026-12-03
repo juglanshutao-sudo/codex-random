@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_step_two_reasons (test_steps.StepTest.test_step_two_reasons)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-41/crumb-parity--0f263e--p16/test_steps.py", line 28, in test_step_two_reasons
+    self.assertIn(fragment,line)
+AssertionError: 'M1=5/3' not found in ' 2. B sees tied leaders M1, M2; no trim.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.142s
+
+FAILED (failures=1)

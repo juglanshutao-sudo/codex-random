@@ -1,0 +1,44 @@
+Initial liability PV 82.128992
+Cash-flow replica available: False | Holdout interval (years): [1.0, 5.0]
+funding    matched          rank 1/1  gross 1.0000  net parallel DV01 +0.00652822  cash-flow replica False
+duration   matched          rank 2/2  gross 1.0000  net parallel DV01 +7.29452e-18  cash-flow replica False
+key_rates  matched          rank 4/4  gross 1.0000  net parallel DV01 -3.64726e-17  cash-flow replica False
+
+Surplus in basis points of initial liability PV
+shape           rate bp        funding       duration      key_rates
+parallel              0       0.000000       0.000000       0.000000
+parallel             -1       0.795599       0.000211       0.000000
+parallel              1      -0.794148       0.000210      -0.000000
+parallel            -25      20.330360       0.133586       0.000049
+parallel             25     -19.423516       0.129648      -0.000047
+parallel           -100      87.078590       2.236237       0.003327
+parallel            100     -72.549717       1.983979      -0.002804
+parallel           -250     249.588775      15.317998       0.059147
+parallel            250    -158.103097      11.356371      -0.038565
+twist                 0       0.000000       0.000000       0.000000
+twist                -1       1.699360       0.766130       0.000064
+twist                 1      -1.697561      -0.765204       0.000064
+twist               -25      43.030267      19.435010       0.041103
+twist                25     -41.905632     -18.855842       0.039230
+twist              -100     179.268445      81.448304       0.705317
+twist               100    -161.249278     -72.166149       0.585263
+twist              -250     487.842802     224.471610       5.070453
+twist               250    -374.344967    -165.915012       3.180063
+butterfly             0       0.000000       0.000000       0.000000
+butterfly            -1      -1.566758      -0.872600       0.000194
+butterfly             1       1.568907       0.873911       0.000195
+butterfly           -25     -38.530876     -21.425757       0.120328
+butterfly            25      39.874276      22.245241       0.122839
+butterfly          -100    -146.455285     -81.024703       1.869153
+butterfly           100     167.978058      94.155335       2.030094
+butterfly          -250    -331.004619    -181.103047      11.068327
+butterfly           250     466.518055     263.832894      13.602942
+between_keys          0       0.000000       0.000000       0.000000
+between_keys         -1      -0.245470      -0.148618       0.370259
+between_keys          1       0.245494       0.148671      -0.370050
+between_keys        -25      -6.129512      -3.699476       9.319266
+between_keys         25       6.144482       3.732603      -9.188864
+between_keys       -100     -24.424560     -14.594103      38.071870
+between_keys        100      24.664157      15.124234     -35.985225
+between_keys       -250     -60.559956     -35.419634      99.267852
+between_keys        250      62.060188      38.736418     -86.219019

@@ -1,0 +1,16 @@
+uniform transition loads 1/3 1
+p 0 u2/u3 2/3,1/3 states bearing,clear,clear clip_kkt False excess 1/3
+p 97/300 u2/u3 103/300,1/100 states bearing,clear,clear clip_kkt False excess 10309/90000
+p 1/3 u2/u3 1/3,0 states bearing,clear,touch clip_kkt False excess 1/9
+p 103/300 u2/u3 197/600,0 states bearing,clear,bearing clip_kkt False excess 38809/360000
+p 99/100 u2/u3 1/200,0 states bearing,clear,bearing clip_kkt False excess 1/40000
+p 1 u2/u3 0,0 states bearing,touch,bearing clip_kkt True excess 0
+p 101/100 u2/u3 0,0 states bearing,bearing,bearing clip_kkt True excess 0
+graded transition loads 2/5 4
+p 0 u2/u3 10/11,2/11 states bearing,clear,clear clip_kkt False excess 20/11
+p 39/100 u2/u3 883/1100,1/220 states bearing,clear,clear clip_kkt False excess 39821/27500
+p 2/5 u2/u3 4/5,0 states bearing,clear,touch clip_kkt False excess 36/25
+p 41/100 u2/u3 359/450,0 states bearing,clear,bearing clip_kkt False excess 128881/90000
+p 399/100 u2/u3 1/450,0 states bearing,clear,bearing clip_kkt False excess 1/90000
+p 4 u2/u3 0,0 states bearing,touch,bearing clip_kkt True excess 0
+p 401/100 u2/u3 0,0 states bearing,bearing,bearing clip_kkt True excess 0

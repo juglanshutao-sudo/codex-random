@@ -1,0 +1,16 @@
+$ drill-decipher--ad33--p05 python -B decipher.py /tmp/tmpbu2kp2_4/line.drl /tmp/tmpbu2kp2_4/cfg.json --out /tmp/tmpbu2kp2_4/all --probe-tolerance-mm 0.01
+exit 0 
+fully_separating [6, 9] 1 ['0.0016', '0.16', '16']
+$ drill-decipher--ad33--p05 python -B decipher.py /tmp/tmpbu2kp2_4/line.drl /tmp/tmpbu2kp2_4/cfg.json --out /tmp/tmpbu2kp2_4/touch --probe-tolerance-mm 0.045 --probe-lines 6 7
+exit 0 
+partially_separating [6, 7] 2
+$ drill-decipher--ad33--p05 python -B decipher.py /tmp/tmpbu2kp2_4/line.drl /tmp/tmpbu2kp2_4/cfg.json --out /tmp/tmpbu2kp2_4/wrong --probe-tolerance-mm 0.01 --probe-lines 2 6
+exit 2 --probe-lines 须含至少两个不同的有效钻孔原行号
+{'status': 'input_error', 'message': '--probe-lines 须含至少两个不同的有效钻孔原行号'}
+$ drill-decipher--ad33--p05 python -B decipher.py /tmp/tmpbu2kp2_4/line.drl /tmp/tmpbu2kp2_4/cfg.json --out /tmp/tmpbu2kp2_4/after --probe-tolerance-mm 0.01
+exit 0 
+unique_geometry ['G002'] single_geometry
+$ drill-decipher--ad33--p05 python -B decipher.py examples/shifted.drl examples/no-reference.json --out /tmp/tmpbu2kp2_4/shift --probe-tolerance-mm 0
+exit 0 
+shift identical_distances
+PASS P05

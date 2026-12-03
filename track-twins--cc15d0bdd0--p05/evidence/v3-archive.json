@@ -1,0 +1,117 @@
+{
+  "python": "3.12.14",
+  "libxml": [
+    2,
+    14,
+    6
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "build_sha256": {
+    "candidate": "21d5484b73fdec4371608f8097dd587c03e4429138b46148a2968014cff645fc",
+    "baseline": "4b0dc45a9c1d5f137240c4efe6d660fa5fdad217d6d9b7dc01b4a4b3f8fa73bf"
+  },
+  "workloads": {
+    "edge705-excerpt.kml": {
+      "source_bytes": 906,
+      "runs": {
+        "candidate": [
+          {
+            "seconds": 0.0458,
+            "max_rss_kib": 15872,
+            "gpx_bytes": 957,
+            "audit_bytes": 3381
+          },
+          {
+            "seconds": 0.0404,
+            "max_rss_kib": 15872,
+            "gpx_bytes": 957,
+            "audit_bytes": 3381
+          },
+          {
+            "seconds": 0.0436,
+            "max_rss_kib": 15872,
+            "gpx_bytes": 957,
+            "audit_bytes": 3381
+          }
+        ],
+        "baseline": [
+          {
+            "seconds": 0.0528,
+            "max_rss_kib": 15872,
+            "gpx_bytes": 957,
+            "audit_bytes": 3381
+          },
+          {
+            "seconds": 0.0523,
+            "max_rss_kib": 15872,
+            "gpx_bytes": 957,
+            "audit_bytes": 3381
+          },
+          {
+            "seconds": 0.0365,
+            "max_rss_kib": 15872,
+            "gpx_bytes": 957,
+            "audit_bytes": 3381
+          }
+        ]
+      },
+      "independent_check": {
+        "points": 7,
+        "segments": 1,
+        "point_sequence_sha256": "3180bb937ee6ca019a2a9ada1e9e28d5a9eb6f0911fc2599f70b4b2016d2bc35",
+        "audit_sha256": "dcc6178d0f4cfbcc5763b9190314506683115a5f509bb910b0c3d6fa13d7e598"
+      }
+    },
+    "generated.kml": {
+      "source_bytes": 3750267,
+      "runs": {
+        "candidate": [
+          {
+            "seconds": 1.8412,
+            "max_rss_kib": 121996,
+            "gpx_bytes": 5150318,
+            "audit_bytes": 17679326
+          },
+          {
+            "seconds": 1.6539,
+            "max_rss_kib": 121992,
+            "gpx_bytes": 5150318,
+            "audit_bytes": 17679326
+          },
+          {
+            "seconds": 1.5984,
+            "max_rss_kib": 121988,
+            "gpx_bytes": 5150318,
+            "audit_bytes": 17679326
+          }
+        ],
+        "baseline": [
+          {
+            "seconds": 1.9934,
+            "max_rss_kib": 238556,
+            "gpx_bytes": 5150318,
+            "audit_bytes": 17679326
+          },
+          {
+            "seconds": 1.9323,
+            "max_rss_kib": 238172,
+            "gpx_bytes": 5150318,
+            "audit_bytes": 17679326
+          },
+          {
+            "seconds": 1.4918,
+            "max_rss_kib": 238172,
+            "gpx_bytes": 5150318,
+            "audit_bytes": 17679326
+          }
+        ]
+      },
+      "independent_check": {
+        "points": 50000,
+        "segments": 5,
+        "point_sequence_sha256": "ce9ff892e7af412a57f7c0bc3f979ba215500db1c6de6c7322c694c22f542e7d",
+        "audit_sha256": "496cd585ed6395e790582b93e5b7d645382988a394c80ad66a9dd20f2681f53d"
+      }
+    }
+  }
+}

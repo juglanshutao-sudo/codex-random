@@ -1,0 +1,193 @@
+{
+  "format": "relay-proof/1",
+  "event": "Example event",
+  "sha256": "0fe2d5f571438983e6110f32abe6a8f7d85156df57dd0dd644a3e7e486acf49d",
+  "creator": "Example Software",
+  "selection": [],
+  "reference": null,
+  "races": [
+    {
+      "index": 1,
+      "number": "",
+      "courses": 3
+    }
+  ],
+  "groups": [
+    {
+      "race": 1,
+      "class": "",
+      "shape": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "families": [
+        "Open long",
+        "Open short"
+      ],
+      "base": "R1T1",
+      "manual": false,
+      "teams": [
+        {
+          "key": "R1T1",
+          "bib": "1",
+          "name": "",
+          "class": "",
+          "maps": [
+            {
+              "leg": 1,
+              "order": 1,
+              "course": "A",
+              "family": "Open long",
+              "route": [
+                "S",
+                "31",
+                "32",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 1,
+              "course": "C",
+              "family": "Open short",
+              "route": [
+                "S",
+                "31",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 2,
+              "course": "C",
+              "family": "Open short",
+              "route": [
+                "S",
+                "31",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 3,
+              "course": "C",
+              "family": "Open short",
+              "route": [
+                "S",
+                "31",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 3,
+              "order": 1,
+              "course": "B",
+              "family": "Open long",
+              "route": [
+                "S",
+                "31",
+                "33",
+                "100",
+                "F"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "baseline",
+          "reasons": [],
+          "segments": 17,
+          "differences": []
+        },
+        {
+          "key": "R1T2",
+          "bib": "2",
+          "name": "",
+          "class": "",
+          "maps": [
+            {
+              "leg": 1,
+              "order": 1,
+              "course": "B",
+              "family": "Open long",
+              "route": [
+                "S",
+                "31",
+                "33",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 1,
+              "course": "C",
+              "family": "Open short",
+              "route": [
+                "S",
+                "31",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 2,
+              "course": "C",
+              "family": "Open short",
+              "route": [
+                "S",
+                "31",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 2,
+              "order": 3,
+              "course": "C",
+              "family": "Open short",
+              "route": [
+                "S",
+                "31",
+                "100",
+                "F"
+              ]
+            },
+            {
+              "leg": 3,
+              "order": 1,
+              "course": "A",
+              "family": "Open long",
+              "route": [
+                "S",
+                "31",
+                "32",
+                "100",
+                "F"
+              ]
+            }
+          ],
+          "errors": [],
+          "status": "match",
+          "reasons": [],
+          "segments": 17,
+          "differences": []
+        }
+      ]
+    }
+  ]
+}

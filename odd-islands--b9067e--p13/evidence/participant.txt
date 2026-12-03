@@ -1,0 +1,16 @@
+V2 roster roundtrip: pair, unmatched, barrier, components; Unicode separators escaped
+最多可组成 1 对，共 5 人。
+  配对：["\"lead\\x\"", "Z\u2028D"]
+本次未配对：["A、B", "L\u2029K", "无"]
+证明用的障碍集 X：["Z\u2028D"]
+  奇数组（1）：["\"lead\\x\""]
+  奇数组（1）：["A、B"]
+  奇数组（1）：["L\u2029K"]
+  奇数组（1）：["无"]
+暂从图上拿开 X 后，有 4 个奇数组；每组内部配对至少余 1 人。
+X 中的 1 人至多各接应 1 组，因此至少有 3 人落单。这份名单恰好达到该上界，共 1 对。
+V3 three-vertex path exchange: [['-c', 'b']] -> [['a', 'b']]
+rejected unknown participant: 输入或证书错误：查询者未登记在 vertices
+rejected wrong name, uncovered witness, false isolation, invalid input certificate
+V3 triangle + isolate: a, b, c covered; d isolated
+individual queries compared with enumerated optima through n=5: 5405

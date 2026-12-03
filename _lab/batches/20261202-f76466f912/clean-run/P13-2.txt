@@ -1,0 +1,21 @@
+$ python -B freshword.py compare examples/left.json examples/right.json
+{
+  "format": "freshword/1",
+  "result": "different",
+  "word": [
+    [
+      "scan",
+      "a"
+    ],
+    [
+      "scan",
+      "b"
+    ],
+    [
+      "scan",
+      "c"
+    ]
+  ]
+}
+
+Exit: 0

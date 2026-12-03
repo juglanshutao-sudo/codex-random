@@ -1,0 +1,5 @@
+# 切割产出两个子件，必须逐一交接；随后把其中一个铆成钩子。
+linear bar : Bar;
+rule cut : Bar -o (Pin * Clip);
+rule rivet : Pin -o Hook;
+goal Hook * Clip;

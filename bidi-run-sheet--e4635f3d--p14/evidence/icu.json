@@ -1,0 +1,207 @@
+{
+  "icu": [
+    76,
+    1,
+    0,
+    0
+  ],
+  "unicode": [
+    16,
+    0,
+    0,
+    0
+  ],
+  "lines": 27,
+  "exact": 25,
+  "equivalent": 2,
+  "checked": [
+    {
+      "name": "before",
+      "paragraph_count": 2,
+      "lines_checked": 5,
+      "scalars": 34,
+      "base": "auto",
+      "breaks": [
+        7,
+        15,
+        28
+      ],
+      "exact_lines": 5,
+      "equivalent_lines": []
+    },
+    {
+      "name": "after",
+      "paragraph_count": 2,
+      "lines_checked": 5,
+      "scalars": 38,
+      "base": "auto",
+      "breaks": [
+        8,
+        17,
+        30
+      ],
+      "exact_lines": 5,
+      "equivalent_lines": []
+    },
+    {
+      "name": "internal L1 whitespace",
+      "paragraph_count": 1,
+      "lines_checked": 2,
+      "scalars": 10,
+      "base": "ltr",
+      "breaks": [
+        6
+      ],
+      "exact_lines": 2,
+      "equivalent_lines": []
+    },
+    {
+      "name": "combining and supplementary RTL",
+      "paragraph_count": 1,
+      "lines_checked": 1,
+      "scalars": 11,
+      "base": "ltr",
+      "breaks": [],
+      "exact_lines": 1,
+      "equivalent_lines": []
+    },
+    {
+      "name": "nested isolates",
+      "paragraph_count": 1,
+      "lines_checked": 1,
+      "scalars": 15,
+      "base": "rtl",
+      "breaks": [],
+      "exact_lines": 1,
+      "equivalent_lines": []
+    },
+    {
+      "name": "same-parity line flattening",
+      "paragraph_count": 1,
+      "lines_checked": 3,
+      "scalars": 11,
+      "base": "ltr",
+      "breaks": [
+        4,
+        8
+      ],
+      "exact_lines": 2,
+      "equivalent_lines": [
+        {
+          "line_start": 8,
+          "line_end": 11,
+          "classification": "equivalent-unidirectional-line",
+          "icu_direction": 0,
+          "classes": [
+            5,
+            9,
+            0
+          ],
+          "icu_paragraph": [
+            2,
+            0,
+            0
+          ],
+          "independently_derived_L1": [
+            2,
+            0,
+            0
+          ],
+          "product_line": [
+            2,
+            0,
+            0
+          ],
+          "icu_line": [
+            0,
+            0,
+            0
+          ],
+          "visual_to_logical": [
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "name": "odd line flattening inside nested isolates",
+      "paragraph_count": 1,
+      "lines_checked": 3,
+      "scalars": 12,
+      "base": "ltr",
+      "breaks": [
+        5,
+        7
+      ],
+      "exact_lines": 2,
+      "equivalent_lines": [
+        {
+          "line_start": 5,
+          "line_end": 7,
+          "classification": "equivalent-unidirectional-line",
+          "icu_direction": 1,
+          "classes": [
+            1,
+            1
+          ],
+          "icu_paragraph": [
+            3,
+            3
+          ],
+          "independently_derived_L1": [
+            3,
+            3
+          ],
+          "product_line": [
+            3,
+            3
+          ],
+          "icu_line": [
+            1,
+            1
+          ],
+          "visual_to_logical": [
+            6,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "supplementary RTL trace",
+      "paragraph_count": 1,
+      "lines_checked": 2,
+      "scalars": 13,
+      "base": "ltr",
+      "breaks": [
+        11
+      ],
+      "exact_lines": 2,
+      "equivalent_lines": []
+    },
+    {
+      "name": "CRLF plus LS",
+      "paragraph_count": 2,
+      "lines_checked": 4,
+      "scalars": 17,
+      "base": "auto",
+      "breaks": [
+        5
+      ],
+      "exact_lines": 4,
+      "equivalent_lines": []
+    },
+    {
+      "name": "X9 controls",
+      "paragraph_count": 1,
+      "lines_checked": 1,
+      "scalars": 9,
+      "base": "ltr",
+      "breaks": [],
+      "exact_lines": 1,
+      "equivalent_lines": []
+    }
+  ]
+}

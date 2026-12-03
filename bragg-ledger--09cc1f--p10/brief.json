@@ -1,0 +1,45 @@
+{
+  "slug": "bragg-ledger",
+  "title": "缺失的晶面",
+  "category": "F",
+  "user": "晶体学入门学生和材料科学教学者",
+  "action": "在体心、面心与原始立方常规晶胞中改变基元散射权重，查看某个 hkl 为何由强变弱或保持消失。",
+  "mechanism": "把格点平移相位和与基元相位和因式分解。对分母为四的分数坐标以四次单位根及有理权重精确求和，再和直接展开的复数和与浮点阈值分类比较。",
+  "io": "晶格类型、四分之一格点基元、有理散射权重与 hkl 范围 → 晶面消光分类、逐项复相量账本、可复现实验 CSV。",
+  "delta": "1,249 个登记文件按衍射、Bragg、结构因子、消光等未检出同题。产物展示造成消光的相位来源和定量误判。",
+  "difficulties": [
+    "区分对任意基元都成立的格点独立消光、特定基元精确抵消和接近零的弱峰。",
+    "约简负 hkl、相位卷绕与权重相乘，区分基元原点平移改变复相位而保持强度。"
+  ],
+  "unknown": "固定相对强度阈值对轻微偏离两种等权散射中心的弱反射能产生多少误判。",
+  "validation": "假设精确分类在支持域内与直接单位根和完全一致，固定阈值随失配变小会误报。遍历 |h,k,l|≤5，对 BCC 奇和、FCC 混奇偶、金刚石 200 消光和 111 允许给出解析检查；扫描有理权重扰动汇报假阳性。",
+  "conditions": "离线 Python 标准库，四分之一分数坐标及有理常数散射权重，合成结构有明确对照。",
+  "value": "研究。通过可复现算例区分数学上的零和测量阈值；结论限于明示的理想点散射模型。",
+  "refs": [
+    {
+      "url": "https://www.iucr.org/what-we-do/education/pamphlets/rotation-matrices-and-translation-vectors-in-crystallography",
+      "observation": "IUCr 教材从平移造成的相位差推导系统性消光，可用来核对晶格选择定则。"
+    },
+    {
+      "url": "https://gemmi.readthedocs.io/en/stable/scattering.html",
+      "observation": "Gemmi 演示直接按 hkl 计算复结构因子；其中复数结果显示数值抵消的微小残差。"
+    },
+    {
+      "url": "https://pymatgen.org/pymatgen.analysis.diffraction.html",
+      "observation": "XRDCalculator 从倒格点和散射因子计算衍射强度并带入额外物理修正，界定当前理想模型与实验强度的差距。"
+    }
+  ],
+  "demand": null,
+  "query": [
+    "衍射",
+    "晶面",
+    "消光规律",
+    "结构因子",
+    "diffraction",
+    "Bragg",
+    "reciprocal lattice"
+  ],
+  "slot": "P10",
+  "code_directory": "bragg-ledger--09cc1f--p10",
+  "owner": "/root/p10"
+}

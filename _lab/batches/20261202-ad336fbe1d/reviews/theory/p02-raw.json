@@ -1,0 +1,91 @@
+{
+  "project": "endpoint-ledger--ad33--p02",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "tests": {
+      "cmd": [
+        "-m",
+        "unittest",
+        "-v",
+        "test_ledger"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "test_all_closed_forms_and_mirrors (test_ledger.QuadratureTests.test_all_closed_forms_and_mirrors) ... ok\ntest_cli_formats_and_empty_budget (test_ledger.QuadratureTests.test_cli_formats_and_empty_budget) ... ok\ntest_equal_call_baseline (test_ledger.QuadratureTests.test_equal_call_baseline) ... ok\ntest_extreme_supported_parameters (test_ledger.QuadratureTests.test_extreme_supported_parameters) ... ok\ntest_invisible_peak_first_reported_stop_is_false (test_ledger.QuadratureTests.test_invisible_peak_first_reported_stop_is_false) ... ok\ntest_nested_counts_and_budget (test_ledger.QuadratureTests.test_nested_counts_and_budget) ... ok\ntest_registered_hypothesis (test_ledger.QuadratureTests.test_registered_hypothesis) ... ok\ntest_rounded_coordinates_and_preserved_distance (test_ledger.QuadratureTests.test_rounded_coordinates_and_preserved_distance) ... ok\ntest_truncation_mass_explains_plateau (test_ledger.QuadratureTests.test_truncation_mass_explains_plateau) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.509s\n\nOK\n"
+    },
+    "friendly_error": {
+      "cmd": [
+        "ledger.py",
+        "--alpha",
+        "1"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "usage: ledger.py [-h]\n                 [--family {right-power,left-power,right-log,left-log,constant,polynomial,peak}]\n                 [--alpha ALPHA] [--center CENTER] [--width WIDTH]\n                 [--cutoff CUTOFF] [--initial INITIAL] [--levels LEVELS]\n                 [--budget BUDGET] [--tol TOL] [--format {table,json,csv}]\nledger.py: error: alpha 需要在 [0,1) 内\n"
+    },
+    "polynomial": [
+      {
+        "method": "rounded",
+        "level": 3,
+        "estimate": 0.16666666666666666,
+        "target": true,
+        "abs_error": 0.0,
+        "delta_stop": false,
+        "false_stop": false,
+        "mathematical_error": "1/108086391056891904",
+        "decimal_error": 9.25185853854297e-18
+      },
+      {
+        "method": "rounded",
+        "level": 4,
+        "estimate": 0.16666666666666666,
+        "target": true,
+        "abs_error": 0.0,
+        "delta_stop": true,
+        "false_stop": false,
+        "mathematical_error": "1/108086391056891904",
+        "decimal_error": 9.25185853854297e-18
+      },
+      {
+        "method": "distance",
+        "level": 3,
+        "estimate": 0.16666666666666666,
+        "target": true,
+        "abs_error": 0.0,
+        "delta_stop": false,
+        "false_stop": false,
+        "mathematical_error": "1/108086391056891904",
+        "decimal_error": 9.25185853854297e-18
+      },
+      {
+        "method": "distance",
+        "level": 4,
+        "estimate": 0.16666666666666666,
+        "target": true,
+        "abs_error": 0.0,
+        "delta_stop": true,
+        "false_stop": false,
+        "mathematical_error": "1/108086391056891904",
+        "decimal_error": 9.25185853854297e-18
+      }
+    ],
+    "expected_reference": "1/6",
+    "budget_513": [
+      {
+        "method": "rounded",
+        "nodes": 513,
+        "calls": 419,
+        "abs_error": 1.3900250284137883e-08,
+        "saturated": 94
+      },
+      {
+        "method": "distance",
+        "nodes": 513,
+        "calls": 513,
+        "abs_error": 0.0,
+        "saturated": 94
+      }
+    ]
+  }
+}

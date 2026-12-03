@@ -1,0 +1,518 @@
+{
+  "comparisons": [
+    {
+      "order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 20,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "a",
+            "b"
+          ],
+          "input_rows": 91,
+          "sorted_unique_rows": 91,
+          "projected_cells": 182,
+          "trie_edges": 122
+        },
+        {
+          "relation": "S",
+          "order": [
+            "b",
+            "c"
+          ],
+          "input_rows": 90,
+          "sorted_unique_rows": 90,
+          "projected_cells": 180,
+          "trie_edges": 122
+        },
+        {
+          "relation": "T",
+          "order": [
+            "a",
+            "c"
+          ],
+          "input_rows": 93,
+          "sorted_unique_rows": 93,
+          "projected_cells": 186,
+          "trie_edges": 125
+        }
+      ],
+      "levels": [
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 30,
+          "nexts": 31,
+          "keys_skipped": 31,
+          "hits": 31
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 62,
+          "seeks": 89,
+          "nexts": 91,
+          "keys_skipped": 749,
+          "hits": 91
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 182,
+          "seeks": 255,
+          "nexts": 20,
+          "keys_skipped": 396,
+          "hits": 20
+        }
+      ]
+    },
+    {
+      "order": [
+        "a",
+        "c",
+        "b"
+      ],
+      "rows": 20,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "a",
+            "b"
+          ],
+          "input_rows": 91,
+          "sorted_unique_rows": 91,
+          "projected_cells": 182,
+          "trie_edges": 122
+        },
+        {
+          "relation": "S",
+          "order": [
+            "c",
+            "b"
+          ],
+          "input_rows": 90,
+          "sorted_unique_rows": 90,
+          "projected_cells": 180,
+          "trie_edges": 121
+        },
+        {
+          "relation": "T",
+          "order": [
+            "a",
+            "c"
+          ],
+          "input_rows": 93,
+          "sorted_unique_rows": 93,
+          "projected_cells": 186,
+          "trie_edges": 125
+        }
+      ],
+      "levels": [
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 30,
+          "nexts": 31,
+          "keys_skipped": 31,
+          "hits": 31
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 62,
+          "seeks": 96,
+          "nexts": 84,
+          "keys_skipped": 650,
+          "hits": 84
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 168,
+          "seeks": 196,
+          "nexts": 20,
+          "keys_skipped": 352,
+          "hits": 20
+        }
+      ]
+    },
+    {
+      "order": [
+        "b",
+        "a",
+        "c"
+      ],
+      "rows": 20,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "b",
+            "a"
+          ],
+          "input_rows": 91,
+          "sorted_unique_rows": 91,
+          "projected_cells": 182,
+          "trie_edges": 121
+        },
+        {
+          "relation": "S",
+          "order": [
+            "b",
+            "c"
+          ],
+          "input_rows": 90,
+          "sorted_unique_rows": 90,
+          "projected_cells": 180,
+          "trie_edges": 122
+        },
+        {
+          "relation": "T",
+          "order": [
+            "a",
+            "c"
+          ],
+          "input_rows": 93,
+          "sorted_unique_rows": 93,
+          "projected_cells": 186,
+          "trie_edges": 125
+        }
+      ],
+      "levels": [
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 2,
+          "seeks": 29,
+          "nexts": 30,
+          "keys_skipped": 31,
+          "hits": 30
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 60,
+          "seeks": 89,
+          "nexts": 91,
+          "keys_skipped": 698,
+          "hits": 91
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 182,
+          "seeks": 255,
+          "nexts": 20,
+          "keys_skipped": 396,
+          "hits": 20
+        }
+      ]
+    },
+    {
+      "order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "rows": 20,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "b",
+            "a"
+          ],
+          "input_rows": 91,
+          "sorted_unique_rows": 91,
+          "projected_cells": 182,
+          "trie_edges": 121
+        },
+        {
+          "relation": "S",
+          "order": [
+            "b",
+            "c"
+          ],
+          "input_rows": 90,
+          "sorted_unique_rows": 90,
+          "projected_cells": 180,
+          "trie_edges": 122
+        },
+        {
+          "relation": "T",
+          "order": [
+            "c",
+            "a"
+          ],
+          "input_rows": 93,
+          "sorted_unique_rows": 93,
+          "projected_cells": 186,
+          "trie_edges": 121
+        }
+      ],
+      "levels": [
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 2,
+          "seeks": 29,
+          "nexts": 30,
+          "keys_skipped": 31,
+          "hits": 30
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 60,
+          "seeks": 95,
+          "nexts": 73,
+          "keys_skipped": 596,
+          "hits": 73
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 146,
+          "seeks": 219,
+          "nexts": 20,
+          "keys_skipped": 336,
+          "hits": 20
+        }
+      ]
+    },
+    {
+      "order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "rows": 20,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "a",
+            "b"
+          ],
+          "input_rows": 91,
+          "sorted_unique_rows": 91,
+          "projected_cells": 182,
+          "trie_edges": 122
+        },
+        {
+          "relation": "S",
+          "order": [
+            "c",
+            "b"
+          ],
+          "input_rows": 90,
+          "sorted_unique_rows": 90,
+          "projected_cells": 180,
+          "trie_edges": 121
+        },
+        {
+          "relation": "T",
+          "order": [
+            "c",
+            "a"
+          ],
+          "input_rows": 93,
+          "sorted_unique_rows": 93,
+          "projected_cells": 186,
+          "trie_edges": 121
+        }
+      ],
+      "levels": [
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 29,
+          "nexts": 27,
+          "keys_skipped": 31,
+          "hits": 27
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 54,
+          "seeks": 90,
+          "nexts": 84,
+          "keys_skipped": 562,
+          "hits": 84
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 168,
+          "seeks": 196,
+          "nexts": 20,
+          "keys_skipped": 352,
+          "hits": 20
+        }
+      ]
+    },
+    {
+      "order": [
+        "c",
+        "b",
+        "a"
+      ],
+      "rows": 20,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "b",
+            "a"
+          ],
+          "input_rows": 91,
+          "sorted_unique_rows": 91,
+          "projected_cells": 182,
+          "trie_edges": 121
+        },
+        {
+          "relation": "S",
+          "order": [
+            "c",
+            "b"
+          ],
+          "input_rows": 90,
+          "sorted_unique_rows": 90,
+          "projected_cells": 180,
+          "trie_edges": 121
+        },
+        {
+          "relation": "T",
+          "order": [
+            "c",
+            "a"
+          ],
+          "input_rows": 93,
+          "sorted_unique_rows": 93,
+          "projected_cells": 186,
+          "trie_edges": 121
+        }
+      ],
+      "levels": [
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 29,
+          "nexts": 27,
+          "keys_skipped": 31,
+          "hits": 27
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 54,
+          "seeks": 79,
+          "nexts": 73,
+          "keys_skipped": 524,
+          "hits": 73
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 146,
+          "seeks": 219,
+          "nexts": 20,
+          "keys_skipped": 336,
+          "hits": 20
+        }
+      ]
+    }
+  ],
+  "binary_stages": [
+    {
+      "through": "R",
+      "columns": [
+        "a",
+        "b"
+      ],
+      "rows": 91
+    },
+    {
+      "through": "S",
+      "columns": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 282
+    },
+    {
+      "through": "T",
+      "columns": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 20
+    }
+  ]
+}

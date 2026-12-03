@@ -1,0 +1,47 @@
+{
+  "project_id": "20261202-2a9598eba2c8-P06",
+  "batch_id": "20261202-2a9598eba2c8",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "registration": "3daadb5",
+  "title": "Fluent Ripples · 翻译变更回声",
+  "category": "C",
+  "path": "fluent-ripples--2a9598--p06",
+  "purpose": "帮助本地化评审者定位共享文本变更影响的公开消息",
+  "main_user_action": "比较同一 Fluent 资源包的两个快照，按源或受影响的字段重放引用链",
+  "core_mechanism": "从旧新 Fluent AST 提取术语、属性和分支位置，按变更字段在各自版本的反向图中寻找最短跨文件引用链",
+  "technical_form": "离线 Python CLI，内置固定版本 fluent.syntax 解析器",
+  "keywords": [
+    "Fluent",
+    "FTL",
+    "本地化",
+    "变更影响",
+    "反向引用",
+    "最短路径"
+  ],
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "run": "python3 -ISB evidence/firefox_probe.py",
+  "demo": "evidence/firefox-paths.txt",
+  "test": "python3 -ISB -m unittest discover -s tests -v",
+  "evidence": {
+    "V0": "evidence/v0.txt",
+    "V1": [
+      "evidence/demo.json",
+      "evidence/v1-tests.txt"
+    ],
+    "V2": [
+      "evidence/v2-encoding.txt",
+      "tests/test_paths.py"
+    ],
+    "V3": [
+      "examples/firefox/ORIGIN.md",
+      "evidence/firefox_probe.py",
+      "evidence/firefox-paths.txt",
+      "evidence/v3-tests.txt"
+    ]
+  },
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P06.md",
+  "verified_source": "807ee53a4d3abaa32cdfa70b148f0a4512318caf",
+  "exploratory": false
+}

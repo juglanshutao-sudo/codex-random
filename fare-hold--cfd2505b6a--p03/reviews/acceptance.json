@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P03",
+  "project_owner": "/root/p03",
+  "versions": [
+    {
+      "stage": "V1",
+      "commit": "5690790d471090cf5cacc7402bccd34859efb46e"
+    },
+    {
+      "stage": "V2",
+      "commit": "5a3be2aa0ecf921bb6ca4d81dd0a68256065d7c0"
+    },
+    {
+      "stage": "V3",
+      "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/research_sources",
+      "role": "原文、假设与结论",
+      "evidence": "reviews/sources-final.md",
+      "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+      "result": "pass"
+    },
+    {
+      "reviewer": "/root/research_method",
+      "role": "方法与计量",
+      "evidence": "reviews/method-final.md",
+      "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+      "result": "pass"
+    },
+    {
+      "reviewer": "/root/research_repro",
+      "role": "独立复现与边界",
+      "evidence": "reviews/repro-final.md",
+      "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+      "result": "pass"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+$ canvas-register--ad33--p07 python -B register.py /tmp/tmpt7jn_don/bundle.json examples/structured/registration.json --out /tmp/tmpt7jn_don/bundle
+exit 0 
+{'written': 4, 'omitted': 4, 'pending_lines': 0, 'pending_pages': 0} [None, None]
+Canvas 1 [[103, 92, 21, 330], [53, 94, 21, 328]]
+Canvas 2 [[114, 95, 21, 330], [64, 97, 21, 328]]
+$ canvas-register--ad33--p07 python -B register.py /tmp/tmpt7jn_don/restricted.json examples/structured/registration.json --out /tmp/tmpt7jn_don/restricted
+exit 3 
+{'written': 2, 'omitted': 2, 'pending_lines': 0, 'pending_pages': 1} [None, 'expected one unrefined painting FragmentSelector']
+PASS P07

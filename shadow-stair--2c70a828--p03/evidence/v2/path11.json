@@ -1,0 +1,147 @@
+{
+  "construction": "complete-minus-spanning-path-v1",
+  "n": 11,
+  "missing_edges": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  "edge_count": 45,
+  "shadow_size": 11,
+  "minimum_shadow": 10,
+  "excess": 1,
+  "distance_if_vertex_omitted": [
+    9,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9
+  ],
+  "nearest_distance": 8,
+  "omitted_vertex": 2,
+  "replacements": [
+    {
+      "remove": [
+        2,
+        4
+      ],
+      "add": [
+        3,
+        4
+      ]
+    },
+    {
+      "remove": [
+        2,
+        5
+      ],
+      "add": [
+        4,
+        5
+      ]
+    },
+    {
+      "remove": [
+        2,
+        6
+      ],
+      "add": [
+        5,
+        6
+      ]
+    },
+    {
+      "remove": [
+        2,
+        7
+      ],
+      "add": [
+        6,
+        7
+      ]
+    },
+    {
+      "remove": [
+        2,
+        8
+      ],
+      "add": [
+        7,
+        8
+      ]
+    },
+    {
+      "remove": [
+        2,
+        9
+      ],
+      "add": [
+        8,
+        9
+      ]
+    },
+    {
+      "remove": [
+        2,
+        10
+      ],
+      "add": [
+        9,
+        10
+      ]
+    },
+    {
+      "remove": [
+        2,
+        11
+      ],
+      "add": [
+        10,
+        11
+      ]
+    }
+  ]
+}

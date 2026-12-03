@@ -1,0 +1,138 @@
+GHOST DEPOSITION | 2,854 house words. Five penalties spell GHOST.
+Append a letter and privately enter a longer word starting with the fragment.
+Leave the witness blank to bluff. A complete house word loses immediately.
+Type ? to challenge the last sealed witness. Type /words LETTERS to look up a prefix.
+Round 1 | ∅ | Player One
+Letter or ? > Witness > Round 1 | G | Player Two
+Letter or ? > Player Two takes G (challenge failed) | opened witness: GHOST | [0, 1]
+Enter for next round Round 2 | ∅ | Player Two
+Letter or ? > Witness > Round 2 | X | Player One
+Letter or ? > Player Two takes H (witness failed) | opened witness: (blank) | [0, 2]
+Enter for next round Round 3 | ∅ | Player Two
+Letter or ? > Witness > Round 3 | X | Player One
+Letter or ? > Player Two takes O (witness failed) | opened witness: (blank) | [0, 3]
+Enter for next round Round 4 | ∅ | Player Two
+Letter or ? > Witness > Round 4 | X | Player One
+Letter or ? > Player Two takes S (witness failed) | opened witness: (blank) | [0, 4]
+Enter for next round Round 5 | ∅ | Player Two
+Letter or ? > Witness > Round 5 | X | Player One
+Letter or ? > Player Two takes T (witness failed) | opened witness: (blank) | [0, 5]
+Player One wins.
+{
+  "mode": "duo",
+  "names": [
+    "Player One",
+    "Player Two"
+  ],
+  "turn": 1,
+  "score": [
+    0,
+    5
+  ],
+  "finished": true,
+  "rounds": [
+    {
+      "starter": 0,
+      "moves": [
+        {
+          "player": 0,
+          "prefix": "G",
+          "proof": "GHOST"
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "proof",
+        "score": [
+          0,
+          1
+        ],
+        "challenger": 1,
+        "proof": "GHOST"
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "X",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          0,
+          2
+        ],
+        "challenger": 0,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "X",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          0,
+          3
+        ],
+        "challenger": 0,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "X",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          0,
+          4
+        ],
+        "challenger": 0,
+        "proof": ""
+      }
+    },
+    {
+      "starter": 1,
+      "moves": [
+        {
+          "player": 1,
+          "prefix": "X",
+          "proof": ""
+        }
+      ],
+      "result": {
+        "loser": 1,
+        "reason": "unsupported",
+        "score": [
+          0,
+          5
+        ],
+        "challenger": 0,
+        "proof": ""
+      }
+    }
+  ],
+  "version": 14,
+  "entries": 2854,
+  "maxword": 9
+}

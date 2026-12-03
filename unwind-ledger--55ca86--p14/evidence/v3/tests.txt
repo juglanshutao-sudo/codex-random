@@ -1,0 +1,27 @@
+test_accept_and_replay (test_ledger.LedgerTest.test_accept_and_replay) ... ok
+test_both_join_inputs_replay (test_ledger.LedgerTest.test_both_join_inputs_replay) ... ok
+test_cli_bytecode_roundtrip (test_ledger.LedgerTest.test_cli_bytecode_roundtrip) ... ok
+test_conservative_constant_branch (test_ledger.LedgerTest.test_conservative_constant_branch) ... ok
+test_leak_matches_observed_instruction (test_ledger.LedgerTest.test_leak_matches_observed_instruction) ... ok
+test_loop_end_and_bound (test_ledger.LedgerTest.test_loop_end_and_bound) ... ok
+test_malformed_bytecode (test_ledger.LedgerTest.test_malformed_bytecode) ... ok
+test_nested_handler_fail_precommit (test_ledger.LedgerTest.test_nested_handler_fail_precommit) ... ok
+test_scope_leak (test_ledger.LedgerTest.test_scope_leak) ... ok
+test_terminal_and_typing (test_ledger.LedgerTest.test_terminal_and_typing) ... ok
+test_one_hit_one_missing (test_selectors.SelectorReport.test_one_hit_one_missing) ... ok
+test_requested_hit (test_selectors.SelectorReport.test_requested_hit) ... ok
+test_requested_not_reached (test_selectors.SelectorReport.test_requested_not_reached) ... ok
+test_unobserved_budget (test_selectors.SelectorReport.test_unobserved_budget) ... ok
+test_branch_at_falloff (test_witness.WitnessTests.test_branch_at_falloff) ... ok
+test_budget_concrete_vs_unknown (test_witness.WitnessTests.test_budget_concrete_vs_unknown) ... ok
+test_cli_bytecode_witness (test_witness.WitnessTests.test_cli_bytecode_witness) ... ok
+test_diagnostics_across_opcode_boundaries (test_witness.WitnessTests.test_diagnostics_across_opcode_boundaries) ... ok
+test_frame_contract_loop (test_witness.WitnessTests.test_frame_contract_loop) ... ok
+test_join_both_frames (test_witness.WitnessTests.test_join_both_frames) ... ok
+test_two_failures_required (test_witness.WitnessTests.test_two_failures_required) ... ok
+test_unreachable_constant_branch (test_witness.WitnessTests.test_unreachable_constant_branch) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.452s
+
+OK

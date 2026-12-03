@@ -1,0 +1,376 @@
+{
+  "cases": 768,
+  "distinct_inputs": 640,
+  "envelope_pass": 768,
+  "clip_pass": 184,
+  "oracle_max_error": {
+    "value": "0",
+    "first_case": "G0001"
+  },
+  "max_negative_reaction": {
+    "value": "9",
+    "first_case": "G0717"
+  },
+  "max_gap_times_reaction": {
+    "value": "9/2",
+    "first_case": "G0436"
+  },
+  "max_excess_energy": {
+    "value": "761/90",
+    "first_case": "G0717"
+  },
+  "max_penetration": {
+    "value": "0",
+    "first_case": "G0001"
+  },
+  "groups": [
+    {
+      "stiffness": "uniform",
+      "shape": "uniform",
+      "level": "0",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 13,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0001"
+      },
+      "max_negative_reaction": {
+        "value": "2",
+        "first_case": "G0052"
+      },
+      "max_gap_times_reaction": {
+        "value": "2",
+        "first_case": "G0052"
+      },
+      "max_excess_energy": {
+        "value": "1",
+        "first_case": "G0052"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0001"
+      }
+    },
+    {
+      "stiffness": "uniform",
+      "shape": "uniform",
+      "level": "1/2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 16,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0065"
+      },
+      "max_negative_reaction": {
+        "value": "7/2",
+        "first_case": "G0116"
+      },
+      "max_gap_times_reaction": {
+        "value": "1/2",
+        "first_case": "G0077"
+      },
+      "max_excess_energy": {
+        "value": "49/16",
+        "first_case": "G0116"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0065"
+      }
+    },
+    {
+      "stiffness": "uniform",
+      "shape": "uniform",
+      "level": "2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 42,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0129"
+      },
+      "max_negative_reaction": {
+        "value": "2",
+        "first_case": "G0180"
+      },
+      "max_gap_times_reaction": {
+        "value": "0",
+        "first_case": "G0129"
+      },
+      "max_excess_energy": {
+        "value": "1",
+        "first_case": "G0180"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0129"
+      }
+    },
+    {
+      "stiffness": "uniform",
+      "shape": "center",
+      "level": "0",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 13,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0193"
+      },
+      "max_negative_reaction": {
+        "value": "2",
+        "first_case": "G0244"
+      },
+      "max_gap_times_reaction": {
+        "value": "2",
+        "first_case": "G0244"
+      },
+      "max_excess_energy": {
+        "value": "1",
+        "first_case": "G0244"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0193"
+      }
+    },
+    {
+      "stiffness": "uniform",
+      "shape": "center",
+      "level": "1/2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 11,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0257"
+      },
+      "max_negative_reaction": {
+        "value": "5/2",
+        "first_case": "G0308"
+      },
+      "max_gap_times_reaction": {
+        "value": "5/4",
+        "first_case": "G0308"
+      },
+      "max_excess_energy": {
+        "value": "25/16",
+        "first_case": "G0308"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0257"
+      }
+    },
+    {
+      "stiffness": "uniform",
+      "shape": "center",
+      "level": "2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 18,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0321"
+      },
+      "max_negative_reaction": {
+        "value": "3",
+        "first_case": "G0333"
+      },
+      "max_gap_times_reaction": {
+        "value": "0",
+        "first_case": "G0321"
+      },
+      "max_excess_energy": {
+        "value": "9/2",
+        "first_case": "G0333"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0321"
+      }
+    },
+    {
+      "stiffness": "graded",
+      "shape": "uniform",
+      "level": "0",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 11,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0385"
+      },
+      "max_negative_reaction": {
+        "value": "9/2",
+        "first_case": "G0436"
+      },
+      "max_gap_times_reaction": {
+        "value": "9/2",
+        "first_case": "G0436"
+      },
+      "max_excess_energy": {
+        "value": "9/4",
+        "first_case": "G0436"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0385"
+      }
+    },
+    {
+      "stiffness": "graded",
+      "shape": "uniform",
+      "level": "1/2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 10,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0449"
+      },
+      "max_negative_reaction": {
+        "value": "31/4",
+        "first_case": "G0500"
+      },
+      "max_gap_times_reaction": {
+        "value": "77/45",
+        "first_case": "G0461"
+      },
+      "max_excess_energy": {
+        "value": "961/144",
+        "first_case": "G0500"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0449"
+      }
+    },
+    {
+      "stiffness": "graded",
+      "shape": "uniform",
+      "level": "2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 22,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0513"
+      },
+      "max_negative_reaction": {
+        "value": "7",
+        "first_case": "G0525"
+      },
+      "max_gap_times_reaction": {
+        "value": "0",
+        "first_case": "G0513"
+      },
+      "max_excess_energy": {
+        "value": "49/9",
+        "first_case": "G0564"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0513"
+      }
+    },
+    {
+      "stiffness": "graded",
+      "shape": "center",
+      "level": "0",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 11,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0577"
+      },
+      "max_negative_reaction": {
+        "value": "9/2",
+        "first_case": "G0628"
+      },
+      "max_gap_times_reaction": {
+        "value": "9/2",
+        "first_case": "G0628"
+      },
+      "max_excess_energy": {
+        "value": "9/4",
+        "first_case": "G0628"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0577"
+      }
+    },
+    {
+      "stiffness": "graded",
+      "shape": "center",
+      "level": "1/2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 8,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0641"
+      },
+      "max_negative_reaction": {
+        "value": "47/8",
+        "first_case": "G0692"
+      },
+      "max_gap_times_reaction": {
+        "value": "34/9",
+        "first_case": "G0653"
+      },
+      "max_excess_energy": {
+        "value": "2209/576",
+        "first_case": "G0692"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0641"
+      }
+    },
+    {
+      "stiffness": "graded",
+      "shape": "center",
+      "level": "2",
+      "cases": 64,
+      "distinct_inputs": 64,
+      "envelope_pass": 64,
+      "clip_pass": 9,
+      "oracle_max_error": {
+        "value": "0",
+        "first_case": "G0705"
+      },
+      "max_negative_reaction": {
+        "value": "9",
+        "first_case": "G0717"
+      },
+      "max_gap_times_reaction": {
+        "value": "8/9",
+        "first_case": "G0717"
+      },
+      "max_excess_energy": {
+        "value": "761/90",
+        "first_case": "G0717"
+      },
+      "max_penetration": {
+        "value": "0",
+        "first_case": "G0705"
+      }
+    }
+  ]
+}

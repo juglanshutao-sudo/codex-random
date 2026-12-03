@@ -1,0 +1,102 @@
+{
+  "critical": {
+    "summary": {
+      "budget": 2,
+      "target": 1e+16,
+      "memory": 4,
+      "patches": 2,
+      "q": 0.9999999999999999,
+      "reference": [
+        1.8014398509481984e+16,
+        1.8014398509481984e+16
+      ],
+      "oracle_residual": 0.0,
+      "condition_inf": 1.8014398509481984e+16,
+      "methods": {
+        "plain": {
+          "first_true": null,
+          "first_bound": 1,
+          "first_residual": 1,
+          "final_error": 1.8014398509481984e+16,
+          "final_residual": 1.0,
+          "restarts": 0,
+          "negative_candidates": 0
+        },
+        "anderson": {
+          "first_true": null,
+          "first_bound": 1,
+          "first_residual": 1,
+          "final_error": 1.8014398509481984e+16,
+          "final_residual": 1.0,
+          "restarts": 0,
+          "negative_candidates": 0
+        }
+      }
+    },
+    "observed_step": {
+      "method": "anderson",
+      "products": "1",
+      "residual_inf": "1.0",
+      "error_inf": "1.8014398509481984e+16",
+      "bound_inf": "9007199254740992.0",
+      "energy_defect": "2.0",
+      "minimum_J": "0.0",
+      "J": "[0.0,0.0]",
+      "next_step": "ordinary_start",
+      "history_columns": "0",
+      "rank": "0",
+      "weight_l1": "1.0",
+      "candidate_min": "1.0"
+    }
+  },
+  "precision": {
+    "summary": {
+      "budget": 10,
+      "target": 1e-05,
+      "memory": 4,
+      "patches": 2,
+      "q": 0.9999313354492188,
+      "reference": [
+        1456355555555555.5,
+        1456355555555555.5
+      ],
+      "oracle_residual": 0.0,
+      "condition_inf": 29126.11111111111,
+      "methods": {
+        "plain": {
+          "first_true": null,
+          "first_bound": null,
+          "first_residual": null,
+          "final_error": 1455455802708338.0,
+          "final_residual": 99938218874.93164,
+          "restarts": 0,
+          "negative_candidates": 0
+        },
+        "anderson": {
+          "first_true": 3,
+          "first_bound": 3,
+          "first_residual": 3,
+          "final_error": 0.0,
+          "final_residual": 0.0,
+          "restarts": 0,
+          "negative_candidates": 0
+        }
+      }
+    },
+    "observed_step": {
+      "method": "anderson",
+      "products": "3",
+      "residual_inf": "0.0",
+      "error_inf": "0.0",
+      "bound_inf": "0.0",
+      "energy_defect": "0.0",
+      "minimum_J": "1456355555555555.5",
+      "J": "[1456355555555555.5,1456355555555555.5]",
+      "next_step": "fixed_float",
+      "history_columns": "0",
+      "rank": "0",
+      "weight_l1": "1.0",
+      "candidate_min": "1456355555555555.5"
+    }
+  }
+}

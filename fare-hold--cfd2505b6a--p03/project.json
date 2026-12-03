@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P03",
+  "title": "该留几张座",
+  "category": "F",
+  "core_mechanism": "两阶段订座的边际尾概率与精确收入枚举交叉复核，拆解条件信息价值和分布错设代价",
+  "keywords": [
+    "收益管理",
+    "Littlewood",
+    "订座保护",
+    "条件信息",
+    "模型错设",
+    "离散尾概率"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "run": "python fare_hold.py",
+  "demo": "figures/decisions.png",
+  "review": "reviews/README.md",
+  "verified_code_commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+  "showcase": {
+    "outcome": "42 组正交对照中，24 组因允许随机化而改善。默认例混合保 4 和 5 席，最坏后悔从 4 降为 16/5。",
+    "evidence": "evidence/robust_grid.csv",
+    "preview": "figures/decisions.png",
+    "limit": "两阶段、单航段离散需求，未用航空公司的实际销售数据。",
+    "exploratory": true,
+    "demand_supported": false
+  }
+}

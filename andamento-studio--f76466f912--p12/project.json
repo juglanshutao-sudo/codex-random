@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P12",
+  "title": "石线随流 · Andamento Studio",
+  "category": "D",
+  "core_mechanism": "开放中心线弧长分割、曲线偏移、折返/碰撞留空与逐片修订",
+  "keywords": [
+    "andamento",
+    "镶嵌",
+    "矢量艺术",
+    "曲率",
+    "石片"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V4",
+  "run": "python3 -m http.server 7112 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P12/README.md",
+  "audience": "马赛克创作者沿手绘路径排嵌石带",
+  "main_user_action": "画笔路、沿弯道铺石、拆分长石并导出",
+  "inputs_outputs": "控制点和石宽 → 可编辑构图及矢量嵌石图",
+  "path": "andamento-studio--f76466f912--p12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "delivery_summary": "沿手画曲线铺石、拆分、着色，再测量或修整导出石片间的实际最窄缝。",
+  "limits": "几何单位用于图稿，未实物切割。",
+  "reviewed_tree": "ee5b507e1511f3f88114f4bd3f99964550dfadf3",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_studio",
+      "report": "reviews/P12/studio/final-v4.md"
+    }
+  ],
+  "verified_code_commit": "7e2c175b503f543301a13ff6847d08ce1a2245ab"
+}

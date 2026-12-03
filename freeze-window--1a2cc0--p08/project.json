@@ -1,0 +1,12 @@
+{
+  "title": "测站无冻期年历",
+  "project_id": "20261202-1a2cc08d37-P08",
+  "batch_id": "20261202-1a2cc08d37",
+  "category": "C",
+  "core_mechanism": "日最低温冻结事件、缺测下春秋边界、全窗口三态统计，以及共享缺日温度约束下的逐年配对差值。",
+  "version": "V3",
+  "status": "V3 已通过独立终验",
+  "run": "python freeze.py examples/madison-2000-2024.csv my-calendar",
+  "demo": "examples/madison-comparison/comparison.html",
+  "review": "reviews/acceptance.md"
+}

@@ -1,0 +1,10 @@
+{
+  "vertices": [
+    {"id":"gate","owner":0,"priority":7,"edges":["trap","relay"]},
+    {"id":"relay","owner":0,"priority":1,"edges":["relay","lamp"]},
+    {"id":"lamp","owner":1,"priority":2,"edges":["relay"]},
+    {"id":"trap","owner":1,"priority":1,"edges":["trap","exit"]},
+    {"id":"exit","owner":0,"priority":2,"edges":["trap"]},
+    {"id":"fork","owner":1,"priority":8,"edges":["lamp","trap"]}
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "board": "examples/bottleneck.board",
+    "n": 5,
+    "forbidden_cells": 13,
+    "row_degrees": [
+      3,
+      3,
+      3,
+      2,
+      2
+    ],
+    "column_degrees": [
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "rook_numbers": [
+      1,
+      13,
+      56,
+      96,
+      60,
+      12
+    ],
+    "signed_terms": [
+      120,
+      -312,
+      336,
+      -192,
+      60,
+      -12
+    ],
+    "legal": 0,
+    "allowed_dp": 0,
+    "total": 120,
+    "legal_share": "0",
+    "hit_counts": [
+      0,
+      36,
+      0,
+      72,
+      0,
+      12
+    ],
+    "minimum_violations": 1,
+    "delta_from_first": 0
+  }
+]

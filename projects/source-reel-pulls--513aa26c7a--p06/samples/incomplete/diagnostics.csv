@@ -1,0 +1,9 @@
+level,code,line,event,reel,detail
+error,UNSUPPORTED_ROW,6,004,CAM_B,only single video track V and cut C are supported: 004  CAM_B  V  D 012 00:00:00:10 00:00:00:20 01:00:01:08 01:00:01:18
+error,MOTION,8,005,CAM_B,unsupported timing effect (event line 7): M2   CAM_B  50.0  00:00:00:10
+error,UNSUPPORTED_ROW,9,006,CAM_A,"out must follow in on the same day (zero length, reverse or midnight wrap): 006  CAM_A  V  C  23:59:59:22 00:00:00:10 01:00:02:03 01:00:02:16"
+warning,HANDLE_SHORT,3,001,CAM_A,missing pre=5 post=0
+error,CONTENT_SHORT,3,001,CAM_A,missing source head=3 tail=0
+warning,HANDLE_SHORT,4,002,CAM_A,missing pre=0 post=4
+error,CONTENT_SHORT,4,002,CAM_A,missing source head=0 tail=5
+error,UNKNOWN_REEL,5,003,LOST,no inventory range for this reel

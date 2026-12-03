@@ -1,0 +1,127 @@
+{
+  "cases": {
+    "clean": {
+      "pages": 2,
+      "state": "网络相符",
+      "all_pages_have": [],
+      "pdf_svg_status_pixel_MAE": [
+        1.757,
+        1.698
+      ],
+      "fingerprint": "8E7D2186"
+    },
+    "short": {
+      "pages": 3,
+      "state": "1 项冲突",
+      "all_pages_have": [
+        "IN A",
+        "IN B",
+        "B04",
+        "B12"
+      ],
+      "pdf_svg_status_pixel_MAE": [
+        3.461,
+        3.209,
+        4.468
+      ],
+      "fingerprint": "977C3DC7"
+    },
+    "open": {
+      "pages": 3,
+      "state": "1 项冲突",
+      "all_pages_have": [
+        "断开",
+        "MIX",
+        "E04",
+        "G15"
+      ],
+      "pdf_svg_status_pixel_MAE": [
+        3.328,
+        3.077,
+        4.336
+      ],
+      "fingerprint": "7E30A621"
+    },
+    "three-faults": {
+      "pages": 4,
+      "state": "3 项冲突",
+      "all_pages_have": [
+        "短接",
+        "IN A",
+        "IN B",
+        "MIX",
+        "GND",
+        "B04",
+        "E04"
+      ],
+      "pdf_svg_status_pixel_MAE": [
+        2.787,
+        2.787,
+        2.787,
+        2.787
+      ],
+      "fingerprint": "4EE2D26B"
+    },
+    "long-table": {
+      "pages": 5,
+      "state": "3 项冲突",
+      "assembly_continuation": true
+    }
+  },
+  "mobile": [
+    [
+      "front",
+      "B01",
+      73,
+      "可见 1–12 列 / 16"
+    ],
+    [
+      "front",
+      "H15",
+      291,
+      "可见 5–16 列 / 16"
+    ],
+    [
+      "front",
+      "H16",
+      317,
+      "可见 5–16 列 / 16"
+    ],
+    [
+      "front",
+      "A01",
+      73,
+      "可见 1–12 列 / 16"
+    ],
+    [
+      "back",
+      "B01",
+      317,
+      "可见 1–12 列 / 16"
+    ],
+    [
+      "back",
+      "H15",
+      99,
+      "可见 5–16 列 / 16"
+    ],
+    [
+      "back",
+      "H16",
+      73,
+      "可见 5–16 列 / 16"
+    ],
+    [
+      "back",
+      "A01",
+      317,
+      "可见 1–12 列 / 16"
+    ]
+  ],
+  "print": {
+    "mirrored_centers": 144,
+    "pitch_mm": 2.54,
+    "ruler_mm": 49.977
+  },
+  "browser_errors": []
+}

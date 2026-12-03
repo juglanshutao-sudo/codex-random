@@ -1,0 +1,24 @@
+{
+  "seed": 20261202,
+  "n": [
+    12,
+    48,
+    96
+  ],
+  "k": [
+    8,
+    36,
+    360
+  ],
+  "calibration_per_null": 10000,
+  "trials_per_law": 4000,
+  "laws": [
+    "uniform",
+    "bimodal"
+  ],
+  "alpha": 0.05,
+  "bimodal_kappa": 8,
+  "batch": 256,
+  "numpy": "2.3.5",
+  "rng": "PCG64"
+}

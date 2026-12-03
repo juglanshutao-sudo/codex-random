@@ -1,0 +1,17 @@
+{
+  "convention": "max-even",
+  "move": {
+    "fork": "trap",
+    "gate": "relay",
+    "relay": "lamp",
+    "trap": "trap"
+  },
+  "winner": {
+    "exit": 1,
+    "fork": 1,
+    "gate": 0,
+    "lamp": 0,
+    "relay": 0,
+    "trap": 1
+  }
+}

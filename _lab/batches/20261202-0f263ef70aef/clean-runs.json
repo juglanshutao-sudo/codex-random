@@ -1,0 +1,213 @@
+[
+  {
+    "slot": "P01",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_future_time_is_unobserved (test_ablation.AblationTests.test_future_time_is_unobserved) ... ok\ntest_same_offsets_as_separate_enumeration (test_ablation.AblationTests.test_same_offsets_as_separate_enumeration) ... ok\ntest_unconditioned_methods_ignore_quality (test_ablation.AblationTests.test_unconditioned_methods_ignore_quality) ... ok\ntest_boundary_counts_and_jitter (test_frontier.FrontierTests.test_boundary_counts_and_jitter) ... ok\ntest_denominators_and_component_conservation (test_frontier.FrontierTests.test_denominators_and_component_conservation) ... ok\ntest_known_boundary_and_pointwise_uncertainty (test_frontier.FrontierTests.test_known_boundary_and_pointwise_uncertainty) ... ok\ntest_boundaries (test_pulsehold.PulseTests.test_boundaries) ... ok\ntest_cli_experiment_zero_budget (test_pulsehold.PulseTests.test_cli_experiment_zero_budget) ... ok\ntest_headway_triangles (test_pulsehold.PulseTests.test_headway_triangles) ... ok\ntest_manual (test_pulsehold.PulseTests.test_manual) ... ok\ntest_no_future_information (test_pulsehold.PulseTests.test_no_future_information) ... ok\ntest_oracle_matches_exhaustive_enumeration (test_pulsehold.PulseTests.test_oracle_matches_exhaustive_enumeration) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.198s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P02",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B verify.py",
+        "exit": 0,
+        "output": "{\n  \"oracle\": \"SciPy HiGHS, independent linear constraints on note occurrences\",\n  \"matched\": 126,\n  \"max_oracle_difference_cents\": 5.7144101006656456e-08,\n  \"max_certificate_gap_cents\": 5.714410167279027e-08,\n  \"controls\": \"invalid inputs, zero error, transposition, cycle closure, budget monotonicity, artifact replay\"\n}\n"
+      },
+      {
+        "command": "python -B verify_origins.py",
+        "exit": 0,
+        "output": "{\n  \"cuts\": 96,\n  \"lp_comparisons\": 384,\n  \"max_lp_error_cents\": 5.301451988515282e-08,\n  \"max_same_anchor_error_cents\": 5.684341886080802e-14\n}\n"
+      },
+      {
+        "command": "python -B verify_listening.py",
+        "exit": 0,
+        "output": "{\n  \"fixed\": {\n    \"checked_fundamentals\": 48,\n    \"frames\": 176400,\n    \"attacks\": 24,\n    \"largest_measured_pitch_error_cents\": 0.000765210260450554,\n    \"peak_pcm\": 16391,\n    \"worst_ledger_interval_error_cents\": 11.641287028789634\n  },\n  \"adaptive\": {\n    \"checked_fundamentals\": 48,\n    \"frames\": 176400,\n    \"attacks\": 24,\n    \"largest_measured_pitch_error_cents\": 0.0010659879093870798,\n    \"peak_pcm\": 16351,\n    \"worst_ledger_interval_error_cents\": 6.629515349865301\n  }\n}\n"
+      }
+    ]
+  },
+  {
+    "slot": "P03",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B verify.py",
+        "exit": 0,
+        "output": "test_certificates (__main__.Check.test_certificates) ... ok\ntest_empty_days_and_log (__main__.Check.test_empty_days_and_log) ... ok\ntest_insufficient_or_bad_rows (__main__.Check.test_insufficient_or_bad_rows) ... ok\ntest_inversion (__main__.Check.test_inversion) ... ok\ntest_one_slot (__main__.Check.test_one_slot) ... ok\ntest_path (__main__.Check.test_path) ... ok\ntest_reproduce (__main__.Check.test_reproduce) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 2.067s\n\nOK\n"
+      },
+      {
+        "command": "python -B verify_extensions.py",
+        "exit": 0,
+        "output": "test_audit_rebuild (__main__.DiagnosticsChecks.test_audit_rebuild) ... ok\ntest_one_single_observation (__main__.DiagnosticsChecks.test_one_single_observation) ... ok\ntest_support_regimes (__main__.DiagnosticsChecks.test_support_regimes) ... ok\ntest_symmetric_inverse (__main__.DiagnosticsChecks.test_symmetric_inverse) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 1.377s\n\nOK\n"
+      },
+      {
+        "command": "python -B verify_reprice.py",
+        "exit": 0,
+        "output": "test_frontier (__main__.ServiceChecks.test_frontier) ... ok\ntest_frozen_crossings (__main__.ServiceChecks.test_frozen_crossings) ... ok\ntest_reproduce (__main__.ServiceChecks.test_reproduce) ... ok\ntest_two_step_exact_paths (__main__.ServiceChecks.test_two_step_exact_paths) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 3.436s\n\nOK\n"
+      },
+      {
+        "command": "python -B -m unittest -v test_reprice_output",
+        "exit": 0,
+        "output": "test_small_positive_fee_interval_has_complete_frontier (test_reprice_output.RepriceOutputTests.test_small_positive_fee_interval_has_complete_frontier) ... ok\ntest_unusable_destination_preserves_previous_tables (test_reprice_output.RepriceOutputTests.test_unusable_destination_preserves_previous_tables) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.291s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P04",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_all_checkpoint_aliases_keep_input_bytes (test_outputs.OutputTests.test_all_checkpoint_aliases_keep_input_bytes) ... ok\ntest_failed_final_replace_restores_existing_outputs (test_outputs.OutputTests.test_failed_final_replace_restores_existing_outputs) ... ok\ntest_output_outputs_and_compare_csv_hardlinks (test_outputs.OutputTests.test_output_outputs_and_compare_csv_hardlinks) ... ok\ntest_corrupt_state (test_raster.StripTests.test_corrupt_state) ... ok\ntest_extreme_flats_and_seam_coordinates (test_raster.StripTests.test_extreme_flats_and_seam_coordinates) ... ok\ntest_full_equivalence_for_sizes_parities_and_cuts (test_raster.StripTests.test_full_equivalence_for_sizes_parities_and_cuts) ... ok\ntest_row_phase_and_input_validation (test_raster.StripTests.test_row_phase_and_input_validation) ... ok\ntest_separate_pixel_array_oracle (test_raster.StripTests.test_separate_pixel_array_oracle) ... ok\ntest_split_process_and_reject_wrong_input (test_raster.StripTests.test_split_process_and_reject_wrong_input) ... ok\ntest_all_block_parities_pbm_padding_and_checkpoint_portability (test_stream.StreamTests.test_all_block_parities_pbm_padding_and_checkpoint_portability) ... ok\ntest_edge_references_reconstruct_and_match_preregistered_rows (test_stream.StreamTests.test_edge_references_reconstruct_and_match_preregistered_rows) ... ok\ntest_malformed_input_and_changed_source_preserve_outputs (test_stream.StreamTests.test_malformed_input_and_changed_source_preserve_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 6.492s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P05",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_concurrent_publish_exactly_one_survives (test_bundle.BundleRecovery.test_concurrent_publish_exactly_one_survives) ... ok\ntest_mismatched_url_or_xml_publishes_nothing (test_bundle.BundleRecovery.test_mismatched_url_or_xml_publishes_nothing) ... ok\ntest_repeat_will_not_overwrite_existing_artifact (test_bundle.BundleRecovery.test_repeat_will_not_overwrite_existing_artifact) ... ok\ntest_three_steps_detached_in_new_workspace (test_bundle.BundleRecovery.test_three_steps_detached_in_new_workspace) ... ok\ntest_bad_token_can_reopen_with_byte_identical_initial_page (test_recovery.ReviewedRecovery.test_bad_token_can_reopen_with_byte_identical_initial_page) ... ok\ntest_cli_protects_input_aliases_and_replaces_valid_report (test_recovery.ReviewedRecovery.test_cli_protects_input_aliases_and_replaces_valid_report) ... ok\ntest_expired_first_request_can_be_appended_then_finished (test_recovery.ReviewedRecovery.test_expired_first_request_can_be_appended_then_finished) ... ok\ntest_expiry_does_not_authorize_early_restart (test_recovery.ReviewedRecovery.test_expiry_does_not_authorize_early_restart) ... ok\ntest_foreign_active_or_tombstone_and_deleted_policy (test_recovery.ReviewedRecovery.test_foreign_active_or_tombstone_and_deleted_policy) ... ok\ntest_future_dates_cannot_certify_coverage (test_recovery.ReviewedRecovery.test_future_dates_cannot_certify_coverage) ... ok\ntest_historical_continuation_before_expiry_survives_later_replay (test_recovery.ReviewedRecovery.test_historical_continuation_before_expiry_survives_later_replay) ... ok\ntest_unsettled_then_historical_retry (test_recovery.ReviewedRecovery.test_unsettled_then_historical_retry) ... ok\ntest_capture_preserves_first_page_on_later_transport_failure (test_transport.Transport.test_capture_preserves_first_page_on_later_transport_failure) ... ok\ntest_mixed_invalid_unrelated_and_success_bodies_fail_on_422 (test_transport.Transport.test_mixed_invalid_unrelated_and_success_bodies_fail_on_422) ... ok\ntest_proxy_html_on_success_never_creates_page (test_transport.Transport.test_proxy_html_on_success_never_creates_page) ... ok\ntest_recovery_keeps_status_and_audits_it_on_reentry (test_transport.Transport.test_recovery_keeps_status_and_audits_it_on_reentry) ... ok\ntest_supported_400_and_422_error_envelopes (test_transport.Transport.test_supported_400_and_422_error_envelopes) ... ok\ntest_wrong_http_status_fails_even_with_plausible_oai_xml (test_transport.Transport.test_wrong_http_status_fails_even_with_plausible_oai_xml) ... ok\ntest_cli_failure_leaves_existing_receipt (test_turnback.Replay.test_cli_failure_leaves_existing_receipt) ... ok\ntest_closed_windows_and_provenance (test_turnback.Replay.test_closed_windows_and_provenance) ... ok\ntest_cursor_and_estimate_are_advisory (test_turnback.Replay.test_cursor_and_estimate_are_advisory) ... ok\ntest_duplicates_do_not_advance_or_book_twice (test_turnback.Replay.test_duplicates_do_not_advance_or_book_twice) ... ok\ntest_empty_journal_prompts_exact_initial_request (test_turnback.Replay.test_empty_journal_prompts_exact_initial_request) ... ok\ntest_expiration_inclusive (test_turnback.Replay.test_expiration_inclusive) ... ok\ntest_missing_terminal_token (test_turnback.Replay.test_missing_terminal_token) ... ok\ntest_no_records_on_continuation_not_completion (test_turnback.Replay.test_no_records_on_continuation_not_completion) ... ok\ntest_no_skipped_or_extra_arguments (test_turnback.Replay.test_no_skipped_or_extra_arguments) ... ok\ntest_no_skipping_open_window (test_turnback.Replay.test_no_skipping_open_window) ... ok\ntest_old_attempt_changes_remain_unconfirmed (test_turnback.Replay.test_old_attempt_changes_remain_unconfirmed) ... ok\ntest_open_day_is_not_settled (test_turnback.Replay.test_open_day_is_not_settled) ... ok\ntest_real_zenodo_empty_and_one_second (test_turnback.Replay.test_real_zenodo_empty_and_one_second) ... ok\ntest_reject_checkpoint_stream_or_gap (test_turnback.Replay.test_reject_checkpoint_stream_or_gap) ... ok\ntest_reject_invalid_time_and_mixed_precision (test_turnback.Replay.test_reject_invalid_time_and_mixed_precision) ... ok\ntest_reject_mismatched_response_scope (test_turnback.Replay.test_reject_mismatched_response_scope) ... ok\ntest_reject_records_outside_window (test_turnback.Replay.test_reject_records_outside_window) ... ok\ntest_replay_after_bad_token (test_turnback.Replay.test_replay_after_bad_token) ... ok\n\n----------------------------------------------------------------------\nRan 36 tests in 1.634s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B verify.py",
+        "exit": 0,
+        "output": "test_bad_holdout (__main__.PlacementAudit.test_bad_holdout) ... ok\ntest_clean_corrected_counterpart (__main__.PlacementAudit.test_clean_corrected_counterpart) ... ok\ntest_collinear (__main__.PlacementAudit.test_collinear) ... ok\ntest_duplex (__main__.PlacementAudit.test_duplex) ... ok\ntest_exported_direction_geometry_and_unknowns (__main__.PlacementAudit.test_exported_direction_geometry_and_unknowns) ... ok\ntest_missing_factory_part_in_verified_and_ambiguous_frames (__main__.PlacementAudit.test_missing_factory_part_in_verified_and_ambiguous_frames) ... ok\ntest_source (__main__.PlacementAudit.test_source) ... ok\ntest_unit_mismatch_and_duplicate (__main__.PlacementAudit.test_unit_mismatch_and_duplicate) ... ok\ntest_wraparound_delta (__main__.PlacementAudit.test_wraparound_delta) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.839s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_cli_measured_and_refusal (test_silicon_zero.SiliconTests.test_cli_measured_and_refusal) ... ok\ntest_design_rescues_leverage_and_rank (test_silicon_zero.SiliconTests.test_design_rescues_leverage_and_rank) ... ok\ntest_hand_two_points (test_silicon_zero.SiliconTests.test_hand_two_points) ... ok\ntest_held_out_and_design_forecast_without_refit (test_silicon_zero.SiliconTests.test_held_out_and_design_forecast_without_refit) ... ok\ntest_published_independent_bragg_table (test_silicon_zero.SiliconTests.test_published_independent_bragg_table) ... ok\ntest_rank_and_undefined_deletions (test_silicon_zero.SiliconTests.test_rank_and_undefined_deletions) ... ok\ntest_temperature_and_input_limits (test_silicon_zero.SiliconTests.test_temperature_and_input_limits) ... ok\ntest_uncertainty_scaling_and_height_sign (test_silicon_zero.SiliconTests.test_uncertainty_scaling_and_height_sign) ... ok\ntest_wide_and_narrow (test_silicon_zero.SiliconTests.test_wide_and_narrow) ... ok\ntest_wrong_index_leave_one (test_silicon_zero.SiliconTests.test_wrong_index_leave_one) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.290s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_bad_row_numbers (test_flow.FlowTests.test_bad_row_numbers) ... ok\ntest_duplicate_blow (test_flow.FlowTests.test_duplicate_blow) ... ok\ntest_duplicate_tin_and_bad_slope (test_flow.FlowTests.test_duplicate_tin_and_bad_slope) ... ok\ntest_exact_curve_and_repeat (test_flow.FlowTests.test_exact_curve_and_repeat) ... ok\ntest_export_exclusive (test_flow.FlowTests.test_export_exclusive) ... ok\ntest_independent_channels (test_flow.FlowTests.test_independent_channels) ... ok\ntest_np_observation_vs_missing_and_conflict (test_flow.FlowTests.test_np_observation_vs_missing_and_conflict) ... ok\ntest_pi_np_when_pl_exceeds_ll (test_flow.FlowTests.test_pi_np_when_pl_exceeds_ll) ... ok\ntest_published_fixture (test_flow.FlowTests.test_published_fixture) ... ok\ntest_reversal_border_and_context (test_flow.FlowTests.test_reversal_border_and_context) ... ok\ntest_reversal_holds_only_ll_and_worst_pair_is_in_blow_order (test_flow.FlowTests.test_reversal_holds_only_ll_and_worst_pair_is_in_blow_order) ... ok\ntest_same_side (test_flow.FlowTests.test_same_side) ... ok\ntest_spread_threshold (test_flow.FlowTests.test_spread_threshold) ... ok\ntest_structural_errors (test_flow.FlowTests.test_structural_errors) ... ok\ntest_native_roundtrip_and_published_reading (test_worksheet.FormTests.test_native_roundtrip_and_published_reading) ... ok\ntest_np_and_method_b (test_worksheet.FormTests.test_np_and_method_b) ... ok\ntest_pl_raw_fields_and_partial_trial (test_worksheet.FormTests.test_pl_raw_fields_and_partial_trial) ... ok\ntest_reversal_and_worklist_cross_reference (test_worksheet.RetakeTests.test_reversal_and_worklist_cross_reference) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.426s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "node tests/rules.cjs",
+        "exit": 0,
+        "output": "松下初光 1 root moves, 1 force-win, 1 plies to mate\n树心的裂隙 2 root moves, 1 force-win, 1 plies to mate\n两条山径 2 root moves, 1 force-win, 3 plies to mate\n折返的溪谷 2 root moves, 1 force-win, 3 plies to mate\n双层树皮 2 root moves, 1 force-win, 5 plies to mate\n林冠尽头 2 root moves, 1 force-win, 5 plies to mate\nPASS release, single-disc capture, mandatory chain, same endpoint/different route, repeated-column restriction, draw and illegal records; sample 20 turns → A\n"
+      },
+      {
+        "command": "python -B tests/oracle.py",
+        "exit": 0,
+        "output": "[\n  {\n    \"name\": \"\\u677e\\u4e0b\\u521d\\u5149\",\n    \"plies\": 1,\n    \"roots\": [\n      [\n        \"E3\",\n        \"C5\",\n        \"A3\"\n      ]\n    ],\n    \"winning\": [\n      [\n        \"E3\",\n        \"C5\",\n        \"A3\"\n      ]\n    ],\n    \"outcome\": \"Fern immobilizes Amber\"\n  },\n  {\n    \"name\": \"\\u6811\\u5fc3\\u7684\\u88c2\\u9699\",\n    \"plies\": 1,\n    \"roots\": [\n      [\n        \"B2\",\n        \"D4\"\n      ],\n      [\n        \"B4\",\n        \"D2\"\n      ]\n    ],\n    \"winning\": [\n      [\n        \"B2\",\n        \"D4\"\n      ]\n    ],\n    \"outcome\": \"Fern immobilizes Amber\"\n  },\n  {\n    \"name\": \"\\u4e24\\u6761\\u5c71\\u5f84\",\n    \"plies\": 3,\n    \"roots\": [\n      [\n        \"C1\",\n        \"E3\"\n      ],\n      [\n        \"C3\",\n        \"E1\"\n      ]\n    ],\n    \"winning\": [\n      [\n        \"C1\",\n        \"E3\"\n      ]\n    ],\n    \"outcome\": \"Fern immobilizes Amber\"\n  },\n  {\n    \"name\": \"\\u6298\\u8fd4\\u7684\\u6eaa\\u8c37\",\n    \"plies\": 3,\n    \"roots\": [\n      [\n        \"A1\",\n        \"C3\",\n        \"E1\"\n      ],\n      [\n        \"A3\",\n        \"C1\",\n        \"E3\"\n      ]\n    ],\n    \"winning\": [\n      [\n        \"A3\",\n        \"C1\",\n        \"E3\"\n      ]\n    ],\n    \"outcome\": \"Fern immobilizes Amber\"\n  },\n  {\n    \"name\": \"\\u53cc\\u5c42\\u6811\\u76ae\",\n    \"plies\": 5,\n    \"roots\": [\n      [\n        \"D4\",\n        \"B2\"\n      ],\n      [\n        \"E3\",\n        \"C1\"\n      ]\n    ],\n    \"winning\": [\n      [\n        \"D4\",\n        \"B2\"\n      ]\n    ],\n    \"outcome\": \"Fern immobilizes Amber\"\n  },\n  {\n    \"name\": \"\\u6797\\u51a0\\u5c3d\\u5934\",\n    \"plies\": 5,\n    \"roots\": [\n      [\n        \"E1\",\n        \"C3\",\n        \"E5\"\n      ],\n      [\n        \"E3\",\n        \"C5\"\n      ]\n    ],\n    \"winning\": [\n      [\n        \"E1\",\n        \"C3\",\n        \"E5\"\n      ]\n    ],\n    \"outcome\": \"Fern immobilizes Amber\"\n  }\n]\n"
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "node tests/geometry.js",
+        "exit": 0,
+        "output": "V0 PASS • independent expected spans: rectangle, enclosed hole, notch, shallow boundary crossing; 18 text-conservation / glyph-containment cases; outside and self-crossing rejected.\n"
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B tests/probe_v0.py",
+        "exit": 0,
+        "output": "Observed gate order: 0 1 2 3 4 5 6 7 8 9 10 11 0\nAsymmetric +4 mark restored at mirrored right for every exposure.\nPass criterion met: twelve distinct poses, upright right-side mark, cyclic wrap.\n"
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B checks/v0.py",
+        "exit": 0,
+        "output": "(('Ada', 0), ('Kit', 1)) => ({'Ada': 1, 'Kit': 0}, 0)\n(('Kit', 1), ('Ada', 0)) => ({'Kit': 1, 'Ada': 1}, 1)\n"
+      },
+      {
+        "command": "python -B checks/prove.py",
+        "exit": 0,
+        "output": "[\n  {\n    \"case\": \"First crossing\",\n    \"settings\": 2,\n    \"successes\": 1,\n    \"minimum\": 1,\n    \"solution\": [\n      0\n    ],\n    \"initial_arrivals\": [\n      0,\n      0\n    ],\n    \"solution_arrivals\": [\n      1,\n      0\n    ]\n  },\n  {\n    \"case\": \"Same platform\",\n    \"settings\": 4,\n    \"successes\": 1,\n    \"minimum\": 2,\n    \"solution\": [\n      1,\n      0\n    ],\n    \"initial_arrivals\": [\n      0,\n      1,\n      1\n    ],\n    \"solution_arrivals\": [\n      1,\n      0,\n      1\n    ]\n  },\n  {\n    \"case\": \"Late connection\",\n    \"settings\": 8,\n    \"successes\": 1,\n    \"minimum\": 2,\n    \"solution\": [\n      0,\n      1,\n      1\n    ],\n    \"initial_arrivals\": [\n      2,\n      0,\n      2,\n      0\n    ],\n    \"solution_arrivals\": [\n      0,\n      2,\n      1,\n      1\n    ]\n  },\n  {\n    \"case\": \"Platform echo\",\n    \"settings\": 16,\n    \"successes\": 1,\n    \"minimum\": 3,\n    \"solution\": [\n      0,\n      0,\n      0,\n      1\n    ],\n    \"initial_arrivals\": [\n      1,\n      1,\n      0,\n      0\n    ],\n    \"solution_arrivals\": [\n      2,\n      0,\n      0,\n      1\n    ]\n  },\n  {\n    \"case\": \"Paper transfer\",\n    \"settings\": 32,\n    \"successes\": 1,\n    \"minimum\": 3,\n    \"solution\": [\n      0,\n      0,\n      0,\n      0,\n      1\n    ],\n    \"initial_arrivals\": [\n      1,\n      3,\n      1,\n      1,\n      3\n    ],\n    \"solution_arrivals\": [\n      3,\n      2,\n      2,\n      0,\n      3\n    ]\n  },\n  {\n    \"case\": \"Back passage\",\n    \"settings\": 64,\n    \"successes\": 1,\n    \"minimum\": 4,\n    \"solution\": [\n      1,\n      1,\n      1,\n      0,\n      0,\n      0\n    ],\n    \"initial_arrivals\": [\n      2,\n      2,\n      3,\n      0,\n      1\n    ],\n    \"solution_arrivals\": [\n      1,\n      3,\n      2,\n      2,\n      0\n    ]\n  },\n  {\n    \"case\": \"Split signal\",\n    \"settings\": 128,\n    \"successes\": 1,\n    \"minimum\": 4,\n    \"solution\": [\n      1,\n      1,\n      0,\n      0,\n      0,\n      0,\n      0\n    ],\n    \"initial_arrivals\": [\n      1,\n      2,\n      1,\n      0,\n      1,\n      2\n    ],\n    \"solution_arrivals\": [\n      2,\n      3,\n      0,\n      1,\n      0,\n      3\n    ]\n  },\n  {\n    \"case\": \"Last departure\",\n    \"settings\": 256,\n    \"successes\": 1,\n    \"minimum\": 5,\n    \"solution\": [\n      1,\n      1,\n      0,\n      0,\n      0,\n      0,\n      0,\n      1\n    ],\n    \"initial_arrivals\": [\n      1,\n      3,\n      1,\n      3,\n      0,\n      0\n    ],\n    \"solution_arrivals\": [\n      3,\n      2,\n      0,\n      0,\n      3,\n      1\n    ]\n  }\n]\n"
+      }
+    ]
+  },
+  {
+    "slot": "P13",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_complete_sb_and_minimality_by_replay (test_fences.FenceDiagnosisTests.test_complete_sb_and_minimality_by_replay) ... ok\ntest_equal_optima_and_trial_budget (test_fences.FenceDiagnosisTests.test_equal_optima_and_trial_budget) ... ok\ntest_existing_fence_zero_extra_and_unsolvable (test_fences.FenceDiagnosisTests.test_existing_fence_zero_extra_and_unsolvable) ... ok\ntest_extract_checks_modified_and_malformed_trials (test_fences.FenceDiagnosisTests.test_extract_checks_modified_and_malformed_trials) ... ok\ntest_public_cli_fence_report_roundtrip (test_fences.FenceDiagnosisTests.test_public_cli_fence_report_roundtrip) ... ok\ntest_state_budget_never_proves_a_false_minimum (test_fences.FenceDiagnosisTests.test_state_budget_never_proves_a_false_minimum) ... ok\ntest_nonstandard_json_and_unknown_receipt_field (test_jsonio.StrictInputTests.test_nonstandard_json_and_unknown_receipt_field) ... ok\ntest_three_duplicate_entry_points (test_jsonio.StrictInputTests.test_three_duplicate_entry_points) ... ok\ntest_all_witnesses_replay_and_tampering_rejected (test_litmus.MemoryTests.test_all_witnesses_replay_and_tampering_rejected) ... ok\ntest_bound_cut_exact_and_oversized (test_litmus.MemoryTests.test_bound_cut_exact_and_oversized) ... ok\ntest_fence_waits_on_own_queue_only (test_litmus.MemoryTests.test_fence_waits_on_own_queue_only) ... ok\ntest_malformed_and_empty_threads (test_litmus.MemoryTests.test_malformed_and_empty_threads) ... ok\ntest_message_passing (test_litmus.MemoryTests.test_message_passing) ... ok\ntest_newest_forward_and_fifo_publication (test_litmus.MemoryTests.test_newest_forward_and_fifo_publication) ... ok\ntest_public_cli (test_litmus.MemoryTests.test_public_cli) ... ok\ntest_sb_independent_partial_order_oracle (test_litmus.MemoryTests.test_sb_independent_partial_order_oracle) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.797s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P14",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest -v",
+        "exit": 0,
+        "output": "test_decode_partial_then_completed_boundary_and_explain_refusal (test_inspect.InspectTests.test_decode_partial_then_completed_boundary_and_explain_refusal) ... ok\ntest_explicit_null_original_is_a_mismatch (test_inspect.InspectTests.test_explicit_null_original_is_a_mismatch) ... ok\ntest_growing_redex_stops_before_oversize_and_missing_rules_replay (test_inspect.InspectTests.test_growing_redex_stops_before_oversize_and_missing_rules_replay) ... ok\ntest_prefix_checks_later_tamper_and_legacy_text (test_inspect.InspectTests.test_prefix_checks_later_tamper_and_legacy_text) ... ok\ntest_seam_paths_and_circle_two_parallel_legs (test_inspect.InspectTests.test_seam_paths_and_circle_two_parallel_legs) ... ok\ntest_bounded_and_boundary_exact (test_port_redex.ReducerTests.test_bounded_and_boundary_exact) ... ok\ntest_invalid_wiring (test_port_redex.ReducerTests.test_invalid_wiring) ... ok\ntest_open_arithmetic_both_orders_and_trace (test_port_redex.ReducerTests.test_open_arithmetic_both_orders_and_trace) ... ok\ntest_unmatched_pair (test_port_redex.ReducerTests.test_unmatched_pair) ... ok\ntest_wire_circle (test_port_redex.ReducerTests.test_wire_circle) ... ok\ntest_open_wire_and_circle_edits_replayed_and_tamper_evident (test_replay.ReplayTests.test_open_wire_and_circle_edits_replayed_and_tamper_evident) ... ok\ntest_self_contained_both_strategies_and_old_traces (test_replay.ReplayTests.test_self_contained_both_strategies_and_old_traces) ... ok\ntest_stopping_limit_and_invalid_final_claims (test_replay.ReplayTests.test_stopping_limit_and_invalid_final_claims) ... ok\ntest_utf16_rejected_and_canonical_id (test_replay.ReplayTests.test_utf16_rejected_and_canonical_id) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 4.554s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest discover -v",
+        "exit": 0,
+        "output": "test_choice_path_validation_and_nested_reproduction (test_explanation.Explanation.test_choice_path_validation_and_nested_reproduction) ... ok\ntest_explain_verified_deep_child_and_reject_tampered_sibling (test_explanation.Explanation.test_explain_verified_deep_child_and_reject_tampered_sibling) ... ok\ntest_incomparable_and_alpha_equivalent_heads (test_explanation.Explanation.test_incomparable_and_alpha_equivalent_heads) ... ok\ntest_reproduce_both_branches_from_generated_commands (test_explanation.Explanation.test_reproduce_both_branches_from_generated_commands) ... ok\ntest_budget_even_when_every_goal_identical (test_recursive.GuidedRecursion.test_budget_even_when_every_goal_identical) ... ok\ntest_intervening_deterministic_goal (test_recursive.GuidedRecursion.test_intervening_deterministic_goal) ... ok\ntest_no_further_guide_cycles_and_typos_fail (test_recursive.GuidedRecursion.test_no_further_guide_cycles_and_typos_fail) ... ok\ntest_stop_then_replay (test_recursive.GuidedRecursion.test_stop_then_replay) ... ok\ntest_cli_exits_and_duplicate_fields (test_trail.TrailTests.test_cli_exits_and_duplicate_fields) ... ok\ntest_cycle_reports_ancestor (test_trail.TrailTests.test_cycle_reports_ancestor) ... ok\ntest_depth_budget_and_growth (test_trail.TrailTests.test_depth_budget_and_growth) ... ok\ntest_doubling_hits_term_budget (test_trail.TrailTests.test_doubling_hits_term_budget) ... ok\ntest_four_independent_truth_table_rows (test_trail.TrailTests.test_four_independent_truth_table_rows) ... ok\ntest_guide_both_outcomes_and_unused_path (test_trail.TrailTests.test_guide_both_outcomes_and_unused_path) ... ok\ntest_input_contract (test_trail.TrailTests.test_input_contract) ... ok\ntest_published_overlap_then_unique (test_trail.TrailTests.test_published_overlap_then_unique) ... ok\ntest_reject_tampering (test_trail.TrailTests.test_reject_tampering) ... ok\ntest_two_sibling_occurrences_and_local_variable_scopes (test_trail.TrailTests.test_two_sibling_occurrences_and_local_variable_scopes) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 1.122s\n\nOK\n"
+      }
+    ]
+  },
+  {
+    "slot": "P16",
+    "code": "41a396966a8e4767074de238a0678962b852d5ee",
+    "runs": [
+      {
+        "command": "python -B -m unittest discover -v",
+        "exit": 0,
+        "output": "test_cli_entry (test_cake.CakeTests.test_cli_entry) ... ok\ntest_corruption (test_cake.CakeTests.test_corruption) ... ok\ntest_exact_tie_and_true_near_tie (test_cake.CakeTests.test_exact_tie_and_true_near_tie) ... ok\ntest_exhaustive_two_cells (test_cake.CakeTests.test_exhaustive_two_cells) ... ok\ntest_forced_zero_tail (test_cake.CakeTests.test_forced_zero_tail) ... ok\ntest_invalid_inputs (test_cake.CakeTests.test_invalid_inputs) ... ok\ntest_known_witness (test_cake.CakeTests.test_known_witness) ... ok\ntest_seeded_multi_cell_profiles (test_cake.CakeTests.test_seeded_multi_cell_profiles) ... ok\ntest_zero_prefix_and_leftmost_plateau (test_cake.CakeTests.test_zero_prefix_and_leftmost_plateau) ... ok\ntest_all_directions_and_roles (test_pairproof.PairProofTests.test_all_directions_and_roles) ... ok\ntest_case_with_local_envy (test_pairproof.PairProofTests.test_case_with_local_envy) ... ok\ntest_why_is_bound_to_audited_certificate (test_pairproof.PairProofTests.test_why_is_bound_to_audited_certificate) ... ok\ntest_step_two_reasons (test_steps.StepTest.test_step_two_reasons) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 2.385s\n\nOK\n"
+      }
+    ]
+  }
+]

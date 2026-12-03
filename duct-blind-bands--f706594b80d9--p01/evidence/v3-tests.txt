@@ -1,0 +1,26 @@
+test_published_intervals_match_per_frequency_thresholds (test_placement.PlacementTests.test_published_intervals_match_per_frequency_thresholds) ... ok
+test_rank_and_gram_condition_against_direct_svd (test_placement.PlacementTests.test_rank_and_gram_condition_against_direct_svd) ... ok
+test_samples_recompute_tail_and_fixed_channel_control (test_placement.PlacementTests.test_samples_recompute_tail_and_fixed_channel_control) ... ok
+test_corrupted_primary_statistics_rejected (test_revisions.ReviewRegressions.test_corrupted_primary_statistics_rejected) ... ok
+test_invalid_denominator_through_csv (test_revisions.ReviewRegressions.test_invalid_denominator_through_csv) ... ok
+test_rank_and_frequency_mask_are_consistent (test_revisions.ReviewRegressions.test_rank_and_frequency_mask_are_consistent) ... ok
+test_analytic_reflections (test_study.DecompositionTests.test_analytic_reflections) ... ok
+test_cramer_formula (test_study.DecompositionTests.test_cramer_formula) ... ok
+test_equal_common_gain_cancels (test_study.DecompositionTests.test_equal_common_gain_cancels) ... ok
+test_grid_rejections (test_study.DecompositionTests.test_grid_rejections) ... ok
+test_half_wavelength (test_study.DecompositionTests.test_half_wavelength) ... ok
+test_miniature_e2e (test_study.DecompositionTests.test_miniature_e2e) ... ok
+test_pressure_node_is_solvable (test_study.DecompositionTests.test_pressure_node_is_solvable) ... ok
+test_ratio_undefined_without_incident (test_study.DecompositionTests.test_ratio_undefined_without_incident) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.477s
+
+OK
+1 frequencies × 1 seeds. Wrote tables to /tmp/tmpho5zybxe
+Wrote 12 estimates to /tmp/tmp2mvlukqa/estimates.csv
+1 frequencies × 1 seeds. Wrote tables to /tmp/tmpihukc0h_
+Verified 9 per-seed records, 9 frequency summaries, 9 coverage groups including near-null and singular metrics.
+1 frequencies × 1 seeds. Wrote tables to /tmp/tmpihukc0h_
+Verified 9 per-seed records, 9 frequency summaries, 9 coverage groups including near-null and singular metrics.
+1 frequencies × 2 seeds. Wrote tables to /tmp/tmpe13hdnmo

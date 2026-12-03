@@ -1,0 +1,162 @@
+[
+  {
+    "section": 1,
+    "title": "水纹",
+    "half": 1,
+    "start": 0,
+    "end": 1440,
+    "upper": "P2",
+    "lower": "P8",
+    "upper_order": [
+      2,
+      5,
+      1,
+      3,
+      0,
+      4
+    ],
+    "lower_order": [
+      8,
+      11,
+      7,
+      9,
+      6,
+      10
+    ],
+    "aggregate": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "trivial": false
+  },
+  {
+    "section": 1,
+    "title": "水纹",
+    "half": 2,
+    "start": 1440,
+    "end": 2880,
+    "upper": "P2",
+    "lower": "P8",
+    "upper_order": [
+      8,
+      11,
+      7,
+      10,
+      6,
+      9
+    ],
+    "lower_order": [
+      2,
+      5,
+      1,
+      4,
+      0,
+      3
+    ],
+    "aggregate": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "trivial": false
+  },
+  {
+    "section": 2,
+    "title": "桥墩的影子",
+    "half": 1,
+    "start": 2880,
+    "end": 4320,
+    "upper": "I9",
+    "lower": "RI9",
+    "upper_order": [
+      9,
+      6,
+      10,
+      8,
+      11,
+      7
+    ],
+    "lower_order": [
+      2,
+      5,
+      1,
+      4,
+      0,
+      3
+    ],
+    "aggregate": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "trivial": true
+  },
+  {
+    "section": 2,
+    "title": "桥墩的影子",
+    "half": 2,
+    "start": 4320,
+    "end": 6240,
+    "upper": "I9",
+    "lower": "RI9",
+    "upper_order": [
+      3,
+      0,
+      4,
+      1,
+      5,
+      2
+    ],
+    "lower_order": [
+      7,
+      11,
+      8,
+      10,
+      6,
+      9
+    ],
+    "aggregate": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "trivial": true
+  }
+]

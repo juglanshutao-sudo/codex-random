@@ -1,0 +1,90 @@
+[
+  {
+    "modified_record": 1,
+    "field": "self",
+    "value": "",
+    "exit": 0,
+    "role": "ultimate",
+    "status": "AMBIGUOUS",
+    "covered_slots": 13,
+    "evidence_ref": "rr:RelationshipRecord[1]",
+    "flags": [
+      "RENEWAL_DUE_PASSED",
+      "SELF_PARENT"
+    ]
+  },
+  {
+    "modified_record": 2,
+    "field": "self",
+    "value": "",
+    "exit": 0,
+    "role": "direct",
+    "status": "AMBIGUOUS",
+    "covered_slots": 13,
+    "evidence_ref": "rr:RelationshipRecord[2]",
+    "flags": [
+      "RENEWAL_DUE_PASSED",
+      "SELF_PARENT"
+    ]
+  },
+  {
+    "modified_record": 1,
+    "field": "StartDate",
+    "value": "2021-11-10T05:21:24Z",
+    "exit": 0,
+    "role": "ultimate",
+    "status": "REPORTED",
+    "covered_slots": 14,
+    "evidence_ref": "rr:RelationshipRecord[1]",
+    "flags": [
+      "RENEWAL_DUE_PASSED"
+    ]
+  },
+  {
+    "modified_record": 1,
+    "field": "StartDate",
+    "value": "2021-11-10T05:21:24.0000001Z",
+    "exit": 0,
+    "role": "ultimate",
+    "status": "NOT_CURRENT",
+    "covered_slots": 13,
+    "evidence_ref": "rr:RelationshipRecord[1]",
+    "flags": [
+      "RENEWAL_DUE_PASSED"
+    ]
+  },
+  {
+    "modified_record": 1,
+    "field": "EndDate",
+    "value": "2021-11-10T05:21:23.999999999Z",
+    "exit": 0,
+    "role": "ultimate",
+    "status": "NOT_CURRENT",
+    "covered_slots": 13,
+    "evidence_ref": "rr:RelationshipRecord[1]",
+    "flags": [
+      "RENEWAL_DUE_PASSED"
+    ]
+  },
+  {
+    "modified_record": 1,
+    "field": "EndDate",
+    "value": "2021-11-10T06:21:24.000000000+01:00",
+    "exit": 0,
+    "role": "ultimate",
+    "status": "REPORTED",
+    "covered_slots": 14,
+    "evidence_ref": "rr:RelationshipRecord[1]",
+    "flags": [
+      "RENEWAL_DUE_PASSED"
+    ]
+  },
+  {
+    "modified_record": 1,
+    "field": "StartDate",
+    "value": "2021-11-10T05:21:24.0000000001Z",
+    "exit": 2,
+    "stderr": "filing map: modified-rr.xml: RelationshipRecord[1]: fraction finer than one nanosecond: '2021-11-10T05:21:24.0000000001Z'",
+    "stdout_bytes": 0
+  }
+]

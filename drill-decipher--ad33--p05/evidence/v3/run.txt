@@ -1,0 +1,22 @@
+plan
+ambiguous | 2 组相容几何 | result/report.json
+next_measurement: fully_separating | 已比较 3 对孔
+在给定公差内，一次孔心距测量可区分所有相容几何。
+比较 L7 / L9 孔心距，最坏保留 1 组
+  G002  0.22360680 mm  预计读数范围约 [0.20360680, 0.24360680] mm
+  G001  2.2360680 mm  预计读数范围约 [2.2160680, 2.2560680] mm
+translation
+unverified | 2 组相容几何 | result/report.json
+next_measurement: identical_distances | 已比较 3 对孔
+所选孔对在各组中的中心距全相同。可核对绝对基准位置、直径或文件声明。
+touching
+ambiguous | 2 组相容几何 | result/report.json
+next_measurement: overlapping_intervals | 已比较 1 对孔
+各候选测量区间存在共同读数，单次测量不能保证消歧。
+比较 L7 / L8 孔心距，最坏保留 2 组
+  G002  0.1 mm  预计读数范围约 [0, 0.55] mm
+  G001  1 mm  预计读数范围约 [0.55, 1.45] mm
+confirmation
+unique_geometry | 1 组相容几何 | result/report.json
+next_measurement: single_geometry | 已比较 0 对孔
+仅余一组孔几何，无组间距离可比较。

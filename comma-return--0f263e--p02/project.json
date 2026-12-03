@@ -1,0 +1,37 @@
+{
+  "title": "逗差归航",
+  "project_id": "20261202-0f263ef70aef-P02",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "F",
+  "status": "独立终验通过",
+  "version": "V3",
+  "summary": "九条定锚转调谱面的纯律误差前沿、96 个循环起点敏感性对照及逐音可核查的双调律录音。",
+  "core_mechanism": "时序音高差分约束、负环下界与同约束最优固定音律比较",
+  "keywords": [
+    "纯律",
+    "转调",
+    "差分约束",
+    "逗差",
+    "最坏误差"
+  ],
+  "run": "python -B compass.py solve examples/pump.json --budget 8 --mode adaptive",
+  "demo": "evidence/frontier.png",
+  "review": "reviews/accepted.md",
+  "author": "/root/p02",
+  "evidence": [
+    "protocol.md",
+    "evidence/primary.json",
+    "evidence/frontier.csv",
+    "evidence/example.json",
+    "evidence/verification.json",
+    "stages.md",
+    "evidence/origins/summary.json",
+    "evidence/listening/render.json"
+  ],
+  "independent_reviewers": [
+    "/root/research_context",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ],
+  "reviewed_source": "4c0c6467b4ec9f224993cef62df28582e9a6044a"
+}

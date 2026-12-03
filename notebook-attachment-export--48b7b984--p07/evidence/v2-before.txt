@@ -1,0 +1,36 @@
+test_verifier_rejects_cross_cell_swap (__main__.ExportTests.test_verifier_rejects_cross_cell_swap) ... FAIL
+test_verifier_rejects_same_cell_swap (__main__.ExportTests.test_verifier_rejects_same_cell_swap) ... FAIL
+test_verifier_rejects_moved_cell_boundary (__main__.ExportTests.test_verifier_rejects_moved_cell_boundary) ... FAIL
+
+======================================================================
+FAIL: test_verifier_rejects_cross_cell_swap (__main__.ExportTests.test_verifier_rejects_cross_cell_swap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-obs/notebook-attachment-export--48b7b984--p07/checks/test_export.py", line 194, in test_verifier_rejects_cross_cell_swap
+    self.swap_and_verify()
+  File "/workspace/lab-obs/notebook-attachment-export--48b7b984--p07/checks/test_export.py", line 187, in swap_and_verify
+    self.assertNotEqual(result.returncode, 0, 'cell/image order change was accepted')
+AssertionError: 0 == 0 : cell/image order change was accepted
+
+======================================================================
+FAIL: test_verifier_rejects_same_cell_swap (__main__.ExportTests.test_verifier_rejects_same_cell_swap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-obs/notebook-attachment-export--48b7b984--p07/checks/test_export.py", line 200, in test_verifier_rejects_same_cell_swap
+    self.swap_and_verify()
+  File "/workspace/lab-obs/notebook-attachment-export--48b7b984--p07/checks/test_export.py", line 187, in swap_and_verify
+    self.assertNotEqual(result.returncode, 0, 'cell/image order change was accepted')
+AssertionError: 0 == 0 : cell/image order change was accepted
+
+======================================================================
+FAIL: test_verifier_rejects_moved_cell_boundary (__main__.ExportTests.test_verifier_rejects_moved_cell_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-obs/notebook-attachment-export--48b7b984--p07/checks/test_export.py", line 212, in test_verifier_rejects_moved_cell_boundary
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.496s
+
+FAILED (failures=3)

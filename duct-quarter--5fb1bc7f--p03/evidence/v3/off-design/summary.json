@@ -1,0 +1,86 @@
+{
+  "geometric": {
+    "design_r": 0.07921806282078722,
+    "length_mm": 94.32500000000002,
+    "middle_cm2": 4.0,
+    "energy_error": 5.551115123125783e-16,
+    "interface_error": 3.3422138886441676e-16,
+    "band": {
+      "status": "outside",
+      "low": null,
+      "high": null,
+      "width": 0.0,
+      "left_censored": false,
+      "right_censored": false
+    },
+    "best": {
+      "kind": "interior",
+      "frequency": 0.9090909090909091,
+      "min_r": 9.091611760791816e-32,
+      "band": {
+        "status": "bounded",
+        "low": 0.8381006137627979,
+        "high": 0.98008120441902,
+        "width": 0.14198059065622215,
+        "left_censored": false,
+        "right_censored": false
+      }
+    }
+  },
+  "arithmetic": {
+    "design_r": 0.42973079269053405,
+    "length_mm": 94.32500000000002,
+    "middle_cm2": 8.5,
+    "energy_error": 6.661338147750939e-16,
+    "interface_error": 4.613190423717512e-16,
+    "band": {
+      "status": "outside",
+      "low": null,
+      "high": null,
+      "width": 0.0,
+      "left_censored": false,
+      "right_censored": false
+    },
+    "best": {
+      "kind": "interior",
+      "frequency": 0.9090909090909091,
+      "min_r": 0.40627081510966295,
+      "band": {
+        "status": "outside",
+        "low": null,
+        "high": null,
+        "width": 0.0,
+        "left_censored": false,
+        "right_censored": false
+      }
+    }
+  },
+  "direct": {
+    "design_r": 0.7785467128027681,
+    "length_mm": 0,
+    "middle_cm2": null,
+    "energy_error": 0.0,
+    "interface_error": 1.1102230246251565e-16,
+    "band": {
+      "status": "outside",
+      "low": null,
+      "high": null,
+      "width": 0.0,
+      "left_censored": false,
+      "right_censored": false
+    },
+    "best": {
+      "kind": "flat",
+      "frequency": null,
+      "min_r": 0.7785467128027681,
+      "band": {
+        "status": "outside",
+        "low": null,
+        "high": null,
+        "width": 0.0,
+        "left_censored": false,
+        "right_censored": false
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "1..8": {
+    "width": 7,
+    "source": "args",
+    "before": "break",
+    "after": "flat",
+    "witness": {
+      "fits": true,
+      "reason": "end",
+      "column": 8
+    },
+    "previous_width": 6,
+    "previous_witness": {
+      "fits": false,
+      "reason": "overflow",
+      "source": "close",
+      "scope": "suffix",
+      "column": 7,
+      "token_offset": 0,
+      "token_start": 7
+    },
+    "interval": "adjacent"
+  },
+  "1,7": {
+    "width": 7,
+    "source": "args",
+    "before": "break",
+    "after": "flat",
+    "witness": {
+      "fits": true,
+      "reason": "end",
+      "column": 8
+    },
+    "previous_width": 1,
+    "previous_witness": {
+      "fits": false,
+      "reason": "overflow",
+      "source": "left",
+      "scope": "group",
+      "column": 2,
+      "token_offset": 0,
+      "token_start": 2
+    },
+    "interval": "sampled"
+  },
+  "inherited": {
+    "width": 54,
+    "source": "json-args",
+    "before": "flat",
+    "after": "flat*",
+    "witness": null,
+    "previous_width": 53,
+    "previous_witness": {
+      "fits": true,
+      "reason": "newline",
+      "source": "print-call/before-close",
+      "scope": "suffix",
+      "column": 50
+    },
+    "interval": "adjacent"
+  },
+  "hardline": {
+    "width": 3,
+    "source": "h",
+    "before": null,
+    "after": "break",
+    "witness": {
+      "fits": false,
+      "reason": "hardline",
+      "source": "must",
+      "scope": "group",
+      "column": 4
+    },
+    "previous_width": null,
+    "previous_witness": null,
+    "interval": "initial"
+  }
+}

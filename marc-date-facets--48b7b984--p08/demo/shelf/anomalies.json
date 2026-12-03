@@ -1,0 +1,132 @@
+[
+  {
+    "record": 18,
+    "id": "synthetic-backwards",
+    "identifiers": [
+      "synthetic-backwards"
+    ],
+    "raw008": [
+      "261203i19881986                         "
+    ],
+    "dates": [
+      {
+        "type": "i",
+        "date1": "1988",
+        "date2": "1986"
+      }
+    ],
+    "verdict": "unknown",
+    "problems": [
+      "earliest start exceeds latest end"
+    ]
+  },
+  {
+    "record": 19,
+    "id": "synthetic-fill",
+    "identifiers": [
+      "synthetic-fill"
+    ],
+    "raw008": [
+      "261203s19|0                             "
+    ],
+    "dates": [
+      {
+        "type": "s",
+        "date1": "19|0",
+        "date2": "    "
+      }
+    ],
+    "verdict": "unknown",
+    "problems": [
+      "invalid year '19|0'"
+    ]
+  },
+  {
+    "record": 20,
+    "id": "synthetic-short",
+    "identifiers": [
+      "synthetic-short"
+    ],
+    "raw008": [
+      "261203s                         "
+    ],
+    "dates": [
+      {
+        "type": "s",
+        "date1": "    ",
+        "date2": "    "
+      }
+    ],
+    "verdict": "unknown",
+    "problems": [
+      "008 requires 40 printable ASCII characters"
+    ]
+  },
+  {
+    "record": 21,
+    "id": "synthetic-duplicate",
+    "identifiers": [
+      "synthetic-duplicate"
+    ],
+    "raw008": [
+      "261203s1957                             ",
+      "261203s1982                             "
+    ],
+    "dates": [
+      {
+        "type": "s",
+        "date1": "1957",
+        "date2": "    "
+      },
+      {
+        "type": "s",
+        "date1": "1982",
+        "date2": "    "
+      }
+    ],
+    "verdict": "unknown",
+    "problems": [
+      "expected one 008, found 2"
+    ]
+  },
+  {
+    "record": 22,
+    "id": null,
+    "identifiers": [],
+    "raw008": [
+      "261203s1964                             "
+    ],
+    "dates": [
+      {
+        "type": "s",
+        "date1": "1964",
+        "date2": "    "
+      }
+    ],
+    "verdict": "hit",
+    "problems": [
+      "expected one nonempty 001"
+    ]
+  },
+  {
+    "record": 23,
+    "id": "synthetic-late-original",
+    "identifiers": [
+      "synthetic-late-original"
+    ],
+    "raw008": [
+      "261203r19551965                         "
+    ],
+    "dates": [
+      {
+        "type": "r",
+        "date1": "1955",
+        "date2": "1965"
+      }
+    ],
+    "verdict": "miss",
+    "problems": [
+      "release or reissue predates production or original; inspect source"
+    ]
+  }
+]

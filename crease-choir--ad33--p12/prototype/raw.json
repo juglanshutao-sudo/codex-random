@@ -1,0 +1,35 @@
+{
+  "hinge_mm": 223,
+  "top_mm": 149,
+  "raster_px_per_mm": 2,
+  "states": [
+    {
+      "state": "00",
+      "expect": [
+        "PIER",
+        "BRIDGE"
+      ]
+    },
+    {
+      "state": "01",
+      "expect": [
+        "PIER",
+        "FERRY"
+      ]
+    },
+    {
+      "state": "10",
+      "expect": [
+        "COVE",
+        "BRIDGE"
+      ]
+    },
+    {
+      "state": "11",
+      "expect": [
+        "COVE",
+        "FERRY"
+      ]
+    }
+  ]
+}

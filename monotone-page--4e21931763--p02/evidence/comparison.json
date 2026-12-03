@@ -1,0 +1,274 @@
+[
+  {
+    "book": "rs3",
+    "cells": 3,
+    "symbols": 4,
+    "policy": "minflip",
+    "raw_fresh_slots": 1,
+    "guaranteed": 2,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "20/9",
+    "mean_decimal": 2.22222222,
+    "shortest_failure": [
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "book": "rs3",
+    "cells": 3,
+    "symbols": 4,
+    "policy": "maximin",
+    "raw_fresh_slots": 1,
+    "guaranteed": 2,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "20/9",
+    "mean_decimal": 2.22222222,
+    "shortest_failure": [
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "book": "rs3",
+    "cells": 3,
+    "symbols": 4,
+    "policy": "minflip-expect",
+    "raw_fresh_slots": 1,
+    "guaranteed": 2,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "20/9",
+    "mean_decimal": 2.22222222,
+    "shortest_failure": [
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "book": "rs3",
+    "cells": 3,
+    "symbols": 4,
+    "policy": "expect",
+    "raw_fresh_slots": 1,
+    "guaranteed": 2,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "20/9",
+    "mean_decimal": 2.22222222,
+    "shortest_failure": [
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "book": "klarner5",
+    "cells": 5,
+    "symbols": 5,
+    "policy": "minflip",
+    "raw_fresh_slots": 1,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.3931568569324173,
+    "mean_changes": "13/4",
+    "mean_decimal": 3.25,
+    "shortest_failure": [
+      0,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "book": "klarner5",
+    "cells": 5,
+    "symbols": 5,
+    "policy": "maximin",
+    "raw_fresh_slots": 1,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.3931568569324173,
+    "mean_changes": "13/4",
+    "mean_decimal": 3.25,
+    "shortest_failure": [
+      0,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "book": "klarner5",
+    "cells": 5,
+    "symbols": 5,
+    "policy": "minflip-expect",
+    "raw_fresh_slots": 1,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.3931568569324173,
+    "mean_changes": "13/4",
+    "mean_decimal": 3.25,
+    "shortest_failure": [
+      0,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "book": "klarner5",
+    "cells": 5,
+    "symbols": 5,
+    "policy": "expect",
+    "raw_fresh_slots": 1,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.3931568569324173,
+    "mean_changes": "13/4",
+    "mean_decimal": 3.25,
+    "shortest_failure": [
+      0,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "book": "linear7",
+    "cells": 7,
+    "symbols": 8,
+    "policy": "minflip",
+    "raw_fresh_slots": 2,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.2857142857142858,
+    "mean_changes": "538096/117649",
+    "mean_decimal": 4.57374053,
+    "shortest_failure": [
+      1,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "book": "linear7",
+    "cells": 7,
+    "symbols": 8,
+    "policy": "maximin",
+    "raw_fresh_slots": 2,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.2857142857142858,
+    "mean_changes": "538096/117649",
+    "mean_decimal": 4.57374053,
+    "shortest_failure": [
+      1,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "book": "linear7",
+    "cells": 7,
+    "symbols": 8,
+    "policy": "minflip-expect",
+    "raw_fresh_slots": 2,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.2857142857142858,
+    "mean_changes": "538096/117649",
+    "mean_decimal": 4.57374053,
+    "shortest_failure": [
+      1,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "book": "linear7",
+    "cells": 7,
+    "symbols": 8,
+    "policy": "expect",
+    "raw_fresh_slots": 2,
+    "guaranteed": 3,
+    "guaranteed_bits_per_cell": 1.2857142857142858,
+    "mean_changes": "538096/117649",
+    "mean_decimal": 4.57374053,
+    "shortest_failure": [
+      1,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "book": "extended9",
+    "cells": 9,
+    "symbols": 8,
+    "policy": "minflip",
+    "raw_fresh_slots": 3,
+    "guaranteed": 4,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "33661687/5764801",
+    "mean_decimal": 5.83917589,
+    "shortest_failure": [
+      1,
+      2,
+      1,
+      2,
+      4
+    ]
+  },
+  {
+    "book": "extended9",
+    "cells": 9,
+    "symbols": 8,
+    "policy": "maximin",
+    "raw_fresh_slots": 3,
+    "guaranteed": 4,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "33726911/5764801",
+    "mean_decimal": 5.85049007,
+    "shortest_failure": [
+      3,
+      0,
+      3,
+      0,
+      4
+    ]
+  },
+  {
+    "book": "extended9",
+    "cells": 9,
+    "symbols": 8,
+    "policy": "minflip-expect",
+    "raw_fresh_slots": 3,
+    "guaranteed": 4,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "4841857/823543",
+    "mean_decimal": 5.87930078,
+    "shortest_failure": [
+      3,
+      0,
+      3,
+      0,
+      4
+    ]
+  },
+  {
+    "book": "extended9",
+    "cells": 9,
+    "symbols": 8,
+    "policy": "expect",
+    "raw_fresh_slots": 3,
+    "guaranteed": 4,
+    "guaranteed_bits_per_cell": 1.3333333333333333,
+    "mean_changes": "4841857/823543",
+    "mean_decimal": 5.87930078,
+    "shortest_failure": [
+      3,
+      0,
+      3,
+      0,
+      4
+    ]
+  }
+]

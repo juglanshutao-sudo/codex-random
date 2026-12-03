@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-7cefd08fc5-P01",
+  "slot": "P01",
+  "batch_id": "20261202-7cefd08fc5",
+  "title": "晶面消隐",
+  "category": "F",
+  "status": "已完成",
+  "version": "V3",
+  "core_mechanism": "改变晶面边能，观察哪些晶面消失，用解析临界值和独立几何算法复核。",
+  "mechanism_detail": "Construct a two-dimensional equilibrium Wulff polygon by intersecting positive-energy support half-planes. Trace active edge lengths through a directional-energy sweep.",
+  "owner": "/root/p01",
+  "project_path": "facet-envelope--7cefd08fc5--p01",
+  "keywords": [
+    "facet-envelope"
+  ],
+  "review_status": "独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/v3/desktop.png",
+  "review": "REVIEW.md",
+  "code_commit": "f25c9c4e4e7e7ecdca615496d95afb60f51ca5f2"
+}

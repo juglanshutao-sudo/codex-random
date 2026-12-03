@@ -1,0 +1,6 @@
+# Run with --capacity 6. 'only' is consumed before collection starts.
+alloc only 41
+alloc garbage 1 2 3
+drop garbage
+alloc envelope !only
+read $envelope.0.0

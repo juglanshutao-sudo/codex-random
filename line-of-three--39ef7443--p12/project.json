@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "三尺列线图",
+  "project_id": "20261202-39ef7443-P12",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P12",
+  "category": "D",
+  "purpose": "让图表作者把有界三变量关系编译为可校准的纸面列线图",
+  "core_mechanism": "把可分离相加关系映至三条投影标尺，用共线交点读数并以数值反解验证印样",
+  "user_action": "指定标尺函数、单位和范围，排定刻度，读出未知量并核对",
+  "input_output": "关系、尺度与范围 → 带刻度列线图、校准题和误差记录",
+  "status": "已通过独立终审",
+  "version": "V4",
+  "reviewed_code": "ba9eb1a573cd02c72127e967987ed25a3fcca81e",
+  "owner": "/root/p12",
+  "path": "line-of-three--39ef7443--p12",
+  "run": "python press.py read demo/ink/plate.svg 4 5",
+  "demo": "demo/ink/budget/budget.pdf",
+  "review": "docs/reviews/arts-v4.md",
+  "keywords": [
+    "line-of-three",
+    "三尺列线图"
+  ]
+}

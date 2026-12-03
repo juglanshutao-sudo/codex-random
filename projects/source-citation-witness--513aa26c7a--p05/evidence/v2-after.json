@@ -1,0 +1,52 @@
+{
+  "schema": "citation-witness/1",
+  "citation": "swh:1:cnt:9fe59de34875dd50d1bf42e11d4cc8d41e5d2916;anchor=swh:1:dir:2d390ff87cff958e0a85824a1896ef381df9e9c3;path=/src/median.py;lines=6-8;visit=typo",
+  "local_verdict": "verified",
+  "verdict": "unverified",
+  "anchor": {
+    "status": "match",
+    "declared": "swh:1:dir:2d390ff87cff958e0a85824a1896ef381df9e9c3",
+    "observed": "swh:1:dir:2d390ff87cff958e0a85824a1896ef381df9e9c3"
+  },
+  "path": {
+    "status": "found",
+    "requested": "/src/median.py",
+    "mode": "100644"
+  },
+  "content": {
+    "status": "match",
+    "declared": "swh:1:cnt:9fe59de34875dd50d1bf42e11d4cc8d41e5d2916",
+    "observed": "swh:1:cnt:9fe59de34875dd50d1bf42e11d4cc8d41e5d2916",
+    "matching_paths": [
+      "/src/median.py"
+    ]
+  },
+  "lines": {
+    "requested": [
+      6,
+      8
+    ],
+    "excerpt": [
+      {
+        "number": 6,
+        "text": "    if not points:"
+      },
+      {
+        "number": 7,
+        "text": "        raise ValueError(\"\u6837\u672c\u4e3a\u7a7a\")"
+      },
+      {
+        "number": 8,
+        "text": "    middle = len(points) // 2"
+      }
+    ],
+    "available": 11,
+    "status": "valid"
+  },
+  "declarations": {
+    "visit": {
+      "value": "typo",
+      "status": "invalid_snapshot_id"
+    }
+  }
+}

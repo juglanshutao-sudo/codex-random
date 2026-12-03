@@ -1,0 +1,48 @@
+python3 -B tests/test_decoder.py -v
+test_bad_units_context (__main__.DecoderTests.test_bad_units_context) ... ok
+test_overlap_between_units_returns_both (__main__.DecoderTests.test_overlap_between_units_returns_both) ... ok
+test_strp_and_relative_dirs (__main__.DecoderTests.test_strp_and_relative_dirs) ... ok
+test_transient_flags_and_extensions (__main__.DecoderTests.test_transient_flags_and_extensions) ... ok
+test_unknown_standard_opcode_consumes_declared_operands (__main__.DecoderTests.test_unknown_standard_opcode_consumes_declared_operands) ... ok
+test_wrong_elf (__main__.DecoderTests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
+python3 -B tests/verify.py build/verification
+[
+  {
+    "file": "gcc",
+    "units": 2,
+    "rows": 13,
+    "intervals": 11,
+    "addresses": 24,
+    "unique_gnu_checks": 22,
+    "unmapped": 2
+  },
+  {
+    "file": "clang",
+    "units": 2,
+    "rows": 23,
+    "intervals": 21,
+    "addresses": 45,
+    "unique_gnu_checks": 42,
+    "unmapped": 3
+  },
+  {
+    "file": "edge",
+    "units": 1,
+    "rows": 6,
+    "intervals": 3,
+    "addresses": 14,
+    "unique_gnu_checks": 0,
+    "unmapped": 7
+  }
+]
+mkdir -p build
+gcc -O0 -gdwarf-5 -fno-pie -no-pie "-fdebug-prefix-map=/tmp/ad33-systems-review/line-interval--ad33--p13=." samples/main.c samples/score.c -o build/example
+./build/example
+python3 -B line_interval.py query build/example $(nm build/example | awk '$3 == "main" {print $1}') 0
+{"address": "0x401106", "status": "mapped", "matches": [{"start": "0x401106", "end": "0x40110e", "file": "samples/main.c", "line": 4, "column": 1, "unit": "0x0", "sequence": 0}]}
+{"address": "0x0", "status": "unmapped", "matches": []}

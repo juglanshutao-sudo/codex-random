@@ -1,0 +1,67 @@
+{
+  "format": "cord-accounts/1",
+  "title": "留下原始观察",
+  "cords": {
+    "P1": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "other",
+        "raw": "双轴状，外侧多一圈"
+      }
+    ],
+    "P2": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 2
+      },
+      {
+        "kind": "long",
+        "count": 9
+      }
+    ],
+    "P1s1": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "long",
+        "count": 2
+      }
+    ],
+    "T1": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "single",
+        "count": 3
+      },
+      {
+        "kind": "empty"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "total": "T1",
+      "parts": [
+        "P1",
+        "P2"
+      ]
+    }
+  ]
+}

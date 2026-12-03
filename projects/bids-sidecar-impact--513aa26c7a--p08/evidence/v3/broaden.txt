@@ -1,0 +1,10 @@
+TARGET sub-01/func/sub-01_task-rest_acq-longtr_bold.json | KEY (all)
+MOVE TO sub-01/sub-01_task-rest_bold.json | exact matches before/after: 1 2
+value_changed	sub-01/func/sub-01_task-rest_acq-default_bold.nii.gz
+  EchoTime unchanged [{"source": "task-rest_bold.json", "value": 0.04}] -> [{"source": "task-rest_bold.json", "value": 0.04}]
+  RepetitionTime value_changed [{"source": "task-rest_bold.json", "value": 1.0}] -> [{"source": "task-rest_bold.json", "value": 1.0}, {"source": "sub-01/sub-01_task-rest_bold.json", "value": 3.0}]
+source_only	sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz
+  EchoTime unchanged [{"source": "task-rest_bold.json", "value": 0.04}] -> [{"source": "task-rest_bold.json", "value": 0.04}]
+  RepetitionTime source_only [{"source": "task-rest_bold.json", "value": 1.0}, {"source": "sub-01/func/sub-01_task-rest_acq-longtr_bold.json", "value": 3.0}] -> [{"source": "task-rest_bold.json", "value": 1.0}, {"source": "sub-01/sub-01_task-rest_bold.json", "value": 3.0}]
+COUNTS {"source_only": 1, "value_changed": 1}
+EXPORT evidence/v3/broaden

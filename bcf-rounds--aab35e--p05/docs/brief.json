@@ -1,0 +1,52 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P05",
+  "slot": "P05",
+  "writer": "/root/p05",
+  "path": "bcf-rounds--aab35e--p05",
+  "category": "C",
+  "selection": {
+    "slug": "bcf-rounds",
+    "name": "BIM 两轮协调议程",
+    "role": "正式",
+    "person": "跨设计专业的 BIM 协调员",
+    "goal": "对照两次会议前导出的 BCF 问题包，列出需要跟进的负责人、状态、评论及视点引用变化。",
+    "mechanism": "读取两个 BCF 3.0 ZIP，按 Topic GUID 而非标题、目录顺序或可变显示编号关联问题，再按 Comment GUID 对齐历史；对被引用视点文件定位并区分缺件、变更和记录未出现。",
+    "input": "两份本地 BCF-XML 3.0 快照，可选负责人过滤",
+    "output": "会议议程 Markdown 和逐项 changes.json，包含原值、新值、话题 GUID、评论及文件路径",
+    "hard": [
+      "同名议题、改名或改派不能触发错误合并，重复 GUID 应定位双方来源。",
+      "两轮导出的范围可能不同，报告须把仅在某包出现和明确的状态变化分开，不能由缺席推导关闭。"
+    ],
+    "uncertainty": "依赖导出器保留 GUID；重建了 ID 的数据只能作为未配对议题展示。不同团队的状态词表也不同。",
+    "validation": "夹具中旧包有 A/B，新包有改名改派的 A 与新话题 C；加入重复 GUID、已有评论修订及缺失视点。核对结果恰有指定行，不按标题猜配。",
+    "conditions": "两个用户有权处理的 BCF 3.0 包；只读 ZIP 与 XML，无需 BIM 服务或 IFC 模型；非 3.0 报出版本。",
+    "value": "会前可直接从承包方回传包列出需主持人点名的变化，复核者按原始标识找回证据。",
+    "evidence": [
+      {
+        "url": "https://helpcenter.bimcollab.com/en/articles/342153-offline-workflow-bcf-manager",
+        "observed": "BIMcollab 给出离线编辑、保存 BCF 和导入平台的步骤，文件确实会在参与者之间交接。",
+        "inferred": "协调员可能拿到同一议题的多次导出；文档没有验证他们目前人工比对的频率。"
+      }
+    ],
+    "refs": [
+      [
+        "BIMcollab Reports",
+        "https://helpcenter.bimcollab.com/en/articles/351148-use-reports-to-create-a-backup-of-your-issues",
+        "可筛选议题并导出带历史的报告；本题另行接收两份已经导出的包，展示每个字段的新旧值。"
+      ],
+      [
+        "IfcOpenShell BCF",
+        "https://docs.ifcopenshell.org/bcf.html",
+        "提供离线 BCF-XML 和在线 BCF-API 开发接口；从接口构建跨轮次会议议程仍须定义比较规则。"
+      ],
+      [
+        "FME BCF Reader/Writer",
+        "https://docs.safe.com/fme/2023.1/html/FME-Form-Documentation/FME-ReadersWriters/bcf/bcf.htm",
+        "该版本读写 BCF 2.0，拆为主题、视点及截图特征；本题锁定 3.0 和会前差异。"
+      ]
+    ],
+    "spec": "https://github.com/buildingSMART/BCF-XML/blob/release_3_0/Documentation/README.md"
+  },
+  "distinct_from_related_projects": "比对两次 BIM 协调会议的议题、评论和视点，区别于重复资产、时间线或通用 XML 差异。当前主索引及共同登记均未找到 BCF 3.0 议程工具。"
+}

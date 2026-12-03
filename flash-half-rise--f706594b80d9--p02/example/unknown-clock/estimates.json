@@ -1,0 +1,33 @@
+{
+  "thickness_mm": 1,
+  "truth_mm2_s": 10,
+  "pulse_s": 0.00694,
+  "sample_s": 0.000694,
+  "clock_offset_s": -0.0016656,
+  "noise_sd": 0.002,
+  "seed": 0,
+  "estimates": {
+    "onset": {
+      "alpha_mm2_s": 8.767350752635537,
+      "error_pct": -12.326492473644635
+    },
+    "centroid": {
+      "alpha_mm2_s": 11.22844326550411,
+      "error_pct": 12.284432655041089
+    },
+    "box_fit": {
+      "alpha_mm2_s": 11.230893458925285,
+      "error_pct": 12.308934589252862
+    },
+    "joint": {
+      "alpha_mm2_s": 9.988947060714365,
+      "offset_s": -0.0017065992248673637,
+      "status": "resolved",
+      "reason": "",
+      "sensitivity_cosine": 0.9194974719942894,
+      "log_alpha_local_se": 0.0016618308777599836,
+      "rise_samples": 35,
+      "error_pct": -0.1105293928563511
+    }
+  }
+}

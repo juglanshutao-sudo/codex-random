@@ -1,0 +1,19 @@
+TAIL TIMING  ·  base=2  variant=3 ticks
+Same arrivals. Decisions change when candidates or arbitration survivors change.
+First changed decision: 2
+
+BASE  ·  drained
+  R1 t=0  [opening] -> winner opening
+  R2 t=17  [queued] -> winner queued
+  R3 t=34  [urgent] -> winner urgent
+
+VARIANT  ·  drained
+  R1 t=0  [opening] -> winner opening
+  R2 t=18  [queued, urgent] -> winner urgent  | withdrew queued@ID10/t19
+  R3 t=36  [queued] -> winner queued
+
+Wait from arrival to the START of the winning round (ticks).
+Frame  arrival  base -> variant  delta  | attempts base -> variant
+opening  0  0 -> 0  +0  | 1 -> 1
+queued  1  16 -> 35  +19  | 1 -> 2
+urgent  18  16 -> 0  -16  | 1 -> 1

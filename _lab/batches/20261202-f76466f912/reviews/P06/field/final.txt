@@ -1,0 +1,27 @@
+P06
+CD062712A / Hansen Cave / 2012-06-27
+alkalinity  4.0046 meq/L   200.4 mg/L as CaCO3
+Endpoint  0.2478083 mL   (198.2466 counts)
+CSV lines 20–27   n=8   R²=0.997542
+Window sensitivity  3.97448 to 4.04868 meq/L   15/15 windows
+Spread describes alternative fits, not measurement uncertainty.
+Omitting CSV line 20 gives largest absolute endpoint change: -0.00082978 mL (-0.0134092 meq/L); 8/8 valid omissions.
+independent polynomial fit endpoint mL
+0.24780826344941703
+duplicate acid concentration result
+2
+
+gran: duplicate sample metadata key: acid_eq_per_l
+
+$ python -B evidence/check_omissions.py
+source_line endpoint_counts delta_counts delta_meq_L
+20 197.582787 -0.663824 -0.01340924
+21 197.958554 -0.288057 -0.00581875
+22 198.329094 +0.082484 +0.00166617
+23 198.470581 +0.223970 +0.00452420
+24 198.440649 +0.194039 +0.00391958
+25 198.275774 +0.029163 +0.00058910
+26 198.303570 +0.056959 +0.00115057
+27 198.702837 +0.456226 +0.00921577
+
+exit=0

@@ -1,0 +1,5 @@
+# Each immediate fork joins. a -> c and a -> b -> d end differently, globally.
+there: a -> b
+back: b -> a
+leftExit: a -> c
+rightExit: b -> d

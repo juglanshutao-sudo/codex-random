@@ -1,0 +1,6 @@
+parallel     expected=10 observed=10 witness=1j,11j
+circle-line  expected=2 observed=2 witness=(5+3j),(5+1j)
+cross        expected=0 observed=0 witness=(5+5j),(5+5j)
+exact        expected=3 observed=3 witness=(5+4j),(5+1j)
+polyline     expected=2 observed=2 witness=(6+6j),(8+6j)
+touch        expected=0 observed=0 witness=2.0,2.0

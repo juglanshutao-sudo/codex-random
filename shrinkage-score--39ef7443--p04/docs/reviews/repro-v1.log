@@ -1,0 +1,30 @@
+test_bad_inputs_and_rank_ties (test_study.StudyChecks.test_bad_inputs_and_rank_ties) ... ok
+test_baselines (test_study.StudyChecks.test_baselines) ... ok
+test_diagonal_and_exact_truth (test_study.StudyChecks.test_diagonal_and_exact_truth) ... ok
+test_fold_weighting_and_leakage (test_study.StudyChecks.test_fold_weighting_and_leakage) ... ok
+test_invariant_coordinates_and_units (test_study.StudyChecks.test_invariant_coordinates_and_units) ... ok
+test_singular (test_study.StudyChecks.test_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.017s
+
+OK
+
+comparison.png byte identical
+conditions.csv 84 rows identical excluding timing
+manifest.json identical excluding timing
+method_risks.csv 420 rows identical excluding timing
+pair_ranks.csv 840 rows identical excluding timing
+raw.npz alpha (84, 100, 5) exact equality
+raw.npz fro (84, 100, 5) exact equality
+raw.npz score (84, 100, 5) exact equality
+raw.npz grid_fro (84, 100, 21) exact equality
+raw.npz grid_score (84, 100, 21) exact equality
+raw.npz cv (84, 100, 21) exact equality
+raw.npz rank (84, 100) exact equality
+raw.npz grid (21,) exact equality
+
+first discordant sphere 2 4 22 1.0 0.9 [0.46456665 3.56324697]
+p/n/spectrum/replicates/minima differ/at least .10/OAS-CV flips 2 4 sphere 1000 34 32 3
+p/n/spectrum/replicates/minima differ/at least .10/OAS-CV flips 16 21 spike 400 390 365 298
+p/n/spectrum/replicates/minima differ/at least .10/OAS-CV flips 16 21 sphere 200 0 0 0

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f1e6"><title>火候换班 · Heatwork Relay</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="levels.js"></script><script defer src="engine.js"></script>
+<script defer src="pottery.js"></script><script defer src="app.js"></script>
+</head>
+<body><main class="sheet">
+<header class="mast"><div class="imprint"><span class="seal" aria-hidden="true">作</span><span>陶作游戏社 <i>/</i> RELAY PRESS</span></div><button id="help" class="quiet">玩法说明 <b>?</b></button></header>
+<section class="heading"><div><div class="roman">HEATWORK RELAY</div><h1>火候换班<span class="title-dot">.</span></h1></div><div class="meters"><div><small>当前拍次</small><strong id="beat"></strong></div><div><small>已交陶件</small><strong id="paid"></strong></div></div></section>
+<div class="layout"><section class="play">
+<div class="contract"><label for="book">合约</label><select id="book"></select><span class="contract-hint" id="brief"></span></div>
+<section class="rack" aria-label="器架"><div class="racktop"><span>器架 <em>／ RACK TABLE</em></span><span id="phase"></span></div>
+<div class="zones" id="zones"></div>
+<div class="switches"><button id="swapL">⇄ <span>换左两架</span><kbd>1</kbd></button><button id="swapR">⇄ <span>换右两架</span><kbd>2</kbd></button></div>
+</section>
+<div class="decision" id="decision" aria-live="polite"></div>
+<div class="queue"><div class="section-heading"><h2>候补队列</h2><span>FIFO <i>→</i></span></div><div id="queue"></div></div>
+<div class="toolbar"><button id="undo">↶ 撤销</button><button id="hint">解题提示</button><button id="record">回放 / 记录</button><button id="reset">重新开局</button></div>
+<div id="message" role="status"></div>
+</section>
+<aside class="docket"><div class="section-heading"><div><span class="eyebrow">COMMISSION SLIP</span><h2>本班订单</h2></div><span class="slipNo" id="slip"></span></div><div class="docket-label">陶件与交单窗口 <span>截止拍</span></div><div id="orders"></div><div class="docket-foot"><i></i><span id="target"></span></div></aside></div>
+<footer><span>陶作社纸上游戏 · 独人策略</span><span>点数为游戏单位</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title"><div class="modal-head"><h2 id="dialog-title"></h2><button id="close" aria-label="关闭弹窗">×</button></div><div id="dialog-body"></div></dialog>
+</body></html>

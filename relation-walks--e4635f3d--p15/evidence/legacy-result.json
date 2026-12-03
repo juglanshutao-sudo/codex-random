@@ -1,0 +1,99 @@
+{
+  "schema": "relation-walks/1",
+  "graph_sha256": "20495295b00d56e384bc3fa8060455d0dee53be5baa8dbc0bd7b9a85c55676b0",
+  "start": "xml98",
+  "expression": "(^priorEdition)*/editor",
+  "hits": [
+    {
+      "node": "bray",
+      "name": "Tim Bray",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-bray",
+          "direction": "+",
+          "from": "xml98",
+          "to": "bray",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "maler",
+      "name": "Eve Maler",
+      "length": 2,
+      "steps": [
+        {
+          "edge": "xml00-prior",
+          "direction": "-",
+          "from": "xml98",
+          "to": "xml00",
+          "label": "priorEdition"
+        },
+        {
+          "edge": "xml00-maler",
+          "direction": "+",
+          "from": "xml00",
+          "to": "maler",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "paoli",
+      "name": "Jean Paoli",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-paoli",
+          "direction": "+",
+          "from": "xml98",
+          "to": "paoli",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "sperberg",
+      "name": "C. M. Sperberg-McQueen",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-sperberg",
+          "direction": "+",
+          "from": "xml98",
+          "to": "sperberg",
+          "label": "editor"
+        }
+      ]
+    },
+    {
+      "node": "yergeau",
+      "name": "François Yergeau",
+      "length": 3,
+      "steps": [
+        {
+          "edge": "xml00-prior",
+          "direction": "-",
+          "from": "xml98",
+          "to": "xml00",
+          "label": "priorEdition"
+        },
+        {
+          "edge": "xml04-prior",
+          "direction": "-",
+          "from": "xml00",
+          "to": "xml04",
+          "label": "priorEdition"
+        },
+        {
+          "edge": "xml04-yergeau",
+          "direction": "+",
+          "from": "xml04",
+          "to": "yergeau",
+          "label": "editor"
+        }
+      ]
+    }
+  ]
+}

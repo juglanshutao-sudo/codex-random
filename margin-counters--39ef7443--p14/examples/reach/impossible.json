@@ -1,0 +1,29 @@
+{
+  "format": "margin-counters/reach-v1",
+  "origin": "o0.0",
+  "target_weight": 32,
+  "factors": [
+    19,
+    13
+  ],
+  "side": 5,
+  "prefix_steps": 0,
+  "starting_counter": "o0.0",
+  "starting_weight": 1,
+  "budget": 64,
+  "visited": [
+    {
+      "weight": 1,
+      "arrivals": 1,
+      "can_remain": true,
+      "can_carry": false
+    }
+  ],
+  "destinations_seen": [
+    1
+  ],
+  "all_destinations_known": true,
+  "witness": null,
+  "status": "unreachable",
+  "reason": "all_marked_destinations_enumerated"
+}

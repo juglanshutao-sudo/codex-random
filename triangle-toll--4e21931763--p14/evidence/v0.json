@@ -1,0 +1,115 @@
+{
+  "full_colorings": {
+    "4": {
+      "1": 16,
+      "3": 10,
+      "5": 1
+    },
+    "5": {
+      "1": 208,
+      "3": 294,
+      "5": 165,
+      "7": 62
+    }
+  },
+  "small_exact_value": 1,
+  "independent_tree_comparisons": 514,
+  "n5_exact_value": -1,
+  "n5_cached_states": 13428,
+  "offer_choice": {
+    "k": 7,
+    "offer": [
+      0,
+      2
+    ],
+    "seal": false,
+    "score": -1,
+    "replies": [
+      -1,
+      1
+    ]
+  },
+  "seal_witness": {
+    "record": {
+      "format": "triangle-toll/1",
+      "size": 5,
+      "mode": "local",
+      "moves": [
+        {
+          "k": 4,
+          "offer": [
+            0,
+            1
+          ],
+          "color": 0,
+          "seal": false
+        },
+        {
+          "k": 7,
+          "offer": [
+            0,
+            2
+          ],
+          "color": 0,
+          "seal": false
+        },
+        {
+          "k": 8,
+          "offer": [
+            0,
+            1
+          ],
+          "color": 0,
+          "seal": false
+        },
+        {
+          "k": 11,
+          "offer": [
+            0,
+            1
+          ],
+          "color": 0,
+          "seal": false
+        },
+        {
+          "k": 12,
+          "offer": [
+            0,
+            1
+          ],
+          "color": 0,
+          "seal": false
+        }
+      ]
+    },
+    "scores": [
+      1,
+      0
+    ],
+    "player": 1,
+    "seal": {
+      "k": 13,
+      "offer": [
+        1
+      ],
+      "seal": true,
+      "score": 2,
+      "replies": [
+        2
+      ]
+    },
+    "ordinary": {
+      "k": 13,
+      "offer": [
+        0,
+        1
+      ],
+      "seal": false,
+      "score": 0,
+      "replies": [
+        0,
+        2
+      ]
+    }
+  }
+}

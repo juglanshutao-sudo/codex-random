@@ -1,0 +1,73 @@
+{
+  "schema": "ssd-batchwater/1",
+  "case_id": "shift-demo",
+  "mass_unit": "kg",
+  "moisture_basis": "total_water_over_oven_dry",
+  "absorption_basis": "absorbed_water_over_oven_dry",
+  "max_sample_age_minutes": 240,
+  "recipes": [
+    {
+      "id": "R1",
+      "effective_water": "180",
+      "bins": [
+        {
+          "bin": "sand",
+          "ssd_mass": "505",
+          "absorption_pct": "1"
+        },
+        {
+          "bin": "stone",
+          "ssd_mass": "1020",
+          "absorption_pct": "2"
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "S-1030",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T10:30:00+08:00",
+      "effective_at": "2026-06-12T10:30:00+08:00",
+      "total_moisture_pct": "6"
+    },
+    {
+      "id": "G-1100",
+      "bin": "stone",
+      "sampled_at": "2026-06-12T11:00:00+08:00",
+      "effective_at": "2026-06-12T11:00:00+08:00",
+      "total_moisture_pct": "3"
+    },
+    {
+      "id": "G-0745",
+      "bin": "stone",
+      "sampled_at": "2026-06-12T07:45:00+08:00",
+      "effective_at": "2026-06-12T07:45:00+08:00",
+      "total_moisture_pct": "0.5"
+    },
+    {
+      "id": "S-0800",
+      "bin": "sand",
+      "sampled_at": "2026-06-12T08:00:00+08:00",
+      "effective_at": "2026-06-12T08:00:00+08:00",
+      "total_moisture_pct": "4"
+    }
+  ],
+  "batches": [
+    {
+      "id": "A1000",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T10:00:00+08:00"
+    },
+    {
+      "id": "A1030",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T10:30:00+08:00"
+    },
+    {
+      "id": "A1100",
+      "recipe": "R1",
+      "batched_at": "2026-06-12T11:00:00+08:00"
+    }
+  ]
+}

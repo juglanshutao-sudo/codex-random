@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P02",
+  "title": "闪射后的半升温时间",
+  "category": "F",
+  "core_mechanism": "保守有限体积背温仿真，比较半升温、重心、固定或未知触发的方脉冲卷积拟合，并用灵敏度与残差剖面探测双参数可识别性",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python flash.py --fit-clock --offset -.0016656 --seed 0 --out flash-output",
+  "demo": "evidence/joint/joint.png",
+  "review": "reviews/README.md",
+  "validated_source_commit": "0ceffbf9ee532685ffd89dae7eaf9631b24cd41f",
+  "independent_review": {
+    "frozen_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      {
+        "reviewer": "/root/literature_review",
+        "report": "reviews/final-literature.md"
+      },
+      {
+        "reviewer": "/root/method_review",
+        "report": "reviews/final-method.md"
+      },
+      {
+        "reviewer": "/root/repro_review",
+        "report": "reviews/final-reproduction.md"
+      }
+    ]
+  }
+}

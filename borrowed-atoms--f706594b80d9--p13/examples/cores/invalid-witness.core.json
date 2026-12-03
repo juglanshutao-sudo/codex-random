@@ -1,0 +1,78 @@
+{
+  "format": "borrowed-atoms/core/1",
+  "source_sha256": "15c4602b84fe1af152ad244409e82d6d5f56b5b10b89066e97da937ddd61b2a7",
+  "status": "irreducible-conflict",
+  "members": [
+    {
+      "line": 4,
+      "text": "a  # X                 // X must exclude a",
+      "witness_if_deleted": {
+        "X": "b",
+        "Y": "b"
+      }
+    },
+    {
+      "line": 5,
+      "text": "X = (a b)*Y            // transport the obligation to b",
+      "witness_if_deleted": {
+        "X": "[w]w",
+        "Y": "b"
+      }
+    },
+    {
+      "line": 6,
+      "text": "Y = b                  // supplies the forbidden atom",
+      "witness_if_deleted": {
+        "X": "[w]w",
+        "Y": "[w]w"
+      }
+    }
+  ],
+  "refutation": {
+    "format": "borrowed-atoms/1",
+    "status": "unsatisfiable",
+    "trace": [
+      {
+        "rule": "fresh-suspension",
+        "source": "L4",
+        "goal": "a # X",
+        "residual": "a # X"
+      },
+      {
+        "rule": "bind",
+        "source": "L5",
+        "goal": "X = (a b)*Y",
+        "binding": "X := (a b)*Y",
+        "recheck": [
+          "a # (a b)*Y"
+        ]
+      },
+      {
+        "rule": "fresh-suspension",
+        "source": "L4.recheck",
+        "goal": "a # (a b)*Y",
+        "residual": "b # Y"
+      },
+      {
+        "rule": "bind",
+        "source": "L6",
+        "goal": "Y = b",
+        "binding": "Y := b",
+        "recheck": [
+          "b # b"
+        ]
+      },
+      {
+        "rule": "conflict",
+        "source": "L4.recheck.recheck",
+        "goal": "b # b",
+        "reason": "atom occurs free"
+      }
+    ],
+    "conflict": {
+      "reason": "atom occurs free",
+      "source": "L4.recheck.recheck",
+      "goal": "b # b"
+    }
+  }
+}

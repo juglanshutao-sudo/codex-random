@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Product>
+    <PublishingDetail>
+      <SalesRights>
+        <SalesRightsType>02</SalesRightsType>
+        <Territory><CountriesIncluded>NZ</CountriesIncluded></Territory>
+      </SalesRights>
+      <ROWSalesRightsType>03</ROWSalesRightsType>
+    </PublishingDetail>
+  </Product>
+  <Product>
+    <RecordReference>SHARED-17</RecordReference>
+    <PublishingDetail>
+      <SalesRights>
+        <SalesRightsType>01</SalesRightsType>
+        <Territory><RegionsIncluded>WORLD</RegionsIncluded></Territory>
+      </SalesRights>
+      <SalesRights>
+        <SalesRightsType>02</SalesRightsType>
+        <Territory><CountriesIncluded>CA</CountriesIncluded></Territory>
+      </SalesRights>
+    </PublishingDetail>
+  </Product>
+</ONIXMessage>

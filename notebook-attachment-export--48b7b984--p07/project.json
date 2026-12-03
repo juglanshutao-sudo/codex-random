@@ -1,0 +1,22 @@
+{
+  "title": "笔记本插图落盘",
+  "category": "C",
+  "core_mechanism": "逐单元解析 Markdown 图像、HTML img 的 src 及静态输出，按 MIME 选择和 SHA-256 导出媒体，按渲染后的单元及图序核对来源。",
+  "project_id": "20261202-48b7b984-P07",
+  "batch_id": "20261202-48b7b984",
+  "version": "V3",
+  "status": "研发通过独立复验",
+  "run": "python export.py examples/cooling.ipynb lesson-out",
+  "demo": "demo/lesson/book.md",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "Jupyter",
+    "nbformat",
+    "Markdown",
+    "单元格附件",
+    "MIME bundle",
+    "图像导出",
+    "内容寻址"
+  ],
+  "verified_commit": "d0cad65e922f183b2dabcc16d7c4577283ec3a55"
+}

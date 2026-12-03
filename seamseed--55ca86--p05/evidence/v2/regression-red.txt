@@ -1,0 +1,89 @@
+test_capacity (test_review.ReviewRegression.test_capacity) ... 
+  test_capacity (test_review.ReviewRegression.test_capacity) (encoding=1) ... FAIL
+  test_capacity (test_review.ReviewRegression.test_capacity) (encoding=3) ... FAIL
+  test_capacity (test_review.ReviewRegression.test_capacity) (encoding=4) ... FAIL
+  test_capacity (test_review.ReviewRegression.test_capacity) (encoding=5) ... FAIL
+test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) ... 
+  test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) (tolerance=9) ... ERROR
+  test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) (tolerance=10) ... FAIL
+  test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) (tolerance=1000) ... FAIL
+
+======================================================================
+ERROR: test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) (tolerance=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 50, in test_contained_interval_classification
+    self.assertEqual(seam['signed_delta_ns'], '-10')
+                     ~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'signed_delta_ns'
+
+======================================================================
+FAIL: test_capacity (test_review.ReviewRegression.test_capacity) (encoding=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 34, in test_capacity
+    self.assertEqual(impossible['coverage_status'], 'excluded')
+AssertionError: 'indexed' != 'excluded'
+- indexed
++ excluded
+
+
+======================================================================
+FAIL: test_capacity (test_review.ReviewRegression.test_capacity) (encoding=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 34, in test_capacity
+    self.assertEqual(impossible['coverage_status'], 'excluded')
+AssertionError: 'indexed' != 'excluded'
+- indexed
++ excluded
+
+
+======================================================================
+FAIL: test_capacity (test_review.ReviewRegression.test_capacity) (encoding=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 34, in test_capacity
+    self.assertEqual(impossible['coverage_status'], 'excluded')
+AssertionError: 'indexed' != 'excluded'
+- indexed
++ excluded
+
+
+======================================================================
+FAIL: test_capacity (test_review.ReviewRegression.test_capacity) (encoding=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 34, in test_capacity
+    self.assertEqual(impossible['coverage_status'], 'excluded')
+AssertionError: 'indexed' != 'excluded'
+- indexed
++ excluded
+
+
+======================================================================
+FAIL: test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) (tolerance=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 49, in test_contained_interval_classification
+    self.assertEqual(seam['kind'], kind)
+AssertionError: 'overlap' != 'within_tolerance'
+- overlap
++ within_tolerance
+
+
+======================================================================
+FAIL: test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) (tolerance=1000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-batch/seamseed--55ca86--p05/tests/test_review.py", line 49, in test_contained_interval_classification
+    self.assertEqual(seam['kind'], kind)
+AssertionError: 'overlap' != 'within_tolerance'
+- overlap
++ within_tolerance
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=6, errors=1)

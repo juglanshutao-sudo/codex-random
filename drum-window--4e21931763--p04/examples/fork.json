@@ -1,0 +1,7 @@
+{
+  "name": "双支汇合",
+  "slots": 8,
+  "instructions": {"A":1,"B":0,"C":1,"D":1,"E":0,"F":2,"G":0},
+  "paths": {"left":["A","B","C","F","G","A"],"right":["A","D","E","F","G","A"]},
+  "profiles": {"train":{"left":8,"right":2},"holdout":{"left":2,"right":8}}
+}

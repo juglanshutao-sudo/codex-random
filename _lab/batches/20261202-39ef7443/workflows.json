@@ -1,0 +1,199 @@
+{
+  "checked": "2026-12-02",
+  "scope": "Offline practical CLI; candidate concepts only. References opened and read. Four principal options and two backups by priority.",
+  "candidates": [
+    {
+      "slug": "map-holdout",
+      "title": "Map Holdout · 古地图控制点复核",
+      "priority": 1,
+      "category": "C",
+      "audience": "Library map digitization staff reviewing exported georeferencing work.",
+      "need": "In UBC's historical-map workflow the operator tests a fit, adds points, and revisits long error vectors; a model can fit a bad point closely when that point has high leverage.",
+      "user_action": "Review which control pair to revisit on the paper map before releasing an annotation.",
+      "mechanism": "Parse Allmaps annotations and preserve inset/mask identity. For one local map, project geographic targets to a declared projected metric CRS, fit an affine transform, withhold each point in turn and compare its predicted position with the observation. Report change in RMS and whether each withheld source point lies outside the training hull; exclude rank-deficient refits. Support separate labeled check points if available.",
+      "inputs_outputs": "Georeference Annotation JSON + target metric CRS → ranked CSV, GeoJSON observed/predicted line segments, all-points versus held-out errors, degeneracy diagnostics.",
+      "first_validation": "Use a known affine four-corner grid with additional interior points. Exact marks give zero apart from numerical noise. Plant one wrong interior pair and check that its leave-one-out miss equals the displacement. Three controls cannot support a held-out affine fit. An edge control outside the training hull is labeled.",
+      "uncertainty": "Held-out misses may reflect paper distortion, historical cartography, extrapolation or misidentification. The result prioritizes review. Restrict v1 to one local projected system, a first-order model and unambiguous axis/units.",
+      "nearby": "QGIS reports ordinary per-point residuals. Allmaps already warps maps. The decision here is which physical mark to re-examine based on independent prediction and leverage. No map-control diagnostic surfaced in local catalog or claims text.",
+      "references": [
+        [
+          "University of British Columbia Library, Georeferencing",
+          "https://ubc-library-rc.github.io/gis-tools-workflows/content/12-georeferencing.html",
+          "The exercise revisits long dX/dY error vectors, inspects alignments and adds controls to a historical map."
+        ],
+        [
+          "QGIS Georeferencer manual",
+          "https://docs.qgis.org/3.44/en/docs/user_manual/managing_data_source/georeferencer.html",
+          "QGIS exports GCPs and reports fitted residuals and RMS; comparable units can be pixels or map units."
+        ],
+        [
+          "Allmaps, Georeference Annotations",
+          "https://docs.allmaps.org/georeference-annotations",
+          "Each control pairs x-right/y-down image pixels with longitude/latitude. An inset can have its own mask and annotation; transformations depend on chosen model."
+        ]
+      ]
+    },
+    {
+      "slug": "edge-year",
+      "title": "Edge Year · 胶片边码鉴年",
+      "priority": 2,
+      "category": "C",
+      "audience": "Film archive technicians describing unidentified reels.",
+      "need": "Historical film-edge codes repeat and differ by origin and gauge. A curator needs to preserve alternative stock dates and explain what external provenance rules out.",
+      "user_action": "Enter transcribed symbols, observed gauge, optional country, dated acquisition and separately attributed edge marks; decide whether any stock-manufacture year can be catalogued unambiguously.",
+      "mechanism": "Join observations against explicitly sourced manufacturer/gauge/era tables rather than naïve year arithmetic. Intersect known physical stock evidence and acquisition upper bound while retaining rule-by-rule candidate years. Preserve unknown origin as a union; separate splices, duplicate-print marks and separate elements as independent observations.",
+      "inputs_outputs": "Editioned code-table CSV plus per-element observations → possible manufacture years with row-level citations, eliminated candidates and unresolved/recheck requests.",
+      "first_validation": "Replicate Kodak's example of 1923/1943/1963 in the U.S. 16mm table; a verified 1950 acquisition removes 1963. Compare pre-1951 UK versus US rules and the documented 1968 exception; an unknown mark yields no invented date.",
+      "uncertainty": "A stock manufacturing date does not determine filming or processing date. Stock-specific tables can have exceptions, national differences and later machine-readable forms. Limit the included verified subset, accept user-supplied tables, separate assumptions and explain survivors.",
+      "nearby": "Film-strip image processing and projection pieces exist. No local claim found for provenance-constrained candidate manufacture dates from edge observations.",
+      "references": [
+        [
+          "Kodak, Guide to Identifying Year of Manufacture for KODAK Motion Picture Films",
+          "https://www.kodak.com/content/products-brochures/Film/Guide-to-Identifying-Year-of-Manufacture-for-KODAK-Motion-Picture-Films.pdf",
+          "The manufacturer provides gauge/country tables. U.S. 16mm reused symbols across 20 years with a 1968 exception. The pre-1951 U.K. chart uses a different cycle."
+        ],
+        [
+          "Northeast Document Conservation Center, Identifying Your Collections",
+          "https://www.nedcc.org/preservation101/session-6/6identifying-your-collections",
+          "Preservation guidance treats edge codes as evidence of stock manufacture and only a clue to recording date; manufacturer and base markings also inform identification."
+        ],
+        [
+          "Archival Moving Image Materials, Appendix F",
+          "https://www.itsmarc.com/crs/mergedprojects/archmov/archmov/appendix_f_eastman_kodak_edge_date_codes.htm",
+          "The cataloguing guidance specifies how to orient the stock for reading, distinguishes negatives and positives, and warns that other manufacturers used other conventions."
+        ]
+      ]
+    },
+    {
+      "slug": "switch-rehearsal",
+      "title": "Switch Rehearsal · 开关扫选复盘",
+      "priority": 3,
+      "category": "C",
+      "audience": "AAC practitioners and communication-board users comparing candidate scan settings on a familiar board.",
+      "need": "Communication speed depends on scan order, initiation and delays. The Scanning Wizard study documents configurable parameters and the distance to each button in scan periods.",
+      "user_action": "Replay a supplied switch-press trial under two declared scan settings and inspect which intended button each press selected.",
+      "mechanism": "Read a single OBF grid and a timestamped switch event log (with intended buttons when available). Simulate the visible row/cell highlight, automatic or manual initiation, first-step duration, debounce and missed cycles using a finite state machine with precise boundaries. Compare per-target outcomes, wrong activations, and waiting time across candidate settings, with button positions fixed.",
+      "inputs_outputs": "Single board OBF + switch log + candidate settings → reproducible state trace, target outcomes, comparisons and error/miss diagnostics.",
+      "first_validation": "Hand-time a 2×3 board and cases with a press exactly on a highlight boundary, switch bounce, empty row and a full-cycle miss. Fixed-board labels and weights cannot change the trace. Replay same presses with a changed scan period and check the expected divergent cell.",
+      "uncertainty": "Recorded responses to one rhythm may change under another. Treat comparisons as trace replay; user trials determine suitability. Require explicit starting phase, blank-cell policy and timeout semantics.",
+      "nearby": "Board Route generates a paper backup by following OBF board links. This keeps one board stationary and reconstructs actual timed switch selections; Scanning Wizard is related real-world prior art. No route graph or layout optimization needed.",
+      "references": [
+        [
+          "Koester & Simpson, Scanning Wizard evaluation",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5967995/",
+          "Documents scan distance, initiation modes, post-selection delays and effects of layout and scan speed in one-switch access."
+        ],
+        [
+          "RESNA, Selecting an Appropriate Scan Rate",
+          "https://resna.org/sites/default/files/legacy/conference/proceedings/2006/Research/CAC/Simpson.html",
+          "Explains row selection followed by within-row scanning and distinguishes continuous auto-scan from switch initiation. Empirical timing is individual."
+        ],
+        [
+          "Open AAC, Open Board Format project",
+          "https://github.com/open-aac/openboardformat",
+          "The open AAC format represents grids of speakable buttons and linked boards that move between AAC apps."
+        ]
+      ]
+    },
+    {
+      "slug": "side-index",
+      "title": "Side Index · 口述史磁带索引重建",
+      "priority": 4,
+      "category": "C",
+      "audience": "Oral-history archivists migrating indexes that give minutes on cassette sides into a continuous access recording.",
+      "need": "Latah County's digitizers had students copy tape-side summaries and manually adjust side-local timestamps with a cheat sheet; they documented about 570 recorded hours.",
+      "user_action": "Resolve missing side labels in a legacy ordered index, then export access times with the underlying physical-side evidence.",
+      "mechanism": "Given ordered sides, digitized side durations, an ordered list of local index times, and optional explicit side anchors, use forward/backward dynamic programming to preserve every side assignment participating in at least one global solution. Allow advancing across empty sides and require nondecreasing offsets within the same side. Compute continuous access start candidates from actual side lengths; emit uniquely resolved times, witness assignments for ambiguities and diagnostics for contradictions.",
+      "inputs_outputs": "Side manifest + indexed minute/second, title, synopsis and optional side ID → resolved access index CSV, per-entry feasible side/time candidates and witness traces for human review.",
+      "first_validation": "Check small fixtures against exhaustive assignment. With sides 9 and 7 min, local marks 3,8,2 min force A,A,B (assuming these are the only sides); one early mark with no anchor can have two feasible positions. Later explicit labels disambiguate earlier marks. A mark beyond all side durations gets a contradiction.",
+      "uncertainty": "A counter reading can differ from elapsed time. Restrict v1 to time-labelled indexes and an explicit retained duration per side; ambiguous times stay unresolved. OHMS directly writes XML with interview fields, so a CSV review/export should not claim automatic ingest unless tested against the current importer.",
+      "nearby": "Side Break partitions tracks to tape. Cue Splice, Caption Splice, SMIL Clock and Cue Loom translate known boundaries. Here side identity is unknown and the whole index constrains admissible source-side assignments.",
+      "references": [
+        [
+          "Becker and Passehl-Stoddart, Latah County implementation report",
+          "https://journal.code4lib.org/articles/10643",
+          "The repository describes manual edits of side-relative time stamps, adjustment cheat sheets, and copying indexed titles and synopses into the access index."
+        ],
+        [
+          "Aviary, OHMS Indexing Module",
+          "https://coda.aviaryplatform.com/5-indexing-module-124",
+          "The editor maintains interview index segments and supports per-field bilingual entries, titles and controlled terms."
+        ],
+        [
+          "Omeka S, OHMS Embed",
+          "https://omeka.org/s/docs/user-manual/modules/ohmsembed/",
+          "The published interview links media and OHMS XML exported from the editor. This makes review of access timing before publication consequential."
+        ]
+      ]
+    },
+    {
+      "slug": "line-window",
+      "title": "Line Window · 谱线速度窗选道",
+      "priority": 5,
+      "category": "C",
+      "audience": "Radio astronomers checking which observed frequency channels contribute to a velocity slab.",
+      "need": "The Green Bank Telescope requires rest frequency, velocity convention and velocity frame as distinct quantities; simple changes in interpretation can select different observed channels.",
+      "user_action": "Compare two declared velocity windows or conventions in a given reference frame and inspect which measured channels enter with partial coverage.",
+      "mechanism": "Accept sorted frequency-bin edges (ascending or descending), a rest frequency, an explicit frame and a velocity window. Invert radio, optical or relativistic Doppler laws at the velocity bounds; normalize and intersect physical channel edges; compute overlap fractions in frequency measure and emit disputed edge channels. Stop on frame mismatch, nonphysical boundary or missing rest line.",
+      "inputs_outputs": "Frequency-bin edges + rest frequency + frame/velocity conventions → frequency bounds, channel indices, fractional coverage and per-channel disagreements.",
+      "first_validation": "With rest 100 GHz, the 0.9 rest-frequency point maps to 0.1c radio but c/9 optical, placing a narrow window in different channels. Use Astropy as oracle; reverse channel order and check stable physical selection. A boundary coincident with a bin edge has zero overlap with the adjacent channel.",
+      "uncertainty": "Fractional overlap is in frequency, not velocity. Restrict to a shared frame; ephemeris-based corrections and line identification are separate. A read-only FITS linear frequency-axis adapter would require units and WCS tests.",
+      "nearby": "Exposure Weights aligns GTI time intervals and HDU Ledger verifies FITS transport. This is spectral-window interpretation with independent coordinate conventions and a real spectral-cube workflow.",
+      "references": [
+        [
+          "Green Bank Telescope, LO Doppler Tracking",
+          "https://www.gb.nrao.edu/~fghigo/gbtdoc/doppler.html",
+          "The telescope's implementation distinguishes reference frame from velocity definition, tabulates radio/optical/relativistic laws and uses ephemerides for separate frame correction."
+        ],
+        [
+          "Astropy Units, Equivalencies",
+          "https://docs.astropy.org/en/stable/units/equivalencies.html",
+          "The units implementation defines spectral Doppler equivalencies for a supplied rest quantity and shows a CO line example; it can check reference values."
+        ],
+        [
+          "SpectralCube, Manipulating cubes and extracting subcubes",
+          "https://spectral-cube.readthedocs.io/en/stable/manipulating.html",
+          "The workflow extracts channels overlapping velocity slabs relative to an assumed or supplied rest frequency and separately declares velocity convention."
+        ]
+      ]
+    },
+    {
+      "slug": "trim-witness",
+      "title": "Trim Witness · 骑马钉裁口校样",
+      "priority": 6,
+      "category": "C",
+      "audience": "Small-print-shops proofing protected page features before trimming saddle-stitched work.",
+      "need": "A shop documents that inner folios, rules or tabs near the fore-edge can get closer to trim or be cut off; compensation already applied by author or shop matters.",
+      "user_action": "Measure protrusion on a folded dummy or specify a known maximum per-page push-in; determine which folios and protected areas would cross a trim line under a supplied allowance.",
+      "mechanism": "Consume a known page-to-sheet-depth map for a bound signature, the spine side per page, measured depth/displacement points from a dummy, applied creep and protected art boxes. Piecewise-linearly interpolate between measured depths, apply the signed physical shift, then intersect boxes with the worst-case trim interval. Compare a fixed-cover model with operator-supplied measurements and report page-side clearance.",
+      "inputs_outputs": "Signature page/depth map + measured shifts, trim uncertainty and protected boxes (mm) → preflight report with minimum clearance and optional 1:1 SVG edge proof.",
+      "first_validation": "Use symmetric recto/verso tabs and an asymmetric pair. Compare Adobe's four-sheet 24 pt negative-creep example (per-page shifts 0/4/8/12 pt). Test a single sheet, trim exactly touching a mark, values given as spread-wide vs per-page shifts, and a compensated margin moving away from trim.",
+      "uncertainty": "V1 assumes 2-up saddle stitch and correct user-supplied sheet order. Caliper alone cannot capture paper compression or finishing variation. Distinguish measured trim shifts from Adobe spread-wide settings to avoid double compensation.",
+      "nearby": "Gather Proof imposes pages and reassembles their order; Foldroom cuts and folds one sheet. Here page placement is known; the question is physical erosion of supplied protected design areas after measured trimming.",
+      "references": [
+        [
+          "Adobe InDesign, Adjust creep settings in booklets",
+          "https://helpx.adobe.com/indesign/desktop/print/print-booklets/adjust-creep-settings-in-booklets.html",
+          "Derives per-sheet increments and per-page half-spread shift and gives a four-sheet worked example."
+        ],
+        [
+          "Cummings Printing, Creep",
+          "https://www.cummingsprinting.com/technotes/creep/",
+          "The commercial printer adjusts creep at imposition, links the effect to paper and page count, and requests notification of existing design compensation."
+        ],
+        [
+          "Cedar Graphics, Fixing Shingling, Creeping and Feathering",
+          "https://www.cedargraphicsinc.com/resource-center/multi-page-tutorials/fixing-shingling-creeping-and-feathering/",
+          "Lists vulnerable repeated folios and close rules/tabs and explains how trimming can remove content near the face margin."
+        ]
+      ]
+    }
+  ],
+  "excluded": [
+    "GTFS station elevator outage already implemented in Station Thread.",
+    "Audio-description scheduling already implemented in Description Gap and Margin Choir.",
+    "FITS good-time interval reduction already implemented in Exposure Weights.",
+    "Riso misregistration closely resembles Overprint Studio.",
+    "Dendrochronological crossdating already appears in Ring Register and related coverage."
+  ]
+}

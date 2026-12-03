@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Crossing Hands · V0 boundary probe</title>
+<style>body{background:#fbf9f1;color:#172d3b;font:18px system-ui;margin:36px}h1{font:48px Georgia}#panels{display:flex;gap:20px}article{background:#e4ece9;border:1px solid #68827d;padding:18px;width:250px}svg{width:100%}p{max-width:780px}</style>
+<h1>Crossing Hands / boundary probe</h1><p>Start at 00 and 02. Both couriers move eight stops. Relative travel is sixteen stops, with two cargo exchanges before the final positions.</p><div id="panels"></div>
+<script src="../engine.js"></script><script>
+const events=Hands.crossings(0,2,8,8);
+[0,...events.map(e=>e.time),1].forEach((t,id)=>{
+  const coords=(a,r)=>[100+r*Math.sin(a*Math.PI/6),100-r*Math.cos(a*Math.PI/6)].join(" ");
+  panels.insertAdjacentHTML("beforeend",'<article><b>'+['Departure','Exchange 1','Exchange 2','Arrival'][id]+'</b><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="85" fill="#fbf9f1" stroke="#68827d"/><path d="M100 100 L'+coords(8*t,80)+'" stroke="#286579" stroke-width="8"/><path d="M100 100 L'+coords(2-8*t,57)+'" stroke="#b15339" stroke-width="8"/></svg>Card time '+t+'</article>');
+});
+</script></html>

@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P13",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P13",
+  "title": "合唱投影",
+  "category": "G",
+  "owner": "/root/p13",
+  "core_mechanism": "全局递归、发送和选择投影；未被通知的接收方合并外部选择，无法合并的主动分歧给出原因",
+  "purpose": "协议作者从多方全局叙事导出可执行的各方局部通信协议",
+  "inputs_outputs": "全局协议及消息序列 → 局部自动机、轨迹接受或拒绝",
+  "summary": "从全局协议推导各角色可知分支，用事件轨迹核对收发行为。",
+  "path": "chorus-projection--e013--p13",
+  "keywords": [
+    "chorus-projection",
+    "G"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B witness.py examples/handoff.chor Desk Courier 2",
+  "demo": "evidence/v3-shortest.trace",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P13/README.md",
+  "verified_revision": "e151ed473f09e2a49122b4ace04e785944a0cb8c",
+  "research": false,
+  "documented_demand": false
+}

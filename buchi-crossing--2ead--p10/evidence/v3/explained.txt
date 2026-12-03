@@ -1,0 +1,17 @@
+EMPTY   4 reachable pairs in 4 components
+1. [["A", "start"]]  —  no cycle, no right acceptance
+   initial pair: ["A", "start"]
+   exit: ["A", "start"] --"a"--> ["A", "A"]
+   right projection ["start"] misses right accepting states ["B", "dead"]
+2. [["B", "B"]]  —  no left acceptance
+   entry: ["A", "start"] --"b"--> ["B", "B"]
+   exit: ["B", "B"] --"a"--> ["dead", "dead"]
+   internal: ["B", "B"] --"b"--> ["B", "B"]
+   left projection ["B"] misses left accepting states ["A", "dead"]
+3. [["dead", "dead"]]  —  no cycle
+   entry: ["B", "B"] --"a"--> ["dead", "dead"]
+   blocked at ["dead", "dead"] on "a": left and right
+4. [["A", "A"]]  —  no right acceptance
+   entry: ["A", "start"] --"a"--> ["A", "A"]
+   internal: ["A", "A"] --"a"--> ["A", "A"]
+   right projection ["A"] misses right accepting states ["B", "dead"]

@@ -1,0 +1,120 @@
+prefix editor match CLI ['Cole, Park, Singh 2024', 'Cole, Park, Singh, Wu 2024'] PANDOC ['Cole, Park, Singh 2024', 'Cole, Park, Singh, Wu 2024']
+prefix suffix match CLI ['Cole et al. 2024a', 'Cole et al. 2024b'] PANDOC ['Cole et al. 2024a', 'Cole et al. 2024b']
+revised [{'id': 'a', 'edited': [], 'before': 'Cole, Park, Singh 2024', 'after': 'Cole et al. 2024a', 'label_changed': True}, {'id': 'b', 'edited': ['author'], 'before': 'Cole, Park, Singh, Wu 2024', 'after': 'Cole et al. 2024b', 'label_changed': True}]
+initial editor match CLI ['J. Cole 2024a', 'J. Cole 2024b'] PANDOC ['J. Cole 2024a', 'J. Cole 2024b']
+initial suffix match CLI ['Cole 2024a', 'Cole 2024b'] PANDOC ['Cole 2024a', 'Cole 2024b']
+standard editor match CLI ['J. Cole 2024', 'M. Cole 2024'] PANDOC ['J. Cole 2024', 'M. Cole 2024']
+standard suffix match CLI ['Cole 2024a', 'Cole 2024b'] PANDOC ['Cole 2024a', 'Cole 2024b']
+unknown ID exit 2 lens: unknown citation ID 'absent'
+retained editor MATCH CLI ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020'] PANDOC ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020']
+rounds [('add-author', ['author[1]']), ('given-initials', ['author[1].given', 'author[1].family', 'author[1].literal', 'author[1].non-dropping-particle']), ('given-full', ['author[1].given', 'author[1].family', 'author[1].literal', 'author[1].non-dropping-particle'])]
+retained suffix MATCH CLI ['Wu et al. 2020a', 'Wu et al. 2020b'] PANDOC ['Wu et al. 2020a', 'Wu et al. 2020b']
+rounds [('year-suffix', ['issued.date-parts[0][0]', 'title', 'id'])]
+omitted editor MATCH CLI ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020'] PANDOC ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020']
+rounds [('add-author', ['author[1]']), ('given-initials', ['author[1].given', 'author[1].family', 'author[1].literal', 'author[1].dropping-particle']), ('given-full', ['author[1].given', 'author[1].family', 'author[1].literal', 'author[1].dropping-particle'])]
+omitted suffix MATCH CLI ['Wu et al. 2020a', 'Wu et al. 2020b'] PANDOC ['Wu et al. 2020a', 'Wu et al. 2020b']
+rounds [('year-suffix', ['issued.date-parts[0][0]', 'title', 'id'])]
+three editor MATCH
+a CLI = Lee, Jim Roy, Meer 2020 | PANDOC = Lee, Jim Roy, Meer 2020
+b CLI = Lee, John Roy, et al. 2020 | PANDOC = Lee, John Roy, et al. 2020
+c CLI = Lee, Jim Roy, Meer, et al. 2020 | PANDOC = Lee, Jim Roy, Meer, et al. 2020
+steps ['add-author', 'given-initials', 'given-full', 'add-author']
+three suffix MATCH
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+b CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+c CLI = Lee et al. 2020c | PANDOC = Lee et al. 2020c
+without-middle editor MATCH
+a CLI = Lee, Roy, Jan van Meer 2020 | PANDOC = Lee, Roy, Jan van Meer 2020
+c CLI = Lee, Roy, Judy Meer, et al. 2020 | PANDOC = Lee, Roy, Judy Meer, et al. 2020
+steps ['add-author', 'add-author', 'given-initials', 'given-full']
+without-middle suffix MATCH
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+c CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+same-three-reversed editor MATCH
+c CLI = Lee, Jim Roy, Meer, et al. 2020 | PANDOC = Lee, Jim Roy, Meer, et al. 2020
+b CLI = Lee, John Roy, et al. 2020 | PANDOC = Lee, John Roy, et al. 2020
+a CLI = Lee, Jim Roy, Meer 2020 | PANDOC = Lee, Jim Roy, Meer 2020
+steps ['add-author', 'given-initials', 'given-full', 'add-author']
+same-three-reversed suffix MATCH
+c CLI = Lee et al. 2020c | PANDOC = Lee et al. 2020c
+b CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+revised-third-family editor MATCH
+a CLI = Lee, Jim Roy, Meer 2020 | PANDOC = Lee, Jim Roy, Meer 2020
+b CLI = Lee, John Roy, et al. 2020 | PANDOC = Lee, John Roy, et al. 2020
+c CLI = Lee, Jim Roy, Lane, et al. 2020 | PANDOC = Lee, Jim Roy, Lane, et al. 2020
+steps ['add-author', 'given-initials', 'given-full', 'add-author']
+revised-third-family suffix MATCH
+a CLI = Lee et al. 2020a | PANDOC = Lee et al. 2020a
+b CLI = Lee et al. 2020b | PANDOC = Lee et al. 2020b
+c CLI = Lee et al. 2020c | PANDOC = Lee et al. 2020c
+comparison [('c', ['author'], 'Lee, Jim Roy, Meer, et al. 2020', 'Lee, Jim Roy, Lane, et al. 2020')]
+test_external_review_reproduction_and_field_trace (test_coauthor_positions.CoauthorPositions.test_external_review_reproduction_and_field_trace) ... ok
+test_positions_against_citeproc (test_coauthor_positions.CoauthorPositions.test_positions_against_citeproc) ... ok
+test_three_siblings_resolve_at_different_depths (test_coauthor_positions.CoauthorPositions.test_three_siblings_resolve_at_different_depths) ... ok
+test_both_styles_original_revised_and_28 (test_lens.CiteprocTests.test_both_styles_original_revised_and_28) ... ok
+test_name_position_order_and_identical_lists (test_lens.CiteprocTests.test_name_position_order_and_identical_lists) ... ok
+test_28_works_use_bibliographic_order (test_lens.InspectionTests.test_28_works_use_bibliographic_order) ... ok
+test_cli_export_reopen_error_preserves_artifact (test_lens.InspectionTests.test_cli_export_reopen_error_preserves_artifact) ... ok
+test_group_splits_and_given_names (test_lens.InspectionTests.test_group_splits_and_given_names) ... ok
+test_import_selection_permutations_and_unselected (test_lens.InspectionTests.test_import_selection_permutations_and_unselected) ... ok
+test_missing_given_and_literal (test_lens.InspectionTests.test_missing_given_and_literal) ... ok
+test_reject_invalid_inputs (test_lens.InspectionTests.test_reject_invalid_inputs) ... ok
+test_revisions_include_unedited_collateral_changes (test_lens.InspectionTests.test_revisions_include_unedited_collateral_changes) ... ok
+test_first_actual_extra_author_and_collateral_revision (test_name_forms.ReviewCases.test_first_actual_extra_author_and_collateral_revision) ... ok
+test_raw_initials_survive_export_and_identical_initials_shorten (test_name_forms.ReviewCases.test_raw_initials_survive_export_and_identical_initials_shorten) ... ok
+test_added_coauthors_and_joined_particles (test_particles.ParticleTests.test_added_coauthors_and_joined_particles) ... ok
+test_invalid_particles (test_particles.ParticleTests.test_invalid_particles) ... ok
+test_matrix_matches_processor (test_particles.ParticleTests.test_matrix_matches_processor) ... ok
+test_same_printed_literal_and_personal_coauthors (test_particles.ParticleTests.test_same_printed_literal_and_personal_coauthors) ... ok
+test_source_evidence_and_affected_neighbor (test_particles.ParticleTests.test_source_evidence_and_affected_neighbor) ... ok
+test_actual_render_when_name_projection_cannot_explain_layout (test_processor.ProcessorTests.test_actual_render_when_name_projection_cannot_explain_layout) ... ok
+test_distinguish_absent_and_empty_given_and_retain_unresolved_collision (test_processor.ProcessorTests.test_distinguish_absent_and_empty_given_and_retain_unresolved_collision) ... ok
+test_generated_three_four_book_manuscripts (test_processor.ProcessorTests.test_generated_three_four_book_manuscripts) ... ok
+test_missing_processor_has_explicit_offline_mode_and_preserves_export (test_processor.ProcessorTests.test_missing_processor_has_explicit_offline_mode_and_preserves_export) ... ok
+test_three_versus_two_and_revised_impact (test_processor.ProcessorTests.test_three_versus_two_and_revised_impact) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 15.454s
+
+OK
+LICENSE: OK
+README.md: OK
+STAGES.md: OK
+citeproc_render.py: OK
+evidence/v5/generated.tsv: OK
+evidence/v5/group-report.json: OK
+evidence/v5/group-show.txt: OK
+evidence/v5/offline.txt: OK
+evidence/v5/pair-report.json: OK
+evidence/v5/pair-show.txt: OK
+evidence/v5/review-after.txt: OK
+evidence/v5/review-before.txt: OK
+evidence/v5/tests.txt: OK
+examples/cited.json: OK
+examples/coauthor-cited.json: OK
+examples/coauthor-particles.json: OK
+examples/group-cited.json: OK
+examples/group-library.json: OK
+examples/group-pair.json: OK
+examples/impact.json: OK
+examples/library.json: OK
+examples/particles-cited.json: OK
+examples/particles-revised.json: OK
+examples/particles.json: OK
+examples/report.json: OK
+examples/revised.json: OK
+examples/series-cited.json: OK
+examples/series.json: OK
+lens.py: OK
+styles/editor.csl: OK
+styles/suffix.csl: OK
+tests/multi_matrix.py: OK
+tests/oracle.py: OK
+tests/particle_matrix.py: OK
+tests/position_matrix.py: OK
+tests/test_coauthor_positions.py: OK
+tests/test_lens.py: OK
+tests/test_name_forms.py: OK
+tests/test_particles.py: OK
+tests/test_processor.py: OK

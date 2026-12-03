@@ -1,0 +1,71 @@
+{
+  "commit": "7c651ea70ffbbded5de4714ff1230cfdf1478aa9",
+  "checks": [
+    {
+      "project": "drum-map-press--09cc1f--p05",
+      "run": "python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map samples/merged.csv --output take-gm.mid --report take-gm.json",
+      "exit": 0,
+      "output_begin": "{\n  \"track\": 2,\n  \"channel\": 10,\n  \"ppqn\": 480,\n  \"keys\": [\n    {\n      \"source\": 24,\n      \"target\": 36,\n      \"on\": 4,\n      \"off\": 0,\n      \"zero_velocity_on\": 4,\n      \"poly_pressure\": 0,\n      \"pairs\": 4,\n      \"first_tick\": 0,\n      \"source_name\": \"Vendor low kick (demo)\",\n      \"target_name\": \"Bass Drum 1\"\n    },\n    {\n      \"source\": 26,\n      \"target\": 38,\n      \"on\": 5,\n      \"off\": 1,\n      \"zero_velocity_"
+    },
+    {
+      "project": "clonezip-forge--09cc1f--p06",
+      "run": "python3 -B clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj",
+      "exit": 0,
+      "output_begin": "Verified 3 ROM members: my-clockj/clockj.zip (audit: my-clockj/audit.json)\n"
+    },
+    {
+      "project": "obs-media-rehome--09cc1f--p07",
+      "run": "python3 -B demo.py",
+      "exit": 0,
+      "output_begin": "{\n  \"native_input_sha256\": \"3876e945ad5abc62d6c3bb1b3e171df06f3c2eb9e3f029725995f624084c47fb\",\n  \"unbound_preview\": {\n    \"counts\": {\n      \"ambiguous\": 2,\n      \"matched\": 1,\n      \"external\": 1,\n      \"unsupported_source\": 1\n    },\n    \"unresolved\": 2\n  },\n  \"confirmed\": {\n    \"bound\": 2,\n    \"mapped\": 1,\n    \"external\": 1,\n    \"unsupported_source\": 1\n  },\n  \"all_json_differences\": [\n    \"/sources/0/settings/file\","
+    },
+    {
+      "project": "placement-turntable--09cc1f--p08",
+      "run": "python3 -B turntable.py examples/mm.csv examples/profile.json --checkpoints examples/triangle-checkpoints.json --out triangle-checked",
+      "exit": 0,
+      "output_begin": "3 placements written to triangle-checked\n3 checkpoints passed\n"
+    },
+    {
+      "project": "strata-tableau--09cc1f--p09",
+      "run": "python3 -B strata.py predict examples/prediction-training.tsv examples/unseen.tsv --check",
+      "exit": 0,
+      "output_begin": "PREDICTED · each input is tested independently against the training data\nConstraints   A | B | C\n\n/choice/   2 possible strict winner(s)\n  [x]@2   possible   A > C > B\n  [y]@3   possible   A > B > C\n  [z]@4   impossible   core query:4/3 (LLL)\n\n/tie/   0 possible strict winner(s)\n  [t]@5   impossible   core query:5/6 (===)\n  [th]@6   impossible   core query:6/5 (===)\n\n/only/   1 possible strict winner(s)\n  [u]@7   pos"
+    },
+    {
+      "project": "partition-tilt-window--09cc1f--p01",
+      "run": "python3 -B run.py --n 12 --k 3 --q 2/3 --batch 8 --seed 17 --trace 24",
+      "exit": 0,
+      "output_begin": "{\n  \"samples\": [\n    [\n      1,\n      1,\n      1,\n      1,\n      2,\n      2,\n      4\n    ],\n    [\n      1,\n      1,\n      1,\n      1,\n      1,\n      2,\n      2,\n      3\n    ],\n    [\n      2,\n      2,\n      3,\n      5\n    ],\n    [\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      2,\n      3\n    ],\n    [\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      1,\n      2"
+    },
+    {
+      "project": "macrostate-memory--09cc1f--p02",
+      "run": "python3 -B study.py run --input examples/noisy-xor.json --lags 1 2 3 6 --lengths 100 10000",
+      "exit": 0,
+      "output_begin": "{\n  \"matrix\": [\n    [\n      0.8,\n      0.2,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.2,\n      0.8\n    ],\n    [\n      0.2,\n      0.8,\n      0.0,\n      0.0\n    ],\n    [\n      0.0,\n      0.0,\n      0.8,\n      0.2\n    ]\n  ],\n  \"groups\": [\n    0,\n    1,\n    0,\n    1\n  ],\n  \"initial\": [\n    0.25,\n    0.25,\n    0.25,\n    0.25\n  ],\n  \"stationary_diagnostics\": {\n    \"stationary\": [\n      0.25,\n      0.2"
+    },
+    {
+      "project": "last-success-learning--09cc1f--p03",
+      "run": "python3 -B run.py demo samples/shift.json",
+      "exit": 0,
+      "output_begin": "{\n  \"last_success\": 4,\n  \"no_success_probability\": 0.05740875000000001,\n  \"odds_threshold\": 4,\n  \"dp_win\": 0.61875,\n  \"policies\": {\n    \"position\": {\n      \"threshold\": 4,\n      \"win_probability\": 0.61875,\n      \"selected\": 4,\n      \"won\": true\n    },\n    \"pooled\": {\n      \"threshold\": 4,\n      \"win_probability\": 0.61875,\n      \"selected\": 4,\n      \"won\": true\n    },\n    \"empirical\": {\n      \"threshold\": 3,\n      \"wi"
+    },
+    {
+      "project": "cut-tree-reuse--09cc1f--p04",
+      "run": "python3 -B cli.py examples/distinct.json --method adaptive --audit",
+      "exit": 0,
+      "output_begin": "{\n  \"method\": \"adaptive\",\n  \"stats\": {\n    \"queries\": 18,\n    \"hits\": 2,\n    \"warm_flows\": 8,\n    \"initial_flows\": 8,\n    \"cold_flows\": 16,\n    \"warm_ns\": 1061582,\n    \"initial_ns\": 1837108,\n    \"cold_ns\": 2898690,\n    \"distinct_misses\": 16,\n    \"fallback_mode\": \"tree\"\n  },\n  \"answers\": [\n    {\n      \"query\": [\n        3,\n        4\n      ],\n      \"value\": 5,\n      \"source\": \"new-tree\",\n      \"side\": [\n        4\n     "
+    },
+    {
+      "project": "bragg-ledger--09cc1f--p10",
+      "run": "python3 -B bragg.py inspect examples/diamond.json 2 2 2",
+      "exit": 0,
+      "output_begin": "F   hkl=[2, 2, 2]   S=8   threshold=1/1000000\n\ncentering  xyz (cell units)      weight     phase     term (Re,Im)\n 1         0,0,0                1          1         (1,0)\n 2         0,1/2,1/2            1          1         (1,0)\n 3         1/2,0,1/2            1          1         (1,0)\n 4         1/2,1/2,0            1          1         (1,0)\n\nbasis      xyz (cell units)      weight     phase     term (Re,Im)\n 1"
+    },
+    {
+      "project": "nyquist-witness--09cc1f--p11",
+      "run": "python3 -B run.py examples/lesson.json --methods fixed anchored_static unanchored_adaptive adaptive --out replay-four",
+      "exit": 0,
+      "output_begin": "fixed    K=0.042 status=stable            Z_est=0 Z_raw=0 Z_ref=0 ref_status=counted outcome=correct calls=48\nanchored_static K=0.042 status=stable            Z_est=0 Z_raw=0 Z_ref=0 ref_status=counted outcome=correct calls=48\nunanchored_adaptive K=0.042 status=stable            Z_est=0 Z_raw=0 Z_ref=0 ref_status=counted outcome=correct calls=48\nadaptive K=0.042 status=stable            Z_est=0 Z_raw=0 Z_ref=0 ref_st"
+    }
+  ]
+}

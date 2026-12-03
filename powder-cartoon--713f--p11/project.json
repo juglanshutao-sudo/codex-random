@@ -1,0 +1,61 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P11",
+  "slot": "P11",
+  "category": "A",
+  "owner": "/root/p11",
+  "project_path": "powder-cartoon--713f--p11",
+  "title": "粉孔转印图版",
+  "summary": "观者追踪一幅原创构图从针扎底稿到扑粉成像的变化",
+  "core_mechanism": "曲线等弧长刺孔、纸面偏移与粉末扩散叠印，形成逐工序图版三联",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "name": "夜蛾图谱 · Nocturnes",
+  "id": "P11",
+  "directory": "powder-cartoon--713f--p11",
+  "entry": "index.html",
+  "purpose": "观者追踪一幅原创构图从针扎底稿到扑粉成像的变化",
+  "main_user_action": "选择原创蛾稿，比较笔路、针孔、撒粉和双版套准后导出制版与印样",
+  "technical_form": "离线 HTML、JavaScript、可印 SVG 和 JSON 配方",
+  "keywords": [
+    "pouncing",
+    "spolvero",
+    "arc length",
+    "original moth illustration",
+    "printmaking"
+  ],
+  "run": "python3 -m http.server 8011 --bind 127.0.0.1",
+  "demo": "index.html",
+  "examples": [
+    "plates/luna-triptych.svg",
+    "plates/luna-pinA.svg",
+    "plates/luna-pinB.svg",
+    "plates/tiger-proof.svg",
+    "plates/sphinx-proof.svg"
+  ],
+  "verification": "node evidence/v0.js && node check.cjs && python3 -B evidence/check.py && python3 -B evidence/lens.py",
+  "evidence": [
+    "evidence/design.md",
+    "evidence/v0.json",
+    "evidence/v1-core.json",
+    "evidence/v1-browser.json",
+    "evidence/v1-desktop.png",
+    "evidence/v1-compare.png",
+    "evidence/v1-mobile.png",
+    "evidence/v2-precision.txt",
+    "evidence/v2-core.json",
+    "evidence/v3-lens.json",
+    "evidence/v3-core.json",
+    "evidence/v3-browser.json",
+    "evidence/v3-desktop-detail.png",
+    "evidence/v3-mobile-detail.png"
+  ],
+  "version_history": {
+    "V0": "evidence/v0.json",
+    "V1": "0e3a4159 / evidence/v1.sha256",
+    "V2": "evidence/v2-review.patch / evidence/v2.sha256",
+    "V3": "evidence/v3.sha256"
+  },
+  "reviewed_implementation": "f7bc419c9d166c084e6096869642feff6d19afed",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P11/final.md"
+}

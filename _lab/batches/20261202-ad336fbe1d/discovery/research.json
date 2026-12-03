@@ -1,0 +1,250 @@
+{
+  "create_batch": "20261202-ad336fbe1d",
+  "role": "researcher",
+  "date_utc": "2026-12-02",
+  "stage": "研究设计，假设与阈值均待实验",
+  "candidates": [
+    {
+      "key": "obst",
+      "status": "selected",
+      "title": "漏查有多贵：最优二叉搜索树的单调根实验",
+      "goal": "研究同一有序词表的失败查询频率改变后，树根与每次查询的平均比较数如何变化，并量化相邻区间的最优根能省下多少候选试探。",
+      "mechanism": "以内部键权 p 和相邻间隙权 q 计真实键比较次数，空树代价为 0；非空区间代价等于区间总权加两个子问题代价。用前缀和取权，固定并列取最小根。三次版逐根尝试，Knuth 版用相邻短区间的最优根给出候选上下界。",
+      "inputs": "已排序互异键、n 个命中权、n+1 个间隙权，均为非负整数；生成均匀、单热点、零权、单侧漏查偏重族。",
+      "outputs": "最小加权比较总数、按总权归一化的均值、可重建的根表和树，以及两算法逐规模候选计数。总权为零时均值单独标为无定义。",
+      "difficulties": [
+        "要统一真实键比较次数与另一常见的虚拟叶访问计费口径。两者相差所有间隙权之和。",
+        "并列根在零权实例中大量出现；左右边界必须同用一种并列规则，且要处理单键和空区间。"
+      ],
+      "unknown": "对不同输入分布与规模，省下的试根次数何时足以抵消 Python 层边界与表访问开销？",
+      "hypothesis": "在固定同一输入族、同一并列规则下，两版完整代价相同；均匀输入从 n=32 翻倍到 64 时，限界版计数增长小于 5 倍，而全扫描增长大于 7 倍。",
+      "fair_baseline": "两版复用前缀和、整数运算和同一根表表示；以候选评估数为主指标，运行时间另报。独立枚举小树并模拟每种命中或漏查的比较路径取最小值。",
+      "falsifier": "任何小实例重放比较总数错、全扫描的固定并列根在限界外、或指定增长比未达阈值，分别推翻正确性或具体性能假设。",
+      "validation": "穷举 n≤4 的 0/1 权重，小样本枚举所有不同树形；检查根表中序、逐路径费用、相邻根单调性和整体缩放权重不改树。",
+      "environment": "Python 3 标准库 itertools、fractions、time；整数原型与 CLI 本地运行。",
+      "value": "查询失败占比较高时，可以量化只看命中率会选错哪棵树，亦可观察区间动态规划降阶的实际代价。",
+      "sources": [
+        [
+          "Donald Knuth，Optimum Binary Search Trees",
+          "https://users.ime.usp.br/~coelho/mac0323-2019/aulas/aula11/Knuth71.pdf",
+          "命中和间隙两类权重、子问题最优根单调性及二次算法。"
+        ],
+        [
+          "CLRS-Lean，Optimal Binary Search Trees",
+          "https://tanktechnology.github.io/CLRS-Lean/CLRSLean/FourthEdition/Chapter_14/Section_14_5_Optimal_Binary_Search_Trees/",
+          "对照整权、空区间及并列选择最小根的可计算定义，将树和递推的最小值核对。"
+        ],
+        [
+          "Vijay K. Garg，Dynamic Programming",
+          "https://users.ece.utexas.edu/~garg/publicCompanion/chapter10.html",
+          "用仅有命中权的区间三次递推作 q=0 特例基线。"
+        ]
+      ]
+    },
+    {
+      "key": "tanh-sinh",
+      "status": "selected",
+      "title": "端点剩余距离使双指数求积多保留几位",
+      "goal": "测量 tanh–sinh 变量代换中，提前将横坐标舍入到 0 或 1 会丢失多少精度，并检验相邻网格看似收敛时真实误差。",
+      "mechanism": "在 [0,1] 将积分变量写成 logistic(π sinh(t))，以 exp(-|π sinh(t)|)/(1+exp(-|π sinh(t)|)) 单算距最近端点的距离 d；使用偶对称权重、嵌套梯形节点、fsum 与明确尾截断。给测试函数传入 x 及 d，以 d 表达敏感侧的幂和对数。",
+      "inputs": "左右端的 x^(-α) 或 (1−x)^(-α)、端点对数、光滑多项式、含内部尖峰的有解析值函数；α、尾截断、步长和函数求值预算。",
+      "outputs": "逐层估值、解析真误差、层间差、端点舍入/跳点数、求值数，以及预算内是否达到指定误差。",
+      "difficulties": [
+        "节点坐标可能已为端点而真实余量仍可表示，权重与奇异函数分开求值也可能触发 0×∞；必须声明可支持的参数域与数值尾部。",
+        "尾截断、步长误差与舍入平台的表现相似。应以解析真值拆开层间差和真实误差，记录实际求值数。"
+      ],
+      "unknown": "在二进制 64 位浮点下，哪些 α 和节点预算会让朴素算法报告稳定但仍丢失多位？",
+      "hypothesis": "对右端 α=1/2 与足够密且尾截断收敛的同一网格，余量版的绝对误差至少比跳过舍入端点的朴素版小 100 倍；对光滑多项式，该改进未必出现。",
+      "fair_baseline": "朴素版和余量版使用相同层级、映射、权重、求和及尾截断，单独改变敏感参数表示；另报相等实际预算的开区间中点法。",
+      "falsifier": "若误差比不足 100，记录实际比值、尾部估计和舍入节点，不外推精度增益；用已知真值内部窄峰特意寻找层差很小但真误差大的情况。",
+      "validation": "校验常数、左右镜像和 ∫(1−x)^(-α)=1/(1−α)，再用 arctan 原函数的窄洛伦兹峰检测漏峰；分别变化网格和尾截断。",
+      "environment": "Python 3 标准库 math、statistics；闭式真值免装高精度库。",
+      "value": "数值积分程序可根据实测区分精度已足、坐标吞掉尾部和采样漏峰，适合检查误差估计器。",
+      "sources": [
+        [
+          "Boost.Math，Handling functions with large features near an endpoint",
+          "https://www.boost.org/doc/libs/1_70_0/libs/math/doc/html/math_toolkit/double_exponential/de_tanh_sinh_2_arg.html",
+          "双参数回调额外传距最近端点的差，直接指向消减误差。"
+        ],
+        [
+          "mpmath，Numerical integration",
+          "https://mpmath.org/doc/1.3.0/calculus/integration.html",
+          "端点奇异、内部不光滑和不可见窄峰的不同表现，可借区间分割案例设计负例。"
+        ],
+        [
+          "Trefethen、Nakatsukasa、Weideman，Exponential node clustering",
+          "https://people.maths.ox.ac.uk/trefethen/clustering.pdf",
+          "第8节及图13对比 tanh 与 tanh–sinh 的节点聚集和误差随规模变化。"
+        ]
+      ]
+    },
+    {
+      "key": "discrete-frechet",
+      "status": "selected",
+      "title": "有序轨迹的阈值判定能提前多少格结束",
+      "goal": "在两条依序采样的轨迹上，给定容差，判断是否存在保持次序的单调配对，并量化对同一问题做整表距离计算与早停判定的差异。",
+      "mechanism": "精确双行动态规划在每格取三个前驱瓶颈的最小值，再与本格平方距离取最大值。布尔判定只传播距离≤阈值的可达格；若某行没有可达格，后续整行均可跳过。记录可选父指针时能重放配对，小样本另行重建。",
+      "inputs": "非空整数二维点序列、非负平方阈值；设计平行、逆序、早/晚偏离、单点、重复点、门形障碍等轨迹。",
+      "outputs": "精确平方瓶颈距离、阈值答案、首个不可达行、访问单元数；对选择的例子给出从两端起终点构成的单调配对证据。",
+      "difficulties": [
+        "首行、首列和对角移动均易错；禁止把不可达的格子接进祖先链，比较阈值用包含等号的整数条件。",
+        "若采用双行存储又要输出路径，需要单列出证书阶段的完整父表开销；不得把预处理或后续验证从某一个基线单方面扣除。"
+      ],
+      "unknown": "拒绝发生在轨迹前、中、后段时，整行早停节省数与坐标计算、布尔传播开销之间怎样变化？",
+      "hypothesis": "判定始终与精确距离≤阈值相同；将等长两轨迹在第 n/4 行起分离到其整行都超阈值，判定最多访问 n/4+1 行。反向但点集完全一致时，离散 Fréchet 可严格大于 0。",
+      "fair_baseline": "精确与阈值方法使用相同点序、平方欧氏距离和端点预检策略；将二者都关闭端点预检，或让测试轨迹最后一点重合，避免把已知端点结果误记为行剪枝。",
+      "falsifier": "任一阈值/精确答案不同即推翻正确性。可达的密集走廊或直到末行才失败构成加速反例；报告它们扫描近整张表的结果。",
+      "validation": "对短序列穷举三种步进方式生成全部配对路径；从最优距离两侧选相邻整数阈值验证边界；另测交换两条轨迹不改距离和插入重复点不改距离。",
+      "environment": "Python 3 标准库 itertools、random、time；整数平方距离免几何库。",
+      "value": "按路线顺序比较轨迹并给出瓶颈点对，区分点集重合但行进顺序相反的路径，并预测容差筛查的实际成本。",
+      "sources": [
+        [
+          "Eiter、Mannila，Computing Discrete Fréchet Distance",
+          "https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/cdtr9464.pdf",
+          "单调 coupling 的定义、瓶颈代价与格点动态规划。"
+        ],
+        [
+          "Bringmann、Mulzer，Approximability of the Discrete Fréchet Distance",
+          "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SOCG.2015.739",
+          "简单贪心近似可极差；局部最近配对不适合作为精确真值。"
+        ],
+        [
+          "spiros/discrete_frechet 参考实现说明",
+          "https://github.com/spiros/discrete_frechet/blob/master/README.md",
+          "列出首行、首列、三个前驱的完整递推，可逐格对照独立实现。"
+        ]
+      ]
+    },
+    {
+      "key": "mean-cycle",
+      "status": "selected",
+      "title": "给最小平均权环附一张可独立核验的证书",
+      "goal": "求带整数边权有向图的最小环平均权重，并能让独立检查器从一个实际环与各点势值直接确认全局最优。",
+      "mechanism": "按含环的强连通分量运行 Karp 定长游走动态规划，精确分数比较各局部最优值。设全局值为 a/b，将每条边转为 b·w−a，从可达所有点的虚源计算最短距离 h；所有边满足 b·w−a+h[u]−h[v]≥0，在等号边子图中找一条有向环。",
+      "inputs": "点数、有唯一 ID 的有向多重边和整数权；涵盖负权、自环、平行边、断开分量及无环图。",
+      "outputs": "无环状态或约分分数 a/b、按 ID 排列的环、全图整数势值与各边最小松弛量；另报放松次数。",
+      "difficulties": [
+        "Karp 公式使用恰好 k 条边，按分量处理不可达状态，不能以任意前驱重复节点替代带证书的最优环。",
+        "平行边必须保留 ID；势值证书应覆盖全图，各边非负与环闭合、环重总和等式要分别核验。"
+      ],
+      "unknown": "在含多个并列最优环与大整数权时，能否在所有分量上同时产出低成本可复核的证书？",
+      "hypothesis": "对每个有环小图，全图势值给出的下界与回传环的实得均值相等，并与枚举所有简单环所得值相同；按比例平移所有权值会令最优均值平移同一常数。",
+      "fair_baseline": "小图比较完全枚举简单环与精确分数，不按浮点近似排名；同样保留平行边。单独登记求最优值、构建证书和验算三段成本。",
+      "falsifier": "任一边约化权为负、给出的边序列不闭合、回放总权乘 b 不等于 a×环长、无环图返回环、或枚举结果不同均为可复现反例。",
+      "validation": "枚举极小带负边图，随机 n≤7；显式加入权绝对值超过 2^53 的近并列环、纯 DAG、两分量、自环和平行边，故意篡改证书检查拒绝。",
+      "environment": "Python 3 标准库 fractions、collections、itertools；不依赖图计算库。",
+      "value": "按每次重复操作的平均成本寻找最便宜循环，独立验证仅需逐边和逐环检查，可追踪算法返回了正确数值却拿错环的情况。",
+      "sources": [
+        [
+          "Karp，A Characterization of the Minimum Cycle Mean in a Digraph",
+          "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1977/ERL-m-77-47.pdf",
+          "原文定长路径递推、按强连通分量求最小值与复杂度。"
+        ],
+        [
+          "LEMON，karp_mmc.h 实现",
+          "https://sources.debian.org/src/liblemon/1.3.1%2Bdfsg-2/lemon/karp_mmc.h",
+          "参考工业图算法库如何分开求均值与具体环，并处理分量及整数代价类型。"
+        ],
+        [
+          "Chaturvedi、McConnell，A Note On Finding Minimum Mean Cycle",
+          "https://www.cs.colostate.edu/~rmm/minCycleMean.pdf",
+          "定理1的分子差序和图1的取环反例，可对照设计独立证书。"
+        ]
+      ]
+    },
+    {
+      "key": "unequal-coupon",
+      "status": "alternate",
+      "title": "最稀一类将集齐概率拖慢多少",
+      "goal": "在类别概率不均时计算到第 t 次独立抽取为止已集齐的概率，比较容斥和状态概率传播在小概率事件上的数值稳定性。",
+      "mechanism": "对所有未出现的类别集合做容斥求 CDF；另一方法用已出现类别的位掩码传播概率。整数输入权重可对短时刻用 Fraction 或整数序列计数得到精确真值。",
+      "inputs": "正整数类别权、抽数网格和是否加入永远无效的空券；另测必需类别权为零时无法集齐。",
+      "outputs": "指定时刻的 CDF、尾概率、首次越过目标 CDF 的时刻（若范围内）、精确值与两浮点算法的绝对误差和状态数。",
+      "difficulties": [
+        "当 t<n 时真实概率严格为零但交错大项相消；极小 CDF 的相对误差容易失真。",
+        "极端偏斜下尾很长。截断时应标明未达阈值，独立计算尾概率避免 1−CDF 的相消。"
+      ],
+      "unknown": "在哪些抽数、类别数和偏斜度下，双精度容斥开始给出负数或超出显著误差，而非负状态转移维持可靠？",
+      "hypothesis": "总有效概率固定时，均匀配置的集齐 CDF 不小于对应偏斜配置；在小于类别数的抽数上，未修剪的浮点容斥可偏离严格零而状态转移保持精确零。",
+      "fair_baseline": "各算法使用同一组有理输入及 t 值；分开统计一次指定 t 与整段时间网格的成本，蒙特卡洛若展示只作抽样对照。",
+      "falsifier": "均匀与非均匀精确 CDF 出现反序、两套独立精确公式不合、指定浮点网格未见偏离，都据实记录。",
+      "validation": "以 m≤4、t≤7 枚举整条抽样序列，均匀模型再用仅跟踪已集类别数的出生链；检查 CDF 单调、t<m 为零，权为零时永远不集齐。",
+      "environment": "Python 3 标准库 fractions、math、itertools；首轮 m≤10。",
+      "value": "可从有限次数抽样判断覆盖率，解释均值相近时罕见类别对完整覆盖尾部的影响。",
+      "sources": [
+        [
+          "Anceaume 等，New results on a generalized coupon collector problem using Markov chains",
+          "https://arxiv.org/pdf/1402.5245",
+          "非均匀抽取、空券、状态转移与完整收集时间分布。"
+        ],
+        [
+          "Anceaume 等，Optimization results for a generalized coupon collector problem",
+          "https://arxiv.org/abs/1504.03878",
+          "固定空券率时，均匀化各有效概率可在随机序意义下缩短等待。"
+        ],
+        [
+          "MIT 18.445，Lecture 7",
+          "https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/8bd5cba395654cbd0a9ea71c1f342aa0_MIT18_445S15_lecture7.pdf",
+          "均匀情形按已集数量压缩的转移概率和调和数等待时间，可作不同表示的校验。"
+        ]
+      ]
+    },
+    {
+      "key": "golomb-rice",
+      "status": "alternate",
+      "title": "Rice 限用二幂除数，在何种数据块上显出码长代价",
+      "goal": "测量整数流压缩中 Golomb 码将除数限为二幂时多耗的有效载荷位数，以及发送块参数后，逐块选参何时划算。",
+      "mechanism": "Golomb 用一元商和截断二进制余数，Rice 取 m=2^k 用固定 k 位余数。在同一块上穷举有限参数得实测最短码，分别与全流共用一个参数和用前一块估计的参数比较。",
+      "inputs": "非负整数序列、块长、参数上限，几何分布与两段不同均值的混合序列、常零与单个离群数。",
+      "outputs": "最优 m、最优 k、仅载荷位数、参数头位数、净每符号比特，以及可按位解码校验的短样例。",
+      "difficulties": [
+        "m=1 及余数短码/长码分界易产生一位偏差；读写端应分开实现以检验截断二进制前缀。",
+        "Golomb 与 Rice 的可选参数数量不同，需公开各自参数头宽度和共同上限，同时报裸载荷和含头结果。"
+      ],
+      "unknown": "理论几何源的参数最优与短样本的事后最优偏差有多大；频繁切分产生的头部开销何时抹掉收益？",
+      "hypothesis": "在统一上限、包含所有 Rice 候选的 Golomb 搜索中，任一块的最优裸载荷不长于 Rice；相同数据若缩短到每块很少样本，逐块调参可能较全流单参数消耗更多总位。",
+      "fair_baseline": "原始整数和切块完全相同。例设 1≤m≤32，Golomb 头每块 5 位映射 m−1；Rice k=0..5 每块 3 位。块长与总符号数预先双方共知。只将实验头部规则用于本项目。",
+      "falsifier": "若最优 Golomb 裸载荷超过同块 Rice，搜索或码长公式有错；如果预声明的短块数据中逐块从未净亏，报告该经验反例缺失。",
+      "validation": "小 m 和输入整数穷举往返检测，核对 k=0 与 m=1、一长一短余数边界，以及直接串接位串长度与公式总和；固定种子并扫描多个块长。",
+      "environment": "Python 3 标准库 random、math、itertools；不需音频、编解码器或外部数据。",
+      "value": "区分理想源上的参数限制、有限块拟合和发送参数各损失多少位，解释实际无损编码器选择低复杂度参数的后果。",
+      "sources": [
+        [
+          "Gallager、van Voorhis，Optimal source codes for geometrically distributed integer alphabets",
+          "https://ntrs.nasa.gov/citations/19750041403",
+          "无限几何整数源的最优前缀码问题，适合设定理论参考与实际样本差异。"
+        ],
+        [
+          "On the Optimal Calculation of the Rice Coding Parameter",
+          "https://www.mdpi.com/1999-4893/13/8/181",
+          "比较从样本选择 Rice 参数的办法，可设计估计参数与实测最短码长的对照。"
+        ],
+        [
+          "IETF RFC 9639，FLAC",
+          "https://www.rfc-editor.org/rfc/rfc9639.html",
+          "第9.2.7节分区 Rice、参数头和保留逃逸码，参考实际格式为何必须把每块参数成本单列。"
+        ]
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "title": "环形字符串的最小循环移位与错误提前终止",
+      "reason": "与已有 necklace-lex--b7f31--p13 重合，由主会话查重后排除。",
+      "sources": [
+        [
+          "Booth 作者勘误（alfa、aaba、0010）",
+          "https://www.cs.ubc.ca/~ksbooth/PUB/LCS.shtml"
+        ],
+        [
+          "Duval 的最小移位参考实现",
+          "https://cp-algorithms.com/string/lyndon_factorization.html"
+        ],
+        [
+          "Kociumaka，子串最小后缀与旋转",
+          "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CPM.2016.28"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slot": "P01",
+  "title": "前沿到来之前：延迟信号的拉普拉斯反演",
+  "category": "F",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P01",
+  "owner": "/root/p01",
+  "claim_event": "20261202-e4635f3d/P01/1",
+  "claim_sequence": 1646,
+  "path": "causal-contour--e4635f3d--p01",
+  "core_mechanism": "对含 exp(−as) 的传递函数比较原样反演与显式提取时延后按 t−a 反演；测试固定 Talbot、de Hoog 加速傅里叶与 Gaver–Stehfest。以独立时域闭式值校核，并用实际复变函数调用数配平预算。",
+  "purpose": "给使用频域传递函数恢复瞬态的数值分析人员确定何时会报出因果前沿之前的虚假响应。",
+  "main_user_action": "输入时间延迟、响应族和函数调用上限，重跑指数衰减、阻尼正弦及扩散阶跃，查看起点两侧的误差、调用量和工作精度。",
+  "inputs_outputs": "参数、预算 → 逐时刻真值/估计/前沿泄漏/内部精度/调用数 CSV、误差分区图及失败例。",
+  "research": true,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+  "run": "python check.py example",
+  "demo": "example/contours.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P01-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/literature",
+      "role": "问题与文献",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P01-sources-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "方法与实现",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P01-method-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/replicate",
+      "role": "独立复现与反例",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P01-reproduction-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    }
+  ],
+  "scope": "用延迟信号的闭式真值分离反演轮廓失效与精度不足，逐点误差可从保存的数值回算。",
+  "limits": "十倍判定只适用于登记的训练与留出域。解析去时移需要已知延迟及未移位变换。"
+}

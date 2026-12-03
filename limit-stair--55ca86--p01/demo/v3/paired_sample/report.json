@@ -1,0 +1,328 @@
+{
+  "n": 100,
+  "nondetects": 31,
+  "p": 0.1,
+  "floor": 0.0,
+  "rkm": {
+    "point": 0.4786287574555844,
+    "point_status": "estimated",
+    "point_bounds": [
+      0.4786287574555844,
+      0.4786287574555844
+    ],
+    "tail_mass": 0.0432,
+    "tail_cap": 0.25,
+    "ci95": [
+      0.0,
+      0.8668445786885528
+    ],
+    "ci_sources": [
+      "completion_floor",
+      "detected_order_statistic"
+    ],
+    "ci_type": "lower_open",
+    "population_interval": {
+      "method": "equal_tail_binomial_rank_completion",
+      "level": 0.95,
+      "ci95": [
+        0.0,
+        0.8668445786885528
+      ],
+      "upper_closed": true,
+      "ci_sources": [
+        "completion_floor",
+        "detected_order_statistic"
+      ],
+      "ci_type": "lower_open",
+      "ranks": [
+        5,
+        17
+      ],
+      "complete_sample_coverage_lower_bound": 0.9556901071912229,
+      "lower_exceeds_floor": false
+    },
+    "effective_information": {
+      "n": 100,
+      "detected_total": 69,
+      "residual_unlocated_mass": 0.0432,
+      "point_probability_range": {
+        "lower_exclusive": 0.0432,
+        "upper_exclusive": 1.0
+      },
+      "at_point": {
+        "value": 0.4786287574555844,
+        "risk": 5,
+        "detections": 1,
+        "nondetections": 0,
+        "exhausted": false
+      }
+    },
+    "greenwood_diagnostic": {
+      "method": "V1_Greenwood_plugin_diagnostic",
+      "coverage_guarantee": false,
+      "interval": [
+        0.0,
+        0.5738741163175244
+      ],
+      "v1_sources": [
+        "physical_floor",
+        "band"
+      ],
+      "v1_type": "lower_open",
+      "zero_width": false
+    }
+  },
+  "sample_completion": {
+    "rank": 10,
+    "bounds": [
+      0.0,
+      0.5765292564823656
+    ],
+    "upper_attained": true
+  },
+  "threshold_audit": [
+    {
+      "id": "1",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "6",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "7",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "9",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "17",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "19",
+      "batch": "L0.25",
+      "value": 0.25,
+      "limit": 0.25,
+      "status": "lt"
+    },
+    {
+      "id": "23",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "27",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "33",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "34",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "39",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "45",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "46",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "50",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "51",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "55",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "56",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "60",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "65",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "71",
+      "batch": "L0.25",
+      "value": 0.25,
+      "limit": 0.25,
+      "status": "lt"
+    },
+    {
+      "id": "72",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "73",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "77",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "78",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "81",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "82",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "88",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "90",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "93",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "95",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    },
+    {
+      "id": "96",
+      "batch": "L1.1",
+      "value": 1.1,
+      "limit": 1.1,
+      "status": "lt"
+    }
+  ],
+  "prespecified_low_limit_arm": {
+    "prespecified_limit": 0.25,
+    "n": 45,
+    "requirement": "assignment_to_this_limit_independent_of_latent_concentration",
+    "status": "issued",
+    "interval": {
+      "method": "equal_tail_binomial_rank_completion",
+      "level": 0.95,
+      "ci95": [
+        0.0,
+        0.5765292564823656
+      ],
+      "upper_closed": true,
+      "ci_sources": [
+        "completion_floor",
+        "detected_order_statistic"
+      ],
+      "ci_type": "lower_open",
+      "ranks": [
+        1,
+        10
+      ],
+      "complete_sample_coverage_lower_bound": 0.9792418517573246,
+      "lower_exceeds_floor": false
+    }
+  }
+}

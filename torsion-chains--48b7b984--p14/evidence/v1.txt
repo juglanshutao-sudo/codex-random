@@ -1,0 +1,27 @@
+{"example": "circle", "filling": null, "result": {"checked_operations": 0, "components": 1, "cycle_rank": 1, "filling_checked": false, "free_rank": 1, "invariants": [], "minimal_positive_order": null, "valid": true}}
+{"example": "disk", "filling": {"face": 1}, "result": {"checked_operations": 0, "components": 1, "cycle_rank": 1, "filling_checked": true, "free_rank": 0, "invariants": [1], "minimal_positive_order": 1, "valid": true}}
+{"example": "torus", "filling": null, "result": {"checked_operations": 0, "components": 1, "cycle_rank": 2, "filling_checked": false, "free_rank": 2, "invariants": [], "minimal_positive_order": null, "valid": true}}
+{"example": "projective-plane", "filling": {"crosscap": 1}, "result": {"checked_operations": 0, "components": 1, "cycle_rank": 1, "filling_checked": true, "free_rank": 0, "invariants": [2], "minimal_positive_order": 2, "valid": true}}
+{"example": "mixed-4-6", "filling": {"F": 3, "G": 2}, "result": {"checked_operations": 6, "components": 1, "cycle_rank": 2, "filling_checked": true, "free_rank": 0, "invariants": [2, 12], "minimal_positive_order": 12, "valid": true}}
+{"example": "parallel-components", "filling": {"face": -1}, "result": {"checked_operations": 1, "components": 3, "cycle_rank": 2, "filling_checked": true, "free_rank": 1, "invariants": [3], "minimal_positive_order": 3, "valid": true}}
+{"order": 1, "query": {}}
+{"order": 2, "query": {"a": 2, "b": 3}}
+{"order": 4, "query": {"a": 3}}
+{"order": 6, "query": {"b": -5}}
+{"reason": "incorrect least positive order", "rejected": "order"}
+{"reason": "filling boundary mismatch at edge b", "rejected": "filling"}
+{"reason": "invalid operation 0 indices", "rejected": "operation"}
+{"reason": "incorrect transformed query", "rejected": "row coefficient"}
+{"reason": "incorrect least positive order", "rejected": "boolean order"}
+{"reason": "incorrect cycle basis chord coordinates", "rejected": "cycle"}
+{"reason": "incorrect original-cell generator", "rejected": "Smith generator"}
+{"exit": 2, "invalid_example": "invalid-walk", "stderr": "input or reduction error: discontinuous walk broken at step 1"}
+{"exit": 2, "invalid_example": "invalid-open-query", "stderr": "input or reduction error: query is not a closed edge chain"}
+{"reason": "open attaching walk face", "rejected": "open face"}
+{"reason": "forest is not spanning and acyclic", "rejected": "loop in forest"}
+{"reason": "query coefficients must be integers of at most 64 magnitude bits", "rejected": "boolean query"}
+{"reason": "vertices must be a list of at most 40", "rejected": "vertex cap"}
+{"matrices_checked_against_minors": 300, "orders_checked_with_cramer": 54, "seed": 480714}
+{"boundary_case": [40, 48, 32, 8192], "proof_bytes": 22631, "result": {"checked_operations": 0, "components": 40, "cycle_rank": 48, "filling_checked": true, "free_rank": 16, "invariants": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "minimal_positive_order": 256, "valid": true}}
+{"diagonal": [1, 10, 30], "reference": "SymPy documented integer matrix"}
+PASS

@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P16",
+  "slot": "P16",
+  "slug": "interval-order-studio",
+  "title": "区间序证书编译台",
+  "directory": "interval-order-studio--2ead--p16",
+  "category": "G",
+  "owner": "/root/p16",
+  "status": "完成并通过独立复验",
+  "stage": "V3",
+  "version": "V3",
+  "purpose": "给并发模型与偏序课程作者交付可核验的一维精确区间表示或不可能证书",
+  "user_action": "编译、查询、编辑、独立核验证书，从外来证书展开诱导二链的最短原始边路径",
+  "core_mechanism": "拓扑闭包和嵌套前驱/后继集规范化；输出整数端点、诱导 2+2 或原始边环；独立逐源可达检查",
+  "technical_form": "离线 Python 3.10+ 标准库 CLI，JSON 模型与证书",
+  "keywords": [
+    "interval order",
+    "2+2",
+    "偏序",
+    "闭区间",
+    "证书"
+  ],
+  "entry": "python -B studio.py compile examples/recorded/model.json",
+  "run": "python studio.py compile examples/recorded/model.json",
+  "verify": "python -B check.py examples/recorded/model.json evidence/v1-recorded.cert.json",
+  "test": "python -B -m unittest discover -s tests -v",
+  "demo": "evidence/v3-obstruction.explain.json",
+  "evidence": [
+    "examples/recorded/trace.json",
+    "evidence/v1-recorded.verify.json",
+    "evidence/v1-tests.txt",
+    "evidence/v1.sha256",
+    "evidence/v2-edit-benchmark.jsonl",
+    "evidence/v2-tests.txt",
+    "evidence/v3-obstruction.explain.json",
+    "evidence/v3-tests.txt",
+    "evidence/v3.sha256"
+  ],
+  "stages": "STAGES.md",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552"
+}

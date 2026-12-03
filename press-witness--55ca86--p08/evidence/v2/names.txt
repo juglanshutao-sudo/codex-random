@@ -1,0 +1,11 @@
+PASS ('Warm/Red', 'Violet'): plate(Violet).tif => Violet (3888 px), plate(Warm%2FRed).tif => Warm/Red (3888 px)
+PASS ('Café', 'Violet'): plate(Caf%C3%A9).tif => Café (3888 px), plate(Violet).tif => Violet (3888 px)
+PASS ('Warning Red', 'Violet'): plate(Violet).tif => Violet (3888 px), plate(Warning Red).tif => Warning Red (3888 px)
+PASS ('Amber #1', 'Violet'): plate(Amber #1).tif => Amber #1 (3888 px), plate(Violet).tif => Violet (3888 px)
+PASS ('Amber(opaque)', 'Violet'): plate(Amber(opaque)).tif => Amber(opaque) (3888 px), plate(Violet).tif => Violet (3888 px)
+PASS ('60%', 'Violet'): plate(60%25).tif => 60% (3888 px), plate(Violet).tif => Violet (3888 px)
+PASS ('Warm%2FRed', 'Violet'): plate(Violet).tif => Violet (3888 px), plate(Warm%252FRed).tif => Warm%2FRed (3888 px)
+PASS ('Warm/Red', 'Warm%2FRed'): plate(Warm%252FRed).tif => Warm%2FRed (3888 px), plate(Warm%2FRed).tif => Warm/Red (3888 px)
+UNRESOLVED non-UTF-8 colorant bytes 436166e9 in 'Caf%E9'
+UNRESOLVED malformed percent escape in 'Broken%2'
+PASS declaration and adjacent warning classified separately

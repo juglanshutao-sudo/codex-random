@@ -1,0 +1,55 @@
+test_audit_catches_scale_and_table_errors (test_fan_datum.ExportTests.test_audit_catches_scale_and_table_errors) ... ok
+test_export_cases (test_fan_datum.ExportTests.test_export_cases) ... ok
+test_reuse_and_protect_output (test_fan_datum.ExportTests.test_reuse_and_protect_output) ... ok
+test_custom_inputs_and_measured_octaves (test_fan_datum.GeometryTests.test_custom_inputs_and_measured_octaves) ... ok
+test_equal_outer_with_taper (test_fan_datum.GeometryTests.test_equal_outer_with_taper) ... ok
+test_index_limits (test_fan_datum.GeometryTests.test_index_limits) ... ok
+test_invalid_specs (test_fan_datum.GeometryTests.test_invalid_specs) ... ok
+test_audit_rejects_nonfinite_csv (test_print.PrintTests.test_audit_rejects_nonfinite_csv) ... ok
+test_cli_exit_codes_and_malformed_config (test_print.PrintTests.test_cli_exit_codes_and_malformed_config) ... ok
+test_compact_page_coverage (test_print.PrintTests.test_compact_page_coverage) ... ok
+test_other_instruments_have_visible_witnesses (test_print.PrintTests.test_other_instruments_have_visible_witnesses) ... ok
+test_readings_hold_remeasure_pass (test_print.PrintTests.test_readings_hold_remeasure_pass) ... ok
+test_reject_invalid_sheets (test_print.PrintTests.test_reject_invalid_sheets) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.776s
+
+OK
+{
+  "strings": 6,
+  "frets": 24,
+  "rows": 150,
+  "full_pdf_vectors": 36,
+  "pdf_pages": 3,
+  "svg_csv_max_error_mm": 1.299429783330197e-06,
+  "pdf_svg_max_error_mm": 0.00022096837486911884,
+  "remaining_mm": {
+    "S1/F12": 317.500001,
+    "S1/F24": 158.75,
+    "S6/F12": 336.55,
+    "S6/F24": 168.275001
+  }
+}
+{
+  "checkpoints": 16,
+  "max_error_mm": 0.00016575850906974665,
+  "measured_from_pdf_mm": {
+    "P1-X": 100.000001,
+    "P1-Y": 99.999979,
+    "P2-X": 100.000001,
+    "P2-Y": 99.999979,
+    "J1-L": 50.000006,
+    "J1-R": 50.000006,
+    "P3-X": 100.000001,
+    "P3-Y": 99.999979,
+    "J2-L": 50.000006,
+    "J2-R": 50.000006,
+    "S1-F12": 317.499987,
+    "S1-F24": 476.249995,
+    "S1-B": 635.000141,
+    "S6-F12": 336.549995,
+    "S6-F24": 504.824976,
+    "S6-B": 673.100166
+  }
+}

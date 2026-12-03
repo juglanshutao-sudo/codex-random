@@ -1,0 +1,306 @@
+{
+  "quay": {
+    "pitch_mm": 32,
+    "circumference_mm": 192,
+    "scale_px_per_unit": 3,
+    "states": [
+      {
+        "phase": 0,
+        "count": 6,
+        "marks": 161,
+        "contour": 4133.534387,
+        "stroke": 1027.799895,
+        "cells": [
+          {
+            "slot": "A",
+            "islands": [
+              13579
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "B",
+            "islands": [
+              13716
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "C",
+            "islands": [
+              13736
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "D",
+            "islands": [
+              14040
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "E",
+            "islands": [
+              13574
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "F",
+            "islands": [
+              13552
+            ],
+            "occupied": true
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "count": 5,
+        "marks": 161,
+        "contour": 4133.534387,
+        "stroke": 1027.799895,
+        "cells": [
+          {
+            "slot": "A",
+            "islands": [
+              20302
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "B",
+            "islands": [
+              15486
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "C",
+            "islands": [
+              16193
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "D",
+            "islands": [
+              15859
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "E",
+            "islands": [
+              14358
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "F",
+            "islands": [],
+            "occupied": false
+          }
+        ]
+      }
+    ],
+    "tips": [
+      -4,
+      4
+    ],
+    "trials": [
+      {
+        "left": -8,
+        "right": 4,
+        "hits": [
+          false,
+          true
+        ]
+      },
+      {
+        "left": -8,
+        "right": 8,
+        "hits": [
+          false,
+          false
+        ]
+      },
+      {
+        "left": -4,
+        "right": 4,
+        "hits": [
+          true,
+          true
+        ]
+      },
+      {
+        "left": -4,
+        "right": 8,
+        "hits": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  "lantern": {
+    "pitch_mm": 32,
+    "circumference_mm": 224,
+    "scale_px_per_unit": 3,
+    "states": [
+      {
+        "phase": 0,
+        "count": 7,
+        "marks": 240,
+        "contour": 5295.673872,
+        "stroke": 1366.114984,
+        "cells": [
+          {
+            "slot": "A",
+            "islands": [
+              14339
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "B",
+            "islands": [
+              14502
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "C",
+            "islands": [
+              14501
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "D",
+            "islands": [
+              14800
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "E",
+            "islands": [
+              14333
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "F",
+            "islands": [
+              14470
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "G",
+            "islands": [
+              14172
+            ],
+            "occupied": true
+          }
+        ]
+      },
+      {
+        "phase": 1,
+        "count": 6,
+        "marks": 240,
+        "contour": 5295.673872,
+        "stroke": 1366.114984,
+        "cells": [
+          {
+            "slot": "A",
+            "islands": [
+              21083
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "B",
+            "islands": [
+              16253
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "C",
+            "islands": [
+              16955
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "D",
+            "islands": [
+              15093
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "E",
+            "islands": [
+              16755
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "F",
+            "islands": [
+              14978
+            ],
+            "occupied": true
+          },
+          {
+            "slot": "G",
+            "islands": [],
+            "occupied": false
+          }
+        ]
+      }
+    ],
+    "tips": [
+      -8,
+      8
+    ],
+    "trials": [
+      {
+        "left": -8,
+        "right": 4,
+        "hits": [
+          true,
+          false
+        ]
+      },
+      {
+        "left": -8,
+        "right": 8,
+        "hits": [
+          true,
+          true
+        ]
+      },
+      {
+        "left": -4,
+        "right": 4,
+        "hits": [
+          false,
+          false
+        ]
+      },
+      {
+        "left": -4,
+        "right": 8,
+        "hits": [
+          false,
+          true
+        ]
+      }
+    ]
+  }
+}

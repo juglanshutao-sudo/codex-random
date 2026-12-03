@@ -1,0 +1,21 @@
+test_freeze_revisions_and_recovery (__main__.Checks.test_freeze_revisions_and_recovery) ... ok
+test_official (__main__.Checks.test_official) ... ok
+test_shapes (__main__.Checks.test_shapes) ... ok
+test_time_lots (__main__.Checks.test_time_lots) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.239s
+
+OK
+Official crosscheck: 84 entrants, 9 heats, 72 individual exact lanes. Tied/NT sets: {'NT': 12}.
+test_chain (__main__.LedgerChecks.test_chain) ... ok
+test_malformed_snapshots (__main__.LedgerChecks.test_malformed_snapshots) ... ok
+test_modern_originals_and_redraw (__main__.LedgerChecks.test_modern_originals_and_redraw) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.087s
+
+OK
+84 entries checked in original OMEGA entry PDF. 72 individual positions plus 12 NT position-set checked in separate official start PDF; 9 heats.
+R02 retains issued lanes and reports 2 withdrawals. R03 has 82 seats, same tie draws and valid predecessor link.
+Repeat withdrawal, insufficient capacity, and repeated export to an existing target all rejected.

@@ -1,0 +1,63 @@
+$ python -m unittest discover -s tests -v  test_certified_single_and_double (test_forward.AccuracyTests.test_certified_single_and_double) ... ok
+test_outside_domain (test_forward.AccuracyTests.test_outside_domain) ... ok
+test_checked_in_evidence (test_rim.CommandTests.test_checked_in_evidence) ... ok
+test_measured_without_truth_and_invalid_radii (test_rim.CommandTests.test_measured_without_truth_and_invalid_radii) ... ok
+test_classifier_and_refinement (test_rim.GeometryTests.test_classifier_and_refinement) ... ok
+test_disk_and_units (test_rim.GeometryTests.test_disk_and_units) ... ok
+test_penalty_stationarity_and_gain (test_rim.GeometryTests.test_penalty_stationarity_and_gain) ... ok
+test_quadratic_emission_against_line_integral (test_rim.GeometryTests.test_quadratic_emission_against_line_integral) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.117s
+
+OK
+$ python rim.py study /tmp/tmp5lyf36sp/study {
+  "H1": {
+    "32": {
+      "mean_paired_rmse_change": -0.0829590415519627,
+      "improved_trials": 20,
+      "trials": 20,
+      "passed": true
+    },
+    "64": {
+      "mean_paired_rmse_change": -0.10931320201804058,
+      "improved_trials": 20,
+      "trials": 20,
+      "passed": true
+    },
+    "supported": true
+  },
+  "H2": {
+    "32": {
+      "baseline_resolved": 1,
+      "strong_resolved": 0,
+      "trials": 20,
+      "passed": true
+    },
+    "64": {
+      "baseline_resolved": 1,
+      "strong_resolved": 0,
+      "trials": 20,
+      "passed": true
+    },
+    "supported": true
+  }
+} 
+$ python rim.py synth /tmp/tmp5lyf36sp/obs.csv --cells 32 --separation 0 --width 1.35 --noise 0 {"forward_method": "annular-midpoints", "max_error_over_peak_bound": 0.005741767209311497} 
+$ python rim.py invert /tmp/tmp5lyf36sp/obs.csv /tmp/tmp5lyf36sp/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 2.776235105222822e-17, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 1.35 0.5423698821238662 0.5422093836072795 0.00029600837137633285 0.00032372183797204973
+$ python rim.py synth /tmp/tmp5lyf36sp/obs.csv --cells 32 --separation 0 --width 0.65 --noise 0 {"forward_method": "annular-midpoints", "max_error_over_peak_bound": 0.007186617602054225} 
+$ python rim.py invert /tmp/tmp5lyf36sp/obs.csv /tmp/tmp5lyf36sp/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 6.009380652846381e-18, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.65 0.3321271368499437 0.33183913558115324 0.0008678942231634679 0.0008841306415386113
+$ python rim.py synth /tmp/tmp5lyf36sp/obs.csv --cells 32 --separation 0 --width 0.12 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.0037628029210726014} 
+$ python rim.py invert /tmp/tmp5lyf36sp/obs.csv /tmp/tmp5lyf36sp/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 1.8399521000200487e-18, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.12 0.1344083133621174 0.13441113042330097 -2.0958540968285533e-05 2.0958540968314945e-05
+$ python rim.py synth /tmp/tmp5lyf36sp/obs.csv --cells 32 --separation 0 --width 0.03 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.0037541226267811313} 
+$ python rim.py invert /tmp/tmp5lyf36sp/obs.csv /tmp/tmp5lyf36sp/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 1.5636586103463754e-18, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.03 0.06707333956360492 0.06707475074543355 -2.1038942566997676e-05 2.1038942566989555e-05
+$ python rim.py synth /tmp/tmp5lyf36sp/obs.csv --cells 32 --separation 0 --width 0.01 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.003752184376152889} 
+$ python rim.py invert /tmp/tmp5lyf36sp/obs.csv /tmp/tmp5lyf36sp/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 7.911704884617904e-19, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.01 0.03870800249320647 0.03870881758104817 -2.105690363685131e-05 2.1056903636847088e-05
+$ python rim.py synth /tmp/tmp5lyf36sp/obs.csv --cells 32 --separation 0 --width 0.001 --noise 0 {"forward_method": "shell-envelope", "max_error_over_peak_bound": 0.0037513110541214346} 
+$ python rim.py invert /tmp/tmp5lyf36sp/obs.csv /tmp/tmp5lyf36sp/rec.csv --lambda 0 {"cells": 32, "normalized_lambda": 0.0, "effective_penalty": 0.0, "residual_rms": 2.8825017805535274e-19, "rms_noise_gain": 7.613042929124497} 
+width, synth_peak, independent_peak, peak_relative_error, max_abs_error / independent_peak: 0.001 0.012238152396891886 0.012238410198970828 -2.1064997393516194e-05 2.1064997393466446e-05

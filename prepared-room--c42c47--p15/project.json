@@ -1,0 +1,18 @@
+{
+  "title": "准备之后 · Prepared Room",
+  "category": "G",
+  "core_mechanism": "分步两阶段提交、按磁盘差分复算的故障回放、局部等价见证及安全性与恢复路径的有界枚举",
+  "project_id": "20261202-c42c47b00d5e-P15",
+  "batch_id": "20261202-c42c47b00d5e",
+  "version": "V3",
+  "status": "研发完成，独立复验通过",
+  "run": "python3 -B reachability.py",
+  "demo": "DEMO.md",
+  "review": "reviews/acceptance.md",
+  "summary": "让事务协调者或参与者宕机，用持久日志和逐步回放观察两阶段提交怎样阻塞和恢复。",
+  "verified_code_commit": "8009a7e4b277e906a2d5e61df2b5940a9a56a462",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "review_count": 1
+}

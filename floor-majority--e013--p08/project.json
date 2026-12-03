@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P08",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P08",
+  "title": "单舞决赛记分台",
+  "category": "C",
+  "owner": "/root/p08",
+  "core_mechanism": "按 Skating System 规则5至8逐阈累计多数，比较人数及名次和，再深入同分组",
+  "purpose": "国标舞计分员从裁判序位计算并复核单舞决赛名次",
+  "inputs_outputs": "完整裁判票 → 最终名次与每步裁决账本",
+  "summary": "按一场公开决赛的原票逐栏复算多数、比较次序和最终名次。",
+  "path": "floor-majority--e013--p08",
+  "keywords": [
+    "floor-majority",
+    "C"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B skating.py examples/dme117-roster.csv examples/dme117-marks.csv",
+  "demo": "evidence/dme117-report.txt",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P08/README.md",
+  "verified_revision": "52ea3651d29f0102866dd841a4137d2c28c605b1",
+  "research": false,
+  "documented_demand": true
+}

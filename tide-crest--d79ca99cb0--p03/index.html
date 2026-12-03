@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮峰之间 · 双高潮观测实验</title>
+<link rel="stylesheet" href="style.css">
+<body><main>
+<header class="mast"><span class="brand"><i aria-hidden="true">≈</i> 海岸测量手记</span><a href="#evidence">实验记录 ↘</a></header>
+<section class="intro"><div><p class="kicker">TIDAL EXTREMA STUDY</p><h1>潮峰之间</h1><p class="dek">一次高潮，还是两次？改变浅水分潮和采样间隔，观察相邻潮峰如何从记录中消失。</p></div><div class="period"><span>半日分潮周期</span><strong>12<span> h </span>25<span> min</span></strong></div></section>
+<section class="work">
+<div class="chartpanel"><div class="charthead"><div><p class="kicker">TIDE PROFILE</p><h2>第三周期潮位剖面</h2></div><div class="reports"><span id="status"></span><span id="verdict"></span></div></div>
+<div class="charttools"><div class="legend"><span class="truth">真值</span><span class="obs">观测点</span><span class="det">估算极值</span><span class="fit-line" hidden>回归曲线</span></div><button id="zoom" aria-pressed="true">查看整周期</button></div>
+<svg id="chart" role="img" aria-labelledby="charttitle chartdesc"><title id="charttitle">合成潮位与不均匀观测</title><desc id="chartdesc"></desc></svg>
+<div class="chart-foot"><span id="support"></span><span>相对高潮中心 / h</span></div>
+</div>
+<aside><p class="kicker">SAMPLING DESIGN</p><h2>观测条件</h2>
+<label class="range-label" for="ratio">浅水分潮幅比 <output id="ratio-out">0.32</output></label><input type="range" id="ratio" min="0.12" max="0.48" step="0.01" value="0.32"><div class="limits"><span>0.12</span><span>M₄ / M₂</span><span>0.48</span></div>
+<label for="cadence">名义采样间隔</label><select id="cadence"><option value="15">15 分钟</option><option value="45" selected>45 分钟</option><option value="75">75 分钟</option></select>
+<label class="switch"><span>局部断测 <small>峰后 120 分钟缺口</small></span><input type="checkbox" id="gap" checked></label>
+<label class="switch"><span>局部水位扰动 <small>非周期增水 0.23 m</small></span><input type="checkbox" id="anomaly"></label>
+</aside></section>
+<section class="methods"><div><p class="kicker">RECONSTRUCTION</p><h2>重建方法</h2></div><div id="method" role="group" aria-label="重建方法"></div></section>
+<section class="metrics" aria-live="polite"><div><span>当前周期双高潮</span><strong id="double"></strong></div><div><span>三周期漏报 / 多报极值</span><strong id="miss"></strong></div><div><span>匹配极值时刻 MAE</span><strong id="mae"></strong></div><div><span>匹配极值高度 MAE</span><strong id="height"></strong></div></section>
+<p id="interpret"></p>
+<section id="evidence" tabindex="-1"><div><p class="kicker">FIELD NOTES</p><h2>实验记录</h2></div><article><h3>两座峰之间，要有足够的回落</h3><p>判读两个高潮须满足峰间至少 30 分钟、其间水位下降至少 15 毫米。幅比 0.26 时，理想潮面已有两个数学峰，回落仅 0.77 毫米。</p><h3>预设的 20 个百分点门槛</h3><p>平稳双峰组共 144 周期，双分潮回归比局部二次少错判 28 次，改进 19.44 个百分点。共同命中的 252 个高潮，峰时误差由 10.83 分钟降至 0.19 分钟。两项判据中仅峰时误差通过。</p><div class="links"><a href="paired.html">操作同观测反例 ↗</a><a href="evidence/trials.csv" download>下载 768 行结果 CSV ↓</a><a href="README.md">方法与复现 ↗</a></div></article></section>
+<footer>合成潮位 · 高度单位 m · 时刻单位 min</footer>
+</main><script src="model.js"></script><script src="viewer.js"></script></body></html>

@@ -1,0 +1,13 @@
+review-5000: exit=2 match=False stdout='' stderr='第 2 行：Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() to increase the limit'
+set-and-negative-query-12001: exit=2 match=False stdout='' stderr='第 3 行：Exceeds the limit (4300 digits) for integer string conversion: value has 12001 digits; use sys.set_int_max_str_digits() to increase the limit'
+query-only-12001: exit=2 match=False stdout='' stderr='第 3 行：Exceeds the limit (4300 digits) for integer string conversion: value has 12001 digits; use sys.set_int_max_str_digits() to increase the limit'
+existing-decimal-syntax: exit=0 match=True stdout='AFFINE 12 998244350 VALUE 998244110' stderr=''
+bad-initial-digit: exit=2 match=True stdout='' stderr="第 3 行：invalid literal for int() with base 10: '99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+invalid-1: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr="第 6 行：invalid literal for int() with base 10: '99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+invalid-2: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr="第 6 行：invalid literal for int() with base 10: '_7'"
+invalid-3: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr="第 6 行：invalid literal for int() with base 10: '7_'"
+invalid-4: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr="第 6 行：invalid literal for int() with base 10: '--1'"
+invalid-5: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr="第 6 行：invalid literal for int() with base 10: '3__4'"
+invalid-6: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr="第 6 行：invalid literal for int() with base 10: '+'"
+invalid-7: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：顶点不在 1..N'
+passed=9/12

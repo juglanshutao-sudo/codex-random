@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-4870ed28",
+  "project_id": "20261202-4870ed28-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "name": "停表计数",
+  "category": "F",
+  "claim_event_id": "4870ed28-claim-bc7952b2df-P01",
+  "transaction_id": "4870ed28-claim-bc7952b2df",
+  "claim_sequence": 1598,
+  "based_on_coordination_commit": "bc7952b2dfa043e0c23469515abcee4e2ea35147",
+  "purpose": "给定成功数停止的抽样者改变成功门槛与封顶预算",
+  "main_user_action": "给定成功数停止的抽样者改变成功门槛与封顶预算",
+  "core_mechanism": "逐终止路径枚举逆二项停止时的偏差、覆盖和删失质量，比较固定次数分析",
+  "inputs_outputs": "成功率、门槛、上限→分布及风险曲线",
+  "distinct_from_related_projects": [
+    "响应调查使用固定分母；这里随机分母与终止原因决定概率质量"
+  ],
+  "project_path": "stop-count--4870ed28--p01",
+  "work_branch": "batch/20261202-4870ed28",
+  "status": "V3 完成，独立终验通过",
+  "last_material_progress_at": "2026-12-03T11:01:40.536730+00:00",
+  "challenges": "负二项尾部截断、封顶重合终点",
+  "uncertainty": "移植的区间可能保守也可能欠覆盖",
+  "validation": "核对路径枚举及归一质量",
+  "title": "停表计数",
+  "version": "V3",
+  "run": "python run.py case capped --r 1 --cap 2 --p .5 --states",
+  "demo": "docs/analysis.md",
+  "keywords": [
+    "逆二项",
+    "封顶停止",
+    "等尾反演",
+    "覆盖率",
+    "条件估计"
+  ],
+  "evidence": [
+    "data/summary.csv",
+    "data/states.csv.gz",
+    "data/matched.csv",
+    "data/matched-states.csv.gz",
+    "docs/v3-tests.txt",
+    "docs/v3-replay.txt",
+    "docs/iterations.md"
+  ],
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P01.md",
+  "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364"
+}

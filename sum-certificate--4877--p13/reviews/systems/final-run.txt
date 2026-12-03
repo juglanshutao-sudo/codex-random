@@ -1,0 +1,14 @@
+Python 3.12.14
+n/(n+66) 1 [0, 65] 0 2313/2278 VALID polynomial identity
+n/(n+1000) 1 [0, 999] 0 502003/501501 VALID polynomial identity
+-2/3 1 [0] 0 55/81 VALID polynomial identity
+2 -1/2 [0] 0 -7/2 VALID polynomial identity
+n+17 VALID no rational multiplier degrees [] witness None
+changed proof rejected 1
+(n+7)/(n+8) VALID no rational multiplier degrees [0] witness ['1']
+manual y dot all column images ['0'] y dot C 1
+changed proof rejected 1
+((n+5)^2+1)*(n+8)/((n+6)*((n+6)^2+2)) VALID no rational multiplier degrees [0, 1] witness ['0', '1/4', '-9/4']
+manual y dot all column images ['0', '0'] y dot C 1
+changed proof rejected 1
+out-of-budget normalization 2 正规形 C 的次数超过 64

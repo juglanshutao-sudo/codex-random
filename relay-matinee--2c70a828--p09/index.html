@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8e3cc"><title>双班放映室 · Relay Matinee</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script></head>
+<body><main>
+<header class="mast"><div class="brand"><svg width="54" height="54" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="28" cy="14" r="6"/><circle cx="41" cy="24" r="6"/><circle cx="36" cy="39" r="6"/><circle cx="20" cy="39" r="6"/><circle cx="15" cy="24" r="6"/><circle cx="28" cy="28" r="3"/></g></svg><div><p>RELAY MATINÉE</p><h1>双班放映室</h1></div></div><div class="chooser"><label for="stage">选片 <span id="progress"></span></label><select id="stage"></select></div></header>
+<div class="desk"><section class="screen" aria-label="放映室地图">
+<div class="bar"><div><i class="lamp"></i><b id="reel"></b></div><span id="clock"></span></div>
+<div class="aperture"><svg id="board" role="img" aria-label="放映室地图" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="legend"><span><i class="diamond"></i>胶片替身</span><span><i class="circle"></i>现场</span><span><i class="plate"></i>触点</span><span><i class="gate"></i>门</span><span><i class="exit"></i>出口</span></div>
+</section>
+<aside class="console"><div class="phase"><span id="mode"></span><b id="phase-count"></b></div><h2 id="scene"></h2><p id="objective"></p>
+<div id="readout" role="status" aria-live="polite"></div>
+<section id="cue-detail" hidden><h3>这一拍如何判定</h3><p id="outcome"></p><p id="switches"></p><label for="cues">跳到机关变化或过门时刻</label><select id="cues"></select></section>
+<div class="pad" aria-label="逐拍移动"><button id="up" data-move="U" aria-label="上移">↑</button><button id="left" data-move="L" aria-label="左移">←</button><button id="wait" data-move="W" aria-label="停一拍">停拍</button><button id="right" data-move="R" aria-label="右移">→</button><button id="down" data-move="D" aria-label="下移">↓</button></div>
+<div class="controls"><button id="primary" class="primary"></button><button id="undo">撤一拍</button><button id="reset">重录本卷</button></div>
+</aside></div>
+<section class="timeline"><div class="striphead"><h2>双轨拍谱</h2><div class="tools"><button id="replay">检查回放</button><button id="export">导出胶片</button><label class="file">载入胶片<input id="import" type="file" accept="application/json,.json"></label></div></div>
+<div id="strips"></div><div id="playback" hidden><button id="play">播放</button><button id="back" aria-label="上一帧">−</button><input type="range" id="scrub" min="0" value="0" aria-label="回放帧"><button id="forth" aria-label="下一帧">＋</button><output id="frame"></output><button id="close">返回操作</button></div></section>
+<details class="rules"><summary>放映规则与按键</summary><p>第一班从起点录制走位。封卷后第二班回到同一起点，胶片替身按原位置逐拍出现，卷尾停在最后一格。每拍开始时，任一人脚下的 A／B 触点会开启对应的门。开门后可以进入，关门后仍可离开已经站上的门格。两人可以重合。现场到达出口即放映成功。</p><p>方向键或 WASD 移动，句号或空格停拍，Z 撤销。撞墙或撞闭门也会占用一拍。封卷后可重走现场路线；当前关卡、操作和完成进度自动保存在本机。导出胶片可以在另一台设备继续。</p></details>
+<p id="notice" role="status" aria-live="polite"></p>
+</main></body></html>

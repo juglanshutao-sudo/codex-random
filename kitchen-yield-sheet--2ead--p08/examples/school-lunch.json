@@ -1,0 +1,86 @@
+{
+  "version": 3,
+  "name": "双线午餐 · 西兰花",
+  "custom": [
+    {
+      "id": "recipe-main",
+      "name": "午餐热菜",
+      "base": 20,
+      "lines": [
+        {
+          "form": "form-BR-01",
+          "unit": "oz",
+          "q": "64"
+        }
+      ]
+    },
+    {
+      "id": "recipe-side",
+      "name": "小份配菜",
+      "base": 10,
+      "lines": [
+        {
+          "form": "form-BR-01",
+          "unit": "oz",
+          "q": "13"
+        }
+      ]
+    }
+  ],
+  "supplies": [
+    {
+      "sku": "BR-01",
+      "name": "鲜西兰花",
+      "apForm": "未修整整颗",
+      "epForm": "西兰花 · 清理待烹",
+      "linkForm": "",
+      "apUnit": "lb",
+      "epUnit": "lb",
+      "steps": [
+        "0.5",
+        "1"
+      ],
+      "value": "0.81",
+      "source": "USDA 附录 B · 西兰花",
+      "url": "https://foodbuyingguide.fns.usda.gov/Appendix/ResourceAppendixB",
+      "identity": false,
+      "origin": "published"
+    }
+  ],
+  "dishes": {
+    "fruit": {
+      "on": false,
+      "servings": 20
+    },
+    "melon": {
+      "on": false,
+      "servings": 10
+    },
+    "egg": {
+      "on": false,
+      "servings": 40
+    },
+    "carrot": {
+      "on": false,
+      "servings": 12
+    },
+    "bean": {
+      "on": false,
+      "servings": 32
+    },
+    "recipe-main": {
+      "on": true,
+      "servings": 20
+    },
+    "recipe-side": {
+      "on": true,
+      "servings": 20
+    }
+  },
+  "choices": {
+    "recipe-main.0": "spec-BR-01",
+    "recipe-side.0": "spec-BR-01"
+  },
+  "increments": {},
+  "local": []
+}

@@ -1,0 +1,39 @@
+{
+  "format": "dictionary-trail/1",
+  "policy": "guided",
+  "choices": {
+    "root": "wrap",
+    "root.0": "end"
+  },
+  "limits": {
+    "depth": 24,
+    "nodes": 512
+  },
+  "tree": {
+    "path": "root",
+    "goal": "Keep(Int)",
+    "matches": [
+      "end",
+      "wrap"
+    ],
+    "instance": "wrap",
+    "bindings": {
+      "?t": "Int"
+    },
+    "children": [
+      {
+        "path": "root.0",
+        "goal": "Keep(Int)",
+        "matches": [
+          "end",
+          "wrap"
+        ],
+        "instance": "end",
+        "bindings": {},
+        "children": [],
+        "status": "proved"
+      }
+    ],
+    "status": "proved"
+  }
+}

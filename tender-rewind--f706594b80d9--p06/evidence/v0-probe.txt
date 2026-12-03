@@ -1,0 +1,5 @@
+empty-identifiermerge-array: old=[{'id': '10', 'title': 'Title'}] incoming=[] oracle=[{'id': '10', 'title': 'Title'}]
+  replacing matches: False; ignoring empty matches: True
+empty-wholelistmerge-array: old=[{'id': '100'}] incoming=[] oracle=[]
+  replacing matches: True; ignoring empty matches: False
+single-empty-object: planning present in expected = False

@@ -1,0 +1,7 @@
+// Infer the source of a collision, keeping comments and blank lines.
+Z = nil()
+
+a  # X                 // X must exclude a
+X = (a b)*Y            // transport the obligation to b
+Y = b                  // supplies the forbidden atom
+[k]k = [j]j

@@ -1,0 +1,8 @@
+{
+  "axiom": "A+C",
+  "ignore": "+",
+  "rules": [
+    {"id":"any", "from":"C", "to":"K"},
+    {"id":"specific", "from":"C", "left":"A", "to":"Z"}
+  ]
+}

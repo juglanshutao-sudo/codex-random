@@ -1,0 +1,10 @@
+{
+  "roots": ["approval", "permit", "waiver", "badge"],
+  "rules": [
+    {"id":"permit-path","if":["permit","approval"],"then":"entry"},
+    {"id":"waiver-path","if":["waiver","approval"],"then":"entry"},
+    {"id":"entry-to-badge","if":["entry"],"then":"badge"},
+    {"id":"badge-to-entry","if":["badge"],"then":"entry"}
+  ],
+  "events":[["withdraw","badge"],["withdraw","approval"],["add","waiver"]]
+}

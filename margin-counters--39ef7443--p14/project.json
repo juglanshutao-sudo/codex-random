@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "棋盘上的乘法",
+  "project_id": "20261202-39ef7443-P14",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P14",
+  "category": "G",
+  "purpose": "让数学史学习者用纳皮尔位置算术重演乘法，并知道每颗筹码来自何处",
+  "core_mechanism": "行列权值乘成单格的二次幂，每次保值平移或二并一进位建立来源图；动作重放可验证读数和原始因子项",
+  "user_action": "把两个数布到边界，放入交叉格筹码，推动斜移与成对进位，核对最终积",
+  "input_output": "两个非负整数、筹码变换 → 计数板、操作证明、进位来源与结果",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "a50987254fea4523f81236ffb585a9f762facc38",
+  "owner": "/root/p14",
+  "path": "margin-counters--39ef7443--p14",
+  "run": "python counters.py reach examples/seven/exchange.json o0.1 32",
+  "demo": "examples/print-cases/seed-1.pdf",
+  "review": "docs/reviews/arts-final.md",
+  "keywords": [
+    "margin-counters",
+    "棋盘上的乘法"
+  ]
+}

@@ -1,0 +1,10 @@
+check examples/crossroads.json examples/crossroads.cert.json (0, '{\n  "even": 3,\n  "odd": 3,\n  "strategy_edges": 4,\n  "valid": true\n}')
+check examples/hidden-cycle.json examples/false-cert.json (1, '{\n  "cycle": [\n    "inner",\n    "inner"\n  ],\n  "peak": 1,\n  "player": 0,\n  "reason": "bad-cycle",\n  "valid": false\n}')
+solve examples/broken.json (2, '{"error": "orphan: unknown successor \'absent\'"}')
+chain 256 0 True time 0.06
+chain 512 0 True time 0.049
+chain 1024 0 True time 0.061
+chain 2048 0 True time 0.069
+one odd choice 2048 solve 0 wrong 0 odd 1025 false cert (1, '{\n  "cycle": [\n    "1024",\n    "1024"\n  ],\n  "peak": 1,\n  "player": 0,\n  "reason": "bad-cycle",\n  "valid": false\n}')
+escaped id '\u706f' codec ascii exit 0 roundtrip True traceback False
+escaped id '\ud800' codec default exit 0 roundtrip True traceback False

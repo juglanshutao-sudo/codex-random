@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P05",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P05",
+  "title": "四边齿度检尺",
+  "category": "C",
+  "owner": "/root/p05",
+  "core_mechanism": "四边独立提取纸边、稳健拟合含漏齿的等距齿格并报告证据不足",
+  "purpose": "集邮者测量暗底正向邮票扫描图的复合齿度并复核齿尖位置",
+  "inputs_outputs": "扫描、分辨率 → 每二十毫米齿数、四边证据及标注图",
+  "summary": "从实票扫描的齿谷定位四边齿度，保留标尺来源。",
+  "path": "perf-four--e013--p05",
+  "keywords": [
+    "perf-four",
+    "C"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B gauge.py examples/ruler-coupon.png --reference examples/ruler-coupon.json --out stamp-result",
+  "demo": "evidence/v3/adams/proof.png",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P05/README.md",
+  "verified_revision": "6c8c2d6e27bf9734a305c01c59768ee108ef4f6f",
+  "research": false,
+  "documented_demand": true
+}

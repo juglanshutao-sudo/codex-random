@@ -1,0 +1,29 @@
+{
+  "title": "终端字节织机",
+  "summary": "可单步执行真实 terminfo 参数字节程序，按源偏移追踪栈、分支和终端输出",
+  "project_id": "20261202-2c70a828-P13",
+  "batch_id": "20261202-2c70a828",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "category": "G",
+  "path": "terminal-loom--2c70a828--p13",
+  "status": "已完成独立终验",
+  "version": "V3",
+  "purpose": "解释本机终端能力在指定参数下的分支和字节结果",
+  "user_action": "载入能力、传参、单步、保存轨迹和原始字节",
+  "mechanism": "前向跳转回填、类型检查的栈机、字节打印格式",
+  "technical_form": "Python CLI",
+  "keywords": [
+    "terminfo",
+    "tparm",
+    "字节码",
+    "单步调试"
+  ],
+  "run": "python -B run.py --file examples/label.ti s:doorway 127",
+  "demo": "evidence/v3/color-fork.json",
+  "evidence": "evidence/v3/terminals.json",
+  "verification": "python -B verify.py",
+  "stages": "STAGES.md",
+  "core_mechanism": "前向跳转回填、类型检查的栈机、字节打印格式",
+  "review": "reviews/README.md"
+}

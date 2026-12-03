@@ -1,0 +1,176 @@
+{
+  "replays_sha256": {
+    "grid.csv": "9bca505dc4f1fa4c37e99399f7cb41f1c60e8964be20e5a3395a82c74065723f",
+    "positions.json": "75c5b3f922c082ee826470c28ffc317b0a6caf8d6e2f5c0ec489b0d288763ecd",
+    "covered.txt": "93d79037477dbf7cd0f08e9e2fc6856b36d9cb9d11029d005ae02392af7fffd6",
+    "covered.json": "0a6816a18f206e7c75ddfa5ce5a2f5f752f84dc8daca213240fc2e4298afacce",
+    "v0.json": "5fb4a115743c5054701f713bb4880fd668e03aaab3ca97dd3fac6d18512d0543",
+    "verification.json": "129d0d79406b2c14b9f5d3dfc105a0a79699f48c5bfa2a72641139e0302f07b3"
+  },
+  "statuses": {
+    "matched": 1008,
+    "unmatched": 72
+  },
+  "paired_nonzero": 64,
+  "flips": 48,
+  "extra_input": {
+    "assets_years": [
+      80,
+      100
+    ],
+    "liabilities": [
+      [
+        1,
+        1
+      ]
+    ],
+    "keys_years": [
+      1,
+      5,
+      12
+    ],
+    "base_curve": [
+      [
+        1,
+        0
+      ]
+    ],
+    "shock_bp": [
+      -1000,
+      -100,
+      -1,
+      1,
+      100,
+      1000
+    ]
+  },
+  "extra_positions": {
+    "funding": {
+      "status": "matched",
+      "rank": 1,
+      "constraints": 1,
+      "retained_condition": 1.0,
+      "scaled_residual": 0.0,
+      "pv_weights": [
+        0.5,
+        0.5
+      ],
+      "face_amounts": [
+        0.5,
+        0.5
+      ],
+      "gross_pv_weight": 1.0,
+      "net_key_dv01": [
+        -0.0001,
+        0.0,
+        0.009000000000000001
+      ],
+      "funding_surplus": 0.0,
+      "net_parallel_dv01": 0.0089
+    },
+    "duration": {
+      "status": "matched",
+      "rank": 2,
+      "constraints": 2,
+      "retained_condition": 18.14488805900879,
+      "scaled_residual": 2.6645352591003757e-15,
+      "pv_weights": [
+        4.949999999999995,
+        -3.9499999999999975
+      ],
+      "face_amounts": [
+        4.949999999999995,
+        -3.9499999999999975
+      ],
+      "gross_pv_weight": 8.899999999999991,
+      "net_key_dv01": [
+        -0.0001,
+        0.0,
+        9.999999999998153e-05
+      ],
+      "funding_surplus": -2.6645352591003757e-15,
+      "net_parallel_dv01": -1.4921397450962106e-17
+    },
+    "key_rates": {
+      "status": "unmatched",
+      "rank": 2,
+      "constraints": 4,
+      "retained_condition": 18.14488805900879,
+      "scaled_residual": 1.0
+    }
+  },
+  "extra_values": [
+    {
+      "shock_bp": -1000,
+      "strategy": "duration",
+      "pvbp": -722499030.2454801,
+      "analytic_pvbp": -722499030.2454805
+    },
+    {
+      "shock_bp": -1000,
+      "strategy": "funding",
+      "pvbp": 125026067.20006147,
+      "analytic_pvbp": 125026067.20006147
+    },
+    {
+      "shock_bp": -100,
+      "strategy": "duration",
+      "pvbp": -7308.35793459684,
+      "analytic_pvbp": -7308.357934596821
+    },
+    {
+      "shock_bp": -100,
+      "strategy": "funding",
+      "pvbp": 14618.612113915884,
+      "analytic_pvbp": 14618.612113915884
+    },
+    {
+      "shock_bp": -1,
+      "strategy": "duration",
+      "pvbp": -0.3934173647879291,
+      "analytic_pvbp": -0.3934173647701382
+    },
+    {
+      "shock_bp": -1,
+      "strategy": "funding",
+      "pvbp": 89.41121294054,
+      "analytic_pvbp": 89.41121294054074
+    },
+    {
+      "shock_bp": 1,
+      "strategy": "duration",
+      "pvbp": -0.3886986559964445,
+      "analytic_pvbp": -0.38869865597028935
+    },
+    {
+      "shock_bp": 1,
+      "strategy": "funding",
+      "pvbp": -88.59130706718953,
+      "analytic_pvbp": -88.59130706718996
+    },
+    {
+      "shock_bp": 100,
+      "strategy": "duration",
+      "pvbp": -2189.9525399611975,
+      "analytic_pvbp": -2189.9525399611834
+    },
+    {
+      "shock_bp": 100,
+      "strategy": "funding",
+      "pvbp": -5814.456311048361,
+      "analytic_pvbp": -5814.456311048361
+    },
+    {
+      "shock_bp": 1000,
+      "strategy": "duration",
+      "pvbp": -9033.562077504039,
+      "analytic_pvbp": -9033.562077504039
+    },
+    {
+      "shock_bp": 1000,
+      "strategy": "funding",
+      "pvbp": -9046.46986757127,
+      "analytic_pvbp": -9046.469867571272
+    }
+  ]
+}

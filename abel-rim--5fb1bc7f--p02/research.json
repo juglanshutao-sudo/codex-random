@@ -1,0 +1,33 @@
+{
+  "name": "Abel Rim",
+  "slug": "abel-rim",
+  "category": "F",
+  "selection": "primary",
+  "goal": "估计线积分投影中薄圆壳的径向密度、双层分辨力与噪声增益。",
+  "user": "轴对称发射成像研究人员",
+  "mechanism": "同心环带与视线的弦长生成前向矩阵，对比外向内回代与一阶差分 Tikhonov。以相同投影和观测噪声重建、回投和记录丢失的双峰。",
+  "io": "径向投影或合成参数 → 径向剖面、残差、误差与双峰可辨曲线",
+  "difficulties": "噪声放大与真实尖峰衰减竞争；避免真值与重建共用离散化导致逆犯罪。",
+  "uncertainty": "中等平滑改善整体误差时可能已消掉可辨结构。",
+  "hypothesis": "预先指定噪声下，差分正则化相对回代降低光滑壳的径向 RMSE，但过强正则化降低近间距双壳可辨率。",
+  "baseline": "逐层回代；无噪声均匀实心圆柱解析投影校准，前向生成用高倍率细网格或解析弦长。",
+  "preregistered_plan": "固定 32/64 格、两种薄壳宽度和 2/4/8 格双壳间距，0/1/5% 独立投影噪声×20种子；在分析前用 ||A||、||D|| 正规化固定 λ，报告完整扫描与主点。双峰用预定峰距与谷深阈值；两子假设分别接受/反驳。",
+  "conditions": "CPU Python（可选 NumPy）；模型仅轴对称，输入投影范围闭合。",
+  "observed_reference_date_utc": "2026-12-02",
+  "references": [
+    {
+      "url": "https://github.com/PyAbel/PyAbel/blob/master/abel/transform.py",
+      "observation": "阅读 PyAbel transform 方法选择源码文档，观察其多种基函数/前处理；本题只处理径向投影、专注可分辨率。"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20720732/",
+      "observation": "阅读 Dasch 论文摘要，onion peeling 与不同 Abel 方法的噪声响应为对照。"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16799677/",
+      "observation": "阅读 Daun 等人的 Tikhonov 论文摘要，包括加噪重建及采样间距比较；本题报告双壳可辨失败区。"
+    }
+  ],
+  "novelty_basis": "在快照 registry.tsv 与 catalog.md 检索了中英文机制关键词；本次候选选择中排除与 hidden-peak、house-step、byte-turn 等重合的备选，最终短事务须再读远端。",
+  "value": "研究；候选阶段没有实验结果"
+}

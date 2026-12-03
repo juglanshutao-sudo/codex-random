@@ -1,0 +1,73 @@
+{
+  "commit": {
+    "local": {
+      "online": true,
+      "log": [
+        "PREPARED"
+      ],
+      "invited": true,
+      "pending": "",
+      "votes": {},
+      "history": [
+        "收 PREPARE ← C",
+        "追加 PREPARED",
+        "发 YES → C",
+        "超时，保留 PREPARED",
+        "发 QUERY → C"
+      ]
+    },
+    "coordinator_log": [
+      "BEGIN",
+      "COMMIT"
+    ],
+    "final": {
+      "C": [
+        "BEGIN",
+        "COMMIT"
+      ],
+      "A": [
+        "PREPARED",
+        "COMMIT"
+      ],
+      "B": [
+        "PREPARED",
+        "COMMIT"
+      ]
+    }
+  },
+  "abort": {
+    "local": {
+      "online": true,
+      "log": [
+        "PREPARED"
+      ],
+      "invited": true,
+      "pending": "",
+      "votes": {},
+      "history": [
+        "收 PREPARE ← C",
+        "追加 PREPARED",
+        "发 YES → C",
+        "超时，保留 PREPARED",
+        "发 QUERY → C"
+      ]
+    },
+    "coordinator_log": [
+      "BEGIN"
+    ],
+    "final": {
+      "C": [
+        "BEGIN",
+        "ABORT"
+      ],
+      "A": [
+        "PREPARED",
+        "ABORT"
+      ],
+      "B": [
+        "PREPARED",
+        "ABORT"
+      ]
+    }
+  }
+}

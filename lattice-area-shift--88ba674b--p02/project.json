@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-88ba674b-P02",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P02",
+  "title": "Lattice Area Shift · 移动点格的面积误差",
+  "category": "F",
+  "path": "lattice-area-shift--88ba674b--p02",
+  "owner": "/root/p02",
+  "core_mechanism": "单位正方形划为 m×m 格，全格共享一个均匀二维偏移，用命中数除以总点数估计面积；与同数独立点及每格独立偏移比较。",
+  "summary": "点格与薄条之间的方位干涉可以改变面积估计的方差方向。",
+  "user_action": "固定测点预算，转动细长图形，比较随机平移点格与独立撒点的面积误差。",
+  "inputs_outputs": "图形尺寸、方向、格距、重复种子 → 方差比、RMSE、逐次命中数与实测误差。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "6f0d6667a3fde51f58cd6a53553155b63ec7a6de",
+  "run": "python -B run.py report evidence/study",
+  "demo": "evidence/precision.png",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P02-literature.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P02-literature.md",
+    "../_lab/batches/20261202-88ba674b/reviews/P02-methods.md",
+    "../_lab/batches/20261202-88ba674b/reviews/P02-replication.md"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "keywords": [
+    "面积抽样",
+    "点格",
+    "方差"
+  ]
+}

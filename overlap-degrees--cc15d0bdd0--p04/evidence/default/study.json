@@ -1,0 +1,28 @@
+{
+  "records": 4096,
+  "seed": 24681,
+  "generator": "PCG64",
+  "record_samples": 1024,
+  "segment_samples": 128,
+  "sample_rate_hz": 128.0,
+  "confidence": 0.95,
+  "detrend": false,
+  "white_hann75_bin19": {
+    "independent": 0.855712890625,
+    "overlap": 0.955078125,
+    "gain_pp": 9.9365234375,
+    "criterion_met": true
+  },
+  "paired_primary": {
+    "overlap_only": 407,
+    "independent_only": 0,
+    "paired_gain_pp_se": 0.4674817177873899
+  },
+  "preregistered_run": true,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "same_records_across_designs": true
+}

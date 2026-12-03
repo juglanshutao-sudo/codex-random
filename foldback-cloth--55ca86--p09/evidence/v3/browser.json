@@ -1,0 +1,88 @@
+{
+  "flow": [
+    "draw",
+    "reverse target conflict",
+    "erase",
+    "undo",
+    "resolve conflict",
+    "rename",
+    "inspect row",
+    "flip",
+    "download 4 files",
+    "new blank",
+    "file chooser reopen",
+    "reload",
+    "invalid file preserves work",
+    "render printable workbook",
+    "touch: cropped brush, mirror-preserving flip, inspect lifts, save/reopen both faces"
+  ],
+  "js_errors": [],
+  "detail_cell_css_px": {
+    "320": 45.333333333333336,
+    "390": 53.666666666666664
+  },
+  "svg_face_cells_checked": 576,
+  "probe_fixture": {
+    "row": 11,
+    "front_col": 3,
+    "back_col": 10,
+    "picks": [
+      41,
+      42,
+      43,
+      44
+    ],
+    "ends": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "local_lifts_checked_against_csv": [
+      [
+        9,
+        10,
+        12
+      ],
+      [
+        10
+      ],
+      [
+        10,
+        11,
+        12
+      ],
+      [
+        12
+      ]
+    ]
+  },
+  "shape": [
+    48,
+    48
+  ],
+  "crossings_reconstructed": 2304,
+  "front_reconstructed": [
+    "000000000000",
+    "000001000100",
+    "000011010000",
+    "000111011000",
+    "001111011100",
+    "011111011110",
+    "000001000000",
+    "111111111110",
+    "011111111100",
+    "000000000000",
+    "011001100110",
+    "100110011001"
+  ],
+  "threads_grouped_into_shafts": 40,
+  "touch_viewport": [
+    390,
+    844
+  ],
+  "desktop_viewport": [
+    1440,
+    900
+  ]
+}

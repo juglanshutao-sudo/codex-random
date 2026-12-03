@@ -1,0 +1,30 @@
+{
+  "title": "After the Hammer",
+  "tempo": 60,
+  "a4": 440,
+  "states": [
+    {"beat": 0, "cue": "Strike and hold D4", "placements": []},
+    {"beat": 0.34, "cue": "Set felt on the second-mode node", "placements": [
+      {"low": "D4", "high": "D4", "material": "felt", "x": 0.50, "strength": 0.88}
+    ]},
+    {"beat": 0.65, "cue": "Draw the felt toward the bridge", "placements": [
+      {"low": "D4", "high": "D4", "material": "felt", "glide_from": 0.50, "x": 0.25,
+       "glide_beats": 0.80, "strength": 0.88}
+    ]},
+    {"beat": 2.0, "cue": "Lift the felt", "placements": []},
+    {"beat": 4.18, "cue": "Set metal during the held D4", "placements": [
+      {"low": "D4", "high": "D4", "material": "metal", "x": 0.32, "strength": 0.86}
+    ]},
+    {"beat": 5.48, "cue": "Lift metal after the restrike", "placements": []}
+  ],
+  "notes": [
+    [0.0, "D4", 2.30, 0.86],
+    [2.27, "A3", 0.68, 0.42],
+    [2.89, "Eb4", 0.62, 0.51],
+    [3.71, "D4", 1.02, 0.74],
+    [5.00, "D4", 1.28, 0.74],
+    [6.45, "G3", 0.64, 0.36],
+    [7.11, "A3", 0.75, 0.32],
+    [8.02, "D4", 1.65, 0.40]
+  ]
+}

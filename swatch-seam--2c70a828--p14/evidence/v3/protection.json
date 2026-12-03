@@ -1,0 +1,51 @@
+{
+  "verified_pixels_per_edition": 94464,
+  "frozen_placements": 54,
+  "same_blocks": true,
+  "white_stencil_pixels": 4806,
+  "edges": {
+    "unguided": {
+      "all_edges": 6437,
+      "touching_painted": 493
+    },
+    "guided": {
+      "all_edges": 6445,
+      "touching_painted": 341
+    }
+  },
+  "unguided_mean_jump": 6.5224,
+  "protected_mean_jump": 6.8113,
+  "zero_mask_exact": true,
+  "three_file_replay_exact": true,
+  "variant_retains_guide": true,
+  "trace": {
+    "output_xy": [
+      243,
+      40
+    ],
+    "block_id": 5,
+    "block_width": 60,
+    "placed_at": [
+      215,
+      0
+    ],
+    "sampled_at": [
+      89,
+      10
+    ],
+    "source_xy": [
+      117,
+      50
+    ],
+    "rgb": [
+      117,
+      139,
+      116
+    ]
+  },
+  "errors": [
+    "swatch: guide pixels differ from the recorded mask",
+    "swatch: use a grayscale mask matching the source dimensions",
+    "swatch: mask strength must be an integer from 1 to 16"
+  ]
+}

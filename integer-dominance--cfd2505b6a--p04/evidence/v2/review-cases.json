@@ -1,0 +1,474 @@
+{
+  "blocked": {
+    "stop": {
+      "utilization": [
+        "2/3",
+        "5/6"
+      ],
+      "counts": [
+        3,
+        1
+      ],
+      "shares": [
+        "1/2",
+        "1/3"
+      ],
+      "sorted": [
+        "1/3",
+        "1/2"
+      ],
+      "equiv": "4",
+      "remaining": [
+        "2",
+        "1"
+      ],
+      "blocked_by": {
+        "A": [],
+        "B": [
+          "memory"
+        ]
+      },
+      "termination": {
+        "tick": 4,
+        "reason": "selected_blocked",
+        "blocked_tenant": "B",
+        "ready": "AB",
+        "ready_and_fit": "A",
+        "remaining": [
+          "2",
+          "1"
+        ]
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "eligible": "AB",
+          "equal_priority": true,
+          "award": "A",
+          "counts": [
+            1,
+            0
+          ],
+          "remaining": [
+            "5",
+            "5"
+          ]
+        },
+        {
+          "tick": 1,
+          "eligible": "AB",
+          "equal_priority": false,
+          "award": "B",
+          "counts": [
+            1,
+            1
+          ],
+          "remaining": [
+            "4",
+            "3"
+          ]
+        },
+        {
+          "tick": 2,
+          "eligible": "AB",
+          "equal_priority": false,
+          "award": "A",
+          "counts": [
+            2,
+            1
+          ],
+          "remaining": [
+            "3",
+            "2"
+          ]
+        },
+        {
+          "tick": 3,
+          "eligible": "AB",
+          "equal_priority": true,
+          "award": "A",
+          "counts": [
+            3,
+            1
+          ],
+          "remaining": [
+            "2",
+            "1"
+          ]
+        }
+      ]
+    },
+    "skip": {
+      "utilization": [
+        "5/6",
+        "1"
+      ],
+      "counts": [
+        4,
+        1
+      ],
+      "shares": [
+        "2/3",
+        "1/3"
+      ],
+      "sorted": [
+        "1/3",
+        "2/3"
+      ],
+      "equiv": "5",
+      "remaining": [
+        "1",
+        "0"
+      ],
+      "blocked_by": {
+        "A": [
+          "memory"
+        ],
+        "B": [
+          "memory"
+        ]
+      },
+      "termination": {
+        "tick": 5,
+        "reason": "no_fit",
+        "blocked_tenant": null,
+        "ready": "AB",
+        "ready_and_fit": "",
+        "remaining": [
+          "1",
+          "0"
+        ]
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "eligible": "AB",
+          "equal_priority": true,
+          "award": "A",
+          "counts": [
+            1,
+            0
+          ],
+          "remaining": [
+            "5",
+            "5"
+          ]
+        },
+        {
+          "tick": 1,
+          "eligible": "AB",
+          "equal_priority": false,
+          "award": "B",
+          "counts": [
+            1,
+            1
+          ],
+          "remaining": [
+            "4",
+            "3"
+          ]
+        },
+        {
+          "tick": 2,
+          "eligible": "AB",
+          "equal_priority": false,
+          "award": "A",
+          "counts": [
+            2,
+            1
+          ],
+          "remaining": [
+            "3",
+            "2"
+          ]
+        },
+        {
+          "tick": 3,
+          "eligible": "AB",
+          "equal_priority": true,
+          "award": "A",
+          "counts": [
+            3,
+            1
+          ],
+          "remaining": [
+            "2",
+            "1"
+          ]
+        },
+        {
+          "tick": 4,
+          "eligible": "A",
+          "equal_priority": false,
+          "award": "A",
+          "counts": [
+            4,
+            1
+          ],
+          "remaining": [
+            "1",
+            "0"
+          ]
+        }
+      ]
+    }
+  },
+  "paper_9x18": {
+    "stop": [
+      3,
+      2
+    ],
+    "skip": [
+      3,
+      2
+    ]
+  },
+  "rectangle": {
+    "online": {
+      "utilization": [
+        "1",
+        "5/6"
+      ],
+      "counts": [
+        4,
+        2
+      ],
+      "shares": [
+        "2/3",
+        "1/2"
+      ],
+      "sorted": [
+        "1/2",
+        "2/3"
+      ],
+      "equiv": "6",
+      "remaining": [
+        "0",
+        "2"
+      ],
+      "blocked_by": {
+        "A": [
+          "CPU"
+        ],
+        "B": [
+          "CPU",
+          "memory"
+        ]
+      }
+    },
+    "offline": {
+      "utilization": [
+        "1",
+        "1"
+      ],
+      "counts": [
+        3,
+        3
+      ],
+      "shares": [
+        "1/2",
+        "3/4"
+      ],
+      "sorted": [
+        "1/2",
+        "3/4"
+      ],
+      "equiv": "6",
+      "remaining": [
+        "0",
+        "0"
+      ],
+      "optima": [
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  "coarse": {
+    "6": {
+      "utilization": [
+        "11/13",
+        "1"
+      ],
+      "counts": [
+        11,
+        11
+      ],
+      "shares": [
+        "55/78",
+        "2/3"
+      ],
+      "sorted": [
+        "2/3",
+        "55/78"
+      ],
+      "equiv": "11/3",
+      "remaining": [
+        "2",
+        "0"
+      ]
+    },
+    "7": {
+      "utilization": [
+        "73/91",
+        "76/77"
+      ],
+      "counts": [
+        12,
+        13
+      ],
+      "shares": [
+        "60/91",
+        "52/77"
+      ],
+      "sorted": [
+        "60/91",
+        "52/77"
+      ],
+      "equiv": "25/7",
+      "remaining": [
+        "18/7",
+        "1/7"
+      ]
+    },
+    "8": {
+      "utilization": [
+        "85/104",
+        "1"
+      ],
+      "counts": [
+        14,
+        15
+      ],
+      "shares": [
+        "35/52",
+        "15/22"
+      ],
+      "sorted": [
+        "35/52",
+        "15/22"
+      ],
+      "equiv": "29/8",
+      "remaining": [
+        "19/8",
+        "0"
+      ]
+    },
+    "12": {
+      "utilization": [
+        "11/13",
+        "1"
+      ],
+      "counts": [
+        22,
+        22
+      ],
+      "shares": [
+        "55/78",
+        "2/3"
+      ],
+      "sorted": [
+        "2/3",
+        "55/78"
+      ],
+      "equiv": "11/3",
+      "remaining": [
+        "2",
+        "0"
+      ]
+    },
+    "16": {
+      "utilization": [
+        "85/104",
+        "1"
+      ],
+      "counts": [
+        28,
+        30
+      ],
+      "shares": [
+        "35/52",
+        "15/22"
+      ],
+      "sorted": [
+        "35/52",
+        "15/22"
+      ],
+      "equiv": "29/8",
+      "remaining": [
+        "19/8",
+        "0"
+      ]
+    },
+    "24": {
+      "utilization": [
+        "85/104",
+        "1"
+      ],
+      "counts": [
+        42,
+        45
+      ],
+      "shares": [
+        "35/52",
+        "15/22"
+      ],
+      "sorted": [
+        "35/52",
+        "15/22"
+      ],
+      "equiv": "29/8",
+      "remaining": [
+        "19/8",
+        "0"
+      ]
+    }
+  },
+  "min_share_decreases": {
+    "6_to_7": "2/273",
+    "8_to_12": "1/156"
+  },
+  "embeddings": [
+    {
+      "old": 6,
+      "new": 12,
+      "embedded_counts": [
+        22,
+        22
+      ],
+      "equivalent_work": "11/3",
+      "preserved_shares": [
+        "2/3",
+        "55/78"
+      ]
+    },
+    {
+      "old": 8,
+      "new": 16,
+      "embedded_counts": [
+        28,
+        30
+      ],
+      "equivalent_work": "29/8",
+      "preserved_shares": [
+        "35/52",
+        "15/22"
+      ]
+    },
+    {
+      "old": 8,
+      "new": 24,
+      "embedded_counts": [
+        42,
+        45
+      ],
+      "equivalent_work": "29/8",
+      "preserved_shares": [
+        "35/52",
+        "15/22"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "goal": "C(Int,Bool)",
+  "instances": [
+    {"id":"fixedFirst", "head":"C(Int,?a)", "requires":[]},
+    {"id":"fixedSecond", "head":"C(?a,Bool)", "requires":[]}
+  ]
+}

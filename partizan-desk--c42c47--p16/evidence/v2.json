@@ -1,0 +1,39 @@
+{
+  "roundtrips": [
+    {
+      "source": "h5",
+      "canonical": "pd_834b61fb26190d30f61da82c5f94ab9c87b9982307582600a826109ecd0bf073",
+      "reopened": {
+        "G ≤ H": true,
+        "H ≤ G": true
+      },
+      "independent_original": {
+        "G ≤ H": true,
+        "H ≤ G": true
+      },
+      "closure": 1,
+      "nodes": 6,
+      "states": 50
+    },
+    {
+      "source": "h9",
+      "canonical": "pd_0b58848f2b4cebedbbaa9407aaf32be7970fc0002a316aed2f70c18ac561eb52",
+      "reopened": {
+        "G ≤ H": true,
+        "H ≤ G": true
+      },
+      "independent_original": {
+        "G ≤ H": true,
+        "H ≤ G": true
+      },
+      "closure": 5,
+      "nodes": 10,
+      "states": 126
+    }
+  ],
+  "unrelated_states": "excluded",
+  "alias_chain": 3000,
+  "collision": "original bytes preserved",
+  "input_exit": 2,
+  "limit_exit": 3
+}

@@ -1,0 +1,13 @@
+published calibration    24 / 28 / 23 Δ°F, three separate profiles
+historical planning      straight 58°F / 14.44444444°C; calibrated preferment 65°F
+published planning case  preferment 67°F with a separate constructed 26 Δ°F factor
+mixed-scale envelope     3 constructed runs → 55–62°F, median 58°F; supply and warmer room flagged
+invalid or unavailable   12 error paths returned code 2 and actionable errors
+durability               fresh process JSON export → import → same records and ticket; malformed import rolled back
+reported summer mix      next illustrative target 77°F → 63°F, n = 1
+1 atm phase check        F and C agree at 15, 31.99, 32, 32.01, 211.99, 212 and 212.01°F
+independent constraints  theoretical 15°F inside reported 10–20°F supply, below freezing in both units
+supply and phase limits   empty, solid/steam, boundary-only, singleton and partially liquid ranges checked in F and C
+inverse model             review target 77°F needs 15°F; 60–70°F supply models 88.25–90.75°F; revised inputs yield 62°F
+historical variation      55–64°F supply → median target 75–78°F; common targets 76–76.66666667°F
+endpoint logic            55–62°F admits one common target; 57–60°F and (32,39]°F admit none

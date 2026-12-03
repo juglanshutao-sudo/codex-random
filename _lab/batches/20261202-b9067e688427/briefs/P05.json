@@ -1,0 +1,57 @@
+{
+  "slug": "role-proof",
+  "title": "作者贡献回签簿",
+  "category": "C",
+  "goal": "通讯作者在投稿前逐人确认贡献角色，并交付与确认记录一致的作者贡献声明。",
+  "action": "给每位贡献者勾选 CRediT 角色，记录确认，再修改一项分配以查看哪些人需要重新核对。",
+  "mechanism": "维护以本地稳定身份为键的贡献者–角色多对多表，对每个人的角色集合保存确认快照。比较当前分配与快照，生成新增、移除角色差异及可交付声明。",
+  "io": "本地名单、14 角色分配和确认事件 → 逐人复核单、待确认名单、按人或按角色组织的投稿文本。",
+  "novelty": [
+    "目录及登记中的 orcid-roll 从 Crossref 推断同一人并核对标识。本选题使用研究团队给出的身份和角色分配，解决投稿前变更及回签问题。"
+  ],
+  "risks": [
+    "同名或同缩写人员可能被错误合并。",
+    "角色变更后沿用旧确认会生成过期声明。"
+  ],
+  "unknown": "通讯作者能否从按人输入的分配准确交付按角色组织的期刊声明，并定位失效的确认。",
+  "check": "两位同名作者使用不同短标识且共享一个角色，均确认后只给第一人新增 Writing – review & editing，检查只有第一人需要重签和导出声明的角色逆索引。",
+  "conditions": [
+    "处理同名、多人同角色、一人多角色与空角色",
+    "修改分配后只使受影响人的确认过期",
+    "交付版本标明未确认人员或拒绝标记为已确认"
+  ],
+  "value": "减少投稿团队在多轮修订中逐行对比贡献说明的时间，并保留谁确认了哪一版的依据。",
+  "refs": [
+    {
+      "title": "NISO · How to implement CRediT",
+      "url": "https://credit.niso.org/implementing-credit/",
+      "observation": "多位贡献者能够兼任或共享角色，对角色分配应提供复核机会；贡献程度为可选项。"
+    },
+    {
+      "title": "PLOS One · Authorship",
+      "url": "https://journals.plos.org/plosone/s/authorship",
+      "observation": "通讯作者负责让全体作者查阅终稿并同意作者名单与贡献。"
+    },
+    {
+      "title": "Taylor & Francis · Author Contributions and CRediT",
+      "url": "https://jats.taylorandfrancis.com/jats-guide/topics/author-contributions-credit/",
+      "observation": "出版商示例将受控角色词与具体贡献者关联，展示了适合生成按人投递结果的结构。"
+    }
+  ],
+  "query": "contributorship|ORCID|CRediT[ .-](role|taxonomy)|作者贡献|贡献声明|贡献归属|作者角色|贡献者角色",
+  "group": "demand",
+  "selected": true,
+  "slot": "P05",
+  "directory": "role-proof--b9067e--p05",
+  "history_lookup": {
+    "query": "contributorship|ORCID|CRediT[ .-](role|taxonomy)|作者贡献|贡献声明|贡献归属|作者角色|贡献者角色",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "orcid-roll--c714--p07"
+    ],
+    "registry_hits": [
+      "registry/20261201-c7149f02/P07.json"
+    ]
+  }
+}

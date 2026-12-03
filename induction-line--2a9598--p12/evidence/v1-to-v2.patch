@@ -1,0 +1,26 @@
+--- a/ui.js
++++ b/ui.js
+@@ -58,6 +58,14 @@
+   $('read').onclick=()=>openJournal(0);$('again').onclick=openDeal;
+ }
+ function desc(e){return E.name(e.a)+' → '+E.name(e.b)+' · '+(e.yes?'通过':'拒绝');}
++const verdict=yes=>yes?'通过':'拒绝';
++function claimEvidence(rule) {
++  const conflicts=game.evidence.filter(e=>!E.agrees(rule,e));
++  const e=conflicts.filter(e=>e.source==='judge' && e.guess===rule).at(-1) || conflicts.at(-1);
++  if(!e) return '';
++  const origin={opening:'开局牌例',test:'你的试牌',judge:'裁判反例'}[e.source];
++  return '<div class="tape" id="known-conflict"><strong>已有反证 · '+origin+'</strong><br>主线第 '+(e.at+1)+' 张 '+E.name(e.a)+' → '+E.name(e.b)+'<br>这条假说预测'+verdict(!e.yes)+'，记录为'+verdict(e.yes)+'。</div>';
++}
+ function openLedger(){
+   show('规则对照册','<p>十条规则中恰有一条为真。展开条目可核对证据，或把它记为待检验的假说。</p>'+E.rules.map((r,i)=>{
+     const bad=game.evidence.find(e=>!E.agrees(i,e));
+@@ -87,7 +95,7 @@
+ document.querySelectorAll('.handcard').forEach(b=>b.onclick=()=>finishMove('test',Number(b.dataset.card)));
+ $('close').onclick=()=>$('dialog').close();
+ $('claim').onclick=()=>{
+-  show('提交「'+E.rules[selected][0]+'」','<p>'+E.rules[selected][1]+'</p><p>提交将使用 1 枚裁定印。猜中即结案，猜错会得到裁判的反例。你还有 '+game.seals+' 枚印。</p><button class="action" id="confirm">确认盖印</button><button class="action" id="back">继续试牌</button>');
++  show('提交「'+E.rules[selected][0]+'」','<p>'+E.rules[selected][1]+'</p>'+claimEvidence(selected)+'<p>提交将使用 1 枚裁定印。猜中即结案，猜错会得到裁判的反例。你还有 '+game.seals+' 枚印。</p><button class="action" id="confirm">确认盖印</button><button class="action" id="back">继续试牌</button>');
+   $('confirm').onclick=()=>finishMove('claim',selected);$('back').onclick=()=>$('dialog').close();
+ };
+ $('ledger').onclick=openLedger;$('new').onclick=openDeal;$('journal').onclick=$('replay').onclick=()=>openJournal();

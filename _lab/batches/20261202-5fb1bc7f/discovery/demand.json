@@ -1,0 +1,307 @@
+[
+  {
+    "slot": "P05",
+    "name": "Datum Pier",
+    "slug": "datum-pier",
+    "category": "C",
+    "value": "需求",
+    "user": "整理潮位站观测与水准记录的海岸资料员",
+    "mechanism": "同一站点/基准期内用公开 datum 高程构建差值关系，再由每一标石在两基准下的独立高程对反推偏移，比较闭合差、舍入容差；以有来源的差值换算观测。",
+    "input_output": "CO-OPS MDAPI/已发布基准表、标石双高程、站点/基准期及观测 → 目标高程、逐标石闭合差、来源与拒绝原因。",
+    "novelty": "区别于 Level Loop 的水准路线闭合平差；此处对照官方潮位基准期及站点局部关系。",
+    "technical_challenges": [
+      "参考面标高与被测高度符号相反",
+      "基准期不同、站点错误、NAVD88 未列时拒绝跨站推测",
+      "区分毫米出版舍入差与真正的基准不闭合；同站孤立标石不作为空间模型。"
+    ],
+    "largest_uncertainty": "部分站的测地基准可用性、基准期及单位声明不完整。",
+    "acceptance": "公开 NOAA 9414290 1983–2001 资料中的标石 180 1936 MLLW=3.972、MHW=2.378，差1.594m；BM 174 1925 为5.013、3.418，差1.595m；以出版精度解释1mm差异，再验证添加明确错差的变体、跨站/跨期拒绝与 A→B→A。",
+    "conditions": "本地 MDAPI 快照；没有空间模型时只处理同站。",
+    "need": {
+      "observed": "NOAA 解释潮位站任意标高与 MLLW、NAVD88 的关系，并指出关系随地点和时间变化。",
+      "inference": "带原始基准、测站和 epoch 的转换记录能复核符号与取值。",
+      "primary_source": "https://tidesandcurrents.noaa.gov/benchmarks/9414290.html",
+      "access_date": "2026-12-02 UTC"
+    },
+    "references": [
+      {
+        "name": "Published Bench Mark Sheet 9414290",
+        "url": "https://tidesandcurrents.noaa.gov/benchmarks/9414290.html",
+        "observed": "实读 336–364 行，1983–2001，公开标石双基准值可复算至毫米。",
+        "benchmark": "含实际演示样本来源、单位与出版精度。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "NOAA CO-OPS datum options",
+        "url": "https://tidesandcurrents.noaa.gov/datum_options",
+        "observed": "读取站点基准、MLLW、MHW、NAVD88 的解释。",
+        "benchmark": "明确仅同测站同历元。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "CO-OPS MDAPI",
+        "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+        "observed": "检索 datums 和 benchmarkList 的元数据字段。",
+        "benchmark": "保留单位和原始 station ID。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "NOAA VDatum",
+        "url": "https://vdatum.noaa.gov/vdatumweb/",
+        "observed": "查看在线垂直基准转换的输入和输出。",
+        "benchmark": "仅办站内已发布偏移，空间变换超出模型。",
+        "access": "document or source inspection; no local run claimed"
+      }
+    ],
+    "status_notes": "替代较早登记 bids-sidecar-impact，原研究见单独 rejected 文件。"
+  },
+  {
+    "slot": "P06",
+    "name": "Dogleg Meridian",
+    "slug": "dogleg-meridian",
+    "category": "C",
+    "value": "需求",
+    "user": "接收方向测量表、要校核几何进尺的地下测量资料人员",
+    "mechanism": "把测深、井斜和方位变为单位切向量，将相邻切向沿球面短弧积分得到 N/E/TVD 和区段弯曲强度；在指定 MD 重算弧内点。",
+    "input_output": "CSV 测站及起点、单位、任意 MD → 轨迹和 DLS 表、按区段定位的查询。",
+    "novelty": "LogStride 和 Pass Splice 从 LAS 读曲线、查缺测、拼接；井轨以空间曲线积分恢复位置并给出分段几何证据。",
+    "technical_challenges": [
+      "零狗腿极限及近反平行端点的弧平面不确定性",
+      "跨零方位角、单位/深度基准、任意内点精确插值"
+    ],
+    "largest_uncertainty": "现场测站未注明方位参照或顺序，不能猜定坐标框架。",
+    "acceptance": "垂直段、90°恒曲率圆弧、跨 359→1° 和内点分割一致性；对比公开数值例并拒绝未定义的反向弧。",
+    "conditions": "离线 CSV 和已声明坐标约定；展示参考教程的测站几何；坐标仅作资料复核。",
+    "need": {
+      "observed": "WITSML 规定如何从 MD/Incl/Azi 描述测站；wellpathpy 的实际接口提供转 TVD/N/E 和重采样工作流。",
+      "inference": "将每处可疑坐标追溯至上下测站与单位，使交接者能复核成果。",
+      "primary_source": "https://wellpathpy.readthedocs.io/en/latest/api.html",
+      "access_date": "2026-12-02 UTC"
+    },
+    "references": [
+      {
+        "name": "wellpathpy minimum_curvature API",
+        "url": "https://wellpathpy.readthedocs.io/en/latest/api.html",
+        "observed": "阅读 position_log、重采样和相对井口坐标接口。",
+        "benchmark": "支持任意测深回查并给出所属原始区段。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "Energistics RESQML minimum-curvature splines",
+        "url": "https://docs.energistics.org/RESQML/RESQML_TOPICS/RESQML-000-168-0-C-sv2010.html",
+        "observed": "标准将切向、参数与两测站之间的圆弧联系。",
+        "benchmark": "用圆弧解析算例复核几何。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "welleng",
+        "url": "https://github.com/jonnymaserati/welleng",
+        "observed": "查看工程 README 与 survey 数据机构。",
+        "benchmark": "项目只承诺测量几何复核；welleng 的防碰和误差建模不在目标。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "WITSML trajectory station best practice",
+        "url": "https://docs.energistics.org/WITSML/WITSML_TOPICS/WITSML-000-042-0-C-sv2000.html",
+        "observed": "读取坐标正方向、MD/Incl/Azi、TVD/DispNs/DispEw 约定。",
+        "benchmark": "公开明示井斜从铅垂向下，N/E 正向。",
+        "access": "document or source inspection; no local run claimed"
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "name": "Rating Reach",
+    "slug": "rating-reach",
+    "category": "C",
+    "value": "需求",
+    "user": "复核测站水位流量关系的水文资料人员",
+    "mechanism": "按生效区间选择基准率定表和水位修正表，按库中明确的插值规则以修正水位查基准表；对实测流量输出残差和每步来源。",
+    "input_output": "站号/基准与修正 RDB 表/有效期清单/离散测次 → 原水位、修正、基准段、水量预测、残差及拒绝原因。",
+    "novelty": "Rain Interval 针对翻斗雨量的累计界，Bottle Flags 汇合 CTD 质控旗；此处复核实测点如何使用有时效的河道率定。",
+    "technical_challenges": [
+      "分清 base、corr、已调整 exsa 语义，防止双加修正",
+      "时段相接与冲突、精确端点、量程外水位、零实测流量百分比"
+    ],
+    "largest_uncertainty": "给定文件若仅含固定控制点不足以恢复发布者的插值模型，必须声明采用密集扩展表适用的线性插值及范围。",
+    "acceptance": "实例 RDB 含至少一份公开 USGS 表；独立手算修正后的插值与残差，边界时刻只命中一条，越界和错站不推测。",
+    "conditions": "离线表与时间标明的测次；历史生效区间由用户提供，当前查询不会自动提供历史版本。",
+    "need": {
+      "observed": "USACE Rating Editor 工作流把测次、修正、有效日期作为维持水位-流量关系准确性的核查依据。",
+      "inference": "可复查的表段和余差有助于在离线评审中定位异常；不声称调整了官方流量。",
+      "primary_source": "https://www.hec.usace.army.mil/confluence/cwmsdocs/cwmsum/3.4/cwms-rating-editor/rating-editor-tabs",
+      "access_date": "2026-12-02 UTC"
+    },
+    "references": [
+      {
+        "name": "USACE CWMS Rating Editor",
+        "url": "https://www.hec.usace.army.mil/confluence/cwmsdocs/cwmsum/3.4/cwms-rating-editor/rating-editor-tabs",
+        "observed": "读到同规格多生效日、shifts 和测次检查。",
+        "benchmark": "每次估算保留表版本。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "USGS dataRetrieval readNWISrating",
+        "url": "https://doi-usgs.github.io/dataRetrieval/reference/readNWISrating.html",
+        "observed": "阅读 base、exsa、corr 不同列以及 INDEP/DEP/STOR 的约定。",
+        "benchmark": "如支持当前扩展表，禁止再次应用 shift；标明不支持的变体。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "USGS Water Data Revision Procedures",
+        "url": "https://water.usgs.gov/osw/RevisionsGuidance.html",
+        "observed": "查看要求按受影响水位范围及适用测次不确定性评价修正的工作流。",
+        "benchmark": "提供差异和样本范围，避免替代官方判据。",
+        "access": "document or source inspection; no local run claimed"
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "name": "Boundary Twins",
+    "slug": "boundary-twins",
+    "category": "C",
+    "value": "需求",
+    "user": "校核从 BIM 输出的建筑热区模型的技术员",
+    "mechanism": "解析 gbXML 房间和 Surface 邻接声明、各房间壳面共面多边形，在几何容差内比较重合面积和房间归属；辨别缺邻、错邻与部分覆盖。",
+    "input_output": "gbXML、长度/共面容差 → 边界面 ID、声明与几何侧房间、残余面积及歧义报告。",
+    "novelty": "室内/建筑热几何关系在索引中无同机制；差异在面域覆盖与声明的双向核对。",
+    "technical_challenges": [
+      "单位及法向，独立坐标平面投影、近共面但不相交",
+      "整面、分片面、退化或多重候选避免误报为完整内部边界"
+    ],
+    "largest_uncertainty": "部分模型没有足够的空间壳几何，只能给出无法核实并保留声明。",
+    "acceptance": "官方 gbXML 几何案例并加一个已知错邻/漏邻变体；倒序顶点和单位转换保留结果；只接触边不得判共面重合面积。",
+    "conditions": "离线 XML；明确支持的多边形和容差，需要标签几何才能做双向判断。",
+    "need": {
+      "observed": "gbXML 组织定义并发布建筑几何交付测试；Honeybee 的邻面求解依赖实际相接几何。",
+      "inference": "可以在能耗仿真前定位内表面错作外表面的输入错误。",
+      "primary_source": "https://gbxml.org/TestCases_for_GreenBuildingXML_gbXML.html",
+      "access_date": "2026-12-02 UTC"
+    },
+    "references": [
+      {
+        "name": "gbXML geometry benchmark test cases",
+        "url": "https://gbxml.org/TestCases_for_GreenBuildingXML_gbXML.html",
+        "observed": "查看公开案例与测试资源列表。",
+        "benchmark": "选至少一项真实公开几何核对，保存出处。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "gbXML schemas SpaceBoundary",
+        "url": "https://github.com/GreenBuildingXML/gbXML_Schemas/blob/master/GreenBuildingXML_Ver6.01.xsd",
+        "observed": "查阅 SpaceBoundary、PlanarGeometry、surfaceIdRef 和 oppositeIdRef。",
+        "benchmark": "保留源 Surface/Space 标识。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "Honeybee Room geometry and adjacency",
+        "url": "https://www.ladybug.tools/honeybee-core/docs/honeybee.room.html",
+        "observed": "选读 Room 几何和邻接方法，容差影响闭合与方向检查。",
+        "benchmark": "统一单位，说明面域与容差。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "EnergyPlus Thermal Zone Description Geometry",
+        "url": "https://bigladdersoftware.com/epx/docs/24-1/input-output-reference/group-thermal-zone-description-geometry.html",
+        "observed": "查看热区边界建模和对象定义。",
+        "benchmark": "输出能辨别内部、外部以及无法核实的情况。",
+        "access": "document or source inspection; no local run claimed"
+      }
+    ]
+  },
+  {
+    "slot": "ALT1",
+    "name": "Censor Gate",
+    "slug": "censor-gate",
+    "category": "C",
+    "value": "需求",
+    "user": "审查水质检验报告的监测资料员",
+    "mechanism": "以结果条件、报告限/定量限和单位，将观测值变成开闭区间，对给定阈值计算可确定、可能或不可能超限及组内超限率外包。",
+    "input_output": "WQP 结果 CSV、指标限值 → 结论、逐行界限、待补数据和按组超限数范围。",
+    "novelty": "区别于 Bottle Flags 的 QC 旗，输出依据可知界而非筛选缺值。",
+    "technical_challenges": [
+      "一结果可能有多种限值，区分方向和类型",
+      "单位转换、等号边界与无信息观测"
+    ],
+    "largest_uncertainty": "检测条件和限型若不匹配时无法唯一还原区间。",
+    "acceptance": "比较阈值大于、等于、小于报告限的手算样例；保留原限类型、不同单位及不支持记录。",
+    "conditions": "公开 WQX/WQP 列定义和独立阈值表。",
+    "need": {
+      "observed": "EPA 按每个结果记录检测限，以保留删失样本对分析的贡献。",
+      "inference": "区间判定减少逐行手工判断，不自动代入零或一半检测限。",
+      "primary_source": "https://www.epa.gov/system/files/documents/2025-09/wqxdetectionlimitsbestpracticesguide_final.pdf",
+      "access_date": "2026-12-02 UTC"
+    },
+    "references": [
+      {
+        "name": "EPA WQX Detection Limits Best Practices",
+        "url": "https://www.epa.gov/system/files/documents/2025-09/wqxdetectionlimitsbestpracticesguide_final.pdf",
+        "observed": "读表3和分类说明。",
+        "benchmark": "选定观测边界，不抹去审查来源。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "Water Quality Portal user guide",
+        "url": "https://waterqualitydata.us/portal_userguide/",
+        "observed": "查阅导出工作流及结果集合。",
+        "benchmark": "保留样本和结果 ID。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "USGS dataRetrieval WQP import",
+        "url": "https://doi-usgs.github.io/dataRetrieval/reference/readWQPdata.html",
+        "observed": "搜索访问 readWQPdata 文档摘要，读取按 WQP 服务取结果的接口。",
+        "benchmark": "把获取和离线复核分开。",
+        "access": "document or source inspection; no local run claimed"
+      }
+    ]
+  },
+  {
+    "slot": "ALT2",
+    "name": "Cavern Traverse",
+    "slug": "cavern-traverse",
+    "category": "C",
+    "value": "需求",
+    "user": "整理闭环洞穴中心线勘测资料的测绘记录员",
+    "mechanism": "从方位、倾角、尺长计算三维测段；以生成树基本回路给出失闭向量，再把正反测互差和相交回路共同牵涉的测段作为回查依据。",
+    "input_output": "测段 CSV/单位及方差 → 有方向的回路、闭合方向/尺度、正反测残差、未被任何回路约束的枝段。",
+    "novelty": "Level Loop 采用一维高差配分；本项目复核三维多圈中心线、反测与误差定位歧义。",
+    "technical_challenges": [
+      "相反方位需转 180°，倾角反号并处理跨零",
+      "分离桥边、单圈不能唯一定位错误以及共享测段的多个回路"
+    ],
+    "largest_uncertainty": "闭合差大本身不能证明特定测段错误。",
+    "acceptance": "对两圈共享边注入已知方位抄写错，检测两条受影响回路；保留孤立桥边不确定，输入边逆向等价。",
+    "conditions": "公开 Survex 测段定义，纯离线计算。",
+    "need": {
+      "observed": "BCRA 描述多圈失闭和现场抄写错误，Compass 有真实勘测资料的失闭案例。",
+      "inference": "独立质量回查可以先输出原始见证，之后再决定是否修正测段。",
+      "primary_source": "https://www.bcra.org.uk/surveying/Cave_Survey_Notes_1993.html",
+      "access_date": "2026-12-02 UTC"
+    },
+    "references": [
+      {
+        "name": "British Cave Research Association, survey notes",
+        "url": "https://www.bcra.org.uk/surveying/Cave_Survey_Notes_1993.html",
+        "observed": "实读误差来源、圈闭和抄写错误。",
+        "benchmark": "解释粗差与随机误差对闭环的不同含义。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "Survex normal measurement files",
+        "url": "https://survex.com/docs/manual/datafile.htm",
+        "observed": "实读正反方位/倾角、尺长和测站字段。",
+        "benchmark": "明确单位和反测方向。",
+        "access": "document or source inspection; no local run claimed"
+      },
+      {
+        "name": "COMPASS cave survey blunder detection",
+        "url": "https://www.fountainware.com/compass/Documents/BlunderDetection/Blunder_Detection.htm",
+        "observed": "查读 Groaning Cave 资料和误差诊断实例。",
+        "benchmark": "只报告可定位的证据与不确定性。",
+        "access": "document or source inspection; no local run claimed"
+      }
+    ]
+  }
+]

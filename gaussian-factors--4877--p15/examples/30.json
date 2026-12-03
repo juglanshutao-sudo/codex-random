@@ -1,0 +1,91 @@
+{
+  "format": "gaussian-factor/1",
+  "input": [
+    30,
+    0
+  ],
+  "norm": 900,
+  "rational": [
+    {
+      "p": 2,
+      "exponent": 2
+    },
+    {
+      "p": 3,
+      "exponent": 2
+    },
+    {
+      "p": 5,
+      "exponent": 2,
+      "sqrt_minus_one": 2,
+      "euclid_quotients": [
+        [
+          2,
+          -1
+        ]
+      ]
+    }
+  ],
+  "unit": [
+    -1,
+    0
+  ],
+  "factors": [
+    {
+      "prime": [
+        1,
+        1
+      ],
+      "exponent": 2,
+      "quotients": [
+        [
+          15,
+          -15
+        ],
+        [
+          0,
+          -15
+        ]
+      ]
+    },
+    {
+      "prime": [
+        1,
+        2
+      ],
+      "exponent": 1,
+      "quotients": [
+        [
+          -6,
+          -3
+        ]
+      ]
+    },
+    {
+      "prime": [
+        2,
+        1
+      ],
+      "exponent": 1,
+      "quotients": [
+        [
+          -3,
+          0
+        ]
+      ]
+    },
+    {
+      "prime": [
+        3,
+        0
+      ],
+      "exponent": 1,
+      "quotients": [
+        [
+          -1,
+          0
+        ]
+      ]
+    }
+  ]
+}

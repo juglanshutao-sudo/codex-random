@@ -1,0 +1,13 @@
+CONFLICT · strict ranking impossible
+Partial level 1   Fill
+
+W = winner has fewer violations   L = more   = = equal
+input	winner@line	rival@line	NoCoda	Parse	Fill	decision
+/pat/	[pa]@2	[pat]@3	W	L	=	unexplained
+/pat/	[pa]@2	[pa.tə]@4	=	L	W	level 1 · Fill
+/pa/	[p]@7	[pa]@6	L	W	=	unexplained
+/pa/	[p]@7	[pa.ə]@8	L	=	W	level 1 · Fill
+
+Deletion-minimal core · orders below cover the remaining core pairs only
+  lines 2 vs 3   omit this pair → Parse > Fill > NoCoda
+  lines 7 vs 6   omit this pair → NoCoda > Fill > Parse

@@ -1,0 +1,54 @@
++ python3 -B study.py --out results
+complete 0.1 0 median b 1.0011 coverage 0.954
+complete 0.2 0 median b 1.001 coverage 0.959
+complete 0.5 0 median b 1.0 coverage 0.9455
+thinned 0.2 0 median b 0.6903 coverage 0
+thinned 0.2 1 median b 0.8624 coverage 0.42
+thinned 0.2 2 median b 1.0013 coverage 0.949
+PASS coarse_naive_over_1.50
+PASS coarse_half_under_0.95
+PASS coarse_geometric_median_within_0.025
+PASS coarse_lr_coverage_in_band
+PASS thinned_low_cut_under_0.85
+PASS thinned_high_cut_within_0.04
+PASS higher_cut_loses_events
+PASS higher_cut_widens_interval
++ for f in catalog-statistics.csv study.json
++ cmp results/catalog-statistics.csv evidence/catalog-statistics.csv
++ for f in catalog-statistics.csv study.json
++ cmp results/study.json evidence/study.json
++ python3 -B small_coverage.py
++ cmp coverage.csv evidence/small-coverage.csv
++ python3 -B magnitude_steps.py examples/two-events.csv --width .2 --first-center 2.0
+2 catalog events  |  bin width 0.2
+First center   Events  Geometric   Naive    Half-bin   95% geometric LR interval
+           2        2    1.5051   2.1715      1.4476   [0.2462, 4.8495]
+              Small-catalog exact 95% interval: [0.1520, 5.1275]
++ python3 -B magnitude_steps.py examples/ridgecrest-ml.csv --width 0.01 --first-center 2.0 --cut 0 20 40
+220 catalog events  |  bin width 0.01
+First center   Events  Geometric   Naive    Half-bin   95% geometric LR interval
+           2      220    0.3732   0.3748      0.3732   [0.3260, 0.4247]
+         2.2      220    0.4506   0.4530      0.4506   [0.3937, 0.5128]
+         2.4      217    0.5597   0.5633      0.5597   [0.4885, 0.6375]
++ python3 -B -m unittest -v test_magnitude
+test_actual_command_with_real_catalog (test_magnitude.InferenceTests.test_actual_command_with_real_catalog) ... ok
+test_aggregate_evidence (test_magnitude.InferenceTests.test_aggregate_evidence) ... ok
+test_bad_inputs (test_magnitude.InferenceTests.test_bad_inputs) ... ok
+test_boundary_mle (test_magnitude.InferenceTests.test_boundary_mle) ... ok
+test_counts_and_cut_rebasing (test_magnitude.InferenceTests.test_counts_and_cut_rebasing) ... ok
+test_rank_likelihood_and_profile (test_magnitude.InferenceTests.test_rank_likelihood_and_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.072s
+
+OK
++ cat coverage.csv
+n,width,b,last_step,lr_coverage,exact_coverage,tail_mass
+1,0.2,1,59,0.99,0.9841510680753889,9.999778782798785e-13
+1,0.5,1,24,0.9899999999999999,0.9899999999999999,3.163025397157071e-13
+2,0.2,1,67,0.8492447198677496,0.9783887050061604,6.553646514362299e-13
+2,0.5,1,26,0.9860263340389895,0.9860263340389895,6.156186671546493e-13
+5,0.2,1,83,0.9509706275112119,0.9725656090769833,7.440714711037799e-13
+5,0.5,1,32,0.9866197666496056,0.9866197666496056,4.827249711070181e-13
+10,0.2,1,104,0.9475010088865303,0.9570498590043525,9.595657601835228e-13
+10,0.5,1,39,0.9520901205061117,0.9639565613814688,7.467360063628803e-13

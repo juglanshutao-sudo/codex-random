@@ -1,0 +1,175 @@
+{
+  "config": {
+    "cols": 5,
+    "rows": 3,
+    "pitch": 48,
+    "px": 192
+  },
+  "doses": [
+    0.9,
+    1.65,
+    2.7
+  ],
+  "boards": {
+    "sill": [
+      [
+        0.11,
+        0.14
+      ],
+      [
+        0.82,
+        0.14
+      ],
+      [
+        0.82,
+        0.86
+      ],
+      [
+        0.11,
+        0.86
+      ]
+    ],
+    "drift": [
+      [
+        0,
+        0
+      ],
+      [
+        0.99,
+        0
+      ],
+      [
+        0.2,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "swatches": [
+    {
+      "file": "sill-1.png",
+      "board": "sill",
+      "dose": 0.9,
+      "mean": 0.270202576419705,
+      "white_fraction": 0.4886284722222222
+    },
+    {
+      "file": "sill-2.png",
+      "board": "sill",
+      "dose": 1.65,
+      "mean": 0.475644086384579,
+      "white_fraction": 0.4055320457175926
+    },
+    {
+      "file": "sill-3.png",
+      "board": "sill",
+      "dose": 2.7,
+      "mean": 0.6142988415847642,
+      "white_fraction": 0.3236418547453704
+    },
+    {
+      "file": "drift-1.png",
+      "board": "drift",
+      "dose": 0.9,
+      "mean": 0.1944219659569601,
+      "white_fraction": 0.5953848379629629
+    },
+    {
+      "file": "drift-2.png",
+      "board": "drift",
+      "dose": 1.65,
+      "mean": 0.4079759783267255,
+      "white_fraction": 0.4570439091435185
+    },
+    {
+      "file": "drift-3.png",
+      "board": "drift",
+      "dose": 2.7,
+      "mean": 0.571888152179615,
+      "white_fraction": 0.35180844907407405
+    },
+    {
+      "file": "open-1.png",
+      "board": "open",
+      "dose": 0.9,
+      "mean": 0.39406489619392043,
+      "white_fraction": 0.17401982060185187
+    },
+    {
+      "file": "open-2.png",
+      "board": "open",
+      "dose": 1.65,
+      "mean": 0.7933113764662801,
+      "white_fraction": 6.691261574074074e-05
+    },
+    {
+      "file": "open-3.png",
+      "board": "open",
+      "dose": 2.7,
+      "mean": 0.958724656557789,
+      "white_fraction": 0.0
+    }
+  ],
+  "trace_case": {
+    "board": "drift",
+    "panel_row_col": [
+      2,
+      3
+    ],
+    "layer": 8,
+    "mirror_x": false,
+    "mirror_y": true,
+    "doses": [
+      0.9,
+      1.65,
+      2.7
+    ],
+    "points": [
+      {
+        "mark": "A",
+        "pixel": [
+          430,
+          314
+        ],
+        "folded_px": [
+          46,
+          69
+        ],
+        "folded_mm": [
+          11.5602,
+          17.3403
+        ],
+        "uptake": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open_last": 0.9066600191086996
+      },
+      {
+        "mark": "B",
+        "pixel": [
+          541,
+          257
+        ],
+        "folded_px": [
+          157,
+          126
+        ],
+        "folded_mm": [
+          39.4555,
+          31.6649
+        ],
+        "uptake": [
+          0.0,
+          0.7274231072819611,
+          0.9624812363878844
+        ],
+        "open_last": 0.9624812363878844
+      }
+    ]
+  }
+}

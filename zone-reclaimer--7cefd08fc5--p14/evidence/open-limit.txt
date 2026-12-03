@@ -1,0 +1,7 @@
+001 OK      {"op":"write","key":"A","value":10,"zone":0}  {"address": [0, 0]}
+002 REFUSED {"op":"clean","zone":0}  {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 3, "max_open": 1, "open_zones": [0], "victim": 0}
+003 REFUSED {"op":"write","key":"B","value":20,"zone":1}  {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 3, "max_open": 1, "open_zones": [0]}
+004 OK      {"op":"close","zone":0}  {"closed": 0}
+005 OK      {"op":"clean","zone":0}  {"victim": 0, "moves": [{"key": "A", "from": [0, 0], "to": [1, 0]}]}
+006 OK      {"op":"read","key":"A"}  {"found": true, "address": [1, 0], "value": 10}
+greedy  host=1  copied=1  physical=2  WA=2.000  resets=1  refused=2

@@ -1,0 +1,13 @@
+{
+  "title": "District of Columbia · Differences in the female share of adult age domains, 2023 ACS 1-year PUMS",
+  "universe": "AGEP >= 18",
+  "target": "SEX == 2",
+  "domains": {
+    "25–44 years": "25 <= AGEP <= 44",
+    "35–64 years": "35 <= AGEP <= 64"
+  },
+  "contrasts": {
+    "25–44 minus all adults": ["25–44 years", "All"],
+    "25–44 minus 35–64": ["25–44 years", "35–64 years"]
+  }
+}

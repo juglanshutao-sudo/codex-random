@@ -1,0 +1,73 @@
+Python 3.12.14
+Verified 45 local files against the 2026-12-02 retrieval manifest.
+test_cli_official_and_reversed_bounds (test_comparison.ComparisonTests.test_cli_official_and_reversed_bounds) ... ok
+test_empty_intervals_baseline_absent_and_other_process (test_comparison.ComparisonTests.test_empty_intervals_baseline_absent_and_other_process) ... ok
+test_keyed_add_remove_replace_and_sources (test_comparison.ComparisonTests.test_keyed_add_remove_replace_and_sources) ... ok
+test_restoration_and_order (test_comparison.ComparisonTests.test_restoration_and_order) ... ok
+test_nested_nullability_inside_whole_list (test_literals.LiteralTests.test_nested_nullability_inside_whole_list) ... ok
+test_review_package_and_field_deletion (test_literals.LiteralTests.test_review_package_and_field_deletion) ... ok
+test_cli_export (test_rewind.RewindTests.test_cli_export) ... ok
+test_duplicates_scoped (test_rewind.RewindTests.test_duplicates_scoped) ... ok
+test_input_errors (test_rewind.RewindTests.test_input_errors) ... ok
+test_paths_and_anonymous_append (test_rewind.RewindTests.test_paths_and_anonymous_append) ... ok
+test_precise_json_and_rfc3339 (test_rewind.RewindTests.test_precise_json_and_rfc3339) ... ok
+test_subtree_deletion_and_restore (test_rewind.RewindTests.test_subtree_deletion_and_restore) ... ok
+test_ties (test_rewind.RewindTests.test_ties) ... ok
+test_upstream (test_rewind.RewindTests.test_upstream) ... ok
+test_worked_example (test_rewind.RewindTests.test_worked_example) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.484s
+
+OK
+PASS upstream 1.1 · contextual
+PASS upstream 1.1 · empty-identifiermerge-array
+PASS upstream 1.1 · empty-object
+PASS upstream 1.1 · empty-wholelistmerge-array
+PASS upstream 1.1 · fill-identifiermerge-array
+PASS upstream 1.1 · fill-object
+PASS upstream 1.1 · fill-wholelistmerge-array
+PASS upstream 1.1 · initial-null
+PASS upstream 1.1 · lists
+PASS upstream 1.1 · mergeid
+PASS upstream 1.1 · null
+PASS upstream 1.1 · simple
+PASS upstream 1.1 · single-empty-identifiermerge-array
+PASS upstream 1.1 · single-empty-object
+PASS upstream 1.1 · single-empty-wholelistmerge-array
+PASS upstream 1.1 · string-list
+PASS upstream 1.1 · unit
+PASS CLI byte reproduction · compiled.json
+PASS CLI byte reproduction · january.json
+PASS CLI byte reproduction · estimate-history.csv
+PASS CLI byte reproduction · award-history.jsonl
+PASS all compiled fields equal official guidance record
+PASS CSV reopen · estimate before/after
+PASS CSV source pointer · ocds-213czf-000-00002-01-tender
+PASS CSV source pointer · ocds-213czf-000-00002-01-tender-amendment
+PASS JSONL reopen · distinct source award notices
+PASS full official Zambia compiledRelease endpoint
+PASS byte reproduction json
+PASS byte reproduction markdown
+PASS both independent endpoint values · /awards/@s:1201/amendments/@s:001
+PASS interval reference · /awards/@s:1201/amendments/@s:001
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111500/classification/description
+PASS interval reference · /awards/@s:1201/items/@s:14111500/classification/description
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111500/classification/id
+PASS interval reference · /awards/@s:1201/items/@s:14111500/classification/id
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111500/classification/scheme
+PASS interval reference · /awards/@s:1201/items/@s:14111500/classification/scheme
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111500/description
+PASS interval reference · /awards/@s:1201/items/@s:14111500/description
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111500/quantity
+PASS interval reference · /awards/@s:1201/items/@s:14111500/quantity
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111500/unit/name
+PASS interval reference · /awards/@s:1201/items/@s:14111500/unit/name
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111506
+PASS interval reference · /awards/@s:1201/items/@s:14111506
+PASS both independent endpoint values · /awards/@s:1201/items/@s:14111511
+PASS interval reference · /awards/@s:1201/items/@s:14111511
+PASS both independent endpoint values · /awards/@s:1201/value/amount
+PASS interval reference · /awards/@s:1201/value/amount
+PASS source pointer · ocds-23g63a01-200502-award
+PASS source pointer · ocds-23g63a01-200502-awardAmendment

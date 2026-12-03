@@ -1,0 +1,17 @@
+test_completed_timeline_reconstructs_choices_and_inputs (test_dispatch.QueueTests.test_completed_timeline_reconstructs_choices_and_inputs) ... ok
+test_last_refresh_is_not_an_arrival (test_dispatch.QueueTests.test_last_refresh_is_not_an_arrival) ... ok
+test_no_choice_and_random_control (test_dispatch.QueueTests.test_no_choice_and_random_control) ... ok
+test_tied_time_departure_then_broadcast_then_arrival (test_dispatch.QueueTests.test_tied_time_departure_then_broadcast_then_arrival) ... ok
+test_window_warmup_retains_backlog_and_percentile (test_dispatch.QueueTests.test_window_warmup_retains_backlog_and_percentile) ... ok
+test_duplicate_missing_extra_column_and_header (test_evidence.EvidenceTests.test_duplicate_missing_extra_column_and_header) ... ok
+test_reject_bad_protocol_or_measurement (test_evidence.EvidenceTests.test_reject_bad_protocol_or_measurement) ... ok
+test_two_server_strategies_have_identical_routes (test_evidence.EvidenceTests.test_two_server_strategies_have_identical_routes) ... ok
+test_whole_column_change_through_cli (test_evidence.EvidenceTests.test_whole_column_change_through_cli) ... ok
+test_exponential_arms_match_original_and_random_is_compatible (test_sensitivity.ConcentrationTests.test_exponential_arms_match_original_and_random_is_compatible) ... ok
+test_marginal_service_changes_only_service (test_sensitivity.ConcentrationTests.test_marginal_service_changes_only_service) ... ok
+test_pair_boundaries_and_warmup (test_sensitivity.ConcentrationTests.test_pair_boundaries_and_warmup) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.172s
+
+OK

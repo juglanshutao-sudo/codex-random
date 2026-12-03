@@ -1,0 +1,18 @@
+test_boundary_cosine_and_truth (test_integrity.RecordIntegrityTests.test_boundary_cosine_and_truth) ... ok
+test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) ... ok
+test_entire_missing_cell_rejected (test_integrity.RecordIntegrityTests.test_entire_missing_cell_rejected) ... ok
+test_shuffled_csv_is_identical (test_integrity.RecordIntegrityTests.test_shuffled_csv_is_identical) ... ok
+test_tiny_d_rejected_without_traceback (test_integrity.RecordIntegrityTests.test_tiny_d_rejected_without_traceback) ... ok
+test_aggregates (test_study.ExperimentTests.test_aggregates) ... ok
+test_archive_shape_and_primary_replay (test_study.ExperimentTests.test_archive_shape_and_primary_replay) ... ok
+test_archived_reference_psis (test_study.ExperimentTests.test_archived_reference_psis) ... ok
+test_clipping_and_shift_invariance (test_study.ExperimentTests.test_clipping_and_shift_invariance) ... ok
+test_equal_weights_and_tail_ties (test_study.ExperimentTests.test_equal_weights_and_tail_ties) ... ok
+test_invalid_inputs (test_study.ExperimentTests.test_invalid_inputs) ... ok
+test_paired_reproducibility_and_edge_mixtures (test_study.ExperimentTests.test_paired_reproducibility_and_edge_mixtures) ... ok
+test_truth_and_proposal_normalization (test_study.ExperimentTests.test_truth_and_proposal_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.943s
+
+OK

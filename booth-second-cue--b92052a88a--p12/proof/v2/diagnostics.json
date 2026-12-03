@@ -1,0 +1,312 @@
+{
+  "offsets": [
+    {
+      "score": 100,
+      "diagnostics": [
+        {
+          "from": 0,
+          "tick": 196,
+          "auto": false,
+          "start": 116,
+          "leader": 72,
+          "outgoing": 196,
+          "incoming": 0,
+          "out": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 195
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0,
+          "out": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 183
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        }
+      ]
+    },
+    {
+      "score": 99,
+      "diagnostics": [
+        {
+          "from": 0,
+          "tick": 197,
+          "auto": false,
+          "start": 117,
+          "leader": 72,
+          "outgoing": 197,
+          "incoming": 0,
+          "out": {
+            "blank": 1,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 195
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        },
+        {
+          "from": 1,
+          "tick": 381,
+          "auto": false,
+          "start": 297,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0,
+          "out": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 183
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        }
+      ]
+    },
+    {
+      "score": 98,
+      "diagnostics": [
+        {
+          "from": 0,
+          "tick": 198,
+          "auto": false,
+          "start": 118,
+          "leader": 72,
+          "outgoing": 198,
+          "incoming": 0,
+          "out": {
+            "blank": 2,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 195
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        },
+        {
+          "from": 1,
+          "tick": 382,
+          "auto": false,
+          "start": 298,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0,
+          "out": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 183
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        }
+      ]
+    }
+  ],
+  "cases": {
+    "early": {
+      "score": 70,
+      "diagnostics": [
+        {
+          "from": 0,
+          "tick": 190,
+          "auto": false,
+          "start": 116,
+          "leader": 72,
+          "outgoing": 190,
+          "incoming": -6,
+          "out": {
+            "blank": 0,
+            "missing": 6,
+            "voice": 6,
+            "repeated": 0,
+            "edge": 189
+          },
+          "into": {
+            "blank": 6,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0,
+          "out": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 183
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        }
+      ]
+    },
+    "late": {
+      "score": 70,
+      "diagnostics": [
+        {
+          "from": 0,
+          "tick": 202,
+          "auto": false,
+          "start": 116,
+          "leader": 72,
+          "outgoing": 202,
+          "incoming": 6,
+          "out": {
+            "blank": 6,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 195
+          },
+          "into": {
+            "blank": 0,
+            "missing": 6,
+            "voice": 6,
+            "repeated": 0,
+            "edge": 6
+          }
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0,
+          "out": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 183
+          },
+          "into": {
+            "blank": 0,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        }
+      ]
+    },
+    "safety": {
+      "score": 0,
+      "diagnostics": [
+        {
+          "from": 0,
+          "tick": 220,
+          "auto": true,
+          "start": 220,
+          "leader": 72,
+          "outgoing": 220,
+          "incoming": -72,
+          "out": {
+            "blank": 24,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 195
+          },
+          "into": {
+            "blank": 80,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        },
+        {
+          "from": 1,
+          "tick": 508,
+          "auto": true,
+          "start": 508,
+          "leader": 72,
+          "outgoing": 208,
+          "incoming": -72,
+          "out": {
+            "blank": 24,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 183
+          },
+          "into": {
+            "blank": 84,
+            "missing": 0,
+            "voice": 0,
+            "repeated": 0,
+            "edge": 0
+          }
+        }
+      ]
+    }
+  }
+}

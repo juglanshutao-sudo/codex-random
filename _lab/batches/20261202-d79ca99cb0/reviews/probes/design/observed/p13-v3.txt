@@ -1,0 +1,27 @@
+diamond locally-confluent | 1 critical peaks | depth 2, states/side 3 verified 1 peaks | locally-confluent | 0 unknown (peak only)
+depth-one unknown | 1 critical peaks | depth 1, states/side 256 verified 1 peaks | unknown | 1 unknown (peak only)
+states-two unknown | 1 critical peaks | depth 5, states/side 2 verified 1 peaks | unknown | 1 unknown (peak only)
+distinct nonconfluent | 1 critical peaks | depth 0, states/side 1 verified 1 peaks | nonconfluent | 0 unknown (peak only)
+loops nonconfluent | 1 critical peaks | depth 5, states/side 256 verified 1 peaks | nonconfluent | 0 unknown (peak only)
+no-overlap locally-confluent | 0 critical peaks | depth 0, states/side 1 verified 0 peaks | locally-confluent | 0 unknown (peak only)
+identity locally-confluent | 1 critical peaks | depth 0, states/side 1 verified 1 peaks | locally-confluent | 0 unknown (peak only)
+wrong-end 2 error: fork 1: rewrite result differs
+missing-peak 2 error: incomplete peak coverage
+duplicate-verdict 2 error: duplicate JSON key: 'verdict'
+unbound RHS error: line 1: unbound RHS variables: ['?y']
+invalid bounds, source overwrite protected
+original V1 diamond verified 1 peaks | locally-confluent | 0 unknown (peak only)
+original V1 distinct verified 1 peaks | nonconfluent | 0 unknown (peak only)
+original V1 depth-one verified 1 peaks | unknown | 1 unknown (peak only)
+original V1 loops verified 1 peaks | unknown | 1 unknown (peak only)
+original failed counterexample now rejected: error: duplicate JSON key: 'verdict'
+cycle3-4 nonconfluent | 1 critical peaks | depth 3, states/side 4 verified 1 peaks | nonconfluent | 0 unknown (peak only)
+nested closed sets sizes 3 4 non-root step position [1]
+limited-depth unknown | 1 critical peaks | depth 2, states/side 256 verified 1 peaks | unknown | 1 unknown (peak only)
+limited-states unknown | 1 critical peaks | depth 5, states/side 3 verified 1 peaks | unknown | 1 unknown (peak only)
+missing-exit 2 error: closed set misses successor via rc@(1,)
+wrong-parent 2 error: invalid closed set parent
+legacy-spoof 2 error: closed sets require format v2
+wrong-ancestor 2 error: rb does not match at []
+nested-duplicate 2 error: duplicate JSON key: 'parent'
+original fork gained reachable common exit and now joins

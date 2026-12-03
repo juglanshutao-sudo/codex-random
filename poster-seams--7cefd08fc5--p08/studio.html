@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Seams · Print studio</title><style>
+*{box-sizing:border-box}html{color:#223e34;background:#f6f4ec;font-family:Arial,Helvetica,sans-serif}body{margin:0}header,main{max-width:1200px;margin:auto}header{padding:30px 28px 15px;border-bottom:1px solid #abafa1;display:flex;align-items:end;justify-content:space-between}h1{margin:0;font:normal clamp(2.6rem,6vw,5.4rem)/1 Georgia,serif;letter-spacing:-.065em}header span{font:12px monospace;text-transform:uppercase;letter-spacing:.09em}main{display:grid;grid-template-columns:minmax(230px,310px) 1fr;gap:32px;padding:26px 28px}form{display:grid;gap:17px;align-content:start}label{display:grid;gap:6px;font-weight:600;font-size:14px}input,select,button,summary{font:inherit}input:not([type=file]),select{width:100%;background:#fffefa;color:#213b32;border:1px solid #aab3a6;padding:9px;border-radius:2px}input[type=file]{max-width:100%;font-size:12px}form button{border:none;background:#234e40;color:white;padding:13px 16px;text-align:left;font-weight:bold;border-radius:2px}button,summary,a{cursor:pointer}button:disabled{cursor:wait;opacity:.65}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b34c24;outline-offset:2px}small{font-size:12px;font-weight:normal;color:#4e6057}details{border-top:1px solid #c6cbbe;border-bottom:1px solid #c6cbbe;padding:12px 0}summary{font-weight:bold;font-size:14px}.settings{display:grid;gap:12px;margin-top:14px}.pair,.margins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.margins{grid-template-columns:repeat(4,1fr)}.margins label{font-size:12px}fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:bold;margin-bottom:5px}section{min-width:0}h2{font:normal 27px Georgia,serif;margin:0}.heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.heading output{font:12px monospace;text-align:right}.board{background:#e7e9de;border:1px solid #b7bcad;padding:clamp(12px,3vw,35px);margin:14px 0 12px}.art{position:relative;max-width:100%;margin:auto;line-height:0;box-shadow:0 3px 8px #304b301a}.art img{width:100%;height:auto}.grid{position:absolute;inset:0}.tile{position:absolute;border:1px dashed #bb502c;background:transparent;padding:0;min-width:0}.tile[aria-pressed=true]{border:3px solid #c15226;background:#fffae91c;z-index:1}.tile strong{color:#fffefa;background:#304c40;font:600 clamp(9px,1vw,13px) Arial,sans-serif;padding:3px 5px}.tile[aria-pressed=true] strong{background:#9c3e1e}.result{font-size:14px;line-height:1.55;margin:0;min-height:1.6em}.links{display:flex;gap:17px;flex-wrap:wrap;margin:14px 0}.links a{color:#1b4c39;text-underline-offset:3px;font-weight:600;font-size:14px}#message{font-size:13px;margin:0;color:#77401e;line-height:1.4}#source{font-weight:normal}footer{max-width:1200px;margin:0 auto;padding:8px 28px 24px;color:#4d5b4d;font-size:13px} 
+.reprints{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}.reprints[hidden],.links[hidden]{display:none}.reprints button{background:#fffefa;color:#214d3c;border:1px solid #768c77;font-weight:600;padding:7px 10px}.overlap{position:absolute;pointer-events:none;background:repeating-linear-gradient(135deg,#ac4a2360 0 1px,transparent 1px 4px)}.tile{z-index:1}
+@media(max-width:720px){header{padding:20px 15px 12px}header span{font-size:10px}main{grid-template-columns:1fr;gap:16px;padding:16px 15px}form{grid-template-columns:1fr 1fr;gap:12px}details,#message{grid-column:1/-1}form button{grid-column:1/-1}h2{font-size:24px}.heading{align-items:center}.board{margin:8px 0;padding:13px}footer{padding:4px 15px 18px}.links{gap:13px}}
+</style>
+<header><h1>Poster Seams</h1><span>Print studio</span></header><main>
+<form id="form">
+<label>Source image<input type="file" id="file" accept="image/jpeg,image/png"><small id="source">Demo · Wave field</small></label>
+<label>Finished width (mm)<input id="width" type="number" min=".01" max="100000" step="any" required value="460"></label>
+<details><summary>Paper, margins &amp; overlap</summary><div class="settings"><div class="pair">
+<label>Stock<select id="paper"><option>A4</option><option>Letter</option><option>A3</option></select></label>
+<label>Direction<select id="orientation"><option value="auto">Fewest sheets</option><option>portrait</option><option>landscape</option></select></label></div>
+<label>Overlap (mm)<input id="overlap" type="number" min="0" step="any" value="12" required></label>
+<fieldset><legend>Printer margins (mm)</legend><div class="margins"><label>Left<input id="left" type="number" min="0" step="any" value="7" required></label><label>Top<input id="top" type="number" min="0" step="any" value="9" required></label><label>Right<input id="right" type="number" min="0" step="any" value="12" required></label><label>Bottom<input id="bottom" type="number" min="0" step="any" value="10" required></label></div></fieldset></div></details>
+<button id="compose" type="submit">Lay out sheets →</button><p id="message" role="status"></p></form>
+<section aria-label="Assembly preview"><div class="heading"><h2>Assembly map</h2><output id="count" aria-live="polite"></output></div>
+<div class="board"><div class="art" id="art"><img id="preview" alt="Image split into printable sheets"><div id="grid" class="grid"></div></div></div>
+<p class="result" id="result" aria-live="polite"></p><div class="reprints" id="reprints" hidden><button type="button" id="reprint"></button><output id="reprintStatus" aria-live="polite"></output></div><nav id="links" class="links" aria-label="Print files"></nav></section></main>
+<footer>Print tiles single-sided at 100%. The assembly PDF includes a 100 mm calibration ruler.</footer>
+<script>
+const $=id=>document.getElementById(id); let selected=null,urls=[],epoch=0,currentJob=null,reprintEpoch=0;
+function asData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(file)})}
+function setPage(tile,button){reprintEpoch++;$('reprintStatus').textContent='';$('reprint').disabled=!currentJob;$('reprint').textContent='Reprint '+tile.id+' ↓';if(selected)selected.setAttribute('aria-pressed','false');selected=button;button.setAttribute('aria-pressed','true');$('result').textContent=tile.id+'  ·  Artwork window (mm)  ·  x '+tile.crop[0].toFixed(1)+'–'+tile.crop[2].toFixed(1)+'   /   y '+tile.crop[1].toFixed(1)+'–'+tile.crop[3].toFixed(1)}
+function addLink(name,mime,data,label){const a=document.createElement('a');const blob=new Blob([data],{type:mime});a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;a.textContent=label;$('links').append(a)}
+function bytes(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function show(out){
+  const d=out.plan,[w,h]=d.art_mm;
+  $('preview').src='data:image/jpeg;base64,'+out.preview;$('preview').alt='Assembly preview, '+d.columns+' columns by '+d.rows+' rows';
+  $('art').style.width=Math.min(1800,450*w/h)+'px';$('count').textContent=d.tiles.length+' sheets · '+d.orientation;
+  $('grid').replaceChildren(); selected=null;
+  currentJob={pdf:new Blob([bytes(out.tiles)],{type:'application/pdf'}),digest:d.tiles_pdf_sha256};
+  $('reprints').hidden=false;
+  if(d.overlap_mm>0){
+    for(const seam of d.seams){
+      const band=document.createElement('span'),vertical=seam.axis==='x';
+      const tile=d.tiles.find(t=>t.id===seam.tiles[0]);
+      const [x,y,r,b]=tile.crop, start=seam.cut_mm-d.overlap_mm/2;
+      band.className='overlap';band.style.cssText='left:'+100*(vertical?start:x)/w+'%;top:'+100*(vertical?y:start)/h+'%;width:'+100*(vertical?d.overlap_mm:r-x)/w+'%;height:'+100*(vertical?b-y:d.overlap_mm)/h+'%';
+      $('grid').append(band);
+    }
+  }
+  for (const tile of d.tiles){let [x,y,r,b]=tile.crop,half=d.overlap_mm/2;
+    if(tile.col>1)x+=half;if(tile.row>1)y+=half;if(tile.col<d.columns)r-=half;if(tile.row<d.rows)b-=half;
+    const el=document.createElement('button');el.type='button';el.className='tile';el.setAttribute('aria-label','Select '+tile.id);el.setAttribute('aria-pressed','false');el.style.cssText='left:'+100*x/w+'%;top:'+100*y/h+'%;width:'+100*(r-x)/w+'%;height:'+100*(b-y)/h+'%';
+    const label=document.createElement('strong');label.textContent=tile.id;el.append(label);el.onclick=()=>setPage(tile,el);$('grid').append(el);if(!selected)setPage(tile,el);
+  }
+  urls.forEach(URL.revokeObjectURL);urls=[];$('links').replaceChildren();addLink('tiles.pdf','application/pdf',currentJob.pdf,'Print tiles ↓');addLink('assembly.pdf','application/pdf',bytes(out.assembly),'Assembly PDF ↓');addLink('manifest.json','application/json',JSON.stringify(d,null,2),'Coordinates ↓');
+}
+async function compose(event){if(event)event.preventDefault();
+  const token=++epoch;currentJob=null;$('reprints').hidden=true;$('compose').disabled=true;$('message').textContent='Preparing sheets…';$('links').hidden=true;
+  try{const f=$('file').files[0];if(f && f.size===0)throw Error('The selected image is empty. Choose a PNG or JPEG with image data.');if(f && f.size>11*1024*1024)throw Error('Choose an image below 11 MB.');
+    const image=f?await asData(f):null;
+    const resp=await fetch('/compose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image,settings:{width:$('width').value,paper:$('paper').value,orientation:$('orientation').value,margins:['left','top','right','bottom'].map(k=>$(k).value),overlap:$('overlap').value}})});
+    if(!resp.ok)throw Error(await resp.text());const data=await resp.json();if(epoch!==token)return;
+    show(data);$('links').hidden=false;$('message').textContent=data.plan.art_mm.map(n=>n.toFixed(1)).join(' × ')+' mm · ready to print';
+  }catch(e){if(epoch===token)$('message').textContent=e.message}
+  finally{if(epoch===token)$('compose').disabled=false}
+}
+$('form').addEventListener('input',()=>{epoch++;reprintEpoch++;currentJob=null;$('reprints').hidden=true;$('compose').disabled=false;$('message').textContent='Settings changed. Lay out sheets to update.';$('links').replaceChildren();$('count').textContent='Previous layout';$('source').textContent=$('file').files[0]?.name||'Demo · Wave field'});
+$('reprint').onclick=async()=>{
+  if(!currentJob || !selected)return;
+  const token=++reprintEpoch,job=currentJob,id=selected.querySelector('strong').textContent;
+  $('reprint').disabled=true;$('reprintStatus').textContent='Preparing sheet…';
+  try{
+    const resp=await fetch('/reprint',{method:'POST',headers:{'Content-Type':'application/pdf','X-Poster-Digest':job.digest,'X-Poster-Sheet':id},body:job.pdf});
+    if(!resp.ok)throw Error(await resp.text());
+    const pdf=await resp.blob();
+    if(token!==reprintEpoch || job!==currentJob)return;
+    const link=document.createElement('a');link.href=URL.createObjectURL(pdf);link.download=id+'.pdf';
+    link.click();urls.push(link.href);$('reprintStatus').textContent=id+' · 1 sheet at original scale';
+  }catch(error){if(token===reprintEpoch && job===currentJob)$('reprintStatus').textContent=error.message}
+  finally{if(token===reprintEpoch && job===currentJob)$('reprint').disabled=false}
+};
+$('form').onsubmit=compose;compose();
+</script></html>

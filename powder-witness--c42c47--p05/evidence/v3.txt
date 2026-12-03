@@ -1,0 +1,7 @@
+PASS mixed Chinese/Latin/Greek titles and phase names, zero glyph warnings; portable bundle byte-identical
+PASS frozen V1 session reopens, 4 numeric outputs identical to archived bytes
+PASS tolerance=0.25 changed [12, 13]; 17 eligible union edges verified against two full runs
+PASS offset=0.12 changed [2, 12, 13]; 16 eligible union edges verified against two full runs
+PASS invalid secondary scenarios leave no output directory
+PASS zero-window/no-match dataset keeps 14 stable unassigned rows and empty pair table
+PASS one reflection changes owner #1 → #2 under +0.10°, with both alternatives retained

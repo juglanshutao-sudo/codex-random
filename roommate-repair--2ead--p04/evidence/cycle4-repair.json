@@ -1,0 +1,57 @@
+{
+  "format": "roommate-repair/v1",
+  "scope": "any",
+  "profile_sha256": "475b309c212d44afe1be7f222af4825a02bfd1d29535f56e598855d2d9de47a6",
+  "cost": 1,
+  "matching": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "C",
+      "D"
+    ]
+  ],
+  "blockers_before": [
+    [
+      "B",
+      "C"
+    ]
+  ],
+  "swaps": [
+    {
+      "person": "B",
+      "left": "C",
+      "right": "A"
+    }
+  ],
+  "repaired_preferences": {
+    "A": [
+      "B",
+      "C",
+      "D"
+    ],
+    "B": [
+      "A",
+      "C",
+      "D"
+    ],
+    "C": [
+      "A",
+      "B",
+      "D"
+    ],
+    "D": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "blockers_after": [],
+  "search": {
+    "matchings_examined": 3,
+    "branch_calls": 9,
+    "cost_prunes": 5
+  }
+}

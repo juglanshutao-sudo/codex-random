@@ -1,0 +1,1 @@
+{"closure": "path_consistent", "propagation_updates": 1, "pairs": [{"left": "prep", "right": "run", "allow": ["m"]}, {"left": "prep", "right": "cool", "allow": ["p"]}, {"left": "run", "right": "cool", "allow": ["m"]}], "status": "sat", "search": {"nodes": 1, "budget": 1}, "model": {"prep": [0, 1], "run": [1, 2], "cool": [1, 2]}}

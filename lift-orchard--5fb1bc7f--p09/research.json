@@ -1,0 +1,11 @@
+{
+  "name":"Lift Orchard",
+  "value":"可重放的整数同余求解，供学习者与离散数学实现者检查分支完整性",
+  "references":[
+    {"url":"https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf","observed":"实读正文第1–2节。X²−7 在 p=3 的逐层提升及单根唯一性证明提供独立示例和理论基线。"},
+    {"url":"https://sources.debian.org/src/pari/2.15.2-1/src/functions/polynomials/polrootspadic","observed":"实读 PARI 2.15.2-1 polrootspadic 内置帮助的输入、素数和精度约定。有限模剩余根可在后续层消亡，应与其 p-adic 语义区分。"},
+    {"url":"https://docs.sympy.org/latest/modules/ntheory.html#sympy.ntheory.residue_ntheory.polynomial_congruence","observed":"查阅 SymPy polynomial_congruence API，可用作独立小规模终端根集对照。"}
+  ],
+  "difficulties":["奇异导数带来全部 p 个延续或零延续，根数量可指数增长","预算耗尽的证书和恢复点须防止重复、遗漏和静默宣称完整"],
+  "acceptance":"单根、奇异分裂和消亡、无根、p=2 和常数多项式；受限运行恢复到与一次求解一样的集合；篡改或删去分支会被独立检查器拒绝。"
+}

@@ -1,0 +1,98 @@
+{
+  "targets": {
+    "eligible_count": 12,
+    "label_endpoint": 15
+  },
+  "k": 3,
+  "total_subsets": 220,
+  "law": [
+    {
+      "rank": 3,
+      "maximum": 3,
+      "subsets": 1,
+      "probability": "1/220"
+    },
+    {
+      "rank": 4,
+      "maximum": 4,
+      "subsets": 3,
+      "probability": "3/220"
+    },
+    {
+      "rank": 5,
+      "maximum": 5,
+      "subsets": 6,
+      "probability": "3/110"
+    },
+    {
+      "rank": 6,
+      "maximum": 6,
+      "subsets": 10,
+      "probability": "1/22"
+    },
+    {
+      "rank": 7,
+      "maximum": 10,
+      "subsets": 15,
+      "probability": "3/44"
+    },
+    {
+      "rank": 8,
+      "maximum": 11,
+      "subsets": 21,
+      "probability": "21/220"
+    },
+    {
+      "rank": 9,
+      "maximum": 12,
+      "subsets": 28,
+      "probability": "7/55"
+    },
+    {
+      "rank": 10,
+      "maximum": 13,
+      "subsets": 36,
+      "probability": "9/55"
+    },
+    {
+      "rank": 11,
+      "maximum": 14,
+      "subsets": 45,
+      "probability": "9/44"
+    },
+    {
+      "rank": 12,
+      "maximum": 15,
+      "subsets": 55,
+      "probability": "1/4"
+    }
+  ],
+  "estimators": {
+    "maximum": {
+      "mean": "549/44",
+      "risk": {
+        "eligible_count": {
+          "bias": "21/44",
+          "mse": "1719/220"
+        },
+        "label_endpoint": {
+          "bias": "-111/44",
+          "mse": "279/20"
+        }
+      }
+    },
+    "corrected": {
+      "mean": "172/11",
+      "risk": {
+        "eligible_count": {
+          "bias": "40/11",
+          "mse": "1469/55"
+        },
+        "label_endpoint": {
+          "bias": "7/11",
+          "mse": "764/55"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+test_backup_remains_accessible_when_os_refuses_restore (test_exports.ExportTests.test_backup_remains_accessible_when_os_refuses_restore) ... ok
+test_destination_aliases_and_input_aliases (test_exports.ExportTests.test_destination_aliases_and_input_aliases) ... ok
+test_failed_second_replace_restores_existing_or_absent_first_output (test_exports.ExportTests.test_failed_second_replace_restores_existing_or_absent_first_output) ... ok
+test_missing_referenced_file_cannot_be_used_as_output (test_exports.ExportTests.test_missing_referenced_file_cannot_be_used_as_output) ... ok
+test_nested_include_alias_is_an_input (test_exports.ExportTests.test_nested_include_alias_is_an_input) ... ok
+test_architecture_dpkg_projection_and_include (test_floor.Tests.test_architecture_dpkg_projection_and_include) ... ok
+test_debian_versions_and_ties (test_floor.Tests.test_debian_versions_and_ties) ... ok
+test_factorial_ties_and_selected_build (test_floor.Tests.test_factorial_ties_and_selected_build) ... ok
+test_include_errors (test_floor.Tests.test_include_errors) ... ok
+test_missing_build_and_recovery (test_floor.Tests.test_missing_build_and_recovery) ... ok
+test_missing_library_symbol_and_unknown_provider (test_floor.Tests.test_missing_library_symbol_and_unknown_provider) ... ok
+test_preserves_version_index_and_unresolved_base (test_floor.Tests.test_preserves_version_index_and_unresolved_base) ... ok
+test_real_dpkg_oracle (test_floor.Tests.test_real_dpkg_oracle) ... ok
+test_reopen_and_invalid_inputs (test_floor.Tests.test_reopen_and_invalid_inputs) ... ok
+test_strong_optional_outside_architecture (test_floor.Tests.test_strong_optional_outside_architecture) ... ok
+test_unsupported_pattern_invalid_version_and_template (test_floor.Tests.test_unsupported_pattern_invalid_version_and_template) ... ok
+test_aliases_to_input_elf_rejected_for_both_commands (test_package.PackageTests.test_aliases_to_input_elf_rejected_for_both_commands) ... ok
+test_bad_elf_no_elf_and_nested_output_preserve_existing_files (test_package.PackageTests.test_bad_elf_no_elf_and_nested_output_preserve_existing_files) ... ok
+test_deterministic_tree_preserves_same_basename_skips_non_dynamic (test_package.PackageTests.test_deterministic_tree_preserves_same_basename_skips_non_dynamic) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.219s
+
+OK

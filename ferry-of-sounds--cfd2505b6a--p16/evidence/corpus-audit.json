@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "case": "芦汊的夜灯",
+      "before": [
+        [
+          "arch",
+          "lift"
+        ],
+        [
+          "lift",
+          "arch"
+        ]
+      ],
+      "after": [
+        [
+          "lift",
+          "arch"
+        ]
+      ],
+      "probes": [
+        {
+          "word": "m a k a",
+          "alternatives": [
+            "maka",
+            "maka"
+          ]
+        },
+        {
+          "word": "s o k e",
+          "alternatives": [
+            "soki",
+            "sochi"
+          ]
+        },
+        {
+          "word": "r a k i",
+          "alternatives": [
+            "rachi",
+            "rachi"
+          ]
+        }
+      ],
+      "sealed": [
+        [
+          "t a m u k e",
+          "tamuchi"
+        ],
+        [
+          "k i r e",
+          "chiri"
+        ]
+      ]
+    },
+    {
+      "case": "石埠的潮签",
+      "before": [
+        [
+          "round",
+          "hush"
+        ],
+        [
+          "hush",
+          "round"
+        ]
+      ],
+      "after": [
+        [
+          "round",
+          "hush"
+        ]
+      ],
+      "probes": [
+        {
+          "word": "p a l i",
+          "alternatives": [
+            "palu",
+            "palu"
+          ]
+        },
+        {
+          "word": "s i m a",
+          "alternatives": [
+            "shima",
+            "shima"
+          ]
+        },
+        {
+          "word": "n a s i",
+          "alternatives": [
+            "nasu",
+            "nashu"
+          ]
+        }
+      ],
+      "sealed": [
+        [
+          "m o s i",
+          "mosu"
+        ],
+        [
+          "s i r i",
+          "shiru"
+        ]
+      ]
+    },
+    {
+      "case": "雁湾的空页",
+      "before": [
+        [
+          "close",
+          "burst"
+        ],
+        [
+          "burst",
+          "close"
+        ]
+      ],
+      "after": [
+        [
+          "close",
+          "burst"
+        ],
+        [
+          "burst",
+          "close"
+        ]
+      ],
+      "probes": [
+        {
+          "word": "t o m",
+          "alternatives": [
+            "tson",
+            "tson"
+          ]
+        },
+        {
+          "word": "p o m",
+          "alternatives": [
+            "pon",
+            "pon"
+          ]
+        },
+        {
+          "word": "t i r",
+          "alternatives": [
+            "tsir",
+            "tsir"
+          ]
+        }
+      ],
+      "sealed": [
+        [
+          "t a k a m",
+          "tsakan"
+        ],
+        [
+          "l u m",
+          "lun"
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    "snapshot",
+    "digraph",
+    "single-token boundary"
+  ]
+}

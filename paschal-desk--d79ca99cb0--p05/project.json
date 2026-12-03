@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-d79ca99cb0-P05",
+  "slot": "P05",
+  "category": "C",
+  "owner": "/root/p05",
+  "project_path": "paschal-desk--d79ca99cb0--p05",
+  "inputs_outputs": "Explicit rite/calendar model and year → dates, weekday, calculational trace.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "节期考日 · Paschal Desk",
+  "core_mechanism": "将可移动教会节日和相对星期换算为儒略历与格里历的同一天。",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "node cli.cjs resolve 1325 julian ascension after mon",
+  "demo": "index.html",
+  "verified_source_commit": "5c74821caa3b04f9c5f3bd337788570060b125f4",
+  "preview": "evidence/desktop.png",
+  "review": "REVIEW.md",
+  "research_or_design": "README.md",
+  "iteration_log": "evidence/iterations.md",
+  "verification_summary": "从真实契据的节期写法算出日期，保存后可按日序回读。核对了 6,085 个历表年，并尝试篡改存档。"
+}

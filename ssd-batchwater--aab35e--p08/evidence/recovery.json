@@ -1,0 +1,195 @@
+[
+  {
+    "batch": "minute-0",
+    "diagnostics": [
+      {
+        "code": "UNCOVERED",
+        "bin": "stone",
+        "sample_ids": [],
+        "next_release_effective_at": "2026-09-01T00:11:00.000Z",
+        "next_available_at": "2026-09-01T00:12:00.000Z"
+      }
+    ],
+    "recovery": {
+      "at": "2026-09-01T00:15:00.000Z",
+      "meter_water": {
+        "exact": "1",
+        "display": "1.000"
+      },
+      "bins": [
+        {
+          "bin": "sand",
+          "sample_ids": [
+            "sand-2"
+          ]
+        },
+        {
+          "bin": "stone",
+          "sample_ids": [
+            "stone-d"
+          ]
+        }
+      ]
+    },
+    "meter_water": null
+  },
+  {
+    "batch": "minute-10",
+    "diagnostics": [
+      {
+        "code": "UNCOVERED",
+        "bin": "stone",
+        "sample_ids": [],
+        "next_release_effective_at": "2026-09-01T00:11:00.000Z",
+        "next_available_at": "2026-09-01T00:12:00.000Z"
+      }
+    ],
+    "recovery": {
+      "at": "2026-09-01T00:15:00.000Z",
+      "meter_water": {
+        "exact": "1",
+        "display": "1.000"
+      },
+      "bins": [
+        {
+          "bin": "sand",
+          "sample_ids": [
+            "sand-2"
+          ]
+        },
+        {
+          "bin": "stone",
+          "sample_ids": [
+            "stone-d"
+          ]
+        }
+      ]
+    },
+    "meter_water": null
+  },
+  {
+    "batch": "minute-11",
+    "diagnostics": [
+      {
+        "code": "STALE",
+        "bin": "sand",
+        "sample_ids": [
+          "old-sand"
+        ],
+        "next_release_effective_at": "2026-09-01T00:13:00.000Z",
+        "next_available_at": "2026-09-01T00:13:00.000Z"
+      },
+      {
+        "code": "CONFLICT",
+        "bin": "stone",
+        "sample_ids": [
+          "stone-a",
+          "stone-b"
+        ],
+        "next_release_effective_at": "2026-09-01T00:12:00.000Z",
+        "next_available_at": "2026-09-01T00:12:00.000Z"
+      }
+    ],
+    "recovery": {
+      "at": "2026-09-01T00:15:00.000Z",
+      "meter_water": {
+        "exact": "1",
+        "display": "1.000"
+      },
+      "bins": [
+        {
+          "bin": "sand",
+          "sample_ids": [
+            "sand-2"
+          ]
+        },
+        {
+          "bin": "stone",
+          "sample_ids": [
+            "stone-d"
+          ]
+        }
+      ]
+    },
+    "meter_water": null
+  },
+  {
+    "batch": "minute-12",
+    "diagnostics": [
+      {
+        "code": "STALE",
+        "bin": "sand",
+        "sample_ids": [
+          "old-sand"
+        ],
+        "next_release_effective_at": "2026-09-01T00:13:00.000Z",
+        "next_available_at": "2026-09-01T00:13:00.000Z"
+      }
+    ],
+    "recovery": {
+      "at": "2026-09-01T00:15:00.000Z",
+      "meter_water": {
+        "exact": "1",
+        "display": "1.000"
+      },
+      "bins": [
+        {
+          "bin": "sand",
+          "sample_ids": [
+            "sand-2"
+          ]
+        },
+        {
+          "bin": "stone",
+          "sample_ids": [
+            "stone-d"
+          ]
+        }
+      ]
+    },
+    "meter_water": null
+  },
+  {
+    "batch": "minute-13",
+    "diagnostics": [
+      {
+        "code": "NEGATIVE_WATER",
+        "excess": {
+          "exact": "6",
+          "display": "6.000"
+        }
+      }
+    ],
+    "recovery": {
+      "at": "2026-09-01T00:15:00.000Z",
+      "meter_water": {
+        "exact": "1",
+        "display": "1.000"
+      },
+      "bins": [
+        {
+          "bin": "sand",
+          "sample_ids": [
+            "sand-2"
+          ]
+        },
+        {
+          "bin": "stone",
+          "sample_ids": [
+            "stone-d"
+          ]
+        }
+      ]
+    },
+    "meter_water": null
+  },
+  {
+    "batch": "minute-15",
+    "diagnostics": [],
+    "recovery": null,
+    "meter_water": {
+      "exact": "1",
+      "display": "1.000"
+    }
+  }
+]

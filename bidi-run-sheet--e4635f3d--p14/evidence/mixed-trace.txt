@@ -1,0 +1,13 @@
+LINE 0 / P0 / scalars [0,11) / base=0
+    L  token     scalar   bidi  UTF-8       UTF-16     para->line  row:slot
+    4  U+1E900   U+1E900  R       6..10      4..6      1 -> 1   0:7
+X9 removed: none
+L1 paragraph -> line level (changed logical scalars):
+  L10 SP: 1 -> 0
+L2 initial order: 0 1 2 3 4 5 6 7 8 9 10    [L4 slot 4]
+  level >= 2  reverse slot ranges [6,8)
+    0 1 2 3 4 5 7 6 8 9 10    [L4 slot 4]
+  level >= 1  reverse slot ranges [2,10)
+    0 1 9 8 6 7 5 4 3 2 10    [L4 slot 7]
+FINAL visual -> logical: 0 1 9 8 6 7 5 4 3 2 10    [L4 slot 7]
+TOKENS left -> right: A | SP | U+05D1 | SP | 1 | 2 | SP | U+1E900 | U+05D1 | U+05D0 | SP

@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "depth_limit": 32,
+  "max_shortest_distance": 19,
+  "states": 6980,
+  "transitions_checked": 25746,
+  "disabled_attempts": 5607,
+  "states_at_depth_limit": 0,
+  "states_by_shortest_distance": {
+    "0": 1,
+    "1": 8,
+    "2": 34,
+    "3": 103,
+    "4": 245,
+    "5": 465,
+    "6": 714,
+    "7": 903,
+    "8": 961,
+    "9": 891,
+    "10": 758,
+    "11": 610,
+    "12": 465,
+    "13": 327,
+    "14": 213,
+    "15": 136,
+    "16": 81,
+    "17": 41,
+    "18": 19,
+    "19": 5
+  },
+  "converged_states_by_crash_and_decision": {
+    "-/ABORT": 324,
+    "-/COMMIT": 1,
+    "A/ABORT": 396,
+    "A/COMMIT": 2,
+    "B/ABORT": 396,
+    "B/COMMIT": 2,
+    "C/ABORT": 392,
+    "C/COMMIT": 2
+  }
+}

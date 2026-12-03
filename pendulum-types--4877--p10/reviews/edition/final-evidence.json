@@ -1,0 +1,62 @@
+{
+  "snapshot": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "default_crossings": [
+    {
+      "gesture": "Sway",
+      "events": 29,
+      "reported": 29,
+      "max_time_error_s": 1.3261873590408868e-06
+    },
+    {
+      "gesture": "Braid",
+      "events": 22,
+      "reported": 22,
+      "max_time_error_s": 2.6889516995254326e-05
+    },
+    {
+      "gesture": "Ravel",
+      "events": 22,
+      "reported": 22,
+      "max_time_error_s": 7.339400546868546e-06
+    }
+  ],
+  "default_registration_rows": 9,
+  "default_largest_gap_error_mm": 5.71745850663774e-09,
+  "default_largest_time_error_s": 3.33333360913457e-11,
+  "printed_connector_count": 6,
+  "default_mm_per_world": 26.93517024,
+  "gate_csv_events": 0,
+  "near_gate_csv_events": 27,
+  "short_svg_description": "Each of nine studies overprints a reference start in grey with one fixed phase variation in red. All studies share a 6-second window and paper scale. A connector joins corresponding points at their greatest sampled separation.",
+  "short_visible": "Window  0-6 s",
+  "periodic_csv_times": {
+    "-90": 5.375,
+    "0": 0.0,
+    "90": 0.625
+  },
+  "periodic_analytic_first_times": {
+    "-90": 0.375,
+    "0": 0,
+    "90": 0.125
+  },
+  "corrected_snapshot": "ec055007fc2bc35b13a9735be8deb92fa71e9c71",
+  "v4_periodic_csv_times": {
+    "-90": 0.375,
+    "0": 0.0,
+    "90": 0.125
+  },
+  "v4_extra_plus30_periodic_csv_times": {
+    "-90": 0.2916666667,
+    "0": 0.0,
+    "90": 0.04166666667
+  },
+  "v4_extra_plus30_expected_s": {
+    "-90": 0.2916666666666667,
+    "0": 0,
+    "90": 0.041666666666666664
+  },
+  "default_v3_v4_all_files_identical": true,
+  "v4_gate_count": 0,
+  "v4_near_count": 27,
+  "periodic_v3_v4_input_token": "D822065C"
+}

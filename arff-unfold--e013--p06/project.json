@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P06",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P06",
+  "title": "默认值账本",
+  "category": "C",
+  "owner": "/root/p06",
+  "core_mechanism": "解析属性词典与引用语义，分别统计零、名义首值与显式缺失",
+  "purpose": "数据整理者展开稀疏 ARFF 并核对缺值和隐含默认值",
+  "inputs_outputs": "ARFF → 完整 CSV 和属性数据字典/计数",
+  "summary": "展开稀疏属性，追踪默认、显式零与缺失值。",
+  "path": "arff-unfold--e013--p06",
+  "keywords": [
+    "arff-unfold",
+    "C"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B unfold.py examples/monitor.arff result",
+  "demo": "demo/monitor/dictionary.json",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P06/README.md",
+  "verified_revision": "04e44fdf408ca0d28693bdc874a473eebb5ae898",
+  "research": false,
+  "documented_demand": true
+}

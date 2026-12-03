@@ -1,0 +1,23 @@
+{
+  "title": "树轮错位复测单",
+  "category": "C",
+  "core_mechanism": "按物理树等权、排除整棵目标树的连续年对数差参考，固定年集双向扫描、冲突区间及逐棵删树敏感性复算",
+  "keywords": [
+    "dendrochronology",
+    "crossdating",
+    "leave-one-out",
+    "树轮",
+    "复测"
+  ],
+  "project_id": "20261202-b92052a88a-P08",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python3 ring_shift.py data/injected.csv --out results-first",
+  "demo": "demo/injected",
+  "review": "REVIEW.md",
+  "reviewed_commit": "37ef454f2f3472fec12fc7e0114cb89018d5e97e",
+  "independent_reviewers": [
+    "/root"
+  ]
+}

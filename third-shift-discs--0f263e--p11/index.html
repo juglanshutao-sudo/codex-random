@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Third Shift · Night Post</title><link rel="stylesheet" href="styles.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><div class="mast"><span class="brand"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M17 9L2 4l9 9-8-2 10 8-5-1 9 6m14-15 15-5-9 9 8-2-10 8 5-1-9 6" fill="currentColor"/><path d="M13 11l22-3 2 16-22 3Z" fill="#f5dfae" stroke="currentColor" stroke-width="2.5"/><path d="M14 12l12 6 9-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Night Post</span><span class="series">OPTICAL EDITIONS</span><a href="#paper">Paper editions <span aria-hidden="true">↓</span></a></div></header>
+<main>
+<section class="intro"><div><span class="eyebrow">A PHENAKISTISCOPE TRIPTYCH</span><h1>The Third Shift<span>.</span></h1></div><p>A letter goes out, takes a wrong turn, and comes home. Follow its red seal through three paper discs.</p></section>
+<nav class="chapters" aria-label="Select a disc"><button data-c="0"><b>I</b> Letterbox</button><button data-c="1"><b>II</b> Dead Letter Office</button><button data-c="2"><b>III</b> Window Closed</button></nav>
+<section class="apparatus" aria-label="Optical screening">
+<div class="platen"><div class="plate-top"><span id="plate-label">PLATE I</span><span>PRINT FACE</span></div><div class="wheel-holder"><svg id="disc" viewBox="-94 -94 188 188" role="img" aria-label="The mirrored physical disc with twelve radial poses"><defs><g id="geometry"></g></defs><use id="rotor" href="#geometry"/></svg><i class="gate" aria-hidden="true"></i></div><div class="plate-foot"><span id="phase-register"></span><span>Tap a picture to inspect</span></div></div>
+<div class="mirror"><div class="mirror-head"><span class="eyebrow">MIRROR WINDOW</span><span class="readout" id="counter"></span></div>
+<div class="mirror-scene"><svg id="view" role="img" aria-labelledby="pose-title" viewBox="0 0 160 148"><title id="pose-title"></title><use id="exposure" href="#geometry"/><g id="seal-trace" aria-hidden="true"></g></svg></div>
+<div class="scene-title"><h2 id="name"></h2><span id="translation" lang="zh"></span></div>
+<label class="pose-picker"><span>Jump to pose</span><select id="jump" aria-label="Jump to a pose"></select></label><span id="beat" hidden></span>
+<div class="transport"><button id="play"><span aria-hidden="true">▶</span> Play loop</button><button id="back" aria-label="Previous frame">←</button><button id="forward" aria-label="Next frame">→</button><select id="speed" aria-label="Playback speed"><option value="4">4 fps</option><option value="6" selected>6 fps</option><option value="9">9 fps</option></select></div>
+<div class="trace-control"><label><input id="trace-toggle" type="checkbox"> Trace the seal</label><span id="trace-status"></span></div>
+</div></section>
+<section class="sequence" aria-label="Frame selection"><div class="seq-head"><span class="eyebrow">EXPOSURE SEQUENCE</span><span>Select a frame</span></div><div id="frames"></div></section>
+<section class="paper" id="paper"><div><span class="eyebrow">FROM THE PRINT ROOM</span><h2>Paper editions</h2></div><div class="paper-copy"><p>Print a mirrored plate at actual size. Cut the twelve rim slits, mount the centre, and turn the printed face towards a mirror. Each A4 sheet includes a 50 mm scale check.</p><div class="downloads"><button id="print">Print disc I</button><a href="editions/plate-1.svg" download>Disc I ↓</a><a href="editions/plate-2.svg" download>Disc II ↓</a><a href="editions/plate-3.svg" download>Disc III ↓</a><a href="editions/contact.svg" target="_blank" rel="noopener">Contact sheet ↗</a></div></div></section>
+<footer><span>NIGHT POST</span><span>Space to play · ← → to step · 1–3 to change disc</span></footer>
+</main>
+<img id="print-sheet" alt="Selected mirrored A4 print plate"><script src="plates.js"></script><script src="screen.js"></script></body></html>

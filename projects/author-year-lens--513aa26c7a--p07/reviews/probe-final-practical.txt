@@ -1,0 +1,8 @@
+retained editor MISMATCH CLI ['Wu, Meer, et al. 2020', 'Wu, van Meer, et al. 2020'] PANDOC ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020']
+rounds [('add-author', ['author[1]'])]
+retained suffix MATCH CLI ['Wu et al. 2020a', 'Wu et al. 2020b'] PANDOC ['Wu et al. 2020a', 'Wu et al. 2020b']
+rounds [('year-suffix', ['issued.date-parts[0][0]', 'title', 'id'])]
+omitted editor MATCH CLI ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020'] PANDOC ['Wu, Jane Meer, et al. 2020', 'Wu, Jan van Meer, et al. 2020']
+rounds [('add-author', ['author[1]']), ('given-initials', ['author[1].given', 'author[1].family', 'author[1].literal', 'author[1].dropping-particle']), ('given-full', ['author[1].given', 'author[1].family', 'author[1].literal', 'author[1].dropping-particle'])]
+omitted suffix MATCH CLI ['Wu et al. 2020a', 'Wu et al. 2020b'] PANDOC ['Wu et al. 2020a', 'Wu et al. 2020b']
+rounds [('year-suffix', ['issued.date-parts[0][0]', 'title', 'id'])]

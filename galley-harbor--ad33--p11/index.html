@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efece1">
+<title>潮汐从灶台来 · 双声道拟音广播剧</title>
+<style>
+:root{--paper:#f3f0e5;--ink:#172d2b;--faint:#54625b;--line:#b9bcb0;--a:#91d5c4;--b:#f7a880;--serif:"Noto Serif CJK SC","Songti SC",STSong,serif;--sans:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}main{max-width:1100px;margin:auto;padding:46px 50px 42px}button,input,summary{font:inherit}button,summary{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #a44525;outline-offset:4px}header{border-top:3px solid var(--ink);padding:18px 0 24px}.sup,.time,.number,.duration,.flag,canvas{font-family:"IBM Plex Mono","Courier New",monospace;font-variant-numeric:tabular-nums}.sup{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;color:var(--faint)}.sup span:last-child{font-size:13px;letter-spacing:.03em}.headline{display:flex;align-items:end;justify-content:space-between;gap:30px;padding-top:19px}h1{font:600 clamp(38px,5.9vw,73px)/1.24 var(--serif);margin:0;letter-spacing:-.055em}header p{font-size:14px;margin:0 0 4px;max-width:260px;color:var(--faint)}
+.deck{background:#152e2c;color:#f5f0e2;padding:20px 25px 16px}.scope-head,.transport,.score-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.scope-head{font-size:13px}.flag{letter-spacing:.12em;font-size:12px}.time{font-size:24px;letter-spacing:-.05em}.duration{font-size:13px;color:#b6c8bc}.scope{height:147px;position:relative;margin:8px 0 0}canvas{width:100%;height:100%;display:block}.scope input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:crosshair;margin:0}.scope:focus-within{outline:2px solid var(--b)}.ticks{display:flex;justify-content:space-between;color:#b7c9bd;font:11px/1.5 "Courier New",monospace;margin-top:1px}.transport{border-top:1px solid #46615a;margin-top:15px;padding-top:13px;justify-content:flex-start;gap:16px}.transport button{background:var(--paper);color:var(--ink);border:0;padding:7px 20px;font-weight:700;min-width:94px;min-height:42px}.transport button:focus-visible{outline-color:var(--b)}#status{font-size:13px;color:#bdd1c4}.modebar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink)}.modebar button{padding:12px 5px;border:0;border-right:1px solid var(--ink);background:transparent;color:var(--ink);font-size:14px;font-weight:600}.modebar button:last-child{border:0}.modebar button[aria-pressed=true]{background:#d2e2d4;box-shadow:inset 0 -4px var(--ink)}.modebar button:hover{background:#dce5d9}.score-head{margin:24px 0 10px}h2{font:600 23px/1.4 var(--serif);margin:0}.score-head p{font-size:13px;margin:0;color:var(--faint)}.cues{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.cues button{background:transparent;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;min-height:44px}.cues button:hover{background:#e4e6d9}.mark{font:600 23px/1.1 var(--serif)}.number{font-size:13px}.notes{margin-top:22px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:11px 0}.notes summary{font-size:14px;font-weight:600}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--faint)}td:first-child{font-family:monospace;white-space:nowrap}.sources{font-size:13px;margin:12px 0 3px;color:var(--faint)}a{color:var(--ink)}.sources a{display:inline-block;margin:0 9px 3px 0}footer{margin-top:13px;color:var(--faint);font-size:11px}
+@media(max-width:700px){main{padding:22px 17px 28px}header{padding:12px 0 16px}.sup{font-size:10px}.sup span:last-child{font-size:11px}.headline{display:block;padding-top:15px}header p{margin:9px 0 0;max-width:none;font-size:13px}.deck{padding:12px 13px}.scope{height:116px}.time{font-size:20px}.modebar button{font-size:13px;padding:12px 1px}.score-head{align-items:baseline;margin-top:19px}.score-head p{font-size:11px}.cues{grid-template-columns:repeat(3,1fr)}.notes{margin-top:18px}.mark{font-size:21px}h2{font-size:20px}}
+</style>
+<main>
+<header><div class="sup"><span>双声道拟音广播剧</span><span>48 kHz&nbsp; / &nbsp;PCM 16</span></div>
+<div class="headline"><h1>潮汐从灶台来</h1><p>先独听一侧，再换到另一侧。留意两边都出现的六次手势。</p></div></header>
+<section aria-label="监听台">
+<div class="deck"><div class="scope-head"><span class="flag" id="modeTitle">双轨 · 立体声</span><span><strong class="time" id="clock">00:00</strong> <span class="duration">/ <span id="end">02:54</span></span></span></div>
+<div class="scope"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" aria-label="播放位置（秒）" min="0" max="174" step="0.05" value="0"></div>
+<div class="ticks" aria-hidden="true"><span>00:00</span><span id="mid">01:27</span><span id="last">02:54</span></div>
+<div class="transport"><button id="toggle" type="button">▶ 播放</button><span id="status" role="status">已就绪</span></div></div>
+<div class="modebar" role="group" aria-label="监听声场">
+<button type="button" data-mode="harbor" aria-pressed="false">独听左场</button><button type="button" data-mode="galley" aria-pressed="false">独听右场</button><button type="button" data-mode="duet" aria-pressed="true">立体合演</button><button type="button" data-mode="mono" aria-pressed="false">单声道</button></div></section>
+<section><div class="score-head"><h2>六个手势</h2><p>从锚点前三秒重听</p></div><div class="cues" id="cues"></div></section>
+<p class="sources"><a href="listen.html" id="openBlind">匿名对听六个手势 →</a> 同一段前后文，原位重听 A、B 与共享干声。</p>
+<details class="notes"><summary>展开演出谱与声部分解</summary><div class="tablewrap"><table><thead><tr><th>时间</th><th>左场 · 码头</th><th>右场 · 厨房</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="sources"><a href="audio/stems/shared.flac">共享干声 FLAC</a><a href="audio/stems/harbor-context.flac">左场环境 FLAC</a><a href="audio/stems/galley-context.flac">右场环境 FLAC</a><a href="audio/duet.wav">合演 WAV</a></div></details>
+<noscript><p>浏览器未运行脚本，可直接播放合演。</p><audio controls src="audio/duet.wav"></audio></noscript>
+</main>
+<script src="score.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const score = window.performanceScore;
+  if (!score) { $("status").textContent="演出谱未能载入，请检查旁边的 score.js"; $("toggle").disabled=true; return; }
+  const notice = msg => { if ($("status").textContent !== msg) $("status").textContent = msg; };
+  const stamp = t => String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
+  const titles={harbor:"左轨 · 独听",galley:"右轨 · 独听",duet:"双轨 · 立体声",mono:"折叠 · 单声道"};
+  const players={}, seek=$("seek"), canvas=$("wave"), ctx=canvas.getContext("2d");
+  let mode="duet", position=0, intent=false, token=0;
+  seek.max=score.seconds; $("end").textContent=$("last").textContent=stamp(score.seconds); $("mid").textContent=stamp(score.seconds/2);
+  function display() {
+    seek.value=position; seek.setAttribute("aria-valuetext",stamp(position));
+    $("clock").textContent=stamp(position); $("toggle").textContent=intent?"Ⅱ 暂停":"▶ 播放";
+    const w=canvas.clientWidth,h=canvas.clientHeight,r=window.devicePixelRatio||1;
+    if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);}
+    ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);
+    const line=(x1,y1,x2,y2,color)=>{ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
+    for(let i=0;i<=12;i++) line(w*i/12,0,w*i/12,h,"#28443e");
+    function strip(key,y,amplitude,color) {
+      const a=score.wave[key],count=a.length;
+      ctx.fillStyle=color;ctx.beginPath();
+      for(let i=0;i<count;i++){const x=i*w/(count-1),n=Math.min(1,Math.sqrt(a[i])*2.65)*amplitude; if(i===0)ctx.moveTo(x,y-n);else ctx.lineTo(x,y-n);}
+      for(let i=count-1;i>=0;i--){const n=Math.min(1,Math.sqrt(a[i])*2.65)*amplitude;ctx.lineTo(i*w/(count-1),y+n);}
+      ctx.closePath();ctx.fill();line(0,y,w,y,"#73988b");
+    }
+    if(mode==="mono") strip("mono",h*.54,h*.40,"#d0dcca");
+    else {strip("harbor",h*.3,h*.22,mode==="galley"?"#35534a":"#91d5c4");strip("galley",h*.77,h*.22,mode==="harbor"?"#514a3e":"#f7a880");}
+    for(const a of score.anchors){const x=w*a.at/score.seconds;line(x,0,x,7,"#f4efdb");}
+    const playX=Math.max(1,w*position/score.seconds);line(playX,0,playX,h,"#fff6d9");
+  }
+  function fail(msg){intent=false;notice(msg);display();}
+  async function start(id, version) {
+    try { await players[id].play(); }
+    catch (err) { if(id===mode&&version===token)fail("播放失败，请检查音频文件后重试"); }
+  }
+  function refresh(newTime,play) {
+    const a=players[mode],v=++token;
+    position=Math.max(0,Math.min(score.seconds,newTime));intent=play;
+    function ready() {
+      if(v!==token)return;
+      try {a.currentTime=position;} catch(err){fail("这个位置暂时无法读取");return;}
+      if(play){notice("播放中");start(mode,v);} else notice("已暂停");
+    }
+    if(a.error && play){
+      notice("重新载入中");
+      a.addEventListener("loadedmetadata",ready,{once:true});
+      a.load();
+    }
+    else if(a.error){fail("当前声部未能载入，请检查 audio 文件夹，再点播放");}
+    else if(a.readyState>=1)ready();
+    else {notice("载入中");a.addEventListener("loadedmetadata",ready,{once:true});}
+    display();
+  }
+  for(const id of Object.keys(titles)){
+    const a=new Audio();a.preload="metadata";a.src="audio/"+id+".wav";players[id]=a;
+    a.addEventListener("error",()=>{if(mode===id)fail("当前声部未能载入，请检查 audio 文件夹");});
+    a.addEventListener("ended",()=>{if(mode===id){position=score.seconds;intent=false;notice("播放完毕");display();}});
+  }
+  document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{
+    const next=btn.dataset.mode;if(next===mode)return;
+    const old=players[mode],at=intent&&!old.paused?old.currentTime:position,play=intent;
+    old.pause();mode=next;$("modeTitle").textContent=titles[mode];
+    document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    refresh(at,play);
+  }));
+  $("toggle").onclick=()=>{const a=players[mode];if(intent){const t=a.paused?position:a.currentTime;a.pause();refresh(t,false);}else refresh(position>=score.seconds-.01?0:position,true);};
+  seek.oninput=()=>refresh(Number(seek.value),intent);
+  $("openBlind").onclick=()=>{
+    let nearest=0;
+    score.anchors.forEach((item,i)=>{if(Math.abs(item.at-position)<Math.abs(score.anchors[nearest].at-position))nearest=i;});
+    $("openBlind").href="listen.html?cue="+(nearest+1);
+  };
+  for(const data of score.anchors){
+    const b=document.createElement("button"),s=document.createElement("span"),t=document.createElement("span");
+    b.type="button";s.className="mark";t.className="number";s.textContent=data.mark;t.textContent=stamp(data.at);
+    b.append(s,t);b.setAttribute("aria-label","重听"+data.mark+"，锚点 "+data.at+" 秒");b.onclick=()=>refresh(data.at-3,true);$("cues").append(b);
+    const row=document.createElement("tr");
+    for(const val of [data.at.toFixed(2)+" s",data.harbor,data.galley]){const cell=document.createElement("td");cell.textContent=val;row.append(cell);}
+    $("rows").append(row);
+  }
+  function animate(){const a=players[mode];if(intent&&!a.paused&&!a.seeking){position=a.currentTime;display();}requestAnimationFrame(animate);}
+  window.addEventListener("resize",display);display();requestAnimationFrame(animate);
+})();
+</script>
+</html>

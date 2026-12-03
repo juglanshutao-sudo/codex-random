@@ -1,0 +1,4 @@
+roles Writer Reader
+start first
+first: Writer -> Reader { red: second }
+second: Writer -> Reader { blue: end }

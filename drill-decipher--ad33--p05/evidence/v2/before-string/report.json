@@ -1,0 +1,105 @@
+{
+  "status": "unique_geometry",
+  "header_zero_means": "retained",
+  "declarations": [
+    {
+      "line": 2,
+      "key": "unit",
+      "value": "mm",
+      "command": "METRIC"
+    }
+  ],
+  "survivors": [
+    "G001"
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "unit": "mm",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "left",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C002",
+      "unit": "mm",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "left",
+      "group": "G002",
+      "passed": false,
+      "reasons": [
+        "参照 1：0.1 mm，偏差 0.9 mm 超公差 0.0000001 mm"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "kind": "distance",
+      "lines": [
+        7,
+        8
+      ],
+      "mm": "1",
+      "tolerance_mm": "0.0000001",
+      "source": "模拟毫米检具精度边界"
+    }
+  ],
+  "groups": {
+    "G001": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            8
+          ],
+          "mm": "1",
+          "tolerance_mm": "0.0000001",
+          "source": "模拟毫米检具精度边界",
+          "actual_mm": "1",
+          "error_mm": "0",
+          "passed": true
+        }
+      ],
+      "candidates": [
+        "C001"
+      ],
+      "passed": true,
+      "hole_count": 3,
+      "coords": "G001-holes.csv",
+      "svg": "G001.svg"
+    },
+    "G002": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            8
+          ],
+          "mm": "1",
+          "tolerance_mm": "0.0000001",
+          "source": "模拟毫米检具精度边界",
+          "actual_mm": "0.1",
+          "error_mm": "0.9",
+          "passed": false
+        }
+      ],
+      "candidates": [
+        "C002"
+      ],
+      "passed": false,
+      "hole_count": 3,
+      "coords": "G002-holes.csv",
+      "svg": "G002.svg"
+    }
+  }
+}

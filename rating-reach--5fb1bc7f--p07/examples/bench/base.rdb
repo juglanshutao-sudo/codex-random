@@ -1,0 +1,13 @@
+# Synthetic QA fixture; invented site
+# //STATION AGENCY="USGS " NUMBER="99999999"
+# //PARAMETER CODE="00060"
+# //RATING ID="bench" TYPE="STGQ"
+# //RATING_INDEP PARAMETER="Gage height (ft)"
+# //RATING_DEP PARAMETER="Discharge (ft^3/s)"
+INDEP	DEP	STOR
+16N	16N	1S
+1.00	10	*
+1.01	12	
+1.02	16	
+1.03	20	
+1.04	24	*

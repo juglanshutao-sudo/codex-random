@@ -1,0 +1,9 @@
+{
+  "goal": "Eq(Pair(List(Int), List(Bool)))",
+  "instances": [
+    {"id": "eqInt", "head": "Eq(Int)", "requires": []},
+    {"id": "eqBool", "head": "Eq(Bool)", "requires": []},
+    {"id": "eqList", "head": "Eq(List(?a))", "requires": ["Eq(?a)"]},
+    {"id": "eqPair", "head": "Eq(Pair(?a,?b))", "requires": ["Eq(?a)", "Eq(?b)"]}
+  ]
+}

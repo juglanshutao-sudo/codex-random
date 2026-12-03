@@ -1,0 +1,52 @@
+{
+  "slug": "corner-sight",
+  "title": "墙角那一格 · Corner Sight",
+  "category": "G",
+  "purpose": "关卡设计者要知道栅格游戏里的两个地板格能否相望，以及改动一块墙后哪个既有视线断言会失效。",
+  "action": "画墙，标出观察点和目标点，选擦角通行或擦角受阻两种边界约定，运行场景断言并点查首个遮挡格。",
+  "mechanism": "地板中心连线穿过格边时用整数交叉乘法比较两个方向上的下一交点；相等时产生同参数的擦角事件。开方格墙只阻断穿过格内的线，闭方格墙还阻断仅碰顶点的线，端点必须是地板。",
+  "io": "ASCII 方格地图、视线点对和预期布尔值 → 每对结果、按精确有理参数排序的穿格/擦角事件、同刻遮挡格集合、视野 SVG 和可供关卡测试的退出码。",
+  "related": [
+    "20261201-33f78d6c-P14 shadow-quorum--33f78d6c--p14 以直线上已占格阻隔棋子投票并结算连通区；本题实现任意斜率中心线的方格边界语义、设计断言和双向复验。",
+    "20261202-8fd9f3ac07-P16 stereofold--8fd9--p16 逐扫描线估计立体图视差约束；这里的输入是作者绘制的单层关卡与两个查询格。"
+  ],
+  "difficulties": [
+    "同行、同列、零长度和负斜率都必须遵守同一端点约定。",
+    "穿过格角时两个墙可能同时首次阻挡，单一先后次序会歪曲证据。"
+  ],
+  "unknown": "在含窄门、斜角、单格窗口的地图中，两种合法边界约定分别改变哪些关卡断言？",
+  "validation": [
+    "用独立的有理数线段/矩形裁剪遍历全部墙格，作为快速穿格遍历的对照。",
+    "穷举 3×3 的全部墙层和地板点对，对两种策略检查判定、端点互换对称、旋转与反射不变性。",
+    "给出斜线只碰一格墙角的分歧地图与直穿阻挡的双策略一致地图，逐步核读 SVG、JSON 和退出码。"
+  ],
+  "requirements": [
+    "两种明确边界约定均能用于任意整数格地图与多条断言。",
+    "输出第一组阻挡格与精确事件，即使同刻有多个也完整列出。",
+    "越界、墙上观察点和畸形地图给定位诊断；用户可以逐格修改输入并复跑。"
+  ],
+  "value": "把关卡描述中的“这里能不能看见那里”落实成可回归的断言，小改地图时可以指出哪面墙、哪处角点改变了结果。",
+  "refs": [
+    {
+      "title": "Amit Patel, Line drawing on a grid",
+      "url": "https://www.redblobgames.com/grids/line-drawing/",
+      "use": "比较网格遍历、超覆盖与穿角的不同规则。"
+    },
+    {
+      "title": "Adam Milazzo, Roguelike Vision Algorithms",
+      "url": "https://www.adammil.net/blog/v125_Roguelike_Vision_Algorithms.html",
+      "use": "借用关卡几何、柱子、墙角和视野对称的可观察案例。"
+    },
+    {
+      "title": "Albert Ford, Symmetric Shadowcasting",
+      "url": "https://www.albertford.com/shadowcasting/",
+      "use": "参考地板间可见的对称性与墙体形状选择，文中的菱形墙不充当方形墙裁判。"
+    }
+  ],
+  "backup": false,
+  "pool": "systems",
+  "slot": "P13",
+  "project_id": "20261202-c42c47b00d5e-P13",
+  "project_path": "corner-sight--c42c47--p13",
+  "owner": "/root/p13"
+}

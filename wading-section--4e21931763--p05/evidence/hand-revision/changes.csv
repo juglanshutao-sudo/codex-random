@@ -1,0 +1,5 @@
+station,kind,changed_inputs,changed_neighbors,source_line_before,bank_before,position_before,lower_before,upper_before,width_before,depth_before,method_before,v02_before,v06_before,v08_before,vmean_before,velocity_before,area_before,flow_before,note_before,source_line_after,bank_after,position_after,lower_after,upper_after,width_after,depth_after,method_after,v02_after,v06_after,v08_after,vmean_after,velocity_after,area_after,flow_after,note_after,flow_delta,width_effect,depth_effect,velocity_effect,membership_effect
+E,unchanged,[],[],5,left,0,0,1.5,1.5,0,dry,,,,,0,0,0,sloping bank,5,left,0,0,1.5,1.5,0,dry,,,,,0,0,0,sloping bank,0,0,0,0,0
+B,redistributed,[],"[""A""]",4,,3,1.5,4.5,3,2,0.2/0.8,1.2,,0.8,,1,6,6,,4,,3,1.5,4,2.5,2,0.2/0.8,1.2,,0.8,,1,5,5,,-1,-1,0,0,0
+A,input,"[""position""]",[],3,,6,4.5,7,2.5,1,0.6,,0.5,,,0.5,2.5,1.25,,3,,5,4,6.5,2.5,1,0.6,,0.5,,,0.5,2.5,1.25,,0,0,0,0,0
+W,redistributed,[],"[""A""]",2,right,8,7,8,1,1,wall,,,,-0.2,-0.2,1,-0.2,wall velocity estimate recorded on card,2,right,8,6.5,8,1.5,1,wall,,,,-0.2,-0.2,1.5,-0.3,wall velocity estimate recorded on card,-0.1,-0.1,-0,0,0

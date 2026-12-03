@@ -1,0 +1,13 @@
+{
+  "seed": 879003, "replicates": 40, "train_slots": 1800, "test_days": 300,
+  "shelf": {"capacity": 8, "slots": 14, "leftover": [0.45, 0.65], "lost": [3, 4]},
+  "regimes": [
+    {"name": "A_to_B", "prob": [0.49, 0.29, 0.95, 0.05], "exposure": [0.5, 0.3, 0.2]},
+    {"name": "B_to_A", "prob": [0.49, 0.29, 0.05, 0.95], "exposure": [0.5, 0.3, 0.2]},
+    {"name": "no_switch", "prob": [0.49, 0.29, 0, 0], "exposure": [0.5, 0.3, 0.2]},
+    {"name": "rare_B_only", "prob": [0.49, 0.29, 0.95, 0.05], "exposure": [0.799, 0.2, 0.001]},
+    {"name": "both_only", "prob": [0.49, 0.29, 0.95, 0.05], "exposure": [1, 0, 0]},
+    {"name": "confounded", "prob": [0.49, 0.29, 0.05, 0.95], "exposure": [0.5, 0.3, 0.2],
+     "training_primary_by_state": {"A": [0.15, 0.25], "B": [0.03, 0.75]}}
+  ]
+}

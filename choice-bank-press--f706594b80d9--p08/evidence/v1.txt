@@ -1,0 +1,66 @@
+Environment: 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
+lxml (6, 1, 1, 0); libxml2 (2, 14, 6)
+
+$ python press.py convert examples/field-notes.gift -o $WORK/bank.zip
+Packaged 4 items → $WORK/bank.zip
+exit 0
+
+$ python press.py review examples/field-notes.gift $WORK/bank.zip -o $WORK/review.csv
+Verified 4 items and 27 responses → $WORK/review.csv
+exit 0
+
+$ python press.py review examples/field-notes.gift $WORK/bank.zip --responses -o $WORK/scores.csv
+Verified 4 items and 27 responses → $WORK/scores.csv
+exit 0
+Byte-equivalent to examples/field-notes.zip SHA-256 bac11df36fba854c1292de0207dbffaaabb0e5fd651bdef414a0f14c10d27a9b
+Byte-equivalent to examples/review.csv SHA-256 952b69fd9970d04959a92c9490acfb6eb97b3fc61b19d3309be8cabf423646d4
+Byte-equivalent to evidence/responses.csv SHA-256 e129092959573b730c94ad1924b25ca6e0296ee829405fb2c7bbc6bcb113ef6e
+
+$ python tools/schema_check.py --cache /tmp/20261202-f706594b80d9-P08/cache $WORK/bank.zip
+Compiled 10 SHA-256-verified official schema documents
+VALID items/ITEM_0001.xml c2ecee95234b5effdda9354b5724ea249dcca7c36b2b61c77d9df5985e7f9a1b
+VALID items/ITEM_0002.xml 999cd174ddc2f7e91f0ef612a93d77f3b6d9c863d59da5b5ebd2cbd350e547c1
+VALID items/ITEM_0003.xml bd72414056601edc55f739b382ec1d80ab579c801937f8f01771d8f67faa69e4
+VALID items/ITEM_0004.xml f31ce708d0298db48339f3077b33bbf6f8ce7c358754fa32a99558120c7e876a
+REJECTED negative control (missing required item identifier)
+exit 0
+
+$ python tools/upstream_check.py ../../source-probes/P08/moodle-fixture.txt
+4 Moodle 4.5 source items, 26 responses match hand-scored tables; feedback and duplicate titles checked
+5 other upstream blocks explicitly rejected
+  line 2, column 22: essay or empty answer block
+  line 2, column 28: rich markup or embedded files need manual conversion
+  line 2, column 62: text after answers (missing-word form) is unsupported
+  line 2, column 42: matching or short-answer questions are unsupported
+  line 4, column 70: text after answers (missing-word form) is unsupported
+exit 0
+
+$ python -m unittest discover -s tests -v
+test_atomic_failure_and_repair (test_press.PressTests.test_atomic_failure_and_repair) ... ok
+test_comment_inside_multiline_question (test_press.PressTests.test_comment_inside_multiline_question) ... ok
+test_demo_reproducible (test_press.PressTests.test_demo_reproducible) ... ok
+test_escapes_multiline_xml_and_duplicate_titles (test_press.PressTests.test_escapes_multiline_xml_and_duplicate_titles) ... ok
+test_feedback_visibility (test_press.PressTests.test_feedback_visibility) ... ok
+test_plain_html_character_data (test_press.PressTests.test_plain_html_character_data) ... ok
+test_source_oracle_all_scores (test_press.PressTests.test_source_oracle_all_scores) ... ok
+test_syntax_locations (test_press.PressTests.test_syntax_locations) ... ok
+test_tampered_score_does_not_publish_review (test_press.PressTests.test_tampered_score_does_not_publish_review) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.154s
+
+OK
+exit 0
+
+$ python press.py convert examples/repair.gift -o $WORK/bank.zip
+examples/repair.gift: line 3, column 55: numerical questions are unsupported
+exit 2
+Previous bank SHA-256 unchanged bac11df36fba854c1292de0207dbffaaabb0e5fd651bdef414a0f14c10d27a9b
+
+$ python press.py convert examples/repaired.gift -o $WORK/bank.zip
+Packaged 2 items → $WORK/bank.zip
+exit 0
+
+$ python press.py review examples/repaired.gift $WORK/bank.zip -o $WORK/after-repair.csv
+Verified 2 items and 6 responses → $WORK/after-repair.csv
+exit 0

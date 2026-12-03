@@ -1,0 +1,49 @@
+{"label": "after hoop 1 / fresh player red C4", "score": "01 / 2", "strokes": "03", "note": "第 2 门 F4 → F3。蓝球在 E5，两步内可借黄球 F5。", "control": "选择一颗活球\n\n两步内的活球可以碰。碰球后，再分送蓝球和被借球。\n\nR\n红球C4\n活 · 距离远\nY\n黄球F5\n可碰 →\nK\n黑球H3\n活 · 距离远", "focused": "BODY"}
+{"label": "course 1 win / chosen route", "score": "02 / 2", "strokes": "06", "note": "蓝球停在 F3，以 6 杆连过全部 2 门。球谱保留了每次分送的落点。", "control": "本场通关\n\n蓝球连续过了 2 道门，共用 6 杆。\n\n前往河岸折返 →复盘接应球", "focused": "BODY"}
+final replay: 6 / 6　过门 2 · F4 → F3
+
+已过 2 门 · 续击 0 次
+
+BF3 主球
+RC4 活
+YI5 活
+KH3 活
+{"label": "course 2 adverse red C6", "score": "01 / 2", "strokes": "03", "note": "回合停在 E5，已过 1 门。E5 两步内没有可借活球，未到入口 F4。", "control": "本回合断连\n\n首个断连原因 · E5 两步内没有可借活球，未到入口 F4。\n\n复盘接应球\n\n撤销一杆可回到断连前，重新选择路线。", "focused": "BODY"}
+{"label": "undo x2", "score": "00 / 2", "strokes": "01", "note": "第 1 门 D5 → E5。蓝球在 C5 贴住红球，从这里分送两球。", "control": "分送两颗球\n\n点草场虚线圈或下拉框选落点。蓝球走 1 格，红球走 1 或 3 格，方向限横纵。\n\nB蓝球落点\n请选择\nC4\nD5\nC6\nB5\nR红球落点\n请选择\nC4\nD5\nC6\nB5\nC2\nF5\n\n场上正在选蓝球落点\n\n击出贴球杆 →", "focused": "undo"}
+{"label": "course 2 recovered", "score": "02 / 2", "strokes": "06", "note": "蓝球停在 F3，以 6 杆连过全部 2 门。球谱保留了每次分送的落点。", "control": "本场通关\n\n蓝球连续过了 2 道门，共用 6 杆。\n\n前往长堤巡回 →复盘接应球", "focused": "BODY"}
+{"label": "reload", "score": "02 / 2", "strokes": "06", "note": "蓝球停在 F3，以 6 杆连过全部 2 门。球谱保留了每次分送的落点。", "control": "本场通关\n\n蓝球连续过了 2 道门，共用 6 杆。\n\n前往长堤巡回 →复盘接应球", "focused": "BODY"}
+AX opening: - region "草场和球位":
+  - heading "长堤巡回" [level=2]
+  - text: 第 1 / 4 门 D6 → E6 当前球门 后续球门 可选目标
+  - region "四球球位":
+    - list:
+      - listitem: B 蓝球 A6 主球
+      - listitem: R 红球 B6 活球 · 可碰
+      - listitem: Y 黄球 D5 活球
+      - listitem: K 黑球 H3 活球
+  - text: 球场笔记
+  - paragraph: 四道门折回场心。利用中场的黄球接力，提早为北侧球门安排引球。
+- region "选择一颗活球":
+  - text: 本杆行动
+  - strong: 开球 × 1
+  - heading "选择一颗活球" [level=2]
+  - paragraph: 两步内的活球可以碰。碰球后，再分送蓝球和被借球。
+  - button "R 红球B6 可碰 →":
+    - text: R 红球
+    - emphasis: B6
+    - text: 可碰 →
+  - button "Y 黄球D5 活 · 距离远" [disabled]:
+    - text: Y 黄球
+    - emphasis: D5
+    - text: 活 · 距离远
+  - button "K 黑球H3 活 · 距离远" [disabled]:
+    - text: K 黑球
+    - emphasis: H3
+    - text: 活 · 距离远
+  - button "↶ 撤销" [disabled]
+  - button "交棒"
+  - status
+  - heading "本场球门" [level=3]
+  - text: 01 D6 → E6 当前 02 F5 → G5 随后 03 G3 → F3 随后 04 D3 → D4 随后
+manual end from split and undo: recovered
+{"label": "course 3 chosen 4-hoop break", "score": "04 / 4", "strokes": "16", "note": "蓝球停在 D4，以 16 杆连过全部 4 门。球谱保留了每次分送的落点。", "control": "巡回赛全通\n\n蓝球连续过了 4 道门，共用 16 杆。\n\n复盘接应球", "focused": "BODY"}

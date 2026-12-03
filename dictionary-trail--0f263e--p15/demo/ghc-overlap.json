@@ -1,0 +1,18 @@
+{
+  "format": "dictionary-trail/1",
+  "policy": "strict",
+  "choices": {},
+  "limits": {
+    "depth": 24,
+    "nodes": 512
+  },
+  "tree": {
+    "path": "root",
+    "goal": "C(Int,Bool)",
+    "matches": [
+      "fixedFirst",
+      "fixedSecond"
+    ],
+    "status": "ambiguous"
+  }
+}

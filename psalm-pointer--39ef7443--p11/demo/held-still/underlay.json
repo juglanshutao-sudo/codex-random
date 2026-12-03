@@ -1,0 +1,131 @@
+{
+  "format": 3,
+  "verse": {
+    "title": "A held light",
+    "mediant": "The *light re-*turns.",
+    "termination": "and we *hold *still *light.",
+    "locks": []
+  },
+  "tone": {
+    "name": "River single cadence",
+    "intonation": [
+      "f",
+      "gh"
+    ],
+    "tenor": "h",
+    "mediant": {
+      "preparation": [],
+      "accents": [
+        [
+          "ih",
+          "i h",
+          "i i h"
+        ]
+      ]
+    },
+    "termination": {
+      "preparation": [
+        "g"
+      ],
+      "accents": [
+        [
+          "hf",
+          "h f",
+          "h g f"
+        ]
+      ]
+    }
+  },
+  "choices": [
+    1,
+    2
+  ],
+  "underlay": {
+    "mediant": [
+      {
+        "i": 1,
+        "word": 1,
+        "text": "The",
+        "stress": 0,
+        "role": "intonation",
+        "notes": "f",
+        "lock": null
+      },
+      {
+        "i": 2,
+        "word": 2,
+        "text": "light",
+        "stress": 2,
+        "role": "intonation",
+        "notes": "gh",
+        "lock": null
+      },
+      {
+        "i": 3,
+        "word": 3,
+        "text": "re",
+        "stress": 0,
+        "role": "tenor",
+        "notes": "h",
+        "lock": null
+      },
+      {
+        "i": 4,
+        "word": 3,
+        "text": "turns.",
+        "stress": 2,
+        "role": "accent",
+        "notes": "ih",
+        "lock": null
+      }
+    ],
+    "termination": [
+      {
+        "i": 1,
+        "word": 1,
+        "text": "and",
+        "stress": 0,
+        "role": "tenor",
+        "notes": "h",
+        "lock": null
+      },
+      {
+        "i": 2,
+        "word": 2,
+        "text": "we",
+        "stress": 0,
+        "role": "tenor",
+        "notes": "h",
+        "lock": null
+      },
+      {
+        "i": 3,
+        "word": 3,
+        "text": "hold",
+        "stress": 2,
+        "role": "preparation",
+        "notes": "g",
+        "lock": null
+      },
+      {
+        "i": 4,
+        "word": 4,
+        "text": "still",
+        "stress": 2,
+        "role": "accent",
+        "notes": "h",
+        "lock": null
+      },
+      {
+        "i": 5,
+        "word": 5,
+        "text": "light.",
+        "stress": 2,
+        "role": "tail",
+        "notes": "f",
+        "lock": null
+      }
+    ]
+  },
+  "revisions": []
+}

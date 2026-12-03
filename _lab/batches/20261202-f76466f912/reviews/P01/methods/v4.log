@@ -1,0 +1,11 @@
+present () result 1
+present ('all_pair_certificates',) result rejected
+present ('design_breakdown_number',) result rejected
+present ('most_vulnerable_pairs',) result rejected
+present ('all_pair_certificates', 'design_breakdown_number') result rejected
+present ('all_pair_certificates', 'most_vulnerable_pairs') result rejected
+present ('design_breakdown_number', 'most_vulnerable_pairs') result rejected
+present ('all_pair_certificates', 'design_breakdown_number', 'most_vulnerable_pairs') result 15
+True rejected
+1.0 rejected
+'1' rejected

@@ -1,0 +1,5 @@
+{"geometry":{"zones":2,"capacity":3,"max_open":1},"ops":[
+  {"op":"write","key":"A","value":0},{"op":"write","key":"B","value":1},{"op":"write","key":"C","value":2},
+  {"op":"write","key":"D","value":3},{"op":"write","key":"E","value":4},{"op":"write","key":"F","value":5},
+  {"op":"trim","key":"A"},{"op":"clean","zone":0},{"op":"read","key":"C"}
+]}

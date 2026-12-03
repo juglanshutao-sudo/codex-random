@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P11",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P11",
+  "title": "最后一枚零钱",
+  "category": "A",
+  "owner": "/root/p11",
+  "core_mechanism": "有限终止事件钟控制触地声、空间定位与桌面余响，安排三幕间的静止与重现",
+  "purpose": "听众在三种桌面听三枚旋币依次趋密和停止",
+  "inputs_outputs": "事件谱与表面参数 → 原创立体声录音和可核分轨",
+  "summary": "听三种桌面的旋币由稀疏撞击走向密集擦边和静止。",
+  "path": "last-small-change--e013--p11",
+  "keywords": [
+    "last-small-change",
+    "A"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "ffplay -nodisp -autoexit audio/last-small-change.flac",
+  "demo": "audio/last-small-change.flac",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P11/README.md",
+  "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+  "research": false,
+  "documented_demand": false
+}

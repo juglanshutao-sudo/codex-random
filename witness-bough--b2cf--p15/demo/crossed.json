@@ -1,0 +1,160 @@
+{
+  "model": "unrooted, unordered, symmetric unit changes; equal site weights",
+  "witnesses": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "sites": [
+    {
+      "id": "渡口",
+      "cells": [
+        "浦",
+        "浦",
+        "津",
+        "津"
+      ],
+      "alphabet": [
+        "津",
+        "浦"
+      ]
+    },
+    {
+      "id": "灯色",
+      "cells": [
+        "白",
+        "青",
+        "白",
+        "青"
+      ],
+      "alphabet": [
+        "白",
+        "青"
+      ]
+    }
+  ],
+  "tree_count": 3,
+  "best_score": 3,
+  "optimal": [
+    "T001",
+    "T002"
+  ],
+  "strict": [],
+  "splits": [
+    {
+      "id": "S01",
+      "left": [
+        "A",
+        "B"
+      ],
+      "right": [
+        "C",
+        "D"
+      ],
+      "optimum_count": 1,
+      "site_margins": [
+        1,
+        -1
+      ]
+    },
+    {
+      "id": "S02",
+      "left": [
+        "A",
+        "C"
+      ],
+      "right": [
+        "B",
+        "D"
+      ],
+      "optimum_count": 1,
+      "site_margins": [
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "S03",
+      "left": [
+        "A",
+        "D"
+      ],
+      "right": [
+        "B",
+        "C"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    }
+  ],
+  "leave_one_out": [
+    {
+      "omitted": "渡口",
+      "score": 1,
+      "trees": [
+        "T002"
+      ],
+      "strict": [
+        "S02"
+      ],
+      "lost": [],
+      "gained": [
+        "S02"
+      ]
+    },
+    {
+      "omitted": "灯色",
+      "score": 1,
+      "trees": [
+        "T001"
+      ],
+      "strict": [
+        "S01"
+      ],
+      "lost": [],
+      "gained": [
+        "S01"
+      ]
+    }
+  ],
+  "trees": [
+    {
+      "id": "T001",
+      "newick": "('A','B',('C','D'));",
+      "score": 3,
+      "site_costs": [
+        1,
+        2
+      ],
+      "splits": [
+        "S01"
+      ]
+    },
+    {
+      "id": "T002",
+      "newick": "('A',('B','D'),'C');",
+      "score": 3,
+      "site_costs": [
+        2,
+        1
+      ],
+      "splits": [
+        "S02"
+      ]
+    },
+    {
+      "id": "T003",
+      "newick": "('A',('B','C'),'D');",
+      "score": 4,
+      "site_costs": [
+        2,
+        2
+      ],
+      "splits": [
+        "S03"
+      ]
+    }
+  ],
+  "input_sha256": "4e7e601dbc11c9ee53daa48ea785342b00885f258fe72dc345405ab22b6af7a2"
+}

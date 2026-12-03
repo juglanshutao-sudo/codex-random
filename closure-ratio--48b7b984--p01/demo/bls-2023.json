@@ -1,0 +1,235 @@
+{
+  "pair": [
+    "food_home",
+    "food_away"
+  ],
+  "samples": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5"
+  ],
+  "row_scales": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "relative_span_tolerance": "1E-12",
+  "log_base": "e",
+  "ddof": 1,
+  "raw_pearson": {
+    "value": 0.9917858060246494,
+    "status": "defined"
+  },
+  "scaled_raw_pearson": {
+    "value": 0.9917858060246494,
+    "status": "defined"
+  },
+  "raw_log_difference_vlr": 0.06911934058547503,
+  "views": [
+    {
+      "keep": [
+        "food_home",
+        "food_away",
+        "housing",
+        "transportation"
+      ],
+      "pearson": {
+        "value": -0.9814000815293079,
+        "status": "defined"
+      },
+      "vlr": 0.06911934058547503,
+      "rows": [
+        {
+          "sample": "Q1",
+          "denominator": "24138",
+          "percent": {
+            "food_home": "15.35752754992129",
+            "food_away": "6.508409975971497",
+            "housing": "57.76369210373685",
+            "transportation": "20.37037037037037"
+          }
+        },
+        {
+          "sample": "Q2",
+          "denominator": "33566",
+          "percent": {
+            "food_home": "13.94268009295120",
+            "food_away": "7.212655663468986",
+            "housing": "55.58005124232855",
+            "transportation": "23.26461300125127"
+          }
+        },
+        {
+          "sample": "Q3",
+          "denominator": "43573",
+          "percent": {
+            "food_home": "13.21001537649462",
+            "food_away": "7.422027402290409",
+            "housing": "52.03681178711587",
+            "transportation": "27.33114543409910"
+          }
+        },
+        {
+          "sample": "Q4",
+          "denominator": "55415",
+          "percent": {
+            "food_home": "12.48217991518542",
+            "food_away": "8.360552197058558",
+            "housing": "50.43941171163042",
+            "transportation": "28.71785617612560"
+          }
+        },
+        {
+          "sample": "Q5",
+          "denominator": "86171",
+          "percent": {
+            "food_home": "10.67412470552738",
+            "food_away": "9.048287707001195",
+            "housing": "50.94173213726196",
+            "transportation": "29.33585545020947"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": -0.9814000815293079,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.06911934058547503,
+      "vlr_minus_raw": 0.0
+    },
+    {
+      "keep": [
+        "food_home",
+        "food_away",
+        "transportation"
+      ],
+      "pearson": {
+        "value": -0.8052072120968705,
+        "status": "defined"
+      },
+      "vlr": 0.06911934058547503,
+      "rows": [
+        {
+          "sample": "Q1",
+          "denominator": "10195",
+          "percent": {
+            "food_home": "36.36096125551741",
+            "food_away": "15.40951446787641",
+            "transportation": "48.22952427660618"
+          }
+        },
+        {
+          "sample": "Q2",
+          "denominator": "14910",
+          "percent": {
+            "food_home": "31.38832997987928",
+            "food_away": "16.23742454728370",
+            "transportation": "52.37424547283702"
+          }
+        },
+        {
+          "sample": "Q3",
+          "denominator": "20899",
+          "percent": {
+            "food_home": "27.54198765491172",
+            "food_away": "15.47442461361788",
+            "transportation": "56.98358773147041"
+          }
+        },
+        {
+          "sample": "Q4",
+          "denominator": "27464",
+          "percent": {
+            "food_home": "25.18569764054763",
+            "food_away": "16.86935624817943",
+            "transportation": "57.94494611127294"
+          }
+        },
+        {
+          "sample": "Q5",
+          "denominator": "42274",
+          "percent": {
+            "food_home": "21.75805459620571",
+            "food_away": "18.44396082698585",
+            "transportation": "59.79798457680844"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": -0.8052072120968705,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.06911934058547503,
+      "vlr_minus_raw": 0.0
+    },
+    {
+      "keep": [
+        "food_home",
+        "food_away",
+        "housing"
+      ],
+      "pearson": {
+        "value": -0.9215695124047164,
+        "status": "defined"
+      },
+      "vlr": 0.06911934058547503,
+      "rows": [
+        {
+          "sample": "Q1",
+          "denominator": "19221",
+          "percent": {
+            "food_home": "19.28619738827324",
+            "food_away": "8.173352062847927",
+            "housing": "72.54045054887883"
+          }
+        },
+        {
+          "sample": "Q2",
+          "denominator": "25757",
+          "percent": {
+            "food_home": "18.16981791357689",
+            "food_away": "9.399386574523431",
+            "housing": "72.43079551189968"
+          }
+        },
+        {
+          "sample": "Q3",
+          "denominator": "31664",
+          "percent": {
+            "food_home": "18.17837291561395",
+            "food_away": "10.21349166245579",
+            "housing": "71.60813542193027"
+          }
+        },
+        {
+          "sample": "Q4",
+          "denominator": "39501",
+          "percent": {
+            "food_home": "17.51094908989646",
+            "food_away": "11.72881699197489",
+            "housing": "70.76023391812865"
+          }
+        },
+        {
+          "sample": "Q5",
+          "denominator": "60892",
+          "percent": {
+            "food_home": "15.10543256913880",
+            "food_away": "12.80463771924062",
+            "housing": "72.08992971162057"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": -0.9215695124047164,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.06911934058547503,
+      "vlr_minus_raw": 0.0
+    }
+  ]
+}

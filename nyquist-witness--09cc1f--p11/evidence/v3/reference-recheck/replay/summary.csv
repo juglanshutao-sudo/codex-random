@@ -1,0 +1,5 @@
+method,gain,budget,evaluations,p,w,z_raw,z_est,status,boundary_omega,open_axis_omega,max_step,min_sample,min_chord,turns_raw,reference_z,reference_status,outcome,contour
+fixed,1.0,48,48,0,0,0,0,stable,,,0.02405985780668746,0.9683149793889051,0.9683149793889051,6.166724876779646e-18,0,counted,correct,gain-00-fixed.csv
+anchored_static,1.0,48,48,0,0,0,0,stable,,,0.02405985780668746,0.9683149793889051,0.9683149793889051,6.166724876779646e-18,0,counted,correct,gain-00-anchored_static.csv
+unanchored_adaptive,1.0,48,48,0,0,0,0,stable,,,0.024059857806687502,0.9683149793889051,0.9683149793889051,1.1170852793578799e-17,0,counted,correct,gain-00-unanchored_adaptive.csv
+adaptive,1.0,48,48,0,0,0,0,stable,,,0.024059857806687502,0.9683149793889051,0.9683149793889051,1.1170852793578799e-17,0,counted,correct,gain-00-adaptive.csv

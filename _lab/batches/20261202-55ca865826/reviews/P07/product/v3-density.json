@@ -1,0 +1,110 @@
+{
+  "oracle": [
+    {
+      "seconds": 0.167,
+      "peak_rss_kib": 59132,
+      "source": "synthetic-bridges.bag",
+      "detail": "full",
+      "block": 3,
+      "regions": 348,
+      "nodes": 1748,
+      "output_bytes": 767648
+    },
+    {
+      "seconds": 0.327,
+      "peak_rss_kib": 58776,
+      "source": "synthetic-bridges.bag",
+      "detail": "regions",
+      "block": 1,
+      "regions": 348,
+      "nodes": 1748,
+      "output_bytes": 60823
+    },
+    {
+      "seconds": 0.088,
+      "peak_rss_kib": 58924,
+      "source": "synthetic-bridges.bag",
+      "detail": "runs",
+      "block": 7,
+      "regions": 348,
+      "nodes": 1748,
+      "output_bytes": 137496
+    },
+    {
+      "seconds": 0.073,
+      "peak_rss_kib": 58948,
+      "source": "synthetic-bridges.bag",
+      "detail": "runs",
+      "block": 31,
+      "regions": 348,
+      "nodes": 1748,
+      "output_bytes": 137496
+    }
+  ],
+  "dense": [
+    {
+      "seconds": 0.08,
+      "peak_rss_kib": 59540,
+      "source": "synthetic-256x1024.bag",
+      "detail": "regions",
+      "block": 16,
+      "regions": 1,
+      "nodes": 262144,
+      "output_bytes": 16322
+    },
+    {
+      "seconds": 0.378,
+      "peak_rss_kib": 59796,
+      "source": "synthetic-4096x1024.bag",
+      "detail": "regions",
+      "block": 16,
+      "regions": 1,
+      "nodes": 4194304,
+      "output_bytes": 16336
+    }
+  ],
+  "noaa_fixed": [
+    {
+      "seconds": 2.88,
+      "peak_rss_kib": 177628,
+      "source": "D00158_MB_4m_MLLW_1of11.bag",
+      "detail": "V2 full",
+      "block": 16,
+      "regions": 9,
+      "nodes": 175668,
+      "output_bytes": 84248913
+    },
+    {
+      "seconds": 2.423,
+      "peak_rss_kib": 60244,
+      "source": "D00158_MB_4m_MLLW_1of11.bag",
+      "detail": "full",
+      "block": 16,
+      "regions": 9,
+      "nodes": 175668,
+      "output_bytes": 84248913
+    },
+    {
+      "seconds": 0.324,
+      "peak_rss_kib": 60156,
+      "source": "D00158_MB_4m_MLLW_1of11.bag",
+      "detail": "runs",
+      "block": 16,
+      "regions": 9,
+      "nodes": 175668,
+      "output_bytes": 120568
+    },
+    {
+      "seconds": 0.312,
+      "peak_rss_kib": 60280,
+      "source": "D00158_MB_4m_MLLW_1of11.bag",
+      "detail": "regions",
+      "block": 16,
+      "regions": 9,
+      "nodes": 175668,
+      "output_bytes": 17677
+    }
+  ],
+  "noaa_full_equivalence": "all six V2/V3 outputs byte-identical at threshold 0",
+  "method": "Each scan ran in a fresh Linux process; ru_maxrss includes imported Python libraries and SQLite. Wall time includes native reads and all output writes."
+}

@@ -1,0 +1,985 @@
+{
+  "duet": {
+    "all_stable_deposits": 8,
+    "burn_boards": 4,
+    "simultaneous_cases": 0,
+    "distinct_trace_orders": 0,
+    "all_legal_words": 2,
+    "melody_matches": 1,
+    "shortest_length": 2,
+    "solutions": [
+      "AB"
+    ],
+    "explored_prefixes": 4,
+    "wrong_terminal_example": [],
+    "sample_turns": [
+      {
+        "site": "A",
+        "loss": 1,
+        "fires": [
+          1,
+          0
+        ],
+        "trace": [
+          "A"
+        ],
+        "board": [
+          0,
+          1
+        ]
+      },
+      {
+        "site": "B",
+        "loss": 1,
+        "fires": [
+          0,
+          1
+        ],
+        "trace": [
+          "B"
+        ],
+        "board": [
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "bridge": {
+    "all_stable_deposits": 54,
+    "burn_boards": 18,
+    "simultaneous_cases": 3,
+    "distinct_trace_orders": 3,
+    "all_legal_words": 12,
+    "melody_matches": 2,
+    "shortest_length": 4,
+    "solutions": [
+      "ABCB",
+      "ACBB"
+    ],
+    "explored_prefixes": 11,
+    "wrong_terminal_example": [],
+    "sample_turns": [
+      {
+        "site": "A",
+        "loss": 1,
+        "fires": [
+          1,
+          0,
+          0
+        ],
+        "trace": [
+          "A"
+        ],
+        "board": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "site": "B",
+        "loss": 1,
+        "fires": [
+          0,
+          1,
+          1
+        ],
+        "trace": [
+          "B",
+          "C"
+        ],
+        "board": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "site": "C",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "site": "B",
+        "loss": 2,
+        "fires": [
+          1,
+          2,
+          1
+        ],
+        "trace": [
+          "B",
+          "A",
+          "C",
+          "B"
+        ],
+        "board": [
+          2,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "counter": {
+    "all_stable_deposits": 324,
+    "burn_boards": 81,
+    "simultaneous_cases": 26,
+    "distinct_trace_orders": 26,
+    "all_legal_words": 360,
+    "melody_matches": 4,
+    "shortest_length": 5,
+    "solutions": [
+      "CBDDA"
+    ],
+    "explored_prefixes": 21,
+    "wrong_terminal_example": [
+      [
+        "CBAAB",
+        [
+          1,
+          0,
+          2,
+          2
+        ]
+      ]
+    ],
+    "sample_turns": [
+      {
+        "site": "C",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "site": "B",
+        "loss": 4,
+        "fires": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "trace": [
+          "B",
+          "A",
+          "C",
+          "D",
+          "B",
+          "C",
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        "board": [
+          2,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "site": "D",
+        "loss": 1,
+        "fires": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "trace": [
+          "D"
+        ],
+        "board": [
+          2,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "site": "D",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "site": "A",
+        "loss": 2,
+        "fires": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "trace": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "board": [
+          2,
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "vigil": {
+    "all_stable_deposits": 1620,
+    "burn_boards": 324,
+    "simultaneous_cases": 147,
+    "distinct_trace_orders": 147,
+    "all_legal_words": 2790,
+    "melody_matches": 18,
+    "shortest_length": 6,
+    "solutions": [
+      "CAAEDC"
+    ],
+    "explored_prefixes": 117,
+    "wrong_terminal_example": [
+      [
+        "BAACCD",
+        [
+          2,
+          2,
+          3,
+          1,
+          0
+        ]
+      ]
+    ],
+    "sample_turns": [
+      {
+        "site": "C",
+        "loss": 4,
+        "fires": [
+          2,
+          3,
+          3,
+          3,
+          2
+        ],
+        "trace": [
+          "C",
+          "B",
+          "A",
+          "E",
+          "D",
+          "C",
+          "B",
+          "A",
+          "D",
+          "E",
+          "C",
+          "B",
+          "D"
+        ],
+        "board": [
+          2,
+          1,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "site": "A",
+        "loss": 1,
+        "fires": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [
+          "A"
+        ],
+        "board": [
+          0,
+          2,
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "site": "A",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          1,
+          2,
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "site": "E",
+        "loss": 2,
+        "fires": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trace": [
+          "E",
+          "C",
+          "B",
+          "A",
+          "D"
+        ],
+        "board": [
+          0,
+          2,
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "site": "D",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          0,
+          2,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "site": "C",
+        "loss": 1,
+        "fires": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "trace": [
+          "C",
+          "B",
+          "E",
+          "D"
+        ],
+        "board": [
+          2,
+          1,
+          3,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "embers": {
+    "all_stable_deposits": 1620,
+    "burn_boards": 324,
+    "simultaneous_cases": 147,
+    "distinct_trace_orders": 147,
+    "all_legal_words": 20,
+    "melody_matches": 2,
+    "shortest_length": 4,
+    "solutions": [
+      "EEEB"
+    ],
+    "explored_prefixes": 26,
+    "wrong_terminal_example": [],
+    "sample_turns": [
+      {
+        "site": "E",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          2,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "site": "E",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          2,
+          1,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "site": "E",
+        "loss": 1,
+        "fires": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "trace": [
+          "E"
+        ],
+        "board": [
+          2,
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "site": "B",
+        "loss": 0,
+        "fires": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": [],
+        "board": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "gate_off_wins": [
+      "EEEB",
+      "EEED"
+    ],
+    "inventory_routes": [
+      {
+        "word": "EEEB",
+        "board": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "goal_match": 1,
+        "burn": {
+          "recurrent": true,
+          "layers": [
+            [
+              "A"
+            ],
+            [
+              "B"
+            ],
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "E"
+            ]
+          ],
+          "blocked": []
+        },
+        "status": "won"
+      },
+      {
+        "word": "EEED",
+        "board": [
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "goal_match": 2,
+        "burn": {
+          "recurrent": false,
+          "layers": [
+            [
+              "A"
+            ]
+          ],
+          "blocked": [
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "status": "lost"
+      }
+    ],
+    "exhaustive_words": [
+      {
+        "word": "BDEE",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "BEDE",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "BEED",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "BEEE",
+        "board": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "melody_ok": false,
+        "stock_ok": true,
+        "recurrent": true
+      },
+      {
+        "word": "DBEE",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "DEBE",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "DEEB",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "DEEE",
+        "board": [
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "melody_ok": false,
+        "stock_ok": true,
+        "recurrent": false
+      },
+      {
+        "word": "EBDE",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "EBED",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "EBEE",
+        "board": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "melody_ok": false,
+        "stock_ok": true,
+        "recurrent": true
+      },
+      {
+        "word": "EDBE",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "EDEB",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "EDEE",
+        "board": [
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "melody_ok": false,
+        "stock_ok": true,
+        "recurrent": false
+      },
+      {
+        "word": "EEBD",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "EEBE",
+        "board": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "melody_ok": false,
+        "stock_ok": true,
+        "recurrent": true
+      },
+      {
+        "word": "EEDB",
+        "board": [
+          2,
+          2,
+          1,
+          1,
+          2
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "melody_ok": false,
+        "stock_ok": false,
+        "recurrent": true
+      },
+      {
+        "word": "EEDE",
+        "board": [
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "melody_ok": false,
+        "stock_ok": true,
+        "recurrent": false
+      },
+      {
+        "word": "EEEB",
+        "board": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "melody_ok": true,
+        "stock_ok": true,
+        "recurrent": true
+      },
+      {
+        "word": "EEED",
+        "board": [
+          2,
+          1,
+          2,
+          2,
+          0
+        ],
+        "melody": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "melody_ok": true,
+        "stock_ok": true,
+        "recurrent": false
+      }
+    ]
+  }
+}

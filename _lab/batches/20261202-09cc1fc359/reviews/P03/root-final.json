@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root",
+  "commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "tree": "f34c1b53a61fe28c606bd76dc4bc19135ee3a051",
+  "success": true,
+  "checks": [
+    {
+      "cmd": "reviews/independent_oracles.py 3",
+      "exit": 0,
+      "output": "200 trials x 128 complete paths x 7 suffixes, maximum error 0\n"
+    },
+    {
+      "cmd": "-m unittest discover",
+      "exit": 0,
+      "output": "...............\n----------------------------------------------------------------------\nRan 15 tests in 1.605s\n\nOK\n"
+    },
+    {
+      "cmd": "audit_results.py results/full",
+      "exit": 0,
+      "output": "{\n  \"raw_rows\": 32768,\n  \"policy_evaluations\": 131072,\n  \"performance_rows\": 128,\n  \"pair_rows\": 192,\n  \"histogram_nonzero_bins\": 3292,\n  \"primary_contrasts\": 8,\n  \"verified_verdict\": \"supported\"\n}\n"
+    }
+  ]
+}

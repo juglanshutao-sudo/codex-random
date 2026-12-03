@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "边码纪年",
+  "project_id": "20261202-39ef7443-P08",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P08",
+  "category": "C",
+  "purpose": "帮助胶片档案员为未标注的胶片约束可能的片基制造年份",
+  "core_mechanism": "在明确限定的厂商片基编码表上枚举周期复用的符号组合，与独立日期证据求交集，区分制造日期和拍摄日期",
+  "user_action": "逐项录入边码、片幅与取得年代限制，查看证据和未消歧年份",
+  "input_output": "卷件边码及出处 → 每元素候选年份、证据出处及歧义清单",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "5246d52c93e456b38dc033d219e9d609f6a43af0",
+  "owner": "/root/p08",
+  "path": "edge-year--39ef7443--p08",
+  "run": "python edge_year.py examples/border.json",
+  "demo": "evidence/border.txt",
+  "review": "docs/reviews/archivist-final.md",
+  "keywords": [
+    "edge-year",
+    "边码纪年"
+  ]
+}

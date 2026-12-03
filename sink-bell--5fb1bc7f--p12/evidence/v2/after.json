@@ -1,0 +1,92 @@
+{
+  "cli": {
+    "attempts": [
+      {
+        "path": "book.json",
+        "exit": 2,
+        "bytes_preserved": true,
+        "book_reopens": true
+      },
+      {
+        "path": "symlink.json",
+        "exit": 2,
+        "bytes_preserved": true,
+        "book_reopens": true
+      },
+      {
+        "path": "hardlink.json",
+        "exit": 2,
+        "bytes_preserved": true,
+        "book_reopens": true
+      }
+    ],
+    "distinct_export": true
+  },
+  "keyboard": {
+    "coins": [
+      {
+        "turn": 1,
+        "input": "C",
+        "focus": "C"
+      },
+      {
+        "turn": 2,
+        "input": "A",
+        "focus": "A"
+      },
+      {
+        "turn": 3,
+        "input": "A",
+        "focus": "B"
+      },
+      {
+        "turn": 4,
+        "input": "E",
+        "focus": "E"
+      },
+      {
+        "turn": 5,
+        "input": "D",
+        "focus": "E"
+      },
+      {
+        "turn": 6,
+        "input": "C",
+        "focus": "restart"
+      }
+    ],
+    "map": [
+      {
+        "turn": 1,
+        "input": "C",
+        "focus": "C"
+      },
+      {
+        "turn": 2,
+        "input": "A",
+        "focus": "A"
+      },
+      {
+        "turn": 3,
+        "input": "A",
+        "focus": "B"
+      },
+      {
+        "turn": 4,
+        "input": "E",
+        "focus": "E"
+      },
+      {
+        "turn": 5,
+        "input": "D",
+        "focus": "E"
+      },
+      {
+        "turn": 6,
+        "input": "C",
+        "focus": "restart"
+      }
+    ],
+    "loss_focus": "undo"
+  }
+}

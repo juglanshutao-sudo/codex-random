@@ -1,0 +1,163 @@
+{
+  "station": "DEMO-17",
+  "device": "ArchiveBench",
+  "start": "2026-12-02T10:59:59.998000",
+  "trigger": "2026-12-02T11:00:00.002000",
+  "start_minus_trigger_us": -4000,
+  "timemult_us": "2",
+  "tolerance_us": "1",
+  "rates": [
+    {
+      "hz": "1000",
+      "end_sample": 4
+    },
+    {
+      "hz": "500",
+      "end_sample": 7
+    }
+  ],
+  "boundaries": [
+    {
+      "from_segment": 1,
+      "last_sample": 4,
+      "last_inferred_us": "3000",
+      "next_sample": 5,
+      "next_inferred_us": "5000",
+      "last_observations": [
+        {
+          "line": 4,
+          "stamp_state": "recorded",
+          "recorded_us": "3000",
+          "residual_us": "0",
+          "flags": []
+        }
+      ],
+      "next_observations": [
+        {
+          "line": 5,
+          "stamp_state": "recorded",
+          "recorded_us": "5006",
+          "residual_us": "6",
+          "flags": [
+            "residual_exceeds"
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_ranges": [],
+  "flags": {
+    "residual_exceeds": 1
+  },
+  "comparable": 7,
+  "first_excess": {
+    "line": 5,
+    "sample": 5,
+    "segment": 2,
+    "tick": 2503,
+    "stamp_state": "recorded",
+    "inferred_us": "5000",
+    "recorded_us": "5006",
+    "residual_us": "6",
+    "inferred_trigger_us": "1000",
+    "recorded_trigger_us": "1006",
+    "flags": [
+      "residual_exceeds"
+    ]
+  },
+  "rows": [
+    {
+      "line": 1,
+      "sample": 1,
+      "segment": 1,
+      "tick": 0,
+      "stamp_state": "recorded",
+      "inferred_us": "0",
+      "recorded_us": "0",
+      "residual_us": "0",
+      "inferred_trigger_us": "-4000",
+      "recorded_trigger_us": "-4000",
+      "flags": []
+    },
+    {
+      "line": 2,
+      "sample": 2,
+      "segment": 1,
+      "tick": 500,
+      "stamp_state": "recorded",
+      "inferred_us": "1000",
+      "recorded_us": "1000",
+      "residual_us": "0",
+      "inferred_trigger_us": "-3000",
+      "recorded_trigger_us": "-3000",
+      "flags": []
+    },
+    {
+      "line": 3,
+      "sample": 3,
+      "segment": 1,
+      "tick": 1000,
+      "stamp_state": "recorded",
+      "inferred_us": "2000",
+      "recorded_us": "2000",
+      "residual_us": "0",
+      "inferred_trigger_us": "-2000",
+      "recorded_trigger_us": "-2000",
+      "flags": []
+    },
+    {
+      "line": 4,
+      "sample": 4,
+      "segment": 1,
+      "tick": 1500,
+      "stamp_state": "recorded",
+      "inferred_us": "3000",
+      "recorded_us": "3000",
+      "residual_us": "0",
+      "inferred_trigger_us": "-1000",
+      "recorded_trigger_us": "-1000",
+      "flags": []
+    },
+    {
+      "line": 5,
+      "sample": 5,
+      "segment": 2,
+      "tick": 2503,
+      "stamp_state": "recorded",
+      "inferred_us": "5000",
+      "recorded_us": "5006",
+      "residual_us": "6",
+      "inferred_trigger_us": "1000",
+      "recorded_trigger_us": "1006",
+      "flags": [
+        "residual_exceeds"
+      ]
+    },
+    {
+      "line": 6,
+      "sample": 6,
+      "segment": 2,
+      "tick": 3500,
+      "stamp_state": "recorded",
+      "inferred_us": "7000",
+      "recorded_us": "7000",
+      "residual_us": "0",
+      "inferred_trigger_us": "3000",
+      "recorded_trigger_us": "3000",
+      "flags": []
+    },
+    {
+      "line": 7,
+      "sample": 7,
+      "segment": 2,
+      "tick": 4500,
+      "stamp_state": "recorded",
+      "inferred_us": "9000",
+      "recorded_us": "9000",
+      "residual_us": "0",
+      "inferred_trigger_us": "5000",
+      "recorded_trigger_us": "5000",
+      "flags": []
+    }
+  ]
+}

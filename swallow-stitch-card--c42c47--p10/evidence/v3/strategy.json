@@ -1,0 +1,53 @@
+[
+  {
+    "card": "feather",
+    "solvable_fork_states": 1,
+    "candidates": 2,
+    "losing_candidates": 0,
+    "immediate_traps": 0,
+    "delayed_traps": 0,
+    "first_delayed_example": null
+  },
+  {
+    "card": "eaves",
+    "solvable_fork_states": 32,
+    "candidates": 68,
+    "losing_candidates": 20,
+    "immediate_traps": 7,
+    "delayed_traps": 13,
+    "first_delayed_example": {
+      "prefix": [
+        1,
+        2,
+        8
+      ],
+      "next": 7,
+      "following": [
+        2,
+        5,
+        4
+      ]
+    }
+  },
+  {
+    "card": "return",
+    "solvable_fork_states": 1707,
+    "candidates": 3598,
+    "losing_candidates": 832,
+    "immediate_traps": 108,
+    "delayed_traps": 724,
+    "first_delayed_example": {
+      "prefix": [
+        1,
+        2,
+        13,
+        14
+      ],
+      "next": 12,
+      "following": [
+        13,
+        11
+      ]
+    }
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "source": "D00158_MB_4m_MLLW_1of11.bag",
+  "sha256": "4c70dc81e736d4046fd42ca63869d36027095dae94bb683f957468ba2851fbf9",
+  "metadata": {
+    "file_identifier": "ca196d5e-a9c0-4a18-92e6-9ac829cfbc1f",
+    "survey": "Project: M-H712-FH-11; Survey: D00158",
+    "references": [
+      "PROJCS[\"UTM-18N-Nad83\",GEOGCS[\"North_American_Datum_1983\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"NA83\",6378137,298.2572220960422,AUTHORITY[\"\",\"NA83\"]],TOWGS84[0,0,0,0,0,0,0]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree (supplier to define representation)\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]]]",
+      "VERT_CS[\"MLLW\", VERT_DATUM[\"MLLW\", 2000]]"
+    ],
+    "vertical_reference": "VERT_CS[\"MLLW\", VERT_DATUM[\"MLLW\", 2000]]",
+    "vertical_unit": "metre (BAG elevation/uncertainty convention)",
+    "uncertainty_type": "productUncert",
+    "use_constraints": [
+      "This dataset is not a standalone navigational product"
+    ],
+    "horizontal_crs": "UTM-18N-Nad83",
+    "axis_unit": "metre",
+    "xml_northeast_center_discrepancy": [
+      4.0,
+      4.0
+    ],
+    "warnings": [
+      "Northeast XML corner disagrees with dimensions and spacing. Using southwest center and grid spacing."
+    ]
+  },
+  "options": {
+    "layer": "all",
+    "bbox": null,
+    "threshold": null
+  },
+  "fine_grids_available": 0,
+  "index": "0-based native HDF5; row increases north, column east",
+  "coverage": {
+    "effective_depth_area": 2810688.0,
+    "effective_paired_area": 2810688.0,
+    "pair_fraction_of_depth_area": 1.0,
+    "unit": "metre squared",
+    "policy": "Selected node centers, full half-spacing supports clipped to their parent cell. Any refinement suppresses its whole parent cell; holes stay empty. Totals cover selected layers only."
+  }
+}

@@ -1,0 +1,15 @@
+Over all 23 exchange outcomes: 345 pair-cuts checked vs 2944 subset component partitions; breakdown histogram [(1, 5), (2, 18)] robust actions 36/54
+Observation-level unbiased contrast least-squares oracle: 240 estimability checks; max variance error 9.237055564881302e-14
+presence 000 exit 0 Verified 1 treatment pair(s): disconnecting cuts and block-disjoint paths.
+presence 001 exit 1 verification failed: incomplete global report; missing design_breakdown_number, most_vulnerable_pairs
+presence 010 exit 1 verification failed: incomplete global report; missing all_pair_certificates, most_vulnerable_pairs
+presence 011 exit 1 verification failed: incomplete global report; missing most_vulnerable_pairs
+presence 100 exit 1 verification failed: incomplete global report; missing all_pair_certificates, design_breakdown_number
+presence 101 exit 1 verification failed: incomplete global report; missing design_breakdown_number
+presence 110 exit 1 verification failed: incomplete global report; missing all_pair_certificates
+presence 111 exit 0 Verified 15 treatment pair(s): disconnecting cuts and block-disjoint paths.
+incorrect all_pair_certificates exit 1 verification failed: pair coverage
+incorrect design_breakdown_number exit 1 verification failed: overall breakdown
+incorrect most_vulnerable_pairs exit 1 verification failed: weakest pairs
+corrupt member cut exit 1 verification failed: invalid cut
+corrupt selected path exit 1 verification failed: path endpoints

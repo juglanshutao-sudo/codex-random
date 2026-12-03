@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P02",
+  "slot": "P02",
+  "title": "分箱消失的误差",
+  "category": "F",
+  "owner": "/root/p02",
+  "purpose": "让概率预报研究者判断可靠性图能否发现同一分箱里的正负误校准。",
+  "main_user_action": "输入预测概率、验证次数与事件数，切换分箱宽度或固定边界，观察各箱内部贡献及抵消量。",
+  "core_mechanism": "对有理数概率分层表直接计算细粒度绝对误差和粗分箱 ECE，将两者差逐箱分解为 2 倍正负偏差较小方；对已校准有限样本用二项分布或重复模拟量化绝对值正偏。",
+  "inputs_outputs": "概率及频数 CSV、箱边或等频箱数、随机种子→逐箱抵消证书、重采样误差分布、校准图表与原始 Brier 分数。",
+  "keywords": [
+    "概率校准",
+    "可靠性图",
+    "分箱"
+  ],
+  "project_path": "projects/bin-cancellation--513aa26c7a--p02",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": true,
+  "run": "python -B run.py examples/cancellation.csv --width 0.1 --reps 250 --seed 602 --out reports/coarse",
+  "demo": "evidence/v2/one.png",
+  "review": "reviews/literature-final.md",
+  "checks": [
+    [
+      "verify.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P02.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "c32ae64418de798ba39027311c9b36c95871d86d",
+    "V3": "df6a99e8d26ea7a4a21312e94c50a6941f1c6f2c"
+  },
+  "review_reports": [
+    "reviews/literature-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
+  ],
+  "result": "把可靠性分箱中的正负误差抵消拆开核算。新分箱使示例的 99/1 改为 49/51，Brier 保持 1/8。",
+  "counts_toward_demand_quota": false
+}

@@ -1,0 +1,55 @@
+{
+  "reference_terms": 1024,
+  "aspect_ratio": 12.8,
+  "torque_nm": 0,
+  "tolerance_pct": 5.0,
+  "methods": {
+    "thin_strip": {
+      "J": {
+        "signed_error": 0.05178814832586398,
+        "status": "outside"
+      },
+      "twist": {
+        "signed_error": null,
+        "status": "undefined_zero_torque"
+      }
+    },
+    "green_eq10": {
+      "J": {
+        "signed_error": 2.0450400450400252e-05,
+        "status": "within"
+      },
+      "twist": {
+        "signed_error": null,
+        "status": "undefined_zero_torque"
+      }
+    },
+    "polar_area_moment": {
+      "J": {
+        "signed_error": 42.34418959250887,
+        "status": "outside"
+      },
+      "twist": {
+        "signed_error": null,
+        "status": "undefined_zero_torque"
+      }
+    }
+  },
+  "predictions": {
+    "thin_strip": {
+      "J_mm4": 42666.666666666664,
+      "stiffness_Nm_per_rad": 1109.3333333333333,
+      "twist_rad": 0.0
+    },
+    "green_eq10": {
+      "J_mm4": 40566.666666666664,
+      "stiffness_Nm_per_rad": 1054.7333333333333,
+      "twist_rad": 0.0
+    },
+    "polar_area_moment": {
+      "J_mm4": 1758293.3333333337,
+      "stiffness_Nm_per_rad": 45715.62666666668,
+      "twist_rad": 0.0
+    }
+  }
+}

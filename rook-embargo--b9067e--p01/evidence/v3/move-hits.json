@@ -1,0 +1,107 @@
+[
+  {
+    "board": "examples/move-before.board",
+    "n": 4,
+    "forbidden_cells": 6,
+    "row_degrees": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "column_degrees": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "rook_numbers": [
+      1,
+      6,
+      9,
+      2,
+      0
+    ],
+    "signed_terms": [
+      24,
+      -36,
+      18,
+      -2,
+      0
+    ],
+    "legal": 4,
+    "allowed_dp": 4,
+    "total": 24,
+    "legal_share": "1/6",
+    "hit_counts": [
+      4,
+      6,
+      12,
+      2,
+      0
+    ],
+    "minimum_violations": 0,
+    "delta_from_first": 0
+  },
+  {
+    "board": "examples/move-after.board",
+    "n": 4,
+    "forbidden_cells": 6,
+    "row_degrees": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "column_degrees": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "rook_numbers": [
+      1,
+      6,
+      10,
+      6,
+      1
+    ],
+    "signed_terms": [
+      24,
+      -36,
+      20,
+      -6,
+      1
+    ],
+    "legal": 3,
+    "allowed_dp": 3,
+    "total": 24,
+    "legal_share": "1/8",
+    "hit_counts": [
+      3,
+      10,
+      8,
+      2,
+      1
+    ],
+    "minimum_violations": 0,
+    "delta_from_first": -1,
+    "move_from_first": {
+      "released_cell": [
+        2,
+        4
+      ],
+      "newly_forbidden_cell": [
+        4,
+        2
+      ],
+      "background_legal": 4,
+      "using_released": 0,
+      "using_newly_forbidden": 1,
+      "using_both": 0,
+      "gained": 0,
+      "lost": 1,
+      "delta": -1
+    }
+  }
+]

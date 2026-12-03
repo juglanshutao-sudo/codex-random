@@ -1,0 +1,547 @@
+{
+  "greedy_trap": [
+    {
+      "order": [
+        "R",
+        "S",
+        "T",
+        "U"
+      ],
+      "stages_sqlite": [
+        4,
+        12,
+        18,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        12,
+        18,
+        18
+      ],
+      "objective": 30
+    },
+    {
+      "order": [
+        "R",
+        "S",
+        "U",
+        "T"
+      ],
+      "stages_sqlite": [
+        4,
+        12,
+        48,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        12,
+        48,
+        18
+      ],
+      "objective": 60
+    },
+    {
+      "order": [
+        "R",
+        "T",
+        "S",
+        "U"
+      ],
+      "stages_sqlite": [
+        4,
+        28,
+        18,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        28,
+        18,
+        18
+      ],
+      "objective": 46
+    },
+    {
+      "order": [
+        "R",
+        "T",
+        "U",
+        "S"
+      ],
+      "stages_sqlite": [
+        4,
+        28,
+        28,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        28,
+        28,
+        18
+      ],
+      "objective": 56
+    },
+    {
+      "order": [
+        "R",
+        "U",
+        "S",
+        "T"
+      ],
+      "stages_sqlite": [
+        4,
+        16,
+        48,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        16,
+        48,
+        18
+      ],
+      "objective": 64
+    },
+    {
+      "order": [
+        "R",
+        "U",
+        "T",
+        "S"
+      ],
+      "stages_sqlite": [
+        4,
+        16,
+        28,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        16,
+        28,
+        18
+      ],
+      "objective": 44
+    },
+    {
+      "order": [
+        "S",
+        "R",
+        "T",
+        "U"
+      ],
+      "stages_sqlite": [
+        17,
+        12,
+        18,
+        18
+      ],
+      "stages_materialized": [
+        17,
+        12,
+        18,
+        18
+      ],
+      "objective": 30
+    },
+    {
+      "order": [
+        "S",
+        "R",
+        "U",
+        "T"
+      ],
+      "stages_sqlite": [
+        17,
+        12,
+        48,
+        18
+      ],
+      "stages_materialized": [
+        17,
+        12,
+        48,
+        18
+      ],
+      "objective": 60
+    },
+    {
+      "order": [
+        "S",
+        "T",
+        "R",
+        "U"
+      ],
+      "stages_sqlite": [
+        17,
+        25,
+        18,
+        18
+      ],
+      "stages_materialized": [
+        17,
+        25,
+        18,
+        18
+      ],
+      "objective": 43
+    },
+    {
+      "order": [
+        "S",
+        "T",
+        "U",
+        "R"
+      ],
+      "stages_sqlite": [
+        17,
+        25,
+        25,
+        18
+      ],
+      "stages_materialized": [
+        17,
+        25,
+        25,
+        18
+      ],
+      "objective": 50
+    },
+    {
+      "order": [
+        "S",
+        "U",
+        "R",
+        "T"
+      ],
+      "stages_sqlite": [
+        17,
+        68,
+        48,
+        18
+      ],
+      "stages_materialized": [
+        17,
+        68,
+        48,
+        18
+      ],
+      "objective": 116
+    },
+    {
+      "order": [
+        "S",
+        "U",
+        "T",
+        "R"
+      ],
+      "stages_sqlite": [
+        17,
+        68,
+        25,
+        18
+      ],
+      "stages_materialized": [
+        17,
+        68,
+        25,
+        18
+      ],
+      "objective": 93
+    },
+    {
+      "order": [
+        "T",
+        "R",
+        "S",
+        "U"
+      ],
+      "stages_sqlite": [
+        7,
+        28,
+        18,
+        18
+      ],
+      "stages_materialized": [
+        7,
+        28,
+        18,
+        18
+      ],
+      "objective": 46
+    },
+    {
+      "order": [
+        "T",
+        "R",
+        "U",
+        "S"
+      ],
+      "stages_sqlite": [
+        7,
+        28,
+        28,
+        18
+      ],
+      "stages_materialized": [
+        7,
+        28,
+        28,
+        18
+      ],
+      "objective": 56
+    },
+    {
+      "order": [
+        "T",
+        "S",
+        "R",
+        "U"
+      ],
+      "stages_sqlite": [
+        7,
+        25,
+        18,
+        18
+      ],
+      "stages_materialized": [
+        7,
+        25,
+        18,
+        18
+      ],
+      "objective": 43
+    },
+    {
+      "order": [
+        "T",
+        "S",
+        "U",
+        "R"
+      ],
+      "stages_sqlite": [
+        7,
+        25,
+        25,
+        18
+      ],
+      "stages_materialized": [
+        7,
+        25,
+        25,
+        18
+      ],
+      "objective": 50
+    },
+    {
+      "order": [
+        "T",
+        "U",
+        "R",
+        "S"
+      ],
+      "stages_sqlite": [
+        7,
+        7,
+        28,
+        18
+      ],
+      "stages_materialized": [
+        7,
+        7,
+        28,
+        18
+      ],
+      "objective": 35
+    },
+    {
+      "order": [
+        "T",
+        "U",
+        "S",
+        "R"
+      ],
+      "stages_sqlite": [
+        7,
+        7,
+        25,
+        18
+      ],
+      "stages_materialized": [
+        7,
+        7,
+        25,
+        18
+      ],
+      "objective": 32
+    },
+    {
+      "order": [
+        "U",
+        "R",
+        "S",
+        "T"
+      ],
+      "stages_sqlite": [
+        4,
+        16,
+        48,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        16,
+        48,
+        18
+      ],
+      "objective": 64
+    },
+    {
+      "order": [
+        "U",
+        "R",
+        "T",
+        "S"
+      ],
+      "stages_sqlite": [
+        4,
+        16,
+        28,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        16,
+        28,
+        18
+      ],
+      "objective": 44
+    },
+    {
+      "order": [
+        "U",
+        "S",
+        "R",
+        "T"
+      ],
+      "stages_sqlite": [
+        4,
+        68,
+        48,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        68,
+        48,
+        18
+      ],
+      "objective": 116
+    },
+    {
+      "order": [
+        "U",
+        "S",
+        "T",
+        "R"
+      ],
+      "stages_sqlite": [
+        4,
+        68,
+        25,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        68,
+        25,
+        18
+      ],
+      "objective": 93
+    },
+    {
+      "order": [
+        "U",
+        "T",
+        "R",
+        "S"
+      ],
+      "stages_sqlite": [
+        4,
+        7,
+        28,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        7,
+        28,
+        18
+      ],
+      "objective": 35
+    },
+    {
+      "order": [
+        "U",
+        "T",
+        "S",
+        "R"
+      ],
+      "stages_sqlite": [
+        4,
+        7,
+        25,
+        18
+      ],
+      "stages_materialized": [
+        4,
+        7,
+        25,
+        18
+      ],
+      "objective": 32
+    }
+  ],
+  "skew_n": 5000,
+  "skew_plan": {
+    "objective": "sum_of_proper_intermediate_rows",
+    "plan": [
+      "R",
+      "T",
+      "S"
+    ],
+    "intermediate_total": 5000,
+    "intermediate_rows": [
+      5000
+    ],
+    "subsets": [
+      {
+        "tables": [
+          "R",
+          "S"
+        ],
+        "rows": 25000000,
+        "method": "shared_key_frequencies"
+      },
+      {
+        "tables": [
+          "R",
+          "T"
+        ],
+        "rows": 5000,
+        "method": "shared_key_frequencies"
+      },
+      {
+        "tables": [
+          "S",
+          "T"
+        ],
+        "rows": 5000,
+        "method": "shared_key_frequencies"
+      }
+    ]
+  }
+}

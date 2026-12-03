@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P12",
+  "title": "分规走几步",
+  "category": "D",
+  "core_mechanism": "由共用截面的宽度守恒、单侧斜面偏移与镜像互补求解两板纸样，逐一筛选刀具窄端净空，复核双向分规末步。",
+  "keywords": [
+    "燕尾榫",
+    "贯穿榫",
+    "分规",
+    "边半针",
+    "木工",
+    "配对实尺纸样",
+    "公差包络",
+    "紧松配合"
+  ],
+  "status": "已通过独立复验",
+  "version": "3.0.0",
+  "run": "python dovetail.py examples/drawer.json",
+  "demo": "demo/pair.pdf",
+  "stage_log": "STAGES.md",
+  "review": "reviews/README.md",
+  "verified_code_commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0",
+  "showcase": {
+    "outcome": "对不对称板样标出哪条榫边在何深度先变紧或变松，并按真实 PDF 截面检查误差包络。",
+    "evidence": "evidence/v3-fit.json",
+    "preview": "evidence/current-pages.webp",
+    "limit": "公差模型针对纸面几何，木材湿胀、锯切与实体试配未经实测。",
+    "exploratory": false,
+    "demand_supported": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "星历成对",
+  "category": "C",
+  "project_path": "epoch-pair--cc15d0bdd0--p08",
+  "purpose": "业余观测者核整多日卫星TLE档案",
+  "main_user_action": "读一或多份两行根数，导出给定时刻的有效同对象记录及拒收行号",
+  "core_mechanism": "定列逐行校验、卫星号交叉配对、两位年与分数历元比较，按as-of避免使用未来记录",
+  "distinct_from_related_projects": "minor-planet-desk读MPC观测，nmea-fixbook拼NMEA语句；均无TLE配对及历元选档",
+  "exploration": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P08/",
+  "run": "python epoch_pair.py examples/vallado.tle examples/damaged.tle --as-of 2000-06-28T00:00:00Z",
+  "demo": "evidence/v3-full.json",
+  "reviewed_commit": "099454aef3f5a5ca50f12a9855ab42f2641124e4",
+  "reviewers": [
+    "p03"
+  ],
+  "result": "从带损坏和重复的历史档案筛选指定历元前的有效 TLE。Vallado 验证档筛出 29 个对象，导出再开仍为 29 个，冲突记录可追到原始行。",
+  "supplementary_demos": [
+    [
+      "冲突与字段出处",
+      "evidence/v3-decisions.json"
+    ]
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "vat": "独立反例复验 • 24 cm²",
+  "profile": {
+    "id": "RAG-A/02",
+    "fiber_batch": "棉／亚麻练习浆 A02",
+    "additives": "无添加（练习条件）",
+    "press_dry": "相同毛毡、压干与调湿记录 P02"
+  },
+  "trial": {
+    "id": "T02",
+    "profile": "RAG-A/02",
+    "length_cm": 10,
+    "width_cm": 10,
+    "thickness_mm": 0.2,
+    "dry_g": 1
+  },
+  "stock": {
+    "id": "瓶 02",
+    "profile": "RAG-A/02",
+    "dry_g_per_ml": 0.008
+  },
+  "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 2,
+    "h": 2,
+    "width_cm": 4,
+    "height_cm": 6,
+    "check_x": {
+      "pixels": 1,
+      "length_cm": 2,
+      "tolerance_cm": 0
+    },
+    "check_y": {
+      "pixels": 1,
+      "length_cm": 3,
+      "tolerance_cm": 0
+    }
+  },
+  "leaves": [
+    {
+      "id": "A",
+      "mask": "masks/three.pbm",
+      "target_mm": 0.2,
+      "profile": "RAG-A/02",
+      "review": {
+        "by": "样例复核员",
+        "note": "边界纸孔与虫孔；文字已排除。"
+      },
+      "area_check": {
+        "method": "复验格数",
+        "cm2": 18,
+        "tolerance_cm2": 0
+      }
+    },
+    {
+      "id": "B",
+      "mask": "masks/three.pbm",
+      "target_mm": 0.2,
+      "profile": "RAG-A/02",
+      "review": {
+        "by": "样例复核员",
+        "note": "外框夹具已遮蔽；三孔分别核对。"
+      },
+      "area_check": {
+        "method": "复验格数",
+        "cm2": 18,
+        "tolerance_cm2": 0
+      }
+    }
+  ],
+  "layout_note": "反例声明两张叶不重叠。",
+  "balance": {
+    "id": "整槽质量对照",
+    "profile": "RAG-A/02",
+    "fed_dry_g": 1,
+    "recovered_dry_g": 0.8
+  }
+}

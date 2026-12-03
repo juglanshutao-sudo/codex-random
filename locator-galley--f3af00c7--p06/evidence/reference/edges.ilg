@@ -1,0 +1,30 @@
+This is makeindex, version 2.17 [TeX Live 2025/dev] (kpathsea + Thai support).
+Scanning input file edges.idx....
+!! Input index error (file = edges.idx, line = 2):
+   -- Extra `@' at position 19 of first argument.
+done (41 entries accepted, 1 rejected).
+Sorting entries....done (234 comparisons).
+Generating output file edges.ind....
+## Warning (input = edges.idx, line = 10; output = edges.ind, line = 9):
+   -- Unmatched range closing operator ).
+
+## Warning (input = edges.idx, line = 16; output = edges.ind, line = 14):
+   -- Range closing operator has an inconsistent encapsulator textbf.
+
+## Warning (input = edges.idx, line = 12; output = edges.ind, line = 18):
+   -- Extra range opening operator (.
+
+## Warning (input = edges.idx, line = 14; output = edges.ind, line = 18):
+   -- Unmatched range closing operator ).
+
+## Warning (input = edges.idx, line = 17; output = edges.ind, line = 32):
+   -- Conflicting entries: multiple encaps for the same page under same key.
+
+## Warning (input = edges.idx, line = 18; output = edges.ind, line = 32):
+   -- Conflicting entries: multiple encaps for the same page under same key.
+
+## Warning (input = edges.idx, line = 7; output = edges.ind, line = 36):
+   -- Unmatched range opening operator (.
+done (38 lines written, 7 warnings).
+Output written in edges.ind.
+Transcript written in edges.ilg.

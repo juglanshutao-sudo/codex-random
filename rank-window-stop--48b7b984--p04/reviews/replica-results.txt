@@ -1,0 +1,27 @@
+N=1: 1 permutations; 1 targets verified
+N=2: 2 permutations; 2 targets verified
+N=3: 6 permutations; 3 targets verified
+N=4: 24 permutations; 4 targets verified
+N=5: 120 permutations; 5 targets verified
+N=6: 720 permutations; 6 targets verified
+N=7: 5040 permutations; 7 targets verified
+N=8: 40320 permutations; 8 targets verified
+36 model pairs, 750 conditional cells, 204 record thresholds; exact agreement
+N 1 perms 1 exact gaps, k=1..N ['0']
+N 2 perms 2 exact gaps, k=1..N ['0', '0']
+n,k 3 1 optimal 1/2 best-record 1/2 paired [neither,record-only,opt-only,both] [3, 0, 0, 3]
+N 3 perms 6 exact gaps, k=1..N ['0', '0', '0']
+n,k 4 2 optimal 3/4 best-record 3/4 paired [neither,record-only,opt-only,both] [4, 2, 2, 16]
+n,k 4 3 optimal 23/24 best-record 11/12 paired [neither,record-only,opt-only,both] [1, 0, 1, 22]
+N 4 perms 24 exact gaps, k=1..N ['0', '0', '1/24', '0']
+n,k 5 2 optimal 7/10 best-record 41/60 paired [neither,record-only,opt-only,both] [32, 4, 6, 78]
+N 5 perms 120 exact gaps, k=1..N ['0', '1/60', '1/30', '1/24', '0']
+N 6 perms 720 exact gaps, k=1..N ['0', '1/30', '7/120', '1/18', '23/720', '0']
+N 7 perms 5040 exact gaps, k=1..N ['0', '1/35', '29/420', '8/105', '37/630', '17/720', '0']
+N 8 perms 40320 exact gaps, k=1..N ['0', '19/560', '1/16', '23/280', '269/3360', '127/2520', '719/40320', '0']
+total permutations 46233 reward cells 750 record thresholds 204
+matched author grid states.csv
+matched author grid thresholds.csv
+matched author grid paired.csv
+n5-optimal-only 逐时在第 4 张选中全局第 2 名，命中。 纪录在第 5 张选中全局第 5 名，失手。
+n5-record-only 逐时在第 4 张选中全局第 3 名，失手。 纪录在第 5 张选中全局第 2 名，命中。

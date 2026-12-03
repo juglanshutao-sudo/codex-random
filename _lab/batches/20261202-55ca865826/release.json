@@ -1,0 +1,222 @@
+{
+  "P01": {
+    "review_passed": true,
+    "revision": "d3f73ec48c3e4ab94d9bc4e4c6a0130188aff897",
+    "tree": "3e2c74770a31b2e2a5fc81c3149676e63da9a1cb",
+    "stage": "V3",
+    "roles": [
+      "literature",
+      "methods",
+      "reproduction"
+    ],
+    "result": "低限极稀少的反例重新模拟 6,000 轮；2,230 个单低限样本均给出非退化界。",
+    "limits": "按低限档单独估计需要报告限外生分配。区间可以很宽，拒发与涵盖分别计数。",
+    "gallery_demo": "demo/v2/groundwater/report.json",
+    "run": "python3 src/analyze.py demo/atrazine-june.csv --out june-report"
+  },
+  "P02": {
+    "review_passed": true,
+    "revision": "0e45a1b62a48eaf8bc943ada9202ca82abf40308",
+    "tree": "21154aa18357116d841a20649974aa0e090fad40",
+    "stage": "V3",
+    "roles": [
+      "literature",
+      "methods",
+      "reproduction"
+    ],
+    "result": "匹配误警门槛后 630 万对均值判定一致；中位数方法在五室和十室场景呈现不同方向的漏警差异。",
+    "limits": "实测流量计样本没有实验室偏移真值；模拟率随噪声、规模和校准方案改变。",
+    "gallery_demo": "evidence/v3/robust/differences.csv",
+    "run": "python3 consensus.py demo/mattingly/meter3082.csv --scale 30"
+  },
+  "P03": {
+    "review_passed": true,
+    "revision": "14faafd61a93ba2150bf0ee3743f139ad8f0fb1f",
+    "tree": "9f84d34a32936c82b6677b84da1e67f74317a9ba",
+    "stage": "V3",
+    "roles": [
+      "literature",
+      "methods",
+      "reproduction"
+    ],
+    "result": "精确卷积核对中等相关条件下的 24 格；事后挑最低件使目标达成率由 95.39% 降至 78.19%。",
+    "limits": "达成率限已声明的批内相关、取整和设备偏差模型；独立批数由采样设计决定。",
+    "gallery_demo": "demo/v3/selection-calibration.png",
+    "run": "python3 wilks.py plan --batches 60"
+  },
+  "P04": {
+    "review_passed": true,
+    "revision": "8958bf95b104d84f6d58f5155a653c4cd8739f95",
+    "tree": "68c74bec0efb0556850e0c7725c9c7dac93f9102",
+    "stage": "V3",
+    "roles": [
+      "literature",
+      "methods",
+      "reproduction"
+    ],
+    "result": "逐一核对 36 个排期与 95 个漏列停采掩码，排期在最差漏列场景只保留 35.28% 的原最坏信息。",
+    "limits": "结果限预定停采与指定协方差；原协议的 5% 优势假设未获得支持。",
+    "gallery_demo": "demo/stress.png",
+    "run": "python3 wedge.py inspect demo/service.json"
+  },
+  "P05": {
+    "review_passed": true,
+    "revision": "a4f4d7b7491843bec53a8b609e6231e1d3fbe93a",
+    "tree": "1996cd7276824f57155ac461b439619fdf05c945",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "重读导出的六个通道日，按 12,201 个真实样本核对覆盖，12 个偏移均能查回记录。",
+    "limits": "完全未送达的预期通道需声明；可信覆盖依据受支持的记录和校核范围。",
+    "gallery_demo": "demo/v3/daily.csv",
+    "run": "python3 seamseed.py data/ge-wlf.ms3"
+  },
+  "P06": {
+    "review_passed": true,
+    "revision": "045fb192bc4e219934c97d6018d4c886a4eb84e2",
+    "tree": "133cc356d9293c2b1c5cdbb0f137f2644f1e0bff",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "用 USGS 前一天实样确定四小时节律，次日验证 6/6；审批筛选零命中与缺槽可分开报告。",
+    "limits": "节律、时区或下载范围不同时需分别声明；被手动移除全部分页证据的截断需原始提取记录。",
+    "gallery_demo": "demo/v3/salmon-qualified.csv",
+    "run": "sh tools/replay.sh gage-report"
+  },
+  "P07": {
+    "review_passed": true,
+    "revision": "1b2865b0aa66145646aec5e1095154774a710174",
+    "tree": "fc27e2cb521794fe329286615819f7ca88823024",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "175,668 个异常节点归入九片区域，新旧全量结果逐字节一致。测试机器上的峰值内存约从 174 降至 59 MiB。",
+    "limits": "极为碎片化的异常区会增加临时磁盘开销；支持的原生格网及元数据范围见项目说明。",
+    "gallery_demo": "demo/v3/fixed-runs/regions.csv",
+    "run": "python3 shoal.py samples/D00158_MB_VR_MLLW_7of11.bag --out shoal-report --threshold 25"
+  },
+  "P08": {
+    "review_passed": true,
+    "revision": "e6dd28b8ba8b6131a5c2b1e07cd8d1cde20f5068",
+    "tree": "81ab474e53d675e9078f86640e9b1ce813219a63",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "实样的两项图像对象与 Poppler 相符；两个新控制色版分别着墨 1,200 与 3,200 像素。",
+    "limits": "只检查声明的交印条件；显式图像蒙版及物理印刷机表现需额外复核。",
+    "gallery_demo": "demo/v3/image-pattern/page-0001/proof.png",
+    "run": "python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out press-report"
+  },
+  "P09": {
+    "review_passed": true,
+    "revision": "eda311a38a3c7b617acf9e70fa5b4d6601f7546a",
+    "tree": "e212151648575f07bf307de1ebe9eb4db5a070f2",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "两件自创作品保存、重开后，576 个双面图格和主作品的 2,304 个经纬交点均能从织稿核对。",
+    "limits": "通过模拟触屏和数字提挑表核验；尚未实机试织、测量纱线张力或收缩。",
+    "gallery_demo": "demo/v3/weaving-workbook.pdf",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1 （打开 index.html）",
+    "screenshot": "evidence/v3/desktop-inspect.png"
+  },
+  "P10": {
+    "review_passed": true,
+    "revision": "3c367113f9ece4aee7a1906ef415887fce2ab450",
+    "tree": "b9dffee3c95940257d49d843d6e163868755ac11",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "第三案的两份物证把四条锁带路线先缩为两条，再缩为一条。独立程序从六页 PDF 的墨记和窗位读回全部路线。",
+    "limits": "纸样几何与浏览器实测；纸厚、实际穿锁和耐久性未经实物试验。",
+    "gallery_demo": "demo/V3/dossier.pdf",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1 （打开 index.html）",
+    "screenshot": "demo/V3/lock-desktop.png"
+  },
+  "P11": {
+    "review_passed": true,
+    "revision": "f6bc61e9ef8a43c38ad450297701f717626522f5",
+    "tree": "d6efed272c347cd016fa1ecaa4d7c6e19282b543",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "穷举 138 个平面选择，区分 20 个准点、81 个迟到和 37 个冲突；两条六拍解均可导出岗位口袋卡。",
+    "limits": "结论基于屏上离散舞台、固定场图和数字印版；实体布景车与舞台排练未验证。",
+    "gallery_demo": "demo/lights-up-alternate-called.pdf",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1 （打开 index.html）",
+    "screenshot": "evidence/v3/strategy-desktop.png"
+  },
+  "P12": {
+    "review_passed": true,
+    "revision": "3feee3972e46f5ca406cab64d2f11f36094daa96",
+    "tree": "6aeacfcc186fb34c135a59b98fab5882f7b0dda6",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "校时工作台可追到原始钟面，重算跨日接力票；独立验过 18 种选择组合，修改依赖读数会作废旧票。",
+    "limits": "1897 年的站点与时刻表属于作品设定；纸钟读数经数字渲染核对，尚未实物装配。",
+    "gallery_demo": "demo/workbook.pdf",
+    "run": "python3 -m http.server 8765 --bind 127.0.0.1 （打开 demo/index.html）",
+    "screenshot": "evidence/v3/desktop.png"
+  },
+  "P13": {
+    "review_passed": true,
+    "revision": "23cc970379122778bc1ab7fa1e594c5e3832a24e",
+    "tree": "a1bcf02c8ed77532cac7f2de64104afc88e19246",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "8 条真实 SoundFont 预置可逐字节回写；32,768 帧实测逐行输出内存峰值 11,304 KiB，数组模式 169,728 KiB。",
+    "limits": "流式内存仍受单行、单帧和读取块影响；最短兼容性见证依赖给定字母表和预算。",
+    "gallery_demo": "demo/v3/score-trace.jsonl",
+    "run": "python3 tools/replay.py duet-session"
+  },
+  "P14": {
+    "review_passed": true,
+    "revision": "14d1e2ad5123fe151d4db7d1f216871795b4cc99",
+    "tree": "38adc2d57b00970c13b4da9525e2780a4b18542e",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "62 种循环排程中有 42 种含多次故障，共重放 258 次读取，资源取得与释放全部配平。",
+    "limits": "保证限已定义的字节码及故障模型；到达搜索预算时会单列未给出见证的结果。",
+    "gallery_demo": "evidence/v3/witness-tour.txt",
+    "run": "python3 demo/witnesses.py"
+  },
+  "P15": {
+    "review_passed": true,
+    "revision": "aed28b741ae543e539084fbab098b90f62bdf7f5",
+    "tree": "c4ca8c6e4a8209c802367805f18c2a1415e2a81e",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "压缩策略图与策略树在 638 条回放中逐刻一致；256 个情景的样例从 107,088 缩至 34,292 字节。",
+    "limits": "时间为有界整数，枚举成本可指数增长；最小单情景样例改用图表示多出 37 字节。",
+    "gallery_demo": "evidence/v3/scale.json",
+    "run": "python3 clock.py verify-counter examples/before.json demo/before.counter.json"
+  },
+  "P16": {
+    "review_passed": true,
+    "revision": "3704e3186d310b87ad4ded9c47b1e18d8e7af834",
+    "tree": "8540bceb696cfe76465bc59dcfd1d0fd3c547c1a",
+    "stage": "V3",
+    "roles": [
+      "product"
+    ],
+    "result": "对 512 种三节点有向图的 1,023 个历史版本核对 9,207 次查询；可查到一次撤回怎样改变剩余的证明路径。",
+    "limits": "每个成立结论返回一条有效证明，长度没有最短保证；缺席核验需要从头计算。",
+    "gallery_demo": "evidence/proofs-v3.jsonl",
+    "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --at 3"
+  }
+}

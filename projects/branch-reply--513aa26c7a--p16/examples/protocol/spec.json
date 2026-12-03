@@ -1,0 +1,2 @@
+{"states":["ready","pending","closed"],"initial":"ready",
+ "transitions":[["ready","send","pending"],["pending","retry","ready"],["pending","cancel","closed"]]}

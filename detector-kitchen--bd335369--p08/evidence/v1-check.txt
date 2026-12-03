@@ -1,0 +1,15 @@
+science-001: 762 valid, 6 masked; pixel [18, 12] = 418.7 ADU
+science-002: 762 valid, 6 masked; pixel [18, 12] = 837.4 ADU
+CFITSIO cross-read 12 input and 9 output FITS for synthetic
+science-001: valid=762 masked=6 max_abs_error=2.84e-14 aperture_n=29 measured=3956.203414385218 truth=3956.203414385219
+science-002: valid=762 masked=6 max_abs_error=5.68e-14 aperture_n=29 measured=7912.406828770437 truth=7912.406828770438
+double-bias baseline: aperture mean absolute pixel error=87.954291 ADU
+rejected zero dark exposure: calibration failed: dark exposure out of range: 0
+rejected mismatched geometry: calibration failed: shape mismatch in <tmp>/broken/tiny.fits: (2, 3) != (24, 32)
+rejected all-invalid flat: calibration failed: flat has no positive unsaturated pixels: saturated.fits
+rejected bad probe: calibration failed: probe outside image (zero-based x y)
+BSCALE=2.5 BZERO=100 integer BLANK=-3 verified through two readers
+science-001: 4022 valid, 74 masked; pixel [33, 32] = 2038.2410950690175 ADU
+CFITSIO cross-read 10 input and 6 output FITS for palomar
+Palomar probe {"bias_adu": 1129.0, "dark_adu": 67.01384666666667, "flat": 1.0106685407908427, "calibrated_adu": 2038.2410950690175, "raw_adu": 3256.0} recomputed = 2038.2410950690175
+Both distributions reproduced byte-for-byte.

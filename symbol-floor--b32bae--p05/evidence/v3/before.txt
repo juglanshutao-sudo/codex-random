@@ -1,0 +1,21 @@
+python 3.12.14
+binutils	2.44-3
+dpkg-dev	1.22.22
+gcc	4:14.2.0-1
+liblzma5:amd64	5.8.1-1+deb13u2
+zlib1g:amd64	1:1.3.dfsg+really1.3.1-1+deb13u1
+architecture amd64
+old dpkg-shlibdeps shlibs:Depends=liblzma5 (>= 5.1.1alpha+20110809), zlib1g (>= 1:1.2.0) dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory
+old extract-package baseline status 2
+old manual extract invocations 3 explicit merges 1
+next dpkg-shlibdeps shlibs:Depends=liblzma5 (>= 5.4.0), zlib1g (>= 1:1.2.0) dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory
+dpkg-shlibdeps: warning: binaries to analyze should already be installed in their package's directory
+next extract-package baseline status 2
+next manual extract invocations 3 explicit merges 1
+old package equality MATCH
+next package equality MATCH
+new liblzma5 witness usr/lib/archive/plugin.so lzma_filters_free {'file': 'xz.symbols', 'line': 51, 'includes': ['tables.symbols:1']}
+reopen MATCH

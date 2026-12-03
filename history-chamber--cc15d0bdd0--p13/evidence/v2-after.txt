@@ -1,0 +1,16 @@
+00  (start)  →  P/B/draft
+    enter · P
+    enter · B
+    enter · draft
+01  check  →  P/B/proof
+    selected draft → proof  |  domain B
+    exit · draft
+    enter · proof
+02  resume  →  P/B/proof
+    selected P → H  |  domain P
+    remember · H · proof
+    exit · proof
+    exit · B
+    restore · H · proof
+    enter · B
+    enter · proof

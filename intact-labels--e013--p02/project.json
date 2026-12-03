@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P02",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P02",
+  "title": "整簇换签",
+  "category": "F",
+  "owner": "/root/p02",
+  "core_mechanism": "指定零效应下比较精确整簇枚举与按个体打乱处理的拒绝率",
+  "purpose": "实验设计者检验群组试验中错误置换单位置换的代价",
+  "inputs_outputs": "簇内相关、重复数、种子 → 两类检验误报率及不确定性",
+  "summary": "用同一零效应样本比较两种置换单元，读回逐次计数，检查误报率。",
+  "path": "intact-labels--e013--p02",
+  "keywords": [
+    "intact-labels",
+    "F"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "OPENBLAS_NUM_THREADS=1 python3 -B verify.py",
+  "demo": "evidence/v3/conditional-counts.png",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P02/README.md",
+  "verified_revision": "362b62be691ae8fa4812937aa544c21cee3d17bc",
+  "research": true,
+  "documented_demand": false
+}

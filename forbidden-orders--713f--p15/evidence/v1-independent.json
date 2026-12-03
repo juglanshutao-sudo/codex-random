@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root/p14",
+  "positive": {
+    "args": [
+      "verify",
+      "-"
+    ],
+    "code": 0,
+    "out": "{\n  \"verified\": true\n}\n",
+    "err": ""
+  },
+  "tampered": {
+    "args": [
+      "verify",
+      "-"
+    ],
+    "code": 2,
+    "out": "",
+    "err": "输入错误：证书数值与指定位点不符\n"
+  },
+  "avoiding": {
+    "args": [
+      "verify",
+      "-"
+    ],
+    "code": 2,
+    "out": "",
+    "err": "输入错误：包含证书必须给出违例位置，并标记 avoids=false\n"
+  }
+}

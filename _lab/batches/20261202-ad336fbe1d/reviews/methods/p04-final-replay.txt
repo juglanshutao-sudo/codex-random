@@ -1,0 +1,143 @@
++ python -B /workspace/lab-dec02/_lab/batches/20261202-ad336fbe1d/reviews/methods/p04_check.py /tmp/ad33-methods-final/cycle-wage--ad33--p04
+150 multigraphs, each also checked after reversing input and adding vertex potential differences; 300 certificate/oracle matches
+n 16 order forward mean [0, 1] DP scans 1 BF scans 15 all edges verified 16
+n 16 order reverse mean [0, 1] DP scans 1 BF scans 15 all edges verified 16
+n 64 order forward mean [0, 1] DP scans 1 BF scans 63 all edges verified 64
+n 64 order reverse mean [0, 1] DP scans 1 BF scans 63 all edges verified 64
+n 256 order forward mean [0, 1] DP scans 1 BF scans 255 all edges verified 256
+n 256 order reverse mean [0, 1] DP scans 1 BF scans 255 all edges verified 256
++ python -B -m unittest discover -s tests -v
+test_adversarial_witnesses (test_cycles.Cycles.test_adversarial_witnesses) ... ok
+test_certified_dag_empty_and_deep (test_cycles.Cycles.test_certified_dag_empty_and_deep) ... ok
+test_clean_cli_and_isolated_verifier (test_cycles.Cycles.test_clean_cli_and_isolated_verifier) ... ok
+test_graph_validation (test_cycles.Cycles.test_graph_validation) ... ok
+test_one_vertex_parallel_loops (test_cycles.Cycles.test_one_vertex_parallel_loops) ... ok
+test_sparse_periodic_exact_lengths (test_cycles.Cycles.test_sparse_periodic_exact_lengths) ... ok
+test_tied_witnesses_and_potential_invariance (test_cycles.Cycles.test_tied_witnesses_and_potential_invariance) ... ok
+test_chain_reversed (test_revision.Revisions.test_chain_reversed) ... ok
+test_long_json_through_both_commands (test_revision.Revisions.test_long_json_through_both_commands) ... ok
+test_maximizing_indices (test_revision.Revisions.test_maximizing_indices) ... ok
+test_negative_control_one_scc (test_revision.Revisions.test_negative_control_one_scc) ... ok
+test_scc_buckets_with_multiple_incoming_edges (test_revision.Revisions.test_scc_buckets_with_multiple_incoming_edges) ... ok
+test_solve_verify_and_error_streams (test_unicode_cli.UnicodeExchange.test_solve_verify_and_error_streams) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.756s
+
+OK
++ python -B experiments/decimal_io.py --output /tmp/ad33-methods-final/decimal
+[
+  {
+    "input_digits": 4300,
+    "vertices": 1,
+    "returned_slack_digits": 4301,
+    "exact_slack_matches_twice_input": true,
+    "verified_edges": 2,
+    "certificate_sha256": "457e76da5b561854a2c7e1eb1a88c806528c8aac1595690a21f0ae17918bec54"
+  },
+  {
+    "input_digits": 4300,
+    "vertices": 2,
+    "returned_slack_digits": 4301,
+    "exact_slack_matches_twice_input": true,
+    "verified_edges": 2,
+    "certificate_sha256": "1f32d6f72e00751fa44f285cac3dc4499d5fbaa4c3f097e69fa8ae922981139c"
+  },
+  {
+    "input_digits": 5200,
+    "vertices": 1,
+    "returned_slack_digits": 5201,
+    "exact_slack_matches_twice_input": true,
+    "verified_edges": 2,
+    "certificate_sha256": "092f1da2e11458d9727884df8ba148e21cf1594e0761b914cf5793fbbb2f294c"
+  },
+  {
+    "input_digits": 5200,
+    "vertices": 2,
+    "returned_slack_digits": 5201,
+    "exact_slack_matches_twice_input": true,
+    "verified_edges": 2,
+    "certificate_sha256": "074def21885d0d2880090d157cec788bc857390813199b4f3ef57140761055b2"
+  }
+]
++ python -B experiments/edge_order.py --output /tmp/ad33-methods-final/edge-order
+216 independently verified certificates; 108 paired digests agree
++ python -B experiments/study.py --output /tmp/ad33-methods-final/karp
+{
+  "cases_by_family_and_status": {
+    "named": 5,
+    "acyclic": 239,
+    "optimal": 20149,
+    "ternary": 19683,
+    "random": 700
+  },
+  "median_ns": {
+    "named": {
+      "value_ns": 19319,
+      "certificate_ns": 8603,
+      "verify_ns": 8993,
+      "baseline_ns": 6099
+    },
+    "ternary": {
+      "value_ns": 11807,
+      "certificate_ns": 4376,
+      "verify_ns": 4136,
+      "baseline_ns": 5367
+    },
+    "random": {
+      "value_ns": 11952.5,
+      "certificate_ns": 7331.0,
+      "verify_ns": 5619.0,
+      "baseline_ns": 6104.0
+    }
+  },
+  "potential_method": "scc",
+  "python": "3.12.14",
+  "seed": 12022026,
+  "transformations": [
+    "w'=w+13",
+    "w'=3w-7"
+  ],
+  "mismatches": 0,
+  "verified_scale_trials": 12
+}
++ python -B experiments/compare_studies.py evidence/study-global-v1 /tmp/ad33-methods-final/karp
+{
+  "identical_columns": [
+    "family",
+    "case",
+    "n",
+    "m",
+    "arcs",
+    "optimum",
+    "baseline",
+    "cycles",
+    "witness",
+    "translated",
+    "affine",
+    "dp_scans",
+    "dp_updates"
+  ],
+  "rows_by_family": {
+    "named": {
+      "equal": 3,
+      "global_scans": 43,
+      "scc_scans": 21,
+      "lower": 2
+    },
+    "ternary": {
+      "equal": 12649,
+      "global_scans": 136074,
+      "scc_scans": 118848,
+      "lower": 7034
+    },
+    "random": {
+      "equal": 391,
+      "global_scans": 12198,
+      "scc_scans": 9817,
+      "lower": 309
+    }
+  }
+}
+archive equality: evidence/edge-order/trials.csv: 216 rows; ignored timing columns ['verify_ns', 'value_ns', 'certificate_ns']; remaining rows and fields equal = True
+archive equality: evidence/study/raw.csv.gz: 20388 rows; ignored timing columns ['value_ns', 'certificate_ns', 'verify_ns', 'baseline_ns']; remaining rows and fields equal = True

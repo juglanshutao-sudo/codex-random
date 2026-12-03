@@ -1,0 +1,44 @@
+{
+  "name": "Turnleaf Folio",
+  "slug": "turnleaf-folio",
+  "category": "D",
+  "users": "Book artists and poetry readers",
+  "mechanism": "Solve inscriptions for an authored lattice of hinged, two-sided paper flaps. Each read state projects a stack of mirrored faces and cut windows; inversely assign tokens to reachable physical faces and report contradictory states.",
+  "inputs": "physical lattice/hinges, cut cells, front and back faces, named fold orders, desired poems",
+  "outputs": "duplex sheet with fold/cut marks, separately rendered state readings, contradictions with state and surface ID, editable recipe",
+  "novelty": "volvelle-desk uses concentric rotary lookup; hours-in-the-gutter pairs opposing bound pages. Here fold order changes occluding faces and one placement satisfies several requested readings.",
+  "difficulties": [
+    "Mirror source cells across each hinge and handle reverse print orientation",
+    "Inverse assignment with holes and overlap, including contradictory visible words"
+  ],
+  "uncertainty": "Registration accuracy on a real printer and how readily readers discover an unlabelled fold sequence.",
+  "acceptance": "Recover at least three meaningfully different authored readings from one sheet via an independent forward oracle; contradictory two-state requirement must identify shared surface; reopen project and rerender at mm scale. Explicitly separate digital from physical trial.",
+  "conditions": "Offline CPU; original assets and editable projects; source references consulted as documentation, no copied art or poetry.",
+  "references": [
+    {
+      "title": "Smithsonian History on Stage",
+      "url": "https://www.sil.si.edu/pdf/paper_engineering_lesson_plan_final_rev.pdf#page=13",
+      "observed": "Teaching guide includes an eighteenth-century lift-flap work where lifting a hinged leaf reveals hidden material.",
+      "target": "Use a readable physical action and clear construction key.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "Origami Simulator",
+      "url": "https://origamisimulator.org/",
+      "observed": "Flat mesh folded by dynamics on a GPU; source describes simultaneous actuation.",
+      "target": "Track folds in order and test reversal using exact grid transformations; limit to flat final states.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    },
+    {
+      "title": "FOLD",
+      "url": "https://github.com/edemaine/fold",
+      "observed": "Open geometry format separates crease patterns and folded models.",
+      "target": "Give hinge, face, and source cell stable identifiers on sheet and proof.",
+      "accessed": "2026-12-02 UTC",
+      "method": "read documentation"
+    }
+  ],
+  "demand": "Smithsonian lesson directly assigns making with paper mechanisms; inverse placement is our inference, with no claim about demand scale."
+}

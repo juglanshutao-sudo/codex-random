@@ -1,0 +1,6 @@
+frame 1/1 | normal | 0 nodes | 4 wire circles
+  @u: 0 S, interface at @v
+  @v: 0 S, interface at @u
+  @keep: 0 S, interface at @still
+  @still: 0 S, interface at @keep
+  probe @u <-> @v

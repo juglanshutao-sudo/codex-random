@@ -1,0 +1,135 @@
+{
+  "format": "port-redex/2",
+  "input": {
+    "agents": {
+      "A": 2,
+      "B": 2
+    },
+    "rules": [
+      {
+        "pair": [
+          "B",
+          "A"
+        ],
+        "nodes": {},
+        "wires": [
+          [
+            "L:2",
+            "R:1"
+          ],
+          [
+            "L:1",
+            "R:2"
+          ]
+        ]
+      }
+    ],
+    "net": {
+      "nodes": {
+        "one": "A",
+        "two": "B"
+      },
+      "interface": [
+        "u",
+        "v",
+        "keep",
+        "still"
+      ],
+      "loops": 3,
+      "wires": [
+        [
+          "one:0",
+          "two:0"
+        ],
+        [
+          "one:1",
+          "two:2"
+        ],
+        [
+          "one:2",
+          "@u"
+        ],
+        [
+          "two:1",
+          "@v"
+        ],
+        [
+          "@keep",
+          "@still"
+        ]
+      ]
+    }
+  },
+  "limits": {
+    "steps": 256,
+    "nodes": 4096
+  },
+  "status": "normal",
+  "strategy": "left",
+  "steps": 1,
+  "net": {
+    "nodes": {},
+    "interface": [
+      "u",
+      "v",
+      "keep",
+      "still"
+    ],
+    "wires": [
+      [
+        "@keep",
+        "@still"
+      ],
+      [
+        "@u",
+        "@v"
+      ]
+    ],
+    "loops": 4
+  },
+  "ready": [],
+  "unmatched": [],
+  "trace": [
+    {
+      "step": 1,
+      "pair": [
+        "two",
+        "one"
+      ],
+      "rule": [
+        "B",
+        "A"
+      ],
+      "removed_nodes": {
+        "two": "B",
+        "one": "A"
+      },
+      "added_nodes": {},
+      "removed_wires": [
+        [
+          "@u",
+          "one:2"
+        ],
+        [
+          "@v",
+          "two:1"
+        ],
+        [
+          "one:0",
+          "two:0"
+        ],
+        [
+          "one:1",
+          "two:2"
+        ]
+      ],
+      "added_wires": [
+        [
+          "@u",
+          "@v"
+        ]
+      ],
+      "new_loops": 1
+    }
+  ]
+}

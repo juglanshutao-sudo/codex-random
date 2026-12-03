@@ -1,0 +1,36 @@
+test_all_closed_forms_and_mirrors (test_ledger.QuadratureTests.test_all_closed_forms_and_mirrors) ... ok
+test_arctangent_enclosure_and_undecided_boundary (test_ledger.QuadratureTests.test_arctangent_enclosure_and_undecided_boundary) ... ok
+test_cli_formats_and_empty_budget (test_ledger.QuadratureTests.test_cli_formats_and_empty_budget) ... ok
+test_cli_sub_ulp_status_is_consistent (test_ledger.QuadratureTests.test_cli_sub_ulp_status_is_consistent) ... ok
+test_equal_call_baseline (test_ledger.QuadratureTests.test_equal_call_baseline) ... ok
+test_exact_rational_errors_at_tolerance_boundaries (test_ledger.QuadratureTests.test_exact_rational_errors_at_tolerance_boundaries) ... ok
+test_extreme_supported_parameters (test_ledger.QuadratureTests.test_extreme_supported_parameters) ... ok
+test_invisible_peak_first_reported_stop_is_false (test_ledger.QuadratureTests.test_invisible_peak_first_reported_stop_is_false) ... ok
+test_nested_counts_and_budget (test_ledger.QuadratureTests.test_nested_counts_and_budget) ... ok
+test_peak_offsets_survive_rounding_and_reflection (test_ledger.QuadratureTests.test_peak_offsets_survive_rounding_and_reflection) ... ok
+test_registered_hypothesis (test_ledger.QuadratureTests.test_registered_hypothesis) ... ok
+test_rounded_coordinates_and_preserved_distance (test_ledger.QuadratureTests.test_rounded_coordinates_and_preserved_distance) ... ok
+test_split_and_whole_budget_and_holdout (test_ledger.QuadratureTests.test_split_and_whole_budget_and_holdout) ... ok
+test_truncation_mass_explains_plateau (test_ledger.QuadratureTests.test_truncation_mass_explains_plateau) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.209s
+
+OK
+38 experiments; replay/layers.csv; replay/study.json
+width=1e-12   tol=1e-08   total cap per layout=4098
+center              layout    calls   first false stop  first target    final error
+0.500000000000000   whole    4097                  —             —    1917475981.7154586
+0.500000000000000   split    4098                  —          2050    9.221562191289249e-16
+0.548787964936450   whole    4097                 33             —    3.14159264839943
+0.548787964936450   split    4098                  —          1026    1.1075810735484886e-15
+0.597575929872900   whole    4097                 33             —    3.141592647871083
+0.597575929872900   split    4098                  —          2050    6.495825748058383e-16
+0.695151859745800   whole    4097                 33             —    3.141592643574855
+0.695151859745800   split    4098                  —          2050    1.0461911030873911e-15
+0.792727789618700   whole    4097                 33             —    3.1415913081954674
+0.792727789618700   split    4098                  —          2050    7.686725994053851e-16
+0.841515754555150   whole    4097                 33             —    3.1415926448770137
+0.841515754555150   split    4098                  —          2050    9.05537680853223e-16
+0.890303719491600   whole    4097                  —             —    900192682.846625
+0.890303719491600   split    4098                  —          2050    6.398921131585489e-16

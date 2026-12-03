@@ -1,0 +1,5 @@
+Revision responding to docs/reviews/visual-v1.md at V1 10687739312f9a3b2aec5ac850244f8c6e28cfc8.
+Changed diagram to a traced physical light path, directional arrows, two line styles, visible scale break and browser-size text labels. A fixed legend still identifies both segments at zero angle. Printed orientation is now visible on screen. Standalone A4 plate uses Chinese cutting, bending, folding and glue instructions. Canvas description follows selected artwork, backdrop and exposure.
+node test.cjs --sample: PASS 3 facet counts, 4 diameters, 3 observing positions; 1,620 rays and 108 centered selections.
+python3 evidence/v0-probe.py: PASS 3,588 off-vertex center samples.
+python3 evidence/browser-check.py: Chromium tested 1280×900 and 390×844 for playback, keyboard, 8-facet seam, calibration and A4 export. No page errors. Both screenshots and the new print preview were opened and inspected.

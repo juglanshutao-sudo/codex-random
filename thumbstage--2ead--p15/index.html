@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三个拇指印 · Thumbstage</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="stage.css">
+<script src="leaves.js" defer></script><script src="geometry.js" defer></script><script src="stage.js" defer></script>
+</head>
+<body>
+<header><div class="mast wrap"><a class="wordmark" href="index.html" aria-label="Thumbstage 舞台首页"><svg width="32" height="29" viewBox="0 0 32 29" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v4h7v4h-7v10H3z"/><path d="M7 24h17v-6h5v-4M10 27h17v-4h4"/></g></svg> Thumbstage</a><nav><a href="#binding">叶序</a><a href="practice.html">试握</a><a class="printLink" href="print.html">裁切纸样 <span aria-hidden="true">↗</span></a></nav></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="kicker">一本三场的书口戏</p><h1>第三个拇指印</h1></div><p class="deck">同一座空泳池，同一个夜晚。<br>握住不同的书口，让另一场戏浮现。</p></section>
+<div class="theatre">
+<section class="bookArea" aria-label="可以改变握点的图册">
+<div class="book"><div class="page"><div class="folio"><span>空池夜戏</span><span>✳</span><span id="folioTrack"></span></div><img class="plate" id="plate" src="plates/01.svg" alt="管口悬着一滴朱红的水。"><div class="foot"><span>THE EMPTY POOL</span><button id="loupe" aria-haspopup="dialog">放大本幕</button><span id="leafNo">LEAF 01</span></div></div>
+<div class="tabs" role="group" aria-label="选择右书口握点"><button data-grip="0" aria-label="上握点 水脊">上</button><button data-grip="1" aria-label="中握点 队列">中</button><button data-grip="2" aria-label="下握点 月光">下</button></div></div>
+</section>
+<section class="console" aria-labelledby="sceneName"><div class="episode"><span class="mark" aria-hidden="true"></span><span id="gripName">上握点</span><span class="episodeNum" id="actNo">ACT I</span></div><h2 id="sceneName">水脊</h2><p id="synopsis"></p><div class="actions"><button id="play" class="play"><span id="playIcon" aria-hidden="true">▶</span><span id="playText">松页表演</span></button><div class="steps"><button aria-label="上一幕" id="prev">←</button><output id="progress">01 / 08</output><button aria-label="下一幕" id="next">→</button></div></div></section>
+</div>
+<section class="stripSection"><div class="stripHead"><h2>逐幕看</h2><span>点选一幕可停留</span></div><div id="strip" class="strip" role="group" aria-label="逐幕选择"></div><p class="sr" id="status" aria-live="polite"></p></section>
+<details id="binding"><summary>查看交错叶序与握点 <span aria-hidden="true">＋</span></summary><div class="bindingBody"><p>书脊在左，书口在右。先把前导叶 00 置于顶端。每次带起选中握点的凸台，右侧露出它后面一张纸的正面。</p><div class="tableWrap"><table><thead><tr><th>握点</th><th>抬起的叶号</th><th>露出的正面</th></tr></thead><tbody id="bindingRows"></tbody></table></div><a href="practice.html">试握书口，逐叠核对露页 →</a><p><a href="print.html">打开原大纸样与装订清单 ↗</a></p></div></details>
+</main><dialog id="detail" aria-labelledby="detailTitle"><div class="detailHead"><h2 id="detailTitle"></h2><button id="closeDetail">关闭</button></div><svg id="crop" role="img"><image id="cropImage" href="plates/01.svg" width="720" height="420"/></svg><p id="detailAlt"></p></dialog><footer class="wrap">第三个拇指印 <span>一册 · 三轨 · 二十四幕</span></footer>
+</body></html>

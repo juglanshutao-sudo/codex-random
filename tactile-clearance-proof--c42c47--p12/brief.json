@@ -1,0 +1,47 @@
+{
+  "slug": "tactile-clearance-proof",
+  "title": "凸线图净距尺",
+  "category": "D",
+  "purpose": "让制作教学触图的教师和转录员在出纸压印前定位点符号周边及相邻网格线的拥挤处。BANA 对这些对象列明间距规则，而 APH 的图库说明要求制作者按介质重新处理模板。",
+  "action": "装入标明毫米页幅和元素角色的简单 SVG，核对一组点符号与网格的边缘距离；点击报告跳到对应元素，调整图样后再次检查。",
+  "mechanism": "按物理页幅换算 SVG 用户单位、确定描边边界并计算最近点对；按 BANA 具体对象类别选择阈值，将低于线的距离、元素 ID、依据与最近点绘在透明校样上。未支持的路径或角色单独列出。",
+  "io": "输入为毫米页幅、圆形点符号、直线或折线网格的 SVG 和标注角色；输出为毫米净距、局部见证线、可重开的 SVG 批注层和结构化清单。",
+  "related": "核对 registry 和 catalog 20261202-ef739a-P07《触点制版》以及 20261201-f9ea0616-P05 的 BRF 校对。前者把路径打成六点格物理页，后者按行列定位文本溢出。此工具检查压印前带几何角色的矢量边缘实际距离，产生元素之间的毫米见证。",
+  "difficulties": "区分线中心距与含描边后的边缘净距，正确处理物理尺寸、比例缩放、接触、交叉及有意连接。不同输出介质不能共用所有阈值。",
+  "unknown": "真实素材如何稳定标注对象角色，以及可支持的图元能覆盖多少常用制版模板；先评估教师常见的点图与方格图。",
+  "validation": "手算平行线、圆对线、交叉、恰等阈值、单位缩放和未支持路径的基准图；复核规则段号和报告定位；同一几何改用不同 viewBox 后得到相同毫米数。",
+  "requirements": "先支持明确列出的简单图元、毫米页幅与角色，附一张前后修改校样。区分标准中的 must、recommended 与手动审查，并列出未经测量的对象；不把预检通过写成触读合格。",
+  "value": "数据显示应当改哪一个点、差几毫米，减少改版前只能凭屏幕目测的情况。真实流程由 APH 的模板再加工说明和 BANA 针对点符号与网格的独立条款支持。",
+  "refs": [
+    {
+      "name": "BANA · Guidelines and Standards for Tactile Graphics, 2022，§3.4.3.9、§3.4.3.11",
+      "title": "BANA · Guidelines and Standards for Tactile Graphics, 2022，§3.4.3.9、§3.4.3.11",
+      "url": "https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf",
+      "finding": "点符号与其他构件须至少留 3 mm；相邻网格线的推荐最小间隔为 1 cm。",
+      "application": "在报告中把必需条件和推荐条件区分，逐项给出条款。",
+      "takeaway": "点符号与其他构件须至少留 3 mm；相邻网格线的推荐最小间隔为 1 cm。 在报告中把必需条件和推荐条件区分，逐项给出条款。"
+    },
+    {
+      "name": "American Printing House for the Blind · Tactile Graphics Image Library 使用说明",
+      "title": "American Printing House for the Blind · Tactile Graphics Image Library 使用说明",
+      "url": "https://imagelibrary.aph.org/aphb/TGIL%20read%20this%20first.pdf?v=1",
+      "finding": "图库的一些素材只是起点；线厚、间距与细节量需要按压印机、微胶囊纸等制作方法调整。",
+      "application": "针对制作者调整模板时的实际步骤做校样，允许选择适用介质和手工复核。",
+      "takeaway": "图库的一些素材只是起点；线厚、间距与细节量需要按压印机、微胶囊纸等制作方法调整。 针对制作者调整模板时的实际步骤做校样，允许选择适用介质和手工复核。"
+    },
+    {
+      "name": "APH · Guide to Designing Tactile Illustrations for Children's Books",
+      "title": "APH · Guide to Designing Tactile Illustrations for Children's Books",
+      "url": "https://sites.aph.org/files/research/illustrations/",
+      "finding": "该指南描述儿童触读时过密细节和过多线条造成的辨读困难，建议保留关键外形并简化。",
+      "application": "把校样定位到拥挤的局部，让教师决定是挪动、删线或拆图。",
+      "takeaway": "该指南描述儿童触读时过密细节和过多线条造成的辨读困难，建议保留关键外形并简化。 把校样定位到拥挤的局部，让教师决定是挪动、删线或拆图。"
+    }
+  ],
+  "backup": false,
+  "pool": "art",
+  "slot": "P12",
+  "project_id": "20261202-c42c47b00d5e-P12",
+  "project_path": "tactile-clearance-proof--c42c47--p12",
+  "owner": "/root/p12"
+}

@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P14",
+  "slot": "P14",
+  "category": "G",
+  "owner": "/root/p14",
+  "project_path": "unimodular-ledger--713f--p14",
+  "title": "整数格换基账本",
+  "summary": "代数学习者求整数方程是否可解，并检查每个等价变换",
+  "core_mechanism": "整数行列幺模变换产生Smith标准形与左右变换证书，由证书提取整数解或整除障碍",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "run": "python3 ledger.py demo",
+  "demo": "evidence/demo.txt",
+  "test": "python3 -B -m unittest -v",
+  "research": "research.md",
+  "entry": "ledger.py",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P14/final.md",
+  "benchmark": "python3 -B evidence/bench.py",
+  "reviewed_implementation": "2c25922eb260121f5c63bf366cc531eaaaa9eaad"
+}

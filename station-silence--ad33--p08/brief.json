@@ -1,0 +1,78 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P08",
+    "slot": "P08",
+    "owner": "/root/p08",
+    "name": "测站断档联查",
+    "category": "C",
+    "claim_event_id": "ad33-claim-de2e23798-P08",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1276,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "测站断档联查 · 按气象要素展开站点日历，测量跨月年截尾缺口并求相邻测站共同缺测区间",
+    "main_user_action": "多站 GHCN 日记录、观察窗，运行并检查连续覆盖和共同缺测清册",
+    "core_mechanism": "按气象要素展开站点日历，测量跨月年截尾缺口并求相邻测站共同缺测区间",
+    "inputs_outputs": "多站 GHCN 日记录、观察窗→连续覆盖和共同缺测清册",
+    "distinct_from_related_projects": [
+      "climate-flagbook 统计单月质量，这里解释多站跨月同步断档"
+    ],
+    "project_path": "station-silence--ad33--p08",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.001157+00:00"
+  },
+  "research": {
+    "slot": "P08",
+    "status": "拟选",
+    "slug": "station-gap-overlap",
+    "title": "GHCN 跨站同步观测缺口事件簿",
+    "scenario": "气候资料馆收到多站日观测交接包，分析员想找出同一时段多站同时失去某类有效观测的区间，交给数据供应方核查，并保留档案边缘的不确定性。",
+    "pain_operation": "选择站点、要素、共同日历窗口、最少并发站数和最短天数；从输出事件回到每个站缺口的起止、原因和覆盖依据，检查年底前后持续的中断。",
+    "mechanism": "定宽解析 .dly，对真实日历日期区分有效零值、带质量标志、缺测哨兵和缺行。每站按有依据的观测期扫描连续缺口并标记左右截尾；按区间端点扫描多站交集，产生满足并发阈值的原子区间并记录站点集合变化。",
+    "inputs": "多站 GHCN-Daily .dly、站点与要素的覆盖起讫或显式分析窗、质量标志策略、最小站数及天数。",
+    "outputs": "站点缺口 CSV（含左右截尾）、多站事件 JSONL（含并发分段、成员、证据日期）和不可确定覆盖的站点清单。",
+    "difficulties": [
+      "缺月整行、闰日和跨月/年连续段必须纳入同一时间轴；覆盖窗口外及观测期不明者不得计作停测。",
+      "并发成员可能在相邻两天交接，不能说所有成员在整起事件内始终同时缺失。起讫恰好位于观测窗边界时只给出已观测的长度下界。"
+    ],
+    "uncertainty": "同时缺测可由文件交付不全、质量审核或停测引起；归因需要采集日志，程序的观测量是记录缺口。",
+    "validation": "窗口 12/29 至 1/03，A 缺 12/29–1/02、B 缺 12/31–1/03、C 缺 1/01。阈值二站时事件为 12/31–1/02，三段成员是 AB、ABC、AB；A 左截尾、B 右截尾。触及窗口时输出已见天数下界。",
+    "conditions": "需显式覆盖期，当仅提供 NOAA inventory 年范围时只把它视为粗粒度边界。覆盖站数不足的时段单列。默认保持观测要素独立；标准库 datetime、calendar、itertools、sqlite3 足够。",
+    "origins": [
+      [
+        "NOAA GHCN-Daily v3 系列来源，整合多个站网与数据源",
+        "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC00861/html",
+        "2012-09 发布 v3"
+      ],
+      [
+        "NOAA .dly 数据字典，给出缺测哨兵、质量标记和逐月 31 槽布局",
+        "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+        "核验 2026-12-02，Version 3.35"
+      ],
+      [
+        "NOAA CDO 月汇总把最大连续缺测天数作为可用性指标；跨站事件是本提案的延伸",
+        "https://www.ncei.noaa.gov/pub/data/cdo/documentation/GHCNDMS_documentation.pdf",
+        "核验 2026-12-02"
+      ]
+    ],
+    "references": [
+      [
+        "rOpenSci rnoaa",
+        "https://docs.ropensci.org/rnoaa/reference/meteo_tidy_ghcnd.html",
+        "按站点与日期抽取日观测，keep_flags 可以保留测量和质量标志。"
+      ],
+      [
+        "xclim",
+        "https://xclim.readthedocs.io/en/stable/_modules/xclim/core/missing.html",
+        "用累计和连续缺测量区分缺测判定策略，适合比较按月算法的局限。"
+      ],
+      [
+        "NOAA CDO GHCN-Daily Monthly Summaries",
+        "https://www.ncei.noaa.gov/pub/data/cdo/documentation/GHCNDMS_documentation.pdf",
+        "月产品分别输出缺测总数和最长连续缺测天数，可在单站单月对照连续段长度。"
+      ]
+    ]
+  }
+}

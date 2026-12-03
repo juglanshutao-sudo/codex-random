@@ -1,0 +1,46 @@
+{
+  "verified_xml_members": 6,
+  "before_entities": 11,
+  "after_entities": 18,
+  "common_entities": 0,
+  "comparisons": {
+    "fixed": {
+      "verified_union_rows": 58,
+      "period_counts": {
+        "before": {
+          "EXCEPTION": 12,
+          "REPORTED": 2,
+          "MISSING": 44
+        },
+        "after": {
+          "MISSING": 22,
+          "REPORTED": 2,
+          "EXCEPTION": 34
+        }
+      },
+      "observation_counts": {
+        "EVIDENCE_ABSENT_AFTER": 14,
+        "NO_EVIDENCE_BOTH": 8,
+        "EVIDENCE_FIRST_OBSERVED": 36
+      }
+    },
+    "release-rosters": {
+      "verified_union_rows": 58,
+      "period_counts": {
+        "before": {
+          "EXCEPTION": 12,
+          "REPORTED": 2,
+          "MISSING": 8
+        },
+        "after": {
+          "REPORTED": 2,
+          "EXCEPTION": 34
+        }
+      },
+      "observation_counts": {
+        "WATCHLIST_LEFT": 22,
+        "WATCHLIST_ENTERED": 36
+      }
+    }
+  }
+}

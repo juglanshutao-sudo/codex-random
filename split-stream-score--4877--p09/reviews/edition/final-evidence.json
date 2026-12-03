@@ -1,0 +1,77 @@
+{
+  "snapshot": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "master_shape": [
+    1525632,
+    2
+  ],
+  "master_s16_sha256": "a47fe4862b98c2603cf0f8db385cfefd5b8ca45b335fd5201bf163dbcd3c61b6",
+  "peak_stem_sum_residual": 0,
+  "card_excerpt_frames": [
+    739344,
+    923664
+  ],
+  "peak_card_mix_residual": 0,
+  "peak_card_solo_residual": 0,
+  "midi69_return": 2,
+  "midi69_error": "render: control phrase requires 16 dry constant cycles, 120 ms, 12 semitones, MIDI root 57 (220 Hz) and a 0.65 s lead-in",
+  "midi69_output_exists": false,
+  "orders": [
+    [
+      "fast-02",
+      "fast-12",
+      "slow-12",
+      "slow-02"
+    ],
+    [
+      "fast-12",
+      "slow-02",
+      "fast-02",
+      "slow-12"
+    ],
+    [
+      "slow-02",
+      "slow-12",
+      "fast-12",
+      "fast-02"
+    ],
+    [
+      "slow-12",
+      "fast-02",
+      "slow-02",
+      "fast-12"
+    ]
+  ],
+  "checks": {
+    "byte_identical_decodable_tracks": 32,
+    "filled_results": 0,
+    "matching_keys": 4,
+    "reverse_rounds": 4
+  },
+  "unique_adjacent_pairs": 12,
+  "adjacent_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "invalid_session_rc": 2,
+  "existing_directory_rc": 2,
+  "ffplay_disk": {
+    "player": "ffplay, SDL disk audio driver",
+    "device": "file sink, no acoustic monitoring",
+    "playback_bytes": 6107136,
+    "reference_bytes": 6102528,
+    "leading_padding_frames": 1024,
+    "trailing_padding_frames": 128,
+    "match": "all decoded PCM frames",
+    "pcm_sha256": "a47fe4862b98c2603cf0f8db385cfefd5b8ca45b335fd5201bf163dbcd3c61b6"
+  }
+}

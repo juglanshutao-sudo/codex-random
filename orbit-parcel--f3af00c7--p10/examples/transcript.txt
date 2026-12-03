@@ -1,0 +1,49 @@
+近日点 | claim A B2 · erase B2 · hint · undo · reset · submit · show · quit
+    A B C D
+ 1  · · · ·
+ 2  C D B B
+ 3  C · · ·
+ 4  · · A ·
+仍有格子尚未归属。
+B1 与 B3 必属星核 D。
+A 的对应格越界
+B 的对应格越界
+C 的对应格越界
+A1 绕 A 半转会飞出边界。
+    A B C D
+ 1  · D · ·
+ 2  C D B B
+ 3  C D · ·
+ 4  · · A ·
+    A B C D
+ 1  · D B ·
+ 2  C D B B
+ 3  C D · B
+ 4  · · A ·
+    A B C D
+ 1  · D B B
+ 2  C D B B
+ 3  C D B B
+ 4  · · A ·
+    A B C D
+ 1  C D B B
+ 2  C D B B
+ 3  C D B B
+ 4  C · A ·
+    A B C D
+ 1  C D B B
+ 2  C D B B
+ 3  C D B B
+ 4  C A A A
+核验通过
+    A B C D
+ 1  C D B B
+ 2  C D B B
+ 3  C D B B
+ 4  C · A ·
+仍有格子尚未归属。
+    A B C D
+ 1  · · · ·
+ 2  C D B B
+ 3  C · · ·
+ 4  · · A ·

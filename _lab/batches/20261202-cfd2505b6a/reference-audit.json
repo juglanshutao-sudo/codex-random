@@ -1,0 +1,765 @@
+{
+  "batch": "20261202-cfd2505b6a",
+  "audit_date_utc": "2026-12-03",
+  "scope": "仅对比冻结项目内参照段、指明的来源页面及七个项目的独立复核记录。project_document 和 review_record 从仓库根目录解析。引用文件与 V3 提交对应 blob 逐字一致。source_check 表明来源读取层级。该记录是文献及需求审计。",
+  "projects": [
+    {
+      "slot": "P01",
+      "source_commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+      "project_document": "panel-tickets--cfd2505b6a--p01/README.md",
+      "document_sha256": "4b79996f2f91f73d03c78ad5e4ba81a3082a2853391f1411ddebdba946fd025a",
+      "reference_count": 4,
+      "references": [
+        {
+          "id": "P01-R1",
+          "role": "参照",
+          "title": "Fair algorithms for selecting citizens’ assemblies",
+          "source_url": "https://www.nature.com/articles/s41586-021-03788-6",
+          "project_line": 106,
+          "source_check": "出版物题录、摘要及作者复现材料",
+          "comparison": "对照委员会配额和逐个志愿者的边际机会。",
+          "also_checked": "https://dash.harvard.edu/entities/publication/6098377b-7854-423b-aceb-8c238c071691"
+        },
+        {
+          "id": "P01-R2",
+          "role": "参照",
+          "title": "Fair Sortition Made Transparent",
+          "source_url": "https://papers.nips.cc/paper/2021/hash/d7b431b1a0cc5f032399870ff4710743-Abstract.html",
+          "project_line": 107,
+          "source_check": "打开来源页面",
+          "comparison": "固定一本等概率可抽取的委员会册，便于第三方数票。"
+        },
+        {
+          "id": "P01-R3",
+          "role": "参照",
+          "title": "citizensassemblies-replication",
+          "source_url": "https://github.com/pgoelz/citizensassemblies-replication",
+          "project_line": 108,
+          "source_check": "打开来源页面",
+          "comparison": "作者保存名册、配额与算法输出，供概率分布复查。"
+        },
+        {
+          "id": "P01-R4",
+          "role": "参照",
+          "title": "Sortition Foundation, Algorithm Walk Through",
+          "source_url": "https://sortitionfoundation.github.io/sortition-algorithms/walkthrough/",
+          "project_line": 109,
+          "source_check": "打开来源页面",
+          "comparison": "委员会约束可行性与分布公平目标需要分别检验。"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "source_commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+      "project_document": "roundness-nulls--cfd2505b6a--p02/README.md",
+      "document_sha256": "973985b768e9b4260ee48fe3fa58a0b866036c4060dd629406082d3daaf0acc6",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P02-R1",
+          "role": "参照",
+          "title": "Study on Error Separation of Three-Probe Method",
+          "source_url": "https://doi.org/10.3390/sym14050866",
+          "project_line": 107,
+          "source_check": "打开来源页面",
+          "comparison": "探头布置产生与谐波阶次相关的零响应。"
+        },
+        {
+          "id": "P02-R2",
+          "role": "参照",
+          "title": "Uncertainty evaluation and reduction in three-probe roundness profile measurement",
+          "source_url": "https://doi.org/10.1016/j.precisioneng.2020.11.011",
+          "project_line": 108,
+          "source_check": "出版者索引中的方法与摘要",
+          "comparison": "系统传递函数决定误差传播。",
+          "also_checked": "https://www.sciencedirect.com/science/article/pii/S0141635920310011"
+        },
+        {
+          "id": "P02-R3",
+          "role": "参照",
+          "title": "Robust optimization of multi-probe roundness measurement probe angles",
+          "source_url": "https://doi.org/10.1016/j.measurement.2020.108146",
+          "project_line": 109,
+          "source_check": "作者机构公开论文",
+          "comparison": "角度安装误差改变盲阶和可恢复性，因而应在角度邻域评估候选布置。",
+          "also_checked": "https://acris.aalto.fi/ws/portalfiles/portal/44872505/ENG_Tiainen_et_al_Robust_optimization_of_multi_probe_Measurement.pdf"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "source_commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+      "project_document": "fare-hold--cfd2505b6a--p03/README.md",
+      "document_sha256": "acfb103d3ef3382c0e739cc9cd3c777e2f1d48e25a0b184495146b3d25e5db50",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P03-R1",
+          "role": "参照",
+          "title": "Littlewood, Forecasting and control of passenger bookings",
+          "source_url": "https://doi.org/10.1057/palgrave.rpm.5170134",
+          "project_line": 76,
+          "source_check": "1972 原作、2005 重刊的书目及公开摘要",
+          "comparison": "比较廉价票收入与预留座位的边际期望。",
+          "also_checked": "https://cir.nii.ac.jp/crid/1361981470148379136"
+        },
+        {
+          "id": "P03-R2",
+          "role": "参照",
+          "title": "Selçuk & Avşar, Approximation of sell-out probability",
+          "source_url": "https://hdl.handle.net/11511/69634",
+          "project_line": 77,
+          "source_check": "作者机构归档",
+          "comparison": "用售罄概率描述容量边际价值，动态定价的设定比这里的两批固定价更广。",
+          "also_checked": "https://open.metu.edu.tr/handle/11511/69634"
+        },
+        {
+          "id": "P03-R3",
+          "role": "参照",
+          "title": "Bertsimas & de Boer, Simulation-Based Booking Limits",
+          "source_url": "https://doi.org/10.1287/opre.1040.0164",
+          "project_line": 78,
+          "source_check": "打开来源页面",
+          "comparison": "在随机需求下评估订座限额；项目只作单航段的小分布精确计算。"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "source_commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+      "project_document": "integer-dominance--cfd2505b6a--p04/README.md",
+      "document_sha256": "ca7ce2b7a65d817beb76ba0b74e70f2454f8621b026ea7c5576a219ce66432f6",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P04-R1",
+          "role": "参照",
+          "title": "Ghodsi et al., Dominant Resource Fairness",
+          "source_url": "https://www.usenix.org/legacy/event/nsdi11/tech/full_papers/Ghodsi.pdf",
+          "project_line": 112,
+          "source_check": "打开来源页面",
+          "comparison": "主导份额由已分得资源的最高相对占比决定。"
+        },
+        {
+          "id": "P04-R2",
+          "role": "参照",
+          "title": "Apache Hadoop, DominantResourceCalculator",
+          "source_url": "https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-common/apidocs/org/apache/hadoop/yarn/util/resource/DominantResourceCalculator.html",
+          "project_line": 113,
+          "source_check": "打开来源页面",
+          "comparison": "生产 API 的资源相对容量比较和逐维可容纳判定。"
+        },
+        {
+          "id": "P04-R3",
+          "role": "参照",
+          "title": "Grandl et al., Multi-resource Packing for Cluster Schedulers",
+          "source_url": "https://www.microsoft.com/en-us/research/publication/multi-resource-packing-for-cluster-schedulers/",
+          "project_line": 114,
+          "source_check": "打开来源页面",
+          "comparison": "多维放置的碎片和吞吐需要与公平分别观察。"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "source_commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec",
+      "project_document": "glyph-lease--cfd2505b6a--p05/README.md",
+      "document_sha256": "81a6e286aa659e60fa262e4d66d91feb6f5c679696da554d7621b8bdb880c1fc",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P05-R1",
+          "role": "用户原帖",
+          "title": "Arduino Forum，20×4 LCD 自定义字模问题",
+          "source_url": "https://forum.arduino.cc/t/more-than-8-custom-characters-with-a-20x4-lcd/953247",
+          "project_line": 88,
+          "source_check": "打开来源页面",
+          "comparison": "作者说明了贪吃蛇多个格子重复写同一字模地址的现象。"
+        },
+        {
+          "id": "P05-R2",
+          "role": "参照",
+          "title": "Hitachi HD44780U 数据手册",
+          "source_url": "https://www.pololu.com/file/0J72/HD44780.pdf",
+          "project_line": 92,
+          "source_check": "打开来源页面",
+          "comparison": "显示数据 RAM 与字模 RAM 分离，5×8 模式有八个用户字模。"
+        },
+        {
+          "id": "P05-R3",
+          "role": "参照",
+          "title": "Arduino LiquidCrystal API",
+          "source_url": "https://github.com/arduino-libraries/LiquidCrystal/blob/master/docs/api.md",
+          "project_line": 93,
+          "source_check": "打开来源页面",
+          "comparison": "createChar、setCursor 和按字节写入构成可对照的驱动接口。"
+        },
+        {
+          "id": "P05-R4",
+          "role": "参照",
+          "title": "Adafruit CircuitPython CharLCD API",
+          "source_url": "https://docs.circuitpython.org/projects/charlcd/en/stable/api.html",
+          "project_line": 94,
+          "source_check": "打开来源页面",
+          "comparison": "create_char 接受槽位号和八行点阵数据。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "直接提问与硬件操作",
+        "original_record": "Arduino Forum 首帖。制作者在 20×4 上为贪吃蛇绘制小图块，重写同一 CGRAM 槽后，先前画面同步变化。",
+        "original_references": [
+          "P05-R1"
+        ],
+        "independent_source_observation": "Hitachi 的 CGRAM / DDRAM 定义与 Adafruit 的驱动接口，从另两个来源解释了八槽限制和共享引用。",
+        "independent_references": [
+          "P05-R2",
+          "P05-R4"
+        ],
+        "designer_inference_and_limits": "把已知整段动画离线编译，覆写前允许短暂清屏，是本项目选择。个案无法推导硬件用户数量或现场延迟。",
+        "review_record": "glyph-lease--cfd2505b6a--p05/reviews/tools-final.md",
+        "existing_review_observation": "独立评审在冻结代码上复现 Uno 交叉编译和 273 项驱动/等待轨迹。逻辑与驱动层核对没有覆盖接线实屏。"
+      }
+    },
+    {
+      "slot": "P06",
+      "source_commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e",
+      "project_document": "sounding-layers--cfd2505b6a--p06/README.md",
+      "document_sha256": "16fc1e6682e409b40d4e1859aa8b43514ef3fd960809f2d7f07d2fb44730175d",
+      "reference_count": 4,
+      "references": [
+        {
+          "id": "P06-R1",
+          "role": "参照",
+          "title": "Gilson 等，东格陵兰探空逆温与雾",
+          "source_url": "https://doi.org/10.1029/2018JD028886",
+          "project_line": 86,
+          "source_check": "打开来源页面",
+          "comparison": "逆温起止、高度、强度及小于 100 m 的内部非逆温层处理。"
+        },
+        {
+          "id": "P06-R2",
+          "role": "参照",
+          "title": "Zhang 等，极区地表逆温气候特征",
+          "source_url": "https://doi.org/10.1175/2011JCLI4004.1",
+          "project_line": 86,
+          "source_check": "AMS 出版页面和公开论文",
+          "comparison": "基于真实探空观测比较逆温深度、发生频率及强度。",
+          "also_checked": "https://journals.ametsoc.org/view/journals/clim/24/19/2011jcli4004.1.xml"
+        },
+        {
+          "id": "P06-R3",
+          "role": "参照",
+          "title": "Zhang & Seidel，北极逆温趋势分析困难",
+          "source_url": "https://doi.org/10.1029/2011GL048728",
+          "project_line": 91,
+          "source_check": "原刊索引与 NOAA 作者公开稿",
+          "comparison": "垂直观测分辨率和档案变化会影响识别与长期趋势。",
+          "also_checked": "https://www.arl.noaa.gov/documents/JournalPDFs/Zhang%26Seidel.GRL2011.2011GL048728-1.pdf"
+        },
+        {
+          "id": "P06-R4",
+          "role": "参照",
+          "title": "NOAA IGRA v2.2 Product Description Supplement",
+          "source_url": "https://www.ncei.noaa.gov/pub/data/igra/igra2-product-description-supplement.pdf#page=91",
+          "project_line": 93,
+          "source_check": "打开来源页面",
+          "comparison": "近地逆温派生参数有特定采样密度和高度要求。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "研究方法与公开实测档案",
+        "original_record": "Gilson 等逐次分析真实探空的逆温层边界与强度，并处理薄夹层；随包有 NOAA Fairbanks 2000-01-01 两次测次摘录，来源与校验值见 data/SOURCE.md。",
+        "original_references": [
+          "P06-R1"
+        ],
+        "independent_source_observation": "Zhang 等分析独立极区站档，以实际地面层和垂直分辨率评价方法；NOAA 自有派生量有特定的近地定义。",
+        "independent_references": [
+          "P06-R2",
+          "P06-R3",
+          "P06-R4"
+        ],
+        "designer_inference_and_limits": "为读者提供逐行复核界面是设计推断。温度回落上限和必须恢复前峰是项目增加的条件。未做课堂访谈或长期气候验证。",
+        "review_record": "sounding-layers--cfd2505b6a--p06/reviews/tools-final.md",
+        "existing_review_observation": "独立评审重放归档摘录的 00 UTC 全测次并用自制七行样本区分严格层、薄夹层和缺测。",
+        "observation_archive": "sounding-layers--cfd2505b6a--p06/data/fairbanks-20000101.txt",
+        "provenance_document": "sounding-layers--cfd2505b6a--p06/data/SOURCE.md",
+        "original_source_url": "https://www.ncei.noaa.gov/pub/data/igra/data/data-por/USM00070261-data.txt.zip"
+      }
+    },
+    {
+      "slot": "P07",
+      "source_commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4",
+      "project_document": "paste-window--cfd2505b6a--p07/README.md",
+      "document_sha256": "09a5818bbbcd1c02067a34e5c291e0e514061ce6a23a15e3c0e6fd76bb4579c1",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P07-R1",
+          "role": "参照",
+          "title": "Eurocircuits, Solder Paste Data Preparation",
+          "source_url": "https://www.eurocircuits.com/technical-guidelines/assembly-manufacturing-technology/solder-paste-data-preparation/",
+          "project_line": 64,
+          "source_check": "打开来源页面",
+          "comparison": "工厂逐级核对焊膏层开口、厚度及比率。"
+        },
+        {
+          "id": "P07-R2",
+          "role": "参照",
+          "title": "Ucamco, Gerber Layer Format Specification 2024.05",
+          "source_url": "https://www.ucamco.com/files/downloads/file_en/456/gerber-layer-format-specification-revision-2024-05_en.pdf",
+          "project_line": 65,
+          "source_check": "打开来源页面",
+          "comparison": "坐标、省略位置、孔径和 D03 闪绘的格式语义。"
+        },
+        {
+          "id": "P07-R3",
+          "role": "参照",
+          "title": "Indium, Powder Choice and Stencil Design Guidelines",
+          "source_url": "https://www.indium.com/wp-content/uploads/2025/03/Powder-Choice-and-Stencil-Design-Guidelines-APPNOTE-97742-A4-R4-1.pdf#page=2",
+          "project_line": 66,
+          "source_check": "打开来源页面",
+          "comparison": "开口面积对侧壁面积之比和粉末选择影响释放判据。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "制造商制程记录与技术规范",
+        "original_record": "Eurocircuits 记录制板人员怎样用客户焊膏层核对开口、厚度、面积比和印刷量。",
+        "original_references": [
+          "P07-R1"
+        ],
+        "independent_source_observation": "独立供货商 Indium 给出侧壁面积与开口面积比的判据；Eurocircuits 使用 >0.66，Indium 使用 ≥0.66。Ucamco 说明输入图元的语义。",
+        "independent_references": [
+          "P07-R2",
+          "P07-R3"
+        ],
+        "designer_inference_and_limits": "定位原坐标、并排厚度对照和演示用 0.12 mm 桥宽是该工作台的设计判断。数字阈值没有验证制造良率。",
+        "review_record": "paste-window--cfd2505b6a--p07/reviews/tools-final.md",
+        "existing_review_observation": "独立评审自制双圆 Gerber，重算 0.2 mm 上限和 0.1 mm 桥宽，并在实际浏览器定位限制孔。"
+      }
+    },
+    {
+      "slot": "P08",
+      "source_commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174",
+      "project_document": "roast-phases--cfd2505b6a--p08/README.md",
+      "document_sha256": "019666c211256f592a4fcbfd20ac04aaedff869d4c9bd1ae71ff1414fac0cc86",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P08-R1",
+          "role": "用户原帖",
+          "title": "Home-Barista，复烘比较的第 81 帖",
+          "source_url": "https://www.home-barista.com/roasting/coffee-roasting-best-practices-scott-rao-t65601-80.html",
+          "project_line": 65,
+          "source_check": "原帖索引保留作者、时间与完整第 81 帖段落",
+          "comparison": "操作者直接询问，复烘时应优先复现各阶段时长还是豆温变化率曲线。"
+        },
+        {
+          "id": "P08-R2",
+          "role": "参照",
+          "title": "Artisan Background",
+          "source_url": "https://docs.artisan.tools/desktop/roasting/background/",
+          "project_line": 69,
+          "source_check": "打开来源页面",
+          "comparison": "载入基准批，选择事件作背景对齐。"
+        },
+        {
+          "id": "P08-R3",
+          "role": "参照",
+          "title": "Artisan Roast Comparator",
+          "source_url": "https://artisan.tools/blog/2020-05-26-roast-comparator/",
+          "project_line": 70,
+          "source_check": "打开来源页面",
+          "comparison": "按所选事件叠加批次、选择曲线并比较同豆复烘。"
+        },
+        {
+          "id": "P08-R4",
+          "role": "参照",
+          "title": "Cropster Roast Compare",
+          "source_url": "https://help.cropster.com/3290522",
+          "project_line": 71,
+          "source_check": "打开来源页面",
+          "comparison": "报告结合曲线和阶段统计，可带工艺注记与杯测。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "操作者第一人称提问与烘焙软件操作记录",
+        "original_record": "Home-Barista 第 81 帖，CarefreeBuzzBuzz 于 2020-06-18 询问复烘应优先匹配阶段时长还是 btROR，并提到以 Artisan Comparator 核查阶段时长。",
+        "original_references": [
+          "P08-R1"
+        ],
+        "independent_source_observation": "Artisan 和独立厂商 Cropster 的说明分别展示事件对齐和阶段/曲线并列报告，证实比较批次的工作流程存在。",
+        "independent_references": [
+          "P08-R2",
+          "P08-R3",
+          "P08-R4"
+        ],
+        "designer_inference_and_limits": "本作改用 BT 豆温并只比较两批，能度量阶段时间和共同覆盖内 BT 差异。原帖中的 btROR 是豆温变化率。阶段比较工作流成立，哪种目标更能复现风味、BT 能否代替 btROR 均未获得证据。",
+        "review_record": "roast-phases--cfd2505b6a--p08/reviews/tools-final.md",
+        "existing_review_observation": "独立评审自制两批线性 CSV 和侧表，以转黄时间改变重算阶段差，属数值复核。"
+      }
+    },
+    {
+      "slot": "P09",
+      "source_commit": "528eea2c64cdaae599698a5fde3f898e54daf362",
+      "project_document": "eccentric-gore--cfd2505b6a--p09/README.md",
+      "document_sha256": "e0eb08a388b10f4d22057ac3715c56ea6da67d84d83f2e46c94c33d5ae2ded93",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P09-R1",
+          "role": "参照",
+          "title": "Ruthen Systems, Eccentric Reducer Layout by Hand",
+          "source_url": "https://ruthensystems.com/guides/eccentric-reducer-layout",
+          "project_line": 32,
+          "source_check": "打开来源页面",
+          "comparison": "齐边偏心件的尺寸、斜长、弧弦误差及手工步骤。"
+        },
+        {
+          "id": "P09-R2",
+          "role": "参照",
+          "title": "Static Equipment Academy, Eccentric Cone Layout Calculator",
+          "source_url": "https://staticequipmentacademy.com/free-resources/eccentric-cone-calculator/",
+          "project_line": 33,
+          "source_check": "打开来源页面",
+          "comparison": "将真实母线、对角线和展开图作为可读、可导出的工序结果。"
+        },
+        {
+          "id": "P09-R3",
+          "role": "参照",
+          "title": "Brian Coey, Pattern Development: Sheet Metal Level 1",
+          "source_url": "https://openlibrary-repo.ecampusontario.ca/jspui/bitstream/123456789/923/3/Pattern-Development-Sheet-Metal-Level-1-1628880253.html",
+          "project_line": 34,
+          "source_check": "打开来源页面",
+          "comparison": "职业教材按等分、取真长和三角展开组织制样。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "工艺实作示例与职业教材",
+        "original_record": "Ruthen 发布带尺寸的 300/150、高 200、偏心 75 mm 的放样过程，说明弦长代替口沿步长的不足。",
+        "original_references": [
+          "P09-R1"
+        ],
+        "independent_source_observation": "Coey 职业教材给出三角作图，Static Equipment Academy 另有按实际母线和对角线制表与展开的工具。",
+        "independent_references": [
+          "P09-R2",
+          "P09-R3"
+        ],
+        "designer_inference_and_limits": "零厚度纸模、双向偏移、A4 拼打及重开工单是产品推断。已知工艺支持计算用途；设备与纸材合缝仍需现场试配。",
+        "review_record": "eccentric-gore--cfd2505b6a--p09/reviews/workshop-final.md",
+        "existing_review_observation": "独立评审从两份数字 PDF 复原 264 条三角边，并另造单轴 98% 的缩放负例。未实际折纸。"
+      }
+    },
+    {
+      "slot": "P10",
+      "source_commit": "4f09d64715689aeb2dd9b16d65e4ed2a7f2542d2",
+      "project_document": "waybill-shift--cfd2505b6a--p10/STAGES.md",
+      "document_sha256": "a366d07252f94531a58f62ccfcc4a6f0daf65a09059cc8c956dcda5780dc4fb1",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P10-R1",
+          "role": "参照",
+          "title": "Operations SIG, Car Cards Q&A",
+          "source_url": "https://www.opsig.org/Resources/Primer_CarCards",
+          "project_line": 9,
+          "source_check": "打开来源页面",
+          "comparison": "第 4、5、26 问记录卡片翻面、停留时间和回空循环的困惑。"
+        },
+        {
+          "id": "P10-R2",
+          "role": "参照",
+          "title": "Gateway NMRA, Designing Model Railroad Operations",
+          "source_url": "https://www.gatewaynmra.org/1999/designing-model-railroad-operations/",
+          "project_line": 10,
+          "source_check": "打开来源页面",
+          "comparison": "Phase 8 用车卡和股道卡盒随当前车辆位置交接。"
+        },
+        {
+          "id": "P10-R3",
+          "role": "参照",
+          "title": "JMRI OperationsPro User Guide",
+          "source_url": "https://www.jmri.org/help/en/manual/JMRI_OPS_UsersGuide/Ops_Start.shtml",
+          "project_line": 11,
+          "source_check": "打开来源页面",
+          "comparison": "取送车班单同时考虑车辆、股道容长和列车长度。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "模型铁路操作员问答与运营手册",
+        "original_record": "Operations SIG 问答 Q4、Q5、Q26 记录何时翻面、停站及回空的处理，Q26 专门举出第四程后循环。",
+        "original_references": [
+          "P10-R1"
+        ],
+        "independent_source_observation": "Gateway NMRA Phase 8 将车卡按车的实际股道放入卡盒；JMRI 的班单说明加入取送车顺序及长度限制。",
+        "independent_references": [
+          "P10-R2",
+          "P10-R3"
+        ],
+        "designer_inference_and_limits": "以单列车、固定四面运单、收班回执和自动翻面管理交接属于设计选择。证据支持工作流程；真实俱乐部未试班。",
+        "review_record": "waybill-shift--cfd2505b6a--p10/reviews/workshop-final.md",
+        "existing_review_observation": "独立评审分别重印两个实际停车站的数字收据，并在后班结束后核查旧班的车号、面号和股道。"
+      }
+    },
+    {
+      "slot": "P11",
+      "source_commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1",
+      "project_document": "copyists-crossing--cfd2505b6a--p11/README.md",
+      "document_sha256": "3a186eaf1a2f5cee8d2a429d25f6a4f9eaf20eff5822fda6de5932534e101411",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P11-R1",
+          "role": "参照",
+          "title": "Stemmaweb and Stexaminer",
+          "source_url": "https://stemmaweb.net/stemmaweb/about",
+          "project_line": 64,
+          "source_check": "打开来源页面",
+          "comparison": "按异文位置查看见证并检查与谱系相容的解释。"
+        },
+        {
+          "id": "P11-R2",
+          "role": "参照",
+          "title": "Tara Andrews, Analysis of Variation Significance in Artificial Traditions Using Stemmaweb",
+          "source_url": "https://ucrisportal.univie.ac.at/en/publications/analysis-of-variation-significance-in-artificial-traditions-using/",
+          "project_line": 65,
+          "source_check": "打开来源页面",
+          "comparison": "以人为生成的传本研究异文的辨识价值。"
+        },
+        {
+          "id": "P11-R3",
+          "role": "参照",
+          "title": "Camps, Gabay & Riva, Open Stemmata",
+          "source_url": "https://eadh2021.culintec.de/CAMPS_Jean_Baptiste__em_Open_Stemmata__em___A_Digital_Collec.html",
+          "project_line": 66,
+          "source_check": "打开来源页面",
+          "comparison": "数字化有向谱系可标出传抄污染。"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "source_commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0",
+      "project_document": "dovetail-dividers--cfd2505b6a--p12/README.md",
+      "document_sha256": "9a327a3f5e89c0ff24498fef440ed5fab3039f02aecbc7dc294463a88512c04c",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P12-R1",
+          "role": "参照",
+          "title": "Woodcraft, Demystifying Hand-Cut Dovetails",
+          "source_url": "https://www.woodcraft.com/blogs/cabinetry-furniture-making/demystifying-hand-cut-dovetails",
+          "project_line": 64,
+          "source_check": "打开来源页面",
+          "comparison": "先标两端半针，再用同一分规从两端跨步。"
+        },
+        {
+          "id": "P12-R2",
+          "role": "参照",
+          "title": "Andy Rae, Dovetail Anatomy 101",
+          "source_url": "https://www.woodcraft.com/blogs/magazine/dovetail-anatomy-101",
+          "project_line": 65,
+          "source_check": "打开来源页面",
+          "comparison": "实际读者问题涉及夹具布局、外缘半针宽度和角部处理。"
+        },
+        {
+          "id": "P12-R3",
+          "role": "参照",
+          "title": "Michael Pekovich, Layout Kit for Dovetails",
+          "source_url": "https://www.finewoodworking.com/2025/02/20/layout-kit-for-dovetails",
+          "project_line": 66,
+          "source_check": "原站可索引的作者导语；全文直接访问受限",
+          "comparison": "木工教师指出从实切尾板转划针板是教学中的难点。"
+        }
+      ],
+      "demand_evidence": {
+        "kind": "木工读者问答、手切教程和教师一手经验",
+        "original_record": "Andy Rae 回答夹具布置及窄边半针问题；Pekovich 依据教学经验指出，实切尾板到针板的精准转划是难点。",
+        "original_references": [
+          "P12-R2",
+          "P12-R3"
+        ],
+        "independent_source_observation": "Woodcraft 的另一篇手切教程示范双向分规跨步；Pekovich 来自另一刊物，独立说明对位与转划。",
+        "independent_references": [
+          "P12-R1",
+          "P12-R3"
+        ],
+        "designer_inference_and_limits": "纸样成对编号、按刀宽筛选、沿深度线性误差包络是本项目的方法。工艺需求有记录，木材湿胀、强度与实际推入力未测量。",
+        "review_record": "dovetail-dividers--cfd2505b6a--p12/reviews/workshop-final.md",
+        "existing_review_observation": "独立评审在裁后数字纸样和两板 PDF 中核对配对号、刀具余宽及特定侧壁的干涉深度。"
+      }
+    },
+    {
+      "slot": "P13",
+      "source_commit": "4a6754b5cf6f91b66e09d870cdb73c036011f54b",
+      "project_document": "submerged-third--cfd2505b6a--p13/README.md",
+      "document_sha256": "3a9a8ba24167480427f39c1424dc914b67e98453a6fd96405cf40d91aa6a1fab",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P13-R1",
+          "role": "参照",
+          "title": "Newton Armstrong, Stockhausen’s MANTRA: A Technical Guide",
+          "source_url": "https://www.staff.city.ac.uk/newton.armstrong.1/mantra/main.html",
+          "project_line": 78,
+          "source_check": "原作者页面及索引导语",
+          "comparison": "现场演出设置将演奏、振荡器频率和调制处置分开。"
+        },
+        {
+          "id": "P13-R2",
+          "role": "参照",
+          "title": "IRCAM, Mixtur",
+          "source_url": "https://resources.ircam.fr/en/work/mixtur",
+          "project_line": 79,
+          "source_check": "打开来源页面",
+          "comparison": "作品编制含管弦乐队、波形发生器和环形调制器。"
+        },
+        {
+          "id": "P13-R3",
+          "role": "参照",
+          "title": "Csound FLOSS Manual, Amplitude and Ring Modulation",
+          "source_url": "https://files.csound-tutorial.net/floss_manual/Release04/Cs_FM_04_ScrapBook/c-amplitude-and-ringmodulation.html",
+          "project_line": 80,
+          "source_check": "打开来源页面",
+          "comparison": "双极正弦乘积、直流偏置和残留载波的关系。"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "source_commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+      "project_document": "once-ledger--cfd2505b6a--p14/RESEARCH.md",
+      "document_sha256": "c30d3ba86de9654565986510a41056dd3bd253e33a0f376ad91655a645289106",
+      "reference_count": 4,
+      "references": [
+        {
+          "id": "P14-R1",
+          "role": "参照",
+          "title": "Jean-Yves Girard, Linear Logic",
+          "source_url": "https://girard.perso.math.cnrs.fr/linear.pdf",
+          "project_line": 42,
+          "source_check": "可打开作者扫描 PDF；无可搜索文本",
+          "comparison": "线性假设与张量联结词为一次性资源和配对提供理论依据。"
+        },
+        {
+          "id": "P14-R2",
+          "role": "参照",
+          "title": "Cervesato, Hodas & Pfenning, Efficient Resource Management for Linear Logic Proof Search",
+          "source_url": "https://www.cs.cmu.edu/~fp/papers/erm97.pdf",
+          "project_line": 43,
+          "source_check": "打开来源页面",
+          "comparison": "张量目标的上下文划分带来可观察的搜索负担。"
+        },
+        {
+          "id": "P14-R3",
+          "role": "参照",
+          "title": "Chris Martens, Ceptre",
+          "source_url": "https://www.cs.cmu.edu/~cmartens/ceptre.pdf",
+          "project_line": 44,
+          "source_check": "打开来源页面",
+          "comparison": "用资源消耗与替换表达生成式操作。"
+        },
+        {
+          "id": "P14-R4",
+          "role": "参照",
+          "title": "Tadao Murata, Petri Nets: Properties, Analysis and Applications",
+          "source_url": "https://www.dsc.ufcg.edu.br/~abrantes/CursosAnteriores/MVSRP/murata89.pdf",
+          "project_line": 48,
+          "source_check": "打开来源页面",
+          "comparison": "线性不变量可给出必要条件，为否定可达性提供独立证据。"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "source_commit": "16a306c5efd348572ec35bee935b9c9457762452",
+      "project_document": "five-vowel-house--cfd2505b6a--p15/README.md",
+      "document_sha256": "37e4570b6852dadadd9e9804740b3276a3315fc0202724646686d70926c9c2bf",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P15-R1",
+          "role": "参照",
+          "title": "Oulipo, Monovocalisme",
+          "source_url": "https://oulipo.net/contraintes/monovocalisme",
+          "project_line": 62,
+          "source_check": "打开来源页面",
+          "comparison": "字面仅用一种元音的写作约束，以及按发音设限的变式。"
+        },
+        {
+          "id": "P15-R2",
+          "role": "参照",
+          "title": "The Missouri Review, A Conversation with Christian Bök",
+          "source_url": "https://missourireview.com/a-conversation-with-christian-bok/",
+          "project_line": 63,
+          "source_check": "打开来源页面",
+          "comparison": "页面介绍 Eunoia 的分章元音限制与声音诗实践。"
+        },
+        {
+          "id": "P15-R3",
+          "role": "参照",
+          "title": "Petr Vurm, Deux chronotopes qui diffèrent à une lettre près",
+          "source_url": "https://journals.phil.muni.cz/erb/article/view/26061",
+          "project_line": 64,
+          "source_check": "打开来源页面",
+          "comparison": "互补字母约束会改变小说可用的时空词汇。"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "source_commit": "c5dea1e9a57760672359bd0c8a0b40bb104470e4",
+      "project_document": "ferry-of-sounds--cfd2505b6a--p16/README.md",
+      "document_sha256": "930ae919be62ea897e125bfeaa088f644f694874088fb19a448691332d3a45be",
+      "reference_count": 3,
+      "references": [
+        {
+          "id": "P16-R1",
+          "role": "参照",
+          "title": "MIT 24.961, Ordered Rules",
+          "source_url": "https://ocw.mit.edu/courses/24-961-introduction-to-phonology-fall-2014/f1c444fd28b681ab688292ab7b806881_MIT24_961F14_Lecture3.pdf",
+          "project_line": 51,
+          "source_check": "打开来源页面",
+          "comparison": "规则次序改变后续规则的应用环境。"
+        },
+        {
+          "id": "P16-R2",
+          "role": "参照",
+          "title": "Mark Rosenfelder, SCA² Help",
+          "source_url": "https://www.zompist.com/scahelp.html",
+          "project_line": 52,
+          "source_check": "打开来源页面",
+          "comparison": "规则次序、环境、边界及中间推导输出。"
+        },
+        {
+          "id": "P16-R3",
+          "role": "参照",
+          "title": "Penn Linguistics 001, Language Change and Historical Reconstruction",
+          "source_url": "https://babel.ling.upenn.edu/courses/Fall_2005/ling001/language_change.html",
+          "project_line": 53,
+          "source_check": "原站全文受限；课程索引提供同源词例和重建推理",
+          "comparison": "多个同源词实例的成组对应支撑历史比较。"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "projects": 16,
+    "technical_references": 51,
+    "additional_first_person_threads": 2,
+    "minimum_references_per_project": 3,
+    "demand_projects": [
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P12"
+    ],
+    "limits": [
+      "P08 的公开问题使用豆温变化率，交付范围是阶段时长与豆温。",
+      "P12 的第三项与 P16 的第三项按原站可检索摘录核对。七项均以公开记录或工作流立项。未发现为市场规模或整机使用效果提供依据的证据。"
+    ]
+  }
+}

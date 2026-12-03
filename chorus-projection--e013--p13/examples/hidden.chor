@@ -1,0 +1,5 @@
+roles Author Editor Press Reader
+start verdict
+verdict: Author -> Editor { approve: green, decline: red }
+green: Press -> Reader { print: end }
+red: Press -> Reader { shelve: end }

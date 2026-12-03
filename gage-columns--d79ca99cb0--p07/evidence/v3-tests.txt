@@ -1,0 +1,19 @@
+test_corrupt_archive_diagnostics (test_cli.Flow.test_corrupt_archive_diagnostics) ... ok
+test_crlf_bom_and_missing_final_newline (test_cli.Flow.test_crlf_bom_and_missing_final_newline) ... ok
+test_empty_table (test_cli.Flow.test_empty_table) ... ok
+test_instantaneous_layout_retains_timezone_and_statistic_absence (test_cli.Flow.test_instantaneous_layout_retains_timezone_and_statistic_absence) ... ok
+test_long_ordinary_value_and_qualifier_cells (test_cli.Flow.test_long_ordinary_value_and_qualifier_cells) ... ok
+test_malformed_input_leaves_no_output (test_cli.Flow.test_malformed_input_leaves_no_output) ... ok
+test_preserves_existing_destinations (test_cli.Flow.test_preserves_existing_destinations) ... ok
+test_real_round_trip_and_source_coordinates (test_cli.Flow.test_real_round_trip_and_source_coordinates) ... ok
+test_repeated_codes_and_nonadjacent_qualifiers (test_cli.Flow.test_repeated_codes_and_nonadjacent_qualifiers) ... ok
+test_code_column_added_empty_timezone_state_series_identity (test_compare.Comparison.test_code_column_added_empty_timezone_state_series_identity) ... ok
+test_demo_reordered_stations_sensors_and_dst (test_compare.Comparison.test_demo_reordered_stations_sensors_and_dst) ... ok
+test_duplicate_keys_and_blank_identity_return_every_candidate (test_compare.Comparison.test_duplicate_keys_and_blank_identity_return_every_candidate) ... ok
+test_real_reordering_only_and_empty_tables (test_compare.Comparison.test_real_reordering_only_and_empty_tables) ... ok
+test_validates_both_archives_before_emitting_report (test_compare.Comparison.test_validates_both_archives_before_emitting_report) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.208s
+
+OK

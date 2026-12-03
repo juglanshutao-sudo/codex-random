@@ -1,0 +1,15 @@
+score.py counter CB --hint --save /tmp/sink-review-bmd3nife/tape.json --levels /tmp/sink-review-bmd3nife/my-levels.json exit 0 逆行四响 ｜目标铃谱 0 4 1 0 2
+1  投 C  入汇 0  放电 无  稳态 2 2 2 2
+2  投 B  入汇 4  放电 BACDBCDABC  稳态 2 1 0 2
+局面 playing  余币 2 1 0 2
+可通关续谱数 1 下一手 D
+score.py --load /tmp/sink-review-bmd3nife/tape.json --hint --levels /tmp/sink-review-bmd3nife/my-levels.json exit 0 逆行四响 ｜目标铃谱 0 4 1 0 2
+1  投 C  入汇 0  放电 无  稳态 2 2 2 2
+2  投 B  入汇 4  放电 BACDBCDABC  稳态 2 1 0 2
+局面 playing  余币 2 1 0 2
+可通关续谱数 1 下一手 D
+score.py duet A --levels /tmp/sink-review-bmd3nife/my-levels.json --save /tmp/sink-review-bmd3nife/my-levels.json exit 0 双站起拍 ｜目标铃谱 1 1
+1  投 A  入汇 1  放电 A  稳态 0 1
+局面 playing  余币 0 1
+level source changed True
+score.py duet AB --levels /tmp/sink-review-bmd3nife/my-levels.json exit 2 关卡数量应为 1–24

@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-2c70a828-P01",
+  "batch_id": "20261202-2c70a828",
+  "title": "拉普拉斯反演的有效位",
+  "summary": "实轴 Gaver–Stehfest 逐阶反演、三种算术精度路径和独立复平面对照，测量舍入与有限阶近似的分界。",
+  "category": "F",
+  "version": "V3",
+  "status": "已完成独立终验",
+  "run": "python oscillation.py",
+  "demo": "evidence/v3/oscillation.json",
+  "core_mechanism": "精确有理权重和三种算术反演逐点配对；同阶重放与解析参照拆分误差",
+  "keywords": [
+    "逆拉普拉斯",
+    "Stehfest",
+    "相消",
+    "振荡",
+    "数值精度"
+  ],
+  "review": "reviews/README.md"
+}

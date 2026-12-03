@@ -1,0 +1,51 @@
+{
+  "sample_rate": 24000,
+  "duration_s": 5.5,
+  "slots": [
+    {
+      "channel": 1,
+      "box": "SL",
+      "start_s": 0.0,
+      "stop_s": 0.7,
+      "counted_pulses": 1,
+      "peak_pcm16": 2067,
+      "bleed_samples": 0
+    },
+    {
+      "channel": 2,
+      "box": "RR",
+      "start_s": 0.7,
+      "stop_s": 1.6,
+      "counted_pulses": 2,
+      "peak_pcm16": 2067,
+      "bleed_samples": 0
+    },
+    {
+      "channel": 3,
+      "box": "FR",
+      "start_s": 1.6,
+      "stop_s": 2.7,
+      "counted_pulses": 3,
+      "peak_pcm16": 2067,
+      "bleed_samples": 0
+    },
+    {
+      "channel": 4,
+      "box": "C",
+      "start_s": 2.7,
+      "stop_s": 4.0,
+      "counted_pulses": 4,
+      "peak_pcm16": 2067,
+      "bleed_samples": 0
+    },
+    {
+      "channel": 5,
+      "box": "FL",
+      "start_s": 4.0,
+      "stop_s": 5.5,
+      "counted_pulses": 5,
+      "peak_pcm16": 2067,
+      "bleed_samples": 0
+    }
+  ]
+}

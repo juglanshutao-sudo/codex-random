@@ -1,0 +1,63 @@
+test_complete_count_and_untrusted_certificate (test_count.CountTest.test_complete_count_and_untrusted_certificate) ... ok
+test_partial_frontier_counts_mixed_levels (test_count.CountTest.test_partial_frontier_counts_mixed_levels) ... ok
+test_exact_upper_limit_and_finite_death (test_cover.CoverTest.test_exact_upper_limit_and_finite_death) ... ERROR
+test_export_compact_certificate_and_old_checkpoint (test_cover.CoverTest.test_export_compact_certificate_and_old_checkpoint) ... FAIL
+test_forged_digit_count_input_and_status_are_rejected (test_cover.CoverTest.test_forged_digit_count_input_and_status_are_rejected) ... ERROR
+test_integer_valued_identity_and_nonconstant_fallback (test_cover.CoverTest.test_integer_valued_identity_and_nonconstant_fallback) ... ERROR
+test_external_problem_binding_and_untrusted_input (test_orchard.DetachedVerifierTest.test_external_problem_binding_and_untrusted_input) ... ok
+test_all_prefixes_verified_and_resume_identically (test_orchard.OrchardTest.test_all_prefixes_verified_and_resume_identically) ... ok
+test_cli_restart_export_and_no_partial_overwrite (test_orchard.OrchardTest.test_cli_restart_export_and_no_partial_overwrite) ... ok
+test_exhaustive_finite_root_oracle (test_orchard.OrchardTest.test_exhaustive_finite_root_oracle) ... ok
+test_forged_checkpoints_and_proofs_are_rejected (test_orchard.OrchardTest.test_forged_checkpoints_and_proofs_are_rejected) ... ok
+test_invalid_inputs (test_orchard.OrchardTest.test_invalid_inputs) ... ok
+test_singular_expansion_is_compact_with_small_budget (test_orchard.OrchardTest.test_singular_expansion_is_compact_with_small_budget) ... ok
+test_unique_split_and_dead_against_substitution (test_v0.LiftRuleTest.test_unique_split_and_dead_against_substitution) ... ok
+
+======================================================================
+ERROR: test_exact_upper_limit_and_finite_death (test_cover.CoverTest.test_exact_upper_limit_and_finite_death)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 25, in test_exact_upper_limit_and_finite_death
+    initial=solve(c,p,e,0)
+            ^^^^^^^^^^^^^^
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 16, in solve
+    return advance(new({"coefficients":c,"prime":p,"exponent":e},strategy="auto"), budget)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: new() got an unexpected keyword argument 'strategy'
+
+======================================================================
+ERROR: test_forged_digit_count_input_and_status_are_rejected (test_cover.CoverTest.test_forged_digit_count_input_and_status_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 45, in test_forged_digit_count_input_and_status_are_rejected
+    genuine=solve([0],3,8)
+            ^^^^^^^^^^^^^^
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 16, in solve
+    return advance(new({"coefficients":c,"prime":p,"exponent":e},strategy="auto"), budget)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: new() got an unexpected keyword argument 'strategy'
+
+======================================================================
+ERROR: test_integer_valued_identity_and_nonconstant_fallback (test_cover.CoverTest.test_integer_valued_identity_and_nonconstant_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 37, in test_integer_valued_identity_and_nonconstant_fallback
+    s=solve([0,-2,2],2,2)
+      ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 16, in solve
+    return advance(new({"coefficients":c,"prime":p,"exponent":e},strategy="auto"), budget)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: new() got an unexpected keyword argument 'strategy'
+
+======================================================================
+FAIL: test_export_compact_certificate_and_old_checkpoint (test_cover.CoverTest.test_export_compact_certificate_and_old_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/lift-orchard--5fb1bc7f--p09/tests/test_cover.py", line 67, in test_export_compact_certificate_and_old_checkpoint
+    self.assertEqual(json.loads(run("count",compact))["lower"],251**120)
+AssertionError: 0 != 91379037168908263169682887613159007837823[242 chars]80001
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.599s
+
+FAILED (failures=1, errors=3)

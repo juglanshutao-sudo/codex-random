@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "title": "ABORT 已送达但尚未落盘",
+  "tx": "T",
+  "participants": [
+    "A",
+    "B"
+  ],
+  "events": [
+    "timeout C",
+    "tell A",
+    "deliver C A ABORT",
+    "timeout A",
+    "mark BEFORE",
+    "apply A",
+    "mark AFTER"
+  ]
+}

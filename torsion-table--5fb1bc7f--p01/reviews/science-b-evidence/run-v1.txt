@@ -1,0 +1,63 @@
+$ python verify.py  test_export_reopen_and_scan (__main__.PublicEntry.test_export_reopen_and_scan) ... ok
+test_boundaries_and_crossing (__main__.Science.test_boundaries_and_crossing) ... ok
+test_dense_probe_discrete_solution (__main__.Science.test_dense_probe_discrete_solution) ... ok
+test_metrics_and_units (__main__.Science.test_metrics_and_units) ... ok
+test_source_values_and_tail (__main__.Science.test_source_values_and_tail) ... ok
+test_transpose_and_scale (__main__.Science.test_transpose_and_scale) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.277s
+
+OK
+$ python cli.py sweep --out /tmp/tmpldfjr9xa/sweep {"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+已写入 /tmp/tmpldfjr9xa/sweep 
+sweep: {
+  "protocol_sha256": "c7ed0ab5b4ade35cfc80b6aafdd113c9b8155cfba4443668f3d258b0ac133742",
+  "cases": 48,
+  "rows": 192,
+  "decisions": {
+    "H1": {
+      "supported_on_grid": true,
+      "exceptions": []
+    },
+    "H2": {
+      "supported_on_grid": true,
+      "exceptions": []
+    },
+    "Q1": {
+      "supported_on_grid": true,
+      "exceptions": []
+    }
+  },
+  "thin_J_error_at_10": 0.06726420669478639,
+  "thin_J_error_at_20": 0.032537789062934586,
+  "smallest_polar_J_error": 0.18558974034709763,
+  "worst_fine_absolute_J_error": 0.0007930773425506299,
+  "worst_fine_ratio": 1,
+  "threshold_5pct_status": "single",
+  "threshold_5pct_brackets": [
+    {
+      "sample_bracket": [
+        12,
+        16
+      ],
+      "refined_bracket": [
+        13.235226392745972,
+        13.235226452350616
+      ]
+    }
+  ]
+}
+
+$ python cli.py solve /tmp/tmpldfjr9xa/input.json --out /tmp/tmpldfjr9xa/run J = 0.14057701 mm⁴
+转角 = -84.281924 rad
+已写入 /tmp/tmpldfjr9xa/run 
+ratio, independent_J, project_minus_independent_J, independent_tail_bound, thin_J_relative, thin_twist_relative, FD_J_relative: 1.0 0.14057701484570953 1.1553050183188418e-10 2.196659605366602e-10 1.3711794806941957 -0.5782689551162798 -0.00561473788974487
+$ python cli.py solve /tmp/tmpldfjr9xa/input.json --out /tmp/tmpldfjr9xa/run J = 0.58182404 mm⁴
+转角 = -20.363719 rad
+已写入 /tmp/tmpldfjr9xa/run 
+ratio, independent_J, project_minus_independent_J, independent_tail_bound, thin_J_relative, thin_twist_relative, FD_J_relative: 2.375 0.5818240421160967 8.687134345208847e-10 1.7322291321616514e-09 0.36066337617356736 -0.2650643667560292 -0.0028897293776914967
+$ python cli.py solve /tmp/tmpldfjr9xa/input.json --out /tmp/tmpldfjr9xa/run J = 4.0565837 mm⁴
+转角 = -2.9207092 rad
+已写入 /tmp/tmpldfjr9xa/run 
+ratio, independent_J, project_minus_independent_J, independent_tail_bound, thin_J_relative, thin_twist_relative, FD_J_relative: 12.8 4.056583593083746 1.1482771800075398e-07 2.3174231638312366e-07 0.051788148324286354 -0.049238193458250534 -0.00190254197444506

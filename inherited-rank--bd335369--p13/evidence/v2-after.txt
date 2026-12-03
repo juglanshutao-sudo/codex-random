@@ -1,0 +1,16 @@
+valid unowned save: exit=0, expected=0; unowned
+valid unowned oracle: exit=0, expected=0; case.r {'off': 2, 'on': 2} frames OK
+valid unowned replay: exit=0, expected=0; exact replay OK off=error on=error
+dance oracle: exit=1, expected=1; A: invalid instruction ['dance', 'R']
+dance replay: exit=1, expected=1; A: invalid instruction ['dance', 'R']
+direct: exit=1, expected=1; record output refers to the input scenario; choose another path
+  scenario sha256(prefix) e8e392e21e32c4f1 -> e8e392e21e32c4f1
+symlink: exit=1, expected=1; record output refers to the input scenario; choose another path
+  scenario sha256(prefix) e8e392e21e32c4f1 -> e8e392e21e32c4f1
+hardlink: exit=1, expected=1; record output refers to the input scenario; choose another path
+  scenario sha256(prefix) e8e392e21e32c4f1 -> e8e392e21e32c4f1
+invalid script existing target: exit=1, expected=1; A: invalid instruction ['dance', 'R']
+invalid script fresh target: exit=1, expected=1; A: invalid instruction ['dance', 'R']
+  existing target intact: True fresh target absent: True
+directory target: exit=1, expected=1; record output must be a file
+all review expectations: True

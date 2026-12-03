@@ -1,0 +1,289 @@
+{
+  "status": "complete",
+  "flags": [],
+  "discharge_L_s": 11911.647220961415,
+  "settings": {
+    "pre_s": [
+      1.0,
+      150.0
+    ],
+    "post_s": [
+      740.0,
+      850.0
+    ],
+    "mass_mg": 100000000.0,
+    "mass_source": "SD_cal.csv footer 100kg and Notebook 1 variable/table; code comment says 1 kg",
+    "slope_mg_L_per_uS_cm": 0.486498204787315,
+    "calibration_source": "SD_cal.csv seven points; reproduce with python3 probe.py; table/code discrepancy in SOURCES.md",
+    "tolerance_uS_cm": 1.0,
+    "max_gap_s": 2.0
+  },
+  "input_points": 868,
+  "pre_points": 150,
+  "post_points": 111,
+  "diagnostics": {
+    "coverage": {
+      "requested": {
+        "bounds_s": [
+          1.0,
+          850.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            1.0,
+            2.0
+          ],
+          "duration_s": 1.0,
+          "overlap_s": 1.0
+        },
+        "max_overlap_s": 1.0,
+        "outside_record_s": 0.0
+      },
+      "pre_background": {
+        "bounds_s": [
+          1.0,
+          150.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            1.0,
+            2.0
+          ],
+          "duration_s": 1.0,
+          "overlap_s": 1.0
+        },
+        "max_overlap_s": 1.0,
+        "outside_record_s": 0.0
+      },
+      "nominal_event": {
+        "bounds_s": [
+          150.0,
+          740.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            150.0,
+            151.0
+          ],
+          "duration_s": 1.0,
+          "overlap_s": 1.0
+        },
+        "max_overlap_s": 1.0,
+        "outside_record_s": 0.0
+      },
+      "post_background": {
+        "bounds_s": [
+          740.0,
+          850.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            740.0,
+            741.0
+          ],
+          "duration_s": 1.0,
+          "overlap_s": 1.0
+        },
+        "max_overlap_s": 1.0,
+        "outside_record_s": 0.0
+      },
+      "integrated_event": {
+        "bounds_s": [
+          150.0,
+          740.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            150.0,
+            151.0
+          ],
+          "duration_s": 1.0,
+          "overlap_s": 1.0
+        },
+        "max_overlap_s": 1.0,
+        "outside_record_s": 0.0
+      }
+    },
+    "max_observed_gap_s": 1.0,
+    "pre_anchor": [
+      75.5,
+      298.0
+    ],
+    "post_anchor": [
+      795.0,
+      298.009009009009
+    ],
+    "baseline_drift_uS_cm_s": 1.2521207795679775e-05,
+    "pretrend_uS_cm_s": 0.0,
+    "post_pretrend_max_error_uS_cm": 1.0,
+    "background_max_error_uS_cm": 0.9912288939391374,
+    "integrated_bounds_s": [
+      150.0,
+      740.0
+    ],
+    "peak_excess_uS_cm": 144.9976272311227,
+    "signed_area_mg_s_L": 8395.144529131612
+  },
+  "sha256": {
+    "trace": "d3eee22acf3cfe4b0ebf664afa864d2214126a5f8bc585259e894e1cd20e9bb5",
+    "review": "87f6cf1471b4c459c0958ee421a78040172b009637d9e4b85e7a1fdd3b61691b",
+    "scenarios": "122f14506656e3ecacac8a483b9fff8601145dc6716a1ba2ddc4691c737046fc"
+  },
+  "scenarios": [
+    {
+      "name": "mass-comment",
+      "reason": "Counterfactual reading of the notebook's 1 kg code comment; footer, variable and given table say 100 kg.",
+      "changes": {
+        "mass_mg": 1000000,
+        "mass_source": "Notebook 1 mass-cell comment only, contradicts SD_cal.csv footer"
+      },
+      "settings": {
+        "pre_s": [
+          1.0,
+          150.0
+        ],
+        "post_s": [
+          740.0,
+          850.0
+        ],
+        "mass_mg": 1000000.0,
+        "mass_source": "Notebook 1 mass-cell comment only, contradicts SD_cal.csv footer",
+        "slope_mg_L_per_uS_cm": 0.486498204787315,
+        "calibration_source": "SD_cal.csv seven points; reproduce with python3 probe.py; table/code discrepancy in SOURCES.md",
+        "tolerance_uS_cm": 1.0,
+        "max_gap_s": 2.0
+      },
+      "status": "complete",
+      "flags": [],
+      "discharge_L_s": 119.11647220961416,
+      "change_from_base_percent": -99.0,
+      "signed_area_mg_s_L": 8395.144529131612,
+      "integrated_bounds_s": [
+        150.0,
+        740.0
+      ],
+      "pre_points": 150,
+      "post_points": 111,
+      "post_pretrend_max_error_uS_cm": 1.0,
+      "max_observed_gap_s": 1.0
+    },
+    {
+      "name": "calibration-table",
+      "reason": "Refit the seven original conductivity points with the introductory table's concentration and volume increments; see probe.py.",
+      "changes": {
+        "slope_mg_L_per_uS_cm": 0.539857614930172,
+        "calibration_source": "Notebook 1 introductory table (10.1 g/L, 1.1 mL increments), alternative to the raw worksheet"
+      },
+      "settings": {
+        "pre_s": [
+          1.0,
+          150.0
+        ],
+        "post_s": [
+          740.0,
+          850.0
+        ],
+        "mass_mg": 100000000.0,
+        "mass_source": "SD_cal.csv footer 100kg and Notebook 1 variable/table; code comment says 1 kg",
+        "slope_mg_L_per_uS_cm": 0.539857614930172,
+        "calibration_source": "Notebook 1 introductory table (10.1 g/L, 1.1 mL increments), alternative to the raw worksheet",
+        "tolerance_uS_cm": 1.0,
+        "max_gap_s": 2.0
+      },
+      "status": "complete",
+      "flags": [],
+      "discharge_L_s": 10734.302580518555,
+      "change_from_base_percent": -9.883978417116301,
+      "signed_area_mg_s_L": 9315.92893435739,
+      "integrated_bounds_s": [
+        150.0,
+        740.0
+      ],
+      "pre_points": 150,
+      "post_points": 111,
+      "post_pretrend_max_error_uS_cm": 1.0,
+      "max_observed_gap_s": 1.0
+    },
+    {
+      "name": "later-background",
+      "reason": "Shift the post-background window to the last stable minute with margins on this 868 s record.",
+      "changes": {
+        "post_s": [
+          790,
+          850
+        ]
+      },
+      "settings": {
+        "pre_s": [
+          1.0,
+          150.0
+        ],
+        "post_s": [
+          790.0,
+          850.0
+        ],
+        "mass_mg": 100000000.0,
+        "mass_source": "SD_cal.csv footer 100kg and Notebook 1 variable/table; code comment says 1 kg",
+        "slope_mg_L_per_uS_cm": 0.486498204787315,
+        "calibration_source": "SD_cal.csv seven points; reproduce with python3 probe.py; table/code discrepancy in SOURCES.md",
+        "tolerance_uS_cm": 1.0,
+        "max_gap_s": 2.0
+      },
+      "status": "complete",
+      "flags": [],
+      "discharge_L_s": 11909.073252088227,
+      "change_from_base_percent": -0.021608840703901677,
+      "signed_area_mg_s_L": 8396.959014629056,
+      "integrated_bounds_s": [
+        150.0,
+        790.0
+      ],
+      "pre_points": 150,
+      "post_points": 61,
+      "post_pretrend_max_error_uS_cm": 0.0,
+      "max_observed_gap_s": 1.0
+    },
+    {
+      "name": "early-background",
+      "reason": "Deliberately move the post window into the descending tail to test withholding.",
+      "changes": {
+        "post_s": [
+          590,
+          650
+        ]
+      },
+      "settings": {
+        "pre_s": [
+          1.0,
+          150.0
+        ],
+        "post_s": [
+          590.0,
+          650.0
+        ],
+        "mass_mg": 100000000.0,
+        "mass_source": "SD_cal.csv footer 100kg and Notebook 1 variable/table; code comment says 1 kg",
+        "slope_mg_L_per_uS_cm": 0.486498204787315,
+        "calibration_source": "SD_cal.csv seven points; reproduce with python3 probe.py; table/code discrepancy in SOURCES.md",
+        "tolerance_uS_cm": 1.0,
+        "max_gap_s": 2.0
+      },
+      "status": "incomplete",
+      "flags": [
+        "post_background_inconsistent_with_pretrend"
+      ],
+      "discharge_L_s": null,
+      "change_from_base_percent": null,
+      "signed_area_mg_s_L": 8131.609810891811,
+      "integrated_bounds_s": [
+        150.0,
+        590.0
+      ],
+      "pre_points": 150,
+      "post_points": 61,
+      "post_pretrend_max_error_uS_cm": 2.0,
+      "max_observed_gap_s": 1.0
+    }
+  ],
+  "schema_version": 2
+}

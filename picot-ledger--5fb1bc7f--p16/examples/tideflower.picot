@@ -1,0 +1,27 @@
+title 六瓣潮花
+note 单梭连球线，建议 20 号棉线。备细钩针，保留起始线尾。六瓣由外环与内弧交替连成一周。
+finish 完成 C5 后与 A0 环根的起始线尾打结，藏线、剪线。
+# R：根坐标 顶坐标 半宽。C：起点 控制点 终点。
+R A0 0 -62 0 -152 47 : 3 -left 3 -lobe 3 -tip 3 -crest 3 -right 3
+RW
+C C0 0 -62 12 -21 54 -31 : 4 -inner 4
+RW
+R A1 54 -31 132 -76 47 : 3 +A0.right 3 -lobe 3 -tip 3 -crest 3 -right 3
+RW
+C C1 54 -31 24 0 54 31 : 4 -inner 4
+RW
+R A2 54 31 132 76 47 : 3 +A1.right 3 -lobe 3 -tip 3 -crest 3 -right 3
+RW
+C C2 54 31 12 21 0 62 : 4 -inner 4
+RW
+R A3 0 62 0 152 47 : 3 +A2.right 3 -lobe 3 -tip 3 -crest 3 -right 3
+RW
+C C3 0 62 -12 21 -54 31 : 4 -inner 4
+RW
+R A4 -54 31 -132 76 47 : 3 +A3.right 3 -lobe 3 -tip 3 -crest 3 -right 3
+RW
+C C4 -54 31 -24 0 -54 -31 : 4 -inner 4
+RW
+R A5 -54 -31 -132 -76 47 : 3 +A4.right 3 -lobe 3 -tip 3 -crest 3 +A0.left 3
+RW
+C C5 -54 -31 -12 -21 0 -62 : 4 -inner 4

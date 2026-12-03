@@ -1,0 +1,58 @@
+{
+  "line": "3C353 · H I 21 cm",
+  "fits": {
+    "file": "headers/3c353.hdr",
+    "source": "https://github.com/radio-astro-tools/spectral-cube/blob/a6128fd58432003fbf51627bb766e80d0038d906/spectral_cube/tests/data/greisen2006.hdr",
+    "edge_indices": [
+      63,
+      60,
+      57,
+      52,
+      47,
+      43,
+      38,
+      36,
+      33,
+      31,
+      30,
+      27,
+      24,
+      19,
+      15,
+      10,
+      9,
+      5,
+      2,
+      0
+    ]
+  },
+  "windows": [
+    {
+      "name": "radio",
+      "frame": "TOPOCENT",
+      "convention": "radio",
+      "km_s": [
+        8950,
+        9070
+      ]
+    },
+    {
+      "name": "optical",
+      "frame": "TOPOCENT",
+      "convention": "optical",
+      "km_s": [
+        8950,
+        9070
+      ]
+    },
+    {
+      "name": "relativistic",
+      "frame": "TOPOCENT",
+      "convention": "relativistic",
+      "km_s": [
+        8950,
+        9070
+      ]
+    }
+  ]
+}

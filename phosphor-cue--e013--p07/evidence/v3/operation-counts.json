@@ -1,0 +1,57 @@
+{
+  "single_runs": [
+    {
+      "cue": "4.5",
+      "packet": 1350,
+      "applied": 1351,
+      "png_sha256": "c3896594c26d004ac7744f53f17a0d5199f76b6a946f2a637e4497aae7fa46f3"
+    },
+    {
+      "cue": "6.9",
+      "packet": 2070,
+      "applied": 2071,
+      "png_sha256": "b4291f259ec5f13a495f8dceac82660c032822f34c613683d6de82f82dbf52ff"
+    },
+    {
+      "cue": "7.1",
+      "packet": 2130,
+      "applied": 2131,
+      "png_sha256": "2a6153d3535e3abf9ee55f5002eb6cd225fafcadb959d13289fca6fa6714e6a6"
+    },
+    {
+      "cue": "12.5",
+      "packet": 3750,
+      "applied": 3751,
+      "png_sha256": "4cad4a257a39af4cc1bc6d299abf93ac9ac05b7e322ce6582ed1d11bd8105fee"
+    },
+    {
+      "cue": "15.3",
+      "packet": 4590,
+      "applied": 4591,
+      "png_sha256": "c76aaabbc480bb889291fd9e08d15a0f3af11bfdf67e6eb2e52843eeab708cff"
+    },
+    {
+      "cue": "00:04.500",
+      "packet": 1350,
+      "applied": 1351,
+      "png_sha256": "c3896594c26d004ac7744f53f17a0d5199f76b6a946f2a637e4497aae7fa46f3"
+    }
+  ],
+  "individual_packet_applications": 15246,
+  "unique_individual_packet_applications": 13895,
+  "batch_packet_applications": 4591,
+  "batch_unique_frames": 5,
+  "batch_requests": 6,
+  "saved_vs_unique_percent": 66.96,
+  "saved_vs_all_percent": 69.89,
+  "verified": [
+    "indexed PNG bytes",
+    "prefix SHA-256",
+    "contact sheet readback",
+    "request order and duplicates",
+    "multi-page TV view and EOF",
+    "warning prefix",
+    "invalid cue preserves previous output",
+    "partial archive write rollback"
+  ]
+}

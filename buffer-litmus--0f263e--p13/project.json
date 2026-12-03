@@ -1,0 +1,32 @@
+{
+  "title": "写缓冲显微镜",
+  "project_id": "20261202-0f263ef70aef-P13",
+  "batch_id": "20261202-0f263ef70aef",
+  "category": "G",
+  "status": "独立终验通过",
+  "version": "V3",
+  "summary": "用有限线程程序比较 SC 和 TSO 的寄存器结果，验证写缓冲及完整栅栏的影响。",
+  "core_mechanism": "逐状态枚举 SC/TSO；逐层求最少完整栅栏，保存能反驳较小组合的可重放见证。",
+  "keywords": [
+    "并发",
+    "TSO",
+    "litmus",
+    "写缓冲",
+    "顺序一致性"
+  ],
+  "run": "python litmus.py compare examples/sb.json",
+  "demo": "demo/fences.json",
+  "review": "reviews/accepted.md",
+  "author": "/root/p13",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/research.md",
+    "evidence/v2-after.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-sha256.txt"
+  ],
+  "independent_reviewers": [
+    "/root/p14"
+  ],
+  "reviewed_source": "a22a19d73fe1390ea43c3dece42fc13641a84584"
+}

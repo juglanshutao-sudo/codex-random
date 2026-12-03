@@ -1,0 +1,6 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="desk">
+    <history id="recent"><transition target="proof"/></history>
+    <state id="editing"><state id="proof"/></state>
+  </state>
+</scxml>

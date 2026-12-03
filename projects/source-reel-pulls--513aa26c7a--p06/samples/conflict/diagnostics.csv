@@ -1,0 +1,5 @@
+level,code,line,event,reel,detail
+error,RECORD_OVERLAP,3,001,CAM_A,"record overlaps event 002 line 4 on [01:00:00:08, 01:00:00:10), 2 frames"
+warning,HANDLE_SHORT,3,001,CAM_A,missing pre=3 post=0
+error,RECORD_OVERLAP,4,002,CAM_B,"record overlaps event 001 line 3 on [01:00:00:08, 01:00:00:10), 2 frames"
+warning,HANDLE_SHORT,5,003,CAM_A,missing pre=3 post=0

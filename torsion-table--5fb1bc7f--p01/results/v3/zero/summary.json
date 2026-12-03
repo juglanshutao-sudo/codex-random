@@ -1,0 +1,37 @@
+{
+  "protocol_sha256": "c7ed0ab5b4ade35cfc80b6aafdd113c9b8155cfba4443668f3d258b0ac133742",
+  "cases": 48,
+  "rows": 192,
+  "decisions": {
+    "H1": {
+      "supported_on_grid": true,
+      "exceptions": []
+    },
+    "H2": {
+      "supported_on_grid": true,
+      "exceptions": []
+    },
+    "Q1": {
+      "supported_on_grid": true,
+      "exceptions": []
+    }
+  },
+  "thin_J_error_at_10": 0.06726420669478639,
+  "thin_J_error_at_20": 0.032537789062934586,
+  "smallest_polar_J_error": 0.18558974034709763,
+  "worst_fine_absolute_J_error": 0.0007930773425506299,
+  "worst_fine_ratio": 1,
+  "threshold_5pct_status": "single",
+  "threshold_5pct_brackets": [
+    {
+      "sample_bracket": [
+        12,
+        16
+      ],
+      "refined_bracket": [
+        13.235226392745972,
+        13.235226452350616
+      ]
+    }
+  ]
+}

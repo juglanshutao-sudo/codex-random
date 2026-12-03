@@ -1,0 +1,53 @@
+36 independently saved and reopened route-pair certificates match inversion distances; corruption 2 lab.py: error: incorrect square witness
+{
+  "cube": {
+    "oracle": {
+      "bijections": 720,
+      "stable": 8,
+      "covers": 12
+    },
+    "rotations": 3,
+    "stable_matchings": 8,
+    "local_squares": 6,
+    "full_paths": 6,
+    "adjacent_route_pairs": 6,
+    "paths_by_word": [
+      "012",
+      "021",
+      "102",
+      "120",
+      "201",
+      "210"
+    ],
+    "ordered_pair_distances": {
+      "0": 6,
+      "1": 12,
+      "2": 12,
+      "3": 6
+    },
+    "certified_pairs": 36
+  },
+  "chain-product": {
+    "oracle": {
+      "bijections": 720,
+      "stable": 6,
+      "covers": 7
+    },
+    "rotations": 3,
+    "stable_matchings": 6,
+    "local_squares": 2,
+    "full_paths": 3,
+    "adjacent_route_pairs": 2,
+    "paths_by_word": [
+      "102",
+      "120",
+      "210"
+    ],
+    "ordered_pair_distances": {
+      "0": 3,
+      "1": 4,
+      "2": 2
+    },
+    "certified_pairs": 9
+  }
+}

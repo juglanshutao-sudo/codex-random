@@ -1,0 +1,180 @@
+{
+  "nested": {
+    "supports": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "cuts": [
+      [
+        "a",
+        "b"
+      ]
+    ]
+  },
+  "shared_and_direct": {
+    "supports": [
+      [
+        "badge"
+      ],
+      [
+        "approval",
+        "permit"
+      ],
+      [
+        "approval",
+        "waiver"
+      ]
+    ],
+    "cuts": [
+      [
+        "approval",
+        "badge"
+      ],
+      [
+        "badge",
+        "permit",
+        "waiver"
+      ]
+    ]
+  },
+  "withdraw_badge": {
+    "supports": [
+      [
+        "approval",
+        "permit"
+      ],
+      [
+        "approval",
+        "waiver"
+      ]
+    ],
+    "cuts": [
+      [
+        "approval"
+      ],
+      [
+        "permit",
+        "waiver"
+      ]
+    ]
+  },
+  "withdraw_badge_and_approval": {
+    "supports": [],
+    "cuts": [
+      []
+    ]
+  },
+  "exhaustive_comparisons": 500,
+  "random_seed_range": [
+    0,
+    49
+  ],
+  "roots_per_random_model": 6,
+  "root_subsets_per_query": 64,
+  "pressure_8_pairs": {
+    "capped": {
+      "sets": [
+        [
+          "left-5",
+          "left-6",
+          "left-7",
+          "right-0",
+          "right-1",
+          "right-2",
+          "right-3",
+          "right-4"
+        ],
+        [
+          "left-6",
+          "left-7",
+          "right-0",
+          "right-1",
+          "right-2",
+          "right-3",
+          "right-4",
+          "right-5"
+        ],
+        [
+          "left-7",
+          "right-0",
+          "right-1",
+          "right-2",
+          "right-3",
+          "right-4",
+          "right-5",
+          "right-6"
+        ],
+        [
+          "right-0",
+          "right-1",
+          "right-2",
+          "right-3",
+          "right-4",
+          "right-5",
+          "right-6",
+          "right-7"
+        ]
+      ],
+      "complete": false,
+      "stop_reason": "limit",
+      "evaluations": 71,
+      "limit": 4,
+      "budget": 5000
+    },
+    "budget_limited": {
+      "sets": [],
+      "complete": false,
+      "stop_reason": "budget",
+      "evaluations": 5,
+      "limit": 256,
+      "budget": 5
+    },
+    "exact_count": 256,
+    "exact_evaluations": 11980,
+    "minimal_withdrawals": {
+      "sets": [
+        [
+          "left-0",
+          "right-0"
+        ],
+        [
+          "left-1",
+          "right-1"
+        ],
+        [
+          "left-2",
+          "right-2"
+        ],
+        [
+          "left-3",
+          "right-3"
+        ],
+        [
+          "left-4",
+          "right-4"
+        ],
+        [
+          "left-5",
+          "right-5"
+        ],
+        [
+          "left-6",
+          "right-6"
+        ],
+        [
+          "left-7",
+          "right-7"
+        ]
+      ],
+      "complete": true,
+      "stop_reason": null,
+      "evaluations": 603,
+      "limit": 8,
+      "budget": 50000
+    }
+  }
+}

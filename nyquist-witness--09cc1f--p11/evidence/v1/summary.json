@@ -1,0 +1,50 @@
+{
+  "seed": 27411,
+  "rows": 1152,
+  "pairs": 576,
+  "primary": {
+    "24_fixed": {
+      "wrong": 64
+    },
+    "24_adaptive": {
+      "correct": 60,
+      "undecided": 4
+    },
+    "48_fixed": {
+      "wrong": 63,
+      "undecided": 1
+    },
+    "48_adaptive": {
+      "correct": 64
+    },
+    "96_fixed": {
+      "wrong": 62,
+      "undecided": 2
+    },
+    "96_adaptive": {
+      "correct": 64
+    }
+  },
+  "paired_delta": 1.0,
+  "threshold": 0.1,
+  "threshold_met": true,
+  "block_net_correct": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "two_sided_block_sign_p": 3.0517578125e-05
+}

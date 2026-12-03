@@ -1,0 +1,66 @@
+{
+  "slot": "P10",
+  "slug": "bragg-ledger",
+  "title": "缺失的晶面",
+  "category": "F",
+  "user": "晶体学入门学生和材料科学教学者",
+  "action": "在体心、面心与原始立方常规晶胞中改变基元散射权重，查看某个 hkl 为何由强变弱或保持消失。",
+  "mechanism": "把格点平移相位和与基元相位和因式分解。对分母为四的分数坐标以四次单位根及有理权重精确求和，再和直接展开的复数和与浮点阈值分类比较。",
+  "code_directory": "bragg-ledger--09cc1f--p10",
+  "owner": "/root/p10",
+  "batch": "20261202-09cc1fc359",
+  "mode": "create_batch",
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "form": "offline Python CLI and reproducible finite-grid study",
+  "keywords": [
+    "衍射",
+    "晶面",
+    "消光规律",
+    "结构因子",
+    "diffraction",
+    "Bragg",
+    "reciprocal lattice"
+  ],
+  "entry": "bragg.py",
+  "reproduce": "./reproduce.sh reproduced",
+  "evidence": {
+    "V0": "evidence/v0.txt",
+    "V1": [
+      "evidence/summary.json",
+      "evidence/validation.csv.gz",
+      "evidence/sensitivity.csv.gz",
+      "evidence/confusion.csv",
+      "evidence/tests.txt"
+    ],
+    "V2": [
+      "boundaries.md",
+      "evidence/symmetry-operations.csv",
+      "evidence/bond-phases.csv",
+      "evidence/diamond222.txt"
+    ],
+    "V3": [
+      "evidence/ultra-raw.csv.gz",
+      "evidence/ultra-thresholds.csv",
+      "evidence/boundary.json",
+      "evidence/boundary-tests.txt"
+    ]
+  },
+  "references": "protocol.md",
+  "independent_reviews": 3,
+  "review_scope": "V1 初审、V2 修复与 V3 深化均有独立复验。详见 REVIEW.md。",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P10",
+  "project_path": "bragg-ledger--09cc1f--p10",
+  "core_mechanism": "把格点平移相位和与基元相位和因式分解。对分母为四的分数坐标以四次单位根及有理权重精确求和，再和直接展开的复数和与浮点阈值分类比较。",
+  "run": "python3 -B bragg.py inspect examples/diamond.json 2 2 2",
+  "demo": "evidence/bond-phases.csv",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "b7ec6ff9fc861468ec63f07be0997373332fcc08",
+  "verified_source_tree": "933dd394c98ee3a22fe8cea2b8f2d9f92834ae21"
+}

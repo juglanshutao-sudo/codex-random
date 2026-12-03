@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<repex:ReportingExceptionData xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+  <repex:Header>
+    <repex:ContentDate>2024-06-30T12:00:00Z</repex:ContentDate>
+    <repex:FileContent>GLEIF_FULL_PUBLISHED</repex:FileContent>
+    <repex:RecordCount>2</repex:RecordCount>
+  </repex:Header>
+  <repex:ReportingExceptions>
+    <repex:Exception>
+      <repex:LEI>TEST0000000000000172</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+      <repex:ExceptionReference>Synthetic example for a filing review</repex:ExceptionReference>
+    </repex:Exception>
+    <repex:Exception>
+      <repex:LEI>TEST0000000000000269</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NO_LEI</repex:ExceptionReason>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+      <repex:ExceptionReference>Synthetic example for a filing review</repex:ExceptionReference>
+    </repex:Exception>
+  </repex:ReportingExceptions>
+</repex:ReportingExceptionData>

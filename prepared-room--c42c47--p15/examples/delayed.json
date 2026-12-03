@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "title": "旧事务与已送达未落盘的决定",
+  "tx": "R57",
+  "participants": [
+    "A",
+    "B"
+  ],
+  "events": [
+    "request A",
+    "deliver C A PREPARE",
+    "vote A YES",
+    "ballot A",
+    "deliver A C YES",
+    "request B",
+    "deliver C B PREPARE",
+    "vote B YES",
+    "ballot B",
+    "deliver B C YES",
+    "decide",
+    "old R56 C A ABORT",
+    "deliver C A ABORT R56",
+    "tell A",
+    "deliver C A COMMIT",
+    "crash A",
+    "restart A",
+    "query A",
+    "deliver A C QUERY",
+    "tell A",
+    "deliver C A COMMIT",
+    "apply A",
+    "tell B",
+    "deliver C B COMMIT",
+    "apply B"
+  ]
+}

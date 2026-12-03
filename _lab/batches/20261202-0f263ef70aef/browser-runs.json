@@ -1,0 +1,86 @@
+[
+  {
+    "slot": "P09",
+    "code": "ad5ace0d038bb2164d1d3176f8e0f519d52ddcf9",
+    "runs": [
+      {
+        "command": "python -B tests/browser.py --output artifacts",
+        "exit": 0,
+        "output": "Desktop keyboard solved the opening study. D4 crown switched, mid-chain reload preserved continuation.\nSix studies solved using board buttons against defending computer.\nCPU responded, paired undo restored start, malformed record explained in dialog.\nMobile touch solved a puzzle and played 20-turn local match to Amber victory. File exported, re-imported, all 21 replay steps completed; all thirteen stack labels agreed.\n320px board and rules dialog fit. No uncaught browser errors.\n"
+      },
+      {
+        "command": "python -B tests/restart.py artifacts",
+        "exit": 0,
+        "output": "Amber-first custom continuation survives play, refresh, restart; exact columns, first side, empty recorded moves restored.\nTerminal label and visible replay entry: 已走 20 手 button bottom 648\n"
+      },
+      {
+        "command": "python -B tests/variations.py artifacts",
+        "exit": 0,
+        "output": "{'width': 1280, 'height': 940} verified live before/after stack labels, release marker, two A3→A3 four-jump paths, variation exit, untouched recorded moves.\n{'width': 390, 'height': 844} verified live before/after stack labels, release marker, two A3→A3 four-jump paths, variation exit, untouched recorded moves.\n"
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "code": "ad5ace0d038bb2164d1d3176f8e0f519d52ddcf9",
+    "runs": [
+      {
+        "command": "python -B tests/browser.py",
+        "exit": 0,
+        "output": "PASS Chromium 156.0.8078.79 desktop input, three searchable SVG downloads + SVG viewer, outline + hole, drag, undo/redo, typography, saved JSON reopened, invalid JSON recoverable, raw TXT, keyboard; mobile touch hole + viewport.\n"
+      },
+      {
+        "command": "python -B tests/revision2.py artifacts",
+        "exit": 0,
+        "output": "Subtitle 6 [34, 95.22698974609375]\nSubtitle 42 [34, 450]\nSubtitle 72 [34, 450]\nSubtitle 80 [34, 449.9999694824219]\nPDF page feed: visible, TXT, JSON, refresh, print metadata agree. Mobile status and live preview round trip.\n"
+      },
+      {
+        "command": "python -B tests/revision3.py artifacts",
+        "exit": 0,
+        "output": "Print→reopen→JSON equality, full manuscript and both holes; a flattened SVG leaves the work intact.\n1360 900 both segment orders, same-band direction, click-to-trace, exact source selection checked\n390 844 both segment orders, same-band direction, click-to-trace, exact source selection checked\n"
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "code": "ad5ace0d038bb2164d1d3176f8e0f519d52ddcf9",
+    "runs": [
+      {
+        "command": "python -B tests/verify.py --images artifacts",
+        "exit": 0,
+        "output": "Sheet 1 independent content matches in exposed order [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1]\nSheet 2 independent content matches in exposed order [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1]\nSheet 3 independent content matches in exposed order [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1]\n36 rendered mirror vs. contact-sheet pixel comparisons; worst mean channel difference 4.7292 /255\nFor each of 36 samples, nearest image among 12 direct + 12 flipped poses is its own upright phase.\nThree selected print actions and one A4 PDF page for each edition verified.\nChromium 156.0.8078.79 offline; 36 poses, three wraps, speed, pause/hold, keyboard, touch, narrow layouts, 3 SVG downloads verified.\n"
+      },
+      {
+        "command": "python -B tests/check_picker.py",
+        "exit": 0,
+        "output": "Plate 1 12 → 03; mirror top to picker top 195 px; 12 named choices.\nPlate 2 12 → 03; mirror top to picker top 195 px; 12 named choices.\nPlate 3 12 → 03; mirror top to picker top 195 px; 12 named choices.\nKeyboard End/Home and touch-sized arrival checks passed.\n"
+      },
+      {
+        "command": "python -B tests/check_trail.py --images artifacts",
+        "exit": 0,
+        "output": "36 optical slot hit-tests from an offset register; 28 wax positions matched independent SVGMatrix on the 3 physical files; 8 absences confirmed.\nAll 36 active rim labels/degrees match. Every selected A4 PDF contains 12 rim numbers and the story index.\n390×844 direct jump 12→3 keeps mirror, selector and register readout in view; 320px has no horizontal overflow.\n"
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "code": "ad5ace0d038bb2164d1d3176f8e0f519d52ddcf9",
+    "runs": [
+      {
+        "command": "python -B checks/play.py artifacts",
+        "exit": 0,
+        "output": "Keyboard flip, undo, head pass, failure, rewind, refresh, successful inherited crossing, real download, directory advance.\nAll eight unique solutions dispatched via the normal controls. Terminal completion, reload, restart and persisted completion checked.\n390×844 touch flip, step, journey log, backward step and 44px target. 320px narrow layout and eighth rung operated. Reduced-motion context.\nMalformed storage recovery. No uncaught browser errors. Chromium 156.0.8078.79\n"
+      },
+      {
+        "command": "python -B checks/recovery.py",
+        "exit": 0,
+        "output": "Cross-tab: A finished 1, B switched to and edited 2. Reload A preserved frame 2/2, plan, medal and tab position.\nSame-service simultaneous edits: one committed, stale second command discarded, both views match; restart preserved medal.\nMid-traveller, arrival, next traveller and mobile-readable ticket destinations verified.\nMigrated V1 completion and draft. Denied storage retained editable in-memory progress across boards.\n"
+      },
+      {
+        "command": "python -B checks/order.py artifacts",
+        "exit": 0,
+        "output": "27 adjacent-order comparisons matched independently by name, exit and earliest changed crossing; 6 preserved all exits.\nBrowser confirmed partial ledger, original finish, changed Kit exit B after swap, unchanged canonical state, later pair/rung selector, re-lock after rewinding; desktop and mobile captures.\n"
+      }
+    ]
+  }
+]

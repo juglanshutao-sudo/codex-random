@@ -1,0 +1,21 @@
+Orders 3 through 6, inclusive
+Original degree 2; stripped x^0; effective degree 2.
+With phi(n) <= 2: 3 candidate orders (largest 6); 1 excluded by degree.
+Cofactor: 0 remainder checks, 3 ruled out by cofactor degree, 0 by the unit-circle magnitude bound.
+ order  distinct  multiplicity  factor
+     4         2             1  x^2 + 1
+Cofactor: 1
+Checked input = cofactor * Phi_4^1 at all 3 coefficients.
+Outside this interval the cofactor may contain roots of other orders.
+
+Orders 100000 through 100000000000000000000, inclusive
+Original degree 2; stripped x^0; effective degree 2.
+With phi(n) <= 2: 0 candidate orders (largest none); 99999999999999900001 excluded by degree.
+Cofactor: 0 remainder checks, 0 ruled out by cofactor degree, 0 by the unit-circle magnitude bound.
+ order  distinct  multiplicity  factor
+  (no roots of unity in the requested range)
+Cofactor: x^2 + 1
+Checked input = cofactor at all 3 coefficients.
+Outside this interval the cofactor may contain roots of other orders.
+
+Rejected altered certificate: zero-root multiplicity mismatch: input 384, cofactor 383

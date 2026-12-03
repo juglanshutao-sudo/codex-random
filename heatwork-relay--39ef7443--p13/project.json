@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "火候换班",
+  "project_id": "20261202-39ef7443-P13",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P13",
+  "category": "B",
+  "purpose": "在有限窑次里用三个不同温区的窑架完成定期陶件订单",
+  "core_mechanism": "每拍给三层货物同步累加不同热量；不可逆出窑和先进先出补货把单件火候窗口与整批交期耦合",
+  "user_action": "逐拍交换相邻窑架或守位，选择出窑交单，使易烧坏的器皿和候补队列同时受益",
+  "input_output": "原创订单与动作序列 → 成色、废品、订单结算、解法与回放",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "061ed81f009327898875ef157fba6d01d4265377",
+  "owner": "/root/p13",
+  "path": "heatwork-relay--39ef7443--p13",
+  "run": "python -m http.server 8013 --bind 127.0.0.1",
+  "demo": "evidence/v3/mobile-fork.png",
+  "review": "docs/reviews/game-final.md",
+  "keywords": [
+    "heatwork-relay",
+    "火候换班"
+  ]
+}

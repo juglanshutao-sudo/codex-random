@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">外部虚交尺寸的量尺基准</title><desc id="desc">左图 90 度单折示例，A 与 B 均量至外表面延长线交点 V。右图反向折的两个外虚交点在不同表面，中间尺寸沿共同直段投影。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 2 5Z" fill="#006b63"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#172c35}.head{font-size:22px;font-weight:700}.body{font-size:15px}.dim{stroke:#006b63;stroke-width:1.5;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}.ext{stroke:#527177;stroke-width:1;stroke-dasharray:4 4;fill:none}.tag{fill:#006b63;font-size:17px;font-weight:700}.cap{fill:#455b65;font-size:14px}</style>
+<rect width="900" height="440" fill="#fffefa"/><path d="M450 20V416" stroke="#c5ceca"/>
+<text class="head" x="24" y="40">单折试片</text><text class="body" x="24" y="66">A、B 各自由切边量至外部虚交尖角 V。</text>
+<path d="M50 239 H284 A55 55 0 0 0 339 184 V92 H322 V184 A38 38 0 0 1 284 222 H50Z" fill="#ceddd8" stroke="#172c35" stroke-width="2"/>
+<path class="ext" d="M277 239H392 M339 178V324 M50 239V323 M339 92H391"/>
+<circle cx="339" cy="239" r="4" fill="#ae4c1e"/><text x="345" y="262" class="body">V</text>
+<path class="dim" d="M51 304H338 M379 93V238"/>
+<text class="tag" x="187" y="295">A</text><text class="tag" x="387" y="169">B</text>
+<path d="M284 184L311 211" stroke="#006b63" marker-end="url(#arrow)"/><circle cx="284" cy="184" r="2" fill="#006b63"/><text class="tag" x="226" y="183">内 R</text>
+<path d="M126 162H178Q205 162 205 135V110" fill="none" stroke="#006b63" stroke-width="2" marker-end="url(#arrow)"/><text class="cap" x="63" y="143">回转 +90°</text>
+<text class="body" x="24" y="367">厚度 t 取直壁；原坯长 L 在折前记录。</text><text class="cap" x="24" y="393">回转角 = 180° − 成形后两腿的内开口夹角。</text>
+<text class="head" x="477" y="40">反向折的共享直段</text><text class="body" x="477" y="66">两个局部外尖角分别取各自弯曲的外侧。</text>
+<path d="M493 286H578Q603 286 603 261V163Q603 131 635 131H839V145H635Q617 145 617 163V261Q617 300 578 300H493Z" fill="#ceddd8" stroke="#172c35" stroke-width="2"/>
+<path class="ext" d="M565 300H727 M617 255V315 M603 171V114 M596 131H727"/>
+<circle cx="617" cy="300" r="4" fill="#ae4c1e"/><circle cx="603" cy="131" r="4" fill="#ae4c1e"/>
+<text class="body" x="573" y="122">V₂</text><text class="body" x="624" y="321">V₁</text>
+<path class="dim" d="M707 132V299"/><text class="tag" x="722" y="221">中间外尺寸</text>
+<text class="body" x="477" y="367">沿中段轴向，量两虚交点投影之间的距离。</text><text class="cap" x="477" y="393">弯曲区在中段两端各占一次外退距。</text>
+</svg>

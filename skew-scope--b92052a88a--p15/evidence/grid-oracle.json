@@ -1,0 +1,1039 @@
+{
+  "runs": 1408,
+  "framesChecked": 8896,
+  "cellsChecked": 74000,
+  "maskedRuns": 761,
+  "commonShift": {
+    "t": 0,
+    "i": 0,
+    "j": 0,
+    "kind": "gap"
+  },
+  "invalidRejected": 8,
+  "conditions": [
+    {
+      "m": 1,
+      "k": 1,
+      "n": 1,
+      "data": "signed",
+      "runs": 5,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 5,
+      "maskedCases": 4
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 2,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 3,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 4
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 4,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 1,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 1,
+      "data": "signed",
+      "runs": 5,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 5,
+      "maskedCases": 4
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 2,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 3,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 2
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 4,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 2,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 1,
+      "data": "signed",
+      "runs": 5,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 5,
+      "maskedCases": 4
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 2,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 3,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 4,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 4
+    },
+    {
+      "m": 1,
+      "k": 3,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 1,
+      "data": "signed",
+      "runs": 5,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 5,
+      "maskedCases": 4
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 2,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 3,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 4,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 2
+    },
+    {
+      "m": 1,
+      "k": 4,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 1,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 2,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 3,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 6
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 4,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 1,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 1,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 2,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 3,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 4,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 2
+    },
+    {
+      "m": 2,
+      "k": 2,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 1,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 2,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 3,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 4,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 3,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 1,
+      "data": "signed",
+      "runs": 7,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 7,
+      "maskedCases": 6
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 2,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 3,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 4,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 0
+    },
+    {
+      "m": 2,
+      "k": 4,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 1,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 2,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 3,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 8
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 4,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 1,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 1,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 2,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 2
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 3,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 2
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 4,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 4
+    },
+    {
+      "m": 3,
+      "k": 2,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 1,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 2,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 3,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 4,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 4
+    },
+    {
+      "m": 3,
+      "k": 3,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 1,
+      "data": "signed",
+      "runs": 9,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 9,
+      "maskedCases": 8
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 2,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 3,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 0
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 4,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 2
+    },
+    {
+      "m": 3,
+      "k": 4,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 1,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 4
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 2,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 6
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 3,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 4,
+      "data": "signed",
+      "runs": 17,
+      "maskedCases": 10
+    },
+    {
+      "m": 4,
+      "k": 1,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 17,
+      "maskedCases": 16
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 1,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 2
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 2,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 0
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 3,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 2
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 4,
+      "data": "signed",
+      "runs": 17,
+      "maskedCases": 2
+    },
+    {
+      "m": 4,
+      "k": 2,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 17,
+      "maskedCases": 16
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 1,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 4
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 2,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 6
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 3,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 4
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 4,
+      "data": "signed",
+      "runs": 17,
+      "maskedCases": 6
+    },
+    {
+      "m": 4,
+      "k": 3,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 17,
+      "maskedCases": 16
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 1,
+      "data": "signed",
+      "runs": 11,
+      "maskedCases": 2
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 1,
+      "data": "all-zero",
+      "runs": 11,
+      "maskedCases": 10
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 2,
+      "data": "signed",
+      "runs": 13,
+      "maskedCases": 5
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 2,
+      "data": "all-zero",
+      "runs": 13,
+      "maskedCases": 12
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 3,
+      "data": "signed",
+      "runs": 15,
+      "maskedCases": 6
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 3,
+      "data": "all-zero",
+      "runs": 15,
+      "maskedCases": 14
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 4,
+      "data": "signed",
+      "runs": 17,
+      "maskedCases": 6
+    },
+    {
+      "m": 4,
+      "k": 4,
+      "n": 4,
+      "data": "all-zero",
+      "runs": 17,
+      "maskedCases": 16
+    }
+  ]
+}

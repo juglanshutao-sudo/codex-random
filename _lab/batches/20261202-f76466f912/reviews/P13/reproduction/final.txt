@@ -1,0 +1,7 @@
+('freshword.py', 'replay') freshword/1 2 freshword: word does not separate the machines
+('check.py',) freshword/1 2 check: word does not separate the machines
+('freshword.py', 'replay') unsupported/version 2 freshword: unknown certificate format
+('check.py',) unsupported/version 2 check: unknown certificate format
+bare session accepted for replay
+v3-tradeoff {"verified": "profile", "budgets": [{"verified": "different", "shortest_length": 4}, {"verified": "different", "shortest_length": 4}, {"verified": "different", "shortest_length": 3}], "optimum": {"fewest_names": 1, "steps_at_fewest": 4, "shortest_steps": 3, "names_for_shortest": 3}}
+v3-three-names {"verified": "profile", "budgets": [{"verified": "equivalent", "closed_orbits": 3}, {"verified": "equivalent", "closed_orbits": 5}, {"verified": "different", "shortest_length": 3}], "optimum": {"fewest_names": 3, "steps_at_fewest": 3, "shortest_steps": 3, "names_for_shortest": 3}}

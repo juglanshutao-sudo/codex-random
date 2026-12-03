@@ -1,0 +1,5 @@
+real 0 1  {'utc': None, 'changes': None, 'window_slots': '21', 'missing': '0', 'present': '21', 'off_grid': '0'}
+diff 0 8  {'utc': '2024-11-03T05:00:00Z', 'changes': 'value', 'window_slots': None, 'missing': None, 'present': None, 'off_grid': None}
+changes [('2024-11-03T05:00:00Z', 'value'), ('2024-11-03T05:15:00Z', 'precision_text'), ('2024-11-03T05:30:00Z', 'approval|qualifier'), ('2024-11-03T06:00:00Z', 'refreshed'), ('2024-11-03T06:30:00Z', 'unit|method'), ('2024-11-03T07:00:00Z', 'removed'), ('2024-11-03T07:05:00Z', 'added'), ('2024-11-03T07:15:00Z', 'removed')]
+partial 0 1  {'utc': None, 'changes': None, 'window_slots': '21', 'missing': '20', 'present': '1', 'off_grid': '0'}
+false_removed 0 20  {'utc': '2024-11-03T04:00:00Z', 'changes': 'removed', 'window_slots': None, 'missing': None, 'present': None, 'off_grid': None}

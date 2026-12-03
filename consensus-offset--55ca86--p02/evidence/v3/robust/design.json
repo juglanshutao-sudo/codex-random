@@ -1,0 +1,22 @@
+{
+  "seed": 612035,
+  "rounds_per_split": 15000,
+  "sizes": [
+    5,
+    10,
+    20
+  ],
+  "families": [
+    "normal",
+    "laplace",
+    "three_point"
+  ],
+  "seed_streams": [
+    "training",
+    "evaluation",
+    "evaluation_tie_uniform"
+  ],
+  "alpha": 0.05,
+  "delta": 2.5,
+  "numpy": "2.3.5"
+}

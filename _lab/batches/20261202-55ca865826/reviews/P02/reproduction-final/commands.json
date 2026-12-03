@@ -1,0 +1,268 @@
+{
+  "cwd": "/tmp/reproduction-v3-g1ujgiv7/P02/consensus-offset--55ca86--p02",
+  "work": "/tmp/reproduction-v3-g1ujgiv7/out-P02",
+  "log": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/lab-batch/_lab/batches/20261202-55ca865826/reviews/P02/reproduction/challenge.py",
+        "/tmp/reproduction-v3-g1ujgiv7/P02/consensus-offset--55ca86--p02"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"boundaries\": [\n    {\n      \"inputs\": [\n        \".1\",\n        \".3\"\n      ],\n      \"rows\": [\n        {\n          \"lab\": \"A\",\n          \"value\": \"0.1\",\n          \"method\": \"mean_in\",\n          \"center\": \"0.2\",\n          \"scale\": \"0.1\",\n          \"score\": \"-1\",\n          \"threshold\": \"2\",\n          \"flag\": \"0\",\n          \"score_fraction\": \"-1\"\n        },\n        {\n          \"lab\": \"A\",\n          \"value\": \"0.1\",\n          \"method\": \"mean_out\",\n          \"center\": \"0.3\",\n          \"scale\": \"0.1\",\n          \"score\": \"-2\",\n          \"threshold\": \"2\",\n          \"flag\": \"1\",\n          \"score_fraction\": \"-2\"\n        },\n        {\n          \"lab\": \"A\",\n          \"value\": \"0.1\",\n          \"method\": \"median_in\",\n          \"center\": \"0.2\",\n          \"scale\": \"0.1\",\n          \"score\": \"-1\",\n          \"threshold\": \"2\",\n          \"flag\": \"0\",\n          \"score_fraction\": \"-1\"\n        },\n        {\n          \"lab\": \"A\",\n          \"value\": \"0.1\",\n          \"method\": \"median_out\",\n          \"center\": \"0.3\",\n          \"scale\": \"0.1\",\n          \"score\": \"-2\",\n          \"threshold\": \"2\",\n          \"flag\": \"1\",\n          \"score_fraction\": \"-2\"\n        },\n        {\n          \"lab\": \"B\",\n          \"value\":",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "consensus.py",
+        "demo/five_labs.csv",
+        "--scale",
+        "1",
+        "--threshold",
+        "2",
+        "--reference",
+        "10"
+      ],
+      "rc": 0,
+      "stdout": "lab,value,method,center,scale,score,threshold,flag,score_fraction\nL01,10,mean_in,10.48,1,-0.48,2,0,-12/25\nL01,10,mean_out,10.6,1,-0.6,2,0,-3/5\nL01,10,median_in,10.1,1,-0.1,2,0,-1/10\nL01,10,median_out,10.1,1,-0.1,2,0,-1/10\nL01,10,external,10,1,0,2,0,0\nL02,9.8,mean_in,10.48,1,-0.68,2,0,-17/25\nL02,9.8,mean_out,10.65,1,-0.85,2,0,-17/20\nL02,9.8,median_in,10.1,1,-0.3,2,0,-3/10\nL02,9.8,median_out,10.1,1,-0.3,2,0,-3/10\nL02,9.8,external,10,1,-0.2,2,0,-1/5\nL03,10.1,mean_in,10.48,1,-0.38,2,0,-19/50\nL03,10.1,mean_out,10.575,1,-0.475,2,0,-19/40\nL03,10.1,median_in,10.1,1,0,2,0,0\nL03,10.1,median_out,10.05,1,0.05,2,0,1/20\nL03,10.1,external,10,1,0.1,2,0,1/10\nL04,10.1,mean_in,10.48,1,-0.38,2,0,-19/50\nL04,10.1,mean_out,10.575,1,-0.475,2,0,-19/40\nL04,10.1,median_in,10.1,1,0,2,0,0\nL04,10.1,median_out,10.05,1,0.05,2,0,1/20\nL04,10.1,external,10,1,0.1,2,0,1/10\nL05,12.4,mean_in,10.48,1,1.92,2,0,48/25\nL05,12.4,mean_out,10,1,2.4,2,1,12/5\nL05,12.4,median_in,10.1,1,2.3,2,1,23/10\nL05,12.4,median_out,10.05,1,2.35,2,1,47/20\nL05,12.4,external,10,1,2.4,2,1,12/5\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "consensus.py",
+        "demo/mattingly/meter3082.csv",
+        "--scale",
+        "30"
+      ],
+      "rc": 0,
+      "stdout": "lab,value,method,center,scale,score,threshold,flag,score_fraction\n1,28005.8,mean_in,28035.61666666666666666666666666667,30,-0.9938888888888888888888888888888889,2,0,-1789/1800\n1,28005.8,mean_out,28037.37058823529411764705882352941,30,-1.052352941176470588235294117647059,2,0,-1789/1700\n1,28005.8,median_in,28039.6,30,-1.126666666666666666666666666666667,2,0,-169/150\n1,28005.8,median_out,28041.1,30,-1.176666666666666666666666666666667,2,0,-353/300\n2,28052.1,mean_in,28035.61666666666666666666666666667,30,0.5494444444444444444444444444444444,2,0,989/1800\n2,28052.1,mean_out,28034.64705882352941176470588235294,30,0.5817647058823529411764705882352941,2,0,989/1700\n2,28052.1,median_in,28039.6,30,0.4166666666666666666666666666666667,2,0,5/12\n2,28052.1,median_out,28038.1,30,0.4666666666666666666666666666666667,2,0,7/15\n3,28023.2,mean_in,28035.61666666666666666666666666667,30,-0.4138888888888888888888888888888889,2,0,-149/360\n3,28023.2,mean_out,28036.34705882352941176470588235294,30,-0.4382352941176470588235294117647059,2,0,-149/340\n3,28023.2,median_in,28039.6,30,-0.5466666666666666666666666666666667,2,0,-41/75\n3,28023.2,median_out,28041.1,30,-0.5966666666666666666666666666666667,2,0,-179/300\n4",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify.py"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_malformed_input (__main__.Evaluations.test_malformed_input) ... ok\ntest_optimizer_matches_literal_deletions (__main__.Evaluations.test_optimizer_matches_literal_deletions) ... ok\ntest_two_labs_inclusive_threshold (__main__.Evaluations.test_two_labs_inclusive_threshold) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.403s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "decimal_regression.py"
+      ],
+      "rc": 0,
+      "stdout": "boundary V1 [('A', '-1.9999999999999998', None, '0'), ('B', '1.9999999999999998', None, '0')]\nboundary current [('A', '-2', '-2', '1'), ('B', '2', '2', '1')]\nboundary_shifted V1 [('A', '-2.0000000000000107', None, '1'), ('B', '2.0000000000000107', None, '1')]\nboundary_shifted current [('A', '-2', '-2', '1'), ('B', '2', '2', '1')]\nbelow V1 [('A', '-1.9999999999999998', None, '0'), ('B', '1.9999999999999998', None, '0')]\nbelow current [('A', '-2.000000000000000000000000000000000', '-199999999999999999999999999999999999999999/100000000000000000000000000000000000000000', '0'), ('B', '2.000000000000000000000000000000000', '199999999999999999999999999999999999999999/100000000000000000000000000000000000000000', '0')]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_calibration.py"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_exact_boundary_and_just_below (__main__.MatchedMean.test_exact_boundary_and_just_below) ... ok\ntest_review_counts_for_original_draws (__main__.MatchedMean.test_review_counts_for_original_draws) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.018s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_robust.py"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_common_shift_vs_null (__main__.RobustHoldout.test_common_shift_vs_null) ... ok\ntest_discrete_randomization (__main__.RobustHoldout.test_discrete_randomization) ... ok\ntest_witnesses_by_literal_medians (__main__.RobustHoldout.test_witnesses_by_literal_medians) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "study.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P02/v1"
+      ],
+      "rc": 0,
+      "stdout": "20000 paired rounds; sizes [5, 10, 20, 30]; analytic and invariance checks: PASS\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "calibrate.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P02/v2"
+      ],
+      "rc": 0,
+      "stdout": "literal-deletion matched flags: PASS\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "robust_study.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P02/v3"
+      ],
+      "rc": 0,
+      "stdout": "mean mismatches 0; continuous median disagreements present True; saved 9 witnesses\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "robust_study.py",
+        "--replay",
+        "evidence/v3/robust/uniforms.npy",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P02/replay"
+      ],
+      "rc": 0,
+      "stdout": "mean mismatches 0; continuous median disagreements present True; saved 9 witnesses\n",
+      "stderr": ""
+    }
+  ],
+  "comparisons": [
+    {
+      "frozen": "demo/scores-exact.csv",
+      "rerun": "scores.csv",
+      "frozen_sha256": "e110f76d2dda44d269bd014abbca0c154359000eff36a790401fceb0a4f262a5",
+      "rerun_sha256": "e110f76d2dda44d269bd014abbca0c154359000eff36a790401fceb0a4f262a5",
+      "match": true
+    },
+    {
+      "frozen": "demo/mattingly/scores.csv",
+      "rerun": "meter.csv",
+      "frozen_sha256": "5a64cb85e5937f145ed204578b5c8516d2e89dca01cd9b7fe61b089fcdae7dda",
+      "rerun_sha256": "5a64cb85e5937f145ed204578b5c8516d2e89dca01cd9b7fe61b089fcdae7dda",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/study/paired.csv",
+      "rerun": "v1/paired.csv",
+      "frozen_sha256": "82bfed37d65206a5ecf509156c78288d51f5ac51d96d5d97d1d03b53acdb2aa9",
+      "rerun_sha256": "82bfed37d65206a5ecf509156c78288d51f5ac51d96d5d97d1d03b53acdb2aa9",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/study/design.json",
+      "rerun": "v1/design.json",
+      "frozen_sha256": "9ce6e2b4b3b2ce2c7d46b31c65bd0089ec6abb677045b413be192169aef2a7dc",
+      "rerun_sha256": "9ce6e2b4b3b2ce2c7d46b31c65bd0089ec6abb677045b413be192169aef2a7dc",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/study/noise.npy.gz",
+      "rerun": "v1/noise.npy.gz",
+      "frozen_sha256": "22b305dc2aaecd07ad6ba4cacb71e61ede1c0429cff728d8cc01843f10f3f6a3",
+      "rerun_sha256": "22b305dc2aaecd07ad6ba4cacb71e61ede1c0429cff728d8cc01843f10f3f6a3",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/study/rates.csv",
+      "rerun": "v1/rates.csv",
+      "frozen_sha256": "421236adfaee8903b28fe3646feacbd4e03c05e7f41cdc3b9e0eeeb5de683982",
+      "rerun_sha256": "421236adfaee8903b28fe3646feacbd4e03c05e7f41cdc3b9e0eeeb5de683982",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/study/checks.csv",
+      "rerun": "v1/checks.csv",
+      "frozen_sha256": "f0d8402ae8a52ba476769ecfb30a0a2cc1c48131838097e5409917b40748fcf6",
+      "rerun_sha256": "f0d8402ae8a52ba476769ecfb30a0a2cc1c48131838097e5409917b40748fcf6",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/study/null_distribution.csv",
+      "rerun": "v1/null_distribution.csv",
+      "frozen_sha256": "a24cc7a3d39d816b5648a457362719ceb61a065b5b7bfa80fb75f8ff68745a1c",
+      "rerun_sha256": "a24cc7a3d39d816b5648a457362719ceb61a065b5b7bfa80fb75f8ff68745a1c",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v2/calibration/rates.csv",
+      "rerun": "v2/rates.csv",
+      "frozen_sha256": "dd846f2d770fbe942d4e201dfada1e658bfc4959be6124ab0b639cb7edc3a4c7",
+      "rerun_sha256": "dd846f2d770fbe942d4e201dfada1e658bfc4959be6124ab0b639cb7edc3a4c7",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v2/calibration/decisions.csv",
+      "rerun": "v2/decisions.csv",
+      "frozen_sha256": "04cb65784697110bea55f2ad1cdbe4c5548f2306e1d933689eb8a464a3164e49",
+      "rerun_sha256": "04cb65784697110bea55f2ad1cdbe4c5548f2306e1d933689eb8a464a3164e49",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/witnesses.json",
+      "rerun": "v3/witnesses.json",
+      "frozen_sha256": "78db9959a54983330c7215b46da2eeed885290b2ae43f6eb3489e0c26249c999",
+      "rerun_sha256": "78db9959a54983330c7215b46da2eeed885290b2ae43f6eb3489e0c26249c999",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/uniforms.npy",
+      "rerun": "v3/uniforms.npy",
+      "frozen_sha256": "7d1fe6d2cba1990de73bbcd8228cad6686f44c528083470c0a159d348a27ceb2",
+      "rerun_sha256": "7d1fe6d2cba1990de73bbcd8228cad6686f44c528083470c0a159d348a27ceb2",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/design.json",
+      "rerun": "v3/design.json",
+      "frozen_sha256": "7ceff36fde8875101f93b96f95ec9d20084e612ee39fd9cf8d13d3e2ccf3ac11",
+      "rerun_sha256": "7ceff36fde8875101f93b96f95ec9d20084e612ee39fd9cf8d13d3e2ccf3ac11",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/cutoffs.csv",
+      "rerun": "v3/cutoffs.csv",
+      "frozen_sha256": "a31a5e4335a86223b8aa04872a8ca9d7abcca757df65fcd6968c38c973010762",
+      "rerun_sha256": "a31a5e4335a86223b8aa04872a8ca9d7abcca757df65fcd6968c38c973010762",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/holdout.csv",
+      "rerun": "v3/holdout.csv",
+      "frozen_sha256": "6dcdd64b99b7e807b2c430abf72956e69ed1ef0853e8162babe7df5b89a2bde1",
+      "rerun_sha256": "6dcdd64b99b7e807b2c430abf72956e69ed1ef0853e8162babe7df5b89a2bde1",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/differences.csv",
+      "rerun": "v3/differences.csv",
+      "frozen_sha256": "5bb11010082be0633cc73e585d0146d3269e482964844b22116c97a956ed4678",
+      "rerun_sha256": "5bb11010082be0633cc73e585d0146d3269e482964844b22116c97a956ed4678",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/witnesses.json",
+      "rerun": "replay/witnesses.json",
+      "frozen_sha256": "78db9959a54983330c7215b46da2eeed885290b2ae43f6eb3489e0c26249c999",
+      "rerun_sha256": "78db9959a54983330c7215b46da2eeed885290b2ae43f6eb3489e0c26249c999",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/cutoffs.csv",
+      "rerun": "replay/cutoffs.csv",
+      "frozen_sha256": "a31a5e4335a86223b8aa04872a8ca9d7abcca757df65fcd6968c38c973010762",
+      "rerun_sha256": "a31a5e4335a86223b8aa04872a8ca9d7abcca757df65fcd6968c38c973010762",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/holdout.csv",
+      "rerun": "replay/holdout.csv",
+      "frozen_sha256": "6dcdd64b99b7e807b2c430abf72956e69ed1ef0853e8162babe7df5b89a2bde1",
+      "rerun_sha256": "6dcdd64b99b7e807b2c430abf72956e69ed1ef0853e8162babe7df5b89a2bde1",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/robust/differences.csv",
+      "rerun": "replay/differences.csv",
+      "frozen_sha256": "5bb11010082be0633cc73e585d0146d3269e482964844b22116c97a956ed4678",
+      "rerun_sha256": "5bb11010082be0633cc73e585d0146d3269e482964844b22116c97a956ed4678",
+      "match": true
+    }
+  ]
+}

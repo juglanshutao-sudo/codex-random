@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-d79ca99cb0-P16",
+  "slot": "P16",
+  "category": "D",
+  "owner": "/root/p16",
+  "project_path": "last-words--d79ca99cb0--p16",
+  "inputs_outputs": "Source line and draft stanzas → editable score, readable broadside and extracted terminal poem.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "末行来信 · Last Words",
+  "core_mechanism": "将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "verified_source_commit": "8c6801e4fe5e89235cabdcd2153ec7ec93df083d",
+  "demo": "index.html",
+  "run": "python -m http.server 3000",
+  "preview": "evidence/placement-desktop.png",
+  "review": "REVIEW.md",
+  "research_or_design": "DESIGN.md",
+  "iteration_log": "ROUNDS.md",
+  "verification_summary": "给原文每个末词写一个新的诗行，得到整诗和竖读两种作品。可重新安放重复末词上的句首、预览交换、找回未匹配行，再导出双语印本。"
+}

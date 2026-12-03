@@ -1,0 +1,104 @@
+[
+  {
+    "slot": "P01",
+    "command": "python closure.py data/budget.csv --pair food transport",
+    "exit_code": 0,
+    "stdout_bytes": 6058
+  },
+  {
+    "slot": "P02",
+    "command": "python ordination.py data/witness.csv -k 2",
+    "exit_code": 0,
+    "stdout_bytes": 10979
+  },
+  {
+    "slot": "P03",
+    "command": "python compass.py counts 4 0 4 0",
+    "exit_code": 0,
+    "stdout_bytes": 361
+  },
+  {
+    "slot": "P04",
+    "command": "python -B stop.py replay evidence/v3/n6-k3-strict.json",
+    "exit_code": 0,
+    "stdout_bytes": 1356
+  },
+  {
+    "slot": "P05",
+    "command": "python flowed.py proof examples/handover.eml proof-24 --width 24",
+    "exit_code": 0,
+    "stdout_bytes": 38
+  },
+  {
+    "slot": "P06",
+    "command": "python moc.py intersection examples/a.moc examples/b.moc --out my-overlap",
+    "exit_code": 0,
+    "stdout_bytes": 69
+  },
+  {
+    "slot": "P07",
+    "command": "python export.py examples/cooling.ipynb lesson-out",
+    "exit_code": 0,
+    "stdout_bytes": 76
+  },
+  {
+    "slot": "P08",
+    "command": "python facets.py examples/shelf.xml --start 1964 --end 1964 --unknown exclude --out run-1964",
+    "exit_code": 0,
+    "stdout_bytes": 299
+  },
+  {
+    "slot": "P09",
+    "command": "python3 -m http.server 18809 --bind 127.0.0.1",
+    "http": 200,
+    "assets": [
+      "style.css",
+      "app.mjs"
+    ]
+  },
+  {
+    "slot": "P10",
+    "command": "/usr/bin/python3 src/render.py --out ./rebuilt",
+    "exit_code": 0,
+    "stdout_bytes": 121
+  },
+  {
+    "slot": "P11",
+    "command": "python -m http.server 8811 --bind 127.0.0.1",
+    "http": 200,
+    "assets": [
+      "style.css",
+      "app.mjs"
+    ]
+  },
+  {
+    "slot": "P12",
+    "command": "python tools/render.py && python tools/audit.py",
+    "exit_code": 0,
+    "stdout_bytes": 3816
+  },
+  {
+    "slot": "P13",
+    "command": "python3 descent.py analyze samples/weave.json",
+    "exit_code": 0,
+    "stdout_bytes": 2709
+  },
+  {
+    "slot": "P14",
+    "command": "python3 -B chains.py examples/mixed-4-6.json",
+    "exit_code": 0,
+    "stdout_bytes": 1155
+  },
+  {
+    "slot": "P15",
+    "command": "python -B relay.py inputs/nested.json out/demo",
+    "exit_code": 0,
+    "stdout_bytes": 523
+  },
+  {
+    "slot": "P16",
+    "command": "python3 -B string_lab.py examples/spike.json --oracle",
+    "exit_code": 0,
+    "stdout_bytes": 1375
+  }
+]

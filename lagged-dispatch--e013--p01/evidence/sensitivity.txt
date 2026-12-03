@@ -1,0 +1,26 @@
+V3 事后诊断，ρ=.85，浓度为每种子同格相邻同台率的均值及95%区间
+law          Δ  policy   same-server rate [95% CI]              mean wait
+constant     0  global   0.024169 [0.022977, 0.025362]         0.335913
+constant     0  two      0.076141 [0.073307, 0.078975]         0.700800
+constant     0  random   0.124826 [0.122633, 0.127020]         2.838085
+  paired global - two mean wait: -0.364888 [-0.375550, -0.354226]
+constant     4  global   0.619619 [0.603495, 0.635743]         6.865277
+constant     4  two      0.173137 [0.170329, 0.175946]         1.632229
+constant     4  random   0.124826 [0.122633, 0.127020]         2.838085
+  paired global - two mean wait: 5.233049 [4.976190, 5.489907]
+exponential  0  global   0.079848 [0.077762, 0.081934]         0.753870
+exponential  0  two      0.107103 [0.105572, 0.108635]         1.555923
+exponential  0  random   0.124826 [0.122633, 0.127020]         5.527262
+  paired global - two mean wait: -0.802054 [-0.831529, -0.772579]
+exponential  4  global   0.625088 [0.609600, 0.640576]         7.122493
+exponential  4  two      0.174246 [0.171784, 0.176709]         2.563323
+exponential  4  random   0.124826 [0.122633, 0.127020]         5.527262
+  paired global - two mean wait: 4.559170 [4.325119, 4.793221]
+two_point    0  global   0.142738 [0.134515, 0.150961]         2.154999
+two_point    0  two      0.143256 [0.139928, 0.146584]         5.271538
+two_point    0  random   0.124826 [0.122633, 0.127020]         14.575209
+  paired global - two mean wait: -3.116539 [-3.366044, -2.867034]
+two_point    4  global   0.680632 [0.649018, 0.712246]         8.693268
+two_point    4  two      0.175285 [0.172312, 0.178258]         6.711873
+two_point    4  random   0.124826 [0.122633, 0.127020]         14.575209
+  paired global - two mean wait: 1.981395 [1.686178, 2.276612]

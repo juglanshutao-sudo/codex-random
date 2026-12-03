@@ -1,0 +1,39 @@
+{
+  "slot": "P10",
+  "batch": "20261202-2ead8e54c8",
+  "slug": "buchi-crossing",
+  "title": "双机循环词见证",
+  "category": "G",
+  "stage": "V3",
+  "entry": "python3 crossing.py solve examples/infinitely-often.json --text",
+  "test": "python3 -B -m unittest -v",
+  "dependencies": [
+    "Python >= 3.8 (standard library only)"
+  ],
+  "purpose": "生成两台状态 Büchi 自动机接受的公共无限词，逐字核验左右投影并解释空交集",
+  "artifacts": [
+    "README.md",
+    "STAGES.md",
+    "examples",
+    "evidence"
+  ],
+  "review": "reviews/independent.md",
+  "review_record": "reviews/independent.md",
+  "verification": {
+    "test_methods": 20,
+    "differential_models": 756,
+    "positive": 83,
+    "negative": 673,
+    "shortened_prefixes": 13
+  },
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P10",
+  "directory": "buchi-crossing--2ead--p10",
+  "owner": "/root/p10",
+  "version": "V3",
+  "status": "完成并通过独立复验",
+  "run": "python crossing.py solve examples/empty.json --text",
+  "demo": "evidence/v3/explained.txt",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "按相同字母同步生成可达乘积，对含非空回路且分别访问两侧接受集的强连通分量构造前缀与闭合游走，输出两条投影路径。"
+}

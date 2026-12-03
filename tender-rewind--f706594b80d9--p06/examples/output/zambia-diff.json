@@ -1,0 +1,193 @@
+{
+  "changes": [
+    {
+      "after": {
+        "amendsReleaseID": "ocds-23g63a01-200502-award",
+        "description": "One awarded item has been removed in favor of other two ones.",
+        "id": "001",
+        "rationale": "Items have been changed after negociations with the awarded supplier."
+      },
+      "baseline_sources": [],
+      "before": null,
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "item",
+      "operation": "add",
+      "path": "/awards/@s:1201/amendments/@s:001"
+    },
+    {
+      "after": null,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": "Printing and writing paper",
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "remove",
+      "path": "/awards/@s:1201/items/@s:14111500/classification/description"
+    },
+    {
+      "after": null,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": "14111500",
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "remove",
+      "path": "/awards/@s:1201/items/@s:14111500/classification/id"
+    },
+    {
+      "after": null,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": "UNSPSC",
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "remove",
+      "path": "/awards/@s:1201/items/@s:14111500/classification/scheme"
+    },
+    {
+      "after": null,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": "Printing and writing paper",
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "remove",
+      "path": "/awards/@s:1201/items/@s:14111500/description"
+    },
+    {
+      "after": null,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": 130,
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "remove",
+      "path": "/awards/@s:1201/items/@s:14111500/quantity"
+    },
+    {
+      "after": null,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": "Ream",
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "remove",
+      "path": "/awards/@s:1201/items/@s:14111500/unit/name"
+    },
+    {
+      "after": {
+        "classification": {
+          "description": "Computer printout paper",
+          "id": "14111506",
+          "scheme": "UNSPSC"
+        },
+        "description": "Computer printout paper",
+        "id": "14111506",
+        "quantity": 150,
+        "unit": {
+          "name": "Ream"
+        }
+      },
+      "baseline_sources": [],
+      "before": null,
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "item",
+      "operation": "add",
+      "path": "/awards/@s:1201/items/@s:14111506"
+    },
+    {
+      "after": {
+        "classification": {
+          "description": "Writing paper",
+          "id": "14111511",
+          "scheme": "UNSPSC"
+        },
+        "description": "Writing paper",
+        "id": "14111511",
+        "quantity": 20,
+        "unit": {
+          "name": "Ream"
+        }
+      },
+      "baseline_sources": [],
+      "before": null,
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "item",
+      "operation": "add",
+      "path": "/awards/@s:1201/items/@s:14111511"
+    },
+    {
+      "after": 13452.0,
+      "baseline_sources": [
+        "ocds-23g63a01-200502-award"
+      ],
+      "before": 13363.23,
+      "interval_sources": [
+        "ocds-23g63a01-200502-awardAmendment"
+      ],
+      "kind": "field",
+      "operation": "replace",
+      "path": "/awards/@s:1201/value/amount"
+    }
+  ],
+  "diagnostics": [],
+  "end": {
+    "cutoff": "2019-01-21",
+    "eligible_releases": 2,
+    "last_release_id": "ocds-23g63a01-200502-awardAmendment"
+  },
+  "field_path": "/awards",
+  "interval_release_ids": [
+    "ocds-23g63a01-200502-awardAmendment"
+  ],
+  "ocid": "ocds-23g63a01-200502",
+  "restored": [],
+  "sources": {
+    "ocds-23g63a01-200502-award": {
+      "date": "2018-12-31T23:00:00Z",
+      "package_uri": "https://standard.open-contracting.org/examples/releases/ocds-23g63a01-200502-award.json",
+      "source": "examples/zambia/01-award.json#/releases/0",
+      "tag": [
+        "award"
+      ]
+    },
+    "ocds-23g63a01-200502-awardAmendment": {
+      "date": "2019-01-21T09:00:00Z",
+      "package_uri": "https://standard.open-contracting.org/examples/releases/ocds-23g63a01-200502-awardAmendment.json",
+      "source": "examples/zambia/02-amendment.json#/releases/0",
+      "tag": [
+        "awardAmendment"
+      ]
+    }
+  },
+  "start": {
+    "cutoff": "2018-12-31",
+    "eligible_releases": 1,
+    "last_release_id": "ocds-23g63a01-200502-award"
+  },
+  "status": "changed"
+}

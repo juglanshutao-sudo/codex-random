@@ -1,0 +1,32 @@
+arch.py: OK
+experiment.py: OK
+energy.py: OK
+v0_probe.py: OK
+verify.py: OK
+check_folds.py: OK
+check_energy.py: OK
+README.md: OK
+preregistration.md: OK
+evidence/v3/design.md: OK
+/tmp/p12-arch-final/boundary  peak=(0.424792, 0.376420) roots=[3, 2, 1]  last load=branch_infeasible
+/tmp/p12-arch-final/positive  peak=(0.424792, 0.376420) roots=[3, 2, 1]  last load=iteration_limit
+/tmp/p12-arch-final/thin  peak=(0.422659, 0.384862) roots=[3, 2, 1]  last load=converged
+/tmp/p12-arch-final/negative  peak=(0.444240, 0.307070) roots=[3, 2, 1]  last load=iteration_limit
+/tmp/p12-arch-final/fold  peak=(0.444240, 0.307070) roots=[3, 2, 1]  last load=iteration_limit
+/tmp/p12-arch-final/matrix/rise-0.025  peak=(0.422890, 0.383940) roots=[3, 2, 1]  last load=iteration_limit
+/tmp/p12-arch-final/matrix/rise-0.075  peak=(0.424792, 0.376420) roots=[3, 2, 1]  last load=converged
+/tmp/p12-arch-final/matrix/rise-0.15  peak=(0.430961, 0.352974) roots=[3, 2, 1]  last load=iteration_limit
+62 branch, fold and ramp checks passed across 5 geometries.
+723 direct force projections, max error 1.583e-13
+723 central tangent differences, max error 5.361e-10
+9 path runs, max independent balance 9.689e-12, max plane residual 1.266e-16
+9 load paths beyond first peak: 3 remote roots, 6 stopped
+3,2,1 distinct roots at each of 3 geometries, independently substituted
+81 equilibria, derivative sign sampled on both sides; max independent force residual 1.357e-13
+42 finite positive barriers integrated from rod forces; max absolute work/energy discrepancy 3.408e-14
+33 reflected configurations; 6 near-fold barriers compared with cubic expansion, max relative discrepancy 2.787e-10
+original above-fold counterexample: {'increment': '0.33333333334', 'x': '0.4247928536633649', 'p': '0.3764201398442348', 'residual': '8.477274437979077e-12', 'iterations': '18', 'status': 'branch_infeasible', 'segment': '', 'step': '3', 'fraction': '1.00000000002', 'dx': '0.25486943416839236', 'jump': 'False'}
+positive factor .95 potential types ['minimum', 'maximum', 'minimum'] barriers ['0.002648889922760698', '', '0.702293363358451'] max relative work error 1.323266869948776e-16
+thin factor 0.9999999999999999 potential types ['minimum', 'maximum', 'minimum'] barriers ['2.4190072261602706e-25', '', '0.7499250071000243'] max relative work error 7.814609180234362e-17
+negative factor -1.25 potential types ['minimum'] barriers [''] max relative work error None
+fold factor -1 potential types ['minimum', 'fold'] barriers ['', '0.0'] max relative work error None

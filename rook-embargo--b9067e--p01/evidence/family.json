@@ -1,0 +1,74 @@
+[
+  {
+    "board": "examples/cycle.board",
+    "n": 4,
+    "forbidden_cells": 8,
+    "row_degrees": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "column_degrees": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "rook_numbers": [
+      1,
+      8,
+      20,
+      16,
+      2
+    ],
+    "signed_terms": [
+      24,
+      -48,
+      40,
+      -16,
+      2
+    ],
+    "legal": 2,
+    "allowed_dp": 2,
+    "total": 24,
+    "legal_share": "1/12",
+    "delta_from_first": 0
+  },
+  {
+    "board": "examples/blocks.board",
+    "n": 4,
+    "forbidden_cells": 8,
+    "row_degrees": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "column_degrees": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "rook_numbers": [
+      1,
+      8,
+      20,
+      16,
+      4
+    ],
+    "signed_terms": [
+      24,
+      -48,
+      40,
+      -16,
+      4
+    ],
+    "legal": 4,
+    "allowed_dp": 4,
+    "total": 24,
+    "legal_share": "1/6",
+    "delta_from_first": 2
+  }
+]

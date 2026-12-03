@@ -1,0 +1,812 @@
+{
+  "batch_id": "20261202-48b7b984",
+  "index_ref": "e2d3f410635196c53d98b59733fc15d7c7a40c19",
+  "coordination_parent": "af9b30e6caedca5a14e876b7c5c8ef9a567e8748",
+  "selected": [
+    {
+      "slug": "closure-ratio",
+      "title": "百分比里的相关翻转",
+      "category": "F",
+      "value": "帮助分析配方或支出构成的读者判断，两项所占比例的相关方向是否取决于表中保留的其他项目。",
+      "user": "分析分项支出的调查统计人员",
+      "action": "保留同一对支出项、逐一删去其他项并重新归一到百分比，比较 Pearson 相关与两项对数比方差，检查相关翻转的最小表格。",
+      "mechanism": "各行正值按总和闭合，计算指定列对的百分比 Pearson r 与样本方差 Var(log(x_i/x_j))。在预定子组成及行尺度扰动中寻找符号翻转，并追溯导致分母变化的项目。",
+      "input": "正值支出矩阵、目标列对、删留列集合、每行独立正比例因子和近常量容差",
+      "output": "各子组成的闭合表、相关方向、VLR 差异、一个确定翻转反例及零方差不可计算标记",
+      "difference": "ratio-compass 用 Fieller 解两随机均值之比的区间；本项目调查每一行的组成闭合与删项后相关符号，输出对数比方差的不变性。",
+      "nearest": "ratio-compass--d87c50--p01",
+      "risks": [
+        "强行加伪计数会改变尺度不变性，须显式排除含零目标成分。",
+        "仅剩两列时百分比互为补数，非恒定情况下相关必为 −1，不能据此推断原绝对量的依赖。"
+      ],
+      "unknown": "在至少保留三列的子组成中能否展示显著的正负相关翻转，并找到在同样删列时相关方向不变的对照？",
+      "verify": "独立从逐行 log(x_i)−log(x_j) 算样本方差，与闭合后比值法核对；以手算或枚举构造的严格正矩阵检验翻转。恒定列返回未定义，完全比例两列的 VLR 为零。",
+      "conditions": "同一批行、严格正数，删项前后两个目标列都保留；对照固定行总量和变动行总量的情形。",
+      "refs": [
+        "https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1004075",
+        "https://scikit.bio/docs/dev/generated/skbio.stats.composition.pairwise_vlr.html",
+        "https://scikit.bio/docs/latest/generated/skbio.stats.composition.html"
+      ],
+      "search": "Aitchison|subcomposition|variance.log.ratio|pairwise.vlr|子组成|闭合.*伪相关|对数比方差",
+      "slot": "P01",
+      "project_id": "20261202-48b7b984-P01",
+      "path": "closure-ratio--48b7b984--p01",
+      "owner": "/root/p01",
+      "exploratory": true
+    },
+    {
+      "slug": "ordination-shift",
+      "title": "非欧距离的二维失真",
+      "category": "F",
+      "value": "解释距离排序图中的邻近样本为何会随几何修正移动，判断二维图是否仍可支持原始邻域比较。",
+      "user": "用相异度矩阵比较样本的排序分析人员",
+      "action": "输入有标签的对称相异度矩阵，对照保留正轴、Lingoes 平方距离平移两种二维重建，并回查发生邻居改变的样本对。",
+      "mechanism": "双中心矩阵 B=−JD²J/2；Lingoes 在非对角平方距离加 2max(0,−λmin)，对应 B+cJ。在相同维度比较重建距离相对原始矩阵的应力与最近邻保持数，同时单列修正后全维度重建误差。",
+      "input": "欧氏点集产生的矩阵、四环最短路和可调非欧矩阵、输出维数及谱容差",
+      "output": "原始及修正谱、负惯量比例、原尺度与修正尺度下的误差、含并列标记的最近邻变动样本表",
+      "difference": "turnpike-proof 从无标签的一维距离多重集回溯精确构形。此题在有标签的非欧矩阵上用矩阵谱比较欧氏化和定维投影的损失。",
+      "nearest": "turnpike-proof--ef739a--p12",
+      "risks": [
+        "误将相对修正距离的低应力解释为贴合原始距离。",
+        "重复特征值、坐标符号及并列最近邻让逐坐标或任意排序比较失真。"
+      ],
+      "unknown": "随着负谱质量与保留维数改变，Lingoes 地图的原尺度应力和邻域保持率是否改善，哪些矩阵给出相反结论？",
+      "verify": "用欧氏三角形确认修正为零。四环最短路的非平凡谱应为 2,2,−1，修正后为 3,3,0。独立用坐标点积重建距离，检查对称性、坐标轴翻号不变及全维误差。",
+      "conditions": "实数非负有限矩阵、对角线为零、对称，保持统一尺度。最近邻比较排除跨截断的特征值并列或显式标记；对原距离的单调修正本身保持排名，邻居改变只在截断投影中讨论。",
+      "refs": [
+        "https://search.r-project.org/CRAN/refmans/ape/html/pcoa.html",
+        "https://search.r-project.org/R/refmans/stats/html/cmdscale.html",
+        "https://cmmr.github.io/ecodive/reference/pcoa.html"
+      ],
+      "search": "Lingoes|Cailliez|PCoA|principal.coordinate|classical.multidimensional.scaling|主坐标分析|非欧.*相异|平方距离平移",
+      "slot": "P02",
+      "project_id": "20261202-48b7b984-P02",
+      "path": "ordination-shift--48b7b984--p02",
+      "owner": "/root/p02",
+      "exploratory": true
+    },
+    {
+      "slug": "compass-harmonics",
+      "title": "相反方向相加以后",
+      "category": "F",
+      "value": "一只记录四向移动的计数器可以显示零平均位移，同时留下很强的轴向偏好。量化方向与轴向两种判读各自能发现的分布。",
+      "user": "分析规则格网内四向移动记录的实验人员",
+      "action": "沿两种相反方向或一根轴逐渐集中计数，交换相反通道的份额，比较一阶与倍角合向量检验的精确误报率和功效。",
+      "mechanism": "四个方向取东、北、西、南。以 (E−W)²+(N−S)² 和 |E+W−N−S| 为一阶及二阶统计量，在总数固定的四项多项分布上枚举计数及其组合权重，分别求临界值和备择功效。",
+      "input": "固定观测数、四方向概率、均匀原假设、显著性水平、含轴偏好与方向偏好的备择",
+      "output": "两项统计量、精确尾概率、可达到的拒绝阈值、零假设实际大小及功效差；输出两法结论相反的计数表",
+      "difference": "crofton-gauge 用四组方向的网格交叉计数估计实体周长。本实验在独立的四向观测上按一阶及二阶三角矩检测集中，计算有限样本的原假设分布和功效。",
+      "nearest": "crofton-gauge--60acf055--p03",
+      "risks": [
+        "直接套连续角的渐近 Rayleigh p 值会忽略四个方位箱的离散性。",
+        "事后挑选两种检验的较小 p 值会改变家族误报率，所以按预选的两个规则分别报告。"
+      ],
+      "unknown": "在相反方向逐渐平衡且总轴向偏好固定时，哪种备择会出现两个检验的功效交叉，离散阈值又能否将其抹平？",
+      "verify": "4 东、4 西的一阶统计量为 0，二阶精确尾概率为 2(1/2)^8=1/128；独立逐串穷举 n≤7 的 4^n 个序列，核对计数加权分布、旋转90°不变及均匀原假设大小。",
+      "conditions": "观测互相独立，四个方位箱等宽，预定均匀原假设；概率均非负且和为1。研究四个离散方向，比较两法时同时报告各自实际检验大小。",
+      "refs": [
+        "https://www.jstatsoft.org/article/view/v031i10",
+        "https://github.com/circstat/circstat-matlab/blob/master/circ_axial.m",
+        "https://github.com/circstat/circstat-matlab/blob/master/circ_rtest.m"
+      ],
+      "search": "axial.data|circ_axial|second.trigonometric.moment|axis.*harmonic.*direction|轴向谐波|倍角合向量|四方位.*多项|四向.*合向量",
+      "slot": "P03",
+      "project_id": "20261202-48b7b984-P03",
+      "path": "compass-harmonics--48b7b984--p03",
+      "owner": "/root/p03",
+      "exploratory": true
+    },
+    {
+      "slug": "rank-window-stop",
+      "title": "只能留下一张的名次窗口",
+      "category": "F",
+      "value": "在随机顺序逐张展示、错过后无法回取时，定量展示把目标从第一改为前 k 如何改变等待策略和获胜概率。",
+      "user": "设计在线筛选实验的运筹学教师",
+      "action": "设定候选总数与可接受的总排名前 k，对照一次观察期后只接收新纪录的规则和按名次逐时变化的最优策略。",
+      "mechanism": "第 t 张的相对名次为 r 时，立即接受的收益是超几何尾概率 P(H≥r)，H 为前 t 张中的全局前 k 数量。与继续等待的价值比较，用有理数从后向前求策略，并重放可区分两种策略的一条排列。",
+      "input": "整数 1≤k≤N，有限无并列严格排序；基线逐一枚举观察期并选最佳，最后一张必须接收",
+      "output": "每个时点允许接受的相对名次、最佳单记录阈值的差距、绝对胜率及一条逐步决策见证",
+      "difference": "quorum-dice 在无放回观测中根据累计证据做顺序检验。此题须永久放弃已见对象，只获相对名次，并按最终所选对象的全局排名计奖。",
+      "nearest": "quorum-dice--a93e6c--p03",
+      "risks": [
+        "在策略输入中意外暴露最终绝对名次，或提前用未来排序。",
+        "固定基线的最终兜底和最优策略不同会人为扩大差距。"
+      ],
+      "unknown": "经精确优化的单次观察阈值在 k=1 应达到最优；在各 k>1 和有限 N 下，它何时因拒绝相对第二名而开始严格损失？",
+      "verify": "N≤8 穷举 N! 个排列及两个策略；N=3,k=1 的最优胜率为 1/2，k=N 时两规则胜率为 1。分别核对每个 (t,r) 的经验枚举获奖比率与超几何尾和。",
+      "conditions": "所有排列等可能，无并列，仅一次选择，拒绝不可回取，比较基线按每个 N,k 优化观察期。输出达成严格差距和不达成差距的边界。",
+      "refs": [
+        "https://link.springer.com/article/10.1007/s10878-016-0050-8",
+        "https://www2.math.upenn.edu/~ted/210F10/References/Secretary.pdf",
+        "https://papers.tinbergen.nl/10092.pdf"
+      ],
+      "search": "Gusein.Zade|secretary.problem|best.choice.problem|relative.rank.*stop|秘书问题|相对名次|序贯选停",
+      "slot": "P04",
+      "project_id": "20261202-48b7b984-P04",
+      "path": "rank-window-stop--48b7b984--p04",
+      "owner": "/root/p04",
+      "exploratory": true
+    },
+    {
+      "slug": "flowed-mail-proof",
+      "title": "邮件软换行校样",
+      "category": "C",
+      "value": "邮件归档员在导出纯文本前可逐段追查看似消失的换行，交付适合窄屏的引文副本。",
+      "user": "邮件列表维护者、修复旧邮件归档的编辑",
+      "action": "选取 .eml 的 text/plain 正文部件，按指定栏宽导出带引号正文，并查看某一输出段来自哪些物理行。",
+      "mechanism": "先解 MIME 传输编码并按 charset 解码，再按 RFC 3676 判引用深度、去一层填塞空格、识别签名分隔与末尾 ASCII 空格；只在相同引用深度内按 DelSp=yes/no 合并软行，重排时恢复引用前缀和填塞。",
+      "input": "RFC 5322 .eml、可选 MIME 部件号、输出栏宽、输出为固定正文或重新编码的 flowed 正文",
+      "output": "可读文本或可重新导入的 MIME 正文、逐段源行表与异常原因（深度突变、不可拆长词等）",
+      "difference": "Replygrove 按邮件头连消息线程。本题在单个 MIME 正文内部恢复段落和嵌套引文，可对两次解码后的段落做等价验证。",
+      "nearest": "20261201-fe49a5ab-P12 Replygrove",
+      "risks": [
+        "普通 strip 或先去空格会误判引文、签名及 DelSp 拼词",
+        "代码样段或定宽文本被过度换行，长单词与 Unicode 显示宽度口径不一致"
+      ],
+      "unknown": "故意留在固定行的尾空格经中转后是否仍在原件中，丢失后的原意无法可靠复原。",
+      "verify": "以 RFC §5 的行级示例和 Mozilla 1934823 的 newline.eml 对照；增加同深度/异深度、引用签名、以空格或 > 开头、quoted-printable 的 =20、DelSp yes/no 中英文用例。两种宽度重新编码后解码，比较段落正文、签名与引用深度。",
+      "conditions": "固定文本部件逐行保留；合法 flowed 样本再解码后段落一致；以源行定位跨深度的硬边界；歧义或不可拆内容写明，不静默丢字。",
+      "refs": [
+        "https://www.rfc-editor.org/rfc/rfc3676.html",
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=1934823",
+        "https://neomutt.org/guide/mimesupport.html"
+      ],
+      "demand": "Thunderbird 1934823 的报告人上传了 817 字节 newline.eml，接收端按软断行合并了脚本作者期待保留的换行。问题被判为符合标准，报告人调整发件端 MIME 声明；这是导出前解释段落边界的实际需求。",
+      "search": "format.?=.?flowed|RFC.?3676|delsp|space.stuffing|quote depth|引文深度|引用层级.{0,8}软换行|邮件.{0,8}软断行",
+      "slot": "P05",
+      "project_id": "20261202-48b7b984-P05",
+      "path": "flowed-mail-proof--48b7b984--p05",
+      "owner": "/root/p05",
+      "exploratory": false
+    },
+    {
+      "slug": "survey-moc-overlap",
+      "title": "巡天天区重叠清单",
+      "category": "C",
+      "value": "巡天资料整理者可以量化两份公开星表覆盖的共同天区和遗漏面积，输出可交给其他天文软件的覆盖文件。",
+      "user": "选择跨波段共同样本区域的天文数据分析者",
+      "action": "传入两份空间 MOC，选择交、并或 A 减 B，产生标准覆盖清单并读取占全天面积比例。",
+      "mechanism": "解码 HEALPix NESTED 多阶格号或 FITS NUNIQ，映射到共同深度的半开整数区间，以排序合并和双指针计算集合；将结果无损压缩回最大不重叠父格，按等面积球面网格求面积。",
+      "input": "两份 spatial MOC（IVOA ASCII 或 FITS 单列 NUNIQ BINTABLE）；运算及输出格式",
+      "output": "规范化 IVOA ASCII 空间 MOC、共同/独有面积、分母与格数、来源阶次和输入校验报告",
+      "difference": "瓦片验界处理地表墨卡托 MBTiles 的同层缺瓦。此项目使用等面积球面嵌套网格、多阶精确集合与可交换的巡天覆盖；Frame Relay 和 HDU Atlas 裁切单幅图像。",
+      "nearest": "20261201-ece7f16465-P06 瓦片验界；20261201-2cf221aeab-P08 Frame Relay；20261201-fe49a5ab-P07 HDU Atlas",
+      "risks": [
+        "混淆 NESTED 与 RING，或把时间 MOC 当空间 MOC",
+        "将高阶全幅展开造成内存爆炸，或重复计入已由父格覆盖的子格"
+      ],
+      "unknown": "第三方发布的 MOC 2.0 文件可能选用 RANGE 编码；首版明确识别并报告支持的空间编码。",
+      "verify": "使用 MOCPy 教程真实 P-SDSS9-r.fits 与 P-GALEXGR6-AIS-FUV.fits，跟独立 MOCPy 交并、sky_fraction 对照。用低阶穷举每个像元，另测父子重复、四兄弟归并、空集、全空间和仅含 order 29 单格。",
+      "conditions": "同一几何区域的 ASCII/FITS 结果一致；满足 |A∪B|+|A∩B|=|A|+|B|，A−B 与 B 交集为空；全空全天边界正确，高阶单格不分配全天像元。",
+      "refs": [
+        "https://ivoa.net/documents/MOC/",
+        "https://cds-astro.github.io/mocpy/examples/user_documentation.html",
+        "https://github.com/cds-astro/mocpy/tree/master/resources"
+      ],
+      "demand": "CDS 的 MOCPy 用户手册直接示范把 GALEX 和 SDSS 巡天相交及求并，公布两份真实 FITS 覆盖图与对照库。",
+      "search": "HEALPix|NUNIQ|space.?moc|spatial.?moc|multi.order coverage|嵌套等面积|巡天.{0,12}覆盖|天区.{0,8}交集",
+      "slot": "P06",
+      "project_id": "20261202-48b7b984-P06",
+      "path": "survey-moc-overlap--48b7b984--p06",
+      "owner": "/root/p06",
+      "exploratory": false
+    },
+    {
+      "slug": "notebook-attachment-export",
+      "title": "笔记本插图落盘",
+      "category": "C",
+      "value": "教材作者可将复制进 Jupyter Markdown 单元格的插图连同文字交给排版人员，知道哪些图缺失、重名或未被引用。",
+      "user": "将 .ipynb 讲义交付 Markdown 排版或印刷的课程作者",
+      "action": "以整本或所选 Markdown 单元格为单位导出文本与图片，核对每个图片引用与导出文件。",
+      "mechanism": "把 Markdown 图像节点的 attachment: URI 限定在其所属单元格，解析普通、引用式以及多行 source；按选定 MIME 类型解码本地 MIME bundle，以内容摘要稳定命名，重写有效图片位置并登记缺失、未用项。",
+      "input": "nbformat 4 .ipynb、可选单元范围、支持的图片类型优先级与目标目录",
+      "output": "可移交的 .md、图片目录和源单元/原附件键/MIME/SHA-256/生成路径对照表",
+      "difference": "spine-walk 解析 EPUB 导航及文档包关系。这里的附件名仅在单元内有效；输出物含逐图可核对的二进制和已重写引用的 Markdown。",
+      "nearest": "20261201-33f78d6c-P07 spine-walk；20261201-1cb6b284-P06 脚注回航",
+      "risks": [
+        "各单元的同名不同图片被覆盖，或错误使用别的单元的附件",
+        "正则替换误改代码块、转义示例与普通外部图片，或把 SVG 文本当成 base64"
+      ],
+      "unknown": "HTML 内嵌 img 和 Markdown 方言范围需在 CLI 中列明；未支持的语法可逐处提示。",
+      "verify": "使用 nbconvert 自带 tests/exporters/files/attachment.ipynb 与独立 nbconvert HTML 导出的嵌入图片比对哈希。构造双单元同名不同图、相同内容异名、缺附件、引用式图片、围栏代码中的伪 URI、字符串/数组 source。",
+      "conditions": "每个支持的有效引用落到逐字节相同的图像；同名异图分离，相同载荷可共享；断链给出单元和键，第二次导出相同，原件保留。",
+      "refs": [
+        "https://nbformat.readthedocs.io/en/latest/format_description.html",
+        "https://github.com/jupyter/nbconvert/issues/1803",
+        "https://raw.githubusercontent.com/jupyter/nbconvert/main/tests/exporters/files/attachment.ipynb"
+      ],
+      "demand": "nbconvert issue 1803 附有作者复制粘贴图片后导出 PDF 找不到 attachment:xxx.png 的复现，项目的 attachment.ipynb 是实际回归素材，具有 cell.attachments.image.png 的 PNG MIME bundle。",
+      "search": "nbformat|\\.ipynb|cell.scoped attachment|attachment:|extractattachments|笔记本.{0,10}附件|单元格.{0,10}插图",
+      "slot": "P07",
+      "project_id": "20261202-48b7b984-P07",
+      "path": "notebook-attachment-export--48b7b984--p07",
+      "owner": "/root/p07",
+      "exploratory": false
+    },
+    {
+      "slug": "marc-date-facets",
+      "title": "书目年代取证表",
+      "category": "C",
+      "value": "编目员在生成检索年代面或档案专题书目时，能区分再版与原版、收藏范围与不确定出版年，并追查被排除的记录。",
+      "user": "核查发现系统年代筛选和导入数据的图书馆编目员",
+      "action": "读一批 MARCXML 书目，按年代角色和查询区间筛出相交记录，检查日期不确定性和冲突。",
+      "mechanism": "按固定字符位置解释 008/06、07–10、11–14，由类型码分别构造单年、原版/再版双角色、馆藏起止或不确定年上下界；特殊码、空格、u、9999 与开放结尾逐类处理，带回 001 和原始字位。",
+      "input": "MARC21 Slim XML collection 或 record、年代角色、起止年、明确的未知日期策略",
+      "output": "按角色的时间段 CSV、命中/可能命中/不可判清单及异常记录 JSON，逐条附 008 原串及字位",
+      "difference": "Folio Sort 按控制号和 ISBN 查书，Marc Folio 处理 ISO2709 字节布局，Script Link 核对 880 字段配对；此项目处理 008 固定位置的年代语义，并生成可解释的查询结果。",
+      "nearest": "20261201-c1d9afb7-P05 Folio Sort；20261201-e903cee0-P10 Marc Folio；20261201-heliograph-4e0021-P07 Script Link",
+      "risks": [
+        "误把再版年到原版年或出版年到版权年视作覆盖区间",
+        "把连续出版物的 9999、uuuu 或空格误作确定年份，或以 strip 破坏固定字位"
+      ],
+      "unknown": "机构对模糊年月及查询是否纳入潜在命中有各自政策，报告需显示原始范围与命中判据。",
+      "verify": "使用 pymarc 的 test/batch.xml 中 001=5637241、008/06=s、Date1=1957 对照；按 LOC 008 页面分别取 r、t、q、i、k、c、d 等原例做独立预期表，加入短 008、双 008、年份乱序和缺 001。",
+      "conditions": "再版与原版两年按角色分别命中；集合范围及可疑日期的证据类型可区分；未知或开放区间保留其状态；在真实样本上可复原每个结果的原始字符。",
+      "refs": [
+        "https://www.loc.gov/marc/bibliographic/bd008a.html",
+        "https://www2.mnhs.org/library/findaids/CMToolkit/BestPractices/CatalogRecords_MARCGuidelines.pdf",
+        "https://raw.githubusercontent.com/edsu/pymarc/master/test/batch.xml"
+      ],
+      "demand": "明尼苏达历史学会馆藏编目指南列出 i、k、m、q、s 等实际选择，并规定单年度收藏仍以 i 写入两个相同年份。008 规则中的 r、t 各有独立日期角色，可由国会图书馆实例验证。",
+      "search": "MARC.{0,16}008|008/0[67]|Date1.{0,12}Date2|publication status|再版.{0,8}原版|编目.{0,10}年代|年代面",
+      "slot": "P08",
+      "project_id": "20261202-48b7b984-P08",
+      "path": "marc-date-facets--48b7b984--p08",
+      "owner": "/root/p08",
+      "exploratory": false
+    },
+    {
+      "slug": "chamber-arrows",
+      "title": "余地棋室",
+      "category": "B",
+      "value": "在完整双人棋和原创小盘残局中，亲手发现射墙怎样分割共享空间与下一手行动数。",
+      "user": "喜欢有可重放解答的战术残局和本地对弈的玩家",
+      "action": "选择棋子、滑行终点、箭墙落点，回放变化分支，并解小盘的必胜或必败残局。",
+      "mechanism": "棋子沿八向射线移到空格，再从新位置沿射线放永久屏障；两相移动共用腾出的起点。通过空格连通性展示分区，限小盘完整搜索产生可重放胜负证明。",
+      "input": "原创局面或开局、依次选择的移动与箭落点、导出的棋谱",
+      "output": "终局与获胜方、合法落点提示、已分离的区域与可复演的精确残局主变化",
+      "difference": "柱棋靠俘获后堆叠换主。本题永久删格，棋子数保持、每回合占用空间减少；合法箭路依赖刚刚腾空的起点，残局结果可穷举。",
+      "nearest": "understory-columns--0f263e--p09；cairn-pass--c792--p15",
+      "risks": [
+        "射线必须在移子后的占用图计算",
+        "大盘分区可达性只能提供信息，不能当作精确胜负"
+      ],
+      "unknown": "原创小盘中移动与射墙的影响能否分别给出易检查的战术反例？",
+      "verify": "独立慢速枚举核对小盘完整着集合；检查箭回到起点、挡线、无着终局和连通分区；浏览器输入完成开局至终局、重开棋谱，验证给定残局证书。",
+      "conditions": "本地浏览器、JavaScript；限小盘精确搜索，较大残局允许有界分析并明确标记",
+      "refs": [
+        "https://www.chessvariants.com/other.dir/amazons.html",
+        "https://www.littlegolem.net/jsp/games/gamedetail.jsp?gtid=amzn",
+        "https://www.chessprogramming.org/Amazons"
+      ],
+      "search": "game.of.the.amazons|\\bamazons\\b|亚马逊棋|后走.{0,5}箭|亚马孙棋|queen.{0,15}arrow|射墙.{0,8}分区",
+      "slot": "P09",
+      "project_id": "20261202-48b7b984-P09",
+      "path": "chamber-arrows--48b7b984--p09",
+      "owner": "/root/p09",
+      "exploratory": false
+    },
+    {
+      "slug": "portrait-in-the-lift",
+      "title": "守梯人的三次点头",
+      "category": "A",
+      "value": "三次出现完全相同的守梯人脸部镜头。观众先把点头读作催促，再读作许可，最后才从一段完整动作看到点头的对象。",
+      "user": "观看短片的观众、讨论剪辑如何改变人物意图的影像课",
+      "action": "观看一部有起讫的原创无对白短片；二刷时用镜头对照页并排看三次点头和各自相邻的手部动作。",
+      "mechanism": "同一段中性点头以相同裁切、帧序与时长三次剪入；运货单、婚礼纸花、被人扶正的椅背逐步改写画外关系，终场从走廊反打补足此前省略的因果。只让上下文镜头承担变化。",
+      "input": "原创角色动作、三组物件动作、遮挡构图和剪接表；用相同曝光源导出三段面孔",
+      "output": "可独立播放的无对白短片，另附带时间码镜头表、三处相同帧序的并排样片和原画",
+      "difference": "《伞骨下的四时》用多平面景片的视差与投影形成季节运动。这里通过实际重复同一张脸的帧序、改变相邻镜头来组织观众对行为原因的理解。",
+      "nearest": "umbra-film--13021313--p10",
+      "risks": [
+        "若面部姿态、曝光或时长随情景变化，观众的解读会混入表演差别。",
+        "物件与人物之间的线索过于抽象，结尾反打就无法兑现前面的悬念。"
+      ],
+      "unknown": "无字幕时哪一处镜头连接足以提示守梯人在为谁等门，哪一处仍需要重新构图？",
+      "verify": "以无损中间帧比较三次面孔片段逐帧摘要，检查首中尾的不同构图和结尾反打。请看片者分别描述三次点头的对象；如只有技术验片，记录为技术证据。",
+      "conditions": "用原创绘制的角色和道具，片长以完成三种阅读所需节奏为准。人脸相同只证明剪辑条件成立，观众实际感受需另行记录。",
+      "refs": [
+        "https://academic.oup.com/scan/article/1/2/95/2362814",
+        "https://pubmed.ncbi.nlm.nih.gov/27056181/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11299807/"
+      ],
+      "search": "Kulesh[oó]v|库[里列勒][肖绍]夫|同一.{0,6}(面孔|脸部镜头|特写).{0,12}(剪接|剪辑|反应)|中性面孔|identical.face.{0,8}(montage|context)",
+      "slot": "P10",
+      "project_id": "20261202-48b7b984-P10",
+      "path": "portrait-in-the-lift--48b7b984--p10",
+      "owner": "/root/p10",
+      "exploratory": false
+    },
+    {
+      "slug": "kiku-stitch-globe",
+      "title": "手鞠菊绣球面工坊",
+      "category": "D",
+      "value": "绣作者可先试两组花瓣的落针位置、换色和覆盖顺序，再从球体预览取得按真实球周长换算的纸尺与逐针说明。",
+      "user": "练习八等分手鞠菊绣的手工艺者、编写绣球图样的教师",
+      "action": "旋转球体，拖动某组的近极和近赤道定位点，调整不同圈的色线、先后及线距，逐针前后查看，保存后重新打开并导出针路卡。",
+      "mechanism": "Simple 8 经纬标线分成两套交错的四线组，每组以折返的上挂千鸟针逐圈向外排。球面锚点按经线与相对弧长定位，先后圈决定交叉处的上下覆盖；可执行针路同时驱动三维预览和分步图。",
+      "input": "球周长、两组定位比例、各圈线距与配色、起针经线及绣制顺序",
+      "output": "可恢复的工程文件、可旋转逐针预览、可打印的等比经线纸尺及带颜色和针序的图解",
+      "difference": "《针路编译器》根据平面图的连通分量寻找少跳针路径。菊绣的交叉顺序由绣法指定，用户改变的是球面针位与有先后关系的覆线纹样；《球形纸灯笼裁片》则展开可粘成球的纸片。",
+      "nearest": "projects/stitch-graph--3eeb--p12",
+      "risks": [
+        "把背半球短弧画成穿球直线，旋转后会看见原本被挡住的绣线。",
+        "纸尺若使用屏幕像素或自动缩放，打印后球上的落针间距会偏离导出的尺寸。"
+      ],
+      "unknown": "用户改变球周长后，指引能否保留原来的花瓣比例，同时揭示线径导致的交叉拥挤？",
+      "verify": "在实际界面完成拖点、换线序、撤销、保存再载入和导出；对 240 毫米球周验证极至赤道为 60 毫米、相邻赤道线距为 30 毫米。逐针重建两套闭环并对照遮挡顺序，检查 PDF 实体单位。",
+      "conditions": "限定八等分与一种有来源的上挂千鸟针结构。球面路径近似理想球，图纸只标理论尺寸，有实体试绣时另附结果。",
+      "refs": [
+        "https://www.temarikai.com/HowToPages/simpledivision2.html",
+        "https://www.temarikai.com/HowToPages/uwagakekiku.html",
+        "https://temari-npo.jp/pdf/temari_paris.pdf"
+      ],
+      "search": "temari|手[鞠毬]|球面刺绣|菊绣|uwagake|chidori.?kagari|球面.{0,5}(落针|针路)",
+      "slot": "P11",
+      "project_id": "20261202-48b7b984-P11",
+      "path": "kiku-stitch-globe--48b7b984--p11",
+      "owner": "/root/p11",
+      "exploratory": false
+    },
+    {
+      "slug": "whistle-under-the-brush",
+      "title": "刷子过桥时的口哨",
+      "category": "A",
+      "value": "用一段越来越稀疏的原创口哨和扫桥刷声组织三幕声作，听众在桥面刷声消退的瞬间才意识到，自己一直续听的旋律缺了几段。",
+      "user": "喜欢短篇声音艺术、用一只扬声器或耳机重听的小型聆听会",
+      "action": "听完整作品，再对照同一时间轴的无刷声版本和无口哨版本，找出最后一次口哨真正发声的位置。",
+      "mechanism": "在口哨声部里确实删除一组时间段，保留连续滑音的前后趋势，以扫刷噪声在对应频带和时段形成遮蔽；渐次拿掉遮蔽，使先前被组织成完整声部的间断暴露。谱上对照真实连续、静默间断与噪声遮蔽三种条件。",
+      "input": "原创口哨音高及气息谱、合成刷毛噪声的频带包络、缺口标记与三幕时间线",
+      "output": "无损固定单声道成曲、两组可独立试听的分轨、可核对缺口的时间谱",
+      "difference": "《夜班的两台打字机》借速度和音区让交错声部听成一条或两条线。此处只围绕一条被真正切断的线，用时间对齐的掩蔽声触发续听，再揭示中断。",
+      "nearest": "night-shift-duet--4e21931763--p10",
+      "risks": [
+        "若把掩蔽段实现成口哨仍在背景弱响，作品的主要结构便失去依据。",
+        "不同设备和听者对噪声遮蔽的敏感度不同，实际感受不能由音轨能量推定。"
+      ],
+      "unknown": "删掉口哨的时长和噪声频带怎样变化，能在同一底稿上造成从似乎持续到明显中断的过渡？",
+      "verify": "独立读取 PCM，证实缺口内部口哨分轨为零、混音等于刷声，核对未删对照；按时间点试听三种条件。记录实际听者体验，保留未出现续听的情况。",
+      "conditions": "以适中电平和带内、带外两种刷声作对照，不作听觉诊断。所有源音来自原创合成。",
+      "refs": [
+        "https://pubmed.ncbi.nlm.nih.gov/19015017/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673336/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3357484/"
+      ],
+      "search": "auditory.?induction|continuity.?illusion|perceptual.?restoration|听觉连续性|听觉填补|遮蔽.{0,6}(续听|旋律缺口)|口哨.{0,6}缺口",
+      "slot": "P12",
+      "project_id": "20261202-48b7b984-P12",
+      "path": "whistle-under-the-brush--48b7b984--p12",
+      "owner": "/root/p12",
+      "exploratory": false
+    },
+    {
+      "slug": "descent-closure",
+      "title": "互递归的下降证据",
+      "category": "G",
+      "value": "研究与教学，解释参数交换、轮流递减时，递归调用之间究竟能否形成无限下降。",
+      "user": "学习程序语义的学生和教师",
+      "action": "编写自然数小程序的有守卫尾调用规则，标出参数复制、交换、取前驱或任意赋值，查询证明或未通过判据的循环。",
+      "mechanism": "限定一阶小语言在自然数上的前驱仅在正数守卫内合法；按语法提取严格下降、非增和未知关系。对同端点调用图矩阵逐个保存所有可达乘积，检查每个非空调用路径所成幂等自调用图是否含严格自环。保留来源路径与闭包表。",
+      "input": "函数形参、条件、带参调用和返回规则；可选具体参数用于有步限的运行。",
+      "output": "已证明、判据未证或资源限额，含闭包、幂等矩阵、来源路径与具体有限运行记录的 JSON。",
+      "difference": "历史正 Datalog 饱和的是事实，寄存器活跃性求解的是数据流集合。本题在带函数端点的关系图半群中保存不同路径乘积，用幂等自环证明所有递归调用的良基性。",
+      "nearest": "clause-kiln--c345--p12",
+      "risks": [
+        "错误地合并平行调用关系会制造假证明，空关系矩阵也要保留。",
+        "循环路径表示抽象测度缺证，不足以证明具体程序不终止；须在界面和状态中保持区别。"
+      ],
+      "unknown": "不同路径乘积数在参数数目增长时是否还能完整列出，需公开预算和截断状态。",
+      "verify": "对至多两参数的手构互递归图用朴素全配对饱和独立核对闭包，再用证书回放检查生成关系、全闭包、所有幂等图和严格自环。纳入交换后才下降、无下降、可能永不执行的分支、错误前驱与资源截断，篡改证书必须被拒绝。",
+      "conditions": "Python 标准库，函数和参数个数可设上限，输入禁止任意宿主代码，程序自身只含有限分支和可选尾调用。",
+      "refs": [
+        "https://researchprofiles.ku.dk/en/publications/the-size-change-principle-for-program-termination/",
+        "https://arxiv.org/abs/1005.0253",
+        "https://agda.readthedocs.io/en/stable/language/termination-checking.html"
+      ],
+      "search": "size[- ]change|termination (analysis|proof|checker)|idempotent (call|size|graph)|幂等调用|互递归.*下降|尺寸变化终止|规模变化终止|大小变化终止",
+      "slot": "P13",
+      "project_id": "20261202-48b7b984-P13",
+      "path": "descent-closure--48b7b984--p13",
+      "owner": "/root/p13",
+      "exploratory": false
+    },
+    {
+      "slug": "torsion-chains",
+      "title": "有几圈才是边界",
+      "category": "G",
+      "value": "知识与可复核计算，为整数一维同调给出自由环、有限阶环以及原始面链之间的对应。",
+      "user": "代数拓扑学习者",
+      "action": "用有向边和闭合面的边界走法描述二维胞腔复形，指定一个闭链，查询其同调坐标和最小消去倍数。",
+      "mechanism": "生成森林给出整数循环基，按每条非树边读取面边界坐标。对关系矩阵作保留行列幺模操作的 Smith 正规形分解，将指定闭链送入整数商群并反推填充面链。",
+      "input": "顶点、有向边、面附着的闭边游走、待查的整数边链；支持环边、重边、非连通空间。",
+      "output": "自由秩与扭系数、查询环坐标、有限阶时的最小正整数 k 与满足 ∂B=kz 的面链 B、行列操作和独立重放报告。",
+      "difference": "像素立方复形使用滤过计算持久同调，二维整数格成员检查判断单个向量能否归入给定格。本题返回胞腔整数同调的阶、原边链同调坐标和最小倍数填充。",
+      "nearest": "cavity-catalog--7e32a9--p15",
+      "risks": [
+        "须用整数循环基保持饱和性，实数消元转整数会导致伪扭元。",
+        "处理不整除的相邻对角元、零矩阵以及方向翻转时要同步更新变换和填充证据。"
+      ],
+      "unknown": "输入关系消元时中间系数可能膨胀，适合公开定标后的胞腔上限。",
+      "verify": "圆、圆盘、环面、实射影平面分别应给 Z、0、Z²、Z/2；一顶点两环加 4a 和 6b 两面时检查 Smith 不变量 2、12 和具体边链阶。直接验证每步幺模操作、D 的整除性，复算 ∂B=kz 并由商群坐标核 k 的最小性；改动 k 或面链应失败。",
+      "conditions": "Python 任意精度整数与标准库，发布小规模有限二维胞腔输入及手算真值。",
+      "refs": [
+        "https://pi.math.cornell.edu/~hatcher/AT/AT.pdf",
+        "https://doc.sagemath.org/html/en/reference/homology/sage/homology/chain_complex.html",
+        "https://docs.sympy.org/latest/modules/matrices/normalforms.html"
+      ],
+      "search": "smith normal|smith.(form|正规形|标准形)|torsion.*(cycle|chain|homolog)|cellular homology|整数同调|扭元|扭系数|胞腔同调|边界.*最小倍数",
+      "slot": "P14",
+      "project_id": "20261202-48b7b984-P14",
+      "path": "torsion-chains--48b7b984--p14",
+      "owner": "/root/p14",
+      "exploratory": false
+    },
+    {
+      "slug": "relay-memory",
+      "title": "回线何时忘记",
+      "category": "F",
+      "value": "研究，可重复检验离散 Preisach 模型在重复驱动与越过反转点时保留哪些磁滞记忆。",
+      "user": "研究准静态磁滞的控制和材料课程学生",
+      "action": "编辑阈值对与非负权重，运行嵌套输入回线，比较同一驱动量在多种前史下的状态和输出。",
+      "mechanism": "从负饱和开始，每对上下阈值定义一个双稳继电元。以有理事件更新独立继电元，对照删除已被覆盖反转点的历史压缩重演，在两侧门限相等处采用显式方向约定。保留全部继电元状态用于比较。",
+      "input": "显式上下翻转阈值对（下阈严格小于上阈）、正权重、从负饱和开始的分段单调驱动端点、暂停和重复端点。",
+      "output": "按翻转事件记的状态表、上下行回线图、还原和擦除误差、同输入异历史的磁化差、每轮积分面积与实验 CSV。",
+      "difference": "碳纸艺术作品用迟滞调整随笔的运动，现有伊辛环研究有限温度平衡。本实验使用阈值平面和嵌套驱动来测试返回点记忆、历史擦除以及无记忆模型的具体误差。",
+      "nearest": "carbon-chorus--fadabdc2--p10",
+      "risks": [
+        "样点碰阈值、停留或一次越过多个阈值时，如更新规则不一会制造假回线。",
+        "仅比总磁化会掩盖继电元状态错误；回线面积还需按翻转阈值分段精确积分。"
+      ],
+      "unknown": "有限非均匀权重继电元群中哪些反转窗产生可观测的同场异态，哪些反转窗内没有元件切换而退化为零面积。",
+      "verify": "假设，从负饱和构造合规嵌套回线，回到旧极值后整个位向量应恢复；越过旧极值后，压缩反转栈与逐事件求解器对随后相同探针的状态差应逐项为零。基线为主回线上下支在同一场的中点构成的单值曲线。对两元件 (β,α)=(0,2),(1,3) 且等权，负饱和直接到 3/2 与先到 4 再回 3/2 应出现不同磁化，基线必对至少一条有误。穷举小阈值表与有限转折序列，报告恢复不符、压缩不符、磁化误差与零面积反例；任一位不符即推翻等价结论。",
+      "conditions": "离散、率无关、独立继电元模拟；Python 标准库、整数或有理驱动，合成输入附全部参数、实验种子和阈值相等策略。",
+      "refs": [
+        "https://build.openmodelica.org/Documentation/Modelica%40master.Magnetic.FluxTubes.UsersGuide.Hysteresis.StaticHysteresis.Preisach.html",
+        "https://www.iris.unisa.it/bitstream/11386/4649358/2/preisachLFP_v42clean_VQR2022_a.pdf",
+        "https://pure.tue.nl/ws/files/41301987/20161027_Vrijsen.pdf"
+      ],
+      "search": "preisach|everett function|return[- ]point memory|wiping[- ]out|hysteron|反转点记忆|返回点记忆|普赖萨赫|普雷萨赫|磁滞算子|磁滞回线",
+      "slot": "P15",
+      "project_id": "20261202-48b7b984-P15",
+      "path": "relay-memory--48b7b984--p15",
+      "owner": "/root/p15",
+      "exploratory": true
+    },
+    {
+      "slug": "string-obstacle",
+      "title": "哪根支柱在承重",
+      "category": "F",
+      "value": "研究，通过可重现实验量化逐点抬高无障碍解导致的局部假反力，给出接触和真实承重的区别。",
+      "user": "学习单边接触和离散变分问题的工程学生",
+      "action": "修改固定端点、正弹簧刚度、节点向下的点载荷和支柱高度，观察哪些节点承重、轻触或悬空。",
+      "mechanism": "最小化离散二次弹性能与外载势并要求节点高于障碍。先解无障碍平衡，再按各段柔度 1/k 的累积坐标，对障碍与自由解之差取最小凹上界；由相邻段内力跳量与外载求接触反力。",
+      "input": "定端高度、每段正刚度、每内点向下载荷及支柱高度；量的单位与符号约定随输入。",
+      "output": "精确位移、支反力、能量、逐点非穿透和互补条件、两种方法的残差对照、载荷扫描表和剖面图。",
+      "difference": "已有悬链线量尺与自重索近似研究无单边障碍的连续索形。该项目求解离散小挠度弹性弦与刚性支柱的接触，自由解变换和支反力是核心。",
+      "nearest": "catenary-bias--228c491e5f--p02",
+      "risks": [
+        "非等刚度时必须在柔度坐标内取上界，否则得到错误内力。",
+        "同高共线支点可能发生零反力轻触，要与有正反力支撑分开统计。"
+      ],
+      "unknown": "障碍局部尖峰或平缓共线时，逐点裁剪基线在哪些刚度、载荷和节点间距下仍能保持互补平衡。",
+      "verify": "假设，所有已声明的正刚度、有理载荷样本上，包络解与小规模接触集穷举完全相等，而逐点 max(自由解,障碍) 在孤立凸起后可给负反力。四段 k=1、零载两端固定为零，内支柱 1,0,0 时真解为 1,2/3,1/3，首柱反力 4/3；裁剪给 1,0,0，第二柱反力 −1。再加无障碍等解、全接触、零反力轻触和变刚度样本，按分母受限格点扫描，报告最负反力、最大互补残差和能量差。任一包络解与穷举存在差异或违反 KKT 即否定假设。",
+      "conditions": "Python Fraction 和普通 CPU；枚举基线限预先声明的小节点数，物理范围限一维线性小挠度和无摩擦刚性障碍。",
+      "refs": [
+        "https://www.sciencedirect.com/science/article/pii/0893965988900900",
+        "https://ejournals.swu.ac.th/index.php/sej/article/download/2223/2265/7286",
+        "https://petsc.org/release/src/snes/tutorials/ex9.c.html"
+      ],
+      "search": "(taut|string).{0,20}obstacle|obstacle problem|least concave majorant|弹性弦.*障碍|障碍.*弦|刚性支柱|柔度坐标|最小凹上界|单边接触",
+      "slot": "P16",
+      "project_id": "20261202-48b7b984-P16",
+      "path": "string-obstacle--48b7b984--p16",
+      "owner": "/root/p16",
+      "exploratory": true
+    }
+  ],
+  "alternatives": [
+    {
+      "slug": "runs-conditioned",
+      "title": "同样数量，多少段才算异常",
+      "category": "F",
+      "value": "同样数量的两种标记可以成片或交替出现。比较排序异常的精确检测和正态近似，判断小批量或比例极端时误报预算如何变化。",
+      "user": "对二元事件序列做批次审计的质量分析人员",
+      "action": "输入一批红蓝标记、固定两色总数，查游程数的左右尾，随后在不同持续性上比较两种检验的检出率。",
+      "mechanism": "以恰有 a 红、b 蓝的均匀排列为原假设，按游程奇偶拆成正整数组合以得精确条件概率，比较双侧等尾与连续性校正正态近似。备择用固定配额的指数倾斜 P(s)∝exp(ηR(s))，避免改变颜色数量。",
+      "input": "两色数量、观测序列、显著性水平及游程倾斜系数 η",
+      "output": "条件游程分布、实际大小、倾斜下检出率、近似法与精确法判定分歧的最小序列",
+      "difference": "alarm-runlength 在独立二元流中随时报警，分析首次报警时间；本项目在完整固定批次内条件于两色数量，按游程总数诊断排列成簇或交替。",
+      "nearest": "alarm-runlength--60acf055--p04",
+      "risks": [
+        "未处理空色时方差为零的退化分布。",
+        "把最长连续段与所有连续段的数量混为同一个统计量。"
+      ],
+      "unknown": "对哪组少数色占比和短批长，连续性校正仍造成拒绝决定或误报率差异？",
+      "verify": "a=b=2 六种顺序的游程数 2、3、4 各有两种；对总长≤12 枚举按位置选红的全部排列。η=0 时备择还原原假设，互换颜色不改分布。",
+      "conditions": "红蓝数量固定，观察次序完整无并列；限定独立完整批次，η 的符号分别表示偏成片或偏交替。",
+      "refs": [
+        "https://search.r-project.org/CRAN/refmans/randtests/html/runs.html",
+        "https://www.ncss.com/wp-content/themes/ncss/pdf/Procedures/NCSS/Analysis_of_Runs.pdf",
+        "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35d.htm"
+      ],
+      "search": "Wald.Wolfowitz|Wald.?Wolfowitz|runs.test|conditional.runs.distribution|游程检验|条件游程|游程总数"
+    },
+    {
+      "slug": "sensekey-migration",
+      "title": "WordNet 词义跨版迁移表",
+      "category": "C",
+      "value": "标注语料维护者可将已有名词、动词标注升级到指定词库，保留人工审阅与无法映射的来源。",
+      "user": "维护遗留 WordNet 2.1 词义标注语料的研究员",
+      "action": "提交含稳定记录号和旧 sense_key 的注释清单，导出 3.0 目标键、证据分数和待审候选。",
+      "mechanism": "分别读取官方 mono 与 poly 文件，保留一个旧义映到多个新义的并列关系与启发式分数，连接目标 index.sense 检查键、同义词集偏移、词性及义号；仅在策略允许时自动选唯一目标。",
+      "input": "标注 TSV、官方 WNsnsmap-3.0 和 WordNet 3.0 index.sense、明确的分数与歧义策略",
+      "output": "迁移标注 TSV、待审候选及未覆盖记录，源键、目标键、偏移、映射文件和分数可追溯",
+      "difference": "语料移轴关注 ELAN 时间槽和从属标注闭包，Margin Tagger 从上下文预测标签；这里根据发行方显式版本对应迁移词义，处理跨版键改变与多目标。",
+      "nearest": "20261201-atlas-6e2fc8-P06 语料移轴；20261201-c1d9afb7-P13 Margin Tagger",
+      "risks": [
+        "把版本专属偏移或 sense_number 当稳定主键",
+        "把 poly 最高分并列候选误选成唯一结果，或误把低分当概率"
+      ],
+      "unknown": "官方映射不覆盖各数据库独有词项，且仅覆盖这两个版本的名词与动词，历史语料也可能采用本地扩展键。",
+      "verify": "按官方 2.1to3.0.{noun,verb}.{mono,poly} 逐类抽查；独立从 3.0 index.sense 查目标键及偏移；生成并列、单义改键、旧键缺失、形容词不支持、低分等表格反例。",
+      "conditions": "输出行能回指每条原注释；并列保留全体，未映射与低分分开；目标索引不一致时标注错误；输入次序和重复记录号行为明确。",
+      "refs": [
+        "https://wordnet.princeton.edu/documentation/sensemap5wn",
+        "https://wordnet.princeton.edu/documentation/senseidx5wn",
+        "https://wordnetcode.princeton.edu/3.0/WNsnsmap-3.0.tar.gz"
+      ],
+      "demand": "Princeton 的 sensemap 手册专门要求已经将文本或程序关联至 2.1 词义的用户考虑迁移，并说明多义词按相似分数可出现多个最优目标；发行目录提供实际映射包。",
+      "search": "WordNet|sense[_ -]?key|sensemap|synset.offset|跨版.{0,8}词义|同义词集偏移|词义.{0,10}迁移"
+    },
+    {
+      "slug": "season-duration-ledger",
+      "title": "跨年季节均值账本",
+      "category": "C",
+      "value": "分析者能从逐月平均温度构建 DJF 等季节值，同时查明每个地点究竟贡献了多少有效天数。",
+      "user": "按气象季节比较区域气候模拟的研究员",
+      "action": "从 CF NetCDF 月均值指定变量与季节，按季节结束年交付均值、每格有效天数和缺月清单。",
+      "mechanism": "读 CF 时间坐标和历法，对完整月平均值以实际月长或明确时间界限加权，按季年归属跨年 DJF，对每个格点剔除缺测后分别计算分子分母，按覆盖阈值标记不足。",
+      "input": "CF NetCDF 月均值、变量名、季节/月序列、结束年与覆盖规则；支持的历法范围明确",
+      "output": "逐季年 NetCDF 或按点 CSV、有效/应有时长、季节完整度、缺失月和拒收记录",
+      "difference": "时间拼缝在 CF 历法上拼接文件区间并检测缺口重叠；项目以每个格点的有效月均值求时长权重与分母，产出跨年季节物理量。",
+      "nearest": "20261202-52f415bb-P07 时间拼缝；20261201-a93e6c-P08 CF 存储域解包",
+      "risks": [
+        "将十二月划入相同年一二月，或将 360_day 当公历",
+        "用统一季节分母处理只在部分格点缺测的月份，或把瞬时量当月平均"
+      ],
+      "unknown": "样本缺少时间 bounds 时是否确实为整月平均需由源文档、cell_methods 或显式输入声明支持。",
+      "verify": "对 pydata/xarray-data 的 rasm.nc 与 xarray 季节加权教程独立复算；手算非闰年和闰年 DJF（90、91天）、360_day DJF（90天）的异值月，两格点分别缺二月与整季；覆盖阈值前后对照。",
+      "conditions": "常数场所有合格季年保持常数；每格以自己的有效天数归一，孤立十二月标为季节不完整；无有效数据保持缺测，重复月份不被双算。",
+      "refs": [
+        "https://docs.xarray.dev/en/stable/examples/monthly-means.html",
+        "https://github.com/pydata/xarray-data/blob/master/rasm.nc",
+        "https://cfconventions.org/cf-conventions/cf-conventions.html"
+      ],
+      "demand": "xarray 的公开 RASM 教程用逐月温度演示等权平均与各月天数加权的差异。其示例将年份汇成气候季节；逐季年与每格完整度是基于同一实际工作流提出的扩展。",
+      "search": "seasonal weighted mean|DJF|days.in.month|RASM|season.year|跨年季|季节.{0,12}有效时长|月长.{0,8}加权"
+    },
+    {
+      "slug": "right-of-exit",
+      "title": "该谁让出出口",
+      "category": "B",
+      "value": "两队车从交叉出口离开。在两种有出处的僵局判例之间切换，同一手堵路可能变成送胜，玩家可在同一初始残局下理解这一差异。",
+      "user": "喜欢棋类规则比较、移子博弈和短残局的玩家",
+      "action": "按双方各自前方和两个侧向移动，或从自家出口驶离；完成一局后翻看同局面在另一种无着判法下的最短强制线。",
+      "mechanism": "Dodgem 的 3×3 格只有四辆车，两个阵营的前方垂直，车可侧移不可倒车，驶离指定边另耗一着。对每种无着判法分别逆向求解有限有环状态图，分出强胜、强败与可保持循环的局面。",
+      "input": "标准双方各两车起始盘、可达残局、对无着一方判胜或判负的规则版本",
+      "output": "完整双人棋、对电脑入口、同一残局的双判例棋谱和使结果逆转的首个分支",
+      "difference": "Island After 通过滑行后封格使区域永久分裂。Dodgem 没有封格与吃子，车可侧移回返，堵死对方能否得分取决于明示的无着判例。",
+      "nearest": "island-after--423832--p16",
+      "risks": [
+        "若把驶入边线与驶出合为一手，反推证书和比赛胜负都会错。",
+        "在环里反复遇见同态就立即判和，会漏掉能强迫对手走向终局的出口。"
+      ],
+      "unknown": "在标准初局可达的哪一组棋位中，仅切换无着一方的胜负约定就会改变同一首着的后果？",
+      "verify": "用两种规则各重放一份实际棋谱；逐一验证每个已解状态的后继条件、循环和终局。从逆推表找到一份可达的判例分歧，交给人工按棋规走完。",
+      "conditions": "明确列出伯克利 GamesCrafters 的无着判负与 Marlow 的无着判胜口径，保留各自的解表；重复走法按双方可一直规避败局的博弈定义处理。",
+      "refs": [
+        "https://gamescrafters.berkeley.edu/site-legacy-archive-sp20/games.php?game=dodgem",
+        "https://www.mayhematics.com/k/games4.htm",
+        "https://ludii.games/details.php?keyword=Dodgem"
+      ],
+      "search": "Dodgem|道奇车棋|驶离棋|垂直出口.{0,6}(僵局|侧移)|双判例.{0,4}车棋"
+    },
+    {
+      "slug": "commuting-words",
+      "title": "交错日志的同一性",
+      "category": "G",
+      "value": "研究与教学，解释哪些日志只相差可以交换的相邻事件。",
+      "user": "并发语义教学者",
+      "action": "指定独立事件类型、录入两段有重复事件的日志，检查两种交错是否在给定交换规则下等价。",
+      "mechanism": "用每次事件出现的编号保留相依先后，计算 Cartier–Foata 分层正规形，等价时按目标次序重排并回放相邻独立交换；不等价时取依赖字母对投影或字母计数差异为见证。",
+      "input": "有限字母表、对称无自环的独立关系、两条词。",
+      "output": "两条词的规范层、发生节点偏序、可回放交换序列或依赖投影反例。",
+      "difference": "向量时钟从多进程消息推导因果。此处由给定字母独立关系生成交换同余，求词的等价类。",
+      "nearest": "causal-postmarks--b19e--p14",
+      "risks": [
+        "反复出现同一字母时要给出现编号，且同一字母的次序不可交换。",
+        "巨大等价类不能全枚举，最坏交换序列长度可达二次，应明确演示范围。"
+      ],
+      "unknown": "重复事件与稀密依赖混合时，短反例投影是否比完整层图更适合定位差别。",
+      "verify": "至多三字母、长度不超过六时，用相邻合法交换的 BFS 枚举参照等价类，对照分层判断，并独立逐步回放交换证书和不等价投影。",
+      "conditions": "Python 标准库，书面说明关系为用户声明，输入事件语义可不依赖运行外部程序。",
+      "refs": [
+        "https://doc.sagemath.org/html/en/reference/monoids/sage/monoids/trace_monoid.html",
+        "https://cs.ioc.ee/~tarmo/papers/maarand-uustalu-nfm18.pdf",
+        "https://www.mat.univie.ac.at/~slc/books/cartfoa.html"
+      ],
+      "search": "mazurkiewicz|cartier.?foata|foata normal|trace monoid|partially commutative|迹幺半群|轨迹幺半群|偏交换|部分交换|交换同余"
+    },
+    {
+      "slug": "lifted-tiles",
+      "title": "像素的整数往返",
+      "category": "G",
+      "value": "研究与教学，可逐步重放无损整数小波如何处理图像边界和负系数。",
+      "user": "学习图像变换的工程学生",
+      "action": "导入灰度矩阵，逐层查看水平垂直提升后的低频和细节系数，恢复原始像素并定位第一处差异。",
+      "mechanism": "在零起始坐标矩形上，对行列实施可逆 CDF 5/3 整数预测与更新、边界对称延拓与反序逆变换；多级只分解低频子带。",
+      "input": "有符号二维整数矩阵或 PGM 灰度图、分解级数、可选单系数扰动。",
+      "output": "子带布局与系数、重构矩阵、逐像素误差及各带系数传播范围。",
+      "difference": "既有 wavelet matrix 是序列排名数据结构；本题在二维像素上进行整数提升算术，有真实子带和可逆重构。",
+      "nearest": "quantile-weft--a9f31e--p12",
+      "risks": [
+        "负整数除法舍入方向会破坏与标准系数的一致性，即便自家正逆仍可往返。",
+        "奇数宽高与单元素边界需要逐轴处理，交错次序和子带边界均会影响系数。"
+      ],
+      "unknown": "在当前限定的零起始坐标上，不同奇偶尺寸和多级分解时自行实现能否匹配外部已知系数。",
+      "verify": "先以手算脉冲和有符号长度四至七系数锁定前向定义，再穷举矮矩阵进行逐像素往返；冻结一个外部实现产生的独立系数向量，对偶/奇宽高、单行单列、极值和多级逐带比对。",
+      "conditions": "Python 标准库、原生整数，声明实现变换内核的维数、坐标、边界和分解约定；发布小矩阵系数真值。",
+      "refs": [
+        "https://cm-bell-labs.github.io/who/wim/papers/integer.pdf",
+        "https://www.itu.int/rec/T-REC-T.800/en",
+        "https://github.com/uclouvain/openjpeg/blob/master/src/lib/openjp2/dwt.c"
+      ],
+      "search": "cdf.?5.?3|le gall|5.?3 lifting|integer wavelet|wavelet lifting|整数小波|可逆小波|小波提升|提升变换|对称延拓"
+    },
+    {
+      "slug": "last-dry-square",
+      "title": "七阵风后",
+      "category": "B",
+      "value": "一个人要播满整片草地，另一个人只需守住最后一块空地。玩家能用同一局面比较眼前扩散最多的一阵风与为终局保留的风向。",
+      "user": "喜欢非对称双人策略、也想独自推敲残局的玩家",
+      "action": "在一台设备上分别选择花与风，点草格种花或点罗盘出风；和电脑换边重赛，并从棋谱回到关键回合试另一条防守。",
+      "mechanism": "据 Ben Orlin 的 Dandelions 规则，5×5 盘每轮先放一朵花，再从尚未使用的八向中出一阵风。所有花共同沿风向播至边界，种子不会再播，已播格可种新花。至多七轮，全满花胜，至少留一格则风胜。",
+      "input": "标准空盘或原创残局、已耗风向、当轮花位与风向",
+      "output": "可到底的图形对局、逐风回放、原创防守题和可被替代应手推翻的讲解",
+      "difference": "《林冠议会》按邻接遮阴和生长年限积累收益；本作给风方独占的八枚一次性方向，所有已有花同时沿一条方向播射，双方争最后一格。",
+      "nearest": "canopy-council--bcb7c28963--p14",
+      "risks": [
+        "把种子当成继续传播的花会把二级扩散误算为一次风。",
+        "若用一次贪心扩散作最佳玩法，可能错过风方要为第七轮保存的防守。"
+      ],
+      "unknown": "能否构造余两阵风而最佳着在已播格再种花的强制获胜题，并给出全部风向应对？",
+      "verify": "两种角色从空盘实际走至结果，测试中心首花向西应恰好新增两颗种子、风向禁止复用、已有种子可变花；穷举剩余两轮每一个有效分支，对照朴素逐射线的独立判定。",
+      "conditions": "采用作者的七轮规则，使用原创界面、棋谱和说明。电脑有限深局面须标注深度，残局全证仅指确实搜尽的状态。",
+      "refs": [
+        "https://mathwithbaddrawings.com/wp-content/uploads/2020/06/game-5-dandelions-1.pdf",
+        "https://nullprogram.com/blog/2022/10/12/",
+        "https://nickshapiro.com/dandelion/"
+      ],
+      "search": "dandelions?|蒲公英|风向.{0,9}(一次性|播种).{0,10}(草地|种子)|seed.{0,7}wind.{0,9}meadow|七阵风"
+    }
+  ],
+  "mechanism_search": {
+    "P01": {
+      "pattern": "Aitchison|subcomposition|variance.log.ratio|pairwise.vlr|子组成|闭合.*伪相关|对数比方差",
+      "catalog": [],
+      "registry": []
+    },
+    "P02": {
+      "pattern": "Lingoes|Cailliez|PCoA|principal.coordinate|classical.multidimensional.scaling|主坐标分析|非欧.*相异|平方距离平移",
+      "catalog": [],
+      "registry": []
+    },
+    "P03": {
+      "pattern": "axial.data|circ_axial|second.trigonometric.moment|axis.*harmonic.*direction|轴向谐波|倍角合向量|四方位.*多项|四向.*合向量",
+      "catalog": [],
+      "registry": []
+    },
+    "P04": {
+      "pattern": "Gusein.Zade|secretary.problem|best.choice.problem|relative.rank.*stop|秘书问题|相对名次|序贯选停",
+      "catalog": [],
+      "registry": []
+    },
+    "P05": {
+      "pattern": "format.?=.?flowed|RFC.?3676|delsp|space.stuffing|quote depth|引文深度|引用层级.{0,8}软换行|邮件.{0,8}软断行",
+      "catalog": [],
+      "registry": []
+    },
+    "P06": {
+      "pattern": "HEALPix|NUNIQ|space.?moc|spatial.?moc|multi.order coverage|嵌套等面积|巡天.{0,12}覆盖|天区.{0,8}交集",
+      "catalog": [],
+      "registry": [
+        "registry/20261202-d79ca99cb0/P04.json"
+      ]
+    },
+    "P07": {
+      "pattern": "nbformat|\\.ipynb|cell.scoped attachment|attachment:|extractattachments|笔记本.{0,10}附件|单元格.{0,10}插图",
+      "catalog": [],
+      "registry": []
+    },
+    "P08": {
+      "pattern": "MARC.{0,16}008|008/0[67]|Date1.{0,12}Date2|publication status|再版.{0,8}原版|编目.{0,10}年代|年代面",
+      "catalog": [],
+      "registry": []
+    },
+    "P09": {
+      "pattern": "game.of.the.amazons|\\bamazons\\b|亚马逊棋|后走.{0,5}箭|亚马孙棋|queen.{0,15}arrow|射墙.{0,8}分区",
+      "catalog": [],
+      "registry": []
+    },
+    "P10": {
+      "pattern": "Kulesh[oó]v|库[里列勒][肖绍]夫|同一.{0,6}(面孔|脸部镜头|特写).{0,12}(剪接|剪辑|反应)|中性面孔|identical.face.{0,8}(montage|context)",
+      "catalog": [],
+      "registry": []
+    },
+    "P11": {
+      "pattern": "temari|手[鞠毬]|球面刺绣|菊绣|uwagake|chidori.?kagari|球面.{0,5}(落针|针路)",
+      "catalog": [],
+      "registry": []
+    },
+    "P12": {
+      "pattern": "auditory.?induction|continuity.?illusion|perceptual.?restoration|听觉连续性|听觉填补|遮蔽.{0,6}(续听|旋律缺口)|口哨.{0,6}缺口",
+      "catalog": [],
+      "registry": []
+    },
+    "P13": {
+      "pattern": "size[- ]change|termination (analysis|proof|checker)|idempotent (call|size|graph)|幂等调用|互递归.*下降|尺寸变化终止|规模变化终止|大小变化终止",
+      "catalog": [],
+      "registry": []
+    },
+    "P14": {
+      "pattern": "smith normal|smith.(form|正规形|标准形)|torsion.*(cycle|chain|homolog)|cellular homology|整数同调|扭元|扭系数|胞腔同调|边界.*最小倍数",
+      "catalog": [],
+      "registry": []
+    },
+    "P15": {
+      "pattern": "preisach|everett function|return[- ]point memory|wiping[- ]out|hysteron|反转点记忆|返回点记忆|普赖萨赫|普雷萨赫|磁滞算子|磁滞回线",
+      "catalog": [],
+      "registry": []
+    },
+    "P16": {
+      "pattern": "(taut|string).{0,20}obstacle|obstacle problem|least concave majorant|弹性弦.*障碍|障碍.*弦|刚性支柱|柔度坐标|最小凹上界|单边接触",
+      "catalog": [],
+      "registry": []
+    }
+  },
+  "catalog_entries": 1183,
+  "registry_slots_scanned": 1674,
+  "considered_then_excluded": [
+    {
+      "candidate": "Turnbull nonidentifiability and structural-zero raking",
+      "prior": [
+        "interval-mass--bcb7c28963--p01",
+        "raking-bench--c792--p01"
+      ]
+    },
+    {
+      "candidate": "McNemar power and Deming calibration",
+      "prior": [
+        "20261202-b9067e688427-P02",
+        "20261202-2c70a828-P02"
+      ]
+    },
+    {
+      "candidate": "Lasca and Yavalath",
+      "prior": [
+        "20261202-0f263ef70aef-P09",
+        "20261202-f3af00c7-P12"
+      ]
+    },
+    {
+      "candidate": "half-pull kamishibai",
+      "prior": [
+        "20261202-e4635f3d-P12"
+      ]
+    }
+  ],
+  "registry_crossmatch_resolution": {
+    "P06": "旋转计量中的 nonunique 一词命中 NUNIQ 子串，已阅读 Anchored Phase Lifts 的全登记，其输入与机制是角度时序和匝数可达性，与多阶天区集合运算无重合。",
+    "P14": "同期有使用 Smith 标准形的整数方程见证工具；本项目使用森林循环基构造一维同调群，查询循环的阶并返回原胞腔中的填充链。本项目将独立验证边界与最小倍数。"
+  }
+}

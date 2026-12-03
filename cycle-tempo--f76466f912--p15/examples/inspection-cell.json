@@ -1,0 +1,11 @@
+{
+  "nodes": ["feed", "camera", "press", "release"],
+  "edges": [
+    {"id":"acquire","from":"feed","to":"camera","weight":9},
+    {"id":"quick-poll","from":"feed","to":"camera","weight":2},
+    {"id":"camera-ready","from":"camera","to":"feed","weight":4},
+    {"id":"stroke","from":"feed","to":"press","weight":8},
+    {"id":"unload","from":"press","to":"release","weight":5},
+    {"id":"interlock","from":"release","to":"feed","weight":4}
+  ]
+}

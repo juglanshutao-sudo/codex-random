@@ -1,0 +1,14 @@
+curl.py export examples/tidal-garden.json /tmp/lab41-craft-final-bm71ce64/v3-print-14/kit rc 0   O: 已排 4 件，启用 1/2 条。
+curl.py trial-sheet /tmp/lab41-craft-final-bm71ce64/v3-print-14/kit /tmp/lab41-craft-final-bm71ce64/v3-print-14/trial.json rc 0 已保存 /tmp/lab41-craft-final-bm71ce64/v3-print-14/trial.json
+curl.py trial-report /tmp/lab41-craft-final-bm71ce64/v3-print-14/kit /tmp/lab41-craft-final-bm71ce64/v3-print-14/trial.json /tmp/lab41-craft-final-bm71ce64/v3-print-14/report.json rc 0 已保存 /tmp/lab41-craft-final-bm71ce64/v3-print-14/report.json
+independent groups {'entered': 5, 'pending': 1, 'target_missed': 1, 'eligible': 3, 'within': 1, 'below': 1, 'above': 1, 'extra_needed': 1, 'max_extra_mm': 3}
+curl.py trial-report /tmp/lab41-craft-final-bm71ce64/v3-print-14/kit /tmp/lab41-craft-final-bm71ce64/v3-print-14/mixed.json /tmp/lab41-craft-final-bm71ce64/v3-print-14/mixed-report.json rc 2 无法完成： plan_sha256 — 记录绑定的预测计划不同，请使用最初导出的排料包
+curl.py trial-report /tmp/lab41-craft-final-bm71ce64/v3-print-14/kit /tmp/lab41-craft-final-bm71ce64/v3-print-14/partial.json /tmp/lab41-craft-final-bm71ce64/v3-print-14/partial-report.json rc 2 无法完成： RepA — 修短量与放卷读数需成对填写
+dpi/frame 300 (1938, 2127, 3) (1938, 2127, 3)
+J coloured contour IoU 0.994 furthest core pixel mm 0.0847
+V coloured contour IoU 0.9919 furthest core pixel mm 0.0847
+O coloured contour IoU 0.9923 furthest core pixel mm 0.0847
+dpi/frame 400 (2584, 2835, 3) (2584, 2835, 3)
+J coloured contour IoU 0.9948 furthest core pixel mm 0.0635
+V coloured contour IoU 0.9924 furthest core pixel mm 0.0635
+O coloured contour IoU 0.9924 furthest core pixel mm 0.0635

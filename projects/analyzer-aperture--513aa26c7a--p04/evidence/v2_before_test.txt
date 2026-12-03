@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_half_open_axis_bin (test_analyzer.LinearInverse.test_half_open_axis_bin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/analyzer-aperture--513aa26c7a--p04/test_analyzer.py", line 46, in test_half_open_axis_bin
+    self.assertLess(result["axis_deg"], 180)
+AssertionError: 180.0 not less than 180
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

@@ -1,0 +1,37 @@
+{
+  "full_pages": 9,
+  "requested_order": [
+    "R3C3",
+    "R1C2"
+  ],
+  "full_job": "2/9 sheets (R3C3, R1C2); matched manifest SHA-256",
+  "render_checks": [
+    {
+      "tile": "R3C3",
+      "source_page": 9,
+      "replacement_page": 1,
+      "raster_px": [
+        859,
+        1170
+      ],
+      "pixel_differences": 0,
+      "raster_sha256": "433d649fe3cbf66bb2b2a9c3dd8706db8fd992864dcda7c0d2d6c5fd873436d3"
+    },
+    {
+      "tile": "R1C2",
+      "source_page": 2,
+      "replacement_page": 2,
+      "raster_px": [
+        859,
+        1170
+      ],
+      "pixel_differences": 0,
+      "raster_sha256": "621c757c7587a5b210e91eb98ffe735855b920fb17261d43fbc41c427f3288ad"
+    }
+  ],
+  "byte_identical_rerun": true,
+  "no_source_image_at_reprint": true,
+  "wrong_manifest_rejected": true,
+  "duplicate_unknown_and_overwrite_rejected": true,
+  "legacy_manifest_verified_structurally": true
+}

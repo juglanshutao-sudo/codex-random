@@ -1,0 +1,16 @@
+positive -> constant zero then return criterion-unproved {'node': 0, 'path': ['f#2']} [{'function': 'f', 'args': [4], 'rule': 'f#2'}, {'function': 'f', 'args': [0], 'rule': 'f#1'}]
+20 source programs: (status, finite cycle) counts {('proved', False): 2, ('criterion-unproved', True): 17, ('criterion-unproved', False): 1}
+weave budget 1 (0, {'verified': True, 'status': 'resource-limit', 'complete': False, 'nodes': 1, 'idempotents': 0})
+weave budget 12 (0, {'verified': True, 'status': 'resource-limit', 'complete': False, 'nodes': 12, 'idempotents': 2})
+weave budget 13 (0, {'verified': True, 'status': 'proved', 'complete': True, 'nodes': 13, 'idempotents': 2})
+weave budget 14 (0, {'verified': True, 'status': 'proved', 'complete': True, 'nodes': 13, 'idempotents': 2})
+node 7 {'node': 7, 'path': ['turn#1', 'take#1', 'turn#1', 'take#1'], 'source_params': ['x', 'y'], 'target_params': ['x', 'y'], 'matrix': {'source': 'turn', 'target': 'turn', 'rows': ['<.', '.<'], 'prefix': 5, 'edge': 'take#1'}}
+erase-last (2, {'status': 'invalid-input', 'error': 'table is not closed under an input edge'})
+drop-diagonal (2, {'status': 'invalid-input', 'error': 'idempotent set or strict diagonal differs'})
+self-prefix (2, {'status': 'invalid-input', 'error': 'invalid provenance prefix'})
+invent-status (2, {'status': 'invalid-input', 'error': 'status disagrees with certificate'})
+shadow 0 returned 1 0
+shadow 5 returned 6 0
+unguarded pred (2, {'status': 'invalid-input', 'error': 'f#1: pred needs a parameter explicitly guarded pos'})
+samples/choice.json proved
+samples/parallel.json criterion-unproved

@@ -1,0 +1,34 @@
+{
+  "line": "3C353 · H I 21 cm",
+  "rest_hz": 1420405752,
+  "axis": {
+    "frame": "TOPOCENT",
+    "unit": "Hz",
+    "edges": [1381427345.925, 1381134377.175, 1380841408.425, 1380353127.175, 1379864845.925, 1379474220.925, 1378985939.675, 1378790627.175, 1378497658.425, 1378302345.925, 1378204689.675, 1377911720.925, 1377618752.175, 1377130470.925, 1376739845.925, 1376251564.675, 1376153908.425, 1375763283.425, 1375470314.675, 1375275002.175]
+  },
+  "windows": [{
+    "name": "radio",
+    "frame": "TOPOCENT",
+    "convention": "radio",
+    "km_s": [8950, 9070]
+  }, {
+    "name": "optical",
+    "frame": "TOPOCENT",
+    "convention": "optical",
+    "km_s": [8950, 9070]
+  }, {
+    "name": "relativistic",
+    "frame": "TOPOCENT",
+    "convention": "relativistic",
+    "km_s": [8950, 9070]
+  }],
+  "provenance": {
+    "source": "https://github.com/radio-astro-tools/spectral-cube/blob/a6128fd58432003fbf51627bb766e80d0038d906/spectral_cube/tests/data/greisen2006.hdr",
+    "wcs": "primary",
+    "source_header_sha256": "f367d7c3c4e5a3ca35a329b8d55a989e75a4cbd2bb8586dc2e60063fd2383a4b",
+    "date_obs": "1998-09-29",
+    "native_channels": 63,
+    "native_edge_indices_descending": [63, 60, 57, 52, 47, 43, 38, 36, 33, 31, 30, 27, 24, 19, 15, 10, 9, 5, 2, 0],
+    "transformation": "Grouped adjacent native channels; reversed frequency order."
+  }
+}

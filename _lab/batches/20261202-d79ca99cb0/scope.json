@@ -1,0 +1,290 @@
+[
+  {
+    "slot": "P01",
+    "project_id": "20261202-d79ca99cb0-P01",
+    "title": "WindowTape",
+    "category": "F",
+    "project_path": "window-tape--d79ca99cb0--p01",
+    "owner": "/root/p01",
+    "purpose": "AD researchers compare checkpoint schedules under a fixed activation budget.",
+    "main_user_action": "Select a heterogeneous chain, cache and window, inspect an actual reverse pass.",
+    "core_mechanism": "Window-limited segment replay with weighted dynamic programming and a counted execution oracle.",
+    "inputs_outputs": "Stage costs and slots → schedule, gradients, resimulation work.",
+    "distinct_from_related_projects": [
+      "Adjoint Tape traces graph derivatives; this measures and optimizes replay under memory constraints."
+    ],
+    "risks": "Checkpoint boundaries and true peak slots; runtime weights can drift.",
+    "validation": "Full-tape gradient, finite differences and brute cuts.",
+    "claim_sequence": 1240
+  },
+  {
+    "slot": "P02",
+    "project_id": "20261202-d79ca99cb0-P02",
+    "title": "Spectral Band Area",
+    "category": "F",
+    "project_path": "band-area--d79ca99cb0--p02",
+    "owner": "/root/p02",
+    "purpose": "Instrument analysts investigate how irregular sampling distorts band integration.",
+    "main_user_action": "Compare drift removal against synthetic bands with analytic areas.",
+    "core_mechanism": "Physical-coordinate resampling followed by asymmetric Whittaker smoothing vs index-domain and endpoint baselines.",
+    "inputs_outputs": "Spectra and sample coordinates → paired integral and baseline errors.",
+    "distinct_from_related_projects": [
+      "Spectral imaging and audio projects lack an uneven-axis band-area recovery test."
+    ],
+    "risks": "Edge truncation and broad-band absorption; interpolation may not improve baseline estimates.",
+    "validation": "Analytic in-window areas and controlled noisy spectra.",
+    "claim_sequence": 1241
+  },
+  {
+    "slot": "P03",
+    "project_id": "20261202-d79ca99cb0-P03",
+    "title": "Tide Crest Resolution",
+    "category": "F",
+    "project_path": "tide-crest--d79ca99cb0--p03",
+    "owner": "/root/p03",
+    "purpose": "Coastal analysts inspect resolution of double highs under gaps.",
+    "main_user_action": "Change overtides and sample schedules and compare detected highs.",
+    "core_mechanism": "Irregular quadratic peak fits versus harmonic reconstruction with one-to-one extremum matching.",
+    "inputs_outputs": "Synthetic water levels and truth → errors, missed crests and gap flags.",
+    "distinct_from_related_projects": [
+      "Rain Interval bounds quantized rainfall; this infers bifurcating tidal peaks."
+    ],
+    "risks": "Near-degenerate extrema and event matching; omitted harmonics can invalidate fits.",
+    "validation": "Analytic extrema and off-model counterexamples.",
+    "claim_sequence": 1242
+  },
+  {
+    "slot": "P04",
+    "project_id": "20261202-d79ca99cb0-P04",
+    "title": "Anchored Phase Lifts",
+    "category": "F",
+    "project_path": "anchored-phase--d79ca99cb0--p04",
+    "owner": "/root/p04",
+    "purpose": "Metrology students diagnose aliasing in intermittent rotary encoders.",
+    "main_user_action": "Enter wrapped readings, absolute anchors and speed bound, inspect feasible turns.",
+    "core_mechanism": "Bidirectional interval-union reachability computes globally feasible lift labels with trajectory witnesses.",
+    "inputs_outputs": "Times and angle bands → admissible wraps or conflict, example paths.",
+    "distinct_from_related_projects": [
+      "Existing angle and phase artworks lack bounded-noise multirevolution inference."
+    ],
+    "risks": "Disjoint components and cross-time consistency; a feasible label can be nonunique.",
+    "validation": "Exhaustive independent small-instance oracle and certificates.",
+    "claim_sequence": 1243
+  },
+  {
+    "slot": "P05",
+    "project_id": "20261202-d79ca99cb0-P05",
+    "title": "Paschal Desk",
+    "category": "C",
+    "project_path": "paschal-desk--d79ca99cb0--p05",
+    "owner": "/root/p05",
+    "purpose": "Historical editors resolve relative movable-feast dates in dated sources.",
+    "main_user_action": "Choose year, ecclesiastical calendar and feast offset; read both civil dates.",
+    "core_mechanism": "Julian/Gregorian computus cross-calendar conversion through a common absolute day number.",
+    "inputs_outputs": "Explicit rite/calendar model and year → dates, weekday, calculational trace.",
+    "distinct_from_related_projects": [
+      "Historical genealogy interval checks do not resolve movable feasts."
+    ],
+    "risks": "Label versus common day confusion and reform assumptions; unsupported local feasts.",
+    "validation": "Published dates and round-trip calendar invariants.",
+    "claim_sequence": 1244
+  },
+  {
+    "slot": "P06",
+    "project_id": "20261202-d79ca99cb0-P06",
+    "title": "Clock Fold",
+    "category": "C",
+    "project_path": "clock-fold--d79ca99cb0--p06",
+    "owner": "/root/p06",
+    "purpose": "Emacs Org users reconcile clock entries crossing workdays and projects.",
+    "main_user_action": "Load outline clock records and audit total worked time and overlap.",
+    "core_mechanism": "Split absolute-time segments at local day boundaries, retain outline provenance and overlap multiplicity.",
+    "inputs_outputs": "Org file and named timezone → credited vs overlapping minutes, daily CSV and diagnostics.",
+    "distinct_from_related_projects": [
+      "Existing time-code and subtitle tools do not reconcile hierarchical Org CLOCK entries."
+    ],
+    "risks": "Ambiguous wall times and cross-midnight union; files can contain open clocks.",
+    "validation": "Midnight, DST and nested-overlap examples with hand totals.",
+    "claim_sequence": 1245
+  },
+  {
+    "slot": "P07",
+    "project_id": "20261202-d79ca99cb0-P07",
+    "title": "Gage Columns",
+    "category": "C",
+    "project_path": "gage-columns--d79ca99cb0--p07",
+    "owner": "/root/p07",
+    "purpose": "Water-record analysts need to keep measurement series paired with qualifiers in USGS RDB exports.",
+    "main_user_action": "Read a tabular snapshot, inspect descriptors and export tidy observations.",
+    "core_mechanism": "Parse RDB header, type row, agency/site, parameter/statistic IDs and matching qualifier columns without losing raw observations.",
+    "inputs_outputs": "USGS RDB → long table and source-column provenance with flags.",
+    "distinct_from_related_projects": [
+      "Rain Interval models sensors, not hydrologic archive column semantics."
+    ],
+    "risks": "Duplicate statistic/parameter series and missing values; product flavors vary.",
+    "validation": "Reopen generated rows and compare qualifiers to source cells.",
+    "claim_sequence": 1246
+  },
+  {
+    "slot": "P08",
+    "project_id": "20261202-d79ca99cb0-P08",
+    "title": "Aperture Stencil",
+    "category": "C",
+    "project_path": "aperture-stencil--d79ca99cb0--p08",
+    "owner": "/root/p08",
+    "purpose": "Astronomy image analysts check the pixels selected by DS9 region files.",
+    "main_user_action": "Compile include/exclude shapes on an image-coordinate pixel grid and inspect mask editions.",
+    "core_mechanism": "One-based image centers, rotated primitives and global exclusion set algebra.",
+    "inputs_outputs": "DS9 image regions and dimensions → mask and pixel/area audit.",
+    "distinct_from_related_projects": [
+      "Existing interactive art masks do not implement DS9 image-coordinate aperture semantics."
+    ],
+    "risks": "Boundary membership and rotated axes; unsupported frames must fail clearly.",
+    "validation": "Known masks, overlaps and independent reference comparisons.",
+    "claim_sequence": 1247
+  },
+  {
+    "slot": "P09",
+    "project_id": "20261202-d79ca99cb0-P09",
+    "title": "Bedding Plane",
+    "category": "B",
+    "project_path": "bedding-plane--d79ca99cb0--p09",
+    "owner": "/root/p09",
+    "purpose": "Puzzle players excavate a fossil slab without splitting specimens.",
+    "main_user_action": "Choose a cut or expose a test cell; recover intact fossil groups under a budget.",
+    "core_mechanism": "Irreversible axis cuts isolate connected buried footprints; paid probes disclose local evidence before extraction.",
+    "inputs_outputs": "Authored and seeded boards, probes/cuts → intact yield, ending and replay.",
+    "distinct_from_related_projects": [
+      "Strata Press synthesizes geology; Strata Witness infers layer order. Neither is a decision game of irreversible specimen extraction."
+    ],
+    "risks": "Information gain and solvable geology; blind guessing could dominate.",
+    "validation": "Solver or hand solutions, failure branches, keyboard/touch and screenshots.",
+    "claim_sequence": 1248
+  },
+  {
+    "slot": "P10",
+    "project_id": "20261202-d79ca99cb0-P10",
+    "title": "Crossing Hands",
+    "category": "B",
+    "project_path": "crossing-hands--d79ca99cb0--p10",
+    "owner": "/root/p10",
+    "purpose": "Solo puzzle players program paired couriers on a dial.",
+    "main_user_action": "Queue synchronized opposing hand moves; pass carried tokens on crossings and deliver to specified marks.",
+    "core_mechanism": "Discrete synchronized circular motion with ordered crossing-triggered cargo exchange, finite instruction cards and replay.",
+    "inputs_outputs": "Dial levels and action sequence → shipments, score and next puzzle.",
+    "distinct_from_related_projects": [
+      "Clock calculators and auction or trick-taking games do not plan exchange by ordered hand crossings."
+    ],
+    "risks": "Simultaneous delivery and crossing resolution; puzzles might allow shortcuts.",
+    "validation": "Exhaustive level solutions and independent browser play.",
+    "claim_sequence": 1249
+  },
+  {
+    "slot": "P11",
+    "project_id": "20261202-d79ca99cb0-P11",
+    "title": "The Singing Fence",
+    "category": "A",
+    "project_path": "fence-echo--d79ca99cb0--p11",
+    "owner": "/root/p11",
+    "purpose": "Listeners follow an original percussion walk beside three patterned fences.",
+    "main_user_action": "Play the three movements, compare the dry impulse score and isolated reflections, and read the scene diagram.",
+    "core_mechanism": "Moving source and stereo listener trace geometric reflection delay paths to rows of spaced scatterers; coherent pulse clusters and gaps form pitched rhythmic replies.",
+    "inputs_outputs": "Choreographed paths and fence spacing → rendered original stereo triptych, dry/wet studies and path map.",
+    "distinct_from_related_projects": [
+      "Tower Method compiles legal permutation scores; this uses geometric travel time and interference as the musical material."
+    ],
+    "risks": "Fractional arrival sampling and dry/wet masking; ideal scattering is not a measured space.",
+    "validation": "Known path-delay fixtures, stereo decoding, audio auditions and reproducible renders.",
+    "claim_sequence": 1250
+  },
+  {
+    "slot": "P12",
+    "project_id": "20261202-d79ca99cb0-P12",
+    "title": "Paper Eclipse",
+    "category": "D",
+    "project_path": "paper-eclipse--d79ca99cb0--p12",
+    "owner": "/root/p12",
+    "purpose": "Animators make a printable slotted phenakistoscope and a matching digital proof.",
+    "main_user_action": "Author motion poses and render a disc plus shutter-sampled preview.",
+    "core_mechanism": "Polar cell imposition and counter-rotation reconstruct a phased looping animation with slot alignment.",
+    "inputs_outputs": "Motion score and frame count → printable calibrated disc and animated viewing proof.",
+    "distinct_from_related_projects": [
+      "Imposition utilities lay out static books; this couples a physical disc with shutter sampling."
+    ],
+    "risks": "Handedness and frame order; monitor proof cannot verify physical hardware.",
+    "validation": "Rendered frame correspondence, print scale and temporal loop.",
+    "claim_sequence": 1251
+  },
+  {
+    "slot": "P13",
+    "project_id": "20261202-d79ca99cb0-P13",
+    "title": "Fork Normal",
+    "category": "G",
+    "project_path": "fork-normal--d79ca99cb0--p13",
+    "owner": "/root/p13",
+    "purpose": "Language implementers inspect overlaps of first-order rewrite rules.",
+    "main_user_action": "Enumerate critical pairs and inspect bounded joins or open forks.",
+    "core_mechanism": "Variable-renamed unification at non-variable positions with bounded bidirectional descendant search and replayable rewrite witnesses.",
+    "inputs_outputs": "Term rewrite rules → critical peaks, joins or unresolved bounds.",
+    "distinct_from_related_projects": [
+      "Parser and graph syntax projects do not reconstruct critical overlaps and their join derivations."
+    ],
+    "risks": "Variable capture and search bounds; a timeout cannot establish nonconfluence.",
+    "validation": "Replay every fork, occurs-check/capture and known systems.",
+    "claim_sequence": 1252
+  },
+  {
+    "slot": "P14",
+    "project_id": "20261202-d79ca99cb0-P14",
+    "title": "Interval Court",
+    "category": "G",
+    "project_path": "interval-court--d79ca99cb0--p14",
+    "owner": "/root/p14",
+    "purpose": "Temporal reasoning tool users test qualitative interval constraints.",
+    "main_user_action": "Enter allowed Allen relations, propagate restrictions, request a concrete endpoint model or conflict.",
+    "core_mechanism": "Composition-based path consistency with exact bounded endpoint-order solver for small networks.",
+    "inputs_outputs": "Qualitative disjunctions → pruned sets, exact witness or contradiction, unknown when capped.",
+    "distinct_from_related_projects": [
+      "Prior temporal solvers consume numeric inequalities; this uses disjunctions over 13 interval relations."
+    ],
+    "risks": "Composition and global completeness; path closure alone can be insufficient.",
+    "validation": "Exhaustive endpoint ordering and replay of model relations.",
+    "claim_sequence": 1253
+  },
+  {
+    "slot": "P15",
+    "project_id": "20261202-d79ca99cb0-P15",
+    "title": "Rolling Quill",
+    "category": "D",
+    "project_path": "rolling-quill--d79ca99cb0--p15",
+    "owner": "/root/p15",
+    "purpose": "Plotter artists choreograph a pen fixed to a rolling convex polygon.",
+    "main_user_action": "Edit a polygon and pen point, compose rotations onto a baseline and export plotted motion and trace.",
+    "core_mechanism": "Edge-to-edge no-slip pivots switch at contacts and stitch circular arcs into an editable roulette.",
+    "inputs_outputs": "Convex shape, offsets and cycles → traced edition, contact ledger and drawing.",
+    "distinct_from_related_projects": [
+      "Existing spirographs use concentric round gears; this uses polygon support vertices and exact pivot events."
+    ],
+    "risks": "Pivot switching and path continuity; degenerate polygons can reverse.",
+    "validation": "No-slip contact and join checks plus rendered sample editions.",
+    "claim_sequence": 1254
+  },
+  {
+    "slot": "P16",
+    "project_id": "20261202-d79ca99cb0-P16",
+    "title": "Last Words",
+    "category": "D",
+    "project_path": "last-words--d79ca99cb0--p16",
+    "owner": "/root/p16",
+    "purpose": "Poets compose constrained two-way readings with a fixed sequence of terminal words.",
+    "main_user_action": "Edit a poem, lock terminal words, place stanza breaks, proof its surface reading and extracted poem.",
+    "core_mechanism": "Token-preserving bilingual line endings with traceable locked source tokens, transposition and dual-reading print proofs.",
+    "inputs_outputs": "Source line and draft stanzas → editable score, readable broadside and extracted terminal poem.",
+    "distinct_from_related_projects": [
+      "Previous textual art reorders panels; this joins two authored poems by exact end-word constraints."
+    ],
+    "risks": "Punctuation/grapheme segmentation and lossless edit roundtrips; ambiguity across scripts.",
+    "validation": "Reopen a multilingual source and verify both readings and exported page.",
+    "claim_sequence": 1255
+  }
+]

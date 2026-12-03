@@ -1,0 +1,189 @@
+{
+  "format": "clifford-notebook/1",
+  "source_sha256": "16e20295408f7b06b1e215fdb14c6b508fc03f63631221c203ea11319b2b5b0c",
+  "qubits": 4,
+  "pauli_order": "q0 first",
+  "initial": [
+    "+ZIII",
+    "+IZII",
+    "+IIZI",
+    "+IIIZ"
+  ],
+  "steps": [
+    {
+      "line": 3,
+      "op": "H",
+      "qubits": [
+        0
+      ],
+      "joint": "1",
+      "generators": [
+        "+XIII",
+        "+IZII",
+        "+IIZI",
+        "+IIIZ"
+      ]
+    },
+    {
+      "line": 4,
+      "op": "CNOT",
+      "qubits": [
+        0,
+        1
+      ],
+      "joint": "1",
+      "generators": [
+        "+XXII",
+        "+ZZII",
+        "+IIZI",
+        "+IIIZ"
+      ]
+    },
+    {
+      "line": 5,
+      "op": "CNOT",
+      "qubits": [
+        1,
+        2
+      ],
+      "joint": "1",
+      "generators": [
+        "+XXXI",
+        "+ZZII",
+        "+IZZI",
+        "+IIIZ"
+      ]
+    },
+    {
+      "line": 6,
+      "op": "CNOT",
+      "qubits": [
+        2,
+        3
+      ],
+      "joint": "1",
+      "generators": [
+        "+XXXX",
+        "+ZZII",
+        "+IZZI",
+        "+IIZZ"
+      ]
+    },
+    {
+      "line": 7,
+      "op": "M",
+      "qubits": [
+        2
+      ],
+      "witness": {
+        "kind": "anticommutation",
+        "observable": "+IIZI",
+        "row": 1,
+        "generator": "+XXXX"
+      },
+      "conditional": {
+        "0": "1/2",
+        "1": "1/2"
+      },
+      "outcome": 1,
+      "joint": "1/2",
+      "generators": [
+        "-IIZI",
+        "+ZZII",
+        "+IZZI",
+        "+IIZZ"
+      ]
+    },
+    {
+      "line": 8,
+      "op": "M",
+      "qubits": [
+        0
+      ],
+      "witness": {
+        "kind": "signed_product",
+        "observable": "+ZIII",
+        "rows": [
+          1,
+          2,
+          3
+        ],
+        "product": "-ZIII"
+      },
+      "conditional": {
+        "1": "1"
+      },
+      "outcome": 1,
+      "joint": "1/2",
+      "generators": [
+        "-IIZI",
+        "+ZZII",
+        "+IZZI",
+        "+IIZZ"
+      ]
+    },
+    {
+      "line": 9,
+      "op": "M",
+      "qubits": [
+        1
+      ],
+      "witness": {
+        "kind": "signed_product",
+        "observable": "+IZII",
+        "rows": [
+          1,
+          3
+        ],
+        "product": "-IZII"
+      },
+      "conditional": {
+        "1": "1"
+      },
+      "outcome": 1,
+      "joint": "1/2",
+      "generators": [
+        "-IIZI",
+        "+ZZII",
+        "+IZZI",
+        "+IIZZ"
+      ]
+    },
+    {
+      "line": 10,
+      "op": "M",
+      "qubits": [
+        3
+      ],
+      "witness": {
+        "kind": "signed_product",
+        "observable": "+IIIZ",
+        "rows": [
+          1,
+          4
+        ],
+        "product": "-IIIZ"
+      },
+      "conditional": {
+        "1": "1"
+      },
+      "outcome": 1,
+      "joint": "1/2",
+      "generators": [
+        "-IIZI",
+        "+ZZII",
+        "+IZZI",
+        "+IIZZ"
+      ]
+    }
+  ],
+  "status": "complete",
+  "path": "1",
+  "joint": "1/2",
+  "generators": [
+    "-IIZI",
+    "+ZZII",
+    "+IZZI",
+    "+IIZZ"
+  ]
+}

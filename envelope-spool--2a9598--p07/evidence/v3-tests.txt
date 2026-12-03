@@ -1,0 +1,24 @@
+test_all_faults_and_source_are_independently_audited (__main__.SpoolTest.test_all_faults_and_source_are_independently_audited) ... ok
+test_audit_good_messages_with_wrong_original (__main__.SpoolTest.test_audit_good_messages_with_wrong_original) ... ok
+test_bad_manifest (__main__.SpoolTest.test_bad_manifest) ... ok
+test_empty (__main__.SpoolTest.test_empty) ... ok
+test_empty_messages_and_envelope_at_eof (__main__.SpoolTest.test_empty_messages_and_envelope_at_eof) ... ok
+test_fixture_files_and_reassembly (__main__.SpoolTest.test_fixture_files_and_reassembly) ... ok
+test_forged_index_does_not_misnumber_an_authentic_message (__main__.SpoolTest.test_forged_index_does_not_misnumber_an_authentic_message) ... ok
+test_independent_random_binary_oracle (__main__.SpoolTest.test_independent_random_binary_oracle) ... ok
+test_modified_missing_or_additional_eml (__main__.SpoolTest.test_modified_missing_or_additional_eml) ... ok
+test_preamble (__main__.SpoolTest.test_preamble) ... ok
+test_recover_empty_payloads (__main__.SpoolTest.test_recover_empty_payloads) ... ok
+test_recover_from_manifest_only (__main__.SpoolTest.test_recover_from_manifest_only) ... ok
+test_recover_refuses_invalid_source_or_destination (__main__.SpoolTest.test_recover_refuses_invalid_source_or_destination) ... ok
+test_recover_verifies_selected_hash_and_line_counts (__main__.SpoolTest.test_recover_verifies_selected_hash_and_line_counts) ... ok
+test_recovery_demo (__main__.SpoolTest.test_recovery_demo) ... ok
+test_refuse_overwrite (__main__.SpoolTest.test_refuse_overwrite) ... ok
+test_reorder_and_corrupt_envelope (__main__.SpoolTest.test_reorder_and_corrupt_envelope) ... ok
+test_source_index_checks_boundaries_crossing_chunk (__main__.SpoolTest.test_source_index_checks_boundaries_crossing_chunk) ... ok
+test_wrong_original (__main__.SpoolTest.test_wrong_original) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.777s
+
+OK

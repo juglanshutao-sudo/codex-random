@@ -1,0 +1,11 @@
+reject corpus/a.txt; source byte-for-byte unchanged
+reject symlink.txt; source byte-for-byte unchanged
+reject hardlink.txt; source byte-for-byte unchanged
+reject source-alias/u.txt; source byte-for-byte unchanged
+reject missing/output.tsv; source byte-for-byte unchanged
+reject corpus; source byte-for-byte unchanged
+reject cross-publication alias coda -> poems/a.txt
+reject cross-publication alias poems -> coda/a.txt
+injected os.fsync failure; previous report and temp directory intact
+injected os.replace failure; previous report and temp directory intact
+existing ordinary report replaced with exact release ledger

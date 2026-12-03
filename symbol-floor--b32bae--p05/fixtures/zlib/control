@@ -1,0 +1,10 @@
+Source: floor-replay
+Section: libs
+Priority: optional
+Maintainer: Fixture <fixture@example.org>
+Standards-Version: 4.7.0
+Build-Depends: zlib1g-dev
+
+Package: floor-replay
+Architecture: any
+Description: isolated zlib consumer for dependency floor verification

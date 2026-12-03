@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14201f"><title>最后一班渡船 · 侧光针幕</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><i class="mark" aria-hidden="true"></i> 针幕放映室 <span>PINSCREEN CINEMA</span></div><div class="format">128 × 80 <b> / </b> 针阵列</div></header>
+<main><div class="intro"><div><p class="kicker">原创短片 <b>／</b> INTERACTIVE FILM</p><h1>最后一班渡船<span lang="en">Last Ferry</span></h1></div>
+<p class="synopsis">一座渡口，从黄昏到天亮。<br>放映三幕，或把光移到船的另一侧。</p></div>
+<div class="workspace"><section class="screen" aria-label="针幕与放映"><div class="mat"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="picture">
+<canvas id="plate" width="512" height="320" tabindex="0" aria-label="可编辑的渡口针幕，选择刻针工具后用方向键移动，回车压印"></canvas><i id="cursor" hidden></i></div></div>
+<div class="transport"><button id="play" class="play" aria-label="放映"><span id="playIcon">▶</span> <span id="playText">放映</span></button><span id="clock" class="mono">00:00</span>
+<div class="seekbox"><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="放映进度"><div id="markers" aria-hidden="true"></div></div><span class="mono duration">00:36</span></div>
+<div class="editNav" hidden><span id="editFeedback"></span><select id="editSelect" aria-label="跳到编辑点"></select><button id="restart">↶ 从头放映</button></div></section>
+<aside><div class="tabs" role="group" aria-label="操控台"><button id="lampTab" aria-pressed="true">调光</button><button id="toolTab" aria-pressed="false">刻针</button></div>
+<section id="lampPanel"><div class="panelHead"><h2>侧灯</h2><span>SIDE LIGHT</span></div>
+<div class="instrument"><div class="dial" aria-hidden="true"><i id="needle"></i></div><div><small>光源方位</small><strong id="azValue">132°</strong></div></div>
+<label for="az">方位角 <span>0 — 359°</span></label><input id="az" type="range" min="0" max="359" step="1">
+<label for="el">仰角 <output id="elValue">34°</output></label><input id="el" type="range" min="18" max="60" step="1">
+<button class="action" id="reverse">⇄　反向照明</button>
+</section><section id="toolPanel" hidden><div class="panelHead"><h2>压印</h2><span>PIN TOOLS</span></div>
+<div id="tools" class="toolgrid"><button data-tool="raise" aria-pressed="true">顶针</button><button data-tool="lower">压低</button><button data-tool="smooth">抹平</button><button data-tool="roller">滚轮</button></div>
+<label for="radius">印模半径 <output id="radiusValue">4 格</output></label><input id="radius" type="range" min="1" max="12" value="4">
+<p class="help">在画面拖动留下印记。键盘聚焦画面后，可用方向键定位，回车压印。</p>
+</section><div class="sceneNote"><strong id="sceneName"></strong><p id="sceneLine"></p></div><div class="history"><span id="edits">原作</span><button id="undo" disabled>撤销</button><button id="redo" disabled>重做</button></div>
+</aside></div>
+<div class="chaphead"><h2>分幕 <em>Chapters</em></h2><span>选择一幕定格</span></div><nav id="chapters" aria-label="三幕短片"></nav>
+<footer><div><h2>放映档案</h2><p id="status" role="status">编辑会写入当前时刻，保存工程即可重放。</p></div><div class="files"><button id="pair">导出双联图</button><button id="save">保存工程</button><button id="load">打开工程</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer></main>
+<script src="optics.js"></script><script src="score.js"></script><script src="studio.js"></script></body></html>

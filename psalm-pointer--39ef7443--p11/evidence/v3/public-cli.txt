@@ -1,0 +1,199 @@
+$ python3 pointer.py compare examples/dawn.json --against tones/arches.json
+River single cadence  →  Arches double cadence
+termination #05 its          tenor(h) → preparation(g)
+termination #06 hand         tenor(h) → accent(i)
+termination #07 on           tenor(h) → tail(h)
+termination #08 the          preparation(g) → tail(h)
+termination #09 wa           accent(h) → accent(g)
+5 changed syllable(s).
+
+exit 0
+
+$ python3 pointer.py list examples/dawn.json
+River single cadence
+  mediant 1/1   #9 riv   [weight 2]
+  termination 1/1   #9 wa   [weight 2]
+
+exit 0
+
+$ python3 pointer.py point examples/dawn.json --out $RUN/dawn
+Where the reeds stir  →  $RUN/dawn  (20 syllables)
+River single cadence
+  selected mediant 1/1   #9 riv   [weight 2]
+  selected termination 1/1   #9 wa   [weight 2]
+
+exit 0
+
+$ python3 pointer.py verify $RUN/dawn
+Verified edition artifacts.
+River single cadence
+  selected mediant 1/1   #9 riv   [weight 2]
+  selected termination 1/1   #9 wa   [weight 2]
+
+exit 0
+
+$ python3 tests/check_gregorio.py $RUN/dawn
+Gregorio recovered 20 exact syllables, pitches and word positions, plus both bars.
+
+exit 0
+
+$ python3 pointer.py list examples/fork.json
+River single cadence
+  mediant 1/1   #4 turns.   [weight 2]
+  termination 1/3   #3 hold   [weight 2]
+  termination 2/3   #4 still   [weight 2]
+  termination 3/3   #5 light.   [weight 2]
+
+exit 0
+
+$ python3 pointer.py point examples/fork.json --pick 1,2 --out $RUN/fork
+A held light  →  $RUN/fork  (9 syllables)
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 2/3   #4 still   [weight 2]
+
+exit 0
+
+$ python3 pointer.py verify $RUN/fork
+Verified edition artifacts.
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 2/3   #4 still   [weight 2]
+
+exit 0
+
+$ python3 tests/check_gregorio.py $RUN/fork
+Gregorio recovered 9 exact syllables, pitches and word positions, plus both bars.
+
+exit 0
+
+$ python3 pointer.py list examples/revised.json
+River single cadence
+  mediant 1/1   #4 turns.   [weight 2]
+  termination 1/1   #5 light.   [weight 2]
+
+exit 0
+
+$ python3 pointer.py point examples/revised.json --out $RUN/revised
+A held light  →  $RUN/revised  (9 syllables)
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 1/1   #5 light.   [weight 2]
+
+exit 0
+
+$ python3 pointer.py verify $RUN/revised
+Verified edition artifacts.
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 1/1   #5 light.   [weight 2]
+
+exit 0
+
+$ python3 tests/check_gregorio.py $RUN/revised
+Gregorio recovered 9 exact syllables, pitches and word positions, plus both bars.
+
+exit 0
+
+$ python3 pointer.py point examples/short.json --out $RUN/fail
+
+pointer: termination: 1 syllable(s), minimum 2 = 0 intonation + 1 preparation + 1 accent(s); short by 1. Text: Sing.
+exit 2
+
+$ python3 pointer.py point examples/fork.json --out $RUN/fail
+
+pointer: tied placements; give --pick MEDIANT,TERMINATION
+River single cadence
+  mediant 1/1   #4 turns.   [weight 2]
+  termination 1/3   #3 hold   [weight 2]
+  termination 2/3   #4 still   [weight 2]
+  termination 3/3   #5 light.   [weight 2]
+exit 2
+
+$ python3 pointer.py revise $RUN/fork --half termination --accents 5 --reason Let the last word carry the cadence. --out $RUN/child
+A held light  →  $RUN/child  (9 syllables)
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 1/1   #5 light.   [weight 2]
+  #3 hold: preparation/g → tenor/h
+  #4 still: accent/h → preparation/g
+  #5 light.: tail/f → accent/hf
+
+exit 0
+
+$ python3 pointer.py verify $RUN/child --parent $RUN/fork
+Verified parent ledger and reproduced the editorial change.
+Verified edition artifacts.
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 1/1   #5 light.   [weight 2]
+
+exit 0
+
+$ python3 pointer.py verify $RUN/child --parent $RUN/revised
+
+pointer: revision does not reproduce from the supplied parent
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: score.svg: missing edition file
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: practice.wav: missing edition file
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: score.gabc: missing edition file
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: underlay.json: missing edition file
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: verse.json: missing editable source
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: tone.json: missing editable source
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: manifest.json: missing edition manifest
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: score.svg: SHA-256 differs from manifest.json
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: practice.wav: SHA-256 differs from manifest.json
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: score.gabc: SHA-256 differs from manifest.json
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+
+pointer: verse.json: differs from edition ledger
+exit 2
+
+$ python3 pointer.py verify $RUN/child
+Verified edition artifacts.
+River single cadence
+  selected mediant 1/1   #4 turns.   [weight 2]
+  selected termination 1/1   #5 light.   [weight 2]
+
+exit 0

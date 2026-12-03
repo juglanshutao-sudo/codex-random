@@ -1,0 +1,141 @@
+--- a/index.html
++++ b/index.html
+@@ -6,13 +6,12 @@
+ <section class="intro"><div><span class="eyebrow">A PHENAKISTISCOPE TRIPTYCH</span><h1>The Third Shift<span>.</span></h1></div><p>A letter goes out, takes a wrong turn, and comes home. Follow its red seal through three paper discs.</p></section>
+ <nav class="chapters" aria-label="Select a disc"><button data-c="0"><b>I</b> Letterbox</button><button data-c="1"><b>II</b> Dead Letter Office</button><button data-c="2"><b>III</b> Window Closed</button></nav>
+ <section class="apparatus" aria-label="Optical screening">
+-<div class="platen"><div class="plate-top"><span id="plate-label">PLATE I</span><span>PRINT FACE</span></div><div class="wheel-holder"><svg id="disc" viewBox="-94 -94 188 188" role="img" aria-label="The mirrored physical disc with twelve radial poses"><defs><g id="geometry"></g></defs><use id="rotor" href="#geometry"/></svg><i class="gate" aria-hidden="true"></i></div><div class="plate-foot"><span id="phase-register"></span><span>Tap a picture to inspect</span></div></div>
++<div class="platen"><div class="plate-top"><span id="plate-label">PLATE I</span><span>PRINT FACE</span></div><div class="wheel-holder"><svg id="disc" viewBox="-94 -94 188 188" role="img" aria-label="The mirrored physical disc with twelve radial poses"><defs><g id="geometry"></g></defs><use id="rotor" href="#geometry"/></svg><i class="gate" aria-hidden="true"></i></div><div class="plate-foot"><span>Ø 180 MM</span><span>12 RADIAL SLITS</span></div></div>
+ <div class="mirror"><div class="mirror-head"><span class="eyebrow">MIRROR WINDOW</span><span class="readout" id="counter"></span></div>
+-<div class="mirror-scene"><svg id="view" role="img" aria-labelledby="pose-title" viewBox="0 0 160 148"><title id="pose-title"></title><use id="exposure" href="#geometry"/><g id="seal-trace" aria-hidden="true"></g></svg></div>
++<div class="mirror-scene"><svg id="view" role="img" aria-labelledby="pose-title" viewBox="0 0 160 148"><title id="pose-title"></title><use id="exposure" href="#geometry"/></svg></div>
+ <div class="scene-title"><h2 id="name"></h2><span id="translation" lang="zh"></span></div>
+ <label class="pose-picker"><span>Jump to pose</span><select id="jump" aria-label="Jump to a pose"></select></label><span id="beat" hidden></span>
+ <div class="transport"><button id="play"><span aria-hidden="true">▶</span> Play loop</button><button id="back" aria-label="Previous frame">←</button><button id="forward" aria-label="Next frame">→</button><select id="speed" aria-label="Playback speed"><option value="4">4 fps</option><option value="6" selected>6 fps</option><option value="9">9 fps</option></select></div>
+-<div class="trace-control"><label><input id="trace-toggle" type="checkbox"> Trace the seal</label><span id="trace-status"></span></div>
+ </div></section>
+ <section class="sequence" aria-label="Frame selection"><div class="seq-head"><span class="eyebrow">EXPOSURE SEQUENCE</span><span>Select a frame</span></div><div id="frames"></div></section>
+ <section class="paper" id="paper"><div><span class="eyebrow">FROM THE PRINT ROOM</span><h2>Paper editions</h2></div><div class="paper-copy"><p>Print a mirrored plate at actual size. Cut the twelve rim slits, mount the centre, and turn the printed face towards a mirror. Each A4 sheet includes a 50 mm scale check.</p><div class="downloads"><button id="print">Print disc I</button><a href="editions/plate-1.svg" download>Disc I ↓</a><a href="editions/plate-2.svg" download>Disc II ↓</a><a href="editions/plate-3.svg" download>Disc III ↓</a><a href="editions/contact.svg" target="_blank" rel="noopener">Contact sheet ↗</a></div></div></section>
+--- a/screen.js
++++ b/screen.js
+@@ -4,36 +4,11 @@
+ const frames = [];
+ const state = { chapter: 0, position: 0, playing: false, lastTime: null, rate: 6, frame: -1 };
+ 
+-function showSeal() {
+-  const k = state.frame;
+-  const trace = PLATES.traces[state.chapter];
+-  const enabled = byId("trace-toggle").checked;
+-  const layer = byId("seal-trace");
+-  layer.replaceChildren();
+-  byId("trace-status").textContent = "";
+-  if (!enabled) return;
+-  let path = "";
+-  trace.forEach((pt, i) => {
+-    if (pt) path += (i && trace[i-1] ? "L" : "M") + pt.join(" ") + " ";
+-  });
+-  const dots = trace.map((p,i) => p ? '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===k?4:1.5)+'"/>' : '').join("");
+-  layer.innerHTML = '<path d="'+path+'" class="trail-shadow"/><path d="'+path+'" class="trail-ink"/>'+dots;
+-  if (trace[k]) {
+-    const [x,y] = trace[k];
+-    layer.insertAdjacentHTML("beforeend",'<circle class="current-seal" cx="'+x+'" cy="'+y+'" r="5"/>');
+-    byId("trace-status").textContent = "Ring marks the current seal";
+-  } else {
+-    byId("trace-status").textContent = "No letter in this pose";
+-  }
+-}
+-
+ function rotateWheel() {
+   byId("rotor").setAttribute("transform", "rotate(" + state.position * 30 + ")");
+   const sampled = Math.floor(state.position) % 12;
+   if (sampled === state.frame) return;
+   state.frame = sampled;
+-  byId("phase-register").textContent = "RIM " + String(sampled+1).padStart(2,"0") + " · " + (sampled*30) + "°";
+-  showSeal();
+   // Invert the printed tile's scale and mirror. Expose the entire
+   // physical disc at the last exact crossing of the stationary top gate.
+   byId("exposure").setAttribute("transform",
+@@ -105,15 +80,6 @@
+     setPlay(!state.playing);
+   }
+ });
+-byId("trace-toggle").onchange = showSeal;
+-byId("disc").addEventListener("click", event => {
+-  const point = new DOMPoint(event.clientX,event.clientY).matrixTransform(byId("disc").getScreenCTM().inverse());
+-  const radius = Math.hypot(point.x,point.y);
+-  if (radius < 47 || radius > 82) return;
+-  const direction = Math.atan2(point.x,-point.y) * 180 / Math.PI;
+-  const slot = Math.round(state.position - direction/30);
+-  selectFrame((slot%12 + 12)%12);
+-});
+ byId("print").onclick = async () => {
+   setPlay(false);
+   await byId("print-sheet").decode();
+--- a/source/art.py
++++ b/source/art.py
+@@ -41,7 +41,7 @@
+     paper=path('M-15 -9L15 -9L15 9L-15 9Z',IVORY,INK,1.8)
+     paper+=path('M-14 -8L0 2L14 -8M-13 8L-6 1M13 8L6 1',stroke=INK,width=1.15)
+     paper+=circle(0,1,3.1,RED)+path('M9 -7h4v3h-4z',RED,'none')
+-    return f'<g class="envelope" transform="translate({x} {y}) rotate({a}) scale({scale})">{paper}</g>' 
++    return wrap(paper,f'translate({x} {y}) rotate({a}) scale({scale})')
+ 
+ def skyline(offset=0):
+     roof=path("M0 97V67h9v-9h7v12h6V61l8-7 8 7v16h8V52h8v-7h5v10h8v15h9V62l5-6 6 7v15h9V53h13v11h8v-9h15v17h8V46h7v13h13v45Z",DARK,'none')
+--- a/source/build.py
++++ b/source/build.py
+@@ -1,7 +1,5 @@
+ """Compile original poses into self-contained printable geometry and offline assets."""
+ import json
+-import re
+-from xml.etree import ElementTree as ET
+ from pathlib import Path
+ from art import *
+ 
+@@ -29,7 +27,7 @@
+     s=circle(0,0,90,INK)+circle(0,0,86.5,IVORY)+ring(84.8,INK,.4)+ring(80.7,INK,.4)+circle(0,0,48,accent)+ring(47.3,INK,.5)+ring(46,IVORY,.5)
+     for k in range(12):
+         radial=path('M-1 -48.5l1-1.8 1 1.8-1 2Z',INK,'none')+path('M0 -81v3.2',stroke=INK,width=.55)
+-        radial+=label(0,-41.2,f'{k+1:02}',3.4,INK)
++        radial+=label(0,-48.8,f'{k+1:02}',2.0)
+         radial+=path('M-15.9 -75.9L-11.3 -50.6m26.8 -25.3L11 -50.6',stroke=INK,width=.3)
+         radial+=path('M-12.9 -77.7h25.8m-25.5 25.4h25.2',stroke=INK,width=.54)
+         tile=f'<svg x="{-WIDTH/2}" y="{-65-HEIGHT/2}" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 160 148" overflow="hidden">{frame(c,k)}</svg>'
+@@ -50,29 +48,11 @@
+     bottom+=txt(16,258,'Mount loosely on an axle. Face the print toward a mirror in steady light.')
+     bottom+=txt(16,264,'Look through a rim notch at the reflected pictures. Turn counterclockwise from the back.')
+     bottom+=txt(16,281,'50 mm',2.7)+path('M16 273v3m0-1.5h50m0-1.5v3',stroke=INK,width=.3)
+-    # The index survives as a reading guide in the sheet's lower-right margin.
+-    bottom+=txt(83,275,'FOLLOW THE SEAL  /  RIM INDEX',2.8)
+-    cues=[[(4,'Reach'),(8,'Release'),(11,'Empty hand')],[(4,'Catch'),(8,'Wrong chute'),(9,'Slip')],[(4,'Unfold'),(7,'Flight'),(9,'Tumble')]][c]
+-    for j,(k,caption) in enumerate(cues):
+-        bottom+=txt(83+j*38,282,f'{k+1:02}  {caption}',2.8)
+     return f'<svg {NS} width="210mm" height="297mm" viewBox="0 0 210 297"><title>{NAMES[c]} | mirrored 180 mm print plate</title>{top}<g id="physical-disc" transform="translate(105 137)">{w}</g>{bottom}</svg>'
+-
+-def seal_position(c,k):
+-    # Read the very same group's printed transform. The red wax circle's
+-    # local center is (0,1), so its center is not the paper's origin.
+-    tree=ET.fromstring('<g>'+frame(c,k)+'</g>')
+-    letter=tree.find(".//g[@class='envelope']")
+-    if letter is None:
+-        return None
+-    x,y,angle,scale=map(float,re.findall(r'-?[0-9]+(?:\.[0-9]+)?',letter.get('transform')))
+-    wax=next(n for n in letter.findall('circle') if n.get('fill')==RED)
+-    dx,dy=float(wax.get('cx'))*scale,float(wax.get('cy'))*scale
+-    a=radians(angle)
+-    return [round(x+dx*cos(a)-dy*sin(a),4),round(y+dx*sin(a)+dy*cos(a),4)]
+ 
+ if __name__=='__main__':
+     wheels=[wheel(c) for c in range(3)]
+-    data={'wheels':wheels,'beats':BEATS,'names':NAMES,'cn':CN,'routes':ROUTES,'roman':ROMAN,'traces':[[seal_position(c,k) for k in range(12)] for c in range(3)]}
++    data={'wheels':wheels,'beats':BEATS,'names':NAMES,'cn':CN,'routes':ROUTES,'roman':ROMAN}
+     (ROOT/'plates.js').write_text('const PLATES = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
+     for c,w in enumerate(wheels):
+         (ROOT/'editions'/f'plate-{c+1}.svg').write_text(page(c,w))
+--- a/styles.css
++++ b/styles.css
+@@ -5,4 +5,3 @@
+ .transport #play span{display:inline-block;margin-right:4px}.play-icon{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor}.pause-icon{width:8px;height:10px;border-inline:3px solid currentColor}.downloads button{background:var(--ink);color:var(--paper);border:1px solid var(--ink);min-height:44px;padding:6px 12px;font-weight:700;font-size:14px}#print-sheet{display:none}@page{size:A4;margin:0}@media print{html,body{margin:0;padding:0;background:white}header,main{display:none}#print-sheet{display:block;width:210mm;height:297mm;margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+ .pose-picker{display:flex;gap:10px;align-items:center;margin:6px 0 12px}.pose-picker>span{font:700 11px var(--mono);color:#475957;text-transform:uppercase;letter-spacing:.03em}.pose-picker select{min-width:0;flex:1;max-width:27ch;min-height:44px;padding:5px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:17px var(--serif)}
+ @media(max-width:620px){.pose-picker{margin:0 0 6px}.pose-picker select{font-size:15px}}
+-.trace-control{display:flex;align-items:center;min-height:36px;gap:12px;margin-top:4px;font-size:12px}.trace-control label{min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.trace-control input{accent-color:var(--ink);width:16px;height:16px}.trace-control span{color:#455a51;font:italic 13px var(--serif)}#disc{cursor:crosshair}.plate-foot span+span{text-transform:none;letter-spacing:0}.trail-shadow{fill:none;stroke:var(--ink);stroke-width:2.6}.trail-ink{fill:none;stroke:var(--paper);stroke-width:1.2;stroke-dasharray:2 1}#seal-trace circle{fill:var(--paper);stroke:var(--ink);stroke-width:.75}#seal-trace circle.current-seal{fill:none;stroke:var(--accent);stroke-width:1.5}

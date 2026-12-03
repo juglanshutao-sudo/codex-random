@@ -1,0 +1,45 @@
+{
+  "role": "supplemental",
+  "ratio_domain": [
+    1,
+    32
+  ],
+  "torque_nm": 1.0,
+  "tolerance_pct": 5.0,
+  "methods": {
+    "thin_strip": {
+      "J": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              13.235226392745972,
+              13.235226452350616
+            ],
+            "sample_bracket": [
+              12,
+              16
+            ]
+          }
+        ]
+      },
+      "twist": {
+        "status": "crossing",
+        "crossings": [
+          {
+            "direction": "enter",
+            "bracket": [
+              12.604977488517761,
+              12.604977548122406
+            ],
+            "sample_bracket": [
+              12,
+              16
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

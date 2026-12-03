@@ -1,0 +1,17 @@
+{
+  "title": "风旗弯道",
+  "project_id": "20261202-b2cfc3913f-P09",
+  "category": "B",
+  "owner": "/root/p09",
+  "batch_id": "20261202-b2cfc3913f",
+  "core_mechanism": "位移延续上一步速度。旗门按其纹向封住下一回合的一个加速度分量，高速跨门按线段交点先后依次判定。",
+  "version": "V3",
+  "status": "完成 · 独立复验通过",
+  "run": "python -m http.server 3000",
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "slot": "P09",
+  "path": "pennant-vector--b2cf--p09",
+  "exploratory": false,
+  "v1_commit": "915f8a6c832ea37b13f8370c0d4c2b75952b91fa"
+}

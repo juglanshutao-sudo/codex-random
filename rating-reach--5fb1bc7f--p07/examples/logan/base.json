@@ -1,0 +1,33 @@
+{
+  "schema": "rating-reach/1",
+  "station": "10109000",
+  "periods": [
+    {
+      "id": "LOGAN-15.1-base-replay",
+      "start": "2026-08-12T16:37:05Z",
+      "end": "2026-10-15T06:55:02Z",
+      "basis": "gage_height",
+      "rating": "USGS.10109000.base.rdb",
+      "method": "single_offset_log",
+      "source": "同一回放窗；EXSA 的 SHIFT_PREV 有两个拐点。两端在归档扩展表量程内按端点值水平延伸，清单显式列出。",
+      "rating_shift": [
+        [
+          "1.80",
+          "-0.10"
+        ],
+        [
+          "3.00",
+          "-0.10"
+        ],
+        [
+          "4.50",
+          "0.00"
+        ],
+        [
+          "5.85",
+          "0.00"
+        ]
+      ]
+    }
+  ]
+}

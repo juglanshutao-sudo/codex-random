@@ -1,0 +1,16 @@
+test_boundary_cases (test_rehome.Migration.test_boundary_cases) ... ok
+test_collection_round_trip_and_guards (test_rehome.Migration.test_collection_round_trip_and_guards) ... ok
+test_component_not_substring_and_mapping_precedence (test_rehome.Migration.test_component_not_substring_and_mapping_precedence) ... ok
+test_duplicate_data_and_wrong_shape (test_rehome.Migration.test_duplicate_data_and_wrong_shape) ... ok
+test_explicit_map_with_both_disks_online (test_rehome.Migration.test_explicit_map_with_both_disks_online) ... ok
+test_legacy_warning_and_duplicate_legacy_with_shared_value (test_rehome.Migration.test_legacy_warning_and_duplicate_legacy_with_shared_value) ... ok
+test_symlink_escape_and_stale_rules (test_rehome.Migration.test_symlink_escape_and_stale_rules) ... ok
+test_uuid_rules_guard_changed_source_and_duplicate_identity (test_rehome.Migration.test_uuid_rules_guard_changed_source_and_duplicate_identity) ... ok
+test_duplicate_and_missing_choices (test_sheet.ChoiceSheet.test_duplicate_and_missing_choices) ... ok
+test_unselected_out_of_range_and_stale_list (test_sheet.ChoiceSheet.test_unselected_out_of_range_and_stale_list) ... ok
+test_user_selection_commits_exact_candidate (test_sheet.ChoiceSheet.test_user_selection_commits_exact_candidate) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.003s
+
+OK

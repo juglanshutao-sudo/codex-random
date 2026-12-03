@@ -1,0 +1,4 @@
+# 规则单向。绿券与蓝券有相同总权重，守恒条件无法判定此目标。
+rule exchange : Blue -o Green;
+linear ticket : Green;
+goal Blue;

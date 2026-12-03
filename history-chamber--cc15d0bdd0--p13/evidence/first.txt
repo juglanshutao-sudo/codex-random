@@ -1,0 +1,53 @@
+00  (start)  →  shelf
+    enter · shelf
+01  resume.deep  →  desk/editing/proof
+    selected shelf → recentPage  |  domain #scxml
+    exit · shelf
+    default · recentPage · proof
+    enter · desk
+    entry.log · desk · unlock desk
+    default.log · recentPage · first proof
+    enter · editing
+    entry.log · editing · mount copy
+    enter · proof
+    entry.log · proof · show marks
+02  noise  →  desk/editing/proof
+    ignored · noise
+03  close  →  shelf
+    selected desk → shelf  |  domain #scxml
+    remember · recentSection · editing
+    remember · recentPage · proof
+    exit · proof
+    exit · editing
+    exit · desk
+    exit.log · desk · lock desk
+    transition.log · desk · archive cursor
+    enter · shelf
+04  resume.shallow  →  desk/editing/draft
+    selected shelf → recentSection  |  domain #scxml
+    exit · shelf
+    restore · recentSection · editing
+    enter · desk
+    entry.log · desk · unlock desk
+    enter · editing
+    entry.log · editing · mount copy
+    enter · draft
+05  close  →  shelf
+    selected desk → shelf  |  domain #scxml
+    remember · recentSection · editing
+    remember · recentPage · draft
+    exit · draft
+    exit · editing
+    exit · desk
+    exit.log · desk · lock desk
+    transition.log · desk · archive cursor
+    enter · shelf
+06  resume.deep  →  desk/editing/draft
+    selected shelf → recentPage  |  domain #scxml
+    exit · shelf
+    restore · recentPage · draft
+    enter · desk
+    entry.log · desk · unlock desk
+    enter · editing
+    entry.log · editing · mount copy
+    enter · draft

@@ -1,0 +1,36 @@
+J = 40565.837 mm⁴
+转角 = 0.00094812634 rad
+thin_strip (5%): J=outside, θ=within
+green_eq10 (5%): J=within, θ=within
+polar_area_moment (5%): J=outside, θ=outside
+已写入 results/v3/split
+J = 40565.837 mm⁴
+转角 = 0.00094812634 rad
+thin_strip (5%): J=outside, θ=within
+green_eq10 (5%): J=within, θ=within
+polar_area_moment (5%): J=outside, θ=outside
+已写入 results/v3/reopened
+J = 40565.837 mm⁴
+转角 = 0 rad
+thin_strip (5%): J=outside, θ=undefined_zero_torque
+green_eq10 (5%): J=within, θ=undefined_zero_torque
+polar_area_moment (5%): J=outside, θ=undefined_zero_torque
+已写入 results/v3/unloaded
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 5% 合格宽厚比 [13.235226, 32]
+thin_strip · twist · 5% 合格宽厚比 [12.604978, 32]
+green_eq10 · J · 5% 合格宽厚比 [1.1860451, 32]
+green_eq10 · twist · 5% 合格宽厚比 [1.1965624, 32]
+已写入 results/v3/default
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 0.002% 合格宽厚比 扫描域内无满足条件的宽厚比
+thin_strip · twist · 0.002% 合格宽厚比 扫描域内无满足条件的宽厚比
+green_eq10 · J · 0.002% 合格宽厚比 [2.6654693, 2.7739011] ∪ [13.074063, 32]
+green_eq10 · twist · 0.002% 合格宽厚比 [2.6654703, 2.7739025] ∪ [13.073814, 32]
+已写入 results/v3/tight
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 5% 合格宽厚比 [13.235226, 32]
+thin_strip · twist · 5% 合格宽厚比 零扭矩，相对转角未定义
+green_eq10 · J · 5% 合格宽厚比 [1.1860451, 32]
+green_eq10 · twist · 5% 合格宽厚比 零扭矩，相对转角未定义
+已写入 results/v3/zero

@@ -1,0 +1,10 @@
+{
+  "source": "Hand calculations from triangle.kicad_pcb design coordinates and the sample D_Index +90° component-face convention (README, 三点人工复核).",
+  "position_tolerance_mm": 0.00003,
+  "angle_tolerance_deg": 0.00001,
+  "checkpoints": [
+    {"ref": "R1", "x_mm": 3, "y_mm": 5, "layer": "Top", "angle_deg": 10},
+    {"ref": "R2", "x_mm": 7, "y_mm": 5, "layer": "Bottom", "angle_deg": -10},
+    {"ref": "D3", "x_mm": 6, "y_mm": 11, "layer": "Bottom", "angle_deg": 52.5}
+  ]
+}

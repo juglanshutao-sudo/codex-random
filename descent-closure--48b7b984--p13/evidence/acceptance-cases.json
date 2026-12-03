@@ -1,0 +1,10 @@
+[
+  {"input":"samples/nat-eq.json","analysis":"proved","runs":[["equal",[4,4],1],["equal",[4,2],0]]},
+  {"input":"samples/weave.json","analysis":"proved","runs":[["turn",[3,2],1]],"require":"至少一个严格对角要由多步合成得到"},
+  {"input":"samples/parallel.json","analysis":"criterion-unproved","require":"同一端点同时保留严格与弱的两个幂等矩阵"},
+  {"input":"samples/shadow.json","analysis":"proved","runs":[["count",[5],0]],"require":"前序零/正守卫穷尽所有自然数，遮蔽的默认调用不得进入 V3 生成元"},
+  {"input":"samples/choice.json","analysis":"proved","run_with_choices":{"entry":"draw","args":[],"choices":[3],"value":0}},
+  {"input":"samples/invalid-pred.json","analysis":"invalid-input","require":"出错位置包含函数与规则"},
+  {"input":"samples/weave.json","budget":1,"analysis":"resource-limit","require":"有第一次放不下的图以及已存表"},
+  {"input":"samples/weave.json","certificate_edits":["delete table entry","change weak edge to strict","change source link","invent strict diagonal","edit status"],"require":"每种伪证都被拒绝"}
+]

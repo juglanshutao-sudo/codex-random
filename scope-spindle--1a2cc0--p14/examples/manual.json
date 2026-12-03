@@ -1,0 +1,7 @@
+{
+  "capture": ["let", "caller", 12, ["let", "own", 7, ["+", "own", "caller"]]],
+  "definition": ["let", "outside", 3, ["let", "shadow", 40, ["+", "outside", 12]]],
+  "invoice": ["let", "fixed", 3, ["let", "current", 40, ["let", "goods", 12, ["let", "allow", 7, ["+", "goods", ["+", "allow", "fixed"]]]]]],
+  "nested": ["let", "caller", 3, ["+", ["let", "a", 5, ["+", ["+", "caller", "a"], 1]], ["let", "b", 5, ["+", ["+", 8, "b"], 1]]]],
+  "dropped": 6
+}

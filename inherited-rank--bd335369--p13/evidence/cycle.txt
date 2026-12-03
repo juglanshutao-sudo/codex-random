@@ -1,0 +1,14 @@
+同一对锁的相反加锁顺序
+PI off: cycle at 1; finish={}
+  H waits for A [1,open)
+  L waits for B [1,open)
+  t=1 H-[A]->L  actual={'L': 1, 'H': 9}
+  t=1 L-[B]->H H-[A]->L  actual={'L': 1, 'H': 9}
+PI on: cycle at 1; finish={}
+  H waits for A [1,open)
+  L waits for B [1,open)
+  t=1 H-[A]->L  actual={'L': 9, 'H': 9}
+  t=1 L-[B]->H H-[A]->L  actual={'L': 9, 'H': 9}
+base {'L': 1, 'H': 9}
+tick    off      on
+   0    L        L

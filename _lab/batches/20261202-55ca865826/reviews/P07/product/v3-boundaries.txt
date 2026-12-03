@@ -1,0 +1,14 @@
+compact exit 0 
+HDF full bitmap vs runs (995, 591) 1183 175668 mismatching cells 0
+regions 9 sum nodes 175668
+eps0 exit 0 
+strict cutoff 25.67462158203124999999 1
+eps1 exit 0 
+strict cutoff 25.67462158203125 0
+eps2 exit 0 
+strict cutoff 25.6746215820312500001 0
+compact exit 2 usage: shoal.py [-h] --out OUT [--layer LAYER] [--block BLOCK]
+                [--detail {full,regions,runs}] [--bbox W S E N]
+                [--threshold THRESHOLD_TEXT]
+                bag
+shoal.py: error: output already exists; choose a new directory

@@ -1,0 +1,27 @@
+{
+  "title": "刷子过桥时的口哨",
+  "slug": "whistle-under-the-brush",
+  "category": "A",
+  "project_id": "20261202-48b7b984-P12",
+  "batch_id": "20261202-48b7b984",
+  "version": "V3",
+  "status": "研发通过独立复验",
+  "core_mechanism": "对原创口哨九处做样本级静音，用同频刷声占据删段，再于第三幕撤去刷声。通过相同时轴的连续、静默、带内与带外条件核对归因。",
+  "run": "python tools/render.py && python tools/audit.py",
+  "demo": "audio/bridge.wav",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "声音艺术",
+    "口哨",
+    "听觉连续性",
+    "掩蔽",
+    "单声道",
+    "分轨",
+    "原创作曲"
+  ],
+  "score": "score/bridge.json",
+  "audition": "LISTEN.md",
+  "duration_seconds": 32,
+  "listener_reports": 0,
+  "verified_commit": "66e03197e81c91efb174083e5c92a4371b8ad124"
+}

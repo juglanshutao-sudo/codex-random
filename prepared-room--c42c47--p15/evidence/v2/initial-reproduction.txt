@@ -1,0 +1,105 @@
+test_duplicate_mark_then_save_and_reopen (test_revision.RevisionTests.test_duplicate_mark_then_save_and_reopen) ... FAIL
+test_every_reported_append_matches_actual_delta (test_revision.RevisionTests.test_every_reported_append_matches_actual_delta) ... FAIL
+test_replay_json_types_and_permuted_object_keys (test_revision.RevisionTests.test_replay_json_types_and_permuted_object_keys) ... 
+  test_replay_json_types_and_permuted_object_keys (test_revision.RevisionTests.test_replay_json_types_and_permuted_object_keys) (value=True) ... FAIL
+  test_replay_json_types_and_permuted_object_keys (test_revision.RevisionTests.test_replay_json_types_and_permuted_object_keys) (value=1.0) ... FAIL
+test_timeout_and_append_claim_match_disks (test_revision.RevisionTests.test_timeout_and_append_claim_match_disks) ... FAIL
+test_version_rejects_bool_and_float (test_revision.RevisionTests.test_version_rejects_bool_and_float) ... 
+  test_version_rejects_bool_and_float (test_revision.RevisionTests.test_version_rejects_bool_and_float) (value=True) ... FAIL
+  test_version_rejects_bool_and_float (test_revision.RevisionTests.test_version_rejects_bool_and_float) (value=1.0) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_mark_then_save_and_reopen (test_revision.RevisionTests.test_duplicate_mark_then_save_and_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 50, in test_duplicate_mark_then_save_and_reopen
+    self.assertTrue(out.exists(),s.stdout)
+AssertionError: False is not true : 回车/n 下一步 | all 跑完 | do 事件 插入一步 | show [节点] | save 路径 | q 退出
+A 已提交，B 仍在等待
+  C    BEGIN                     已收票 ∅
+  A    ∅                         尚未收请求，可中止
+  B    ∅                         尚未收请求，可中止
+  网络  ∅
+[00 · request A] > 观察点 Z
+  C    BEGIN                     已收票 ∅
+  A    ∅                         尚未收请求，可中止
+  B    ∅                         尚未收请求，可中止
+  网络  ∅
+[01 · request A] > 观察点 Z
+  C    BEGIN                     已收票 ∅
+  A    ∅                         尚未收请求，可中止
+  B    ∅                         尚未收请求，可中止
+  网络  ∅
+[02 · request A] > C · 发 PREPARE → A
+  C    BEGIN                     已收票 ∅
+  A    ∅                         尚未收请求，可中止
+  B    ∅                         尚未收请求，可中止
+  网络  R57/C→A PREPARE
+[03 · deliver C A PREPARE] > 本步未执行 · 观察点重复
+[03 · deliver C A PREPARE] > 
+
+======================================================================
+FAIL: test_every_reported_append_matches_actual_delta (test_revision.RevisionTests.test_every_reported_append_matches_actual_delta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 41, in test_every_reported_append_matches_actual_delta
+    self.assertEqual({whom:[effect.rsplit("追加 ",1)[1]]}, diff, (event,result,diff))
+AssertionError: {'A': ['ABORT']} != {}
+- {'A': ['ABORT']}
++ {} : ('apply A', 'A · 追加 ABORT', {})
+
+======================================================================
+FAIL: test_replay_json_types_and_permuted_object_keys (test_revision.RevisionTests.test_replay_json_types_and_permuted_object_keys) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 70, in test_replay_json_types_and_permuted_object_keys
+    self.assertEqual(0 if type(value) is int else 2,cli("replay",str(path)).returncode)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_replay_json_types_and_permuted_object_keys (test_revision.RevisionTests.test_replay_json_types_and_permuted_object_keys) (value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 70, in test_replay_json_types_and_permuted_object_keys
+    self.assertEqual(0 if type(value) is int else 2,cli("replay",str(path)).returncode)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_timeout_and_append_claim_match_disks (test_revision.RevisionTests.test_timeout_and_append_claim_match_disks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 27, in test_timeout_and_append_claim_match_disks
+    self.assertEqual(([],"ABORT"),(before["log"],before["pending"]))
+AssertionError: Tuples differ: ([], 'ABORT') != (['ABORT'], 'ABORT')
+
+First differing element 0:
+[]
+['ABORT']
+
+- ([], 'ABORT')
++ (['ABORT'], 'ABORT')
+?   +++++++
+
+
+======================================================================
+FAIL: test_version_rejects_bool_and_float (test_revision.RevisionTests.test_version_rejects_bool_and_float) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 59, in test_version_rejects_bool_and_float
+    with self.subTest(value=value), self.assertRaises(Invalid):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+======================================================================
+FAIL: test_version_rejects_bool_and_float (test_revision.RevisionTests.test_version_rejects_bool_and_float) (value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-run/prepared-room--c42c47--p15/test_revision.py", line 59, in test_version_rejects_bool_and_float
+    with self.subTest(value=value), self.assertRaises(Invalid):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Invalid not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.208s
+
+FAILED (failures=7)

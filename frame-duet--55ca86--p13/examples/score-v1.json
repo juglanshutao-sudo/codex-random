@@ -1,0 +1,62 @@
+{
+  "name": "Pocket score 1",
+  "fields": [
+    {
+      "name": "kind",
+      "type": "u8"
+    },
+    {
+      "name": "body",
+      "type": "switch",
+      "on": "kind",
+      "cases": {
+        "0": [],
+        "1": [
+          {
+            "name": "size",
+            "type": "u8"
+          },
+          {
+            "name": "title",
+            "type": "bytes",
+            "size": "size",
+            "limit": 48
+          }
+        ],
+        "2": [
+          {
+            "name": "count",
+            "type": "u8"
+          },
+          {
+            "name": "notes",
+            "type": "array",
+            "count": "count",
+            "limit": 32,
+            "fields": [
+              {
+                "name": "delta",
+                "type": "u16be"
+              },
+              {
+                "name": "pitch",
+                "type": "u8",
+                "max": 127
+              },
+              {
+                "name": "velocity",
+                "type": "u8",
+                "max": 127
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "vendor",
+      "type": "bytes",
+      "size": 1
+    }
+  ]
+}

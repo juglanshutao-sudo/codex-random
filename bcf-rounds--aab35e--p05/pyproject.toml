@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bcf-rounds"
+version = "1.0.0"
+description = "Turn two BCF-XML 3.0 snapshots into a GUID-linked BIM coordination agenda"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+bcf-rounds = "bcf_rounds.__main__:main"
+
+[tool.setuptools]
+packages = ["bcf_rounds"]
