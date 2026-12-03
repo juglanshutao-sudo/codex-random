@@ -1,0 +1,108 @@
+{
+  "format": "support-score/1",
+  "title": "半拍留白",
+  "meter": 4,
+  "bpm": 88,
+  "initial": "R",
+  "bars": 4,
+  "stride": 1,
+  "instructions": "面向正前方。左脚和右脚各走半拍，再用三拍停住重量；第二小节起交替做姿态和落步。",
+  "events": [
+    {
+      "id": "s1",
+      "lane": "LS",
+      "at": "0",
+      "dur": "1/2",
+      "dir": "F",
+      "kind": "move"
+    },
+    {
+      "id": "s2",
+      "lane": "RS",
+      "at": "1/2",
+      "dur": "1/2",
+      "dir": "F",
+      "kind": "move"
+    },
+    {
+      "id": "s3",
+      "lane": "RS",
+      "at": "1",
+      "dur": "3",
+      "dir": "C",
+      "kind": "hold"
+    },
+    {
+      "id": "s4",
+      "lane": "LG",
+      "at": "4",
+      "dur": "2",
+      "dir": "L",
+      "kind": "move"
+    },
+    {
+      "id": "s5",
+      "lane": "LS",
+      "at": "6",
+      "dur": "2",
+      "dir": "L",
+      "kind": "move"
+    },
+    {
+      "id": "s6",
+      "lane": "RG",
+      "at": "8",
+      "dur": "3/2",
+      "dir": "FR",
+      "kind": "move"
+    },
+    {
+      "id": "s7",
+      "lane": "RS",
+      "at": "19/2",
+      "dur": "3/2",
+      "dir": "R",
+      "kind": "move"
+    },
+    {
+      "id": "s8",
+      "lane": "LS",
+      "at": "11",
+      "dur": "1",
+      "dir": "C",
+      "kind": "move"
+    },
+    {
+      "id": "s9",
+      "lane": "RS",
+      "at": "12",
+      "dur": "2",
+      "dir": "B",
+      "kind": "move"
+    },
+    {
+      "id": "s10",
+      "lane": "LS",
+      "at": "14",
+      "dur": "1",
+      "dir": "C",
+      "kind": "move"
+    },
+    {
+      "id": "s11",
+      "lane": "RS",
+      "at": "15",
+      "dur": "1",
+      "dir": "C",
+      "kind": "move"
+    },
+    {
+      "id": "s12",
+      "lane": "LS",
+      "at": "15",
+      "dur": "1",
+      "dir": "C",
+      "kind": "hold"
+    }
+  ]
+}

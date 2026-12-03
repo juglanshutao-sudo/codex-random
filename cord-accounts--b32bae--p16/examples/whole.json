@@ -1,0 +1,66 @@
+{
+  "format": "cord-accounts/1",
+  "title": "两条完好的悬绳",
+  "cords": {
+    "P1": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "eight"
+      }
+    ],
+    "P2": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 2
+      },
+      {
+        "kind": "long",
+        "count": 9
+      }
+    ],
+    "P1s1": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "long",
+        "count": 2
+      }
+    ],
+    "T1": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "single",
+        "count": 3
+      },
+      {
+        "kind": "empty"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "total": "T1",
+      "parts": [
+        "P1",
+        "P2"
+      ]
+    }
+  ]
+}

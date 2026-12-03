@@ -1,0 +1,4 @@
+roundTrips 1000 complete examples [{"v":101,"knots":[{"kind":"single","count":1},{"kind":"empty"},{"kind":"eight"}]},{"v":100,"knots":[{"kind":"single","count":1},{"kind":"empty"},{"kind":"empty"}]},{"v":1,"knots":[{"kind":"empty"},{"kind":"empty"},{"kind":"eight"}]},{"v":209,"knots":[{"kind":"single","count":2},{"kind":"empty"},{"kind":"long","count":9}]}]
+two missing units {"status":"multiple","count":9,"domains":{"P1":[100,101,102,103,104,105,106,107,108,109],"P2":[20,21,22,23,24,25,26,27,28,29],"P1s1":[12],"T1":[130]},"filtered":{"P1":[101,102,103,104,105,106,107,108,109],"P2":[21,22,23,24,25,26,27,28,29],"P1s1":[12],"T1":[130]},"witnesses":[{"P1":101,"P2":29,"P1s1":12,"T1":130},{"P1":102,"P2":28,"P1s1":12,"T1":130}]}
+one recovered [{"P1":101,"P2":29,"P1s1":12,"T1":130}]
+conflict {"status":"conflict","count":0,"witnesses":[],"domains":{"P1":[101],"P2":[29],"P1s1":[12],"T1":[131]},"conflict":[{"total":"T1","parts":["P1","P2"]}]}

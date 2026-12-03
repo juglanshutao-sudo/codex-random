@@ -1,0 +1,17 @@
+group 0000000 1
+group 0999999 1
+group 1000000 2
+group 1299999 2
+group 1300000 0
+group 1999999 0
+group 2000000 null
+registrant 0000000 2
+registrant 2499999 2
+registrant 2500000 3
+registrant 2999999 3
+registrant 3000000 0
+registrant 3999999 0
+registrant 4000000 null
+ISBN-10 X -> 9780804429573
+979 {"status":"confirmed","parts":["979","712","123","456","8"],"evidence":[{"prefix":"979","key":"7121234","interval":"7000000-7999999","length":3},{"prefix":"979-712","key":"1234560","interval":"0000000-9999999","length":3}]}
+PASS: both closed boundaries, adjacent keys, zero and missing rules, right padding, X conversion, strict scan

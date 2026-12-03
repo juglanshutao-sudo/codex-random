@@ -1,0 +1,131 @@
+{
+  "format": "chord-verdict/1",
+  "session": {
+    "mode": "default",
+    "term": 40,
+    "rules": [
+      {
+        "keys": [
+          "J",
+          "K"
+        ],
+        "action": "Esc"
+      },
+      {
+        "keys": [
+          "J",
+          "K",
+          "L"
+        ],
+        "action": "Tab"
+      }
+    ],
+    "events": [
+      {
+        "t": 100,
+        "key": "J",
+        "edge": "down"
+      },
+      {
+        "t": 130,
+        "key": "K",
+        "edge": "down"
+      },
+      {
+        "t": 171,
+        "key": "L",
+        "edge": "down"
+      },
+      {
+        "t": 260,
+        "key": "J",
+        "edge": "up"
+      },
+      {
+        "t": 265,
+        "key": "K",
+        "edge": "up"
+      },
+      {
+        "t": 270,
+        "key": "L",
+        "edge": "up"
+      }
+    ]
+  },
+  "selected": 2,
+  "output": [
+    {
+      "t": 171,
+      "key": "Esc",
+      "edge": "down",
+      "kind": "combo"
+    },
+    {
+      "t": 212,
+      "key": "L",
+      "edge": "down",
+      "kind": "key"
+    },
+    {
+      "t": 265,
+      "key": "Esc",
+      "edge": "up",
+      "kind": "combo"
+    },
+    {
+      "t": 270,
+      "key": "L",
+      "edge": "up",
+      "kind": "key"
+    }
+  ],
+  "comparison": [
+    {
+      "t": 170,
+      "output": [
+        {
+          "t": 211,
+          "key": "Tab",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 270,
+          "key": "Tab",
+          "edge": "up",
+          "kind": "combo"
+        }
+      ]
+    },
+    {
+      "t": 171,
+      "output": [
+        {
+          "t": 171,
+          "key": "Esc",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 212,
+          "key": "L",
+          "edge": "down",
+          "kind": "key"
+        },
+        {
+          "t": 265,
+          "key": "Esc",
+          "edge": "up",
+          "kind": "combo"
+        },
+        {
+          "t": 270,
+          "key": "L",
+          "edge": "up",
+          "kind": "key"
+        }
+      ]
+    }
+  ]
+}

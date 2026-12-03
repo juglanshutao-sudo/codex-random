@@ -1,0 +1,74 @@
+{
+  "format": "cord-accounts/1",
+  "title": "支绳参与的分层账",
+  "cords": {
+    "P1": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "long",
+        "count": 7
+      }
+    ],
+    "P2": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 2
+      },
+      {
+        "kind": "long",
+        "count": 9
+      }
+    ],
+    "P1s1": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "lost"
+      }
+    ],
+    "T1": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 5
+      },
+      {
+        "kind": "long",
+        "count": 8
+      }
+    ]
+  },
+  "relations": [
+    {
+      "total": "P2",
+      "parts": [
+        "P1",
+        "P1s1"
+      ]
+    },
+    {
+      "total": "T1",
+      "parts": [
+        "P2",
+        "P1",
+        "P1s1"
+      ]
+    }
+  ]
+}

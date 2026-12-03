@@ -1,0 +1,32 @@
+SYMBOL FLOOR  /  符号依赖下限校样
+
+L  old  ·  amd64  ·  tables.symbols  ·  old.refs.json
+R  next  ·  amd64  ·  tables.symbols  ·  next.refs.json
+
+实景结果  /  Observed inputs
+
+[L] complete
+  liblzma5 (>= 5.1.1alpha+20110809)  ·  来源 symbols  ·  符号 5.1.1alpha+20110809  ·  构建 —
+    usr/lib/archive/info.so → liblzma.so.5 lzma_version_string@XZ_5.0  xz.symbols:127
+    usr/lib/archive/plugin.so → liblzma.so.5 lzma_version_string@XZ_5.0  xz.symbols:127
+  zlib1g (>= 1:1.2.0)  ·  来源 symbols  ·  符号 1:1.2.0  ·  构建 —
+    usr/lib/codec/plugin.so → libz.so.1 compressBound@ZLIB_1.2.0  zlib.symbols:22
+
+[R] complete
+  liblzma5 (>= 5.4.0)  ·  来源 symbols  ·  符号 5.4.0  ·  构建 —
+    usr/lib/archive/plugin.so → liblzma.so.5 lzma_filters_free@XZ_5.4  xz.symbols:51
+  zlib1g (>= 1:1.2.0)  ·  来源 symbols  ·  符号 1:1.2.0  ·  构建 —
+    usr/lib/codec/plugin.so → libz.so.1 compressBound@ZLIB_1.2.0  zlib.symbols:22
+
+交叉回放  /  固定架构与构建输入，各换一个因素
+环境 / 快照 / 清单     已知包级下限     完整性
+L/L/L                liblzma5 (>= 5.1.1alpha+20110809), zlib1g (>= 1:1.2.0) complete
+L/L/R                liblzma5 (>= 5.4.0), zlib1g (>= 1:1.2.0) complete
+L/R/L                liblzma5 (>= 5.1.1alpha+20110809), zlib1g (>= 1:1.2.0) complete
+L/R/R                liblzma5 (>= 5.4.0), zlib1g (>= 1:1.2.0) complete
+
+逐因素变化  /  保持其余输入固定
+  manifest  L/L/L → L/L/R  liblzma5  symbol_floor 5.1.1alpha+20110809 → 5.4.0, known_floor 5.1.1alpha+20110809 → 5.4.0
+  manifest  L/R/L → L/R/R  liblzma5  symbol_floor 5.1.1alpha+20110809 → 5.4.0, known_floor 5.1.1alpha+20110809 → 5.4.0
+
+partial 表示尚有未决项，已知下限仅供核查。完整见证、包含链及各格错误可在 JSON 中查看。

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14221f"><title>借还街区 · Debt District</title>
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="game.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span>港务游戏局</div><nav><button id="archive">存档</button><button id="rules"><b aria-hidden="true">?</b> 玩法</button></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="wordmark">DEBT DISTRICT</div><h1>借还街区<span>.</span></h1></div><p><strong class="longtitle">调度港口资金，守住每一笔提款。</strong><strong class="shorttitle">沿街调度，守住提款。</strong><br><span>一款关于图、债务与承诺的单人策略游戏。</span></p></div>
+<div id="chapters" aria-label="选择关卡"></div>
+<div class="workspace">
+<section class="board"><div class="boardhead"><div><div id="leveltag" class="micro"></div><h2 id="levelname"></h2></div><div class="live"><i></i><span id="phase"></span></div></div>
+<div class="atlas" id="atlas"><div class="map-grid"></div><div class="orientation" aria-hidden="true">▲ N</div><svg id="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div id="nodes"></div></div>
+<div class="boardfoot"><span><i class="key normal"></i>可用余额</span><span><i class="key debt"></i>欠款</span><span><i class="road"></i>相邻街道</span><span id="maptotal"></span></div>
+</section>
+<aside class="console"><div class="conhead"><div class="micro">CONTROL DESK</div><h2>街区调度台</h2></div><div id="panel"></div></aside>
+</div>
+<div class="lower"><section class="ledger"><div class="sectionhead"><h2>往来流水 <small id="logorder"></small></h2><button id="audit">查看提款覆盖表 <span>↗</span></button></div><div id="log"></div></section><aside class="note"><div class="micro">FIELD NOTE</div><h3 id="notetitle"></h3><p id="notetext"></p></aside></div>
+<footer><span>港务游戏局 / 借还街区</span><span>DEBT DISTRICT</span></footer>
+</main>
+<dialog id="modal"><div class="dialoghead"><h2 id="dialogtitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogbody"></div></dialog>
+<div id="toast" role="status"></div><input type="file" id="upload" accept=".json,application/json" hidden>
+</body></html>
