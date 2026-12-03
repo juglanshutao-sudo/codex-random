@@ -19,3 +19,14 @@
 ## V2 · 定位每一次 seek
 
 独立评审在四表 24 种列序上确认查询正确，指出 V1 只能看出 seek 总数，无法识别没能延伸的游标。在同一输入实际运行 `python3 -B loom.py run examples/seek-gap.json --order g x --trace 8`，保存 [V1 原始输出](evidence/v2-before.json)。V2 在二分查找的调用点收集有界明细，再以 `--seek-trace 20` 重跑，保存 [V2 逐步证据](evidence/v2-after.json)。两版本均只返回 [0,1]；使用完整轨迹可查得 g=1 的三次追赶与最后耗尽的关系。关闭、限额截断与完整记录分别对拍，核对每层 seek 次数及跳过键数，结果行另与 SQLite 对齐。`python3 -B verify.py` 的 [8 组回归](evidence/v2-tests.txt) 全过。此版尚需手工试不同二元表序；下一步处理计划比较。历史版本校验单须在对应版本上运行。[V2 文件摘要](evidence/v2.sha256)
+
+## V3 · 精确二元计划与反例
+
+V2 已能解释变量序中的一次 seek。原基线仍要求学习者先提出完整的二元表序，每次物化后才知道某个早期中间表的行数。V3 增加 `plan` 入口，通过频数点积得到两表子集的精确基数，更大子集走仅计数的前缀树执行路径。再用子集动态规划找出所有左深序中累计中间行最少的一种。同一计数路径用于 compare，减少了逐序保存输出元组的开销。明确搜索上限、指标排除项和并列选择。
+
+- `python3 -B loom.py plan examples/skew.json` 得 [32 行的计划](evidence/v3-skew-plan.json)，也记录了 R⋈S 的 1024 行。
+- `python3 -B loom.py plan examples/greedy-trap.json` 得 [四表计划](evidence/v3-trap-plan.json)，首步较小的贪心解累计 32 行，全局最优累计 30 行。
+- `python3 -B plan_study.py` 对照四表全部 24 个表序与每步 SQLite DISTINCT；另以 n=5000 验证偏斜频数法的 25000000 / 5000 / 5000 行。大样本依据解析构造进行对照。见 [逐序记录](evidence/v3-plan-study.json)。
+- `python3 -B verify.py` [10 组通过](evidence/v3-tests.txt)，含 20 个额外随机四表数据集上所有子集的 SQLite 对拍与最优序穷举，零元、空集、重复、断开关系和 8 表上限。作者另重跑独立 V1 探针，原 24 个变量序通过。
+
+冻结校验覆盖当前代码、案例、原始实验和阶段文档。后续独立复验由评审方执行。可用 `sha256sum -c evidence/v3.sha256` 核验当前 [V3 摘要](evidence/v3.sha256)。

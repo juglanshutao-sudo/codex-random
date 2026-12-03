@@ -11,6 +11,7 @@ import unittest
 
 from baseline import binary
 from engine import execute, validate, variables
+from planner import plan
 
 ROOT = Path(__file__).resolve().parent
 
@@ -122,6 +123,46 @@ class Conformance(unittest.TestCase):
         self.assertEqual([s["rows"] for s in stages], [32, 1024, 32])
         _, _, stages = binary(t, "RTS")
         self.assertEqual([s["rows"] for s in stages], [32, 32, 32])
+
+    def test_plan_matches_all_sqlite_subset_costs_and_optimum(self):
+        rng = random.Random(1045)
+        samples = [case(("", [(), ()]), ("x", [(1,), (1,)]), ("y", [(-2,), (4,)]), ("z", [])),
+                   case(("", [])), case(("x", [(1,)]), ("x", [(2,)]))]
+        for filename in ("greedy-trap", "skew", "sparse"):
+            samples.append(validate(json.loads((ROOT / f"examples/{filename}.json").read_text())))
+        for _ in range(20):
+            spec = []
+            for _ in range(4):
+                cols = rng.sample(list("xyz"), rng.randint(1, 3))
+                rows = [tuple(rng.randint(-1, 2) for _ in cols) for _ in range(rng.randint(0, 8))]
+                spec.append((cols, rows))
+            samples.append(case(*spec))
+        for tables in samples:
+            result = plan(tables)
+            costs = {}
+            for size in range(2, len(tables)):
+                for group in itertools.combinations(tables, size):
+                    costs[frozenset(t.name for t in group)] = len(oracle(group, variables(group)))
+            actual = {frozenset(s["tables"]): s["rows"] for s in result["subsets"]}
+            self.assertEqual(actual, costs)
+            options = [(sum(costs[frozenset(p[:i])] for i in range(2, len(p))), p)
+                       for p in itertools.permutations(t.name for t in tables)]
+            self.assertEqual((result["intermediate_total"], tuple(result["plan"])), min(options))
+            _, _, stages = binary(tables, result["plan"])
+            self.assertEqual(result["intermediate_rows"], [s["rows"] for s in stages[1:-1]])
+            counted = execute(tables, variables(tables), collect_rows=False)
+            self.assertEqual(counted["rows"], [])
+            self.assertEqual(counted["row_count"], len(oracle(tables, variables(tables))))
+
+    def test_plan_limit_and_greedy_trap(self):
+        t = validate(json.loads((ROOT / "examples/greedy-trap.json").read_text()))
+        chosen = plan(t)
+        self.assertEqual(chosen["intermediate_total"], 30)
+        _, _, greedy = binary(t, "TUSR")
+        self.assertEqual([s["rows"] for s in greedy[1:-1]], [7, 25])
+        self.assertEqual(chosen["intermediate_rows"], [12, 18])
+        with self.assertRaisesRegex(ValueError, "at most 7"):
+            plan(case(*[("x", []) for _ in range(8)]))
 
     def test_input_validation(self):
         def table(columns, rows):

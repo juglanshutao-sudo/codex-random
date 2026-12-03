@@ -109,7 +109,7 @@ def leapfrog(cursors, counts, prefix, events, limit):
         cursor = (cursor + 1) % len(cursors)
 
 
-def execute(tables, order, trace_limit=0, seek_limit=0):
+def execute(tables, order, trace_limit=0, seek_limit=0, *, collect_rows=True):
     check_order(order, variables(tables), "variable order")
     if min(trace_limit, seek_limit) < 0:
         raise ValueError("trace limit must be nonnegative")
@@ -121,10 +121,13 @@ def execute(tables, order, trace_limit=0, seek_limit=0):
         for col, active in zip(order, participants)
     ]
     rows, prefixes, seeks = [], [], []
+    row_count = 0
     # A nullary relation has no trie layer on which to enforce its truth value.
     possible = all(t.columns or t.rows for t in tables)
     if possible and not order:
-        rows.append(())
+        row_count = 1
+        if collect_rows:
+            rows.append(())
     elif possible:
         def frame(depth, nodes):
             cursors = [(tables[i].name, nodes[i].keys) for i in participants[depth]]
@@ -143,11 +146,12 @@ def execute(tables, order, trace_limit=0, seek_limit=0):
                 if prefix:
                     prefix.pop()
                 continue
-            path = (*prefix, key)
             if len(prefixes) < trace_limit:
-                prefixes.append(path)
+                prefixes.append((*prefix, key))
             if depth == len(order) - 1:
-                rows.append(path)
+                row_count += 1
+                if collect_rows:
+                    rows.append((*prefix, key))
                 continue
             # Parent iterators stay on their matched key until this child exhausts.
             # A table omitting this variable retains its previous node.
@@ -156,6 +160,6 @@ def execute(tables, order, trace_limit=0, seek_limit=0):
                 children[index] = nodes[index].children[key]
             prefix.append(key)
             stack.append(frame(depth + 1, children))
-    return {"order": tuple(order), "rows": rows, "build": build_stats, "levels": levels,
+    return {"order": tuple(order), "rows": rows, "row_count": row_count, "build": build_stats, "levels": levels,
             "seek_events": seeks, "unrecorded_seeks": sum(s["seeks"] for s in levels) - len(seeks),
             "hit_prefixes": prefixes, "unrecorded_hits": sum(s["hits"] for s in levels) - len(prefixes)}
