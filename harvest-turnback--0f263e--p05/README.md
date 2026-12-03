@@ -74,6 +74,10 @@ python3 recover.py reopened/journal.json --as-of 2026-09-09T10:13:00Z --reply de
 
 [下载本次真实 Zenodo 恢复包](demo/zenodo/advanced-recovery.zip) · [单步增量交接实录](evidence/v3-live-transfer.json)
 
+Zenodo 也会通过 HTTP 422 返回合法 OAI 空窗。联网命令会记录 HTTP 状态，并核对 XML 的 OAI 命名空间、UTC 时间、端点、请求回显和错误类型。初始列表仅接受 noRecordsMatch，续页仅接受 badResumptionToken；这两种结果可以通过正常 HTTP 响应、HTTP 400 或 HTTP 422 传递。鉴权、限流、代理页及 5xx 会停止操作。capture 保留先前取得的有效页，recover 仅在此次证据校验通过后发布新 ZIP。
+
+[下载经过 HTTP 200 和 422 两步恢复的真实 ZIP](demo/zenodo/empty-recovery.zip) · [对应请求、原始响应哈希和水位](evidence/v4-zenodo.json)
+
 ## 读回执
 
 - `windows[].pages` 给出原始页号、尝试号、响应字节 SHA-256、行数和服务器提供的令牌属性。`coverage_commit` 需要由核对过的同一请求链闭合，并且整个请求时窗在第一次响应时已过去。

@@ -3,8 +3,8 @@
   "project_id": "20261202-0f263ef70aef-P05",
   "batch_id": "20261202-0f263ef70aef",
   "category": "C",
-  "status": "v3-frozen-awaiting-independent-recheck",
-  "version": "3.0",
+  "status": "v4-frozen-awaiting-independent-recheck",
+  "version": "4.0",
   "summary": "从 OAI-PMH 原始响应与实际请求日志，恢复可核查的覆盖水位、重放请求、删除与冲突记录。",
   "core_mechanism": "绑定仓库、格式和集合，通过不透明令牌串接有界时窗；在闭合尝试中提交水位并保留所有观察版本的页来源。",
   "keywords": [
@@ -28,6 +28,9 @@
     "evidence/v2-review-replay.txt",
     "evidence/v3-tests.txt",
     "evidence/v3-live-transfer.json",
-    "demo/zenodo/advanced-recovery.zip"
+    "demo/zenodo/advanced-recovery.zip",
+    "evidence/v4-zenodo.json",
+    "evidence/v4-tests.txt",
+    "demo/zenodo/empty-recovery.zip"
   ]
 }

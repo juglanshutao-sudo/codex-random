@@ -57,13 +57,14 @@ def recover(manifest, destination, reply=None, observed_url=None, clock=None, ne
         expected_url = before['next_request']
         require(expected_url, 'window is complete; supply --next-until to open its inclusive successor')
         base = before['repository']['baseURL']
+        http_status = None
         if reply:
             require(request_params(base, observed_url) == request_params(base, expected_url),
                     'the recorded GET differs from the proposed recovery request')
         else:
             observed_url = expected_url
             reply = Path(temp) / 'incoming.xml'
-            get(observed_url, reply)
+            http_status = get(observed_url, reply, list_base=base)
         retained = store_xml(stage, reply)
         _, digest, response_time = source(stage / retained)
         last = before['windows'][-1]
@@ -72,7 +73,10 @@ def recover(manifest, destination, reply=None, observed_url=None, clock=None, ne
             reason = 'advance'
         else:
             reason = last['state']
-        spec['windows'][-1]['pages'].append({'url':observed_url, 'response':retained})
+        entry = {'url':observed_url, 'response':retained}
+        if http_status is not None:
+            entry['http_status'] = http_status
+        spec['windows'][-1]['pages'].append(entry)
         save_json(journal, spec)
         after = audit(journal, max(decision_time, response_time))
         save_json(stage / 'receipt.json', after)

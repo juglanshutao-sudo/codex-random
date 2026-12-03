@@ -4,17 +4,30 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
-from turnback import OAI, identify, initial, request_url
+from turnback import OAI, identify, initial, parse_source, request_params, request_url, validate_list_envelope
 
 
-def get(url, path):
+def get(url, path, list_base=None):
     request = Request(url, headers={'User-Agent': 'HarvestTurnback/1.0 OAI-PMH selective acquisition'})
-    with urlopen(request, timeout=45) as response:
+    try:
+        response = urlopen(request, timeout=45)
+    except HTTPError as exc:
+        if list_base is None or exc.code not in (400, 422):
+            exc.close()
+            raise
+        # Some repositories return a usable OAI protocol error through HTTP 4xx.
+        response = exc
+    with response:
+        status = response.status
         data = response.read()
+    root, _, _ = parse_source(data)
+    if list_base is not None:
+        validate_list_envelope(root, list_base, request_params(list_base, url), status)
     path.write_bytes(data)
+    return status
 
 
 def main():
@@ -52,8 +65,8 @@ def main():
         for n in range(1, args.pages + 1):
             url = request_url(repo['baseURL'], params)
             page = args.directory / f'page-{n}.xml'
-            get(url, page)
-            window['pages'].append({'url':url, 'response':page.name})
+            status = get(url, page, list_base=repo['baseURL'])
+            window['pages'].append({'url':url, 'response':page.name, 'http_status':status})
             save()
             root = ET.parse(page).getroot()
             token = root.find(OAI+'ListRecords/'+OAI+'resumptionToken')

@@ -50,13 +50,42 @@ def field(elem, tag):
     return value
 
 
-def source(path):
-    raw = path.read_bytes()
+def parse_source(raw):
     root = ET.fromstring(raw)
     require(root.tag == OAI + 'OAI-PMH', 'incorrect OAI namespace or root')
     response_date = field(root, 'responseDate')
     require(stamp(response_date) == SECOND, 'responseDate needs seconds')
     return root, sha256(raw).hexdigest(), response_date
+
+
+def source(path):
+    return parse_source(path.read_bytes())
+
+
+def validate_list_envelope(root, base, params, http_status=None):
+    """Verify the OAI error in its actual request and transport context."""
+    errors = root.findall(OAI + 'error')
+    echo = one(root, 'request')
+    require(echo.text == base, 'response echoes another repository')
+    require(echo.attrib == params or (errors and not echo.attrib), 'response arguments differ from request')
+    if http_status is not None:
+        require(type(http_status) is int and (200 <= http_status < 300 or http_status in (400, 422)),
+                f'unsupported HTTP status {http_status!r}')
+        require(http_status < 300 or errors, 'HTTP error response lacks an OAI protocol error')
+    if errors:
+        allowed = ['responseDate', 'request', 'error']
+        require([node.tag for node in root] == [OAI + tag for tag in allowed],
+                'invalid OAI error envelope or mixed success and error')
+        error = errors[0]
+        require(set(error.attrib) == {'code'} and not len(error), 'invalid protocol error element')
+        code = error.get('code')
+        expected = 'badResumptionToken' if 'resumptionToken' in params else 'noRecordsMatch'
+        require(params.get('verb') == 'ListRecords' and code == expected,
+                f'unresolved protocol error {code!r} for this request')
+        return code
+    require([node.tag for node in root] == [OAI + tag for tag in ('responseDate', 'request', 'ListRecords')],
+            'invalid ListRecords envelope')
+    return None
 
 
 def identify(path):
@@ -144,6 +173,7 @@ def process_window(folder, scope, repo, window, number, as_of, observations):
         try:
             params = request_params(base, entry['url'])
             root, digest, response_date = source(folder / entry['response'])
+            code = validate_list_envelope(root, base, params, entry.get('http_status'))
             signature = (tuple(sorted(params.items())), digest)
             if signature in seen and not (state == 'restart' and params == start):
                 pages.append(dict(ref, outcome='duplicate-page', sha256=digest))
@@ -161,24 +191,18 @@ def process_window(folder, scope, repo, window, number, as_of, observations):
                 seen, tokens = set(), set()
                 expiry, first_date, expected = None, None, start
             require(expected is not None and params == expected, 'request does not match expected chain')
-            echo = one(root, 'request')
-            require(echo.text == base, 'response echoes another repository')
-            errors = root.findall(OAI + 'error')
-            require(echo.attrib == params or (errors and not echo.attrib), 'response arguments differ from request')
             if not first_date:
                 first_date = response_date
             page = dict(ref, sha256=digest, response_date=response_date)
             seen.add(signature)
-            if errors:
-                require(one(root, 'ListRecords', optional=True) is None, 'mixed success and error')
-                codes = [e.get('code') for e in errors]
-                page['errors'] = codes
-                if codes == ['noRecordsMatch'] and params == start:
+            if 'http_status' in entry:
+                page['http_status'] = entry['http_status']
+            if code:
+                page['errors'] = [code]
+                if code == 'noRecordsMatch':
                     state, expected = 'empty', None
-                elif codes == ['badResumptionToken'] and 'resumptionToken' in params:
-                    state, expected = 'restart', start
                 else:
-                    raise InputError(f'unresolved protocol error {codes}')
+                    state, expected = 'restart', start
             else:
                 listing = one(root, 'ListRecords')
                 records = listing.findall(OAI + 'record')
