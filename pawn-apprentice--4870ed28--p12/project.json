@@ -1,0 +1,18 @@
+{
+  "project_id": "20261202-4870ed28-P12",
+  "batch_id": "20261202-4870ed28",
+  "slot": "P12",
+  "category": "B",
+  "owner": "/root/p12",
+  "name": "卒徒",
+  "title": "卒徒 · 六卒棋学习机",
+  "summary": "与火柴盒学徒对弈，在失败后查看一颗珠子被剔除的过程，对照精确博弈解，再用同一训练种子重赛。",
+  "version": "V1",
+  "status": "V1 可玩并完成桌面与触屏实测，已交独立审查",
+  "run": "node examples/demo.mjs",
+  "demo": "index.html",
+  "play": "python3 -m http.server 8012 --bind 127.0.0.1",
+  "test": "node tests/core.mjs",
+  "browser_test": "python3 tests/browser.py",
+  "evidence": ["evidence/seed-1962.json", "evidence/browser.json", "evidence/core.txt", "evidence/desktop-box.png", "evidence/phone-box.png"]
+}
