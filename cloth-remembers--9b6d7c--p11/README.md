@@ -13,6 +13,10 @@
 
 单幅为 2016 × 1536 像素，纸幅 168 × 128 毫米。四向图里同一条压痕可以在光下凸起，也可以把暗部藏在另一侧。上下左右在四张观察中固定。英文 West / East / North / South 指从纸的左、右、上、下照过来。默认展示印样用左上光。
 
+## 裁切前的两项检查
+
+[核算手里的两张纸能否套准](docs/registration.md)可查三幅共同容许区，或代入量得的平移与打印比例。[试压裁模](trial/05-contact-faces.pdf)将同一碗底弧段做成十八处可控偏位。配套[压力与回弹记录页](trial/press-record.pdf)可分别记录三张新纸。默认数字试条的三列分别偏移 0、0.20、0.40 毫米，第三列位于发生几何碰边的一侧。[试压步骤与可调参数](docs/physical-trial.md)
+
 ## 在桌上压一张
 
 1. 取试条 PDF。每页用 A4 单面、实际大小 100% 打印两份。每页左下方标尺应用直尺量得 50 毫米。默认纸厚 0.20 毫米。未知纸厚时量十张叠起来的厚度再除以十。  
@@ -34,6 +38,9 @@ python evidence/v0/probe.py
 python src/edition.py
 python src/check.py
 python src/test_inputs.py
+python src/registration.py
+python src/press_trial.py
+python src/test_trials.py
 ```
 
 另一张纸、另一种纸幅可独立出样：

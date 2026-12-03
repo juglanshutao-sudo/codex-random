@@ -106,6 +106,35 @@ def study(kits,report):
                         grid.writerow([idx,dx,dy,scale,round(displacement,5),safe,'|'.join(fails),round(sum(fails.values()),6)])
 
 
+def draw_region(kits,path):
+    # One conservative region valid for all three prints, about the A4 centre.
+    margin=min(p.margin for _,p in kits)
+    radius=max(p.radius for _,p in kits)
+    def xx(scale):
+        return 92+530*scale/.5
+    def yy(shift):
+        return 380-260*shift/.4
+    w=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500">',
+       '<rect width="700" height="500" fill="#f3f0e6"/>',
+       '<g font-family="sans-serif" fill="#29382f">',
+       '<text x="54" y="49" font-size="26">Registering the three evenings</text>',
+       '<text x="55" y="79" font-size="14">Lid relative to bed, after aligning the A4 centre</text>',
+       f'<polygon points="{xx(0)},{yy(0)} {xx(100*margin/radius)},{yy(0)} {xx(0)},{yy(margin)}" fill="#a4b5a1"/>']
+    for v in range(6):
+        x=xx(v/10)
+        w += [f'<path d="M{x} 110 V380" stroke="#c9c9ba"/>',
+              f'<text x="{x}" y="404" text-anchor="middle" font-size="13">{v/10:.1f}</text>']
+    for v in range(5):
+        y=yy(v/10)
+        w += [f'<path d="M92 {y} H622" stroke="#c9c9ba"/>',
+              f'<text x="74" y="{y+4}" text-anchor="end" font-size="13">{v/10:.1f}</text>']
+    w+=['<text x="92" y="102" font-size="13">Centre offset, mm</text>',
+        '<text x="352" y="436" text-anchor="middle" font-size="14">Absolute difference in lid scale, percentage points</text>',
+        '<text x="55" y="472" font-size="14">Green interior: all outlines fit. Outside it, test the measured transform.</text>',
+        '</g></svg>']
+    path.write_text('\n'.join(w)+'\n')
+
+
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--source',type=Path,default=Path('input/nights.json'))
@@ -122,6 +151,7 @@ def main():
     kits=[(w['id'],Pair(args.plates/f'{w["id"]}-pair.pdf',w['strokes'])) for w in works]
     if args.offset is None:
         study(kits,args.report)
+        draw_region(kits,args.report/'registration-region.svg')
         print('18 axial thresholds and 81 combined trials measured.')
     else:
         for idx,pair in kits:
