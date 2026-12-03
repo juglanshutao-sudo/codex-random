@@ -89,7 +89,7 @@
       }
       const inside=p.color<0;
       const mark=['<circle r="3.4"/>','<path d="m0 -4.1 4.2 7.4h-8.4z"/>','<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>'][c];
-      svg+='<g '+tr+' role="img" aria-label="'+p.label+' '+names[c]+'">'+(last?'<circle r="15" fill="none" stroke="#f6e8bd" stroke-width="1.5"/>':'')+'<circle r="'+(inside?11:9.5)+'" fill="'+fills[c]+'" stroke="#153a31" stroke-width="2"/><g fill="#284335">'+mark+'</g>'+(inside?'<text class="coord" y="24">'+p.label+'</text>':'')+'</g>';
+      svg+='<g '+tr+' role="img" aria-label="'+p.label+' '+names[c]+'">'+(last?'<circle class="last-ring" r="15" fill="none" stroke="#f6e8bd" stroke-width="1.5"/>':'')+'<circle class="stone" r="'+(inside?11:9.5)+'" fill="'+fills[c]+'" stroke="#153a31" stroke-width="2"/><g class="stone-mark" fill="#284335">'+mark+'</g>'+(inside?'<text class="coord" y="24">'+p.label+'</text>':'')+'</g>';
     });
     $("board").innerHTML=svg;
   }
@@ -119,13 +119,64 @@
     const fmt=n=>n>0?"+"+n:String(n);
     dialog("求解提示",'<p class="analysis"><b>'+label(a.k)+' · '+desc+'</b></p><p>'+ (analysis.exact?'已搜索至终局。双方按最优行动，当前提案方的终局分差为 <b>'+fmt(result)+'</b>。':'已搜索后续 '+analysis.horizon+' 手。该窗口结束时，提案方预计分差为 <b>'+fmt(result)+'</b>。')+'</p><p>剩余 '+(state.g.inner.length-state.moves.length)+' 个空点。'+(analysis.exact?'此局面采用精确逆推。':'超过 6 个空点时，电脑采用两手有限搜索。')+'</p>');
   }
+  function reviewTurn(n){
+    const before=G.load(G.record(state,mode),n-1), played=state.moves[n-1];
+    const {actions,horizon,exact}=G.analyze(before), p=(n-1)%2, k=played.k;
+    const choices=actions.filter(a=>a.k===k).sort((a,b)=>Number(a.seal)-Number(b.seal) || a.offer.join().localeCompare(b.offer.join()));
+    const matching=choices.find(a=>a.seal===played.seal && a.offer.every(c=>played.offer.includes(c)));
+    const gap=before.scores[p]-before.scores[1-p], signed=v=>v>0?"+"+v:String(v);
+    const offerName=a=>(a.seal?"封印 ":"提 ")+a.offer.map(c=>names[c]).join("、");
+    dialog("第 "+n+" 手 · 策略复盘",body=>{
+      body.innerHTML='<p><b>'+player(p)+' 在 '+label(k)+'</b>。实战'+offerName(played)+'，落下'+names[played.color]+'。下列分差均为该提案方得分减对方得分。</p><label class="formrow">比较提案<select id="branchOffer"></select></label><div id="branchReplies"></div><div id="branchTrace"></div>';
+      const select=$("branchOffer");
+      for(const [i,a] of choices.entries()){
+        const opt=document.createElement("option");
+        opt.value=i;opt.textContent=offerName(a)+(a===matching?" · 实战提案":"");select.append(opt);
+      }
+      select.value=choices.indexOf(matching);
+      function showBranch(){
+        const a=choices[Number(select.value)], replies=$("branchReplies");
+        replies.replaceChildren();
+        const caption=document.createElement("p");
+        caption.textContent=exact?"精确搜索至终局。点落色查看一种最优续着。":"有限搜索 "+horizon+" 手。点落色查看这段变化。";
+        replies.append(caption);
+        function trace(color){
+          const branch=G.variation(before,a,color,horizon), at=a.offer.indexOf(color);
+          replies.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.c)===color)));
+          const title=(exact?"终局":"窗口结束")+" A "+branch.scores[0]+" / B "+branch.scores[1]+"，提案方分差 "+signed(gap+a.replies[at]);
+          const ledger=branch.line.map((m,j)=>'<li><b>'+((n-1+j)%2?"B":"A")+' · '+label(m.k)+'</b>　'+offerName(m)+(m.seal?"":" → "+names[m.color])+'　+'+m.gain+' 分</li>').join("");
+          $("branchTrace").innerHTML='<h3>'+title+'</h3><ol start="'+n+'">'+ledger+'</ol>';
+        }
+        a.offer.forEach((c,i)=>{
+          const gain=G.gainFaces(before.g,before.board,k,c).length;
+          const note=a===matching && c===played.color?" · 实战落色":"";
+          const el=btn(replies,token(c)+names[c]+'　当手 +'+gain+'　'+(exact?"终局":"窗口")+' '+signed(gap+a.replies[i])+note,()=>trace(c),"branch-choice",true);
+          el.dataset.c=c;
+        });
+        trace(a===matching?played.color:a.offer[a.replies.indexOf(Math.min(...a.replies))]);
+      }
+      select.onchange=showBranch;showBranch();
+    });
+  }
+  function paper(x){
+    const short=["红","黄","蓝"], n=x.moves.length, total=x.g.inner.length;
+    $("paperTitle").textContent=x.g.n+" 段纸上棋谱 · 已落 "+n+" / "+total+" 手";
+    $("paperPlayers").innerHTML=[0,1].map(p=>'<div><b>玩家 '+(p?"B":"A")+'</b>　签名 __________　'+(x.seals[p]?"□ 可用":"☒ 已用")+'封印<br>当前 '+x.scores[p]+' 分　　终局得分 ______</div>').join("");
+    const rows=Array.from({length:total},(_,i)=>{
+      const m=x.moves[i], cells=m?[label(m.k),(m.seal?"封":"")+m.offer.map(c=>short[c]).join(""),short[m.color],String(m.faces.length)]:["","","",""];
+      return '<tr><th>'+String(i+1).padStart(2,"0")+' '+(i%2?"B":"A")+'</th>'+cells.map(v=>'<td>'+v+'</td>').join("")+'</tr>';
+    });
+    const split=Math.ceil(total/2);
+    $("paperMoves").innerHTML=[rows.slice(0,split),rows.slice(split)].map(part=>'<table><thead><tr><th>手 / 方</th><th>点位</th><th>提案</th><th>落色</th><th>得分</th></tr></thead><tbody>'+part.join("")+'</tbody></table>').join("");
+  }
+  $("print").onclick=()=>window.print();
   function render(){
     clearTimeout(timer);const generation=++epoch;
     const live=replay===null,x=live?state:G.load(G.record(state,mode),replay);
     const n=x.moves.length,total=x.g.inner.length,p=n%2,done=n===total,waiting=isCPU();
     $("mode").textContent=live?(mode==="cpu"?"人机对弈":"同屏双人"):"棋谱回放";
     $("gridcap").textContent="N = 0"+x.g.n+"  /  "+total+" 手";
-    board(x,live);
+    board(x,live);paper(x);
     for(let i=0;i<2;i++) $("score"+i).innerHTML='<b>'+player(i)+(mode==="cpu"&&i===1?' · 电脑':'')+'</b><small>'+(x.seals[i]?'◇ 封印可用':'× 已用封印')+'</small><strong>'+String(x.scores[i]).padStart(2,"0")+'</strong>';
     const c=$("controls");c.replaceChildren();
     const turn=(tag,title,tip)=>{$("turnTag").textContent=tag;$("turnTitle").textContent=title;$("instruct").textContent=tip;};
@@ -135,6 +186,7 @@
       turn("棋谱回放",m?'第 '+n+' 手 · '+label(m.k):"起始棋盘",m?player(1-p)+(m.seal?' 用封印指定 ':' 提 '+m.offer.map(c=>names[c]).join('、')+'，对手选 ')+names[m.color]+'。新增 '+m.faces.length+' 面。':"从第 1 手开始查看每次提案、落色和计分。");
       btn(c,"← 上一手",()=>{replay--;render();}).disabled=n===0;
       btn(c,"下一手 →",()=>{replay++;render();}).disabled=n===state.moves.length;
+      if(n>0) btn(c,"策略复盘",()=>reviewTurn(n),"textbtn");
       btn(c,"返回对局",()=>{replay=null;render();},"textbtn");
     } else if(done) {
       turn("终局结算",player(x.scores[0]>x.scores[1]?0:1)+" 获胜",x.scores[0]+" 比 "+x.scores[1]+"，本局共收取 "+(x.scores[0]+x.scores[1])+" 个三色面的通行税。");

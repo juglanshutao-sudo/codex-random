@@ -102,7 +102,27 @@
     actions.sort((a,b)=>b.score-a.score || Number(a.seal)-Number(b.seal) || a.k-b.k);
     return {actions,horizon,exact:horizon===empties.length,states:cache.size};
   }
-  const api={geometry,setup,gainFaces,apply,record,load,analyze,pairs,colors};
+  // Play out the evaluated branch for the same number of turns as the root
+  // search. In a truncated search, extending the horizon mid-line would
+  // produce a different score from the one shown for the branch.
+  function variation(s,first,color,depth){
+    const x=load(record(s,"local"));
+    const originalPlayer=x.moves.length%2;
+    const line=[];
+    let action=first, chosen=color;
+    for(let left=depth;left>0;left--){
+      apply(x,{k:action.k,offer:action.offer,seal:action.seal,color:chosen});
+      const m=x.moves.at(-1);
+      line.push({k:m.k,seal:m.seal,offer:m.offer,color:m.color,gain:m.faces.length});
+      if(left>1){
+        action=analyze(x,left-1).actions[0];
+        if(!action) break;
+        chosen=action.offer[action.replies.indexOf(Math.min(...action.replies))];
+      }
+    }
+    return {line,scores:x.scores,margin:x.scores[originalPlayer]-x.scores[1-originalPlayer]};
+  }
+  const api={geometry,setup,gainFaces,apply,record,load,analyze,variation,pairs,colors};
   if(typeof module!=="undefined" && module.exports) module.exports=api;
   else globalThis.Toll=api;
 })();

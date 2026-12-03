@@ -28,8 +28,14 @@
       <section class="record"><div class="heading"><h2>落子记录</h2><button id="replay">回放棋谱 →</button></div><div id="history"></div></section>
     </aside>
   </div>
-  <footer><span>每个新增三色面归提案方，计 1 分。</span><div><button id="save">导出棋谱</button><button id="open">读入棋谱</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer>
-  <section class="print-rules"><h2>桌面玩法</h2><p>打印空白开局，每人领取一枚封印标记。轮到提案方时，指出一个空内点并报两色，对手从中选一色。可用实心圆、三角或方块记录朱红、金黄或靛蓝。每局每人可勾掉自己的一枚封印，直接指定颜色。</p><p>每个新出现、三角各有一色的单位面写上提案方 A 或 B，每面收 1 分。交换角色，填满后数各自的面，总分高者赢。</p><p>玩家 A　□ 封印　　得分 ______　　玩家 B　□ 封印　　得分 ______</p></section>
+  <footer><span>每个新增三色面归提案方，计 1 分。</span><div><button id="print">打印纸样</button><button id="save">导出棋谱</button><button id="open">读入棋谱</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer>
+  <section class="print-rules" aria-label="纸上棋谱">
+    <h2 id="paperTitle"></h2>
+    <p><b>● 朱红　▲ 金黄　■ 靛蓝</b>　用黑笔在空圈内画一种形状。每手选点、提两色，答方定色。也可消耗自己的一枚封印直接定色。每个新三色单位面写上提案方 A 或 B，各得 1 分。填满后总分高者胜。</p>
+    <div id="paperPlayers"></div>
+    <p class="sheet-help">按手次从左栏往右栏记。提案栏填两色简称；使用封印时写「封」及指定色。</p>
+    <div id="paperMoves"></div>
+  </section>
   <p id="notice" role="status"></p>
 </main>
 <dialog id="dialog"><div class="dhead"><h2 id="dtitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dbody"></div></dialog>

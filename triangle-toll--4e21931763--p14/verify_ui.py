@@ -44,11 +44,14 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHTTP, directory=ROOT)) a
         pg.locator(f"[data-k='{k}']").click()
         if len(offer) == 1:
             pg.get_by_text("改用封印", exact=False).click()
+            if i == 2:
+                pg.locator(".turn").screenshot(path=out / "seal.png")
         else:
             pg.locator("#controls .option").nth(pairs.index(offer)).click()
             if i == 0:
                 pg.reload()
                 expect(pg.locator("#turnTag")).to_have_text("玩家 B 定色")
+                pg.locator(".turn").screenshot(path=out / "answer.png")
         pg.locator("#controls .option").nth(offer.index(color) if len(offer) == 2 else color).click()
         if i == 3:
             pg.locator("[data-k='12']").click()
