@@ -22,3 +22,8 @@
 ## 范围
 
 精确定义筛选的输入条件及输出位置。只将同一产品和供应商、同币种、同价格类型/限定条件、同日同国生效的不同数值标成“潜在重叠，待核对”。数量价、折扣规则、未知地区码、销售渠道限制、币种缺失、未估价等要保留原始信息并明确待核。销售权、市场状态和库存会影响能否成交，本工具给出的是报价候选，不是可售性决策。离线运行不换汇，不改写源文件、推送零售平台或同步增量消息。建议使用自主编写的最小样例；不拷贝有版权的第三方文件。
+
+## 实现复核采用的规则
+
+- 05 是删除已有产品记录的通知。删除快照保留通知而不产生报价。06 类供应商标识为 GLN，01 属于自定义方案，应保留命名域。程序只对这两类有明确依据的标识跨来源关联；单次查询不验证 GS1 名录中的登记主体。[删除通知](https://ns.editeur.org/onix/en/1/05) · [供应商标识](https://ns.editeur.org/onix/en/92) · [GS1 校验位](https://www.gs1.org/services/check-digit-calculator)
+- Metabooks 用订购 50 册说明最低订购量，还区分暂定价格。项目把购买数量作为查询参数，暂定和未知状态移交复核。EDItEUR 区分增值税、销售税与环保税，项目保留原始税项，不推算税款。[Metabooks 指南](https://metabooks.com/es/ayuda/ayuda-metabooks/recommendations-for-metabooks-onix-english-only/price) · [价格状态](https://ns.editeur.org/onix/en/61) · [税种](https://ns.editeur.org/onix/en/171)

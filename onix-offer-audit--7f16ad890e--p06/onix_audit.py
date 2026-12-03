@@ -76,14 +76,16 @@ SHORT = dict(zip(
     'IDValue ProductAvailability UnpricedItemType NotificationType'.split()
 ))
 SHORT.update({tag.lower(): tag for tag in COMPOSITES})
-SHORT['ONIXmessage'] = 'ONIXMessage'
+SHORT.update({'ONIXmessage': 'ONIXMessage', 'j263': 'MinimumOrderQuantity', 'j266': 'PriceStatus',
+              'x470': 'TaxType', 'x471': 'TaxRateCode', 'x472': 'TaxRatePercent',
+              'x473': 'TaxableAmount', 'x474': 'TaxAmount'})
 MAX_SIZE = 16 * 1024 * 1024
 RETAIL_TYPES = {'01', '02', '03', '04'}
 SUPPORTED_QUALIFIERS = {'', '05', '08'}
 BASIC_PRICE_FIELDS = {
     'PriceAmount', 'CurrencyCode', 'PriceType', 'PriceQualifier', 'Territory', 'PriceDate',
     'Tax', 'PriceStatus', 'PrintedOnProduct', 'PositionOnProduct', 'PriceIdentifier',
-    'j266', 'x301', 'x313', 'priceidentifier',
+    'MinimumOrderQuantity', 'x301', 'x313', 'priceidentifier',
 }
 
 
@@ -124,6 +126,16 @@ def rule(name, state, detail, source):
     return dict(rule=name, state=state, detail=detail, source=source)
 
 
+def fields_at(node, paths):
+    """Return literal leaves so a partner can locate and inspect an unmodeled declaration."""
+    return [dict(source=paths[leaf], value=(leaf.text or '').strip(), attributes=dict(leaf.attrib))
+            for leaf in node.iter() if len(leaf) == 0]
+
+
+def evidenced_rule(name, state, note, node, paths):
+    return dict(rule(name, state, note, paths[node]), fields=fields_at(node, paths))
+
+
 def territory_rule(node, name, country, paths):
     t = node.find('Territory')
     if t is None:
@@ -138,7 +150,9 @@ def market_rules(product, block, country, paths):
         results = [territory_rule(m, 'market territory', country, paths) for m in markets]
         for m, item in zip(markets, results):
             if m.find('SalesRestriction') is not None and item['state'] == 'included':
-                item.update(state='review', detail=item['detail'] + ' (sales restriction)')
+                item.update(state='review', detail=item['detail'] + ' (sales restriction)',
+                            fields=[field for restriction in m.findall('SalesRestriction')
+                                    for field in fields_at(restriction, paths)])
     else:
         # A missing market inherits the sales-rights territory. Complex rights need a partner review.
         rights = product.findall('PublishingDetail/SalesRights')
@@ -146,8 +160,12 @@ def market_rules(product, block, country, paths):
         if (not rights or publishing.find('ROWSalesRightsType') is not None or
                 any(value(r, 'SalesRightsType') not in {'01', '02'} or
                     set(child.tag for child in r) - {'SalesRightsType', 'Territory'} for r in rights)):
-            return [rule('market', 'review', 'implicit market; missing or complex sales-rights territory',
-                         paths[block])]
+            reasons = [] if publishing is None else [
+                field for declaration in [*rights, *publishing.findall('ROWSalesRightsType')]
+                for field in fields_at(declaration, paths)
+            ]
+            return [dict(rule('market', 'review', 'implicit market; missing or complex sales-rights territory',
+                              paths[block]), fields=reasons)]
         results = [territory_rule(r, 'implicit market from sales rights', country, paths) for r in rights]
     states = {r['state'] for r in results}
     aggregate = 'included' if 'included' in states else ('review' if 'review' in states else 'excluded')
@@ -161,27 +179,137 @@ def supplier_information(detail):
     name = value(supplier, 'SupplierName')
     ids = [] if supplier is None else [
         (value(i, 'SupplierIDType'), value(i, 'IDTypeName'), value(i, 'IDValue'))
-        for i in supplier.findall('SupplierIdentifier') if value(i, 'IDValue')
+        for i in supplier.findall('SupplierIdentifier')
     ]
-    identity = tuple(sorted(ids)) if ids else name.casefold()
-    return name, ids, (value(supplier, 'SupplierRole'), identity)
+    return name, ids, value(supplier, 'SupplierRole')
 
 
-def audit_price(price, detail, paths, common, market, header, country, day, currency_filter, supplier_filter):
-    name, ids, identity = supplier_information(detail)
+def valid_gln(code):
+    return bool(re.fullmatch('[0-9]{13}', code)) and sum(
+        int(digit) * (1 if pos % 2 == 0 else 3) for pos, digit in enumerate(code)
+    ) % 10 == 0
+
+
+def identify_suppliers(product, paths):
+    """Link same-role suppliers via GLN or a named proprietary scheme in this product only."""
+    details = product.findall('ProductSupply/SupplyDetail')
+    by_alias = defaultdict(list)
+    tokens, problems = {}, {}
+    for detail in details:
+        name, ids, role = supplier_information(detail)
+        aliases = set()
+        errors = set()
+        if len(detail.findall('Supplier')) != 1 or not role or not (name or ids):
+            errors.add('missing or ambiguous supplier declaration')
+        for scheme, label, code in ids:
+            if not (scheme and code):
+                errors.add('incomplete supplier identifier')
+            elif scheme == '06':
+                if valid_gln(code):
+                    aliases.add((role, scheme, '', code))
+                else:
+                    errors.add('invalid GLN length or check digit: ' + code)
+            elif scheme == '01' and label:
+                aliases.add((role, scheme, label, code))
+        for token in aliases:
+            by_alias[token].append(detail)
+        tokens[detail], problems[detail] = aliases, errors
+
+    results = {}
+    for seed in details:
+        if seed in results:
+            continue
+        group, stack, aliases, errors = {seed}, [seed], set(), set()
+        while stack:
+            detail = stack.pop()
+            errors.update(problems[detail])
+            for token in tokens[detail] - aliases:
+                aliases.add(token)
+                for linked in by_alias[token]:
+                    if linked not in group:
+                        group.add(linked)
+                        stack.append(linked)
+        schemes = defaultdict(set)
+        for role, scheme, label, code in aliases:
+            schemes[(scheme, label)].add(code)
+        for namespace, values in sorted(schemes.items()):
+            if len(values) > 1:
+                errors.add(f'contradictory identifiers in {namespace}: {sorted(values)}')
+        identity = min(paths[detail] for detail in group)
+        basis = 'shared typed identifier' if aliases else 'same SupplyDetail only'
+        names, identifiers = set(), set()
+        for detail in group:
+            name, ids, _ = supplier_information(detail)
+            if name:
+                names.add(name.casefold())
+            identifiers.update(code for _, _, code in ids if code)
+        for detail in group:
+            results[detail] = identity, basis, sorted(errors), names, identifiers
+    return results
+
+
+def commercial_terms(price, quantity, paths, checks):
+    # Only simple, single-basis price declarations can be compared.
+    minimum = 1
+    field = price.find('MinimumOrderQuantity')
+    if field is not None:
+        literal = (field.text or '').strip()
+        if not re.fullmatch('[1-9][0-9]{0,8}', literal):
+            checks.append(evidenced_rule('quantity', 'review', 'invalid or unsupported minimum quantity', field, paths))
+        else:
+            minimum = int(literal)
+            state = 'review' if quantity is None else ('included' if quantity >= minimum else 'excluded')
+            checks.append(rule('quantity', state, f'minimum {minimum}, queried {quantity}', paths[field]))
+    status = value(price,'PriceStatus') or '00'
+    if status not in {'00', '02'}:
+        checks.append(evidenced_rule('price status', 'review', 'provisional or unknown status ' + status,
+                                     price.find('PriceStatus'), paths))
+    tax_basis = None
+    taxes = price.findall('Tax')
+    for tax in taxes:
+        kind, rate, code = (value(tax, tag) for tag in ('TaxType', 'TaxRatePercent', 'TaxRateCode'))
+        simple = (len(taxes) == 1 and kind in {'01','02','03'} and
+                  re.fullmatch(r'[0-9]+(?:[.][0-9]+)?', rate) and
+                  set(n.tag for n in tax) <= {'TaxType','TaxRatePercent','TaxRateCode'} and
+                  len({n.tag for n in tax}) == len(tax))
+        if simple:
+            integer, _, fraction = rate.partition('.')
+            fraction = fraction.rstrip('0')
+            normalized = (integer.lstrip('0') or '0') + ('.' + fraction if fraction else '')
+            tax_basis = (kind, code, normalized)
+        checks.append(evidenced_rule('tax basis', 'included' if simple else 'review',
+                                     str(tax_basis) if simple else 'complex or incomplete tax breakdown', tax, paths))
+    for child in price:
+        if child.tag not in BASIC_PRICE_FIELDS:
+            checks.append(evidenced_rule('unsupported term', 'review', child.tag, child, paths))
+    return minimum, status, tax_basis
+
+
+def audit_price(price, detail, paths, common, market, header, country, day, currency_filter, supplier_filter,
+                resolved_supplier, quantity):
+    name, ids, role = supplier_information(detail)
+    identity, basis, errors, names, identifiers = resolved_supplier
     checks = market.copy()
-    terms = [name, *(item[2] for item in ids)]
     supplier_state = 'included'
-    if not any(terms) or len(detail.findall('Supplier')) != 1:
+    if errors:
         supplier_state = 'review'
-    elif supplier_filter and supplier_filter.casefold() not in [t.casefold() for t in terms]:
+    elif supplier_filter and supplier_filter.casefold() not in names and supplier_filter not in identifiers:
         supplier_state = 'excluded'
-    checks.append(rule('supplier', supplier_state, name or str(ids), paths[detail]))
+    supplier_node = detail.find('Supplier')
+    supplier_check = rule('supplier', supplier_state, '; '.join(errors) or basis,
+                          paths.get(supplier_node, paths[detail]))
+    supplier_check['declarations'] = [
+        dict(scheme=scheme, namespace=label, identifier=code, source=paths[item])
+        for item, (scheme, label, code) in zip(detail.findall('Supplier/SupplierIdentifier'), ids)
+    ]
+    checks.append(supplier_check)
     if price.find('Territory') is not None:
         checks.append(territory_rule(price, 'price territory', country, paths))
     else:
         checks.append(rule('price territory', 'included', 'inherits market scope above', paths[price]))
-    checks.append(rule('calendar', *price_window(price, day), paths[price]))
+    calendar = rule('calendar', *price_window(price, day), paths[price])
+    calendar['fields'] = [f for entry in price.findall('PriceDate') for f in fields_at(entry, paths)]
+    checks.append(calendar)
     fields = {}
     for key, field, default in [('currency', 'CurrencyCode', 'DefaultCurrencyCode'),
                                 ('price_type', 'PriceType', 'DefaultPriceType')]:
@@ -199,20 +327,25 @@ def audit_price(price, detail, paths, common, market, header, country, day, curr
     plain = re.fullmatch('[0-9]+(?:[.][0-9]+)?', amount)
     checks.append(rule('amount', 'included' if plain and Decimal(amount) > 0 else 'review',
                        amount or 'no numeric price', paths[price]))
-    extras = sorted({n.tag for n in price} - BASIC_PRICE_FIELDS)
-    if extras or qualifier not in SUPPORTED_QUALIFIERS:
-        checks.append(rule('terms', 'review', f'additional terms {extras}; qualifier {qualifier!r}', paths[price]))
-    for tag in ('Territory', 'PriceAmount', 'CurrencyCode', 'PriceType', 'PriceQualifier'):
+    minimum, status, tax_basis = commercial_terms(price, quantity, paths, checks)
+    if qualifier not in SUPPORTED_QUALIFIERS:
+        checks.append(evidenced_rule('qualifier', 'review', 'unsupported qualifier ' + qualifier,
+                                     price.find('PriceQualifier'), paths))
+    for tag in ('Territory', 'PriceAmount', 'CurrencyCode', 'PriceType', 'PriceQualifier',
+                'MinimumOrderQuantity', 'PriceStatus'):
         if len(price.findall(tag)) > 1:
             checks.append(rule('structure', 'review', f'repeated singleton {tag}', paths[price]))
     states = {c['state'] for c in checks}
-    result = dict(common, **fields, supplier=name, supplier_ids=ids, qualifier=qualifier, amount=amount,
+    result = dict(common, **fields, supplier=name, supplier_role=role, supplier_identity_source=identity, supplier_ids=ids, qualifier=qualifier, amount=amount,
+                  minimum_order=minimum, price_status=status, tax_basis=tax_basis,
                   availability=value(detail,'ProductAvailability'), path=paths[price], checks=checks,
                   state='excluded' if 'excluded' in states else ('review' if 'review' in states else 'included'))
     return result, identity
 
 
-def evaluate(data, country, day, currency=None, supplier=None):
+def evaluate(data, country, day, currency=None, supplier=None, quantity=None):
+    if quantity is not None and (type(quantity) is not int or quantity < 1):
+        raise ValueError('quantity must be a positive integer')
     root, paths = parse_message(data)
     offers, notices = [], []
     buckets = defaultdict(list)
@@ -223,6 +356,21 @@ def evaluate(data, country, day, currency=None, supplier=None):
     for product in products:
         ref = value(product, 'RecordReference')
         common = dict(record=ref, product_path=paths[product])
+        notification = product.find('NotificationType')
+        if value(product, 'NotificationType') == '05':
+            notices.append(dict(common, source=paths[notification], notification='05',
+                                ignored_prices=len(product.findall('ProductSupply/SupplyDetail/Price')),
+                                detail='record deleted; residual prices disregarded'))
+            continue
+        suppliers = identify_suppliers(product, paths)
+        issues = {}
+        for detail, (identity, _, errors, _, _) in suppliers.items():
+            if errors:
+                issue = issues.setdefault(identity, dict(common, source=identity,
+                                          detail='supplier identity requires review', errors=errors, fields=[]))
+                for entity in detail.findall('Supplier'):
+                    issue['fields'].extend(fields_at(entity, paths))
+        notices.extend(issues.values())
         blocks = product.findall('ProductSupply')
         if not blocks:
             notices.append(dict(common, source=paths[product], detail='no ProductSupply in this snapshot'))
@@ -238,10 +386,11 @@ def evaluate(data, country, day, currency=None, supplier=None):
                                         supplier=value(detail.find('Supplier'), 'SupplierName')))
                 for price in prices:
                     row, identity = audit_price(price, detail, paths, common, market, header,
-                                                country, day, currency, supplier)
+                                                country, day, currency, supplier, suppliers[detail], quantity)
                     offers.append(row)
                     if row['state'] == 'included':
-                        key = (paths[product], identity, row['currency'], row['price_type'], row['qualifier'])
+                        key = (paths[product], identity, row['currency'], row['price_type'], row['qualifier'],
+                               row['minimum_order'], row['price_status'], row['tax_basis'])
                         buckets[key].append(row)
     conflicts = []
     for rows in buckets.values():
@@ -250,9 +399,10 @@ def evaluate(data, country, day, currency=None, supplier=None):
             first = rows[0]
             conflicts.append(dict(record=first['record'], supplier=first['supplier'], currency=first['currency'],
                                   price_type=first['price_type'], qualifier=first['qualifier'],
-                                  amounts=[str(v) for v in distinct], paths=[r['path'] for r in rows]))
+                                  minimum_order=first['minimum_order'], price_status=first['price_status'],
+                                  tax_basis=first['tax_basis'], amounts=[str(v) for v in distinct], paths=[r['path'] for r in rows]))
     return dict(release=root.get('release'), sha256=hashlib.sha256(data).hexdigest(),
-                query=dict(country=country, date=day.isoformat(), currency=currency, supplier=supplier),
+                query=dict(country=country, date=day.isoformat(), currency=currency, supplier=supplier, quantity=quantity),
                 counts=dict(products=len(products), **Counter(row['state'] for row in offers)),
                 offers=offers, conflicts=conflicts, notices=notices)
 
@@ -265,14 +415,26 @@ def lines(report):
                f"{row['currency']} | type {row['price_type']} | qualifier {row['qualifier'] or '-'}")
         yield '  ' + row['path']
         for check in row['checks']:
-            yield f"    {check['rule']}: {check['state']} | {check['detail']}"
+            yield f"    {check['rule']}: {check['state']} | {check['detail']} @ {check['source']}"
+            for field in check.get('fields', []):
+                yield f"      {field['value']} @ {field['source']}"
             for e in check.get('evidence', []):
                 yield f"      {e['state']} {e['detail']} @ {e['source']}"
+                for field in e.get('fields', []):
+                    yield f"        {field['value']} @ {field['source']}"
     for c in report['conflicts']:
         yield f"POTENTIAL OVERLAP | {c['supplier']} | {', '.join(c['amounts'])} {c['currency']}"
         yield from ('  ' + path for path in c['paths'])
     for n in report['notices']:
-        yield f"NOTICE | {n['detail']} | unpriced code {n.get('unpriced_type') or '-'} | {n['source']}"
+        yield f"NOTICE | {n['detail']} @ {n['source']}"
+        if 'ignored_prices' in n:
+            yield f"  notification {n['notification']}; ignored {n['ignored_prices']} price entries"
+        if n.get('unpriced_type'):
+            yield f"  unpriced code {n['unpriced_type']}"
+        for error in n.get('errors', []):
+            yield '  ' + error
+        for field in n.get('fields', []):
+            yield f"  {field['value']} @ {field['source']}"
 
 
 def main(argv=None):
@@ -281,7 +443,8 @@ def main(argv=None):
     parser.add_argument('--country', required=True, help='two-letter country code')
     parser.add_argument('--date', required=True, metavar='YYYY-MM-DD')
     parser.add_argument('--currency', help='exact three-letter currency filter')
-    parser.add_argument('--supplier', help='exact supplier name or identifier, case insensitive')
+    parser.add_argument('--supplier', help='supplier name (case insensitive) or exact identifier')
+    parser.add_argument('--quantity', type=int, help='number of copies for minimum-order price checks')
     parser.add_argument('--format', choices=['text', 'json'], default='text')
     args = parser.parse_args(argv)
     try:
@@ -293,7 +456,7 @@ def main(argv=None):
         day = date.fromisoformat(args.date)
         with args.file.open('rb') as stream:
             data = stream.read(MAX_SIZE + 1)
-        report = evaluate(data, country, day, currency, args.supplier)
+        report = evaluate(data, country, day, currency, args.supplier, args.quantity)
     except (OSError, ET.ParseError, ValueError) as exc:
         parser.exit(2, f'input error: {exc}\n')
     if args.format == 'json':
