@@ -68,7 +68,9 @@ def profile(frames):
         candidates.append(np.rad2deg(np.arccos((w/q-1)/2)))
     best = float(min(candidates, key=mse))
     probe = np.array([mse(d) for d in [60., 90., 120.]])
-    tolerance = 1e-25 + 1e-13*max(probe)
+    centered = frames - frames.mean(axis=0)
+    scale_sq = float(np.mean(centered**2))
+    tolerance = 1e-24*scale_sq + 1e-13*max(probe)
     flat = np.ptp(probe) <= tolerance
     grid = np.linspace(60, 120, 121)
     curve = np.array([mse(d) for d in grid])
@@ -83,14 +85,25 @@ def circular_error(phase, truth):
     return np.arctan2(np.sin(phase-truth), np.cos(phase-truth))
 
 
-def analyze(frames, truth, step):
+def analyze(frames, truth, step, intensity_unit=1.):
     if frames.ndim != 3 or frames.shape[0] != 4 or frames.shape[1:] != truth.shape:
         raise ValueError('expected frames shaped (4,H,W) and matching truth (H,W)')
     if not np.isfinite(frames).all() or not np.isfinite(truth).all():
         raise ValueError('frames and truth must be finite')
+    if not np.isfinite(intensity_unit) or intensity_unit <= 0:
+        raise ValueError('intensity_unit must be finite and positive')
     estimate, grid, curve, loss, curvature = profile(frames)
+    scale = float(np.sqrt(np.mean((frames-frames.mean(axis=0))**2)))
+    if scale > 0:
+        # Include the continuous best even when no half-degree sample passes the test.
+        close = grid[curve <= loss + (.01*scale)**2]
+        if estimate is not None:
+            close = np.append(close, estimate)
+        width = float(np.ptp(close)) if close.size else None
+    else:
+        width = None
     sine, cosine = frames[3]-frames[1], frames[0]-frames[2]
-    mask = np.hypot(sine, cosine)/2 >= .09
+    mask = np.hypot(sine, cosine)/2 >= .09*intensity_unit
     phase = {'fixed': np.arctan2(sine, cosine), 'known': reconstruct(frames, step)}
     if estimate is not None:
         phase['shared'] = reconstruct(frames, estimate)
@@ -98,6 +111,8 @@ def analyze(frames, truth, step):
         'step_hat_deg': estimate, 'step_error_deg': None if estimate is None else estimate-step,
         'status': 'flat' if estimate is None else ('boundary' if estimate in [60., 120.] else 'interior'),
         'profile_residual_rms': np.sqrt(loss), 'curvature_per_deg2': curvature,
+        'temporal_rms': scale, 'residual_fraction': np.sqrt(loss)/scale if scale else None,
+        'near_optimal_width_deg': width,
         'valid_pixels': int(mask.sum()), 'total_pixels': mask.size, 'coverage': float(mask.mean()),
     }
     errors = {}
@@ -105,6 +120,8 @@ def analyze(frames, truth, step):
         err = circular_error(phase[method], truth) if method in phase else np.full_like(truth, np.nan)
         errors[method] = np.where(mask, err, np.nan)
         valid = err[mask] if method in phase else np.empty(0)
+        resultant = np.mean(np.exp(1j*valid)) if valid.size else 0j
+        metrics[method+'_circular_bias_rad'] = float(np.angle(resultant)) if abs(resultant)>1e-12 else None
         metrics[method+'_rmse_rad'] = float(np.sqrt(np.mean(valid**2))) if valid.size else None
         metrics[method+'_p95_rad'] = float(np.quantile(np.abs(valid), .95)) if valid.size else None
     metrics['paired_gain_rad'] = (metrics['fixed_rmse_rad']-metrics['shared_rmse_rad']
