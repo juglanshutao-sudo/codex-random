@@ -1,6 +1,39 @@
 """Standalone 960 px comparison plate with a common orthographic scale."""
-from math import sqrt
+from math import hypot, sqrt
 from xml.sax.saxutils import escape
+
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    return (a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0])
+
+
+def sheet_frame(points):
+    """Find a measured support plane from two broad, nonparallel spans."""
+    offsets = [tuple(x-y for x, y in zip(p, points[0])) for p in points]
+    longest = max(offsets, key=lambda v: hypot(*v))
+    extent = hypot(*longest)
+    if extent == 0:
+        return None
+    axis = tuple(a/extent for a in longest)
+    normal = max((cross(axis, r) for r in offsets), key=lambda v: hypot(*v))
+    area_span = hypot(*normal)
+    if area_span <= 1e-12 * extent:
+        return None
+    normal = tuple(a/area_span for a in normal)
+    if max(abs(dot(r, normal)) for r in offsets) > 1e-6 * extent:
+        return None
+    # Choose a repeatable hemisphere and a world axis far from its pole.
+    if normal[max(range(3), key=lambda i: abs(normal[i]))] < 0:
+        normal = tuple(-a for a in normal)
+    i = min(range(3), key=lambda k: abs(normal[k]))
+    right = tuple((k == i) - normal[i]*a for k,a in enumerate(normal))
+    length = hypot(*right)
+    right = tuple(a/length for a in right)
+    return right, cross(normal, right), normal
 
 
 def render(cage, mesh, levels, boundary, filename):
@@ -8,15 +41,13 @@ def render(cage, mesh, levels, boundary, filename):
     magnitude = max(abs(x) for p in cage.points for x in p) or 1.0
     source = [tuple(a/magnitude for a in pt) for pt in cage.points]
     refined = [tuple(a/magnitude for a in pt) for pt in mesh.points]
-    spans = [max(a) - min(a) for a in zip(*source)]
-    flat_axis = min(range(3), key=spans.__getitem__)
-    planar = spans[flat_axis] <= max(spans) * 1e-7
+    frame = sheet_frame(source)
 
     def project(p):
         x, y, z = p
-        if planar:
-            a, b = ((1, 2), (2, 0), (0, 1))[flat_axis]
-            return (p[a], -p[b], p[flat_axis])
+        if frame:
+            right, up, normal = frame
+            return dot(p,right), -dot(p,up), dot(p,normal)
         u = 0.80*x - 0.60*y
         forward = 0.60*x + 0.80*y
         return u, 0.45*forward - sqrt(1-0.45**2)*z, sqrt(1-0.45**2)*forward + 0.45*z

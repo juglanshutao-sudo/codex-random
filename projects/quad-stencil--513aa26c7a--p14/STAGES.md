@@ -18,3 +18,9 @@
 |`inkscape example/preview.svg --export-type=png --export-filename=evidence/v1-preview.png`|960×442 实际图版。打开 PNG 检视，双图对齐、顶面及圆化后轮廓可辨、点面计数可读|
 
 测试前的四组入口断言均因 CLI 缺失而失败；实现后验收扩展至七组。原型和本阶段的冻结摘要随附。此时待独立逻辑与视觉评审，外部 CAD 软件的导入、硬件 GPU 和极限规模性能均未实测。[测试日志](evidence/v1-tests.txt) · [冻结摘要](evidence/v1.sha256)
+
+## V2 · 斜面取景修正
+
+独立评审的单位斜方片在旧视角中所有多边形高度均为 0。先运行评审探针复现，再添加面积回归，修前控制面像素面积为 0，测试失败。当前实现以几何跨度构造支撑面，从控制笼全部顶点到该面的距离判断是否使用正投影。轻微翘曲在最大跨度的百万分之一以内时也使用同一方法，两栏始终共用视角和尺幅。
+
+执行 `python3 -B reviews/independent-probe.py --png evidence/v2-oblique.png`，同一输入的控制面现占 250×250 像素包围框，四个输出面的包围框宽高均至少 93.75 像素。打开实际 PNG，左侧四角、右侧内边和八边轮廓可辨。另以 10⁻⁷ 的轻微翘曲检查正面积与相同比例；`python3 -B test_workflow.py` 共 8 项通过。重新生成二级立方体的 SVG 与 V1 字节一致。退化至直线的几何本身仍可能呈线形。此处是作者复测，待独立重检。[修前](evidence/v2-before.txt) · [修后](evidence/v2-after.txt) · [实际渲染](evidence/v2-oblique.png) · [冻结摘要](evidence/v2.sha256)

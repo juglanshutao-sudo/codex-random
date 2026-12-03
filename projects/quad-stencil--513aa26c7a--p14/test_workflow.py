@@ -108,6 +108,25 @@ class Workflow(unittest.TestCase):
         graphic = ET.parse(out / "preview.svg")
         self.assertEqual(len(graphic.findall(".//{*}polygon")), 1 + 80)
 
+    def test_oblique_squares_retain_projected_area(self):
+        # Place a unit square edge-on to the solid-mesh camera. Also test a
+        # nearly edge-on sheet with a slight warp, written as ordinary OBJ.
+        u = (0.8, -0.6, 0.0)
+        v = (0.6*math.sqrt(1-0.45**2), 0.8*math.sqrt(1-0.45**2), 0.45)
+        for name, warp in [("exact", 0), ("near", 1e-7)]:
+            src = self.tmp / (name + ".obj")
+            src.write_text("".join("v %r %r %r\n" % point for point in [
+                (0,0,0), u, (u[0]+v[0], u[1]+v[1], u[2]+v[2]+warp), v]) + "f 1 2 3 4\n")
+            plate = ET.parse(self.build(src, name=name) / "preview.svg")
+            area = []
+            for polygon in plate.findall(".//{*}polygon"):
+                xy = [tuple(map(float,p.split(","))) for p in polygon.attrib["points"].split()]
+                area.append(abs(sum(x*q-y*p for (x,y),(p,q) in zip(xy,xy[1:]+xy[:1])))/2)
+            self.assertEqual(len(area), 5)
+            self.assertGreater(area[0], 20000)
+            self.assertGreater(min(area[1:]), 2500)
+            self.assertAlmostEqual(sum(area[1:])/area[0], 0.75, places=4)
+
     def test_only_single_face_boundary_corners_are_pinned(self):
         strip = self.tmp / "strip.obj"
         strip.write_text("v 0 0 0\nv 1 -1 0\nv 2 0 0\nv 2 1 0\nv 1 1 0\nv 0 1 0\nf 1 2 5 6\nf 2 3 4 5\n")

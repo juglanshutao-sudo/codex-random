@@ -52,3 +52,5 @@ python3 -B quad_stencil.py build fixtures/square.obj --levels 1 --boundary corne
 - DeRose、Kass、Truong 的角色造型实例说明了控制笼、非常规价数和轮廓锐度的作用。本实现处理顶点价数和开边角点，未实现逐边半锐度标签。[Subdivision Surfaces in Character Animation](https://graphics.pixar.com/library/Geri/paper.pdf)
 
 源码、合成控制笼、数据和预览均为本项目生成。三项参照用于方法与需求说明，其软件、示例模型、论文插图均未打包。Inkscape 用于渲染随附检视图，运行程序不依赖 Inkscape。实测环境为 Linux 与 Python 3.12。
+
+平面和薄片的预览使用控制笼的支撑平面。程序从两条不同方向的跨度求法向，按最大偏离量判定薄片，最后让两个面板共用同一组正交基与比例尺。三维闭笼保持立体视角。[斜置方片实渲](evidence/v2-oblique.png)
