@@ -1,0 +1,1015 @@
+[
+  {
+    "id": 1,
+    "name": "门廊初照",
+    "path": "RRRRU",
+    "turns": 5,
+    "pushes": 0,
+    "transfers": 1,
+    "visited": 20,
+    "noPush": {
+      "path": "RRRRU",
+      "visited": 20
+    },
+    "noWait": {
+      "path": "RRRRU",
+      "visited": 12
+    },
+    "actions": [
+      {
+        "beat": 1,
+        "action": "R",
+        "position": 23,
+        "phase": 0,
+        "nextPhase": 1,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 2,
+        "action": "R",
+        "position": 24,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          0
+        ],
+        "nextShade": [
+          1
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 3,
+        "action": "R",
+        "position": 25,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 4,
+        "action": "R",
+        "position": 26,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 5,
+        "action": "U",
+        "position": 19,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "won"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "钟楼候影",
+    "path": "RUWRRDRRR",
+    "turns": 9,
+    "pushes": 0,
+    "transfers": 1,
+    "visited": 57,
+    "noPush": {
+      "path": "RUWRRDRRR",
+      "visited": 57
+    },
+    "noWait": {
+      "path": null,
+      "visited": 25
+    },
+    "actions": [
+      {
+        "beat": 1,
+        "action": "R",
+        "position": 22,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 2,
+        "action": "U",
+        "position": 15,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 3,
+        "action": "W",
+        "position": 15,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof",
+          3
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 4,
+        "action": "R",
+        "position": 16,
+        "phase": 0,
+        "nextPhase": 1,
+        "nowShade": [
+          3
+        ],
+        "nextShade": [
+          0
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 5,
+        "action": "R",
+        "position": 17,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 6,
+        "action": "D",
+        "position": 24,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 7,
+        "action": "R",
+        "position": 25,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 8,
+        "action": "R",
+        "position": 26,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 9,
+        "action": "R",
+        "position": 27,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "won"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "轨柱转角",
+    "path": "RURDRR",
+    "turns": 6,
+    "pushes": 2,
+    "transfers": 2,
+    "visited": 36,
+    "noPush": {
+      "path": null,
+      "visited": 8
+    },
+    "noWait": {
+      "path": "RURDRR",
+      "visited": 16
+    },
+    "actions": [
+      {
+        "beat": 1,
+        "action": "R",
+        "position": 9,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 2,
+        "action": "U",
+        "position": 2,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 3,
+        "action": "R",
+        "position": 3,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof",
+          3
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 4,
+        "action": "D",
+        "position": 10,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          0
+        ],
+        "nextShade": [
+          1
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 5,
+        "action": "R",
+        "position": 11,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          0
+        ],
+        "nextShade": [
+          1
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 6,
+        "action": "R",
+        "position": 12,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof",
+          0
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "won"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "窄巷接影",
+    "path": "WDRRRURR",
+    "turns": 8,
+    "pushes": 3,
+    "transfers": 4,
+    "visited": 23,
+    "noPush": {
+      "path": null,
+      "visited": 17
+    },
+    "noWait": {
+      "path": null,
+      "visited": 1
+    },
+    "actions": [
+      {
+        "beat": 1,
+        "action": "W",
+        "position": 15,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 2,
+        "action": "D",
+        "position": 22,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          0
+        ],
+        "nextShade": [
+          4
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 3,
+        "action": "R",
+        "position": 23,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          2
+        ],
+        "nextShade": [
+          4
+        ],
+        "pushed": 0,
+        "kind": "safe"
+      },
+      {
+        "beat": 4,
+        "action": "R",
+        "position": 24,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          2
+        ],
+        "nextShade": [
+          4
+        ],
+        "pushed": 0,
+        "kind": "safe"
+      },
+      {
+        "beat": 5,
+        "action": "R",
+        "position": 25,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof",
+          2
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": 0,
+        "kind": "safe"
+      },
+      {
+        "beat": 6,
+        "action": "U",
+        "position": 18,
+        "phase": 0,
+        "nextPhase": 1,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 7,
+        "action": "R",
+        "position": 19,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          1
+        ],
+        "nextShade": [
+          3
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 8,
+        "action": "R",
+        "position": 20,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "won"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "长轨暗房",
+    "path": "RWRRRUDDRD",
+    "turns": 10,
+    "pushes": 3,
+    "transfers": 2,
+    "visited": 114,
+    "noPush": {
+      "path": null,
+      "visited": 49
+    },
+    "noWait": {
+      "path": null,
+      "visited": 25
+    },
+    "actions": [
+      {
+        "beat": 1,
+        "action": "R",
+        "position": 9,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 2,
+        "action": "W",
+        "position": 9,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 3,
+        "action": "R",
+        "position": 10,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          3
+        ],
+        "nextShade": [
+          1
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 4,
+        "action": "R",
+        "position": 11,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          "roof",
+          1
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 5,
+        "action": "R",
+        "position": 12,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 6,
+        "action": "U",
+        "position": 5,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 7,
+        "action": "D",
+        "position": 12,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 8,
+        "action": "D",
+        "position": 19,
+        "phase": 0,
+        "nextPhase": 1,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 9,
+        "action": "R",
+        "position": 20,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          3
+        ],
+        "nextShade": [
+          1
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 10,
+        "action": "D",
+        "position": 27,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof",
+          1
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "won"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "闭院末班",
+    "path": "RUUDDRLRWRUUDUDUDUWRR",
+    "turns": 21,
+    "pushes": 3,
+    "transfers": 5,
+    "visited": 182,
+    "noPush": {
+      "path": null,
+      "visited": 44
+    },
+    "noWait": {
+      "path": null,
+      "visited": 52
+    },
+    "actions": [
+      {
+        "beat": 1,
+        "action": "R",
+        "position": 23,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof",
+          4
+        ],
+        "nextShade": [
+          "roof",
+          1
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 2,
+        "action": "U",
+        "position": 16,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          4
+        ],
+        "nextShade": [
+          1
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 3,
+        "action": "U",
+        "position": 9,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          4
+        ],
+        "nextShade": [
+          5
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 4,
+        "action": "D",
+        "position": 16,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          5
+        ],
+        "nextShade": [
+          3
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 5,
+        "action": "D",
+        "position": 23,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 6,
+        "action": "R",
+        "position": 24,
+        "phase": 0,
+        "nextPhase": 1,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 7,
+        "action": "L",
+        "position": 23,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 8,
+        "action": "R",
+        "position": 24,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof",
+          4
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 9,
+        "action": "W",
+        "position": 24,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof",
+          1
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 10,
+        "action": "R",
+        "position": 25,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          1
+        ],
+        "nextShade": [
+          0
+        ],
+        "pushed": 1,
+        "kind": "safe"
+      },
+      {
+        "beat": 11,
+        "action": "U",
+        "position": 18,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          "roof",
+          1
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 12,
+        "action": "U",
+        "position": 11,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof",
+          4
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 13,
+        "action": "D",
+        "position": 18,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof",
+          5
+        ],
+        "nextShade": [
+          "roof",
+          4
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 14,
+        "action": "U",
+        "position": 11,
+        "phase": 0,
+        "nextPhase": 1,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 15,
+        "action": "D",
+        "position": 18,
+        "phase": 1,
+        "nextPhase": 2,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 16,
+        "action": "U",
+        "position": 11,
+        "phase": 2,
+        "nextPhase": 3,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 17,
+        "action": "D",
+        "position": 18,
+        "phase": 3,
+        "nextPhase": 4,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 18,
+        "action": "U",
+        "position": 11,
+        "phase": 4,
+        "nextPhase": 5,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 19,
+        "action": "W",
+        "position": 11,
+        "phase": 5,
+        "nextPhase": 6,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 20,
+        "action": "R",
+        "position": 12,
+        "phase": 6,
+        "nextPhase": 7,
+        "nowShade": [
+          1
+        ],
+        "nextShade": [
+          5
+        ],
+        "pushed": -1,
+        "kind": "safe"
+      },
+      {
+        "beat": 21,
+        "action": "R",
+        "position": 13,
+        "phase": 7,
+        "nextPhase": 0,
+        "nowShade": [
+          "roof"
+        ],
+        "nextShade": [
+          "roof"
+        ],
+        "pushed": -1,
+        "kind": "won"
+      }
+    ]
+  }
+]

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4efe4"><title>影子搬运工 · Sundown Porters</title><link rel="icon" href="data:,"><style>
+:root{color-scheme:light;--paper:#f5f0e5;--ink:#2d3029;--olive:#666651;--rule:#c1bba6;--accent:#a94329;--green:#27584f;--serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;--sans:"Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans)}main{max-width:1232px;margin:auto;padding:0 clamp(16px,4vw,62px) 14px}button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #00758c;outline-offset:3px}button{background:transparent;border:1px solid var(--rule);border-radius:3px;padding:7px 12px}button:hover:not(:disabled){background:#e5ddc9}button:disabled{opacity:.45;cursor:default}header,.brand,.mast,.roll,.plateHead,.key,.sectTitle,.tools,.receipt,.dlgTop,.logActions,footer{display:flex;align-items:center}header{min-height:53px;border-bottom:1px solid var(--ink);justify-content:space-between}.brand{gap:10px;font-weight:900;letter-spacing:.13em;font-size:14px}.brand i,.series,small,.roll,.receiptText span,footer,.selector{font-family:"Courier New",var(--sans),monospace}.brand i,.series,small{font-size:10px;letter-spacing:.12em;font-style:normal;font-weight:700}.brand i{color:var(--olive);border-left:1px solid var(--rule);padding-left:12px}.sunMark{width:29px;height:22px;background:repeating-linear-gradient(to bottom,#ad4d2c 0 2px,transparent 2px 4px);border-radius:100% 100% 0 0;border-bottom:3px solid #ad4d2c;display:inline-block}.minor{font-size:12px;font-weight:650}.minor b{border:1px solid;border-radius:50%;display:inline-block;width:16px;text-align:center;line-height:14px;margin-left:3px}header button{border:0;padding-right:0}.mast{justify-content:space-between;padding:26px 0 24px;gap:12px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:900}.mast h1{font-size:clamp(35px,4vw,55px);line-height:1.2;letter-spacing:-.065em}.mast h1 span{font:italic normal clamp(20px,2.75vw,35px)/1.2 Georgia,serif;color:var(--accent);margin-left:15px;letter-spacing:-.04em;white-space:nowrap}.mast p{margin-top:8px;color:#5b5c50;font-size:14px}.roll{border-left:2px solid var(--accent);padding:1px 0 1px 15px;align-items:flex-start;flex-direction:column;white-space:nowrap}.roll span{font-size:11px;font-weight:700;color:var(--olive)}.roll strong{font-size:22px;letter-spacing:-.05em}.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(242px,29%);gap:25px;align-items:stretch}.plate{background:#f8f3e8;border:1px solid #625d4c;border-radius:4px;overflow:hidden}.plateHead{justify-content:space-between;gap:5px;padding:12px 18px;background:#f9f3e7}.series{color:#825338}.plateHead h2{font-size:23px;line-height:1.2;margin-top:3px}.selector{font-size:10px;font-weight:bold;letter-spacing:.03em;color:var(--olive);display:flex;flex-direction:column;align-items:flex-start;gap:2px}.selector select{border:1px solid #aaa38d;border-radius:2px;background:#f6efe1;font-size:12px;padding:5px;color:var(--ink)}canvas{display:block;width:100%;height:auto}.scene{border-block:1px solid #75684e;background:#d7b48a}.scene canvas{touch-action:manipulation;cursor:crosshair}.key{flex-wrap:wrap;gap:6px 16px;padding:9px 16px;border-bottom:1px solid var(--rule);font-size:11px;color:#474a3f;font-weight:650}.key span{display:flex;align-items:center;gap:5px}.sample{display:inline-block;width:15px;height:12px;border:1px solid #695a48}.roof{background:#54847d}.overlap{background:repeating-linear-gradient(45deg,transparent 0 3px,#a0b3a3 3px 4px),repeating-linear-gradient(-45deg,#4f6865 0 3px,#84978d 3px 4px)}.single{background:repeating-linear-gradient(45deg,#c4a384 0 3px,#876e54 3px 4px)}.light{background:#edc894}.message{min-height:47px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;font-size:13px;line-height:1.5}.message b{color:var(--green)}.message.danger{background:#f3dcc9}.message.danger b{color:var(--accent)}.message button{font-weight:700;white-space:nowrap;padding:4px 8px}aside{border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);display:flex;flex-direction:column}.tempo,.drive{padding:15px 0}.sectTitle{justify-content:space-between;gap:7px}.sectTitle h3,.receipt h3{font-size:19px;line-height:1.3}.sectTitle small{font-size:10px;letter-spacing:.06em;color:var(--olive)}.phasePair{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px;margin-top:14px}.phasePair div{border-left:1px solid var(--rule);padding-left:9px}.phasePair div:first-child{border-color:var(--accent)}.phasePair span{display:block;font-size:11px;color:var(--olive)}.phasePair strong{font-size:23px;font-family:var(--serif);font-weight:750;line-height:1.35}.phasePair em{font-style:normal;color:#92866b}.phaseStrip{display:grid;grid-template-columns:repeat(8,1fr);margin:13px 0 10px}.phaseStrip span{text-align:center;color:#797763;font-size:16px;border-bottom:1px solid var(--rule);padding-bottom:2px}.phaseStrip .active{background:var(--accent);color:#fff;border-radius:2px 2px 0 0}.phaseStrip .upcoming{border-bottom:2px solid var(--accent)}.switch,.tools,.logActions{display:flex;gap:4px}.switch button,.tools button{font-size:12px;padding:5px 7px;flex:1;white-space:nowrap}.switch button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.drive{border-top:1px solid var(--rule);flex:1}.pad{display:grid;grid-template-columns:repeat(3,minmax(38px,54px));grid-template-rows:repeat(3,35px);place-content:center;gap:4px;margin:13px 0}.pad button{padding:0;background:#ece5d5;border-color:#afa58c;font:700 20px/1 var(--sans);box-shadow:0 2px 0 #b7ab91}.pad [data-act=U]{grid-column:2}.pad [data-act=L]{grid-column:1}.pad [data-act=D]{grid-column:2}.pad [data-act=W]{font-size:12px;background:#354d45;color:white;border-color:#354d45}.tools button{border-color:transparent}.receipt{gap:18px;border-block:1px solid var(--rule);margin-top:18px;padding:14px 0}.receipt>div:first-child{min-width:97px}.receiptText{flex:1;font-size:13px;color:#505247}.receiptText span{font-size:11px;color:#6e6e5b;font-weight:600}.receipt .minor{white-space:nowrap}footer{justify-content:space-between;padding:9px 0;font-size:10px;color:#666755}dialog{width:min(610px,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink);padding:21px}dialog::backdrop{background:#1f241dc2}.dlgTop,.replayBar{display:flex;justify-content:space-between;align-items:center}.close{border:0;font-size:22px;line-height:1;padding:3px 7px}dialog h2{font-size:28px;margin-bottom:12px}dialog ol{padding-left:25px}dialog li{margin:10px 0}dialog p{font-size:13px;color:#5b594c}.replayBar,.logActions{margin:10px 0}.replayBar button,.logActions button{font-size:12px}#film{border:1px solid var(--rule)}#frameText{min-height:40px;padding-top:8px}
+@media(min-width:1400px){.mast{padding-block:34px}.tempo,.drive{padding-block:20px}.pad{margin:19px 0}}
+@media(max-width:820px){.workbench{grid-template-columns:minmax(0,1fr) 215px;gap:15px}.mast h1 span{font-size:22px}.key{gap:6px 9px}.phasePair strong{font-size:20px}.tools{gap:0}.tools button{padding:4px}.plateHead{padding-inline:12px}}
+@media(max-width:660px){main{padding:0 12px 12px}header{min-height:41px}.brand{font-size:12px;gap:6px}.brand i{font-size:8px;padding-left:7px}.sunMark{width:22px;height:16px}.mast{padding:15px 0}.mast h1{font-size:32px}.mast h1 span{font-size:17px;margin-left:7px}.mast p{font-size:12px;margin-top:5px}.roll{display:none}.workbench{display:block}.plateHead{padding:7px 10px}.plateHead h2{font-size:19px}.series{font-size:9px}.selector{flex-direction:row;align-items:center;gap:5px}.selector select{font-size:11px;padding:4px}.key{font-size:10px;padding:6px 8px;gap:4px 9px}.message{padding:7px 9px;min-height:38px;font-size:12px}.sectTitle h3{font-size:16px}.sectTitle small{font-size:9px}.phasePair strong{font-size:17px}aside{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:2px solid var(--ink)}.tempo,.drive{padding:9px 0}.drive{border-top:0}.phasePair{margin-top:8px;gap:3px;grid-template-columns:1fr 10px 1fr}.phaseStrip{margin:8px 0 6px}.phaseStrip span{font-size:12px}.switch button,.tools button{font-size:10px;padding:4px 2px}.pad{grid-template-columns:repeat(3,35px);grid-template-rows:repeat(3,28px);gap:3px;margin:4px 0}.pad button{font-size:16px}.pad [data-act=W]{font-size:10px}.tools{flex-wrap:wrap}.receipt{gap:8px;margin-top:9px;padding:9px 0;align-items:flex-start}.receipt>div:first-child{min-width:0}.receipt h3{font-size:16px}.receiptText{font-size:11px}.receipt .minor{font-size:10px;padding:4px}.receiptText span{font-size:10px}footer{font-size:9px}}
+@media(max-width:370px){.mast h1 span{font-size:15px}.brand i{display:none}.receipt{flex-wrap:wrap}.key{gap:3px 6px}.sectTitle small{letter-spacing:0}.selector{font-size:0}}
+@media(max-width:660px){.pad{grid-template-columns:repeat(3,43px);grid-template-rows:repeat(3,39px);gap:3px}.switch button,.tools button{min-height:30px}.pad button{font-size:19px}.pad [data-act=W]{font-size:11px}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="sunMark" aria-hidden="true"></span><span>日落晒图社</span><i>SUNDOWN PRINT WORKS</i></div><button id="rulesBtn" class="minor">玩法手册 <b>?</b></button></header>
+<section class="mast"><div><h1>影子搬运工<span lang="en">Sundown Porters</span></h1><p>把怕光的底片送进暗房。每走一步，日影就转一拍。</p></div><div class="roll"><span>已送底片</span><strong id="count">00 / 06</strong></div></section>
+<div class="workbench"><section class="plate">
+<div class="plateHead"><div><span class="series" id="yardTag"></span><h2 id="yardName"></h2></div><label class="selector">选择院子<select id="yards" aria-label="选择院子"></select></label></div>
+<div class="scene"><canvas id="scene" tabindex="0" aria-label="院图，可点击相邻格移动，或使用方向键"></canvas></div>
+<div class="key"><span><i class="sample roof"></i>常阴廊檐</span><span><i class="sample overlap"></i>双拍交影</span><span><i class="sample single"></i>单拍影</span><span><i class="sample light"></i>日晒</span></div>
+<div class="message" id="message" role="status" aria-live="polite"></div>
+</section>
+<aside><section class="tempo"><div class="sectTitle"><h3>日影推演</h3><small id="beat"></small></div>
+<div class="phasePair"><div><span>本拍影向</span><strong id="now"></strong></div><em>→</em><div><span>下拍影向</span><strong id="next"></strong></div></div>
+<div class="phaseStrip" id="phases" aria-label="八拍影向"></div>
+<div class="switch" aria-label="棋盘阴影显示"><button data-view="both" aria-pressed="true">双拍叠看</button><button data-view="now" aria-pressed="false">本拍</button><button data-view="next" aria-pressed="false">下拍</button></div></section>
+<section class="drive"><div class="sectTitle"><h3>搬运行走</h3><small>方向键 / WASD</small></div><div class="pad" aria-label="操作"><button data-act="U" aria-label="上移">↑</button><button data-act="L" aria-label="左移">←</button><button data-act="W" aria-label="等待一拍">等一拍</button><button data-act="R" aria-label="右移">→</button><button data-act="D" aria-label="下移">↓</button></div>
+<div class="tools"><button id="undo">↶ 撤一步</button><button id="hint">提示一步</button><button id="restart">重新开局</button></div></section></aside></div>
+<section class="receipt"><div><span class="series">DELIVERY LOG</span><h3>交件记录</h3></div><div class="receiptText"><p id="note"></p><span id="recent"></span></div><button id="logBtn" class="minor">逐拍复盘 ↗</button></section>
+<footer><span id="storage">本机自动保存</span><span>空格等候 · Z 撤步</span></footer>
+</main>
+<dialog id="rules"><div class="dlgTop"><span class="series">PORTER’S HANDBOOK</span><button class="close" aria-label="关闭手册">×</button></div><h2>搬运手册</h2><ol><li><b>先看脚下两拍。</b>青绿色廊檐每拍都安全。露天格要有本拍和下拍两重柱影，才可落脚。</li><li><b>移动带轮橙柱。</b>朝橙柱走就会推它一格，你踏上它的旧格。按新柱位检验两拍。石柱固定；两类柱身短横数表示投影格数，矮墙与柱挡住光路。</li><li><b>等待日影。</b>八个影向各走一拍后循环。原地等待仍验两拍；选择院图的「本拍」或「下拍」查看单层。</li><li><b>把底片送到橙门。</b>曝光时可撤一步再试。复盘可逐拍看位置和验影结果，当前进度保存在本浏览器。</li></ol><p>点击相邻格或按方向键行走；点脚下或空格等待，Z 撤步。门口和起点均有常阴。</p></dialog>
+<dialog id="log"><div class="dlgTop"><span class="series">CONTACT SHEET</span><button class="close" aria-label="关闭复盘">×</button></div><h2>逐拍复盘</h2><div class="replayBar"><button id="back">← 上一拍</button><b id="frame"></b><button id="forth">下一拍 →</button></div><canvas id="film" aria-label="复盘院图"></canvas><p id="frameText"></p><div class="logActions"><button id="best">查看最佳送件</button><button id="download">下载动作单</button></div></dialog>
+<script>
+"use strict";
+const module_engine = (() => {
+const directions = {
+  U: [0,-1], R: [1,0], D: [0,1], L: [-1,0], W: [0,0]
+};
+const phases = [
+  [1,0,'东','→'], [1,1,'东南','↘'], [0,1,'南','↓'], [-1,1,'西南','↙'],
+  [-1,0,'西','←'], [-1,-1,'西北','↖'], [0,-1,'北','↑'], [1,-1,'东北','↗']
+];
+const actions = Object.keys(directions);
+
+function compile(raw) {
+  const {rows} = raw, width = rows[0].length, height = rows.length;
+  const field = rows.join('');
+  if (rows.some(r => r.length !== width) || !/^[.a#SG]+$/.test(field) ||
+      [...field].filter(x=>x==='S').length !== 1 || [...field].filter(x=>x==='G').length !== 1)
+    throw Error('Invalid courtyard');
+  const posts = raw.posts.map(([x,y,h,movable]) => ({p:y*width+x,h,movable}));
+  if (posts.some(({p,h})=>!['a','.'].includes(field[p]) || !Number.isInteger(h) || h<1) ||
+      new Set(posts.map(o=>o.p)).size!==posts.length) throw Error('Invalid posts');
+  return {...raw,width,height,field,start:field.indexOf('S'),goal:field.indexOf('G'),posts};
+}
+
+function initial(level) {
+  return {p:level.start, phase:level.phase, posts:level.posts.map(post=>post.p)};
+}
+function neighbor(level,p,dx,dy) {
+  const x = p%level.width+dx, y = Math.floor(p/level.width)+dy;
+  return x<0 || x>=level.width || y<0 || y>=level.height ? -1 : y*level.width+x;
+}
+function shadows(level, posts, phase) {
+  const shade = new Map();
+  for (let p=0;p<level.field.length;p++) {
+    if ('aSG'.includes(level.field[p])) shade.set(p,['roof']);
+  }
+  const [dx,dy] = phases[phase];
+  for (const [id,base] of posts.entries()) {
+    let p=base;
+    for (let n=0;n<level.posts[id].h;n++) {
+      p=neighbor(level,p,dx,dy);
+      if (p<0 || level.field[p]==='#' || posts.includes(p)) break;
+      if (!shade.has(p)) shade.set(p,[]);
+      shade.get(p).push(id);
+    }
+  }
+  return shade;
+}
+function step(level,state,action) {
+  if (!Object.hasOwn(directions,action)) return {kind:'blocked',why:'action'};
+  const [dx,dy] = directions[action];
+  const p = neighbor(level,state.p,dx,dy);
+  if (p<0 || level.field[p]==='#') return {kind:'blocked',why:'wall'};
+  const id = state.posts.indexOf(p), posts=[...state.posts];
+  if (id>=0) {
+    if (!level.posts[id].movable) return {kind:'blocked',why:'fixed'};
+    const dest=neighbor(level,p,dx,dy);
+    if (dest<0 || '#G'.includes(level.field[dest]) || posts.includes(dest))
+      return {kind:'blocked',why:'jam'};
+    posts[id]=dest;
+  }
+  const next=(state.phase+1)%phases.length;
+  const nowShade=shadows(level,posts,state.phase).get(p)??[];
+  const nextShade=shadows(level,posts,next).get(p)??[];
+  const after={p,phase:next,posts};
+  const kind=!nowShade.length?'exposed-now':!nextShade.length?'exposed-next':p===level.goal?'won':'safe';
+  return {kind,after,nowShade,nextShade,pushed:id,phase:state.phase,action};
+}
+function solve(level,start=initial(level),options={}) {
+  const queue=[{state:start,path:''}], seen=new Set();
+  const key=s=>[s.p,s.phase,...s.posts].join('/');
+  seen.add(key(start));
+  if(start.p===level.goal) return {path:'',visited:1};
+  for(let i=0;i<queue.length;i++){
+    const {state,path}=queue[i];
+    for(const a of actions){
+      if(options.noWait && a==='W') continue;
+      const r=step(level,state,a);
+      if(options.noPush && r.pushed>=0) continue;
+      if(r.kind==='won') return {path:path+a,visited:seen.size};
+      if(r.kind!=='safe' || seen.has(key(r.after))) continue;
+      seen.add(key(r.after)); queue.push({state:r.after,path:path+a});
+    }
+  }
+  return {path:null,visited:seen.size};
+}
+function replay(level,path) {
+  let state=initial(level); const frames=[];
+  for(const a of path){
+    if(frames.length && frames.at(-1).kind!=='safe') throw Error('Action after ending');
+    const r=step(level,state,a);
+    if(r.kind==='blocked') throw Error('Blocked action in record');
+    frames.push(r); state=r.after;
+  }
+  return {state,frames,kind:frames.at(-1)?.kind??'safe'};
+}
+
+return {directions,phases,actions,compile,initial,neighbor,shadows,step,solve,replay};
+})();
+const module_levels = (() => {
+const yards = [
+  {
+    "id": 1,
+    "name": "门廊初照",
+    "en": "FIRST LIGHT",
+    "story": "第一袋底片刚从晾架取下。沿冷色廊檐向右走，借两根石柱的交影跨过露台。",
+    "tip": "站在双拍都受阴的格子，才能把底片送到橙门。",
+    "rows": [
+      "..#....",
+      "a...#aa",
+      "..aa.G.",
+      ".Sa.aa.",
+      "aa....#"
+    ],
+    "posts": [
+      [
+        2,
+        2,
+        2,
+        false
+      ],
+      [
+        3,
+        2,
+        2,
+        false
+      ],
+      [
+        5,
+        0,
+        2,
+        true
+      ]
+    ],
+    "phase": 0
+  },
+  {
+    "id": 2,
+    "name": "钟楼候影",
+    "en": "THE BELL YARD",
+    "story": "钟楼的长影每八拍掠过石板一次。把屋檐当作等候处，掌握出发的时机。",
+    "tip": "廊檐始终安全。停一拍也会转动日相。",
+    "rows": [
+      ".a.#.a.",
+      "#aa....",
+      "aa.a...",
+      "Sa.aaaG",
+      ".....a."
+    ],
+    "posts": [
+      [
+        0,
+        0,
+        3,
+        true
+      ],
+      [
+        5,
+        0,
+        1,
+        true
+      ],
+      [
+        4,
+        1,
+        3,
+        false
+      ],
+      [
+        0,
+        2,
+        3,
+        false
+      ]
+    ],
+    "phase": 5
+  },
+  {
+    "id": 3,
+    "name": "轨柱转角",
+    "en": "ROLLING STOCK",
+    "story": "前路被装轮的遮阳柱挡住。先推动它，再绕到另一面，借它的新影回到门前。",
+    "tip": "带轮的柱可推；柱身上的横线数就是影长。",
+    "rows": [
+      "a.aa#.a",
+      "aSa..G#",
+      "....a..",
+      "a..a.aa",
+      "aaa.a#."
+    ],
+    "posts": [
+      [
+        4,
+        2,
+        2,
+        true
+      ],
+      [
+        2,
+        1,
+        2,
+        true
+      ],
+      [
+        0,
+        1,
+        3,
+        false
+      ],
+      [
+        6,
+        3,
+        3,
+        false
+      ],
+      [
+        4,
+        4,
+        1,
+        false
+      ],
+      [
+        2,
+        4,
+        3,
+        false
+      ]
+    ],
+    "phase": 2
+  },
+  {
+    "id": 4,
+    "name": "窄巷接影",
+    "en": "THE NARROWS",
+    "story": "矮柱只有一格影长。把它沿巷推过去，让它与另一根柱轮流护住同一块底片。",
+    "tip": "推柱也占一拍。你站上柱的旧格，用新柱位验影。",
+    "rows": [
+      "aa#a..a",
+      ".##..a#",
+      ".S..a.G",
+      "....a..",
+      ".a....."
+    ],
+    "posts": [
+      [
+        2,
+        3,
+        1,
+        true
+      ],
+      [
+        3,
+        0,
+        2,
+        true
+      ],
+      [
+        3,
+        4,
+        2,
+        false
+      ],
+      [
+        5,
+        0,
+        3,
+        false
+      ],
+      [
+        2,
+        4,
+        3,
+        false
+      ]
+    ],
+    "phase": 3
+  },
+  {
+    "id": 5,
+    "name": "长轨暗房",
+    "en": "THE LONG RAIL",
+    "story": "沿东轨移动高柱时要留出转身的空间。末段两步接连离开顶棚。",
+    "tip": "试着从门前往回读图，记住最后一段能从哪里借影。",
+    "rows": [
+      "aaaa.a.",
+      ".Sa.aa.",
+      "a#...a.",
+      "......G",
+      ".a....."
+    ],
+    "posts": [
+      [
+        0,
+        4,
+        2,
+        true
+      ],
+      [
+        3,
+        1,
+        3,
+        true
+      ],
+      [
+        2,
+        3,
+        1,
+        false
+      ],
+      [
+        4,
+        0,
+        2,
+        false
+      ]
+    ],
+    "phase": 1
+  },
+  {
+    "id": 6,
+    "name": "闭院末班",
+    "en": "LAST DISPATCH",
+    "story": "闭院铃将响。最后一件要绕过两次交影，把柱推回合适的位置，送往北面的暗房。",
+    "tip": "每一次换影都得让本拍和下拍各有一根柱接手。",
+    "rows": [
+      "....#..",
+      "aa..a.G",
+      "a..aa..",
+      ".Saa...",
+      "aaa..a."
+    ],
+    "posts": [
+      [
+        5,
+        4,
+        1,
+        true
+      ],
+      [
+        2,
+        3,
+        2,
+        true
+      ],
+      [
+        2,
+        0,
+        1,
+        false
+      ],
+      [
+        0,
+        4,
+        2,
+        false
+      ],
+      [
+        3,
+        2,
+        3,
+        false
+      ],
+      [
+        2,
+        4,
+        3,
+        false
+      ]
+    ],
+    "phase": 3
+  }
+];
+
+return {yards};
+})();
+const module_scene = (() => {
+const {shadows} = module_engine;
+const ink='#342e2a', x0=75, y0=95, tw=90, th=55, W=780, H=430;
+function rect(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h);}
+function poly(c,pts,col){c.fillStyle=col;c.beginPath();for(const [i,[x,y]] of pts.entries()){if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.closePath();c.fill();}
+function line(c,x,y,xx,yy,color,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function circle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+function ellipse(c,x,y,rx,ry,color){c.fillStyle=color;c.beginPath();c.ellipse(x,y,rx,ry,0,0,2*Math.PI);c.fill();}
+function label(c,s,x,y,size,color){c.font='bold '+size+'px monospace';c.fillStyle=color;c.textAlign='center';c.fillText(s,x,y);}
+function scenery(c){
+  rect(c,0,0,W,H,'#efd0a3');circle(c,576,50,43,'#e27742');
+  for(let i=0;i<9;i++) rect(c,525,31+i*7,102,i%3===0?2:1,'#efd0a3');
+  poly(c,[[0,72],[68,61],[96,64],[178,36],[244,72],[332,48],[387,60],[438,40],[518,74],[585,51],[637,62],[726,36],[780,55],[780,104],[0,104]],'#d7ae87');
+  poly(c,[[0,79],[66,74],[118,81],[185,65],[242,81],[348,67],[440,77],[504,68],[567,78],[670,61],[780,77],[780,132],[0,132]],'#bd8d6b');
+  for(let i=0;i<24;i++){
+    const x=i*38-9, y=76-(i*17%14), h=12+(i*13)%17, col=i%3?'#a5795f':'#9b7058';
+    rect(c,x,y,29,h,col);rect(c,x-2,y-2,33,3,col);
+    if(i%3===1){rect(c,x+17,y-11,6,11,col);rect(c,x+16,y-12,8,2,col);}
+    for(let j=0;j<3;j++)rect(c,x+4+j*8,y+4,3,5,'#765e50');
+  }
+  rect(c,0,94,W,H-94,'#d7b48a');
+  for(let i=0;i<330;i++){
+    const x=(i*443+91)%W,y=95+(i*151)%(H-95);
+    rect(c,x,y,2+(i%8),1,i%2?'#ba9974':'#e7c99e');
+  }
+  for(let x=-400;x<900;x+=95)line(c,x,430,x+333,95,'#c6a37c',1);
+  for(let i=0;i<9;i++)line(c,0,108+i*38,W,108+i*38,'#c6a37c',1);
+}
+function hatch(c,x,y,reverse,col){
+  c.save();c.beginPath();c.rect(x+2,y+2,tw-4,th-4);c.clip();
+  for(let k=-th;k<tw+th;k+=8){
+    line(c,x+k,y,x+k+(reverse?-th:th),y+th,col,1.5);
+  }
+  c.restore();
+}
+function floor(c,x,y,t,shade,p,mode){
+  const roof='aSG'.includes(t);
+  const [now,next]=shade;
+  let col=p%3===1?'#e4bd86':'#edc894';
+  let marks='';
+  if(roof){col='#54847d';marks='roof';}
+  else if(mode==='now'&&now || mode==='next'&&next || mode==='both'&&now&&next){col='#4c6867';marks='shadow';}
+  else if(mode==='both'&&(now||next)){col=now?'#b09270':'#d6b28b';marks=now?'now':'next';}
+  rect(c,x,y,tw,th,col);
+  line(c,x+1,y+1,x+tw-1,y+1,'#fff1',2);
+  if(marks==='roof'){
+    for(let k=0;k<3;k++)line(c,x+11+k*4,y+th-9,x+16+k*4,y+th-14,'#a9c0a7',1.3);
+  }else if(marks==='shadow'){
+    hatch(c,x,y,false,'#8ca299'); if(mode==='both')hatch(c,x,y,true,'#718d84');
+  }else if(marks){hatch(c,x,y,marks==='next',marks==='now'?'#766c5c':'#a88f70');}
+  if(!marks)for(let k=0;k<3;k++){const xx=x+9+(p*17+k*27)%66, yy=y+8+(p*11+k*13)%39;rect(c,xx,yy,2,1,'#ba966e');}
+  c.strokeStyle='#635a47';c.lineWidth=1.25;c.strokeRect(x+.5,y+.5,tw-1,th-1);
+}
+function curb(c,x,y){
+  const cols=['#b28e71','#c29d79'];rect(c,x+2,y+3,tw-4,th-5,'#735e51');
+  for(let k=0;k<3;k++){for(let j=0;j<2;j++){let xx=x+5+k*27, yy=y+3+j*23;rect(c,xx,yy,25,20,cols[(j+k)%2]);line(c,xx+1,yy+1,xx+23,yy+1,'#dec6a4',2);}}
+}
+function pillar(c,x,y,h,moving) {
+  const b=y+38, top=b-19-h*5;
+  ellipse(c,x+1,b+4,24,6,'#463b3355');
+  if(moving){
+    for(const dx of [-11,12]){circle(c,x+dx,b+5,5,ink);circle(c,x+dx,b+5,2,'#c0ad8d');}
+    rect(c,x-20,b-1,40,5,ink);rect(c,x-19,b-3,38,4,'#c8643b');
+  }else{
+    poly(c,[[x-21,b-4],[x+13,b-4],[x+21,b],[x-13,b]],'#a99876');
+    poly(c,[[x-21,b-4],[x-13,b],[x+21,b],[x+21,b+4],[x-13,b+5],[x-21,b]],'#5b5042');
+  }
+  rect(c,x-12,top+2,24,b-top-3,moving?'#aa5531':'#a68f69');
+  rect(c,x+3,top+2,9,b-top-4,moving?'#81472f':'#766b53');
+  for(let j=0;j<h;j++) rect(c,x-10,top+8+j*6,10,2,moving?'#f3c78c':'#e2ce9e');
+  poly(c,[[x-18,top],[x-9,top-5],[x+17,top-5],[x+19,top],[x+10,top+4],[x-17,top+4]],moving?'#d97543':'#c4ad80');
+  line(c,x-17,top+4,x+10,top+4,ink,2);
+  if(moving){line(c,x-14,top-1,x+13,top-1,'#f4bd79',2);}
+}
+function door(c,x,y){
+  const b=y+43,top=b-43;
+  ellipse(c,x,b+3,24,5,'#252d2b66');
+  rect(c,x-17,top+11,34,34,'#e9a468');circle(c,x,top+12,17,'#e9a468');
+  rect(c,x-12,top+12,24,32,'#3e3b32');circle(c,x,top+12,12,'#3e3b32');
+  rect(c,x-9,top+15,17,28,'#bd5c35');rect(c,x-9,top+14,3,29,'#d9824c');
+  circle(c,x+4,b-12,1.7,'#f3d79e');rect(c,x-19,b,38,4,'#d8a374');
+  poly(c,[[x-4,top+1],[x,top-3],[x+4,top+1],[x,top+5]],'#863f27');
+}
+function porter(c,x,y,failed){
+  const b=y+43;
+  ellipse(c,x,b+3,17,5,'#2d373966');
+  if(failed){c.strokeStyle='#a93524';c.lineWidth=3;c.strokeRect(x-21,b-43,43,49);}
+  line(c,x-4,b-12,x-7,b+1,ink,5);line(c,x+2,b-11,x+7,b+1,ink,5);
+  rect(c,x-11,b,8,3,'#242e2e');rect(c,x+4,b,9,3,'#242e2e');
+  poly(c,[[x-5,b-31],[x+4,b-30],[x+8,b-11],[x-9,b-11]],'#eee0af');
+  poly(c,[[x-4,b-30],[x+5,b-30],[x+8,b-24],[x,b-24],[x-6,b-16]],'#c25d35');
+  rect(c,x-4,b-38,10,9,'#a97353');rect(c,x+4,b-34,4,3,'#c4946c');
+  poly(c,[[x-10,b-37],[x-5,b-43],[x+4,b-44],[x+8,b-38],[x+13,b-36],[x-13,b-36]],ink);
+  line(c,x-6,b-27,x+7,b-18,'#534d3f',2);
+  rect(c,x+3,b-21,12,12,'#333f40');rect(c,x+5,b-19,8,4,'#bc845a');rect(c,x+8,b-18,2,2,'#f4d7a2');
+}
+function draw(canvas,level,state,{mode='both',phase=state.phase,failed=false}={}){
+  const scale=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=W*scale;canvas.height=H*scale;
+  const c=canvas.getContext('2d');c.scale(scale,scale);scenery(c);
+  const base=y0+th*level.height,end=x0+tw*level.width;
+  poly(c,[[x0-7,y0],[end+6,y0],[end+6,base+10],[end-9,base+20],[x0-7,base+20]],'#6d5745');
+  rect(c,x0-6,base+2,end-x0+12,11,'#9a795a');
+  for(let i=0;i<level.width;i++)line(c,x0+i*tw,base+3,x0+i*tw-5,base+12,'#6d5745',2);
+  rect(c,x0-5,y0-5,end-x0+10,base-y0+8,'#76644e');
+  const now=shadows(level,state.posts,phase),next=shadows(level,state.posts,(phase+1)%8);
+  for(let p=0;p<level.field.length;p++){
+    const x=x0+p%level.width*tw,y=y0+Math.floor(p/level.width)*th,t=level.field[p];
+    floor(c,x,y,t,[now.has(p),next.has(p)],p,mode);
+    if(t==='#')curb(c,x,y);
+  }
+  for(let i=0;i<level.width;i++)label(c,String.fromCharCode(65+i),x0+(i+.5)*tw,base+35,13,'#654d38');
+  for(let i=0;i<level.height;i++)label(c,String(i+1),x0-20,y0+(i+.53)*th,13,'#654d38');
+  for(let p=0;p<level.field.length;p++){
+    const x=x0+(p%level.width+.5)*tw,y=y0+Math.floor(p/level.width)*th;
+    if(p===level.goal)door(c,x+(state.p===p?-13:0),y);
+    const id=state.posts.indexOf(p);if(id>=0){
+      pillar(c,x,y,level.posts[id].h,level.posts[id].movable);
+      label(c,String(id+1),x+24,y+45,11,'#3d392f');
+    }
+    if(p===state.p)porter(c,x+(p===level.goal?13:0),y,failed);
+  }
+}
+function hit(canvas,event,level){
+  const r=canvas.getBoundingClientRect(),x=Math.floor(((event.clientX-r.left)*W/r.width-x0)/tw),
+    y=Math.floor(((event.clientY-r.top)*H/r.height-y0)/th);
+  return x<0||x>=level.width||y<0||y>=level.height?-1:y*level.width+x;
+}
+
+return {draw,hit};
+})();
+const module_app = (() => {
+const {compile,phases,initial,step,solve,replay,neighbor,directions,shadows} = module_engine;
+const {yards} = module_levels;
+const {draw,hit} = module_scene;
+
+const levels=yards.map(compile), $=id=>document.getElementById(id);
+const labels={U:'上',R:'右',D:'下',L:'左',W:'等'}, glyph={U:'↑',R:'→',D:'↓',L:'←',W:'·'};
+const keyName='sundown-porters-campaign-1';
+const fresh=()=>({v:1,i:0,paths:levels.map(()=>''),bests:levels.map(()=>null)});
+function load(){
+  const clean=fresh();
+  try{
+    const raw=JSON.parse(localStorage.getItem(keyName));
+    if(!raw||raw.v!==1)return clean;
+    if(Number.isInteger(raw.i)&&levels[raw.i])clean.i=raw.i;
+    for(let i=0;i<levels.length;i++){
+      for(const k of ['paths','bests']){
+        const path=raw[k]?.[i];if(typeof path!=='string'||!/^[URDLW]*$/.test(path))continue;
+        try{const session=replay(levels[i],path);if(k==='paths'||session.kind==='won')clean[k][i]=path;}catch{}
+      }
+    }
+  }catch{}
+  return clean;
+}
+const game=load();let mode='both',message=null,filmPath='',filmIndex=0;
+const yard=()=>levels[game.i], path=()=>game.paths[game.i];
+const format=n=>String(n).padStart(2,'0');
+const coord=(l,p)=>String.fromCharCode(65+p%l.width)+(Math.floor(p/l.width)+1);
+const stopped=k=>k!=='safe';
+function save(){try{localStorage.setItem(keyName,JSON.stringify(game));$('storage').textContent='当前进度已自动保存至本机';}catch{$('storage').textContent='浏览器存储不可用，本次进度留在当前页面';}}
+function source(l,ids){return ids.map(x=>x==='roof'?'廊檐':(l.posts[x].movable?'轨柱':'石柱')+String(x+1)).join('、')||'无遮阴';}
+function showMessage(title,body,kind='normal',button=null){
+  const el=$('message');el.className='message '+kind;el.replaceChildren();
+  const wrap=document.createElement('div'), b=document.createElement('b');b.textContent=title+'　';wrap.append(b,document.createTextNode(body));el.append(wrap);
+  if(button){const btn=document.createElement('button');btn.textContent=button[0];btn.onclick=button[1];el.append(btn);}
+}
+function selectYard(i){game.i=i;mode='both';message=null;save();render();}
+function undo(){if(!path())return;game.paths[game.i]=path().slice(0,-1);message=['已撤步','恢复到上一拍的柱位和日影。'];save();render();}
+function move(a){
+  const l=yard(),{state,kind}=replay(l,path());if(stopped(kind))return;
+  const r=step(l,state,a);
+  if(r.kind==='blocked'){
+    const why={wall:'院墙或边界挡住了去路。',fixed:'灰色石柱固定在地面。',jam:'柱前有阻挡，无法向该方向推动。'};
+    message=['未消耗拍数',why[r.why]??'无效动作。'];render();return;
+  }
+  game.paths[game.i]+=a;
+  if(r.kind==='won'&&(game.bests[game.i]===null||path().length<game.bests[game.i].length))game.bests[game.i]=path();
+  message=null;save();render();
+}
+function displayMessage(l,s){
+  const r=s.frames.at(-1);
+  if(s.kind==='won'){
+    const more=game.i<levels.length-1;
+    showMessage('已送达',path().length+' 拍，底片已入暗房。', 'won',
+      more?['下一院 →',()=>selectYard(game.i+1)]:['查看送件记录',()=>openFilm(path())]);return;
+  }
+  if(s.kind.startsWith('exposed')){
+    const late=s.kind==='exposed-next';
+    showMessage(late?'下拍曝光':'本拍曝光',coord(l,s.state.p)+' · '+(late?'落脚时有影，转向'+phases[s.state.phase][2]+'后失去遮阴。':'落脚时朝'+phases[r.phase][2]+'投影，未能遮住底片。'),'danger',['撤步重试',undo]);return;
+  }
+  if(message){showMessage(...message);return;}
+  if(!r){showMessage('送件任务',l.tip);return;}
+  showMessage(r.pushed>=0?'已推柱':r.action==='W'?'原地等候':'安全落脚',coord(l,s.state.p)+' · 本拍由'+source(l,r.nowShade)+'遮挡，下拍由'+source(l,r.nextShade)+'接手。');
+}
+function render(){
+  const l=yard(),s=replay(l,path()),r=s.frames.at(-1),failed=s.kind.startsWith('exposed');
+  const phase=failed?r.phase:s.state.phase;
+  $('count').textContent=format(game.bests.filter(x=>x!==null).length)+' / '+format(levels.length);
+  $('yards').value=String(game.i);$('yardTag').textContent='COURT '+format(l.id)+' / '+l.en;$('yardName').textContent=l.name;
+  $('beat').textContent='行动 '+format(path().length)+' 拍';
+  $('now').textContent=phases[phase][3]+' '+phases[phase][2];$('next').textContent=phases[(phase+1)%8][3]+' '+phases[(phase+1)%8][2];
+  $('phases').replaceChildren(...phases.map((item,i)=>{const el=document.createElement('span');el.textContent=item[3];el.title='影向'+item[2];el.className=i===phase?'active':i===(phase+1)%8?'upcoming':'';return el;}));
+  for(const btn of document.querySelectorAll('[data-view]'))btn.setAttribute('aria-pressed',String(btn.dataset.view===mode));
+  for(const btn of document.querySelectorAll('[data-act]'))btn.disabled=stopped(s.kind);
+  $('undo').disabled=!path();$('hint').disabled=stopped(s.kind);$('restart').disabled=!path();
+  draw($('scene'),l,s.state,{mode,phase,failed});
+  $('scene').setAttribute('aria-label','院图，当前位置 '+coord(l,s.state.p)+'，暗门 '+coord(l,l.goal)+'。本拍影向'+phases[phase][2]+'，下拍影向'+phases[(phase+1)%8][2]+'。方向键移动，空格等待。');
+  displayMessage(l,s);$('note').textContent=l.story;
+  $('recent').textContent='动作 '+([...path().slice(-12)].map(a=>glyph[a]).join(' ')||'—')+'　/　最佳 '+(game.bests[game.i]?.length??'—')+' 拍';
+}
+function openFilm(actions){filmPath=actions;filmIndex=actions.length;renderFilm();if(!$('log').open)$('log').showModal();}
+function renderFilm(){
+  const l=yard(),s=replay(l,filmPath.slice(0,filmIndex)),r=s.frames.at(-1),failed=s.kind.startsWith('exposed');
+  draw($('film'),l,s.state,{mode:'both',phase:r?.phase??s.state.phase,failed});
+  $('back').disabled=!filmIndex;$('forth').disabled=filmIndex===filmPath.length;
+  $('frame').textContent=format(filmIndex)+' / '+format(filmPath.length);
+  $('frameText').textContent=r?('第 '+filmIndex+' 拍 · '+labels[r.action]+(r.pushed>=0?'（推柱）':'')+' · '+coord(l,r.after.p)+'。本拍'+phases[r.phase][3]+' '+source(l,r.nowShade)+'，下拍'+phases[r.after.phase][3]+' '+source(l,r.nextShade)+'。'+({won:'送达。','exposed-now':'本拍曝光。','exposed-next':'下拍曝光。',safe:'安全。'}[r.kind])):('起点 '+coord(l,l.start)+'。底片尚未出发。');
+  $('best').disabled=game.bests[game.i]===null;
+}
+for(const [i,l] of levels.entries()){const o=document.createElement('option');o.value=i;o.textContent=format(l.id)+' '+l.name;$('yards').add(o);}
+$('yards').onchange=e=>selectYard(Number(e.target.value));
+for(const b of document.querySelectorAll('[data-act]'))b.onclick=()=>move(b.dataset.act);
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{mode=b.dataset.view;render();};
+$('scene').onclick=e=>{
+  const l=yard(),p=hit($('scene'),e,l),s=replay(l,path());if(p<0||stopped(s.kind))return;
+  for(const [a,[dx,dy]] of Object.entries(directions))if(neighbor(l,s.state.p,dx,dy)===p){move(a);return;}
+  const post=s.state.posts.indexOf(p),ph=s.state.phase;
+  const info=post>=0?((l.posts[post].movable?'可推轨柱':'固定石柱')+'，影长 '+l.posts[post].h+' 格。'):l.field[p]==='#'?'矮墙，阻挡行走与柱影。':
+    ('本拍'+source(l,shadows(l,s.state.posts,ph).get(p)??[])+'，下拍'+source(l,shadows(l,s.state.posts,(ph+1)%8).get(p)??[])+'。');
+  message=['查看 '+coord(l,p),info];render();
+};
+$('undo').onclick=undo;$('restart').onclick=()=>{game.paths[game.i]='';message=['重新开局','底片回到起点，柱位与日相已复原。'];save();render();};
+$('hint').onclick=()=>{const route=solve(yard(),replay(yard(),path()).state).path;
+  message=route?['下一步提示',route[0]==='W'?'留在脚下，等一拍。':'朝'+labels[route[0]]+'走一格。']:['这条路已走不通','撤回一次推柱，或重新开局。'];render();};
+$('rulesBtn').onclick=()=>$('rules').showModal();$('logBtn').onclick=()=>openFilm(path());
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
+$('back').onclick=()=>{filmIndex--;renderFilm();};$('forth').onclick=()=>{filmIndex++;renderFilm();};
+$('best').onclick=()=>openFilm(game.bests[game.i]);
+$('download').onclick=()=>{
+  const l=yard(),s=replay(l,filmPath);
+  const data={format:'sundown-route-v1',yard:l.id,name:l.name,actions:filmPath,ending:s.kind,frames:s.frames};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='sundown-court-'+format(l.id)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||document.querySelector('dialog[open]')||e.target.tagName==='SELECT')return;
+  const k=e.key.toLowerCase();
+  if(k===' '&&e.target.tagName==='BUTTON')return;
+  const a={arrowup:'U',arrowright:'R',arrowdown:'D',arrowleft:'L',w:'U',d:'R',s:'D',a:'L',' ':'W'}[k];
+  if(a){e.preventDefault();move(a);}else if(k==='z'){e.preventDefault();undo();}
+});
+render();
+
+return {};
+})();
+</script></body></html>
