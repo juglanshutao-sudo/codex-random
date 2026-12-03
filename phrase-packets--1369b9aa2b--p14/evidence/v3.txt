@@ -1,0 +1,28 @@
+V3 builds on the V2 write-path fix. Branch point V2 SHA-256 is recorded in v2.txt.
+Wire check: python3 -B experiments/v3_witnesses.py
+Test suite: python3 -B -m unittest -v
+Demo: python3 -B packets.py replay --bound examples/relay-model.json examples/relay-window.bound.pp
+Bound format: B1 + 8-byte model tag + original bare frame. Hand vector ABBAAAB, equal-weight-ratio models, altered models, every strict prefix of the 14-byte hand frame, final surplus byte, tag damage and Unicode tokens exercised.
+test_boundary_failures (test_binding.BindingTests.test_boundary_failures) ... ok
+test_bundled_relay (test_binding.BindingTests.test_bundled_relay) ... ok
+test_hand_vector_and_accounting (test_binding.BindingTests.test_hand_vector_and_accounting) ... ok
+test_model_identity_and_order (test_binding.BindingTests.test_model_identity_and_order) ... ok
+test_interruption_never_replaces_previous_output (test_output.OutputTests.test_interruption_never_replaces_previous_output) ... ok
+test_paths_and_aliases (test_output.OutputTests.test_paths_and_aliases) ... ok
+test_all_sources (test_packets.TestPackets.test_all_sources) ... ok
+test_bad_model_or_source (test_packets.TestPackets.test_bad_model_or_source) ... ok
+test_handbook (test_packets.TestPackets.test_handbook) ... ok
+test_malformed_frames (test_packets.TestPackets.test_malformed_frames) ... ok
+test_optimum_by_enumeration (test_packets.TestPackets.test_optimum_by_enumeration) ... ok
+test_tie_order (test_packets.TestPackets.test_tie_order) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.276s
+
+OK
+12093443b3ddb68ac1ed0c6b92e46bab61325e1265f76985879762f51b17d209  packets.py
+5b6ddd51f6665629cbf2cffc588b02ee405cee5ab27da3d75d844ff30b0f2501  test_binding.py
+d904770f32e6ee6ac3f697b288071bb2f7e66137c199ea197af48fa78ff3e60e  test_output.py
+a7830c51bbc8bba015d3b4b5002b561f463e41f520ae39c7c941e6fa3c642e11  examples/relay-reserved.pp
+84a7e7838ba991831e6f64bd15b8a3c83acfa2dae72799c7598d33e48f16fe84  examples/relay-window.bound.pp
+d6b1b846dc7ecd3495ae50192f8ec3516a01e5f25339a94e312b63d64f557662  examples/relay-window.pp

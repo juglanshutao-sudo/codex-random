@@ -1,0 +1,46 @@
+12 proposals; 2 valid.
+
+shade/b   source lines 1   collateral pixels 14
+--- before.loom
++++ after.loom
+@@ -15,3 +15,4 @@
+ ..c..
+ end
+ draw row lamp 1 0 3 6 0 -
++shade row 1 c b
+changed (x,y,from,to) [[8, 1, 'c', 'b'], [9, 1, 'c', 'b'], [10, 1, 'c', 'b'], [7, 2, 'c', 'b'], [8, 2, 'c', 'b'], [9, 2, 'c', 'b'], [10, 2, 'c', 'b'], [11, 2, 'c', 'b'], [7, 3, 'c', 'b'], [9, 3, 'c', 'b'], [11, 3, 'c', 'b'], [8, 4, 'c', 'b'], [9, 4, 'c', 'b'], [10, 4, 'c', 'b'], [9, 6, 'c', 'b']]
+nnnknnnnnknnnnnknnn
+nncccnnnbbbnnncccnn
+ncccccnbbbbbncccccn
+nckckcnbkbkbnckckcn
+nncccnnnbbbnnncccnn
+nnnknnnnnknnnnnknnn
+nnncnnnnnbnnnnncnnn
+nnnnnnnnnnnnnnnnnnn
+
+fork/b   source lines 10   collateral pixels 0
+--- before.loom
++++ after.loom
+@@ -15,3 +15,13 @@
+ ..c..
+ end
+ draw row lamp 1 0 3 6 0 -
++tile fork
++..k..
++.ccc.
++ccbcc
++ckckc
++.ccc.
++..k..
++..c..
++end
++swap row 1 fork
+changed (x,y,from,to) [[9, 2, 'c', 'b']]
+nnnknnnnnknnnnnknnn
+nncccnnncccnnncccnn
+ncccccnccbccncccccn
+nckckcnckckcnckckcn
+nncccnnncccnnncccnn
+nnnknnnnnknnnnnknnn
+nnncnnnnncnnnnncnnn
+nnnnnnnnnnnnnnnnnnn

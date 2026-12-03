@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132e27"><title>末线跳球 · Endline</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body><header><div class="mast"><div class="identity"><span class="crest" aria-hidden="true"><i></i></span><span>ENDLINE <small>FIELD CLUB</small></span></div><nav aria-label="比赛模式"><button id="tactics">战术章</button><button id="duel">双人赛</button></nav><button id="rules" class="rules">玩法说明 <span>?</span></button></div></header>
+<main><section class="heading"><div><div class="eyebrow"><i></i> THE TACTICS ROOM</div><h1>末线跳球<span>Endline.</span></h1></div><p>公共桥子，八向连跳。<br><strong>把球送上对手的终线。</strong></p></section>
+<div class="layout"><section class="stadium" aria-label="比赛球场"><div class="fieldhead"><div><span class="live"></span><b id="fieldmode">战术演练</b><small> / MATCH BOARD</small></div><button id="changeChapter" class="jumpchapter" hidden>换章</button><strong id="turn"></strong></div>
+<div class="pitchwrap"><div class="field" id="field"><div class="markings" aria-hidden="true"><i class="center"></i><i class="box left"></i><i class="box right"></i></div><div id="coords" aria-hidden="true"></div><svg id="traces" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true"></svg><div id="grid" role="group" aria-label="球场坐标，方向键移动，回车行动"></div></div></div>
+<div class="legend"><span><i class="sball"></i>球</span><span><i class="sbridge"></i>公共桥子</span><span><i class="slanding"></i>可跳落点</span><b id="attack"></b></div>
+<div class="actionbar"><div class="status" id="status" role="status"></div><div class="buttons" id="buttons"></div></div></section>
+<aside><section class="chapter"><div class="ctop"><span class="eyebrow" id="booklabel">TACTICAL PLAYBOOK</span><span id="chaptercount"></span></div><div class="titleline"><h2 id="title"></h2><span id="tag"></span></div><p id="brief"></p><div id="chapterbar"></div></section>
+<section class="rail ledger"><div class="railhead"><h3>场边记录</h3><span>TOUCHLINE LOG</span></div><div id="log"></div></section>
+<section class="rail archive"><div class="railhead"><h3>局谱</h3><span>REPLAY DESK</span></div><div class="archivebuttons"><button id="replay">逐步回放</button><button id="save">导出局谱</button><button id="load">导入局谱</button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="persist"></p></section></aside></div>
+<footer><span>ENDLINE FIELD CLUB</span><i></i><span>PHUTBALL &nbsp; / &nbsp; 9 × 7</span></footer></main>
+<dialog id="dialog"><div class="dialoghead"><b id="dlgtitle"></b><button id="close" aria-label="关闭">×</button></div><div id="dlgbody"></div></dialog></body></html>

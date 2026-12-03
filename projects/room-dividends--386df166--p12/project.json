@@ -1,0 +1,30 @@
+{
+  "project_id": "20261202-386df166-P12",
+  "batch_id": "20261202-386df166",
+  "slot": "P12",
+  "title": "Room Dividends · 房租差额证明",
+  "category": "G",
+  "owner": "/root/p12",
+  "purpose": "公平分配算法学习者",
+  "main_user_action": "输入报价与总租，检查房间匹配与价格",
+  "core_mechanism": "最大权完美匹配后求价格差约束，输出逐对无嫉妒证书与可加和租金",
+  "inputs_outputs": "估值矩阵→指派、精确价格与证书",
+  "project_path": "projects/room-dividends--386df166--p12",
+  "distinct_from_related_projects": [
+    "Vessel Divvy对不可分物验证EF1，本题调节可转移价格达到精确无嫉妒"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "01dc1448",
+  "run": "python room_dividends.py solve examples/courtyard.json",
+  "demo": "evidence/demo.txt",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p11",
+    "/root"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "README.md",
+  "verified_scope": "精确分租、独立线性规划与穷举对读；整分搜索预算用尽时给出未决状态。",
+  "source_baseline": "01dc1448"
+}

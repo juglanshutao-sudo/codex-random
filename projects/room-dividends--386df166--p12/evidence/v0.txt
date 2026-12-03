@@ -1,0 +1,7 @@
+(0, 1) exact ('11/2', '7/2') EF True
+rounded (5, 4) EF False
+rounded (6, 3) EF False
+(1, 0) exact ('11/2', '7/2') EF True
+rounded (5, 4) EF False
+rounded (6, 3) EF False
+Both tenants require p0-p1=2. With total 9, 2*p0=11: integer pricing impossible.

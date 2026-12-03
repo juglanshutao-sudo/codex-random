@@ -1,0 +1,65 @@
+{
+  "xy": [
+    3,
+    2
+  ],
+  "ink": "w",
+  "background": "n",
+  "layers_back_to_front": [
+    {
+      "draw": "school",
+      "instance": 0,
+      "tile": "fish",
+      "u": 0,
+      "v": 1,
+      "raw": "a",
+      "ink": "a",
+      "flip": "x",
+      "origin": [
+        -1,
+        1
+      ],
+      "source_line": 9
+    },
+    {
+      "draw": "school",
+      "instance": 1,
+      "tile": "fish",
+      "u": 4,
+      "v": 1,
+      "raw": "a",
+      "ink": "a",
+      "flip": "x",
+      "origin": [
+        3,
+        1
+      ],
+      "source_line": 9
+    },
+    {
+      "draw": "crest",
+      "instance": 0,
+      "tile": "foam",
+      "u": 1,
+      "v": 1,
+      "raw": "w",
+      "ink": "w",
+      "flip": "y",
+      "origin": [
+        2,
+        2
+      ],
+      "source_line": 14
+    }
+  ],
+  "same_visible_literal": [
+    [
+      3,
+      2
+    ],
+    [
+      9,
+      2
+    ]
+  ]
+}

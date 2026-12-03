@@ -1,0 +1,550 @@
+[
+  {
+    "slug": "clock-triad",
+    "title": "三钟归因台",
+    "mechanism": "将三个合成钟的同步频率序列配对相减，逐对求方差，以三角帽线性逆解归因各钟。三钟各自的白噪声叠加可调强度和符号的共同因子，检验有限样本负估计和相关时的系统偏差。",
+    "io": "输入三个独立噪声标准差、共同因子载荷、记录长度、重复数、种子；输出各钟真实方差、总体帽估计、直接对参考钟差分的基线估计、重复实验偏差/误差/负值率与同模不可辨识证书。",
+    "difference": "clock-scatter--55f5--p01 与 gap-allan--33bd978d--p02 研究给定钟序列的时域稳定指标；本项目由三组差分反推每个钟的噪声，并构造差分相同而绝对方差不同的两世界。",
+    "challenges": [
+      "协方差项改变估计方向",
+      "弱钟的有限样本负值",
+      "共同载荷完全抵消使反演不可辨识"
+    ],
+    "uncertainty": "独立条件下去掉参考钟噪声能否降低预先指定目标钟的均方误差？在不同共模载荷下是否会翻转；负估计是抽样噪声还是负总体归因？",
+    "validation": "多种载荷与记录长度的固定种子配对复现，核对每项理论期望与蒙特卡洛标准误，独立构造可手算正交序列、负估计以及精确相同的成对观测；不裁剪负值。",
+    "refs": [
+      {
+        "title": "Riley, Handbook of Frequency Stability Analysis, §10.14, pp. 93–95（线性逆解）",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf"
+      },
+      {
+        "title": "Tavella and Premoli, Characterization of Frequency Standard Instability by Estimation of Their Covariance Matrix（相关与负估计）",
+        "url": "https://ntrs.nasa.gov/citations/19920024130"
+      },
+      {
+        "title": "AllanTools, three_cornered_hat_phase（独立假设、配对顺序与方差恒等式）",
+        "url": "https://allantools.readthedocs.io/en/latest/functions.html#allantools.three_cornered_hat_phase"
+      }
+    ],
+    "slot": "P01",
+    "category": "F",
+    "project_path": "clock-triad--1369b9aa2b--p01",
+    "owner": "/root/p01",
+    "purpose": "Frequency metrologist distinguishes individual oscillator noise from unobservable common motion"
+  },
+  {
+    "slug": "rank-measure",
+    "title": "秩选量测台",
+    "mechanism": "平衡秩集抽样每轮从 k 个独立候选组分别测量估排第 1 至 k 名的一个单位；对照同等精测数简单随机抽样，再将排序开销计入总预算。",
+    "io": "输入分布或离散总体、组大小 k、排序误差/独立乱排概率、排序与精测费用、种子；输出精测/预筛计数、均值偏差、MSE 比、排序成本交叉点及重复实验不确定度。",
+    "difference": "phase-walk--5abd1a--p01 研究周期样带上空间系统抽样，rounded-bootstrap-coverage--3b56c536--p03 检验舍入后区间覆盖；本项目以多组内名次决定有限次昂贵测量。",
+    "challenges": [
+      "相同测量数与相同货币预算结论可能不同",
+      "排序错误使各名次条件分布重叠",
+      "避免在同一组内取得多项导致虚假效率"
+    ],
+    "uncertainty": "预指定分布和等精测数时秩选能否减少至少 15% MSE；预筛成本和排序退化在哪些区间逆转优势？",
+    "validation": "均匀总体完美排名的次序统计量方差解析对照、k=1 与全乱排的中性对照、有限离散支持的小例穷举、固定种子蒙特卡洛与误差区间。",
+    "refs": [
+      {
+        "title": "McIntyre, A method for unbiased selective sampling, using ranked sets（抽样设计）",
+        "url": "https://connectsci.au/cp/article-abstract/3/4/385/28646/A-method-for-unbiased-selective-sampling-using"
+      },
+      {
+        "title": "RSSampling, The R Journal（设计与实现参照）",
+        "url": "https://journal.r-project.org/articles/RJ-2019-039/"
+      },
+      {
+        "title": "Frey, Bounds on the efficiency of unbalanced ranked-set sampling（均匀分布、效率界及误排）",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/03610926.2018.1543769"
+      }
+    ],
+    "slot": "P02",
+    "category": "F",
+    "project_path": "rank-measure--1369b9aa2b--p02",
+    "owner": "/root/p02",
+    "purpose": "Sampling researcher chooses inexpensive rankings for costly measurements"
+  },
+  {
+    "slug": "tandem-order",
+    "title": "双工序换组台",
+    "mechanism": "以两机流水车间为对照，从零换型的 Johnson 排程扩展到有工件族相关换型时间的工况；等目标函数调用预算下比较 Johnson 种子和族聚类种子的移位局搜，用全排列作小规模最优证书。",
+    "io": "输入两道工时、工件族、机器切换费用、评估预算；输出每道开完工、换型/空闲贡献、起点与结束序列、相对最优差距、配对差与费用强度转折点。",
+    "difference": "rate-rehearsal--a83f6b--p14 调度事件时钟，freight-lots--bcb7c28963--p02 分配固定费用运力；本项目约束两台串联设备并用带族换型的排列搜索检验 Johnson 的迁移能力。",
+    "challenges": [
+      "固定不可预先换型的语义和初始无换型",
+      "相同预算与固定打破平局规则",
+      "族结构可能使 Johnson 起点更差"
+    ],
+    "uncertainty": "在弱至强换型费用下，Johnson 起点的等预算局搜是否降低平均最优差距；有无族聚类起点更好的可重放反例？",
+    "validation": "无换型时 Johnson 与小实例全排列最优相同，手算换型轨迹，固定配对势强扫面，报告目标评估次数与精确最优差。",
+    "refs": [
+      {
+        "title": "Johnson, Optimal two- and three-stage production schedules（零序列相关换型基线）",
+        "url": "https://doi.org/10.1002/nav.3800010110"
+      },
+      {
+        "title": "Nawaz, Enscore and Ham, A heuristic algorithm for the m-machine, n-job flow-shop sequencing problem（插入思想）",
+        "url": "https://doi.org/10.1016/0305-0483(83)90088-9"
+      },
+      {
+        "title": "Ruiz, Maroto and Alcaraz, Solving the flowshop scheduling problem with sequence dependent setup times using advanced metaheuristics（序列相关换型）",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0377221704000529"
+      }
+    ],
+    "slot": "P03",
+    "category": "F",
+    "project_path": "tandem-order--1369b9aa2b--p03",
+    "owner": "/root/p03",
+    "purpose": "Production researcher compares sequencing policies under family changeovers"
+  },
+  {
+    "slug": "radix-orbit",
+    "title": "基数余环台",
+    "mechanism": "约分后按与基数共有的素因子提取前导长度，用剩余分母的乘法阶和整除证书算循环长度；比较逐余数长除法与按剩余分母共享阶的查询，在稀疏及密集重复负载上计入分解预处理。",
+    "io": "输入基数及精确分子分母查询流、缓存策略；输出前缀/周期长度、终止标记、闭环见证、算法一致率、冷启动与累计操作成本和交叉点。",
+    "difference": "decimal-witness--7c41--p16 与 horner-witness--af1d--p03 处理十进制审计/多项式舍入，phase-watch--c7a91--p08 处理时间相位；本项目围绕有理数展开结构共享及计算费用。",
+    "challenges": [
+      "复合基数的素因子重数决定前缀",
+      "约分改变周期，终止余数不可当作一位循环",
+      "分解、模幂与缓存命中均须入账，还要使用同等缓存的长除法基线"
+    ],
+    "uncertainty": "具有重复分母和重复约分结果的工作量何时足以摊薄乘法阶的预处理；以短周期稀疏查询构造不能获益的反例。",
+    "validation": "多基数/零值/未约分/终止与非终止的枚举对照；验证阶 d 符合 b^d=1 且所有素因子 p 满足 b^(d/p)≠1；预登记操作计费，报告两种基线的累计分项成本与符号反转。",
+    "refs": [
+      {
+        "title": "Rosen, Elementary Number Theory and Its Applications, Decimal Fractions（任意基数前缀与周期）",
+        "url": "https://users.fmf.uni-lj.si/lavric/Rosen%20-%20Elementary%20number%20theory%20and%20its%20applications.pdf#page=353"
+      },
+      {
+        "title": "Dummit, Modular Arithmetic in Z（阶与分母的关系）",
+        "url": "https://dummit.cos.northeastern.edu/teaching_sp23_3527/numthy_2_modular_arithmetic_v3.50.pdf#page=18"
+      },
+      {
+        "title": "SageMath, Elements of Z/nZ（乘法阶语义与实现参照）",
+        "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/integer_mod.html"
+      }
+    ],
+    "slot": "P04",
+    "category": "F",
+    "project_path": "radix-orbit--1369b9aa2b--p04",
+    "owner": "/root/p04",
+    "purpose": "Numerical systems researcher predicts long-division cost by workload"
+  },
+  {
+    "slug": "leadscrew-exchange",
+    "title": "车床挂轮选配台 · Leadscrew Exchange",
+    "mechanism": "以分数表示目标螺距及丝杠导程。按库存重数枚举单级与复合传动，保留准确率最高且可按有限齿轮数量装成的组合，按误差、级数、齿数序列排序。",
+    "io": "丝杠导程或 TPI、目标螺距或 TPI、可用齿数及件数、检验长度 → 配齿布局、实际导程、误差方向与指定长度的累计偏差、可保存的工单。",
+    "difference": "CGTK 侧重特定机型。本项目用通用假设、库存逐件核对及误差工单支持缺件时的比较。库中玑镂车床绘制传动曲线，与按库存选配螺纹挂轮不同。",
+    "challenges": [
+      "精确英制公制转换、分数比较，确保相同齿数件数不足时不能重复使用。",
+      "识别级交换的等价比值与具有不同齿数组合的替代件。给出近似解误差的符号及跨长度累计的含义。"
+    ],
+    "uncertainty": "齿轮挂架空间、模数、轴套与惰轮位置取决于机床。工单表达传动比方案，须由使用者在机床表与实物复核。",
+    "validation": [
+      "8 TPI 丝杠配 40→127 齿得到精确 1 mm 导程。",
+      "16 TPI 丝杠送入 Grizzly 13 TPI 的 40/65×60/30，结果为 13 TPI。",
+      "缺一只同齿数件使对应复合方案消失，其他合法方案继续列出。零值和无有效齿轮组应给出可操作反馈。"
+    ],
+    "refs": [
+      {
+        "title": "LittleMachineShop · Change Gears for Threading",
+        "url": "https://littlemachineshop.com/pages/change-gears",
+        "finding": "制造商描述主轴与丝杠的转速比如何决定每英寸牙数，并提供选择挂轮的实际工作入口。"
+      },
+      {
+        "title": "Grizzly G8688 owner’s manual · gear charts, figs. 25–27",
+        "url": "https://cdn0.grizzly.com/manuals/g8688_m.pdf#page=28",
+        "finding": "表中 13 TPI 的四件为 40、65、60、30，另有无需 C 的单级行，可用于交叉校验。"
+      },
+      {
+        "title": "A. S. Budden · CGTK mini-lathe change gear calculator",
+        "url": "https://www.cgtk.co.uk/metalwork/calculators/changegears/minilathe",
+        "finding": "作者为自己的 Sieg SC2 寻找替代配置。页面有自定义库存、四轮选项以及英制、公制导程输入。"
+      }
+    ],
+    "need": "小型车床拥有者手头的齿轮可能与机床铭牌配置不同，需要在备货加工前知道现有齿轮可配出哪些螺距、精度差多少。",
+    "slot": "P05",
+    "category": "C",
+    "project_path": "leadscrew-exchange--1369b9aa2b--p05",
+    "owner": "/root/p05",
+    "purpose": "Lathe operator selects available gear trains for a requested thread pitch"
+  },
+  {
+    "slug": "archive-reel-ruler",
+    "title": "胶片卷尺 · Archive Reel Ruler",
+    "mechanism": "将胶卷视为卷芯外的环形材料，用实测直径与有效层厚区间求片长界限，按片规帧距与可选放映速率换算片长、时长。按卷登记至一份清单。",
+    "io": "卷号、胶片包外径、芯外径、层厚范围、片规、帧率 → 尺/米长度与播放时长区间、带假设的 CSV 编目清单。",
+    "difference": "Kodak 从已知片长换算放映时长。此项从部分绕满的实物卷出发，同时保存直径、厚度以及估算依据，可区分同卷不同播放速度。",
+    "challenges": [
+      "按单调方向计算测量与厚度区间极值，正确处理空卷和输入单位。",
+      "按片规换算而不把普通 8mm 与 Super 8 的帧距混为一谈。"
+    ],
+    "uncertainty": "垫片、松卷、厚度不匀及片头会影响实物结果。层厚范围是估算假设，需保存。",
+    "validation": [
+      "同芯同片减小直径必然缩短估算。固定外径增加层厚估算片长应减少。",
+      "芯与片包同径得零长度；外径小于芯径拒绝入册；测试英公制等价。",
+      "手算 16 mm 每英尺 40 帧，400 英尺在每秒 24 帧时约 11 分 07 秒。"
+    ],
+    "refs": [
+      {
+        "title": "Screen Heritage UK · Moving Image Collections Handbook p.47",
+        "url": "https://collectionstrust.org.uk/wp-content/uploads/2017/02/Screen-Heritage-UK-Moving-Image-Collections-Handbook.pdf#page=47",
+        "finding": "档案手册教收藏人员从芯中心量胶片半径，依据实物估算片长，另有满盘尺寸估算表。"
+      },
+      {
+        "title": "PSG Group · Film calculator",
+        "url": "https://www.psggroupinternational.com/tools/film-calculator",
+        "finding": "生产商列出 π(D²−d²)/(4t)，指出空气、卷绕张力、厚差都会改变实测值。"
+      },
+      {
+        "title": "Kodak · Film calculator",
+        "url": "https://www.kodak.com/en/motion/page/film-calculator/",
+        "finding": "电影胶片制造商用播放速度、英尺、帧数、分秒作为实际换算字段。"
+      }
+    ],
+    "need": "小型影像馆接收未注片长的卷盘时要先估算清点、扫描及放映工作量，逐卷倒带会增加实物处理时间。",
+    "slot": "P06",
+    "category": "C",
+    "project_path": "archive-reel-ruler--1369b9aa2b--p06",
+    "owner": "/root/p06",
+    "purpose": "Moving-image archivist estimates film length at a winding bench"
+  },
+  {
+    "slug": "sidereal-crossing",
+    "title": "目镜漂移标定簿 · Sidereal Crossing",
+    "mechanism": "记录星体横穿无跟踪视场的一系列实测秒数，根据恒星时角速度与每次赤纬换算真视场；显示逐次散布、聚合及丢弃观测理由。",
+    "io": "镜筒与目镜、星名、赤纬、计时或秒表、有效性 → 各次视场、估计真视场与重复性、可存储标定卡。",
+    "difference": "与单纯厂标视场规格换算不同，镜组、增倍镜和附加件都可以实测，原始数据与剔除标注可复核。",
+    "challenges": [
+      "赤纬修正与角秒、角分和角度换算。保留单次、空集、异常短样本的状态。",
+      "真实入视、出视时间及中心穿越的判定须允许人工标记，统计说明重复性。"
+    ],
+    "uncertainty": "偏心弦通过会低估直径，重复性不能纠正该系统偏差。接近极点的星不适合小角近似。",
+    "validation": [
+      "赤纬 0°、120 秒的跨越约为 30.08 角分；赤纬正负 60° 得相同性且均为其一半。",
+      "均值与手算匹配；被剔除行保留原始时长但从聚合中移除。",
+      "全数剔除与时长非正分别给出可恢复状态。"
+    ],
+    "refs": [
+      {
+        "title": "Royal Astronomical Society of Canada, Calgary · Telescope fields",
+        "url": "https://calgary.rasc.ca/telescopes/page4.htm",
+        "finding": "观测步骤要求先了解目标赤纬，移动镜筒使星穿过中心，再从入视到出视计时。"
+      },
+      {
+        "title": "RASC Toronto · Missing data – double stars",
+        "url": "https://rascto.ca/content/missing-data-double-stars",
+        "finding": "实测刻度的案例要求反复计时约十余次、取平均并使用目标赤纬。配件可改变名义光学参数。"
+      },
+      {
+        "title": "Astronomical Society of Greater Hartford · Right Angle Sweep",
+        "url": "https://asgh.org/articles/member-articles/right-angle-sweep/",
+        "finding": "作者利用已知目镜真视场找星，并以天赤道附近两分钟漂移约半度作为独立数值基准。"
+      }
+    ],
+    "need": "目视观测者星跳、扫天和记录双星时依赖当前设备组合的真视场，标称表观视场无法保证实测准确。",
+    "slot": "P07",
+    "category": "C",
+    "project_path": "sidereal-crossing--1369b9aa2b--p07",
+    "owner": "/root/p07",
+    "purpose": "Visual observer times star transits to calibrate an eyepiece"
+  },
+  {
+    "slug": "bias-tube-studio",
+    "title": "斜裁包边制图台 · Bias Tube Studio",
+    "mechanism": "把裁成三角形的方布拼成平行四边形，在缝线而非毛边上计算分条标记；用左右缝口的配对关系追踪每段是否连成一整条，绘制可复核的编号裁图。",
+    "io": "方布边长、裁条宽、缝份、两端错位行数 → 余布、完整条行、左右配对表、单条/多条/闭环诊断与可打印示意。",
+    "difference": "现有纸表按方布面积估算产量。此项着重逐个缝线定位与边界配对，让使用者在裁剪前发现没有错位或错位过多等问题。",
+    "challenges": [
+      "斜裁方向和缝线交点的坐标不能用毛边坐标代替；把尾部不足一整条的窄料单独标记。",
+      "在管口处按开边处理索引，不得通过取模把首末两头意外粘合。"
+    ],
+    "uncertainty": "经纬方向、弹性、熨烫拉伸和实际缝份会影响成品长度。长度标为预算，实物须复核标记。",
+    "validation": [
+      "1 行错位应形成一条开路径；0 行错位形成独立闭环；2 行错位在至少两行时产生分开的路径。",
+      "输入太窄的方布、零宽和宽度无法整除的余料。核对单位转换后的相同布局。",
+      "用 Satomi Quilts 18 英寸方布实例对照出条尺度和 1 行错位，Santa Rosa 的面积表独立核对理论上界。"
+    ],
+    "refs": [
+      {
+        "title": "Sew4Home · Make your own continuous bias binding",
+        "url": "https://sew4home.com/how-to-make-your-own-continuous-bias-binding/",
+        "finding": "图文要求距毛边标缝线、编号对应交点，用 X 标注窄于一条的余量。"
+      },
+      {
+        "title": "Santa Rosa Quilt Guild · Bias binding handout",
+        "url": "https://www.santarosaquiltguild.org/weblog/wp-content/uploads/2018/12/TSW-2018-June21-BiasBinding.pdf#page=1",
+        "finding": "公会手册给出 20 英寸方布与 2.5 英寸条的 160 英寸理论面积例，图示从方布到错位管。"
+      },
+      {
+        "title": "Satomi Quilts · How to make a continuous bias binding",
+        "url": "https://www.satomiquilts.com/blogs/tutorials/how-to-make-a-continuous-bias-binding",
+        "finding": "作者记录 18 英寸方布、2¼ 英寸裁条实际得到超过 3 码，要求接缝处错开一条并确认线连续。"
+      }
+    ],
+    "need": "曲边被和滚边须用斜纹布条；缝口行标对错直接决定剪开后得到一条长带，还是多个不能用的环。",
+    "slot": "P08",
+    "category": "C",
+    "project_path": "bias-tube-studio--1369b9aa2b--p08",
+    "owner": "/root/p08",
+    "purpose": "Sewist traces and cuts one continuous bias strip"
+  },
+  {
+    "slug": "murmuration-desk",
+    "title": "暮鸟领航",
+    "mechanism": "B 类单人回合游戏。在三处原创黄昏栖地，玩家每回合给一根栖杆挂引鸟旗，或让风自行吹过。有限的风场与邻鸟趋群、避拥挤及旗的局部吸引共同决定各鸟的移动；先预览，再决定是否消耗一次旗讯。逐关引入逆风与成群入栖目标。",
+    "io": "旗杆与等待选择、关卡风序和初始队形 → 精确的下一步预览、归巢点数、胜负、可重放的行动记录。",
+    "difference": "登记与目录检索 flock/boid/starling/鸟群/栖地。近项 Tidal Council 调度水位和容量；此处玩家控制局部引力来改变个体运动。并非鸟类学预测模型。",
+    "challenges": "局部规则要产生可读的群体轨迹；每关需有可重现通路和可达败局；在小屏上同时分清旗、风、栖区与鸟。",
+    "uncertainty": "吸引是否压过风和群聚而令每回合只有显然一个最佳点。用短局试举不同路线，调节作用半径、角度和旗额。",
+    "validation": "登记之后以轻量确定性核心枚举短行动列；验证每一关通路、无指令失败或分数较低、预览与执行相等、上一步/重演还原。窄宽屏跑一次完整流程。",
+    "refs": [
+      {
+        "title": "Craig Reynolds, Flocks, Herds, and Schools",
+        "url": "https://www.red3d.com/cwr/papers/1987/boids.html",
+        "lesson": "独立邻域行为合成群体运动；把规则约束成可预测的棋步。"
+      },
+      {
+        "title": "Subset Games, Into the Breach",
+        "url": "https://subsetgames.com/itb.html",
+        "lesson": "用可见的下一步后果支撑有限操作的战术判断。"
+      },
+      {
+        "title": "Cornell Lab, European Starling Life History",
+        "url": "https://www.allaboutbirds.org/guide/european_starling/lifehistory",
+        "lesson": "取傍晚集群入栖的行为作场景参照。"
+      }
+    ],
+    "slot": "P09",
+    "category": "B",
+    "project_path": "murmuration-desk--1369b9aa2b--p09",
+    "owner": "/root/p09",
+    "purpose": "Guide a flock across shifting winds to its roost"
+  },
+  {
+    "slug": "the-last-drawer",
+    "title": "最后一只抽屉",
+    "mechanism": "A 类可重走的原创中文物件小说。在一间即将腾空的缝纫铺，读者盘点抽屉中互有来由的小物，读它们的正面与背面，再选择接手人。后续来客带来关于此前物件的不同证言。离店收据把具体物件、去向与结局重组为一封信。",
+    "io": "翻看、递交物件与离店决定 → 三次相连的来访、物件链、可打印的另一种结尾。",
+    "difference": "目录及登记检索 drawer/退租/搬空/遗物/退租。相邻的角色物件剧靠桌面道具状态推进；这里的分支来自持有人变更与后来证言，留下可以比读的收据。",
+    "challenges": "每个去向产生可追踪的后果，又不能将人物简写成好坏分数；保证不同阅读顺序的因果一致。",
+    "uncertainty": "物件与证言的连接能否从文字本身读出。给独立阅读者一张离店收据，让其追溯至少一条有线索支撑的交接。",
+    "validation": "遍历行动图确认终局与物件流向，测试至少两个有不同证言和结局的完整读程；查印件与现场收据对应。",
+    "refs": [
+      {
+        "title": "Witch Beam, Unpacking",
+        "url": "https://www.unpackinggame.com/",
+        "lesson": "小物的出现与重现能够叙述一段人生。"
+      },
+      {
+        "title": "Giant Sparrow, What Remains of Edith Finch",
+        "url": "https://www.giantsparrow.com/games/finch/",
+        "lesson": "用人物视角和各异片段组织一段地点史。"
+      },
+      {
+        "title": "inkle, Writing web-based interactive fiction with ink",
+        "url": "https://www.inklestudios.com/ink/web-tutorial/",
+        "lesson": "将分支与汇流分开表达，仍可让早先选择改变重逢时的正文。"
+      }
+    ],
+    "slot": "P10",
+    "category": "B",
+    "project_path": "the-last-drawer--1369b9aa2b--p10",
+    "owner": "/root/p10",
+    "purpose": "Choose recipients for a household’s objects and discover the last drawer"
+  },
+  {
+    "slug": "the-absent-bass",
+    "title": "没有低音手的三重奏",
+    "mechanism": "A 类三乐章互动听觉作品。参与者为两位上声部乐手开启或移走不同泛音组，两个声部用原创新旋律的上方分音描出缺席乐手的低音线。播放器可独听、组合聆听，同步层谱展示真实分量，并可保存一版自己的演出。",
+    "io": "乐章、声部分组与演出选择 → 对照听赏、同步谱页、可复播/导出的演出或音频。",
+    "difference": "目录与登记检索 missing fundamental/虚基频/残余音高/组合音、声学错觉。Endless Stair Score 的倍频 register 包络制造连续攀升；本作围绕有意缺失的基频、分音分组和有限主旋律展开，写成可听室内三章。",
+    "challenges": "分音选择、音量余量、去爆音包络、可听的开头和收束、屏幕读谱和静音状态都需成立。",
+    "uncertainty": "听者及回放设备造成个体感知差异。持续音可供比听，画谱明确标实奏分音与推定低音，并提供单独标明的参照试听。",
+    "validation": "独立检查主混音未加入基频振荡器，对稳态片段做频谱/周期和峰值验证，保证纯上声部与组合的音轨有别。实测浏览器播放暂停、静音、逐章切换及演出重放。",
+    "refs": [
+      {
+        "title": "Oxenham et al., Fundamental frequency of unresolved harmonics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2736736/",
+        "lesson": "使用低阶相邻谐波并明确不同人的知觉差异。"
+      },
+      {
+        "title": "MIT OpenCourseWare, Sensory Systems lecture 22",
+        "url": "https://opencw.aprende.org/courses/brain-and-cognitive-sciences/9-04-sensory-systems-fall-2013/lecture-videos/lec-22-auditory-cortex-1-physiology-and-sound-localization/",
+        "lesson": "用实际发声部分和缺失基频对照听辨。"
+      },
+      {
+        "title": "IRCAM, Gérard Grisey, Partiels",
+        "url": "https://ressources.ircam.fr/en/work/partiels",
+        "lesson": "借分音组合塑造乐章的织体和进入顺序；独立作曲。"
+      }
+    ],
+    "slot": "P11",
+    "category": "A",
+    "project_path": "the-absent-bass--1369b9aa2b--p11",
+    "owner": "/root/p11",
+    "purpose": "Isolate missing-fundamental partials to reconstruct an unsounded bass in an original trio"
+  },
+  {
+    "slug": "promptbook-for-a-missing-chair",
+    "title": "缺席者的提词本",
+    "mechanism": "A 类三人分读室内剧。社区广播台末次播音，编辑、修机工和小时候的听众替缺席的主持人完成一次节目。每人只持自己的角色册；接到唯一口头尾词后在两个不同的收束句中选一句，把下一段交给另一位演员。全剧通过声音交接决定播出哪段记忆与最后播报。",
+    "io": "三本可分别折印的角色册，逐场选择结尾尾词 → 一次可离屏排演，有确定闭幕和多个能追溯的节目单；数字排练本可供一人试读。",
+    "difference": "检索 朗读/分读/角色谱/cue script。打烊之前的两张嘴在定时相会点重合，空椅依赖实物状态；本作的每个尾词同时是下一位演员的唯一选通键，可在无共用时钟、道具或主持人时分支演完。",
+    "challenges": "每个尾词只被一名演员认领；全程台词仍须有角色差异和连贯广播内容；分册独立可读，黑白印刷能定位。",
+    "uncertainty": "相邻提示词会否口语混淆。排练走两条完整路线，让审查者拿到分册后只按听到的尾词定位。",
+    "validation": "遍历可达尾词，检查唯一接收、无死链、全支通向闭幕，核纸本页码及打印边界；另查数字排练与纸本的两条路径一致。",
+    "refs": [
+      {
+        "title": "Folger Shakespeare Library, From cue scripts to promptbooks",
+        "url": "https://www.folger.edu/blogs/shakespeare-and-beyond/according-to-the-scrip-shakespeares-text-from-cue-scripts-to-promptbooks-and-beyond/",
+        "lesson": "分角色只给台词与尾词，演员凭听觉接入。"
+      },
+      {
+        "title": "Avery Alder, The Quiet Year",
+        "url": "https://buriedwithoutceremony.com/the-quiet-year",
+        "lesson": "将叙事权正式交予桌边不同参与者；不另设主持。"
+      },
+      {
+        "title": "Tim Hutchings, Thousand Year Old Vampire",
+        "url": "https://timhutchings.itch.io/tyov",
+        "lesson": "纸本引导读者跳转到有后果的段落，有限剧情能重演。"
+      }
+    ],
+    "slot": "P12",
+    "category": "A",
+    "project_path": "promptbook-for-a-missing-chair--1369b9aa2b--p12",
+    "owner": "/root/p12",
+    "purpose": "Perform a chamber play from three different role books"
+  },
+  {
+    "slug": "plumb-rotor",
+    "title": "校准转台 · Plumb Rotor",
+    "mechanism": "对同一次转台夹具标定中的参考/实测方向对先归一化，再用加权 Wahba 目标构造四元数二次型。求最优特征空间、满足右手约束的旋转、各方向残差和最优间隙。可重放并列最优解及逐条剔除后的变化。",
+    "io": "带观察 ID、reference、measured、正权重的两坐标系 JSON → reference 到 measured 的显式矩阵与 xyzw 四元数、每条夹角/损失、全局最优界、可辨识状态和重删诊断。示例含桌面夹具轴线、共线旋转、半周、反射和含噪数据。",
+    "difference": "历史 servicefold--fe49a5ab--p06 把位置配到一条线路，contact-garden--1cb6--p11 生成蓝晒印相。此题估计保持右手性的三维旋转，提供二次型全局最优证书和歧义见证。登记库核心机制未命中 Wahba、Kabsch、四元数或矢量配准。",
+    "challenges": [
+      "透明展示 reference→measured、主动旋转和 xyzw 顺序，避免逆方向误用。",
+      "重复或近共线方向、反射目标与 180° 处的符号规范；给同损失不同矩阵作为真正歧义的见证。"
+    ],
+    "uncertainty": "接近重特征值时，旋转可能对微小噪声敏感。按权重归一化的特征间隙标记，边界给出数值容差与实际扰动结果。",
+    "validation": "已知 90° 和 180° 回代、单轴自由度见证、反射时行列式 +1、权重和量纲不变性；用独立 Kabsch SVD 与非对称含噪样本比损失和方向；检查剔除标签与两套不同方向基底下的协变关系。",
+    "refs": [
+      {
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.align_vectors.html",
+        "evidence": "align_vectors 给出设备坐标方向的加权对齐、带噪实例、原始向量长度的隐含权重和 rssd，可独立对拍；本项目明确归一化方向。"
+      },
+      {
+        "url": "https://ntrs.nasa.gov/api/citations/20010068636/downloads/20010068636.pdf",
+        "evidence": "Markley 的双向量观测模型和一条方向不能确定绕轴旋转的限制，为退化夹具提供依据。"
+      },
+      {
+        "url": "https://www.malcolmdshuster.com/FC_Markley_1993_J_FOAM_JAS_MDSscan.pdf",
+        "evidence": "Markley 的论文区分直接矩阵解、Davenport q 方法和两观测特例，为同目标的独立算法和有噪验证提供依据。"
+      }
+    ],
+    "slot": "P13",
+    "category": "G",
+    "project_path": "plumb-rotor--1369b9aa2b--p13",
+    "owner": "/root/p13",
+    "purpose": "Fit direction measurements and diagnose underdetermined orientation"
+  },
+  {
+    "slug": "phrase-packets",
+    "title": "短语分包台 · Phrase Packets",
+    "mechanism": "给共享的独立同分布符号权重和 b 位编号预算，按精确有理概率逐次展开最可能短语，平局按符号序定序。编码器走完整前缀树，到叶才输出定宽编号。消息若停在内部结点，以字典序最小后继反复补至叶，接收端用帧内真实符号数回收末尾。逐包回放原始区间、补齐符号、编号与净荷位预算。",
+    "io": "有序符号表与正整数频数、码宽、实际消息 → 分裂记录、带概率的字典、可往返的二进制帧和逐短语回放。固定 32 位符号数头；净荷高位先行，末字节补零。分别列出消息头、定宽编号、字节对齐、理论 b/E[L] 和实际每源符号位数，声明码本为双方预共享，空消息率显示不适用。",
+    "difference": "登记 547 alphabetic-press 为每个源符号优化有序变长码字；prefix-pottery 为每个符号优化限长码；945 suffix-weft 用残余后缀验证既有码表的唯一可译性。此项目优化每个定长编号吞入的源符号串，通过可解码的有限消息帧显式测量尾前缀和帧头开销。已查 c76c4c0 的登记机制及路径，未见 Tunstall 短语树。",
+    "challenges": [
+      "三元字母表扩展一次新增两片叶，码宽预算可能留空编号；验证叶概率和、完整分支、稳定平局和保留编号拒收。",
+      "仅末尾未成短语时补齐；独立解码器按声明源符号数停止，检查多余编号、非规范末短语、非零对齐位和多余字节。"
+    ],
+    "uncertainty": "模型 b/E[L] 描述独立同分布长消息的平均净荷成本。短消息、模型偏差、固定帧头和字节对齐会倒转排序。对实际包逐项计费，并以相同头部和对齐口径的逐符号定宽编码作基线。",
+    "validation": "二元 3:1、b=2 手算词集 {B,AB,AAB,AAA}、E[L]=37/16、净荷长期率 32/37。单 A 补到 AAA 后解回 A；AAA 边界不增发；空消息仅 4 字节头。穷举长度至 8 的二元和至 5 的三元串往返，独立枚举小满树核对最大 E[L]，再覆盖三元保留编号、截断、坏填充和外加整字节。",
+    "refs": [
+      {
+        "url": "https://www.cs.purdue.edu/homes/spa/papers/tunstall10.pdf",
+        "evidence": "Drmota、Reznik、Szpankowski 的论文第 2 页给出完整解析树、最高概率叶扩展和末短语可为字典前缀；第 4 页给出叶概率之和。自定义消息帧另行规定。"
+      },
+      {
+        "url": "https://docs.dit.io/en/latest/_modules/dit/coding/tunstall.html",
+        "evidence": "dit 源代码给出树容量约束、固定宽度解码和完整短语的往返。encode 在末尾停于内部节点时显式拒绝，构成需要有限帧终止规则的直接实例。"
+      },
+      {
+        "url": "https://www.jstage.jst.go.jp/article/transfun/E101.A/1/E101.A_249/_article",
+        "evidence": "Arimura 的论文摘要区分 b/E[L] 与 E[b/L] 两个目标，为报表中长期理论率、短包实测率的命名和解释提供依据。"
+      }
+    ],
+    "slot": "P14",
+    "category": "G",
+    "project_path": "phrase-packets--1369b9aa2b--p14",
+    "owner": "/root/p14",
+    "purpose": "Encode a short symbol message and replay finite Tunstall phrases and framing overhead"
+  },
+  {
+    "slug": "prime-affidavit",
+    "title": "素数证词 · Prime Affidavit",
+    "mechanism": "按预算寻找 n−1 的部分因数，递归证明各个不同素因数 q，再为每个 q 寻找模幂与 gcd 见证。在 F 整除 n−1 且 F²>n 时产生 Pocklington 证书。独立核验器只读整数证据并从基例 2 自底向上复算。",
+    "io": "候选整数、试除限额、见证限额与可选因数提示 → 素性证明树、带因子的合数见证或带已证因子 F/未知余因子的未定回执；核验外部 JSON 时检查根与指定目标对应，错误指到具体节点。",
+    "difference": "对历史目录及当前登记检索 Pocklington、primality、Pratt、素性证书和相关中英文词无机制碰撞。最新的 binding-proof--0c9c--p13 使用的是表达式 Pratt 解析。近邻 congruence-kiln--fen--p11 合并同余条件，本题递归检查因子素性、模幂和最大公约数，并允许未定结果。",
+    "challenges": [
+      "已证素因子的重数、余因子、严格平方界和 q 对应见证均须精确整数检查；不能相信提示的素性或声明的 F。",
+      "限制递归节点和整数规模；拒绝目标错配、重边、被替换的证明子树、假叶、坏底数。预算耗尽和证书失效均不证明合数。"
+    ],
+    "uncertainty": "部分分解可能不足，底数搜索也可能受限；两种未定原因单独记录。给出实际余因子、已知 F 与离证明界限的差距。",
+    "validation": "以 97−1=2⁵×3 验证只用 F=32 的证书，n=211 与小分解预算产生未定，561 展示 Fermat 单独通过仍不能签发。递归示例使用 23→11→5→2。主动篡改根、指数、基例、余数、底数和 F² 判定，逐个要求核验器拒绝。与独立筛法对照整个有限小区间，清洁目录中只用核验脚本回放 JSON。",
+    "refs": [
+      {
+        "url": "https://flintlib.org/doc/algorithms/number-theory/primality-proving.html",
+        "evidence": "定理 1 明确逐素因数底数、F²>n 与 gcd 条件，并给出依素因子阶的证明。"
+      },
+      {
+        "url": "https://cacr.uwaterloo.ca/hac/about/chap4.pdf",
+        "evidence": "Menezes、van Oorschot 与 Vanstone 的第四章 Fact 4.40 及后文讨论部分分解与模幂/最大公约数见证，可比较简化版严格阈值。"
+      },
+      {
+        "url": "https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html#primecertisvalid",
+        "evidence": "PARI 工作流示范保存证书、独立核验以及修改证书后验证失败；示例是 ECPP，本项目另用 Pocklington 语义及明示的 JSON 格式。"
+      }
+    ],
+    "slot": "P15",
+    "category": "G",
+    "project_path": "prime-affidavit--1369b9aa2b--p15",
+    "owner": "/root/p15",
+    "purpose": "Build and independently verify partial-factorization primality certificates"
+  },
+  {
+    "slug": "cord-stations",
+    "title": "曲线里程钉 · Cord Stations",
+    "mechanism": "把有理控制点的三次 Bézier 曲线分段，用精确 dyadic de Casteljau 和向外取整的弦长/控制折线包络包住总长；对每个指定绝对距离，按前缀弧长的上下界求逆并给出参数区间与平面包围盒。",
+    "io": "连续三次曲线段、有理数控制点、坐标单位、目标站距和绝对容差 → 总里程上下限、目标站点的段号、参数范围、位置包围盒和可打印 SVG 里程钉。无效目标、预算耗尽、段边界与零段均有可见结果。",
+    "difference": "历史 chord-error--5abd1a--p04 在同一折线预算比较视觉几何近似误差。此题的主问题为给定目标距离的逆定位与累积误差传播，交付站点位置包络和可独立验证的上下界。既有悬链线反解面对单一解析曲线，不处理串联控制点。",
+    "challenges": [
+      "全零段、速度为零的尖点、共线回折和跨段里程；局部小误差不能直接作全局前缀保证。",
+      "控制点坐标和根式距离的舍入必须向外，逆区间可能跨段；限制超出时保留未达精度标记与有效粗界。"
+    ],
+    "uncertainty": "几何界的收敛在尖点或极弯处可能需要较多分裂；显式报告工作量与已达到的长度、位置精度。",
+    "validation": "直线段解析长度、参数不均匀的共线三次段，回折/零速尖点、跨段/末端；独立高精度速度积分核对总长区间及逆位置；曲线反转与等比缩放不变量；半径很大的平弧保留有效包络。",
+    "refs": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/0925772195000542",
+        "evidence": "Gravesen 的自适应细分论文从弦长和控制多边形长度估计几何弧长。"
+      },
+      {
+        "url": "https://www.w3.org/TR/SVG2/types.html",
+        "evidence": "SVGGeometryElement 的 getTotalLength/getPointAtLength 对应用给定距离定位的图形工作流。"
+      },
+      {
+        "url": "https://inkscape.gitlab.io/extensions/documentation/source/inkex.bezier.html",
+        "evidence": "Inkscape 扩展文档公开三次控制点、曲线长度与弧转三次段精度限制，为输入范围和绘图工作流提供对照。"
+      }
+    ],
+    "slot": "P16",
+    "category": "G",
+    "project_path": "cord-stations--1369b9aa2b--p16",
+    "owner": "/root/p16",
+    "purpose": "Locate equal-distance stations on cubic drawing paths with bounds"
+  }
+]

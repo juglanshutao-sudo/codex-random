@@ -1,0 +1,92 @@
+{
+  "affected_entities": [
+    {
+      "distance": 1,
+      "entity": "ann/a2"
+    }
+  ],
+  "direct_dependents": [
+    {
+      "entity": "ann/a2",
+      "field": "ANNOTATION_REF"
+    }
+  ],
+  "events_in_application_order": [
+    {
+      "action": "field",
+      "path": "ann/a1/TIME_SLOT_REF1",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a1/TIME_SLOT_REF2",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a1/kind",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a1/tier",
+      "source": "A+B"
+    },
+    {
+      "action": "decision",
+      "note": "保留记录员 B 的句首形式；保留另支独立的时间与分词编辑。",
+      "path": "ann/a1/value",
+      "source": "B"
+    }
+  ],
+  "final_references": [
+    {
+      "field": "TIME_SLOT_REF1",
+      "to": "slot/ts1"
+    },
+    {
+      "field": "TIME_SLOT_REF2",
+      "to": "slot/ts2"
+    }
+  ],
+  "inputs": {
+    "A": {
+      "original_key": "ann/a1",
+      "value": {
+        "TIME_SLOT_REF1": "ts1",
+        "TIME_SLOT_REF2": "ts2",
+        "kind": "ALIGNABLE_ANNOTATION",
+        "tier": "utterance",
+        "value": "the river"
+      }
+    },
+    "B": {
+      "original_key": "ann/a1",
+      "value": {
+        "TIME_SLOT_REF1": "ts1",
+        "TIME_SLOT_REF2": "ts2",
+        "kind": "ALIGNABLE_ANNOTATION",
+        "tier": "utterance",
+        "value": "River."
+      }
+    },
+    "base": {
+      "original_key": "ann/a1",
+      "value": {
+        "TIME_SLOT_REF1": "ts1",
+        "TIME_SLOT_REF2": "ts2",
+        "kind": "ALIGNABLE_ANNOTATION",
+        "tier": "utterance",
+        "value": "river"
+      }
+    }
+  },
+  "key": "ann/a1",
+  "result": {
+    "TIME_SLOT_REF1": "ts1",
+    "TIME_SLOT_REF2": "ts2",
+    "kind": "ALIGNABLE_ANNOTATION",
+    "tier": "utterance",
+    "value": "River."
+  }
+}

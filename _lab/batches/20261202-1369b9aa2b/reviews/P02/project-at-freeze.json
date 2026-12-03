@@ -1,0 +1,21 @@
+{
+  "title": "秩选量测台",
+  "category": "F",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "core_mechanism": "平衡秩集抽样与等精测和等预算两种独立简单随机对照",
+  "keywords": [
+    "秩集抽样",
+    "抽样设计",
+    "排序误差",
+    "精测预算",
+    "蒙特卡洛"
+  ],
+  "status": "complete",
+  "version": "V3",
+  "run": "python rank_measure.py examples/abalone_weight.json",
+  "demo": "evidence/v3/verification.txt",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P02"
+}

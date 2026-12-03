@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>没有低音手的三重奏 · The Absent Bass</title><link rel="stylesheet" href="style.css">
+<body><main>
+<header><span>室内乐听谱 <i>/</i> CHAMBER MUSIC</span><a href="audio/the-absent-bass.flac" download>下载全曲 <span lang="en">FLAC ↓</span></a></header>
+<section class="sleeve">
+<div class="title"><p class="eyebrow">两名乐手 · 三个乐章 · 1 分 04 秒</p><h1 lang="en">The Absent<br><em>Bass</em></h1><h2>没有低音手的三重奏</h2></div>
+<figure><img src="cover.webp" alt="墨绿与赭红两把实线椅子相向而坐，中间留着一把虚线勾勒的空椅。"></figure>
+</section>
+<nav id="movements" aria-label="选乐章"></nav>
+<section id="desk">
+<div class="cue"><div class="kicker" id="movementCount"></div><h2 id="cueName"></h2><p id="program"></p></div>
+<div class="transport"><button id="play" disabled>载入乐谱</button><div class="clock"><output id="elapsed">0:00</output> / <span id="end">0:00</span></div>
+<label class="seek">演奏位置<input type="range" id="seek" min="0" step=".01" value="0"></label></div>
+</section>
+<p role="status" id="status">乐谱载入中。</p>
+<div class="mix"><div><b>演奏声部</b><span>点按加入或移走</span></div><div class="mixButtons">
+<button class="voice" id="felt" aria-pressed="true"><i>●</i> 毡槌 <small>2 · 4 · 6 倍频</small></button>
+<button class="voice" id="reed" aria-pressed="true"><i>●</i> 簧片 <small>3 · 5 · 7 倍频</small></button></div></div>
+<section class="letter" aria-labelledby="letterTitle">
+<div class="letterHead"><div><p class="kicker" id="phraseTime"></p><h3 id="letterTitle">给空椅子记三个音</h3></div><span class="fold" id="fold"></span></div>
+<p id="listeningPrompt">不看谱，把同一句用不同声部听几遍。想象中的低音怎样走？</p>
+<div class="clips" aria-label="选句回听"><button data-clip="1">听毡槌</button><button data-clip="2">听簧片</button><button data-clip="3">听合奏</button><button id="clipReference" hidden>听三音基准</button><button id="stopClip" hidden>停止选句</button></div>
+<div id="firstReading"><label for="shape">我的听感</label> <select id="shape"><option value="">先听听</option><option value="rise">一路上行</option><option value="crest">先升后落</option><option value="fall">一路下行</option><option value="other">听成其他走向</option><option value="unsure">暂未辨清</option></select>
+<button id="reveal" class="link">记下并展开谱 ↓</button><button id="skip" class="link">直接看谱</button></div>
+<div id="readingResult" hidden><p id="comparison"></p></div>
+<p role="status" id="journalStatus"></p></section>
+<section class="score" id="scorePage" hidden><div class="scoreHead"><h3>分音谱</h3><span id="noteLabel"></span></div>
+<canvas id="roll" role="img" aria-label="时间从左往右。绿线是毡槌偶数分音，红线是簧片奇数分音，虚线为推定的低音线。"></canvas>
+<div class="legend"><span class="feltKey">━ 毡槌</span><span class="reedKey">━ 簧片</span><span>┄ 推定低音</span></div>
+</section>
+<section class="footer"><div><h3>空椅子的音</h3><p>展开谱后，可单听进度所在音的低音参照，或回听所选三音的完整基准句。</p><button class="link" id="ref">单听当前低音参照 ↗</button></div>
+<div><h3>保存这次演奏</h3><p>翻页会保留各章的位置与声部。设备另有一个演出存档，可单独回听，再返回编辑。</p>
+<div class="saveBar"><button class="link" id="save">保存到此设备</button><button class="link" id="replay" disabled>重放存档</button><button class="link" id="back" hidden>返回编辑</button><button class="link" id="reset">重置本章</button></div></div></section>
+<div class="journalTools"><span>三章听记</span><button class="link" id="exportJournal">导出听记 JSON ↓</button><button class="link" id="importJournal">读入听记 ↑</button><input type="file" id="journalFile" accept=".json,application/json" hidden></div>
+<noscript>互动听谱需要 JavaScript。页首链接可下载完整无损演出。</noscript>
+</main><script src="journal.js"></script><script src="player.js"></script></body></html>
