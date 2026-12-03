@@ -5,10 +5,15 @@
   "category": "G",
   "project_id": "20261202-f3af00c7-P14",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["卫生宏", "绑定", "作用域集合", "解释器"],
+  "status": "V3 待独立复验",
+  "keywords": [
+    "卫生宏",
+    "绑定",
+    "作用域集合",
+    "解释器"
+  ],
   "demo": "evidence/session.txt",
   "run": "python3 birthmark.py examples/nested.sexpr",
-  "version": "V1",
-  "review": null
+  "version": "V3",
+  "review": "V1 独立审查 594c6f65，MB-01 与 MB-02 已修正，待复验"
 }

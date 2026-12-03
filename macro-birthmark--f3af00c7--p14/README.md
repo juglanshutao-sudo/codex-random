@@ -21,6 +21,15 @@ python3 -B -m unittest -v
 | examples/nested.sexpr | 12 | 3 | 两次宏调用各自的引入作用域 |
 | examples/handwritten.sexpr | 12 | 12 | 手工选择 fresh1、fresh2 |
 
+## 按源码位置提问
+
+```sh
+python3 birthmark.py examples/nested.sexpr --explain 3:17 --mode hygienic
+python3 birthmark.py examples/nested.sexpr --explain 4:17 --json
+```
+
+3:17 是模板中读取临时变量的那个 t。第一条命令在求值之后列出该引用的两次出现，分别选择 #3、#4，并把每次的宏调用位置、定义来源和被排除的同名候选排在一起。第二次的引用缺少作用域 3、4，因此不会读到第一次的临时变量。4:17 则是原始实参，双模式 JSON 可以直接比对它最后读取 #1 还是 #4。输入源标识符首字符的一基行号和列号，列按 Unicode 码点计数；定义位置、整数或未展开代码都可能得到零条引用记录。[实际查询输出](evidence/v3-lookup.txt)
+
 ## 编写表达式
 
 输入是一份 UTF-8 文件，恰好一个表达式。分号到行末为注释。可以用 `-` 从标准输入读入。标识符支持中文，三个保留名为 `+`、`let`、`macro`。带可选负号的十进制整数直接求值。
@@ -36,6 +45,12 @@ python3 -B -m unittest -v
 * `(let x rhs body)` 先在外层计算初值，再把结果绑定给主体中的 x。
 * `(macro (m p ...) template body)` 在模板和主体中绑定宏名 m，形参是不同标识符。在 `(m arg ...)` 处用语法对象替换模板形参。宏可以递归，实参在代入前保持未展开，未使用的实参不会执行。
 * 变量与宏用同一名字空间。把变量作为宏调用或把宏作为值引用会报错。宏可接收一个标识符并有意把它放在绑定位置，测试覆盖了这种显式传入的绑定。
+
+### 嵌套模板的形参
+
+在 `(macro (inner x) 模板 主体)` 中，形参声明 x 保持为标识符，它只在这个模板内遮蔽外层的同名形参。主体中的 x 仍按外层实参代入；模板里的其他开放形参也可从外层代入。宏名可以由外层形参提供。两种执行模式共用这个声明边界，朴素模式随后按名字解析展开程序的引用。
+
+运行 `python3 birthmark.py examples/shadow.sexpr`：外层 x 是 9，内层实参是 5。内模板 `(+ x 1)` 产生 6，主体把 9 与 6 相加得到 15。把内层形参及内模板的对应引用改名不会改变结果。
 
 ## 追踪字段与展开规则
 
@@ -66,5 +81,7 @@ python3 birthmark.py examples/capture.sexpr --limit 1
 |---|---|---|---|
 | V0 | 手工构造定义与引用的集合，验证防捕获和定义点引用 | [可执行探针](evidence/v0_probe.py) 与 [实际结果](evidence/v0.txt) | 真实源码、嵌套模板和求值 |
 | V1 | 增加读取器、作用域展开器、朴素基线、编号核心树求值器、中文 CLI 和 JSON 轨迹 | [端到端记录](evidence/session.txt)，[13 项测试](evidence/v1-tests.txt)，[JSON 样例](evidence/definition.json) | 独立运行、反例检查与复验 |
+| V2 | 修正独立审查 MB-01。嵌套声明保护新形参，分别处理模板和主体中的替换环境，保留宏名构造 | [修正前](evidence/shadow-before.txt)、[修正后](evidence/shadow-after.txt)、[17 项测试](evidence/v2-tests.txt)，含三级重名、开放形参、改名与错误声明 | 同一源位置多次出现还需手工连表 |
+| V3 | 处理 MB-02。按引用位置保留每次实际选择、同名候选、排除原因及调用链，将 Racket 的子集规则在单次求值中逐例呈现 | [两次展开查询](evidence/v3-lookup.txt)、[21 项测试](evidence/v3-tests.txt) | 等待独立复验；查询适用于成功展开中实际访问的引用 |
 
 验收路径是修改嵌套示例中的外层值，核对引用编号及手写展开，检查重命名不改卫生结果，再用预算示例触发诊断。独立审查状态随批次记录。

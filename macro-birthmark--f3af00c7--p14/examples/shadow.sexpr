@@ -1,0 +1,5 @@
+(macro (outer x)
+  (macro (inner x)
+    (+ x 1)
+    (+ x (inner 5)))
+  (outer 9))

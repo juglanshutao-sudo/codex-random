@@ -79,10 +79,12 @@ class Binding:
 
 
 class Expander:
-    def __init__(self, mode, limit):
+    def __init__(self, mode, limit, position=None):
         self.mode = mode
         self.limit = limit
         self.scope = 0
+        self.position = position
+        self.matches = []
         self.work = 0
         self.bindings = []
         self.references = []
@@ -104,13 +106,33 @@ class Expander:
                        trail=node.trail if step is None else (*node.trail, step),
                        items=tuple(self.decorate(n, scope, step) for n in node.items))
 
+    def parameter_key(self, node):
+        return (node.atom, node.scopes) if self.mode == "hygienic" else node.atom
+
     def instantiate(self, node, args, intro, call):
         self.tick()
-        key = (node.atom, node.scopes) if self.mode == "hygienic" else node.atom
+        key = self.parameter_key(node)
         if key in args:
             return self.decorate(args[key], step=f"{call}:argument/{node.atom}")
-        return replace(node, scopes=node.scopes | {intro}, trail=(*node.trail, f"{call}:template"),
-                       items=tuple(self.instantiate(n, args, intro, call) for n in node.items))
+        step = f"{call}:template"
+        if len(node.items) == 4 and node.items[0].atom == "macro" and node.items[1].items:
+            # A nested macro declares its own formal identifiers. Their scope
+            # is its template only. The name and use body can still be supplied
+            # by the enclosing macro's arguments.
+            head, sig, template, body = node.items
+            name, *formals = sig.items
+            hidden = {self.parameter_key(f) for f in formals}
+            visible = {k: v for k, v in args.items() if k not in hidden}
+            sig_items = (self.instantiate(name, args, intro, call),
+                         *(self.decorate(f, intro, step) for f in formals))
+            signature = replace(sig, items=sig_items, scopes=sig.scopes | {intro},
+                                trail=(*sig.trail, step))
+            items = (self.decorate(head, intro, step), signature,
+                     self.instantiate(template, visible, intro, call),
+                     self.instantiate(body, args, intro, call))
+        else:
+            items = tuple(self.instantiate(n, args, intro, call) for n in node.items)
+        return replace(node, scopes=node.scopes | {intro}, trail=(*node.trail, step), items=items)
 
     def bind(self, node, kind, **extra):
         identifier(node)
@@ -132,7 +154,25 @@ class Expander:
         b = winners[0]
         if b.kind != kind:
             raise LanguageError(f"{node.pos} {node.atom} 需要 {kind}，实际 {b.kind}")
-        self.references.append(dict(**detail(node), binding=b.serial, stack=list(stack)))
+        ref = dict(**detail(node), binding=b.serial, stack=list(stack))
+        self.references.append(ref)
+        if node.pos == self.position:
+            candidates = []
+            for other in named:
+                missing = sorted(other.node.scopes - node.scopes)
+                if other is b:
+                    reason = "selected"
+                elif self.mode == "naive":
+                    reason = "shadowed-by-name"
+                elif missing:
+                    reason = "missing-scopes"
+                else:
+                    reason = "less-specific"
+                candidates.append(dict(binding=other.serial, at=other.node.pos,
+                                       reason=reason, missing=missing))
+            self.matches.append(dict(reference=ref, definition=detail(b.node),
+                                     calls=[self.calls[i - 1] for i in stack],
+                                     candidates=candidates))
         return b
 
     def expand(self, expr, env=(), stack=()):
@@ -193,23 +233,51 @@ def evaluate(core, env):
     return evaluate(body, {**env, binding: evaluate(rhs, env)})
 
 
-def run(source, mode="hygienic", limit=80):
+def run(source, mode="hygienic", limit=80, position=None):
     if mode not in ("hygienic", "naive") or not 1 <= limit <= 160:
         raise LanguageError("模式或展开预算无效（1 至 160）")
-    exp = Expander(mode, limit)
+    if position is not None and not re.fullmatch(r"[1-9][0-9]*:[1-9][0-9]*", position):
+        raise LanguageError("查询位置格式应为 行:列，起始位置为 1:1")
+    exp = Expander(mode, limit, position)
     try:
         core = exp.expand(parse(source))
         result = evaluate(core, {})
     except RecursionError:
         raise LanguageError("表达式的组合嵌套超过解释器深度") from None
+    if position is not None:
+        return dict(mode=mode, result=result, position=position, matches=exp.matches)
     return dict(mode=mode, result=result, core=core, bindings=[
         dict(id=b.serial, kind=b.kind, **detail(b.node)) for b in exp.bindings],
         references=exp.references, calls=exp.calls)
 
 
+def explain(report):
+    lines = [f"{report['mode']}  结果 {report['result']}  引用位置 {report['position']}"]
+    if not report["matches"]:
+        return lines[0] + "  此位置没有已展开的引用（请输入标识符首字符的行列号）"
+    labels = {"selected": "命中", "less-specific": "更外层的作用域",
+              "shadowed-by-name": "同名，词法位置更远", "missing-scopes": "引用缺少作用域"}
+    for i, match in enumerate(report["matches"], 1):
+        ref, definition = match["reference"], match["definition"]
+        lines.append(f"  第 {i} 次  {ref['name']} → #{ref['binding']} @{definition['at']}"
+                     f"  引用作用域 {ref['scopes']}，定义作用域 {definition['scopes']}")
+        lines.append("    引用来源 " + (" → ".join(ref["trail"]) or "源程序"))
+        lines.append("    定义来源 " + (" → ".join(definition["trail"]) or "源程序"))
+        for c in match["calls"]:
+            lines.append(f"    调用 {c['id']} {c['name']} 定义@{c['definition']} 使用@{c['use']}")
+        for c in match["candidates"]:
+            reason = labels[c["reason"]]
+            if c["reason"] == "missing-scopes":
+                reason += " " + str(c["missing"])
+            lines.append(f"    候选 #{c['binding']} @{c['at']}  {reason}")
+    return "\n".join(lines)
+
+
 def display(report):
     if "error" in report:
         return f"{report['mode']}  错误  {report['error']}"
+    if "position" in report:
+        return explain(report)
     lines = [f"{report['mode']}  结果 {report['result']}",
              "核心树 " + json.dumps(report["core"], ensure_ascii=False)]
     for b in report["bindings"]:
@@ -229,6 +297,7 @@ def main():
     parser.add_argument("--mode", choices=["both", "hygienic", "naive"], default="both")
     parser.add_argument("--json", action="store_true", help="输出结构化轨迹")
     parser.add_argument("--limit", type=int, default=80, help="每种模式的宏展开次数，1–160")
+    parser.add_argument("--explain", metavar="行:列", help="查询标识符源位置在各次展开中的绑定和候选")
     options = parser.parse_args()
     try:
         if options.file == "-":
@@ -242,7 +311,7 @@ def main():
     reports = []
     for mode in modes:
         try:
-            reports.append(run(src, mode, options.limit))
+            reports.append(run(src, mode, options.limit, options.explain))
         except LanguageError as err:
             reports.append(dict(mode=mode, error=str(err)))
     print(json.dumps(reports, ensure_ascii=False, indent=2) if options.json
