@@ -134,17 +134,33 @@ def readings(terms, samples, p):
     return result
 
 
-def recover(data):
+def parse_sheet(data):
     if not isinstance(data, dict):
         raise ValueError("input must be an object")
     keys = {"p", "g", "exponents", "max_terms", "train", "holdout"}
     if set(data) != keys:
         raise ValueError("expected exactly these fields: " + ", ".join(sorted(keys)))
     m = model(data["p"], data["g"], data["exponents"], data["max_terms"])
-    p, g, budget = m["p"], m["g"], m["max_terms"]
+    p, g = m["p"], m["g"]
     train = rows(data["train"], "train", p, g, [])
     holdout = rows(data["holdout"], "holdout", p, g, [x for x,_ in train])
-    report = dict(model=m, training_count=len(train), holdout_count=len(holdout))
+    return m, train, holdout
+
+
+def recover(data):
+    m, train, holdout = parse_sheet(data)
+    p, budget = m["p"], m["max_terms"]
+    first = {}
+    for index, (x, y) in enumerate(train):
+        if x not in first:
+            first[x] = (index, y)
+    report = dict(model=m, training_count=len(train), holdout_count=len(holdout),
+                  distinct_training_points=len(first), fresh_field_points=p-len(first)-len(holdout))
+    for index, (x, y) in enumerate(train):
+        prior, original = first[x]
+        if original != y:
+            return report | dict(status="inconsistent_training", reason="same argument has conflicting values",
+                                 conflicting_rows=[prior, index], point=x, observed=[original, y])
     collision = alias(m)
     if collision:
         return report | dict(status="aliased_design", collision=collision)
@@ -165,7 +181,8 @@ def recover(data):
     train_check = readings(terms, train, p)
     report.update(terms=terms, train_check=train_check)
     if any(row["residual"] for row in train_check):
-        return report | dict(status="inconsistent_training", reason="training replay disagrees")
+        return report | dict(status="inconsistent_training", reason="training replay disagrees",
+                             failed_training_rows=[i for i,row in enumerate(train_check) if row["residual"]])
     held_check = readings(terms, holdout, p)
     if any(row["residual"] for row in held_check):
         status = "holdout_mismatch"

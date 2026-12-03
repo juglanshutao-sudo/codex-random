@@ -68,3 +68,7 @@ python probe.py recover /tmp/probe-polynomial-samples/observations.json
 GF(5)、g=2、指数 0..3、t=2 时，625 种四次观测中只有 113 种来自预算内多项式。对照程序用独立的系数笛卡尔积与整数幂求全字典，核对每个恢复值和每个拒绝结果。[实测日志](evidence/v1/oracle.txt) · [实际参考与差距](REFERENCES.md) · [阶段记录](STAGES.md)
 
 项目代码和合成例子均为本批原创，未拷贝参照实现或论文图表。无第三方运行依赖。
+
+### 自动选择尚未测量的点
+
+`python probe.py plan --p 7 --g 3 --exponents 0 3 --max-terms 2 --holdout-count 3` 会在训练的 1、3、2、6 之外开出 0、4、5。自动选择按数值升序，适合可控制取点的黑盒；若坐标有实验意义，可继续显式使用 `--holdout`。要求超过可用坐标数时，工具以退出码 1 解释容量，stdout 为空。每份恢复报告列出 `distinct_training_points` 与全部输入用完后尚可测量的 `fresh_field_points`。同一个训练坐标若出现相互矛盾的值，报告中的 `conflicting_rows` 为从零起算的两个行号。

@@ -16,17 +16,32 @@ LABELS = {
 }
 
 
+class PlanUnavailable(ValueError):
+    """A valid request which the chosen finite-field design cannot deliver."""
+
+
 def plan(args):
     m = model(args.p, args.g, args.exponents, args.max_terms)
     collision = alias(m)
     if collision:
-        raise ValueError(f"ord(g)={m['order']}; exponents {collision['exponents']} map to root {collision['root']}")
+        raise PlanUnavailable(f"ord(g)={m['order']}; exponents {collision['exponents']} map to root {collision['root']}")
     train = [[pow(args.g, k, args.p), None] for k in range(2*args.max_terms)]
     if len(args.holdout) > MAX_ROWS:
         raise ValueError(f"at most {MAX_ROWS} holdout points supported")
     seen = {x for x,_ in train}
     held = []
-    for x in args.holdout:
+    points = args.holdout
+    if args.holdout_count is not None:
+        count = integer(args.holdout_count, "holdout-count", 0, MAX_ROWS)
+        available = args.p-len(seen)
+        if count > available:
+            raise PlanUnavailable(f"requested {count} fresh holdout points, only {available} available in GF({args.p})")
+        # At most len(seen)+count field elements need examination.
+        points = []
+        for x in range(min(args.p, len(seen)+count)):
+            if x not in seen and len(points) < count:
+                points.append(x)
+    for x in points:
         integer(x, "holdout point", 0, args.p-1)
         if x in seen:
             raise ValueError(f"holdout x={x} already used")
@@ -49,6 +64,9 @@ def human(report):
     print(f"{LABELS[report['status']]}  [{report['status']}]")
     print(f"GF({m['p']})   g={m['g']}   阶={m['order']}   指数={m['exponents']}   项数上限={m['max_terms']}")
     print(f"训练 {report['training_count']} 条   留出 {report['holdout_count']} 条")
+    print(f"训练自变量去重 {report['distinct_training_points']} 个   尚未采样的域元素 {report['fresh_field_points']} 个")
+    if "conflicting_rows" in report:
+        print(f"训练行 {report['conflicting_rows']} 在 x={report['point']} 上给出不同读数 {report['observed']}。")
     if "collision" in report:
         c = report["collision"]
         print(f"两个允许指数 {c['exponents']} 同映为 {c['root']}，该采样设计无法保证区分所有模型。")
@@ -86,7 +104,9 @@ def main():
     prep.add_argument("--g", type=int, required=True, help="nonzero geometric sampling element")
     prep.add_argument("--exponents", type=int, nargs=2, required=True, metavar=("MIN","MAX"))
     prep.add_argument("--max-terms", type=int, required=True, metavar="T")
-    prep.add_argument("--holdout", nargs="*", type=int, default=[], metavar="X",
+    holds = prep.add_mutually_exclusive_group()
+    holds.add_argument("--holdout-count", type=int, metavar="N", help="choose N unused field elements in ascending order")
+    holds.add_argument("--holdout", nargs="*", type=int, default=[], metavar="X",
                       help="distinct extra field points, disjoint from training")
     solve = sub.add_parser("recover", help="recover and check an observed JSON probe sheet")
     solve.add_argument("input", help="JSON file or - to read stdin")
@@ -103,6 +123,8 @@ def main():
         else:
             human(report)
         return 0 if report["status"] in ("checked","training_only") else 1
+    except PlanUnavailable as exc:
+        parser.exit(1, f"plan unavailable: {exc}\n")
     except (ValueError, OSError, RecursionError) as exc:
         parser.exit(2, f"input error: {exc}\n")
 
