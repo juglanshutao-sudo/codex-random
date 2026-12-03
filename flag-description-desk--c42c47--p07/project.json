@@ -1,0 +1,13 @@
+{
+  "title":"路标说明卡排版台",
+  "category":"D",
+  "core_mechanism":"每条线性路线保存按序的访问引用，检查点独立存储 IOF 栏位。改动共享实体后同时重排符号卡和中英文文字卡，按实体列出受影响的路线和序号，依物理格宽分页。",
+  "project_id":"20261202-c42c47b00d5e-P07",
+  "batch_id":"20261202-c42c47b00d5e",
+  "version":"V1",
+  "status":"ready_for_review",
+  "run":"python3 tools/serve.py",
+  "demo":"demo/双卡印样.pdf",
+  "review":"reviews/README.md",
+  "entry":"index.html"
+}

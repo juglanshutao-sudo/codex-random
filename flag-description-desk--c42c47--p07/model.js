@@ -64,6 +64,14 @@ function sequence(p,r){
 function phrase(p,c){
  const pieces=[];const b=c.box;const en=p.layout.lang==="en";
  if(c.kind==="finish")return b.all?label(b.all,p):en?"Finish":"终点";
- for(const k of ["C","D","E","F","size","G","H"]){if(b[k])pieces.push(k==="size"?b.size+" m":label(b[k],p))}
+ const junction=b.D && b.E && ["10.1","10.2"].includes(b.F);
+ for(const k of ["C","D","E","F","size","G","H"]){
+  if(!b[k])continue;
+  if(junction && k==="D"){
+   const main=label(b.D,p),other=label(b.E,p);
+   const type=label(b.F,p);
+   pieces.push(en?(main+" / "+other+" "+type):(b.E===b.D?"两处"+main:main+"与"+other)+"的"+type+"处");
+  }else if(!junction || !["E","F"].includes(k))pieces.push(k==="size"?b.size+" m":label(b[k],p));
+ }
  return pieces.join(en?" · ":" · ") || (en?"No description":"未填写说明");
 }

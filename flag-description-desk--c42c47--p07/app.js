@@ -18,15 +18,15 @@ function glyph(id){
 }
 function table(rows,view,active=false){
  const symbol=view==="sym",en=project.layout.lang==="en";
- let out='<table class="grid"><colgroup>'+ (symbol?"<col>".repeat(8):'<col style="width:10%"><col style="width:14%"><col>')+'</colgroup><thead><tr>';
+ let out='<table class="grid '+(symbol?'symbols':'narrative')+'"><colgroup>'+ (symbol?"<col>".repeat(8):'<col style="width:10%"><col style="width:14%"><col>')+'</colgroup><thead><tr>';
  out+=(symbol?[..."ABCDEFGH"]:(en?["No.","Code","Description"]:["序","点号","地物与旗标位置"])).map(k=>"<th>"+k+"</th>").join("")+"</tr></thead><tbody>";
  for(const {c,i,num} of rows){
   const at=active?' data-i="'+i+'" tabindex="0" aria-label="'+esc((num||"")+ " "+(c.code||c.kind))+'" class="'+(i===index?"pick":"")+'"':"";
   out+="<tr"+at+">";
   if(symbol && c.kind==="finish"){out+='<td colspan="8">'+(glyph(c.box.all)||"◎")+"</td>"}
   else{
-   out+="<td>"+(c.kind==="start"?(symbol?glyph("start"):"△"):c.kind==="finish"?"◎":num)+"</td><td>"+esc(c.code)+"</td>";
-   out+=symbol?cols.map(k=>"<td>"+(k==="F" && c.box.size?esc(c.box.size):glyph(c.box[k]))+"</td>").join(""):'<td class="words">'+esc(phrase(project,c))+"</td>";
+   out+="<td>"+(c.kind==="start"?(symbol?glyph("start"):"△"):c.kind==="finish"?"◎":num)+"</td><td>"+'<span class="cellval" style="--chars:'+String(c.code||"").length+'">'+esc(c.code)+"</span></td>";
+   out+=symbol?cols.map(k=>"<td>"+(k==="F" && c.box.size?'<span class="cellval" style="--chars:'+c.box.size.length+'">'+esc(c.box.size)+"</span>":glyph(c.box[k]))+"</td>").join(""):'<td class="words">'+esc(phrase(project,c))+"</td>";
   }
   out+="</tr>";
  }
