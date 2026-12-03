@@ -21,6 +21,35 @@ A0 在第 0 拍到达，读 A 行。B0 在第 1 拍到达，读 B 行。后续�
 
 在第 3 拍，A0 已读完，A 行仍开着。命中优先选择 A1，随后 A2、A3、A4 也依次命中。B0 多等的 4 拍可以逐一归给这四次 RD。整个序列少做一次 PRE 和一次 ACT，提前 4 拍结束。此例中两种规则下 B0 自身服务时长均为 5 拍。[带全部命令的 JSON](evidence/hot-trace.json)
 
+## 多命中两次，为什么最后晚了四拍？
+
+```sh
+python3 -B clock.py examples/late.json --budget --focus A3
+python3 -B tickcheck.py examples/late.json evidence/late-budget.json
+```
+
+两种规则都在第 30 拍接到 A3，立刻开始服务。FIFO 留下 A 行，只用 1 拍。命中优先早在第 11 拍清空前批请求，空闲期间留下 B 行，需要 5 拍换行并读取。整批的差异可以直接相加：
+
+| 模型拍 | FIFO | 命中优先 | 命中优先减 FIFO |
+|---|---:|---:|---:|
+| 银行执行命令的忙时 | 24 | 16 | −8 |
+| 银行空闲时间 | 7 | 19 | +12 |
+| 最后完成时刻 | 31 | 35 | +4 |
+| A3 排队 / 服务 / 响应 | 0 / 1 / 1 | 0 / 5 / 5 | 0 / +4 / +4 |
+
+选用 `--budget` 后，终端会标出每段空闲开始、结束和保留的行；合用 `--json` 可将这些记录带入逐拍复核。[输入](examples/late.json) · [终端实录](evidence/late-demo.txt) · [保存的轨迹](evidence/late-budget.json)
+
+## 把 A3 从第 30 拍向前移
+
+```sh
+python3 -B arrival_scan.py examples/late.json A3 3 35
+python3 -B arrival_scan.py examples/late.json A3 18 20 --csv
+```
+
+其余五项请求和三种成本固定。在扫描的整数拍中，A3 于 3–18 拍到达时命中优先较早完成，第 19 拍到达时同时完成，20–35 拍到达时 FIFO 较早完成。聚焦在 18、19、20 三拍，命中优先每次都节省 8 拍忙时，额外空闲分别为 7、8、9 拍，得到完工差 −1、0、+1 拍。
+
+可以对自己的输入用 `python3 -B arrival_scan.py 输入.json 请求ID 起拍 终拍`，端点都计入。每次扫描至多 256 个整拍，可连续分段；每一点自动复算两份完整轨迹。`--csv` 保留两种策略各自的命中、忙时、空闲、完工与目标请求排队、服务和响应。[33 个观测点](evidence/reversal.csv) · [区间摘要](evidence/reversal.txt) · [手算、第二组成本与三份评审反例](evidence/revisions.md)
+
 ## 改一拍，再预测
 
 ```sh
@@ -61,3 +90,6 @@ python3 -B verify.py
 
 - V0 先手排有限热点例，再以逐拍原型验证 B0 的等待与总工期可朝相反方向变化。[预期与限制](evidence/v0.md) · [原型结果](evidence/v0-result.json)
 - V1 增加可编辑请求表、双调度器、逐项时钟、越过事件、JSON 导出与逐拍对账。补入同拍决策与晚一拍的扫描对照，检验上界输入和损坏轨迹。当前只处理有限工作负载，输出无法证明无限到达流的等待上界。
+
+- V2 把三份独立评审找到的有限反例做成可编辑输入，新增可导出的忙闲账和保留行，逐拍复核器可检出伪造的空闲区间。运行 `python3 -B test_budget.py`。[V2 改动和三例对照](evidence/revisions.md#v2)
+- V3 将一次手改推广为任意请求的到达时间扫描，以忙闲差恒等式和独立逐拍重放逐点检验策略翻转。运行 `python3 -B test_scan.py`。[V3 推导与边界](evidence/revisions.md#v3)
