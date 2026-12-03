@@ -72,3 +72,5 @@ python verify.py
 巴黎 2024 女子单人艇前三名选手的九场预赛实分摘录可离线重算。挪威队第三、四场同为 19 分，输出弃第三场，与公开表标记一致。输出为所选三艇在当前规则配置下的演练，赛事年份早于此规则版次。数据来源、改动、许可和原表核对值见 [数据说明](data/paris/SOURCE.md)。版本记录见 [阶段记录](docs/stages.md)。
 
 本工具无第三方依赖，实测 CPython 3.12.14（PSF License Version 2，使用标准库 argparse、csv、fractions、json 和 unittest 等）。本项目原创代码和虚构数据使用 [MIT 许可证](LICENSE)。巴黎数据及派生材料受单独许可约束。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

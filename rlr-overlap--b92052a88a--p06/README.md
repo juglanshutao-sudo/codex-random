@@ -75,3 +75,5 @@ The observed workflow is PSMSL’s distribution of individual station records wi
 **V3 comparison.** Both estimators are now computed on the selected dates using exact rational arithmetic, and either can drive the exported anomalies. In the same two-year example both stations recover the hand-calculated 6100 mm with calendar-month weighting on either basis. With the real 11-month run, the equal-month estimator exposes the missing December and returns a null result. `python3 evidence/seasonal-check.py --stage v3` reproduces both station pairs and both choices of basis. `python3 verify.py` also checks that the two saved V2 and V3 measurements match a fresh run. [V3 output](evidence/v3-seasonal.jsonl)
 
 Runtime is Python 3.10+ with its standard library under the Python Software Foundation License. Exercised with CPython 3.12.14. No package installation or internet connection is required to run or verify the included reports. [Python license](https://docs.python.org/3/license.html)
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

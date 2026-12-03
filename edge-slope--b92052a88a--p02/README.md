@@ -68,3 +68,5 @@ python tools/figure.py --data reproduced --out reproduced/edge-risk.png
 ```
 
 运行依赖为 CPython 3.12.14（PSF License）及 NumPy 2.3.5（BSD-3-Clause）。重绘使用 Matplotlib 3.10.8（Matplotlib License，基于 PSF）。完整验收会在临时目录重跑所有实验、审查者的极端量纲输入、重复测量方差手算例和共同偏移反例，并核对归档样本。[迭代记录](docs/stages.md)
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P05",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3 待独立复验",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python dent.py examples/studio-16.json",
   "demo": "evidence/studio-sheet.txt",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "reviewed_commit": "36566f916cb09cff4b7cc9256a936306e324eac0",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

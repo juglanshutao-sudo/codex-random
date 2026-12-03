@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P06",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3-ready-for-independent-retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python3 overlap.py --demo --basis longest --output baseline.json",
   "demo": "demo/strict.json",
-  "review": "Pending independent V3 retest; see reviews/root-V1.md for the V1 review."
+  "review": "REVIEW.md",
+  "reviewed_commit": "a67f962d794f010b7002bead28863917905f959e",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

@@ -91,3 +91,5 @@ python audit.py runs/my-spheres
 - **V2** 回放三份独立审查。近全反射反例的解从 2⁵⁴ 修正为 2⁵³；大振幅反例第 3 次的浮点残差为零，而真实误差恰为 1/18。修正后的程序对目标 10⁻⁵ 给出未达标，对可达目标 0.06 给出首次达标为 3。[冻结对照和重放命令](evidence/v2/README.md)
 - **V3** 引入不等面积闭腔、同心球几何输入和面积加权守恒。增加从保存的状态独立复算的标准库审计程序。运行 `python verify.py` 检查六种场景的 960 条记录、两个 V2 反例的 24 条记录，以及较大系统的区间判定。
 - `examples/` 中的六套模型、`demo/` 数值与图、V0 输入与结果是此项目原创的合成数值实验，可按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 使用。外部参考文献仅链接。依赖使用其各自许可证：[NumPy BSD-3-Clause](https://github.com/numpy/numpy/blob/v2.3.5/LICENSE.txt)、[Matplotlib 项目许可证](https://matplotlib.org/stable/project/license.html)、[Python PSF License](https://docs.python.org/3/license.html)。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)

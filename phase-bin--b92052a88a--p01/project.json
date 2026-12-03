@@ -11,9 +11,15 @@
   ],
   "project_id": "20261202-b92052a88a-P01",
   "batch_id": "20261202-b92052a88a",
-  "status": "in_review",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python3 phasebin.py case --shape uniform --step 0.8660254037844386 --phase 0.5 --out my-reading",
   "demo": "evidence/study",
-  "review": "reviews/README.md"
+  "review": "REVIEW.md",
+  "reviewed_commit": "ab57542e5c46076c82ec6915e7e44f77eccfc682",
+  "independent_reviewers": [
+    "/root/research_literature",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ]
 }

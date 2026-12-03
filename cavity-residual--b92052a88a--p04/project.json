@@ -2,12 +2,23 @@
   "title": "封闭漫反射腔里，残差变小就足够了吗？",
   "category": "F",
   "core_mechanism": "闭腔漫反射交换网络中的 Anderson 仿射残差混合、同矩阵乘法预算与独立误差校验",
-  "keywords": ["Anderson acceleration", "radiosity", "contraction residual", "view factor"],
+  "keywords": [
+    "Anderson acceleration",
+    "radiosity",
+    "contraction residual",
+    "view factor"
+  ],
   "project_id": "20261202-b92052a88a-P04",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3 ready for independent re-verification",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python cavity.py run examples/strong.json --out runs/first",
   "demo": "demo/strong-convergence.png",
-  "review": null
+  "review": "REVIEW.md",
+  "reviewed_commit": "ab57542e5c46076c82ec6915e7e44f77eccfc682",
+  "independent_reviewers": [
+    "/root/research_literature",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ]
 }

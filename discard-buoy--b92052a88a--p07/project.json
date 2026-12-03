@@ -12,9 +12,13 @@
   ],
   "project_id": "20261202-b92052a88a-P07",
   "batch_id": "20261202-b92052a88a",
-  "status": "awaiting-independent-retest",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python buoy.py rank examples/club.json examples/club.csv",
   "demo": "evidence/club-history.txt",
-  "review": "pending"
+  "review": "REVIEW.md",
+  "reviewed_commit": "a67f962d794f010b7002bead28863917905f959e",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

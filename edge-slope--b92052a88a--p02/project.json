@@ -11,9 +11,15 @@
   ],
   "project_id": "20261202-b92052a88a-P02",
   "batch_id": "20261202-b92052a88a",
-  "status": "V3-ready-for-independent-recheck",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python edge_slope.py fit examples/crc-latency.csv --target 1024 --radius 600 --noise-from-replicates",
   "demo": "evidence/edge-risk.png",
-  "review": null
+  "review": "REVIEW.md",
+  "reviewed_commit": "127b05a27d8055327efba6e7e27d534433c959f5",
+  "independent_reviewers": [
+    "/root/research_literature",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ]
 }
