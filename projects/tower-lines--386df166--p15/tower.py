@@ -53,7 +53,22 @@ def parse(stage, notation):
     return result
 
 
-def compile_score(stage, notation, bell, title, leads):
+def read_calls(stage, leads, instructions):
+    if instructions and leads is None:
+        raise ValueError("called touches need an explicit --leads count")
+    result = {}
+    for instruction in instructions:
+        match = re.fullmatch(r"([1-9][0-9]*):([1-9ET0]+|[X-])", instruction.upper())
+        if not match:
+            raise ValueError(f"expected LEAD:CHANGE for call {instruction!r}")
+        lead = int(match[1])
+        if lead > leads or lead in result:
+            raise ValueError(f"call lead {lead} is outside the section or already assigned")
+        result[lead] = change(stage, match[2])
+    return result
+
+
+def compile_score(stage, notation, bell, title, leads, instructions=()):
     if not 2 <= stage <= len(BELLS) or not 1 <= bell <= stage:
         raise ValueError("stage must be 2–12 and bell must be 1–stage")
     if leads is not None and leads < 1:
@@ -61,13 +76,16 @@ def compile_score(stage, notation, bell, title, leads):
     if len(notation) > 4096:
         raise ValueError("notation exceeds 4096 characters")
     changes = parse(stage, notation)
+    calls = read_calls(stage, leads, instructions)
     rounds = BELLS[:stage]
     rows = [rounds]
     count = 0
     while True:
         if len(rows)-1 + len(changes) > MAX_ROWS:
             raise ValueError(f"score exceeds {MAX_ROWS} changes; select fewer leads")
-        for _, order in changes:
+        for offset, (_, order) in enumerate(changes, 1):
+            if offset == len(changes) and count + 1 in calls:
+                order = calls[count+1][1]
             rows.append("".join(rows[-1][i] for i in order))
         count += 1
         if count == leads or (leads is None and rows[-1] == rounds):
@@ -83,7 +101,18 @@ def compile_score(stage, notation, bell, title, leads):
         seen[row] = i
     return {"title":title, "stage":stage, "notation":notation, "bell":bell,
             "expanded":[name for name,_ in changes], "leads":count,
-            "closed":rows[-1] == rounds, "first_repeat":repeat, "rows":rows}
+            "closed":rows[-1] == rounds, "first_repeat":repeat, "rows":rows,
+            "calls":{n:name for n,(name,_) in calls.items()}}
+
+
+def arriving_change(score, index):
+    if not index:
+        return "–"
+    changes = score["expanded"]
+    lead, offset = divmod(index-1, len(changes))
+    if offset == len(changes)-1 and lead+1 in score["calls"]:
+        return score["calls"][lead+1]
+    return changes[offset]
 
 
 def status(score):
@@ -100,7 +129,7 @@ def print_rows(score):
     print(status(score))
     print("No.     Lead  PN      Row           Place of bell", score["bell"])
     for i, row in enumerate(score["rows"]):
-        pn = changes[(i-1) % len(changes)] if i else "–"
+        pn = arriving_change(score, i)
         lead = (i-1)//len(changes)+1 if i else 0
         place = row.index(BELLS[score["bell"]-1]) + 1
         print(f"{i:>6}  {lead:>4}  {pn:<6}  {row:<12}  {place:>2}")
@@ -108,14 +137,16 @@ def print_rows(score):
 
 def panel(score, lead, start, end):
     rows = score["rows"]
-    sp = 170 / max(score["stage"]-1,1)
     seq = score["expanded"]
+    pn_width = max(map(len, [*seq, *score["calls"].values()])) * 7
+    grid_width = min(170, 295 - pn_width - 12 - 52)
+    sp = grid_width / (score["stage"] - 1)
     bell = BELLS[score["bell"]-1]
     y = lambda n: 46 + (n - start) * 21
     x = lambda i: 52 + i * sp
     points = " ".join(f"{x(rows[n].index(bell)):.2f},{y(n)}" for n in range(start,end+1))
     svg = [f'<svg viewBox="0 0 300 {y(end)+20}" role="img" aria-label="Lead {lead}, changes {start} to {end}, bell {score["bell"]}">',
-           '<text class="k" x="2" y="14">ROW</text><text class="k" x="52" y="14">STRIKING ORDER</text><text class="k" x="249" y="14">PN</text>',
+           '<text class="k" x="2" y="14">ROW</text><text class="k" x="52" y="14">STRIKING ORDER</text><text class="k" x="295" text-anchor="end" y="14">PN</text>',
            f'<path d="M0 24H295" class="rule"/><polyline class="line" points="{points}"/>']
     for n in range(start,end+1):
         row = rows[n]
@@ -123,10 +154,15 @@ def panel(score, lead, start, end):
         for i, symbol in enumerate(row):
             css = 'active' if symbol == bell else 'num'
             svg.append(f'<text x="{x(i):.2f}" y="{y(n)+4}" text-anchor="middle" class="{css}">{symbol}</text>')
-        pn = seq[(n-1)%len(seq)] if n else "–"
-        svg.append(f'<text class="meta" x="249" y="{y(n)+4}">{pn}</text>')
+        pn = arriving_change(score, n)
+        svg.append(f'<text class="meta" x="295" text-anchor="end" y="{y(n)+4}">{pn}</text>')
     svg.append('</svg>')
+    start_of_lead = (lead - 1) * len(seq)
+    entry = rows[start_of_lead].index(bell) + 1
+    exit_place = rows[start_of_lead+len(seq)].index(bell) + 1
+    ending = "Call " + score["calls"][lead] if lead in score["calls"] else "Plain"
     return (f'<article><h2>Lead {lead:02}</h2><p class="range">Changes {start}–{end}</p>'
+            f'<p class="cue">{ending} &nbsp;·&nbsp; place bell {entry} → {exit_place}</p>'
             + ''.join(svg) + '</article>')
 
 
@@ -146,7 +182,7 @@ h1{font:normal 46px Georgia,serif;margin:14px 0 6px;overflow-wrap:anywhere}p{mar
 .details{border-bottom:1px solid #9da5a5;padding-bottom:13px;align-items:end}.key{font-size:12px;color:#125182}
 section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-top:18px}
 h2{font:normal 24px Georgia,serif;margin:0}.range,footer{font-size:12px;color:#455751}
-.range{margin:1px 0 8px}svg{display:block;width:100%;height:auto}.k{font:9px Arial,sans-serif;fill:#425457}.rule{stroke:#a5afa9}
+.range{margin:1px 0 3px}.cue{margin:0 0 9px;font-size:12px;color:#175b75}svg{display:block;width:100%;height:auto}.k{font:9px Arial,sans-serif;fill:#425457}.rule{stroke:#a5afa9}
 .num,.active{font:13px monospace;fill:#435254}.active{fill:#004c80;stroke:#fffdf6;stroke-width:3;paint-order:stroke;font-weight:bold}
 .meta{font:11px monospace;fill:#49595d}.line{fill:none;stroke:#4787aa;stroke-width:2.7;stroke-linejoin:round}
 footer{border-top:1px solid #adb8b3;margin-top:20px;padding-top:10px}
@@ -170,10 +206,12 @@ def main():
     parser.add_argument('--title',default='Untitled method',help='heading on the score')
     parser.add_argument('--bell',type=int,default=2,help='bell to trace (1–stage)')
     parser.add_argument('--leads',type=int,help='stop after this many leads (default: whole plain course)')
+    parser.add_argument('--call',action='append',default=[],metavar='LEAD:CHANGE',
+                        help='replace the last change of this lead; repeat for further calls')
     parser.add_argument('--format',choices=['text','json','html'],default='text')
     args = parser.parse_args()
     try:
-        score = compile_score(args.stage,args.notation,args.bell,args.title,args.leads)
+        score = compile_score(args.stage,args.notation,args.bell,args.title,args.leads,args.call)
     except ValueError as err:
         parser.error(str(err))
     if args.format == "text":
