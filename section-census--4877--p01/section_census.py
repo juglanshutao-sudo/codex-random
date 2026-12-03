@@ -29,6 +29,8 @@ def read_protocol(path):
     for key in ("population", "first_seed", "replicates"):
         if type(c[key]) != int:
             raise ValueError(f"{key} must be an integer")
+    if c["first_seed"] < 0:
+        raise ValueError("first_seed must be nonnegative to give distinct integer random streams")
     if c["population"] < 1 or c["replicates"] < 2:
         raise ValueError("require population >= 1 and replicates >= 2")
     for key in ("box", "frame", "reference_z"):

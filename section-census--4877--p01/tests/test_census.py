@@ -50,7 +50,7 @@ class CensusTests(unittest.TestCase):
             path = Path(tmp) / "invalid.json"
             for field, value in [("box", -1), ("frame", 80), ("gaps", [40]),
                                  ("reference_z", 1), ("diameters", [1, 1, 5]),
-                                 ("replicates", 1), ("population", True),
+                                 ("replicates", 1), ("population", True), ("first_seed", -2),
                                  ("probabilities", [0.1, 0.2, 0.3])]:
                 path.write_text(json.dumps(dict(base, **{field: value})))
                 result = cli("measure", path, EXAMPLE)
