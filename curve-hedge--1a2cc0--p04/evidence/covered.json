@@ -79,6 +79,9 @@
         28.18678269111548
       ],
       "gross_pv_weight": 1.0,
+      "selected_cashflow_replica": false,
+      "face_l1_mismatch_per_liability_face": 2.0559617803002608,
+      "net_parallel_convexity": 14.508208007433659,
       "net_key_dv01": [
         -0.0016906407685910836,
         -0.0031741168855204662,
@@ -108,6 +111,9 @@
         19.941315619727522
       ],
       "gross_pv_weight": 1.0,
+      "selected_cashflow_replica": false,
+      "face_l1_mismatch_per_liability_face": 2.0147850964011838,
+      "net_parallel_convexity": 4.2111675791786,
       "net_key_dv01": [
         -0.0008621870572361508,
         -0.0035859767305940647,
@@ -137,6 +143,9 @@
         10.95942668920314
       ],
       "gross_pv_weight": 1.0,
+      "selected_cashflow_replica": false,
+      "face_l1_mismatch_per_liability_face": 2.0003580514171317,
+      "net_parallel_convexity": -5.684341886080802e-14,
       "net_key_dv01": [
         2.7354449294513747e-18,
         3.6472599059351665e-18,
@@ -1335,6 +1344,11 @@
       "linear_pvbp": -92.53860530543902,
       "remainder_pvbp": 6.319585943867641
     }
+  ],
+  "cashflow_replica_available": false,
+  "holdout_years": [
+    1.0,
+    5.0
   ],
   "shape_profiles": {
     "years": [

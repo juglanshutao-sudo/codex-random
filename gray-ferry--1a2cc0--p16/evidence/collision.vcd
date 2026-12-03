@@ -1,0 +1,181 @@
+$version Gray Ferry $end
+$timescale 1 ns $end
+$comment t is an input label; VCD slots 3*t+1, +2, +3 are setup, edge, release. $end
+$scope module fifo $end
+$var wire 1 v0 wclk $end
+$var wire 1 v1 rclk $end
+$var wire 1 v2 put_valid $end
+$var wire 1 v3 take $end
+$var wire 1 v4 pre_full $end
+$var wire 1 v5 pre_empty $end
+$var wire 1 v6 wrote $end
+$var wire 1 v7 read $end
+$var wire 1 v8 conservative_write $end
+$var wire 1 v9 conservative_read $end
+$var wire 1 v10 full $end
+$var wire 1 v11 empty $end
+$var wire 16 v12 put $end
+$var wire 16 v13 data_out $end
+$var wire 3 v14 before $end
+$var wire 3 v15 after $end
+$var wire 3 v16 wb $end
+$var wire 3 v17 rb $end
+$var wire 3 v18 wg $end
+$var wire 3 v19 rg $end
+$var wire 3 v20 r_to_w1 $end
+$var wire 3 v21 r_to_w2 $end
+$var wire 3 v22 w_to_r1 $end
+$var wire 3 v23 w_to_r2 $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0v0
+0v1
+0v2
+0v3
+0v4
+1v5
+0v6
+0v7
+0v8
+0v9
+0v10
+1v11
+b0000000000000000 v12
+b0000000000000000 v13
+b000 v14
+b000 v15
+b000 v16
+b000 v17
+b000 v18
+b000 v19
+b000 v20
+b000 v21
+b000 v22
+b000 v23
+$end
+#1
+1v2
+1v3
+#2
+b001 v16
+b001 v18
+1v6
+b001 v15
+1v0
+1v1
+#3
+0v0
+0v1
+0v6
+#4
+b1111111111111111 v12
+0v3
+b001 v14
+#5
+b010 v16
+b011 v18
+1v6
+b010 v15
+1v0
+#6
+0v0
+0v6
+#10
+0v2
+b0000000000000000 v12
+1v3
+b010 v14
+#11
+b011 v22
+1v1
+1v9
+#12
+0v1
+0v9
+#16
+1v2
+b0000000000000111 v12
+#17
+b011 v16
+b010 v18
+b011 v23
+1v6
+b011 v15
+1v0
+1v1
+1v9
+#18
+0v0
+0v1
+0v6
+0v9
+#22
+0v2
+b0000000000000000 v12
+b011 v14
+#23
+b010 v22
+0v11
+1v1
+1v9
+#24
+0v1
+0v9
+#28
+1v2
+b0000000000001000 v12
+0v5
+#29
+b100 v16
+b001 v17
+b110 v18
+b001 v19
+b010 v23
+1v10
+1v6
+1v7
+1v0
+1v1
+#30
+0v0
+0v1
+0v6
+0v7
+#31
+0v2
+b0000000000000000 v12
+1v4
+#32
+b010 v17
+b011 v19
+b110 v22
+1v7
+b010 v15
+1v1
+b1111111111111111 v13
+#33
+0v1
+0v7
+#37
+1v2
+b0000000000001001 v12
+b010 v14
+#38
+b011 v17
+b010 v19
+b011 v20
+b110 v23
+1v11
+1v7
+b001 v15
+1v0
+1v1
+1v8
+b0000000000000111 v13
+#39
+0v0
+0v1
+0v7
+0v8

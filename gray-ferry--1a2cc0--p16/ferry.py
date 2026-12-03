@@ -6,6 +6,8 @@ from collections import Counter, deque
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from waveform import export_vcd
+
 
 def gray(value):
     return value ^ (value >> 1)
@@ -159,15 +161,24 @@ def table(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="JSON event trace")
+    parser.add_argument("input", type=Path, help="JSON event trace; use - for stdin")
     parser.add_argument("--json", action="store_true", help="emit full JSON report")
+    parser.add_argument("--vcd", type=Path, help="save waveforms; print summary unless --json is set")
     args = parser.parse_args()
     try:
-        report = run(*parse(json.loads(args.input.read_text(encoding="utf-8"))))
+        source = sys.stdin.read() if str(args.input) == "-" else args.input.read_text(encoding="utf-8")
+        report = run(*parse(json.loads(source)))
+        if args.vcd:
+            if str(args.input) != "-" and args.input.resolve() == args.vcd.resolve():
+                raise ValueError("use a separate output path for VCD")
+            export_vcd(args.vcd,report)
     except (OSError, ValueError, Violation) as err:
         parser.exit(2, f"ferry: {err}\n")
     if args.json:
         print(json.dumps(report, indent=2))
+    elif args.vcd:
+        print(f"{args.vcd} ({len(report['trace'])} events)")
+        print(json.dumps(report["summary"], sort_keys=True))
     else:
         table(report)
 

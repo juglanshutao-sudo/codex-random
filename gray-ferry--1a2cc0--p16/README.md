@@ -59,3 +59,32 @@ python3 -B rtl_check.py examples/harbor.json
 ## 范围与来源
 
 适用于从统一初始复位出发的离散数字域。电路时序、布线偏斜、亚稳态的概率与持续时间、跨域同步复位释放和单侧重置需要其他模型或器件实测。源代码、数据和表格由项目独立编写。标准 Python 和可选的 Icarus 为运行工具，第三方论文和代码在源站阅读。[三个参照与差距](design.md) · [迭代记录](stages.md)
+
+## 在长轨迹里定位保守拒绝
+
+把示例导出成标准 VCD，将 fifo.conservative_write 或 fifo.conservative_read 放到最上方，看它在哪个事件跳高；在同一处查看 before、pre_full、pre_empty 及两级同步器。可以使用 GTKWave 等波形阅读器。[八事件示例波形](evidence/collision.vcd) · [输入](examples/collision.json)
+
+```sh
+python3 -B ferry.py --vcd collision.vcd examples/collision.json
+python3 -B ferry.py --vcd collision.vcd - < examples/collision.json
+python3 -B verify_waves.py
+```
+
+VCD 将一个原始时刻 t 展开成三个显示时隙，分别为 3t+1（给出输入及沿前标志）、3t+2（触发读写上升沿，一次展示完整沿后结果）、3t+3（释放时钟和接收脉冲）。文件的 1 ns 是显示刻度。比如 t=9 对应 28、29、30 ns：在 29 ns 两个时钟同时跳高，写入 8、读出 0，实际占用维持 3。data_out 保持上一次成功的读值，按 read 脉冲判断新数据。put_valid 区别字值 0 和无写请求。过大的时间标签若超出三时隙有符号 64 位表示，会提示改用更小的时间基准。标准输入用单个短横线表示。[独立波形回读](evidence/wave-check.json)
+
+## 任意标记字的顺序核查
+
+在一个本来都写 0 的系统中，可以把任何一次成功写标为 1。探索器枚举读写域的全部边沿、请求与选择哪次写入被标记，直到没有新状态。状态包含整个环形存储器、指针、所有跨域级、本地标志、独立队列及标记是否已用过。队列逐次判断被读出的是否应是标记字，标记读出后仍继续检查，以捕捉重复读旧数据。原模型的地址与接收仅依赖控制状态，数据路径只原样存取。若一次读取得了另一笔写，把正确的那笔写选为标记就能区分两者。因此该检查覆盖此控制/搬运实现对任意 16 位字序列的顺序安全性，即使一条输入中有许多同值字也可按写入身份区分。
+
+|深度|完整可达状态|已展开转移|成功读出标记的转移|
+|---:|---:|---:|---:|
+|2|559|4580|87|
+|4|11868|97074|1884|
+
+```sh
+python3 -B marker_proof.py
+python3 -B ferry.py examples/marker-order.json
+python3 -B rtl_check.py examples/marker-order.json
+```
+
+另运行一项只改读地址的数据顺序错例：读指针的额外位为 1 时读相邻槽，指针、标志和接收时刻保持正确。广度优先搜索在深度 2 找到最短 13 时刻的反例，最后一沿独立队列期待 1，错误读口送出 0。正确 RTL 已按这条特定轨迹对拍。该闭合结论限于所列深度的 Python 状态机，以及从统一初态开始的理想数字时钟。RTL 采用逐轨迹比对。[搜索器与受控错例](marker_proof.py) · [闭合计数和最短反例](evidence/marker-closure.json) · [此例 RTL 重放](evidence/rtl-marker.json)

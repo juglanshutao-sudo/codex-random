@@ -36,11 +36,12 @@ class Market:
     curve_terms: np.ndarray
     rates: np.ndarray
     shocks: np.ndarray
+    holdout: int
 
     @classmethod
     def read(cls, doc):
         fields = {"assets_years", "liabilities", "keys_years", "base_curve", "shock_bp"}
-        if not isinstance(doc, dict) or doc.keys() != fields:
+        if not isinstance(doc, dict) or not fields <= doc.keys() or doc.keys()-fields-{"holdout_interval"}:
             raise ValueError(f"required fields: {', '.join(sorted(fields))}")
         for name in ("liabilities", "base_curve"):
             rows = doc[name]
@@ -52,12 +53,15 @@ class Market:
         keys = sorted_terms(doc["keys_years"], "keys_years")
         if len(keys) < 3:
             raise ValueError("at least three key rates needed for butterfly scenarios")
+        interval = doc.get("holdout_interval", 1)
+        if type(interval) is not int or not 1 <= interval < len(keys):
+            raise ValueError("holdout_interval must be a 1-based key-interval number")
         return cls(sorted_terms(doc["assets_years"], "assets_years"),
                    numbers(terms, "liability years", 0.001, 100),
                    numbers(amounts, "positive liabilities", 1e-100, 1e100),
                    keys, sorted_terms(curve, "base curve terms"),
                    numbers(rates, "decimal spot rates", -0.3, 0.3),
-                   numbers(doc["shock_bp"], "shock_bp", -1000, 1000))
+                   numbers(doc["shock_bp"], "shock_bp", -1000, 1000), interval-1)
 
     def base(self, terms):
         return np.interp(terms, self.curve_terms, self.rates)
@@ -69,7 +73,8 @@ class Market:
         if name == "parallel":
             return np.ones(len(terms))
         if name == "between_keys":
-            u = np.clip((terms-self.keys[0])/(self.keys[1]-self.keys[0]), 0, 1)
+            left, right = self.keys[self.holdout:self.holdout+2]
+            u = np.clip((terms-left)/(right-left), 0, 1)
             return np.array([sin(pi*x)**2 if 0 < x < 1 else 0 for x in u])
         if name == "twist":
             shifts = 2*(self.keys-self.keys[0])/(self.keys[-1]-self.keys[0])-1
@@ -119,9 +124,15 @@ def run(doc):
     hats_a, hats_l = m.hats(ta), m.hats(tl)
     key_a = hats_a*ta
     key_l = (hats_l*tl)@shares
+    cash_dates = np.union1d(ta, tl)
+    liability_by_date = np.zeros(len(cash_dates))
+    np.add.at(liability_by_date, np.searchsorted(cash_dates, tl), m.amounts)
+    replica_available = bool(np.all(np.isin(tl, ta)))
+    holdout_keys = m.keys[m.holdout:m.holdout+2]
     dates = np.unique(np.concatenate((ta, tl, m.keys, m.curve_terms,
-                                      np.linspace(m.keys[0], m.keys[1], 11))))
+                                      np.linspace(*holdout_keys, 11))))
     report = dict(input=doc, liability_pv0=base_liability, positions={}, observations=[],
+                  cashflow_replica_available=replica_available, holdout_years=holdout_keys.tolist(),
                   shape_profiles=dict(years=dates.tolist(), base_rate=m.base(dates).tolist(),
                                       unit_shapes={name:m.shape(dates,name).tolist() for name in SHAPES}))
     for strategy in STRATEGIES:
@@ -138,10 +149,16 @@ def run(doc):
         if info["status"] != "matched":
             continue
         face = weights*base_liability*np.exp(ta*ra)
+        net_face = -liability_by_date.copy()
+        net_face[np.searchsorted(cash_dates, ta)] += face
+        mismatch = float(np.sum(np.abs(net_face))/np.sum(liability_by_date))
         net_key = (key_a@weights-key_l)*base_liability*BP
         surplus0 = price(ta, face, ra)-base_liability
         info.update(pv_weights=weights.tolist(), face_amounts=face.tolist(),
                     gross_pv_weight=float(np.sum(np.abs(weights))),
+                    selected_cashflow_replica=replica_available and mismatch <= 1e-10,
+                    face_l1_mismatch_per_liability_face=mismatch,
+                    net_parallel_convexity=float(ta**2@weights-tl**2@shares),
                     net_key_dv01=net_key.tolist(), funding_surplus=surplus0,
                     net_parallel_dv01=(ta@weights-tl@shares)*base_liability*BP)
         for shape in SHAPES:
@@ -162,10 +179,13 @@ def run(doc):
 
 def table(result):
     print(f"Initial liability PV {result['liability_pv0']:.6f}")
+    print("Cash-flow replica available:", result["cashflow_replica_available"],
+          "| Holdout interval (years):", result["holdout_years"])
     for name, position in result["positions"].items():
         print(f"{name:10} {position['status']:16} rank {position['rank']}/{position['constraints']}", end="")
         if position["status"] == "matched":
-            print(f"  gross {position['gross_pv_weight']:.4f}  net parallel DV01 {position['net_parallel_dv01']:+.6g}")
+            print(f"  gross {position['gross_pv_weight']:.4f}  net parallel DV01 {position['net_parallel_dv01']:+.6g}"
+                  f"  cash-flow replica {position['selected_cashflow_replica']}")
         else:
             print()
     print("\nSurplus in basis points of initial liability PV")
