@@ -93,6 +93,29 @@ class WarpTest(unittest.TestCase):
         with self.assertRaises(ModelError):
             Engine(Model(load("settlement"))).finish([], limit=1)
 
+    def test_direct_cancellation_by_queue_position(self):
+        from evidence.compare_cancel import compare
+        rows = compare()
+        compact = [(r["position"], r["deliveries"], r["anti_sent"], r["direct"])
+                   for r in rows if r["policy"] == "direct"]
+        self.assertEqual(compact, [
+            ("wire", 5, 0, ["wire"]), ("ready", 6, 0, ["ready"]),
+            ("processed/child-in-flight", 7, 1, ["wire"]), ("processed/both", 9, 2, []),
+        ])
+        for r in rows:
+            self.assertEqual((r["commits"], r["state"]), (5, {"desk": 17, "clearing": 17, "ledger": 17}))
+
+    def test_direct_random_orders(self):
+        for sample in ("settlement", "suppress"):
+            for seed in range(128):
+                with self.subTest(model=sample, seed=seed):
+                    e = Engine(Model(load(sample)), "direct")
+                    r = e.finish([], seed)
+                    self.assertTrue(r["match"])
+                    self.assertEqual(e.wire, {})
+                    self.assertTrue(all(not lp.history and not lp.ready and not lp.negatives
+                                        for lp in e.lps.values()))
+
     def test_differential_1024_schedules(self):
         for model_seed, order_seed in product(range(16), range(64)):
             rnd = random.Random(model_seed)

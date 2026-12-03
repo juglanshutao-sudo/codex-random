@@ -34,10 +34,13 @@ class Process:
 
 
 class Engine:
-    def __init__(self, model):
+    def __init__(self, model, cancellation="messages"):
+        if cancellation not in ("messages", "direct"):
+            raise ModelError("cancellation must be messages or direct")
+        self.cancellation = cancellation
         self.model = model
         self.lps = {k: Process(v) for k, v in model.initial.items()}
-        self.wire = []
+        self.wire = {}
         self.next_token = 0
         self.trace = []
         self.commits = []
@@ -55,9 +58,22 @@ class Engine:
     def positive(self, event):
         self.next_token += 1
         packet = Packet(event, self.next_token)
-        self.wire.append(("+", packet))
+        self.wire[("+", packet.token)] = packet
         self.log("send+", packet, value=event.value)
         return packet
+
+    def cancel_output(self, child, cause_token):
+        if self.cancellation == "direct":
+            # Both queues share an address space. Physical tokens are unique
+            # even when a later execution reissues the same logical event.
+            if self.wire.pop(("+", child.token), None) is not None:
+                self.log("direct-cancel", child, cause_token=cause_token, location="wire")
+                return
+            if self.lps[child.event.lp].ready.pop(child.token, None) is not None:
+                self.log("direct-cancel", child, cause_token=cause_token, location="ready")
+                return
+        self.wire[("-", child.token)] = child
+        self.log("send-", child, cause_token=cause_token)
 
     def rewind(self, lp, at, cancel=None):
         # A snapshot is the state immediately before this particular execution.
@@ -68,11 +84,11 @@ class Engine:
             if r.packet.token != cancel:
                 lp.ready[r.packet.token] = r.packet
             if r.child:
-                self.wire.append(("-", r.child))
-                self.log("send-", r.child, cause_token=r.packet.token)
+                self.cancel_output(r.child, r.packet.token)
 
-    def deliver(self, index):
-        sign, p = self.wire.pop(index)
+    def deliver(self, key):
+        sign, _ = key
+        p = self.wire.pop(key)
         lp = self.lps[p.event.lp]
         self.log("deliver" + sign, p)
         if sign == "+":
@@ -107,7 +123,7 @@ class Engine:
         # Atomic cut between actions. No active event. A passive LP's next
         # possible work comes from its inbox or the network.
         frontiers = {
-            "wire": min((p.event.time for _, p in self.wire), default=inf),
+            "wire": min((p.event.time for p in self.wire.values()), default=inf),
             "ready": min((p.event.time for lp in self.lps.values() for p in lp.ready.values()), default=inf),
             "anti_wait": min((p.event.time for lp in self.lps.values() for p in lp.negatives.values()), default=inf),
         }
@@ -139,9 +155,10 @@ class Engine:
         if op == "run" and arg in self.lps:
             self.run(arg)
         elif op == "deliver" and arg[:1] in ("+", "-") and arg:
-            for i, (sign, p) in enumerate(self.wire):
-                if arg in (sign + p.event.identity, f"{sign}{p.event.identity}#{p.token}"):
-                    self.deliver(i)
+            for key, p in self.wire.items():
+                sign, token = key
+                if arg in (sign + p.event.identity, f"{sign}{p.event.identity}#{token}"):
+                    self.deliver(key)
                     return
             raise ModelError(f"message is not in flight: {arg}")
         else:
@@ -160,11 +177,11 @@ class Engine:
                 step()
                 self.script_step(cmd)
             except ModelError as error:
-                versions = [f"{sign}{p.event.identity}#{p.token}" for sign, p in self.wire]
+                versions = [f"{sign}{p.event.identity}#{p.token}" for (sign, _), p in self.wire.items()]
                 command = json.dumps(cmd, ensure_ascii=False)
                 raise ModelError(f"脚本第 {index} 项 {command}：{error}；在途 {versions}") from error
         while True:
-            actions = [("deliver", i) for i in range(len(self.wire))]
+            actions = [("deliver", key) for key in self.wire]
             actions += [("run", k) for k, lp in self.lps.items() if lp.ready]
             if not actions:
                 break

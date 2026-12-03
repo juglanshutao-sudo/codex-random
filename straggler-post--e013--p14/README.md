@@ -72,3 +72,27 @@ python3 -B -m unittest -v
 ```
 
 同一回放器生成三种重复键、合法对照、首项/第三项故障、两处预算和反信先行九项输入。复验时三种重复键分别报出 `op`、`r`、`p`；无重复的模型提交 9。第 1 项失败时在途为 `+x#1`，第 3 项失败时网络已清空。合法反信先行的终值仍均为 17，依次回收于 6 和静止。详见[修订前](evidence/v2-before.txt)、[修订后](evidence/v2-after.txt)、[原测试复跑](evidence/v2-tests.txt)和[V2 核心文件指纹](evidence/v2-core.sha256)。诊断定位到重复键名，同名字段分布于不同对象时允许重复使用。
+
+## V3 · 在途时直接撤销能省几次投递
+
+GTW 的共享内存实现把直接取消列为优化。对照这项能力，本项目增加 `--cancellation direct`。默认的 `messages` 保留了逐封投递、反信先行与湮灭的既有语义。在直接撤销模式下，若待取消的正信仍在公共网络或接收端待执行表，发送方可按物理 token 删除该实例；若接收方已执行，则发送反信，由接收方正常回滚并逐级处理后代。保序哈希表允许按符号与 token 查找在途项。显式调度若要求投递一个已直接移除的版本，会得到 V2 的位置诊断。[GTW 项目介绍](https://sites.cc.gatech.edu/computing/pads/tech-parallel-gtw.html)
+
+```sh
+python3 -B simulate.py examples/settlement.json --schedule examples/queued.json --cancellation direct
+python3 -B simulate.py examples/settlement.json --schedule examples/queued.json --cancellation messages
+python3 -B evidence/compare_cancel.py | diff -u evidence/v3-comparison.json -
+python3 -B -m unittest -v
+```
+
+同一结算输入中，将更正信放在旧结算的四个不同位置。每行两种模式使用相同脚本，并以相同的自动 FIFO 策略排空。计数包含正信与反信的实际投递；直接移除单独写入 `direct-cancel`。八次执行均提交相同的五行，三个终值均为 17。
+
+| 更正发生时旧结算的位置 | 显式投递次数 | 直接模式投递次数 | 显式反信数 → 直接模式反信数 |
+|---|---:|---:|---:|
+| 清算正信尚在网络 | 7 | 5 | 1 → 0 |
+| 清算正信已收，等待执行 | 7 | 6 | 1 → 0 |
+| 已执行清算，总账正信仍在网络；先投递清算反信 | 9 | 7 | 2 → 1 |
+| 清算和总账均已执行 | 9 | 9 | 2 → 2 |
+
+[同脚本逐项数据](evidence/v3-comparison.json) · [直接撤销实录](evidence/v3-direct.txt) · [显式反信实录](evidence/v3-messages.txt) · [十项测试输出](evidence/v3-tests.txt)
+
+新增测试还用直接模式在两份模型上各跑 128 个种子，核对串行状态、全部提交事件、最终网络与每个进程的待执行队列、历史及反信。原级联演示的默认模式完整 JSON 逐字节复验一致。直接模式依赖共享地址空间，以投递工作量计量；本实验没有度量实际运行时延或跨机器通信性能。
