@@ -24,6 +24,19 @@ class CertificateTests(unittest.TestCase):
             for key in ["min_population","max_population"]:
                 np.testing.assert_allclose(chord_cdf(radii,edges,b[key]),np.cumsum(y)[:-1],atol=1e-12)
 
+    def test_three_class_near_rank_is_not_structural_redundancy(self):
+        radii = [1, 1.0000000000001, 3]
+        for cut, p in [(.4, [.2,.4,.4]), (.5, [.35,.25,.4])]:
+            edges = [0, cut, .8, 3]
+            model = SectionModel(radii, edges)
+            y = model.predict(p)
+            for reference in (None, p):
+                with self.assertRaisesRegex(RuntimeError, "numerically unresolved"):
+                    model.equivalent_populations(y, reference)
+            with self.assertRaisesRegex(RuntimeError, "numerically unresolved"):
+                analyze({"radii": radii, "edges": edges, "target_radius": 1,
+                         "probabilities": y.tolist()})
+
     def test_extreme_report_contains_its_fit(self):
         for radii, edges, data in [
             ([1,1e9],[0,1,1e9],[5e8,1e9]),

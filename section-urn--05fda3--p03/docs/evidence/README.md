@@ -35,3 +35,13 @@ V1 冻结时的缺口是模型只量化完全相同箱预测的结构等价性�
 再次运行 `OPENBLAS_NUM_THREADS=1 python -B design_study.py --out /tmp/05f-p03/design-replay`，比对结果 JSON 和三份数据表，四个文件均逐字节相同。独立 CLI 产生的 JSON 也与归档一致。用 `python -B design_figure.py` 绘图并实际查看了输出的 1530×675 PNG。[重放散列](v3-replay.txt) · [图](../../examples/design/one-cut.png)
 
 实测仍限于合成、已知半径档、零厚度、独立球心、硬检测阈值。带只覆盖模型内的不确定性；有限次观测的情景规划不能代替真实子箱计数。近邻档、权比过大或机器精度不足时，应保留程序返回的数值诊断。
+
+## 终验后的修正 · 用尾部支撑证明秩的上限
+
+终验 A03-F1 与 M2 给出三个尺寸档，其中前两个相差 1e−13。第一条箱界取 .4 或 .5 时，75 位十进制计算的 CDF 列差二阶子式分别约 −1.60e−15、−2.30e−15。两组真正可辨的观察都曾因子式太小被误判为区间 [0,.6]。从项目目录运行 `PYTHONPATH=. python -B docs/evidence/check-rank.py` 可复核 Decimal 子式、两种传参方法与原四档对照。[旧输出](final-rank-before.txt) · [修正后输出](final-rank-after.txt)
+
+对于有限半径集合与精确可行的 y，令 T 的第 j 行是各档超过箱左界 cⱼ 的球心半宽，即 √max(R²−cⱼ²,0)。最后一箱的右界为最大半径，其尾部恒零。逐行作差是对 T 的可逆三角变换，得到的箱高度按列除以正可见权重即为 K。因此 rank(K)=rank(T)。K 每列和为 1，且存在 q₀ 使 Kq₀=y、Σq₀=1。由此 (K−y1ᵀ) 的像恰好是 K 的像中分量和为零的子空间，其秩为 rank(K)−1。按正权重缩放各列保秩，再加上 Σp=1 这一行使秩恢复为 rank(K)，因为可行组成 p₀ 在原齐次方程的零空间内而其元素和为 1。
+
+T 的每一行仅在 R>cⱼ 的列非零，这些列集合相互嵌套。任何非零子式的展开式都要求不同行可匹配到不同非零列。从最高边界开始，只要当前可见列数超出已经匹配的行数就能再配一列，得到精确秩的结构上界。修订版只在可靠的 QR 秩达到该上界时继续报告；若未达到，数据几何尚不能证明删去的方向必然冗余，故返回 numerically unresolved。即使额外存在真实代数依赖，这一保守条件也可能给出未决。2 与 2.5 的尾部行都只支撑半径 3，因而在注册四档例中仍可严格证明两行共线。
+
+两组近邻输入从公开分析入口和直接 API 均返回数值未决，未输出极值见证。四档原边界和冗余细分仍给出相同 [0,.913915609]。重跑 `OPENBLAS_NUM_THREADS=1 python -B -m unittest discover -s tests -v` 与 `OPENBLAS_NUM_THREADS=1 python -B design_study.py --out /tmp/05f-p03/rank-replay`，12 项测试通过，精确、有限样本、汇总及完整 JSON 与前次归档逐字节一致。[测试记录](final-rank-tests.txt) · [散列](final-rank-replay.txt)

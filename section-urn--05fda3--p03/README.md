@@ -17,7 +17,7 @@ python -B design_study.py --out /tmp/section-design
 python -B -m unittest discover -s tests -v
 ```
 
-在示例 JSON 填入球半径档 `radii`、箱界 `edges`、关心的档 `target_radius`。首箱左端是检测下限。提供观察箱数 `counts` 即按样本数构造同时置信带；若掌握无噪声模型的箱概率，可改用 `probabilities` 求结构可行范围。上下界对应的 `min_population`、`max_population` 按输入档序列出。计数与模型无交集时返回 `empty`；数值条件不足时程序给出明确诊断。
+在示例 JSON 填入球半径档 `radii`、箱界 `edges`、关心的档 `target_radius`。首箱左端是检测下限。提供观察箱数 `counts` 即按样本数构造同时置信带；若掌握无噪声模型的箱概率，可改用 `probabilities` 求结构可行范围。上下界对应的 `min_population`、`max_population` 按输入档序列出。计数与模型无交集时返回 `empty`；多档精确求解还要求可分辨的数值秩达到由尾部支撑推出的结构上界。档位极近时若无法确认秩，就返回数值未决，避免把近似等预测误报为结构区间。
 
 `candidates` 和 `scenarios` 用来规划补测，可同时省略。每个情景必须明确指定一组三维数量组成。在该情景下预测新增分界的箱概率，再计算目标范围；只凭旧箱计数，无法知道未测子箱各有多少圆。字段 `compatible_with_observation` 给出该情景是否符合当前报告的约束。上例的第一种情景符合当前计数带，第二种超出带界，其结果仅供对另一个假设总体作规划。新增子箱需要能重读同一批截圆，所有候选的预算均为一个额外计数边界。
 

@@ -124,6 +124,17 @@ class SectionModel:
         if np.any((diag > 1e-13) & (diag < 1e-8)):
             raise RuntimeError("numerically unresolved: nearly dependent histogram constraints")
         rank = int(np.count_nonzero(diag >= 1e-8))
+        # The unnormalized tail-height matrix has entry T(c,R)>0 exactly when
+        # R>c. Successive row differences, class normalization and feasible
+        # reweighting preserve its rank in the simplex equation system above.
+        # The nested supports give a structural upper bound: visit the sparsest
+        # row first and match a fresh eligible column whenever one is available.
+        structural_bound = 0
+        for cut in self.edges[-2::-1]:
+            if np.count_nonzero(self.radii > cut) > structural_bound:
+                structural_bound += 1
+        if rank != structural_bound:
+            raise RuntimeError("numerically unresolved: histogram rank lacks a structural certificate")
         keep = order[:rank]
         if rank == k:
             x = np.linalg.solve(system[keep], rhs[keep]) if reference is None else reference
