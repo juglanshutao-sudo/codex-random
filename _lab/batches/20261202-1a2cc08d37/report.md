@@ -38,3 +38,9 @@
 每项的验收页记载独立复验人及具体边界。纸样核到实际 PDF，搓盘核到回放和导出 PCM，FIFO 核到数字模型与 RTL；实体裁切、人耳盲听、物理器件测试均未进行。
 
 批次编号按远端登记生成。共同入口接纳序号 1849–1864，选题交易采用正常快进更新。研发、送审与交付记录均在各项目目录和本目录。[登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/7c4a94f07264b10404333b11b5fcc7541e88faff) · [16 个登记路径](registration.json) · [并发、设计与环境](brief.md)
+
+## 远端保存回执
+
+成果与完整公共索引已合入 [main 的交付提交 647cc7ae](https://github.com/juglanshutao-sudo/codex-random/commit/647cc7ae67bb8da1e9e4c4b55a212e879f56e3a1)。当次索引含 1,327 项，保留了此前全部 1,311 项。本批分支回读核对了 773 个文件对象，main 回读另含两份公共索引，共 775 个。比较使用分支实际获取的提交、祖先关系、文件路径、模式及对象 ID。
+
+[共同登记关闭提交 7e984465](https://github.com/juglanshutao-sudo/codex-random/commit/7e984465ef5aa722e1dc3877d45d1efdc2f38754) 保存了 16 条完成记录。逐条远端回读核对了 completed 状态、各自的唯一负责人及对应的交付版本。交付前另独立检查了展示页全部 19 个作品链接，以及 16 份终验页的全部 72 个本地链接。
