@@ -200,15 +200,27 @@ class Proof:
 
     def unsupported(self, node, state, reason):
         row = self.ensure_row()
+        marked = self.mark(node, state)
         self.diagnostics.append((len(self.rows), row.part, row.label,
                                  node.line, node.path, reason))
-        self.emit('⟪review⟫', self.mark(node, state))
+        self.emit('⟪review⟫', marked)
+        for kind, boundary in withheld_boundaries(node):
+            if kind == 'ambiguous':
+                self.new_row(boundary, '?')
+                self.diagnostics.append((len(self.rows), self.part, '?', boundary.line,
+                                         boundary.path, 'branch has line breaks; subsequent line is uncertain'))
+            else:
+                self.new_row(boundary, boundary.attrs.get('n', '·'))
+            self.emit('⟪review⟫', marked)
+
+    def new_row(self, node, label):
+        self.row = None
+        self.ensure_row(node, label)
 
     def walk(self, node, state):
         tag = node.tag
         if tag == 'lb':
-            self.row = None
-            self.ensure_row(node, node.attrs.get('n', '·'))
+            self.new_row(node, node.attrs.get('n', '·'))
         elif tag == 'ab' or (tag == 'div' and node.attrs.get('type') == 'textpart'):
             old_part, old_origin = self.part, self.origin
             self.row = None
@@ -245,9 +257,24 @@ class Proof:
             else:
                 for child in parts:
                     mode = 'surface' if child.tag == 'abbr' else 'editor'
-                    self.walk_parts(child, replace(self.mark(node, state), mode=mode))
+                    self.walk_parts(child, replace(self.mark(child, state), mode=mode))
         else:
             self.unsupported(node, state, f'unsupported element {tag}, subtree withheld')
+
+
+def withheld_boundaries(node):
+    """Keep physical milestones in an opaque span without choosing a reading."""
+    if node.tag in ('note', 'desc'):
+        return  # A break in editorial prose does not locate inscribed letters.
+    if node.tag in ('app', 'choice', 'subst'):
+        if contains_lb(node):
+            yield 'ambiguous', node
+        return
+    if node.tag == 'lb':
+        yield 'line', node
+        return
+    for child in children(node):
+        yield from withheld_boundaries(child)
 
 
 def contains_lb(node):
