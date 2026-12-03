@@ -60,4 +60,16 @@ python3 gage.py coverage data/fall-window.geojson --zone America/New_York \
 
 V0 的可证伪试验及原始结果位于 [实验计划](versions/v0/PLAN.md) 和 [原始计数](evidence/v0-probe.json)。V1 的七组黑盒复验覆盖字段修订、复合资格、真实 CSV、换时日、部分窗口、空值、缺段、偏格、重复及分页异常。运行 `python3 versions/v0/probe.py` 和 `python3 tools/verify.py` 可分别重放。[迭代记录](ITERATIONS.md) · [V1 复验输出](evidence/v1-tests.txt)
 
-本版按每一当地日从午夜起的固定分钟相位审计；跨日连续的非常规周期和变频采样应按已知计划另行切片。尚未生成独立的逐序列采样日程，无法仅凭完全为空的文件判断缺失的是哪个站；也未校验两份下载是否覆盖同一 API 请求范围。对于差异解释请核对随包来源或原始提取参数。
+当前采样网格按当地午夜重置。使用时需掌握预期节律。完全空档且无测站身份的文件尚无法独立判断整站缺测。
+
+## V2 独立评审修复
+
+可见 prev、previous、next、游标、返回计数矛盾、匹配总数矛盾或损坏的链接形状会阻止生成报告。缺省计数字段合法。带时间限制的 USGS 官方查询从 GeoJSON self 链接或按文件字节 SHA-256 匹配的来源清单读取。筛选条件相同时两份交付在重合时间内比对；窗口不相交或查询筛选不同直接退出。缺少可核实范围时，单边记录标为 before_only_unverified / after_only_unverified。自制变体明确声明继承的测试查询，独立实样仍使用原始 URL。用户的 CSV 来源可通过 `--sources sources.json` 提供，结构参照 data/SOURCES.json。
+
+coverage 的 window_slots 是声明窗口与来源查询共同涵盖的预期槽；outside_query 是声明窗口内但源查询以外的槽。回执默认写到标准错误。可使用 `--receipt receipt.json` 保存，其中包含源文件与 SHA-256、时区、窗口、步长、相位、来源范围、数据行数和结果 CSV 摘要。即使 gaps 结果只有表头，也能从成套回执复算。
+
+```sh
+python3 tools/check_scope.py
+python3 tools/replay_receipt.py demo/v2/complete.receipt.json data/fall-window.geojson > /tmp/complete.csv
+cmp /tmp/complete.csv demo/v2/complete-gaps.csv
+```

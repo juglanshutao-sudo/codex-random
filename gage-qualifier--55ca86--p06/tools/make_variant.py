@@ -20,5 +20,6 @@ extra["properties"].update(time="2024-11-03T07:05:00Z", value="2.81")
 extra["id"] = "synthetic-off-grid-reading"
 rows.append(extra)
 doc = dict(type="FeatureCollection", synthetic=True, description="TEST ONLY: constructed counterfactual snapshot",
+           synthetic_parent_query=next(link["href"] for link in doc["links"] if link["rel"] == "self"),
            features=list(reversed(rows)), numberReturned=len(rows))
 (root / "data/SYNTHETIC-after.geojson").write_text(json.dumps(doc, indent=2) + "\n")

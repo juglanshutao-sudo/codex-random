@@ -5,6 +5,8 @@ import csv
 import hashlib
 import io
 import json
+import os
+import tempfile
 import re
 import sys
 from dataclasses import dataclass
@@ -12,6 +14,7 @@ from datetime import datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from source_scope import page_links, resolve_scope
 
 UTC = timezone.utc
 IDS = ("monitoring_location_id", "time_series_id", "parameter_code", "statistic_id")
@@ -71,7 +74,7 @@ class Reading:
                     source=self.source, sha256=self.digest)
 
 
-def extract(text, is_csv):
+def extract(text, doc, is_csv):
     if is_csv:
         reader = csv.DictReader(io.StringIO(text, newline=""), strict=True)
         if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
@@ -84,25 +87,32 @@ def extract(text, is_csv):
                 raise ValueError(f"CSV line {reader.line_num}: wrong field count")
             yield reader.line_num, row.get("id", ""), row
         return
-    doc = json.loads(text)
-    if not isinstance(doc, dict) or doc.get("type") != "FeatureCollection" or not isinstance(doc.get("features"), list):
-        raise ValueError("expected GeoJSON FeatureCollection")
-    if any(link.get("rel") == "next" for link in doc.get("links", []) if isinstance(link, dict)):
-        raise ValueError("incomplete paginated snapshot (rel=next); supply a complete query or joined export")
-    if "numberReturned" in doc and doc["numberReturned"] != len(doc["features"]):
-        raise ValueError("numberReturned differs from feature count")
     for idx, feature in enumerate(doc["features"], 1):
         if not isinstance(feature, dict) or feature.get("type") != "Feature" or not isinstance(feature.get("properties"), dict):
             raise ValueError(f"feature {idx}: missing properties")
         yield idx, feature.get("id", ""), feature["properties"]
 
 
-def load_snapshot(path):
+@dataclass
+class Snapshot:
+    rows: dict
+    name: str
+    digest: str
+    scope: object
+
+
+def load_snapshot(path, manifest):
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     result = {}
     is_csv = path.suffix.lower() == ".csv"
-    for idx, fid, p in extract(raw.decode("utf-8-sig"), is_csv):
+    text = raw.decode("utf-8-sig")
+    doc = {} if is_csv else json.loads(text)
+    if not is_csv:
+        if not isinstance(doc, dict) or doc.get("type") != "FeatureCollection" or not isinstance(doc.get("features"), list):
+            raise ValueError("expected GeoJSON FeatureCollection")
+        page_links(doc)
+    for idx, fid, p in extract(text, doc, is_csv):
         try:
             missing = set(REQUIRED) - set(p)
             if missing:
@@ -124,7 +134,8 @@ def load_snapshot(path):
                                   flags(p["qualifier"], is_csv), p["last_modified"] or "", p.get("method_category") or "")
         except ValueError as exc:
             raise ValueError(f"{path.name}:{idx}: {exc}") from exc
-    return result
+    scope = resolve_scope(doc, digest, manifest, instant)
+    return Snapshot(result, path.name, digest, scope)
 
 
 def numeric(text):
@@ -150,20 +161,36 @@ def changes(a, b):
     return found
 
 
-def table(columns, rows):
-    writer = csv.DictWriter(sys.stdout, fieldnames=columns, lineterminator="\n")
+def table(columns, rows, stream=None):
+    writer = csv.DictWriter(sys.stdout if stream is None else stream, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 
 
 def difference(before, after, args, zone):
+    scopes = (before.scope, after.scope)
+    common = all(scopes)
+    start, stop = args.start, args.end
+    if common:
+        left, right = scopes
+        if left.filters != right.filters:
+            raise ValueError("source selection filters differ; no common population is proven")
+        start = max(t for t in (start, left.start, right.start) if t is not None)
+        stop = min(t for t in (stop, left.stop, right.stop) if t is not None)
+        if start >= stop:
+            raise ValueError("source query windows do not overlap inside the requested interval")
+        if (left.start, left.stop) != (right.start, right.stop):
+            print(f"Comparing common source interval [{zulu(start)}, {zulu(stop)}).", file=sys.stderr)
+    before, after = before.rows, after.rows
     columns = (*IDS, "utc", "local", "changes", *(side + "_" + k for side in ("before", "after") for k in SIDES))
     def rows():
         for series, utc in sorted(before.keys() | after.keys()):
-            if args.start is not None and not args.start <= utc < args.end:
+            if start is not None and not start <= utc < stop:
                 continue
             a, b = before.get((series, utc)), after.get((series, utc))
             diff = changes(a, b) if a and b else ["added" if b else "removed"]
+            if not common and (a is None or b is None):
+                diff = ["after_only_unverified" if b else "before_only_unverified"]
             if diff or args.show_unchanged:
                 row = dict(zip(IDS, series), utc=zulu(utc), local=utc.astimezone(zone).isoformat(),
                            changes="|".join(diff) or "unchanged")
@@ -184,7 +211,7 @@ def coverage(snapshot, args, zone):
     step = timedelta(minutes=args.minutes)
     phase = timedelta(minutes=args.phase_minutes)
     by_series = {}
-    for obs in snapshot.values():
+    for obs in snapshot.rows.values():
         days = by_series.setdefault(obs.series, {})
         if args.start <= obs.utc < args.end:
             days.setdefault(obs.utc.astimezone(zone).date(), {})[obs.utc] = obs
@@ -193,6 +220,9 @@ def coverage(snapshot, args, zone):
     if (last-first).days > 3660:
         raise ValueError("single coverage run supports at most 3661 local dates")
     summaries, gaps, off_grid = [], [], []
+    scope = snapshot.scope
+    def queried(t):
+        return scope is None or scope.start <= t < scope.stop
     for series, observed in sorted(by_series.items()):
         day = first
         while day <= last:
@@ -203,8 +233,9 @@ def coverage(snapshot, args, zone):
             while cursor < stop:
                 slots.append(cursor)
                 cursor += step
-            expected = [s for s in slots if args.start <= s < args.end]
-            current = observed.get(day, {})
+            requested = [s for s in slots if args.start <= s < args.end]
+            expected = [s for s in requested if queried(s)]
+            current = {t: row for t, row in observed.get(day, {}).items() if queried(t)}
             extra = sorted(current.keys() - set(expected))
             missing = [s for s in expected if s not in current]
             nulls = sum(t in current and current[t].value is None for t in expected)
@@ -221,7 +252,8 @@ def coverage(snapshot, args, zone):
                     gaps.append(dict(base, first_missing_utc=zulu(t), last_missing_utc=zulu(t), slots=1, _series=series, _last=t))
             observed_slots = len(expected) - len(missing)
             summaries.append(dict(base, day_hours=(stop-start).total_seconds()/3600, day_slots=len(slots),
-                                  window_slots=len(expected), outside_window=len(slots)-len(expected),
+                                  window_slots=len(expected), outside_window=len(slots)-len(requested),
+                                  outside_query=len(requested)-len(expected),
                                   present=observed_slots, missing=len(missing), null_values=nulls,
                                   off_grid=len(extra), units=compact(units),
                                   present_pct=round(100*observed_slots/len(expected), 3) if expected else ""))
@@ -229,12 +261,37 @@ def coverage(snapshot, args, zone):
     if args.report == "gaps":
         for row in gaps:
             del row["_series"], row["_last"]
-        table((*IDS, "date", "zone", "first_missing_utc", "last_missing_utc", "slots"), gaps)
-    elif args.report == "off-grid":
-        table(LEDGER, off_grid)
+        return (*IDS, "date", "zone", "first_missing_utc", "last_missing_utc", "slots"), gaps
+    if args.report == "off-grid":
+        return LEDGER, off_grid
+    return (*IDS, "date", "zone", "day_hours", "day_slots", "window_slots", "outside_window",
+            "outside_query", "present", "missing", "null_values", "off_grid", "units", "present_pct"), summaries
+
+
+def deliver_coverage(snapshot, args, zone):
+    if args.receipt and args.receipt.resolve() in {args.snapshot.resolve(), args.sources.resolve()}:
+        raise ValueError("receipt path aliases an input")
+    columns, rows = coverage(snapshot, args, zone)
+    text = io.StringIO()
+    table(columns, rows, text)
+    output = text.getvalue().encode("utf-8")
+    receipt = dict(version=2, source=snapshot.name, sha256=snapshot.digest, zone=zone.key,
+                   start=zulu(args.start), end_exclusive=zulu(args.end), cadence_minutes=args.minutes,
+                   phase_minutes=args.phase_minutes, report=args.report, data_rows=len(rows),
+                   source_query=snapshot.scope.record() if snapshot.scope else None,
+                   scope_basis="source query intersected with declared window" if snapshot.scope else "operator-declared window",
+                   csv_sha256=hashlib.sha256(output).hexdigest())
+    if args.receipt:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.receipt.parent,
+                                         prefix=".gage-", delete=False) as tmp:
+            tmp.write(json.dumps(receipt, indent=2) + "\n")
+        try:
+            os.replace(tmp.name, args.receipt)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
     else:
-        table((*IDS, "date", "zone", "day_hours", "day_slots", "window_slots", "outside_window",
-               "present", "missing", "null_values", "off_grid", "units", "present_pct"), summaries)
+        print(compact(receipt), file=sys.stderr)
+    sys.stdout.buffer.write(output)
 
 
 def cli():
@@ -249,7 +306,10 @@ def cli():
     cv.add_argument("--minutes", type=int, required=True)
     cv.add_argument("--phase-minutes", type=int, default=0, help="offset of first daily slot from local midnight")
     cv.add_argument("--report", choices=("days", "gaps", "off-grid"), default="days")
+    cv.add_argument("--receipt", type=Path, help="write reproducibility JSON here (default: stderr)")
     for p in (obs, df, cv):
+        p.add_argument("--sources", type=Path, default=Path(__file__).resolve().parent / "data" / "SOURCES.json",
+                       help="SHA-256-keyed source query manifest, useful for CSV")
         p.add_argument("--zone", required=True, help="IANA timezone, e.g. America/New_York")
         p.add_argument("--start", type=instant, required=p is cv, help="inclusive offset-bearing timestamp")
         p.add_argument("--end", type=instant, required=p is cv, help="exclusive offset-bearing timestamp")
@@ -260,21 +320,21 @@ def cli():
         parser.error("supply both --start and --end with start < end")
     try:
         zone = ZoneInfo(args.zone)
-        data = load_snapshot(args.snapshot)
+        data = load_snapshot(args.snapshot, args.sources)
         if args.command == "ledger":
-            rows = (o.ledger(zone) for _, o in sorted(data.items())
+            rows = (o.ledger(zone) for _, o in sorted(data.rows.items())
                     if (args.approval is None or o.approval == args.approval)
                     and set(args.qualifier) <= set(o.tags)
                     and (args.start is None or args.start <= o.utc < args.end))
             table(LEDGER, rows)
         elif args.command == "diff":
-            difference(data, load_snapshot(args.after), args, zone)
+            difference(data, load_snapshot(args.after, args.sources), args, zone)
         else:
             if not (0 < args.minutes <= 1440 and 0 <= args.phase_minutes < args.minutes):
                 raise ValueError("require 1 <= cadence minutes <= 1440 and 0 <= phase < cadence")
-            if not data:
+            if not data.rows:
                 raise ValueError("empty snapshot; cannot infer a series identity for coverage")
-            coverage(data, args, zone)
+            deliver_coverage(data, args, zone)
     except (OSError, ValueError, ZoneInfoNotFoundError, csv.Error, OverflowError) as err:
         parser.exit(2, f"gage: {err}\n")
 
