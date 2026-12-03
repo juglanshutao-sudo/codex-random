@@ -9,7 +9,6 @@ import json
 import math
 from pathlib import Path
 import statistics
-import sys
 import tempfile
 
 from chart import curve_svg
@@ -110,8 +109,12 @@ def analyze(sample, records, spread):
             issue('LL','EXTRAPOLATION',valid)
         if n and (min(n) < 15 or max(n) > 35 or max(n)-min(n) < 10):
             issue('LL','COUNT_RANGE',valid)
-        if n and not all(any(lo <= count <= hi for count in n) for lo,hi in [(15,25),(20,30),(25,35)]):
-            issue('LL','COUNT_BANDS',valid)
+        if len(set(n)) >= 3:
+            ordered = sorted(set(n))
+            in_bands = (15 <= ordered[0] <= 25 and 25 <= ordered[-1] <= 35
+                        and any(20 <= count <= 30 for count in ordered[1:-1]))
+            if not in_bands:
+                issue('LL','COUNT_BANDS',valid)
         if len(set(n)) >= 2:
             x = [math.log10(count) for count in n]
             y = [r['moisture_pct'] for r in valid]
@@ -123,6 +126,8 @@ def analyze(sample, records, spread):
                 r['residual_pp'] = yi - (a+b*xi)
             if b >= 0:
                 issue('LL','NONDECREASING_FIT',valid)
+            if ll25 < 0:
+                issue('LL','NEGATIVE_INTERSECTION',valid)
             if not any(i['scope']=='LL' for i in issues):
                 ll_pct = ll25
     if len(np) > 1 or (np and pl):
@@ -197,6 +202,7 @@ if __name__ == '__main__':
     except (ValueError,OSError,csv.Error) as exc:
         parser.exit(2,f'flow: {exc}\n')
     for s in samples:
-        print(f"{s['status']:5} {s['sample']}  LL={s['ll_whole']}  PL={s['pl_whole']}  PI={s['pi']}")
+        pl_display = 'NP' if s['pi_basis'] == 'OPERATOR_OBSERVATION' else s['pl_whole']
+        print(f"{s['status']:5} {s['sample']}  LL={s['ll_whole']}  PL={pl_display}  PI={s['pi']}")
         for issue in s['issues']:
             print('      ',issue['scope'],issue['code'],'CSV lines',issue['lines'])
