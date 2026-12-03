@@ -1,0 +1,15 @@
+$ station-silence--ad33--p08 python -B station_silence.py /tmp/tmpn_x81pkw/days.dly --element PRCP --start 2024-03-01 --end 2024-03-07 --min-days 2 --min-stations 2 --assume-window --leave-one-out --out /tmp/tmpn_x81pkw/whole
+exit 0 
+$ station-silence--ad33--p08 python -B station_silence.py /tmp/tmpn_x81pkw/days.dly --element PRCP --start 2024-03-01 --end 2024-03-07 --min-days 2 --min-stations 2 --assume-window --station TEST000000B --station TEST000000C --station TEST000000D --out /tmp/tmpn_x81pkw/0
+exit 0 
+TEST000000A split 5 [('2024-03-01', '2024-03-02', 'window_edge', 'observed_break'), ('2024-03-04', '2024-03-06', 'observed_break', 'observed_break')]
+$ station-silence--ad33--p08 python -B station_silence.py /tmp/tmpn_x81pkw/days.dly --element PRCP --start 2024-03-01 --end 2024-03-07 --min-days 2 --min-stations 2 --assume-window --station TEST000000A --station TEST000000C --station TEST000000D --out /tmp/tmpn_x81pkw/1
+exit 0 
+TEST000000B split 5 [('2024-03-01', '2024-03-02', 'window_edge', 'observed_break'), ('2024-03-04', '2024-03-06', 'observed_break', 'observed_break')]
+$ station-silence--ad33--p08 python -B station_silence.py /tmp/tmpn_x81pkw/days.dly --element PRCP --start 2024-03-01 --end 2024-03-07 --min-days 2 --min-stations 2 --assume-window --station TEST000000A --station TEST000000B --station TEST000000D --out /tmp/tmpn_x81pkw/2
+exit 0 
+TEST000000C unchanged 7 [('2024-03-01', '2024-03-07', 'window_edge', 'window_edge')]
+$ station-silence--ad33--p08 python -B station_silence.py /tmp/tmpn_x81pkw/days.dly --element PRCP --start 2024-03-01 --end 2024-03-07 --min-days 2 --min-stations 2 --assume-window --station TEST000000A --station TEST000000B --station TEST000000C --out /tmp/tmpn_x81pkw/3
+exit 0 
+TEST000000D unchanged 7 [('2024-03-01', '2024-03-07', 'window_edge', 'window_edge')]
+PASS P08

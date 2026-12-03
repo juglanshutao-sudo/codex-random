@@ -1,0 +1,8 @@
+$ tmx-stitches--ad33--p06 python -B stitches.py /tmp/tmpl8poy4h1/wide.tmx --locations
+exit 0 
+source_locations {'byte': 296, 'line': 3, 'column': 57}
+target_locations {'byte': 456, 'line': 4, 'column': 39}
+$ tmx-stitches--ad33--p06 python -B stitches.py /tmp/tmpl8poy4h1/wide.tmx --locations --format csv
+exit 0 
+anchored subflow-change pure text pass CSV locations identical
+PASS P06
