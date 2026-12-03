@@ -1,0 +1,29 @@
+阶乘的差 · t(n)=n·n!
+  r(n) = (n+1)^2/n    certified
+  R(n) = 1/n    r(n)R(n+1) − R(n) = 1
+  n = [1, 7], 首项 1    verified  40319
+
+部分分式 · t(n)=1/[n(n+1)]
+  r(n) = n/(n+2)    certified
+  R(n) = -n - 1    r(n)R(n+1) − R(n) = 1
+  n = [1, 12], 首项 1/2    verified  12/13
+
+交错几何级数
+  r(n) = -2/3    certified
+  R(n) = -3/5    r(n)R(n+1) − R(n) = 1
+  n = [0, 4], 首项 1    verified  55/81
+
+调和数 · 无有理乘子
+  r(n) = n/(n+1)    no_solution
+  n = [1, 5], 首项 1    direct_only  137/60
+
+右端下一步有极点 · 回到末项核对
+  r(n) = n/(n+2)    certified
+  R(n) = -n - 1    r(n)R(n+1) − R(n) = 1
+  n = [-4, -2], 首项 1/12    verified  3/4
+
+区间内部的递推极点
+  r(n) = n/(n+2)    certified
+  R(n) = -n - 1    r(n)R(n+1) − R(n) = 1
+  n = [-4, -1], 首项 1/12    singular_recurrence  相邻项比有极点，输入不能确定下一项
+
