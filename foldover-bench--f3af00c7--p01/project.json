@@ -5,7 +5,7 @@
   "category": "F",
   "project_id": "20261202-f3af00c7-P01",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "试验设计",
     "析因设计",
@@ -16,9 +16,7 @@
   "demo": "results/followup/separate.json",
   "run": "python attribution.py results/followup/separate.csv --focus A,BD,CE",
   "version": "3.0",
-  "review": [
-    "A-v1",
-    "B-v1",
-    "C-v1"
-  ]
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "c381cbe031ff7be922a52cc5c35f2910707b4caf"
 }

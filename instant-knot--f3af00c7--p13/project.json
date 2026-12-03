@@ -5,7 +5,7 @@
   "category": "G",
   "project_id": "20261202-f3af00c7-P13",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "同步语义",
     "顺序无关性",
@@ -15,5 +15,7 @@
   "demo": "evidence/seed1.txt",
   "run": "python3 knot.py examples/switch.knot -i seed=1",
   "version": "V3",
-  "review": "V1 独立审查发现 IK-01 / IK-02，V3 待复验。"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "b511bab874a190f12c813afaf6e1d974c4b38151"
 }
