@@ -29,7 +29,7 @@ python tests/check.py /tmp/night-street-check
 
 以下三份资料由本批前期研究者实际查阅，本作者依据其研究摘记确定纸本结构与测试范围。
 
-- 美国国会图书馆的分叶童书编目列出横切图像组合的纸书类型。这里沿用一套开本的三道裁线，增加十八行微叙事。馆藏所涵盖的立体、活动装帧经验远广于这一种侧订形式。[Toy and Movables, C96 §6](https://www.loc.gov/aba/publications/FreeCYAC/C-96-Toy-and-Movables.pdf#page=6)
+- 美国国会图书馆的分叶童书编目列出横切图像组合的纸书类型。这里沿用两道横向裁线将同一开本分成三带，增加十八行微叙事。馆藏所涵盖的立体、活动装帧经验远广于这一种侧订形式。[Toy and Movables, C96 §6](https://www.loc.gov/aba/publications/FreeCYAC/C-96-Toy-and-Movables.pdf#page=6)
 - 索菲亚王后博物馆展览以奎诺的逐行纸条呈现组合阅读。这里将句法槽压成三拍，让变动可从画中直接看见；没有十四行诗的韵律约束和篇幅。[I Am Also Not a Book](https://recursos.museoreinasofia.es/Exposiciones/i_am_also_not_a_book_ingles.pdf#page=2)
 - L’Atelier GLMP 从原版和手稿讨论翻条困难及弱组合。本作保留实际裁点、固定订根并抽读 12 个跨页；还缺装订师的实物材料试验。[GLMP 装帧研究](https://atelierglmp.com/en/cmmparticle.html)
 
