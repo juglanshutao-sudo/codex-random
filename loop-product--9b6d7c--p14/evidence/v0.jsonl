@@ -1,0 +1,4 @@
+{"case": "no_loop", "edges": [["T1", "M1"], ["M1", "B1"]], "paths": [["B1", 1, "M1", 0, "T1"]], "loops": []}
+{"case": "parallel_plus_through", "edges": [["M1", "M2"], ["M1", "M2"], ["T3", "M3"], ["M3", "B3"]], "paths": [["B3", 3, "M3", 2, "T3"]], "loops": [["M1", 0, "M2", 1, "M1"]]}
+{"case": "alternating_square", "edges": [["M1", "M2"], ["M3", "M4"], ["M1", "M4"], ["M2", "M3"]], "paths": [], "loops": [["M1", 0, "M2", 3, "M3", 1, "M4", 2, "M1"]]}
+{"case": "two_parallel_pairs", "edges": [["M1", "M2"], ["M1", "M2"], ["M3", "M4"], ["M3", "M4"]], "paths": [], "loops": [["M1", 0, "M2", 1, "M1"], ["M3", 2, "M4", 3, "M3"]]}

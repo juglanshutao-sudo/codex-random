@@ -1,0 +1,44 @@
+[
+  {
+    "n": 1,
+    "basis": 1,
+    "pairs": 1,
+    "triples": 1,
+    "relations": {
+      "unit": 2
+    }
+  },
+  {
+    "n": 2,
+    "basis": 2,
+    "pairs": 4,
+    "triples": 8,
+    "relations": {
+      "unit": 4,
+      "square": 1
+    }
+  },
+  {
+    "n": 3,
+    "basis": 5,
+    "pairs": 25,
+    "triples": 125,
+    "relations": {
+      "unit": 10,
+      "square": 2,
+      "absorb": 2
+    }
+  },
+  {
+    "n": 4,
+    "basis": 14,
+    "pairs": 196,
+    "triples": 2744,
+    "relations": {
+      "unit": 28,
+      "square": 3,
+      "absorb": 4,
+      "commute": 2
+    }
+  }
+]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="560" viewBox="0 0 850 560" role="img" aria-labelledby="t d">
+<title id="t">同一张外部配对图，两个系数</title>
+<desc id="d">左边两个 e1 相乘，中间红色闭圈贡献 δ。右边 e1、e2、e1 相乘，沿线一直走到外端，没有闭圈。两图共有上端第一二点相连、下端第一二点相连和第三点贯穿的外部配对。</desc>
+<style>
+text { font-family:"Noto Sans CJK SC",sans-serif; fill:#202c29 }
+.title { font:600 30px "Noto Serif CJK SC",serif }
+.word { font:italic 30px "DejaVu Serif",serif }
+.factor { font:italic 18px "DejaVu Serif",serif; fill:#475f57 }
+.small { font-size:16px }
+.rail { fill:none; stroke:#78847c; stroke-width:1.2; stroke-dasharray:4 5 }
+.arc { fill:none; stroke:#215b51; stroke-width:5; stroke-linecap:round }
+.loop { fill:none; stroke:#ab3e28; stroke-width:6; stroke-linecap:round }
+</style>
+<rect width="850" height="560" fill="#faf8ee"/>
+<text x="42" y="58" class="title">哪一条线没有走到外端？</text>
+<text x="42" y="90" class="small">从上向下叠放。虚线标出接缝，圆点按从左到右编号。</text>
+<path d="M42 112 H808 M425 132 V460 M42 467 H808" stroke="#b9bdaf" fill="none"/>
+<text x="65" y="158" class="word">e₁ · e₁</text>
+<text x="480" y="158" class="word">e₁ · e₂ · e₁</text>
+<g class="rail"><path d="M92 302H375 M506 264H789 M506 340H789"/></g>
+<g class="factor"><text x="68" y="253">e₁</text><text x="68" y="365">e₁</text><text x="477" y="230">e₁</text><text x="477" y="307">e₂</text><text x="477" y="383">e₁</text></g>
+<g class="arc">
+ <path d="M143 188 C143 230 227 230 227 188 M311 188 V416 M143 416 C143 374 227 374 227 416"/>
+ <path d="M557 188 C557 226 641 226 641 188 M725 188 V264 M557 264 C557 226 641 226 641 264"/>
+ <path d="M557 264 V340 M641 264 C641 302 725 302 725 264 M641 340 C641 302 725 302 725 340"/>
+ <path d="M557 340 C557 378 641 378 641 340 M725 340 V416 M557 416 C557 378 641 378 641 416"/>
+</g>
+<path class="loop" d="M143 302 C143 255 227 255 227 302 C227 349 143 349 143 302Z"/>
+<defs><circle id="p" r="4.5" fill="#212f2b"/></defs>
+<g>
+<use href="#p" x="143" y="188"/><use href="#p" x="227" y="188"/><use href="#p" x="311" y="188"/>
+<use href="#p" x="143" y="302"/><use href="#p" x="227" y="302"/><use href="#p" x="311" y="302"/>
+<use href="#p" x="143" y="416"/><use href="#p" x="227" y="416"/><use href="#p" x="311" y="416"/>
+<use href="#p" x="557" y="188"/><use href="#p" x="641" y="188"/><use href="#p" x="725" y="188"/>
+<use href="#p" x="557" y="264"/><use href="#p" x="641" y="264"/><use href="#p" x="725" y="264"/>
+<use href="#p" x="557" y="340"/><use href="#p" x="641" y="340"/><use href="#p" x="725" y="340"/>
+<use href="#p" x="557" y="416"/><use href="#p" x="641" y="416"/><use href="#p" x="725" y="416"/>
+</g>
+<text x="110" y="451" class="small">一个闭圈，乘积为 δ e₁</text><text x="535" y="451" class="small">零个闭圈，乘积为 e₁</text>
+<text x="42" y="508" class="small">两侧都留下 T1—T2、B1—B2 和 T3—B3。红圈单独贡献一个 δ。</text>
+</svg>
