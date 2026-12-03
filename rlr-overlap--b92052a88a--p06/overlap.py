@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 from dataclasses import asdict, dataclass
+from fractions import Fraction
 from pathlib import Path
 
 
@@ -121,7 +122,46 @@ def describe_run(run):
     return {'start': label(start), 'end': label(end), 'months': end - start + 1}
 
 
-def analyze(files, start, end, rules, basis):
+def calendar_coverage(keys):
+    counts = {f'{month:02d}': 0 for month in range(1, 13)}
+    for key in keys:
+        counts[f'{key % 12 + 1:02d}'] += 1
+    missing = [month for month, count in counts.items() if count == 0]
+    if not keys:
+        status = 'empty'
+    elif missing:
+        status = 'missing_calendar_months'
+    elif len(set(counts.values())) > 1:
+        status = 'unequal_counts'
+    else:
+        status = 'equal_counts'
+    return {'sample_counts': counts, 'missing_calendar_months': missing, 'status': status}
+
+
+def display_mm(value):
+    return round(float(value), 6) if value is not None else None
+
+
+def station_baselines(records, selected, counts):
+    sums = dict.fromkeys(counts, 0)
+    for key in selected:
+        sums[f'{key % 12 + 1:02d}'] += records[key].level
+    raw_sum = sum(sums.values())
+    ordinary = Fraction(raw_sum, len(selected)) if selected else None
+    month_means = {m: Fraction(sums[m], n) if n else None for m, n in counts.items()}
+    equal = sum(month_means.values()) / 12 if all(counts.values()) else None
+    difference = equal - ordinary if equal is not None else None
+    comparison = {
+        'calendar_month_sum_mm': sums,
+        'calendar_month_mean_mm': {month: display_mm(value) for month, value in month_means.items()},
+        'observation_mean_mm': display_mm(ordinary),
+        'equal_calendar_month_mean_mm': display_mm(equal),
+        'equal_minus_observation_mm': display_mm(difference),
+    }
+    return raw_sum, ordinary, equal, comparison
+
+
+def analyze(files, start, end, rules, basis, weighting='observations'):
     if start > end:
         raise ValueError('start month follows end month')
     if not 0 <= rules.max_missing_days <= 31:
@@ -162,23 +202,34 @@ def analyze(files, start, end, rules, basis):
         audit.append({'month': label(key), 'common': eligible, 'stations': entries})
     runs = segments(common)
     longest = max(runs, key=lambda r: r[1] - r[0], default=None)
-    selected = common if basis == 'all' else (
-        list(range(longest[0], longest[1] + 1)) if longest else [])
+    longest_keys = list(range(longest[0], longest[1] + 1)) if longest else []
+    candidates = {'all': common, 'longest': longest_keys}
+    coverage = {name: calendar_coverage(keys) for name, keys in candidates.items()}
+    selected = candidates[basis]
     baseline = set(selected)
+    selected_coverage = coverage[basis]
+    status = 'ok'
+    if not common:
+        status = 'no_common_months'
+    elif weighting == 'calendar-months' and selected_coverage['missing_calendar_months']:
+        status = 'incomplete_calendar_cycle'
+    for key, row in enumerate(audit, start):
+        row['baseline'] = key in baseline
     for station, records in series.items():
-        total = sum(records[key].level for key in selected)
-        summary[station]['baseline_sum_mm'] = total
-        summary[station]['baseline_mean_mm'] = round(total / len(selected), 6) if selected else None
-        for key, row in enumerate(audit, start):
+        raw_sum, ordinary, equal, comparison = station_baselines(
+            records, selected, selected_coverage['sample_counts'])
+        active_mean = equal if weighting == 'calendar-months' else ordinary
+        summary[station].update(baseline_sum_mm=raw_sum, baseline_mean_mm=display_mm(active_mean),
+                                seasonal_comparison=comparison)
+        for row in audit:
             entry = row['stations'][station]
-            row['baseline'] = key in baseline
             entry['anomaly_mm'] = (
-                round((entry['level_mm'] * len(selected) - total) / len(selected), 6)
-                if selected and not entry['excluded_by'] else None
+                display_mm(entry['level_mm'] - active_mean)
+                if active_mean is not None and not entry['excluded_by'] else None
             )
-    return {'format_version': 1, 'status': 'ok' if common else 'no_common_months',
+    return {'format_version': 3, 'status': status, 'weighting': weighting,
             'range': [label(start), label(end)], 'rules': asdict(rules),
-            'basis': basis, 'baseline_months': len(selected), 'common_months': len(common),
+            'basis': basis, 'candidate_coverage': coverage, 'baseline_months': len(selected), 'common_months': len(common),
             'common_runs': [describe_run(run) for run in runs],
             'longest': describe_run(longest) if longest else None,
             'stations': summary, 'calendar': audit}
@@ -190,14 +241,21 @@ def write_result(report, stream, fmt):
         stream.write('\n')
         return
     writer = csv.writer(stream, lineterminator='\n')
+    coverage = report['candidate_coverage'][report['basis']]
     writer.writerow(['month', 'station', 'common', 'baseline', 'level_mm', 'days_code',
-                     'flag_octal', 'excluded_by', 'baseline_mean_mm', 'anomaly_mm'])
+                     'flag_octal', 'excluded_by', 'baseline_mean_mm', 'anomaly_mm',
+                     'basis', 'seasonal_coverage', 'calendar_month_sample_count', 'missing_calendar_months',
+                     'weighting', 'result_status', 'equal_calendar_month_mean_mm', 'equal_minus_observation_mm'])
     for month in report['calendar']:
         for station, entry in month['stations'].items():
+            comparison = report['stations'][station]['seasonal_comparison']
             writer.writerow([month['month'], station, int(month['common']), int(month['baseline']),
                              entry['level_mm'], entry['days_code'], entry['flag_octal'],
                              '|'.join(entry['excluded_by']), report['stations'][station]['baseline_mean_mm'],
-                             entry['anomaly_mm']])
+                             entry['anomaly_mm'], report['basis'], coverage['status'],
+                             coverage['sample_counts'][month['month'][-2:]],
+                             '|'.join(coverage['missing_calendar_months']), report['weighting'], report['status'],
+                             comparison['equal_calendar_month_mean_mm'], comparison['equal_minus_observation_mm']])
 
 
 def main():
@@ -208,6 +266,8 @@ def main():
     parser.add_argument('--end', help='last calendar month inclusive, YYYY-MM')
     parser.add_argument('--basis', choices=['all', 'longest'], required=True,
                         help='use all common months, or the earliest longest unbroken run')
+    parser.add_argument('--weighting', choices=['observations', 'calendar-months'], default='observations',
+                        help='give each observation or each of the twelve calendar months equal weight')
     parser.add_argument('--max-missing-days', type=int, default=0, metavar='N')
     parser.add_argument('--allow-interpolated', action='store_true', help='accept code 99')
     parser.add_argument('--allow-attention', action='store_true', help='accept flag bit 001')
@@ -227,9 +287,15 @@ def main():
         if args.output and args.output.resolve() in {path.resolve() for path in files}:
             raise ValueError('choose an output path different from station inputs')
         rules = Rules(args.max_missing_days, args.allow_interpolated, args.allow_attention, args.allow_mtl)
-        report = analyze(files, parse_month(start), parse_month(end), rules, args.basis)
+        report = analyze(files, parse_month(start), parse_month(end), rules, args.basis, args.weighting)
         if args.output is None:
-            write_result(report, sys.stdout, args.format)
+            try:
+                write_result(report, sys.stdout, args.format)
+                sys.stdout.flush()
+            except BrokenPipeError:
+                # A downstream reader can legitimately stop after the header or first rows.
+                with open(os.devnull, 'w') as sink:
+                    os.dup2(sink.fileno(), sys.stdout.fileno())
         else:
             with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='',
                                              dir=args.output.parent, delete=False) as out:
@@ -241,7 +307,7 @@ def main():
                 finally:
                     Path(name).unlink(missing_ok=True)
             print(f"{report['common_months']} common months, {report['baseline_months']} in baseline. "
-                  f"Saved {args.output}", file=sys.stderr)
+                  f"Status {report['status']}. Saved {args.output}", file=sys.stderr)
     except (ValueError, OSError) as error:
         parser.exit(2, f'overlap: {error}\n')
 

@@ -154,6 +154,36 @@ def audit(config, rows):
     return dict(series=config, standings=standings, ties=ties)
 
 
+def tie_changes(previous, revised):
+    def by_pair(decisions):
+        return {tuple(sorted(d["boats"])): d for d in decisions}
+
+    before, after = by_pair(previous), by_pair(revised)
+    changes = []
+    for pair in sorted(before.keys() | after.keys()):
+        old, new = before.get(pair), after.get(pair)
+        if old == new:
+            continue
+        kind = "changed"
+        if old is None:
+            kind = "created"
+        elif new is None:
+            kind = "removed"
+        changes.append(dict(boats=list(pair), kind=kind, before=old, after=new))
+    return changes
+
+
+def decision_text(d):
+    if d is None:
+        return "no net-points tie"
+    label = " / ".join(d["boats"])
+    if d["rule"] == "shared":
+        return f"{label} share rank after A8.2"
+    if d["rule"] == "A8.1":
+        return f"{d['winner']} leads ({label}): A8.1 counted slot {d['counted_position']}, {d['points']}"
+    return f"{d['winner']} leads ({label}): A8.2 {d['race']}, {d['points']}, excluded={d['excluded']}"
+
+
 def compare(config, before, after):
     old, new = audit(config, before), audit(config, after)
     cells = [dict(boat=b, race=r, before=before[b,r].record(), after=after[b,r].record())
@@ -166,7 +196,8 @@ def compare(config, before, after):
         if any(row[k] != prev[k] for k in keys):
             changes.append(dict(boat=row["boat"], before={k:prev[k] for k in keys},
                                 after={k:row[k] for k in keys}))
-    return dict(before=old, after=new, corrected_cells=cells, standing_changes=changes)
+    return dict(before=old, after=new, corrected_cells=cells, standing_changes=changes,
+                tie_changes=tie_changes(old["ties"], new["ties"]))
 
 
 def render(report):
@@ -179,6 +210,15 @@ def render(report):
             def summary(state):
                 return f"#{state['rank']} / {state['net']} / {', '.join(state['excluded']) or 'none'}"
             print(f"  {c['boat']}   {summary(c['before'])} → {summary(c['after'])}")
+        if not report["standing_changes"]:
+            print("  none")
+        print("TIE DECISION CHANGES")
+        if not report["tie_changes"]:
+            print("  none")
+        for change in report["tie_changes"]:
+            print(f"  {change['kind']}   {' / '.join(change['boats'])}")
+            print(f"    before   {decision_text(change['before'])}")
+            print(f"    after    {decision_text(change['after'])}")
         print()
         report = report["after"]
     conf = report["series"]
@@ -197,24 +237,98 @@ def render(report):
             values.append(value)
         print(f"{s['rank']:>4}  {s['boat']}  {s['net']}  {s['gross']}   " + "  ".join(values))
     for d in report["ties"]:
-        label = " / ".join(d["boats"])
-        if d["rule"] == "shared":
-            print(f"  {label} share rank after A8.2")
-        elif d["rule"] == "A8.1":
-            print(f"  {d['winner']} leads ({label}): A8.1 counted slot {d['counted_position']}, {d['points']}")
-        else:
-            print(f"  {d['winner']} leads ({label}): A8.2 {d['race']}, {d['points']}, excluded={d['excluded']}")
+        print("  " + decision_text(d))
+
+
+def read_schedule(path, config):
+    schedule = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object)
+    if not isinstance(schedule, dict) or set(schedule) != {"authority", "allowances"}:
+        raise ValueError("schedule JSON requires authority and allowances")
+    values = schedule["allowances"]
+    if not clean_label(schedule["authority"]) or not isinstance(values, list) or not values:
+        raise ValueError("provide a schedule authority and a nonempty list of allowances")
+    previous = 0
+    for n, value in enumerate(values, start=1):
+        if type(value) is not int or not previous <= value < n:
+            raise ValueError(f"invalid allowance after {n} races: keep at least one race and never decrease")
+        previous = value
+    final = values[min(len(config["races"]), len(values)) - 1]
+    if final != config["discards"]:
+        raise ValueError(f"final schedule allowance {final} differs from series discards {config['discards']}")
+    return schedule
+
+
+def history(config, scores, schedule, corrected):
+    stages = []
+    first_exclusion = first_rank_change = first_tie_change = None
+    for n, race in enumerate(config["races"], start=1):
+        values = schedule["allowances"]
+        quota = values[min(n, len(values)) - 1]
+        prefix = dict(config, races=config["races"][:n], discards=quota)
+        original = audit(prefix, scores)
+        cols = ("boat", "rank", "net", "excluded")
+        def compact(snapshot):
+            return [{k: row[k] for k in cols} for row in snapshot["standings"]]
+
+        stage = dict(completed=n, race=race, allowance=quota, standings=compact(original))
+        if quota and first_exclusion is None:
+            first_exclusion = race
+        if corrected is not None:
+            revised = audit(prefix, corrected)
+            stage["corrected_standings"] = compact(revised)
+            old_rank = {r["boat"]: r["rank"] for r in original["standings"]}
+            changes = [dict(boat=r["boat"], before=old_rank[r["boat"]], after=r["rank"])
+                       for r in revised["standings"] if r["rank"] != old_rank[r["boat"]]]
+            stage["rank_changes"] = changes
+            stage["tie_changes"] = tie_changes(original["ties"], revised["ties"])
+            if changes and first_rank_change is None:
+                first_rank_change = race
+            if stage["tie_changes"] and first_tie_change is None:
+                first_tie_change = race
+        stages.append(stage)
+    report = dict(series=config, schedule=schedule, first_allowance=first_exclusion, stages=stages)
+    if corrected is not None:
+        report.update(first_corrected_rank_change=first_rank_change, first_corrected_tie_change=first_tie_change)
+    return report
+
+
+def render_history(report):
+    print(report["series"]["series"], "|", report["series"]["rules"])
+    print("Schedule authority   " + report["schedule"]["authority"])
+    print("First allowance   " + (report["first_allowance"] or "none"))
+    if "first_corrected_rank_change" in report:
+        print("First rank affected by correction   " + (report["first_corrected_rank_change"] or "none"))
+        print("First tie decision affected   " + (report["first_corrected_tie_change"] or "none"))
+    print("After race   Allowance   Standings (place / boat / net; omitted races in brackets)")
+    for stage in report["stages"]:
+        entries = []
+        for r in stage["standings"]:
+            entry = f"#{r['rank']} {r['boat']} {r['net']}"
+            if r["excluded"]:
+                entry += " [" + ", ".join(r["excluded"]) + "]"
+            entries.append(entry)
+        print(f"{stage['race']}   {stage['allowance']}   " + "  |  ".join(entries))
+        for c in stage.get("rank_changes", []):
+            print(f"  revised rank   {c['boat']}   #{c['before']} → #{c['after']}")
+        for c in stage.get("tie_changes", []):
+            print(f"  tie {c['kind']}   {' / '.join(c['boats'])}   "
+                  f"{decision_text(c['before'])} → {decision_text(c['after'])}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
-    for name in ("rank", "compare"):
-        p = subs.add_parser(name, help="audit a score sheet" if name == "rank" else "audit corrections")
+    commands = dict(rank="audit a score sheet", compare="audit corrections",
+                    history="replay standings after each scored race under a discard schedule")
+    for name, description in commands.items():
+        p = subs.add_parser(name, help=description)
         p.add_argument("series", help="series JSON")
         p.add_argument("scores", help="original score CSV")
         if name == "compare":
             p.add_argument("corrected", help="corrected full score CSV")
+        if name == "history":
+            p.add_argument("schedule", help="sailing instructions discard schedule JSON")
+            p.add_argument("--corrected", help="corrected full score CSV to compare at each stage")
         p.add_argument("--json", action="store_true", help="write a replayable audit to stdout")
     args = parser.parse_args()
     try:
@@ -222,12 +336,18 @@ def main():
         before = read_scores(args.scores, config)
         if args.command == "compare":
             report = compare(config, before, read_scores(args.corrected, config))
+        elif args.command == "history":
+            schedule = read_schedule(args.schedule, config)
+            corrected = read_scores(args.corrected, config) if args.corrected else None
+            report = history(config, before, schedule, corrected)
         else:
             report = audit(config, before)
     except (ValueError, OSError, csv.Error) as exc:
         parser.exit(2, f"Cannot score: {exc}\n")
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
+    elif args.command == "history":
+        render_history(report)
     else:
         render(report)
 

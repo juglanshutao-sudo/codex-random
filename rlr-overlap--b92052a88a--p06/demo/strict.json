@@ -1,6 +1,7 @@
 {
-  "format_version": 1,
+  "format_version": 3,
   "status": "ok",
+  "weighting": "observations",
   "range": [
     "1976-01",
     "1979-12"
@@ -12,6 +13,46 @@
     "allow_mtl": false
   },
   "basis": "longest",
+  "candidate_coverage": {
+    "all": {
+      "sample_counts": {
+        "01": 2,
+        "02": 2,
+        "03": 3,
+        "04": 2,
+        "05": 2,
+        "06": 4,
+        "07": 3,
+        "08": 3,
+        "09": 3,
+        "10": 4,
+        "11": 2,
+        "12": 3
+      },
+      "missing_calendar_months": [],
+      "status": "unequal_counts"
+    },
+    "longest": {
+      "sample_counts": {
+        "01": 1,
+        "02": 1,
+        "03": 1,
+        "04": 1,
+        "05": 1,
+        "06": 1,
+        "07": 1,
+        "08": 1,
+        "09": 1,
+        "10": 1,
+        "11": 1,
+        "12": 0
+      },
+      "missing_calendar_months": [
+        "12"
+      ],
+      "status": "missing_calendar_months"
+    }
+  },
   "baseline_months": 11,
   "common_months": 33,
   "common_runs": [
@@ -75,7 +116,40 @@
         "unknown_flag": 0
       },
       "baseline_sum_mm": 77265,
-      "baseline_mean_mm": 7024.090909
+      "baseline_mean_mm": 7024.090909,
+      "seasonal_comparison": {
+        "calendar_month_sum_mm": {
+          "01": 6979,
+          "02": 7019,
+          "03": 6921,
+          "04": 6949,
+          "05": 6955,
+          "06": 6973,
+          "07": 7107,
+          "08": 7098,
+          "09": 7113,
+          "10": 7080,
+          "11": 7071,
+          "12": 0
+        },
+        "calendar_month_mean_mm": {
+          "01": 6979.0,
+          "02": 7019.0,
+          "03": 6921.0,
+          "04": 6949.0,
+          "05": 6955.0,
+          "06": 6973.0,
+          "07": 7107.0,
+          "08": 7098.0,
+          "09": 7113.0,
+          "10": 7080.0,
+          "11": 7071.0,
+          "12": null
+        },
+        "observation_mean_mm": 7024.090909,
+        "equal_calendar_month_mean_mm": null,
+        "equal_minus_observation_mm": null
+      }
     },
     "12": {
       "file": "12.rlrdata",
@@ -95,7 +169,40 @@
         "unknown_flag": 0
       },
       "baseline_sum_mm": 76703,
-      "baseline_mean_mm": 6973.0
+      "baseline_mean_mm": 6973.0,
+      "seasonal_comparison": {
+        "calendar_month_sum_mm": {
+          "01": 6907,
+          "02": 6858,
+          "03": 6962,
+          "04": 6965,
+          "05": 6958,
+          "06": 7013,
+          "07": 7065,
+          "08": 7053,
+          "09": 7041,
+          "10": 7032,
+          "11": 6849,
+          "12": 0
+        },
+        "calendar_month_mean_mm": {
+          "01": 6907.0,
+          "02": 6858.0,
+          "03": 6962.0,
+          "04": 6965.0,
+          "05": 6958.0,
+          "06": 7013.0,
+          "07": 7065.0,
+          "08": 7053.0,
+          "09": 7041.0,
+          "10": 7032.0,
+          "11": 6849.0,
+          "12": null
+        },
+        "observation_mean_mm": 6973.0,
+        "equal_calendar_month_mean_mm": null,
+        "equal_minus_observation_mm": null
+      }
     }
   },
   "calendar": [

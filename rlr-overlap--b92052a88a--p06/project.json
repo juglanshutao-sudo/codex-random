@@ -2,12 +2,18 @@
   "title": "验潮站共同基期",
   "category": "C",
   "core_mechanism": "Decode PSMSL RLR monthly time and octal flags, intersect station eligibility by calendar month and center each station against the same selected months.",
-  "keywords": ["PSMSL", "RLR", "共同基期", "tide gauge", "MTL"],
+  "keywords": [
+    "PSMSL",
+    "RLR",
+    "共同基期",
+    "tide gauge",
+    "MTL"
+  ],
   "project_id": "20261202-b92052a88a-P06",
   "batch_id": "20261202-b92052a88a",
-  "status": "V1-ready",
-  "version": "V1",
+  "status": "V3-ready-for-independent-retest",
+  "version": "V3",
   "run": "python3 overlap.py --demo --basis longest --output baseline.json",
   "demo": "demo/strict.json",
-  "review": "pending"
+  "review": "Pending independent V3 retest; see reviews/root-V1.md for the V1 review."
 }

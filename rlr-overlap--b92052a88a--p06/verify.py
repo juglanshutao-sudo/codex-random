@@ -33,6 +33,50 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def seasonal_checks():
+    hand = [ROOT / 'data/seasonal/A.rlrdata', ROOT / 'data/seasonal/B.rlrdata',
+            '--start', '2000-01', '--end', '2001-12']
+    for basis, count, counts, expected in [
+            ('all', 23, [2]*5 + [1] + [2]*6, [6094.782609, 6105.217391]),
+            ('longest', 17, [2]*5 + [1]*7, [6135.294118, 6064.705882])]:
+        ordinary = load(*hand, '--basis', basis)
+        equal = load(*hand, '--basis', basis, '--weighting', 'calendar-months')
+        profile = ordinary['candidate_coverage'][basis]
+        assert (profile['status'], list(profile['sample_counts'].values())) == ('unequal_counts', counts)
+        assert ordinary['baseline_months'] == equal['baseline_months'] == count
+        assert equal['status'] == 'ok'
+        assert [ordinary['stations'][s]['baseline_mean_mm'] for s in 'AB'] == expected
+        for station in 'AB':
+            assert equal['stations'][station]['baseline_mean_mm'] == 6100
+        assert equal['calendar'][0]['stations']['A']['anomaly_mm'] == 120
+        # A valid single-station June is retained even when its partner was interpolated.
+        gap = equal['calendar'][17]
+        assert not gap['common'] and gap['stations']['A']['anomaly_mm'] == 120
+        assert gap['stations']['B']['anomaly_mm'] is None
+    season_csv = run(*hand, '--basis', 'all', '--weighting', 'calendar-months', '--format', 'csv')
+    assert season_csv == (ROOT/'demo/season-balanced.csv').read_text()
+    missing = load('--demo', '--basis', 'longest', '--weighting', 'calendar-months')
+    assert missing['status'] == 'incomplete_calendar_cycle'
+    assert missing['candidate_coverage']['longest']['missing_calendar_months'] == ['12']
+    assert missing['common_months'] == 33 and missing['baseline_months'] == 11
+    assert all(s['baseline_mean_mm'] is None for s in missing['stations'].values())
+    assert all(s['anomaly_mm'] is None for m in missing['calendar'] for s in m['stations'].values())
+    assert missing['stations']['10']['seasonal_comparison']['observation_mean_mm'] == 7024.090909
+    assert missing['stations']['10']['seasonal_comparison']['calendar_month_mean_mm']['12'] is None
+    recovery = load('--demo','--basis','all','--weighting','calendar-months')
+    assert [s['baseline_mean_mm'] for s in recovery['stations'].values()] == [7029.222222, 7002.229167]
+    empty = load('--demo','--start','1800-01','--end','1800-02','--basis','all','--weighting','calendar-months')
+    assert empty['status'] == 'no_common_months' and empty['candidate_coverage']['all']['status'] == 'empty'
+    balanced = load(*hand,'--basis','all','--allow-interpolated','--weighting','calendar-months')
+    assert balanced['candidate_coverage']['all']['status'] == 'equal_counts'
+    assert all(s['seasonal_comparison']['equal_minus_observation_mm'] == 0 for s in balanced['stations'].values())
+    for stage in ('v2','v3'):
+        output = subprocess.check_output([sys.executable, ROOT/'evidence/seasonal-check.py', '--stage', stage])
+        assert output == (ROOT/f'evidence/{stage}-seasonal.jsonl').read_bytes()
+    print('PASS review counterexample under both weighting rules, missing December, empty cycle, '
+          'complete cycle, real-data recovery and frozen V2/V3 results')
+
+
 def main():
     sources = json.loads((ROOT / 'data/sources.json').read_text())
     for station, item in sources['stations'].items():
@@ -104,6 +148,7 @@ def main():
             assert json.loads(saved.read_text()) == real
         assert 'different' in run(A,B,*SPAN,'--basis','all','--output',A,bad=True)
     print('PASS datum-offset invariance, no overlap, ties, holes, third station, invalid rows and safe saves')
+    seasonal_checks()
 
 
 if __name__ == '__main__':

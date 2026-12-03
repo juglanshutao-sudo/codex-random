@@ -587,5 +587,33 @@
         ]
       }
     }
+  ],
+  "tie_changes": [
+    {
+      "boats": [
+        "Alder",
+        "Beacon"
+      ],
+      "kind": "removed",
+      "before": {
+        "boats": [
+          "Alder",
+          "Beacon"
+        ],
+        "net": "3",
+        "rule": "A8.2",
+        "winner": "Alder",
+        "race": "Sun-AM",
+        "points": [
+          "3",
+          "4"
+        ],
+        "excluded": [
+          true,
+          true
+        ]
+      },
+      "after": null
+    }
   ]
 }

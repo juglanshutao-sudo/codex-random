@@ -23,3 +23,5 @@ sha256sum sample-10.rlrdata
 ```
 
 The two files in `hand/` are original fictional records for manual checks. Their dates and cutoffs exercise the algorithm. Their level values do not describe real stations.
+
+The files in `seasonal/` implement the original two-year counterexample specified by the independent project reviewer. A equals 6220 mm during January–June and 5980 mm during July–December. B reverses the pattern and flags June 2001 as interpolated. The exact full-cycle mean at either fictional gauge is 6100 mm.

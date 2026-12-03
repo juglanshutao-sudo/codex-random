@@ -44,6 +44,68 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(data["before"]["ties"][0]["excluded"],[True,True])
         self.assertEqual(data["corrected_cells"][0]["after"]["points"],"3/2")
 
+    def test_tie_decision_change(self):
+        args = ["compare","examples/tie.json","examples/tie-before.csv","examples/tie-after.csv"]
+        report = json.loads(cli(*args,"--json").stdout)
+        self.assertEqual(report["standing_changes"],[])
+        [change] = report["tie_changes"]
+        self.assertEqual((change["kind"],change["boats"]),("changed",["A","B"]))
+        self.assertEqual((change["before"]["rule"],change["before"]["counted_position"]),("A8.1",1))
+        self.assertEqual((change["after"]["rule"],change["after"]["race"]),("A8.2","r3"))
+        self.assertEqual(change["after"]["excluded"],[True,True])
+        self.assertEqual(cli(*args).stdout,(ROOT/"evidence/v2-review-replay.txt").read_text())
+        for sheets, kind in [
+            ([CSV,"examples/corrected.csv"],"removed"),
+            (["examples/corrected.csv",CSV],"created")
+        ]:
+            changes=json.loads(cli("compare",CFG,*sheets,"--json").stdout)["tie_changes"]
+            self.assertEqual([row["kind"] for row in changes],[kind])
+        # Opposite winner still refers to the same unordered pair.
+        a={"boats":["X","Y"],"winner":"X"}
+        b={"boats":["Y","X"],"winner":"Y"}
+        self.assertEqual(buoy.tie_changes([a],[b]),[dict(boats=["X","Y"],kind="changed",before=a,after=b)])
+        self.assertEqual(buoy.tie_changes([a],[a]),[])
+
+    def test_progression(self):
+        args = ["history",CFG,CSV,"examples/club-schedule.json","--corrected","examples/corrected.csv"]
+        report = json.loads(cli(*args,"--json").stdout)
+        self.assertEqual(cli(*args).stdout,(ROOT/"evidence/club-history.txt").read_text())
+        self.assertEqual([r["allowance"] for r in report["stages"]],[0,0,1])
+        self.assertEqual(report["first_allowance"],"Sun-AM")
+        self.assertEqual(report["first_corrected_rank_change"],"Sun-AM")
+        self.assertEqual(report["first_corrected_tie_change"],"Sun-AM")
+        for stage in report["stages"][:2]:
+            self.assertEqual(stage["standings"],stage["corrected_standings"])
+        self.assertEqual(report["stages"][-1]["corrected_standings"][0],
+                         dict(boat="Beacon",rank=1,net="5/2",excluded=["Sat-AM"]))
+        same = json.loads(cli(*args[:-1],CSV,"--json").stdout)
+        self.assertIsNone(same["first_corrected_rank_change"])
+        self.assertIsNone(same["first_corrected_tie_change"])
+
+    def test_progression_extract(self):
+        args=["history","data/paris/series.json","data/paris/scores.csv","data/paris/practice-schedule.json"]
+        report=json.loads(cli(*args,"--json").stdout)
+        self.assertEqual(cli(*args).stdout,(ROOT/"evidence/paris-history.txt").read_text())
+        self.assertEqual(report["first_allowance"],"III")
+        self.assertEqual([x["allowance"] for x in report["stages"]],[0,0]+[1]*7)
+        self.assertEqual([r["net"] for r in report["stages"][-1]["standings"]],["30","51","71"])
+        self.assertEqual([r["boat"] for r in report["stages"][2]["standings"]],["NED","NOR","DEN"])
+        self.assertNotIn("first_corrected_rank_change",report)
+
+    def test_schedule_errors_and_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"instructions.json"
+            args=["history",CFG,CSV,str(path),"--json"]
+            for allowances in ([1],[0,1,0],[0,False,1],[0,0],[],[0,0,4]):
+                with self.subTest(allowances=allowances):
+                    path.write_text(json.dumps(dict(authority="SI 2",allowances=allowances)))
+                    output=cli(*args)
+                    self.assertEqual(output.returncode,2)
+                    self.assertFalse(output.stdout)
+            path.write_text(json.dumps(dict(authority="SI 2",allowances=[0,1])))
+            report=json.loads(cli(*args).stdout)
+            self.assertEqual(report["first_allowance"],"Sat-PM")
+
     def test_real_extract(self):
         result = json.loads(cli("rank","data/paris/series.json","data/paris/scores.csv","--json").stdout)
         self.assertEqual([(r["boat"],r["net"],r["excluded"]) for r in result["standings"]],
