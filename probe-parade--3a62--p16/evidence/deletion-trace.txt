@@ -1,0 +1,27 @@
+"Crossing zero"  |  capacity 5  |  operations 0 → 5
+#005 del    4  deleted "copper"   robin 4r/3w   linear 4r/2w
+  robin  before  [0] 9^1 [1] 0^1 [2] · [3] · [4] 4^0
+    read         phase=find slot=4 key=4 distance=0 resident=4 dib=0
+    found        slot=4
+    read         phase=repair slot=0 key=· distance=· resident=9 dib=1
+    shift        slot=4 key=9 source=0
+    read         phase=repair slot=1 key=· distance=· resident=0 dib=1
+    shift        slot=0 key=0 source=1
+    read         phase=repair slot=2 key=· distance=· resident=· dib=·
+    empty-stop   slot=2
+    clear        slot=1 key=·
+  robin  after   [0] 0^0 [1] · [2] · [3] · [4] 9^0
+  linear  before  [0] 0^0 [1] 9^2 [2] · [3] · [4] 4^0
+    read         phase=find slot=4 key=4 distance=0 resident=4 dib=0
+    found        slot=4
+    read         phase=repair slot=0 key=· distance=· resident=0 dib=0
+    keep         slot=0
+    read         phase=repair slot=1 key=· distance=· resident=9 dib=2
+    shift        slot=4 key=9 source=1
+    read         phase=repair slot=2 key=· distance=· resident=· dib=·
+    empty-stop   slot=2
+    clear        slot=1 key=·
+  linear  after   [0] 0^0 [1] · [2] · [3] · [4] 9^0
+verified 5/16 operations | 2 live | slot legend key^DIB
+robin   [0] 0^0 [1] · [2] · [3] · [4] 9^0
+linear  [0] 0^0 [1] · [2] · [3] · [4] 9^0

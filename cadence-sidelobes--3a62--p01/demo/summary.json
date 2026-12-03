@@ -1,0 +1,79 @@
+{
+  "seed": 73104,
+  "tick_seconds": 1.0,
+  "band": [
+    0.03,
+    0.46
+  ],
+  "groups": 4,
+  "candidates_per_group": 64,
+  "trials_per_group": 256,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "mean_peak_window_power": {
+    "alternating": 0.6545452164459297,
+    "random": 0.11573034371787405,
+    "selected": 0.05145028072880138
+  },
+  "recovery_rate": {
+    "complete": {
+      "alternating": 0.6650390625,
+      "random": 0.77734375,
+      "selected": 0.7548828125
+    },
+    "skip19": {
+      "alternating": 0.5478515625,
+      "random": 0.6171875,
+      "selected": 0.6357421875
+    }
+  },
+  "paired_comparisons": {
+    "complete": {
+      "alternating": {
+        "difference": 0.08984375,
+        "paired_95": [
+          0.0556640625,
+          0.1259765625
+        ],
+        "selected_only": 216,
+        "baseline_only": 124
+      },
+      "random": {
+        "difference": -0.0224609375,
+        "paired_95": [
+          -0.0556640625,
+          0.0107421875
+        ],
+        "selected_only": 140,
+        "baseline_only": 163
+      }
+    },
+    "skip19": {
+      "alternating": {
+        "difference": 0.087890625,
+        "paired_95": [
+          0.0498046875,
+          0.1259765625
+        ],
+        "selected_only": 251,
+        "baseline_only": 161
+      },
+      "random": {
+        "difference": 0.0185546875,
+        "paired_95": [
+          -0.01953125,
+          0.0556640625
+        ],
+        "selected_only": 211,
+        "baseline_only": 192
+      }
+    }
+  },
+  "design_goal": true,
+  "recovery_goals": {
+    "complete": false,
+    "skip19": false
+  }
+}

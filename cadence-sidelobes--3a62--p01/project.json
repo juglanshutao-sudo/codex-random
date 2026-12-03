@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P01",
+  "slot": "P01",
+  "category": "F",
+  "owner": "/root/p01",
+  "core_mechanism": "在约束内降低频窗旁瓣；与交替、随机合法顺序配对注入回收，对漏采另测",
+  "main_user_action": "在相同总时长和漂移限制下重排长短采样间隔，比较频率找回率",
+  "inputs_outputs": "节拍、频带、随机种子→时刻表、频窗、频率回收原始表和区间",
+  "title": "时隙与假峰",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "experiment.png",
+  "review": "ACCEPTANCE.md",
+  "run": "python -B replay_trial.py --trial 20",
+  "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
+  "exhibit": "experiment.png",
+  "exhibit_label": "频窗与找回率",
+  "example": "demo/summary.json"
+}

@@ -1,0 +1,5 @@
+{
+  "alphabet": {"a": 0, "f": 2},
+  "left": {"states": ["q", "ok"], "final": ["ok"], "rules": [["a", [], "q"], ["f", ["q","q"], "ok"]]},
+  "right": {"states": [], "final": [], "rules": []}
+}

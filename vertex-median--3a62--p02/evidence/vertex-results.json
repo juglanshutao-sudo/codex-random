@@ -1,0 +1,90 @@
+[
+  {
+    "method": "modified",
+    "scale": 2.0,
+    "epsilon_over_scale": null,
+    "budget": 256,
+    "tolerance": 1e-08,
+    "termination": "fixed_point",
+    "first_certificate": 0,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "first_world_certificate": 0,
+    "first_native": 0,
+    "final": {
+      "step": 0,
+      "x": 0.0,
+      "y": 0.0,
+      "objective": 0.894427190999916,
+      "lower": 0.894427190999916,
+      "gap": 0.0,
+      "residual": 0.0,
+      "site_mass": 0.6000000000000001,
+      "force_norm": 0.35777087639996635,
+      "gap_over_scale": 0.0,
+      "native_residual": 0.0,
+      "native_objective": 0.894427190999916,
+      "origin_x": 0.0,
+      "origin_y": 0.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "world_objective": 0.894427190999916,
+      "world_lower": 0.894427190999916,
+      "world_gap_over_scale": 0.0,
+      "world_residual": 0.0,
+      "world_rounding_distance": 0.0
+    },
+    "world_precision": {
+      "ulp_x": 5e-324,
+      "ulp_y": 5e-324,
+      "x_hex": "0x0.0p+0",
+      "y_hex": "0x0.0p+0"
+    }
+  },
+  {
+    "method": "smooth",
+    "scale": 2.0,
+    "epsilon_over_scale": 0.0001,
+    "budget": 256,
+    "tolerance": 1e-08,
+    "termination": "fixed_point",
+    "first_certificate": 0,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "first_world_certificate": 0,
+    "first_native": 2,
+    "final": {
+      "step": 4,
+      "x": 0.00011925553649295897,
+      "y": 0.0,
+      "objective": 0.894456078418426,
+      "lower": 0.8944271907454829,
+      "gap": 2.888767294310498e-05,
+      "residual": 0.24223339052112314,
+      "site_mass": 0.0,
+      "force_norm": 0.24223339052112314,
+      "gap_over_scale": 1.444383647155249e-05,
+      "native_residual": 0.0,
+      "native_objective": 0.8944658579210065,
+      "origin_x": 0.0,
+      "origin_y": 0.0,
+      "offset_x": 0.00011925553649295897,
+      "offset_y": 0.0,
+      "world_objective": 0.894456078418426,
+      "world_lower": 0.8944271907454829,
+      "world_gap_over_scale": 1.444383647155249e-05,
+      "world_residual": 0.24223339052112314,
+      "world_rounding_distance": 0.0
+    },
+    "world_precision": {
+      "ulp_x": 1.3552527156068805e-20,
+      "ulp_y": 5e-324,
+      "x_hex": "0x1.f431a8433e3c0p-14",
+      "y_hex": "0x0.0p+0"
+    }
+  }
+]

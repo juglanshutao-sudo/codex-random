@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f2e7"><title>留一枚转轴 · 棋局手册</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#board">跳到棋盘</a>
+<header class="mast"><div class="signature"><i class="mark" aria-hidden="true"></i> 棋局手册 <span>／</span> TABLE GAMES</div><a id="rules-link" href="#rules-title">玩法说明 ↘</a></header>
+<main>
+<section class="titlebar"><div><p class="kicker">PIVOT DOMINEERING</p><h1>留一枚<span>转轴</span></h1></div><p class="premise">横放，竖放，或绕一端转身。<br>让对手先无棋可走。</p></section>
+<div class="layout">
+<section class="table" aria-label="棋桌"><div class="table-head"><span id="stage-stamp"></span><b id="board-stage"></b><span class="size">5 × 5</span></div>
+<div class="coordinate-frame"><div class="letters" aria-hidden="true"><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b></div><div class="numbers" aria-hidden="true"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div><div id="board" role="group" aria-label="棋盘，方向键移动，回车选择，Esc 取消" tabindex="-1"><div id="pieces" aria-hidden="true"></div><div id="squares"></div></div></div>
+<div class="board-message">
+  <div id="board-status" role="status" aria-atomic="true"><strong id="board-turn"></strong><span id="board-guide"></span></div>
+  <button id="cancel-selection" hidden>取消选择</button>
+</div>
+<div class="under-board"><span><i class="key-piece blue"></i> 横方 · 你</span><span><i class="key-piece orange"></i> 竖方 · 机器</span></div></section>
+<section class="desk" aria-labelledby="desk-title"><div class="section-head"><span class="small">当前局面</span><select id="stage" aria-label="选择残局或空盘"><option value="needle">残局 01 · 针眼</option><option value="reserve">残局 02 · 慢一拍</option><option value="last">残局 03 · 绝处</option><option value="open">自由局 · 空盘对弈</option></select></div>
+<h2 id="desk-title"></h2><p id="objective"></p><div class="spools"><div><span class="spool h"></span><span>我的转轴<strong id="humanpin"></strong></span></div><div><span class="spool v"></span><span>机器转轴<strong id="aipin"></strong></span></div></div>
+<div class="turn"><span id="lamp" class="lamp"></span><h3 id="turn"></h3></div><p id="guide"></p>
+<div class="actions"><button id="hint">查看提示</button><button id="reset">重开此局</button></div><div id="response" role="status"></div></section>
+</div>
+<details id="analysis" class="study">
+  <summary>同盘推演 <span>比较双方转轴</span></summary>
+  <label for="analysis-scope">比较局面</label>
+  <select id="analysis-scope"><option value="start">本局起始盘</option><option value="current">棋桌当前盘</option></select>
+  <p id="analysis-intro"></p>
+  <table id="analysis-table">
+    <caption id="analysis-caption"></caption>
+    <thead><tr><th scope="col">横方轴</th><th scope="col">竖方轴</th><th scope="col">先行方的制胜走法</th></tr></thead>
+    <tbody id="analysis-rows"></tbody>
+  </table>
+  <p id="analysis-reading"></p>
+</details>
+<section class="log"><div class="logheading"><div><p class="kicker">MOVE RECORD</p><h2>棋谱</h2></div><span id="recordcount"></span></div>
+<div class="playback"><button id="prev" aria-label="上一手">← 上一手</button><button id="live">回到对局</button><button id="next" aria-label="下一手">下一手 →</button></div>
+<ol id="line"></ol><div class="record-tools"><button id="export">导出棋谱</button><button id="import">导入棋谱</button><button id="demo">播放示例谱</button></div>
+<div id="io" hidden><label for="notation">棋谱 JSON</label><textarea id="notation" rows="4" spellcheck="false"></textarea><button id="read">打开这份棋谱</button><button id="close">收起</button><p id="filemsg" role="status"></p></div></section>
+<details id="rules"><summary id="rules-title">玩法与键盘操作</summary><p>你执蓝色横方，机器执橙色竖方。每手在两个相邻空格放一枚本方朝向的骨牌，或花掉唯一转轴，把本方一枚骨牌绕选中的固定端转 90°，移入相邻空格。归属始终由颜色和刻痕表示。横方每端一划，竖方每端双点。</p><p>先点空格再点高亮邻格即可放置；先点自己的骨牌端点再点高亮空格即可转轴。再点支点或按 Esc 取消。Tab 进入棋盘，方向键移动，Enter 或空格选格。没有放置也没有转轴的一方负。棋谱从所选残局的起点编号。</p><p>提示在至多九个空格时尝试搜索至终局。达到节点上限或空格更多时使用两层机动性估计。完整搜索给出胜负，估计只推荐一步。</p></details>
+</main><footer>留一枚转轴 <span>·</span> 离线棋桌</footer>
+<script src="engine.js"></script><script src="records.js"></script><script src="app.js"></script></body></html>

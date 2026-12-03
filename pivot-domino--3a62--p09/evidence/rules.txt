@@ -1,0 +1,33 @@
+reachable 3x3 states: 199
+needle	H	11	actual	8	轴 B3 → B4
+needle	H	10	hypothetical	8	放 D1–E1 / 放 A5–B5 / 轴 B3 → B4 / 轴 D4 → D3
+needle	H	01	hypothetical	3	—
+needle	H	00	hypothetical	3	放 A5–B5
+reserve	H	11	actual	7	放 B3–C3
+reserve	H	10	hypothetical	7	放 B3–C3
+reserve	H	01	hypothetical	2	—
+reserve	H	00	hypothetical	2	放 B3–C3
+last	H	11	hypothetical	6	—
+last	H	10	actual	6	轴 E3 → E2 / 轴 E3 → E4
+last	H	01	hypothetical	0	—
+last	H	00	hypothetical	0	—
+needle after B3-B4	V	11	hypothetical	8	—
+needle after B3-B4	V	10	hypothetical	2	—
+needle after B3-B4	V	01	actual	8	—
+needle after B3-B4	V	00	hypothetical	2	—
+✔ known answers on 3 by 2 and 2 by 2; terminal includes pivots (3.715998ms)
+✔ pivot spends only mover's pin, leaves other endpoint free and preserves ownership (0.99075ms)
+✔ independent exhaustive minimax reproduces all curated winning sets (31.616062ms)
+✔ every reachable 3x3 position agrees with independent legality and successor states (9.723106ms)
+✔ bounded analysis never relabels a partial search as a proof (4.428764ms)
+✔ portable record reconstructs all five moves and rejects corrupted/extra/oversize records (0.988258ms)
+✔ the stage field must be a supported string, including for zero moves (0.304533ms)
+✔ twelve curated and four replay resource variants agree with the independent solver (26.851918ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.716021

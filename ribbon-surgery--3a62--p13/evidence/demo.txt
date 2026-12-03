@@ -1,0 +1,18 @@
+同一对环的两种穿线
+interlaced V=1 E=2 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1 面轨道 [['A', 'b', 'a', 'B']]
+unlinked V=1 E=2 F=3 C=1 chi_ribbon=-1 chi_capped=2 genus_sum=0 面轨道 [['A'], ['B'], ['a', 'b']]
+
+具名手术
+contract sage-theta two · 删除半边 ['3', '4']
+  {'left': ['1', '3', '5'], 'right': ['2', '4', '6']} → {'left': ['1', '6', '2', '5']}
+  V=2 E=3 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1 → V=1 E=2 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1
+contract interlaced meridian · 删除半边 ['a', 'A']
+  {'hub': ['A', 'B', 'a', 'b']} → {'hub': ['b'], 'hub/split': ['B']}
+  V=1 E=2 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1 → V=2 E=1 F=1 C=1 chi_ribbon=1 chi_capped=2 genus_sum=0
+delete disjoint bridge · 删除半边 ['p', 'q']
+  {'west': ['p'], 'east': ['q']} → {'west': [], 'east': []}
+  V=4 E=3 F=3 C=3 chi_ribbon=1 chi_capped=4 genus_sum=1 → V=4 E=2 F=4 C=4 chi_ribbon=2 chi_capped=6 genus_sum=1
+
+双对偶顶点对应 {'west': 'face/p', 'east': 'face/q', 'atoll': 'atoll', 'hub': 'face/A'} 原名半边逐项后继对 {'A': ['B', 'B'], 'B': ['a', 'a'], 'a': ['b', 'b'], 'b': ['A', 'A'], 'p': ['p', 'p'], 'q': ['q', 'q']}
+
+错误输入 2 ribbon: edge 'crossing': dart 'z' is absent from vertices

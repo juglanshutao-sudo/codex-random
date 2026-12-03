@@ -1,0 +1,78 @@
+{
+  "status": "infeasible",
+  "tick_ms": 250,
+  "certificate": {
+    "cues": [
+      "01",
+      "04",
+      "10"
+    ],
+    "deletion_minimal": true,
+    "candidates": {
+      "01": [
+        {
+          "id": "01",
+          "prop": "rice",
+          "hand": "L",
+          "take": 1500,
+          "hit": 2000,
+          "stop": 6500,
+          "free": 7000
+        },
+        {
+          "id": "01",
+          "prop": "rice",
+          "hand": "R",
+          "take": 1500,
+          "hit": 2000,
+          "stop": 6500,
+          "free": 7000
+        }
+      ],
+      "04": [
+        {
+          "id": "04",
+          "prop": "book",
+          "hand": "L",
+          "take": 1750,
+          "hit": 2000,
+          "stop": 3500,
+          "free": 3750
+        },
+        {
+          "id": "04",
+          "prop": "book",
+          "hand": "R",
+          "take": 1750,
+          "hit": 2000,
+          "stop": 3500,
+          "free": 3750
+        }
+      ],
+      "10": [
+        {
+          "id": "10",
+          "prop": "mug",
+          "hand": "R",
+          "take": 1500,
+          "hit": 2000,
+          "stop": 3250,
+          "free": 3750
+        }
+      ]
+    },
+    "rule": "All choices for this core are incompatible as a set. Each hand and prop is exclusive on [take,free). Shared hands require bench distance times reach_ms_per_cell between cues.",
+    "interval": [
+      1750,
+      2000
+    ],
+    "required_hands": 3,
+    "available_hands": 2,
+    "mandatory": [
+      "01",
+      "04",
+      "10"
+    ],
+    "reach_ms_per_cell": 0
+  }
+}

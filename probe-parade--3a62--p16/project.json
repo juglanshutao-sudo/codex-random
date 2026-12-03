@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P16",
+  "slot": "P16",
+  "category": "G",
+  "owner": "/root/p16",
+  "core_mechanism": "以 Robin Hood 的位移交换、后移删除、查找提前中止维护环形不变量；支持快照恢复和对照普通线性探测",
+  "main_user_action": "重放增删查负载，在环形簇中逐格查看驱逐和回移",
+  "inputs_outputs": "定址键、容量、负载操作→槽快照、探测分位数、逐步见证",
+  "title": "探测距离账本",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "evidence/mixed-cost.txt",
+  "review": "ACCEPTANCE.md",
+  "run": "python3 -B ledger.py replay examples/crossing.json --step 5",
+  "tested_commit": "9823da6b20b4f1ecb6606ecffebba2fca1a4f46b",
+  "exhibit": "evidence/mixed-cost.txt",
+  "exhibit_label": "五种读写负载",
+  "example": "examples/crossing.json"
+}

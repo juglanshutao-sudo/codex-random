@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P02",
+  "slot": "P02",
+  "category": "F",
+  "owner": "/root/p02",
+  "core_mechanism": "比较平滑分母与带顶点次梯度检验的修正 Weiszfeld，改变集中度、尺度、近共线性并记录代价和证书",
+  "main_user_action": "在数据点处启动二维加权几何中位求解并比较证书",
+  "inputs_outputs": "加权点云、起点、容差→路径、目标、残差、失败见证",
+  "title": "落在样点的中位数",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "evidence/conditioning.csv",
+  "review": "ACCEPTANCE.md",
+  "run": "python -B demo.py --out replay",
+  "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
+  "exhibit": "evidence/conditioning.csv",
+  "exhibit_label": "平移误差实测",
+  "example": "demo.py"
+}

@@ -1,0 +1,7 @@
+# V0 protocol • 2026-12-03
+
+Question: for simple undirected graphs with ≤16 labelled vertices, does filtering actual modules against minimal pair-containing modules recover every strong module, and does saving every quotient exactly preserve labelled edges?
+
+Before building the bit-mask engine, implement a deliberately separate set-based oracle. Use a K3 with a pendant attached to the third vertex: {a,b} is a strong module; {a,c} fails because the pendant sees c but skips a. Check K4 as the competing case: all 15 non-empty subsets are modules, but only four singletons and the whole set are strong. Check P4: only four singletons and the whole set are modules.
+
+V1 acceptance: zero discrepancies on every labelled graph of orders 0 through 5, checking strong leaf sets against direct enumeration, each subset's classification and witness, and labelled replay. Stress K16, an independent set of 16, a length-16 path, K8,8, and a depth-15 alternating join/union. Check complement duality and relabelling on a nested substituted prime graph. A single omitted strong set, bad witness, or changed labelled edge falsifies the claim on the tested family. A tree retaining only node type plus ordered children is the matched information-loss baseline: P5 and C5 should collide under that encoding. Timing is descriptive, with no speedup target. The size bound constrains exhaustive search, and the exhaustive test ceiling is smaller than the implementation bound.

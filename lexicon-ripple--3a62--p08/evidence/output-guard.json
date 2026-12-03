@@ -1,0 +1,37 @@
+[
+  {
+    "output": "after/notes.tsv",
+    "exit_code": 2,
+    "before_sha256": "e7ab9bb0202ef70aefa6cdfb4fb936f0806859621a0bb7bde1c058756aa737e1",
+    "after_sha256": "e7ab9bb0202ef70aefa6cdfb4fb936f0806859621a0bb7bde1c058756aa737e1",
+    "message": "ripple: output would overwrite input: after/notes.tsv"
+  },
+  {
+    "output": "before/notes.tsv",
+    "exit_code": 2,
+    "before_sha256": "e7ab9bb0202ef70aefa6cdfb4fb936f0806859621a0bb7bde1c058756aa737e1",
+    "after_sha256": "e7ab9bb0202ef70aefa6cdfb4fb936f0806859621a0bb7bde1c058756aa737e1",
+    "message": "ripple: output would overwrite input: before/notes.tsv"
+  },
+  {
+    "output": "link",
+    "exit_code": 2,
+    "before_sha256": "e7ab9bb0202ef70aefa6cdfb4fb936f0806859621a0bb7bde1c058756aa737e1",
+    "after_sha256": "e7ab9bb0202ef70aefa6cdfb4fb936f0806859621a0bb7bde1c058756aa737e1",
+    "message": "ripple: output would overwrite input: after/notes.tsv"
+  },
+  {
+    "output": "hard-link",
+    "exit_code": 2,
+    "before_sha256": "1bcd301e2ec2ec04db773247025de44af591bee3d74c9b1db0a9b1c0b994457a",
+    "after_sha256": "1bcd301e2ec2ec04db773247025de44af591bee3d74c9b1db0a9b1c0b994457a",
+    "message": "ripple: output would overwrite input: hard-link"
+  },
+  {
+    "output": "report.json",
+    "exit_code": 0,
+    "before_sha256": "fb5a8b01883d5efa8140832f3a836e942f8bb3faf91ccea1fa74dbb90c1e4e46",
+    "after_sha256": "f7162394a73e2ce310f5a2f0672a1ae75b16a533e0307701727f248cc87068e4",
+    "message": "{\"mapping_changes\": 7, \"affected_form_ids\": 11, \"changed_cells\": 10, \"review_items\": 8}"
+  }
+]

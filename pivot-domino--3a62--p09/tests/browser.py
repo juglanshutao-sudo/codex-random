@@ -1,0 +1,158 @@
+"""Offline entry, pointer and keyboard, reload, imported replay, small screen."""
+from pathlib import Path
+import json
+import argparse
+from playwright.sync_api import sync_playwright, expect
+ROOT=Path(__file__).resolve().parents[1]
+p=argparse.ArgumentParser()
+p.add_argument('--screenshots', type=Path)
+p.add_argument('--base-url',help='Exercise an existing static HTTP server instead of the offline fixture.')
+args=p.parse_args()
+if args.screenshots: args.screenshots.mkdir(parents=True,exist_ok=True)
+def capture(page,name):
+    if args.screenshots: page.screenshot(path=str(args.screenshots/(name+'.png')),full_page=False)
+def open_game(page):
+    if args.base_url:
+        page.goto(args.base_url.rstrip('/')+'/index.html')
+        return
+    # Hermetic static origin. Managed Chromium blocks file:// navigation.
+    def serve(route):
+        name=route.request.url.rsplit('/',1)[-1]
+        if name not in ('index.html','style.css','engine.js','records.js','app.js'):
+            return route.abort()
+        return route.fulfill(path=ROOT/name)
+    page.route('https://pivot.test/**',serve)
+    page.goto('https://pivot.test/index.html')
+def in_view(page, node):
+    bounds=node.bounding_box()
+    assert bounds is not None
+    assert bounds['y']>=0 and bounds['y']+bounds['height']<=page.viewport_size['height']
+
+def open_rules(page, keyboard=False):
+    link=page.locator('#rules-link')
+    if keyboard:
+        link.focus()
+        page.keyboard.press('Enter')
+    else:
+        link.click()
+    expect(page.locator('#rules')).to_have_js_property('open',True)
+    expect(page.locator('#rules p').first).to_be_visible()
+    expect(page.locator('#rules summary')).to_be_focused()
+    page.locator('#rules summary').click()
+    expect(page.locator('#rules')).to_have_js_property('open',False)
+
+def cell(page,i): return page.locator('.square').nth(i)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    desktop=browser.new_page(viewport={'width':1260,'height':900},device_scale_factor=1)
+    errors=[]
+    desktop.on('pageerror',lambda e:errors.append(str(e)))
+    open_game(desktop)
+    expect(desktop.locator('#turn')).to_have_text('轮到横方')
+    desktop.evaluate('document.fonts.ready')
+    capture(desktop,'desktop')
+    open_rules(desktop)
+    open_rules(desktop,keyboard=True)
+    desktop.locator('#analysis summary').click()
+    rows=desktop.locator('#analysis-rows tr')
+    expect(rows).to_have_count(4)
+    expect(rows.nth(0)).to_contain_text('实局轴 B3 → B4')
+    expect(rows.nth(3)).to_contain_text('放 A5–B5')
+    expect(rows.nth(2)).to_contain_text('最佳应对下均负')
+    desktop.locator('#analysis').evaluate("el=>el.scrollIntoView({block:'center'})")
+    capture(desktop,'comparison')
+    desktop.locator('#analysis summary').click()
+    desktop.locator('#hint').click()
+    expect(desktop.locator('#response')).to_contain_text('终局搜索 · 轴 B3 → B4')
+    cell(desktop,11).focus()
+    desktop.keyboard.press('Enter')
+    assert desktop.locator('.target').count()==2
+    expect(desktop.locator('#board-guide')).to_contain_text('固定 B3')
+    desktop.keyboard.press('Escape')
+    expect(desktop.locator('#board-guide')).to_contain_text('已取消 B3')
+    expect(cell(desktop,11)).to_be_focused()
+    assert desktop.locator('.target').count()==0
+    desktop.keyboard.press('Enter')
+    desktop.keyboard.press('ArrowDown')
+    desktop.keyboard.press('Enter')
+    expect(desktop.locator('#recordcount')).to_contain_text('2 / 2')
+    expect(desktop.locator('#humanpin')).to_have_text('已用')
+    desktop.reload()
+    expect(desktop.locator('#recordcount')).to_contain_text('2 / 2')
+    desktop.locator('#import').click()
+    desktop.locator('#notation').fill(json.dumps({'format':'one-hinge/1','stage':['needle'],'moves':[]}))
+    desktop.locator('#read').click()
+    expect(desktop.locator('#filemsg')).to_contain_text('棋局')
+    expect(desktop.locator('#recordcount')).to_contain_text('对局 · 2 / 2')
+    expect(desktop.locator('#humanpin')).to_have_text('已用')
+    desktop.locator('#close').click()
+    desktop.locator('#analysis summary').click()
+    desktop.locator('#analysis-scope').select_option('current')
+    expect(desktop.locator('#analysis-intro')).to_contain_text('当前盘，横方先行')
+    expect(desktop.locator('#analysis-rows .actual td').first).to_have_text('已用')
+    desktop.locator('#analysis summary').click()
+    for a,b in ((12,13),(20,21)):
+        cell(desktop,a).click();cell(desktop,b).click()
+        expect(desktop.locator('#turn')).not_to_have_text('机器思考中')
+    expect(desktop.locator('#turn')).to_have_text('终局 · 横方胜')
+    desktop.locator('#export').click()
+    raw=desktop.locator('#notation').input_value()
+    desktop.locator('#close').click()
+    desktop.locator('#stage').select_option('open')
+    desktop.locator('#hint').click()
+    expect(desktop.locator('#response')).to_contain_text('机动性估计')
+    desktop.locator('#import').click()
+    desktop.locator('#notation').fill('hi')
+    desktop.locator('#read').click()
+    expect(desktop.locator('#filemsg')).to_contain_text('JSON')
+    desktop.locator('#notation').fill(raw)
+    desktop.locator('#read').click()
+    desktop.locator('#next').click()
+    desktop.locator('#analysis summary').click()
+    desktop.locator('#analysis-scope').select_option('current')
+    expect(desktop.locator('#analysis-intro')).to_contain_text('当前盘，竖方先行')
+    expect(desktop.locator('#analysis-rows tr')).to_have_count(4)
+    desktop.locator('#analysis summary').click()
+    for _ in range(4): desktop.locator('#next').click()
+    expect(desktop.locator('#turn')).to_have_text('终局 · 横方胜')
+    desktop.locator('#prev').click()
+    expect(desktop.locator('#recordcount')).to_contain_text('4 / 5')
+    desktop.locator('#live').click()
+    expect(desktop.locator('#desk-title')).to_have_text('空盘对弈')
+    assert not errors,errors
+    phone=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
+    open_game(phone)
+    phone.evaluate('document.fonts.ready')
+    capture(phone,'mobile-opening')
+    open_rules(phone)
+    phone.locator('#stage').select_option('last')
+    expect(phone.locator('#guide')).to_contain_text('已无横向空位')
+    cell(phone,14).tap()
+    phone.evaluate('window.scrollTo(0,0)')
+    assert phone.locator('.target').count()==2
+    assert phone.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    in_view(phone,phone.locator('#board'))
+    in_view(phone,phone.locator('#board-status'))
+    expect(phone.locator('#board-turn')).to_contain_text('轮到横方')
+    expect(phone.locator('#board-guide')).to_contain_text('固定 E3。点 E2、E4 花 1 枚轴')
+    # Every square remains the topmost pointer target, including both dashed goals.
+    assert phone.locator('.square').evaluate_all('els=>els.every(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;})')
+    capture(phone,'mobile')
+    phone.locator('#cancel-selection').tap()
+    expect(phone.locator('#board-guide')).to_contain_text('已取消 E3')
+    expect(phone.locator('#humanpin')).to_have_text('可用')
+    cell(phone,14).tap()
+    cell(phone,14).tap()
+    expect(phone.locator('#board-guide')).to_contain_text('已取消 E3')
+    cell(phone,14).tap()
+    cell(phone,9).tap()
+    expect(phone.locator('#humanpin')).to_have_text('已用')
+    expect(phone.locator('#board-turn')).to_contain_text('我的轴已用')
+    expect(phone.locator('#board-guide')).to_have_text('机器应手 · 放 E4–E5。')
+    in_view(phone,phone.locator('#board-status'))
+    phone.locator('#analysis summary').tap()
+    expect(phone.locator('#analysis-rows tr').last).to_contain_text('无合法行动，立即负')
+    assert phone.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    print('PASS: one-activation rules, mobile anchor/cost/cancel, active-game malformed-stage rejection, four exact scenarios per layout, current/replay analysis.')
+    print('PASS: desktop keyboard + pointer finish, exact/heuristic hints, reload, invalid/imported replay, mobile tap-only pivot, no horizontal overflow, no desktop JS errors.')
+    browser.close()

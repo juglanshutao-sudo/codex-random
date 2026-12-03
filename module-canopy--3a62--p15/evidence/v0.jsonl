@@ -1,0 +1,3 @@
+{"case": "triangle-pendant", "graph": {"vertices": ["a", "b", "c", "d"], "edges": [["a", "b"], ["a", "c"], ["b", "c"], ["c", "d"]]}, "modules": ["a", "ab", "abcd", "abd", "b", "c", "d"], "strong": ["a", "ab", "abcd", "abd", "b", "c", "d"]}
+{"case": "clique", "graph": {"vertices": ["a", "b", "c", "d"], "edges": [["a", "b"], ["a", "c"], ["a", "d"], ["b", "c"], ["b", "d"], ["c", "d"]]}, "modules": ["a", "ab", "abc", "abcd", "abd", "ac", "acd", "ad", "b", "bc", "bcd", "bd", "c", "cd", "d"], "strong": ["a", "abcd", "b", "c", "d"]}
+{"case": "path", "graph": {"vertices": ["a", "b", "c", "d"], "edges": [["a", "b"], ["b", "c"], ["c", "d"]]}, "modules": ["a", "abcd", "b", "c", "d"], "strong": ["a", "abcd", "b", "c", "d"]}

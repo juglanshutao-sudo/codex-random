@@ -1,0 +1,187 @@
+{
+  "compare-budget-exhausted": {
+    "status": 3,
+    "stderr": "inconclusive: transition work limit reached; increase --budget and retry"
+  },
+  "replay-budget-exhausted": {
+    "status": 3,
+    "stderr": "inconclusive: transition work limit reached; increase --budget and retry"
+  },
+  "sparse-equivalent": {
+    "compare": {
+      "equivalent": true,
+      "metric": "unfolded-nodes",
+      "transition_work": 2,
+      "settled_pairs": 3,
+      "double_trap_reachable": true,
+      "ground_universe_empty": false,
+      "unreachable_states": {
+        "left": [],
+        "right": [
+          "ghost"
+        ]
+      },
+      "closure": [
+        {
+          "pair": [
+            "A",
+            "X"
+          ],
+          "symbol": "a",
+          "children": []
+        },
+        {
+          "pair": [
+            "B",
+            "Y"
+          ],
+          "symbol": "b",
+          "children": []
+        }
+      ]
+    },
+    "replay": {
+      "verified": "language equivalence",
+      "settled_pairs": 3,
+      "double_trap_reachable": true,
+      "ground_universe_empty": false,
+      "unreachable_states": {
+        "left": [],
+        "right": [
+          "ghost"
+        ]
+      },
+      "verification_work": 10
+    }
+  },
+  "leaf-difference": {
+    "compare": {
+      "equivalent": false,
+      "metric": "unfolded-nodes",
+      "settled_pairs": 2,
+      "transition_work": 2,
+      "witness": {
+        "node_count": 1,
+        "edge_height": 0,
+        "accepted_by": "right",
+        "nodes": [
+          {
+            "symbol": "b",
+            "children": [],
+            "left": {
+              "state": "B",
+              "rule_index": 1,
+              "reason": "rule"
+            },
+            "right": {
+              "state": "Y",
+              "rule_index": 1,
+              "reason": "rule"
+            },
+            "occurrences": 1
+          }
+        ]
+      }
+    },
+    "replay": {
+      "verified": "distinguishing run",
+      "accepted_by": "right",
+      "node_count": 1,
+      "edge_height": 0,
+      "distinct_subtrees": 1
+    }
+  },
+  "wide-exception": {
+    "compare": {
+      "equivalent": false,
+      "metric": "unfolded-nodes",
+      "settled_pairs": 3,
+      "transition_work": 363,
+      "witness": {
+        "node_count": 19,
+        "edge_height": 1,
+        "accepted_by": "left",
+        "nodes": [
+          {
+            "symbol": "a",
+            "children": [],
+            "left": {
+              "state": "A",
+              "rule_index": 0,
+              "reason": "rule"
+            },
+            "right": {
+              "state": "X",
+              "rule_index": 0,
+              "reason": "rule"
+            },
+            "occurrences": 9
+          },
+          {
+            "symbol": "b",
+            "children": [],
+            "left": {
+              "state": "B",
+              "rule_index": 1,
+              "reason": "rule"
+            },
+            "right": {
+              "state": "Y",
+              "rule_index": 1,
+              "reason": "rule"
+            },
+            "occurrences": 9
+          },
+          {
+            "symbol": "wide",
+            "children": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            "left": {
+              "state": "A",
+              "rule_index": 2,
+              "reason": "rule"
+            },
+            "right": {
+              "state": null,
+              "rule_index": null,
+              "reason": "missing-rule"
+            },
+            "occurrences": 1
+          }
+        ]
+      }
+    },
+    "replay": {
+      "verified": "distinguishing run",
+      "accepted_by": "left",
+      "node_count": 19,
+      "edge_height": 1,
+      "distinct_subtrees": 3
+    }
+  },
+  "split-leaves": {
+    "verified": "distinguishing run",
+    "accepted_by": "left",
+    "node_count": 3,
+    "edge_height": 1,
+    "distinct_subtrees": 2
+  }
+}

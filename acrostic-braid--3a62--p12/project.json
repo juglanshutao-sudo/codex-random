@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P12",
+  "slot": "P12",
+  "category": "D",
+  "owner": "/root/p12",
+  "core_mechanism": "以首尾约束加语义/重复预算构造可替换行，在用户锁住诗行时求可行替代或冲突见证，导出诗稿及作者校样",
+  "main_user_action": "编辑原创双岸词库与隐藏字句，在一首诗中同时保留首尾两重读序",
+  "inputs_outputs": "词行库、两道暗句、锁行→成诗、备选、冲突证据及可重开创作文件",
+  "title": "双岸书简",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "demo/rehearsal/edition/comparison.pdf",
+  "review": "ACCEPTANCE.md",
+  "run": "python letters.py show examples/south-bank.json",
+  "tested_commit": "6d476e63ec408b22e046abff35fa2b4ecd6e4578",
+  "exhibit": "demo/rehearsal/edition/comparison.pdf",
+  "exhibit_label": "两种最优改稿"
+}

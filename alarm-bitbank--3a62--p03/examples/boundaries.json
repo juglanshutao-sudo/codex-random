@@ -1,0 +1,12 @@
+{
+  "width": 4, "retention": "7/8", "pulse_divisor": 16, "initial": 0, "threshold": 2,
+  "traces": {
+    "radius-below": [15,8,-8,16,-16,8,8,8],
+    "radius-equal": [16,8,-8,16,-16,8,8,8],
+    "radius-above": [17,8,-8,16,-16,8,8,8],
+    "threshold-below": [31,8,-8,16,-16,8,8,8],
+    "threshold-equal": [32,8,-8,16,-16,8,8,8],
+    "threshold-above": [33,8,-8,16,-16,8,8,8],
+    "saturated-recross": [-1024,1024,-1024,1024,-1024,1024,-1024,1024]
+  }
+}

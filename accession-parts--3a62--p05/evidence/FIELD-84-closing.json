@@ -1,0 +1,103 @@
+{
+  "conflict_receipts": [
+    3
+  ],
+  "events": [
+    {
+      "decision": "accepted",
+      "external": "DEPOSIT-17",
+      "files": 1,
+      "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+      "group_id": "FIELD-84",
+      "id": 1,
+      "octets": 93,
+      "ordinal": 2,
+      "reason": [],
+      "sender": "field-office",
+      "total": null,
+      "utc": "2026-12-03T18:20:58.536Z"
+    },
+    {
+      "decision": "accepted",
+      "external": "DEPOSIT-17",
+      "files": 1,
+      "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+      "group_id": "FIELD-84",
+      "id": 2,
+      "octets": 116,
+      "ordinal": 1,
+      "reason": [],
+      "sender": "field-office",
+      "total": 2,
+      "utc": "2026-12-03T18:20:58.621Z"
+    },
+    {
+      "decision": "conflict",
+      "external": "DEPOSIT-17",
+      "files": 1,
+      "fingerprint": "2690c169e832d753bc0dd8934d5fea5aa3b9f9260d988274d858741774006eb0",
+      "group_id": "FIELD-84",
+      "id": 3,
+      "octets": 116,
+      "ordinal": 1,
+      "reason": [
+        "ordinal_payload_changed"
+      ],
+      "sender": "field-office",
+      "total": 2,
+      "utc": "2026-12-03T18:20:58.687Z"
+    },
+    {
+      "decision": "retransmission",
+      "external": "DEPOSIT-17",
+      "files": 1,
+      "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+      "group_id": "FIELD-84",
+      "id": 4,
+      "octets": 116,
+      "ordinal": 1,
+      "reason": [],
+      "sender": "field-office",
+      "total": 2,
+      "utc": "2026-12-03T18:20:58.752Z"
+    }
+  ],
+  "format": "accession-group-closure/1",
+  "group": "FIELD-84",
+  "last_receipt": 4,
+  "last_settlement": 1,
+  "missing_ranges": [],
+  "receipt_count": 4,
+  "received": [
+    {
+      "external": "DEPOSIT-17",
+      "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e",
+      "first_receipt": 2,
+      "ordinal": 1
+    },
+    {
+      "external": "DEPOSIT-17",
+      "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894",
+      "first_receipt": 1,
+      "ordinal": 2
+    }
+  ],
+  "sender": "field-office",
+  "settled_conflict_receipts": [
+    3
+  ],
+  "settlements": [
+    {
+      "conflict_receipt": 3,
+      "decision": "keep_original",
+      "id": 1,
+      "operator": "reading-room-desk",
+      "reason": "Case FN-141. Depositor verified original register; repackage was sent in error.",
+      "utc": "2026-12-03T18:20:59.047Z"
+    }
+  ],
+  "state": "complete",
+  "total": 2,
+  "unknown_tail": false,
+  "unresolved_conflict_receipts": []
+}

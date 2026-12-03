@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P15",
+  "slot": "P15",
+  "category": "G",
+  "owner": "/root/p15",
+  "core_mechanism": "连通/补连通分量与最小点对模块包递归构造强模块树；保留小图穷举对照，基于实际商边重建原图，验证可逆编辑报告中的结构变更及见证",
+  "main_user_action": "寻找从外部无法分辨的一群顶点，将其收缩并展开核验原图",
+  "inputs_outputs": "最多128点的简单无向图或一对同标签图 → 强模块树、三类商图、外点与交叠见证、可逆结构变更报告及逐边复原图",
+  "title": "邻域模块树",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "evidence/v3-demo.txt",
+  "review": "ACCEPTANCE.md",
+  "run": "python3 -B demo.py",
+  "tested_commit": "9fc30c83658c3de1cad618c87a3d6b8620652155",
+  "exhibit": "evidence/v3-demo.txt",
+  "exhibit_label": "四环删边与复原",
+  "example": "demo.py"
+}

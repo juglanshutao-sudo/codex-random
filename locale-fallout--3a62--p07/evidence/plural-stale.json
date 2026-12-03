@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "matrix": [
+    {
+      "domain": "work",
+      "locale": "fr",
+      "regression": 0,
+      "debt": 0,
+      "unlinked_gap": 0,
+      "restored": 0,
+      "retained": 2,
+      "unlinked_ready": 0,
+      "stale_compiled": 2
+    }
+  ],
+  "slots": [
+    {
+      "domain": "work",
+      "locale": "fr",
+      "context": null,
+      "msgid": "file",
+      "plural": "directories",
+      "slot": 0,
+      "old": "translated",
+      "new": "translated",
+      "outcome": "retained",
+      "link": "exact",
+      "prior": {
+        "context": null,
+        "msgid": "file",
+        "msgid_plural": "files"
+      },
+      "candidates": [
+        {
+          "context": null,
+          "msgid": "file"
+        }
+      ],
+      "old_po": {
+        "file": "fr.po",
+        "line": 6
+      },
+      "new_po": {
+        "file": "fr.po",
+        "line": 6
+      },
+      "pot": {
+        "file": "work.pot",
+        "line": 6
+      },
+      "sources": {
+        "old_pot": {
+          "file": "work.pot",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "files",
+          "previous": null
+        },
+        "old_po": {
+          "file": "fr.po",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "files",
+          "previous": null
+        },
+        "new_pot": {
+          "file": "work.pot",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "directories",
+          "previous": null
+        },
+        "new_po": {
+          "file": "fr.po",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "files",
+          "previous": null
+        }
+      },
+      "alignment": {
+        "old": "aligned",
+        "new": "plural_mismatch"
+      },
+      "template_plural_changed": true,
+      "stale_compiled": true
+    },
+    {
+      "domain": "work",
+      "locale": "fr",
+      "context": null,
+      "msgid": "file",
+      "plural": "directories",
+      "slot": 1,
+      "old": "translated",
+      "new": "translated",
+      "outcome": "retained",
+      "link": "exact",
+      "prior": {
+        "context": null,
+        "msgid": "file",
+        "msgid_plural": "files"
+      },
+      "candidates": [
+        {
+          "context": null,
+          "msgid": "file"
+        }
+      ],
+      "old_po": {
+        "file": "fr.po",
+        "line": 6
+      },
+      "new_po": {
+        "file": "fr.po",
+        "line": 6
+      },
+      "pot": {
+        "file": "work.pot",
+        "line": 6
+      },
+      "sources": {
+        "old_pot": {
+          "file": "work.pot",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "files",
+          "previous": null
+        },
+        "old_po": {
+          "file": "fr.po",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "files",
+          "previous": null
+        },
+        "new_pot": {
+          "file": "work.pot",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "directories",
+          "previous": null
+        },
+        "new_po": {
+          "file": "fr.po",
+          "line": 6,
+          "context": null,
+          "msgid": "file",
+          "msgid_plural": "files",
+          "previous": null
+        }
+      },
+      "alignment": {
+        "old": "aligned",
+        "new": "plural_mismatch"
+      },
+      "template_plural_changed": true,
+      "stale_compiled": true
+    }
+  ],
+  "removed_template_keys": []
+}

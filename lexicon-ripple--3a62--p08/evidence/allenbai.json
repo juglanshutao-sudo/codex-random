@@ -1,0 +1,532 @@
+{
+  "before": {
+    "metadata": "cldf-metadata.json",
+    "metadata_sha256": "242f587e429b7113a40057da3618ae68a253fc3dd01b984761f12c1865c29f0a",
+    "title": "CLDF dataset derived from Allen's \"Bai Dialect Survey\" from 2007",
+    "license": "CCBY-NC",
+    "derived_from": [
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "Repository",
+        "rdf:about": "https://github.com/lexibank/allenbai",
+        "dc:created": "v3.0-4-gd79051c"
+      },
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "Glottolog",
+        "rdf:about": "https://github.com/glottolog/glottolog",
+        "dc:created": "v4.2.1-7-g35d84acf81"
+      },
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "Concepticon",
+        "rdf:about": "https://github.com/concepticon/concepticon-data",
+        "dc:created": "v2.3.0-107-g79157a1"
+      },
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "CLTS",
+        "rdf:about": "https://github.com/cldf-clts/clts/",
+        "dc:created": "v1.4"
+      }
+    ],
+    "tables": {
+      "FormTable": {
+        "resource": "forms.csv",
+        "sha256": "f50956e87fb30371360ee1f6ce5004c7f589c0402050269d123171f6faaf9fc5",
+        "rows": 4546
+      },
+      "LanguageTable": {
+        "resource": "languages.csv",
+        "sha256": "c8ec97002dcbcc121aba69ac5cbd36d5175b6a786c2164af22050064b7a0fce6",
+        "rows": 9
+      },
+      "ParameterTable": {
+        "resource": "parameters.csv",
+        "sha256": "3c93a60b0a4808ec3a102d73853042e616ef246b7481609e42c065048eb5838e",
+        "rows": 499
+      }
+    }
+  },
+  "after": {
+    "metadata": "cldf-metadata.json",
+    "metadata_sha256": "94452a978470d05dc4e6a6493f03e4d7b86f1fda0d7f864558f934a0d95691f6",
+    "title": "CLDF dataset derived from Allen's \"Bai Dialect Survey\" from 2007",
+    "license": "CCBY-NC",
+    "derived_from": [
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "Repository",
+        "rdf:about": "https://github.com/lexibank/allenbai",
+        "dc:created": "v3.0-7-g09182ec"
+      },
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "Glottolog",
+        "rdf:about": "https://github.com/glottolog/glottolog",
+        "dc:created": "v4.3"
+      },
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "Concepticon",
+        "rdf:about": "https://github.com/concepticon/concepticon-data",
+        "dc:created": "v2.4.0-5-gaceeb4b"
+      },
+      {
+        "rdf:type": "prov:Entity",
+        "dc:title": "CLTS",
+        "rdf:about": "https://github.com/cldf-clts/clts/",
+        "dc:created": "v1.4-34-ga2b5dc6"
+      }
+    ],
+    "tables": {
+      "FormTable": {
+        "resource": "forms.csv",
+        "sha256": "7fa9edd27df35424b46dbbfb846326f8e4188db8d09c2df25b0b06d758e634a4",
+        "rows": 4546
+      },
+      "LanguageTable": {
+        "resource": "languages.csv",
+        "sha256": "150bf1b7fcd6a90c92084a06003e23d2103ebd5a6448a5f7eeebdefb3a2256be",
+        "rows": 9
+      },
+      "ParameterTable": {
+        "resource": "parameters.csv",
+        "sha256": "92c797be63157917f87caa99313d465d938e22272b1f2b811e8659c690f4035f",
+        "rows": 499
+      }
+    }
+  },
+  "summary": {
+    "mapping_changes": 2,
+    "affected_form_ids": 18,
+    "changed_cells": 36,
+    "review_items": 0
+  },
+  "mappings": [
+    {
+      "axis": "concept",
+      "id": "125_hair",
+      "change": "remapped",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "1040"
+        ],
+        "resource": "parameters.csv",
+        "line": 126
+      },
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "2648"
+        ],
+        "resource": "parameters.csv",
+        "line": 126
+      }
+    },
+    {
+      "axis": "concept",
+      "id": "173_wall",
+      "change": "remapped",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "933"
+        ],
+        "resource": "parameters.csv",
+        "line": 174
+      },
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "3830"
+        ],
+        "resource": "parameters.csv",
+        "line": 174
+      }
+    }
+  ],
+  "cells": [
+    {
+      "glottocode": "eryu1239",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Eryuan-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "eryu1239",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Eryuan-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "eryu1239",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Eryuan-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "eryu1239",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Eryuan-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "heqi1238",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Heqing-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "heqi1238",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Heqing-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "heqi1238",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Heqing-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "heqi1238",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Heqing-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "jian1239",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Jianchuan-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "jian1239",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Jianchuan-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "jian1239",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Jianchuan-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "jian1239",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Jianchuan-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "lanp1241",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Lanping-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "lanp1241",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Lanping-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "lanp1241",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Lanping-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "lanp1241",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Lanping-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "nuji1238",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Luobenzhuo-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "nuji1238",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Luobenzhuo-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "nuji1238",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Luobenzhuo-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "nuji1238",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Luobenzhuo-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "qili1234",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Qiliqiao-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "qili1234",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Qiliqiao-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "qili1234",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Qiliqiao-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "qili1234",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Qiliqiao-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "xian1250",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Xiangyun-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "xian1250",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Xiangyun-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "xian1250",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Xiangyun-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "xian1250",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Xiangyun-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "yunl1238",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Yunlong-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "yunl1238",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Yunlong-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "yunl1238",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Yunlong-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "yunl1238",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Yunlong-173_wall-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "zhou1234",
+      "concepticon_id": "1040",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Zhoucheng-125_hair-1"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "zhou1234",
+      "concepticon_id": "2648",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Zhoucheng-125_hair-1"
+      ]
+    },
+    {
+      "glottocode": "zhou1234",
+      "concepticon_id": "3830",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "Zhoucheng-173_wall-1"
+      ]
+    },
+    {
+      "glottocode": "zhou1234",
+      "concepticon_id": "933",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "Zhoucheng-173_wall-1"
+      ],
+      "added": []
+    }
+  ],
+  "affected_form_ids": [
+    "Eryuan-125_hair-1",
+    "Eryuan-173_wall-1",
+    "Heqing-125_hair-1",
+    "Heqing-173_wall-1",
+    "Jianchuan-125_hair-1",
+    "Jianchuan-173_wall-1",
+    "Lanping-125_hair-1",
+    "Lanping-173_wall-1",
+    "Luobenzhuo-125_hair-1",
+    "Luobenzhuo-173_wall-1",
+    "Qiliqiao-125_hair-1",
+    "Qiliqiao-173_wall-1",
+    "Xiangyun-125_hair-1",
+    "Xiangyun-173_wall-1",
+    "Yunlong-125_hair-1",
+    "Yunlong-173_wall-1",
+    "Zhoucheng-125_hair-1",
+    "Zhoucheng-173_wall-1"
+  ]
+}

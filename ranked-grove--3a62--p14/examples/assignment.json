@@ -1,0 +1,25 @@
+{
+  "alphabet": {"number": 0, "variable": 0, "assign": 2, "program": 1},
+  "left": {
+    "states": ["value", "name", "stmt", "file", "unused"],
+    "final": ["file"],
+    "rules": [
+      ["number", [], "value"],
+      ["variable", [], "name"],
+      ["assign", ["name", "value"], "stmt"],
+      ["program", ["stmt"], "file"],
+      ["program", ["unused"], "unused"]
+    ]
+  },
+  "right": {
+    "states": ["int", "id", "statement", "unit"],
+    "final": ["unit"],
+    "rules": [
+      ["number", [], "int"],
+      ["variable", [], "id"],
+      ["assign", ["id", "int"], "statement"],
+      ["program", ["statement"], "unit"],
+      ["assign", ["int", "id"], "statement"]
+    ]
+  }
+}

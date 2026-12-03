@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P04",
+  "slot": "P04",
+  "category": "F",
+  "owner": "/root/p04",
+  "core_mechanism": "独立稀释光子流，一半选双峰及谷区，一半按宽度检验谷深，再交换合并；与同数据选区检验及全流分段基线对比",
+  "main_user_action": "在严格校准误报率下比较两脉冲最小可分间距",
+  "inputs_outputs": "模拟单/双脉冲、计数、间距→校准阈值、功效曲线、难例账",
+  "title": "两峰之间的谷",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "results/power.png",
+  "review": "ACCEPTANCE.md",
+  "run": "python -B valley.py demo/pulses.json",
+  "results": "results/rates.csv",
+  "extension": "EXTENSION.md",
+  "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
+  "exhibit": "results/power.png",
+  "exhibit_label": "双峰分辨率",
+  "example": "demo/pulses.json"
+}

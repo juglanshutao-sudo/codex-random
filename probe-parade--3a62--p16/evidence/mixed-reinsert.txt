@@ -1,0 +1,16 @@
+repair-mix / restore-nine | measured #6 | workload #9 | put 9 = inserted null
+robin 3 reads, 2 writes
+linear 3 reads, 1 writes
+  robin  before  [0] 0^0 [1] · [2] · [3] · [4] 4^0
+    read         phase=insert slot=4 key=9 distance=0 resident=4 dib=0
+    read         phase=insert slot=0 key=9 distance=1 resident=0 dib=0
+    steal        slot=0 key=9 evicted=0
+    read         phase=insert slot=1 key=0 distance=1 resident=· dib=·
+    place        slot=1 key=0
+  robin  after   [0] 9^1 [1] 0^1 [2] · [3] · [4] 4^0
+  linear  before  [0] 0^0 [1] · [2] · [3] · [4] 4^0
+    read         phase=insert slot=4 key=9 distance=0 resident=4 dib=0
+    read         phase=insert slot=0 key=9 distance=1 resident=0 dib=0
+    read         phase=insert slot=1 key=9 distance=2 resident=· dib=·
+    place        slot=1 key=9
+  linear  after   [0] 0^0 [1] 9^2 [2] · [3] · [4] 4^0

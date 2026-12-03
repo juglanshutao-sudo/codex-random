@@ -1,0 +1,512 @@
+[
+  {
+    "slot": "P01",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 1.59,
+    "output": "test_all_phases_against_direct_regression (test_alias_probe.PhaseSensitivity.test_all_phases_against_direct_regression) ... ok\ntest_analytic_extrema_against_dense_phase_scan (test_alias_probe.PhaseSensitivity.test_analytic_extrema_against_dense_phase_scan) ... ok\ntest_exact_alias_reappears_after_omission (test_alias_probe.PhaseSensitivity.test_exact_alias_reappears_after_omission) ... ok\ntest_flat_source_is_undefined_and_reported (test_alias_probe.PhaseSensitivity.test_flat_source_is_undefined_and_reported) ... ok\ntest_raw_counts_and_cli_validation (test_alias_probe.PhaseSensitivity.test_raw_counts_and_cli_validation) ... ok\ntest_group_three_trial_62_complete_is_canonical_miss (test_alias_regression.AliasRegressions.test_group_three_trial_62_complete_is_canonical_miss) ... ok\ntest_numerically_equal_full_rank_models_choose_low_frequency (test_alias_regression.AliasRegressions.test_numerically_equal_full_rank_models_choose_low_frequency) ... ok\ntest_rank_one_models_and_tied_order_under_full_and_skipped_exposures (test_alias_regression.AliasRegressions.test_rank_one_models_and_tied_order_under_full_and_skipped_exposures) ... ok\ntest_cli_errors (test_cadence.ScientificChecks.test_cli_errors) ... ok\ntest_fft_estimator_against_explicit_lstsq (test_cadence.ScientificChecks.test_fft_estimator_against_explicit_lstsq) ... ok\ntest_fft_window_direct (test_cadence.ScientificChecks.test_fft_window_direct) ... ok\ntest_invalid_gap_reports_first_violation (test_cadence.ScientificChecks.test_invalid_gap_reports_first_violation) ... ok\ntest_noiseless_band_extremes_and_constant (test_cadence.ScientificChecks.test_noiseless_band_extremes_and_constant) ... ok\ntest_published_pairing_and_summary (test_cadence.ScientificChecks.test_published_pairing_and_summary) ... ok\ntest_uniform_path_counter_against_exhaustive_small_paths (test_cadence.ScientificChecks.test_uniform_path_counter_against_exhaustive_small_paths) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.342s\n\nOK\n"
+  },
+  {
+    "slot": "P01",
+    "command": [
+      "{python}",
+      "-B",
+      "replay_trial.py",
+      "--trial",
+      "20"
+    ],
+    "exit": 0,
+    "seconds": 0.13,
+    "output": "group,trial,scenario,schedule,true_freq,peak_freq,recovered\n0,20,complete,alternating,0.27520742348681226,0.12447916666666667,0\n0,20,complete,random,0.27520742348681226,0.2760416666666667,1\n0,20,complete,selected,0.27520742348681226,0.23020833333333332,0\n"
+  },
+  {
+    "slot": "P02",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 0.14,
+    "output": "test_certificate_contains_known_optimum_at_every_iteration (test_median.MedianTests.test_certificate_contains_known_optimum_at_every_iteration) ... ok\ntest_cli_and_trace (test_median.MedianTests.test_cli_and_trace) ... ok\ntest_epsilon_targets_different_objective (test_median.MedianTests.test_epsilon_targets_different_objective) ... ok\ntest_heavy_duplicate_location (test_median.MedianTests.test_heavy_duplicate_location) ... ok\ntest_input_errors (test_median.MedianTests.test_input_errors) ... ok\ntest_local_frame_preserves_start_and_sites (test_median.MedianTests.test_local_frame_preserves_start_and_sites) ... ok\ntest_near_site_is_not_a_vertex (test_median.MedianTests.test_near_site_is_not_a_vertex) ... ok\ntest_rational_audit_at_singular_points (test_median.MedianTests.test_rational_audit_at_singular_points) ... ok\ntest_rational_norm_upper_across_magnitudes (test_median.MedianTests.test_rational_norm_upper_across_magnitudes) ... ok\ntest_scale_metamorphism (test_median.MedianTests.test_scale_metamorphism) ... ok\ntest_single_and_segment (test_median.MedianTests.test_single_and_segment) ... ok\ntest_translated_triangle_regressions (test_median.MedianTests.test_translated_triangle_regressions) ... ok\ntest_triangle_escapes_and_converges (test_median.MedianTests.test_triangle_escapes_and_converges) ... ok\ntest_world_stop_does_not_use_split_cut (test_median.MedianTests.test_world_stop_does_not_use_split_cut) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.035s\n\nOK\n"
+  },
+  {
+    "slot": "P02",
+    "command": [
+      "{python}",
+      "-B",
+      "demo.py",
+      "--out",
+      "{scratch}/median"
+    ],
+    "exit": 0,
+    "seconds": 0.24,
+    "output": "{\n  \"designs\": 15,\n  \"comparisons\": 60,\n  \"interval_violations\": [],\n  \"all_heavy_vertex_fixed\": true,\n  \"all_light_vertex_escape\": true,\n  \"max_normalized_error_scale_spread\": 2.641523067989371e-16,\n  \"scale_test_pass\": true,\n  \"flat_valley_witnesses\": [\n    \"thin-0.001\"\n  ],\n  \"modified_budget_misses\": 5,\n  \"smooth_budget_misses\": 15\n}\n"
+  },
+  {
+    "slot": "P03",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 0.16,
+    "output": "test_clock_csv_consistency (test_audit.AuditChecks.test_clock_csv_consistency) ... ok\ntest_exact_full_words (test_audit.AuditChecks.test_exact_full_words) ... ok\ntest_matched_radius_threshold_and_recross (test_audit.AuditChecks.test_matched_radius_threshold_and_recross) ... ok\ntest_phase_control (test_audit.AuditChecks.test_phase_control) ... ok\ntest_exact_boundaries_and_recross (test_bitbank.Checks.test_exact_boundaries_and_recross) ... ok\ntest_invalid_files (test_bitbank.Checks.test_invalid_files) ... ok\ntest_known_answer (test_bitbank.Checks.test_known_answer) ... ok\ntest_sample_witnesses_and_budgets (test_bitbank.Checks.test_sample_witnesses_and_budgets) ... ok\ntest_short_tapes (test_bitbank.Checks.test_short_tapes) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.054s\n\nOK\n"
+  },
+  {
+    "slot": "P03",
+    "command": [
+      "{python}",
+      "-B",
+      "bitbank.py",
+      "examples/pulses.json"
+    ],
+    "exit": 0,
+    "seconds": 0.08,
+    "output": "trace                      uniform  alternating    adaptive\nsteady                    0.243550    0.567805    0.615864\nfront-loaded              0.187500    0.187500    0.066406\nback-loaded               0.268962    0.354411    0.398356\nalternating               0.096924    0.425049    0.268285\nnear-shelf                0.618512    0.520484    0.287213\ntwo-bursts                0.273121    0.148121    0.146783\nmean max CDF error        0.281428    0.367228    0.297151\nAdaptive strictly improves on both means: False\nLargest adaptive error: steady\n"
+  },
+  {
+    "slot": "P04",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 2.07,
+    "output": "test_frozen_calibration_and_width_conditioning (test_extension.ExtensionTests.test_frozen_calibration_and_width_conditioning) ... ok\ntest_review_calibration_sensitivity (test_extension.ExtensionTests.test_review_calibration_sensitivity) ... ok\ntest_width_calibration_rank_for_tied_data (test_extension.ExtensionTests.test_width_calibration_rank_for_tied_data) ... ok\ntest_width_grid_and_paired_data (test_extension.ExtensionTests.test_width_grid_and_paired_data) ... ok\ntest_case_replays (test_valley.ValleyTests.test_case_replays) ... ok\ntest_demo_and_error_exit (test_valley.ValleyTests.test_demo_and_error_exit) ... ok\ntest_discrete_threshold (test_valley.ValleyTests.test_discrete_threshold) ... ok\ntest_errors (test_valley.ValleyTests.test_errors) ... ok\ntest_exchange_and_holdout (test_valley.ValleyTests.test_exchange_and_holdout) ... ok\ntest_independent_pilot (test_valley.ValleyTests.test_independent_pilot) ... ok\ntest_segments (test_valley.ValleyTests.test_segments) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 1.065s\n\nOK\n"
+  },
+  {
+    "slot": "P04",
+    "command": [
+      "{python}",
+      "-B",
+      "valley.py",
+      "demo/pulses.json"
+    ],
+    "exit": 0,
+    "seconds": 0.33,
+    "output": "{\n  \"total\": 51,\n  \"counts_A\": [\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    1,\n    2,\n    0,\n    2,\n    3,\n    2,\n    1,\n    0,\n    0,\n    0,\n    1,\n    1,\n    2,\n    4,\n    4,\n    2,\n    0,\n    0,\n    1,\n    0,\n    1,\n    0,\n    0,\n    1,\n    0\n  ],\n  \"counts_B\": [\n    0,\n    1,\n    0,\n    0,\n    1,\n    0,\n    0,\n    0,\n    1,\n    2,\n    2,\n    3,\n    2,\n    2,\n    1,\n    0,\n    0,\n    0,\n    0,\n    2,\n    3,\n    0,\n    1,\n    2,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0,\n    0\n  ],\n  \"tie\": 0.7737765999170944,\n  \"selected_A\": [\n    10,\n    13,\n    19,\n    22\n  ],\n  \"selected_B\": [\n    12,\n    15,\n    19,\n    22\n  ],\n  \"selected_full\": [\n    10,\n    13,\n    19,\n    22\n  ],\n  \"held_scores_B_A\": [\n    1.7500000000000002,\n    0.7745966692414834\n  ],\n  \"block_edges\": [\n    0,\n    8,\n    14,\n    19,\n    24,\n    32\n  ],\n  \"methods\": {\n    \"cross\": {\n      \"score\": 1.2622983346207417,\n      \"threshold\": [\n        0.6566194996421983,\n        0.6971799351911807\n      ],\n      \"trigger\": true\n    },\n    \"reuse\": {\n      \"score\": 3.4785054261852175,\n      \"threshold\": [\n        1.7677669529663687,\n        0.7695988763897658\n      ],\n      \"trigger\": true\n    },\n    \"blocks\": {\n      \"score\": 3.3593650193650184,\n      \"threshold\": [\n        2.8368325730679014,\n        0.3992219511761901\n      ],\n      \"trigger\": true\n    }\n  }\n}\n"
+  },
+  {
+    "slot": "P05",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 2.45,
+    "output": "test_all_manifests_independent_content_address (test_accession.IntakeTest.test_all_manifests_independent_content_address) ... ok\ntest_case_insensitive_and_ambiguous_metadata (test_accession.IntakeTest.test_case_insensitive_and_ambiguous_metadata) ... ok\ntest_compact_gaps_and_sender_isolation (test_accession.IntakeTest.test_compact_gaps_and_sender_isolation) ... ok\ntest_concurrent_cli_receipts (test_accession.IntakeTest.test_concurrent_cli_receipts) ... ok\ntest_conflicting_smaller_total_keeps_unknown (test_accession.IntakeTest.test_conflicting_smaller_total_keeps_unknown) ... ok\ntest_corrupt_or_unlisted_leaves_ledger_as_was (test_accession.IntakeTest.test_corrupt_or_unlisted_leaves_ledger_as_was) ... ok\ntest_demo_subprocesses (test_accession.IntakeTest.test_demo_subprocesses) ... ok\ntest_first_invalid_never_creates_ledger (test_accession.IntakeTest.test_first_invalid_never_creates_ledger) ... ok\ntest_ordinal_past_known_total_and_disagreeing_declaration (test_accession.IntakeTest.test_ordinal_past_known_total_and_disagreeing_declaration) ... ok\ntest_payload_conflict_preserves_old_evidence (test_accession.IntakeTest.test_payload_conflict_preserves_old_evidence) ... ok\ntest_percent_encoding_and_oxum (test_accession.IntakeTest.test_percent_encoding_and_oxum) ... ok\ntest_retransmit_with_known_total_and_progressive_identifier (test_accession.IntakeTest.test_retransmit_with_known_total_and_progressive_identifier) ... ok\ntest_symlinks_fifo_and_external_directories (test_accession.IntakeTest.test_symlinks_fifo_and_external_directories) ... ok\ntest_tag_manifest_validation_and_unknown_algorithm (test_accession.IntakeTest.test_tag_manifest_validation_and_unknown_algorithm) ... ok\ntest_unknown_database_not_overwritten (test_accession.IntakeTest.test_unknown_database_not_overwritten) ... ok\ntest_unsafe_or_duplicate_entries (test_accession.IntakeTest.test_unsafe_or_duplicate_entries) ... ok\ntest_write_failure_rolls_back (test_accession.IntakeTest.test_write_failure_rolls_back) ... ok\ntest_export_has_exact_receipts_snapshot_ids_digest_and_evidence (test_operations.OperationsTest.test_export_has_exact_receipts_snapshot_ids_digest_and_evidence) ... ok\ntest_inventory_readonly_backcompat_filter_and_scope (test_operations.OperationsTest.test_inventory_readonly_backcompat_filter_and_scope) ... ok\ntest_multi_group_handover_via_cli (test_operations.OperationsTest.test_multi_group_handover_via_cli) ... ok\ntest_preexisting_files_links_and_sidecar_names_are_protected (test_operations.OperationsTest.test_preexisting_files_links_and_sidecar_names_are_protected) ... ok\ntest_publication_failure_or_race_cannot_partially_overwrite (test_operations.OperationsTest.test_publication_failure_or_race_cannot_partially_overwrite) ... ok\ntest_refuses_held_partial_and_unknown_groups (test_operations.OperationsTest.test_refuses_held_partial_and_unknown_groups) ... ok\ntest_identical_decisions_idempotent_but_different_rationale_rejected (test_settlement.SettlementTest.test_identical_decisions_idempotent_but_different_rationale_rejected) ... ok\ntest_migration_is_rolled_back_on_bad_scope_or_target (test_settlement.SettlementTest.test_migration_is_rolled_back_on_bad_scope_or_target) ... ok\ntest_new_conflict_needs_separate_review (test_settlement.SettlementTest.test_new_conflict_needs_separate_review) ... ok\ntest_old_ledger_upgrades_on_next_intake (test_settlement.SettlementTest.test_old_ledger_upgrades_on_next_intake) ... ok\ntest_parallel_processes_settle_once (test_settlement.SettlementTest.test_parallel_processes_settle_once) ... ok\ntest_review_does_not_fill_absent_ordinals (test_settlement.SettlementTest.test_review_does_not_fill_absent_ordinals) ... ok\ntest_schema_prevents_editing_accepted_receipts_or_decisions (test_settlement.SettlementTest.test_schema_prevents_editing_accepted_receipts_or_decisions) ... ok\ntest_transaction_failure_keeps_unresolved (test_settlement.SettlementTest.test_transaction_failure_keeps_unresolved) ... ok\ntest_v1_readonly_then_migration_preserves_the_four_receipts (test_settlement.SettlementTest.test_v1_readonly_then_migration_preserves_the_four_receipts) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 2.256s\n\nOK\n"
+  },
+  {
+    "slot": "P05",
+    "command": [
+      "{python}",
+      "-B",
+      "demo.py"
+    ],
+    "exit": 0,
+    "seconds": 0.63,
+    "output": "[\n  {\n    \"action\": \"receive\",\n    \"target\": \"field-notes-02\",\n    \"exit\": 0,\n    \"result\": {\n      \"receipt\": 1,\n      \"utc\": \"2026-12-03T18:41:31.665Z\",\n      \"decision\": \"accepted\",\n      \"reason\": [],\n      \"part\": {\n        \"group\": \"FIELD-84\",\n        \"ordinal\": 2,\n        \"total\": null,\n        \"external\": \"DEPOSIT-17\",\n        \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n        \"files\": 1,\n        \"octets\": 93\n      },\n      \"status\": {\n        \"sender\": \"Field Survey Office\",\n        \"group\": \"FIELD-84\",\n        \"state\": \"unknown_total\",\n        \"total\": null,\n        \"unknown_tail\": true,\n        \"received\": [\n          {\n            \"ordinal\": 2,\n            \"external\": \"DEPOSIT-17\",\n            \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n            \"first_receipt\": 1\n          }\n        ],\n        \"missing_ranges\": [\n          [\n            1,\n            1\n          ]\n        ],\n        \"conflict_receipts\": [],\n        \"receipt_count\": 1,\n        \"unresolved_conflict_receipts\": [],\n        \"settled_conflict_receipts\": [],\n        \"last_receipt\": 1,\n        \"last_settlement\": null\n      }\n    }\n  },\n  {\n    \"action\": \"receive\",\n    \"target\": \"field-notes-02\",\n    \"exit\": 0,\n    \"result\": {\n      \"receipt\": 2,\n      \"utc\": \"2026-12-03T18:41:31.747Z\",\n      \"decision\": \"retransmission\",\n      \"reason\": [],\n      \"part\": {\n        \"group\": \"FIELD-84\",\n        \"ordinal\": 2,\n        \"total\": null,\n        \"external\": \"DEPOSIT-17\",\n        \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n        \"files\": 1,\n        \"octets\": 93\n      },\n      \"status\": {\n        \"sender\": \"Field Survey Office\",\n        \"group\": \"FIELD-84\",\n        \"state\": \"unknown_total\",\n        \"total\": null,\n        \"unknown_tail\": true,\n        \"received\": [\n          {\n            \"ordinal\": 2,\n            \"external\": \"DEPOSIT-17\",\n            \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n            \"first_receipt\": 1\n          }\n        ],\n        \"missing_ranges\": [\n          [\n            1,\n            1\n          ]\n        ],\n        \"conflict_receipts\": [],\n        \"receipt_count\": 2,\n        \"unresolved_conflict_receipts\": [],\n        \"settled_conflict_receipts\": [],\n        \"last_receipt\": 2,\n        \"last_settlement\": null\n      }\n    }\n  },\n  {\n    \"action\": \"receive\",\n    \"target\": \"damaged\",\n    \"exit\": 2,\n    \"result\": {\n      \"error\": \"sha256 mismatch: 'data/register.csv'\"\n    }\n  },\n  {\n    \"action\": \"receive\",\n    \"target\": \"field-notes-01\",\n    \"exit\": 0,\n    \"result\": {\n      \"receipt\": 3,\n      \"utc\": \"2026-12-03T18:41:31.931Z\",\n      \"decision\": \"accepted\",\n      \"reason\": [],\n      \"part\": {\n        \"group\": \"FIELD-84\",\n        \"ordinal\": 1,\n        \"total\": 2,\n        \"external\": \"DEPOSIT-17\",\n        \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\",\n        \"files\": 1,\n        \"octets\": 116\n      },\n      \"status\": {\n        \"sender\": \"Field Survey Office\",\n        \"group\": \"FIELD-84\",\n        \"state\": \"complete\",\n        \"total\": 2,\n        \"unknown_tail\": false,\n        \"received\": [\n          {\n            \"ordinal\": 1,\n            \"external\": \"DEPOSIT-17\",\n            \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\",\n            \"first_receipt\": 3\n          },\n          {\n            \"ordinal\": 2,\n            \"external\": \"DEPOSIT-17\",\n            \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n            \"first_receipt\": 1\n          }\n        ],\n        \"missing_ranges\": [],\n        \"conflict_receipts\": [],\n        \"receipt_count\": 3,\n        \"unresolved_conflict_receipts\": [],\n        \"settled_conflict_receipts\": [],\n        \"last_receipt\": 3,\n        \"last_settlement\": null\n      }\n    }\n  },\n  {\n    \"action\": \"receive\",\n    \"target\": \"conflicting-ordinal\",\n    \"exit\": 3,\n    \"result\": {\n      \"receipt\": 4,\n      \"utc\": \"2026-12-03T18:41:32.058Z\",\n      \"decision\": \"conflict\",\n      \"reason\": [\n        \"ordinal_external_identifier_changed\"\n      ],\n      \"part\": {\n        \"group\": \"FIELD-84\",\n        \"ordinal\": 2,\n        \"total\": null,\n        \"external\": \"DEPOSIT-19\",\n        \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n        \"files\": 1,\n        \"octets\": 93\n      },\n      \"status\": {\n        \"sender\": \"Field Survey Office\",\n        \"group\": \"FIELD-84\",\n        \"state\": \"needs_review\",\n        \"total\": 2,\n        \"unknown_tail\": false,\n        \"received\": [\n          {\n            \"ordinal\": 1,\n            \"external\": \"DEPOSIT-17\",\n            \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\",\n            \"first_receipt\": 3\n          },\n          {\n            \"ordinal\": 2,\n            \"external\": \"DEPOSIT-17\",\n            \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n            \"first_receipt\": 1\n          }\n        ],\n        \"missing_ranges\": [],\n        \"conflict_receipts\": [\n          4\n        ],\n        \"receipt_count\": 4,\n        \"unresolved_conflict_receipts\": [\n          4\n        ],\n        \"settled_conflict_receipts\": [],\n        \"last_receipt\": 4,\n        \"last_settlement\": null\n      }\n    }\n  },\n  {\n    \"action\": \"history\",\n    \"target\": \"FIELD-84\",\n    \"exit\": 0,\n    \"result\": {\n      \"sender\": \"Field Survey Office\",\n      \"group\": \"FIELD-84\",\n      \"state\": \"needs_review\",\n      \"total\": 2,\n      \"unknown_tail\": false,\n      \"received\": [\n        {\n          \"ordinal\": 1,\n          \"external\": \"DEPOSIT-17\",\n          \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\",\n          \"first_receipt\": 3\n        },\n        {\n          \"ordinal\": 2,\n          \"external\": \"DEPOSIT-17\",\n          \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n          \"first_receipt\": 1\n        }\n      ],\n      \"missing_ranges\": [],\n      \"conflict_receipts\": [\n        4\n      ],\n      \"receipt_count\": 4,\n      \"unresolved_conflict_receipts\": [\n        4\n      ],\n      \"settled_conflict_receipts\": [],\n      \"last_receipt\": 4,\n      \"last_settlement\": null,\n      \"events\": [\n        {\n          \"id\": 1,\n          \"utc\": \"2026-12-03T18:41:31.665Z\",\n          \"sender\": \"Field Survey Office\",\n          \"group_id\": \"FIELD-84\",\n          \"ordinal\": 2,\n          \"total\": null,\n          \"external\": \"DEPOSIT-17\",\n          \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n          \"files\": 1,\n          \"octets\": 93,\n          \"decision\": \"accepted\",\n          \"reason\": []\n        },\n        {\n          \"id\": 2,\n          \"utc\": \"2026-12-03T18:41:31.747Z\",\n          \"sender\": \"Field Survey Office\",\n          \"group_id\": \"FIELD-84\",\n          \"ordinal\": 2,\n          \"total\": null,\n          \"external\": \"DEPOSIT-17\",\n          \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n          \"files\": 1,\n          \"octets\": 93,\n          \"decision\": \"retransmission\",\n          \"reason\": []\n        },\n        {\n          \"id\": 3,\n          \"utc\": \"2026-12-03T18:41:31.931Z\",\n          \"sender\": \"Field Survey Office\",\n          \"group_id\": \"FIELD-84\",\n          \"ordinal\": 1,\n          \"total\": 2,\n          \"external\": \"DEPOSIT-17\",\n          \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\",\n          \"files\": 1,\n          \"octets\": 116,\n          \"decision\": \"accepted\",\n          \"reason\": []\n        },\n        {\n          \"id\": 4,\n          \"utc\": \"2026-12-03T18:41:32.058Z\",\n          \"sender\": \"Field Survey Office\",\n          \"group_id\": \"FIELD-84\",\n          \"ordinal\": 2,\n          \"total\": null,\n          \"external\": \"DEPOSIT-19\",\n          \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\",\n          \"files\": 1,\n          \"octets\": 93,\n          \"decision\": \"conflict\",\n          \"reason\": [\n            \"ordinal_external_identifier_changed\"\n          ]\n        }\n      ],\n      \"settlements\": []\n    }\n  }\n]\n"
+  },
+  {
+    "slot": "P05",
+    "command": [
+      "{python}",
+      "-B",
+      "operations_demo.py"
+    ],
+    "exit": 0,
+    "seconds": 1.22,
+    "output": "{\n  \"invalid\": {\n    \"error\": \"sha256 mismatch: 'data/register.csv'\"\n  },\n  \"pre_settlement_receipts\": [\n    {\n      \"id\": 1,\n      \"decision\": \"accepted\",\n      \"ordinal\": 2,\n      \"fingerprint\": \"a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894\"\n    },\n    {\n      \"id\": 2,\n      \"decision\": \"accepted\",\n      \"ordinal\": 1,\n      \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\"\n    },\n    {\n      \"id\": 3,\n      \"decision\": \"conflict\",\n      \"ordinal\": 1,\n      \"fingerprint\": \"2690c169e832d753bc0dd8934d5fea5aa3b9f9260d988274d858741774006eb0\"\n    },\n    {\n      \"id\": 4,\n      \"decision\": \"retransmission\",\n      \"ordinal\": 1,\n      \"fingerprint\": \"f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e\"\n    }\n  ],\n  \"export_while_held\": {\n    \"error\": \"closing export requires a complete group, current state needs_review\"\n  },\n  \"settlement\": {\n    \"id\": 1,\n    \"conflict_receipt\": 3,\n    \"utc\": \"2026-12-03T18:41:32.901Z\",\n    \"operator\": \"reading-room-desk\",\n    \"reason\": \"Case FN-141. Depositor verified original register; repackage was sent in error.\",\n    \"decision\": \"keep_original\"\n  },\n  \"retry\": \"already_settled\",\n  \"preserved_receipts\": 4,\n  \"unresolved_after\": [],\n  \"settled_after\": [\n    3\n  ],\n  \"inventory\": {\n    \"sender\": \"field-office\",\n    \"state_filter\": null,\n    \"counts\": {\n      \"complete\": 1,\n      \"incomplete\": 1,\n      \"unknown_total\": 0,\n      \"needs_review\": 0\n    },\n    \"groups\": [\n      {\n        \"group\": \"COAST-85\",\n        \"state\": \"incomplete\",\n        \"total\": 2,\n        \"unknown_tail\": false,\n        \"missing_ranges\": [\n          [\n            2,\n            2\n          ]\n        ],\n        \"unresolved_conflict_receipts\": [],\n        \"settled_conflict_receipts\": [],\n        \"receipt_count\": 1,\n        \"last_receipt\": 5,\n        \"last_settlement\": null,\n        \"received_count\": 1\n      },\n      {\n        \"group\": \"FIELD-84\",\n        \"state\": \"complete\",\n        \"total\": 2,\n        \"unknown_tail\": false,\n        \"missing_ranges\": [],\n        \"unresolved_conflict_receipts\": [],\n        \"settled_conflict_receipts\": [\n          3\n        ],\n        \"receipt_count\": 4,\n        \"last_receipt\": 4,\n        \"last_settlement\": 1,\n        \"received_count\": 2\n      }\n    ]\n  },\n  \"exported\": {\n    \"sender\": \"field-office\",\n    \"group\": \"FIELD-84\",\n    \"output\": \"FIELD-84-closing.json\",\n    \"sha256\": \"6363efc83e920d7dbe90dd55612f2caf98a8c9f25bdb9fea474e3c3c99caba7d\",\n    \"last_receipt\": 4,\n    \"last_settlement\": 1,\n    \"parts\": 2,\n    \"receipt_count\": 4\n  },\n  \"second_export_refused\": \"output already exists: 'FIELD-84-closing.json'\"\n}\n"
+  },
+  {
+    "slot": "P06",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 16.71,
+    "output": "test_corrupt_new_edition_publishes_nothing (test_edition.EditionTests.test_corrupt_new_edition_publishes_nothing) ... ok\ntest_insert_at_three_requires_four_sheets (test_edition.EditionTests.test_insert_at_three_requires_four_sheets) ... ok\ntest_last_signature_added_and_removed (test_edition.EditionTests.test_last_signature_added_and_removed) ... ok\ntest_metadata_only_different_source_same_paper (test_edition.EditionTests.test_metadata_only_different_source_same_paper) ... ok\ntest_new_dimensions_or_capacity_requires_full_rebuild (test_edition.EditionTests.test_new_dimensions_or_capacity_requires_full_rebuild) ... ok\ntest_one_edited_page_and_full_original_faces (test_edition.EditionTests.test_one_edited_page_and_full_original_faces) ... ok\ntest_print_flags_and_widgets_against_independent_print_renderer (test_edition.EditionTests.test_print_flags_and_widgets_against_independent_print_renderer) ... ok\ntest_all_448_positions_and_multi_signature_call (test_recall.RecallTests.test_all_448_positions_and_multi_signature_call) ... ok\ntest_empty_streams_and_ending_policies (test_recall.RecallTests.test_empty_streams_and_ending_policies) ... ok\ntest_file_errors_and_no_overwrite (test_recall.RecallTests.test_file_errors_and_no_overwrite) ... ok\ntest_invalid_ranges_and_damaged_artifacts (test_recall.RecallTests.test_invalid_ranges_and_damaged_artifacts) ... ok\ntest_multi_page_ticket (test_recall.RecallTests.test_multi_page_ticket) ... ok\ntest_pair_order_and_duplex_extraction (test_recall.RecallTests.test_pair_order_and_duplex_extraction) ... ok\ntest_rotated_cropped_page (test_recall.RecallTests.test_rotated_cropped_page) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 16.403s\n\nOK\n"
+  },
+  {
+    "slot": "P06",
+    "command": [
+      "{python}",
+      "-B",
+      "recall.py",
+      "recall",
+      "demo/run",
+      "--pages",
+      "1,2,8,13,2",
+      "--source",
+      "demo/field-ledger.pdf",
+      "--out",
+      "{scratch}/faces"
+    ],
+    "exit": 0,
+    "seconds": 0.23,
+    "output": "2 of 4 sheets -> /tmp/p06-verification-o_64xzes/scratch/faces/repair.pdf\n"
+  },
+  {
+    "slot": "P07",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 0.74,
+    "output": "test_accounting (test_fallout.LedgerTest.test_accounting) ... ok\ntest_changed_plural (test_fallout.LedgerTest.test_changed_plural) ... ok\ntest_cli (test_fallout.LedgerTest.test_cli) ... ok\ntest_collision_with_exact (test_fallout.LedgerTest.test_collision_with_exact) ... ok\ntest_domain_isolation (test_fallout.LedgerTest.test_domain_isolation) ... ok\ntest_duplicate_key_and_invalid_syntax (test_fallout.LedgerTest.test_duplicate_key_and_invalid_syntax) ... ok\ntest_duplicate_slot_matches_review_line (test_fallout.LedgerTest.test_duplicate_slot_matches_review_line) ... ok\ntest_first_plural_empty (test_fallout.LedgerTest.test_first_plural_empty) ... ok\ntest_hello (test_fallout.LedgerTest.test_hello) ... ok\ntest_missing_entry_has_no_po_evidence (test_fallout.LedgerTest.test_missing_entry_has_no_po_evidence) ... ok\ntest_missing_locale (test_fallout.LedgerTest.test_missing_locale) ... ok\ntest_obsolete (test_fallout.LedgerTest.test_obsolete) ... ok\ntest_plural_provenance (test_fallout.LedgerTest.test_plural_provenance) ... ok\ntest_raw_slot_validation (test_fallout.LedgerTest.test_raw_slot_validation) ... ok\ntest_split_claim (test_fallout.LedgerTest.test_split_claim) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.622s\n\nOK\n"
+  },
+  {
+    "slot": "P07",
+    "command": [
+      "{python}",
+      "-B",
+      "fallout.py",
+      "demo/hello/2.10",
+      "demo/hello/2.12.1",
+      "--gate",
+      "report"
+    ],
+    "exit": 0,
+    "seconds": 0.08,
+    "output": "domain\tlocale\tregression\tdebt\tunlinked_gap\trestored\tretained\tunlinked_ready\tstale_compiled\nhello\tfr\t4\t0\t26\t2\t14\t0\t0\nLOSS hello/fr fr.po:134 [null, \"%s: option '%s%s' doesn't allow an argument\\n\", null] fuzzy (previous)\nLOSS hello/fr fr.po:122 [null, \"%s: option '%s%s' is ambiguous; possibilities:\", null] fuzzy (previous)\nLOSS hello/fr fr.po:140 [null, \"%s: option '%s%s' requires an argument\\n\", null] fuzzy (previous)\nLOSS hello/fr fr.po:128 [null, \"%s: unrecognized option '%s%s'\\n\", null] fuzzy (previous)\n"
+  },
+  {
+    "slot": "P08",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 0.32,
+    "output": "test_absent_mapping_property_is_unmapped (test_ripple.RippleTests.test_absent_mapping_property_is_unmapped) ... ok\ntest_declared_missing_input_and_replaceable_report (test_ripple.RippleTests.test_declared_missing_input_and_replaceable_report) ... ok\ntest_duplicate_primary_key_and_foreign_target (test_ripple.RippleTests.test_duplicate_primary_key_and_foreign_target) ... ok\ntest_each_declared_input_in_both_snapshots_is_protected (test_ripple.RippleTests.test_each_declared_input_in_both_snapshots_is_protected) ... ok\ntest_equal_count_replacement (test_ripple.RippleTests.test_equal_count_replacement) ... ok\ntest_every_trace_resolves_to_reported_source_lines (test_ripple.RippleTests.test_every_trace_resolves_to_reported_source_lines) ... ok\ntest_example_replays (test_ripple.RippleTests.test_example_replays) ... ok\ntest_foreign_key_integrity_fails_atomically (test_ripple.RippleTests.test_foreign_key_integrity_fails_atomically) ... ok\ntest_input_output_collision (test_ripple.RippleTests.test_input_output_collision) ... ok\ntest_local_change_with_identical_external_identity (test_ripple.RippleTests.test_local_change_with_identical_external_identity) ... ok\ntest_multivalued_local_relation (test_ripple.RippleTests.test_multivalued_local_relation) ... ok\ntest_output_failure_leaves_no_staged_file (test_ripple.RippleTests.test_output_failure_leaves_no_staged_file) ... ok\ntest_reordered_rows_and_columns (test_ripple.RippleTests.test_reordered_rows_and_columns) ... ok\ntest_same_snapshot (test_ripple.RippleTests.test_same_snapshot) ... ok\ntest_transition_types (test_ripple.RippleTests.test_transition_types) ... ok\ntest_unresolved_to_unresolved_preserves_all_evidence (test_ripple.RippleTests.test_unresolved_to_unresolved_preserves_all_evidence) ... ok\ntest_wrong_ontology_and_resource (test_ripple.RippleTests.test_wrong_ontology_and_resource) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.187s\n\nOK\n"
+  },
+  {
+    "slot": "P08",
+    "command": [
+      "{python}",
+      "-B",
+      "ripple.py",
+      "demo/before/wordlist.json",
+      "demo/after/wordlist.json",
+      "-o",
+      "{scratch}/audit.json"
+    ],
+    "exit": 0,
+    "seconds": 0.07,
+    "output": "{\"mapping_changes\": 7, \"affected_form_ids\": 11, \"changed_cells\": 10, \"review_items\": 8}\n"
+  },
+  {
+    "slot": "P09",
+    "command": [
+      "node",
+      "tests/rules.js",
+      "--variants"
+    ],
+    "exit": 0,
+    "seconds": 0.14,
+    "output": "reachable 3x3 states: 199\nneedle\tH\t11\tactual\t8\t轴 B3 → B4\nneedle\tH\t10\thypothetical\t8\t放 D1–E1 / 放 A5–B5 / 轴 B3 → B4 / 轴 D4 → D3\nneedle\tH\t01\thypothetical\t3\t—\nneedle\tH\t00\thypothetical\t3\t放 A5–B5\nreserve\tH\t11\tactual\t7\t放 B3–C3\nreserve\tH\t10\thypothetical\t7\t放 B3–C3\nreserve\tH\t01\thypothetical\t2\t—\nreserve\tH\t00\thypothetical\t2\t放 B3–C3\nlast\tH\t11\thypothetical\t6\t—\nlast\tH\t10\tactual\t6\t轴 E3 → E2 / 轴 E3 → E4\nlast\tH\t01\thypothetical\t0\t—\nlast\tH\t00\thypothetical\t0\t—\nneedle after B3-B4\tV\t11\thypothetical\t8\t—\nneedle after B3-B4\tV\t10\thypothetical\t2\t—\nneedle after B3-B4\tV\t01\tactual\t8\t—\nneedle after B3-B4\tV\t00\thypothetical\t2\t—\n✔ known answers on 3 by 2 and 2 by 2; terminal includes pivots (3.263995ms)\n✔ pivot spends only mover's pin, leaves other endpoint free and preserves ownership (1.023411ms)\n✔ independent exhaustive minimax reproduces all curated winning sets (17.51521ms)\n✔ every reachable 3x3 position agrees with independent legality and successor states (6.196138ms)\n✔ bounded analysis never relabels a partial search as a proof (3.382074ms)\n✔ portable record reconstructs all five moves and rejects corrupted/extra/oversize records (1.119643ms)\n✔ the stage field must be a supported string, including for zero moves (0.660501ms)\n✔ twelve curated and four replay resource variants agree with the independent solver (21.089977ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 61.692525\n"
+  },
+  {
+    "slot": "P09",
+    "command": [
+      "{python}",
+      "-B",
+      "tests/browser.py"
+    ],
+    "exit": 0,
+    "seconds": 6.14,
+    "output": "PASS: one-activation rules, mobile anchor/cost/cancel, active-game malformed-stage rejection, four exact scenarios per layout, current/replay analysis.\nPASS: desktop keyboard + pointer finish, exact/heuristic hints, reload, invalid/imported replay, mobile tap-only pivot, no horizontal overflow, no desktop JS errors.\n"
+  },
+  {
+    "slot": "P10",
+    "command": [
+      "{python}",
+      "-B",
+      "tests/check.py"
+    ],
+    "exit": 0,
+    "seconds": 4.82,
+    "output": "test_contact_reversal (__main__.Suite.test_contact_reversal) ... ok\ntest_edited_and_silent_score_sheets (__main__.Suite.test_edited_and_silent_score_sheets) ... ok\ntest_empty_horizontal_and_endstop (__main__.Suite.test_empty_horizontal_and_endstop) ... ok\ntest_flat_score_normal_entry_and_existing_directory (__main__.Suite.test_flat_score_normal_entry_and_existing_directory) ... ok\ntest_invalid_ledger_reports_row (__main__.Suite.test_invalid_ledger_reports_row) ... ok\ntest_memory_pair (__main__.Suite.test_memory_pair) ... ok\ntest_released_pcm_and_reperformance (__main__.Suite.test_released_pcm_and_reperformance) ... ok\ntest_stems_carry_contact_classes_and_sum_to_master (__main__.Suite.test_stems_carry_contact_classes_and_sum_to_master) ... ok\ntest_wrong_types_and_nonfinite (__main__.Suite.test_wrong_types_and_nonfinite) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 3.624s\n\nOK\n"
+  },
+  {
+    "slot": "P11",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 1.99,
+    "output": "test_certificates_and_search_limit (test_foley.Planner.test_certificates_and_search_limit) ... ok\ntest_miniatures_against_enumeration (test_foley.Planner.test_miniatures_against_enumeration) ... ok\ntest_original_and_room_to_reach (test_foley.Planner.test_original_and_room_to_reach) ... ok\ntest_score_errors (test_foley.Planner.test_score_errors) ... ok\ntest_time_window_changes (test_foley.Planner.test_time_window_changes) ... ok\ntest_cli_failures (test_foley.Publication.test_cli_failures) ... ok\ntest_interrupted_output_and_existing_edition (test_foley.Publication.test_interrupted_output_and_existing_edition) ... ok\ntest_recording_and_motif (test_foley.Publication.test_recording_and_motif) ... ok\ntest_review_print_case (test_foley.Publication.test_review_print_case) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.311s\n\nOK\n"
+  },
+  {
+    "slot": "P11",
+    "command": [
+      "{python}",
+      "-B",
+      "foley.py",
+      "scores/night.json",
+      "--out",
+      "{scratch}/rehearsal"
+    ],
+    "exit": 0,
+    "seconds": 1.74,
+    "output": "{\n  \"status\": \"feasible\",\n  \"tick_ms\": 250,\n  \"schedule\": [\n    {\n      \"id\": \"01\",\n      \"prop\": \"rice\",\n      \"hand\": \"L\",\n      \"take\": 500,\n      \"hit\": 1000,\n      \"stop\": 5500,\n      \"free\": 6000\n    },\n    {\n      \"id\": \"02\",\n      \"prop\": \"comb\",\n      \"hand\": \"R\",\n      \"take\": 3000,\n      \"hit\": 3500,\n      \"stop\": 5500,\n      \"free\": 5750\n    },\n    {\n      \"id\": \"03\",\n      \"prop\": \"cloth\",\n      \"hand\": \"R\",\n      \"take\": 5750,\n      \"hit\": 6250,\n      \"stop\": 7250,\n      \"free\": 7500\n    },\n    {\n      \"id\": \"04\",\n      \"prop\": \"book\",\n      \"hand\": \"L\",\n      \"take\": 8250,\n      \"hit\": 8500,\n      \"stop\": 10000,\n      \"free\": 10250\n    },\n    {\n      \"id\": \"05\",\n      \"prop\": \"comb\",\n      \"hand\": \"L\",\n      \"take\": 11500,\n      \"hit\": 12000,\n      \"stop\": 13250,\n      \"free\": 13500\n    },\n    {\n      \"id\": \"06\",\n      \"prop\": \"cloth\",\n      \"hand\": \"R\",\n      \"take\": 15250,\n      \"hit\": 15750,\n      \"stop\": 17750,\n      \"free\": 18000\n    },\n    {\n      \"id\": \"07\",\n      \"prop\": \"book\",\n      \"hand\": \"L\",\n      \"take\": 18000,\n      \"hit\": 18250,\n      \"stop\": 19750,\n      \"free\": 20000\n    },\n    {\n      \"id\": \"08\",\n      \"prop\": \"paper\",\n      \"hand\": \"LR\",\n      \"take\": 21250,\n      \"hit\": 22000,\n      \"stop\": 24500,\n      \"free\": 25000\n    },\n    {\n      \"id\": \"09\",\n      \"prop\": \"paper\",\n      \"hand\": \"LR\",\n      \"take\": 26250,\n      \"hit\": 27000,\n      \"stop\": 29250,\n      \"free\": 29750\n    },\n    {\n      \"id\": \"10\",\n      \"prop\": \"mug\",\n      \"hand\": \"R\",\n      \"take\": 29750,\n      \"hit\": 30250,\n      \"stop\": 31500,\n      \"free\": 32000\n    },\n    {\n      \"id\": \"11\",\n      \"prop\": \"cloth\",\n      \"hand\": \"R\",\n      \"take\": 32000,\n      \"hit\": 32500,\n      \"stop\": 34250,\n      \"free\": 34500\n    },\n    {\n      \"id\": \"12\",\n      \"prop\": \"paper\",\n      \"hand\": \"LR\",\n      \"take\": 35000,\n      \"hit\": 35750,\n      \"stop\": 38250,\n      \"free\": 38750\n    },\n    {\n      \"id\": \"13\",\n      \"prop\": \"cloth\",\n      \"hand\": \"R\",\n      \"take\": 38750,\n      \"hit\": 39250,\n      \"stop\": 41000,\n      \"free\": 41250\n    },\n    {\n      \"id\": \"14\",\n      \"prop\": \"comb\",\n      \"hand\": \"L\",\n      \"take\": 41250,\n      \"hit\": 41750,\n      \"stop\": 42500,\n      \"free\": 42750\n    },\n    {\n      \"id\": \"15\",\n      \"prop\": \"mug\",\n      \"hand\": \"R\",\n      \"take\": 46250,\n      \"hit\": 46750,\n      \"stop\": 48750,\n      \"free\": 49250\n    },\n    {\n      \"id\": \"16\",\n      \"prop\": \"rice\",\n      \"hand\": \"L\",\n      \"take\": 48750,\n      \"hit\": 49250,\n      \"stop\": 53500,\n      \"free\": 54000\n    },\n    {\n      \"id\": \"17\",\n      \"prop\": \"comb\",\n      \"hand\": \"R\",\n      \"take\": 51750,\n      \"hit\": 52250,\n      \"stop\": 54000,\n      \"free\": 54250\n    },\n    {\n      \"id\": \"18\",\n      \"prop\": \"book\",\n      \"hand\": \"L\",\n      \"take\": 56000,\n      \"hit\": 56250,\n      \"stop\": 57500,\n      \"free\": 57750\n    }\n  ],\n  \"visited\": 18,\n  \"rehearsal\": {\n    \"reach_ms_per_cell\": 0,\n    \"transitions\": [\n      {\n        \"hand\": \"L\",\n        \"previous\": \"01\",\n        \"cue\": \"04\",\n        \"origin\": \"A\",\n        \"destination\": \"B\",\n        \"freed\": 6000,\n        \"take\": 8250,\n        \"hit\": 8500,\n        \"cells\": 1,\n        \"setup\": 250,\n        \"gap\": 2250,\n        \"required\": 0,\n        \"spare\": 2250\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"04\",\n        \"cue\": \"05\",\n        \"origin\": \"B\",\n        \"destination\": \"C\",\n        \"freed\": 10250,\n        \"take\": 11500,\n        \"hit\": 12000,\n        \"cells\": 2,\n        \"setup\": 500,\n        \"gap\": 1250,\n        \"required\": 0,\n        \"spare\": 1250\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"05\",\n        \"cue\": \"07\",\n        \"origin\": \"C\",\n        \"destination\": \"B\",\n        \"freed\": 13500,\n        \"take\": 18000,\n        \"hit\": 18250,\n        \"cells\": 2,\n        \"setup\": 250,\n        \"gap\": 4500,\n        \"required\": 0,\n        \"spare\": 4500\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"07\",\n        \"cue\": \"08\",\n        \"origin\": \"B\",\n        \"destination\": \"D\",\n        \"freed\": 20000,\n        \"take\": 21250,\n        \"hit\": 22000,\n        \"cells\": 1,\n        \"setup\": 750,\n        \"gap\": 1250,\n        \"required\": 0,\n        \"spare\": 1250\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"08\",\n        \"cue\": \"09\",\n        \"origin\": \"D\",\n        \"destination\": \"D\",\n        \"freed\": 25000,\n        \"take\": 26250,\n        \"hit\": 27000,\n        \"cells\": 0,\n        \"setup\": 750,\n        \"gap\": 1250,\n        \"required\": 0,\n        \"spare\": 1250\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"09\",\n        \"cue\": \"12\",\n        \"origin\": \"D\",\n        \"destination\": \"D\",\n        \"freed\": 29750,\n        \"take\": 35000,\n        \"hit\": 35750,\n        \"cells\": 0,\n        \"setup\": 750,\n        \"gap\": 5250,\n        \"required\": 0,\n        \"spare\": 5250\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"12\",\n        \"cue\": \"14\",\n        \"origin\": \"D\",\n        \"destination\": \"C\",\n        \"freed\": 38750,\n        \"take\": 41250,\n        \"hit\": 41750,\n        \"cells\": 1,\n        \"setup\": 500,\n        \"gap\": 2500,\n        \"required\": 0,\n        \"spare\": 2500\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"14\",\n        \"cue\": \"16\",\n        \"origin\": \"C\",\n        \"destination\": \"A\",\n        \"freed\": 42750,\n        \"take\": 48750,\n        \"hit\": 49250,\n        \"cells\": 1,\n        \"setup\": 500,\n        \"gap\": 6000,\n        \"required\": 0,\n        \"spare\": 6000\n      },\n      {\n        \"hand\": \"L\",\n        \"previous\": \"16\",\n        \"cue\": \"18\",\n        \"origin\": \"A\",\n        \"destination\": \"B\",\n        \"freed\": 54000,\n        \"take\": 56000,\n        \"hit\": 56250,\n        \"cells\": 1,\n        \"setup\": 250,\n        \"gap\": 2000,\n        \"required\": 0,\n        \"spare\": 2000\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"02\",\n        \"cue\": \"03\",\n        \"origin\": \"C\",\n        \"destination\": \"F\",\n        \"freed\": 5750,\n        \"take\": 5750,\n        \"hit\": 6250,\n        \"cells\": 2,\n        \"setup\": 500,\n        \"gap\": 0,\n        \"required\": 0,\n        \"spare\": 0\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"03\",\n        \"cue\": \"06\",\n        \"origin\": \"F\",\n        \"destination\": \"F\",\n        \"freed\": 7500,\n        \"take\": 15250,\n        \"hit\": 15750,\n        \"cells\": 0,\n        \"setup\": 500,\n        \"gap\": 7750,\n        \"required\": 0,\n        \"spare\": 7750\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"06\",\n        \"cue\": \"08\",\n        \"origin\": \"F\",\n        \"destination\": \"D\",\n        \"freed\": 18000,\n        \"take\": 21250,\n        \"hit\": 22000,\n        \"cells\": 1,\n        \"setup\": 750,\n        \"gap\": 3250,\n        \"required\": 0,\n        \"spare\": 3250\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"08\",\n        \"cue\": \"09\",\n        \"origin\": \"D\",\n        \"destination\": \"D\",\n        \"freed\": 25000,\n        \"take\": 26250,\n        \"hit\": 27000,\n        \"cells\": 0,\n        \"setup\": 750,\n        \"gap\": 1250,\n        \"required\": 0,\n        \"spare\": 1250\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"09\",\n        \"cue\": \"10\",\n        \"origin\": \"D\",\n        \"destination\": \"E\",\n        \"freed\": 29750,\n        \"take\": 29750,\n        \"hit\": 30250,\n        \"cells\": 2,\n        \"setup\": 500,\n        \"gap\": 0,\n        \"required\": 0,\n        \"spare\": 0\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"10\",\n        \"cue\": \"11\",\n        \"origin\": \"E\",\n        \"destination\": \"F\",\n        \"freed\": 32000,\n        \"take\": 32000,\n        \"hit\": 32500,\n        \"cells\": 1,\n        \"setup\": 500,\n        \"gap\": 0,\n        \"required\": 0,\n        \"spare\": 0\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"11\",\n        \"cue\": \"12\",\n        \"origin\": \"F\",\n        \"destination\": \"D\",\n        \"freed\": 34500,\n        \"take\": 35000,\n        \"hit\": 35750,\n        \"cells\": 1,\n        \"setup\": 750,\n        \"gap\": 500,\n        \"required\": 0,\n        \"spare\": 500\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"12\",\n        \"cue\": \"13\",\n        \"origin\": \"D\",\n        \"destination\": \"F\",\n        \"freed\": 38750,\n        \"take\": 38750,\n        \"hit\": 39250,\n        \"cells\": 1,\n        \"setup\": 500,\n        \"gap\": 0,\n        \"required\": 0,\n        \"spare\": 0\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"13\",\n        \"cue\": \"15\",\n        \"origin\": \"F\",\n        \"destination\": \"E\",\n        \"freed\": 41250,\n        \"take\": 46250,\n        \"hit\": 46750,\n        \"cells\": 1,\n        \"setup\": 500,\n        \"gap\": 5000,\n        \"required\": 0,\n        \"spare\": 5000\n      },\n      {\n        \"hand\": \"R\",\n        \"previous\": \"15\",\n        \"cue\": \"17\",\n        \"origin\": \"E\",\n        \"destination\": \"C\",\n        \"freed\": 49250,\n        \"take\": 51750,\n        \"hit\": 52250,\n        \"cells\": 1,\n        \"setup\": 500,\n        \"gap\": 2500,\n        \"required\": 0,\n        \"spare\": 2500\n      }\n    ],\n    \"fixed_neighbour_windows\": {\n      \"10\": {\n        \"window\": [\n          29750,\n          30500\n        ],\n        \"target\": 29750,\n        \"playable\": [\n          30250\n        ]\n      }\n    }\n  }\n}\n"
+  },
+  {
+    "slot": "P11",
+    "command": [
+      "{python}",
+      "-B",
+      "verify_edition.py"
+    ],
+    "exit": 0,
+    "seconds": 6.82,
+    "output": "{\n  \"replay_bytes\": {\n    \"plan.json\": \"a3a03bc0274b3da4c66c5d21be225f10b5b3f4a080b0679fbabd54b3d3eee965\",\n    \"rehearsal.wav\": \"04caa7ed1aa931210b64574a37e076ffea4c647cf7bab2950228290eb7c3f847\",\n    \"schedule.csv\": \"3e5b217a4e16543c650c6497da6e18a52cdb956ec52f83ca03781950e4e2c8e1\",\n    \"score.pdf\": \"c88b14a397709aeb75bace23df7d3c92e141b7b1321d347c9eb94296205bf369\"\n  },\n  \"seated_decoded_pcm\": \"SHA256=9958bff73e2ba66847fbb5ce37b923febec0d7d0b1c247d9da113be744783085\",\n  \"long_regression\": {\n    \"strokes\": 44,\n    \"last_offset\": \"1.419\",\n    \"last_section\": \"Turn the paper 59000\",\n    \"pages\": 3\n  },\n  \"refused_export_exit\": 1,\n  \"existing_audio_after_refusal\": \"prior take\",\n  \"edited_bell_ms\": 31250\n}\n"
+  },
+  {
+    "slot": "P12",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 6.21,
+    "output": "test_cli_from_blank_save_reopen_and_failure_atomicity (test_braid.DeskTests.test_cli_from_blank_save_reopen_and_failure_atomicity) ... ok\ntest_core_is_irreducible (test_braid.DeskTests.test_core_is_irreducible) ... ok\ntest_exact_solver_against_81_manual_candidate_products_per_letter (test_braid.DeskTests.test_exact_solver_against_81_manual_candidate_products_per_letter) ... ok\ntest_no_repeated_line_even_with_two_images (test_braid.DeskTests.test_no_repeated_line_even_with_two_images) ... ok\ntest_nonlocal_repair_and_ties (test_braid.DeskTests.test_nonlocal_repair_and_ties) ... ok\ntest_three_works (test_braid.DeskTests.test_three_works) ... ok\ntest_unicode_invalid_and_search_limit (test_braid.DeskTests.test_unicode_invalid_and_search_limit) ... ok\ntest_all_three_keeping_explanations_and_true_uniqueness (test_rehearsal.RehearsalTests.test_all_three_keeping_explanations_and_true_uniqueness) ... ok\ntest_end_to_end_locked_alternate_print_and_atomic_failures (test_rehearsal.RehearsalTests.test_end_to_end_locked_alternate_print_and_atomic_failures) ... ok\ntest_ties_truncated_honestly_and_noop (test_rehearsal.RehearsalTests.test_ties_truncated_honestly_and_noop) ... ok\ntest_hand_edited_input_rejected_without_mutating_any_edition (test_revision.RevisionTests.test_hand_edited_input_rejected_without_mutating_any_edition) ... ok\ntest_key_identity_and_valid_internal_spaces (test_revision.RevisionTests.test_key_identity_and_valid_internal_spaces) ... ok\ntest_separators_rejected_in_all_single_line_fields (test_revision.RevisionTests.test_separators_rejected_in_all_single_line_fields) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 5.990s\n\nOK\n"
+  },
+  {
+    "slot": "P12",
+    "command": [
+      "{python}",
+      "-B",
+      "replay.py",
+      "{scratch}/letters"
+    ],
+    "exit": 0,
+    "seconds": 1.89,
+    "output": "Three original letters, a revised edition, conflict and 11 CLI actions saved in /tmp/p12-verification-zdbyu7oa/scratch/letters\n"
+  },
+  {
+    "slot": "P12",
+    "command": [
+      "{python}",
+      "-B",
+      "replay_rehearsal.py",
+      "{scratch}/new-edition"
+    ],
+    "exit": 0,
+    "seconds": 0.73,
+    "output": "两种同成本改法。已选第二种；旧稿保留。/tmp/p12-verification-zdbyu7oa/scratch/new-edition/comparison.png\n"
+  },
+  {
+    "slot": "P13",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 1.89,
+    "output": "test_all_small_transitions_and_chmutov (test_journal.JournalTests.test_all_small_transitions_and_chmutov) ... ok\ntest_file_flow_and_malformed (test_journal.JournalTests.test_file_flow_and_malformed) ... ok\ntest_forged_plausible_result_with_recomputed_hashes (test_journal.JournalTests.test_forged_plausible_result_with_recomputed_hashes) ... ok\ntest_independent_verifier_and_direct_cli (test_journal.JournalTests.test_independent_verifier_and_direct_cli) ... ok\ntest_operation_identity (test_journal.JournalTests.test_operation_identity) ... ok\ntest_provenance_split_empty_and_survivor (test_journal.JournalTests.test_provenance_split_empty_and_survivor) ... ok\ntest_reopen_original_default_reports (test_journal.JournalTests.test_reopen_original_default_reports) ... ok\ntest_reviewers_four_disc_chain_and_repeated_edge (test_journal.JournalTests.test_reviewers_four_disc_chain_and_repeated_edge) ... ok\ntest_all_labeled_rotations (test_ribbon.Enumeration.test_all_labeled_rotations) ... ok\ntest_bad_data (test_ribbon.Examples.test_bad_data) ... ok\ntest_cli (test_ribbon.Examples.test_cli) ... ok\ntest_domains (test_ribbon.Examples.test_domains) ... ok\ntest_external_doctests (test_ribbon.Examples.test_external_doctests) ... ok\ntest_two_bouquets (test_ribbon.Examples.test_two_bouquets) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.737s\n\nOK\n"
+  },
+  {
+    "slot": "P13",
+    "command": [
+      "{python}",
+      "-B",
+      "demo.py"
+    ],
+    "exit": 0,
+    "seconds": 0.58,
+    "output": "同一对环的两种穿线\ninterlaced V=1 E=2 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1 面轨道 [['A', 'b', 'a', 'B']]\nunlinked V=1 E=2 F=3 C=1 chi_ribbon=-1 chi_capped=2 genus_sum=0 面轨道 [['A'], ['B'], ['a', 'b']]\n\n具名手术\ncontract sage-theta two · 删除半边 ['3', '4']\n  {'left': ['1', '3', '5'], 'right': ['2', '4', '6']} → {'left': ['1', '6', '2', '5']}\n  V=2 E=3 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1 → V=1 E=2 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1\ncontract interlaced meridian · 删除半边 ['a', 'A']\n  {'hub': ['A', 'B', 'a', 'b']} → {'hub': ['b'], 'hub/split': ['B']}\n  V=1 E=2 F=1 C=1 chi_ribbon=-1 chi_capped=0 genus_sum=1 → V=2 E=1 F=1 C=1 chi_ribbon=1 chi_capped=2 genus_sum=0\ndelete disjoint bridge · 删除半边 ['p', 'q']\n  {'west': ['p'], 'east': ['q']} → {'west': [], 'east': []}\n  V=4 E=3 F=3 C=3 chi_ribbon=1 chi_capped=4 genus_sum=1 → V=4 E=2 F=4 C=4 chi_ribbon=2 chi_capped=6 genus_sum=1\n\n双对偶顶点对应 {'west': 'face/p', 'east': 'face/q', 'atoll': 'atoll', 'hub': 'face/A'} 原名半边逐项后继对 {'A': ['B', 'B'], 'B': ['a', 'a'], 'a': ['b', 'b'], 'b': ['A', 'A'], 'p': ['p', 'p'], 'q': ['q', 'q']}\n\n错误输入 2 ribbon: edge 'crossing': dart 'z' is absent from vertices\n\n三步手术记录 · 复核磁盘文件\n操作 [{'edge': 'meridian', 'op': 'contract'}, {'edge': 'longitude', 'op': 'delete'}, {'op': 'dual'}]\n记录 SHA-256 ea403f8cee8d59fbb9beed3cc0e159a5c4a49c035d2a28813dad0a14405cbac0\n  1 {'edge': 'meridian', 'op': 'contract'} V=5 E=2 F=3 C=3 chi_ribbon=3 chi_capped=6 genus_sum=0\n  2 {'edge': 'longitude', 'op': 'delete'} V=5 E=1 F=4 C=4 chi_ribbon=4 chi_capped=8 genus_sum=0\n  3 {'op': 'dual'} V=4 E=1 F=5 C=4 chi_ribbon=3 chi_capped=8 genus_sum=0\n半边 p 的去向 {'final_vertex': 'face/p', 'source_vertex': 'west'}\n半边 B 的去向 {'edge': 'longitude', 'last_vertex': 'hub/split', 'removed_at': 2, 'source_vertex': 'hub'}\n分裂来源 {'from': 'A', 'interior': ['B'], 'kind': 'split-interval', 'parents': ['hub'], 'to': 'a'}\n孤点来源 {'isolated': True, 'original_vertices': ['atoll']}\n错误计划 2 journal: external operation plan mismatch\n"
+  },
+  {
+    "slot": "P13",
+    "command": [
+      "{python}",
+      "-B",
+      "ribbon.py",
+      "verify",
+      "evidence/itinerary.json",
+      "--source",
+      "examples/disjoint.json",
+      "--plan",
+      "examples/itinerary.json"
+    ],
+    "exit": 0,
+    "seconds": 0.07,
+    "output": "{\n  \"journal_sha256\": \"ea403f8cee8d59fbb9beed3cc0e159a5c4a49c035d2a28813dad0a14405cbac0\",\n  \"operations\": [\n    {\n      \"edge\": \"meridian\",\n      \"op\": \"contract\"\n    },\n    {\n      \"edge\": \"longitude\",\n      \"op\": \"delete\"\n    },\n    {\n      \"op\": \"dual\"\n    }\n  ],\n  \"plan_sha256\": \"0656af01f99bc65f7365d64706f22e191037c0f3fa97ba867c840270cf6a1c49\",\n  \"result_sha256\": \"d1c9f1fa388b609a0b0a4dd75369fceb298dbc4dd2b0fe3eb895ff6b26fe9bbd\",\n  \"source_sha256\": \"e63ee3dfe2f772dee1634ae94b70d0adb421ea3c547d71d52518542dbab36bf3\",\n  \"verified\": true\n}\n"
+  },
+  {
+    "slot": "P14",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 0.31,
+    "output": "test_branch_order_and_missing_propagation (test_grove.GroveTests.test_branch_order_and_missing_propagation) ... ok\ntest_cli_paths_and_exit_status (test_grove.GroveTests.test_cli_paths_and_exit_status) ... ok\ntest_closure_and_sparse_high_rank (test_grove.GroveTests.test_closure_and_sparse_high_rank) ... ok\ntest_distinct_subtrees_independent_of_sharing (test_grove.GroveTests.test_distinct_subtrees_independent_of_sharing) ... ok\ntest_errors (test_grove.GroveTests.test_errors) ... ok\ntest_implicit_trap_without_nontrap_pairs_and_enormous_unused_rank (test_grove.GroveTests.test_implicit_trap_without_nontrap_pairs_and_enormous_unused_rank) ... ok\ntest_no_ground_terms (test_grove.GroveTests.test_no_ground_terms) ... ok\ntest_only_constants (test_grove.GroveTests.test_only_constants) ... ok\ntest_renaming_and_unproductive_loop (test_grove.GroveTests.test_renaming_and_unproductive_loop) ... ok\ntest_repeated_children_are_counted (test_grove.GroveTests.test_repeated_children_are_counted) ... ok\ntest_saturated_total_high_rank (test_grove.GroveTests.test_saturated_total_high_rank) ... ok\ntest_size_beats_height (test_grove.GroveTests.test_size_beats_height) ... ok\ntest_tampering (test_grove.GroveTests.test_tampering) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.206s\n\nOK\n"
+  },
+  {
+    "slot": "P14",
+    "command": [
+      "{python}",
+      "-B",
+      "grove.py",
+      "replay",
+      "examples/assignment.json",
+      "examples/assignment-report.json"
+    ],
+    "exit": 0,
+    "seconds": 0.04,
+    "output": "{\n  \"verified\": \"distinguishing run\",\n  \"accepted_by\": \"right\",\n  \"node_count\": 4,\n  \"edge_height\": 2,\n  \"distinct_subtrees\": 4\n}\n"
+  },
+  {
+    "slot": "P14",
+    "command": [
+      "{python}",
+      "-B",
+      "review_cases.py"
+    ],
+    "exit": 0,
+    "seconds": 0.49,
+    "output": "{\n  \"compare-budget-exhausted\": {\n    \"status\": 3,\n    \"stderr\": \"inconclusive: transition work limit reached; increase --budget and retry\"\n  },\n  \"replay-budget-exhausted\": {\n    \"status\": 3,\n    \"stderr\": \"inconclusive: transition work limit reached; increase --budget and retry\"\n  },\n  \"sparse-equivalent\": {\n    \"compare\": {\n      \"equivalent\": true,\n      \"metric\": \"unfolded-nodes\",\n      \"transition_work\": 2,\n      \"settled_pairs\": 3,\n      \"double_trap_reachable\": true,\n      \"ground_universe_empty\": false,\n      \"unreachable_states\": {\n        \"left\": [],\n        \"right\": [\n          \"ghost\"\n        ]\n      },\n      \"closure\": [\n        {\n          \"pair\": [\n            \"A\",\n            \"X\"\n          ],\n          \"symbol\": \"a\",\n          \"children\": []\n        },\n        {\n          \"pair\": [\n            \"B\",\n            \"Y\"\n          ],\n          \"symbol\": \"b\",\n          \"children\": []\n        }\n      ]\n    },\n    \"replay\": {\n      \"verified\": \"language equivalence\",\n      \"settled_pairs\": 3,\n      \"double_trap_reachable\": true,\n      \"ground_universe_empty\": false,\n      \"unreachable_states\": {\n        \"left\": [],\n        \"right\": [\n          \"ghost\"\n        ]\n      },\n      \"verification_work\": 10\n    }\n  },\n  \"leaf-difference\": {\n    \"compare\": {\n      \"equivalent\": false,\n      \"metric\": \"unfolded-nodes\",\n      \"settled_pairs\": 2,\n      \"transition_work\": 2,\n      \"witness\": {\n        \"node_count\": 1,\n        \"edge_height\": 0,\n        \"accepted_by\": \"right\",\n        \"nodes\": [\n          {\n            \"symbol\": \"b\",\n            \"children\": [],\n            \"left\": {\n              \"state\": \"B\",\n              \"rule_index\": 1,\n              \"reason\": \"rule\"\n            },\n            \"right\": {\n              \"state\": \"Y\",\n              \"rule_index\": 1,\n              \"reason\": \"rule\"\n            },\n            \"occurrences\": 1\n          }\n        ]\n      }\n    },\n    \"replay\": {\n      \"verified\": \"distinguishing run\",\n      \"accepted_by\": \"right\",\n      \"node_count\": 1,\n      \"edge_height\": 0,\n      \"distinct_subtrees\": 1\n    }\n  },\n  \"wide-exception\": {\n    \"compare\": {\n      \"equivalent\": false,\n      \"metric\": \"unfolded-nodes\",\n      \"settled_pairs\": 3,\n      \"transition_work\": 363,\n      \"witness\": {\n        \"node_count\": 19,\n        \"edge_height\": 1,\n        \"accepted_by\": \"left\",\n        \"nodes\": [\n          {\n            \"symbol\": \"a\",\n            \"children\": [],\n            \"left\": {\n              \"state\": \"A\",\n              \"rule_index\": 0,\n              \"reason\": \"rule\"\n            },\n            \"right\": {\n              \"state\": \"X\",\n              \"rule_index\": 0,\n              \"reason\": \"rule\"\n            },\n            \"occurrences\": 9\n          },\n          {\n            \"symbol\": \"b\",\n            \"children\": [],\n            \"left\": {\n              \"state\": \"B\",\n              \"rule_index\": 1,\n              \"reason\": \"rule\"\n            },\n            \"right\": {\n              \"state\": \"Y\",\n              \"rule_index\": 1,\n              \"reason\": \"rule\"\n            },\n            \"occurrences\": 9\n          },\n          {\n            \"symbol\": \"wide\",\n            \"children\": [\n              0,\n              1,\n              0,\n              1,\n              0,\n              1,\n              0,\n              1,\n              0,\n              1,\n              0,\n              1,\n              0,\n              1,\n              0,\n              1,\n              0,\n              1\n            ],\n            \"left\": {\n              \"state\": \"A\",\n              \"rule_index\": 2,\n              \"reason\": \"rule\"\n            },\n            \"right\": {\n              \"state\": null,\n              \"rule_index\": null,\n              \"reason\": \"missing-rule\"\n            },\n            \"occurrences\": 1\n          }\n        ]\n      }\n    },\n    \"replay\": {\n      \"verified\": \"distinguishing run\",\n      \"accepted_by\": \"left\",\n      \"node_count\": 19,\n      \"edge_height\": 1,\n      \"distinct_subtrees\": 3\n    }\n  },\n  \"split-leaves\": {\n    \"verified\": \"distinguishing run\",\n    \"accepted_by\": \"left\",\n    \"node_count\": 3,\n    \"edge_height\": 1,\n    \"distinct_subtrees\": 2\n  }\n}\n"
+  },
+  {
+    "slot": "P15",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit": 0,
+    "seconds": 2.61,
+    "output": "test_bad_certificates (test_canopy.CanopyTests.test_bad_certificates) ... ok\ntest_bad_input_and_empty (test_canopy.CanopyTests.test_bad_input_and_empty) ... ok\ntest_bound_and_symmetry (test_canopy.CanopyTests.test_bound_and_symmetry) ... ok\ntest_cli_errors_and_exit_codes (test_canopy.CanopyTests.test_cli_errors_and_exit_codes) ... ok\ntest_exhaustive_through_order_five (test_canopy.CanopyTests.test_exhaustive_through_order_five) ... ok\ntest_kind_only_baseline (test_canopy.CanopyTests.test_kind_only_baseline) ... ok\ntest_reference_examples (test_canopy.CanopyTests.test_reference_examples) ... ok\ntest_relabel_and_complement (test_canopy.CanopyTests.test_relabel_and_complement) ... ok\ntest_every_four_vertex_single_edge_edit (test_impact.ImpactTests.test_every_four_vertex_single_edge_edit) ... ok\ntest_false_witness_rejected (test_impact.ImpactTests.test_false_witness_rejected) ... ok\ntest_multi_edit_and_reordering (test_impact.ImpactTests.test_multi_edit_and_reordering) ... ok\ntest_large_inner_edit_leaves_prime_root_unchanged (test_scaling.ScalingTests.test_large_inner_edit_leaves_prime_root_unchanged) ... ok\ntest_structural_boundary_and_shapes (test_scaling.ScalingTests.test_structural_boundary_and_shapes) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 2.451s\n\nOK\n"
+  },
+  {
+    "slot": "P15",
+    "command": [
+      "{python}",
+      "-B",
+      "demo.py"
+    ],
+    "exit": 0,
+    "seconds": 0.74,
+    "output": "五个院落的环形通道；每条商边连接两组中的全部顶点。子节点从 0 编号。\nprime  商边 0–1 0–4 1–2 2–3 3–4\n  series  商边 0–1 0–2 1–2\n    北一\n    北二\n    北三\n  parallel  商边 ∅\n    桥甲\n    桥乙\n  东\n  南\n  西\n三座北楼\n{\n  \"members\": [\n    \"北一\",\n    \"北二\",\n    \"北三\"\n  ],\n  \"outside_all\": [\n    \"桥甲\",\n    \"桥乙\",\n    \"西\"\n  ],\n  \"outside_none\": [\n    \"东\",\n    \"南\"\n  ],\n  \"status\": \"strong\"\n}\n只选前两座北楼\n{\n  \"members\": [\n    \"北一\",\n    \"北二\"\n  ],\n  \"outside_all\": [\n    \"北三\",\n    \"桥甲\",\n    \"桥乙\",\n    \"西\"\n  ],\n  \"outside_none\": [\n    \"东\",\n    \"南\"\n  ],\n  \"status\": \"weak\",\n  \"overlapping_module\": [\n    \"北一\",\n    \"北三\"\n  ]\n}\n跨院选北一和桥甲\n{\n  \"members\": [\n    \"北一\",\n    \"桥甲\"\n  ],\n  \"status\": \"nonmodule\",\n  \"splitter\": \"桥乙\",\n  \"adjacent\": \"北一\",\n  \"nonadjacent\": \"桥甲\"\n}\n从证书恢复 16 条带标签边。\n对照原图\n{\n  \"matches\": true,\n  \"vertices_checked\": 8,\n  \"pairs_checked\": 28\n}\n调换商图的两个端点后，第一处边差异\n{\n  \"matches\": false,\n  \"edge\": [\n    \"北一\",\n    \"东\"\n  ],\n  \"in_graph\": false,\n  \"in_expansion\": true\n}\ncanopy: edges[1]: loop or duplicate undirected edge ['2', '1']\n\n方环拆除边 0–3 后\n失去 ['0', '2']：外点 3 连 2，跳过 0。\n失去 ['1', '3']：外点 0 连 1，跳过 3。\n保留 ['0', '1', '2', '3']，商图由 series 变为 prime。\n已校验报告并双向重放：正向 3 条边，逆向 4 条边。\nP17 的根为 prime，重开证书核对了 136 对顶点。\n"
+  },
+  {
+    "slot": "P16",
+    "command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_ledger"
+    ],
+    "exit": 0,
+    "seconds": 2.77,
+    "output": "test_dib_may_decrease_inside_a_cluster (test_ledger.Mechanics.test_dib_may_decrease_inside_a_cluster) ... ok\ntest_every_small_insertion_order_and_deletion (test_ledger.Mechanics.test_every_small_insertion_order_and_deletion) ... ok\ntest_full_cycle_duplicate_and_atomic_rejection (test_ledger.Mechanics.test_full_cycle_duplicate_and_atomic_rejection) ... ok\ntest_long_churn_with_reopen (test_ledger.Mechanics.test_long_churn_with_reopen) ... ok\ntest_negative_control (test_ledger.Mechanics.test_negative_control) ... ok\ntest_witness (test_ledger.Mechanics.test_witness) ... ok\ntest_profile_counts_and_crossover (test_ledger.MixedWorkloads.test_profile_counts_and_crossover) ... ok\ntest_raw_drilldown_matches_standard_replay (test_ledger.MixedWorkloads.test_raw_drilldown_matches_standard_replay) ... ok\ntest_bad_workload_no_partial_save (test_ledger.Persistence.test_bad_workload_no_partial_save) ... ok\ntest_cli_reopen_and_checksum (test_ledger.Persistence.test_cli_reopen_and_checksum) ... ok\ntest_full_ring_cut_against_all_orders (test_ledger.Persistence.test_full_ring_cut_against_all_orders) ... ok\ntest_guards (test_ledger.Persistence.test_guards) ... ok\ntest_shadowed_and_disconnected_snapshots (test_ledger.Persistence.test_shadowed_and_disconnected_snapshots) ... ok\ntest_standalone_and_bound_inspection (test_ledger.Persistence.test_standalone_and_bound_inspection) ... ok\ntest_zero_and_out_of_range_steps (test_ledger.Persistence.test_zero_and_out_of_range_steps) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 2.649s\n\nOK\n"
+  },
+  {
+    "slot": "P16",
+    "command": [
+      "{python}",
+      "-B",
+      "ledger.py",
+      "replay",
+      "examples/crossing.json",
+      "--step",
+      "5"
+    ],
+    "exit": 0,
+    "seconds": 0.07,
+    "output": "\"Crossing zero\"  |  capacity 5  |  operations 0 → 5\n#005 del    4  deleted \"copper\"   robin 4r/3w   linear 4r/2w\n  robin  before  [0] 9^1 [1] 0^1 [2] · [3] · [4] 4^0\n    read         phase=find slot=4 key=4 distance=0 resident=4 dib=0\n    found        slot=4\n    read         phase=repair slot=0 key=· distance=· resident=9 dib=1\n    shift        slot=4 key=9 source=0\n    read         phase=repair slot=1 key=· distance=· resident=0 dib=1\n    shift        slot=0 key=0 source=1\n    read         phase=repair slot=2 key=· distance=· resident=· dib=·\n    empty-stop   slot=2\n    clear        slot=1 key=·\n  robin  after   [0] 0^0 [1] · [2] · [3] · [4] 9^0\n  linear  before  [0] 0^0 [1] 9^2 [2] · [3] · [4] 4^0\n    read         phase=find slot=4 key=4 distance=0 resident=4 dib=0\n    found        slot=4\n    read         phase=repair slot=0 key=· distance=· resident=0 dib=0\n    keep         slot=0\n    read         phase=repair slot=1 key=· distance=· resident=9 dib=2\n    shift        slot=4 key=9 source=1\n    read         phase=repair slot=2 key=· distance=· resident=· dib=·\n    empty-stop   slot=2\n    clear        slot=1 key=·\n  linear  after   [0] 0^0 [1] · [2] · [3] · [4] 9^0\nverified 5/16 operations | 2 live | slot legend key^DIB\nrobin   [0] 0^0 [1] · [2] · [3] · [4] 9^0\nlinear  [0] 0^0 [1] · [2] · [3] · [4] 9^0\n"
+  },
+  {
+    "slot": "P16",
+    "command": [
+      "{python}",
+      "-B",
+      "ledger.py",
+      "inspect",
+      "examples/after-five.json",
+      "--workload",
+      "examples/crossing.json"
+    ],
+    "exit": 0,
+    "seconds": 0.06,
+    "output": "workload prefix verified: operations 1..5\ncheckpoint after 5 | 2/5 live | key^DIB\nrobin   [0] 0^0 [1] · [2] · [3] · [4] 9^0\nlinear  [0] 0^0 [1] · [2] · [3] · [4] 9^0\n"
+  },
+  {
+    "slot": "P16",
+    "command": [
+      "{python}",
+      "-B",
+      "mix.py",
+      "compare",
+      "examples/mixes.json",
+      "--write-cost",
+      "2"
+    ],
+    "exit": 0,
+    "seconds": 0.07,
+    "output": "write cost = 2 reads | warmup excluded | pairs are robin / linear\nprofile           ops   reads/op       writes/op      exact cost/op       lower cost   tie at write cost\nhot-heavy         100   2.20/1.60      0.00/0.00      11/5 / 8/5          linear       none\nmiss-heavy        100   2.80/3.40      0.00/0.00      14/5 / 17/5         robin        none\nempty-home        100   1.20/1.00      0.00/0.00      6/5 / 1             linear       none\nrepair-mix        120   3.00/3.33      0.67/0.33      13/3 / 4            linear       1\nsame-home         100   3.60/3.60      0.00/0.00      18/5 / 18/5         tie          all\n"
+  },
+  {
+    "slot": "P16",
+    "command": [
+      "{python}",
+      "-B",
+      "mix.py",
+      "explain",
+      "examples/mixes.json",
+      "repair-mix",
+      "restore-nine"
+    ],
+    "exit": 0,
+    "seconds": 0.08,
+    "output": "repair-mix / restore-nine | measured #6 | workload #9 | put 9 = inserted null\nrobin 3 reads, 2 writes\nlinear 3 reads, 1 writes\n  robin  before  [0] 0^0 [1] · [2] · [3] · [4] 4^0\n    read         phase=insert slot=4 key=9 distance=0 resident=4 dib=0\n    read         phase=insert slot=0 key=9 distance=1 resident=0 dib=0\n    steal        slot=0 key=9 evicted=0\n    read         phase=insert slot=1 key=0 distance=1 resident=· dib=·\n    place        slot=1 key=0\n  robin  after   [0] 9^1 [1] 0^1 [2] · [3] · [4] 4^0\n  linear  before  [0] 0^0 [1] · [2] · [3] · [4] 4^0\n    read         phase=insert slot=4 key=9 distance=0 resident=4 dib=0\n    read         phase=insert slot=0 key=9 distance=1 resident=0 dib=0\n    read         phase=insert slot=1 key=9 distance=2 resident=· dib=·\n    place        slot=1 key=9\n  linear  after   [0] 0^0 [1] 9^2 [2] · [3] · [4] 4^0\n"
+  }
+]

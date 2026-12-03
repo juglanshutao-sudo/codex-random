@@ -1,0 +1,9 @@
+"Crossing zero"  |  capacity 5  |  operations 0 → 5
+#001 put    4  inserted   robin 1r/1w   linear 1r/1w
+#002 put    0  inserted   robin 1r/1w   linear 1r/1w
+#003 put    9  inserted   robin 3r/2w   linear 3r/1w
+#004 get   14  missing   robin 3r/0w   linear 4r/0w
+#005 del    4  deleted "copper"   robin 4r/3w   linear 4r/2w
+verified 5/16 operations | 2 live | slot legend key^DIB
+robin   [0] 0^0 [1] · [2] · [3] · [4] 9^0
+linear  [0] 0^0 [1] · [2] · [3] · [4] 9^0
