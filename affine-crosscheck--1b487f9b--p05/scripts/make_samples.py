@@ -37,6 +37,8 @@ def main():
     (samples/'shift-be-microns.nii.gz').write_bytes(gzip.compress(build(
         dict(DEFAULT,pixdim=[1,2000,3000,4000],xyzt_units=3,
              srow=[[2000,0,0,3000],[0,3000,0,4000],[0,0,4000,0]]),'>'),mtime=0))
+    shear = dict(DEFAULT,srow=[[2,0.5,0,-1],[0,4,-1,0],[0,0,4,2]])
+    (samples/'shear-and-shift.nii').write_bytes(build(shear))
     upstream=json.loads((samples/'example4d-geometry.json').read_text())
     (samples/'example4d-geometry.nii.gz').write_bytes(gzip.compress(build(upstream),mtime=0))
 

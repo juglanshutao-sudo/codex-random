@@ -12,9 +12,9 @@
     "四元数",
     "影像归档"
   ],
-  "status": "已修正近半转阈值，待复验",
-  "version": "V2",
-  "run": "python3 crosscheck.py samples/shift-3-4.nii --voxel 2 2 1",
-  "demo": "evidence/V1-demo.txt",
+  "status": "待独立终验",
+  "version": "V3",
+  "run": "python3 crosscheck.py samples/shear-and-shift.nii --voxel 3 2 1",
+  "demo": "evidence/V3-demo.txt",
   "review": "reviews/"
 }

@@ -116,6 +116,16 @@ def measure(q, s, voxel, mm_factor):
     return dict(ijk=list(voxel), q=p, s=t, distance_mm=dist)
 
 
+def displacement_terms(q, s, voxel):
+    """Decompose s(ijk) - q(ijk) in the header's spatial unit."""
+    translation = [srow[3] - qrow[3] for qrow, srow in
+                   zip(q['matrix'][:3], s['matrix'][:3])]
+    axes = [[index * (sv - qv) for qv, sv in zip(qcol, scol)]
+            for index, qcol, scol in zip(voxel, q['basis'], s['basis'])]
+    total = [math.fsum(components) for components in zip(translation, *axes)]
+    return dict(origin=translation, axes=axes, total=total)
+
+
 def inspect(path, voxel=None):
     fields = read_fields(path)
     shape = fields['dim'][1:fields['dim'][0]+1]
@@ -135,10 +145,15 @@ def inspect(path, voxel=None):
         opposite = q['handedness']!=s['handedness']
         if mm_factor is not None:
             max_corner = max(corners, key=lambda pt:pt['distance_mm'])
+    selected = measure(q,s,voxel,mm_factor) if voxel is not None else None
+    if relation != 'incomplete':
+        for point in (max_corner, selected):
+            if point is not None:
+                point['displacement'] = displacement_terms(q, s, point['ijk'])
     return dict(source=Path(path).name, shape=shape, unit=unit, mm_per_unit=mm_factor,
                 fields=fields, qform=q, sform=s, relation=relation,
                 opposite_handedness=opposite, corners=corners, maximum=max_corner,
-                selected=measure(q,s,voxel,mm_factor) if voxel is not None else None)
+                selected=selected)
 
 
 def vector(values):
@@ -174,6 +189,15 @@ def describe(report):
         lines.append('最大差的见证   '+point(report['maximum']))
     if report['selected'] is not None:
         lines.append('指定体素中心   '+point(report['selected']))
+    for label, pt in (('最大差角点',report['maximum']), ('指定点',report['selected'])):
+        if pt is None or 'displacement' not in pt:
+            continue
+        terms = pt['displacement']
+        lines.append(f"{label} s−q 分解 [{report['unit']}]")
+        for axis, contribution in zip(('原点','i 轴','j 轴','k 轴'),
+                                      (terms['origin'], *terms['axes'])):
+            lines.append(f'  {axis}  {vector(contribution)}')
+        lines.append('  合计  '+vector(terms['total']))
     return '\n'.join(lines)
 
 

@@ -87,6 +87,18 @@ class Geometry(unittest.TestCase):
             self.assertEqual(res.returncode,2)
             self.assertNotIn(b'Traceback',res.stderr)
 
+    def test_signed_basis_decomposition(self):
+        r=inspect(ROOT/'samples/shear-and-shift.nii',(3,2,1))
+        terms=r['selected']['displacement']
+        self.assertEqual(terms['origin'],[-1,0,2])
+        self.assertEqual(terms['axes'],[[0,0,0],[1,2,0],[0,-1,0]])
+        self.assertEqual(terms['total'],[0,1,2])
+        for point in [r['maximum'],r['selected']]:
+            delta=[s-q for q,s in zip(point['q'],point['s'])]
+            self.assertEqual(point['displacement']['total'],delta)
+        self.assertEqual(inspect(ROOT/'samples/shift-be-microns.nii.gz')['maximum']
+                         ['displacement']['origin'],[3000,4000,0])
+
     def test_real_oracles(self):
         r=inspect(ROOT/'samples/example4d-geometry.nii.gz')
         self.assertAlmostEqual(r['maximum']['distance_mm'],5.501434068792254e-6,places=10)
