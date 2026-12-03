@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P13",
+  "slot": "P13",
+  "name": "arc-rivals",
+  "category": "B",
+  "owner": "/root/p13",
+  "claim_event_id": "20261202-2ead8e54c8/P13/1",
+  "transaction_id": "070906f589c34e9fb6f7941ca2174e3a",
+  "attempt_id": "070906f589c34e9fb6f7941ca2174e3a",
+  "claim_sequence": 1883,
+  "based_on_coordination_commit": "4d44de571b0d31e4342a6007a5e388d07c709291",
+  "purpose": "两人共用一根八孔绣条。过线手想让线头交错，套线手想让一针包住另一针。打完一局后，双方能沿孔号复盘为什么有时必须主动送出一分。",
+  "main_user_action": "过线手先行，双方交替选两个未用孔缝一针。落针前可查看会形成的交错、包套和无关针；落针后两孔封住。八孔四针后比较两方得分，可换角色再赛一局，或从给定的两针棋谱接手。",
+  "core_mechanism": "每针是一对整数端点。两针对端点升序写为 a<b、c<d，设 a<c。a<c<b<d 给过线手一分，a<c<d<b 给套线手一分，b<c 零分。所有针属于公共棋面，分数由相对位置分配，任一方的一针都可能给两人同时得分。四针构成完美匹配，每一对针只结算一次。双方高分者胜，同分和棋。电脑可在八孔局枚举到终局并回放对手最佳应答。",
+  "inputs_outputs": "八个标号孔、开局或可从空板逐针重放的教学局面、玩家所选孔号 → 可双人同机或单人对电脑打完的一局、每一分对应的两针、最终胜负和可换一针重试的棋谱。",
+  "distinct_from_related_projects": [
+    "20261202-cee797083aff-P16《芽在圈里》靠同面不交叉连线、增加新点和耗尽对手机会取胜。本作固定八孔，一孔一生只用一次，已有线可以穿过，线对的相对次序直接给两席记分。",
+    "20261202-c7a91-P10《端口回环》在局部板块里配置配对，以全局连通与闭环判解。本作让两个目标相反的席位共同完成一个匹配，四个端点的次序就能决定一分的归属。",
+    "20261202-c42c47b00d5e-P10《一线两面·燕归》用连续穿针与翻面完成图样。本作的每针对端可任选，玩家围绕对方下一针制造的得分关系行动。"
+  ],
+  "project_path": "arc-rivals--2ead--p13",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:58:12.601502+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

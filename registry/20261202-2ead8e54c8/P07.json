@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P07",
+  "slot": "P07",
+  "name": "four-stroke-bench",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261202-2ead8e54c8/P07/1",
+  "transaction_id": "070906f589c34e9fb6f7941ca2174e3a",
+  "attempt_id": "070906f589c34e9fb6f7941ca2174e3a",
+  "claim_sequence": 1882,
+  "based_on_coordination_commit": "4d44de571b0d31e4342a6007a5e388d07c709291",
+  "purpose": "泳队教练给同一组别的一支四人混合泳接力排首发，在允许登记一至两名候补时，提前印好任一名首发缺席后的逐棒换人单。",
+  "main_user_action": "导入逐人逐泳姿同场制、同距离的报名参考成绩，勾选可参加本场的人和允许的候补人数，确认首发；按缺席人的名字查四棒新名单、换泳姿的原队员和增加的参考秒数。",
+  "core_mechanism": "首发按仰、蛙、蝶、自四棒加总百分秒求最快的四名不同队员。固定同分首发中的一组后，枚举能登记的候补集合；每一集合逐一移除四名首发中的一人，限用其余三人及该集合重排四棒。依次最大化能完赛的缺席情形数、最小化已覆盖情形的最大增时和总增时。对同秒条件保留并列数并按队员编号稳定出单。给定同一缺席者可换动多棒。",
+  "inputs_outputs": "输入赛事泳池种类、棒长、候补上限、参赛资格已确认的队员编号和各泳姿参考百分秒；空格代表没有合适的参考成绩。输出主队逐棒卡、建议登记的同一候补集合、四张具名缺席卡、增时/缺棒状态以及输入依据，可打印或导出 CSV。",
+  "distinct_from_related_projects": [
+    "20261201-8c7d55fa-P15 match-dual 为一张成本表输出最优指派和对偶势；这里在单次配棒以外，为四种将来缺席共选受名额约束的同一候补集合，并输出四套可用名单。",
+    "20261202-aab35e60dc-P03 matching-sensitivity 从无权匹配删除一条边并算最短改派；这里删除一名队员的全部泳姿，以能否上场和增时选择候补名额。",
+    "20261202-bd335369-P07 是缺席已经发生后修补已公布的辩论裁判表，目标是最少调任。本题在报名截止前决定有限的候补人选，评价其面对四个不同缺席者时的表现。"
+  ],
+  "project_path": "four-stroke-bench--2ead--p07",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:58:12.601502+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

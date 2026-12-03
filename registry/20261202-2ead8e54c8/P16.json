@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P16",
+  "slot": "P16",
+  "name": "interval-order-studio",
+  "category": "G",
+  "owner": "/root/p16",
+  "claim_event_id": "20261202-2ead8e54c8/P16/1",
+  "transaction_id": "070906f589c34e9fb6f7941ca2174e3a",
+  "attempt_id": "070906f589c34e9fb6f7941ca2174e3a",
+  "claim_sequence": 1884,
+  "based_on_coordination_commit": "4d44de571b0d31e4342a6007a5e388d07c709291",
+  "purpose": "给并发模型和偏序课程的作者检验声明的完整先后关系能否由一条时间轴上的闭区间恰好实现，并为第三方交付可核查的成功或失败证书。",
+  "main_user_action": "输入具名事件与先后边；编译生成整数端点，逐对查询先后或重叠，编辑一个约束并比较结果；失败时定位四个事件，另行读取导出的证书核对。",
+  "core_mechanism": "先检查有向环并计算严格传递闭包。对每个事件取严格前驱集；若两集互不包含，从各自差集抽出一项，同两事件组成诱导 2+2。若前驱集嵌套，按包含次序给不同前驱集编号，并把不同后继集按逆包含编号，两号组成规范闭区间。独立检查器用右端严格小于左端重建全部有序对，与原关系逐项对照。",
+  "inputs_outputs": "输入事件、先后边及可选外来证书 JSON。输出规范区间表和可浏览的重叠关系，或两条独立二元链的四事件证书，或带原始边的有向环。",
+  "distinct_from_related_projects": [
+    "20261202-d5305138-P12 并发历史证词为对象操作搜索线性化次序，本题为整个不可比关系构造恰好重叠的区间，并保留并发。",
+    "20261201-60acf055-P08 strata-witness 从地层断言找矛盾及冗余。本题即使输入是完全无环偏序也可失败，须给出诱导 2+2 证书。",
+    "本批 P12 消元序工具对无向图给出树分解；本题对有方向的严格偏序给出一维端点对或四点障碍。"
+  ],
+  "project_path": "interval-order-studio--2ead--p16",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:58:12.601502+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}
