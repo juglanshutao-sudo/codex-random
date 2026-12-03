@@ -23,7 +23,8 @@
     "selected": true,
     "slot": "P01",
     "project_path": "duct-blind-bands--f706594b80d9--p01",
-    "project_id": "20261202-f706594b80d9-P01"
+    "project_id": "20261202-f706594b80d9-P01",
+    "conditions": "Python 数值环境；可控合成复声压及探头位置，无硬件采集。"
   },
   {
     "title": "闪射后的半升温时间",
@@ -49,7 +50,8 @@
     "selected": true,
     "slot": "P02",
     "project_path": "flash-half-rise--f706594b80d9--p02",
-    "project_id": "20261202-f706594b80d9-P02"
+    "project_id": "20261202-f706594b80d9-P02",
+    "conditions": "Python、NumPy/SciPy；独立一维有限体积求解与有解析极限的绝热板模型。"
   },
   {
     "title": "并行复制的最短落地序列",
@@ -75,7 +77,8 @@
     "selected": true,
     "slot": "P03",
     "project_path": "parallel-copy-floor--f706594b80d9--p03",
-    "project_id": "20261202-f706594b80d9-P03"
+    "project_id": "20261202-f706594b80d9-P03",
+    "conditions": "标准库 Python；独立符号寄存器机器与有限状态穷举。"
   },
   {
     "title": "词尾共享能省下多少状态",
@@ -101,7 +104,8 @@
     "selected": true,
     "slot": "P04",
     "project_path": "lexicon-right-languages--f706594b80d9--p04",
-    "project_id": "20261202-f706594b80d9-P04"
+    "project_id": "20261202-f706594b80d9-P04",
+    "conditions": "Python，稳定 UTF-8 编码和可生成、可穷举的有限词表。"
   },
   {
     "title": "刀口扫描的第三个角度",
@@ -125,7 +129,8 @@
     "category": "F",
     "group": "research",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "色谱峰被切掉的尾部",
@@ -149,7 +154,8 @@
     "category": "F",
     "group": "research",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "Replicate Table",
@@ -178,7 +184,8 @@
     "selected": true,
     "slot": "P05",
     "project_path": "replicate-table--f706594b80d9--p05",
-    "project_id": "20261202-f706594b80d9-P05"
+    "project_id": "20261202-f706594b80d9-P05",
+    "conditions": "Python；官方公开 2023 ACS 个人权重、80 个副本及校验表。"
   },
   {
     "title": "Tender Rewind",
@@ -207,7 +214,8 @@
     "selected": true,
     "slot": "P06",
     "project_path": "tender-rewind--f706594b80d9--p06",
-    "project_id": "20261202-f706594b80d9-P06"
+    "project_id": "20261202-f706594b80d9-P06",
+    "conditions": "Python；OCDS 1.1 标准、带时间戳的合法发布包和上游合并预期。"
   },
   {
     "title": "Buoy Spectrum Check",
@@ -236,7 +244,8 @@
     "selected": true,
     "slot": "P07",
     "project_path": "buoy-spectrum-check--f706594b80d9--p07",
-    "project_id": "20261202-f706594b80d9-P07"
+    "project_id": "20261202-f706594b80d9-P07",
+    "conditions": "Python；同站不同年代的 NDBC 47 带测量与标准气象档案、带宽表。"
   },
   {
     "title": "Choice Bank Press",
@@ -265,12 +274,13 @@
     "selected": true,
     "slot": "P08",
     "project_path": "choice-bank-press--f706594b80d9--p08",
-    "project_id": "20261202-f706594b80d9-P08"
+    "project_id": "20261202-f706594b80d9-P08",
+    "conditions": "Python；可离线处理的文本、QTI 3 官方模式、ZIP/XML 检查及实际 GIFT 样例。"
   },
   {
     "title": "缺号前锋 · The Missing Six",
     "slug": "missing-six",
-    "goal": "备用游戏。让两人打完一局有随机性却能筹划的五格角逐；三个原创训练残局专讲故意移去己方棋子如何改变下一掷的行动权。",
+    "goal": "让两人打完一局有随机性却能筹划的五格角逐；三个原创训练残局专讲故意移去己方棋子如何改变下一掷的行动权。",
     "mechanism": "改编并署名 Ingo Althöfer 的 EinStein würfelt nicht!。双方各有编号一至六的棋子，掷中存活号只能动该子；缺号时可在仍存的最近较小号和最近较大号中任选其一。每步向对角目标前进一格，可吃敌我任一子，到达对角或清空对方即胜。",
     "input": "布置己方六子、掷骰、选择可动号码及落点；在原创残局中预测吃己子前后各号可动的机会。",
     "output": "完整的同屏对局、双方逐手骰序回放、每个候选棋子可在哪些骰面上被选择的图，以及训练关结果。",
@@ -288,7 +298,8 @@
     "selected": true,
     "slot": "P09",
     "project_path": "missing-six--f706594b80d9--p09",
-    "project_id": "20261202-f706594b80d9-P09"
+    "project_id": "20261202-f706594b80d9-P09",
+    "conditions": "现代浏览器、Node、可复现骰序和编写/解算原创残局所需的规则引擎。"
   },
   {
     "title": "Pallet Contents Replay",
@@ -316,7 +327,8 @@
     "selected": true,
     "slot": "P10",
     "project_path": "pallet-contents-replay--f706594b80d9--p10",
-    "project_id": "20261202-f706594b80d9-P10"
+    "project_id": "20261202-f706594b80d9-P10",
+    "conditions": "Python；GS1 EPCIS 2.0 实例、事件时间与父子标识。"
   },
   {
     "title": "四眼穿书 · Four-Hole Rehearsal",
@@ -339,7 +351,8 @@
     "selected": true,
     "slot": "P11",
     "project_path": "four-hole-rehearsal--f706594b80d9--p11",
-    "project_id": "20261202-f706594b80d9-P11"
+    "project_id": "20261202-f706594b80d9-P11",
+    "conditions": "浏览器或可操作制图应用；具有可检毫米坐标的导出物及日本四眼装订资料。"
   },
   {
     "title": "河岸最后一盏灯 · The Ferry Scroll",
@@ -362,7 +375,8 @@
     "selected": true,
     "slot": "P12",
     "project_path": "ferry-scroll-theatre--f706594b80d9--p12",
-    "project_id": "20261202-f706594b80d9-P12"
+    "project_id": "20261202-f706594b80d9-P12",
+    "conditions": "浏览器、原创连续画带、实际栅格或 PDF 打印检查、可记录的景窗。"
   },
   {
     "title": "轴心夜信 · Night Letters",
@@ -384,7 +398,8 @@
     "decision": "并发登记冲突，未立项。20261202-7f16ad890e/P16",
     "group": "arts",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "借子过线 · Borrowed Pitch",
@@ -406,7 +421,8 @@
     "decision": "并发登记冲突：20261202-7ab3684e07cb/P09",
     "group": "arts",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "八瓣手鞠 · Chrysanthemum Globe",
@@ -428,7 +444,8 @@
     "decision": "并发登记冲突：20261202-48b7b984/P11",
     "group": "arts",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "借来的名字",
@@ -454,7 +471,8 @@
     "selected": true,
     "slot": "P13",
     "project_path": "borrowed-atoms--f706594b80d9--p13",
-    "project_id": "20261202-f706594b80d9-P13"
+    "project_id": "20261202-f706594b80d9-P13",
+    "conditions": "标准库 Python；绑定语法、独立地项模型与能产生有限测试实例的字母表。"
   },
   {
     "title": "没有署名的家书",
@@ -480,7 +498,8 @@
     "selected": true,
     "slot": "P14",
     "project_path": "unsigned-kinletters--f706594b80d9--p14",
-    "project_id": "20261202-f706594b80d9-P14"
+    "project_id": "20261202-f706594b80d9-P14",
+    "conditions": "亲属图、原创词汇规则及信件、独立候选枚举、可完成实际试玩的环境。"
   },
   {
     "title": "Parent Filing Map",
@@ -508,7 +527,8 @@
     "selected": true,
     "slot": "P15",
     "project_path": "parent-filing-map--f706594b80d9--p15",
-    "project_id": "20261202-f706594b80d9-P15"
+    "project_id": "20261202-f706594b80d9-P15",
+    "conditions": "Python；GLEIF 公开 RR-CDF 和 Reporting Exceptions 实例、独立 XML 查询。"
   },
   {
     "title": "回弹车站",
@@ -534,7 +554,8 @@
     "selected": true,
     "slot": "P16",
     "project_path": "rebound-stations--f706594b80d9--p16",
-    "project_id": "20261202-f706594b80d9-P16"
+    "project_id": "20261202-f706594b80d9-P16",
+    "conditions": "可执行游戏环境、完整小盘走法 oracle、可重放和终局输入。"
   },
   {
     "title": "窗里窗外的两场雨",
@@ -559,7 +580,8 @@
     "decision": "并发登记冲突，未立项。20261202-d79ca99cb0/P12",
     "group": "system",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "谁先认出了末班车",
@@ -584,7 +606,8 @@
     "decision": "并发登记冲突：20261202-39ef7443/P09",
     "group": "system",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "递归的下降线",
@@ -609,7 +632,8 @@
     "decision": "并发登记冲突：20261202-4e21931763/P16",
     "group": "system",
     "selected": false,
-    "slot": null
+    "slot": null,
+    "conditions": "按候选定义准备可重现的输入、对应参照与独立校验工具，具体样本和核心条件见 input、validation。"
   },
   {
     "title": "末手岛 · Kōnane endgame folio",
