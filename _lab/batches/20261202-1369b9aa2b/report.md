@@ -15,7 +15,7 @@
 
 16 项均完成 V0–V3 实质开发与独立验收。P01 在 V4 关闭强共模数值反例。P10 在 V3.1 澄清纸物证题名。P16 经两次制图反例复验推进到 V5。四个探索项目分别有三人独立终审，四个实用项目 P05–P08 均有外部工作流程或实际记录佐证需求。实际范围覆盖视觉与交互作品、游戏、实用软件、工程与科研、基础系统五类。各项目负责人、初始主张、相近项目差异、风险和参照在[立项记录](selection.json)中逐项列出。
 
-整合前同步了其他批次新增的 16 项。全库原有 1,199 项保留，本批新增 16 项；统一索引由仓库现有生成器从项目元数据重建。
+首次整合时主分支有 1,199 项，提交 PR 后另一批又合入 16 项。最终从最新主分支的 1,215 条记录重建索引，逐项比对原有记录均保持一致。本批新增 16 项，交付时全库共 1,231 项。
 
 第一次体验可从《暮鸟领航》开始，飞完外港后把第六拍换成高旗，比较两条路线。《没有低音手的三重奏》可直接下载整曲或边听边开谱。偏好研究的读者可选《双工序换组台》，对照原预测与穷举最优排程，看为什么方法没有达到预设目标。
 
@@ -61,6 +61,12 @@
 |P15|`python3 verify.py 998244353 examples/998244353.json`|[项目使用说明](../../../prime-affidavit--1369b9aa2b--p15/README.md)|
 |P16|`python cord.py examples/hem.json`|[项目使用说明](../../../cord-stations--1369b9aa2b--p16/README.md)|
  
+## 远端交付回执
+
+[PR #22](https://github.com/juglanshutao-sudo/codex-random/pull/22) 将全部源码、成果、审查和统一索引合入 [main 的交付提交](https://github.com/juglanshutao-sudo/codex-random/commit/179fc3fe23e8b366ee55749d0844bdb32049ad7b)。使用全新 Git 裸克隆从 GitHub 回读该提交，逐一比对 16 个项目目录和 16 个评审目录的 Git 树对象，检查各项目 README、展示文件和终审入口，同时核对批次目录及统一索引。
+
+16 个槽位均已在[共同登记提交](https://github.com/juglanshutao-sudo/codex-random/tree/5eec4e05b2f3591c25ed19413e9871ba39f35610/registry/20261202-1369b9aa2b)回读为 `delivered`，保留起初的登记顺位和负责人。每份登记同时记录接受复验的代码提交、最终项目树和主分支交付提交。[远端对象核对清单](remote-verification.json)
+
 ## 证据与适用范围
 
 - 项目负责人分别为 `/root/p01` 至 `/root/p16`。候选与设计分支研究、实现和独立审查按可用并发分波执行。四项研究的 V1 初审职责由 `/root/literature`、`/root/method`、`/root/replicate` 分担，终审职责由 `/root/literature`、`/root/finalmethod`、`/root/finalreplica` 分担。批次主智能体独立重做多项普通项目的实际用户流程，未参与它们的产品实现；其他终审身份记录在相应审查页。
