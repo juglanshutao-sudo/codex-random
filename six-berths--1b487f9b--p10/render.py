@@ -124,6 +124,8 @@ def main():
         w.writerows(ev)
     with (a.out/"work.js").open("w") as fp:
         fp.write("window.album="+json.dumps(dict(events=ev,tones=TONES,names=NAMES,cues=CUES),ensure_ascii=False)+";\n")
+    from measure import measure
+    measure(a.out)
     import print_score
     print_score.make(ev, a.out/"score.html")
     print(len(ev), "events;", N/RATE, "seconds per track")

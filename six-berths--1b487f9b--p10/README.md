@@ -41,3 +41,13 @@ python3 check.py
 - RAV Vast 描述手指触及已振动的音舌。作品将触压写成独立动作，缺少真实鼓面、指腹压力和触点位置的测量。[RAV Vast · Damping](https://ravvast.eu/en/blogs/news/main-terms-in-the-world-of-steel-tongue-drum)
 - Yamaha 展示在颤音琴上以另一手消去上一个音。本谱把分工写到同拍双行，未验证不同掌幅或棒法的可达性。[Yamaha · Vibraphone Teaching Tips](https://hub.yamaha.com/music-educators/instruments/perc/vibraphone-pedagogy/)
 - HAPI 区分鼓身共鸣与每片音舌的尾声。这里仅合成一个低电平壳体模态，未校准实体耦合和房间脉冲响应。[HAPI · What Is a HAPI Drum?](https://hapidrum.co/steel-tongue-drum-what-is-a-hapi-drum.aspx)
+
+## 回听一次触压
+
+点选乐章后按「回到触压前」。三个定位分别是 14.4、32.0、39.6 秒，停在相应触压前 0.8 秒。播放、切到另一版、再次按定位钮，即可核对同一动作。播放器交互回归可运行 `python3 tests/player.py`，需 Playwright 与 Chromium。
+
+第 11 小节另有两段独立试听。「右手接低 D」回放 32.0–33.2 秒，「左手收高 D」回放 32.4–34.2 秒。点击即播放，到终点自动停住，再按播放可重听。两版录音都可用于片段，右上链接打开纸谱第 2 页。
+
+片段展开后，下图直接测量当前 WAV 中低 D 与高 D 的基频附近电平。每一舌取基频 ±10 Hz，经双向带通后对两个声道的 50 ms 窗求均方，电平下限 −100 dBFS。曲线是窄带测量，无法分开落在同频带里的其它泛音；图形纵轴限于 −90 至 −10 dBFS，文字数值保留测得范围。33.1 秒时压音版低 D 比对照低 45.2 dB，高 D 相差 0.1 dB。33.6 秒时高 D 比对照低 60.0 dB。参见 [实测数据](evidence/levels-v3.txt)、[三个印刷页与电平复核](evidence/print-v3.txt)、[片段操作记录](evidence/browser-v3.txt)。
+
+`python3 measure.py` 可直接从两份现成 WAV 重建电平文件；完整重渲染也会重建该文件。`python3 tests/score_and_levels.py` 使用 PyMuPDF 核对 288 个印刷格和两次换手。
