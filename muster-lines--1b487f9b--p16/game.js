@@ -5,6 +5,7 @@ const scenarios={
  full:{name:'标准开局',goal:'让你的所有余子沿横、竖或斜向接成一队。',start:e.initial},
  single:{name:'一手靠泊',goal:'靛方先行。寻找唯一可立即合队的落点。',start:()=>e.setup('f5 g5 c4','b7 g4 b8 b4','c3')},
  trap:{name:'危险的捕获',goal:'靛方先行。试找会让朱方立即合队的吃子，再撤回改走安全着。',start:()=>e.setup('e7 e8 a1 b4','c7 b6 g5 a7','b3')},
+ openlane:{name:'别替对手开航',goal:'靛方先走 a5 → b4。比较潮标原地与移至 a5，哪条航道会变危险？',start:()=>e.setup('a6 f8 c8 a5','c6 b5 a2 a7','g2')},
  beacon:{name:'关掉航道',goal:'靛方先走 e4 → e7。比较两种用标选择，哪一种能封住朱方下一手合队？',start:()=>e.setup('a2 c3 e4 e8','e7 c7 b4 c4','c2')}
 };
 const moveKey=m=>e.coord(m.from)+'→'+e.coord(m.to);
@@ -15,6 +16,34 @@ function compare(s,m){
 function session(id='full'){if(!Object.hasOwn(scenarios,id))throw Error('未知开局');
  return {id,positions:[scenarios[id].start()],actions:[],times:[],results:[null]};
 }
+function judged(history,state){
+ const positionKey=e.key(state);
+ let appearances=1;
+ for(const old of history)if(e.key(old)===positionKey)appearances++;
+ return e.outcome(state,appearances);
+}
+function analyzeChoice(g,move,shift){
+ const origin=g.positions.at(-1);
+ if(g.results.at(-1)||shift&&!origin.rights[origin.turn-1])throw Error('该选择当前不可用');
+ const legal=e.moves(origin,move.from).find(m=>m.to===move.to);
+ if(!legal)throw Error('候选着无效');
+ const next=e.advance(origin,legal,shift);
+ const end=judged(g.positions,next);
+ const result={next,end,tested:0,wins:[]};
+ if(end)return result;
+ const branchHistory=[...g.positions,next];
+ for(const reply of e.all(next)){
+  const wins=[];
+  for(const moveMark of next.rights[next.turn-1]?[false,true]:[false]){
+   result.tested++;
+   const after=e.advance(next,reply,moveMark);
+   const verdict=judged(branchHistory,after);
+   if(verdict?.winner===next.turn)wins.push({shift:moveMark,why:verdict.why});
+  }
+  if(wins.length)result.wins.push({...reply,choices:wins});
+ }
+ return result;
+}
 function apply(g,from,to,shift,elapsed=0){
  const i=g.actions.length,s=g.positions[i];
  if(g.results[i])throw Error('终局后不能续着');
@@ -22,9 +51,8 @@ function apply(g,from,to,shift,elapsed=0){
  if(!Number.isSafeInteger(elapsed)||elapsed<0)throw Error('用时无效');
  const m=e.moves(s,from).find(m=>m.to===to);
  if(!m||shift&&!s.rights[s.turn-1])throw Error('非法走法或已无移标权');
- const t=e.advance(s,m,shift),k=e.key(t);let rep=1;
- for(const old of g.positions)if(e.key(old)===k)rep++;
- g.actions.push({from,to,shift});g.positions.push(t);g.times.push(elapsed);g.results.push(e.outcome(t,rep));
+ const t=e.advance(s,m,shift),end=judged(g.positions,t);
+ g.actions.push({from,to,shift});g.positions.push(t);g.times.push(elapsed);g.results.push(end);
 }
 function pack(g){return {format:'muster-lines/1',scenario:g.id,initial:g.positions[0],moves:g.actions.map((m,i)=>({from:e.coord(m.from),to:e.coord(m.to),shift:m.shift,ms:g.times[i]})),final:g.positions.at(-1),outcome:g.results.at(-1)}}
 function same(s,raw){return raw&&Array.isArray(raw.board)&&raw.board.length===64&&s.board.every((x,i)=>x===raw.board[i])&&raw.turn===s.turn&&raw.mark===s.mark&&Array.isArray(raw.rights)&&raw.rights.length===2&&s.rights.every((x,i)=>x===raw.rights[i])}
@@ -71,6 +99,6 @@ function choose(g){
  }
  return best;
 }
-const api={scenarios,session,apply,moveKey,compare,choose,pack,unpack,truncate};
+const api={scenarios,session,apply,moveKey,compare,analyzeChoice,choose,pack,unpack,truncate};
 global.Harbor=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

@@ -50,8 +50,12 @@ with sync_playwright() as p:
     page.locator("#scene").select_option("beacon")
     cell("e4")
     cell("e7")
-    page.locator("#action summary").click()
+    page.get_by_text("移标前后对方行棋路线",exact=False).click()
     assert "c7→c3" in page.locator("#action").inner_text()
+    page.locator("#forecast summary").click()
+    page.wait_for_selector(".forecast-cards")
+    assert "留标 4 格，移标 3 格" in page.locator("#forecast").inner_text()
+    assert page.locator("#step").inner_text()=="0 / 0 手"
     shot(page,"decision")
     page.get_by_role("button",name="落子 · 移标至 e4").click()
     assert page.locator('[data-pos="e4"] .buoy').count() == 1
@@ -60,6 +64,17 @@ with sync_playwright() as p:
     page.locator("#next").click()
     page.reload()
     assert "朱方行棋" in page.locator("#turn").inner_text()
+    page.locator("#scene").select_option("openlane")
+    cell("a5")
+    cell("b4")
+    page.locator("#forecast summary").click()
+    page.wait_for_selector(".forecast-cards")
+    assert "留标 3 格，移标 4 格" in page.locator("#forecast").inner_text()
+    page.get_by_role("button",name="落子 · 移标至 a5").click()
+    cell("a2")
+    cell("a6")
+    page.get_by_role("button",name="落子 · 保留潮标").click()
+    assert "朱方" in page.locator("#turn").inner_text() and "八邻合队" in page.locator("#help").inner_text()
     page.locator("#scene").select_option("full")
     record = json.loads((root/"evidence/full-game.json").read_text())
     for m in record["moves"]:
@@ -84,5 +99,5 @@ with sync_playwright() as p:
     assert page.locator("#manual").is_visible()
     page.keyboard.press("Escape")
     assert not errors, errors
-    print("Chromium 1280×900, 390×844；三落点、移标差集、回看恢复、55 手标准终局、AI 撤着、窄屏与规则弹窗通过")
+    print("Chromium 1280×900, 390×844；落点筛选鼠标与键盘一致、两道反向胜着证明、移标差集、回看恢复、55 手标准终局、AI 撤着、窄屏与规则弹窗通过")
     browser.close()

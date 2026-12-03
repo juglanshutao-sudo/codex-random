@@ -40,6 +40,48 @@ function board(s){
   g.append(b);
  }
 }
+function forecast(s,move){
+ const details=document.createElement('details');
+ details.id='forecast';
+ const title=document.createElement('summary');
+ title.textContent='推演对方下一手';
+ details.append(title);
+ details.ontoggle=()=>{
+  if(!details.open||details.children.length>1)return;
+  const branches=[G.analyzeChoice(game,move,false)];
+  if(s.rights[s.turn-1])branches.push(G.analyzeChoice(game,move,true));
+  const cards=document.createElement('div');cards.className='forecast-cards';
+  const other=names[3-s.turn];
+  for(const [i,branch] of branches.entries()){
+   const card=document.createElement('section'),label=document.createElement('b'),body=document.createElement('p');
+   label.textContent=(i?'移标至 ':'留标于 ')+E.coord(branch.next.mark);
+   if(branch.end){
+    body.textContent=(branch.end.winner?names[branch.end.winner]+'胜':'和棋')+' · '+branch.end.why+'，此手即终局。';
+   }else{
+    const verdict=branch.wins.length?other+'有 '+branch.wins.length+' 条一手胜路':other+'无一手胜路';
+    body.textContent=verdict+'（已查 '+branch.tested+' 种回应）';
+   }
+   card.append(label,body);
+   for(const r of branch.wins){
+    const witness=document.createElement('div');witness.className='witness';
+    const options=r.choices.map(c=>(c.shift?'移标':'守标')+'·'+c.why);
+    witness.textContent=G.moveKey(r)+'　'+options.join(' / ');card.append(witness);
+   }
+   cards.append(card);
+  }details.append(cards);
+  if(branches.length===2){
+   const witnesses=new Map();
+   for(const branch of branches)for(const r of branch.wins)witnesses.set(G.moveKey(r),r);
+   for(const [key,r] of witnesses){
+    const a=E.count(branches[0].next,r.from,r.axis),b=E.count(branches[1].next,r.from,r.axis);
+    if(a===b)continue;
+    const line=document.createElement('p');line.className='line-proof';
+    line.textContent=key+' 相隔 '+r.n+' 格。该整线步长：留标 '+a+' 格，移标 '+b+' 格。';details.append(line);
+   }
+  }
+ };
+ return details;
+}
 function panel(s,end,past){
  const a=$('action');a.replaceChildren();
  $('turn').textContent=past?'回看第 '+cursor+' 手':end?(end.winner?names[end.winner]+'合局胜':'双方和棋'):names[s.turn]+'行棋';
@@ -62,6 +104,7 @@ function panel(s,end,past){
   let note=document.createElement('div');note.textContent='新增 '+(d.add.join('、')||'无')+'。消失 '+(d.loss.join('、')||'无')+'。此处仅比较几何路线，终局不再行棋。';
   summary.append(info,note);a.append(summary);
  }
+ a.append(forecast(s,m));
 }
 function paint(){
  const focusBoard=document.activeElement?.classList.contains('cell'),s=game.positions[cursor],end=game.results[cursor],past=cursor<game.actions.length;
