@@ -33,3 +33,14 @@ python -B verify.py --out /tmp/quarterturn-check
 ```
 
 作品文本、界面、纸样、代码和配图均为本批原创，无外部字体或素材随包分发。系统字体取决于设备。适合方块汉字、常见标点或短拉丁语单字素，罕见字及彩色 Emoji 的纸上效果受字体影响。公开来源、三组参照及设计取舍见[创作约定](design.md)，各阶段工作见[版本记录](evidence/versions.md)。
+
+## 作者终校
+
+打开“**四向校样**”可并排查看四张孔位图。每个孔都有 1–9 的读序，图下方列出当前成品字页上的行列地址。短句后的空孔仍保留号码，这样可分辨应该留白和漏排的字。点击任一幅回到该向单独试读；“打印四向校样”生成一张作者用 A4。“打印纸样”生成交给收信人的两页，核对两种输出时应使用同一份手稿。[四向作者校样](evidence/v3/four-turn-proof.pdf) · [配套成品](evidence/v3/matching-letter.pdf) · [此版手稿](evidence/v3/proof-manuscript.json) · [实机截图](evidence/v3/desktop.png)
+
+独立评审曾在两个汉字间插入 U+200B，在第二孔印出意外的空白。修复后错误定位到第二格，手稿仍可保存，纸样、SVG 和作者校样须在改正后出纸。12 类字符边界与实际墨迹见[字素检查](evidence/v2/character-report.json)。一页作者校样按四个图框读出 36 个孔的序号、字形和坐标，同时读取匹配成品的实际裁孔，两者均还原同一改稿。[纸样复读记录](evidence/v3/proof-report.json)
+
+```sh
+python -B character_check.py --out /tmp/quarterturn-chars
+python -B proof_check.py --out /tmp/quarterturn-proof
+```

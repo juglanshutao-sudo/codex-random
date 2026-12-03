@@ -43,13 +43,21 @@ function renderPrint(valid) {
     const desc = i===0 ? '字页保持直立。模板正面向上叠齐外方框，三角对准「一」。每向从左到右、由上到下读，空孔略过。' :
       '裁下外方框，再裁去带十字的九个小方框。将这面朝上叠在字页上。按字页外的数字由一转到四，每次转四分之一圈。';
     return '<article class="printpage"><h1>'+title+'</h1><h2>'+['字页 · 固定不转','纸窗 · 正面开孔'][i]+'　/　'+sense()+'</h2>'+Q.paper(draft,type)+'<p>'+desc+'</p>'+ruler+'<div class="paperfoot">四次开窗的信　·　A4 单面，100% 实际大小，关闭页眉页脚。　'+(i+1)+' / 2</div></article>';
-  }).join('');
+  }).join('')+'<article class="proofprint"><h1>'+title+'<small>四向作者校样</small></h1>'+
+    '<p>'+sense()+'　·　字页朝上。每幅的红三角是纸窗指针，数字 1–9 为读序。坐标以 A–F 表示行、1–6 表示列。</p>'+
+    '<div class="proofcards">'+AuthorProof.cards(draft)+'</div><p>本页供核稿。制作成品请打印两张等比例纸样。</p></article>';
 }
 function render() {
   const grid=$('#grid'), cells=Q.compile(draft), active=Q.positions(draft,turn);
   const problems=draft.texts.map(Q.problem), valid=!problems.some(Boolean);
   grid.className=mode;
   grid.replaceChildren();
+  const proofMode=mode==='proof';
+  $('#authorproof').hidden=!proofMode;
+  $('.mat').hidden=proofMode;
+  $('.turnrow').hidden=proofMode;
+  if(proofMode) $('#proofcards').innerHTML=AuthorProof.cards(draft,true);
+  $('#printproof').disabled=!valid;
   const clicks=mode==='cut';
   const displayTurn=clicks ? 0 : turn;
   const pos=(displayTurn*draft.direction+4)%4;
@@ -82,7 +90,7 @@ function render() {
   $('#matstate').textContent=status;
   $('#next span').textContent=draft.direction===1?'↻':'↺';
   $('#readout').innerHTML='<small>'+ord(turn)+' / '+(turn+1)+' OF 4</small>'+Q.esc(active.map(n=>cells[n]).join('') || '（空稿）');
-  $('#modehelp').textContent=mode==='cut'?'点选新格，可移动该轨道上的唯一开孔。位置按起始纸窗显示。':mode==='sheet'?'这是固定的下层字页，可与纸样第一页逐格对照。':'按字页从左到右、由上到下读。转动上层纸窗，字页始终朝上。';
+  $('#modehelp').textContent=proofMode?'点一幅可回到该向实际试读。校样按固定字页坐标标出九个孔，换孔或反向后重新排版。':mode==='cut'?'点选新格，可移动该轨道上的唯一开孔。位置按起始纸窗显示。':mode==='sheet'?'这是固定的下层字页，可与纸样第一页逐格对照。':'按字页从左到右、由上到下读。转动上层纸窗，字页始终朝上。';
   document.querySelectorAll('.verse').forEach((row,i)=>{
     row.classList.toggle('current',i===turn);
     const count=$('#count'+i), error=problems[i];
@@ -124,5 +132,16 @@ $('#file').addEventListener('change',async event=>{
   event.target.value='';
 });
 $('#svg').addEventListener('click',()=>{download(Q.paper(draft,'mask'),'image/svg+xml','quarterturn-mask.svg');notice('已导出 180 × 180 mm 的 SVG，其中纸窗边长 140 mm。');});
-$('#print').addEventListener('click',()=>window.print());
+$('#proofcards').addEventListener('click',event=>{
+  const card=event.target.closest('[data-proof-turn]');
+  if(!card) return;
+  turn=Number(card.dataset.proofTurn); mode='read'; render(); $('#next').focus();
+});
+function printMode(name) {
+  document.body.dataset.printMode=name;
+  window.print();
+}
+$('#print').addEventListener('click',()=>printMode('letter'));
+$('#printproof').addEventListener('click',()=>printMode('proof'));
+window.addEventListener('afterprint',()=>delete document.body.dataset.printMode);
 fields();render();$('#saveState').textContent=resumed?'已恢复本机手稿':'原创样稿';
