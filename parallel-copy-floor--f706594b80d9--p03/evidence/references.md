@@ -9,3 +9,7 @@
 | [Chris Fallin：Cranelift regalloc2 的 Parallel Move Resolution 与 Scratch Registers and Cycles](https://cfallin.org/blog/2022/06/09/cranelift-regalloc2/#parallel-move-resolution) | 文中以三环展示 4 步，单写者使剩余环简单；分配器还需查找可借寄存器，缺少时退到栈槽，处理内存到内存的移动。 | 用同一三环校验示例，并把普通寄存器中的已有副本纳入 BFS 生命周期；超出此抽象的访存代价和寄存器类别没有测量。 |
 
 这些资料直接显示编译器后端有并行复制这一任务。把来源数、临时位置和指令数放在一个可审计的对照实验中，属于本实验提出的研究问题。
+
+## V2 补入的最短调度基准
+
+2026-12-03 查阅 Boissinot、Darte、Rastello、Dupont de Dinechin、Guillon 的 CGO 2009 论文 *Revisiting Out-of-SSA Translation for Correctness, Code Quality, and Efficiency*，III.C 与算法 1。作者先把树上的值复制到已可覆盖的叶子，记录每个入口值最后可用的位置，再用这个位置解决带枝环。只有没有旁枝的非平凡环需要额外保存。作者也指向 C. May 的更早工作。本项目采用这个已知基准，单独实现遍历图计数、独立状态搜索与可重放对照，原始贡献在实验与实测分布。论文的 SSA 构造、合并和处理重命名约束的部分超出实验范围。[论文第 8–9 页](https://bernsteinbear.com/assets/img/boissinot-out-ssa.pdf#page=8)

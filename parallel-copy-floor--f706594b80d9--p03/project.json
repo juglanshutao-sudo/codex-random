@@ -3,10 +3,10 @@
   "project_id": "20261202-f706594b80d9-P03",
   "title": "并行复制的最短落地序列",
   "category": "G",
-  "core_mechanism": "以符号状态广搜精确计数，比较快照法与单临时位置破环法，并逐步重放 SSA 边的并行寄存器赋值。",
-  "version": "V1",
-  "status": "ready_for_independent_review",
-  "run": "python -B copyfloor.py solve examples/cycle-with-fanout.json",
-  "demo": "evidence/counterexample.txt",
-  "review": null
+  "core_mechanism": "快照、单槽破环及追踪已保存副本的标量并行赋值调度，与结构下界和两种独立编码的最短状态搜索逐例对照。",
+  "version": "V3",
+  "status": "ready_for_independent_recheck",
+  "run": "python -B copyfloor.py solve examples/double-fanout.json --distance",
+  "demo": "evidence/v3/double-fanout.txt",
+  "review": "reviews/reproduction.md"
 }
