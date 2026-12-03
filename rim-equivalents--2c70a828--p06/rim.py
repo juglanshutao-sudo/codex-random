@@ -118,9 +118,16 @@ def export(source, destination, dimensions):
     if destination.exists():
         raise Invalid(f'{destination}: output exists; choose a new directory')
     files = [source/'sherds.csv', source/'joins.csv']
+    scope_path = source/'scope.txt'
+    if scope_path.exists():
+        files.append(scope_path)
     def hashes():
         return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     before = hashes()
+    sample_scope = (scope_path.read_text(encoding="utf-8").strip() if scope_path in files
+                    else "All rows in the supplied sherd register; parent assemblage and selection unspecified.")
+    if not sample_scope:
+        raise Invalid("scope.txt: describe the input register and its selection")
     sherds, joins = load(source)
     membership, components = link_components(sherds, joins)
     total = metrics(sherds, membership, sherds)
@@ -157,7 +164,7 @@ def export(source, destination, dimensions):
                 crossing.append(unit)
         write_table(out/'components.csv', units[0].keys(), units)
         write_table(out/'cross-context.csv', units[0].keys(), crossing)
-        manifest = dict(format_version=1, grouped_by=dimensions, whole_register=total,
+        manifest = dict(format_version=2, sample_scope=sample_scope, grouped_by=dimensions, whole_register=total,
                         cross_context_components=len(crossing), hashes_sha256=before, scope=SCOPE,
                         coverage='Measured rim rows / all rim rows. Empty result means no denominator.',
                         eve='Sum of measured rim percentages / 100. Empty means no measurement.')

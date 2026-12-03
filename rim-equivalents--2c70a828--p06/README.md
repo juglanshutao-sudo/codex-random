@@ -53,3 +53,5 @@ python3 -B -m unittest discover -v -s tests
 默认按 context,fabric 分组；可用 `--by context` 或 `--by context,fabric,form` 等组合。先校验全量，再发布一整份新目录。错误会返回退出码 2；修正原表后重跑。已有输出可重新打开并单独查阅；另选目录可比较两轮结果，核对原表哈希。可在 [evidence](evidence) 查看已经实际跑出的教学和发掘样例。
 
 [阶段记录](STAGES.md) · [研究、取材与权利](SOURCES.md)
+
+任何登记目录都可添加 UTF-8 `scope.txt`，写明取样范围、筛选条件、母体和来源；工具把原文嵌入 report.json 的 sample_scope 并记录文件哈希。Claverham 的 7/7 仅代表按正读数且单片筛选的七行。完整档案中两时期共有 51 片、1153 g，同期发表文字给出 48 片、1116 g；两处均为 0.92 EVE。[原表与四级分母](SOURCES.md#原表报告与筛选分母)

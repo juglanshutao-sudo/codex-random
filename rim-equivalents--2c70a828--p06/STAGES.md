@@ -19,3 +19,9 @@
 | 自动检查 | 8 项通过，含全图穷举、上限跨层不可相加、整批 EVE 可超 1、同器超 100% 报错、矛盾接合、未测与零、错误输入和已有导出保护。[原始运行日志](evidence/test-v1.txt) |
 
 剩余边界：使用者须在实体清点时保证同一实物只有一个片号，并判断圆度是否足以量测。带团组实测的档案只有在能恢复逐片出处时才可进入接合台账。独立评审待进行。
+
+## V2 · 从上游复现取样并限定导出分母
+
+独立评审指出 V1 核对只从九行摘录开始，且脱离目录的导出缺乏取样说明。复现 V1 的 `archive_rows=9` 和无 sample_scope 的 report.json 后，从有许可的 57 行原档重建所有筛选和逐片映射，接受外部 CSV 参数。新增对 51/1153 与发表 48/1116 的口径核对，列出两条可对应差额的档案行，保留归类原因未明。导出嵌入用户的取样范围，项目元数据已补齐。
+
+实测 `python3 evidence/check_claverham.py`、`python3 rim.py examples/claverham 新目录 --by fabric,form` 与 9 项回归。移去原档行会中止对照；导出重开可读到样本、整批、发表三组分母。[原始结果](evidence/v2/reconciliation.json) · [脱离项目也可读的导出](evidence/v2/claverham/report.json) · [测试记录](evidence/v2/tests.txt) · [版本哈希](evidence/v2/files.sha256)

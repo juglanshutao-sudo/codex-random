@@ -53,6 +53,22 @@ class Workflow(unittest.TestCase):
         total = json.loads((self.dest/'report.json').read_text())['whole_register']
         self.assertEqual((total['eve'], total['sherds']), ('0.39', 7))
 
+    def test_archive_and_detached_scope(self):
+        result = self.run_report(ROOT/'examples/claverham')
+        self.assertEqual(result.returncode, 0)
+        manifest = json.loads((self.dest/'report.json').read_text())
+        self.assertIn('Count=1', manifest['sample_scope'])
+        self.assertIn('scope.txt', manifest['hashes_sha256'])
+        source = ROOT/'examples/claverham/WESTM_2023_22_Pottery_detailed.csv'
+        rows = source.read_text(encoding='utf-8-sig').splitlines()
+        bad = self.src/'upstream.csv'
+        bad.write_text('\n'.join(rows[:10]+rows[11:]))
+        bad_run = subprocess.run([sys.executable, ROOT/'evidence/check_claverham.py',bad],capture_output=True)
+        self.assertEqual(bad_run.returncode, 2)
+        audit = json.loads(subprocess.check_output([sys.executable, ROOT/'evidence/check_claverham.py',source]))
+        self.assertEqual(audit['source_minus_appendix'], {'sherds':3,'grams':37})
+        self.assertEqual(audit['source_positive_single_sherds']['grams'], 295)
+
     def test_transitive_contradiction(self):
         self.append('joins.csv', 'T01,T03,different,Distinct profile')
         self.assertIn('contradictory', self.run_report().stderr)

@@ -18,3 +18,17 @@ Cotswold Archaeology (2024), *Database: detailed pottery assessment*, Archaeolog
 - 九记录合计 14 片、580 g、92 个口沿百分点（0.92 EVE）。同一项目发掘报告附录 B 独立公布整批晚期史前/罗马陶器 48 片、1116 g、0.92 EVE。所摘正读数覆盖计量分子，片数和重量仅对应这九批，七条单片示例为 0.39。[发掘报告](https://reports.cotswoldarchaeology.co.uk/wp/content/uploads/2023/12/CR1432_1-Claverham-Works-Excavation-Report.pdf#page=43)
 
 教学登记、接合笔记均为本项目原创虚构样本，允许以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 复用。上述标准、手册和发掘报告只提供事实引用与链接。Python 运行时与标准库为外部依赖，适用 [PSF License](https://docs.python.org/3/license.html)；没有打包第三方代码。
+
+## 原表、报告与筛选分母
+
+2026-12-03 复算采用本目录附带的 CC BY 4.0 原始 CSV，权利、作者与上列 ADS 对象一致。文件逐字节保留，SHA-256 为 `bc4b900ab57067bfb81e243717169a14c68d94151ef36845f8ecca3b07fb9e96`。也可下载原表并给 `python3 evidence/check_claverham.py original.csv` 传入副本。程序从全表提取、逐列比对摘录和七条逐片登记，输出每一步的分母与文件哈希。[可重算结果](evidence/v2/reconciliation.json)
+
+| 范围 | 原记录行 | 陶片 | 克 | EVE |
+|---|---:|---:|---:|---:|
+| 档案所有日期 | 57 | 93 | 2043 | 1.15 |
+| 档案 Roman + Late Prehistoric | 30 | 51 | 1153 | 0.92 |
+| 发表附录 B 开头，两时期合计 | — | 48 | 1116 | 0.92 |
+| 档案 Roman 且 EVEs 为正 | 9 | 14 | 580 | 0.92 |
+| 上行且 Count=1，本工具登记范围 | 7 | 7 | 295 | 0.39 |
+
+附录 B 开头分报 Roman 46 片、1107 g，晚期史前 2 片、9 g；独立累加源表对应为 49 片、1144 g 和 2 片、9 g。表 B1 胎质标签中找不到源表第 30 行 samian?（1033，1 片、3 g）和第 50 行 OXG（1073，2 片、34 g）；二者的算术和正好解释 3 片、37 g 的差额，原表两行的 EVEs 都为零。报告没有给出这两条的取舍记录，故保留两方的统计，不推定归类原因。7/7 的实测覆盖和最大器数 7 只描述筛选后的逐片台账。[附录 B](https://reports.cotswoldarchaeology.co.uk/wp/content/uploads/2023/12/CR1432_1-Claverham-Works-Excavation-Report.pdf#page=43) · [表 B1](https://reports.cotswoldarchaeology.co.uk/wp/content/uploads/2023/12/CR1432_1-Claverham-Works-Excavation-Report.pdf#page=47)
