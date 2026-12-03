@@ -52,13 +52,16 @@ def write_edition(directory, leaves=36, band=1., thickness=.8):
             plate.drawRightString(286*mm,4.3*mm,f'PLATE  {1+index//4:02} / {math.ceil(leaves/4):02}')
         def line(ax,ay,bx,by):
             plate.line((x+ax)*mm,(SHEET_H-y-ay)*mm,(x+bx)*mm,(SHEET_H-y-by)*mm)
-        plate.setStrokeColor(HexColor('#514d45')); plate.setLineWidth(.22)
         for ex,sign in ((0,-1),(WIDTH,1)):
+            plate.setStrokeColor(HexColor('#283331')); plate.setLineWidth(.45)
             for ey,toward in ((0,-1),(total,1)):
                 line(ex+sign*.7,ey,ex+sign*2.6,ey)
                 line(ex,ey+toward*.7,ex,ey+toward*2.6)
-            for ey in (DEPTH,DEPTH+thickness):
-                line(ex+sign*.4,ey,ex+sign*2.6,ey)
+            # Colour and unequal lengths distinguish the pair even in grayscale.
+            plate.setStrokeColor(HexColor('#a33b24')); plate.setLineWidth(.42)
+            for ey,tick in ((DEPTH,4.4),(DEPTH+thickness,2.8)):
+                line(ex+sign*.35,ey,ex+sign*tick,ey)
+        plate.setStrokeColor(HexColor('#283331'))
         plate.setFont('Helvetica',6.5)
         plate.drawString((x+3)*mm,(SHEET_H-y-5)*mm,'HEAD   /   RECTO')
         plate.drawRightString((x+WIDTH-3)*mm,(SHEET_H-y-5)*mm,f'{index+1:03}   /   {leaves:03}')

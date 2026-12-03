@@ -3,6 +3,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.colors import HexColor
+from pressbench import workshop_pages
 
 INK, ACCENT, GREY = '#294240','#a14b32','#637973'
 FACE, EDGE, BACK = '#d59e68','#86aba1','#304c62'
@@ -24,9 +25,9 @@ def make_guide(directory,spec):
     label(16,34,'The tidal station',33,INK,'Times-Roman')
     label(16,46,f"{spec['leaves']} numbered leaves     /     {spec['length_mm']} mm long     /     single-sided A4",11)
     stroke(16,53,194,53,INK,.5)
-    label(16,67,'1. Cut and score',19,INK,'Times-Roman')
+    label(16,67,'1. Score and trim',19,INK,'Times-Roman')
     label(16,76,'Print the plate at actual size. Check the 20 mm ruler. Score the two short ticks before trimming.')
-    label(16,83,'Cut the four outer corners. Keep the printed ink outside. A spare offcut can test a fold.')
+    label(16,83,'Trim along the black corner marks. See leaf 001 enlarged on page 2. Test the stock with page 3.')
     for i,(name,color) in enumerate((('RECTO',FACE),('EDGE',EDGE),('VERSO',BACK))):
         block(24+i*56,93,51,5,color)
         label(24+i*56,106,name,9)
@@ -58,4 +59,6 @@ def make_guide(directory,spec):
     label(16,260,'The closed edge carries the boat. The front faces reveal mudflats; the reverse faces reveal night.')
     stroke(16,273,194,273,INK,.5)
     label(16,281,'This edition has been reconstructed digitally. Print fit and physical registration require a workshop proof.',9,GREY)
-    c.showPage();c.save()
+    c.showPage()
+    workshop_pages(c,directory,spec)
+    c.save()
