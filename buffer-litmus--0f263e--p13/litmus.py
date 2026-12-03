@@ -4,7 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from model import check, compile_program, explore, replay
+from model import check, compile_program, explore, replay, target_values, witness as make_witness
+from fences import counterexample, diagnose
 
 
 def parse_json(text):
@@ -53,17 +54,32 @@ def compare(args, prog):
 
 def export(args, doc, prog):
     desired = parse_json(args.pick)
-    check(isinstance(desired, dict) and set(desired) == set(prog.registers)
-          and all(type(v) is int for v in desired.values()),
-          "--pick needs a JSON object with all final registers: " + ", ".join(prog.registers))
-    target = tuple(desired[r] for r in prog.registers)
+    target = target_values(prog, desired)
     result = explore(prog, args.model, args.limit)
     if target not in result.outcomes:
         raise ValueError("unreachable (exhaustive search)" if result.complete
                          else "unknown (state limit reached, no witness found)")
-    receipt = {"format": "buffer-litmus/1", "program": doc, "model": args.model,
-               "steps": result.path(target), "outcome": desired}
-    print(encode(receipt), end="")
+    print(encode(make_witness(doc, args.model, desired, result, target)), end="")
+
+
+def show_fences(args, doc):
+    report = diagnose(doc, parse_json(args.pick), args.limit, args.max_trials)
+    if args.json:
+        print(encode(report), end="")
+        return
+    print(f"TSO target {assignments(report['target'])}")
+    for index, trial in enumerate(report["trials"]):
+        sites = ", ".join(f"T{tid} after {offset}" for tid, offset in trial["fences"]) or "baseline"
+        print(f"  {index:>3}  {sites}  |  {trial['status']}  |  {trial['states']} states")
+    print(f"Verdict: {report['status']}")
+    if report["best_known"] is not None:
+        print(f"Fewest fences observed sufficient: {report['best_known']}")
+    if report["minimum"] is not None:
+        print(f"Proved minimum: {report['minimum']}")
+        print(f"All placements of that size classified: {report['all_minimum_placements_known']}")
+    if report["trial_limit_reached"]:
+        print("Trial limit reached; some placements were not tested.")
+    print("Save with --json and use replay REPORT --trial INDEX for a surviving counterexample.")
 
 
 def main():
@@ -71,19 +87,27 @@ def main():
     subs = parser.add_subparsers(dest="command", required=True)
     compare_parser = subs.add_parser("compare", help="enumerate both models")
     witness = subs.add_parser("witness", help="write a self-contained witness to stdout")
-    for command in (compare_parser, witness):
+    fences = subs.add_parser("fences", help="find minimum additional TSO fences for an outcome")
+    fences.add_argument("--max-trials", type=int, default=64, help="maximum tested placements")
+    fences.add_argument("--json", action="store_true", help="include counterexamples for surviving trials")
+    for command in (compare_parser, witness, fences):
         command.add_argument("program")
         command.add_argument("--limit", type=int, default=50000, help="maximum distinct states per model")
     compare_parser.add_argument("--json", action="store_true")
     witness.add_argument("model", choices=["SC", "TSO"])
-    witness.add_argument("--pick", required=True, help='register object, e.g. {"T0.rax":0,"T1.rax":0}')
+    for command in (witness, fences):
+        command.add_argument("--pick", required=True, help='register object, e.g. {"T0.rax":0,"T1.rax":0}')
     play = subs.add_parser("replay", help="verify and expand every step")
     play.add_argument("receipt")
     play.add_argument("--json", action="store_true")
+    play.add_argument("--trial", type=int, help="replay a surviving trial by zero-based index")
     args = parser.parse_args()
     try:
         if args.command == "replay":
-            frames = replay(read(args.receipt))
+            receipt = read(args.receipt)
+            if args.trial is not None:
+                receipt = counterexample(receipt, args.trial)
+            frames = replay(receipt)
             if args.json:
                 print(encode(frames), end="")
             else:
@@ -93,11 +117,14 @@ def main():
                 print("Verified final registers: " + assignments(frames[-1]["registers"]))
         else:
             doc = read(args.program)
-            prog = compile_program(doc)
-            if args.command == "compare":
-                compare(args, prog)
+            if args.command == "fences":
+                show_fences(args, doc)
             else:
-                export(args, doc, prog)
+                prog = compile_program(doc)
+                if args.command == "compare":
+                    compare(args, prog)
+                else:
+                    export(args, doc, prog)
     except (OSError, ValueError, RecursionError) as e:
         parser.exit(2, f"error: {e}\n")
 

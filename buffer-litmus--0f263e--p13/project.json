@@ -3,14 +3,26 @@
   "project_id": "20261202-0f263ef70aef-P13",
   "batch_id": "20261202-0f263ef70aef",
   "category": "G",
-  "status": "in_review",
-  "version": "V1",
+  "status": "v3-awaiting-independent-recheck",
+  "version": "V3",
   "summary": "用有限线程程序比较 SC 和 TSO 的寄存器结果，验证写缓冲及完整栅栏的影响。",
-  "core_mechanism": "广度优先枚举线程指令和每核 FIFO 冲刷，保留到各结果的最短可重放路径。",
-  "keywords": ["并发", "TSO", "litmus", "写缓冲", "顺序一致性"],
+  "core_mechanism": "逐状态枚举 SC/TSO；逐层求最少完整栅栏，保存能反驳较小组合的可重放见证。",
+  "keywords": [
+    "并发",
+    "TSO",
+    "litmus",
+    "写缓冲",
+    "顺序一致性"
+  ],
   "run": "python litmus.py compare examples/sb.json",
-  "demo": "demo/replay.txt",
+  "demo": "demo/fences.json",
   "review": "reviews/",
   "author": "/root/p13",
-  "evidence": ["evidence/stages.md", "evidence/research.md", "evidence/v1-tests.txt", "evidence/v1-sha256.txt"]
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/research.md",
+    "evidence/v2-after.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-sha256.txt"
+  ]
 }

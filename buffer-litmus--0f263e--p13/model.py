@@ -181,3 +181,15 @@ def replay(receipt):
     check(s.done(prog), "incomplete witness: pending instructions or buffered writes")
     check(dict(zip(prog.registers, s.registers)) == expected, "witness outcome mismatch")
     return frames
+
+
+def target_values(prog, desired):
+    check(isinstance(desired, dict) and set(desired) == set(prog.registers)
+          and all(type(v) is int for v in desired.values()),
+          "--pick needs a JSON object with all final registers: " + ", ".join(prog.registers))
+    return tuple(desired[r] for r in prog.registers)
+
+
+def witness(doc, model, desired, result, target):
+    return {"format": "buffer-litmus/1", "program": doc, "model": model,
+            "steps": result.path(target), "outcome": desired}

@@ -40,3 +40,19 @@ JSON 对象的 `memory` 给出所有地址的整数初值，`threads` 数组依�
 - [独立四事件实验](evidence/v0_oracle.py) 枚举 24 种写发布和读发生顺序，施加对应栅栏约束，可以单独运行 `python evidence/v0_oracle.py`。
 - [八个测试](test_litmus.py) 覆盖消息传递、最新匹配写转发、FIFO 发布、栅栏仅等待本核、截断、篡改见证和 CLI。[实跑记录](evidence/v1-tests.txt)
 - [输入出处与参照](evidence/research.md) · [版本与门槛](evidence/stages.md) · [独立评审入口](reviews/)
+
+## 最少需要几处栅栏
+
+给定一个希望排除的 TSO 最终结果，按新增栅栏数量由少到多枚举。位置 `[0,1]` 表示在原始线程 T0 已执行第 1 条指令之后插入完整栅栏。搜索包含各线程全部内部间隙，跳过紧邻已有 fence 的位置。线程开始时写缓冲为空，结尾的额外栅栏只影响排空时间，均无法改变此模型的最终寄存器集合。
+
+```sh
+python litmus.py fences examples/sb.json --pick '{"T0.rax":0,"T1.rax":0}'
+python litmus.py fences examples/sb.json --pick '{"T0.rax":0,"T1.rax":0}' --json > /tmp/sb-fences.json
+python litmus.py replay /tmp/sb-fences.json --trial 1
+```
+
+原程序只有两个位置。两种单侧插法均保留 00，各自有可重放反例。两处都插后，完整搜索的 31 个状态均没有 00，故最少需两处。报告以原始文档、位置列表及反例凭据记录每个试验。`--trial` 使用从 0 开始的编号，回放会核对目标、程序、所加栅栏和每个动作。[完整报告](demo/fences.json) · [单侧栅栏反例逐步记录](demo/single-fence-replay.txt)
+
+每个方案最多探索 `--limit` 个状态，最多测试 `--max-trials` 个放置方案（默认 64）。有见证即证明该方案仍容许目标。确认排除必须穷尽此方案的状态空间。确认最少数量还要求更小的每一个方案均有存活反例；同等数量的其他位置可能尚未全部核实，详见 `all_minimum_placements_known`。若所有方案都产生存活反例，报告 `no-solution`。设置 `--limit 31` 后仍能证明双侧可排除 00，但三个更小方案均是未知，故最低数量留空。[预算边界](demo/fences-limited.txt)
+
+输入文件、查询和凭据各层的键必须唯一。含重复地址、寄存器或模型字段的输入会显示冲突的键并以状态 2 退出。[评审原始反例](reviews/independent-v1.md) · [修复验证](evidence/v2-after.txt) · [最终测试记录](evidence/v3-tests.txt)
