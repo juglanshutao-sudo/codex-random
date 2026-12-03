@@ -15,12 +15,12 @@
     "解释器"
   ],
   "project_path": "projects/resume-frame--513aa26c7a--p13",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 resume_frame.py run examples/forward.json --trace",
-  "demo": "examples/forward.json",
-  "review": "reviews/",
+  "demo": "evidence/v3/import-abort.txt",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
@@ -32,5 +32,15 @@
       "verify_inspect.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P13.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P13.json",
+  "source_commits": {
+    "V1": "cc844099ce319ed84cd787b7803c9dcda160da97",
+    "V2": "ab8460499575922f6ab945484c7451a037416f87",
+    "V3": "a5c72d492b0a2c1c18d0398f7d590f7425d7fc21"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "跟踪捕获、转发、恢复和返回。相同主体搭配两种策略分别返回 16 和 422，可从归档定位未返回的恢复调用。",
+  "counts_toward_demand_quota": false
 }

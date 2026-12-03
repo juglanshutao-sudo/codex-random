@@ -15,16 +15,26 @@
     "SQLite"
   ],
   "project_path": "projects/prefix-loom-join--513aa26c7a--p15",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B loom.py run examples/tiny.json --order b c a --trace 8 --binary-plan R S T -o /tmp/prefix-loom-result.json",
-  "demo": "evidence/tiny-result.json",
-  "review": "reviews/",
+  "demo": "evidence/v3-trap-plan.json",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P15.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P15.json",
+  "source_commits": {
+    "V1": "15c116c20a4304e199ef6bdf8114581f1b466cce",
+    "V2": "851883f83b1818889bbc97bbf89a666f0df98bce",
+    "V3": "0b79cfa7d16d38364a9418d944381c80f957cd70"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "逐列求交并解释键跳转。四表实例的最优左深计划累计 30 行，贪心为 32 行，全部 24 种表序逐步与 SQLite 核对。",
+  "counts_toward_demand_quota": false
 }

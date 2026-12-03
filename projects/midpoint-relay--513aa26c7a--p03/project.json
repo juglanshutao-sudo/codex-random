@@ -15,16 +15,28 @@
     "最近偶数"
   ],
   "project_path": "projects/midpoint-relay--513aa26c7a--p03",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": true,
   "run": "python3 -B relay.py trace --grid-bits 6 --q 4 --p 3 --x 73/64",
-  "demo": "examples/73-of-64.json",
-  "review": "reviews/",
+  "demo": "examples/binary32-to-binary16.jsonl",
+  "review": "reviews/literature-final.md",
   "checks": [
     [
       "verify.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P03.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P03.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "56e1b21311db888302fd25f950f9a7291bd0c6f3",
+    "V3": "73478bf116ed0c15ba16e4e2b9429e0be80465e1"
+  },
+  "review_reports": [
+    "reviews/literature-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
+  ],
+  "result": "无需逐点穷举即可查询 256 位格点。1,524 个解析分歧区间和穷举吻合，另有 28 组 IEEE 位串。",
+  "counts_toward_demand_quota": false
 }

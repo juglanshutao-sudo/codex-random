@@ -15,12 +15,12 @@
     "裁纸"
   ],
   "project_path": "projects/tidal-post-stacks--513aa26c7a--p09",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B post.py play examples/ferry.json",
   "demo": "examples/cards.svg",
-  "review": "reviews/",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
@@ -32,5 +32,15 @@
       "verify_replay.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P09.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P09.json",
+  "source_commits": {
+    "V1": "3f215186c8ae5312d52afbd70145a943fbd147af",
+    "V2": "ee30d10885dac961449c498fef125e526987a09a",
+    "V3": "10a301fd6ace8e5c84b99571fdcc71c8eee86d2e"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "可打印、可重玩的封栈纸牌。导入纸面动作后能回到首次失去胜线前的状态，十牌案例第九步出现分叉。",
+  "counts_toward_demand_quota": false
 }

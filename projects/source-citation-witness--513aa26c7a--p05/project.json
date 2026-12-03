@@ -15,12 +15,12 @@
     "文件引文"
   ],
   "project_path": "projects/source-citation-witness--513aa26c7a--p05",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B witness.py example/source \"$(cat example/citation.txt)\" > /tmp/citation-receipt.json",
   "demo": "example/receipt.json",
-  "review": "reviews/",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "v0_oracle.py"
@@ -35,5 +35,15 @@
       "verify_stream.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P05.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P05.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "d855d0ffe913035c3f4b2c490172e2a1d6b801ca",
+    "V3": "a32803586aac43a7fb68dec280158831fc9191ad"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "对照源码归档、文件与行范围，能从 33,816,593 字节文件流式提取指定行，并给出无效限定符的独立诊断。",
+  "counts_toward_demand_quota": true
 }

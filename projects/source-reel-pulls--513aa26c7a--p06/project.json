@@ -15,12 +15,12 @@
     "源卷回剪"
   ],
   "project_path": "projects/source-reel-pulls--513aa26c7a--p06",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python3 -B pull.py samples/cut.edl samples/reels.csv --rate 25 --before 5 --after 4 --out demo-pulls",
-  "demo": "samples/ready/pulls.csv",
-  "review": "reviews/",
+  "demo": "evidence/v3-replay.txt",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
@@ -29,5 +29,15 @@
       "evidence/replay_handoff.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P06.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P06.json",
+  "source_commits": {
+    "V1": "e3c2b921a13983b162c9ffc96d5c9795fac20404",
+    "V2": "029aec4ebc9dcc1bbe3da2d00fd5e8e555cf4183",
+    "V3": "5231dce12963c0f84f320ad8738f01f59d49a41f"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "冻结帧与单轨重叠有逐事件诊断。仅用三段抽条与回剪表重建五镜头的 42 帧，逐帧一致。",
+  "counts_toward_demand_quota": true
 }

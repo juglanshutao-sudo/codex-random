@@ -15,12 +15,12 @@
     "编排"
   ],
   "project_path": "projects/quote-weft--513aa26c7a--p11",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python -B quote_weft.py solve examples/ember.json --unlock A",
-  "demo": "editions/shower/worksheet.svg",
-  "review": "reviews/",
+  "demo": "editions/workshop-choice-2/worksheet.svg",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
@@ -32,5 +32,15 @@
       "verify_selection.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P11.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P11.json",
+  "source_commits": {
+    "V1": "d5af461b23895e359444f82d0e7ce40c5dbbad4a",
+    "V2": "fbda44e04a6a2eae5c88baa29b03cf7ede272f0c",
+    "V3": "8e01c7ef2b6fe4393350df4204a46a9af33f0c99"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "六槽题面可在候选答案间比较、选版和重开。两套长题的 54 个字母逐格回填，末排与页脚保留填写空间。",
+  "counts_toward_demand_quota": true
 }

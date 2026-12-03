@@ -15,12 +15,12 @@
     "最小二乘"
   ],
   "project_path": "projects/analyzer-aperture--513aa26c7a--p04",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": true,
   "run": "python3 -B analyzer.py study my-study --axes 0 30 75 179 --s0 100 --degree 0.4 --sigma 1",
-  "demo": "evidence/v1_example/report.json",
-  "review": "reviews/",
+  "demo": "evidence/v3_cases.json",
+  "review": "reviews/literature-final.md",
   "checks": [
     [
       "-m",
@@ -28,5 +28,17 @@
       "-v"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P04.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P04.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "f631a6e58ef22957a2f2dbf36738208073d56e7e",
+    "V3": "82e4d3744c63ada289196be8ae8d328a8f681f84"
+  },
+  "review_reports": [
+    "reviews/literature-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
+  ],
+  "result": "四角偏振反演分别报告模型失配和方向不确定度。40σ 残差样例的 χ² 为 1600，自由度为 1。",
+  "counts_toward_demand_quota": false
 }

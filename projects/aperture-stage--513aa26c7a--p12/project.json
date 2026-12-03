@@ -15,16 +15,26 @@
     "裁片"
   ],
   "project_path": "projects/aperture-stage--513aa26c7a--p12",
-  "status": "独立审查中",
-  "version": "V1",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "exploratory": false,
   "run": "python stage.py render examples/harbour.json harbour-first",
-  "demo": "evidence/v1/paper-proof.png",
-  "review": "reviews/",
+  "demo": "evidence/v3/limited.png",
+  "review": "reviews/independent-final.md",
   "checks": [
     [
       "verify.py"
     ]
   ],
-  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P12.json"
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P12.json",
+  "source_commits": {
+    "V1": "7b4e242cfc9e5536e2556962fcf087a26ab1bb46",
+    "V2": "ed3a3d74631b8713a340ad0eee6f2afcb67270de",
+    "V3": "01e33427b9c1a3a925f22a83cfb4b7cdd197c657"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "按纸片和层距绘制折边及安全开度。15 mm 宽、60 mm 跨距的示例可算出首次接触位置 58.095 mm。",
+  "counts_toward_demand_quota": true
 }
