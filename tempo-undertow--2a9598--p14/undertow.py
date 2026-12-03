@@ -186,7 +186,9 @@ def render(params, period, dest):
         for h in hits:
             rows.writerow({k:round(v,8) if isinstance(v,float) else v for k,v in asdict(h).items()})
     (dest/"render.json").write_text(json.dumps(dict(sample_rate=RATE,duration=duration,events=len(hits),
-        period=period,root_hz=params["root_hz"],linear_gain=scale,chapters=timestamps),indent=2,ensure_ascii=False)+"\n")
+        period=period,root_hz=params["root_hz"],linear_gain=scale,chapters=timestamps,
+        piece_title=params["title"],cells=[{key:c[key] for key in ("lead","answer","pulse","responses")}
+                                           for c in params["chapters"]]),indent=2,ensure_ascii=False)+"\n")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

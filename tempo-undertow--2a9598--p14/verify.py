@@ -128,10 +128,10 @@ def audit(folder, config):
         octave_exchanges=exchanges,chapter_rms=energy,seams=seams,loop_frames=len(loop),loop_wrap_step=float(
             np.max(abs(loop[0].astype("i4")-loop[-1]))/32768),max_circular_reconstruction_error_lsb=difference)
 
-def playback(folder,path):
+def playback(folder,path,audio_name="undertow.opus",metadata_name="render.json"):
     raw = np.fromfile(path,dtype="<i2").reshape(-1,2)
-    reference = decode(folder/"undertow.opus","s16le")
-    meta = json.loads((folder/"render.json").read_text())
+    reference = decode(folder/audio_name,"s16le")
+    meta = json.loads((folder/metadata_name).read_text())
     # Estimate device preroll with normalised correlation. Loud neighbouring
     # strikes otherwise win an unnormalised match even at the wrong time.
     rate = ut.RATE

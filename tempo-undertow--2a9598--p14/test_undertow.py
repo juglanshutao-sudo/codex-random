@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 import undertow as ut
+from listening_score import chapter_caption
 
 PARAMS = json.loads((ut.HERE/"score.json").read_text())
 
@@ -45,6 +46,16 @@ class EventClock(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ut.render(broken,12.,dest)
             self.assertFalse(dest.exists())
+
+    def test_reviewer_edits_are_described_by_new_notes(self):
+        first=copy.deepcopy(PARAMS["chapters"][0])
+        third=copy.deepcopy(PARAMS["chapters"][2])
+        first["pulse"]=[1,.1,.1,.1,1,.1,.1,.1]
+        third["responses"]=[[.5,.65],[4.5,.65]]
+        self.assertIn("木击重音 0、4 ",chapter_caption(first,[]))
+        self.assertIn("籽响应答 0.5、4.5",chapter_caption(third,[]))
+        third["responses"]=[]
+        self.assertIn("籽响应答 无",chapter_caption(third,[]))
 
     def test_edges_and_centre_have_expected_gain(self):
         self.assertEqual(ut.layer_gain(-2),0)

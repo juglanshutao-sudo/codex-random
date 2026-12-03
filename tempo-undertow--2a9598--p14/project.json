@@ -10,12 +10,36 @@
   "main_user_action": "播放三章，沿带秒数的点谱追踪换层，循环折流一圈，改写节奏或周期并重新合成",
   "core_mechanism": "倍速节奏层按指数拍率排定起音，周期边界用余弦平方增益接班；木、陶、簧三种主题共享固定的 D 基音",
   "technology": "Python 3、NumPy、SciPy、FFmpeg、Ogg Opus、FLAC、CSV、可生成的 PDF 点谱",
-  "keywords": ["Risset 节奏", "永续加速", "原创打击乐", "固定基音", "分层事件谱"],
-  "version": "V1",
-  "status": "三章 V1 及全曲播放回录已冻结，待独立审查",
+  "keywords": [
+    "Risset 节奏",
+    "永续加速",
+    "原创打击乐",
+    "固定基音",
+    "分层事件谱"
+  ],
+  "version": "V3",
+  "status": "V2 改谱点谱复核、V3 三路对听及播放回录已冻结",
   "entry": "media/undertow.opus",
   "demo": "media/undertow.opus",
-  "evidence": ["media/undertow-master.flac", "media/crosscurrent-loop.flac", "media/listening-score.pdf", "media/events.csv", "evidence/measurements.json", "evidence/playback.json", "evidence/alternate-period.json", "evidence/tests.txt", "evidence/v0.json"],
+  "evidence": [
+    "media/undertow-master.flac",
+    "media/crosscurrent-loop.flac",
+    "media/listening-score.pdf",
+    "media/events.csv",
+    "evidence/measurements.json",
+    "evidence/playback.json",
+    "evidence/alternate-period.json",
+    "evidence/tests.txt",
+    "evidence/v0.json",
+    "evidence/v2-edited-page.png",
+    "media/compare.json",
+    "evidence/v3-playback.json",
+    "evidence/v3-edited-control.json",
+    "evidence/v3-tests.txt"
+  ],
   "reproduce": "python undertow.py --period 12 --out ./my-take && python verify.py ./my-take",
-  "source_version": "evidence/v1.sha256"
+  "source_version": "evidence/v3.sha256",
+  "run": "python undertow.py --out ./my-take && python comparison.py ./my-take",
+  "comparison": "media/compare.opus",
+  "review": "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/P14.md"
 }
