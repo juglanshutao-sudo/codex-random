@@ -11,11 +11,46 @@ python3 run.py demo
 python3 run.py pack examples/shift.txt shift.rns --bits 12
 python3 run.py unpack shift.rns shift.restored.txt
 python3 run.py trace examples/bits.rns --start 7 --steps 3
+python3 run.py trace examples/bits.rns --start 7 --steps 3 --direction encode
+python3 run.py cost examples/shift.rns
 ```
 
 `pack` 读取任意二进制文件。`unpack` 完成校验后写出文件。`trace` 输出 JSON，包含模型、帧与边流长度，以及指定窗口内每步的状态、槽位、字节和边流偏移。索引从零开始，窗口外的内容仍会完整解码、校验。可用 `--steps 0` 只查看模型和摘要。命令失败时向标准错误输出原因并返回 2。
 
 [完整运行示例](evidence/demo.txt) · [金向量帧](examples/bits.rns) · [示例文本](examples/shift.txt) · [对应二进制帧](examples/shift.rns)
+
+## 从窗口回放编码或解码
+
+窗口使用原文字节索引，实际覆盖半开区间 `[window.start, window.stop)`。`requested_start` 与 `requested_steps` 保留命令参数，`returned` 给出实际步数。
+
+| 24 字节输入上的请求 | 实际区间 | 状态 |
+| --- | --- | --- |
+| 从 7 起取 3 步 | [7, 10) | `full` |
+| 从 23 起取 3 步 | [23, 24) | `clipped` |
+| 从 24 起取 1 步 | [24, 24) | `at_end` |
+| 从 25 起取 1 步 | [24, 24) | `past_end` |
+| 从 7 起取 0 步 | [7, 7) | `summary` |
+
+起点越过末尾时优先报告 `past_end`；起点合法且请求零步时报告 `summary`。窗口位于末尾也会完成文件完整性校验。`--direction decode` 按原文索引升序显示。选 `encode` 后，同一窗口按索引降序显示压栈过程。每行的 `state` 是压栈前状态，`emit` 给出编码器实际吐出的字节顺序，`reduced` 是吐出这些字节后的状态，`next` 是完成该次压栈后的状态。`side_offset` 始终指向帧内边流起始处相对偏移，该行的 `emit` 反转后就是此处实际存放的字节。回放沿用发送者的模型，支持外部编写的自定义帧。[窗口输出](evidence/v2-windows.txt)
+
+## 整帧的位数去了哪里
+
+`cost` 校验帧并统计完整原文。JSON 中的 `wire_bits` 有五个互不重叠的整数项。元数据头占 128 位，解码首态占 32 位，频率表占 24k 位，边流占 8S 位，双 CRC 占 64 位。各项之和等于 `frame_bits`。种子 L 由版本固定，无需单独存储。`trace` 的 `cost` 字段也包含同一组结果。
+
+令某字节在原文中出现 nᵢ 次，原文有 N 个字节，实测比例为 pᵢ=nᵢ/N，随帧模型比例为 qᵢ=fᵢ/M。下式只对出现过的符号求和，长度单位为位。
+
+| 字段 | 算法与解释 |
+| --- | --- |
+| `empirical_zero_order_bits` | −Σ nᵢ log₂ pᵢ，即 N 倍的零阶经验熵。它只统计字节分布。每字节的经验熵另见 `empirical_bits_per_symbol`，空原文时该字段为 null。 |
+| `model_ideal_bits` | −Σ nᵢ log₂ qᵢ，按随帧概率描述该串的理想信息量。 |
+| `model_excess_bits` | 二者之差 N·D(p∥q)。内置编码器的频数量化或外部模型与样本不匹配，都可能增加这一项。 |
+| `state_growth_bits` | Δ = log₂(x首/L)，范围为 [0,8)。它表示相对种子的有效状态长度增长。 |
+| `effective_coder_bits` | 8S + Δ，把整字节边流与留在末状态中的信息合并。物理帧为末状态支付完整的 32 位。 |
+| `coder_minus_ideal_bits` | (8S + Δ) 减去模型理想位数。整数状态映射与按字节归一化使这个实测差值可以为正也可以为负。 |
+
+空帧上述总信息量为 0。所有整数位成本都精确，理想信息量按双精度浮点近似。模型和理想信息量相同的不同排列也可能产生不同状态。对于固定精度的特定帧，不能把边流长度简单等同于理想信息量向上取整。
+
+516 字节的值班记录在 p=7 时占 4896 位，p=12 时占 4792 位。将 p 升至 15 后模型理想信息量从 2865.910 降为 2865.716 位，整帧仍是 4792 位。两帧的状态增量分别为 1.912 和 1.729 位。相同实验中，5298 字节的编码器源文件在 p=12 时占 27248 位，相当于 3406 字节。[值班记录的完整成本 JSON](evidence/v3-cost.json) · [11 组实测明细](evidence/v3-study.txt)
 
 ## 手算三次补读
 
@@ -65,11 +100,16 @@ python3 run.py trace examples/bits.rns --start 7 --steps 3
 ```sh
 python3 -B tests/v0.py
 python3 -B tests/check.py
+python3 -B tests/windows.py
+python3 -B tests/cost_native.py
+python3 -B tests/study.py
 ```
 
 V0 在四进制小状态机上枚举解码表，通过反查表确定何时吐出一位，穷举了长度 0 至 8 的全部 511 个二元串。V1 对生产字节帧执行 1,093 个三元短串往返、手算帧、确定性量化、双字节补读、全字节集、真实文件和独立 CLI 进程验证。损坏测试逐个截断 37 字节帧、翻转其每一位，并重算外层 CRC 检查模型、边界、种子以及内容 CRC 的错误路径。[V0 输出](evidence/v0.txt) · [V1 测试输出](evidence/v1-tests.txt)
 
-示例值班记录的 516 个 UTF-8 字节产生 358 字节边流。加入 213 字节模型与 28 字节固定字段后整帧为 599 字节。高重复、较长的文件能摊薄模型开销。实现把单个文件读入内存，采用同一张静态字节模型。精度影响槽数量和比例逼近，同时也影响解码查找表大小。[文件实测](evidence/sizes.tsv)
+示例值班记录的 516 个 UTF-8 字节产生 358 字节边流。加入 213 字节模型与 28 字节固定字段后整帧为 599 字节。高重复、较长的文件能摊薄模型开销。实现把单个文件读入内存，采用同一张静态字节模型。精度影响槽数量和比例逼近，同时也影响解码查找表大小。[V1 文件实测快照](evidence/sizes.tsv)
+
+全量测试用 `python3 -B -m unittest discover -s tests -p '*.py' -v`。跨语言验证需要 C99 编译器 `cc`。C 对照程序以 1 MiB 为单例测试上限，独立完成小端装拆、模型区间查找和 CRC32，支持从标准输入读取 Python 帧，也可用固定非均匀模型产生 Python 可读帧。[两轮改动与交叉验证命令](evidence/changes.md) · [V3 全量测试输出](evidence/v3-tests.txt)
 
 ## 研究记录
 
