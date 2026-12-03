@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument("--out",type=Path,default=root)
+parser.add_argument("--out",type=Path,default=Path("replay-output"))
 out=parser.parse_args().out
 pdf=out/"demo"/"weaving-workbook.pdf"
 info=subprocess.check_output(["pdfinfo",pdf],text=True)

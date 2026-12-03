@@ -5,17 +5,23 @@
   <header><div class="brand"><span class="mark" aria-hidden="true">▧</span> 双面家书</div><span class="headerword">FOLDBACK CLOTH</span><a href="#export">导出织稿 ↓</a></header>
   <section class="intro"><div><div class="eyebrow">DOUBLEWEAVE STUDIO</div><h1>双面家书<span class="seal" aria-hidden="true">织</span></h1></div><p>在一面织出轮廓，在另一面读它的回信。<br>沿竖边翻面，两色经纬随图案换层。</p></section>
   <div class="bench"><section class="work">
-    <div class="sectiontitle"><h2 id="worktitle"></h2><span>12 × 12 图格</span></div>
+    <div class="sectiontitle"><h2 id="worktitle"></h2><div class="worknav"><span>12 × 12 图格</span><button id="zoom">放大单面</button></div></div>
+    <div id="zoomtools" hidden><button id="swap">翻到反面 ↶</button><label>取景 <select id="frame"><option value="all">全幅 12 × 12</option><option value="00">细画 · 左上 6 × 6</option><option value="10">细画 · 右上 6 × 6</option><option value="01">细画 · 左下 6 × 6</option><option value="11">细画 · 右下 6 × 6</option></select></label></div>
     <div class="faces" id="faces">
       <article class="sample"><div class="facehead"><h3>正面</h3><small>RECTO</small></div><svg id="front" class="cloth" viewBox="0 0 192 192" tabindex="0" role="button" aria-label="编辑正面织样。方向键移动，空格落笔"></svg><div class="samplefoot"><span>经 ↑</span><span>右边翻向左侧 ↶</span></div></article>
       <article class="sample"><div class="facehead"><h3>反面</h3><small>VERSO</small></div><svg id="back" class="cloth" viewBox="0 0 192 192" tabindex="0" role="button" aria-label="编辑反面织样。方向键移动，空格落笔"></svg><div class="samplefoot"><span>经 ↑</span><span>↷ 镜读反面</span></div></article>
     </div>
-    <div class="workfoot"><span id="hint">点按或拖画织样，将所选纱色换到表层。</span><button id="zoom">放大单面</button></div><div id="zoomtools" hidden><button id="swap">翻到反面 ↶</button></div>
+    <div class="quickdock" id="quickdock" hidden>
+    <button id="quickA" aria-label="就近选 A 纱"><i class="dot"></i>A 纱</button><button id="quickB" aria-label="就近选 B 纱"><i class="dot"></i>B 纱</button>
+    <select id="quickmode" aria-label="布面操作"><option value="paint">换层绘图</option><option value="inspect">查织法</option><option value="wish">反面期望</option><option value="erase">擦除期望</option></select>
+    <button id="quicksave">保存</button></div>
+    <div class="workfoot"><span id="hint">点按或拖画织样，将所选纱色换到表层。</span></div>
+    <div id="localprobe" hidden></div>
   </section>
   <aside class="tools"><div class="eyebrow">EDITING TOOLS</div><h2>创作工具</h2>
   <label class="fieldlabel" for="titlebox">作品名</label><input id="titlebox" maxlength="48" required>
   <fieldset><legend>画笔与纱色</legend><div id="brushes"><button data-brush="0" aria-pressed="false"><i class="dot" id="dot0"></i>A 纱</button><button data-brush="1" aria-pressed="true"><i class="dot" id="dot1"></i>B 纱</button></div><div class="colors"><label>A <input type="color" id="color0" aria-label="A 纱颜色"></label><label>B <input type="color" id="color1" aria-label="B 纱颜色"></label></div></fieldset>
-  <label class="fieldlabel" for="mode">落笔方式</label><select id="mode"><option value="paint">换层绘图</option><option value="wish">标定反面期望</option><option value="erase">擦除反面期望</option></select>
+  <label class="fieldlabel" for="mode">落笔方式</label><select id="mode"><option value="paint">换层绘图</option><option value="inspect">查织法（点格定位）</option><option value="wish">标定反面期望</option><option value="erase">擦除反面期望</option></select>
   <div class="toolsrow"><button id="undo">撤销</button><button id="blank">新建空白</button></div>
   <div class="saveblock"><button class="primary" id="save">↓ 保存作品</button><button id="open">打开作品</button><input id="file" type="file" accept=".json,application/json" hidden></div>
   <p id="status" role="status"></p></aside></div>
