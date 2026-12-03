@@ -138,7 +138,19 @@ def expectation(c, method, width):
         return 1.0
     if method == "slab_center":
         return 1 + sum(p * d for d, p in mixture) / width
-    return None
+    if method == "slab_touch":
+        # Dilation of the frame prism by the sphere: faces, edge cylinders, corner ball.
+        side = c["frame"]
+        prism = side * side * width
+        surface = 2 * side * side + 4 * side * width
+        edge_coefficient = math.pi * (2 * side + width)
+        total = 0.0
+        for diameter, weight in mixture:
+            r = diameter / 2
+            volume = prism + surface * r + edge_coefficient * r**2 + 4 * math.pi * r**3 / 3
+            total += weight * volume
+        return total / prism
+    raise ValueError(f"unknown estimator {method}")
 
 
 def estimates(c, counts):
@@ -172,10 +184,10 @@ def experiment(c, output):
                             truth_density=truth, mean_density=mean, sd_density=sd,
                             se_density=se, mean_ratio=ratio, relative_bias=ratio - 1,
                             theory_ratio=pred))
-        if pred is not None:
-            checks.append(dict(criterion="agreement_4se", method=method, width=width,
-                               observed=ratio, target=pred, tolerance=4 * se / truth,
-                               passed=abs(ratio-pred) <= 4 * se / truth + 1e-12))
+        criterion = "post_review_touch_4se" if method == "slab_touch" else "agreement_4se"
+        checks.append(dict(criterion=criterion, method=method, width=width,
+                           observed=ratio, target=pred, tolerance=4 * se / truth,
+                           passed=abs(ratio-pred) <= 4 * se / truth + 1e-12))
     for width in c["thicknesses"]:
         excess = sum(grouped["slab_touch", width]) - sum(grouped["slab_center", width])
         checks.append(dict(criterion="positive_edge_excess", method="slab_touch",
