@@ -1,10 +1,29 @@
 """Render individual PDF pages and count non-paper pixels on each physical plate."""
 from pathlib import Path
 import re
+from urllib.parse import unquote_to_bytes
 import shutil
 import subprocess
 
 PROCESS = {"Cyan","Magenta","Yellow","Black"}
+
+def plate_name(token):
+    """Ghostscript writes a literal percent as %25. Decode its filename exactly once."""
+    if re.search(r"%(?![0-9a-fA-F]{2})",token):
+        raise ValueError("malformed percent escape in "+repr(token))
+    raw=unquote_to_bytes(token)
+    try:
+        return raw.decode("utf-8",errors="strict"),raw.hex()
+    except UnicodeDecodeError as exc:
+        raise ValueError("non-UTF-8 colorant bytes "+raw.hex()+" in "+repr(token)) from exc
+
+# The device records its normal spot inventory in the same channel as diagnostics.
+# Strip complete recognized records; a genuine warning elsewhere still carries weight.
+def diagnostic_lines(log):
+    declaration=re.compile(r'%%SeparationColor: ".*" 100% ink = (?:[0-9.-]+ ){4}CMYK')
+    return [line for line in log.splitlines() if not declaration.fullmatch(line)
+            and not line.startswith("%%SeparationName: ")
+            and re.search(r"warning|error|repair|substitut|ignoring",line,re.I)]
 
 def render(source, page, folder, dpi):
     folder.mkdir()
@@ -31,16 +50,21 @@ def render(source, page, folder, dpi):
     for f in sorted(folder.glob("*.tif")):
         if f.name=="plate.tif":
             continue
-        match = re.fullmatch(r"plate(?:\((.+)\)|\.(Cyan|Magenta|Yellow|Black))\.tif",f.name)
+        match = re.fullmatch(r"plate(?:\((.+)\)|\.(Cyan|Magenta|Yellow|Black))\.tif",f.name,re.DOTALL)
         if not match:
             return plates,version,"Unrecognized renderer plate filename: "+f.name
-        name = match.group(1) or match.group(2)
+        try:
+            name,raw_hex = plate_name(match.group(1) or match.group(2))
+        except ValueError as exc:
+            return plates,version,"Unresolved renderer colorant identity: "+str(exc)
+        if any(plate["ink"]==name for plate in plates):
+            return plates,version,"Ambiguous repeated colorant identity: "+repr(name)
         with Image.open(f) as im:
             if im.mode!="L":
                 return plates,version,"Unsupported TIFF mode "+im.mode
             histogram = im.histogram()
             plates.append(dict(ink=name,kind="process" if name in PROCESS else "spot",
-                file=folder.name+"/"+f.name,dimensions_px=list(im.size),
+                colorant_bytes_hex=raw_hex,file=folder.name+"/"+f.name,dimensions_px=list(im.size),
                 marked_pixels=sum(histogram[:255]),min_sample=next(i for i,n in enumerate(histogram) if n)))
     if not PROCESS.issubset({s["ink"] for s in plates}):
         return plates,version,"Incomplete process-plate set"
@@ -58,6 +82,6 @@ def render(source, page, folder, dpi):
         draw.text((x,y+110),label[:28],fill="#242623")
         draw.text((x,y+126),str(plate["marked_pixels"])+" marked pixels",fill="#454840")
     sheet.save(folder/"proof.png")
-    if re.search(r'warning|error|repair|substitut|ignoring',log,re.I):
+    if diagnostic_lines(log):
         return plates,version,"Renderer diagnostics require review; see renderer.log"
     return plates,version,None

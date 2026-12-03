@@ -64,3 +64,7 @@ sha256sum -c evidence/v1/SHA256SUMS
 [OpenPrinting 项目及用途](https://github.com/OpenPrinting/sample-files) · [GWG 套件](https://gwg.org/resources/ghent-pdf-output-suite/) · [Ghostscript tiffsep 原文](https://github.com/ArtifexSoftware/ghostpdl/blob/master/doc/src/Devices.rst) · [qpdf CLI 手册](https://github.com/qpdf/qpdf/blob/main/manual/cli.rst)
 
 授权与原样本、底层色彩配置、第三方图形的归属见 [素材与许可](samples/SOURCES.md)。根目录 LICENSE 适用于原创代码、印单与控制标记。
+
+### V2 设备墨名复核
+
+`python3 tools/verify_names.py` 实际生成八种许可墨名组合，核对原始文件定位、UTF-8 逻辑名、原始字节、CSV 和重开后像素。Ghostscript 将斜杠、非 ASCII 与百分号转义，必须只还原一次。无法确定字节编码的油墨身份列为 unknown。[实测对照](evidence/v2/names.txt)

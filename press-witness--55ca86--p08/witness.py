@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "1.0"
+VERSION = "2.0"
 LIMITS = [
     "Shop intake subset only. Full ISO 15930-7 conformance and press matching require independent checks.",
     "Checks raw PDF page rectangles and job dimensions. Marks and design coverage in bleed are outside scope.",
