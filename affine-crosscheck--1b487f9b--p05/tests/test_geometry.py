@@ -99,6 +99,14 @@ class Geometry(unittest.TestCase):
         self.assertEqual(inspect(ROOT/'samples/shift-be-microns.nii.gz')['maximum']
                          ['displacement']['origin'],[3000,4000,0])
 
+    def test_shared_large_origin(self):
+        origin = 2**54
+        report = self.check(dim=[2,2,2], pixdim=[1,1,1,1], qoffset=[origin,0,0],
+                            srow=[[2,0,0,origin], [0,1,0,0], [0,0,1,0]])
+        self.assertEqual(report['maximum']['ijk'], [1,0,0])
+        for point in report['corners']:
+            self.assertEqual(point['distance_mm'], point['ijk'][0])
+
     def test_real_oracles(self):
         r=inspect(ROOT/'samples/example4d-geometry.nii.gz')
         self.assertAlmostEqual(r['maximum']['distance_mm'],5.501434068792254e-6,places=10)

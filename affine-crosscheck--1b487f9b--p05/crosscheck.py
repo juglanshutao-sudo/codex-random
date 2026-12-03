@@ -112,7 +112,10 @@ def map_voxel(form_info, voxel):
 def measure(q, s, voxel, mm_factor):
     p = map_voxel(q,voxel)
     t = map_voxel(s,voxel)
-    dist = math.dist(p,t)*mm_factor if p is not None and t is not None and mm_factor is not None else None
+    dist = None
+    if p is not None and t is not None and mm_factor is not None:
+        # Differencing matrix terms preserves small offsets at a large common origin.
+        dist = math.hypot(*displacement_terms(q, s, voxel)['total']) * mm_factor
     return dict(ijk=list(voxel), q=p, s=t, distance_mm=dist)
 
 
