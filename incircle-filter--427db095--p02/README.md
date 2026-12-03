@@ -2,6 +2,24 @@
 
 一个 Delaunay 翻边谓词的数值实验。固定三个点 A、B、C，将第四点 D 从圆上往外移一个可表示的数。对随附反例，普通双精度仍报告共圆；带误差界的过滤器回退后给出圆外。二者读取完全相同的四个 binary64 点。
 
+## 从当前对角线 AC 出发
+
+按四边形的边界次序给 A、B、C、D，当前对角线为 AC。下面的命令把 D 向左右各移一格，让判定器决定保留 AC、翻为 BD 或报告两条都合法。
+
+~~~sh
+python -B incircle.py edge-walk samples/ring-edge.json --steps 1
+~~~
+
+| D 相对圆上点的 x 步数 | 普通法 | 过滤法 | 原坐标四阶判官 |
+|---:|---|---|---|
+| −1 | tie | keep | keep |
+| 0 | tie | tie | tie |
+| +1 | flip | flip | flip |
+
+仅当 AC 和 BD 各自的两个端点严格位于另一条对角线的两侧才进行决策。此精确凸性检查对两种策略相同，使差异归因于空圆谓词。凹形、重复点、三点共线或不按边界次序给出的自交四边形返回 ineligible。每步记录十六进制坐标、两个浮点估计、绝对误差界及 |估计|/界；严格大于 1 才能直接认证。指数越界时记录 range 并精算。[三步演示](evidence/demo-v3.json)
+
+把 --steps 加到 32，65 个位置全部回退，基线在 −6、−2、−1、+3 四步做出与真值不同的换边决策。扩展至 256 步后，513 个位置有 300 个回退。负向移动第 151、152 步已获认证，第 153 步重新回退，第 154 至 256 步又均获认证。即使本例真值在同侧保持一致，也不能把通过过滤的最早步数当成整个外侧的阈值。改用 --axis y --steps 4，查询点从 y=0 进入最小次正规数区，八个非零点的真值全是 keep，普通法全给出 tie。独立复核直接比较 x²+y² 与 25，也检查边界次序反转和四类无效局部网格。[65 步逐项证书](evidence/v3-edge-walk.json) · [解析真值与认证连续区段](evidence/v3-edge-verification.json)
+
 ## 运行
 
 在项目目录执行，CPython 3.10+，仅标准库，实测 3.12.14。
@@ -13,6 +31,8 @@ python -B incircle.py scan --count 48 --seed 271828 --steps 1 --failures failure
 python -B incircle.py replay failures.jsonl --line 1
 python -B incircle.py scan --offset 1099511627776 --scale 1
 python -B -m unittest -v
+python -B verify_review.py
+python -B verify_edge.py
 ~~~
 
 自备 JSON 使用 {"points":[[5,0],[3,4],[0,5],[-5,0]]}。前三行定义圆，末行查询点。十进制经一次 binary64 转换；需要逐位保存时使用 points_hex 和四行两个十六进制字符串。程序逐项比较朝向、圆符号与分类。输入格式错或非有限数返回退出码 2，过滤结果与判官不符返回 1。基线错误是实验观测，单独记录。
@@ -33,6 +53,14 @@ python -B -m unittest -v
 两组共 576 次比较，过滤器与判官一致。零偏移三类邻点的 88 条基线错误保存为 [逐条坐标](evidence/failures.jsonl)，其中本地正向组与世界正向组是有意配对的重复，不能算作额外独立样本。大偏移下，先移本地一格的 48 个查询全部舍回原圆；先平移再移一格的步长更大，全部得到可认证的符号。真实观测点示例得到顺时针、圆外，可直接认证。[原点实测](evidence/zero-offset.json) · [大偏移实测](evidence/large-offset.json) · [真实点复演](evidence/replay-observations.json)
 
 默认普通点组每例中位耗时，普通法 984 ns、过滤法 1971 ns、总是精算 4006 ns；精确共圆组分别为 995、4465、2761 ns。耗时包含分类与筛选，每种方法先预热，对同一批输入轮换计时顺序五次，原始纳秒及每例中位值均在 JSON 中。独立判官、生成及 I/O 在计时段外。全回退时先做过滤有额外成本。样本是压力条件，不代表应用中的共圆频率。
+
+## 输入在何时改形
+
+scan 的 ring 和 line 表示生成时的整数模板。每族的 template.label_transitions 逐格记录“理想类别 → 实际类别”，orientation_transitions 则追踪前三点的朝向。coordinate_changed_cases 统计至少一个落地坐标与理想坐标不同的用例；label_changed_cases 只统计内外、共圆或退化标签改变。理想点从整数模板出发，按输入的精确二进偏移平移；世界坐标移动组为两种模板施加同样的实际浮点步长，本地组则施加平移前的步长。用独立判官分别核算理想点与落地点。
+
+在 --offset 9007199254740992、默认 48 例/族时，理想共圆的 48 组中，实际为圆外 28、圆内 16、退化 3、共圆 1。理想共线的 48 组实际全变为圆内。在种子 7 的 24 例中，环模板实际为圆内 10、共圆 1、圆外 11、退化 2。两组过滤误判均为 0。上述精确共圆全回退的统计来自保留整数模板的两组原点，过滤只对实际输入负责。
+
+local-before-offset 中，same_world_bits 是与未扰动世界坐标逐位相等数；nonzero_local_steps_lost 只计当地坐标确实改变、平移后又变回原位的用例。兼容字段 rounded_back_to_unperturbed 仍等于前者。零步的 6 例为 6 个相等、0 个丢失；尺度 7、偏移 2³⁷、2 步的 40 例为 40 个相等、40 个丢失。[四组修订前观测](evidence/v1-review-reproduction.json) · [六组修订后复测](evidence/v2-review-verification.json)
 
 ## 怎样判定
 

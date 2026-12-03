@@ -77,16 +77,27 @@ def exact(points):
     return Decision(orient, sign(translated_det(cross_lift_terms(coords))) if orient else None)
 
 
-def filtered(points):
+def certificate(det, bound):
+    return dict(estimate=det, absolute_error_bound=bound,
+                absolute_ratio=abs(det)/bound if bound else None,
+                strictly_certified=abs(det) > bound)
+
+
+def filtered(points, trace=None):
     """Return (decision, stages requiring exact arithmetic)."""
     if not BINARY64 or any(v and not MIN_SAFE <= abs(v) <= MAX_SAFE
                            for point in points for v in point):
+        if trace is not None:
+            trace["range"] = "exact"
         return exact(points), ("range",)
     left, right = orientation_terms(points)
     orient_det = left-right
     stages = []
     coords = None
-    if abs(orient_det) > ORIENT_BOUND*(abs(left)+abs(right)):
+    orient_bound = ORIENT_BOUND*(abs(left)+abs(right))
+    if trace is not None:
+        trace["orientation"] = certificate(orient_det, orient_bound)
+    if abs(orient_det) > orient_bound:
         orient = sign(orient_det)
     else:
         stages.append("orientation")
@@ -99,7 +110,10 @@ def filtered(points):
     det = translated_det(terms)
     (a,p,q), (b,r,s), (c,t,u) = terms
     permanent = a*(abs(p)+abs(q)) + b*(abs(r)+abs(s)) + c*(abs(t)+abs(u))
-    if abs(det) > INCIRCLE_BOUND*permanent:
+    circle_bound = INCIRCLE_BOUND*permanent
+    if trace is not None:
+        trace["incircle"] = certificate(det, circle_bound)
+    if abs(det) > circle_bound:
         return Decision(orient, sign(det)), tuple(stages)
     stages.append("incircle")
     if coords is None:
