@@ -1,0 +1,163 @@
+{
+  "schema": "cell-volume-desk/1",
+  "sha256": "7af26f59d88b9589f4aab7d240874f6bdb8274deaf386d24e9e316d9efe49250",
+  "blocks": [
+    {
+      "block": "compound_2",
+      "model": {
+        "source": "默认复核假设：六参独立，无固定量，未取得精修协方差"
+      },
+      "status": "calculated",
+      "fields": {
+        "a": {
+          "tag": "_cell_length_a",
+          "unit": "Å",
+          "raw": "10.1659(4)",
+          "line": 5,
+          "column": 21,
+          "value": 10.1659,
+          "su": 0.0004,
+          "state": "numeric"
+        },
+        "b": {
+          "tag": "_cell_length_b",
+          "unit": "Å",
+          "raw": "10.7383(6)",
+          "line": 6,
+          "column": 21,
+          "value": 10.7383,
+          "su": 0.0006,
+          "state": "numeric"
+        },
+        "c": {
+          "tag": "_cell_length_c",
+          "unit": "Å",
+          "raw": "12.9878(4)",
+          "line": 7,
+          "column": 21,
+          "value": 12.9878,
+          "su": 0.0004,
+          "state": "numeric"
+        },
+        "alpha": {
+          "tag": "_cell_angle_alpha",
+          "unit": "°",
+          "raw": "76.132(4)",
+          "line": 8,
+          "column": 21,
+          "value": 76.132,
+          "su": 0.004,
+          "state": "numeric"
+        },
+        "beta": {
+          "tag": "_cell_angle_beta",
+          "unit": "°",
+          "raw": "69.646(3)",
+          "line": 9,
+          "column": 21,
+          "value": 69.646,
+          "su": 0.003,
+          "state": "numeric"
+        },
+        "gamma": {
+          "tag": "_cell_angle_gamma",
+          "unit": "°",
+          "raw": "75.304(4)",
+          "line": 10,
+          "column": 21,
+          "value": 75.304,
+          "su": 0.004,
+          "state": "numeric"
+        },
+        "volume": {
+          "tag": "_cell_volume",
+          "unit": "Å³",
+          "raw": "1267.74(10)",
+          "line": 11,
+          "column": 21,
+          "value": 1267.74,
+          "su": 0.1,
+          "state": "numeric"
+        }
+      },
+      "volume_A3": 1267.7382497129233,
+      "su_A3": 0.10063219584153664,
+      "declared_minus_calculated_A3": 0.0017502870766747947,
+      "declared_su_minus_model_A3": -0.0006321958415366341,
+      "derivatives": {
+        "a": 124.70496952684202,
+        "b": 118.05763013818978,
+        "c": 97.60993006613309,
+        "alpha": 4.069076569052506,
+        "beta": 7.447040173775128,
+        "gamma": 4.5594209885043515
+      },
+      "variance_terms": [
+        {
+          "parameters": [
+            "a"
+          ],
+          "derivative": 124.70496952684202,
+          "unit": "Å³/Å",
+          "su": 0.0004,
+          "variance_A6": 0.002488212707950496
+        },
+        {
+          "parameters": [
+            "b"
+          ],
+          "derivative": 118.05763013818978,
+          "unit": "Å³/Å",
+          "su": 0.0006,
+          "variance_A6": 0.005017537452184422
+        },
+        {
+          "parameters": [
+            "c"
+          ],
+          "derivative": 97.60993006613309,
+          "unit": "Å³/Å",
+          "su": 0.0004,
+          "variance_A6": 0.001524431751602463
+        },
+        {
+          "parameters": [
+            "alpha"
+          ],
+          "derivative": 4.069076569052506,
+          "unit": "Å³/°",
+          "su": 0.004,
+          "variance_A6": 0.00026491814599699385
+        },
+        {
+          "parameters": [
+            "beta"
+          ],
+          "derivative": 7.447040173775128,
+          "unit": "Å³/°",
+          "su": 0.003,
+          "variance_A6": 0.0004991256661483862
+        },
+        {
+          "parameters": [
+            "gamma"
+          ],
+          "derivative": 4.5594209885043515,
+          "unit": "Å³/°",
+          "su": 0.004,
+          "variance_A6": 0.000332613116006624
+        }
+      ],
+      "covariance_terms": [],
+      "CELLV01": {
+        "ratio": 1.000001380637586,
+        "level": "pass"
+      },
+      "CELLV02": {
+        "independent_su_A3": 0.100632304686708,
+        "dsuv_A3": 0.0006323046867079962,
+        "level": "pass"
+      }
+    }
+  ]
+}
