@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/picot-ledger--5fb1bc7f--p16/tests/drafts.py", line 21, in <module>
+    assert p.locator('#source').input_value()==new,'Keyboard End after library switch and reload did not recover edited custom draft'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Keyboard End after library switch and reload did not recover edited custom draft

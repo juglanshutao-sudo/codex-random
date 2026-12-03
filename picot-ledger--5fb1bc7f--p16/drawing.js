@@ -16,10 +16,10 @@ const Drawing = (() => {
     // Rings traverse the outline clockwise; an outward loop lies to the left.
     return {p,n:[dy,-dx],v:[dx,dy]};
   }
-  function shape(m,selected) {
+  function shape(m,selected,trace=null) {
     const green='#27594e',chain='#548375',rust='#a74c2f',paper='#fbf9ef';
     const bounds=[], anchors=new Map(), ends=new Map();
-    let bodies='',loops='',links='',labels='';
+    let bodies='',loops='',links='',labels='',markers='';
     for(const s of m.units.values()) {
       const points=Array.from({length:101},(_,i)=>geometry(s,i/100)); bounds.push(...points);
       const path='M'+points.map(pt).join(' L')+(s.kind==='R'?' Z':'');
@@ -49,15 +49,29 @@ const Drawing = (() => {
     }
     for(const j of m.joins) {
       const start=ends.get(j.event), end=anchors.get(j.value);
-      links+='<g data-join="'+j.event+'"><title>'+esc(api().witness(j))+'</title>';
-      if(end) links+='<path d="M'+pt(start)+' L'+pt(end)+'" stroke="'+rust+'" stroke-width="1.8" stroke-dasharray="3 2" fill="none"/>';
-      links+='<circle cx="'+n(start[0])+'" cy="'+n(start[1])+'" r="2.8" fill="'+rust+'"/></g>';
+      const focus=trace?.join?.event===j.event, ok=j.status==='ok';
+      const ink=ok?rust:'#7b5143',dash=ok?'3 2':'1 3';
+      links+='<g data-join="'+j.event+'" opacity="'+(trace && !focus ? '.38' : '1')+'"><title>'+esc(api().witness(j))+'</title>';
+      if(end) links+='<path d="M'+pt(start)+' L'+pt(end)+'" stroke="'+ink+'" stroke-width="1.8" stroke-dasharray="'+dash+'" fill="none"/>';
+      links+='<circle cx="'+n(start[0])+'" cy="'+n(start[1])+'" r="2.8" fill="'+ink+'"/>';
+      if(selected) links+='<circle data-hit="" cx="'+n(start[0])+'" cy="'+n(start[1])+'" r="4.5" fill="transparent"/>';
+      links+='</g>';
+      if(focus) {
+        if(end) markers+='<path d="M'+pt(start)+' L'+pt(end)+'" fill="none" stroke="'+ink+'" stroke-width="2.8" '+(ok?'':'stroke-dasharray="2 3"')+' pointer-events="none"/>';
+        markers+='<path data-join="'+j.event+'" data-use-marker="'+j.event+'" d="M'+pt([start[0],start[1]-4.8])+' l4.8 4.8 -4.8 4.8 -4.8 -4.8 Z" fill="'+rust+'" stroke="white" stroke-width="1.2"/>';
+      }
+    }
+    const origin=trace?.ear && m.defs.get(trace.ear);
+    if(origin){
+      const point=anchors.get(trace.ear);
+      const at=' cx="'+n(point[0])+'" cy="'+n(point[1])+'" r="5.2"';
+      markers+='<g data-picot="'+esc(trace.ear)+'" data-origin-marker="'+origin.event+'"><circle'+at+' fill="none" stroke="#fff" stroke-width="4.5"/><circle'+at+' fill="transparent" stroke="#245e8a" stroke-width="2.5"/></g>';
     }
     const xs=bounds.map(p=>p[0]), ys=bounds.map(p=>p[1]);
     const extrema=(v,op)=>v.reduce((a,b)=>op(a,b));
     const minX=extrema(xs,Math.min)-15,minY=extrema(ys,Math.min)-15;
     const width=extrema(xs,Math.max)-minX+15,height=extrema(ys,Math.max)-minY+15;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+[minX,minY,width,height].map(n).join(' ')+'" font-family="Arial,sans-serif" role="img" aria-label="编号环链施工图"><title>'+esc(m.title)+'</title>'+bodies+loops+links+labels+'</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+[minX,minY,width,height].map(n).join(' ')+'" font-family="Arial,sans-serif" role="img" aria-label="编号环链施工图"><title>'+esc(m.title)+'</title>'+bodies+loops+links+labels+markers+'</svg>';
   }
   function api(){return typeof Picot==='undefined'?require('./engine'):Picot;}
   function detail(s){return s.kind==='RW'?'RW · '+api().faceName(s.face)+' → '+api().faceName(1-s.face):s.kind+' '+s.id+' · '+api().faceName(s.face)+' · '+s.tokens.join(' ')+' · '+(s.kind==='R'?'收环':'链毕');}
