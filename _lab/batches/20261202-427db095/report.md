@@ -40,3 +40,9 @@
 印刷品检查了数字输出、像素和版面尺寸，未实体彩印、染布或开板。余料按输入材料参数估算，未实机打印称量。Android 校样经实际编译器核对，未验证手机实机显示。邮件工具实测范围为本地规则子集。实验结论仅覆盖声明的模型与参数。
 
 [环境及登记经过](session.md) · [立项与备选比较](candidates.json)
+
+## 远端回执
+
+已在 [main 交付提交](https://github.com/juglanshutao-sudo/codex-random/commit/b9d27fd108ad07817136fd8b5abdb9eee112a110) 回读 16 份 V3 项目元数据，并在该修订核对各目录文件树、演示、审查及总索引。整合基线有 1,663 项，生成后共 1,679 项。所有 16 个题目的完成状态及对应 Git 树已写回[共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/d4bb87127ad18a2911a178737b73fd7e62d3057b/registry/20261202-427db095)。
+
+完整候选源码为 [46a96c78](https://github.com/juglanshutao-sudo/codex-random/commit/46a96c784edf4654e691f8911cd9fce6d61c7ec9)，逐项目、逐阶段的受审版本见版本表。干净源码复跑的 21 个命令均返回 0。交付检查核对 579 个项目文件及项目 README 中 226 处本地链接，并修正了固定版 Pillow 所需的 Python 版本说明。
