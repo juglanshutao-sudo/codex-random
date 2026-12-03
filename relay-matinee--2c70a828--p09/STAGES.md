@@ -22,3 +22,11 @@
 首映用连续六次向右重演了另一种解法，第 3 拍输入被 A 门阻止，同时 A 在拍末打开；第 4 拍成功过门，替身仍停驻在录制终点。终卷的 B、A、B 三次进入分别发生在第 5、9、13 拍。命令 `node verify.cjs` 验证状态机与新判定记录，`python browser_check.py` 从键盘及触屏重玩、跳转并检查实际显示。桌面截图为终卷第 9 拍，手机为首卷第 3 拍。只有有限的手工关卡、可重放的确定动作，没有模拟未知玩家的解题表现。
 
 [新回放算例](evidence/first-missed.json) · [内核结果](evidence/v3/cues.txt) · [浏览器结果](evidence/v3/browser.txt) · [桌面](evidence/desktop.png) · [手机](evidence/mobile.png)。
+
+## V4 · 紧邻触摸与物理键输入
+
+独立终验在 390 × 844 的触屏 Chromium 上发现新时序：点击方向钮后立刻按空格，松键时原生按钮偶尔会再派发方向点击。按评审原脚本复跑，初版 32/32 录成 UWU。方向盘现在自行处理空格的按下与释放，两端都取消该键的原生按钮激活，按键长按重复只记首次。其余按钮继续使用浏览器的键盘激活。
+
+原脚本同配置复测 32 次，异常由 32 降至 0。随项目提供的 `python mixed_input.py` 在 32 次独立的紧邻 tap/Space 中逐次检查即时结果与 120 ms 后的行动带。随后测得方向钮的 Enter、长按空格、触摸停拍、方向键、普通按钮空格封卷均符合预期。真实下载的胶片与重开存档均为 UWUWWD。另在临时副本运行五卷全流程和 V2 视觉反例。测试使用 Chromium 的移动设备模拟，没有实体带键盘触屏设备的跨浏览器普查。
+
+[原反例复现](evidence/v4/before.txt) · [相同脚本复测](evidence/v4/after.txt) · [混合输入结果](evidence/v4/regression.txt) · [实际导出](evidence/v4/mixed-export.json) · [五卷回归](evidence/v4/browser.txt) · [门与卷尾](evidence/v4/visual-regression.txt)。

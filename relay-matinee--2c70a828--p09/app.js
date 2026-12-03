@@ -240,9 +240,22 @@ $('import').onchange=async e=>{
   }catch{tell('载入失败。请选择本游戏导出的有效 JSON 胶片。原进度保留。');}
   finally{e.target.value='';}
 };
+// Direction pads map Space to a wait. Cancel both halves of native button
+// activation: touch-focused Chromium may still synthesize a click on keyup.
+for(const pad of document.querySelectorAll('[data-move]')){
+  pad.addEventListener('keydown',event=>{
+    if(event.key!==' '||event.altKey||event.ctrlKey||event.metaKey)return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(!event.repeat)act('W');
+  });
+  pad.addEventListener('keyup',event=>{
+    if(event.key===' ')event.preventDefault();
+  });
+}
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||['INPUT','SELECT','TEXTAREA','SUMMARY'].includes(e.target.tagName))return;
-  if(e.key===' '&&e.target.tagName==='BUTTON'&&!e.target.matches('[data-move]'))return;
+  if(e.key===' '&&e.target.tagName==='BUTTON')return;
   const cmd={ArrowUp:'U',w:'U',ArrowRight:'R',d:'R',ArrowDown:'D',s:'D',ArrowLeft:'L',a:'L','.':'W',' ':'W'}[e.key];
   if(cmd){e.preventDefault();act(cmd);}
   else if(e.key.toLowerCase()==='z'){e.preventDefault();rewind();}

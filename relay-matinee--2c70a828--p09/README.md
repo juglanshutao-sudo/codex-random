@@ -21,7 +21,8 @@
 ## 证据
 
 - `node verify.cjs` 用地图与固定轨迹逐时层搜索。五卷单轨均不可达，第三到五卷单独固定在 A 或 B 均不可达。五套双轨解实际通过游戏规则。[原始输出](evidence/v0.txt)
-- `python browser_check.py` 用 Python Playwright 与系统 Chromium 启动随机本地端口。脚本从界面录制并通过全部五关，实际导出、重开、载入坏文件，恢复已导出的胶片；另在 390×844 触屏完成第一关。[最终执行记录](evidence/v3/browser.txt) · [手机截图](evidence/mobile.png)
+- `python browser_check.py` 用 Python Playwright 与系统 Chromium 启动随机本地端口。脚本从界面录制并通过全部五关，实际导出、重开、载入坏文件，恢复已导出的胶片；另在 390×844 触屏完成第一关。[V4 执行记录](evidence/v4/browser.txt) · [手机截图](evidence/mobile.png)
+- `python mixed_input.py` 在触屏 Chromium 上紧邻输入触摸与物理空格，核对 32 次即时和延迟结果，再通过原生按钮封卷、导出并重开。[混合输入回归](evidence/v4/regression.txt) · [实际下载的胶片](evidence/v4/mixed-export.json)
 - [立项、四个界面方向、三个公开参照](DESIGN.md) · [阶段与剩余限制](STAGES.md)
 
 地图、图形、录制格式与示例为本项目原创，没有引入商业参照的源码、图片或音频。运行端仅用标准浏览器 API。测试工具 Node.js（MIT）、Python（PSF）、Playwright（Apache-2.0）、Chromium（BSD 及其第三方组件）均未随成品分发。各设备使用系统字体。键盘和触屏均可操作，回放以外没有自动倒计时。
