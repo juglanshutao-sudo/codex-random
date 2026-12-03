@@ -3,7 +3,7 @@
   "batch_id": "20261202-5fb1bc7f",
   "title": "Overlap Forge",
   "category": "G",
-  "status": "V3 待独立复验",
+  "status": "研发及独立终验通过",
   "version": "V3",
   "core_mechanism": "严格 shortlex 定向、临界对包含与交叠枚举、有界补全和可复查路径",
   "user": "重写系统作者",
@@ -12,6 +12,13 @@
   "project_path": "overlap-forge--5fb1bc7f--p10",
   "owner": "/root/p10",
   "code_commit": "5dec21702753ba8e3b154ef67fa0fd2f8da33aea",
+  "keywords": [
+    "Knuth–Bendix",
+    "shortlex",
+    "临界对",
+    "断点补全"
+  ],
+  "technology": "Python CLI",
   "demo": "evidence/v3/README.md",
   "review": "reviews/README.md",
   "run": "python3 forge.py explain evidence/chain-report.json --against examples/chain.json"

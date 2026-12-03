@@ -3,16 +3,23 @@
   "batch_id": "20261202-5fb1bc7f",
   "title": "Sestina Relay",
   "category": "D",
-  "status": "V1 已冻结，待终验",
-  "version": "V1",
+  "status": "V3 待独立复验",
+  "version": "V3",
   "core_mechanism": "六节诗词尾置换和收束节内外词绑定位，三方合并定位格位冲突",
   "user": "合写六节诗的作者",
   "operation": "独立填节后合并草稿并解决异写",
   "inputs_outputs": "词尾、原创诗节和修改→冲突清单、定稿与印刷件",
   "project_path": "sestina-relay--5fb1bc7f--p15",
   "owner": "/root/p15",
-  "code_commit": "43773f9c1809de8828bc29ed98e3e12f2cd0d58a",
-  "demo": "evidence/reading.pdf",
+  "code_commit": "e9b76ccbec84f821a96fa9d09bf93b0ccaf14188",
+  "keywords": [
+    "sestina",
+    "六节诗",
+    "三方合稿",
+    "词尾对校"
+  ],
+  "technology": "Python / HTML / PDF",
+  "demo": "evidence/v2/long/reading.pdf",
   "review": "reviews/README.md",
   "run": "python examples/rehearse.py my-reading"
 }

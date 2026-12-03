@@ -12,6 +12,13 @@
   "project_path": "torsion-table--5fb1bc7f--p01",
   "owner": "/root/p01",
   "code_commit": "8f565fb5fa9028ab486bea2c2fe9b12326919980",
+  "keywords": [
+    "Saint-Venant 扭转",
+    "Prandtl 应力函数",
+    "矩形截面",
+    "角度容差"
+  ],
+  "technology": "Python CLI",
   "demo": "results/v3/reopened/selection.json",
   "review": "reviews/README.md",
   "run": "python cli.py solve examples/rectangle.json --out my-run"

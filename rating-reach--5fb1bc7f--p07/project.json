@@ -3,7 +3,7 @@
   "batch_id": "20261202-5fb1bc7f",
   "title": "Rating Reach",
   "category": "C",
-  "status": "V3 待独立复验",
+  "status": "研发及独立终验通过",
   "version": "V3",
   "core_mechanism": "日期生效的水位偏移与分段率定表联合计算残差及越界标记",
   "user": "水文测站资料核验者",
@@ -12,6 +12,13 @@
   "project_path": "rating-reach--5fb1bc7f--p07",
   "owner": "/root/p07",
   "code_commit": "019f78620a0d8d7696fce1b8f2b4777e4de341ce",
+  "keywords": [
+    "USGS rating curve",
+    "水位偏移",
+    "率定时段",
+    "测流残差"
+  ],
+  "technology": "Python CLI",
   "demo": "evidence/v3/logan.csv",
   "review": "reviews/README.md",
   "run": "sh reproduce.sh"

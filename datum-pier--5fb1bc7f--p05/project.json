@@ -3,7 +3,7 @@
   "batch_id": "20261202-5fb1bc7f",
   "title": "Datum Pier",
   "category": "C",
-  "status": "V3 待独立复验",
+  "status": "研发及独立终验通过",
   "version": "V3",
   "core_mechanism": "利用标石在两基准的高度差建立有向差值图，与官方潮位站标差闭合校验并保留路径和舍入证据",
   "user": "潮位基准资料核验者",
@@ -12,6 +12,13 @@
   "project_path": "datum-pier--5fb1bc7f--p05",
   "owner": "/root/p05",
   "code_commit": "019f78620a0d8d7696fce1b8f2b4777e4de341ce",
+  "keywords": [
+    "NOAA CO-OPS",
+    "潮位基准",
+    "标石高程",
+    "舍入区间"
+  ],
+  "technology": "Python CLI",
   "demo": "evidence/v3/observed-report.json",
   "review": "reviews/README.md",
   "run": "python3 pier.py audit examples/observed.json"

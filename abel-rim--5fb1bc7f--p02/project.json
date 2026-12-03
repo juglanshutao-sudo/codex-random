@@ -12,6 +12,13 @@
   "project_path": "abel-rim--5fb1bc7f--p02",
   "owner": "/root/p02",
   "code_commit": "65b2d1e79a074bc9c7a95bbf8e51911f43ba3830",
+  "keywords": [
+    "Abel inversion",
+    "轴对称投影",
+    "正则化",
+    "双峰分辨率"
+  ],
+  "technology": "Python CLI",
   "demo": "evidence/v3/seed1-diagnosis.json",
   "review": "reviews/README.md",
   "run": "python rim.py invert examples/double.csv /tmp/radial.csv --lambda 0.06"

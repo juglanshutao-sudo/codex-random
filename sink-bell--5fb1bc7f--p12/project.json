@@ -3,7 +3,7 @@
   "batch_id": "20261202-5fb1bc7f",
   "title": "Sink Bell",
   "category": "B",
-  "status": "V3 待独立复验",
+  "status": "研发及独立终验通过",
   "version": "V3",
   "core_mechanism": "离散拉普拉斯放电与烧灼检验，稳定和复发状态决定谜题进程",
   "user": "策略谜题玩家",
@@ -12,7 +12,14 @@
   "project_path": "sink-bell--5fb1bc7f--p12",
   "owner": "/root/p12",
   "code_commit": "53306f01041162f02f420ed9c78e8cbc558f988c",
-  "demo": "evidence/desktop.png",
+  "keywords": [
+    "chip-firing",
+    "汇点",
+    "烧灼检验",
+    "铃谱解谜"
+  ],
+  "technology": "Python / 浏览器",
+  "demo": "evidence/v3/gate-loss-desktop.png",
   "review": "reviews/README.md",
   "run": "python3 serve.py"
 }

@@ -9,3 +9,4 @@
 ## 代码版本
 
 - V1，[`43773f9c18`](https://github.com/juglanshutao-sudo/codex-random/tree/43773f9c1809de8828bc29ed98e3e12f2cd0d58a/curl-allowance--5fb1bc7f--p14)
+- V3，[`3a867c6323`](https://github.com/juglanshutao-sudo/codex-random/tree/3a867c63237adf099148c46036b3753c6b4b7932/curl-allowance--5fb1bc7f--p14)
