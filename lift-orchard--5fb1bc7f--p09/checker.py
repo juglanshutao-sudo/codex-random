@@ -2,7 +2,7 @@
 import json
 from collections import deque
 
-from format_io import FORMAT, checked_problem
+from format_io import COVER_FORMAT, FORMAT, checked_problem
 
 
 def equal(actual, expected, context):
@@ -11,7 +11,43 @@ def equal(actual, expected, context):
         raise ValueError(f"证书不符：{context}")
 
 
+def verify_cover(cert):
+    fields = {"format", "problem", "status", "coverage", "root_count", "families"}
+    if set(cert) != fields:
+        raise ValueError("整族证书字段不符")
+    spec = checked_problem(cert["problem"])
+    coeff, p, e = spec["coefficients"], spec["prime"], spec["exponent"]
+    modulus = p**e
+    # 将单项式展开到 (x)_j=x(x−1)…(x−j+1) 基。
+    # x(x)_j=(x)_(j+1)+j(x)_j。正阶 j! 倍系数皆为 0 即常值函数。
+    falling = []
+    for a in reversed(coeff):
+        next_row = [a % modulus] + [0]*len(falling)
+        for j, b in enumerate(falling):
+            next_row[j] = (next_row[j] + j*b) % modulus
+            next_row[j+1] = b
+        falling = next_row
+    factorial = 1
+    for j, b in enumerate(falling[1:], start=1):
+        factorial = factorial*j % modulus
+        if factorial*b % modulus:
+            raise ValueError(f"目标模数下第 {j} 阶差分非零，不能整域覆盖")
+    if cert["status"] == "partial":
+        equal([cert["coverage"], cert["root_count"], cert["families"]], [None,None,[]], "未完成整族见证")
+        return "partial"
+    equal(cert["status"], "complete", "整族完成状态")
+    residue = falling[0]
+    first_empty = next((k for k in range(1,e+1) if residue % p**k), None)
+    count = modulus if residue == 0 else 0
+    equal(cert["coverage"], {"residue":residue, "first_empty_level":first_empty}, "整族常值及首个空层")
+    equal(cert["root_count"], count, "整族根数")
+    equal(cert["families"], [[0,1,modulus]] if count else [], "整域根族")
+    return "complete"
+
+
 def verify(cert):
+    if type(cert) is dict and cert.get("format") == COVER_FORMAT:
+        return verify_cover(cert)
     fields = {"format", "problem", "status", "seed_cursor", "seeds", "branches", "frontier", "families"}
     if type(cert) is not dict or set(cert) != fields or cert["format"] != FORMAT:
         raise ValueError("证书格式或字段不符")

@@ -3,7 +3,7 @@
 
 from collections import deque
 
-from format_io import FORMAT, checked_problem
+from format_io import COVER_FORMAT, FORMAT, checked_problem
 
 
 def value_mod(coeff, x, modulus):
@@ -34,8 +34,19 @@ def lift_rule(coeff, p, level, root):
     return witness, range(root, root + modulus*p, modulus)
 
 
-def new(problem):
-    return {"format": FORMAT, "problem": checked_problem(problem), "status": "partial",
+def new(problem, *, strategy="tree"):
+    """程序接口保留逐树默认值，命令行默认传 auto。"""
+    problem = checked_problem(problem)
+    if strategy not in ("auto", "tree"):
+        raise ValueError("未知的求解策略")
+    if strategy == "auto":
+        modulus = problem["prime"]**problem["exponent"]
+        coeff = problem["coefficients"]
+        # d+1 个连续取值相同，即所有正阶有限差分在目标模数下为零。
+        if all(value_mod(coeff, x, modulus) == coeff[0] % modulus for x in range(1,len(coeff))):
+            return {"format":COVER_FORMAT, "problem":problem, "status":"partial",
+                    "coverage":None, "root_count":None, "families":[]}
+    return {"format": FORMAT, "problem": problem, "status": "partial",
             "seed_cursor": 0, "seeds": [], "branches": [], "frontier": [], "families": []}
 
 
@@ -45,6 +56,21 @@ def advance(state, budget):
         raise ValueError("预算必须为非负整数")
     spec = state["problem"]
     c, p, e = spec["coefficients"], spec["prime"], spec["exponent"]
+    if state["format"] == COVER_FORMAT:
+        if budget and state["status"] == "partial":
+            modulus = p**e
+            residue = c[0] % modulus
+            first_empty = None
+            if residue:
+                reduced = residue
+                first_empty = 1
+                while reduced % p == 0:
+                    reduced //= p
+                    first_empty += 1
+            state.update(status="complete", coverage={"residue":residue, "first_empty_level":first_empty},
+                         root_count=0 if residue else modulus,
+                         families=[] if residue else [[0,1,modulus]])
+        return state
     queue = deque(state["frontier"])
 
     def enqueue(level, first, step, count):

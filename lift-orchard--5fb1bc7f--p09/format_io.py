@@ -8,6 +8,7 @@ import tempfile
 
 
 FORMAT = "lift-orchard/1"
+COVER_FORMAT = "lift-orchard/cover-1"
 
 
 def checked_problem(spec):
