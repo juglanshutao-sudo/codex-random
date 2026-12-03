@@ -1,3 +1,6 @@
+test_reuse_and_interrupted_publish (test_calibration.ArchiveChecks.test_reuse_and_interrupted_publish) ... ok
+test_colored_moments_and_cdf_tolerance (test_calibration.DistributionChecks.test_colored_moments_and_cdf_tolerance) ... ok
+test_equal_weights_match_chi_squared (test_calibration.DistributionChecks.test_equal_weights_match_chi_squared) ... ok
 test_colored_mean_from_lag_sum (test_welch.SpectralChecks.test_colored_mean_from_lag_sum) ... ok
 test_hann_half_overlap_and_endpoint (test_welch.SpectralChecks.test_hann_half_overlap_and_endpoint) ... ok
 test_independent_gaussian_variance (test_welch.SpectralChecks.test_independent_gaussian_variance) ... ok
@@ -7,6 +10,6 @@ test_one_sided_energy_and_edges (test_welch.SpectralChecks.test_one_sided_energy
 test_unit_variance_stationary_initial_condition (test_welch.SpectralChecks.test_unit_variance_stationary_initial_condition) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.021s
+Ran 10 tests in 1.546s
 
 OK

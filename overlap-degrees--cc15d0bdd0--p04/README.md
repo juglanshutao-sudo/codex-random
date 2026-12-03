@@ -6,17 +6,17 @@
 
 ## 运行
 
-从本目录使用 Python 3.10+ 运行。用新的输出目录保留每次实验的数据。样例已附上。[实验摘要](evidence/default/study.json) · [覆盖率表](evidence/default/coverage.csv) · [主实验逐条区间](evidence/default/primary_trials.csv.gz)
+从本目录使用 Python 3.10+ 运行。每次运行使用一个尚不存在的输出路径。程序在同一文件系统的临时目录组装全部文件，成功后一次发布整个目录。若已存在则保全原记录并退出。样例已附上。[实验摘要](evidence/default/study.json) · [覆盖率表](evidence/default/coverage.csv) · [主实验逐条区间](evidence/default/primary_trials.csv.gz)
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 -B welch_lab.py --out run
 python3 -B welch_lab.py --out other-seed --seed 201 --trials 4096 --all-estimates
-python3 -B -m unittest -v test_welch
+python3 -B -m unittest -v
 python3 -B pilot.py
 ```
 
-第一条实验命令复现预注册设置，输出图、CSV、压缩逐条结果和版本清单。第二条命令还输出 `all_estimates.npz`，每个方案的矩阵按记录编号排列，列依次为 0、1、19、64 Hz，NPZ 内的 `bins` 单独保存频点。两个数据模型使用同一批标准正态创新，所有方法在同一条记录上配对。复核默认主结论可直接重开逐条文件。
+第一条实验命令复现预注册设置，输出图、覆盖表、有限样本双尾基准、压缩逐条结果和版本清单。第二条命令还输出 `all_estimates.npz`，每个方案的矩阵按记录编号排列，列依次为 0、1、19、64 Hz，NPZ 内的 `bins` 单独保存频点。两个数据模型使用同一批标准正态创新，所有方法在同一条记录上配对。复核默认主结论可直接重开逐条文件。
 
 ```python
 import csv, gzip
@@ -51,6 +51,23 @@ for method in ("independent", "overlap"):
 
 这些数值来自已知零均值、平稳实高斯模拟的逐点实验。整段频谱同时覆盖、未知噪声模型、非平稳数据和实物仪器需要各自的验证。0% 重叠的两种基线在每个频点上完全重合。更高重叠可以合理利用同一记录中的额外信息，同时把每段都计为独立会明显低估不确定性。
 
+## 95% 总覆盖怎样分配到两端？
+
+主实验的 4,096 条原始记录中，独立法的区间上端仍低于真值 309 次、下端高于真值 282 次；重叠法分别为 78 次（1.90%，Wilson 1.53%–2.37%）和 106 次（2.59%，Wilson 2.14%–3.12%）。配对检验中，换用重叠法独得 407 次覆盖、独失 0 次；增益的配对标准误为 0.47 个百分点。完整表按双尾方向保存计数、总条数及 Wilson 区间。[覆盖表](evidence/default/coverage.csv) · [配对统计](evidence/default/study.json)
+
+有限样本的高斯 Welch 估计量服从加权卡方分布。令 A 的每行是嵌入原记录的一段加窗正弦或余弦，给定高斯过程的协方差 R；把 ARAᵀ 的特征值乘以单边谱尺度得到 λ。归一化估计量 P̂/E[P̂] 的分布为 ∑ᵢ (λᵢ/∑λ) Zᵢ²，Zᵢ 独立标准正态。程序从特征函数反演该分布的 CDF，分别求 2.5% 和 97.5% 分位数。矩匹配法用相同均值和方差的一条卡方曲线作比较。[有限样本分布源码](tail_reference.py)
+
+| 模型与目标 | 矩匹配区间上端偏低 | 矩匹配区间下端偏高 | 加权分布区间上端偏低 / 下端偏高 |
+| --- | ---: | ---: | ---: |
+| 白噪声、19 Hz、无重叠矩形窗，谱均值 | 2.500% | 2.500% | 2.500% / 2.500% |
+| 白噪声、19 Hz、75% Hann，谱均值 | 2.216% | 2.631% | 2.500% / 2.500% |
+| AR(1)、DC、75% Hann，窗平滑期望 | 1.563% | 2.731% | 2.500% / 2.500% |
+| 同一有色模型与区间改测真实点谱 | 16.479% | 0.014% | 22.230% / 0.011% |
+
+表中是数值积分得到的**模型概率**。[完整基准](evidence/default/tail_reference.csv)另存 4,096 条记录中的实际双尾个数与 Wilson 区间。白噪声主格的加权分布偏度为 0.58363，矩匹配卡方偏度为 0.51069。AR(1) 的 DC 加权区间可校准窗平滑期望的两尾；峰值本身受到平滑偏差影响，替换分位数后仍会频繁漏覆点谱。该校准依赖协方差形状已知，现场未知谱不能直接套用这张表。
+
+反演使用 Gil–Pelaez 公式。有限积分的求积器绝对误差估计、被截无限尾的解析上界、求根绝对容差分别储存在 CSV。这里的求积估计是算法给出的数值诊断。默认目标绝对 CDF 误差为 10⁻⁹。等权分布的两个分位数与 SciPy 普通卡方解析对照到小数后 8 位；在不等权有色模型的四个位置，把数值容差收紧至 10⁻¹¹ 后的 CDF 差小于 10⁻⁹。Monte Carlo 误差按独立记录数另行估计。
+
 ## 研发与核对
 
 本项目由批次 20261202-cc15d0bdd0 的 P04 负责人开发，正式目录为 `overlap-degrees--cc15d0bdd0--p04`。交付目标是可复算的区间、覆盖率、宽度和反例。主要难点是同记录配对、端点倍数与偏差/方差的区分。类别 F，价值依据为对有限段谱估计的可证伪研究。
@@ -59,7 +76,9 @@ for method in ("independent", "overlap"):
 | --- | --- | --- |
 | V0 | 以 SciPy Welch 和 512 条独立预试记录检验风险。独立法 432/512、重叠修正 484/512。[脚本](pilot.py) · [输出](evidence/pilot.txt) | 端点、有色噪声和保存端到端证据 |
 | V1 | 自建分段 FFT，加入同样本窗/重叠扫参、解析矩、两种真值、Wilson 区间与图版。默认跑满 4,096 条，解压主记录重新得到 3,912 次命中，另用两条记录重开 NPZ 验证边界。7 个作者测试通过，包括与 SciPy 对拍、单边能量、端点与解析有色均值。[源码](welch_lab.py) · [测试输出](evidence/checks.txt) | 供独立人员检查公式、反例和复现；高价值深化是验证有限样本分布的两条尾部 |
+| V2 | 复现旧版在一次 3 条记录及一次 2 条记录输出后混合两个种子的错误。改为新目录原子发布，重用被拒且原 NPZ 仍为 (3,4)。模拟作图失败后可直接重试。输出逐格双尾 Wilson 统计和配对增益。默认命中数与原始主表逐条复验。 | 相同矩能否同时解释两个尾部 |
+| V3 | 对等权无重叠、白噪声主格与有色 DC 三组构造特征值分布，反演两尾分位数，并区分点谱与窗均值。10 项作者测试含中断恢复、同路径重复和两档精度数值对照。 | 独立终验以上三格和归档一致性，模型限于声明的高斯过程 |
 
-三个参照均实读文档或论文，访问日期 2026-12-02。Welch 原文给出的方差公式和端点条件已实现并延伸到实测覆盖率。Johnson 与 Long 对高斯二次型给出完整分布，本版复核其均值和方差思路，尚未实现加权卡方完整分布分位数。SciPy 的 Welch 函数已用作独立数值基准，八种分段方案与其 PSD 对拍通过。[Welch 原文，第 70–72 页](https://blog.ioces.com/matt/posts/colouring-noise/welch-1967.pdf) · [Johnson 与 Long，§II](https://www.scp.byu.edu/long/papers/TSP1999MayJohnson.pdf) · [SciPy Welch 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html)
+三个参照均实读文档或论文，访问日期 2026-12-02。Welch 原文给出的方差公式和端点条件已实现并延伸到实测覆盖率。Johnson 与 Long 对高斯二次型给出完整分布，V1 复核其均值和方差，V3 实现指定频点加权卡方的分位数与双尾诊断。SciPy 的 Welch 函数已用作独立数值基准，八种分段方案与其 PSD 对拍通过。[Welch 原文，第 70–72 页](https://blog.ioces.com/matt/posts/colouring-noise/welch-1967.pdf) · [Johnson 与 Long，§II](https://www.scp.byu.edu/long/papers/TSP1999MayJohnson.pdf) · [SciPy Welch 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.welch.html)
 
 源码、模拟数据与图版为本项目生成。外部论文与文档仅链接引用；NumPy、SciPy 和 Matplotlib 由用户环境按各自的开源许可安装，依赖包未随本目录重新分发。

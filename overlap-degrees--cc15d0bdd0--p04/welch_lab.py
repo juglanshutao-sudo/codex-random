@@ -5,11 +5,14 @@ import gzip
 import json
 import math
 import platform
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import scipy
 from scipy import signal, stats
+
+from tail_reference import compare_tail_laws, eigenvalues
 
 N, L, FS = 1024, 128, 128.0
 BINS = np.array([0, 1, 19, L // 2])
@@ -131,10 +134,17 @@ def summarize(sets):
                     hits = int(np.count_nonzero((lower <= truth) & (truth <= upper)))
                     total = len(values)
                     wil_low, wil_high = wilson(hits, total)
+                    upper_below = int(np.count_nonzero(upper < truth))
+                    lower_above = int(np.count_nonzero(lower > truth))
+                    below_ci = wilson(upper_below, total)
+                    above_ci = wilson(lower_above, total)
                     rows.append(dict(process=name, window=win, overlap_pct=ov, hop=hop,
                         segments=count, bin=int(k), frequency_hz=k*FS/L, method=method,
                         target=target, truth=truth, dof=dof, hits=hits, trials=total,
                         coverage=hits/total, mc_low=wil_low, mc_high=wil_high,
+                        upper_below_truth=upper_below, upper_below_mc_low=below_ci[0],
+                        upper_below_mc_high=below_ci[1], lower_above_truth=lower_above,
+                        lower_above_mc_low=above_ci[0], lower_above_mc_high=above_ci[1],
                         mean_width=np.mean(upper-lower), mean_psd=np.mean(values),
                         expected_psd=mean, true_point_psd=point, expected_variance=var,
                         empirical_variance=np.var(values, ddof=1)))
@@ -144,6 +154,30 @@ def summarize(sets):
 def row_at(rows, proc, win, ov, k, method, target="point"):
     return next(r for r in rows if (r["process"], r["window"], r["overlap_pct"], r["bin"],
         r["method"], r["target"]) == (proc, win, ov, k, method, target))
+
+
+def tail_audit(out, sets):
+    rows = []
+    for process, win, ov, k in [("white","boxcar",0,19), ("white","hann",75,19), ("ar98","hann",75,0)]:
+        window = signal.get_window(win, L, fftbins=True)
+        hop = int(L*(1-ov/100))
+        phi = PROCESSES[process]
+        eigen = eigenvalues(window, hop, k, phi, N, FS)
+        targets = {"window_mean":eigen.sum()}
+        if phi:
+            targets["point"] = true_density(k, phi)
+        sample = sets[process,win,ov][:,list(BINS).index(k)]
+        for name, value in targets.items():
+            for report in compare_tail_laws(sample, eigen, value):
+                for direction in ("upper_below", "lower_above"):
+                    low, high = wilson(report["empirical_"+direction], len(sample))
+                    report[direction+"_mc_low"] = low
+                    report[direction+"_mc_high"] = high
+                rows.append(dict(process=process, window=win, overlap_pct=ov, bin=k, target=name, **report))
+    with (out/"tail_reference.csv").open("w",newline="") as f:
+        writer = csv.DictWriter(f, rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def write_results(out, rows, sets, seed, trials, raw):
@@ -163,11 +197,21 @@ def write_results(out, rows, sets, seed, trials, raw):
     if raw:
         np.savez_compressed(out/"all_estimates.npz", bins=BINS, **{
             f"{p}_{w}_{ov:g}": v for (p, w, ov), v in sets.items()})
+    truth = naive["truth"]
+    def covered(interval):
+        lo, hi = interval
+        return (lo <= truth) & (truth <= hi)
+    baseline = covered(intervals(values, naive["dof"]))
+    corrected = covered(intervals(values, fixed["dof"]))
+    difference = corrected.astype(int) - baseline.astype(int)
+    paired = {"overlap_only":int(np.sum(difference == 1)), "independent_only":int(np.sum(difference == -1)),
+              "paired_gain_pp_se":float(100*np.std(difference, ddof=1)/math.sqrt(trials))}
     passed = .93 <= fixed["coverage"] <= .97 and fixed["coverage"]-naive["coverage"] >= .03
     summary = {"records":trials, "seed":seed, "generator":"PCG64", "record_samples":N,
         "segment_samples":L, "sample_rate_hz":FS, "confidence":.95, "detrend":False,
         "white_hann75_bin19":{"independent":naive["coverage"],"overlap":fixed["coverage"],
         "gain_pp":100*(fixed["coverage"]-naive["coverage"]), "criterion_met":bool(passed)},
+        "paired_primary":paired,
         "preregistered_run": trials == 4096 and seed == 24681,
         "versions":{"python":platform.python_version(), "numpy":np.__version__, "scipy":scipy.__version__},
         "same_records_across_designs":True}
@@ -228,10 +272,20 @@ def main():
     ns = parser.parse_args()
     if ns.seed < 0 or ns.trials < 2:
         parser.error("seed must be nonnegative and trials must be at least 2")
-    values = measurements(ns.trials, ns.seed)
-    rows = summarize(values)
-    result = write_results(ns.out, rows, values, ns.seed, ns.trials, ns.all_estimates)
-    make_figure(ns.out, rows)
+    if ns.out.exists() or ns.out.is_symlink():
+        parser.error(f"output path already exists: {ns.out}. Choose a new directory.")
+    ns.out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".welch-", dir=ns.out.parent) as temporary:
+        staging = Path(temporary)
+        values = measurements(ns.trials, ns.seed)
+        rows = summarize(values)
+        result = write_results(staging, rows, values, ns.seed, ns.trials, ns.all_estimates)
+        tail_audit(staging, values)
+        make_figure(staging, rows)
+        try:
+            staging.rename(ns.out)
+        except OSError as error:
+            parser.exit(1, f"could not publish {ns.out}: {error}\n")
     print(json.dumps(result, indent=2))
 
 
