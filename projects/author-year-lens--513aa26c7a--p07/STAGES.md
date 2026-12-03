@@ -19,3 +19,11 @@
 V2 对带 `non-dropping-particle` 或 `dropping-particle` 的 CSL 数据会中断，复现见 `evidence/v3/v2-particles.txt`。V3 将两类粒子纳入短名、长名和内部姓名比较，区分给名首字母是否相同与整段排印结果是否相同，在来源与操作轮次中列出实际使用的粒子。直撇号与弯撇号按 en-US 统一排印，来源保留原录入。测试还发现，机构名与个人姓氏字面相同不能独自触发个人给名展开；这一场景纳入类型分组及相应回归。
 
 使用 `python -B lens.py analyze examples/particles.json examples/particles-cited.json` 检查七项记录。比较 `particles-revised.json` 时，仅修订一个粒子会改变同组两条标签。实测报告、JSON 导出及重开效果见 `evidence/v3/particle-*`。反例验证包括空给名、同形机构、已嵌入姓氏的同一粒子、原始撇号差异、非法粒子与 literal 混用。执行 `python -B tests/particle_matrix.py`，16 种表示组成 136 对，每对两项，每项分别用两种样式渲染，544 条与 Pandoc 3.1.11.1 均一致；逐项见 `pairwise.tsv`。执行 `python -B -m unittest discover -s tests -v`，16 项均运行成功。当前交付仍限两个实验样式、显式结构化粒子和声明的给名范围，代际后缀及语言相关姓名解析保留为边界。V3 清单为 `evidence/v3/SHA256SUMS`。
+
+## V4 · 揭示第二位作者时的粒子比较
+
+V3 终审探针从相同的三人作者表短标签出发，揭示第二位作者后，Meer 与 van Meer 因可见姓氏不同而过早分开。复跑 `python -B reviews/probe-final-practical.py`，V3 在 retained/editor 一项与 Pandoc 不同，其余三项一致。修复前原始输出在 `evidence/v4/review-before.txt`。V4 对已碰撞引文中新揭示的作者比较其 CSL 基本姓氏，再决定是否显示首字母或给名；最初可见引文仍按其显示标签决定冲突范围。对隐含的小写粒子和显式空粒子分别处理，保留原文供显示及字段核对。
+
+修复后同一原始探针的四个样式条件均与独立 Pandoc 渲染一致。原例从 Wu et al. 2020，经揭示作者、初始化、展开全名三轮，得到 Wu, Jane Meer, et al. 2020 与 Wu, Jan van Meer, et al. 2020。完整输出见 `evidence/v4/review-after.txt`，可重开的阶段报告为 `coauthor-report.json`。将第二条的基本姓氏改为 Mar 后，展开在姓氏级结束，两篇都缩回短名。
+
+`python -B tests/position_matrix.py` 验证同/不同粒子、同/不同给名及首字母、异姓、机构、缺给名和隐含粒子等 18 种对照。每组分别放在第一位、已显示的第二位、新揭示的第二位和新揭示的第三位，逐条运行 editor、suffix，288 个标签均与 Pandoc 3.1.11.1 一致。另测一次四篇书目在同一冲突块内按不同深度结束。`python -B -m unittest discover -s tests -v` 实跑 19 项全部通过，包括 V3 的 544 个标签。见 `positions.tsv`、`tests.txt` 与本阶段 SHA256SUMS。范围仍为两种 en-US 实验样式，未对其他语言独立订制的粒子规则作验证。

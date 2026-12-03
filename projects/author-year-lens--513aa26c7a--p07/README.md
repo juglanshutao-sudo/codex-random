@@ -54,6 +54,13 @@ python -B lens.py show evidence/v3/particle-impact.json
 
 例中两篇原本都显示为 `Boer 2022`。结构化粒子分别为 de 和 van，两人给名同为 Lena，editor 样式显示 `Lena de Boer 2022` 和 `Lena van Boer 2022`。把第二篇的 van 修订成 de 后，两项改排为 `Boer 2022a` 和 `Boer 2022b`。报告展示粒子字段路径，也保留 `d'` 等实际录入文本。机构名与个人姓氏同形时，两套表示各自决定是否展开姓名，仍相同的标签按书目顺序加后缀。
 
+作者位置也会改变粒子能否消除冲突。两篇最初都排成 `Wu et al. 2020`，新增显示的第二位作者分别姓 Meer 和 van Meer。两者的 CSL 基本姓氏同为 Meer，给名 Jane 和 Jan 又同以 J 开头，所以最终会显示 `Wu, Jane Meer, et al. 2020` 与 `Wu, Jan van Meer, et al. 2020`。把同一对作者放到首位时，最初可见的姓氏已经不同。对嵌在 family 中的常见小写粒子（如 van der Meer、d’Arcy），新增作者比较采用去粒子后的基本姓氏。显式提供的 non-dropping-particle 字段优先，空字符串也保留其含义。
+
+```sh
+python -B lens.py analyze examples/coauthor-particles.json examples/coauthor-cited.json
+python -B lens.py show evidence/v4/coauthor-report.json
+```
+
 ## 验证
 
 ```sh
@@ -62,14 +69,17 @@ python -B tests/oracle.py examples/library.json examples/cited.json
 python -B tests/oracle.py examples/series.json examples/series-cited.json
 (cd evidence/v0 && sha256sum -c SHA256SUMS)
 python -B tests/particle_matrix.py > /tmp/lens-pairs.tsv
-sha256sum -c evidence/v3/SHA256SUMS
+python -B tests/position_matrix.py > /tmp/lens-positions.tsv
+sha256sum -c evidence/v4/SHA256SUMS
 ```
 
-单测覆盖分裂次序、缺给名、机构同形、相同作者、28 作、输入置换、未选书目、异常输入以及 CLI 导出重开。独立对照需要带内置 citeproc 的 Pandoc；无 Pandoc 时外部渲染测试会显示跳过。V1 实测使用 Pandoc 3.1.11.1，两种样式都在原书目、修订书目及 28 作序列逐项比对，另检验多位作者同首字母时的显示深度。原始结果见 `evidence/v1/`，阶段记录见 `STAGES.md`。V1 清单在冻结提交 `3f215186` 的项目树上复核，V2 清单对应 V2 冻结时的文件。
+单测覆盖分裂次序、缺给名、机构同形、相同作者、28 作、输入置换、未选书目、异常输入以及 CLI 导出重开。独立对照需要带内置 citeproc 的 Pandoc；无 Pandoc 时外部渲染测试会显示跳过。V1 实测使用 Pandoc 3.1.11.1，两种样式都在原书目、修订书目及 28 作序列逐项比对，另检验多位作者同首字母时的显示深度。原始结果见 `evidence/v1/`，阶段记录见 `STAGES.md`。V1 清单在冻结提交 `3f215186` 的项目树上复核，V2、V3 清单分别对应冻结提交 `c32ae6441`、`405b371c3` 的项目文件。
 
 V2 修正两种常见录入情形。相同作者前缀的长书目须显示首位真正多出的作者；`J` 和 `J.` 输出相同首字母，但原录入差异会触发展开。逐项修复前后与外部处理器的输出在 `evidence/v2/before.txt`、`after.txt`。
 
 V3 含 16 项测试。组合对照将 16 种姓名表示两两配对（含自身），两种样式下共 544 条引文。逐条 Python 与 Pandoc 输出保存在 `evidence/v3/pairwise.tsv`，第二位合作者另有处理器检验。两种样式均按本项目声明的 en-US 条件运行。
+
+V4 含 19 项测试，增加 18 种姓名组合在四种作者位置及两种样式上的 288 条逐项对照。原先的 544 条组合也随测试重新与 Pandoc 渲染核对。V3 终审反例修复前后两次原始 CLI 和 citeproc 输出、完整位置矩阵见 `evidence/v4/`。
 
 ## 参照、需求与许可
 

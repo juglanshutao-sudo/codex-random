@@ -38,7 +38,7 @@ class Name:
     family: str
     given: str = ""
     literal: bool = False
-    non_dropping: str = ""
+    non_dropping: str | None = None
     dropping: str = ""
 
     def initials(self):
@@ -47,7 +47,7 @@ class Name:
 
     def form(self, level):
         printed_family = self.family.replace("'", "’")
-        short = attach_particle(self.non_dropping, printed_family)
+        short = attach_particle(self.non_dropping or "", printed_family)
         if self.literal or level == 0:
             return short
         surname = attach_particle(self.dropping, short)
@@ -60,6 +60,24 @@ class Name:
                                       for part in word.split("-")) for word in self.given.split())
         return " ".join(part for part in (prefix, surname) if part)
 
+    def family_for_comparison(self):
+        """CSL matches a newly exposed personal author on its family component."""
+        family = self.family.replace("'", "’")
+        if self.literal or self.non_dropping is not None:
+            return family
+        # CSL-JSON can also carry a lowercase particle inside the family field.
+        # A separately supplied non-dropping field (even empty) overrides that
+        # parsing. Keep the stored family and all punctuation for rendering.
+        separators = " ’-"
+        for i, char in enumerate(family):
+            if char.isupper():
+                if i and family[i - 1] in separators:
+                    return family[i:]
+                break
+            if not char.islower() and char not in separators + ".":
+                break
+        return family
+
     def evidence_key(self):
         # Explicit non-dropping particles and the same text embedded in the
         # surname share a short form. Dropping particles appear only in long forms.
@@ -69,7 +87,7 @@ class Name:
         if self.literal:
             return {"literal": self.family}
         result = {"family": self.family, "given": self.given}
-        if self.non_dropping:
+        if self.non_dropping is not None:
             result["non-dropping-particle"] = self.non_dropping
         if self.dropping:
             result["dropping-particle"] = self.dropping
@@ -107,9 +125,10 @@ def read_name(obj, where):
         if text and (not any(ch.isalpha() for ch in text) or
                      any(not ch.isalpha() and ch not in " ’'-" for ch in text)):
             raise ValueError(f"{where}.{field}: expected words, hyphens or apostrophes")
-        particles[field] = text
-    return Name(family, given, non_dropping=particles["non-dropping-particle"],
-                dropping=particles["dropping-particle"])
+        if field in obj:
+            particles[field] = text
+    return Name(family, given, non_dropping=particles.get("non-dropping-particle"),
+                dropping=particles.get("dropping-particle", ""))
 
 
 @dataclass(frozen=True)
@@ -244,7 +263,18 @@ def analyze(library, selection, style):
                     if any(states[k].count <= pos < len(items[k].names) for k in ids):
                         def reveal(s):
                             s.count = max(s.count, min(pos + 1, len(s.item.names)))
-                        provisionals = change(ids, "add-author", [f"author[{pos}]"], reveal)
+                        # The initial collision is selected by its printed label.
+                        # Within it, the processor compares a newly exposed
+                        # author's family component before testing given names.
+                        # An attached particle can make the printed surnames
+                        # different without resolving that internal comparison.
+                        def revealed_family(s):
+                            if pos >= len(s.item.names):
+                                return None
+                            name = s.item.names[pos]
+                            return name.literal, name.family_for_comparison()
+                        provisionals = change(ids, "add-author", [f"author[{pos}]"],
+                                              reveal, revealed_family)
                     for group in provisionals:
                         if any(pos >= len(items[k].names) for k in group):
                             next_blocks.append(group)
