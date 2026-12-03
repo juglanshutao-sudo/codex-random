@@ -7,6 +7,11 @@ from search import Search
 from syntax import LedgerError
 
 
+def unwritten_receipt(path):
+    if path:
+        print(f"本次未生成证书，若目标已有文件则保留原件：{path}", file=sys.stderr)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -33,6 +38,7 @@ def main():
             print(f"子目标 {search.visits} · 分割候选 {search.splits} · 深度界 {a.depth} · 工作界 {a.work}")
             if status == "UNKNOWN":
                 print(f"UNKNOWN  {result}，尚无结论")
+                unwritten_receipt(a.out)
                 return 3
             cert = prove(problem, result) if status == "PROVED" else result
         if a.out:
@@ -45,6 +51,7 @@ def main():
         return 0 if status == "PROVED" else 1
     except (ValueError, OSError, RecursionError) as exc:
         print("REJECTED", exc, file=sys.stderr)
+        unwritten_receipt(a.out)
         return 2
 
 
