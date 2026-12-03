@@ -11,7 +11,7 @@ import tempfile
 import numpy as np
 
 from model import Condition, defaults, estimate, filter_check, peaks, population, study
-from report import observed_plot, study_plot
+from report import filter_caption, observed_plot, study_plot
 
 TRIAL_COLUMNS = ('condition','partition','trial','method','fitted_rho','first_lag',
                  'second_lag','first_ccf','second_ccf','exact_hit','any_above','both_true_above')
@@ -127,11 +127,7 @@ def inspect(args,out):
            'top_abs_lags':{m:peaks(v).tolist() for m,v in curves.items()}}
     save_json(out/'summary.json',stats)
     observed_plot(x,y,curves,L,diagnostic,acf,out/'observed.png')
-    test=diagnostic['ljung_box']['fitted']
-    if test['p_approx'] is None:
-        print('Input filter check unavailable:',test['unavailable_reason'])
-    else:
-        print(f"Input residual Ljung–Box Q({test['df']})={test['q']:.3f}, approximate p={test['p_approx']:.4g}")
+    print('Input residual Ljung–Box',filter_caption(diagnostic))
     print(f"{len(x)} rows, fitted ρ {fitted:.4f}; top two raw / fitted lags = {stats['top_abs_lags']}")
 
 

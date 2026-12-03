@@ -119,7 +119,21 @@ def main():
         for name in ['summary.json','trials.csv','profiles.csv']:
             assert (tmp/'rerun'/name).read_bytes()==(ROOT/'results/study'/name).read_bytes(),name
         print('PASS: full five-condition study reproduces every saved trial, threshold and lag profile')
-        cmd(['echo_lags.py','inspect','--csv','examples/delaware.csv','--max-lag','8','--out',tmp/'river'],env)
+        river=cmd(['echo_lags.py','inspect','--csv','examples/delaware.csv','--max-lag','8','--out',tmp/'river'],env)
+        assert 'Q(10) = 16.554, df = 9, approx. p = 0.05617' in river.stdout
+        # The reviewer's nine-lag counterfactual crosses the 5% cutoff.
+        acf=[float(v['fitted_input_residual_acf']) for v in read_csv(tmp/'river/input_acf.csv')]
+        for lags,want_q,want_p in [(9,16.0261178889,.0420078),(10,16.5544514307,.0561679)]:
+            q=sum(90*92*r*r/(90-k) for k,r in enumerate(acf[:lags],1))
+            assert abs(q-want_q)<1e-9 and abs(chi2.sf(q,lags-1)-want_p)<1e-7
+        for n,lags,df in [(31,6,5),(40,7,6)]:
+            short=tmp/f'short-{n}.csv'
+            np.savetxt(short,np.random.default_rng(202).normal(size=(n,2)),delimiter=',',
+                       header='x,y',comments='')
+            label=cmd(['echo_lags.py','inspect','--csv',short,'--out',tmp/f'short-{n}'],env).stdout
+            assert f'Q({lags})' in label and f'df = {df}' in label
+        assert all(v['lags']=='10' and v['df']=='9' for v in flags)
+        print('PASS: CLI distinguishes Ljung–Box lag order (10, 7, 6) and residual df (9, 6, 5), including the nine-lag counterfactual')
         for name in ['summary.json','ccf.csv','input_acf.csv']:
             assert (tmp/'river'/name).read_bytes()==(ROOT/'results/river'/name).read_bytes()
         assert (tmp/'river/observed.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'

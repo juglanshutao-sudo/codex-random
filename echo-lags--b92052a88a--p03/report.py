@@ -73,6 +73,14 @@ def study_plot(all_summaries,first_curves,path):
     finish(fig,path)
 
 
+def filter_caption(diagnostic):
+    test = diagnostic['ljung_box']['fitted']
+    label = f"Q({diagnostic['lags']}) = {test['q']:.3f}, df = {test['df']}"
+    if test['p_approx'] is None:
+        return f"{label}, p unavailable ({test['unavailable_reason']})"
+    return f"{label}, approx. p = {test['p_approx']:.4g}"
+
+
 def observed_plot(x,y,profiles,L,diagnostic,acf,path):
     fig,(ax,bx,cx) = base(3,9.4)
     fig.subplots_adjust(hspace=.80,top=.86,left=.13,right=.96)
@@ -98,10 +106,6 @@ def observed_plot(x,y,profiles,L,diagnostic,acf,path):
     cx.set_xticks(k)
     cx.set_ylabel('Input ACF')
     cx.set_xlabel('Separation in sampling intervals')
-    test = diagnostic['ljung_box']['fitted']
-    detail = test['unavailable_reason']
-    if detail is None:
-        detail = f"Q({test['df']}) = {test['q']:.2f}, approx. p = {test['p_approx']:.3g}"
-    cx.set_title('Input filter check  ·  '+detail,loc='left',fontsize=11,color=INK)
+    cx.set_title('Input filter check  ·  '+filter_caption(diagnostic),loc='left',fontsize=11,color=INK)
     cx.legend(frameon=False,ncol=2,fontsize=9)
     finish(fig,path)
