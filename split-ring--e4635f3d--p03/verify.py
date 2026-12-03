@@ -57,7 +57,8 @@ def audit(path):
         with np.load(path/c["cell"]) as raw:
             a, power = raw["frc"], raw["truth_power"]
             assert a.shape == (m["config"]["trials"], 4, n//2)
-            assert np.nanmax(np.abs(a)) < 1.00001
+            assert not np.isinf(a).any()
+            assert np.all(np.abs(a[np.isfinite(a)]) < 1.00001)
             assert power[c["stripe_ring"]] < 1e-26
             if c["flat"]:
                 assert not power.any()
@@ -66,7 +67,26 @@ def audit(path):
                 stripe = a[:,j,c["stripe_ring"]]
                 assert (stripe > THRESHOLD).sum() == int(row["hits"])
                 assert np.isfinite(stripe).sum() == int(row["valid"])
+                valid = stripe[np.isfinite(stripe)]
+                assert len(stripe) == int(row["trials"])
+                assert len(stripe) - len(valid) == int(row["undefined"])
+                bounds = wilson(int(row["hits"]), len(valid))
+                for key, expected in zip(("wilson_low", "wilson_high"), bounds):
+                    if expected is None:
+                        assert row[key] == ""
+                    else:
+                        np.testing.assert_allclose(float(row[key]), expected)
+                if len(valid):
+                    np.testing.assert_allclose(float(row["mean_frc"]), valid.mean(dtype=float), atol=4e-8)
+                else:
+                    assert row["mean_frc"] == ""
                 check = np.array([first_crossing(v) for v in a[:, j, :]])
+                crossed = check[np.isfinite(check)]
+                assert len(check) - len(crossed) == int(row["no_crossing"])
+                if len(crossed):
+                    np.testing.assert_allclose(float(row["median_crossing_ring"]), np.median(crossed), atol=2e-5)
+                else:
+                    assert row["median_crossing_ring"] == ""
                 np.testing.assert_allclose(raw["crossing"][:,j], check, atol=2e-5, equal_nan=True)
             ncurves += a.shape[0]*a.shape[1]
     c = next(c for c in m["cells"] if not c["flat"] and
@@ -75,7 +95,7 @@ def audit(path):
         vals = [oracle(ims["split_a"], ims["split_b"])]
         vals += [oracle(ims["independent_a"], b) for b in ims["registered_b"]]
         np.testing.assert_allclose(raw["frc"][0], vals, atol=4e-8, equal_nan=True)
-    print(f"PASS {len(m['cells'])} cells / {ncurves} complete curves; example counts match full FFT")
+    print(f"PASS {len(m['cells'])} cells / {ncurves} trial curves; example counts match full FFT")
 
 
 if __name__ == "__main__":

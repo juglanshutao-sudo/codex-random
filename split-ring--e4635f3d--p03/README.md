@@ -19,6 +19,23 @@
 
 低剂量使结论变化。每像素 8 个计数、3% 条纹时，拆分越阈在 128² 为 14/100，256² 为 75/100；30 个计数、3% 条纹时则是 99/100 和 100/100。128²、30 个计数、无条纹时，拆分越阈为 2/100。把标靶改为均匀平场后，12% 条纹仍在四种方法下得到 100/100、100/100、0/100、100/100。平场中任何由随机起伏得到的“截止”都没有标靶分辨率含义。
 
+## 条纹相位能改变多少？
+
+![整数位移相位扫描与对应的首个持续下穿环](evidence/phase/phase-figure.png)
+
+在同一主条件内增加 100 组独立试次。每组固定一张首图，依次独立采集位移 0–8 px 的九张配对图，覆盖全部八种可区分相位，以及第一个相位的重复。第 48 环有 304 个全频谱模式。设半幅平均计数为 `d`、条纹振幅比例为 `a`、模式数为 `K`。在这个真值为空的环，确定性条纹能量与环内泊松噪声期望能量之比为 `λ = d a² N²/(2K)`。配准位移 `s` 后，**期望交叉功率与期望边际功率之比**为 `λ/(1+λ) × cos(2πks/N)`。FRC 本身是随机比值，上式给出可独立检验的近似。
+
+| 位移 | 相位（模一周） | 功率比预测 | 实测平均 FRC | 第 48 环越阈 | 首次下穿中位环 |
+|---|---:|---:|---:|---:|---:|
+| 0 px | 0 | 0.853 | 0.852 | 100/100 | 25.711 |
+| 2 px | 3/4 | 0.000 | 0.002 | 0/100 | 25.717 |
+| 4 px | 1/2 | −0.853 | −0.853 | 0/100 | 25.706 |
+| 8 px | 0 | 0.853 | 0.854 | 100/100 | 25.735 |
+
+九个位移处的平均 FRC 与上述近似的最大绝对差为 0.0032。两种“零次越阈”的位移在物理上很不同：2 px 的条纹正交，4 px 的条纹以相反符号重现。理想去相关与强反相关可从有符号曲线读出。九个首次下穿中位数在 25.689–25.735 之间，个别试次出现更高交点。按试次配对、以零位移为参照，下穿差的中位数绝对值最高为 0.033 环。该量描述指定样本及曝光条件；这里未做截止等效性检验。[九个位移和配对区间](evidence/phase/phases.csv) · [原始曲线、交点和首组计数图](evidence/phase/trials.npz)
+
+**无法估计的情况。** 在保留的 [32² 近零剂量样例](examples/empty.json) 中，两次曝光试验均无计数。四种方法各有 0 个有效环值、2 个未定义值、2 个无交点，比例、区间与截止均留空。缺失的分母无法支持条纹检验或截止推断。另一个 [128²、22% 条纹反相样例](examples/anti.json) 的 12 个实际值在 −0.98638 至 −0.98362 之间，有符号图保留完整负峰。[缺测图](evidence/empty-figure.png) · [反相图](evidence/anti-figure.png)
+
 ## 运行与复算
 
 在本目录运行，Python 3.10+。已实测 Python 3.12.14、NumPy 2.3.5、Matplotlib 3.10.8。计算仅依赖 NumPy，导图额外需要 Matplotlib。
@@ -31,6 +48,10 @@ python render.py quick-run quick.png
 python split_ring.py examples/study.json full-run
 python verify.py full-run
 python render.py full-run figure.pdf
+python phase_scan.py run examples/study.json phase-run
+python phase_scan.py verify phase-run
+python verify.py evidence/anti
+python verify.py evidence/empty
 ```
 
 输出目录须使用新名字。若路径已存在，程序会指出冲突并保留已有数据。配置文件可修改尺寸、平均剂量、条纹幅值、截止、条纹空间频率、两个整数位移、试次数、种子及主条件。频率须落在整格并位于截止之外。两种位移的物理含义由所选频率决定，修改配置后须重新计算相位。快速样例只用于运行检查。
@@ -48,7 +69,7 @@ python render.py full-run figure.pdf
 
 - [试验清单](evidence/study/manifest.json) 给出全部参数、方法顺序、种子、版本与各条件文件名。[逐格摘要](evidence/study/summary.csv) 有 80 行并保留每个无效数、无交点计数及置信区间。
 - 每个 `cell-XX.npz` 保存 `frc[trial,method,ring]`、`crossing[trial,method]`、`truth_power[ring]`、`ring_modes[ring]`。直流环位于数组第 0 列。例：`np.load("evidence/study/cell-05.npz")["frc"][:,0,48]` 取主条件光子拆分的 100 个值。
-- [样本曝光](evidence/study/exposure.npz) 保存主条件第一个试次的真实二维标靶、条纹、一对拆分计数图、独立首图与三张已配准的配对图。其余曝光按清单种子重放。独立全复数 FFT 复算该样本的每张图，逐格审计全部汇总。
+- [样本曝光](evidence/study/exposure.npz) 保存主条件第一个试次的真实二维标靶、条纹、一对拆分计数图、独立首图与三张已配准的配对图。相位扫描单独使用随机域 8447。其余曝光按清单种子重放。独立全复数 FFT 复算该样本的每张图，逐格审计全部汇总。
 - [开发与验证记录](evidence/rounds.md) 保存各轮目标、实现、实测与待解决问题。
 
 ## 与三个参照的关系
@@ -59,4 +80,4 @@ python render.py full-run figure.pdf
 | [Nieuwenhuizen 等，Measuring image resolution in optical nanoscopy，2013](https://doi.org/10.1038/nmeth.2448) | 以 FRC 评估定位显微成像的分辨率，实测标记密度、精度与样本结构影响。 | 采用阈值曲线，并对已知截止外的单环保留独立判断。没有单分子定位、实验标本或三维分析。 |
 | [BigStitcher 的局部 FRC](https://imagej.github.io/plugins/bigstitcher/frc) | 在邻层块上整合 FRC，相对模式减去远距平面间经 LOESS 平滑的曲线以抑制固定图案。 | 本实验通过平移改变图案相位，直接检查真值为零的测试环。没有 z 堆栈、分块图或 BigStitcher 插件集成。 |
 
-项目为本批次 P03 科研探索；构想、实现与首次实测由 Codex 项目代理 P03 执行，批次主代理负责登记与版本冻结。文献作者未参与本项目。
+项目为本批次 P03 科研探索；构想、实现与首次实测由 Codex 项目代理 P03 执行，批次主代理负责登记与版本冻结。独立文献核对、方法核验、复现与反例分别由 Codex 代理 literature、method、replicate 执行。文献作者未参与本项目。

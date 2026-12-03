@@ -41,11 +41,15 @@ def main():
     r = np.arange(1, n//2)
     ax.axvspan(cell["optical_cutoff"]/n, .5, color="#f2f3ed")
     for j, color in enumerate(COLORS):
-        ax.plot(r/n, np.nanmean(curves[:, j, 1:], axis=0), color=color, lw=1.5,
+        series = curves[:, j, 1:]
+        counts = np.isfinite(series).sum(axis=0)
+        means = np.divide(np.nansum(series, axis=0), counts,
+                          out=np.full(len(counts), np.nan), where=counts > 0)
+        ax.plot(r/n, means, color=color, lw=1.5,
                 ls=["-", "--", "-", ":"][j], label=LABELS[j])
     ax.axhline(manifest["threshold"], ls="--", color="#666", lw=.9)
     ax.axvline(cell["stripe_ring"]/n, color="#677", ls=":", lw=.8)
-    ax.set(xlim=(0, .5), ylim=(-.22, 1.05), xlabel="Spatial frequency (cycles/pixel)",
+    ax.set(xlim=(0, .5), ylim=(-1.06, 1.06), xlabel="Spatial frequency (cycles/pixel)",
            ylabel="Mean FRC", title="A   Radial correlations")
     ax.text(.50, .93, "Outside target support", transform=ax.transAxes, fontsize=9, color="#536061")
     dist.axhline(manifest["threshold"], color="#666", ls="--", lw=.9)
@@ -54,10 +58,16 @@ def main():
         # Uniform jitter in x only. Each point represents one independent photon trial.
         jitter = np.random.default_rng(j).uniform(-.13, .13, len(vals))
         dist.scatter(j+jitter, vals, s=11, alpha=.42, linewidths=0, color=color)
-        dist.plot([j-.20, j+.20], [np.nanmedian(vals)]*2, color=color, lw=2.5)
+        finite = vals[np.isfinite(vals)]
+        if len(finite):
+            dist.plot([j-.20, j+.20], [np.median(finite)]*2, color=color, lw=2.5)
+        else:
+            dist.text(j, -.1, "No data", ha="center", fontsize=8, color="#536061")
+    if not np.isfinite(curves[:, :, 1:]).any():
+        ax.text(.04, .52, "No defined FRC", transform=ax.transAxes, color="#536061")
     s, t = cfg["shifts"]
-    dist.set(xticks=range(4), xticklabels=["Split", "Fixed", f"Shift {s} px", f"Shift {t} px"],
-             ylim=(-.24, 1.05), ylabel="Stripe-ring FRC",
+    dist.set(xlim=(-.45, 3.45), xticks=range(4), xticklabels=["Split", "Fixed", f"Shift {s} px", f"Shift {t} px"],
+             ylim=(-1.06, 1.06), ylabel="Stripe-ring FRC",
              title=f"B   Ring {cell['stripe_ring']}  |  {n} px · {dose} counts · {amp:.0%} stripe")
     ax.legend(fontsize=8, loc="lower left", ncol=2, bbox_to_anchor=(0, -.47), frameon=False)
     cmap = LinearSegmentedColormap.from_list("ink", ["#eef4f2", "#8cbab2", "#104e56"])
@@ -77,7 +87,7 @@ def main():
                        ha="center", va="center", color="white" if value>.63 else "#153b3d")
         panel.set(xticks=range(len(amps)), xticklabels=[f"{a:.0%}" for a in amps],
                   yticks=range(len(rows)), yticklabels=[f"{a} px  /  {b:g}" for a,b in rows],
-                  xlabel="Stripe amplitude / mean", ylabel="Frame width / pair counts per pixel",
+                  xlabel="Stripe amplitude / mean", ylabel="Width / counts per pixel",
                   title=f"{letter}   {title}  |  fraction above 1/7")
     fig.savefig(args.output, dpi=155)
     plt.close(fig)
