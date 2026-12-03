@@ -43,11 +43,11 @@
   "P02": {
     "status": "待独立复验",
     "review": "复验中",
-    "version": "V4",
+    "version": "V5",
     "title": "评分席位",
     "path": "rater-budget--7cefd08fc5--p02",
     "category": "F",
-    "code_commit": "b87156795c42c2255effee4f2bfb56c1695f6a61",
+    "code_commit": "86b3fc60981e878a29bf4036faafe191fef7637a",
     "checks": [
       [
         "node",
@@ -66,6 +66,10 @@
         "python3",
         "tests/sensitivity.py",
         "{output}"
+      ],
+      [
+        "python3",
+        "tests/target_literals.py"
       ]
     ],
     "launch": [
@@ -275,7 +279,7 @@
       "127.0.0.1"
     ],
     "run": "README.md",
-    "demo": "evidence/desktop-compare.png",
+    "demo": "evidence/v3/desktop-variation.png",
     "code_commit": "e0ed9c49fd936de46b413b5d2883c6b9b9f50c23"
   },
   "P10": {
@@ -297,6 +301,11 @@
       [
         "node",
         "tools/check.cjs"
+      ],
+      [
+        "python3",
+        "tools/workprint_check.py",
+        "{output}"
       ]
     ],
     "run": "README.md",
@@ -322,16 +331,20 @@
       [
         "node",
         "tests/verify.mjs"
+      ],
+      [
+        "python3",
+        "tests/crossings.py"
       ]
     ],
     "run": "README.md",
-    "demo": "examples/pricking.svg",
+    "demo": "evidence/v3/copper-lesson.pdf",
     "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf"
   },
   "P12": {
-    "status": "审查中",
-    "review": "独立初审",
-    "version": "V1",
+    "status": "待独立复验",
+    "review": "复验中",
+    "version": "V3",
     "title": "四线谱案",
     "path": "custos-desk--7cefd08fc5--p12",
     "category": "D",
@@ -347,16 +360,22 @@
       [
         "node",
         "tests/core.mjs"
+      ],
+      [
+        "python3",
+        "tests/gregorio.py",
+        "--out",
+        "{output}"
       ]
     ],
     "run": "README.md",
-    "demo": "evidence/v1/score.svg",
-    "code_commit": "b9068c05390dec54ceb163605ead3cd87905637d"
+    "demo": "evidence/v3/browser/score.svg",
+    "code_commit": "ef2d0af8bb60227fbb3581555b8fc6fd3663cc5e"
   },
   "P13": {
     "status": "待独立复验",
     "review": "复验中",
-    "version": "V3",
+    "version": "V5",
     "title": "续算剧场",
     "path": "resumption-room--7cefd08fc5--p13",
     "category": "G",
@@ -381,7 +400,7 @@
     ],
     "run": "README.md",
     "demo": "evidence/v1-forward.txt",
-    "code_commit": "a15e2a38e3be29161d671417e5d657681c80b7e9"
+    "code_commit": "bc814f99bbfaf81266cd5eda6352a98aacd48424"
   },
   "P14": {
     "status": "待独立复验",
@@ -400,10 +419,18 @@
       [
         "python3",
         "verify.py"
+      ],
+      [
+        "python3",
+        "verify_exports.py"
+      ],
+      [
+        "python3",
+        "verify_scan.py"
       ]
     ],
     "run": "README.md",
-    "demo": "evidence/replay.html",
+    "demo": "evidence/v3/replay.html",
     "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf"
   },
   "P15": {
@@ -433,10 +460,16 @@
         "verify.py",
         "--output",
         "{output}"
+      ],
+      [
+        "python3",
+        "verify_cover.py",
+        "--output",
+        "{output}"
       ]
     ],
     "run": "README.md",
-    "demo": "evidence/v1-hemisphere.json",
+    "demo": "evidence/v3-checked.json",
     "code_commit": "2dd784b82919b0eda8afcf708a8dcb6a10ac045f"
   },
   "P16": {
@@ -455,10 +488,17 @@
       [
         "python3",
         "verify.py"
+      ],
+      [
+        "python3",
+        "verify.py",
+        "--optimal",
+        "--raw",
+        "{output}"
       ]
     ],
     "run": "README.md",
-    "demo": "evidence/balanced.json",
+    "demo": "evidence/v3/optimal.json",
     "code_commit": "d96e8befb14c9ea0d5481ea5296f8efeb34bcf2a"
   }
 }

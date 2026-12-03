@@ -6,7 +6,7 @@
   "title": "续算剧场",
   "category": "G",
   "status": "待独立复验",
-  "version": "V3",
+  "version": "V5",
   "core_mechanism": "在小型语言中恢复同一个续延多次，追踪深层代数效应处理器的执行。",
   "mechanism_detail": "A call-by-value expression machine captures explicit evaluation frames up to the nearest matching handler. Immutable captured frames can be reinstated several times under the original deep handler. Operation bodies run outside that handler. Each event records the source node and matching handler.",
   "owner": "/root/p13",
@@ -17,5 +17,5 @@
   "review_status": "复验中",
   "run": "README.md",
   "demo": "evidence/v1-forward.txt",
-  "code_commit": "a15e2a38e3be29161d671417e5d657681c80b7e9"
+  "code_commit": "bc814f99bbfaf81266cd5eda6352a98aacd48424"
 }

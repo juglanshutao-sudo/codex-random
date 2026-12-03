@@ -5,8 +5,8 @@
   "batch_id": "20261202-7cefd08fc5",
   "title": "四线谱案",
   "category": "D",
-  "status": "审查中",
-  "version": "V1",
+  "status": "待独立复验",
+  "version": "V3",
   "core_mechanism": "将音节、音群和谱号排入四线谱，换行时给出下一行的起始音提示。",
   "mechanism_detail": "Store diatonic pitches independently of clef position, shape single notes and two-note ascending/descending neumes, align each group with its text syllable, and wrap only at permitted boundaries. The custos at each line end anticipates the next sounding pitch using the outgoing line's clef.",
   "owner": "/root/p12",
@@ -14,8 +14,8 @@
   "keywords": [
     "custos-desk"
   ],
-  "review_status": "独立初审",
+  "review_status": "复验中",
   "run": "README.md",
-  "demo": "evidence/v1/score.svg",
-  "code_commit": "b9068c05390dec54ceb163605ead3cd87905637d"
+  "demo": "evidence/v3/browser/score.svg",
+  "code_commit": "ef2d0af8bb60227fbb3581555b8fc6fd3663cc5e"
 }

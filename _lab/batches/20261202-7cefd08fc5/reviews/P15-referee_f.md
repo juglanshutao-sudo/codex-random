@@ -32,3 +32,11 @@ python -B annulus.py five.csv --box 0 0 -1 -1 --tol 0 --unit mm --budget 800
 ## 接收方复核的边界
 
 当前逐点 CSV 支持复核可行中心和上界。半球样例的 JSON 只给出全域下界、拆分数和最终摘要，没有能还原完整中心域覆盖的叶框、剪枝依据或独立检查入口。接收方要复核非平凡 L 仍需重跑同一搜索。建议导出可选覆盖证据并让独立检查器能拒绝遗漏叶、错下界或被改动的点集。以上终止问题与证据缺口分别发回负责人。
+
+## V3 独立复验
+
+复验提交 `2dd784b8`，评审 ID 为 referee_f。用本报告原 five.csv 执行 `python -B annulus.py five.csv --box -1 1 -1 1 --tol 0 --unit mm --budget 800 --certificate five-cert.json`，再用 `python -B check_cover.py five.csv five-cert.json --box -1 1 -1 1 --tol 0 --unit mm` 重开。验证给出 250 次分割、251 个覆盖叶、0 个尚可分且可能改进的叶。区间为 [0.866584679534, 0.866584679537]。与 V1 相比实际继续了 23 次分割，上界减少一刻度；所报 arithmetic_resolution 与独立叶检查一致。原提前终止问题关闭。
+
+用独立的副本分别删除 preorder 最后一个符号、将 U 改回 0.866584679538、将外接触标记为不存在的点、将 CSV 摘要改为 64 个 0，重跑上述检查命令，四次退出码均为 2。末行各为 missing leaf in domain partition、feasible width mismatch、active contact IDs mismatch、CSV digest mismatch。独立检查器从原 CSV、中心限制及划分重算区间，原全域下界复核缺口关闭。
+
+`python -B verify_cover.py --output /tmp/annulus-certificate-check` 重做半球样例得到 109 叶、1159 字节，零预算样例为 1 叶，提前在 230 次分割停止的五点样例有 10 个可继续叶，终止原因 budget。另重做 10³⁰ 平移和 √10 固定圆心，数值区间未退化。结论适用于提交指定的十进制刻度、点集及圆心域。

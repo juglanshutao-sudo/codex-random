@@ -45,3 +45,19 @@ JS
 ```
 
 实测前者 G/Φ 均为 1 人，后者报 “Rescale scores to a spread of at least 1e-100.”。奇数子样本确实低于规定范围，但这会中止所有场景、取消整张 CSV。建议分别记录单个场景不可计算的原因。**最终判定：初审的错误人数和缺少删样本实验均关闭；典型数据通过。极端跨度的新增敏感度报告仍有局部限制。** 原样本、完整研究和公开算例可正常使用。
+
+## V4 追加复验 · 2026-12-03
+
+提交 b8715679。独立按上轮四行原始数字重建 /tmp/refa-p02-v4-input.csv，在 /tmp/7ce-freeze/v4/P02 执行 `node sensitivity.js /tmp/refa-p02-v4-input.csv 200 .8`。六个场景都保留，奇数行的两个判定为 outside numeric range，人数留空，reason 明确指出跨度下限 1e-100。其余五行分别切出各自的独立输入，逐份经 `node cli.js 输入.csv 200 .8` 重算，G/Φ 人数逐项相同：完整样本 1/1，去评分者 1 为 1/1，去评分者 2 为 2/2，去评分者 3 为 1/1，偶数行为 1/3。单独对奇数行作完整研究，仍会拒绝不合范围的输入。原敏感度协议的 17 份样本、232 行检查也全部通过（`python -B tests/sensitivity.py /tmp/refa-v4-p02-sensitivity`）。
+
+先查看冻结版两种视口的 mixed-scale 截图，再运行 `python -B tests/browser.py /tmp/refa-v4-p02-views`，在 1280×900 与 390×844 的 Chromium 实际提交、展开表格并下载。两个下载文件和独立 CLI 输出各有一个表头、六个场景，逐字节一致，SHA-256 均为 922411dcbc33a1a0bffb56e8b4fd5c046fb9c035f8e900da03863224a9cde2ca。
+
+**V4 最终判定：通过。** V3 整表丢失的问题关闭。数值范围限制按子样本逐行呈现，其他可计算结果在界面和 CSV 均保留。
+
+## V5 最终增量复核 · 2026-12-03
+
+提交 86b3fc60，冻结目录 /tmp/7ce-freeze/v5/P02。对加性样本用 Python Fraction 独立枚举 k=1…200 并比较 Φ(k)=2k/(2k+1)。CLI JSON 的 targetDecimal、敏感度 CSV 的 target 与输入有理值逐项相等。目标略低于 4/5 及恰为 4/5 均需 2 人，0.80000000000000001 和等价科学记数法 80000000000000001e-17 均需 3 人；1e-400 需 1 人，小数点后 120 个 9 超出 200 人预算。另运行 `python -B tests/target_literals.py` 和 `node tests/boundaries.js`，十进制边界及场景隔离检查均通过。
+
+同一公开矩阵经 `node cli.js examples/published.csv 200 .8` 仍给 G/Φ 最少 2/10 人、四人系数 0.90931554/0.62005055。`node sensitivity.js examples/mixed-scale.csv 200 .8` 的六个场景仍只标奇数行为超界；其他五项 G/Φ 人数依次为 1/1、1/1、2/2、1/1、1/3。看过最终两张阈值截图后，运行 `python -B tests/browser.py /tmp/refa-v5-p02-views`，独立重开桌面和手机共四份下载，目标 0.8 对应 2、0.80000000000000001 对应 3，保存的十进制目标完整。
+
+**V5 最终判定：通过。** 新阈值边界、公开基准及混合尺度隔离均获复验。JavaScript API 调用端如需保留长十进制，请按 README 传字符串。

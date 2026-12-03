@@ -21,14 +21,14 @@ python3 _lab/batches/20261202-7cefd08fc5/run_checks.py P09
 | P06 | [让时终点](../../../yardstick-finish--7cefd08fc5--p06/README.md) · 实用软件 | 给俱乐部计时表补上起航组、圈数和本地让时系数，重算每位选手的成绩。 | 待独立复验 | [打开](../../../yardstick-finish--7cefd08fc5--p06/evidence/dusk.txt) | [C](reviews/P06-referee_c.md) |
 | P07 | [放映场记卡](../../../reel-cuecard--7cefd08fc5--p07/README.md) · 实用软件 | 把多卷数字电影播放清单的本地标记转换成跨卷放映提示卡。 | 待独立复验 | [打开](../../../reel-cuecard--7cefd08fc5--p07/evidence/v3/revision-print.pdf) | [D](reviews/P07-referee_d.md) |
 | P08 | [跨页拼印](../../../poster-seams--7cefd08fc5--p08/README.md) · 实用软件 | 把按实际尺寸设计的图稿分幅，生成带重叠、对位标和校准尺的可打印文件。 | 待独立复验 | [打开](../../../poster-seams--7cefd08fc5--p08/evidence/v3/desktop.png) | [D](reviews/P08-referee_d.md) |
-| P09 | [锚堆棋](../../../cairn-drift--7cefd08fc5--p09/README.md) · 游戏 | 移动整叠棋子并预测哪些棋群会因失去与锚点的连接而消失。 | 待独立复验 | [打开](../../../cairn-drift--7cefd08fc5--p09/evidence/desktop-compare.png) | [D](reviews/P09-referee_d.md) |
+| P09 | [锚堆棋](../../../cairn-drift--7cefd08fc5--p09/README.md) · 游戏 | 移动整叠棋子并预测哪些棋群会因失去与锚点的连接而消失。 | 待独立复验 | [打开](../../../cairn-drift--7cefd08fc5--p09/evidence/v3/desktop-variation.png) | [D](reviews/P09-referee_d.md) |
 | P10 | [针幕片场](../../../dusk-pins--7cefd08fc5--p10/README.md) · 创作工具 | 压下或耙过针幕，用斜光和逐帧变化给同一组针制作短片。 | 待独立复验 | [打开](../../../dusk-pins--7cefd08fc5--p10/examples/the-last-window.mp4) | [E](reviews/P10-referee_e.md) |
-| P11 | [梭线针样](../../../pillow-pricking--7cefd08fc5--p11/README.md) · 创作工具 | 编排四股线的交叉与扭转，从一张针位图追踪单线的去向。 | 待独立复验 | [打开](../../../pillow-pricking--7cefd08fc5--p11/examples/pricking.svg) | [E](reviews/P11-referee_e.md) |
-| P12 | [四线谱案](../../../custos-desk--7cefd08fc5--p12/README.md) · 创作工具 | 将音节、音群和谱号排入四线谱，换行时给出下一行的起始音提示。 | 审查中 | [打开](../../../custos-desk--7cefd08fc5--p12/evidence/v1/score.svg) | [E](reviews/P12-referee_e.md) |
+| P11 | [梭线针样](../../../pillow-pricking--7cefd08fc5--p11/README.md) · 创作工具 | 编排四股线的交叉与扭转，从一张针位图追踪单线的去向。 | 待独立复验 | [打开](../../../pillow-pricking--7cefd08fc5--p11/evidence/v3/copper-lesson.pdf) | [E](reviews/P11-referee_e.md) |
+| P12 | [四线谱案](../../../custos-desk--7cefd08fc5--p12/README.md) · 创作工具 | 将音节、音群和谱号排入四线谱，换行时给出下一行的起始音提示。 | 待独立复验 | [打开](../../../custos-desk--7cefd08fc5--p12/evidence/v3/browser/score.svg) | [E](reviews/P12-referee_e.md) |
 | P13 | [续算剧场](../../../resumption-room--7cefd08fc5--p13/README.md) · 基础系统 | 在小型语言中恢复同一个续延多次，追踪深层代数效应处理器的执行。 | 待独立复验 | [打开](../../../resumption-room--7cefd08fc5--p13/evidence/v1-forward.txt) | [F](reviews/P13-referee_f.md) |
-| P14 | [分区回收机](../../../zone-reclaimer--7cefd08fc5--p14/README.md) · 基础系统 | 在顺序写分区之间搬迁有效块，切换回收策略并验证逻辑数据是否完整。 | 待独立复验 | [打开](../../../zone-reclaimer--7cefd08fc5--p14/evidence/replay.html) | [F](reviews/P14-referee_f.md) |
-| P15 | [圆度见证](../../../annulus-witness--7cefd08fc5--p15/README.md) · 工程与科研 | 为有限圆心域内的最小区域圆度计算上下界，给出点集和可核对的误差证据。 | 待独立复验 | [打开](../../../annulus-witness--7cefd08fc5--p15/evidence/v1-hemisphere.json) | [F](reviews/P15-referee_f.md) |
-| P16 | [寄存器移时](../../../register-retimer--7cefd08fc5--p16/README.md) · 基础系统 | 沿同步电路移动寄存器，检查指定时钟周期是否可达并输出可核实见证。 | 待独立复验 | [打开](../../../register-retimer--7cefd08fc5--p16/evidence/balanced.json) | [F](reviews/P16-referee_f.md) |
+| P14 | [分区回收机](../../../zone-reclaimer--7cefd08fc5--p14/README.md) · 基础系统 | 在顺序写分区之间搬迁有效块，切换回收策略并验证逻辑数据是否完整。 | 待独立复验 | [打开](../../../zone-reclaimer--7cefd08fc5--p14/evidence/v3/replay.html) | [F](reviews/P14-referee_f.md) |
+| P15 | [圆度见证](../../../annulus-witness--7cefd08fc5--p15/README.md) · 工程与科研 | 为有限圆心域内的最小区域圆度计算上下界，给出点集和可核对的误差证据。 | 待独立复验 | [打开](../../../annulus-witness--7cefd08fc5--p15/evidence/v3-checked.json) | [F](reviews/P15-referee_f.md) |
+| P16 | [寄存器移时](../../../register-retimer--7cefd08fc5--p16/README.md) · 基础系统 | 沿同步电路移动寄存器，检查指定时钟周期是否可达并输出可核实见证。 | 待独立复验 | [打开](../../../register-retimer--7cefd08fc5--p16/evidence/v3/optimal.json) | [F](reviews/P16-referee_f.md) |
 
 ## 版本、来源与范围
 
@@ -37,3 +37,5 @@ python3 _lab/batches/20261202-7cefd08fc5/run_checks.py P09
 本批主智能体负责登记、整合与保存。16 位负责人各自实现一个项目，评审由独立代理实际执行，同一时间最多七个主、子智能体。需求材料、四方向设计取舍、实测截图、实验原始输出及限制在各作品目录。
 
 [22 个候选及避重理由](candidates.json) · [环境基线](environment.json) · [研发与验收约定](workflow.md) · [项目版本与可执行检查](tracking.json) · [独立评审报告](reviews/)
+
+[整合验证与边界](validation.md)

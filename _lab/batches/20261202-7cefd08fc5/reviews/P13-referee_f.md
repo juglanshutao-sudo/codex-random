@@ -29,3 +29,19 @@ python -m json.tool /tmp/ref-f-effect-trace.json
 2. 对操作名的错误定位过宽。执行 `echo '{"handle":0,"return":["r",0],"ops":{"good":["p","k",1],"bad/name":["p","k",2]}}' | python -B room.py - --json`，返回路径 `/ops`，消息只写 expected an identifier。在长操作表中无法定位哪一个名称出错。复验期望错误路径定位至 `/ops/bad~1name`，或直接给出出错键。
 
 以上两项已发回负责人。48 个生成样例是有限交叉验证，未证明一般程序都正确。
+
+## V3 独立复验
+
+复验提交 `a15e2a38`，评审 ID 为 referee_f。用冻结副本重新运行原 48 项请求树、原返程反例和错误操作名。48/48 个返回值吻合。原程序 52 步返回 23，调用 1 的两个 reply 分别有 `enclosing_calls:[2]` 和 `[3]`，值各为 11、12。bad/name 的错误路径为 `/ops/bad~1name`。两项 V1 问题均关闭。
+
+`python -B compare.py --file clonedreply.source.json` 给出 23 和 9 个匹配事件。另选种子执行 `python -B compare.py --seed 39173 --count 641`，得到 465 个整数、176 个错误、8 个包含重复返程的案例，零差异。README 的 `python -B verify.py` 在该副本完整通过；参考解释器对课堂规模且结构良好的输入可用。
+
+新增差分文件入口在重复键输入上与正式 CLI 有一处边界差异。将 `{"add":[1,2],"add":[4,5]}` 保存为 duplicate.json，`python -B room.py duplicate.json --json` 退出 1，消息为 duplicate JSON member 'add'。同文件执行 `python -B compare.py --file duplicate.json` 却退出 0，输出 agree: ('value', 9), 0 matching semantic events。该输入超出 README 对差分器限定的结构良好域，但工具会对相同文件给出冲突的成功信号。建议统一两入口对重复 JSON 键的诊断。这项已单独回报；原语义与教学目标通过。
+
+## V4 独立复验
+
+复验提交 `2f4e148c`，评审 ID 为 referee_f。对 V3 原文件分别运行 `python -B room.py duplicate.json --json`、`python -B compare.py --file duplicate.json`，两个入口均退出 1 并报告 duplicate JSON member 'add'。再用嵌套对象内字面 add 与转义后的同名键复核，两个入口均拒绝。把同名键改放到两个兄弟对象后，两个入口退出 0、结果均为 12。V3 重复键差异关闭。
+
+`examples/forward.json` 的两入口分别给出 2225 和 5 个匹配事件。用本报告的分支反例得到 23 和 9 个匹配事件，内层两条 reply 仍为 (11,[2])、(12,[3])。`python -B verify.py` 的九组文件边界检查通过；README 的 `python -B compare.py --seed 20261203 --count 512` 得 376 个正常值、136 个语义错误、零差异。
+
+额外种子暴露出批量差分的使用限制。`python -B compare.py --seed 455191 --count 330` 在索引 329 遇到未捕获的 RecursionError，整批退出 1。该生成项序列化后为 953 字符，显式栈机器在 100000 步预算内执行了 29438 步，产生 10840 个事件，结果为 −71936。在独立测试进程提高 Python 参考解释器的可用递归深度后，同一程序的两种语义吻合。主求值器、重复键修正及文档默认种子均通过。任意种子的生成器仍可能选到超过参考模型默认宿主栈的程序；建议将超限案例连同 seed/index 单列，或使参考解释器无须逐层占用 Python 栈。该限制已回报负责人。

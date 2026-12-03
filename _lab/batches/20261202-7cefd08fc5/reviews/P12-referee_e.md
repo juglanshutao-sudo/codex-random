@@ -17,3 +17,11 @@ referee_e，普通项目外部使用者。批次 20261202-7cefd08fc5，V1 冻结
 2. **中：无效音群草稿在改页面设置时被覆盖。** 首音节 notes 原值 C4-D4，输入 H4，未 Apply，切换页宽到 440。出现合法性提示后 notes 已恢复 C4-D4，宽度仍 300。较长音群中若只有一个拼写错误，整次输入会丢失。app.mjs 的 onchange 在 takeDraft 失败时执行 fields()，覆盖了待改文本。复验需保留 H4 及焦点，允许就地更正，确认已生效的谱面不受错误草稿影响。
 
 建议修复后复验上述两例，并保留单音节太宽时的导出拦截。
+
+## V3 独立复验 · ef2d0af8
+
+referee_e 于 2026-12-03 先看桌面及手机最终截图。谱面保持四线、歌词和行末导音；SVG 和 GABC 两个输出在同一位置并列，手机底部可找到。
+
+**关闭 V1 的两项问题。** 用原评审脚本 `python3 /tmp/7ce-ref-e3/probe.py` 操作，300 宽导出的 60 个 W 在 SVG 的文字右界为 273.96；`python3 tests/review.py --out /tmp/7ce-ref-e3/review` 核实六行包含完整的 60 个字母。输入 H4 再改页宽时，文本仍为 H4、焦点在 notes、页宽保持 300，原谱为 C4 到 D4。就地更正后谱面显示 D4 到 E4。
+
+**自制 GABC 往返。** 从界面导入 examples/two-clefs.gabc，把第三音节改成 bo-，输入 F4-E4 D4，应用后分别下载 JSON 和 GABC。再刷新并导入刚下载的 GABC，重新下载 JSON 逐音比对。实际歌词为 Lu- / men / bo- / vum；音群依次 C4-D4、B3、F4-E4 加单音 D4、C4。首行 C2，第三音节换 F3 且强制换行。GABC 实得 `(c2) Lu(fg)men(ei+z-f3) bo(hg/f)vum(e) (::)`。在下载目录执行 `gregorio -W -F gtex -o ref-chant.gtex ref-chant.gabc` 与相应 dump 命令，均退出 0；生成的 TeX 含显式 GreCustos{11}。另运行 `python3 tests/gregorio.py --out /tmp/7ce-ref-e3/compiler`，Gregorio 6.0.0 的四个用例均成功，三种版宽导出分别产生 3、2、1 次换行，23 音顺序一致。结论为本轮复验通过。范围为 README 声明的自然音单音与二音组交换，未测试真人视唱。

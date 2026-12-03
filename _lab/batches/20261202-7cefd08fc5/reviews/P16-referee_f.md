@@ -28,3 +28,11 @@ python -B verify.py --seed 107 --graphs 60 --raw /tmp/retimer-107.jsonl
 本次自构样例和额外随机样本中未发现裁决错误。输出提供了从原图重算见证所需的线 ID 和数值。独立复核当前需要手算或自行编程，verify.py 的公开 CLI 读取固定示例及随机生成图，不能接收用户导出的报告和原模型。普通使用者还须自行试探多个周期才能定位最优边界。两项都已发回负责人。
 
 如深化为最小周期与证书接口，复验应包含本图 2.25 的可行解、2.249999 的负环、对平行边具体 ID 的核对，以及有意改动新线权或负环路径的副本是否被检查器拒绝。若交付仍限于给定目标，以上四个裁决和可独立读取的见证是保留条件。
+
+## V3 独立复验
+
+复验提交 `d96e8bef`，评审 ID 为 referee_f。再次执行本报告四个目标并重开证书，独立枚举六组势的最小周期仍为 9/4。两项旧能力差距均关闭：`python -B retimer.py parallel.json --optimal > optimal-local.json` 直接返回 2.25 的最优证书，`python -B check.py parallel.json optimal-local.json` 返回 verified/optimal、退出 0。新线权为 [1,2,1,0,1]，下界为 2.249999 的三约束闭环、界和 −1。
+
+在评审生成的原件上逐一改动后另存，各次均用同一 check.py 命令重开。把 attainment 的 ab0 新权改成 3，返回 wrong retimed count on ab0；把 lower 所引 ab0 换成同端点的 ab1，返回 path does not support reported W/D；把 lower 的目标改为 2.249998，返回 target does not match requested period。三次退出码皆为 2。
+
+`python -B verify.py --optimal --seed 115 --graphs 61 --raw /tmp/retimer-optimal-115.jsonl` 完成 61 个最优报告、2994 种合法分配、277 个目标（164 可行、113 不可行），无见证差异。最优性依赖输入延时为整数刻度的单时钟抽象；在该范围内，本轮审查没有保留问题。
