@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P12",
+  "title": "只许一声",
+  "category": "B",
+  "core_mechanism": "双轨敲击核的有限延迟按拍异或；两种独立库存和尾音均受约束，逐拍前沿动态规划给出最少击数及贴近玩家谱面的提示。",
+  "keywords": ["节奏解谜", "奇偶", "离散卷积", "动态规划", "Web Audio", "回放"],
+  "version": "1.0.0",
+  "status": "V1-awaiting-independent-review",
+  "run": "python3 -m http.server 16512 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": null
+}
