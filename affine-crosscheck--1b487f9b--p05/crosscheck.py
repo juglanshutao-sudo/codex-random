@@ -59,9 +59,10 @@ def qrows(fields):
         raise HeaderError("pixdim[0] 应为 −1、0 或 +1")
     squared = b*b+c*c+d*d
     a2 = 1-squared
-    if a2 < -3.58e-7:
+    threshold = 3 * 2.0**-23  # Three float32 epsilons, as in NIfTI-1 NiBabel.
+    if a2 <= -threshold:
         raise HeaderError("四元数向量范数超过单精度舍入容差")
-    if abs(a2) <= 3.58e-7:
+    if abs(a2) < threshold:
         # Near a half turn float32 vector components may round to either side of 1.
         norm = math.sqrt(squared)
         b,c,d = b/norm,c/norm,d/norm

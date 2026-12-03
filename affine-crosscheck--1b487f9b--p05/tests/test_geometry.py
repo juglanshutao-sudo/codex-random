@@ -58,6 +58,15 @@ class Geometry(unittest.TestCase):
         for changes in [dict(quatern_bcd=[2,0,0]),dict(pixdim=[2,2,3,4]),dict(pixdim=[1,0,3,4])]:
             self.assertEqual(self.check(**changes)['qform']['state'],'invalid')
 
+    def test_half_turn_threshold_from_stored_float32(self):
+        valid = self.check(dim=[8,129,9], pixdim=[1,1,1,1],
+                           quatern_bcd=[0.9999997615814209,0.0003450175281614065,0])
+        corner = next(pt for pt in valid['corners'] if pt['ijk']==[0,128,0])
+        self.assertAlmostEqual(corner['q'][2],0.153129912,places=8)
+        invalid = self.check(quatern_bcd=[1,0.0005981638678349555,0])
+        self.assertEqual(invalid['qform']['state'],'invalid')
+        self.assertEqual(invalid['sform']['state'],'active')
+
     def test_oblique_initializer(self):
         r=self.check(quatern_bcd=[0,0,0.70710678],qoffset=[-4,2,1])
         for observed,expected in zip(r['corners'][-1]['q'],[-10,8,5]):

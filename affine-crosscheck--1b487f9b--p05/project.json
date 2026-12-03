@@ -5,9 +5,15 @@
   "project_id": "20261202-1b487f9b-P05",
   "batch_id": "20261202-1b487f9b",
   "owner": "P05",
-  "keywords": ["NIfTI-1", "qform", "sform", "四元数", "影像归档"],
-  "status": "V1-awaiting-review",
-  "version": "V1",
+  "keywords": [
+    "NIfTI-1",
+    "qform",
+    "sform",
+    "四元数",
+    "影像归档"
+  ],
+  "status": "已修正近半转阈值，待复验",
+  "version": "V2",
   "run": "python3 crosscheck.py samples/shift-3-4.nii --voxel 2 2 1",
   "demo": "evidence/V1-demo.txt",
   "review": "reviews/"
