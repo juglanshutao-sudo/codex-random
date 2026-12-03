@@ -4,6 +4,7 @@ import calendar
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -93,7 +94,9 @@ class Pair:
         return {'file': self.path, 'lines': [self.start, self.start+1]}
 
 
-def scan(path):
+def scan_file(path):
+    digest = hashlib.sha256()
+    size = 0
     pairs, rejected = [], []
     pending = None
     name = None
@@ -103,6 +106,8 @@ def scan(path):
 
     with open(path, 'rb') as stream:
         for number, raw in enumerate(stream, 1):
+            digest.update(raw)
+            size += len(raw)
             raw = raw.removesuffix(b'\n').removesuffix(b'\r')
             line = raw.decode('utf8', 'replace')
             kind = line[:1] if line.startswith(('1 ', '2 ')) else ''
@@ -115,8 +120,15 @@ def scan(path):
             if not kind:
                 if not line.strip() or line.startswith('#'):
                     continue
-                if (line.startswith('0 ') or (len(line) <= 24 and line.isascii() and line.isprintable()
-                        and not line.lstrip().startswith(('1 ', '2 ')))) and '\ufffd' not in line:
+                if line.startswith('0 '):
+                    label = line[2:]
+                    if (1 <= len(label) <= 24 and label.strip()
+                            and label.isascii() and label.isprintable()):
+                        name = number
+                    else:
+                        reject([number], 'invalid-name', 'expected 1–24 printable ASCII label characters after 0-space')
+                elif (len(line) <= 24 and line.isascii() and line.isprintable()
+                      and not line.lstrip().startswith(('1 ', '2 '))):
                     name = number
                 else:
                     reject([number], 'unknown-line', 'expected element line, name, comment, or blank')
@@ -145,22 +157,54 @@ def scan(path):
         reject([pending[0]], 'missing-line-2', 'file ended before line 2')
     if name is not None:
         reject([name], 'unattached-name', 'file ended after label')
+    return pairs, rejected, {'file': str(path), 'bytes': size, 'sha256': digest.hexdigest()}
+
+
+def scan(path):
+    pairs, rejected, _ = scan_file(path)
     return pairs, rejected
+
+
+def conflict_fields(candidates):
+    """Compare validated data fields and attach every witness to its exact source line."""
+    differences = []
+    for kind, attr in [('1', 'first'), ('2', 'second')]:
+        for start, stop, name, _ in FIELDS[kind]:
+            witnesses = defaultdict(list)
+            for pair in candidates:
+                raw_value = getattr(pair, attr)[start - 1:stop]
+                witnesses[raw_value].append({'file': pair.path, 'line': pair.start + int(kind) - 1})
+            if len(witnesses) > 1:
+                differences.append({'element_line': int(kind), 'columns': [start, stop], 'field': name,
+                                    'values': [{'raw': raw, 'sources': sources}
+                                               for raw, sources in sorted(witnesses.items())]})
+    return differences
 
 
 def audit(paths, as_of):
     by_catalog = defaultdict(list)
-    rejected, decisions, selected = [], [], []
+    rejected, decisions, selected, sources = [], [], [], []
     for path in paths:
-        pairs, errors = scan(path)
+        pairs, errors, source = scan_file(path)
+        sources.append(source)
         rejected.extend(errors)
         for pair in pairs:
             by_catalog[pair.catalog].append(pair)
+    objects = {}
     for catalog, pairs in sorted(by_catalog.items()):
         eligible = [pair.when for pair in pairs if pair.when <= as_of]
         latest = max(eligible, default=None)
         winners = [pair for pair in pairs if pair.when == latest]
         ambiguous = len({(pair.first, pair.second) for pair in winners}) > 1
+        state = 'conflict' if ambiguous else 'selected' if winners else 'future_only'
+        obj = {'status': state, 'latest_eligible_epoch': iso(latest) if latest else None}
+        objects[catalog] = obj
+        if ambiguous:
+            obj['conflict_fields'] = conflict_fields(winners)
+        elif winners:
+            obj['selected_source'] = winners[0].location()
+        else:
+            obj['first_future_epoch'] = iso(min(pair.when for pair in pairs))
         if winners and not ambiguous:
             selected.append(winners[0])
         for pair in pairs:
@@ -176,7 +220,7 @@ def audit(paths, as_of):
                 status = 'duplicate'
             decisions.append(dict(catalog=catalog, epoch=iso(pair.when), status=status, **pair.location()))
     return {'as_of': iso(as_of), 'inputs': [str(p) for p in paths], 'selected': len(selected),
-            'pairs': decisions, 'rejected': rejected}, selected
+            'sources': sources, 'objects': objects, 'pairs': decisions, 'rejected': rejected}, selected
 
 
 def main():
@@ -194,6 +238,10 @@ def main():
                 print(pair.first, pair.second, sep='\n')
             print(f"{len(selected)} selected; {len(report['rejected'])} input diagnostics. "
                   "Use --format json for all decisions.", file=sys.stderr)
+            for state, label in [('conflict', 'conflict'), ('future_only', 'future only')]:
+                ids = [key for key, obj in report['objects'].items() if obj['status'] == state]
+                if ids:
+                    print(f"{len(ids)} {label}: {', '.join(ids)}", file=sys.stderr)
     except OSError as err:
         parser.exit(2, f'{parser.prog}: {err}\n')
 

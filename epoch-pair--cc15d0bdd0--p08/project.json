@@ -13,8 +13,8 @@
   "distinct_from_related_projects": "minor-planet-desk读MPC观测，nmea-fixbook拼NMEA语句；均无TLE配对及历元选档",
   "exploration": false,
   "demand_driven": true,
-  "version": "V1",
-  "status": "V1 已实现，独立审查中",
+  "version": "V3",
+  "status": "V3 已实现，待独立终验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P08/",
   "run": "python epoch_pair.py examples/vallado.tle examples/damaged.tle --as-of 2000-06-28T00:00:00Z",
   "demo": "evidence/v1.json"
