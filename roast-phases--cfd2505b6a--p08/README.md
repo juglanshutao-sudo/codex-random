@@ -9,7 +9,7 @@
 在本目录使用 Python 3.10 或更新版，只需标准库。使用自带练习可直接执行：
 
 ```sh
-python -B roast.py examples/A.csv examples/B.csv
+python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json
 python -B verify.py
 ```
 
@@ -30,6 +30,24 @@ python -B roast.py examples/mapped/baseline.csv examples/mapped/repeat.csv --map
 | intervals.csv | 每个共同分割区间，p0/p1 为阶段内 0–1 进度，A/B 的 0/1 后缀为左右端点；保留原钟秒、摄氏值、B−A 与缺口原因 |
 | gaps.csv | 合并连续且两批原因相同的缺口，给出双批次原时窗 |
 | summary.json | 温度单位、所用列、锚点来源、样点数、缺测数与旧版原钟进位记录 |
+
+## 如果转黄或一爆的记录晚了几秒
+
+实录标记下，练习批 B 比 A 的褐变时长多 10 秒、同相位平均高 1.5417 °C。将 B 的转黄时刻从 05:00 提前到 04:40，褐变多 30 秒，均差变为 −0.5874 °C。反过来把转黄推迟到 05:20，褐变少 10 秒，均差为 +3.6143 °C。回到操作员的记录，先查转黄标记的依据，再据此判断是否需要调整火力。[完整示例读数](sample-report/sensitivity/readout.txt)
+
+在 `--candidates` 指定的 JSON 中，一条记录就是一次完整的假设。写明原因与相对实录的秒数，可同时移动两锅的多个标记。正数推迟、负数提前；略去的标记沿用实录。只枚举给出的候选，若需考察提前五、十、十五秒，逐个列出；同时发生的调整放在同一条记录。以下只测试 B 的转黄提前 20 秒。
+
+```json
+[
+  {"name":"转黄晚记","reason":"班组练习：假设看到转黄后二十秒才按键","B":{"DRYe":-20}}
+]
+```
+
+各候选重跑原钟变换、采样支持相交及缺口排除，传感器样点和原事件文件保留。根目录六件报告继续列出实录标记的对照。额外的 `sensitivity/readout.txt` 给出时长与有符号均差的范围、产生极值的候选名与覆盖比例；`ranges.csv` 可供程序读入。用 `cases.csv` 找每个候选的时长和积分；用 `anchors.csv` 追溯候选秒数、偏移、说明和原文件行；用 `gaps.csv` 核对缺口的两个原钟区间。
+
+方向按 B−A 的符号判定，绝对值在 10⁻⁹ 秒或 10⁻⁶ °C 以内归零以消除计算噪声。正负同时出现即标反转，零与单一方向并存标为与零差切换。无共同覆盖的温差留空，报告单列数量。候选范围只涵盖所列标记，没有统计置信度；工艺容差由操作者结合探头和批次决定。
+
+本次深化参照 Artisan RoastGuard 原文中对转黄、初爆和发展时长的定义。哪个时点算作初响或转黄仍取决于现场记录，示例偏移幅度属于人为设定，未据此推断设备误差。观察于 2026-12-03。[Artisan RoastGuard 手册](https://docs.artisan.tools/web-platform/quality-control/roastguard/)
 
 ## 文件兼容与补记
 

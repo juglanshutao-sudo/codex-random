@@ -10,10 +10,11 @@
     "Artisan CSV",
     "事件锚定",
     "覆盖率",
-    "温差积分"
+    "温差积分",
+    "事件时刻敏感性"
   ],
-  "status": "V2 修正待复验",
-  "version": "V2",
-  "run": "python -B roast.py examples/A.csv examples/B.csv",
+  "status": "review_ready",
+  "version": "V3",
+  "run": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
   "demo": "sample-report/sheet.svg"
 }
