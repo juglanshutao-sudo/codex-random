@@ -6,9 +6,9 @@
   "batch_id": "20261202-1b487f9b",
   "owner": "/root/p03",
   "keywords": ["占域模型", "重复访问", "似然剖面", "可辨识性", "野外调查设计"],
-  "status": "review_findings_addressed",
-  "version": "V2",
-  "run": "python3 quadrats.py examples/two_A.csv",
+  "status": "awaiting_final_verification",
+  "version": "V3",
+  "run": "python3 quadrats.py examples/low_detect.csv --drop 1",
   "demo": "results/likelihood.png",
   "review": "reviews/"
 }

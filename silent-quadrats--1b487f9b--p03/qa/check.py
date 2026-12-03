@@ -87,9 +87,14 @@ def reject(path,extra=()):
     c=subprocess.run([sys.executable,"-B",str(ROOT/"quadrats.py"),str(path),*extra],capture_output=True,text=True)
     assert c.returncode==2 and "错误" in c.stderr and "Traceback" not in c.stderr,c
 reject(ROOT/"examples/bad.csv")
+for drop in ("0","-2","inf","nan"):
+    reject(ROOT/"examples/two_A.csv",["--drop",drop])
 reject(ROOT/"examples/two_A.csv",["--first","3"])
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/"survey.csv"
+    path.write_text("history,count\n.1,2\n10,1\n")
+    c=subprocess.run([sys.executable,"-B",str(ROOT/"quadrats.py"),str(path),"--first","1"],capture_output=True,text=True)
+    assert c.returncode==2 and "前 1 个计划访问位置内 2 个站点全缺访" in c.stderr
     for bad in ("history,count\n0.,4\n11,2\n","history,count\n..,2\n","history,count\n","history,count\n01,0\n"):
         path.write_text(bad)
         reject(path)

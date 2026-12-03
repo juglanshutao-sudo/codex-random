@@ -6,7 +6,8 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from quadrats import Survey, csv_file, ever, fit, read_histories, run, summarize
+from challenges import mixtures
+from quadrats import csv_file, ever, fit, read_histories, run, summarize
 
 ROOT = Path(__file__).resolve().parent
 
@@ -20,12 +21,12 @@ def simulate(n,k,psi,p,rng):
     return rows
 
 
-def budget(out):
+def budget(path, p, seed_base):
     # Independent replicates per design; estimators in a row use identical histories.
-    R, psi, p, total = 400, .65, .25, 480
+    R, psi, total = 400, .65, 480
     rows = []
     for k in (1,2,3,4,6,8):
-        rng = random.Random(719338+k)
+        rng = random.Random(seed_base+k)
         samples = {name:[] for name in ("naive","oracle","joint")}
         boundary = undetermined = 0
         for _ in range(R):
@@ -44,14 +45,17 @@ def budget(out):
                 mean = statistics.mean(values)
                 se = statistics.stdev(values)/math.sqrt(len(values))
                 bias = mean-psi
-                rmse = math.sqrt(statistics.mean((x-psi)**2 for x in values))
+                losses = [(x-psi)**2 for x in values]
+                rmse = math.sqrt(statistics.mean(losses))
+                # Delta method on independent replicate squared errors.
+                se_rmse = statistics.stdev(losses)/(2*rmse*math.sqrt(len(values))) if rmse else 0.
                 if method == "naive" and abs(mean-theory)>4*se:
                     raise ArithmeticError(f"K={k}: 朴素基线与理论期望相差逾四个标准误")
             else:
-                mean = bias = rmse = se = ""
-            rows.append([total,total//k,k,R,719338+k,method,len(values),mean,bias,rmse,se,theory,boundary,undetermined])
-    csv_file(out/"budget.csv",["visits","sites","k","replicates","seed","method","n_estimates","mean_psi",
-        "bias_psi","rmse_psi","mcse_mean","expected_naive","joint_boundary_count","joint_unidentified_count"],rows)
+                mean = bias = rmse = se = se_rmse = ""
+            rows.append([total,total//k,k,R,seed_base+k,method,len(values),mean,bias,rmse,se,theory,boundary,undetermined,psi,p,se_rmse])
+    csv_file(path,["visits","sites","k","replicates","seed","method","n_estimates","mean_psi",
+        "bias_psi","rmse_psi","mcse_mean","expected_naive","joint_boundary_count","joint_unidentified_count","true_psi","true_p","mcse_rmse"],rows)
 
 
 def main():
@@ -73,7 +77,9 @@ def main():
             a = fit(s)
             contrasts.append([name,s.k,s.n,s.seen,s.hits,s.seen/s.n,a["status"],a["psi"],a["p"],a["ridge"]])
     csv_file(out/"contrasts.csv",["case","k","n","seen","hits","naive","status","psi","p","ridge"],contrasts)
-    budget(out)
+    budget(out/"budget.csv",.25,719338)
+    budget(out/"budget_high.csv",.8,819338)
+    mixtures(out/"heterogeneity")
     print(f"固定总访问次数实验与构造对照已写至 {out}")
 
 

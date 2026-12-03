@@ -6,9 +6,9 @@
   "batch_id":"20261202-1b487f9b",
   "owner":"/root/p01",
   "keywords":["测量学","水准仪","双桩法","视距平衡","热漂移","配对模拟"],
-  "status":"V2 已处理独立审查意见",
-  "version":"V2",
-  "run":"python3 sightline.py",
-  "demo":"results/figure.svg",
+  "status":"V3 待独立终验",
+  "version":"V3",
+  "run":"python3 -B sightline.py && python3 -B study.py",
+  "demo":"results/study/calibration.svg",
   "review":"reviews/"
 }

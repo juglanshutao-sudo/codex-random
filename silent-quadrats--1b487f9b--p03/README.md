@@ -14,17 +14,17 @@
 python3 quadrats.py examples/two_A.csv --first 1
 python3 quadrats.py examples/two_A.csv --out my_fit
 python3 quadrats.py examples/two_B.csv
-python3 quadrats.py examples/low_detect.csv --out low_fit --grid 150
+python3 quadrats.py examples/low_detect.csv --out low_fit --grid 150 --drop 1
 ```
 
 CSV 首行为 `history,count`。例如 `010,4` 指四个站点均在第二访检出。逐站记录可令每行 count 为 1。每个计划访问位置用 0（已访未见）、1（已见）或 .（缺访），历史须保持相同日历长度。本版本支持缺访位置不同但有效访问总数相同的站点，如 [缺访样例](examples/missing_equal.csv)。全站缺访、有效次数不相等及坏字符会被指明并拒绝。缺访须在给定设计下可忽略；洪水、噪声或动物出现本身影响是否完成访问时，需要另外建模。输入应包含所有从未检出的站点。按已见站点筛选会改变目标总体。
 
-输出目录包含 `estimate.json`（参数、诊断和最大对数似然）、`histories.csv`（每种历史的概率和频数加权对数贡献）、`surface.csv`（二维相对对数似然）和 `profile.csv`（每个 p 下使似然最大的 ψ）。数值 0 是与最优同高，负值越小支持越弱，`-inf` 表示数据在该参数处不可能。遇到一条脊时，参数字段留空，JSON 单列计算逐历史表使用的代表点。展示网格不会改变拟合。
+输出目录包含 `estimate.json`（参数、诊断和最大对数似然）、`histories.csv`（每种历史的概率和频数加权对数贡献）、`surface.csv`（二维相对对数似然）和 `profile.csv`（每个 p 下使似然最大的 ψ）。数值 0 是与最优同高，负值越小支持越弱，`-inf` 表示数据在该参数处不可能。遇到一条脊时，参数字段留空，JSON 单列计算逐历史表使用的代表点。展示网格不会改变拟合。CLI 和 JSON 同时报告连续 p 剖面的支持范围。默认保留和峰值相差不超过 1 个自然对数单位的点（似然比至少 e⁻¹），可用 `--drop` 调整。该阈值描述相对支持程度，没有指定置信覆盖率。
 
 ## 两个读数练习
 
 - **固定曾见站数，改变重复检出。** 把 A 的历史换成 [更多重复检出](examples/same_seen_more_repeats.csv)。两组都是 42/125 站被见过；两访都见从 18 增至 30 后，p 从 .600 升至 .833，ψ 从 .400 降至 .346。[对照结果](results/contrasts.csv)
-- **看低探测下的宽峰。** [三访样本](examples/low_detect.csv) 在 100 站中只见过 13 站，只有一站被见两次。ψ 的点估计为 .637，p 为 .073。在导出表的 1/60 网格上，p 从 .033 到 .200 仍在峰值的 1 个对数单位内。这个差额用于读曲线，区间端点受显示步长影响。[剖面表](results/low/profile.csv)
+- **看低探测下的宽峰。** [三访样本](examples/low_detect.csv) 在 100 站中只见过 13 站，只有一站被见两次。ψ 的点估计为 .637，p 为 .073。直接对连续剖面求根，p 从 .03212 到 .20398 均在峰值的 1 个对数单位内。对每个端点独立地按有序历史计算概率并优化 ψ，可以复核下降幅度。[剖面表](results/low/profile.csv)
 
 | 同一模拟样本 | 曾见站数 / 120 | 朴素 ψ | 联合估计 ψ | 联合估计 p |
 |---|---:|---:|---:|---:|
@@ -51,6 +51,19 @@ CSV 首行为 `history,count`。例如 `010,4` 指四个站点均在第二访检
 
 [完美探测](examples/perfect.csv) 给出 p=1、ψ=.4，与朴素比例相同。[全零调查](examples/all_zero.csv) 即使重访四次也有两整条最优边。该实验没有根据有限样本声称模型必定无偏；封闭性遭破坏、不同站点可探测性不同或有误报时，所用概率方程会改变。
 
+## 同质假设能用数据检验到哪一步
+
+让一半站点真实占域。已占域站中一半每访探测率 .1，一半 .9，类型在三访间固定。400 个站点的理论双访频数恰为 282、18、18、82。另一个同质模型取 ψ=25/82≈.305、p=41/50=.82，会逐项给出完全相同的双访频数。即使双访样本很大，同一数据也可能把真实 ψ=.50 的种群解释成 ψ≈.305。
+
+等价来自两个矩。令 m₁、m₂ 分别为已占域站的平均探测率与探测率平方的均值。一访检出的概率为 ψm₁，两访均检出概率为 ψm₂；等价的常数模型取 p*=m₂/m₁、ψ*=ψm₁²/m₂。连续三次均检出牵涉第三矩。在 4000 站的三访理论频数中，异质模型给出 730 个 111；双访拟合向前预测 672.4 个，差 57.6 个站（1.44 个百分点）。三访重拟合同质模型得到 ψ=.321、p=.779，其中 111 的预测比例仍低 3.08 个百分点。该第三访可揭示这里的模型失配，仅凭这个残差还不能确定是哪项假设失效。
+
+```sh
+python3 quadrats.py results/heterogeneity/visits2.csv
+python3 quadrats.py results/heterogeneity/visits3.csv
+```
+
+各条有序历史的精确分数、双访前瞻预测和三访重拟合残差可在同一行比较。两个样本都是按理论比例构造；样本量为使分数对应整数频数而选取。[逐历史预测表](results/heterogeneity/predictions.csv) · [汇总](results/heterogeneity/summary.csv)
+
 ## 固定 480 次访问
 
 固定 ψ=.65、p=.25，每种方案独立生成 400 份调查，同一份调查使用三种估计量。每种 K 的种子是 719338+K。表中的边界次数是联合估计落在边界的次数。空项表示无法分别估计。MC 标准误、理论朴素期望和可估计的实际份数见 [完整数表](results/budget.csv)。
@@ -62,7 +75,9 @@ CSV 首行为 `history,count`。例如 `010,4` 指四个站点均在第二访检
 | 4 | 120 | −.206 | .068 | .106 | 1 |
 | 8 | 60 | −.065 | .065 | .073 | 0 |
 
-在所列 6 种方案里，K=8 的联合估计 RMSE 最低。调查分配也会改变独立站点数量。这些结果取决于给定真值、相同单访成本及理想化的站点独立条件。
+把 p 改成 .80（其余条件相同，种子 819338+K），240 站各访 2 次的联合 RMSE 为 .0323，60 站各访 8 次为 .0586。两访和八访的 RMSE 之差在低探测时为 +.1028（MC 标准误 .0062），高探测时为 −.0263（.0022）。高探测场景下，把同样的访次分配给更多独立站点能降低这里的估计误差。两个设计分属独立重复样本，差值标准误取平方和开根号。RMSE 的 MC 标准误以平方误差样本标准差除以 2×RMSE×√R 估计，衡量有限模拟次数的误差。表中均值的 MC 标准误另列。真实旅行、建站成本及允许的封闭调查期可能改变方案排序。[高探测实验表](results/budget_high.csv)
+
+![左图为两种探测条件下每站访问次数与误差，右图为对三访检出次数的预测](results/design.png)
 
 ## 重建与验收
 
@@ -70,15 +85,16 @@ CSV 首行为 `history,count`。例如 `010,4` 指四个站点均在第二访检
 python3 qa/v0_fractions.py
 python3 qa/check.py
 python3 experiment.py --out results
-python3 plot_result.py results --out results/likelihood.png
+python3 qa/check_challenges.py results
+python3 plot_result.py results --out results/likelihood.png --design-out results/design.png
 ```
 
-最后一条仅用于重绘图形，需 Matplotlib、NumPy 与系统中文字体（推荐 Noto Sans CJK）。PNG 已随项目提供。首三条离线复现分数检验、原始模拟历史、各设计汇总及似然表。V0 判伪标准包含精确有理数反例、单访/全零边界、错误输入、精确与网格比较及模拟均值容差。[开工判据](evidence/V0-plan.md) · [阶段记录](evidence/stages.md)
+最后一条仅用于重绘图形，需 Matplotlib、NumPy 与系统中文字体（推荐 Noto Sans CJK）。PNG 已随项目提供。前四条离线复现分数检验、原始模拟历史、各设计汇总及似然表。V0 判伪标准包含精确有理数反例、单访/全零边界、错误输入、精确与网格比较及模拟均值容差。[开工判据](evidence/V0-plan.md) · [深化判据](evidence/V3-plan.md) · [阶段记录](evidence/stages.md) · [作者复验输出](evidence/V3-check.txt)
 
 ## 三个方法参照
 
 以下三项已由本批次研究者打开并核查。本项目独立实现同质模型，采用它们的观测机制和固定工作量问题。
 
-- MacKenzie 等（2002）给出有检出与全零历史的站点似然，可放入协变量和随访次变化的探测率。本实验逐历史导出每项贡献，拟合域限于两个常数参数。[论文](https://webhome.auburn.edu/~grandjb/wildpop/readings/Occupancy/MacKenzie_et_al_2002.pdf)
-- unmarked 的 occu 支持占域与探测两条公式、已知占域站点及常规不确定度估计。本项目提供可追到表格每个点的精确截面和退化集合，限制为等有效重访数。[软件文档](https://rbchan.github.io/unmarked/reference/occu.html)
-- MacKenzie 与 Royle（2005）在预算和封闭期约束下研究调查设计。这里可复现六档固定访问数分配的抽样误差；真实旅行成本、停止调查规则和跨季状态变化不在实验中。[设计论文](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.1365-2664.2005.01098.x)
+- MacKenzie 等（2002）给出有检出与全零历史的站点似然，可放入协变量和随访次变化的探测率。本实验逐历史导出每项贡献，用可精确对照的检测异质性展示双访观测等价与第三访预测破裂。拟合域限于两个常数参数。[论文](https://webhome.auburn.edu/~grandjb/wildpop/readings/Occupancy/MacKenzie_et_al_2002.pdf)
+- unmarked 的 occu 支持占域与探测两条公式、已知占域站点及常规不确定度估计。本项目提供连续剖面支持范围和退化集合。暂限等有效重访数；对未访的站点按完整调查期或前缀定位，仍需另一个似然实现才能支持不等努力。[软件文档](https://rbchan.github.io/unmarked/reference/occu.html)
+- MacKenzie 与 Royle（2005）在预算和封闭期约束下研究调查设计。这里可复现两种探测条件下六档固定访问数分配的排序反转，并量化 RMSE 自身的抽样误差；真实旅行成本、停止调查规则和跨季状态变化仍需另建模型。[设计论文](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.1365-2664.2005.01098.x)

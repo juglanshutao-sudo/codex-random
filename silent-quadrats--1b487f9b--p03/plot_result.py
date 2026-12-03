@@ -15,10 +15,51 @@ def table(path):
         return list(csv.DictReader(f))
 
 
+def design_figure(results, output):
+    """Compare Monte Carlo uncertainty and an exact out-of-design forecast."""
+    fig, axes = plt.subplots(1,2,figsize=(12,5.6),facecolor="#faf9f3")
+    fig.subplots_adjust(left=.080,right=.97,bottom=.22,top=.68,wspace=.31)
+    fig.text(.065,.88,"同样一次重访，能回答什么？",fontsize=24,fontweight="bold",color="#203c37")
+    fig.text(.066,.801,"左侧保持总访问数为 480；右侧保持双访历史的每项概率完全相同。",fontsize=11,color="#3e5650")
+    ax=axes[0]
+    for filename,label,color,marker in [("budget.csv","低探测 p=0.25","#176758","o"),
+                                        ("budget_high.csv","高探测 p=0.80","#a96130","s")]:
+        rows=[r for r in table(results/filename) if r["method"]=="joint" and r["rmse_psi"]]
+        ax.errorbar([int(r["k"]) for r in rows],[float(r["rmse_psi"]) for r in rows],
+                    yerr=[2*float(r["mcse_rmse"]) for r in rows],color=color,marker=marker,
+                    capsize=4,linewidth=2,label=label)
+    ax.set(xlabel="每站访问次数 K",ylabel="占域率估计的均方根误差",ylim=(0,.211),xticks=[2,3,4,6,8])
+    ax.set_title("固定预算下，误差的排序会翻转",loc="left",fontsize=13,fontweight="bold")
+    ax.legend(loc="upper right",frameon=False,fontsize=9)
+    ax=axes[1]
+    rows=[r for r in table(results/"heterogeneity"/"predictions.csv") if r["k"]=="3"]
+    # Symmetric classes: group all ordered histories with the same detection count.
+    from fractions import Fraction
+    data=[[],[]]
+    for j in range(4):
+        for i,field in enumerate(["mixture_probability_exact","two_visit_model_prediction_exact"]):
+            data[i].append(float(sum(Fraction(r[field]) for r in rows if r["history"].count("1")==j)))
+    x=np.arange(4)
+    for i,(label,color) in enumerate([("异质站点生成的三访","#176758"),("双访同质模型的预测","#c7834e")]):
+        ax.bar(x+(i-.5)*.37,data[i],width=.35,color=color,label=label)
+    ax.set(xlabel="三访中检出的次数",ylabel="站点比例",xticks=x,ylim=(0,.84))
+    ax.set_title("第三访能检验双访时等价的模型",loc="left",fontsize=13,fontweight="bold")
+    ax.legend(loc="upper right",frameon=False,fontsize=9)
+    for ax in axes:
+        ax.set_facecolor("#faf9f3")
+        ax.spines[["top","right"]].set_visible(False)
+        ax.grid(axis="y",alpha=.15)
+        ax.set_axisbelow(True)
+    fig.text(.066,.087,"左图每种设计独立模拟 400 次，误差棒为 ±2 个蒙特卡洛标准误。右图为理论概率，已占域站的探测率分别为 0.1、0.9，各半。",fontsize=10,color="#38524b")
+    fig.savefig(output,dpi=130)
+    plt.close(fig)
+
+
 def main():
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument("results",type=Path,nargs="?",default=Path("results"))
     args.add_argument("--out",type=Path,default=Path("results/likelihood.png"))
+    args.add_argument("--design-out",type=Path,help="同时保存调查设计与异质性图")
     arg=args.parse_args()
     plt.rcParams.update({"font.family":"sans-serif","font.sans-serif":["Noto Sans CJK SC","Noto Sans CJK JP","DejaVu Sans"],
                          "axes.unicode_minus":False,"axes.labelcolor":"#243e3c","xtick.color":"#425650","ytick.color":"#425650"})
@@ -57,6 +98,8 @@ def main():
     fig.text(.066,.036,"模型假设：季内占域状态封闭；站点独立；各站各访的探测率相同，给定占域后各访独立，无假阳性。",fontsize=9,color="#38524b")
     fig.savefig(arg.out,dpi=130)
     plt.close(fig)
+    if arg.design_out:
+        design_figure(arg.results,arg.design_out)
 
 
 if __name__=="__main__":

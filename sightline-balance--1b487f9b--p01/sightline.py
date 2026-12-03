@@ -9,6 +9,8 @@ import statistics
 from bisect import bisect_left
 from pathlib import Path
 
+from budget import endpoint_budget, leverage
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -134,10 +136,9 @@ def run(cfg, out, trials, seed, sigma):
     from figure import draw
     rng = random.Random(seed)
     baseline, stations, pegs = experiment(cfg, rng, 0.)
-    ds = cfg["peg"]["distance_pairs_m"]
-    leverage = abs((ds[1][0]-ds[1][1]) - (ds[0][0]-ds[0][1]))
+    delta_q = leverage(cfg["peg"])
     for row in pegs:
-        row.update(abs_delta_q_m=leverage, slope_sd_mm_per_m=2*sigma/leverage)
+        row.update(abs_delta_q_m=delta_q, slope_sd_mm_per_m=2*sigma/delta_q)
     samples, grouped = [], {}
     for trial in range(1,trials+1):
         result, _, _ = experiment(cfg, rng, sigma)
@@ -145,10 +146,15 @@ def run(cfg, out, trials, seed, sigma):
             samples.append(dict(trial=trial, **row))
             grouped.setdefault((row["layout"],row["mode"]),[]).append(row["end_error_mm"])
     summary = []
+    budgets = endpoint_budget(cfg, sigma)
     for row in baseline:
         vals = sorted(grouped[row["layout"],row["mode"]])
+        predicted = budgets[row["layout"],row["mode"]]
+        if abs(predicted["predicted_mean_mm"]-row["end_error_mm"]) > 1e-6:
+            raise ValueError("解析预算与无噪声重建的端点误差不符")
         summary.append(dict(layout=row["layout"], mode=row["mode"], noiseless_mm=row["end_error_mm"],
-                            mean_mm=statistics.fmean(vals), p025_mm=quantile(vals,.025), p975_mm=quantile(vals,.975)))
+                            mean_mm=statistics.fmean(vals), p025_mm=quantile(vals,.025), p975_mm=quantile(vals,.975),
+                            sample_sd_mm=statistics.stdev(vals) if len(vals)>1 else "", **predicted))
     out.mkdir(parents=True,exist_ok=True)
     for name, rows in (("stations",stations),("pegs",pegs),("trials",samples),("summary",summary)):
         write_table(out/(name+".csv"), rows)

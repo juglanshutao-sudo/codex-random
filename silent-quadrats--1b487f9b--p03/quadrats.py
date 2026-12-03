@@ -51,6 +51,10 @@ def read_histories(path, first=None):
             if first is not None and not 1 <= first <= len(h):
                 raise ValueError("--first 超出调查访问列数")
             histories[h[:first]] += count
+    no_visit = sum(n for h,n in histories.items() if not h.strip("."))
+    if no_visit:
+        scope = f"前 {first} 个计划访问位置" if first is not None else "整个调查期"
+        raise ValueError(f"{scope}内 {no_visit} 个站点全缺访；不能作为零检出，请核查设计")
     summarize(histories)
     return histories
 
@@ -125,6 +129,28 @@ def fixed_p(s, p):
     return psi, loglik(s,psi,p)
 
 
+def profile_support(s, ans, drop=1.0):
+    """Continuous p values within drop log units of the maximum."""
+    if not math.isfinite(drop) or drop <= 0:
+        raise ValueError("--drop 须为正的有限对数单位")
+    cutoff = ans["ll"] - drop
+    peak = ans["p"] if ans["p"] is not None else s.seen/s.n
+
+    def edge(end):
+        if fixed_p(s,end)[1] >= cutoff:
+            return end
+        outside, inside = end, peak
+        for _ in range(60):
+            point = (outside+inside)/2
+            if fixed_p(s,point)[1] >= cutoff:
+                inside = point
+            else:
+                outside = point
+        return inside
+
+    return {"drop":drop, "lower":edge(0.0), "upper":edge(1.0)}
+
+
 def contributions(histories, psi, p):
     for h,n in sorted(histories.items()):
         k = len(h.replace(".",""))
@@ -140,10 +166,11 @@ def csv_file(path, head, rows):
         writer.writerows(rows)
 
 
-def run(path, first, out, resolution):
+def run(path, first, out, resolution, drop=1.0):
     histories = read_histories(path, first)
     s = summarize(histories)
     ans = fit(s)
+    support = profile_support(s,ans,drop)
     if not 10 <= resolution <= 400:
         raise ValueError("--grid 须在 10 到 400 之间")
     print(f"站点 {s.n}，每站有效访问 {s.k}，曾检出站点 {s.seen}，累计检出 {s.hits}")
@@ -152,12 +179,13 @@ def run(path, first, out, resolution):
         print(f"最大似然集合 {ans['ridge']}")
     else:
         print(f"占域率 ψ={ans['psi']:.8f}，单次探测率 p={ans['p']:.8f}")
+    print(f"探测率 p 的剖面支持范围 [{support['lower']:.6f}, {support['upper']:.6f}]（距峰值至多 {drop:g} 对数单位）")
     if out:
         out.mkdir(parents=True,exist_ok=True)
         # A named representative makes the per-history accounting explicit on a ridge.
         psi,p = ((ans["psi"],ans["p"]) if ans["p"] is not None else
                  (1.0,s.seen/s.n) if s.seen else (0.0,1.0))
-        summary = dict(**vars(s), naive=s.seen/s.n, **ans, contribution_at={"psi":psi,"p":p})
+        summary = dict(**vars(s), naive=s.seen/s.n, **ans, profile_p=support, contribution_at={"psi":psi,"p":p})
         (out/"estimate.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
         csv_file(out/"histories.csv",["history","count","effective_visits","detections","probability","loglik_sum"],
                  contributions(histories,psi,p))
@@ -175,9 +203,10 @@ def main():
     parser.add_argument("--first",type=int,help="仅取前几次计划访问")
     parser.add_argument("--out",type=Path,help="输出估计、逐历史、似然面与剖面 CSV")
     parser.add_argument("--grid",type=int,default=100,help="每轴等分数，默认 100")
+    parser.add_argument("--drop",type=float,default=1.0,help="探测率剖面允许下降的对数单位，默认 1")
     args = parser.parse_args()
     try:
-        run(args.input,args.first,args.out,args.grid)
+        run(args.input,args.first,args.out,args.grid,args.drop)
     except (ValueError,OSError,csv.Error) as exc:
         parser.exit(2,f"输入或输出错误：{exc}\n")
 
