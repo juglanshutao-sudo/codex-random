@@ -52,6 +52,20 @@ class Routes(unittest.TestCase):
                 r = replay(f'if header :comparator "{cmp}" "subject" "{key}" {{keep;}}', data)
                 self.assertEqual(r['branches'][0]['taken'], expected)
 
+    def test_encoded_and_plain_edges_share_routes(self):
+        corpus = EX / 'encoding'
+        report = compare(corpus/'before.sieve', corpus/'after.sieve', corpus/'mail')
+        self.assertEqual(report['changed'], ['encoded.eml', 'plain.eml'])
+        for row in report['messages']:
+            self.assertEqual(row['new']['actions'], [{'kind': 'fileinto', 'line': 2, 'folder': 'Print'}])
+            self.assertTrue(row['new']['branches'][0]['taken'])
+
+    def test_encoded_inner_whitespace_is_significant(self):
+        raw = b'Subject: =?utf-8?Q?=09_Pri=09nt_=09?=\r\n'
+        for key, expected in [('Pri\tnt', True), ('Pri nt', False), ('Print', False)]:
+            r = replay(f'if header "Subject" "{key}" {{stop;}}', raw)
+            self.assertEqual(r['branches'][0]['taken'], expected)
+
     def test_fold_keeps_tab_and_strip_outer_wsp(self):
         r = replay('if header :is "X-Text" "first\tsecond" {stop;}', b'X-Text   :  first\r\n\tsecond  \r\n')
         self.assertEqual(r['stop_line'], 1)
@@ -87,6 +101,32 @@ class Routes(unittest.TestCase):
             with self.subTest(prefix=data[:15]):
                 with self.assertRaises(InputError):
                     replay('keep;', data)
+
+    def test_explain_source_spans_on_open_corpus(self):
+        sample = '07-cpython.eml'
+        report = compare(EX/'before.sieve', EX/'after.sieve', EX/'mail', sample)
+        source_lines = (EX/'mail'/sample).read_bytes().splitlines()
+        traces = report['messages'][0]['old']['branches']
+        self.assertEqual(report['total'], 1)
+        self.assertEqual(traces[1]['test']['inspected'],
+                         [{'field': 'X-Team', 'result': 'absent'}, {'field': 'X-Desk', 'result': 'absent'}])
+        self.assertEqual(traces[0]['test']['inspected'][0]['result'], 'no match')
+        trace = traces[-1]['test']['inspected'][0]
+        self.assertEqual(trace['lines'], [3, 4])
+        first, last = trace['lines']
+        self.assertTrue(source_lines[first - 1].startswith(b'Received:'))
+        self.assertIn(traces[-1]['witness']['key'].encode(), source_lines[last - 1])
+
+    def test_explain_repeated_header_and_ignore_untested_fields(self):
+        row = compare(EX/'before.sieve', EX/'after.sieve', EX/'mail', '02-repeated.eml')['messages'][0]
+        visits = row['new']['branches'][0]['test']['inspected']
+        self.assertEqual([(v['occurrence'], v['lines'], v['result']) for v in visits],
+                         [(1, [6, 6], 'no match'), (2, [7, 7], 'match')])
+        self.assertEqual(row['new']['folders'], ['Print'])
+
+    def test_explain_rejects_unknown_file(self):
+        with self.assertRaisesRegex(InputError, 'no .eml entry'):
+            compare(EX/'before.sieve', EX/'after.sieve', EX/'mail', '../elsewhere.eml')
 
     def test_cli_real_files_and_atomic_error(self):
         args = [sys.executable, '-B', str(BASE/'rehearse.py'), str(EX/'before.sieve'), str(EX/'after.sieve')]

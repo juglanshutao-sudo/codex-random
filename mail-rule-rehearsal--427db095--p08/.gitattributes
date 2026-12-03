@@ -1,2 +1,2 @@
 # Keep message bytes, header whitespace and original line endings intact.
-examples/mail/*.eml -text -diff
+*.eml -text -diff

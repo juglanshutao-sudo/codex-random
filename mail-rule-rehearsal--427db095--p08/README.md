@@ -16,6 +16,24 @@ python -B -m unittest -v
 
 终端逐封显示实际求值的分支行及动作行。JSON 的 messages[].old 和 new 还会记录首个匹配证据的字段名、该字段第几次出现（从 1 起）及规则中的键。changed 只比较最终文件夹集合，同一脚本重复投向相同文件夹会在动作轨迹中保留每一次请求。模拟器假设默认邮箱为 INBOX，INBOX 大小写等价，其他邮箱名区分大小写。
 
+## 查一封信为什么这样分
+
+```sh
+python -B rehearse.py examples/before.sieve examples/after.sieve examples/mail --explain 02-repeated.eml
+python -B rehearse.py examples/before.sieve examples/after.sieve examples/mail --explain 07-cpython.eml --json
+```
+
+按目录内的确切文件名选择一封，汇总的分母也变为 1。每条规则列出匹配方法、比较器、字段名、键和实际检查的字段。第一例的新规则在邮件第 6 行读到第一条 X-Team，未匹配；第 7 行的第二条匹配 print，最终进入 Print。第二例的 X-Team 和 X-Desk 在信中缺失，Subject 存在但未命中，两版均在邮件第 3–4 行的折行 Received 上匹配。输出中的 rule@ 是脚本行号，mail@ 是邮件原始物理行号，均从 1 开始。[第二次出现的字段](evidence/v3-repeat.txt) · [上游邮件折行定位](evidence/v3-cpython.txt)
+
+## 编码标题回归
+
+```sh
+python -B rehearse.py examples/encoding/before.sieve examples/encoding/after.sieve examples/encoding/mail
+python -B experiments/crosscheck.py
+```
+
+编码标题和明文标题都表示两端带空格的 Print，两封均应从 INBOX 改至 Print，命中新规则第 2 行。交叉验证先指定正文无关的主题和预期文件夹，再将主题按 UTF-8 或 ISO-8859-1 转为 Q 或 Base64 传输形式，变化边缘空白与内部字符。60 封邮件中 12 封精确命中，12 封仅 ASCII 折叠后命中，36 封回到 INBOX，结果全部符合预设。[编码回归](evidence/v2-after.txt) · [交叉验证结果](evidence/v3-mime-crosscheck.txt) · [当前测试](evidence/v3-tests.txt)
+
 ## 接入自己的规则和邮件
 
 将目录参数替换为包含顶层 .eml 的目录即可，文件按名称排序。脚本按 UTF-8 读取，两份都先完成解析。正常（含有改变的邮件）返回 0，空目录、读入失败、脚本或邮件头无效时返回 2，标准错误流给出原因。比较完整后才输出报告。输出到标准输出，可自行重定向到新文件。
@@ -35,4 +53,4 @@ python -B rehearse.py examples/before.sieve examples/unsupported.sieve examples/
 
 ## 验收与研究
 
-[实际对比输出](evidence/v1-demo.txt) · [包含命中证据的 JSON](evidence/v1-demo.json) · [边界测试记录](evidence/v1-tests.txt) · [错误定位](evidence/v1-error.txt) · [需求、参照与来源许可](REFERENCES.md) · [版本记录](HISTORY.md) · [立项判据](experiments/protocol.md)
+[实际对比输出](evidence/v1-demo.txt) · [包含命中证据的 JSON](evidence/v1-demo.json) · [初版边界测试](evidence/v1-tests.txt) · [错误定位](evidence/v1-error.txt) · [需求、参照与来源许可](REFERENCES.md) · [版本记录](HISTORY.md) · [立项判据](experiments/protocol.md)
