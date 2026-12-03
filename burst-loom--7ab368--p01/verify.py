@@ -28,6 +28,10 @@ def main():
         for name in ("sweep.csv", "primary-raw.csv", "theorem.csv", "uniform-weight.csv",
                      "summary.json", "gap-profile.svg"):
             check(evidence / name, (Path(tmp) / name).read_bytes())
+        for distance in (4, 6, 30, 36, 66):
+            command("loom.py", "stream", tmp, "--distance", str(distance))
+            for name in ("stream-phases.csv", "stream-summary.csv", "stream-design.json"):
+                check(evidence/"stream"/str(distance)/name, (Path(tmp)/name).read_bytes())
     print("Reproduction passed.")
 
 

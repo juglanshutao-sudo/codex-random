@@ -95,6 +95,27 @@ class Recovery(unittest.TestCase):
                 obs = erase(code.encode(data), burst_mask(a,d,l,r,18))
                 self.assertEqual(code.decode(obs)[0].count(None), modulo_prediction(6,l,r,d))
 
+    def test_stream_boundary_and_period(self):
+        from stream import run
+        from tempfile import TemporaryDirectory
+        import csv
+        with TemporaryDirectory() as scratch:
+            def count(distance):
+                run(3, 3, 2, distance, scratch)
+                with (Path(scratch)/"stream-phases.csv").open() as file:
+                    return [(r["layout"], r["phase"], r["unknown"]) for r in csv.DictReader(file)]
+            self.assertEqual(count(15), count(27))
+            # Align each burst with slot zero in successive 12-slot blocks.
+            rr = [r for r in count(12) if r[:2] == ("round_robin", "0")]
+            self.assertEqual(rr[0][-1], "0")
+            # For these within-block starts recover the V1 byte experiment exactly.
+            for layout, phase, unknown in count(3):
+                if int(phase) + 3 + 2 <= 12:
+                    code = Code.build(3, 3, layout)
+                    mask = burst_mask(int(phase), 3, 2, 2, 12)
+                    values, _ = code.decode(erase(code.encode(bytes(range(9))), mask))
+                    self.assertEqual(values.count(None), int(unknown))
+
     def test_input_errors(self):
         cfg = json.loads(Path("examples/resonance.json").read_text())
         for key,value in (("groups",False),("groups",0),("source_hex","0g"),("source_hex","ff")):

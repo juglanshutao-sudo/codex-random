@@ -165,9 +165,19 @@ def main():
     cmd.add_argument("case", type=Path)
     cmd = subs.add_parser("study", help="write the finite experiment, tables and figure")
     cmd.add_argument("directory", type=Path)
+    cmd = subs.add_parser("stream", help="sweep every starting phase across independent frame boundaries")
+    cmd.add_argument("directory", type=Path)
+    for name, default in (("groups", 6), ("depth", 4), ("width", 2), ("distance", 6)):
+        cmd.add_argument("--" + name, type=int, default=default)
     args = parser.parse_args()
     try:
-        if args.operation == "study":
+        if args.operation == "stream":
+            from stream import run
+            rows = run(args.groups, args.depth, args.width, args.distance, args.directory)
+            print("layout region phases failed unknown_sum")
+            for row in rows:
+                print(*row)
+        elif args.operation == "study":
             from study import run
             run(args.directory)
         else:
