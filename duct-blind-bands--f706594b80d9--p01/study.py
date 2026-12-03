@@ -84,6 +84,10 @@ def sweep(config, output):
             "near_fixed_bins", "near_fixed_median_of_p95", "singular_bins"])
         for layout, positions in config["layouts_m"].items():
             angle = 2 * np.pi * np.outer(freqs, positions) / config["sound_speed_m_s"]
+            fixed_near = []
+            for f in freqs:
+                _, fixed = decompose(f, config["sound_speed_m_s"], positions, np.ones(3), "fixed")
+                fixed_near.append(fixed["geometry"] != "singular" and fixed["fixed_sine"] < 0.15)
             for term, parts in config["terminations"].items():
                 truth = complex(*parts)
                 # Construct with sines/cosines independently of the inverse basis.
@@ -105,7 +109,7 @@ def sweep(config, output):
                             good = int(p95 < 0.05)
                             passed += good
                             singular_bins += diag["geometry"] == "singular"
-                            if 1e-10 < diag["fixed_sine"] < 0.15:
+                            if fixed_near[i]:
                                 near.append(p95)
                             summary.writerow({**row, **diag, "solved": valid.sum(), "total": len(seeds),
                                               "Rerr_median": numeric(np.median(er)), "Rerr_p95": numeric(p95),

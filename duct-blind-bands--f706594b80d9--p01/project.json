@@ -6,10 +6,15 @@
   "title": "声管双探针的盲频",
   "category": "F",
   "core_mechanism": "同步复声压的平面行波分解、按行列式择优的探头对和三点复数最小二乘的配对扫频比较",
-  "version": "V1",
-  "status": "V1 ready for independent review",
+  "version": "V3",
+  "status": "V3 ready for independent re-verification",
   "run": "python study.py invert examples/pressures.csv --output run/inverted.csv",
   "verify": "python -m unittest -v && python audit.py results",
   "demo": "results/blind-bands.png",
-  "review": null
+  "review": "reviews/reproduction.md",
+  "reviews": [
+    "reviews/literature.md",
+    "reviews/method.md",
+    "reviews/reproduction.md"
+  ]
 }

@@ -4,6 +4,8 @@
 
 ![两种阵列下固定对、择优对和三点最小二乘的逐频误差曲线](results/blind-bands.png)
 
+[第三孔选位实验](placement-report.md) 将第三孔从 119 mm 移至 100 mm，在新网格、标称声速下，三点法使刚壁达标频点从 211/256 增至 233/256。当真实声速降至 338 m/s 且孔位偏移 +0.5 mm，同一选位下刚壁达标数降为 0/256。
+
 ## 复现与使用
 
 在本目录运行。Python 3.10+，NumPy 用于反演，Matplotlib 用于画图。已有实验结果可直接阅读。[参数表](examples/study.json) 中的位置为米，声速为 m/s，频率为 Hz。增益单位为 dB，相位单位为度。
@@ -26,7 +28,7 @@ python audit.py run
 
 x 从试件表面向声源量取，声管中的复声压满足 p(x)=A exp(ikx)+B exp(−ikx)，k=2πf/c。端面反射系数 R=B/A，法向吸声系数 α=1−|R|²。两行波系数矩阵的行列式模为 2|sin(kΔx)|。距离碰上半波长的整数倍时，入射波与反射波无法区分。单个探头的驻波节点则可保留为零压力参与求解。
 
-择优对在全部三对中最大化 |sin(kΔx)|。三点法对三个复残差等权求最小二乘。两者都需要采集并校准第三路，与基线有一通道的硬件成本差异。几何秩亏阈值 σmin/σmax≤10⁻¹²，κ₂≥10 为 `ill`；矩阵可逆但入射系数在数值上消失时，样例反演器标出 `no_incident_wave`。几何良态也可能受系统偏差影响。
+择优对在全部三对中最大化 |sin(kΔx)|。三点法对三个复残差等权求最小二乘。两者都需要采集并校准第三路，与基线有一通道的硬件成本差异。几何秩亏阈值 σmin/σmax≤10⁻¹²，κ₂≥10 为 `ill`；入射系数低于受矩阵条件数放大的双精度舍入分辨限时，反演器标出 `no_incident_wave`。几何良态也可能受系统偏差影响。
 
 ## 定量结果
 
@@ -47,4 +49,16 @@ x 从试件表面向声源量取，声管中的复声压满足 p(x)=A exp(ikx)+B
 
 所有声压均为合成相量。结论限于给定平面波、无流无损管、已知声速与精确位置、两个恒定端面及给定校准模型。实际管径的高阶模态截止、热黏耗散、振动和校准漂移会影响适用频带。36 种子估计描述该次模拟，95% 分位不是置信上限。频带比例是同权采样网格上的覆盖率，两个格点之间可能有更窄的失效带。
 
-[参照文献与具体差距](references.md) · [V0/V1 记录与测试](evidence/stages.md) · [项目与独立评审状态](project.json)
+[参照文献与具体差距](references.md) · [V0–V3 记录与测试](evidence/stages.md) · [项目与独立评审状态](project.json)
+
+## 评审与新增实验
+
+[文献评审](reviews/literature.md)、[方法评审](reviews/method.md) 和[复现评审](reviews/reproduction.md) 对 V1 提出了三个可重现的边界案例。V2 的求解器、弱频点掩码和从原始估计复算的审计均含对应回归。[近盲频纯反向波和小入射对照 CSV](examples/near-null.csv) 可直接传给 `study.py invert`。[阶段记录](evidence/stages.md) 含默认数据重跑哈希与测试日志。
+
+第三孔选位及其独立测试网格使用以下命令。候选、扰动、种子和失败判据见[选位实验约定](placement-protocol.md)。
+
+```bash
+python placement.py --output run/placement
+python placement_figure.py run/placement
+python -m unittest -v test_placement
+```

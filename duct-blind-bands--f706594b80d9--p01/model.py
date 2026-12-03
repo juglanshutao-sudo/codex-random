@@ -37,7 +37,15 @@ def decompose(frequency, sound_speed, positions, pressures, method):
     if not rank_loss:
         inverse = (vh.conj().T / singular) @ u.conj().T
         a, b = inverse @ p[:, channels].T
-        valid = abs(a) > 1e-12 * np.maximum(abs(a), abs(b))
+        # A backward-stable solve still amplifies roundoff when the columns
+        # nearly coincide. Bound data and design perturbations at complex128
+        # precision before dividing by the recovered incident component.
+        pressure_norm = np.linalg.norm(p[:, channels], axis=1)
+        coefficient_norm = np.hypot(abs(a), abs(b))
+        floor = 8 * np.finfo(float).eps * (
+            pressure_norm / singular[-1] + condition * coefficient_norm
+        )
+        valid = abs(a) > floor
         reflection[valid] = b[valid] / a[valid]
     return reflection, {
         "channels": "-".join(str(i + 1) for i in channels),
