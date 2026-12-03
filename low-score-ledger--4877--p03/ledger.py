@@ -195,7 +195,25 @@ def main(argv=None):
     replay.add_argument("phase", choices=("train", "test"))
     replay.add_argument("--count", type=int, help="number of rows (default: entire phase)")
     boundaries = commands.add_parser("boundary", help="refit four nested histories at three boundary insets")
+    transfer = commands.add_parser("transfer", help="evaluate fixed future dependencies across 40 training histories")
+    transfer.add_argument("--train", type=int, choices=SIZES, default=TRAIN)
+    transfer.add_argument("future", nargs="+", type=float, help="one or more true future rho values")
     args = p.parse_args(argv)
+    if args.command == "transfer":
+        lower, upper = feasible_interval()
+        if any(not lower <= rho <= upper for rho in args.future):
+            p.error(f"future rho must be finite and between {lower} and {upper}")
+        fits = fitted_prefixes(args.train, (1e-10,))[1e-10]
+        lines = [expected_gain_line(fitted) for fitted in fits]
+        writer = csv.writer(sys.stdout)
+        writer.writerow(("train", "future_rho", "mean_expected_gain", "mc_lo95", "mc_hi95",
+                         "training_histories_with_positive_expected_gain", "histories"))
+        for rho in args.future:
+            gains = [a + rho*b for a, b in lines]
+            ci = mean_ci(gains)
+            writer.writerow((args.train, rho, ci["mean"], ci["lo95"], ci["hi95"],
+                             sum(x > 0 for x in gains), len(gains)))
+        return
     if args.command == "boundary":
         writer = csv.writer(sys.stdout)
         writer.writerow(("train", "inset", "mean_expected_gain_at_minus_016", "fitted_boundary_count"))
