@@ -1,0 +1,620 @@
+{
+  "schema": "curl-allowance/1",
+  "title": "潮池的三枝",
+  "kits": 1,
+  "kerf_mm": 1,
+  "trim_each_mm": 2,
+  "reusable_mm": 50,
+  "batches": [
+    {
+      "id": "J",
+      "name": "海松绿",
+      "color": "#287269",
+      "width_mm": 3,
+      "thickness": [
+        0.115,
+        0.125
+      ],
+      "core_mm": 2,
+      "calibration": {
+        "loose": {
+          "origin": "simulated",
+          "date": "2026-12-03",
+          "source": "本项目教学构造，海松绿示范读数；无实体标定。",
+          "samples": [
+            {
+              "release": [
+                7.85,
+                8.15
+              ],
+              "length": [
+                59.5,
+                60.5
+              ]
+            },
+            {
+              "release": [
+                10.85,
+                11.15
+              ],
+              "length": [
+                123.5,
+                124.5
+              ]
+            },
+            {
+              "release": [
+                14.85,
+                15.15
+              ],
+              "length": [
+                234.5,
+                235.5
+              ]
+            }
+          ]
+        }
+      },
+      "measurement": {
+        "origin": "simulated",
+        "source": "本项目教学构造的纸厚区间与卷针芯径，无实体量测。",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "V",
+      "name": "珊瑚朱",
+      "color": "#BC5542",
+      "width_mm": 3,
+      "thickness": [
+        0.105,
+        0.115
+      ],
+      "core_mm": 2,
+      "calibration": {
+        "loose": {
+          "origin": "simulated",
+          "date": "2026-12-03",
+          "source": "本项目教学构造，珊瑚朱示范读数；无实体标定。",
+          "samples": [
+            {
+              "release": [
+                6.85,
+                7.15
+              ],
+              "length": [
+                54.5,
+                55.5
+              ]
+            },
+            {
+              "release": [
+                9.85,
+                10.15
+              ],
+              "length": [
+                110.5,
+                111.5
+              ]
+            },
+            {
+              "release": [
+                13.85,
+                14.15
+              ],
+              "length": [
+                231.5,
+                232.5
+              ]
+            }
+          ]
+        }
+      },
+      "measurement": {
+        "origin": "simulated",
+        "source": "本项目教学构造的纸厚区间与卷针芯径，无实体量测。",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "O",
+      "name": "潮沙金",
+      "color": "#9D722E",
+      "width_mm": 3,
+      "thickness": [
+        0.125,
+        0.135
+      ],
+      "core_mm": 2,
+      "calibration": {
+        "loose": {
+          "origin": "simulated",
+          "date": "2026-12-03",
+          "source": "本项目教学构造，潮沙金闭口示范读数；无实体标定。",
+          "samples": [
+            {
+              "release": [
+                5.85,
+                6.15
+              ],
+              "length": [
+                33.5,
+                34.5
+              ]
+            },
+            {
+              "release": [
+                7.85,
+                8.15
+              ],
+              "length": [
+                59.5,
+                60.5
+              ]
+            },
+            {
+              "release": [
+                10.85,
+                11.15
+              ],
+              "length": [
+                120.5,
+                121.5
+              ]
+            }
+          ]
+        },
+        "open": {
+          "origin": "simulated",
+          "date": "2026-12-03",
+          "source": "本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。",
+          "samples": [
+            {
+              "release": [
+                8.85,
+                9.15
+              ],
+              "length": [
+                57.5,
+                58.5
+              ]
+            },
+            {
+              "release": [
+                12.85,
+                13.15
+              ],
+              "length": [
+                120.5,
+                121.5
+              ]
+            }
+          ]
+        }
+      },
+      "measurement": {
+        "origin": "simulated",
+        "source": "本项目教学构造的纸厚区间与卷针芯径，无实体量测。",
+        "date": "2026-12-03"
+      }
+    }
+  ],
+  "stems": [
+    [
+      69,
+      134,
+      75,
+      108,
+      50,
+      77,
+      45,
+      49
+    ],
+    [
+      66,
+      119,
+      64,
+      112,
+      65,
+      103,
+      75,
+      96
+    ],
+    [
+      65,
+      116,
+      61,
+      111,
+      56,
+      107,
+      50,
+      104
+    ],
+    [
+      62,
+      99,
+      63,
+      87,
+      62,
+      76,
+      70,
+      71
+    ],
+    [
+      62,
+      97,
+      61,
+      91,
+      54,
+      87,
+      52,
+      84
+    ],
+    [
+      67,
+      131,
+      77,
+      109,
+      91,
+      100,
+      107,
+      74
+    ],
+    [
+      71,
+      127,
+      89,
+      125,
+      109,
+      114,
+      116,
+      102
+    ],
+    [
+      82,
+      121,
+      87,
+      118,
+      94,
+      117,
+      97,
+      110
+    ],
+    [
+      69,
+      135,
+      93,
+      116,
+      113,
+      78,
+      122,
+      45
+    ],
+    [
+      122,
+      45,
+      126,
+      35,
+      130,
+      29,
+      134,
+      23
+    ]
+  ],
+  "parts": [
+    {
+      "id": "J1",
+      "batch": "J",
+      "shape": "marquise",
+      "release": [
+        12.85,
+        13.15
+      ],
+      "glue_mm": 2,
+      "x": 51,
+      "y": 104,
+      "w": 23,
+      "h": 10,
+      "angle": 18,
+      "label_dx": -7,
+      "label_dy": -7
+    },
+    {
+      "id": "J2",
+      "batch": "J",
+      "shape": "marquise",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 75,
+      "y": 96,
+      "w": 21,
+      "h": 9,
+      "angle": -56,
+      "label_dx": 9,
+      "label_dy": 0
+    },
+    {
+      "id": "J3",
+      "batch": "J",
+      "shape": "marquise",
+      "release": [
+        12.85,
+        13.15
+      ],
+      "glue_mm": 2,
+      "x": 52,
+      "y": 84,
+      "w": 23,
+      "h": 10,
+      "angle": 26,
+      "label_dx": -7,
+      "label_dy": -8
+    },
+    {
+      "id": "J4",
+      "batch": "J",
+      "shape": "marquise",
+      "release": [
+        10.85,
+        11.15
+      ],
+      "glue_mm": 2,
+      "x": 70,
+      "y": 71,
+      "w": 19,
+      "h": 8,
+      "angle": -50,
+      "label_dx": 8,
+      "label_dy": 1
+    },
+    {
+      "id": "J5",
+      "batch": "J",
+      "shape": "teardrop",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 47,
+      "y": 61,
+      "w": 20,
+      "h": 10,
+      "angle": 52,
+      "label_dx": -11,
+      "label_dy": -8
+    },
+    {
+      "id": "J6",
+      "batch": "J",
+      "shape": "teardrop",
+      "release": [
+        9.85,
+        10.15
+      ],
+      "glue_mm": 2,
+      "x": 44,
+      "y": 43,
+      "w": 17,
+      "h": 8,
+      "angle": 68,
+      "label_dx": 7,
+      "label_dy": -2
+    },
+    {
+      "id": "V1",
+      "batch": "V",
+      "shape": "teardrop",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 108,
+      "y": 60,
+      "w": 19,
+      "h": 10,
+      "angle": 90,
+      "label_dx": 6,
+      "label_dy": -8
+    },
+    {
+      "id": "V2",
+      "batch": "V",
+      "shape": "teardrop",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 119,
+      "y": 68,
+      "w": 19,
+      "h": 10,
+      "angle": 160,
+      "label_dx": 11,
+      "label_dy": -4
+    },
+    {
+      "id": "V3",
+      "batch": "V",
+      "shape": "teardrop",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 115,
+      "y": 81,
+      "w": 19,
+      "h": 10,
+      "angle": -126,
+      "label_dx": 9,
+      "label_dy": 8
+    },
+    {
+      "id": "V4",
+      "batch": "V",
+      "shape": "teardrop",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 101,
+      "y": 81,
+      "w": 19,
+      "h": 10,
+      "angle": -54,
+      "label_dx": -10,
+      "label_dy": 8
+    },
+    {
+      "id": "V5",
+      "batch": "V",
+      "shape": "teardrop",
+      "release": [
+        11.85,
+        12.15
+      ],
+      "glue_mm": 2,
+      "x": 97,
+      "y": 68,
+      "w": 19,
+      "h": 10,
+      "angle": 20,
+      "label_dx": -12,
+      "label_dy": -5
+    },
+    {
+      "id": "O1",
+      "batch": "O",
+      "shape": "round",
+      "release": [
+        6.35,
+        6.65
+      ],
+      "glue_mm": 2,
+      "x": 108,
+      "y": 72,
+      "w": 7,
+      "h": 7,
+      "angle": 0,
+      "label_dx": 23,
+      "label_dy": 6
+    },
+    {
+      "id": "O2",
+      "batch": "O",
+      "shape": "scroll",
+      "release": [
+        10.85,
+        11.15
+      ],
+      "glue_mm": 0,
+      "x": 96,
+      "y": 110,
+      "w": 12,
+      "h": 12,
+      "angle": -65,
+      "label_dx": 8,
+      "label_dy": 3
+    },
+    {
+      "id": "O3",
+      "batch": "O",
+      "shape": "scroll",
+      "release": [
+        9.85,
+        10.15
+      ],
+      "glue_mm": 0,
+      "x": 116,
+      "y": 101,
+      "w": 11,
+      "h": 11,
+      "angle": 160,
+      "label_dx": 8,
+      "label_dy": 2
+    },
+    {
+      "id": "J7",
+      "batch": "J",
+      "shape": "teardrop",
+      "release": [
+        9.85,
+        10.15
+      ],
+      "glue_mm": 2,
+      "x": 125,
+      "y": 38,
+      "w": 17,
+      "h": 8,
+      "angle": 120,
+      "label_dx": 9,
+      "label_dy": 1
+    },
+    {
+      "id": "O4",
+      "batch": "O",
+      "shape": "round",
+      "release": [
+        7.85,
+        8.15
+      ],
+      "glue_mm": 2,
+      "x": 134,
+      "y": 23,
+      "w": 8,
+      "h": 8,
+      "angle": 0,
+      "label_dx": 7,
+      "label_dy": 0
+    }
+  ],
+  "stocks": [
+    {
+      "id": "J01",
+      "batch": "J",
+      "length_mm": 430
+    },
+    {
+      "id": "J02",
+      "batch": "J",
+      "length_mm": 430
+    },
+    {
+      "id": "J03",
+      "batch": "J",
+      "length_mm": 430
+    },
+    {
+      "id": "J04",
+      "batch": "J",
+      "length_mm": 430
+    },
+    {
+      "id": "J05",
+      "batch": "J",
+      "length_mm": 430
+    },
+    {
+      "id": "V01",
+      "batch": "V",
+      "length_mm": 430
+    },
+    {
+      "id": "O01",
+      "batch": "O",
+      "length_mm": 340
+    },
+    {
+      "id": "O02",
+      "batch": "O",
+      "length_mm": 340
+    }
+  ]
+}
