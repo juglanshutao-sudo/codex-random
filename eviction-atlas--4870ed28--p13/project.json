@@ -4,8 +4,8 @@
   "title": "双槽迁居 · Eviction Atlas",
   "category": "G",
   "owner": "/root/p13",
-  "version": "V1",
-  "status": "V1 已复现，待独立审查",
+  "version": "V3",
+  "status": "V2/V3 已复现，待独立终审",
   "runtime": "Python >= 3.8, standard library",
   "run": "python3 -B run.py replay examples/yard.json examples/yard.trace.json",
   "demo": "examples/yard.json",
@@ -15,7 +15,22 @@
     "place": "python3 -B run.py place examples/yard.json",
     "check": "python3 -B run.py check examples/yard.json examples/yard.trace.json",
     "oracle": "python3 -B tests/oracle.py",
-    "test": "python3 -B -m unittest discover -s tests -v"
+    "test": "python3 -B -m unittest discover -s tests -v",
+    "canonical": "python3 -B run.py check examples/yard.json examples/yard.trace.json --mode canonical",
+    "core": "python3 -B run.py core examples/yard.json examples/yard.trace.json --mode canonical",
+    "check_core": "python3 -B run.py check-core examples/yard.json examples/yard.core.json",
+    "core_oracle": "python3 -B evidence/v3/oracle.py"
   },
-  "evidence": ["evidence/v0.txt", "evidence/oracle.txt", "examples/yard.trace.json", "evidence/replay.txt"]
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/oracle.txt",
+    "examples/yard.trace.json",
+    "evidence/replay.txt",
+    "evidence/v2/before.txt",
+    "evidence/v2/after.txt",
+    "evidence/v2/rejected.txt",
+    "examples/yard.core.json",
+    "evidence/v3/oracle.txt",
+    "evidence/v3/performance.txt"
+  ]
 }

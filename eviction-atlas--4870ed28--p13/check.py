@@ -47,7 +47,8 @@ def check_component(witness, failed_key, prefix):
             witness["deficit"] == len(keys) - len(slots) > 0, "局部需求须大于容量")
 
 
-def verify(obj, report):
+def verify(obj, report, mode="optimal"):
+    require(mode in ("optimal", "canonical"), "校验模式无效")
     slots, edges = instance(obj)
     names = list(edges)
     shape(report, "format", "input_sha256", "steps", "failure", "table", "unattempted")
@@ -61,10 +62,13 @@ def verify(obj, report):
         key = names[i]
         require(step["key"] == key, f"第 {i+1} 步键顺序不符")
         lengths = [distance(s, table, edges) for s in edges[key]]
-        lengths = [d for d in lengths if d is not None]
+        viable = [(d, idx) for idx, d in enumerate(lengths) if d is not None]
         moves = step["moves"]
-        require(type(moves) is list and lengths and len(moves) == min(lengths),
+        require(type(moves) is list and viable and len(moves) == min(viable)[0],
                 f"{key!r} 搬迁数与最短可行长度不符")
+        if mode == "canonical":
+            preferred = edges[key][min(viable)[1]]
+            require(step["to"] == preferred, f"{key!r} 等长候选顺序不符，预期入槽 {preferred}")
         for move in moves:
             shape(move, "key", "from", "to")
             resident, src, dst = move["key"], move["from"], move["to"]
@@ -93,6 +97,6 @@ def verify(obj, report):
         shape(row, "slot", "key")
         require(type(row["slot"]) is int, "槽号须为整数")
     require(report["table"] == positions(table), "终表与重放结果不符")
-    return {"verified": True, "inserted": i, "slots": slots,
+    return {"verified": True, "mode": mode, "inserted": i, "slots": slots,
             "relocations": sum(len(step["moves"]) for step in steps),
             "failure": failed["key"] if failed else None}
