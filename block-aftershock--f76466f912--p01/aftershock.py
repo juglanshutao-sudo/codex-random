@@ -5,6 +5,8 @@ from fractions import Fraction as F
 from itertools import combinations
 import json
 
+from blockcut import cut_report
+
 
 def unique_object(items):
     result = {}
@@ -140,33 +142,64 @@ def frontier(treatments, blocks, pair):
                 swap = [a, x, b, y]
                 changed = exchange(blocks, swap)
                 legal += 1
-                designs.setdefault(design_key(changed), (swap, changed))
+                key = design_key(changed)
+                if key not in designs:
+                    designs[key] = ([], changed)
+                designs[key][0].append(swap)
 
     outcomes = []
-    for swap, changed in designs.values():
+    for swaps, changed in designs.values():
         cases = audit(treatments, changed, pair)["cases"]
         losses = cases[1:]
         minimum = min(c["estimable"] for c in losses)
         robust = minimum == cases[0]["pair_count"]
-        outcomes.append({"example_swap": swap, "blocks": changed, "intact_selected": cases[0]["selected"],
+        outcomes.append({"example_swap": swaps[0], "swaps": swaps, "action_count": len(swaps),
+                         "blocks": changed, "intact_selected": cases[0]["selected"],
+                         "worst_loss_blocks": [c["lost"] for c in losses if c["estimable"] == minimum],
                          "min_estimable": minimum, "robust": robust,
                          "worst_after_loss": max(c["worst_all_pairs"] for c in losses) if robust else None})
 
-    groups = Counter((d["intact_selected"], d["worst_after_loss"]) for d in outcomes if d["robust"])
+    groups = Counter()
+    action_counts = Counter()
+    protection = {}
+    for item in outcomes:
+        minimum = item["min_estimable"]
+        row = protection.setdefault(minimum, {"min_estimable": minimum, "design_count": 0, "action_count": 0,
+                                   "example_swap": item["example_swap"], "worst_loss_blocks": item["worst_loss_blocks"]})
+        row["design_count"] += 1
+        row["action_count"] += item["action_count"]
+        if item["robust"]:
+            score = (item["intact_selected"], item["worst_after_loss"])
+            groups[score] += 1
+            action_counts[score] += item["action_count"]
     rows = []
     for (selected, worst), count in sorted(groups.items()):
         dominated = any(a <= selected and b <= worst and (a < selected or b < worst) for a, b in groups)
         rows.append({"intact_selected": selected, "worst_after_loss": worst, "design_count": count,
-                     "pareto": not dominated})
+                     "action_count": action_counts[selected, worst], "pareto": not dominated})
     return {"selected_pair": pair, "legal_exchanges": legal, "distinct_designs": len(designs),
             "original_reappears": design_key(blocks) in designs, "robust_designs": sum(groups.values()),
-            "robust_groups": rows, "outcomes": outcomes}
+            "robust_actions": sum(action_counts.values()), "robust_groups": rows, "outcomes": outcomes,
+            "pair_count": len(treatments) * (len(treatments) - 1) // 2,
+            "protection_levels": [protection[k] for k in sorted(protection, reverse=True)]}
 
 
 def display(result):
     def fmt(value):
         return "不可估" if value is None else str(value)
 
+    if "cut_certificate" in result:
+        cert = result["cut_certificate"]
+        print("指定处理差", " − ".join(result["selected_pair"]))
+        print("失联最少整块数", cert["minimum_lost_blocks"])
+        print("一组最小割", json.dumps(cert["cut_blocks"], ensure_ascii=False))
+        print("删去证词区组后从起点可达", json.dumps(cert["reachable_after_cut"], ensure_ascii=False))
+        for path in cert["block_disjoint_paths"]:
+            print("独立区组路径", json.dumps(path, ensure_ascii=False))
+        if "design_breakdown_number" in result:
+            print("设计整体失联最少整块数", result["design_breakdown_number"])
+            print("最易失联处理对", json.dumps(result["most_vulnerable_pairs"], ensure_ascii=False))
+        return
     print("指定处理差", " − ".join(result["selected_pair"]), "  方差系数以 σ² 为单位")
     if "cases" in result:
         print("失去区组 | 可估对/总数 | 指定对方差系数 | 全体最坏系数")
@@ -174,20 +207,32 @@ def display(result):
             print(f"{c['lost'] or '完整'} | {c['estimable']}/{c['pair_count']} | "
                   f"{fmt(c['selected'])} | {fmt(c['worst_all_pairs'])}")
     else:
-        print(f"合法交换 {result['legal_exchanges']}，不同设计 {result['distinct_designs']}，"
-              f"可承受任意单块损失 {result['robust_designs']}")
-        print("完整设计指定对系数 | 任一单块丢失后全体最坏系数 | 设计数 | Pareto")
+        print(f"经得起全部单块损失的交换动作 {result['robust_actions']}/{result['legal_exchanges']}，"
+              f"去重设计 {result['robust_designs']}/{result['distinct_designs']}")
+        if not result["outcomes"]:
+            print("没有合法的跨块交换。")
+            return
+        print("任一单块损失后至少保留 | 设计数 | 动作数 | 示例交换 | 该示例最坏丢失区组")
+        for row in result["protection_levels"]:
+            print(f"{row['min_estimable']}/{result['pair_count']} | {row['design_count']} | "
+                  f"{row['action_count']} | {json.dumps(row['example_swap'], ensure_ascii=False)} | "
+                  f"{json.dumps(row['worst_loss_blocks'], ensure_ascii=False)}")
+        if not result["robust_groups"]:
+            print("所有候选均有不可估对，全体最坏方差无有限值。")
+            return
+        print("完整设计指定对系数 | 任一单块丢失后全体最坏系数 | 设计数 | 动作数 | Pareto")
         for group in result["robust_groups"]:
             print(f"{group['intact_selected']} | {group['worst_after_loss']} | "
-                  f"{group['design_count']} | {'是' if group['pareto'] else '否'}")
+                  f"{group['design_count']} | {group['action_count']} | {'是' if group['pareto'] else '否'}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("audit", "frontier"))
+    parser.add_argument("mode", choices=("audit", "frontier", "cut"))
     parser.add_argument("input", help="UTF-8 JSON block design")
     parser.add_argument("--pair", nargs=2, metavar=("LEFT", "RIGHT"), required=True)
     parser.add_argument("--swap", nargs=4, metavar=("BLOCK1", "FROM1", "BLOCK2", "FROM2"))
+    parser.add_argument("--all-pairs", action="store_true", help="cut mode: include all pair certificates and design breakdown")
     parser.add_argument("--json", action="store_true", help="exact fractions as strings; null denotes inestimability")
     args = parser.parse_args()
     try:
@@ -196,8 +241,13 @@ def main():
             raise ValueError("--pair needs two distinct declared treatments")
         if args.swap:
             blocks = exchange(blocks, args.swap)
-        calculate = audit if args.mode == "audit" else frontier
-        result = calculate(treatments, blocks, args.pair)
+        if args.mode == "cut":
+            result = cut_report(treatments, blocks, args.pair, args.all_pairs)
+        else:
+            if args.all_pairs:
+                raise ValueError("--all-pairs is available in cut mode")
+            calculate = audit if args.mode == "audit" else frontier
+            result = calculate(treatments, blocks, args.pair)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"input error: {exc}\n")
     if args.json:

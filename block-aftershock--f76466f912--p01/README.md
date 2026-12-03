@@ -41,3 +41,28 @@ python -m unittest -v test_aftershock
 python evidence/v0.py
 python evidence/check_ols.py
 ```
+
+## 两种分母与部分保护
+
+如果从全部合法动作等概率抽取一次交换，成功动作占 **36/54**。如果从合并同构区组排列后的 23 个设计等概率抽取一个，成功设计占 **18/23**。这里仅忽略区组排列与块内次序，处理标签固定。原设计可由 10 个动作再现，其余 22 个各由两个动作得到。上表三个精度档分别含 8、16、12 次动作；区组失效实验仍按所有单块情景穷举。JSON 的每个候选保留全部动作和动作重数，方差与最坏故障区组对应其首个代表动作。用其他等价动作复查具体区组名时，按该动作重新运行 audit。[完整动作清单](evidence/frontier.json)
+
+对于零个方案可保住全体处理差的设置，命令行按「任一区组失去后最少仍可估的处理对」从高到低列出所有候选档次，并给出一个可执行交换和使它达到下界的区组。试运行以下五处理反例，三个设计（八个动作）保住至少 4/10 对，另外两个设计（四个动作）仅保住 2/10 对。[部分保护示例](evidence/partial.txt)
+
+```sh
+python aftershock.py frontier examples/partial.json --pair A D
+```
+
+## 至少丢几块才会断开 A 与 D
+
+```sh
+python aftershock.py cut examples/bridge.json --pair A D --all-pairs
+python aftershock.py cut examples/bridge.json --pair A D --swap B2 C B5 E --all-pairs
+python verify_cut.py examples/bridge.json evidence/cut-exchange.json --swap B2 C B5 E
+python evidence/check_breakdown.py
+```
+
+原设计丢 B7 就使 A−D 不可估。交换后至少要丢 **三块**。例如丢 B1、B3、B7 会孤立 A。三条不共用区组的通路分别经 B7、B1→B2→B4、B3→B5→B6，两块故障至多截断其中两条。整个设计最易断开的其他处理对只需丢两块。每个处理对有不同的抗损失能力，`--all-pairs --json` 给出每对的证书和全设计崩溃数。原本就断开的两处理返回 0 和空割。[原始证书](evidence/cut-baseline.json) · [交换后证书](evidence/cut-exchange.json)
+
+计算时把每个区组拆成一条容量为 1 的通道，处理与通道出入口相连。整数最大流给出互不共用区组的通路，残余网络给出同样大小的整块割。证书中的通路说明更少故障无法同时截断全部通路，割和删后可达集说明报出的故障数确实能使两处理失联。独立命令 `verify_cut.py` 读取原始设计与产出的 JSON，用区组成员关系和可达性分别核对这两条结论。
+
+在这个重复次数最少为 2 的实例中，18 个能承受任一单块故障的设计恰好都有全设计崩溃数 2。基线及其他四个非鲁棒候选的崩溃数为 1。验证程序穷举 23 个设计的每个丢块子集，以 2,944 次比较情景核对全部 345 个处理对证书。[逐组全枚举结果](evidence/breakdown.txt)

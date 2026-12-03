@@ -1,10 +1,15 @@
 import json
+from collections import Counter
+from itertools import combinations, combinations_with_replacement
+from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
 from fractions import Fraction as F
 
 from aftershock import audit, exchange, frontier, load_design, scenario
+from blockcut import cut_report, minimum_cut
+from verify_cut import reachable, check_certificate
 
 ROOT = Path(__file__).resolve().parent
 
@@ -33,6 +38,56 @@ class BlockDesignTests(unittest.TestCase):
         scores = [(r["intact_selected"], r["worst_after_loss"], r["design_count"]) for r in result["robust_groups"]]
         self.assertEqual(scores, [(F(10, 11), 9, 4), (F(8, 7), F(22, 3), 8), (F(6, 5), 6, 6)])
         self.assertTrue(all(r["pareto"] for r in result["robust_groups"]))
+
+    def test_action_multiplicities_and_partial_rank(self):
+        result = frontier(self.t, self.b, ("A", "D"))
+        self.assertEqual(result["robust_actions"], 36)
+        self.assertEqual(Counter(d["action_count"] for d in result["outcomes"]), {2: 22, 10: 1})
+        self.assertEqual([r["action_count"] for r in result["robust_groups"]], [8, 16, 12])
+        moves = [tuple(m) for d in result["outcomes"] for m in d["swaps"]]
+        self.assertEqual(len(set(moves)), result["legal_exchanges"])
+        t, b = load_design(ROOT / "examples/partial.json")
+        rank = frontier(t, b, ("A", "D"))
+        self.assertEqual(rank["robust_designs"], 0)
+        self.assertEqual([(p["min_estimable"], p["design_count"], p["action_count"]) for p in rank["protection_levels"]],
+                         [(4, 3, 8), (2, 2, 4)])
+        for p in rank["protection_levels"]:
+            cases = audit(t, exchange(b, p["example_swap"]), ("A", "D"))["cases"][1:]
+            self.assertEqual(p["worst_loss_blocks"], [c["lost"] for c in cases if c["estimable"] == p["min_estimable"]])
+        self.assertEqual(frontier(t, {"only": ("A", "B")}, ("A", "D"))["protection_levels"], [])
+
+    def test_cut_witnesses_and_global_breakdown(self):
+        base = cut_report(self.t, self.b, ("A", "D"), all_pairs=True)
+        self.assertEqual(base["cut_certificate"]["cut_blocks"], ["B7"])
+        changed = exchange(self.b, ["B2", "C", "B5", "E"])
+        result = cut_report(self.t, changed, ("D", "A"), all_pairs=True)
+        self.assertEqual(result["cut_certificate"]["minimum_lost_blocks"], 3)
+        self.assertEqual(result["design_breakdown_number"], 2)
+        self.assertEqual(len(result["most_vulnerable_pairs"]), 14)
+        cert = result["cut_certificate"]
+        check_certificate(self.t, changed, cert)
+        for tamper in ("cut", "paths", "reachable"):
+            wrong = deepcopy(cert)
+            if tamper == "cut":
+                wrong["cut_blocks"].pop()
+            elif tamper == "paths":
+                wrong["block_disjoint_paths"][0] = wrong["block_disjoint_paths"][1]
+            else:
+                wrong["reachable_after_cut"].append("other")
+            with self.assertRaises(ValueError):
+                check_certificate(self.t, changed, wrong)
+
+    def test_all_three_treatment_design_cuts_by_brute_force(self):
+        t = tuple("ABC")
+        options = [g for length in range(1, 4) for g in combinations(t, length)]
+        for groups in combinations_with_replacement(options, 3):
+            b = dict(zip(t, groups))  # treatment labels intentionally equal block labels
+            for pair in combinations(t, 2):
+                cert = minimum_cut(t, b, pair)
+                expected = next(k for k in range(4) if any(
+                    pair[1] not in reachable(b, lost, pair[0]) for lost in combinations(b, k)))
+                self.assertEqual(cert["minimum_lost_blocks"], expected)
+                check_certificate(t, b, cert)
 
     def test_balanced_fano(self):
         t, b = load_design(ROOT / "examples/fano.json")

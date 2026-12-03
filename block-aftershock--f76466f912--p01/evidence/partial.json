@@ -1,0 +1,297 @@
+{
+  "selected_pair": [
+    "A",
+    "D"
+  ],
+  "legal_exchanges": 12,
+  "distinct_designs": 5,
+  "original_reappears": true,
+  "robust_designs": 0,
+  "robust_actions": 0,
+  "robust_groups": [],
+  "outcomes": [
+    {
+      "example_swap": [
+        "1",
+        "B",
+        "2",
+        "C"
+      ],
+      "swaps": [
+        [
+          "1",
+          "B",
+          "2",
+          "C"
+        ],
+        [
+          "1",
+          "B",
+          "3",
+          "D"
+        ],
+        [
+          "1",
+          "A",
+          "4",
+          "E"
+        ],
+        [
+          "2",
+          "C",
+          "3",
+          "D"
+        ]
+      ],
+      "action_count": 4,
+      "blocks": {
+        "1": [
+          "A",
+          "C"
+        ],
+        "2": [
+          "A",
+          "B"
+        ],
+        "3": [
+          "A",
+          "D"
+        ],
+        "4": [
+          "B",
+          "E"
+        ]
+      },
+      "intact_selected": "2",
+      "worst_loss_blocks": [
+        "2"
+      ],
+      "min_estimable": 4,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "2",
+        "A",
+        "4",
+        "B"
+      ],
+      "swaps": [
+        [
+          "2",
+          "A",
+          "4",
+          "B"
+        ],
+        [
+          "2",
+          "C",
+          "4",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "1": [
+          "A",
+          "B"
+        ],
+        "2": [
+          "B",
+          "C"
+        ],
+        "3": [
+          "A",
+          "D"
+        ],
+        "4": [
+          "A",
+          "E"
+        ]
+      },
+      "intact_selected": "2",
+      "worst_loss_blocks": [
+        "1"
+      ],
+      "min_estimable": 4,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "2",
+        "A",
+        "4",
+        "E"
+      ],
+      "swaps": [
+        [
+          "2",
+          "A",
+          "4",
+          "E"
+        ],
+        [
+          "2",
+          "C",
+          "4",
+          "B"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "1": [
+          "A",
+          "B"
+        ],
+        "2": [
+          "E",
+          "C"
+        ],
+        "3": [
+          "A",
+          "D"
+        ],
+        "4": [
+          "B",
+          "A"
+        ]
+      },
+      "intact_selected": "2",
+      "worst_loss_blocks": [
+        "3"
+      ],
+      "min_estimable": 2,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "3",
+        "A",
+        "4",
+        "B"
+      ],
+      "swaps": [
+        [
+          "3",
+          "A",
+          "4",
+          "B"
+        ],
+        [
+          "3",
+          "D",
+          "4",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "1": [
+          "A",
+          "B"
+        ],
+        "2": [
+          "A",
+          "C"
+        ],
+        "3": [
+          "B",
+          "D"
+        ],
+        "4": [
+          "A",
+          "E"
+        ]
+      },
+      "intact_selected": "4",
+      "worst_loss_blocks": [
+        "1"
+      ],
+      "min_estimable": 4,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "3",
+        "A",
+        "4",
+        "E"
+      ],
+      "swaps": [
+        [
+          "3",
+          "A",
+          "4",
+          "E"
+        ],
+        [
+          "3",
+          "D",
+          "4",
+          "B"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "1": [
+          "A",
+          "B"
+        ],
+        "2": [
+          "A",
+          "C"
+        ],
+        "3": [
+          "E",
+          "D"
+        ],
+        "4": [
+          "B",
+          "A"
+        ]
+      },
+      "intact_selected": null,
+      "worst_loss_blocks": [
+        "2"
+      ],
+      "min_estimable": 2,
+      "robust": false,
+      "worst_after_loss": null
+    }
+  ],
+  "pair_count": 10,
+  "protection_levels": [
+    {
+      "min_estimable": 4,
+      "design_count": 3,
+      "action_count": 8,
+      "example_swap": [
+        "1",
+        "B",
+        "2",
+        "C"
+      ],
+      "worst_loss_blocks": [
+        "2"
+      ]
+    },
+    {
+      "min_estimable": 2,
+      "design_count": 2,
+      "action_count": 4,
+      "example_swap": [
+        "2",
+        "A",
+        "4",
+        "E"
+      ],
+      "worst_loss_blocks": [
+        "3"
+      ]
+    }
+  ]
+}
