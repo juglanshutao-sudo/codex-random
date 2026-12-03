@@ -1,0 +1,46 @@
+01 / 遮住显示窗的两拍里，寄存器记下了什么？
+
+pickup | schedules (prerequisites first)
+  initial  distance → shown → previous → movement
+  later    previous → movement → distance → shown
+  pre@5:19  distance = 0 -> pre distance + movement;
+  pre@6:24  shown = if show then pre position else -1;
+  pre@8:26  previous = position -> pre position;
+tick   show  position  previous  distance  shown  movement
+   0  false         8         8         0     -1         0
+   1  false        13         8         5     -1         5
+   2   true        21        13        13     13         8
+   3  false        34        21        26     -1        13
+   4   true        55        34        47     34        21
+  t=0  pre@5:19 ⊥[5:19] → 0  pre@6:24 ⊥[6:24] → 8  pre@8:26 ⊥[8:26] → 8
+  t=1  pre@5:19 0 → 5  pre@6:24 8 → 13  pre@8:26 8 → 13
+  t=2  pre@5:19 5 → 13  pre@6:24 13 → 21  pre@8:26 13 → 21
+  t=3  pre@5:19 13 → 26  pre@6:24 21 → 34  pre@8:26 21 → 34
+  t=4  pre@5:19 26 → 47  pre@6:24 34 → 55  pre@8:26 34 → 55
+
+t=2 显示 13，它来自上一拍遮住的输入。distance 的反馈取上一拍总量。
+
+02 / 对唱。猜一猜第二拍的两声部。
+
+tick  alto  bass  beat
+   0     1     4     0
+   1     4     1     1
+   2     1     4     2
+   3     4     1     3
+   4     1     4     4
+
+03 / 把两个 pre 都拿掉，哪一拍发生环？
+
+4:15: later instantaneous cycle: alto reads bass reads alto
+
+04 / 未初始化值从哪里来，又会走到哪一拍？
+
+tick   x     one     two  guarded
+   0   2  ⊥[3:9]  ⊥[4:9]       90
+   1   5       2  ⊥[3:9]   ⊥[3:9]
+   2  11       5       2        2
+   3  23      11       5        5
+  t=0 one: uninitialized pre from t=0 at 3:9
+  t=0 two: uninitialized pre from t=0 at 4:9
+  t=1 two: uninitialized pre from t=0 at 3:9
+  t=1 guarded: uninitialized pre from t=0 at 3:9
