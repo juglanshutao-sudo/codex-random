@@ -15,6 +15,7 @@ from clock_axis import NS, utc_start, utc_label
 
 HEADER = struct.Struct('<2sBBIHHBBBBdIIBBHI')
 FRAME_LIMIT = 64 * 1024 * 1024
+SAMPLE_WIDTH = {1: 2, 3: 4, 4: 4, 5: 8}
 
 
 def make_crc_table():
@@ -94,6 +95,14 @@ def inspect_record(header, body, index, path, offset):
         issues.append('invalid_rate')
     if samples and not n_payload:
         issues.append('absent_payload')
+    width = SAMPLE_WIDTH.get(encoding)
+    record['payload_check'] = 'header_only'
+    if width:
+        capacity = n_payload // width
+        record['payload_sample_capacity'] = capacity
+        record['payload_check'] = 'fixed_width_capacity'
+        if samples > capacity:
+            issues.append('sample_count_exceeds_payload')
     interval = None
     if samples and not issues:
         rate_value = Fraction.from_float(rate)
@@ -162,15 +171,19 @@ def analyze_source(sid, arrival, tolerance):
         if previous.period != cur.period:
             event('rate_change', previous, cur, old_period_ns=str(previous.period), new_period_ns=str(cur.period))
         previous = cur
-        if delta > tolerance:
-            event('gap', frontier, cur, start_utc=utc_label(frontier.end),
-                  end_utc=utc_label(cur.start), duration_ns=str(delta))
-        elif delta < -tolerance:
-            stop = min(frontier.end, cur.end)
-            event('overlap', frontier, cur, start_utc=utc_label(cur.start),
-                  end_utc=utc_label(stop), duration_ns=str(stop - cur.start))
-        elif delta:
-            event('within_tolerance', frontier, cur, signed_delta_ns=str(delta))
+        if delta:
+            if delta > 0:
+                begin, stop = frontier.end, cur.start
+                signed = stop - begin
+                kind = 'gap'
+            else:
+                begin, stop = cur.start, min(frontier.end, cur.end)
+                signed = begin - stop
+                kind = 'overlap'
+            if abs(signed) <= tolerance:
+                kind = 'within_tolerance'
+            event(kind, frontier, cur, start_utc=utc_label(begin), end_utc=utc_label(stop),
+                  duration_ns=str(abs(signed)), signed_delta_ns=str(signed))
         if cur.end > frontier.end:
             covered += cur.end - max(cur.start, frontier.end)
             frontier = cur
