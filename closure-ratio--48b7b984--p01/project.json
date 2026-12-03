@@ -5,10 +5,10 @@
   "project_id": "20261202-48b7b984-P01",
   "batch_id": "20261202-48b7b984",
   "version": "V4",
-  "status": "awaiting_reverification",
+  "status": "研发通过独立复验",
   "run": "python closure.py data/budget.csv --pair food transport",
   "demo": "demo/budget.json",
-  "review": "reviews",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "组成数据",
     "相关翻转",
@@ -16,5 +16,6 @@
     "Pearson",
     "VLR",
     "家庭预算"
-  ]
+  ],
+  "verified_commit": "f4f230c0005c9632fe8d68025972de995e9474a2"
 }

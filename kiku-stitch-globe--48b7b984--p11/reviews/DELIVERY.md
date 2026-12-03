@@ -7,3 +7,5 @@
 ## 初审与修订依据
 
 - [visual-v1](visual-v1.md)
+
+[V3 复验发现的选取错位与图纸标注问题](visual-final.md)

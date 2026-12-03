@@ -1,0 +1,354 @@
+[
+  {
+    "slot": "P01",
+    "path": "closure-ratio--48b7b984--p01",
+    "project_id": "20261202-48b7b984-P01",
+    "owner": "/root/p01",
+    "exploratory": true,
+    "registered_demand": false,
+    "v1_commit": "15e0cea2875fbe454b835250dd325a5ce5cb40a6",
+    "version": "V4",
+    "verified_commit": "f4f230c0005c9632fe8d68025972de995e9474a2",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      },
+      {
+        "reviewer": "/root/review_method",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/review_replica",
+        "report": "reviews/replica-final.md"
+      }
+    ],
+    "run": "python closure.py data/budget.csv --pair food transport",
+    "demo": "demo/budget.json"
+  },
+  {
+    "slot": "P02",
+    "path": "ordination-shift--48b7b984--p02",
+    "project_id": "20261202-48b7b984-P02",
+    "owner": "/root/p02",
+    "exploratory": true,
+    "registered_demand": false,
+    "v1_commit": "5157a66205bc6bdb2bc1342b2e9620bbffcb8392",
+    "version": "V3",
+    "verified_commit": "ccacc671f5731359336af8be32df3bf8213440b1",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      },
+      {
+        "reviewer": "/root/review_method",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/review_replica",
+        "report": "reviews/replica-final.md"
+      }
+    ],
+    "run": "python ordination.py data/witness.csv -k 2",
+    "demo": "demo/witness.json"
+  },
+  {
+    "slot": "P03",
+    "path": "compass-harmonics--48b7b984--p03",
+    "project_id": "20261202-48b7b984-P03",
+    "owner": "/root/p03",
+    "exploratory": true,
+    "registered_demand": false,
+    "v1_commit": "4dcc4fd05c2e7ea2e22e694c7d19633504ea94a0",
+    "version": "V3",
+    "verified_commit": "ccacc671f5731359336af8be32df3bf8213440b1",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      },
+      {
+        "reviewer": "/root/review_method",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/review_replica",
+        "report": "reviews/replica-final.md"
+      }
+    ],
+    "run": "python compass.py counts 4 0 4 0",
+    "demo": "evidence/v3-matched.csv"
+  },
+  {
+    "slot": "P04",
+    "path": "rank-window-stop--48b7b984--p04",
+    "project_id": "20261202-48b7b984-P04",
+    "owner": "/root/p04",
+    "exploratory": true,
+    "registered_demand": false,
+    "v1_commit": "5754560de39499d832dcf0f36e2d5d7ddbc594a3",
+    "version": "V3",
+    "verified_commit": "9b3e22f55e10ed67e6f0bb35a42d29b3fa9e7601",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      },
+      {
+        "reviewer": "/root/review_method",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/review_replica",
+        "report": "reviews/replica-final.md"
+      }
+    ],
+    "run": "python -B stop.py replay evidence/v3/n6-k3-strict.json",
+    "demo": "evidence/v3/n6-k3-strict.txt"
+  },
+  {
+    "slot": "P05",
+    "path": "flowed-mail-proof--48b7b984--p05",
+    "project_id": "20261202-48b7b984-P05",
+    "owner": "/root/p05",
+    "exploratory": false,
+    "registered_demand": true,
+    "v1_commit": "15e0cea2875fbe454b835250dd325a5ce5cb40a6",
+    "version": "V3",
+    "verified_commit": "462ea6b59e729d7fa0dfb4a80cd1a486ba1bc9ad",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      }
+    ],
+    "run": "python flowed.py proof examples/handover.eml proof-24 --width 24",
+    "demo": "demo/width24/proof.txt"
+  },
+  {
+    "slot": "P06",
+    "path": "survey-moc-overlap--48b7b984--p06",
+    "project_id": "20261202-48b7b984-P06",
+    "owner": "/root/p06",
+    "exploratory": false,
+    "registered_demand": true,
+    "v1_commit": "4dcc4fd05c2e7ea2e22e694c7d19633504ea94a0",
+    "version": "V3",
+    "verified_commit": "98602abe195b549ed7fcb902a1ee063a5c4e0e71",
+    "reviews": [
+      {
+        "reviewer": "/root/p16",
+        "report": "reviews/tool-final.md"
+      }
+    ],
+    "run": "python moc.py intersection examples/a.moc examples/b.moc --out my-overlap",
+    "demo": "demo/range-galex-sdss/report.json"
+  },
+  {
+    "slot": "P07",
+    "path": "notebook-attachment-export--48b7b984--p07",
+    "project_id": "20261202-48b7b984-P07",
+    "owner": "/root/p07",
+    "exploratory": false,
+    "registered_demand": true,
+    "v1_commit": "feb01e3b3000a8c6dd267793975de6571d86e86c",
+    "version": "V3",
+    "verified_commit": "d0cad65e922f183b2dabcc16d7c4577283ec3a55",
+    "reviews": [
+      {
+        "reviewer": "/root/p16",
+        "report": "reviews/tool-final.md"
+      }
+    ],
+    "run": "python export.py examples/cooling.ipynb lesson-out",
+    "demo": "demo/lesson/book.md"
+  },
+  {
+    "slot": "P08",
+    "path": "marc-date-facets--48b7b984--p08",
+    "project_id": "20261202-48b7b984-P08",
+    "owner": "/root/p08",
+    "exploratory": false,
+    "registered_demand": true,
+    "v1_commit": "a34f6291166117b630f74e4342db0fd8c34eff5b",
+    "version": "V3",
+    "verified_commit": "d22465b21ae999970ecf04d0a56d92547230d9ed",
+    "reviews": [
+      {
+        "reviewer": "/root/p16",
+        "report": "reviews/tool-final.md"
+      }
+    ],
+    "run": "python facets.py examples/shelf.xml --start 1964 --end 1964 --unknown exclude --out run-1964",
+    "demo": "demo/README.md"
+  },
+  {
+    "slot": "P09",
+    "path": "chamber-arrows--48b7b984--p09",
+    "project_id": "20261202-48b7b984-P09",
+    "owner": "/root/p09",
+    "exploratory": false,
+    "registered_demand": false,
+    "v1_commit": "5754560de39499d832dcf0f36e2d5d7ddbc594a3",
+    "version": "V3",
+    "verified_commit": "8ebc428e45bcc229a00dde3631634c31b61f950e",
+    "reviews": [
+      {
+        "reviewer": "/root/review_visual",
+        "report": "reviews/visual-final.md"
+      }
+    ],
+    "run": "python3 -m http.server 18809 --bind 127.0.0.1",
+    "demo": "index.html"
+  },
+  {
+    "slot": "P10",
+    "path": "portrait-in-the-lift--48b7b984--p10",
+    "project_id": "20261202-48b7b984-P10",
+    "owner": "/root/p10",
+    "exploratory": false,
+    "registered_demand": false,
+    "v1_commit": "bc3edd7b57f5d613c8d2d706749de995443b630a",
+    "version": "V3",
+    "verified_commit": "7d2e4ffd4ff2692733852cd8500933a827d77258",
+    "reviews": [
+      {
+        "reviewer": "/root/review_visual",
+        "report": "reviews/visual-final.md"
+      }
+    ],
+    "run": "/usr/bin/python3 src/render.py --out ./rebuilt",
+    "demo": "film/three-nods.mp4"
+  },
+  {
+    "slot": "P11",
+    "path": "kiku-stitch-globe--48b7b984--p11",
+    "project_id": "20261202-48b7b984-P11",
+    "owner": "/root/p11",
+    "exploratory": false,
+    "registered_demand": false,
+    "v1_commit": "b83e25cd18b31fe22c3ae6a5bd0eb0ba2b53d611",
+    "version": "V4",
+    "verified_commit": "18dcf25b655e534a7be378db020c75b455a59dce",
+    "reviews": [
+      {
+        "reviewer": "/root/review_visual",
+        "report": "reviews/visual-v4-final.md"
+      }
+    ],
+    "run": "python -m http.server 8811 --bind 127.0.0.1",
+    "demo": "index.html"
+  },
+  {
+    "slot": "P12",
+    "path": "whistle-under-the-brush--48b7b984--p12",
+    "project_id": "20261202-48b7b984-P12",
+    "owner": "/root/p12",
+    "exploratory": false,
+    "registered_demand": false,
+    "v1_commit": "62aafc739499467e76f6a127b3a50be9bb74d269",
+    "version": "V3",
+    "verified_commit": "66e03197e81c91efb174083e5c92a4371b8ad124",
+    "reviews": [
+      {
+        "reviewer": "/root/review_visual",
+        "report": "reviews/visual-final.md"
+      }
+    ],
+    "run": "python tools/render.py && python tools/audit.py",
+    "demo": "audio/bridge.wav"
+  },
+  {
+    "slot": "P13",
+    "path": "descent-closure--48b7b984--p13",
+    "project_id": "20261202-48b7b984-P13",
+    "owner": "/root/p13",
+    "exploratory": false,
+    "registered_demand": false,
+    "v1_commit": "15e0cea2875fbe454b835250dd325a5ce5cb40a6",
+    "version": "V3",
+    "verified_commit": "b07611723e083d356e20b0f4de7e1298cdd5c596",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      }
+    ],
+    "run": "python3 descent.py analyze samples/weave.json",
+    "demo": "evidence/weave-certificate.json"
+  },
+  {
+    "slot": "P14",
+    "path": "torsion-chains--48b7b984--p14",
+    "project_id": "20261202-48b7b984-P14",
+    "owner": "/root/p14",
+    "exploratory": false,
+    "registered_demand": false,
+    "v1_commit": "e8577049b25672b20db33ccebd6f1c51f585b419",
+    "version": "V3",
+    "verified_commit": "5a5ff83cc57f0618caa06149a927abf4848731c7",
+    "reviews": [
+      {
+        "reviewer": "/root/p16",
+        "report": "reviews/tool-final.md"
+      }
+    ],
+    "run": "python3 -B chains.py examples/mixed-4-6.json",
+    "demo": "evidence/mixed-certificate.json"
+  },
+  {
+    "slot": "P15",
+    "path": "relay-memory--48b7b984--p15",
+    "project_id": "20261202-48b7b984-P15",
+    "owner": "/root/p15",
+    "exploratory": true,
+    "registered_demand": false,
+    "v1_commit": "e2ced7ad698daa08a6bf8c9df2c1687005378016",
+    "version": "V3",
+    "verified_commit": "681d6628dab27b2f0cc28fb83266d6b1edc49b76",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      },
+      {
+        "reviewer": "/root/review_method",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/review_replica",
+        "report": "reviews/replica-final.md"
+      }
+    ],
+    "run": "python -B relay.py inputs/nested.json out/demo",
+    "demo": "evidence/demo/loop.svg"
+  },
+  {
+    "slot": "P16",
+    "path": "string-obstacle--48b7b984--p16",
+    "project_id": "20261202-48b7b984-P16",
+    "owner": "/root/p16",
+    "exploratory": true,
+    "registered_demand": false,
+    "v1_commit": "64d4f4094815b0ce9dddb16e91e8cc5b050e26de",
+    "version": "V3",
+    "verified_commit": "3909097d63948f07e4c47202d0eab1592ff75025",
+    "reviews": [
+      {
+        "reviewer": "/root/review_alpha",
+        "report": "reviews/alpha-final.md"
+      },
+      {
+        "reviewer": "/root/review_method",
+        "report": "reviews/method-final.md"
+      },
+      {
+        "reviewer": "/root/review_replica",
+        "report": "reviews/replica-final.md"
+      }
+    ],
+    "run": "python3 -B string_lab.py examples/spike.json --oracle",
+    "demo": "evidence/profile.svg"
+  }
+]
