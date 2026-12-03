@@ -10,7 +10,7 @@ import tempfile
 
 import numpy as np
 
-from model import Condition, defaults, estimate, peaks, population, study
+from model import Condition, defaults, estimate, filter_check, peaks, population, study
 from report import observed_plot, study_plot
 
 TRIAL_COLUMNS = ('condition','partition','trial','method','fitted_rho','first_lag',
@@ -73,6 +73,18 @@ def run_study(args,out):
         print(f"{s['condition']['name']}: raw {r['raw']['recovery']:.1%}, fitted {r['fitted']['recovery']:.1%}, paired Δ 95% [{ci[0]:+.3f}, {ci[1]:+.3f}]")
 
 
+def numbers(column):
+    # Integer counter readings may have a baseline larger than binary64 can
+    # represent. Remove that origin exactly before any conversion to float.
+    try:
+        integers = [int(value) for value in column]
+    except ValueError:
+        return np.asarray(column,dtype=float)
+    offsets = [value-integers[0] for value in integers]
+    span = max(map(abs,offsets)) or 1
+    return np.array([value/span for value in offsets])
+
+
 def read_pair(path):
     dates,xx,yy=[],[],[]
     with path.open(newline='',encoding='utf-8-sig') as f:
@@ -81,8 +93,11 @@ def read_pair(path):
             raise ValueError('CSV needs x and y columns, and optional ISO date')
         for line,row in enumerate(reader,2):
             try:
-                xx.append(float(row['x']))
-                yy.append(float(row['y']))
+                for key,values in [('x',xx),('y',yy)]:
+                    value=row[key]
+                    if not value or not value.strip():
+                        raise ValueError('empty numeric field')
+                    values.append(value.strip())
                 if 'date' in reader.fieldnames:
                     dates.append(date.fromisoformat(row['date']))
             except (ValueError,TypeError) as err:
@@ -93,7 +108,7 @@ def read_pair(path):
         steps={(b-a).days for a,b in zip(dates,dates[1:])}
         if len(steps)!=1 or min(steps)<=0:
             raise ValueError('dates must increase at one constant interval')
-    return np.array(xx),np.array(yy)
+    return numbers(xx),numbers(yy)
 
 
 def inspect(args,out):
@@ -104,11 +119,19 @@ def inspect(args,out):
     fitted,curves=estimate(x,y,L)
     csv_rows(out/'ccf.csv',('lag','raw','fitted'),
              ((k,curves['raw'][k],curves['fitted'][k]) for k in range(L+1)))
-    stats={'input_sha256':hashlib.sha256(args.csv.read_bytes()).hexdigest(),'n':len(x),
+    diagnostic,acf=filter_check(x,fitted)
+    csv_rows(out/'input_acf.csv',('lag','raw_input_acf','fitted_input_residual_acf'),
+             ((k+1,u,v) for k,(u,v) in enumerate(zip(acf['raw'],acf['fitted']))))
+    stats={'input_filter_check':diagnostic,'input_sha256':hashlib.sha256(args.csv.read_bytes()).hexdigest(),'n':len(x),
            'max_lag':L,'common_pairs':len(x)-1-L,'fitted_rho':fitted,
            'top_abs_lags':{m:peaks(v).tolist() for m,v in curves.items()}}
     save_json(out/'summary.json',stats)
-    observed_plot(x,y,curves,L,out/'observed.png')
+    observed_plot(x,y,curves,L,diagnostic,acf,out/'observed.png')
+    test=diagnostic['ljung_box']['fitted']
+    if test['p_approx'] is None:
+        print('Input filter check unavailable:',test['unavailable_reason'])
+    else:
+        print(f"Input residual Ljung–Box Q({test['df']})={test['q']:.3f}, approximate p={test['p_approx']:.4g}")
     print(f"{len(x)} rows, fitted ρ {fitted:.4f}; top two raw / fitted lags = {stats['top_abs_lags']}")
 
 

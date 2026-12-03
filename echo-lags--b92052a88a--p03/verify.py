@@ -1,6 +1,5 @@
 """Run numerical, archived-result, CSV-input and end-to-end checks offline."""
 import csv
-import hashlib
 import json
 import math
 import os
@@ -10,9 +9,9 @@ import sys
 import tempfile
 
 import numpy as np
-from scipy.stats import pearsonr
+from scipy.stats import chi2, pearsonr
 
-from model import Condition, estimate, population
+from model import Condition, estimate, filter_check, population
 
 
 ROOT=Path(__file__).resolve().parent
@@ -53,6 +52,23 @@ def numerical():
     print('PASS: signed one-delay fixture, 33 independent correlations, affine invariance and oracle identity')
 
 
+def diagnostics():
+    x=np.random.default_rng(71).normal(size=91)
+    fit=.4
+    diag,acf=filter_check(x,fit)
+    z=x[1:]-fit*x[:-1]
+    centered=z-z.mean()
+    expected=np.correlate(centered,centered,mode='full')[len(z)-1:]
+    ref=expected[1:11]/expected[0]
+    np.testing.assert_allclose(acf['fitted'],ref,atol=1e-13)
+    q=sum(len(z)*(len(z)+2)*r*r/(len(z)-k) for k,r in enumerate(ref,1))
+    assert abs(diag['ljung_box']['fitted']['p_approx']-chi2.sf(q,9))<1e-13
+    for data,slope in [(x[:10],.4),(x,1.05)]:
+        zero=filter_check(data,slope)[0]['ljung_box']['fitted']
+        assert zero['p_approx'] is None and zero['unavailable_reason']
+    print('PASS: independent residual ACF and adjusted Ljung–Box reference, short/nonstationary bounds')
+
+
 def ledger():
     archived=ROOT/'results/study'
     summary=json.loads((archived/'summary.json').read_text())
@@ -79,11 +95,20 @@ def ledger():
 
 def main():
     numerical()
+    diagnostics()
     ledger()
     with tempfile.TemporaryDirectory() as d:
         tmp=Path(d)
         env=dict(os.environ,OPENBLAS_NUM_THREADS='1',MPLCONFIGDIR=str(tmp/'mpl'),
                  XDG_CACHE_HOME=str(tmp/'cache'),PYTHONDONTWRITEBYTECODE='1')
+        review=cmd(['experiments/review_checks.py'],env)
+        assert json.loads(review.stdout)==json.loads((ROOT/'results/v2-review-checks.json').read_text())
+        print('PASS: all three V1 reviewer unit controls and three integer origins through public CLI paths')
+        bench=cmd(['experiments/diagnostic_benchmark.py'],env)
+        assert bench.stdout==(ROOT/'results/v3-filter-benchmark.csv').read_text()
+        flags=read_csv(ROOT/'results/v3-filter-benchmark.csv')
+        assert [sum(int(v['flag_05']) for v in flags if v['model']==m) for m in ['AR1','AR2']]==[5,196]
+        print('PASS: replayed 400 input-filter diagnostic trials and per-model flag counts')
         p=cmd(['experiments/pilot.py'],env)
         assert p.stdout==(ROOT/'results/v0-pilot.csv').read_text()
         pilot=read_csv(ROOT/'results/v0-pilot.csv')
@@ -95,7 +120,7 @@ def main():
             assert (tmp/'rerun'/name).read_bytes()==(ROOT/'results/study'/name).read_bytes(),name
         print('PASS: full five-condition study reproduces every saved trial, threshold and lag profile')
         cmd(['echo_lags.py','inspect','--csv','examples/delaware.csv','--max-lag','8','--out',tmp/'river'],env)
-        for name in ['summary.json','ccf.csv']:
+        for name in ['summary.json','ccf.csv','input_acf.csv']:
             assert (tmp/'river'/name).read_bytes()==(ROOT/'results/river'/name).read_bytes()
         assert (tmp/'river/observed.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
         assert len(read_csv(ROOT/'examples/delaware.csv'))==91

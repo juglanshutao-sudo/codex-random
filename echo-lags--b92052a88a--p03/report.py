@@ -4,6 +4,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 
+from model import center_scale
+
 INK='#213144'
 TEAL='#06756b'
 OCHRE='#ac6023'
@@ -71,15 +73,15 @@ def study_plot(all_summaries,first_curves,path):
     finish(fig,path)
 
 
-def observed_plot(x,y,profiles,L,path):
-    fig,(ax,bx) = base(2,6.8)
-    fig.subplots_adjust(hspace=.55,top=.82,left=.13,right=.96)
+def observed_plot(x,y,profiles,L,diagnostic,acf,path):
+    fig,(ax,bx,cx) = base(3,9.4)
+    fig.subplots_adjust(hspace=.80,top=.86,left=.13,right=.96)
     fig.text(.13,.938,'Observed delay profile',fontsize=22,fontweight='bold',color=INK)
     fig.text(.13,.878,f'{len(x)} ordered pairs  ·  {len(x)-L-1} common response times per lag',
              fontsize=10,color=MUTED)
     for v,label,color in [(x,'input x',OCHRE),(y,'response y',TEAL)]:
-        scaled=v/np.max(np.abs(v))
-        ax.plot((scaled-scaled.mean())/scaled.std(),color=color,label=label,lw=1.4)
+        scaled=center_scale(v)
+        ax.plot(scaled/scaled.std(),color=color,label=label,lw=1.4)
     ax.set_ylabel('Standard deviations')
     ax.set_xlabel('Observation index')
     ax.legend(frameon=False,ncol=2)
@@ -89,4 +91,17 @@ def observed_plot(x,y,profiles,L,path):
     bx.legend(frameon=False)
     bx.set_ylabel('Pearson CCF')
     bx.set_xlabel('Input leads response by k sampling intervals')
+    k = np.arange(1,diagnostic['lags']+1)
+    cx.bar(k-.17,acf['raw'],width=.34,color=OCHRE,label='raw input')
+    cx.bar(k+.17,acf['fitted'],width=.34,color=TEAL,label='input residual')
+    cx.axhline(0,color=MUTED,lw=.8)
+    cx.set_xticks(k)
+    cx.set_ylabel('Input ACF')
+    cx.set_xlabel('Separation in sampling intervals')
+    test = diagnostic['ljung_box']['fitted']
+    detail = test['unavailable_reason']
+    if detail is None:
+        detail = f"Q({test['df']}) = {test['q']:.2f}, approx. p = {test['p_approx']:.3g}"
+    cx.set_title('Input filter check  ·  '+detail,loc='left',fontsize=11,color=INK)
+    cx.legend(frameon=False,ncol=2,fontsize=9)
     finish(fig,path)

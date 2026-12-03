@@ -5,7 +5,7 @@ from math import ceil, isfinite, sqrt
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 from scipy.signal import lfilter
-from scipy.stats import beta
+from scipy.stats import beta, chi2
 
 
 METHODS = ('raw', 'oracle', 'fitted')
@@ -50,6 +50,12 @@ class Condition:
         return self
 
 
+def response_units(c):
+    # Positive common scaling preserves every reported correlation and rank.
+    scale = max(abs(c.b1),abs(c.b2),c.noise)
+    return c.b1/scale,c.b2/scale,c.noise/scale
+
+
 def generate(c, rng, null=False):
     # Starting at the stationary marginal removes the need for a burn-in.
     u = rng.normal(scale=sqrt(1-c.rho*c.rho),size=c.n+c.lag2)
@@ -60,17 +66,25 @@ def generate(c, rng, null=False):
     if null:
         return x, disturbance
     first = c.lag2-c.lag1
-    y = c.b1*history[first:first+c.n] + c.b2*history[:c.n] + c.noise*disturbance
+    b1,b2,noise = response_units(c)
+    y = b1*history[first:first+c.n] + b2*history[:c.n] + noise*disturbance
     return x,y
 
 
 def center_scale(v):
     if not np.all(np.isfinite(v)):
         raise ValueError('series contains a missing or nonfinite number')
-    scale = np.max(np.abs(v))
+    # Subtract an observed anchor before scaling to preserve local differences.
+    # Opposite-sign extremes can overflow the subtraction; halving is exact
+    # for normal binary values and bounds this exceptional case.
+    with np.errstate(over='ignore'):
+        delta = v - v[0]
+    if not np.all(np.isfinite(delta)):
+        delta = 0.5*v - 0.5*v[0]
+    scale = np.max(np.abs(delta))
     if scale == 0:
         raise ValueError('a constant series has undefined correlation')
-    z = v/scale
+    z = delta/scale
     return z-z.mean()
 
 
@@ -104,6 +118,31 @@ def estimate(x,y,L,oracle=None):
     return fitted,{m:lag_scan(x,y,a,L) for m,a in filters.items()}
 
 
+def filter_check(x, fitted):
+    x = center_scale(x)
+    n = len(x)-1
+    lags = min(10,n//5)
+    stats,curves = {},{}
+    for method,values,df in [('raw',x[1:],lags),
+                             ('fitted',x[1:]-fitted*x[:-1],lags-1)]:
+        centered = values-values.mean()
+        energy = centered@centered
+        if energy==0:
+            raise ValueError('filter diagnostic requires nonconstant input')
+        acf = np.array([centered[k:]@centered[:-k]/energy for k in range(1,lags+1)])
+        q = float(n*(n+2)*sum(acf**2/(n-np.arange(1,lags+1))))
+        reason = None
+        if df==0:
+            reason = 'insufficient residual degrees of freedom'
+        elif method=='fitted' and abs(fitted)>=1:
+            reason = 'estimated input filter is nonstationary'
+        p = float(chi2.sf(q,df)) if reason is None else None
+        stats[method] = {'q':q,'df':df,'p_approx':p,'flag_05':p<.05 if p is not None else None,
+                         'unavailable_reason':reason}
+        curves[method] = acf
+    return {'observations':n,'lags':lags,'ljung_box':stats},curves
+
+
 def population(c,a):
     def gamma(k):
         r = c.rho
@@ -113,8 +152,9 @@ def population(c,a):
         def gamma(k):
             return 1-a*a if k == 0 else 0.
     vx = gamma(0)
-    vy = (c.b1**2+c.b2**2)*vx+2*c.b1*c.b2*gamma(c.lag2-c.lag1)+c.noise**2*(1+a*a)
-    return np.array([(c.b1*gamma(k-c.lag1)+c.b2*gamma(k-c.lag2))/sqrt(vx*vy)
+    b1,b2,noise = response_units(c)
+    vy = (b1*b1+b2*b2)*vx+2*b1*b2*gamma(c.lag2-c.lag1)+noise*noise*(1+a*a)
+    return np.array([(b1*gamma(k-c.lag1)+b2*gamma(k-c.lag2))/sqrt(vx*vy)
                      for k in range(c.max_lag+1)])
 
 
