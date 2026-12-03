@@ -29,7 +29,7 @@ def line_set(report, key, minimum=1):
     return set(values)
 
 
-def parse_file(record):
+def parse_file(record, parser=None):
     if not isinstance(record, dict):
         raise ReportError("file record must be an object")
     executed = line_set(record, "executed_lines", 0) - {0}
@@ -52,21 +52,42 @@ def parse_file(record):
     labels = set()
     measured = {}
     for key, values in raw.items():
-        if not key.isascii() or not key.isdigit() or str(int(key)) != key:
+        if (not key.isascii() or not key.isdigit() or len(key) > 12
+                or (len(key) > 1 and key.startswith("0"))):
             raise ReportError(f"invalid contexts line number {key!r}")
         if not isinstance(values, list) or not values or not all(isinstance(v, str) for v in values):
             raise ReportError(f"line {key} needs a nonempty array of context strings")
         labels.update(values)
         measured[int(key)] = set(values)
+    if parser is not None:
+        last_line = len(parser.text.splitlines())
+        if max(executed | missing | excluded | measured.keys(), default=0) > last_line:
+            raise ReportError("report refers to a line beyond the end of the pinned source file")
+        statements = parser.statements - excluded
+        covered = statements & executed
+        if (len(statements) != counts["num_statements"] or missing != statements - covered
+                or len(covered) != counts["covered_lines"]):
+            raise ReportError("source statement set disagrees with coverage.py report summary")
+        # coverage.py normalizes executed_lines, but contexts_by_lineno retains physical lines.
+        normalized = defaultdict(set)
+        physical_evidence = defaultdict(dict)
+        for physical, names in sorted(measured.items()):
+            logical = parser.first_line(physical)
+            normalized[logical].update(names)
+            if logical in statements:
+                physical_evidence[logical][physical] = sorted(names)
+        if normalized.keys() - {0} != executed:
+            raise ReportError("normalized context lines disagree with executed_lines")
+        return statements, excluded, {n: normalized[n] for n in covered}, labels, physical_evidence
     covered = executed - excluded
     if counts["num_statements"] == 0:
         covered = set()
     if len(covered) != counts["covered_lines"] or set(measured) - executed - excluded - {0}:
         raise ReportError("physical context lines differ from reportable statements; "
-                          "source-based line mapping is required")
+                          "supply --source-root and its capture-time source lock")
     if covered - measured.keys():
         raise ReportError(f"covered lines without witnesses: {sorted(covered - measured.keys())}")
-    return covered | missing, excluded, {n: measured[n] for n in covered}, labels
+    return covered | missing, excluded, {n: measured[n] for n in covered}, labels, {}
 
 
 @dataclass
@@ -75,6 +96,7 @@ class FileEvidence:
     excluded: set
     reports: list = field(default_factory=list)
     witnesses: dict = field(default_factory=lambda: defaultdict(lambda: defaultdict(list)))
+    physical: dict = field(default_factory=lambda: defaultdict(dict))
 
 
 @dataclass
@@ -84,7 +106,7 @@ class Inputs:
     reports: list = field(default_factory=list)
 
 
-def read_inputs(paths):
+def read_inputs(paths, mapper=None):
     data = Inputs()
     for index, path in enumerate(paths, 1):
         report_id = f"R{index}"
@@ -101,11 +123,18 @@ def read_inputs(paths):
                 raise ReportError("files must be an object")
             data.reports.append({"id": report_id, "path": str(path), "version": meta.get("version"),
                                  "sha256": hashlib.sha256(content).hexdigest()})
+            checksums = {}
+            if mapper is not None:
+                info = data.reports[-1]
+                checksums = mapper.evidence(info["sha256"], info["version"], files)
+                info["source_lock_sha256"] = mapper.lock_digest
+                info["source_sha256"] = checksums
             for filename, record in files.items():
                 if not filename:
                     raise ReportError("empty source filename")
                 try:
-                    statements, excluded, witnesses, labels = parse_file(record)
+                    parser = mapper.parser(filename, checksums[filename]) if mapper is not None else None
+                    statements, excluded, witnesses, labels, physical = parse_file(record, parser)
                 except ReportError as exc:
                     raise ReportError(f"{filename!r}: {exc}") from exc
                 data.labels.update(labels)
@@ -114,6 +143,8 @@ def read_inputs(paths):
                     raise ReportError(f"{filename!r}: incompatible statement or exclusion sets; "
                                       "use reports from the same revision and configuration")
                 entry.reports.append(report_id)
+                for n, raw in physical.items():
+                    entry.physical[n][report_id] = raw
                 for n, line_labels in witnesses.items():
                     for label in line_labels:
                         entry.witnesses[n][label].append(report_id)
@@ -157,7 +188,10 @@ def impact(data, selected):
             remaining = {ctx: witnesses[ctx] for ctx in sorted(witnesses.keys() - selected)}
             state = "surviving" if remaining else "lost" if removed else "never"
             counts[state] += 1
-            lines.append({"line": n, "state": state, "removed": removed, "remaining": remaining})
+            row = {"line": n, "state": state, "removed": removed, "remaining": remaining}
+            if n in file.physical:
+                row["physical_contexts"] = file.physical[n]
+            lines.append(row)
         for state, count in counts.items():
             totals[state] += count
         files[name] = {"measured_in": file.reports,
