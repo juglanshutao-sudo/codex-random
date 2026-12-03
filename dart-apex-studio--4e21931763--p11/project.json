@@ -4,7 +4,7 @@
   "title": "省道搬家",
   "category": "D",
   "core_mechanism": "围绕胸点转省；绕缝止点合省后修顺净边，按折向展开真实省口，核验两腿重合及实尺寸输出。",
-  "status": "v3_ready_for_independent_recheck",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "纸样",
@@ -14,5 +14,6 @@
   ],
   "run": "python -m http.server 8011",
   "demo": "index.html",
-  "review": "evidence/review.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "67348c5d3355e3cd8ae527ea316c170d5538db5a"
 }

@@ -4,7 +4,7 @@
   "title": "黑白转色谱",
   "category": "A",
   "core_mechanism": "三枚纸盘用共同暗半周与六圈原创断弧组成节奏，定点取样把每环的黑白写成可正反逐格阅读的谱。",
-  "status": "V3 作者验证完成，待原独立评审复验",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "纸上光学",
@@ -15,5 +15,6 @@
   ],
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "evidence/acceptance.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "94462042183815bee84a5257495810099e6f5cac"
 }

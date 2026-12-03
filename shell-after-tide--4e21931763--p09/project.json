@@ -4,7 +4,7 @@
   "title": "退潮换壳局",
   "category": "B",
   "core_mechanism": "有限调位下在两池传递带身份的空壳，前一只蟹释放的旧壳决定下一只蟹是否搬家。",
-  "status": "V3 已完成作者验收，待独立复验",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "离线网页游戏",
@@ -16,5 +16,6 @@
   ],
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "evidence/acceptance.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "a744b019e1c511ce426bdecaa2e786df1ad55f03"
 }

@@ -4,7 +4,7 @@
   "title": "一条断面的流量",
   "category": "C",
   "core_mechanism": "逐垂线中断面归算、可打印站号流量图、配对版本的相邻分区与有符号流量差归因",
-  "status": "v3-awaiting-independent-recheck",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "水文",
@@ -15,5 +15,6 @@
   ],
   "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
   "demo": "evidence/deer-creek/section.svg",
-  "review": "evidence/rounds.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "ff7c532e49c0aa42a46444595af64c431d85aa77"
 }

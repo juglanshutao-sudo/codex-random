@@ -1,5 +1,7 @@
 # 退潮换壳局
 
+[本版交付状态与独立复验记录](RELEASE.md)
+
 两处潮池各漂来一只空壳。队首寄居蟹试穿，合适就搬家，把旧壳交给队友。一局只有两次调队机会。玩家可以从潮表提前看见三潮的壳宽，为下一次交接留出位置。
 
 [开始游戏](index.html) · [玩法与复现记录](evidence/acceptance.md) · [桌面截图](evidence/desktop.png) · [手机截图](evidence/mobile.png)

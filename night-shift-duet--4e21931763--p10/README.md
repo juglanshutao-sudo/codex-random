@@ -1,5 +1,7 @@
 # 夜班的两台打字机
 
+[本版交付状态与独立复验记录](RELEASE.md)
+
 [播放全曲 · MP3 · 1 分 18 秒](recording/night-shift.mp3)　[下载单声道 PCM 母带](recording/night-shift.wav)
 
 [打开对照播放器](index.html)　[下载单文件匿名试听单 K17](K17.html)

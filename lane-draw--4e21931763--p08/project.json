@@ -4,7 +4,7 @@
   "title": "泳池排道簿",
   "category": "C",
   "core_mechanism": "按距离循环编组、中心向外分道、冻结同分抽签及追踪退赛修订",
-  "status": "V3 ready for independent recheck",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "游泳",
@@ -14,7 +14,8 @@
     "竞技体育",
     "CSV"
   ],
-  "run": "python lane_draw.py --help",
+  "run": "python -B lane_draw.py audit data/history/r1.json data/history/r2.json data/history/r3.json data/history/r4.json --entries data/club.csv --lots data/club-lots.json",
   "demo": "demo/revision/index.html",
-  "review": "evidence/rounds.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "4a1ce662a7d899784eeb2d5dd079432f3672fe68"
 }

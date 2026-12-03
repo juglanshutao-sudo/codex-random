@@ -4,7 +4,7 @@
   "title": "夜班的两台打字机",
   "category": "A",
   "core_mechanism": "互补文字重音在同一单声道中交错，通过格长与音区距离展开两条音流，再以同拍同音署名。",
-  "status": "V1 已通过独立技术验收；V2/V3 已完成作者实测，待独立复验及真人盲听",
+  "status": "成品及技术独立复验通过，真人听感待测",
   "version": "V3",
   "keywords": [
     "单声道",
@@ -16,5 +16,6 @@
   ],
   "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "REVIEW.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "db082987a3fada541271789b1ec775afda6fb428"
 }

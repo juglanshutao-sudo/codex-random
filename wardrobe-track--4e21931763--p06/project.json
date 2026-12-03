@@ -4,7 +4,7 @@
   "title": "后台换装工作单",
   "category": "C",
   "core_mechanism": "按时钟回放演员穿脱和衣物流转，再将能走到的任务接成路径，用二分图匹配求最少服装工和同等大小的冲突凭证。",
-  "status": "awaiting_independent_recheck",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "剧场",
@@ -17,5 +17,6 @@
   ],
   "run": "python -B wardrobe.py reopen demo/closed-handoff.json",
   "demo": "demo/closed-amendments.html",
-  "review": "evidence/review.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "f085bda27fa232857cc618fca5bf23f166d3b3eb"
 }

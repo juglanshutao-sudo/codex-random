@@ -4,7 +4,7 @@
   "title": "末班车从书里开过",
   "category": "A",
   "core_mechanism": "两条等距侧褶展开六张纸景，三个偏置视孔沿各自透视光路露出不同人物与远墙尾句。",
-  "status": "V3 已实现，待独立复验",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "隧道书",
@@ -16,5 +16,6 @@
   ],
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "evidence/acceptance.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "4ee7510bb3ec8c27c052fb0f21e8299552a9efd6"
 }

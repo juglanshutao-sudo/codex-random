@@ -16,9 +16,9 @@ PREVIEWS = {
     'P01': 'evidence/desktop.png', 'P03': 'evidence/centers.png',
     'P04': 'evidence/desktop.png', 'P05': 'evidence/hand-plate.png',
     'P06': 'evidence/handoff-print.png', 'P07': 'evidence/desktop.png',
-    'P08': 'evidence/desktop.png', 'P09': 'evidence/desktop.png',
-    'P11': 'evidence/shoulder.png', 'P12': 'evidence/three-windows.jpg',
-    'P14': 'evidence/desktop.png', 'P15': 'evidence/print.png',
+    'P08': 'evidence/revision-desktop.png', 'P09': 'evidence/debrief.png',
+    'P11': 'evidence/v3/shoulder.png', 'P12': 'evidence/three-windows.jpg',
+    'P14': 'evidence/strategy.png', 'P15': 'evidence/print.png',
 }
 
 
@@ -62,6 +62,9 @@ def build():
             framing = 'preview screen' if preview.stem in {'desktop', 'shoulder'} else 'preview'
             media = (f'<a class="{framing}" href="{link(preview)}" aria-label="查看{escape(p["title"])}原图">'
                      f'<img src="{link(preview)}" alt="{escape(p["title"])}作品图版" loading="lazy"></a>')
+        elif slot == 'P10':
+            sound = folder / 'recording' / 'night-shift.mp3'
+            media = f'<audio controls preload="none" aria-label="播放三幕原曲" src="{link(sound)}"></audio>'
         elif demo.suffix.lower() in {'.mp3', '.wav', '.flac'}:
             media = f'<audio controls preload="none" src="{link(demo)}"></audio>'
         elif slot == 'P02' and demo.suffix.lower() == '.json':

@@ -1,6 +1,6 @@
 {
   "batch_id": "20261202-4e21931763",
-  "observed_at": "2026-12-03T11:30:34.522810+00:00",
+  "observed_at": "2026-12-03T11:48:12.421717+00:00",
   "projects": [
     {
       "slot": "P01",
@@ -20,10 +20,12 @@
       "run": "python lastbed.py data/effort.csv data/fossils.csv",
       "demo": "demo.html",
       "written_review_files": [
+        "reviews/P01/README.md",
         "reviews/P01/method-final.md",
         "reviews/P01/method.md",
         "reviews/P01/repro-final.md",
         "reviews/P01/repro.md",
+        "reviews/P01/sources-final.md",
         "reviews/P01/sources.md",
         "reviews/P01/visual.md"
       ]
@@ -46,10 +48,12 @@
       "run": "python -B wom.py compare",
       "demo": "examples/replay.json",
       "written_review_files": [
+        "reviews/P02/README.md",
         "reviews/P02/method-final.md",
         "reviews/P02/method.md",
         "reviews/P02/repro-final.md",
         "reviews/P02/repro.md",
+        "reviews/P02/sources-final.md",
         "reviews/P02/sources.md"
       ]
     },
@@ -71,10 +75,12 @@
       "run": "python experiment.py case --out /tmp/fringe-example",
       "demo": "evidence/centers.png",
       "written_review_files": [
+        "reviews/P03/README.md",
         "reviews/P03/method-final.md",
         "reviews/P03/method.md",
         "reviews/P03/repro-final.md",
         "reviews/P03/repro.md",
+        "reviews/P03/sources-final.md",
         "reviews/P03/sources.md",
         "reviews/P03/visual.md"
       ]
@@ -97,10 +103,12 @@
       "run": "python drum.py examples/counterflow.json",
       "demo": "demo.html",
       "written_review_files": [
+        "reviews/P04/README.md",
         "reviews/P04/method-final.md",
         "reviews/P04/method.md",
         "reviews/P04/repro-final.md",
         "reviews/P04/repro.md",
+        "reviews/P04/sources-final.md",
         "reviews/P04/sources.md",
         "reviews/P04/visual.md"
       ]
@@ -123,6 +131,8 @@
       "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
       "demo": "evidence/deer-creek/section.svg",
       "written_review_files": [
+        "reviews/P05/README.md",
+        "reviews/P05/final.md",
         "reviews/P05/product.md",
         "reviews/P05/visual.md"
       ]
@@ -145,6 +155,8 @@
       "run": "python -B wardrobe.py reopen demo/closed-handoff.json",
       "demo": "demo/closed-amendments.html",
       "written_review_files": [
+        "reviews/P06/README.md",
+        "reviews/P06/final.md",
         "reviews/P06/product.md",
         "reviews/P06/visual.md"
       ]
@@ -167,6 +179,8 @@
       "run": "node cli.js import data/dtu-meta.json data/dtu-readings.csv /tmp/p07-dtu",
       "demo": "demo.html",
       "written_review_files": [
+        "reviews/P07/README.md",
+        "reviews/P07/final.md",
         "reviews/P07/product.md",
         "reviews/P07/visual.md"
       ]
@@ -189,6 +203,8 @@
       "run": "python lane_draw.py --help",
       "demo": "demo/revision/index.html",
       "written_review_files": [
+        "reviews/P08/README.md",
+        "reviews/P08/final.md",
         "reviews/P08/product.md",
         "reviews/P08/visual.md"
       ]
@@ -211,6 +227,8 @@
       "run": "python -m http.server 8000 --bind 127.0.0.1",
       "demo": "index.html",
       "written_review_files": [
+        "reviews/P09/README.md",
+        "reviews/P09/final.md",
         "reviews/P09/product.md",
         "reviews/P09/visual.md"
       ]
@@ -221,14 +239,20 @@
       "path": "night-shift-duet--4e21931763--p10",
       "snapshots": [
         {
+          "commit": "db082987a3fada541271789b1ec775afda6fb428",
+          "stage": "V3"
+        },
+        {
           "commit": "9c95dd4d995763bc62810b8ee0316ab445050ee4",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "V1 完整实现，待独立审查",
-      "run": "python3 render.py --out /tmp/night-shift-edition && python3 verify.py --root /tmp/night-shift-edition",
-      "demo": "recording/night-shift.mp3",
+      "local_frozen_status": "V1 已通过独立技术验收；V2/V3 已完成作者实测，待独立复验及真人盲听",
+      "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+      "demo": "index.html",
       "written_review_files": [
+        "reviews/P10/README.md",
+        "reviews/P10/final.md",
         "reviews/P10/listening.md",
         "reviews/P10/product.md"
       ]
@@ -239,14 +263,20 @@
       "path": "dart-apex-studio--4e21931763--p11",
       "snapshots": [
         {
+          "commit": "67348c5d3355e3cd8ae527ea316c170d5538db5a",
+          "stage": "V3"
+        },
+        {
           "commit": "bfdc2c2d5dd88d9e594cba3fca2dec283533c1fe",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "v1_ready_for_independent_review",
+      "local_frozen_status": "v3_ready_for_independent_recheck",
       "run": "python -m http.server 8011",
       "demo": "index.html",
       "written_review_files": [
+        "reviews/P11/README.md",
+        "reviews/P11/final.md",
         "reviews/P11/product.md",
         "reviews/P11/visual.md"
       ]
@@ -257,14 +287,20 @@
       "path": "last-train-peepshow--4e21931763--p12",
       "snapshots": [
         {
+          "commit": "4ee7510bb3ec8c27c052fb0f21e8299552a9efd6",
+          "stage": "V3"
+        },
+        {
           "commit": "3a0975c7cd092d9c3cfe9ff3f39f656d68781af7",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "V1 待独立评审",
+      "local_frozen_status": "V3 已实现，待独立复验",
       "run": "python -m http.server 8000 --bind 127.0.0.1",
       "demo": "index.html",
       "written_review_files": [
+        "reviews/P12/README.md",
+        "reviews/P12/final.md",
         "reviews/P12/product.md",
         "reviews/P12/visual.md"
       ]
@@ -275,14 +311,20 @@
       "path": "port-duet--4e21931763--p13",
       "snapshots": [
         {
+          "commit": "7a8db68df3c9ea6a328382f5aacadd2f46b9115d",
+          "stage": "V3"
+        },
+        {
           "commit": "32d9d856cf2b4fda26db0328932a38e3ae825776",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "V1 ready for independent review",
+      "local_frozen_status": "V3 ready for independent recheck",
       "run": "python -B duet.py run examples/arithmetic.rules.json examples/join.net.json --steps",
       "demo": "evidence/demo.txt",
       "written_review_files": [
+        "reviews/P13/README.md",
+        "reviews/P13/final.md",
         "reviews/P13/product.md"
       ]
     },
@@ -292,14 +334,20 @@
       "path": "triangle-toll--4e21931763--p14",
       "snapshots": [
         {
+          "commit": "58dcb914c767f96279f66d0100d3e7444b0f62fd",
+          "stage": "V3"
+        },
+        {
           "commit": "47868ca20cf927d2da036ebcc7963d457c5597f7",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "V1 ready for independent review",
+      "local_frozen_status": "V3 ready for independent recheck",
       "run": "python3 -m http.server 8000 --bind 127.0.0.1",
       "demo": "index.html",
       "written_review_files": [
+        "reviews/P14/README.md",
+        "reviews/P14/final.md",
         "reviews/P14/product.md",
         "reviews/P14/visual.md"
       ]
@@ -310,14 +358,20 @@
       "path": "inkphase-discs--4e21931763--p15",
       "snapshots": [
         {
+          "commit": "94462042183815bee84a5257495810099e6f5cac",
+          "stage": "V3"
+        },
+        {
           "commit": "baf20131cffe749bec3e32df1b91a8180a86e888",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "V1 待独立评审",
+      "local_frozen_status": "V3 作者验证完成，待原独立评审复验",
       "run": "python -m http.server 8000 --bind 127.0.0.1",
       "demo": "index.html",
       "written_review_files": [
+        "reviews/P15/README.md",
+        "reviews/P15/final.md",
         "reviews/P15/product.md",
         "reviews/P15/visual.md"
       ]
@@ -328,14 +382,20 @@
       "path": "descent-seal--4e21931763--p16",
       "snapshots": [
         {
+          "commit": "7ff40f8c5b1bcc568102f60337462ed245e7176c",
+          "stage": "V3"
+        },
+        {
           "commit": "d294c092f7c84d76cd906f18adad323a9905d81f",
           "stage": "V1"
         }
       ],
-      "local_frozen_status": "V1 ready for independent review",
+      "local_frozen_status": "V3 implemented; awaiting independent retest",
       "run": "python3 -B seal.py check examples/relay.json",
-      "demo": "evidence/demo.txt",
+      "demo": "evidence/v3.txt",
       "written_review_files": [
+        "reviews/P16/README.md",
+        "reviews/P16/final.md",
         "reviews/P16/product.md"
       ]
     }

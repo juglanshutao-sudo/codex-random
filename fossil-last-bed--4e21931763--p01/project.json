@@ -4,10 +4,17 @@
   "title": "最后一层化石",
   "category": "F",
   "core_mechanism": "把分层采集努力积成连续坐标，用最高次序统计量反演局部消失上界，测量错设保存率、接近零努力与窗口删失的影响。",
-  "status": "awaiting_independent_retest",
+  "status": "独立复验通过",
   "version": "V3",
-  "keywords": ["古生物","地层","灭绝","分层采集","覆盖率"],
+  "keywords": [
+    "古生物",
+    "地层",
+    "灭绝",
+    "分层采集",
+    "覆盖率"
+  ],
   "run": "python lastbed.py data/effort.csv data/fossils.csv",
   "demo": "demo.html",
-  "review": "notes/review.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "fba26b2fb24bbf31e3d1df4b1e01cb8b3c11e5bf"
 }

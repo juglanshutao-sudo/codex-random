@@ -4,7 +4,7 @@
   "title": "端口二重奏",
   "category": "G",
   "core_mechanism": "可定义规则的线性交互网，按主端口活动对重接开放边界并保留闭环，多调度归约及逐步回放",
-  "status": "V3 ready for independent recheck",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "交互网",
@@ -17,5 +17,6 @@
   ],
   "run": "python -B duet.py run examples/arithmetic.rules.json examples/join.net.json --steps",
   "demo": "evidence/demo.txt",
-  "review": "REVIEW.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "7a8db68df3c9ea6a328382f5aacadd2f46b9115d"
 }

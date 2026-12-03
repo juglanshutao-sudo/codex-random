@@ -4,7 +4,7 @@
   "title": "磁鼓的下一扇窗",
   "category": "G",
   "core_mechanism": "磁鼓指令布局逐拍重放与精确枚举，比较已知频数最优和未知频数的最小最坏后悔",
-  "status": "awaiting_independent_final_review",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "磁鼓存储",
@@ -15,5 +15,6 @@
   ],
   "run": "python drum.py examples/counterflow.json",
   "demo": "demo.html",
-  "review": "reviews/README.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "d24ef171c830ee274c2e4c47b7d8296901c9ad2f"
 }

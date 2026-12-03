@@ -1,5 +1,7 @@
 # 后台换装工作单 · Wardrobe Track
 
+[本版交付状态与独立复验记录](RELEASE.md)
+
 服装主管把联排定下的换装时钟、造型和侧台路径写入表格。命令行先核对演员和衣件能否到位，再为每位服装工编排从开场到谢幕的岗位单，并给出最低人手。演示《The Last Ferry》有 12 个提示、14 项岗位职责、3 名演员、9 件衣物；一次通道封闭就把所需人数从 3 人增加到 4 人。
 
 [打开个人工作单](demo/dresser-sheets.html) · [打印 A4 三页](demo/dresser-sheets.pdf) · [查看两次联排差异](evidence/passage-diff.txt)

@@ -1,0 +1,5 @@
+update {'pred': 'n'} verdict proved exit 0
+update n verdict unproved exit 1
+update 0 verdict proved exit 0
+reset-to-zero: 0,1,2,17,99999 all return with fuel <= 1; direct proof follows by exhausting zero/positive branches
+Incomplete closure, altered certificate and bounded budget correctly distinct.

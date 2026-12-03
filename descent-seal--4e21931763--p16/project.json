@@ -4,7 +4,7 @@
   "title": "递降印契",
   "category": "G",
   "core_mechanism": "从自然数程序提取大小变化图，按非空调用路径饱和，复合幂等自环并核对严格对角元，独立稀疏弧重放完整性",
-  "status": "V3 implemented; awaiting independent retest",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "终止性",
@@ -16,5 +16,6 @@
   ],
   "run": "python3 -B seal.py check examples/relay.json",
   "demo": "evidence/v3.txt",
-  "review": "REVIEW.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "7ff40f8c5b1bcc568102f60337462ed245e7176c"
 }

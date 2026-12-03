@@ -4,7 +4,7 @@
   "title": "气密试验归算台",
   "category": "C",
   "core_mechanism": "对多点鼓风门建筑有符号压差扣基线，在对数域拟合包络风量幂律，并重算逐点残差、剔除影响和同条件改造前后差。",
-  "status": "awaiting_independent_recheck",
+  "status": "独立复验通过",
   "version": "V3",
   "keywords": [
     "建筑气密性",
@@ -16,5 +16,6 @@
   ],
   "run": "node cli.js import data/dtu-meta.json data/dtu-readings.csv /tmp/p07-dtu",
   "demo": "demo.html",
-  "review": "notes/review.md"
+  "review": "RELEASE.md",
+  "reviewed_commit": "ccffb70af8e073c391d57d624577d349326cc68e"
 }
