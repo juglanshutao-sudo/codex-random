@@ -1,17 +1,18 @@
 """Offline composer for polytempo canons. Run python canon.py --help."""
 import argparse
 import csv
+from contextlib import contextmanager
 import hashlib
 import io
 import json
 from pathlib import Path
-import sys
 import tempfile
 import wave
 
 from audition import RATE, TAIL, write_wav
 from composition import Score
 from smf import decode, encode
+from rehearsal import write_rehearsal
 
 
 def read_score(path):
@@ -106,14 +107,21 @@ def report(directory, score, perf):
     return result
 
 
-def render(src, out):
-    data, score = read_score(src)
+@contextmanager
+def new_directory(out):
     if out.exists() or out.is_symlink():
         raise ValueError("output already exists; choose a new take directory")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent, prefix=".canon-") as tmp:
         stage = Path(tmp) / "take"
         stage.mkdir()
+        yield stage
+        stage.rename(out)
+
+
+def render(src, out):
+    data, score = read_score(src)
+    with new_directory(out) as stage:
         (stage / "score.json").write_text(json_text(data), encoding="utf8")
         midi = stage / "performance.mid"
         midi.write_bytes(encode(score))
@@ -123,16 +131,29 @@ def render(src, out):
         write_wav(stage / "audition.wav", perf)
         result = report(stage, score, perf)
         (stage / "check.json").write_text(json_text(result), encoding="utf8")
-        stage.rename(out)
     return result
 
 
-def verify(directory):
+def open_verified(directory):
     _, score = read_score(directory / "score.json")
     perf = decode((directory / "performance.mid").read_bytes())
     result = report(directory, score, perf)
     if result != json.loads((directory / "check.json").read_text(encoding="utf8")):
         raise ValueError("take differs from its saved check.json")
+    return score, perf, result
+
+
+def verify(directory):
+    return open_verified(directory)[2]
+
+
+def rehearse(args):
+    score, perf, proof = open_verified(args.take)
+    with new_directory(args.out) as stage:
+        result = write_rehearsal(stage, score, perf, args.anchor, args.before, args.after)
+        result["source_midi_sha256"] = proof["sha256"]["performance.mid"]
+        result["sha256"] = {p.name: digest(p) for p in sorted(stage.iterdir())}
+        (stage / "rehearsal.json").write_text(json_text(result), encoding="utf8")
     return result
 
 
@@ -144,9 +165,20 @@ def main():
     r.add_argument("out", type=Path)
     v = sub.add_parser("verify", help="reopen a take and compare its MIDI timing and saved files")
     v.add_argument("take", type=Path)
+    h = sub.add_parser("rehearse", help="export aligned solo and ensemble WAVs from a verified take")
+    h.add_argument("take", type=Path)
+    h.add_argument("out", type=Path, help="new rehearsal directory")
+    h.add_argument("--anchor", type=int, help="one-based anchor number; omit for the full piece")
+    h.add_argument("--before", type=float, help="seconds before selected anchor (default 1.25)")
+    h.add_argument("--after", type=float, help="seconds after selected anchor (default 1.5)")
     args = parser.parse_args()
     try:
-        result = render(args.score, args.out) if args.action == "render" else verify(args.take)
+        if args.action == "render":
+            result = render(args.score, args.out)
+        elif args.action == "rehearse":
+            result = rehearse(args)
+        else:
+            result = verify(args.take)
     except (ValueError, OSError, EOFError, wave.Error, RecursionError) as e:
         parser.exit(2, f"canon: {e}\n")
     print(json_text(result), end="")

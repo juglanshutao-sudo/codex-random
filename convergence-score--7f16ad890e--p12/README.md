@@ -22,6 +22,21 @@ python canon.py verify my-take
 2. 执行 `python canon.py render variation.json later-A`，对照试听两个录音。A 以前的乐句拉长，A 到 B 的乐句相应缩短，B 仍在 8.2828125 秒。
 3. 打开 `later-A/events.tsv`，按 `marker` 找出 A 的三条记录。每条的 `on_tick` 应是 8400。将 `later-A/score.json` 在新会话中另存为输入，即可继续修改。完整举证和负例见 [工作流程实测](evidence/v1-workflow.txt)。
 
+## 排练一个汇合点
+
+已有 take 可以直接拆出同一时间轴上的合奏与各声部独奏，分别用普通播放器试听。用 `--anchor` 选择从 1 起算的汇合点；不填时导出整首，各文件从作品零点起算。
+
+```sh
+python canon.py rehearse demo practice-A --anchor 1 --before 1.25 --after 1.5
+python canon.py rehearse demo practice-all
+```
+
+《渡口》A 点的 2.75 秒排练片段可直接打开。先听拨弦进入 A 音前的短句，再听玻璃音演奏同一句，最后听合奏。两个独奏在不同时间到达前一音，但都在片段内 1.25 秒到达 A 音。[拨弦独奏](rehearsal-A/part-02-Wire.wav) · [玻璃音独奏](rehearsal-A/part-01-Glass.wav) · [低音独奏](rehearsal-A/part-03-Reed.wav) · [合奏](rehearsal-A/ensemble.wav)
+
+[汇合前后读数](rehearsal-A/approach.tsv) 取主题中锚点前一音、锚点音和后一音，逐个对照各声部。A 前一个音最早与最晚的起音相差 564.583 毫秒，A 处为 0 毫秒，下一音又分开 651.563 毫秒。`from_anchor_ms` 给出相对锚点的有符号时差，`attack_inside_audio` 表明相应起音是否落在当前片段。锚点贴近曲首或结尾时，窗口裁至作品范围，实际帧位置在 [排练清单](rehearsal-A/rehearsal.json)。
+
+排练命令先校验 take，再从 MIDI 声部生成音轨。各轨共用峰值增益、声像和裁切窗口，能够在 DAW 中从同一零点叠放。切口处保留已经开始的音与尾音，播放头位于响音中间时会从这个位置直接响起。不同排练窗口可使用不同增益。内置合成器提供三种音色，各轨为 16-bit PCM，合成波形逐轨量化后相加会有微小舍入差。[分轨、改曲线和重开实测](evidence/v3-rehearsal.txt)
+
 ## 写自己的主题
 
 所有声部共享一个单音主题，可有休止和重复音。拍的单位是四分音符，时刻从作品零点起算。以下字段在 [完整输入样例](examples/crossing.json) 中均有示范。
@@ -54,6 +69,8 @@ python canon.py verify my-take
 ```sh
 python evidence/v0_probe.py
 python evidence/v1_workflow.py
+python evidence/v2_precision.py
+python evidence/v3_rehearsal.py
 java evidence/ReadMidi.java demo/performance.mid
 ```
 
