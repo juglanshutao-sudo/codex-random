@@ -38,6 +38,15 @@ with ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=str(ROOT
         csv_rows=list(csv.DictReader(io.StringIO(data)))
         assert len(csv_rows)==57 and sum(bool(row["reason"]) for row in csv_rows)==8
         assert any(":" in row["web_neighbors_id:gap_mm"] for row in csv_rows)
+        page.locator('#plot [data-n="1"]').click()
+        assert not page.locator("#only").is_checked()
+        assert page.locator('#rows tr[data-active="true"] button').inner_text() == "F001"
+        page.locator("#prev").click()
+        assert page.locator('#rows tr[data-active="true"] button').inner_text() == "F057"
+        page.locator("#next").click()
+        assert page.locator("#selected").inner_text().startswith("F001")
+        page.locator("#only").check()
+        assert page.locator('#rows tr[data-active="true"] button').inner_text() == "F044"
         page.locator("#settings").click()
         page.locator("[name=thicknesses]").fill("0.25,0.25")
         page.get_by_role("button",name="应用并重算").click()

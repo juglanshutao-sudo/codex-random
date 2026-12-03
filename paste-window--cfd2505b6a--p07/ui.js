@@ -73,15 +73,25 @@ function render() {
   $("detail").innerHTML='<dl>'+fields.map(([k,v])=>"<dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd>").join("")+'</dl><span class="status '+(row.reasons.length?"":"pass")+'">'+(row.reasons.join("、")||"符合门槛")+'</span>';
   $("description").textContent="面积比 ≥ "+options.area+"　宽厚比 ≥ "+options.aspect+"　桥宽 ≥ "+options.web+" mm";
   const rows=displayed();
+  $("prev").disabled = rows.length < 2;
+  $("next").disabled = rows.length < 2;
   $("rows").innerHTML=rows.map(r=>{
     const p=report.flashes[r.n-1];
     return '<tr data-active="'+(p.n===selected)+'"><td><button data-n="'+p.n+'">'+flashId(p.n)+'</button> '+esc(p.component)+'</td><td>'+xy(p)+'</td><td>D'+p.id+' · '+names[p.shape]+'</td><td>'+fmt(r.ar,5)+'</td><td>'+fmt(r.wr,5)+'</td><td>'+(r.reasons.join("、")||"符合门槛")+'</td><td>'+p.line+'</td></tr>';
   }).join("")||'<tr><td colspan="7" class="empty">此厚度下没有待复核开口。取消筛选可查看全部坐标。</td></tr>';
   draw();
 }
-function select(n){if(report && n>=1 && n<=report.flashes.length){selected=n;render();}}
+function select(n) {
+  if (!report || n < 1 || n > report.flashes.length) return;
+  if ($("only").checked && !scenario().rows[n-1].reasons.length) {
+    $("only").checked = false;
+  }
+  selected = n;
+  render();
+}
 function move(delta){
-  const list=displayed().length?displayed():scenario().rows;
+  const list=displayed();
+  if (!list.length) return;
   const i=list.findIndex(r=>r.n===selected);
   select(list[(i+delta+list.length)%list.length].n);
 }

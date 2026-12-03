@@ -4,9 +4,16 @@
   "title": "钢网孔尺",
   "category": "C",
   "core_mechanism": "解析绝对坐标闪绘和孔径，按 A/(P·t) 与 w/t 比较候选厚度，按圆角轮廓间真距离测薄桥并定位源行",
-  "keywords": ["Gerber", "焊膏", "钢网", "面积比", "薄桥", "KiCad"],
-  "status": "V1 待独立评审",
-  "version": "1.0.0",
+  "keywords": [
+    "Gerber",
+    "焊膏",
+    "钢网",
+    "面积比",
+    "薄桥",
+    "KiCad"
+  ],
+  "status": "V2 修正待复验",
+  "version": "V2",
   "run": "python -m http.server 8077 --bind 127.0.0.1",
   "demo": "index.html"
 }
