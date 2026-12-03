@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P05",
+  "slot": "P05",
+  "title": "符号依赖下限",
+  "category": "C",
+  "core_mechanism": "从 ELF 版本需求索引确定消费符号提供者，按架构投影 Debian symbols，回放两份清单与两份快照，逐包追溯抬高下限的符号与构建约束。",
+  "status": "v1",
+  "version": "V1",
+  "demo": "evidence/v1/zlib.txt",
+  "run": "python3 floor.py compare fixtures/zlib/old.json fixtures/zlib/next.json",
+  "keywords": ["Debian", "dpkg-shlibdeps", "symbols", "ELF", "架构", "依赖下限"]
+}

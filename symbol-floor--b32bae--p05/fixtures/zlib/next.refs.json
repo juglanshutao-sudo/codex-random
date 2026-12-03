@@ -1,0 +1,24 @@
+[
+  {
+    "binary": "next.so",
+    "symbol": "compressBound",
+    "abi": "ZLIB_1.2.0",
+    "binding": "strong",
+    "soname": "libz.so.1",
+    "version_index": "2",
+    "providers": [
+      "libz.so.1"
+    ]
+  },
+  {
+    "binary": "next.so",
+    "symbol": "crc32_combine_gen",
+    "abi": "ZLIB_1.2.12",
+    "binding": "strong",
+    "soname": "libz.so.1",
+    "version_index": "3",
+    "providers": [
+      "libz.so.1"
+    ]
+  }
+]
