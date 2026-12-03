@@ -18,11 +18,21 @@
   "distinct_from_related_projects": "核对 registry 和 catalog 20261202-ef739a-P07《触点制版》以及 20261201-f9ea0616-P05 的 BRF 校对。前者把路径打成六点格物理页，后者按行列定位文本溢出。此工具检查压印前带几何角色的矢量边缘实际距离，产生元素之间的毫米见证。",
   "project_path": "tactile-clearance-proof--c42c47--p12",
   "work_branch": "batch/20261202-c42c47b00d5e",
-  "status": "under_review",
-  "last_material_progress_at": "2026-12-03T11:37:02.341003+00:00",
+  "status": "delivered",
+  "last_material_progress_at": "2026-12-03T11:54:33.702652+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "V3/V4 候选已冻结，逐项独立复验与归档中。",
-  "source_checkpoint": "bb0d7a4d73be3aba12641b80bc4885b12d94c127",
-  "progress_transaction_id": "a7067c85-08ea-4e2e-b80b-6de40aabd17a",
-  "progress_base": "ab1816711d3d80d2912c275b40ae39321a96393c"
+  "blocker_or_next_action": "独立复验通过，main 已合入并回读。",
+  "source_checkpoint": "869d9c2f9420dcf6a78601b396a14c2e32d12f65",
+  "progress_transaction_id": "eaeb64ee-c754-4e44-97cc-b8b83584810d",
+  "progress_base": "764cf47d82fe240bb3dc847bb446ac3f250aba09",
+  "delivery_branch": "main",
+  "delivery_commit": "7b7bfd40613c1bc9af811421095f80b041576bce",
+  "verified_source_commit": "b327feec1c15935f992aee2ddd7fd1abb0c87bc5",
+  "project_tree": "953e0b6fd941a2ef1af5188f33b5a4240b1dba34",
+  "project_metadata_blob": "0aed4f060d027ae64afc1e09d7da24f6688dc1a5",
+  "reviewers": [
+    "/root/media_review"
+  ],
+  "review_count": 1,
+  "delivery_receipt": "registry/20261202-c42c47b00d5e/delivery.json"
 }
