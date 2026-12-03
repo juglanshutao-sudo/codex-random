@@ -105,3 +105,5 @@ cmp /tmp/probe-p16-ops.csv evidence/mixed-ops.csv
 ```
 
 每个配方从自己的空表开始。`tables` 定义容量和预填操作，`events` 给普通操作命名，`cycle` 按顺序列出名称，`repeat` 决定重复次数。重复名称改变事件频率。每轮使用上一轮的真实表状态。CSV 将预填排除在计量区间之外，同时保存原始负载步号。例如首次 `restore-nine` 是计量第 6 步、完整负载第 9 步，Robin 的两次写分别用于交换和放置被逐出的键。[该步原始见证](evidence/mixed-reinsert.txt) · [独立评审与处理记录](REVIEW.md)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

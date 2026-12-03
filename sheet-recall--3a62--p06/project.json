@@ -10,11 +10,12 @@
   "title": "卡纸后的那一张",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "demo/repair/ticket.pdf",
+  "demo": "demo/revision/change/ticket.pdf",
   "review": "ACCEPTANCE.md",
   "run": "python recall.py recall demo/run --pages 1,2,8,13,2 --source demo/field-ledger.pdf --out my-repair",
   "edition_demo": "demo/revision/change/ticket.pdf",
   "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
   "exhibit": "demo/revision/change/ticket.pdf",
-  "exhibit_label": "修订版补印工单"
+  "exhibit_label": "修订版补印工单",
+  "example": "demo/repair/ticket.pdf"
 }

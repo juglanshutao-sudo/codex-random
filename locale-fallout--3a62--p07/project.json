@@ -10,10 +10,11 @@
   "title": "翻译退潮线",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "evidence/demo-matrix.txt",
+  "demo": "evidence/hello-fr.txt",
   "review": "ACCEPTANCE.md",
   "run": "python fallout.py demo/old demo/new --gate report",
   "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
   "exhibit": "evidence/hello-fr.txt",
-  "exhibit_label": "法语发行差异"
+  "exhibit_label": "法语发行差异",
+  "example": "evidence/demo-matrix.txt"
 }

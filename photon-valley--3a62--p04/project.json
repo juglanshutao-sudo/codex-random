@@ -10,12 +10,13 @@
   "title": "两峰之间的谷",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "demo/pulses.json",
+  "demo": "results/power.png",
   "review": "ACCEPTANCE.md",
   "run": "python -B valley.py demo/pulses.json",
   "results": "results/rates.csv",
   "extension": "EXTENSION.md",
   "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
   "exhibit": "results/power.png",
-  "exhibit_label": "双峰分辨率"
+  "exhibit_label": "双峰分辨率",
+  "example": "demo/pulses.json"
 }

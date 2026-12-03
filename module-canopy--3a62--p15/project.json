@@ -8,9 +8,13 @@
   "main_user_action": "寻找从外部无法分辨的一群顶点，将其收缩并展开核验原图",
   "inputs_outputs": "最多128点的简单无向图或一对同标签图 → 强模块树、三类商图、外点与交叠见证、可逆结构变更报告及逐边复原图",
   "title": "邻域模块树",
-  "status": "V3 freeze-ready after independent systems review",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "demo.py",
-  "review": "REVIEW.md",
-  "run": "python3 -B demo.py"
+  "demo": "evidence/v3-demo.txt",
+  "review": "ACCEPTANCE.md",
+  "run": "python3 -B demo.py",
+  "tested_commit": "9fc30c83658c3de1cad618c87a3d6b8620652155",
+  "exhibit": "evidence/v3-demo.txt",
+  "exhibit_label": "四环删边与复原",
+  "example": "demo.py"
 }

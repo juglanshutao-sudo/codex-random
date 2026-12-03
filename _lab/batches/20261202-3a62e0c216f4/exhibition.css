@@ -61,9 +61,10 @@ footer { margin-top: 2rem; font-size: .92rem; display: flex; flex-wrap: wrap; ga
   .links { justify-content: start; }
 }
 @media(max-width: 530px) {
-  h1 { margin-top: 1.3rem; }
+  h1 { margin-top: 1rem; }
+  header span { font-size: .75rem; }
   .feature { grid-template-columns: 1fr; }
-  .feature img { max-height: 12rem; object-position: center 33%; }
+  .feature img { height: 8rem; object-fit: contain; background: #f6f1e7; border-top: 1px solid var(--line); }
   .filters { display: grid; gap: .5rem; }
   .filters label { display: grid; grid-template-columns: 3.6rem 1fr; align-items: center; }
   .filters input, .filters select { min-width: 0; }

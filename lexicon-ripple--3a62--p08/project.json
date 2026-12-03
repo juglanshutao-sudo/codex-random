@@ -10,10 +10,11 @@
   "title": "词表映射变更清单",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "demo/audit.json",
+  "demo": "evidence/allenbai-traces.csv",
   "review": "ACCEPTANCE.md",
   "run": "python -B ripple.py demo/before/wordlist.json demo/after/wordlist.json -o /tmp/ripple-audit.json",
   "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
   "exhibit": "evidence/allenbai-traces.csv",
-  "exhibit_label": "18 条词形的出处"
+  "exhibit_label": "18 条词形的出处",
+  "example": "demo/audit.json"
 }

@@ -10,10 +10,11 @@
   "title": "落在样点的中位数",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "demo.py",
+  "demo": "evidence/conditioning.csv",
   "review": "ACCEPTANCE.md",
   "run": "python -B demo.py --out replay",
   "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
   "exhibit": "evidence/conditioning.csv",
-  "exhibit_label": "平移误差实测"
+  "exhibit_label": "平移误差实测",
+  "example": "demo.py"
 }

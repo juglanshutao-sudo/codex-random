@@ -12,3 +12,5 @@
 采用第四种，并提供纯 Markdown 版本。印件图来自 P06 实际导出的 PDF。以中文衬线标题、系统中文正文字体和暖白底纸承接印件色彩，分类与全文查找并用，不用仅靠图标传达动作。发布包可在本地打开；生成器按 16 份 project.json 派生目录。
 
 `python exhibition-check.py` 在 Chromium 中分别操作 1280×900 与 390×844 页面，核对 16 条可见记录、组合筛选、零结果、复位、实图加载和横向溢出。加 `--captures 路径` 可以重新截取这两种版面。
+
+根据独立初审，将读者看到的状态统一为中文，手机页首可直达全部作品，缩略图保留整张印件。发布版已从实际 HTTP 入口复核搜索、筛选、印件和签署页。[桌面](evidence/exhibition/desktop.png) · [手机](evidence/exhibition/mobile.png) · [最终独立复验](reviews/final-gallery.md)

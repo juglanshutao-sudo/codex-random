@@ -8,3 +8,5 @@ V1 归档由系统评审者 `/root/systems_review` 独立执行，使用 CPython
 | 热点命中与缺失的比例可颠倒均值排序；总写槽成本未进入原先的同类查询 p95。 | V3 四种查询混合加一种含修改配方，共计 520 条配对原始操作；预填排除。首次交换既能按名字解释也能在展开的普通负载第 9 步重放。见[成本结果](evidence/mixed-cost.txt)与[真实逐槽记录](evidence/mixed-reinsert.txt)。 |
 
 项目负责人复查命令为 `python3 -B -m unittest -v test_ledger`，15 项通过。小容量全枚举、负例与重放均为本地工程测试。V3 已提交批次负责人安排独立终验。
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

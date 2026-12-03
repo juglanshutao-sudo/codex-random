@@ -10,10 +10,11 @@
   "title": "门限之前的随机位",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "examples/pulses.json",
+  "demo": "results/first-passage.png",
   "review": "ACCEPTANCE.md",
   "run": "python -B bitbank.py examples/pulses.json",
   "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
   "exhibit": "results/first-passage.png",
-  "exhibit_label": "首次越阈分布"
+  "exhibit_label": "首次越阈分布",
+  "example": "examples/pulses.json"
 }

@@ -10,10 +10,11 @@
   "title": "时隙与假峰",
   "status": "已完成 · 独立复验通过",
   "version": "V3",
-  "demo": "demo/summary.json",
+  "demo": "experiment.png",
   "review": "ACCEPTANCE.md",
   "run": "python -B replay_trial.py --trial 20",
   "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
   "exhibit": "experiment.png",
-  "exhibit_label": "频窗与找回率"
+  "exhibit_label": "频窗与找回率",
+  "example": "demo/summary.json"
 }
