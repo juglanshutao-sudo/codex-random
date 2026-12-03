@@ -65,6 +65,27 @@ class SpaceAlgebra(unittest.TestCase):
             self.assertIn(b"outside order", cp.stderr)
             self.assertFalse(out.exists())
 
+    def test_output_reserved_during_export(self):
+        from unittest.mock import patch
+        with TemporaryDirectory() as td:
+            folder = Path(td)
+            out, source = folder/"reserved", folder/"input"
+            source.write_text("0/1")
+            original = moc.ascii_output
+            reserved = []
+
+            def reserve_then_encode(*args):
+                out.mkdir()
+                reserved.append(out.stat().st_ino)
+                return original(*args)
+
+            with patch.object(moc, "ascii_output", reserve_then_encode):
+                with self.assertRaises(FileExistsError):
+                    moc.deliver(source, source, "union", out, "ascii")
+            self.assertEqual(out.stat().st_ino, reserved[0])
+            self.assertEqual(list(out.iterdir()), [])
+            self.assertEqual(list(folder.glob(".moc-*")), [])
+
     def test_rejections(self):
         for s in ("", "0/12", "30/0", "t0/0", "2/7-4", "2/3,4", "2/-1", "1"):
             with self.subTest(s=s), self.assertRaises(ValueError):

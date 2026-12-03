@@ -4,10 +4,19 @@
   "core_mechanism": "HEALPix NESTED 多阶格归一为半开整数区间，扫描计算集合、最大四叉块回压和等面积换算",
   "project_id": "20261202-48b7b984-P06",
   "batch_id": "20261202-48b7b984",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_retest",
   "run": "python moc.py intersection examples/a.moc examples/b.moc --out my-overlap",
-  "demo": "demo/galex-sdss/report.json",
-  "review": "evidence/V1.md",
-  "keywords": ["HEALPix", "MOC", "NUNIQ", "GALEX", "SDSS", "巡天覆盖", "集合运算"]
+  "demo": "demo/range-galex-sdss/report.json",
+  "review": "reviews/tool-v1.md",
+  "keywords": [
+    "HEALPix",
+    "MOC",
+    "NUNIQ",
+    "GALEX",
+    "SDSS",
+    "巡天覆盖",
+    "集合运算",
+    "FITS RANGE"
+  ]
 }

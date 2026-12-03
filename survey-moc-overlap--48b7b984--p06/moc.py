@@ -5,6 +5,7 @@ from hashlib import sha256
 from heapq import merge
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -78,6 +79,28 @@ def fits_module():
     return fits
 
 
+def read_range_endpoints(values, nominal, null):
+    if len(values) % 2:
+        raise ValueError("RANGE requires an even number of endpoint rows")
+    step = 1 << (2 * (DEPTH - nominal))
+    spans = []
+    previous_end = 0
+    for i in range(0, len(values), 2):
+        lo, hi = int(values[i]), int(values[i+1])
+        label = f"RANGE rows {i+1}-{i+2}"
+        if null in (lo, hi):
+            raise ValueError(f"{label}: null endpoint")
+        if not 0 <= lo < hi <= SKY:
+            raise ValueError(f"{label}: expected 0 <= lower < upper <= {SKY}")
+        if lo < previous_end:
+            raise ValueError(f"{label}: ranges overlap or are out of order")
+        if lo % step or hi % step:
+            raise ValueError(f"{label}: endpoint finer than declared order {nominal}")
+        spans.append((lo, hi))
+        previous_end = hi
+    return spans
+
+
 def parse_fits(data):
     from io import BytesIO
     fits = fits_module()
@@ -92,16 +115,23 @@ def parse_fits(data):
             raise ValueError(f"unknown MOCVERS {version!r}")
         if h.get("MOCDIM", "SPACE" if version != "2.0" else None) != "SPACE":
             raise ValueError("expected MOCDIM=SPACE")
-        if h.get("ORDERING") != "NUNIQ":
-            raise ValueError(f"expected ORDERING=NUNIQ, got {h.get('ORDERING')!r}")
+        encoding = h.get("ORDERING")
+        if encoding not in ("RANGE", "NUNIQ"):
+            raise ValueError(f"expected ORDERING=NUNIQ or RANGE, got {encoding!r}")
+        if encoding == "RANGE" and version != "2.0":
+            raise ValueError("RANGE requires MOCVERS=2.0")
         if h.get("COORDSYS") != "C" or h.get("PIXTYPE", "HEALPIX") != "HEALPIX":
             raise ValueError("expected celestial ICRS HEALPIX (COORDSYS=C)")
-        if h.get("TFIELDS") != 1 or h.get("TTYPE1") != "UNIQ":
-            raise ValueError("expected a single UNIQ column")
+        if h.get("TFIELDS") != 1:
+            raise ValueError(f"expected a single {encoding} column")
+        if encoding == "NUNIQ" and h.get("TTYPE1") != "UNIQ":
+            raise ValueError("expected column UNIQ")
+        if encoding == "RANGE" and h.get("TFORM1") not in ("K", "1K"):
+            raise ValueError("RANGE endpoints must be scalar signed 64-bit integers")
         if h.get("TFORM1") not in ("J", "1J", "K", "1K"):
             raise ValueError("UNIQ must be scalar signed 32/64-bit integers")
         if h.get("TSCAL1", 1) != 1 or h.get("TZERO1", 0) != 0 or "TDIM1" in h:
-            raise ValueError("scaled or array-valued UNIQ is unsupported")
+            raise ValueError(f"scaled or array-valued {encoding} is unsupported")
         nominal = depth(h.get("MOCORD_S") if version == "2.0" else h.get("MOCORDER"))
         for key in ("MOCORD_S", "MOCORDER"):
             if key in h and depth(h[key]) != nominal:
@@ -109,6 +139,9 @@ def parse_fits(data):
         for hdu in hdus:
             if hdu.verify_checksum() == 0 or hdu.verify_datasum() == 0:
                 raise ValueError("invalid FITS checksum")
+        if encoding == "RANGE":
+            spans = read_range_endpoints(table.data.field(0), nominal, h.get("TNULL1"))
+            return spans, nominal, None, None, "FITS/RANGE"
         spans = []
         actual = set()
         for row, raw in enumerate(table.data["UNIQ"], 1):
@@ -131,11 +164,13 @@ def load(path):
         spans, order, actual, pixels, fmt = (parse_fits if is_fits else parse_ascii)(data)
     except (ValueError, OSError, TypeError, KeyError, IndexError) as exc:
         raise ValueError(f"{path}: {exc}") from exc
-    normalized = normalize(sorted(spans))
+    normalized = normalize(spans if fmt == "FITS/RANGE" else sorted(spans))
     return normalized, {
         "file": path.name, "sha256": sha256(data).hexdigest(), "format": fmt,
         "nominal_order": order, "occupied_input_orders": actual,
-        "input_cell_mentions": str(pixels), "normalized_range_count": len(normalized),
+        "input_cell_mentions": str(pixels) if pixels is not None else None,
+        **({"input_range_pairs": len(spans)} if fmt == "FITS/RANGE" else {}),
+        "normalized_range_count": len(normalized),
         "redundant_depth29_pixels": str(measure(spans) - measure(normalized)),
     }
 
@@ -208,12 +243,17 @@ def ascii_output(grouped, nominal):
     return "\n".join(lines) + "\n"
 
 
-def fits_output(path, grouped, nominal):
+def fits_output(path, grouped, nominal, *, ranges=None):
     fits = fits_module()
-    uniq = [i + (4 << (2 * d)) for d in sorted(grouped) for i in grouped[d]]
-    column = fits.Column(name="UNIQ", format="K", array=uniq)
+    if ranges is None:
+        values = [i + (4 << (2 * d)) for d in sorted(grouped) for i in grouped[d]]
+        encoding, column_name = "NUNIQ", "UNIQ"
+    else:
+        values = [endpoint for span in ranges for endpoint in span]
+        encoding = column_name = "RANGE"
+    column = fits.Column(name=column_name, format="K", array=values)
     table = fits.BinTableHDU.from_columns([column])
-    table.header.update(MOCVERS="2.0", MOCDIM="SPACE", ORDERING="NUNIQ",
+    table.header.update(MOCVERS="2.0", MOCDIM="SPACE", ORDERING=encoding,
                         COORDSYS="C", MOCORD_S=nominal)
     table.writeto(path)
 
@@ -228,7 +268,31 @@ def area(count):
             "square_degrees": fraction * (129600 / math.pi)}
 
 
-def deliver(a_path, b_path, op, out, fmt):
+def publish(stage, out):
+    """Atomically install a complete directory only if its name is unused."""
+    if os.name == "nt":
+        # Windows rename fails whenever the destination already exists.
+        stage.rename(out)
+        return
+    import ctypes
+    libc = ctypes.CDLL(None, use_errno=True)
+    src, dst = os.fsencode(stage), os.fsencode(out)
+    if sys.platform.startswith("linux") and hasattr(libc, "renameat2"):
+        # AT_FDCWD = -100, RENAME_NOREPLACE = 1.
+        result = libc.renameat2(-100, src, -100, dst, 1)
+    elif sys.platform == "darwin" and hasattr(libc, "renamex_np"):
+        # RENAME_EXCL = 4.
+        result = libc.renamex_np(src, dst, 4)
+    else:
+        raise OSError("platform lacks atomic no-replace directory rename")
+    if result != 0:
+        err = ctypes.get_errno()
+        raise OSError(err, os.strerror(err), str(out))
+
+
+def deliver(a_path, b_path, op, out, fmt, fits_encoding="nuniq"):
+    if fits_encoding == "range" and fmt == "ascii":
+        raise ValueError("--fits-encoding range requires --format fits or both")
     if out.exists():
         raise ValueError(f"output already exists: {out}")
     a, meta_a = load(a_path)
@@ -252,9 +316,11 @@ def deliver(a_path, b_path, op, out, fmt):
         if fmt in ("ascii", "both"):
             (stage/"footprint.moc").write_text(ascii_output(grouped, nominal), encoding="ascii")
         if fmt in ("fits", "both"):
-            fits_output(stage/"footprint.fits", grouped, nominal)
+            fits_output(stage/"footprint.fits", grouped, nominal,
+                        ranges=result if fits_encoding == "range" else None)
+            report["fits_encoding"] = fits_encoding.upper()
         (stage/"report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        stage.rename(out)
+        publish(stage, out)
     finally:
         if stage.exists():
             shutil.rmtree(stage)
@@ -268,9 +334,11 @@ def main():
     parser.add_argument("B", type=Path)
     parser.add_argument("--out", type=Path, required=True, help="new result directory")
     parser.add_argument("--format", choices=("ascii", "fits", "both"), default="ascii")
+    parser.add_argument("--fits-encoding", choices=("nuniq", "range"), default="nuniq",
+                        help="FITS output packaging (default: nuniq)")
     args = parser.parse_args()
     try:
-        report = deliver(args.A, args.B, args.operation, args.out, args.format)
+        report = deliver(args.A, args.B, args.operation, args.out, args.format, args.fits_encoding)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"error: {exc}\n")
     result = report["areas"]["output"]
