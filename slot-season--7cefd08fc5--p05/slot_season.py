@@ -24,7 +24,10 @@ def ticket(r):
     def line(label, value):
         return f"{label:<19} {value}"
     mc, fit, tol, frame = (r[k] for k in ("moisture_pct", "fit", "tolerance", "frame"))
+    def binding(bounds):
+        return ", ".join(b["state"] + "/" + b["side"] for b in bounds)
     lines = [f"SLOT SEASON  /  {r['name']}", line("Decision", r["status"]),
+             line("Fit required", "assembly at shop MC + dry/wet service"),
              line("Units", unit), line("Panel", f"{r['panel']['species']} · {r['panel']['grain']}"),
              line("DCC per 1% MC", human(r["coefficient"])), line("Model", r["basis"]),
              line("MC dry / shop / wet", " / ".join(human(mc[k]) for k in ("dry","shop","wet")) + " %"),
@@ -32,8 +35,9 @@ def ticket(r):
              line("Grooves L / R", f"{human(frame['left'])} / {human(frame['right'])} ± {human(tol['groove'])} each"),
              line("Minimum per edge", f"hold {human(fit['engagement'])}, gap {human(fit['clearance'])}"),
              line("Cut tolerance", "±" + human(tol["cut"])),
-             line("Dry lower bound", human(hi["minimum"])),
-             line("Wet upper bound", human(hi["maximum"]) + "  (" + ", ".join(hi["wet_limiting_sides"]) + ")"),
+             line("Center (+ right)", f"{human(r['centering']['offset'])} ± {human(r['centering']['error'])} {unit}"),
+             line("Lower bound", human(hi["minimum"]) + "  (" + binding(hi["limiting_minimum"]) + ")"),
+             line("Upper bound", human(hi["maximum"]) + "  (" + binding(hi["limiting_maximum"]) + ")"),
              line("Grid", f"{human(grid['increment'])} {unit} × integer; {grid['count']} permissible cuts")]
     if grid["count"]:
         lines.append(line("Allowed marks", exact(grid["first_at_or_above_min"]) + " to " + exact(grid["last_at_or_below_max"])))
@@ -48,12 +52,23 @@ def ticket(r):
         lines.extend(["", f"{title}   {exact(row['cut'])} {unit}   {'PASS' if row['passes'] else 'FAIL'}"])
         if key == "measured_trial":
             lines.append("Measured width at shop MC; on cutting grid: " + str(row["on_grid"]))
+        placement = row["placement"]
+        nearest = placement["nearest_feasible_target"]
+        if nearest is None:
+            lines.append("  No installation target can fit this cut with the specified centering error.")
+        else:
+            lines.append(f"  Installation targets with ±{human(r['centering']['error'])} error: "
+                         f"{exact(placement['target_min'])} to {exact(placement['target_max'])} {unit} (+ right)")
+            lines.append(f"  Closest usable target: {exact(nearest)} {unit}")
+        available = placement["max_error_at_target"]
+        if available is not None:
+            lines.append(f"  Maximum ± centering error at requested target: {exact(available)} {unit}")
         for state, v in row["states"].items():
             lines.append(f"  {state}  width {human(v['width_min'])} .. {human(v['width_max'])} {unit}")
             for side, e in v["edges"].items():
                 lines.append(f"    {side:<5} min hold {human(e['engagement_min'])}, min gap {human(e['clearance_min'])} {unit}")
                 lines.append(f"          surplus hold {human(e['engagement_margin'])}, gap {human(e['clearance_margin'])}")
-    lines.extend(["", "Assume a centered panel and fixed opening.", "USDA estimates describe species averages at 6–14% wood MC."])
+    lines.extend(["", "Assume a fixed opening and a restraint maintaining the stated center range.", "USDA estimates describe species averages at 6–14% wood MC."])
     return "\n".join(lines)
 
 

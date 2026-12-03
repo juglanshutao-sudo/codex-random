@@ -1,0 +1,43 @@
+SLOT SEASON  /  Assembly day at 14% MC
+Decision            feasible
+Units               mm
+Panel               white_fir · tangential
+DCC per 1% MC       0.00245
+Model               USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5
+MC dry / shop / wet 6 / 14 / 6 %
+Opening ± error     500 ± 0
+Grooves L / R       8 / 8 ± 0 each
+Minimum per edge    hold 5, gap 1
+Cut tolerance       ±0
+Dry lower bound     ≈520.19584
+Wet upper bound     ≈524.27581  (left, right)
+Grid                0.5 mm × integer; 8 permissible cuts
+Allowed marks       520.5 to 524
+
+NOMINAL CUT   522 mm   PASS
+  dry  width 511.7688 .. 511.7688 mm
+    left  min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+    right min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+  wet  width 511.7688 .. 511.7688 mm
+    left  min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+    right min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+
+MEASURED TRIAL   522 mm   PASS
+Measured width at shop MC; on cutting grid: True
+  dry  width 511.7688 .. 511.7688 mm
+    left  min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+    right min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+  wet  width 511.7688 .. 511.7688 mm
+    left  min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+    right min hold 5.8844, min gap 2.1156 mm
+          surplus hold 0.8844, gap 1.1156
+
+Assume a centered panel and fixed opening.
+USDA estimates describe species averages at 6–14% wood MC.

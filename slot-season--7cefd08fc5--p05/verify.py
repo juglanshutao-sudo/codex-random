@@ -42,13 +42,15 @@ def main():
     assert 232 * width_factor(F("0.00245"), 11, 8) == F("233.7052")
     print("USDA white fir: 233.7052 mm, handbook rounded 233.7")
     for name, status in (("cabinet", "feasible"), ("shallow", "infeasible_continuous"),
-                         ("no-mark", "infeasible_grid"), ("inch", "feasible")):
+                         ("no-mark", "infeasible_grid"), ("inch", "feasible"),
+                         ("shop-wet", "infeasible_continuous"), ("centering-jig", "feasible"),
+                         ("relocate-trial", "feasible")):
         job = load(name)
         raw = (ROOT / "examples" / (name + ".json")).read_text()
         for fmt, suffix in (("json","json"),("ticket","txt")):
             proc = run_cli(raw, fmt)
             assert proc.returncode == 0 and not proc.stderr
-            assert proc.stdout == (ROOT / "evidence" / f"{name}.{suffix}").read_text()
+            assert proc.stdout == (ROOT / "evidence" / "v3" / f"{name}.{suffix}").read_text()
         assert solve(job)["status"] == status
         print(f"{name}: {status}; JSON and ticket reproduced byte for byte")
     r = solve(load("cabinet"))
@@ -92,7 +94,12 @@ def main():
         assert p.returncode == 2 and not p.stdout and "Input error:" in p.stderr and "Traceback" not in p.stderr
     for bad_input in ("[]", '{"unit":"in","unit":"mm"}', "{"):
         assert run_cli(bad_input).returncode == 2
-    print("10 invalid inputs report an input error; all checks passed")
+    print("10 invalid inputs report an input error")
+    import verify_assembly
+    import verify_centering
+    verify_assembly.main()
+    verify_centering.main()
+    print("All checks passed")
 
 
 if __name__ == "__main__":

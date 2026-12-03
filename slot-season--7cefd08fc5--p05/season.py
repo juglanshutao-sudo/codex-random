@@ -28,18 +28,18 @@ def fields(obj, required, optional=()):
         raise ValueError(f"field mismatch: missing={sorted(missing)}, unknown={sorted(extra)}")
 
 
-def number(value, name, *, positive=False):
+def number(value, name, *, positive=False, signed=False):
     token = str(value)
     if not NUMBER.fullmatch(token):
         raise ValueError(f"{name}: expected a decimal or quoted fraction (up to 12 digits per part)")
     value = F(token)
-    if value < 0 or (positive and value == 0):
+    if not signed and (value < 0 or (positive and value == 0)):
         raise ValueError(f"{name}: expected {'positive' if positive else 'nonnegative'} value")
     return value
 
 
 def parse(job):
-    fields(job, ("unit", "panel", "moisture", "frame", "fit", "tolerance", "increment"), ("name", "trial"))
+    fields(job, ("unit", "panel", "moisture", "frame", "fit", "tolerance", "increment"), ("name", "trial", "centering"))
     if job["unit"] not in ("mm", "in"):
         raise ValueError("unit: use mm or in for all lengths")
     if "name" in job and (not isinstance(job["name"], str) or not job["name"].isprintable()):
@@ -67,6 +67,10 @@ def parse(job):
         raise ValueError("fit.engagement: require positive edge engagement")
     numbers["increment"] = number(job["increment"], "increment", positive=True)
     numbers["trial"] = number(job["trial"], "trial", positive=True) if "trial" in job else None
+    centering = job.get("centering", {"offset": 0, "error": 0})
+    fields(centering, ("offset", "error"))
+    numbers["centering"] = {"offset": number(centering["offset"], "centering.offset", signed=True),
+                            "error": number(centering["error"], "centering.error")}
     return numbers, coefficient
 
 
@@ -74,46 +78,73 @@ def width_factor(coefficient, moisture, shop):
     return 1 + coefficient * (moisture - shop)
 
 
-def check(cut, error, factors, frame, tol, fit):
+def check(cut, error, factors, frame, tol, fit, centering):
     """Independent forward geometry at each end of the envelope."""
     states = {}
+    position_limits = []
     for state, factor in factors.items():
         width_min = (cut - error) * factor
         width_max = (cut + error) * factor
         engagement_min = (width_min - frame["opening"] - tol["opening"]) / 2
         engagement_max = (width_max - frame["opening"] + tol["opening"]) / 2
+        # Derive the absolute center positions at which both edges pass.
+        # Positive displacement means rightward from the face opening midpoint.
+        gap_left = frame["left"] - tol["groove"] - engagement_max
+        gap_right = frame["right"] - tol["groove"] - engagement_max
+        position_limits.append((
+            max(fit["engagement"] - engagement_min, fit["clearance"] - gap_left),
+            min(engagement_min - fit["engagement"], gap_right - fit["clearance"])
+        ))
         edges = {}
         for side in SIDES:
-            clearance = frame[side] - tol["groove"] - engagement_max
-            edges[side] = {"engagement_min": engagement_min, "clearance_min": clearance,
-                           "engagement_margin": engagement_min - fit["engagement"],
+            offset = centering["offset"] if side == "right" else -centering["offset"]
+            hold = engagement_min + offset - centering["error"]
+            clearance = frame[side] - tol["groove"] - engagement_max - offset - centering["error"]
+            edges[side] = {"engagement_min": hold, "clearance_min": clearance,
+                           "engagement_margin": hold - fit["engagement"],
                            "clearance_margin": clearance - fit["clearance"]}
         states[state] = {"width_min": width_min, "width_max": width_max, "edges": edges}
     passes = all(min(edge["engagement_margin"], edge["clearance_margin"]) >= 0
                  for state in states.values() for edge in state["edges"].values())
-    return {"cut": cut, "cut_error": error, "passes": passes, "states": states}
+    low = max(pair[0] for pair in position_limits)
+    high = min(pair[1] for pair in position_limits)
+    target_low, target_high = low + centering["error"], high - centering["error"]
+    available = min(centering["offset"] - low, high - centering["offset"])
+    placement = {"actual_offset_min": low, "actual_offset_max": high,
+                 "target_min": target_low, "target_max": target_high,
+                 "max_error_at_target": available if available >= 0 else None,
+                 "nearest_feasible_target": min(target_high, max(target_low, centering["offset"]))
+                 if target_low <= target_high else None}
+    return {"cut": cut, "cut_error": error, "passes": passes, "states": states, "placement": placement}
 
 
 def solve(job):
     values, coefficient = parse(job)
     frame, tol, fit, mc = (values[k] for k in ("frame", "tolerance", "fit", "moisture"))
-    factors = {state: width_factor(coefficient, mc[state], mc["shop"]) for state in ("dry", "wet")}
-    lower = (frame["opening"] + tol["opening"] + 2 * fit["engagement"]) / factors["dry"] + tol["cut"]
-    upper_by_side = {}
-    for side in SIDES:
-        room = frame[side] - tol["groove"] - fit["clearance"]
-        upper_by_side[side] = (frame["opening"] - tol["opening"] + 2 * room) / factors["wet"] - tol["cut"]
-    upper = min(upper_by_side.values())
+    factors = {state: width_factor(coefficient, mc[state], mc["shop"]) for state in ("dry", "shop", "wet")}
+    centering = values["centering"]
+    bounds = []
+    for state, factor in factors.items():
+        for side in SIDES:
+            offset = centering["offset"] if side == "right" else -centering["offset"]
+            required = fit["engagement"] - offset + centering["error"]
+            minimum = (frame["opening"] + tol["opening"] + 2 * required) / factor + tol["cut"]
+            room = frame[side] - tol["groove"] - fit["clearance"] - offset - centering["error"]
+            maximum = (frame["opening"] - tol["opening"] + 2 * room) / factor - tol["cut"]
+            bounds.append({"state": state, "side": side, "minimum": minimum, "maximum": maximum})
+    lower = max(b["minimum"] for b in bounds)
+    upper = min(b["maximum"] for b in bounds)
     increment = values["increment"]
     first, last = ceil(lower / increment), floor(upper / increment)
     result = {
         "name": job.get("name", "Floating panel"), "unit": job["unit"], "panel": job["panel"],
         "coefficient": coefficient, "basis": REFERENCE, "moisture_pct": mc,
-        "factor": factors, "frame": frame, "fit": fit, "tolerance": tol,
-        "assumptions": ["fixed opening", "panel centered on face opening",
+        "factor": factors, "frame": frame, "fit": fit, "tolerance": tol, "centering": centering,
+        "assumptions": ["fixed opening", "center stays within specified offset +/- error from opening midpoint",
                         "independent symmetric size tolerances", "linear USDA 6–14% MC"],
-        "continuous": {"minimum": lower, "maximum": upper, "wet_limit_by_side": upper_by_side,
-                       "wet_limiting_sides": [s for s in SIDES if upper_by_side[s] == upper]},
+        "continuous": {"minimum": lower, "maximum": upper, "bounds": bounds,
+                       "limiting_minimum": [b for b in bounds if b["minimum"] == lower],
+                       "limiting_maximum": [b for b in bounds if b["maximum"] == upper]},
         "grid": {"increment": increment, "first_at_or_above_min": first * increment,
                  "last_at_or_below_max": last * increment, "count": max(0, last - first + 1)},
     }
@@ -126,10 +157,10 @@ def solve(job):
         # Choose the nearest eligible grid mark to the continuous midpoint, ties toward the smaller cut.
         midpoint = (lower + upper) / (2 * increment)
         tick = min(last, max(first, ceil(midpoint - F(1, 2))))
-        result.update(status="feasible", recommendation=check(tick * increment, tol["cut"], factors, frame, tol, fit))
+        result.update(status="feasible", recommendation=check(tick * increment, tol["cut"], factors, frame, tol, fit, centering))
     if values["trial"] is not None:
         trial = values["trial"]
-        result["measured_trial"] = check(trial, 0, factors, frame, tol, fit)
+        result["measured_trial"] = check(trial, 0, factors, frame, tol, fit, centering)
         result["measured_trial"]["on_grid"] = (trial / increment).denominator == 1
     return result
 

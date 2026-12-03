@@ -1,0 +1,254 @@
+{
+  "name": "Measured trial with a shallow right groove",
+  "unit": "mm",
+  "panel": {
+    "species": "white_fir",
+    "grain": "tangential"
+  },
+  "coefficient": "0.00245",
+  "basis": "USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5",
+  "moisture_pct": {
+    "dry": "6",
+    "shop": "10",
+    "wet": "14"
+  },
+  "factor": {
+    "dry": "0.9902",
+    "shop": "1",
+    "wet": "1.0098"
+  },
+  "frame": {
+    "opening": "400",
+    "left": "12",
+    "right": "10"
+  },
+  "fit": {
+    "engagement": "3",
+    "clearance": "2"
+  },
+  "tolerance": {
+    "opening": "0.25",
+    "groove": "0.15",
+    "cut": "0.2"
+  },
+  "centering": {
+    "offset": "0",
+    "error": "0.1"
+  },
+  "assumptions": [
+    "fixed opening",
+    "center stays within specified offset +/- error from opening midpoint",
+    "independent symmetric size tolerances",
+    "linear USDA 6–14% MC"
+  ],
+  "continuous": {
+    "minimum": "10166201/24755",
+    "maximum": "943291/2295",
+    "bounds": [
+      {
+        "state": "dry",
+        "side": "left",
+        "minimum": "10166201/24755",
+        "maximum": "10476299/24755"
+      },
+      {
+        "state": "dry",
+        "side": "right",
+        "minimum": "10166201/24755",
+        "maximum": "10376299/24755"
+      },
+      {
+        "state": "shop",
+        "side": "left",
+        "minimum": "406.65",
+        "maximum": "419.05"
+      },
+      {
+        "state": "shop",
+        "side": "right",
+        "minimum": "406.65",
+        "maximum": "415.05"
+      },
+      {
+        "state": "wet",
+        "side": "left",
+        "minimum": "924209/2295",
+        "maximum": "3492067/8415"
+      },
+      {
+        "state": "wet",
+        "side": "right",
+        "minimum": "924209/2295",
+        "maximum": "943291/2295"
+      }
+    ],
+    "limiting_minimum": [
+      {
+        "state": "dry",
+        "side": "left",
+        "minimum": "10166201/24755",
+        "maximum": "10476299/24755"
+      },
+      {
+        "state": "dry",
+        "side": "right",
+        "minimum": "10166201/24755",
+        "maximum": "10376299/24755"
+      }
+    ],
+    "limiting_maximum": [
+      {
+        "state": "wet",
+        "side": "right",
+        "minimum": "924209/2295",
+        "maximum": "943291/2295"
+      }
+    ]
+  },
+  "grid": {
+    "increment": "0.5",
+    "first_at_or_above_min": "411",
+    "last_at_or_below_max": "411",
+    "count": 1
+  },
+  "status": "feasible",
+  "recommendation": {
+    "cut": "411",
+    "cut_error": "0.2",
+    "passes": true,
+    "states": {
+      "dry": {
+        "width_min": "406.77416",
+        "width_max": "407.17024",
+        "edges": {
+          "left": {
+            "engagement_min": "3.16208",
+            "clearance_min": "8.03988",
+            "engagement_margin": "0.16208",
+            "clearance_margin": "6.03988"
+          },
+          "right": {
+            "engagement_min": "3.16208",
+            "clearance_min": "6.03988",
+            "engagement_margin": "0.16208",
+            "clearance_margin": "4.03988"
+          }
+        }
+      },
+      "shop": {
+        "width_min": "410.8",
+        "width_max": "411.2",
+        "edges": {
+          "left": {
+            "engagement_min": "5.175",
+            "clearance_min": "6.025",
+            "engagement_margin": "2.175",
+            "clearance_margin": "4.025"
+          },
+          "right": {
+            "engagement_min": "5.175",
+            "clearance_min": "4.025",
+            "engagement_margin": "2.175",
+            "clearance_margin": "2.025"
+          }
+        }
+      },
+      "wet": {
+        "width_min": "414.82584",
+        "width_max": "415.22976",
+        "edges": {
+          "left": {
+            "engagement_min": "7.18792",
+            "clearance_min": "4.01012",
+            "engagement_margin": "4.18792",
+            "clearance_margin": "2.01012"
+          },
+          "right": {
+            "engagement_min": "7.18792",
+            "clearance_min": "2.01012",
+            "engagement_margin": "4.18792",
+            "clearance_margin": "0.01012"
+          }
+        }
+      }
+    },
+    "placement": {
+      "actual_offset_min": "-0.26208",
+      "actual_offset_max": "0.11012",
+      "target_min": "-0.16208",
+      "target_max": "0.01012",
+      "max_error_at_target": "0.11012",
+      "nearest_feasible_target": "0"
+    }
+  },
+  "measured_trial": {
+    "cut": "412",
+    "cut_error": 0,
+    "passes": false,
+    "states": {
+      "dry": {
+        "width_min": "407.9624",
+        "width_max": "407.9624",
+        "edges": {
+          "left": {
+            "engagement_min": "3.7562",
+            "clearance_min": "7.6438",
+            "engagement_margin": "0.7562",
+            "clearance_margin": "5.6438"
+          },
+          "right": {
+            "engagement_min": "3.7562",
+            "clearance_min": "5.6438",
+            "engagement_margin": "0.7562",
+            "clearance_margin": "3.6438"
+          }
+        }
+      },
+      "shop": {
+        "width_min": "412",
+        "width_max": "412",
+        "edges": {
+          "left": {
+            "engagement_min": "5.775",
+            "clearance_min": "5.625",
+            "engagement_margin": "2.775",
+            "clearance_margin": "3.625"
+          },
+          "right": {
+            "engagement_min": "5.775",
+            "clearance_min": "3.625",
+            "engagement_margin": "2.775",
+            "clearance_margin": "1.625"
+          }
+        }
+      },
+      "wet": {
+        "width_min": "416.0376",
+        "width_max": "416.0376",
+        "edges": {
+          "left": {
+            "engagement_min": "7.7938",
+            "clearance_min": "3.6062",
+            "engagement_margin": "4.7938",
+            "clearance_margin": "1.6062"
+          },
+          "right": {
+            "engagement_min": "7.7938",
+            "clearance_min": "1.6062",
+            "engagement_margin": "4.7938",
+            "clearance_margin": "-0.3938"
+          }
+        }
+      }
+    },
+    "placement": {
+      "actual_offset_min": "-0.8562",
+      "actual_offset_max": "-0.2938",
+      "target_min": "-0.7562",
+      "target_max": "-0.3938",
+      "max_error_at_target": null,
+      "nearest_feasible_target": "-0.3938"
+    },
+    "on_grid": true
+  }
+}
