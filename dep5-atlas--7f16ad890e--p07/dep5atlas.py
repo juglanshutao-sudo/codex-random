@@ -165,6 +165,8 @@ def pattern_impact(paths, rules, rule_number, pattern_number):
     if not 1 <= pattern_number <= len(target.patterns):
         raise ValueError("pattern number outside Files paragraph")
     pattern = target.patterns[pattern_number - 1]
+    remaining = list(target.patterns)
+    del remaining[pattern_number - 1]
     rows = []
     counts = dict(later_winner=0, same_paragraph=0, reassigned=0, uncovered=0)
     for path in paths:
@@ -175,7 +177,7 @@ def pattern_impact(paths, rules, rule_number, pattern_number):
         if previous["id"] != rule_number:
             outcome, following = "later_winner", previous
         elif len(row["chain"][-1]["matched"]) > 1:
-            outcome, following = "same_paragraph", previous
+            outcome, following = "same_paragraph", dict(previous, patterns=remaining)
         elif len(row["chain"]) > 1:
             predecessor = row["chain"][-2]["id"]
             outcome, following = "reassigned", rules[predecessor - 1].describe()

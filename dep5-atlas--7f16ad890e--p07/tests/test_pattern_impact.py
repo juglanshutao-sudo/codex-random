@@ -19,10 +19,19 @@ class SinglePatternImpact(unittest.TestCase):
             for row in report["paths"]:
                 actual = trace(row["path"], after)["winner"]
                 observed = row["after"]
-                self.assertEqual(observed and observed["copyright"], actual and actual["copyright"])
+                self.assertEqual(observed, actual)
                 self.assertEqual(row["before"], trace(row["path"], rules)["winner"])
             self.assertEqual(report["matched"], sum(report["counts"].values()))
         self.assertEqual(pattern_impact(paths,rules,2,1)["counts"],
                          dict(later_winner=1, same_paragraph=1, reassigned=0, uncovered=1))
         self.assertEqual(pattern_impact(paths,rules,2,2)["counts"]["reassigned"],1)
         self.assertEqual(pattern_impact(paths,rules,2,3)["matched"],0)
+
+    def test_only_one_occurrence_removed(self):
+        rules = parse("Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\n"
+                      "Files: a* a?c a*\nCopyright: B\nLicense: MIT")
+        report = pattern_impact(["abc"], rules, 1, 3)
+        row = report["paths"][0]
+        self.assertEqual(row["outcome"], "same_paragraph")
+        self.assertEqual(row["after"]["patterns"], ["a*", "a?c"])
+        self.assertEqual(row["before"]["patterns"], ["a*", "a?c", "a*"])
