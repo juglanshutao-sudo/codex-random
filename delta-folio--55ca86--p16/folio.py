@@ -44,9 +44,11 @@ def main():
     parser.add_argument("events", help="JSONL path, or - for stdin")
     parser.add_argument("--verify", action="store_true", help="recompute all relations at every touched time")
     parser.add_argument("--at", type=int, action="append", default=[], help="print closed historical snapshot; repeatable")
+    parser.add_argument("--explain", nargs=3, metavar=("TIME", "RELATION", "JSON_ROW"),
+                        action="append", default=[], help="emit one grounded historical proof; repeatable")
     args = parser.parse_args()
     try:
-        stream = Stream(Program(args.rules.read_text(encoding="utf8")), args.verify)
+        stream = Stream(Program(args.rules.read_text(encoding="utf8")), args.verify, proofs=bool(args.explain))
         if args.events == "-":
             for record in replay(stream, sys.stdin):
                 print(json.dumps(record, ensure_ascii=False))
@@ -56,6 +58,9 @@ def main():
                     print(json.dumps(record, ensure_ascii=False))
         for t in args.at:
             print(json.dumps({"as_of": t, "rows": stream.snapshot(t)}, ensure_ascii=False))
+        for t, relation, row in args.explain:
+            proof = stream.explain(int(t), relation, json.loads(row))
+            print(json.dumps({"explanation": proof}, ensure_ascii=False))
     except (OSError, ValueError) as exc:
         parser.exit(2, f"folio: {exc}\n")
 

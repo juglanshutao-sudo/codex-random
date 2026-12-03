@@ -20,13 +20,13 @@
   "claim_event_id": "55ca865826-intake-P16",
   "claim_sequence": 1335,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V2 frozen; external retest pending",
+  "status": "V3 frozen; external retest pending",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "复验评审所列返回值归属和重复成员修复",
-  "version": "V2",
-  "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --at 3",
-  "demo": "demo/stream.jsonl",
-  "review": null,
-  "evidence": "evidence/experiment-v1.jsonl"
+  "blocker_or_next_action": "待外部复验V2问题及V3支撑证书",
+  "version": "V3",
+  "run": "python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --explain 2 depends '[\"app\",\"core\"]'",
+  "demo": "evidence/proofs-v3.jsonl",
+  "review": "../_lab/batches/20261202-55ca865826/reviews/P16/product.md",
+  "evidence": "evidence/adversarial-v3.jsonl"
 }

@@ -1,4 +1,5 @@
 """Delete/rederive maintenance for the restricted rule language."""
+from bisect import bisect_right
 from collections import Counter, defaultdict, deque
 
 
@@ -44,8 +45,10 @@ class Relation:
 
 
 class Engine:
-    def __init__(self, program):
+    def __init__(self, program, proofs=False):
         self.p = program
+        self.proofs = proofs
+        self.rule_ids = {rule: i for i, rule in enumerate(program.rules, 1)}
         self.db = {name: Relation(n) for name, n in program.arity.items()}
 
     def matches(self, atom, env):
@@ -56,7 +59,10 @@ class Engine:
             if state is not None:
                 yield state
 
-    def consequences(self, fact):
+    def witness(self, rule, env):
+        return self.rule_ids[rule], tuple(project(atom, env) for atom in rule.body)
+
+    def consequences(self, fact, capture=False):
         name, row = fact
         for rule, i in self.p.uses[name]:
             self.stats["anchor_visits"] += 1
@@ -64,10 +70,10 @@ class Engine:
             if env is None:
                 continue
             if len(rule.body) == 1:
-                yield project(rule.head, env)
+                yield project(rule.head, env), self.witness(rule, env) if capture else None
             else:
                 for state in self.matches(rule.body[1 - i], env):
-                    yield project(rule.head, state)
+                    yield project(rule.head, state), self.witness(rule, state) if capture else None
 
     def supported(self, fact):
         name, row = fact
@@ -77,9 +83,10 @@ class Engine:
                 continue
             atoms = sorted(rule.body, key=lambda a: len(self.db[a.relation].bucket(a, env)))
             for state in self.matches(atoms[0], env):
-                if len(atoms) == 1 or next(self.matches(atoms[1], state), None) is not None:
-                    return True
-        return False
+                complete = state if len(atoms) == 1 else next(self.matches(atoms[1], state), None)
+                if complete is not None:
+                    return self.witness(rule, complete) if self.proofs else True
+        return None
 
     def apply(self, removed, inserted):
         self.stats = {k: 0 for k in ("anchor_visits", "join_visits", "probes")}
@@ -87,7 +94,7 @@ class Engine:
         lost = set()
         q = deque(sorted(removed))
         while q:
-            for item in self.consequences(q.popleft()):
+            for item, _ in self.consequences(q.popleft()):
                 if item not in lost:
                     lost.add(item)
                     q.append(item)
@@ -95,18 +102,33 @@ class Engine:
             self.db[name].remove(row)
 
         # Seed from surviving proofs only. A cycle alone cannot start a derivation.
-        seeds = {item for item in sorted(lost) if self.supported(item)}
+        seeds = set()
+        self.proof_updates = {}
+        if self.proofs:
+            self.proof_updates.update(dict.fromkeys(lost | removed))
+            self.proof_updates.update(dict.fromkeys(inserted, (0, ())))
+        for item in sorted(lost):
+            witness = self.supported(item)
+            if witness is not None:
+                seeds.add(item)
+                if self.proofs:
+                    self.proof_updates[item] = witness
         q = deque(sorted(seeds | inserted))
         for name, row in q:
             self.db[name].add(row)
         gained = set(seeds)
         while q:
             # Materialize this anchor's results before mutating its join partner.
-            for item in dict.fromkeys(self.consequences(q.popleft())):
+            candidates = {}
+            for item, witness in self.consequences(q.popleft(), capture=self.proofs):
+                candidates.setdefault(item, witness)
+            for item, witness in candidates.items():
                 name, row = item
                 if row not in self.db[name].rows:
                     self.db[name].add(row)
                     gained.add(item)
+                    if self.proofs:
+                        self.proof_updates[item] = witness
                     q.append(item)
         self.stats.update(overdeleted=len(lost), rederived=len(lost & gained),
                           tuple_visits=self.stats["anchor_visits"] + self.stats["join_visits"])
@@ -114,9 +136,10 @@ class Engine:
 
 
 class Stream:
-    def __init__(self, program, check=False):
+    def __init__(self, program, check=False, proofs=False):
         self.program, self.check = program, check
-        self.engine = Engine(program)
+        self.engine = Engine(program, proofs)
+        self._revisions = defaultdict(list) if proofs else None
         self.frontier = 0
         self.pending = defaultdict(Counter)
         self.counts = Counter()
@@ -163,6 +186,11 @@ class Stream:
                 else:
                     self.counts.pop(fact, None)
             plus, minus, stats = self.engine.apply(removed, inserted)
+            if self._revisions is not None:
+                for fact, witness in self.engine.proof_updates.items():
+                    revisions = self._revisions[fact]
+                    if not revisions or revisions[-1][1] != witness:
+                        revisions.append((t, witness))
             plus = sorted(f for f in plus if f[0] in self.program.outputs)
             minus = sorted(f for f in minus if f[0] in self.program.outputs)
             self._history.append((t, tuple(plus), tuple(minus)))
@@ -188,3 +216,39 @@ class Stream:
             rows.difference_update(minus)
             rows.update(plus)
         return sorted(rows)
+
+    def explain(self, t, relation, row):
+        """Return a topologically ordered grounded certificate at a closed logical time."""
+        if self._revisions is None:
+            raise ValueError("explanations require a stream opened with proofs=True")
+        if type(t) is not int or not 0 <= t < self.frontier:
+            raise ValueError(f"explanation time {t!r} outside closed interval [0, {self.frontier})")
+        if relation not in self.program.arity:
+            raise ValueError(f"unknown relation {relation!r}")
+        if not isinstance(row, (tuple, list)) or len(row) != self.program.arity[relation] or not all(isinstance(v, str) for v in row):
+            raise ValueError(f"{relation} expects {self.program.arity[relation]} string values")
+
+        def witness_at(fact):
+            versions = self._revisions.get(fact, ())
+            i = bisect_right(versions, t, key=lambda v: v[0])
+            return versions[i - 1][1] if i else None
+
+        target = (relation, tuple(row))
+        answer = {"as_of": t, "target": target, "present": False, "nodes": []}
+        if witness_at(target) is None:
+            return answer
+        ids, nodes = {}, answer["nodes"]
+        work = [(target, False)]
+        while work:
+            fact, expanded = work.pop()
+            if fact in ids:
+                continue
+            rule_id, premises = witness_at(fact)
+            if expanded:
+                ids[fact] = len(nodes)
+                nodes.append({"fact": fact, "rule": rule_id, "premises": [ids[p] for p in premises]})
+            else:
+                work.append((fact, True))
+                work.extend((p, False) for p in reversed(premises))
+        answer["present"] = True
+        return answer

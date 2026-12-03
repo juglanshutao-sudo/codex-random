@@ -1,0 +1,7 @@
+{"test": "gray_code_three_vertices_including_loops", "distinct_graphs": 512, "historical_versions": 1023, "closed_last_frontier": 1023, "present": 6143, "absent": 3064, "checked_nodes": 16274}
+{"test": "stale_leaf", "rejected": "leaf is not an active input"}
+{"test": "circular_reference", "rejected": "premise must reference an earlier node"}
+{"test": "changed_head", "rejected": "rule head does not derive this fact"}
+{"test": "false_absence", "rejected": "membership claim disagrees with reference"}
+{"test": "reopen_and_verify", "source": "stream", "identical": true, "verification": {"certificates": 3, "nodes": 8, "closed_times_checked": 3, "valid": true}}
+{"test": "reopen_and_verify", "source": "stdlib", "identical": true, "verification": {"certificates": 1, "nodes": 4, "closed_times_checked": 1, "valid": true}}
