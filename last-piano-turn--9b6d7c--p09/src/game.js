@@ -11,6 +11,7 @@ const count=()=>record.acts.reduce((s,a)=>s+a.length,0);
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(record));}catch{}}
 function clearTip(){preview=null;message="";}
 function draw(){
+  study.sync();
   const l=level(),done=PianoRules.won(state,l);
   $("spread").hidden=record.ended;$("ending").hidden=!record.ended;
   $("track").innerHTML=LEVELS.map(v=>'<i class="'+(v.id<=l.id?'lit':'')+'"></i>').join("")+'<span>'+String(l.id).padStart(2,"0")+" / 05</span>";
@@ -38,7 +39,7 @@ function draw(){
   }
   paintBoard($("board"),l,state,pivot,preview||candidate);
 }
-function restore(){pivot="T";$("scan").value=level().id===1&&!moves().length?"+":"";state=PianoRules.replay(level(),moves());clearTip();draw();}
+function restore(){study.latest();pivot="T";$("scan").value=level().id===1&&!moves().length?"+":"";state=PianoRules.replay(level(),moves());clearTip();draw();}
 function play(action){
   if(record.ended||PianoRules.won(state,level()))return;
   const result=PianoRules.probe(level(),state,action);
@@ -78,8 +79,9 @@ $("file").onchange=async e=>{
   e.target.value="";
 };
 document.addEventListener("keydown",e=>{
-  if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||record.ended||e.target.matches("input,textarea"))return;
+  if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||record.ended||(e.target.matches("input,textarea,select")||e.target.closest("#study")))return;
   const map={ArrowUp:"moveU",ArrowLeft:"moveL",ArrowDown:"moveD",ArrowRight:"moveR","1":"T","2":"K",q:"ccw",e:"cw",z:"undo"};
   const id=map[e.key]||map[e.key.toLowerCase()];if(id){e.preventDefault();$(id).click();}
 });
+const study=createStudy(()=>record,LEVELS,names);
 restore();

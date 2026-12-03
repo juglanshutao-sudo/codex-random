@@ -41,18 +41,37 @@ const PianoRules = (() => {
     if (data.ended && data.acts.length!==levels.length) throw Error("尚未完成五幕");
     return {format:data.format,acts:data.acts,ended:data.ended};
   }
-  function nextHint(level,start) {
-    const queue=[[start,null]], seen=new Set([String(start)]);
-    for (let i=0;i<queue.length;i++) {
-      const [s,first]=queue[i];
-      for (const a of actions) {
-        const {next,blocked}=probe(level,s,a);
-        if (blocked.length||seen.has(String(next))) continue;
-        if (won(next,level)) return first||a;
-        seen.add(String(next)); queue.push([next,first||a]);
+  // Each legal move has a legal inverse with the same swept square. A BFS
+  // from the oriented goal therefore gives exact remaining distances to it.
+  const goalDistances = new WeakMap();
+  function distances(level) {
+    if (goalDistances.has(level)) return goalDistances.get(level);
+    const queue=[level.goal], result=new Map([[String(level.goal),0]]);
+    for (let i=0; i<queue.length; i++) {
+      const here=queue[i], farther=result.get(String(here))+1;
+      for (const action of actions) {
+        const {next,blocked}=probe(level,here,action), key=String(next);
+        if (blocked.length || result.has(key)) continue;
+        result.set(key,farther);
+        queue.push(next);
       }
     }
+    goalDistances.set(level,result);
+    return result;
   }
-  return {actions,equal,won,probe,replay,readRecord,nextHint};
+  function compare(level,state) {
+    const costs=distances(level), current=costs.get(String(state)) ?? null;
+    const choices=won(state,level) ? [] : actions.map(action=>{
+      const transition=probe(level,state,action);
+      const remaining=transition.blocked.length ? null : costs.get(String(transition.next)) ?? null;
+      const extra=remaining===null || current===null ? null : 1+remaining-current;
+      return {action,...transition,remaining,extra};
+    });
+    return {current,choices};
+  }
+  function nextHint(level,start) {
+    return compare(level,start).choices.find(option=>option.extra===0)?.action;
+  }
+  return {actions,equal,won,probe,replay,readRecord,nextHint,compare};
 })();
 if(typeof module!=="undefined") module.exports=PianoRules;

@@ -14,7 +14,9 @@ def run():
         p.goto('http://127.0.0.1:7409')
         def pin(): return p.locator('#board [data-pin]').get_attribute('data-pin')
         assert pin()=='B3' and 'C4' in p.locator('#scanNote').inner_text()
-        p.screenshot(path=ROOT/'evidence/v2-first-sweep.png',full_page=True)
+        # Keep the original pre-V3 capture intact across future regression runs.
+        if not (ROOT/'evidence/v2-first-sweep.png').exists():
+            p.screenshot(path=ROOT/'evidence/v2-first-sweep.png',full_page=True)
         p.locator('#K').tap()
         assert pin()=='C3' and '够用' in p.locator('#scanNote').inner_text()
         p.locator('#scan').select_option('-')

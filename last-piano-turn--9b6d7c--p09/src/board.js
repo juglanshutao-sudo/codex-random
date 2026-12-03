@@ -53,6 +53,10 @@ function paintBoard(svg,level,state,pivot,preview) {
   for(let y=0;y<rows;y++)body+=text(-10,(y+.5)*u+4,y+1);
   svg.setAttribute("viewBox",[-22,-23,cols*u+32,rows*u+32].join(" "));
   svg.setAttribute("aria-label",level.title+"；琴尾 "+position(state[0])+"、琴键 "+position(state[1])+"。固定"+(pivot==="T"?"琴尾":"琴键")+position(fixed)+"。目标琴尾 "+position(level.goal[0])+"、琴键 "+position(level.goal[1])+"。");
-  svg.innerHTML=body;
+  // Each mounted board owns its paint definitions; the live and study boards can coexist.
+  svg.innerHTML=body.replaceAll('id="lid"','id="'+svg.id+'-lid"')
+    .replaceAll('url(#lid)','url(#'+svg.id+'-lid)')
+    .replaceAll('id="hatch"','id="'+svg.id+'-hatch"')
+    .replaceAll('url(#hatch)','url(#'+svg.id+'-hatch)');
 }
 function position([x,y]){return String.fromCharCode(65+x)+(y+1);}
