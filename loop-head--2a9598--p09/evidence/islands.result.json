@@ -16,23 +16,24 @@
       "total_demand_L_s": 2.0,
       "status": "solved",
       "sweeps": 0,
+      "iteration_converged": true,
       "reference": "R",
       "head_basis": "absolute",
       "nodes": [
         {
           "id": "R",
-          "head_m": 30,
+          "head_m": 30.0,
           "net_in_L_s": -2.0,
           "demand_L_s": null,
           "mass_error_L_s": null,
           "reservoir_supply_L_s": 2.0,
-          "fixed_head_error_m": 0
+          "fixed_head_error_m": 0.0
         },
         {
           "id": "J",
           "head_m": 26.0,
           "net_in_L_s": 2.0,
-          "demand_L_s": 2,
+          "demand_L_s": 2.0,
           "mass_error_L_s": 0.0,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
@@ -62,6 +63,7 @@
       "total_demand_L_s": 0.0,
       "status": "relative",
       "sweeps": 0,
+      "iteration_converged": true,
       "reference": "U",
       "head_basis": "relative",
       "nodes": [
@@ -69,7 +71,7 @@
           "id": "U",
           "head_m": 0.0,
           "net_in_L_s": -3.0,
-          "demand_L_s": -3,
+          "demand_L_s": -3.0,
           "mass_error_L_s": 0.0,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
@@ -78,7 +80,7 @@
           "id": "V",
           "head_m": -18.0,
           "net_in_L_s": 3.0,
-          "demand_L_s": 3,
+          "demand_L_s": 3.0,
           "mass_error_L_s": 0.0,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
@@ -106,7 +108,8 @@
       "anchors": [],
       "total_demand_L_s": 1.0,
       "status": "infeasible",
-      "reason": "无定水头源且子网总需求非零"
+      "reason": "无定水头源且子网总需求非零",
+      "total_demand_exact_L_s": "1"
     }
   ]
 }

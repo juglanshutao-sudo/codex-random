@@ -18,23 +18,24 @@
       "total_demand_L_s": 9.0,
       "status": "solved",
       "sweeps": 1,
+      "iteration_converged": true,
       "reference": "R",
       "head_basis": "absolute",
       "nodes": [
         {
           "id": "R",
-          "head_m": 100,
+          "head_m": 100.0,
           "net_in_L_s": -9.0,
           "demand_L_s": null,
           "mass_error_L_s": null,
           "reservoir_supply_L_s": 9.0,
-          "fixed_head_error_m": 0
+          "fixed_head_error_m": 0.0
         },
         {
           "id": "A",
           "head_m": 64.0,
           "net_in_L_s": 0.0,
-          "demand_L_s": 0,
+          "demand_L_s": 0.0,
           "mass_error_L_s": 0.0,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
@@ -43,7 +44,7 @@
           "id": "B",
           "head_m": 64.0,
           "net_in_L_s": 0.0,
-          "demand_L_s": 0,
+          "demand_L_s": 0.0,
           "mass_error_L_s": 0.0,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
@@ -52,7 +53,7 @@
           "id": "T",
           "head_m": 28.0,
           "net_in_L_s": 9.0,
-          "demand_L_s": 9,
+          "demand_L_s": 9.0,
           "mass_error_L_s": 0.0,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null

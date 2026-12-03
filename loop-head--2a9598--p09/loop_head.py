@@ -4,7 +4,7 @@ import json
 import os
 import sys
 import tempfile
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from hydraulics import solve
@@ -19,7 +19,21 @@ def read(path):
             fields[key] = value
         return fields
 
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique, parse_float=Decimal)
+    def decimal_token(token):
+        if len(token) > 1024:
+            raise ValueError("十进制数字词元最多 1024 字符")
+        try:
+            value = Decimal(token)
+        except InvalidOperation as exc:
+            raise ValueError("十进制指数超出解析范围") from exc
+        # Canonicalize zero before exact rational conversion, even for 0e-999999999.
+        return Decimal(0) if value.is_zero() else value
+
+    def bad_constant(token):
+        raise ValueError(f"JSON 不支持数值 {token}")
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique,
+                      parse_float=decimal_token, parse_constant=bad_constant)
 
 
 def save(path, result):
@@ -42,7 +56,7 @@ def display(result):
     for i, c in enumerate(result["components"], 1):
         print(f"\n分量 {i}  {labels[c['status']]}  [{', '.join(c['members'])}]")
         if "reason" in c:
-            print(f"  {c['reason']}，净取水 {c['total_demand_L_s']:g} L/s")
+            print(f"  {c['reason']}，净取水 {c.get('total_demand_exact_L_s', c['total_demand_L_s'])} L/s")
             continue
         if c["head_basis"] == "relative":
             print(f"  取 {c['reference']} = 0 m 作为相对基准")

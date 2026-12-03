@@ -19,43 +19,44 @@
       "total_demand_L_s": 0.0,
       "status": "solved",
       "sweeps": 41,
+      "iteration_converged": true,
       "reference": "S",
       "head_basis": "absolute",
       "nodes": [
         {
           "id": "S",
-          "head_m": 60,
-          "net_in_L_s": -3.999999999997197,
+          "head_m": 60.0,
+          "net_in_L_s": -3.9999999999971965,
           "demand_L_s": null,
           "mass_error_L_s": null,
-          "reservoir_supply_L_s": 3.999999999997197,
-          "fixed_head_error_m": 0
+          "reservoir_supply_L_s": 3.9999999999971965,
+          "fixed_head_error_m": 0.0
         },
         {
           "id": "L",
-          "head_m": 56.00000000020619,
-          "net_in_L_s": -6.680034293594449e-16,
-          "demand_L_s": 0,
-          "mass_error_L_s": -6.680034293594449e-16,
+          "head_m": 56.0000000002062,
+          "net_in_L_s": -4.7004754172e-16,
+          "demand_L_s": 0.0,
+          "mass_error_L_s": -4.7004754172e-16,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
         },
         {
           "id": "U",
           "head_m": 55.99999999980502,
-          "net_in_L_s": -1.1083534100408055e-15,
-          "demand_L_s": 0,
-          "mass_error_L_s": -1.1083534100408055e-15,
+          "net_in_L_s": -2.12995245828e-15,
+          "demand_L_s": 0.0,
+          "mass_error_L_s": -2.12995245828e-15,
           "reservoir_supply_L_s": null,
           "fixed_head_error_m": null
         },
         {
           "id": "K",
           "head_m": 52.0,
-          "net_in_L_s": 3.9999999999971987,
+          "net_in_L_s": 3.999999999997199,
           "demand_L_s": null,
           "mass_error_L_s": null,
-          "reservoir_supply_L_s": -3.9999999999971987,
+          "reservoir_supply_L_s": -3.999999999997199,
           "fixed_head_error_m": 0.0
         }
       ],
@@ -64,17 +65,17 @@
           "id": "SL",
           "from": "S",
           "to": "L",
-          "flow_L_s": 1.9999999999484515,
-          "loss_m": 3.999999999793806,
-          "law_error_m": 1.7763568394002505e-15
+          "flow_L_s": 1.999999999948451,
+          "loss_m": 3.999999999793804,
+          "law_error_m": -4.000002657299401e-15
         },
         {
           "id": "UL",
           "from": "U",
           "to": "L",
-          "flow_L_s": 1.0309641842010208e-10,
-          "loss_m": 1.0628871491052763e-20,
-          "law_error_m": -4.011724286207814e-10
+          "flow_L_s": 1.0309752995245828e-10,
+          "loss_m": 1.0629100682298033e-20,
+          "law_error_m": -4.011800000106291e-10
         },
         {
           "id": "UK",
@@ -82,15 +83,15 @@
           "to": "K",
           "flow_L_s": 1.9999999999456501,
           "loss_m": 3.9999999997826006,
-          "law_error_m": 2.241939967007056e-11
+          "law_error_m": 2.241959999704609e-11
         },
         {
           "id": "KL",
           "from": "K",
           "to": "L",
-          "flow_L_s": -2.0000000000515485,
-          "loss_m": -4.000000000206194,
-          "law_error_m": 1.7763568394002505e-15
+          "flow_L_s": -2.000000000051549,
+          "loss_m": -4.000000000206196,
+          "law_error_m": -3.999997342700599e-15
         },
         {
           "id": "SU",
@@ -98,7 +99,7 @@
           "to": "U",
           "flow_L_s": 2.0000000000487455,
           "loss_m": 4.000000000194982,
-          "law_error_m": -1.7763568394002505e-15
+          "law_error_m": -2.0000023761237703e-15
         }
       ],
       "loops": [
@@ -107,12 +108,12 @@
             {
               "edge": "UL",
               "sign": 1,
-              "drop_m": 1.0628871491052763e-20
+              "drop_m": 1.0629100682298033e-20
             },
             {
               "edge": "SL",
               "sign": -1,
-              "drop_m": -3.999999999793806
+              "drop_m": -3.999999999793804
             },
             {
               "edge": "SU",
@@ -120,7 +121,7 @@
               "drop_m": 4.000000000194982
             }
           ],
-          "closure_m": 4.011759813344602e-10
+          "closure_m": 4.011780000103479e-10
         },
         {
           "steps": [
@@ -132,12 +133,12 @@
             {
               "edge": "KL",
               "sign": 1,
-              "drop_m": -4.000000000206194
+              "drop_m": -4.000000000206196
             },
             {
               "edge": "SL",
               "sign": -1,
-              "drop_m": -3.999999999793806
+              "drop_m": -3.999999999793804
             },
             {
               "edge": "SU",
@@ -145,11 +146,11 @@
               "drop_m": 4.000000000194982
             }
           ],
-          "closure_m": -2.241762331323116e-11
+          "closure_m": -2.2417599999984564e-11
         }
       ],
-      "max_mass_error_L_s": 1.1083534100408055e-15,
-      "max_energy_error_m": 4.011759813344602e-10,
+      "max_mass_error_L_s": 2.12995245828e-15,
+      "max_energy_error_m": 4.011800000106291e-10,
       "passed": true
     }
   ]
