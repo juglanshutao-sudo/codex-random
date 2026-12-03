@@ -10,8 +10,59 @@ function restore(){try{const data=JSON.parse(localStorage.getItem(saveKey));if(!
   if(Array.isArray(data.best))best=levels.map((l,i)=>Number.isInteger(data.best[i]) && data.best[i]>=0 && data.best[i]<=l.birds.length?data.best[i]:0);
 }catch{}}
 function save(){try{localStorage.setItem(saveKey,JSON.stringify({stage,logs,best}));}catch{}}
-function toStage(i){stage=i;chosen=0;save();render();}
-function draw(){const l=levels[stage],s=run(l,logs[stage]),n=s.turn<l.winds.length?flight(l,s,s.flags?chosen:0):null;paintFlight($('sky'),stage,s,n);}
+let inspection=null;
+function toStage(i){stage=i;chosen=0;inspection=null;save();render();}
+function draw(){
+  const level=levels[stage], path=logs[stage];
+  if(inspection){
+    const route=inspection.useAlt?inspection.report.alternative.actions:path;
+    const at=inspection.step, state=run(level,route.slice(0,at));
+    const next=at<route.length?flight(level,state,route[at]):null;
+    paintFlight($('sky'),stage,state,next);
+    return;
+  }
+  const state=run(level,path);
+  const predicted=state.turn<level.winds.length?flight(level,state,state.flags?chosen:0):null;
+  paintFlight($('sky'),stage,state,predicted);
+}
+function gapText(direction,gaps){
+  if(!gaps.length)return '';
+  const lo=Math.min(...gaps),hi=Math.max(...gaps);
+  return '，'+gaps.length+' 只偏'+direction+' '+lo+(hi===lo?'':'–'+hi)+' 格';
+}
+function gateText(g){
+  return '第 '+g.at+' 拍，高度 '+g.min+'–'+g.max+'：'+g.landed+' 只归巢'+gapText('高',g.above)+gapText('低',g.below)+'。';
+}
+function decisionText(r){
+  const alt=r.alternative;
+  if(!alt)return '穷举单拍及两拍调整后，没有找到能提高归巢数的另一条合法路线。';
+  const changes=alt.changed.map(d=>'第 '+d.turn+' 拍把“'+actionNames[d.from]+'”换成“'+actionNames[d.to]+'”').join('，');
+  return changes+'，其余拍照原样飞，归巢数会从 '+r.score+' 变为 '+alt.score+'。';
+}
+function showFrame(){
+  const ins=inspection,level=levels[stage],alt=ins.report.alternative;
+  const actions=ins.useAlt?alt.actions:logs[stage], at=ins.step;
+  const state=run(level,actions.slice(0,at)), label=ins.useAlt?'对照路线':'实际路线';
+  const shot=at===0?'起飞前':'第 '+at+' 拍后';
+  const upcoming=level.gates.find(g=>g.at>at);
+  $('targetLine').textContent=upcoming?'下处栖带 · 第 '+upcoming.at+' 拍，高度 '+upcoming.min+'–'+upcoming.max:'所有栖带已飞过';
+  $('frameLabel').hidden=false;$('frameLabel').textContent='回放 · '+label+' · '+shot;
+  $('scrub').max=actions.length;$('scrub').value=at;
+  $('scrubLabel').textContent='回放进度 · '+shot;
+  $('actualTrack').setAttribute('aria-pressed',String(!ins.useAlt));
+  $('altTrack').setAttribute('aria-pressed',String(ins.useAlt));
+  $('altTrack').hidden=!alt;
+  const last=at?'本拍'+actionNames[actions[at-1]]+'。':'';
+  $('frameText').textContent=label+' · '+last+'累计 '+count(state)+' 只归巢，余旗 '+state.flags+' 面。'+(at<actions.length?'下一拍'+actionNames[actions[at]]+'。':'已到终点。');
+  const states=ins.useAlt?Debrief.frames(level,actions):ins.report.history;
+  $('gatesReport').replaceChildren(...level.gates.map(g=>{const li=document.createElement('li');li.textContent=gateText(Debrief.gateResult(g,states));return li;}));
+  draw();
+}
+function endReview(level,actions){
+  if(!inspection)inspection={report:Debrief.report(level,actions),useAlt:false,step:actions.length};
+  $('decision').textContent=decisionText(inspection.report);
+  showFrame();
+}
 function render(){
   const l=levels[stage],path=logs[stage],s=run(l,path),done=s.turn===l.winds.length,landed=count(s);
   if(!s.flags)chosen=0;
@@ -19,6 +70,10 @@ function render(){
   $('siteEnglish').textContent=l.en;$('siteTime').textContent=l.place+' · '+l.time;$('name').textContent=l.name;$('story').textContent=l.arrival;
   $('turn').textContent=done?'航程结束':'第 '+(s.turn+1)+' / '+l.winds.length+' 拍';
   $('clock').textContent=done?'日落':windNames[l.winds[s.turn]+1];$('tally').textContent=landed+' / '+l.goal;$('stock').textContent=s.flags+' 面';
+  const target=l.gates.find(g=>g.at>s.turn);
+  $('targetLine').textContent=target?'下处栖带 · 第 '+target.at+' 拍，高度 '+target.min+'–'+target.max:'所有栖带已飞过';
+  if(!done)inspection=null;
+  $('review').hidden=!done;$('frameLabel').hidden=!done;
   $('flightTools').hidden=done;$('ending').hidden=!done;$('undo').disabled=!s.turn;$('reset').disabled=!s.turn;
   [...$('atlas').children].forEach((b,i)=>{b.setAttribute('aria-current',i===stage);b.textContent=(i+1)+'  '+levels[i].name+(best[i]>=levels[i].goal?' ✓':'');});
   [...$('actions').children].forEach((b,i)=>{b.disabled=(!s.flags && !!i)||done;b.setAttribute('aria-pressed',i===chosen);});
@@ -29,15 +84,20 @@ function render(){
   $('positions').textContent='在飞各鸟高度　'+(s.birds.filter(b=>!b.roost).map(b=>b.y).join('、')||'全部入栖');
   $('timeline').replaceChildren();if(!path.length){const e=document.createElement('li');e.className='empty';e.textContent='尚未起飞。';$('timeline').append(e);}
   path.forEach((a,i)=>{const el=document.createElement('li');el.textContent=(i+1)+' · '+actionNames[a];$('timeline').append(el);});
-  draw();
+  if(done)endReview(l,path);else draw();
 }
 restore();
 levels.forEach((l,i)=>{const b=document.createElement('button');b.onclick=()=>toStage(i);$('atlas').append(b);});
 actionNames.forEach((name,i)=>{const b=document.createElement('button'),ic=document.createElement('span');ic.textContent=signs[i];ic.setAttribute('aria-hidden','true');b.append(ic,name);b.onclick=()=>{chosen=i;render();};$('actions').append(b);});
-$('advance').onclick=()=>{logs[stage].push(chosen);const s=run(levels[stage],logs[stage]);if(s.turn===levels[stage].winds.length)best[stage]=Math.max(best[stage],count(s));chosen=0;save();render();if($('flightTools').hidden)$('next').focus();};
+$('advance').onclick=()=>{logs[stage].push(chosen);const s=run(levels[stage],logs[stage]);if(s.turn===levels[stage].winds.length)best[stage]=Math.max(best[stage],count(s));chosen=0;save();render();if($('flightTools').hidden)$('outcome').focus();};
 $('undo').onclick=()=>{logs[stage].pop();chosen=0;save();render();};
 $('reset').onclick=()=>{logs[stage]=[];chosen=0;save();render();};
 $('next').onclick=()=>{if(count(run(levels[stage],logs[stage]))>=levels[stage].goal && stage<2)toStage(stage+1);else $('reset').click();};
+$('replayLink').onclick=()=>{$('scrub').focus();$('review').scrollIntoView({block:'nearest'});};
+$('scrub').oninput=()=>{inspection.step=Number($('scrub').value);showFrame();};
+$('actualTrack').onclick=()=>{inspection.useAlt=false;showFrame();};
+$('altTrack').onclick=()=>{inspection.useAlt=true;showFrame();};
 $('rulesBtn').onclick=()=>{const open=$('rules').hidden;$('rules').hidden=!open;$('rulesBtn').setAttribute('aria-expanded',open);};
-$('export').onclick=()=>{const l=levels[stage],path=logs[stage],s=run(l,path);const lines=['暮鸟领航 · 飞行手记',l.place+' / '+l.name+' / '+l.time,''];path.forEach((a,i)=>{const at=run(l,path.slice(0,i+1));lines.push((i+1)+'　'+actionNames[a]+'　'+windNames[l.winds[i]+1]+'　累计归巢 '+count(at));});lines.push('','归巢 '+count(s)+' / 目标 '+l.goal+'；余旗 '+s.flags+'。');const a=document.createElement('a');const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='暮鸟领航-'+l.name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);};
+$('export').onclick=()=>{const l=levels[stage],path=logs[stage],s=run(l,path);const lines=['暮鸟领航 · 飞行手记',l.place+' / '+l.name+' / '+l.time,''];path.forEach((a,i)=>{const at=run(l,path.slice(0,i+1));lines.push((i+1)+'　'+actionNames[a]+'　'+windNames[l.winds[i]+1]+'　累计归巢 '+count(at));});lines.push('','归巢 '+count(s)+' / 目标 '+l.goal+'；余旗 '+s.flags+'。');if(path.length){const rep=Debrief.report(l,path);lines.push('',...rep.gates.map(gateText));if(path.length===l.winds.length)lines.push(decisionText(rep));}
+const a=document.createElement('a');const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='暮鸟领航-'+l.name+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);};
 new ResizeObserver(draw).observe($('sky'));render();

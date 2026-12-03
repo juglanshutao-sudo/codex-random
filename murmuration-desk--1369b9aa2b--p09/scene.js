@@ -44,11 +44,19 @@
     canvas.width=stamp.width;canvas.height=stamp.height;const c=canvas.getContext('2d');c.scale(dpr,dpr);c.drawImage(stamp,0,0,w,h);
     const l=Flock.levels[stage],x=t=>w*(.095+.80*t/l.winds.length),y=n=>h*(.12+.60*n/12);
     c.font='bold '+(w<440?10:12)+'px monospace';
+    // Every third altitude is marked; the hatching has the same vertical scale.
+    c.save();c.font='bold '+(w<440?10:12)+'px monospace';c.textAlign='right';
+    for(let n=0;n<=12;n+=3){const row=y(n);
+      c.strokeStyle='rgba(35,62,48,.22)';c.lineWidth=.65;c.setLineDash([2,6]);c.beginPath();c.moveTo(w*.061,row);c.lineTo(w*.97,row);c.stroke();
+      c.fillStyle='#263c33';c.fillText(String(n),w*.045,row+3);
+    }
+    c.restore();
     for(const gate of l.gates){
       const gx=x(gate.at),top=y(gate.min-.5),btm=y(gate.max+.5),bw=w*.067;
       c.fillStyle='rgba(249,238,186,.6)';c.fillRect(gx-bw/2,top,bw,btm-top);c.save();c.beginPath();c.rect(gx-bw/2,top,bw,btm-top);c.clip();
       c.strokeStyle='rgba(49,92,66,.48)';c.lineWidth=.8;for(let j=-(btm-top);j<bw;j+=6){c.beginPath();c.moveTo(gx-bw/2+j,btm);c.lineTo(gx-bw/2+j+btm-top,top);c.stroke();}c.restore();
-      c.lineWidth=1.4;c.strokeStyle='#30523b';c.strokeRect(gx-bw/2,top,bw,btm-top);c.fillStyle='#344438';c.textAlign='center';c.fillText('栖 '+gate.at,gx,top-5);
+      c.lineWidth=1.4;c.strokeStyle='#30523b';c.strokeRect(gx-bw/2,top,bw,btm-top);c.fillStyle='#344438';c.textAlign='center';const label='第'+gate.at+'拍',labelWidth=c.measureText(label).width;
+      c.fillStyle='#334939';c.fillRect(gx-labelWidth/2-3,top-17,labelWidth+6,15);c.fillStyle='#fff6d8';c.fillText(label,gx,top-5);
     }
     function pos(b,s){return [x(b.roost||s.turn)+((b.id%3)-1)*w*.013, y(b.y)+((b.id%3)-1)*h*.009];}
     if(next){for(const b of state.birds){if(b.roost)continue;const [a,d]=pos(b,state),[e,f]=pos(next.birds[b.id],next);c.strokeStyle='#3e5349';c.lineWidth=.95;c.setLineDash([3,4]);c.beginPath();c.moveTo(a,d);c.lineTo(e,f);c.stroke();c.setLineDash([]);c.beginPath();c.arc(e,f,3.4,0,Math.PI*2);c.fillStyle='#f9edc9';c.fill();c.stroke();}}

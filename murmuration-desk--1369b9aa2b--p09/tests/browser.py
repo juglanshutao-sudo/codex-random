@@ -22,7 +22,7 @@ url = f'http://127.0.0.1:{server.server_port}/index.html'
 with sync_playwright() as p:
     chromium = os.environ.get("CHROMIUM") or shutil.which("chromium")
     browser = p.chromium.launch(executable_path=chromium, args=["--no-sandbox", "--disable-dev-shm-usage"])
-    for viewport in [(1240,830),(390,844)]:
+    for viewport in [(1240,830),(360,740)]:
         mobile = viewport[0]<600
         page=browser.new_page(viewport={"width":viewport[0],"height":viewport[1]},has_touch=mobile)
         errors=[]
@@ -33,6 +33,11 @@ with sync_playwright() as p:
         page.screenshot(path=out/f"{prefix}-{'mobile' if mobile else 'desktop'}.png",full_page=True)
         assert page.locator("#actions button").nth(3).get_attribute("aria-pressed")=="true"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator("#targetLine").inner_text()=="下处栖带 · 第 5 拍，高度 7–10"
+        if mobile:
+            btn=page.locator("#advance").bounding_box()
+            assert btn["y"]+btn["height"]<=viewport[1],btn
+            assert page.locator(".caption").bounding_box()["y"]>btn["y"]
         page.get_by_text("飞行规则",exact=True).click()
         assert page.locator("#rules").is_visible()
         page.locator("#rulesBtn").click()
@@ -49,16 +54,37 @@ with sync_playwright() as p:
                     page.locator("#actions button").nth(action).click()
                     page.locator("#advance").click()
             assert page.locator("#outcome").inner_text()=="本关归巢成功"
+            assert page.evaluate("document.activeElement.id")=="outcome"
             assert page.locator("#tally").inner_text().startswith(str(row["best"]))
+            assert "归巢数会从" in page.locator("#decision").inner_text()
+            before = page.locator("#tally").inner_text()
+            page.locator("#replayLink").click()
+            page.locator("#scrub").press("Home")
+            assert "起飞前" in page.locator("#frameLabel").inner_text()
+            assert "累计 0 只归巢" in page.locator("#frameText").inner_text()
+            page.locator("#altTrack").click()
+            page.locator("#scrub").press("End")
+            assert "对照路线" in page.locator("#frameLabel").inner_text()
+            assert before == page.locator("#tally").inner_text()
+            page.locator("#actualTrack").click()
+            assert "累计 "+str(row["best"])+" 只归巢" in page.locator("#frameText").inner_text()
         with page.expect_download() as d:
             page.locator("#export").click()
         content=Path(d.value.path()).read_text()
-        assert "归巢 9 / 目标 8" in content
+        assert "归巢 9 / 目标 8" in content and "归巢数会从 9 变为 0" in content
         page.locator("#next").click()
         for _ in routes[2]["winds"]: page.locator("#advance").click()
         assert page.locator("#outcome").inner_text()=="未达归巢目标"
+        assert "2 只偏低 1 格" in page.locator("#gatesReport").inner_text()
+        assert "第 6 拍" in page.locator("#decision").inner_text()
+        page.screenshot(path=out/f"{prefix}-finish-{'mobile' if mobile else 'desktop'}.png",full_page=True)
+        page.locator("#altTrack").click()
+        assert "累计 8 只归巢" in page.locator("#frameText").inner_text()
+        page.locator("#undo").click()
+        assert not page.locator("#review").is_visible()
+        assert "第 7 拍" in page.locator("#targetLine").inner_text()
         assert not errors,errors
-        print(viewport,"three perfect finishes, loss, keyboard, undo, reload, log download, width and error checks passed")
+        print(viewport,"three perfect clears, all-wait loss, both replay tracks, first/last frames, real-vs-alternate score, gate gaps, export, keyboard, undo, reload and viewport checks passed")
         page.close()
     browser.close()
 
