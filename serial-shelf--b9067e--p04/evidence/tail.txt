@@ -1,0 +1,18 @@
+Eligible count N=12 | label endpoint L=12 | k=3 | subsets=220
+Unused slots=3 | after 12 copies | last reserved slot=15
+maximum   rank    subsets   probability
+      3      3          1   1/220
+      4      4          3   3/220
+      5      5          6   3/110
+      6      6         10   1/22
+      7      7         15   3/44
+      8      8         21   21/220
+      9      9         28   7/55
+     10     10         36   9/55
+     11     11         45   9/44
+     12     12         55   1/4
+estimator   target             mean         bias          mse
+maximum     eligible_count      39/4         -9/4       189/20
+maximum     label_endpoint      39/4         -9/4       189/20
+corrected   eligible_count        12            0         39/5
+corrected   label_endpoint        12            0         39/5

@@ -1,0 +1,47 @@
+{
+  "slug": "far-coefficient",
+  "title": "远项读数 · 递推序列随机访问",
+  "category": "G",
+  "goal": "离散数学或算法课程使用者由初项与常系数递推直接查询极远项，逐位核对为什么跳过中间项。",
+  "action": "输入递推及模数，查询例如第 10^18 项，展开索引二进制各位对应的多项式演算，并让另一算法复查结果。",
+  "mechanism": "用初始段与 Q(x)=1−c₁x−…−c_dxᵈ 得到生成函数分子。每轮用 Q(−x) 同乘，按当前索引最低位选取分子奇偶项并取分母偶项取半，索引减半。独立验证计算 xᴺ 在特征多项式模下的余式再与初项作内积。",
+  "io": "初项、整数系数、模数≥2、非负任意精度索引 → 精确模值、每轮奇偶选择和 P/Q、分母奇次项消失的核验、验证状态。",
+  "novelty": "20261201-fen-781d-P04 逐项递推特定的碰撞生存概率，20261201-8e47ad13-P12 处理多元理想成员。这里解决任意输入递推的远距随机访问，代数核心是生成函数奇偶抽取与降半。",
+  "risks": [
+    "递推系数顺序与特征多项式顺序易弄反，Fibonacci 例子无法独自发现。",
+    "复合模数有零因子，若借助域上的除法会排除原本有效的递推。"
+  ],
+  "unknown": "对称、稀疏或尾系数为零的递推，是否每一轮都保留可核对的次数与规范化？",
+  "check": "小索引直接递推，极大索引用独立多项式模幂余式核算；覆盖非对称四阶、常值、模 2、模 8、N=0、N<d、尾零和 100 位索引。源算法以普通乘法实现时按 O(d² log N) 报告。",
+  "conditions": "规定 c₁ 对应前一项，模运算以非负剩余类输出。生成函数始终采用单位常数分母，原始输入检查长度。返回与索引二进制位数成比例的执行记录。",
+  "value": "AtCoder 的公开题解把真实比赛问题化为远指数的有理函数系数；现有竞赛库带 Library Checker 验证入口，能提供可重复校验的样例。",
+  "refs": [
+    {
+      "title": "Bostan and Mori, N-th Term of a Linearly Recurrent Sequence",
+      "url": "https://arxiv.org/abs/2008.08822",
+      "note": "原论文给出从递推到有理生成函数的关系及按索引最低位递减的算法。"
+    },
+    {
+      "title": "AtCoder ABC300 editorial",
+      "url": "https://atcoder.jp/contests/ABC300/editorial/6286/print",
+      "note": "公开赛题解显式推导奇偶子序列及远指数读数的计算。"
+    },
+    {
+      "title": "cp-library Bostan-Mori Algorithm",
+      "url": "https://rniya.github.io/cp-library/src/polynomial/BostanMori.hpp.html",
+      "note": "发布了从初项/系数到生成函数的接口与 Library Checker 测试链接。"
+    }
+  ],
+  "query": "Bostan|Kitamasa|Fiduccia|linear.{0,8}recurr|线性递推|常系数递推|远项|生成函数|形式幂级数",
+  "group": "systems",
+  "selected": true,
+  "slot": "P16",
+  "directory": "far-coefficient--b9067e--p16",
+  "history_lookup": {
+    "query": "Bostan|Kitamasa|Fiduccia|linear.{0,8}recurr|线性递推|常系数递推|远项|生成函数|形式幂级数",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [],
+    "registry_hits": []
+  }
+}

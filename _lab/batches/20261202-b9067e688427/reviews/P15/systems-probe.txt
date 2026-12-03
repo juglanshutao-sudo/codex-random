@@ -1,0 +1,4 @@
+26 physical puzzle CLI solve/save/check round trips agree with SymPy: {'reachable': 16, 'unreachable': 10}
+changed forward/self DAG ref: 2 {"status": "error", "reason": "bad DAG reference"}
+same completed proof, budget 103 : --steps 0 -> 0 reachable ; --steps 32 -> 3 {"status": "unknown", "reason": "operation budget exhausted"}
+12-point reverse: visible 32 complete False program ids [18, 107, 103, 98, 92, 85, 77, 68, 55, 14, 12] default report fields ['chain_verified', 'order', 'playback_complete', 'program', 'status', 'steps', 'trace']

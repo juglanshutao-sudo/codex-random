@@ -1,0 +1,28 @@
+$ python3 -B replay.py examples/asymmetric.json demo/five.json
+PASS: 3 rounds; a[5] = 7 (mod 8)
+exit 0
+
+Changed only round 2 numerator_product, leaving value=7 and match=true.
+$ python3 -B replay.py examples/asymmetric.json -
+replay failed: round 2.numerator_product[1]: expected 3, got 0
+exit 1
+
+Changed only round 2 bit, leaving value=7 and match=true.
+$ python3 -B replay.py examples/asymmetric.json -
+replay failed: round 2.bit: expected 0, got 1
+exit 1
+
+Changed only round 2 index, leaving value=7 and match=true.
+$ python3 -B replay.py examples/asymmetric.json -
+replay failed: round 2.index: expected '2', got '1'
+exit 1
+
+Saved genuine report from python3 -B far.py examples/coin-ways.json --trace --json
+$ python3 -B replay.py examples/coin-ways.json -
+PASS: 60 rounds; a[1000000000000000000] = 552 (mod 1001)
+exit 0
+
+Saved genuine report from python3 -B far.py examples/wide-integers.json --trace --exact-json
+$ python3 -B replay.py examples/wide-integers.json -
+PASS: 129 rounds; a[340282366920938463463374607431768211456] = 1152921504606846977 (mod 1152921504606846979)
+exit 0

@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P15",
+  "project_id": "20261202-b9067e688427-P15",
+  "category": "G",
+  "title": "步法筛 · 置换群成员分解",
+  "core_mechanism": "确定性 Schreier 稳定子链、原动作直线程序回放、基于闭轨道与降级余子的证书校验",
+  "keywords": [
+    "置换群",
+    "稳定子链",
+    "Schreier",
+    "构造性成员证明",
+    "轨道"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 sieve.py solve examples/square.json",
+  "demo": "DEMO.md",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P15/README.md"
+}

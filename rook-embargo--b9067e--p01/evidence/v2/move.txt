@@ -1,0 +1,11 @@
+examples/move-before.board  4×4  forbidden=6
+  rook numbers (k = 0…n) 1 6 9 2 0
+  signed terms 24 -36 18 -2 0
+  legal 4 / 24 = 1/6   change +0
+examples/move-after.board  4×4  forbidden=6
+  rook numbers (k = 0…n) 1 6 10 6 1
+  signed terms 24 -36 20 -6 1
+  legal 3 / 24 = 1/8   change -1
+  moved ban [2, 4] → [4, 2] (row, column; 1-based)
+  common background: 4 schedules; using old cell 0, new cell 1, both 0
+  gained 0 − lost 1 = -1

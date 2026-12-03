@@ -1,0 +1,59 @@
+{
+  "slug": "mixwater-log",
+  "title": "面团水温校准簿",
+  "category": "C",
+  "goal": "面包师从同一搅拌工艺的历史实测批次推算摩擦因子，确定下一锅的用水温度。",
+  "action": "记录上一批环境、面粉、水、预发酵种及出缸面温，按搅拌工艺选择样本，再指定目标出缸温度。",
+  "mechanism": "用三因素或四因素经验式反演每个历史批次的摩擦因子；按同一工艺分组，汇总样本范围与中位数，回代计算下一锅的目标水温和样本范围对应的水温区间。",
+  "io": "同工艺历史温度、测量单位、直揉/含预发酵种、目标面温 → 每次反算结果、目标水温及基于历史变化的区间。",
+  "novelty": [
+    "mix-ticket 由烘焙百分比计算配方重量，oven-tide 是烘烤排程游戏；本项目用实测出缸温度校准搅拌设备与工艺。"
+  ],
+  "risks": [
+    "摄氏与华氏混用时把温差换算成绝对温度。",
+    "手揉与机器搅拌或不同时间、速度合并导致错误外推。"
+  ],
+  "unknown": "一个已有混合日志是否能按相同工艺回推下次用水，并识别没有匹配样本的情形。",
+  "check": "参考实例中直揉面团 76°F、粉 72°F、室 74°F、摩擦因子 24°F 得水温 58°F；带预发酵种实例为 67°F。将样本温度整体换成摄氏再反算，应与最终水温的绝对换算一致。",
+  "conditions": [
+    "三因素与四因素样本分别计算",
+    "温差推导正确且不能跨工艺静默借用样本",
+    "所需温度超出用户可用水温区间时明确指出"
+  ],
+  "value": "让已有配方能适应不同季节与搅拌设备，保留每次温度建议所依据的批次记录。",
+  "refs": [
+    {
+      "title": "King Arthur Baking · Dough Temperature",
+      "url": "https://www.kingarthurbaking.com/pro/reference/dough-temperature",
+      "observation": "专业指南分别给出直揉与预发酵种配方的因素数、输入温度及 58°F、67°F 的已算示例。"
+    },
+    {
+      "title": "King Arthur Baking · Determining the friction factor",
+      "url": "https://www.kingarthurbaking.com/blog/2018/08/27/determining-the-friction-factor-in-baking",
+      "observation": "实际试拌记录说明设备、转速、揉面时长及面量可显著影响摩擦因子，并说明如何从实测温度反算。"
+    },
+    {
+      "title": "Gisslen · Professional Baking, 7th edition",
+      "url": "https://resources.escoffier.edu/textbooks/gisslen/professional_baking7th.pdf#page=151",
+      "observation": "职业烘焙教材的用水温度段落按搅拌机、面量、面团类型讨论摩擦因子与目标面温。"
+    }
+  ],
+  "query": "desired.dough|dough.temp|面团温度|面温|friction.factor|揉面|烘焙|mix.ticket|oven.tide",
+  "group": "demand",
+  "selected": true,
+  "slot": "P08",
+  "directory": "mixwater-log--b9067e--p08",
+  "history_lookup": {
+    "query": "desired.dough|dough.temp|面团温度|面温|friction.factor|揉面|烘焙|mix.ticket|oven.tide",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "mix-ticket--7ef6--p06",
+      "oven-tide--ece7--p09"
+    ],
+    "registry_hits": [
+      "registry/20261201-7ef6eccb27/P06.json",
+      "registry/20261201-ece7f16465/P09.json"
+    ]
+  }
+}

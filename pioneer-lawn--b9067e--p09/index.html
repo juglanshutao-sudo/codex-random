@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1e3b30"><title>下一门的引球 · Pioneer Lawn</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="mast"><div class="wordmark"><span class="crest" aria-hidden="true">♧</span><i>Pioneer Lawn</i></div><button id="rules" class="quiet">球场手册 <span aria-hidden="true">↗</span></button></div></header>
+<main>
+<section class="intro"><div><small class="kicker">ASSOCIATION CROQUET</small><h1>下一门的引球</h1><p>一回合的四球残局。借一颗球，为下一道门留下接应。</p></div><div class="scorecard"><div><small>已过球门</small><strong id="score"></strong></div><div><small>本局杆数</small><strong id="strokes"></strong></div></div></section>
+<nav id="courses" aria-label="选择球场"></nav>
+<div class="playarea">
+<section class="fieldcard" aria-label="草场和球位">
+<div class="fieldhead"><div class="fieldtitle"><span class="flag" aria-hidden="true">⚑</span><h2 id="course-name"></h2></div><span id="gate-target" class="gate-target"></span></div>
+<div class="lawnwrap"><canvas id="lawn" width="1560" height="960" aria-label="9列7行球场，图下列出四球坐标与死活资格，可选落点也列在本杆行动区"></canvas></div>
+<div class="fieldkey"><span><i class="goldmark"></i>当前球门</span><span><i class="whitemark"></i>后续球门</span><span><i class="ringmark"></i>可选目标</span></div>
+<section id="roster" aria-label="四球球位" tabindex="0"><ul id="ball-list"></ul></section>
+<div class="fieldfoot"><div><b id="note-title">球场笔记</b><p id="note" aria-live="polite" aria-atomic="true"></p></div></div>
+</section>
+<section class="control" aria-labelledby="action-heading"><div class="controltop"><span>本杆行动</span><strong id="phase-label"></strong></div><div id="controls"></div><div class="toolrow"><button id="undo">↶ 撤销</button><button id="end">交棒</button></div><p id="message" role="status"></p><div class="routebox"><h3>本场球门</h3><div id="route"></div></div></section>
+</div>
+<section class="log"><div class="loghead"><div><small class="kicker">SCOREBOOK</small><h2>逐杆球谱</h2></div><div class="logtools"><button id="study" hidden>复盘接应球</button><button id="review">回看球谱</button><button id="reset">重新开局</button></div></div><div id="history"></div></section>
+</main>
+<dialog id="manual"><div class="dialoghead"><h2>球场手册</h2><button data-close aria-label="关闭球场手册">×</button></div><p>控制蓝球，按编号和箭头连过本场的全部球门。每杆前，先看过门后能碰到谁。</p><ol><li><b>碰活球。</b> 横纵步数之和最多 2。碰中后必须让蓝球贴到目标球旁。</li><li><b>送两球。</b> 从贴球点分送，蓝球横或纵走 1 格；被借球横或纵走 1 格或 3 格。两处落点须在界内且空闲。完成后，被借球在本门内变死，你得 1 次续击。</li><li><b>过正门。</b> 蓝球站在入口，出口空闲，即可过门。过门刷新三颗活球，续击仍只得 1 次。</li><li><b>断连。</b> 无正向球门可过且两步内没有可借活球，即交棒。也可主动交棒。撤销可以恢复每一步。</li></ol><p class="manualscope">离散战术练习。只计杆型的落点，不计算沿线碰撞、旋转、草速、撞柱和正式双人赛的完整规则。</p><button class="primary" data-close>回到草场</button></dialog>
+<dialog id="study-dialog" aria-labelledby="study-title"><div class="dialoghead"><h2 id="study-title">复盘接应球</h2><button data-close aria-label="关闭接应球复盘">×</button></div>
+<p class="study-intro">保留蓝球落点，重打已经过门的一杆。比较同一门后的接应距离。</p>
+<label class="study-select">门前的贴球杆<select id="study-turn"></select></label>
+<div id="study-actual"></div>
+<label class="study-select">试另一处落点<select id="study-other"></select></label>
+<div id="study-trial" aria-live="polite" aria-atomic="true"></div>
+</dialog>
+<dialog id="film"><div class="dialoghead"><h2>球谱回放</h2><button data-close aria-label="关闭回放">×</button></div><div id="frame"></div><div class="filmnav"><button id="prev">← 上一杆</button><button id="next">下一杆 →</button></div></dialog>
+<script type="module" src="ui.mjs"></script></body></html>

@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P08",
+  "project_id": "20261202-b9067e688427-P08",
+  "category": "C",
+  "title": "面团水温校准簿",
+  "core_mechanism": "从同一工艺的出缸实测反演三因素或四因素摩擦因子，用历史中位数和极值开出带外推提示的下一锅用水单。",
+  "keywords": [
+    "烘焙",
+    "面团温度",
+    "摩擦因子",
+    "预发酵种",
+    "温差",
+    "搅拌日志"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 mixwater.py demo",
+  "demo": "evidence/summer-ticket.txt",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P08/README.md"
+}

@@ -1,0 +1,18 @@
+{
+  "unit": "F",
+  "checked_utc": "2026-12-02",
+  "sources": {
+    "guide": "https://www.kingarthurbaking.com/pro/reference/dough-temperature",
+    "field": "https://www.kingarthurbaking.com/blog/2018/08/27/determining-the-friction-factor-in-baking"
+  },
+  "published_calibration_cases": [
+    {"id":"guide-straight","source":"guide","flour":71,"room":73,"water":66,"actual":78,"expected_factor_delta_F":24},
+    {"id":"guide-preferment","source":"guide","flour":68,"room":68,"water":85,"preferment":71,"actual":80,"expected_factor_delta_F":28},
+    {"id":"reported-summer-baguettes","source":"field","flour":73,"room":73,"water":67,"preferment":76,"actual":78,"derived_factor_delta_F":23}
+  ],
+  "independent_planning_examples": [
+    {"id":"guide-straight-target","source":"guide","target":76,"flour":72,"room":74,"factor_delta_F":24,"water":58},
+    {"id":"guide-preferment-target","source":"guide","target":75,"flour":68,"room":68,"preferment":71,"factor_delta_F":26,"water":67}
+  ],
+  "scope": "The guide supplies separate calibration and planning examples. Their preferment factors differ. The author's summer baguette describes a specific measured mix. The three records come from separate contexts and do not form one calibration group."
+}

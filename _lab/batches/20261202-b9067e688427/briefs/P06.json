@@ -1,0 +1,64 @@
+{
+  "slug": "motif-shaping",
+  "title": "花样保留加减针单",
+  "category": "D",
+  "goal": "针织者在一行内均匀加减针，同时保持已有的麻花花样列及两端边针完整。",
+  "action": "标出不能移动或消耗的针位，指定操作类型和目标针数，得到可逐步跟织的本行说明。",
+  "mechanism": "在原行针位上枚举操作锚点，按加针方法区分插入间隙或消耗一针，减针占用相邻两针；约束避免花样和边针，用最小偏离均匀锚点的解生成逐段说明和新旧针位映射。",
+  "io": "本行活针数、目标针数、保留区间、M1/kfb/k2tog → 一行针法说明、各操作原针位、耗针与成针验算或无解条件。",
+  "novelty": [
+    "gauge-shaper 跨多行在衣片边缘按密度塑形，stitch-grammar 校核已有针谱；本题从本行目标和行内保留花样位置生成合法的新针法。"
+  ],
+  "risks": [
+    "把 kfb 和 M1 都视作无耗针操作。",
+    "两针并一针跨越保留区间或与邻近减针重复消耗同一针。"
+  ],
+  "unknown": "有多个不可改动花样岛时，能否在用户要求的单行中分散操作并验证耗针数。",
+  "check": "对有两个受保护花样区的 24 针行分别生成 3 个 kfb 或 3 个 k2tog，验证消耗恰为 24、输出 27 或 21，且保护针不受操作；为空间不足的行给出无解解释。",
+  "conditions": [
+    "保护边针和花样原针位",
+    "比较 M1、kfb、k2tog 的不同旧针消耗",
+    "小规模穷举真值对照可行性与偏差最小解"
+  ],
+  "value": "帮助改版针织者保留原有花样并在开织前发现无法在同一行完成的扩缩针要求。",
+  "refs": [
+    {
+      "title": "Thously · Knitting increase and decrease evenly",
+      "url": "https://thously.com/en/knitting-increase-decrease/",
+      "observation": "示例通过耗针与成针验算说明 M1、kfb 和 k2tog 的差异，并提示处理受保护的边针。"
+    },
+    {
+      "title": "Rowloft · Increase and decrease evenly",
+      "url": "https://rowloft.com/increase-decrease-calculator",
+      "observation": "已有工具把一次加减针换算成可读的重复段；平织边缘留半段间距。"
+    },
+    {
+      "title": "Utah State University Extension · Knitting handbook",
+      "url": "https://extension.usu.edu/utah4h/files/knitting-handbook.pdf#page=17",
+      "observation": "4-H 手册用前后针法示范如何利用同一旧针织出两针。"
+    }
+  ],
+  "query": "knit.*increas|stitch.grammar|gauge.shaper|编织.*加针|均匀加针|收针|放针|针织|保护花样",
+  "group": "demand",
+  "selected": true,
+  "slot": "P06",
+  "directory": "motif-shaping--b9067e--p06",
+  "history_lookup": {
+    "query": "knit.*increas|stitch.grammar|gauge.shaper|编织.*加针|均匀加针|收针|放针|针织|保护花样",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "gauge-shaper--7ef6--p07",
+      "loopledger--6f39c2--p15",
+      "projects/stitch-grammar--cedar9ac7--p11",
+      "yarn-grade--c792--p05"
+    ],
+    "registry_hits": [
+      "registry/20261201-13021313/P13.json",
+      "registry/20261201-6f39c2/P15.json",
+      "registry/20261201-7ef6eccb27/P07.json",
+      "registry/20261201-c79237b0b4/P05.json",
+      "registry/20261201-cedar9ac7/P11.json"
+    ]
+  }
+}

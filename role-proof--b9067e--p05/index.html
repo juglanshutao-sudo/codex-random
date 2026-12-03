@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193d37"><title>作者贡献回签簿 · Role Proof</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="sample.js"></script><script defer src="app.js"></script></head>
+<body>
+<header class="bar"><div class="bar-inner"><div class="brand"><span class="mark" aria-hidden="true">≡</span>Role Proof<span class="brand-divider"></span><small>作者贡献回签簿</small></div>
+<nav aria-label="工作簿文件"><button id="new">新建</button><button id="open">打开</button><button id="backup">备份</button><input id="file" type="file" accept=".json,application/json" hidden></nav></div></header>
+<main><div id="notice" role="status" aria-live="polite"></div>
+<section class="heading"><div><div class="eyeline"><span class="rule"></span> 当前稿件 <span id="sample-tag"></span></div><h1></h1><p class="subtitle">投稿准备 <span>/</span> CRediT 贡献核对</p></div><button id="export" class="primary">生成声明 <span aria-hidden="true">↗</span></button></section>
+<div class="layout"><aside><div class="aside-head"><h2>作者名单</h2><button id="add" aria-label="添加作者">＋</button></div>
+<div id="progress"></div><div id="roster" aria-label="选择作者"></div><label class="compact">当前作者<select id="mobile-roster"></select></label><div class="aside-foot" id="storage"></div></aside>
+<section id="editor" aria-label="逐人复核"></section></div>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="关闭">×</button></div><div id="dialog-body"></div><p id="dialog-error" role="alert"></p></dialog>
+</body></html>

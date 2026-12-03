@@ -1,0 +1,47 @@
+{
+  "slug": "reduct-room",
+  "title": "假设审理室 · 稳定模型解释器",
+  "category": "G",
+  "goal": "规则作者解释一个缺省条件为什么允许两个互斥结论，或为什么整个规则集没有任何自洽答案。",
+  "action": "输入带规则编号的有限命题程序，列出所有答案，再点选候选原子集查看哪些规则被取消、哪些原子有层次推导。",
+  "mechanism": "解析事实、正体、默认否定和无头约束。对候选集计算 Gelfond–Lifschitz 归约，对保留下的正向有头规则按轮求最小不动点，然后检验约束与候选相等性。各答案保留规则来源，失败候选列出违反约束或具体差异原子。",
+  "io": "带 not 的地面规则文本及可选候选集 → 稳定模型、全模型必然/可能原子、指定候选的归约和见证；另列无模型状态。",
+  "novelty": "20261201-c345d13252-P12 的正 Datalog 求单一最小不动点。此项目处理非单调语义，正环的自我支撑候选会被排除，负环可产生复数或零个答案。",
+  "risks": [
+    "正环可形成经典模型而不构成稳定模型，解析和检查两层须分明。",
+    "在空模型集合上机械取交集会展示误导性的必然标签。"
+  ],
+  "unknown": "归约后少一个或多一个原子的两种失败原因，能否在互相引用的规则中追溯到人能核对的规则行？",
+  "check": "以 clingo 为外部参照固定一组独立模型列表；小词表另以穷举候选及归约模型的真子集极小性作独立核验，并用无头约束、互斥默认、纯正自环、奇负环和空程序回归。",
+  "conditions": "有限、已命题化的单头规则，交互全枚举设原子上限并告知上限状态。所有输出模型都能重放归约；零模型和唯一空模型必须可区分。",
+  "value": "Potassco 同时发布可运行的 clingo、交互 Guide 和示例。课程单列归约定义与地面化，说明学习者确有手算一组候选语义的任务。",
+  "refs": [
+    {
+      "title": "TU Dresden, ASP Syntax and Semantics",
+      "url": "https://iccl.inf.tu-dresden.de/w/images/6/60/FLP2025-10.pdf",
+      "note": "第 22 页明确给出归约和正程序闭包，后页列出带负例的模型。"
+    },
+    {
+      "title": "Potassco clingo",
+      "url": "https://github.com/potassco/clingo",
+      "note": "官方求解器合并地面化和稳定模型求解，适合作独立输出参照。"
+    },
+    {
+      "title": "The Potassco Guide",
+      "url": "https://potassco.org/guide/",
+      "note": "官方交互指南提供练习、建模示例和输入语法，体现教学使用。"
+    }
+  ],
+  "query": "stable.?model|answer.?set|Gelfond.?Lifschitz|unfounded.?set|稳定模型|答案集|默认否定|非单调逻辑",
+  "group": "systems",
+  "selected": true,
+  "slot": "P14",
+  "directory": "reduct-room--b9067e--p14",
+  "history_lookup": {
+    "query": "stable.?model|answer.?set|Gelfond.?Lifschitz|unfounded.?set|稳定模型|答案集|默认否定|非单调逻辑",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [],
+    "registry_hits": []
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "logic": {
+    "stages": [
+      {
+        "stage": 1,
+        "branches": [
+          {
+            "start": "B2",
+            "via": "C2",
+            "end": "C3",
+            "face": "nick",
+            "reverse": "cup",
+            "bearing": "east",
+            "fixture": "winch",
+            "face_ok": true,
+            "goal_ok": true
+          },
+          {
+            "start": "B2",
+            "via": "B3",
+            "end": "A3",
+            "face": "nick",
+            "reverse": "loop",
+            "bearing": "south",
+            "fixture": "bell",
+            "face_ok": true,
+            "goal_ok": false
+          },
+          {
+            "start": "B2",
+            "via": "B1",
+            "end": "C1",
+            "face": "cup",
+            "reverse": "nick",
+            "bearing": "north",
+            "fixture": "winch",
+            "face_ok": false,
+            "goal_ok": true
+          }
+        ],
+        "winner": "C3"
+      },
+      {
+        "stage": 2,
+        "branches": [
+          {
+            "start": "C3",
+            "via": "B3",
+            "end": "B4",
+            "face": "fork",
+            "reverse": "wheel",
+            "bearing": "west",
+            "fixture": "steps",
+            "face_ok": true,
+            "goal_ok": true
+          },
+          {
+            "start": "C3",
+            "via": "D3",
+            "end": "D2",
+            "face": "fork",
+            "reverse": "nick",
+            "bearing": "east",
+            "fixture": "ladle",
+            "face_ok": true,
+            "goal_ok": false
+          },
+          {
+            "start": "C3",
+            "via": "C2",
+            "end": "B2",
+            "face": "wheel",
+            "reverse": "fork",
+            "bearing": "north",
+            "fixture": "steps",
+            "face_ok": false,
+            "goal_ok": true
+          }
+        ],
+        "winner": "B4"
+      },
+      {
+        "stage": 3,
+        "branches": [
+          {
+            "start": "B4",
+            "via": "C4",
+            "end": "C5",
+            "face": "shell",
+            "reverse": "dot",
+            "bearing": "east",
+            "fixture": "kiln",
+            "face_ok": true,
+            "goal_ok": true
+          },
+          {
+            "start": "B4",
+            "via": "A4",
+            "end": "A3",
+            "face": "shell",
+            "reverse": "loop",
+            "bearing": "west",
+            "fixture": "bell",
+            "face_ok": true,
+            "goal_ok": false
+          },
+          {
+            "start": "B4",
+            "via": "B3",
+            "end": "C3",
+            "face": "loop",
+            "reverse": "shell",
+            "bearing": "north",
+            "fixture": "winch",
+            "face_ok": false,
+            "goal_ok": false
+          }
+        ],
+        "winner": "C5"
+      },
+      {
+        "stage": 4,
+        "branches": [
+          {
+            "start": "C5",
+            "via": "D5",
+            "end": "D4",
+            "face": "eye",
+            "reverse": "cup",
+            "bearing": "east",
+            "fixture": "rake",
+            "face_ok": true,
+            "goal_ok": true
+          },
+          {
+            "start": "C5",
+            "via": "C4",
+            "end": "B4",
+            "face": "eye",
+            "reverse": "star",
+            "bearing": "north",
+            "fixture": "steps",
+            "face_ok": true,
+            "goal_ok": false
+          },
+          {
+            "start": "C5",
+            "via": "B5",
+            "end": "B6",
+            "face": "star",
+            "reverse": "eye",
+            "bearing": "west",
+            "fixture": "rake",
+            "face_ok": false,
+            "goal_ok": true
+          }
+        ],
+        "winner": "D4"
+      }
+    ],
+    "tested_orientations": 256,
+    "matches": [
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "D2"
+        ]
+      ]
+    ],
+    "missing_stamp_candidates": [
+      [
+        "A1",
+        "D2"
+      ],
+      [
+        "D2",
+        "E3"
+      ],
+      [
+        "D2",
+        "E5"
+      ],
+      [
+        "D2",
+        "B6"
+      ]
+    ],
+    "candidate_ink_counts": [
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "union_size": 33,
+    "pairwise_distances": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "play": {
+    "incorrect_walks_rejected": 8,
+    "retry": "back and return",
+    "ordinary_detours_accepted": 4,
+    "mid_bridge_retrace_accepted": true,
+    "invalid_commands": 10,
+    "rotated_stamp_rejected": true,
+    "reverse_approach_rejected": true,
+    "wrong_cut_rejected": true,
+    "closing_entry": [
+      "C2",
+      "D2",
+      "tooth",
+      "raker"
+    ],
+    "wrong_pocket_rejected": true,
+    "completed": true
+  },
+  "paper": {
+    "pdf_pages": [
+      6,
+      2
+    ],
+    "printed_map_observations": [
+      {
+        "approach": [
+          "A2",
+          "A1"
+        ],
+        "here": "loop",
+        "reverse": "eye"
+      },
+      {
+        "approach": [
+          "C2",
+          "D2"
+        ],
+        "here": "tooth",
+        "reverse": "star"
+      },
+      {
+        "approach": [
+          "E4",
+          "E3"
+        ],
+        "here": "reed",
+        "reverse": "fork"
+      },
+      {
+        "approach": [
+          "E6",
+          "E5"
+        ],
+        "here": "wheel",
+        "reverse": "nick"
+      },
+      {
+        "approach": [
+          "A6",
+          "B6"
+        ],
+        "here": "shell",
+        "reverse": "cup"
+      }
+    ],
+    "crew_pockets_read": 3,
+    "plate_page_contains_cuts": false,
+    "printed_plate_populations": [
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "grayscale_dpi": 216,
+    "printed_masks_read": 12,
+    "registration_mark_pairs_read": 5,
+    "matching_printed_plate": "C2 to D2",
+    "wrong_example_changed_cells": 13
+  }
+}

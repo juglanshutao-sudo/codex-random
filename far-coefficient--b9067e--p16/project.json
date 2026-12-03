@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P16",
+  "project_id": "20261202-b9067e688427-P16",
+  "category": "G",
+  "title": "远项读数 · 递推序列随机访问",
+  "core_mechanism": "由常系数递推构造有理生成函数，按下标各位通过 Bostan–Mori 奇偶抽取查询远项，再由特征多项式余式独立核算。",
+  "keywords": [
+    "Bostan–Mori",
+    "线性递推",
+    "生成函数",
+    "合数模",
+    "算法教学"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 far.py examples/coin-ways.json",
+  "demo": "demo/five.txt",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P16/README.md"
+}
