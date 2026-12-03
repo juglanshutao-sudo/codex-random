@@ -6,7 +6,7 @@
 
 ## 运行
 
-需要 Python 3.10 或更新版本。生成证书与 SVG 仅用标准库。图中坐标随页面缩放，打印出的长度不能用作 1∶1 裁剪模板。
+需要 Python 3.10 或更新版本。生成证书与 SVG 仅用标准库。SVG 按可用画布等比缩放，适合校对站点顺序与相对位置。水平线由宽度定比例，垂直线由高度定比例；整条路径为一个点时，点位于绘图区中央。打印实长随页面设置而变。
 
 ```sh
 python cord.py examples/hem.json --json receipt.json --svg stations.svg
@@ -66,10 +66,10 @@ python audit.py examples/hem.json receipt.json partition.json
 python evidence/v0.py
 python -m pip install mpmath==1.3.0  # 仅复核需要
 python -B verify.py
-python -B -m unittest -v test_cli test_outputs test_audit
+python -B -m unittest -v test_cli test_outputs test_audit test_svg
 ```
 
-[V0 实验](evidence/v0.json) 对 x(t)=8t³ 表明，整段长上下界完全一致，直接按比例代入 t 仍会留下 63/64 的里程残差。V1 按真前缀区间反求。[高精度对照](evidence/v1-reference.json) 使用 50 位 mpmath 对导数模长作 Gauss–Legendre 数值积分，并独立二分反求，不调用产品的几何细分函数。它是样本对照，任意输入的保证来自上面的区间论证。含直线、回折、平面尖点、零段、复合段、远离原点的平弧、预算不足，另测尺度与反向关系。源码与结果摘要见 [版本记录](evidence/iterations.md)。
+[V0 实验](evidence/v0.json) 对 x(t)=8t³ 表明，整段长上下界完全一致，直接按比例代入 t 仍会留下 63/64 的里程残差。V1 按真前缀区间反求。[高精度对照](evidence/v1-reference.json) 使用 50 位 mpmath 对导数模长作 Gauss–Legendre 数值积分，并独立二分反求，不调用产品的几何细分函数。它是样本对照，任意输入的保证来自上面的区间论证。含直线、回折、平面尖点、零段、复合段、远离原点的平弧、预算不足，另测尺度与反向关系。V4 在真实 SVG 和 Inkscape 导出的 PNG 上复核极小与极大尺度的标记位置。[SVG 坐标](evidence/v4-after.json) · [PNG 标记像素](evidence/v4-raster.json)。源码与结果摘要见 [版本记录](evidence/iterations.md)。
 
 ## 对照与来源
 

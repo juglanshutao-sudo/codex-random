@@ -220,10 +220,20 @@ def drawing(data, report):
     curves,_,_,unit = parse(data)
     points = [p for curve in curves for p in curve]
     xs,ys = zip(*points)
-    width,height = max(xs)-min(xs),max(ys)-min(ys)
-    scale = min(F(620)/(width or 1),F(410)/(height or 1))
+    xmin,ymin = min(xs),min(ys)
+    width,height = max(xs)-xmin,max(ys)-ymin
+    # An axis with zero extent imposes no limit on isotropic scale.
+    limits = [F(available)/span for available,span in ((620,width),(410,height)) if span]
+    if limits:
+        scale = min(limits)
+        x0,y0 = 35,60
+    else:
+        scale = F(0)
+        x0,y0 = 345,265  # center of the drawing area, independent of source coordinates
+
     def mapped(p):
-        return (float(35+(p[0]-min(xs))*scale), float(60+(p[1]-min(ys))*scale))
+        # Subtract and scale as rationals; convert only bounded screen coordinates.
+        return float(x0+(p[0]-xmin)*scale),float(y0+(p[1]-ymin)*scale)
     root = ET.Element('svg', xmlns="http://www.w3.org/2000/svg",
                       viewBox=f"0 0 780 {535+24*len(report['stations'])}",
                       width="190mm",role="img")

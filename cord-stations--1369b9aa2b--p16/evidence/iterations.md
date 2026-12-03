@@ -26,3 +26,13 @@ V1 回执可以描述区间，第三方若只拿到保存的数值，需要重�
 - `python -B -m unittest -v test_cli test_outputs test_audit` 通过 [18 项自动化测试](v3-tests.txt)。篡改验证含 11 种回执变更、错位或缺块等 5 种划分错误、错源文件。拒绝重复 JSON 字段。平面尖点在比例 10⁻²⁴、1、10²⁴ 下使用同比例绝对容差，核验器在预算 1 时都接受真实粗界与尾部未定状态，在充足预算下接受已证明的状态。另测跨零长段的三段边界解。
 - `python -B verify.py` 的 50 位积分、24 个查询与 V1 保存的原始结果逐字节相同，SHA-256 为 `c269ee233f94b78468b0ad0708d9541ef5bea4dc69b53462ecfacf8d80f97fb1`。三种打印图与 JSON 写入别名回归也通过。
 - 最终源码 SHA-256：cord.py `ecf6020876eb76ea5c51c5c234106b6bb2b768f9a4c2fef79ec715f1293ffcfe`；audit.py `a58a0174c665cd5b6c75a2764f51c694b7ecae36b1355d4149509a23938ccba2`；outputs.py `23a6b9eccbf7f740301fc52ab410de517b356ae9b7fb431e59e58fc28d1ccf78`。历史回执 SHA-256 为 `c07ee161769235fbcbd0fb8fa832b298eb18f09ad06e9f040afac4fa6ebfb901`。
+
+## V4 · 退化轴的打印校样
+
+独立终审发现水平与垂直的微小尺度曲线在 SVG 中缩成一个点。真实回放 x(t)=8kt³，在 k=10⁻²⁸ 的 0、k、8k 三站得到 x 坐标 [35,35,35]，纵向对应的 y 坐标均为 60；这些回执的独立几何证明仍通过。[修正前的实际导出](v4-before.json) · [修正前测试](v4-before-tests.txt)
+
+原映射把零跨度替换为一个坐标单位，使该轴错误限制另一轴的放大倍数。现在仅让有跨度的轴确定等比系数，两个轴都恒定时将点置于绘图区中心 (345,265)。平移、归一化在有理数域完成，只有位于绘图区内的结果才转浮点数。路径指令按 8 位小数写出；小于输出显示精度的细微变化会合并，完整精度保留在 JSON 回执。
+
+- 运行 `python -B -m unittest -v test_cli test_outputs test_audit test_svg`，22 项通过。通过实际 CLI 写出 SVG、证明及 JSON，解析 path 与 circle 坐标并独立核验对应 JSON。k 依次为 10⁻⁸⁰、10⁻²⁸、1、10²⁸、10⁸⁰；所有水平例的三个 x 均为 [35,112.5,655]，所有垂直例的三个 y 均为 [60,111.25,470]。另覆盖纯点退化、有 10⁷² 量级平移和 8×10⁻⁹ 跨度的水平线，以及短轴低于画布浮点分辨率的近乎水平弧。[修正后坐标](v4-after.json) · [完整测试](v4-tests.txt)
+- 可选图像复现：装有 Inkscape 及 Pillow 的环境运行 `python -B evidence/render_check.py`。实际按 780 px 宽栅格化 6 张水平和垂直校样，依 SVG 视框的等比居中映射检查 18 个标记中心，均为不透明的标记色 #962d17。[像素抽查](v4-raster.json)
+- V1 样本 JSON 指纹仍为 `c07ee161769235fbcbd0fb8fa832b298eb18f09ad06e9f040afac4fa6ebfb901`；V3 样本证明指纹仍为 `96219018a448ea24e2589ea30d17d56364e8650176c306a61a40b520d187763f`。V4 cord.py 指纹为 `2168182a1942a96ee4911781a5fe26a5770f4554801a45e25567983d0eaaa316`。

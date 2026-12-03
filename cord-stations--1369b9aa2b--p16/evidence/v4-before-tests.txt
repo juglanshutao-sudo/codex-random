@@ -1,0 +1,103 @@
+test_full_point_centered (test_svg.SvgCoordinates.test_full_point_centered) ... FAIL
+test_large_translation_tiny_span (test_svg.SvgCoordinates.test_large_translation_tiny_span) ... FAIL
+test_nearly_flat_reliable_rounding (test_svg.SvgCoordinates.test_nearly_flat_reliable_rounding) ... ok
+test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) ... 
+  test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='x', k=Fraction(1, 100000000000000000000000000000000000000000000000000000000000000000000000000000000)) ... FAIL
+  test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='x', k=Fraction(1, 10000000000000000000000000000)) ... FAIL
+  test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='y', k=Fraction(1, 100000000000000000000000000000000000000000000000000000000000000000000000000000000)) ... FAIL
+  test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='y', k=Fraction(1, 10000000000000000000000000000)) ... FAIL
+
+======================================================================
+FAIL: test_full_point_centered (test_svg.SvgCoordinates.test_full_point_centered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/cord-stations--1369b9aa2b--p16/test_svg.py", line 59, in test_full_point_centered
+    self.assertEqual(saved["marks"],[[345,265],[345,265]])
+AssertionError: Lists differ: [[35.0, 60.0], [35.0, 60.0]] != [[345, 265], [345, 265]]
+
+First differing element 0:
+[35.0, 60.0]
+[345, 265]
+
+- [[35.0, 60.0], [35.0, 60.0]]
++ [[345, 265], [345, 265]]
+
+======================================================================
+FAIL: test_large_translation_tiny_span (test_svg.SvgCoordinates.test_large_translation_tiny_span)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/cord-stations--1369b9aa2b--p16/test_svg.py", line 67, in test_large_translation_tiny_span
+    self.assertEqual(saved["marks"],[[35,60],[112.5,60],[655,60]])
+AssertionError: Lists differ: [[35.0, 60.0], [35.00000041, 60.0], [35.00000328, 60.0]] != [[35, 60], [112.5, 60], [655, 60]]
+
+First differing element 1:
+[35.00000041, 60.0]
+[112.5, 60]
+
+- [[35.0, 60.0], [35.00000041, 60.0], [35.00000328, 60.0]]
++ [[35, 60], [112.5, 60], [655, 60]]
+
+======================================================================
+FAIL: test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='x', k=Fraction(1, 100000000000000000000000000000000000000000000000000000000000000000000000000000000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/cord-stations--1369b9aa2b--p16/test_svg.py", line 51, in test_nonuniform_axis_scales
+    self.assertEqual(saved["marks"],marks)
+AssertionError: Lists differ: [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]] != [[35, 60], [112.5, 60], [655, 60]]
+
+First differing element 1:
+[35.0, 60.0]
+[112.5, 60]
+
+- [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]]
++ [[35, 60], [112.5, 60], [655, 60]]
+
+======================================================================
+FAIL: test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='x', k=Fraction(1, 10000000000000000000000000000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/cord-stations--1369b9aa2b--p16/test_svg.py", line 51, in test_nonuniform_axis_scales
+    self.assertEqual(saved["marks"],marks)
+AssertionError: Lists differ: [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]] != [[35, 60], [112.5, 60], [655, 60]]
+
+First differing element 1:
+[35.0, 60.0]
+[112.5, 60]
+
+- [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]]
++ [[35, 60], [112.5, 60], [655, 60]]
+
+======================================================================
+FAIL: test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='y', k=Fraction(1, 100000000000000000000000000000000000000000000000000000000000000000000000000000000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/cord-stations--1369b9aa2b--p16/test_svg.py", line 51, in test_nonuniform_axis_scales
+    self.assertEqual(saved["marks"],marks)
+AssertionError: Lists differ: [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]] != [[35, 60], [35, 111.25], [35, 470]]
+
+First differing element 1:
+[35.0, 60.0]
+[35, 111.25]
+
+- [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]]
++ [[35, 60], [35, 111.25], [35, 470]]
+
+======================================================================
+FAIL: test_nonuniform_axis_scales (test_svg.SvgCoordinates.test_nonuniform_axis_scales) (axis='y', k=Fraction(1, 10000000000000000000000000000))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/1369b9aa2b-work/cord-stations--1369b9aa2b--p16/test_svg.py", line 51, in test_nonuniform_axis_scales
+    self.assertEqual(saved["marks"],marks)
+AssertionError: Lists differ: [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]] != [[35, 60], [35, 111.25], [35, 470]]
+
+First differing element 1:
+[35.0, 60.0]
+[35, 111.25]
+
+- [[35.0, 60.0], [35.0, 60.0], [35.0, 60.0]]
++ [[35, 60], [35, 111.25], [35, 470]]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.707s
+
+FAILED (failures=6)
