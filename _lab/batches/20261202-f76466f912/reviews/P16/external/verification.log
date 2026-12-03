@@ -1,0 +1,40 @@
+task /root/qa_field; batch 20261202-f76466f912; independent external reviewer
+
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]; Linux-6.18.64-x86_64-with-glibc2.41
+
+git commit 1ba18394a07ca83719fade0d86beb96417904069
+
+23 frozen project blobs verified with git ls-tree and SHA1(blob envelope).
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_asymmetric_paths_and_each_prefix (test_weigh.WeighTests.test_asymmetric_paths_and_each_prefix) ... ok
+test_audit_rejects_prior_and_depth_misattribution (test_weigh.WeighTests.test_audit_rejects_prior_and_depth_misattribution) ... ok
+test_depth_forecast_and_independent_groups (test_weigh.WeighTests.test_depth_forecast_and_independent_groups) ... ok
+test_empty_and_initial_history (test_weigh.WeighTests.test_empty_and_initial_history) ... ok
+test_enumerated_marginals (test_weigh.WeighTests.test_enumerated_marginals) ... ok
+test_exact_log_agreement (test_weigh.WeighTests.test_exact_log_agreement) ... ok
+test_limits_and_cli_error (test_weigh.WeighTests.test_limits_and_cli_error) ... ok
+test_long_underflow (test_weigh.WeighTests.test_long_underflow) ... ok
+test_runtime_forecast_audit (test_weigh.WeighTests.test_runtime_forecast_audit) ... ok
+test_trace_chain_normalization_and_counting (test_weigh.WeighTests.test_trace_chain_normalization_and_counting) ... ok
+test_trace_depth_and_numerical_parity (test_weigh.WeighTests.test_trace_depth_and_numerical_parity) ... ok
+test_zero_depth_closed_form (test_weigh.WeighTests.test_zero_depth_closed_form) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.643s
+
+OK
+
+exit 0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /workspace/batch-20261202-f76466f912/_lab/batches/20261202-f76466f912/reviews/P16/external/reproduce.py.log /tmp/f764-field-external/context-weigh--f76466f912--p16
+history '' n 5 models 1 W 3/256 P1 5/12 all prefix depth rows verified 6
+history '1' n 0 models 2 W 1 P1 1/2 all prefix depth rows verified 1
+history '10' n 6 models 5 W 15/2048 P1 29/60 all prefix depth rows verified 7
+history '101' n 13 models 26 W 333/16777216 P1 371/888 all prefix depth rows verified 14
+history '001' n 10 models 26 W 1157/2097152 P1 45/89 all prefix depth rows verified 11
+18000 random observations log2 evidence -18007.81219812137 next sum 1.0000000000012208 depth sum 1.0000000000005045
+rejected audit input error: explicit audit supports depth 0 through 3
+rejected exact input error: bits must contain only 0 and 1
+
+exit 0

@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P03",
+  "project_id": "20261202-b9067e688427-P03",
+  "slug": "lineage-horizon",
+  "category": "F",
+  "title": "同均值的家谱会在哪一代消失",
+  "core_mechanism": "单祖生成函数迭代、消去显然根后的最小不动点、多祖合成与精确短期卷积",
+  "keywords": [
+    "Galton–Watson",
+    "分枝过程",
+    "灭绝概率",
+    "概率生成函数",
+    "观察期限"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 lineage.py compare examples/equal-mean.json --founders 1 --generations 5",
+  "demo": "demo/horizon.png",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P03/README.md"
+}

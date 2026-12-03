@@ -1,0 +1,5 @@
+// Two layers play different recordings through the same map.
+<control> default_path=../Media/Felt/
+#include "Layers/dispatch.sfz"
+<control> default_path=../Media/Bright/
+#include "Layers/dispatch.sfz"

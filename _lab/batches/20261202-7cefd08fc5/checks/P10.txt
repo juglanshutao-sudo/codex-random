@@ -1,0 +1,63 @@
+$ node tools/check.cjs
+{
+  "reopened_frame_sha256": {
+    "0": "3950fa040ab4ce4b4faff4d137031ff85ad2f1790f5e265906655f09ab9804bd",
+    "48": "6c50ce8de699990a4957da50ef09c03f6f7755b4d56293e08834368a4d1de91b",
+    "72": "e750fc0327598eaefc6adb191417dd5f0e178343909cd2653091c3c45a9fd6ea",
+    "95": "d0aa8fc6dc41b65a8a8c7d951a4ee87fd7f107ce490858e78c0c12817dfd9124",
+    "96": "29e5327fe34c1ff8eb1cd593fbe79a8c8d53ad686bc38aa3eb9aa8241074be41",
+    "143": "effaca46eecdcf5e46ad11caaaaeb0267595ffe63c2206d050f3c179e96bbd8f"
+  },
+  "matched_ray_samples": 105,
+  "hold_same_relief": true,
+  "relit_pixels": 11352,
+  "total": 20736,
+  "edge_brush": "bounded",
+  "malformed_track": "rejected"
+}
+$ python3 tools/workprint_check.py /tmp/p10-check-p7so_4or/output-1
+{
+  "lamp_only": "Left 049 \u00b7 right 072 \u00b7 0 changed pins \u00b7 lamps -64\u00b0 / +19\u00b0",
+  "matched_same_relief_equals_full": true,
+  "relief_only": "Left 072 \u00b7 right 072 \u00b7 821 changed pins \u00b7 lamps +19\u00b0 / +19\u00b0",
+  "combined_at_matched_lamp": "Left 072 \u00b7 right 072 \u00b7 821 changed pins \u00b7 lamps +70\u00b0 / +70\u00b0",
+  "live_frame_changed_pixels": 20422,
+  "shot": {
+    "metadata": {
+      "codec_name": "gif",
+      "width": 192,
+      "height": 108,
+      "duration": "4.000000",
+      "nb_frames": "48"
+    },
+    "decoded_frames": 48,
+    "duration_ms": 4000,
+    "unique_delays_ms": [
+      80,
+      90
+    ],
+    "max_channel_error": 3,
+    "mean_channel_error": 0.38922,
+    "sha256": "d8326e87c81184b32014310fcf8a92dd4158b33132d7839b3c2fb8f8cc526f90"
+  },
+  "full": {
+    "metadata": {
+      "codec_name": "gif",
+      "width": 192,
+      "height": 108,
+      "duration": "12.000000",
+      "nb_frames": "144"
+    },
+    "decoded_frames": 144,
+    "duration_ms": 12000,
+    "unique_delays_ms": [
+      80,
+      90
+    ],
+    "max_channel_error": 3,
+    "mean_channel_error": 0.34487,
+    "sha256": "3b1a28757ebd9ff48f934a8cff647e7ee84deed2493106811274633203529b3a"
+  },
+  "mobile_width": 390,
+  "page_errors": []
+}

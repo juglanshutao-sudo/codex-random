@@ -1,0 +1,286 @@
+{
+  "input": "shift.csv",
+  "input_sha256": "96899edecf65f020168dcd6ff67ef5391fa5c7c2d5697f167df3aed1ec3f3a49",
+  "pl_spread_limit_pp": 2.0,
+  "fit_method": "OLS of water % on log10(blows), equal tin weights",
+  "samples": [
+    {
+      "sample": "CUT-4",
+      "status": "READY",
+      "ll_pct": 35.753513332329895,
+      "ll_whole": 36,
+      "pl_pct": 22.5,
+      "pl_whole": 23,
+      "pl_span_pp": 1.0,
+      "pi": 13,
+      "pi_basis": "ROUNDED_LL_MINUS_PL",
+      "fit": {
+        "slope": -21.976642807339164,
+        "intercept": 66.47554156900388,
+        "diagnostic_ll25": 35.753513332329895,
+        "min_blows": 16,
+        "max_blows": 30
+      },
+      "issues": [],
+      "observations": [
+        {
+          "sample": "CUT-4",
+          "test": "LL",
+          "tin": "L19",
+          "blows": "30",
+          "tare_g": "12",
+          "wet_g": "25.40",
+          "dry_g": "22",
+          "note": "wet and dry values include tin",
+          "line": 2,
+          "errors": [],
+          "water_g": 3.4,
+          "soil_g": 10.0,
+          "moisture_pct": 34.0,
+          "n": 30,
+          "residual_pp": -0.013375370901208328
+        },
+        {
+          "sample": "CUT-4",
+          "test": "LL",
+          "tin": "L11",
+          "blows": "22",
+          "tare_g": "11",
+          "wet_g": "24.70",
+          "dry_g": "21",
+          "note": "",
+          "line": 3,
+          "errors": [],
+          "water_g": 3.7,
+          "soil_g": 10.0,
+          "moisture_pct": 37.0,
+          "n": 22,
+          "residual_pp": 0.026402183896415465
+        },
+        {
+          "sample": "CUT-4",
+          "test": "LL",
+          "tin": "L06",
+          "blows": "16",
+          "tare_g": "13",
+          "wet_g": "27.00",
+          "dry_g": "23",
+          "note": "",
+          "line": 4,
+          "errors": [],
+          "water_g": 4.0,
+          "soil_g": 10.0,
+          "moisture_pct": 40.0,
+          "n": 16,
+          "residual_pp": -0.013026812995192927
+        },
+        {
+          "sample": "CUT-4",
+          "test": "PL",
+          "tin": "P03",
+          "blows": "",
+          "tare_g": "14",
+          "wet_g": "26.20",
+          "dry_g": "24",
+          "note": "thread crumbled",
+          "line": 5,
+          "errors": [],
+          "water_g": 2.2,
+          "soil_g": 10.0,
+          "moisture_pct": 22.0,
+          "n": null
+        },
+        {
+          "sample": "CUT-4",
+          "test": "PL",
+          "tin": "P07",
+          "blows": "",
+          "tare_g": "11",
+          "wet_g": "23.30",
+          "dry_g": "21",
+          "note": "second independent portion",
+          "line": 6,
+          "errors": [],
+          "water_g": 2.3,
+          "soil_g": 10.0,
+          "moisture_pct": 23.0,
+          "n": null
+        }
+      ],
+      "chart": "curve-001.svg"
+    },
+    {
+      "sample": "CUT-5",
+      "status": "HOLD",
+      "ll_pct": null,
+      "ll_whole": null,
+      "pl_pct": null,
+      "pl_whole": null,
+      "pl_span_pp": 4.0,
+      "pi": null,
+      "pi_basis": "PENDING",
+      "fit": {
+        "slope": -30.97074072546561,
+        "intercept": 80.79708105249816,
+        "diagnostic_ll25": 37.50184349416133,
+        "min_blows": 26,
+        "max_blows": 35
+      },
+      "issues": [
+        {
+          "scope": "LL",
+          "code": "EXTRAPOLATION",
+          "lines": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "scope": "LL",
+          "code": "COUNT_RANGE",
+          "lines": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "scope": "LL",
+          "code": "COUNT_BANDS",
+          "lines": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "scope": "PL",
+          "code": "PL_SPREAD",
+          "lines": [
+            10,
+            11
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "sample": "CUT-5",
+          "test": "LL",
+          "tin": "C11",
+          "blows": "26",
+          "tare_g": "12",
+          "wet_g": "25.70",
+          "dry_g": "22",
+          "note": "",
+          "line": 7,
+          "errors": [],
+          "water_g": 3.7,
+          "soil_g": 10.0,
+          "moisture_pct": 37.0,
+          "n": 26,
+          "residual_pp": 0.02569164095007892
+        },
+        {
+          "sample": "CUT-5",
+          "test": "LL",
+          "tin": "C12",
+          "blows": "30",
+          "tare_g": "12",
+          "wet_g": "25.50",
+          "dry_g": "22",
+          "note": "",
+          "line": 8,
+          "errors": [],
+          "water_g": 3.5,
+          "soil_g": 10.0,
+          "moisture_pct": 35.0,
+          "n": 30,
+          "residual_pp": -0.04954165250104836
+        },
+        {
+          "sample": "CUT-5",
+          "test": "LL",
+          "tin": "C13",
+          "blows": "35",
+          "tare_g": "12",
+          "wet_g": "25.30",
+          "dry_g": "22",
+          "note": "",
+          "line": 9,
+          "errors": [],
+          "water_g": 3.3,
+          "soil_g": 10.0,
+          "moisture_pct": 33.0,
+          "n": 35,
+          "residual_pp": 0.023850011550962336
+        },
+        {
+          "sample": "CUT-5",
+          "test": "PL",
+          "tin": "C14",
+          "blows": "",
+          "tare_g": "12",
+          "wet_g": "24.00",
+          "dry_g": "22",
+          "note": "",
+          "line": 10,
+          "errors": [],
+          "water_g": 2.0,
+          "soil_g": 10.0,
+          "moisture_pct": 20.0,
+          "n": null
+        },
+        {
+          "sample": "CUT-5",
+          "test": "PL",
+          "tin": "C15",
+          "blows": "",
+          "tare_g": "12",
+          "wet_g": "24.40",
+          "dry_g": "22",
+          "note": "",
+          "line": 11,
+          "errors": [],
+          "water_g": 2.4,
+          "soil_g": 10.0,
+          "moisture_pct": 24.0,
+          "n": null
+        }
+      ],
+      "chart": "curve-002.svg"
+    },
+    {
+      "sample": "CUT-6",
+      "status": "READY",
+      "ll_pct": null,
+      "ll_whole": null,
+      "pl_pct": null,
+      "pl_whole": null,
+      "pl_span_pp": null,
+      "pi": "NP",
+      "pi_basis": "OPERATOR_OBSERVATION",
+      "fit": null,
+      "issues": [],
+      "observations": [
+        {
+          "sample": "CUT-6",
+          "test": "NP",
+          "tin": "",
+          "blows": "",
+          "tare_g": "",
+          "wet_g": "",
+          "dry_g": "",
+          "note": "Operator Mei could not roll the fraction into a thread",
+          "line": 12,
+          "errors": [],
+          "water_g": null,
+          "soil_g": null,
+          "moisture_pct": null,
+          "n": null
+        }
+      ],
+      "chart": null
+    }
+  ]
+}

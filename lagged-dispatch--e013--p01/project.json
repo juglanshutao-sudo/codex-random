@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P01",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P01",
+  "title": "迟报分流台",
+  "category": "F",
+  "owner": "/root/p01",
+  "core_mechanism": "按同一过期观测快照比较全局最短、二选最短和随机分派，共用服务样本与平局优先级",
+  "purpose": "队列研究者重放一批到达与服务事件",
+  "inputs_outputs": "到达/服务种子、刷新周期、负载 → 等待分布与策略差",
+  "summary": "独立检查陈旧队长是否引发扎堆，以及等待优势如何随服务量波动改变。",
+  "path": "lagged-dispatch--e013--p01",
+  "keywords": [
+    "lagged-dispatch",
+    "F"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B run.py summarize evidence",
+  "demo": "evidence/sensitivity.txt",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P01/README.md",
+  "verified_revision": "0199a952faf1c8556987008a4b5aa273845b3221",
+  "research": true,
+  "documented_demand": false
+}

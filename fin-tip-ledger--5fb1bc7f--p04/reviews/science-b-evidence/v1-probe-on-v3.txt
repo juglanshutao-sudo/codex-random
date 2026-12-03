@@ -1,0 +1,43 @@
+$ python test_ledger.py  test_direct_single_cell (__main__.Physics.test_direct_single_cell) ... ok
+test_incompatible_geometry_field_and_types (__main__.Physics.test_incompatible_geometry_field_and_types) ... ok
+test_long_fin_avoids_hyperbolic_overflow (__main__.Physics.test_long_fin_avoids_hyperbolic_overflow) ... ok
+test_reference_closed_form_and_robin_tip (__main__.Physics.test_reference_closed_form_and_robin_tip) ... ok
+test_uncooled_side_heating_and_zero_reference (__main__.Physics.test_uncooled_side_heating_and_zero_reference) ... ok
+test_export_reopen_change_and_reject (__main__.Workflow.test_export_reopen_change_and_reject) ... ok
+test_preregistered_convergence_and_counterexamples (__main__.Workflow.test_preregistered_convergence_and_counterexamples) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.502s
+
+OK
+$ python ledger.py sweep --out /tmp/tmpdztyzc9w/sweep 60 个物理条件，240 次网格求解，修正长度法在 30 个条件的误差超过 1%
+/tmp/tmpdztyzc9w/sweep 
+$ python ledger.py replay /tmp/tmpdztyzc9w/sweep 重新打开并从输入重算一致：grids.csv、models.csv、protocol.json、results.json、threshold.csv 
+independent_BVP_conditions, max_rel_delta 60 2.6720847756678268e-12
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/0 Robin 1.54724518 W，有限体积 1.54724016 W，收支差 6.66e-16 W
+/tmp/tmpdztyzc9w/0 
+M, tip/side, corrected_relative_error: 0.2 0.95 0.016916574285203795
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/1 Robin 1.57341927 W，有限体积 1.57341424 W，收支差 -1.44e-15 W
+/tmp/tmpdztyzc9w/1 
+M, tip/side, corrected_relative_error: 0.2 0.9836600546044751 0.0
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/2 Robin 1.58609837 W，有限体积 1.58609334 W，收支差 2.44e-15 W
+/tmp/tmpdztyzc9w/2 
+M, tip/side, corrected_relative_error: 0.2 1.0 -0.00799389417362792
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/3 Robin 3.29811752 W，有限体积 3.29769918 W，收支差 -1.39e-15 W
+/tmp/tmpdztyzc9w/3 
+M, tip/side, corrected_relative_error: 1.0 0.95 0.0027796618579934026
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/4 Robin 3.30728517 W，有限体积 3.30686714 W，收支差 -6.11e-16 W
+/tmp/tmpdztyzc9w/4 
+M, tip/side, corrected_relative_error: 1.0 0.9836600546044751 1.3427605625401452e-16
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/5 Robin 3.31170314 W，有限体积 3.31128525 W，收支差 -1.83e-15 W
+/tmp/tmpdztyzc9w/5 
+M, tip/side, corrected_relative_error: 1.0 1.0 -0.0013340468360702545
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/6 Robin 3.84138935 W，有限体积 3.83947542 W，收支差 2.22e-15 W
+/tmp/tmpdztyzc9w/6 
+M, tip/side, corrected_relative_error: 2.0 0.95 0.0003729278693632737
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/7 Robin 3.84282191 W，有限体积 3.84090865 W，收支差 3.33e-16 W
+/tmp/tmpdztyzc9w/7 
+M, tip/side, corrected_relative_error: 2.0 0.9836600546044751 0.0
+$ python ledger.py solve /tmp/tmpdztyzc9w/in.json --out /tmp/tmpdztyzc9w/8 Robin 3.84351117 W，有限体积 3.84159822 W，收支差 2.83e-15 W
+/tmp/tmpdztyzc9w/8 
+M, tip/side, corrected_relative_error: 2.0 1.0 -0.0001793299506428872

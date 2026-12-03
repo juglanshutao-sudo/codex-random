@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P02",
+  "slot": "P02",
+  "name": "状态合并后，记住前一步何时值得",
+  "project_path": "macrostate-memory--09cc1f--p02",
+  "category": "F",
+  "discipline": "随机过程与统计预测",
+  "purpose": "从可复现的小状态反例区分数学上存在记忆和有限训练样本下值得承担更多参数的情形。",
+  "demand_source": "用离散状态模型压缩仿真轨迹的研究者",
+  "core_mechanism": "构造可精确聚合的随机矩阵、组内隐藏出口偏好及快慢混合链。由平稳分布和转移矩阵精确算三元组概率、条件互信息、滞后转移、组内转出概率差；以独立训练轨迹估计一阶/二阶条件表，和微观前向过滤器比较。",
+  "main_user_action": "指定微观转移与分组，观察宏观一步模型、二阶模型和知道微观结构的过滤器在不同训练长度下的预测损失。",
+  "inputs_outputs": "微观矩阵或生成参数、分组、初始分布、训练长度、种子 → 预测损失、条件互信息、Chapman–Kolmogorov 残差、训练样本量与反例轨迹。",
+  "owner": "/root/p02",
+  "is_research": true,
+  "references": [
+    {
+      "url": "https://arxiv.org/abs/1212.4375",
+      "observation": "Geiger 与 Temmel 从熵率及高阶可聚合性研究状态投影，使严格聚合控制和有限历史检验各有明确定义。"
+    },
+    {
+      "url": "https://arxiv.org/abs/1608.04637",
+      "observation": "Geiger 与 Wu 将高阶聚合误差与可预测性相关的信息代价联系；据此比较条件预测损失并保留记忆开销。"
+    },
+    {
+      "url": "https://deeptime-ml.github.io/latest/api/generated/deeptime.util.validation.ck_test.html",
+      "observation": "deeptime 文档以直接长滞后转移与短滞后算子的乘积做 CK 检验；本题把该诊断与可精确计算的三元组损失比较。"
+    }
+  ],
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "run": "python3 -B study.py run --input examples/noisy-xor.json --lags 1 2 3 6 --lengths 100 10000",
+  "demo": "evidence/v3-xor.json",
+  "evidence": [
+    "PROTOCOL.md",
+    "EVIDENCE.md",
+    "evidence/v0.json",
+    "evidence/study/summary.csv",
+    "evidence/study/paired.csv",
+    "evidence/study/paths.npz",
+    "evidence/study/decisions.json",
+    "evidence/v1-near-reducible.json",
+    "evidence/v2-near-reducible.json",
+    "evidence/v3-xor.json",
+    "evidence/xor-cli.json"
+  ],
+  "research_conclusion": "在一组稳态慢混合条件中短样本和长样本的优胜阶数翻转；有六个预算与参数对组合显示两步 CK 残差和有限样本收益排序相反。 带噪 XOR 的两步 CK 残差为 0，三步为 .18，二阶理论增益 .1927447570 nat，所有 48 个配对均二阶胜。",
+  "title": "状态合并后，记住前一步何时值得",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "364ff4903b81ca27dbc7038a746118e7ed228d04",
+  "verified_source_tree": "3ee27552472940d214b12fd089d110d34ece34f8"
+}

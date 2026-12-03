@@ -1,0 +1,124 @@
+{
+  "sqlite_version": "3.46.1",
+  "hand_witness_steps": {
+    "repair": 13,
+    "shadow": 14,
+    "failed_commit_with_open_savepoint": 10,
+    "keys_atomicity": 10,
+    "quoted_tables": 3
+  },
+  "invalid_inputs": 17,
+  "matched_panel_cases": 24,
+  "random_seed_range_inclusive": [
+    0,
+    31
+  ],
+  "random_trials": 256,
+  "steps_per_trial": 75,
+  "random_steps": 19200,
+  "differences": 0,
+  "random_results_by_policy": [
+    {
+      "timing": "deferred",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "counts": {
+        "ok": 1722,
+        "autocommit_end": 71,
+        "transaction_control": 382,
+        "row": 185,
+        "commit": 35,
+        "outer_release": 5
+      }
+    },
+    {
+      "timing": "deferred",
+      "on_delete": "NO ACTION",
+      "on_update": "RESTRICT",
+      "counts": {
+        "ok": 1717,
+        "autocommit_end": 69,
+        "transaction_control": 382,
+        "row": 185,
+        "parent_action": 7,
+        "commit": 35,
+        "outer_release": 5
+      }
+    },
+    {
+      "timing": "deferred",
+      "on_delete": "RESTRICT",
+      "on_update": "NO ACTION",
+      "counts": {
+        "ok": 1709,
+        "autocommit_end": 67,
+        "transaction_control": 381,
+        "row": 190,
+        "parent_action": 14,
+        "commit": 34,
+        "outer_release": 5
+      }
+    },
+    {
+      "timing": "deferred",
+      "on_delete": "RESTRICT",
+      "on_update": "RESTRICT",
+      "counts": {
+        "ok": 1704,
+        "autocommit_end": 65,
+        "transaction_control": 381,
+        "row": 190,
+        "parent_action": 21,
+        "commit": 34,
+        "outer_release": 5
+      }
+    },
+    {
+      "timing": "immediate",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "counts": {
+        "ok": 1617,
+        "statement_end": 185,
+        "transaction_control": 402,
+        "row": 196
+      }
+    },
+    {
+      "timing": "immediate",
+      "on_delete": "NO ACTION",
+      "on_update": "RESTRICT",
+      "counts": {
+        "ok": 1617,
+        "statement_end": 175,
+        "transaction_control": 402,
+        "row": 196,
+        "parent_action": 10
+      }
+    },
+    {
+      "timing": "immediate",
+      "on_delete": "RESTRICT",
+      "on_update": "NO ACTION",
+      "counts": {
+        "ok": 1617,
+        "statement_end": 167,
+        "transaction_control": 402,
+        "row": 196,
+        "parent_action": 18
+      }
+    },
+    {
+      "timing": "immediate",
+      "on_delete": "RESTRICT",
+      "on_update": "RESTRICT",
+      "counts": {
+        "ok": 1617,
+        "statement_end": 157,
+        "transaction_control": 402,
+        "row": 196,
+        "parent_action": 28
+      }
+    }
+  ]
+}

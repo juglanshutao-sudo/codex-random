@@ -1,0 +1,217 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "literal_zero_suffix_checks": 24,
+  "compared_payloads": {
+    "boundaries.json": "3846db481f5dd7a89537a7ef7cc2df7cf9c94954840029850742757da17d7a4d",
+    "manifest.json": "2a9252cb5801ce2c71651c44210834f1273b405f0482708a28af44deb807701e",
+    "multisample.csv": "d448a3d5bed89c54bb4808c7b938506cbd4f6891ee5b260aee2b8cc686ec6dd9",
+    "paired.csv": "ba7640b1abab156dd1e580da98838dbf9260eb9e7745bc10e9e45e436833d62e",
+    "multisample_raw.csv.gz": "f74ddd3ebefe8125fe1573c0551371b0c9559516bbd0ab8d3be2951b644e956e"
+  },
+  "study": {
+    "analysis": "post_hoc",
+    "epsilons": [
+      0.025,
+      0.1,
+      0.25
+    ],
+    "source_config": {
+      "lengths": [
+        16,
+        48
+      ],
+      "curves": [
+        "constant",
+        "ramp",
+        "spike",
+        "double"
+      ],
+      "budgets": [
+        1,
+        4,
+        16,
+        64
+      ],
+      "repeats": 1024,
+      "radius": 3,
+      "seed": 20261202,
+      "index_origin": 1
+    },
+    "source_verified_verdict": "supported",
+    "source_raw_rows": 32768,
+    "threshold_score_replays": 131072,
+    "settings": 96,
+    "raw_rows": 98304,
+    "paired_rows": 384
+  },
+  "tests": "test_asls_low_counts (test_study.StudyTests.test_asls_low_counts) ... ok\ntest_asls_strictly_after_second_last (test_study.StudyTests.test_asls_strictly_after_second_last) ... ok\ntest_demo_invalid_input (test_study.StudyTests.test_demo_invalid_input) ... ok\ntest_empirical_votes_and_radius_zero (test_study.StudyTests.test_empirical_votes_and_radius_zero) ... ok\ntest_empty_training_wins_tie (test_study.StudyTests.test_empty_training_wins_tie) ... ok\ntest_exact_odds_crossing (test_study.StudyTests.test_exact_odds_crossing) ... ok\ntest_misaligned_mixture (test_study.StudyTests.test_misaligned_mixture) ... ok\ntest_no_success_loses (test_study.StudyTests.test_no_success_loses) ... ok\ntest_zero_and_one (test_study.StudyTests.test_zero_and_one) ... ok\ntest_corrected_interval_and_gate_are_independently_checked (test_revision.RevisionTests.test_corrected_interval_and_gate_are_independently_checked) ... ok\ntest_exact_score_by_enumerating_training_and_test_paths (test_revision.RevisionTests.test_exact_score_by_enumerating_training_and_test_paths) ... ok\ntest_invalid_sensitivity_parameters (test_revision.RevisionTests.test_invalid_sensitivity_parameters) ... ok\ntest_outside_theorem_boundary_cases (test_revision.RevisionTests.test_outside_theorem_boundary_cases) ... ok\ntest_reject_forged_registered_verdict (test_revision.RevisionTests.test_reject_forged_registered_verdict) ... ok\ntest_threshold_matches_every_suffix_and_includes_equality (test_revision.RevisionTests.test_threshold_matches_every_suffix_and_includes_equality) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 1.416s\n\nOK\n",
+  "boundaries": [
+    {
+      "case": "zero",
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "m": 16,
+      "epsilon": 0.025,
+      "no_success": 1.0,
+      "odds_threshold": 1,
+      "odds_win": 0.0,
+      "dp_win": 0.0,
+      "exact_multisample_win": 0.0
+    },
+    {
+      "case": "zero",
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "m": 16,
+      "epsilon": 0.1,
+      "no_success": 1.0,
+      "odds_threshold": 1,
+      "odds_win": 0.0,
+      "dp_win": 0.0,
+      "exact_multisample_win": 0.0
+    },
+    {
+      "case": "zero",
+      "probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "m": 16,
+      "epsilon": 0.25,
+      "no_success": 1.0,
+      "odds_threshold": 1,
+      "odds_win": 0.0,
+      "dp_win": 0.0,
+      "exact_multisample_win": 0.0
+    },
+    {
+      "case": "rare",
+      "probabilities": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "m": 16,
+      "epsilon": 0.025,
+      "no_success": 0.9841115531182099,
+      "odds_threshold": 1,
+      "odds_win": 0.015777339528949257,
+      "dp_win": 0.015777339528949257,
+      "exact_multisample_win": 0.015777339528949254
+    },
+    {
+      "case": "rare",
+      "probabilities": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "m": 16,
+      "epsilon": 0.1,
+      "no_success": 0.9841115531182099,
+      "odds_threshold": 1,
+      "odds_win": 0.015777339528949257,
+      "dp_win": 0.015777339528949257,
+      "exact_multisample_win": 0.01577733952894873
+    },
+    {
+      "case": "rare",
+      "probabilities": [
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002,
+        0.002
+      ],
+      "m": 16,
+      "epsilon": 0.25,
+      "no_success": 0.9841115531182099,
+      "odds_threshold": 1,
+      "odds_win": 0.015777339528949257,
+      "dp_win": 0.015777339528949257,
+      "exact_multisample_win": 0.015777339525980913
+    },
+    {
+      "case": "certain_last",
+      "probabilities": [
+        0.1,
+        1.0,
+        0.0
+      ],
+      "m": 16,
+      "epsilon": 0.025,
+      "no_success": 0.0,
+      "odds_threshold": 2,
+      "odds_win": 1.0,
+      "dp_win": 1.0,
+      "exact_multisample_win": 1.0
+    },
+    {
+      "case": "certain_last",
+      "probabilities": [
+        0.1,
+        1.0,
+        0.0
+      ],
+      "m": 16,
+      "epsilon": 0.1,
+      "no_success": 0.0,
+      "odds_threshold": 2,
+      "odds_win": 1.0,
+      "dp_win": 1.0,
+      "exact_multisample_win": 1.0
+    },
+    {
+      "case": "certain_last",
+      "probabilities": [
+        0.1,
+        1.0,
+        0.0
+      ],
+      "m": 16,
+      "epsilon": 0.25,
+      "no_success": 0.0,
+      "odds_threshold": 2,
+      "odds_win": 1.0,
+      "dp_win": 1.0,
+      "exact_multisample_win": 1.0
+    }
+  ]
+}

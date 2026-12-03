@@ -1,0 +1,121 @@
+{
+  "snapshot": "41a396966a8e4767074de238a0678962b852d5ee",
+  "commands": [
+    {
+      "slot": "P01",
+      "run": "python -B pulsehold.py study --out run",
+      "exit": 0,
+      "stdout_bytes": 323,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e0b3d3b014c520f0253e3e150d47a96a54b92e0712a29d698f53cf935e6f60e8"
+    },
+    {
+      "slot": "P02",
+      "run": "python -B compass.py solve examples/pump.json --budget 8 --mode adaptive",
+      "exit": 0,
+      "stdout_bytes": 2507,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a307b75d4e07304c6902811d55f9363f19a9c6776ca03688d52c6caea3e4d948"
+    },
+    {
+      "slot": "P03",
+      "run": "python3 -B study.py fit examples/sales.csv",
+      "exit": 0,
+      "stdout_bytes": 1076,
+      "stderr_bytes": 0,
+      "stdout_sha256": "ee2e1c8bb7f2968cf4845a8df773a7fd440ae951e057aba38c85beb2bf16b71d"
+    },
+    {
+      "slot": "P04",
+      "run": "python strip_lab.py study --out my-study",
+      "exit": 0,
+      "stdout_bytes": 284,
+      "stderr_bytes": 1392,
+      "stdout_sha256": "dd4d01fecb90ce0f6c389596c6862732ff9cf6433243d7db7aefcbf7b2dcde5f"
+    },
+    {
+      "slot": "P05",
+      "run": "python3 turnback.py demo/interruption/completed.json --as-of 2026-09-09T10:13:00Z --next-until 2026-09-06",
+      "exit": 0,
+      "stdout_bytes": 5138,
+      "stderr_bytes": 0,
+      "stdout_sha256": "43ec5e50759d7178e13fbce50c633094702bd272122925e917bf55fa7256968f"
+    },
+    {
+      "slot": "P06",
+      "run": "python placement.py fixtures/duplex/cad.csv fixtures/duplex/cpl.csv fixtures/duplex/profile.json --out my-duplex",
+      "exit": 1,
+      "stdout_bytes": 134,
+      "stderr_bytes": 0,
+      "stdout_sha256": "903bc1413e8ea4063d46e31843af8996e8dcee16979102931363a5f71288b7dd"
+    },
+    {
+      "slot": "P07",
+      "run": "python silicon_zero.py examples/640f.json examples/640f_observed.csv --out run-measured",
+      "exit": 0,
+      "stdout_bytes": 279,
+      "stderr_bytes": 0,
+      "stdout_sha256": "f7399758aaa585d3fea64ea18327cd417ebec09244052b15bd3cb0b160b99783"
+    },
+    {
+      "slot": "P08",
+      "run": "python3 -B flow.py examples/fhwa.csv out-fhwa",
+      "exit": 0,
+      "stdout_bytes": 123,
+      "stderr_bytes": 0,
+      "stdout_sha256": "b45f760c6b2eef941e7db731b01632ad4852ef07a3c8a8e3d2fe5a4854fd2d13"
+    },
+    {
+      "slot": "P09",
+      "run": "python -m http.server 8080 --bind 127.0.0.1",
+      "method": "实际 HTTP 与浏览器操作见 browser-runs.json。"
+    },
+    {
+      "slot": "P10",
+      "run": "python -m http.server 8010 --bind 127.0.0.1",
+      "method": "实际 HTTP 与浏览器操作见 browser-runs.json。"
+    },
+    {
+      "slot": "P11",
+      "run": "python -m http.server 8111 --bind 127.0.0.1",
+      "method": "实际 HTTP 与浏览器操作见 browser-runs.json。"
+    },
+    {
+      "slot": "P12",
+      "run": "python3 -m http.server 8122 --bind 127.0.0.1",
+      "method": "实际 HTTP 与浏览器操作见 browser-runs.json。"
+    },
+    {
+      "slot": "P13",
+      "run": "python litmus.py compare examples/sb.json",
+      "exit": 0,
+      "stdout_bytes": 248,
+      "stderr_bytes": 0,
+      "stdout_sha256": "89a081bf074ad92370353afc0e445c136f51d2ac15a54d813113032c44706ac3"
+    },
+    {
+      "slot": "P14",
+      "run": "python3 port_redex.py demo/two-sums.json",
+      "exit": 0,
+      "stdout_bytes": 6520,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a3ddb72ff57d914b3168b8a6b659682a4ef217c358daac8ec796bd258e083991"
+    },
+    {
+      "slot": "P15",
+      "run": "python3 trail.py solve examples/nested.json",
+      "exit": 0,
+      "stdout_bytes": 1486,
+      "stderr_bytes": 0,
+      "stdout_sha256": "b8b0e954bcf25eaec14af62c52978ddfefba8bd263e765d7d63594bfe3a3d106"
+    },
+    {
+      "slot": "P16",
+      "run": "python3 cake.py replay examples/workshop.json examples/workshop.cert.json",
+      "exit": 0,
+      "stdout_bytes": 989,
+      "stderr_bytes": 0,
+      "stdout_sha256": "c69b582e86c33952e13e0c59b0a5a330ee3664356563746d4f1c8ee22795a4ea"
+    }
+  ]
+}

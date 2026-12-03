@@ -1,0 +1,61 @@
+{
+  "slot": "P14",
+  "batch_id": "20261202-2ead8e54c8",
+  "slug": "glacier-sestina",
+  "title": "冰川只借六个词",
+  "directory": "glacier-sestina--2ead--p14",
+  "category": "A",
+  "purpose": "以六个行末词的轮转讲述冰川后退与下游人物选择。",
+  "user_action": "读第1、3、5节后各放走一词，再从尾声逐行对照、演读或导出。",
+  "mechanism": "词位按固定置换递进；三笔决定后续的声音和事件；八路独立尾声。",
+  "technology": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "离线静态网页"
+  ],
+  "keywords": [
+    "六节诗",
+    "交互文学",
+    "冰川",
+    "分支叙事",
+    "中文"
+  ],
+  "entry": "index.html",
+  "version": "V3",
+  "status": "完成并通过独立复验",
+  "evidence": {
+    "V0": [
+      "evidence/v0/probe.cjs",
+      "evidence/v0/run.txt"
+    ],
+    "V1": [
+      "evidence/v1/SHA256SUMS",
+      "evidence/v1/readings",
+      "evidence/v1/poems.txt",
+      "evidence/v1/browser.json",
+      "evidence/v1/desktop.png",
+      "evidence/v1/mobile.png"
+    ],
+    "V2": [
+      "evidence/v2/SHA256SUMS",
+      "evidence/v2/mobile-preview.png",
+      "evidence/v2/browser.json"
+    ],
+    "V3": [
+      "evidence/v3/SHA256SUMS",
+      "evidence/v3/browser.json",
+      "evidence/v3/dual-score-000.pdf",
+      "evidence/v3/poems.txt",
+      "evidence/v3/readings",
+      "evidence/v3/river-sheet.png"
+    ]
+  },
+  "project_id": "20261202-2ead8e54c8-P14",
+  "owner": "/root/p14",
+  "run": "python -m http.server 8014 --bind 127.0.0.1",
+  "demo": "evidence/v3/dual-score-000.pdf",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "词位按固定置换递进；三笔决定后续的声音和事件；八路独立尾声。"
+}

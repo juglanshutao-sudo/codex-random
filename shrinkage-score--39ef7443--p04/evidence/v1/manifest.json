@@ -1,0 +1,608 @@
+{
+  "schema": 1,
+  "cells": [
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "weak",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "block",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "gaussian",
+      "spectrum": "geometric",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "sphere",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 64,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 21,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 16,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 16,
+      "n": 8,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 128,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 43,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 32,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 32,
+      "n": 16,
+      "requested_ratio": 2.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 256,
+      "requested_ratio": 0.25
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 85,
+      "requested_ratio": 0.75
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 64,
+      "requested_ratio": 1.0
+    },
+    {
+      "law": "t6",
+      "spectrum": "spike",
+      "p": 64,
+      "n": 32,
+      "requested_ratio": 2.0
+    }
+  ],
+  "methods": [
+    "sample",
+    "identity",
+    "LW",
+    "OAS",
+    "CV"
+  ],
+  "datasets_per_cell": 100,
+  "seed": 394404,
+  "folds": 4,
+  "elapsed_seconds": 15.954,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8"
+}

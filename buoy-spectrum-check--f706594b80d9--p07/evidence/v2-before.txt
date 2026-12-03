@@ -1,0 +1,21 @@
+test_on_inside_and_outside_decimal_boundary (test_threshold.ThresholdBoundary.test_on_inside_and_outside_decimal_boundary) ... FAIL
+
+======================================================================
+FAIL: test_on_inside_and_outside_decimal_boundary (test_threshold.ThresholdBoundary.test_on_inside_and_outside_decimal_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-f706594b80d9/code/buoy-spectrum-check--f706594b80d9--p07/test_threshold.py", line 34, in test_on_inside_and_outside_decimal_boundary
+    self.assertEqual([r["status"] for r in rows], ["within"]*3 + ["exceeds"]*2)
+AssertionError: Lists differ: ['exceeds', 'exceeds', 'within', 'exceeds', 'exceeds'] != ['within', 'within', 'within', 'exceeds', 'exceeds']
+
+First differing element 0:
+'exceeds'
+'within'
+
+- ['exceeds', 'exceeds', 'within', 'exceeds', 'exceeds']
++ ['within', 'within', 'within', 'exceeds', 'exceeds']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.049s
+
+FAILED (failures=1)

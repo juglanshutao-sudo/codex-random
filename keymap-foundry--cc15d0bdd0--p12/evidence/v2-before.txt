@@ -1,0 +1,64 @@
+======================================================================
+FAIL: test_high_key_renders_at_its_fundamental (test_foundry.AuditionBoundaries.test_high_key_renders_at_its_fundamental)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 120, in test_high_key_renders_at_its_fundamental
+    self.assertGreater(max(sig), 1000)
+AssertionError: 0 not greater than 1000
+
+======================================================================
+FAIL: test_missing_extra_and_invalid_columns_report_row (test_foundry.AuditionBoundaries.test_missing_extra_and_invalid_columns_report_row) (body='0,127,1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 128, in test_missing_extra_and_invalid_columns_report_row
+    self.assertEqual(r.returncode,2,r.stderr)
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/foundry.py", line 120, in <module>
+    main()
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/foundry.py", line 114, in main
+    args.run(args)
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/audition.py", line 32, in render
+    beat, length, gain = (float(row[k]) for k in ("beat","beats","gain"))
+    ^^^^^^^^^^^^^^^^^^
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/audition.py", line 32, in <genexpr>
+    beat, length, gain = (float(row[k]) for k in ("beat","beats","gain"))
+                          ^^^^^^^^^^^^^
+TypeError: float() argument must be a string or a real number, not 'NoneType'
+
+
+======================================================================
+FAIL: test_missing_extra_and_invalid_columns_report_row (test_foundry.AuditionBoundaries.test_missing_extra_and_invalid_columns_report_row) (body='0,127,1,1,2\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 128, in test_missing_extra_and_invalid_columns_report_row
+    self.assertEqual(r.returncode,2,r.stderr)
+AssertionError: 0 != 2 : 
+
+======================================================================
+FAIL: test_missing_extra_and_invalid_columns_report_row (test_foundry.AuditionBoundaries.test_missing_extra_and_invalid_columns_report_row) (body='0,127,no,1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 129, in test_missing_extra_and_invalid_columns_report_row
+    self.assertIn("score line 2:",r.stderr)
+AssertionError: 'score line 2:' not found in "foundry: could not convert string to float: 'no'\n"
+
+======================================================================
+FAIL: test_missing_extra_and_invalid_columns_report_row (test_foundry.AuditionBoundaries.test_missing_extra_and_invalid_columns_report_row) (body='0,,1,1\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 129, in test_missing_extra_and_invalid_columns_report_row
+    self.assertIn("score line 2:",r.stderr)
+AssertionError: 'score line 2:' not found in "foundry: invalid literal for int() with base 10: ''\n"
+
+======================================================================
+FAIL: test_stride_unequal_scale_and_negative_cycle (test_foundry.Boundaries.test_stride_unequal_scale_and_negative_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 74, in test_stride_unequal_scale_and_negative_cycle
+    self.assertEqual(k.location(65,s)[3], 770)
+AssertionError: 400 != 770
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.515s
+
+FAILED (failures=6)

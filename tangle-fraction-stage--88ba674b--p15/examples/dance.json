@@ -1,0 +1,146 @@
+{
+  "commands": [
+    "SWAP",
+    "SWAP",
+    "ROTATE",
+    "SWAP",
+    "ROTATE",
+    "SWAP",
+    "SWAP"
+  ],
+  "schema": "two-rope/1",
+  "trace": [
+    {
+      "command": null,
+      "fraction": [
+        0,
+        1
+      ],
+      "holders": {
+        "NE": "D",
+        "NW": "A",
+        "SE": "C",
+        "SW": "B"
+      },
+      "step": 0
+    },
+    {
+      "command": "SWAP",
+      "crossing": {
+        "over": "D",
+        "under": "C"
+      },
+      "fraction": [
+        1,
+        1
+      ],
+      "holders": {
+        "NE": "C",
+        "NW": "A",
+        "SE": "D",
+        "SW": "B"
+      },
+      "step": 1
+    },
+    {
+      "command": "SWAP",
+      "crossing": {
+        "over": "C",
+        "under": "D"
+      },
+      "fraction": [
+        2,
+        1
+      ],
+      "holders": {
+        "NE": "D",
+        "NW": "A",
+        "SE": "C",
+        "SW": "B"
+      },
+      "step": 2
+    },
+    {
+      "command": "ROTATE",
+      "fraction": [
+        -1,
+        2
+      ],
+      "holders": {
+        "NE": "C",
+        "NW": "D",
+        "SE": "B",
+        "SW": "A"
+      },
+      "step": 3
+    },
+    {
+      "command": "SWAP",
+      "crossing": {
+        "over": "C",
+        "under": "B"
+      },
+      "fraction": [
+        1,
+        2
+      ],
+      "holders": {
+        "NE": "B",
+        "NW": "D",
+        "SE": "C",
+        "SW": "A"
+      },
+      "step": 4
+    },
+    {
+      "command": "ROTATE",
+      "fraction": [
+        -2,
+        1
+      ],
+      "holders": {
+        "NE": "C",
+        "NW": "B",
+        "SE": "A",
+        "SW": "D"
+      },
+      "step": 5
+    },
+    {
+      "command": "SWAP",
+      "crossing": {
+        "over": "C",
+        "under": "A"
+      },
+      "fraction": [
+        -1,
+        1
+      ],
+      "holders": {
+        "NE": "A",
+        "NW": "B",
+        "SE": "C",
+        "SW": "D"
+      },
+      "step": 6
+    },
+    {
+      "command": "SWAP",
+      "crossing": {
+        "over": "A",
+        "under": "C"
+      },
+      "fraction": [
+        0,
+        1
+      ],
+      "holders": {
+        "NE": "C",
+        "NW": "B",
+        "SE": "A",
+        "SW": "D"
+      },
+      "step": 7
+    }
+  ]
+}

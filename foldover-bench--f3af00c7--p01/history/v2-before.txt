@@ -1,0 +1,70 @@
+test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) ... 
+  test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='same') ... FAIL
+  test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='dotdot') ... FAIL
+  test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='hard') ... FAIL
+  test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='symbolic') ... FAIL
+
+======================================================================
+FAIL: test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='same')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/foldover-bench--f3af00c7--p01/test_io.py", line 31, in test_config_path_aliases
+    self.assertEqual((process.returncode, config.read_bytes() == original), (2, True))
+AssertionError: Tuples differ: (0, False) != (2, True)
+
+First differing element 0:
+0
+2
+
+- (0, False)
++ (2, True)
+
+======================================================================
+FAIL: test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='dotdot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/foldover-bench--f3af00c7--p01/test_io.py", line 31, in test_config_path_aliases
+    self.assertEqual((process.returncode, config.read_bytes() == original), (2, True))
+AssertionError: Tuples differ: (0, False) != (2, True)
+
+First differing element 0:
+0
+2
+
+- (0, False)
++ (2, True)
+
+======================================================================
+FAIL: test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='hard')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/foldover-bench--f3af00c7--p01/test_io.py", line 31, in test_config_path_aliases
+    self.assertEqual((process.returncode, config.read_bytes() == original), (2, True))
+AssertionError: Tuples differ: (0, False) != (2, True)
+
+First differing element 0:
+0
+2
+
+- (0, False)
++ (2, True)
+
+======================================================================
+FAIL: test_config_path_aliases (test_io.PreserveInput.test_config_path_aliases) (kind='symbolic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/foldover-bench--f3af00c7--p01/test_io.py", line 31, in test_config_path_aliases
+    self.assertEqual((process.returncode, config.read_bytes() == original), (2, True))
+AssertionError: Tuples differ: (0, False) != (2, True)
+
+First differing element 0:
+0
+2
+
+- (0, False)
++ (2, True)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.184s
+
+FAILED (failures=4)

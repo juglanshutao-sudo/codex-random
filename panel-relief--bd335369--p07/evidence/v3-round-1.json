@@ -1,0 +1,83 @@
+{
+  "round": "海棠邀请赛 · 第三轮 · 连续缺席演练",
+  "note": "合成演练。先接到主席梁知请假，发布修订表后翼席许嘉也请假。",
+  "rooms": [
+    {
+      "id": "南厅",
+      "teams": [
+        {
+          "id": "溪桥一队",
+          "school": "溪桥"
+        },
+        {
+          "id": "青禾",
+          "school": "青禾"
+        }
+      ],
+      "chair": "顾云",
+      "wings": [
+        "许嘉",
+        "陈弦"
+      ]
+    },
+    {
+      "id": "西厅",
+      "teams": [
+        {
+          "id": "平川",
+          "school": "平川"
+        },
+        {
+          "id": "白塔",
+          "school": "白塔"
+        }
+      ],
+      "chair": "苏越",
+      "wings": []
+    }
+  ],
+  "judges": [
+    {
+      "id": "梁知",
+      "present": false,
+      "can_chair": true
+    },
+    {
+      "id": "许嘉",
+      "present": true,
+      "can_chair": false
+    },
+    {
+      "id": "陈弦",
+      "present": true,
+      "can_chair": false
+    },
+    {
+      "id": "顾云",
+      "present": true,
+      "can_chair": true,
+      "history": {
+        "溪桥一队": 1
+      }
+    },
+    {
+      "id": "苏越",
+      "present": true,
+      "can_chair": true,
+      "schools": [
+        "溪桥"
+      ]
+    },
+    {
+      "id": "罗菁",
+      "present": true,
+      "can_chair": false
+    }
+  ],
+  "school_ids": [
+    "溪桥",
+    "青禾",
+    "平川",
+    "白塔"
+  ]
+}

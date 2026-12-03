@@ -1,0 +1,104 @@
+{
+  "name": "Shallow right groove",
+  "unit": "mm",
+  "panel": {
+    "species": "white_fir",
+    "grain": "tangential"
+  },
+  "coefficient": "0.00245",
+  "basis": "USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5",
+  "moisture_pct": {
+    "dry": "6",
+    "shop": "10",
+    "wet": "14"
+  },
+  "factor": {
+    "dry": "0.9902",
+    "wet": "1.0098"
+  },
+  "frame": {
+    "opening": "400",
+    "left": "12",
+    "right": "6"
+  },
+  "fit": {
+    "engagement": "3",
+    "clearance": "2"
+  },
+  "tolerance": {
+    "opening": "0.25",
+    "groove": "0.15",
+    "cut": "0.2"
+  },
+  "assumptions": [
+    "fixed opening",
+    "panel centered on face opening",
+    "independent symmetric size tolerances",
+    "linear USDA 6–14% MC"
+  ],
+  "continuous": {
+    "minimum": "10161201/24755",
+    "maximum": "10181201/25245",
+    "wet_limit_by_side": {
+      "left": "10481201/25245",
+      "right": "10181201/25245"
+    },
+    "wet_limiting_sides": [
+      "right"
+    ]
+  },
+  "grid": {
+    "increment": "0.5",
+    "first_at_or_above_min": "410.5",
+    "last_at_or_below_max": "403",
+    "count": 0
+  },
+  "status": "infeasible_continuous",
+  "witness": {
+    "lower_exceeds_upper_by": "896777698/124987995"
+  },
+  "measured_trial": {
+    "cut": "410",
+    "cut_error": 0,
+    "passes": false,
+    "states": {
+      "dry": {
+        "width_min": "405.982",
+        "width_max": "405.982",
+        "edges": {
+          "left": {
+            "engagement_min": "2.866",
+            "clearance_min": "8.734",
+            "engagement_margin": "-0.134",
+            "clearance_margin": "6.734"
+          },
+          "right": {
+            "engagement_min": "2.866",
+            "clearance_min": "2.734",
+            "engagement_margin": "-0.134",
+            "clearance_margin": "0.734"
+          }
+        }
+      },
+      "wet": {
+        "width_min": "414.018",
+        "width_max": "414.018",
+        "edges": {
+          "left": {
+            "engagement_min": "6.884",
+            "clearance_min": "4.716",
+            "engagement_margin": "3.884",
+            "clearance_margin": "2.716"
+          },
+          "right": {
+            "engagement_min": "6.884",
+            "clearance_min": "-1.284",
+            "engagement_margin": "3.884",
+            "clearance_margin": "-3.284"
+          }
+        }
+      }
+    },
+    "on_grid": true
+  }
+}

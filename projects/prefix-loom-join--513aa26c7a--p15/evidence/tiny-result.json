@@ -1,0 +1,155 @@
+{
+  "relations": [
+    {
+      "name": "Join",
+      "columns": [
+        "b",
+        "c",
+        "a"
+      ],
+      "rows": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "row_count": 2,
+  "order": [
+    "b",
+    "c",
+    "a"
+  ],
+  "build": [
+    {
+      "relation": "R",
+      "order": [
+        "b",
+        "a"
+      ],
+      "input_rows": 3,
+      "sorted_unique_rows": 2,
+      "projected_cells": 6,
+      "trie_edges": 3
+    },
+    {
+      "relation": "S",
+      "order": [
+        "b",
+        "c"
+      ],
+      "input_rows": 2,
+      "sorted_unique_rows": 2,
+      "projected_cells": 4,
+      "trie_edges": 3
+    },
+    {
+      "relation": "T",
+      "order": [
+        "c",
+        "a"
+      ],
+      "input_rows": 2,
+      "sorted_unique_rows": 2,
+      "projected_cells": 4,
+      "trie_edges": 4
+    }
+  ],
+  "levels": [
+    {
+      "column": "b",
+      "relations": [
+        "R",
+        "S"
+      ],
+      "opens": 2,
+      "seeks": 0,
+      "nexts": 1,
+      "keys_skipped": 0,
+      "hits": 1
+    },
+    {
+      "column": "c",
+      "relations": [
+        "S",
+        "T"
+      ],
+      "opens": 2,
+      "seeks": 1,
+      "nexts": 2,
+      "keys_skipped": 1,
+      "hits": 2
+    },
+    {
+      "column": "a",
+      "relations": [
+        "R",
+        "T"
+      ],
+      "opens": 4,
+      "seeks": 2,
+      "nexts": 2,
+      "keys_skipped": 2,
+      "hits": 2
+    }
+  ],
+  "hit_prefixes": [
+    [
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ]
+  ],
+  "unrecorded_hits": 0,
+  "binary_stages": [
+    {
+      "through": "R",
+      "columns": [
+        "a",
+        "b"
+      ],
+      "rows": 2
+    },
+    {
+      "through": "S",
+      "columns": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 4
+    },
+    {
+      "through": "T",
+      "columns": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 2
+    }
+  ]
+}

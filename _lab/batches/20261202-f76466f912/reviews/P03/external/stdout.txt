@@ -1,0 +1,12 @@
+140 paired records; 35 analytical endpoint/df combinations
+calibration_study regenerated both frozen CSV files byte for byte.
+Independent Cartesian extrema replayed all 140 rows x 3 integer hit counts.
+radius_1 k 2.7454382903965437 hits 15175 of 16000
+asymmetric k 2.7454382903965437 hits 15168 of 16000
+right_ray k 2.54123373524454 hits 15159 of 16000
+line k 2.8645491844722786 hits 15189 of 16000
+Scipy t/F point, whole, whole t coverage, finite/whole ratio: 2.228138851986274 2.864549184472279 0.8667479073454878 0.9584189740146918
+Independent Sobol integration radius_1 N=4*262144 0.9500188827514648 scrambles [0.9500008, 0.9499931, 0.9499397, 0.9501419]
+Independent Sobol integration asymmetric N=4*262144 0.9499721527099609 scrambles [0.9499435, 0.9498825, 0.9499283, 0.9501343]
+Independent Sobol integration right_ray N=4*262144 0.9499025344848633 scrambles [0.9499512, 0.9499016, 0.9498901, 0.9498672]
+Independent Sobol integration line N=4*262144 0.950047492980957 scrambles [0.9500275, 0.9501228, 0.9501114, 0.9499283]

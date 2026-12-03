@@ -1,0 +1,8 @@
+TSO target T0.rax=0, T1.rax=0
+    0  baseline  |  unknown  |  31 states
+    1  T0 after 1  |  unknown  |  31 states
+    2  T1 after 1  |  unknown  |  31 states
+    3  T0 after 1, T1 after 1  |  excluded  |  31 states
+Verdict: sufficient-found-minimum-unknown
+Fewest fences observed sufficient: 2
+Save with --json and use replay REPORT --trial INDEX for a surviving counterexample.

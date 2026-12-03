@@ -1,0 +1,7 @@
+CBAAB wrong board: 失手 · 铃谱正确，终局的站点存量与目标不同。 ['站\tA\tB\tC\tD', '当前\t1\t0\t2\t2', '目标\t2\t2\t1\t0']
+replay 第 1 拍：投 C，入汇 0，放电 无。站内 A2 · B2 · C2 · D2
+focus after keyboard C = 'BODY ♩SINK BELL汇铃谱玩法说明\n\nSCORE 04 / 04守夜终'
+first Tab after rerender = <button class="coin" aria-label="投 A，余 2 枚"><b>A</b><span>×2</span></button>
+prefix C hint = 可尝试 A。当前前缀有 1 种完整解。
+second consecutive Enter leaves 2/6 although the same A still has stock; A,A is the solution
+B loss, undo, AB win, ACBB win, equal-score wrong-board failure, CBDDA win, CAAEDC win, restart/replay/reload/import all exercised

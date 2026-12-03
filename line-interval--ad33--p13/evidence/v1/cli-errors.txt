@@ -1,0 +1,6 @@
+v4 0 | exit=2 | line-interval: .debug_line unit 0x0: expected DWARF version 5
+compressed 0 | exit=2 | line-interval: compressed section .debug_line is unsupported
+short 0 | exit=2 | line-interval: invalid ELF section table
+edge.o 0 | exit=2 | line-interval: expected a linked x86-64 ET_EXEC or ET_DYN ELF
+gcc nope | exit=2 | line-interval: invalid hexadecimal address: nope
+gcc 10000000000000000 | exit=2 | line-interval: address exceeds 64 bits: 10000000000000000

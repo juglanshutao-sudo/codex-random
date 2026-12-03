@@ -1,0 +1,117 @@
+{
+  "slug": "drum-map-press",
+  "title": "鼓轨换谱器",
+  "slot": "P05",
+  "category": "C",
+  "user": "需要把合作方提供的鼓轨送入另一款鼓音源或节奏踏板的编曲者。",
+  "action": "从实际鼓轨及两套音色表制备、编辑并复用 CSV，审计逐音压力及释放冲突，导出新 MIDI。",
+  "mechanism": "按轨、端口和通道配对鼓击；保序改写击打、释放和逐音压力的键号，检查跨键目标占用。按名称和已确认的旧映射预填可编辑 CSV，将歧义交给编曲者。",
+  "io": "SMF 0/1、可选源/目标音色表和以前的 CSV → 新映射草稿、匹配依据、新 SMF、逐键转换计数和带 tick 的冲突清单。",
+  "delta": "pedal-ledger（20261201-1cb6b284-P05）重建踏板延音；punch-tape 面向机械纸带音域。本项目保留原曲时序，将实际音色位置映射到另一鼓组并阻止潜在误释放。",
+  "code_directory": "drum-map-press--09cc1f--p05",
+  "batch": "20261202-09cc1fc359",
+  "owner": "/root/p05",
+  "status": "已完成（V3 已独立复验）",
+  "version": "V3",
+  "technology": "Python 3.10+ 标准库 CLI，SMF 0/1 PPQN，CSV，JSON",
+  "keywords": [
+    "打击乐映射",
+    "鼓轨",
+    "鼓图",
+    "MIDI",
+    "drum map",
+    "note remapping",
+    "pedal-ledger",
+    "punch-tape"
+  ],
+  "entrypoint": "python3 drum_map.py --help",
+  "sources": [
+    {
+      "url": "https://github.com/markheath/midifilemapper",
+      "observation": "已读 README 的采样器间乐句转换及映射导入说明，作为转换流程基线。"
+    },
+    {
+      "url": "https://mido.readthedocs.io/en/stable/messages/index.html",
+      "observation": "已读消息 time 的 SMF 语义，轨内是非负整数 delta ticks，用于验证时序。"
+    },
+    {
+      "url": "https://www.steinberg.help/r/cubase-artist/15.0/en/cubase_nuendo/topics/midi_editors/midi_editors_drum_editor_drum_map_setup_dialog_r.html",
+      "observation": "已读 Cubase 鼓图界面的 I-Note、O-Note、通道三项释义；选择器显式区分输入键与输出键。"
+    }
+  ],
+  "demand": {
+    "url": "https://forum.singularsound.com/t/import-midi-file-from-toontrack/41674",
+    "date": "2026-01-14 至 01-16 发帖；2026-12-02 查阅",
+    "observation": "BeatBuddy 使用者询问能否直接导入 Toontrack 的鼓谱，回复列出映射不兼容范围并建议先转换。项目推断为用文件级转换将一次校正复用到同套鼓谱。"
+  },
+  "demo": "evidence/demo/recovered.ogg",
+  "preview": "evidence/session/session.ogg",
+  "versions": {
+    "V0": {
+      "implementation": [
+        "checks/v0.py"
+      ],
+      "evidence": [
+        "evidence/v0.txt"
+      ]
+    },
+    "V1": {
+      "implementation": [
+        "smf.py",
+        "audit.py",
+        "drum_map.py"
+      ],
+      "evidence": [
+        "evidence/demo/transcript.txt",
+        "evidence/demo/overlap.json",
+        "evidence/demo/recovered.mid",
+        "evidence/demo/recovered.ogg",
+        "evidence/tests.txt",
+        "evidence/stages.md"
+      ]
+    },
+    "V2": {
+      "implementation": [
+        "audit.py",
+        "smf.py",
+        "drum_map.py",
+        "checks/Readback.java"
+      ],
+      "evidence": [
+        "evidence/pressure/red-tests.txt",
+        "evidence/pressure/v1.mid",
+        "evidence/pressure/v2.mid",
+        "evidence/pressure/v2.json",
+        "evidence/session/transcript.txt"
+      ]
+    },
+    "V3": {
+      "implementation": [
+        "mapping_sheet.py",
+        "drum_map.py",
+        "checks/session_demo.py",
+        "checks/test_prepare.py"
+      ],
+      "evidence": [
+        "evidence/session/draft-decisions.json",
+        "evidence/session/confirmed.csv",
+        "evidence/session/reused-decisions.json",
+        "evidence/session/session.mid",
+        "evidence/session/session.ogg",
+        "evidence/session/transcript.txt",
+        "evidence/final-tests.txt"
+      ]
+    }
+  },
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P05",
+  "project_path": "drum-map-press--09cc1f--p05",
+  "core_mechanism": "按轨、端口和通道配对鼓击；保序改写击打、释放和逐音压力的键号，检查跨键目标占用。按名称和已确认的旧映射预填可编辑 CSV，将歧义交给编曲者。",
+  "run": "python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map samples/merged.csv --output take-gm.mid --report take-gm.json",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a"
+  ],
+  "verified_source_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "verified_source_tree": "218692038c0050a19d7a402c1e99bcc6b832c37c"
+}

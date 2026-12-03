@@ -1,0 +1,33 @@
+{
+  "slug": "partition-tilt-window",
+  "title": "整数分拆均匀抽样的余量窗口",
+  "category": "F",
+  "user": "需要批量、均匀地产生固定总和组合样本的算法实验者",
+  "action": "设定总和、批量与可缓存的小部件种数，寻找预计算成本可以摊销的区间，并查看被拒绝的抽样与理论概率。",
+  "mechanism": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+  "io": "n、k、倾斜参数 q、抽样批量、随机种子 → 可重放分拆、提议/接受数、随机位与预计算时间、内存、交叉点表。",
+  "delta": "历史 bead-partition（20261201-fd6c785e3e-P06）检查既有 NDX 成员集合。本题产生整数分拆，比较条件采样、拒绝率和均匀性。",
+  "difficulties": "要保留准确的权重上界、计数和均匀整数抽取；把缓存和逐个抽样成本分别计算，明确有理 q 的精确实现与浮点计时的区别。",
+  "unknown": "中等 k 能否在性能上优于两端取决于 n、采样批量与 q。预期在中等批量出现窗口，在单次和大批量时消失。",
+  "validation": "对 n≤12 用有理 q 穷举证明各完整分拆概率相同，并交叉核对独立升序枚举的分拆数；n=32/64/128/256、k=1/2/4/8、三档 q 和批量 1/32/512，固定种子记录重复计时及配对区间。若无配置优于两端基线或速差被预计算吞没，判无窗口。",
+  "conditions": "Python 3 标准库即可；用有理 Bernoulli/拒绝与 randrange 实现认证小例；缓存规模限制在 O(nk)，大批只对预登记代表配置计时；不依赖账户、网络及实测数据。",
+  "value": "给出何时值得保留部分计数表的界线，保留负结果与所有计算预算。",
+  "refs": [
+    {
+      "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/probabilistic-divideandconquer-a-new-exact-simulation-method-with-integer-partitions-as-an-example/85C6175903F96D32609D1BF6820A4664",
+      "observation": "Arratia 与 DeSalvo 用整数分拆展示概率分治改善拒绝成本。本题单独测有限窗口大小、可重用预计算和实际批量的交叉点。"
+    },
+    {
+      "url": "https://arxiv.org/abs/0909.2331",
+      "observation": "Kelleher 与 O’Sullivan 比较升、降序编码的枚举算法；升序枚举可独立核对小 n 的完备性和各分拆频率。"
+    },
+    {
+      "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html#sage.combinat.partition.Partitions_n.random_element_uniform",
+      "observation": "Sage 区分默认均匀测度和 Plancherel 测度，公开 random_element_uniform；据此固定验收的目标分布。"
+    }
+  ],
+  "query": "integer partition|integer-partition|Boltzmann|Ferrers|partition sampl|整数分拆|整数划分|整数拆分|条件采样|bead-partition",
+  "slot": "P01",
+  "code_directory": "partition-tilt-window--09cc1f--p01",
+  "owner": "/root/p01"
+}

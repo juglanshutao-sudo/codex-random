@@ -1,0 +1,55 @@
+{
+  "sample_rate": 24000,
+  "frames": 134400,
+  "sectors": [
+    {
+      "start": "C",
+      "end": "FL",
+      "start_deg": 0.0,
+      "ccw_span_deg": 46.0,
+      "covered": true
+    },
+    {
+      "start": "FL",
+      "end": "SL",
+      "start_deg": 46.0,
+      "ccw_span_deg": 48.0,
+      "covered": true
+    },
+    {
+      "start": "SL",
+      "end": "RR",
+      "start_deg": 94.0,
+      "ccw_span_deg": 124.0,
+      "covered": true
+    },
+    {
+      "start": "RR",
+      "end": "FR",
+      "start_deg": 218.0,
+      "ccw_span_deg": 99.0,
+      "covered": true
+    },
+    {
+      "start": "FR",
+      "end": "C",
+      "start_deg": 317.0,
+      "ccw_span_deg": 43.0,
+      "covered": true
+    }
+  ],
+  "gap_policy": "error",
+  "muted_frames": 0,
+  "muted_frame_ranges_half_open": [],
+  "max_covered_power_error": 4.440892098500626e-16,
+  "max_adjacent_gain_change": 0.00013007212554178027,
+  "clipped_channel_samples": 0,
+  "trace_step_samples": 240,
+  "rms_full_scale_by_box": {
+    "SL": 0.06681414663139773,
+    "RR": 0.0750646953699695,
+    "FR": 0.04700666772231714,
+    "C": 0.046527521218126894,
+    "FL": 0.04839932837708868
+  }
+}

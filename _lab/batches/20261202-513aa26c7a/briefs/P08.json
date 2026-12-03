@@ -1,0 +1,49 @@
+{
+  "name": "侧车溯源簿",
+  "slug": "bids-sidecar-impact",
+  "purpose": "帮助研究数据管理员核对修改 BIDS 共享 JSON 元数据会覆盖哪些采集文件。",
+  "action": "选择原始 BIDS 树和一个计划修改的 JSON，按键查看生效来源及受影响扫描，导出变更传播清单。",
+  "mechanism": "按祖先目录、同 suffix 和实体键值子集确定候选，对每一顶层键保留由上至下的覆盖链，比较指定 sidecar 改动前后有效值。存在同层两份候选时留下歧义证据。",
+  "io": "BIDS raw 路径与 JSON、拟替换的 sidecar → 各扫描有变化/有覆盖保护/存在歧义、键值来源和两版证据 CSV/JSON。",
+  "diff": "window-proof--789b--p05 处理像素窗函数，sliceplane--52f415bb--p08 推断切片几何；本案只读取路径和 JSON，计算目录层级继承与编辑传播。",
+  "hard": [
+    "同一层多个适用文件是规范冲突，不靠排序挑选；不跨到兄弟目录或衍生数据。",
+    "按顶层键覆盖，不把下级缺键当删除；功能相同值与来源变化要分别报告，保留合法 false/0/null。"
+  ],
+  "uncertainty": "范围限定 BIDS 1.11.2 的 raw 功能 MRI JSON 与 BOLD 文件名；图像无需读取。不做整个数据集的医学/科学有效性结论。",
+  "verify": [
+    "重建规范 Example 1，两份 BOLD 最终重复时间为 1 与 3、回波时间相同；改根层后仅未覆盖者更改。",
+    "同层冲突、相同键不同 task、跨参与者、嵌套字典整值替换、仅改变来源、非法 JSON；使用独立预期或 PyBIDS 对照。"
+  ],
+  "requirements": "Python 标准库；小型原创目录使用命名占位影像，不接触任何患者数据。",
+  "value": "在保存共享 metadata 前逐扫描预演影响，减少同步修订后才发现的覆盖差异。",
+  "refs": [
+    {
+      "name": "BIDS 1.11.2 inheritance",
+      "url": "https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle",
+      "capability": "规则 2、4、5 与例 1 给出候选关系、同层相斥、顶层逐键继承"
+    },
+    {
+      "name": "BIDS Validator",
+      "url": "https://bids-validator.readthedocs.io/en/stable/validation-model/inheritance-principle.html",
+      "capability": "自文件向父级追溯关联再合并 sidecar 的过程"
+    },
+    {
+      "name": "PyBIDS BIDSLayout",
+      "url": "https://bids-standard.github.io/pybids/generated/bids.layout.BIDSLayout.html",
+      "capability": "get_metadata(path) 返回数据文件的 JSON sidecar 元数据"
+    }
+  ],
+  "demand": {
+    "url": "https://bids-specification.readthedocs.io/en/stable/common-principles.html#the-inheritance-principle",
+    "evidence": "BIDS 用共享采集参数与个别 run 的 TR 例外，演示研究方去重元数据、按文件覆盖的实际工作流。",
+    "improvement": "批量报告一个共享字段改变后的有效值差异、未受影响的局部覆盖与非法歧义。"
+  },
+  "category": "实用软件",
+  "candidate_role": "primary",
+  "slot": "P08",
+  "project_path": "projects/bids-sidecar-impact--513aa26c7a--p08",
+  "owner": "/root/p08",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

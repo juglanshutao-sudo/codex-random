@@ -1,0 +1,20 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport_desktop": [
+    1280,
+    900
+  ],
+  "viewport_mobile": [
+    390,
+    844
+  ],
+  "seed": "none; deterministic fixed levels",
+  "actions": [
+    "duet: rules open/Escape, B fails 0 vs 1, undo, keyboard A then B wins, next",
+    "counter: CBD → desktop 1280×900; export, reload, reset, reimport, replay frame 3/2, reject wrong signature atomically, DA wins",
+    "vigil: mobile 390×844, tap map C → 4 sink chips; AAEDC wins, burn gate passes; reset, hint C; no horizontal overflow",
+    "EEED → 失手 · 铃谱和终局存量均吻合，烧灼门未通过。未烧站：B、C、D、E。 库存符合候选 2。烧灼门 · 尚未烧通　S → A，未烧 B、C、D、E；下载后重开、再读入得到相同终局。",
+    "EEEB → 通关 · 每拍与终局均已合谱。 库存符合候选 1。烧灼门 · 全站烧通　S → A → B → C → D → E；下载后重开、再读入得到相同终局。"
+  ],
+  "page_errors": []
+}

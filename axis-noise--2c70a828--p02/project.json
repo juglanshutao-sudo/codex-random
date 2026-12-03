@@ -1,0 +1,18 @@
+{
+  "title": "双轴误差下的斜率",
+  "category": "F",
+  "version": "V3",
+  "status": "已完成独立终验",
+  "core_mechanism": "共享配对观测的 OLS 与真比及错设误差比 Deming 比较，结合解析总体矩与逐次样本重放。",
+  "project_id": "20261202-2c70a828-P02",
+  "batch_id": "20261202-2c70a828",
+  "keywords": [
+    "计量校准",
+    "Deming regression",
+    "双轴误差",
+    "配对仿真"
+  ],
+  "run": "python3 axis_noise.py study --out my-run",
+  "demo": "evidence/v3/FINDINGS.md",
+  "review": "reviews/README.md"
+}

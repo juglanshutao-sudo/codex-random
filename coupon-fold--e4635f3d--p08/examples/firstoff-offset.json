@@ -1,0 +1,40 @@
+{
+  "schema": "coupon-fold/firstoff/1",
+  "job": "02c1ce2d8032f539039e5d98e54551967397a41a89e714bf32cb69c35468acc7",
+  "part_id": "SYN-FA-01",
+  "source": "synthetic",
+  "basis": "构造首件对照数据，包含相互抵消的两段外尺寸偏差，用于检验复核逻辑。",
+  "unit": "mm",
+  "actual": {
+    "material": "DC01 / lot S1",
+    "grain": "transverse",
+    "t": 1.003,
+    "blank": 91.842,
+    "legs": [
+      35.18,
+      23.83,
+      36.02
+    ],
+    "bends": [
+      {
+        "tool": "P88 / V12",
+        "face": "A inside",
+        "r": 2.01,
+        "turn": 89.94
+      },
+      {
+        "tool": "P88 / V12",
+        "face": "B inside",
+        "r": 1.51,
+        "turn": -60.06
+      }
+    ]
+  },
+  "tolerances": {
+    "leg": 0.1,
+    "blank": 0.05,
+    "t": 0.01,
+    "r": 0.05,
+    "turn": 0.15
+  }
+}

@@ -1,0 +1,17 @@
+test_actual_pcm (verify.Book.test_actual_pcm) ... 
+PCM inspection: 20 click onsets; silent count-in and both rests; pitch 262.0 and 280.0 Hz; two tie boundaries retain signal.
+ok
+test_complete_proofs_and_malformed_input (verify.Book.test_complete_proofs_and_malformed_input) ... ok
+test_pages_mask_and_print (verify.Book.test_pages_mask_and_print) ... ok
+test_reopen_edit_and_restore (verify.Book.test_reopen_edit_and_restore) ... ok
+test_saved_shift_consistency (verify.Book.test_saved_shift_consistency) ... ok
+test_invalid_options_leave_no_bundle (test_practice.Practice.test_invalid_options_leave_no_bundle) ... ok
+test_ranking_and_boundary (test_practice.Practice.test_ranking_and_boundary) ... ok
+test_saved_demo_and_pcm (test_practice.Practice.test_saved_demo_and_pcm) ... 
+Reed Walk: 12 changes, original bar 3. Three passes, each D4 / rest / C4 / G4 / C5. 16 click onsets; 213333 stereo frames; 5 reopened files identical.
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.002s
+
+OK

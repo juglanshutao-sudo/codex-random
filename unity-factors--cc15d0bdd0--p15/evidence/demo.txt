@@ -1,0 +1,11 @@
+Orders 3 through 12, inclusive
+Original degree 15; stripped x^2; effective degree 13.
+With phi(n) <= 13: 10 candidate orders (largest 12); 0 excluded by degree.
+Cofactor: 7 remainder checks, 3 ruled out by cofactor degree, 0 by the unit-circle magnitude bound.
+ order  distinct  multiplicity  factor
+     6         2             2  x^2 - x + 1
+    12         4             1  x^4 - x^2 + 1
+Cofactor: -3x^7 - 9x^6 - 15x^5 - 21x^4 - 18x^3 - 6x^2
+Checked input = cofactor * Phi_6^2 * Phi_12^1 at all 16 coefficients.
+Outside this interval the cofactor may contain roots of other orders.
+VERIFIED: 6 distinct roots in range, 8 counted with multiplicity

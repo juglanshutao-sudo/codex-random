@@ -1,0 +1,41 @@
+task /root/qa_field; batch 20261202-f76466f912; independent external reviewer
+
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]; Linux-6.18.64-x86_64-with-glibc2.41
+
+git commit 8f4cdf022c08d1c6cc772f8436a31d6d161f040a
+
+25 frozen project blobs verified with git ls-tree and SHA1(blob envelope).
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest -v
+test_cli (test_gran.TestGran.test_cli) ... ok
+test_invalid (test_gran.TestGran.test_invalid) ... ok
+test_known_intercept_and_units (test_gran.TestGran.test_known_intercept_and_units) ... ok
+test_manual_and_qc (test_gran.TestGran.test_manual_and_qc) ... ok
+test_metadata_provenance (test_gran.TestGran.test_metadata_provenance) ... ok
+test_point_influence (test_gran.TestGran.test_point_influence) ... ok
+test_reference (test_gran.TestGran.test_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.369s
+
+OK
+
+exit 0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /workspace/batch-20261202-f76466f912/_lab/batches/20261202-f76466f912/reviews/P06/external/reproduce.py.log /tmp/f764-field-external/gran-intercept--f76466f912--p06
+run soil-water.json ml.csv [] exit 0 ANC  0.49398 meq/L   24.721 mg/L as CaCO3
+independent Decimal intercept 0.2352294495544361358 worst line 5 units and seven omissions verified ml
+run sample.json readings.csv [] exit 0 ANC  0.49398 meq/L   24.721 mg/L as CaCO3
+run soil-water.json ul.csv [] exit 0 ANC  0.49398 meq/L   24.721 mg/L as CaCO3
+independent Decimal intercept 0.2352294495544361358 worst line 5 units and seven omissions verified ul
+run sample.json readings.csv [] exit 0 ANC  0.49398 meq/L   24.721 mg/L as CaCO3
+run soil-water.json counts.csv [] exit 0 ANC  0.49398 meq/L   24.721 mg/L as CaCO3
+independent Decimal intercept 0.2352294495544361358 worst line 5 units and seven omissions verified counts
+run sample.json readings.csv [] exit 0 ANC  0.49398 meq/L   24.721 mg/L as CaCO3
+run soil-water.json counts.csv ['--rows', '3:6', '--reason', 'field check'] exit 0 ANC  0.60204 meq/L   30.128 mg/L as CaCO3
+run bad.json counts.csv [] exit 2 gran: duplicate sample metadata key: sample_ml
+run soil-water.json repeat.csv [] exit 2 gran: line 9: cumulative volume must be nonnegative and strictly increasing
+run hansen.json hansen.csv [] exit 0 alkalinity  4.0046 meq/L   200.4 mg/L as CaCO3
+Hansen 198.24661075953378 4.004581537342583 {'valid': 8, 'attempted': 8, 'strongest_source_line': 20, 'strongest_delta_ml': -0.0008297795060718816, 'strongest_delta_meq_l': -0.013409236818122228}
+
+exit 0

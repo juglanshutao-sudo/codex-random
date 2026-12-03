@@ -1,0 +1,5 @@
+{"functions":{
+  "f":{"params":["counter","tag"],"body":{"if0":"counter","zero":{"return":"tag"},
+    "positive":{"call":"g","args":[{"pred":"counter"}]}}},
+  "g":{"params":["left"],"body":{"call":"f","args":["left",9]}}
+}}

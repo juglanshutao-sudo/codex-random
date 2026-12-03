@@ -1,0 +1,114 @@
+[
+  {
+    "slot": "P01",
+    "verified_revision": "0199a952faf1c8556987008a4b5aa273845b3221",
+    "command": "python3 -B run.py summarize evidence",
+    "demo": "evidence/sensitivity.txt",
+    "result": "迟报分流台 | 每组20条轨迹；时间单位为平均服务时长\nrho    Δ       全选平均   二选平均   随机平均   全选P95   二选P95   随机P95\n0.45  0.00      0.0258     0.2351     0.8238     0.0000     1.5858     4.0052\n0.45  0.25      0.1297     0.2840     0.8238     0.9529     1.8251     4.0052\n0.45  1.00      0.3724     0.3931     0.8238     2.2985     2.2761     4.0052\n0.45  2.00      0.6008     0.5078     0.8238     3.2060     2.7249     4.0052\n0.45  4.00      0.9073"
+  },
+  {
+    "slot": "P02",
+    "verified_revision": "362b62be691ae8fa4812937aa544c21cee3d17bc",
+    "command": "OPENBLAS_NUM_THREADS=1 python3 -B verify.py",
+    "demo": "evidence/v3/conditional-counts.png",
+    "result": "{\n  \"direct_recomputations\": [\n    {\n      \"rho\": 0.0,\n      \"rep\": 0,\n      \"cluster_tail\": 48,\n      \"person_tail\": 9038\n    },\n    {\n      \"rho\": 0.0,\n      \"rep\": 4999,\n      \"cluster_tail\": 66,\n      \"person_tail\": 11992\n    },\n    {\n      \"rho\": 0.3,\n      \"rep\": 0,\n      \"cluster_tail\": 62,\n      \"person_tail\": 9212\n    },\n    {\n      \"rho\": 0.3,\n      \"rep\": 4999,\n      \"cluster_tail\": 14,\n      \"person_tail\""
+  },
+  {
+    "slot": "P03",
+    "verified_revision": "16a7dc56f80d82bfd500eae009a884e9ab2f0527",
+    "command": "python3 -B study.py compare --n 128 --time .008 --tol .01 --field low",
+    "demo": "results/internal-gains.png",
+    "result": "n              128\nhorizon        custom\ntotal          0.008\nfield          low\ntolerance      0.01\nEuler_calls    263\nEuler_error    0.00013832839993916624\nEuler_stages   1\nEuler_damping  0.0\nEuler_cycles   263\nSTS_calls      40\nSTS_error      0.004874773460189066\nSTS_stages     8\nSTS_damping    0.001\nSTS_cycles     5\nratio          6.575"
+  },
+  {
+    "slot": "P04",
+    "verified_revision": "9b968fb177501f71ec115fa29b292eff0a0fe140",
+    "command": "python3 -B cost_audit.py evidence/v3",
+    "demo": "evidence/v3/cost-report.md",
+    "result": "761,808 attempts; 9,913,984 instrumented queries reconstructed exactly; 225 pilot/confirmation blocks, allocations and all summary fields OK"
+  },
+  {
+    "slot": "P05",
+    "verified_revision": "6c8c2d6e27bf9734a305c01c59768ee108ef4f6f",
+    "command": "python3 -B gauge.py examples/ruler-coupon.png --reference examples/ruler-coupon.json --out stamp-result",
+    "demo": "evidence/v3/adams/proof.png",
+    "result": "top 10.4855 / 20 mm   24.7962 px/pitch\nbottom 10.4913 / 20 mm   24.7824 px/pitch\nleft 11.0020 / 20 mm   14.5429 px/pitch\nright 10.9912 / 20 mm   14.5572 px/pitch\nhorizontal opposing_edges_agree 10.488\nvertical opposing_edges_agree 10.997"
+  },
+  {
+    "slot": "P06",
+    "verified_revision": "04e44fdf408ca0d28693bdc874a473eebb5ae898",
+    "command": "python3 -B unfold.py examples/monitor.arff result",
+    "demo": "demo/monitor/dictionary.json",
+    "result": "站点, 复核 · 5 行 × 4 列 → result"
+  },
+  {
+    "slot": "P07",
+    "verified_revision": "c1236a31ba9fa2a3a7f4d299941ceff9aa234340",
+    "command": "python3 -B phosphor.py batch examples/night-line.cdg --at 4.5 6.9 7.1 12.5 15.3 -o night-cues.zip",
+    "demo": "evidence/v3/contacts.png",
+    "result": "packets=4800 duration=16.000000s last=4590 idle=3205 ok=1356 repeat=30"
+  },
+  {
+    "slot": "P08",
+    "verified_revision": "52ea3651d29f0102866dd841a4137d2c28c605b1",
+    "command": "python3 -B skating.py examples/dme117-roster.csv examples/dme117-marks.csv",
+    "demo": "evidence/dme117-report.txt",
+    "result": "2025 DME National DanceSport Championship · 117 华尔兹\n6 对选手，11 位裁判，多数门槛 6 票\n\n最终名次\n席位 1  记分 1  选手 228\n席位 2  记分 2  选手 366\n席位 3  记分 3  选手 237\n席位 4  记分 4  选手 161\n席位 5  记分 5  选手 222\n席位 6  记分 6  选手 211\n\n裁判原票（列按名册顺序）\n选手\tA\tB\tC\tD\tE\tF\tG\tH\tI\tJ\tK\n161\t4\t6\t6\t4\t5\t6\t1\t2\t1\t4\t3\n211\t6\t4\t5\t6\t3\t4\t5\t6\t5\t6\t4\n222\t5\t2\t4\t5\t4\t5\t4\t5\t6\t5\t6\n228\t1\t5\t2\t2\t2\t3\t3\t1\t3\t1\t2\n237\t2\t3\t1\t3\t6\t1\t6\t3\t2\t3\t1\n366\t3\t1\t3\t1\t1\t2\t2\t4\t4\t2\t5\n\n逐步裁决（表内数值依次为票数 / 票中名次和）\n01  检查"
+  },
+  {
+    "slot": "P09",
+    "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+    "command": "python3 -m http.server 41109",
+    "demo": "index.html",
+    "result": "HTTP 200, served index.html is byte-identical to the verified project"
+  },
+  {
+    "slot": "P10",
+    "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+    "command": "python3 -B phrasebook.py practice demo/source.json class-drill --bar 3 --repeat 3 --tempo 72",
+    "demo": "practice-demo/focus.pdf",
+    "result": "class-drill · 移调 -2 半音 · 3 小节 · 72 BPM"
+  },
+  {
+    "slot": "P11",
+    "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+    "command": "ffplay -nodisp -autoexit audio/last-small-change.flac",
+    "demo": "audio/last-small-change.flac",
+    "result": "FFplay SDL software audio replay wrote 8437760 PCM bytes, exit 0"
+  },
+  {
+    "slot": "P12",
+    "verified_revision": "b5d8b57ad0f9ff04b994e257c57e9a10f9f57395",
+    "command": "python3 -m http.server 41112",
+    "demo": "index.html",
+    "result": "HTTP 200, served index.html is byte-identical to the verified project"
+  },
+  {
+    "slot": "P13",
+    "verified_revision": "e151ed473f09e2a49122b4ace04e785944a0cb8c",
+    "command": "python3 -B witness.py examples/handoff.chor Desk Courier 2",
+    "demo": "evidence/v3-shortest.trace",
+    "result": "{\n  \"channel\": \"Desk->Courier\",\n  \"depth\": 2,\n  \"capacity_per_channel\": 2,\n  \"max_configs\": 100000,\n  \"status\": \"found\",\n  \"explored\": 4,\n  \"discovered\": 5,\n  \"length\": 4,\n  \"trace\": [\n    \"Buyer ! Desk order\",\n    \"Desk ? Buyer order\",\n    \"Desk ! Courier ticket\",\n    \"Desk ! Courier route\"\n  ],\n  \"queues\": {\n    \"Desk->Courier\": [\n      \"ticket\",\n      \"route\"\n    ]\n  },\n  \"cursors\": {\n    \"Buyer\": 1,\n    \"Desk\": 3"
+  },
+  {
+    "slot": "P14",
+    "verified_revision": "c2e635808e7428897bf20c251a6d410488b40de7",
+    "command": "python3 -B simulate.py examples/settlement.json --schedule examples/queued.json --cancellation direct",
+    "demo": "evidence/v3-direct.txt",
+    "result": "2  execute    t=2   desk     opening#1  0 → 8\n  4  execute    t=5   desk     quote#2  8 → 10\n  6  undo       t=5   desk     quote#2  恢复 8\n  6  direct-cancel t=6   clearing quote/0#4  wire\n  6  execute    t=3   desk     correction#3  8 → 15\n  7  execute    t=5   desk     quote#2  15 → 17\n  9  execute    t=6   clearing quote/0#5  0 → 17\n 10  GVT 7  本轮提交 ['opening', 'correction', 'quote', 'quote/0']  待回收历史 0\n 11  execut"
+  },
+  {
+    "slot": "P15",
+    "verified_revision": "e151ed473f09e2a49122b4ace04e785944a0cb8c",
+    "command": "python3 -B game.py solve examples/crossroads.json",
+    "demo": "evidence/crossroads-check.json",
+    "result": "{\n  \"convention\": \"max-even\",\n  \"move\": {\n    \"fork\": \"trap\",\n    \"gate\": \"relay\",\n    \"relay\": \"lamp\",\n    \"trap\": \"trap\"\n  },\n  \"winner\": {\n    \"exit\": 1,\n    \"fork\": 1,\n    \"gate\": 0,\n    \"lamp\": 0,\n    \"relay\": 0,\n    \"trap\": 1\n  }\n}"
+  },
+  {
+    "slot": "P16",
+    "verified_revision": "bab3737a216d676090416d8a4f474bc192b21d3d",
+    "command": "python3 -B forest.py < samples/trace.in",
+    "demo": "evidence/trace-v3.txt",
+    "result": "OK\nOK\nOK\nTRACE 1=3 2=11 3=15\nTRACE 3=5 2=17 1=35\nTRACE 4=998244351 2=998244349 3=0\nOK\nDISCONNECTED\nOK\nOK\nTRACE 1=3 2=11 4=11 3=15\nTRACE 3=3"
+  }
+]

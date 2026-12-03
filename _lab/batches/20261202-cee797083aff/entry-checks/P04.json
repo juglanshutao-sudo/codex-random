@@ -1,0 +1,28 @@
+{
+  "source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "slot": "P04",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "margin_witness.py",
+        "examples/decision.csv",
+        "--plan",
+        "2",
+        "--weights",
+        "--target=1/12"
+      ],
+      "status": 0,
+      "stdout_bytes": 2246,
+      "stdout_sha256": "69e052c4dc03e088efce02249478fb9cff7ac6a75b5bf98322fd9c76e1ff7c78",
+      "excerpt": "Scanned 15 partitions into 2 published groups.\n  negative: 1 partitions\n  negative, positive: 14 partitions\n[fine] N=28 A=16 B=12 Y=13\n  rate(A) - rate(B) in [-1/16, -1/16]; 1 attainable value(s), step 7/48, signs negative\n  Equal-district OLS slope -265/3904, intercept 3227/5856, inside bounds False, on lattice False\n  Population WLS slope -45/566, intercept 577/1132, inside bounds False, on lattice False\n  target 1/12: outside_bounds\n    adjacent feasible differences: -1/16, None\n  lower witness: district | A_yes | A_no | B_yes | B_no\n    A | 1 | 0 | 2 | 0\n    B | 0 | 0 | 4 | 2\n    C | 5 | 7 | 0 | 0\n    D | 1 | 1 | 0 | 0\n    E | 0 | 1 | 0 |",
+      "stderr": ""
+    }
+  ],
+  "demo": "evidence/v3/decision-k2.json",
+  "demo_after_run_sha256": "efef4633fd5a128708f6a9c4460bd67119c21c9b7d362423dbdbff5451c6e68b",
+  "published_demo_sha256": "efef4633fd5a128708f6a9c4460bd67119c21c9b7d362423dbdbff5451c6e68b",
+  "published_demo_bytes": 6356,
+  "demo_after_run_bytes": 6356
+}

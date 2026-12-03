@@ -1,0 +1,14 @@
+Python 3.12.14
+n 0 pairs [[0, 0]] signed_count 1 obstruction None
+n 1 pairs [[0, 1]] signed_count 4 obstruction None
+n 2 pairs [[1, 1]] signed_count 4 obstruction None
+n 3 pairs [] signed_count 0 obstruction 3
+n 325 pairs [[1, 18], [6, 17], [10, 15]] signed_count 24 obstruction None
+n 409 pairs [[3, 20]] signed_count 8 obstruction None
+n 244140625 pairs [[0, 15625], [1185, 15580], [4375, 15000], [5500, 14625], [8400, 13175], [9375, 12500], [10296, 11753]] signed_count 52 obstruction None
+n 1000000000000 pairs [[0, 1000000], [75840, 997120], [280000, 960000], [352000, 936000], [537600, 843200], [600000, 800000], [658944, 752192]] signed_count 52 obstruction None
+independent CLI lattice scans 93 representable 34 impossible 59
+outside -1 exit 2
+outside 1000000000001 exit 2
+input 111 78 p=409 branches ['余数 (20−3i) × (i) → 3+20i    商的两项分子模 409 为 (257, 59)，不整除', '共轭 (20+3i) × (1) → 20+3i    整除 111+78i，商 6+3i，重数 1']
+input 111 -78 p=409 branches ['余数 (20−3i) × (i) → 3+20i    整除 111−78i，商 −3−6i，重数 1', '共轭 (20+3i) × (1) → 20+3i    商的两项分子模 409 为 (350, 152)，不整除']

@@ -1,0 +1,35 @@
+test_chebyshev_identity_on_full_spectrum (test_heat.HeatTests.test_chebyshev_identity_on_full_spectrum) ... ok
+test_constant_and_checkerboard (test_heat.HeatTests.test_constant_and_checkerboard) ... ok
+test_grid_operator_against_independent_dense_matrix (test_heat.HeatTests.test_grid_operator_against_independent_dense_matrix) ... ok
+test_selection_missing_and_invalid (test_heat.HeatTests.test_selection_missing_and_invalid) ... ok
+test_stage_order_endpoint_and_peak (test_heat.HeatTests.test_stage_order_endpoint_and_peak) ... ok
+test_cli_budget (test_review.ReviewTests.test_cli_budget) ... ok
+test_dense_early_mixed_flip (test_review.ReviewTests.test_dense_early_mixed_flip) ... ok
+test_against_independent_scalar_probe (test_internal.InternalErrorTests.test_against_independent_scalar_probe) ... ok
+test_stage_permutations (test_internal.InternalErrorTests.test_stage_permutations) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.018s
+
+OK
+861 candidate records, 24 paired comparisons, 176 stage records
+0 invalid candidates; max modal gap 3.177e-13
+24 dense comparisons, 168 configuration minima, 48 spatial replays
+12 changed costs; 1 changed rankings
+STS cheaper 13
+STS tied 2
+STS dearer 9
+128 fixed low 0.01 registered 263 40 dense 263 40 replay errors 0.00013832839993916627 0.004874773460189066
+128 fixed low 0.0001 registered 394 896 dense 364 652 replay errors 9.992648658331084e-05 9.98959383091221e-05
+128 early mixed 0.0001 registered 12 12 dense 11 12 replay errors 6.699613520906369e-05 2.0156703285738963e-05
+252 stage positions, 1008 spatial injections
+epsilon 1.52588e-05: max normalized vector discrepancy 2.32902e-08, limit 1e-05
+epsilon 9.31323e-10: max normalized vector discrepancy 0.000406593, limit 0.01
+long_first prefix max 5174.414567606779 stage 4 mode 32
+long_first suffix max 1.0 stage 0 mode 0
+short_first prefix max 1.0 stage 0 mode 0
+short_first suffix max 5174.414567606779 stage 4 mode 32
+alternating prefix max 50.559653542173045 stage 4 mode 16
+alternating suffix max 91.2514335290338 stage 1 mode 32
+peak injection, epsilon 1.52587890625e-05 predicted 5174.414567606779 measured 5174.414567608173
+peak injection, epsilon 9.313225746154785e-10 predicted 5174.414567606779 measured 5174.414582087658

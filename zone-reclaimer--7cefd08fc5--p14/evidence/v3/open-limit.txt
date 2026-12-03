@@ -1,0 +1,7 @@
+greedy / 6 operations / fixed max_open=1
++0 zones=2 accepted=4 refused=2 copied=1  first failure at step 2: {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 3, "max_open": 1, "open_zones": [0], "victim": 0}
++1 zones=3 accepted=4 refused=2 copied=1  first failure at step 2: {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 6, "max_open": 1, "open_zones": [0], "victim": 0}
++2 zones=4 accepted=4 refused=2 copied=1  first failure at step 2: {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 9, "max_open": 1, "open_zones": [0], "victim": 0}
++3 zones=5 accepted=4 refused=2 copied=1  first failure at step 2: {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 12, "max_open": 1, "open_zones": [0], "victim": 0}
++4 zones=6 accepted=4 refused=2 copied=1  first failure at step 2: {"code": "open_limit", "needed": 1, "reserved_in_plan": 0, "outside_available": 15, "max_open": 1, "open_zones": [0], "victim": 0}
+minimum passing extra zones: none in tested range

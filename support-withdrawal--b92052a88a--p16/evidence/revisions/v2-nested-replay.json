@@ -1,0 +1,114 @@
+{
+  "initial": [
+    "a",
+    "b",
+    "q",
+    "z"
+  ],
+  "initial_full_scan_visits": 9,
+  "steps": [
+    {
+      "event": [
+        "withdraw",
+        "a"
+      ],
+      "changed": true,
+      "added": [],
+      "withdrawn": [
+        "a"
+      ],
+      "retained": [
+        "b",
+        "q",
+        "z"
+      ],
+      "suspect_rounds": [
+        [
+          "a"
+        ],
+        [
+          "z"
+        ],
+        [
+          "q"
+        ]
+      ],
+      "derived_rounds": [
+        [
+          "z"
+        ],
+        [
+          "q"
+        ]
+      ],
+      "local_rule_visits": 6,
+      "full_scan_visits": 9,
+      "step": 1,
+      "watched": [
+        {
+          "fact": "q",
+          "present": true,
+          "direct": false,
+          "alternatives": [
+            {
+              "rule": "last",
+              "premises": [
+                "z"
+              ],
+              "state": "grounded",
+              "proof": {
+                "b": {
+                  "root": true
+                },
+                "z": {
+                  "rule": "rb",
+                  "premises": [
+                    "b"
+                  ]
+                }
+              }
+            }
+          ],
+          "minimal_root_supports": {
+            "sets": [
+              [
+                "b"
+              ]
+            ],
+            "complete": true,
+            "stop_reason": null,
+            "evaluations": 2,
+            "limit": 32,
+            "budget": 5000
+          },
+          "unrooted_cycles": [],
+          "lost_rules": [],
+          "kept_rules": [
+            "last"
+          ],
+          "gained_rules": [],
+          "was_direct": false,
+          "root_support_delta": {
+            "complete": true,
+            "lost": [
+              [
+                "a"
+              ]
+            ],
+            "kept": [
+              [
+                "b"
+              ]
+            ],
+            "gained": []
+          }
+        }
+      ]
+    }
+  ],
+  "final": [
+    "b",
+    "q",
+    "z"
+  ]
+}

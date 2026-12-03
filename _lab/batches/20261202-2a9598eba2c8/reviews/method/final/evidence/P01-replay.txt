@@ -1,0 +1,29 @@
+test_independent_polygon_and_extrema (test_envelope.MixEnvelope.test_independent_polygon_and_extrema) ... ok
+test_input (test_envelope.MixEnvelope.test_input) ... ok
+test_attenuation_and_decomposition (test_loadmix.LoadMix.test_attenuation_and_decomposition) ... ok
+test_boundary_classes (test_loadmix.LoadMix.test_boundary_classes) ... ok
+test_certificate (test_loadmix.LoadMix.test_certificate) ... ok
+test_sampling_by_enumerating_individual_outcomes (test_loadmix.LoadMix.test_sampling_by_enumerating_individual_outcomes) ... ok
+test_support (test_loadmix.LoadMix.test_support) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.042s
+
+OK
+n=16 exit=0 chars=8092 stderr=
+two exact probability totals equal 1
+n=64 exit=0 chars=25526 stderr=
+two exact probability totals equal 1
+n=128 exit=0 chars=48795 stderr=
+two exact probability totals equal 1
+n=256 exit=0 chars=95308 stderr=
+two exact probability totals equal 1
+usage: verify_precision.py [-h] [--output OUTPUT]
+
+Exercise two reviewers' large legitimate requests and the parser's digit
+guard.
+
+options:
+  -h, --help       show this help message and exit
+  --output OUTPUT  save both complete CLI responses
+25 rectangles with exact extrema, witnesses and direction fractions

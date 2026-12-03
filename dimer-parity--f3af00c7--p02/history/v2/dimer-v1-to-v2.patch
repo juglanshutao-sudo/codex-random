@@ -1,0 +1,117 @@
+diff --git a/dimer-parity--f3af00c7--p02/dimer.py b/dimer-parity--f3af00c7--p02/dimer.py
+index ba6f8f05..4f15141f 100644
+--- a/dimer-parity--f3af00c7--p02/dimer.py
++++ b/dimer-parity--f3af00c7--p02/dimer.py
+@@ -8,6 +8,7 @@ from math import hypot, sqrt
+ from pathlib import Path
+ import random
+ from statistics import mean, stdev
++from tempfile import TemporaryDirectory
+ 
+ 
+ def path_expectations(limit):
+@@ -85,7 +86,7 @@ def compare(m, a, b):
+                 threshold_5pp_met=exact >= 5)
+ 
+ 
+-def report(layouts, contrasts, reps, seeds):
++def report(layouts, contrasts, reps, seeds, exploratory=False):
+     lines = ['# 阻塞环上的二聚体实验', '',
+              f'每个布局用种子 {", ".join(map(str,seeds))}，每种子 {reps} 次整环排列。', '',
+              '|布局|自由格 / 全环|容量（格）|解析占用（格）|模拟占用（格）|解析自由格覆盖率|模拟自由格覆盖率|模拟全环覆盖率|模拟接受损失（格）|',
+@@ -95,13 +96,17 @@ def report(layouts, contrasts, reps, seeds):
+                      '{observed_sites:.4f}|{exact_free_pct:.3f}%|{observed_free_pct:.3f}%|'
+                      '{observed_ring_pct:.3f}%|{observed_acceptance_loss_sites:.4f}|'.format(**a))
+     if contrasts:
+-        lines.extend(['', '均匀布局减去混合布局，单位均为百分点。', '',
++        explanation = ('探索性对照。等方差偶数组减去奇数组，单位为百分点。5 点仅作为描述性参照。'
++                       if exploratory else '均匀布局减去混合布局，单位均为百分点。')
++        lines.extend(['', explanation, '',
+                       '|平均空档|解析差值|模拟差值|独立样本近似 95% 区间|解析差值 ≥ 5|',
+                       '|---:|---:|---:|---|---|'])
+     for c in contrasts:
+         low, high = c['independent_95pct_ci_pp']
+         diff = Fraction(c['exact_difference_pp'])
+         verdict = '支持' if c['threshold_5pp_met'] else '反驳'
++        if exploratory:
++            verdict = '达到' if c['threshold_5pp_met'] else '低于'
+         lines.append(f"|{c['mean_gap']}|{diff} ≈ {float(diff):.4f}|{c['observed_difference_pp']:.4f}|"
+                      f"[{low:.4f}, {high:.4f}]|{verdict}|")
+     lines.extend(['', '均值差区间只衡量蒙特卡洛误差。每个布局的自由格总数、环长和种子分层结果都记录在 summary.json。', '',
+@@ -114,6 +119,24 @@ def report(layouts, contrasts, reps, seeds):
+     return '\n'.join(lines) + '\n'
+ 
+ 
++def save_output(destination, rows, summary, markdown):
++    """Make the complete bundle visible in a single same-filesystem rename."""
++    destination.parent.mkdir(parents=True, exist_ok=True)
++    with TemporaryDirectory(dir=destination.parent, prefix='.dimer-') as temp:
++        staging = Path(temp) / 'result'
++        staging.mkdir()
++        with (staging/'trials.csv').open('w', newline='', encoding='utf-8') as stream:
++            writer = csv.writer(stream, lineterminator='\n')
++            writer.writerow(['layout', 'master_seed', 'replicate', 'occupied_sites'])
++            writer.writerows(rows)
++        (staging/'summary.json').write_text(
++            json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
++        (staging/'report.md').write_text(markdown, encoding='utf-8')
++        if destination.exists() or destination.is_symlink():
++            raise FileExistsError(f'输出路径已存在：{destination}')
++        staging.rename(destination)
++
++
+ def numbers(value):
+     try:
+         return [int(item) for item in value.split(',')]
+@@ -129,10 +152,13 @@ def main():
+     study.add_argument('--blocks', type=int, default=8)
+     manual = sub.add_parser('layout', help='实验指定的沿环空档')
+     manual.add_argument('--gaps', type=numbers, required=True)
+-    for entry in (study, manual):
++    explore = sub.add_parser('explore', help='八个空档的等方差探索性对照')
++    explore.set_defaults(means=[4, 6])
++    for entry in (study, manual, explore):
+         entry.add_argument('--reps', type=int, default=400, help='每个主种子的独立重复数')
+         entry.add_argument('--seeds', type=numbers, default=[17, 83, 907])
+         entry.add_argument('--out', type=Path, help='将报告、CSV 与 JSON 写入新目录')
++    explore.set_defaults(seeds=[101, 503, 4019])
+     args = parser.parse_args()
+     if args.reps < 2 or len(set(args.seeds)) != len(args.seeds):
+         parser.error('每种子至少两次重复，主种子需互异')
+@@ -147,6 +173,10 @@ def main():
+                 parser.error('每个平均空档应为大于等于 2 的偶数')
+             plans.extend([(f'm{m}-uniform', [m]*args.blocks),
+                           (f'm{m}-mixed', [m-1, m+1]*(args.blocks//2))])
++    elif args.action == 'explore':
++        for m in args.means:
++            plans.extend([(f'm{m}-matched-even', [m-2] + [m]*6 + [m+2]),
++                          (f'm{m}-odd', [m-1, m+1]*4)])
+     else:
+         if not args.gaps or min(args.gaps)<0 or sum(args.gaps)==0:
+             parser.error('空档长度须非负且至少有一个自由格')
+@@ -154,18 +184,15 @@ def main():
+     rows = []
+     layouts = [sample(label, gaps, args.seeds, args.reps, rows) for label, gaps in plans]
+     contrasts = []
+-    if args.action == 'study':
++    if args.action in ('study', 'explore'):
+         contrasts = [compare(m, layouts[2*i], layouts[2*i+1]) for i,m in enumerate(args.means)]
+-    markdown = report(layouts, contrasts, args.reps, args.seeds)
++    markdown = report(layouts, contrasts, args.reps, args.seeds, exploratory=args.action=='explore')
+     if args.out:
+-        args.out.mkdir(parents=True)
+-        with (args.out/'trials.csv').open('w', newline='', encoding='utf-8') as stream:
+-            writer = csv.writer(stream, lineterminator='\n')
+-            writer.writerow(['layout','master_seed','replicate','occupied_sites'])
+-            writer.writerows(rows)
+-        (args.out/'summary.json').write_text(json.dumps(dict(reps_per_seed=args.reps, seeds=args.seeds,
+-            layouts=layouts, contrasts=contrasts), ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
+-        (args.out/'report.md').write_text(markdown,encoding='utf-8')
++        summary = dict(reps_per_seed=args.reps, seeds=args.seeds, layouts=layouts, contrasts=contrasts)
++        try:
++            save_output(args.out, rows, summary, markdown)
++        except OSError as exc:
++            parser.exit(2, f'输出失败（{args.out}）：{exc.strerror or exc}。请指定可写的新目录。\n')
+     print(markdown, end='')
+ 
+ 

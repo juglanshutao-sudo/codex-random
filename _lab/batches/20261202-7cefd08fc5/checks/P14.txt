@@ -1,0 +1,9 @@
+$ python3 verify.py
+PASS exact-fit, rejected clean byte equality, open-budget failure, zero-copy, null read, divergent policies
+PASS 20 seeds × 150 ops; 1888 accepted, 1112 rejected; 24000 logical readbacks
+$ python3 verify_exports.py
+PASS 6 input alias refusals; 3 output collisions; unchanged input and targets
+PASS exact nested integer in JSON, browser command and read text; 5 non-finite spellings refused before export
+$ python3 verify_scan.py
+PASS 120 seeded geometry/policy rows cross-checked against full snapshots
+PASS capacity first refusal step 8, deficit 2, minimum +1; open-limit step 2, none through +4; empty queue minimum +0

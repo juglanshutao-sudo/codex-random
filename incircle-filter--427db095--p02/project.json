@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-427db095",
+  "project_id": "20261202-427db095-P02",
+  "title": "差一格的空圆",
+  "category": "F",
+  "core_mechanism": "带误差界的二维朝向与空圆符号过滤、整数精确回退及未平移四阶行列式独立判官",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "run": "python -B incircle.py edge-walk samples/ring-edge.json --steps 1",
+  "demo": "evidence/demo-v3.json",
+  "review": "reviews/README.md"
+}

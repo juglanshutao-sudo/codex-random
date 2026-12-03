@@ -1,0 +1,11 @@
+['-2/3', '--range', '0', '2', '--first', '1'] exit 2 usage: ledger.py solve [-h] [--range L U] [--first FIRST] ratio
+ledger.py solve: error: the following arguments are required: ratio
+
+['2', '--range', '0', '2', '--first', '-1/2'] exit 2 usage: ledger.py solve [-h] [--range L U] [--first FIRST] ratio
+ledger.py solve: error: argument --first: expected one argument
+
+['n/(n+66)'] exit 2 {
+  "status": "unsupported",
+  "reason": "多项式未知量次数超过 64"
+}
+

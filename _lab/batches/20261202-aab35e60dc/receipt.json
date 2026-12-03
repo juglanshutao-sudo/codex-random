@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-aab35e60dc",
+  "mode": "create_batch",
+  "completion": {
+    "total": 16,
+    "independently_verified": 16,
+    "research": 4,
+    "demand_backed_practical": 5
+  },
+  "verification_commit": "e0a47b45686b0823360fb44fb6012c313462678e",
+  "workflow": "https://github.com/juglanshutao-sudo/codex-random/actions/runs/47115896871",
+  "integration": {
+    "source_commit": "08ace35e558f117efe243df9daa41d24a40ffc4c",
+    "integration_base": "9032c423d3ec06db013278493b0600ed5e0adf8c",
+    "main_commit": "e2274a073b0c25ca7659444a14eaa51da6fc09db",
+    "remote_default_head_observed": "e2274a073b0c25ca7659444a14eaa51da6fc09db",
+    "index_previous_count": 1711,
+    "index_final_count": 1727,
+    "changed_paths": 594,
+    "projects": {
+      "ambiguous-rim--aab35e--p09": "e5b9df5ce20650dccf47fe26fae6ab45295af9a0",
+      "bcf-rounds--aab35e--p05": "beffadd5a68239d1781561617cb0a858a274d613",
+      "group-overbook--aab35e--p01": "3b8a1286e8396add19721c0619280f65af23ebb7",
+      "heirloom-lexicon--aab35e--p10": "ce34fdd737ffd457f17db80e191c7a75afeaa9fb",
+      "imaginary-step--aab35e--p02": "4d015f526ab931b936b41e331ee4e613256c9096",
+      "leafcast-dose--aab35e--p07": "94c906f63202c069320927d85be710a2137cf755",
+      "matching-sensitivity--aab35e--p03": "fe83305dec8338b6e7e9b8ef633e132f600f4581",
+      "mensurglass--aab35e--p13": "133e8db98373ad3d8db1cc43cf447f32357d804b",
+      "onix-rights--aab35e--p15": "7f08afdc3065e4bc010691dac0ffabee0257862b",
+      "sfz-portpack--aab35e--p06": "a3bc6eba0ed17d33af42ed3bf69ac049206dd3a7",
+      "sideband-fold--aab35e--p04": "ef66e966b3b96eb5a7ab48d9352dbf8947bc8db1",
+      "spoolshift--aab35e--p16": "df69db5d78a46f1e411631bfc14e7641432671b8",
+      "ssd-batchwater--aab35e--p08": "ff6e67ed9cbdb9ce68a78f34e63f5973d24e5b26",
+      "tabletop-pas--aab35e--p11": "88bc7e6d7376bb6e060cd67353d206431b6a8010",
+      "vanishing-parade--aab35e--p12": "afa64c03b395bd4ae3fe02fe3234491f4faf28ca",
+      "wobblewaiter--aab35e--p14": "331e38e1bf2a48d58becae658bcbecb05d7953c4"
+    },
+    "batch_tree": "813b370810a2ae9a6729580a54de180cb9d2a875",
+    "catalog_json_blob": "bd8115c5958a56b5b2489665cc07587e757c95c4"
+  },
+  "coordination": {
+    "parent": "e0a2d645d2e8da341f4f4615e827e88efe0ec02e",
+    "commit": "c823c40c483cf82c55fcada1c18a98c98ee344d3",
+    "queried_head": "c823c40c483cf82c55fcada1c18a98c98ee344d3",
+    "verified_records": 16,
+    "utc": "2026-12-03T13:46:17.482811+00:00"
+  },
+  "remote_file_readback": {
+    "report.md": {
+      "sha": "3e1077a17816eb5d98c8ef9460c1833cffba1fa1",
+      "bytes": 9042
+    },
+    "mensurglass--aab35e--p13/examples/reed/mix.wav": {
+      "sha": "45a6d26721f378f233baa8ddce20a796432cb647",
+      "bytes": 551296
+    },
+    "_lab/catalog/projects.json": {
+      "sha": "bd8115c5958a56b5b2489665cc07587e757c95c4",
+      "bytes": 1242626
+    }
+  },
+  "notes": "The integration commit contains the same sixteen project trees and the same batch tree as the release snapshot. The receipt itself was written after remote readback. Independent reports and physical validation limits are in report.md and reviews/.",
+  "checked_at_utc": "2026-12-03T13:47:17.987580+00:00"
+}

@@ -1,0 +1,213 @@
+{
+  "structural_rank": 5,
+  "matching": [
+    [
+      "check_pressure",
+      "p"
+    ],
+    [
+      "cooler_balance",
+      "flow"
+    ],
+    [
+      "fan_draw",
+      "watts"
+    ],
+    [
+      "heat_load",
+      "temperature"
+    ],
+    [
+      "mix_split",
+      "bypass"
+    ]
+  ],
+  "minimum_vertex_cover": {
+    "equations": [
+      "cooler_balance",
+      "fan_draw",
+      "heat_load",
+      "mix_split"
+    ],
+    "unknowns": [
+      "p"
+    ]
+  },
+  "regions": {
+    "over": {
+      "equations": [
+        "check_pressure",
+        "set_pressure"
+      ],
+      "unknowns": [
+        "p"
+      ]
+    },
+    "well": {
+      "equations": [
+        "cooler_balance",
+        "fan_draw",
+        "heat_load"
+      ],
+      "unknowns": [
+        "flow",
+        "temperature",
+        "watts"
+      ]
+    },
+    "under": {
+      "equations": [
+        "mix_split"
+      ],
+      "unknowns": [
+        "bypass",
+        "return"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "id": "O",
+      "equations": [
+        "check_pressure",
+        "set_pressure"
+      ],
+      "unknowns": [
+        "p"
+      ]
+    },
+    {
+      "id": "B1",
+      "equations": [
+        "heat_load"
+      ],
+      "unknowns": [
+        "temperature"
+      ]
+    },
+    {
+      "id": "B2",
+      "equations": [
+        "cooler_balance"
+      ],
+      "unknowns": [
+        "flow"
+      ]
+    },
+    {
+      "id": "B3",
+      "equations": [
+        "fan_draw"
+      ],
+      "unknowns": [
+        "watts"
+      ]
+    },
+    {
+      "id": "U",
+      "equations": [
+        "mix_split"
+      ],
+      "unknowns": [
+        "bypass",
+        "return"
+      ]
+    }
+  ],
+  "singular_components": {
+    "over": [
+      {
+        "equations": [
+          "check_pressure",
+          "set_pressure"
+        ],
+        "unknowns": [
+          "p"
+        ],
+        "deficiency": 1
+      }
+    ],
+    "under": [
+      {
+        "equations": [
+          "mix_split"
+        ],
+        "unknowns": [
+          "bypass",
+          "return"
+        ],
+        "deficiency": 1
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "from": "O",
+      "to": "B1",
+      "incidence": [
+        [
+          "heat_load",
+          "p"
+        ]
+      ]
+    },
+    {
+      "from": "B1",
+      "to": "B2",
+      "incidence": [
+        [
+          "cooler_balance",
+          "temperature"
+        ]
+      ]
+    },
+    {
+      "from": "B1",
+      "to": "B3",
+      "incidence": [
+        [
+          "fan_draw",
+          "temperature"
+        ]
+      ]
+    },
+    {
+      "from": "B2",
+      "to": "B3",
+      "incidence": [
+        [
+          "fan_draw",
+          "flow"
+        ]
+      ]
+    },
+    {
+      "from": "B2",
+      "to": "U",
+      "incidence": [
+        [
+          "mix_split",
+          "flow"
+        ]
+      ]
+    }
+  ],
+  "row_order": [
+    "check_pressure",
+    "set_pressure",
+    "heat_load",
+    "cooler_balance",
+    "fan_draw",
+    "mix_split"
+  ],
+  "column_order": [
+    "p",
+    "temperature",
+    "flow",
+    "watts",
+    "bypass",
+    "return"
+  ],
+  "hall_surplus_equations": 1,
+  "hall_surplus_unknowns": 1
+}

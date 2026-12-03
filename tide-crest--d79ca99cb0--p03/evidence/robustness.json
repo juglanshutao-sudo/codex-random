@@ -1,0 +1,148 @@
+{
+  "groups": [
+    {
+      "seeds": [
+        2,
+        7,
+        13,
+        29
+      ],
+      "cycles": 144,
+      "qWrong": 28,
+      "mWrong": 0,
+      "common": 252,
+      "errorReductionPP": 19.444444444444443,
+      "timingReduction": 0.9826545574460966,
+      "passBoth": false
+    },
+    {
+      "seeds": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "cycles": 144,
+      "qWrong": 27,
+      "mWrong": 0,
+      "common": 259,
+      "errorReductionPP": 18.75,
+      "timingReduction": 0.9827946025369343,
+      "passBoth": false
+    },
+    {
+      "seeds": [
+        501,
+        502,
+        503,
+        504
+      ],
+      "cycles": 144,
+      "qWrong": 29,
+      "mWrong": 0,
+      "common": 250,
+      "errorReductionPP": 20.13888888888889,
+      "timingReduction": 0.9742415251251517,
+      "passBoth": true
+    },
+    {
+      "seeds": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029,
+        1030,
+        1031,
+        1032,
+        1033,
+        1034,
+        1035,
+        1036,
+        1037,
+        1038,
+        1039,
+        1040
+      ],
+      "cycles": 1440,
+      "qWrong": 285,
+      "mWrong": 0,
+      "common": 2596,
+      "errorReductionPP": 19.791666666666668,
+      "timingReduction": 0.9787698448745196,
+      "passBoth": false
+    }
+  ],
+  "offModelCycleErrors": {
+    "center": 19,
+    "centerCycles": 96,
+    "sides": 10,
+    "sideCycles": 192
+  },
+  "paired": {
+    "amplitudeM": 0.35,
+    "measurementCount": 97,
+    "sampleDifferenceM": 0,
+    "predictionDifferenceM": 0,
+    "pulseSupportMin": [
+      58,
+      142
+    ],
+    "gapMin": [
+      25,
+      145
+    ],
+    "aDouble": false,
+    "bDouble": true,
+    "fitADouble": false,
+    "fitBDouble": false,
+    "extremaA": [
+      {
+        "minutesFromCenter": 3.42743078363128e-9,
+        "heightM": 0.8200000000000011,
+        "kind": "high"
+      }
+    ],
+    "extremaB": [
+      {
+        "minutesFromCenter": 3.42743078363128e-9,
+        "heightM": 0.8200000000000011,
+        "kind": "high"
+      },
+      {
+        "minutesFromCenter": 60.99373218209985,
+        "heightM": 0.7784234987001475,
+        "kind": "low"
+      },
+      {
+        "minutesFromCenter": 92.86970739480921,
+        "heightM": 1.0477039226324347,
+        "kind": "high"
+      }
+    ]
+  }
+}

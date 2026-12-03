@@ -1,0 +1,25 @@
+witness A 00:01:00 hypothetical_witness ambiguous 2 hashes/text OK
+witness B 00:31:23 hypothetical_witness ambiguous 2 hashes/text OK
+first-row conflict 1 ['矛盾 | 第一处前缀断在 Q（卡 1），面内起点 00:30:23', '首张卡片即无法落在清单上。请对照原卡核对读数、面号与转录日志中的保留时长。']
+full interval oracle 120 subranges, 59 infeasible; first shortest suffix (9, 11) all global minima [(13, 13), (15, 15)]
+isolated CLI 9 11 exit 1
+isolated CLI 13 13 exit 1
+isolated CLI 15 15 exit 1
+isolated CLI 9 10 exit 0
+isolated CLI 10 11 exit 0
+test_every_shortest_window_against_exhaustive_oracle (test_conflict_intervals.IntervalTests.test_every_shortest_window_against_exhaustive_oracle) ... ok
+test_published_lengths_with_synthetic_cards (test_conflict_intervals.IntervalTests.test_published_lengths_with_synthetic_cards) ... ok
+test_embedded_cr_and_lf_roundtrip_as_bytes (test_exports.HandoffTests.test_embedded_cr_and_lf_roundtrip_as_bytes) ... ok
+test_endpoint_reports_physical_evidence (test_exports.HandoffTests.test_endpoint_reports_physical_evidence) ... ok
+test_witness_identifies_itself_and_fixed_condition (test_exports.HandoffTests.test_witness_identifies_itself_and_fixed_condition) ... ok
+test_contradiction_and_infeasible_witness (test_side_index.InterfaceTests.test_contradiction_and_infeasible_witness) ... ok
+test_end_to_end (test_side_index.InterfaceTests.test_end_to_end) ... ok
+test_invalid_inputs (test_side_index.InterfaceTests.test_invalid_inputs) ... ok
+test_candidates_and_every_complete_witness (test_side_index.OracleTests.test_candidates_and_every_complete_witness) ... ok
+test_clock (test_side_index.OracleTests.test_clock) ... ok
+test_empty_side_equal_marks_and_cut (test_side_index.OracleTests.test_empty_side_equal_marks_and_cut) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.056s
+
+OK

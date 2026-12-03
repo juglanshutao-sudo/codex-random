@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P07",
+  "title": "Buoy Spectrum Check",
+  "category": "C",
+  "core_mechanism": "Map NDBC's 47-band grid to the published bandwidths, integrate the typical 46 analysis bands, then audit spectral height and periods against station-specific time-matched standard observations.",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 -B tools/compare_strategies.py",
+  "demo": "evidence/v3-strategies.csv",
+  "review": "reviews/README.md",
+  "validated_source_commit": "7d0ec43fa6506611f4586c4a60352b02a0063cb1",
+  "independent_review": {
+    "frozen_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      {
+        "reviewer": "/root/data_review",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
+}

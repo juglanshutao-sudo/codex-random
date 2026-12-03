@@ -1,0 +1,32 @@
+{
+  "case": "watch",
+  "version": 2,
+  "ruleset": "nanpu-1",
+  "volume": "W17",
+  "events": [
+    {
+      "kind": "mark",
+      "route": "AA"
+    },
+    {
+      "kind": "open",
+      "clue": 0
+    },
+    {
+      "kind": "hint"
+    },
+    {
+      "kind": "open",
+      "clue": 1
+    },
+    {
+      "kind": "verdict",
+      "route": "BA",
+      "owners": [
+        1,
+        2,
+        2
+      ]
+    }
+  ]
+}

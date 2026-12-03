@@ -1,0 +1,39 @@
+{
+  "slug": "roll-base",
+  "title": "整卷同底 · Roll Base",
+  "category": "C",
+  "purpose": "为翻拍旧彩色负片的摄影档案员，以同卷空白片基校准一组画格，直接选出需要重扫的画格。",
+  "action": "导入同卷线性 RGB 扫描，圈选两个未曝光边框区和一帧的中性照片区域，查看过曝或片基不一致的通道，锁定整卷参数后逐帧裁切、旁路异常帧并重开配方导出。",
+  "mechanism": "从有效边框像素估计通道片基及离散度，计算相对光密度 -log10(T/B)，用共同斜率或可调整的逐通道增益映为正像。标出越界和饱和像素，整卷共用基准，逐帧裁切与例外保存在独立配方。",
+  "io": "同卷线性 RGB 16 位 TIFF、裁切区、片基与中性区 → 正片 TIFF、带帧号的接触表、重扫清单与可重开的配方。",
+  "difference": "目录中的太阳轨迹底片模拟新影像的曝光，套印工房把颜色分解为油墨。本项校准已经扫描的负片，用同卷片基生成可重开的正片及挑片结果。",
+  "hard": [
+    "污染或被齿孔漏光覆盖的片基不能静默污染整卷，要指出采样位置和通道并允许更换基准。",
+    "让高位深线性输入、逐通道剪切标记与导出成品保持一致，并允许例外帧脱离共用参数。"
+  ],
+  "risk": "旧卷褪色、不同光源和未知色调曲线可使同卷标定失效。要求已知线性输入，标记异常，成品作挑片用途，绝对色准另需色卡。",
+  "validation": "算例中片基 RGB=(0.8,0.55,0.3)，三个通道透射率均为相应片基一半时实算光密度均为 0.301030。验收在共享基准的三帧中加入污染片基与单通道剪切，要求能隔离两者，导出并重新载入配方的像素一致；对公开 NEF 样本转线性 TIFF 后做一次实际接触表交付。",
+  "conditions": "Python/NumPy、16 位 TIFF 读写及本地预览。公开样本 10-1.NEF 有逐文件 CC BY-SA 声明，后续转换需标注作者和派生许可：https://discuss.pixls.us/t/negadoctor-color-negative/43472 。本次检查了下载条目与许可，未解码此样本。",
+  "value": "从实际帧跳到异常通道，提交同卷色调一致的正片与接触表，减少逐张反复猜测片基。",
+  "refs": [
+    {
+      "name": "darktable negadoctor",
+      "url": "https://docs.darktable.org/usermanual/5.6/en/module-reference/processing-modules/negadoctor/",
+      "comparison": "实读片基采样和曝光控制，将片基落点和通道读数纳入配方，范围收敛在挑片。"
+    },
+    {
+      "name": "RawTherapee 5.9",
+      "url": "https://rawtherapee.com/downloads/5.9/",
+      "comparison": "实读 Film Negative 对非 RAW 文件的支持，以可检验的线性 TIFF 作为可交换输入，暂限线性色彩空间。"
+    },
+    {
+      "name": "FilmLab Desktop",
+      "url": "https://www.filmlabapp.com/guide/desktop-manual",
+      "comparison": "实读文件夹联看、批改与单图微调。验收须在整卷接触表中发现不一致，重点比较采样来源是否可追溯。"
+    }
+  ],
+  "query": "negadoctor|film negative|roll.base|片基|底片扫描|负片反转|胶卷反转|彩负",
+  "demand": "2024-05-02，摄影师在 PIXLS.US 讨论如何处理负片色偏，跟帖用户报告因扫描方式无法取到合适片基，长期使用默认值手调。2024-05-06 原作者发布可复查 NEF。观察为真实取样困难，推断为同卷参考区与逐通道失败反馈能减少重调。https://discuss.pixls.us/t/negadoctor-neewbie-asking-for-help/43407",
+  "slot": "P05",
+  "path": "roll-base--e4635f3d--p05"
+}

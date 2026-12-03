@@ -1,0 +1,23 @@
+{
+  "result": "COUNTEREXAMPLE",
+  "reason": "协调者落盘 COMMIT 前未收齐 YES",
+  "actions": [
+    "request A",
+    "deliver C A PREPARE",
+    "vote A YES",
+    "ballot A",
+    "deliver A C YES",
+    "UNSAFE_DECIDE"
+  ],
+  "logs": {
+    "C": [
+      "BEGIN",
+      "COMMIT"
+    ],
+    "A": [
+      "PREPARED"
+    ],
+    "B": []
+  },
+  "edges_checked": 2648
+}

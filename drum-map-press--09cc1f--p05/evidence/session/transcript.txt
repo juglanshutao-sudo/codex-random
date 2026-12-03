@@ -1,0 +1,43 @@
+$ java checks/Readback.java samples/pressure.mid evidence/pressure/v1.mid samples/separate.csv 1 10
+exit 1
+Exception in thread "main" java.lang.AssertionError: event mismatch track 0 event 1
+	at Readback.main(Readback.java:39)
+$ python3 -B drum_map.py convert samples/pressure.mid --track 1 --channel 10 --map samples/separate.csv --output OUT/pressure.mid
+exit 0
+ready: 1 note pairs, 1 pressure messages.
+$ java checks/Readback.java samples/pressure.mid OUT/pressure.mid samples/separate.csv 1 10
+exit 0
+Java Sound readback: 1 tracks, 4 events, 3 selected keyed messages (1 pressure), 3 keys changed, all matched.
+$ python3 -B drum_map.py prepare samples/session.mid --track 2 --channel 10 --source-kit samples/session-kit.csv --target-kit samples/pedal-kit.csv --output OUT/draft.csv
+exit 0
+Rows: 4; unresolved: 1; decisions: [(24, 'unique-name'), (26, 'unique-name'), (42, 'unique-name'), (44, 'unmatched')]
+$ python3 -B drum_map.py convert samples/session.mid --track 2 --channel 10 --map OUT/draft.csv --output OUT/unresolved.mid
+exit 1
+drum-map: draft.csv line 5: source 44 needs a target; edit the draft CSV
+Edited exactly one target in confirmed.csv: 44 Tight Foot → 44 Pedal Hi-Hat.
+$ python3 -B drum_map.py convert samples/session.mid --track 2 --channel 10 --map OUT/confirmed.csv --output OUT/session.mid
+exit 0
+ready: 25 note pairs, 2 pressure messages.
+$ java checks/Readback.java samples/session.mid OUT/session.mid OUT/confirmed.csv 2 10
+exit 0
+Java Sound readback: 2 tracks, 80 events, 52 selected keyed messages (2 pressure), 20 keys changed, all matched.
+$ python3 -B drum_map.py prepare samples/adjacent.mid --track 2 --channel 10 --source-kit samples/session-kit.csv --target-kit samples/pedal-kit.csv --reuse OUT/confirmed.csv --output OUT/reused.csv
+exit 0
+Rows: 4; unresolved: 0; decisions: [(24, 'reused'), (26, 'reused'), (42, 'reused'), (44, 'reused')]
+$ python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map OUT/reused.csv --output OUT/next-song.mid
+exit 0
+ready: 25 note pairs, 0 pressure messages.
+$ java checks/Readback.java samples/adjacent.mid OUT/next-song.mid OUT/reused.csv 2 10
+exit 0
+Java Sound readback: 2 tracks, 75 events, 50 selected keyed messages (0 pressure), 18 keys changed, all matched.
+$ python3 -B checks/render.py OUT/session.mid OUT/session.ogg
+exit 0
+$ ffprobe -v error -show_entries stream=codec_name,channels,sample_rate,duration -of json OUT/session.ogg
+exit 0
+Rendered stream: {"codec_name": "vorbis", "sample_rate": "44100", "channels": 2, "duration": "3.200000"}
+n_samples: 282240
+mean_volume: -37.2 dB
+max_volume: -21.0 dB
+$ ffplay -loglevel error -autoexit -nodisp OUT/session.ogg
+exit 0
+Playback sink: dummy

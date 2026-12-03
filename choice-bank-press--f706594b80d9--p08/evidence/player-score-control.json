@@ -1,0 +1,337 @@
+{
+  "player": "@citolab/qti-components",
+  "version": "9.6.2",
+  "tarball": "https://registry.npmjs.org/@citolab/qti-components/-/qti-components-9.6.2.tgz",
+  "integrity": "sha512-p+1GMUs8ItVrvA5mkCCkH7KEQQFTIRqHSimcnGC214jTkKDSLfLjL6pICop+e8i3z69CIq9T27pQ6GN5c3iM5A==",
+  "absolute_score_tolerance": "1E-13",
+  "module_sha256": "bb8f4553795c5b6ebe1f03db1429b68122be3c5f93395c2065057fa6e6943389",
+  "package_sha256": "83cf00ad330cd52aaede84c34c88c78672c0b037f84f42f76bb5823ef6946ab9",
+  "reference_sha256": "e27956e0b0f5088ffcc6d9c8208ab041aa3052fe74a61deede6770c767232901",
+  "playwright": "1.62.0",
+  "item_sha256": {
+    "ITEM_0001": "b96ba89f540a6c9219d947c6422846546665f4039132a18b4757cd25de51431e"
+  },
+  "cases": [
+    {
+      "item": "ITEM_0001",
+      "clicked": [],
+      "expected_score": "0",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": null,
+      "score": "0",
+      "open_feedback": [],
+      "absolute_score_error": "0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1"
+      ],
+      "expected_score": "0.1",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1"
+      ],
+      "score": "0.100000001",
+      "open_feedback": [],
+      "absolute_score_error": "1E-9",
+      "score_matches": false,
+      "passed": false
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C2"
+      ],
+      "expected_score": "0.2",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C2"
+      ],
+      "score": "0.2",
+      "open_feedback": [],
+      "absolute_score_error": "0.0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C3"
+      ],
+      "expected_score": "0.7",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C3"
+      ],
+      "score": "0.7",
+      "open_feedback": [],
+      "absolute_score_error": "0.0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C4"
+      ],
+      "expected_score": "0",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C4"
+      ],
+      "score": "0",
+      "open_feedback": [],
+      "absolute_score_error": "0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C2"
+      ],
+      "expected_score": "0.3",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C2"
+      ],
+      "score": "0.300000001",
+      "open_feedback": [],
+      "absolute_score_error": "1E-9",
+      "score_matches": false,
+      "passed": false
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C3"
+      ],
+      "expected_score": "0.8",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C3"
+      ],
+      "score": "0.8000000009999999",
+      "open_feedback": [],
+      "absolute_score_error": "9.999999E-10",
+      "score_matches": false,
+      "passed": false
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C4"
+      ],
+      "expected_score": "0",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C4"
+      ],
+      "score": "0",
+      "open_feedback": [],
+      "absolute_score_error": "0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C2",
+        "C3"
+      ],
+      "expected_score": "0.9",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C2",
+        "C3"
+      ],
+      "score": "0.8999999999999999",
+      "open_feedback": [],
+      "absolute_score_error": "1E-16",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C2",
+        "C4"
+      ],
+      "expected_score": "0",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C2",
+        "C4"
+      ],
+      "score": "0",
+      "open_feedback": [],
+      "absolute_score_error": "0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C3",
+        "C4"
+      ],
+      "expected_score": "0.45",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C3",
+        "C4"
+      ],
+      "score": "0.44999999999999996",
+      "open_feedback": [],
+      "absolute_score_error": "4E-17",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "expected_score": "1",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "score": "1",
+      "open_feedback": [],
+      "absolute_score_error": "0",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "expected_score": "0.05",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "score": "0.050000001000000016",
+      "open_feedback": [],
+      "absolute_score_error": "1.000000016E-9",
+      "score_matches": false,
+      "passed": false
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "expected_score": "0.55",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "score": "0.5500000009999999",
+      "open_feedback": [],
+      "absolute_score_error": "9.999999E-10",
+      "score_matches": false,
+      "passed": false
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "expected_score": "0.65",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "score": "0.6499999999999999",
+      "open_feedback": [],
+      "absolute_score_error": "1E-16",
+      "score_matches": true,
+      "passed": true
+    },
+    {
+      "item": "ITEM_0001",
+      "clicked": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "expected_score": "0.75",
+      "expected_feedback": "",
+      "valid": true,
+      "processed": true,
+      "response": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "score": "0.7500000010000001",
+      "open_feedback": [],
+      "absolute_score_error": "1.0000001E-9",
+      "score_matches": false,
+      "passed": false
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "browser_errors": [],
+  "passed": 10
+}

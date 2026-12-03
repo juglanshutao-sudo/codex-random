@@ -1,0 +1,43 @@
+{
+  "player": "ffplay version 7.1.5-0+deb13u1 Copyright (c) 2003-2026 the FFmpeg developers",
+  "SDL_AUDIODRIVER": "dummy",
+  "hardware_listening": false,
+  "files": [
+    {
+      "path": "demo/full/speakers.wav",
+      "media": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 5,
+        "duration": "5.600000"
+      },
+      "player_exit": 0,
+      "elapsed_s": 5.785,
+      "stderr": ""
+    },
+    {
+      "path": "demo/without-rr/speakers.wav",
+      "media": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 5,
+        "duration": "5.600000"
+      },
+      "player_exit": 0,
+      "elapsed_s": 5.765,
+      "stderr": ""
+    },
+    {
+      "path": "demo/linecheck/linecheck.wav",
+      "media": {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 5,
+        "duration": "5.500000"
+      },
+      "player_exit": 0,
+      "elapsed_s": 5.719,
+      "stderr": ""
+    }
+  ]
+}

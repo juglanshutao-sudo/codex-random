@@ -1,0 +1,16 @@
+surface,surface_type,status,declared,geometry_rooms,area_m2,common_residual_m2,room,source,side,covered_m2,residual_m2,shell_m2,thermal_m2,flags
+aim0138,ExteriorWall,wrong_neighbor,"[""aim0090""]","[""aim0030""]",9.290303999999997,,aim0030,SpaceBoundary,-,9.290303999999997,0,0,9.290303999999997,"[""undeclared_geometry"", ""declaration_without_overlap""]"
+aim0138,ExteriorWall,wrong_neighbor,"[""aim0090""]","[""aim0030""]",9.290303999999997,,aim0090,SpaceBoundary,-,0,9.290303999999997,0,0,"[""undeclared_geometry"", ""declaration_without_overlap""]"
+aim0149,ExteriorWall,matched_single,"[""aim0030""]","[""aim0030""]",4.645152,,aim0030,SpaceBoundary,-,4.645152,0,0,4.645152,[]
+aim0160,ExteriorWall,matched_single,"[""aim0030""]","[""aim0030""]",4.645152,,aim0030,SpaceBoundary,-,4.645152,0,0,4.645152,[]
+aim0171,Roof,matched_single,"[""aim0030""]","[""aim0030""]",4.645151999999999,,aim0030,SpaceBoundary,-,4.645151999999999,0,0,4.645151999999999,[]
+aim0182,InteriorFloor,invalid_declaration,"[""aim0030"", ""aim0030""]","[""aim0030""]",4.645151999999999,,aim0030,SpaceBoundary,-,4.645151999999999,0,4.046449300635663,4.645151999999999,"[""duplicate_declaration"", ""surface_type_conflict""]"
+aim0194,Air,missing_neighbor,"[""aim0030""]","[""aim0030"", ""aim0090""]",9.290303999999997,0,aim0030,SpaceBoundary,-,9.290303999999997,0,7.803860934182402,9.290303999999997,"[""undeclared_geometry""]"
+aim0194,Air,missing_neighbor,"[""aim0030""]","[""aim0030"", ""aim0090""]",9.290303999999997,0,aim0090,SpaceBoundary,+,9.290303999999997,0,7.803860934182402,9.290303999999997,"[""undeclared_geometry""]"
+aim0206,ExteriorWall,matched_single,"[""aim0090""]","[""aim0090""]",4.645152000000001,,aim0090,SpaceBoundary,-,4.645152000000001,0,0,4.645152000000001,[]
+aim0217,ExteriorWall,matched_single,"[""aim0090""]","[""aim0090""]",9.290303999999997,,aim0090,SpaceBoundary,-,9.290303999999997,0,0,9.290303999999997,[]
+aim0228,ExteriorWall,matched_single,"[""aim0090""]","[""aim0090""]",4.645152000000001,,aim0090,SpaceBoundary,-,4.645152000000001,0,0,4.645152000000001,[]
+aim0239,Roof,matched_single,"[""aim0090""]","[""aim0090""]",4.645152,,aim0090,SpaceBoundary,-,4.645152,0,0,4.645152,[]
+aim0250,InteriorFloor,invalid_declaration,"[""aim0090"", ""aim0090""]","[""aim0090""]",4.645152,,aim0090,SpaceBoundary,-,4.645152,0,4.046440629679073,4.645152,"[""duplicate_declaration"", ""surface_type_conflict""]"
+aim0262,Shade,shade,[],[],0.24257778581068334,,,,,,,,,[]
+aim0272,Shade,shade,[],[],1.0374163509680532,,,,,,,,,[]

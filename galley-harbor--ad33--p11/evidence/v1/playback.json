@@ -1,0 +1,56 @@
+[
+  {
+    "id": "trial-a",
+    "file": "evidence/v0/A.wav",
+    "seconds_requested": 20,
+    "offset_s": 0,
+    "channels": 1,
+    "output_frames": 962560,
+    "start_shift_samples": 2048,
+    "compared_frames": 960000,
+    "pcm_max_error": 0,
+    "pcm_equal_fraction": 1.0,
+    "capture_sha256": "6e97819bdca4ccde9e6affa0da149a2eb910a93c42f69e0e8ea30278e572c642",
+    "output_device": "SDL disk",
+    "ffplay_log": [
+      "CRITICAL: You are using the SDL disk i/o audio driver!",
+      "CRITICAL:  Writing to file [trial-a.raw]."
+    ]
+  },
+  {
+    "id": "trial-b",
+    "file": "evidence/v0/B.wav",
+    "seconds_requested": 20,
+    "offset_s": 0,
+    "channels": 1,
+    "output_frames": 962560,
+    "start_shift_samples": 2048,
+    "compared_frames": 960000,
+    "pcm_max_error": 0,
+    "pcm_equal_fraction": 1.0,
+    "capture_sha256": "7a382ba57ae7535bfde72723fdd2319be26f9b1b9797f178a50ad8eecaf2f263",
+    "output_device": "SDL disk",
+    "ffplay_log": [
+      "CRITICAL: You are using the SDL disk i/o audio driver!",
+      "CRITICAL:  Writing to file [trial-b.raw]."
+    ]
+  },
+  {
+    "id": "stereo-ending",
+    "file": "audio/duet.wav",
+    "seconds_requested": 9,
+    "offset_s": 163,
+    "channels": 2,
+    "output_frames": 436224,
+    "start_shift_samples": 2048,
+    "compared_frames": 432000,
+    "pcm_max_error": 0,
+    "pcm_equal_fraction": 1.0,
+    "capture_sha256": "226dd7d3cd9538faa869e7f5af03ed53383ccf89295fc3ec9a4597da929112b8",
+    "output_device": "SDL disk",
+    "ffplay_log": [
+      "CRITICAL: You are using the SDL disk i/o audio driver!",
+      "CRITICAL:  Writing to file [stereo-ending.raw]."
+    ]
+  }
+]

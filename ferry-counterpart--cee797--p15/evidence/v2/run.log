@@ -1,0 +1,116 @@
+{
+  "wrong_hull_regression": {
+    "morning": {
+      "tested": 155331,
+      "rejected_pixels": 155331
+    },
+    "evening": {
+      "tested": 155331,
+      "rejected_pixels": 155331
+    }
+  },
+  "pdf_pages": {
+    "kit": 6,
+    "art": 1
+  },
+  "ruler_mm": 49.99998,
+  "knife_component_count": 7,
+  "sheet_registration_mm": [
+    29,
+    51,
+    152,
+    178
+  ],
+  "unique_positive_length_segments": 1811,
+  "cut_paths": 6,
+  "trim_paths": 1,
+  "min_interboundary_mm": {
+    "ridge_to_shore": 4.52,
+    "shore_to_tide": 9.743,
+    "disc_to_ridge": 3.61,
+    "window_to_hull": 5.489
+  },
+  "material_count": 14,
+  "reconstruction": {
+    "morning": {
+      "all_pixel_mismatches": 3490,
+      "total_pixels": 2705600,
+      "interior_pixel_mismatches": 0,
+      "interior_pixels": 2644437,
+      "shore_tide_hull_mean_relative_luminance": {
+        "4": 0.3076,
+        "5": 0.0922,
+        "6": 0.5118
+      },
+      "hull_water_ratio": 3.951
+    },
+    "evening": {
+      "all_pixel_mismatches": 3490,
+      "total_pixels": 2705600,
+      "interior_pixel_mismatches": 0,
+      "interior_pixels": 2644437,
+      "shore_tide_hull_mean_relative_luminance": {
+        "4": 0.101,
+        "5": 0.4714,
+        "6": 0.1108
+      },
+      "hull_water_ratio": 3.243
+    }
+  },
+  "remaining_piece_component_counts_by_kerf_mm": {
+    "0.2": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "0.6": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "1.2": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "2.4": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "5.0": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "8.0": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

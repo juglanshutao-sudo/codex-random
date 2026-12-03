@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P07",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P07",
+  "title": "试题计分镜",
+  "category": "C",
+  "core_mechanism": "解析 QTI choiceInteraction、match_correct/map_response，对合法选项组合计分并给反直觉得分证据。",
+  "user_action": "测评编辑在交付前逐选项检查一个 QTI 选择题在明确支持的计分模板下的得分。",
+  "input_output": "QTI XML → 评分清单与反例",
+  "path": "item-weigh--4877--p07",
+  "owner": "/root/p07",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "v1_commit": "b8cc911847c94cf6a7f8b5548b50321810bac263",
+  "demo": "evidence/revision-diff.json",
+  "run": "python3 -B weigh.py examples/press-check.xml --all",
+  "review": "reviews/README.md",
+  "source_commit": "3408c51405360fc718eb9bf085dbe508aa0c77db",
+  "verified_commits": {
+    "review_practical": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
+}

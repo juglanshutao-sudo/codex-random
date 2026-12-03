@@ -1,0 +1,3 @@
+lower n=14 exit=1: audit failed: lower n=14: stored -0.95, reconstructed 0.6808956126865888
+reduction n=24 exit=1: audit failed: reduction n=24: stored 0.05, reconstructed 0.753952064507468
+decision n=14,24 exit=1: audit failed: decision n=14,24: stored '未通过', reconstructed '通过，两处下界均达到 50%'

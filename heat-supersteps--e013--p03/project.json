@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P03",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P03",
+  "title": "热步竞时",
+  "category": "F",
+  "owner": "/root/p03",
+  "core_mechanism": "显式欧拉与阻尼切比雪夫超步在共享离散拉普拉斯上对照精确谱衰减",
+  "purpose": "数值计算者比较同精度下显式热扩散推进开销",
+  "inputs_outputs": "温度模态、网格、误差门限 → 精度、算子调用及中间放大",
+  "summary": "用同一个精度目标比较显式推进成本，追踪内部扰动放大。",
+  "path": "heat-supersteps--e013--p03",
+  "keywords": [
+    "heat-supersteps",
+    "F"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B study.py compare --n 128 --time .008 --tol .01 --field low",
+  "demo": "results/internal-gains.png",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P03/README.md",
+  "verified_revision": "16a7dc56f80d82bfd500eae009a884e9ab2f0527",
+  "research": true,
+  "documented_demand": false
+}

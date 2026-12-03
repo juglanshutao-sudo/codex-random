@@ -1,0 +1,188 @@
+{
+  "format": "chord-verdict/1",
+  "session": {
+    "mode": "default",
+    "term": 80,
+    "rules": [
+      {
+        "keys": [
+          "J",
+          "K"
+        ],
+        "action": "Esc"
+      },
+      {
+        "keys": [
+          "J",
+          "K",
+          "L"
+        ],
+        "action": "Enter"
+      }
+    ],
+    "events": [
+      {
+        "t": 4,
+        "key": "J",
+        "edge": "down"
+      },
+      {
+        "t": 5,
+        "key": "K",
+        "edge": "down"
+      },
+      {
+        "t": 86,
+        "key": "L",
+        "edge": "down"
+      },
+      {
+        "t": 215,
+        "key": "J",
+        "edge": "up"
+      },
+      {
+        "t": 217,
+        "key": "K",
+        "edge": "up"
+      },
+      {
+        "t": 218,
+        "key": "L",
+        "edge": "up"
+      }
+    ]
+  },
+  "source": "edited",
+  "selected": 2,
+  "output": [
+    {
+      "t": 86,
+      "key": "Esc",
+      "edge": "down",
+      "kind": "combo"
+    },
+    {
+      "t": 167,
+      "key": "L",
+      "edge": "down",
+      "kind": "key"
+    },
+    {
+      "t": 217,
+      "key": "Esc",
+      "edge": "up",
+      "kind": "combo"
+    },
+    {
+      "t": 218,
+      "key": "L",
+      "edge": "up",
+      "kind": "key"
+    }
+  ],
+  "comparison": [
+    {
+      "t": 85,
+      "output": [
+        {
+          "t": 166,
+          "key": "Enter",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 218,
+          "key": "Enter",
+          "edge": "up",
+          "kind": "combo"
+        }
+      ]
+    },
+    {
+      "t": 86,
+      "output": [
+        {
+          "t": 86,
+          "key": "Esc",
+          "edge": "down",
+          "kind": "combo"
+        },
+        {
+          "t": 167,
+          "key": "L",
+          "edge": "down",
+          "kind": "key"
+        },
+        {
+          "t": 217,
+          "key": "Esc",
+          "edge": "up",
+          "kind": "combo"
+        },
+        {
+          "t": 218,
+          "key": "L",
+          "edge": "up",
+          "kind": "key"
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "session": {
+      "term": 80,
+      "mode": "default",
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 4,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 5,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 7,
+          "key": "L",
+          "edge": "down"
+        },
+        {
+          "t": 215,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 217,
+          "key": "K",
+          "edge": "up"
+        },
+        {
+          "t": 218,
+          "key": "L",
+          "edge": "up"
+        }
+      ]
+    },
+    "source": "capture"
+  }
+}

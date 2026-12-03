@@ -1,0 +1,65 @@
+{
+  "policy": "lenient",
+  "start": "2026-11-02T16:30:00Z",
+  "end": "2026-11-02T17:30:00Z",
+  "minutes": 60,
+  "available_before": true,
+  "available_after": true,
+  "blockers_before": [],
+  "blockers_after": [],
+  "next_start_at_or_after_proposal": "2026-11-02T16:30:00Z",
+  "state_changes": [
+    {
+      "start": "2026-11-02T16:30:00Z",
+      "end": "2026-11-02T16:45:00Z",
+      "seconds": 900,
+      "people": {
+        "B": {
+          "before": {
+            "state": "covered",
+            "evidence": {
+              "covered": [
+                "B-1.1"
+              ]
+            }
+          },
+          "after": {
+            "state": "tentative",
+            "evidence": {
+              "covered": [
+                "B-1.1"
+              ],
+              "tentative": [
+                "B-1.1/1"
+              ]
+            }
+          }
+        }
+      },
+      "blocked_before": [],
+      "blocked_after": []
+    }
+  ],
+  "source_changes": {
+    "B": {
+      "before": [
+        {
+          "sha256": "c7d61b8b10f27e49d242f65efdcbfd032870f10075b2ab51fadae467e8a43b39",
+          "method": "PUBLISH",
+          "coverage_source": "DTSTART/DTEND",
+          "start": "2026-11-02T14:00:00Z",
+          "end": "2026-11-02T18:00:00Z"
+        }
+      ],
+      "after": [
+        {
+          "sha256": "7aded0d0664338e5e3d0c9b72314821a8766aca30eb39e9970d60fc6a557a35d",
+          "method": "PUBLISH",
+          "coverage_source": "DTSTART/DTEND",
+          "start": "2026-11-02T14:00:00Z",
+          "end": "2026-11-02T18:00:00Z"
+        }
+      ]
+    }
+  }
+}

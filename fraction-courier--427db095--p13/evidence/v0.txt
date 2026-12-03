@@ -1,0 +1,5 @@
+input 5 guarded [5, 7] direct [5, 7]
+input 10 guarded [10, 11, 5, 7] direct [10, 5, 7]
+input 20 guarded [20, 22, 10, 11, 5, 7] direct [20, 10, 5, 7]
+input 14 guarded [14] direct [14, 7]
+swapped [10, 14]

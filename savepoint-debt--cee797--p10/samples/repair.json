@@ -1,0 +1,22 @@
+{
+  "schema": {
+    "parent": {"table": "album", "key": "album_id"},
+    "child": {"table": "track", "key": "track_id", "reference": "album_id"},
+    "timing": "deferred", "on_delete": "NO ACTION", "on_update": "RESTRICT"
+  },
+  "operations": [
+    {"op": "begin"},
+    {"op": "savepoint", "name": "import_group"},
+    {"op": "insert_child", "id": 1, "parent": 9},
+    {"op": "insert_child", "id": 2, "parent": null},
+    {"op": "release", "name": "import_group"},
+    {"op": "commit"},
+    {"op": "insert_parent", "id": 9},
+    {"op": "commit"},
+    {"op": "begin"},
+    {"op": "update_parent", "id": 9, "new_id": 10},
+    {"op": "delete_parent", "id": 9},
+    {"op": "update_child", "id": 1, "parent": null},
+    {"op": "commit"}
+  ]
+}

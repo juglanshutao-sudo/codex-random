@@ -1,0 +1,11 @@
+# P04 final independent review
+
+2026-12-03 UTC. Original reviewer A, `/root/review_a`, independent problem, prior-work and inference-scope review. I extracted this project from immutable commit `c381cbe031ff7be922a52cc5c35f2910707b4caf` using `python -B /tmp/f3-freeze.py c381cbe0 P04`. New outputs went to temporary paths. The commands below ran from the extracted project directory.
+
+**PASS.** Known generating width and assumed inversion width are now distinct inputs. The new study quantifies the effect of a wrong calibration and the coarse-pixel limit without changing the registered synthetic result.
+
+I ran `python -B bowedge.py sweep --out /tmp/f3-a-final-reg04`, `python -B bowedge.py sensitivity --source /tmp/f3-a-final-reg04 --out /tmp/f3-a-final-cal04`, `python -B coarse_sweep.py /tmp/f3-a-final-coarse04.csv` and `python -B -m unittest -q`. The complete primary output matched evidence/v1 recursively, calibration output matched evidence/v3, and the coarse CSV matched evidence/v2/coarse.csv. All seven tests passed. Registered medians were 0.001432938663880834 and 0.0000114192360894938, ratio 0.00796910319843491. The 105 coarse-pixel conditions yielded 78 ratios above 0.5. Each still gave some improvement, a distinction the README preserves.
+
+I read calibration.py, then independently reopened every gzip profile, found its global maximum bin and reconstructed the peak by fitting its three-sample parabola. I used the independently derived root of D_{1/2}(−c)=0 via scipy.special.pbdv and brentq, giving c=0.7649508673897595. A separate scalar inversion of the analytic stationary angle reproduced every one of the 96 corrected n values within 1e−10. Holding the observed peaks fixed, 0.9× and 1.1× assumed widths gave error ratios 0.09975836 and 0.09974805. At 2.2× the median ratio was 1.193498 and all 16 estimates worsened.
+
+PROTOCOL.md retained SHA-256 62a0a3cb9406aacda4b7b5d67d90227df8583dd0003d9a68860b72f2d77a6601. The new analyses are identified as post-review explorations outside the primary fixed-width grid. Published source distinctions about angular geometry and wave optics remain consistent. These ratios describe this geometric model and a selected set of calibration factors. The text does not infer an actual frequency distribution of calibration errors or validate physical droplet measurements. No open role-A finding.

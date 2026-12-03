@@ -1,0 +1,41 @@
+Parallel exit   a=old(b)   b=old(a)   c=old(a)   d=old(e)   e=old(d)   f=old(d)
+
+snapshot   10 mov   4 scratch   exit verified
+  locations    a  b  c  d  e  f  @t0  @t1  @t2  @t3
+  entry        a  b  c  d  e  f  @t0  @t1  @t2  @t3
+   1  @t0 <- a    a  b  c  d  e  f  a  @t1  @t2  @t3
+   2  @t1 <- b    a  b  c  d  e  f  a  b  @t2  @t3
+   3  @t2 <- d    a  b  c  d  e  f  a  b  d  @t3
+   4  @t3 <- e    a  b  c  d  e  f  a  b  d  e
+   5  a <- @t1    b  b  c  d  e  f  a  b  d  e
+   6  b <- @t0    b  a  c  d  e  f  a  b  d  e
+   7  c <- @t0    b  a  a  d  e  f  a  b  d  e
+   8  d <- @t3    b  a  a  e  e  f  a  b  d  e
+   9  e <- @t2    b  a  a  e  d  f  a  b  d  e
+  10  f <- @t2    b  a  a  e  d  d  a  b  d  e
+
+greedy   8 mov   1 scratch   exit verified
+  locations    a  b  c  d  e  f  @t0
+  entry        a  b  c  d  e  f  @t0
+   1  c <- a    a  b  a  d  e  f  @t0
+   2  f <- d    a  b  a  d  e  d  @t0
+   3  @t0 <- a    a  b  a  d  e  d  a
+   4  a <- b    b  b  a  d  e  d  a
+   5  b <- @t0    b  a  a  d  e  d  a
+   6  @t0 <- d    b  a  a  d  e  d  d
+   7  d <- e    b  a  a  e  e  d  d
+   8  e <- @t0    b  a  a  e  d  d  d
+
+representative   6 mov   0 scratch   exit verified
+  locations    a  b  c  d  e  f
+  entry        a  b  c  d  e  f
+   1  c <- a    a  b  a  d  e  f
+   2  f <- d    a  b  a  d  e  d
+   3  a <- b    b  b  a  d  e  d
+   4  b <- c    b  a  a  d  e  d
+   5  d <- e    b  a  a  e  e  d
+   6  e <- f    b  a  a  e  d  d
+
+Graph bound    6 changed + 0 pure cycles = 6 mov
+Greedy gap     2 mov
+Integer BFS    6 mov (one scratch slot available)

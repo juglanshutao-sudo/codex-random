@@ -1,0 +1,1 @@
+{"intervals": ["prep", "run", "cool"], "constraints": [{"id": "one", "left": "prep", "right": "run", "allow": ["p"]}, {"id": "two", "left": "run", "right": "cool", "allow": ["p"]}, {"id": "three", "left": "cool", "right": "prep", "allow": ["p"]}]}

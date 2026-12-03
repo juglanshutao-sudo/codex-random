@@ -1,0 +1,42 @@
+{
+  "n": 3,
+  "alpha": "1/20",
+  "probs_ENWS": [
+    "3/4",
+    "1/8",
+    "0",
+    "1/8"
+  ],
+  "direction": {
+    "power": "0",
+    "size": "0",
+    "equal_size": {
+      "boundary": 9,
+      "conditional_reject": "4/5",
+      "null_boundary_mass": "1/16",
+      "alternative_boundary_mass": "109/256",
+      "nonrandom_size": "0",
+      "nonrandom_power": "0",
+      "matched_size": "1/20",
+      "matched_power": "109/320"
+    }
+  },
+  "axis": {
+    "power": "0",
+    "size": "0",
+    "equal_size": {
+      "boundary": 3,
+      "conditional_reject": "1/5",
+      "null_boundary_mass": "1/4",
+      "alternative_boundary_mass": "7/16",
+      "nonrandom_size": "0",
+      "nonrandom_power": "0",
+      "matched_size": "1/20",
+      "matched_power": "7/80"
+    }
+  },
+  "circstat_rayleigh_approx": {
+    "power": "109/256",
+    "size": "1/16"
+  }
+}

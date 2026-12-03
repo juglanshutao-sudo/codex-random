@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root",
+  "commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
+  "tree": "4abcb4cc8f60884cce7e537924ecc32ac7c16cb5",
+  "success": true,
+  "checks": [
+    {
+      "cmd": "reviews/independent_oracles.py 1",
+      "exit": 0,
+      "output": "[('dp', 11, 22000, 4.766), ('window', 11, 50599, 19.243000000000002), ('whole', 11, 416614, 11.596)]\n"
+    },
+    {
+      "cmd": "revision_checks.py",
+      "exit": 0,
+      "output": ".1252537374609237,\n    \"r0_possible_large_parts\": [\n      10\n    ],\n    \"exact_gate_r6_at_q_2_3\": \"448/729\"\n  },\n  \"rejected_corruptions\": {\n    \"q\": \"line 2: q/seed/position differs from design schedule\",\n    \"position\": \"line 2: q/seed/position differs from design schedule\",\n    \"seed\": \"line 2: q/seed/position differs from design schedule\",\n    \"theory_p\": \"line 2: theoretical rate differs from design\",\n    \"k\": \"line 2: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 257)\",\n    \"sample_ns\": \"line 2: invalid cost or negative counter\",\n    \"attempts\": \"line 2: inconsistent attempt accounting\",\n    \"missing\": \"missing 1 planned measurements\",\n    \"duplicate\": \"line 902: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 1)\",\n    \"wrong_legal_position\": \"line 2: q/seed/position differs from design schedule\"\n  }\n}\n"
+    },
+    {
+      "cmd": "prefix_checks.py",
+      "exit": 0,
+      "output": "{\n  \"two_digit_interval_checks\": 548864,\n  \"deep_tie_cases\": 2,\n  \"prefix_sample_replay\": true,\n  \"empty_case\": true,\n  \"diagnostics\": [\n    {\n      \"method\": \"whole\",\n      \"k\": 0,\n      \"chi_square_df10\": 2.5088\n    },\n    {\n      \"method\": \"window\",\n      \"k\": 0,\n      \"chi_square_df10\": 2.5088\n    },\n    {\n      \"method\": \"window\",\n      \"k\": 2,\n      \"chi_square_df10\": 12.4352\n    },\n    {\n      \"method\": \"window\",\n      \"k\": 6,\n      \"chi_square_df10\": 6.5127999999999995\n    },\n    {\n      \"method\": \"dp\",\n      \"k\": 6,\n      \"chi_square_df10\": 12.2944\n    }\n  ]\n}\n"
+    },
+    {
+      "cmd": "verify.py",
+      "exit": 0,
+      "output": "5651,\n      \"accepted\": 2500\n    },\n    {\n      \"method\": \"window\",\n      \"k\": 2,\n      \"mode\": \"float\",\n      \"chi_square\": 8.88,\n      \"attempts\": 5743,\n      \"accepted\": 2500\n    },\n    {\n      \"method\": \"window\",\n      \"k\": 6,\n      \"mode\": \"exact\",\n      \"chi_square\": 9.6808,\n      \"attempts\": 2592,\n      \"accepted\": 2500\n    },\n    {\n      \"method\": \"window\",\n      \"k\": 6,\n      \"mode\": \"float\",\n      \"chi_square\": 5.2808,\n      \"attempts\": 2582,\n      \"accepted\": 2500\n    },\n    {\n      \"method\": \"dp\",\n      \"k\": 6,\n      \"mode\": \"exact\",\n      \"chi_square\": 12.2944,\n      \"attempts\": 2500,\n      \"accepted\": 2500\n    },\n    {\n      \"method\": \"dp\",\n      \"k\": 6,\n      \"mode\": \"float\",\n      \"chi_square\": 12.2944,\n      \"attempts\": 2500,\n      \"accepted\": 2500\n    }\n  ],\n  \"empty_cases\": 3,\n  \"cli_errors\": 8,\n  \"replayed_files\": 2\n}\n"
+    }
+  ]
+}

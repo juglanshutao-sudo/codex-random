@@ -1,0 +1,44 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P04",
+  "slot": "P04",
+  "title": "检偏角度台",
+  "category": "F",
+  "owner": "/root/p04",
+  "purpose": "帮助光学实验课为固定次数的线偏振强度读数选取检偏角度，并判断仪器何时难以恢复方向。",
+  "main_user_action": "安排四次曝光的检偏角，选择真实偏振度、方位和强度噪声，将均匀角与狭角聚簇在相同噪声复本比较。",
+  "core_mechanism": "由 I(θ)=(S0+S1 cos2θ+S2 sin2θ)/2 生成强度，以设计矩阵恢复 S0–S2；把矩阵秩、S1/S2 解析协方差与配对蒙特卡洛重建误差对应，方位误差按 180° 周期计算。",
+  "inputs_outputs": "曝光角列表、S0、线偏振度/方位与读出噪声 → 强度样本、秩和不确定度、参数与轴向误差统计及不可识别标志。",
+  "keywords": [
+    "偏振测量",
+    "检偏角",
+    "最小二乘"
+  ],
+  "project_path": "projects/analyzer-aperture--513aa26c7a--p04",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": true,
+  "run": "python3 -B analyzer.py study my-study --axes 0 30 75 179 --s0 100 --degree 0.4 --sigma 1",
+  "demo": "evidence/v3_cases.json",
+  "review": "reviews/literature-final.md",
+  "checks": [
+    [
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P04.json",
+  "source_commits": {
+    "V1": "b7515a0366e89f82a64a05946209811707f7242f",
+    "V2": "f631a6e58ef22957a2f2dbf36738208073d56e7e",
+    "V3": "82e4d3744c63ada289196be8ae8d328a8f681f84"
+  },
+  "review_reports": [
+    "reviews/literature-final.md",
+    "reviews/method-final.md",
+    "reviews/repro-final.md"
+  ],
+  "result": "四角偏振反演分别报告模型失配和方向不确定度。40σ 残差样例的 χ² 为 1600，自由度为 1。",
+  "counts_toward_demand_quota": false
+}

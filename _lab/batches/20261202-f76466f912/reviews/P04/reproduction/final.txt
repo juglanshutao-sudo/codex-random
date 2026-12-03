@@ -1,0 +1,18 @@
+independent exact finite populations = 16; identifiable time checks = 35
+same observed table; latent censor medians = 1 and 9; observed corrected median = 2
+Complete-cohort C lower median, rank 2/4: [1, unbounded]
+Short / late witnesses: 1 / 4. Late C release = 4.
+Additional witness for median 9.
+
+survival
+time,G_min,G_max
+1,1/2,1
+2,1/4,3/4
+3,0,3/4
+
+witnesses
+subject,time,status,T_short,C_short,T_late,C_late,T_target,C_target
+1,1,E,1,1,1,4,1,9
+2,1,E,1,1,1,4,1,9
+3,2,C,3,2,3,2,3,2
+4,3,E,3,3,3,4,3,9

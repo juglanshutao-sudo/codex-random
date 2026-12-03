@@ -1,0 +1,66 @@
+{
+  "input": {
+    "operations": [
+      {
+        "op": "savepoint",
+        "name": "stage"
+      },
+      {
+        "op": "savepoint",
+        "name": "edit"
+      }
+    ]
+  },
+  "last_step_observed_before_injection": {
+    "savepoints": [
+      "stage",
+      "edit"
+    ],
+    "transaction_origin": "savepoint",
+    "can_continue_in_transaction": true
+  },
+  "injected": {
+    "savepoints": [
+      "bogus"
+    ],
+    "transaction_origin": "begin",
+    "can_continue_in_transaction": false
+  },
+  "sqlite_version": "3.53.1",
+  "differences": [
+    {
+      "step": 2,
+      "field": "can_continue_in_transaction",
+      "model": false,
+      "expected": true
+    },
+    {
+      "step": 2,
+      "field": "transaction_origin",
+      "model": "begin",
+      "expected": "savepoint"
+    }
+  ],
+  "coverage": {
+    "direct": [
+      "ok",
+      "in_transaction",
+      "parents",
+      "children"
+    ],
+    "derived": {
+      "violations": "PRAGMA foreign_key_check with child keys from SELECT",
+      "can_continue_in_transaction": "connection.in_transaction after the operation",
+      "transaction_origin": "actual false-to-true in_transaction transition and opening SQL",
+      "error": "SQLite extended error name, failed SQL, message and declared timing"
+    },
+    "input_alignment": [
+      "step",
+      "operation"
+    ],
+    "unverified": {
+      "savepoints": "SQLite has no direct API to list the stack"
+    }
+  },
+  "probes": []
+}

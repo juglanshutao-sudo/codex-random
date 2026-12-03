@@ -1,0 +1,42 @@
+{
+  "slug": "riffle-projection",
+  "title": "发完牌还剩多少次序偏差？",
+  "category": "F",
+  "user": "研究随机排列和发牌规则的概率教师。",
+  "action": "指定起始牌色串、洗牌次数、分手规则和总变差容忍度，在同一副牌上寻找整序和手牌先后过线的实例。",
+  "mechanism": "按正向 Gilbert–Shannon–Reeds 模型，在每个标号排列上用逆位置序列的下降点数得到 a=2^k 次序概率。把质量分别投影到牌色串与每手指定颜色的张数，计算相对于均匀标号排列的对应总变差。",
+  "io": "初始牌色、有限 n、轮数、按块或轮流发牌 → 各层精确有理质量、总变差、过线轮次和最偏结果。",
+  "difference": "过去的多重集排名按均匀词典次序编码；这里同一观察结果的非均匀排列权重随洗牌轮次而变。",
+  "nearby": "20261201-8e47ad13-P13 necklace-rank；20261202-3eeb2655-P01 record-stop。",
+  "difficulties": [
+    "逆洗牌的稳定标签排序和正向物理洗牌互逆，经过手牌投影后不可以交换两者。",
+    "投影后的均匀参考分布须按标号排列原像数构造，手持红牌数的不同结果并不等概率。"
+  ],
+  "uncertainty": "交替与分块发牌的过线先后依赖起始牌色次序，某些观察在零轮便已退化为常数。",
+  "test": "枚举 n≤6 的一次二元切分及保持两包内部顺序的全部交错，并以整数权重核对逐排列质量。对 n=4 手算两红两黑的单手超几何参考 1/6、4/6、1/6。",
+  "needs": "Python 标准库 itertools、math.comb、fractions；示例 n=4、6、8，报告阶乘枚举上限。",
+  "value": "用同一随机过程的不同可观测量说明混合阈值须随实际判断目标定义。",
+  "hypothesis": "在固定总变差阈值下，同样大小的两手牌只看红牌数时可以早于整副次序达到阈值；优劣随起始牌序与发牌规则变化。",
+  "baseline": "均匀排列、零轮原序和完整标号次序。",
+  "refs": [
+    {
+      "title": "Trailing the Dovetail Shuffle to its Lair",
+      "url": "https://www.stat.berkeley.edu/users/aldous/157/Papers/bayer_diaconis.pdf",
+      "comparison": "给出升段数的整副洗牌概率，作为未投影基准。"
+    },
+    {
+      "title": "Riffle shuffles of decks with repeated cards",
+      "url": "https://arxiv.org/abs/math/0503233",
+      "comparison": "重复牌与手牌随机性改变所需洗牌轮次，支持比较观测层。"
+    },
+    {
+      "title": "A Better Way to Deal the Cards",
+      "url": "https://websites.umich.edu/~mconger/monthly686-700.pdf",
+      "comparison": "比较 deal 顺序对偏差的影响，本实验用小牌精确枚举取代大牌渐近式。"
+    }
+  ],
+  "candidate_group": "numerics",
+  "slot": "P01",
+  "project_id": "20261202-cee797083aff-P01",
+  "project_path": "riffle-projection--cee797--p01"
+}

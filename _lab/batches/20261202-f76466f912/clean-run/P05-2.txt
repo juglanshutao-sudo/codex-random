@@ -1,0 +1,25 @@
+$ python -B station.py examples/missouri.json inverse 185+40
+{
+  "alignment": "MoDOT equation · extended training alignment",
+  "unit": "ft",
+  "kind": "inverse",
+  "value": "185+40",
+  "results": [
+    {
+      "status": "ambiguous",
+      "raw": "40",
+      "section": "S01",
+      "side": "interior",
+      "station": "185+40"
+    },
+    {
+      "status": "ambiguous",
+      "raw": "75.6",
+      "section": "S02",
+      "side": "interior",
+      "station": "185+40"
+    }
+  ]
+}
+
+Exit: 0

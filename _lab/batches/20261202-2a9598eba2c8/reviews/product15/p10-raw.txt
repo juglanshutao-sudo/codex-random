@@ -1,0 +1,36 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py export /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p10-external.ttml /tmp/tmp1_qe11qg/audio
+已导出 3/4 段 · /tmp/tmp1_qe11qg/audio/index.html
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py inspect /tmp/tmp1_qe11qg/audio C0003
+C0003  Cue & response
+29/8s → 5s  已导出
+/tt/body[1] [par] begin=2s
+  原点 media:0 @ 0s → 开始 2s
+  终点 5s ← children
+/tt/body[1]/div[1] [seq] dur=3s timeContainer=seq
+  原点 /tt/body[1]:begin @ 2s → 开始 2s
+  终点 5s ← /tt/body[1]/div[1] (dur→5s)
+/tt/body[1]/div[1]/p[1] [par] begin=125ms dur=3s
+  原点 /tt/body[1]/div[1]/div[1]:end @ 7/2s → 开始 29/8s
+  终点 5s ← /tt/body[1]/div[1] (dur→53/8s)
+Expected independent rational intervals: [('9/4', '11/4', 'exported'), ('5/2', '7/2', 'exported'), ('29/8', '5', 'exported'), ('21/4', '5', 'outside')]
+$ ffprobe -v error -show_entries packet=pts_time,duration_time -of csv=p=0 /tmp/tmp1_qe11qg/audio/subtitles.vtt
+2.250000,0.500000,
+2.500000,1.000000,
+3.625000,1.375000,
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py export /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p10-hidden.ttml /tmp/tmp1_qe11qg/hidden
+已导出 1/1 段 · /tmp/tmp1_qe11qg/hidden/index.html
+127.0.0.1 - - [03/Dec/2026 11:07:43] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:07:43] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 11:07:43] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 11:07:43] "GET /subtitles.vtt HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:07:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:07:44] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 11:07:44] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 11:07:44] "GET /subtitles.vtt HTTP/1.1" 200 -
+Visibility counterexample from exported VTT: WEBVTT
+
+C0001
+00:00:00.000 --> 00:00:01.000
+公开内容隐藏内容
+Chromium (1200, 800) opened C0003, downloaded byte-identical VTT; predecessor path is plain text, no link: 0
+Chromium (375, 812) opened C0003, downloaded byte-identical VTT; predecessor path is plain text, no link: 0

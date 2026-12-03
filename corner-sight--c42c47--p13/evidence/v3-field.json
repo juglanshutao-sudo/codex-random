@@ -1,0 +1,137 @@
+{
+  "three_by_three": {
+    "masks": 512,
+    "observers": 2304,
+    "policy_direction_checks": 46080
+  },
+  "benchmarks": [
+    {
+      "name": "gallery",
+      "dimensions": [
+        8,
+        6
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "counts": {
+        "both_visible": 9,
+        "open_only": 6,
+        "both_blocked": 27,
+        "walls": 6
+      },
+      "build_ms": 0.1,
+      "independent_audit_ms": 2.61,
+      "v1_two_separate_fields_ms": 0.6,
+      "floor_targets": 42,
+      "both_directions_policy_checks": 168,
+      "changed_targets": 6,
+      "mismatches": 0
+    },
+    {
+      "name": "empty-room",
+      "dimensions": [
+        16,
+        12
+      ],
+      "origin": [
+        7,
+        5
+      ],
+      "counts": {
+        "both_visible": 192,
+        "open_only": 0,
+        "both_blocked": 0,
+        "walls": 0
+      },
+      "build_ms": 0.03,
+      "independent_audit_ms": 0.25,
+      "v1_two_separate_fields_ms": 3.87,
+      "floor_targets": 192,
+      "both_directions_policy_checks": 768,
+      "changed_targets": 0,
+      "mismatches": 0
+    },
+    {
+      "name": "libtcod-1.24.0",
+      "dimensions": [
+        46,
+        20
+      ],
+      "origin": [
+        28,
+        8
+      ],
+      "counts": {
+        "both_visible": 22,
+        "open_only": 5,
+        "both_blocked": 307,
+        "walls": 586
+      },
+      "build_ms": 0.78,
+      "independent_audit_ms": 165.96,
+      "v1_two_separate_fields_ms": 4.1,
+      "floor_targets": 334,
+      "both_directions_policy_checks": 1336,
+      "changed_targets": 5,
+      "mismatches": 0
+    },
+    {
+      "name": "four-pillars",
+      "dimensions": [
+        128,
+        96
+      ],
+      "origin": [
+        64,
+        48
+      ],
+      "counts": {
+        "both_visible": 8434,
+        "open_only": 95,
+        "both_blocked": 3755,
+        "walls": 4
+      },
+      "build_ms": 91.6,
+      "independent_audit_ms": 281.86,
+      "v1_two_separate_fields_ms": 1394.07,
+      "floor_targets": 12284,
+      "both_directions_policy_checks": 49136,
+      "changed_targets": 95,
+      "mismatches": 0
+    },
+    {
+      "name": "enclosed-room",
+      "dimensions": [
+        7,
+        5
+      ],
+      "origin": [
+        3,
+        2
+      ],
+      "counts": {
+        "both_visible": 15,
+        "open_only": 0,
+        "both_blocked": 0,
+        "walls": 20
+      },
+      "build_ms": 0.53,
+      "independent_audit_ms": 0.69,
+      "v1_two_separate_fields_ms": 0.13,
+      "floor_targets": 15,
+      "both_directions_policy_checks": 60,
+      "changed_targets": 0,
+      "mismatches": 0
+    }
+  ],
+  "cli": {
+    "zero_change": "观察格 (7,5)  均可见 192  仅开方格可见 0  均受阻 0  墙 0",
+    "reopen": "{\n  \"floor_targets\": 192,\n  \"both_directions_policy_checks\": 768,\n  \"changed_targets\": 0,\n  \"mismatches\": 0\n}",
+    "refuse_overwrite": "观察格 (7,5)  均可见 192  仅开方格可见 0  均受阻 0  墙 0\n错误：[Errno 17] File exists: '$OUT/field.json'",
+    "outside": "错误：--from [-1, 0] 越界",
+    "wall": "错误：--from [3, 0] 位于墙格",
+    "tampered": "校验失败：rows 与独立有理数裁剪不一致"
+  }
+}

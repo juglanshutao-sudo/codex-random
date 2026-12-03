@@ -1,0 +1,121 @@
+{
+  "strong_star": "容许角差 ±1°，保留 1 / 2 个候选。",
+  "equator": "容许角差 ±1°，保留 2 / 2 个候选。",
+  "weak_and_wrong_reading": "E=46°, ±2° retains both; E=88°, ±2° retains neither",
+  "touch": "一个交点",
+  "miss": "没有交点",
+  "same": "等高圈重合",
+  "opposite": "等高圈重合",
+  "near": "数值难分",
+  "date": "两个交点",
+  "v2_tangent": [
+    {
+      "b_h": 0.15999999999999998,
+      "swapped": false,
+      "state": "两个交点",
+      "csv_rows": 6,
+      "AB_residuals": [
+        2.7755575615628914e-17,
+        2.7755575615628914e-17,
+        2.7755575615628914e-17,
+        2.7755575615628914e-17
+      ]
+    },
+    {
+      "b_h": 0.15999999999999998,
+      "swapped": true,
+      "state": "两个交点",
+      "csv_rows": 6,
+      "AB_residuals": [
+        2.7755575615628914e-17,
+        2.7755575615628914e-17,
+        2.7755575615628914e-17,
+        2.7755575615628914e-17
+      ]
+    },
+    {
+      "b_h": 0.16,
+      "swapped": false,
+      "state": "一个交点",
+      "csv_rows": 3,
+      "AB_residuals": [
+        2.7755575615628914e-17,
+        -2.7755575615628914e-17
+      ]
+    },
+    {
+      "b_h": 0.16,
+      "swapped": true,
+      "state": "一个交点",
+      "csv_rows": 3,
+      "AB_residuals": [
+        0.0,
+        2.7755575615628914e-17
+      ]
+    },
+    {
+      "b_h": 0.16000000000000003,
+      "swapped": false,
+      "state": "没有交点",
+      "csv_rows": 0,
+      "AB_residuals": []
+    },
+    {
+      "b_h": 0.16000000000000003,
+      "swapped": true,
+      "state": "没有交点",
+      "csv_rows": 0,
+      "AB_residuals": []
+    }
+  ],
+  "v3_planning": {
+    "E_half_degree": "disjoint by 1 degree",
+    "E_one_degree": "shared 45 degree endpoint",
+    "E_two_degrees": "overlap [44,46], shared 45 accepts both",
+    "C_at_30": "endpoint, no guaranteed cards",
+    "reopened_choice": "E, 45, +/-2",
+    "exported_third_rows": [
+      {
+        "candidate": "甲",
+        "lat_deg": "45.00000000000001",
+        "lon_deg": "45",
+        "star": "E",
+        "star_lat_deg": "1",
+        "star_lon_deg": "45",
+        "observed_deg": "45",
+        "predicted_deg": "45.99999999999999",
+        "residual_pred_minus_obs_deg": "0.9999999999999929",
+        "third_tolerance_deg": "2",
+        "third_inside": "true",
+        "possible_reading_min_deg": "43.99999999999999",
+        "possible_reading_max_deg": "47.99999999999999",
+        "two_site_band_relation": "overlap"
+      },
+      {
+        "candidate": "乙",
+        "lat_deg": "-45.00000000000001",
+        "lon_deg": "45",
+        "star": "E",
+        "star_lat_deg": "1",
+        "star_lon_deg": "45",
+        "observed_deg": "45",
+        "predicted_deg": "44",
+        "residual_pred_minus_obs_deg": "-1",
+        "third_tolerance_deg": "2",
+        "third_inside": "true",
+        "possible_reading_min_deg": "42",
+        "possible_reading_max_deg": "46",
+        "two_site_band_relation": "overlap"
+      }
+    ]
+  },
+  "chromium": "156.0.8078.79",
+  "desktop": "1440×1000",
+  "mobile": "390×844",
+  "csv_rows": 6,
+  "saved_version": 1,
+  "console_errors": [],
+  "recovery": "invalid JSON schema and out-of-range latitude retained valid state",
+  "view": "real drag, arrow key and reset",
+  "mobile_flow": "changed third star and filtered both"
+}

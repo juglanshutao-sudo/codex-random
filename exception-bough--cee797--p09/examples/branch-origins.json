@@ -1,0 +1,77 @@
+{
+  "tree": {
+    "group": "batch",
+    "children": [
+      {
+        "id": "a",
+        "type": "ValueError",
+        "message": "same"
+      },
+      {
+        "group": "peer",
+        "children": [
+          {
+            "id": "b",
+            "type": "KeyError",
+            "message": "same"
+          },
+          {
+            "group": "inner",
+            "children": [
+              {
+                "id": "c",
+                "type": "ValueError",
+                "message": "same"
+              },
+              {
+                "id": "d",
+                "type": "TypeError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "type": "OSError",
+        "message": "same"
+      }
+    ]
+  },
+  "handlers": [
+    {
+      "id": "translate",
+      "types": [
+        "ValueError"
+      ],
+      "action": "raise_new",
+      "exception": {
+        "id": "replacement",
+        "type": "RuntimeError",
+        "message": "two validation tasks failed"
+      }
+    },
+    {
+      "id": "explicit",
+      "types": [
+        "LookupError"
+      ],
+      "action": "raise_matched"
+    },
+    {
+      "id": "bare",
+      "types": [
+        "OSError"
+      ],
+      "action": "reraise"
+    },
+    {
+      "id": "sibling",
+      "types": [
+        "RuntimeError"
+      ],
+      "action": "swallow"
+    }
+  ]
+}

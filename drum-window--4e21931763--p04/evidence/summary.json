@@ -1,0 +1,1688 @@
+{
+  "counterflow": {
+    "training": "train",
+    "placements": 2520,
+    "ties": 21,
+    "tie_ranges": {
+      "train": [
+        52,
+        52
+      ],
+      "holdout": [
+        308,
+        308
+      ]
+    },
+    "floors": {
+      "train": 52,
+      "holdout": 52
+    },
+    "minimax": {
+      "paths": [
+        "reverse",
+        "forward"
+      ],
+      "pure_floors": [
+        2,
+        2
+      ],
+      "worst_regret": 16,
+      "primary_ties": 1386,
+      "secondary_ties": 1386,
+      "selected_waits": [
+        18,
+        18
+      ],
+      "selected_regrets": [
+        16,
+        16
+      ],
+      "primary_patterns": [
+        {
+          "waits": [
+            18,
+            18
+          ],
+          "count": 1386
+        }
+      ],
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 5,
+        "E": 4,
+        "F": 3
+      }
+    },
+    "path_waits": {
+      "source": [
+        34,
+        2
+      ],
+      "greedy": [
+        2,
+        34
+      ],
+      "exact": [
+        2,
+        34
+      ],
+      "robust": [
+        18,
+        18
+      ]
+    },
+    "mix_scan": [
+      {
+        "counts": [
+          0,
+          10
+        ],
+        "floor": 20,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 5
+        },
+        "waits": [
+          34,
+          2
+        ]
+      },
+      {
+        "counts": [
+          1,
+          9
+        ],
+        "floor": 52,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 5
+        },
+        "waits": [
+          34,
+          2
+        ]
+      },
+      {
+        "counts": [
+          2,
+          8
+        ],
+        "floor": 84,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 5
+        },
+        "waits": [
+          34,
+          2
+        ]
+      },
+      {
+        "counts": [
+          3,
+          7
+        ],
+        "floor": 116,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 5
+        },
+        "waits": [
+          34,
+          2
+        ]
+      },
+      {
+        "counts": [
+          4,
+          6
+        ],
+        "floor": 148,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 5
+        },
+        "waits": [
+          34,
+          2
+        ]
+      },
+      {
+        "counts": [
+          5,
+          5
+        ],
+        "floor": 180,
+        "ties": 2520,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 4,
+          "F": 5
+        },
+        "waits": [
+          34,
+          2
+        ]
+      },
+      {
+        "counts": [
+          6,
+          4
+        ],
+        "floor": 148,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 5,
+          "C": 4,
+          "D": 3,
+          "E": 2,
+          "F": 1
+        },
+        "waits": [
+          2,
+          34
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3
+        ],
+        "floor": 116,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 5,
+          "C": 4,
+          "D": 3,
+          "E": 2,
+          "F": 1
+        },
+        "waits": [
+          2,
+          34
+        ]
+      },
+      {
+        "counts": [
+          8,
+          2
+        ],
+        "floor": 84,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 5,
+          "C": 4,
+          "D": 3,
+          "E": 2,
+          "F": 1
+        },
+        "waits": [
+          2,
+          34
+        ]
+      },
+      {
+        "counts": [
+          9,
+          1
+        ],
+        "floor": 52,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 5,
+          "C": 4,
+          "D": 3,
+          "E": 2,
+          "F": 1
+        },
+        "waits": [
+          2,
+          34
+        ]
+      },
+      {
+        "counts": [
+          10,
+          0
+        ],
+        "floor": 20,
+        "ties": 21,
+        "layout": {
+          "A": 0,
+          "B": 5,
+          "C": 4,
+          "D": 3,
+          "E": 2,
+          "F": 1
+        },
+        "waits": [
+          2,
+          34
+        ]
+      }
+    ],
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "greedy": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "exact": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "robust": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 5,
+        "E": 4,
+        "F": 3
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 308,
+          "edges": 60,
+          "active": 60,
+          "ticks": 368,
+          "cycles": 10,
+          "wait_per_edge": 5.133333333333334,
+          "turns_per_cycle": 4.6,
+          "gap": 256
+        },
+        "greedy": {
+          "wait": 52,
+          "edges": 60,
+          "active": 60,
+          "ticks": 112,
+          "cycles": 10,
+          "wait_per_edge": 0.8666666666666667,
+          "turns_per_cycle": 1.4,
+          "gap": 0
+        },
+        "exact": {
+          "wait": 52,
+          "edges": 60,
+          "active": 60,
+          "ticks": 112,
+          "cycles": 10,
+          "wait_per_edge": 0.8666666666666667,
+          "turns_per_cycle": 1.4,
+          "gap": 0
+        },
+        "robust": {
+          "wait": 180,
+          "edges": 60,
+          "active": 60,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 3.0,
+          "turns_per_cycle": 3.0,
+          "gap": 128
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 52,
+          "edges": 60,
+          "active": 60,
+          "ticks": 112,
+          "cycles": 10,
+          "wait_per_edge": 0.8666666666666667,
+          "turns_per_cycle": 1.4,
+          "gap": 0
+        },
+        "greedy": {
+          "wait": 308,
+          "edges": 60,
+          "active": 60,
+          "ticks": 368,
+          "cycles": 10,
+          "wait_per_edge": 5.133333333333334,
+          "turns_per_cycle": 4.6,
+          "gap": 256
+        },
+        "exact": {
+          "wait": 308,
+          "edges": 60,
+          "active": 60,
+          "ticks": 368,
+          "cycles": 10,
+          "wait_per_edge": 5.133333333333334,
+          "turns_per_cycle": 4.6,
+          "gap": 256
+        },
+        "robust": {
+          "wait": 180,
+          "edges": 60,
+          "active": 60,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 3.0,
+          "turns_per_cycle": 3.0,
+          "gap": 128
+        }
+      }
+    },
+    "verified_traces": 5040
+  },
+  "fork": {
+    "training": "train",
+    "placements": 5040,
+    "ties": 274,
+    "tie_ranges": {
+      "train": [
+        70,
+        70
+      ],
+      "holdout": [
+        70,
+        70
+      ]
+    },
+    "floors": {
+      "train": 70,
+      "holdout": 70
+    },
+    "minimax": {
+      "paths": [
+        "left",
+        "right"
+      ],
+      "pure_floors": [
+        7,
+        7
+      ],
+      "worst_regret": 0,
+      "primary_ties": 274,
+      "secondary_ties": 274,
+      "selected_waits": [
+        7,
+        7
+      ],
+      "selected_regrets": [
+        0,
+        0
+      ],
+      "primary_patterns": [
+        {
+          "waits": [
+            7,
+            7
+          ],
+          "count": 274
+        }
+      ],
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 7
+      }
+    },
+    "path_waits": {
+      "source": [
+        15,
+        15
+      ],
+      "greedy": [
+        7,
+        15
+      ],
+      "exact": [
+        7,
+        7
+      ],
+      "robust": [
+        7,
+        7
+      ]
+    },
+    "mix_scan": [
+      {
+        "counts": [
+          0,
+          10
+        ],
+        "floor": 70,
+        "ties": 732,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          1,
+          9
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          2,
+          8
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          3,
+          7
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          4,
+          6
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          5,
+          5
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          6,
+          4
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          8,
+          2
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          9,
+          1
+        ],
+        "floor": 70,
+        "ties": 274,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      },
+      {
+        "counts": [
+          10,
+          0
+        ],
+        "floor": 70,
+        "ties": 756,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 7
+        },
+        "waits": [
+          7,
+          7
+        ]
+      }
+    ],
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5,
+        "G": 6
+      },
+      "greedy": {
+        "A": 0,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 6,
+        "F": 5,
+        "G": 1
+      },
+      "exact": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 7
+      },
+      "robust": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 7
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 150,
+          "edges": 50,
+          "active": 90,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 3.0,
+          "turns_per_cycle": 3.0,
+          "gap": 80
+        },
+        "greedy": {
+          "wait": 86,
+          "edges": 50,
+          "active": 90,
+          "ticks": 176,
+          "cycles": 10,
+          "wait_per_edge": 1.72,
+          "turns_per_cycle": 2.2,
+          "gap": 16
+        },
+        "exact": {
+          "wait": 70,
+          "edges": 50,
+          "active": 90,
+          "ticks": 160,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.0,
+          "gap": 0
+        },
+        "robust": {
+          "wait": 70,
+          "edges": 50,
+          "active": 90,
+          "ticks": 160,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.0,
+          "gap": 0
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 150,
+          "edges": 50,
+          "active": 90,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 3.0,
+          "turns_per_cycle": 3.0,
+          "gap": 80
+        },
+        "greedy": {
+          "wait": 134,
+          "edges": 50,
+          "active": 90,
+          "ticks": 224,
+          "cycles": 10,
+          "wait_per_edge": 2.68,
+          "turns_per_cycle": 2.8,
+          "gap": 64
+        },
+        "exact": {
+          "wait": 70,
+          "edges": 50,
+          "active": 90,
+          "ticks": 160,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.0,
+          "gap": 0
+        },
+        "robust": {
+          "wait": 70,
+          "edges": 50,
+          "active": 90,
+          "ticks": 160,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.0,
+          "gap": 0
+        }
+      }
+    },
+    "verified_traces": 10080
+  },
+  "full": {
+    "training": "train",
+    "placements": 5040,
+    "ties": 2,
+    "tie_ranges": {
+      "train": [
+        54,
+        54
+      ],
+      "holdout": [
+        36,
+        36
+      ]
+    },
+    "floors": {
+      "train": 54,
+      "holdout": 36
+    },
+    "minimax": {
+      "paths": [
+        "odd",
+        "even"
+      ],
+      "pure_floors": [
+        1,
+        0
+      ],
+      "worst_regret": 8,
+      "primary_ties": 319,
+      "secondary_ties": 2,
+      "selected_waits": [
+        9,
+        0
+      ],
+      "selected_regrets": [
+        8,
+        0
+      ],
+      "primary_patterns": [
+        {
+          "waits": [
+            9,
+            0
+          ],
+          "count": 2
+        },
+        {
+          "waits": [
+            9,
+            8
+          ],
+          "count": 317
+        }
+      ],
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 6,
+        "H": 7
+      }
+    },
+    "path_waits": {
+      "source": [
+        9,
+        8
+      ],
+      "greedy": [
+        1,
+        16
+      ],
+      "exact": [
+        9,
+        0
+      ],
+      "robust": [
+        9,
+        0
+      ]
+    },
+    "mix_scan": [
+      {
+        "counts": [
+          0,
+          10
+        ],
+        "floor": 0,
+        "ties": 6,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          1,
+          9
+        ],
+        "floor": 9,
+        "ties": 2,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          2,
+          8
+        ],
+        "floor": 18,
+        "ties": 2,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          3,
+          7
+        ],
+        "floor": 27,
+        "ties": 2,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          4,
+          6
+        ],
+        "floor": 36,
+        "ties": 2,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          5,
+          5
+        ],
+        "floor": 45,
+        "ties": 2,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          6,
+          4
+        ],
+        "floor": 54,
+        "ties": 2,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2,
+          "D": 3,
+          "E": 5,
+          "F": 4,
+          "G": 6,
+          "H": 7
+        },
+        "waits": [
+          9,
+          0
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3
+        ],
+        "floor": 55,
+        "ties": 6,
+        "layout": {
+          "A": 0,
+          "B": 4,
+          "C": 1,
+          "D": 5,
+          "E": 2,
+          "F": 6,
+          "G": 3,
+          "H": 7
+        },
+        "waits": [
+          1,
+          16
+        ]
+      },
+      {
+        "counts": [
+          8,
+          2
+        ],
+        "floor": 40,
+        "ties": 6,
+        "layout": {
+          "A": 0,
+          "B": 4,
+          "C": 1,
+          "D": 5,
+          "E": 2,
+          "F": 6,
+          "G": 3,
+          "H": 7
+        },
+        "waits": [
+          1,
+          16
+        ]
+      },
+      {
+        "counts": [
+          9,
+          1
+        ],
+        "floor": 25,
+        "ties": 6,
+        "layout": {
+          "A": 0,
+          "B": 4,
+          "C": 1,
+          "D": 5,
+          "E": 2,
+          "F": 6,
+          "G": 3,
+          "H": 7
+        },
+        "waits": [
+          1,
+          16
+        ]
+      },
+      {
+        "counts": [
+          10,
+          0
+        ],
+        "floor": 10,
+        "ties": 6,
+        "layout": {
+          "A": 0,
+          "B": 4,
+          "C": 1,
+          "D": 5,
+          "E": 2,
+          "F": 6,
+          "G": 3,
+          "H": 7
+        },
+        "waits": [
+          1,
+          16
+        ]
+      }
+    ],
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5,
+        "G": 6,
+        "H": 7
+      },
+      "greedy": {
+        "A": 0,
+        "B": 4,
+        "C": 1,
+        "D": 6,
+        "E": 2,
+        "F": 5,
+        "G": 3,
+        "H": 7
+      },
+      "exact": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 6,
+        "H": 7
+      },
+      "robust": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 5,
+        "F": 4,
+        "G": 6,
+        "H": 7
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 86,
+          "edges": 50,
+          "active": 154,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 1.72,
+          "turns_per_cycle": 3.0,
+          "gap": 32
+        },
+        "greedy": {
+          "wait": 70,
+          "edges": 50,
+          "active": 154,
+          "ticks": 224,
+          "cycles": 10,
+          "wait_per_edge": 1.4,
+          "turns_per_cycle": 2.8,
+          "gap": 16
+        },
+        "exact": {
+          "wait": 54,
+          "edges": 50,
+          "active": 154,
+          "ticks": 208,
+          "cycles": 10,
+          "wait_per_edge": 1.08,
+          "turns_per_cycle": 2.6,
+          "gap": 0
+        },
+        "robust": {
+          "wait": 54,
+          "edges": 50,
+          "active": 154,
+          "ticks": 208,
+          "cycles": 10,
+          "wait_per_edge": 1.08,
+          "turns_per_cycle": 2.6,
+          "gap": 0
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 84,
+          "edges": 50,
+          "active": 156,
+          "ticks": 240,
+          "cycles": 10,
+          "wait_per_edge": 1.68,
+          "turns_per_cycle": 3.0,
+          "gap": 48
+        },
+        "greedy": {
+          "wait": 100,
+          "edges": 50,
+          "active": 156,
+          "ticks": 256,
+          "cycles": 10,
+          "wait_per_edge": 2.0,
+          "turns_per_cycle": 3.2,
+          "gap": 64
+        },
+        "exact": {
+          "wait": 36,
+          "edges": 50,
+          "active": 156,
+          "ticks": 192,
+          "cycles": 10,
+          "wait_per_edge": 0.72,
+          "turns_per_cycle": 2.4,
+          "gap": 0
+        },
+        "robust": {
+          "wait": 36,
+          "edges": 50,
+          "active": 156,
+          "ticks": 192,
+          "cycles": 10,
+          "wait_per_edge": 0.72,
+          "turns_per_cycle": 2.4,
+          "gap": 0
+        }
+      }
+    },
+    "verified_traces": 10080
+  },
+  "balanced": {
+    "training": "train",
+    "placements": 6,
+    "ties": 6,
+    "tie_ranges": {
+      "train": [
+        6,
+        6
+      ],
+      "holdout": [
+        14,
+        46
+      ]
+    },
+    "floors": {
+      "train": 6,
+      "holdout": 14
+    },
+    "minimax": {
+      "paths": [
+        "cw",
+        "ccw"
+      ],
+      "pure_floors": [
+        1,
+        1
+      ],
+      "worst_regret": 4,
+      "primary_ties": 6,
+      "secondary_ties": 6,
+      "selected_waits": [
+        1,
+        5
+      ],
+      "selected_regrets": [
+        0,
+        4
+      ],
+      "primary_patterns": [
+        {
+          "waits": [
+            1,
+            5
+          ],
+          "count": 3
+        },
+        {
+          "waits": [
+            5,
+            1
+          ],
+          "count": 3
+        }
+      ],
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      }
+    },
+    "path_waits": {
+      "source": [
+        1,
+        5
+      ],
+      "greedy": [
+        1,
+        5
+      ],
+      "exact": [
+        1,
+        5
+      ],
+      "robust": [
+        1,
+        5
+      ]
+    },
+    "mix_scan": [
+      {
+        "counts": [
+          0,
+          10
+        ],
+        "floor": 10,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "waits": [
+          5,
+          1
+        ]
+      },
+      {
+        "counts": [
+          1,
+          9
+        ],
+        "floor": 14,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "waits": [
+          5,
+          1
+        ]
+      },
+      {
+        "counts": [
+          2,
+          8
+        ],
+        "floor": 18,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "waits": [
+          5,
+          1
+        ]
+      },
+      {
+        "counts": [
+          3,
+          7
+        ],
+        "floor": 22,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "waits": [
+          5,
+          1
+        ]
+      },
+      {
+        "counts": [
+          4,
+          6
+        ],
+        "floor": 26,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 2,
+          "C": 1
+        },
+        "waits": [
+          5,
+          1
+        ]
+      },
+      {
+        "counts": [
+          5,
+          5
+        ],
+        "floor": 30,
+        "ties": 6,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "waits": [
+          1,
+          5
+        ]
+      },
+      {
+        "counts": [
+          6,
+          4
+        ],
+        "floor": 26,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "waits": [
+          1,
+          5
+        ]
+      },
+      {
+        "counts": [
+          7,
+          3
+        ],
+        "floor": 22,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "waits": [
+          1,
+          5
+        ]
+      },
+      {
+        "counts": [
+          8,
+          2
+        ],
+        "floor": 18,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "waits": [
+          1,
+          5
+        ]
+      },
+      {
+        "counts": [
+          9,
+          1
+        ],
+        "floor": 14,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "waits": [
+          1,
+          5
+        ]
+      },
+      {
+        "counts": [
+          10,
+          0
+        ],
+        "floor": 10,
+        "ties": 3,
+        "layout": {
+          "A": 0,
+          "B": 1,
+          "C": 2
+        },
+        "waits": [
+          1,
+          5
+        ]
+      }
+    ],
+    "layouts": {
+      "source": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      },
+      "greedy": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      },
+      "exact": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      },
+      "robust": {
+        "A": 0,
+        "B": 1,
+        "C": 2
+      }
+    },
+    "profiles": {
+      "train": {
+        "source": {
+          "wait": 6,
+          "edges": 6,
+          "active": 6,
+          "ticks": 12,
+          "cycles": 2,
+          "wait_per_edge": 1.0,
+          "turns_per_cycle": 1.5,
+          "gap": 0
+        },
+        "greedy": {
+          "wait": 6,
+          "edges": 6,
+          "active": 6,
+          "ticks": 12,
+          "cycles": 2,
+          "wait_per_edge": 1.0,
+          "turns_per_cycle": 1.5,
+          "gap": 0
+        },
+        "exact": {
+          "wait": 6,
+          "edges": 6,
+          "active": 6,
+          "ticks": 12,
+          "cycles": 2,
+          "wait_per_edge": 1.0,
+          "turns_per_cycle": 1.5,
+          "gap": 0
+        },
+        "robust": {
+          "wait": 6,
+          "edges": 6,
+          "active": 6,
+          "ticks": 12,
+          "cycles": 2,
+          "wait_per_edge": 1.0,
+          "turns_per_cycle": 1.5,
+          "gap": 0
+        }
+      },
+      "holdout": {
+        "source": {
+          "wait": 46,
+          "edges": 30,
+          "active": 30,
+          "ticks": 76,
+          "cycles": 10,
+          "wait_per_edge": 1.5333333333333334,
+          "turns_per_cycle": 1.9,
+          "gap": 32
+        },
+        "greedy": {
+          "wait": 46,
+          "edges": 30,
+          "active": 30,
+          "ticks": 76,
+          "cycles": 10,
+          "wait_per_edge": 1.5333333333333334,
+          "turns_per_cycle": 1.9,
+          "gap": 32
+        },
+        "exact": {
+          "wait": 46,
+          "edges": 30,
+          "active": 30,
+          "ticks": 76,
+          "cycles": 10,
+          "wait_per_edge": 1.5333333333333334,
+          "turns_per_cycle": 1.9,
+          "gap": 32
+        },
+        "robust": {
+          "wait": 46,
+          "edges": 30,
+          "active": 30,
+          "ticks": 76,
+          "cycles": 10,
+          "wait_per_edge": 1.5333333333333334,
+          "turns_per_cycle": 1.9,
+          "gap": 32
+        }
+      }
+    },
+    "verified_traces": 12
+  }
+}

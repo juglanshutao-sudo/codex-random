@@ -1,0 +1,14 @@
+PASS same / reversal / reset with retained geometry / neutral / rebuild / actors exchanged / degenerate / projected order / validation / round trip
+V2: near-axis 0.1m; x = -5368.89 6008.89 ; 机位距离 A→B 轴不超过 0.12 米。 A 左 · B 右 · A、B 头部中心在画外 — same on paper.
+V3: crossing → neutral → rebuild; actual collinear, front-facing and back-facing subjects, 2s retained by exported HTML; diagonal, vertical, too-close and no-room fixtures PASS.
+Chromium 156.0.8078.79
+V2 Chromium near-axis fixture: 机位距离 A→B 轴不超过 0.12 米。 轴上 A 左 · B 右 · A、B 头部中心在画外 ; HTML includes the same evidence; mobile directed axis key present.
+V3 1440×1000 desktop compare → insert actual shot → neutral → rebuild PASS.
+V3 390×844 touchscreen compare → insert actual shot → neutral → rebuild PASS.
+near-axis: 轴上机位 机位距离 A→B 轴不超过 0.12 米。 轴上 A 左 · B 右 · A、B 头部中心在画外
+rename after Escape: 已保存
+paper: ['01\u3000近轴见证', '＋', '10 × 6.4 m', '1 m', 'A', 'B', 'C', '', '3 秒 · 32 mm · A 左 · B 右 · A、B 头部中心在画外 · 轴上', '', '视线\u3000A 朝向镜头 · B 朝向镜头', '', '轴上机位\u3000机位距离 A→B 轴不超过 0.12 米。', '', '午后 & 雨']
+diagonal bridge {'x': 74.10789265895446, 'y': 53.52199842080539} cross product 1.1368683772161603e-13 length 2 s; both original shots retained; printed and imported three shots
+no-room rejection: 动作轴两端可用距离都不足 0.8 米。向舞台内侧移动演员后再试。
+page errors []
+A4 sample PDF pages=2, extracted 4/4 expected shot titles

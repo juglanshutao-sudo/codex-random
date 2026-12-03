@@ -1,0 +1,11 @@
+{
+  "edition": "R01",
+  "passages": 3,
+  "sample_hz": 96,
+  "phase_proofs_deg": [-45, 0, 45],
+  "movements": [
+    {"name": "Sway", "frequency_hz": [0.54, 0.5508], "amplitude": [1.0, 0.73], "phase_deg": [8, 50], "decay_per_s": 0.0125, "mode_angle_deg": -32, "duration_s": 54, "nominal_cycles": [1, 1]},
+    {"name": "Braid", "frequency_hz": [0.46, 0.696], "amplitude": [0.91, 0.74], "phase_deg": [28, -10], "decay_per_s": 0.012, "mode_angle_deg": 26, "duration_s": 48, "nominal_cycles": [2, 3]},
+    {"name": "Ravel", "frequency_hz": [0.42, 0.565], "amplitude": [0.97, 0.72], "phase_deg": [-25, 36], "decay_per_s": 0.012, "mode_angle_deg": -19, "duration_s": 54, "nominal_cycles": [3, 4]}
+  ]
+}

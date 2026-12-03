@@ -1,0 +1,118 @@
+评审乙 /root/review_b，批次 20261202-09cc1fc359
+冻结树 a4a7f93f751611d769df1bda2d922243cfd2aa5e:macrostate-memory--09cc1f--p02
+导出命令 git archive --prefix=macrostate-memory--09cc1f--p02/ -o <导出目录>/macrostate-memory--09cc1f--p02.tar a4a7f93f751611d769df1bda2d922243cfd2aa5e:macrostate-memory--09cc1f--p02
+运行路径 /tmp/09-rev-b-final/macrostate-memory--09cc1f--p02
+Python 3.12.14；P02/P11 NumPy 2.3.5；P04 以 PYTHONPATH=/tmp/p04-networkx-3.4.2.whl 指定 NetworkX 3.4.2。
+
+项目命令及其实际输出
+$ bash /tmp/09-rev-b/reproduce-b.sh 02 /tmp/09-rev-b-final
+$ python --version
+Python 3.12.14
+$ python -B check_v0.py
+[
+  {
+    "mix": 0.05,
+    "contrast": 0,
+    "balance": 0.5,
+    "initial": "stationary",
+    "max_error": 5.551115123125783e-17,
+    "cmi": 1.225382676729789e-33
+  },
+  {
+    "mix": 0.05,
+    "contrast": 0,
+    "balance": 0.5,
+    "initial": "point",
+    "max_error": 1.1102230246251565e-16,
+    "cmi": 7.652958013165933e-40
+  },
+  {
+    "mix": 0.05,
+    "contrast": 0.9,
+    "balance": 0.5,
+    "initial": "stationary",
+    "max_error": 5.551115123125783e-17,
+    "cmi": 0.02173947425592805
+  },
+  {
+    "mix": 0.05,
+    "contrast": 0.9,
+    "balance": 0.5,
+    "initial": "point",
+    "max_error": 6.938893903907228e-18,
+    "cmi": 0.0
+  },
+  {
+    "mix": 0.4,
+    "contrast": 0.45,
+    "balance": 0.2,
+    "initial": "stationary",
+    "max_error": 6.938893903907228e-18,
+    "cmi": 5.906862590374904e-05
+  },
+  {
+    "mix": 0.4,
+    "contrast": 0.45,
+    "balance": 0.2,
+    "initial": "point",
+    "max_error": 3.469446951953614e-18,
+    "cmi": 9.54684923534046e-41
+  }
+]
+$ python -B verify.py
+test_all_recorded_first_and_second_order_scores (__main__.Archive.test_all_recorded_first_and_second_order_scores) ... ok
+test_cli_custom_and_error (__main__.Mechanisms.test_cli_custom_and_error) ... ok
+test_filter_vs_complete_path_enumeration (__main__.Mechanisms.test_filter_vs_complete_path_enumeration) ... ok
+test_invalid_inputs (__main__.Mechanisms.test_invalid_inputs) ... ok
+test_stationary_mass_below_output_range (__main__.Mechanisms.test_stationary_mass_below_output_range) ... ok
+test_training_prefix_and_independent_test (__main__.Mechanisms.test_training_prefix_and_independent_test) ... ok
+test_transient_groups_and_sparse_chain (__main__.Mechanisms.test_transient_groups_and_sparse_chain) ... ok
+test_weak_bridge_stationary_and_conditional_information (__main__.Mechanisms.test_weak_bridge_stationary_and_conditional_information) ... ok
+test_xor_false_negative_and_third_lag (__main__.Mechanisms.test_xor_false_negative_and_third_lag) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.191s
+
+OK
+$ python -B study.py suite --out independent-rerun
+1728 paired rows, 108 cells, H1 witnesses=1, H2 witnesses=6, control error=5.83e-34
+$ python -B /workspace/lab-09cc1fc359/_lab/batches/20261202-09cc1fc359/reviews/P02/b-probe.py
+recomputed pairs: 1728 maximum loss difference: 2.220446049250313e-16
+exactly row-stochastic, irreducible dyadic matrix: [[0.5, 0.4999999999999999, 1.1102230246251565e-16, 0], [0.25, 0.75, 0, 0], [1.1102230246251565e-16, 0, 0.125, 0.8749999999999999], [0, 0, 0.25, 0.75]]
+unique stationary solution verified in rational arithmetic: [0.13333333333333336, 0.26666666666666666, 0.13333333333333336, 0.4666666666666667]
+study.py run exit: 0
+reported stationary: [0.13333333333333336, 0.26666666666666666, 0.13333333333333336, 0.4666666666666667] positive groups: [True, True]
+maximum absolute stationary component error: 0.0
+original probe exit 0
+$ python -B chain_checks.py near -> b-near.json
+$ python -B chain_checks.py xor -> b-xor.json
+
+独立核验脚本（在导出项目目录执行）
+from fractions import Fraction as Q
+from itertools import product
+from pathlib import Path
+import json, math
+for derived,saved in [('b-near.json','evidence/v2-near-reducible.json'),('b-xor.json','evidence/v3-xor.json')]:
+    print(derived,'saved JSON matches',json.load(open(derived))==json.load(open(saved)))
+    assert json.load(open(derived))==json.load(open(saved))
+case=json.load(open('examples/noisy-xor.json'))
+p=[[Q(str(v)) for v in row] for row in case['matrix']]
+g=case['groups']
+rows=json.load(open('b-xor.json'))['diagnostics']
+for lag in [1,2,3]:
+    table=[[Q(0),Q(0)] for _ in range(2)]
+    for seq in product(range(4),repeat=lag+1):
+        weight=Q(1,4)*math.prod(p[a][b] for a,b in zip(seq,seq[1:]))
+        table[g[seq[0]]][g[seq[-1]]]+=2*weight
+    result=rows['lag1'] if lag==1 else rows['lag2'] if lag==2 else next(x['direct'] for x in rows['lag_scan'] if x['lag']==3)
+    assert max(abs(float(table[i][j])-result[i][j]) for i,j in product(range(2),repeat=2))<1e-14
+    print('independent path enumeration lag',lag, [list(map(str,x)) for x in table])
+print('CMI:',rows['cmi'],'exhaustive binary conditional entropy difference:',math.log(2)+.2*math.log(.2)+.8*math.log(.8))
+
+实测输出
+b-near.json saved JSON matches True
+b-xor.json saved JSON matches True
+independent path enumeration lag 1 [['1/2', '1/2'], ['1/2', '1/2']]
+independent path enumeration lag 2 [['1/2', '1/2'], ['1/2', '1/2']]
+independent path enumeration lag 3 [['17/25', '8/25'], ['8/25', '17/25']]
+CMI: 0.19274475702175745 exhaustive binary conditional entropy difference: 0.19274475702175742

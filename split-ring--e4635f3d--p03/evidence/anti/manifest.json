@@ -1,0 +1,47 @@
+{
+  "config": {
+    "sizes": [
+      128
+    ],
+    "doses": [
+      100
+    ],
+    "amplitudes": [
+      0.22
+    ],
+    "cutoff_fraction": 0.2,
+    "stripe_frequency": 0.375,
+    "shifts": [
+      4,
+      8
+    ],
+    "trials": 12,
+    "seed": 16002,
+    "primary": [
+      128,
+      100,
+      0.22
+    ],
+    "flat_control": false
+  },
+  "methods": [
+    "split",
+    "stationary",
+    "shift",
+    "repeat_shift"
+  ],
+  "threshold": 0.14285714285714285,
+  "cells": [
+    {
+      "cell": "cell-00.npz",
+      "size": 128,
+      "dose": 100,
+      "amplitude": 0.22,
+      "flat": false,
+      "stripe_ring": 48,
+      "optical_cutoff": 25
+    }
+  ],
+  "python": "3.12.14",
+  "numpy": "2.3.5"
+}

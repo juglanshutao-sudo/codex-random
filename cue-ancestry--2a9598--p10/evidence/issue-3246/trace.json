@@ -1,0 +1,132 @@
+{
+  "format": "cue-ancestry/1",
+  "source": "issue-3246.ttml",
+  "sha256": "78702362ffba4605b9c3b15100c8bb16b15b0957b41b2a5eebb00e10eefef4eb",
+  "rates": {
+    "frames": "30",
+    "subframes": 1,
+    "ticks": "1"
+  },
+  "nodes": {
+    "/tt/body[1]": {
+      "parent": null,
+      "xml_id": null,
+      "role": "body",
+      "mode": "par",
+      "attrs": {},
+      "anchor": "media:0",
+      "anchor_s": "0",
+      "start_s": "0",
+      "candidates_s": {},
+      "end_s": "88833/1000",
+      "end_source": "children",
+      "end_children": [
+        "/tt/body[1]/div[1]"
+      ]
+    },
+    "/tt/body[1]/div[1]": {
+      "parent": "/tt/body[1]",
+      "xml_id": null,
+      "role": "div",
+      "mode": "par",
+      "attrs": {},
+      "anchor": "/tt/body[1]:begin",
+      "anchor_s": "0",
+      "start_s": "0",
+      "candidates_s": {},
+      "end_s": "88833/1000",
+      "end_source": "children",
+      "end_children": [
+        "/tt/body[1]/div[1]/div[2]"
+      ]
+    },
+    "/tt/body[1]/div[1]/div[1]": {
+      "parent": "/tt/body[1]/div[1]",
+      "xml_id": "d0",
+      "role": "div",
+      "mode": "par",
+      "attrs": {
+        "begin": "00:01:09.583",
+        "end": "00:01:11.125"
+      },
+      "anchor": "/tt/body[1]/div[1]:begin",
+      "anchor_s": "0",
+      "start_s": "69583/1000",
+      "candidates_s": {
+        "end": "569/8"
+      },
+      "end_s": "569/8",
+      "end_source": "/tt/body[1]/div[1]/div[1]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/div[1]/p[1]": {
+      "parent": "/tt/body[1]/div[1]/div[1]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {},
+      "anchor": "/tt/body[1]/div[1]/div[1]:begin",
+      "anchor_s": "69583/1000",
+      "start_s": "69583/1000",
+      "candidates_s": {},
+      "end_s": "569/8",
+      "end_source": "/tt/body[1]/div[1]/div[1]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/div[2]": {
+      "parent": "/tt/body[1]/div[1]",
+      "xml_id": "d1",
+      "role": "div",
+      "mode": "par",
+      "attrs": {
+        "begin": "00:01:27.208",
+        "end": "00:01:28.833"
+      },
+      "anchor": "/tt/body[1]/div[1]:begin",
+      "anchor_s": "0",
+      "start_s": "10901/125",
+      "candidates_s": {
+        "end": "88833/1000"
+      },
+      "end_s": "88833/1000",
+      "end_source": "/tt/body[1]/div[1]/div[2]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/div[2]/p[1]": {
+      "parent": "/tt/body[1]/div[1]/div[2]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {},
+      "anchor": "/tt/body[1]/div[1]/div[2]:begin",
+      "anchor_s": "10901/125",
+      "start_s": "10901/125",
+      "candidates_s": {},
+      "end_s": "88833/1000",
+      "end_source": "/tt/body[1]/div[1]/div[2]",
+      "end_children": []
+    }
+  },
+  "cues": [
+    {
+      "id": "C0001",
+      "path": "/tt/body[1]/div[1]/div[1]/p[1]",
+      "text": "Lara.",
+      "status": "exported",
+      "start_s": "69583/1000",
+      "end_s": "569/8",
+      "start_ms": 69583,
+      "end_ms": 71125
+    },
+    {
+      "id": "C0002",
+      "path": "/tt/body[1]/div[1]/div[2]/p[1]",
+      "text": "Stil.",
+      "status": "exported",
+      "start_s": "10901/125",
+      "end_s": "88833/1000",
+      "start_ms": 87208,
+      "end_ms": 88833
+    }
+  ]
+}

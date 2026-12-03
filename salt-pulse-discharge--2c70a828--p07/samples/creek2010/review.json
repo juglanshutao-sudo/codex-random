@@ -1,0 +1,10 @@
+{
+  "pre_s": [1, 150],
+  "post_s": [740, 850],
+  "mass_mg": 100000000,
+  "mass_source": "SD_cal.csv footer 100kg and Notebook 1 variable/table; code comment says 1 kg",
+  "slope_mg_L_per_uS_cm": 0.486498204787315,
+  "calibration_source": "SD_cal.csv seven points; reproduce with python3 probe.py; table/code discrepancy in SOURCES.md",
+  "tolerance_uS_cm": 1,
+  "max_gap_s": 2
+}

@@ -1,0 +1,21 @@
+{
+  "result": "INCOMPLETE",
+  "safety_search": {
+    "result": "PASS",
+    "depth_limit": 3,
+    "max_shortest_distance": 3,
+    "states": 146,
+    "transitions_checked": 245,
+    "disabled_attempts": 211,
+    "states_at_depth_limit": 103,
+    "states_by_shortest_distance": {
+      "0": 1,
+      "1": 8,
+      "2": 34,
+      "3": 103
+    },
+    "converged_states_by_crash_and_decision": {
+      "-/ABORT": 1
+    }
+  }
+}

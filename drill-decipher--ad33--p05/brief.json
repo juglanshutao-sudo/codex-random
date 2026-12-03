@@ -1,0 +1,73 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P05",
+    "slot": "P05",
+    "owner": "/root/p05",
+    "name": "旧钻带定标",
+    "category": "C",
+    "claim_event_id": "ad33-claim-de2e23798-P05",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1273,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "旧钻带定标 · 枚举 Excellon 省零与小数位假设，以独立尺寸参照筛选，保留多解和不一致的解释",
+    "main_user_action": "旧钻孔文件和外部尺寸约束，运行并检查候选坐标、单位、排除理由",
+    "core_mechanism": "枚举 Excellon 省零与小数位假设，以独立尺寸参照筛选，保留多解和不一致的解释",
+    "inputs_outputs": "旧钻孔文件和外部尺寸约束→候选坐标、单位、排除理由",
+    "distinct_from_related_projects": [
+      "与 drill-register 检查已知坐标冲突不同，解决解释未知的输入"
+    ],
+    "project_path": "drill-decipher--ad33--p05",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.000104+00:00"
+  },
+  "research": {
+    "slot": "P05",
+    "status": "拟选",
+    "slug": "drill-decimal-witness",
+    "title": "Excellon 旧钻孔坐标释义对照器",
+    "scenario": "PCB 代工厂 CAM 工程师收到旧设计归档。文件提供孔径和短坐标，却省略小数位或零省略方式。工程师有制板说明中的两只定位孔中心距，需要确认怎样打开钻孔图。",
+    "pain_operation": "选入钻孔文件，录入两孔行号、标称距离和公差，比较各套释义与实测参照的偏差。两个候选同样可信时，导出待设计方核实的选项。",
+    "mechanism": "逐行读取圆孔指令和工具状态；在用户许可的单位、整数位/小数位和补零端组合上用 Decimal 精确解码，按独立定位孔距离和边界尺寸淘汰解释，合并几何相同的候选，保留全部来源和淘汰理由。",
+    "inputs": "Excellon 单位/工具头与圆孔 X/Y 指令，本地 JSON 中的候选格式和至少一个有公差的物理参照。",
+    "outputs": "候选比较 CSV、各套释义的毫米孔心坐标和带定位孔编号的静态 SVG，以及歧义/矛盾 JSON。",
+    "difficulties": [
+      "LZ/TZ 记录可能描述保留的一端，设置可能描述省略的一端；内部按实际左补或右补建模，再按文件方言解释。",
+      "缺失单轴可能沿用上一步坐标。允许多个格式给出同一几何结果或都不合约束，不能以排序名次代替结论。"
+    ],
+    "uncertainty": "仅有孔位数量或对称板形常不足以排除比例、单位歧义；候选集也可能遗漏供应商方言。",
+    "validation": "两个指令 X1000Y1000、X2000Y1000 选择 mm、2.3、左补零，相距 1 mm；换 2.4 时相距 0.1 mm。输入 1.00±0.02 mm 的参照后只第一套通过。移除参照时两套都列出，显式小数文件保留声明。",
+    "conditions": "限定绝对坐标的圆孔模式、声明或用户配置的格式。槽孔、布线、增量坐标等命令附行号报告为超出本次核算。可用 re、decimal、csv、xml.etree 完成。",
+    "origins": [
+      [
+        "Ucamco XNC 规范，说明早期钻孔格式省略小数点位置导致读者无法确定坐标",
+        "https://www.ucamco.com/files/downloads/file_en/305/xnc-format-specification_en.pdf",
+        "2021.11 版；发布公告 2021-12-06"
+      ],
+      [
+        "Ucamco 规范发布公告",
+        "https://www.ucamco.com/en/news/xnc-format-specification-revision-202111",
+        "2021-12-06"
+      ]
+    ],
+    "references": [
+      [
+        "LinkCAD Excellon Import",
+        "https://docs.linkcad.com/formats/excellon/",
+        "允许为缺失声明的文件显式设置单位、零省略和坐标位数，部分错头还能用设置覆盖。"
+      ],
+      [
+        "KiCad GerbView",
+        "https://docs.kicad.org/doxygen/excellon__read__drill__file_8cpp_source.html",
+        "Excellon 读取器处理单位、模态坐标命令与工具定义，为解析边界提供实际对照。"
+      ],
+      [
+        "Gerbv",
+        "https://gerbv.github.io/",
+        "同一查看器支持 Gerber 层和 Excellon 钻孔文件，可以叠加核对孔心位置。"
+      ]
+    ]
+  }
+}

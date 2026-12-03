@@ -1,0 +1,21 @@
+{
+  "title": "书目年代取证表",
+  "category": "C",
+  "core_mechanism": "按 MARC 008 类型将两个日期位置解释为独立角色、馆藏跨度或单一事件的可能范围，再按编码允许的日期判断查询交集，并保存原串与位置。",
+  "project_id": "20261202-48b7b984-P08",
+  "batch_id": "20261202-48b7b984",
+  "version": "V3",
+  "status": "研发通过独立复验",
+  "run": "python facets.py examples/shelf.xml --start 1964 --end 1964 --unknown exclude --out run-1964",
+  "demo": "demo/README.md",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "MARCXML",
+    "MARC 008",
+    "书目日期",
+    "馆藏年代",
+    "再版原版",
+    "不确定区间"
+  ],
+  "verified_commit": "d22465b21ae999970ecf04d0a56d92547230d9ed"
+}

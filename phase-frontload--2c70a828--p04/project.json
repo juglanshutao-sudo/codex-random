@@ -1,0 +1,19 @@
+{
+  "title": "同幅度滤波器的能量先后",
+  "category": "F",
+  "core_mechanism": "FIR 因子反射与增益补偿、逐前缀能量、仅幅度的实倒谱重建和独立根因子基准",
+  "project_id": "20261202-2c70a828-P04",
+  "batch_id": "20261202-2c70a828",
+  "version": "V3",
+  "status": "已完成独立终验",
+  "run": "python -B experiment.py --out results",
+  "demo": "results/phase-atlas.png",
+  "keywords": [
+    "最小相位",
+    "倒谱",
+    "FIR",
+    "谱因子",
+    "可辨识性"
+  ],
+  "review": "reviews/README.md"
+}

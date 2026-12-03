@@ -1,0 +1,14 @@
+{
+  "project": "P01",
+  "tested_commit": "8f565fb5fa9028ab486bea2c2fe9b12326919980",
+  "command": [
+    "python",
+    "cli.py",
+    "solve",
+    "examples/rectangle.json",
+    "--out",
+    "demo"
+  ],
+  "exit": 0,
+  "stdout": "J = 4573.6335 mm⁴\n转角 = 0.0084094054 rad\nthin_strip (5%): J=outside, θ=outside\ngreen_eq10 (5%): J=within, θ=within\npolar_area_moment (5%): J=outside, θ=outside\n已写入 demo\n"
+}

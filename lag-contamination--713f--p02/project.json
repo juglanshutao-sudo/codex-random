@@ -1,0 +1,60 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "name": "一个坏测点",
+  "category": "F",
+  "claim_event_id": "20261202-713f199d-claim-P02",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1661,
+  "purpose": "空间统计读者改变测点污染，定位变差函数误差",
+  "main_user_action": "空间统计读者改变测点污染，定位变差函数误差",
+  "core_mechanism": "以已知理论半变异的平稳剖面配对比较Matheron与Cressie–Hawkins抗异常能力",
+  "inputs_outputs": "剖面与污染位置→按滞后估计、配对误差及适用边界",
+  "distinct_from_related_projects": [
+    "已有均值和区间稳健估计未跟踪异常点在空间距离箱的重复影响"
+  ],
+  "project_path": "lag-contamination--713f--p02",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "V3 已通过独立复验",
+  "last_material_progress_at": "2026-12-02T18:48:02.597123+00:00",
+  "schema_version": "1.0",
+  "title": "一个坏测点",
+  "version": "V3",
+  "exploration": true,
+  "technology": "Python 标准库 CLI / Matplotlib 研究图",
+  "keywords": [
+    "半变异函数",
+    "空间统计",
+    "污染"
+  ],
+  "references": [
+    "https://doi.org/10.1007/BF01035243",
+    "https://scikit-gstat.readthedocs.io/en/latest/reference/estimator.html",
+    "https://gmd.copernicus.org/articles/15/3161/2022/"
+  ],
+  "run": "python3 -B laglab.py experiment --out results",
+  "demo": "evidence/run/curves.png",
+  "evidence": [
+    "protocol.md",
+    "evidence/v0.txt",
+    "evidence/run/summary.csv",
+    "evidence/tests.txt",
+    "evidence/tests-v2.txt",
+    "evidence/tests-v3.txt",
+    "evidence/run/target_summary.csv",
+    "evidence/run/targets.png"
+  ],
+  "finding": "中央单点+15时，针对清洁目标的CH中位MAE下降88.47%；将突变计入真实结构时，Matheron与CH中位MAE分别为0.1140、0.8271。",
+  "initial_review_commit": "a349e083cb447a7aee410908182463374a3ed9fd",
+  "initial_reviewers": [
+    "/root/ledger",
+    "/root/creative",
+    "/root/demand"
+  ],
+  "review": "../_lab/batches/20261202-713f199d/reviews/P02/README.md",
+  "reviewed_implementation": "2c25922eb260121f5c63bf366cc531eaaaa9eaad"
+}

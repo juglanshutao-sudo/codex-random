@@ -1,0 +1,15 @@
+outer 143 elapsed 0.3043 pool before 005aff after 005aff
+{"type": "task", "line": 1, "status": "failed", "returncode": 143}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 143}
+ {"type": "task", "line": 1, "status": "failed", "returncode": -9}
+{"type": "task", "line": 2, "status": "failed", "returncode": -9}
+{"type": "task", "line": 3, "status": "failed", "returncode": -9}
+{"type": "task", "line": 4, "status": "failed", "returncode": -9}
+{"type": "summary", "total": 4, "counts": {"failed": 4}, "exit": 143}
+{"type": "task", "line": 1, "status": "failed", "returncode": 143}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 143}
+
+inner status [(1, 'acquire', 'implicit', None), (1, 'start', 'implicit', None), (2, 'acquire', 'pipe', '00'), (2, 'start', 'pipe', '00'), (3, 'acquire', 'pipe', '5a'), (3, 'start', 'pipe', '5a'), (4, 'acquire', 'pipe', 'ff'), (4, 'start', 'pipe', 'ff'), (1, 'release', 'implicit', None), (2, 'release', 'pipe', '00'), (3, 'release', 'pipe', '5a'), (4, 'release', 'pipe', 'ff')]
+middle status [(1, 'acquire', 'implicit', None), (1, 'start', 'implicit', None), (1, 'release', 'implicit', None)]
+outer status [(1, 'acquire', 'implicit', None), (1, 'start', 'implicit', None), (1, 'release', 'implicit', None)]
+PASS nested cancellation and token multiset

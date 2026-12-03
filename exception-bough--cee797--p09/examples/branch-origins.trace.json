@@ -1,0 +1,341 @@
+{
+  "steps": [
+    {
+      "handler": "translate",
+      "action": "raise_new",
+      "executed": true,
+      "matched": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "id": "b",
+                "type": "KeyError",
+                "message": "same"
+              },
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    },
+    {
+      "handler": "explicit",
+      "action": "raise_matched",
+      "executed": true,
+      "matched": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "id": "b",
+                "type": "KeyError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      },
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    },
+    {
+      "handler": "bare",
+      "action": "reraise",
+      "executed": true,
+      "matched": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      },
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "handler": "sibling",
+      "action": "swallow",
+      "executed": false,
+      "matched": null,
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "status": "propagated",
+  "final": {
+    "group": "",
+    "children": [
+      {
+        "id": "replacement",
+        "type": "RuntimeError",
+        "message": "two validation tasks failed"
+      },
+      {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "id": "b",
+                "type": "KeyError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    ]
+  },
+  "leaves": [
+    {
+      "id": "a",
+      "origin": "original",
+      "path": [
+        0
+      ],
+      "handler": "translate",
+      "outcome": "replaced"
+    },
+    {
+      "id": "b",
+      "origin": "original",
+      "path": [
+        1,
+        0
+      ],
+      "handler": "explicit",
+      "outcome": "explicitly_raised"
+    },
+    {
+      "id": "c",
+      "origin": "original",
+      "path": [
+        1,
+        1,
+        0
+      ],
+      "handler": "translate",
+      "outcome": "replaced"
+    },
+    {
+      "id": "d",
+      "origin": "original",
+      "path": [
+        1,
+        1,
+        1
+      ],
+      "handler": null,
+      "outcome": "unmatched"
+    },
+    {
+      "id": "e",
+      "origin": "original",
+      "path": [
+        2
+      ],
+      "handler": "bare",
+      "outcome": "reraised"
+    },
+    {
+      "id": "replacement",
+      "origin": "handler",
+      "handler": "translate",
+      "outcome": "raised_new",
+      "path": null
+    }
+  ],
+  "propagation": [
+    {
+      "kind": "raise_new",
+      "handler": "translate",
+      "source_ids": [
+        "a",
+        "c"
+      ],
+      "context": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "final_path": [
+        0
+      ]
+    },
+    {
+      "kind": "raise_matched",
+      "handler": "explicit",
+      "source_ids": [
+        "b"
+      ],
+      "context": null,
+      "final_path": [
+        1
+      ]
+    },
+    {
+      "kind": "original_projection",
+      "handler": null,
+      "source_ids": [
+        "d",
+        "e"
+      ],
+      "context": null,
+      "final_path": [
+        2
+      ]
+    }
+  ]
+}

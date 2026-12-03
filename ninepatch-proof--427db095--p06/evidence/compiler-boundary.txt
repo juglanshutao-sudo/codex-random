@@ -1,0 +1,10 @@
+Android Asset Packaging Tool (aapt) 2.19-10154469
+13 x 13 | AAPT2 exit 1 | source grid 13 x 13 = 169 regions exceeds 9-patch handoff limit 127; combine adjacent stretch sections
+error: too many regions in 9-patch.
+drawable-mdpi/grid.9.png: error: file failed to compile.
+127 x 1 | AAPT2 exit 0 | OK: compiled 127 cells
+128 x 1 | AAPT2 exit 1 | source grid 128 x 1 = 128 regions exceeds 9-patch handoff limit 127; combine adjacent stretch sections
+error: too many regions in 9-patch.
+drawable-mdpi/grid.9.png: error: file failed to compile.
+AOSP button | {'stretch_x': [[5, 19]], 'stretch_y': [[4, 40]], 'padding_ltrb': [11, 7, 11, 11], 'region_count': 9}
+Changed proof left padding by -1 px | AAPT2 geometry mismatch for padding_ltrb: proof [10, 7, 11, 11], compiler [11, 7, 11, 11]

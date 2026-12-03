@@ -1,0 +1,11 @@
+{
+  "schema": "coupon-fold/1",
+  "source": "synthetic",
+  "basis": "用已知 K=0.400 与 0.360 的两组解析截面生成，叠加已列出的微小读数扰动；未锻压实物。",
+  "unit": "mm",
+  "u": {"length": 0.01, "r": 0.02, "t": 0.005, "turn": 0.1},
+  "conditions": [
+    {"name":"A90", "material":"DC01 / lot S1", "grain":"transverse","face":"A inside","tool":"P88 / V12","t":1,"r":2,"turn":90},
+    {"name":"B60", "material":"DC01 / lot S1", "grain":"transverse","face":"B inside","tool":"P88 / V12","t":1,"r":1.5,"turn":60}
+  ]
+}

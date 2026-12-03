@@ -1,0 +1,5 @@
+# 一个封袋同时装钥匙和单据；拆袋后将单据换成回执。
+linear bag : Key * Form;
+rule file : Form -o Receipt;
+goal Receipt * Key;
+proof (split bag key slip (pair (app file slip) key));

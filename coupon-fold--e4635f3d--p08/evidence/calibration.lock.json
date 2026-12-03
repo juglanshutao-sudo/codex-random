@@ -1,0 +1,40 @@
+{
+  "body": {
+    "config": {
+      "basis": "用已知 K=0.400 与 0.360 的两组解析截面生成，叠加已列出的微小读数扰动；未锻压实物。",
+      "conditions": [
+        {
+          "face": "A inside",
+          "grain": "transverse",
+          "material": "DC01 / lot S1",
+          "name": "A90",
+          "r": 2,
+          "t": 1,
+          "tool": "P88 / V12",
+          "turn": 90
+        },
+        {
+          "face": "B inside",
+          "grain": "transverse",
+          "material": "DC01 / lot S1",
+          "name": "B60",
+          "r": 1.5,
+          "t": 1,
+          "tool": "P88 / V12",
+          "turn": 60
+        }
+      ],
+      "schema": "coupon-fold/1",
+      "source": "synthetic",
+      "u": {
+        "length": 0.01,
+        "r": 0.02,
+        "t": 0.005,
+        "turn": 0.1
+      },
+      "unit": "mm"
+    },
+    "csv": "id,unit,material,tool,grain,face,t,r,angle,angle_kind,A,B,blank,exclude,review\nA-01,mm,DC01 / lot S1,P88 / V12,transverse,A inside,1,2,90,turn,50,49,96.769911184308,,\nA-02,mm,DC01 / lot S1,P88 / V12,transverse,A inside,1,2,90,turn,52,48,97.739911184308,,\nA-03,mm,DC01 / lot S1,P88 / V12,transverse,A inside,1,2,90,turn,54,47,98.799911184308,,\nA-04,mm,DC01 / lot S1,P88 / V12,transverse,A inside,1,2,90,turn,56,46,99.769911184308,,\nA-05,mm,DC01 / lot S1,P88 / V12,transverse,A inside,1,2,90,turn,58,45,101.56991118431,尺端顶在圆弧上，重测记录见 A-04,\nB-01,mm,DC01 / lot S1,P88 / V12,transverse,B inside,1,1.5,120,included,50,49,98.041036099278,,\nB-02,mm,DC01 / lot S1,P88 / V12,transverse,B inside,1,1.5,120,included,52,48,99.061036099278,,\nB-03,in,DC01 / lot S1,P88 / V12,transverse,B inside,0.039370078740157,0.059055118110236,120,included,2.1259842519685,1.8503937007874,3.9401982716251,,\nX-01,mm,DC01 / lot S1,P88 / V16,transverse,A inside,1,2,90,turn,50,50,97.77,,\n"
+  },
+  "sha256": "8007a664303f60c3b051205fe66e43427cd7af09ba06072a8dd3597b4344722f"
+}

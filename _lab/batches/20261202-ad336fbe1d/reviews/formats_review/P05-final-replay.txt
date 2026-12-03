@@ -1,0 +1,120 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] drill-decipher--ad33--p05
+decipher.py c02568a1341ae7b01542b5966df8e04662946948e76b3cfe130517ba40a40e6d
+$ python -B -m unittest discover -s tests -v
+exit 0 test_complete_external_directory_run (test_decipher.Command.test_complete_external_directory_run) ... ok
+test_unsupported_files_have_no_partial_geometry (test_decipher.Command.test_unsupported_files_have_no_partial_geometry) ... ok
+test_accept_and_explain_excluded (test_decipher.Geometry.test_accept_and_explain_excluded) ... ok
+test_diagonal_compare_by_squared_distance (test_decipher.Geometry.test_diagonal_compare_by_squared_distance) ... ok
+test_incomplete_state_and_unsupported (test_decipher.Geometry.test_incomplete_state_and_unsupported) ... ok
+test_invalid_reference (test_decipher.Geometry.test_invalid_reference) ... ok
+test_multiple_witnesses_all_required (test_decipher.Geometry.test_multiple_witnesses_all_required) ... ok
+test_pcbnew_coordinates_and_equivalence (test_decipher.Geometry.test_pcbnew_coordinates_and_equivalence) ... ok
+test_reference_outcomes (test_decipher.Geometry.test_reference_outcomes) ... ok
+test_tag_semantics_and_right_padding (test_decipher.Geometry.test_tag_semantics_and_right_padding) ... ok
+test_units_scale_tool_as_well_as_coordinates (test_decipher.Geometry.test_units_scale_tool_as_well_as_coordinates) ... ok
+test_width_and_file_format (test_decipher.Geometry.test_width_and_file_format) ... ok
+test_literal_and_string_cli_paths (test_precision.FixedPointJSON.test_literal_and_string_cli_paths) ... ok
+test_closed_boundary_and_accessible_subset (test_probe.ProbeTests.test_closed_boundary_and_accessible_subset) ... ok
+test_command_line_report_and_scope_diagnostic (test_probe.ProbeTests.test_command_line_report_and_scope_diagnostic) ... ok
+test_insufficient_scope_and_no_survivors (test_probe.ProbeTests.test_insufficient_scope_and_no_survivors) ... ok
+test_minimax_precedes_spread (test_probe.ProbeTests.test_minimax_precedes_spread) ... ok
+test_overlap_counts_match_closed_interval_oracle (test_probe.ProbeTests.test_overlap_counts_match_closed_interval_oracle) ... ok
+test_partial_separation_three_surviving_scales (test_probe.ProbeTests.test_partial_separation_three_surviving_scales) ... ok
+test_translation_and_zero_precision (test_probe.ProbeTests.test_translation_and_zero_precision) ... ok
+test_wide_witness_then_new_measurement (test_probe.ProbeTests.test_wide_witness_then_new_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.950s
+
+OK
+$ python -B decipher.py examples/legacy.drl examples/measured.json --out /tmp/tmpw5cbctb7/measured
+exit 0 
+unique_geometry | 1 组相容几何 | /tmp/tmpw5cbctb7/measured/report.json
+
+unique_geometry ['G001'] None
+G001 [('1', True)] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,1,1,0.8
+8,T01,2,1,0.8
+9,T01,2,3,0.8
+G002 [('0.1', False)] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,0.1,0.1,0.8
+8,T01,0.2,0.1,0.8
+9,T01,0.2,0.3,0.8
+$ python -B decipher.py examples/legacy.drl examples/no-reference.json --out /tmp/tmpw5cbctb7/no-reference
+exit 0 
+unverified | 2 组相容几何 | /tmp/tmpw5cbctb7/no-reference/report.json
+
+unverified ['G001', 'G002'] None
+G001 [] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,1,1,0.8
+8,T01,2,1,0.8
+9,T01,2,3,0.8
+G002 [] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,0.1,0.1,0.8
+8,T01,0.2,0.1,0.8
+9,T01,0.2,0.3,0.8
+$ python -B decipher.py examples/legacy.drl examples/wide-tolerance.json --out /tmp/tmpw5cbctb7/wide-tolerance
+exit 0 
+ambiguous | 2 组相容几何 | /tmp/tmpw5cbctb7/wide-tolerance/report.json
+
+ambiguous ['G001', 'G002'] None
+G001 [('1', True)] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,1,1,0.8
+8,T01,2,1,0.8
+9,T01,2,3,0.8
+G002 [('0.1', True)] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,0.1,0.1,0.8
+8,T01,0.2,0.1,0.8
+9,T01,0.2,0.3,0.8
+$ python -B decipher.py examples/legacy.drl examples/disagreement.json --out /tmp/tmpw5cbctb7/disagreement
+exit 0 
+inconsistent | 0 组相容几何 | /tmp/tmpw5cbctb7/disagreement/report.json
+
+inconsistent [] None
+G001 [('2', False)] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,1,1,0.8
+8,T01,2,1,0.8
+9,T01,2,3,0.8
+G002 [('0.2', False)] source_line,tool,x_mm,y_mm,diameter_mm
+7,T01,0.1,0.1,0.8
+8,T01,0.2,0.1,0.8
+9,T01,0.2,0.3,0.8
+$ python -B decipher.py examples/unsupported.drl examples/measured.json --out /tmp/tmpw5cbctb7/unsupported
+exit 2 行 7：超出绝对坐标圆孔子集或语法有误，停止核算 [G91]
+
+input_error None 行 7：超出绝对坐标圆孔子集或语法有误，停止核算 [G91]
+$ python -B decipher.py examples/pcbnew-inch.drl examples/pcbnew-inch.json --out /tmp/tmpw5cbctb7/inch
+exit 0 
+unique_geometry | 1 组相容几何 | /tmp/tmpw5cbctb7/inch/report.json
+
+unique_geometry ['G001'] None
+G001 [('88.9', True)] source_line,tool,x_mm,y_mm,diameter_mm
+11,T01,40.132,-34.544,0.508
+12,T01,40.132,-123.444,0.508
+$ python -B decipher.py /tmp/tmpw5cbctb7/triangle.drl /tmp/tmpw5cbctb7/cfg.json --out /tmp/tmpw5cbctb7/triangle
+exit 0 
+unique_geometry | 1 组相容几何 | /tmp/tmpw5cbctb7/triangle/report.json
+
+unique_geometry ['G001'] None
+G001 [('5', True)] source_line,tool,x_mm,y_mm,diameter_mm
+6,T01,-1,-1,0.3
+7,T01,2,3,0.3
+8,T01,2,-1,0.3
+$ python -B decipher.py /tmp/tmpw5cbctb7/triangle.drl /tmp/tmpw5cbctb7/cfg.json --out /tmp/tmpw5cbctb7/tiny
+exit 0 
+unique_geometry | 1 组相容几何 | /tmp/tmpw5cbctb7/tiny/report.json
+
+unique_geometry ['G001'] None
+G001 [('5', True)] source_line,tool,x_mm,y_mm,diameter_mm
+6,T01,-1,-1,0.3
+7,T01,2,3,0.3
+8,T01,2,-1,0.3
+$ python -B decipher.py /tmp/tmpw5cbctb7/triangle.drl /tmp/tmpw5cbctb7/cfg.json --out /tmp/tmpw5cbctb7/tiny-string
+exit 0 
+unique_geometry | 1 组相容几何 | /tmp/tmpw5cbctb7/tiny-string/report.json
+
+unique_geometry ['G001'] None
+G001 [('5', True)] source_line,tool,x_mm,y_mm,diameter_mm
+6,T01,-1,-1,0.3
+7,T01,2,3,0.3
+8,T01,2,-1,0.3

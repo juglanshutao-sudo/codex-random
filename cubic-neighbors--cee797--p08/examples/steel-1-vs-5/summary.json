@@ -1,0 +1,72 @@
+{
+  "input_sha256": "ac2fc2fc2b8c9c598703c96f9888677bccc9cd88cddd5e78735653fd5504e371",
+  "width": 117,
+  "height": 100,
+  "low_deg": 1.0,
+  "high_deg": 5.0,
+  "all_pixels": {
+    "pixels": 11700,
+    "supported_low": 11675,
+    "supported_high": 11690,
+    "newly_supported": 15,
+    "missing_both": 10,
+    "changed_support": 290,
+    "added_directed_edges": 374,
+    "paired_median_delta_deg": 0.0,
+    "paired_mean_delta_deg": 0.009914110255684304
+  },
+  "phase_and_contact": [
+    {
+      "phase": 1,
+      "zone": "no_phase_contact",
+      "pixels": 4374,
+      "supported_low": 4369,
+      "supported_high": 4373,
+      "newly_supported": 4,
+      "missing_both": 1,
+      "changed_support": 81,
+      "added_directed_edges": 96,
+      "paired_median_delta_deg": 0.0,
+      "paired_mean_delta_deg": 0.004479983418308269
+    },
+    {
+      "phase": 1,
+      "zone": "phase_contact",
+      "pixels": 1283,
+      "supported_low": 1276,
+      "supported_high": 1281,
+      "newly_supported": 5,
+      "missing_both": 2,
+      "changed_support": 42,
+      "added_directed_edges": 50,
+      "paired_median_delta_deg": 0.0,
+      "paired_mean_delta_deg": 0.009931927905295882
+    },
+    {
+      "phase": 2,
+      "zone": "no_phase_contact",
+      "pixels": 4732,
+      "supported_low": 4730,
+      "supported_high": 4730,
+      "newly_supported": 0,
+      "missing_both": 2,
+      "changed_support": 124,
+      "added_directed_edges": 175,
+      "paired_median_delta_deg": 0.0,
+      "paired_mean_delta_deg": 0.014765231163505588
+    },
+    {
+      "phase": 2,
+      "zone": "phase_contact",
+      "pixels": 1311,
+      "supported_low": 1300,
+      "supported_high": 1306,
+      "newly_supported": 6,
+      "missing_both": 5,
+      "changed_support": 43,
+      "added_directed_edges": 53,
+      "paired_median_delta_deg": 0.0,
+      "paired_mean_delta_deg": 0.010508850976912662
+    }
+  ]
+}

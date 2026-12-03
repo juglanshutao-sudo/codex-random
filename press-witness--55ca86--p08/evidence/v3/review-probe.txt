@@ -1,0 +1,21 @@
+real 1 HOLD | 1 page(s) | {'fail': 4, 'pass': 10} | /tmp/p08-regress-final/real/handoff.txt 
+rows [('Black', 'marked', '27760'), ('Cyan', 'marked', '113866'), ('Magenta', 'marked', '90441'), ('Yellow', 'marked', '110229')]
+issues [('pdfx.xmp', 'fail', None), ('intent.cmyk', 'fail', None), ('box.trim', 'fail', None), ('box.bleed', 'fail', None)]
+hold 1 HOLD | 1 page(s) | {'pass': 9, 'fail': 2} | /tmp/p08-regress-final/hold/handoff.txt 
+rows [('Amber', 'marked', '3888'), ('Black', 'blank', '0'), ('Cyan', 'blank', '0'), ('Magenta', 'blank', '0'), ('Violet', 'marked', '3888'), ('Yellow', 'blank', '0'), ('amber', 'marked', '264')]
+issues [('ink.declared', 'fail', None), ('ink.rendered', 'fail', None)]
+spot0 0 PASS (subset) | 1 page(s) | {'pass': 11} | /tmp/p08-regress-final/spot0/handoff.txt 
+rows [('Black', 'blank', '0'), ('Cyan', 'blank', '0'), ('Magenta', 'blank', '0'), ('Violet', 'marked', '3888'), ('Warm/Red', 'marked', '3888'), ('Yellow', 'blank', '0')]
+issues []
+spot1 0 PASS (subset) | 1 page(s) | {'pass': 11} | /tmp/p08-regress-final/spot1/handoff.txt 
+rows [('Black', 'blank', '0'), ('Cyan', 'blank', '0'), ('Magenta', 'blank', '0'), ('Violet', 'marked', '3888'), ('Warning Red', 'marked', '3888'), ('Yellow', 'blank', '0')]
+issues []
+spot2 0 PASS (subset) | 1 page(s) | {'pass': 11} | /tmp/p08-regress-final/spot2/handoff.txt 
+rows [('Black', 'blank', '0'), ('Café', 'marked', '3888'), ('Cyan', 'blank', '0'), ('Magenta', 'blank', '0'), ('Violet', 'marked', '3888'), ('Yellow', 'blank', '0')]
+issues []
+spot3 0 PASS (subset) | 1 page(s) | {'pass': 11} | /tmp/p08-regress-final/spot3/handoff.txt 
+rows [('Amber #1', 'marked', '3888'), ('Black', 'blank', '0'), ('Cyan', 'blank', '0'), ('Magenta', 'blank', '0'), ('Violet', 'marked', '3888'), ('Yellow', 'blank', '0')]
+issues []
+spot4 0 PASS (subset) | 1 page(s) | {'pass': 11} | /tmp/p08-regress-final/spot4/handoff.txt 
+rows [('Amber(opaque)', 'marked', '3888'), ('Black', 'blank', '0'), ('Cyan', 'blank', '0'), ('Magenta', 'blank', '0'), ('Violet', 'marked', '3888'), ('Yellow', 'blank', '0')]
+issues []

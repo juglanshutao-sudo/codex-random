@@ -1,0 +1,70 @@
+{
+  "bison": "bison (GNU Bison) 3.8.2",
+  "max_tokens": 4,
+  "runs": [
+    {
+      "grammar": "arithmetic",
+      "mode": "canonical-lr",
+      "normalized_states": 30,
+      "conflicts": 0,
+      "tested": 2801,
+      "accepted": 6
+    },
+    {
+      "grammar": "arithmetic",
+      "mode": "lalr",
+      "normalized_states": 16,
+      "conflicts": 0,
+      "tested": 2801,
+      "accepted": 6
+    },
+    {
+      "grammar": "classic",
+      "mode": "canonical-lr",
+      "normalized_states": 14,
+      "conflicts": 0,
+      "tested": 781,
+      "accepted": 4
+    },
+    {
+      "grammar": "classic",
+      "mode": "lalr",
+      "normalized_states": 13,
+      "conflicts": 2,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "dangling",
+      "mode": "canonical-lr",
+      "normalized_states": 16,
+      "conflicts": 1,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "dangling",
+      "mode": "lalr",
+      "normalized_states": 9,
+      "conflicts": 1,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "nullable",
+      "mode": "canonical-lr",
+      "normalized_states": 9,
+      "conflicts": 0,
+      "tested": 121,
+      "accepted": 4
+    },
+    {
+      "grammar": "nullable",
+      "mode": "lalr",
+      "normalized_states": 9,
+      "conflicts": 0,
+      "tested": 121,
+      "accepted": 4
+    }
+  ]
+}

@@ -1,0 +1,1065 @@
+{
+  "format": "mint-gap-dag/1",
+  "position": {
+    "format": "mint-gap/1",
+    "limit": 12,
+    "moves": []
+  },
+  "root": "0x1",
+  "nodes": {
+    "0x1ffd": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        }
+      ]
+    },
+    "0x1555": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 3,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1b49": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1fd9": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1ff5": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 3,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1ff9": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1ff1": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1ff5"
+        },
+        {
+          "move": 3,
+          "to": "0x1ff9"
+        }
+      ]
+    },
+    "0x1f71": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 7,
+          "to": "0x1ff1"
+        }
+      ]
+    },
+    "0x1dd1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x1ff1"
+        }
+      ]
+    },
+    "0x1f55": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 3,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1fd1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x1ff1"
+        }
+      ]
+    },
+    "0x1f51": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1f55"
+        },
+        {
+          "move": 3,
+          "to": "0x1fd9"
+        },
+        {
+          "move": 5,
+          "to": "0x1f71"
+        },
+        {
+          "move": 7,
+          "to": "0x1fd1"
+        }
+      ]
+    },
+    "0x1751": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 11,
+          "to": "0x1f51"
+        }
+      ]
+    },
+    "0x1d51": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0x1f51"
+        }
+      ]
+    },
+    "0x1551": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1555"
+        },
+        {
+          "move": 3,
+          "to": "0x1fd9"
+        },
+        {
+          "move": 5,
+          "to": "0x1f71"
+        },
+        {
+          "move": 7,
+          "to": "0x1dd1"
+        },
+        {
+          "move": 9,
+          "to": "0x1751"
+        },
+        {
+          "move": 11,
+          "to": "0x1d51"
+        }
+      ]
+    },
+    "0x1111": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 6,
+          "to": "0x1551"
+        }
+      ]
+    },
+    "0x1fe9": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1fb1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 6,
+          "to": "0x1ff1"
+        }
+      ]
+    },
+    "0x1de1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1ff1"
+        }
+      ]
+    },
+    "0x1fe1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1ff1"
+        }
+      ]
+    },
+    "0x1fa1": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1ff5"
+        },
+        {
+          "move": 3,
+          "to": "0x1fe9"
+        },
+        {
+          "move": 4,
+          "to": "0x1fb1"
+        },
+        {
+          "move": 6,
+          "to": "0x1fe1"
+        }
+      ]
+    },
+    "0x17a1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 11,
+          "to": "0x1fa1"
+        }
+      ]
+    },
+    "0x1da1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0x1fa1"
+        }
+      ]
+    },
+    "0x15a1": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1ff5"
+        },
+        {
+          "move": 3,
+          "to": "0x1fe9"
+        },
+        {
+          "move": 4,
+          "to": "0x1fb1"
+        },
+        {
+          "move": 6,
+          "to": "0x1de1"
+        },
+        {
+          "move": 9,
+          "to": "0x17a1"
+        },
+        {
+          "move": 11,
+          "to": "0x1da1"
+        }
+      ]
+    },
+    "0x521": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 7,
+          "to": "0x15a1"
+        }
+      ]
+    },
+    "0x1141": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1551"
+        }
+      ]
+    },
+    "0x1fd5": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 3,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1f91": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1fd5"
+        },
+        {
+          "move": 3,
+          "to": "0x1fd9"
+        },
+        {
+          "move": 5,
+          "to": "0x1fb1"
+        },
+        {
+          "move": 6,
+          "to": "0x1fd1"
+        }
+      ]
+    },
+    "0x1b91": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 10,
+          "to": "0x1f91"
+        }
+      ]
+    },
+    "0x1d91": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0x1f91"
+        }
+      ]
+    },
+    "0x1991": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1fd5"
+        },
+        {
+          "move": 3,
+          "to": "0x1fd9"
+        },
+        {
+          "move": 5,
+          "to": "0x1fb1"
+        },
+        {
+          "move": 6,
+          "to": "0x1dd1"
+        },
+        {
+          "move": 9,
+          "to": "0x1b91"
+        },
+        {
+          "move": 10,
+          "to": "0x1d91"
+        }
+      ]
+    },
+    "0x181": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1991"
+        }
+      ]
+    },
+    "0x1f31": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1ff5"
+        },
+        {
+          "move": 3,
+          "to": "0x1ff9"
+        },
+        {
+          "move": 6,
+          "to": "0x1f71"
+        },
+        {
+          "move": 7,
+          "to": "0x1fb1"
+        }
+      ]
+    },
+    "0x1731": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 11,
+          "to": "0x1f31"
+        }
+      ]
+    },
+    "0x1711": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 7,
+          "to": "0x1f91"
+        }
+      ]
+    },
+    "0x1b11": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x1f31"
+        }
+      ]
+    },
+    "0x1311": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1f55"
+        },
+        {
+          "move": 3,
+          "to": "0x1fd9"
+        },
+        {
+          "move": 5,
+          "to": "0x1731"
+        },
+        {
+          "move": 6,
+          "to": "0x1751"
+        },
+        {
+          "move": 7,
+          "to": "0x1b91"
+        },
+        {
+          "move": 10,
+          "to": "0x1711"
+        },
+        {
+          "move": 11,
+          "to": "0x1b11"
+        }
+      ]
+    },
+    "0x301": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1311"
+        }
+      ]
+    },
+    "0x1f49": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1f69": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1f61": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1ff5"
+        },
+        {
+          "move": 3,
+          "to": "0x1f69"
+        },
+        {
+          "move": 4,
+          "to": "0x1f71"
+        },
+        {
+          "move": 7,
+          "to": "0x1fe1"
+        }
+      ]
+    },
+    "0x721": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 6,
+          "to": "0x1f61"
+        }
+      ]
+    },
+    "0x1741": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x1f61"
+        }
+      ]
+    },
+    "0x781": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1f91"
+        }
+      ]
+    },
+    "0x1f11": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x1f31"
+        }
+      ]
+    },
+    "0x1f21": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1f31"
+        }
+      ]
+    },
+    "0x1f41": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1f51"
+        }
+      ]
+    },
+    "0x1f81": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1f91"
+        }
+      ]
+    },
+    "0x1f01": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1f55"
+        },
+        {
+          "move": 3,
+          "to": "0x1f49"
+        },
+        {
+          "move": 4,
+          "to": "0x1f11"
+        },
+        {
+          "move": 5,
+          "to": "0x1f21"
+        },
+        {
+          "move": 6,
+          "to": "0x1f41"
+        },
+        {
+          "move": 7,
+          "to": "0x1f81"
+        }
+      ]
+    },
+    "0xf01": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 12,
+          "to": "0x1f01"
+        }
+      ]
+    },
+    "0x1701": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 11,
+          "to": "0x1f01"
+        }
+      ]
+    },
+    "0x701": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1f55"
+        },
+        {
+          "move": 3,
+          "to": "0x1f49"
+        },
+        {
+          "move": 4,
+          "to": "0x1711"
+        },
+        {
+          "move": 5,
+          "to": "0x721"
+        },
+        {
+          "move": 6,
+          "to": "0x1741"
+        },
+        {
+          "move": 7,
+          "to": "0x781"
+        },
+        {
+          "move": 11,
+          "to": "0xf01"
+        },
+        {
+          "move": 12,
+          "to": "0x1701"
+        }
+      ]
+    },
+    "0x501": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0x701"
+        }
+      ]
+    },
+    "0xf21": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1f31"
+        }
+      ]
+    },
+    "0x1b41": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1f51"
+        }
+      ]
+    },
+    "0xb81": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x1fa1"
+        }
+      ]
+    },
+    "0x1b01": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 10,
+          "to": "0x1f01"
+        }
+      ]
+    },
+    "0xb01": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1f55"
+        },
+        {
+          "move": 3,
+          "to": "0x1b49"
+        },
+        {
+          "move": 4,
+          "to": "0x1b11"
+        },
+        {
+          "move": 5,
+          "to": "0xf21"
+        },
+        {
+          "move": 6,
+          "to": "0x1b41"
+        },
+        {
+          "move": 7,
+          "to": "0xb81"
+        },
+        {
+          "move": 10,
+          "to": "0xf01"
+        },
+        {
+          "move": 12,
+          "to": "0x1b01"
+        }
+      ]
+    },
+    "0x901": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0xb01"
+        }
+      ]
+    },
+    "0x1511": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 6,
+          "to": "0x1551"
+        }
+      ]
+    },
+    "0x1521": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 7,
+          "to": "0x15a1"
+        }
+      ]
+    },
+    "0x1541": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 4,
+          "to": "0x1551"
+        }
+      ]
+    },
+    "0x1581": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 5,
+          "to": "0x15a1"
+        }
+      ]
+    },
+    "0x1d55": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 3,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1d61": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0x1f61"
+        }
+      ]
+    },
+    "0x1fc9": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 2,
+          "to": "0x1ffd"
+        }
+      ]
+    },
+    "0x1fc1": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1fd5"
+        },
+        {
+          "move": 3,
+          "to": "0x1fc9"
+        },
+        {
+          "move": 4,
+          "to": "0x1fd1"
+        },
+        {
+          "move": 5,
+          "to": "0x1fe1"
+        }
+      ]
+    },
+    "0x1dc1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 9,
+          "to": "0x1fc1"
+        }
+      ]
+    },
+    "0x1d41": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1d55"
+        },
+        {
+          "move": 3,
+          "to": "0x1f49"
+        },
+        {
+          "move": 4,
+          "to": "0x1d51"
+        },
+        {
+          "move": 5,
+          "to": "0x1d61"
+        },
+        {
+          "move": 7,
+          "to": "0x1dc1"
+        },
+        {
+          "move": 9,
+          "to": "0x1f41"
+        }
+      ]
+    },
+    "0x1d01": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 6,
+          "to": "0x1d41"
+        }
+      ]
+    },
+    "0x1501": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1555"
+        },
+        {
+          "move": 3,
+          "to": "0x1f49"
+        },
+        {
+          "move": 4,
+          "to": "0x1511"
+        },
+        {
+          "move": 5,
+          "to": "0x1521"
+        },
+        {
+          "move": 6,
+          "to": "0x1541"
+        },
+        {
+          "move": 7,
+          "to": "0x1581"
+        },
+        {
+          "move": 9,
+          "to": "0x1701"
+        },
+        {
+          "move": 11,
+          "to": "0x1d01"
+        }
+      ]
+    },
+    "0x1101": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 10,
+          "to": "0x1501"
+        }
+      ]
+    },
+    "0x101": {
+      "outcome": "L",
+      "edges": [
+        {
+          "move": 1,
+          "poison": true
+        },
+        {
+          "move": 2,
+          "to": "0x1555"
+        },
+        {
+          "move": 3,
+          "to": "0x1b49"
+        },
+        {
+          "move": 4,
+          "to": "0x1111"
+        },
+        {
+          "move": 5,
+          "to": "0x521"
+        },
+        {
+          "move": 6,
+          "to": "0x1141"
+        },
+        {
+          "move": 7,
+          "to": "0x181"
+        },
+        {
+          "move": 9,
+          "to": "0x301"
+        },
+        {
+          "move": 10,
+          "to": "0x501"
+        },
+        {
+          "move": 11,
+          "to": "0x901"
+        },
+        {
+          "move": 12,
+          "to": "0x1101"
+        }
+      ]
+    },
+    "0x1": {
+      "outcome": "W",
+      "edges": [
+        {
+          "move": 8,
+          "to": "0x101"
+        }
+      ]
+    }
+  }
+}

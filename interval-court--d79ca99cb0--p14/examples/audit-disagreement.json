@@ -1,0 +1,12 @@
+{
+  "intervals": ["capture", "shift", "export", "audit"],
+  "constraints": [
+    {"id":"recon-7","left":"shift","right":"audit","allow":["p","eq"]},
+    {"id":"capture-1","left":"capture","right":"shift","allow":["d"]},
+    {"id":"capture-2","left":"capture","right":"export","allow":["p","pi"]},
+    {"id":"capture-3","left":"capture","right":"audit","allow":["m","f"]},
+    {"id":"export-4","left":"shift","right":"export","allow":["di"]},
+    {"id":"audit-5","left":"shift","right":"audit","allow":["fi","oi"]},
+    {"id":"audit-6","left":"export","right":"audit","allow":["s","f"]}
+  ]
+}

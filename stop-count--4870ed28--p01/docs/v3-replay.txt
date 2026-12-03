@@ -1,0 +1,38 @@
+Author replay (CPython 3.12.14)
+python -B run.py study --out <fresh_directory>
+66 scenarios, 11814 terminal states; 54 matched controls, 1194 control states.
+Each of four CSV(.gz) files was byte-identical to data/.
+python -B docs/plot_results.py
+Coverage: closest x labels separated by 8.7 px
+Mean squared error: closest x labels separated by 8.7 px
+python -B ../_lab/batches/20261202-4870ed28/reviews/reproduction/P01_oracle.py
+Labelled Bernoulli sequences: 588 capped scenarios; 3528 per-state exact mass/tail checks.
+Short cutoff r=L=1,p=.5: mass=.5 tail=.5; exact geometric bias log(2)-.5 inside published bracket.
+Boundary command: python3 -B run.py case inverse --r 1 --limit 1 --p 1e-309
+exit=0, response={
+  "design": "inverse",
+  "p": 1e-309,
+  "confidence": 0.95,
+  "r": 1,
+  "cap": null,
+  "limit": 1,
+  "summary": {
+    "states": 1,
+    "mass": 9.99999999999997e-310,
+    "tail_mass": 1.0,
+    "cap_mass": 0.0,
+    "mean_trials": "1E+309",
+    "bias_proportion": -5e-324,
+    "mse_proportion": 9.99999999999997e-310,
+    "bias_conditional": -5e-324,
+    "mse_conditional": 9.99999999999997e-310,
+    "cover_stop": 0.0,
+    "length_stop": 9.74999999999996e-310,
+    "cover_fixed_cp": 0.0,
+    "length_fixed_cp": 9.74999999999996e-310,
+    "cover_wald": 0.0,
+    "length_wald": 0.0
+  }
+}
+Fixed C=300,p=.01,k=170: state mass=1.765644193253085e-253, exact rational rounded to float=1.7656441932530808e-253.
+Fixed CSV/README scope: this is an allowed individual state outside the preregistered grid.

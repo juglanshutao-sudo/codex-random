@@ -1,0 +1,80 @@
+--- a/semispace.py
++++ b/semispace.py
+@@ -155,7 +155,7 @@
+         self.roots[dest] = obj
+         return show(obj)
+ 
+-    def graph(self):
++    def graph(self, with_addresses=False):
+         """Address-free graph. Labels use first encounter from sorted root names."""
+         labels, objects = {}, []
+         queue = deque()
+@@ -172,7 +172,10 @@
+         while queue:
+             obj = queue.popleft()
+             objects.append([encode(self.arena[self.slot(obj, i)]) for i in range(self.fields(obj))])
+-        return dict(roots=roots, objects=objects)
++        graph = dict(roots=roots, objects=objects)
++        if with_addresses:
++            return graph, [ref.at for ref in labels]
++        return graph
+ 
+     def run(self, tokens):
+         op, *args = tokens
+--- a/oracle.py
++++ b/oracle.py
+@@ -75,11 +75,13 @@
+             self.next_id += 1
+             self.names[dst] = obj
+             self.table[obj] = values
++            return obj
+         elif op == 'bind' and len(a) == 2:
+             key, val = identifier(a[0]), self.get(a[1])
+             if isinstance(val, int):
+                 raise BadInstruction("reference required")
+             self.names[key] = val
++            return val
+         elif op == 'drop' and len(a) == 1:
+             if identifier(a[0]) not in self.names:
+                 raise BadInstruction("missing root")
+@@ -103,7 +105,7 @@
+         else:
+             raise BadInstruction("unknown instruction or operand count")
+ 
+-    def graph(self):
++    def graph(self, with_ids=False):
+         keys = list(dict.fromkeys(self.names[k] for k in sorted(self.names)))
+         ids = {value: i for i, value in enumerate(keys)}
+         roots = {k: {"ref": ids[v]} for k, v in sorted(self.names.items())}
+@@ -119,4 +121,7 @@
+                         keys.append(v)
+                     row.append({"ref": ids[v]})
+             rows.append(row)
+-        return dict(roots=roots, objects=rows)
++        graph = dict(roots=roots, objects=rows)
++        if with_ids:
++            return graph, keys
++        return graph
+--- a/crossing.py
++++ b/crossing.py
+@@ -31,12 +31,14 @@
+             except BadInstruction:
+                 expected_error = True
+             same = expected_error == ("error" in row)
+-            if not expected_error and same and tokens[0] in ("read", "alias"):
+-                if tokens[0] == "read" and isinstance(expected, str):
+-                    same = isinstance(row["result"], str) and row["result"].startswith("@")
+-                else:
+-                    same = expected == row["result"]
+-            if not same or heap.graph() != model.graph() or heap.free - heap.base != model.occupied():
++            graph, addresses = heap.graph(with_addresses=True)
++            reference, ids = model.graph(with_ids=True)
++            if not expected_error and same:
++                if isinstance(expected, str):
++                    expected = f"@{addresses[ids.index(expected)]}"
++                actual = row["result"]
++                same = type(expected) is type(actual) and expected == actual
++            if not same or graph != reference or heap.free - heap.base != model.occupied():
+                 raise AssertionError(f"stable-ID oracle disagrees at line {lineno}: {instruction}")
+         row["collections"] = heap.collections[count:]
+         row["space"] = "B" if heap.base else "A"

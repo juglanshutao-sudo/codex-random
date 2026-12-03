@@ -1,0 +1,26 @@
+{
+  "source_commit": "bfd98e673375e3211e852eba7ebe8ddc05901eb6",
+  "slot": "P12",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "splice.py",
+        "inspect",
+        "examples/seams.json"
+      ],
+      "status": 0,
+      "stdout_bytes": 6736,
+      "stdout_sha256": "afd75a882b7a2758caf5522bde8a08c7dd75c99ec4029611d3349b40de0c6f67",
+      "excerpt": "{\n  \"ucd\": \"17.0.0\",\n  \"steps\": [\n    {\n      \"chunk\": 0,\n      \"input\": \"A\",\n      \"emitted\": \"\",\n      \"safe_prefix\": \"\",\n      \"pending\": \"A\",\n      \"pending_count\": 1,\n      \"naive_piece\": \"A\"\n    },\n    {\n      \"chunk\": 1,\n      \"input\": \"́\",\n      \"emitted\": \"\",\n      \"safe_prefix\": \"\",\n      \"pending\": \"Á\",\n      \"pending_count\": 2,\n      \"naive_piece\": \"́\"\n    },\n    {\n      \"chunk\": 2,\n      \"input\": \"\",\n      \"emitted\": \"\",\n      \"safe_prefix\": \"\",\n      \"pending\": \"Á\",\n      \"pending_count\": 2,\n      \"naive_piece\": \"\"\n    },\n    {\n      \"chunk\": 3,\n      \"input\": \" | ᄀ\",\n      \"emitted\": \"Á | \",\n      \"safe_prefix\": \"Á | \",\n     ",
+      "stderr": ""
+    }
+  ],
+  "demo": "evidence/demo-v3.json",
+  "demo_after_run_sha256": "afd75a882b7a2758caf5522bde8a08c7dd75c99ec4029611d3349b40de0c6f67",
+  "published_demo_sha256": "afd75a882b7a2758caf5522bde8a08c7dd75c99ec4029611d3349b40de0c6f67",
+  "published_demo_bytes": 6736,
+  "demo_after_run_bytes": 6736
+}

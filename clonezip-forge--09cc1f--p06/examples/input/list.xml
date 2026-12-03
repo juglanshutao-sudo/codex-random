@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mame build="fixture-1">
+  <machine name="clock">
+    <rom name="tiles-p.u4" size="1332" crc="da6a7443" sha1="06ed6411d33fd6f52cc8afe57d1c6d4a7ea38ddc" />
+    <rom name="pattern.u8" size="1645" crc="a0db23cc" sha1="72bddd846c3a184e496bf9a43f1fc62ad13f4a44" />
+    <rom name="parent-only.u7" size="37" crc="19e582e3" sha1="e1af9be8c10b81eb36c3a21a3561f59162ae306b" />
+  </machine>
+  <machine name="clockj" cloneof="clock" romof="clock">
+    <rom name="boot.u2" size="2628" crc="69f8a30a" sha1="040a0557a65b796a0342713e50f74b4e98e8cf21" />
+    <rom name="tiles-j.u4" size="1332" crc="da6a7443" sha1="06ed6411d33fd6f52cc8afe57d1c6d4a7ea38ddc" merge="tiles-p.u4" />
+    <rom name="pattern.u8" size="1645" crc="a0db23cc" sha1="72bddd846c3a184e496bf9a43f1fc62ad13f4a44" merge="pattern.u8" />
+    <device_ref name="fixture_cpu" />
+  </machine>
+  <machine name="fixture_cpu" isdevice="yes" runnable="no" />
+</mame>

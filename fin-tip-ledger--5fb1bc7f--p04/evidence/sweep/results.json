@@ -1,0 +1,99 @@
+{
+  "adiabatic": {
+    "worst": {
+      "condition": "C12",
+      "mL": 0.2,
+      "Bi_side": 0.05,
+      "tip_to_side_h": 4,
+      "length_m": 0.0008944271909999159,
+      "h_side_W_m2K": 1000.0,
+      "h_tip_W_m2K": 4000.0,
+      "q_robin_W": 3.650573410911366,
+      "q_adiabatic_W": 0.7764540319534805,
+      "q_corrected_W": 1.5734192718907674,
+      "err_adiabatic": -0.7873062819028097,
+      "err_corrected": -0.568993937448867
+    },
+    "above_threshold": 29,
+    "total": 60
+  },
+  "corrected": {
+    "worst": {
+      "condition": "C09",
+      "mL": 0.2,
+      "Bi_side": 0.05,
+      "tip_to_side_h": 0,
+      "length_m": 0.0008944271909999159,
+      "h_side_W_m2K": 1000.0,
+      "h_tip_W_m2K": 0.0,
+      "q_robin_W": 0.7764540319534805,
+      "q_adiabatic_W": 0.7764540319534805,
+      "q_corrected_W": 1.5734192718907674,
+      "err_adiabatic": 0.0,
+      "err_corrected": 1.0264165129417928
+    },
+    "above_threshold": 30,
+    "total": 60
+  },
+  "fvm": {
+    "worst": {
+      "condition": "C57",
+      "mL": 4,
+      "Bi_side": 0.05,
+      "tip_to_side_h": 0,
+      "cells": 16,
+      "q_fvm_W": 3.9008454178657463,
+      "err_fvm": -0.007736039696708618,
+      "q_side_W": 3.9008454178657455,
+      "q_tip_W": 0.0,
+      "balance_W": 8.881784197001252e-16,
+      "balance_abs_fraction": 2.276886993861117e-16,
+      "order_previous": null
+    },
+    "above_threshold": 0,
+    "total": 240
+  },
+  "orders_range": [
+    1.9874269701367708,
+    1.999998169963273
+  ],
+  "max_abs_energy_residual_fraction": 6.0216343295966925e-15,
+  "by_tip_ratio": [
+    {
+      "tip_to_side_h": 0,
+      "total": 15,
+      "corrected_closer": 0,
+      "corrected_positive": 15,
+      "adiabatic_exact": 15,
+      "corrected_above_threshold": 10,
+      "adiabatic_above_threshold": 0
+    },
+    {
+      "tip_to_side_h": 0.25,
+      "total": 15,
+      "corrected_closer": 0,
+      "corrected_positive": 15,
+      "adiabatic_exact": 0,
+      "corrected_above_threshold": 9,
+      "adiabatic_above_threshold": 8
+    },
+    {
+      "tip_to_side_h": 1,
+      "total": 15,
+      "corrected_closer": 15,
+      "corrected_positive": 0,
+      "adiabatic_exact": 0,
+      "corrected_above_threshold": 0,
+      "adiabatic_above_threshold": 10
+    },
+    {
+      "tip_to_side_h": 4,
+      "total": 15,
+      "corrected_closer": 15,
+      "corrected_positive": 0,
+      "adiabatic_exact": 0,
+      "corrected_above_threshold": 11,
+      "adiabatic_above_threshold": 11
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P16",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P16",
+  "title": "翻径森林",
+  "category": "G",
+  "owner": "/root/p16",
+  "core_mechanism": "link-cut tree 换根、连接和断边，双向聚合非交换仿射映射",
+  "purpose": "数据结构学习者在动态森林中按顺序计算有向路径上的函数组合",
+  "inputs_outputs": "结点函数和操作流 → 路径复合值及连通关系",
+  "summary": "在不断拆接的树上正向和反向组合仿射函数。",
+  "path": "turning-forest--e013--p16",
+  "keywords": [
+    "turning-forest",
+    "G"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B forest.py < samples/trace.in",
+  "demo": "evidence/trace-v3.txt",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P16/README.md",
+  "verified_revision": "bab3737a216d676090416d8a4f474bc192b21d3d",
+  "research": false,
+  "documented_demand": false
+}

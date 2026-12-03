@@ -1,0 +1,314 @@
+{
+  "format": "buffer-litmus/fences/1",
+  "model": "TSO",
+  "program": {
+    "memory": {
+      "x": 0,
+      "y": 0
+    },
+    "threads": [
+      [
+        [
+          "write",
+          "x",
+          1
+        ],
+        [
+          "read",
+          "y",
+          "rax"
+        ]
+      ],
+      [
+        [
+          "write",
+          "y",
+          1
+        ],
+        [
+          "read",
+          "x",
+          "rax"
+        ]
+      ]
+    ]
+  },
+  "target": {
+    "T0.rax": 0,
+    "T1.rax": 0
+  },
+  "sites": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "state_limit": 50000,
+  "trial_limit": 64,
+  "trials": [
+    {
+      "fences": [],
+      "states": 34,
+      "exhaustive": true,
+      "status": "survives",
+      "counterexample": {
+        "format": "buffer-litmus/1",
+        "program": {
+          "memory": {
+            "x": 0,
+            "y": 0
+          },
+          "threads": [
+            [
+              [
+                "write",
+                "x",
+                1
+              ],
+              [
+                "read",
+                "y",
+                "rax"
+              ]
+            ],
+            [
+              [
+                "write",
+                "y",
+                1
+              ],
+              [
+                "read",
+                "x",
+                "rax"
+              ]
+            ]
+          ]
+        },
+        "model": "TSO",
+        "steps": [
+          [
+            "issue",
+            0
+          ],
+          [
+            "issue",
+            0
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "flush",
+            1
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "flush",
+            0
+          ]
+        ],
+        "outcome": {
+          "T0.rax": 0,
+          "T1.rax": 0
+        }
+      }
+    },
+    {
+      "fences": [
+        [
+          0,
+          1
+        ]
+      ],
+      "states": 34,
+      "exhaustive": true,
+      "status": "survives",
+      "counterexample": {
+        "format": "buffer-litmus/1",
+        "program": {
+          "memory": {
+            "x": 0,
+            "y": 0
+          },
+          "threads": [
+            [
+              [
+                "write",
+                "x",
+                1
+              ],
+              [
+                "fence"
+              ],
+              [
+                "read",
+                "y",
+                "rax"
+              ]
+            ],
+            [
+              [
+                "write",
+                "y",
+                1
+              ],
+              [
+                "read",
+                "x",
+                "rax"
+              ]
+            ]
+          ]
+        },
+        "model": "TSO",
+        "steps": [
+          [
+            "issue",
+            0
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "flush",
+            0
+          ],
+          [
+            "issue",
+            0
+          ],
+          [
+            "issue",
+            0
+          ],
+          [
+            "flush",
+            1
+          ]
+        ],
+        "outcome": {
+          "T0.rax": 0,
+          "T1.rax": 0
+        }
+      }
+    },
+    {
+      "fences": [
+        [
+          1,
+          1
+        ]
+      ],
+      "states": 34,
+      "exhaustive": true,
+      "status": "survives",
+      "counterexample": {
+        "format": "buffer-litmus/1",
+        "program": {
+          "memory": {
+            "x": 0,
+            "y": 0
+          },
+          "threads": [
+            [
+              [
+                "write",
+                "x",
+                1
+              ],
+              [
+                "read",
+                "y",
+                "rax"
+              ]
+            ],
+            [
+              [
+                "write",
+                "y",
+                1
+              ],
+              [
+                "fence"
+              ],
+              [
+                "read",
+                "x",
+                "rax"
+              ]
+            ]
+          ]
+        },
+        "model": "TSO",
+        "steps": [
+          [
+            "issue",
+            0
+          ],
+          [
+            "issue",
+            0
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "flush",
+            1
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "issue",
+            1
+          ],
+          [
+            "flush",
+            0
+          ]
+        ],
+        "outcome": {
+          "T0.rax": 0,
+          "T1.rax": 0
+        }
+      }
+    },
+    {
+      "fences": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "states": 31,
+      "exhaustive": true,
+      "status": "excluded"
+    }
+  ],
+  "best_known": 2,
+  "minimum": 2,
+  "all_minimum_placements_known": true,
+  "trial_limit_reached": false,
+  "status": "minimum-proved"
+}

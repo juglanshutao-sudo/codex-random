@@ -1,0 +1,104 @@
+{
+  "status": "diverged",
+  "observation": "active",
+  "mode": "alphabet",
+  "visited_pairs": 7,
+  "events": [
+    "resume",
+    "proofread",
+    "pause",
+    "resume"
+  ],
+  "left": {
+    "event": "resume",
+    "before": [
+      "away"
+    ],
+    "transition": {
+      "source": "away",
+      "target": "H",
+      "type": "external",
+      "descriptors": [
+        "resume"
+      ]
+    },
+    "domain": "#scxml",
+    "steps": [
+      [
+        "exit",
+        "away"
+      ],
+      [
+        "restore",
+        "H",
+        "editing"
+      ],
+      [
+        "enter",
+        "desk"
+      ],
+      [
+        "enter",
+        "editing"
+      ],
+      [
+        "enter",
+        "draft"
+      ]
+    ],
+    "active": [
+      "desk",
+      "editing",
+      "draft"
+    ],
+    "memory": {
+      "H": "editing"
+    }
+  },
+  "right": {
+    "event": "resume",
+    "before": [
+      "away"
+    ],
+    "transition": {
+      "source": "away",
+      "target": "H",
+      "type": "external",
+      "descriptors": [
+        "resume"
+      ]
+    },
+    "domain": "#scxml",
+    "steps": [
+      [
+        "exit",
+        "away"
+      ],
+      [
+        "restore",
+        "H",
+        "proof"
+      ],
+      [
+        "enter",
+        "desk"
+      ],
+      [
+        "enter",
+        "editing"
+      ],
+      [
+        "enter",
+        "proof"
+      ]
+    ],
+    "active": [
+      "desk",
+      "editing",
+      "proof"
+    ],
+    "memory": {
+      "H": "proof"
+    }
+  }
+}

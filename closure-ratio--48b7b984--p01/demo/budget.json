@@ -1,0 +1,332 @@
+{
+  "pair": [
+    "food",
+    "transport"
+  ],
+  "samples": [
+    "unit1",
+    "unit2",
+    "unit3",
+    "unit4",
+    "unit5",
+    "unit6"
+  ],
+  "row_scales": [
+    "0.25",
+    "2",
+    "10",
+    "0.5",
+    "5",
+    "20"
+  ],
+  "relative_span_tolerance": "1E-12",
+  "log_base": "e",
+  "ddof": 1,
+  "raw_pearson": {
+    "value": -0.9819805060619657,
+    "status": "defined"
+  },
+  "scaled_raw_pearson": {
+    "value": 0.9846458046127007,
+    "status": "defined"
+  },
+  "raw_log_difference_vlr": 0.5213776150955881,
+  "views": [
+    {
+      "keep": [
+        "food",
+        "transport",
+        "utilities",
+        "rent"
+      ],
+      "pearson": {
+        "value": 0.6154731442477015,
+        "status": "defined"
+      },
+      "vlr": 0.5213776150955881,
+      "rows": [
+        {
+          "sample": "unit1",
+          "denominator": "12",
+          "percent": {
+            "food": "16.66666666666667",
+            "transport": "41.66666666666667",
+            "utilities": "25",
+            "rent": "16.66666666666667"
+          }
+        },
+        {
+          "sample": "unit2",
+          "denominator": "12",
+          "percent": {
+            "food": "25",
+            "transport": "25",
+            "utilities": "33.33333333333333",
+            "rent": "16.66666666666667"
+          }
+        },
+        {
+          "sample": "unit3",
+          "denominator": "12",
+          "percent": {
+            "food": "33.33333333333333",
+            "transport": "16.66666666666667",
+            "utilities": "33.33333333333333",
+            "rent": "16.66666666666667"
+          }
+        },
+        {
+          "sample": "unit4",
+          "denominator": "170",
+          "percent": {
+            "food": "1.176470588235294",
+            "transport": "2.941176470588235",
+            "utilities": "1.764705882352941",
+            "rent": "94.11764705882353"
+          }
+        },
+        {
+          "sample": "unit5",
+          "denominator": "170",
+          "percent": {
+            "food": "1.764705882352941",
+            "transport": "1.764705882352941",
+            "utilities": "2.352941176470588",
+            "rent": "94.11764705882353"
+          }
+        },
+        {
+          "sample": "unit6",
+          "denominator": "170",
+          "percent": {
+            "food": "2.352941176470588",
+            "transport": "1.176470588235294",
+            "utilities": "2.352941176470588",
+            "rent": "94.11764705882353"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": 0.6154731442477015,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.5213776150955881,
+      "vlr_minus_raw": 0.0
+    },
+    {
+      "keep": [
+        "food",
+        "transport",
+        "utilities"
+      ],
+      "pearson": {
+        "value": -0.9819805060619657,
+        "status": "defined"
+      },
+      "vlr": 0.5213776150955881,
+      "rows": [
+        {
+          "sample": "unit1",
+          "denominator": "10",
+          "percent": {
+            "food": "20",
+            "transport": "50",
+            "utilities": "30"
+          }
+        },
+        {
+          "sample": "unit2",
+          "denominator": "10",
+          "percent": {
+            "food": "30",
+            "transport": "30",
+            "utilities": "40"
+          }
+        },
+        {
+          "sample": "unit3",
+          "denominator": "10",
+          "percent": {
+            "food": "40",
+            "transport": "20",
+            "utilities": "40"
+          }
+        },
+        {
+          "sample": "unit4",
+          "denominator": "10",
+          "percent": {
+            "food": "20",
+            "transport": "50",
+            "utilities": "30"
+          }
+        },
+        {
+          "sample": "unit5",
+          "denominator": "10",
+          "percent": {
+            "food": "30",
+            "transport": "30",
+            "utilities": "40"
+          }
+        },
+        {
+          "sample": "unit6",
+          "denominator": "10",
+          "percent": {
+            "food": "40",
+            "transport": "20",
+            "utilities": "40"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": -0.9819805060619657,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.5213776150955881,
+      "vlr_minus_raw": 0.0
+    },
+    {
+      "keep": [
+        "food",
+        "transport",
+        "rent"
+      ],
+      "pearson": {
+        "value": 0.6395102357533767,
+        "status": "defined"
+      },
+      "vlr": 0.5213776150955881,
+      "rows": [
+        {
+          "sample": "unit1",
+          "denominator": "9",
+          "percent": {
+            "food": "22.22222222222222",
+            "transport": "55.55555555555556",
+            "rent": "22.22222222222222"
+          }
+        },
+        {
+          "sample": "unit2",
+          "denominator": "8",
+          "percent": {
+            "food": "37.5",
+            "transport": "37.5",
+            "rent": "25"
+          }
+        },
+        {
+          "sample": "unit3",
+          "denominator": "8",
+          "percent": {
+            "food": "50",
+            "transport": "25",
+            "rent": "25"
+          }
+        },
+        {
+          "sample": "unit4",
+          "denominator": "167",
+          "percent": {
+            "food": "1.197604790419162",
+            "transport": "2.994011976047904",
+            "rent": "95.80838323353293"
+          }
+        },
+        {
+          "sample": "unit5",
+          "denominator": "166",
+          "percent": {
+            "food": "1.807228915662651",
+            "transport": "1.807228915662651",
+            "rent": "96.38554216867470"
+          }
+        },
+        {
+          "sample": "unit6",
+          "denominator": "166",
+          "percent": {
+            "food": "2.409638554216867",
+            "transport": "1.204819277108434",
+            "rent": "96.38554216867470"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": 0.6395102357533767,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.5213776150955881,
+      "vlr_minus_raw": 0.0
+    },
+    {
+      "keep": [
+        "food",
+        "transport"
+      ],
+      "pearson": {
+        "value": -1.0,
+        "status": "defined"
+      },
+      "vlr": 0.5213776150955881,
+      "rows": [
+        {
+          "sample": "unit1",
+          "denominator": "7",
+          "percent": {
+            "food": "28.57142857142857",
+            "transport": "71.42857142857143"
+          }
+        },
+        {
+          "sample": "unit2",
+          "denominator": "6",
+          "percent": {
+            "food": "50",
+            "transport": "50"
+          }
+        },
+        {
+          "sample": "unit3",
+          "denominator": "6",
+          "percent": {
+            "food": "66.66666666666667",
+            "transport": "33.33333333333333"
+          }
+        },
+        {
+          "sample": "unit4",
+          "denominator": "7",
+          "percent": {
+            "food": "28.57142857142857",
+            "transport": "71.42857142857143"
+          }
+        },
+        {
+          "sample": "unit5",
+          "denominator": "6",
+          "percent": {
+            "food": "50",
+            "transport": "50"
+          }
+        },
+        {
+          "sample": "unit6",
+          "denominator": "6",
+          "percent": {
+            "food": "66.66666666666667",
+            "transport": "33.33333333333333"
+          }
+        }
+      ],
+      "scaled_pearson": {
+        "value": -1.0,
+        "status": "defined"
+      },
+      "scaled_vlr": 0.5213776150955881,
+      "vlr_minus_raw": 0.0
+    }
+  ]
+}

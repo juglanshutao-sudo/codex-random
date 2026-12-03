@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173e36">
+<title>花样保留加减针单 · 针织工作纸</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="shaper.js"></script><script defer src="storage.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><div class="brand"><span class="mark" aria-hidden="true">⋈</span><span>针织工作纸</span></div><div class="tools"><button type="button" id="openSave">打开已存纸样</button><button type="button" id="save">保存纸样</button></div></div></header>
+<dialog id="library" aria-labelledby="libraryTitle">
+<div class="libraryHead"><h2 id="libraryTitle">已存衣片</h2><button type="button" id="closeLibrary">关闭</button></div>
+<p id="libraryHint">选择衣片，接着已勾选的段落织。</p>
+<div id="libraryList"></div>
+</dialog>
+<main class="wrap">
+<div class="title"><div><h1>花样保留加减针单</h1><p>标出边针与花样，在自由针之间分配本行的加减针。</p></div></div>
+<p class="notice" id="notice" role="status" tabindex="-1"></p>
+<div id="conflict" class="storagePanel" tabindex="-1" role="region" aria-label="纸样进度冲突" hidden>
+<p>另一页已更新这份纸样。本页的勾选仍可打印或导出。</p>
+<button id="useLatest" type="button">载入最新进度</button>
+<button id="keepCopy" type="button">将本页另存为副本</button>
+</div>
+<div class="workspace">
+<details class="settings" id="settings" open><summary>编排此行 <span aria-hidden="true">＋</span></summary>
+<form id="form" novalidate>
+<label for="name">衣片名称</label><input id="name" maxlength="60" value="双麻花衣片">
+<div class="paired"><div><label for="old">原行针数</label><input id="old" value="24" inputmode="numeric" maxlength="3"></div><div><label for="target">目标针数</label><input id="target" value="27" inputmode="numeric" maxlength="3"></div></div>
+<fieldset><legend>加减针手法</legend><div class="methods">
+<label><input type="radio" name="method" value="M1"><span>M1</span></label>
+<label><input type="radio" name="method" value="kfb" checked><span>kfb</span></label>
+<label><input type="radio" name="method" value="k2tog"><span>k2tog</span></label>
+</div><p id="methodHint" class="hint"></p></fieldset>
+<label for="edges">每端保留边针</label><input id="edges" value="1" inputmode="numeric" maxlength="3">
+<label for="motifs">原行花样区间</label><input id="motifs" value="6–9, 15–18" aria-describedby="motifHint"><p class="hint" id="motifHint">用逗号分隔区间，单针可写一个数。</p>
+<p role="alert" id="error"></p>
+<button class="primary" type="submit">生成本行编织单 <span aria-hidden="true">→</span></button>
+</form></details>
+<article id="sheet" aria-label="本行编织单">
+<div class="sheethead"><div><p class="smallLabel">平织 · 本行纸样</p><h2 id="sheetName"></h2></div><div class="printTools"><button id="print" type="button">打印</button><button id="export" type="button">导出 JSON</button></div></div>
+<div class="swatch"><div class="swatchHead"><div><span class="smallLabel">针数变化</span><div id="count" class="count"></div></div><div class="notation" id="notation"></div></div>
+<div class="chartHeading"><h3>新旧针位图</h3><div class="pages" id="pages"><button id="prev" aria-label="上一段针位">←</button><span id="pageNumber"></span><button id="next" aria-label="下一段针位">→</button></div></div>
+<div id="graphic" tabindex="0" role="region" aria-label="新旧针位图，可以横向滚动"></div>
+<div class="key"><span><i class="plain"></i>下针</span><span><i class="protected"></i>保留针</span><span><i class="action"></i>加减针</span></div>
+</div>
+<p id="anchorLine" class="anchors"></p>
+<div class="stepsHead"><h3>逐段跟织</h3><span id="progress"></span></div>
+<p class="stepInfo">从行首第 1 针起，按上针的先后顺序勾选。保留段照原图解织。</p>
+<ol id="steps"></ol>
+<p class="checksum" id="checksum"></p>
+</article></div>
+</main>
+</body></html>

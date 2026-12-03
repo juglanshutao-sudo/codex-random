@@ -1,0 +1,33 @@
+{
+  "slug": "cut-tree-reuse",
+  "title": "容量一处变动后还能沿用多少最小割",
+  "category": "F",
+  "user": "在经常小幅更新的无向容量图上反复查询端点对的图算法研究者",
+  "action": "选图族、更新一条边的容量，再发起一批端点查询；逐项检查原割树是否足以证明新答案，以及何时重建更省。",
+  "mechanism": "保存原 Gomory–Hu 树中瓶颈边对应的切面。容量增加时若旧见证未跨更新边，证明最优值不变；容量下降 δ 时若旧见证跨更新边，证明新值恰减 δ。检查路径上并列瓶颈的多份见证，对未知查询调用独立最大流。",
+  "io": "无向整数容量图、单次边更新、查询列表 → 新割值、逐项证书或回退切面、最大流调用量与含索引开销的时间。",
+  "delta": "20261201-7ef6eccb27-P08 用二分图最大流解决物料替换并解释一处瓶颈。本题用割等价树处理无向图成批端点查询与容量更新后的见证复用。",
+  "difficulties": "树上并列边、零容量与无向割证书；不得将缺乏证据的查询判作不变。容量降幅不超过原容量，独立更新均从同一快照出发。",
+  "unknown": "并列见证与查询局部性何时足以摊销扫描成本？在小整数容量图及局部更新上或高于只查一个见证的覆盖率，在随机互异容量上或无收益。",
+  "validation": "n≤9穷举所有二分切面检验每份证书；社区图、格点、稀疏随机图交叉容量平局/分散、内边/跨边、升/降，以及 1/16/全对查询。对照每对直接最大流、完整重建、单见证三组；报告证书命中、流调用、全成本和反例。任何错误证书即判机制失败；无法摊销则报告使用界限。",
+  "conditions": "Python 3 加 NetworkX，固定可复现整数图，约 8–64 个顶点，CPU；重建和查询均计时。",
+  "value": "以可验证证书精确界定可免重新求流的查询，并给出重建和按需计算的工作量界限。",
+  "refs": [
+    {
+      "url": "https://epubs.siam.org/doi/10.1137/0109047",
+      "observation": "Gomory 与 Hu 的多端网络流原作建立无向网络所有端点对的树表示，给出完整重建的比较目标。"
+    },
+    {
+      "url": "https://arxiv.org/abs/1310.0178",
+      "observation": "Hartmann 与 Wagner 的动态割树研究用重新利用仍有效的割减少流计算。本题限定单更新和已知查询集，测仅回答查询时的证书覆盖率。"
+    },
+    {
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.flow.gomory_hu_tree.html",
+      "observation": "NetworkX 明示树路径的最小边权给出两端最小割值、删除相应树边可恢复切面；用于参考实现和见证一致性核对。"
+    }
+  ],
+  "query": "Gomory.Hu|cut.equivalent|cut tree|dynamic minimum cut|minimum.cut|max.flow|割等价树|割树|单边容量|最小割|最大流",
+  "slot": "P04",
+  "code_directory": "cut-tree-reuse--09cc1f--p04",
+  "owner": "/root/p04"
+}

@@ -1,0 +1,14 @@
+test_declared_blank_series (__main__.Boundaries.test_declared_blank_series) ... ok
+test_malformed_input (__main__.Boundaries.test_malformed_input) ... ok
+test_missing_width_units_gaps_and_real_999 (__main__.Boundaries.test_missing_width_units_gaps_and_real_999) ... ok
+test_partial_decade_and_order (__main__.Boundaries.test_partial_decade_and_order) ... ok
+test_rebuild_pinned_noaa_and_dplr (__main__.Boundaries.test_rebuild_pinned_noaa_and_dplr) ... ok
+test_review_boundary_cli (__main__.Boundaries.test_review_boundary_cli) ... ok
+test_ties_outlier_and_single (__main__.Boundaries.test_ties_outlier_and_single) ... ok
+test_zero_baseline (__main__.Boundaries.test_zero_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.782s
+
+OK
+{"years": 1358, "max_abs_error": {"arithmetic": 5.10702591327572e-15, "robust": 5.329070518200751e-15, "dplr_mean_default": 0.00280248822558465}, "observations": 23276}

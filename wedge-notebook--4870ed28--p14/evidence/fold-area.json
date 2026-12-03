@@ -1,0 +1,162 @@
+{
+  "format": "wedge-coordinate/1",
+  "cell": "patch_reading",
+  "op": "pullback",
+  "space": "patch",
+  "blade": [
+    "du",
+    "dv"
+  ],
+  "contributions": [
+    {
+      "origin": [
+        "dx",
+        "dy"
+      ],
+      "weight": "1",
+      "matrix": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "4"
+        ]
+      ],
+      "minor": "0",
+      "products": [
+        {
+          "factors": [
+            [
+              "1",
+              [
+                "du"
+              ]
+            ],
+            [
+              "4",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "delta": "4",
+          "before": "0",
+          "after": "4"
+        },
+        {
+          "factors": [
+            [
+              "2",
+              [
+                "dv"
+              ]
+            ],
+            [
+              "2",
+              [
+                "du"
+              ]
+            ]
+          ],
+          "inversions": 1,
+          "delta": "-4",
+          "before": "4",
+          "after": "0"
+        }
+      ],
+      "delta": "0",
+      "trace_delta": "0",
+      "subtotal": "0"
+    },
+    {
+      "origin": [
+        "dx",
+        "dz"
+      ],
+      "weight": "2",
+      "matrix": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "minor": "1",
+      "products": [
+        {
+          "factors": [
+            [
+              "2",
+              [
+                "du"
+              ]
+            ],
+            [
+              "1",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "delta": "2",
+          "before": "0",
+          "after": "2"
+        }
+      ],
+      "delta": "2",
+      "trace_delta": "2",
+      "subtotal": "2"
+    },
+    {
+      "origin": [
+        "dy",
+        "dz"
+      ],
+      "weight": "-1",
+      "matrix": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "minor": "2",
+      "products": [
+        {
+          "factors": [
+            [
+              "-2",
+              [
+                "du"
+              ]
+            ],
+            [
+              "1",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "delta": "-2",
+          "before": "0",
+          "after": "-2"
+        }
+      ],
+      "delta": "-2",
+      "trace_delta": "-2",
+      "subtotal": "0"
+    }
+  ],
+  "coefficient": "0"
+}

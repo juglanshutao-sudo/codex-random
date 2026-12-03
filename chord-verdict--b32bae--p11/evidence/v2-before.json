@@ -1,0 +1,7 @@
+{
+  "source": "Chromium 156, tests/recording.py before V2 fix",
+  "input": ["J down","Control down","J up","Control up","K down","K up"],
+  "saved_edges": [["J","down"],["K","down"],["K","up"]],
+  "saved_output": [{"t":22,"key":"Esc","edge":"down","kind":"combo"}],
+  "exit_status": 1
+}

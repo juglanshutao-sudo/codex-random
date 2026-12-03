@@ -1,0 +1,7 @@
+http://127.0.0.1:38127/ 156.0.8078.79
+Capacity: imported 175551 bytes / 1500 V1 note frames; two receipts, correct signature; exported and imported all 1503 frames; frame 1502 shows two receipts. PASS
+T41: 1 -> 梁海, 4 -> 留在原处, free hint -> 镜套交班簿, 3 -> 梁海, remaining 0, BAA [1, 2, 1]; won and exported.
+T58: 1 -> 梁海, 4 -> 发生转移, free hint -> 末班签注, 2 -> 梁海, remaining 0, BBA [2, 1, 1]; won and exported.
+T41 restored after import/reload; frame 2 displays correct branch, two receipts and one stamp.
+T58 restored after import/reload; frame 2 displays correct branch, two receipts and one stamp.
+Restart same T58, random draw different, legacy V1 tide replay migrates to T41 with identical events. Narrow screen has no horizontal overflow. PASS

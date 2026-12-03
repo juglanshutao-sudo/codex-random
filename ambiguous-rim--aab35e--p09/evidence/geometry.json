@@ -1,0 +1,98 @@
+[
+  {
+    "scene": "rising",
+    "panels": 56,
+    "perimeterMm": 169.6933043055527,
+    "minimumHeightMm": 19.46246478991371,
+    "maxTargetErrorMm": 3.552713678800501e-15,
+    "maxIndependentCameraDifferenceMm": 1.4238583238573986e-14,
+    "maxRefoldErrorMm": 4.7994518887528756e-14,
+    "maxPanelLengthDriftMm": 1.4210854715202004e-14,
+    "finiteBaselineMm": {
+      "A": 0.33593748385630373,
+      "B": 0.36755705697828756
+    },
+    "angleIntervalsDegrees": {
+      "A_azimuth": [
+        -5,
+        5
+      ],
+      "A_elevation": [
+        -7,
+        6
+      ],
+      "B_azimuth": [
+        -5,
+        6
+      ],
+      "B_elevation": [
+        -6,
+        8
+      ]
+    }
+  },
+  {
+    "scene": "full",
+    "panels": 56,
+    "perimeterMm": 188.29569637825622,
+    "minimumHeightMm": 19.46246478991371,
+    "maxTargetErrorMm": 8.881784197001252e-15,
+    "maxIndependentCameraDifferenceMm": 2.1334777765716796e-14,
+    "maxRefoldErrorMm": 3.910255297988388e-14,
+    "maxPanelLengthDriftMm": 1.3766765505351941e-14,
+    "finiteBaselineMm": {
+      "A": 0.41798595713310477,
+      "B": 0.43255203823986177
+    },
+    "angleIntervalsDegrees": {
+      "A_azimuth": [
+        -5,
+        4
+      ],
+      "A_elevation": [
+        -6,
+        5
+      ],
+      "B_azimuth": [
+        -4,
+        5
+      ],
+      "B_elevation": [
+        -5,
+        6
+      ]
+    }
+  },
+  {
+    "scene": "ebbing",
+    "panels": 56,
+    "perimeterMm": 164.438847116338,
+    "minimumHeightMm": 18.872875588232663,
+    "maxTargetErrorMm": 3.552713678800501e-15,
+    "maxIndependentCameraDifferenceMm": 2.139016888732267e-14,
+    "maxRefoldErrorMm": 6.039613253960852e-14,
+    "maxPanelLengthDriftMm": 1.199040866595169e-14,
+    "finiteBaselineMm": {
+      "A": 0.315081004339838,
+      "B": 0.2907362928023235
+    },
+    "angleIntervalsDegrees": {
+      "A_azimuth": [
+        -5,
+        5
+      ],
+      "A_elevation": [
+        -9,
+        12
+      ],
+      "B_azimuth": [
+        -5,
+        5
+      ],
+      "B_elevation": [
+        -9,
+        9
+      ]
+    }
+  }
+]

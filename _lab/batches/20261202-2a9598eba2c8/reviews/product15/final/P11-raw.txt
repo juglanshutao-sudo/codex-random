@@ -1,0 +1,154 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py sample /tmp/tmp_xld6yh1/original.json
+已保存可编辑报价 /tmp/tmp_xld6yh1/original.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /tmp/tmp_xld6yh1/original.json --out /tmp/tmp_xld6yh1/d1.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  6 / 5 → Bob （报价较高）
+  B  67 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  A（6/5） → B（67/34）
+第 1 步  移交 A 的整件  |  各自所得 67 / 66
+第 2 步  移交 B 的1/101  |  各自所得 6700/101 / 6700/101
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 0 : 1  |  Bob 看 0 : 6  |  Carol 看 0 : 5
+  B  份额 100/101 : 1/101  |  Bob 看 6700/101 : 67/101  |  Carol 看 3400/101 : 34/101
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 6700/101，估 Carol 所得 3400/101，合计 100 点
+  Carol 估 Bob 所得 3400/101，估 Carol 所得 6700/101，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 /tmp/tmp_xld6yh1/d1.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py shift /tmp/tmp_xld6yh1/original.json Bob B A 5 --out /tmp/tmp_xld6yh1/changed.json
+已保存报价 /tmp/tmp_xld6yh1/changed.json，Bob 从 B 移 5 点至 A
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /tmp/tmp_xld6yh1/reordered.json --out /tmp/tmp_xld6yh1/d2.json
+NYU 三件物品  ·  Carol / Bob
+初分  |  报价按 Carol / Bob 排列
+  C  61 / 27 → Carol （报价较高）
+  B  34 / 62 → Bob （报价较高）
+  A  5 / 11 → Bob （报价较高）
+第 0 步  各自所得 61 / 73
+候选顺序  Bob → Carol  |  B（31/17） → A（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Carol / Bob 排列
+  C  份额 1 : 0  |  Carol 看 61 : 0  |  Bob 看 27 : 0
+  B  份额 1/8 : 7/8  |  Carol 看 17/4 : 119/4  |  Bob 看 31/4 : 217/4
+  A  份额 0 : 1  |  Carol 看 0 : 5  |  Bob 看 0 : 11
+  Carol 估 Carol 所得 261/4，估 Bob 所得 139/4，合计 100 点
+  Bob 估 Carol 所得 139/4，估 Bob 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 /tmp/tmp_xld6yh1/d2.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py compare /tmp/tmp_xld6yh1/d1.json /tmp/tmp_xld6yh1/d2.json --basis /tmp/tmp_xld6yh1/outside.json --out /tmp/tmp_xld6yh1/comparison.json
+实物份额（每对数依次为 Bob、Carol）
+  A  原分配 0 : 1 → 新分配 1 : 0
+  B  原分配 100/101 : 1/101 → 新分配 7/8 : 1/8
+  C  原分配 0 : 1 → 新分配 0 : 1
+
+同一套点数看两种分配（各列均为点数）
+原申报 · NYU 三件物品  |  原分配 → 新分配（变化）
+  Bob 估 Bob 的整份所得  6700/101 → 517/8（-1383/808）
+  Bob 估 Carol 的整份所得  3400/101 → 283/8（1383/808）
+  Carol 估 Bob 的整份所得  3400/101 → 139/4（439/404）
+  Carol 估 Carol 的整份所得  6700/101 → 261/4（-439/404）
+新申报 · NYU 三件物品  |  原分配 → 新分配（变化）
+  Bob 估 Bob 的整份所得  6200/101 → 261/4（1561/404）
+  Bob 估 Carol 的整份所得  3900/101 → 139/4（-1561/404）
+  Carol 估 Bob 的整份所得  3400/101 → 139/4（439/404）
+  Carol 估 Carol 的整份所得  6700/101 → 261/4（-439/404）
+外部估值 · NYU 三件物品  |  原分配 → 新分配（变化）
+  Bob 估 Bob 的整份所得  4000/101 → 60（2060/101）
+  Bob 估 Carol 的整份所得  6100/101 → 40（-2060/101）
+  Carol 估 Bob 的整份所得  500/101 → 395/8（35895/808）
+  Carol 估 Carol 的整份所得  9600/101 → 405/8（-35895/808）
+已保存可重算的对照记录 /tmp/tmp_xld6yh1/comparison.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py report /tmp/tmp_xld6yh1/comparison.json --item B
+实物份额（每对数依次为 Bob、Carol）
+  B  原分配 100/101 : 1/101 → 新分配 7/8 : 1/8
+
+同一套点数看两种分配（各列均为点数）
+原申报 · NYU 三件物品  |  原分配 → 新分配（变化）
+  Bob 估 Bob 的整份所得  6700/101 → 517/8（-1383/808）
+  Bob 估 Carol 的整份所得  3400/101 → 283/8（1383/808）
+  Carol 估 Bob 的整份所得  3400/101 → 139/4（439/404）
+  Carol 估 Carol 的整份所得  6700/101 → 261/4（-439/404）
+  其中 B，Bob 整件估 67，折成两方所得 6700/101 : 67/101 → 469/8 : 67/8
+  其中 B，Carol 整件估 34，折成两方所得 3400/101 : 34/101 → 119/4 : 17/4
+新申报 · NYU 三件物品  |  原分配 → 新分配（变化）
+  Bob 估 Bob 的整份所得  6200/101 → 261/4（1561/404）
+  Bob 估 Carol 的整份所得  3900/101 → 139/4（-1561/404）
+  Carol 估 Bob 的整份所得  3400/101 → 139/4（439/404）
+  Carol 估 Carol 的整份所得  6700/101 → 261/4（-439/404）
+  其中 B，Bob 整件估 62，折成两方所得 6200/101 : 62/101 → 217/4 : 31/4
+  其中 B，Carol 整件估 34，折成两方所得 3400/101 : 34/101 → 119/4 : 17/4
+外部估值 · NYU 三件物品  |  原分配 → 新分配（变化）
+  Bob 估 Bob 的整份所得  4000/101 → 60（2060/101）
+  Bob 估 Carol 的整份所得  6100/101 → 40（-2060/101）
+  Carol 估 Bob 的整份所得  500/101 → 395/8（35895/808）
+  Carol 估 Carol 的整份所得  9600/101 → 405/8（-35895/808）
+  其中 B，Bob 整件估 40，折成两方所得 4000/101 : 40/101 → 35 : 5
+  其中 B，Carol 整件估 5，折成两方所得 500/101 : 5/101 → 35/8 : 5/8
+已从记录中的报价重新核对全部份额和价值。
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /tmp/tmp_xld6yh1/wrong-asset.json --out /tmp/tmp_xld6yh1/wrong-d.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  Different  11 / 5 → Bob （报价较高）
+  B  62 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  B（31/17） → Different（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  Different  份额 1 : 0  |  Bob 看 11 : 0  |  Carol 看 5 : 0
+  B  份额 7/8 : 1/8  |  Bob 看 217/4 : 31/4  |  Carol 看 119/4 : 17/4
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 261/4，估 Carol 所得 139/4，合计 100 点
+  Carol 估 Bob 所得 139/4，估 Carol 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 /tmp/tmp_xld6yh1/wrong-d.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py compare /tmp/tmp_xld6yh1/d1.json /tmp/tmp_xld6yh1/wrong-d.json
+无法完成操作。物品名称不匹配。缺少 ['A']；另有 ['Different']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py scan /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p11-external.json 南 灯架 胶带 --limit 12 --floor 11 --basis /tmp/tmp_xld6yh1/custom-basis.json --out /tmp/tmp_xld6yh1/scan.json
+南 从 灯架 向 胶带 移 0 至 12 点
+固定评价依据为外部估值，南 的所得底线为 11 点（含）。
+达到底线的移点范围  10–12
+最低 10（首见移 0 点），最高 721/57（首见移 12 点）
+首个改变整件归属或拆分状态的移点数  10
+
+移点  |  外部估值下自身所得  |  当次申报下自身所得  |  拆分物  |  达到底线
+   0  |  10  |  700/11  |  灯架  |  否
+   1  |  1100/109  |  6900/109  |  灯架  |  否
+   2  |  275/27  |  1700/27  |  灯架  |  否
+   3  |  1100/107  |  6700/107  |  灯架  |  否
+   4  |  550/53  |  3300/53  |  灯架  |  否
+   5  |  220/21  |  1300/21  |  灯架  |  否
+   6  |  275/26  |  800/13  |  灯架  |  否
+   7  |  1100/103  |  6300/103  |  灯架  |  否
+   8  |  550/51  |  3100/51  |  灯架  |  否
+   9  |  1100/101  |  6100/101  |  灯架  |  否
+  10  |  11  |  60  |  无  |  是
+  11  |  663/56  |  1665/28  |  胶带  |  是
+  12  |  721/57  |  1120/19  |  胶带  |  是
+已保存可重算的敏感度记录 /tmp/tmp_xld6yh1/scan.json
+13 original scan rows, independently optimal and both external valuation axes match; qualifying shifts [10, 11, 12]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py report /tmp/tmp_xld6yh1/scan.json --point 7
+南 从 灯架 向 胶带 移 0 至 12 点
+固定评价依据为外部估值，南 的所得底线为 11 点（含）。
+达到底线的移点范围  10–12
+最低 10（首见移 0 点），最高 721/57（首见移 12 点）
+首个改变整件归属或拆分状态的移点数  10
+
+移点  |  外部估值下自身所得  |  当次申报下自身所得  |  拆分物  |  达到底线
+   7  |  1100/103  |  6300/103  |  灯架  |  否
+移 7 点的实物份额与固定估值矩阵（列序 北、南）
+  电池 的份额  1 : 0
+  画纸 的份额  1 : 0
+  胶带 的份额  1 : 0
+  灯架 的份额  3/103 : 100/103
+  北 估两方所得  9200/103 : 1100/103 点
+  南 估两方所得  9200/103 : 1100/103 点
+已从记录中的报价重新核对全部份额和价值。
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py report /tmp/tmp_xld6yh1/damaged.json --point 7
+无法完成操作。敏感度记录与从初始报价逐点重算的结果不一致
+PASS

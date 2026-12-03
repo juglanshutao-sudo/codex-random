@@ -1,0 +1,266 @@
+{
+  "window": [
+    -0.5,
+    0.5
+  ],
+  "alias_period": 0.25,
+  "units": "turns, ticks, turns/tick",
+  "inference_model": "constant angular velocity",
+  "dynamics_identified_by_three_readings": false,
+  "status": "tied_peaks",
+  "best_speeds": [
+    -0.45,
+    -0.2,
+    0.05,
+    0.3
+  ],
+  "gap_log_likelihood": 0.0,
+  "peaks": [
+    {
+      "speed": -0.45,
+      "kind": "interior",
+      "phase_at_first": 0.12500000000000003,
+      "wraps": [
+        -2,
+        -2
+      ],
+      "predictions": [
+        0.12500000000000003,
+        0.32499999999999996,
+        0.5249999999999999
+      ],
+      "residuals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_turns": 0.0,
+      "resultant": 3.0,
+      "relative_log_likelihood": 36.0,
+      "log_gap_from_supremum": 0.0
+    },
+    {
+      "speed": -0.2,
+      "kind": "interior",
+      "phase_at_first": 0.125,
+      "wraps": [
+        -1,
+        -1
+      ],
+      "predictions": [
+        0.125,
+        0.32499999999999996,
+        0.5249999999999999
+      ],
+      "residuals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_turns": 0.0,
+      "resultant": 3.0,
+      "relative_log_likelihood": 36.0,
+      "log_gap_from_supremum": 0.0
+    },
+    {
+      "speed": 0.05,
+      "kind": "interior",
+      "phase_at_first": 0.12499999999999999,
+      "wraps": [
+        0,
+        0
+      ],
+      "predictions": [
+        0.12499999999999999,
+        0.325,
+        0.525
+      ],
+      "residuals": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rms_turns": 0.0,
+      "resultant": 3.0,
+      "relative_log_likelihood": 36.0,
+      "log_gap_from_supremum": 0.0
+    },
+    {
+      "speed": 0.3,
+      "kind": "interior",
+      "phase_at_first": 0.12500000000000008,
+      "wraps": [
+        1,
+        1
+      ],
+      "predictions": [
+        0.12500000000000008,
+        0.32499999999999996,
+        0.5249999999999999
+      ],
+      "residuals": [
+        -1.1102230246251565e-16,
+        0.0,
+        0.0
+      ],
+      "rms_turns": 6.409875621278546e-17,
+      "resultant": 3.0,
+      "relative_log_likelihood": 36.0,
+      "log_gap_from_supremum": 0.0
+    },
+    {
+      "speed": -0.32500000000000007,
+      "kind": "interior",
+      "phase_at_first": 0.1250000000000005,
+      "wraps": [
+        -1,
+        -2
+      ],
+      "predictions": [
+        0.1250000000000005,
+        0.8250000000000002,
+        0.5249999999999999
+      ],
+      "residuals": [
+        -4.996003610813204e-16,
+        0.4999999999999998,
+        0.0
+      ],
+      "rms_turns": 0.28867513459481275,
+      "resultant": 1.0,
+      "relative_log_likelihood": 12.0,
+      "log_gap_from_supremum": 24.0
+    },
+    {
+      "speed": -0.07500000000000004,
+      "kind": "interior",
+      "phase_at_first": 0.1250000000000002,
+      "wraps": [
+        0,
+        -1
+      ],
+      "predictions": [
+        0.1250000000000002,
+        0.8250000000000001,
+        0.5249999999999999
+      ],
+      "residuals": [
+        -2.220446049250313e-16,
+        -0.5,
+        0.0
+      ],
+      "rms_turns": 0.28867513459481287,
+      "resultant": 1.0,
+      "relative_log_likelihood": 12.0,
+      "log_gap_from_supremum": 24.0
+    },
+    {
+      "speed": 0.17499999999999996,
+      "kind": "interior",
+      "phase_at_first": 0.12500000000000014,
+      "wraps": [
+        0,
+        1
+      ],
+      "predictions": [
+        0.12500000000000014,
+        0.825,
+        0.5249999999999999
+      ],
+      "residuals": [
+        -1.1102230246251565e-16,
+        -0.49999999999999994,
+        1.1102230246251565e-16
+      ],
+      "rms_turns": 0.28867513459481287,
+      "resultant": 1.0,
+      "relative_log_likelihood": 12.0,
+      "log_gap_from_supremum": 24.0
+    },
+    {
+      "speed": 0.42499999999999993,
+      "kind": "interior",
+      "phase_at_first": 0.1250000000000006,
+      "wraps": [
+        2,
+        1
+      ],
+      "predictions": [
+        0.1250000000000006,
+        0.8250000000000004,
+        0.5249999999999999
+      ],
+      "residuals": [
+        -6.106226635438361e-16,
+        0.49999999999999956,
+        0.0
+      ],
+      "rms_turns": 0.28867513459481264,
+      "resultant": 1.0,
+      "relative_log_likelihood": 12.0,
+      "log_gap_from_supremum": 24.0
+    }
+  ],
+  "upper_limit": {
+    "speed": 0.5,
+    "kind": "excluded_upper_limit",
+    "phase_at_first": 0.325,
+    "wraps": [
+      2,
+      2
+    ],
+    "predictions": [
+      0.325,
+      0.3250000000000002,
+      0.3250000000000002
+    ],
+    "residuals": [
+      -0.2,
+      0.0,
+      0.19999999999999973
+    ],
+    "rms_turns": 0.1632993161855451,
+    "resultant": 1.6180339887498933,
+    "relative_log_likelihood": 19.41640786499872,
+    "log_gap_from_supremum": 16.58359213500128
+  },
+  "tie_witness": [
+    {
+      "speed": -0.45,
+      "angles": [
+        0.12500000000000003,
+        0.32499999999999996,
+        0.5249999999999999
+      ]
+    },
+    {
+      "speed": -0.2,
+      "angles": [
+        0.125,
+        0.32499999999999996,
+        0.5249999999999999
+      ]
+    }
+  ],
+  "within_rms_limit": null,
+  "equal_score_certificates": [],
+  "upper_limit_shares_attained_optimum": false,
+  "input": {
+    "times": [
+      0,
+      4,
+      8
+    ],
+    "angles": [
+      0.125,
+      0.325,
+      0.525
+    ],
+    "window": [
+      -0.5,
+      0.5
+    ],
+    "kappa": 12
+  },
+  "nearest_arc_speed": 0.05
+}

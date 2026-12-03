@@ -1,0 +1,131 @@
+{
+  "slot": "P01",
+  "slug": "partition-tilt-window",
+  "title": "整数分拆均匀抽样的余量窗口",
+  "category": "F",
+  "code_directory": "partition-tilt-window--09cc1f--p01",
+  "user": "需要批量、均匀地产生固定总和组合样本的算法实验者",
+  "action": "设定总和、批量与可缓存的小部件种数，寻找预计算成本可以摊销的区间，并查看被拒绝的抽样与理论概率。",
+  "mechanism": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+  "delta": "历史 bead-partition（20261201-fd6c785e3e-P06）检查既有 NDX 成员集合。本题产生整数分拆，比较条件采样、拒绝率和均匀性。",
+  "refs": [
+    {
+      "url": "https://arxiv.org/html/1608.07922#S5.SS1",
+      "observation": "DeSalvo 2016 §5.1 给出 1…k 建表补全和 k=3 例。本项目复算零余量的上界，比较批量摊销和两种有理随机源原语的实际成本。"
+    },
+    {
+      "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/probabilistic-divideandconquer-a-new-exact-simulation-method-with-integer-partitions-as-an-example/85C6175903F96D32609D1BF6820A4664",
+      "observation": "Arratia 与 DeSalvo 用整数分拆展示概率分治改善拒绝成本。本题单独测有限窗口大小、可重用预计算和实际批量的交叉点。"
+    },
+    {
+      "url": "https://arxiv.org/abs/0909.2331",
+      "observation": "Kelleher 与 O’Sullivan 比较升、降序编码的枚举算法；升序枚举可独立核对小 n 的完备性和各分拆频率。"
+    },
+    {
+      "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html#sage.combinat.partition.Partitions_n.random_element_uniform",
+      "observation": "Sage 区分默认均匀测度和 Plancherel 测度，公开 random_element_uniform；据此固定验收的目标分布。"
+    }
+  ],
+  "batch": "20261202-09cc1fc359",
+  "owner": "/root/p01",
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "form": "Python 3 标准库 CLI 与可复现实验",
+  "keywords": [
+    "integer partitions",
+    "Boltzmann",
+    "probabilistic divide-and-conquer",
+    "rejection sampling",
+    "unranking"
+  ],
+  "entrypoint": "python -B run.py",
+  "reproduce": [
+    "python -B verify.py",
+    "python -B experiment.py --output rerun",
+    "python -B analyze.py --input rerun",
+    "python -B revision_checks.py",
+    "python -B experiment.py --study large-batch --output rerun-large",
+    "python -B analyze.py --study large-batch --input rerun-large",
+    "python -B prefix_checks.py",
+    "python -B exact_costs.py --output rerun-exact",
+    "python -B exact_costs.py --output rerun-exact --analyze-only --verify-samples"
+  ],
+  "versions": {
+    "V0": {
+      "code": [
+        "partitions.py",
+        "certify.py"
+      ],
+      "evidence": [
+        "DESIGN.md",
+        "evidence/v0-certificate.json"
+      ]
+    },
+    "V1": {
+      "code": [
+        "sampler.py",
+        "run.py",
+        "verify.py",
+        "experiment.py",
+        "analyze.py"
+      ],
+      "evidence": [
+        "samples/exact-replay.json",
+        "samples/float-replay.json",
+        "evidence/v1-tests.json",
+        "evidence/raw.csv",
+        "evidence/paired.csv",
+        "evidence/costs.csv",
+        "evidence/summary.json",
+        "evidence/environment.json"
+      ]
+    },
+    "V2": {
+      "code": [
+        "analyze.py",
+        "experiment.py",
+        "revision_checks.py"
+      ],
+      "evidence": [
+        "FOLLOWUP.md",
+        "evidence/v2-audit.json",
+        "evidence/v2-large/raw.csv",
+        "evidence/v2-large/paired.csv",
+        "evidence/v2-large/summary.json"
+      ],
+      "outcome": "十种原始记录篡改触发审计失败。432 条浮点 B=512 记录中 48 个配对均未双胜。"
+    },
+    "V3": {
+      "code": [
+        "sampler.py",
+        "run.py",
+        "prefix_checks.py",
+        "exact_costs.py"
+      ],
+      "evidence": [
+        "samples/prefix.json",
+        "evidence/v3-prefix-tests.json",
+        "evidence/v3-exact/raw.csv",
+        "evidence/v3-exact/costs.csv",
+        "evidence/v3-exact/paired.json",
+        "evidence/v3-exact/replay.json",
+        "evidence/v3-regression.json"
+      ],
+      "outcome": "增加 exact-prefix 有理阈值，548864 个数位区间通过，120 条代表配置精确抽样记录逐个复放。"
+    }
+  },
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P01",
+  "project_path": "partition-tilt-window--09cc1f--p01",
+  "core_mechanism": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+  "run": "python3 -B run.py --n 12 --k 3 --q 2/3 --batch 8 --seed 17 --trace 24",
+  "demo": "samples/exact-replay.json",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "a28fe1f5c040ef42117912268362f9a5ec648434",
+  "verified_source_tree": "4abcb4cc8f60884cce7e537924ecc32ac7c16cb5"
+}

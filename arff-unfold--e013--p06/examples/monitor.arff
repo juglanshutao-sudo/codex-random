@@ -1,0 +1,12 @@
+% 原创交接样本，观测对象为站点计数。
+@relation '站点, 复核'
+@attribute '积水, cm' real
+@attribute station {'西区', '东区, 下游', '?', '50%'}
+@attribute visits INTEGER
+@attribute ratio NUMERIC
+@data
+0,'西区',?,1.250
+{}
+{0 ?,1 '东区, 下游',2 0}
+{1 '?',2 8,3 -2e-3} % 标签问号来自字典
+{1 '50%',3 -0}

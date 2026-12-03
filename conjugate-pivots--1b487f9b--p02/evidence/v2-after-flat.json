@@ -1,0 +1,30 @@
+{
+  "target_period_s": 1.6,
+  "crossings_x_m": [
+    -0.43,
+    -0.4,
+    -0.15999999999999998,
+    0.18999999999999997,
+    0.37000000000000005
+  ],
+  "flat_segments_x_m": [
+    [
+      -0.4,
+      -0.43
+    ]
+  ],
+  "status": "ambiguous",
+  "pairs": [
+    {
+      "kind": "cross_branch",
+      "left_x_m": -0.15999999999999998,
+      "right_x_m": 0.37000000000000005,
+      "distance_m": 0.53,
+      "g_m_s2": 8.173266144652125,
+      "relative_product_residual": -0.2896000000000003
+    }
+  ],
+  "fit_g_m_s2": 8.10227836157933,
+  "sample_count": 9,
+  "fit_free_intercept_s2_m": 0.26133454005405665
+}

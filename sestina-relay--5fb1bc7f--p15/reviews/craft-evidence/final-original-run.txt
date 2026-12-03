@@ -1,0 +1,115 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python examples/rehearse.py /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo exit 0 $ python relay.py merge examples/baseline.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json examples/kit.json examples/nell.json
+《Inventory at Low Water》 · Kit Vale × Nell Ward
+已取 42/46 格 · 4 格待决 · 0 项形式校验问题
+
+[word.A]
+  底稿  'gong'
+  Kit Vale  'horn'
+  Nell Ward  'bell'
+
+[envoi.profile]
+  底稿  'FB-DA-EC'
+  Kit Vale  'AB-CD-EF'
+  Nell Ward  'BE-DC-FA'
+
+[I.1]
+  底稿  'The ticket clerk sets down the old brass gong.'
+  Kit Vale  'They bring a padded case for the fog horn.'
+  Nell Ward  'They give me a box for the ferry bell.'
+
+[VII.1]
+  底稿  'The light goes down behind a bank of mud.'
+  Kit Vale  'The horn takes one small sounding of the mud.'
+  Nell Ward  'One boot of mud. One thumbprint made of salt.'
+$ python relay.py publish /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/premature
+错误：不能定稿：4 个待决格，0 项校验错误。运行 status 查看。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json I.1 --editor 'Nell Ward' --author 'Kit Vale'
+I.1 已取。
+$ python relay.py undo /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json
+已撤销 I.1。原裁决可由 show 查看。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json word.A --editor 'Nell Ward' --author 'Nell Ward'
+word.A 已取。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json I.1 --editor 'Nell Ward' --author 'Nell Ward'
+I.1 已取。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json envoi.profile --editor 'Nell Ward' --author 'Nell Ward'
+envoi.profile 已取。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json VII.1 --editor 'Nell Ward' --author 'Nell Ward'
+VII.1 已取。
+$ python relay.py status /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json
+《Inventory at Low Water》 · Kit Vale × Nell Ward
+已取 46/46 格 · 0 格待决 · 3 项形式校验问题
+  ! II.2 末词应为 bell（实为 horn）
+  ! IV.5 末词应为 bell（实为 horn）
+  ! VI.6 末词应为 bell（实为 horn）
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json II.2 --editor 'Kit Vale' --text 'it used to lift whenever she rang the bell.'
+II.2 已取。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json IV.5 --editor 'Kit Vale' --text 'A schoolgirl reads the printed label, Bell,'
+IV.5 已取。
+$ python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json VI.6 --editor 'Kit Vale' --text 'She taps it once. I turn towards the bell.'
+VI.6 已取。
+$ python relay.py show /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json I.1
+{
+  "field": "I.1",
+  "base": "The ticket clerk sets down the old brass gong.",
+  "submissions": {
+    "Kit Vale": "They bring a padded case for the fog horn.",
+    "Nell Ward": "They give me a box for the ferry bell."
+  },
+  "pending": false,
+  "accepted": "They give me a box for the ferry bell.",
+  "credits": [
+    "Nell Ward"
+  ],
+  "active_decisions": [
+    {
+      "field": "I.1",
+      "mode": "author",
+      "editor": "Nell Ward",
+      "value": "They give me a box for the ferry bell.",
+      "source": "Nell Ward"
+    }
+  ],
+  "withdrawn_decisions": [
+    {
+      "field": "I.1",
+      "mode": "author",
+      "editor": "Nell Ward",
+      "value": "They bring a padded case for the fog horn.",
+      "source": "Kit Vale"
+    }
+  ]
+}
+$ python relay.py status /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json
+《Inventory at Low Water》 · Kit Vale × Nell Ward
+已取 46/46 格 · 0 格待决 · 0 项形式校验问题
+$ python relay.py publish /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/session.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/edition
+已定稿 39 行 → /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/edition
+$ python relay.py publish /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/edition/session.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/reopened
+已定稿 39 行 → /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/reopened
+重开归档；五个输出均逐字节相同。
+permuted + duplicate packets equal original sorted packets True
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py deal /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/edition/baseline.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/long.json --author River --parts I II III exit 0 
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py merge /tmp/lab41-craft-final-bm71ce64/v3-replay-15/demo/edition/baseline.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/proof.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/long.json exit 0 《Inventory at Low Water》 · River
+已取 46/46 格 · 0 格待决 · 0 项形式校验问题
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py resolve /tmp/lab41-craft-final-bm71ce64/v3-replay-15/proof.json I.1 --editor Review --text We heard a doorbell. exit 0 I.1 已取。
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py status /tmp/lab41-craft-final-bm71ce64/v3-replay-15/proof.json exit 0 《Inventory at Low Water》 · River
+已取 46/46 格 · 0 格待决 · 1 项形式校验问题
+  ! I.1 末词应为 bell（实为 doorbell）
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py publish /tmp/lab41-craft-final-bm71ce64/v3-replay-15/proof.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/blocked exit 2 错误：不能定稿：0 个待决格，1 项校验错误。运行 status 查看。
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py undo /tmp/lab41-craft-final-bm71ce64/v3-replay-15/proof.json exit 0 已撤销 I.1。原裁决可由 show 查看。
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py publish /tmp/lab41-craft-final-bm71ce64/v3-replay-15/proof.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/print exit 0 已定稿 39 行 → /tmp/lab41-craft-final-bm71ce64/v3-replay-15/print
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python relay.py publish /tmp/lab41-craft-final-bm71ce64/v3-replay-15/print/session.json /tmp/lab41-craft-final-bm71ce64/v3-replay-15/reopened exit 0 已定稿 39 行 → /tmp/lab41-craft-final-bm71ce64/v3-replay-15/reopened
+reopen byte-equal manuscript.txt eb51abd6486cb79e1ce8adee3277d04f98d6b7312b16f8767e8eaec46b307769
+reopen byte-equal session.json ee9f101f02a0a22330f883dfd0e343f6a39830e131b094510920c07955a3838f
+reopen byte-equal report.json fd0aa73f980b751bfe8f1b4293274a90d3c96866ac1cd7bfb2f45ae652a0b151
+reopen byte-equal reading.html 0d214a4b6802e0106227cac83c6cec7ca8936aa23722103482381b6558cea142
+reopen byte-equal baseline.json 6af83bb9c24a99e35f20a430f6791d0c61f779aa6750be519c4b78b5da7908d6
+default phone width/body width [390, 390] visible verse paragraphs 39
+default A5 print pages 2
+physical page 1 folio ['1 / 2'] markers [] last line III.6
+physical page 2 folio ['2 / 2'] markers [] last line VII.3
+long phone width/body width [390, 390] visible verse paragraphs 39
+long A5 print pages 3
+physical page 1 folio ['1 / 3'] markers ['Proofmark01', 'Proofmark02', 'Proofmark03', 'Proofmark04', 'Proofmark05', 'Proofmark06'] last line I.6
+physical page 2 folio ['2 / 3'] markers ['Proofmark07', 'Proofmark08', 'Proofmark09', 'Proofmark10', 'Proofmark11', 'Proofmark12', 'Proofmark13', 'Proofmark14', 'Proofmark15', 'Proofmark16', 'Proofmark17', 'Proofmark18'] last line III.6
+physical page 3 folio ['3 / 3'] markers [] last line VII.3

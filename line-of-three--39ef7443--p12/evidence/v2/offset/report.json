@@ -1,0 +1,60 @@
+{
+  "title": "Offset gauge",
+  "paper_mm": [
+    180.0,
+    250.0
+  ],
+  "middle_fraction": 0.5,
+  "projected_contact_mm": 0.375,
+  "target_abs": 0.01,
+  "printed_marks": {
+    "A": 81,
+    "C": 81,
+    "B": 81
+  },
+  "segments_over_target": 0,
+  "checks": [
+    {
+      "a": 1000000.1,
+      "b": 0.25,
+      "contact_y_mm": [
+        175.3,
+        159.25
+      ],
+      "cross_y_mm": 167.275,
+      "read": 1000000.3500000001,
+      "status": "inside",
+      "corner_y_mm": [
+        166.9,
+        167.20000000000002,
+        167.35,
+        167.65
+      ],
+      "on_scale_interval": [
+        1000000.3429906543,
+        1000000.3570093459
+      ]
+    },
+    {
+      "a": 1000000.4,
+      "b": 0.25,
+      "contact_y_mm": [
+        143.2,
+        159.25
+      ],
+      "cross_y_mm": 151.225,
+      "read": 1000000.6499999999,
+      "status": "inside",
+      "corner_y_mm": [
+        150.85,
+        151.15,
+        151.29999999999998,
+        151.6
+      ],
+      "on_scale_interval": [
+        1000000.6429906541,
+        1000000.6570093457
+      ]
+    }
+  ]
+}

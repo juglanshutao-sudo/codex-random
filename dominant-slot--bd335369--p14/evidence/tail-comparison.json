@@ -1,0 +1,145 @@
+{
+  "comparison": "tail_ticks",
+  "base_tail": 2,
+  "variant_tail": 3,
+  "first_changed_decision": 2,
+  "base_status": "drained",
+  "variant_status": "drained",
+  "base_rounds": [
+    {
+      "number": 1,
+      "start": 0,
+      "candidates": [
+        "opening"
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "opening"
+      ],
+      "losses": []
+    },
+    {
+      "number": 2,
+      "start": 17,
+      "candidates": [
+        "queued"
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "queued"
+      ],
+      "losses": []
+    },
+    {
+      "number": 3,
+      "start": 34,
+      "candidates": [
+        "urgent"
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "urgent"
+      ],
+      "losses": []
+    }
+  ],
+  "variant_rounds": [
+    {
+      "number": 1,
+      "start": 0,
+      "candidates": [
+        "opening"
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "opening"
+      ],
+      "losses": []
+    },
+    {
+      "number": 2,
+      "start": 18,
+      "candidates": [
+        "queued",
+        "urgent"
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "urgent"
+      ],
+      "losses": [
+        {
+          "frame": "queued",
+          "field": "ID10",
+          "logical": 1,
+          "tick": 19
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "start": 36,
+      "candidates": [
+        "queued"
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "queued"
+      ],
+      "losses": []
+    }
+  ],
+  "frames": [
+    {
+      "name": "opening",
+      "arrival": 0,
+      "base": {
+        "attempts": 1,
+        "first_start": 0,
+        "win_start": 0,
+        "wait_to_win_start": 0
+      },
+      "variant": {
+        "attempts": 1,
+        "first_start": 0,
+        "win_start": 0,
+        "wait_to_win_start": 0
+      },
+      "wait_delta": 0
+    },
+    {
+      "name": "queued",
+      "arrival": 1,
+      "base": {
+        "attempts": 1,
+        "first_start": 17,
+        "win_start": 17,
+        "wait_to_win_start": 16
+      },
+      "variant": {
+        "attempts": 2,
+        "first_start": 18,
+        "win_start": 36,
+        "wait_to_win_start": 35
+      },
+      "wait_delta": 19
+    },
+    {
+      "name": "urgent",
+      "arrival": 18,
+      "base": {
+        "attempts": 1,
+        "first_start": 34,
+        "win_start": 34,
+        "wait_to_win_start": 16
+      },
+      "variant": {
+        "attempts": 1,
+        "first_start": 18,
+        "win_start": 18,
+        "wait_to_win_start": 0
+      },
+      "wait_delta": -16
+    }
+  ]
+}

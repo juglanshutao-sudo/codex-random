@@ -1,0 +1,127 @@
+{
+  "cases": {
+    "k33": {
+      "full_partitions": 127,
+      "full_leaves": 72,
+      "pruned_partitions": 9,
+      "pruned_leaves": 2,
+      "symmetry": {
+        "mode": "exact-swaps",
+        "swap_checks": 15,
+        "branches_skipped": 12,
+        "swap_examples": [
+          [
+            "_:v4",
+            "_:v5"
+          ],
+          [
+            "_:v3",
+            "_:v4"
+          ],
+          [
+            "_:v3",
+            "_:v5"
+          ],
+          [
+            "_:v1",
+            "_:v2"
+          ],
+          [
+            "_:v0",
+            "_:v1"
+          ],
+          [
+            "_:v0",
+            "_:v2"
+          ],
+          [
+            "_:v1",
+            "_:v2"
+          ],
+          [
+            "_:v0",
+            "_:v1"
+          ],
+          [
+            "_:v0",
+            "_:v2"
+          ],
+          [
+            "_:v4",
+            "_:v5"
+          ],
+          [
+            "_:v3",
+            "_:v4"
+          ],
+          [
+            "_:v3",
+            "_:v5"
+          ]
+        ]
+      },
+      "last_insufficient_budget": 8,
+      "sha256": "db4ca82fbc85bddce004b98fbddac019ed3949150f287e45338d317ec6f8bf97"
+    },
+    "prism": {
+      "full_partitions": 19,
+      "full_leaves": 12,
+      "pruned_partitions": 19,
+      "pruned_leaves": 12,
+      "symmetry": {
+        "mode": "exact-swaps",
+        "swap_checks": 21,
+        "branches_skipped": 0,
+        "swap_examples": []
+      },
+      "last_insufficient_budget": 18,
+      "sha256": "b3541c0fafd5ae9ac6036ce31a176391080ecbcf261f3029cda7d6a60441118e"
+    },
+    "six-cycle": {
+      "full_partitions": 7,
+      "full_leaves": 6,
+      "pruned_partitions": 7,
+      "pruned_leaves": 6,
+      "symmetry": {
+        "mode": "exact-swaps",
+        "swap_checks": 15,
+        "branches_skipped": 0,
+        "swap_examples": []
+      },
+      "last_insufficient_budget": 6,
+      "sha256": "169e73ba97bb420f32615aee91855048c65ec6d5cb73611171fde25f5892091b"
+    },
+    "two-triangles": {
+      "full_partitions": 25,
+      "full_leaves": 18,
+      "pruned_partitions": 25,
+      "pruned_leaves": 18,
+      "symmetry": {
+        "mode": "exact-swaps",
+        "swap_checks": 33,
+        "branches_skipped": 0,
+        "swap_examples": []
+      },
+      "last_insufficient_budget": 24,
+      "sha256": "ead6e250f7afaf71bc5da21ea9ea7348c2bddb8e144d119103ab39780a85eaf8"
+    },
+    "w3c-diamond": {
+      "full_partitions": 1,
+      "full_leaves": 1,
+      "pruned_partitions": 1,
+      "pruned_leaves": 1,
+      "symmetry": {
+        "mode": "exact-swaps",
+        "swap_checks": 0,
+        "branches_skipped": 0,
+        "swap_examples": []
+      },
+      "last_insufficient_budget": 0,
+      "sha256": "ddb45b61b86ec8e344f7f7d6995b88b2eb306b9d568778a99c57a9291741b361"
+    }
+  },
+  "oracle_masks": 512,
+  "oracle_classes": 104,
+  "prism_k33_permutations": 720,
+  "prism_k33_matches": 0
+}

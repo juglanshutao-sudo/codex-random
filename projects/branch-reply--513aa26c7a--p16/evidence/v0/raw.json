@@ -1,0 +1,35 @@
+{
+  "equal_traces": [
+    [],
+    [
+      "a"
+    ],
+    [
+      "a",
+      "b"
+    ],
+    [
+      "a",
+      "c"
+    ]
+  ],
+  "attack": [
+    "start",
+    "a",
+    "both"
+  ],
+  "all_responses_and_missing_actions": [
+    [
+      "b-only",
+      [
+        "c"
+      ]
+    ],
+    [
+      "c-only",
+      [
+        "b"
+      ]
+    ]
+  ]
+}

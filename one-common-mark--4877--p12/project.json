@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P12",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P12",
+  "title": "缺印鉴定室",
+  "category": "B",
+  "core_mechanism": "有限射影平面生成相交恰一的牌，受控单格损坏和全牌交集见证驱动推断关卡。",
+  "user_action": "玩家检查印坏的符号牌组，逐步用牌对冲突推断待修符号并验整副牌。",
+  "input_output": "种子和修复选择 → 被破坏不变量、验印报告与通关",
+  "path": "one-common-mark--4877--p12",
+  "owner": "/root/p12",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8012 --bind 127.0.0.1",
+  "review": "reviews/README.md",
+  "v1_commit": "add4f88677b8106c713bb5a7332d7a7edd4196cf",
+  "source_commit": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "verified_commits": {
+    "review_games": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
+}

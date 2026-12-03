@@ -1,0 +1,23 @@
+{
+  "title": "一耳两路",
+  "sample_rate": 24000,
+  "control_phrase": "灯号",
+  "movements": [
+    {"name":"渡口", "pause_after_s":0.72, "phrases":[
+      {"name":"探绳","cycles":8,"slot_ms":[225,190],"interval":[2,2],"roots":[50,50,53,52],"voice":"felt","level":[0.28,0.56],"pedals":[0,4]},
+      {"name":"顺水","cycles":12,"slot_ms":[190,155],"interval":[2,5],"roots":[50,50,53,52,50,48],"voice":"felt","level":[0.56,0.72],"pedals":[0,6]},
+      {"name":"引线","cycles":8,"slot_ms":[155,134],"interval":[5,7],"roots":[50,53,55,53,52,50,48,45],"voice":"reed","level":[0.71,0.44],"pedals":[0,4]}
+    ]},
+    {"name":"隔江", "pause_after_s":0.84, "phrases":[
+      {"name":"挑灯","cycles":10,"slot_ms":[141,104],"interval":[7,14],"roots":[50,50,53,55,50],"voice":"reed","level":[0.52,0.85],"pedals":[0,5]},
+      {"name":"逆流","cycles":12,"slot_ms":[104,104],"interval":[14,9],"roots":[50,48,50,53,52,48],"voice":"brass","level":[0.82,0.58],"pedals":[0,4,8]},
+      {"name":"灯号","cycles":16,"slot_ms":[120,120],"interval":[12,12],"roots":[57],"voice":"plain","level":[0.58,0.58],"pedals":[],"breath_before_s":0.65},
+      {"name":"应答","cycles":8,"slot_ms":[104,135],"interval":[12,7],"roots":[57,55,53,52,50,48,45,45],"voice":"brass","level":[0.64,0.29],"pedals":[0,4]}
+    ]},
+    {"name":"回汊", "pause_after_s":0.75, "phrases":[
+      {"name":"背潮","cycles":10,"slot_ms":[125,150],"interval":[12,7],"roots":[45,48,50,52,53],"voice":"glass","level":[0.46,0.74],"pedals":[0,5]},
+      {"name":"倒影","cycles":10,"slot_ms":[150,192],"interval":[7,2],"roots":[55,53,52,50,48],"voice":"reed","level":[0.66,0.53],"pedals":[0,5]},
+      {"name":"系缆","cycles":8,"slot_ms":[192,266],"interval":[2,0],"roots":[50,50,53,52,50,48,50,50],"voice":"felt","level":[0.52,0.14],"pedals":[0,4,7]}
+    ]}
+  ]
+}

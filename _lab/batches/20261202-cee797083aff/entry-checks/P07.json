@@ -1,0 +1,38 @@
+{
+  "source_commit": "80913638a83e1b7c1d2f8e36c9a9523ad3ec4900",
+  "slot": "P07",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "column.py",
+        "integrate",
+        "data/AQM00091765_2026050500.txt",
+        "--station",
+        "AQM00091765",
+        "--utc",
+        "2026-05-05T00",
+        "--bottom",
+        "1000",
+        "--top",
+        "500",
+        "--break-at",
+        "850",
+        "700",
+        "--format",
+        "diagnosis"
+      ],
+      "status": 0,
+      "stdout_bytes": 746,
+      "stdout_sha256": "cdc29ba586791884d2a5de5f647d73201d1d51e8e5fdf4ad4b7000f6fbf185e5",
+      "excerpt": "AQM00091765  2026-05-05T00  PARTIAL\nSupported PW: 64.9180 mm  |  complete column: n/a mm\nbottom   top hPa   covered   missing hPa    supported mm   mean r g/kg   supported PW %\n1000.00   850.00    150.00         0.00          28.941        18.921            44.58\n 850.00   700.00    150.00         0.00          22.257        14.551            34.28\n 700.00   500.00    183.52        16.48          13.720         7.332            21.13\nCoverage runs (ledger positions counted from 1):\n  1000–639.43 hPa  integrated  ledger 1–37  58.1551 mm\n  639.43–622.95 hPa  gap  ledger 38–39  unusable_endpoint, source lines [42, 43, 44]\n    line 43: temperatur",
+      "stderr": ""
+    }
+  ],
+  "demo": "evidence/v3-interrupted.txt",
+  "demo_after_run_sha256": "cdc29ba586791884d2a5de5f647d73201d1d51e8e5fdf4ad4b7000f6fbf185e5",
+  "published_demo_sha256": "cdc29ba586791884d2a5de5f647d73201d1d51e8e5fdf4ad4b7000f6fbf185e5",
+  "published_demo_bytes": 746,
+  "demo_after_run_bytes": 746
+}

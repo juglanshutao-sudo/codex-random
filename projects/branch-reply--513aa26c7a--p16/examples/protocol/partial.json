@@ -1,0 +1,4 @@
+{"states":["idle","timer-armed","cancel-armed","closed"],"initial":"idle",
+ "transitions":[["idle","send","timer-armed"],["idle","send","cancel-armed"],
+                ["timer-armed","retry","idle"],["cancel-armed","cancel","closed"],
+                ["timer-armed","cancel","closed"]]}

@@ -1,0 +1,796 @@
+{
+  "schema": "edition-proof/1",
+  "teaching_sample": true,
+  "snapshot": {
+    "serial": "DEMO-042",
+    "date": "2026-12-02",
+    "source": "自制教学快照 · 岸线编辑室"
+  },
+  "files": {
+    "xml": {
+      "name": "teaching-ranges.xml",
+      "sha256": "af3e749e4ce67803b6d2d75f7d40ff90d6964bab64ac7b1a492c115d0b94a46e"
+    },
+    "csv": {
+      "name": "editions.csv",
+      "sha256": "660a6b8ee6266018f86ea2cead4b6a74189751e846aa7aea44322cde45f02d0a"
+    }
+  },
+  "summary": {
+    "editions": 7,
+    "needs_review": 5
+  },
+  "issues": [
+    {
+      "code": "other_sku",
+      "field": "scan_ean",
+      "expected_sku": "COAST-HB",
+      "matched_skus": [
+        "COAST-PB"
+      ],
+      "message": "扫描主码对应 COAST-PB"
+    },
+    {
+      "code": "other_sku",
+      "field": "scan_ean",
+      "expected_sku": "COAST-PB",
+      "matched_skus": [
+        "COAST-HB"
+      ],
+      "message": "扫描主码对应 COAST-HB"
+    },
+    {
+      "code": "registrant_unconfirmed",
+      "field": "registered_isbn",
+      "expected_sku": "ISLE-HB",
+      "matched_skus": [],
+      "message": "登记书号校验位正确，出版者号段未获确认。"
+    },
+    {
+      "code": "registrant_unconfirmed",
+      "field": "cover_isbn",
+      "expected_sku": "ISLE-HB",
+      "matched_skus": [],
+      "message": "封底展示校验位正确，出版者号段未获确认。"
+    },
+    {
+      "code": "registrant_unconfirmed",
+      "field": "scan_ean",
+      "expected_sku": "ISLE-HB",
+      "matched_skus": [],
+      "message": "扫描主码校验位正确，出版者号段未获确认。"
+    },
+    {
+      "code": "missing",
+      "field": "scan_ean",
+      "expected_sku": "TIDE-PB",
+      "matched_skus": [],
+      "message": "扫描主码缺失"
+    },
+    {
+      "code": "checksum",
+      "field": "scan_ean",
+      "expected_sku": "SAND-02",
+      "matched_skus": [],
+      "message": "扫描主码校验位错误"
+    }
+  ],
+  "editions": [
+    {
+      "sku": "COAST-HB",
+      "title": "海岸线手记",
+      "binding": "精装",
+      "registered_isbn": "9780123401014",
+      "cover_isbn": "978-0-12-340101-4",
+      "scan_ean": "9780123401021",
+      "price_addon": "53900",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9780123401014",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "12",
+              "340101",
+              "4"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0123401",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "1234010",
+                "interval": "0000000-2499999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "COAST-HB"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9780123401014",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "12",
+              "340101",
+              "4"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0123401",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "1234010",
+                "interval": "0000000-2499999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "COAST-HB"
+          ]
+        },
+        "scan_ean": {
+          "isbn13": "9780123401021",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "12",
+              "340102",
+              "1"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0123401",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "1234010",
+                "interval": "0000000-2499999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "COAST-PB"
+          ]
+        }
+      },
+      "issues": [
+        {
+          "code": "other_sku",
+          "field": "scan_ean",
+          "expected_sku": "COAST-HB",
+          "matched_skus": [
+            "COAST-PB"
+          ],
+          "message": "扫描主码对应 COAST-PB"
+        }
+      ]
+    },
+    {
+      "sku": "COAST-PB",
+      "title": "海岸线手记",
+      "binding": "平装",
+      "registered_isbn": "9780123401021",
+      "cover_isbn": "978-0-12-340102-1",
+      "scan_ean": "9780123401014",
+      "price_addon": "51900",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9780123401021",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "12",
+              "340102",
+              "1"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0123401",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "1234010",
+                "interval": "0000000-2499999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "COAST-PB"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9780123401021",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "12",
+              "340102",
+              "1"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0123401",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "1234010",
+                "interval": "0000000-2499999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "COAST-PB"
+          ]
+        },
+        "scan_ean": {
+          "isbn13": "9780123401014",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "12",
+              "340101",
+              "4"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0123401",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "1234010",
+                "interval": "0000000-2499999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "COAST-HB"
+          ]
+        }
+      },
+      "issues": [
+        {
+          "code": "other_sku",
+          "field": "scan_ean",
+          "expected_sku": "COAST-PB",
+          "matched_skus": [
+            "COAST-HB"
+          ],
+          "message": "扫描主码对应 COAST-HB"
+        }
+      ]
+    },
+    {
+      "sku": "FIELD-01",
+      "title": "田野测绘簿",
+      "binding": "线装",
+      "registered_isbn": "9797121234568",
+      "cover_isbn": "979-712-123-456-8",
+      "scan_ean": "9797121234568",
+      "price_addon": "",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9797121234568",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "979",
+              "712",
+              "123",
+              "456",
+              "8"
+            ],
+            "evidence": [
+              {
+                "prefix": "979",
+                "key": "7121234",
+                "interval": "7000000-7999999",
+                "length": 3
+              },
+              {
+                "prefix": "979-712",
+                "key": "1234560",
+                "interval": "0000000-9999999",
+                "length": 3
+              }
+            ]
+          },
+          "matched_skus": [
+            "FIELD-01"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9797121234568",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "979",
+              "712",
+              "123",
+              "456",
+              "8"
+            ],
+            "evidence": [
+              {
+                "prefix": "979",
+                "key": "7121234",
+                "interval": "7000000-7999999",
+                "length": 3
+              },
+              {
+                "prefix": "979-712",
+                "key": "1234560",
+                "interval": "0000000-9999999",
+                "length": 3
+              }
+            ]
+          },
+          "matched_skus": [
+            "FIELD-01"
+          ]
+        },
+        "scan_ean": {
+          "isbn13": "9797121234568",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "979",
+              "712",
+              "123",
+              "456",
+              "8"
+            ],
+            "evidence": [
+              {
+                "prefix": "979",
+                "key": "7121234",
+                "interval": "7000000-7999999",
+                "length": 3
+              },
+              {
+                "prefix": "979-712",
+                "key": "1234560",
+                "interval": "0000000-9999999",
+                "length": 3
+              }
+            ]
+          },
+          "matched_skus": [
+            "FIELD-01"
+          ]
+        }
+      },
+      "issues": []
+    },
+    {
+      "sku": "ISLE-HB",
+      "title": "群岛来信",
+      "binding": "精装",
+      "registered_isbn": "9780394444406",
+      "cover_isbn": "9780394444406",
+      "scan_ean": "9780394444406",
+      "price_addon": "90000",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9780394444406",
+          "sourceLength": 13,
+          "range": {
+            "status": "registrant_unconfirmed",
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0394444",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "3944444",
+                "interval": "3000000-3999999",
+                "length": 0
+              }
+            ]
+          },
+          "matched_skus": [
+            "ISLE-HB"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9780394444406",
+          "sourceLength": 13,
+          "range": {
+            "status": "registrant_unconfirmed",
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0394444",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "3944444",
+                "interval": "3000000-3999999",
+                "length": 0
+              }
+            ]
+          },
+          "matched_skus": [
+            "ISLE-HB"
+          ]
+        },
+        "scan_ean": {
+          "isbn13": "9780394444406",
+          "sourceLength": 13,
+          "range": {
+            "status": "registrant_unconfirmed",
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0394444",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "3944444",
+                "interval": "3000000-3999999",
+                "length": 0
+              }
+            ]
+          },
+          "matched_skus": [
+            "ISLE-HB"
+          ]
+        }
+      },
+      "issues": [
+        {
+          "code": "registrant_unconfirmed",
+          "field": "registered_isbn",
+          "expected_sku": "ISLE-HB",
+          "matched_skus": [],
+          "message": "登记书号校验位正确，出版者号段未获确认。"
+        },
+        {
+          "code": "registrant_unconfirmed",
+          "field": "cover_isbn",
+          "expected_sku": "ISLE-HB",
+          "matched_skus": [],
+          "message": "封底展示校验位正确，出版者号段未获确认。"
+        },
+        {
+          "code": "registrant_unconfirmed",
+          "field": "scan_ean",
+          "expected_sku": "ISLE-HB",
+          "matched_skus": [],
+          "message": "扫描主码校验位正确，出版者号段未获确认。"
+        }
+      ]
+    },
+    {
+      "sku": "TIDE-PB",
+      "title": "潮汐观测录",
+      "binding": "平装",
+      "registered_isbn": "9781201002222",
+      "cover_isbn": "978-12-01-00222-2",
+      "scan_ean": "",
+      "price_addon": "",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9781201002222",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "12",
+              "01",
+              "00222",
+              "2"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "1201002",
+                "interval": "1000000-1299999",
+                "length": 2
+              },
+              {
+                "prefix": "978-12",
+                "key": "0100222",
+                "interval": "0000000-9999999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "TIDE-PB"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9781201002222",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "12",
+              "01",
+              "00222",
+              "2"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "1201002",
+                "interval": "1000000-1299999",
+                "length": 2
+              },
+              {
+                "prefix": "978-12",
+                "key": "0100222",
+                "interval": "0000000-9999999",
+                "length": 2
+              }
+            ]
+          },
+          "matched_skus": [
+            "TIDE-PB"
+          ]
+        },
+        "scan_ean": {
+          "error": "missing"
+        }
+      },
+      "issues": [
+        {
+          "code": "missing",
+          "field": "scan_ean",
+          "expected_sku": "TIDE-PB",
+          "matched_skus": [],
+          "message": "扫描主码缺失"
+        }
+      ]
+    },
+    {
+      "sku": "SAND-02",
+      "title": "砂石标本册",
+      "binding": "平装",
+      "registered_isbn": "9780257001517",
+      "cover_isbn": "978-0-257-00151-7",
+      "scan_ean": "9780257001518",
+      "price_addon": "",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9780257001517",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "257",
+              "00151",
+              "7"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0257001",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "2570015",
+                "interval": "2500000-2999999",
+                "length": 3
+              }
+            ]
+          },
+          "matched_skus": [
+            "SAND-02"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9780257001517",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "257",
+              "00151",
+              "7"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0257001",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "2570015",
+                "interval": "2500000-2999999",
+                "length": 3
+              }
+            ]
+          },
+          "matched_skus": [
+            "SAND-02"
+          ]
+        },
+        "scan_ean": {
+          "error": "checksum"
+        }
+      },
+      "issues": [
+        {
+          "code": "checksum",
+          "field": "scan_ean",
+          "expected_sku": "SAND-02",
+          "matched_skus": [],
+          "message": "扫描主码校验位错误"
+        }
+      ]
+    },
+    {
+      "sku": "LIGHT-01",
+      "title": "灯塔索引",
+      "binding": "精装",
+      "registered_isbn": "0-8044-2957-X",
+      "cover_isbn": "978-0-8044-2957-3",
+      "scan_ean": "9780804429573",
+      "price_addon": "",
+      "numbers": {
+        "registered_isbn": {
+          "isbn13": "9780804429573",
+          "sourceLength": 10,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "8044",
+              "2957",
+              "3"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0804429",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "8044295",
+                "interval": "8000000-8999999",
+                "length": 4
+              }
+            ]
+          },
+          "matched_skus": [
+            "LIGHT-01"
+          ]
+        },
+        "cover_isbn": {
+          "isbn13": "9780804429573",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "8044",
+              "2957",
+              "3"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0804429",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "8044295",
+                "interval": "8000000-8999999",
+                "length": 4
+              }
+            ]
+          },
+          "matched_skus": [
+            "LIGHT-01"
+          ]
+        },
+        "scan_ean": {
+          "isbn13": "9780804429573",
+          "sourceLength": 13,
+          "range": {
+            "status": "confirmed",
+            "parts": [
+              "978",
+              "0",
+              "8044",
+              "2957",
+              "3"
+            ],
+            "evidence": [
+              {
+                "prefix": "978",
+                "key": "0804429",
+                "interval": "0000000-0999999",
+                "length": 1
+              },
+              {
+                "prefix": "978-0",
+                "key": "8044295",
+                "interval": "8000000-8999999",
+                "length": 4
+              }
+            ]
+          },
+          "matched_skus": [
+            "LIGHT-01"
+          ]
+        }
+      },
+      "issues": []
+    }
+  ]
+}

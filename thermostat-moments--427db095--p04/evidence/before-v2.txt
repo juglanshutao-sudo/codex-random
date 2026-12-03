@@ -1,0 +1,27 @@
+mass stiffness h scheme math_class status sample_normalized_q2_p2
+98.0 8.0 6.999999999999999 BAOAB ? boundary
+98.0 8.0 6.999999999999999 ABOBA ? boundary
+98.0 8.0 7.0 BAOAB ? unstable
+98.0 8.0 7.0 ABOBA ? unstable
+98.0 8.0 7.000000000000001 BAOAB ? unstable
+98.0 8.0 7.000000000000001 ABOBA ? unstable
+75.0 12.0 4.999999999999999 BAOAB ? unresolved_precision
+75.0 12.0 4.999999999999999 ABOBA ? unresolved_precision
+75.0 12.0 5.0 BAOAB ? unresolved_precision
+75.0 12.0 5.0 ABOBA ? unresolved_precision
+75.0 12.0 5.000000000000001 BAOAB ? boundary
+75.0 12.0 5.000000000000001 ABOBA ? boundary
+1.0 1.0 1.9999999999999998 BAOAB ? unresolved_precision
+1.0 1.0 1.9999999999999998 ABOBA ? unresolved_precision
+1.0 1.0 2.0 BAOAB ? boundary
+1.0 1.0 2.0 ABOBA ? boundary
+1.0 1.0 2.0000000000000004 BAOAB ? unstable
+1.0 1.0 2.0000000000000004 ABOBA ? unstable
+1.0000000000000002 1.0 2.0 BAOAB ? boundary
+1.0000000000000002 1.0 2.0 ABOBA ? boundary
+0.16 1.0 0.8 BAOAB ? boundary
+0.16 1.0 0.8 ABOBA ? boundary
+1.0 1.0 1.0 BAOAB ? stable 0.907349037 0.66721166
+1.0 1.0 1.0 ABOBA ? stable 1.04381273 1.45703003
+1e+308 1e+308 1.0 BAOAB ? stable 0 1.00271773
+1e+308 1e+308 1.0 ABOBA ? stable 0 1.0485402

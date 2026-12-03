@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Needle Phrases — Scratch score editor</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header><div class="mark" aria-hidden="true">⁄⁄</div><div class="titling"><h1>Needle Phrases</h1><span>Scratch score editor</span></div><div class="format">32 kHz <b>／</b> MONO</div></header>
+<section class="topline" aria-label="Phrase transport">
+  <label class="project-select">Phrase<select id="preset" aria-label="Starting phrase"></select></label>
+  <label class="tempo">Tempo <span><input type="number" id="bpm" min="45" max="180" step="1" value="96" required aria-label="Tempo" aria-describedby="bpm-error"> BPM</span><small class="field-error" id="bpm-error" aria-live="polite" hidden></small></label>
+  <button id="listen" class="play">Play phrase</button>
+</section>
+<div class="desk">
+<section class="work">
+<div class="sectionhead"><div><p class="kicker">MOTION SCORE</p><h2>Read head</h2></div><p class="legend"><i></i> Source position</p></div>
+<div id="plot" tabindex="0" role="group" aria-label="Motion score. Left or right selects a keyframe. Up or down moves it."></div>
+<p class="instructions">Drag a point to move the needle. Use ← → to select and ↑ ↓ to adjust. Alt + ← → moves the selected point in time.</p>
+<div class="controls"><label>Keyframe <select id="point"></select></label><label>Point time<select id="time" aria-label="Point time, sixteenths"></select></label><label>Source position <span><input type="number" id="position" min="0" max="100" step="any" required aria-describedby="position-error"> %</span><small class="field-error" id="position-error" aria-live="polite" hidden></small></label><div class="motion"><span>Next stroke</span><strong id="direction"></strong></div></div>
+<div class="sectionhead faderhead"><div><p class="kicker">CUT PATTERN</p><h2>Crossfader</h2></div><p class="legend"><i></i> Open <i class="closed-key"></i> Closed</p></div>
+<div id="pads" aria-label="Sixteenth-note fader switches"></div>
+<p class="instructions">Each switch opens or closes one sixteenth note.</p>
+</section>
+<aside>
+<section class="source">
+<p class="kicker">SOURCE RECORD</p><h2>Wax syllable</h2>
+<div class="sleeve" aria-hidden="true"><div class="vinyl"><div class="label"><b>WAX</b><i></i><small>SYLLABLE</small></div></div><div class="sleevecaption">NP — 01</div></div>
+<p class="caption">A one-second synthesized vowel with a breath attack and a falling pitch.</p>
+<div class="sourceactions"><button id="audition">▷ &nbsp; Hear source</button><button id="sourcewav">Source WAV ↓</button></div>
+</section>
+<section class="output">
+<p class="kicker">BOUNCE</p><h2>Export phrase</h2><p id="length"></p>
+<button id="wav" class="download">Download WAV <b>↓</b></button>
+<div class="files"><button id="svg">Score SVG</button><button id="csv">Beat CSV</button></div>
+</section>
+</aside></div>
+<section class="save"><label>Phrase name<input id="name" required maxlength="64" value="Velvet relay" aria-describedby="name-error"><small class="field-error" id="name-error" aria-live="polite" hidden></small></label><button id="save">Save score JSON</button><button id="open">Open score…</button><input type="file" id="file" accept=".json,application/json" hidden></section>
+<p id="status" role="status" aria-live="polite">Ready to play.</p>
+</main><script src="dsp.js"></script><script src="score.js"></script><script src="app.js"></script></body></html>

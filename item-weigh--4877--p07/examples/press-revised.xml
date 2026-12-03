@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assessmentItem xmlns="http://www.imsglobal.org/xsd/imsqti_v2p1" identifier="press_check" title="印前交付复核" adaptive="false" timeDependent="false">
+  <responseDeclaration identifier="RESPONSE" cardinality="multiple" baseType="identifier">
+    <correctResponse><value>bleed</value><value>fonts</value></correctResponse>
+    <mapping defaultValue="0" lowerBound="0" upperBound="2">
+      <mapEntry mapKey="bleed" mappedValue="1"/>
+      <mapEntry mapKey="fonts" mappedValue="1"/>
+      <mapEntry mapKey="delete" mappedValue="-1.5"/>
+    </mapping>
+  </responseDeclaration>
+  <outcomeDeclaration identifier="SCORE" cardinality="single" baseType="float"/>
+  <itemBody><choiceInteraction responseIdentifier="RESPONSE" minChoices="0" maxChoices="2" shuffle="false">
+    <prompt>交付印厂前，哪些操作属于输出文件检查？</prompt>
+    <simpleChoice identifier="bleed">核对出血尺寸</simpleChoice>
+    <simpleChoice identifier="fonts">检查字体嵌入</simpleChoice>
+    <simpleChoice identifier="poster">更换桌面壁纸</simpleChoice>
+    <simpleChoice identifier="delete">删除全部链接图像</simpleChoice>
+  </choiceInteraction></itemBody>
+  <responseProcessing template="http://www.imsglobal.org/question/qti_v2p1/rptemplates/map_response"/>
+</assessmentItem>

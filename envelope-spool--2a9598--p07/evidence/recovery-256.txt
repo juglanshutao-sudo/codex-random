@@ -1,0 +1,8 @@
+split: 256 messages | 2119354 bytes | SHA-256 5262d5f805f37984139fa9516e828232d17f9d7e01ca2bafa9c17d7c70750126
+audit: verified 254/256; changed=7; missing=193; extra=notes.eml; original=verified
+--offset 0 -> 000001.eml | offset=0 | bytes=8235 | SHA-256 0a8af970f65b149e57bbf145e192f1f741aeb7b547b54691ac6515544e62b843
+--offset 1589435 -> 000192.eml | offset=1581156 | bytes=8239 | SHA-256 b00593623e11ce02e76bc59a16bbe903f88b34ecc2e3a2a501458bc299f6e9ba
+--offset 1589436 -> 000193.eml | offset=1589436 | bytes=8239 | SHA-256 dc49a165393f2ee3ede7e0899a252ec46228fa2600a7751fbba4bf10efc911f4
+--message 193 -> 000193.eml | offset=1589436 | bytes=8239 | SHA-256 dc49a165393f2ee3ede7e0899a252ec46228fa2600a7751fbba4bf10efc911f4
+--offset 2119353 -> 000256.eml | offset=2111076 | bytes=8237 | SHA-256 a83d15d3105935ed41c459646453b14de2fd08e3c4d51c83c5fe52df864d2bca
+wrong original rejected; existing output preserved; source, manifest and damaged files untouched

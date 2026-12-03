@@ -1,0 +1,329 @@
+{
+  "schema": "bidi-run-sheet/1",
+  "unicode": "16.0.0",
+  "engine": "(GNU FriBidi) 1.0.16",
+  "input": {
+    "text": "A \u05d0\u05d1\ud83a\udd00 12 \u05d1  \u05d2",
+    "base": "ltr",
+    "breaks": [
+      11
+    ]
+  },
+  "paragraphs": [
+    {
+      "start": 0,
+      "end": 13,
+      "base_level": 0,
+      "isolates": [],
+      "orphan_pdi": []
+    }
+  ],
+  "lines": [
+    {
+      "paragraph": 0,
+      "start": 0,
+      "end": 11,
+      "logical_to_visual": [
+        0,
+        1,
+        9,
+        8,
+        7,
+        6,
+        4,
+        5,
+        3,
+        2,
+        10
+      ],
+      "visual_to_logical": [
+        0,
+        1,
+        9,
+        8,
+        6,
+        7,
+        5,
+        4,
+        3,
+        2,
+        10
+      ]
+    },
+    {
+      "paragraph": 0,
+      "start": 11,
+      "end": 13,
+      "logical_to_visual": [
+        1,
+        0
+      ],
+      "visual_to_logical": [
+        12,
+        11
+      ]
+    }
+  ],
+  "chars": [
+    {
+      "logical": 0,
+      "code": "U+0041",
+      "token": "A",
+      "bidi": "L",
+      "utf8": [
+        0,
+        1
+      ],
+      "utf16": [
+        0,
+        1
+      ],
+      "line": 0,
+      "visual": 0,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 0,
+      "line_level": 0
+    },
+    {
+      "logical": 1,
+      "code": "U+0020",
+      "token": "SP",
+      "bidi": "WS",
+      "utf8": [
+        1,
+        2
+      ],
+      "utf16": [
+        1,
+        2
+      ],
+      "line": 0,
+      "visual": 1,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 0,
+      "line_level": 0
+    },
+    {
+      "logical": 2,
+      "code": "U+05D0",
+      "token": "U+05D0",
+      "bidi": "R",
+      "utf8": [
+        2,
+        4
+      ],
+      "utf16": [
+        2,
+        3
+      ],
+      "line": 0,
+      "visual": 9,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 3,
+      "code": "U+05D1",
+      "token": "U+05D1",
+      "bidi": "R",
+      "utf8": [
+        4,
+        6
+      ],
+      "utf16": [
+        3,
+        4
+      ],
+      "line": 0,
+      "visual": 8,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 4,
+      "code": "U+1E900",
+      "token": "U+1E900",
+      "bidi": "R",
+      "utf8": [
+        6,
+        10
+      ],
+      "utf16": [
+        4,
+        6
+      ],
+      "line": 0,
+      "visual": 7,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 5,
+      "code": "U+0020",
+      "token": "SP",
+      "bidi": "WS",
+      "utf8": [
+        10,
+        11
+      ],
+      "utf16": [
+        6,
+        7
+      ],
+      "line": 0,
+      "visual": 6,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 6,
+      "code": "U+0031",
+      "token": "1",
+      "bidi": "EN",
+      "utf8": [
+        11,
+        12
+      ],
+      "utf16": [
+        7,
+        8
+      ],
+      "line": 0,
+      "visual": 4,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 2,
+      "line_level": 2
+    },
+    {
+      "logical": 7,
+      "code": "U+0032",
+      "token": "2",
+      "bidi": "EN",
+      "utf8": [
+        12,
+        13
+      ],
+      "utf16": [
+        8,
+        9
+      ],
+      "line": 0,
+      "visual": 5,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 2,
+      "line_level": 2
+    },
+    {
+      "logical": 8,
+      "code": "U+0020",
+      "token": "SP",
+      "bidi": "WS",
+      "utf8": [
+        13,
+        14
+      ],
+      "utf16": [
+        9,
+        10
+      ],
+      "line": 0,
+      "visual": 3,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 9,
+      "code": "U+05D1",
+      "token": "U+05D1",
+      "bidi": "R",
+      "utf8": [
+        14,
+        16
+      ],
+      "utf16": [
+        10,
+        11
+      ],
+      "line": 0,
+      "visual": 2,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 10,
+      "code": "U+0020",
+      "token": "SP",
+      "bidi": "WS",
+      "utf8": [
+        16,
+        17
+      ],
+      "utf16": [
+        11,
+        12
+      ],
+      "line": 0,
+      "visual": 10,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 0
+    },
+    {
+      "logical": 11,
+      "code": "U+0020",
+      "token": "SP",
+      "bidi": "WS",
+      "utf8": [
+        17,
+        18
+      ],
+      "utf16": [
+        12,
+        13
+      ],
+      "line": 1,
+      "visual": 1,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    },
+    {
+      "logical": 12,
+      "code": "U+05D2",
+      "token": "U+05D2",
+      "bidi": "R",
+      "utf8": [
+        18,
+        20
+      ],
+      "utf16": [
+        13,
+        14
+      ],
+      "line": 1,
+      "visual": 0,
+      "x9_removed": false,
+      "bidi_control": false,
+      "paragraph_level": 1,
+      "line_level": 1
+    }
+  ]
+}

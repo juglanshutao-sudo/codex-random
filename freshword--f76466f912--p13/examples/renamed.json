@@ -1,0 +1,71 @@
+{
+  "tags": [
+    "scan"
+  ],
+  "start": "v0",
+  "accept": [
+    "v3"
+  ],
+  "states": {
+    "v0": {
+      "scan": {
+        "same": [
+          "v1",
+          "store"
+        ],
+        "other": [
+          "v1",
+          "store"
+        ]
+      }
+    },
+    "v1": {
+      "scan": {
+        "same": [
+          "v4",
+          "clear"
+        ],
+        "other": [
+          "v2",
+          "keep"
+        ]
+      }
+    },
+    "v2": {
+      "scan": {
+        "same": [
+          "v4",
+          "clear"
+        ],
+        "other": [
+          "v3",
+          "clear"
+        ]
+      }
+    },
+    "v3": {
+      "scan": {
+        "same": [
+          "v4",
+          "clear"
+        ],
+        "other": [
+          "v4",
+          "clear"
+        ]
+      }
+    },
+    "v4": {
+      "scan": {
+        "same": [
+          "v4",
+          "clear"
+        ],
+        "other": [
+          "v4",
+          "clear"
+        ]
+      }
+    }
+  }
+}

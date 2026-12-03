@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P11",
+  "slot": "P11",
+  "title": "转场的那一侧",
+  "category": "D",
+  "core_mechanism": "演员有向轴、摄影机侧别及针孔投影给出相邻镜头的几何见证，保留有意重新建立的创作决定。",
+  "keywords": [
+    "双人戏",
+    "分镜",
+    "机位图",
+    "越轴",
+    "屏幕方向",
+    "预演"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V3",
+  "run": "python3 -m http.server 7111 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P11/README.md",
+  "examples": [
+    "examples/scene.axis.json",
+    "examples/scene.storyboard.html",
+    "examples/scene.pdf",
+    "examples/neutral-bridge.axis.json",
+    "examples/neutral-bridge.storyboard.html"
+  ],
+  "audience": "分镜创作者预演对话连续性",
+  "main_user_action": "放置演员和摄影机，编排镜头并检查过轴，导出分镜",
+  "inputs_outputs": "舞台坐标及镜头 → 转场诊断、播放与分镜纸",
+  "path": "axis-cutboard--f76466f912--p11",
+  "owner": "/root/p11",
+  "delivery_summary": "在俯视舞台布置双人戏，把画外、过轴和中性过渡落实到真实镜头与分镜纸。",
+  "limits": "服务双人场面调度；越轴可以是创作选择。",
+  "reviewed_tree": "de33438cc77e9318fd727f7630f8c714eaf964cc",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_studio",
+      "report": "reviews/P11/studio/final.md"
+    }
+  ],
+  "verified_code_commit": "97d5865cfcab979f609b592521f76f9fc0dacd47"
+}

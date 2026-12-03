@@ -1,0 +1,15 @@
+test_budgets (test_bags.CliTests.test_budgets) ... ok
+test_input_protection (test_bags.CliTests.test_input_protection) ... ok
+test_stdin_roundtrip (test_bags.CliTests.test_stdin_roundtrip) ... ok
+test_bad_graphs (test_bags.InvalidTests.test_bad_graphs) ... ok
+test_bad_order (test_bags.InvalidTests.test_bad_order) ... ok
+test_tampered_certificates (test_bags.InvalidTests.test_tampered_certificates) ... ok
+test_families (test_bags.WidthTests.test_families) ... ok
+test_isolates_and_components (test_bags.WidthTests.test_isolates_and_components) ... ok
+test_loop_parallel_comments (test_bags.WidthTests.test_loop_parallel_comments) ... ok
+test_pace_path (test_bags.WidthTests.test_pace_path) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.561s
+
+OK

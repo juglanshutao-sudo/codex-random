@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<CourseData xmlns="http://www.orienteering.org/datastandard/3.0" iofVersion="3.0" creator="Relay Proof · training example">
+  <Event>
+    <Name>松岭林场春季接力</Name>
+  </Event>
+  <RaceCourseData raceNumber="1">
+    <Control type="Control">
+      <Id>31</Id>
+    </Control>
+    <Control type="Control">
+      <Id>36</Id>
+    </Control>
+    <Control type="Control">
+      <Id>42</Id>
+    </Control>
+    <Control type="Control">
+      <Id>47</Id>
+    </Control>
+    <Control type="Control">
+      <Id>54</Id>
+    </Control>
+    <Control type="Control">
+      <Id>57</Id>
+    </Control>
+    <Control type="Control">
+      <Id>90</Id>
+    </Control>
+    <Control type="Finish">
+      <Id>F</Id>
+    </Control>
+    <Control type="Start">
+      <Id>S</Id>
+    </Control>
+    <Course>
+      <Name>西叉 A</Name>
+      <CourseFamily>林缘</CourseFamily>
+      <CourseControl type="Start">
+        <Control>S</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>31</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>42</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>36</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>90</Control>
+      </CourseControl>
+      <CourseControl type="Finish">
+        <Control>F</Control>
+      </CourseControl>
+    </Course>
+    <Course>
+      <Name>东叉 B</Name>
+      <CourseFamily>林缘</CourseFamily>
+      <CourseControl type="Start">
+        <Control>S</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>31</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>47</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>36</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>90</Control>
+      </CourseControl>
+      <CourseControl type="Finish">
+        <Control>F</Control>
+      </CourseControl>
+    </Course>
+    <Course>
+      <Name>山脊</Name>
+      <CourseFamily>山脊</CourseFamily>
+      <CourseControl type="Start">
+        <Control>S</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>54</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>57</Control>
+      </CourseControl>
+      <CourseControl type="Control">
+        <Control>90</Control>
+      </CourseControl>
+      <CourseControl type="Finish">
+        <Control>F</Control>
+      </CourseControl>
+    </Course>
+    <TeamCourseAssignment>
+      <BibNumber>101</BibNumber>
+      <TeamName>北坡</TeamName>
+      <ClassName>公开组</ClassName>
+      <TeamMemberCourseAssignment>
+        <Leg>1</Leg>
+        <CourseName>西叉 A</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>1</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>2</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>3</Leg>
+        <CourseName>东叉 B</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+    </TeamCourseAssignment>
+    <TeamCourseAssignment>
+      <BibNumber>102</BibNumber>
+      <TeamName>云杉</TeamName>
+      <ClassName>公开组</ClassName>
+      <TeamMemberCourseAssignment>
+        <Leg>1</Leg>
+        <CourseName>东叉 B</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>1</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>2</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>3</Leg>
+        <CourseName>西叉 A</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+    </TeamCourseAssignment>
+    <TeamCourseAssignment>
+      <BibNumber>103</BibNumber>
+      <TeamName>赤松</TeamName>
+      <ClassName>公开组</ClassName>
+      <TeamMemberCourseAssignment>
+        <Leg>1</Leg>
+        <CourseName>西叉 A</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>1</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>2</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>3</Leg>
+        <CourseName>西叉 A</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+    </TeamCourseAssignment>
+    <TeamCourseAssignment>
+      <BibNumber>104</BibNumber>
+      <TeamName>石径</TeamName>
+      <ClassName>公开组</ClassName>
+      <TeamMemberCourseAssignment>
+        <Leg>1</Leg>
+        <CourseName>西叉 A</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>1</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>2</Leg>
+        <LegOrder>2</LegOrder>
+        <CourseName>山脊</CourseName>
+        <CourseFamily>山脊</CourseFamily>
+      </TeamMemberCourseAssignment>
+      <TeamMemberCourseAssignment>
+        <Leg>3</Leg>
+        <CourseName>东叉 B</CourseName>
+        <CourseFamily>林缘</CourseFamily>
+      </TeamMemberCourseAssignment>
+    </TeamCourseAssignment>
+  </RaceCourseData>
+</CourseData>

@@ -1,0 +1,201 @@
+{
+  "frozen": "061ed81f009327898875ef157fba6d01d4265377",
+  "cases": {
+    "开印": {
+      "loss": {
+        "beat": "03 / 04",
+        "paid": "02 / 03",
+        "phase": "结算 · 最终点数",
+        "zones": "架 I\n+3\n—\n空架\n等待补位\n架 II\n+2\n—\n空架\n等待补位\n架 III\n+1\n朱砂壶\n03 点 · 入窗\n窗口 1–5",
+        "decision": "本班失约\n到期未交：朱砂壶（第 3 拍）\n撤销末拍\n回看分岔",
+        "queue": "本册三件已全部上架。",
+        "orders": "潮纹双耳瓶\n第 3 拍交付 · 7 点\n✓ 已交\n麦穗高足盏\n第 1 拍交付 · 3 点\n✓ 已交\n朱砂执壶\n窗口 1–5 点\n03"
+      },
+      "originalReplay": {
+        "code": "HR1/first-impression/LB/L-/LA",
+        "ledger": "第 1 拍 · 麦穗盏 3 点（架 I） / 第 3 拍 · 潮纹瓶 7 点（架 II）"
+      },
+      "fork": {
+        "title": "第 3 拍的分岔",
+        "sides": "实际走法\n换左两架，交潮纹瓶\n\n队列已空。\n\n到期未交：朱砂壶（第 3 拍）\n\n可行替代\n换左两架，交朱砂壶\n\n队列已空。\n\n这条路径在第 4 拍交齐。",
+        "note": "试读保留当前局面。回到原局，撤销 1 拍可亲自改选。",
+        "dialogBounds": {
+          "x": 18,
+          "y": 69.125,
+          "width": 339,
+          "height": 528.75
+        },
+        "dialogOverflow": {
+          "scrollWidth": 337,
+          "clientWidth": 337,
+          "scrollHeight": 524,
+          "clientHeight": 524
+        },
+        "prefix": "第 02 / 04 拍\n分岔前\n潮纹瓶 5 ｜ 空架 ｜ 朱砂壶 2\n已交 1 / 3",
+        "undoCount": 1
+      },
+      "readFrames": [
+        {
+          "swap": "L",
+          "sale": "朱砂壶",
+          "frame": "第 03 / 04 拍\n换左两架，交朱砂壶\n空架 ｜ 潮纹瓶 7 ｜ 空架\n已交 2 / 3"
+        },
+        {
+          "swap": "L",
+          "sale": "潮纹瓶",
+          "frame": "第 04 / 04 拍\n换左两架，交潮纹瓶\n空架 ｜ 空架 ｜ 空架\n已交 3 / 3 · 本班齐单"
+        }
+      ],
+      "originalAfterClosingAndReloading": {
+        "code": "HR1/first-impression/LB/L-/LA",
+        "ledger": "第 1 拍 · 麦穗盏 3 点（架 I） / 第 3 拍 · 潮纹瓶 7 点（架 II）"
+      },
+      "undoneAndReloaded": [
+        {
+          "code": "HR1/first-impression/LB/L-",
+          "ledger": "第 1 拍 · 麦穗盏 3 点（架 I）"
+        }
+      ],
+      "liveWin": {
+        "beat": "04 / 04",
+        "paid": "03 / 03",
+        "phase": "结算 · 最终点数",
+        "zones": "架 I\n+3\n—\n空架\n等待补位\n架 II\n+2\n—\n空架\n等待补位\n架 III\n+1\n—\n空架\n等待补位",
+        "decision": "本班齐单\n4 拍完成 · 最短 3 拍\n下一册 →\n查看交单记录",
+        "queue": "本册三件已全部上架。",
+        "orders": "潮纹双耳瓶\n第 4 拍交付 · 10 点\n✓ 已交\n麦穗高足盏\n第 1 拍交付 · 3 点\n✓ 已交\n朱砂执壶\n第 3 拍交付 · 3 点\n✓ 已交"
+      },
+      "liveWinReplay": {
+        "code": "HR1/first-impression/LB/L-/LC/LA",
+        "ledger": "第 1 拍 · 麦穗盏 3 点（架 I） / 第 3 拍 · 朱砂壶 3 点（架 III） / 第 4 拍 · 潮纹瓶 10 点（架 I）"
+      }
+    },
+    "迟交": {
+      "loss": {
+        "beat": "04 / 07",
+        "paid": "02 / 05",
+        "phase": "结算 · 最终点数",
+        "zones": "架 I\n+3\n霁蓝罐\n00 点 · 未足\n窗口 8–9\n架 II\n+2\n麦穗盏\n05 点 · 入窗\n窗口 5–6\n架 III\n+1\n朱砂壶\n08 点 · 入窗\n窗口 6–9",
+        "decision": "本班失约\n到期未交：麦穗盏（第 4 拍）\n撤销末拍\n回看分岔",
+        "queue": "候补已全部入场。",
+        "orders": "潮纹双耳瓶\n第 3 拍交付 · 8 点\n✓ 已交\n麦穗高足盏\n窗口 5–6 点\n04\n朱砂执壶\n窗口 6–9 点\n06\n苔绿梅瓶\n第 4 拍交付 · 3 点\n✓ 已交\n霁蓝盖罐\n窗口 8–9 点\n07"
+      },
+      "originalReplay": {
+        "code": "HR1/slow-release/R-/L-/LA/RD",
+        "ledger": "第 3 拍 · 潮纹瓶 8 点（架 I） / 第 4 拍 · 苔绿瓶 3 点（架 I）"
+      },
+      "fork": {
+        "title": "第 2 拍的分岔",
+        "sides": "实际走法\n换左两架，暂缓交单\n\n队首苔绿瓶仍在候补。\n\n从拍末起，所有后续分支均无法交齐。\n\n可行替代\n换右两架，暂缓交单\n\n队首苔绿瓶仍在候补。\n\n这条路径在第 7 拍交齐。",
+        "note": "试读保留当前局面。回到原局，撤销 3 拍可亲自改选。",
+        "dialogBounds": {
+          "x": 18,
+          "y": 69.125,
+          "width": 339,
+          "height": 528.75
+        },
+        "dialogOverflow": {
+          "scrollWidth": 337,
+          "clientWidth": 337,
+          "scrollHeight": 524,
+          "clientHeight": 524
+        },
+        "prefix": "第 01 / 07 拍\n分岔前\n潮纹瓶 3 ｜ 朱砂壶 2 ｜ 麦穗盏 1\n已交 0 / 5",
+        "undoCount": 3
+      },
+      "readFrames": [
+        {
+          "swap": "R",
+          "sale": "-",
+          "frame": "第 02 / 07 拍\n换右两架，暂缓交单\n潮纹瓶 6 ｜ 麦穗盏 3 ｜ 朱砂壶 3\n已交 0 / 5"
+        },
+        {
+          "swap": "R",
+          "sale": "潮纹瓶",
+          "frame": "第 03 / 07 拍\n换右两架，交潮纹瓶\n苔绿瓶 0 ｜ 朱砂壶 5 ｜ 麦穗盏 4\n已交 1 / 5"
+        },
+        {
+          "swap": "R",
+          "sale": "麦穗盏",
+          "frame": "第 04 / 07 拍\n换右两架，交麦穗盏\n苔绿瓶 3 ｜ 霁蓝罐 0 ｜ 朱砂壶 6\n已交 2 / 5"
+        },
+        {
+          "swap": "L",
+          "sale": "苔绿瓶",
+          "frame": "第 05 / 07 拍\n换左两架，交苔绿瓶\n霁蓝罐 3 ｜ 空架 ｜ 朱砂壶 7\n已交 3 / 5"
+        },
+        {
+          "swap": "L",
+          "sale": "朱砂壶",
+          "frame": "第 06 / 07 拍\n换左两架，交朱砂壶\n空架 ｜ 霁蓝罐 5 ｜ 空架\n已交 4 / 5"
+        },
+        {
+          "swap": "L",
+          "sale": "霁蓝罐",
+          "frame": "第 07 / 07 拍\n换左两架，交霁蓝罐\n空架 ｜ 空架 ｜ 空架\n已交 5 / 5 · 本班齐单"
+        }
+      ],
+      "originalAfterClosingAndReloading": {
+        "code": "HR1/slow-release/R-/L-/LA/RD",
+        "ledger": "第 3 拍 · 潮纹瓶 8 点（架 I） / 第 4 拍 · 苔绿瓶 3 点（架 I）"
+      },
+      "undoneAndReloaded": [
+        {
+          "code": "HR1/slow-release/R-/L-/LA",
+          "ledger": "第 3 拍 · 潮纹瓶 8 点（架 I）"
+        },
+        {
+          "code": "HR1/slow-release/R-/L-",
+          "ledger": "本拍尚无交单。"
+        },
+        {
+          "code": "HR1/slow-release/R-",
+          "ledger": "本拍尚无交单。"
+        }
+      ],
+      "liveWin": {
+        "beat": "07 / 07",
+        "paid": "05 / 05",
+        "phase": "结算 · 最终点数",
+        "zones": "架 I\n+3\n—\n空架\n等待补位\n架 II\n+2\n—\n空架\n等待补位\n架 III\n+1\n—\n空架\n等待补位",
+        "decision": "本班齐单\n7 拍完成 · 最短 6 拍\n下一册 →\n查看交单记录",
+        "queue": "候补已全部入场。",
+        "orders": "潮纹双耳瓶\n第 3 拍交付 · 9 点\n✓ 已交\n麦穗高足盏\n第 4 拍交付 · 6 点\n✓ 已交\n朱砂执壶\n第 6 拍交付 · 8 点\n✓ 已交\n苔绿梅瓶\n第 5 拍交付 · 5 点\n✓ 已交\n霁蓝盖罐\n第 7 拍交付 · 8 点\n✓ 已交"
+      },
+      "liveWinReplay": {
+        "code": "HR1/slow-release/R-/R-/RA/RB/LD/LC/LE",
+        "ledger": "第 3 拍 · 潮纹瓶 9 点（架 I） / 第 4 拍 · 麦穗盏 6 点（架 II） / 第 5 拍 · 苔绿瓶 5 点（架 II） / 第 6 拍 · 朱砂壶 8 点（架 III） / 第 7 拍 · 霁蓝罐 8 点（架 I）"
+      }
+    }
+  },
+  "chromium": "156.0.8078.79",
+  "viewport": {
+    "width": 375,
+    "height": 667
+  },
+  "errors": [],
+  "deadline": {
+    "preview": {
+      "beat": "02 / 04",
+      "paid": "01 / 03",
+      "phase": "第 3 拍 · 预演",
+      "zones": "架 I\n+3\n—\n空架\n等待补位\n架 II\n+2\n潮纹瓶\n07 点 · 入窗\n窗口 6–10\n架 III\n+1\n朱砂壶\n03 点 · 入窗\n窗口 1–5",
+      "decision": "本拍截止 · 朱砂壶\n第二步\n交一件，或暂缓。\n交潮纹瓶\n交朱砂壶 · 本拍截止\n暂缓交单",
+      "queue": "本册三件已全部上架。",
+      "orders": "潮纹双耳瓶\n窗口 6–10 点\n04\n麦穗高足盏\n第 1 拍交付 · 3 点\n✓ 已交\n朱砂执壶\n窗口 1–5 点\n03"
+    },
+    "visibleWarning": {
+      "x": 14,
+      "y": 510.046875,
+      "width": 347,
+      "height": 27
+    },
+    "visibleDueButton": {
+      "x": 14,
+      "y": 589.046875,
+      "width": 148.90625,
+      "height": 36
+    },
+    "pageWidth": 375
+  }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="en-US">
+  <info>
+    <title>Author Year Lens — editorial experiment</title>
+    <id>https://example.org/styles/author-year-lens-editor</id>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+  </info>
+  <macro name="creators">
+    <names variable="author"><name form="short" initialize-with=". " delimiter=", " /></names>
+  </macro>
+  <macro name="year"><date variable="issued"><date-part name="year"/></date></macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-names="true"
+            disambiguate-add-givenname="true" givenname-disambiguation-rule="by-cite" disambiguate-add-year-suffix="true">
+    <layout delimiter="; "><group delimiter=" "><text macro="creators"/><text macro="year"/></group></layout>
+  </citation>
+  <bibliography>
+    <sort><key variable="call-number"/><key variable="title"/></sort>
+    <layout><group delimiter=". "><text macro="creators"/><text variable="title"/><text macro="year"/></group></layout>
+  </bibliography>
+</style>

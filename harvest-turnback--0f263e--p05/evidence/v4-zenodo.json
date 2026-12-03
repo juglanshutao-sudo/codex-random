@@ -1,0 +1,100 @@
+{
+  "recover_steps": [
+    {
+      "decision_time": "2026-12-03T14:45:40Z",
+      "action": "advance",
+      "request_url": "https://zenodo.org/oai2d?verb=ListRecords&metadataPrefix=oai_dc&from=2024-12-13T02%3A04%3A54Z&until=2024-12-13T02%3A04%3A55Z",
+      "response_sha256": "da0fdccbe2a31d5efc1066f77c8c4c612e900b8ba01bd6d6dd09978fda2d3c5c",
+      "response_date": "2026-12-03T14:45:41Z",
+      "page": {
+        "window": 2,
+        "page": 1,
+        "attempt": 1,
+        "sha256": "da0fdccbe2a31d5efc1066f77c8c4c612e900b8ba01bd6d6dd09978fda2d3c5c",
+        "response_date": "2026-12-03T14:45:41Z",
+        "http_status": 200,
+        "record_count": 1,
+        "outcome": "terminal"
+      },
+      "prior_checkpoint": {
+        "scope": {
+          "baseURL": "https://zenodo.org/oai2d",
+          "metadataPrefix": "oai_dc"
+        },
+        "until": "2024-12-13T02:04:54Z"
+      },
+      "checkpoint": {
+        "scope": {
+          "baseURL": "https://zenodo.org/oai2d",
+          "metadataPrefix": "oai_dc"
+        },
+        "until": "2024-12-13T02:04:55Z"
+      },
+      "state": "terminal",
+      "next_request": null,
+      "unique_versions_before": 1,
+      "unique_versions_after": 1,
+      "conflict_groups_before": 0,
+      "conflict_groups_after": 0
+    },
+    {
+      "decision_time": "2026-12-03T14:45:41Z",
+      "action": "advance",
+      "request_url": "https://zenodo.org/oai2d?verb=ListRecords&metadataPrefix=oai_dc&from=2024-12-13T02%3A04%3A55Z&until=2024-12-13T02%3A04%3A56Z",
+      "response_sha256": "6f7c83dec3babbb8d148fd891c4cdd739d15925c8ef1fdd460f279e90ee665cf",
+      "response_date": "2026-12-03T14:45:42Z",
+      "page": {
+        "window": 3,
+        "page": 1,
+        "attempt": 1,
+        "sha256": "6f7c83dec3babbb8d148fd891c4cdd739d15925c8ef1fdd460f279e90ee665cf",
+        "response_date": "2026-12-03T14:45:42Z",
+        "http_status": 422,
+        "errors": [
+          "noRecordsMatch"
+        ],
+        "outcome": "empty"
+      },
+      "prior_checkpoint": {
+        "scope": {
+          "baseURL": "https://zenodo.org/oai2d",
+          "metadataPrefix": "oai_dc"
+        },
+        "until": "2024-12-13T02:04:55Z"
+      },
+      "checkpoint": {
+        "scope": {
+          "baseURL": "https://zenodo.org/oai2d",
+          "metadataPrefix": "oai_dc"
+        },
+        "until": "2024-12-13T02:04:56Z"
+      },
+      "state": "empty",
+      "next_request": null,
+      "unique_versions_before": 1,
+      "unique_versions_after": 1,
+      "conflict_groups_before": 0,
+      "conflict_groups_after": 0
+    }
+  ],
+  "standalone_capture_page": {
+    "window": 1,
+    "page": 1,
+    "attempt": 1,
+    "sha256": "a44cefdc9f75cb34dd649c53fabc8c0f5b8fd08ebd6f951f6d7df390c9c070e0",
+    "response_date": "2026-12-03T14:45:43Z",
+    "http_status": 422,
+    "errors": [
+      "noRecordsMatch"
+    ],
+    "outcome": "empty"
+  },
+  "standalone_checkpoint": {
+    "scope": {
+      "baseURL": "https://zenodo.org/oai2d",
+      "metadataPrefix": "oai_dc"
+    },
+    "until": "2024-12-13T02:04:56Z"
+  },
+  "offline_replays": 2
+}

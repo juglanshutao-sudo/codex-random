@@ -1,0 +1,115 @@
+{
+  "fit": {
+    "first": 0.0,
+    "last": 2.0,
+    "n": 3,
+    "rows": [
+      2,
+      3,
+      4
+    ],
+    "axis": [
+      1.0,
+      -5e-19,
+      -0.0
+    ],
+    "center": [
+      2.6666666666666665,
+      -1.3333333333333334e-18,
+      0.0
+    ],
+    "eigen_fractions": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "dec_deg": 0.0,
+    "inc_deg": -0.0,
+    "mad_deg": 0.0,
+    "dang_deg": 0.0,
+    "fit_endpoints": [
+      [
+        1.0,
+        -5e-19,
+        0.0
+      ],
+      [
+        4.0,
+        -2e-18,
+        0.0
+      ]
+    ]
+  },
+  "sensitivity": [
+    {
+      "change": "extend_start",
+      "unavailable": "outside measured range"
+    },
+    {
+      "change": "trim_start",
+      "first": 1.0,
+      "last": 2.0,
+      "unavailable": "fewer than three distinct good treatment levels"
+    },
+    {
+      "change": "trim_end",
+      "first": 0.0,
+      "last": 1.0,
+      "unavailable": "fewer than three distinct good treatment levels"
+    },
+    {
+      "change": "extend_end",
+      "unavailable": "outside measured range"
+    }
+  ],
+  "measurements": [
+    {
+      "row": 2,
+      "step": 0.0,
+      "method": "AF_mT",
+      "vector": [
+        4.0,
+        -2e-18,
+        0.0
+      ],
+      "quality": "good",
+      "reason": "",
+      "included": true,
+      "exclusion_reasons": []
+    },
+    {
+      "row": 3,
+      "step": 1.0,
+      "method": "AF_mT",
+      "vector": [
+        3.0,
+        -1.5e-18,
+        0.0
+      ],
+      "quality": "good",
+      "reason": "",
+      "included": true,
+      "exclusion_reasons": []
+    },
+    {
+      "row": 4,
+      "step": 2.0,
+      "method": "AF_mT",
+      "vector": [
+        1.0,
+        -5e-19,
+        0.0
+      ],
+      "quality": "good",
+      "reason": "",
+      "included": true,
+      "exclusion_reasons": []
+    }
+  ],
+  "specimen": "unit",
+  "protocol": "AF_mT",
+  "step_unit": "mT",
+  "frame": "specimen north/east/down",
+  "input_sha256": "937ad6bbeae2b2c41242675ac0b1009745a0928cb8f104f1159a435077a44b42",
+  "model": "free line, equally weighted observations"
+}

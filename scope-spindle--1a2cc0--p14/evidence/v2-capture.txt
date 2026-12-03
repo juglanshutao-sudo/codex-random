@@ -1,0 +1,9 @@
+6:19 | different
+hygienic | value 25
+  read stamp at 6:19 -> v2 at 5:16 [source]
+    calls  e1 mix@6:15 (defined 3:13) > e2 twice@3:41 (defined 2:11)
+    arguments  e2.x > e1.a
+naive | value 76
+  read stamp at 6:19 -> v3 at 3:27 [e1]
+    calls  e1 mix@6:15 (defined 3:13) > e2 twice@3:41 (defined 4:15)
+    arguments  e2.x > e1.a

@@ -1,0 +1,9 @@
+fieldset{margin:1.2rem 0;padding:.65rem .9rem .8rem;border:1px solid #b4af9c;font:1rem/1.6 "Noto Sans CJK SC",sans-serif}
+legend{font-weight:600;padding:0 .3rem}fieldset label{display:inline-flex;align-items:center;gap:.22rem;margin-right:1rem}
+input[type=radio]{width:1.05em;height:1.05em;accent-color:#813c29}
+.score-block{margin:0 0 1.2rem;padding:0;list-style:none}
+.score-row{display:grid;grid-template-columns:2ch 1.4em minmax(0,1fr);align-items:baseline;gap:.45em;border-left:3px solid transparent;padding:.09em .4em;font-size:1.11rem;line-height:1.7}
+.num,.who{font: .8rem/1.5 "Noto Sans CJK SC",sans-serif;color:#50574d}.who{font-weight:bold}.role-list{margin-top:-.6rem;color:#534b3d}.cue{border-top:1px solid #b4af9c;padding-top:.75rem}.cue strong{margin-right:.6em;color:#713b2c}
+main:has(#focus-a:checked) [data-part="a"],main:has(#focus-b:checked) [data-part="b"]{border-left-color:#813c29;background:#ede4cf}
+.score-top{font:.88rem "Noto Sans CJK SC",sans-serif}.score-intro{max-width:38rem}.score-foot{margin-top:-1.5rem}
+@media(max-width:600px){fieldset label{margin-right:.6rem}.score-row{font-size:clamp(.86rem,4.12vw,1.05rem);gap:.27em;padding:.1em .16em}.num,.who{font-size:.75rem}.role-list{font-size:.94rem}}

@@ -1,0 +1,147 @@
+{
+  "alignment": "MoDOT equation · extended training alignment",
+  "unit": "ft",
+  "resolution": "0.000001",
+  "ranges": [
+    {
+      "from_station": "185+00",
+      "from_included": true,
+      "to_station": "185+24.7",
+      "to_included": false,
+      "status": "unique",
+      "position_count": 1,
+      "witnesses": [
+        {
+          "sections": [
+            "S01"
+          ],
+          "raw_at_from": "0",
+          "raw_at_to": "24.7"
+        }
+      ]
+    },
+    {
+      "from_station": "185+24.7",
+      "from_included": true,
+      "to_station": "185+60.3",
+      "to_included": true,
+      "status": "ambiguous",
+      "position_count": 2,
+      "witnesses": [
+        {
+          "sections": [
+            "S01"
+          ],
+          "raw_at_from": "24.7",
+          "raw_at_to": "60.3"
+        },
+        {
+          "sections": [
+            "S02"
+          ],
+          "raw_at_from": "60.3",
+          "raw_at_to": "95.9"
+        }
+      ]
+    },
+    {
+      "from_station": "185+60.3",
+      "from_included": false,
+      "to_station": "186+14.7",
+      "to_included": true,
+      "status": "unique",
+      "position_count": 1,
+      "witnesses": [
+        {
+          "sections": [
+            "S02"
+          ],
+          "raw_at_from": "95.9",
+          "raw_at_to": "150.3"
+        }
+      ]
+    },
+    {
+      "from_station": "186+14.7",
+      "from_included": false,
+      "to_station": "189+50",
+      "to_included": false,
+      "status": "gap",
+      "position_count": 0,
+      "witnesses": [],
+      "boundary_matches": {
+        "from": [
+          {
+            "raw": "150.3",
+            "sides": [
+              {
+                "section": "S02",
+                "side": "BK",
+                "station": "186+14.7"
+              }
+            ]
+          }
+        ],
+        "to": [
+          {
+            "raw": "200.3",
+            "sides": [
+              {
+                "section": "S03",
+                "side": "BK",
+                "station": "189+50"
+              },
+              {
+                "section": "S04",
+                "side": "AH",
+                "station": "189+50"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "from_station": "189+50",
+      "from_included": true,
+      "to_station": "189+50",
+      "to_included": true,
+      "status": "unique",
+      "position_count": 1,
+      "witnesses": [
+        {
+          "sections": [
+            "S03",
+            "S04"
+          ],
+          "raw_at_from": "200.3",
+          "raw_at_to": "200.3"
+        }
+      ]
+    },
+    {
+      "from_station": "189+50",
+      "from_included": false,
+      "to_station": "190+00",
+      "to_included": true,
+      "status": "ambiguous",
+      "position_count": 2,
+      "witnesses": [
+        {
+          "sections": [
+            "S03"
+          ],
+          "raw_at_from": "200.3",
+          "raw_at_to": "150.3"
+        },
+        {
+          "sections": [
+            "S04"
+          ],
+          "raw_at_from": "200.3",
+          "raw_at_to": "250.3"
+        }
+      ]
+    }
+  ]
+}

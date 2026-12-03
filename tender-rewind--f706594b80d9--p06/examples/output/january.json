@@ -1,0 +1,52 @@
+{
+  "buyer": {
+    "id": "GB-COH-09506232",
+    "name": "Open Data Services"
+  },
+  "date": "2016-01-31T09:30:00Z",
+  "id": "ocds-213czf-000-00002-2016-01-31T09:30:00Z",
+  "initiationType": "tender",
+  "language": "en",
+  "ocid": "ocds-213czf-000-00002",
+  "parties": [
+    {
+      "id": "GB-COH-09506232",
+      "identifier": {
+        "id": "09506232",
+        "legalName": "Open Data Services Co-operative",
+        "scheme": "GB-COH",
+        "uri": "https://opencorporates.com/companies/gb/09506232"
+      },
+      "name": "Open Data Services",
+      "roles": [
+        "buyer"
+      ]
+    }
+  ],
+  "tag": [
+    "compiled"
+  ],
+  "tender": {
+    "awardCriteria": "bestProposal",
+    "awardPeriod": {
+      "endDate": "2016-06-01T23:59:59Z",
+      "startDate": "2016-04-01T00:00:00Z"
+    },
+    "description": "Creation of a data merging tool. The tool should by written in Python. Proposals should be submitted by e-mail.",
+    "id": "ocds-213czf-000-00002-01-tender",
+    "procurementMethod": "open",
+    "status": "active",
+    "submissionMethod": [
+      "electronicSubmission"
+    ],
+    "tenderPeriod": {
+      "endDate": "2016-02-15T18:00:00Z",
+      "startDate": "2016-01-31T09:00:00Z"
+    },
+    "title": "Data merging tool",
+    "value": {
+      "amount": 1000,
+      "currency": "USD"
+    }
+  }
+}

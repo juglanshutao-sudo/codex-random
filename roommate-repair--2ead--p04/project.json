@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-2ead8e54c8-P04",
+  "batch_id": "20261202-2ead8e54c8",
+  "title": "室友偏好修订谱",
+  "category": "F",
+  "version": "V3",
+  "status": "研究已复验",
+  "owner": "/root/p04",
+  "core_mechanism": "枚举完美配对，对每个配对以原始阻挡边构图；对一条仍未解除的边在两端分支，把该端的配偶向前提升到超过对方。每人最终成本为该行的最大必要提升量。分支限界求最小总提升，再跨配对取最小。",
+  "keywords": [
+    "稳定室友",
+    "相邻交换",
+    "匹配",
+    "偏好修复",
+    "穷举验证"
+  ],
+  "run": "python -B bounds.py examples/two-cycles.json",
+  "demo": "evidence/two-cycles-bound.json",
+  "slot": "P04",
+  "review": "reviews/README.md",
+  "inputs_outputs": "偶数人对全体其余人的严格全排序 → 最小邻位交换数、修改记录、最终配对、前后阻挡清单。",
+  "research_verdict": "在声明的离散模型或有限实验范围内获得支持",
+  "directory": "roommate-repair--2ead--p04",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552"
+}

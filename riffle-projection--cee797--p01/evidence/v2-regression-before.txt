@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_rebound_in_observation_window (test_riffle.Tests.test_rebound_in_observation_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/ember-work/riffle-projection--cee797--p01/test_riffle.py", line 62, in test_rebound_in_observation_window
+    self.assertEqual(report["first_above_after_crossing"]["hands_round"], 2)
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'first_above_after_crossing'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

@@ -1,0 +1,78 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P07",
+    "slot": "P07",
+    "owner": "/root/p07",
+    "name": "页框配准",
+    "category": "C",
+    "claim_event_id": "ad33-claim-de2e23798-P07",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1275,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "页框配准 · 将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
+    "main_user_action": "ALTO 与几何配准，运行并检查可重开的标注页及裁切诊断",
+    "core_mechanism": "将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
+    "inputs_outputs": "ALTO 与几何配准→可重开的标注页及裁切诊断",
+    "distinct_from_related_projects": [
+      "区别于 METS 文章阅读顺序及生成空白画布，显式校验几何变换"
+    ],
+    "project_path": "canvas-register--ad33--p07",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.000816+00:00"
+  },
+  "research": {
+    "slot": "P07",
+    "status": "拟选",
+    "slug": "alto-canvas-registration",
+    "title": "裁切旋转报刊的 ALTO–IIIF 文本行定位",
+    "scenario": "数字馆藏员为老报纸发布 IIIF Presentation 3 清单。OCR 对原始整版执行，展示图经过裁边和旋转。读者点选识别文字时，高亮落在相邻栏。",
+    "pain_operation": "关联 ALTO 页与目标 Canvas，录入或导入实际采用的裁切、缩放、镜像、四分之一圈旋转与贴图偏移，生成行级标注并抽查边界。",
+    "mechanism": "按 Image API 操作顺序组合二维仿射变换，把源行矩形与裁切区域求交，计算所有可见角点在 Canvas 的坐标；边界使用向外取整，部分及完全裁掉的行分别记账。以 ALTO ID 和 Canvas ID 产生稳定标注 ID，保留文字和行粒度。",
+    "inputs": "ALTO XML、IIIF Presentation 3 Manifest 和逐页几何配准 JSON，包含源图尺寸、坐标单位、裁切、旋转及 Canvas 绘制矩形。",
+    "outputs": "逐 Canvas 的 AnnotationPage JSON，带 supplementing、textGranularity=line、TextualBody、Canvas xywh 和稳定 ID；另出裁切/越界/缺失页清单。",
+    "difficulties": [
+      "裁切发生在缩放与旋转之前，90° 与 270° 会交换宽高。Canvas 绘制区还可能带偏移；四个角都须变换。",
+      "OCR 坐标单位可能是像素、十分之一毫米或 1/1200 英寸。若原始页与扫描图无可验证配准，或图像有任意角旋转与透视校正，应输出待处理。"
+    ],
+    "uncertainty": "馆方是否留存 OCR 原图与发布图的裁切和旋转记录；仅凭两张图尺寸无法恢复裁边与位移。",
+    "validation": "源行 (140,80,60,20) 经原图中 (100,50,400,300) 的裁切、0.5 缩放、顺时针 90°，在从 (0,0) 绘制的 150×200 Canvas 上得到 xywh=125,20,10,30。再测被完全裁掉、部分裁掉和默认身份变换的三行，核对文本 ID 和预期警报。",
+    "conditions": "基础版限轴对齐裁切、镜像、0/90/180/270° 旋转和单一源图显式贴图关系。ALTO 使用像素或提供显式单位换算。用 ElementTree、fractions、json、hashlib。",
+    "origins": [
+      [
+        "Europeana 与 IIIF 报刊组的原始报刊展示用例，解释按 Canvas 关联 OCR",
+        "https://iiif.io/api/cookbook/recipe/0068-newspaper/",
+        "核验 2026-12-02，页面未列发布日期"
+      ],
+      [
+        "IIIF Image API 3，规定裁切、缩放、镜像和旋转的次序",
+        "https://iiif.io/api/image/3.0/",
+        "核验 2026-12-02"
+      ],
+      [
+        "IIIF Text Granularity Extension 提供行级 xywh 标注与 ALTO 对应表",
+        "https://iiif.io/api/extension/text-granularity/",
+        "2019-11-03 修改记录"
+      ]
+    ],
+    "references": [
+      [
+        "Glen Robson 的 ALTO to Annotations",
+        "https://glenrobson.github.io/iiif_stuff/alto2annotations/",
+        "XSLT 接受横纵缩放系数和 Canvas URI，并提供 IIIF v3 Web Annotations。"
+      ],
+      [
+        "Mirador Text Overlay",
+        "https://github.com/dbmdz/mirador-textoverlay",
+        "从单页 Canvas 的 seeAlso 或 rendering 读取 ALTO/hOCR 并生成可叠加文本层。"
+      ],
+      [
+        "Clover IIIF",
+        "https://clover.iiif.library.northwestern.edu/docs/search",
+        "无搜索服务时也能按行浏览 OCR 补充标注并缩放到其 Canvas 区域，可作展示对照。"
+      ]
+    ]
+  }
+}

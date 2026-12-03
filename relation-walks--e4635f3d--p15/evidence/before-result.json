@@ -1,0 +1,76 @@
+{
+  "schema": "relation-walks/2",
+  "graph_sha256": "a512bd46b6564dff90ef1fee2727a8c36c4ed079e6cdef3b1646def1924a7efd",
+  "start": "xml98",
+  "expression": "(^priorEdition)*/editor",
+  "hits": [
+    {
+      "node": "bray",
+      "name": "Tim Bray",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-bray",
+          "direction": "+",
+          "from": "xml98",
+          "to": "bray",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
+        }
+      ]
+    },
+    {
+      "node": "maler",
+      "name": "Eve Maler",
+      "length": 2,
+      "steps": [
+        {
+          "edge": "xml00-prior",
+          "direction": "-",
+          "from": "xml98",
+          "to": "xml00",
+          "label": "priorEdition",
+          "source": "https://www.w3.org/TR/2000/REC-xml-20001006"
+        },
+        {
+          "edge": "xml00-maler",
+          "direction": "+",
+          "from": "xml00",
+          "to": "maler",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/2000/REC-xml-20001006"
+        }
+      ]
+    },
+    {
+      "node": "paoli",
+      "name": "Jean Paoli",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-paoli",
+          "direction": "+",
+          "from": "xml98",
+          "to": "paoli",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
+        }
+      ]
+    },
+    {
+      "node": "sperberg",
+      "name": "C. M. Sperberg-McQueen",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-sperberg",
+          "direction": "+",
+          "from": "xml98",
+          "to": "sperberg",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
+        }
+      ]
+    }
+  ]
+}

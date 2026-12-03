@@ -1,0 +1,75 @@
+{
+  "grips": {
+    "left_grip_mm": 0.354,
+    "right_grip_mm": 0.25,
+    "open_shaft_counts": [
+      1,
+      1
+    ],
+    "folded_shaft_count": 1
+  },
+  "practice": {
+    "ruler_mm": 49.9992,
+    "clock_samples": [
+      {
+        "middle_mm": 147.5,
+        "right_source_mm": 205.0,
+        "max_channel_mean_error": 0.01671
+      },
+      {
+        "middle_mm": 148.5,
+        "right_source_mm": 207.0,
+        "max_channel_mean_error": 0.01063
+      },
+      {
+        "middle_mm": 149.5,
+        "right_source_mm": 209.0,
+        "max_channel_mean_error": 0.01063
+      }
+    ],
+    "ring_centers_y_mm": [
+      48,
+      175
+    ]
+  },
+  "pages": [
+    {
+      "leaf": 1,
+      "sizes_mm": [
+        297.0,
+        210.0,
+        180.0,
+        210.0
+      ],
+      "ruler_mm": 50.0006,
+      "max_channel_mean_error": 0.000425,
+      "visible_sentence": "我看见你。"
+    },
+    {
+      "leaf": 2,
+      "sizes_mm": [
+        297.0,
+        210.0,
+        180.0,
+        210.0
+      ],
+      "ruler_mm": 50.0006,
+      "max_channel_mean_error": 0.000286,
+      "visible_sentence": "你递来一只鸟。"
+    },
+    {
+      "leaf": 3,
+      "sizes_mm": [
+        297.0,
+        210.0,
+        180.0,
+        210.0
+      ],
+      "ruler_mm": 50.0006,
+      "max_channel_mean_error": 0.000296,
+      "visible_sentence": "我们共用一把伞。"
+    }
+  ],
+  "invalid_cases_rejected": 4,
+  "m_plus_one_mm_final_target_x": 88
+}

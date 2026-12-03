@@ -1,0 +1,4 @@
+linear blank : 1;
+linear card : Card;
+goal Card * 1;
+proof (drop1 blank (pair card unit));

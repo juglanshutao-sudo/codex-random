@@ -1,0 +1,38 @@
+{
+  "input": "fixtures/cube.obj",
+  "levels": 2,
+  "loop": [
+    5,
+    6,
+    7,
+    8,
+    5
+  ],
+  "heights_of_vertex_5": {
+    "smooth": 0.5092592592592593,
+    "one_sharp_level": 0.7777777777777779,
+    "two_sharp_levels": 1.0
+  },
+  "edited_control_5_dz": 2,
+  "replayed_vertices": 98,
+  "maximum_replay_rebuild_distance": 0.0,
+  "largest_predicted_z_shift_error": 1.1102230246251565e-16,
+  "vertex_5_stencil": {
+    "vertex": 5,
+    "weights": [
+      [
+        5,
+        0.6875
+      ],
+      [
+        6,
+        0.15625
+      ],
+      [
+        8,
+        0.15625
+      ]
+    ]
+  },
+  "rejected_body_diagonal": "quad-stencil: crease 1--7 must be a shared interior control edge"
+}

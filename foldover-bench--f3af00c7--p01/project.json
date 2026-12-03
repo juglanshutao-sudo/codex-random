@@ -1,0 +1,22 @@
+{
+  "title": "翻面试验台 · Foldover Bench",
+  "summary": "在固定追加预算下比较定向、盲选、重复和镜像方案对主效应与交互项的解混能力。",
+  "core_mechanism": "±1 分部析因列积、有符号别名、精确秩与可估参数诊断",
+  "category": "F",
+  "project_id": "20261202-f3af00c7-P01",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "试验设计",
+    "析因设计",
+    "折叠试验",
+    "可估性",
+    "模拟研究"
+  ],
+  "demo": "results/followup/separate.json",
+  "run": "python attribution.py results/followup/separate.csv --focus A,BD,CE",
+  "version": "3.0",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "c381cbe031ff7be922a52cc5c35f2910707b4caf"
+}

@@ -1,0 +1,17 @@
+2026-12-03 V1 author verification
+Chromium 156.0.8078.79 · tests/browser.py · PASS
+Desktop 1360×900 CSS viewport. Mobile 390×844 CSS viewport, touch. Desktop changed outline, added a hole and dragged a vertex, undid and redid a midpoint insertion, changed region order, exercised overflow blocking and type fit, saved/reopened JSON, rejected malformed JSON, compared sequential TXT and preserved manuscript, nudged a vertex by keyboard. Mobile touch placed and committed a three-node opening. Downloaded each actual SVG, parsed all glyphs and opened each in Chromium as image/svg+xml.
+[('desktop.png', (1360, 940)), ('mobile-edited.png', (390, 1689))]
+
+SVG file, manuscript glyph count (visible text compared equal), SHA-256
+['plate-1.svg', 288, '1dac25b8a2852b1f15b73c8b55c737abebdb4792887d459944760d237ebe03a0']
+['plate-2.svg', 203, '9438cf2c068e62a1a1caf408140509eeb4dcee5a8afdd5bd7f7babd0d70cff9e']
+['plate-3.svg', 153, '8a00361126e114e43bdb772f30fb92874caa8f9be3c25e2dc682554a6d128e10']
+
+Runtime SHA-256
+a060513555a3c8daf80c0d291174c8304cfd74a0de1bf2010f1e6f5128532d3a  core.js
+ae2bf1e6a4232ebc3ac7cc2d19e219358a87b9ab0309ce18acdacfeb71d82ea2  app.js
+bde9a76f5d23b61894e72cf012c7e79d69fdb8a979f555c956088a680b898729  index.html
+af6ec556ed7615af7d518b26346882819c9528505ef4a8a0608d9656dbf62251  works.js
+5b08355cdefa6f6e185efe185dd9d93b29c799d4fa3e56027a4df4a029d3d9c4  style.css
+a88a13676b820aa88ce43e1b6c7c47a3d4c6df30cb9596bb593abe78305f1174  assets/font.js

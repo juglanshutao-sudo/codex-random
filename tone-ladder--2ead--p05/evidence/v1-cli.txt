@@ -1,0 +1,6 @@
+$ python tone.py examples/baseline.csv --target examples/target.csv --reprint examples/reprint.csv --out /tmp/tmpec81m72_/proof
+SIM-B01  |  7 nodes  |  /tmp/tmpec81m72_/proof/lut.csv
+Paired interior 5/5 • max error 11.300 → 0.774 pp (improved)
+$ python verify_lut.py /tmp/tmpec81m72_/proof
+7 exported nodes checked | max forward residual 5.68e-14 pp
+All 5 exported files byte-match evidence/sample-run.

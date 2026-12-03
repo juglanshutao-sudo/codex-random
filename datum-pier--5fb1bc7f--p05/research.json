@@ -1,0 +1,56 @@
+{
+  "slot": "P05",
+  "name": "Datum Pier",
+  "slug": "datum-pier",
+  "category": "C",
+  "value": "需求",
+  "user": "整理潮位站观测与水准记录的海岸资料员",
+  "mechanism": "同一站点/基准期内用公开 datum 高程构建差值关系，再由每一标石在两基准下的独立高程对反推偏移，比较闭合差、舍入容差；以有来源的差值换算观测。",
+  "input_output": "CO-OPS MDAPI/已发布基准表、标石双高程、站点/基准期及观测 → 目标高程、逐标石闭合差、来源与拒绝原因。",
+  "novelty": "区别于 Level Loop 的水准路线闭合平差；此处对照官方潮位基准期及站点局部关系。",
+  "technical_challenges": [
+    "参考面标高与被测高度符号相反",
+    "基准期不同、站点错误、NAVD88 未列时拒绝跨站推测",
+    "区分毫米出版舍入差与真正的基准不闭合；同站孤立标石不作为空间模型。"
+  ],
+  "largest_uncertainty": "部分站的测地基准可用性、基准期及单位声明不完整。",
+  "acceptance": "公开 NOAA 9414290 1983–2001 资料中的标石 180 1936 MLLW=3.972、MHW=2.378，差1.594m；BM 174 1925 为5.013、3.418，差1.595m；以出版精度解释1mm差异，再验证添加明确错差的变体、跨站/跨期拒绝与 A→B→A。",
+  "conditions": "本地 MDAPI 快照；没有空间模型时只处理同站。",
+  "need": {
+    "observed": "NOAA 解释潮位站任意标高与 MLLW、NAVD88 的关系，并指出关系随地点和时间变化。",
+    "inference": "带原始基准、测站和 epoch 的转换记录能复核符号与取值。",
+    "primary_source": "https://tidesandcurrents.noaa.gov/benchmarks/9414290.html",
+    "access_date": "2026-12-02 UTC"
+  },
+  "references": [
+    {
+      "name": "Published Bench Mark Sheet 9414290",
+      "url": "https://tidesandcurrents.noaa.gov/benchmarks/9414290.html",
+      "observed": "实读 336–364 行，1983–2001，公开标石双基准值可复算至毫米。",
+      "benchmark": "含实际演示样本来源、单位与出版精度。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "NOAA CO-OPS datum options",
+      "url": "https://tidesandcurrents.noaa.gov/datum_options",
+      "observed": "读取站点基准、MLLW、MHW、NAVD88 的解释。",
+      "benchmark": "明确仅同测站同历元。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "CO-OPS MDAPI",
+      "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+      "observed": "检索 datums 和 benchmarkList 的元数据字段。",
+      "benchmark": "保留单位和原始 station ID。",
+      "access": "document or source inspection; no local run claimed"
+    },
+    {
+      "name": "NOAA VDatum",
+      "url": "https://vdatum.noaa.gov/vdatumweb/",
+      "observed": "查看在线垂直基准转换的输入和输出。",
+      "benchmark": "仅办站内已发布偏移，空间变换超出模型。",
+      "access": "document or source inspection; no local run claimed"
+    }
+  ],
+  "status_notes": "替代较早登记 bids-sidecar-impact，原研究见单独 rejected 文件。"
+}

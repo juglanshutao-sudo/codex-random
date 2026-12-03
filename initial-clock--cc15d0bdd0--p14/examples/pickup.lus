@@ -1,0 +1,9 @@
+-- A short pickup run. Prior position advances even while the display is covered.
+node pickup(show: bool; position: int) returns (previous: int; distance: int; shown: int);
+var movement: int;
+let
+  distance = 0 -> pre distance + movement;
+  shown = if show then pre position else -1;
+  movement = position - previous;
+  previous = position -> pre position;
+tel

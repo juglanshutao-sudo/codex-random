@@ -1,0 +1,78 @@
+$ python3 -m unittest -v
+test_cyclic_locally_confluent (test_flow.Flow.test_cyclic_locally_confluent) ... ok
+test_different_irreducibles (test_flow.Flow.test_different_irreducibles) ... ok
+test_join_and_unknown_limits (test_flow.Flow.test_join_and_unknown_limits) ... ok
+test_once_each_overlap (test_flow.Flow.test_once_each_overlap) ... ok
+test_open_variable_witness_and_no_overlap (test_flow.Flow.test_open_variable_witness_and_no_overlap) ... ok
+test_persist_and_errors (test_flow.Flow.test_persist_and_errors) ... ok
+test_tamper (test_flow.Flow.test_tamper) ... ok
+test_indirect_occurs (test_kernel.Kernel.test_indirect_occurs) ... ok
+test_invalid (test_kernel.Kernel.test_invalid) ... ok
+test_proper_self (test_kernel.Kernel.test_proper_self) ... ok
+test_rigid_match (test_kernel.Kernel.test_rigid_match) ... ok
+test_var_separation (test_kernel.Kernel.test_var_separation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.016s
+
+OK
+$ python3 fork_normal.py analyze examples/optimizer.trs --proof evidence/optimizer-proof.json
+locally-confluent | 1 critical peaks | depth 5, states/side 256
+
+[1] fold / unbox @ 1  joined
+    peak  compile(box(zero))
+    left  literal(zero)
+    right compile(zero)
+          --emit@root--> imm(zero)
+          --lower@root--> literal(zero)
+$ python3 fork_normal.py verify examples/optimizer.trs evidence/optimizer-proof.json
+verified 1 peaks | locally-confluent | 0 unknown (peak only)
+$ python3 fork_normal.py analyze examples/optimizer.trs --depth 1
+unknown | 1 critical peaks | depth 1, states/side 256
+
+[1] fold / unbox @ 1  unknown
+    peak  compile(box(zero))
+    left  literal(zero)
+          visited 1 (frontier exhausted)
+    right compile(zero)
+          visited 2 (depth)
+$ python3 fork_normal.py analyze examples/counterexample.trs --proof /tmp/p13-counter.json
+nonconfluent | 1 critical peaks | depth 5, states/side 256
+
+[1] old / new @ root  distinct-normal-forms
+    peak  select(true)
+    left  branchA
+          --a@root--> accept
+    right branchB
+          --b@root--> reject
+$ python3 fork_normal.py verify examples/counterexample.trs /tmp/p13-counter.json
+verified 1 peaks | nonconfluent | 0 unknown (peak only)
+$ python3 fork_normal.py analyze examples/local-only.trs
+locally-confluent | 2 critical peaks | depth 5, states/side 256
+
+[1] there / leftExit @ root  joined
+    peak  a
+    left  b
+          --back@root--> a
+          --leftExit@root--> c
+    right c
+
+[2] back / rightExit @ root  joined
+    peak  b
+    left  a
+          --there@root--> b
+          --rightExit@root--> d
+    right d
+$ python3 fork_normal.py analyze examples/separation.trs
+nonconfluent | 1 critical peaks | depth 5, states/side 256
+
+[1] outer / inner @ root  distinct-normal-forms
+    peak  f(h(g(?A_y)),g(?A_y))
+    mgu   ?A_x = h(g(?A_y)), ?B_x = g(?A_y)
+    left  h(g(?A_y))
+    right g(?A_y)
+$ python3 fork_normal.py analyze examples/occurs.trs
+locally-confluent | 0 critical peaks | depth 5, states/side 256
+$ python3 fork_normal.py analyze examples/invalid.trs
+error: line 2: unbound RHS variables: ['?fresh']
+exit 2

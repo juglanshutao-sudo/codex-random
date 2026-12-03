@@ -1,0 +1,6 @@
+1 atm phase check        F and C agree at 15, 31.99, 32, 32.01, 211.99, 212 and 212.01°F
+independent constraints  theoretical 15°F inside reported 10–20°F supply, below freezing in both units
+supply and phase limits   empty, solid/steam, boundary-only, singleton and partially liquid ranges checked in F and C
+inverse model             review target 77°F needs 15°F; 60–70°F supply models 88.25–90.75°F; revised inputs yield 62°F
+historical variation      55–64°F supply → median target 75–78°F; common targets 76–76.66666667°F
+endpoint logic            55–62°F admits one common target; 57–60°F and (32,39]°F admit none

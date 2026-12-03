@@ -1,0 +1,11 @@
+AQM00091765  2026-05-05T00  PARTIAL
+Supported PW: 64.9180 mm  |  complete column: n/a mm
+bottom   top hPa   covered   missing hPa    supported mm   mean r g/kg   supported PW %
+1000.00   850.00    150.00         0.00          28.941        18.921            44.58
+ 850.00   700.00    150.00         0.00          22.257        14.551            34.28
+ 700.00   500.00    183.52        16.48          13.720         7.332            21.13
+Coverage runs (ledger positions counted from 1):
+  1000–639.43 hPa  integrated  ledger 1–37  58.1551 mm
+  639.43–622.95 hPa  gap  ledger 38–39  unusable_endpoint, source lines [42, 43, 44]
+    line 43: temperature_missing, depression_missing
+  622.95–500 hPa  integrated  ledger 40–56  6.7630 mm

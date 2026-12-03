@@ -1,0 +1,28 @@
+{
+  "schema": "rating-reach/1",
+  "station": "99999999",
+  "periods": [
+    {
+      "id": "before",
+      "start": "2020-01-01T00:00:00Z",
+      "end": "2020-02-01T00:00:00Z",
+      "basis": "sensor_raw",
+      "method": "expanded_base",
+      "rating": "base.rdb",
+      "stage_correction": "corr-A.rdb",
+      "rating_shift": "0",
+      "source": "人为参考时段；仪器修正 0.00 ft，水力偏移 0。"
+    },
+    {
+      "id": "after",
+      "start": "2020-02-01T00:00:00Z",
+      "end": "2020-03-01T00:00:00Z",
+      "basis": "sensor_raw",
+      "method": "expanded_base",
+      "rating": "base.rdb",
+      "stage_correction": "corr-B.rdb",
+      "rating_shift": "0",
+      "source": "人为参考时段；仪器修正 +0.01 ft，水力偏移 0。"
+    }
+  ]
+}

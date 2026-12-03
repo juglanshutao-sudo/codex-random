@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "name": "双面试印台",
+  "category": "D",
+  "claim_event_id": "20261202-713f199d-claim-P09",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1668,
+  "purpose": "卡牌制作者校准双面印张的方向与套准",
+  "main_user_action": "卡牌制作者校准双面印张的方向与套准",
+  "core_mechanism": "翻边坐标反射、四角测量拟合与逐卡前后面几何复核",
+  "inputs_outputs": "卡面定义与测量→可打印正反试印张、误差报告",
+  "distinct_from_related_projects": [
+    "双面盲文分卷选择书页边界，本项拟合印机套准"
+  ],
+  "project_path": "duplex-proof--713f--p09",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.599263+00:00"
+}

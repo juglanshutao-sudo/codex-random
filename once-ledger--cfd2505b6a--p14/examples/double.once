@@ -1,0 +1,4 @@
+linear red : Ticket;
+linear blue : Ticket;
+goal Ticket * Ticket;
+proof (pair red red);

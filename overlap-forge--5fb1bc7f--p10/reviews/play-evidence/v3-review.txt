@@ -1,0 +1,25 @@
+verify chain 0 错误：外部输入绑定失败：输入须为 JSON 对象
+explain chain 0 错误：外部输入绑定失败：输入须为 JSON 对象
+chain step budget 0 old counters {'new_rules': 1, 'peaks': 4, 'steps': 0} byte-identical final 11622
+verify chain 2 错误：外部输入绑定失败：输入须为 JSON 对象
+explain chain 2 错误：外部输入绑定失败：输入须为 JSON 对象
+chain step budget 2 old counters {'new_rules': 2, 'peaks': 8, 'steps': 2} byte-identical final 11622
+verify chain 5 错误：外部输入绑定失败：输入须为 JSON 对象
+explain chain 5 错误：外部输入绑定失败：输入须为 JSON 对象
+chain step budget 5 old counters {'new_rules': 3, 'peaks': 13, 'steps': 5} byte-identical final 11622
+verify chain 9 错误：外部输入绑定失败：输入须为 JSON 对象
+explain chain 9 错误：外部输入绑定失败：输入须为 JSON 对象
+chain step budget 9 old counters {'new_rules': 3, 'peaks': 17, 'steps': 9} byte-identical final 11622
+verify containment 0 错误：外部输入绑定失败：输入须为 JSON 对象
+explain containment 0 错误：外部输入绑定失败：输入须为 JSON 对象
+containment step budget 0 old counters {'new_rules': 0, 'peaks': 2, 'steps': 0} byte-identical final 14414
+verify containment 2 错误：外部输入绑定失败：输入须为 JSON 对象
+explain containment 2 错误：外部输入绑定失败：输入须为 JSON 对象
+containment step budget 2 old counters {'new_rules': 1, 'peaks': 4, 'steps': 2} byte-identical final 14414
+verify containment 5 错误：外部输入绑定失败：输入须为 JSON 对象
+explain containment 5 错误：外部输入绑定失败：输入须为 JSON 对象
+containment step budget 5 old counters {'new_rules': 2, 'peaks': 8, 'steps': 5} byte-identical final 14414
+verify containment 9 错误：外部输入绑定失败：输入须为 JSON 对象
+explain containment 9 错误：外部输入绑定失败：输入须为 JSON 对象
+containment step budget 9 old counters {'new_rules': 3, 'peaks': 12, 'steps': 9} byte-identical final 14414
+two interruption types in sequence: peaks → steps → closed; exact original 24-peak report

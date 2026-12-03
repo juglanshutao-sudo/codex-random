@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4efe4"><title>影子搬运工 · Sundown Porters</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="brand"><span class="sunMark" aria-hidden="true"></span><span>日落晒图社</span><i>SUNDOWN PRINT WORKS</i></div><button id="rulesBtn" class="minor">玩法手册 <b>?</b></button></header>
+<section class="mast"><div><h1>影子搬运工<span lang="en">Sundown Porters</span></h1><p>把怕光的底片送进暗房。每走一步，日影就转一拍。</p></div><div class="roll"><span>已送底片</span><strong id="count">00 / 06</strong></div></section>
+<div class="workbench"><section class="plate">
+<div class="plateHead"><div><span class="series" id="yardTag"></span><h2 id="yardName"></h2></div><label class="selector">选择院子<select id="yards" aria-label="选择院子"></select></label></div>
+<div class="scene"><canvas id="scene" tabindex="0" aria-label="院图，可点击相邻格移动，或使用方向键"></canvas><strong id="mapState" hidden></strong></div>
+<div class="key"><span><i class="sample roof"></i>常阴廊檐</span><span><i class="sample overlap"></i>双拍交影</span><span><i class="sample single"></i>仅本拍</span><span><i class="sample upcomingShade"></i>仅下拍</span><span><i class="sample light"></i>日晒</span><span><i class="cartKey" aria-hidden="true"></i>可推轨柱</span></div>
+<section id="trialPanel" hidden aria-label="单步预演">
+  <div class="trialHeading"><b id="trialTitle">单步预演</b><span id="trialVerdict"></span></div>
+  <p id="trialDetails" aria-live="polite"></p>
+  <div id="compare" hidden><span id="postRoute"></span><button id="geometry" type="button">看推前柱位</button></div>
+  <div class="trialActions"><button id="cancelTrial">取消预演</button><button id="commitTrial">走这一步</button></div>
+</section>
+<div class="message" id="message" role="status" aria-live="polite"></div>
+</section>
+<aside><section class="tempo"><div class="sectTitle"><h3>日影推演</h3><small id="beat"></small></div>
+<div class="phasePair"><div><span>本拍影向</span><strong id="now"></strong></div><em>→</em><div><span>下拍影向</span><strong id="next"></strong></div></div>
+<p id="forecast" class="forecast"></p>
+<div class="phaseStrip" id="phases" aria-label="八拍影向"></div>
+<div class="switch" aria-label="棋盘阴影显示"><button data-view="both" aria-pressed="true">双拍叠看</button><button data-view="now" aria-pressed="false">本拍</button><button data-view="next" aria-pressed="false">下拍</button></div></section>
+<section class="drive"><div class="sectTitle"><h3>搬运行走</h3><button id="trialToggle" aria-pressed="false" aria-controls="trialPanel">试走一拍 <kbd>P</kbd></button></div><div class="pad" aria-label="操作"><button data-act="U" aria-label="上移">↑</button><button data-act="L" aria-label="左移">←</button><button data-act="W" aria-label="等待一拍">等一拍</button><button data-act="R" aria-label="右移">→</button><button data-act="D" aria-label="下移">↓</button></div>
+<div class="tools"><button id="undo">↶ 撤一步</button><button id="hint">提示一步</button><button id="restart">重新开局</button></div></section></aside></div>
+<section class="receipt"><div><span class="series">DELIVERY LOG</span><h3>交件记录</h3></div><div class="receiptText"><p id="note"></p><span id="recent"></span></div><button id="logBtn" class="minor">逐拍复盘 ↗</button></section>
+<footer><span id="storage">本机自动保存</span><span>空格等候 · Z 撤步</span></footer>
+</main>
+<dialog id="rules"><div class="dlgTop"><span class="series">PORTER’S HANDBOOK</span><button class="close" aria-label="关闭手册">×</button></div><h2>搬运手册</h2><ol><li><b>先看脚下两拍。</b>青绿色廊檐每拍都安全。露天格要有本拍和下拍两重柱影，才可落脚。</li><li><b>移动带轮橙柱。</b>朝橙柱走就会推它一格，你踏上它的旧格。按新柱位检验两拍。石柱固定；两类柱身短横数表示投影格数，矮墙与柱挡住光路。</li><li><b>等待日影。</b>八个影向各走一拍后循环。原地等待仍验两拍；选择院图的「本拍」或「下拍」查看单层。</li><li><b>先试算一拍。</b>点「试走一拍」或按 P，然后选择方向或等候。可以切换推前和推后柱位，选「走这一步」或按 Enter 提交；取消或 Esc 返回原局。</li><li><b>把底片送到橙门。</b>曝光时可撤一步再试。复盘可逐拍看位置和验影结果，当前进度保存在本浏览器。</li></ol><p>点击相邻格或按方向键行走；点脚下或空格等待，Z 撤步。门口和起点均有常阴。</p></dialog>
+<dialog id="log"><div class="dlgTop"><span class="series">CONTACT SHEET</span><button class="close" aria-label="关闭复盘">×</button></div><h2>逐拍复盘</h2><div class="replayBar"><button id="back">← 上一拍</button><b id="frame"></b><button id="forth">下一拍 →</button></div><canvas id="film" aria-label="复盘院图"></canvas><p id="frameText"></p><div class="logActions"><button id="best">查看最佳送件</button><button id="download">下载动作单</button></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>

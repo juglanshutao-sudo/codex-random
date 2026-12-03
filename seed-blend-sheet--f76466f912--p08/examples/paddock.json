@@ -1,0 +1,18 @@
+{
+  "job": "Lot 14 • cover crop weigh order",
+  "mass_unit": "lb", "area_unit": "ac", "area": "2", "scale_step": "0.25",
+  "credit": {"hard": true, "dormant": false},
+  "targets": [
+    {"species": "Radish", "pls_per_area": "4"},
+    {"species": "Alfalfa", "pls_total": "2.4"}
+  ],
+  "lots": [
+    {"id": "R-14", "tag": "SD TN 16 p10 example; inventory illustrative", "mode": "topup", "purity_basis": "whole_lot_bulk", "stock_bulk": "8.12",
+     "components": [{"species": "Radish", "purity_pct": "96", "germ_pct": "74", "hard_pct": "0", "dormant_pct": "0"}]},
+    {"id": "M-07", "tag": "Illustrative premix M-07, label 2", "mode": "fixed", "purity_basis": "whole_lot_bulk", "stock_bulk": "13.5", "draw_bulk": "10",
+     "components": [
+       {"species": "Radish", "purity_pct": "60", "germ_pct": "75", "hard_pct": "0", "dormant_pct": "0"},
+       {"species": "Alfalfa", "purity_pct": "30", "germ_pct": "80", "hard_pct": "10", "dormant_pct": "0"}
+     ]}
+  ]
+}

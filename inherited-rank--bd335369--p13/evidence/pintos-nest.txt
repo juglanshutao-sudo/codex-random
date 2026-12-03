@@ -1,0 +1,23 @@
+Pintos 双锁嵌套，另设可抢占的 X
+PI off: complete at 10; finish={'X': 5, 'L': 7, 'M': 9, 'H': 10}
+  M waits for A [1,7)
+  H waits for B [2,9)
+  t=1 M-[A]->L  actual={'L': 1, 'M': 5, 'H': 9, 'X': 7}
+  t=2 H-[B]->M M-[A]->L  actual={'L': 1, 'M': 5, 'H': 9, 'X': 7}
+PI on: complete at 10; finish={'L': 4, 'M': 6, 'H': 7, 'X': 10}
+  M waits for A [1,4)
+  H waits for B [2,6)
+  t=1 M-[A]->L  actual={'L': 5, 'M': 5, 'H': 9, 'X': 7}
+  t=2 H-[B]->M M-[A]->L  actual={'L': 9, 'M': 9, 'H': 9, 'X': 7}
+base {'L': 1, 'M': 5, 'H': 9, 'X': 7}
+tick    off      on
+   0    L        L
+   1    L        L
+   2    X        L
+   3    X        L
+   4    X        M
+   5    L        M
+   6    L        H
+   7    M        X
+   8    M        X
+   9    H        X

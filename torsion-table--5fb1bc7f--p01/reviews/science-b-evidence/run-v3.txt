@@ -1,0 +1,40 @@
+J = 40565.837 mm⁴
+转角 = 0.00094812634 rad
+thin_strip (5%): J=outside, θ=within
+green_eq10 (5%): J=within, θ=within
+polar_area_moment (5%): J=outside, θ=outside
+已写入 /tmp/tmpbf9fm6h1/s
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 5% 合格宽厚比 [13.235226, 32]
+thin_strip · twist · 5% 合格宽厚比 [12.604978, 32]
+green_eq10 · J · 5% 合格宽厚比 [1.1860451, 32]
+green_eq10 · twist · 5% 合格宽厚比 [1.1965624, 32]
+已写入 /tmp/tmpbf9fm6h1/t
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 0.002% 合格宽厚比 扫描域内无满足条件的宽厚比
+thin_strip · twist · 0.002% 合格宽厚比 扫描域内无满足条件的宽厚比
+green_eq10 · J · 0.002% 合格宽厚比 [2.6654693, 2.7739011] ∪ [13.074063, 32]
+green_eq10 · twist · 0.002% 合格宽厚比 [2.6654703, 2.7739025] ∪ [13.073814, 32]
+已写入 /tmp/tmpbf9fm6h1/t
+{"H1": {"supported_on_grid": true, "exceptions": []}, "H2": {"supported_on_grid": true, "exceptions": []}, "Q1": {"supported_on_grid": true, "exceptions": []}}
+thin_strip · J · 0.0137% 合格宽厚比 扫描域内无满足条件的宽厚比
+thin_strip · twist · 0.0137% 合格宽厚比 扫描域内无满足条件的宽厚比
+green_eq10 · J · 0.0137% 合格宽厚比 [2.4892659, 32]
+green_eq10 · twist · 0.0137% 合格宽厚比 [2.4892861, 32]
+已写入 /tmp/tmpbf9fm6h1/t
+$ python cli.py solve examples/split-decision.json --out /tmp/tmpbf9fm6h1/s
+$ python cli.py sweep --tolerance-pct 5 --out /tmp/tmpbf9fm6h1/t
+5 thin_strip J ['enter'] [[13.235226452350616, 32]] 311 checks pass
+5 thin_strip twist ['enter'] [[12.604977548122406, 32]] 311 checks pass
+5 green_eq10 J ['enter'] [[1.1860451102256775, 32]] 311 checks pass
+5 green_eq10 twist ['enter'] [[1.19656240940094, 32]] 311 checks pass
+$ python cli.py sweep --tolerance-pct .002 --out /tmp/tmpbf9fm6h1/t
+.002 thin_strip J [] [] 311 checks pass
+.002 thin_strip twist [] [] 311 checks pass
+.002 green_eq10 J ['enter', 'leave', 'enter'] [[2.6654693444642783, 2.7739011468497186], [13.074063122272491, 32]] 311 checks pass
+.002 green_eq10 twist ['enter', 'leave', 'enter'] [[2.6654702803445796, 2.7739025120202037], [13.07381421327591, 32]] 311 checks pass
+$ python cli.py sweep --tolerance-pct .0137 --out /tmp/tmpbf9fm6h1/t
+.0137 thin_strip J [] [] 311 checks pass
+.0137 thin_strip twist [] [] 311 checks pass
+.0137 green_eq10 J ['enter'] [[2.489265885107679, 32]] 311 checks pass
+.0137 green_eq10 twist ['enter'] [[2.4892861341542067, 32]] 311 checks pass

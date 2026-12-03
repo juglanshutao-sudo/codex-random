@@ -1,0 +1,35 @@
+Python 3.12.14
+3 次测流 · {'OK': 3}
+逐项复算一致 · 3 次测流 · {'OK': 3}
+3 次测流 · {'OK': 3}
+逐项复算一致 · 3 次测流 · {'OK': 3}
+逐项复算一致 · 1 次测流 · {'OK': 1}
+逐项复算一致 · 6 次测流 · {'OK': 3, 'CORRECTION_OUT_OF_RANGE': 1, 'STATION_MISMATCH': 1, 'NO_PERIOD': 1}
+已导出 3 行 → /tmp/tmp.wWfHF8ElzN/ledger.csv
+共同水位节点 406/406 · 最大绝对差 {'stage_ft': '2.91', 'absolute_cfs': '0.0049954035396787179850213', 'base_minus_exsa_cfs': '0.0049954035396787179850213'}
+已导出 406 行 → /tmp/tmp.wWfHF8ElzN/nodes.csv
+test_known_perturbation_and_export (test_comparison.Comparison.test_known_perturbation_and_export) ... ok
+test_no_common_nodes_and_snapshot_mismatch (test_comparison.Comparison.test_no_common_nodes_and_snapshot_mismatch) ... ok
+test_real_public_nodes_and_rounding (test_comparison.Comparison.test_real_public_nodes_and_rounding) ... ok
+test_axis_declarations (test_field_regressions.FieldRegressions.test_axis_declarations) ... ok
+test_utc_overflow_in_manifest_is_batch_failure (test_field_regressions.FieldRegressions.test_utc_overflow_in_manifest_is_batch_failure) ... ok
+test_utc_overflow_is_row_failure (test_field_regressions.FieldRegressions.test_utc_overflow_is_row_failure) ... ok
+test_base_and_exsa_role_validation (test_review.ReviewCases.test_base_and_exsa_role_validation) ... ok
+test_cannot_swap_files_or_cross_station (test_review.ReviewCases.test_cannot_swap_files_or_cross_station) ... ok
+test_date_boundary_and_residual_sign_by_hand (test_review.ReviewCases.test_date_boundary_and_residual_sign_by_hand) ... ok
+test_hydraulic_shift_interpolates_at_gage_height (test_review.ReviewCases.test_hydraulic_shift_interpolates_at_gage_height) ... ok
+test_mismatched_version_and_corrupted_correction (test_review.ReviewCases.test_mismatched_version_and_corrupted_correction) ... ok
+test_no_extrapolation_after_applying_shifts (test_review.ReviewCases.test_no_extrapolation_after_applying_shifts) ... ok
+test_output_reopen_tamper_detection_and_failed_write (test_review.ReviewCases.test_output_reopen_tamper_detection_and_failed_write) ... ok
+test_per_measurement_reasons_do_not_abort_batch (test_review.ReviewCases.test_per_measurement_reasons_do_not_abort_batch) ... ok
+test_real_raw_water_level_and_hydraulic_shifts (test_review.ReviewCases.test_real_raw_water_level_and_hydraulic_shifts) ... ok
+test_real_visits_have_independent_published_answers (test_review.ReviewCases.test_real_visits_have_independent_published_answers) ... ok
+test_reextract_public_measurements (test_review.ReviewCases.test_reextract_public_measurements) ... ok
+test_refuses_missing_or_unsorted_points (test_review.ReviewCases.test_refuses_missing_or_unsorted_points) ... ok
+test_rejects_ambiguous_or_reversed_windows (test_review.ReviewCases.test_rejects_ambiguous_or_reversed_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.245s
+
+OK
+Synthetic check: 4/5 common nodes. Initial peak 0. Injected +2 cfs in EXSA at 1.02 ft; peak signed base minus EXSA = -2 cfs at 1.02 ft.

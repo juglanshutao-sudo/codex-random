@@ -1,0 +1,24 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "slot": "P14",
+  "project_id": "20261202-b9067e688427-P14",
+  "project_path": "reduct-room--b9067e--p14",
+  "title": "假设审理室 · 稳定模型解释器",
+  "category": "G",
+  "purpose": "让有限命题规则的作者核对候选为何成立或失败",
+  "core_mechanism": "Gelfond–Lifschitz 归约、最小闭包、来源行追踪与可重验的真子模型见证",
+  "keywords": [
+    "答案集",
+    "稳定模型",
+    "缺省否定",
+    "逻辑程序",
+    "归约"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "node cli.js solve examples/dispatch.lp",
+  "entrypoint": "index.html",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P14/README.md",
+  "verify": "node verify.js"
+}

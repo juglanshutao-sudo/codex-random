@@ -1,0 +1,6 @@
+{"title":"Pintos 双锁嵌套，另设可抢占的 X","jobs":[
+ {"id":"L","arrival":0,"priority":1,"script":[["lock","A"],["cpu",4],["unlock","A"]]},
+ {"id":"M","arrival":1,"priority":5,"script":[["lock","B"],["lock","A"],["cpu",1],["unlock","A"],["cpu",1],["unlock","B"]]},
+ {"id":"H","arrival":2,"priority":9,"script":[["lock","B"],["cpu",1],["unlock","B"]]},
+ {"id":"X","arrival":2,"priority":7,"script":[["cpu",3]]}
+]}

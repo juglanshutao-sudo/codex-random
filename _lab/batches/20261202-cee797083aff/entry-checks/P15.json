@@ -1,0 +1,22 @@
+{
+  "source_commit": "71780d87fe405353792484cae1afcaa46a1ba15b",
+  "slot": "P15",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "./run.sh"
+      ],
+      "status": 0,
+      "stdout_bytes": 1821,
+      "stdout_sha256": "b64bd6bb368b2c7c1f49c3490a16da033fc52c4dd8c6511e45c459fadb0f7842",
+      "excerpt": "{\n  \"wrong_hull_regression\": {\n    \"morning\": {\n      \"tested\": 155331,\n      \"rejected_pixels\": 155331\n    },\n    \"evening\": {\n      \"tested\": 155331,\n      \"rejected_pixels\": 155331\n    }\n  },\n  \"pdf_pages\": {\n    \"kit\": 6,\n    \"art\": 1\n  },\n  \"ruler_mm\": 49.99998,\n  \"knife_component_count\": 7,\n  \"sheet_registration_mm\": [\n    29,\n    51,\n    152,\n    178\n  ],\n  \"unique_positive_length_segments\": 1811,\n  \"cut_paths\": 6,\n  \"trim_paths\": 1,\n  \"min_interboundary_mm\": {\n    \"ridge_to_shore\": 4.52,\n    \"shore_to_tide\": 9.743,\n    \"disc_to_ridge\": 3.61,\n    \"window_to_hull\": 5.489\n  },\n  \"material_count\": 14,\n  \"reconstruction\": {\n    \"morning\": ",
+      "stderr": ""
+    }
+  ],
+  "demo": "edition/diptych.pdf",
+  "demo_after_run_sha256": "50e8ca9c00ea55086e30ec74df2b663bb7f5b48d7305dc78e4277bad70a5a628",
+  "published_demo_sha256": "50e8ca9c00ea55086e30ec74df2b663bb7f5b48d7305dc78e4277bad70a5a628",
+  "published_demo_bytes": 6664446,
+  "demo_after_run_bytes": 6664446
+}

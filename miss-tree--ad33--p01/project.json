@@ -1,0 +1,27 @@
+{
+  "project_id": "20261202-ad336fbe1d-P01",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P01",
+  "title": "查找与落空",
+  "category": "F",
+  "core_mechanism": "按成功及间隙频数比较 Knuth 单调根界与全区间 DP，重建树并核对加权访问成本",
+  "owner": "/root/p01",
+  "path": "miss-tree--ad33--p01",
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python3 -B obst.py examples/left-gap.json",
+  "demo": "evidence/demo.json",
+  "source_revision": "80f4eb18caa8790632465ac5f99d5badafc0c95a",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P01.md",
+  "reviewers": [
+    "theory",
+    "methods",
+    "reproduce"
+  ],
+  "evidence": "evidence/sensitivity.json",
+  "open_validation": [],
+  "summary": "给七个键增加内间隙的漏查权重，429 种树形显示根不变，比较次数在权重增量 4 和 17 处由 4 降至 3 再到 2。"
+}

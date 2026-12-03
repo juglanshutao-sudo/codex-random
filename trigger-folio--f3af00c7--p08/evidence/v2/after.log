@@ -1,0 +1,15 @@
+test_all_quality_states (test_quality.RawLimits.test_all_quality_states) ... ok
+test_invalid_limits (test_quality.RawLimits.test_invalid_limits) ... ok
+test_corrupt_recorded_and_recovery (test_window.WindowTests.test_corrupt_recorded_and_recovery) ... ok
+test_irregular_and_missing_analog (test_window.WindowTests.test_irregular_and_missing_analog) ... ok
+test_malformed_width_and_length (test_window.WindowTests.test_malformed_width_and_length) ... ok
+test_missing_timestamp (test_window.WindowTests.test_missing_timestamp) ... ok
+test_preserved_export (test_window.WindowTests.test_preserved_export) ... ok
+test_row_oracle (test_window.WindowTests.test_row_oracle) ... ok
+test_upstream_pair (test_window.WindowTests.test_upstream_pair) ... ok
+test_window_basis_and_edge_before_window (test_window.WindowTests.test_window_basis_and_edge_before_window) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.048s
+
+OK

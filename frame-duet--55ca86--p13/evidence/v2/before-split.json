@@ -1,0 +1,34 @@
+{
+  "alphabet": "00",
+  "max_bytes": 2,
+  "budget": 50000,
+  "tested": 3,
+  "status": "witness",
+  "hex": "0000",
+  "old": {
+    "ok": true,
+    "frame": {
+      "start": 0,
+      "end": 2,
+      "value": {
+        "sample": 0
+      },
+      "spans": [
+        {
+          "path": "$.sample",
+          "start": 0,
+          "end": 2
+        }
+      ]
+    }
+  },
+  "new": {
+    "ok": false,
+    "error": {
+      "code": "frame-count",
+      "count": 2,
+      "path": "$",
+      "offset": 1
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "status": "reachable",
+  "order": 24,
+  "trace": [
+    {
+      "base": "A",
+      "image": "A",
+      "orbit": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "base": "B",
+      "image": "C",
+      "orbit": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "base": "C",
+      "image": "C",
+      "orbit": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "base": "D",
+      "image": "D",
+      "orbit": [
+        "D"
+      ]
+    }
+  ],
+  "program": [
+    7
+  ],
+  "chain_verified": true,
+  "word_length": "2",
+  "page_start": "0",
+  "start_images": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "steps": [
+    {
+      "move": "rotate",
+      "direction": 1,
+      "images": [
+        "B",
+        "C",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "move": "swap",
+      "direction": 1,
+      "images": [
+        "A",
+        "C",
+        "D",
+        "B"
+      ]
+    }
+  ],
+  "next_offset": "2",
+  "playback_complete": true,
+  "playback_stop": "end"
+}

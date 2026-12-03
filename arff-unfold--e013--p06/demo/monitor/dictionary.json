@@ -1,0 +1,77 @@
+{
+  "format_version": 1,
+  "relation": "站点, 复核",
+  "rows": {
+    "total": 5,
+    "dense": 1,
+    "sparse": 4
+  },
+  "missing_csv": "?~1",
+  "attributes": [
+    {
+      "index": 0,
+      "name": "积水, cm",
+      "type": "real",
+      "levels": [],
+      "sparse_default": "0",
+      "counts": {
+        "explicit_other": 0,
+        "explicit_zero": 1,
+        "explicit_first": 0,
+        "explicit_missing": 1,
+        "implicit_zero": 3,
+        "implicit_first": 0
+      }
+    },
+    {
+      "index": 1,
+      "name": "station",
+      "type": "nominal",
+      "levels": [
+        "西区",
+        "东区, 下游",
+        "?",
+        "50%"
+      ],
+      "sparse_default": "西区",
+      "counts": {
+        "explicit_other": 3,
+        "explicit_zero": 0,
+        "explicit_first": 1,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 1
+      }
+    },
+    {
+      "index": 2,
+      "name": "visits",
+      "type": "integer",
+      "levels": [],
+      "sparse_default": "0",
+      "counts": {
+        "explicit_other": 1,
+        "explicit_zero": 1,
+        "explicit_first": 0,
+        "explicit_missing": 1,
+        "implicit_zero": 2,
+        "implicit_first": 0
+      }
+    },
+    {
+      "index": 3,
+      "name": "ratio",
+      "type": "numeric",
+      "levels": [],
+      "sparse_default": "0",
+      "counts": {
+        "explicit_other": 2,
+        "explicit_zero": 1,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 2,
+        "implicit_first": 0
+      }
+    }
+  ]
+}

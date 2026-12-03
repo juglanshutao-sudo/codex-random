@@ -1,0 +1,219 @@
+{
+  "kernel_checked": true,
+  "steps": [
+    {
+      "step": 1,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "stream",
+        "path": "data"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "data",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "p": "parent",
+        "op": "fork",
+        "child": "decoder"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "decoder": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "data",
+          "offset": 0,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "decoder": {
+            "stream": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "action": {
+        "p": "decoder",
+        "op": "read",
+        "fd": "stream",
+        "count": 1,
+        "expect": {
+          "hex": "00"
+        }
+      },
+      "result": {
+        "hex": "00",
+        "offset": 1
+      },
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "decoder": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "data",
+          "offset": 1,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "00",
+          "offset": 1
+        },
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "decoder": {
+            "stream": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "action": {
+        "p": "parent",
+        "op": "read",
+        "fd": "stream",
+        "count": 1,
+        "expect": {
+          "hex": "00",
+          "offset": 1
+        }
+      },
+      "result": {
+        "hex": "ff",
+        "offset": 2
+      },
+      "processes": {
+        "parent": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        },
+        "decoder": {
+          "stream": {
+            "ofd": "d1",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d1": {
+          "path": "data",
+          "offset": 2,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "ff",
+          "offset": 2
+        },
+        "processes": {
+          "parent": {
+            "stream": {
+              "offset": 2,
+              "cloexec": false
+            }
+          },
+          "decoder": {
+            "stream": {
+              "offset": 2,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "differences": [
+    {
+      "step": 4,
+      "source": "expect",
+      "field": "/hex",
+      "expected": "00",
+      "actual": "ff"
+    },
+    {
+      "step": 4,
+      "source": "expect",
+      "field": "/offset",
+      "expected": 1,
+      "actual": 2
+    }
+  ]
+}

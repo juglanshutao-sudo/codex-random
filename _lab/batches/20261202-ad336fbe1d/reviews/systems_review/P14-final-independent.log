@@ -1,0 +1,7 @@
+PASS 4096 operand pairs, 12288 CRoaring result comparisons, highest bucket including uint32 max
+result container counts [(('and', 'array'), 3333), (('and', 'empty'), 729), (('and', 'run'), 34), (('diff', 'array'), 3276), (('diff', 'empty'), 729), (('diff', 'run'), 91), (('or', 'array'), 2523), (('or', 'empty'), 1), (('or', 'run'), 1572)]
+alternating 4095 [('and', 'array', 4095), ('or', 'run', 8190), ('diff', 'array', 4095)]
+alternating 4096 [('and', 'array', 4096), ('or', 'run', 8192), ('diff', 'array', 4096)]
+alternating 4097 [('and', 'bitmap', 4097), ('or', 'run', 8194), ('diff', 'bitmap', 4097)]
+alternating 8192 [('and', 'bitmap', 8192), ('or', 'run', 16384), ('diff', 'bitmap', 8192)]
+wide nested [('and', 'run', 65534), ('or', 'run', 65536), ('diff', 'array', 2)]

@@ -1,0 +1,5 @@
+cube {'bijections': 720, 'stable': 8, 'covers': 12} rotations 3 diamonds 6 paths 6
+swap graph 6 reachable degrees [2, 2, 2, 2, 2, 2]
+original {'bijections': 24, 'stable': 4, 'covers': 4} paths 2
+edit {'bijections': 24, 'stable': 3, 'covers': 2} 1 {'1032': [[0, 0]]}
+sweep 24 sample {'independent': {'cases': 200, 'with_diamond': 0, 'one_solution': 121}, 'shared_left': {'cases': 200, 'with_diamond': 0, 'one_solution': 200}}

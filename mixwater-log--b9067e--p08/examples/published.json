@@ -1,0 +1,73 @@
+{
+  "format": "mixwater.book.v1",
+  "groups": [
+    {
+      "profile": {
+        "id": "guide-straight",
+        "recipe": "直揉校准表",
+        "mode": "straight",
+        "mixer": "该锅型号未注明",
+        "schedule": "该锅速度与时长未注明",
+        "load": "该锅面量未注明",
+        "origin": "published-example"
+      },
+      "runs": [
+        {
+          "room": 73,
+          "flour": 71,
+          "water": 66,
+          "actual": 78,
+          "id": "guide-straight",
+          "unit": "F",
+          "note": "https://www.kingarthurbaking.com/pro/reference/dough-temperature"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "guide-preferment",
+        "recipe": "预发酵种校准表",
+        "mode": "preferment",
+        "mixer": "该锅型号未注明",
+        "schedule": "该锅速度与时长未注明",
+        "load": "该锅面量未注明",
+        "origin": "published-example"
+      },
+      "runs": [
+        {
+          "room": 68,
+          "flour": 68,
+          "water": 85,
+          "actual": 80,
+          "preferment": 71,
+          "id": "guide-preferment",
+          "unit": "F",
+          "note": "https://www.kingarthurbaking.com/pro/reference/dough-temperature"
+        }
+      ]
+    },
+    {
+      "profile": {
+        "id": "summer-baguettes",
+        "recipe": "夏季法棍 · poolish",
+        "mode": "preferment",
+        "mixer": "该锅型号未注明",
+        "schedule": "该锅速度与时长未注明",
+        "load": "该锅面量未注明",
+        "origin": "reported-bake"
+      },
+      "runs": [
+        {
+          "room": 73,
+          "flour": 73,
+          "water": 67,
+          "actual": 78,
+          "preferment": 76,
+          "id": "reported-summer-baguettes",
+          "unit": "F",
+          "note": "https://www.kingarthurbaking.com/blog/2018/08/27/determining-the-friction-factor-in-baking"
+        }
+      ]
+    }
+  ]
+}

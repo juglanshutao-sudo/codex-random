@@ -1,0 +1,44 @@
+{
+  "near_one": {
+    "input": [
+      "-1000000000000000000000000000000000000000000000000000000000001",
+      "1000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "float_root_equals_one": true,
+    "exact_value_at_one": -1
+  },
+  "double_minus_one": {
+    "input": [
+      1,
+      2,
+      1
+    ],
+    "gcd_with_x2_minus_one_degree": 1,
+    "factor_list_multiplicity": 2
+  },
+  "omitted_factor": {
+    "input": [
+      -1,
+      0,
+      1
+    ],
+    "range": [
+      1,
+      2
+    ],
+    "reported_orders": [
+      1
+    ],
+    "cofactor": [
+      1,
+      1
+    ],
+    "product_matches": true,
+    "cofactor_at_minus_one": 0
+  },
+  "phi_105": {
+    "degree": 48,
+    "coefficient_at_7": -2
+  },
+  "reference_version": "1.14.0"
+}

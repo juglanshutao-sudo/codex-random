@@ -1,0 +1,69 @@
+{
+  "schema": "aperture-stencil/1",
+  "frame": "image",
+  "sampling": "integer centers, closed edges",
+  "width": 28,
+  "height": 20,
+  "base": "include union",
+  "base_pixels": 111,
+  "exclude_union_pixels": 18,
+  "removed_from_base_pixels": 18,
+  "selected_pixels": 93,
+  "selected_area_pixel2": 93,
+  "shapes": [
+    {
+      "line": 5,
+      "operation": "include",
+      "kind": "ellipse",
+      "parameters": [
+        13.25,
+        9.5,
+        8.2,
+        3.6,
+        31.0
+      ],
+      "centers_in_frame": 92,
+      "unclipped_analytic_area_pixel2": 92.7398151339707
+    },
+    {
+      "line": 6,
+      "operation": "exclude",
+      "kind": "box",
+      "parameters": [
+        14.0,
+        10.0,
+        1.8,
+        7.2,
+        -18.0
+      ],
+      "centers_in_frame": 11,
+      "unclipped_analytic_area_pixel2": 12.96
+    },
+    {
+      "line": 7,
+      "operation": "include",
+      "kind": "circle",
+      "parameters": [
+        6.4,
+        7.1,
+        3.2
+      ],
+      "centers_in_frame": 32,
+      "unclipped_analytic_area_pixel2": 32.169908772759484
+    },
+    {
+      "line": 8,
+      "operation": "exclude",
+      "kind": "circle",
+      "parameters": [
+        8.9,
+        7.2,
+        1.5
+      ],
+      "centers_in_frame": 7,
+      "unclipped_analytic_area_pixel2": 7.0685834705770345
+    }
+  ],
+  "source_sha256": "98b8040c7b1cd53fb72dfadd60d87a1b77f021ad163fb29b9c33556e9aaf4504",
+  "fits_sha256": "e2be652b4398df9d63008557de1ac45c5c56e325fd1a5225f910a0ee2509620d"
+}

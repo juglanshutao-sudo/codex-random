@@ -1,0 +1,137 @@
+{
+  "format": 2,
+  "after_target": "sub-01/func/sub-01_task-rest_bold.json",
+  "target": "task-rest_bold.json",
+  "filter_key": null,
+  "target_diagnostic": {
+    "exact_matches": 2,
+    "ancestor_scans": 2,
+    "outside_directory": 0,
+    "mismatch_counts": {},
+    "index_variants": []
+  },
+  "after_target_diagnostic": {
+    "exact_matches": 2,
+    "ancestor_scans": 2,
+    "outside_directory": 0,
+    "mismatch_counts": {},
+    "index_variants": []
+  },
+  "edited_keys": [
+    "RepetitionTime"
+  ],
+  "proposal": {
+    "EchoTime": 0.04,
+    "RepetitionTime": 2.0
+  },
+  "proposal_sha256": "3bc9a6c524a2157c4c6c44577069007085042f62f1426da5dce30650b90f24ad",
+  "originals": {
+    "sub-01/func/sub-01_task-rest_acq-longtr_bold.json": {
+      "RepetitionTime": 3.0
+    },
+    "task-rest_bold.json": {
+      "EchoTime": 0.04,
+      "RepetitionTime": 1.0
+    }
+  },
+  "original_sha256": {
+    "task-rest_bold.json": "afb06ff4599540bf192fdbed1b6434c7122c3676ba586c7ae262154e47728151",
+    "sub-01/func/sub-01_task-rest_acq-longtr_bold.json": "08a9f3f466a57eb6f5a994ed208721495593db064a1f65fc041e31b197d5d60b"
+  },
+  "counts": {
+    "value_changed": 1,
+    "ambiguous": 1
+  },
+  "scans": [
+    {
+      "scan": "sub-01/func/sub-01_task-rest_acq-default_bold.nii.gz",
+      "target_applies": true,
+      "after_target_applies": true,
+      "groups": [
+        [
+          "task-rest_bold.json"
+        ]
+      ],
+      "after_groups": [
+        [
+          "sub-01/func/sub-01_task-rest_bold.json"
+        ]
+      ],
+      "outcome": "value_changed",
+      "keys": [
+        {
+          "key": "EchoTime",
+          "outcome": "source_only",
+          "before": [
+            {
+              "source": "task-rest_bold.json",
+              "value": 0.04
+            }
+          ],
+          "after": [
+            {
+              "source": "sub-01/func/sub-01_task-rest_bold.json",
+              "value": 0.04
+            }
+          ]
+        },
+        {
+          "key": "RepetitionTime",
+          "outcome": "value_changed",
+          "before": [
+            {
+              "source": "task-rest_bold.json",
+              "value": 1.0
+            }
+          ],
+          "after": [
+            {
+              "source": "sub-01/func/sub-01_task-rest_bold.json",
+              "value": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scan": "sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz",
+      "target_applies": true,
+      "after_target_applies": true,
+      "groups": [
+        [
+          "task-rest_bold.json"
+        ],
+        [
+          "sub-01/func/sub-01_task-rest_acq-longtr_bold.json"
+        ]
+      ],
+      "after_groups": [
+        [
+          "sub-01/func/sub-01_task-rest_acq-longtr_bold.json",
+          "sub-01/func/sub-01_task-rest_bold.json"
+        ]
+      ],
+      "outcome": "ambiguous",
+      "conflict_transition": "introduced",
+      "keys": [],
+      "before_resolved_chains": {
+        "EchoTime": [
+          {
+            "source": "task-rest_bold.json",
+            "value": 0.04
+          }
+        ],
+        "RepetitionTime": [
+          {
+            "source": "task-rest_bold.json",
+            "value": 1.0
+          },
+          {
+            "source": "sub-01/func/sub-01_task-rest_acq-longtr_bold.json",
+            "value": 3.0
+          }
+        ]
+      }
+    }
+  ]
+}

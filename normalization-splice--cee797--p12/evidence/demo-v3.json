@@ -1,0 +1,386 @@
+{
+  "ucd": "17.0.0",
+  "steps": [
+    {
+      "chunk": 0,
+      "input": "A",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "A",
+      "pending_count": 1,
+      "naive_piece": "A"
+    },
+    {
+      "chunk": 1,
+      "input": "́",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "Á",
+      "pending_count": 2,
+      "naive_piece": "́"
+    },
+    {
+      "chunk": 2,
+      "input": "",
+      "emitted": "",
+      "safe_prefix": "",
+      "pending": "Á",
+      "pending_count": 2,
+      "naive_piece": ""
+    },
+    {
+      "chunk": 3,
+      "input": " | ᄀ",
+      "emitted": "Á | ",
+      "safe_prefix": "Á | ",
+      "pending": "ᄀ",
+      "pending_count": 1,
+      "naive_piece": " | ᄀ"
+    },
+    {
+      "chunk": 4,
+      "input": "ᅡ",
+      "emitted": "",
+      "safe_prefix": "Á | ",
+      "pending": "가",
+      "pending_count": 1,
+      "naive_piece": "ᅡ"
+    },
+    {
+      "chunk": 5,
+      "input": "ᆨ",
+      "emitted": "",
+      "safe_prefix": "Á | ",
+      "pending": "각",
+      "pending_count": 1,
+      "naive_piece": "ᆨ"
+    },
+    {
+      "chunk": 6,
+      "input": " | ে",
+      "emitted": "각 | ",
+      "safe_prefix": "Á | 각 | ",
+      "pending": "ে",
+      "pending_count": 1,
+      "naive_piece": " | ে"
+    },
+    {
+      "chunk": 7,
+      "input": "া",
+      "emitted": "",
+      "safe_prefix": "Á | 각 | ",
+      "pending": "ো",
+      "pending_count": 1,
+      "naive_piece": "া"
+    },
+    {
+      "chunk": 8,
+      "input": " | Ḋ",
+      "emitted": "ো | ",
+      "safe_prefix": "Á | 각 | ো | ",
+      "pending": "Ḋ",
+      "pending_count": 2,
+      "naive_piece": " | Ḋ"
+    },
+    {
+      "chunk": 9,
+      "input": "̣",
+      "emitted": "",
+      "safe_prefix": "Á | 각 | ো | ",
+      "pending": "Ḍ̇",
+      "pending_count": 3,
+      "naive_piece": "̣"
+    },
+    {
+      "chunk": 10,
+      "input": " | A̅",
+      "emitted": "Ḍ̇ | ",
+      "safe_prefix": "Á | 각 | ো | Ḍ̇ | ",
+      "pending": "A̅",
+      "pending_count": 2,
+      "naive_piece": " | A̅"
+    },
+    {
+      "chunk": 11,
+      "input": "́",
+      "emitted": "",
+      "safe_prefix": "Á | 각 | ো | Ḍ̇ | ",
+      "pending": "A̅́",
+      "pending_count": 3,
+      "naive_piece": "́"
+    },
+    {
+      "chunk": 12,
+      "input": " | ̈́",
+      "emitted": "A̅́ |",
+      "safe_prefix": "Á | 각 | ো | Ḍ̇ | A̅́ |",
+      "pending": " ̈́",
+      "pending_count": 3,
+      "naive_piece": " | ̈́"
+    },
+    {
+      "chunk": 13,
+      "input": "。",
+      "emitted": " ̈́",
+      "safe_prefix": "Á | 각 | ো | Ḍ̇ | A̅́ | ̈́",
+      "pending": "。",
+      "pending_count": 1,
+      "naive_piece": "。"
+    }
+  ],
+  "flush": "。",
+  "nfc": "Á | 각 | ো | Ḍ̇ | A̅́ | ̈́。",
+  "nfc_codepoints": [
+    "U+00C1",
+    "U+0020",
+    "U+007C",
+    "U+0020",
+    "U+AC01",
+    "U+0020",
+    "U+007C",
+    "U+0020",
+    "U+09CB",
+    "U+0020",
+    "U+007C",
+    "U+0020",
+    "U+1E0C",
+    "U+0307",
+    "U+0020",
+    "U+007C",
+    "U+0020",
+    "U+0041",
+    "U+0305",
+    "U+0301",
+    "U+0020",
+    "U+007C",
+    "U+0020",
+    "U+0308",
+    "U+0301",
+    "U+3002"
+  ],
+  "naive": "Á | 각 | ো | Ḍ̇ | A̅́ | ̈́。",
+  "first_difference": {
+    "index": 0,
+    "streamed": "U+00C1",
+    "naive": "U+0041",
+    "input_positions": [
+      {
+        "offset": 0,
+        "chunk": 0,
+        "in_chunk": 0
+      },
+      {
+        "offset": 1,
+        "chunk": 1,
+        "in_chunk": 0
+      }
+    ],
+    "naive_input_positions": [
+      {
+        "offset": 0,
+        "chunk": 0,
+        "in_chunk": 0
+      }
+    ],
+    "cross_chunk_events": [
+      0
+    ],
+    "witnesses": [
+      {
+        "event": 0,
+        "kind": "compose",
+        "left": {
+          "offset": 0,
+          "chunk": 0,
+          "in_chunk": 0
+        },
+        "right": {
+          "offset": 1,
+          "chunk": 1,
+          "in_chunk": 0
+        }
+      }
+    ]
+  },
+  "peak_pending": 3,
+  "events": [
+    {
+      "kind": "compose",
+      "left": {
+        "cp": "U+0041",
+        "source": [
+          0
+        ]
+      },
+      "right": {
+        "cp": "U+0301",
+        "source": [
+          1
+        ]
+      },
+      "result": {
+        "cp": "U+00C1",
+        "source": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "kind": "compose",
+      "left": {
+        "cp": "U+1100",
+        "source": [
+          5
+        ]
+      },
+      "right": {
+        "cp": "U+1161",
+        "source": [
+          6
+        ]
+      },
+      "result": {
+        "cp": "U+AC00",
+        "source": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "kind": "compose",
+      "left": {
+        "cp": "U+AC00",
+        "source": [
+          5,
+          6
+        ]
+      },
+      "right": {
+        "cp": "U+11A8",
+        "source": [
+          7
+        ]
+      },
+      "result": {
+        "cp": "U+AC01",
+        "source": [
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "kind": "compose",
+      "left": {
+        "cp": "U+09C7",
+        "source": [
+          11
+        ]
+      },
+      "right": {
+        "cp": "U+09BE",
+        "source": [
+          12
+        ]
+      },
+      "result": {
+        "cp": "U+09CB",
+        "source": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "kind": "reorder",
+      "before": [
+        {
+          "cp": "U+0307",
+          "source": [
+            17
+          ]
+        },
+        {
+          "cp": "U+0323",
+          "source": [
+            18
+          ]
+        }
+      ],
+      "after": [
+        {
+          "cp": "U+0323",
+          "source": [
+            18
+          ]
+        },
+        {
+          "cp": "U+0307",
+          "source": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "compose",
+      "left": {
+        "cp": "U+0044",
+        "source": [
+          16
+        ]
+      },
+      "right": {
+        "cp": "U+0323",
+        "source": [
+          18
+        ]
+      },
+      "result": {
+        "cp": "U+1E0C",
+        "source": [
+          16,
+          18
+        ]
+      }
+    },
+    {
+      "kind": "blocked",
+      "left": {
+        "cp": "U+0041",
+        "source": [
+          22
+        ]
+      },
+      "right": {
+        "cp": "U+0301",
+        "source": [
+          24
+        ]
+      },
+      "blocker": {
+        "cp": "U+0305",
+        "source": [
+          23
+        ]
+      },
+      "blocking_ccc": 230,
+      "right_ccc": 230
+    },
+    {
+      "kind": "decompose",
+      "cp": "U+0344",
+      "source": [
+        28
+      ],
+      "mapping": [
+        "U+0308",
+        "U+0301"
+      ],
+      "excluded": true
+    }
+  ]
+}

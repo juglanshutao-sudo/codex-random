@@ -1,0 +1,21 @@
+{
+  "format": "axial-replay/1",
+  "grammar": {
+    "axiom": "XAAA",
+    "rules": [
+      {
+        "id": "advance",
+        "left": "X",
+        "from": "A",
+        "to": "X"
+      }
+    ]
+  },
+  "steps": 3,
+  "words": [
+    "XAAA",
+    "XXAA",
+    "XXXA",
+    "XXXX"
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "seed": 70197,
+  "frames": 540,
+  "id_domain": [
+    0,
+    128499
+  ],
+  "groups": {
+    "seam": 23200,
+    "wood": 41000,
+    "keeper": 22900,
+    "tag": 12000,
+    "dust": 8400,
+    "rim": 21000
+  },
+  "projected_in_plate_min": 128500,
+  "projection_rule": "centres on edge pile into nearest rim pixel",
+  "occupied_pixels_min_max": [
+    50945,
+    69575
+  ],
+  "deposited_mass_min_max": [
+    131583.477,
+    131583.477
+  ],
+  "maximum_interframe_travel_px": 19.836,
+  "transports": [
+    {
+      "from": "bed",
+      "to": "tidy",
+      "moving_ids_over_2px": 46097,
+      "seam_median_travel_px": 15.85,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        291.8299865722656,
+        234.47999572753906
+      ],
+      "witness_to_xy": [
+        287.8900146484375,
+        243.1999969482422
+      ]
+    },
+    {
+      "from": "tidy",
+      "to": "key",
+      "moving_ids_over_2px": 107500,
+      "seam_median_travel_px": 202.13,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        287.8900146484375,
+        243.1999969482422
+      ],
+      "witness_to_xy": [
+        469.82000732421875,
+        200.49000549316406
+      ]
+    },
+    {
+      "from": "key",
+      "to": "upper",
+      "moving_ids_over_2px": 107500,
+      "seam_median_travel_px": 208.21,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        469.82000732421875,
+        200.49000549316406
+      ],
+      "witness_to_xy": [
+        241.97999572753906,
+        191.97999572753906
+      ]
+    },
+    {
+      "from": "upper",
+      "to": "lower",
+      "moving_ids_over_2px": 34900,
+      "seam_median_travel_px": 0.0,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        241.97999572753906,
+        191.97999572753906
+      ],
+      "witness_to_xy": [
+        241.97999572753906,
+        191.97999572753906
+      ]
+    },
+    {
+      "from": "lower",
+      "to": "offer",
+      "moving_ids_over_2px": 107500,
+      "seam_median_travel_px": 156.61,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        241.97999572753906,
+        191.97999572753906
+      ],
+      "witness_to_xy": [
+        109.38999938964844,
+        241.24000549316406
+      ]
+    },
+    {
+      "from": "offer",
+      "to": "above",
+      "moving_ids_over_2px": 54217,
+      "seam_median_travel_px": 6.42,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        109.38999938964844,
+        241.24000549316406
+      ],
+      "witness_to_xy": [
+        105.81999969482422,
+        279.2799987792969
+      ]
+    },
+    {
+      "from": "above",
+      "to": "hung",
+      "moving_ids_over_2px": 53098,
+      "seam_median_travel_px": 4.01,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        105.81999969482422,
+        279.2799987792969
+      ],
+      "witness_to_xy": [
+        100.6500015258789,
+        280.7799987792969
+      ]
+    },
+    {
+      "from": "hung",
+      "to": "open",
+      "moving_ids_over_2px": 39359,
+      "seam_median_travel_px": 4.7,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        100.6500015258789,
+        280.7799987792969
+      ],
+      "witness_to_xy": [
+        99.66000366210938,
+        280.3699951171875
+      ]
+    },
+    {
+      "from": "open",
+      "to": "leave",
+      "moving_ids_over_2px": 47942,
+      "seam_median_travel_px": 5.44,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        99.66000366210938,
+        280.3699951171875
+      ],
+      "witness_to_xy": [
+        99.80999755859375,
+        281.2900085449219
+      ]
+    },
+    {
+      "from": "leave",
+      "to": "day",
+      "moving_ids_over_2px": 48485,
+      "seam_median_travel_px": 9.38,
+      "witness_id": 17991,
+      "witness_from_xy": [
+        99.80999755859375,
+        281.2900085449219
+      ],
+      "witness_to_xy": [
+        97.22000122070312,
+        280.7900085449219
+      ]
+    }
+  ],
+  "rgb_sha256": {
+    "0": "480ae206270480cb480e3d2dcba78a8d123488b98201e51042071ce5cdb47675",
+    "118": "ac36bfa692d59b1dc10502d22ab25bcefda405fed7446d7f9a1058f7706874a3",
+    "218": "d96b4c2918768d4d9747e4a4727b045dbaaaac7a075944f84ee8908a235dd269",
+    "341": "5710e98dd52938740ed9f5c6410d235fdf8096e30b0c3c82c55e170de1a0ecce",
+    "418": "c3f6e43b89fbc51c5a75937f377c1b4d1ad8b1bf0f1e0345de88d5fdcf89fb14",
+    "539": "f5bfd1cc87b16c77c12b83ca98b1321a52aafabff39d990b436d08fe84de119f"
+  }
+}

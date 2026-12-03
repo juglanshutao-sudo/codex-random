@@ -1,0 +1,34 @@
+SYMBOL FLOOR  /  符号依赖下限校样
+
+L  arm64-missing  ·  arm64  ·  B.symbols  ·  x86.refs.json
+R  unknown-build  ·  amd64  ·  B.symbols  ·  x86.refs.json
+
+实景结果  /  Observed inputs
+
+[L] partial
+  libfloor2 (>= 1:2.0-1)  ·  来源 symbols  ·  符号 1:2.0-1  ·  构建 —
+    usr/bin/consumer → libfloor.so.2 twin@LIB_2  revised.symbols:3
+    ? architecture_excluded  fast@LIB_2  usr/bin/consumer fast
+
+[R] partial
+  libfloor2 (>= 1:2.0-1)  ·  来源 symbols  ·  符号 1:2.0-1  ·  构建 —
+    usr/bin/consumer → libfloor.so.2 fast@LIB_2  revised.symbols:2
+    usr/bin/consumer → libfloor.so.2 twin@LIB_2  revised.symbols:3
+    ? build_unknown  selected build constraints missing    B.symbols:2
+    ? build_unknown  selected build constraints missing    B.symbols:2
+
+交叉回放  /  固定架构与构建输入，各换一个因素
+环境 / 快照 / 清单     已知包级下限     完整性
+L/L/L                libfloor2 (>= 1:2.0-1)               partial
+L/L/R                libfloor2 (>= 1:2.0-1)               partial
+L/R/L                libfloor2 (>= 1:2.0-1)               partial
+L/R/R                libfloor2 (>= 1:2.0-1)               partial
+R/L/L                libfloor2 (>= 1:2.0-1)               partial
+R/L/R                libfloor2 (>= 1:2.0-1)               partial
+R/R/L                libfloor2 (>= 1:2.0-1)               partial
+R/R/R                libfloor2 (>= 1:2.0-1)               partial
+
+逐因素变化  /  保持其余输入固定
+  已知下限相同。
+
+partial 表示尚有未决项，已知下限仅供核查。完整见证、包含链及各格错误可在 JSON 中查看。

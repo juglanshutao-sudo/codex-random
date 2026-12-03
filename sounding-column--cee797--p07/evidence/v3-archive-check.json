@@ -1,0 +1,30 @@
+{
+  "zip_sha256": "49a9824c37739bc43323ca5b9fdfef5ff6ccd27aca1bce82e5cd489852d014f9",
+  "launches": 668,
+  "statuses": {
+    "complete": 645,
+    "partial": 23
+  },
+  "affected_launches_per_gap_reason": {
+    "spacing_exceeds_limit": 3,
+    "unusable_endpoint": 17,
+    "above_profile": 2,
+    "below_profile": 1
+  },
+  "matched": {
+    "2026-01-01T00": {
+      "header_line": 1,
+      "declared": 302,
+      "covered_hpa": 500.0,
+      "supported_pw_mm": 43.74967884257379,
+      "column_pw_mm": 43.74967884257379
+    },
+    "2026-05-05T00": {
+      "header_line": 70586,
+      "declared": 305,
+      "covered_hpa": 483.5200000000001,
+      "supported_pw_mm": 64.91804810641669,
+      "column_pw_mm": null
+    }
+  }
+}

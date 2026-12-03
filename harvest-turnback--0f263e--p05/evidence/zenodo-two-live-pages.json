@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-12-02T18:50:46Z",
+  "identify_sha256": "fd9dfd2921ff3d00f27bf639ba315664479477571917baf13a73dfe33fc93b34",
+  "pages": [
+    {
+      "window": 1,
+      "page": 1,
+      "attempt": 1,
+      "sha256": "55685deb30bed56a615586a4a8e549c2199c20b02b840686a081df937053fcb3",
+      "response_date": "2026-12-02T18:50:44Z",
+      "record_count": 50,
+      "token_attributes": {
+        "expirationDate": "2026-12-02T18:52:45Z",
+        "cursor": "0",
+        "completeListSize": "9143181"
+      },
+      "outcome": "continue"
+    },
+    {
+      "window": 1,
+      "page": 2,
+      "attempt": 1,
+      "sha256": "0e62ca329292b3cedf19269d6914506bc4a080202998d01f5f205eeb523d8eca",
+      "response_date": "2026-12-02T18:50:46Z",
+      "record_count": 50,
+      "token_attributes": {
+        "expirationDate": "2026-12-02T18:52:47Z",
+        "cursor": "50",
+        "completeListSize": "9143181"
+      },
+      "outcome": "continue"
+    }
+  ],
+  "unique_versions": 100,
+  "same_stamp_conflicts": 0,
+  "state": "continue",
+  "checkpoint": null,
+  "next_keys": [
+    "resumptionToken",
+    "verb"
+  ],
+  "command_next_sha256": "a3a4ad3d8faba6dd60fe3e9f7b1ba70f8c18a78c588142b9f91ad37d63ebe39c"
+}

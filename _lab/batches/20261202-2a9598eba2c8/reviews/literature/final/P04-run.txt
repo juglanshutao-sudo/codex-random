@@ -1,0 +1,71 @@
+✔ canonical half turn and converse when traversing an edge backwards (1.176723ms)
+✔ elementary charge and masked loop (1.00925ms)
+✔ strict Itoh condition on rectangular planes including negatives, high slopes and masks (39.895515ms)
+✔ disconnected anchors, 1-cell, empty mask and integer-period free offset (0.44478ms)
+✔ one-turn jump is invisible, jointly anchored/independently anchored outcomes differ (116.078871ms)
+✔ quality loses on fixed 4x4 counterexample (0.355014ms)
+✔ unwrapper sees only observations, emits congruent values; path localizes first error (11.409086ms)
+✔ column scan matches vertical accumulation and the independent per-scene anchors (71.115232ms)
+✔ inspectable witnesses give exact counts with and without a masked separating column (3.135372ms)
+✔ phase around masked hole may wind even when no 2x2 cell has a charge (0.400723ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.77468
+{
+  amplitude: 0,
+  row: 0,
+  col: 0,
+  quality: 0,
+  qualityWinsVersusCol: 0,
+  tiesVersusCol: 32
+}
+{
+  amplitude: 40,
+  row: 0,
+  col: 0,
+  quality: 0,
+  qualityWinsVersusCol: 0,
+  tiesVersusCol: 32
+}
+{
+  amplitude: 80,
+  row: 19327,
+  col: 9790,
+  quality: 1954,
+  qualityWinsVersusCol: 32,
+  tiesVersusCol: 0
+}
+{
+  amplitude: 120,
+  row: 30821,
+  col: 13233,
+  quality: 7314,
+  qualityWinsVersusCol: 32,
+  tiesVersusCol: 0
+}
+{ roundingStates: [ 8947849, 17895697, 8947848 ] }
+┌─────────┬───────────┬──────┬──────┬────────┬───────────┬───────────────┬────────┬────────────────┬───────────────┬──────────────────┐
+│ (index) │ amplitude │ wins │ ties │ losses │ rowErrors │ qualityErrors │ count  │ rowRate        │ qualityRate   │ pairedDifference │
+├─────────┼───────────┼──────┼──────┼────────┼───────────┼───────────────┼────────┼────────────────┼───────────────┼──────────────────┤
+│ 0       │ 0         │ 0    │ 32   │ 0      │ 0         │ 0             │ 102400 │ 0              │ 0             │ 0                │
+│ 1       │ 40        │ 0    │ 32   │ 0      │ 0         │ 0             │ 102400 │ 0              │ 0             │ 0                │
+│ 2       │ 80        │ 32   │ 0    │ 0      │ 19327     │ 1954          │ 102400 │ 0.188740234375 │ 0.01908203125 │ 0.169658203125   │
+│ 3       │ 120       │ 32   │ 0    │ 0      │ 30821     │ 7314          │ 102400 │ 0.300986328125 │ 0.07142578125 │ 0.229560546875   │
+└─────────┴───────────┴──────┴──────┴────────┴───────────┴───────────────┴────────┴────────────────┴───────────────┴──────────────────┘
+┌─────────┬───────────┬────────┬────────┬─────────┬──────┬──────┬────────┐
+│ (index) │ amplitude │ count  │ column │ quality │ wins │ ties │ losses │
+├─────────┼───────────┼────────┼────────┼─────────┼──────┼──────┼────────┤
+│ 0       │ 0         │ 102400 │ 0      │ 0       │ 0    │ 32   │ 0      │
+│ 1       │ 40        │ 102400 │ 0      │ 0       │ 0    │ 32   │ 0      │
+│ 2       │ 80        │ 102400 │ 9790   │ 1954    │ 32   │ 0    │ 0      │
+│ 3       │ 120       │ 102400 │ 13233  │ 7314    │ 32   │ 0    │ 0      │
+└─────────┴───────────┴────────┴────────┴─────────┴──────┴──────┴────────┘
+matched seeds.csv
+matched summary.json
+matched column-seeds.csv
+matched column-summary.json

@@ -1,0 +1,24 @@
+words.tsv: all 426 tokens match their inclusive source columns.
+coda-words.tsv: all 40 tokens match their inclusive source columns.
+poems: both spelling audits pass.
+coda: both spelling audits pass.
+normal: both accept
+wrong vowel: both reject at 2:8
+hidden Y: both reject at 1:3
+Unicode lookalike: both reject at 1:4
+zero vowel: both reject at 1:1
+numeric substitution: both reject at 1:4
+hyphen: both reject at 1:4
+empty: both reject at 1:1
+orphan apostrophe: both reject at 1:4
+PDF page 2: 16 printed lines match a.txt exactly.
+PDF page 3: 16 printed lines match e.txt exactly.
+PDF page 4: 16 printed lines match i.txt exactly.
+PDF page 5: 16 printed lines match o.txt exactly.
+PDF page 6: 15 printed lines match u.txt exactly.
+PDF page 7: 11 excerpt lines match; five clickable excerpts land on their exact source lines.
+PDF page 8: 10 excerpt lines match; five clickable excerpts land on their exact source lines.
+PDF page 9: 10 excerpt lines match; five clickable excerpts land on their exact source lines.
+PDF page 10: ten coda lines match the five source couplets.
+PDF: all five font resources embedded.
+PDF: all 12 pages and bookmarks present; notes above footer.

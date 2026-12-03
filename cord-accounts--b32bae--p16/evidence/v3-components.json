@@ -1,0 +1,201 @@
+{
+  "localConflict": {
+    "status": "conflict",
+    "fullCount": 0,
+    "unresolved": [
+      {
+        "id": "P1s1",
+        "i": 2
+      }
+    ],
+    "deferred": [],
+    "groups": [
+      {
+        "members": [
+          "P1",
+          "P2",
+          "T1"
+        ],
+        "relations": [
+          {
+            "total": "T1",
+            "parts": [
+              "P1",
+              "P2"
+            ]
+          }
+        ],
+        "count": 0,
+        "witnesses": [],
+        "conflict": [
+          {
+            "total": "T1",
+            "parts": [
+              "P1",
+              "P2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "localReadings": {
+    "status": "uninterpreted",
+    "fullCount": null,
+    "unresolved": [
+      {
+        "id": "P1s1",
+        "i": 2
+      }
+    ],
+    "deferred": [
+      {
+        "total": "T1",
+        "parts": [
+          "P2",
+          "P1s1"
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "members": [
+          "P1",
+          "P2"
+        ],
+        "relations": [
+          {
+            "total": "P2",
+            "parts": [
+              "P1"
+            ]
+          }
+        ],
+        "count": 10,
+        "witnesses": [
+          {
+            "P1": 100,
+            "P2": 100
+          },
+          {
+            "P1": 101,
+            "P2": 101
+          }
+        ],
+        "conflict": []
+      },
+      {
+        "members": [
+          "T1"
+        ],
+        "relations": [],
+        "count": 1,
+        "witnesses": [
+          {
+            "T1": 130
+          }
+        ],
+        "conflict": []
+      }
+    ]
+  },
+  "recoveredOutsideUnresolved": {
+    "status": "uninterpreted",
+    "fullCount": null,
+    "unresolved": [
+      {
+        "id": "P1s1",
+        "i": 2
+      }
+    ],
+    "deferred": [],
+    "groups": [
+      {
+        "members": [
+          "P1",
+          "P2",
+          "T1"
+        ],
+        "relations": [
+          {
+            "total": "T1",
+            "parts": [
+              "P1",
+              "P2"
+            ]
+          }
+        ],
+        "count": 1,
+        "witnesses": [
+          {
+            "P1": 101,
+            "P2": 29,
+            "T1": 130
+          }
+        ],
+        "conflict": []
+      }
+    ]
+  },
+  "jointKnownContradiction": {
+    "status": "conflict",
+    "fullCount": 0,
+    "unresolved": [
+      {
+        "id": "T1",
+        "i": 1
+      }
+    ],
+    "deferred": [],
+    "groups": [
+      {
+        "members": [
+          "P1",
+          "P2",
+          "P1s1"
+        ],
+        "relations": [
+          {
+            "total": "P2",
+            "parts": [
+              "P1"
+            ]
+          },
+          {
+            "total": "P2",
+            "parts": [
+              "P1s1"
+            ]
+          }
+        ],
+        "count": 0,
+        "witnesses": [],
+        "conflict": [
+          {
+            "total": "P2",
+            "parts": [
+              "P1"
+            ]
+          },
+          {
+            "total": "P2",
+            "parts": [
+              "P1s1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "seed": 671391,
+    "cases": 180,
+    "unique": 0,
+    "multiple": 3,
+    "conflict": 115,
+    "uninterpreted": 62,
+    "partialWithConflict": 60,
+    "groups": 323,
+    "multipleLocal": 92
+  }
+}

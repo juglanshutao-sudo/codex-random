@@ -1,0 +1,43 @@
+test_ambiguous_column_count_quotes_row (test_review.ReviewRegressions.test_ambiguous_column_count_quotes_row) ... FAIL
+test_damaged_rows_remain_attributable (test_review.ReviewRegressions.test_damaged_rows_remain_attributable) ... FAIL
+test_single_character_name_rejected (test_review.ReviewRegressions.test_single_character_name_rejected) ... FAIL
+test_uppercase_hex_native_grammar (test_review.ReviewRegressions.test_uppercase_hex_native_grammar) ... FAIL
+
+======================================================================
+FAIL: test_ambiguous_column_count_quotes_row (test_review.ReviewRegressions.test_ambiguous_column_count_quotes_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_review.py", line 44, in test_ambiguous_column_count_quotes_row
+    self.assertTrue(any("bad 4 ticket.txt" in issue for issue in report["issues"]))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_damaged_rows_remain_attributable (test_review.ReviewRegressions.test_damaged_rows_remain_attributable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_review.py", line 26, in test_damaged_rows_remain_attributable
+    self.assertEqual(set(by_name), {PACKAGE, "ticket.txt", "absent.deb"})
+AssertionError: Items in the second set but not the first:
+'absent.deb'
+'ticket.txt'
+
+======================================================================
+FAIL: test_single_character_name_rejected (test_review.ReviewRegressions.test_single_character_name_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_review.py", line 12, in test_single_character_name_rejected
+    self.assertFalse(self.check(ORIGINAL.replace(PACKAGE, "a"))["ok"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_uppercase_hex_native_grammar (test_review.ReviewRegressions.test_uppercase_hex_native_grammar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_review.py", line 17, in test_uppercase_hex_native_grammar
+    self.assertFalse(report["ok"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (failures=4)

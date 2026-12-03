@@ -1,0 +1,20 @@
+test_empty_data_and_escapes (test_cli.Conversion.test_empty_data_and_escapes) ... ok
+test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) ... ok
+test_existing_directory_is_untouched (test_cli.Conversion.test_existing_directory_is_untouched) ... ok
+test_full_quotes_and_null (test_cli.Conversion.test_full_quotes_and_null) ... ok
+test_real_lenses_against_original_codes (test_cli.Conversion.test_real_lenses_against_original_codes) ... ok
+test_reference (test_cli.Conversion.test_reference) ... ok
+test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) ... ok
+test_tabs_alias_and_verbatim_numbers (test_cli.Conversion.test_tabs_alias_and_verbatim_numbers) ... ok
+test_gzip_handoff_and_damage (test_compressed.Compressed.test_gzip_handoff_and_damage) ... ok
+test_dictionary_types_counts_levels (test_handoff.Handoff.test_dictionary_types_counts_levels) ... ok
+test_explicit_value_and_original_untouched (test_handoff.Handoff.test_explicit_value_and_original_untouched) ... ok
+test_extra_truncated_and_missing (test_handoff.Handoff.test_extra_truncated_and_missing) ... ok
+test_malformed_package (test_handoff.Handoff.test_malformed_package) ... ok
+test_origin_and_header (test_handoff.Handoff.test_origin_and_header) ... ok
+test_other_location_and_clean_bundle (test_handoff.Handoff.test_other_location_and_clean_bundle) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.765s
+
+OK

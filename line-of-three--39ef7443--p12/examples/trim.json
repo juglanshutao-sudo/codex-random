@@ -1,0 +1,68 @@
+{
+  "title": "The trim table",
+  "note": "A paper-cutting gauge with one fixed allowance.",
+  "formula": "Panel + flap + 2 = cut length",
+  "axes": {
+    "A": {
+      "name": "Panel width",
+      "unit": "cm",
+      "kind": "identity",
+      "gain": 1,
+      "offset": 0,
+      "domain": [
+        5,
+        20
+      ]
+    },
+    "B": {
+      "name": "Flap width",
+      "unit": "cm",
+      "kind": "affine",
+      "gain": 1,
+      "offset": 2,
+      "domain": [
+        1,
+        8
+      ]
+    },
+    "C": {
+      "name": "Cut length",
+      "unit": "cm",
+      "kind": "affine",
+      "gain": -1,
+      "offset": 0,
+      "domain": [
+        8,
+        30
+      ]
+    }
+  },
+  "paper_mm": [
+    180,
+    250
+  ],
+  "min_tick_mm": 1.25,
+  "contact_mm": [
+    0.45,
+    0.3
+  ],
+  "target_abs": 0.15,
+  "checks": [
+    [
+      5,
+      1
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      20,
+      8
+    ]
+  ]
+}

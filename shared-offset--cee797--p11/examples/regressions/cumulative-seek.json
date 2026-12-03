@@ -1,0 +1,133 @@
+{
+  "files": {
+    "x": "x"
+  },
+  "steps": [
+    {
+      "op": "open",
+      "fd": "a",
+      "path": "x"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 1099511627776,
+      "whence": "CUR"
+    },
+    {
+      "op": "read",
+      "fd": "a",
+      "count": 1
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 0,
+      "whence": "CUR"
+    },
+    {
+      "op": "seek",
+      "fd": "a",
+      "offset": 0,
+      "whence": "SET"
+    },
+    {
+      "op": "read",
+      "fd": "a",
+      "count": 1,
+      "expect": {
+        "hex": "78"
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "format": "roommate-repair/v1",
+  "scope": "any",
+  "profile_sha256": "f5c92d0f482399292168d7fd12a1b1b402540fd3403c46497ac9f9a1341cab5a",
+  "cost": 2,
+  "matching": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "E",
+      "F"
+    ],
+    [
+      "G",
+      "H"
+    ]
+  ],
+  "blockers_before": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "F",
+      "G"
+    ]
+  ],
+  "swaps": [
+    {
+      "person": "B",
+      "left": "C",
+      "right": "A"
+    },
+    {
+      "person": "F",
+      "left": "G",
+      "right": "E"
+    }
+  ],
+  "repaired_preferences": {
+    "A": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "B": [
+      "A",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "C": [
+      "A",
+      "B",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "D": [
+      "A",
+      "B",
+      "C",
+      "E",
+      "F",
+      "G",
+      "H"
+    ],
+    "E": [
+      "F",
+      "G",
+      "H",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "F": [
+      "E",
+      "G",
+      "H",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "G": [
+      "E",
+      "F",
+      "H",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "H": [
+      "E",
+      "F",
+      "G",
+      "A",
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "blockers_after": [],
+  "search": {
+    "matchings_examined": 105,
+    "branch_calls": 447,
+    "cost_prunes": 275
+  }
+}

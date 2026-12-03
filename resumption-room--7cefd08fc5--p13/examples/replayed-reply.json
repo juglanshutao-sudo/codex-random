@@ -1,0 +1,9 @@
+{
+  "handle": {
+    "handle": {"add": [{"perform": ["a", 10]}, {"perform": ["b", 3]}]},
+    "return": ["r", {"add": [{"var":"r"}, 0]}],
+    "ops": {"a": ["p", "k", {"resume": ["k", {"var": "p"}]}]}
+  },
+  "return": ["r", {"add": [{"var":"r"}, 0]}],
+  "ops": {"b": ["p", "k", {"add": [{"resume": ["k", 1]}, {"resume": ["k", 2]}]}]}
+}

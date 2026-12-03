@@ -1,0 +1,26 @@
+{
+  "slug": "cluster-cost",
+  "title": "临界簇的代价",
+  "category": "F",
+  "purpose": "让统计物理仿真者按达到指定统计精度的成本选择二维伊辛采样器。",
+  "action": "选择温度、尺寸和计算预算，比较两种更新法对单位能量与绝对磁化强度得到的独立读数。",
+  "mechanism": "在二维周期格点上运行 Wolff 单簇与随机单点 Metropolis 采样，固定更新次数间隔采样，按每百万次实际邻边检查换算有效样本数。另报计时和独立种子间波动。",
+  "io": "温度、格点、种子和预算 → 轨迹、簇大小、相关函数、分块误差、成本换算表和效率比区间。",
+  "difference": "Spin Window 枚举一维周期环单点转移后整个分布与平衡的瞬态距离。本实验比较二维集体更新的平衡样本相关性与实际边检查成本。",
+  "hard": [
+    "单簇翻转大小随机，若在累计工作量越过阈值时才取样会改变观测分布；用定步采样、事后核算成本。",
+    "磁化和能量的相关时间不同，按同一观测量分块并用多条冷热起始链及链长加倍检查误差平台。"
+  ],
+  "risk": "格点太小或链太短会把估计误差误作速度提升。假设只针对临界温度、L=24 的 |m|：Wolff/Metropolis 的有效样本成本效率比下侧95%界大于1；跨1时记录证据不足，若上界小于等于1记录反证。",
+  "validation": "独立枚举 L=4 的65,536个状态。在 Tc 下 E/N=−1.565623788、平均 |m|=.843860445；T=4.5 分别为 −.526165815、.373204553。模拟与精确期望偏差超过四个独立链标准误即失败。",
+  "conditions": "J=kB=1，h=0，Tc=2/log(1+sqrt(2))，高温对照4.5。L=4,8,16,24，每格至少8条独立链，保留随机种子和预热耗费。",
+  "value": "为选择局域或集体更新给出特定温度、网格与观测量下的实际算力代价。",
+  "refs": [
+    "Wolff 1989 原始实验给出单簇更新及其集体翻转策略。https://www2.stat.duke.edu/~scs/Courses/Stat376/Papers/ClusterSampling/WolffCluster_PhysRevLett_1989.pdf",
+    "Budd 的课程讲义推导同向邻接键概率和详细平衡，并说明如何由簇大小换算 sweep。https://hef.ru.nl/~tbudd/mct/lectures/cluster_algorithms.html",
+    "ALPS 的可运行教程展示局部/簇算法与磁化分块平台，并给出大格点未收敛的对照。https://alps.comp-phys.org/tutorials/mcs/mc01a/"
+  ],
+  "query": "cluster-cost|Wolff|伊辛|Ising|单簇|单点热浴|spin.window|临界慢化",
+  "slot": "P02",
+  "path": "cluster-cost--e4635f3d--p02"
+}

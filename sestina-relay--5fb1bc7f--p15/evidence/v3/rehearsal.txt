@@ -1,0 +1,89 @@
+$ python relay.py merge examples/baseline.json /tmp/sestina-relay-5fb1-v3-final/session.json examples/kit.json examples/nell.json
+《Inventory at Low Water》 · Kit Vale × Nell Ward
+已取 42/46 格 · 4 格待决 · 0 项形式校验问题
+
+[word.A]
+  底稿  'gong'
+  Kit Vale  'horn'
+  Nell Ward  'bell'
+
+[envoi.profile]
+  底稿  'FB-DA-EC'
+  Kit Vale  'AB-CD-EF'
+  Nell Ward  'BE-DC-FA'
+
+[I.1]
+  底稿  'The ticket clerk sets down the old brass gong.'
+  Kit Vale  'They bring a padded case for the fog horn.'
+  Nell Ward  'They give me a box for the ferry bell.'
+
+[VII.1]
+  底稿  'The light goes down behind a bank of mud.'
+  Kit Vale  'The horn takes one small sounding of the mud.'
+  Nell Ward  'One boot of mud. One thumbprint made of salt.'
+$ python relay.py publish /tmp/sestina-relay-5fb1-v3-final/session.json /tmp/sestina-relay-5fb1-v3-final/premature
+错误：不能定稿：4 个待决格，0 项校验错误。运行 status 查看。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json I.1 --editor 'Nell Ward' --author 'Kit Vale'
+I.1 已取。
+$ python relay.py undo /tmp/sestina-relay-5fb1-v3-final/session.json
+已撤销 I.1。原裁决可由 show 查看。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json word.A --editor 'Nell Ward' --author 'Nell Ward'
+word.A 已取。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json I.1 --editor 'Nell Ward' --author 'Nell Ward'
+I.1 已取。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json envoi.profile --editor 'Nell Ward' --author 'Nell Ward'
+envoi.profile 已取。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json VII.1 --editor 'Nell Ward' --author 'Nell Ward'
+VII.1 已取。
+$ python relay.py status /tmp/sestina-relay-5fb1-v3-final/session.json
+《Inventory at Low Water》 · Kit Vale × Nell Ward
+已取 46/46 格 · 0 格待决 · 3 项形式校验问题
+  ! II.2 末词应为 bell（实为 horn）
+  ! IV.5 末词应为 bell（实为 horn）
+  ! VI.6 末词应为 bell（实为 horn）
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json II.2 --editor 'Kit Vale' --text 'it used to lift whenever she rang the bell.'
+II.2 已取。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json IV.5 --editor 'Kit Vale' --text 'A schoolgirl reads the printed label, Bell,'
+IV.5 已取。
+$ python relay.py resolve /tmp/sestina-relay-5fb1-v3-final/session.json VI.6 --editor 'Kit Vale' --text 'She taps it once. I turn towards the bell.'
+VI.6 已取。
+$ python relay.py show /tmp/sestina-relay-5fb1-v3-final/session.json I.1
+{
+  "field": "I.1",
+  "base": "The ticket clerk sets down the old brass gong.",
+  "submissions": {
+    "Kit Vale": "They bring a padded case for the fog horn.",
+    "Nell Ward": "They give me a box for the ferry bell."
+  },
+  "pending": false,
+  "accepted": "They give me a box for the ferry bell.",
+  "credits": [
+    "Nell Ward"
+  ],
+  "active_decisions": [
+    {
+      "field": "I.1",
+      "mode": "author",
+      "editor": "Nell Ward",
+      "value": "They give me a box for the ferry bell.",
+      "source": "Nell Ward"
+    }
+  ],
+  "withdrawn_decisions": [
+    {
+      "field": "I.1",
+      "mode": "author",
+      "editor": "Nell Ward",
+      "value": "They bring a padded case for the fog horn.",
+      "source": "Kit Vale"
+    }
+  ]
+}
+$ python relay.py status /tmp/sestina-relay-5fb1-v3-final/session.json
+《Inventory at Low Water》 · Kit Vale × Nell Ward
+已取 46/46 格 · 0 格待决 · 0 项形式校验问题
+$ python relay.py publish /tmp/sestina-relay-5fb1-v3-final/session.json /tmp/sestina-relay-5fb1-v3-final/edition
+已定稿 39 行 → /tmp/sestina-relay-5fb1-v3-final/edition
+$ python relay.py publish /tmp/sestina-relay-5fb1-v3-final/edition/session.json /tmp/sestina-relay-5fb1-v3-final/reopened
+已定稿 39 行 → /tmp/sestina-relay-5fb1-v3-final/reopened
+重开归档；五个输出均逐字节相同。

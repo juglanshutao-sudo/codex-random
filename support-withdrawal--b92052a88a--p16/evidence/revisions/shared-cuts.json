@@ -1,0 +1,22 @@
+{
+  "fact": "badge",
+  "present": true,
+  "minimal_withdrawals": {
+    "sets": [
+      [
+        "approval",
+        "badge"
+      ],
+      [
+        "badge",
+        "permit",
+        "waiver"
+      ]
+    ],
+    "complete": true,
+    "stop_reason": null,
+    "evaluations": 11,
+    "limit": 32,
+    "budget": 5000
+  }
+}

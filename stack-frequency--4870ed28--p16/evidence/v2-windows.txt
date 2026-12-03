@@ -1,0 +1,16 @@
+以下每条命令完整输出 JSON；此处取 window 字段及返回的原文索引。
+$ python3 -B run.py trace examples/bits.rns --start 24 --steps 1 --direction decode
+window: {"requested_start":24,"requested_steps":1,"start":24,"stop":24,"returned":0,"status":"at_end","direction":"decode"}
+indices: []
+$ python3 -B run.py trace examples/bits.rns --start 23 --steps 3 --direction decode
+window: {"requested_start":23,"requested_steps":3,"start":23,"stop":24,"returned":1,"status":"clipped","direction":"decode"}
+indices: [23]
+$ python3 -B run.py trace examples/bits.rns --start 7 --steps 0 --direction decode
+window: {"requested_start":7,"requested_steps":0,"start":7,"stop":7,"returned":0,"status":"summary","direction":"decode"}
+indices: []
+$ python3 -B run.py trace examples/bits.rns --start 25 --steps 1 --direction decode
+window: {"requested_start":25,"requested_steps":1,"start":24,"stop":24,"returned":0,"status":"past_end","direction":"decode"}
+indices: []
+$ python3 -B run.py trace examples/bits.rns --start 7 --steps 3 --direction encode
+window: {"requested_start":7,"requested_steps":3,"start":7,"stop":10,"returned":3,"status":"full","direction":"encode"}
+indices: [9, 8, 7]

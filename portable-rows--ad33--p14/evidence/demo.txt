@@ -1,0 +1,37 @@
+{
+  "bytes": 35,
+  "cardinality": 14,
+  "containers": {
+    "array": 2,
+    "bitmap": 0,
+    "run": 1
+  },
+  "buckets": [
+    {
+      "high16": 0,
+      "kind": "array",
+      "cardinality": 5,
+      "payload_bytes": 10
+    },
+    {
+      "high16": 1,
+      "kind": "run",
+      "cardinality": 8,
+      "payload_bytes": 6
+    },
+    {
+      "high16": 65535,
+      "kind": "array",
+      "cardinality": 1,
+      "payload_bytes": 2
+    }
+  ]
+}
+7
+65534
+65536
+65538
+4294967295
+3
+65536
+3

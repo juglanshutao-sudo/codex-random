@@ -1,0 +1,131 @@
+{
+  "python": "3.12.14",
+  "clock": "perf_counter_ns",
+  "paired_repetitions": 5,
+  "cases": [
+    {
+      "graph": "K2,2",
+      "triples": 8,
+      "sha256": "449ae7ca9c0f7edd5299c479b313c2d2dacd452b8e3098a9d26e09917560e0cf",
+      "exhaustive": {
+        "partitions": 13,
+        "leaves": 8,
+        "swap_checks": 0,
+        "ms": [
+          0.1955,
+          0.3052,
+          0.1997,
+          0.1327,
+          0.1781
+        ],
+        "median_ms": 0.1955
+      },
+      "exact_swaps": {
+        "partitions": 5,
+        "leaves": 2,
+        "swap_checks": 6,
+        "ms": [
+          0.0974,
+          0.0754,
+          0.1281,
+          0.0736,
+          0.074
+        ],
+        "median_ms": 0.0754
+      }
+    },
+    {
+      "graph": "K3,3",
+      "triples": 18,
+      "sha256": "db4ca82fbc85bddce004b98fbddac019ed3949150f287e45338d317ec6f8bf97",
+      "exhaustive": {
+        "partitions": 127,
+        "leaves": 72,
+        "swap_checks": 0,
+        "ms": [
+          2.0805,
+          2.1777,
+          1.5559,
+          1.7217,
+          1.5318
+        ],
+        "median_ms": 1.7217
+      },
+      "exact_swaps": {
+        "partitions": 9,
+        "leaves": 2,
+        "swap_checks": 15,
+        "ms": [
+          0.2477,
+          0.2088,
+          0.226,
+          0.2115,
+          0.2471
+        ],
+        "median_ms": 0.226
+      }
+    },
+    {
+      "graph": "K4,4",
+      "triples": 32,
+      "sha256": "ee09d34447aa916960ef978286dc7046b9829c414ccd95337989975fd15cd0f6",
+      "exhaustive": {
+        "partitions": 2001,
+        "leaves": 1152,
+        "swap_checks": 0,
+        "ms": [
+          34.7181,
+          28.424,
+          25.4184,
+          36.1333,
+          38.8658
+        ],
+        "median_ms": 34.7181
+      },
+      "exact_swaps": {
+        "partitions": 13,
+        "leaves": 2,
+        "swap_checks": 28,
+        "ms": [
+          0.4975,
+          0.4678,
+          0.266,
+          0.2644,
+          0.4544
+        ],
+        "median_ms": 0.4544
+      }
+    },
+    {
+      "graph": "directed cycle 8",
+      "triples": 8,
+      "sha256": "9dee6aae649d17575b0c362d5db8b7973e6293b743c2ccf54835929bd96f13d2",
+      "exhaustive": {
+        "partitions": 9,
+        "leaves": 8,
+        "swap_checks": 0,
+        "ms": [
+          0.2735,
+          0.2519,
+          0.2677,
+          0.262,
+          0.2385
+        ],
+        "median_ms": 0.262
+      },
+      "exact_swaps": {
+        "partitions": 9,
+        "leaves": 8,
+        "swap_checks": 28,
+        "ms": [
+          0.3222,
+          0.3701,
+          0.2759,
+          0.7332,
+          0.3903
+        ],
+        "median_ms": 0.3701
+      }
+    }
+  ]
+}

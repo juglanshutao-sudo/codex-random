@@ -1,0 +1,56 @@
+{
+  "slug": "marker-occlusion",
+  "title": "遮挡帧修复台",
+  "category": "C",
+  "purpose": "动作捕捉后期人员在光学标记失踪的片段中，判定同体标记能否支持修复，并把估计值及不可信片段交给下游。",
+  "action": "打开 C3D，圈选目标与三个以上供体标记，选择校准帧；回看遮挡区间、留出误差与拒绝理由，再导出补丁。",
+  "mechanism": "用实测残差标志识别缺失；将供体基准构型刚性配准到逐帧观测，禁止镜像，拟合目标相对坐标并预测缺帧；用邻段遮挡留出、供体几何退化与漂移共同决定能否建议填点。",
+  "io": "C3D 轨迹、标记组、校准窗与容差 → 审阅图、逐帧带置信依据的 CSV 补丁、仅选定修复的 TRC 与拒绝清单。",
+  "related": [
+    "pinjoint-score--d5305138--p14（20261202-d5305138-P14）编排二维纸偶约束 IK 和任务空间关键帧。本题从已有光学三维观测恢复遮挡，并在可观测的真值上测误差。"
+  ],
+  "difficulties": [
+    "三点近共线及两供体暂失会使刚体变换不唯一。",
+    "标记假刚性、坐标单位与残差无效标志易造成漂亮但错位的补点。"
+  ],
+  "unknown": "真实骨盆表面标记随软组织移动，采用刚体条件后可通过的片段比例未知。V0 在完整片段人为删点，按预先选定毫米阈值统计接受比例与误差分位。",
+  "validation": "手写含已知三维旋转平移、丢测、共线和变形的金标帧；对真实步态中四个骨盆点轮流遮挡 5/15/30 帧，与线性插值和保留观测比较 RMSE、P95、拒绝率；核对未改动标记逐帧相等与 TRC 重读。",
+  "requirements": "Python、NumPy 秩检查/SVD、ezc3d。已读 Figshare API，Fukuchi 等数据集 5722711 的 WBDSc3d.zip 可逐件下载，许可 CC BY 4.0；WBDSmodel.mdh 将 R.ASIS、L.ASIS、R.PSIS、L.PSIS 列为骨盆跟踪点。只取一个试次的点云短段，保留 DOI、署名、许可和更改声明。",
+  "value": "直接观察：Vicon 明示手工刚体填补用三个供体，Qualisys 界面要求选至少四条轨迹，均向操作者提供其他填补法。推断：将同一组标记的已知区间遮挡重演有助于判断它是否适合填补；成功标准是可测的真实保留值误差和合理拒绝。",
+  "refs": [
+    {
+      "title": "Vicon Nexus gap filling",
+      "url": "https://www.vicon.com/support/faqs/what-gap-filling-algorithms-are-used-nexus-2/",
+      "accessed": "2026-12-02",
+      "observed": "阅读刚体及 pattern 的算法说明与手工供体数限制。",
+      "target": "保留供体选择与基准比较。"
+    },
+    {
+      "title": "Qualisys QTM trajectory menu",
+      "url": "https://docs.qualisys.com/qtm/content/qtm_user_interface/qtm_windows/trajectory_info_window_menu.htm",
+      "accessed": "2026-12-02",
+      "observed": "查阅线性、多项式和刚体关系填补，以及最少选中四条轨迹的要求。",
+      "target": "选择后显示逐区间适用范围。"
+    },
+    {
+      "title": "ezc3d 文档",
+      "url": "https://github.com/pyomeca/ezc3d",
+      "accessed": "2026-12-02",
+      "observed": "查阅点、参数组、模拟通道的读取接口与四维点数组说明。",
+      "target": "正确解释单位与有效标记，验证导出列序。"
+    },
+    {
+      "title": "Fukuchi 等作者的数据与模型",
+      "url": "https://api.figshare.com/v2/articles/5722711",
+      "accessed": "2026-12-02",
+      "observed": "实际读取 JSON 许可及文件清单，并读取原作者 Visual3D 模型的 TRACKING_NAMES。",
+      "target": "对真实四点留出窗报告误差。"
+    }
+  ],
+  "backup": false,
+  "pool": "utility",
+  "slot": "P06",
+  "project_id": "20261202-c42c47b00d5e-P06",
+  "project_path": "marker-occlusion--c42c47--p06",
+  "owner": "/root/p06"
+}

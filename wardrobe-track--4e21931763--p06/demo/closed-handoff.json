@@ -1,0 +1,1162 @@
+{
+  "format": "wardrobe-handoff/1",
+  "serial": "173447cc9affcc8ec57c7b93dbee7650fc325edf5d7878b232bfee10dbce11f0",
+  "previous": {
+    "format": "wardrobe-track/1",
+    "serial": "1c93b21c924df6af8a5d60a19a0d9803820a252277df1f1879f96ec11c12b223",
+    "inputs": {
+      "venue": {
+        "show": "The Last Ferry",
+        "revision": "Dress 02",
+        "places": [
+          "Port wing",
+          "Starboard wing",
+          "Crossover"
+        ],
+        "links": [
+          [
+            "Port wing",
+            "Starboard wing",
+            10
+          ],
+          [
+            "Starboard wing",
+            "Port wing",
+            16
+          ],
+          [
+            "Port wing",
+            "Crossover",
+            18
+          ],
+          [
+            "Crossover",
+            "Starboard wing",
+            17
+          ],
+          [
+            "Starboard wing",
+            "Crossover",
+            20
+          ],
+          [
+            "Crossover",
+            "Port wing",
+            15
+          ]
+        ],
+        "actors": [
+          "Mira",
+          "Leon",
+          "Ivo"
+        ],
+        "pieces": {
+          "linen coat": {
+            "rack": "Port wing"
+          },
+          "harbour badge": {
+            "rack": "Port wing"
+          },
+          "deck uniform": {
+            "rack": "Starboard wing"
+          },
+          "yellow slicker": {
+            "rack": "Starboard wing"
+          },
+          "mail satchel": {
+            "rack": "Starboard wing"
+          },
+          "night coat": {
+            "rack": "Starboard wing"
+          },
+          "wool shawl": {
+            "rack": "Port wing"
+          },
+          "blue dress": {
+            "rack": "Starboard wing"
+          },
+          "ticket vest": {
+            "rack": "Port wing"
+          }
+        }
+      },
+      "calls": [
+        {
+          "id": "Q01",
+          "scene": "Boarding",
+          "start": "00:00",
+          "end": "00:20",
+          "cue_in": "House fades",
+          "cue_out": "Bell one",
+          "actor": "Mira",
+          "from": "Port wing",
+          "to": "Port wing",
+          "look": "linen coat|harbour badge",
+          "carry": "",
+          "duties": "Hold coat and sleeves|Fasten badge and collar"
+        },
+        {
+          "id": "Q02",
+          "scene": "Boarding",
+          "start": "00:04",
+          "end": "00:22",
+          "cue_in": "Engine starts",
+          "cue_out": "Door opens",
+          "actor": "Leon",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "deck uniform",
+          "carry": "",
+          "duties": "Set uniform closures"
+        },
+        {
+          "id": "Q03",
+          "scene": "Boarding",
+          "start": "00:30",
+          "end": "00:55",
+          "cue_in": "Bell two",
+          "cue_out": "Mail entry",
+          "actor": "Ivo",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "yellow slicker|mail satchel",
+          "carry": "",
+          "duties": "Fasten slicker|Set satchel strap"
+        },
+        {
+          "id": "Q04",
+          "scene": "Fog bank",
+          "start": "02:30",
+          "end": "02:53",
+          "cue_in": "Whistle low",
+          "cue_out": "Wheel lights",
+          "actor": "Leon",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "night coat",
+          "carry": "",
+          "duties": "Catch uniform and set night coat"
+        },
+        {
+          "id": "Q05",
+          "scene": "Fog bank",
+          "start": "03:00",
+          "end": "03:20",
+          "cue_in": "Cabin doors shut",
+          "cue_out": "Spot returns",
+          "actor": "Mira",
+          "from": "Port wing",
+          "to": "Port wing",
+          "look": "wool shawl",
+          "carry": "",
+          "duties": "Rack coat and badge then wrap shawl"
+        },
+        {
+          "id": "T06",
+          "scene": "During crossing",
+          "start": "04:30",
+          "end": "05:15",
+          "cue_in": "Map unfurls",
+          "cue_out": "Horn pulse",
+          "actor": "",
+          "from": "Port wing",
+          "to": "Starboard wing",
+          "look": "",
+          "carry": "linen coat|harbour badge",
+          "duties": "Carry both pieces to landing rack"
+        },
+        {
+          "id": "Q07",
+          "scene": "Sounding",
+          "start": "06:00",
+          "end": "06:20",
+          "cue_in": "Third horn",
+          "cue_out": "Bridge entry",
+          "actor": "Ivo",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "linen coat|harbour badge",
+          "carry": "",
+          "duties": "Exchange slicker and satchel for pilot look"
+        },
+        {
+          "id": "Q08",
+          "scene": "Landfall",
+          "start": "08:10",
+          "end": "08:33",
+          "cue_in": "Pier lights",
+          "cue_out": "Song pickup",
+          "actor": "Mira",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "blue dress",
+          "carry": "",
+          "duties": "Rack shawl and secure dress"
+        },
+        {
+          "id": "Q09",
+          "scene": "Landfall",
+          "start": "08:10",
+          "end": "08:35",
+          "cue_in": "Pier lights",
+          "cue_out": "Ticket window",
+          "actor": "Leon",
+          "from": "Port wing",
+          "to": "Port wing",
+          "look": "ticket vest",
+          "carry": "",
+          "duties": "Rack night coat and set ticket vest"
+        },
+        {
+          "id": "Q10",
+          "scene": "After bows",
+          "start": "12:00",
+          "end": "12:25",
+          "cue_in": "Blackout",
+          "cue_out": "Work lights",
+          "actor": "Ivo",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "",
+          "carry": "",
+          "duties": "Collect coat and badge"
+        },
+        {
+          "id": "Q11",
+          "scene": "After bows",
+          "start": "12:00",
+          "end": "12:25",
+          "cue_in": "Blackout",
+          "cue_out": "Work lights",
+          "actor": "Mira",
+          "from": "Starboard wing",
+          "to": "Starboard wing",
+          "look": "",
+          "carry": "",
+          "duties": "Collect blue dress"
+        },
+        {
+          "id": "Q12",
+          "scene": "After bows",
+          "start": "12:00",
+          "end": "12:25",
+          "cue_in": "Blackout",
+          "cue_out": "Work lights",
+          "actor": "Leon",
+          "from": "Port wing",
+          "to": "Port wing",
+          "look": "",
+          "carry": "",
+          "duties": "Collect vest"
+        }
+      ]
+    },
+    "calls": [
+      {
+        "id": "Q01",
+        "scene": "Boarding",
+        "start": 0,
+        "end": 20,
+        "cue_in": "House fades",
+        "cue_out": "Bell one",
+        "actor": "Mira",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": [
+          "linen coat",
+          "harbour badge"
+        ],
+        "carry": [],
+        "duties": [
+          "Hold coat and sleeves",
+          "Fasten badge and collar"
+        ],
+        "on": [
+          "linen coat",
+          "harbour badge"
+        ],
+        "off": []
+      },
+      {
+        "id": "Q02",
+        "scene": "Boarding",
+        "start": 4,
+        "end": 22,
+        "cue_in": "Engine starts",
+        "cue_out": "Door opens",
+        "actor": "Leon",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [
+          "deck uniform"
+        ],
+        "carry": [],
+        "duties": [
+          "Set uniform closures"
+        ],
+        "on": [
+          "deck uniform"
+        ],
+        "off": []
+      },
+      {
+        "id": "Q03",
+        "scene": "Boarding",
+        "start": 30,
+        "end": 55,
+        "cue_in": "Bell two",
+        "cue_out": "Mail entry",
+        "actor": "Ivo",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [
+          "yellow slicker",
+          "mail satchel"
+        ],
+        "carry": [],
+        "duties": [
+          "Fasten slicker",
+          "Set satchel strap"
+        ],
+        "on": [
+          "yellow slicker",
+          "mail satchel"
+        ],
+        "off": []
+      },
+      {
+        "id": "Q04",
+        "scene": "Fog bank",
+        "start": 150,
+        "end": 173,
+        "cue_in": "Whistle low",
+        "cue_out": "Wheel lights",
+        "actor": "Leon",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [
+          "night coat"
+        ],
+        "carry": [],
+        "duties": [
+          "Catch uniform and set night coat"
+        ],
+        "on": [
+          "night coat"
+        ],
+        "off": [
+          "deck uniform"
+        ]
+      },
+      {
+        "id": "Q05",
+        "scene": "Fog bank",
+        "start": 180,
+        "end": 200,
+        "cue_in": "Cabin doors shut",
+        "cue_out": "Spot returns",
+        "actor": "Mira",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": [
+          "wool shawl"
+        ],
+        "carry": [],
+        "duties": [
+          "Rack coat and badge then wrap shawl"
+        ],
+        "on": [
+          "wool shawl"
+        ],
+        "off": [
+          "harbour badge",
+          "linen coat"
+        ]
+      },
+      {
+        "id": "T06",
+        "scene": "During crossing",
+        "start": 270,
+        "end": 315,
+        "cue_in": "Map unfurls",
+        "cue_out": "Horn pulse",
+        "actor": "",
+        "from": "Port wing",
+        "to": "Starboard wing",
+        "look": [],
+        "carry": [
+          "linen coat",
+          "harbour badge"
+        ],
+        "duties": [
+          "Carry both pieces to landing rack"
+        ],
+        "on": [],
+        "off": [],
+        "carry_path": [
+          "Port wing",
+          "Starboard wing"
+        ],
+        "carry_walk": 10
+      },
+      {
+        "id": "Q07",
+        "scene": "Sounding",
+        "start": 360,
+        "end": 380,
+        "cue_in": "Third horn",
+        "cue_out": "Bridge entry",
+        "actor": "Ivo",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [
+          "linen coat",
+          "harbour badge"
+        ],
+        "carry": [],
+        "duties": [
+          "Exchange slicker and satchel for pilot look"
+        ],
+        "on": [
+          "linen coat",
+          "harbour badge"
+        ],
+        "off": [
+          "mail satchel",
+          "yellow slicker"
+        ]
+      },
+      {
+        "id": "Q08",
+        "scene": "Landfall",
+        "start": 490,
+        "end": 513,
+        "cue_in": "Pier lights",
+        "cue_out": "Song pickup",
+        "actor": "Mira",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [
+          "blue dress"
+        ],
+        "carry": [],
+        "duties": [
+          "Rack shawl and secure dress"
+        ],
+        "on": [
+          "blue dress"
+        ],
+        "off": [
+          "wool shawl"
+        ]
+      },
+      {
+        "id": "Q09",
+        "scene": "Landfall",
+        "start": 490,
+        "end": 515,
+        "cue_in": "Pier lights",
+        "cue_out": "Ticket window",
+        "actor": "Leon",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": [
+          "ticket vest"
+        ],
+        "carry": [],
+        "duties": [
+          "Rack night coat and set ticket vest"
+        ],
+        "on": [
+          "ticket vest"
+        ],
+        "off": [
+          "night coat"
+        ]
+      },
+      {
+        "id": "Q10",
+        "scene": "After bows",
+        "start": 720,
+        "end": 745,
+        "cue_in": "Blackout",
+        "cue_out": "Work lights",
+        "actor": "Ivo",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [],
+        "carry": [],
+        "duties": [
+          "Collect coat and badge"
+        ],
+        "on": [],
+        "off": [
+          "harbour badge",
+          "linen coat"
+        ]
+      },
+      {
+        "id": "Q11",
+        "scene": "After bows",
+        "start": 720,
+        "end": 745,
+        "cue_in": "Blackout",
+        "cue_out": "Work lights",
+        "actor": "Mira",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": [],
+        "carry": [],
+        "duties": [
+          "Collect blue dress"
+        ],
+        "on": [],
+        "off": [
+          "blue dress"
+        ]
+      },
+      {
+        "id": "Q12",
+        "scene": "After bows",
+        "start": 720,
+        "end": 745,
+        "cue_in": "Blackout",
+        "cue_out": "Work lights",
+        "actor": "Leon",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": [],
+        "carry": [],
+        "duties": [
+          "Collect vest"
+        ],
+        "on": [],
+        "off": [
+          "ticket vest"
+        ]
+      }
+    ],
+    "tracks": [
+      [
+        {
+          "slot": "Q01#1",
+          "call": "Q01",
+          "duty": "Hold coat and sleeves",
+          "arrival": null
+        },
+        {
+          "slot": "Q03#1",
+          "call": "Q03",
+          "duty": "Fasten slicker",
+          "arrival": {
+            "path": [
+              "Port wing",
+              "Starboard wing"
+            ],
+            "walk": 10,
+            "slack": 0
+          }
+        },
+        {
+          "slot": "Q05#1",
+          "call": "Q05",
+          "duty": "Rack coat and badge then wrap shawl",
+          "arrival": {
+            "path": [
+              "Starboard wing",
+              "Port wing"
+            ],
+            "walk": 16,
+            "slack": 109
+          }
+        },
+        {
+          "slot": "Q08#1",
+          "call": "Q08",
+          "duty": "Rack shawl and secure dress",
+          "arrival": {
+            "path": [
+              "Port wing",
+              "Starboard wing"
+            ],
+            "walk": 10,
+            "slack": 280
+          }
+        },
+        {
+          "slot": "Q11#1",
+          "call": "Q11",
+          "duty": "Collect blue dress",
+          "arrival": {
+            "path": [
+              "Starboard wing"
+            ],
+            "walk": 0,
+            "slack": 207
+          }
+        }
+      ],
+      [
+        {
+          "slot": "Q01#2",
+          "call": "Q01",
+          "duty": "Fasten badge and collar",
+          "arrival": null
+        },
+        {
+          "slot": "Q03#2",
+          "call": "Q03",
+          "duty": "Set satchel strap",
+          "arrival": {
+            "path": [
+              "Port wing",
+              "Starboard wing"
+            ],
+            "walk": 10,
+            "slack": 0
+          }
+        },
+        {
+          "slot": "T06#1",
+          "call": "T06",
+          "duty": "Carry both pieces to landing rack",
+          "arrival": {
+            "path": [
+              "Starboard wing",
+              "Port wing"
+            ],
+            "walk": 16,
+            "slack": 199
+          }
+        },
+        {
+          "slot": "Q09#1",
+          "call": "Q09",
+          "duty": "Rack night coat and set ticket vest",
+          "arrival": {
+            "path": [
+              "Starboard wing",
+              "Port wing"
+            ],
+            "walk": 16,
+            "slack": 159
+          }
+        },
+        {
+          "slot": "Q12#1",
+          "call": "Q12",
+          "duty": "Collect vest",
+          "arrival": {
+            "path": [
+              "Port wing"
+            ],
+            "walk": 0,
+            "slack": 205
+          }
+        }
+      ],
+      [
+        {
+          "slot": "Q02#1",
+          "call": "Q02",
+          "duty": "Set uniform closures",
+          "arrival": null
+        },
+        {
+          "slot": "Q04#1",
+          "call": "Q04",
+          "duty": "Catch uniform and set night coat",
+          "arrival": {
+            "path": [
+              "Starboard wing"
+            ],
+            "walk": 0,
+            "slack": 128
+          }
+        },
+        {
+          "slot": "Q07#1",
+          "call": "Q07",
+          "duty": "Exchange slicker and satchel for pilot look",
+          "arrival": {
+            "path": [
+              "Starboard wing"
+            ],
+            "walk": 0,
+            "slack": 187
+          }
+        },
+        {
+          "slot": "Q10#1",
+          "call": "Q10",
+          "duty": "Collect coat and badge",
+          "arrival": {
+            "path": [
+              "Starboard wing"
+            ],
+            "walk": 0,
+            "slack": 340
+          }
+        }
+      ]
+    ],
+    "minimum": 3,
+    "lower_bound": [
+      "Q10#1",
+      "Q11#1",
+      "Q12#1"
+    ],
+    "conflicts": [
+      {
+        "first": "Q10#1",
+        "second": "Q11#1",
+        "gap": -25,
+        "walk": 0
+      },
+      {
+        "first": "Q10#1",
+        "second": "Q12#1",
+        "gap": -25,
+        "walk": 16
+      },
+      {
+        "first": "Q11#1",
+        "second": "Q12#1",
+        "gap": -25,
+        "walk": 16
+      }
+    ],
+    "final": {
+      "linen coat": {
+        "rack": "Starboard wing"
+      },
+      "harbour badge": {
+        "rack": "Starboard wing"
+      },
+      "deck uniform": {
+        "rack": "Starboard wing"
+      },
+      "yellow slicker": {
+        "rack": "Starboard wing"
+      },
+      "mail satchel": {
+        "rack": "Starboard wing"
+      },
+      "night coat": {
+        "rack": "Port wing"
+      },
+      "wool shawl": {
+        "rack": "Starboard wing"
+      },
+      "blue dress": {
+        "rack": "Starboard wing"
+      },
+      "ticket vest": {
+        "rack": "Port wing"
+      }
+    }
+  },
+  "target": {
+    "venue": {
+      "show": "The Last Ferry",
+      "revision": "Dress 03 · passage closed",
+      "places": [
+        "Port wing",
+        "Starboard wing",
+        "Crossover"
+      ],
+      "links": [
+        [
+          "Starboard wing",
+          "Port wing",
+          16
+        ],
+        [
+          "Port wing",
+          "Crossover",
+          18
+        ],
+        [
+          "Crossover",
+          "Starboard wing",
+          17
+        ],
+        [
+          "Starboard wing",
+          "Crossover",
+          20
+        ],
+        [
+          "Crossover",
+          "Port wing",
+          15
+        ]
+      ],
+      "actors": [
+        "Mira",
+        "Leon",
+        "Ivo"
+      ],
+      "pieces": {
+        "linen coat": {
+          "rack": "Port wing"
+        },
+        "harbour badge": {
+          "rack": "Port wing"
+        },
+        "deck uniform": {
+          "rack": "Starboard wing"
+        },
+        "yellow slicker": {
+          "rack": "Starboard wing"
+        },
+        "mail satchel": {
+          "rack": "Starboard wing"
+        },
+        "night coat": {
+          "rack": "Starboard wing"
+        },
+        "wool shawl": {
+          "rack": "Port wing"
+        },
+        "blue dress": {
+          "rack": "Starboard wing"
+        },
+        "ticket vest": {
+          "rack": "Port wing"
+        }
+      }
+    },
+    "calls": [
+      {
+        "id": "Q01",
+        "scene": "Boarding",
+        "start": "00:00",
+        "end": "00:20",
+        "cue_in": "House fades",
+        "cue_out": "Bell one",
+        "actor": "Mira",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": "linen coat|harbour badge",
+        "carry": "",
+        "duties": "Hold coat and sleeves|Fasten badge and collar"
+      },
+      {
+        "id": "Q02",
+        "scene": "Boarding",
+        "start": "00:04",
+        "end": "00:22",
+        "cue_in": "Engine starts",
+        "cue_out": "Door opens",
+        "actor": "Leon",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "deck uniform",
+        "carry": "",
+        "duties": "Set uniform closures"
+      },
+      {
+        "id": "Q03",
+        "scene": "Boarding",
+        "start": "00:30",
+        "end": "00:55",
+        "cue_in": "Bell two",
+        "cue_out": "Mail entry",
+        "actor": "Ivo",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "yellow slicker|mail satchel",
+        "carry": "",
+        "duties": "Fasten slicker|Set satchel strap"
+      },
+      {
+        "id": "Q04",
+        "scene": "Fog bank",
+        "start": "02:30",
+        "end": "02:53",
+        "cue_in": "Whistle low",
+        "cue_out": "Wheel lights",
+        "actor": "Leon",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "night coat",
+        "carry": "",
+        "duties": "Catch uniform and set night coat"
+      },
+      {
+        "id": "Q05",
+        "scene": "Fog bank",
+        "start": "03:00",
+        "end": "03:20",
+        "cue_in": "Cabin doors shut",
+        "cue_out": "Spot returns",
+        "actor": "Mira",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": "wool shawl",
+        "carry": "",
+        "duties": "Rack coat and badge then wrap shawl"
+      },
+      {
+        "id": "T06",
+        "scene": "During crossing",
+        "start": "04:30",
+        "end": "05:15",
+        "cue_in": "Map unfurls",
+        "cue_out": "Horn pulse",
+        "actor": "",
+        "from": "Port wing",
+        "to": "Starboard wing",
+        "look": "",
+        "carry": "linen coat|harbour badge",
+        "duties": "Carry both pieces to landing rack"
+      },
+      {
+        "id": "Q07",
+        "scene": "Sounding",
+        "start": "06:00",
+        "end": "06:20",
+        "cue_in": "Third horn",
+        "cue_out": "Bridge entry",
+        "actor": "Ivo",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "linen coat|harbour badge",
+        "carry": "",
+        "duties": "Exchange slicker and satchel for pilot look"
+      },
+      {
+        "id": "Q08",
+        "scene": "Landfall",
+        "start": "08:10",
+        "end": "08:33",
+        "cue_in": "Pier lights",
+        "cue_out": "Song pickup",
+        "actor": "Mira",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "blue dress",
+        "carry": "",
+        "duties": "Rack shawl and secure dress"
+      },
+      {
+        "id": "Q09",
+        "scene": "Landfall",
+        "start": "08:10",
+        "end": "08:35",
+        "cue_in": "Pier lights",
+        "cue_out": "Ticket window",
+        "actor": "Leon",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": "ticket vest",
+        "carry": "",
+        "duties": "Rack night coat and set ticket vest"
+      },
+      {
+        "id": "Q10",
+        "scene": "After bows",
+        "start": "12:00",
+        "end": "12:25",
+        "cue_in": "Blackout",
+        "cue_out": "Work lights",
+        "actor": "Ivo",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "",
+        "carry": "",
+        "duties": "Collect coat and badge"
+      },
+      {
+        "id": "Q11",
+        "scene": "After bows",
+        "start": "12:00",
+        "end": "12:25",
+        "cue_in": "Blackout",
+        "cue_out": "Work lights",
+        "actor": "Mira",
+        "from": "Starboard wing",
+        "to": "Starboard wing",
+        "look": "",
+        "carry": "",
+        "duties": "Collect blue dress"
+      },
+      {
+        "id": "Q12",
+        "scene": "After bows",
+        "start": "12:00",
+        "end": "12:25",
+        "cue_in": "Blackout",
+        "cue_out": "Work lights",
+        "actor": "Leon",
+        "from": "Port wing",
+        "to": "Port wing",
+        "look": "",
+        "carry": "",
+        "duties": "Collect vest"
+      }
+    ]
+  },
+  "priority": "retain",
+  "minimum": 4,
+  "moved": 2,
+  "walk": 51,
+  "tracks": [
+    [
+      {
+        "slot": "Q01#1",
+        "call": "Q01",
+        "duty": "Hold coat and sleeves",
+        "arrival": null
+      },
+      {
+        "slot": "Q05#1",
+        "call": "Q05",
+        "duty": "Rack coat and badge then wrap shawl",
+        "arrival": {
+          "path": [
+            "Port wing"
+          ],
+          "walk": 0,
+          "slack": 160
+        }
+      },
+      {
+        "slot": "Q08#1",
+        "call": "Q08",
+        "duty": "Rack shawl and secure dress",
+        "arrival": {
+          "path": [
+            "Port wing",
+            "Crossover",
+            "Starboard wing"
+          ],
+          "walk": 35,
+          "slack": 255
+        }
+      },
+      {
+        "slot": "Q11#1",
+        "call": "Q11",
+        "duty": "Collect blue dress",
+        "arrival": {
+          "path": [
+            "Starboard wing"
+          ],
+          "walk": 0,
+          "slack": 207
+        }
+      }
+    ],
+    [
+      {
+        "slot": "Q01#2",
+        "call": "Q01",
+        "duty": "Fasten badge and collar",
+        "arrival": null
+      },
+      {
+        "slot": "T06#1",
+        "call": "T06",
+        "duty": "Carry both pieces to landing rack",
+        "arrival": {
+          "path": [
+            "Port wing"
+          ],
+          "walk": 0,
+          "slack": 250
+        }
+      },
+      {
+        "slot": "Q09#1",
+        "call": "Q09",
+        "duty": "Rack night coat and set ticket vest",
+        "arrival": {
+          "path": [
+            "Starboard wing",
+            "Port wing"
+          ],
+          "walk": 16,
+          "slack": 159
+        }
+      },
+      {
+        "slot": "Q12#1",
+        "call": "Q12",
+        "duty": "Collect vest",
+        "arrival": {
+          "path": [
+            "Port wing"
+          ],
+          "walk": 0,
+          "slack": 205
+        }
+      }
+    ],
+    [
+      {
+        "slot": "Q02#1",
+        "call": "Q02",
+        "duty": "Set uniform closures",
+        "arrival": null
+      },
+      {
+        "slot": "Q03#1",
+        "call": "Q03",
+        "duty": "Fasten slicker",
+        "arrival": {
+          "path": [
+            "Starboard wing"
+          ],
+          "walk": 0,
+          "slack": 8
+        }
+      },
+      {
+        "slot": "Q04#1",
+        "call": "Q04",
+        "duty": "Catch uniform and set night coat",
+        "arrival": {
+          "path": [
+            "Starboard wing"
+          ],
+          "walk": 0,
+          "slack": 95
+        }
+      },
+      {
+        "slot": "Q07#1",
+        "call": "Q07",
+        "duty": "Exchange slicker and satchel for pilot look",
+        "arrival": {
+          "path": [
+            "Starboard wing"
+          ],
+          "walk": 0,
+          "slack": 187
+        }
+      },
+      {
+        "slot": "Q10#1",
+        "call": "Q10",
+        "duty": "Collect coat and badge",
+        "arrival": {
+          "path": [
+            "Starboard wing"
+          ],
+          "walk": 0,
+          "slack": 340
+        }
+      }
+    ],
+    [
+      {
+        "slot": "Q03#2",
+        "call": "Q03",
+        "duty": "Set satchel strap",
+        "arrival": null
+      }
+    ]
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "source": "lord-howe.org",
+  "timezone": "Australia/Lord_Howe",
+  "fold": "reject",
+  "unit": "minutes",
+  "totals": {
+    "worked": 150,
+    "logged": 210,
+    "exclusive": 100,
+    "contested": 50,
+    "excess": 60
+  },
+  "days": [
+    {
+      "day": "2024-04-07",
+      "worked": 150,
+      "logged": 210,
+      "exclusive": 100,
+      "contested": 50,
+      "excess": 60
+    }
+  ],
+  "entries": [
+    {
+      "line": 2,
+      "path": [
+        "Night shift"
+      ],
+      "exclusive": 100,
+      "contested": 50,
+      "start": "2024-04-07T01:00:00+11:00",
+      "end": "2024-04-07T03:00:00+10:30",
+      "seconds": 9000
+    },
+    {
+      "line": 4,
+      "path": [
+        "Night shift",
+        "Handover"
+      ],
+      "exclusive": 0,
+      "contested": 50,
+      "fold_choices": {
+        "start": "earlier"
+      },
+      "start": "2024-04-07T01:50:00+11:00",
+      "end": "2024-04-07T02:10:00+10:30",
+      "seconds": 3000
+    },
+    {
+      "line": 6,
+      "path": [
+        "Night shift",
+        "Follow-up"
+      ],
+      "exclusive": 0,
+      "contested": 10,
+      "fold_choices": {
+        "start": "later"
+      },
+      "start": "2024-04-07T01:55:00+10:30",
+      "end": "2024-04-07T02:05:00+10:30",
+      "seconds": 600
+    }
+  ],
+  "segments": [
+    {
+      "day": "2024-04-07",
+      "lines": [
+        2
+      ],
+      "start": "2024-04-07T01:00:00+11:00",
+      "end": "2024-04-07T01:50:00+11:00",
+      "seconds": 3000
+    },
+    {
+      "day": "2024-04-07",
+      "lines": [
+        2,
+        4
+      ],
+      "start": "2024-04-07T01:50:00+11:00",
+      "end": "2024-04-07T01:55:00+10:30",
+      "seconds": 2100
+    },
+    {
+      "day": "2024-04-07",
+      "lines": [
+        2,
+        4,
+        6
+      ],
+      "start": "2024-04-07T01:55:00+10:30",
+      "end": "2024-04-07T02:05:00+10:30",
+      "seconds": 600
+    },
+    {
+      "day": "2024-04-07",
+      "lines": [
+        2,
+        4
+      ],
+      "start": "2024-04-07T02:05:00+10:30",
+      "end": "2024-04-07T02:10:00+10:30",
+      "seconds": 300
+    },
+    {
+      "day": "2024-04-07",
+      "lines": [
+        2
+      ],
+      "start": "2024-04-07T02:10:00+10:30",
+      "end": "2024-04-07T03:00:00+10:30",
+      "seconds": 3000
+    }
+  ],
+  "diagnostics": [
+    {
+      "line": 4,
+      "path": [
+        "Night shift",
+        "Handover"
+      ],
+      "code": "fold-resolved",
+      "message": "Applied start=earlier."
+    },
+    {
+      "line": 6,
+      "path": [
+        "Night shift",
+        "Follow-up"
+      ],
+      "code": "fold-resolved",
+      "message": "Applied start=later."
+    },
+    {
+      "line": 8,
+      "path": [
+        "Later edit"
+      ],
+      "code": "nonexistent",
+      "message": "[2024-10-06 Sun 02:10] falls in a skipped local time."
+    }
+  ]
+}

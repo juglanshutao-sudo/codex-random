@@ -1,0 +1,13 @@
+{"case": "bad-tag-byte", "entry": "file", "expected_rc": 2, "actual_rc": 2, "stdout_bytes": 0, "utf8_json_or_empty": true, "first_game_ply": null, "stderr": "输入错误 · 'utf-8' codec can't decode byte 0xff in position 9: invalid start byte", "passed": true}
+{"case": "bad-tag-byte", "entry": "stdin", "expected_rc": 2, "actual_rc": 0, "stdout_bytes": 592, "utf8_json_or_empty": false, "first_game_ply": null, "stderr": "", "passed": false}
+{"case": "bad-comment-byte", "entry": "file", "expected_rc": 2, "actual_rc": 2, "stdout_bytes": 0, "utf8_json_or_empty": true, "first_game_ply": null, "stderr": "输入错误 · 'utf-8' codec can't decode byte 0xff in position 8: invalid start byte", "passed": true}
+{"case": "bad-comment-byte", "entry": "stdin", "expected_rc": 2, "actual_rc": 0, "stdout_bytes": 591, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": false}
+{"case": "utf8-bom", "entry": "file", "expected_rc": 0, "actual_rc": 0, "stdout_bytes": 596, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": true}
+{"case": "utf8-bom", "entry": "stdin", "expected_rc": 0, "actual_rc": 0, "stdout_bytes": 596, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": true}
+{"case": "fen-round-zero", "entry": "file", "expected_rc": 2, "actual_rc": 0, "stdout_bytes": 594, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": false}
+{"case": "fen-round-zero", "entry": "stdin", "expected_rc": 2, "actual_rc": 0, "stdout_bytes": 594, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": false}
+{"case": "fen-round-one", "entry": "file", "expected_rc": 0, "actual_rc": 0, "stdout_bytes": 594, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": true}
+{"case": "fen-round-one", "entry": "stdin", "expected_rc": 0, "actual_rc": 0, "stdout_bytes": 594, "utf8_json_or_empty": true, "first_game_ply": 0, "stderr": "", "passed": true}
+{"case": "fen-round-34", "entry": "file", "expected_rc": 0, "actual_rc": 0, "stdout_bytes": 1664, "utf8_json_or_empty": true, "first_game_ply": 66, "stderr": "", "passed": true}
+{"case": "fen-round-34", "entry": "stdin", "expected_rc": 0, "actual_rc": 0, "stdout_bytes": 1664, "utf8_json_or_empty": true, "first_game_ply": 66, "stderr": "", "passed": true}
+{"checks": 12, "failures": 4}

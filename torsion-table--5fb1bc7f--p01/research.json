@@ -1,0 +1,32 @@
+{
+  "name": "Torsion Table",
+  "slug": "torsion-table",
+  "category": "F",
+  "goal": "测定实心矩形长杆中极惯性矩及薄带近似导致扭转刚度与转角误差的宽厚比区间。",
+  "user": "固体力学实验课学生与截面仿真研究者",
+  "mechanism": "解归一化 Prandtl 应力函数的二维 Dirichlet Poisson 方程，以 2∫φ 得 J，再以矩形奇数双曲正切级数作独立参考并量测误差过线位置。",
+  "io": "长边、短边(mm)、网格、剪切模量(GPa)、扭矩(N·m)、杆长(mm) → 截面场、J、刚度、转角、模型误差和网格收敛",
+  "difficulties": "避免把质量极惯性与面积极矩混同；分清相对 J 误差及互为倒数的转角误差，追踪长薄截面短边所需解析度。",
+  "uncertainty": "细网格如何缩小离散误差，以及薄带和极矩两种捷径何时超出5%。",
+  "hypothesis": "薄带近似的 J 相对误差随宽厚比递减，在 10:1 时仍超过 5% 且 20:1 时低于 5%；用截面极惯性矩代 J 在全部预定宽厚比都高估 J 至少 15%。",
+  "baseline": "长×短³/3 与 I_p=长×短(长²+短²)/12；独立奇数级数，比对已发表圆整系数。",
+  "preregistered_plan": "宽厚比 r=[1,1.25,1.5,2,3,4,8,10,12,16,20,32]，厚度 10mm，短边网格 N=[8,16,32,64]，长边间隔数 round(r*N)，G=26GPa，L=1000mm，T=1N·m；级数累加前128个奇项，输出积分尾界。主假设逐条报告反例。有限差分证据门：各 r 在 N=64 的误差<0.2%，若不满足则该数值精度主张不支持。输出网格/模型两种误差、J 与 θ 的有符号相对误差、5%交点与否证。",
+  "conditions": "CPU Python 3，NumPy/SciPy，均匀各向同性线弹性、自由翘曲的等截面细长杆；不代表实际夹具、有限长度端部或材料屈服。",
+  "observed_reference_date_utc": "2026-12-02",
+  "references": [
+    {
+      "url": "https://proceedings.challengingglass.com/index.php/cgc/article/download/599/429/2028#page=10",
+      "observation": "核读 §4.3 式 (8)–(10)，区分短边、长边及级数前因子。会议研究面向玻璃翼侧扭稳定；本项目集中测截面误差与收敛。"
+    },
+    {
+      "url": "https://www.iieta.org/journals/ama_a/paper/10.18280/ama_a.560103",
+      "observation": "核读式 (56) 的应力函数积分以及表 1 的形状系数，独立检验方形 0.1406 与 2:1 的 0.2287。论文用 Galerkin 双级数；项目用五点差分。"
+    },
+    {
+      "url": "https://docs.oasys-software.com/structural/gsa/version/10.2.7/references-theory/saint-venants-approximation/",
+      "observation": "核读窄矩形 b^3*bmax/3 与圆截面极惯性矩的不同适用域；工程文档给极限，项目测给定精度的阈值。"
+    }
+  ],
+  "novelty_basis": "增量索引的本地 95 个批次与既有 catalog/registry.tsv 搜索 torsion/prandtl/saint.venant/扭转/扭矩/扭刚度/扭力/翘曲；库内唯一 catalog 结果为魔方角块扭转，与截面力学无交集。较近的 fin-tip-ledger 计算一维导热边界热流而非二维截面应力函数。排除与 fringe-ledger、analyzer-aperture 实质相同的原两候选。须根节点在登记前检查新远端增量。",
+  "value": "研究；预注册阶段没有实验结果"
+}

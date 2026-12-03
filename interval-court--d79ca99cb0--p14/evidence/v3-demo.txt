@@ -1,0 +1,12 @@
+$ python court.py core examples/audit-disagreement.json --reduce-budget 35 -o /tmp/tmpi2xwvssf/partial.json
+exit 1
+$ python court.py check-core examples/audit-disagreement.json /tmp/tmpi2xwvssf/partial.json
+exit 0
+{"valid": true, "minimality": "unresolved", "claim_ids": ["recon-7", "export-4", "audit-6"], "contradictions": 3, "verified_necessity": 2, "unresolved": ["audit-6"]}
+$ python court.py check-core examples/audit-disagreement.json evidence/v3-core.json
+exit 0
+{"valid": true, "minimality": "irreducible", "claim_ids": ["recon-7", "export-4", "audit-6"], "contradictions": 3, "verified_necessity": 3, "unresolved": []}
+reduction {"source_rows": 7, "cited_rows": 6, "core_rows": 3, "initial_nodes": 9, "nodes": 36, "budget": 36, "trials": [{"without": "recon-7", "status": "sat", "nodes": 3}, {"without": "capture-1", "status": "unsat", "nodes": 13}, {"without": "capture-2", "status": "unsat", "nodes": 11}, {"without": "capture-3", "status": "unsat", "nodes": 5}, {"without": "export-4", "status": "sat", "nodes": 3}, {"without": "audit-6", "status": "sat", "nodes": 1}]}
+$ python court.py check-proof examples/closed-trap.json evidence/v2-certificate.json
+exit 0
+{"valid": true, "nodes": 15, "contradictions": 8}

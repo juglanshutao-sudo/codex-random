@@ -1,0 +1,298 @@
+{
+  "create_batch": "20261202-ad336fbe1d",
+  "research_date": "2026-12-02",
+  "candidates": [
+    {
+      "slot": "P05",
+      "status": "拟选",
+      "slug": "drill-decimal-witness",
+      "title": "Excellon 旧钻孔坐标释义对照器",
+      "scenario": "PCB 代工厂 CAM 工程师收到旧设计归档。文件提供孔径和短坐标，却省略小数位或零省略方式。工程师有制板说明中的两只定位孔中心距，需要确认怎样打开钻孔图。",
+      "pain_operation": "选入钻孔文件，录入两孔行号、标称距离和公差，比较各套释义与实测参照的偏差。两个候选同样可信时，导出待设计方核实的选项。",
+      "mechanism": "逐行读取圆孔指令和工具状态；在用户许可的单位、整数位/小数位和补零端组合上用 Decimal 精确解码，按独立定位孔距离和边界尺寸淘汰解释，合并几何相同的候选，保留全部来源和淘汰理由。",
+      "inputs": "Excellon 单位/工具头与圆孔 X/Y 指令，本地 JSON 中的候选格式和至少一个有公差的物理参照。",
+      "outputs": "候选比较 CSV、各套释义的毫米孔心坐标和带定位孔编号的静态 SVG，以及歧义/矛盾 JSON。",
+      "difficulties": [
+        "LZ/TZ 记录可能描述保留的一端，设置可能描述省略的一端；内部按实际左补或右补建模，再按文件方言解释。",
+        "缺失单轴可能沿用上一步坐标。允许多个格式给出同一几何结果或都不合约束，不能以排序名次代替结论。"
+      ],
+      "uncertainty": "仅有孔位数量或对称板形常不足以排除比例、单位歧义；候选集也可能遗漏供应商方言。",
+      "validation": "两个指令 X1000Y1000、X2000Y1000 选择 mm、2.3、左补零，相距 1 mm；换 2.4 时相距 0.1 mm。输入 1.00±0.02 mm 的参照后只第一套通过。移除参照时两套都列出，显式小数文件保留声明。",
+      "conditions": "限定绝对坐标的圆孔模式、声明或用户配置的格式。槽孔、布线、增量坐标等命令附行号报告为超出本次核算。可用 re、decimal、csv、xml.etree 完成。",
+      "origins": [
+        [
+          "Ucamco XNC 规范，说明早期钻孔格式省略小数点位置导致读者无法确定坐标",
+          "https://www.ucamco.com/files/downloads/file_en/305/xnc-format-specification_en.pdf",
+          "2021.11 版；发布公告 2021-12-06"
+        ],
+        [
+          "Ucamco 规范发布公告",
+          "https://www.ucamco.com/en/news/xnc-format-specification-revision-202111",
+          "2021-12-06"
+        ]
+      ],
+      "references": [
+        [
+          "LinkCAD Excellon Import",
+          "https://docs.linkcad.com/formats/excellon/",
+          "允许为缺失声明的文件显式设置单位、零省略和坐标位数，部分错头还能用设置覆盖。"
+        ],
+        [
+          "KiCad GerbView",
+          "https://docs.kicad.org/doxygen/excellon__read__drill__file_8cpp_source.html",
+          "Excellon 读取器处理单位、模态坐标命令与工具定义，为解析边界提供实际对照。"
+        ],
+        [
+          "Gerbv",
+          "https://gerbv.github.io/",
+          "同一查看器支持 Gerber 层和 Excellon 钻孔文件，可以叠加核对孔心位置。"
+        ]
+      ]
+    },
+    {
+      "slot": "P06",
+      "status": "拟选",
+      "slug": "tmx-code-pairs",
+      "title": "TMX 跨语种内联代码配对检查",
+      "scenario": "本地化负责人接收供应商导出的多语言 TMX，在导入生产翻译记忆前，需要找出哪些语段会在复用时丢失样式或占位符。",
+      "pain_operation": "指定源语和目标语，逐条查看 tuid、原译片段、孤立配对号和丢失的外部标识；将有确切证据的缺陷与缺少标识的待核条目分别交给供应商。",
+      "mechanism": "按 tu 流式枚举 tuv；用片段内 i 对应 bpt/ept，用匹配到的 bpt.x 与 ph.x、it.x 等构造跨语言多重集；按代码类型、it 方向和匹配计数比较，允许词序换位。同一翻译单元多目标语独立审计。",
+      "inputs": "TMX 1.4/1.4b XML、源语和目标语筛选；可选供应商允许的代码增减规则。",
+      "outputs": "每对语言和 tuid 的 JSONL/CSV，列出缺少、重复、片段内未配对、缺乏跨语锚点及两个片段的代码位置。",
+      "difficulties": [
+        "i 只在同一语段内配对，源译文的 i 可重新编号；检查跨语对应要依据 x。缺少可选 x 时保留不确定性。",
+        "嵌套 sub 和独立 it 与常规成对格式不同。必须把合法译序换位与同一 x 重复、代码计数变化分别报告，避免靠标签出现顺序匹配。"
+      ],
+      "uncertainty": "合法排版调整也可能造成跨语代码数量不同；差异是否需要修复取决于交付合同。",
+      "validation": "在样例中令源文有 x=1、2 两对，译文交换两对顺序且重编 i，跨语一致性应通过。删去 x=2 的 ept 会定位目标语未配对；另一个完整目标语仍通过。源译都无 x 时输出证据不足。",
+      "conditions": "仅解析可信本地 TMX，按实际 xml:lang 选段，header.srclang 为 *all* 时需显式指定源语。用 ElementTree.iterparse、collections.Counter 实现。",
+      "origins": [
+        [
+          "ETSI GS LIS 002，定义封装、局部 i 及外部 x，在语言间换序仍可对应",
+          "https://www.etsi.org/deliver/etsi_gs/lis/001_099/002/01.04.02_60/gs_lis002v010402p.pdf",
+          "2013-02"
+        ],
+        [
+          "TMXValidator 历史注明加强 i / x 验证，构成实际供应链质量需求信号",
+          "https://maxprograms.com/products/tmxvalidator.html",
+          "2023-07-04"
+        ]
+      ],
+      "references": [
+        [
+          "Maxprograms TMXValidator",
+          "https://maxprograms.com/products/tmxvalidator.html",
+          "以 DTD 和 TMX 规范验证大型文件，版本记录单列 x 和 i 属性验证。"
+        ],
+        [
+          "OmegaT 的标签问题检查",
+          "https://omegat.sourceforge.io/manual-standard/en/chapter.how.to.html",
+          "译者可在 Check Issues 中聚焦缺失标签，然后定位原译段修复。"
+        ],
+        [
+          "Okapi Framework TMX Filter",
+          "https://okapiframework.org/wiki/index.php/TMX",
+          "把 TMX 当作多语种输入供流水线处理，支持格式转换。"
+        ]
+      ]
+    },
+    {
+      "slot": "P07",
+      "status": "拟选",
+      "slug": "alto-canvas-registration",
+      "title": "裁切旋转报刊的 ALTO–IIIF 文本行定位",
+      "scenario": "数字馆藏员为老报纸发布 IIIF Presentation 3 清单。OCR 对原始整版执行，展示图经过裁边和旋转。读者点选识别文字时，高亮落在相邻栏。",
+      "pain_operation": "关联 ALTO 页与目标 Canvas，录入或导入实际采用的裁切、缩放、镜像、四分之一圈旋转与贴图偏移，生成行级标注并抽查边界。",
+      "mechanism": "按 Image API 操作顺序组合二维仿射变换，把源行矩形与裁切区域求交，计算所有可见角点在 Canvas 的坐标；边界使用向外取整，部分及完全裁掉的行分别记账。以 ALTO ID 和 Canvas ID 产生稳定标注 ID，保留文字和行粒度。",
+      "inputs": "ALTO XML、IIIF Presentation 3 Manifest 和逐页几何配准 JSON，包含源图尺寸、坐标单位、裁切、旋转及 Canvas 绘制矩形。",
+      "outputs": "逐 Canvas 的 AnnotationPage JSON，带 supplementing、textGranularity=line、TextualBody、Canvas xywh 和稳定 ID；另出裁切/越界/缺失页清单。",
+      "difficulties": [
+        "裁切发生在缩放与旋转之前，90° 与 270° 会交换宽高。Canvas 绘制区还可能带偏移；四个角都须变换。",
+        "OCR 坐标单位可能是像素、十分之一毫米或 1/1200 英寸。若原始页与扫描图无可验证配准，或图像有任意角旋转与透视校正，应输出待处理。"
+      ],
+      "uncertainty": "馆方是否留存 OCR 原图与发布图的裁切和旋转记录；仅凭两张图尺寸无法恢复裁边与位移。",
+      "validation": "源行 (140,80,60,20) 经原图中 (100,50,400,300) 的裁切、0.5 缩放、顺时针 90°，在从 (0,0) 绘制的 150×200 Canvas 上得到 xywh=125,20,10,30。再测被完全裁掉、部分裁掉和默认身份变换的三行，核对文本 ID 和预期警报。",
+      "conditions": "基础版限轴对齐裁切、镜像、0/90/180/270° 旋转和单一源图显式贴图关系。ALTO 使用像素或提供显式单位换算。用 ElementTree、fractions、json、hashlib。",
+      "origins": [
+        [
+          "Europeana 与 IIIF 报刊组的原始报刊展示用例，解释按 Canvas 关联 OCR",
+          "https://iiif.io/api/cookbook/recipe/0068-newspaper/",
+          "核验 2026-12-02，页面未列发布日期"
+        ],
+        [
+          "IIIF Image API 3，规定裁切、缩放、镜像和旋转的次序",
+          "https://iiif.io/api/image/3.0/",
+          "核验 2026-12-02"
+        ],
+        [
+          "IIIF Text Granularity Extension 提供行级 xywh 标注与 ALTO 对应表",
+          "https://iiif.io/api/extension/text-granularity/",
+          "2019-11-03 修改记录"
+        ]
+      ],
+      "references": [
+        [
+          "Glen Robson 的 ALTO to Annotations",
+          "https://glenrobson.github.io/iiif_stuff/alto2annotations/",
+          "XSLT 接受横纵缩放系数和 Canvas URI，并提供 IIIF v3 Web Annotations。"
+        ],
+        [
+          "Mirador Text Overlay",
+          "https://github.com/dbmdz/mirador-textoverlay",
+          "从单页 Canvas 的 seeAlso 或 rendering 读取 ALTO/hOCR 并生成可叠加文本层。"
+        ],
+        [
+          "Clover IIIF",
+          "https://clover.iiif.library.northwestern.edu/docs/search",
+          "无搜索服务时也能按行浏览 OCR 补充标注并缩放到其 Canvas 区域，可作展示对照。"
+        ]
+      ]
+    },
+    {
+      "slot": "P08",
+      "status": "拟选",
+      "slug": "station-gap-overlap",
+      "title": "GHCN 跨站同步观测缺口事件簿",
+      "scenario": "气候资料馆收到多站日观测交接包，分析员想找出同一时段多站同时失去某类有效观测的区间，交给数据供应方核查，并保留档案边缘的不确定性。",
+      "pain_operation": "选择站点、要素、共同日历窗口、最少并发站数和最短天数；从输出事件回到每个站缺口的起止、原因和覆盖依据，检查年底前后持续的中断。",
+      "mechanism": "定宽解析 .dly，对真实日历日期区分有效零值、带质量标志、缺测哨兵和缺行。每站按有依据的观测期扫描连续缺口并标记左右截尾；按区间端点扫描多站交集，产生满足并发阈值的原子区间并记录站点集合变化。",
+      "inputs": "多站 GHCN-Daily .dly、站点与要素的覆盖起讫或显式分析窗、质量标志策略、最小站数及天数。",
+      "outputs": "站点缺口 CSV（含左右截尾）、多站事件 JSONL（含并发分段、成员、证据日期）和不可确定覆盖的站点清单。",
+      "difficulties": [
+        "缺月整行、闰日和跨月/年连续段必须纳入同一时间轴；覆盖窗口外及观测期不明者不得计作停测。",
+        "并发成员可能在相邻两天交接，不能说所有成员在整起事件内始终同时缺失。起讫恰好位于观测窗边界时只给出已观测的长度下界。"
+      ],
+      "uncertainty": "同时缺测可由文件交付不全、质量审核或停测引起；归因需要采集日志，程序的观测量是记录缺口。",
+      "validation": "窗口 12/29 至 1/03，A 缺 12/29–1/02、B 缺 12/31–1/03、C 缺 1/01。阈值二站时事件为 12/31–1/02，三段成员是 AB、ABC、AB；A 左截尾、B 右截尾。触及窗口时输出已见天数下界。",
+      "conditions": "需显式覆盖期，当仅提供 NOAA inventory 年范围时只把它视为粗粒度边界。覆盖站数不足的时段单列。默认保持观测要素独立；标准库 datetime、calendar、itertools、sqlite3 足够。",
+      "origins": [
+        [
+          "NOAA GHCN-Daily v3 系列来源，整合多个站网与数据源",
+          "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC00861/html",
+          "2012-09 发布 v3"
+        ],
+        [
+          "NOAA .dly 数据字典，给出缺测哨兵、质量标记和逐月 31 槽布局",
+          "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+          "核验 2026-12-02，Version 3.35"
+        ],
+        [
+          "NOAA CDO 月汇总把最大连续缺测天数作为可用性指标；跨站事件是本提案的延伸",
+          "https://www.ncei.noaa.gov/pub/data/cdo/documentation/GHCNDMS_documentation.pdf",
+          "核验 2026-12-02"
+        ]
+      ],
+      "references": [
+        [
+          "rOpenSci rnoaa",
+          "https://docs.ropensci.org/rnoaa/reference/meteo_tidy_ghcnd.html",
+          "按站点与日期抽取日观测，keep_flags 可以保留测量和质量标志。"
+        ],
+        [
+          "xclim",
+          "https://xclim.readthedocs.io/en/stable/_modules/xclim/core/missing.html",
+          "用累计和连续缺测量区分缺测判定策略，适合比较按月算法的局限。"
+        ],
+        [
+          "NOAA CDO GHCN-Daily Monthly Summaries",
+          "https://www.ncei.noaa.gov/pub/data/cdo/documentation/GHCNDMS_documentation.pdf",
+          "月产品分别输出缺测总数和最长连续缺测天数，可在单站单月对照连续段长度。"
+        ]
+      ]
+    },
+    {
+      "slot": "B1",
+      "status": "备选",
+      "slug": "volta-route-sheet",
+      "title": "MusicXML 反复段与分结尾排练路线单",
+      "scenario": "小型乐团为场记和不识总谱的音响师准备排练路线。同一小节在不同次演奏要进不同结尾，普通小节号表无法表达返跳顺序。",
+      "pain_operation": "导入指挥总谱、选权威声部，展开实际演奏的小节访问顺序，按次序排练，并在出现声部冲突时回看原始标记。",
+      "mechanism": "按文档位置建立小节图，以反复起止堆栈、当前遍数和 ending.number 约束执行导航；从不同入口进入同一小节会产生不同的演奏序号。检测完整导航状态循环及声部记号分歧。",
+      "inputs": "MusicXML 4 score-partwise XML、声部 ID 和演奏步数上限。",
+      "outputs": "顺序号、印刷小节号、原文序位、反复遍数、跳转理由构成的 CSV 与未支持导航报告。",
+      "difficulties": [
+        "谱面小节号可重复或含前导弱起，要以文档位置作为节点。",
+        "第一结尾含返回反复线时，第二遍跳过结尾不能丢失重复状态；嵌套反复需独立计数。"
+      ],
+      "uncertainty": "部分乐谱只在谱面写自由文本的 D.S./Coda 或在声部之间使用不同结构，无法唯一恢复演奏顺序。",
+      "validation": "五小节中 1 为引子、2 为重复起点、3 为第一结尾并返回、4 为第二结尾、5 为尾声，输出 1,2,3,2,4,5。再加入声部不一致和自由文本跳转并验证有定位告警。",
+      "conditions": "首版支持整小节反复线和数字 volta，遇细分小节及 D.C./D.S./Coda 标记则中止并指示位置。仅需 ElementTree、csv。",
+      "origins": [
+        [
+          "W3C Music Notation Community Group，MusicXML 4.0 正式社区报告",
+          "https://www.w3.org/2021/06/musicxml40/",
+          "2021-06-01"
+        ],
+        [
+          "MusicXML ending 定义实际演奏遍数与展示字样可以不同",
+          "https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/ending/",
+          "2021-06-01，MusicXML 4.0"
+        ]
+      ],
+      "references": [
+        [
+          "MuseScore Studio",
+          "https://handbook.musescore.org/notation/repeats/voltas.md",
+          "Repeat list 控制哪些遍进入某个结尾并生成实际回放。"
+        ],
+        [
+          "music21 Expander",
+          "https://music21.org/music21docs/moduleReference/moduleRepeat.html",
+          "measureMap 能把展开的每次演奏位置映射回原谱序号或小节号。"
+        ],
+        [
+          "Verovio",
+          "https://book.verovio.org/advanced-topics/expansions.html",
+          "expansionmap 关联原谱和展开后的稳定元素 ID，可对照同一小节的多次出现。"
+        ]
+      ]
+    },
+    {
+      "slot": "B2",
+      "status": "备选",
+      "slug": "mrc-axis-canonical",
+      "title": "MRC2014 材料体数据轴序归一化",
+      "scenario": "材料显微实验室把陶瓷孔隙三维标量图送到按列行层固定解释为 XYZ 的可视化软件。显示时 X 和 Z 的切面互换，操作员需要一份确实交换过体素的文件。",
+      "pain_operation": "先打印当前轴序与体素间距，再把标量立方体重排成标准轴序；接收方可在三个指定物理索引检查边角标记。",
+      "mechanism": "读 1024 字节头、字节序与 MAPC/MAPR/MAPS，建立存储索引到物理索引的双射；使用磁盘映射和分块逐体素换位，同时重排按存储维度定义的起点、维数，并保持物理坐标属性。",
+      "inputs": "未压缩单一 3D 实数标量 MRC2014，首版支持 mode 0/1/2/6、正交晶胞、无扩展头与明确的轴字段。",
+      "outputs": "单一新 MRC 文件与 JSON 对照表，包括原新轴序、存储形状、物理取样间距和指定标记点的前后值。",
+      "difficulties": [
+        "NX/NY/NZ 和起点随存储维度重排，MX/MY/MZ、物理原点与晶胞长度的定义不同。",
+        "大体积文件需分块转置并在每次读写保持数据类型、原字节序与数值精度。"
+      ],
+      "uncertainty": "轴号不能判定上游是否使用相反手性，某些厂商还把附加坐标放在扩展头。",
+      "validation": "取物理尺寸 2×3×4，以 100x+10y+z 作体素值，为六种 MAP* 排列各造一个夹具。归一化后每个 XYZ 索引值和物理间距均一致，非法重复轴和有扩展头的文件给出明确诊断。",
+      "conditions": "仅处理声明为单体图的正交栅格，保留标签和字节序，不重采样，不推断翻转。用 struct、mmap、tempfile 实现。",
+      "origins": [
+        [
+          "CCP-EM MRC2014 规范，给出物理轴与列行层的关系及手性解释限制",
+          "https://www.ccpem.ac.uk/mrc-format/mrc2014/",
+          "2015 年正式发表；页面核验 2026-12-02"
+        ],
+        [
+          "mrcfile 使用说明明确库不会根据头信息交换轴，结晶学数据会用非默认排列",
+          "https://mrcfile.readthedocs.io/en/stable/usage_guide.html",
+          "核验 2026-12-02，文档版本 1.5.4"
+        ]
+      ],
+      "references": [
+        [
+          "mrcfile",
+          "https://mrcfile.readthedocs.io/en/stable/usage_guide.html",
+          "提供内存映射与头部验证，并明示用户需要自行处理非默认轴序。"
+        ],
+        [
+          "Gemmi",
+          "https://gemmi.readthedocs.io/en/latest/grid.html",
+          "Ccp4Map.setup 的 ReorderOnly 可只改变轴顺序，避免对称扩展。"
+        ],
+        [
+          "GridDataFormats",
+          "https://www.mdanalysis.org/GridDataFormats/_modules/gridData/mrc.html",
+          "依据 MAP* 对数组做转置，并在转换时同步处理相关的坐标量。"
+        ]
+      ]
+    }
+  ]
+}

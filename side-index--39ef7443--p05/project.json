@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "磁带换面索引",
+  "project_id": "20261202-39ef7443-P05",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P05",
+  "category": "C",
+  "purpose": "帮助口述史编目者把缺少面号、每面时钟归零的纸本索引迁入访问母带",
+  "core_mechanism": "通过前后向动态规划只保留能构成整段索引的面号分配；对歧义给出不同完整路径见证，对唯一位置投影母带时码",
+  "user_action": "输入顺序索引、可选面号锚点和磁带面时长，恢复可证实的时间位置",
+  "input_output": "磁带面长、索引与稀疏锚点 → 唯一时码、歧义证据及迁移清单",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "db9d6dd32cd908f2609938772d2ea28d82e1a3cc",
+  "owner": "/root/p05",
+  "path": "side-index--39ef7443--p05",
+  "run": "python3 side_index.py check examples/river.json examples/river.csv",
+  "demo": "examples/review/resolved.csv",
+  "review": "docs/reviews/practical-final.md",
+  "keywords": [
+    "side-index",
+    "磁带换面索引"
+  ]
+}

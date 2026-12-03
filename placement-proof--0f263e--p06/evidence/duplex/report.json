@@ -1,0 +1,191 @@
+{
+  "result": "review",
+  "counts": {
+    "angle_unknown": 1,
+    "missing_cad": 1,
+    "missing_cpl": 1,
+    "ok": 9,
+    "position": 1,
+    "rotation": 1,
+    "wrong_side": 1
+  },
+  "cad_rows": 14,
+  "cpl_rows": 14,
+  "frames": {
+    "top": {
+      "status": "verified",
+      "fit": [
+        "F1",
+        "F2"
+      ],
+      "holdout": [
+        "F3"
+      ],
+      "candidates": [
+        {
+          "kind": "proper",
+          "matrix": [
+            0.0,
+            -1.0,
+            1.0,
+            0.0
+          ],
+          "translation_mm": [
+            50.0,
+            20.000000000000004
+          ],
+          "residuals_mm": {
+            "F1": 3.552713678800501e-15,
+            "F2": 7.105427357601002e-15,
+            "F3": 0.0
+          },
+          "accepted": true
+        },
+        {
+          "kind": "mirrored",
+          "matrix": [
+            0.0,
+            1.0,
+            1.0,
+            -0.0
+          ],
+          "translation_mm": [
+            50.0,
+            20.000000000000004
+          ],
+          "residuals_mm": {
+            "F1": 3.552713678800501e-15,
+            "F2": 7.105427357601002e-15,
+            "F3": 25.400000000000006
+          },
+          "accepted": false
+        }
+      ],
+      "selected": "proper"
+    },
+    "bottom": {
+      "status": "verified",
+      "fit": [
+        "B1",
+        "B2"
+      ],
+      "holdout": [
+        "B3"
+      ],
+      "candidates": [
+        {
+          "kind": "proper",
+          "matrix": [
+            -1.0,
+            -0.0,
+            0.0,
+            -1.0
+          ],
+          "translation_mm": [
+            80.0,
+            12.0
+          ],
+          "residuals_mm": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 25.4
+          },
+          "accepted": false
+        },
+        {
+          "kind": "mirrored",
+          "matrix": [
+            -1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "translation_mm": [
+            80.0,
+            12.0
+          ],
+          "residuals_mm": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0
+          },
+          "accepted": true
+        }
+      ],
+      "selected": "mirrored"
+    }
+  },
+  "profile": {
+    "cad_unit": "in",
+    "cpl_unit": "mm",
+    "fiducial_mm": 0.02,
+    "position_mm": 0.1,
+    "angle_deg": 2,
+    "fiducials": {
+      "top": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "bottom": [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    },
+    "angles": {
+      "top": {
+        "cad": {
+          "sense": "ccw",
+          "zero_ccw_deg": 0
+        },
+        "cpl": {
+          "sense": "ccw",
+          "zero_ccw_deg": 0
+        }
+      },
+      "bottom": {
+        "cad": {
+          "sense": "ccw",
+          "zero_ccw_deg": 0
+        },
+        "cpl": {
+          "sense": "cw",
+          "zero_ccw_deg": 90
+        }
+      }
+    },
+    "package_offsets": {
+      "QFN16": {
+        "deg": 30,
+        "evidence": "Synthetic job card A: factory zero offset +30 degrees in CPL CCW frame."
+      },
+      "LED0603": {
+        "deg": 0,
+        "evidence": "Synthetic job card B: pin-1 datum aligned."
+      },
+      "C0603": {
+        "deg": 0,
+        "evidence": "Synthetic job card C: compare full footprint rotation including wrap."
+      },
+      "R0603": {
+        "deg": 0,
+        "evidence": "Synthetic job card D: library zeros aligned."
+      }
+    }
+  },
+  "inputs": {
+    "cad": {
+      "filename": "cad.csv",
+      "sha256": "8751d41c66d0dfc5cb4f66e7b40f27f29754bfcb0201a8d063dd520452875b1b"
+    },
+    "cpl": {
+      "filename": "cpl.csv",
+      "sha256": "14846eb1d3473ceab35163c060c37d9443c3a8ce69afa19ad3a7fdfc2072fa14"
+    },
+    "profile": {
+      "filename": "profile.json",
+      "sha256": "91ddf97f798f533a24c7032be9356cd577ee816d2ba6d497ba7bf2fa55e8032c"
+    }
+  }
+}

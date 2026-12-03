@@ -1,0 +1,206 @@
+{
+  "schema": "rating-reach/1",
+  "station": "10109000",
+  "input_sha256": {
+    "manifest": "ce0226722aaf9145a9ffde0ed3e2bae1a55f96b699e8b0913ce55166d8d6fceb",
+    "rdb": {
+      "USGS.10109000.base.rdb": "2a0c25d63e46eef31b729d73318bada8c088c61e06f429039f2c76a2fa12e273"
+    },
+    "measurements": "3cc05dc359627de5f6a31681385170135af1a5660018c2b174df045feb03b07c"
+  },
+  "periods": [
+    {
+      "id": "LOGAN-15.1-base-replay",
+      "start": "2026-08-12T16:37:05Z",
+      "end": "2026-10-15T06:55:02Z",
+      "basis": "gage_height",
+      "rating": "USGS.10109000.base.rdb",
+      "method": "single_offset_log",
+      "source": "同一回放窗；EXSA 的 SHIFT_PREV 有两个拐点。两端在归档扩展表量程内按端点值水平延伸，清单显式列出。",
+      "rating_shift": [
+        [
+          "1.80",
+          "-0.10"
+        ],
+        [
+          "3.00",
+          "-0.10"
+        ],
+        [
+          "4.50",
+          "0.00"
+        ],
+        [
+          "5.85",
+          "0.00"
+        ]
+      ],
+      "rating_id": "15.1",
+      "log_offset_ft": "1.2"
+    }
+  ],
+  "counts": {
+    "OK": 3
+  },
+  "rows": [
+    {
+      "input": {
+        "id": "3ffbe661-ee24-48ad-b993-162f97302e46",
+        "station": "10109000",
+        "time": "2026-08-12T16:37:05+00:00",
+        "basis": "gage_height",
+        "stage_ft": "2.43",
+        "measured_cfs": "66.7",
+        "source": "USGS field-measurements 77786b63-49f1-4815-9a67-745b7a70eb87 / d53e28a8-895c-47be-9813-125b97ad9bc0"
+      },
+      "period": "LOGAN-15.1-base-replay",
+      "trace": {
+        "stage_correction_ft": "0",
+        "gage_height_ft": "2.43",
+        "hydraulic_shift_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.8",
+            "3"
+          ],
+          "y": [
+            "-0.1",
+            "-0.1"
+          ],
+          "weight": "0.525"
+        },
+        "hydraulic_shift_applied_ft": "-0.1",
+        "lookup_stage_ft": "2.33",
+        "rating_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.7",
+            "2.9"
+          ],
+          "y": [
+            "7.46",
+            "203.01"
+          ],
+          "weight": "0.6662699644193931369227051778"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "67.40447287646411971028215",
+      "residual_cfs": "-0.70447287646411971028215",
+      "residual_pct": "-1.056181224084137496674887556",
+      "percent_status": "OK"
+    },
+    {
+      "input": {
+        "id": "6caa9af4-cc49-4968-9f1e-601b1c861fb7",
+        "station": "10109000",
+        "time": "2026-09-08T22:41:02+00:00",
+        "basis": "gage_height",
+        "stage_ft": "2.41",
+        "measured_cfs": "66.8",
+        "source": "USGS field-measurements 8053532b-5818-491d-bed1-72454c3deb0d / 59fc3985-abef-4636-bd01-4a3e867b798f"
+      },
+      "period": "LOGAN-15.1-base-replay",
+      "trace": {
+        "stage_correction_ft": "0",
+        "gage_height_ft": "2.41",
+        "hydraulic_shift_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.8",
+            "3"
+          ],
+          "y": [
+            "-0.1",
+            "-0.1"
+          ],
+          "weight": "0.5083333333333333333333333333"
+        },
+        "hydraulic_shift_applied_ft": "-0.1",
+        "lookup_stage_ft": "2.31",
+        "rating_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.7",
+            "2.9"
+          ],
+          "y": [
+            "7.46",
+            "203.01"
+          ],
+          "weight": "0.6516777304697900296363968343"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "64.23209565725564213135614094",
+      "residual_cfs": "2.56790434274435786864385906",
+      "residual_pct": "3.844168177761014773418950689",
+      "percent_status": "OK"
+    },
+    {
+      "input": {
+        "id": "81ec542f-e280-4f87-b882-b9e2ddaa44ab",
+        "station": "10109000",
+        "time": "2026-10-14T21:49:11+00:00",
+        "basis": "gage_height",
+        "stage_ft": "2.60",
+        "measured_cfs": "97.0",
+        "source": "USGS field-measurements 1a082599-f09e-49ac-b444-c8bfcbadf1a4 / 950f2a98-e9db-4ad9-8d55-b69bb86a91a2"
+      },
+      "period": "LOGAN-15.1-base-replay",
+      "trace": {
+        "stage_correction_ft": "0",
+        "gage_height_ft": "2.6",
+        "hydraulic_shift_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.8",
+            "3"
+          ],
+          "y": [
+            "-0.1",
+            "-0.1"
+          ],
+          "weight": "0.6666666666666666666666666667"
+        },
+        "hydraulic_shift_applied_ft": "-0.1",
+        "lookup_stage_ft": "2.5",
+        "rating_segment": {
+          "rows": [
+            1,
+            2
+          ],
+          "x": [
+            "1.7",
+            "2.9"
+          ],
+          "y": [
+            "7.46",
+            "203.01"
+          ],
+          "weight": "0.7807898576300922061980638863"
+        }
+      },
+      "status": "OK",
+      "predicted_cfs": "98.40097671683768990230550549",
+      "residual_cfs": "-1.40097671683768990230550549",
+      "residual_pct": "-1.444305893647102992067531433",
+      "percent_status": "OK"
+    }
+  ]
+}

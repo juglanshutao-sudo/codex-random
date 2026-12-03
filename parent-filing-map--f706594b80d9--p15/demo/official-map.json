@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "snapshot_day_utc": "2021-11-10",
+  "source_skew_seconds": 7.0,
+  "sources": {
+    "rr": {
+      "file": "GoldenCopy_rr.xml",
+      "content_date": "2021-11-10T05:21:24Z",
+      "file_content": "GLEIF_FULL_PUBLISHED",
+      "originator": "",
+      "records": 4,
+      "sha256": "cb6e920481d32bb636659a55051d0967043156730b548baf4647268a8d8a95c7"
+    },
+    "repex": {
+      "file": "GoldenCopy_repex.xml",
+      "content_date": "2021-11-10T05:21:17Z",
+      "file_content": "GLEIF_FULL_PUBLISHED",
+      "originator": "",
+      "records": 12,
+      "sha256": "397047a08a9678f42486ad1b6a3bb310a2401c0b2775fc7a4b913ee540b51dff"
+    }
+  },
+  "ignored_non_parent_records_for_watchlist": {
+    "IS_FEEDER_TO": 1,
+    "IS_FUND-MANAGED_BY": 1
+  },
+  "summary": {
+    "entities": 11,
+    "role_slots": 22,
+    "covered_slots": 14,
+    "covered_pct": 63.64,
+    "by_role": {
+      "direct": {
+        "EXCEPTION": 6,
+        "MISSING": 4,
+        "REPORTED": 1
+      },
+      "ultimate": {
+        "EXCEPTION": 6,
+        "MISSING": 4,
+        "REPORTED": 1
+      }
+    }
+  },
+  "names": {},
+  "rows": [
+    {
+      "child_lei": "529900P5TAD0ABFTMV10",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NO_KNOWN_PERSON"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[2]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_KNOWN_PERSON"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "529900P5TAD0ABFTMV10",
+      "role": "ultimate",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NO_KNOWN_PERSON"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[1]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_KNOWN_PERSON"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "5493007BPZS3LU7J0U61",
+      "role": "direct",
+      "status": "REPORTED",
+      "parent_ids": [
+        "GOVERNMENTOFCANADA35"
+      ],
+      "exception_reasons": [],
+      "evidence": [
+        {
+          "ref": "rr:RelationshipRecord[2]",
+          "disposition": "reported",
+          "parent": "GOVERNMENTOFCANADA35",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "PUBLISHED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2002-04-01T00:00:00-04:00",
+              "end": ""
+            },
+            {
+              "type": "ACCOUNTING_PERIOD",
+              "start": "2019-04-01T00:00:00-04:00",
+              "end": "2020-03-31T23:59:59-04:00"
+            }
+          ],
+          "initial_registration": "2021-05-25T17:17:17.512+02:00",
+          "last_update": "2021-05-25T17:17:17.512+02:00",
+          "next_renewal": "2021-09-01T18:25:00+02:00",
+          "flags": [
+            "RENEWAL_DUE_PASSED"
+          ],
+          "validation_sources": "FULLY_CORROBORATED",
+          "validation_documents": [
+            "REGULATORY_FILING"
+          ],
+          "validation_references": [],
+          "accounting_standards": [
+            "GOVERNMENT_ACCOUNTING_STANDARD"
+          ]
+        }
+      ]
+    },
+    {
+      "child_lei": "5493007BPZS3LU7J0U61",
+      "role": "ultimate",
+      "status": "REPORTED",
+      "parent_ids": [
+        "GOVERNMENTOFCANADA35"
+      ],
+      "exception_reasons": [],
+      "evidence": [
+        {
+          "ref": "rr:RelationshipRecord[1]",
+          "disposition": "reported",
+          "parent": "GOVERNMENTOFCANADA35",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "PUBLISHED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2002-04-01T00:00:00-04:00",
+              "end": ""
+            },
+            {
+              "type": "ACCOUNTING_PERIOD",
+              "start": "2019-04-01T00:00:00-04:00",
+              "end": "2020-03-31T23:59:59-04:00"
+            }
+          ],
+          "initial_registration": "2021-05-25T17:17:17.512+02:00",
+          "last_update": "2021-05-25T17:17:17.512+02:00",
+          "next_renewal": "2021-09-01T18:25:00+02:00",
+          "flags": [
+            "RENEWAL_DUE_PASSED"
+          ],
+          "validation_sources": "FULLY_CORROBORATED",
+          "validation_documents": [
+            "REGULATORY_FILING"
+          ],
+          "validation_references": [],
+          "accounting_standards": [
+            "GOVERNMENT_ACCOUNTING_STANDARD"
+          ]
+        }
+      ]
+    },
+    {
+      "child_lei": "549300HYGYJKXU2J8X74",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NO_KNOWN_PERSON"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[4]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_KNOWN_PERSON"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "549300HYGYJKXU2J8X74",
+      "role": "ultimate",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NO_KNOWN_PERSON"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[3]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_KNOWN_PERSON"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "6354009BJOFO62XYIX17",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_CONSOLIDATING"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[5]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_CONSOLIDATING"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "6354009BJOFO62XYIX17",
+      "role": "ultimate",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_CONSOLIDATING"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[6]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_CONSOLIDATING"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "635400OCWIKPSEDOHY65",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_CONSOLIDATING"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[8]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_CONSOLIDATING"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "635400OCWIKPSEDOHY65",
+      "role": "ultimate",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_CONSOLIDATING"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[7]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_CONSOLIDATING"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "7245008LXZZHBNNMOP06",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NO_KNOWN_PERSON"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[10]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_KNOWN_PERSON"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "7245008LXZZHBNNMOP06",
+      "role": "ultimate",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NO_KNOWN_PERSON"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[9]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_KNOWN_PERSON"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "815600828BCFF72F0954",
+      "role": "direct",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "815600828BCFF72F0954",
+      "role": "ultimate",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "969500QK2JTHB072UO56",
+      "role": "direct",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "969500QK2JTHB072UO56",
+      "role": "ultimate",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "TEST00AAC7FSN6913Y37",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_PUBLIC"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[11]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_PUBLIC"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "TEST00AAC7FSN6913Y37",
+      "role": "ultimate",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_PUBLIC"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[12]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_PUBLIC"
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "child_lei": "TEST00LHE1LDN4D7RJ37",
+      "role": "direct",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "TEST00LHE1LDN4D7RJ37",
+      "role": "ultimate",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "TEST00SOQMU4ZX8UHK57",
+      "role": "direct",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    },
+    {
+      "child_lei": "TEST00SOQMU4ZX8UHK57",
+      "role": "ultimate",
+      "status": "MISSING",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": []
+    }
+  ]
+}

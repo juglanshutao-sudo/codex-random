@@ -1,0 +1,22 @@
+flat {'window_population': 3320, 'preferred_population': 664, 'index': 100.0}
+heaped {'window_population': 3320, 'preferred_population': 3320, 'index': 500.0}
+age Whipple [100.0, 100.0] age_locked lower_residual_distance {'age_distance': 0.0, 'birth_distance': 0.41249320741265577, 'signal': 0.24084414483341446} edges 63 143
+cohort Whipple [100.0, 100.0] cohort_locked lower_residual_distance {'age_distance': 0.4263236171990569, 'birth_distance': 0.0, 'signal': 0.2435054868934525} edges 143 143
+alias Whipple [100.0, 100.0] ambiguous similar_distances {'age_distance': 0.0, 'birth_distance': 0.0, 'signal': 0.24561379884802947} edges 515 515
+matched False age_locked
+matched True cohort_locked
+first identical True 101
+cases 792 raw cells 69696
+unique True residual Counter({'ambiguous': 169, 'cohort_locked': 151, 'age_locked': 76}) wrong 3
+wrong cases ['matched_cohorts-g5-r0.05-a0-p0.65-s521', 'matched_cohorts-g5-r0.175-a0-p0.65-s257', 'reporting-g5-r0.375-a0-p0.65-s521']
+unique True first_whipple Counter({'age_locked': 312, 'ambiguous': 84}) wrong 180
+unique False residual Counter({'ambiguous': 170, 'age_locked': 135, 'cohort_locked': 91}) wrong None
+unique False first_whipple Counter({'age_locked': 392, 'ambiguous': 4}) wrong None
+edge 23 ambiguous weak_first_wave_signal
+edge 62 ambiguous weak_first_wave_signal
+empty first None [None, None, None, None, None, None, None, None, None, None] ambiguous
+non05 age_locked 100.0 [(0, 412), (1, 412), (2, 572), (3, 252), (4, 412), (5, 412), (6, 412), (7, 572), (8, 252), (9, 412)]
+----------------------------------------------------------------------
+Ran 10 tests in 1.395s
+
+OK

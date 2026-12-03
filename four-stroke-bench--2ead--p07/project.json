@@ -1,0 +1,96 @@
+{
+  "slot": "P07",
+  "category": "C",
+  "group": "needs",
+  "slug": "four-stroke-bench",
+  "directory": "four-stroke-bench--2ead--p07",
+  "title": "池边换棒单",
+  "purpose": "泳队教练给同一组别的一支四人混合泳接力排首发，在允许登记一至两名候补时，提前印好任一名首发缺席后的逐棒换人单。",
+  "action": "导入逐人逐泳姿同场制、同距离的报名参考成绩，勾选可参加本场的人和允许的候补人数，确认首发；按缺席人的名字查四棒新名单、换泳姿的原队员和增加的参考秒数。",
+  "mechanism": "首发按仰、蛙、蝶、自四棒加总百分秒求最快的四名不同队员。固定同分首发中的一组后，枚举能登记的候补集合；每一集合逐一移除四名首发中的一人，限用其余三人及该集合重排四棒。依次最大化能完赛的缺席情形数、最小化已覆盖情形的最大增时和总增时。对同秒条件保留并列数并按队员编号稳定出单。给定同一缺席者可换动多棒。",
+  "io": "输入赛事泳池种类、棒长、候补上限、参赛资格已确认的队员编号和各泳姿参考百分秒；空格代表没有合适的参考成绩。输出主队逐棒卡、建议登记的同一候补集合、四张具名缺席卡、增时/缺棒状态以及输入依据，可打印或导出 CSV。",
+  "refs": [
+    {
+      "name": "SwimTopia Help Center · Relay Generation and Settings",
+      "url": "https://help.swimtopia.com/hc/en-us/articles/201748126-Relay-Generation-and-Settings",
+      "comparison": "官方文档先从可用队员生成 A 队，再从剩余队员生成 B 队；生成后可人工登记候补。将同场同时上场的 B 队与仅在缺席时启用的替代阵容分开标示。",
+      "access": "已读官方文档第 79–95、128–156 行，未运行软件。"
+    },
+    {
+      "name": "HY-TEK Team Manager 8 · Declare Entries by Event",
+      "url": "https://hytek.active.com/user_guides_html/swtm8/html/declareentriesbyevent.htm",
+      "comparison": "官方手册允许四名正选和四名候补，亦可累加四人成绩，且单独标记非首棒接力分段。本项目保留报名名单和增时表，示例只采用相同出发口径的单项成绩。",
+      "access": "已读官方手册 Relay Events / Best Relay 段落，未运行软件。"
+    },
+    {
+      "name": "U.S. Masters Swimming · 2025 Rule Book 101.7.2、101.7.3A",
+      "url": "https://www.usms.org/-/media/usms/pdfs/volunteer%20central/rule%20book/compiledrulebook.pdf#page=23",
+      "comparison": "该版规则规定四棒依次仰、蛙、蝶、自，每人最多游一棒。该条直接约束演练卡顺序与身份唯一性。",
+      "access": "已读 2025 版官方规则第 101.7 节。"
+    }
+  ],
+  "demand": {
+    "source": "Woodson Y Northern Swimmers · Who is in the RELAY?",
+    "url": "https://www.gomotionapp.com/team/wswaygd/page/team/who-is-in-the-relay",
+    "evidence": "泳队向队员说明，一项泳姿最快者可能需要去游别的泳姿；若已排棒的人临时离场或生病，教练须在无法取用软件或当前最佳成绩表时替换队员。把四种应急名单印到池边就是这个环节的交付物。"
+  },
+  "differences": [
+    "20261201-8c7d55fa-P15 match-dual 为一张成本表输出最优指派和对偶势；这里在单次配棒以外，为四种将来缺席共选受名额约束的同一候补集合，并输出四套可用名单。",
+    "20261202-aab35e60dc-P03 matching-sensitivity 从无权匹配删除一条边并算最短改派；这里删除一名队员的全部泳姿，以能否上场和增时选择候补名额。",
+    "20261202-bd335369-P07 是缺席已经发生后修补已公布的辩论裁判表，目标是最少调任。本题在报名截止前决定有限的候补人选，评价其面对四个不同缺席者时的表现。"
+  ],
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P07",
+  "version": "V3",
+  "status": "完成并通过独立复验",
+  "owner": "/root/p07",
+  "technical_form": "Offline browser application, classic JavaScript and CSS",
+  "keywords": [
+    "mixed-stroke relay",
+    "shared reserve roster",
+    "single absence",
+    "assignment",
+    "print"
+  ],
+  "entry": "index.html",
+  "stages": "STAGES.md",
+  "source_manifest": "evidence/v3.sha256",
+  "verification": [
+    "evidence/v3/core.txt",
+    "evidence/v3/data.txt",
+    "evidence/v3/pages.txt",
+    "evidence/v3/compare.txt",
+    "evidence/v3/browser.json",
+    "evidence/v3/print-check.txt"
+  ],
+  "artifacts": [
+    "evidence/v3/desktop.png",
+    "evidence/v3/mobile.png",
+    "evidence/v3/mobile-settings.png",
+    "evidence/v3/compare-starters.png",
+    "evidence/v3/compare-mobile.png",
+    "evidence/v3/sample-cards.csv",
+    "evidence/v3/sample-cards.pdf",
+    "evidence/v3/tied-selected.csv",
+    "evidence/v3/tied-selected.pdf"
+  ],
+  "independent_review": {
+    "report": "reviews/independent.md",
+    "reviewed_stage": "V1",
+    "resolution": "V2 exact ranked selection and V3 pre-confirmation risk comparison",
+    "retest": "V3 passed; see reviews/independent.md"
+  },
+  "limits": {
+    "people": 40,
+    "reserve_limit": 2,
+    "page_size": 4,
+    "max_fastest_lineups": 2193360,
+    "max_reserve_sets_per_lineup": 667,
+    "risk_scope": "all candidate reserve sets for each visible lineup; no global risk rank among off-page fastest lineups"
+  },
+  "run": "python -m http.server 8007 --bind 127.0.0.1",
+  "demo": "evidence/v3/tied-selected.pdf",
+  "review": "reviews/independent.md",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "首发按仰、蛙、蝶、自四棒加总百分秒求最快的四名不同队员。固定同分首发中的一组后，枚举能登记的候补集合；每一集合逐一移除四名首发中的一人，限用其余三人及该集合重排四棒。依次最大化能完赛的缺席情形数、最小化已覆盖情形的最大增时和总增时。对同秒条件保留并列数并按队员编号稳定出单。给定同一缺席者可换动多棒。"
+}

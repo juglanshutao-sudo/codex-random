@@ -1,0 +1,147 @@
+{
+  "candidate": [
+    "logged",
+    "release"
+  ],
+  "stable": false,
+  "minimality": {
+    "kind": "not_model",
+    "violatedRules": [
+      {
+        "id": "R4",
+        "line": 5,
+        "head": "dispatch",
+        "premises": [
+          "release"
+        ]
+      }
+    ]
+  },
+  "closure": [
+    "dispatch",
+    "logged",
+    "release"
+  ],
+  "rules": [
+    {
+      "id": "F1",
+      "line": 2,
+      "source": "logged.",
+      "head": "logged",
+      "pos": [],
+      "neg": [],
+      "blockedBy": []
+    },
+    {
+      "id": "R2",
+      "line": 3,
+      "source": "release :- logged, not hold.",
+      "head": "release",
+      "pos": [
+        "logged"
+      ],
+      "neg": [
+        "hold"
+      ],
+      "blockedBy": []
+    },
+    {
+      "id": "R3",
+      "line": 4,
+      "source": "hold :- logged, not release.",
+      "head": "hold",
+      "pos": [
+        "logged"
+      ],
+      "neg": [
+        "release"
+      ],
+      "blockedBy": [
+        "release"
+      ]
+    },
+    {
+      "id": "R4",
+      "line": 5,
+      "source": "dispatch :- release.",
+      "head": "dispatch",
+      "pos": [
+        "release"
+      ],
+      "neg": [],
+      "blockedBy": []
+    },
+    {
+      "id": "C5",
+      "line": 6,
+      "source": ":- hold, dispatch.",
+      "head": null,
+      "pos": [
+        "hold",
+        "dispatch"
+      ],
+      "neg": [],
+      "blockedBy": []
+    }
+  ],
+  "rounds": [
+    [
+      {
+        "atom": "logged",
+        "by": [
+          {
+            "id": "F1",
+            "line": 2,
+            "premises": []
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "atom": "release",
+        "by": [
+          {
+            "id": "R2",
+            "line": 3,
+            "premises": [
+              "logged"
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "atom": "dispatch",
+        "by": [
+          {
+            "id": "R4",
+            "line": 5,
+            "premises": [
+              "release"
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "extra": [
+    {
+      "atom": "dispatch",
+      "round": 3,
+      "by": [
+        {
+          "id": "R4",
+          "line": 5,
+          "premises": [
+            "release"
+          ]
+        }
+      ]
+    }
+  ],
+  "unsupported": [],
+  "candidateViolations": [],
+  "closureViolations": []
+}

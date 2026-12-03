@@ -1,0 +1,20 @@
+{
+  "title": "墙角那一格 · Corner Sight",
+  "category": "G",
+  "core_mechanism": "整数交叉乘法比较格边到达时间，同刻按开闭方格约定保留完整阻挡集合，并用独立有理数矩形裁剪复核。",
+  "project_id": "20261202-c42c47b00d5e-P13",
+  "batch_id": "20261202-c42c47b00d5e",
+  "registration": "bf19e9e7",
+  "version": "V3",
+  "status": "研发完成，独立复验通过",
+  "run": "python3 sight.py run examples/gallery.json",
+  "demo": "examples/corner-difference.svg",
+  "review": "reviews/acceptance.md",
+  "initial_review": "reviews/product-initial.md",
+  "summary": "给方格关卡指定射线和擦角规则，沿事件回放解释首个挡墙及预期是否成立。",
+  "verified_code_commit": "1faa0bdfa05c0ae3716a6c4d58d0a1feda1686da",
+  "reviewers": [
+    "/root/systems_review"
+  ],
+  "review_count": 1
+}

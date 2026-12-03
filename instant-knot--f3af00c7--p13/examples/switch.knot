@@ -1,0 +1,5 @@
+# 去掉 seed 的控制值后，lamp 仍有唯一的经典值。
+input seed
+latch = latch OR seed
+lamp = latch OR NOT latch
+mirror = NOT lamp

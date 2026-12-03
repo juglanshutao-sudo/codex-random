@@ -1,0 +1,14 @@
+test_copies_paginate_and_leave_blanks (__main__.ProofTests.test_copies_paginate_and_leave_blanks) ... ok
+test_fit_keeps_input_existing_file_and_concurrent_winner (__main__.ProofTests.test_fit_keeps_input_existing_file_and_concurrent_winner) ... ok
+test_invalid_readings_and_deck (__main__.ProofTests.test_invalid_readings_and_deck) ... ok
+test_nonrigid_warning_and_wrong_profile (__main__.ProofTests.test_nonrigid_warning_and_wrong_profile) ... ok
+test_own_images_keep_orientation_spacing_alpha_and_pairing (__main__.ProofTests.test_own_images_keep_orientation_spacing_alpha_and_pairing) ... ok
+test_render_measure_fit_and_read_corrected_art (__main__.ProofTests.test_render_measure_fit_and_read_corrected_art) ... long: 1016 dpi digital target reads {'A': [2.1936, -1.1603], 'B': [2.1906, -0.2333], 'C': [0.8073, -0.2404], 'D': [0.8109, -1.1674]}; fit [1.5005999999999915, -0.7003500000000145, 0.32055017525711255]; max dot reading error 0.00286 mm, 28 printed border corners 0.00221 mm, fresh verification PDF 0.00302 mm
+short: 1016 dpi digital target reads {'A': [2.1927, -1.1596], 'B': [2.1891, -0.2326], 'C': [0.8064, -0.2397], 'D': [0.8094, -1.1667]}; fit [1.4993999999999943, -0.6996500000000196, 0.32055017525711255]; max dot reading error 0.00286 mm, 28 printed border corners 0.00190 mm, fresh verification PDF 0.00301 mm
+ok
+test_verification_rejected_as_baseline (__main__.ProofTests.test_verification_rejected_as_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.261s
+
+OK

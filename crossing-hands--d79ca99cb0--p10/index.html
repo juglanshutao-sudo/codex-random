@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f4e8"><link rel="icon" href="data:,">
+<title>Crossing Hands · Circular Post</title><link rel="stylesheet" href="style.css">
+</head><body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="letter" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 5l10 8L22 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="parcel" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M8 4.3l9 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="sheet">
+<header><div class="wordmark"><svg viewBox="0 0 54 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M0 9h19M3 15h13M6 21h9M10 27h8"/><circle cx="32" cy="17" r="14"/><circle cx="32" cy="17" r="10"/><path d="m25 17 6 3 9-10"/></g></svg>Circular Post</div><nav><button id="choose">Routes <span id="levelcount"></span> ▾</button><button id="rules" aria-label="Open rules">Rules <b>?</b></button></nav></header>
+<main><div class="intro"><div><div class="rubric">SYNCHRONIZED COURIER PUZZLE</div><h1>Crossing <em>Hands</em></h1></div><p>Program two couriers on one dial. At every crossing, they trade what they carry.</p></div>
+<div class="workspace">
+<section class="instrument" aria-label="Live postal dial"><div class="plate"><div class="platelabel"><span><i></i> ROTARY SORTER</span><span>12 STOPS</span></div>
+<svg id="dial" viewBox="0 0 440 420" role="img" aria-label="Courier positions and delivery marks"></svg>
+<div class="legend"><span class="blue"><b>↻</b> Blue courier</span><span class="red"><b>↺</b> Red courier</span></div></div>
+<div class="readout"><span class="lamp"></span><div><b id="status">At the depot</b><p id="detail" aria-live="polite"></p></div></div>
+</section>
+<section class="dispatch" aria-label="Dispatch desk"><div class="routehead"><span class="rubric" id="routeid"></span><span id="par"></span></div>
+<h2 id="routename"></h2><p id="note"></p>
+<div id="slips"></div>
+<div class="sectionline"><h3>Instruction cards</h3><span id="remaining"></span></div>
+<p class="guide">Tap a card to queue both moves. Each card plays once.</p><div id="deck"></div>
+<div class="sectionline"><h3>Dispatch queue</h3><div class="queue-tools"><button id="inspect">Trace &amp; branch</button><button id="undo">↶ Undo</button></div></div><div id="queue"></div>
+<div class="actions"><button id="run"></button><button id="action2" hidden></button></div>
+<p id="storemsg" role="status"></p>
+</section></div>
+<section id="logwrap" hidden><div class="sectionline"><h3>Dispatch record</h3><span id="logcount"></span></div><ol id="log"></ol></section>
+</main><footer><span>CIRCULAR POST</span><span id="bestcount"></span></footer>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><button id="close" aria-label="Close dialog">×</button><div id="modalbody"></div></dialog>
+<script src="engine.js"></script><script src="levels.js"></script><script src="score.js"></script><script src="workbench.js"></script><script src="ui.js"></script></body></html>

@@ -1,0 +1,25 @@
+{
+  "show": "The Last Ferry",
+  "revision": "Dress 02",
+  "places": ["Port wing", "Starboard wing", "Crossover"],
+  "links": [
+    ["Port wing", "Starboard wing", 10],
+    ["Starboard wing", "Port wing", 16],
+    ["Port wing", "Crossover", 18],
+    ["Crossover", "Starboard wing", 17],
+    ["Starboard wing", "Crossover", 20],
+    ["Crossover", "Port wing", 15]
+  ],
+  "actors": ["Mira", "Leon", "Ivo"],
+  "pieces": {
+    "linen coat": {"rack": "Port wing"},
+    "harbour badge": {"rack": "Port wing"},
+    "deck uniform": {"rack": "Starboard wing"},
+    "yellow slicker": {"rack": "Starboard wing"},
+    "mail satchel": {"rack": "Starboard wing"},
+    "night coat": {"rack": "Starboard wing"},
+    "wool shawl": {"rack": "Port wing"},
+    "blue dress": {"rack": "Starboard wing"},
+    "ticket vest": {"rack": "Port wing"}
+  }
+}

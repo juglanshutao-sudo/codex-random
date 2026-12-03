@@ -1,0 +1,61 @@
+from pathlib import Path
+import csv,hashlib,io,json,subprocess,sys,tempfile,zipfile
+from decimal import Decimal as D
+src=Path(sys.argv[1]).resolve(); t=Path(tempfile.mkdtemp());entry=src/'seam.py'
+def cli(*args,rc=0):
+ p=subprocess.run([sys.executable,'-B',str(entry),*map(str,args)],capture_output=True,text=True)
+ print('run',args[0],*[Path(str(x)).name for x in args[1:]],'exit',p.returncode);assert p.returncode==rc,(p.stdout,p.stderr);return p.stdout
+plan=json.loads((src/'examples/plan.json').read_text())
+plan['batch']='EXTERNAL-7';plan['limits']={'calculated_overlap':{'min':'0','unit':'mm'},'optical_overlap':{'min':'10','unit':'mil'}}
+plan['end_plate']={'value':'10','unit':'mil','source':'foil77'}
+p=t/'field.json';p.write_text(json.dumps(plan))
+rows=list(csv.DictReader(io.StringIO(cli('template',p))))
+for r in rows:
+ r['instrument']='sensor-'+r['angle']
+ r['value'],r['unit']={'body_hook':('2','mm'),'cover_hook':('80','mil'),'width':('0.15','in'),'thickness':('1','mm'),'tightness':('85','%'),'optical_overlap':('10','mil')}[r['field']]
+ if r['angle']=='300' and r['field']=='width':r['value']='0.14'
+ if r['angle']=='225' and r['field']=='optical_overlap':r['value']='0.254';r['unit']='mm'
+def write(name,rows):
+ f=t/(name+'.csv')
+ with f.open('w',newline='',encoding='utf-8-sig') as s:
+  w=csv.DictWriter(s,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+ return f
+def bundle(tag,rows,rc):
+ raw=write(tag,rows);z=t/(tag+'.zip');out=cli('inspect',p,raw,'--export',z,rc=rc)
+ with zipfile.ZipFile(z) as a:
+  j=json.loads(a.read('report.json')); m=list(csv.DictReader(io.StringIO(a.read('sample_minima.csv').decode())))
+  assert a.read('plan.json')==p.read_bytes() and a.read('original.csv')==raw.read_bytes() and a.read('worksheet.txt').decode()==out
+  for line in a.read('inputs.sha256').decode().splitlines():
+   digest,name=line.split();assert digest==hashlib.sha256(a.read(name)).hexdigest()
+  un=t/(tag+'-unpack');un.mkdir();a.extractall(un)
+ z2=t/(tag+'-reopen.zip'); cli('inspect',un/'plan.json',un/'original.csv','--export',z2,rc=rc); assert z.read_bytes()==z2.read_bytes()
+ return j,m
+def edits(field,angle,**fields):
+ return [dict(r,**fields) if r['field']==field and r['angle']==angle else dict(r) for r in rows]
+j,m=bundle('complete',rows,0)
+a,b=j['sample_minima']
+want=D('2')+D('80')*D('.0254')+D('10')*D('.0254')-D('.15')*D('25.4')
+assert D(a['calculated_min_mm'])==want and a['optical_min_mm']=='' and '60°' in a['minimum_sources'] and '180°' in a['minimum_sources'] and '300°' not in a['minimum_sources'] and 'foil77' in a['minimum_sources']
+assert D(b['optical_min_mm'])==D('.254') and b['calculated_min_mm']=='' and '45°' in b['minimum_sources'] and '225°' in b['minimum_sources'] and not j['issues']
+print('ties and inclusive spec',want,b['optical_min_mm'],a['minimum_sources'],b['minimum_sources'])
+r1=edits('optical_overlap','45',value='0');r1=[r for r in r1 if not (r['field']=='optical_overlap' and r['angle']=='225')];r1.append(dict(r1[0],can='xy'))
+j,m=bundle('partial',r1,1); b=j['sample_minima'][1]
+assert b['optical_min_mm']=='0' and b['overlap_coverage']=='partial' and b['overlap_count']==1 and b['complete_marks']==1 and {i['kind'] for i in j['issues']}=={'LIMIT','UNASSIGNED','MISSING'}
+j,m=bundle('duplicates',rows+[dict(r) for r in rows if r['field']=='optical_overlap'],1)
+assert j['sample_minima'][1]['overlap_coverage']=='missing' and len([x for x in j['issues'] if x['kind']=='DUPLICATE'])==2
+print('zero, missing, duplicates, wrong can and ZIP re-open verified')
+j,m=bundle('negative',edits('width','60',value='0.2'),1)
+print('derived negative mm, JSON',repr(j['sample_minima'][0]['calculated_min_mm']),'CSV',repr(m[0]['calculated_min_mm']))
+with zipfile.ZipFile(t/'negative.zip') as bundlezip:
+ point=next(r for r in csv.DictReader(io.StringIO(bundlezip.read('points.csv').decode())) if r['angle']=='60')
+ print('point CSV negative mm',repr(point['calculated_mm']))
+ assert D(point['calculated_mm'])==D('-0.794') and D(m[0]['calculated_min_mm'])==D(j['sample_minima'][0]['calculated_min_mm'])
+checked=edits('tightness','45',instrument='@operator77')
+for r in checked:
+ if r['angle']=='225' and r['field']=='thickness':r['value']='-1'
+j,m=bundle('textfields',checked,1)
+with zipfile.ZipFile(t/'textfields.zip') as z:
+ readings=list(csv.DictReader(io.StringIO(z.read('readings.csv').decode())))
+ assert any(r['instrument']=="'@operator77" for r in readings) and any(r['value']=="'-1" for r in readings)
+ assert any(r['instrument']=='@operator77' for r in j['readings']) and any(r['value']=='-1' for r in j['readings'])
+print('both signed numeric columns, independent parse, original bytes, protected CSV text fields verified')

@@ -1,0 +1,19 @@
+[1] "fr-ud-test_00002"  match  line 1
+text  "On pourra toujours parler à propos d'Averroès de \"décentrement du Sujet\"."
+line	id	char [a,b)	byte [a,b)	form	member IDs
+3	1	[0,2)	[0,2)	"On"	—
+4	2	[3,9)	[3,9)	"pourra"	—
+5	3	[10,18)	[10,18)	"toujours"	—
+6	4	[19,25)	[19,25)	"parler"	—
+7	5	[26,27)	[26,28)	"à"	—
+8	6	[28,34)	[29,35)	"propos"	—
+9	7	[35,37)	[36,38)	"d'"	—
+10	8	[37,45)	[38,47)	"Averroès"	—
+11	9	[46,48)	[48,50)	"de"	—
+12	10	[49,50)	[51,52)	"\""	—
+13	11	[50,62)	[52,65)	"décentrement"	—
+14	12-13	[63,65)	[66,68)	"du"	12,13
+17	14	[66,71)	[69,74)	"Sujet"	—
+18	15	[71,72)	[74,75)	"\""	—
+19	16	[72,73)	[75,76)	"."	—
+

@@ -1,0 +1,33 @@
+回放吻合 · 已重新执行嵌入的输入并核对完整结果
+
+make-caption(Vessel, Medium)   优先序 object > medium
+
+候选  距离依声明顺序；排序键依参数优先序，数值越小越具体
+  typeset (CollectionObject, Medium)  [1, 0]  排序键 [1, 0]
+  proof (Vessel, Paper)  [0, None]  medium: Medium is not a subtype of Paper
+  check-metadata (CollectionObject, Medium)  [1, 0]  排序键 [1, 0]
+  check-mark (Vessel, Paper)  [0, None]  medium: Medium is not a subtype of Paper
+  paper-caption (CollectionObject, Paper)  [1, None]  medium: Medium is not a subtype of Paper
+  vessel-caption (Vessel, Medium)  [0, 0]  排序键 [0, 0]
+  audio-caption (CollectionObject, Audio)  [1, None]  medium: Medium is not a subtype of Audio
+  log-print (Vessel, Paper)  [0, None]  medium: Medium is not a subtype of Paper
+  archive (CollectionObject, Medium)  [1, 0]  排序键 [1, 0]
+
+各组次序  after 已按执行方向排列
+  around  typeset
+  before  check-metadata
+  primary vessel-caption
+  after   archive
+
+实际轨迹
+  1 enter  typeset
+  2 record typeset  "开始排版"
+  3 next   typeset
+  4   enter  check-metadata
+  5   record check-metadata  "检查通用字段"
+  6   return check-metadata  "checked"
+  7   enter  vessel-caption
+  8   record vessel-caption  "加入器物信息"
+  9   next   vessel-caption
+
+错误 no-next-method  vessel-caption: reached the last applicable primary

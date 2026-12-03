@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "title": "收到请求后、持久投票前宕机",
+  "tx": "R57",
+  "participants": [
+    "A",
+    "B"
+  ],
+  "events": [
+    "request B",
+    "deliver C B PREPARE",
+    "crash B",
+    "restart B",
+    "ballot B",
+    "deliver B C NO",
+    "decide",
+    "tell A",
+    "deliver C A ABORT",
+    "apply A",
+    "tell B",
+    "deliver C B ABORT"
+  ]
+}

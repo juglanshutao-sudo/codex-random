@@ -1,0 +1,12 @@
+$ python -B mirror.py analyze examples/mixed.csv
+Original E before C at each tick. NR = median not reached.
+n: 4
+observed_median_midpoint: 1
+observed_lower: 1
+corrected_median: 1
+flipped_median: NR
+time,risk,events,censored,censor_risk,event_survival,corrected,flipped,observed_tail
+1,4,2,1,2,1/2,1/2,3/4,1/4
+2,1,1,0,0,0,1/2,3/4,0
+
+Exit: 0

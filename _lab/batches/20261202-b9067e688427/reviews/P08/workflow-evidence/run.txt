@@ -1,0 +1,48 @@
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json demo 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json import examples/published.json 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json history summer-baguettes 
+exit 0 
+reported readings {'actual': 78, 'flour': 73, 'id': 'reported-summer-baguettes', 'note': 'https://www.kingarthurbaking.com/blog/2018/08/27/determining-the-friction-factor-in-baking', 'preferment': 76, 'room': 73, 'unit': 'F', 'water': 67, 'factor_delta': 23.0}
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json plan summer-baguettes --unit F --room 73 --flour 73 --preferment 76 --target 77 --available 60 70 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json plan summer-baguettes --unit F --room 73 --flour 73 --target 77 
+exit 2 {"error": "该工艺需要 种温 (preferment)"}
+{'error': '该工艺需要 种温 (preferment)'}
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json profile shift --mode straight --recipe White --mixer Spiral --schedule slow7 --load 900g 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json record shift r1 --on 2026-12-01 --unit F --room 74 --flour 72 --water 58 --actual 76 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json plan shift --unit C --room 23.333333333333 --flour 22.222222222222 --target 24.444444444444 --available 15 20 
+exit 0 
+Cross-unit plan 14.44444444 13.33333333 {'range': [15.0, 20.0], 'median_status': 'below', 'envelope_fits': False}
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json export 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/restored.sqlite --json import /tmp/b906-reviewer-aTR0H3/evidence-P08/backup.json 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/restored.sqlite --json export 
+exit 0 
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite plan summer-baguettes --unit F --room 90 --flour 90 --preferment 90 --target 77 
+exit 0 
+下一锅用水单   夏季法棍 · poolish
+summer-baguettes  /  预发酵种 · 四因素  /  作者报告的试拌
+该锅型号未注明 · 该锅速度与时长未注明 · 该锅面量未注明
+
+建议用水   15 °F
+历史因子对应水温   15 °F – 15 °F
+目标出缸   77 °F  |  室温 90 °F  粉温 90 °F  种温 90 °F
+
+工艺记录   1 锅  |  因子中位数 23 Δ°F
+因子范围   23 Δ°F – 23 Δ°F
+  reported-summer-baguettes   23 Δ°F
+仅一锅可参考，尚无批间变化可估。
+外推   室温超出该工艺历史范围 73 °F – 73 °F
+外推   粉温超出该工艺历史范围 73 °F – 73 °F
+外推   种温超出该工艺历史范围 76 °F – 76 °F
+外推   目标出缸超出该工艺历史范围 78 °F – 78 °F
+外推   建议用水超出该工艺历史范围 67 °F – 67 °F
+
+$ mixwater.py --book /tmp/b906-reviewer-aTR0H3/evidence-P08/real.sqlite --json plan summer-baguettes --unit F --room 90 --flour 90 --preferment 90 --target 77 
+exit 0 
+Machine ticket: ['profile', 'unit', 'conditions', 'sample_count', 'factors', 'factor_median_delta', 'factor_range_delta', 'water', 'water_range', 'observed', 'extrapolated', 'availability']

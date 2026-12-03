@@ -1,0 +1,1670 @@
+{
+  "python": "3.12.14",
+  "implementation": "CPython",
+  "float_mantissa_bits": 53,
+  "cases": [
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.0,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 1.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-right-0.0",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 1.1479529916294324e-101,
+        "rounded_error": 1.1102230246251565e-16,
+        "distance_error": 0.0,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 0.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.25,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 1.3333333333333333,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-right-0.25",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 1.5635411582960285e-76,
+        "rounded_error": 8.518371193607285e-13,
+        "distance_error": 7.401486830834377e-17,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 3836.3333333333335
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 10,
+          "false_at_first_stop": true
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-right-0.5",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 4.791561314706162e-51,
+        "rounded_error": 1.5157774591045836e-08,
+        "distance_error": 0.0,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 34132274.0
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.75,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 4.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-right-0.75",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 1.9578684970561558e-25,
+        "rounded_error": 0.0003512760628248124,
+        "distance_error": 0.0,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 395501686410.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 6,
+          "false_at_first_stop": true
+        }
+      },
+      "id": "alpha-right-0.9",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 7.514315244362463e-10,
+        "rounded_error": 0.23890099626437022,
+        "distance_error": 7.514793232132888e-10,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 317907610.87456304
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "alpha-right-0.99",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 9.718269559336811,
+        "rounded_error": 68.84387132455049,
+        "distance_error": 9.718273305352835,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 7.083961230708671
+      }
+    },
+    {
+      "case": {
+        "family": "left-power",
+        "alpha": 0.0,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 1.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-left-0.0",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 1.1479529916294324e-101,
+        "rounded_error": 1.1102230246251565e-16,
+        "distance_error": 0.0,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 0.5
+      }
+    },
+    {
+      "case": {
+        "family": "left-power",
+        "alpha": 0.25,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 1.3333333333333333,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-left-0.25",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 1.5635411582960285e-76,
+        "rounded_error": 7.401486830834377e-17,
+        "distance_error": 7.401486830834377e-17,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 0.3333333333333333
+      }
+    },
+    {
+      "case": {
+        "family": "left-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-left-0.5",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 4.791561314706162e-51,
+        "rounded_error": 2.220446049250313e-16,
+        "distance_error": 0.0,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 0.5
+      }
+    },
+    {
+      "case": {
+        "family": "left-power",
+        "alpha": 0.75,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 4.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "alpha-left-0.75",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 1.9578684970561558e-25,
+        "rounded_error": 4.440892098500626e-16,
+        "distance_error": 0.0,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 0.5
+      }
+    },
+    {
+      "case": {
+        "family": "left-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 6,
+          "false_at_first_stop": true
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 6,
+          "false_at_first_stop": true
+        }
+      },
+      "id": "alpha-left-0.9",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 7.514315244362463e-10,
+        "rounded_error": 7.514793232132888e-10,
+        "distance_error": 7.514793232132888e-10,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 1.0
+      }
+    },
+    {
+      "case": {
+        "family": "left-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "alpha-left-0.99",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 9.718269559336811,
+        "rounded_error": 9.718273305352835,
+        "distance_error": 9.718273305352835,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 1.0
+      }
+    },
+    {
+      "case": {
+        "family": "constant",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 9,
+        "budget": 5000,
+        "tol": 1e-10
+      },
+      "reference": 1.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "control-constant",
+      "last_common": {
+        "level": 8,
+        "step": 0.0048828125,
+        "tail_mass": 1.1479529916294324e-101,
+        "rounded_error": 1.1102230246251565e-16,
+        "distance_error": 0.0,
+        "rounded": 375,
+        "gain_with_ulp_floor": 0.5
+      }
+    },
+    {
+      "case": {
+        "family": "polynomial",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 9,
+        "budget": 5000,
+        "tol": 1e-10
+      },
+      "reference": 0.16666666666666666,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 3,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 3,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "control-polynomial",
+      "last_common": {
+        "level": 8,
+        "step": 0.0048828125,
+        "tail_mass": 3.2944901774774093e-203,
+        "rounded_error": 9.25185853854297e-18,
+        "distance_error": 9.25185853854297e-18,
+        "rounded": 375,
+        "gain_with_ulp_floor": 0.3333333333333333
+      }
+    },
+    {
+      "case": {
+        "family": "left-log",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 9,
+        "budget": 5000,
+        "tol": 1e-10
+      },
+      "reference": 1.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 3,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 3,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "control-left-log",
+      "last_common": {
+        "level": 8,
+        "step": 0.0048828125,
+        "tail_mass": 1.3437723123056988e-99,
+        "rounded_error": 0.0,
+        "distance_error": 0.0,
+        "rounded": 375,
+        "gain_with_ulp_floor": 0.0
+      }
+    },
+    {
+      "case": {
+        "family": "right-log",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 9,
+        "budget": 5000,
+        "tol": 1e-10
+      },
+      "reference": 1.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 3,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 9,
+          "first_target": 3,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "control-right-log",
+      "last_common": {
+        "level": 8,
+        "step": 0.0048828125,
+        "tail_mass": 1.3437723123056988e-99,
+        "rounded_error": 2.3314683517128287e-15,
+        "distance_error": 0.0,
+        "rounded": 375,
+        "gain_with_ulp_floor": 10.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 2,
+        "initial": 4,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.5-2",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 0.006722864453890445,
+        "rounded_error": 0.006723869456989107,
+        "distance_error": 0.0067238694569882185,
+        "rounded": 0,
+        "gain_with_ulp_floor": 1.0000000000001321
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 3,
+        "initial": 6,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.5-3",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 2.930584134638765e-07,
+        "rounded_error": 2.933570026897314e-07,
+        "distance_error": 2.934076739347091e-07,
+        "rounded": 0,
+        "gain_with_ulp_floor": 0.9998273008871984
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 4,
+        "initial": 8,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": 1,
+          "unresolved_levels": [],
+          "first_delta_stop": 2,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "tail-0.5-4",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 4.832491898616866e-19,
+        "rounded_error": 1.5454886481691688e-08,
+        "distance_error": 0.0,
+        "rounded": 106,
+        "gain_with_ulp_floor": 34801310.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5,
+        "initial": 10,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": 1,
+          "unresolved_levels": [],
+          "first_delta_stop": 2,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "tail-0.5-5",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 4.791561314706162e-51,
+        "rounded_error": 1.5454886481691688e-08,
+        "distance_error": 0.0,
+        "rounded": 234,
+        "gain_with_ulp_floor": 34801310.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 6,
+        "initial": 12,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": 1,
+          "unresolved_levels": [],
+          "first_delta_stop": 2,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "tail-0.5-6",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 4.951068195164738e-138,
+        "rounded_error": 1.5454886481691688e-08,
+        "distance_error": 0.0,
+        "rounded": 362,
+        "gain_with_ulp_floor": 34801310.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 2,
+        "initial": 4,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.9-2",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 3.2000796005997034,
+        "rounded_error": 3.200083796950335,
+        "distance_error": 3.2000837969502673,
+        "rounded": 0,
+        "gain_with_ulp_floor": 1.000000000000021
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 3,
+        "initial": 6,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.9-3",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 0.4297192739992686,
+        "rounded_error": 0.42971204378069006,
+        "distance_error": 0.42973425986024205,
+        "rounded": 0,
+        "gain_with_ulp_floor": 0.9999483027497988
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 4,
+        "initial": 8,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.9-4",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 0.0018907243953819111,
+        "rounded_error": 0.24002655491917801,
+        "distance_error": 0.0018913497322405881,
+        "rounded": 106,
+        "gain_with_ulp_floor": 126.90754693730307
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5,
+        "initial": 10,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 4,
+          "false_at_first_stop": true
+        }
+      },
+      "id": "tail-0.9-5",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 7.514315244362463e-10,
+        "rounded_error": 0.24002655491917801,
+        "distance_error": 7.534191048819139e-10,
+        "rounded": 234,
+        "gain_with_ulp_floor": 318583048.08556485
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.9,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 6,
+        "initial": 12,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 10.000000000000002,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": 1,
+          "unresolved_levels": [],
+          "first_delta_stop": 2,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "tail-0.9-6",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 3.011159652410384e-27,
+        "rounded_error": 0.24002655491917801,
+        "distance_error": 4.440892098500631e-16,
+        "rounded": 362,
+        "gain_with_ulp_floor": 135122937911629.25
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 2,
+        "initial": 4,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.99-2",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 89.23104520513402,
+        "rounded_error": 89.23099983342216,
+        "distance_error": 89.23099983342199,
+        "rounded": 0,
+        "gain_with_ulp_floor": 1.000000000000002
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 3,
+        "initial": 6,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.99-3",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 72.99926431513653,
+        "rounded_error": 72.998778195625,
+        "distance_error": 72.99918460404743,
+        "rounded": 0,
+        "gain_with_ulp_floor": 0.9999944326991508
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 4,
+        "initial": 8,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.99-4",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 42.429002607088776,
+        "rounded_error": 68.8754848012951,
+        "distance_error": 42.42897642483368,
+        "rounded": 106,
+        "gain_with_ulp_floor": 1.623312429497646
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5,
+        "initial": 10,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.99-5",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 9.718269559336811,
+        "rounded_error": 68.8754848012951,
+        "distance_error": 9.718422996681536,
+        "rounded": 234,
+        "gain_with_ulp_floor": 7.087105060647536
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.99,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 6,
+        "initial": 12,
+        "levels": 7,
+        "budget": 2000,
+        "tol": 1e-10
+      },
+      "reference": 99.99999999999991,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 7,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "tail-0.99-6",
+      "last_common": {
+        "level": 6,
+        "step": 0.0078125,
+        "tail_mass": 0.17695929452692646,
+        "rounded_error": 68.8754848012951,
+        "distance_error": 0.1769897357379584,
+        "rounded": 362,
+        "gain_with_ulp_floor": 389.14959963140734
+      }
+    },
+    {
+      "case": {
+        "family": "peak",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 0.01
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-08
+      },
+      "reference": 3.101528230874509,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 9,
+          "unresolved_levels": [],
+          "first_delta_stop": 10,
+          "false_at_first_stop": false
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": 9,
+          "unresolved_levels": [],
+          "first_delta_stop": 10,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "peak-0.01",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 4.614013611327989e-103,
+        "rounded_error": 8.511172682719725e-16,
+        "distance_error": 4.0702805842190987e-16,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 1.916545706119125
+      }
+    },
+    {
+      "case": {
+        "family": "peak",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-05
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-08
+      },
+      "reference": 3.1415525837790685,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "peak-1e-05",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 4.61588176857942e-106,
+        "rounded_error": 2.8916093216313223,
+        "distance_error": 2.8916093216313223,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 1.0
+      }
+    },
+    {
+      "case": {
+        "family": "peak",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 11,
+        "budget": 8193,
+        "tol": 1e-08
+      },
+      "reference": 3.141592653585786,
+      "status": {
+        "rounded": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 1,
+          "false_at_first_stop": true
+        },
+        "distance": {
+          "ended": "levels",
+          "levels_completed": 11,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": 1,
+          "false_at_first_stop": true
+        }
+      },
+      "id": "peak-1e-12",
+      "last_common": {
+        "level": 10,
+        "step": 0.001220703125,
+        "tail_mass": 4.615881770448341e-113,
+        "rounded_error": 3.141592628544022,
+        "distance_error": 3.141592628544022,
+        "rounded": 1497,
+        "gain_with_ulp_floor": 1.0
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 12,
+        "budget": 8,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "budget",
+          "levels_completed": 1,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "budget",
+          "levels_completed": 0,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "budget-8"
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 12,
+        "budget": 33,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "budget",
+          "levels_completed": 3,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "budget",
+          "levels_completed": 3,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        }
+      },
+      "id": "budget-33",
+      "last_common": {
+        "level": 2,
+        "step": 0.3125,
+        "tail_mass": 4.791561314706162e-51,
+        "rounded_error": 4.745917436821401e-09,
+        "distance_error": 5.645262035613996e-12,
+        "rounded": 6,
+        "gain_with_ulp_floor": 840.6903713027061
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 12,
+        "budget": 257,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "budget",
+          "levels_completed": 6,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "budget",
+          "levels_completed": 6,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "budget-257",
+      "last_common": {
+        "level": 5,
+        "step": 0.0390625,
+        "tail_mass": 4.791561314706162e-51,
+        "rounded_error": 1.3550828681374583e-08,
+        "distance_error": 2.220446049250313e-16,
+        "rounded": 47,
+        "gain_with_ulp_floor": 30513753.5
+      }
+    },
+    {
+      "case": {
+        "family": "right-power",
+        "alpha": 0.5,
+        "center": 0.47913,
+        "width": 1e-12
+      },
+      "grid": {
+        "cutoff": 5.0,
+        "initial": 4,
+        "levels": 12,
+        "budget": 2049,
+        "tol": 1e-10
+      },
+      "reference": 2.0,
+      "status": {
+        "rounded": {
+          "ended": "budget",
+          "levels_completed": 9,
+          "first_target": null,
+          "unresolved_levels": [],
+          "first_delta_stop": null,
+          "false_at_first_stop": null
+        },
+        "distance": {
+          "ended": "budget",
+          "levels_completed": 9,
+          "first_target": 2,
+          "unresolved_levels": [],
+          "first_delta_stop": 3,
+          "false_at_first_stop": false
+        }
+      },
+      "id": "budget-2049",
+      "last_common": {
+        "level": 8,
+        "step": 0.0048828125,
+        "tail_mass": 4.791561314706162e-51,
+        "rounded_error": 1.5395015928731937e-08,
+        "distance_error": 0.0,
+        "rounded": 375,
+        "gain_with_ulp_floor": 34666494.0
+      }
+    }
+  ]
+}

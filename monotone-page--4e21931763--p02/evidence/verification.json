@@ -1,0 +1,36 @@
+{
+  "rs3": {
+    "maximin_reference_rounds": 2,
+    "states": 8,
+    "complete_histories_checked": 16
+  },
+  "klarner5": {
+    "maximin_reference_rounds": 3,
+    "states": 32,
+    "complete_histories_checked": 125
+  },
+  "linear7": {
+    "maximin_reference_rounds": 3,
+    "states": 128
+  },
+  "extended9": {
+    "maximin_reference_rounds": 4,
+    "states": 512
+  },
+  "review-tie3": {
+    "maximin_reference_rounds": 1,
+    "states": 8
+  },
+  "extra4": {
+    "maximin_reference_rounds": 1,
+    "states": 16
+  },
+  "two_cells_four_symbols": {
+    "surjective_tables": 24,
+    "best_guarantee": 1
+  },
+  "policy_certificates": {
+    "examples": 2,
+    "paired_replays": 4
+  }
+}

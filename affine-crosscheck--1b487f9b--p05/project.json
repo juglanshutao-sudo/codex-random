@@ -1,0 +1,21 @@
+{
+  "title": "双坐标体素尺",
+  "category": "C",
+  "core_mechanism": "从四元数、体素尺度与 qfac 重建 qform，对比 sform 的基向量、手性和八角点距离，区分未知坐标系",
+  "project_id": "20261202-1b487f9b-P05",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "P05",
+  "keywords": [
+    "NIfTI-1",
+    "qform",
+    "sform",
+    "四元数",
+    "影像归档"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V4",
+  "run": "python3 crosscheck.py samples/shear-and-shift.nii --voxel 3 2 1",
+  "demo": "evidence/V3-demo.txt",
+  "review": "reviews/README.md",
+  "validated_source_commit": "0e735e4a3af8b718176394c521abe4b0eb519ce7"
+}

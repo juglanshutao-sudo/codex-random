@@ -1,0 +1,82 @@
+{
+  "first_route_divergence": {
+    "kind": "branch",
+    "left": {
+      "offset": 13,
+      "source": "2574",
+      "op": "t",
+      "before": [
+        1
+      ],
+      "after": [],
+      "emitted": "",
+      "next": 15,
+      "output_start": 2,
+      "output_end": 2
+    },
+    "right": {
+      "offset": 13,
+      "source": "2574",
+      "op": "t",
+      "before": [
+        0
+      ],
+      "after": [],
+      "emitted": "",
+      "next": 23,
+      "output_start": 2,
+      "output_end": 2
+    }
+  },
+  "first_output_difference": 3,
+  "left_length": 5,
+  "right_length": 10,
+  "left_producer": {
+    "index": 3,
+    "hex": "37",
+    "instruction": {
+      "offset": 19,
+      "source": "2564",
+      "op": "format",
+      "before": [
+        7
+      ],
+      "after": [],
+      "emitted": "37",
+      "next": 21,
+      "output_start": 3,
+      "output_end": 4
+    },
+    "branch_route": [
+      [
+        13,
+        15
+      ]
+    ]
+  },
+  "right_producer": {
+    "index": 3,
+    "hex": "38",
+    "instruction": {
+      "offset": 49,
+      "source": "33383b353b",
+      "op": "literal",
+      "before": [],
+      "after": [],
+      "emitted": "33383b353b",
+      "next": 54,
+      "output_start": 2,
+      "output_end": 7
+    },
+    "branch_route": [
+      [
+        13,
+        23
+      ],
+      [
+        33,
+        49
+      ]
+    ]
+  }
+}

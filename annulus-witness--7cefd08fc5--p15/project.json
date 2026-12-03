@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-7cefd08fc5-P15",
+  "slot": "P15",
+  "batch_id": "20261202-7cefd08fc5",
+  "title": "圆度见证",
+  "category": "F",
+  "status": "已完成",
+  "version": "V3",
+  "core_mechanism": "为有限圆心域内的最小区域圆度计算上下界，给出点集和可核对的误差证据。",
+  "mechanism_detail": "Minimize the difference between the greatest and least sample-to-center distance. A rectangle branch-and-bound solver combines interval minimum and maximum distance bounds with a feasible center's annular width. It tracks a global lower bound and returns the verified objective gap on convergence or budget exhaustion.",
+  "owner": "/root/p15",
+  "project_path": "annulus-witness--7cefd08fc5--p15",
+  "keywords": [
+    "annulus-witness"
+  ],
+  "review_status": "独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/v3-checked.json",
+  "review": "REVIEW.md",
+  "code_commit": "2dd784b82919b0eda8afcf708a8dcb6a10ac045f"
+}

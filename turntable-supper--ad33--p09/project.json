@@ -1,0 +1,27 @@
+{
+  "project_id": "20261202-ad336fbe1d-P09",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P09",
+  "title": "转到你跟前",
+  "category": "B",
+  "core_mechanism": "在六格内盘分放有限份数的菜并转盘，让固定席位的客人在亮席时取到够得着的菜，九次亮席后核算分餐",
+  "owner": "/root/p09",
+  "path": "turntable-supper--ad33--p09",
+  "version": "V3",
+  "status": "游戏与复盘通过独立复验，真人桌面试玩待验",
+  "run": "python3 -B table.py play river",
+  "demo": "print/supper-a4.pdf",
+  "source_revision": "acd2d26914e53e8347f4378d9e35ca281d20ae7b",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": false,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P09.md",
+  "reviewers": [
+    "art_review"
+  ],
+  "evidence": "print/supper-a4.pdf",
+  "open_validation": [
+    "三位首次玩家的实体装配、九回合试玩与讲述记录为零。目标为至少两人能指出一次转动提前照顾的宾客。两位非创作者代理已分别完成数字实玩。"
+  ],
+  "summary": "转动一张六人圆桌让每位客人吃到心愿菜。失败局可以追到真正失去胜机的一回，再从该处接着玩。"
+}

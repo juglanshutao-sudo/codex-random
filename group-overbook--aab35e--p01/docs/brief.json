@@ -1,0 +1,82 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P01",
+  "slot": "P01",
+  "writer": "/root/p01",
+  "path": "group-overbook--aab35e--p01",
+  "category": "F",
+  "selection": {
+    "slug": "group-overbook",
+    "title": "同团到场与订位上限",
+    "category": "运筹决策",
+    "user": "有固定座席的活动排程者、运筹课程读者",
+    "goal": "保持每人到场率相同，只改变同组到场关联，比较按个人独立与按组建模所得订位上限。",
+    "operation": "修改座席、到场率、组大小、组内相关与空置/超额成本，扫订位数，点一行检查到场分布和期望损失。",
+    "mechanism": "组独立，组内共享 beta 到场率，积分得到 beta-binomial 概率向量；跨组卷积，最后一组按订位余数计，穷举整数订位上限。ρ=0独立二项，ρ=1组全到或全缺。",
+    "inputs": "单场定额C、候选订位区间、p、ρ、组大小g及两种损失；允许显式提供各组大小。",
+    "outputs": "最佳订位数及全部并列解、各方案空席/溢出概率和期望数量、误设独立的期望额外成本、可复算逐行CSV。",
+    "hard_parts": [
+      "最后一组变化使相邻订位状态的支持集变化，需保持边际和分布归一。",
+      "分清超额概率、期望超额人数、总损失，不能把某一个最优上限误用到三个目标。"
+    ],
+    "uncertainty": "低相关、低拒绝代价、目标函数接近平坦时策略可能相同。",
+    "hypothesis": "40席、p=.84、g=5、成本1:5、ρ=.25和.85时，按组最优上限低于按独立模型的上限。",
+    "baseline": "各人独立二项模型选择上限；同时报告恰好订满的绝对基线。在相同真实团体分布下计分。",
+    "variables": "团大小1/2/5/8、ρ=0/.05/.25/.5/.85、成本比1:1/1:5、p，按同一C比较。",
+    "falsifier": "预设两条件有一项算出的最小最优订位数未严格降低，则主假设失败。g=1、ρ=0必须与二项参照一致；并列最优就公布完整集合。",
+    "conditions": "受理顺序固定，需求足够，按个人给席，多个活动/组之间独立。组尾可接受部分人数。合成实验仅说明指定模型。",
+    "value": "把关联导致的尾部变宽落实到可解释的座席取舍及错用独立假设的成本。",
+    "spike": "一次独立的 SciPy betabinom + numpy.convolve 枚举，C=40，p=.84，g=5，成本1:5，订位34..60。ρ=0,.05,.25,.50,.85最优订位数45,44,43,43,41；对应最低期望损失3.4663,3.7588,4.6203,5.4578,6.3772。",
+    "neighbors": [
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/stockout-lens--6e2fc8--p02/README.md",
+        "difference": "从删失销量恢复需求分位数，本项由已知团体到场模型精确决定订位上限。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/freight-lots--bcb7c28963--p02/README.md",
+        "difference": "原作在门店间进行固定启动费转运；本项无库存网络与运输操作。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/rare-count--7e91ac--p04/README.md",
+        "difference": "独立且异质的个体事件尾概率；本项固定同一边际，改变组内相关并重选最优整数决策。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Coughlan，Airline Overbooking in the Multi-Class Case",
+        "url": "https://mural.maynoothuniversity.ie/id/eprint/6586/1/JC-Airline-Overbooking.pdf",
+        "scope": "模型假设、授权人数与拒载补偿项",
+        "capability": "说明座位授权、未到与超订成本如何进入模型。",
+        "gap": "多舱等与机舱收益目标有额外机制，本项用单场固定成本对比相关性。"
+      },
+      {
+        "title": "SciPy betabinom",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.betabinom.html",
+        "scope": "PMF 公式与参数",
+        "capability": "给出单组 beta-binomial PMF，能作独立数值参照。",
+        "gap": "单组概率函数未给跨组组合或决策损失。"
+      },
+      {
+        "title": "GAO-20-191",
+        "url": "https://www.gao.gov/assets/gao-20-191.pdf",
+        "scope": "第8页前后，超额订位、未到和拒载机制",
+        "capability": "说明业界利用历史到场因素并防止因未到导致空席。",
+        "gap": "实务背景不提供本实验ρ、成本和政策收益的外部验证。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/stockout-lens--6e2fc8--p02/README.md",
+      "difference": "从删失销量恢复需求分位数，本项由已知团体到场模型精确决定订位上限。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/freight-lots--bcb7c28963--p02/README.md",
+      "difference": "原作在门店间进行固定启动费转运；本项无库存网络与运输操作。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/rare-count--7e91ac--p04/README.md",
+      "difference": "独立且异质的个体事件尾概率；本项固定同一边际，改变组内相关并重选最优整数决策。"
+    }
+  ]
+}

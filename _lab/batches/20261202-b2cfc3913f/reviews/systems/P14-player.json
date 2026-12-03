@@ -1,0 +1,14 @@
+{
+  "ffplay_test": "SDL_AUDIODRIVER=dummy ffplay -nodisp -autoexit -stats -v info examples/faultline/duet.wav",
+  "exit": 0,
+  "last_logged_playhead_seconds": 17.23,
+  "audio_device": "SDL dummy (no hardware output)",
+  "midi_player": {
+    "player": "libfluidsynth",
+    "soundfont": "TimGM6mb.sf2",
+    "frames_rendered": 434176,
+    "rate": 22050,
+    "peak": 2119,
+    "player_status": "done"
+  }
+}

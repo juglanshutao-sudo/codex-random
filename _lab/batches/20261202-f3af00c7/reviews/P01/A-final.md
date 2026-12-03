@@ -1,0 +1,11 @@
+# P01 final independent review
+
+2026-12-03 UTC. Original reviewer A, `/root/review_a`, independent problem, prior-work and inference-scope review. I extracted this project from immutable commit `c381cbe031ff7be922a52cc5c35f2910707b4caf` using `python -B /tmp/f3-freeze.py c381cbe0 P01`. New outputs went to temporary paths. The commands below ran from the extracted project directory.
+
+**PASS.** The teaching workflow can now identify the specific contributing interactions, and its reported budget accounts for all observed rows. My V1 attribution and NIST source-comparison findings are closed.
+
+I ran `python -B study.py --out /tmp/f3-a-final-reg01`, `python -B followup.py --out /tmp/f3-a-final-f01`, `python -B foldover.py examples/nist-seven.json -o /tmp/f3-a-final-nist.json` and `python -B -m unittest -q`. The registered raw and summary CSV, every follow-up file and the NIST result matched the archive byte-for-byte. Output included 2,976 trials, 48 summaries and 35 rank checks. All 12 tests passed.
+
+I read the raw CSV loader, response-only fitter and follow-up generator, then built independent intercept, main and pair-product matrices from each exported sheet. I used NumPy SVD rank, deleted each target column to check estimability, and used numpy.linalg.lstsq to recover all estimable targets. Every one of the 15 stage records agreed. The 16-run mixed-prefix design has rank 14 and gives A=0, BD=2, CE=−0.5. The other 16-run mixed layout has higher rank 15 and identifies BD alone among these three. Original plus complete A and B blocks identifies all three at rank 16 using 24 runs. The NIST seven-factor result has rank 15 and separates D and its six two-factor interactions. The README explains the source's X5 heading discrepancy and relates the target-specific score to existing work on optimal foldovers.
+
+PREREG.md retained SHA-256 c964f9c60e9f1b0e1c6fed3d7f57a7b85576e2961365900cae002e03b0983cda from V1. The mixed and 24-run schedules are explicitly post-review teaching examples. Their rank/attribution claims apply to the stated two-factor working model with synthetic responses. The text keeps claims about physical effect attribution, higher-order effects and minimum-run optimality within that boundary. No open role-A finding.

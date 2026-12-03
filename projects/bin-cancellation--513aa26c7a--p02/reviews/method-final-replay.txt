@@ -1,0 +1,21 @@
+n=100 fine=0 binned=0 cancelled=0 brier=1/8
+quantiles=2/2 occupied target=50 max_abs_gap=49 counts=99,1
+bin_counts ['99', '1'] edges ['0', '3/4', '1'] alternative_counts [49, 51]
+plot_heading Reliability by forecast probability
+test_boundary_and_empty (__main__.CalibrationTests.test_boundary_and_empty) ... ok
+test_calibrated_reference_against_outcomes (__main__.CalibrationTests.test_calibrated_reference_against_outcomes) ... ok
+test_cli_export_and_failures (__main__.CalibrationTests.test_cli_export_and_failures) ... ok
+test_duplicate_probability_and_quantile (__main__.CalibrationTests.test_duplicate_probability_and_quantile) ... ok
+test_nearest_binary_optimum_and_distinct_bins (__main__.CalibrationTests.test_nearest_binary_optimum_and_distinct_bins) ... ok
+test_nested_and_per_bin_identity (__main__.CalibrationTests.test_nested_and_per_bin_identity) ... ok
+test_nonnested_reversal (__main__.CalibrationTests.test_nonnested_reversal) ... ok
+test_null_draw_reconstruction (__main__.CalibrationTests.test_null_draw_reconstruction) ... ok
+test_plot_title_and_cancellation_counts (__main__.CalibrationTests.test_plot_title_and_cancellation_counts) ... ok
+test_quantile_diagnostics_cli (__main__.CalibrationTests.test_quantile_diagnostics_cli) ... ok
+test_quantile_rules_and_attainability (__main__.CalibrationTests.test_quantile_rules_and_attainability) ... ok
+test_verification_pair (__main__.CalibrationTests.test_verification_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.628s
+
+OK

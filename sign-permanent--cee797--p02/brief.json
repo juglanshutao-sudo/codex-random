@@ -1,0 +1,42 @@
+{
+  "slug": "sign-permanent",
+  "title": "相同度数的二分图，匹配计数估计会差多少？",
+  "category": "F",
+  "user": "组合计数与随机算法课程的实验者。",
+  "action": "选择相同阶数和度序列的偶环分解及带弦对照图，设置重复次数，比较有限样本相对误差和全零样本频率。",
+  "mechanism": "用独立随机正负符号替换邻接矩阵的非零项，取整数行列式平方估计永久量；以子集逐行 DP 求精确匹配数。对同阶二正则图扫描交替环数并独立计算矩。",
+  "io": "0/1 方阵、等度图族、种子和预算 → 真值、逐重复均值、相对 MSE、全零概率、理论与实测对照表。",
+  "difference": "填字审计使用最大匹配及 Hall 见证检验能否同时填词，本研究的对象是完美匹配总数及无偏估计的有限预算风险。",
+  "nearby": "20261202-c7a91-P15 cross-slot；20261201-55f5acddbf-P02 方向判别精确行列式。",
+  "difficulties": [
+    "Bareiss 整数消元须正确换主元、保留零行列式并以独立置换展开核对。",
+    "分量数变大使非零估值稀有，样本均值可长期为零；零永久量图不可计算相对误差。"
+  ],
+  "uncertainty": "二正则图中独立分量使归一化方差可预测；加弦后完美匹配之间出现新的重叠，环数公式的误差有待测量。",
+  "test": "在单个 K2,2 上枚举 16 种符号，估值 0 和 4 各半；c 个不交偶环应得真值 2^c、单次全零概率 1−2^(−c)。三角矩阵给出零方差负对照。",
+  "needs": "Python 标准库 random、fractions、itertools；中型计算 bitmask DP，小矩阵可枚举所有符号。",
+  "value": "以度数相同的图作对照，将结构和估计量罕见大值联系起来，给出可重现实验预算边界。",
+  "hypothesis": "相同 n 和节点度数下，独立交替环的数目能使单样本归一化方差从 1 增至 2^c−1；加弦会破坏此精确式。",
+  "baseline": "精确逐行匹配子集 DP、单环对照、给定重复数的解析全零概率。",
+  "refs": [
+    {
+      "title": "Clifford Algebras and Approximating the Permanent",
+      "url": "https://people.eecs.berkeley.edu/~sinclair/clifford.pdf",
+      "comparison": "文中回顾实符号无偏估计与高方差；这里固定实符号并改变图的结构。"
+    },
+    {
+      "title": "Shrotri 博士论文，第七章",
+      "url": "https://www.cs.rice.edu/CS/Verification/Theses/Archive/thesis-Shrotri-Aditya-PhD-2022-05.pdf#page=101",
+      "comparison": "讨论永久量与完美匹配的等价及精确算法，可作小实例真值的比较依据。"
+    },
+    {
+      "title": "Approximating the Permanent",
+      "url": "https://people.eecs.berkeley.edu/~sinclair/perm.pdf",
+      "comparison": "Jerrum–Sinclair 研究匹配链逼近，为行列式单样本风险提供不同算法背景。"
+    }
+  ],
+  "candidate_group": "numerics",
+  "slot": "P02",
+  "project_id": "20261202-cee797083aff-P02",
+  "project_path": "sign-permanent--cee797--p02"
+}

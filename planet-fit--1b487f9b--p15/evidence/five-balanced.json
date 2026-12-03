@@ -1,0 +1,321 @@
+{
+  "pass_all": true,
+  "coaxial": true,
+  "phase": true,
+  "clear": true,
+  "sun": 24,
+  "planet": 18,
+  "ring": 60,
+  "module_mm": 1,
+  "carrier_radius_mm": 21.0,
+  "ring_mesh_radius_mm": 21.0,
+  "ring_pitch_difference_mm": 21.0,
+  "radial_error_mm": 0.0,
+  "planet_tip_diameter_mm": 20,
+  "sun_orientation": "0",
+  "ring_orientation": "0",
+  "holes": [
+    {
+      "id": 1,
+      "turn": "0",
+      "planet_orientation": "1/36",
+      "sun_face": "0",
+      "planet_inner_face": "1/2",
+      "planet_outer_face": "1/2",
+      "ring_face": "0",
+      "sun_residue": "0",
+      "ring_residue": "0"
+    },
+    {
+      "id": 2,
+      "turn": "4/21",
+      "planet_orientation": "1/36",
+      "sun_face": "4/7",
+      "planet_inner_face": "13/14",
+      "planet_outer_face": "13/14",
+      "ring_face": "3/7",
+      "sun_residue": "0",
+      "ring_residue": "0"
+    },
+    {
+      "id": 3,
+      "turn": "11/28",
+      "planet_orientation": "0",
+      "sun_face": "3/7",
+      "planet_inner_face": "1/14",
+      "planet_outer_face": "1/14",
+      "ring_face": "4/7",
+      "sun_residue": "0",
+      "ring_residue": "0"
+    },
+    {
+      "id": 4,
+      "turn": "25/42",
+      "planet_orientation": "1/36",
+      "sun_face": "2/7",
+      "planet_inner_face": "3/14",
+      "planet_outer_face": "3/14",
+      "ring_face": "5/7",
+      "sun_residue": "0",
+      "ring_residue": "0"
+    },
+    {
+      "id": 5,
+      "turn": "67/84",
+      "planet_orientation": "0",
+      "sun_face": "1/7",
+      "planet_inner_face": "5/14",
+      "planet_outer_face": "5/14",
+      "ring_face": "6/7",
+      "sun_residue": "0",
+      "ring_residue": "0"
+    }
+  ],
+  "pairs": [
+    {
+      "i": 1,
+      "j": 2,
+      "axis_mm": 23.659442438672123,
+      "tip_gap_mm": 3.659442438672123,
+      "state": "分离"
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "axis_mm": 39.64309987295144,
+      "tip_gap_mm": 19.64309987295144,
+      "state": "分离"
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "axis_mm": 40.13405784301791,
+      "tip_gap_mm": 20.134057843017906,
+      "state": "分离"
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "axis_mm": 24.940447794087067,
+      "tip_gap_mm": 4.940447794087067,
+      "state": "分离"
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "axis_mm": 24.940447794087067,
+      "tip_gap_mm": 4.940447794087067,
+      "state": "分离"
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "axis_mm": 40.13405784301791,
+      "tip_gap_mm": 20.134057843017906,
+      "state": "分离"
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "axis_mm": 39.64309987295144,
+      "tip_gap_mm": 19.64309987295144,
+      "state": "分离"
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "axis_mm": 24.940447794087067,
+      "tip_gap_mm": 4.940447794087067,
+      "state": "分离"
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "axis_mm": 40.13405784301791,
+      "tip_gap_mm": 20.134057843017906,
+      "state": "分离"
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "axis_mm": 24.940447794087067,
+      "tip_gap_mm": 4.940447794087067,
+      "state": "分离"
+    }
+  ],
+  "worst": {
+    "i": 1,
+    "j": 2,
+    "axis_mm": 23.659442438672123,
+    "tip_gap_mm": 3.659442438672123,
+    "state": "分离"
+  },
+  "layout": {
+    "grid": 84,
+    "anchor": "0",
+    "interval_ticks": [
+      16,
+      17,
+      17,
+      17,
+      17
+    ],
+    "max_min_ticks": 16,
+    "first_separated_ticks": 14,
+    "capacity": 6,
+    "best_min_gap_mm": 3.659442438672123
+  },
+  "original": {
+    "pass_all": false,
+    "coaxial": true,
+    "phase": false,
+    "clear": true,
+    "sun": 24,
+    "planet": 18,
+    "ring": 60,
+    "module_mm": 1,
+    "carrier_radius_mm": 21.0,
+    "ring_mesh_radius_mm": 21.0,
+    "ring_pitch_difference_mm": 21.0,
+    "radial_error_mm": 0.0,
+    "planet_tip_diameter_mm": 20,
+    "sun_orientation": "0",
+    "ring_orientation": "0",
+    "holes": [
+      {
+        "id": 1,
+        "turn": "0",
+        "planet_orientation": "1/36",
+        "sun_face": "0",
+        "planet_inner_face": "1/2",
+        "planet_outer_face": "1/2",
+        "ring_face": "0",
+        "sun_residue": "0",
+        "ring_residue": "0"
+      },
+      {
+        "id": 2,
+        "turn": "1/5",
+        "planet_orientation": "1/20",
+        "sun_face": "4/5",
+        "planet_inner_face": "7/10",
+        "planet_outer_face": "7/10",
+        "ring_face": "0",
+        "sun_residue": "0",
+        "ring_residue": "4/5"
+      },
+      {
+        "id": 3,
+        "turn": "2/5",
+        "planet_orientation": "1/60",
+        "sun_face": "3/5",
+        "planet_inner_face": "9/10",
+        "planet_outer_face": "9/10",
+        "ring_face": "0",
+        "sun_residue": "0",
+        "ring_residue": "3/5"
+      },
+      {
+        "id": 4,
+        "turn": "3/5",
+        "planet_orientation": "7/180",
+        "sun_face": "2/5",
+        "planet_inner_face": "1/10",
+        "planet_outer_face": "1/10",
+        "ring_face": "0",
+        "sun_residue": "0",
+        "ring_residue": "2/5"
+      },
+      {
+        "id": 5,
+        "turn": "4/5",
+        "planet_orientation": "1/180",
+        "sun_face": "1/5",
+        "planet_inner_face": "3/10",
+        "planet_outer_face": "3/10",
+        "ring_face": "0",
+        "sun_residue": "0",
+        "ring_residue": "1/5"
+      }
+    ],
+    "pairs": [
+      {
+        "i": 1,
+        "j": 2,
+        "axis_mm": 24.68698059628387,
+        "tip_gap_mm": 4.68698059628387,
+        "state": "分离"
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "axis_mm": 39.944373684396446,
+        "tip_gap_mm": 19.944373684396446,
+        "state": "分离"
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "axis_mm": 39.944373684396446,
+        "tip_gap_mm": 19.944373684396446,
+        "state": "分离"
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "axis_mm": 24.68698059628387,
+        "tip_gap_mm": 4.68698059628387,
+        "state": "分离"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "axis_mm": 24.68698059628387,
+        "tip_gap_mm": 4.68698059628387,
+        "state": "分离"
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "axis_mm": 39.944373684396446,
+        "tip_gap_mm": 19.944373684396446,
+        "state": "分离"
+      },
+      {
+        "i": 2,
+        "j": 5,
+        "axis_mm": 39.944373684396446,
+        "tip_gap_mm": 19.944373684396446,
+        "state": "分离"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "axis_mm": 24.68698059628387,
+        "tip_gap_mm": 4.68698059628387,
+        "state": "分离"
+      },
+      {
+        "i": 3,
+        "j": 5,
+        "axis_mm": 39.944373684396446,
+        "tip_gap_mm": 19.944373684396446,
+        "state": "分离"
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "axis_mm": 24.68698059628387,
+        "tip_gap_mm": 4.68698059628387,
+        "state": "分离"
+      }
+    ],
+    "worst": {
+      "i": 1,
+      "j": 2,
+      "axis_mm": 24.68698059628387,
+      "tip_gap_mm": 4.68698059628387,
+      "state": "分离"
+    }
+  }
+}

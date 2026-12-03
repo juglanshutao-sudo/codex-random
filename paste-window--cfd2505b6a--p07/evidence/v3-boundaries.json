@@ -1,0 +1,161 @@
+[
+  {
+    "case": "area from two circular flashes",
+    "area_min": "1",
+    "aspect_min": "1",
+    "analytical_mm": "0.1",
+    "cli_limit_mm": "0.1",
+    "limits": [
+      {
+        "n": 1,
+        "line": 9,
+        "areaMaxMm": "0.1",
+        "aspectMaxMm": "0.4",
+        "maxMm": "0.1",
+        "criteria": [
+          "area"
+        ]
+      },
+      {
+        "n": 2,
+        "line": 10,
+        "areaMaxMm": "0.1",
+        "aspectMaxMm": "0.4",
+        "maxMm": "0.1",
+        "criteria": [
+          "area"
+        ]
+      }
+    ],
+    "test_thickness_mm": [
+      "0.099999",
+      "0.1",
+      "0.100001"
+    ],
+    "release_failures": [
+      0,
+      0,
+      2
+    ],
+    "structural_pairs": [
+      {
+        "a": 1,
+        "b": 2,
+        "gap": "0.09999999999999998",
+        "kind": "thin"
+      }
+    ]
+  },
+  {
+    "case": "aspect from narrow rectangle",
+    "area_min": "0.5",
+    "aspect_min": "2",
+    "analytical_mm": "0.13",
+    "cli_limit_mm": "0.13",
+    "limits": [
+      {
+        "n": 3,
+        "line": 12,
+        "areaMaxMm": "0.20800000000000002",
+        "aspectMaxMm": "0.13",
+        "maxMm": "0.13",
+        "criteria": [
+          "aspect"
+        ]
+      }
+    ],
+    "test_thickness_mm": [
+      "0.129999",
+      "0.13",
+      "0.130001"
+    ],
+    "release_failures": [
+      0,
+      0,
+      1
+    ],
+    "structural_pairs": [
+      {
+        "a": 1,
+        "b": 2,
+        "gap": "0.09999999999999998",
+        "kind": "thin"
+      }
+    ]
+  },
+  {
+    "case": "CAD export around area boundary",
+    "analytical_mm": "0.09848484848484848484848484848",
+    "test_thickness_mm": [
+      "0.098484",
+      "0.098485"
+    ],
+    "release_failures": [
+      0,
+      15
+    ],
+    "limits": [
+      [
+        29,
+        66
+      ],
+      [
+        30,
+        67
+      ],
+      [
+        31,
+        68
+      ],
+      [
+        32,
+        69
+      ],
+      [
+        33,
+        70
+      ],
+      [
+        34,
+        71
+      ],
+      [
+        35,
+        72
+      ],
+      [
+        36,
+        73
+      ],
+      [
+        37,
+        74
+      ],
+      [
+        38,
+        75
+      ],
+      [
+        39,
+        76
+      ],
+      [
+        40,
+        77
+      ],
+      [
+        41,
+        78
+      ],
+      [
+        42,
+        79
+      ],
+      [
+        43,
+        80
+      ]
+    ],
+    "fixed_thin_pairs": 6
+  }
+]

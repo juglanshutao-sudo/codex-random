@@ -1,0 +1,53 @@
+[
+  {
+    "scenario": "原始交接包",
+    "exit": 0,
+    "output": {
+      "result": "verified",
+      "receipt_version": "V3",
+      "source_sha256": "bb01c427fcb08a24de59c8b0ddc97e7affa581a448f2a6a74a7d7cd6afeb9cc5",
+      "verified_points": 12,
+      "verified_records": 4,
+      "verified_y_checks": 3
+    }
+  },
+  {
+    "scenario": "成品 CSV 第 3 行修改物理纵坐标",
+    "exit": 3,
+    "error": {
+      "code": "CSV_VALUE",
+      "location": "spectrum.csv:3:y [ABSORBANCE]",
+      "message": "源谱第 16 行对应 '-0.05'，表内为 '-0.06'"
+    }
+  },
+  {
+    "scenario": "传入已损坏的原始 JDX",
+    "exit": 2,
+    "error": {
+      "code": "Y_CHECK",
+      "line": 17,
+      "message": "接点原始 Y='5'，上一行末值 4"
+    }
+  },
+  {
+    "scenario": "来源缺少 Y 比例",
+    "exit": 2,
+    "error": {
+      "code": "MISSING_FACTOR",
+      "line": 13,
+      "message": "谱表缺少明确的比例因子 YFACTOR；请核对原始标定"
+    }
+  },
+  {
+    "scenario": "重新交接测得的 NIST 乙醇谱",
+    "exit": 0,
+    "output": {
+      "result": "verified",
+      "receipt_version": "V3",
+      "source_sha256": "fc9079a0d2a5d1f7d23aebb7eceb79eb1b8949a05219a1f8fa5d0c55f88898ba",
+      "verified_points": 880,
+      "verified_records": 88,
+      "verified_y_checks": 0
+    }
+  }
+]

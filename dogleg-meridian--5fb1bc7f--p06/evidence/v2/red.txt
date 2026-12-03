@@ -1,0 +1,30 @@
+test_field_archive_carries_citation_and_column_origins (test_provenance.PortableProvenance.test_field_archive_carries_citation_and_column_origins) ... FAIL
+test_verify_changed_source_bytes_and_read_v1 (test_provenance.PortableProvenance.test_verify_changed_source_bytes_and_read_v1) ... FAIL
+
+======================================================================
+FAIL: test_field_archive_carries_citation_and_column_origins (test_provenance.PortableProvenance.test_field_archive_carries_citation_and_column_origins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/dogleg-meridian--5fb1bc7f--p06/tests/test_provenance.py", line 26, in test_field_archive_carries_citation_and_column_origins
+    self.assertEqual(d["format"], "dogleg-meridian/2")
+AssertionError: 'dogleg-meridian/1' != 'dogleg-meridian/2'
+- dogleg-meridian/1
+?                 ^
++ dogleg-meridian/2
+?                 ^
+
+
+======================================================================
+FAIL: test_verify_changed_source_bytes_and_read_v1 (test_provenance.PortableProvenance.test_verify_changed_source_bytes_and_read_v1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/dogleg-meridian--5fb1bc7f--p06/tests/test_provenance.py", line 48, in test_verify_changed_source_bytes_and_read_v1
+    self.assertEqual(p.returncode,0,p.stderr)
+AssertionError: 2 != 0 : usage: dogleg.py [-h] {stations,query,save} ...
+dogleg.py: error: argument mode: invalid choice: 'verify-source' (choose from stations, query, save)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.252s
+
+FAILED (failures=2)

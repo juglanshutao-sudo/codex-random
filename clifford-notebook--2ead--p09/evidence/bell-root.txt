@@ -1,0 +1,8 @@
+Qubits 2 | Pauli strings read q0 first
+initial  +ZI +IZ
+L  3  H 0         joint 1  +XI +IZ
+L  4  CNOT 0 1    joint 1  +XX +ZZ
+L  5  M 1         P(0)=1/2, P(1)=1/2
+      --choose 0  outcome 0  joint 1/2  +IZ +ZZ
+      --choose 1  outcome 1  joint 1/2  -IZ +ZZ
+choice_required | path (root) | joint 1

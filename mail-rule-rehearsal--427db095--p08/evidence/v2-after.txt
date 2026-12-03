@@ -1,0 +1,11 @@
+before.sieve → after.sieve   2/2 changed
+
+CHANGED 'encoded.eml'
+  old  no condition | keep@1 'INBOX'
+  new  if@2 hit | fileinto@2 'Print'
+
+CHANGED 'plain.eml'
+  old  no condition | keep@1 'INBOX'
+  new  if@2 hit | fileinto@2 'Print'
+
+Changed files: 'encoded.eml', 'plain.eml'

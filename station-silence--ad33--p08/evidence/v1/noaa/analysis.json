@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "window": {
+    "start": "2023-12-01",
+    "end": "2024-02-29",
+    "days": 91
+  },
+  "elements": [
+    "PRCP",
+    "TMAX"
+  ],
+  "stations": [
+    "USW00014732",
+    "USW00094728",
+    "USW00094789"
+  ],
+  "min_stations": 2,
+  "min_days": 1,
+  "quality": "reject",
+  "coverage_mode": "declared",
+  "coverage_source": {
+    "name": "coverage.csv",
+    "sha256": "61099235e5e529e1d7352417e17c0d2c23de0a7ded8ba7cffa6059c8cc9a24cf"
+  },
+  "data_sources": [
+    {
+      "id": "D1",
+      "name": "USW00014732.dly",
+      "sha256": "161c16b25e1c285ffdf234ea2334f43e5c16780b9701e9039a89489c6938b4ec",
+      "rows": 6
+    },
+    {
+      "id": "D2",
+      "name": "USW00094728.dly",
+      "sha256": "b9f97631afb1e84b1cc2195d954458b03604aeb43c67f97f1df6bd4b1ec7fc98",
+      "rows": 6
+    },
+    {
+      "id": "D3",
+      "name": "USW00094789.dly",
+      "sha256": "902edbe212b3309f89e52094ac92830f082659069a21f2ba608cf5b8fc2a0431",
+      "rows": 6
+    }
+  ],
+  "station_gap_count": 0,
+  "event_count": 0,
+  "unknown_station_intervals": 0,
+  "insufficient_intervals": 0
+}

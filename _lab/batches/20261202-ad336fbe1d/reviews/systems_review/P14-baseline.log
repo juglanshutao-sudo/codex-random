@@ -1,0 +1,178 @@
+test_all_pairings (test_rowset.Portable.test_all_pairings) ... ok
+test_cli_and_errors (test_rowset.Portable.test_cli_and_errors) ... ok
+test_handwritten (test_rowset.Portable.test_handwritten) ... ok
+test_malformed (test_rowset.Portable.test_malformed) ... ok
+test_random_partition_queries (test_rowset.Portable.test_random_partition_queries) ... ok
+test_threshold (test_rowset.Portable.test_threshold) ... ok
+test_total_cardinality (test_rowset.Portable.test_total_cardinality) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.664s
+
+OK
+{
+  "pyroaring": "1.2.0",
+  "croaring": "v5.2.2",
+  "cases": [
+    {
+      "case": "empty",
+      "members": 0,
+      "bytes_local": 8,
+      "bytes_native": 8,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "0f483b868cd831d0846064a2fdd9b83c5c4946d4873ffb5b8c9a37224705b162",
+      "sha_native": "0f483b868cd831d0846064a2fdd9b83c5c4946d4873ffb5b8c9a37224705b162"
+    },
+    {
+      "case": "singleton",
+      "members": 1,
+      "bytes_local": 18,
+      "bytes_native": 18,
+      "local_containers": {
+        "array": 1,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "c21ba84cf2b61775e9839c1751d058b44359087255d8af0cee0ef24c5719e6ed",
+      "sha_native": "c21ba84cf2b61775e9839c1751d058b44359087255d8af0cee0ef24c5719e6ed"
+    },
+    {
+      "case": "boundary4095",
+      "members": 4095,
+      "bytes_local": 8206,
+      "bytes_native": 8206,
+      "local_containers": {
+        "array": 1,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "9b356824ef4740f9cdf7ab512b26889d2ccdf3d33374e2aaba4a6c25135e304d",
+      "sha_native": "9b356824ef4740f9cdf7ab512b26889d2ccdf3d33374e2aaba4a6c25135e304d"
+    },
+    {
+      "case": "boundary4096",
+      "members": 4096,
+      "bytes_local": 8208,
+      "bytes_native": 8208,
+      "local_containers": {
+        "array": 1,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "94ffe61b4714334a0ec6ec81d2c7923cc9fdfb3362f1a91c3397d730f789d4bc",
+      "sha_native": "94ffe61b4714334a0ec6ec81d2c7923cc9fdfb3362f1a91c3397d730f789d4bc"
+    },
+    {
+      "case": "boundary4097",
+      "members": 4097,
+      "bytes_local": 8208,
+      "bytes_native": 8208,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 1,
+        "run": 0
+      },
+      "sha_local": "e9985b0e78c9b1e945def79394b0dd2e16049bb0db7070f44b8f023d91ee18df",
+      "sha_native": "e9985b0e78c9b1e945def79394b0dd2e16049bb0db7070f44b8f023d91ee18df"
+    },
+    {
+      "case": "continuous",
+      "members": 20000,
+      "bytes_local": 25,
+      "bytes_native": 25,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 0,
+        "run": 2
+      },
+      "sha_local": "fa4b982ee49d96a14befbfb78ff9509aa87b60b7c7b13e41acae92cf75036bdb",
+      "sha_native": "fa4b982ee49d96a14befbfb78ff9509aa87b60b7c7b13e41acae92cf75036bdb"
+    },
+    {
+      "case": "sparse",
+      "members": 20000,
+      "bytes_local": 199968,
+      "bytes_native": 199968,
+      "local_containers": {
+        "array": 19995,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "9b20e237fe07546fd03940e68121c3e8ae5e7dfaac2057a271cc32f4a979c62c",
+      "sha_native": "9b20e237fe07546fd03940e68121c3e8ae5e7dfaac2057a271cc32f4a979c62c"
+    },
+    {
+      "case": "dense",
+      "members": 20000,
+      "bytes_local": 8208,
+      "bytes_native": 8208,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 1,
+        "run": 0
+      },
+      "sha_local": "108e92df24f12c96874c4c96721da7309a8784726c28046edc76eff67733b09e",
+      "sha_native": "108e92df24f12c96874c4c96721da7309a8784726c28046edc76eff67733b09e"
+    },
+    {
+      "case": "mixed",
+      "members": 10032,
+      "bytes_local": 8239,
+      "bytes_native": 8239,
+      "local_containers": {
+        "array": 2,
+        "bitmap": 1,
+        "run": 1
+      },
+      "sha_local": "bc13292c3f84c1433524a0286036d46eb358edeb7ea3fcdf24ec5a0593a883fb",
+      "sha_native": "bc13292c3f84c1433524a0286036d46eb358edeb7ea3fcdf24ec5a0593a883fb"
+    }
+  ],
+  "cli_cycle": {
+    "members": 15002,
+    "text_bytes": 83908,
+    "released_sha": "e1c5912ab7d3acab59f5f29d0482d62241f834d84571ac231f51dd647541ee3f",
+    "reencoded_sha": "3d86590b2f33b821fb99832e0c74beb1d6424aa2da372b3ddc752957ecd3ba2e"
+  }
+}
+{
+  "bytes": 35,
+  "cardinality": 14,
+  "containers": {
+    "array": 2,
+    "bitmap": 0,
+    "run": 1
+  },
+  "buckets": [
+    {
+      "high16": 0,
+      "kind": "array",
+      "cardinality": 5,
+      "payload_bytes": 10
+    },
+    {
+      "high16": 1,
+      "kind": "run",
+      "cardinality": 8,
+      "payload_bytes": 6
+    },
+    {
+      "high16": 65535,
+      "kind": "array",
+      "cardinality": 1,
+      "payload_bytes": 2
+    }
+  ]
+}
+7
+65534
+65536
+65538
+4294967295
+3
+65536
+3

@@ -1,0 +1,22 @@
+$ ./run solve /tmp/orchard-review-9udziawe/case.json --budget 3 -o /tmp/orchard-review-9udziawe/cert.json rc 0 partial | 模 3^4 = 81 | 已证目标根 0 | 种子 3/3 | 已展开 0 | 待展开 1
+$ ./run inspect /tmp/orchard-review-9udziawe/cert.json rc 0 partial | 模 3^4 = 81 | 已证目标根 0 | 种子 3/3 | 已展开 0 | 待展开 1
+模 p 已发现的根 [0]
+父层   唯一   全部分裂   消亡
+$ ./run export /tmp/orchard-review-9udziawe/cert.json -o /tmp/orchard-review-9udziawe/roots.csv rc 2 错误：仍有未完成的工作，请先 resume；只导出完整根集
+$ ./run resume /tmp/orchard-review-9udziawe/cert.json --budget 1 -o /tmp/orchard-review-9udziawe/cert.json rc 0 partial | 模 3^4 = 81 | 已证目标根 0 | 种子 3/3 | 已展开 1 | 待展开 3
+$ ./run resume /tmp/orchard-review-9udziawe/cert.json --budget 2 -o /tmp/orchard-review-9udziawe/cert.json rc 0 partial | 模 3^4 = 81 | 已证目标根 0 | 种子 3/3 | 已展开 3 | 待展开 7
+$ ./run resume /tmp/orchard-review-9udziawe/cert.json --budget 4 -o /tmp/orchard-review-9udziawe/cert.json rc 0 partial | 模 3^4 = 81 | 已证目标根 9 | 种子 3/3 | 已展开 7 | 待展开 6
+$ ./run resume /tmp/orchard-review-9udziawe/cert.json --budget 999 -o /tmp/orchard-review-9udziawe/cert.json rc 0 complete | 模 3^4 = 81 | 已证目标根 27 | 种子 3/3 | 已展开 13 | 待展开 0
+$ ./run solve /tmp/orchard-review-9udziawe/case.json -o /tmp/orchard-review-9udziawe/full.json rc 0 complete | 模 3^4 = 81 | 已证目标根 27 | 种子 3/3 | 已展开 13 | 待展开 0
+$ python3 -B checker.py /tmp/orchard-review-9udziawe/cert.json --problem /tmp/orchard-review-9udziawe/case.json rc 0 验证通过 complete
+$ ./run export /tmp/orchard-review-9udziawe/cert.json -o /tmp/orchard-review-9udziawe/roots.csv rc 0 complete | 模 3^4 = 81 | 已证目标根 27 | 种子 3/3 | 已展开 13 | 待展开 0
+independent complete roots [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78]
+$ python3 -B checker.py /tmp/orchard-review-9udziawe/altered.json --problem /tmp/orchard-review-9udziawe/case.json rc 2 验证失败：证书不符：已知目标层根族
+$ ./run solve /tmp/orchard-review-9udziawe/altered.json -o /tmp/orchard-review-9udziawe/cert.json rc 2 错误：prime 必须是 2 至 251 的素数
+35 additional independent direct-power oracle inputs passed, seed 58891
+$ ./run solve /tmp/orchard-review-9udziawe/case.json --budget 380 -o /tmp/orchard-review-9udziawe/cert.json rc 0 complete | 模 251^128 = 14395818071319135970568010508995282764267831710468798872998464558704230213285004133694200431027953295739544982238710449758894873848710613218009790806798269718482121572665212450423853418601372592218215430734851234989631771161360451976788325451914655876944660092345466563585028491468640783317782302209508032001 | 已证目标根 1 | 种子 251/251 | 已展开 127 | 待展开 0
+$ python3 -B checker.py /tmp/orchard-review-9udziawe/cert.json --problem /tmp/orchard-review-9udziawe/case.json rc 0 验证通过 complete
+extreme: [-1, 1] complete events 127 pending parents 0 bytes 8130
+$ ./run solve /tmp/orchard-review-9udziawe/case.json --budget 380 -o /tmp/orchard-review-9udziawe/cert.json rc 0 partial | 模 251^128 = 14395818071319135970568010508995282764267831710468798872998464558704230213285004133694200431027953295739544982238710449758894873848710613218009790806798269718482121572665212450423853418601372592218215430734851234989631771161360451976788325451914655876944660092345466563585028491468640783317782302209508032001 | 已证目标根 0 | 种子 251/251 | 已展开 129 | 待展开 32501
+$ python3 -B checker.py /tmp/orchard-review-9udziawe/cert.json --problem /tmp/orchard-review-9udziawe/case.json rc 0 验证通过 partial
+extreme: [0] partial events 129 pending parents 32501 bytes 10567

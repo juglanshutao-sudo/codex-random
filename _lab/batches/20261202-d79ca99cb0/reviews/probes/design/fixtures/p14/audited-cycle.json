@@ -1,0 +1,1 @@
+{"intervals": ["prep", "run", "cool", "\u65c1\u8bc1"], "constraints": [{"id": "one", "left": "prep", "right": "run", "allow": ["p"]}, {"id": "two", "left": "run", "right": "cool", "allow": ["p"]}, {"id": "three", "left": "cool", "right": "prep", "allow": ["p"]}, {"id": "\u72ec\u7acb\u6765\u6e90", "left": "\u65c1\u8bc1", "right": "prep", "allow": ["m", "p", "o", "eq"]}]}

@@ -1,0 +1,258 @@
+{
+  "model": "piecewise-linear-response",
+  "reflectance_scale_factor": 1000.0,
+  "source_bands": [
+    {
+      "index": 1,
+      "name": "1",
+      "center_nm": 480.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 2,
+      "name": "2",
+      "center_nm": 490.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 3,
+      "name": "3",
+      "center_nm": 500.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 4,
+      "name": "4",
+      "center_nm": 510.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    },
+    {
+      "index": 5,
+      "name": "5",
+      "center_nm": 520.0,
+      "fwhm_nm": 10.0,
+      "good": false
+    },
+    {
+      "index": 6,
+      "name": "6",
+      "center_nm": 530.0,
+      "fwhm_nm": 10.0,
+      "good": true
+    }
+  ],
+  "spectra": [
+    {
+      "row": 1,
+      "name": "样本 A",
+      "bands": [
+        {
+          "band": "蓝绿窗口",
+          "support_nm": [
+            [
+              485.0,
+              505.0
+            ]
+          ],
+          "knot_count": 5,
+          "response_area_nm": 17.5,
+          "value": 0.3171428571428571,
+          "status": "full",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "sources": [
+            {
+              "source_band": 2,
+              "interval_nm": [
+                485.0,
+                495.0
+              ],
+              "response_mass": 0.2857142857142857,
+              "value": 0.21,
+              "excluded": null,
+              "weight": 0.2857142857142857,
+              "contribution": 0.06
+            },
+            {
+              "source_band": 3,
+              "interval_nm": [
+                495.0,
+                505.0
+              ],
+              "response_mass": 0.7142857142857143,
+              "value": 0.36,
+              "excluded": null,
+              "weight": 0.7142857142857143,
+              "contribution": 0.2571428571428571
+            }
+          ]
+        },
+        {
+          "band": "双峰窗口",
+          "support_nm": [
+            [
+              478.0,
+              482.0
+            ],
+            [
+              518.0,
+              522.0
+            ]
+          ],
+          "knot_count": 6,
+          "response_area_nm": 4.0,
+          "value": 0.18,
+          "status": "partial",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.5,
+            "response_fraction": 0.5
+          },
+          "sources": [
+            {
+              "source_band": 1,
+              "interval_nm": [
+                478.0,
+                482.0
+              ],
+              "response_mass": 0.5,
+              "value": 0.18,
+              "excluded": null,
+              "weight": 1.0,
+              "contribution": 0.18
+            },
+            {
+              "source_band": 5,
+              "interval_nm": [
+                518.0,
+                522.0
+              ],
+              "response_mass": 0.5,
+              "value": null,
+              "excluded": "bad_band",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 2,
+      "name": "样本 B",
+      "bands": [
+        {
+          "band": "蓝绿窗口",
+          "support_nm": [
+            [
+              485.0,
+              505.0
+            ]
+          ],
+          "knot_count": 5,
+          "response_area_nm": 17.5,
+          "value": 0.42,
+          "status": "partial",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.5,
+            "response_fraction": 0.2857142857142857
+          },
+          "sources": [
+            {
+              "source_band": 2,
+              "interval_nm": [
+                485.0,
+                495.0
+              ],
+              "response_mass": 0.2857142857142857,
+              "value": 0.42,
+              "excluded": null,
+              "weight": 1.0,
+              "contribution": 0.42
+            },
+            {
+              "source_band": 3,
+              "interval_nm": [
+                495.0,
+                505.0
+              ],
+              "response_mass": 0.7142857142857143,
+              "value": null,
+              "excluded": "missing_value",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        },
+        {
+          "band": "双峰窗口",
+          "support_nm": [
+            [
+              478.0,
+              482.0
+            ],
+            [
+              518.0,
+              522.0
+            ]
+          ],
+          "knot_count": 6,
+          "response_area_nm": 4.0,
+          "value": 0.48,
+          "status": "partial",
+          "nominal": {
+            "length_fraction": 1.0,
+            "response_fraction": 1.0
+          },
+          "valid": {
+            "length_fraction": 0.5,
+            "response_fraction": 0.5
+          },
+          "sources": [
+            {
+              "source_band": 1,
+              "interval_nm": [
+                478.0,
+                482.0
+              ],
+              "response_mass": 0.5,
+              "value": 0.48,
+              "excluded": null,
+              "weight": 1.0,
+              "contribution": 0.48
+            },
+            {
+              "source_band": 5,
+              "interval_nm": [
+                518.0,
+                522.0
+              ],
+              "response_mass": 0.5,
+              "value": null,
+              "excluded": "bad_band",
+              "weight": 0.0,
+              "contribution": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

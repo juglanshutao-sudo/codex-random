@@ -1,0 +1,114 @@
+test_direct_threshold (__main__.Boundaries.test_direct_threshold) ... 
+  test_direct_threshold (__main__.Boundaries.test_direct_threshold) (rho=1.2, inlet=3) ... FAIL
+  test_direct_threshold (__main__.Boundaries.test_direct_threshold) (rho=12, inlet=1) ... FAIL
+  test_direct_threshold (__main__.Boundaries.test_direct_threshold) (rho=12, inlet=3) ... FAIL
+test_isolated_tangent (__main__.Boundaries.test_isolated_tangent) ... FAIL
+test_max_tangent (__main__.Boundaries.test_max_tangent) ... 
+  test_max_tangent (__main__.Boundaries.test_max_tangent) (inlet=1, delta=0) ... FAIL
+  test_max_tangent (__main__.Boundaries.test_max_tangent) (inlet=0.6, delta=0) ... FAIL
+test_registration (__main__.Boundaries.test_registration) ... ok
+
+======================================================================
+FAIL: test_direct_threshold (__main__.Boundaries.test_direct_threshold) (rho=1.2, inlet=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 22, in test_direct_threshold
+    self.full(b)
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 11, in full
+    self.assertEqual((b['status'],b['low'],b['high'],b['left_censored'],b['right_censored']),
+AssertionError: Tuples differ: ('outside', None, None, False, False) != ('censored', 0.1, 1.9, True, True)
+
+First differing element 0:
+'outside'
+'censored'
+
+- ('outside', None, None, False, False)
++ ('censored', 0.1, 1.9, True, True)
+
+======================================================================
+FAIL: test_direct_threshold (__main__.Boundaries.test_direct_threshold) (rho=12, inlet=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 22, in test_direct_threshold
+    self.full(b)
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 11, in full
+    self.assertEqual((b['status'],b['low'],b['high'],b['left_censored'],b['right_censored']),
+AssertionError: Tuples differ: ('outside', None, None, False, False) != ('censored', 0.1, 1.9, True, True)
+
+First differing element 0:
+'outside'
+'censored'
+
+- ('outside', None, None, False, False)
++ ('censored', 0.1, 1.9, True, True)
+
+======================================================================
+FAIL: test_direct_threshold (__main__.Boundaries.test_direct_threshold) (rho=12, inlet=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 22, in test_direct_threshold
+    self.full(b)
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 11, in full
+    self.assertEqual((b['status'],b['low'],b['high'],b['left_censored'],b['right_censored']),
+AssertionError: Tuples differ: ('outside', None, None, False, False) != ('censored', 0.1, 1.9, True, True)
+
+First differing element 0:
+'outside'
+'censored'
+
+- ('outside', None, None, False, False)
++ ('censored', 0.1, 1.9, True, True)
+
+======================================================================
+FAIL: test_isolated_tangent (__main__.Boundaries.test_isolated_tangent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 42, in test_isolated_tangent
+    self.assertEqual((b['status'],b['low'],b['high'],b['width']),('bounded',1.,1.,0.))
+AssertionError: Tuples differ: ('bounded', 0.9999999968942084, 1.0000000031057916, 6.2115832477616095e-09) != ('bounded', 1.0, 1.0, 0.0)
+
+First differing element 1:
+0.9999999968942084
+1.0
+
+- ('bounded', 0.9999999968942084, 1.0000000031057916, 6.2115832477616095e-09)
++ ('bounded', 1.0, 1.0, 0.0)
+
+======================================================================
+FAIL: test_max_tangent (__main__.Boundaries.test_max_tangent) (inlet=1, delta=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 30, in test_max_tangent
+    self.full(b)
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 11, in full
+    self.assertEqual((b['status'],b['low'],b['high'],b['left_censored'],b['right_censored']),
+AssertionError: Tuples differ: ('censored', 0.1, 1.7699114984886024, True, False) != ('censored', 0.1, 1.9, True, True)
+
+First differing element 2:
+1.7699114984886024
+1.9
+
+- ('censored', 0.1, 1.7699114984886024, True, False)
++ ('censored', 0.1, 1.9, True, True)
+
+======================================================================
+FAIL: test_max_tangent (__main__.Boundaries.test_max_tangent) (inlet=0.6, delta=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 30, in test_max_tangent
+    self.full(b)
+  File "/workspace/lab41-isolated/duct-quarter--5fb1bc7f--p03/verify_boundaries.py", line 11, in full
+    self.assertEqual((b['status'],b['low'],b['high'],b['left_censored'],b['right_censored']),
+AssertionError: Tuples differ: ('censored', 0.1, 1.7699114955756496, True, False) != ('censored', 0.1, 1.9, True, True)
+
+First differing element 2:
+1.7699114955756496
+1.9
+
+- ('censored', 0.1, 1.7699114955756496, True, False)
++ ('censored', 0.1, 1.9, True, True)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.074s
+
+FAILED (failures=6)

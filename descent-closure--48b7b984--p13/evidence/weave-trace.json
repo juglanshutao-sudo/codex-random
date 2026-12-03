@@ -1,0 +1,94 @@
+{
+  "entry": "turn",
+  "input": [
+    3,
+    2
+  ],
+  "choices": [],
+  "step_limit": 100,
+  "trace": [
+    {
+      "function": "turn",
+      "args": [
+        3,
+        2
+      ],
+      "rule": "turn#1"
+    },
+    {
+      "function": "take",
+      "args": [
+        2,
+        3
+      ],
+      "rule": "take#1"
+    },
+    {
+      "function": "turn",
+      "args": [
+        1,
+        3
+      ],
+      "rule": "turn#1"
+    },
+    {
+      "function": "take",
+      "args": [
+        3,
+        1
+      ],
+      "rule": "take#1"
+    },
+    {
+      "function": "turn",
+      "args": [
+        2,
+        1
+      ],
+      "rule": "turn#1"
+    },
+    {
+      "function": "take",
+      "args": [
+        1,
+        2
+      ],
+      "rule": "take#1"
+    },
+    {
+      "function": "turn",
+      "args": [
+        0,
+        2
+      ],
+      "rule": "turn#1"
+    },
+    {
+      "function": "take",
+      "args": [
+        2,
+        0
+      ],
+      "rule": "take#1"
+    },
+    {
+      "function": "turn",
+      "args": [
+        1,
+        0
+      ],
+      "rule": "turn#1"
+    },
+    {
+      "function": "take",
+      "args": [
+        0,
+        1
+      ],
+      "rule": "take#2"
+    }
+  ],
+  "status": "returned",
+  "value": 1,
+  "choices_consumed": 0
+}

@@ -1,0 +1,1924 @@
+{
+  "internal": {
+    "p": [
+      1,
+      6,
+      8,
+      0,
+      3,
+      5,
+      3
+    ],
+    "q": [
+      3,
+      8,
+      7,
+      2,
+      6,
+      3,
+      7,
+      4
+    ],
+    "gap": 3,
+    "integer_scan_through": 40,
+    "shapes": 429,
+    "best_by_depth": [
+      {
+        "depth": 2,
+        "base": 193,
+        "count": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ],
+        "path": [
+          2,
+          3
+        ]
+      },
+      {
+        "depth": 3,
+        "base": 176,
+        "count": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ],
+        "path": [
+          2,
+          5,
+          3
+        ]
+      },
+      {
+        "depth": 4,
+        "base": 172,
+        "count": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ],
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ]
+      },
+      {
+        "depth": 5,
+        "base": 184,
+        "count": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          6,
+          5,
+          4,
+          3
+        ],
+        "path": [
+          2,
+          6,
+          5,
+          4,
+          3
+        ]
+      },
+      {
+        "depth": 6,
+        "base": 207,
+        "count": 1,
+        "preorder": [
+          1,
+          0,
+          2,
+          6,
+          5,
+          4,
+          3
+        ],
+        "path": [
+          1,
+          2,
+          6,
+          5,
+          4,
+          3
+        ]
+      },
+      {
+        "depth": 7,
+        "base": 257,
+        "count": 1,
+        "preorder": [
+          0,
+          1,
+          2,
+          6,
+          5,
+          4,
+          3
+        ],
+        "path": [
+          0,
+          1,
+          2,
+          6,
+          5,
+          4,
+          3
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "after": "0",
+        "before": "4",
+        "base": 172,
+        "depth": 4,
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ],
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ]
+      },
+      {
+        "after": "4",
+        "before": "17",
+        "base": 176,
+        "depth": 3,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "after": "17",
+        "before": null,
+        "base": 193,
+        "depth": 2,
+        "path": [
+          2,
+          3
+        ],
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "t": "0",
+        "boundary": true,
+        "cost": "172",
+        "replay": "172",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ],
+        "depth": 4,
+        "optimal_depths": [
+          4
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ]
+      },
+      {
+        "t": "1",
+        "boundary": false,
+        "cost": "176",
+        "replay": "176",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ],
+        "depth": 4,
+        "optimal_depths": [
+          4
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ]
+      },
+      {
+        "t": "2",
+        "boundary": false,
+        "cost": "180",
+        "replay": "180",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ],
+        "depth": 4,
+        "optimal_depths": [
+          4
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ]
+      },
+      {
+        "t": "3",
+        "boundary": false,
+        "cost": "184",
+        "replay": "184",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ],
+        "depth": 4,
+        "optimal_depths": [
+          4
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ]
+      },
+      {
+        "t": "4",
+        "boundary": true,
+        "cost": "188",
+        "replay": "188",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3,
+          4
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "5",
+        "boundary": false,
+        "cost": "191",
+        "replay": "191",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "6",
+        "boundary": false,
+        "cost": "194",
+        "replay": "194",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "7",
+        "boundary": false,
+        "cost": "197",
+        "replay": "197",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "8",
+        "boundary": false,
+        "cost": "200",
+        "replay": "200",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "9",
+        "boundary": false,
+        "cost": "203",
+        "replay": "203",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "10",
+        "boundary": false,
+        "cost": "206",
+        "replay": "206",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "21/2",
+        "boundary": false,
+        "cost": "415/2",
+        "replay": "415/2",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "11",
+        "boundary": false,
+        "cost": "209",
+        "replay": "209",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "12",
+        "boundary": false,
+        "cost": "212",
+        "replay": "212",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "13",
+        "boundary": false,
+        "cost": "215",
+        "replay": "215",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "14",
+        "boundary": false,
+        "cost": "218",
+        "replay": "218",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "15",
+        "boundary": false,
+        "cost": "221",
+        "replay": "221",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "16",
+        "boundary": false,
+        "cost": "224",
+        "replay": "224",
+        "root": 2,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          3
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "17",
+        "boundary": true,
+        "cost": "227",
+        "replay": "227",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2,
+          3
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "18",
+        "boundary": false,
+        "cost": "229",
+        "replay": "229",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "19",
+        "boundary": false,
+        "cost": "231",
+        "replay": "231",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "20",
+        "boundary": false,
+        "cost": "233",
+        "replay": "233",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "21",
+        "boundary": false,
+        "cost": "235",
+        "replay": "235",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "22",
+        "boundary": false,
+        "cost": "237",
+        "replay": "237",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "23",
+        "boundary": false,
+        "cost": "239",
+        "replay": "239",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "24",
+        "boundary": false,
+        "cost": "241",
+        "replay": "241",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "25",
+        "boundary": false,
+        "cost": "243",
+        "replay": "243",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "26",
+        "boundary": false,
+        "cost": "245",
+        "replay": "245",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "27",
+        "boundary": false,
+        "cost": "247",
+        "replay": "247",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "28",
+        "boundary": false,
+        "cost": "249",
+        "replay": "249",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "29",
+        "boundary": false,
+        "cost": "251",
+        "replay": "251",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "30",
+        "boundary": false,
+        "cost": "253",
+        "replay": "253",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "31",
+        "boundary": false,
+        "cost": "255",
+        "replay": "255",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "32",
+        "boundary": false,
+        "cost": "257",
+        "replay": "257",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "33",
+        "boundary": false,
+        "cost": "259",
+        "replay": "259",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "34",
+        "boundary": false,
+        "cost": "261",
+        "replay": "261",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "35",
+        "boundary": false,
+        "cost": "263",
+        "replay": "263",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "36",
+        "boundary": false,
+        "cost": "265",
+        "replay": "265",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "37",
+        "boundary": false,
+        "cost": "267",
+        "replay": "267",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "38",
+        "boundary": false,
+        "cost": "269",
+        "replay": "269",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "39",
+        "boundary": false,
+        "cost": "271",
+        "replay": "271",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      },
+      {
+        "t": "40",
+        "boundary": false,
+        "cost": "273",
+        "replay": "273",
+        "root": 2,
+        "path": [
+          2,
+          3
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      }
+    ]
+  },
+  "edge": {
+    "p": [
+      1,
+      1,
+      1
+    ],
+    "q": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 0,
+    "integer_scan_through": 10,
+    "shapes": 5,
+    "best_by_depth": [
+      {
+        "depth": 1,
+        "base": 6,
+        "count": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ],
+        "path": [
+          0
+        ]
+      },
+      {
+        "depth": 2,
+        "base": 5,
+        "count": 1,
+        "preorder": [
+          1,
+          0,
+          2
+        ],
+        "path": [
+          1,
+          0
+        ]
+      },
+      {
+        "depth": 3,
+        "base": 6,
+        "count": 1,
+        "preorder": [
+          2,
+          1,
+          0
+        ],
+        "path": [
+          2,
+          1,
+          0
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "after": "0",
+        "before": "1",
+        "base": 5,
+        "depth": 2,
+        "path": [
+          1,
+          0
+        ],
+        "preorder": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "after": "1",
+        "before": null,
+        "base": 6,
+        "depth": 1,
+        "path": [
+          0
+        ],
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "t": "0",
+        "boundary": true,
+        "cost": "5",
+        "replay": "5",
+        "root": 1,
+        "path": [
+          1,
+          0
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "t": "1/2",
+        "boundary": false,
+        "cost": "6",
+        "replay": "6",
+        "root": 1,
+        "path": [
+          1,
+          0
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 1,
+        "preorder": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "t": "1",
+        "boundary": true,
+        "cost": "7",
+        "replay": "7",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1,
+          2
+        ],
+        "optimal_shapes": 3,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "2",
+        "boundary": false,
+        "cost": "8",
+        "replay": "8",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "3",
+        "boundary": false,
+        "cost": "9",
+        "replay": "9",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "4",
+        "boundary": false,
+        "cost": "10",
+        "replay": "10",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "5",
+        "boundary": false,
+        "cost": "11",
+        "replay": "11",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "6",
+        "boundary": false,
+        "cost": "12",
+        "replay": "12",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "7",
+        "boundary": false,
+        "cost": "13",
+        "replay": "13",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "8",
+        "boundary": false,
+        "cost": "14",
+        "replay": "14",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "9",
+        "boundary": false,
+        "cost": "15",
+        "replay": "15",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "10",
+        "boundary": false,
+        "cost": "16",
+        "replay": "16",
+        "root": 0,
+        "path": [
+          0
+        ],
+        "depth": 1,
+        "optimal_depths": [
+          1
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "zero": {
+    "p": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "q": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap": 2,
+    "integer_scan_through": 4,
+    "shapes": 14,
+    "best_by_depth": [
+      {
+        "depth": 2,
+        "base": 0,
+        "count": 2,
+        "preorder": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "path": [
+          1,
+          2
+        ]
+      },
+      {
+        "depth": 3,
+        "base": 0,
+        "count": 6,
+        "preorder": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "path": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "depth": 4,
+        "base": 0,
+        "count": 6,
+        "preorder": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "path": [
+          0,
+          1,
+          3,
+          2
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "after": "0",
+        "before": null,
+        "base": 0,
+        "depth": 2,
+        "path": [
+          1,
+          2
+        ],
+        "preorder": [
+          1,
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "t": "0",
+        "boundary": true,
+        "cost": "0",
+        "replay": "0",
+        "root": 0,
+        "path": [
+          0,
+          1,
+          2
+        ],
+        "depth": 3,
+        "optimal_depths": [
+          2,
+          3,
+          4
+        ],
+        "optimal_shapes": 14,
+        "preorder": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "t": "1",
+        "boundary": false,
+        "cost": "2",
+        "replay": "2",
+        "root": 1,
+        "path": [
+          1,
+          2
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "t": "2",
+        "boundary": false,
+        "cost": "4",
+        "replay": "4",
+        "root": 1,
+        "path": [
+          1,
+          2
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "t": "3",
+        "boundary": false,
+        "cost": "6",
+        "replay": "6",
+        "root": 1,
+        "path": [
+          1,
+          2
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          1,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "t": "4",
+        "boundary": false,
+        "cost": "8",
+        "replay": "8",
+        "root": 1,
+        "path": [
+          1,
+          2
+        ],
+        "depth": 2,
+        "optimal_depths": [
+          2
+        ],
+        "optimal_shapes": 2,
+        "preorder": [
+          1,
+          0,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "hit_only_costs": [
+    {
+      "n": 3,
+      "p_each": 1,
+      "q0": 100000000,
+      "hit_only": {
+        "root": 1,
+        "cost": 200000005,
+        "left_gap_depth": 2
+      },
+      "combined": {
+        "root": 0,
+        "cost": 100000006,
+        "left_gap_depth": 1
+      },
+      "extra_comparisons": 99999999
+    },
+    {
+      "n": 7,
+      "p_each": 1,
+      "q0": 100000000,
+      "hit_only": {
+        "root": 3,
+        "cost": 300000017,
+        "left_gap_depth": 3
+      },
+      "combined": {
+        "root": 0,
+        "cost": 100000021,
+        "left_gap_depth": 1
+      },
+      "extra_comparisons": 199999996
+    },
+    {
+      "n": 15,
+      "p_each": 1,
+      "q0": 100000000,
+      "hit_only": {
+        "root": 7,
+        "cost": 400000049,
+        "left_gap_depth": 4
+      },
+      "combined": {
+        "root": 0,
+        "cost": 100000060,
+        "left_gap_depth": 1
+      },
+      "extra_comparisons": 299999989
+    },
+    {
+      "n": 31,
+      "p_each": 1,
+      "q0": 100000000,
+      "hit_only": {
+        "root": 15,
+        "cost": 500000129,
+        "left_gap_depth": 5
+      },
+      "combined": {
+        "root": 0,
+        "cost": 100000155,
+        "left_gap_depth": 1
+      },
+      "extra_comparisons": 399999974
+    },
+    {
+      "n": 63,
+      "p_each": 1,
+      "q0": 100000000,
+      "hit_only": {
+        "root": 31,
+        "cost": 600000321,
+        "left_gap_depth": 6
+      },
+      "combined": {
+        "root": 0,
+        "cost": 100000378,
+        "left_gap_depth": 1
+      },
+      "extra_comparisons": 499999943
+    },
+    {
+      "n": 127,
+      "p_each": 1,
+      "q0": 100000000,
+      "hit_only": {
+        "root": 63,
+        "cost": 700000769,
+        "left_gap_depth": 7
+      },
+      "combined": {
+        "root": 0,
+        "cost": 100000889,
+        "left_gap_depth": 1
+      },
+      "extra_comparisons": 599999880
+    }
+  ]
+}

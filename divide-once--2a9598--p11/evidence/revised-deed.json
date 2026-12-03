@@ -1,0 +1,144 @@
+{
+  "format": "divide-once/deed-1",
+  "case": {
+    "title": "NYU 三件物品",
+    "parties": [
+      "Bob",
+      "Carol"
+    ],
+    "items": [
+      {
+        "name": "A",
+        "points": [
+          11,
+          5
+        ]
+      },
+      {
+        "name": "B",
+        "points": [
+          62,
+          34
+        ]
+      },
+      {
+        "name": "C",
+        "points": [
+          27,
+          61
+        ]
+      }
+    ]
+  },
+  "initial": [
+    {
+      "name": "A",
+      "owner": 0,
+      "rule": "higher"
+    },
+    {
+      "name": "B",
+      "owner": 0,
+      "rule": "higher"
+    },
+    {
+      "name": "C",
+      "owner": 1,
+      "rule": "higher"
+    }
+  ],
+  "start": [
+    "73",
+    "61"
+  ],
+  "donor": 0,
+  "queue": [
+    {
+      "name": "B",
+      "ratio": "31/17"
+    },
+    {
+      "name": "A",
+      "ratio": "11/5"
+    }
+  ],
+  "moves": [
+    {
+      "name": "B",
+      "part": "1/8",
+      "before": [
+        "73",
+        "61"
+      ],
+      "after": [
+        "261/4",
+        "261/4"
+      ]
+    }
+  ],
+  "final": {
+    "items": [
+      {
+        "name": "A",
+        "shares": [
+          "1",
+          "0"
+        ],
+        "values": [
+          [
+            "11",
+            "0"
+          ],
+          [
+            "5",
+            "0"
+          ]
+        ]
+      },
+      {
+        "name": "B",
+        "shares": [
+          "7/8",
+          "1/8"
+        ],
+        "values": [
+          [
+            "217/4",
+            "31/4"
+          ],
+          [
+            "119/4",
+            "17/4"
+          ]
+        ]
+      },
+      {
+        "name": "C",
+        "shares": [
+          "0",
+          "1"
+        ],
+        "values": [
+          [
+            "0",
+            "27"
+          ],
+          [
+            "0",
+            "61"
+          ]
+        ]
+      }
+    ],
+    "values": [
+      [
+        "261/4",
+        "139/4"
+      ],
+      [
+        "139/4",
+        "261/4"
+      ]
+    ]
+  }
+}

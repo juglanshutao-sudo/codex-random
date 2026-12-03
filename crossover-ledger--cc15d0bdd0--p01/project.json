@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "title": "顺序留下多少分",
+  "category": "F",
+  "project_path": "crossover-ledger--cc15d0bdd0--p01",
+  "purpose": "交叉试验设计者比较配对与仅首期估计",
+  "main_user_action": "输入携带效应、个体差异与分组，输出理论偏差、MSE交点及模拟分布",
+  "core_mechanism": "分序列AB/BA对照，用闭式期望交叉核对独立蒙特卡洛并揭示首期估计的代价",
+  "distinct_from_related_projects": "drift-chopper 比较传感器消漂；本作衡量干预序列残留与估计误差",
+  "exploration": true,
+  "demand_driven": false,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P01/",
+  "run": "python -B crossover.py analyze results/example.csv",
+  "demo": "results/comparison.png",
+  "reviewed_commit": "df8264754a14d818ad4d17712ed814972b225e06",
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "result": "在 48+48 人的加性模型里，两种估计器的理论均方误差在携带效应差 |δ|≈1.354 处分界。近交点的有限模拟无法分辨，改变逐期误差相关也会翻转排序。"
+}

@@ -1,0 +1,292 @@
+{
+  "batch_id": "20261202-e4635f3d",
+  "repository": "juglanshutao-sudo/codex-random",
+  "default_branch": "main",
+  "work_branch": "batch/20261202-e4635f3d",
+  "baseline": "f75f12d76b496b9dd15b895b0f51b6de5d7ea865",
+  "work_commit": "97fb7a039d3109e4ab515cfb66416c9cb94d1f93",
+  "main_commit": "0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1",
+  "verified_main_head": "0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1",
+  "retained_catalog_records": 1567,
+  "catalog_entries_at_integration": 1583,
+  "observed_main": "7b7bfd40613c1bc9af811421095f80b041576bce",
+  "observed_work": "97fb7a039d3109e4ab515cfb66416c9cb94d1f93",
+  "observed_coordination": "764cf47d82fe240bb3dc847bb446ac3f250aba09",
+  "completion_registration_commit": "764cf47d82fe240bb3dc847bb446ac3f250aba09",
+  "checked_at": "2026-12-03T11:54:02.843146+00:00",
+  "integration": "Non-force merge to main; no pull request was required.",
+  "deployment": "The HTML gallery can be served locally; the session preview is private and temporary.",
+  "checked_shared_blobs": {
+    "_lab/batches/20261202-e4635f3d/report.md": "3c8d22ab9dff374250887a9918cc9b92e2c884a8",
+    "_lab/batches/20261202-e4635f3d/index.html": "04c446241119715b807c65c1afaf85deac1b0620",
+    "_lab/batches/20261202-e4635f3d/verify.py": "46dcfe171aa82c46d6e7259240dde718d7bdb6d8",
+    "_lab/catalog/projects.json": "9d07c64b7145d83fbcc15303d13b82dfd48dd2e0",
+    "_lab/catalog/README.md": "122db993d9ba4b30606a4062cc44765ea20ecc87"
+  },
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "causal-contour--e4635f3d--p01",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/causal-contour--e4635f3d--p01",
+      "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+      "integrated_tree": "e4158d09299fbfef4eacd31090e75615d5174cec",
+      "metadata_sha256": "03073cfc925dbad2cb6edb8e7e5aa993cfea2053ffafd9dfab014487136cadff",
+      "checked_git_blobs": {
+        "causal-contour--e4635f3d--p01/project.json": "5e7ce136cd12c03aa5ef5cb1029d4d5f28c47b74",
+        "causal-contour--e4635f3d--p01/README.md": "ebcd24da88cdd8e33214ff94bf10c704db0d248e",
+        "causal-contour--e4635f3d--p01/example/contours.png": "c927fd42c5c6697281aa8b0e51fa07ab37997a51",
+        "_lab/batches/20261202-e4635f3d/reviews/P01-acceptance.md": "3e9d662911af48e7d8c08de9b29dd5eff4c09665",
+        "_lab/batches/20261202-e4635f3d/reviews/P01-sources-final.md": "1d079bf55332bd3d6f936ab3798828dfd405a59d",
+        "_lab/batches/20261202-e4635f3d/reviews/P01-method-final.md": "d9e2885a9bd2a54b6adc98102fb564e49a483f2f",
+        "_lab/batches/20261202-e4635f3d/reviews/P01-reproduction-final.md": "5830dd9fc549c976147c930e06d8dc70a689f4bf"
+      },
+      "registry_sequence": 1646
+    },
+    {
+      "slot": "P02",
+      "path": "cluster-cost--e4635f3d--p02",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/cluster-cost--e4635f3d--p02",
+      "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+      "integrated_tree": "2c4097455b0d17e4d66986dee7016a5941111220",
+      "metadata_sha256": "66c426c4483ae134b7007ff992f58ca41e52dcc2ea5ab7939d34963d23b20257",
+      "checked_git_blobs": {
+        "cluster-cost--e4635f3d--p02/project.json": "f86d699ac352d4d47814773a72e1e43d70753f93",
+        "cluster-cost--e4635f3d--p02/README.md": "30a87ee8b53dc0cb433ecf325511b56377bb6ac4",
+        "cluster-cost--e4635f3d--p02/evidence/critical-sensitivity.png": "db256c72330b8e7f4569179d9a99e4213506af20",
+        "_lab/batches/20261202-e4635f3d/reviews/P02-acceptance.md": "e75222e1359bf36a478d8462d3d0a8e5d733a27d",
+        "_lab/batches/20261202-e4635f3d/reviews/P02-sources-final.md": "9e7f8ca15970b54f89b0a0d663a8bd2634e9344a",
+        "_lab/batches/20261202-e4635f3d/reviews/P02-method-final.md": "d7a772a087e53fe58cc27e40ee9e55f7bc76ea6a",
+        "_lab/batches/20261202-e4635f3d/reviews/P02-reproduction-final.md": "9a66828c4845eeb715fc714deeba1c0ec1a01da7"
+      },
+      "registry_sequence": 1647
+    },
+    {
+      "slot": "P03",
+      "path": "split-ring--e4635f3d--p03",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/split-ring--e4635f3d--p03",
+      "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+      "integrated_tree": "c6781cbd9e767b69c74a5c03e43a977a0b6c8925",
+      "metadata_sha256": "8fbc5f01d92e56de9ca2888fc8142483c6e66031501de5aaf14b764d4bffd925",
+      "checked_git_blobs": {
+        "split-ring--e4635f3d--p03/project.json": "2f3035d68d3c5977b5a5b231a14f9e1e2a41bdf6",
+        "split-ring--e4635f3d--p03/README.md": "6c8d2b33fea5f30121308d005a19c60e35d81f74",
+        "split-ring--e4635f3d--p03/evidence/phase/phase-figure.png": "2b1ac67939db4225468fb3a5b40d4ebeecfd61cf",
+        "_lab/batches/20261202-e4635f3d/reviews/P03-acceptance.md": "0352571efb7a0d57c319fb5979226319247793d1",
+        "_lab/batches/20261202-e4635f3d/reviews/P03-sources-final.md": "36f3abbd4b4cefdec4d4fe01426f1f311bcc71c8",
+        "_lab/batches/20261202-e4635f3d/reviews/P03-method-final.md": "982092c94d488783b334507f8b64f221a0e4fa8c",
+        "_lab/batches/20261202-e4635f3d/reviews/P03-reproduction-final.md": "996a0626e3f8cbf867be12cf6606c21f9b764c34"
+      },
+      "registry_sequence": 1648
+    },
+    {
+      "slot": "P04",
+      "path": "antipode-bearing--e4635f3d--p04",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/antipode-bearing--e4635f3d--p04",
+      "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+      "integrated_tree": "82af5374c44db79026f532a4218b4daab724034d",
+      "metadata_sha256": "0d94305c3cdcaadfdde3964cc320de583043c7f6f8c29106d188945f17974324",
+      "checked_git_blobs": {
+        "antipode-bearing--e4635f3d--p04/project.json": "e5801a37c34e790a6aefea888270cf71b6ed17c8",
+        "antipode-bearing--e4635f3d--p04/README.md": "2b3676b5cc60cc5516b1c6a90f3059676c7e3e8a",
+        "antipode-bearing--e4635f3d--p04/demo/short/short-baselines.png": "75f1f199905c72222c6639ed991e797bd587dba0",
+        "_lab/batches/20261202-e4635f3d/reviews/P04-acceptance.md": "d567a99c3ced4f707d4201826a5b0ab098f892b3",
+        "_lab/batches/20261202-e4635f3d/reviews/P04-sources-final.md": "0cef27b1dc7fa1c6ca8fbe00cbb52db079aaa520",
+        "_lab/batches/20261202-e4635f3d/reviews/P04-method-final.md": "7fd908eaf0232d88eb8cd12e9ecb4e27960459d7",
+        "_lab/batches/20261202-e4635f3d/reviews/P04-reproduction-final.md": "c0a368edf633c604706a3d8eeab8964a182e0ff1"
+      },
+      "registry_sequence": 1649
+    },
+    {
+      "slot": "P05",
+      "path": "roll-base--e4635f3d--p05",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/roll-base--e4635f3d--p05",
+      "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+      "integrated_tree": "5561690dc5d58613ac973a720a37e9caf4b2138c",
+      "metadata_sha256": "36ecdccd065fd978357a0c92a3ae78d2118728e8cd6c7576feca985fc35534c0",
+      "checked_git_blobs": {
+        "roll-base--e4635f3d--p05/project.json": "6ee1166632ff8c9bcfecc08b74aabf889af747b2",
+        "roll-base--e4635f3d--p05/README.md": "dcc3c67db718f60dca0e615937f13677d960e63c",
+        "roll-base--e4635f3d--p05/evidence/field-trial/comparison.jpg": "a6c5472f24cfbff387874aa284f5814c391ddf5a",
+        "_lab/batches/20261202-e4635f3d/reviews/P05-acceptance.md": "4cc59aaad4f58f831ac7361e057bb2df5917d3f6",
+        "_lab/batches/20261202-e4635f3d/reviews/P05-practical-final.md": "70a88f3ec9aa81d36ba60352ea541237c3c89882"
+      },
+      "registry_sequence": 1650
+    },
+    {
+      "slot": "P06",
+      "path": "strip-break--e4635f3d--p06",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/strip-break--e4635f3d--p06",
+      "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+      "integrated_tree": "ce2ff42b0c2ac1836eb7fe9c28ebbd6536b4251d",
+      "metadata_sha256": "120825c7e93f6d7124bdbb6edc23cbad3733d5d59e7b3754f85fdf3901ff8f98",
+      "checked_git_blobs": {
+        "strip-break--e4635f3d--p06/project.json": "21bf894b8a75016414c22192b449a1520bd4db82",
+        "strip-break--e4635f3d--p06/README.md": "c4373c1341dd4036228c84006d10127a34b68bfe",
+        "strip-break--e4635f3d--p06/evidence/mixed-desktop.png": "4921caf3a0fd2d954e7687924d0d27bc597c3103",
+        "_lab/batches/20261202-e4635f3d/reviews/P06-acceptance.md": "2168e486a5a3d28f1f96fc00e7fe2296b7a8c709",
+        "_lab/batches/20261202-e4635f3d/reviews/P06-practical-final.md": "547a3b92a8edb75a519c1556d8b18e2f2433c247"
+      },
+      "registry_sequence": 1870
+    },
+    {
+      "slot": "P07",
+      "path": "pulse-fold--e4635f3d--p07",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/pulse-fold--e4635f3d--p07",
+      "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+      "integrated_tree": "c88ab3dd536e3876e482a20e4b0098f5186420b0",
+      "metadata_sha256": "53e54a953ed1a9311167bb5f68817e535a7393a1e2967bb60f644c548d51b366",
+      "checked_git_blobs": {
+        "pulse-fold--e4635f3d--p07/project.json": "d5b4dff6d6aa65b63d8fad7e4d2018451822ead4",
+        "pulse-fold--e4635f3d--p07/README.md": "a36b1dbdb3f3187f4d5325a900b0938a2544dc4c",
+        "pulse-fold--e4635f3d--p07/evidence/full/band-agreement.png": "bd494d305d05c704148d68d7e6fdd38baea52194",
+        "_lab/batches/20261202-e4635f3d/reviews/P07-acceptance.md": "829e8a7f3caa2bbe66b72291195ac0e842bebafc",
+        "_lab/batches/20261202-e4635f3d/reviews/P07-practical-final.md": "5069780bc2f0133bc2d9676f88a8bdeeaebc333e"
+      },
+      "registry_sequence": 1841
+    },
+    {
+      "slot": "P08",
+      "path": "coupon-fold--e4635f3d--p08",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/coupon-fold--e4635f3d--p08",
+      "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+      "integrated_tree": "d0b903b7db71258869fc04c58580b4e639ddcaaa",
+      "metadata_sha256": "d323676d0de66114bfe39705838322a384b9c554fa042ca5995e4c77b533106f",
+      "checked_git_blobs": {
+        "coupon-fold--e4635f3d--p08/project.json": "f3ed2a60562c1e911493c2452714f8a0e2ddf618",
+        "coupon-fold--e4635f3d--p08/README.md": "9ab0c555a0316a96fdfb849a530042bdf17bdc54",
+        "coupon-fold--e4635f3d--p08/evidence/offset/sheet.html": "9085c5db3a06fd6b23bc02e8c331ac536c5e84c4",
+        "_lab/batches/20261202-e4635f3d/reviews/P08-acceptance.md": "052b4fee7c5c0757efd7f7e01ea24f09471f01da",
+        "_lab/batches/20261202-e4635f3d/reviews/P08-practical-final.md": "cd8f3ff2853cbdfd4ecda12e389ff35a37ad134f"
+      },
+      "registry_sequence": 1651
+    },
+    {
+      "slot": "P09",
+      "path": "pinlight-ferry--e4635f3d--p09",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/pinlight-ferry--e4635f3d--p09",
+      "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+      "integrated_tree": "d4fd1a233997ffbeab8e3a98259a65b661e78c09",
+      "metadata_sha256": "95de42f763fb2dffda222b5b089f8f7713e9f290d29ac252e239c1d3c5b1dd9b",
+      "checked_git_blobs": {
+        "pinlight-ferry--e4635f3d--p09/project.json": "58bba827e4b358d7b8a4a71c60012b08d92b0bfa",
+        "pinlight-ferry--e4635f3d--p09/README.md": "bdd0ff960a070a59a1f059e8bb0aac470e1b6d45",
+        "pinlight-ferry--e4635f3d--p09/evidence/last-ferry.mp4": "f8347839dc56b874636c258baf726ebb44f8a6a2",
+        "_lab/batches/20261202-e4635f3d/reviews/P09-acceptance.md": "fac14a2fd7052c5e9dedc961659395348f31126d",
+        "_lab/batches/20261202-e4635f3d/reviews/P09-practical-final.md": "28669182b7bbf215844085b0e308c0ca7df37e65"
+      },
+      "registry_sequence": 1652
+    },
+    {
+      "slot": "P10",
+      "path": "last-punch-office--e4635f3d--p10",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/last-punch-office--e4635f3d--p10",
+      "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+      "integrated_tree": "f6c13093de95c8e88f86e9e85b0f984dac4d9ec2",
+      "metadata_sha256": "dcf95a70421a60a48c45541a0416ad9a1b522394492dfc839f282cd1617eb9c3",
+      "checked_git_blobs": {
+        "last-punch-office--e4635f3d--p10/project.json": "c633adf31d0580868ae2de7c74af4bcf8e6ad041",
+        "last-punch-office--e4635f3d--p10/README.md": "c360091c023717124c07dba878e3e7dfab0add71",
+        "last-punch-office--e4635f3d--p10/evidence/desktop.png": "4cc0dbfb4606bdba14d939bcf7af15f2f6c4634f",
+        "_lab/batches/20261202-e4635f3d/reviews/P10-acceptance.md": "4a0f299782e65aeb9294b5a076fd0b050e349652",
+        "_lab/batches/20261202-e4635f3d/reviews/P10-practical-final.md": "e3e8bc89d54e52adb3de3e657bb0ab21de5a9584"
+      },
+      "registry_sequence": 1653
+    },
+    {
+      "slot": "P11",
+      "path": "ferry-siren--e4635f3d--p11",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/ferry-siren--e4635f3d--p11",
+      "verified_code": "83464a302e0521fe2b5c5f99454b15aacd92bfb8",
+      "integrated_tree": "66a4d4eceb872534a62112a2087eb85f3ac751c3",
+      "metadata_sha256": "62e8643c63d0e3066823e54c6befa4b9fb133eecb4025a399d59c1f75140b29e",
+      "checked_git_blobs": {
+        "ferry-siren--e4635f3d--p11/project.json": "1c3a54a77ff28b59c656df23e73ca2c04baed761",
+        "ferry-siren--e4635f3d--p11/README.md": "87b07827a444e47986d32054011d83195c37eb77",
+        "ferry-siren--e4635f3d--p11/performance/dawn.wav": "1b9c1ee0a60bce8ec9e15acc9989dafe9bbc6b02",
+        "_lab/batches/20261202-e4635f3d/reviews/P11-acceptance.md": "9c0ba96918c3501ba5fea4f77bd3993e550bf909",
+        "_lab/batches/20261202-e4635f3d/reviews/P11-diagnostic-final.md": "c316fe842800953e8c048a5f3a707664d4cf9bbf"
+      },
+      "registry_sequence": 1654
+    },
+    {
+      "slot": "P12",
+      "path": "folding-wharf--e4635f3d--p12",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/folding-wharf--e4635f3d--p12",
+      "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+      "integrated_tree": "9565531939ae275b410aec2f25493d98ad9705c8",
+      "metadata_sha256": "9c224f2389732d9d6e36155104afc9fb289b21a39bbf61f9028a8e94421fc8c3",
+      "checked_git_blobs": {
+        "folding-wharf--e4635f3d--p12/project.json": "8b63842d081d610e7dc86a7d0dee1fb8c06346c4",
+        "folding-wharf--e4635f3d--p12/README.md": "4b3e5666c0cf7064e0ab53b7e29d20fef5c45670",
+        "folding-wharf--e4635f3d--p12/edition/half-platform.pdf": "a9f278e1bc35d0316f2efb8e704c218cddb011c7",
+        "_lab/batches/20261202-e4635f3d/reviews/P12-acceptance.md": "b9df3ac133e32679b20d0c6bee5830b1ea4734b9",
+        "_lab/batches/20261202-e4635f3d/reviews/P12-practical-final.md": "217ccba84f613c8d361249f610b207b1750f8b0f"
+      },
+      "registry_sequence": 1655
+    },
+    {
+      "slot": "P13",
+      "path": "depth-seams--e4635f3d--p13",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/depth-seams--e4635f3d--p13",
+      "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+      "integrated_tree": "685cfcffb4c5a0d9940b29a27b5f248c540c275e",
+      "metadata_sha256": "922890e6265615b80ce7c855c5ce09815b1a32a928ce7eb33503a1679429be41",
+      "checked_git_blobs": {
+        "depth-seams--e4635f3d--p13/project.json": "5e81d2302424bad47c1bf130c4590996b5ac1376",
+        "depth-seams--e4635f3d--p13/README.md": "fbaebba1fb6029106792d70be13d4f7f5e2ddb71",
+        "depth-seams--e4635f3d--p13/evidence/fence-crossing.png": "1e2b0a336f6e2d1dcbddd503f6a5579622a7b7bf",
+        "_lab/batches/20261202-e4635f3d/reviews/P13-acceptance.md": "c3a0d5c6a428c583d74e602d7ba7474da79f868f",
+        "_lab/batches/20261202-e4635f3d/reviews/P13-practical-final.md": "7df708ab19326970501e0c6489465afbf51c113f"
+      },
+      "registry_sequence": 1656
+    },
+    {
+      "slot": "P14",
+      "path": "bidi-run-sheet--e4635f3d--p14",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/bidi-run-sheet--e4635f3d--p14",
+      "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+      "integrated_tree": "77e2f11c7bbc421297df38c5706eadac1a25dad1",
+      "metadata_sha256": "a02b41482f2c75db402d5286728f1eee0bb482013cc0e4f328cd278e4899b181",
+      "checked_git_blobs": {
+        "bidi-run-sheet--e4635f3d--p14/project.json": "820c966131232e0b297729df2daf3cf275262ee8",
+        "bidi-run-sheet--e4635f3d--p14/README.md": "22f4bebcb21b1bab004f59817782cf7c01ab0e5c",
+        "bidi-run-sheet--e4635f3d--p14/evidence/after.txt": "73e87cbbb22c080de453d4eb6c706acbb16ca8b6",
+        "_lab/batches/20261202-e4635f3d/reviews/P14-acceptance.md": "82a1c12ca63a6d4247c00ef611cb8517019948db",
+        "_lab/batches/20261202-e4635f3d/reviews/P14-practical-final.md": "2f08cce736aa094cee2d5d55e8070e9ebfbc76d1"
+      },
+      "registry_sequence": 1657
+    },
+    {
+      "slot": "P15",
+      "path": "relation-walks--e4635f3d--p15",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/relation-walks--e4635f3d--p15",
+      "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+      "integrated_tree": "8b1604e990df8c889fdc37fd06c7c91d65841608",
+      "metadata_sha256": "e369a2fd73cedfb78e659d7dceed497c5adbc86d51faadc74df458db21ff4b15",
+      "checked_git_blobs": {
+        "relation-walks--e4635f3d--p15/project.json": "e725ec8d536548d19c3fc7b7b497316710d986f9",
+        "relation-walks--e4635f3d--p15/README.md": "3d59a9dd2fcd48ab94dce813eb0de5cf2b224d7e",
+        "relation-walks--e4635f3d--p15/evidence/source-correction.txt": "294f18b0414fdcbab243cab86de615e0c7341cbf",
+        "_lab/batches/20261202-e4635f3d/reviews/P15-acceptance.md": "d5c1b06d784b1e4fe028ab7ce25fae6c62174f0b",
+        "_lab/batches/20261202-e4635f3d/reviews/P15-practical-final.md": "80113c0be5a18860c041ae056859cb10f56ad3a8"
+      },
+      "registry_sequence": 1658
+    },
+    {
+      "slot": "P16",
+      "path": "speaker-sectors--e4635f3d--p16",
+      "project_url": "https://github.com/juglanshutao-sudo/codex-random/tree/0b5b3f33d89ebf1a26e69cdd3af8021d0e98fef1/speaker-sectors--e4635f3d--p16",
+      "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+      "integrated_tree": "d45ee378bd26b451393cccee84982049bfe20aa2",
+      "metadata_sha256": "7c91dea943ff6f114b230fe7dfd8cc5735a3d202194adaeb1eb544f9093eb7b8",
+      "checked_git_blobs": {
+        "speaker-sectors--e4635f3d--p16/project.json": "5b2db56c3fa7a5c8737c24d290e395a6ed19cac7",
+        "speaker-sectors--e4635f3d--p16/README.md": "6013908d7642c09520f6aa7a336bd98e5dd4396b",
+        "speaker-sectors--e4635f3d--p16/demo/route.png": "d467c92c88fa32acdaf7fb05650db13ff85d665d",
+        "_lab/batches/20261202-e4635f3d/reviews/P16-acceptance.md": "3d9125784e5c841d095f1407561255f2734a8484",
+        "_lab/batches/20261202-e4635f3d/reviews/P16-practical-final.md": "df46226379c13bace3832f78603b85d42690fd06"
+      },
+      "registry_sequence": 1659
+    }
+  ]
+}

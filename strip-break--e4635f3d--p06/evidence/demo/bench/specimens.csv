@@ -1,0 +1,4 @@
+id,direction,method,status,reason,start_sample,search_end,peak_sample,break_sample,peak_load,load_unit,start_load,tail_samples,work_J,strength_kN_m,peak_strain_pct,tea_J_m2,break_strain_pct,tensile_index_Nm_g,tea_index_J_g,calculation,diagnostic,observation,review_note
+MD-01,MD,Analytic bench,accept,,1,7,4,7,30.0,N,0.0,3,0.04499999999999999,2.0,1.6666666666666667,16.666666666666664,2.055555555555556,25.0,0.20833333333333331,available,曲线有峰值平台，采用首次峰点,数值夹具。人工事件记录为样点 7。,依据模拟观察记录，第 7 点断裂。
+MD-02,MD,Analytic bench,reject,模拟观察到夹口断裂,1,5,4,,21.0,N,0.0,1,0.0315,1.4,1.6666666666666667,11.666666666666666,,17.5,0.14583333333333331,available,,模拟现场观察：试条在夹口断裂，需重测。,纳入重测清单，保留原记录。
+CD-01,CD,Analytic bench,accept,,2,6,5,,19.0,N,1.0,1,0.061349999999999995,1.2666666666666666,2.8333333333333335,22.722222222222218,,15.833333333333332,0.2840277777777777,available,,模拟记录含预载段，起算样点 2。,第 2 点进入计量区间；保留 1 N 预载。

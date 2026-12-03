@@ -1,0 +1,85 @@
+{
+  "mixed": {
+    "axis1_deg": 45.009925979349525,
+    "plane_deg": 0.04051423760323099,
+    "projector_norm": 0.0007071067811861299,
+    "base_residual_fro": 0.0012247445652055463,
+    "separation": 0.999293148353146,
+    "sin_bound": 0.0012256108902817442,
+    "ritz_residual_fro": 0.0007071066044093845,
+    "ritz_separation": 0.9999995000000049,
+    "ritz_sin_bound": 0.00070710695796286,
+    "weyl_isolated": true
+  },
+  "boundary": {
+    "axis1_deg": 44.999856760552085,
+    "plane_deg": 90.0,
+    "projector_norm": 1.0,
+    "base_residual_fro": 0.0010000000000000206,
+    "separation": 0.0,
+    "sin_bound": null,
+    "ritz_residual_fro": 4.999999969550145e-09,
+    "ritz_separation": 0.0,
+    "ritz_sin_bound": null,
+    "weyl_isolated": false
+  },
+  "rotation_bound_reversal": {
+    "axis1_deg": 0.0,
+    "plane_deg": 29.999999999999996,
+    "projector_norm": 0.4999999999999999,
+    "base_residual_fro": 0.9999999999999996,
+    "separation": 1.9999999999999996,
+    "sin_bound": 0.4999999999999999,
+    "ritz_residual_fro": 0.8660254037844384,
+    "ritz_separation": 1.5000000000000002,
+    "ritz_sin_bound": 0.5773502691896255,
+    "weyl_isolated": false
+  },
+  "common_shift": {
+    "axis1_deg": 0.0,
+    "plane_deg": 0.0,
+    "projector_norm": 0.0,
+    "base_residual_fro": 7.0710678118654755,
+    "separation": 4.0,
+    "sin_bound": 1.7677669529663689,
+    "ritz_residual_fro": 0.0,
+    "ritz_separation": 9.0,
+    "ritz_sin_bound": 0.0,
+    "weyl_isolated": false
+  },
+  "unresolved_plane": {
+    "axis1_deg": 0.0,
+    "plane_deg": null,
+    "projector_norm": null,
+    "base_residual_fro": 0.0,
+    "separation": 0.0,
+    "sin_bound": null,
+    "ritz_residual_fro": 0.0,
+    "ritz_separation": 0.0,
+    "ritz_sin_bound": null,
+    "weyl_isolated": false
+  },
+  "cross_spectrum_lost": {
+    "axis1_deg": 0.0,
+    "plane_deg": 0.0,
+    "projector_norm": 0.0,
+    "base_residual_fro": 14.142135623730951,
+    "separation": -1.0,
+    "sin_bound": null,
+    "ritz_residual_fro": 0.0,
+    "ritz_separation": 9.0,
+    "ritz_sin_bound": 0.0,
+    "weyl_isolated": false
+  },
+  "random": {
+    "seed": 503174,
+    "trials": 500,
+    "valid": {
+      "sin_bound": 487,
+      "ritz_sin_bound": 500
+    },
+    "both": 487,
+    "ritz_strictly_tighter": 437,
+    "max_observed_excess": 0.0
+  }
+}

@@ -1,0 +1,5 @@
+linear permit : Box -o Signed;
+linear a : Box;
+linear b : Box;
+goal Signed * Signed;
+proof (pair (app permit a) (app permit b));

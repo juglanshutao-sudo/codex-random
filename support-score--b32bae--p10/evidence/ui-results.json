@@ -1,0 +1,40 @@
+{
+  "two_beat_at_1": "左脚承接",
+  "gesture_at_2": "右脚",
+  "exports": {
+    "score_panels": 4,
+    "csv_rows": 33,
+    "json_lane": "LG",
+    "json_duration": "3/2"
+  },
+  "playback_tick_after_wait": 58,
+  "desktop_errors": [],
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "loaded": "三拍潮汐",
+    "mirrored_at_3_2": "左脚承接",
+    "expanded_total": "24 拍",
+    "horizontal_overflow": false
+  },
+  "eight_bar_roundtrip": [
+    {
+      "id": "s1",
+      "lane": "LS",
+      "kind": "move",
+      "dir": "F",
+      "at": "0",
+      "dur": "1/3"
+    },
+    {
+      "id": "s2",
+      "lane": "RS",
+      "kind": "move",
+      "dir": "F",
+      "at": "31",
+      "dur": "1"
+    }
+  ]
+}

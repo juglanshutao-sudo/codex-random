@@ -1,0 +1,34 @@
+{
+  "width": 16,
+  "height": 2,
+  "glyphs": {
+    "light": [4, 14, 31, 14, 4, 0, 0, 0],
+    "buoy": [4, 4, 14, 14, 14, 31, 0, 0],
+    "port": [16, 28, 20, 20, 20, 31, 31, 0],
+    "ramp": [0, 0, 1, 3, 7, 15, 31, 0],
+    "cabin": [0, 0, 0, 14, 10, 31, 15, 0],
+    "bow": [0, 0, 0, 0, 0, 28, 24, 0],
+    "crest": [0, 0, 0, 0, 0, 0, 9, 22],
+    "wake": [0, 0, 0, 0, 0, 0, 18, 13],
+    "sun": [0, 4, 14, 31, 14, 4, 0, 0],
+    "moon": [0, 6, 12, 12, 12, 6, 0, 0],
+    "docklight": [4, 14, 31, 14, 4, 0, 0, 0],
+    "off": [0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  "frames": [
+    {
+      "ms": 420,
+      "cells": [
+        ["light", null, null, null, null, null, null, null, null, null, null, null, null, null, null, "docklight"],
+        ["port", "ramp", "cabin", "bow", "crest", "wake", "crest", "wake", "crest", "wake", "crest", "wake", "crest", "wake", "buoy", "port"]
+      ]
+    },
+    {
+      "ms": 340,
+      "cells": [
+        ["light", null, null, null, null, null, null, null, "sun", null, null, null, null, null, null, "docklight"],
+        ["port", "ramp", "crest", "wake", "crest", "wake", "crest", "wake", "cabin", "bow", "crest", "wake", "crest", "wake", "buoy", "port"]
+      ]
+    }
+  ]
+}

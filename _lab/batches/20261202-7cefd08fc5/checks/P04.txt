@@ -1,0 +1,13 @@
+$ python3 experiments/reproduce.py /tmp/p04-check-g_87op79/output-0
+8 cases; 800 independent likelihood checks; max absolute error 3.05e-16; 6 invalid inputs rejected.
+External FSA reference: {'n': 238, 'p': 0.3215686274509804, 'logLikelihood': -8.193949914137448, 'deviance': 0} support [[195, 370]]
+$ python3 experiments/tail.py /tmp/p04-check-g_87op79/output-1
+21 Decimal comparisons; max |ell(10^12)-ell_inf| = 2.269e-09
+192 search settings; 94048 independent unseen points; maximum upper-bound violation = 0
+[12, 5, 3] cap=100 scanned=interior, tail=excluded, deviance bounds=[8.80585889900647, 8.80585889900647]
+[3, 5, 12] cap=100 scanned=peak-at-cap, tail=supported, deviance bounds=[0, 0]
+[77, 50, 37] cap=800 scanned=interior, tail=excluded, deviance bounds=[15.947383285375452, 15.947383285375452]
+[0, 0, 2] cap=400 scanned=peak-at-cap, tail=supported, deviance bounds=[0, 0]
+[7, 0, 0] cap=40 scanned=interior, tail=excluded, deviance bounds=[19.18815267670998, 19.18815267670998]
+[0, 0] cap=25 scanned=unidentified, tail=unidentified, deviance bounds=[0, 0]
+[77, 50, 37] cap=164 scanned=peak-at-cap, tail=undetermined, deviance bounds=[0, 279.70555067683085]

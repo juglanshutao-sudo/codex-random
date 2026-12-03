@@ -1,0 +1,21 @@
+{
+  "title": "百分比里的相关翻转",
+  "category": "F",
+  "core_mechanism": "枚举正支出表的组成闭合与删项，对照 Pearson 相关和成对对数比方差，核对单项分母强度扫描、最小见证及行尺度不变性。",
+  "project_id": "20261202-48b7b984-P01",
+  "batch_id": "20261202-48b7b984",
+  "version": "V4",
+  "status": "研发通过独立复验",
+  "run": "python closure.py data/budget.csv --pair food transport",
+  "demo": "demo/budget.json",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "组成数据",
+    "相关翻转",
+    "子组成",
+    "Pearson",
+    "VLR",
+    "家庭预算"
+  ],
+  "verified_commit": "f4f230c0005c9632fe8d68025972de995e9474a2"
+}

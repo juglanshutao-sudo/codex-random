@@ -1,0 +1,13 @@
+const assert = require("node:assert/strict");
+const {solve} = require("../src/folio.js");
+const p = require("../examples/tidebook.json");
+const s = solve(p);
+assert.equal(s.conflicts.length,0);
+assert.equal(s.projections[3][1][1].id,"R-B-2.2");
+assert.equal(s.projections[4][1][1].id,"L-B-2.2");
+assert.deepEqual(s.projections[4][2][1].layers.map(x=>x.cut),[true,true,false]);
+const q = structuredClone(p);
+q.states[1].lines[0][1] = "替";
+const [w] = solve(q).conflicts;
+assert.equal(w.id,"C-F-1.2");
+console.log(JSON.stringify({states:p.states.length,assignments:Object.keys(s.ink).length, obligations:p.states.length*p.rows*p.cols, witness:[w.id,w.a,w.b]},null,2));

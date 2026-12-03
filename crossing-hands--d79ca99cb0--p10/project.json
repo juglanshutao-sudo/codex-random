@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-d79ca99cb0-P10",
+  "slot": "P10",
+  "category": "B",
+  "owner": "/root/p10",
+  "project_path": "crossing-hands--d79ca99cb0--p10",
+  "inputs_outputs": "Dial levels and action sequence → shipments, score and next puzzle.",
+  "batch_id": "20261202-d79ca99cb0",
+  "title": "交错时针 · Crossing Hands",
+  "core_mechanism": "编排两枚圆盘指针的同步运动，通过交叉交换货物并准确送达。",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "run": "python -m http.server 3000",
+  "demo": "index.html",
+  "preview": "evidence/v3-desktop-exchange.png",
+  "verified_source_commit": "4e50eb167fa1aed6a8a644d1699cc73695be6700",
+  "review": "REVIEW.md",
+  "research_or_design": "DESIGN.md",
+  "iteration_log": "ROUNDS.md",
+  "verification_summary": "双转盘送件解谜能逐次检查同一张卡内的换手，倒退查看货主，再从卡端改排指令。遍历 3,017 份方案和 20,995 帧。"
+}

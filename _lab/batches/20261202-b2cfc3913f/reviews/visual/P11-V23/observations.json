@@ -1,0 +1,134 @@
+{
+  "commit": "fcc6836229954c3f30a2b0da49036cf6a241fb04",
+  "browser": "156.0.8078.79",
+  "manual_gesture_anchors": 16,
+  "partial_stroke_preserved": true,
+  "invalid_recipe_preserved": true,
+  "narrative": "这道裂口把渡船分给了两岸。",
+  "archive_ship_observations": {
+    "505,400": {
+      "source_rgba": [
+        27,
+        63,
+        70,
+        255
+      ],
+      "west_alpha": 255,
+      "east_alpha": 0
+    },
+    "642,400": {
+      "source_rgba": [
+        23,
+        59,
+        66,
+        255
+      ],
+      "west_alpha": 0,
+      "east_alpha": 255
+    }
+  },
+  "whole_source_pixels_recovered": 600000,
+  "poster_sha256": "be40d91a1cbfbdd9cf606fce07ae8c6493986e7b6cd3576d248a04934eb9fd86",
+  "mobile_touch": [
+    "这道裂口把灯塔分给了两岸。",
+    [
+      360,
+      360
+    ]
+  ],
+  "ownership_cases": {
+    "departure/west": {
+      "west_east": [
+        18483,
+        0
+      ],
+      "claimed": "留在左岸",
+      "west_in_object_bbox": 43896
+    },
+    "departure/east": {
+      "west_east": [
+        0,
+        18483
+      ],
+      "claimed": "随右岸",
+      "west_in_object_bbox": 0
+    },
+    "departure/both": {
+      "west_east": [
+        10316,
+        8167
+      ],
+      "claimed": "分给了两岸",
+      "west_in_object_bbox": 23008
+    },
+    "departure/review-crossing": {
+      "west_east": [
+        5147,
+        13336
+      ],
+      "claimed": "分给了两岸",
+      "west_in_object_bbox": 6296
+    },
+    "departure/outside-silhouette": {
+      "west_east": [
+        0,
+        18483
+      ],
+      "claimed": "随右岸",
+      "west_in_object_bbox": 1143
+    },
+    "missed/west": {
+      "west_east": [
+        251,
+        0
+      ],
+      "claimed": "留在左岸",
+      "west_in_object_bbox": 396
+    },
+    "missed/east": {
+      "west_east": [
+        0,
+        251
+      ],
+      "claimed": "随右岸",
+      "west_in_object_bbox": 0
+    },
+    "missed/both": {
+      "west_east": [
+        99,
+        152
+      ],
+      "claimed": "分给了两岸",
+      "west_in_object_bbox": 174
+    },
+    "home/west": {
+      "west_east": [
+        2783,
+        0
+      ],
+      "claimed": "留在左岸",
+      "west_in_object_bbox": 5160
+    },
+    "home/east": {
+      "west_east": [
+        0,
+        2783
+      ],
+      "claimed": "随右岸",
+      "west_in_object_bbox": 0
+    },
+    "home/both": {
+      "west_east": [
+        1261,
+        1522
+      ],
+      "claimed": "分给了两岸",
+      "west_in_object_bbox": 2746
+    }
+  },
+  "finish_different_pixels_in_art": 8254,
+  "identical_parts_across_finishes": true,
+  "closed_paper_equals_original_pixels": 600000,
+  "same_finish_reprinted_exactly": true,
+  "page_errors": []
+}

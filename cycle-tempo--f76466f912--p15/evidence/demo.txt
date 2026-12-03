@@ -1,0 +1,26 @@
+BASELINE  acquire = 9
+Period      13/2 time units / step
+Lower bound 13 time units over 2 steps
+  feed --[acquire, +9]--> camera
+  camera --[camera-ready, +4]--> feed
+Upper bound  node potentials (scaled by denominator)
+  feed: 0
+  camera: 5
+  press: 3
+  release: 0
+VERIFIED mean=13/2 cycle_weight=13 steps=2 inequalities=6
+
+EDIT      acquire = 5
+Period      17/3 time units / step
+Lower bound 17 time units over 3 steps
+  feed --[stroke, +8]--> press
+  press --[unload, +5]--> release
+  release --[interlock, +4]--> feed
+Upper bound  node potentials (scaled by denominator)
+  feed: 0
+  camera: 0
+  press: 7
+  release: 5
+VERIFIED mean=17/3 cycle_weight=17 steps=3 inequalities=6
+
+Period change: -5/6 time units / step

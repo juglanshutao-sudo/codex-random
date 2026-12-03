@@ -1,0 +1,6368 @@
+{
+  "tradeoff": {
+    "AB": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        6,
+        1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 21,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "5",
+                "10"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "4",
+                "9"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "2",
+                "7"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "1",
+                "6"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                6
+              ],
+              "remaining": [
+                "0",
+                "5"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "5",
+                "10"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "4",
+                "9"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "2",
+                "7"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "1",
+                "6"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                6
+              ],
+              "remaining": [
+                "0",
+                "5"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "5",
+                "10"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "4",
+                "9"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "2",
+                "7"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "1",
+                "6"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                6
+              ],
+              "remaining": [
+                "0",
+                "5"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "optima": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            0,
+            12
+          ],
+          "shares": [
+            "0",
+            "1"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "12",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            "1",
+            "6"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        6,
+        1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 21,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "11",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "5",
+                "10"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "4",
+                "9"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "2",
+                "7"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "1",
+                "6"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                6
+              ],
+              "remaining": [
+                "0",
+                "5"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "11",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "5",
+                "10"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "4",
+                "9"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "2",
+                "7"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "1",
+                "6"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                6
+              ],
+              "remaining": [
+                "0",
+                "5"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "11",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "5",
+                "10"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "4",
+                "9"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "2",
+                "7"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "1",
+                "6"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                6
+              ],
+              "remaining": [
+                "0",
+                "5"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "optima": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            0,
+            12
+          ],
+          "shares": [
+            "0",
+            "1"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "12",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            "1",
+            "6"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    }
+  },
+  "coarse": {
+    "AB": {
+      "capacity": [
+        13,
+        11
+      ],
+      "a": [
+        5,
+        2
+      ],
+      "b": [
+        1,
+        4
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 8,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "8",
+                "9"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "1"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "11/13",
+            "8/11"
+          ],
+          "counts": [
+            2,
+            1
+          ],
+          "shares": [
+            "10/13",
+            "4/11"
+          ],
+          "sorted": [
+            "4/11",
+            "10/13"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "2",
+            "3"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "8",
+                "9"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "2",
+                "3"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "8",
+                "9"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "1"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "optima": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "optima": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "385/468",
+            "1"
+          ],
+          "counts": [
+            "143/81",
+            "605/324"
+          ],
+          "shares": [
+            "55/81",
+            "55/81"
+          ],
+          "sorted": [
+            "55/81",
+            "55/81"
+          ],
+          "equiv": "1177/324",
+          "remaining": [
+            "83/36",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        13,
+        11
+      ],
+      "a": [
+        5,
+        2
+      ],
+      "b": [
+        1,
+        4
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 8,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "12",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "1"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "12",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "1"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "12",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "1"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "optima": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "7/13",
+            "10/11"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "shares": [
+            "5/13",
+            "8/11"
+          ],
+          "sorted": [
+            "5/13",
+            "8/11"
+          ],
+          "equiv": "3",
+          "remaining": [
+            "6",
+            "1"
+          ],
+          "optima": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "385/468",
+            "1"
+          ],
+          "counts": [
+            "143/81",
+            "605/324"
+          ],
+          "shares": [
+            "55/81",
+            "55/81"
+          ],
+          "sorted": [
+            "55/81",
+            "55/81"
+          ],
+          "equiv": "1177/324",
+          "remaining": [
+            "83/36",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "complements": {
+    "AB": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        5,
+        1
+      ],
+      "b": [
+        1,
+        5
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 9,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU",
+              "memory"
+            ],
+            "B": [
+              "CPU",
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "1",
+                "5"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU",
+              "memory"
+            ],
+            "B": [
+              "CPU",
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "1",
+                "5"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU",
+              "memory"
+            ],
+            "B": [
+              "CPU",
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "1"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            "2",
+            "2"
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        5,
+        1
+      ],
+      "b": [
+        1,
+        5
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 9,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU",
+              "memory"
+            ],
+            "B": [
+              "CPU",
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "11",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "1"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU",
+              "memory"
+            ],
+            "B": [
+              "CPU",
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "11",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "1"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU",
+              "memory"
+            ],
+            "B": [
+              "CPU",
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "11",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "1"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            "2",
+            "2"
+          ],
+          "shares": [
+            "5/6",
+            "5/6"
+          ],
+          "sorted": [
+            "5/6",
+            "5/6"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  "symmetric": {
+    "AB": {
+      "capacity": [
+        10,
+        10
+      ],
+      "a": [
+        3,
+        1
+      ],
+      "b": [
+        1,
+        3
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 13,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "4/5",
+            "4/5"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "3/5",
+            "3/5"
+          ],
+          "sorted": [
+            "3/5",
+            "3/5"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "2",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "9"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "3",
+                "5"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "2",
+                "2"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "4/5",
+            "4/5"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "3/5",
+            "3/5"
+          ],
+          "sorted": [
+            "3/5",
+            "3/5"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "2",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "9"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "3",
+                "5"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "2",
+                "2"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "3/5",
+            "1"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "shares": [
+            "3/10",
+            "9/10"
+          ],
+          "sorted": [
+            "3/10",
+            "9/10"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "4",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "9"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "3"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "4",
+                "0"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "4/5",
+            "4/5"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "3/5",
+            "3/5"
+          ],
+          "sorted": [
+            "3/5",
+            "3/5"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "2",
+            "2"
+          ],
+          "optima": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "3/5",
+            "1"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "shares": [
+            "3/10",
+            "9/10"
+          ],
+          "sorted": [
+            "3/10",
+            "9/10"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "4",
+            "0"
+          ],
+          "optima": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            "5/2",
+            "5/2"
+          ],
+          "shares": [
+            "3/4",
+            "3/4"
+          ],
+          "sorted": [
+            "3/4",
+            "3/4"
+          ],
+          "equiv": "5",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        10,
+        10
+      ],
+      "a": [
+        3,
+        1
+      ],
+      "b": [
+        1,
+        3
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 13,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "4/5",
+            "4/5"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "3/5",
+            "3/5"
+          ],
+          "sorted": [
+            "3/5",
+            "3/5"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "2",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "9",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "3"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "2",
+                "2"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "4/5",
+            "4/5"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "3/5",
+            "3/5"
+          ],
+          "sorted": [
+            "3/5",
+            "3/5"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "2",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "9",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "3"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "2",
+                "2"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "3/5",
+            "1"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "shares": [
+            "3/10",
+            "9/10"
+          ],
+          "sorted": [
+            "3/10",
+            "9/10"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "4",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "9",
+                "7"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "5",
+                "3"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "4",
+                "0"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "4/5",
+            "4/5"
+          ],
+          "counts": [
+            2,
+            2
+          ],
+          "shares": [
+            "3/5",
+            "3/5"
+          ],
+          "sorted": [
+            "3/5",
+            "3/5"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "2",
+            "2"
+          ],
+          "optima": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "3/5",
+            "1"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "shares": [
+            "3/10",
+            "9/10"
+          ],
+          "sorted": [
+            "3/10",
+            "9/10"
+          ],
+          "equiv": "4",
+          "remaining": [
+            "4",
+            "0"
+          ],
+          "optima": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            "5/2",
+            "5/2"
+          ],
+          "shares": [
+            "3/4",
+            "3/4"
+          ],
+          "sorted": [
+            "3/4",
+            "3/4"
+          ],
+          "equiv": "5",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  "tiebreak": {
+    "AB": {
+      "capacity": [
+        8,
+        8
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "b": [
+        1,
+        7
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 4,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1/4",
+            "3/4"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "3/4",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "3/4"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "6",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "6",
+                "2"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1/4",
+            "3/4"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "3/4",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "3/4"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "6",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "6",
+                "2"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1/4",
+            "3/4"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "3/4",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "3/4"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "6",
+            "2"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "7",
+                "5"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "6",
+                "2"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1/8",
+            "7/8"
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "shares": [
+            "0",
+            "7/8"
+          ],
+          "sorted": [
+            "0",
+            "7/8"
+          ],
+          "equiv": "1",
+          "remaining": [
+            "7",
+            "1"
+          ],
+          "optima": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1/4",
+            "3/4"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "3/4",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "3/4"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "6",
+            "2"
+          ],
+          "optima": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "5/21",
+            "1"
+          ],
+          "counts": [
+            "4/3",
+            "4/7"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "40/21",
+          "remaining": [
+            "128/21",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        8,
+        8
+      ],
+      "a": [
+        1,
+        3
+      ],
+      "b": [
+        1,
+        7
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 4,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1/8",
+            "7/8"
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "shares": [
+            "0",
+            "7/8"
+          ],
+          "sorted": [
+            "0",
+            "7/8"
+          ],
+          "equiv": "1",
+          "remaining": [
+            "7",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "7",
+                "1"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1/8",
+            "7/8"
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "shares": [
+            "0",
+            "7/8"
+          ],
+          "sorted": [
+            "0",
+            "7/8"
+          ],
+          "equiv": "1",
+          "remaining": [
+            "7",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "7",
+                "1"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1/8",
+            "7/8"
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "shares": [
+            "0",
+            "7/8"
+          ],
+          "sorted": [
+            "0",
+            "7/8"
+          ],
+          "equiv": "1",
+          "remaining": [
+            "7",
+            "1"
+          ],
+          "blocked_by": {
+            "A": [
+              "memory"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "7",
+                "1"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1/8",
+            "7/8"
+          ],
+          "counts": [
+            0,
+            1
+          ],
+          "shares": [
+            "0",
+            "7/8"
+          ],
+          "sorted": [
+            "0",
+            "7/8"
+          ],
+          "equiv": "1",
+          "remaining": [
+            "7",
+            "1"
+          ],
+          "optima": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1/4",
+            "3/4"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "3/4",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "3/4"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "6",
+            "2"
+          ],
+          "optima": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "5/21",
+            "1"
+          ],
+          "counts": [
+            "4/3",
+            "4/7"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "40/21",
+          "remaining": [
+            "128/21",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "single": {
+    "AB": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        2,
+        0
+      ],
+      "b": [
+        2,
+        0
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 28,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "10",
+                "12"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "8",
+                "12"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "6",
+                "12"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "4",
+                "12"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                3,
+                2
+              ],
+              "remaining": [
+                "2",
+                "12"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                3,
+                3
+              ],
+              "remaining": [
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "10",
+                "12"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "8",
+                "12"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "6",
+                "12"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "4",
+                "12"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                3,
+                2
+              ],
+              "remaining": [
+                "2",
+                "12"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                3,
+                3
+              ],
+              "remaining": [
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "10",
+                "12"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "8",
+                "12"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "6",
+                "12"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "4",
+                "12"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                3,
+                2
+              ],
+              "remaining": [
+                "2",
+                "12"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                3,
+                3
+              ],
+              "remaining": [
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "optima": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            0,
+            6
+          ],
+          "shares": [
+            "0",
+            "1"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "optima": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            "3",
+            "3"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        2,
+        0
+      ],
+      "b": [
+        2,
+        0
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 28,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "10",
+                "12"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "8",
+                "12"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "12"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "4",
+                "12"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "2",
+                "12"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                3,
+                3
+              ],
+              "remaining": [
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "10",
+                "12"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "8",
+                "12"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "12"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "4",
+                "12"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "2",
+                "12"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                3,
+                3
+              ],
+              "remaining": [
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "10",
+                "12"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "8",
+                "12"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "6",
+                "12"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "4",
+                "12"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "2",
+                "12"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                3,
+                3
+              ],
+              "remaining": [
+                "0",
+                "12"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            3,
+            3
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "optima": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            0,
+            6
+          ],
+          "shares": [
+            "0",
+            "1"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ],
+          "optima": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "0"
+          ],
+          "counts": [
+            "3",
+            "3"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "6",
+          "remaining": [
+            "0",
+            "12"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  "late": {
+    "AB": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        6,
+        1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "arrival": [
+        0,
+        2
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 21,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "1/6"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "1",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "0",
+            "10"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "1/6"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "1",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "0",
+            "10"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "1/6"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "1",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "0",
+            "10"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "optima": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            0,
+            12
+          ],
+          "shares": [
+            "0",
+            "1"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "12",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            "1",
+            "6"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        12,
+        12
+      ],
+      "a": [
+        6,
+        1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "arrival": [
+        0,
+        2
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 21,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "1/6"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "1",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "0",
+            "10"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "1/6"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "1",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "0",
+            "10"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "1/6"
+          ],
+          "counts": [
+            2,
+            0
+          ],
+          "shares": [
+            "1",
+            "0"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "2",
+          "remaining": [
+            "0",
+            "10"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "CPU"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "6",
+                "11"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                0
+              ],
+              "remaining": [
+                "0",
+                "10"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            1,
+            6
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ],
+          "optima": [
+            [
+              1,
+              6
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            0,
+            12
+          ],
+          "shares": [
+            "0",
+            "1"
+          ],
+          "sorted": [
+            "0",
+            "1"
+          ],
+          "equiv": "12",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "7/12"
+          ],
+          "counts": [
+            "1",
+            "6"
+          ],
+          "shares": [
+            "1/2",
+            "1/2"
+          ],
+          "sorted": [
+            "1/2",
+            "1/2"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "5"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          6
+        ]
+      ]
+    }
+  },
+  "disjoint": {
+    "AB": {
+      "capacity": [
+        6,
+        10
+      ],
+      "a": [
+        3,
+        0
+      ],
+      "b": [
+        0,
+        2
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "AB",
+      "feasible": 18,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "3",
+                "10"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "3",
+                "6"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "0",
+                "4"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                4
+              ],
+              "remaining": [
+                "0",
+                "2"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                5
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "3",
+                "10"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                2,
+                1
+              ],
+              "remaining": [
+                "0",
+                "8"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "6"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "0",
+                "4"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                4
+              ],
+              "remaining": [
+                "0",
+                "2"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                5
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "AB",
+              "equal_priority": true,
+              "award": "A",
+              "counts": [
+                1,
+                0
+              ],
+              "remaining": [
+                "3",
+                "10"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "3",
+                "6"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                4
+              ],
+              "remaining": [
+                "3",
+                "2"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "AB",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "3",
+                "0"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                5
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            "2",
+            "5"
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    "BA": {
+      "capacity": [
+        6,
+        10
+      ],
+      "a": [
+        3,
+        0
+      ],
+      "b": [
+        0,
+        2
+      ],
+      "arrival": [
+        0,
+        0
+      ],
+      "split": 1,
+      "tie": "BA",
+      "feasible": 18,
+      "policies": {
+        "dominant": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "6",
+                "8"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "3",
+                "6"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                1,
+                3
+              ],
+              "remaining": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "0",
+                "4"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                4
+              ],
+              "remaining": [
+                "0",
+                "2"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                5
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "count": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "6",
+                "8"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                1
+              ],
+              "remaining": [
+                "3",
+                "8"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                1,
+                2
+              ],
+              "remaining": [
+                "3",
+                "6"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                2
+              ],
+              "remaining": [
+                "0",
+                "6"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                3
+              ],
+              "remaining": [
+                "0",
+                "4"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                4
+              ],
+              "remaining": [
+                "0",
+                "2"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "B",
+              "equal_priority": false,
+              "award": "B",
+              "counts": [
+                2,
+                5
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "cpu": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "blocked_by": {
+            "A": [
+              "CPU"
+            ],
+            "B": [
+              "memory"
+            ]
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                1
+              ],
+              "remaining": [
+                "6",
+                "8"
+              ]
+            },
+            {
+              "tick": 1,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                2
+              ],
+              "remaining": [
+                "6",
+                "6"
+              ]
+            },
+            {
+              "tick": 2,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                3
+              ],
+              "remaining": [
+                "6",
+                "4"
+              ]
+            },
+            {
+              "tick": 3,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                4
+              ],
+              "remaining": [
+                "6",
+                "2"
+              ]
+            },
+            {
+              "tick": 4,
+              "eligible": "BA",
+              "equal_priority": true,
+              "award": "B",
+              "counts": [
+                0,
+                5
+              ],
+              "remaining": [
+                "6",
+                "0"
+              ]
+            },
+            {
+              "tick": 5,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                1,
+                5
+              ],
+              "remaining": [
+                "3",
+                "0"
+              ]
+            },
+            {
+              "tick": 6,
+              "eligible": "A",
+              "equal_priority": false,
+              "award": "A",
+              "counts": [
+                2,
+                5
+              ],
+              "remaining": [
+                "0",
+                "0"
+              ]
+            }
+          ]
+        },
+        "fair": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "volume": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            2,
+            5
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ],
+          "optima": [
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "fluid": {
+          "utilization": [
+            "1",
+            "1"
+          ],
+          "counts": [
+            "2",
+            "5"
+          ],
+          "shares": [
+            "1",
+            "1"
+          ],
+          "sorted": [
+            "1",
+            "1"
+          ],
+          "equiv": "7",
+          "remaining": [
+            "0",
+            "0"
+          ]
+        }
+      },
+      "frontier": [
+        [
+          2,
+          5
+        ]
+      ]
+    }
+  }
+}

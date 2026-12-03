@@ -1,0 +1,7 @@
+{
+  "memory": {"payload": 0, "ready": 0},
+  "threads": [
+    [["write", "payload", 42], ["write", "ready", 1]],
+    [["read", "ready", "flag"], ["read", "payload", "seen"]]
+  ]
+}

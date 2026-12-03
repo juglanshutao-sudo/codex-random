@@ -1,0 +1,19 @@
+GNU make pipe exit 0 stdout --jobserver-auth=3,4 before 2b2b during=empty after 2b2b exit 129
+{"type": "task", "line": 1, "status": "failed", "returncode": 143}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 129}
+ {"type": "task", "line": 1, "status": "failed", "returncode": -15}
+{"type": "task", "line": 2, "status": "failed", "returncode": -15}
+{"type": "task", "line": 3, "status": "failed", "returncode": -15}
+{"type": "summary", "total": 3, "counts": {"failed": 3}, "exit": 143}
+
+ stderr 
+GNU make fifo exit 0 stdout --jobserver-auth=fifo:/tmp/GMfifo26574 before 2b2b during=empty after 2b2b exit 129
+{"type": "task", "line": 1, "status": "failed", "returncode": 143}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 129}
+ {"type": "task", "line": 1, "status": "failed", "returncode": -15}
+{"type": "task", "line": 2, "status": "failed", "returncode": -15}
+{"type": "task", "line": 3, "status": "failed", "returncode": -15}
+{"type": "summary", "total": 3, "counts": {"failed": 3}, "exit": 143}
+
+ stderr 
+PASS real pipe and FIFO token conservation under SIGHUP

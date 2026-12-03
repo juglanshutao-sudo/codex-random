@@ -1,0 +1,37 @@
+{
+  "identical_columns": [
+    "family",
+    "case",
+    "n",
+    "m",
+    "arcs",
+    "optimum",
+    "baseline",
+    "cycles",
+    "witness",
+    "translated",
+    "affine",
+    "dp_scans",
+    "dp_updates"
+  ],
+  "rows_by_family": {
+    "named": {
+      "equal": 3,
+      "global_scans": 43,
+      "scc_scans": 21,
+      "lower": 2
+    },
+    "ternary": {
+      "equal": 12649,
+      "global_scans": 136074,
+      "scc_scans": 118848,
+      "lower": 7034
+    },
+    "random": {
+      "equal": 391,
+      "global_scans": 12198,
+      "scc_scans": 9817,
+      "lower": 309
+    }
+  }
+}

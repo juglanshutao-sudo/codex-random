@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星核分野 · Orbit Parcel</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><i class="symbol" aria-hidden="true"></i><strong>ORBIT PARCEL</strong></div><span class="edition">半转分区谜题</span></header>
+<main>
+<section class="intro"><div><h1>星核分野<span>。</span></h1><p>选一颗星核，点格子认领它与半转后的对应格。每片领地都要四邻相连。</p></div><label class="picker">选择星图<select id="level"></select></label></section>
+<div class="layout"><section class="map"><div class="section-title"><h2 id="chartName"></h2><span id="dimensions"></span></div>
+<div class="palette" aria-label="认领工具" id="palette"></div>
+<div class="field"><div class="chart" id="chart"></div></div>
+<div class="ruler"><span>◎ 星核</span><span>字母标记领地</span><span id="progress"></span></div></section>
+<aside><h2>推理记录</h2><div class="note" role="status" aria-live="polite"><span id="tag"></span><h3 id="message"></h3><ul id="reasons"></ul></div><div id="proofs"></div>
+<button id="hint" class="primary">寻找强制对 <span>↗</span></button><button id="apply" hidden>认领提示中的格对</button>
+<div class="actions"><button id="undo">撤销</button><button id="submit">交卷核验</button></div>
+<details><summary>怎么玩</summary><p>每颗星核接触的格子构成该区起点，已锁定。绕星核转 180° 后，领地须与自身重合；同一字母的格还要能沿边相通。填满棋盘后交卷。</p><p>点另一个字母可修改认领。点击擦除工具，再点可疑格。方向键可移动格子焦点，回车或空格认领。</p></details>
+<div class="foot-actions"><button id="restart">重新开始</button><a id="paper">打印题纸与解答 ↗</a></div>
+</aside></div></main>
+<script src="engine.js"></script><script src="levels.js"></script><script src="view.js"></script><script src="app.js"></script></html>

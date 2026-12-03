@@ -1,0 +1,47 @@
+{
+  "scene": "渡信",
+  "samples_per_window": 96,
+  "phase_count": 24,
+  "source_disc_px": 224,
+  "roi_xyxy": [
+    46,
+    64,
+    184,
+    160
+  ],
+  "rows": [
+    {
+      "hz": 8,
+      "exposure_ms": 0,
+      "turns": 0.0,
+      "phase_rms_srgb": 34.412617,
+      "front_fraction_min": 0.0,
+      "front_fraction_max": 1.0
+    },
+    {
+      "hz": 8,
+      "exposure_ms": 31.25,
+      "turns": 0.25,
+      "phase_rms_srgb": 19.544544,
+      "front_fraction_min": 0.0,
+      "front_fraction_max": 1.0
+    },
+    {
+      "hz": 8,
+      "exposure_ms": 125,
+      "turns": 1.0,
+      "phase_rms_srgb": 0.0,
+      "front_fraction_min": 0.5,
+      "front_fraction_max": 0.5
+    },
+    {
+      "hz": 4,
+      "exposure_ms": 250,
+      "turns": 1.0,
+      "phase_rms_srgb": 0.0,
+      "front_fraction_min": 0.5,
+      "front_fraction_max": 0.5,
+      "max_delta_vs_8hz_125ms": 0
+    }
+  ]
+}

@@ -1,0 +1,1609 @@
+{
+  "selected_pair": [
+    "A",
+    "D"
+  ],
+  "legal_exchanges": 54,
+  "distinct_designs": 23,
+  "original_reappears": true,
+  "robust_designs": 18,
+  "robust_actions": 36,
+  "robust_groups": [
+    {
+      "intact_selected": "10/11",
+      "worst_after_loss": "9",
+      "design_count": 4,
+      "action_count": 8,
+      "pareto": true
+    },
+    {
+      "intact_selected": "8/7",
+      "worst_after_loss": "22/3",
+      "design_count": 8,
+      "action_count": 16,
+      "pareto": true
+    },
+    {
+      "intact_selected": "6/5",
+      "worst_after_loss": "6",
+      "design_count": 6,
+      "action_count": 12,
+      "pareto": true
+    }
+  ],
+  "outcomes": [
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B2",
+        "C"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B2",
+          "C"
+        ],
+        [
+          "B1",
+          "B",
+          "B3",
+          "C"
+        ],
+        [
+          "B1",
+          "B",
+          "B7",
+          "D"
+        ],
+        [
+          "B2",
+          "B",
+          "B3",
+          "A"
+        ],
+        [
+          "B3",
+          "C",
+          "B7",
+          "D"
+        ],
+        [
+          "B4",
+          "D",
+          "B5",
+          "F"
+        ],
+        [
+          "B4",
+          "E",
+          "B6",
+          "F"
+        ],
+        [
+          "B4",
+          "E",
+          "B7",
+          "A"
+        ],
+        [
+          "B5",
+          "E",
+          "B6",
+          "D"
+        ],
+        [
+          "B6",
+          "F",
+          "B7",
+          "A"
+        ]
+      ],
+      "action_count": 10,
+      "blocks": {
+        "B1": [
+          "C",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "A"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "2",
+      "worst_loss_blocks": [
+        "B7"
+      ],
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B4",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B4",
+          "D"
+        ],
+        [
+          "B1",
+          "B",
+          "B4",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "D",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "A",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B4",
+        "E"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B4",
+          "E"
+        ],
+        [
+          "B1",
+          "B",
+          "B4",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "E",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "A"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B5",
+        "E"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B5",
+          "E"
+        ],
+        [
+          "B1",
+          "B",
+          "B5",
+          "F"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "E",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "A",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B5",
+        "F"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B5",
+          "F"
+        ],
+        [
+          "B1",
+          "B",
+          "B5",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "F",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "A"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B6",
+        "F"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B6",
+          "F"
+        ],
+        [
+          "B1",
+          "B",
+          "B6",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "F",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "A",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B1",
+        "A",
+        "B6",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B1",
+          "A",
+          "B6",
+          "D"
+        ],
+        [
+          "B1",
+          "B",
+          "B6",
+          "F"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "D",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "A"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B4",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B4",
+          "D"
+        ],
+        [
+          "B2",
+          "C",
+          "B4",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "D",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "B",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B4",
+        "E"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B4",
+          "E"
+        ],
+        [
+          "B2",
+          "C",
+          "B4",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "E",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "B"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B5",
+        "E"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B5",
+          "E"
+        ],
+        [
+          "B2",
+          "C",
+          "B5",
+          "F"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "E",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "B",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B5",
+        "F"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B5",
+          "F"
+        ],
+        [
+          "B2",
+          "C",
+          "B5",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "F",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "B"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B6",
+        "F"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B6",
+          "F"
+        ],
+        [
+          "B2",
+          "C",
+          "B6",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "F",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "B",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B6",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B6",
+          "D"
+        ],
+        [
+          "B2",
+          "C",
+          "B6",
+          "F"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "D",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "B"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B7",
+        "A"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B7",
+          "A"
+        ],
+        [
+          "B2",
+          "C",
+          "B7",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "A",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "B",
+          "D"
+        ]
+      },
+      "intact_selected": "4",
+      "worst_loss_blocks": [
+        "B7"
+      ],
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B2",
+        "B",
+        "B7",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B2",
+          "B",
+          "B7",
+          "D"
+        ],
+        [
+          "B2",
+          "C",
+          "B7",
+          "A"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "D",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "B"
+        ]
+      },
+      "intact_selected": "4",
+      "worst_loss_blocks": [
+        "B2"
+      ],
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B4",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B3",
+          "C",
+          "B4",
+          "D"
+        ],
+        [
+          "B3",
+          "A",
+          "B4",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "D",
+          "A"
+        ],
+        "B4": [
+          "C",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B4",
+        "E"
+      ],
+      "swaps": [
+        [
+          "B3",
+          "C",
+          "B4",
+          "E"
+        ],
+        [
+          "B3",
+          "A",
+          "B4",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "E",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "C"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B5",
+        "E"
+      ],
+      "swaps": [
+        [
+          "B3",
+          "C",
+          "B5",
+          "E"
+        ],
+        [
+          "B3",
+          "A",
+          "B5",
+          "F"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "E",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "C",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B5",
+        "F"
+      ],
+      "swaps": [
+        [
+          "B3",
+          "C",
+          "B5",
+          "F"
+        ],
+        [
+          "B3",
+          "A",
+          "B5",
+          "E"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "F",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "C"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "8/7",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "22/3"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B6",
+        "F"
+      ],
+      "swaps": [
+        [
+          "B3",
+          "C",
+          "B6",
+          "F"
+        ],
+        [
+          "B3",
+          "A",
+          "B6",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "F",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "C",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "6/5",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "6"
+    },
+    {
+      "example_swap": [
+        "B3",
+        "C",
+        "B6",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B3",
+          "C",
+          "B6",
+          "D"
+        ],
+        [
+          "B3",
+          "A",
+          "B6",
+          "F"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "D",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "E",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "C"
+        ],
+        "B7": [
+          "A",
+          "D"
+        ]
+      },
+      "intact_selected": "10/11",
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "min_estimable": 15,
+      "robust": true,
+      "worst_after_loss": "9"
+    },
+    {
+      "example_swap": [
+        "B5",
+        "E",
+        "B7",
+        "A"
+      ],
+      "swaps": [
+        [
+          "B5",
+          "E",
+          "B7",
+          "A"
+        ],
+        [
+          "B5",
+          "F",
+          "B7",
+          "D"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "A",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "E",
+          "D"
+        ]
+      },
+      "intact_selected": "4",
+      "worst_loss_blocks": [
+        "B5"
+      ],
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    },
+    {
+      "example_swap": [
+        "B5",
+        "E",
+        "B7",
+        "D"
+      ],
+      "swaps": [
+        [
+          "B5",
+          "E",
+          "B7",
+          "D"
+        ],
+        [
+          "B5",
+          "F",
+          "B7",
+          "A"
+        ]
+      ],
+      "action_count": 2,
+      "blocks": {
+        "B1": [
+          "A",
+          "B"
+        ],
+        "B2": [
+          "B",
+          "C"
+        ],
+        "B3": [
+          "C",
+          "A"
+        ],
+        "B4": [
+          "D",
+          "E"
+        ],
+        "B5": [
+          "D",
+          "F"
+        ],
+        "B6": [
+          "F",
+          "D"
+        ],
+        "B7": [
+          "A",
+          "E"
+        ]
+      },
+      "intact_selected": "4",
+      "worst_loss_blocks": [
+        "B7"
+      ],
+      "min_estimable": 6,
+      "robust": false,
+      "worst_after_loss": null
+    }
+  ],
+  "pair_count": 15,
+  "protection_levels": [
+    {
+      "min_estimable": 15,
+      "design_count": 18,
+      "action_count": 36,
+      "example_swap": [
+        "B1",
+        "A",
+        "B4",
+        "D"
+      ],
+      "worst_loss_blocks": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "min_estimable": 6,
+      "design_count": 5,
+      "action_count": 18,
+      "example_swap": [
+        "B1",
+        "A",
+        "B2",
+        "C"
+      ],
+      "worst_loss_blocks": [
+        "B7"
+      ]
+    }
+  ]
+}

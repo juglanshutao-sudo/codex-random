@@ -1,0 +1,67 @@
+{
+  "verdict": "nonempty",
+  "reachable_states": 3,
+  "reachable_edges": 3,
+  "components": [
+    {
+      "states": [
+        [
+          "start",
+          "start"
+        ],
+        [
+          "turn-L",
+          "turn-L"
+        ],
+        [
+          "turn-R",
+          "turn-R"
+        ]
+      ],
+      "cyclic": true,
+      "left_marks": [
+        [
+          "turn-L",
+          "turn-L"
+        ]
+      ],
+      "right_marks": [
+        [
+          "turn-R",
+          "turn-R"
+        ]
+      ],
+      "excluded_by": []
+    }
+  ],
+  "witness": {
+    "prefix": {
+      "symbols": [],
+      "left": [
+        "start"
+      ],
+      "right": [
+        "start"
+      ]
+    },
+    "loop": {
+      "symbols": [
+        "tick",
+        "tick",
+        "tick"
+      ],
+      "left": [
+        "start",
+        "turn-L",
+        "turn-R",
+        "start"
+      ],
+      "right": [
+        "start",
+        "turn-L",
+        "turn-R",
+        "start"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "entry": "count",
+  "input": [
+    5
+  ],
+  "choices": [],
+  "step_limit": 100,
+  "trace": [
+    {
+      "function": "count",
+      "args": [
+        5
+      ],
+      "rule": "count#2"
+    },
+    {
+      "function": "count",
+      "args": [
+        4
+      ],
+      "rule": "count#2"
+    },
+    {
+      "function": "count",
+      "args": [
+        3
+      ],
+      "rule": "count#2"
+    },
+    {
+      "function": "count",
+      "args": [
+        2
+      ],
+      "rule": "count#2"
+    },
+    {
+      "function": "count",
+      "args": [
+        1
+      ],
+      "rule": "count#2"
+    },
+    {
+      "function": "count",
+      "args": [
+        0
+      ],
+      "rule": "count#1"
+    }
+  ],
+  "status": "returned",
+  "value": 0,
+  "choices_consumed": 0
+}

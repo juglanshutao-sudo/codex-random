@@ -1,0 +1,173 @@
+{
+  "tree": "T003",
+  "newick": "('A','B',('C',('D','E')));",
+  "site": "02 行人",
+  "score": 2,
+  "alphabet": [
+    "人",
+    "客"
+  ],
+  "all_missing": false,
+  "assignment_count": 2,
+  "pattern_count": 2,
+  "nodes": [
+    {
+      "id": "I1",
+      "possible_states": [
+        "人",
+        "客"
+      ]
+    },
+    {
+      "id": "I2",
+      "possible_states": [
+        "人",
+        "客"
+      ]
+    },
+    {
+      "id": "I3",
+      "possible_states": [
+        "人"
+      ]
+    },
+    {
+      "id": "W1",
+      "possible_states": [
+        "客"
+      ],
+      "witness": "A",
+      "observation": "客"
+    },
+    {
+      "id": "W2",
+      "possible_states": [
+        "人"
+      ],
+      "witness": "B",
+      "observation": "人"
+    },
+    {
+      "id": "W3",
+      "possible_states": [
+        "客"
+      ],
+      "witness": "C",
+      "observation": "客"
+    },
+    {
+      "id": "W4",
+      "possible_states": [
+        "人"
+      ],
+      "witness": "D",
+      "observation": "人"
+    },
+    {
+      "id": "W5",
+      "possible_states": [
+        "人"
+      ],
+      "witness": "E",
+      "observation": "人"
+    }
+  ],
+  "edges": [
+    {
+      "nodes": [
+        "I1",
+        "W1"
+      ],
+      "changed_classes": 1
+    },
+    {
+      "nodes": [
+        "I1",
+        "W2"
+      ],
+      "changed_classes": 1
+    },
+    {
+      "nodes": [
+        "I1",
+        "I2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W3",
+        "I2"
+      ],
+      "changed_classes": 1
+    },
+    {
+      "nodes": [
+        "W4",
+        "I3"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I2",
+        "I3"
+      ],
+      "changed_classes": 1
+    },
+    {
+      "nodes": [
+        "W5",
+        "I3"
+      ],
+      "changed_classes": 0
+    }
+  ],
+  "examples": [
+    {
+      "states": {
+        "I1": "人",
+        "I2": "人",
+        "I3": "人",
+        "W4": "人",
+        "W5": "人",
+        "W3": "客",
+        "W1": "客",
+        "W2": "人"
+      },
+      "changes": [
+        [
+          "I1",
+          "W1"
+        ],
+        [
+          "W3",
+          "I2"
+        ]
+      ]
+    },
+    {
+      "states": {
+        "I1": "客",
+        "I2": "客",
+        "I3": "人",
+        "W4": "人",
+        "W5": "人",
+        "W3": "客",
+        "W1": "客",
+        "W2": "人"
+      },
+      "changes": [
+        [
+          "I1",
+          "W2"
+        ],
+        [
+          "I2",
+          "I3"
+        ]
+      ]
+    }
+  ],
+  "input_sha256": "52d5de81d5090a9db304d031cc4fd71e7f8712eff9c5a82b32e85f1e9b658853"
+}

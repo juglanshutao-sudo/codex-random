@@ -1,0 +1,53 @@
+{
+  "slug": "lineage-horizon",
+  "title": "同均值的家谱会在哪一代消失",
+  "category": "F",
+  "goal": "用同均值的后代分布揭示期望家谱规模、截至某代消失、最终消失三者的差异。",
+  "action": "选择或编辑有限后代概率表与观察代数，将两组同均值家谱并排对照。",
+  "mechanism": "从 q0=0 迭代概率生成函数 q(t+1)=G(qt)，求 [0,1] 上最小不动点；独立卷积计算短期完整代规模分布。",
+  "io": "输入后代概率、有几条独立起始支系和期限，输出逐代消失质量、最终消失概率、尚待发生的消失质量与期望规模。",
+  "novelty": "核对 20261201-fadabdc2-P01 的越垒链首达及 20261201-a93e6c-P10 的空间分枝表现。这里状态是独立家谱的世代数量，问题是相同期望成长率下死亡质量与期限的关系。",
+  "risks": [
+    "临界过程收敛很慢，以迭代次数当充分精度会把期限值误报为最终值。",
+    "恒生一子的 G(s)=s 有整段不动点，普通数值求根会任意选根。"
+  ],
+  "unknown": "远期高期望能否伴随高消失概率，观察代数多长时，有限期限结论还与最终结论明显不同？",
+  "check": "均值均为 1.2：P(0,2)=(.4,.6) 的最终概率为 2/3，而 P(1,2)=(.8,.2) 的最终概率为 0。小代数完整卷积验证 G 的迭代；两初祖最终取 q²。",
+  "conditions": "亚临界、临界含零后代、临界恒一、超临界含或不含零；按代数与初祖数扫参。",
+  "value": "说明为什么平均增速无法单独推出家谱存续概率，并把有限跟踪产生的漏计量化。",
+  "refs": [
+    {
+      "title": "Lalley, Branching Processes",
+      "url": "https://galton.uchicago.edu/~lalley/Courses/312/Branching.pdf",
+      "observation": "从独立同分布后代和推导世代生成函数，在均值小于一时给出最终灭绝结论。"
+    },
+    {
+      "title": "Singh, The Galton–Watson Branching Process",
+      "url": "https://math.uchicago.edu/~may/REU2024/REUPapers/Singh.pdf",
+      "observation": "从一名始祖出发，并给出零或两个后代的二点模型，适合校验二次生成函数。"
+    },
+    {
+      "title": "Siegrist, Discrete-Time Branching Chains",
+      "url": "https://www.randomservices.org/random/markov/Branching.html",
+      "observation": "从多个初祖出发等价于独立过程之和，各代转移概率是后代分布的卷积幂。"
+    }
+  ],
+  "query": "Galton.Watson|branching.process|extinction|lineage.horizon|分枝过程|分支过程|灭绝概率|消失概率|首达",
+  "group": "science",
+  "selected": true,
+  "slot": "P03",
+  "directory": "lineage-horizon--b9067e--p03",
+  "history_lookup": {
+    "query": "Galton.Watson|branching.process|extinction|lineage.horizon|分枝过程|分支过程|灭绝概率|消失概率|首达",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "brownian-barrier--a9e47c31--p02",
+      "refracted-arrival--7e32a9--p03"
+    ],
+    "registry_hits": [
+      "registry/20261201-a9e47c31/P02.json",
+      "registry/20261201-fadabdc2/P01.json"
+    ]
+  }
+}

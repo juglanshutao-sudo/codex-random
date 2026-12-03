@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#232b27"><title>失落的字幕卡 · 默片修复室</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><div class="mastin">
+  <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>失落的字幕卡</span></div>
+  <div class="archive-en" lang="en">THE INTERTITLE ARCHIVE</div>
+  <label class="reelpick">换卷 <select id="film" aria-label="切换片卷"></select></label>
+</div></header>
+<main>
+  <section class="intro"><div><div class="filmmeta" id="meta"></div><h1 id="title"></h1><p id="premise"></p></div>
+    <button class="outline" id="source-play"><span aria-hidden="true">▷</span> 放映缺卡原片</button></section>
+  <div class="bench">
+    <section class="viewer" aria-label="检片窗">
+      <div class="meter"><span><i class="dot"></i> 检片窗</span><span id="meter"></span></div>
+      <div class="perfs" aria-hidden="true"></div>
+      <div id="stage"></div>
+      <div class="perfs lower" aria-hidden="true"></div>
+      <div class="under"><div><span id="shot-number"></span><h2 id="shot-title"></h2></div><button class="light-outline" id="inspect">放大物证 <span aria-hidden="true">⌕</span></button></div>
+      <div id="strip" class="strip" role="group" aria-label="挑选固定镜头"></div>
+      <div class="under-foot"><span>镜头顺序已锁定</span><button id="docs" class="light-link">浏览全卷档案 ↗</button></div>
+    </section>
+    <section class="paper" aria-label="字幕校对桌">
+      <div class="paper-head"><div class="kicker">INTERTITLE DESK</div><span class="count" id="count"></span></div>
+      <h2>字幕校对桌</h2>
+      <div id="slots" class="slots" role="group" aria-label="选择字幕卡槽"></div>
+      <div id="sync" role="status"></div>
+      <div id="form"></div>
+      <p id="notice" role="status"></p>
+    </section>
+  </div>
+  <footer><span>原创新编默片 · 无声放映</span><span id="save-state">修复记录保存在此浏览器</span></footer>
+</main>
+<dialog id="dlg"><div id="dialog-body"></div></dialog>
+<script src="reels.js"></script><script src="engine.js"></script><script src="drafts.js"></script><script src="app.js"></script>
+</body></html>

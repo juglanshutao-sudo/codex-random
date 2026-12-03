@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 770" role="img" aria-labelledby="t d">
+<title id="t">How rotating a Läuchli matrix changes the effect of rounding</title>
+<desc id="d">Maximum Gram error in sparse and mixed coordinates, grouped by arithmetic precision and projection count. A shaded band marks loss of stored rank in mixed coordinates.</desc>
+<rect width="1010" height="770" fill="#faf9f5"/><g fill="#152d36" font-family="DejaVu Sans,Arial,sans-serif">
+<text x="34" y="45" font-size="28" font-weight="bold">Same exact spectrum, different stored columns</text>
+<text x="35" y="75" font-size="15">15 columns · one or two classical projection passes · maximum entry of |QᵀQ − I|</text>
+<path d="M38,104h35" stroke="#a53529" stroke-width="3"/><text x="80" y="110" font-size="14">Sparse</text>
+<path d="M178,104h35" stroke="#146a87" stroke-width="3" stroke-dasharray="7 3"/><text x="220" y="110" font-size="14">Hadamard mixed</text>
+<rect x="397" y="96" width="33" height="12" fill="#dce4e2"/><text x="439" y="110" font-size="14">Mixed input stored at rank 1</text>
+<text x="78" y="147" font-size="18" font-weight="bold">binary32 · CGS</text>
+<rect x="251.33" y="164" width="216.67" height="205" fill="#dce4e2"/>
+<path d="M78,369.00h390" stroke="#c6ceca"/><text x="71" y="373.00" text-anchor="end" font-size="12">10^-18</text>
+<path d="M78,334.83h390" stroke="#c6ceca"/><text x="71" y="338.83" text-anchor="end" font-size="12">10^-15</text>
+<path d="M78,300.67h390" stroke="#c6ceca"/><text x="71" y="304.67" text-anchor="end" font-size="12">10^-12</text>
+<path d="M78,266.50h390" stroke="#c6ceca"/><text x="71" y="270.50" text-anchor="end" font-size="12">10^-9</text>
+<path d="M78,232.33h390" stroke="#c6ceca"/><text x="71" y="236.33" text-anchor="end" font-size="12">10^-6</text>
+<path d="M78,198.17h390" stroke="#c6ceca"/><text x="71" y="202.17" text-anchor="end" font-size="12">10^-3</text>
+<path d="M78,164.00h390" stroke="#c6ceca"/><text x="71" y="168.00" text-anchor="end" font-size="12">10^0</text>
+<text x="78.00" y="391" text-anchor="middle" font-size="12">0</text>
+<text x="143.00" y="391" text-anchor="middle" font-size="12">3</text>
+<text x="208.00" y="391" text-anchor="middle" font-size="12">6</text>
+<text x="273.00" y="391" text-anchor="middle" font-size="12">9</text>
+<text x="338.00" y="391" text-anchor="middle" font-size="12">12</text>
+<text x="403.00" y="391" text-anchor="middle" font-size="12">15</text>
+<text x="468.00" y="391" text-anchor="middle" font-size="12">18</text>
+<polyline fill="none" stroke="#a53529" stroke-width="2.4" stroke-dasharray="" points="78.00,239.89 99.67,222.94 121.33,200.81 143.00,176.69 164.67,167.43 186.33,167.43 208.00,167.43 229.67,167.43 251.33,167.43 273.00,167.43 294.67,167.43 316.33,167.43 338.00,167.43 359.67,167.43 381.33,167.43 403.00,167.43 424.67,167.43 446.33,167.43 468.00,167.43"/>
+<polyline fill="none" stroke="#146a87" stroke-width="2.4" stroke-dasharray="7 3" points="78.00,238.27 99.67,223.22 121.33,199.87 143.00,173.41 164.67,164.00 186.33,164.00 208.00,164.00 229.67,167.43"/>
+<text x="273.0" y="419" font-size="13" text-anchor="middle">k,  μ = 10⁻ᵏ</text>
+<text x="563" y="147" font-size="18" font-weight="bold">binary64 · CGS</text>
+<rect x="931.33" y="164" width="21.67" height="205" fill="#dce4e2"/>
+<path d="M563,369.00h390" stroke="#c6ceca"/><text x="556" y="373.00" text-anchor="end" font-size="12">10^-18</text>
+<path d="M563,334.83h390" stroke="#c6ceca"/><text x="556" y="338.83" text-anchor="end" font-size="12">10^-15</text>
+<path d="M563,300.67h390" stroke="#c6ceca"/><text x="556" y="304.67" text-anchor="end" font-size="12">10^-12</text>
+<path d="M563,266.50h390" stroke="#c6ceca"/><text x="556" y="270.50" text-anchor="end" font-size="12">10^-9</text>
+<path d="M563,232.33h390" stroke="#c6ceca"/><text x="556" y="236.33" text-anchor="end" font-size="12">10^-6</text>
+<path d="M563,198.17h390" stroke="#c6ceca"/><text x="556" y="202.17" text-anchor="end" font-size="12">10^-3</text>
+<path d="M563,164.00h390" stroke="#c6ceca"/><text x="556" y="168.00" text-anchor="end" font-size="12">10^0</text>
+<text x="563.00" y="391" text-anchor="middle" font-size="12">0</text>
+<text x="628.00" y="391" text-anchor="middle" font-size="12">3</text>
+<text x="693.00" y="391" text-anchor="middle" font-size="12">6</text>
+<text x="758.00" y="391" text-anchor="middle" font-size="12">9</text>
+<text x="823.00" y="391" text-anchor="middle" font-size="12">12</text>
+<text x="888.00" y="391" text-anchor="middle" font-size="12">15</text>
+<text x="953.00" y="391" text-anchor="middle" font-size="12">18</text>
+<polyline fill="none" stroke="#a53529" stroke-width="2.4" stroke-dasharray="" points="563.00,340.66 584.67,322.33 606.33,297.69 628.00,281.78 649.67,256.01 671.33,237.14 693.00,210.85 714.67,185.37 736.33,167.43 758.00,167.43 779.67,167.43 801.33,167.43 823.00,167.43 844.67,167.43 866.33,167.43 888.00,167.43 909.67,167.43 931.33,167.43 953.00,167.43"/>
+<polyline fill="none" stroke="#146a87" stroke-width="2.4" stroke-dasharray="7 3" points="563.00,341.32 584.67,320.58 606.33,297.49 628.00,273.29 649.67,251.17 671.33,226.65 693.00,203.36 714.67,181.94 736.33,167.43 758.00,164.00 779.67,164.00 801.33,167.43 823.00,164.00 844.67,164.00 866.33,167.43 888.00,164.00 909.67,164.00"/>
+<text x="758.0" y="419" font-size="13" text-anchor="middle">k,  μ = 10⁻ᵏ</text>
+<text x="78" y="442" font-size="18" font-weight="bold">binary32 · CGS2</text>
+<rect x="251.33" y="459" width="216.67" height="205" fill="#dce4e2"/>
+<path d="M78,664.00h390" stroke="#c6ceca"/><text x="71" y="668.00" text-anchor="end" font-size="12">10^-18</text>
+<path d="M78,629.83h390" stroke="#c6ceca"/><text x="71" y="633.83" text-anchor="end" font-size="12">10^-15</text>
+<path d="M78,595.67h390" stroke="#c6ceca"/><text x="71" y="599.67" text-anchor="end" font-size="12">10^-12</text>
+<path d="M78,561.50h390" stroke="#c6ceca"/><text x="71" y="565.50" text-anchor="end" font-size="12">10^-9</text>
+<path d="M78,527.33h390" stroke="#c6ceca"/><text x="71" y="531.33" text-anchor="end" font-size="12">10^-6</text>
+<path d="M78,493.17h390" stroke="#c6ceca"/><text x="71" y="497.17" text-anchor="end" font-size="12">10^-3</text>
+<path d="M78,459.00h390" stroke="#c6ceca"/><text x="71" y="463.00" text-anchor="end" font-size="12">10^0</text>
+<text x="78.00" y="686" text-anchor="middle" font-size="12">0</text>
+<text x="143.00" y="686" text-anchor="middle" font-size="12">3</text>
+<text x="208.00" y="686" text-anchor="middle" font-size="12">6</text>
+<text x="273.00" y="686" text-anchor="middle" font-size="12">9</text>
+<text x="338.00" y="686" text-anchor="middle" font-size="12">12</text>
+<text x="403.00" y="686" text-anchor="middle" font-size="12">15</text>
+<text x="468.00" y="686" text-anchor="middle" font-size="12">18</text>
+<polyline fill="none" stroke="#a53529" stroke-width="2.4" stroke-dasharray="" points="78.00,537.46 99.67,537.50 121.33,537.96 143.00,536.15 164.67,535.50 186.33,536.48 208.00,537.09 229.67,536.18 251.33,538.50 273.00,536.31 294.67,537.16 316.33,536.92 338.00,537.91 359.67,536.70 381.33,537.26 403.00,537.20 424.67,538.60 446.33,536.32 468.00,538.50"/>
+<polyline fill="none" stroke="#146a87" stroke-width="2.4" stroke-dasharray="7 3" points="78.00,532.66 99.67,534.80 121.33,536.36 143.00,536.14 164.67,534.99 186.33,536.30 208.00,534.52 229.67,459.00"/>
+<text x="273.0" y="714" font-size="13" text-anchor="middle">k,  μ = 10⁻ᵏ</text>
+<text x="563" y="442" font-size="18" font-weight="bold">binary64 · CGS2</text>
+<rect x="931.33" y="459" width="21.67" height="205" fill="#dce4e2"/>
+<path d="M563,664.00h390" stroke="#c6ceca"/><text x="556" y="668.00" text-anchor="end" font-size="12">10^-18</text>
+<path d="M563,629.83h390" stroke="#c6ceca"/><text x="556" y="633.83" text-anchor="end" font-size="12">10^-15</text>
+<path d="M563,595.67h390" stroke="#c6ceca"/><text x="556" y="599.67" text-anchor="end" font-size="12">10^-12</text>
+<path d="M563,561.50h390" stroke="#c6ceca"/><text x="556" y="565.50" text-anchor="end" font-size="12">10^-9</text>
+<path d="M563,527.33h390" stroke="#c6ceca"/><text x="556" y="531.33" text-anchor="end" font-size="12">10^-6</text>
+<path d="M563,493.17h390" stroke="#c6ceca"/><text x="556" y="497.17" text-anchor="end" font-size="12">10^-3</text>
+<path d="M563,459.00h390" stroke="#c6ceca"/><text x="556" y="463.00" text-anchor="end" font-size="12">10^0</text>
+<text x="563.00" y="686" text-anchor="middle" font-size="12">0</text>
+<text x="628.00" y="686" text-anchor="middle" font-size="12">3</text>
+<text x="693.00" y="686" text-anchor="middle" font-size="12">6</text>
+<text x="758.00" y="686" text-anchor="middle" font-size="12">9</text>
+<text x="823.00" y="686" text-anchor="middle" font-size="12">12</text>
+<text x="888.00" y="686" text-anchor="middle" font-size="12">15</text>
+<text x="953.00" y="686" text-anchor="middle" font-size="12">18</text>
+<polyline fill="none" stroke="#a53529" stroke-width="2.4" stroke-dasharray="" points="563.00,634.73 584.67,635.85 606.33,635.80 628.00,636.02 649.67,636.96 671.33,638.58 693.00,637.55 714.67,637.10 736.33,636.40 758.00,636.51 779.67,636.20 801.33,636.21 823.00,635.98 844.67,635.66 866.33,637.73 888.00,635.96 909.67,638.38 931.33,637.66 953.00,636.20"/>
+<polyline fill="none" stroke="#146a87" stroke-width="2.4" stroke-dasharray="7 3" points="563.00,635.98 584.67,635.85 606.33,635.78 628.00,635.55 649.67,636.00 671.33,637.14 693.00,636.06 714.67,634.91 736.33,634.50 758.00,635.82 779.67,637.01 801.33,635.36 823.00,634.06 844.67,635.34 866.33,638.05 888.00,635.48 909.67,459.00"/>
+<text x="758.0" y="714" font-size="13" text-anchor="middle">k,  μ = 10⁻ᵏ</text>
+<text x="35" y="748" font-size="13">The mixed curve stops at its last full-rank input. All attempts, including reported breakdowns, remain in the CSV.</text></g></svg>

@@ -1,0 +1,73 @@
+P03 | source 3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364 | project count-canopy--4870ed28--p03
+CPython 3.12.14 | x86_64
+$ git ls-tree -rz 3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364 -- count-canopy--4870ed28--p03 | tree listing sha256 39f515819690e8cf1c604278dac3e4a557d93fc5196b73d96a8c07f644d7c077
+All 37 frozen blobs materialized by git cat-file and independently checked against their Git blob IDs.
+$ python3 -B -m unittest discover -s tests -v
+test_every_tiny_table (test_core.ExpectationTests.test_every_tiny_table) ... ok
+test_expected_miniatures (test_core.ExpectationTests.test_expected_miniatures) ... ok
+test_reject_bad_input (test_core.ExpectationTests.test_reject_bad_input) ... ok
+test_all_counts_and_curve_bounds (test_core.RegisteredTablesTests.test_all_counts_and_curve_bounds) ... ok
+test_chance_cli_edge_cell (test_extensions.DistributionTests.test_chance_cli_edge_cell) ... ok
+test_distributions_match_labelled_subsets (test_extensions.DistributionTests.test_distributions_match_labelled_subsets) ... ok
+test_joint_fixed_and_mixed (test_extensions.DistributionTests.test_joint_fixed_and_mixed) ... ok
+test_two_changes_in_direction (test_extensions.DistributionTests.test_two_changes_in_direction) ... ok
+test_exact_full_curves (test_extensions.PrecisionTests.test_exact_full_curves) ... ok
+test_near_tie_visible_in_compare_and_curve (test_extensions.PrecisionTests.test_near_tie_visible_in_compare_and_curve) ... ok
+test_near_zero_can_be_smaller_than_binary_float (test_extensions.PrecisionTests.test_near_zero_can_be_smaller_than_binary_float) ... ok
+test_sparse_huge_population (test_extensions.PrecisionTests.test_sparse_huge_population) ... ok
+test_bad_depth_no_partial_output (test_workflow.CliTests.test_bad_depth_no_partial_output) ... ok
+test_demo_and_scan (test_workflow.CliTests.test_demo_and_scan) ... ok
+test_reject_duplicate_and_blank_cells (test_workflow.CliTests.test_reject_duplicate_and_blank_cells) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.500s
+
+OK
+exit 0
+$ python3 -B run.py demo
+group_a,group_b,total_a,total_b,raw_a,raw_b,depth,expected_a,expected_b,delta_a_b,relation,sign_a_b
+A,B,600,360,30,18,36,8.783571762,15.941075605,-7.157503843,reversed,-1
+A,B,600,360,30,18,240,21.369616027,17.999999998,3.369616028,same,1
+exit 0
+$ python3 -B run.py experiment --output reproduced
+reproduced
+exit 0
+evidence/registered/checks.json: generated_sha256=ed0dd5123b6dcea0c1596558d9f6181a84ac3e012e03c4b0cbfd72ad03949839 baseline_sha256=ed0dd5123b6dcea0c1596558d9f6181a84ac3e012e03c4b0cbfd72ad03949839 bytes=997
+evidence/registered/curves.csv: generated_sha256=93cd24f9e8febfbf930216d2cfecb292d88875b47b5ef62da8907f4719c4c04c baseline_sha256=93cd24f9e8febfbf930216d2cfecb292d88875b47b5ef62da8907f4719c4c04c bytes=135686
+evidence/registered/draws.csv: generated_sha256=d5ee5e78259d109cabcadbd19cabf160b81d65d04e396d0974f9bbba9088e8fd baseline_sha256=d5ee5e78259d109cabcadbd19cabf160b81d65d04e396d0974f9bbba9088e8fd bytes=219473
+evidence/registered/intervals.csv: generated_sha256=3fd14d63eb5b0b68c3d783c4aa7f2c63251124deeb060df0b6bca7f39806c6f9 baseline_sha256=3fd14d63eb5b0b68c3d783c4aa7f2c63251124deeb060df0b6bca7f39806c6f9 bytes=552
+evidence/registered/summary.csv: generated_sha256=08e5d99e2ce062f999840355004950196105d15b93c35845ffdd53a4ea539bdd baseline_sha256=08e5d99e2ce062f999840355004950196105d15b93c35845ffdd53a4ea539bdd bytes=3403
+$ python3 -B extension.py witness
+exit 0
+evidence/extension/double-enumeration.csv: generated_sha256=3cd5f086f15f83a2b206947999db3a572e9d7e0b2c9dbc109d77340c5b2c0a90 baseline_sha256=3cd5f086f15f83a2b206947999db3a572e9d7e0b2c9dbc109d77340c5b2c0a90 bytes=974
+$ python3 -B extension.py odds
+exit 0
+evidence/extension/rank-chances.csv: generated_sha256=0087d72a3d9577e2a09b4c2e4e483f778285bffc30d442aeb517ac2bf6800162 baseline_sha256=0087d72a3d9577e2a09b4c2e4e483f778285bffc30d442aeb517ac2bf6800162 bytes=29954
+$ python3 -B run.py compare examples/near_tie.csv --depth 51 --fraction
+exit 0
+evidence/extension/v2_near_tie.csv: generated_sha256=d4b3c60f3bf1706ed83bda675d5d35a59d6b3f41b2f5f13f15b2aac62afb6d18 baseline_sha256=d4b3c60f3bf1706ed83bda675d5d35a59d6b3f41b2f5f13f15b2aac62afb6d18 bytes=222
+$ python3 -B run.py curve examples/two_crossings.csv --fraction
+exit 0
+evidence/extension/two-crossings.csv: generated_sha256=f20af0f8c38af5a109f788c8b8f1546a0dca7f2ccde76b263bec9a4b58d80cb6 baseline_sha256=f20af0f8c38af5a109f788c8b8f1546a0dca7f2ccde76b263bec9a4b58d80cb6 bytes=1293
+$ python3 -B extension.py scale
+operation,seconds,verified_result
+direct_binomial_2101_depths,0.455399,2101
+recurrent_2101_depths,0.044331,2101
+two_classes_billion_items_half_depth,0.000057,3/2
+exact_pair_r08_depth_36,0.035953,0.520605997
+exact_pair_r08_depth_240,0.154411,1.723045134e-20
+exit 0
+$ python3 -B evidence/extension/plot.py --font /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+exit 0
+P03 rendered figure: generated SHA256 6736f1be44914f7dfe7a3c23f209723279b0b13cd898e5efea6dcb2c480ec34d archived SHA256 6736f1be44914f7dfe7a3c23f209723279b0b13cd898e5efea6dcb2c480ec34d; equality True
+$ python3 -B <review>/P03_oracle.py
+Enumerated all 65,536 labelled subsets per group; 17 depths. A=(2, 2, 2, 2, 8, 0) B=(1, 1, 1, 1, 5, 7, 0).
+Two-crossing intervals: [('0', '1', '0'), ('2', '3', '-1'), ('4', '10', '1'), ('11', '16', '-1')]
+Depth 17 rejection on N=16: 错误：共同深度必须介于 0 和 16 之间
+Empty A population plus explicit zero, positive B: common depth 0 correctly tied; CSV comma and Unicode labels preserved.
+Aggregated 12800 raw replicates in 32 cells, exact sign counts and rounded mean/SE all consistent.
+exit 0
+$ python3 -B <review>/final_checks.py P03
+Independent labelled convolution: 51 exact single-draw probabilities for own two-crossing example matched; near tie exactly 1/98913082887808032681188722800.
+All 5 benchmarking outputs match on operation and result, including 3/2 for depth 500,000,000. Machine timing recorded separately.
+exit 0

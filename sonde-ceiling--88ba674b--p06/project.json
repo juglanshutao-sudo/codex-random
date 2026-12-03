@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-88ba674b-P06",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P06",
+  "title": "探空对流层顶复核",
+  "category": "C",
+  "path": "sonde-ceiling--88ba674b--p06",
+  "owner": "/root/p06",
+  "core_mechanism": "按 IGRA 声明层数和定宽列读取有效高度及温度，保留处理旗和缺测。将合格层按高度建为分段线性剖面，在可声明的垂直网格上检验局地直减率与其上 2 km 所有中间点的平均直减率，记录首个通过者与原报 LVLTYP2=2。",
+  "summary": "在探空原始高度与规则网格上寻找首个符合递减率条件的对流层顶，返回反证层。",
+  "user_action": "选一批气球探空，按温度梯度重新判读第一对流层顶，与同次释放的台站标记并列，定位足以否定候选高度的观测层。",
+  "inputs_outputs": "IGRA 2 单站文本/ZIP 和最高可桥接层距、判读网格 → 按次报告、原报与复算高度差、最差见证层、资料不足原因。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "d10fef5dc0d058f7c85adff5791fc30f5d7cae16",
+  "run": "python -B sonde.py samples/corpus-christi-20260101-00.txt --include-knots",
+  "demo": "evidence/2026-native.tsv",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P06-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P06-product.md"
+  ],
+  "research": false,
+  "demand_evidence": {
+    "url": "https://acp.copernicus.org/articles/19/5661/2019/acp-19-5661-2019.html",
+    "observation": "论文从 IGRA 探空重算对流层顶并具体评估垂直分辨率及不完整探测的影响。",
+    "inference": "将候选失败层、台站标记和原始记录同时导出，有利于复查个别异常探空。"
+  },
+  "keywords": [
+    "探空",
+    "IGRA",
+    "温度递减率"
+  ]
+}

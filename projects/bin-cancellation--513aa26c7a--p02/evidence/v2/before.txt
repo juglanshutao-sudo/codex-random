@@ -1,0 +1,16 @@
+F
+======================================================================
+FAIL: test_plot_title_and_cancellation_counts (verify.CalibrationTests.test_plot_title_and_cancellation_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/bin-cancellation--513aa26c7a--p02/verify.py", line 104, in test_plot_title_and_cancellation_counts
+    self.assertEqual(labels[0], "Reliability by forecast probability")
+AssertionError: 'When one bin hides two errors' != 'Reliability by forecast probability'
+- When one bin hides two errors
++ Reliability by forecast probability
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.052s
+
+FAILED (failures=1)

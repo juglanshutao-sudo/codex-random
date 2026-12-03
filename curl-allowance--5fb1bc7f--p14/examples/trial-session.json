@@ -1,0 +1,60 @@
+{
+  "schema": "curl-trials/1",
+  "score_sha256": "34281102658aa80c2bc95044fe77e5af464573390f8729be96d3aceef23415ec",
+  "origin": "simulated",
+  "date": "2026-12-03",
+  "operator": "教学模拟操作者 A",
+  "source": "本项目另行构造的留出教学读数，含短料、直径偏离和未测项。无实体操作或实物量测。",
+  "observations": [
+    {
+      "id": "T001",
+      "part": "J1",
+      "blank_mm": 204,
+      "trim_mm": 24,
+      "release_mm": 13
+    },
+    {
+      "id": "T002",
+      "part": "J2",
+      "blank_mm": 173,
+      "trim_mm": 60,
+      "release_mm": 12
+    },
+    {
+      "id": "T007",
+      "part": "V1",
+      "blank_mm": 226,
+      "trim_mm": 10,
+      "release_mm": 12
+    },
+    {
+      "id": "T008",
+      "part": "V2",
+      "blank_mm": 206,
+      "trim_mm": 15,
+      "release_mm": 13
+    },
+    {
+      "id": "T013",
+      "part": "O2",
+      "blank_mm": 103,
+      "trim_mm": 9,
+      "release_mm": 11
+    },
+    {
+      "id": "T014",
+      "part": "O3",
+      "blank_mm": 85,
+      "trim_mm": null,
+      "release_mm": null
+    },
+    {
+      "id": "T016",
+      "part": "O4",
+      "blank_mm": 79,
+      "trim_mm": 0,
+      "release_mm": 8
+    }
+  ],
+  "plan_sha256": "5a8602543b75a5123cb7999d9f18ffc125e9c19e5ed785156ace781a2b793b45"
+}

@@ -1,0 +1,23 @@
+Python 3.12.14
+92 known products matched expected units, prime ordering and multiplicities. Largest norm 863295922593
+isolated checker reopened fresh certificate: 核验通过  格点 (111, 78)  范数 18405
+conjugate expectation, exit 2 核验失败  证书输入与指定格点不符。
+p=409, A B q r, norms of B and r: (409, 0) (266, 1) (2, 0) (-123, -2) 70757 15133
+p=409, A B q r, norms of B and r: (266, 1) (-123, -2) (-2, 0) (20, -3) 15133 409
+p=409, A B q r, norms of B and r: (-123, -2) (20, -3) (-6, -1) (0, 0) 409 0
+truncated descent, exit 2 核验失败  欧几里得链没有给出范数 p 的最大公因子。
+default text for 111 78:
+111+78i = 1 × (2+i) × (3) × (20+3i)
+范数 18405 = 3^2 × 5 × 409
+  3 惰性    实轴素因子，范数 9
+  5 分裂    2² ≡ −1 (mod 5)，由 gcd(5, 2+i) 构造
+  409 分裂    266² ≡ −1 (mod 409)，由 gcd(409, 266+i) 构造
+整除链
+  111+78i = (2+i) × (60+9i)
+  60+9i = (3) × (20+3i)
+  20+3i = (20+3i) × (1)
+  剩余单位 1
+boundary (0, 0) exit 2
+boundary (1000000, 1) exit 2
+boundary (0, -1) exit 0
+boundary (0, 1000000) exit 0

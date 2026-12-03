@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ed"><title>夜蛾图谱 · 粉孔版画室</title><link href="style.css" rel="stylesheet"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">✺</span> Pounce Press</div><span class="top-caption">粉孔版画室</span><a href="#exports">制版与导出 <span aria-hidden="true">↘</span></a></header>
+<main>
+<div class="intro"><div><p class="kicker">THE TRANSFER STUDIES <span>／</span> VOL. I</p><h1>夜蛾图谱 <i>Nocturnes</i></h1></div><p>让粉末穿过一张针孔底稿，<br>在另一张纸上留下夜蛾的轮廓。</p></div>
+<section class="desk">
+<div class="work"><div class="work-top"><div class="stage-nav" aria-label="查看工序"><button data-stage="drawing">笔路线稿</button><button data-stage="pins">针孔底稿</button><button data-stage="proof" aria-pressed="true">扑粉成像</button></div><button id="compare" aria-pressed="false">⇄ &nbsp;套准对照</button></div>
+<div id="inspection" hidden><div class="lens-nav" aria-label="对照范围"><button data-view="whole">整页</button><button data-view="detail">翅纹局部 ×8</button></div><span id="lens-note"></span></div>
+<div class="sheet-wrap"><div id="field" aria-live="off"></div></div>
+<div class="sheet-info"><strong id="art-caption"></strong><span id="stats"></span></div></div>
+<aside><section><h2><span>01</span> 选择图版</h2><div id="catalog" aria-label="图版"></div></section>
+<section class="settings"><h2><span>02</span> 调整制版</h2><div id="controls"></div>
+<div class="seed"><label for="seed">粉粒种子</label><input type="number" min="0" max="999999" id="seed" value="713"></div>
+<button class="reset" id="reset">↺ 恢复本版原配方</button></section></aside></section>
+<section id="exports"><div><p class="kicker">PRESS OUTPUT</p><h2>取走这张图版</h2><p>两张针孔母版按 100% 原尺寸打印，以十字对齐。标尺为 10 毫米。</p></div><div class="export-grid"><button data-export="proof">成像单页 <small>SVG ↓</small></button><button data-export="triptych">工序三联 <small>SVG ↓</small></button><button data-export="pinA">A 色针孔母版 <small>SVG ↓</small></button><button data-export="pinB">B 色针孔母版 <small>SVG ↓</small></button><button data-export="recipe">保存配方 <small>JSON ↓</small></button><label class="import">读入配方 <small>JSON ↑</small><input type="file" accept=".json,application/json" id="import"></label></div></section>
+<p role="status" id="status"></p>
+</main><footer><span>Pounce Press</span><span>夜蛾图谱 · 原创粉孔转印习作</span></footer>
+<script src="engine.js"></script><script src="art.js"></script><script src="print.js"></script><script src="ui.js"></script></body></html>

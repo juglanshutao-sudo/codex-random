@@ -1,0 +1,69 @@
+{
+  "version": "3.0",
+  "condition": {
+    "condition": "GRACoL-TR006-2007",
+    "paper": "US Grade 1 coated",
+    "ink": "K",
+    "screen": "as characterized",
+    "measurement": "D50 2deg 0/45 white backing; derived -log10(XYZ_Y/100)"
+  },
+  "baseline": {
+    "batch": "TR006-reference",
+    "sheets": {
+      "characterization-only": {
+        "paper_D": 0.057396751157843366,
+        "solid_D": 1.7212463990471711
+      }
+    },
+    "source": {
+      "filename": "reference.csv",
+      "sha256": "b456309224129387f25756995ee9461a5aff8ce191f9b43cc5bbeff3f68de1d7"
+    }
+  },
+  "reprint": null,
+  "target": {
+    "name": "linear",
+    "source": "baseline nominal nodes"
+  },
+  "units": {
+    "density_D": "log10 reflection density",
+    "pct": "percent",
+    "pp": "percentage points"
+  },
+  "count_target_interior": 19,
+  "paired_interior": null,
+  "baseline_sheet_sensitivity": {
+    "folds": [
+      {
+        "held_out": "characterization-only",
+        "coverage": "no remaining sheet",
+        "missing_baseline_nodes": [
+          0.0,
+          2.0,
+          3.0,
+          5.0,
+          7.0,
+          10.0,
+          15.0,
+          20.0,
+          25.0,
+          30.0,
+          40.0,
+          50.0,
+          60.0,
+          70.0,
+          75.0,
+          80.0,
+          85.0,
+          90.0,
+          95.0,
+          98.0,
+          100.0
+        ]
+      }
+    ],
+    "worst_full_grid_interior": null
+  },
+  "warnings": [],
+  "status": "model prediction only"
+}

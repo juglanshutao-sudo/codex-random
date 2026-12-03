@@ -1,0 +1,9 @@
+method,gain,budget,evaluations,p,w,z_raw,z_est,status,boundary_omega,open_axis_omega,max_step,min_sample,min_chord,turns_raw,reference_z,reference_status,outcome,contour
+fixed,0.042,48,48,0,0,0,0,stable,,,0.051215436723131974,0.9975920397801936,0.9975920397801936,1.2789543928519171e-18,0,counted,correct,gain-00-fixed.csv
+anchored_static,0.042,48,48,0,0,0,0,stable,,,2.1438985605368375,0.31520567759865353,0.18208669751064854,-6.35715042976387e-17,0,counted,correct,gain-00-anchored_static.csv
+unanchored_adaptive,0.042,48,48,0,0,0,0,stable,,,0.5601916158419735,0.0438689682732174,0.04381403852808578,5.489896607378259e-17,0,counted,correct,gain-00-unanchored_adaptive.csv
+adaptive,0.042,48,48,0,0,0,0,stable,,,0.38024070941401694,0.04375932564954883,0.04375932564954883,-2.198774223207831e-17,0,counted,correct,gain-00-adaptive.csv
+fixed,0.05,48,48,0,0,0,0,stable,,,0.06084005870603934,0.9971415345558962,0.9971415345558962,-4.428733670775934e-19,2,counted,wrong,gain-01-fixed.csv
+anchored_static,0.05,48,48,0,0,0,,budget_unresolved,,,2.918476719330854,0.3957974860591822,0.047158410669430974,-9.598010678922052e-17,2,counted,undecided,gain-01-anchored_static.csv
+unanchored_adaptive,0.05,48,48,0,-2,2,2,unstable,,,0.6606623928025441,0.1274441383527948,0.12670134219189977,-2.0,2,counted,correct,gain-01-unanchored_adaptive.csv
+adaptive,0.05,48,48,0,-2,2,2,unstable,,,0.44917770788246913,0.1271465470187529,0.1270282578050101,-2.0,2,counted,correct,gain-01-adaptive.csv

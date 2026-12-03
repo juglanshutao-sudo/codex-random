@@ -1,0 +1,49 @@
+test_exact_compatibility (test_decimal.DecimalInput.test_exact_compatibility) ... ok
+test_exact_resistance_lower_bound (test_decimal.DecimalInput.test_exact_resistance_lower_bound) ... ok
+test_invalid_exponents_and_special_values (test_decimal.DecimalInput.test_invalid_exponents_and_special_values) ... ok
+test_audit_recomputes_laws (test_hydraulics.HydraulicChecks.test_audit_recomputes_laws) ... ok
+test_cli_and_output (test_hydraulics.HydraulicChecks.test_cli_and_output) ... ok
+test_disconnected_status_and_floating_gauge (test_hydraulics.HydraulicChecks.test_disconnected_status_and_floating_gauge) ... ok
+test_independent_manufactured_heads (test_hydraulics.HydraulicChecks.test_independent_manufactured_heads) ... ok
+test_input_errors (test_hydraulics.HydraulicChecks.test_input_errors) ... ok
+test_parallel_edges (test_hydraulics.HydraulicChecks.test_parallel_edges) ... ok
+test_parallel_path_oracle_and_edit (test_hydraulics.HydraulicChecks.test_parallel_path_oracle_and_edit) ... ok
+test_two_reservoirs_with_zero_bridge (test_hydraulics.HydraulicChecks.test_two_reservoirs_with_zero_bridge) ... ok
+test_files_and_four_named_failures (test_reopen.ReopenTests.test_files_and_four_named_failures) ... ok
+test_large_head_cancellation_not_certified (test_reopen.ReopenTests.test_large_head_cancellation_not_certified) ... ok
+test_missing_data_and_fake_tolerance (test_reopen.ReopenTests.test_missing_data_and_fake_tolerance) ... ok
+test_relative_and_infeasible (test_reopen.ReopenTests.test_relative_and_infeasible) ... ok
+test_small_head_powers_real_flow (test_reopen.ReopenTests.test_small_head_powers_real_flow) ... ok
+test_tiny_parallel_flow (test_reopen.ReopenTests.test_tiny_parallel_flow) ... ok
+test_two_edits (test_reopen.ReopenTests.test_two_edits) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.102s
+
+OK
+balanced input sum 0E-17 exported sum 0.0 expected relative actual relative
+unbalanced input sum 1E-17 exported sum 1e-17 expected infeasible actual infeasible
+initial exit 0
+edges 8 independent law residual 4.3355896650609793e-10 max net imbalance 6.220801651579677e-12 cycle count 4
+reversed exit 0
+edges 8 independent law residual 4.3354475565138273e-10 max net imbalance 6.220801651579677e-12 cycle count 4
+floating exit 2
+[(['a', 'b', 'c'], 'relative'), (['d'], 'infeasible')]
+通过  pipe         RA  +0 m
+通过  pipe         AT  +0 m
+通过  pipe         RB  +0 m
+通过  pipe         TB  +0 m
+通过  fixed_head   R  +0 m
+通过  mass         B  +0 L/s
+通过  mass         A  +0 L/s
+通过  mass         T  +0 L/s
+通过  cycle        +RA +AT +TB -RB  +0 m
+编号        变量             原值           改后           差值
+RA         flow_L_s              6            4.5           -1.5 L/s
+AT         flow_L_s              6            4.5           -1.5 L/s
+RB         flow_L_s              3            4.5           +1.5 L/s
+TB         flow_L_s             -3           -4.5           -1.5 L/s
+R          head_m              100            100             +0 m
+A          head_m               64          79.75         +15.75 m
+B          head_m               64          79.75         +15.75 m
+T          head_m               28           59.5          +31.5 m

@@ -1,0 +1,72 @@
+{
+  "angles_deg": [
+    0.0,
+    45.0,
+    90.0,
+    135.0
+  ],
+  "rank": 3,
+  "singular_values": [
+    1.0,
+    0.7071067811865476,
+    0.7071067811865475
+  ],
+  "condition_number": 1.4142135623730951,
+  "design_status": "full_rank",
+  "covariance_stokes": [
+    [
+      1.0,
+      1.3549033136802876e-17,
+      5.551115123125783e-17
+    ],
+    [
+      1.3549033136802876e-17,
+      1.9999999999999996,
+      1.1775693440128317e-16
+    ],
+    [
+      5.551115123125783e-17,
+      1.1775693440128317e-16,
+      1.9999999999999987
+    ]
+  ],
+  "sigma": 1.0,
+  "intensities": [
+    60.0,
+    5.0,
+    30.0,
+    5.0
+  ],
+  "stokes": [
+    50.0,
+    30.000000000000007,
+    1.1476299692434604e-14
+  ],
+  "degree_linear": 0.6000000000000001,
+  "axis_deg": 1.095905894672979e-14,
+  "axis_status": "resolved",
+  "model_fit": {
+    "residual_df": 1,
+    "sse": 1600.0,
+    "chi_square": 1600.0,
+    "p_value": 0.0,
+    "status": "lack_of_fit"
+  },
+  "residuals": [
+    20.0,
+    -20.0,
+    20.0,
+    -20.0
+  ],
+  "polarization_ellipse": {
+    "confidence": 0.95,
+    "mahalanobis_sq": 450.00000000000034,
+    "zero_test": "zero_excluded",
+    "axis_interval": {
+      "start_deg": 176.68700071327953,
+      "end_deg": 3.312999286720466,
+      "width_deg": 6.625998573440924,
+      "wraps_zero": true
+    }
+  }
+}

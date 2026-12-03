@@ -1,0 +1,6 @@
+# 两张同型票，各交一次，红蓝可以交换。验票动作可以复用。
+linear red : Ticket;
+linear blue : Ticket;
+rule stamp : Ticket -o Receipt;
+goal Receipt * Receipt;
+proof (pair (app stamp blue) (app stamp red));

@@ -1,0 +1,221 @@
+{
+  "format": "overlap-forge/1",
+  "input": {
+    "alphabet": [
+      "a",
+      "b"
+    ],
+    "equations": [
+      [
+        "aa",
+        ""
+      ],
+      [
+        "abb",
+        ""
+      ]
+    ],
+    "words": [
+      "b",
+      "aab"
+    ],
+    "limits": {
+      "new_rules": 1,
+      "peaks": 500,
+      "steps": 2000,
+      "query_steps": 100,
+      "rule_length": 64
+    }
+  },
+  "status": "budget",
+  "reason": "new_rules",
+  "rules": [
+    {
+      "lhs": "aa",
+      "rhs": "",
+      "equation": 1
+    },
+    {
+      "lhs": "abb",
+      "rhs": "",
+      "equation": 2
+    },
+    {
+      "lhs": "bb",
+      "rhs": "a",
+      "round": 1
+    }
+  ],
+  "rounds": [
+    {
+      "visits": [
+        {
+          "word": "aaa",
+          "arms": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "traces": [
+            [],
+            []
+          ],
+          "ends": [
+            "a",
+            "a"
+          ]
+        },
+        {
+          "word": "aabb",
+          "arms": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "traces": [
+            [],
+            []
+          ],
+          "ends": [
+            "bb",
+            "a"
+          ]
+        }
+      ],
+      "stop": "add"
+    },
+    {
+      "visits": [
+        {
+          "word": "aaa",
+          "arms": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "traces": [
+            [],
+            []
+          ],
+          "ends": [
+            "a",
+            "a"
+          ]
+        },
+        {
+          "word": "aabb",
+          "arms": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "traces": [
+            [
+              [
+                3,
+                0
+              ]
+            ],
+            []
+          ],
+          "ends": [
+            "a",
+            "a"
+          ]
+        },
+        {
+          "word": "abb",
+          "arms": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "traces": [
+            [],
+            [
+              [
+                1,
+                0
+              ]
+            ]
+          ],
+          "ends": [
+            "",
+            ""
+          ]
+        },
+        {
+          "word": "abbb",
+          "arms": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "traces": [
+            [],
+            []
+          ],
+          "ends": [
+            "b",
+            "aba"
+          ]
+        }
+      ],
+      "stop": "new_rules"
+    }
+  ],
+  "used": {
+    "new_rules": 1,
+    "peaks": 6,
+    "steps": 2
+  },
+  "queries": [
+    {
+      "word": "b",
+      "trace": [],
+      "end": "b",
+      "status": "irreducible"
+    },
+    {
+      "word": "aab",
+      "trace": [
+        [
+          1,
+          0
+        ]
+      ],
+      "end": "b",
+      "status": "irreducible"
+    }
+  ]
+}

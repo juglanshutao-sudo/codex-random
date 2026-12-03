@@ -1,0 +1,45 @@
+{
+  "candidates_per_comparison": [
+    8,
+    8
+  ],
+  "takes": {
+    "6": {
+      "recorded_notes": 96,
+      "midi_notes": 96,
+      "midi_player": {
+        "player": "libfluidsynth",
+        "soundfont": "TimGM6mb.sf2",
+        "frames_rendered": 434176,
+        "rate": 22050,
+        "peak": 2119,
+        "player_status": "done"
+      },
+      "span_maxleap_turns": [
+        11,
+        6,
+        4
+      ],
+      "last_note": 81
+    },
+    "7": {
+      "recorded_notes": 96,
+      "midi_notes": 96,
+      "midi_player": {
+        "player": "libfluidsynth",
+        "soundfont": "TimGM6mb.sf2",
+        "frames_rendered": 434176,
+        "rate": 22050,
+        "peak": 2129,
+        "player_status": "done"
+      },
+      "span_maxleap_turns": [
+        17,
+        8,
+        5
+      ],
+      "last_note": 69
+    }
+  },
+  "bad_section": "row-quarry: section must be in 1..4"
+}

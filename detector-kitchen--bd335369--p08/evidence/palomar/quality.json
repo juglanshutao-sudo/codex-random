@@ -1,0 +1,86 @@
+{
+  "masters": {
+    "bias": {
+      "frames": 3,
+      "pixels_by_contributor_count": {
+        "3": 4096
+      },
+      "single_contributor_pixels": 0
+    },
+    "dark": {
+      "frames": 3,
+      "pixels_by_contributor_count": {
+        "3": 4096
+      },
+      "single_contributor_pixels": 0
+    },
+    "flat": {
+      "frames": 3,
+      "pixels_by_contributor_count": {
+        "3": 4096
+      },
+      "single_contributor_pixels": 0
+    }
+  },
+  "conditions": {
+    "bias": {
+      "frames": 3,
+      "dates": [
+        "2016-01-15"
+      ],
+      "missing_date": 0,
+      "missing_ccd_temperature": 3,
+      "ccd_temperature_c_range": null
+    },
+    "dark": {
+      "frames": 3,
+      "dates": [
+        "2016-03-13"
+      ],
+      "missing_date": 0,
+      "missing_ccd_temperature": 3,
+      "ccd_temperature_c_range": null
+    },
+    "flat": {
+      "frames": 3,
+      "dates": [
+        "2016-01-16"
+      ],
+      "missing_date": 0,
+      "missing_ccd_temperature": 3,
+      "ccd_temperature_c_range": null
+    },
+    "science": {
+      "frames": 1,
+      "dates": [
+        "2016-01-16"
+      ],
+      "missing_date": 0,
+      "missing_ccd_temperature": 1,
+      "ccd_temperature_c_range": null
+    }
+  },
+  "science": [
+    {
+      "prefix": "science-001",
+      "source": "science-037.fits",
+      "exposure_s": 300.062,
+      "exposure_position": "above",
+      "scale_to_nearest_dark_exposure": 1.0002066666666667,
+      "mask_bit_pixel_counts": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 0,
+        "16": 74,
+        "32": 0
+      },
+      "valid": 4022,
+      "invalid": 74
+    }
+  ],
+  "dark_exposure_range_s": [
+    300.0,
+    300.0
+  ]
+}

@@ -1,0 +1,207 @@
+FFFFFFFFFFFFF.FFFFFFFFFF
+======================================================================
+FAIL: test_empty_data_and_escapes (test_cli.Conversion.test_empty_data_and_escapes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 77, in test_empty_data_and_escapes
+    meta = self.convert(path)
+           ^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 29, in convert
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{1 no,0 1}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{0 1,0 2}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{2 1}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{0 }')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{0 inf}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='1,no,no')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='1,other')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='1,')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row="{1 'yes}")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{1 no}, {2}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{1no}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_error_preserves_output (test_cli.Conversion.test_error_preserves_output) (row='{0 1,}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 95, in test_error_preserves_output
+    self.assertIn("行 6", result.stderr)
+AssertionError: '行 6' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_full_quotes_and_null (test_cli.Conversion.test_full_quotes_and_null)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 49, in test_full_quotes_and_null
+    meta = self.convert(ROOT / "examples/monitor.arff")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 29, in convert
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_real_lenses_against_original_codes (test_cli.Conversion.test_real_lenses_against_original_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 61, in test_real_lenses_against_original_codes
+    self.convert(ROOT / "examples/lenses.arff")
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 29, in convert
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_reference (test_cli.Conversion.test_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 38, in test_reference
+    meta = self.convert(ROOT / "evidence/probe.arff")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 29, in convert
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) (body='@attribute s date')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 106, in test_rejects_bad_headers
+    self.assertIn("行 ", result.stderr)
+AssertionError: '行 ' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) (body='@attribute a {x,x}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 106, in test_rejects_bad_headers
+    self.assertIn("行 ", result.stderr)
+AssertionError: '行 ' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) (body='@attribute x {}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 106, in test_rejects_bad_headers
+    self.assertIn("行 ", result.stderr)
+AssertionError: '行 ' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) (body='@attribute x numeric\n@attribute x real')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 106, in test_rejects_bad_headers
+    self.assertIn("行 ", result.stderr)
+AssertionError: '行 ' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) (body='@attribute s STRING')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 106, in test_rejects_bad_headers
+    self.assertIn("行 ", result.stderr)
+AssertionError: '行 ' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rejects_bad_headers (test_cli.Conversion.test_rejects_bad_headers) (body='@attribute s RELATIONAL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 106, in test_rejects_bad_headers
+    self.assertIn("行 ", result.stderr)
+AssertionError: '行 ' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_tabs_alias_and_verbatim_numbers (test_cli.Conversion.test_tabs_alias_and_verbatim_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 84, in test_tabs_alias_and_verbatim_numbers
+    self.convert(path)
+  File "/workspace/lab-dec02/arff-unfold--e013--p06/tests/test_cli.py", line 29, in convert
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-dec02/arff-unfold--e013--p06/unfold.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.312s
+
+FAILED (failures=23)

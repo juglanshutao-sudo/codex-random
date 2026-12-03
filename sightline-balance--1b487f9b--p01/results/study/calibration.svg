@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+<title id="title">双桩几何与校准站覆盖</title><desc id="desc">左图绘出距差减小时的路线端点标准差，右图分解四种校准方案的方向差和漂移残差。</desc>
+<rect width="1100" height="510" fill="#fbf9f3"/><g font-family="Noto Sans CJK SC, sans-serif">
+<text x="38.00" y="48.00" font-size="32" fill="#172e39" text-anchor="start" font-weight="700">双桩校准的两个限制</text>
+<text x="39.00" y="78.00" font-size="15" fill="#172e39" text-anchor="start" font-weight="400">六站同向偏置 · 每站距差 +20 m · 左图每组 2048 次共用噪声，σ = 0.12 mm，种子 640</text>
+<line x1="38.00" y1="98.00" x2="1062.00" y2="98.00" stroke="#172e39" stroke-width="1.5"/>
+<text x="38.00" y="133.00" font-size="20" fill="#172e39" text-anchor="start" font-weight="650">双桩距差越小，校正越不稳定</text>
+<text x="38.00" y="158.00" font-size="13" fill="#172e39" text-anchor="start" font-weight="400">线为解析标准差，空心圆为模拟样本标准差 · 双对数坐标</text>
+<text x="581.00" y="133.00" font-size="20" fill="#172e39" text-anchor="start" font-weight="650">内部校准捕捉了多少偏差？</text>
+<text x="581.00" y="158.00" font-size="13" fill="#172e39" text-anchor="start" font-weight="400">共同斜率仅第 2—5 站为 +0.1 mm/m，方向差各站 +0.02 mm/m</text>
+<line x1="102.00" y1="380.00" x2="498.00" y2="380.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="92.00" y="384.00" font-size="12" fill="#172e39" text-anchor="end" font-weight="400">0.1</text>
+<line x1="102.00" y1="344.40" x2="498.00" y2="344.40" stroke="#d6dbd6" stroke-width="1"/>
+<text x="92.00" y="348.40" font-size="12" fill="#172e39" text-anchor="end" font-weight="400">1</text>
+<line x1="102.00" y1="308.80" x2="498.00" y2="308.80" stroke="#d6dbd6" stroke-width="1"/>
+<text x="92.00" y="312.80" font-size="12" fill="#172e39" text-anchor="end" font-weight="400">10</text>
+<line x1="102.00" y1="273.20" x2="498.00" y2="273.20" stroke="#d6dbd6" stroke-width="1"/>
+<text x="92.00" y="277.20" font-size="12" fill="#172e39" text-anchor="end" font-weight="400">100</text>
+<line x1="102.00" y1="237.60" x2="498.00" y2="237.60" stroke="#d6dbd6" stroke-width="1"/>
+<text x="92.00" y="241.60" font-size="12" fill="#172e39" text-anchor="end" font-weight="400">1000</text>
+<line x1="102.00" y1="202.00" x2="498.00" y2="202.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="92.00" y="206.00" font-size="12" fill="#172e39" text-anchor="end" font-weight="400">10000</text>
+<line x1="102.00" y1="202.00" x2="102.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="102.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">0.01</text>
+<line x1="215.89" y1="202.00" x2="215.89" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="215.89" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">0.1</text>
+<line x1="329.77" y1="202.00" x2="329.77" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="329.77" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">1</text>
+<line x1="443.66" y1="202.00" x2="443.66" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="443.66" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">10</text>
+<line x1="498.00" y1="202.00" x2="498.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="498.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">30</text>
+<text x="38.00" y="188.00" font-size="13" fill="#172e39" text-anchor="start" font-weight="400">终点标准差（mm）</text>
+<text x="498.00" y="425.00" font-size="13" fill="#172e39" text-anchor="end" font-weight="400">两次设站距差之差 |Δq|（m）</text>
+<polyline points="102.00,357.97 156.34,357.97 215.89,357.97 270.23,357.97 329.77,357.97 384.11,357.97 443.66,357.97 498.00,357.97" stroke="#405b84" fill="none" stroke-width="2"/>
+<circle cx="102.00" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="156.34" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="215.89" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="270.23" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="329.77" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="384.11" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="443.66" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<circle cx="498.00" cy="358.17" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<line x1="45.00" y1="452.00" x2="67.00" y2="452.00" stroke="#405b84" stroke-width="2"/>
+<circle cx="56.00" cy="452.00" r="3.3" fill="#fbf9f3" stroke="#405b84" stroke-width="1.5"/>
+<text x="75.00" y="457.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">原始</text>
+<polyline points="102.00,221.25 156.34,238.23 215.89,256.85 270.23,273.83 329.77,292.44 384.11,309.42 443.66,327.89 498.00,343.70" stroke="#ab5032" fill="none" stroke-width="2"/>
+<circle cx="102.00" cy="221.64" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="156.34" cy="238.62" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="215.89" cy="257.23" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="270.23" cy="274.22" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="329.77" cy="292.83" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="384.11" cy="309.79" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="443.66" cy="328.20" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<circle cx="498.00" cy="343.89" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<line x1="162.00" y1="452.00" x2="184.00" y2="452.00" stroke="#ab5032" stroke-width="2"/>
+<circle cx="173.00" cy="452.00" r="3.3" fill="#fbf9f3" stroke="#ab5032" stroke-width="1.5"/>
+<text x="192.00" y="457.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">首个双桩</text>
+<polyline points="102.00,226.60 156.34,243.59 215.89,262.20 270.23,279.19 329.77,297.80 384.11,314.76 443.66,333.09 498.00,347.93" stroke="#116c6b" fill="none" stroke-width="2"/>
+<circle cx="102.00" cy="226.76" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="156.34" cy="243.75" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="215.89" cy="262.36" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="270.23" cy="279.35" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="329.77" cy="297.95" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="384.11" cy="314.89" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="443.66" cy="333.16" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<circle cx="498.00" cy="347.90" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<line x1="319.00" y1="452.00" x2="341.00" y2="452.00" stroke="#116c6b" stroke-width="2"/>
+<circle cx="330.00" cy="452.00" r="3.3" fill="#fbf9f3" stroke="#116c6b" stroke-width="1.5"/>
+<text x="349.00" y="457.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">双桩插值</text>
+<line x1="714.00" y1="202.00" x2="714.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="714.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">0</text>
+<line x1="766.00" y1="202.00" x2="766.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="766.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">2</text>
+<line x1="818.00" y1="202.00" x2="818.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="818.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">4</text>
+<line x1="870.00" y1="202.00" x2="870.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="870.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">6</text>
+<line x1="922.00" y1="202.00" x2="922.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="922.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">8</text>
+<line x1="974.00" y1="202.00" x2="974.00" y2="381.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="974.00" y="400.00" font-size="12" fill="#172e39" text-anchor="middle" font-weight="400">10</text>
+<text x="581.00" y="188.00" font-size="13" fill="#172e39" text-anchor="start" font-weight="400">校准站号</text>
+<text x="701.00" y="225.00" font-size="13" fill="#172e39" text-anchor="end" font-weight="400">1、6</text>
+<rect x="714.00" y="214.00" width="208.00" height="14.00" fill="#116c6b"/>
+<rect x="922.00" y="214.00" width="62.40" height="14.00" fill="#ab5032"/>
+<text x="993.40" y="226.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">+10.4</text>
+<text x="701.00" y="268.00" font-size="13" fill="#172e39" text-anchor="end" font-weight="400">1、3、6</text>
+<rect x="714.00" y="257.00" width="78.00" height="14.00" fill="#116c6b"/>
+<rect x="792.00" y="257.00" width="62.40" height="14.00" fill="#ab5032"/>
+<text x="863.40" y="269.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">+5.4</text>
+<text x="701.00" y="311.00" font-size="13" fill="#172e39" text-anchor="end" font-weight="400">1、2、5、6</text>
+<rect x="714.00" y="300.00" width="0.00" height="14.00" fill="#116c6b"/>
+<rect x="714.00" y="300.00" width="62.40" height="14.00" fill="#ab5032"/>
+<text x="785.40" y="312.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">+2.4</text>
+<text x="701.00" y="354.00" font-size="13" fill="#172e39" text-anchor="end" font-weight="400">1、2、3、4、5、6</text>
+<rect x="714.00" y="343.00" width="0.00" height="14.00" fill="#116c6b"/>
+<rect x="714.00" y="343.00" width="62.40" height="14.00" fill="#ab5032"/>
+<text x="785.40" y="355.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">+2.4</text>
+<text x="1030.00" y="425.00" font-size="13" fill="#172e39" text-anchor="end" font-weight="400">无噪声插值后的终点偏差（mm）</text>
+<rect x="608.00" y="446.00" width="20.00" height="12.00" fill="#116c6b"/>
+<text x="635.00" y="457.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">未捕捉的共同斜率</text>
+<rect x="844.00" y="446.00" width="20.00" height="12.00" fill="#ab5032"/>
+<text x="871.00" y="457.00" font-size="14" fill="#172e39" text-anchor="start" font-weight="400">同站方向差</text>
+<line x1="38.00" y1="474.00" x2="1062.00" y2="474.00" stroke="#d6dbd6" stroke-width="1"/>
+<text x="38.00" y="498.00" font-size="13" fill="#172e39" text-anchor="start" font-weight="400">|Δq| = 0 时无法估计斜率。各试次的读数独立同方差，仪器方向差保持给定值。</text>
+</g></svg>

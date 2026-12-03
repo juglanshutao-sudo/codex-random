@@ -1,0 +1,375 @@
+{
+  "batch": "20261202-2ead8e54c8",
+  "cli": [
+    {
+      "slot": 1,
+      "command": "python3 -B ledger.py examples/nested.json --output result.json",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sample": ""
+    },
+    {
+      "slot": 1,
+      "command": "python3 -B ledger.py examples/one-hole.json --nonnegative",
+      "returncode": 0,
+      "stdout_bytes": 2804,
+      "stderr": "",
+      "stdout_sha256": "b8e29b95469175c83e039225fc6f4171b784f708cb8879df950d9fd6bd42f97d",
+      "sample": "{\n  \"nonnegative_envelope\": {\n    \"status\": \"bounded\",\n    \"point\": [\n      1,\n      2\n    ],\n    \"tail_interval\": [\n      0,\n      0\n    ]\n  },\n  \"gr"
+    },
+    {
+      "slot": 2,
+      "command": "python3 -B hinge.py examples/leaf.json --brace C E",
+      "returncode": 0,
+      "stdout_bytes": 664,
+      "stderr": "",
+      "stdout_sha256": "276a1d42402f258e44159cd5fbf804aef53e6d7812cdc760d552f0d8b23eab31",
+      "sample": "\n原始  |  5 点，7 杆\n  计数阈值 7，满足 是\n  一般秩 6，坐标秩 6，内部速度维数 1\n  过密子集 A, B, C, D，6 杆 > 5\n  一"
+    },
+    {
+      "slot": 3,
+      "command": "python3 -B ring.py count 110 0011 --repeat 2 --witness",
+      "returncode": 0,
+      "stdout_bytes": 172,
+      "stderr": "",
+      "stdout_sha256": "de8c83dda80f988e19269164067c8035983567bc6694cbf205bf59ecffe16bb1",
+      "sample": "{\n  \"rule\": 110,\n  \"pattern\": \"0011\",\n  \"repeat\": 2,\n  \"length\": 8,\n  \"closed\": \"1\",\n  \"open\": \"6\",\n  \"open_excess\": \"5\",\n  \"witness\": \"00010001\",\n  \""
+    },
+    {
+      "slot": 3,
+      "command": "python3 -B ring.py count 90 000000 --index 2",
+      "returncode": 0,
+      "stdout_bytes": 183,
+      "stderr": "",
+      "stdout_sha256": "87d092bdccd3561f66758a5d06a07476ec337992a80cea9c404c6f52526f0587",
+      "sample": "{\n  \"rule\": 90,\n  \"pattern\": \"000000\",\n  \"repeat\": 1,\n  \"length\": 6,\n  \"closed\": \"4\",\n  \"open\": \"4\",\n  \"open_excess\": \"0\",\n  \"index\": 2,\n  \"witness\": "
+    },
+    {
+      "slot": 4,
+      "command": "python3 -B repair.py solve examples/cycle4.json > my-repair.json",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sample": ""
+    },
+    {
+      "slot": 4,
+      "command": "python3 -B repair.py verify examples/cycle4.json my-repair.json --optimal",
+      "returncode": 0,
+      "stdout_bytes": 92,
+      "stderr": "",
+      "stdout_sha256": "e9d3e878ffce41adf8a467b6220ba0340390370d8e7b8dc02a3aa267783db5aa",
+      "sample": "{\n  \"scope\": \"any\",\n  \"verified_swaps\": 1,\n  \"stable\": true,\n  \"optimality_checked\": true\n}\n"
+    },
+    {
+      "slot": 4,
+      "command": "python3 -B bounds.py examples/two-cycles.json",
+      "returncode": 0,
+      "stdout_bytes": 168,
+      "stderr": "",
+      "stdout_sha256": "0f7123d0118460955ef5570860658c6e48438c3099196839c96f7a4742339153",
+      "sample": "{\n  \"lower_bound\": 2,\n  \"disjoint_obstructions\": [\n    [\n      \"A\",\n      \"B\",\n      \"C\",\n      \"D\"\n    ],\n    [\n      \"E\",\n      \"F\",\n      \"G\",\n    "
+    },
+    {
+      "slot": 5,
+      "command": "python3 -B tone.py examples/baseline.csv --target examples/target.csv --reprint examples/reprint.csv --out build/proof",
+      "returncode": 0,
+      "stdout_bytes": 192,
+      "stderr": "",
+      "stdout_sha256": "0bbf1e7ce892d9d7fc2dd98f10fded8b87d92ca8eae3fe562df3cb4f1942343c",
+      "sample": "SIM-B01  |  7 nodes  |  build/proof/lut.csv\nPaired interior 5/5 • max error 11.300 → 0.774 pp (improved)\nLeave-one-sheet-out • largest full-grid"
+    },
+    {
+      "slot": 5,
+      "command": "python3 -B verify_lut.py build/proof",
+      "returncode": 0,
+      "stdout_bytes": 53,
+      "stderr": "",
+      "stdout_sha256": "d7c10e4ed150bd1e82969e1ef2802e7251aa8919b40dac266d8ee4f6120c7e52",
+      "sample": "7 exported nodes checked | max forward residual 0 pp\n"
+    },
+    {
+      "slot": 5,
+      "command": "python3 -B examples/gracol/extract.py",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sample": ""
+    },
+    {
+      "slot": 5,
+      "command": "python3 -B tone.py examples/gracol/reference.csv --out build/gracol-reference",
+      "returncode": 0,
+      "stdout_bytes": 210,
+      "stderr": "",
+      "stdout_sha256": "2bd24cd94b2cd8593c4e2f3fc2c5d521662db9b8bd9f3f1e72c82dc64e734f64",
+      "sample": "TR006-reference  |  21 nodes  |  build/gracol-reference/lut.csv\nNo paired reprint interior measurements; predicted_pct is model output.\nNo comparable "
+    },
+    {
+      "slot": 5,
+      "command": "python3 -B verify_lut.py build/gracol-reference",
+      "returncode": 0,
+      "stdout_bytes": 61,
+      "stderr": "",
+      "stdout_sha256": "91467ca7e4efdf70671970d952570c096f6026957644ce07ff82ff04e98e777b",
+      "sample": "21 exported nodes checked | max forward residual 1.42e-14 pp\n"
+    },
+    {
+      "slot": 9,
+      "command": "python3 -B notebook.py examples/bell.circuit",
+      "returncode": 0,
+      "stdout_bytes": 353,
+      "stderr": "",
+      "stdout_sha256": "ecf6cd654635dce57bbbc26ea8d24b3ac1ce9a2f7590813a155cf2e965377dd0",
+      "sample": "Qubits 2 | Pauli strings read q0 first\ninitial  +ZI +IZ\nL  3  H 0         joint 1  +XI +IZ\nL  4  CNOT 0 1    joint 1  +XX +ZZ\nL  5  M 1         P(0)=1"
+    },
+    {
+      "slot": 9,
+      "command": "python3 -B notebook.py examples/bell.circuit --choose 1",
+      "returncode": 0,
+      "stdout_bytes": 478,
+      "stderr": "",
+      "stdout_sha256": "0674c56388dabfcd7ed69c10c9b968c595f930d984aea78c74a34671fd36dcad",
+      "sample": "Qubits 2 | Pauli strings read q0 first\ninitial  +ZI +IZ\nL  3  H 0         joint 1  +XI +IZ\nL  4  CNOT 0 1    joint 1  +XX +ZZ\nL  5  M 1         P(0)=1"
+    },
+    {
+      "slot": 10,
+      "command": "python3 -B crossing.py solve examples/infinitely-often.json --text",
+      "returncode": 0,
+      "stdout_bytes": 278,
+      "stderr": "",
+      "stdout_sha256": "6caecb4cc082b02ac7601429159e1135519c1db135600b304702d0fcd1ce435c",
+      "sample": "NONEMPTY   \"a\" · (\"b\" \"a\")^ω\nVerified common infinite word. * marks an accepting state.\nphase\tstep\tsymbol\tleft\tright\nprefix\t0\t·\t\"waiting\"\t\"waiting\""
+    },
+    {
+      "slot": 10,
+      "command": "python3 -B crossing.py solve examples/infinitely-often.json > result.json",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sample": ""
+    },
+    {
+      "slot": 10,
+      "command": "python3 -B crossing.py replay examples/infinitely-often.json result.json --cycles 2",
+      "returncode": 0,
+      "stdout_bytes": 342,
+      "stderr": "",
+      "stdout_sha256": "cab6fd1b89d6a13eb263f81f0da6386508a1ea09941b32222eded02476f1bcfa",
+      "sample": "Verified common infinite word. * marks an accepting state.\nphase\tstep\tsymbol\tleft\tright\nprefix\t0\t·\t\"waiting\"\t\"waiting\"\nprefix\t1\t\"a\"\t\"hit-a\"*\t\"waiting"
+    },
+    {
+      "slot": 11,
+      "command": "python3 -B crystal.py contrast 1 1 0 --site 2 --weight 1/2",
+      "returncode": 0,
+      "stdout_bytes": 620,
+      "stderr": "",
+      "stdout_sha256": "5c799409abe4829885ab4970e972ec2968123dfde6976effee04ec69aefe0476",
+      "sample": "{\n  \"hkl\": [\n    1,\n    1,\n    0\n  ],\n  \"site\": 2,\n  \"label\": \"C2\",\n  \"before_weight\": \"1\",\n  \"after_weight\": \"1/2\",\n  \"quarter_phase\": 2,\n  \"before\":"
+    },
+    {
+      "slot": 12,
+      "command": "python3 -B bags.py solve examples/bridges.gr --order \"1 2 3 4\" --td bridges.td",
+      "returncode": 0,
+      "stdout_bytes": 781,
+      "stderr": "",
+      "stdout_sha256": "b230ac3c28fc34c8150705cb02960e8ba368f2e008abd0b99ce2da96b5905add",
+      "sample": "顶点 4  ·  输入边记录 7\n\n自选序上界 3   消元顺序 1 2 3 4\n步   消去   当前袋   新填边   本步宽度   峰值\n 1     1    {1,"
+    },
+    {
+      "slot": 12,
+      "command": "python3 -B bags.py check examples/bridges.gr bridges.td",
+      "returncode": 0,
+      "stdout_bytes": 73,
+      "stderr": "",
+      "stdout_sha256": "17003fc96e147e29d539ec5ab039642b7a7f71b499a6a120d53bccc46faa9d6e",
+      "sample": "{\"valid\": true, \"width\": 2, \"bags\": 4, \"max_bag_size\": 3, \"vertices\": 4}\n"
+    },
+    {
+      "slot": 16,
+      "command": "python3 -B studio.py compile examples/recorded/model.json > session.cert.json",
+      "returncode": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sample": ""
+    },
+    {
+      "slot": 16,
+      "command": "python3 -B check.py examples/recorded/model.json session.cert.json",
+      "returncode": 0,
+      "stdout_bytes": 77,
+      "stderr": "",
+      "stdout_sha256": "38621858360b9a92e461354dcbac605e689c08f3da6b90dcb0949ba164c22f64",
+      "sample": "{\n  \"verified\": true,\n  \"kind\": \"intervals\",\n  \"ordered_pairs_checked\": 16\n}\n"
+    },
+    {
+      "slot": 16,
+      "command": "python3 -B studio.py query examples/recorded/model.json 监测窗口 解析模型",
+      "returncode": 0,
+      "stdout_bytes": 228,
+      "stderr": "",
+      "stdout_sha256": "6e2e34c1fa449a338128ee54fd9dbd83f0392344c325d769651054fb16ea8088",
+      "sample": "{\n  \"events\": [\n    \"监测窗口\",\n    \"解析模型\"\n  ],\n  \"kind\": \"intervals\",\n  \"intervals\": [\n    [\n      0,\n      2\n    ],\n    [\n      1,\n     "
+    }
+  ],
+  "browser": [
+    {
+      "slot": 6,
+      "transport": "http",
+      "selector": "#next",
+      "ok": true,
+      "title": "轮圈复测簿 · Spoke Passes",
+      "visible_text_chars": 1132,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 6,
+      "transport": "file",
+      "selector": "#next",
+      "ok": false,
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/delivery-audit-8flrqd28/spoke-passes--2ead--p06/index.html\nCall log:\n  - navigating to \"file:///tmp/delivery-audit-8flrqd28/spoke-passes--2ead--p06/index.html\", waiting until \"networkidle\"\n",
+      "host_policy_blocked": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 7,
+      "transport": "http",
+      "selector": "#edit",
+      "ok": true,
+      "title": "池边换棒单 · 四人混合泳接力",
+      "visible_text_chars": 905,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 7,
+      "transport": "file",
+      "selector": "#edit",
+      "ok": false,
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/delivery-audit-8flrqd28/four-stroke-bench--2ead--p07/index.html\nCall log:\n  - navigating to \"file:///tmp/delivery-audit-8flrqd28/four-stroke-bench--2ead--p07/index.html\", waiting until \"networkidle\"\n",
+      "host_policy_blocked": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 8,
+      "transport": "http",
+      "selector": "#new-supply",
+      "ok": true,
+      "title": "净料采购单 · 膳务",
+      "visible_text_chars": 1204,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 11,
+      "transport": "http",
+      "selector": "#compare-run",
+      "ok": true,
+      "title": "晶胞消光分解台",
+      "visible_text_chars": 1048,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 13,
+      "transport": "http",
+      "selector": "#rulesOpen",
+      "ok": true,
+      "title": "过线与套线 · Arc Rivals",
+      "visible_text_chars": 437,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 14,
+      "transport": "http",
+      "selector": "#about",
+      "ok": true,
+      "title": "冰川只借六个词 · 交互诗集",
+      "visible_text_chars": 375,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 14,
+      "transport": "file",
+      "selector": "#about",
+      "ok": false,
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/delivery-audit-8flrqd28/glacier-sestina--2ead--p14/index.html\nCall log:\n  - navigating to \"file:///tmp/delivery-audit-8flrqd28/glacier-sestina--2ead--p14/index.html\", waiting until \"networkidle\"\n",
+      "host_policy_blocked": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 15,
+      "transport": "http",
+      "selector": "#next",
+      "ok": true,
+      "title": "第三个拇指印 · Thumbstage",
+      "visible_text_chars": 273,
+      "changed_text": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    },
+    {
+      "slot": 15,
+      "transport": "file",
+      "selector": "#next",
+      "ok": false,
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/delivery-audit-8flrqd28/thumbstage--2ead--p15/index.html\nCall log:\n  - navigating to \"file:///tmp/delivery-audit-8flrqd28/thumbstage--2ead--p15/index.html\", waiting until \"networkidle\"\n",
+      "host_policy_blocked": true,
+      "script_errors": [],
+      "failed_resources": [],
+      "external_calls": []
+    }
+  ],
+  "readmes": {
+    "arc-rivals--2ead--p13": "3b9c99cec1c4d004b4d07a6d48f42d71f46c5becbaa6ae04f2db938376986edc",
+    "buchi-crossing--2ead--p10": "26b3363d578f4e9d3ee91e94552a059ad8c69ca4dd119dcc1c0f0b189317a1a6",
+    "clifford-notebook--2ead--p09": "0a63d4ceacf3a05c5e7abf4800cb867508cd5b1a425e49811aff7bfbd044b4b9",
+    "crystal-extinctions--2ead--p11": "a4233088d89fc3d6486c67fd57f62cc603742935181ef3a4666eec02981b350f",
+    "elimination-bags--2ead--p12": "320ded8fc25ab5644031b9dc9a8bba049859d6b9b9dc55c7ad5d0596941c9e65",
+    "four-stroke-bench--2ead--p07": "2b18842c8bfaa6ecf73aa8e5ef062b56c4696ef0ef3a7e1b2976deae55897689",
+    "glacier-sestina--2ead--p14": "8ef6a7638ce91860249670c5edaec028d5bac7f9376010d9588233a623150f31",
+    "hinge-rank--2ead--p02": "dcd93a0d43a33099be2d1eb2bdf94d9e0dfd0d6009fee0236f6602139149e1a6",
+    "interval-order-studio--2ead--p16": "607190f2bf79da0f68dbb17335fe85a51718c33a9f67d32ecfdbae6b5a47b1ed",
+    "kitchen-yield-sheet--2ead--p08": "04db709c38d241d0ec61b7858b3492a08e2d78c780b3e19ac299867568aaa161",
+    "reversal-ledger--2ead--p01": "c303253ea68d524daf08e7179d1e9f2a238a800a92a0e6f2aa3346740fa434c9",
+    "ring-predecessor--2ead--p03": "96a31d0f46ed4c606f4fe75f748d27e9726444dd3e4515103affaec5df59e96f",
+    "roommate-repair--2ead--p04": "07c1a038d65fa53084359540148c2dde64f38c0567eba732512d2e0e6a464207",
+    "spoke-passes--2ead--p06": "065829fd1d03e1fd6928a328f9855c6effccde544dff89527016c17d5392983c",
+    "thumbstage--2ead--p15": "cb46a10888441fd1630e9a07e6f8fcad369e8137dc8622c8ea8d59a9325054cf",
+    "tone-ladder--2ead--p05": "17898954daec64c129832ccb7a6ef3db0425bb69fcafc3df23232d3fbaacaa75"
+  },
+  "links": {
+    "documents": 23,
+    "checked": 335,
+    "missing": [],
+    "external": 51
+  }
+}

@@ -1,0 +1,9 @@
+sample | cumulative us | naive single-rate us
+     1 |             0 |                    0
+     2 |          1000 |                 1000
+     3 |          2000 |                 2000
+     4 |          3000 |                 3000
+     5 |          5000 |                 8000
+     6 |          7000 |                10000
+     7 |          9000 |                12000
+sample 5 residual: +6 us, trigger-relative DAT: +1006 us

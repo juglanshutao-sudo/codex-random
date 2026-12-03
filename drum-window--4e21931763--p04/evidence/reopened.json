@@ -1,0 +1,433 @@
+{
+  "training": "train",
+  "placements": 2520,
+  "ties": 21,
+  "tie_ranges": {
+    "train": [
+      52,
+      52
+    ],
+    "holdout": [
+      308,
+      308
+    ]
+  },
+  "floors": {
+    "train": 52,
+    "holdout": 52
+  },
+  "minimax": {
+    "paths": [
+      "reverse",
+      "forward"
+    ],
+    "pure_floors": [
+      2,
+      2
+    ],
+    "worst_regret": 16,
+    "primary_ties": 1386,
+    "secondary_ties": 1386,
+    "selected_waits": [
+      18,
+      18
+    ],
+    "selected_regrets": [
+      16,
+      16
+    ],
+    "primary_patterns": [
+      {
+        "waits": [
+          18,
+          18
+        ],
+        "count": 1386
+      }
+    ],
+    "layout": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "D": 5,
+      "E": 4,
+      "F": 3
+    }
+  },
+  "path_waits": {
+    "source": [
+      34,
+      2
+    ],
+    "greedy": [
+      2,
+      34
+    ],
+    "exact": [
+      2,
+      34
+    ],
+    "robust": [
+      18,
+      18
+    ]
+  },
+  "mix_scan": [
+    {
+      "counts": [
+        0,
+        10
+      ],
+      "floor": 20,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "waits": [
+        34,
+        2
+      ]
+    },
+    {
+      "counts": [
+        1,
+        9
+      ],
+      "floor": 52,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "waits": [
+        34,
+        2
+      ]
+    },
+    {
+      "counts": [
+        2,
+        8
+      ],
+      "floor": 84,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "waits": [
+        34,
+        2
+      ]
+    },
+    {
+      "counts": [
+        3,
+        7
+      ],
+      "floor": 116,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "waits": [
+        34,
+        2
+      ]
+    },
+    {
+      "counts": [
+        4,
+        6
+      ],
+      "floor": 148,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "waits": [
+        34,
+        2
+      ]
+    },
+    {
+      "counts": [
+        5,
+        5
+      ],
+      "floor": 180,
+      "ties": 2520,
+      "layout": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4,
+        "F": 5
+      },
+      "waits": [
+        34,
+        2
+      ]
+    },
+    {
+      "counts": [
+        6,
+        4
+      ],
+      "floor": 148,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "waits": [
+        2,
+        34
+      ]
+    },
+    {
+      "counts": [
+        7,
+        3
+      ],
+      "floor": 116,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "waits": [
+        2,
+        34
+      ]
+    },
+    {
+      "counts": [
+        8,
+        2
+      ],
+      "floor": 84,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "waits": [
+        2,
+        34
+      ]
+    },
+    {
+      "counts": [
+        9,
+        1
+      ],
+      "floor": 52,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "waits": [
+        2,
+        34
+      ]
+    },
+    {
+      "counts": [
+        10,
+        0
+      ],
+      "floor": 20,
+      "ties": 21,
+      "layout": {
+        "A": 0,
+        "B": 5,
+        "C": 4,
+        "D": 3,
+        "E": 2,
+        "F": 1
+      },
+      "waits": [
+        2,
+        34
+      ]
+    }
+  ],
+  "layouts": {
+    "source": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "D": 3,
+      "E": 4,
+      "F": 5
+    },
+    "greedy": {
+      "A": 0,
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2,
+      "F": 1
+    },
+    "exact": {
+      "A": 0,
+      "B": 5,
+      "C": 4,
+      "D": 3,
+      "E": 2,
+      "F": 1
+    },
+    "robust": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "D": 5,
+      "E": 4,
+      "F": 3
+    }
+  },
+  "profiles": {
+    "train": {
+      "source": {
+        "wait": 308,
+        "edges": 60,
+        "active": 60,
+        "ticks": 368,
+        "cycles": 10,
+        "wait_per_edge": 5.133333333333334,
+        "turns_per_cycle": 4.6,
+        "gap": 256
+      },
+      "greedy": {
+        "wait": 52,
+        "edges": 60,
+        "active": 60,
+        "ticks": 112,
+        "cycles": 10,
+        "wait_per_edge": 0.8666666666666667,
+        "turns_per_cycle": 1.4,
+        "gap": 0
+      },
+      "exact": {
+        "wait": 52,
+        "edges": 60,
+        "active": 60,
+        "ticks": 112,
+        "cycles": 10,
+        "wait_per_edge": 0.8666666666666667,
+        "turns_per_cycle": 1.4,
+        "gap": 0
+      },
+      "robust": {
+        "wait": 180,
+        "edges": 60,
+        "active": 60,
+        "ticks": 240,
+        "cycles": 10,
+        "wait_per_edge": 3.0,
+        "turns_per_cycle": 3.0,
+        "gap": 128
+      }
+    },
+    "holdout": {
+      "source": {
+        "wait": 52,
+        "edges": 60,
+        "active": 60,
+        "ticks": 112,
+        "cycles": 10,
+        "wait_per_edge": 0.8666666666666667,
+        "turns_per_cycle": 1.4,
+        "gap": 0
+      },
+      "greedy": {
+        "wait": 308,
+        "edges": 60,
+        "active": 60,
+        "ticks": 368,
+        "cycles": 10,
+        "wait_per_edge": 5.133333333333334,
+        "turns_per_cycle": 4.6,
+        "gap": 256
+      },
+      "exact": {
+        "wait": 308,
+        "edges": 60,
+        "active": 60,
+        "ticks": 368,
+        "cycles": 10,
+        "wait_per_edge": 5.133333333333334,
+        "turns_per_cycle": 4.6,
+        "gap": 256
+      },
+      "robust": {
+        "wait": 180,
+        "edges": 60,
+        "active": 60,
+        "ticks": 240,
+        "cycles": 10,
+        "wait_per_edge": 3.0,
+        "turns_per_cycle": 3.0,
+        "gap": 128
+      }
+    }
+  },
+  "replay": {
+    "path": "reverse",
+    "strategy": "source",
+    "phase": 3,
+    "startup": 5,
+    "wait": 34,
+    "ticks": 45,
+    "edge_waits": [
+      4,
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
+  }
+}

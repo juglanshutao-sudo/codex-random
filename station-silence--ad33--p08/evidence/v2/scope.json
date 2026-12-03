@@ -1,0 +1,47 @@
+[
+  {
+    "case": "selected_duplicate",
+    "exit": 2,
+    "stderr": "输入或输出错误：selected_duplicate.dly 第 2 行 重复站点、年月和要素 ('USW00094728', 'PRCP', 2024, 2)",
+    "same_destination_retry_exit": 0,
+    "final_valid_days": 1
+  },
+  {
+    "case": "other_element_duplicate",
+    "exit": 0,
+    "stderr": "",
+    "final_valid_days": 1
+  },
+  {
+    "case": "other_month_duplicate",
+    "exit": 0,
+    "stderr": "",
+    "final_valid_days": 1
+  },
+  {
+    "case": "other_station_duplicate",
+    "exit": 0,
+    "stderr": "",
+    "final_valid_days": 1
+  },
+  {
+    "case": "bad_numeric_outside_selected_element",
+    "exit": 0,
+    "stderr": "",
+    "final_valid_days": 1
+  },
+  {
+    "case": "bad_numeric_in_selected_month_outside_day_window",
+    "exit": 2,
+    "stderr": "输入或输出错误：bad_numeric_in_selected_month_outside_day_window.dly 第 1 行 第 1 日数值槽无效",
+    "same_destination_retry_exit": 0,
+    "final_valid_days": 1
+  },
+  {
+    "case": "bad_length_outside_selected_element",
+    "exit": 2,
+    "stderr": "输入或输出错误：bad_length_outside_selected_element.dly 第 2 行 须有 269 个可打印 ASCII 字节",
+    "same_destination_retry_exit": 0,
+    "final_valid_days": 1
+  }
+]

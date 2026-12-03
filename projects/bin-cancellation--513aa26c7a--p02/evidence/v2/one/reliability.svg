@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title id="title">Reliability and within-bin cancellation</title>
+<desc id="desc">Circles show observed rates at unique forecasts. Diamonds show pooled bins. Dashed line marks perfect calibration.</desc>
+<rect width="800" height="520" fill="#fbfaf6"/>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#1d3035}.muted{fill:#465d63}.grid{stroke:#d8dfdc}</style>
+<text x="27" y="41" font-size="27" font-weight="bold">Reliability by forecast probability</text>
+<text x="27" y="66" font-size="14" class="muted">Observed frequencies  /  200 forecasts  /  2 distinct probabilities</text>
+<line x1="67.0" y1="87" x2="67.0" y2="435" class="grid"/>
+<line x1="67" y1="435.0" x2="415" y2="435.0" class="grid"/>
+<text x="67.0" y="457" font-size="12" text-anchor="middle">0.0</text>
+<text x="58" y="439.0" font-size="12" text-anchor="end">0.0</text>
+<line x1="136.60000000000002" y1="87" x2="136.60000000000002" y2="435" class="grid"/>
+<line x1="67" y1="365.4" x2="415" y2="365.4" class="grid"/>
+<text x="136.60000000000002" y="457" font-size="12" text-anchor="middle">0.2</text>
+<text x="58" y="369.4" font-size="12" text-anchor="end">0.2</text>
+<line x1="206.20000000000002" y1="87" x2="206.20000000000002" y2="435" class="grid"/>
+<line x1="67" y1="295.79999999999995" x2="415" y2="295.79999999999995" class="grid"/>
+<text x="206.20000000000002" y="457" font-size="12" text-anchor="middle">0.4</text>
+<text x="58" y="299.79999999999995" font-size="12" text-anchor="end">0.4</text>
+<line x1="275.79999999999995" y1="87" x2="275.79999999999995" y2="435" class="grid"/>
+<line x1="67" y1="226.20000000000002" x2="415" y2="226.20000000000002" class="grid"/>
+<text x="275.79999999999995" y="457" font-size="12" text-anchor="middle">0.6</text>
+<text x="58" y="230.20000000000002" font-size="12" text-anchor="end">0.6</text>
+<line x1="345.40000000000003" y1="87" x2="345.40000000000003" y2="435" class="grid"/>
+<line x1="67" y1="156.59999999999997" x2="415" y2="156.59999999999997" class="grid"/>
+<text x="345.40000000000003" y="457" font-size="12" text-anchor="middle">0.8</text>
+<text x="58" y="160.59999999999997" font-size="12" text-anchor="end">0.8</text>
+<line x1="415.0" y1="87" x2="415.0" y2="435" class="grid"/>
+<line x1="67" y1="87.0" x2="415" y2="87.0" class="grid"/>
+<text x="415.0" y="457" font-size="12" text-anchor="middle">1.0</text>
+<text x="58" y="91.0" font-size="12" text-anchor="end">1.0</text>
+<line x1="67" y1="435" x2="415" y2="87" stroke="#738586" stroke-dasharray="5 4"/>
+<text x="236" y="485" font-size="14" text-anchor="middle">Forecast probability</text>
+<text x="22" y="267" font-size="14" transform="rotate(-90 22 267)" text-anchor="middle">Observed rate</text>
+<line x1="213.16" y1="226.20000000000002" x2="213.16" y2="288.84000000000003" stroke="#b46334" stroke-width="1.4" opacity=".65"/>
+<circle cx="213.16" cy="226.20000000000002" r="7" fill="#fbfaf6" stroke="#a44b19" stroke-width="2"><title>p=21/50, events=60/100</title></circle>
+<line x1="234.04" y1="330.6" x2="234.04" y2="267.96000000000004" stroke="#b46334" stroke-width="1.4" opacity=".65"/>
+<circle cx="234.04" cy="330.6" r="7" fill="#fbfaf6" stroke="#a44b19" stroke-width="2"><title>p=12/25, events=30/100</title></circle>
+<path d="M223.6 272.4l6 6 -6 6 -6 -6z" fill="#006b70" stroke="#fff"><title>Bin 4, n=200, cancelled=9/50</title></path>
+<circle cx="469" cy="111" r="5" fill="none" stroke="#a44b19" stroke-width="2"/>
+<text x="487" y="116" font-size="14" >Distinct probability</text>
+<path d="M469 135l6 6 -6 6 -6 -6z" fill="#006b70"/>
+<text x="487" y="146" font-size="14" >Pooled bin</text>
+<text x="461" y="205" font-size="14" class="muted">Distinct-probability ECE</text>
+<text x="461" y="236" font-size="26" font-weight="bold">0.1800</text>
+<text x="461" y="269" font-size="14" class="muted">Binned ECE</text>
+<text x="461" y="300" font-size="26" font-weight="bold">0.0000</text>
+<text x="461" y="333" font-size="14" class="muted">Cancelled inside bins</text>
+<text x="461" y="364" font-size="26" font-weight="bold">0.1800</text>
+<text x="461" y="397" font-size="14" class="muted">Original Brier score</text>
+<text x="461" y="428" font-size="26" font-weight="bold">0.2574</text>
+<text x="461" y="465" font-size="14" >Bins with cancellation   1 / 1 occupied</text>
+<text x="461" y="488" font-size="14" class="muted">Total bins   10</text>
+</svg>

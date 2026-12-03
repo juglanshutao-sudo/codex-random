@@ -1,0 +1,6 @@
+1152 typed self-loop paths: one-lap, two-lap and one-lap fixed-state answers matched independent concrete source evaluation.
+VERIFIED unproved | 1 call sites | 1 graphs | 1 idempotents
+VERIFIED proved | 1 call sites | 1 graphs | 1 idempotents
+lost ['once.z'] {'feasible': True, 'example': [0]} {'feasible': False, 'conflict': 'lap 2, site once.z requires n = 0'} None
+repeat ['swap.p', 'swap.p'] {'feasible': True, 'example': [1, 1]} {'feasible': True, 'example': [1, 1]} [1, 1]
+A changed direct matrix was rejected by probe; a budget-limited report could not stand in for a certificate.

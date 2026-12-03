@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131a20">
+<title>最后一接 · The Last Catch</title><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="diagnosis.js"></script><script defer src="stage.js"></script><script defer src="game.js"></script>
+</head>
+<body><main>
+<header><div class="identity"><div class="emblem" aria-hidden="true">✦</div><div><div class="theatre">THÉÂTRE AÉRIEN</div><div class="chinese">空 中 剧 场</div></div></div><button id="help" class="utility">玩法说明 <span aria-hidden="true">?</span></button></header>
+<section class="mast"><div><div class="supertitle">单人双角 · 空中飞人</div><h1>The Last <i>Catch</i><b>.</b></h1></div><div class="cn-title">最后一接</div></section>
+<nav aria-label="四幕节目单" id="programme"></nav>
+<section class="theater" aria-label="演出舞台">
+<div class="stagebar"><div><span id="actNo"></span><strong id="actName"></strong></div><div class="lives"><span>落网余量</span><b id="lives"></b></div></div>
+<div class="scene"><canvas id="scene" role="img" aria-label="飞人与接手者的摆架、手腕和安全网"></canvas><div class="scene-key"><span><b class="gold">◆</b> 飞人</span><span><b class="mint">●</b> 接手</span></div></div>
+<div class="cue"><div class="cuehead"><div><span class="stateDot"></span><b id="phase">排练候场</b></div><div id="clock">第 1 拍</div></div><div class="scale"><b>建议拍点</b><div id="ruler" aria-label="动作时间轴"></div></div><p id="cueLine"></p><section id="tracks" aria-label="实录双轨"></section><div id="scrub" hidden><label for="seek">本幕回放位置</label><input id="seek" type="range" min="0" step="1"><output id="seekTime" for="seek"></output></div></div>
+</section>
+<section class="control"><div class="direction"><div class="role" id="role"></div><h2 id="instruction"></h2><p id="coaching" hidden></p><p id="explain"></p></div><div class="actions" id="actions"></div></section>
+<footer><button id="timing" class="plain" type="button"></button><button id="pause" class="plain" type="button">暂停</button><button id="archive" class="plain" type="button">演出记录</button><span id="saveinfo"></span></footer>
+<div id="announce" class="sr" aria-live="polite"></div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialogtitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogbody"></div></dialog>
+</main></body></html>

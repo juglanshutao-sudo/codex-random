@@ -1,0 +1,27 @@
+TEARDOWN  TRAIN-017  •  Teaching sample / round two-piece can  /  END-X47
+Worksheet specification FICTIONAL-X47-R2 · training only   |   all overlap values in mm
+
+H1 / A01  micrometer  2026-12-02T07:30:00+08:00  Training-Q1
+Exterior: No visible irregularity around circumference   Action recorded: Worksheet filed
+   60°   5/5 fields   calculated 1.2954   optical —   BH line 2 [MIC-07] + CH line 3 [MIC-07] + plate Training end-coil certificate C-9 - W line 4 [MIC-07]
+  180°   4/5 fields   calculated 1.27   optical —   BH line 7 [MIC-07] + CH line 8 [MIC-07] + plate Training end-coil certificate C-9 - W line 9 [MIC-07]
+  300°   5/5 fields   calculated 1.3208   optical —   BH line 11 [MIC-07] + CH line 12 [MIC-07] + plate Training end-coil certificate C-9 - W line 13 [MIC-07]
+
+H2 / B01  optical  2026-12-02T07:32:00+08:00  Training-Q2
+Exterior: [missing]   Action recorded: Inspection incomplete. Return sheet to Training-Q2 for a new observation.
+   45°   3/4 fields   calculated —   optical —   
+  225°   2/4 fields   calculated —   optical —   
+
+MINIMUM OVER RECORDED MARKS  •  mm
+  H1/A01  calculated 1.27   optical —   overlap 3/3 (complete)   all fields 2/3 marks   exterior recorded
+    180° BH line 7 [MIC-07] + CH line 8 [MIC-07] + plate Training end-coil certificate C-9 - W line 9 [MIC-07]
+  H2/B01  calculated —   optical —   overlap 0/2 (missing)   all fields 0/2 marks   exterior missing
+
+FOLLOW-UP  7 items
+  UNASSIGNED  line 20  unknown batch/head/can/mark or field outside planned method
+  MISSING  H1/A01/180/tightness  no matching row
+  INVALID  H2/B01/45/optical_overlap  line 17: source or instrument/observer ID invalid
+  MISSING  H2/B01/225/body_hook  no matching row
+  DUPLICATE  H2/B01/225/optical_overlap  row lines 21, 24
+  LIMIT  H1/A01/300 line 14  thickness 1219.2 mm; max 1.4 mm [FICTIONAL-X47-R2 · training only]
+  VISUAL  H2/B01  missing exterior observation

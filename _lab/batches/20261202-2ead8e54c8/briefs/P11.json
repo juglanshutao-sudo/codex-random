@@ -1,0 +1,43 @@
+{
+  "slug": "crystal-extinctions",
+  "title": "晶胞消光分解台",
+  "category": "G",
+  "value": "晶体学的科学教学与可复验计算，分析理想周期结构。",
+  "purpose": "晶体学学习者解释某条理想反射因何消失，或在编辑晶胞基元后重新出现。",
+  "action": "选择 P、I 或 F 常规晶胞，编辑四分之一网格原子位置及有理散射权重，输入有正负号的 Miller 指数，逐项查看基元和中心化贡献。",
+  "mechanism": "分别计算平移中心化因子与基元结构因子。四分之一网格使相位落在 1、i、−1、−i，上述和及其积用有理复数精确求值，区分中心化消光与给定基元相消并导出有限倒易截面。",
+  "io": "中心化方式、分数坐标、有理散射权重与 hkl → 复振幅分解、相对强度 |F|²、消光来源、可查表倒易截面。",
+  "differences": [
+    "20261201-c1d9afb7-P01 Fringe Wash 研究薄膜反射的带宽平均；本题使用晶胞三维平移和结构因子，判定具体 hkl 的消光来源。",
+    "20261201-b19e74a3-P10 Ripple Plate 把点源在连续平面的叠加作艺术版画；本题输出精确有理证书与倒易晶格截面。"
+  ],
+  "difficulties": [
+    "中心化消光与基元相消可能同时为真，应保留两种独立因子的分类和逐项相位。",
+    "网格上负 Miller 指数、平移原点、交换原子标号和散射对比都要维持正确相位/强度关系。"
+  ],
+  "risk": "把常散射权重的教学强度误当真实粉末衍射数据；界面需明确模型和适用晶胞。",
+  "validation": "枚举有符号 hkl 对照 I 的 h+k+l 偶数和 F 的全奇/全偶规律；双基元钻石型验证 200 相消、220 增强、111 非零，改变其中一个散射权重后 200 恢复。对照直接展开常规晶胞求和、Friedel 共轭与统一平移的强度不变性。",
+  "dependencies": "Python 3 标准库 fractions/complex；理想点散射体，四分之一晶胞网格；可选以 Gemmi 做中心化参考检查。",
+  "refs": [
+    {
+      "name": "IUCr, Introduction to the calculation of structure factors",
+      "url": "https://www.iucr.org/what-we-do/education/pamphlets/introduction-calculation-of-structure-factors",
+      "insight": "核对原子振幅按三维分数坐标相位相加，以及散射因子一般有角度依赖，界定常权重模型。"
+    },
+    {
+      "name": "IUCr Dictionary, Reflection conditions",
+      "url": "https://dictionary.iucr.org/Reflection_conditions",
+      "insight": "核对表一的中心化反射条件及其与其他空间群反射条件的范围差异。"
+    },
+    {
+      "name": "Gemmi symmetry reference",
+      "url": "https://gemmi.readthedocs.io/en/latest/symmetry.html",
+      "insight": "核对 GroupOps.is_systematically_absent 的 Miller 指数接口，作为只对称性消光的外部比较目标。"
+    }
+  ],
+  "reserve": false,
+  "novelty": "已比较共享登记及历史主目录的用途、核心机制与输入输出，此处的新意限于实验室历史。",
+  "group": "systems",
+  "slot": "P11",
+  "directory": "crystal-extinctions--2ead--p11"
+}

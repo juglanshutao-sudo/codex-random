@@ -1,0 +1,50 @@
+{
+  "case": {
+    "side_x_mm": 128,
+    "side_y_mm": 10,
+    "intervals_short": 8,
+    "length_mm": 1000,
+    "shear_gpa": 26,
+    "torque_nm": 1
+  },
+  "aspect_ratio": 12.8,
+  "nx_intervals": 102,
+  "ny_intervals": 8,
+  "series_terms": 128,
+  "series_tail_bound_mm4": 1.2365449195399617e-07,
+  "discrete_relative_residual_inf": 1.27675647831893e-14,
+  "methods": {
+    "series": {
+      "J_mm4": 40565.83707911464,
+      "beta": 0.3169206021805831,
+      "stiffness_Nm_per_rad": 1054.7117640569807,
+      "twist_rad": 0.000948126335628864,
+      "J_relative_error": 0.0,
+      "twist_relative_error": 0.0
+    },
+    "finite_difference": {
+      "J_mm4": 39873.20705159188,
+      "beta": 0.3115094300905616,
+      "stiffness_Nm_per_rad": 1036.7033833413889,
+      "twist_rad": 0.0009645960610033986,
+      "J_relative_error": -0.017074220018483355,
+      "twist_relative_error": 0.017370813103309235
+    },
+    "thin_strip": {
+      "J_mm4": 42666.666666666664,
+      "beta": 0.3333333333333333,
+      "stiffness_Nm_per_rad": 1109.3333333333333,
+      "twist_rad": 0.0009014423076923077,
+      "J_relative_error": 0.051788148324286354,
+      "twist_relative_error": -0.049238193458250645
+    },
+    "polar_area_moment": {
+      "J_mm4": 1758293.3333333333,
+      "beta": 13.736666666666666,
+      "stiffness_Nm_per_rad": 45715.62666666666,
+      "twist_rad": 2.1874358352155005e-05,
+      "J_relative_error": 42.34418959244385,
+      "twist_relative_error": -0.976928856914784
+    }
+  }
+}

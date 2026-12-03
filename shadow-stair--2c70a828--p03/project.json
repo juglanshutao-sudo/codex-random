@@ -1,0 +1,19 @@
+{
+  "title": "少一个下影就靠近极值吗",
+  "category": "F",
+  "core_mechanism": "Kruskal–Katona 整数界、全源替换图距离、最小面支撑证书与路径补图无界构造",
+  "project_id": "20261202-2c70a828-P03",
+  "batch_id": "20261202-2c70a828",
+  "version": "V3",
+  "status": "已完成独立终验",
+  "run": "python3 -B shadow.py family examples/k44.json",
+  "demo": "evidence/v3/k44.json",
+  "keywords": [
+    "组合数学",
+    "下影",
+    "Kruskal–Katona",
+    "极值稳定性",
+    "集合族距离"
+  ],
+  "review": "reviews/README.md"
+}

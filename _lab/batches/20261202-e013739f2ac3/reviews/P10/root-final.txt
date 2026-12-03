@@ -1,0 +1,53 @@
+check 1 {
+  "source_range": [
+    "D4",
+    "D5"
+  ],
+  "chart_range": [
+    "C4",
+    "C5"
+  ],
+  "lower_shift": -2,
+  "upper_shift": -2,
+  "legal_shifts": [
+    -2
+  ],
+  "rejected_at_source_notes": {},
+  "selection": {
+    "field": "$.shift",
+    "value": 5,
+    "valid": false
+  }
+}
+ 
+build 1 {
+  "source_range": [
+    "D4",
+    "D5"
+  ],
+  "chart_range": [
+    "C4",
+    "C5"
+  ],
+  "lower_shift": -2,
+  "upper_shift": -2,
+  "legal_shifts": [
+    -2
+  ],
+  "rejected_at_source_notes": {},
+  "selection": {
+    "field": "$.shift",
+    "value": 5,
+    "valid": false
+  }
+}
+ 
+practice 0 /tmp/tmpj0q2ss8q/practice · 移调 -2 半音 · 3 小节 · 72 BPM
+ 
+changes.json 7503 identical
+focus.pdf 64204 identical
+proof.json 303 identical
+recall.pdf 68051 identical
+rehearsal.wav 853376 identical
+source.json 520 identical
+teacher.pdf 68012 identical

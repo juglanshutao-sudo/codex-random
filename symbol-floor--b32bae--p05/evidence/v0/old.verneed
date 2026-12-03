@@ -1,0 +1,9 @@
+
+Version symbols section '.gnu.version' contains 3 entries:
+ Addr: 0x0000000000000306  Offset: 0x00000306  Link: 3 (.dynsym)
+  000:   0 (*local*)       2 (ZLIB_1.2.0)    1 (*global*)   
+
+Version needs section '.gnu.version_r' contains 1 entry:
+ Addr: 0x0000000000000310  Offset: 0x00000310  Link: 4 (.dynstr)
+  000000: Version: 1  File: libz.so.1  Cnt: 1
+  0x0010:   Name: ZLIB_1.2.0  Flags: none  Version: 2

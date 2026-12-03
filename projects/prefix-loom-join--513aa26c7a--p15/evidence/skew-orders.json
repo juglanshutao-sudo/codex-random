@@ -1,0 +1,518 @@
+{
+  "comparisons": [
+    {
+      "order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 32,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "a",
+            "b"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        },
+        {
+          "relation": "S",
+          "order": [
+            "b",
+            "c"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 33
+        },
+        {
+          "relation": "T",
+          "order": [
+            "a",
+            "c"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        }
+      ],
+      "levels": [
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 31,
+          "nexts": 32,
+          "keys_skipped": 31,
+          "hits": 32
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 64,
+          "seeks": 0,
+          "nexts": 32,
+          "keys_skipped": 0,
+          "hits": 32
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 64,
+          "seeks": 32,
+          "nexts": 32,
+          "keys_skipped": 497,
+          "hits": 32
+        }
+      ]
+    },
+    {
+      "order": [
+        "a",
+        "c",
+        "b"
+      ],
+      "rows": 32,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "a",
+            "b"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        },
+        {
+          "relation": "S",
+          "order": [
+            "c",
+            "b"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        },
+        {
+          "relation": "T",
+          "order": [
+            "a",
+            "c"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        }
+      ],
+      "levels": [
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 31,
+          "nexts": 32,
+          "keys_skipped": 31,
+          "hits": 32
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 64,
+          "seeks": 32,
+          "nexts": 32,
+          "keys_skipped": 497,
+          "hits": 32
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 64,
+          "seeks": 0,
+          "nexts": 32,
+          "keys_skipped": 0,
+          "hits": 32
+        }
+      ]
+    },
+    {
+      "order": [
+        "b",
+        "a",
+        "c"
+      ],
+      "rows": 32,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "b",
+            "a"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 33
+        },
+        {
+          "relation": "S",
+          "order": [
+            "b",
+            "c"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 33
+        },
+        {
+          "relation": "T",
+          "order": [
+            "a",
+            "c"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        }
+      ],
+      "levels": [
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 2,
+          "seeks": 0,
+          "nexts": 1,
+          "keys_skipped": 0,
+          "hits": 1
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 31,
+          "nexts": 32,
+          "keys_skipped": 31,
+          "hits": 32
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 64,
+          "seeks": 32,
+          "nexts": 32,
+          "keys_skipped": 497,
+          "hits": 32
+        }
+      ]
+    },
+    {
+      "order": [
+        "b",
+        "c",
+        "a"
+      ],
+      "rows": 32,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "b",
+            "a"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 33
+        },
+        {
+          "relation": "S",
+          "order": [
+            "b",
+            "c"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 33
+        },
+        {
+          "relation": "T",
+          "order": [
+            "c",
+            "a"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        }
+      ],
+      "levels": [
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 2,
+          "seeks": 0,
+          "nexts": 1,
+          "keys_skipped": 0,
+          "hits": 1
+        },
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 31,
+          "nexts": 32,
+          "keys_skipped": 31,
+          "hits": 32
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 64,
+          "seeks": 32,
+          "nexts": 32,
+          "keys_skipped": 497,
+          "hits": 32
+        }
+      ]
+    },
+    {
+      "order": [
+        "c",
+        "a",
+        "b"
+      ],
+      "rows": 32,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "a",
+            "b"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        },
+        {
+          "relation": "S",
+          "order": [
+            "c",
+            "b"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        },
+        {
+          "relation": "T",
+          "order": [
+            "c",
+            "a"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        }
+      ],
+      "levels": [
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 31,
+          "nexts": 32,
+          "keys_skipped": 31,
+          "hits": 32
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 64,
+          "seeks": 32,
+          "nexts": 32,
+          "keys_skipped": 497,
+          "hits": 32
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 64,
+          "seeks": 0,
+          "nexts": 32,
+          "keys_skipped": 0,
+          "hits": 32
+        }
+      ]
+    },
+    {
+      "order": [
+        "c",
+        "b",
+        "a"
+      ],
+      "rows": 32,
+      "build": [
+        {
+          "relation": "R",
+          "order": [
+            "b",
+            "a"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 33
+        },
+        {
+          "relation": "S",
+          "order": [
+            "c",
+            "b"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        },
+        {
+          "relation": "T",
+          "order": [
+            "c",
+            "a"
+          ],
+          "input_rows": 32,
+          "sorted_unique_rows": 32,
+          "projected_cells": 64,
+          "trie_edges": 64
+        }
+      ],
+      "levels": [
+        {
+          "column": "c",
+          "relations": [
+            "S",
+            "T"
+          ],
+          "opens": 2,
+          "seeks": 31,
+          "nexts": 32,
+          "keys_skipped": 31,
+          "hits": 32
+        },
+        {
+          "column": "b",
+          "relations": [
+            "R",
+            "S"
+          ],
+          "opens": 64,
+          "seeks": 0,
+          "nexts": 32,
+          "keys_skipped": 0,
+          "hits": 32
+        },
+        {
+          "column": "a",
+          "relations": [
+            "R",
+            "T"
+          ],
+          "opens": 64,
+          "seeks": 32,
+          "nexts": 32,
+          "keys_skipped": 497,
+          "hits": 32
+        }
+      ]
+    }
+  ],
+  "binary_stages": [
+    {
+      "through": "R",
+      "columns": [
+        "a",
+        "b"
+      ],
+      "rows": 32
+    },
+    {
+      "through": "S",
+      "columns": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 1024
+    },
+    {
+      "through": "T",
+      "columns": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": 32
+    }
+  ]
+}

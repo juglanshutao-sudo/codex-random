@@ -1,0 +1,22 @@
+capture      manual=19 hygienic=19 naive= 14
+definition   manual=15 hygienic=15 naive= 52
+invoice      manual=22 hygienic=22 naive= 54
+nested       manual=23 hygienic=23 naive=230
+dropped      manual= 6 hygienic= 6 naive=  6
+64 caller/private alpha renamings: invariant=64 naive captures=8
+PASS: two fresh identities, definition-site macro lookup, nested parameter trail,
+      independent control error, parallel let, 15 diagnostics, expansion budget.
+PASS 3:50 -> e1/e3 and two identities at 3:27; 6:19 -> 5:16 / 3:27
+PASS interior columns; binder query; no-match exit 1; unbound vs read exit 2
+PASS duty stamp 6:19: formal declaration / substitution use / actual expression for both hops
+PASS macro call 3:43: definition site 2:11 or 4:15; macro declaration reverse usages 2 vs 0
+PASS formal declaration and placeholder: both applications, resulting binding and compound actual positions
+PASS interior unbound source column; evaluation overflow retains report > amplify stack
+hand evaluation: hygienic (7+2+3)+(8+2+3)=25; naive (3*10+3)+(4*10+3)=76
+bindings ['v2', 'v1', 'v3', 'v2', 'v1', 'v4'] source at ['6:19', '2:25', '3:50', '6:34', '2:25', '3:50']
+arity 1:26
+unbound 1:12
+unbound 1:16
+integer-limit 1:1
+caller rename: 25/156; split namespaces: 7/7; discarded unresolved call: 9/9; 128/129 digits checked
+PASS: V1, V2, V3 and independent review controls

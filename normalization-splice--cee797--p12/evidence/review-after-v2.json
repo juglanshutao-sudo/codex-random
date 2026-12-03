@@ -1,0 +1,87 @@
+{
+  "intra_only_reorder": {
+    "chunks": [
+      "A̴̖",
+      "́"
+    ],
+    "nfc": [
+      "U+00C1",
+      "U+0334",
+      "U+0316"
+    ],
+    "events": [
+      "reorder",
+      "compose"
+    ],
+    "first_difference": {
+      "index": 0,
+      "streamed": "U+00C1",
+      "naive": "U+0041",
+      "input_positions": [
+        {
+          "offset": 0,
+          "chunk": 0,
+          "in_chunk": 0
+        },
+        {
+          "offset": 3,
+          "chunk": 1,
+          "in_chunk": 0
+        }
+      ],
+      "cross_chunk_events": [
+        1
+      ]
+    }
+  },
+  "true_cross_reorder": {
+    "chunks": [
+      "́",
+      "̣"
+    ],
+    "nfc": [
+      "U+0323",
+      "U+0301"
+    ],
+    "events": [
+      "reorder"
+    ],
+    "first_difference": {
+      "index": 0,
+      "streamed": "U+0323",
+      "naive": "U+0301",
+      "input_positions": [
+        {
+          "offset": 1,
+          "chunk": 1,
+          "in_chunk": 0
+        }
+      ],
+      "cross_chunk_events": [
+        0
+      ]
+    }
+  },
+  "read_size_0": {
+    "code": 2,
+    "stdout_hex": "",
+    "error": [
+      "splice: --read-size must be between 1 and 9223372036854775807"
+    ],
+    "traceback": false
+  },
+  "read_size_1267650600228229401496703205376": {
+    "code": 2,
+    "stdout_hex": "",
+    "error": [
+      "splice: --read-size must be between 1 and 9223372036854775807"
+    ],
+    "traceback": false
+  },
+  "read_size_1": {
+    "code": 0,
+    "stdout_hex": "c381",
+    "error": null,
+    "traceback": false
+  }
+}

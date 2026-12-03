@@ -1,0 +1,36 @@
+{
+  "name": "Sink Bell",
+  "slug": "sink-bell",
+  "category": "B",
+  "user": "喜欢有限步数学谜题及连锁反应的人",
+  "goal": "在带汇点的网络上用限额投入，敲出指定的终局和雪崩铃谱",
+  "mechanism": "在连接汇点的无向图上选投币顶点，将超阈筹码沿边发散直至稳定，逐回合的汇点流失数与指定铃谱匹配；关卡有步数、可用投币位和目标局面。Dhar 烧灼检查可作门或教学。",
+  "input": "关卡图、初局、合法动作、目标铃谱和终局",
+  "output": "稳定状态、实际击发次数和汇点损失、通关/失败、回放及最短解证据",
+  "hard": "一个回合内的次序无关而跨回合的铃谱可能不同；通关验证须兼顾目标局与每步约束",
+  "unknown": "小盘面退化成计数器，需筛掉没有有意义分叉的局面",
+  "accept": "悉数验证关卡可解，至少一关展示同一组投币因顺序不同而终局相同但铃谱不同；不同合法击发顺序核对质量守恒和里程计，检查失败与读档",
+  "difference": "已登记 burning-graph 着重代数检验；新意在跨回合输出约束、受限操作、原创进程与解谜策略。",
+  "conditions": "本地通用 Python 3；有限离线样本、原创算例或剧本；无远端服务依赖。",
+  "value": "体验与推理",
+  "refs": [
+    {
+      "name": "Sage Sandpiles",
+      "url": "https://doc.sagemath.org/html/en/reference/dynamics/sage/sandpiles/sandpile.html",
+      "observation": "区分 stabilize、复发态与 burst，提供单步完整可检验的量。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    },
+    {
+      "name": "Chip-Firing Game",
+      "url": "https://chipfiring.readthedocs.io/en/latest/",
+      "observation": "参照以图与筹码步骤表述 dollar/gonality 等相异规则；须明确本游戏只许非汇点超阈击发。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    },
+    {
+      "name": "Divisors and Sandpiles §7.5",
+      "url": "https://people.reed.edu/~davidp/divisors_and_sandpiles/mbk_draft.pdf#page=136",
+      "observation": "复发态 burning 条件依图类型而异；限定为连通无向带汇点图。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    }
+  ]
+}

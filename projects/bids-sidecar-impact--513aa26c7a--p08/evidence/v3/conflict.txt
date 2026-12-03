@@ -1,0 +1,11 @@
+TARGET task-rest_bold.json | KEY (all)
+MOVE TO sub-01/func/sub-01_task-rest_bold.json | exact matches before/after: 2 2
+value_changed	sub-01/func/sub-01_task-rest_acq-default_bold.nii.gz
+  EchoTime source_only [{"source": "task-rest_bold.json", "value": 0.04}] -> [{"source": "sub-01/func/sub-01_task-rest_bold.json", "value": 0.04}]
+  RepetitionTime value_changed [{"source": "task-rest_bold.json", "value": 1.0}] -> [{"source": "sub-01/func/sub-01_task-rest_bold.json", "value": 2.0}]
+ambiguous	sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz
+  conflict: introduced
+   before {"EchoTime": [{"source": "task-rest_bold.json", "value": 0.04}], "RepetitionTime": [{"source": "task-rest_bold.json", "value": 1.0}, {"source": "sub-01/func/sub-01_task-rest_acq-longtr_bold.json", "value": 3.0}]}
+   after sub-01/func/sub-01_task-rest_acq-longtr_bold.json | sub-01/func/sub-01_task-rest_bold.json
+COUNTS {"ambiguous": 1, "value_changed": 1}
+EXPORT evidence/v3/conflict

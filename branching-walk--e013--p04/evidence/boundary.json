@@ -1,0 +1,107 @@
+[
+  {
+    "method": "growth",
+    "target": 7,
+    "choices": [
+      {
+        "chosen": "E",
+        "available": 4
+      },
+      {
+        "chosen": "N",
+        "available": 3
+      },
+      {
+        "chosen": "N",
+        "available": 3
+      },
+      {
+        "chosen": "W",
+        "available": 3
+      },
+      {
+        "chosen": "W",
+        "available": 3
+      },
+      {
+        "chosen": "S",
+        "available": 3
+      },
+      {
+        "chosen": "E",
+        "available": 3
+      }
+    ],
+    "result": {
+      "weight": 2916,
+      "accepted_steps": 7,
+      "outcome": "success"
+    }
+  },
+  {
+    "method": "growth",
+    "target": 8,
+    "choices": [
+      {
+        "chosen": "E",
+        "available": 4
+      },
+      {
+        "chosen": "N",
+        "available": 3
+      },
+      {
+        "chosen": "N",
+        "available": 3
+      },
+      {
+        "chosen": "W",
+        "available": 3
+      },
+      {
+        "chosen": "W",
+        "available": 3
+      },
+      {
+        "chosen": "S",
+        "available": 3
+      },
+      {
+        "chosen": "E",
+        "available": 3
+      }
+    ],
+    "result": {
+      "weight": 0,
+      "accepted_steps": 7,
+      "outcome": "trap"
+    }
+  },
+  {
+    "method": "blind",
+    "target": 4,
+    "choices": [
+      {
+        "chosen": "E",
+        "available": 4
+      },
+      {
+        "chosen": "N",
+        "available": 3
+      },
+      {
+        "chosen": "W",
+        "available": 3
+      },
+      {
+        "chosen": "S",
+        "available": 3
+      }
+    ],
+    "result": {
+      "weight": 0,
+      "accepted_steps": 3,
+      "outcome": "collision"
+    }
+  }
+]

@@ -1,0 +1,21 @@
+$ python court.py compose m m
+exit 0
+{"allow":["p"]}
+$ python court.py close examples/closed-trap.json
+exit 0
+{"closure":"path_consistent","propagation_updates":0,"pairs":[{"left":"A","right":"B","allow":["d"]},{"left":"A","right":"C","allow":["p","pi"]},{"left":"A","right":"D","allow":["m","f"]},{"left":"B","right":"C","allow":["di"]},{"left":"B","right":"D","allow":["fi","oi"]},{"left":"C","right":"D","allow":["s","f"]}],"status":"path_consistent"}
+$ python court.py solve examples/closed-trap.json --budget 1
+exit 3
+{"closure":"path_consistent","propagation_updates":0,"pairs":[{"left":"A","right":"B","allow":["d"]},{"left":"A","right":"C","allow":["p","pi"]},{"left":"A","right":"D","allow":["m","f"]},{"left":"B","right":"C","allow":["di"]},{"left":"B","right":"D","allow":["fi","oi"]},{"left":"C","right":"D","allow":["s","f"]}],"status":"unknown","search":{"nodes":1,"budget":1},"reason":"node_budget"}
+$ python court.py solve examples/closed-trap.json --budget 21
+exit 1
+{"closure":"path_consistent","propagation_updates":0,"pairs":[{"left":"A","right":"B","allow":["d"]},{"left":"A","right":"C","allow":["p","pi"]},{"left":"A","right":"D","allow":["m","f"]},{"left":"B","right":"C","allow":["di"]},{"left":"B","right":"D","allow":["fi","oi"]},{"left":"C","right":"D","allow":["s","f"]}],"status":"unsat","search":{"nodes":21,"budget":21},"conflict":{"kind":"endpoint_search_exhausted"}}
+$ python court.py close examples/impossible-log.json
+exit 1
+{"closure":"conflict","propagation_updates":1,"pairs":[{"left":"briefing","right":"handoff","allow":["m"]},{"left":"briefing","right":"tracking","allow":["pi"]},{"left":"handoff","right":"tracking","allow":[]}],"status":"unsat","conflict":{"kind":"empty_path","left":"handoff","via":"briefing","right":"tracking","prior":["p","m"],"left_via":["mi"],"via_right":["pi"],"implied":["pi"]}}
+$ python court.py verify examples/dispatch.json evidence/dispatch-solved.json
+exit 0
+{"valid":true,"claims":[{"id":"log-17","observed":"m","valid":true},{"id":"log-19","observed":"m","valid":true},{"id":"roster-6","observed":"f","valid":true},{"id":"roster-3","observed":"s","valid":true}]}
+$ python court.py solve -
+exit 2
+interval-court: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)

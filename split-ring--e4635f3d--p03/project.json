@@ -1,0 +1,46 @@
+{
+  "slot": "P03",
+  "title": "条纹也会通过分辨率检验吗",
+  "category": "F",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P03",
+  "owner": "/root/p03",
+  "claim_event": "20261202-e4635f3d/P03/1",
+  "claim_sequence": 1648,
+  "path": "split-ring--e4635f3d--p03",
+  "core_mechanism": "对带限的非负周期合成光学标靶产生泊松光子，二项分拆单帧形成两幅半剂量图。第二对曝光维持相同总剂量和传感器条纹；第三对将标靶平移后复位，使条纹相位改变。逐环估计 FRC，另统计真实无光学信号的条纹环越过 1/7 的比例。",
+  "purpose": "给使用傅里叶环相关估计分辨率的计算成像研究者测出固定探测器条纹被误判为标靶细节的条件。",
+  "main_user_action": "给定光子预算、已知光学截止频率和固定条纹幅值，比较单帧光子拆分、两次定点曝光及两次平移曝光复位后的环相关。",
+  "inputs_outputs": "潜在标靶、截止、剂量、条纹、平移和种子 → 各环真值功率/相关、越界比例及其区间、截止估计与未定义计数。",
+  "research": true,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+  "run": "python split_ring.py examples/quick.json quick-run",
+  "demo": "evidence/phase/phase-figure.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P03-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/literature",
+      "role": "问题与文献",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P03-sources-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "方法与实现",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P03-method-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/replicate",
+      "role": "独立复现与反例",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P03-reproduction-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    }
+  ],
+  "scope": "用已知光学截止的合成标靶，测出固定条纹的伪相关如何随曝光复位相位变化。",
+  "limits": "仿真模型中的条纹环会越阈。默认网格的首次下穿位置仍接近真实截止。"
+}

@@ -1,0 +1,169 @@
+{
+  "format": "chamber-arrows/branch-proof/1",
+  "id": "keyhole",
+  "prefix": [],
+  "board": ".B#.#.W##..####.",
+  "side": "W",
+  "move": [
+    6,
+    5,
+    0
+  ],
+  "win": false,
+  "plies": 4,
+  "continuation": {
+    "board": "#B#.#W.##..####.",
+    "side": "B",
+    "win": true,
+    "plies": 3,
+    "line": [
+      [
+        1,
+        6,
+        10
+      ],
+      [
+        5,
+        1,
+        5
+      ],
+      [
+        6,
+        3,
+        6
+      ]
+    ],
+    "alternatives": [
+      {
+        "move": [
+          1,
+          6,
+          1
+        ],
+        "win": false,
+        "plies": 4
+      },
+      {
+        "move": [
+          1,
+          6,
+          3
+        ],
+        "win": false,
+        "plies": 4
+      },
+      {
+        "move": [
+          1,
+          6,
+          9
+        ],
+        "win": false,
+        "plies": 4
+      },
+      {
+        "move": [
+          1,
+          6,
+          10
+        ],
+        "win": true,
+        "plies": 3
+      }
+    ],
+    "nodes": {
+      "B#B#.#W.##..####.": {
+        "win": true,
+        "choices": [
+          [
+            1,
+            6,
+            10
+          ]
+        ]
+      },
+      "W#.#.#WB##.#####.": {
+        "win": false,
+        "choices": [
+          [
+            5,
+            1,
+            5
+          ],
+          [
+            5,
+            1,
+            9
+          ],
+          [
+            5,
+            9,
+            5
+          ],
+          [
+            5,
+            9,
+            1
+          ]
+        ]
+      },
+      "B#W#.##B##.#####.": {
+        "win": true,
+        "choices": [
+          [
+            6,
+            3,
+            6
+          ]
+        ]
+      },
+      "W#W#B#####.#####.": {
+        "win": false,
+        "choices": []
+      },
+      "B#W#.#.B########.": {
+        "win": true,
+        "choices": [
+          [
+            6,
+            5,
+            6
+          ]
+        ]
+      },
+      "W#W#.#B#########.": {
+        "win": false,
+        "choices": []
+      },
+      "B#.#.##B##W#####.": {
+        "win": true,
+        "choices": [
+          [
+            6,
+            1,
+            6
+          ]
+        ]
+      },
+      "W#B#.#####W#####.": {
+        "win": false,
+        "choices": []
+      },
+      "B###.#.B##W#####.": {
+        "win": true,
+        "choices": [
+          [
+            6,
+            5,
+            6
+          ]
+        ]
+      },
+      "W###.#B###W#####.": {
+        "win": false,
+        "choices": []
+      }
+    },
+    "examined": 236
+  }
+}

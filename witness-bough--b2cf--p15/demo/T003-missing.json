@@ -1,0 +1,137 @@
+{
+  "tree": "T003",
+  "newick": "('A','B',('C',('D','E')));",
+  "site": "07 残尾",
+  "score": 0,
+  "alphabet": [],
+  "all_missing": true,
+  "assignment_count": null,
+  "pattern_count": 1,
+  "nodes": [
+    {
+      "id": "I1",
+      "possible_states": [
+        null
+      ]
+    },
+    {
+      "id": "I2",
+      "possible_states": [
+        null
+      ]
+    },
+    {
+      "id": "I3",
+      "possible_states": [
+        null
+      ]
+    },
+    {
+      "id": "W1",
+      "possible_states": [
+        null
+      ],
+      "witness": "A",
+      "observation": "?"
+    },
+    {
+      "id": "W2",
+      "possible_states": [
+        null
+      ],
+      "witness": "B",
+      "observation": "?"
+    },
+    {
+      "id": "W3",
+      "possible_states": [
+        null
+      ],
+      "witness": "C",
+      "observation": "?"
+    },
+    {
+      "id": "W4",
+      "possible_states": [
+        null
+      ],
+      "witness": "D",
+      "observation": "?"
+    },
+    {
+      "id": "W5",
+      "possible_states": [
+        null
+      ],
+      "witness": "E",
+      "observation": "?"
+    }
+  ],
+  "edges": [
+    {
+      "nodes": [
+        "I1",
+        "W1"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I1",
+        "W2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I1",
+        "I2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W3",
+        "I2"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W4",
+        "I3"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "I2",
+        "I3"
+      ],
+      "changed_classes": 0
+    },
+    {
+      "nodes": [
+        "W5",
+        "I3"
+      ],
+      "changed_classes": 0
+    }
+  ],
+  "examples": [
+    {
+      "states": {
+        "I1": null,
+        "I2": null,
+        "I3": null,
+        "W4": null,
+        "W5": null,
+        "W3": null,
+        "W1": null,
+        "W2": null
+      },
+      "changes": []
+    }
+  ],
+  "input_sha256": "52d5de81d5090a9db304d031cc4fd71e7f8712eff9c5a82b32e85f1e9b658853"
+}

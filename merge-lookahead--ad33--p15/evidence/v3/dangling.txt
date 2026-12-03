@@ -1,0 +1,30 @@
+canonical 16 states | lalr 9 states | 59 LR(1) items
+canonical: 1 conflict cells
+  state 13 on else | r1 S → if cond then S • / r2 S → if cond then S • else S
+    [0] reduce 1
+      canonical 13: r1 S → if cond then S •, else
+    [1] shift 14
+      canonical 13: r2 S → if cond then S • else S, $
+      canonical 13: r2 S → if cond then S • else S, else
+    pair [0, 1] → canonical; common canonical states [13]
+    actions [0, 1] from canonical 13
+      grammar-symbol path: if cond then if cond then S
+      canonical states: [0, 2, 4, 5, 7, 10, 12, 13] | lalr states: [0, 2, 4, 5, 2, 4, 5, 6]
+      verified token prefix: if cond then if cond then other | next (unconsumed): else
+lalr: 1 conflict cells
+  state 6 on else | r1 S → if cond then S • / r2 S → if cond then S • else S
+    [0] reduce 1
+      canonical 13: r1 S → if cond then S •, else
+    [1] shift 7
+      canonical 6: r2 S → if cond then S • else S, $
+      canonical 13: r2 S → if cond then S • else S, $
+      canonical 13: r2 S → if cond then S • else S, else
+    pair [0, 1] → canonical; common canonical states [13]
+    actions [1] from canonical 6
+      grammar-symbol path: if cond then S
+      canonical states: [0, 2, 4, 5, 6] | lalr states: [0, 2, 4, 5, 6]
+      verified token prefix: if cond then other | next (unconsumed): else
+    actions [0, 1] from canonical 13
+      grammar-symbol path: if cond then if cond then S
+      canonical states: [0, 2, 4, 5, 7, 10, 12, 13] | lalr states: [0, 2, 4, 5, 2, 4, 5, 6]
+      verified token prefix: if cond then if cond then other | next (unconsumed): else

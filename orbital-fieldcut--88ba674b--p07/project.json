@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-88ba674b-P07",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P07",
+  "title": "行星档案字段取样",
+  "category": "C",
+  "path": "orbital-fieldcut--88ba674b--p07",
+  "owner": "/root/p07",
+  "core_mechanism": "从 detached XML 的 File_Area_Observational 绑定本地数据，按 Table_Binary 的对象 offset、record_length、1 起算的 group/field location 和 group_length/repetitions 递归展开实例；以声明的端序和数值类型解码。",
+  "summary": "从 PDS4 嵌套字段提取标量，用原始字节、摘要和重提取核查归档。",
+  "user_action": "查看 PDS4 表的重复组结构，按完整字段路径选取一行或一段记录中的组实例，导出取样值与原始字节位置。",
+  "inputs_outputs": "PDS4 XML＋相邻二进制实体、表标识、记录范围、带出现序号的组和字段选择器 → CSV 以及含绝对字节范围/原始十六进制/类型的 JSON。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "277475a41a49c3867eadaff4eb498e6ae96d8386",
+  "run": "python -B fieldcut.py verify fixtures/test_group_fields.xml sample/last-corners",
+  "demo": "sample/last-corners/values.csv",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P07-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P07-product.md"
+  ],
+  "research": false,
+  "demand_evidence": {
+    "url": "https://pds-engineering.jpl.nasa.gov/wp-content/uploads/development/pds4/8.1.0/preparation/pds4-tools/operate/index.html",
+    "observation": "PDS 软件文档明确教用户在多个表中用索引选表并仅取所需字段。",
+    "inference": "为每个输出值附字节来源及组实例可将常见提取操作用于核对同名变量和端序。"
+  },
+  "keywords": [
+    "PDS4",
+    "二进制",
+    "字段"
+  ]
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "n": 1,
+    "cases": 1,
+    "reachable_machine_states": 3,
+    "verified_schedules": 3,
+    "greedy_gap_counts": {
+      "0": 1
+    },
+    "move_totals": {
+      "snapshot": 0,
+      "greedy": 0,
+      "representative": 0,
+      "bfs": 0,
+      "graph_bound": 0
+    },
+    "representative_bfs_disagreements": 0,
+    "graph_bfs_disagreements": 0
+  },
+  {
+    "n": 2,
+    "cases": 4,
+    "reachable_machine_states": 22,
+    "verified_schedules": 12,
+    "greedy_gap_counts": {
+      "0": 4
+    },
+    "move_totals": {
+      "snapshot": 8,
+      "greedy": 5,
+      "representative": 5,
+      "bfs": 5,
+      "graph_bound": 5
+    },
+    "representative_bfs_disagreements": 0,
+    "graph_bfs_disagreements": 0
+  },
+  {
+    "n": 3,
+    "cases": 27,
+    "reachable_machine_states": 233,
+    "verified_schedules": 81,
+    "greedy_gap_counts": {
+      "0": 21,
+      "1": 6
+    },
+    "move_totals": {
+      "snapshot": 99,
+      "greedy": 65,
+      "representative": 59,
+      "bfs": 59,
+      "graph_bound": 59
+    },
+    "representative_bfs_disagreements": 0,
+    "graph_bfs_disagreements": 0
+  },
+  {
+    "n": 4,
+    "cases": 256,
+    "reachable_machine_states": 3006,
+    "verified_schedules": 768,
+    "greedy_gap_counts": {
+      "0": 160,
+      "1": 96
+    },
+    "move_totals": {
+      "snapshot": 1360,
+      "greedy": 902,
+      "representative": 806,
+      "bfs": 806,
+      "graph_bound": 806
+    },
+    "representative_bfs_disagreements": 0,
+    "graph_bfs_disagreements": 0
+  },
+  {
+    "n": 5,
+    "cases": 3125,
+    "reachable_machine_states": 45937,
+    "verified_schedules": 9375,
+    "greedy_gap_counts": {
+      "0": 1605,
+      "1": 1520
+    },
+    "move_totals": {
+      "snapshot": 21725,
+      "greedy": 14424,
+      "representative": 12904,
+      "bfs": 12904,
+      "graph_bound": 12904
+    },
+    "representative_bfs_disagreements": 0,
+    "graph_bfs_disagreements": 0
+  },
+  {
+    "n": 6,
+    "cases": 46656,
+    "reachable_machine_states": 818504,
+    "verified_schedules": 139968,
+    "greedy_gap_counts": {
+      "0": 20256,
+      "1": 26040,
+      "2": 360
+    },
+    "move_totals": {
+      "snapshot": 400716,
+      "greedy": 265584,
+      "representative": 238824,
+      "bfs": 238824,
+      "graph_bound": 238824
+    },
+    "representative_bfs_disagreements": 0,
+    "graph_bfs_disagreements": 0
+  }
+]

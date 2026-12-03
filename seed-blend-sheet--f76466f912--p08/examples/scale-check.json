@@ -1,0 +1,35 @@
+{
+  "job": "Scale check • 1.12 kg of radish",
+  "mass_unit": "kg",
+  "area_unit": "ha",
+  "area": 1,
+  "scale_step": "0.25",
+  "credit": {
+    "hard": false,
+    "dormant": false
+  },
+  "targets": [
+    {
+      "species": "Radish",
+      "pls_total": "0.77"
+    }
+  ],
+  "lots": [
+    {
+      "id": "R-open",
+      "tag": "Synthetic test label B",
+      "mode": "topup",
+      "purity_basis": "whole_lot_bulk",
+      "stock_bulk": "1.12",
+      "components": [
+        {
+          "species": "Radish",
+          "purity_pct": 100,
+          "germ_pct": 75,
+          "hard_pct": 0,
+          "dormant_pct": 0
+        }
+      ]
+    }
+  ]
+}

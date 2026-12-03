@@ -1,0 +1,34 @@
+{
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "results": {
+    "binary64": {
+      "cases": 15,
+      "routine": "function dgeqrf",
+      "maxima": {
+        "scalar": {
+          "orth_fro": 1.2525942196201946e-15,
+          "rel_residual": 3.6062320432399905e-16
+        },
+        "LAPACK": {
+          "orth_fro": 1.464390101659889e-15,
+          "rel_residual": 6.752971933186398e-16
+        }
+      }
+    },
+    "binary32": {
+      "cases": 15,
+      "routine": "function sgeqrf",
+      "maxima": {
+        "scalar": {
+          "orth_fro": 6.581437035854264e-07,
+          "rel_residual": 2.1315303759886604e-07
+        },
+        "LAPACK": {
+          "orth_fro": 6.9592917919801e-07,
+          "rel_residual": 3.210766425829102e-07
+        }
+      }
+    }
+  }
+}

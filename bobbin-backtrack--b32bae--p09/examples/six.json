@@ -1,0 +1,45 @@
+{
+  "schema": "bobbin-backtrack/1",
+  "title": "三对线的交接",
+  "colors": [
+    "松绿",
+    "赭红",
+    "金棕",
+    "靛蓝",
+    "紫灰",
+    "墨灰"
+  ],
+  "pins": [
+    {
+      "name": "左针",
+      "start": 1,
+      "ops": "CT"
+    },
+    {
+      "name": "右针",
+      "start": 3,
+      "ops": "CTC"
+    }
+  ],
+  "checks": [
+    {
+      "step": 3,
+      "mode": "topColor",
+      "slot": 1
+    },
+    {
+      "step": 4,
+      "mode": "direction",
+      "slot": 2
+    }
+  ],
+  "confirmed": 2,
+  "observations": [
+    {
+      "step": 5,
+      "mode": "id",
+      "slot": 4,
+      "value": "F"
+    }
+  ]
+}

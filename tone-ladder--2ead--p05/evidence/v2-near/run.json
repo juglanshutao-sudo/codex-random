@@ -1,0 +1,45 @@
+{
+  "version": "2.0",
+  "condition": {
+    "condition": "demo-flexo",
+    "paper": "Matte A",
+    "ink": "K",
+    "screen": "120 lpi",
+    "measurement": "Status T K"
+  },
+  "baseline": {
+    "batch": "SIM-B01",
+    "sheets": {
+      "S1": {
+        "paper_D": 0.07,
+        "solid_D": 1.43
+      },
+      "S2": {
+        "paper_D": 0.11,
+        "solid_D": 1.27
+      },
+      "S3": {
+        "paper_D": 0.15999999999999995,
+        "solid_D": 1.52
+      }
+    },
+    "source": {
+      "filename": "baseline.csv",
+      "sha256": "2ba00122218dc76a1c53f1c8261111a7bc95dc6fa4506a122fa11ea9f75538ba"
+    }
+  },
+  "reprint": null,
+  "target": {
+    "filename": "near-nodes.csv",
+    "sha256": "d60dfc61ae6d8b311d8fc188c9b3d47f1582adc0024c5810b2b944f4d959abf7"
+  },
+  "units": {
+    "density_D": "log10 reflection density",
+    "pct": "percent",
+    "pp": "percentage points"
+  },
+  "count_target_interior": 2,
+  "paired_interior": null,
+  "warnings": [],
+  "status": "model prediction only"
+}

@@ -1,0 +1,155 @@
+{
+  "status": "returned",
+  "reason": null,
+  "trace": [
+    {
+      "pc": 0,
+      "line": 2,
+      "op": [
+        "slot",
+        "archive"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 1,
+      "line": 3,
+      "op": [
+        "scope",
+        "mix"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 2,
+      "line": 4,
+      "op": [
+        "slot",
+        "track"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 3,
+      "line": 5,
+      "op": [
+        "open",
+        "track"
+      ],
+      "slots": {},
+      "stack": [],
+      "allocated": 1
+    },
+    {
+      "pc": 4,
+      "line": 7,
+      "op": [
+        "read",
+        "track"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": []
+    },
+    {
+      "pc": 5,
+      "line": 8,
+      "op": [
+        "drop"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": [
+        1
+      ]
+    },
+    {
+      "pc": 6,
+      "line": 9,
+      "op": [
+        "read",
+        "track"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": [],
+      "raised": "IO",
+      "handler": 10
+    },
+    {
+      "pc": 10,
+      "line": 15,
+      "op": [
+        "drop"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": [
+        "IO"
+      ]
+    },
+    {
+      "pc": 11,
+      "line": 16,
+      "op": [
+        "close",
+        "track"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": [],
+      "released": 1
+    },
+    {
+      "pc": 12,
+      "line": 17,
+      "op": [
+        "jump",
+        16
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 16,
+      "line": 23,
+      "op": [
+        "ret"
+      ],
+      "slots": {},
+      "stack": []
+    }
+  ],
+  "live": {},
+  "releases": {
+    "1": 1
+  },
+  "steps": 11,
+  "selectors": [
+    {
+      "name": "read",
+      "attempt": 2,
+      "requested": "*",
+      "observed_attempts": 2,
+      "outcome": "hit",
+      "pc": 6,
+      "line": 9,
+      "exception": "IO"
+    },
+    {
+      "name": "read",
+      "attempt": 3,
+      "requested": "*",
+      "observed_attempts": 2,
+      "outcome": "not-reached"
+    }
+  ]
+}

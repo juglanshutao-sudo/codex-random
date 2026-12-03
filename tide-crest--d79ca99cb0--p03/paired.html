@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一组观测，两种潮面 · 潮峰之间</title><link rel="stylesheet" href="style.css">
+<body><main><header class="mast"><a href="index.html">← 返回潮峰实验</a><span>缺口反例</span></header>
+<section class="intro"><div><h1 style="font-size:clamp(32px,4.2vw,58px)">同一组观测，两种潮面</h1><p class="dek">在两小时断测时段内抬高水位，比较原始测点、回归判定和真实峰数。</p></div></section>
+<section class="work"><div class="chartpanel"><div class="charthead"><h2>第 3 周期峰顶</h2><span id="status">同一坐标范围</span></div>
+<div class="charttools"><div class="legend"><span class="truth">基准潮面 A</span><span class="fit-line">扰动潮面 B</span><span class="obs">共有观测</span></div></div>
+<svg id="chart" role="img" aria-label="两种真值及两组共有观测的对照"></svg><div class="chart-foot"><span>阴影为断测时段</span><span>相对周期中心 / min</span></div></div>
+<aside class="pair-control"><h2>缺口内脉冲</h2><label class="range-label" for="pulse">脉冲幅值 <output id="value"></output></label><input id="pulse" type="range" min="0" max="0.50" step="0.01" value="0.35"><div class="limits"><span>0 m</span><span>0.50 m</span></div><p>脉冲仅在中心后 58 至 142 分钟内生效，整个支撑区均位于 25 至 145 分钟的缺口内。</p></aside></section>
+<section class="metrics" aria-live="polite"><div><span>真值 A / 真值 B</span><strong id="classes"></strong></div><div><span>两次回归各自判定</span><strong id="fits"></strong></div><div><span>97 条记录的最大差</span><strong id="sample-diff"></strong></div><div><span>拟合曲线最大差</span><strong id="fit-diff"></strong></div></section>
+<p id="interpret"></p><div class="links"><a href="evidence/robustness.json">查看脉冲极值与种子分组结果 ↗</a></div>
+</main><script src="model.js"></script><script src="paired.js"></script><script src="pair-viewer.js"></script></body></html>

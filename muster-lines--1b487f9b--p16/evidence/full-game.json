@@ -1,0 +1,488 @@
+{
+  "format": "muster-lines/1",
+  "scenario": "full",
+  "initial": {
+    "board": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "mark": 35,
+    "turn": 1,
+    "rights": [
+      true,
+      true
+    ]
+  },
+  "moves": [
+    {
+      "from": "g1",
+      "to": "a1",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h7",
+      "to": "h1",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "g8",
+      "to": "g7",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a2",
+      "to": "b3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "g7",
+      "to": "e7",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h2",
+      "to": "g2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f8",
+      "to": "f6",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h1",
+      "to": "f3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e8",
+      "to": "e5",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a3",
+      "to": "e3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e5",
+      "to": "h5",
+      "shift": true,
+      "ms": 0
+    },
+    {
+      "from": "h4",
+      "to": "f4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "d8",
+      "to": "g5",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h3",
+      "to": "d3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "b8",
+      "to": "d8",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a5",
+      "to": "c3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "c8",
+      "to": "d7",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f4",
+      "to": "d4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "d8",
+      "to": "h4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a7",
+      "to": "a3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a1",
+      "to": "g1",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "g2",
+      "to": "g5",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "b1",
+      "to": "b3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "d4",
+      "to": "g4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "g1",
+      "to": "g4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "c3",
+      "to": "a5",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "c1",
+      "to": "c2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f3",
+      "to": "f6",
+      "shift": true,
+      "ms": 0
+    },
+    {
+      "from": "h4",
+      "to": "f2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f6",
+      "to": "f2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h5",
+      "to": "h3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "g5",
+      "to": "d2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "b3",
+      "to": "b2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f2",
+      "to": "d4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "b2",
+      "to": "b3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h6",
+      "to": "f6",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "h3",
+      "to": "e6",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a6",
+      "to": "a2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "g4",
+      "to": "d4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f6",
+      "to": "d4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f1",
+      "to": "d3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "d4",
+      "to": "b6",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e7",
+      "to": "e3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "b6",
+      "to": "b4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "d7",
+      "to": "f5",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a5",
+      "to": "e1",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f5",
+      "to": "e5",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e1",
+      "to": "f2",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e5",
+      "to": "d4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "f2",
+      "to": "e1",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "d4",
+      "to": "c3",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "a4",
+      "to": "c4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e3",
+      "to": "d4",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "b4",
+      "to": "b6",
+      "shift": false,
+      "ms": 0
+    },
+    {
+      "from": "e6",
+      "to": "e4",
+      "shift": false,
+      "ms": 0
+    }
+  ],
+  "final": {
+    "board": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    "rights": [
+      false,
+      false
+    ],
+    "turn": 2,
+    "mark": 45
+  },
+  "outcome": {
+    "winner": 1,
+    "why": "八邻合队"
+  }
+}

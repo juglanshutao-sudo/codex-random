@@ -1,0 +1,25 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P03",
+  "title": "相步失准以后",
+  "slug": "fringe-detune",
+  "category": "F",
+  "core_mechanism": "在共享相步上剖面化四帧线性拟合，对照固定正交基线及已知步长参照，测量循环误差和退化。",
+  "status": "独立复验通过",
+  "version": "V3",
+  "keywords": [
+    "相移干涉",
+    "最小二乘",
+    "可识别性",
+    "谐波",
+    "数值实验"
+  ],
+  "run": "python experiment.py case --out /tmp/fringe-example",
+  "demo": "evidence/centers.png",
+  "review": "RELEASE.md",
+  "directory": "fringe-detune--4e21931763--p03",
+  "owner": "/root/p03",
+  "mode": "create_batch",
+  "registration": "e720bcf",
+  "reviewed_commit": "06b37c86838edeea9243cc3dde83e325f557bb97"
+}

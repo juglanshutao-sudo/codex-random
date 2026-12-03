@@ -1,0 +1,28 @@
+test_common_residual_with_aligned_and_opposite_gaps (test_twins.Check.test_common_residual_with_aligned_and_opposite_gaps) ... 
+  test_common_residual_with_aligned_and_opposite_gaps (test_twins.Check.test_common_residual_with_aligned_and_opposite_gaps) (low=0.006) ... FAIL
+test_csv_unknown_declaration_keeps_empty_measures (test_twins.Check.test_csv_unknown_declaration_keeps_empty_measures) ... FAIL
+
+======================================================================
+FAIL: test_common_residual_with_aligned_and_opposite_gaps (test_twins.Check.test_common_residual_with_aligned_and_opposite_gaps) (low=0.006)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/boundary-twins--5fb1bc7f--p08/test_twins.py", line 187, in test_common_residual_with_aligned_and_opposite_gaps
+    self.assertEqual(result["status"],status)
+AssertionError: 'matched_interior' != 'partial'
+- matched_interior
++ partial
+
+
+======================================================================
+FAIL: test_csv_unknown_declaration_keeps_empty_measures (test_twins.Check.test_csv_unknown_declaration_keeps_empty_measures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab41-isolated/boundary-twins--5fb1bc7f--p08/test_twins.py", line 195, in test_csv_unknown_declaration_keeps_empty_measures
+    self.assertEqual(set(rows),{"ROOM-404","aim0030","aim0090"})
+AssertionError: Items in the second set but not the first:
+'ROOM-404'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.024s
+
+FAILED (failures=2)

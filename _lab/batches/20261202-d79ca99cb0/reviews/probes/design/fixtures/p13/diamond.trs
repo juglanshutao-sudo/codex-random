@@ -1,0 +1,4 @@
+whole: packet(mark(?v)) -> end(?v)
+inner: mark(?x) -> tag(?x)
+step: packet(tag(?n)) -> mid(?n)
+finish: mid(?w) -> end(?w)

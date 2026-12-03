@@ -1,0 +1,61 @@
+test_changed_metadata (test_exchange.Exchange.test_changed_metadata) ... FAIL
+test_csv_bit_flip (test_exchange.Exchange.test_csv_bit_flip) ... FAIL
+test_empty_and_legacy (test_exchange.Exchange.test_empty_and_legacy) ... FAIL
+test_recipient_with_only_two_files (test_exchange.Exchange.test_recipient_with_only_two_files) ... FAIL
+test_substituted_csv (test_exchange.Exchange.test_substituted_csv) ... ERROR
+test_verify_original_inputs (test_exchange.Exchange.test_verify_original_inputs) ... FAIL
+
+======================================================================
+ERROR: test_substituted_csv (test_exchange.Exchange.test_substituted_csv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_exchange.py", line 45, in test_substituted_csv
+    original = json.loads((self.export/"window.json").read_text())["sha256"]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'sha256'
+
+======================================================================
+FAIL: test_changed_metadata (test_exchange.Exchange.test_changed_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_exchange.py", line 69, in test_changed_metadata
+    self.assertIn("window.json metadata SHA-256 mismatch",self.reopen().stderr)
+AssertionError: 'window.json metadata SHA-256 mismatch' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/reopen.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_csv_bit_flip (test_exchange.Exchange.test_csv_bit_flip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_exchange.py", line 62, in test_csv_bit_flip
+    self.assertIn("waveform.csv SHA-256 mismatch",self.reopen().stderr)
+AssertionError: 'waveform.csv SHA-256 mismatch' not found in "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/reopen.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_empty_and_legacy (test_exchange.Exchange.test_empty_and_legacy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_exchange.py", line 83, in test_empty_and_legacy
+    self.assertIn("0 samples",self.reopen().stdout)
+AssertionError: '0 samples' not found in ''
+
+======================================================================
+FAIL: test_recipient_with_only_two_files (test_exchange.Exchange.test_recipient_with_only_two_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_exchange.py", line 37, in test_recipient_with_only_two_files
+    self.assertEqual(r.returncode,0,r.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python: can't open file '/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/reopen.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_verify_original_inputs (test_exchange.Exchange.test_verify_original_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/trigger-folio--f3af00c7--p08/tests/test_exchange.py", line 72, in test_verify_original_inputs
+    self.assertEqual(self.reopen("--cfg", self.cfg, "--dat", self.dat).returncode,0)
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.064s
+
+FAILED (failures=5, errors=1)

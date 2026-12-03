@@ -1,0 +1,34 @@
+{
+  "slot": "P09",
+  "title": "最后一班渡船 · 侧光针幕",
+  "category": "A",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P09",
+  "owner": "/root/p09",
+  "claim_event": "20261202-e4635f3d/P09/1",
+  "claim_sequence": 1652,
+  "path": "pinlight-ferry--e4635f3d--p09",
+  "core_mechanism": "保留每根针的离散高度，印模和滚轮只改触及的针；沿灯的投影方向累计实体针杆在白底上的投影覆盖，多个阴影取并集，独立记录压印和灯位关键帧。",
+  "purpose": "让观众把一个废弃渡口从黄昏推到天亮，看同一排针如何先成为码头栅栏，再在移灯时成为水面倒影。",
+  "main_user_action": "在浏览器放映三场原创针幕短片，暂停后压低或顶起一片针，再转动侧灯观看同一形体的影子，保存并重放自己的版本。",
+  "inputs_outputs": "笔触、灯的方位和仰角、关键帧 → 针高工程、可重放三段短片、同一刻换灯的双联静帧。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+  "demo": "evidence/last-ferry.mp4",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P09-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/design",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P09-practical-final.md",
+      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+    }
+  ],
+  "scope": "播放三幕针幕电影，定格刻针、改灯、精确定位编辑点，并从头重放一份可保存的改演工程。",
+  "limits": "浏览器和数字影片经实测；真实针幕机械的光学响应未经测量。"
+}

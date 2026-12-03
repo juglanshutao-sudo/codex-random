@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_constant_sample_and_proved_constant_paths (verify.Oracles.test_constant_sample_and_proved_constant_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/ember-work/list-inertia--cee797--p03/verify.py", line 83, in test_constant_sample_and_proved_constant_paths
+    self.assertEqual(row["ci_status"],expected)
+                     ~~~^^^^^^^^^^^^^
+KeyError: 'ci_status'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.047s
+
+FAILED (errors=1)

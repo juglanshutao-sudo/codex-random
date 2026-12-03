@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "积温切片",
+  "category": "C",
+  "project_path": "degree-slice--cc15d0bdd0--p06",
+  "purpose": "农事气象资料整理者用日高低温估计有效积温，并以小时测温复核偏差",
+  "main_user_action": "读按日极值或小时气温CSV、上下阈与单位，输出逐日和区间累计度日、方法差值及有效天数",
+  "core_mechanism": "把单三角及单正弦温度曲线按上下限截取面积，用独立的逐小时曲线积分作观测对照，不插补缺日",
+  "distinct_from_related_projects": "lumen-rake 导致光度提案淘汰；本作对温度周期积分而非光度或通用温控仿真",
+  "exploration": false,
+  "demand_driven": true,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P06/",
+  "run": "python degree_slice.py --daily examples/daily.csv --hourly examples/hourly.csv --lower 10 --upper 20 --unit C",
+  "demo": "evidence/fine-summary.json",
+  "reviewed_commit": "72810e4044a50039653f04632ba339272e59a091",
+  "reviewers": [
+    "p01"
+  ],
+  "result": "日温度极值与 NOAA 逐小时测温按同一组完整日比较；进一步用同站 4,032 个五分钟区间区分估算误差与小时采样误差。"
+}

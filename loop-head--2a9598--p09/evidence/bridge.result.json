@@ -1,0 +1,157 @@
+{
+  "format": "loop-head/1",
+  "disconnected": false,
+  "absolute_solution": true,
+  "mass_tolerance_L_s": 1e-09,
+  "head_tolerance_m": 1e-08,
+  "components": [
+    {
+      "members": [
+        "S",
+        "L",
+        "U",
+        "K"
+      ],
+      "anchors": [
+        "S",
+        "K"
+      ],
+      "total_demand_L_s": 0.0,
+      "status": "solved",
+      "sweeps": 41,
+      "iteration_converged": true,
+      "reference": "S",
+      "head_basis": "absolute",
+      "nodes": [
+        {
+          "id": "S",
+          "head_m": 60.0,
+          "net_in_L_s": -3.9999999999971965,
+          "demand_L_s": null,
+          "mass_error_L_s": null,
+          "reservoir_supply_L_s": 3.9999999999971965,
+          "fixed_head_error_m": 0.0
+        },
+        {
+          "id": "L",
+          "head_m": 56.0000000002062,
+          "net_in_L_s": -4.7004754172e-16,
+          "demand_L_s": 0.0,
+          "mass_error_L_s": -4.7004754172e-16,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        },
+        {
+          "id": "U",
+          "head_m": 55.99999999980502,
+          "net_in_L_s": -2.12995245828e-15,
+          "demand_L_s": 0.0,
+          "mass_error_L_s": -2.12995245828e-15,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        },
+        {
+          "id": "K",
+          "head_m": 52.0,
+          "net_in_L_s": 3.999999999997199,
+          "demand_L_s": null,
+          "mass_error_L_s": null,
+          "reservoir_supply_L_s": -3.999999999997199,
+          "fixed_head_error_m": 0.0
+        }
+      ],
+      "edges": [
+        {
+          "id": "SL",
+          "from": "S",
+          "to": "L",
+          "flow_L_s": 1.999999999948451,
+          "loss_m": 3.999999999793804,
+          "law_error_m": -4.000002657299401e-15
+        },
+        {
+          "id": "UL",
+          "from": "U",
+          "to": "L",
+          "flow_L_s": 1.0309752995245828e-10,
+          "loss_m": 1.0629100682298033e-20,
+          "law_error_m": -4.011800000106291e-10
+        },
+        {
+          "id": "UK",
+          "from": "U",
+          "to": "K",
+          "flow_L_s": 1.9999999999456501,
+          "loss_m": 3.9999999997826006,
+          "law_error_m": 2.241959999704609e-11
+        },
+        {
+          "id": "KL",
+          "from": "K",
+          "to": "L",
+          "flow_L_s": -2.000000000051549,
+          "loss_m": -4.000000000206196,
+          "law_error_m": -3.999997342700599e-15
+        },
+        {
+          "id": "SU",
+          "from": "S",
+          "to": "U",
+          "flow_L_s": 2.0000000000487455,
+          "loss_m": 4.000000000194982,
+          "law_error_m": -2.0000023761237703e-15
+        }
+      ],
+      "loops": [
+        {
+          "steps": [
+            {
+              "edge": "UL",
+              "sign": 1,
+              "drop_m": 1.0629100682298033e-20
+            },
+            {
+              "edge": "SL",
+              "sign": -1,
+              "drop_m": -3.999999999793804
+            },
+            {
+              "edge": "SU",
+              "sign": 1,
+              "drop_m": 4.000000000194982
+            }
+          ],
+          "closure_m": 4.011780000103479e-10
+        },
+        {
+          "steps": [
+            {
+              "edge": "UK",
+              "sign": 1,
+              "drop_m": 3.9999999997826006
+            },
+            {
+              "edge": "KL",
+              "sign": 1,
+              "drop_m": -4.000000000206196
+            },
+            {
+              "edge": "SL",
+              "sign": -1,
+              "drop_m": -3.999999999793804
+            },
+            {
+              "edge": "SU",
+              "sign": 1,
+              "drop_m": 4.000000000194982
+            }
+          ],
+          "closure_m": -2.2417599999984564e-11
+        }
+      ],
+      "max_mass_error_L_s": 2.12995245828e-15,
+      "max_energy_error_m": 4.011800000106291e-10,
+      "passed": true
+    }
+  ]
+}

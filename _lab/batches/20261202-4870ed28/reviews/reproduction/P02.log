@@ -1,0 +1,45 @@
+P02 | source 1365eab24d3d32966e9dfce4c48ca516eeae61ca | project pairflip-ledger--4870ed28--p02
+CPython 3.12.14 | x86_64
+$ git ls-tree -rz 1365eab24d3d32966e9dfce4c48ca516eeae61ca -- pairflip-ledger--4870ed28--p02 | tree listing sha256 7c17a53748f7ceafbc12281b19b26572ecbfa7b7ec9039c102beaf332ee7d8f3
+All 17 frozen blobs materialized by git cat-file and independently checked against their Git blob IDs.
+$ python3 -B -m unittest discover -s tests -v
+test_all_small_binary_pools (test_pairflip.ExactStudy.test_all_small_binary_pools) ... ok
+test_cli_rejects_invalid_observations (test_pairflip.ExactStudy.test_cli_rejects_invalid_observations) ... ok
+test_inclusive_tail_and_cutoff (test_pairflip.ExactStudy.test_inclusive_tail_and_cutoff) ... ok
+test_observation_and_evidence_rebuild (test_pairflip.ExactStudy.test_observation_and_evidence_rebuild) ... ok
+test_paired_size_bound_at_every_attainable_p (test_pairflip.ExactStudy.test_paired_size_bound_at_every_attainable_p) ... ok
+test_signed_nonbinary_scores_and_ties (test_pairflip.ExactStudy.test_signed_nonbinary_scores_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.314s
+
+OK
+exit 0
+$ python3 -B run.py inspect examples/observation.json --alpha 1/20
+exit 0
+evidence/demo.json: generated_sha256=957d1cb6ae501ceca08979188381317a477d873bed9d0e2bdfbbc152b22bcead baseline_sha256=957d1cb6ae501ceca08979188381317a477d873bed9d0e2bdfbbc152b22bcead bytes=505
+$ python3 -B run.py study reproduced
+{
+  "cases": 5,
+  "score_rows": 117,
+  "risk_rows": 20
+}
+exit 0
+evidence/distribution.csv: generated_sha256=8424acf823d977fb1d00d5e08f8867ed682c8580dd2b2095ad790ec454582d9f baseline_sha256=8424acf823d977fb1d00d5e08f8867ed682c8580dd2b2095ad790ec454582d9f bytes=5801
+evidence/risk.csv: generated_sha256=86aee53466752811bfaa4fe8133048ba52e29be0f899c77f4085c37b14949d61 baseline_sha256=86aee53466752811bfaa4fe8133048ba52e29be0f899c77f4085c37b14949d61 bytes=562
+$ python3 -B tests/v0_witness.py
+exit 0
+evidence/v0.json: generated_sha256=abd15a7abd376acd4df75aaafcf38fc153a7cf6a5ecab0f0b2e899127af3b5e5 baseline_sha256=abd15a7abd376acd4df75aaafcf38fc153a7cf6a5ecab0f0b2e899127af3b5e5 bytes=433
+$ python3 -B tests/scipy_oracle.py
+SciPy 1.17.0
+samples 16 128 0.125
+independent 100 3432 0.029137529137529136
+exit 0
+$ python3 -B <review>/P02_oracle.py
+Labelled enumeration: 117 score rows and 20 two-method risk rows exactly matched.
+5 pairs, alpha=1/4, exit=0 
+Negative/tied scores inclusive boundary: score=10, observed paired p and alpha both 1/4, rejection=True.
+32 pairs, alpha=1, exit=0 
+32 all-tied pairs: balanced labelled assignments=1832624140942590534; both exact p=1.
+18 pairs, alpha=1/20, exit=2 pairflip: exact count exceeds 120000 dynamic-program states
+exit 0

@@ -1,0 +1,17 @@
+{'date-time': '2024-06-30T00:00:00Z'} 2023-04-22 {'date-parts': '2023-04-22', 'date-time': '2024-06-30', 'timestamp': '2023-04-22'} ['conflicting date representations within witness', 'multiple reported dates', 'affected work record absent']
+{'date-parts': [[2023, 2, 30]]} 2023-04-22 {'date-time': '2023-04-22', 'timestamp': '2023-04-22'} ['invalid date representation in witness', 'affected work record absent']
+{'date-parts': [[4294967296, 1, 1]]} 2023-04-22 {'date-time': '2023-04-22', 'timestamp': '2023-04-22'} ['invalid date representation in witness', 'affected work record absent']
+test_competing_type_and_reverse_direction_remain_visible (test_trails.Acceptance.test_competing_type_and_reverse_direction_remain_visible) ... ok
+test_directness_many_targets_and_a_correction_of_a_notice (test_trails.Acceptance.test_directness_many_targets_and_a_correction_of_a_notice) ... ok
+test_failed_inputs_preserve_previous_report (test_trails.Acceptance.test_failed_inputs_preserve_previous_report) ... ok
+test_identifiers_only_fold_ascii_and_decode_url_once (test_trails.Acceptance.test_identifiers_only_fold_ascii_and_decode_url_once) ... ok
+test_pinned_dossier_reopens_and_every_witness_points_to_original (test_trails.Acceptance.test_pinned_dossier_reopens_and_every_witness_points_to_original) ... ok
+test_real_concern_keeps_both_dates_without_changing_type (test_trails.Acceptance.test_real_concern_keeps_both_dates_without_changing_type) ... ok
+test_scope_including_unseen_works_and_notice_itself (test_trails.Acceptance.test_scope_including_unseen_works_and_notice_itself) ... ok
+test_unresolved_fields_and_in_situ_links (test_trails.Acceptance.test_unresolved_fields_and_in_situ_links) ... ok
+test_verify_tamper_detection_and_output_protection (test_trails.Acceptance.test_verify_tamper_detection_and_output_protection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.383s
+
+OK

@@ -1,0 +1,122 @@
+original independent reviewer /root/review_systems; frozen 7075e4e1a63580c107a7b04fc90189214947ee5a tree e46f33b451124a529892fd82f73cd9691eb5cc20 P15 3.12.14
+P15 reviewer=/root/review_systems batch=20261202-4870ed28 python=3.12.14
+source=7075e4e1a63580c107a7b04fc90189214947ee5a tree=e46f33b451124a529892fd82f73cd9691eb5cc20
+$ python -B series.py run case.json --json → 0
+case {"operation": "revert", "f": {"precision": 11, "coefficients": [0, "-3/2", "2/5", 0, -2]}} Lagrange oracle ['0', '-2/3', '16/135', '-256/6075', '-13376/54675', '3341312/12301875', '-42090496/184528125', '-2004508672/8303765625', '262979305472/373669453125', '-10013542449152/10089075234375', '454157402243072/2270041927734375']
+CLI {"operation": "revert", "precision": 11, "guaranteed_precision": 11, "steps": [{"degree": 1, "known": "0", "linear": "-3/2", "target": "1", "coefficient": "-2/3"}, {"degree": 2, "known": "8/45", "linear": "-3/2", "target": "0", "coefficient": "16/135"}, {"degree": 3, "known": "-128/2025", "linear": "-3/2", "target": "0", "coefficient": "-256/6075"}, {"degree": 4, "known": "-6688/18225", "linear": "-3/2", "target": "0", "coefficient": "-13376/54675"}, {"degree": 5, "known": "1670656/4100625", "linear": "-3/2", "target": "0", "coefficient": "3341312/12301875"}, {"degree": 6, "known": "-21045248/61509375", "linear": "-3/2", "target": "0", "coefficient": "-42090496/184528125"}, {"degree": 7, "known": "-1002254336/2767921875", "linear": "-3/2", "target": "0", "coefficient": "-2004508672/8303765625"}, {"degree": 8, "known": "131489652736/124556484375", "linear": "-3/2", "target": "0", "coefficient": "262979305472/373669453125"}, {"degree": 9, "known": "-5006771224576/3363025078125", "linear": "-3/2", "target": "0", "coefficient": "-10013542449152/10089075234375"}, {"degree": 10, "known": "227078701121536/756680642578125", "linear": "-3/2", "target": "0", "coefficient": "454157402243072/2270041927734375"}], "f_of_g": ["0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "g_of_f": ["0", "1", "0", "0", "0", "0", "0", "0", "0", "0", "0"], "coefficients": ["0", "-2/3", "16/135", "-256/6075", "-13376/54675", "3341312/12301875", "-42090496/184528125", "-2004508672/8303765625", "262979305472/373669453125", "-10013542449152/10089075234375", "454157402243072/2270041927734375"]}
+$ python -B series.py verify case.json certificate.json → 0
+通过：各阶方程、f(g(x)) 和 g(f(x)) 均已按原输入重算。
+
+damage known
+$ python -B series.py verify case.json certificate.json → 2
+错误: incorrect equation at degree 7
+damage linear
+$ python -B series.py verify case.json certificate.json → 2
+错误: incorrect equation at degree 7
+damage coefficient
+$ python -B series.py verify case.json certificate.json → 2
+错误: incorrect equation at degree 7
+damage degree
+$ python -B series.py verify case.json certificate.json → 2
+错误: incorrect equation at degree 7
+damage target
+$ python -B series.py verify case.json certificate.json → 2
+错误: incorrect equation at degree 7
+damage g_of_f
+$ python -B series.py verify case.json certificate.json → 2
+错误: g_of_f differs from the recomputed composition
+damage f_of_g
+$ python -B series.py verify case.json certificate.json → 2
+错误: f_of_g differs from the recomputed composition
+$ python -B series.py verify case.json certificate.json → 2
+错误: duplicate JSON key 'known'
+duplicate degree-1 known (999 then 0)  2
+$ python -B series.py run case.json --json → 0
+add coefficients ['-3/2', '-5/4', '1/2'] by hand ['-3/2', '-5/4', '1/2']
+$ python -B series.py run case.json --json → 0
+subtract coefficients ['-3/2', '5/4', '1/6'] by hand ['-3/2', '5/4', '1/6']
+$ python -B series.py run case.json --json → 0
+multiply coefficients ['0', '15/8', '-1/4'] by hand ['0', '15/8', '-1/4']
+$ python -B series.py run case.json --json → 0
+compose coefficients ['-3/2', '0', '25/48'] by hand ['-3/2', '0', '25/48']
+$ python -B series.py run case.json --json → 0
+reciprocal: geometric coefficients ['3/2', '9/20', '27/200', '81/2000', '243/20000', '729/200000', '2187/2000000'] claimed product ['1', '0', '0', '0', '0', '0', '0']
+$ python -B series.py verify case.json certificate.json → 0
+verify reciprocal exit 0 通过：逐阶重算 f(x)g(x)，乘积等于单位元。
+$ python -B series.py run case.json → 2
+错误: revert requires precision >= 2, zero constant and nonzero linear coefficient
+$ python -B series.py run case.json → 2
+错误: composition requires zero inner constant: the unknown outer tail would affect degree 0
+$ python -B series.py run case.json → 2
+错误: target precision 5 exceeds guaranteed precision 2
+all independent coefficient checks passed
+initial independent input corpus replayed
+$ python -B series.py run input.json --json → 0
+reciprocal {'operation': 'reciprocal', 'precision': 5, 'guaranteed_precision': 7, 'f_times_g': ['1', '0', '0', '0', '0'], 'coefficients': ['3/2', '9/20', '27/200', '81/2000', '243/20000']}
+$ python -B series.py verify input.json witness.json → 0
+$ python -B series.py verify input.json witness.json → 2
+错误: f_times_g differs from the recomputed product at degree 3
+$ python -B series.py verify input.json witness.json → 2
+错误: f_times_g differs from the recomputed product at degree 3
+$ python -B series.py verify input.json witness.json → 2
+错误: duplicate JSON key 'precision'
+$ python -B series.py run input.json → 2
+错误: duplicate JSON key 'precision'
+$ python -B series.py run input.json --json → 0
+$ python -B series.py verify input.json witness.json → 2
+错误: duplicate JSON key 'known'
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'add', 'f': {'coefficients': [1, '-1/5'], 'precision': 3}, 'precision': 1, 'g': {'coefficients': [2, 1], 'precision': 5}} SymPy extension prefix ['3', '4/5', '0'] first divergence 3 ['0', '1']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'subtract', 'f': {'coefficients': [1, 1], 'precision': 3}, 'precision': 1, 'g': {'coefficients': [2, 0], 'precision': 3}} SymPy extension prefix ['-1', '1', '0'] first divergence 3 ['0', '1']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'multiply', 'f': {'coefficients': [], 'precision': 2}, 'precision': 1, 'g': {'coefficients': [], 'precision': 4}} SymPy extension prefix ['0', '0', '0', '0', '0', '0'] first divergence 6 ['0', '1']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'reciprocal', 'f': {'coefficients': ['-3/2', 0, 1], 'precision': 4}, 'precision': 1} SymPy extension prefix ['-2/3', '0', '-4/9', '0'] first divergence 4 ['-8/27', '-20/27']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'revert', 'f': {'coefficients': [0, '2/3', 1], 'precision': 4}, 'precision': 1} SymPy extension prefix ['0', '3/2', '-27/8', '243/16'] first divergence 4 ['-10935/128', '-11907/128']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'compose', 'f': {'coefficients': [], 'precision': 2}, 'precision': 1, 'g': {'coefficients': [], 'precision': 4}} SymPy extension prefix ['0', '0', '0', '0', '0', '0', '0', '0'] first divergence 8 ['0', '1']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B boundary.py input.json --json → 0
+$ python -B boundary.py input.json --verify witness.json → 0
+input {'operation': 'compose', 'f': {'coefficients': [5, 0, 0, '-3/7'], 'precision': 5}, 'precision': 1, 'g': {'coefficients': [0, 0, '2/3'], 'precision': 4}} SymPy extension prefix ['5', '0', '0', '0', '0', '0', '-8/63', '0'] first divergence 8 ['0', '-4/7']
+$ python -B boundary.py input.json --verify witness.json → 2
+错误: extension 2: claimed coefficients differ from recomputation
+$ python -B -m unittest discover -s tests -v → 0
+test_both_unknown_tails_needed (test_boundary.SharpPrecision.test_both_unknown_tails_needed) ... ok
+test_replay_all_operations_and_zero_jets (test_boundary.SharpPrecision.test_replay_all_operations_and_zero_jets) ... ok
+test_tampering (test_boundary.SharpPrecision.test_tampering) ... ok
+test_duplicate_case_and_certificate_keys (test_review.ReviewRegressions.test_duplicate_case_and_certificate_keys) ... ok
+test_false_product_even_if_candidate_and_claim_match (test_review.ReviewRegressions.test_false_product_even_if_candidate_and_claim_match) ... ok
+test_reciprocal_verifier (test_review.ReviewRegressions.test_reciprocal_verifier) ... ok
+test_catalan_formula (test_series.Foundry.test_catalan_formula) ... ok
+test_certificate_tampering (test_series.Foundry.test_certificate_tampering) ... ok
+test_exact_quotient_operations (test_series.Foundry.test_exact_quotient_operations) ... ok
+test_invalid_domains (test_series.Foundry.test_invalid_domains) ... ok
+test_precisions (test_series.Foundry.test_precisions) ... ok
+test_random_bidirectional_and_projection (test_series.Foundry.test_random_bidirectional_and_projection) ... ok
+test_sage (test_series.Foundry.test_sage) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.208s
+
+OK
+PASS final P15

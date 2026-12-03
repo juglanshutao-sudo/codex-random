@@ -1,0 +1,8 @@
+{
+  "supplies": {"West": 2, "East": -2},
+  "arcs": [
+    {"id": "contract", "from": "West", "to": "East", "lower": 1, "upper": 3, "cost": 5},
+    {"id": "overflow", "from": "West", "to": "East", "lower": 0, "upper": 3, "cost": 1},
+    {"id": "return", "from": "East", "to": "West", "lower": 0, "upper": 1, "cost": -3}
+  ]
+}

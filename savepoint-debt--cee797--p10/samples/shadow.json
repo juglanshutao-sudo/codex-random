@@ -1,0 +1,18 @@
+{
+  "operations": [
+    {"op": "savepoint", "name": "Edit"},
+    {"op": "insert_child", "id": -4, "parent": 77},
+    {"op": "savepoint", "name": "EDIT"},
+    {"op": "insert_child", "id": 3, "parent": 88},
+    {"op": "savepoint", "name": "tail"},
+    {"op": "insert_parent", "id": 77},
+    {"op": "rollback_to", "name": "edit"},
+    {"op": "rollback_to", "name": "tail"},
+    {"op": "release", "name": "edit"},
+    {"op": "savepoint", "name": "repair"},
+    {"op": "release", "name": "edit"},
+    {"op": "rollback_to", "name": "repair"},
+    {"op": "insert_parent", "id": 77},
+    {"op": "release", "name": "Edit"}
+  ]
+}

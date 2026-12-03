@@ -1,0 +1,63 @@
+{
+  "format": "borrowed-atoms/1",
+  "status": "unsatisfiable",
+  "trace": [
+    {
+      "rule": "rename-binder",
+      "source": "L1",
+      "goal": "[a]X = [b]Y",
+      "produces": [
+        "a # Y",
+        "X = (a b)*Y"
+      ]
+    },
+    {
+      "rule": "fresh-suspension",
+      "source": "L1.guard",
+      "goal": "a # Y",
+      "residual": "a # Y"
+    },
+    {
+      "rule": "bind",
+      "source": "L1.body",
+      "goal": "X = (a b)*Y",
+      "binding": "X := (a b)*Y",
+      "recheck": []
+    },
+    {
+      "rule": "bind",
+      "source": "L2",
+      "goal": "Y = pair(c, a)",
+      "binding": "Y := pair(c, a)",
+      "recheck": [
+        "a # pair(c, a)"
+      ]
+    },
+    {
+      "rule": "fresh-constructor",
+      "source": "L1.guard.recheck",
+      "goal": "a # pair(c, a)",
+      "produces": [
+        "a # c",
+        "a # a"
+      ]
+    },
+    {
+      "rule": "fresh-atom",
+      "source": "L1.guard.recheck.1",
+      "goal": "a # c",
+      "produces": []
+    },
+    {
+      "rule": "conflict",
+      "source": "L1.guard.recheck.2",
+      "goal": "a # a",
+      "reason": "atom occurs free"
+    }
+  ],
+  "conflict": {
+    "reason": "atom occurs free",
+    "source": "L1.guard.recheck.2",
+    "goal": "a # a"
+  }
+}

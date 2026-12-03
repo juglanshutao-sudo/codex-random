@@ -1,0 +1,619 @@
+{
+  "before": {
+    "series": {
+      "series": "North Inlet | December club series",
+      "rules": "RRS-2025-2028-Appendix-A-fleet",
+      "races": [
+        "Sat-AM",
+        "Sat-PM",
+        "Sun-AM"
+      ],
+      "boats": [
+        "Alder",
+        "Beacon",
+        "Caper",
+        "Dunlin",
+        "Elm",
+        "Fern"
+      ],
+      "discards": 1,
+      "authority": "Synthetic club sailing instructions 9.2: one discard after three scored races"
+    },
+    "standings": [
+      {
+        "rank": 1,
+        "boat": "Alder",
+        "net": "3",
+        "gross": "6",
+        "counted_sorted": [
+          "1",
+          "2"
+        ],
+        "excluded": [
+          "Sun-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": false,
+            "points": "1",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": true,
+            "points": "3",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "boat": "Beacon",
+        "net": "3",
+        "gross": "7",
+        "counted_sorted": [
+          "1",
+          "2"
+        ],
+        "excluded": [
+          "Sun-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": false,
+            "points": "2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "1",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": true,
+            "points": "4",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "boat": "Caper",
+        "net": "4",
+        "gross": "7",
+        "counted_sorted": [
+          "1",
+          "3"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "3",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "3",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "1",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "boat": "Dunlin",
+        "net": "6",
+        "gross": "10",
+        "counted_sorted": [
+          "2",
+          "4"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "4",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "4",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "boat": "Elm",
+        "net": "21/2",
+        "gross": "16",
+        "counted_sorted": [
+          "5",
+          "11/2"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "5",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "boat": "Fern",
+        "net": "25/2",
+        "gross": "18",
+        "counted_sorted": [
+          "11/2",
+          "7"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "7",
+            "code": "DNE",
+            "excludable": false,
+            "note": "Decision 3"
+          }
+        ]
+      }
+    ],
+    "ties": [
+      {
+        "boats": [
+          "Alder",
+          "Beacon"
+        ],
+        "net": "3",
+        "rule": "A8.2",
+        "winner": "Alder",
+        "race": "Sun-AM",
+        "points": [
+          "3",
+          "4"
+        ],
+        "excluded": [
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  "after": {
+    "series": {
+      "series": "North Inlet | December club series",
+      "rules": "RRS-2025-2028-Appendix-A-fleet",
+      "races": [
+        "Sat-AM",
+        "Sat-PM",
+        "Sun-AM"
+      ],
+      "boats": [
+        "Alder",
+        "Beacon",
+        "Caper",
+        "Dunlin",
+        "Elm",
+        "Fern"
+      ],
+      "discards": 1,
+      "authority": "Synthetic club sailing instructions 9.2: one discard after three scored races"
+    },
+    "standings": [
+      {
+        "rank": 1,
+        "boat": "Beacon",
+        "net": "5/2",
+        "gross": "9/2",
+        "counted_sorted": [
+          "1",
+          "3/2"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "1",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "3/2",
+            "code": "RDG",
+            "excludable": true,
+            "note": "Redress decision 4"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "boat": "Alder",
+        "net": "3",
+        "gross": "6",
+        "counted_sorted": [
+          "1",
+          "2"
+        ],
+        "excluded": [
+          "Sun-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": false,
+            "points": "1",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": true,
+            "points": "3",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "boat": "Caper",
+        "net": "4",
+        "gross": "7",
+        "counted_sorted": [
+          "1",
+          "3"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "3",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "3",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "1",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "boat": "Dunlin",
+        "net": "6",
+        "gross": "10",
+        "counted_sorted": [
+          "2",
+          "4"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "4",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "4",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "boat": "Elm",
+        "net": "21/2",
+        "gross": "16",
+        "counted_sorted": [
+          "5",
+          "11/2"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "5",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "boat": "Fern",
+        "net": "25/2",
+        "gross": "18",
+        "counted_sorted": [
+          "11/2",
+          "7"
+        ],
+        "excluded": [
+          "Sat-AM"
+        ],
+        "scores": [
+          {
+            "race": "Sat-AM",
+            "excluded": true,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sat-PM",
+            "excluded": false,
+            "points": "11/2",
+            "code": "",
+            "excludable": true,
+            "note": ""
+          },
+          {
+            "race": "Sun-AM",
+            "excluded": false,
+            "points": "7",
+            "code": "DNE",
+            "excludable": false,
+            "note": "Decision 3"
+          }
+        ]
+      }
+    ],
+    "ties": []
+  },
+  "corrected_cells": [
+    {
+      "boat": "Beacon",
+      "race": "Sun-AM",
+      "before": {
+        "points": "4",
+        "code": "",
+        "excludable": true,
+        "note": ""
+      },
+      "after": {
+        "points": "3/2",
+        "code": "RDG",
+        "excludable": true,
+        "note": "Redress decision 4"
+      }
+    }
+  ],
+  "standing_changes": [
+    {
+      "boat": "Beacon",
+      "before": {
+        "rank": 2,
+        "net": "3",
+        "excluded": [
+          "Sun-AM"
+        ]
+      },
+      "after": {
+        "rank": 1,
+        "net": "5/2",
+        "excluded": [
+          "Sat-AM"
+        ]
+      }
+    },
+    {
+      "boat": "Alder",
+      "before": {
+        "rank": 1,
+        "net": "3",
+        "excluded": [
+          "Sun-AM"
+        ]
+      },
+      "after": {
+        "rank": 2,
+        "net": "3",
+        "excluded": [
+          "Sun-AM"
+        ]
+      }
+    }
+  ],
+  "tie_changes": [
+    {
+      "boats": [
+        "Alder",
+        "Beacon"
+      ],
+      "kind": "removed",
+      "before": {
+        "boats": [
+          "Alder",
+          "Beacon"
+        ],
+        "net": "3",
+        "rule": "A8.2",
+        "winner": "Alder",
+        "race": "Sun-AM",
+        "points": [
+          "3",
+          "4"
+        ],
+        "excluded": [
+          true,
+          true
+        ]
+      },
+      "after": null
+    }
+  ]
+}

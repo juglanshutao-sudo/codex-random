@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-b2cfc3913f-P11",
+  "batch_id": "20261202-b2cfc3913f",
+  "slot": "P11",
+  "owner": "/root/p11",
+  "path": "two-torn-shores--b2cf--p11",
+  "title": "一张纸的两岸",
+  "category": "A",
+  "core_mechanism": "原创渡口三联叙事。离散纤维阻力场中的手势约束最短路径生成共享断口，互补 RGBA 画片能合原，版谱可重演。",
+  "status": "完成 · 独立复验通过",
+  "version": "V3",
+  "run": "python -m http.server 8111 --bind 127.0.0.1",
+  "demo": "evidence/v3/departure-bend.png",
+  "entry": "index.html",
+  "review": "REVIEW.md",
+  "keywords": [
+    "互动艺术",
+    "手势撕纸",
+    "纸版画",
+    "原创叙事",
+    "互补像素"
+  ],
+  "reference_comparison": "REFERENCES.md",
+  "verification_commands": [
+    [
+      "node",
+      "check_tear.js"
+    ],
+    [
+      "{python}",
+      "-B",
+      "evidence/v0/probe.py"
+    ],
+    [
+      "node",
+      "check_fibers.js"
+    ]
+  ],
+  "exploratory": false,
+  "v1_commit": "e907e2a71723ea2d79edb47a1fc85f8be9f01ffc"
+}

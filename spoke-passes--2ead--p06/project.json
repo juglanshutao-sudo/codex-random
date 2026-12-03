@@ -1,0 +1,95 @@
+{
+  "slug": "spoke-passes",
+  "title": "轮圈复测簿",
+  "purpose": "自行车轮组技师在多轮调整后逐根检查左右侧张力的改善。",
+  "action": "从气嘴开始登记稳定辐条编号、各轮张力计读数及对应校准表，逐侧查看两轮的离群点、复测遗漏与变化。",
+  "mechanism": "按仪器、材料和线径匹配单调标定表，范围内分段插值，把每根辐条归到所属侧；按条件对齐各轮观测，分开报告同侧均值偏离与指定目标偏离。",
+  "io": "输入轮圈位置、左右侧、读数轮次、标定表、可选目标及允差；输出逐根原始值/换算值、每轮逐侧统计、轮次差异和可重开工单。",
+  "differences": "spoke-order 根据轮圈几何选购长度；这里追踪已经装好轮组的实测均匀度和同一根辐条的复测变化。",
+  "risk": "不同仪表刻度走势可能相反；不完整一轮会使平均值偏移。",
+  "validation": "用自建正反向标定表核验插值；轮圈两侧稳定处于不同均值、只有一根发生变化，验证定位；缺读、重号、超量程和基准不兼容要显示未比较。",
+  "conditions": "需要能识别实体辐条的清点约定及匹配的标定数据。示例标定表仅用于演练。",
+  "difficulties": [
+    "侧别、起始点或测量方向改变后仍需防止错误编号比对",
+    "分开报告缺测、外推请求、相对同侧均值和偏离指定目标，避免错误的合格提示"
+  ],
+  "requirements": [
+    "离线表格输入导出与轮圈位置索引",
+    "可选目标须由使用者给出，记录标定来源与版本"
+  ],
+  "refs": [
+    {
+      "name": "Park Tool Wheel Tension App instructions",
+      "url": "https://www.parktool.com/en-us/blog/repair-help/wheel-tension-balance-app-instructions",
+      "comparison": "核对逐侧均值、可选百分比参考带和径向图。参照定位单根的表现，增加轮次间的同根变化记录。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    },
+    {
+      "name": "Unior Tension App Manual",
+      "url": "https://spoketension.uniortools.com/unior-tension-app-manual.html",
+      "comparison": "核对可选左右目标、实测读数与 kgf 的对应。结果应分别清楚标明侧均值及给定目标。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    },
+    {
+      "name": "Islandix Wheel Analytics 使用手册",
+      "url": "https://www.islandix.com/downloads/wheelanalytics-latest-manual.pdf#page=24",
+      "comparison": "检查屏幕图例中仪表选择、左右实时偏差和统计；据此对照离线报表的单位、侧别和仪表可见性。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    }
+  ],
+  "demand": {
+    "source": "Park Tool Wheel Tension App overview",
+    "url": "https://www.parktool.com/en-us/blog/calvins-corner/wheel-tension-balance-web-app",
+    "evidence": "车间案例指出横向已经平整的轮圈仍可能在气嘴起第四根右侧辐条出现张力异常。"
+  },
+  "category": "C",
+  "value": "实际需求",
+  "selection": "selected",
+  "group": "needs",
+  "slot": "P06",
+  "directory": "spoke-passes--2ead--p06",
+  "version": "V3",
+  "status": "完成并通过独立复验",
+  "batch": "20261202-2ead8e54c8",
+  "technology": [
+    "offline HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "keywords": [
+    "辐条张力",
+    "逐侧复测",
+    "标定插值",
+    "离线测量"
+  ],
+  "entry": "index.html",
+  "test": [
+    "node tests/model.cjs",
+    "python tests/workbench.py"
+  ],
+  "evidence": {
+    "V0": "evidence/v0.sha256",
+    "V1": "evidence/v1.sha256",
+    "desktop": "evidence/v3-desktop.png",
+    "mobile": "evidence/v3-mobile.png",
+    "browser": "evidence/v3-browser.txt",
+    "V2": "evidence/v2.sha256",
+    "V3": "evidence/v3.sha256",
+    "model": "evidence/v3-model.txt",
+    "partial_pair": "examples/partial-pair.json"
+  },
+  "review": "reviews/independent.md",
+  "versions": {
+    "V0": "docs/V0.md",
+    "V1": "docs/V1.md",
+    "V2": "docs/V2.md",
+    "V3": "docs/V3.md"
+  },
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P06",
+  "owner": "/root/p06",
+  "run": "python -m http.server 8006 --bind 127.0.0.1",
+  "demo": "evidence/v3-paired.png",
+  "reviewed_source_commit": "c132e24815042950414401f5c70768e851711552",
+  "core_mechanism": "按仪器、材料和线径匹配单调标定表，范围内分段插值，把每根辐条归到所属侧；按条件对齐各轮观测，分开报告同侧均值偏离与指定目标偏离。"
+}

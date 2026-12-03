@@ -1,0 +1,49 @@
+{
+  "slug": "cluster-subspace",
+  "title": "近重根的方向",
+  "category": "F",
+  "purpose": "让数值计算使用者判断，一个小残差是否足以证明某个单独特征方向能复现。",
+  "action": "设置三维实对称矩阵前两特征值的内间距、外部隔离和不同方向的扰动，查看单向量角和整簇子空间角。",
+  "mechanism": "从显式对角谱构造 A，施加跨簇与簇内已知旋转/加性耦合。基线用特征值顺序逐向量比对，经正负号折叠；实验用投影矩阵差的谱范数及最大主角。待验当内间隙远小于扰动而外间隙大时，单方向可大幅变化而整簇保持稳定。",
+  "io": "三个无量纲本征值、对称扰动或旋转、容差 → 内外谱隙、残差、单向量锐角、最大主角、投影误差与控制例。",
+  "related": [
+    "目录 sqrt-observer--d5305138--p02、registry/20261202-d5305138/P02.json 比较 Kalman 协方差的 QR 与 Joseph 更新误差；本研究只关心静态实对称矩阵的谱聚簇可识别性。",
+    "目录 flux-depth--d389ba24--p02 用截断奇异值正则化热流反演，不分析单向量与不变子空间对扰动的分离。",
+    "新增登记 demag-window--2c70a828--p05（registry/20261202-2c70a828/P05.json）用天然剩磁消退向量拟合主方向并评估拟合区间；本课题用可控矩阵扰动区分单向量及整簇可识别性。"
+  ],
+  "difficulties": [
+    "符号翻转和同簇排序若计为方向变化会虚增误差。",
+    "必须区分真实谱隙和计算残差，涉及特征交叉时应标出追踪的簇及外隙。"
+  ],
+  "unknown": "外部隔离逐渐收缩时，哪个扰动方向最先使整簇主角突破给定阈值？",
+  "validation": "以解析二阶旋转和零扰动为预言机，核对 sin(最大主角)=||P−Q||₂；用 SciPy 子空间角和手算 3×3 例，包含正负号、精确重根、簇内 45° 旋转和跨簇旋转；扫描内外隙给出至少一个单向量大于 30° 而整簇小于 1° 的例子及外隙塌缩反例。",
+  "requirements": "本机 NumPy/SciPy；3×3 或小尺寸对称实矩阵，使用浮点双精度并单列低于机器分辨率区域。",
+  "value": "把应比较可识别子空间的数值条件转成直接可复算的角度和gaps。",
+  "refs": [
+    {
+      "title": "ScaLAPACK Users’ Guide, Error Bounds for the Symmetric Eigenproblem",
+      "url": "https://netlib.org/scalapack/slug/node141.html",
+      "read": "读绝对谱隙与特征向量角误差关系。",
+      "benchmark": "指标同时报告残差、间隙和投影。"
+    },
+    {
+      "title": "Bindel, Notes on sensitivity of invariant subspaces",
+      "url": "https://www.cs.cornell.edu/courses/cs6210/2019fa/lec/2019-11-04.pdf",
+      "read": "读不变子空间残差与外部间隙绑定的推导。",
+      "benchmark": "安排内隙/外隙独立控制和跨簇扰动作反例。"
+    },
+    {
+      "title": "SciPy linalg.subspace_angles",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.subspace_angles.html",
+      "read": "读主角的降序约定与同一子空间为零的例子。",
+      "benchmark": "以投影矩阵范数和解析旋转独立核对参考实现。"
+    }
+  ],
+  "backup": false,
+  "screened_coordination_commit": "d0028e90",
+  "pool": "research",
+  "slot": "P04",
+  "project_id": "20261202-c42c47b00d5e-P04",
+  "project_path": "cluster-subspace--c42c47--p04",
+  "owner": "/root/p04"
+}

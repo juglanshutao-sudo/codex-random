@@ -1,0 +1,138 @@
+[
+  {
+    "test": "Independent literal DFT passes recorded thresholds",
+    "observed": [
+      4.83865561835733e-14,
+      4.626263182454175e-14,
+      0.311006319234554
+    ]
+  },
+  {
+    "test": "Complex FFT equals direct DFT on even, odd, prime and power-of-two records",
+    "observed": 2.6451063561694355e-14
+  },
+  {
+    "test": "DC gain one and no imaginary component",
+    "observed": 0
+  },
+  {
+    "test": "Nyquist gain one and no imaginary component",
+    "observed": 0
+  },
+  {
+    "test": "Primary at 5 Hz",
+    "observed": {
+      "hilbert": 2.4332945853751733e-15,
+      "fit": 1.256010477411914e-15,
+      "condition": 1.4142135623730951
+    }
+  },
+  {
+    "test": "Infinite-line reference agrees on grid at 5 Hz",
+    "observed": 1.7763568394002505e-14
+  },
+  {
+    "test": "Primary at 15 Hz",
+    "observed": {
+      "hilbert": 2.5345467627253345e-15,
+      "fit": 1.2295604479477708e-15,
+      "condition": 1.414213562373097
+    }
+  },
+  {
+    "test": "Infinite-line reference agrees on grid at 15 Hz",
+    "observed": 1.887379141862766e-14
+  },
+  {
+    "test": "Primary at 30 Hz",
+    "observed": {
+      "hilbert": 0.3110063192345542,
+      "fit": 2.8700469108053425e-15,
+      "condition": 1.4142135623730954
+    }
+  },
+  {
+    "test": "Infinite-line reference agrees on grid at 30 Hz",
+    "observed": 2.0511370379949767e-14
+  },
+  {
+    "test": "Cropped separated spectra have finite-window error",
+    "observed": {
+      "all": 0.0173403231466242,
+      "inner": 0.001509097534681646
+    }
+  },
+  {
+    "test": "Cropped reflected sideband retains interior error",
+    "observed": {
+      "all": 0.31235574233222724,
+      "inner": 0.3105482177291889
+    }
+  },
+  {
+    "test": "DC phase boundary",
+    "observed": [
+      2.569751461675599e-15,
+      0.21630861891872982
+    ]
+  },
+  {
+    "test": "Constant modulation has rank one",
+    "observed": 1
+  },
+  {
+    "test": "Slow modulation raises condition number",
+    "observed": 1358180.4056726752
+  },
+  {
+    "test": "Known coefficients on nonorthogonal columns",
+    "observed": [
+      1.2499999999999998,
+      -0.30000000000000016,
+      0.5000000000000001
+    ]
+  },
+  {
+    "test": "Seed replays noise and changes across seeds",
+    "observed": [
+      0.006374869050690226,
+      0.006149096574802044
+    ]
+  },
+  {
+    "test": "Well-conditioned wrong-frequency fit fails",
+    "observed": 0.40100278533495315
+  },
+  {
+    "test": "Reject fc/fm",
+    "observed": true
+  },
+  {
+    "test": "Reject m",
+    "observed": true
+  },
+  {
+    "test": "Reject fm",
+    "observed": true
+  },
+  {
+    "test": "Reject n",
+    "observed": true
+  },
+  {
+    "test": "Reject seed",
+    "observed": true
+  },
+  {
+    "test": "Reject trim",
+    "observed": true
+  },
+  {
+    "test": "Reject noise",
+    "observed": true
+  },
+  {
+    "test": "Reject foo",
+    "observed": true
+  }
+]

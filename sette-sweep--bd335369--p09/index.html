@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Sette Sweep · 码头七枚金币</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="top shell"><span class="brand"><span id="brandIcon"></span> PORTO SETTE</span><nav aria-label="工具"><button id="rules">玩法</button><button id="files">棋谱</button><button id="new">新牌局 ↗</button></nav></div></header>
+<main class="shell"><div class="headline"><div><h1>Sette <i>Sweep</i><span>.</span></h1><p>码头七枚金币 <b>／</b> 双人意式捕牌游戏</p></div><div class="edition"><small>DEAL SEED</small><code id="seed"></code></div></div>
+<div class="layout"><section class="felt" aria-label="牌桌"><div class="opponent"><div class="seat"><span class="avatar">M</span><div><strong>马雷</strong><small>电脑对手</small></div></div><div class="backs" id="backs" aria-label="对手剩余手牌"></div><div class="deck"><small>剩余牌堆</small><b id="stock"></b></div></div>
+<div class="tablearea"><div class="boardlabel"><span>公共桌面</span><small>TAVOLO</small></div><div id="table" class="cards"></div></div>
+<div class="playerarea"><div class="boardlabel"><span>你的手牌</span><small>MANO</small></div><div id="hand" class="cards"></div></div>
+<div class="action"><div><span id="phase"></span><p id="hint" role="status" aria-live="polite"></p></div><button id="commit" disabled>确认出牌 →</button></div></section>
+<aside><section class="rail scoreboard"><div class="railtitle"><h2>记分板</h2><small>SEGNAPUNTI</small></div><div id="score"></div><button id="detail" class="textbtn">查看逐项计分 ↗</button></section>
+<section class="rail log"><div class="railtitle"><h2>桌边手记</h2><small>DIARIO</small></div><div id="history"></div></section>
+<section class="rail studies"><div class="railtitle"><h2>码头残局</h2><small>STUDI</small></div><div id="lessons"></div></section></aside></div>
+<footer><span>PORTO SETTE <i>·</i> Scopa</span><span>四种花色，四十张牌</span></footer></main>
+<dialog id="dialog"><div class="dialogtop"><h2 id="dlgTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<script src="engine.js"></script><script src="art.js"></script><script src="ui.js"></script></body></html>

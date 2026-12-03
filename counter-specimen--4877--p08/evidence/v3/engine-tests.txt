@@ -1,0 +1,17 @@
+✔ fallback supplies digits and signs, original style supplies both outer affixes (2.647419ms)
+✔ WPT-style reciprocal fixed ranges can resolve before a cycle occurs (0.560054ms)
+✔ grapheme padding preserves original code points and narrow spacing (0.388115ms)
+✔ additive is greedy even when a different sum exists, and handles zero explicitly (0.607775ms)
+✔ cycle, unknown style, disjoint explicit ranges and sign policy (0.806746ms)
+✔ repetition is bounded before allocation; empty symbols remain valid (2.290812ms)
+✔ reject malformed descriptors rather than silently defaulting them (0.554706ms)
+✔ separate exact collisions, repeated requests and canonical equivalents (0.802329ms)
+✔ the same value requested twice cannot alone trigger either ambiguity check (0.649759ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22.441617

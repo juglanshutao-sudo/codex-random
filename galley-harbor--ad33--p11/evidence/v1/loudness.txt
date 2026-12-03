@@ -1,0 +1,29 @@
+[aist#0:0/pcm_s16le @ 0x55a8dc535780] Guessed Channel Layout: stereo
+Input #0, wav, from 'audio/duet.wav':
+  Duration: 00:02:54.00, bitrate: 1536 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s16, 1536 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s
+      Metadata:
+        encoder         : Lavc61.19.101 pcm_s16le
+[Parsed_ebur128_0 @ 0x7f3388002600] Summary:
+
+  Integrated loudness:
+    I:         -22.7 LUFS
+    Threshold: -33.0 LUFS
+
+  Loudness range:
+    LRA:         8.0 LU
+    Threshold: -42.9 LUFS
+    LRA low:   -27.3 LUFS
+    LRA high:  -19.3 LUFS
+
+  True peak:
+    Peak:       -5.4 dBFS
+[out#0/null @ 0x55a8dc535940] video:0KiB audio:32625KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:02:54.00 bitrate=N/A speed= 262x    

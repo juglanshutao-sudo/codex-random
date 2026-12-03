@@ -1,0 +1,36 @@
+$ python ledger.py band /tmp/tmphsxu0ajt/in.json --tolerance 0 --out /tmp/tmphsxu0ajt/0 修正长度法 |相对误差| ≤ 0 的系数比区间 [0.9836600546, 0.9836600546]
+/tmp/tmphsxu0ajt/0
+$ python ledger.py replay /tmp/tmphsxu0ajt/0 重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
+equal accuracy, zero bias, direct heat-flow gaps 0.4813808594029913 0.9836600546044751 -2.220446049250313e-16 2.220446049250313e-16
+Bi, M, tolerance, method, low, high 0.05 0.2 0 adiabatic 0.0 0.0
+Bi, M, tolerance, method, low, high 0.05 0.2 0 corrected 0.9836600546044751 0.9836600546044751
+$ python ledger.py band /tmp/tmphsxu0ajt/in.json --tolerance 0.01 --out /tmp/tmphsxu0ajt/1 修正长度法 |相对误差| ≤ 0.01 的系数比区间 [0.9636145622, 1.004145596]
+/tmp/tmphsxu0ajt/1
+$ python ledger.py replay /tmp/tmphsxu0ajt/1 重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
+equal accuracy, zero bias, direct heat-flow gaps 0.4813808594029913 0.9836600546044751 -2.220446049250313e-16 2.220446049250313e-16
+Bi, M, tolerance, method, low, high 0.05 0.2 0.01 adiabatic 0.0 0.009281276262135013
+Bi, M, tolerance, method, low, high 0.05 0.2 0.01 corrected 0.9636145621514305 1.0041455962660957
+$ python ledger.py band /tmp/tmphsxu0ajt/in.json --tolerance 0.003 --out /tmp/tmphsxu0ajt/2 修正长度法 |相对误差| ≤ 0.003 的系数比区间 [0.9671665316, 1.023824916]
+/tmp/tmphsxu0ajt/2
+$ python ledger.py replay /tmp/tmphsxu0ajt/2 重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
+equal accuracy, zero bias, direct heat-flow gaps 0.4812881158806401 0.9953593194131761 1.1102230246251565e-16 -2.220446049250313e-16
+Bi, M, tolerance, method, low, high 0.014 0.66 0.003 adiabatic 0.0 0.022134766455188346
+Bi, M, tolerance, method, low, high 0.014 0.66 0.003 corrected 0.9671665315723488 1.02382491599784
+$ python ledger.py band /tmp/tmphsxu0ajt/in.json --tolerance 0.01 --out /tmp/tmphsxu0ajt/3 修正长度法 |相对误差| ≤ 0.01 的系数比区间 [0, ∞)
+/tmp/tmphsxu0ajt/3
+$ python ledger.py replay /tmp/tmphsxu0ajt/3 重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
+equal accuracy, zero bias, direct heat-flow gaps 0.4240595289072395 0.971042041505303 0.0 0.0
+Bi, M, tolerance, method, low, high 0.09 3 0.01 adiabatic 0.0 None
+Bi, M, tolerance, method, low, high 0.09 3 0.01 corrected 0.0 None
+$ python ledger.py band /tmp/tmphsxu0ajt/in.json --tolerance 1.0 --out /tmp/tmphsxu0ajt/4 修正长度法 |相对误差| ≤ 1 的系数比区间 [0, ∞)
+/tmp/tmphsxu0ajt/4
+$ python ledger.py replay /tmp/tmphsxu0ajt/4 重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
+equal accuracy, zero bias, direct heat-flow gaps 0.4238171384641379 0.971042041505303 -1.1102230246251565e-16 2.220446049250313e-16
+Bi, M, tolerance, method, low, high 0.09 4.2 1.0 adiabatic 0.0 None
+Bi, M, tolerance, method, low, high 0.09 4.2 1.0 corrected 0.0 None
+$ python ledger.py band /tmp/tmphsxu0ajt/in.json --tolerance 3.0 --out /tmp/tmphsxu0ajt/5 修正长度法 |相对误差| ≤ 3 的系数比区间 [0, ∞)
+/tmp/tmphsxu0ajt/5
+$ python ledger.py replay /tmp/tmphsxu0ajt/5 重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
+equal accuracy, zero bias, direct heat-flow gaps 0.48288792588356794 0.9836600546044751 2.220446049250313e-16 -1.1102230246251565e-16
+Bi, M, tolerance, method, low, high 0.05 0.17 3.0 adiabatic 0.0 None
+Bi, M, tolerance, method, low, high 0.05 0.17 3.0 corrected 0.0 None

@@ -1,0 +1,40 @@
+{
+  "source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "slot": "P02",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "study.py",
+        "--out",
+        "run"
+      ],
+      "status": 0,
+      "stdout_bytes": 438,
+      "stdout_sha256": "9d4c78bb8b500ed3c1c8b47a142171294d6e779418e5cd66dfc4ad421f703375",
+      "excerpt": "cycle-8                n=8  P=2  rank=1  Pr[X=0]=1/2\ncycle-4-4              n=8  P=4  rank=2  Pr[X=0]=3/4\ncycle-3-3-2            n=8  P=8  rank=3  Pr[X=0]=7/8\ncycle-2-2-2-2          n=8  P=16  rank=4  Pr[X=0]=15/16\ncycle-plus-chord       n=8  P=3  rank=2  Pr[X=0]=0\ncycles-plus-bridge     n=8  P=4  rank=2  Pr[X=0]=3/4\ntriangular             n=8  P=1  rank=0  Pr[X=0]=0\nhall-obstruction       n=8  P=0  rank=0  Pr[X=0]=1\n结果目录 run\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "calibrate.py",
+        "--run",
+        "run"
+      ],
+      "status": 0,
+      "stdout_bytes": 47,
+      "stdout_sha256": "62964de97f3321772e6edc6c6fceb8ffa896049e2a762648a653011104fdba4c",
+      "excerpt": "32 行有限预算校准：run/calibration.csv\n",
+      "stderr": ""
+    }
+  ],
+  "demo": "evidence/v3/calibration.csv",
+  "demo_after_run_sha256": "8dc02c1b5b62166f4860f6c35fa24a2bff18e8471c059aee47356036cf6479cd",
+  "published_demo_sha256": "8dc02c1b5b62166f4860f6c35fa24a2bff18e8471c059aee47356036cf6479cd",
+  "published_demo_bytes": 3955,
+  "demo_after_run_bytes": 3955
+}

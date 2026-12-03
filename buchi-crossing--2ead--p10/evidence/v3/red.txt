@@ -1,0 +1,31 @@
+test_cycle_rotates_back_to_initial_pair (test_explain.TeachingTraces.test_cycle_rotates_back_to_initial_pair) ... FAIL
+test_different_entry_symbol_does_not_trim_prefix (test_explain.TeachingTraces.test_different_entry_symbol_does_not_trim_prefix) ... ok
+test_empty_explanation_points_back_to_input (test_explain.TeachingTraces.test_empty_explanation_points_back_to_input) ... FAIL
+
+======================================================================
+FAIL: test_cycle_rotates_back_to_initial_pair (test_explain.TeachingTraces.test_cycle_rotates_back_to_initial_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_explain.py", line 12, in test_cycle_rotates_back_to_initial_pair
+    self.assertEqual(witness["prefix"]["symbols"], [])
+AssertionError: Lists differ: ['tick'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'tick'
+
+- ['tick']
++ []
+
+======================================================================
+FAIL: test_empty_explanation_points_back_to_input (test_explain.TeachingTraces.test_empty_explanation_points_back_to_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-2ead8e54c8/buchi-crossing--2ead--p10/test_explain.py", line 30, in test_empty_explanation_points_back_to_input
+    self.assertIn('entry: ["A", "start"] --"a"--> ["A", "A"]', result.stdout)
+AssertionError: 'entry: ["A", "start"] --"a"--> ["A", "A"]' not found in 'EMPTY   4 reachable pairs in 4 components\n1. [["A", "start"]]  —  no cycle, no right acceptance\n2. [["B", "B"]]  —  no left acceptance\n3. [["dead", "dead"]]  —  no cycle\n4. [["A", "A"]]  —  no right acceptance\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.067s
+
+FAILED (failures=2)

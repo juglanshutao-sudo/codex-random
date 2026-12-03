@@ -1,0 +1,1002 @@
+[
+  {
+    "slug": "partition-tilt-window",
+    "title": "整数分拆均匀抽样的余量窗口",
+    "category": "F",
+    "user": "需要批量、均匀地产生固定总和组合样本的算法实验者",
+    "action": "设定总和、批量与可缓存的小部件种数，寻找预计算成本可以摊销的区间，并查看被拒绝的抽样与理论概率。",
+    "mechanism": "对大于 k 的部件用参数 q 的独立几何重数抽样，得到余量 r。用小部件计数 a_k(r) 构造权重 a_k(r)q^r，以 r=0…n 上的最大权重作拒绝上界；通过后按精确计数从小部件均匀补全。对照整次拒绝抽样和全部件动态规划反排名。",
+    "io": "n、k、倾斜参数 q、抽样批量、随机种子 → 可重放分拆、提议/接受数、随机位与预计算时间、内存、交叉点表。",
+    "delta": "历史 bead-partition（20261201-fd6c785e3e-P06）检查既有 NDX 成员集合。本题产生整数分拆，比较条件采样、拒绝率和均匀性。",
+    "difficulties": "要保留准确的权重上界、计数和均匀整数抽取；把缓存和逐个抽样成本分别计算，明确有理 q 的精确实现与浮点计时的区别。",
+    "unknown": "中等 k 能否在性能上优于两端取决于 n、采样批量与 q。预期在中等批量出现窗口，在单次和大批量时消失。",
+    "validation": "对 n≤12 用有理 q 穷举证明各完整分拆概率相同，并交叉核对独立升序枚举的分拆数；n=32/64/128/256、k=1/2/4/8、三档 q 和批量 1/32/512，固定种子记录重复计时及配对区间。若无配置优于两端基线或速差被预计算吞没，判无窗口。",
+    "conditions": "Python 3 标准库即可；用有理 Bernoulli/拒绝与 randrange 实现认证小例；缓存规模限制在 O(nk)，大批只对预登记代表配置计时；不依赖账户、网络及实测数据。",
+    "value": "给出何时值得保留部分计数表的界线，保留负结果与所有计算预算。",
+    "refs": [
+      {
+        "url": "https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/probabilistic-divideandconquer-a-new-exact-simulation-method-with-integer-partitions-as-an-example/85C6175903F96D32609D1BF6820A4664",
+        "observation": "Arratia 与 DeSalvo 用整数分拆展示概率分治改善拒绝成本。本题单独测有限窗口大小、可重用预计算和实际批量的交叉点。"
+      },
+      {
+        "url": "https://arxiv.org/abs/0909.2331",
+        "observation": "Kelleher 与 O’Sullivan 比较升、降序编码的枚举算法；升序枚举可独立核对小 n 的完备性和各分拆频率。"
+      },
+      {
+        "url": "https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html#sage.combinat.partition.Partitions_n.random_element_uniform",
+        "observation": "Sage 区分默认均匀测度和 Plancherel 测度，公开 random_element_uniform；据此固定验收的目标分布。"
+      }
+    ],
+    "query": "integer partition|integer-partition|Boltzmann|Ferrers|partition sampl|整数分拆|整数划分|整数拆分|条件采样|bead-partition",
+    "slot": "P01"
+  },
+  {
+    "slug": "macrostate-memory",
+    "title": "状态合并后，记住前一步何时值得",
+    "category": "F",
+    "user": "用离散状态模型压缩仿真轨迹的研究者",
+    "action": "指定微观转移与分组，观察宏观一步模型、二阶模型和知道微观结构的过滤器在不同训练长度下的预测损失。",
+    "mechanism": "构造可精确聚合的随机矩阵、组内隐藏出口偏好及快慢混合链。由平稳分布和转移矩阵精确算三元组概率、条件互信息、滞后转移、组内转出概率差；以独立训练轨迹估计一阶/二阶条件表，和微观前向过滤器比较。",
+    "io": "微观矩阵或生成参数、分组、初始分布、训练长度、种子 → 预测损失、条件互信息、Chapman–Kolmogorov 残差、训练样本量与反例轨迹。",
+    "delta": "20261201-6f39c2-P01 用已知两态过程优化继电器分组检查次数；本项目固定观测分区，检验隐藏历史在预测上的收益与学习成本。",
+    "difficulties": "稀有宏观历史易造成伪记忆；相同平滑先验、独立测试、解析三元组和每个初始分布分开评价；两步 CK 恒等也不足以推出所有历史均无记忆。",
+    "unknown": "总体有记忆的慢混合链可能在短样本下仍更适合一阶预测；两步 CK 残差能否可靠排列有限样本二阶建模收益尚待检验。",
+    "validation": "用强可聚合链作为零记忆控制，用隐藏双出口链作为有记忆控制；逐项枚举微观路径交叉核对三元组。扫描组内混合、出口偏好、组不均衡和长度 100/1000/10000；在配对种子上比较预测对数损失与符号翻转。若慢混合情形无可复现的二阶胜区或 CK 排序完全吻合，按各自假设报告。",
+    "conditions": "Python 3 加 NumPy，4–12 个微观状态，2–4 个聚合组，合成轨迹、CPU。稳态与非稳态开局分图。",
+    "value": "从可复现的小状态反例区分数学上存在记忆和有限训练样本下值得承担更多参数的情形。",
+    "refs": [
+      {
+        "url": "https://arxiv.org/abs/1212.4375",
+        "observation": "Geiger 与 Temmel 从熵率及高阶可聚合性研究状态投影，使严格聚合控制和有限历史检验各有明确定义。"
+      },
+      {
+        "url": "https://arxiv.org/abs/1608.04637",
+        "observation": "Geiger 与 Wu 将高阶聚合误差与可预测性相关的信息代价联系；据此比较条件预测损失并保留记忆开销。"
+      },
+      {
+        "url": "https://deeptime-ml.github.io/latest/api/generated/deeptime.util.validation.ck_test.html",
+        "observation": "deeptime 文档以直接长滞后转移与短滞后算子的乘积做 CK 检验；本题把该诊断与可精确计算的三元组损失比较。"
+      }
+    ],
+    "query": "lumpab|coarse.grain|state aggregation|higher.order Markov|Chapman.Kolmogorov|conditional mutual information|粗粒化|状态聚合|高阶马尔可夫|滞后转移",
+    "slot": "P02"
+  },
+  {
+    "slug": "last-success-learning",
+    "title": "有限历史能学准末次成功停止点吗",
+    "category": "F",
+    "user": "研究有限时域最优停止与样本效率的概率实验者",
+    "action": "生成各时刻成功机会不同的独立伯努利序列，只向策略提供过去若干完整序列，比较它们停在最后一次成功的概率。",
+    "mechanism": "未知成功概率策略比较分时段估计、邻域合并估计、训练后缀恰一次成功频率最大化和单历史 ASLS。所有规则只用历史确定阈值，并从阈值起取首次成功。知道真实概率的赔率算法和向后动态规划作上界。直接用后缀 0/1 次成功概率递推评分，避免测试轨迹采样误差。",
+    "io": "长度、机会曲线、历史条数、平滑邻域、种子 → 停止阈值直方图、绝对胜率、相对先知概率规则的差距、混合错位反例。",
+    "delta": "登记和历史目录按 secretary problem、odds theorem、末次成功与最优停时均未见同题；只用观察到的成功选择停止，区别于现有的队列排程或排名聚合。",
+    "difficulties": "真实胜率含无成功回合；单样本位置规则的边界、全零/全一概率、赔率无穷及并列阈值必须明定；各策略看到相同训练历史。",
+    "unknown": "位置邻域合并或能降低平滑机会曲线的估计方差，但在窄机会峰上会错开阈值；交叉点是否在预设样本预算内出现。",
+    "validation": "长度≤10枚举全部测试序列核验后缀递推和动态规划；n=16/48，历史量1/4/16/64，比较恒定、渐变、单点尖峰及前后双峰；配对重复训练后给出差值区间。若渐变与窄峰的胜负无翻转，推翻所提权衡；无成功记负，并公布其基准概率。",
+    "conditions": "Python 3 标准库即可，已知生成机制仅提供给评分器和上界，普通 CPU；训练和评估分离。",
+    "value": "量化历史条数与机会时序变化如何改变停止规则选择，解释小样本下聚合位置数据的代价。",
+    "refs": [
+      {
+        "url": "https://difusion.ulb.ac.be/vufind/Record/ULB-DIPOT%3Aoai%3Adipot.ulb.ac.be%3A2013/182735/TOC",
+        "observation": "Bruss 原作提出独立事件末次成功的赔率停止法，作为已知完整分布时的最优基线。"
+      },
+      {
+        "url": "https://arxiv.org/html/2308.09356",
+        "observation": "Yoshinaga 与 Kawase 明确给出 FLS、ASLS 及未来首次成功规则，且将无成功作为失败。本题用其单历史策略校准学习方法。"
+      },
+      {
+        "url": "https://www.cambridge.org/core/journals/advances-in-applied-probability/article/odds-algorithm-based-on-sequential-updating-and-its-performance/C5C77FD735E6F9559220BA11A5E8D2B4",
+        "observation": "Bruss 与 Louchard 比较未知概率的序贯更新方法。其观察更新与本题冻结历史后评估的实验条件分别记录。"
+      }
+    ],
+    "query": "last.success|sum.the.odds|odds theorem|optimal stopping|secretary.problem|末次成功|赔率算法|停止阈值|最优停时|最优停止",
+    "slot": "P03"
+  },
+  {
+    "slug": "cut-tree-reuse",
+    "title": "容量一处变动后还能沿用多少最小割",
+    "category": "F",
+    "user": "在经常小幅更新的无向容量图上反复查询端点对的图算法研究者",
+    "action": "选图族、更新一条边的容量，再发起一批端点查询；逐项检查原割树是否足以证明新答案，以及何时重建更省。",
+    "mechanism": "保存原 Gomory–Hu 树中瓶颈边对应的切面。容量增加时若旧见证未跨更新边，证明最优值不变；容量下降 δ 时若旧见证跨更新边，证明新值恰减 δ。检查路径上并列瓶颈的多份见证，对未知查询调用独立最大流。",
+    "io": "无向整数容量图、单次边更新、查询列表 → 新割值、逐项证书或回退切面、最大流调用量与含索引开销的时间。",
+    "delta": "20261201-7ef6eccb27-P08 用二分图最大流解决物料替换并解释一处瓶颈。本题用割等价树处理无向图成批端点查询与容量更新后的见证复用。",
+    "difficulties": "树上并列边、零容量与无向割证书；不得将缺乏证据的查询判作不变。容量降幅不超过原容量，独立更新均从同一快照出发。",
+    "unknown": "并列见证与查询局部性何时足以摊销扫描成本？在小整数容量图及局部更新上或高于只查一个见证的覆盖率，在随机互异容量上或无收益。",
+    "validation": "n≤9穷举所有二分切面检验每份证书；社区图、格点、稀疏随机图交叉容量平局/分散、内边/跨边、升/降，以及 1/16/全对查询。对照每对直接最大流、完整重建、单见证三组；报告证书命中、流调用、全成本和反例。任何错误证书即判机制失败；无法摊销则报告使用界限。",
+    "conditions": "Python 3 加 NetworkX，固定可复现整数图，约 8–64 个顶点，CPU；重建和查询均计时。",
+    "value": "以可验证证书精确界定可免重新求流的查询，并给出重建和按需计算的工作量界限。",
+    "refs": [
+      {
+        "url": "https://epubs.siam.org/doi/10.1137/0109047",
+        "observation": "Gomory 与 Hu 的多端网络流原作建立无向网络所有端点对的树表示，给出完整重建的比较目标。"
+      },
+      {
+        "url": "https://arxiv.org/abs/1310.0178",
+        "observation": "Hartmann 与 Wagner 的动态割树研究用重新利用仍有效的割减少流计算。本题限定单更新和已知查询集，测仅回答查询时的证书覆盖率。"
+      },
+      {
+        "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.flow.gomory_hu_tree.html",
+        "observation": "NetworkX 明示树路径的最小边权给出两端最小割值、删除相应树边可恢复切面；用于参考实现和见证一致性核对。"
+      }
+    ],
+    "query": "Gomory.Hu|cut.equivalent|cut tree|dynamic minimum cut|minimum.cut|max.flow|割等价树|割树|单边容量|最小割|最大流",
+    "slot": "P04"
+  },
+  {
+    "slug": "drum-map-press",
+    "title": "鼓轨换谱器",
+    "category": "C",
+    "user": "需要把合作方提供的鼓轨送入另一款鼓音源或节奏踏板的编曲者。",
+    "action": "选中 SMF 的轨和通道，逐音高确认用途，查看目标音高碰撞，保存可直接导入的新 MIDI。",
+    "mechanism": "按绝对 tick 扫描选中声部的 Note On、Note Off、零力度 Note On，按显式映射成对重写键号；逐目标键推演活跃区间，定位合流后重叠、未映射音和所涉小节。",
+    "io": "SMF 0/1、源→目标 CSV、轨/通道选择 → 新 SMF、逐键转换计数和带 tick 的冲突清单。",
+    "delta": "pedal-ledger（20261201-1cb6b284-P05）重建踏板延音；punch-tape 面向机械纸带音域。本项目保留原曲时序，将实际音色位置映射到另一鼓组并阻止潜在误释放。",
+    "difficulties": [
+      "同 tick 的先放后击与先击后放可产生不同重叠，须保留原事件顺序和非鼓声部。",
+      "多种演奏法的源键可映到同一目标键，只有交叠区间会造成释放歧义，须能定位并复现。"
+    ],
+    "unknown": "现实音源对重复触发和 chokes 的播放方式不统一，首版只保证 SMF 事件与重叠审计。",
+    "validation": "以独立 MIDI 解析器重读完整双轨演奏；核对非鼓事件、节拍和速度事件相同，源 42/44 重合与邻接两例有不同结果；映射到目标鼓后按音名对照试听。",
+    "conditions": "Python、SMF 解析器或自带标准库实现，自写可分享鼓谱及两张明确音色表；试听可用带 GM 鼓组的合成器。",
+    "value": "需求。收件人可以定位错误鼓件和冲突的准确拍位，并把转换结果交给无鼓图编辑器的设备。",
+    "refs": [
+      {
+        "url": "https://github.com/markheath/midifilemapper",
+        "observation": "已读 README 的采样器间乐句转换及映射导入说明，作为转换流程基线。"
+      },
+      {
+        "url": "https://mido.readthedocs.io/en/stable/messages/index.html",
+        "observation": "已读消息 time 的 SMF 语义，轨内是非负整数 delta ticks，用于验证时序。"
+      },
+      {
+        "url": "https://www.steinberg.help/r/cubase-artist/15.0/en/cubase_nuendo/topics/midi_editors/midi_editors_drum_editor_drum_map_setup_dialog_r.html",
+        "observation": "已读 Cubase 鼓图界面的 I-Note、O-Note、通道三项释义；选择器显式区分输入键与输出键。"
+      }
+    ],
+    "demand": {
+      "url": "https://forum.singularsound.com/t/import-midi-file-from-toontrack/41674",
+      "date": "2026-01-14 至 01-16 发帖；2026-12-02 查阅",
+      "observation": "BeatBuddy 使用者询问能否直接导入 Toontrack 的鼓谱，回复列出映射不兼容范围并建议先转换。项目推断为用文件级转换将一次校正复用到同套鼓谱。"
+    },
+    "query": [
+      "打击乐映射",
+      "鼓轨",
+      "鼓图",
+      "MIDI",
+      "drum map",
+      "note remapping",
+      "pedal-ledger",
+      "punch-tape"
+    ],
+    "slot": "P05"
+  },
+  {
+    "slug": "clonezip-forge",
+    "title": "街机分卷归档台",
+    "category": "C",
+    "user": "从自己持有的 MAME split 套件选取少数游戏供离线使用的收藏者。",
+    "action": "指定目标 machine、同版本清单与本地父/子 ZIP，检查所需芯片的实际来源，生成单机可审核的 ROM ZIP。",
+    "mechanism": "按 listxml 的 ROM 名称、merge、大小和散列列出目标需求，再按父/子与明确声明的可支持来源寻找成员；流式复核真实字节并按目标名重装 ZIP。记录有名称无匹配摘要及改名同内容两类证据。",
+    "io": "MAME listxml、本地 ZIP、目标 machine → 单目标 ZIP 与逐成员来源/摘要单，无法满足的依赖阻止产生成功包。",
+    "delta": "登记及 1183 条作品索引按 MAME、romset 未见同题。symbol-shelf（20261201-heliograph-4e0021-P05）匹配调试符号供地址查询；本项目重建 emulator 版本定义的成员集并用原生校验复核。",
+    "difficulties": [
+      "cloneof/romof 与实际 merge 名称不总相同，须区分目标机器成员、祖先和 BIOS 等来源。",
+      "同名不同版本与同内容不同名需按字节摘要决议；遇 CHD、设备、可选 BIOS 等尚未覆盖类型必须输出阻断理由。"
+    ],
+    "unknown": "官方可用于验证的样本与本机 MAME 版本是否完整匹配；须先跑原生验证建立基准。",
+    "validation": "用自有字节构造父/子/别名和错版本档案，重开逐成员比对；另以 MAME 官网允许获取的套件本地演示，将来源分开再合成，隔离 rompath 后以同版本 mame -verifyroms 验证；缺少一本或遇 CHD 退出非零。",
+    "conditions": "Python 标准库 XML、ZIP、hashlib 即可实现；原生外证需 MAME 和可使用的本地样本。官网 ROM 的分发许可仅限其网站，项目可交付自制 fixture 及核对命令。",
+    "value": "需求。收藏者无需全量重建，即可知道少量目标机器依赖哪些片、来源文件何处不匹配。",
+    "refs": [
+      {
+        "url": "https://docs.mamedev.org/usingmame/aboutromsets.html",
+        "observation": "已读 MAME 团队说明的父子共用 ROM、拆分集和单 ZIP 用途。"
+      },
+      {
+        "url": "https://docs.mamedev.org/usingmame/assetsearch.html",
+        "observation": "已读 MAME ZIP 查找中名称、CRC 及重试次序；工具在出包前严格实读摘要，保留来源证据。"
+      },
+      {
+        "url": "https://github.com/libretro/docs/blob/master/docs/guides/arcade-getting-started.md",
+        "observation": "已读 Libretro 对 split、non-merged、full non-merged 与 BIOS 的定义以及只保留少量游戏的操作建议。"
+      },
+      {
+        "url": "https://www.mamedev.org/roms/",
+        "observation": "已读 MAME 官方列举的非商业使用样本和仅限该站分发说明，用于真实样本验证与制品分离。"
+      }
+    ],
+    "demand": {
+      "url": "https://github.com/janlarres/make-mame-zip",
+      "date": "2026-12-02 查阅作者说明",
+      "observation": "作者说明处理少数游戏时整库管理器步骤过多，并实现按 MAME 版本组合独立 ZIP。项目的具体改善假设是让缺片、别名、同名错版均能定位到单个成员，并可复验每个来源。"
+    },
+    "query": [
+      "MAME",
+      "romset",
+      "cloneof",
+      "romof",
+      "父集",
+      "分卷",
+      "街机ROM",
+      "symbol-shelf"
+    ],
+    "slot": "P06"
+  },
+  {
+    "slug": "obs-media-rehome",
+    "title": "OBS 素材迁移台",
+    "category": "C",
+    "user": "迁移磁盘、重装系统或跨机交换 OBS 场景集合的直播制作者。",
+    "action": "提供原导出、本地媒体根和旧新目录映射，核对候选与歧义，把确定的本地媒体写入可重新导入的场景副本。",
+    "mechanism": "按原生来源 ID 与 schema 找到 image_source.file 和 ffmpeg_source 的本地文件；解析 Windows/Unix 路径，优先验证显式目录映射；按完整路径后缀缩小候选，同名冲突保留给人工显式绑定，输出逐处可审计差异。",
+    "io": "OBS 场景 JSON、目录映射、媒体树、可选人工绑定 → 修复副本、逐来源状态、尚缺或同名候选清单。",
+    "delta": "登记库与作品索引未检得 OBS 场景迁移。findingaid-pulls 重建馆藏容器链，bib-portage 产生引用子集；这里验证本地实际文件并修改场景内特定源属性、支持二次导入。",
+    "difficulties": [
+      "异系统路径、反斜杠、驱动器和大小写需要分别按原路径/目标文件系统语义处理。",
+      "多个源可指向同一对象，重名素材或非本地流不能被静默替换；须二次运行幂等并保持其余 JSON 值。"
+    ],
+    "unknown": "插件来源字段与 OBS 版本变化；首版仅承诺内建图片及本地 FFmpeg 媒体源。",
+    "validation": "取得 OBS 原生导出，安排两套同名图片、一个视频及一个网络源；移动文件树后运行，核实歧义留待绑定、网络 URL 完整；重导入 OBS 检查源图像和本地视频，再次执行应零改动。",
+    "conditions": "Python 标准库可实现，OBS 或其真实导出可独立核对。在没有 OBS 二进制时明确记录未做 GUI 原生导入。",
+    "value": "需求。迁盘用户可以批量修复已解释的链接，也能在重复文件名处决定正确版本。",
+    "refs": [
+      {
+        "url": "https://obsproject.com/kb/scene-collections",
+        "observation": "已读 OBS 官方场景集合文档，集合保存场景和源，并支持导入来自其他系统的集合。"
+      },
+      {
+        "url": "https://obsproject.com/kb/Media-Sources",
+        "observation": "已读原生媒体源属性表，其中 Local File 是文件模式；远端输入不能当本地素材扫描。"
+      },
+      {
+        "url": "https://obsproject.com/kb/Image-Sources",
+        "observation": "已读图片源 Image File 指向本机文件的属性定义。"
+      },
+      {
+        "url": "https://obsproject.com/forum/threads/search-directory-button-in-missing-files-dialogue-box-not-able-to-link-missing-files.154422/",
+        "observation": "已读原生搜索目录和逐源重连讨论，管理员解释两种操作，另有用户记录复制场景后的失败现象。"
+      }
+    ],
+    "demand": {
+      "url": "https://obsproject.com/forum/threads/migrating-obs-to-a-different-drive.182290/",
+      "date": "2024-11-29 发帖；2026-12-02 查阅",
+      "observation": "用户从机械盘迁移到 SSD，已复制文件但找不到批量修改 D 到 E 路径的方式；后续按 local_file 和 file 手工替换。项目推断是预检实际文件可防止同名误链。"
+    },
+    "query": [
+      "OBS",
+      "场景集合",
+      "迁移素材",
+      "媒体重连",
+      "路径修复",
+      "media relink",
+      "ffmpeg_source",
+      "image_source"
+    ],
+    "slot": "P07"
+  },
+  {
+    "slug": "placement-turntable",
+    "title": "双面贴片坐标转换台",
+    "category": "C",
+    "user": "需要将 KiCad 设计交给贴片装配商的 PCB 设计者。",
+    "action": "导入贴片位置文件，声明单位、参考视角及零点，叠加指定封装或位号修正，审核每个贴片的目标坐标和方向，导出 CPL。",
+    "mechanism": "将位置和方向视为平面点与单位向量，各自执行单位换算、坐标系和原点变换；在规定的器件面坐标系应用零向偏差，再将方向还原为角度；输出中显式记录顺序和规则命中。",
+    "io": "KiCad 双面 position CSV、导出配置、已知的封装修正规则 → 装配 CPL CSV、逐位号变换轨迹。",
+    "delta": "drill-register（20261202-7e32a9-P06）从 Excellon 计算孔槽位置和冲突；此项目转换的是装配机每颗器件的质心与零向，支持底面非直角旋转的独立校核。",
+    "difficulties": [
+      "需区分输入已经执行的 bottom-negate-x 和目标观察面翻转，避免镜像两次。",
+      "底面翻转与器件零向修正次序不能交换；权衡封装层规则和单个位号覆盖并验证重复位号。"
+    ],
+    "unknown": "零向差异依赖供料方及其零件库；配置应由实际预览或已知样板校准。",
+    "validation": "按上游 issue 双电阻案例核对上面 10°、下面 350°；单独验证 37.5°、英寸与 mm、原点偏移、位号优先、空/重复引用及输出重读，另对参考三角板三个不共线坐标进行独立手算。",
+    "conditions": "Python 标准库可读写 CSV，KiCad 导出样例、明确的装配商约定与可人工核算的对照板。",
+    "value": "需求。设计者可在交付前逐位号核对底面方向与封装修正，减少在装配预览逐个试角度的操作。",
+    "refs": [
+      {
+        "url": "https://docs.kicad.org/9.0/en/cli/cli.html",
+        "observation": "已读 pcb export pos 选项，输入可按英寸或毫米输出，可启用底面 X 取负和钻孔原点。"
+      },
+      {
+        "url": "https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly",
+        "observation": "已读 CPL 必需位号、毫米重心坐标、Top/Bottom 和逆时针正角等要求。"
+      },
+      {
+        "url": "https://github.com/bennymeg/Fabrication-Toolkit/blob/master/README.md",
+        "observation": "已读 Offset Component Rotation 与 FT Rotation Offset 字段说明，确认封装零向差异常需显式修正。"
+      }
+    ],
+    "demand": {
+      "url": "https://github.com/bennymeg/Fabrication-Toolkit/issues/51",
+      "date": "2023-04-13 报告，2023-04-30 上游关闭；2026-12-02 查阅",
+      "observation": "报告者给出上下两面各 10° 电阻设计、错误 positions.csv 及经装配预览核对的底面 350° 修正。此案例证明工作流易错，并提供独立回归样板；不指称上游仍有此缺陷。"
+    },
+    "query": [
+      "KiCad",
+      "CPL",
+      "pick and place",
+      "装配坐标",
+      "贴片坐标",
+      "底面角度",
+      "元件旋转",
+      "drill-register"
+    ],
+    "slot": "P08"
+  },
+  {
+    "slug": "strata-tableau",
+    "title": "音系排序证据簿",
+    "category": "G",
+    "user": "教音系学的教师与比较候选发音的研究生",
+    "action": "编辑每个输入的候选违反数，标出期待胜者，重新求解，并沿证据回到矛盾的原表行。",
+    "mechanism": "将严格胜者与每个竞争者比较成 W/L/等号向量；递归选取所有尚无 L 的约束成层并删除已被 W 解释的行。停滞时逐行删除求包含极小的矛盾子集。",
+    "io": "TSV 候选表（输入、候选、胜者、各约束计数）→ 分层排序或带行号矛盾见证、可回放的 JSON 与文本表。",
+    "delta": "登记 de2e237 的 1,249 个 P 文件中无主题命中。既有转导器着重状态映射；此项目反求可解释胜负的约束优先级。",
+    "difficulties": [
+      "同层内含多个约束时证明任意线性细化均保持输入胜负；违反数完全相同的候选须判定严格胜负不可达。",
+      "冲突核心必须可由原约束表重建，并明确仅保证删除极小，避免误称全局最小。"
+    ],
+    "unknown": "中等规模实例提取矛盾子集是否会拖慢教学时的逐次重算。",
+    "validation": "以 Praat /pat/ 与 /pa/ 示例验方向；至多七个约束时穷举总排序作独立判定，测试循环、同分和冗余行。逐一删除每个冲突核心的成员验证恢复可解。",
+    "conditions": "Python 标准库即可制作离线 CLI、示例和独立复验器。",
+    "value": "需求与教学。学生可把无解归因到具体观测，单独核对预测。",
+    "refs": [
+      {
+        "url": "https://brucehayes.org/otsoft/",
+        "observation": "官方列出约束排序、失败集诊断和表格导出，可对照失败解释能力。"
+      },
+      {
+        "url": "https://people.umass.edu/othelp/OTHelp.pdf",
+        "observation": "作者手册区分序关系和数值权重，也展示胜者、比较表及反求相容排序的工作流。"
+      },
+      {
+        "url": "https://praat.org/manual/OT_learning_2_1__Viewing_a_grammar.html",
+        "observation": "/pat/→[pa] 例给出 NoCoda 优先于 Parse，并以关键违反标记解释胜者。"
+      }
+    ],
+    "demand": {
+      "url": "https://people.umass.edu/othelp/OTHelp.pdf",
+      "date": "2026-12-02 查阅，手册引述 2007 年软件",
+      "observation": "作者描述约束与候选增多后，研究者难以手求能产生所选胜者的排序。可检验的改善是拿同一输入直接得到可复验的排序或矛盾核心。"
+    },
+    "query": [
+      "优选论",
+      "约束降级",
+      "音系排序",
+      "OTSoft",
+      "OTGrammar",
+      "optimality theory"
+    ],
+    "slot": "P09"
+  },
+  {
+    "slug": "bragg-ledger",
+    "title": "缺失的晶面",
+    "category": "F",
+    "user": "晶体学入门学生和材料科学教学者",
+    "action": "在体心、面心与原始立方常规晶胞中改变基元散射权重，查看某个 hkl 为何由强变弱或保持消失。",
+    "mechanism": "把格点平移相位和与基元相位和因式分解。对分母为四的分数坐标以四次单位根及有理权重精确求和，再和直接展开的复数和与浮点阈值分类比较。",
+    "io": "晶格类型、四分之一格点基元、有理散射权重与 hkl 范围 → 晶面消光分类、逐项复相量账本、可复现实验 CSV。",
+    "delta": "1,249 个登记文件按衍射、Bragg、结构因子、消光等未检出同题。产物展示造成消光的相位来源和定量误判。",
+    "difficulties": [
+      "区分对任意基元都成立的格点独立消光、特定基元精确抵消和接近零的弱峰。",
+      "约简负 hkl、相位卷绕与权重相乘，区分基元原点平移改变复相位而保持强度。"
+    ],
+    "unknown": "固定相对强度阈值对轻微偏离两种等权散射中心的弱反射能产生多少误判。",
+    "validation": "假设精确分类在支持域内与直接单位根和完全一致，固定阈值随失配变小会误报。遍历 |h,k,l|≤5，对 BCC 奇和、FCC 混奇偶、金刚石 200 消光和 111 允许给出解析检查；扫描有理权重扰动汇报假阳性。",
+    "conditions": "离线 Python 标准库，四分之一分数坐标及有理常数散射权重，合成结构有明确对照。",
+    "value": "研究。通过可复现算例区分数学上的零和测量阈值；结论限于明示的理想点散射模型。",
+    "refs": [
+      {
+        "url": "https://www.iucr.org/what-we-do/education/pamphlets/rotation-matrices-and-translation-vectors-in-crystallography",
+        "observation": "IUCr 教材从平移造成的相位差推导系统性消光，可用来核对晶格选择定则。"
+      },
+      {
+        "url": "https://gemmi.readthedocs.io/en/stable/scattering.html",
+        "observation": "Gemmi 演示直接按 hkl 计算复结构因子；其中复数结果显示数值抵消的微小残差。"
+      },
+      {
+        "url": "https://pymatgen.org/pymatgen.analysis.diffraction.html",
+        "observation": "XRDCalculator 从倒格点和散射因子计算衍射强度并带入额外物理修正，界定当前理想模型与实验强度的差距。"
+      }
+    ],
+    "demand": null,
+    "query": [
+      "衍射",
+      "晶面",
+      "消光规律",
+      "结构因子",
+      "diffraction",
+      "Bragg",
+      "reciprocal lattice"
+    ],
+    "slot": "P10"
+  },
+  {
+    "slug": "nyquist-witness",
+    "title": "临界点环绕簿",
+    "category": "F",
+    "user": "研究反馈控制稳定性的学习者和课程设计者",
+    "action": "输入低阶连续时间环路，扫增益并重放复平面采样；对照闭环右半平面根数找出固定频网漏判的实例。",
+    "mechanism": "对有界闭合右半平面轮廓上的 1+L(s) 累加定向辐角；按弦至原点距离、半段偏转及频段尺度自适应细分；独立按 D(s)+K·N(s) 的根核对。",
+    "io": "严格真有理传递函数的实系数、增益列表、频率网和采样预算 → 有向轮廓 CSV、采样/误判表、稳定或未决结论。",
+    "delta": "命中的登记 20261201-2791e7e3-P01 比较重采样混叠。这里跟踪连续闭环特征零点和轮廓拓扑。",
+    "difficulties": [
+      "明确原轮廓方向和符号；虚轴开环极点须显式缩进或标未决，穿过 −1 与预算耗尽须有独立状态。",
+      "端点辐角相近可能掩盖窄环，需要中点和先验频带细分并报告剩余漏判。"
+    ],
+    "unknown": "同等函数求值次数下，自适应细分能否提高低阻尼近共振样本的判对率；它仍可能漏整圈。",
+    "validation": "固定种子构造含近虚轴复极点、边界增益的有理系统；同预算与等对数网比较，独立计算 D+KN 根数，分别报告错误、未决和求值次数。穿过 −1 必须成为未决样例，不能靠根数预知采样答案。",
+    "conditions": "Python，NumPy 用作独立根参考；无设备、网络、控制输出依赖。",
+    "value": "研究。产出误判曲线、明示极限及可重放失败样例。",
+    "refs": [
+      {
+        "url": "https://python-control.readthedocs.io/en/latest/generated/control.nyquist_response.html",
+        "observation": "python-control 可返回轮廓、配置虚轴附近缩进并警告包围数不一致，是数值诊断参照。"
+      },
+      {
+        "url": "https://faculty.washington.edu/chx/teaching/fbintro/lec24-nyquist-criterion/",
+        "observation": "Xu Chen 课程以顺时针右半平面轮廓推导 Z=P−N_CCW，并强调边界根与反向共轭分支。"
+      },
+      {
+        "url": "https://www.mathworks.com/help/control/ref/dynamicsystem.nyquist.html",
+        "observation": "MATLAB 把自动或用户指定频率对应的实部、虚部、频率作为可导出数据，供定义可重复的采样基线。"
+      }
+    ],
+    "demand": null,
+    "query": [
+      "反馈稳定",
+      "奈奎斯特",
+      "Nyquist",
+      "环绕数",
+      "Bode",
+      "控制裕度"
+    ],
+    "slot": "P11"
+  },
+  {
+    "slug": "cycle-plates",
+    "title": "流色印版",
+    "category": "D",
+    "user": "制作循环环境像素画的作者",
+    "action": "在索引画布上画图，标记独立色带，设置正反方向、步长和相位，播放并导出普通播放器可读的逐帧精灵表。",
+    "mechanism": "像素仅记录稳定索引；每条色带以整数时间步计算循环置换，按周期最小公倍数计算完整环。频率或带长使周期超预算时提供显式片段导出。",
+    "io": "索引画布、调色板、互斥色带和时间参数 → 可复开工程、PNG 精灵表、帧时长和完整/片段循环清单。",
+    "delta": "1,249 个共享登记按中英文轮换词无同题；产物以同一张不变的索引图制作多个独立时序，而非逐张绘制像素帧。",
+    "difficulties": [
+      "画笔、重定色、撤销和重新载入时保持索引身份，支持同色异索引。",
+      "相位、逆转与组合周期的计算须与导出的每帧逐像素一致，限制超长组合周期。"
+    ],
+    "unknown": "不同速度的长周期色带在小画布上是否仍便于作者掌控；需用实际操作和两个原创场景验证。",
+    "validation": "从空白画出一个三带场景，保存重开，调单带速度，导出；独立解码精灵表与逐帧预览比较；测试静止色、反向、相位、溢长提示和相同 RGB 的不同索引。",
+    "conditions": "可选离线 Canvas 编辑器与浏览器截图/输入测试；示例画面原创，导出读回需 PNG 解码器。",
+    "value": "需求与创作。用户输入一张画并控制多处不同速度的运动，可发布无需专用播放器的图像序列。",
+    "refs": [
+      {
+        "url": "https://grafx2.gitlab.io/grafX2/htmldoc/grafx2_37.html",
+        "observation": "GrafX2 提供每条色带独立的速度与实时预览，并指出其扩展 PNG/GIF 的查看器支持有限。"
+      },
+      {
+        "url": "https://experiments.withgoogle.com/canvas-cycle",
+        "observation": "Joseph Huckaby 的创作者陈述展示如何在 Canvas 输出按索引轮换的 8 位色环境图，作为视觉完成度参照。"
+      },
+      {
+        "url": "https://d1yx3ys82bpsa0.cloudfront.net/atchm/documents/DeluxePaint_II_manual.pdf",
+        "observation": "Deluxe Paint II 作者手册演示最多四组独立色域、速率和方向，并用静态索引图产生不同相位运动。"
+      }
+    ],
+    "demand": {
+      "url": "https://community.aseprite.org/t/another-cool-palette-feature/21507",
+      "date": "2024-02-19，核对于 2026-12-02",
+      "observation": "使用者明确希望选择调色板一段、以给定速率循环，并把动画写入一张图。普通 PNG 精灵表作为互通格式，是本项目的设计推断。"
+    },
+    "query": [
+      "色彩循环",
+      "调色板循环",
+      "颜色循环",
+      "palette cycling",
+      "color cycling",
+      "色板轮转"
+    ],
+    "slot": "P12"
+  },
+  {
+    "slug": "sprout-atlas",
+    "title": "芽线棋桌",
+    "category": "B",
+    "user": "喜欢纸笔对弈的两人、独自练习残局的玩家",
+    "action": "从种点拖出不交叉的曲线再种下新点，封住对手最后一条路；可本地换手、重试残局和逐手重放。",
+    "mechanism": "保存带半边旋转顺序的平面嵌入、边界环及孤点所属面。普通连线各消耗两端一个自由度，自连消耗同点两个；新点有一度可用。用同一面内可消费的端点判终。",
+    "io": "种点布局、折线和新点位置 → 合法性提示、胜负、可复放的图形棋谱。",
+    "delta": "既有 terrace-herd 在固定图上跳吃棋子；这里玩家画出的线每一手都改变可走区域，局面由面与点的自由度决定。",
+    "difficulties": [
+      "精确区分靠近旧线、在端点接触、相切与穿越",
+      "处理同一点自环、嵌套封闭区域、孤点以及一个顶点属于多个面的情形"
+    ],
+    "unknown": "屏幕狭窄时，曲线采样和吸附能否让玩家画出仍然合法的狭窄通道？",
+    "validation": "用独立手标棋谱核对自环、交叉、洞中孤点、隔面连线和最后一步。完整走通单人残局及双人局，验证每手自由度净减一、n个种点不超过3n−1手。",
+    "conditions": "支持鼠标与触控，提供操作教学和手绘残局；后续在真实浏览器操作，从开局画到终局，保存操作中、拒绝非法线和结算截图。",
+    "value": "每次围住哪些种点都能改变后续策略，玩家可用自己刚画的棋谱复盘。",
+    "query": [
+      "sprouts",
+      "Brussels sprouts",
+      "芽线",
+      "种点",
+      "豆芽棋",
+      "平面区域分裂",
+      "平面嵌入",
+      "自由度",
+      "线条避交"
+    ],
+    "refs": [
+      {
+        "name": "MathWorld · Sprouts",
+        "url": "https://mathworld.wolfram.com/Sprouts.html",
+        "observation": "规则用每点至多三条线和剩余生命来刻画有限对局。"
+      },
+      {
+        "name": "Lemoine、Viennot · Computer analysis of Sprouts with nimbers",
+        "url": "https://arxiv.org/abs/1008.2320",
+        "observation": "论文把局面分成面和边界；孤立种点也可构成一条边界，是判终的关键反例。"
+      },
+      {
+        "name": "The Computer Version of Game of Sprouts",
+        "url": "https://game-of-sprouts.sourceforge.net/",
+        "observation": "作者把图形化纸笔输入与电脑对手结合，提供 Linux、Windows 等版本入口。"
+      }
+    ],
+    "slot": "P13"
+  },
+  {
+    "slug": "corner-king",
+    "title": "四角归王",
+    "category": "B",
+    "user": "想独自练习围城残局或与朋友换边的非对称棋玩家",
+    "action": "攻方封路并夹吃，守方开道护送王至任一角堡；用内置攻守残局熟悉王座与边缘的特殊情况。",
+    "mechanism": "Fetlar 11×11规则配置直线滑动、主动夹击、敌性特殊格、王四邻围捕与完整包围；轮到无步者负，残局可和。",
+    "io": "标准布局或合法残局、攻守行棋 → 捕获证据、突出显示的封锁或逃逸路径、终局棋谱。",
+    "delta": "terrace-herd 的少数老虎通过跳吃获胜，多数羊封锁对方；本题的王与普通守军行动目标不同，角堡、王座和夹击共同决定胜负。",
+    "difficulties": [
+      "校准空王座、紧邻王座和边缘的捕王例外",
+      "完整包围与无步终局不能以普通夹击数量替代"
+    ],
+    "unknown": "残局教学能否让第一次执守方的玩家区分边缘和可逃脱的角格？",
+    "validation": "逐图复现 Fetlar 示意中的普通夹击、多夹、王座三面、边缘例外和到角胜利；用包围和未闭合包围对照；完成双人开局、单人残局及重放。",
+    "conditions": "清楚标出采用 Fetlar 版本和和局裁定，后续实际浏览器操作并截图包括攻方包围标记及守方到角的一胜一负。",
+    "value": "同一局面换边重玩即可体验封锁与逃离的不同策略，保存的棋谱可检查规则裁定。",
+    "query": [
+      "Hnefatafl",
+      "Fetlar",
+      "tafl",
+      "Brandubh",
+      "围王",
+      "角堡",
+      "护王",
+      "王座包围",
+      "夹吃"
+    ],
+    "refs": [
+      {
+        "name": "Fetlar rules with diagrams",
+        "url": "https://aagenielsen.dk/fetlar_rules_en.php",
+        "observation": "逐条列出王座敌性、边缘捕王例外、全军包围、无步与和局条件。"
+      },
+      {
+        "name": "Fetlar Museum Trust · visual rules",
+        "url": "https://aagenielsen.dk/fetlar_rules2018visual.pdf",
+        "observation": "棋图展示一手夹吃多子及围王的实例，可直接制作对照残局。"
+      },
+      {
+        "name": "Copenhagen Hnefatafl",
+        "url": "https://aagenielsen.dk/copenhagen_rules.php",
+        "observation": "另一版本有边缘盾墙和出口堡，用于明确本作规则边界。"
+      }
+    ],
+    "slot": "P14"
+  },
+  {
+    "slug": "loopward-capture",
+    "title": "环轨吃子",
+    "category": "B",
+    "user": "喜欢看清路线再出手的单人和同屏双人棋手",
+    "action": "在六乘六棋盘移动棋子，切向驶入一个或多个外环，沿畅通的轨道吃掉首个敌子；从练习残局进入完整对局。",
+    "mechanism": "有向状态记录所在交点、来向和是否过环，沿既定切线转移，遇首个占位即停，检测重复状态防止空轨死循环；普通移动独立采用八邻接。",
+    "io": "开局或残局和逐手选择 → 全程可视化吃子路径、胜负或和议、重放棋谱。",
+    "delta": "terrace-herd 使用虎跳过羊并落在空格；本作必须先过外环、沿无阻路线到达对方占位，路径方向在空交点不能任意转弯。",
+    "difficulties": [
+      "同一目的地可经不同环路抵达，路线展示和引擎必须一致",
+      "起点临时移除、空轨绕回和阻挡次序影响合法吃法"
+    ],
+    "unknown": "尽量少的路线提示是否足以帮助新手分清切线接环和普通对角一步？",
+    "validation": "按可打印棋图列出单环、多环、无环、过友子、第一敌子终止、回到空起点六类反例。复核独立走法枚举，跑完双人和内置对手对局并复读棋谱。",
+    "conditions": "固定采用 Quirios 的可选单子吃法，残局不能收束时提供和议或明示的单机循环裁定；后续真实浏览器进行一局并留走环及终局截图。",
+    "value": "能同时看到起点、环形转弯和被吃棋子，让棋手有机会理解一次看似遥远的捕获如何发生。",
+    "query": [
+      "Surakarta",
+      "Bas Basan Sepur",
+      "苏拉卡尔塔",
+      "环轨吃子",
+      "泗水棋",
+      "外环吃子",
+      "terrace-herd"
+    ],
+    "refs": [
+      {
+        "name": "Ludii · Surakarta",
+        "url": "https://ludii.games/details.php?keyword=Surakarta",
+        "observation": "棋谱条目给出六乘六结构、经外环替换捕获及全吃结局。"
+      },
+      {
+        "name": "Quirios · Surakarta rules",
+        "url": "https://www.quirios.com/wp-content/uploads/2024/12/Regles-de-Surakarta-ENG.pdf",
+        "observation": "图示规定从切线进入和离开八条环轨，全程不得越子，吃子可选。"
+      },
+      {
+        "name": "Bead Game · Surakarta",
+        "url": "https://www.bead.game/games/traditional/surakarta",
+        "observation": "同样采用邻格普通步与外环捕获，但还列有成排连吃的版本，应在规则选择上明确区分。"
+      }
+    ],
+    "slot": "P15"
+  },
+  {
+    "slug": "room-palimsest",
+    "title": "回录之室",
+    "category": "A",
+    "user": "愿意戴耳机探索空间共振的观众与声音作者",
+    "action": "播放一段原创读音与敲击，选定一个房间，逐代将上一代输出送回同一房间，切换第0、1、4、8代或导出一段演出。",
+    "mechanism": "用自定短反射与衰减振荡构成离散脉冲响应，每代对前代进行线性卷积、等响处理及有界尾音保留；谱图逐步显示相对放大的房间频带。",
+    "io": "原创音频或本地短 WAV、房间响应、代数 → 代际声音、频谱、按代排列的演出 WAV。",
+    "delta": "three-door-chimes 把同一敲击放入三个并列空间，本作固定同一个响应迭代，上一代音频是下一代的输入；DecayBench 估计混响衰减参数，本作供听者演奏、对照和导出。",
+    "difficulties": [
+      "截尾、增益归一和静音处理应保留代际差异并避免数值溢出",
+      "实际播放、频谱和离线导出应使用同一代样本"
+    ],
+    "unknown": "在普通笔记本扬声器和耳机上，听者能在几代内辨出节律到持续音的转变？",
+    "validation": "单位冲激保持原片段，双峰响应多代相对谱峰趋向强峰；比较第0/1/4/8代的频带比和峰值。实际启动音频、切代试听及回读导出的 PCM。",
+    "conditions": "浏览器 Web Audio 与本地原创音源，房间均为模拟；后续须留下实际运行及谱图切代截图、两段试听文件和真实音频播放检查记录。",
+    "value": "同一节律在回录中逐渐成为共振音，听者可亲自决定在哪一代停下并留下自己的演出版。",
+    "query": [
+      "room impulse",
+      "Lucier",
+      "re-record",
+      "repeated convolution",
+      "回录",
+      "反复录音",
+      "房间共振",
+      "three-door-chimes",
+      "衰减积分"
+    ],
+    "refs": [
+      {
+        "name": "MoMA · Collecting Alvin Lucier’s I Am Sitting in a Room",
+        "url": "https://production-gcp.moma.org/explore/inside_out/2015/01/20/collecting-alvin-luciers-i-am-sitting-in-a-room/",
+        "observation": "馆藏文章说明这件作品以声音和录制过程构成，可参照其代际听感；示例另行原创。"
+      },
+      {
+        "name": "IRCAM · Alvin Lucier",
+        "url": "https://brahms.ircam.fr/en/composer/alvin-lucier/workcourse",
+        "observation": "作品分析指出重复把声音送入同一空间，语言逐渐让位于房间共振与原先的节奏。"
+      },
+      {
+        "name": "MDN · ConvolverNode",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode",
+        "observation": "线性卷积可使用 AudioBuffer 脉冲响应，节点设置包含归一化选项。"
+      }
+    ],
+    "slot": "P16"
+  },
+  {
+    "slug": "hurwitz-box-slack",
+    "title": "共享参数的稳定裕度被系数盒吃掉多少",
+    "category": "F",
+    "user": "研究参数不确定性与线性模型稳定性的数值分析者",
+    "action": "给出共享标定参数的区间，观察独立系数区间判据、只测参数端点和全参数精确检验对同一多项式族的判决。",
+    "mechanism": "对首一三次式 s³+a(t)s²+b(t)s+c(t)，a,b,c 均为 t 的有理仿射函数，按正系数和 Δ(t)=a(t)b(t)−c(t)>0 检验稳定；用端点和区间内二次驻点求精确最小。对照扩大到独立系数盒后的四个 Kharitonov 多项式，以及仅检查参数端点。",
+    "io": "参数区间、系数和斜率 → 精确最差参数、独立盒判决、端点漏判样例、可认证参数宽度及保守度统计。",
+    "delta": "登记与历史目录检索 Routh、Hurwitz、Kharitonov、鲁棒稳定性、参数多项式与根轨迹未见同题。本题处理共享参数相关性导致的证据差异。",
+    "difficulties": "严格区分临界根和渐近稳定，斜率为零与驻点在端点必须同样处理；独立区间法失败只表示盒内有非稳定模型。",
+    "unknown": "共享参数方向和耦合强度会将多少稳定线族误排除？有限网格能否错过极窄的不稳定窗？记录二者交叉区间与最小反例。",
+    "validation": "确切见证 a=b=3+t、c=9+6t±1/2、t∈[-1,1]，用 Δ=t²∓1/2 对两种错误方向单独验算。扫四类斜率组合、区间宽度与失稳窗口宽度；以有理极值、符号 Routh 表、抽点高精度根三重核验。若独立盒能证稳定而参数线上有不稳定点，直接判实现失败。",
+    "conditions": "Python 3 fractions 可算精确证据，SymPy/NumPy 作独立数值或符号核验，单核、合成有理系数。",
+    "value": "让使用者知道何时需要保留参数依赖，并可复现端点法漏掉内部失稳的最小三次例。",
+    "refs": [
+      {
+        "url": "https://people-ece.vse.gmu.edu/~gbeale/ece_720/interval_robustness.pdf",
+        "observation": "George Mason University 课程作者用三阶例子建立系数盒及四个 Kharitonov 顶点，说明独立区间基线的适用域。"
+      },
+      {
+        "url": "https://link.springer.com/article/10.1007/BF02551236",
+        "observation": "Bartlett、Hollot 与 Huang 的多项式边定理强调多面体暴露边上的整族根位置；本题用共享参数线段核验内部最差点。"
+      },
+      {
+        "url": "https://docs.sympy.org/dev/modules/physics/control/routh_table.html",
+        "observation": "SymPy 公开符号 Routh 表及首列零、全零行的处理，提供严格稳定和临界例的独立交叉检查。"
+      }
+    ],
+    "query": "Routh|Hurwitz|Kharitonov|parameter.polynomial|root.locus|劳斯|赫尔维茨|鲁棒稳定性|系数区间|多项式族|根轨迹",
+    "slot": null
+  },
+  {
+    "slug": "dark-pixel-atlas",
+    "title": "暗场热像素标定器",
+    "category": "C",
+    "user": "希望为同一相机的一批长曝光照片建立可复用热像素表的摄影者。",
+    "action": "导入同一相机同设置的多张原始暗场，检查各坐标异常次数与强度，导出支持格式的坏点坐标表，在留出暗场核对纠正效果。",
+    "mechanism": "在未经插值的同色 Bayer 采样点间比较局部稳健中位数与残差，在独立曝光间计算持续性；对每个候选输出次数与留出结果，将数组行列转换为显式传感器坐标。",
+    "io": "同尺寸同相机 Bayer RAW 暗场、像素边界元数据、阈值 → RawTherapee 坏点坐标表、候选残差与频次 CSV。",
+    "delta": "两个索引按 hot pixel、暗场、热像素、坏点未检出同题。输出为同一传感器经多次独立曝光证实的持续热像素坐标，经相机型号和坐标系绑定。",
+    "difficulties": [
+      "同色邻域和应对随机瞬态需要分开处理，避免单次宇宙线或读出峰被列成固定坏点。",
+      "RAW 可见区、原始边界、显示裁边及 x/y 与行列顺序易错，必须用非对称布局和原生程序互验。"
+    ],
+    "unknown": "暗电流随温度与曝光时间变化，在另一拍摄条件上的稳定性有限；首版只承诺与标定设置相符的持续热像素。",
+    "validation": "用可由 RAW 解析器打开的自写 Bayer DNG 注入固定亮点、单帧亮点和片区亮度偏移，按位置算命中与误报；预留一次曝光重新测量并用实际 RawTherapee 对同一相机文件有/无坐标表分别处理，核对目标位置和邻点。",
+    "conditions": "原始 Bayer 数据读取器如 rawpy、可读自制 DNG 与可使用的真实暗场；在下游支持的传感器/原点组合上做加载回读。",
+    "value": "需求。用户可生成一份可复查的坏点表，并得知哪几处仅在单张曝光中发亮。",
+    "refs": [
+      {
+        "url": "https://rawpedia.pixls.us/dark-frame/",
+        "observation": "已读 RawTherapee 关于原始绝对坐标、Bayer/X-Trans 显示裁边及 .badpixels 每行 x y 的说明。"
+      },
+      {
+        "url": "https://github.com/letmaik/rawpy/blob/main/rawpy/enhance.py",
+        "observation": "已读 find_bad_pixels 和 Bayer 分支源码；基线按同色中位数、跨帧比例确认，返回可见区 y,x。"
+      },
+      {
+        "url": "https://siril.readthedocs.io/en/latest/preprocessing/calibration.html",
+        "observation": "已读暗场的曝光、温度与增益条件，以及用 master dark 产生 BPM 的实现思路，可作独立比较。"
+      }
+    ],
+    "demand": {
+      "url": "https://discuss.pixls.us/t/help-with-hot-pixels-please/45208",
+      "date": "2024-08-22 至 08-23 发帖；2026-12-02 查阅",
+      "observation": "EOS R7 用户报告 ISO 100 长曝光时固定坐标出现彩点，明确询问如何创建文本坏点表及逐行填坐标。预期改善是自动产生可校验的坐标，同时保留筛选依据。"
+    },
+    "query": [
+      "hot pixel",
+      "badpixels",
+      "dark frame",
+      "暗场标定",
+      "热像素",
+      "坏点",
+      "固定模式噪声"
+    ],
+    "slot": null
+  },
+  {
+    "slug": "field-turn",
+    "title": "声场转台",
+    "category": "D",
+    "user": "需要给全景录音设定空间运动的作曲者",
+    "action": "在录音时间轴设置朝向关键帧，试听固定左右虚拟话筒的投影并导出旋转后的四通道声场。",
+    "mechanism": "一阶 ACN/SN3D 方向通道组成三维向量，单位四元数最短弧插值生成逐采样旋转；全向 W 恒定，以固定虚拟话筒提供可重复预听。",
+    "io": "四通道 AmbiX PCM WAV、关键帧 JSON → 同采样率四通道结果、双声道监听 WAV 与峰值清单。",
+    "delta": "历史 20261201-a77c75db-P06 只换 FuMa/ACN 排列和 W 尺度。本题的输入输出约定均固定，核心是时变空间运动与曲线的听觉回放。",
+    "difficulties": [
+      "区分主动转动声场与转动接收者，以正交基信号验证偏航、俯仰、横滚和 ACN 通道顺序。",
+      "四元数同一转角的双符号、最短弧跨 ±180°、离散时间端点及导出量化峰值。"
+    ],
+    "unknown": "连续跨界运动的试听感受与仅从能量或方向数值判断之间是否一致。",
+    "validation": "单点前、左、上及复合路径与手算方向交换对照；检验 W、方向能量、逆旋转误差；补静止场景、跨 ±180°轨迹及四声道回读，并盲听两个导出示例。",
+    "conditions": "离线 Python、标准库 PCM WAV 与 NumPy；双声道预听为方向拾音投影，可用普通耳机。",
+    "value": "需求与创作。空间录音中的声源合并之后仍能整体改变朝向，并保存可复现编辑决定。",
+    "refs": [
+      {
+        "url": "https://www.ssa-plugins.com/plugins/axrotate/",
+        "observation": "aXRotate 支持三轴旋转及翻向，输入与输出使用相同 AmbiX 约定。"
+      },
+      {
+        "url": "https://ambisonics.ch/post/szenen-rotation-b-format-transform/",
+        "observation": "ICST 将已录声场的整体转动与单声源对象自动化区分，展示 REAPER 时间线上录制旋转曲线。"
+      },
+      {
+        "url": "https://leomccormack.github.io/sparta-site/docs/plugins/sparta-suite/",
+        "observation": "SPARTA 明确 ACN 与 SN3D 的组合定义 AmbiX，列出旋转与波束形成工具，可独立校验方向语义。"
+      }
+    ],
+    "demand": {
+      "url": "https://ambisonics.ch/post/szenen-rotation-b-format-transform/",
+      "date": "2026-03-21，核对于 2026-12-02",
+      "observation": "ICST 为作曲者与录音师说明已合并 B-format 的朝向纠正及时间自动化工作流。减少对 DAW 的依赖是本项目假设。"
+    },
+    "query": [
+      "Ambisonic",
+      "声场旋转",
+      "B-format",
+      "全景音",
+      "AmbiX",
+      "球谐声场"
+    ],
+    "slot": null
+  },
+  {
+    "slug": "telescope-sentence",
+    "title": "伸缩句工坊",
+    "category": "D",
+    "user": "想把一段观察写成可逐层阅读作品的微型小说作者和写作教师",
+    "action": "写下一句极短的故事，在词组内部安置可展开的另一种描述，再在新描述中嵌入下一层。切换读者视图按任意次序探索，同时保存可独立打开的成品。",
+    "mechanism": "每个可展开节点拥有短、长两种文本表面；子节点用稳定身份附于父节点的长文本，兄弟展开互不覆盖。交叠选区提示冲突，折回保留层级与正文。",
+    "io": "作者原句、选区、替换文本和嵌套关系 → 可续写工程、离线可阅读的 HTML 作品及纯文本全展开稿。",
+    "delta": "after-backspace 以击键声再录作曲，字脊诗摺依据原词序选取指定字；本软件的作品以读者点击一个具体短语来改变同一句的叙述密度，各次展开保留局部上下文。六节诗题因 returning-words 已剔除。",
+    "difficulties": [
+      "重复词、中文标点和 emoji 多码位文本下的稳定选区",
+      "内外层编辑、交叠范围提示、撤销和导出后恢复相同展开关系"
+    ],
+    "unknown": "一个故事的平行展开能否改变读者观察顺序，同时任意一层收回后句子仍自然可读？",
+    "validation": "原创三层短篇含两个相同词和两个独立分支，核查展开 A→B 与 B→A 的结果、折回后复开、含组合字符的选区、删除父节点提示；离线打开 HTML，实际用鼠标与键盘读完。",
+    "conditions": "本地浏览器，后续打开编辑、创建三层分支，在新页面实读导出的作品，保留作者、读者展开和离线成品实机截图。",
+    "value": "作者可以把同一瞬间写成一句话或一段经历，读者自己决定在哪个细节停留，成品离线可传阅。",
+    "query": [
+      "telescopic text",
+      "stretchtext",
+      "expand-in-place",
+      "nested expansion",
+      "hypertext",
+      "伸缩文本",
+      "层叠扩写",
+      "伸缩句",
+      "句中扩写",
+      "分级展开"
+    ],
+    "refs": [
+      {
+        "name": "UQAM NT2 · Telescopic Text",
+        "url": "https://archive.nt2.uqam.ca/nt2-3/en/repertoire/telescopic-text.html",
+        "observation": "馆藏条目描述 Joe Davis 的 I made tea 如何由一句短句随读者操作伸展成较长叙事。"
+      },
+      {
+        "name": "Jacky Zhao · Telescopic Text",
+        "url": "https://jackyzha0.github.io/telescopic-text/",
+        "observation": "开源工具由缩进项目符号组织扩写层级，示例可以转换为嵌入作品的代码。"
+      },
+      {
+        "name": "Basseq · Telescopic Text editor",
+        "url": "https://basseq.com/fun/telescopictext/",
+        "observation": "编辑器允许选择一段文字、用扩写替换，仍记住原有短句以便重置和展开。"
+      }
+    ],
+    "slot": null
+  },
+  {
+    "slug": "attribute-relay",
+    "title": "指定下一枚",
+    "category": "B",
+    "user": "双人策略游戏爱好者",
+    "action": "每回合为对手选下一枚多属性棋子",
+    "mechanism": "行列共属属性决定胜负，给棋与落子交错，残局精确搜索生成解释",
+    "io": "给定棋盘与剩余属性元组→行动、胜负与回放",
+    "delta": "异于普通自主择子连线，玩家指定对手必用的棋子。",
+    "query": [
+      "quarto",
+      "共属属性"
+    ],
+    "difficulties": [
+      "边界用例构造与输入域定义",
+      "独立参考算法与误差核对"
+    ],
+    "unknown": "边界及输入扰动的表现",
+    "validation": "用可手算实例及独立实现复核全部边界",
+    "conditions": "本地 Python 及离线样本",
+    "value": "策略体验",
+    "slot": null
+  },
+  {
+    "slug": "anomaly-clock",
+    "title": "偏近点角时钟",
+    "category": "F",
+    "user": "轨道计算学习者",
+    "action": "扫高偏心率及近拱点起值，比较迭代法失败域",
+    "mechanism": "用有保障的区间收缩作基准，测无保护 Newton 在不同起值下的迭代代价",
+    "io": "偏心率、平近点角、初值→误差与反例图",
+    "delta": "研究反解的数值病态及失败域。",
+    "query": [
+      "kepler equation",
+      "偏近点角"
+    ],
+    "difficulties": [
+      "边界用例构造与输入域定义",
+      "独立参考算法与误差核对"
+    ],
+    "unknown": "边界及输入扰动的表现",
+    "validation": "用可手算实例及独立实现复核全部边界",
+    "conditions": "本地 Python 及离线样本",
+    "value": "可复核的量化证据",
+    "slot": null
+  },
+  {
+    "slug": "letterweight-night",
+    "title": "封笺夜邮",
+    "category": "B",
+    "user": "喜欢用少量情报判断行动的单人策略玩家和本地对手",
+    "action": "各自给四枚公开编号的邮袋藏入两封真信，再在五乘五邮路上选择前进、截邮或花掉两枚验封票之一，查某一行对方真信数量的奇偶性。",
+    "mechanism": "每轮仅可做一项行动，邮袋跨出对岸或被截才揭示类别，真信投达得二分、截到真信得一分。每次验封固定当时行中邮袋身份集合，以 GF(2) 奇偶约束与总真数推断其可行身份，不把旧线索错误套到新位置。",
+    "io": "秘密布袋、移动和限次验封 → 探查票根、公开得分、两方视图和结束后可查的真相棋谱。",
+    "delta": "Geister 通过隐蔽棋色和逃脱胜负制造佯动；本作将位置时点的奇偶观测作为消耗回合的公开行动，并按投递与截件计分。对照 terrace-herd 可知其棋子身份和信息完全公开。",
+    "difficulties": [
+      "只用当前玩家的信息集给对手决策，保持换手和读档时的保密",
+      "邮袋移动、揭示后仍能正确解释先前奇偶票根和推断集"
+    ],
+    "unknown": "两张验封票抵得上放弃一个前进回合吗，能否产生几种可行的早晚验封策略？",
+    "validation": "枚举 C(4,2) 种初始分配验证每张票和揭示后的剩余候选；对 AI 交换隐藏真值但保持相同公开输入，验证决策在固定随机种子下不变。复现截错、过岸、回合上限计分及平分。",
+    "conditions": "固定每方最多12回合、无可动态可跳过，默认离线单人并可同屏换手；实际在真实浏览器完成一局并留验封、换手与揭晓截图。",
+    "value": "一次探查的机会成本具体可见，赛后可逐张翻看票根，定位自己何时有足够证据推断某个邮袋。",
+    "query": [
+      "Geister",
+      "hidden ghost",
+      "ghost escape",
+      "good ghost",
+      "parity observation",
+      "hidden parcel",
+      "奇偶验袋",
+      "限次验封",
+      "坏鬼",
+      "幽灵棋"
+    ],
+    "refs": [
+      {
+        "name": "Ludii · Geister",
+        "url": "https://ludii.games/details.php?keyword=Geister",
+        "observation": "每方独知自己棋子的类别，捕获或逃离会改变胜负。"
+      },
+      {
+        "name": "Studiogiochi · Fantasmi",
+        "url": "https://studiogiochi.com/en/publications/fantasmi-en/",
+        "observation": "出版者说明恶鬼被对手拿走反而能推进己方胜利，解释隐藏身份为何能支持佯动。"
+      },
+      {
+        "name": "Simon Tatham’s Puzzles · Black Box",
+        "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/blackbox.html",
+        "observation": "玩家只从边界探查结果推断内部配置，历史探查可复查；本项目换成可移动的已编号邮袋和限次奇偶读数。"
+      }
+    ],
+    "slot": null
+  },
+  {
+    "slug": "temari-meridians",
+    "title": "针渡经纬",
+    "category": "D",
+    "user": "手鞠刺绣初学者和想在动针之前比较配色、针位的手作爱好者",
+    "action": "给球体分经线、在南北两极布下交替高低针位、安排花瓣圈次与线色，通过转球和逐针播放检查连接，导出针位表和分面参考图。",
+    "mechanism": "把固定球周、等角经线编号和沿经线的实长换算为球面针点；每一针按有序前后关系沿限定球面短弧在两根定位线间穿行，绘制层级交叠，并明确处理经度回绕。",
+    "io": "球周、等分数、距极点实长、经线步长、圈次与配色 → 可旋转线球、逐针编号表、毫米距离和多面图纸。",
+    "delta": "纸偶动作谱以角限及接触约束绘制运动链；Lantern Gores 处理灯罩纸瓣展开，本作把球面经线上的针位和覆盖先后编成逐步完成的球面针法。历史无同目的手鞠或球面刺绣项目。",
+    "difficulties": [
+      "球极、经度接缝、背面遮挡与前后几圈的遮盖次序",
+      "球周的毫米标记、不同等分和跨线步长下的闭合条件"
+    ],
+    "unknown": "仅凭一张多视图和针位编号，读者能否区分交错的下一条经线并核对圈尾闭合？",
+    "validation": "用八等分示例确认赤道针位相差球周八分之一；逐针表按经线取模查闭合和往返编号，验证六、八、十二等分共线端点；旋转半圈对照后侧参考图，重新打开导出的毫米表。",
+    "conditions": "后续需在真实浏览器实际编辑、转球、走完一圈并保存正背面和纸样截图；未做实物时仅声称数字针谱经过验证。",
+    "value": "使用者可在针线覆盖旧线之前改动花瓣长度与色序，拿着标明距极点实长的针序表复现自己的图案。",
+    "query": [
+      "temari",
+      "simple division",
+      "spherical embroidery",
+      "kiku",
+      "手鞠",
+      "手毬",
+      "球面刺绣",
+      "经线针位",
+      "菊纹"
+    ],
+    "refs": [
+      {
+        "name": "TemariKai · Simple Division Marking Lines",
+        "url": "https://www.temarikai.com/HowToPages/simpledivision2.html",
+        "observation": "以两极和赤道将球分成等宽楔形区，示例八等分为针位索引提供几何依据。"
+      },
+      {
+        "name": "Barbara Suess · Temari Workbook",
+        "url": "https://japanesetemari.com/wp-content/uploads/2024/10/Temari_Workbook_Suess.pdf",
+        "observation": "教材用球体等分和标记的工作表组织多种针位布局。"
+      },
+      {
+        "name": "TemariKai · CC01 kiku pattern",
+        "url": "https://www.temarikai.com/PatternsPages/Simple/CC01.html",
+        "observation": "实例以极点和赤道的相对距离安排菊纹花瓣，并按圈交替线色；项目另制原创花样。"
+      }
+    ],
+    "slot": null
+  }
+]

@@ -1,0 +1,20 @@
+n 1 strings 4 joint scores 1 5% null rejections [0, 0]
+n 2 strings 16 joint scores 3 5% null rejections [0, 0]
+n 3 strings 64 joint scores 4 5% null rejections [0, 0]
+n 4 strings 256 joint scores 8 5% null rejections [4, 0]
+n 5 strings 1024 joint scores 10 5% null rejections [44, 0]
+n 6 strings 4096 joint scores 15 5% null rejections [172, 128]
+n 7 strings 16384 joint scores 20 5% null rejections [704, 256]
+balanced 8: {'statistic': 0, 'p': '1', 'reject': False, 'critical_ge': 26, 'size': '767/16384'} {'statistic': 8, 'p': '1/128', 'reject': True, 'critical_ge': 8, 'size': '1/128'}
+alternative 3 1/2 exact power 0 0 actual size 0 0
+alternative 3 5/8 exact power 0 0 actual size 0 0
+alternative 3 3/4 exact power 0 0 actual size 0 0
+alternative 3 7/8 exact power 0 0 actual size 0 0
+alternative 3 1 exact power 0 0 actual size 0 0
+alternative 12 1/2 exact power 1155306223/17179869184 3277535/8388608 actual size 200215/4194304 79/2048
+alternative 12 5/8 exact power 81483766223838347/576460752303423488 3277535/8388608 actual size 200215/4194304 79/2048
+alternative 12 3/4 exact power 52604665386995/140737488355328 3277535/8388608 actual size 200215/4194304 79/2048
+alternative 12 7/8 exact power 417921022182035675/576460752303423488 3277535/8388608 actual size 200215/4194304 79/2048
+alternative 12 1 exact power 33925672307/34359738368 3277535/8388608 actual size 200215/4194304 79/2048
+identical regenerated grid.csv
+identical regenerated tables-n8.csv

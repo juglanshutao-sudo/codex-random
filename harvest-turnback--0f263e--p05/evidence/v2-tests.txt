@@ -1,0 +1,31 @@
+test_bad_token_can_reopen_with_byte_identical_initial_page (test_recovery.ReviewedRecovery.test_bad_token_can_reopen_with_byte_identical_initial_page) ... ok
+test_cli_protects_input_aliases_and_replaces_valid_report (test_recovery.ReviewedRecovery.test_cli_protects_input_aliases_and_replaces_valid_report) ... ok
+test_expired_first_request_can_be_appended_then_finished (test_recovery.ReviewedRecovery.test_expired_first_request_can_be_appended_then_finished) ... ok
+test_expiry_does_not_authorize_early_restart (test_recovery.ReviewedRecovery.test_expiry_does_not_authorize_early_restart) ... ok
+test_foreign_active_or_tombstone_and_deleted_policy (test_recovery.ReviewedRecovery.test_foreign_active_or_tombstone_and_deleted_policy) ... ok
+test_future_dates_cannot_certify_coverage (test_recovery.ReviewedRecovery.test_future_dates_cannot_certify_coverage) ... ok
+test_historical_continuation_before_expiry_survives_later_replay (test_recovery.ReviewedRecovery.test_historical_continuation_before_expiry_survives_later_replay) ... ok
+test_unsettled_then_historical_retry (test_recovery.ReviewedRecovery.test_unsettled_then_historical_retry) ... ok
+test_cli_failure_leaves_existing_receipt (test_turnback.Replay.test_cli_failure_leaves_existing_receipt) ... ok
+test_closed_windows_and_provenance (test_turnback.Replay.test_closed_windows_and_provenance) ... ok
+test_cursor_and_estimate_are_advisory (test_turnback.Replay.test_cursor_and_estimate_are_advisory) ... ok
+test_duplicates_do_not_advance_or_book_twice (test_turnback.Replay.test_duplicates_do_not_advance_or_book_twice) ... ok
+test_empty_journal_prompts_exact_initial_request (test_turnback.Replay.test_empty_journal_prompts_exact_initial_request) ... ok
+test_expiration_inclusive (test_turnback.Replay.test_expiration_inclusive) ... ok
+test_missing_terminal_token (test_turnback.Replay.test_missing_terminal_token) ... ok
+test_no_records_on_continuation_not_completion (test_turnback.Replay.test_no_records_on_continuation_not_completion) ... ok
+test_no_skipped_or_extra_arguments (test_turnback.Replay.test_no_skipped_or_extra_arguments) ... ok
+test_no_skipping_open_window (test_turnback.Replay.test_no_skipping_open_window) ... ok
+test_old_attempt_changes_remain_unconfirmed (test_turnback.Replay.test_old_attempt_changes_remain_unconfirmed) ... ok
+test_open_day_is_not_settled (test_turnback.Replay.test_open_day_is_not_settled) ... ok
+test_real_zenodo_empty_and_one_second (test_turnback.Replay.test_real_zenodo_empty_and_one_second) ... ok
+test_reject_checkpoint_stream_or_gap (test_turnback.Replay.test_reject_checkpoint_stream_or_gap) ... ok
+test_reject_invalid_time_and_mixed_precision (test_turnback.Replay.test_reject_invalid_time_and_mixed_precision) ... ok
+test_reject_mismatched_response_scope (test_turnback.Replay.test_reject_mismatched_response_scope) ... ok
+test_reject_records_outside_window (test_turnback.Replay.test_reject_records_outside_window) ... ok
+test_replay_after_bad_token (test_turnback.Replay.test_replay_after_bad_token) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.681s
+
+OK

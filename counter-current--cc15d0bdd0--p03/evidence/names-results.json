@@ -1,0 +1,51 @@
+{
+  "tiny": {
+    "orders": 12600,
+    "maps": 24,
+    "orders_with_any_metric_change": {
+      "SpaceSaving/lexical": 1080,
+      "SpaceSaving/oldest": 0,
+      "Misra-Gries": 0
+    },
+    "reverse_mapping": [
+      {
+        "mapping": "DCBA",
+        "method": "SpaceSaving/lexical",
+        "orders": 12600,
+        "changed_identities": 1327,
+        "changed_metrics": 1080
+      },
+      {
+        "mapping": "DCBA",
+        "method": "SpaceSaving/oldest",
+        "orders": 12600,
+        "changed_identities": 0,
+        "changed_metrics": 0
+      },
+      {
+        "mapping": "DCBA",
+        "method": "Misra-Gries",
+        "orders": 12600,
+        "changed_identities": 0,
+        "changed_metrics": 0
+      }
+    ]
+  },
+  "shoulder": {
+    "SpaceSaving/lexical": {
+      "pairs": 332,
+      "changed_identities": 34,
+      "changed_metrics": 0
+    },
+    "SpaceSaving/oldest": {
+      "pairs": 332,
+      "changed_identities": 0,
+      "changed_metrics": 0
+    },
+    "Misra-Gries": {
+      "pairs": 332,
+      "changed_identities": 0,
+      "changed_metrics": 0
+    }
+  }
+}

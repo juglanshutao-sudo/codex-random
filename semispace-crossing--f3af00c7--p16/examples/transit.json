@@ -1,0 +1,122 @@
+{
+  "capacity": 6,
+  "steps": [
+    {
+      "line": 2,
+      "instruction": "alloc only 41",
+      "result": "@0",
+      "collections": [],
+      "space": "A",
+      "used": 2,
+      "roots": {
+        "only": "@0"
+      }
+    },
+    {
+      "line": 3,
+      "instruction": "alloc garbage 1 2 3",
+      "result": "@2",
+      "collections": [],
+      "space": "A",
+      "used": 6,
+      "roots": {
+        "garbage": "@2",
+        "only": "@0"
+      }
+    },
+    {
+      "line": 4,
+      "instruction": "drop garbage",
+      "result": null,
+      "collections": [],
+      "space": "A",
+      "used": 6,
+      "roots": {
+        "only": "@0"
+      }
+    },
+    {
+      "line": 5,
+      "instruction": "alloc envelope !only",
+      "result": "@8",
+      "collections": [
+        {
+          "reason": "allocation",
+          "old_base": 0,
+          "new_base": 6,
+          "used_before": 6,
+          "live": 2,
+          "moves": [
+            {
+              "old": 0,
+              "new": 6,
+              "words": 2
+            }
+          ],
+          "events": [
+            {
+              "kind": "start",
+              "scan": 6,
+              "free": 6
+            },
+            {
+              "kind": "copy",
+              "scan": 6,
+              "free": 8,
+              "source": "argument 0",
+              "old": 0,
+              "new": 6,
+              "words": 2
+            },
+            {
+              "kind": "scanned",
+              "scan": 8,
+              "free": 8,
+              "object": 6
+            }
+          ]
+        }
+      ],
+      "space": "B",
+      "used": 4,
+      "roots": {
+        "envelope": "@8"
+      }
+    },
+    {
+      "line": 6,
+      "instruction": "read $envelope.0.0",
+      "result": 41,
+      "collections": [],
+      "space": "B",
+      "used": 4,
+      "roots": {
+        "envelope": "@8"
+      }
+    }
+  ],
+  "graph": {
+    "roots": {
+      "envelope": {
+        "ref": 0
+      }
+    },
+    "objects": [
+      [
+        {
+          "ref": 1
+        }
+      ],
+      [
+        {
+          "int": 41
+        }
+      ]
+    ]
+  },
+  "verified": true,
+  "audit": {
+    "collections": 1,
+    "events": 3
+  }
+}

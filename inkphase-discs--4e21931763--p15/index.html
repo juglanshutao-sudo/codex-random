@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑白转色谱 · Inkphase Discs</title><link rel="stylesheet" href="style.css">
+<header><div class="wordmark"><span class="mark" aria-hidden="true"></span>黑白转色谱 <i>Inkphase Discs</i></div><a href="plates/folio.pdf" download>下载 A4 折页 ↗</a></header>
+<main><nav id="editions" aria-label="选择图版"></nav>
+<div class="spread"><article class="plate">
+<div class="caption"><span id="plateNo"></span><span>Ø 120 mm</span></div>
+<svg id="disc" viewBox="-70 -69 140 140" role="img" aria-label="当前转盘、固定观察线与所选环上的采样点"></svg>
+<div class="platefoot"><span>▲ 十二点观察线</span><a id="svgLink" download>单张 SVG ↓</a></div>
+</article>
+<section class="reader"><div class="kicker">黑白圆盘作品集</div><h1><span id="title"></span><i id="english"></i></h1>
+<p id="description"></p>
+<div class="headrow"><h2>沿环读谱</h2><span class="mono">01—06</span></div>
+<p class="tip">点选一行定位半径。黑格表示该相位有墨经过观察点。</p><div id="rings" aria-label="六环明暗谱"></div>
+<div class="phaseaxis"><span>0°</span><span>180°</span><span>360°</span></div>
+<div class="switchrow"><div id="directions" role="group" aria-label="纸盘转向"><button data-dir="1">↻ 顺时针</button><button data-dir="-1">↺ 逆时针</button></div><span id="ringInfo"></span></div>
+<div class="transport"><button id="prev" aria-label="上一格">−</button><output id="phase" aria-live="polite"></output><button id="next" aria-label="下一格">＋</button></div>
+<label class="scrub"><span>相位</span><input type="range" id="scrubber" min="0" max="71" value="0"><span>每格 5°</span></label>
+<div class="compare"><strong>反向同环</strong><div id="opposite"></div><span id="oppositeInk"></span></div>
+</section></div>
+<section class="paper"><div><h2>把一圈带到纸上</h2><p>三张 A4 横向折页，每张含一枚原版、六行读谱与纸上练习。按实际大小打印，用尺核对 50 mm 标尺后再裁切。</p></div><div class="paperlinks"><a id="wholeFolio" href="plates/folio.pdf" download>取整套印张 ↓</a><a id="workLink" href="workbook.html">录入纸上测读 →</a></div></section>
+</main><script src="geometry.js"></script><script src="reader.js"></script></html>

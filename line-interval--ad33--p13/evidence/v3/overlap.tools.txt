@@ -1,0 +1,64 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x4000
+There are 3 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0x0000000000004000 0x0000000000004000 0x000004 0x000004 R E 0x1000
+  LOAD           0x001004 0x0000000000004004 0x0000000000004004 0x000004 0x000004 R   0x1000
+  LOAD           0x001008 0x0000000000004008 0x0000000000004008 0x000004 0x000008 R E 0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .first 
+   01     .constant 
+   02     .second .tail 
+
+0000000000000004 N unit
+000000000000000c N header
+0000000000000035 N program
+000000000000005f N end_unit
+0000000000004000 T _start
+
+overlap:	file format elf64-x86-64
+
+.debug_line contents:
+debug_line[0x00000000]
+Line table prologue:
+    total_length: 0x0000005b
+          format: DWARF32
+         version: 5
+    address_size: 8
+ seg_select_size: 0
+ prologue_length: 0x00000029
+ min_inst_length: 1
+max_ops_per_inst: 1
+ default_is_stmt: 1
+       line_base: -5
+      line_range: 14
+     opcode_base: 13
+standard_opcode_lengths[DW_LNS_copy] = 0
+standard_opcode_lengths[DW_LNS_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_advance_line] = 1
+standard_opcode_lengths[DW_LNS_set_file] = 1
+standard_opcode_lengths[DW_LNS_set_column] = 1
+standard_opcode_lengths[DW_LNS_negate_stmt] = 0
+standard_opcode_lengths[DW_LNS_set_basic_block] = 0
+standard_opcode_lengths[DW_LNS_const_add_pc] = 0
+standard_opcode_lengths[DW_LNS_fixed_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_set_prologue_end] = 0
+standard_opcode_lengths[DW_LNS_set_epilogue_begin] = 0
+standard_opcode_lengths[DW_LNS_set_isa] = 1
+include_directories[  0] = "."
+file_names[  0]:
+           name: "overlap.c"
+      dir_index: 0
+
+Address            Line   Column File   ISA Discriminator OpIndex Flags
+------------------ ------ ------ ------ --- ------------- ------- -------------
+0x0000000000003ffe     31      0      0   0             0       0  is_stmt
+0x000000000000400e     31      0      0   0             0       0  is_stmt end_sequence
+0x0000000000004002     42      0      0   0             0       0  is_stmt
+0x000000000000400a     42      0      0   0             0       0  is_stmt end_sequence
+

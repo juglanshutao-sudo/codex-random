@@ -1,0 +1,537 @@
+{
+  "experiment": "controlled masking of selected observed PRCP slots in NOAA copies",
+  "window": [
+    "2024-02-25",
+    "2024-02-29"
+  ],
+  "coverage_change": "C PRCP expected only from 2024-02-26",
+  "station_roles": {
+    "A": "USW00014732",
+    "B": "USW00094728",
+    "C": "USW00094789"
+  },
+  "fingerprints": [
+    {
+      "name": "USW00014732.dly",
+      "source_sha256": "161c16b25e1c285ffdf234ea2334f43e5c16780b9701e9039a89489c6938b4ec",
+      "masked_sha256": "c01e7d5ab1e7ff5ae82be84c976ed17181a4b4fe320bc7ce81472ef484f6ba54"
+    },
+    {
+      "name": "USW00094728.dly",
+      "source_sha256": "b9f97631afb1e84b1cc2195d954458b03604aeb43c67f97f1df6bd4b1ec7fc98",
+      "masked_sha256": "3bfcb99218573022431d2b2146c0d078942b06758805ae95a87e9dfa6aec6469"
+    },
+    {
+      "name": "USW00094789.dly",
+      "source_sha256": "902edbe212b3309f89e52094ac92830f082659069a21f2ba608cf5b8fc2a0431",
+      "masked_sha256": "1eaab5b01d6d3e48b70cb13d658e2aa5d7ef694bb763e9e7ea7321d7bb59ace2"
+    }
+  ],
+  "masked_slots": [
+    {
+      "station": "USW00014732",
+      "line": 6,
+      "date": "2024-02-25",
+      "original_slot": "    0  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00014732",
+      "line": 6,
+      "date": "2024-02-26",
+      "original_slot": "    3  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00014732",
+      "line": 6,
+      "date": "2024-02-27",
+      "original_slot": "  140  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00014732",
+      "line": 6,
+      "date": "2024-02-28",
+      "original_slot": "   33  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00014732",
+      "line": 6,
+      "date": "2024-02-29",
+      "original_slot": "    0  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00094728",
+      "line": 6,
+      "date": "2024-02-26",
+      "original_slot": "    3  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00094728",
+      "line": 6,
+      "date": "2024-02-27",
+      "original_slot": "  132  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00094728",
+      "line": 6,
+      "date": "2024-02-28",
+      "original_slot": "   43  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00094728",
+      "line": 6,
+      "date": "2024-02-29",
+      "original_slot": "    0  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00094789",
+      "line": 6,
+      "date": "2024-02-26",
+      "original_slot": "    0T W",
+      "masked_slot": "-9999T W"
+    },
+    {
+      "station": "USW00094789",
+      "line": 6,
+      "date": "2024-02-28",
+      "original_slot": "   20  W",
+      "masked_slot": "-9999  W"
+    },
+    {
+      "station": "USW00094789",
+      "line": 6,
+      "date": "2024-02-29",
+      "original_slot": "    0  W",
+      "masked_slot": "-9999  W"
+    }
+  ],
+  "original_event_count": 0,
+  "independent_full_cli_removals": 9,
+  "experiments": [
+    {
+      "min_days": 1,
+      "parent": {
+        "element": "PRCP",
+        "start": "2024-02-26",
+        "end": "2024-02-29",
+        "days": 4,
+        "duration_kind": "lower_bound",
+        "left_boundary": "unknown_coverage",
+        "right_boundary": "window_edge",
+        "segments": [
+          {
+            "start": "2024-02-26",
+            "end": "2024-02-26",
+            "days": 1,
+            "count": 3,
+            "members": [
+              "USW00014732",
+              "USW00094728",
+              "USW00094789"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26",
+              "USW00094789.PRCP.2024-02-26"
+            ]
+          },
+          {
+            "start": "2024-02-27",
+            "end": "2024-02-27",
+            "days": 1,
+            "count": 2,
+            "members": [
+              "USW00014732",
+              "USW00094728"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26"
+            ]
+          },
+          {
+            "start": "2024-02-28",
+            "end": "2024-02-29",
+            "days": 2,
+            "count": 3,
+            "members": [
+              "USW00014732",
+              "USW00094728",
+              "USW00094789"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26",
+              "USW00094789.PRCP.2024-02-28"
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "element": "PRCP",
+        "start": "2024-02-26",
+        "end": "2024-02-29",
+        "days": 4,
+        "min_stations": 2,
+        "min_days": 1,
+        "station_removals": [
+          {
+            "removed": "USW00014732",
+            "outcome": "split",
+            "quorum_days": 3,
+            "reported_days": 3,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-26",
+                "days": 1,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "observed_break",
+                "duration_kind": "exact"
+              },
+              {
+                "start": "2024-02-28",
+                "end": "2024-02-29",
+                "days": 2,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          },
+          {
+            "removed": "USW00094728",
+            "outcome": "split",
+            "quorum_days": 3,
+            "reported_days": 3,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-26",
+                "days": 1,
+                "reportable": true,
+                "left_boundary": "unknown_coverage",
+                "right_boundary": "observed_break",
+                "duration_kind": "lower_bound"
+              },
+              {
+                "start": "2024-02-28",
+                "end": "2024-02-29",
+                "days": 2,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          },
+          {
+            "removed": "USW00094789",
+            "outcome": "unchanged",
+            "quorum_days": 4,
+            "reported_days": 4,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-29",
+                "days": 4,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "min_days": 2,
+      "parent": {
+        "element": "PRCP",
+        "start": "2024-02-26",
+        "end": "2024-02-29",
+        "days": 4,
+        "duration_kind": "lower_bound",
+        "left_boundary": "unknown_coverage",
+        "right_boundary": "window_edge",
+        "segments": [
+          {
+            "start": "2024-02-26",
+            "end": "2024-02-26",
+            "days": 1,
+            "count": 3,
+            "members": [
+              "USW00014732",
+              "USW00094728",
+              "USW00094789"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26",
+              "USW00094789.PRCP.2024-02-26"
+            ]
+          },
+          {
+            "start": "2024-02-27",
+            "end": "2024-02-27",
+            "days": 1,
+            "count": 2,
+            "members": [
+              "USW00014732",
+              "USW00094728"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26"
+            ]
+          },
+          {
+            "start": "2024-02-28",
+            "end": "2024-02-29",
+            "days": 2,
+            "count": 3,
+            "members": [
+              "USW00014732",
+              "USW00094728",
+              "USW00094789"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26",
+              "USW00094789.PRCP.2024-02-28"
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "element": "PRCP",
+        "start": "2024-02-26",
+        "end": "2024-02-29",
+        "days": 4,
+        "min_stations": 2,
+        "min_days": 2,
+        "station_removals": [
+          {
+            "removed": "USW00014732",
+            "outcome": "shortened",
+            "quorum_days": 3,
+            "reported_days": 2,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-26",
+                "days": 1,
+                "reportable": false,
+                "left_boundary": "observed_break",
+                "right_boundary": "observed_break",
+                "duration_kind": "exact"
+              },
+              {
+                "start": "2024-02-28",
+                "end": "2024-02-29",
+                "days": 2,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          },
+          {
+            "removed": "USW00094728",
+            "outcome": "shortened",
+            "quorum_days": 3,
+            "reported_days": 2,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-26",
+                "days": 1,
+                "reportable": false,
+                "left_boundary": "unknown_coverage",
+                "right_boundary": "observed_break",
+                "duration_kind": "lower_bound"
+              },
+              {
+                "start": "2024-02-28",
+                "end": "2024-02-29",
+                "days": 2,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          },
+          {
+            "removed": "USW00094789",
+            "outcome": "unchanged",
+            "quorum_days": 4,
+            "reported_days": 4,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-29",
+                "days": 4,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "min_days": 3,
+      "parent": {
+        "element": "PRCP",
+        "start": "2024-02-26",
+        "end": "2024-02-29",
+        "days": 4,
+        "duration_kind": "lower_bound",
+        "left_boundary": "unknown_coverage",
+        "right_boundary": "window_edge",
+        "segments": [
+          {
+            "start": "2024-02-26",
+            "end": "2024-02-26",
+            "days": 1,
+            "count": 3,
+            "members": [
+              "USW00014732",
+              "USW00094728",
+              "USW00094789"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26",
+              "USW00094789.PRCP.2024-02-26"
+            ]
+          },
+          {
+            "start": "2024-02-27",
+            "end": "2024-02-27",
+            "days": 1,
+            "count": 2,
+            "members": [
+              "USW00014732",
+              "USW00094728"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26"
+            ]
+          },
+          {
+            "start": "2024-02-28",
+            "end": "2024-02-29",
+            "days": 2,
+            "count": 3,
+            "members": [
+              "USW00014732",
+              "USW00094728",
+              "USW00094789"
+            ],
+            "gap_ids": [
+              "USW00014732.PRCP.2024-02-25",
+              "USW00094728.PRCP.2024-02-26",
+              "USW00094789.PRCP.2024-02-28"
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "element": "PRCP",
+        "start": "2024-02-26",
+        "end": "2024-02-29",
+        "days": 4,
+        "min_stations": 2,
+        "min_days": 3,
+        "station_removals": [
+          {
+            "removed": "USW00014732",
+            "outcome": "disappeared",
+            "quorum_days": 3,
+            "reported_days": 0,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-26",
+                "days": 1,
+                "reportable": false,
+                "left_boundary": "observed_break",
+                "right_boundary": "observed_break",
+                "duration_kind": "exact"
+              },
+              {
+                "start": "2024-02-28",
+                "end": "2024-02-29",
+                "days": 2,
+                "reportable": false,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          },
+          {
+            "removed": "USW00094728",
+            "outcome": "disappeared",
+            "quorum_days": 3,
+            "reported_days": 0,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-26",
+                "days": 1,
+                "reportable": false,
+                "left_boundary": "unknown_coverage",
+                "right_boundary": "observed_break",
+                "duration_kind": "lower_bound"
+              },
+              {
+                "start": "2024-02-28",
+                "end": "2024-02-29",
+                "days": 2,
+                "reportable": false,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          },
+          {
+            "removed": "USW00094789",
+            "outcome": "unchanged",
+            "quorum_days": 4,
+            "reported_days": 4,
+            "fragments": [
+              {
+                "start": "2024-02-26",
+                "end": "2024-02-29",
+                "days": 4,
+                "reportable": true,
+                "left_boundary": "observed_break",
+                "right_boundary": "window_edge",
+                "duration_kind": "lower_bound"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

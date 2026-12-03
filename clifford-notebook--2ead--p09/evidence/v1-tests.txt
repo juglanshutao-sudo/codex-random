@@ -1,0 +1,14 @@
+test_bell_replay (tests.test_cli.UserJourney.test_bell_replay) ... ok
+test_header_only_and_little_endian (tests.test_cli.UserJourney.test_header_only_and_little_endian) ... ok
+test_input_errors (tests.test_cli.UserJourney.test_input_errors) ... ok
+test_no_tree_expansion (tests.test_cli.UserJourney.test_no_tree_expansion) ... ok
+test_all_branches_and_generators (tests.test_oracle.Oracle.test_all_branches_and_generators) ... statevector audit (seed 902891): {'circuits': 100, 'leaves': 438, 'step_checks': 10908}
+ok
+test_bell (tests.test_pauli.SignChecks.test_bell) ... ok
+test_full_pauli_products_on_basis (tests.test_pauli.SignChecks.test_full_pauli_products_on_basis) ... ok
+test_single_qubit_conjugation (tests.test_pauli.SignChecks.test_single_qubit_conjugation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.682s
+
+OK

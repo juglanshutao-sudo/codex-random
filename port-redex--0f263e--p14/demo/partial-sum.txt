@@ -1,0 +1,12 @@
+frame 1/5 | running | 13 nodes | 0 wire circles
+  @a: 1 S, pending at g1_1:1
+  @b: 0 S, pending at badd:1
+  probe @a <-> g1_0:0
+    port 0 <-> @a
+    port 1 <-> g1_1:1
+next: g1_1 >< axs1 by Add/S
+  bindings: L=g1_1, R=axs1, new=g2_0, op=g2_1
+  wire: axz:0 --context--> axs1:1 --rule--> g2_1:0
+  wire: ays0:0 --context--> g1_1:2 --rule--> g2_1:2
+  wire: g1_0:1 --context--> g1_1:1 --rule--> g2_0:0
+  wire: g2_0:1 --rule--> g2_1:1

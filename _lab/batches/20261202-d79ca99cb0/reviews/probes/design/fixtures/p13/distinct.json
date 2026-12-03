@@ -1,0 +1,29 @@
+{
+  "format": "fork-normal/1",
+  "rules_sha256": "f072582fabc33884106d3df775c20dbb4dbddb9506a71bd8b002e67ffb6c0017",
+  "bounds": {
+    "depth": 0,
+    "states": 1
+  },
+  "forks": [
+    {
+      "overlap": {
+        "outer": "left",
+        "inner": "right",
+        "position": [],
+        "mgu": {},
+        "peak": "bell",
+        "left": "bronze",
+        "right": "gold"
+      },
+      "result": {
+        "status": "distinct-normal-forms",
+        "paths": [
+          [],
+          []
+        ]
+      }
+    }
+  ],
+  "verdict": "nonconfluent"
+}

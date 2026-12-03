@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P09",
+  "title": "回环渡口 · Loop Harbour",
+  "category": "B",
+  "core_mechanism": "有向环路逐点追踪、单子阻挡、可切换的合法吃子路线与逐手复盘",
+  "keywords": [
+    "Surakarta",
+    "桌游",
+    "有向轨道",
+    "残局",
+    "复盘"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V3",
+  "run": "python3 -m http.server 7109 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P09/README.md",
+  "audience": "棋手通过原创残局学习 Surakarta",
+  "main_user_action": "预览沿弧路线，完成对局、复盘和关键残局",
+  "inputs_outputs": "棋位与着法 → 合法路线、棋局与回放",
+  "path": "loop-harbour--f76466f912--p09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "delivery_summary": "沿轨道逐段读懂吃子，再用残局、双人或人机对局验证；导出的整盘可跨浏览器重放。",
+  "limits": "采用单子捕获规则变体；对手用于练习，触屏经过浏览器仿真。",
+  "reviewed_tree": "60a18059f7c9380f6d782f547e4cba22a0da4cdf",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_methods",
+      "report": "reviews/P09/methods/review.md"
+    }
+  ],
+  "verified_code_commit": "b4b2fa4afb72945634e20c36c201a44694f6b5dd"
+}

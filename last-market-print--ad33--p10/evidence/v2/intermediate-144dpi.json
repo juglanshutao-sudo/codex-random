@@ -1,0 +1,25 @@
+{
+  "released_verification": {
+    "exit": 2,
+    "stdout": "",
+    "stderr": "print: visible PDF page differs from final print"
+  },
+  "ink_silhouette_xor_vs_pull_1": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "mini_render": {
+    "exit": 0,
+    "stdout": "{\"visible_pdf_dpi\": 144, \"size\": [960, 600], \"proof_count\": 4, \"cumulative_count\": 4, \"cut_comparisons\": 3, \"register_xy\": [[12, 13], [947, 13], [12, 585], [947, 585]], \"print_ppi\": 100.0, \"states\": [{\"stage\": 1, \"remaining_pixels\": 377044, \"newly_removed_pixels\": 198956, \"restored_pixels\": 0, \"registration_points\": 4}, {\"stage\": 2, \"remaining_pixels\": 251953, \"newly_removed_pixels\": 125091, \"restored_pixels\": 0, \"registration_points\": 4, \"sample_xy\": [29, 300], \"preserved_rgb\": [229, 168, 67]}, {\"stage\": 3, \"remaining_pixels\": 163796, \"newly_removed_pixels\": 88157, \"restored_pixels\": 0, \"registration_points\": 4, \"sample_xy\": [99, 300], \"preserved_rgb\": [197, 70, 50]}, {\"stage\": 4, \"remaining_pixels\": 79538, \"newly_removed_pixels\": 84258, \"restored_pixels\": 0, \"registration_points\": 4, \"sample_xy\": [129, 300], \"preserved_rgb\": [126, 72, 54]}]}",
+    "stderr": ""
+  },
+  "mini_visible_gray_levels_before": 190,
+  "mini_visible_gray_levels_after_white_overlay": 1,
+  "mini_verify_after_overlay": {
+    "exit": 2,
+    "stdout": "",
+    "stderr": "print: visible PDF page differs from final print"
+  }
+}

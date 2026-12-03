@@ -1,0 +1,489 @@
+{
+  "old_script": "before.sieve",
+  "new_script": "after.sieve",
+  "total": 7,
+  "changed": [
+    "01-folded.eml",
+    "02-repeated.eml"
+  ],
+  "messages": [
+    {
+      "file": "01-folded.eml",
+      "changed": true,
+      "old": {
+        "folders": [
+          "Weekly"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": true,
+            "witness": {
+              "header": "Subject",
+              "occurrence": 1,
+              "key": "weekly digest"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 4,
+            "folder": "Weekly"
+          }
+        ],
+        "stop_line": null
+      },
+      "new": {
+        "folders": [
+          "Print"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": true,
+            "witness": {
+              "header": "X-Team",
+              "occurrence": 1,
+              "key": "print"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 4,
+            "folder": "Print"
+          }
+        ],
+        "stop_line": null
+      }
+    },
+    {
+      "file": "02-repeated.eml",
+      "changed": true,
+      "old": {
+        "folders": [
+          "Weekly"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": true,
+            "witness": {
+              "header": "Subject",
+              "occurrence": 1,
+              "key": "weekly digest"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 4,
+            "folder": "Weekly"
+          }
+        ],
+        "stop_line": null
+      },
+      "new": {
+        "folders": [
+          "Print"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": true,
+            "witness": {
+              "header": "X-Team",
+              "occurrence": 2,
+              "key": "print"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 4,
+            "folder": "Print"
+          }
+        ],
+        "stop_line": null
+      }
+    },
+    {
+      "file": "03-weekly.eml",
+      "changed": false,
+      "old": {
+        "folders": [
+          "Weekly"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": true,
+            "witness": {
+              "header": "Subject",
+              "occurrence": 1,
+              "key": "weekly digest"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 4,
+            "folder": "Weekly"
+          }
+        ],
+        "stop_line": null
+      },
+      "new": {
+        "folders": [
+          "Weekly"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": true,
+            "witness": {
+              "header": "Subject",
+              "occurrence": 1,
+              "key": "weekly digest"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 6,
+            "folder": "Weekly"
+          }
+        ],
+        "stop_line": null
+      }
+    },
+    {
+      "file": "04-print.eml",
+      "changed": false,
+      "old": {
+        "folders": [
+          "Print"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": true,
+            "witness": {
+              "header": "X-Desk",
+              "occurrence": 1,
+              "key": "print"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 6,
+            "folder": "Print"
+          }
+        ],
+        "stop_line": null
+      },
+      "new": {
+        "folders": [
+          "Print"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": true,
+            "witness": {
+              "header": "X-Desk",
+              "occurrence": 1,
+              "key": "print"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 4,
+            "folder": "Print"
+          }
+        ],
+        "stop_line": null
+      }
+    },
+    {
+      "file": "05-hold.eml",
+      "changed": false,
+      "old": {
+        "folders": [
+          "INBOX"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 7,
+            "branch": "elsif",
+            "taken": true,
+            "witness": {
+              "header": "X-Hold",
+              "occurrence": 1,
+              "key": ""
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "keep",
+            "line": 8,
+            "folder": "INBOX"
+          }
+        ],
+        "stop_line": 9
+      },
+      "new": {
+        "folders": [
+          "INBOX"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 7,
+            "branch": "elsif",
+            "taken": true,
+            "witness": {
+              "header": "X-Hold",
+              "occurrence": 1,
+              "key": ""
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "keep",
+            "line": 8,
+            "folder": "INBOX"
+          }
+        ],
+        "stop_line": 9
+      }
+    },
+    {
+      "file": "06-body.eml",
+      "changed": false,
+      "old": {
+        "folders": [
+          "INBOX"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 7,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 10,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          }
+        ],
+        "actions": [
+          {
+            "kind": "implicit keep",
+            "line": null,
+            "folder": "INBOX"
+          }
+        ],
+        "stop_line": null
+      },
+      "new": {
+        "folders": [
+          "INBOX"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 7,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 10,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          }
+        ],
+        "actions": [
+          {
+            "kind": "implicit keep",
+            "line": null,
+            "folder": "INBOX"
+          }
+        ],
+        "stop_line": null
+      }
+    },
+    {
+      "file": "07-cpython.eml",
+      "changed": false,
+      "old": {
+        "folders": [
+          "Receipts"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 7,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 10,
+            "branch": "elsif",
+            "taken": true,
+            "witness": {
+              "header": "Received",
+              "occurrence": 1,
+              "key": "27CEAD38CC"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 11,
+            "folder": "Receipts"
+          }
+        ],
+        "stop_line": null
+      },
+      "new": {
+        "folders": [
+          "Receipts"
+        ],
+        "branches": [
+          {
+            "line": 3,
+            "branch": "if",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 5,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 7,
+            "branch": "elsif",
+            "taken": false,
+            "witness": null
+          },
+          {
+            "line": 10,
+            "branch": "elsif",
+            "taken": true,
+            "witness": {
+              "header": "Received",
+              "occurrence": 1,
+              "key": "27CEAD38CC"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "kind": "fileinto",
+            "line": 11,
+            "folder": "Receipts"
+          }
+        ],
+        "stop_line": null
+      }
+    }
+  ]
+}

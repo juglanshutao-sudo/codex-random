@@ -1,0 +1,52 @@
+{
+  "identical_first_complete_reports": {
+    "0.40-census-1": true,
+    "0.40-census-5": true,
+    "0.005-census-1": true,
+    "0.005-census-5": true,
+    "0.04-half_sample-1": true,
+    "0.04-half_sample-5": true
+  },
+  "outcome_counts": {
+    "census gap=1 residual": {
+      "correct": 4,
+      "wrong": 0,
+      "unresolved": 0
+    },
+    "census gap=1 first_whipple": {
+      "correct": 1,
+      "wrong": 1,
+      "unresolved": 2
+    },
+    "census gap=5 residual": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 4
+    },
+    "census gap=5 first_whipple": {
+      "correct": 1,
+      "wrong": 1,
+      "unresolved": 2
+    },
+    "half_sample gap=1 residual": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 8
+    },
+    "half_sample gap=1 first_whipple": {
+      "correct": 4,
+      "wrong": 4,
+      "unresolved": 0
+    },
+    "half_sample gap=5 residual": {
+      "correct": 0,
+      "wrong": 0,
+      "unresolved": 8
+    },
+    "half_sample gap=5 first_whipple": {
+      "correct": 4,
+      "wrong": 4,
+      "unresolved": 0
+    }
+  }
+}

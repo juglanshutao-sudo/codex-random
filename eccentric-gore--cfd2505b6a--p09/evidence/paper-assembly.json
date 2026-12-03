@@ -1,0 +1,32 @@
+{
+  "real_pdfs": [
+    {
+      "file": "examples/flush-a4.pdf",
+      "job": "EG-81C9E335-CC534BD3",
+      "pages": 8,
+      "paper_vertices": 50,
+      "paper_triangle_edges": 144,
+      "rim_segments_fully_covered": 48,
+      "max_edge_error_mm": 0.001839,
+      "max_join_error_mm": 0.0,
+      "max_scale_error_mm": 0.0026,
+      "minimum_ink_margin_mm": 9.878
+    },
+    {
+      "file": "evidence/quarter-turn-a4.pdf",
+      "job": "EG-75039A4E-4590D0DC",
+      "pages": 8,
+      "paper_vertices": 42,
+      "paper_triangle_edges": 120,
+      "rim_segments_fully_covered": 40,
+      "max_edge_error_mm": 0.000863,
+      "max_join_error_mm": 0.0,
+      "max_scale_error_mm": 0.0026,
+      "minimum_ink_margin_mm": 9.878
+    }
+  ],
+  "negative_print_driver_fit": {
+    "scale": 0.98,
+    "rejected": true
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "batch_id": "20261202-0f263ef70aef",
+  "code_snapshot": "5cb6e19d75480c00caab59101d28547649f14aa8",
+  "project_count": 16,
+  "ready_for_integration": 16,
+  "projects": [
+    {
+      "slot": "P01",
+      "directory": "pulsehold--0f263e--p01",
+      "project_id": "20261202-0f263ef70aef-P01",
+      "title": "末班接驳等候窗",
+      "owner": "/root/p01",
+      "category": "F",
+      "exploration": true,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "0e65ac4701a325e523aa4ee26aa2010aef65e926",
+      "v3_commits": [
+        "bb98dfe46421fd9ad6f5591661f8f79d1ce12a74"
+      ],
+      "tracked_files": 51,
+      "run": "python -B pulsehold.py study --out run",
+      "demo": "evidence/drift-frontier.png",
+      "independent_approvals": [
+        {
+          "reviewer": "research_context",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_context.md"
+        },
+        {
+          "reviewer": "research_method",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_method.md"
+        },
+        {
+          "reviewer": "research_reproduce",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_reproduce.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P02",
+      "directory": "comma-return--0f263e--p02",
+      "project_id": "20261202-0f263ef70aef-P02",
+      "title": "逗差归航",
+      "owner": "/root/p02",
+      "category": "F",
+      "exploration": true,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "20d10de976870a978942a92bf0c533565b5c7d85",
+      "v3_commits": [
+        "41527fa8c812dc28041c38d98128dc8f4e9e1b7a"
+      ],
+      "tracked_files": 45,
+      "run": "python -B compass.py solve examples/pump.json --budget 8 --mode adaptive",
+      "demo": "evidence/frontier.png",
+      "independent_approvals": [
+        {
+          "reviewer": "research_context",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_context.md"
+        },
+        {
+          "reviewer": "research_method",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_method.md"
+        },
+        {
+          "reviewer": "research_reproduce",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_reproduce.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P03",
+      "directory": "second-choice--0f263e--p03",
+      "project_id": "20261202-0f263ef70aef-P03",
+      "title": "缺货后的第二选择",
+      "owner": "/root/p03",
+      "category": "F",
+      "exploration": true,
+      "documented_demand": false,
+      "version": "V4",
+      "tree": "3951f9cd16dbd91274005bf31997d036edac325e",
+      "v3_commits": [
+        "41527fa8c812dc28041c38d98128dc8f4e9e1b7a"
+      ],
+      "tracked_files": 58,
+      "run": "python3 -B study.py fit examples/sales.csv",
+      "demo": "evidence/v3/service-cost.png",
+      "independent_approvals": [
+        {
+          "reviewer": "research_context",
+          "source": "ca5f84664b228a3a2f355355abe0e7e0be8d2bf2",
+          "file": "reviews/final-research_context.md"
+        },
+        {
+          "reviewer": "research_method",
+          "source": "ca5f84664b228a3a2f355355abe0e7e0be8d2bf2",
+          "file": "reviews/final-research_method.md"
+        },
+        {
+          "reviewer": "research_reproduce",
+          "source": "ca5f84664b228a3a2f355355abe0e7e0be8d2bf2",
+          "file": "reviews/final-research_reproduce.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P04",
+      "directory": "halftone-strip-state--0f263e--p04",
+      "project_id": "20261202-0f263ef70aef-P04",
+      "title": "分条印刷的误差记忆",
+      "owner": "/root/p04",
+      "category": "F",
+      "exploration": true,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "d6231802033ce5b4426fb78210b54f533cf96dab",
+      "v3_commits": [
+        "4c0c6467b4ec9f224993cef62df28582e9a6044a"
+      ],
+      "tracked_files": 59,
+      "run": "python strip_lab.py study --out my-study",
+      "demo": "evidence/study/plate.png",
+      "independent_approvals": [
+        {
+          "reviewer": "research_context",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_context.md"
+        },
+        {
+          "reviewer": "research_method",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_method.md"
+        },
+        {
+          "reviewer": "research_reproduce",
+          "source": "4c0c6467b4ec9f224993cef62df28582e9a6044a",
+          "file": "reviews/final-research_reproduce.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P05",
+      "directory": "harvest-turnback--0f263e--p05",
+      "project_id": "20261202-0f263ef70aef-P05",
+      "title": "收割中断回执 · Harvest Turnback",
+      "owner": "/root/p05",
+      "category": "C",
+      "exploration": false,
+      "documented_demand": true,
+      "version": "4.0",
+      "tree": "b67c846178f9b48974d97054dafd4a1b6d38058e",
+      "v3_commits": [
+        "b08e6de37516dc1474969742df7a06cf7326444f"
+      ],
+      "tracked_files": 55,
+      "run": "python3 turnback.py demo/interruption/completed.json --as-of 2026-09-09T10:13:00Z --next-until 2026-09-06",
+      "demo": "demo/interruption/receipt.json",
+      "independent_approvals": [
+        {
+          "reviewer": "p07",
+          "source": "41a396966a8e4767074de238a0678962b852d5ee",
+          "file": "reviews/final-p07.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P06",
+      "directory": "placement-proof--0f263e--p06",
+      "project_id": "20261202-0f263ef70aef-P06",
+      "title": "贴装坐标会签 · Placement Proof",
+      "owner": "/root/p06",
+      "category": "C",
+      "exploration": false,
+      "documented_demand": true,
+      "version": "V3",
+      "tree": "e30c2d6961a3d107eb5d861260609f7b5c696de4",
+      "v3_commits": [
+        "8c176af7e5f0d3770267ad51d46d0e1ae6144a61"
+      ],
+      "tracked_files": 46,
+      "run": "python placement.py fixtures/duplex/cad.csv fixtures/duplex/cpl.csv fixtures/duplex/profile.json --out my-duplex",
+      "demo": "evidence/v3-duplex/overlay.svg",
+      "independent_approvals": [
+        {
+          "reviewer": "p08",
+          "source": "8c176af7e5f0d3770267ad51d46d0e1ae6144a61",
+          "file": "reviews/final-p08.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P07",
+      "directory": "silicon-zero--0f263e--p07",
+      "project_id": "20261202-0f263ef70aef-P07",
+      "title": "硅标峰位复核",
+      "owner": "/root/p07",
+      "category": "C",
+      "exploration": false,
+      "documented_demand": true,
+      "version": "V3",
+      "tree": "b5ed877fa6bb9ac4ee702ba6a5f1cfdb8d6a90de",
+      "v3_commits": [
+        "1c42ba0ee82b985f91357c71bc625c695b3eaeec"
+      ],
+      "tracked_files": 52,
+      "run": "python silicon_zero.py examples/640f.json examples/640f_observed.csv --out run-measured",
+      "demo": "demo/README.md",
+      "independent_approvals": [
+        {
+          "reviewer": "p05",
+          "source": "1c42ba0ee82b985f91357c71bc625c695b3eaeec",
+          "file": "reviews/final-p05.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P08",
+      "directory": "flow-cup--0f263e--p08",
+      "project_id": "20261202-0f263ef70aef-P08",
+      "title": "土样液塑限复核 · Flow Cup",
+      "owner": "/root/p08",
+      "category": "C",
+      "exploration": false,
+      "documented_demand": true,
+      "version": "V3",
+      "tree": "45d0a96928fdaacc074bd22a4e8a500e273e3b45",
+      "v3_commits": [
+        "9c1d6babfb3c9f2b01bbe3f6c603918b1aff104f"
+      ],
+      "tracked_files": 54,
+      "run": "python3 -B flow.py examples/fhwa.csv out-fhwa",
+      "demo": "evidence/v3/reversal/curve-001.svg",
+      "independent_approvals": [
+        {
+          "reviewer": "p06",
+          "source": "9c1d6babfb3c9f2b01bbe3f6c603918b1aff104f",
+          "file": "reviews/final-p06.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P09",
+      "directory": "understory-columns--0f263e--p09",
+      "project_id": "20261202-0f263ef70aef-P09",
+      "title": "底片翻身 · Understory Columns",
+      "owner": "/root/p09",
+      "category": "B",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "ddbc8ebc688b6e84aed43555829cb3a696a67456",
+      "v3_commits": [
+        "1ff53772e4554ea126068cfee0d448f6f6837c75"
+      ],
+      "tracked_files": 69,
+      "run": "python -m http.server 8080 --bind 127.0.0.1",
+      "demo": "docs/demo.md",
+      "independent_approvals": [
+        {
+          "reviewer": "p10",
+          "source": "1ff53772e4554ea126068cfee0d448f6f6837c75",
+          "file": "reviews/final-p10.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P10",
+      "directory": "inside-the-letter--0f263e--p10",
+      "project_id": "20261202-0f263ef70aef-P10",
+      "title": "字中的器物 · Inside the Letter",
+      "owner": "/root/p10",
+      "category": "D",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "98e172ed8bc86cda7a59b405ad3b6cbd13069d82",
+      "v3_commits": [
+        "1c42ba0ee82b985f91357c71bc625c695b3eaeec"
+      ],
+      "tracked_files": 48,
+      "run": "python -m http.server 8010 --bind 127.0.0.1",
+      "demo": "index.html",
+      "independent_approvals": [
+        {
+          "reviewer": "p09",
+          "source": "1c42ba0ee82b985f91357c71bc625c695b3eaeec",
+          "file": "reviews/final-p09.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P11",
+      "directory": "third-shift-discs--0f263e--p11",
+      "project_id": "20261202-0f263ef70aef-P11",
+      "title": "夜班第三圈 · The Third Shift",
+      "owner": "/root/p11",
+      "category": "A",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "43a0362c7326db60e5e125724be9df08f9a49672",
+      "v3_commits": [
+        "3008988502fffeba899c44cf111c74ed6ea019d3"
+      ],
+      "tracked_files": 38,
+      "run": "python -m http.server 8111 --bind 127.0.0.1",
+      "demo": "index.html",
+      "independent_approvals": [
+        {
+          "reviewer": "p12",
+          "source": "3008988502fffeba899c44cf111c74ed6ea019d3",
+          "file": "reviews/final-p12.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P12",
+      "directory": "last-ladder-porter--0f263e--p12",
+      "project_id": "20261202-0f263ef70aef-P12",
+      "title": "梯脚末班 · Last Ladder Porter",
+      "owner": "/root/p12",
+      "category": "B",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "1f6eecb23f0930aeeae93dd10bef5b2c68bc0068",
+      "v3_commits": [
+        "64663e06a10d8c68170fb633f2040ef9d0da5aaa"
+      ],
+      "tracked_files": 41,
+      "run": "python3 -m http.server 8122 --bind 127.0.0.1",
+      "demo": "evidence/v3-desktop.png",
+      "independent_approvals": [
+        {
+          "reviewer": "p11",
+          "source": "64663e06a10d8c68170fb633f2040ef9d0da5aaa",
+          "file": "reviews/final-p11.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P13",
+      "directory": "buffer-litmus--0f263e--p13",
+      "project_id": "20261202-0f263ef70aef-P13",
+      "title": "写缓冲显微镜",
+      "owner": "/root/p13",
+      "category": "G",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "ba925a567a6905a9872966f78d2b7849391486c0",
+      "v3_commits": [
+        "a22a19d73fe1390ea43c3dece42fc13641a84584"
+      ],
+      "tracked_files": 42,
+      "run": "python litmus.py compare examples/sb.json",
+      "demo": "demo/fences.json",
+      "independent_approvals": [
+        {
+          "reviewer": "p14",
+          "source": "a22a19d73fe1390ea43c3dece42fc13641a84584",
+          "file": "reviews/final-p14.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P14",
+      "directory": "port-redex--0f263e--p14",
+      "project_id": "20261202-0f263ef70aef-P14",
+      "title": "双端口算术台",
+      "owner": "/root/p14",
+      "category": "G",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "bec97cee598dbef75a6569ff0df824646d15beab",
+      "v3_commits": [
+        "41a6c0d443e3fddfbcadb8754df21a60daad581f"
+      ],
+      "tracked_files": 38,
+      "run": "python3 port_redex.py demo/two-sums.json",
+      "demo": "demo/circle-before.txt",
+      "independent_approvals": [
+        {
+          "reviewer": "p13",
+          "source": "41a6c0d443e3fddfbcadb8754df21a60daad581f",
+          "file": "reviews/final-p13.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P15",
+      "directory": "dictionary-trail--0f263e--p15",
+      "project_id": "20261202-0f263ef70aef-P15",
+      "title": "字典求解轨迹",
+      "owner": "/root/p15",
+      "category": "G",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "0c0f34733b87306dce634938c0f33022ee589359",
+      "v3_commits": [
+        "40c77f2f7ca2f78cb38dbba47872e325a5535ae5"
+      ],
+      "tracked_files": 48,
+      "run": "python3 trail.py solve examples/nested.json",
+      "demo": "demo/explain-overlap.txt",
+      "independent_approvals": [
+        {
+          "reviewer": "p16",
+          "source": "40c77f2f7ca2f78cb38dbba47872e325a5535ae5",
+          "file": "reviews/final-p16.md"
+        }
+      ],
+      "ready_for_integration": true
+    },
+    {
+      "slot": "P16",
+      "directory": "crumb-parity--0f263e--p16",
+      "project_id": "20261202-0f263ef70aef-P16",
+      "title": "分糕见证册",
+      "owner": "/root/p16",
+      "category": "F",
+      "exploration": false,
+      "documented_demand": false,
+      "version": "V3",
+      "tree": "e71cfc6ab7ebbee1f7e93cf958dbbf4886b4f6f8",
+      "v3_commits": [
+        "6f300c0c5ffdf61ceb587eb6f0a73728195a96d8"
+      ],
+      "tracked_files": 37,
+      "run": "python3 cake.py replay examples/workshop.json examples/workshop.cert.json",
+      "demo": "evidence/workshop.txt",
+      "independent_approvals": [
+        {
+          "reviewer": "p15",
+          "source": "6f300c0c5ffdf61ceb587eb6f0a73728195a96d8",
+          "file": "reviews/final-p15.md"
+        }
+      ],
+      "ready_for_integration": true
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Product>
+    <RecordReference>OUTLET-RESTRICTION</RecordReference>
+    <PublishingDetail>
+      <SalesRights>
+        <SalesRightsType>01</SalesRightsType>
+        <Territory>
+          <CountriesIncluded>GB IE</CountriesIncluded>
+        </Territory>
+        <SalesRestriction>
+          <SalesRestrictionType>04</SalesRestrictionType>
+        </SalesRestriction>
+      </SalesRights>
+      <ROWSalesRightsType>00</ROWSalesRightsType>
+    </PublishingDetail>
+  </Product>
+</ONIXMessage>

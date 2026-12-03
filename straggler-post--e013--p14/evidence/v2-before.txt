@@ -1,0 +1,9 @@
+op 0 True {'p': 14} [None]
+r 0 True {'p': 9} [None]
+p 0 True {'p': 9} [None]
+valid 0 True {'p': 9} [None]
+third 2 输入或调度错误：message is not in flight: +x
+first 2 输入或调度错误：message is not in flight: -x
+budget-script 2 输入或调度错误：step limit 1 reached
+budget-drain 2 输入或调度错误：step limit 1 reached
+anti-first 0 True {'desk': 17, 'clearing': 17, 'ledger': 17} [6, None]

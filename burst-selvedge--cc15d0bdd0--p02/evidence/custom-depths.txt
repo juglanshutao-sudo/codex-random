@@ -1,0 +1,11 @@
+Frame: 48 wire bits. Enumerated trials: 2352
+Depth  Guaranteed prefix   First failure (width, start)
+    2                  2   (3, 0)
+    3                  3   (4, 0)
+
+First increase in bad delivery for each adjacent selected depth pair
+2 -> 3 at width 9
+    D=2 recovered=0/40 rejected=28/40 bad=12/40 bad_given_delivered=12/12
+    D=3 recovered=0/40 rejected=8/40 bad=32/40 bad_given_delivered=32/32
+    new bad=24; first witness: start=0 R->M
+    avoided bad=4; first witness: start=17 X->R

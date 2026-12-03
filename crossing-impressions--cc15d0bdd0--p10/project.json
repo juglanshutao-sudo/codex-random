@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P10",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "title": "交错印痕",
+  "category": "A",
+  "project_path": "crossing-impressions--cc15d0bdd0--p10",
+  "purpose": "观看者移动扫线并留下几何线束的套印记录",
+  "main_user_action": "输入线束及印色，逐步扫描交点，保存再打开作品和多版印样",
+  "core_mechanism": "由线段交点事件置换垂直次序，按相邻线带成形并在跨越点交换印色，记录空间累积",
+  "distinct_from_related_projects": "slit-ballet与slit-almanac做时间切片，本作基于静止线段族的空间交叉事件",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P10/",
+  "run": "python -m http.server 8010 --bind 127.0.0.1",
+  "demo": "index.html",
+  "reviewed_commit": "fc6c51c964de7c19dc82d13daf8f32349590101c",
+  "reviewers": [
+    "p05"
+  ],
+  "result": "同一扫线上的多个交点可逐个辨认；可用滑杆比较两张旧印样，逐色借墨制作第三张，再导出纯净的合印和单墨版。",
+  "preview_asset": "evidence/v3/compare-desktop.png"
+}

@@ -1,0 +1,46 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P09",
+  "slot": "P09",
+  "writer": "/root/p09",
+  "path": "ambiguous-rim--aab35e--p09",
+  "category": "A",
+  "selection": {
+    "slug": "ambiguous-rim",
+    "title": "《候潮杯》双视口缘纸雕",
+    "priority": "首选",
+    "audience": "纸艺作者、可打印数学艺术收藏者",
+    "experience": "沿展开图剪下纸带，依编号粘成三件独立的桌面小雕塑。从印在底座的眼位看杯口，窗口里浮出原创的潮池；绕到底座另一面，从杯缘中认出同一地点的叶舟。并排三件组成涨潮、满潮、退潮的小景。",
+    "input": "三对原创、共享横向定义域的上下单调分支轮廓，纸厚、目标视角、拼缝位置及最大纸幅。",
+    "output": "三件各可独立装配的 SVG/PDF 纸样、带 50mm 校准尺和观测位的装配页、两面视图和角度偏差图、展开后再折回的网格。",
+    "mechanism": "沿共同横坐标配对两投影的上下分支，反解每个口缘点的深度与高度。竖直母线形成可展开侧壁，按水平截线弧长展开；基座的视角标识和角度容差决定哪些轮廓能入选作品。",
+    "hard_parts": [
+      "给上下边界配对时同时保证闭合、侧壁不自交且地面以上可切割。",
+      "画出读者认得的两种图形，在镜像坐标、折面精度和普通打印误差下仍能辨形。"
+    ],
+    "uncertainty": "软件渲染能验证投影但不能替代纸样受潮弯曲、拼缝和双眼视差的实物体验。",
+    "validation": "用独立正交投影器核对两侧轮廓和视位反转；重卷展开图核对底边角点与周长，用有限距离透视渲染做眼位偏移扫描；有打印条件再记录实物观测。",
+    "spike": "离线用 144 点非对称上下弧验证双视反解，归一化最大重投影误差 2.23e-16，闭环截线长度 5.4523。此算例只测投影与闭合，不涵盖纸样识别。",
+    "conditions": "NumPy、Inkscape、Poppler 可生成打印件和投影样张；观看可用双视位，镜子可选。实物需要打印纸、剪刀和胶。",
+    "value": "使两张图同时成为同一张纸的空间口缘，读者可从制作、观看两种角度检验几何。",
+    "history": "mirror-annulus 借圆柱镜把一张平面彩印还原；shadow-foundry 由三向轮廓雕刻体素外壳。本题求一条空间口缘再展开侧壁，成品在两侧直接观察。",
+    "references": [
+      {
+        "name": "杉原厚吉 Ambiguous Cylinders 作品集",
+        "url": "https://www.isc.meiji.ac.jp/~kokichis/ambiguousc/ambiguouscylindere.html",
+        "distinction": "展示酒杯与瓶、满月与星及有实物纸样的车库屋顶。新作原创三段潮池组雕并标定每对轮廓的可观看范围。"
+      },
+      {
+        "name": "Anomalous Mirror Reflections Created by Symmetries",
+        "url": "https://www.jstage.jst.go.jp/article/ipsjjip/33/0/33_974/_article/-char/en",
+        "distinction": "把对称性组织成镜反射错觉和纸工艺。新作输出可从相反方位直视的作品系列与纸张误差校样。"
+      },
+      {
+        "name": "Reflexively-Fused Cylinders",
+        "url": "https://www.mdpi.com/2073-8994/10/7/275",
+        "distinction": "由单调分支的对应点构造实物与镜像拼合成目标轮廓的空间曲线。新作要求纸雕每个视位各自闭合呈现整幅形象。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": "mirror-annulus 借圆柱镜把一张平面彩印还原；shadow-foundry 由三向轮廓雕刻体素外壳。本题求一条空间口缘再展开侧壁，成品在两侧直接观察。"
+}

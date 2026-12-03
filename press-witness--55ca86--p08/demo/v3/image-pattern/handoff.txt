@@ -1,0 +1,17 @@
+PRESS WITNESS 3.0  |  image-pattern.pdf
+SUBSET INTAKE  PASS (subset)   {'pass': 11}
+Full ISO 15930-7 conformance requires separate validation.
+
+pass    document   3 0 R        pdfx.xmp
+pass    document   1 0 R        intent.cmyk
+pass    document   5 0 R        job.pages
+pass    page 1     7 0 R        box.trim
+pass    page 1     7 0 R        box.bounds
+pass    page 1     7 0 R        box.bleed
+pass    page 1     7 0 R        job.trim
+pass    page 1     7 0 R        font.program
+pass    page 1     7 0 R        content.coverage
+pass    page 1     7 0 R        ink.declared
+pass    page 1     7 0 R        ink.rendered
+
+JSON contains coordinates, object references, ICC digest and ink evidence. inks.csv lists allowed, declared and rendered inks. paint-sources.csv traces image and pattern color-space evidence.

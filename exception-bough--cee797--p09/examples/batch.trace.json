@@ -1,0 +1,275 @@
+{
+  "steps": [
+    {
+      "handler": "value",
+      "action": "reraise",
+      "executed": true,
+      "matched": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "id": "b",
+                "type": "KeyError",
+                "message": "same"
+              },
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    },
+    {
+      "handler": "lookup",
+      "action": "raise_new",
+      "executed": true,
+      "matched": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "id": "b",
+                "type": "KeyError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      },
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    },
+    {
+      "handler": "runtime",
+      "action": "swallow",
+      "executed": false,
+      "matched": null,
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    },
+    {
+      "handler": "type",
+      "action": "swallow",
+      "executed": true,
+      "matched": {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "remaining": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "propagated",
+  "final": {
+    "group": "",
+    "children": [
+      {
+        "id": "fresh",
+        "type": "RuntimeError",
+        "message": "same"
+      },
+      {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    ]
+  },
+  "leaves": [
+    {
+      "id": "a",
+      "origin": "original",
+      "path": [
+        0
+      ],
+      "handler": "value",
+      "outcome": "reraised"
+    },
+    {
+      "id": "b",
+      "origin": "original",
+      "path": [
+        1,
+        0
+      ],
+      "handler": "lookup",
+      "outcome": "replaced"
+    },
+    {
+      "id": "c",
+      "origin": "original",
+      "path": [
+        1,
+        1,
+        0
+      ],
+      "handler": "value",
+      "outcome": "reraised"
+    },
+    {
+      "id": "d",
+      "origin": "original",
+      "path": [
+        1,
+        1,
+        1
+      ],
+      "handler": "type",
+      "outcome": "swallowed"
+    },
+    {
+      "id": "e",
+      "origin": "original",
+      "path": [
+        2
+      ],
+      "handler": null,
+      "outcome": "unmatched"
+    },
+    {
+      "id": "fresh",
+      "origin": "handler",
+      "handler": "lookup",
+      "outcome": "raised_new",
+      "path": null
+    }
+  ]
+}

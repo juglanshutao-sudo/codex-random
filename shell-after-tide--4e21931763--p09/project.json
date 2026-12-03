@@ -1,0 +1,21 @@
+{
+  "batch_id": "20261202-4e21931763",
+  "project_id": "20261202-4e21931763-P09",
+  "title": "退潮换壳局",
+  "category": "B",
+  "core_mechanism": "有限调位下在两池传递带身份的空壳，前一只蟹释放的旧壳决定下一只蟹是否搬家。",
+  "status": "独立复验通过",
+  "version": "V3",
+  "keywords": [
+    "离线网页游戏",
+    "寄居蟹",
+    "换壳链",
+    "回合制策略",
+    "穷举棋谱",
+    "策略分支复盘"
+  ],
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "RELEASE.md",
+  "reviewed_commit": "a744b019e1c511ce426bdecaa2e786df1ad55f03"
+}

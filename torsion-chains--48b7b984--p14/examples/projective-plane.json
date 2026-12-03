@@ -1,0 +1,25 @@
+{
+  "vertices": [
+    "v"
+  ],
+  "edges": [
+    [
+      "a",
+      "v",
+      "v"
+    ]
+  ],
+  "faces": [
+    {
+      "id": "crosscap",
+      "at": "v",
+      "walk": [
+        "+a",
+        "+a"
+      ]
+    }
+  ],
+  "query": {
+    "a": 1
+  }
+}

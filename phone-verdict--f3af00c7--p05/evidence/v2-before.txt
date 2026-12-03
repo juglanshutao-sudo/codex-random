@@ -1,0 +1,35 @@
+test_domain_mismatch_on_one_side (test_domains.Domains.test_domain_mismatch_on_one_side) ... ok
+test_nested_domain_preserves_global_and_tier (test_domains.Domains.test_nested_domain_preserves_global_and_tier) ... FAIL
+test_reviewers_input_reject_then_retry (test_domains.Domains.test_reviewers_input_reject_then_retry) ... FAIL
+
+======================================================================
+FAIL: test_nested_domain_preserves_global_and_tier (test_domains.Domains.test_nested_domain_preserves_global_and_tier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/phone-verdict--f3af00c7--p05/tests/test_domains.py", line 51, in test_nested_domain_preserves_global_and_tier
+    self.assertEqual((g.start,g.end),(original.start,original.end))
+AssertionError: Tuples differ: (Fraction(5, 4), Fraction(7, 4)) != (Fraction(1, 1), Fraction(2, 1))
+
+First differing element 0:
+Fraction(5, 4)
+Fraction(1, 1)
+
+- (Fraction(5, 4), Fraction(7, 4))
+?           ^  ^            ^  ^
+
++ (Fraction(1, 1), Fraction(2, 1))
+?           ^  ^            ^  ^
+
+
+======================================================================
+FAIL: test_reviewers_input_reject_then_retry (test_domains.Domains.test_reviewers_input_reject_then_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-f3af00c7/phone-verdict--f3af00c7--p05/tests/test_domains.py", line 35, in test_reviewers_input_reject_then_retry
+    self.assertEqual(bad.returncode,2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.228s
+
+FAILED (failures=2)

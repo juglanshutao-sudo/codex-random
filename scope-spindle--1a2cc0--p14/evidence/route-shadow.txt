@@ -1,0 +1,13 @@
+4:26 | different
+hygienic | value 3
+  read n at 4:26 -> v1 at 4:14 [source]
+    calls  e1 wrap@4:21 (defined 2:11) > e2 f@2:20 (defined 1:9)
+    arguments  e2.x > e1.a
+    e2.x  formal 1:11, used 1:14 -> argument 2:22
+    e1.a  formal 2:16, used 2:22 -> argument 4:26
+naive | value 3
+  read n at 4:26 -> v1 at 4:14 [source]
+    calls  e1 wrap@4:21 (defined 2:11) > e2 f@2:20 (defined 3:13)
+    arguments  e2.z > e1.a
+    e2.z  formal 3:15, used 3:18 -> argument 2:22
+    e1.a  formal 2:16, used 2:22 -> argument 4:26

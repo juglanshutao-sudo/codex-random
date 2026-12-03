@@ -1,0 +1,61 @@
+{
+  "project": "row-quarry--b2cf--p14",
+  "python": "3.12.14",
+  "unittest": "Ran 7 tests",
+  "checks": {
+    "candidates": 8,
+    "chosen": 6,
+    "same_as_bundle": {
+      "duet.mid": true,
+      "duet.wav": true,
+      "score.json": true,
+      "search.json": true,
+      "recipe.json": true
+    },
+    "seconds": 17.319455782312925,
+    "channels": 2,
+    "rate": 22050,
+    "stereo_rms": [
+      0.12689,
+      0.17754
+    ],
+    "first_lower_seconds": 0.5555559999999999,
+    "spectral_matches": 96,
+    "published_note_count": 96,
+    "mutations": {
+      "entry": {
+        "exit": 0,
+        "stdout_bytes": 1071,
+        "traceback": false,
+        "detail": []
+      },
+      "rhythm": {
+        "exit": 0,
+        "stdout_bytes": 1071,
+        "traceback": false,
+        "detail": []
+      },
+      "different_candidate_number": {
+        "exit": 0,
+        "stdout_bytes": 1071,
+        "traceback": false,
+        "detail": []
+      },
+      "missing_search": {
+        "exit": 0,
+        "stdout_bytes": 1071,
+        "traceback": false,
+        "detail": []
+      }
+    },
+    "budget_one": "node_budget",
+    "pick_zero": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "traceback": false,
+      "detail": [
+        "row-quarry: candidate 0 unavailable; 8 found, stop=quota"
+      ]
+    }
+  }
+}

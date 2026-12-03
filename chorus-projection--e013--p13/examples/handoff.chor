@@ -1,0 +1,6 @@
+# Desk must hear a request before it can send the two slips.
+roles Buyer Desk Courier
+start request
+request: Buyer -> Desk { order: first }
+first: Desk -> Courier { ticket: second }
+second: Desk -> Courier { route: end }

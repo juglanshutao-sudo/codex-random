@@ -1,0 +1,140 @@
+{
+  "report": {
+    "fork": {
+      "states": 192,
+      "startingBranches": 239,
+      "verifiedFrames": 758
+    },
+    "vault": {
+      "states": 147,
+      "startingBranches": 172,
+      "verifiedFrames": 540
+    },
+    "still": {
+      "states": 91,
+      "startingBranches": 101,
+      "verifiedFrames": 342
+    }
+  },
+  "examples": {
+    "C2": [
+      {
+        "actor": "W",
+        "move": [
+          "C3",
+          "C2"
+        ],
+        "lost": [
+          "A5",
+          "B2",
+          "B4",
+          "C2"
+        ],
+        "score": {
+          "W": 3,
+          "B": 1
+        }
+      },
+      {
+        "actor": "B",
+        "move": [
+          "D3",
+          "E2"
+        ],
+        "lost": [],
+        "score": {
+          "W": 1,
+          "B": 3
+        }
+      },
+      {
+        "actor": "W",
+        "move": [
+          "D4",
+          "E3"
+        ],
+        "lost": [],
+        "score": {
+          "W": 2,
+          "B": 3
+        }
+      },
+      {
+        "actor": "B",
+        "move": null,
+        "lost": [],
+        "score": {
+          "W": 2,
+          "B": 3
+        }
+      },
+      {
+        "actor": "W",
+        "move": null,
+        "lost": [],
+        "score": {
+          "W": 2,
+          "B": 3
+        }
+      }
+    ],
+    "D3": [
+      {
+        "actor": "W",
+        "move": [
+          "C3",
+          "D3"
+        ],
+        "lost": [
+          "A5",
+          "B2",
+          "B4",
+          "C2"
+        ],
+        "score": {
+          "W": 5,
+          "B": 0
+        }
+      },
+      {
+        "actor": "B",
+        "move": null,
+        "lost": [],
+        "score": {
+          "W": 5,
+          "B": 0
+        }
+      },
+      {
+        "actor": "W",
+        "move": [
+          "D4",
+          "E3"
+        ],
+        "lost": [],
+        "score": {
+          "W": 6,
+          "B": 0
+        }
+      },
+      {
+        "actor": "B",
+        "move": null,
+        "lost": [],
+        "score": {
+          "W": 6,
+          "B": 0
+        }
+      },
+      {
+        "actor": "W",
+        "move": null,
+        "lost": [],
+        "score": {
+          "W": 6,
+          "B": 0
+        }
+      }
+    ]
+  }
+}

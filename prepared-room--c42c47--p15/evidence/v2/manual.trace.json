@@ -1,0 +1,113 @@
+{
+  "format": "prepared-room/replay/2",
+  "scenario": {
+    "format": 1,
+    "title": "A 已提交，B 仍在等待",
+    "tx": "R57",
+    "participants": [
+      "A",
+      "B"
+    ],
+    "events": [
+      "mark Z",
+      "request A"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "event": "mark Z",
+      "result": "观察点 Z",
+      "writes": {}
+    },
+    {
+      "step": 2,
+      "event": "request A",
+      "result": "C · 发 PREPARE → A",
+      "writes": {}
+    }
+  ],
+  "cuts": {
+    "Z": {
+      "transaction": "R57",
+      "members": [
+        "A",
+        "B"
+      ],
+      "nodes": {
+        "C": {
+          "online": true,
+          "log": [
+            "BEGIN"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": []
+        },
+        "A": {
+          "online": true,
+          "log": [],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": []
+        },
+        "B": {
+          "online": true,
+          "log": [],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": []
+        }
+      },
+      "network": []
+    }
+  },
+  "final": {
+    "transaction": "R57",
+    "members": [
+      "A",
+      "B"
+    ],
+    "nodes": {
+      "C": {
+        "online": true,
+        "log": [
+          "BEGIN"
+        ],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "发 PREPARE → A"
+        ]
+      },
+      "A": {
+        "online": true,
+        "log": [],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": []
+      },
+      "B": {
+        "online": true,
+        "log": [],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": []
+      }
+    },
+    "network": [
+      [
+        "R57",
+        "C",
+        "A",
+        "PREPARE"
+      ]
+    ]
+  }
+}

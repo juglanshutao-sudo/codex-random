@@ -1,0 +1,354 @@
+{
+  "network": {
+    "name": "reviewer-one-world",
+    "horizon": 15,
+    "controls": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "links": [],
+    "rules": [
+      {
+        "id": "at_zero_A",
+        "from": "Z",
+        "to": "A",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_B",
+        "from": "Z",
+        "to": "B",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_C",
+        "from": "Z",
+        "to": "C",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_D",
+        "from": "Z",
+        "to": "D",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_E",
+        "from": "Z",
+        "to": "E",
+        "min": 0,
+        "max": 0
+      }
+    ]
+  },
+  "synthesis_slots": 1048576,
+  "worlds": 1,
+  "ticks_per_world": 16,
+  "single_verified": 1,
+  "all_exit": 0,
+  "all_error": "",
+  "outputs_identical": true,
+  "all_run": {
+    "required_steps": 16,
+    "replay_budget": 100000,
+    "verified": 1,
+    "status": "VERIFIED",
+    "runs": [
+      {
+        "durations": {},
+        "trace": [
+          {
+            "tick": 0,
+            "observe": [],
+            "act": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          {
+            "tick": 1,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 2,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 3,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 4,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 5,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 6,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 7,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 8,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 9,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 10,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 11,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 12,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 13,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 14,
+            "observe": [],
+            "act": []
+          },
+          {
+            "tick": 15,
+            "observe": [],
+            "act": []
+          }
+        ],
+        "times": {
+          "Z": 0,
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 0
+        }
+      }
+    ]
+  },
+  "four_world_budget_results": {
+    "15": {
+      "required_steps": 16,
+      "replay_budget": 15,
+      "verified": 0,
+      "status": "UNKNOWN",
+      "reason": "world-tick budget exceeded"
+    },
+    "16": {
+      "required_steps": 16,
+      "replay_budget": 16,
+      "verified": 4,
+      "status": "VERIFIED",
+      "runs": [
+        {
+          "durations": {
+            "L": 1,
+            "R": 1
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "observe": [],
+              "act": []
+            },
+            {
+              "tick": 1,
+              "observe": [
+                "L",
+                "R"
+              ],
+              "act": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "tick": 2,
+              "observe": [],
+              "act": []
+            },
+            {
+              "tick": 3,
+              "observe": [],
+              "act": []
+            }
+          ],
+          "times": {
+            "Z": 0,
+            "L": 1,
+            "R": 1,
+            "A": 1,
+            "B": 1
+          }
+        },
+        {
+          "durations": {
+            "L": 1,
+            "R": 2
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "observe": [],
+              "act": []
+            },
+            {
+              "tick": 1,
+              "observe": [
+                "L"
+              ],
+              "act": [
+                "A"
+              ]
+            },
+            {
+              "tick": 2,
+              "observe": [
+                "R"
+              ],
+              "act": [
+                "B"
+              ]
+            },
+            {
+              "tick": 3,
+              "observe": [],
+              "act": []
+            }
+          ],
+          "times": {
+            "Z": 0,
+            "L": 1,
+            "A": 1,
+            "R": 2,
+            "B": 2
+          }
+        },
+        {
+          "durations": {
+            "L": 2,
+            "R": 1
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "observe": [],
+              "act": []
+            },
+            {
+              "tick": 1,
+              "observe": [
+                "R"
+              ],
+              "act": [
+                "B"
+              ]
+            },
+            {
+              "tick": 2,
+              "observe": [
+                "L"
+              ],
+              "act": [
+                "A"
+              ]
+            },
+            {
+              "tick": 3,
+              "observe": [],
+              "act": []
+            }
+          ],
+          "times": {
+            "Z": 0,
+            "R": 1,
+            "B": 1,
+            "L": 2,
+            "A": 2
+          }
+        },
+        {
+          "durations": {
+            "L": 2,
+            "R": 2
+          },
+          "trace": [
+            {
+              "tick": 0,
+              "observe": [],
+              "act": []
+            },
+            {
+              "tick": 1,
+              "observe": [],
+              "act": []
+            },
+            {
+              "tick": 2,
+              "observe": [
+                "L",
+                "R"
+              ],
+              "act": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "tick": 3,
+              "observe": [],
+              "act": []
+            }
+          ],
+          "times": {
+            "Z": 0,
+            "L": 2,
+            "R": 2,
+            "A": 2,
+            "B": 2
+          }
+        }
+      ]
+    }
+  },
+  "invalid_budget": [
+    2,
+    "clock: replay budget must be nonnegative"
+  ]
+}

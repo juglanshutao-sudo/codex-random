@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "condition": {
+    "condition": "demo-flexo",
+    "paper": "Matte A",
+    "ink": "K",
+    "screen": "120 lpi",
+    "measurement": "Status T K"
+  },
+  "baseline": {
+    "batch": "SIM-B01",
+    "sheets": {
+      "S1": {
+        "paper_D": 0.07,
+        "solid_D": 1.43
+      },
+      "S2": {
+        "paper_D": 0.11,
+        "solid_D": 1.27
+      },
+      "S3": {
+        "paper_D": 0.15999999999999995,
+        "solid_D": 1.52
+      }
+    },
+    "source": {
+      "filename": "baseline.csv",
+      "sha256": "2ba00122218dc76a1c53f1c8261111a7bc95dc6fa4506a122fa11ea9f75538ba"
+    }
+  },
+  "reprint": {
+    "batch": "SIM-R02",
+    "sheets": {
+      "S1": {
+        "paper_D": 0.07,
+        "solid_D": 1.43
+      },
+      "S2": {
+        "paper_D": 0.11,
+        "solid_D": 1.27
+      },
+      "S3": {
+        "paper_D": 0.15999999999999995,
+        "solid_D": 1.52
+      }
+    },
+    "source": {
+      "filename": "reprint.csv",
+      "sha256": "8c9ee23822a82e21ead4c3e2a841ff1177ec84d4923a292eb8f01796145efa11"
+    }
+  },
+  "target": {
+    "filename": "target.csv",
+    "sha256": "be9cb3b12671a6b7dd43012777f8f66cbf1d77ffda4ed2878aedd7f88cd5b89f"
+  },
+  "units": {
+    "density_D": "log10 reflection density",
+    "pct": "percent",
+    "pp": "percentage points"
+  },
+  "count_target_interior": 5,
+  "paired_interior": {
+    "before": {
+      "count": 5,
+      "max_abs_pp": 11.30000000000119,
+      "mean_abs_pp": 7.259999999991868
+    },
+    "after": {
+      "count": 5,
+      "max_abs_pp": 0.7744583114286456,
+      "mean_abs_pp": 0.5128828255569786
+    },
+    "max_abs_reduction_pp": 10.525541688572545,
+    "result": "improved"
+  },
+  "warnings": [],
+  "status": "reprint supplied"
+}

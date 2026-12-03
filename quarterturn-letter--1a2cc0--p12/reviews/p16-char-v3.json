@@ -1,0 +1,68 @@
+{
+  "boundaries": [
+    [
+      "zero-width space",
+      "3 / 9 · 第 2 格缺少可见字符",
+      false
+    ],
+    [
+      "direction isolate",
+      "3 / 9 · 含不可排印的控制符",
+      false
+    ],
+    [
+      "standalone VS",
+      "1 / 9 · 第 1 格缺少可见字符",
+      false
+    ],
+    [
+      "Braille blank",
+      "1 / 9 · 第 1 格缺少可见字符",
+      false
+    ],
+    [
+      "combining accent",
+      "1 / 9",
+      true
+    ],
+    [
+      "connected emoji",
+      "1 / 9",
+      true
+    ],
+    [
+      "ideographic VS",
+      "1 / 9",
+      true
+    ]
+  ],
+  "roundtrip_invalid_preserved": true,
+  "forced_invalid_print_pages": 1,
+  "repaired_print": {
+    "pages": 2,
+    "page_mm": [
+      209.889,
+      297.011
+    ],
+    "side_mm": 139.999,
+    "hole_mm": 16.0,
+    "readings": [
+      "一花二",
+      "信封里还夹着一粒盐",
+      "我把盐放回蓝色海图",
+      "明早的潮会替我回信"
+    ],
+    "distinct_apertures": 36,
+    "first_turn_dark_pixels": [
+      24,
+      107,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

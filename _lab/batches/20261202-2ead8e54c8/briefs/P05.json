@@ -1,0 +1,51 @@
+{
+  "slug": "tone-ladder",
+  "title": "墨阶回正",
+  "purpose": "印刷车间为单色印刷条件生成可复验的制版补偿表。",
+  "action": "导入同一纸张、油墨、筛网条件的基准及复印测量，选择目标阶调曲线，导出制版节点并检查复印是否改善。",
+  "mechanism": "纸白和实地反射密度归一化，按 Murray–Davies 换算表观网点，单调回归与分段反演将目标阶调转成制版输入。平台目标报告可选输入范围。",
+  "io": "输入单色阶梯的名义值、纸白/实地/网点密度、目标阶梯和可选复印测量；输出原始与单调曲线、补偿 LUT、各阶偏差及新旧对照。",
+  "differences": "swatch-ledger 核对 CIELAB 色差，ink-budget 量化二值图；这里反算下一版单色输入并以第二次实测验证。",
+  "risk": "多个输入给出同样的印刷值时反演不唯一；明暗端浮动会使回归掩盖坏样。",
+  "validation": "用由已知阶调反推的密度做盲样，比较补偿前后最大偏差；覆盖纸白不为零、端点缺失、阶梯倒置、平台和同一输入重复。独立用正向查表回代导出的节点。",
+  "conditions": "需要带纸白与实地的原始读数和独立复测。附可替换的原创示例；无测量时仅报告模型预测。",
+  "difficulties": [
+    "三次重复应先按样张对应纸白及实地归一化，再按阶梯聚合",
+    "用离散反演范围解释平台，并区分拟合后误差与新的实测偏差"
+  ],
+  "requirements": [
+    "单个制版条件和一个过程色，支持声明的数据范围",
+    "离线 CSV 往返，保存校准条件、所用单位、样张与复印批号"
+  ],
+  "refs": [
+    {
+      "name": "Heidelberg Prinect《Colour and Quality》",
+      "url": "https://www.heidelberg.com/global/media/en/global_media/products___prinect/products___prinect_topics/pdf_1/color_quality.pdf#page=17",
+      "comparison": "阅读印刷特性示例及线性化/印刷校准的区别。对照单一纸墨条件的来源标识与印刷试样复核。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    },
+    {
+      "name": "Esko Curve Pilot Press Fingerprinting",
+      "url": "https://docs.esko.com/docs/en-us/curvepilot/21.03/userguide/en-us/common/cup/concept/co_cup_fingerprintingWithCurvePilot.html",
+      "comparison": "阅读单曲线与多油墨曲线集的用途。取单曲线输出可用性为参照，并限定所支持的油墨。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    },
+    {
+      "name": "TAGA 柔印过程阶调比较研究",
+      "url": "https://www.printing.org/docs/default-source/taga-abstracts-%28member-only%29/t200187.pdf#page=3",
+      "comparison": "阅读线性版 50% 实测 80%、目标 68.7% 的示例。验收包含非线性目标以及印刷表观面积和制版输入的区分。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    }
+  ],
+  "demand": {
+    "source": "Heidelberg 印刷控制实践",
+    "url": "https://www.heidelberg.com/global/media/en/global_media/products___prinect/products___prinect_topics/pdf_1/color_quality.pdf#page=17",
+    "evidence": "印刷控制条监视网点扩大；工艺条件决定特性曲线，试印测量用于工艺校准。"
+  },
+  "category": "C",
+  "value": "实际需求",
+  "selection": "selected",
+  "group": "needs",
+  "slot": "P05",
+  "directory": "tone-ladder--2ead--p05"
+}

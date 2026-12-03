@@ -1,0 +1,18 @@
+BEFORE -> AFTER   (unchanged scalar subsequences aligned in logical order)
+move    L0:U+05D0 row:slot 0:6 para=1 line=1  ->  L0:U+05D0 row:slot 0:7 para=1 line=1
+move    L1:U+05D1 row:slot 0:5 para=1 line=1  ->  L1:U+05D1 row:slot 0:6 para=1 line=1
+move    L2:SP row:slot 0:4 para=1 line=1  ->  L2:SP row:slot 0:5 para=1 line=1
+move    L3:( row:slot 0:3 para=1 line=1  ->  L3:( row:slot 0:4 para=1 line=1
+insert  L4:LRI row:slot 0:3 para=1 line=1
+move    L7:4 row:slot 1:6 para=2 line=2  ->  L8:4 row:slot 1:7 para=2 line=2
+move    L8:2 row:slot 1:7 para=2 line=2  ->  L9:2 row:slot 1:8 para=2 line=2
+insert  L10:PDI row:slot 1:6 para=1 line=1
+insert  L30:RLI row:slot 4:0 para=0 line=0
+move    L28:U+0633 row:slot 4:5 para=1 line=1  ->  L31:U+0633 row:slot 4:3 para=1 line=1
+move    L29:U+0639 row:slot 4:4 para=1 line=1  ->  L32:U+0639 row:slot 4:2 para=1 line=1
+move    L30:U+0631 row:slot 4:3 para=1 line=1  ->  L33:U+0631 row:slot 4:1 para=1 line=1
+insert  L34:PDI row:slot 4:4 para=0 line=0
+move    L31:SP row:slot 4:2 para=1 line=1  ->  L35:SP row:slot 4:5 para=0 line=0
+move    L32:1 row:slot 4:0 para=2 line=2  ->  L36:1 row:slot 4:6 para=0 line=0
+move    L33:2 row:slot 4:1 para=2 line=2  ->  L37:2 row:slot 4:7 para=0 line=0
+16 scalar changes

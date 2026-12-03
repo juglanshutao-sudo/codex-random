@@ -1,0 +1,18 @@
+  2  execute    t=2   desk     opening#1  0 → 8
+  4  execute    t=5   desk     quote#2  8 → 10
+  6  execute    t=6   clearing quote/0#4  0 → 10
+  8  execute    t=7   ledger   quote/0/0#5  0 → 10
+  9  GVT 3  本轮提交 ['opening']  待回收历史 3
+ 11  undo       t=5   desk     quote#2  恢复 8
+ 11  send-      t=6   clearing quote/0#4  
+ 11  execute    t=3   desk     correction#3  8 → 15
+ 12  execute    t=5   desk     quote#2  15 → 17
+ 13  undo       t=6   clearing quote/0#4  恢复 0
+ 13  send-      t=7   ledger   quote/0/0#5  
+ 14  undo       t=7   ledger   quote/0/0#5  恢复 0
+ 15  GVT 6  本轮提交 ['correction', 'quote']  待回收历史 0
+ 17  execute    t=6   clearing quote/0#6  0 → 17
+ 19  execute    t=7   ledger   quote/0/0#7  0 → 17
+ 19  GVT ∞  本轮提交 ['quote/0', 'quote/0/0']  待回收历史 0
+终态 {'desk': 17, 'clearing': 17, 'ledger': 17}，提交 5，撤回执行 3，发出反信 2
+串行终态与提交日志逐项一致

@@ -1,0 +1,35 @@
+{
+  "study": "",
+  "matching_sha256": {
+    "first.json": "604457824d34118b68ae39fdf009d08fe7e6cc980dca142a814543a19ea1e9f8",
+    "groups.csv": "755b62855ae176f50e8bda77076bf55bc9aaa53ef72a108fafba9c0ec8c47b67",
+    "high-agreement.csv": "046c5431b36128a9bdd7f6d73ccc5e4a2ec5b4d58bf29cc7bdf0e6ac5d9f0825",
+    "raw.csv": "658f46c7a51e3c1898cf53df2c4ff901b3591fa8062c9342efeb7193be0efb07",
+    "scenarios.json": "e657e8a014ee9b6f098bb90f4836e29ec9baa732975b3a12c98f6981d64ba4a3"
+  },
+  "independent_signed_margin_scores": 1819,
+  "checked_groups": 90,
+  "groups_with_reversal": 55,
+  "first": [
+    3,
+    2
+  ],
+  "exact_asymmetric_margin_cases": 5,
+  "empty": 3,
+  "invalid_bounds": {
+    "args": [
+      "agreement.py",
+      "bounds",
+      "4",
+      "3",
+      "--r1",
+      "3",
+      "2"
+    ],
+    "exit": 2,
+    "traceback": false,
+    "last_line": "agreement.py: error: positive-count intervals must satisfy 0 <= LO <= HI <= n"
+  },
+  "environment": "CPython 3.12.14 / Linux x86_64",
+  "tests": "test_coverage_endpoints_and_reversal (test_agreement.Tests.test_coverage_endpoints_and_reversal) ... ok\ntest_degenerate_and_empty (test_agreement.Tests.test_degenerate_and_empty) ... ok\ntest_item_oracle (test_agreement.Tests.test_item_oracle) ... ok\ntest_symmetry_and_class_ties (test_agreement.Tests.test_symmetry_and_class_ties) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.062s\n\nOK\n"
+}

@@ -1,0 +1,250 @@
+{
+  "python": "3.12.14",
+  "suite": "shape",
+  "repeats": 3,
+  "rows": [
+    {
+      "case": "Phi-576",
+      "degree": 192,
+      "nonzero": 3,
+      "orders": [
+        576,
+        576
+      ],
+      "extract_s": 0.000229,
+      "verify_s": 0.00047194,
+      "samples_s": [
+        [
+          0.000229,
+          0.00072162
+        ],
+        [
+          0.00021967,
+          0.00047022
+        ],
+        [
+          0.000242,
+          0.00047194
+        ]
+      ],
+      "peak_python_bytes": 26608,
+      "compact_certificate_json_bytes": 897
+    },
+    {
+      "case": "Phi-2304",
+      "degree": 768,
+      "nonzero": 3,
+      "orders": [
+        2304,
+        2304
+      ],
+      "extract_s": 0.00085493,
+      "verify_s": 0.00114422,
+      "samples_s": [
+        [
+          0.00085493,
+          0.00114422
+        ],
+        [
+          0.00127441,
+          0.00161593
+        ],
+        [
+          0.00066402,
+          0.00106457
+        ]
+      ],
+      "peak_python_bytes": 130589,
+      "compact_certificate_json_bytes": 3204
+    },
+    {
+      "case": "Phi-9216",
+      "degree": 3072,
+      "nonzero": 3,
+      "orders": [
+        9216,
+        9216
+      ],
+      "extract_s": 0.00337679,
+      "verify_s": 0.00481951,
+      "samples_s": [
+        [
+          0.00338706,
+          0.00471654
+        ],
+        [
+          0.00337679,
+          0.00481951
+        ],
+        [
+          0.0030341,
+          0.00565874
+        ]
+      ],
+      "peak_python_bytes": 560477,
+      "compact_certificate_json_bytes": 12420
+    },
+    {
+      "case": "no-roots-32",
+      "degree": 32,
+      "nonzero": 2,
+      "orders": [
+        1,
+        1000000000
+      ],
+      "extract_s": 1.862e-05,
+      "verify_s": 7.367e-05,
+      "samples_s": [
+        [
+          7.513e-05,
+          9.827e-05
+        ],
+        [
+          1.862e-05,
+          7.367e-05
+        ],
+        [
+          1.522e-05,
+          6.88e-05
+        ]
+      ],
+      "peak_python_bytes": 6149,
+      "compact_certificate_json_bytes": 210
+    },
+    {
+      "case": "no-roots-64",
+      "degree": 64,
+      "nonzero": 2,
+      "orders": [
+        1,
+        1000000000
+      ],
+      "extract_s": 1.933e-05,
+      "verify_s": 0.00013588,
+      "samples_s": [
+        [
+          2.37e-05,
+          0.00013588
+        ],
+        [
+          1.933e-05,
+          0.00014403
+        ],
+        [
+          1.82e-05,
+          0.00012492
+        ]
+      ],
+      "peak_python_bytes": 8780,
+      "compact_certificate_json_bytes": 338
+    },
+    {
+      "case": "no-roots-128",
+      "degree": 128,
+      "nonzero": 2,
+      "orders": [
+        1,
+        1000000000
+      ],
+      "extract_s": 2.984e-05,
+      "verify_s": 0.0002513,
+      "samples_s": [
+        [
+          3.646e-05,
+          0.0002513
+        ],
+        [
+          2.984e-05,
+          0.0002626
+        ],
+        [
+          2.943e-05,
+          0.00024462
+        ]
+      ],
+      "peak_python_bytes": 16396,
+      "compact_certificate_json_bytes": 594
+    },
+    {
+      "case": "balanced-32",
+      "degree": 32,
+      "nonzero": 3,
+      "orders": [
+        1,
+        1000000000
+      ],
+      "extract_s": 0.00094151,
+      "verify_s": 0.00062563,
+      "samples_s": [
+        [
+          0.00098557,
+          0.00062563
+        ],
+        [
+          0.00094151,
+          0.00064556
+        ],
+        [
+          0.00086509,
+          0.00062512
+        ]
+      ],
+      "peak_python_bytes": 22469,
+      "compact_certificate_json_bytes": 210
+    },
+    {
+      "case": "balanced-64",
+      "degree": 64,
+      "nonzero": 3,
+      "orders": [
+        1,
+        1000000000
+      ],
+      "extract_s": 0.00548612,
+      "verify_s": 0.00272405,
+      "samples_s": [
+        [
+          0.00504741,
+          0.00264766
+        ],
+        [
+          0.00670753,
+          0.00322878
+        ],
+        [
+          0.00548612,
+          0.00272405
+        ]
+      ],
+      "peak_python_bytes": 56613,
+      "compact_certificate_json_bytes": 338
+    },
+    {
+      "case": "balanced-128",
+      "degree": 128,
+      "nonzero": 3,
+      "orders": [
+        1,
+        1000000000
+      ],
+      "extract_s": 0.02467054,
+      "verify_s": 0.01370544,
+      "samples_s": [
+        [
+          0.02621219,
+          0.01370544
+        ],
+        [
+          0.02467054,
+          0.01371805
+        ],
+        [
+          0.02415737,
+          0.01368389
+        ]
+      ],
+      "peak_python_bytes": 185812,
+      "compact_certificate_json_bytes": 594
+    }
+  ]
+}

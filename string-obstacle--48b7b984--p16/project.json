@@ -1,0 +1,21 @@
+{
+  "title": "哪根支柱在承重？",
+  "category": "F",
+  "core_mechanism": "在累积柔度坐标构造障碍对自由解的最小凹上界，通过原始刚度矩阵全接触集枚举和互补证书逐点验证，与逐点裁剪比较。",
+  "project_id": "20261202-48b7b984-P16",
+  "batch_id": "20261202-48b7b984",
+  "version": "V3",
+  "status": "研发通过独立复验",
+  "run": "python3 -B string_lab.py examples/spike.json --oracle",
+  "demo": "evidence/profile.svg",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "离散弹性弦",
+    "单边障碍",
+    "柔度坐标",
+    "最小凹上界",
+    "互补问题",
+    "活跃集枚举"
+  ],
+  "verified_commit": "3909097d63948f07e4c47202d0eab1592ff75025"
+}

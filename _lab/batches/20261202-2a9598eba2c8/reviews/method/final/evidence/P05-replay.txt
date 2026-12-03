@@ -1,0 +1,327 @@
+test_collisions_and_directory_isolation (test_kinparcel.Publication.test_collisions_and_directory_isolation) ... ok
+test_digest_and_link_rejection (test_kinparcel.Publication.test_digest_and_link_rejection) ... ok
+test_export_reopen_and_reexport (test_kinparcel.Publication.test_export_reopen_and_reexport) ... ok
+test_interrupted_after_audit_recovers (test_kinparcel.Publication.test_interrupted_after_audit_recovers) ... ok
+test_name_mask_preflight_and_roundtrip (test_kinparcel.Publication.test_name_mask_preflight_and_roundtrip) ... ok
+test_corrupt_graph (test_kinparcel.Selection.test_corrupt_graph) ... ok
+test_depth_multi_seed_and_directions (test_kinparcel.Selection.test_depth_multi_seed_and_directions) ... ok
+test_line_endings_and_stripped_fields (test_kinparcel.Selection.test_line_endings_and_stripped_fields) ... ok
+test_private_barrier_and_fields (test_kinparcel.Selection.test_private_barrier_and_fields) ... ok
+test_restricted_family_blocks_traversal (test_kinparcel.Selection.test_restricted_family_blocks_traversal) ... ok
+test_truncated_or_injected_share (test_kinparcel.Selection.test_truncated_or_injected_share) ... ok
+test_unknown_and_uncertain_children (test_kinparcel.Selection.test_unknown_and_uncertain_children) ... ok
+test_unknown_seeds_and_privacy (test_kinparcel.Selection.test_unknown_seeds_and_privacy) ... ok
+test_alternate_route_and_restricted_edges (test_review.ReplayTests.test_alternate_route_and_restricted_edges) ... ok
+test_explain_preview_equals_completed_replay_and_no_public_audit (test_review.ReplayTests.test_explain_preview_equals_completed_replay_and_no_public_audit) ... ok
+test_reason_attribution_and_recipient_allowed_fields (test_review.ReplayTests.test_reason_attribution_and_recipient_allowed_fields) ... ok
+test_replay_rejects_modified_source_mapping_and_valid_share (test_review.ReplayTests.test_replay_rejects_modified_source_mapping_and_valid_share) ... ok
+test_v1_compatibility_and_bad_audit_inputs (test_review.ReplayTests.test_v1_compatibility_and_bad_audit_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.804s
+
+OK
+→ preview
+{
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d"
+  },
+  "selected": [
+    {
+      "original": "@LANTERN@",
+      "shared": "@I1@",
+      "generation": 0,
+      "name": "雾灯 /榆/"
+    },
+    {
+      "original": "@DRIFT@",
+      "shared": "@I2@",
+      "generation": 1,
+      "name": "Person I2"
+    },
+    {
+      "original": "@LEAF@",
+      "shared": "@I3@",
+      "generation": 2,
+      "name": "芦尺 /榆/"
+    }
+  ],
+  "recipient_families": [
+    {
+      "id": "@F1@",
+      "members": [
+        {
+          "id": "@I1@",
+          "role": "HUSB",
+          "qualifiers": {}
+        },
+        {
+          "id": "@I2@",
+          "role": "CHIL",
+          "qualifiers": {
+            "PEDI": "ADOPTED",
+            "STAT": "PROVEN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "@F2@",
+      "members": [
+        {
+          "id": "@I2@",
+          "role": "WIFE",
+          "qualifiers": {}
+        },
+        {
+          "id": "@I3@",
+          "role": "CHIL",
+          "qualifiers": {
+            "PEDI": "FOSTER"
+          }
+        }
+      ]
+    }
+  ],
+  "explicit_private": [
+    "@POCKET@"
+  ],
+  "record_restrictions": {
+    "people": [
+      "@SEALED@"
+    ],
+    "families": []
+  },
+  "omitted": {
+    "other_records": 1
+  }
+}
+→ export
+{
+  "share": "/tmp/kin-parcel-demo-_m98fh5a/share/tree.ged",
+  "private_audit": "/tmp/kin-parcel-demo-_m98fh5a/private/audit.json",
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d"
+  }
+}
+→ verify
+{
+  "people": 3,
+  "families": 2,
+  "membership_edges": 4,
+  "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d",
+  "audit_digest_matches": true
+}
+→ replay
+{
+  "source_sha256": "0c9cca70c9f519c5bfcc1fe9464df78e83d92d6989037f86b07186b752f0af5d",
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d"
+  },
+  "audit_replayed": true,
+  "private_review": {
+    "people": [
+      {
+        "person": "@LANTERN@",
+        "shared": "@I1@",
+        "reason": "included"
+      },
+      {
+        "person": "@TIDE@",
+        "shared": null,
+        "reason": "no_directional_path"
+      },
+      {
+        "person": "@DRIFT@",
+        "shared": "@I2@",
+        "reason": "included"
+      },
+      {
+        "person": "@POCKET@",
+        "shared": null,
+        "reason": "explicit_private"
+      },
+      {
+        "person": "@SEALED@",
+        "shared": null,
+        "reason": "restricted_person"
+      },
+      {
+        "person": "@MIST@",
+        "shared": null,
+        "reason": "privacy_barrier"
+      },
+      {
+        "person": "@LEAF@",
+        "shared": "@I3@",
+        "reason": "included"
+      },
+      {
+        "person": "@PAPER@",
+        "shared": null,
+        "reason": "no_directional_path"
+      }
+    ],
+    "families": [
+      {
+        "family": "@QUAY@",
+        "shared": "@F1@",
+        "members": [
+          {
+            "person": "@LANTERN@",
+            "role": "HUSB",
+            "reason": "included"
+          },
+          {
+            "person": "@TIDE@",
+            "role": "WIFE",
+            "reason": "no_directional_path"
+          },
+          {
+            "person": "@DRIFT@",
+            "role": "CHIL",
+            "reason": "included"
+          },
+          {
+            "person": "@POCKET@",
+            "role": "CHIL",
+            "reason": "explicit_private"
+          },
+          {
+            "person": "@SEALED@",
+            "role": "CHIL",
+            "reason": "restricted_person"
+          }
+        ]
+      },
+      {
+        "family": "@REED@",
+        "shared": "@F2@",
+        "members": [
+          {
+            "person": "@DRIFT@",
+            "role": "WIFE",
+            "reason": "included"
+          },
+          {
+            "person": "@PAPER@",
+            "role": "HUSB",
+            "reason": "no_directional_path"
+          },
+          {
+            "person": "@LEAF@",
+            "role": "CHIL",
+            "reason": "included"
+          }
+        ]
+      },
+      {
+        "family": "@VEIL@",
+        "shared": null,
+        "members": [
+          {
+            "person": "@POCKET@",
+            "role": "HUSB",
+            "reason": "explicit_private"
+          },
+          {
+            "person": "@MIST@",
+            "role": "CHIL",
+            "reason": "privacy_barrier"
+          }
+        ]
+      }
+    ],
+    "reason_key": {
+      "included": "此人员或成员关系出现在分享件",
+      "explicit_private": "操作者显式排除此人",
+      "restricted_person": "源人物记录有 RESN",
+      "privacy_barrier": "若放开人物及家庭隐私可沿有效方向关系到达，当前无公开路径",
+      "no_directional_path": "沿指定方向的有效成员关系无法从种子到达"
+    },
+    "omitted_path_counts": {
+      "HEAD.NOTE": 1,
+      "INDI.BIRT": 1,
+      "INDI.BIRT.DATE": 1,
+      "INDI.BIRT.PLAC": 1,
+      "INDI.NOTE": 1,
+      "INDI.OBJE": 1,
+      "INDI.RESN": 1,
+      "OBJE": 1,
+      "OBJE.FILE": 1,
+      "OBJE.FILE.FORM": 1
+    },
+    "public_path_counts": {
+      "FAM": 2,
+      "FAM.CHIL": 2,
+      "FAM.HUSB": 1,
+      "FAM.WIFE": 1,
+      "HEAD": 1,
+      "HEAD.GEDC": 1,
+      "HEAD.GEDC.VERS": 1,
+      "INDI": 3,
+      "INDI.FAMC": 2,
+      "INDI.FAMC.PEDI": 2,
+      "INDI.FAMC.STAT": 1,
+      "INDI.FAMS": 2,
+      "INDI.NAME": 3,
+      "TRLR": 1
+    }
+  }
+}
+→ list
+[
+  {
+    "id": "@I1@",
+    "name": "雾灯 /榆/",
+    "restricted": false
+  },
+  {
+    "id": "@I2@",
+    "name": "Person I2",
+    "restricted": false
+  },
+  {
+    "id": "@I3@",
+    "name": "芦尺 /榆/",
+    "restricted": false
+  }
+]
+亲属只接收 /tmp/kin-parcel-demo-_m98fh5a/share/tree.ged
+python3 exit 0 
+python3 exit 2 未完成：[Errno 13] Permission denied: '/tmp/tmpzqq4qoes/share/.kinparcel-i7v5pf3i'
+python3 exit 0 
+python3 exit 0 
+own reopen {'people': 2, 'families': 1, 'membership_edges': 2, 'sha256': 'c51aeacfd4c887b0e9461bff2d5c65fe8c93df7f4104d9f1f29875f7e4e0ab7e', 'audit_digest_matches': True}
+node exit 0 
+independent checker {'version': '7.0', 'people': 2, 'families': 1, 'issues': []}
+node exit 0 
+node exit 0 
+downstream read 5.5.1 2 1
+public text
+0 HEAD
+1 GEDC
+2 VERS 7.0
+0 @I1@ INDI
+1 NAME Indigo /Paper/
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Violet /Paper/
+1 FAMC @F1@
+2 PEDI ADOPTED
+2 STAT PROVEN
+0 @F1@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+0 TRLR
+
+private audit SHA-256 9d737399d98c4c4f59cbcd15fbe65a0bd25b61bb0bf6ea0791d9e21d7e43353d

@@ -1,0 +1,50 @@
+{
+  "schema": "bobbin-backtrack/1",
+  "title": "亚麻色的线尾",
+  "colors": [
+    "亚麻",
+    "亚麻",
+    "亚麻",
+    "亚麻"
+  ],
+  "pins": [
+    {
+      "name": "第一针",
+      "start": 1,
+      "ops": "CTC"
+    },
+    {
+      "name": "第二针",
+      "start": 1,
+      "ops": "TC"
+    }
+  ],
+  "checks": [],
+  "confirmed": 0,
+  "observations": [
+    {
+      "step": 5,
+      "mode": "color",
+      "slot": 1,
+      "value": "亚麻"
+    },
+    {
+      "step": 5,
+      "mode": "color",
+      "slot": 2,
+      "value": "亚麻"
+    },
+    {
+      "step": 5,
+      "mode": "color",
+      "slot": 3,
+      "value": "亚麻"
+    },
+    {
+      "step": 5,
+      "mode": "color",
+      "slot": 4,
+      "value": "亚麻"
+    }
+  ]
+}

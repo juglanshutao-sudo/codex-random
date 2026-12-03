@@ -1,0 +1,20 @@
+{
+  "title": "近重根的方向",
+  "category": "F",
+  "core_mechanism": "在三阶实对称谱中独立改变内外间隙与等范数扰动方向，由主角、投影差和残差测定秩序互换与簇倾转。",
+  "project_id": "20261202-c42c47b00d5e-P04",
+  "batch_id": "20261202-c42c47b00d5e",
+  "version": "V4",
+  "status": "研发完成，独立复验通过",
+  "run": "python experiment.py case examples/mixed.json",
+  "demo": "results/v4/figure.png",
+  "review": "reviews/acceptance.md",
+  "summary": "扰动一个近重根矩阵，分别测量单条特征方向和整个子空间可以偏转多少。",
+  "verified_code_commit": "015b7702cc80a990a088e11b5c7aac467adf7a88",
+  "reviewers": [
+    "/root/research_literature",
+    "/root/research_methods",
+    "/root/research_replication"
+  ],
+  "review_count": 3
+}

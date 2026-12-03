@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "折城街",
+  "project_id": "20261202-39ef7443-P15",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P15",
+  "category": "D",
+  "purpose": "让纸艺作者设计平行折的立体街景并打印裁折图",
+  "core_mechanism": "平行折台阶在平面纸片与三维折开姿态间双向映射，检查切线相交与面板冲突",
+  "user_action": "编辑街面尺寸，展开裁折线并改变书脊开角预览",
+  "input_output": "街面尺寸、位置与开角 → 可打印的分型线及开合重建",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "7e56f4c70a5267043093b4889d71b612b90ee5ab",
+  "owner": "/root/p15",
+  "path": "fold-alley--39ef7443--p15",
+  "run": "python -m http.server 8015 --bind 127.0.0.1",
+  "demo": "examples/mercer-lane.pdf",
+  "review": "docs/reviews/visual-final.md",
+  "keywords": [
+    "fold-alley",
+    "折城街"
+  ]
+}

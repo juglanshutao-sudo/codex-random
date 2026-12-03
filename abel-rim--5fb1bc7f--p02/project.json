@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-5fb1bc7f-P02",
+  "batch_id": "20261202-5fb1bc7f",
+  "title": "Abel Rim",
+  "category": "F",
+  "status": "研发及独立终验通过",
+  "version": "V3",
+  "core_mechanism": "壳层弦长投影、正则化逆解与未正则基线分辨率/误差比较",
+  "user": "轴对称成像实验者",
+  "operation": "在已知壳层和噪声下复原径向发射率",
+  "inputs_outputs": "径向层、弦积分、噪声→重建、峰位及失效条件",
+  "project_path": "abel-rim--5fb1bc7f--p02",
+  "owner": "/root/p02",
+  "code_commit": "65b2d1e79a074bc9c7a95bbf8e51911f43ba3830",
+  "keywords": [
+    "Abel inversion",
+    "轴对称投影",
+    "正则化",
+    "双峰分辨率"
+  ],
+  "technology": "Python CLI",
+  "demo": "evidence/v3/seed1-diagnosis.json",
+  "review": "reviews/README.md",
+  "run": "python rim.py invert examples/double.csv /tmp/radial.csv --lambda 0.06"
+}

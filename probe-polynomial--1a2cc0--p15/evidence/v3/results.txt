@@ -1,0 +1,11 @@
+legacy V1 certificate {'status': 'valid_certificate', 'candidate_status': 'checked', 'verified_terms': 3, 'verified_training': 6, 'verified_holdout': 3, 'failed_holdout_rows': []}
+tampered ('terms', 0, 'coefficient') => train[0] at x=1: candidate predicts 25, observed 26
+tampered ('terms', 2, 'root') => terms[2].root: expected 13, got 5
+tampered ('holdout_check', 1, 'residual') => holdout_check[1].residual: expected 0, got 1
+tampered ('characteristic_desc', 2) => characteristic_desc[2]: expected 7, got 0
+tampered ('train_check', 1, 'predicted') => train_check[1].predicted: expected 16, got 0
+tampered ('terms', 0, 'coefficient') => terms[0].coefficient: expected a nonzero field element
+tampered ('status',) => status: expected 'checked', got 'training_only'
+independently built 127 GF(7) candidates, valid with held data and training only: 254
+honest failing holdout {'status': 'valid_certificate', 'candidate_status': 'holdout_mismatch', 'verified_terms': 3, 'verified_training': 6, 'verified_holdout': 3, 'failed_holdout_rows': [2]}
+CLI checks: valid=0, wrong original observations=1, both stdin=2; diagnostic receipt unsupported

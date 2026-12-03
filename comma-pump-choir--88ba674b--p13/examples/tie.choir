@@ -1,0 +1,7 @@
+# The first chord edge shares a source line in both two-edge paths.
+chord I 2 B=C3@1 T=G3@3/2 A=C4@2 S=E4@5/2
+anchor I.B 132
+chord J 2 B=C3@1 T=G3@3/2 A=C4@2 S=E4@5/2
+close I.A J.B 1/2
+close I.T J.B 2/3
+close I.B J.B 81/80

@@ -1,0 +1,211 @@
+{
+  "format": "cue-ancestry/1",
+  "source": "studio.ttml",
+  "sha256": "17073f85e90e5abd11c9609d6f15007761a7a690ec7ab3483a6879c4a38f9bc5",
+  "rates": {
+    "frames": "30000/1001",
+    "subframes": 1,
+    "ticks": "48000"
+  },
+  "nodes": {
+    "/tt/body[1]": {
+      "parent": null,
+      "xml_id": null,
+      "role": "body",
+      "mode": "par",
+      "attrs": {
+        "begin": "00:00:10.000"
+      },
+      "anchor": "media:0",
+      "anchor_s": "0",
+      "start_s": "10",
+      "candidates_s": {},
+      "end_s": "18",
+      "end_source": "children",
+      "end_children": [
+        "/tt/body[1]/div[1]"
+      ]
+    },
+    "/tt/body[1]/div[1]": {
+      "parent": "/tt/body[1]",
+      "xml_id": "studio",
+      "role": "div",
+      "mode": "seq",
+      "attrs": {
+        "dur": "8s",
+        "timeContainer": "seq"
+      },
+      "anchor": "/tt/body[1]:begin",
+      "anchor_s": "10",
+      "start_s": "10",
+      "candidates_s": {
+        "dur": "18"
+      },
+      "end_s": "18",
+      "end_source": "/tt/body[1]/div[1]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/p[1]": {
+      "parent": "/tt/body[1]/div[1]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {
+        "dur": "60f"
+      },
+      "anchor": "/tt/body[1]/div[1]:begin",
+      "anchor_s": "10",
+      "start_s": "10",
+      "candidates_s": {
+        "dur": "6001/500"
+      },
+      "end_s": "6001/500",
+      "end_source": "/tt/body[1]/div[1]/p[1]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/div[1]": {
+      "parent": "/tt/body[1]/div[1]",
+      "xml_id": "headphones",
+      "role": "div",
+      "mode": "par",
+      "attrs": {
+        "begin": "24000t"
+      },
+      "anchor": "/tt/body[1]/div[1]/p[1]:end",
+      "anchor_s": "6001/500",
+      "start_s": "6251/500",
+      "candidates_s": {},
+      "end_s": "7751/500",
+      "end_source": "children",
+      "end_children": [
+        "/tt/body[1]/div[1]/div[1]/p[2]"
+      ]
+    },
+    "/tt/body[1]/div[1]/div[1]/p[1]": {
+      "parent": "/tt/body[1]/div[1]/div[1]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {
+        "dur": "2s"
+      },
+      "anchor": "/tt/body[1]/div[1]/div[1]:begin",
+      "anchor_s": "6251/500",
+      "start_s": "6251/500",
+      "candidates_s": {
+        "dur": "7251/500"
+      },
+      "end_s": "7251/500",
+      "end_source": "/tt/body[1]/div[1]/div[1]/p[1]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/div[1]/p[2]": {
+      "parent": "/tt/body[1]/div[1]/div[1]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {
+        "begin": "1s",
+        "dur": "2s"
+      },
+      "anchor": "/tt/body[1]/div[1]/div[1]:begin",
+      "anchor_s": "6251/500",
+      "start_s": "6751/500",
+      "candidates_s": {
+        "dur": "7751/500"
+      },
+      "end_s": "7751/500",
+      "end_source": "/tt/body[1]/div[1]/div[1]/p[2]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/p[2]": {
+      "parent": "/tt/body[1]/div[1]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {
+        "begin": "500ms",
+        "dur": "4s"
+      },
+      "anchor": "/tt/body[1]/div[1]/div[1]:end",
+      "anchor_s": "7751/500",
+      "start_s": "8001/500",
+      "candidates_s": {
+        "dur": "10001/500"
+      },
+      "end_s": "18",
+      "end_source": "/tt/body[1]/div[1]",
+      "end_children": []
+    },
+    "/tt/body[1]/div[1]/p[3]": {
+      "parent": "/tt/body[1]/div[1]",
+      "xml_id": null,
+      "role": "p",
+      "mode": "par",
+      "attrs": {
+        "dur": "1s"
+      },
+      "anchor": "/tt/body[1]/div[1]/p[2]:end",
+      "anchor_s": "18",
+      "start_s": "18",
+      "candidates_s": {
+        "dur": "19"
+      },
+      "end_s": "18",
+      "end_source": "/tt/body[1]/div[1]",
+      "end_children": []
+    }
+  },
+  "cues": [
+    {
+      "id": "C0001",
+      "path": "/tt/body[1]/div[1]/p[1]",
+      "text": "听到提示音以后，\n请保持安静。",
+      "status": "exported",
+      "start_s": "10",
+      "end_s": "6001/500",
+      "start_ms": 10000,
+      "end_ms": 12002
+    },
+    {
+      "id": "C0002",
+      "path": "/tt/body[1]/div[1]/div[1]/p[1]",
+      "text": "左侧耳机",
+      "status": "exported",
+      "start_s": "6251/500",
+      "end_s": "7251/500",
+      "start_ms": 12502,
+      "end_ms": 14502
+    },
+    {
+      "id": "C0003",
+      "path": "/tt/body[1]/div[1]/div[1]/p[2]",
+      "text": "右侧耳机",
+      "status": "exported",
+      "start_s": "6751/500",
+      "end_s": "7751/500",
+      "start_ms": 13502,
+      "end_ms": 15502
+    },
+    {
+      "id": "C0004",
+      "path": "/tt/body[1]/div[1]/p[2]",
+      "text": "录音结束。",
+      "status": "exported",
+      "start_s": "8001/500",
+      "end_s": "18",
+      "start_ms": 16002,
+      "end_ms": 18000
+    },
+    {
+      "id": "C0005",
+      "path": "/tt/body[1]/div[1]/p[3]",
+      "text": "这句在上界之外。",
+      "status": "zero",
+      "start_s": "18",
+      "end_s": "18",
+      "start_ms": 18000,
+      "end_ms": 18000
+    }
+  ]
+}

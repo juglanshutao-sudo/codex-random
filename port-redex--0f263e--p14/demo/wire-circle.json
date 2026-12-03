@@ -1,0 +1,60 @@
+{
+  "agents": {
+    "A": 2,
+    "B": 2
+  },
+  "rules": [
+    {
+      "pair": [
+        "B",
+        "A"
+      ],
+      "nodes": {},
+      "wires": [
+        [
+          "L:2",
+          "R:1"
+        ],
+        [
+          "L:1",
+          "R:2"
+        ]
+      ]
+    }
+  ],
+  "net": {
+    "nodes": {
+      "one": "A",
+      "two": "B"
+    },
+    "interface": [
+      "u",
+      "v",
+      "keep",
+      "still"
+    ],
+    "loops": 3,
+    "wires": [
+      [
+        "one:0",
+        "two:0"
+      ],
+      [
+        "one:1",
+        "two:2"
+      ],
+      [
+        "one:2",
+        "@u"
+      ],
+      [
+        "two:1",
+        "@v"
+      ],
+      [
+        "@keep",
+        "@still"
+      ]
+    ]
+  }
+}

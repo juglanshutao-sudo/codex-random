@@ -1,0 +1,34 @@
+{
+  "slot": "P07",
+  "title": "脉冲归相 · Pulse Fold",
+  "category": "C",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P07",
+  "owner": "/root/p07",
+  "claim_event": "20261202-e4635f3d/P07/1",
+  "claim_sequence": 1841,
+  "path": "pulse-fold--e4635f3d--p07",
+  "core_mechanism": "按每个频道的物理频率计算相对最高频的冷等离子传播延迟，沿时间移位时只保留有效范围，按观测起点和固定周期累计相位箱。分子带、分子积分保留有效计数，不把失效边缘循环绕回。",
+  "purpose": "供射电台站实习观测员在短时已知脉冲星观测后，核对频率轴及色散量，判断已知周期在不同子带和子积分中是否重现。",
+  "main_user_action": "载入总强度 SIGPROC 文件，选择已知地面视周期及 DM，屏蔽坏频道；比较 DM=0、目录值和邻近试值的频率–相位/时间–相位图，标记离脉窗后导出折叠轮廓和采样权重。",
+  "inputs_outputs": "单极化/总强度 8 或 16 位 SIGPROC filterbank、频率与采样头、已知地面视周期、DM、坏道和离脉窗 → 带权脉冲轮廓 CSV、子带/子积分快照、参数与有效样本报告。",
+  "research": false,
+  "demand_driven": true,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+  "run": "python demo.py --out run-excerpt",
+  "demo": "evidence/full/band-agreement.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P07-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/bench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P07-practical-final.md",
+      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+    }
+  ],
+  "scope": "对 CAMRAS 真实记录做延迟校正、折叠与归档比对，分别显示时半和子带间的脉冲重复性。",
+  "limits": "最高两个子带的轮廓相关较弱，数据不能单独确定物理成因。"
+}

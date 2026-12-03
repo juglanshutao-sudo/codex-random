@@ -1,0 +1,283 @@
+{
+  "schema": "author-year-lens/1",
+  "kind": "analysis",
+  "style": "editor",
+  "rows": [
+    {
+      "id": "coast",
+      "initial": "van der Meer 2022",
+      "final": "Jan van der Meer 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Meer",
+            "given": "Jan",
+            "non-dropping-particle": "van der"
+          }
+        ],
+        "year": 2022,
+        "title": "coast"
+      }
+    },
+    {
+      "id": "shoal",
+      "initial": "van der Meer 2022",
+      "final": "Julia van der Meer 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Meer",
+            "given": "Julia",
+            "non-dropping-particle": "van der"
+          }
+        ],
+        "year": 2022,
+        "title": "shoal"
+      }
+    },
+    {
+      "id": "plain",
+      "initial": "de Meer 2022",
+      "final": "de Meer 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Meer",
+            "given": "Ilse",
+            "non-dropping-particle": "de"
+          }
+        ],
+        "year": 2022,
+        "title": "plain"
+      }
+    },
+    {
+      "id": "north",
+      "initial": "Boer 2022",
+      "final": "Lena de Boer 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Boer",
+            "given": "Lena",
+            "dropping-particle": "de"
+          }
+        ],
+        "year": 2022,
+        "title": "north"
+      }
+    },
+    {
+      "id": "south",
+      "initial": "Boer 2022",
+      "final": "Lena van Boer 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Boer",
+            "given": "Lena",
+            "dropping-particle": "van"
+          }
+        ],
+        "year": 2022,
+        "title": "south"
+      }
+    },
+    {
+      "id": "east",
+      "initial": "d’Arcy 2022",
+      "final": "d’Arcy 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Arcy",
+            "given": "Mia",
+            "non-dropping-particle": "d'"
+          }
+        ],
+        "year": 2022,
+        "title": "east"
+      }
+    },
+    {
+      "id": "archive",
+      "initial": "Archive Committee 2022",
+      "final": "Archive Committee 2022",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "literal": "Archive Committee"
+          }
+        ],
+        "year": 2022,
+        "title": "archive"
+      }
+    }
+  ],
+  "collisions": [
+    {
+      "label": "Boer 2022",
+      "ids": [
+        "north",
+        "south"
+      ]
+    },
+    {
+      "label": "van der Meer 2022",
+      "ids": [
+        "coast",
+        "shoal"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "operation": "given-initials",
+      "fields": [
+        "author[0].given",
+        "author[0].family",
+        "author[0].literal",
+        "author[0].dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "Boer 2022",
+          "ids": [
+            "north",
+            "south"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "L. de Boer 2022",
+          "ids": [
+            "north"
+          ]
+        },
+        {
+          "label": "L. van Boer 2022",
+          "ids": [
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "operation": "given-full",
+      "fields": [
+        "author[0].given",
+        "author[0].family",
+        "author[0].literal",
+        "author[0].dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "L. de Boer 2022",
+          "ids": [
+            "north"
+          ]
+        },
+        {
+          "label": "L. van Boer 2022",
+          "ids": [
+            "south"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Lena de Boer 2022",
+          "ids": [
+            "north"
+          ]
+        },
+        {
+          "label": "Lena van Boer 2022",
+          "ids": [
+            "south"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "operation": "given-initials",
+      "fields": [
+        "author[0].given",
+        "author[0].family",
+        "author[0].literal",
+        "author[0].non-dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "van der Meer 2022",
+          "ids": [
+            "coast",
+            "shoal"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "J. van der Meer 2022",
+          "ids": [
+            "coast",
+            "shoal"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "operation": "given-full",
+      "fields": [
+        "author[0].given",
+        "author[0].family",
+        "author[0].literal",
+        "author[0].non-dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "J. van der Meer 2022",
+          "ids": [
+            "coast",
+            "shoal"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Jan van der Meer 2022",
+          "ids": [
+            "coast"
+          ]
+        },
+        {
+          "label": "Julia van der Meer 2022",
+          "ids": [
+            "shoal"
+          ]
+        }
+      ]
+    }
+  ],
+  "bibliography_order": [
+    "archive",
+    "coast",
+    "east",
+    "north",
+    "plain",
+    "shoal",
+    "south"
+  ]
+}

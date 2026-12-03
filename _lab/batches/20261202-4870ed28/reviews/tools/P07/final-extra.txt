@@ -1,0 +1,44 @@
+$ sqv --version rc 0
+sqv 1.3.0 (sequoia-openpgp 2.0.0, using Nettle 3.10 (Cv448: true, OCB: true))
+ 
+$ sqv --cleartext --keyring /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/demo-key.asc --output /tmp/tmpobi1andk/plaintext /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/paper-folio.changes rc 0
+C5225C7B0C937DBAD47D902B3988BA4297FD10B5
+ 
+native verified plaintext matches original manifest True
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/triptych.py --root /tmp/tmpobi1andk --keyring /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/demo-key.asc /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/paper-folio.changes rc 0
+PASS  envelope=cleartext-signature-verified
+
+paper-folio_1.0-1_all.deb
+  L25 Files  836 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L21 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L23 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  836 B
+    md5 32c645667becafdede8a1dcdc6a9c642
+    sha1 2b4d0de25031ce10476e71072f470b23ffb1443f
+    sha256 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+ 
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/triptych.py --root /tmp/tmpobi1andk --keyring /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/demo-key.asc /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/paper-folio.changes rc 1
+FAIL  envelope=cleartext-signature-verified
+
+paper-folio_1.0-1_all.deb
+  L25 Files  836 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L21 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L23 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  837 B
+    md5 7ca5cd54382dd46a3697954e1d2d8112
+    sha1 a1b1d275f02b675ea35c47f82e24aa0f3c168102
+    sha256 0c181bbdd2c5aab5997505239dfd7e752e17d98dec8c2d5ebc5778b69d2e0507
+  ! Files line 25: size mismatch
+  ! Files line 25: digest mismatch
+  ! Checksums-Sha1 line 21: size mismatch
+  ! Checksums-Sha1 line 21: digest mismatch
+  ! Checksums-Sha256 line 23: size mismatch
+  ! Checksums-Sha256 line 23: digest mismatch
+ 
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/triptych.py --root /tmp/tmpobi1andk --keyring /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/demo-key.asc /tmp/tmpobi1andk/changed.changes rc 2
+ triptych: signature verification failed: Verifying signature:
+           Message has been manipulated
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/triptych.py --root /tmp/tmpobi1andk --keyring /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/signed/demo-key.asc /tmp/tool-review-4870/final/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.changes rc 2
+ triptych: keyring verification requires a cleartext-signed manifest
+

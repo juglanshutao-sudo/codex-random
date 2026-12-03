@@ -1,0 +1,82 @@
+diff --git a/ordinate_relay.py b/ordinate_relay.py
+index 942ba83f..364772d8 100644
+--- a/ordinate_relay.py
++++ b/ordinate_relay.py
+@@ -143,8 +143,8 @@ def decode(content):
+     hdr, rows = read_block(content)
+     def raw(key):
+         return hdr[key][0]
+-    def num(key, default=None):
+-        return number(*hdr[key]) if key in hdr else default
++    def num(key):
++        return number(*hdr[key])
+ 
+     for key, expected in (("JCAMPDX","4.24"), ("DATATYPE","INFRAREDSPECTRUM"), ("XYDATA","(X++(Y..Y))")):
+         if "".join(raw(key).upper().split()) != expected:
+@@ -157,7 +157,12 @@ def decode(content):
+     if (first == last) != (count == 1):
+         raise Invalid(hdr["LASTX"][1], "AXIS", "轴端点与点数矛盾")
+     step = (last-first)/(count-1) if count > 1 else Fraction(0)
+-    xfactor, yfactor = num("XFACTOR", Fraction(1)), num("YFACTOR", Fraction(1))
++    factor_labels = ("XFACTOR", "YFACTOR")
++    missing_factors = [key for key in factor_labels if key not in hdr or not raw(key)]
++    if missing_factors:
++        raise Invalid(hdr["XYDATA"][1], "MISSING_FACTOR",
++                      f"谱表缺少明确的比例因子 {', '.join(missing_factors)}；请核对原始标定")
++    xfactor, yfactor = num("XFACTOR"), num("YFACTOR")
+     for key, value in (("XFACTOR", xfactor), ("YFACTOR", yfactor)):
+         if value == 0:
+             raise Invalid(hdr[key][1], "FACTOR", f"{key} 为零")
+@@ -222,6 +227,7 @@ def decode(content):
+         raise Invalid(hdr["FIRSTY"][1], "FIRST_Y", "谱表首值与 FIRSTY 冲突")
+     report = dict(title=raw("TITLE"), version=raw("JCAMPDX"), points=count, x_unit=raw("XUNITS"),
+                   y_unit=raw("YUNITS"), x_factor=display(xfactor), y_factor=display(yfactor),
++                  factor_sources={key: dict(text=raw(key), line=hdr[key][1]) for key in factor_labels},
+                   first_x=display(first), last_x=display(last), delta_x=display(step),
+                   missing=sum(y is None for y,_ in samples),
+                   y_checks=sum(r["raw_y_check"] is not None for r in records), records=records)
+diff --git a/test_relay.py b/test_relay.py
+index 43e80d4a..562025f9 100644
+--- a/test_relay.py
++++ b/test_relay.py
+@@ -15,7 +15,7 @@ RAW = [-4,-2,0,2,4,2,0,-2,-2,-2,8,18]
+ 
+ 
+ def table(body, count, *, first=0, last=None):
+-    header = SAMPLE.split("##XFACTOR=")[0]
++    header = SAMPLE.split("##XFACTOR=")[0] + "##XFACTOR=1\n##YFACTOR=1\n"
+     return (header + f"##FIRSTX={first}\n##LASTX={count-1 if last is None else last}\n"
+             f"##NPOINTS={count}\n##XYDATA=(X++(Y..Y))\n{body}\n##END=\n")
+ 
+@@ -77,6 +77,31 @@ class RelayTests(unittest.TestCase):
+         self.assertEqual([v for v,_ in s.samples],[F(1,4),-1,51,0])
+         self.invalid(table("0.0 A\n0.5 B\n1 C",3).replace("0.5 B","1 B"),"X_CHECK")
+ 
++    def test_explicit_calibration_and_recovery(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            src = Path(tmp)/"source.jdx"
++            out = Path(tmp)/"delivery"
++            cmd = [sys.executable, str(ROOT/"ordinate_relay.py"), str(src), "--out", str(out)]
++            for removed in (["##XFACTOR=2"], ["##YFACTOR=0.025"],
++                            ["##XFACTOR=2", "##YFACTOR=0.025"]):
++                with self.subTest(removed=removed):
++                    text = SAMPLE.replace("##FIRSTY=-0.1\n", "")
++                    for record in removed:
++                        text = text.replace(record + "\n", "")
++                    src.write_text(text)
++                    failure = subprocess.run(cmd, capture_output=True, text=True)
++                    self.assertEqual(failure.returncode, 2)
++                    self.assertEqual(json.loads(failure.stderr)["code"], "MISSING_FACTOR")
++                    self.assertFalse(out.exists())
++            src.write_text(SAMPLE)
++            result = subprocess.run(cmd, capture_output=True, text=True)
++            self.assertEqual(result.returncode, 0, result.stderr)
++            report = json.loads((out/"checks.json").read_text())
++            self.assertEqual(report["factor_sources"], {
++                "XFACTOR": {"text": "2", "line": 8},
++                "YFACTOR": {"text": "0.025", "line": 9},
++            })
++
+     def test_cli_publish_and_recover(self):
+         with tempfile.TemporaryDirectory() as tmp:
+             out = Path(tmp)/"delivered"

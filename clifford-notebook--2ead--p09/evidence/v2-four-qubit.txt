@@ -1,0 +1,19 @@
+Qubits 4 | Pauli strings read q0 first
+initial  +ZIII +IZII +IIZI +IIIZ
+L  3  H 0         joint 1  +XIII +IZII +IIZI +IIIZ
+L  4  CNOT 0 1    joint 1  +XXII +ZZII +IIZI +IIIZ
+L  5  CNOT 1 2    joint 1  +XXXI +ZZII +IZZI +IIIZ
+L  6  CNOT 2 3    joint 1  +XXXX +ZZII +IZZI +IIZZ
+L  7  M 2         P(0)=1/2, P(1)=1/2
+      pre-measurement: g1 = +XXXX anticommutes with +IIZI
+      outcome 1   joint 1/2  -IIZI +ZZII +IZZI +IIZZ
+L  8  M 0         P(1)=1
+      pre-measurement: g1 × g2 × g3 = -ZIII
+      outcome 1   joint 1/2  -IIZI +ZZII +IZZI +IIZZ
+L  9  M 1         P(1)=1
+      pre-measurement: g1 × g3 = -IZII
+      outcome 1   joint 1/2  -IIZI +ZZII +IZZI +IIZZ
+L 10  M 3         P(1)=1
+      pre-measurement: g1 × g4 = -IIIZ
+      outcome 1   joint 1/2  -IIZI +ZZII +IZZI +IIZZ
+complete | path 1 | joint 1/2

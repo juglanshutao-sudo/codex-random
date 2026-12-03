@@ -1,0 +1,1778 @@
+{
+  "cumulative-seek.json:path": {
+    "exit": 0,
+    "stderr": "",
+    "report": {
+      "kernel_checked": true,
+      "offset_domain": {
+        "basis": "scratch-filesystem",
+        "maximum": 17592186040320,
+        "overflow_error": "EINVAL",
+        "first_rejected": 17592186040321,
+        "probe_calls": 64
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "p": "parent",
+            "op": "open",
+            "fd": "a",
+            "path": "x"
+          },
+          "result": {},
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 0,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {},
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 0,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 1099511627776
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 1099511627776,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 1099511627776
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 1099511627776,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 3,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 2199023255552
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 2199023255552,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 2199023255552
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 2199023255552,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 4,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 3298534883328
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 3298534883328,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 3298534883328
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 3298534883328,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 5,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 4398046511104
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 4398046511104,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 4398046511104
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 4398046511104,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 5497558138880
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 5497558138880,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 5497558138880
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 5497558138880,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 7,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 6597069766656
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 6597069766656,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 6597069766656
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 6597069766656,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 8,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 7696581394432
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 7696581394432,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 7696581394432
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 7696581394432,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 9,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 8796093022208
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 8796093022208,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 8796093022208
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 8796093022208,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 10,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 9895604649984
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 9895604649984,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 9895604649984
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 9895604649984,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 11,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 10995116277760
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 10995116277760,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 10995116277760
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 10995116277760,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 12,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 12094627905536
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 12094627905536,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 12094627905536
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 12094627905536,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 13,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 13194139533312
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 13194139533312,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 13194139533312
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 13194139533312,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 14,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 14293651161088
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 14293651161088,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 14293651161088
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 14293651161088,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 15,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 15393162788864
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 15393162788864,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 15393162788864
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 15393162788864,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 16,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 16492674416640
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 16492674416640
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 17,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "error": "EINVAL"
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "error": "EINVAL"
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 18,
+          "action": {
+            "p": "parent",
+            "op": "read",
+            "fd": "a",
+            "count": 1
+          },
+          "result": {
+            "hex": "",
+            "offset": 16492674416640
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "hex": "",
+              "offset": 16492674416640
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 19,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 0,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 16492674416640
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 16492674416640
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 20,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 0,
+            "whence": "SET"
+          },
+          "result": {
+            "offset": 0
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 0,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 0
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 0,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 21,
+          "action": {
+            "p": "parent",
+            "op": "read",
+            "fd": "a",
+            "count": 1,
+            "expect": {
+              "hex": "78"
+            }
+          },
+          "result": {
+            "hex": "78",
+            "offset": 1
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 1,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "hex": "78",
+              "offset": 1
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 1,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "differences": []
+    }
+  },
+  "cumulative-seek.json:stdin": {
+    "exit": 0,
+    "stderr": "",
+    "report": {
+      "kernel_checked": true,
+      "offset_domain": {
+        "basis": "scratch-filesystem",
+        "maximum": 17592186040320,
+        "overflow_error": "EINVAL",
+        "first_rejected": 17592186040321,
+        "probe_calls": 64
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": {
+            "p": "parent",
+            "op": "open",
+            "fd": "a",
+            "path": "x"
+          },
+          "result": {},
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 0,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {},
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 0,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 1099511627776
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 1099511627776,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 1099511627776
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 1099511627776,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 3,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 2199023255552
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 2199023255552,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 2199023255552
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 2199023255552,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 4,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 3298534883328
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 3298534883328,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 3298534883328
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 3298534883328,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 5,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 4398046511104
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 4398046511104,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 4398046511104
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 4398046511104,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 5497558138880
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 5497558138880,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 5497558138880
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 5497558138880,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 7,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 6597069766656
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 6597069766656,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 6597069766656
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 6597069766656,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 8,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 7696581394432
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 7696581394432,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 7696581394432
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 7696581394432,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 9,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 8796093022208
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 8796093022208,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 8796093022208
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 8796093022208,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 10,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 9895604649984
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 9895604649984,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 9895604649984
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 9895604649984,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 11,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 10995116277760
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 10995116277760,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 10995116277760
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 10995116277760,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 12,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 12094627905536
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 12094627905536,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 12094627905536
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 12094627905536,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 13,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 13194139533312
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 13194139533312,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 13194139533312
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 13194139533312,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 14,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 14293651161088
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 14293651161088,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 14293651161088
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 14293651161088,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 15,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 15393162788864
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 15393162788864,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 15393162788864
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 15393162788864,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 16,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 16492674416640
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 16492674416640
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 17,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 1099511627776,
+            "whence": "CUR"
+          },
+          "result": {
+            "error": "EINVAL"
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "error": "EINVAL"
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 18,
+          "action": {
+            "p": "parent",
+            "op": "read",
+            "fd": "a",
+            "count": 1
+          },
+          "result": {
+            "hex": "",
+            "offset": 16492674416640
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "hex": "",
+              "offset": 16492674416640
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 19,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 0,
+            "whence": "CUR"
+          },
+          "result": {
+            "offset": 16492674416640
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 16492674416640,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 16492674416640
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 16492674416640,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 20,
+          "action": {
+            "p": "parent",
+            "op": "seek",
+            "fd": "a",
+            "offset": 0,
+            "whence": "SET"
+          },
+          "result": {
+            "offset": 0
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 0,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "offset": 0
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 0,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "step": 21,
+          "action": {
+            "p": "parent",
+            "op": "read",
+            "fd": "a",
+            "count": 1,
+            "expect": {
+              "hex": "78"
+            }
+          },
+          "result": {
+            "hex": "78",
+            "offset": 1
+          },
+          "processes": {
+            "parent": {
+              "a": {
+                "ofd": "d1",
+                "cloexec": false
+              }
+            }
+          },
+          "descriptions": {
+            "d1": {
+              "path": "x",
+              "offset": 1,
+              "refs": 1
+            }
+          },
+          "kernel": {
+            "result": {
+              "hex": "78",
+              "offset": 1
+            },
+            "processes": {
+              "parent": {
+                "a": {
+                  "offset": 1,
+                  "cloexec": false
+                }
+              }
+            }
+          }
+        }
+      ],
+      "differences": []
+    }
+  },
+  "duplicate-expect.json:path": {
+    "exit": 2,
+    "stderr": "shared-offset: duplicate JSON key 'hex'\n",
+    "report": null
+  },
+  "duplicate-expect.json:stdin": {
+    "exit": 2,
+    "stderr": "shared-offset: duplicate JSON key 'hex'\n",
+    "report": null
+  },
+  "duplicate-fields.json:path": {
+    "exit": 2,
+    "stderr": "shared-offset: duplicate JSON key 'x'\n",
+    "report": null
+  },
+  "duplicate-fields.json:stdin": {
+    "exit": 2,
+    "stderr": "shared-offset: duplicate JSON key 'x'\n",
+    "report": null
+  }
+}

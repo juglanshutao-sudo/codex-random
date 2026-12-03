@@ -1,0 +1,54 @@
+SLOT SEASON  /  Flat-sawn walnut panel
+Decision            feasible
+Fit required        assembly at shop MC + dry/wet service
+Units               in
+Panel               black_walnut · tangential
+DCC per 1% MC       0.00274
+Model               USDA FPL-GTR-282, ch. 13, Eq. 13-3 & Table 13-5
+MC dry / shop / wet 7 / 9 / 12 %
+Opening ± error     11.25 ± 0.015625
+Grooves L / R       0.39 / 0.4 ± 0.015625 each
+Minimum per edge    hold 0.125, gap 0.0625
+Cut tolerance       ±0.0078125
+Lower bound         ≈11.58689  (dry/left, dry/right)
+Upper bound         ≈11.75363  (wet/left)
+Grid                0.015625 in × integer; 11 permissible cuts
+Allowed marks       11.59375 to 11.75
+
+NOMINAL CUT   11.671875 in   PASS
+  dry  width ≈11.60014 .. ≈11.61568 in
+    left  min hold ≈0.16726, min gap ≈0.18372 in
+          surplus hold ≈0.04226, gap ≈0.12122
+    right min hold ≈0.16726, min gap ≈0.19372 in
+          surplus hold ≈0.04226, gap ≈0.13122
+  shop  width 11.6640625 .. 11.6796875 in
+    left  min hold 0.19921875, min gap 0.15171875 in
+          surplus hold 0.07421875, gap 0.08921875
+    right min hold 0.19921875, min gap 0.16171875 in
+          surplus hold 0.07421875, gap 0.09921875
+  wet  width ≈11.75994 .. ≈11.77569 in
+    left  min hold ≈0.24716, min gap ≈0.10372 in
+          surplus hold ≈0.12216, gap ≈0.04122
+    right min hold ≈0.24716, min gap ≈0.11372 in
+          surplus hold ≈0.12216, gap ≈0.05122
+
+MEASURED TRIAL   11.625 in   PASS
+Measured width at shop MC; on cutting grid: True
+  dry  width 11.561295 .. 11.561295 in
+    left  min hold 0.147835, min gap 0.210915 in
+          surplus hold 0.022835, gap 0.148415
+    right min hold 0.147835, min gap 0.220915 in
+          surplus hold 0.022835, gap 0.158415
+  shop  width 11.625 .. 11.625 in
+    left  min hold 0.1796875, min gap 0.1790625 in
+          surplus hold 0.0546875, gap 0.1165625
+    right min hold 0.1796875, min gap 0.1890625 in
+          surplus hold 0.0546875, gap 0.1265625
+  wet  width 11.7205575 .. 11.7205575 in
+    left  min hold 0.22746625, min gap 0.13128375 in
+          surplus hold 0.10246625, gap 0.06878375
+    right min hold 0.22746625, min gap 0.14128375 in
+          surplus hold 0.10246625, gap 0.07878375
+
+Assume a centered panel and fixed opening.
+USDA estimates describe species averages at 6–14% wood MC.

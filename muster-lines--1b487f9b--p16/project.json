@@ -1,0 +1,21 @@
+{
+  "title": "潮标合队棋",
+  "category": "B",
+  "core_mechanism": "整线棋子与潮标计数定步长，每方一次移标至出发格，八邻域合队裁决",
+  "project_id": "20261202-1b487f9b-P16",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "P16 独立负责人",
+  "keywords": [
+    "棋盘游戏",
+    "Lines of Action",
+    "连通分量",
+    "潮标",
+    "棋谱回放"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python -m http.server 3216",
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "validated_source_commit": "66c1d471ab9ef0dcd056fdb0ba2caa2de4e2be22"
+}

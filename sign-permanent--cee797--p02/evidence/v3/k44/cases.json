@@ -1,0 +1,63 @@
+{
+  "seed": 53,
+  "repeats": 96,
+  "budgets": [
+    1,
+    4,
+    11
+  ],
+  "exact_rank": 12,
+  "stream": "sha256-v1 + Python random.Random.getrandbits(1)",
+  "cases": {
+    "custom": {
+      "matrix": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "truth": 24,
+      "row_degrees": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "col_degrees": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "cycle_components": null,
+      "cycle_rank": 9,
+      "gauge_distribution": {
+        "0": 338,
+        "64": 168,
+        "256": 6
+      },
+      "single_variance": "1536",
+      "single_p_zero": "169/256"
+    }
+  }
+}

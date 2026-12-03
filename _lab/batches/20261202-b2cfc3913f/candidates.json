@@ -1,0 +1,580 @@
+[
+  {
+    "slug": "bragg-breadth",
+    "title": "衍射峰宽的双重来历",
+    "category": "F",
+    "goal": "用可控粉末衍射峰宽实验证明或推翻固定反射数下扩大角度基线能稳定分离相干晶畴尺寸与微应变的假设。",
+    "action": "选择材料的已知模拟尺寸、微应变、六条峰的角度跨度及标样宽度误差，重放成对噪声试验，查看反演误差和失败峰表。",
+    "mechanism": "在各向同性 Cauchy 峰宽模型下生成以 2θ 弧度表示的积分宽度。用同角度模拟标样线性扣除仪器宽度，按 β cosθ=Kλ/D+4ε sinθ 联合反演；对照不扣仪器和固定零应变的单峰估计，并隔离共同标样偏移。",
+    "io": "波长、形状因子、两组等峰数角度、真值、重复数和样本/标样宽度噪声 → 每次的斜率截距、晶畴与应变误差、不可物理解的分母计数及角度扫描表。",
+    "distinct": "复核 arc-design--3bac--p01、fringe-wash--c1d9afb7--p01 和 span-micrometer--228c491e5f--p15。三者分别研究圆弧触测、薄膜强度带宽平均和齿形公法线。这里分离 X 射线谱线的两种展宽，显式建模标样共同偏差。目录及登记的 Williamson / 微应变 / 衍射 / 晶粒尺寸检索无直接项目。",
+    "hard": [
+      "观测宽度与标样相减后可能为负，拟合的截距也可接近零；分别计数并以无效率和有效样本误差共同判读。",
+      "扩大角度范围会改变自变量跨度和变换后的噪声，两种采样方案须共享原始宽度扰动并保留误差传播。"
+    ],
+    "unknown": "扩大角度覆盖在哪些应变和标样系统误差下同时改善尺寸与应变，何时精度收益被共同偏移遮住？",
+    "test": "固定种子与配对试次，在窄角/广角和独立/共同标样误差下报告中位绝对误差、90%分位与失效率。无噪声多峰恢复两个真值；零应变手算单峰、重复角退化和负校正宽度单独复核。",
+    "needs": "Python 标准库，公开公式，自建注明单位的理想 Cauchy 峰表。NIST 文献仅说明校准标准的用途，不把标样合成值标为实测。",
+    "value": "材料测量人员能看到追加高角峰何时值得，以及仪器标准误差多大时尺寸估计丧失可解释性。",
+    "refs": [
+      "Williamson & Hall, X-ray line broadening from filed aluminium and wolfram (1953) https://doi.org/10.1016/0001-6160(53)90006-6",
+      "NIST, Certification of Standard Reference Material 660c for powder diffraction https://www.nist.gov/publications/certification-standard-reference-material-660c-powder-diffraction",
+      "Understanding the instrumental profile of synchrotron radiation X-ray powder diffraction beamlines, IUCr (2017) https://journals.iucr.org/s/issues/2017/03/00/ie5175/index.html"
+    ],
+    "slot": "P01",
+    "path": "bragg-breadth--b2cf--p01",
+    "owner": "/root/p01",
+    "project_id": "20261202-b2cfc3913f-P01"
+  },
+  {
+    "slug": "pps-circuit",
+    "title": "抽样框顺序与消失的单位对",
+    "category": "F",
+    "goal": "检验固定一阶包含概率后，仅重新排列清册能否让系统 PPS 总量估计的设计方差和不可共同入样单位对大幅改变。",
+    "action": "提交小型单位清册、规模和观测量，指定样本数，比较按规模、按目标与交错排列，并检查造成极端方差的随机起点。",
+    "mechanism": "把正整数规模接到一条线段，限制单位长度≤步长 T/n。将累计边界对步长取模，划分均匀随机起点的精确有理区间；合并相同样本后计算 Horvitz–Thompson 总量、设计方差及每对单位的联合包含概率。",
+    "io": "带唯一 ID、整数规模与有限总体值的表，抽样数和顺序 → 起点分区、样本概率质量、各序方差、零联合包含概率清单、同边际极端序见证。",
+    "distinct": "strata-draw--33f78d6c--p04 研究有先导成本的分层均值估计，strata-orchard--68f0cdf3--p02 比较拉丁超立方积分。这里按单位规模布置单一起点的系统抽样，在有限总体上恢复整个联合包含矩阵。目录与登记的 PPS / 系统抽样 / 包含概率检索无同机制项目。",
+    "hard": [
+      "起点恰逢区间边界、规模相等或等于步长时须采用一致的半开区间并保持固定样本数。",
+      "零二阶包含概率使通用样本内方差估计遇阻，但总体已知的设计方差仍可由起点求出，两个量要分开报告。"
+    ],
+    "unknown": "同规模清册中，哪些顺序使方差最大或最小？不同零联合单位对所占比例能否解释差异，还是由观测量与样本结构决定？",
+    "test": "小清册遍历全部排列（固定首项消除循环等价），对比指定顺序与可达范围；用缩放整数票室逐起点独立复算区间法。验证 Σπ_i=n、每行 Σ(j≠i)π_ij=(n−1)π_i、HT 期望等于真总量、y 正比规模时方差为零。",
+    "needs": "Python 标准库 Fraction、itertools；公开抽样理论，自建 4–7 单位有理反例，精确遍历限小 n。",
+    "value": "抽样设计者能在已有清册上说明排序为何改变抽样风险，并查到一种排序产生的具体盲区。",
+    "refs": [
+      "Horvitz & Thompson, A Generalization of Sampling Without Replacement from a Finite Universe (1952) https://doi.org/10.1080/01621459.1952.10483446",
+      "Statistics Canada, discussion of zero pairwise inclusion probabilities and non-measurable designs https://www150.statcan.gc.ca/n1/pub/12-001-x/2013001/article/11831/section1-eng.htm",
+      "Van Berkel & Vondenhoff, Exact and approximation formulas for second-order inclusion probabilities in randomized systematic sampling (2026) https://www150.statcan.gc.ca/n1/pub/12-001-x/2026001/article/00003-eng.htm"
+    ],
+    "slot": "P02",
+    "path": "pps-circuit--b2cf--p02",
+    "owner": "/root/p02",
+    "project_id": "20261202-b2cfc3913f-P02"
+  },
+  {
+    "slug": "dilation-period",
+    "title": "三角形分母与消失的拟周期",
+    "category": "F",
+    "goal": "寻找有理三角形的顶点分母何时高估格点计数的最小拟周期，并测量已知塌缩例在离散顶点扰动下的稳定性。",
+    "action": "选取公分母和顶点坐标，沿顶点网格做一格 perturbation，查看每种形状的分母、真实最小周期、余类多项式和内点验证。",
+    "mechanism": "对每次整数伸缩用有理边作逐行整数扫描计数；按实际顶点最简分母的最小公倍数 D 分组，每余类用三点精确恢复关于伸缩倍数的二次多项式。枚举 D 的因子，逐系数验证最小周期及排除更小因子的证据。",
+    "io": "有理数三角形或 McAllister–Woods 家族参数 D，以及扰动坐标集合 → 边界/内点计数、每余类系数、最小周期、塌缩分布和失效扰动。",
+    "distinct": "复核 winding-census--4e0021--p04 和 area-origin--ece7--p02。前者积分自交路径的缠绕带，后者分析面积求和误差；这里计整数伸缩下的格点数并证明何时减少余类数。目录及登记检索 Ehrhart / 拟多项式 / 格点多边形无同机制项目。",
+    "hard": [
+      "共享顶点、水平边、严格内点和反向顶点顺序需一致处理，逐点叉积枚举独立复查小实例。",
+      "比较余类多项式必须换算到同一自变量 t；三点充分性依赖二维 Ehrhart 定理与可证的 D 周期上界，退化三角形另行处理。"
+    ],
+    "unknown": "在限定 D 与逐坐标一格扰动内，有多少例完全或部分塌缩？哪些看似相近的三角形实际恢复满周期？",
+    "test": "复现论文三角形 (0,0),(D,0),(1,(D−1)/D) 的满分母和周期 1；用 (0,0),(1,0),(0,1/D) 作满周期对照。每余类至少留出两个正倍数，独立暴力核对小三角形，负倍数多项式按互反定理与真内点数比较。",
+    "needs": "Python 标准库 Fraction、gcd、lcm；自建小分母网格，精确算术；无外部数据。",
+    "value": "离散几何学习者能够由一张点计数表推到可验证的最小周期，并查看只移动一个顶点时哪个系数发生变化。",
+    "refs": [
+      "McAllister & Woods, The Minimum Period of the Ehrhart Quasi-polynomial of a Rational Polytope https://arxiv.org/abs/math/0310255",
+      "Woods, Computing the Period of an Ehrhart Quasi-Polynomial https://www.combinatorics.org/ojs/index.php/eljc/article/view/v12i1r34",
+      "Sam & Woods, A Finite Calculus Approach to Ehrhart Polynomials https://www.combinatorics.org/ojs/index.php/eljc/article/view/v17i1r68"
+    ],
+    "slot": "P03",
+    "path": "dilation-period--b2cf--p03",
+    "owner": "/root/p03",
+    "project_id": "20261202-b2cfc3913f-P03"
+  },
+  {
+    "slug": "agreement-margins",
+    "title": "同意率相同的两组标注",
+    "category": "F",
+    "goal": "计算在标签数与原始同意数固定后，Cohen κ 和 Gwet AC1 的全部可达界，寻找两个系数把同一对标注批次相反排序的最小整数证据。",
+    "action": "指定二元分类的样本量、达成同意的数量、两位评分者阳性数的可选范围，检查边界表和发生排序逆转的成对列联表。",
+    "mechanism": "把固定一致总数与不一致总数各分配到两个格，枚举所有 2×2 表；按各自边际计算 κ 的机会同意，按合并标签比例计算 AC1 的机会同意，精确比较有理系数。对调评分者和同时翻转标签可将表归成等价类。",
+    "io": "N、同意数、可选阳性边际范围 → 可行表数、κ/AC1 上下界与达到界的表、未定义计数、两指标对同意率平局给出的相反偏好证据。",
+    "distinct": "projects/panel-rank-weighting--3b56c536--p01 枚举组别加权的共识名次，rate-reversal--fd6--p01 分解分层率差；本项目固定的是二分类双评分者的原始同意数，枚举边际对机会校正的影响。目录及登记的 Cohen/Gwet/κ/观察者一致性检索无同机制项目。",
+    "hard": [
+      "全样本落同一类时 κ 的分母为零；须以未定义状态保留该列联表，不能参与数值极值。",
+      "寻找相反排序需剔除对称重复与数值并列；对大 N 可按系数排序扫前缀极值，另用小 N 的有序表对穷举复验。"
+    ],
+    "unknown": "至少需要多少个样本才会出现两系数的严格反序？加上两人的阳性数接近的条件后，系数范围还会有多大？",
+    "test": "按 N 从小到大搜索首个双指标严格反向对；所有表数应等于 (同意数+1)(不同意数+1)，评分者换位与同时换标签后两个系数保持不变。对选中整数表展开为逐项标注独立复算，报告界值、平局与不可定义计数。",
+    "needs": "Python 标准库 Fraction、合成二元标注表与公开定义。只评价观察者间一致性，输入无需参考真值。",
+    "value": "标注负责人在比较两批质量报告时可检查高同意率条件下的边际效应，直接取回导致结论逆转的数据表。",
+    "refs": [
+      "Cohen, A Coefficient of Agreement for Nominal Scales (1960) https://doi.org/10.1177/001316446002000104",
+      "Gwet, Computing inter-rater reliability and its variance in the presence of high agreement (2008) https://doi.org/10.1348/000711006X126600",
+      "Cicchetti & Feinstein, High agreement but low kappa II (1990) https://doi.org/10.1016/0895-4356(90)90159-M"
+    ],
+    "slot": "P04",
+    "path": "agreement-margins--b2cf--p04",
+    "owner": "/root/p04",
+    "project_id": "20261202-b2cfc3913f-P04"
+  },
+  {
+    "slug": "stylus-duty",
+    "title": "测针为什么会把粗糙度读高",
+    "category": "F",
+    "goal": "测出理想圆头触针的有限半径在什么峰宽占比下会让周期矩形试样的算术平均粗糙度 Ra 由低估变成高估，并量化测点相位的影响。",
+    "action": "输入试样周期、槽深、峰宽占比、测针半径和采样间隔，逐点比较真实轮廓与最低无穿透针尖轨迹，重放偏差反号的两条曲线。",
+    "mechanism": "以周期矩形的顶台和谷底作为接触约束，取球面截线在每个横坐标的垂直接触包络；由测量轮廓自身的平均线计算 Ra。与尖针基线比较，并在固定周期、槽深下扫描针半径、峰宽占比和读数相位。",
+    "io": "三项长度、平台占比、每周期取点数与相位 → 真值 Ra=2h f(1−f)、触针轮廓、有效谷深、Ra 相对偏差及反号区间。",
+    "distinct": "最新目录和登记查触针、测针、粗糙度、stylus、roughness 均无同机制。arc-calipers--d87c50--p03 用短弧反算半径，span-micrometer--228c491e5f--p15 从齿形跨度做参数反演；本题直接求探头与表面接触包络，研究平均线改变导致的粗糙度符号反转。",
+    "hard": [
+      "在周期交界、窄深槽及针半径小于槽深时，需区分在谷底、台面和上沿接触，避免边界外插。",
+      "有限针宽与有限采样相位同时改变均值线，须单独量化连续形态偏差及取点误差。"
+    ],
+    "unknown": "在固定槽深周期比下，临界峰宽占比如何随半径变化？粗采样能否把本来读高的情形判成读低？",
+    "test": "用矩形轮廓精确 Ra、零半径和零高度作对照。独立密网格用离散最大包络逼近解析轮廓，对跨周期、窄槽与宽槽做网格加密；至少列出一对经加密仍符号相反的几何参数，否则报告未找到。",
+    "needs": "Python 标准库、合成微米轮廓；仅模拟刚性静态接触，不依赖仪器或真实工件。",
+    "value": "检验人员可判断标样平台宽度和在用测针半径的组合是否会制造系统偏差，尤其可解释更钝的针在某些标准件上反而读出更大的 Ra。",
+    "refs": [
+      "NIST, The Effect of Tip Size in Calibration of Surface Roughness Specimens with Rectangular Profiles https://www.nist.gov/publications/effect-tip-size-calibration-surface-roughness-specimens-rectangular-profiles",
+      "NIST, Stylus Tip-Size Effect on the Calibration of Periodic Roughness Specimens with Rectangular Profiles https://www.nist.gov/publications/stylus-tip-size-effect-calibration-periodic-roughness-specimens-rectangular-profiles",
+      "Villarrubia, Algorithms for Scanned Probe Microscope Image Simulation, Surface Reconstruction, and Tip Estimation https://www.nist.gov/publications/algorithms-scanned-probe-microscope-image-simulation-surface-reconstruction-and-tip"
+    ]
+  },
+  {
+    "slug": "azimuth-spacing",
+    "title": "八方读数里的重复方向",
+    "category": "F",
+    "goal": "量化在把连续方向舍入罗盘刻度后，沿用连续 Rao 间距阈值会如何改变实际误报率；在相同离散零分布显著性水平下比较它和 Rayleigh 检验对单峰和对跖双峰的功效。",
+    "action": "选择 4、6 或 8 方刻度，给定观测数及单峰或双峰的离散概率，查看模拟连续阈值和精确离散尾概率、误报与检出率。",
+    "mechanism": "将排序后的角间距连同首尾差计算 Rao U，保留重复方向产生的零间距；穷举小型多项占位向量并按序列数加权，形成均匀零假设和指定备择下的精确分布。Rayleigh 以同一占位向量的一阶合向量长度为统计量，零假设按同刻度标定。",
+    "io": "刻度数、样本数、检验水平、可选方向概率 → 按观测值汇总的概率质量、非随机检验实际水平、连续阈值误报率与配对功效表。",
+    "distinct": "在最新登记中 Rao spacing / 圆周均匀 / Rayleigh / 方向均匀等检索未找到同机制。compass-resultant--7ef6--p03 研究圆平均方向误差与覆盖率；本题用圆上间距及离散多项枚举研究均匀性原假设的显著性水平，方向估计不作为目标。",
+    "hard": [
+      "一次占位向量对应不同数量的观测排列，若对向量等权会系统性算错显著性；零间距及绕回区间均须保留。",
+      "非随机离散检验的实际水平可能远小于目标水平；跨检验功效需同时列出实际水平，或用边界随机化精确对齐。"
+    ],
+    "unknown": "哪些 N 与刻度数组合会使连续阈值误报超出名义水平？在严格匹配实际水平后，间距统计量相对合向量对两个对跖簇能多检出多少？",
+    "test": "小 N 对全部有序刻度序列直接枚举，复核占位质量之和、尾部及旋转不变性；用另外种子估计连续标定阈值的不确定性。报告 α=0.05 时的严格尾检验及边界随机化，两极对跖例须显式给出零一阶合向量。",
+    "needs": "Python 标准库；用分数表达离散概率，4/6/8 方合向量平方可用整数与根号二项去重，小 N 下可完全穷举。",
+    "value": "使用方向编码器或人工罗盘刻度的人可以检验所报方向是否集中，而不会把粗分箱产生的大量重复误读成真正的方向偏好。",
+    "refs": [
+      "Landler, Ruxton & Malkemper, Grouped circular data: advice for effectively implementing statistical procedures https://pmc.ncbi.nlm.nih.gov/articles/PMC7373216/",
+      "Levitin & Russell, Rao’s Spacing Test, authored description and simulation tables https://jammalam.faculty.pstat.ucsb.edu/html/favorite/test.htm",
+      "R circular package, Rao’s Spacing Test of Uniformity https://search.r-project.org/CRAN/refmans/circular/html/rao.spacing.test.html"
+    ]
+  },
+  {
+    "slug": "earth-turn-sheet",
+    "title": "观测时刻地球定向表",
+    "goal": "给天文归档员一份可重算的观测时刻地球定向参数交接单。",
+    "action": "载入某日保存的 IERS finals2000A 表、闰秒表和观测 MJD 清单，选择允许使用的观测或预报等级，逐曝光导出 UT1−UTC 和极移。",
+    "mechanism": "按官方定长栏位独立解读 UT1 和极移，优先用有效的 B 终值，否则区分 A 实测与预报；用 TAI−UTC 将 UT1−UTC 转为连续的 UT1−TAI，再作日间内插并还原。",
+    "io": "finals2000A、闰秒生效日期清单、MJD UTC → 每时刻的秒/角秒、两端行号、发布等级、无解原因 CSV。",
+    "distinct": "20261201-60acf055-P05 Epoch Ribbon 只审计 RINEX 观测历元覆盖；20261202-c7a91-P08 对变星观测折相。这里根据 IERS 发布数据计算时标与极移的逐曝光校正。",
+    "hard": [
+      "UT1 与极移各有 I/P 标志，B 列在临近文件尾可独立为空。",
+      "跨闰秒边界要保留 UT1−UTC 整秒跳变，空日、表外或用户禁止预报时不能补造值。"
+    ],
+    "unknown": "待验证真实快照末尾缺栏与 A/B 切换是否导致普通的逐日线性内插悄悄混入预测量。",
+    "test": "核对公开样本 MJD 61287 的 B 值 x=0.207145″、y=0.338025″、UT1−UTC=0.0010332 s；以 2016 年末历史段、受控的缺日/预报边界对照 Astropy 实现。",
+    "needs": "Python 标准库、固定宽度文本和小型 UTC MJD 清单；独立复验可用 Astropy。",
+    "value": "观测归档可携带所用原始发布行，数月后仍可重算并查明当时是否用了预测值。",
+    "demand": "Astropy IERS 文档说明时标/坐标变换会查 IERS 的逐日值，近期观测可能依赖预报，离线使用必须准备数据表。",
+    "refs": [
+      "USNO《finals2000A 字段说明》 https://maia.usno.navy.mil/ser7/readme.finals2000A",
+      "USNO《finals2000A.daily》公开定长样本 https://maia.usno.navy.mil/ser7/finals2000A.daily",
+      "Astropy《IERS data access》 https://docs.astropy.org/en/stable/utils/iers.html",
+      "Astropy IERS 插值实现 https://docs.astropy.org/en/stable/_modules/astropy/utils/iers.html"
+    ],
+    "category": "C",
+    "slot": "P05",
+    "path": "earth-turn-sheet--b2cf--p05",
+    "owner": "/root/p05",
+    "project_id": "20261202-b2cfc3913f-P05"
+  },
+  {
+    "slug": "stableford-return",
+    "title": "差点逐洞计分复核",
+    "goal": "让高尔夫俱乐部赛事委员会复核个人 18 洞 Stableford 赛返回的记分卡。",
+    "action": "输入球场逐洞标准杆、让杆顺序、各球员比赛差点及原始杆数或捡球标记，按洞审查积分差异并导出比赛底稿。",
+    "mechanism": "按已给定 Playing Handicap 在 18 洞上循环分配让杆，plus 差点从最高序号洞反向还杆；分别记录待交分、已捡球与打完，依指定目标计算该洞积分。",
+    "io": "18 洞球场 CSV + 计分卡 CSV → 逐洞收还杆、净杆、积分、待定项和有凭据的总分。",
+    "distinct": "20261201-deda2bae-P06 第十格记分簿是保龄球待计奖励。此工作流按球场逐洞的索引分派收还杆并核对赛事积分。",
+    "hard": [
+      "超过 18 的差点需循环让杆，plus 差点的方向与顺序均反转。",
+      "比赛途中空白与明确捡球在总分上意义不同；终卡零分洞与可得分洞需要不同的数据完整性检查。"
+    ],
+    "unknown": "球场自设的固定目标是否与标准杆相同，需要将两者作为独立资料保存，并显式标记标准个人赛范围。",
+    "test": "Rosenqvist 论文实例第 1/2/3/5 洞分别 1/0/2/3 分；+2 差点要在 SI 18、17 各还一杆；27 差点在 SI 1–9 各获两杆。",
+    "needs": "Python 标准库、俱乐部逐洞 CSV、公开规则与已逐洞解说的记分卡样例。",
+    "value": "委员会可复核返回卡上的积分差异，直接指明产生差异的是哪一洞、让杆方向或捡球状态。",
+    "demand": "R&A Rule 21.1b 明确赛事委员会负责计算各洞积分，并在差点赛中先将让杆计入逐洞成绩。",
+    "refs": [
+      "R&A《Rule 21, Stableford》 https://www.randa.org/rog/the-rules-of-golf/rule-21",
+      "USGA《Stroke Index Allocation FAQ》 https://www.usga.org/content/usga/home-page/handicapping/world-handicap-system/world-handicap-system-usga-golf-faqs/faqs---stroke-index-allocation.html",
+      "Olof Rosenqvist 论文第 1 表及逐洞解说 https://link.springer.com/article/10.1007/s11166-026-09489-7"
+    ],
+    "category": "C",
+    "slot": "P06",
+    "path": "stableford-return--b2cf--p06",
+    "owner": "/root/p06",
+    "project_id": "20261202-b2cfc3913f-P06"
+  },
+  {
+    "slug": "relay-map-proof",
+    "title": "接力分图公平性校样",
+    "goal": "定向赛路线监督在印接力赛地图前确认同一组别的各队合计跑过相同方向和次数的赛段。",
+    "action": "导入路线设计软件导出的 IOF 3.0 CourseData，选择可比组、指定基准队或计划，逐队核对分图，打印能定位到棒次的差异单。",
+    "mechanism": "以比赛阶段、路线族与路线名解析队员分图；对各路线相邻控制点生成有方向且保留次数的赛段多重集，再以队为单位聚合求差，列出每条差异的路线与棒次。",
+    "io": "IOF CourseData XML + 可选可比组/基准队 → 每队每棒分图单、缺余赛段、不可比较原因及分图证据。",
+    "distinct": "20261201-6f39c2-P06 ForkLeg 与 20261201-c79237b0b4-P07 对赛后 ResultList 逐段排位；20261201-228c491e5f-P05 匹配个人指卡。此处在赛前验证所有分图的合计路径是否公平。",
+    "hard": [
+      "重复点、反向边和分支换序要保留方向及重数，仅比较经过点的集合会误判。",
+      "同一 XML 可含并行棒、重复号码、不同路线族；不同平行人数需分开核查，歧义引用需定位。"
+    ],
+    "unknown": "同一数据交换文件可能缺少班组或并行棒条件，需验证软件能否让监督指定可比组并明确只证明相对公平。",
+    "test": "IOF 官方 Step4 有 3 条路线、2 个 TeamCourseAssignment，含 LegOrder；Purple Pen 导出用例有 19 条路线、72 条队伍分派；分组后交换整棒保持多重集、替换一张图或反向赛段要定位到责任棒次。",
+    "needs": "Python 标准库 XML、公开 IOF 与 Purple Pen 导出实例，无计时系统或指卡设备依赖。",
+    "value": "印刷前可把一张分错的地图追回到队号、棒次与赛段，并区分资料不足和可证实的不公平。",
+    "demand": "Orienteering South Australia 的 Purple Pen 办赛教材要求各队合计跑同样的赛段，说明分叉、分图和赛前打印的实际操作。",
+    "refs": [
+      "Orienteering South Australia《Using Purple Pen for Course Planning》 https://sa.orienteering.asn.au/images/gfolder/about/guidelines_policy/EventManagement/14_Using_Purple_Pen_For_Course_Planning.pdf",
+      "IOF《Data Standard 3.0》 https://orienteering.sport/iof/it/data-standard-3-0/",
+      "IOF 官方接力 Step4 示例 XML https://raw.githubusercontent.com/international-orienteering-federation/datastandard-v3/master/examples/CourseData_Relay_Step4.xml",
+      "Purple Pen relay_expected_v3 公开导出样本 https://raw.githubusercontent.com/petergolde/PurplePen/master/src/TestFiles/exportxml/relay_expected_v3.xml"
+    ],
+    "category": "C",
+    "slot": "P07",
+    "path": "relay-map-proof--b2cf--p07",
+    "owner": "/root/p07",
+    "project_id": "20261202-b2cfc3913f-P07"
+  },
+  {
+    "slug": "scent-stock-sheet",
+    "title": "调香母液换算称量单",
+    "goal": "帮助调香工作室把试香小样按原有效香料比例复配到现有母液浓度，定量判断目标总重是否可达。",
+    "action": "导入配方称量 CSV，给原料选择现有母液的质量浓度，指定目标批量，逐行查看应称原液、随瓶带入的溶剂及仍需补足的载体。",
+    "mechanism": "按原浓度把称量克数分解成净香料和载体，经批量缩放后用新瓶浓度反解称量克数；比较内带载体与目标余量，若超量输出具体差额、材料贡献及当前库存下可达的最高净香料占比。",
+    "io": "原配方 CSV（克数、质量百分数）、替换母液表、目标克重及香料强度 → 新称量表、载体结余、各净香料克数、有效比例和不可行见证。",
+    "distinct": "20261201-a93e6c-P05 Glaze Balance 按氧化物比例计算陶釉组成；20261202-b9067e688427-P08 面团水温校准簿推算工艺用水温度。这里从已称的工作液还原净香料，再换浓度复配并检查内带载体。",
+    "hard": [
+      "同一种香料不同浓度的称量行须先按净量归并，未知载体单列，克数和质量百分数的分母不能混用。",
+      "当替换母液太稀时，负的补溶剂是无法满足给定批重和强度的证明，不能归零后继续宣称批量正确。"
+    ],
+    "unknown": "工作室称量 CSV 通常只标浓度不标载体种类，报告需区分总载体可核与具体载体账务未知。",
+    "test": "PerfuMate 七行原始公开 CSV 共 10.00 g，净香料 8.65 g、内带载体 1.35 g。1 g 的 10% Ambroxan 换 20% 瓶应称 0.50 g 并补载体 0.50 g；若换 5% 瓶且保留所有净香料，10 g 目标超出 1 g。",
+    "needs": "Python 标准库 decimal/csv；用户只需原始质量、质量浓度和已知的溶剂标签。",
+    "value": "工作室能用不同浓度的库存瓶复刻同一净香料比例，并在称量前知道是否有足够的溶剂余量。",
+    "demand": "Institute for Art and Olfaction 的师训教材说明香料常用不同载体和稀释剂量提高称量可控性；PerfuMate 的导入规范明确每行必须记录所称瓶重及该瓶浓度。",
+    "refs": [
+      "Institute for Art and Olfaction《Working with Scent》 https://artandolfaction.com/wp-content/uploads/2024/10/2024_IAO_PRIMER_.pdf",
+      "PerfuMate《Perfume formula template》含逐料表 https://perfumate.app/learn/perfume-formula-template",
+      "PerfuMate 七种香料下载用 CSV，已读取全部 7 行 https://perfumate.app/perfume-formula-template.csv",
+      "Perfumer & Flavorist《Solutions: Solutions or Problems?》讨论稀释称量与微量材料精度 https://img.perfumerflavorist.com/files/base/allured/all/document/2016/02/pf.0005.pdf"
+    ],
+    "category": "C",
+    "slot": "P08",
+    "path": "scent-stock-sheet--b2cf--p08",
+    "owner": "/root/p08",
+    "project_id": "20261202-b2cfc3913f-P08"
+  },
+  {
+    "slug": "aggregate-water-ticket",
+    "title": "湿骨料批次称量复核单",
+    "goal": "拌合站材料员按指定配合比和当班砂石含水实测，复算称料单上的湿骨料量及外加水。",
+    "action": "录入已批准的饱和面干基准量、堆料含水测定的分母和批量，核查当班票据上的骨料、水秤读数，按材料分列调整贡献。",
+    "mechanism": "按 FHWA 干基总含水率与吸水率路径，或按 Iowa 湿基自由水率路径展开；守恒重建湿骨料质量、其相对 SSD 的带入/吸水及待加水，另记称量舍入。",
+    "io": "SSD 基准配方和实测水分 CSV + 批量 + 可选实称质量 → 分料称量单、水分修正量、总水守恒和票据差额。",
+    "distinct": "20261202-b9067e688427-P08 面团水温校准簿据历史批次反推温度和摩擦因子；20261201-a93e6c-P05 Glaze Balance 换算陶釉化学组成。本工具按砂石含水测定口径修正批准配方的湿骨料与批水。",
+    "hard": [
+      "干基总含水百分数与以湿料作分母的自由水率公式不同，须拒绝缺分母或缺吸水率的数据。",
+      "比饱和面干条件更干的骨料会吸水，方向反转，按每种材料分别舍入又可能影响票据对账。"
+    ],
+    "unknown": "现场取整习惯是否会形成 1–2 磅差额，需保留未舍入计算与票面整数两种守恒账。",
+    "test": "Iowa DOT PCC II 实例 1 提供 SSD 粗 1665、细 1366、设计水 246 lb；以湿基自由水率 0.3%、3.1% 得 1670、1410、197 lb。第二例粗料改 0.5%，应得 1673、1410、194 lb；另按 FHWA 表逐格比对干基输入。",
+    "needs": "Python 标准库、离线批单与水分测定；附政府教材公开数值样张及 FHWA Form 1638 空白逐格表。",
+    "value": "材料员可查明称量差来自含水数据的分母、湿砂随带水还是票据取整，并留下带单位的复算底稿。",
+    "demand": "Iowa DOT IM 527 要求现场记录调整后的各骨料质量、材料带水、实际投水与总水；FHWA Form 1638 给出另一种以干基总水及吸水率为输入的正式底稿。",
+    "refs": [
+      "Iowa DOT《Materials I.M. 527》公开计算实例 https://ia.iowadot.gov/erl/current/im/content/527.htm",
+      "Iowa DOT《Portland Cement Concrete Level II》69 页可复算样张 https://iowadot.gov/media/398/download?inline=#page=69",
+      "FHWA《Form 1638 Aggregate Moisture/Absorption Corrections》 https://highways.dot.gov/sites/fhwa.dot.gov/files/docs/federal-lands/materials/forms/13066/1638_v6.pdf"
+    ],
+    "category": "C"
+  },
+  {
+    "slug": "pennant-vector",
+    "title": "风旗弯道",
+    "category": "B",
+    "goal": "让纸笔竞速爱好者以惯性穿过山谷旗门，用有限转向跑完分段计时赛。",
+    "action": "每步选择二维整数加速度，看预计落点和滑行线，依次穿过旗门并冲线；赛后重开挑战自己的轨迹。",
+    "mechanism": "位移延续上一步速度。旗门按其纹向封住下一回合的一个加速度分量，高速跨门按线段交点先后依次判定。",
+    "io": "赛道、速度、操作序列→合法路径、圈速、碰线原因与可回放的成绩单。",
+    "distinct": "风标对航 tack-signals--1cb6--p10 以双方同时选航向和风向抢标；库边连线 cushion-run--6e0609a3--p10 计算碰库反射。本作使用整数惯性、单拍轴锁和有序穿门，不反弹。",
+    "hard": [
+      "确定一段的越线方向、擦角和多门的精确顺序",
+      "求出不同轴锁赛道的可达最短路线，把制动提前量讲清楚"
+    ],
+    "unknown": "有些旗门位置可能令轴锁毫无实际影响。",
+    "test": "至少三条规则递进路线各有有效回放。构造一个选择错旗后多付至少一拍的分叉，另测高速穿墙、反向穿门、重开与存读。",
+    "needs": "键盘或逐回合命令输入；无需外部资产；若设数字演示即提供可读的逐手和整场赛道图。",
+    "value": "让玩家看到同一转弯为什么要提前刹车，并能用自己的下一局验证。",
+    "refs": [
+      "MAA Racetrack 纸笔规则与加速度格 https://connect.maa.org/viewdocument/racetrack?CommunityKey=23b1e210-33fb-4cc6-b294-019eb20eba58&tab=librarydocuments",
+      "Martin Gardner's Racetrack 可运行的矢量轨迹 https://mckoss.com/racetrack/",
+      "Vector Rally 的最优线与计时比较 https://apps.apple.com/us/app/vector-rally/id6792510160"
+    ],
+    "slot": "P09",
+    "path": "pennant-vector--b2cf--p09",
+    "owner": "/root/p09",
+    "project_id": "20261202-b2cfc3913f-P09"
+  },
+  {
+    "slug": "veneer-pairs",
+    "title": "木纹嵌片台",
+    "category": "D",
+    "goal": "让薄木镶嵌作者在动用木皮前决定纹理方向、底板和嵌片的配对、试片观测与缝隙预算。",
+    "action": "给闭合分区选木皮、转纹理、指定上下叠层，输入试片厚度与实测切缝，预览拼好的图并导出两层的等大定位稿。",
+    "mechanism": "用同一共享边标识配对底板孔和嵌片。用厚度与倾角估计横向偏移并与明确测量平面的切缝比较，翻转片层要同时翻转纹向和切侧；用独立试片图显示预测的缝隙或干涉。",
+    "io": "带毫米尺度的简单闭合轮廓、上下板厚度、纹理方向与切缝→配对定位页、纹向图、材料清单、试片和重开文件。",
+    "distinct": "KerfNest（kerf-nest--55f5--p10）将箱体指接面板排进板材；Patch Parlor（patch-parlor--993475da--p16）在像素重叠区求合成缝。本作解决两层木皮叠切后的同边嵌合与实测校准。",
+    "hard": [
+      "区分水平测缝与锯片法向厚度，保证叠层/倾斜翻面后有正确的间隙符号",
+      "同一细长闭合曲线外扩时可能自交，要识别不可制造轮廓并在纸稿上定位"
+    ],
+    "unknown": "木皮弹性和操作者的偏差会让理论配合与实物不一致。",
+    "test": "为两种厚度导出原创鸟羽镶嵌与试片，重开保持纹向和配对；用圆形可解析样件、反向轮廓和零倾角核对预测。无真实试片时只报告几何校核。",
+    "needs": "CPU、SVG/可打印页与明确的毫米标尺。若要宣称实物配合，需要工匠提供同材试片量测。",
+    "value": "美国镶嵌协会教材说明叠切时角度与板层影响配合，成对配图可避免做反纹向并可先在试料上测缝。",
+    "refs": [
+      "American Marquetry Society 教师手册的双斜切及试片 https://www.americanmarquetrysociety.com/pdf/InstructorHandbook.pdf",
+      "Don Rowland 的两层木皮工序与设备校准 https://www.woodcraftguild.org.au/wp-content/uploads/2022/06/Double-Bevel-Marquetry-June-2022.pdf",
+      "David J. Marks 的双斜切镶嵌图解 https://djmarks.com/davids-blog/archive-articles/double-bevel-marquetry/"
+    ],
+    "slot": "P10",
+    "path": "veneer-pairs--b2cf--p10",
+    "owner": "/root/p10",
+    "project_id": "20261202-b2cfc3913f-P10"
+  },
+  {
+    "slug": "two-torn-shores",
+    "title": "一张纸的两岸",
+    "category": "A",
+    "goal": "以一张原纸做出渡口两岸的原创双联画；读者看纸面原有的邮戳、船棚或窗灯怎样被一次断裂分在两边。",
+    "action": "选择出发、失约、返航三个场景中的一张，从上边挑起一个撕口并拖到页底，分开或合拢两片纸，保存自己的双联。",
+    "mechanism": "在带方向的离散纸纤维阻力场上求穿经手势锚点的单条裂线路径，断口两侧共享轮廓与原始画面坐标。错开两半时才能看见边缘毛纤维与夹在中间的海。",
+    "io": "原创场景、种子、手势和张开距离→可重演的撕纸过程、两幅互补画片与合装大图。",
+    "distinct": "Carbon Rubbing Atlas（carbon-rubbing--f33702--p13）累计拓印石墨，Patch Parlor（patch-parlor--993475da--p16）从不同斑块合成贴图。本作撕开同源图，正负两片可严丝合回，叙事来自两岸共享的断口。",
+    "hard": [
+      "裂线保持单连通而且紧邻手势，纤维方向变化会引出可见差别",
+      "拆分、合回和导出用同一原始像素坐标，边缘毛丝不能掩盖画面焦点"
+    ],
+    "unknown": "全自动生成的纸边和故事标志可能互不呼应。",
+    "test": "演示三段原画与两种手势。逐像素验证两片核心遮罩互补、复原覆盖完整，验证同种重放；另用人工盲看片复核撕前撕后可辨认的渡口细节。",
+    "needs": "原创几何或手绘矢量场景、离线可复现的 CPU 渲染和图像导出。",
+    "value": "观者可以亲手决定同一张风景被带走和留下的部分，成品可独立成对装裱。",
+    "refs": [
+      "MoMA 馆藏 Arp 的偶然性纸片构图 https://www.moma.org/collection/works/37013",
+      "MoMA 对 Matisse 彩纸剪切与空间安排的说明 https://www.moma.org/interactives/exhibitions/2014/matisse/the-cut-outs.html",
+      "Eric Carle Museum 关于手涂薄纸叠色的工艺 https://carlemuseum.org/about/about-eric-carle/artistic-process"
+    ],
+    "slot": "P11",
+    "path": "two-torn-shores--b2cf--p11",
+    "owner": "/root/p11",
+    "project_id": "20261202-b2cfc3913f-P11"
+  },
+  {
+    "slug": "sundown-porters",
+    "title": "影子搬运工",
+    "category": "B",
+    "goal": "让解谜玩家逐步穿过晒图院，把怕光的底片送进暗门。",
+    "action": "预看本拍与下拍地影，选择走、等待或推遮阳柱；在投影交叠处换乘，闯过多座院子并复盘。",
+    "mechanism": "离散日向每拍推进一格，相同柱位随照射方向和柱高投出不同长度的阴影。先执行走或推，再转动太阳，落点在动作后的当前日向和下一日向均受遮挡才可过拍。",
+    "io": "院图、柱高、起始日相和动作→每拍遮阴状态、底片曝光失败原因、结局及可重放动作单。",
+    "distinct": "影席棋 shadow-quorum--33f78d6c--p14 沿视线投票；闭馆之后 shutterwatch--d5305138--p13 是警卫视锥和声响证据。本作的通路由可动柱、相位及两时刻的影子交集产生。",
+    "hard": [
+      "统一推柱和时相推进的遮挡边界，给玩家展示失败的具体那一拍",
+      "避免玩家只靠原地等待过关，每个机制关保留可验证的必要推进动作"
+    ],
+    "unknown": "双相都要受阴的要求可能让场景过窄；开放长期阴凉区改善入门。",
+    "test": "三类关卡有逐手解并实际通关，至少一关必须推柱、一关必须等待。一手落在当前阴影却暴露于下拍的反例须明确失败；存读及重开一致。",
+    "needs": "有限状态求解、简单方向输入、颜色以外的明暗符号，无需商业素材。",
+    "value": "用移动柱和日影换乘，把对下一拍的空间推理变成一场可重试的送件。",
+    "refs": [
+      "SCHiM 以影子本身作行走空间 https://schim.iam8bit.com/",
+      "A Monster's Expedition 用可推物件改造连接关系 https://www.monsterexpedition.com/",
+      "Sokoban 的逐步推箱与死角复盘 https://tibumo.com/sokoban/"
+    ],
+    "slot": "P12",
+    "path": "sundown-porters--b2cf--p12",
+    "owner": "/root/p12",
+    "project_id": "20261202-b2cfc3913f-P12"
+  },
+  {
+    "slug": "ribbon-lexicon",
+    "title": "字条两头吃",
+    "category": "B",
+    "goal": "给识字游戏玩家一段两端均有歧义的短句，每轮摘一个词争夺字条中的高价值词眼。",
+    "action": "两人或一人对电脑，从公共字条任一端取走词库中可识别的连续词；选择词长与取得的词眼，决胜后查看错过的词。",
+    "mechanism": "状态为剩余连续区间；两端的重叠词使一次取走会破坏对手以后的切词。按场景明示关键词价值，只能取词典条目；无合法词则放弃余段结算，有限回合可精确反推。",
+    "io": "原创字条、封闭小词典和词眼分值→合法切法、双人局、双方所得词和可重复棋谱。",
+    "distinct": "半词客厅 prefix-parlor--deda--p10 轮流延长未完成前缀，词梯排题室 ladder-atelier--a91b87--p12 编排词梯。本作从完整句子的两端消耗可重叠词，区间争夺会改变下一手边界。",
+    "hard": [
+      "事先编出自然且两头都有真歧义的中文句，不依赖外部断词器",
+      "在相同差分下解释并列最优切法，含两端同时指向同一个词的去重"
+    ],
+    "unknown": "原创句库可能词汇太窄，使多关出现唯一显然选择。",
+    "test": "至少四条主题字条，逐局重放，展示贪取最长词失利的反例，用穷举核对最优策略。",
+    "needs": "离线可审阅的有限中文词表、人类校读、小型规则裁判。",
+    "value": "从对手下一次可能进行的切词看见一个汉语词界怎样影响整局。",
+    "refs": [
+      "Scrabble 的词项裁定和计分 https://instructions.hasbro.com/en-us/instruction/scrabble-board-game",
+      "Quiddler 的字牌分数与回合规则 https://www.setgame.com/sites/default/files/instructions/QUIDDLER%20INSTRUCTIONS%20-%20ENGLISH_0.pdf",
+      "Bananagrams 的共享素材与重新组词 https://www.asmodee.co.uk/blogs/news/bananagrams-rules"
+    ]
+  },
+  {
+    "slug": "tetra-reel",
+    "title": "四季翻环",
+    "category": "D",
+    "goal": "让纸雕作者把四组图像安排在一个可反复翻转的四面体纸环上，在每次翻转时读到下一季。",
+    "action": "载入或绘制四枚表盘式图，标注拼接方向，逐面预览翻面次序并导出同一条纸网和糊边。",
+    "mechanism": "使用已知可翻动的经典八节等面四面体环模板，将每个表盘扇片按其面序、朝向映射到相应节段的局部三角形，闭环后的四个读取状态另行正向重建。",
+    "io": "四幅分区图、尺寸与首节设置→可印环带、接边方向、逐状态重建图和保存配置。",
+    "distinct": "Fold Atelier（flexagon-atelier--bcb7c28963--p10）是平面六边形纸瓣的正反纸层置换；铰链灯笼（hinge-lantern--7ef6--p14）操作一棵展开树。本作保有闭合三维四面体链的节向与每一铰边约束。",
+    "hard": [
+      "保证绕一圈末端接回首节且四幅图各扇片均同向",
+      "导出折线、纸缝和内外朝向后可用标记面独立重建每一次显图"
+    ],
+    "unknown": "纸厚与粘边宽度会影响翻动流畅度，数字图样不能单独验证手感。",
+    "test": "逐面编号与方向标记作四态重建，闭合缝两边尺寸相同，测量导出标尺；没有实物折制时声明数值验证范围。",
+    "needs": "尺寸明确的标准环模板、SVG/PDF 打印与裁折说明；实体验证需要纸张。",
+    "value": "给纸作者可重复装配的同一张模板，同时能检查作品翻到第三幅时是否出现倒图。",
+    "refs": [
+      "NMT 的纸环分节和装配指导 https://tremor.nmt.edu/activities/origami/kaleidocycle/home.html",
+      "Bridges 对八节纸翻环形态的实物图解 https://archive.bridgesmathart.org/2018/bridges2018-567.pdf",
+      "Mathematische Basteleien 的环构型与可翻转约束 https://www.mathematische-basteleien.de/kaleidocycles.htm"
+    ]
+  },
+  {
+    "slug": "shipment-dual",
+    "title": "运量对偶账 · Shipment Dual",
+    "goal": "运筹人员在最低承运量、线路容量和收发平衡约束下核验最小费用方案或定位无法满足的线路组合。",
+    "action": "编辑节点收发量和有上下界的线路，计算后独立回放每条线路与最优性证书。",
+    "mechanism": "先消去弧下界并以辅助网络寻找可行流，再用残量负环消除改进成本；无负环时给出对偶势与逐弧约化费用，行不通时给出阻割。",
+    "io": "带整数成本、上下界和节点平衡的网络 → 分线计划、总成本、势函数或不可行见证。",
+    "distinct": "freight-lots--bcb7c28963--p02 用固定启用费用对供应站做状态动态规划；这里按可循环有向弧建模强制最低流量，提供独立原始/对偶证书。",
+    "hard": [
+      "下界偏移和供需符号全程一致，费用含强制基础流量",
+      "带反向弧和负成本环时生成可核验的对偶势或割缺口"
+    ],
+    "unknown": "整数负环消除在极大容量的最坏情况下可能需要大量迭代。",
+    "test": "小图穷举所有整数流求最优成本，独立验证守恒、割容量、逐残量弧非负约化成本及扰动证书拒绝。",
+    "needs": "Python 标准库、小型整数网络。",
+    "value": "优化系统探索，独立检查的证书让调度方案可审计。",
+    "refs": [
+      "https://developers.google.com/optimization/flow/mincostflow",
+      "https://github.com/google/or-tools/blob/stable/ortools/graph/min_cost_flow.h",
+      "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.flow.network_simplex.html"
+    ],
+    "category": "G",
+    "slot": "P13",
+    "path": "shipment-dual--b2cf--p13",
+    "owner": "/root/p13",
+    "project_id": "20261202-b2cfc3913f-P13"
+  },
+  {
+    "slug": "row-quarry",
+    "title": "音列采石场 · Row Quarry",
+    "goal": "作曲者锁定希望保留的音和有向音程，找到可继续创作的全音程序列，并能直接试听或导入工作站。",
+    "action": "用音级模板固定任意位置、搜索补全，变换原形或倒影，再导出一份双声部的原创习作。",
+    "mechanism": "十二个音级位置和十一个相邻有向音程各自全异，以双掩码回溯补全；对移调、倒影、逆行轨道做可选择的等价归并，为同一序列生成明确的 P/I/R/RI 声部。",
+    "io": "音级模板、固定音程、节拍配方与搜索预算 → 候选音列、音程序列、自同构去重、逐音可追溯 MIDI 乐段和可试听渲染。",
+    "distinct": "fugue-deck--5abd1a--p09 变换已有主题并按时序叠加声部；scale-press--c345--p13 将自定音律调音。这里从部分约束求完整全音程序列。；新登记 aggregate-duet--513aa26c7a--p10 配对已给定音列形态以构成双声部互补集合，本工具从锁音/锁音程搜索全音程单行。",
+    "hard": [
+      "同时维持音高和有向音程的全异约束，区分无解和搜索中断",
+      "归并等价类时保留实际满足原固定模板的代表，避免输出音域外旋律或错误倒影"
+    ],
+    "unknown": "用户给出的稀疏条件能否在默认搜索限额内给出足够可选曲线。",
+    "test": "固定起音的十二音已知全音程实例作正例，矛盾模板作反例；较小偶数模数以全排列独立对照，重读导出 MIDI/试听渲染并还原全部音级。",
+    "needs": "Python 标准库，无需外部模型，离线 MIDI/PCM。",
+    "value": "创作表达与计算音乐探索，听得出变换而可回查每个音的位置。",
+    "refs": [
+      "https://music21.org/music21docs/moduleReference/moduleSerial.html",
+      "https://openmusictheory.github.io/twelveTone.html",
+      "https://openmusictheory.github.io/twelveToneBasics.html"
+    ],
+    "category": "A",
+    "slot": "P14",
+    "path": "row-quarry--b2cf--p14",
+    "owner": "/root/p14",
+    "project_id": "20261202-b2cfc3913f-P14"
+  },
+  {
+    "slug": "witness-bough",
+    "title": "抄本枝谱 · Witness Bough",
+    "goal": "编辑一组见证抄本时，试算哪些无根文本传承树需假设最少的异文变化。",
+    "action": "输入标记缺文和异文的字符矩阵，比较所有最优小树，观察删除某一异文位点后仍成立的分支。",
+    "mechanism": "逐叶插边枚举无根二叉拓扑；逐字符 Fitch 集合传播处理多状态和缺项；以重复出现的分割取共识，列各位点支持与删除敏感度。",
+    "io": "异文 CSV → 平分 Newick 树、位点贡献、共识分割与删位敏感性。",
+    "distinct": "variant-folio--a9f31e--p07 从 TEI 生成并列见证文本；这里以已校勘的矩阵比较多棵树并明确呈现平局。",
+    "hard": [
+      "枚举拓扑时既无同构重复也不漏树",
+      "处理不确定位点和等成本最优树，仅将稳定分割称为共识"
+    ],
+    "unknown": "见证交叉抄录时最大简约分数可能无法唯一解释文本史。",
+    "test": "四叶三种拓扑与手算分数，五叶树计数 15，缺文由所有可能状态独立穷举，给出含交叉异文的敏感反例。",
+    "needs": "标准库，前三至七本见证，人工小抄本集。",
+    "value": "数字人文探索，让不同谱系假设的代价可以检查。",
+    "refs": [
+      "https://stemmaweb.net/stemmaweb/about",
+      "https://wiki.helsinki.fi/xwiki/bin/view/stemmatology/Computer-assisted%20stemmatology/",
+      "https://academic.oup.com/dsh/article-abstract/31/3/523/2340337"
+    ],
+    "category": "F",
+    "slot": "P15",
+    "path": "witness-bough--b2cf--p15",
+    "owner": "/root/p15",
+    "project_id": "20261202-b2cfc3913f-P15"
+  },
+  {
+    "slug": "contour-field",
+    "title": "轮廓距离铸模 · Contour Field",
+    "goal": "字体和矢量工具开发者从带内孔的二次轮廓制作可伸缩的单通道距离贴图，并了解小字号与尖角的还原边界。",
+    "action": "定义有向直线与二次曲线闭合轮廓，选择非零或奇偶填充、边距与距离范围；同时查看贴图和数种尺寸的等值线重建。",
+    "mechanism": "通过二次曲线平方距离的三次驻点及端点求最近距离，用水平扫描的半开交点规则判定轮廓内外；按距离范围量化并双线性重建。",
+    "io": "矢量路径 JSON 与采样参数 → 单通道灰度贴图、坐标映射元数据、多尺度重建图和边界误差摘要。",
+    "distinct": "glyph-proof--891262b57f--p08 对比字体子集的真实轮廓，glyph-kiln--5abd1a--p11 用替换文法造字形，均无连续曲线距离采样或贴图还原。",
+    "hard": [
+      "精确处理直线退化、三次驻点重根及最近点在端点的情形",
+      "处理水平切线、共享顶点、孔洞方向和填充规则对符号的影响"
+    ],
+    "unknown": "距离带宽和纹理分辨率对窄孔与尖角的丢失能否给出可复验的定量界限。",
+    "test": "直线矩形解析距离和有孔例，对比高密曲线细分距离/高采样覆盖，验证路径反向关系及奇偶/非零差异，报告小孔丢失反例。",
+    "needs": "Python 数值运算和 PGM/PNG 导出，CPU 可离线运行。",
+    "value": "渲染基础系统与采样研究，提供真实贴图供图形管线使用。",
+    "refs": [
+      "https://github.com/Chlumsky/msdfgen",
+      "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-25-rendering-vector-art-gpu",
+      "https://history.siggraph.org/wp-content/uploads/2022/09/2016-Talks-Abbas_Practical-Analytic-2D-Signed-Distance-Field-Generation.pdf"
+    ],
+    "category": "G",
+    "slot": "P16",
+    "path": "contour-field--b2cf--p16",
+    "owner": "/root/p16",
+    "project_id": "20261202-b2cfc3913f-P16"
+  },
+  {
+    "slug": "dispersion-tails",
+    "title": "离散尾账",
+    "goal": "为控制计数中的欠离散与过离散提供可核对的概率区间。",
+    "action": "指定强度、离散参数与尾误差上限，比较达到目标精度的项数。",
+    "mechanism": "利用 Conway–Maxwell–Poisson 相邻项比值单调递减，对峰值两侧递推归一化，越过众数后用几何级数上界约束剩余质量。",
+    "io": "参数与容差 → 概率范围、尾质量证书与操作量。",
+    "distinct": "相近统计项目 rater-budget 估计评分者方差，silence 与计数研究处理观测漏检；这里直接认证离散分布归一化误差。",
+    "hard": [
+      "处理峰值很大时直接阶乘或幂的溢出",
+      "从归一化常数的双边界推导每个概率和尾和的可靠区间"
+    ],
+    "unknown": "参数接近边界时所需递推步数增长是否超过资源预算。",
+    "test": "在 ν=1 时用泊松分布验证、在 ν 趋近零且 λ<1 时用几何分布作趋势对照；额外用高精度直接级数检验区间覆盖。",
+    "needs": "Python、任意精度算术及可重复的参数网格。",
+    "value": "工程科研中的可证概率界与数值演示。",
+    "refs": [
+      "Shmueli 等，A useful distribution for fitting discrete data: revival of the Conway–Maxwell–Poisson distribution, https://doi.org/10.1111/j.1467-9876.2005.00474.x",
+      "COMPoissonReg 提供分布与回归接口 https://cran.r-project.org/package=COMPoissonReg",
+      "glmmTMB 的均值参数化计数族 https://glmmtmb.github.io/glmmTMB/reference/nbinom2.html"
+    ],
+    "category": "F"
+  }
+]

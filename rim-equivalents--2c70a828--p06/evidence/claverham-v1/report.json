@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "grouped_by": [
+    "fabric",
+    "form"
+  ],
+  "whole_register": {
+    "sherds": 7,
+    "rims": 7,
+    "measured": 7,
+    "unmeasured_rims": 0,
+    "non_rims": 0,
+    "coverage_percent": "100.00",
+    "sum_rim_percent": "39",
+    "eve": "0.39",
+    "maximum_vessels": 7
+  },
+  "cross_context_components": 0,
+  "hashes_sha256": {
+    "sherds.csv": "4480d2b222c64350dc9a52faeb15eecf1e938042113ea00bbeafed262fa0c35a",
+    "joins.csv": "0e8f1b166c222f2f74f9b5291fad19082ec85568451d7ecedd83bd3acabd9cf9"
+  },
+  "scope": "Maximum vessels = distinct connected components represented by the registered sherds in this scope, after all confirmed same-vessel links. Includes isolated and non-rim sherds. A component can occur in multiple groups. Never add local component counts. Minimum number of vessels (MNV) was not assessed.",
+  "coverage": "Measured rim rows / all rim rows. Empty result means no denominator.",
+  "eve": "Sum of measured rim percentages / 100. Empty means no measurement."
+}

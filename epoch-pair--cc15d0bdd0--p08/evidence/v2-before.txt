@@ -1,0 +1,79 @@
+test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) ... 
+  test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 ABC\x00DEF') ... FAIL
+  test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 AAAAAAAAAAAAAAAAAAAAAAAAA') ... FAIL
+  test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 café') ... FAIL
+  test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 ') ... FAIL
+test_mixed_export_conflict_and_future (test_review.ReviewCases.test_mixed_export_conflict_and_future) ... FAIL
+
+======================================================================
+FAIL: test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 ABC\x00DEF')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/epoch-pair--cc15d0bdd0--p08/tests/test_review.py", line 27, in test_damaged_labels_stay_local
+    self.assertEqual([(d['code'],d['lines']) for d in report['rejected']], [('invalid-name',[1])])
+AssertionError: Lists differ: [] != [('invalid-name', [1])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('invalid-name', [1])
+
+- []
++ [('invalid-name', [1])]
+
+======================================================================
+FAIL: test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 AAAAAAAAAAAAAAAAAAAAAAAAA')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/epoch-pair--cc15d0bdd0--p08/tests/test_review.py", line 27, in test_damaged_labels_stay_local
+    self.assertEqual([(d['code'],d['lines']) for d in report['rejected']], [('invalid-name',[1])])
+AssertionError: Lists differ: [] != [('invalid-name', [1])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('invalid-name', [1])
+
+- []
++ [('invalid-name', [1])]
+
+======================================================================
+FAIL: test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 café')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/epoch-pair--cc15d0bdd0--p08/tests/test_review.py", line 27, in test_damaged_labels_stay_local
+    self.assertEqual([(d['code'],d['lines']) for d in report['rejected']], [('invalid-name',[1])])
+AssertionError: Lists differ: [] != [('invalid-name', [1])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('invalid-name', [1])
+
+- []
++ [('invalid-name', [1])]
+
+======================================================================
+FAIL: test_damaged_labels_stay_local (test_review.ReviewCases.test_damaged_labels_stay_local) (label='0 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/epoch-pair--cc15d0bdd0--p08/tests/test_review.py", line 27, in test_damaged_labels_stay_local
+    self.assertEqual([(d['code'],d['lines']) for d in report['rejected']], [('invalid-name',[1])])
+AssertionError: Lists differ: [] != [('invalid-name', [1])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('invalid-name', [1])
+
+- []
++ [('invalid-name', [1])]
+
+======================================================================
+FAIL: test_mixed_export_conflict_and_future (test_review.ReviewCases.test_mixed_export_conflict_and_future)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/epoch-pair--cc15d0bdd0--p08/tests/test_review.py", line 34, in test_mixed_export_conflict_and_future
+    self.assertIn('conflict: 00005',r.stderr.decode())
+AssertionError: 'conflict: 00005' not found in '1 selected; 0 input diagnostics. Use --format json for all decisions.\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.224s
+
+FAILED (failures=5)

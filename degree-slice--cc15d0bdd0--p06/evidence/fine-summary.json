@@ -1,0 +1,40 @@
+{
+  "start": "2024-05-01",
+  "end": "2024-05-14",
+  "calendar_days": 14,
+  "input_unit": "C",
+  "degree_day_unit": "C",
+  "lower": 10.0,
+  "upper": 20.0,
+  "cutoff": "horizontal",
+  "valid_days": {
+    "triangle": 14,
+    "sine": 14,
+    "hourly": 13
+  },
+  "subtotals": {
+    "triangle": 71.55679989261624,
+    "sine": 71.57431998729291,
+    "hourly": 69.06242938145111
+  },
+  "paired_days": 13,
+  "paired_sums": {
+    "triangle": 65.88292601874237,
+    "sine": 66.01543701193306,
+    "hourly": 69.06242938145111
+  },
+  "paired_bias": {
+    "triangle": -3.1795033627087435,
+    "sine": -3.046992369518051
+  },
+  "five_minute_comparison": {
+    "valid_five_minute_days": 13,
+    "paired_days": 13,
+    "hourly_sum": 69.06242938145112,
+    "five_minute_sum": 68.92847222222223,
+    "cumulative_difference": 0.13395715922889506,
+    "mean_absolute_daily_difference": 0.032196780241015244,
+    "largest_absolute_difference_date": "2024-05-02",
+    "difference_on_that_date": -0.0635782163742693
+  }
+}

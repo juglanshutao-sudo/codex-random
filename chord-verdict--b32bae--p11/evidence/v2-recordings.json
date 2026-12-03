@@ -1,0 +1,509 @@
+{
+  "browser": "156.0.8078.79",
+  "cases": {
+    "Control_held_through_release": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 4,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 8,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 19,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 20,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Control_released_first": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 6,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 13,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 14,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 19,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Meta_held_through_release": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 4,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 6,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 8,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Meta_released_first": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 6,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 11,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 13,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 13,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Alt_held_through_release": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 3,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 5,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Alt_released_first": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 3,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 6,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 6,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Shift_held_through_release": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 4,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 6,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 9,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 13,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "Shift_released_first": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 4,
+          "key": "J",
+          "edge": "down"
+        },
+        {
+          "t": 6,
+          "key": "J",
+          "edge": "up"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 11,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "skip_Control_shortcut": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 6,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "skip_Meta_shortcut": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 5,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 6,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "skip_Alt_shortcut": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 6,
+          "key": "K",
+          "edge": "down"
+        },
+        {
+          "t": 7,
+          "key": "K",
+          "edge": "up"
+        }
+      ]
+    },
+    "blur_while_held": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 4,
+          "key": "J",
+          "edge": "down"
+        }
+      ]
+    },
+    "shift_number_release": {
+      "mode": "default",
+      "term": 40,
+      "rules": [
+        {
+          "keys": [
+            "J",
+            "K"
+          ],
+          "action": "Esc"
+        },
+        {
+          "keys": [
+            "J",
+            "K",
+            "L"
+          ],
+          "action": "Tab"
+        }
+      ],
+      "events": [
+        {
+          "t": 3,
+          "key": "1",
+          "edge": "down"
+        },
+        {
+          "t": 4,
+          "key": "1",
+          "edge": "up"
+        }
+      ]
+    }
+  }
+}

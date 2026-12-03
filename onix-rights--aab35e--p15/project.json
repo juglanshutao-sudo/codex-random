@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P15",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P15",
+  "category": "C",
+  "name": "图书发行地域声明核对",
+  "title": "图书发行地域声明核对",
+  "path": "onix-rights--aab35e--p15",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "逐国展开出版社权利声明，同时标出缺记录号、重复记录号及排他与非排他冲突。",
+  "run": "python3 rights.py audit examples/03-conflict.xml examples/mixed/atlantic.xml examples/mixed/pacific.xml --countries CA,NZ --out mixed-report",
+  "demo": "docs/evidence/review-390.png",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "ONIX",
+    "销售地域",
+    "排他权",
+    "出版元数据",
+    "RecordReference"
+  ],
+  "owner": "/root/p15",
+  "evidence": [
+    "report.html",
+    "docs/delivery.md"
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "left": {
+    "blank_nodes": 6,
+    "budget": 19,
+    "canonical": "_:c0 <urn:edge> _:c1 .\n_:c0 <urn:edge> _:c2 .\n_:c0 <urn:edge> _:c3 .\n_:c1 <urn:edge> _:c0 .\n_:c1 <urn:edge> _:c2 .\n_:c1 <urn:edge> _:c4 .\n_:c2 <urn:edge> _:c0 .\n_:c2 <urn:edge> _:c1 .\n_:c2 <urn:edge> _:c5 .\n_:c3 <urn:edge> _:c0 .\n_:c3 <urn:edge> _:c4 .\n_:c3 <urn:edge> _:c5 .\n_:c4 <urn:edge> _:c1 .\n_:c4 <urn:edge> _:c3 .\n_:c4 <urn:edge> _:c5 .\n_:c5 <urn:edge> _:c2 .\n_:c5 <urn:edge> _:c3 .\n_:c5 <urn:edge> _:c4 .\n",
+    "expanded": 19,
+    "leaves": 12,
+    "mapping": {
+      "_:v0": "_:c0",
+      "_:v1": "_:c1",
+      "_:v2": "_:c2",
+      "_:v3": "_:c3",
+      "_:v4": "_:c4",
+      "_:v5": "_:c5"
+    },
+    "profile": "nameless-nt/1",
+    "sha256": "b3541c0fafd5ae9ac6036ce31a176391080ecbcf261f3029cda7d6a60441118e",
+    "source_lines": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ],
+      [
+        18
+      ]
+    ],
+    "statements": 18,
+    "status": "complete",
+    "symmetry": {
+      "branches_skipped": 0,
+      "mode": "exact-swaps",
+      "swap_checks": 21,
+      "swap_examples": []
+    },
+    "triples": 18
+  },
+  "profile": "nameless-nt/1",
+  "right": {
+    "blank_nodes": 6,
+    "budget": 19,
+    "canonical": "_:c0 <urn:edge> _:c1 .\n_:c0 <urn:edge> _:c2 .\n_:c0 <urn:edge> _:c3 .\n_:c1 <urn:edge> _:c0 .\n_:c1 <urn:edge> _:c4 .\n_:c1 <urn:edge> _:c5 .\n_:c2 <urn:edge> _:c0 .\n_:c2 <urn:edge> _:c4 .\n_:c2 <urn:edge> _:c5 .\n_:c3 <urn:edge> _:c0 .\n_:c3 <urn:edge> _:c4 .\n_:c3 <urn:edge> _:c5 .\n_:c4 <urn:edge> _:c1 .\n_:c4 <urn:edge> _:c2 .\n_:c4 <urn:edge> _:c3 .\n_:c5 <urn:edge> _:c1 .\n_:c5 <urn:edge> _:c2 .\n_:c5 <urn:edge> _:c3 .\n",
+    "expanded": 9,
+    "leaves": 2,
+    "mapping": {
+      "_:v0": "_:c0",
+      "_:v1": "_:c4",
+      "_:v2": "_:c5",
+      "_:v3": "_:c1",
+      "_:v4": "_:c2",
+      "_:v5": "_:c3"
+    },
+    "profile": "nameless-nt/1",
+    "sha256": "db4ca82fbc85bddce004b98fbddac019ed3949150f287e45338d317ec6f8bf97",
+    "source_lines": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15
+      ],
+      [
+        16
+      ],
+      [
+        17
+      ],
+      [
+        18
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ]
+    ],
+    "statements": 18,
+    "status": "complete",
+    "symmetry": {
+      "branches_skipped": 12,
+      "mode": "exact-swaps",
+      "swap_checks": 15,
+      "swap_examples": [
+        [
+          "_:v4",
+          "_:v5"
+        ],
+        [
+          "_:v3",
+          "_:v4"
+        ],
+        [
+          "_:v3",
+          "_:v5"
+        ],
+        [
+          "_:v1",
+          "_:v2"
+        ],
+        [
+          "_:v0",
+          "_:v1"
+        ],
+        [
+          "_:v0",
+          "_:v2"
+        ],
+        [
+          "_:v1",
+          "_:v2"
+        ],
+        [
+          "_:v0",
+          "_:v1"
+        ],
+        [
+          "_:v0",
+          "_:v2"
+        ],
+        [
+          "_:v4",
+          "_:v5"
+        ],
+        [
+          "_:v3",
+          "_:v4"
+        ],
+        [
+          "_:v3",
+          "_:v5"
+        ]
+      ]
+    },
+    "triples": 18
+  },
+  "status": "different"
+}

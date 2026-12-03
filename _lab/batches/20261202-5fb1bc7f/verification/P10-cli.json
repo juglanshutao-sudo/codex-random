@@ -1,0 +1,14 @@
+{
+  "project": "P10",
+  "tested_commit": "5dec21702753ba8e3b154ef67fa0fd2f8da33aea",
+  "command": [
+    "python",
+    "forge.py",
+    "verify",
+    "evidence/chain-report.json",
+    "--against",
+    "examples/chain.json"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"verified\": true,\n  \"status\": \"closed\",\n  \"reason\": \"closed\",\n  \"rounds\": 4,\n  \"final_closed_peaks\": 15\n}\n"
+}

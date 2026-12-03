@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "http://iiif.io/api/extension/text-granularity/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "id": "http://127.0.0.1:8765/evidence/v3-demo/pages/d291227db8fa00a4bde51f589cfea3217611e74b66a65c43625ac03dfecfa72b.json",
+  "type": "AnnotationPage",
+  "items": [
+    {
+      "id": "http://127.0.0.1:8765/evidence/v3-demo/a/0315b07a3a3fc0c39212e9044ffe428a4fca704ae3f6cb42d3831da5b841ccad",
+      "type": "Annotation",
+      "motivation": "supplementing",
+      "textGranularity": "line",
+      "body": {
+        "type": "TextualBody",
+        "value": "The ferry dock opened at dawn.",
+        "format": "text/plain"
+      },
+      "target": "http://127.0.0.1:8765/canvas/fragment-second#xywh=90,112,21,330"
+    },
+    {
+      "id": "http://127.0.0.1:8765/evidence/v3-demo/a/fa65cddd658c54746334411a20bd1d2abad4589299d6f999d67546702acd9c0f",
+      "type": "Annotation",
+      "motivation": "supplementing",
+      "textGranularity": "line",
+      "body": {
+        "type": "TextualBody",
+        "value": "Lanterns shine across the quay.",
+        "format": "text/plain"
+      },
+      "target": "http://127.0.0.1:8765/canvas/fragment-second#xywh=40,114,21,328"
+    }
+  ]
+}

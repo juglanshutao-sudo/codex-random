@@ -1,0 +1,34 @@
+{
+  "width": 20, "height": 4,
+  "glyphs": {
+    "lamp": [4, 14, 31, 14, 4, 0, 0, 0],
+    "beacon": [4, 14, 17, 17, 14, 4, 0, 0],
+    "inbound": [4, 6, 31, 31, 31, 6, 4, 0],
+    "outbound": [4, 12, 31, 31, 31, 12, 4, 0],
+    "moored": [4, 14, 4, 4, 21, 14, 4, 0],
+    "wake": [0, 0, 0, 0, 0, 9, 22, 0],
+    "tug": [0, 0, 4, 14, 31, 14, 0, 0],
+    "tide": [0, 4, 14, 21, 4, 4, 0, 0],
+    "quay": [16, 16, 16, 20, 20, 31, 31, 0]
+  },
+  "frames": [
+    {"ms": 190, "cells": [
+      ["lamp", null, "inbound", "tug", "wake", null, null, null, null, null, null, null, null, null, null, null, null, "quay", null, "lamp"],
+      ["lamp", null, "outbound", null, null, "tug", "wake", null, null, null, null, null, null, null, null, null, null, "quay", null, "lamp"],
+      ["lamp", null, "moored", null, null, null, null, "tug", "wake", null, null, null, null, null, null, null, null, "quay", null, "lamp"],
+      ["lamp", null, "tide", null, null, null, null, null, null, "tug", "wake", null, null, null, null, null, null, "quay", null, "lamp"]
+    ]},
+    {"ms": 460, "cells": [
+      ["beacon", null, "inbound", null, null, null, "tug", "wake", null, null, null, null, null, null, null, null, null, "quay", null, "beacon"],
+      ["beacon", null, "outbound", null, null, null, null, null, "tug", "wake", null, null, null, null, null, null, null, "quay", null, "beacon"],
+      ["beacon", null, "moored", null, null, null, null, null, null, null, "tug", "wake", null, null, null, null, null, "quay", null, "beacon"],
+      ["beacon", null, "tide", null, null, null, null, null, null, null, null, null, "tug", "wake", null, null, null, "quay", null, "beacon"]
+    ]},
+    {"ms": 670, "cells": [
+      ["lamp", null, "inbound", null, null, null, null, null, null, "tug", "wake", null, null, null, null, null, null, "quay", null, "lamp"],
+      ["lamp", null, "outbound", null, null, null, null, null, null, null, null, "tug", "wake", null, null, null, null, "quay", null, "lamp"],
+      ["lamp", null, "moored", null, null, null, null, null, null, null, null, null, null, "tug", "wake", null, null, "quay", null, "lamp"],
+      ["lamp", null, "tide", "tug", "wake", null, null, null, null, null, null, null, null, null, null, null, null, "quay", null, "lamp"]
+    ]}
+  ]
+}

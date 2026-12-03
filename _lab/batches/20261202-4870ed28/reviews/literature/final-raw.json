@@ -1,0 +1,199 @@
+{
+  "revision": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364",
+  "P01": {
+    "equal_cost_rows": 54,
+    "exact_tail_path_cells": 12,
+    "p_half_r3": {
+      "fixed": {
+        "mean_trials": 6.0,
+        "mse_proportion": 0.041666666666666664,
+        "mse_conditional": 0.041666666666666664,
+        "tail_mass": 0.0
+      },
+      "inverse": {
+        "mean_trials": 6.0,
+        "mse_proportion": 0.05323625894601496,
+        "mse_conditional": 0.05685281944005471,
+        "tail_mass": 5.4625692680452324e-33
+      }
+    }
+  },
+  "P02": {
+    "multilevel": {
+      "values": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9
+      ],
+      "alpha": "1/10",
+      "labelled_matchings": 945,
+      "total_pair_assignments": 30240,
+      "marginal_denominator": 252,
+      "marginal_balanced_risk": "11/126",
+      "conditional_balanced_risk_hist": {
+        "0": 405,
+        "1/4": 60,
+        "1/8": 360,
+        "3/16": 120
+      },
+      "maximum_correct_risk": "1/16"
+    },
+    "binary_actual_equal_pool_ratio": "25/858"
+  },
+  "P03": {
+    "double_crossing_depths": [
+      [
+        0,
+        1,
+        0,
+        "standardized_tie"
+      ],
+      [
+        2,
+        4,
+        1,
+        "same"
+      ],
+      [
+        5,
+        10,
+        -1,
+        "reversed"
+      ],
+      [
+        11,
+        16,
+        1,
+        "same"
+      ]
+    ],
+    "all_depths_bivariate_rank_laws_checked": 17,
+    "r8_m36": {
+      "-1": 0.5206059966159251,
+      "0": 0.1620797836467139,
+      "1": 0.317314219737361
+    },
+    "near_tie": "1/98913082887808032681188722800"
+  },
+  "P04": {
+    "svd_prefix_results": [
+      [
+        4,
+        "cyclic",
+        1,
+        0
+      ],
+      [
+        4,
+        "cyclic",
+        2,
+        0
+      ],
+      [
+        4,
+        "cyclic",
+        3,
+        6
+      ],
+      [
+        4,
+        "cyclic",
+        4,
+        6
+      ],
+      [
+        4,
+        "williams",
+        1,
+        0
+      ],
+      [
+        4,
+        "williams",
+        2,
+        0
+      ],
+      [
+        4,
+        "williams",
+        3,
+        0
+      ],
+      [
+        4,
+        "williams",
+        4,
+        6
+      ],
+      [
+        5,
+        "cyclic",
+        1,
+        0
+      ],
+      [
+        5,
+        "cyclic",
+        2,
+        0
+      ],
+      [
+        5,
+        "cyclic",
+        3,
+        10
+      ],
+      [
+        5,
+        "cyclic",
+        5,
+        10
+      ],
+      [
+        5,
+        "williams",
+        1,
+        0
+      ],
+      [
+        5,
+        "williams",
+        2,
+        10
+      ],
+      [
+        5,
+        "williams",
+        3,
+        10
+      ],
+      [
+        5,
+        "williams",
+        5,
+        10
+      ]
+    ],
+    "sensitivity_rows": 148,
+    "max_carry_bias_error": 2.220446049250313e-16,
+    "paired_risk_0_2": {
+      "4": [
+        96,
+        -1.2978658034867032,
+        0.25378882142783543
+      ],
+      "5": [
+        111,
+        -1.5003441283523553,
+        0.30084661740310503
+      ]
+    }
+  }
+}

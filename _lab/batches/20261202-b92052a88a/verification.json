@@ -1,0 +1,130 @@
+[
+  {
+    "slot": "P01",
+    "project": "phase-bin--b92052a88a--p01",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS — exact V0 controls, 54 bins x 5 quadrature moments, H1–H3, mirror/period invariance, 594-row replay, rare-bin relative accuracy, 4 hidden roots, 640 analytic biases, 160 analytic roots, CLI errors and replay\n",
+    "verified_source_commit": "ab57542e5c46076c82ec6915e7e44f77eccfc682"
+  },
+  {
+    "slot": "P02",
+    "project": "edge-slope--b92052a88a--p02",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS  polynomial identities and both endpoints\nPASS  measured CSV, replicate sites, partial-rank report and malformed input\nPASS  18 scale/replicate cases and independent replicate variance identity\nPASS  fixed-design MSE crossover and shared-offset counterexample\nPASS  360 analytic / direct-refit sign and MSE checks; oracle bias; archived samples and weights\n",
+    "verified_source_commit": "127b05a27d8055327efba6e7e27d534433c959f5"
+  },
+  {
+    "slot": "P03",
+    "project": "echo-lags--b92052a88a--p03",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS: signed one-delay fixture, 33 independent correlations, affine invariance and oracle identity\nPASS: independent residual ACF and adjusted Ljung–Box reference, short/nonstationary bounds\nPASS: recomputed all 15 familywise thresholds, held-out alarms and recovery totals from 13,185 records\nPASS: all three V1 reviewer unit controls and three integer origins through public CLI paths\nPASS: replayed 400 input-filter diagnostic trials and per-model flag counts\nPASS: exact seeded pilot replay, all 26 sample-vs-population differences < 0.007\nPASS: full five-condition study reproduces every saved trial, threshold and lag profile\nPASS: CLI distinguishes Ljung–Box lag order (10, 7, 6) and residual df (9, 6, 5), including the nine-lag counterfactual\nPASS: observed 91-pair gauge sample, 82 common anchors and regenerated figure\nPASS: constant input, irregular date, invalid AR parameter and existing-output rejection\n",
+    "verified_source_commit": "84c7a0530a7b4ed669f2c58744f1090ffcaef794"
+  },
+  {
+    "slot": "P04",
+    "project": "cavity-residual--b92052a88a--p04",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS: V0 exact replay, 960 audited state rows, analytic and black controls, 24 replayed V2 rows, four concentric-sphere ratios, interval ambiguity, independent exact certificates, budget accounting, conservation and CLI guards.\n",
+    "verified_source_commit": "ab57542e5c46076c82ec6915e7e44f77eccfc682"
+  },
+  {
+    "slot": "P05",
+    "project": "dent-balance--b92052a88a--p05",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS published numeric cases, centered row addresses, skip rows, metric conversion and rejected reed\nPASS 2448 exhaustive-reference comparisons and sleying invariants\nPASS width quantization, explicit selection, output round trip, invalid jobs and capacity failure\nPASS V1 reviewer challenges: no-solution recovery, display units, rounded near-tie\nPASS 7 chart targets × inventory matched independent single-target sheets, exact widths, repeat patterns and rejection diagnostics\n",
+    "verified_source_commit": "36566f916cb09cff4b7cc9256a936306e324eac0"
+  },
+  {
+    "slot": "P06",
+    "project": "rlr-overlap--b92052a88a--p06",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS source excerpt hashes and independent V0 run\nPASS real strict 33/48; inclusive 48/48; both saved reports reproduced\nPASS hand-calculated policies, separate 011 bits, 99, station order, cross-year continuity\nPASS datum-offset invariance, no overlap, ties, holes, third station, invalid rows and safe saves\nPASS review counterexample under both weighting rules, missing December, empty cycle, complete cycle, real-data recovery and frozen V2/V3 results\n",
+    "verified_source_commit": "a67f962d794f010b7002bead28863917905f959e"
+  },
+  {
+    "slot": "P07",
+    "project": "discard-buoy--b92052a88a--p07",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "test_demo_and_correction (__main__.Acceptance.test_demo_and_correction) ... ok\ntest_discard_oracle (__main__.Acceptance.test_discard_oracle) ... ok\ntest_exact_fraction (__main__.Acceptance.test_exact_fraction) ... ok\ntest_input_order (__main__.Acceptance.test_input_order) ... ok\ntest_multiway_and_shared (__main__.Acceptance.test_multiway_and_shared) ... ok\ntest_progression (__main__.Acceptance.test_progression) ... ok\ntest_progression_extract (__main__.Acceptance.test_progression_extract) ... ok\ntest_real_extract (__main__.Acceptance.test_real_extract) ... ok\ntest_rejections (__main__.Acceptance.test_rejections) ... ok\ntest_schedule_errors_and_recovery (__main__.Acceptance.test_schedule_errors_and_recovery) ... ok\ntest_tie_decision_change (__main__.Acceptance.test_tie_decision_change) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 3.109s\n\nOK\n",
+    "verified_source_commit": "a67f962d794f010b7002bead28863917905f959e"
+  },
+  {
+    "slot": "P08",
+    "project": "ring-shift--b92052a88a--p08",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS: seven same-tree aliases, mixed radii weighting, tree map validation, two-tree coverage, linked conflicting interval, 20 deletion trials against five physical reruns and complete-support loss.\nPASS: reconstructed 2 inputs, reproduced both export bundles, recalculated 107 windows; checked both signs, gaps, zeros, ties, flat signal, no peers, bad records and output reuse.\n",
+    "verified_source_commit": "37ef454f2f3472fec12fc7e0114cb89018d5e97e"
+  },
+  {
+    "slot": "P09",
+    "project": "seam-archive--b92052a88a--p09",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "Seed 29 after turn 10. Final Amber margin under best replies:\nlay A: +4   flip A: +6   lay B: +4   flip B: +4   lay C: +4   flip C: +4   lay D: +6   flip D: +4\nSelected: lay D guaranteed margin 6\nPASS • exact choices match independent endgame enumeration with unused drills and both closing turns\nPASS • seed 29 exact recommendation, consecutive scored contacts across blank rows, filled/partial sheets and per-turn receipts\nPASS • 3 complete transcripts, independent per-turn paper scoring on 128 random games (10 draws), material conservation, limits and closing\nPASS • solo, hot-seat, invalid moves, atomic save/resume, record rejection, replay and A4 sheet\n",
+    "verified_source_commit": "4b21775b5fc6454fb22ddcf3cd74cb0331dd7539"
+  },
+  {
+    "slot": "P10",
+    "project": "two-station-fold--b92052a88a--p10",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "coast: physical calibration 50 mm, embedded ink equals PNG, two correct page sizes, six proofs\nnear: physical calibration 50 mm, embedded ink equals PNG, two correct page sizes, six proofs\nGrid minimum, infeasible bounds, doubled stations, 50 eye positions/job and independent displaced rays passed.\n4812 independent nearest-hit rays passed. Colour-band left/right, up/down, rejection and output protection passed.\n",
+    "verified_source_commit": "0f35d4581ac75196608730fe2734049d6fbfdd7c"
+  },
+  {
+    "slot": "P11",
+    "project": "felt-intermezzo--b92052a88a--p11",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS · 40.465 s stereo, peak -4.548 dBFS; full rebuild, 6 cues, custom score, invalid input and 5 decoded probes\nPASS · rollback of existing/new pair, directory companion, concurrent export\nPASS · 12.55 s held study, peak -3.470 dBFS, fixed node/open/off-key controls and glide quadrature\nopen       2nd-mode decay  -9.129 dB   metal band -87.904 dBFS\nhalf       2nd-mode decay  -9.128 dB   metal band -101.004 dBFS\nquarter    2nd-mode decay -42.333 dB   metal band -94.547 dBFS\nmetal      2nd-mode decay -14.310 dB   metal band -27.512 dBFS\noff_key    2nd-mode decay  -9.129 dB   metal band -87.904 dBFS\n",
+    "verified_source_commit": "3c6decfd4970434fe5ce201d29412327c29990f6"
+  },
+  {
+    "slot": "P12",
+    "project": "booth-second-cue--b92052a88a--p12",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "V2: offset +0/+1/+2 has 0/1/2 outgoing tail blanks. Early, late and safety diagnostics verified.\nV3: 6 single-join corrections across 3 films re-imported with preserved opposite join; trial PCM verified.\nV0: 4 manual trajectories. V1: 3 programmes, perfect and failed; two joins verified frame by frame.\n7/30/60 Hz: identical 472 rows. Late throw: 6 blank, 6 missing, 6 dialogue frames lost. 9 plates and 3 PCM tracks verified.\n",
+    "verified_source_commit": "c84563763bd4e5895ba98eb50cb1fdcbcef03e14"
+  },
+  {
+    "slot": "P13",
+    "project": "sleevecap-walk--b92052a88a--p13",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "two equal totals, two local misses; exact circular midpoint and length pass\nreverse parameterization, arc-length inversion, internal vertices, six invalid inputs pass\ntarget notch: +8 splits into +6 and +2; preserved reversed cubics and arcs, existing vertices, invalid requests\nzero-total 2 outside target\nround-sample 0 outside target\nSaved notch plan and print reproducible; 40-character Chinese/Latin labels wrapped intact.\n8 dense-sampled cubic lengths within 0.001 mm; CLI, scale, persisted report verified.\n",
+    "verified_source_commit": "dcc0c2b4e0853350065c56e686b774c296442d7a"
+  },
+  {
+    "slot": "P14",
+    "project": "axial-neighbors--b92052a88a--p14",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "{\"balanced_words\": 12212, \"flat_vs_tree_differing_pairs\": 11172, \"index_vs_tree_differing_pairs\": 0, \"module_pairs\": 58950, \"rewrites\": 12212}\nPASS  priority proofs, reversed rules, divergence owners, repeated-symbol alignments\nPASS  multigeneration lineage, two-sided context, growth, erased spans, limits and damaged input\nPASS  crossing, axis tip, same-generation reads, rule priority, edited bracket,\n      published siblings, shifted and erased spans, signal, replay and malformed input\n",
+    "verified_source_commit": "666a893fbb37c59c7805a386166c7973006dc281"
+  },
+  {
+    "slot": "P15",
+    "project": "skew-scope--b92052a88a--p15",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "Five review conditions, four decoded VCD traces, two sample waveforms and bounds verified.\n1408 runs, 8896 frames, 74000 PE events, 761 runs with masked faults. Saved traces reproduced.\n",
+    "verified_source_commit": "3c6decfd4970434fe5ce201d29412327c29990f6"
+  },
+  {
+    "slot": "P16",
+    "project": "support-withdrawal--b92052a88a--p16",
+    "command": "python3 -B verify.py",
+    "exit": 0,
+    "output": "PASS: 1800 updates, 21600 explanation checks, locality, manifests, cyclic and nested support changes, proof replay, 500 exhaustive support/cut comparisons, 256-way alternatives, certified limits and file persistence.\n",
+    "verified_source_commit": "d7d22624cf49e289ffc0a6b96cd443f9c7f9c252"
+  }
+]

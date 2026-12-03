@@ -1,0 +1,28 @@
+$ tic -V
+ncurses 6.5.20250216
+
+$ toe -U examples/before.ti
+ci-base: ci-field ci-kiosk
+
+$ tic -x -o $work/before examples/dec/before.ti
+
+
+$ tic -x -o $work/after examples/dec/after.ti
+
+
+$ infocmp -x -d -A $work/before -B $work/after ci-desk ci-desk
+comparing ci-desk to ci-desk.
+    comparing booleans.
+    comparing numbers.
+    comparing strings.
+	dch1: NULL, '\E[P'.
+	dl1: NULL, '\E[M'.
+	il1: NULL, '\E[L'.
+	rmir: NULL, '\E[4l'.
+	smir: NULL, '\E[4h'.
+
+$ infocmp -x -d -A $work/before -B $work/after ci-locked ci-locked
+comparing ci-locked to ci-locked.
+    comparing booleans.
+    comparing numbers.
+    comparing strings.

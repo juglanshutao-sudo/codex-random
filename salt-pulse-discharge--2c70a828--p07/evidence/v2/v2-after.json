@@ -1,0 +1,134 @@
+{
+  "status": "incomplete",
+  "flags": [
+    "sampling_gap"
+  ],
+  "discharge_L_s": null,
+  "settings": {
+    "pre_s": [
+      0.0,
+      10.0
+    ],
+    "post_s": [
+      20.0,
+      40.0
+    ],
+    "mass_mg": 1500.0,
+    "calibration_source": "defined",
+    "mass_source": "defined",
+    "slope_mg_L_per_uS_cm": 1.0,
+    "tolerance_uS_cm": 0.01,
+    "max_gap_s": 5.0
+  },
+  "input_points": 8,
+  "pre_points": 3,
+  "post_points": 2,
+  "diagnostics": {
+    "coverage": {
+      "requested": {
+        "bounds_s": [
+          0.0,
+          40.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            21.0,
+            60.0
+          ],
+          "duration_s": 39.0,
+          "overlap_s": 19.0
+        },
+        "max_overlap_s": 19.0,
+        "outside_record_s": 0.0
+      },
+      "pre_background": {
+        "bounds_s": [
+          0.0,
+          10.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            0.0,
+            5.0
+          ],
+          "duration_s": 5.0,
+          "overlap_s": 5.0
+        },
+        "max_overlap_s": 5.0,
+        "outside_record_s": 0.0
+      },
+      "nominal_event": {
+        "bounds_s": [
+          10.0,
+          20.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            10.0,
+            14.0
+          ],
+          "duration_s": 4.0,
+          "overlap_s": 4.0
+        },
+        "max_overlap_s": 4.0,
+        "outside_record_s": 0.0
+      },
+      "post_background": {
+        "bounds_s": [
+          20.0,
+          40.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            21.0,
+            60.0
+          ],
+          "duration_s": 39.0,
+          "overlap_s": 19.0
+        },
+        "max_overlap_s": 19.0,
+        "outside_record_s": 0.0
+      },
+      "integrated_event": {
+        "bounds_s": [
+          10.0,
+          20.0
+        ],
+        "longest_interval": {
+          "endpoints_s": [
+            10.0,
+            14.0
+          ],
+          "duration_s": 4.0,
+          "overlap_s": 4.0
+        },
+        "max_overlap_s": 4.0,
+        "outside_record_s": 0.0
+      }
+    },
+    "max_observed_gap_s": 39.0,
+    "pre_anchor": [
+      5.0,
+      100.0
+    ],
+    "post_anchor": [
+      20.5,
+      100.0
+    ],
+    "baseline_drift_uS_cm_s": 0.0,
+    "pretrend_uS_cm_s": 0.0,
+    "post_pretrend_max_error_uS_cm": 0.0,
+    "background_max_error_uS_cm": 0.0,
+    "integrated_bounds_s": [
+      10.0,
+      20.0
+    ],
+    "peak_excess_uS_cm": 10.0,
+    "signed_area_mg_s_L": 44.0
+  },
+  "sha256": {
+    "trace": "c127d59a35aa649f04dba60af35556378c50c3859ddbe304a79ec763d6d756f8",
+    "review": "49dbb6c1779c3a4ba952a77379b8420e3ec8d72e7449fa7719c34dca9d87506d"
+  },
+  "schema_version": 1
+}

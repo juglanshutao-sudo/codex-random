@@ -1,0 +1,20 @@
+Deer Creek near Delphi, Indiana  |  03329700 / 625  |  2009-08-18
+Baseline: Training baseline with two deliberately altered entries; the current file is the USGS transcription.
+Current minus baseline (ft³/s)
+59.767505 -> 59.761145  (-0.00636)
+
+Verticals with edits or changed boundaries (ft³/s):
+"12"  input  2.61414 -> 2.36688  delta -0.24726
+  CSV line 14 -> 14 | edited ["v06"] | neighbor change ["13"]
+  width_effect -0.29046 | velocity_effect +0.0432
+"13"  input  2.51328 -> 2.51328  delta 0
+  CSV line 15 -> 15 | edited ["position"]
+"14"  redistributed  1.6863 -> 1.9272  delta +0.2409
+  CSV line 16 -> 16 | neighbor change ["13"]
+  width_effect +0.2409
+
+Unchanged station pairs: 27
+Sum of station changes: -0.00636 ft³/s
+Net difference minus sum of effects: -8.53483950181e-16 ft³/s
+Full before/after readings and source lines: changes.csv
+Units and both input-file hashes: summary.json

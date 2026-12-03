@@ -1,0 +1,51 @@
+{
+  "slug": "discordant-pairs",
+  "title": "相同净变化的两张配对表",
+  "category": "F",
+  "goal": "找到配对开关实验里，净变化相同却得到不同检验决定的最小表格。",
+  "action": "固定前后通过率或净改变量，改变同一对象的翻转次数，再观察 p 值和拒绝阈值。",
+  "mechanism": "对不一致对数 d=b+c 条件化，零假设下 b 服从 Bin(d,1/2)，比较精确双侧与双侧 mid-p；扫 d、备择方向概率并求实际拒绝率。",
+  "io": "输入配对 2×2 表、显著性水平与扫参范围，输出接受区域、条件大小与功效、同边际的分歧表。",
+  "novelty": "核对 20261201-heliograph-4e0021-P01 的单组二项区间覆盖和 20261201-88bbedb1-P02 的投票直方图枚举。此处未知信息是前后结果在同一对象上的配对方式，输出配对一致性改变检验决定的见证。",
+  "risks": [
+    "d=0 时需单列无方向信息；双侧中心格和同等极端概率容易重复计数。",
+    "把条件大小写成无条件大小会掩盖少见翻转数下 mid-p 的超额拒绝。"
+  ],
+  "unknown": "给定相同的边际通过数，在哪些不一致对数下，两种检验决定翻转？条件化后的超额拒绝界在哪里？",
+  "check": "d=5，b=5 时双侧精确 p=1/16，mid-p=1/32；在 α=.05 时该 d 的 mid-p 条件大小是 1/16。小 d 枚举全部 2^d 方向序列，并检查交换前后结果的对称性。",
+  "conditions": "无翻转、全同向、正反平衡、零假设与偏向备择；固定配对表边际比较不同交叉数。",
+  "value": "让配对评测人员判断同一净提升背后的翻转方向强度以及统计方法会否改变结论。",
+  "refs": [
+    {
+      "title": "Fagerland 等，配对数据 McNemar 检验",
+      "url": "https://link.springer.com/article/10.1186/1471-2288-13-91",
+      "observation": "原研究以完全枚举评估 mid-p、精确和渐近法的大小与功效，指出 mid-p 一般不保证显著性水平。"
+    },
+    {
+      "title": "statsmodels mcnemar",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+      "observation": "精确选项用二项分布，返回两种不一致计数中较小的数；近似法使用卡方。"
+    },
+    {
+      "title": "SciPy binomtest",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
+      "observation": "规定对给定次数、成功数和零假设成功率实施双侧检验，可用作 d>0 的外部对照。"
+    }
+  ],
+  "query": "McNemar|discordant.pair|mid.p|不一致对|配对二元|配对检验|二项区间|配对表",
+  "group": "science",
+  "selected": true,
+  "slot": "P02",
+  "directory": "discordant-pairs--b9067e--p02",
+  "history_lookup": {
+    "query": "McNemar|discordant.pair|mid.p|不一致对|配对二元|配对检验|二项区间|配对表",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [
+      "trellis-margin--4326--p04"
+    ],
+    "registry_hits": [
+      "registry/20261201-e9485e/P13.json"
+    ]
+  }
+}

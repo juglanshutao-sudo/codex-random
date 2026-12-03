@@ -1,0 +1,28 @@
+{
+  "project_id": "20261202-c42c47b00d5e-P02",
+  "slot": "P02",
+  "owner": "/root/p02",
+  "project_path": "overlap-coherence--c42c47--p02",
+  "title": "相干阈线",
+  "category": "F",
+  "purpose": "为双通道信号分析者量化把重叠频谱段计作独立重复时，单频 5% 显著性阈值偏移多少。",
+  "batch_id": "20261202-c42c47b00d5e",
+  "core_mechanism": "计算 Welch 交叉谱模方比。基线用实际段数 K 代入独立段阈值 1−α^(1/(K−1))；候选用窗移位归一自相关平方与有限段对数加权得到有效 K，公式仅作近似。固定记录预算，假设在 Hann 75% 重叠白噪声下，校正后绝对误报偏差小于原公式。",
+  "exploratory": true,
+  "demand_backed": false,
+  "version": "V5",
+  "status": "研发完成，独立复验通过",
+  "demo": "results/heldout/heldout.png",
+  "run": "python -B coherence_lab.py measure examples/pair.csv --fs 128",
+  "review": "reviews/acceptance.md",
+  "stages": "evidence/stages.md",
+  "revision_maintainer": "/root",
+  "summary": "比较三种相干显著性阈值，用独立空白及共享成分记录核验误报率和检出率。",
+  "verified_code_commit": "04bd91d5347b35537fcce5f34379d6a4b52f389b",
+  "reviewers": [
+    "/root/research_literature",
+    "/root/research_methods",
+    "/root/research_replication"
+  ],
+  "review_count": 3
+}

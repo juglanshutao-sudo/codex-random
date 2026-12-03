@@ -1,0 +1,19 @@
+test_all_frequency_spectral_radius (__main__.Checks.test_all_frequency_spectral_radius) ... ok
+test_all_sine_modes (__main__.Checks.test_all_sine_modes) ... ok
+test_dense_oracle (__main__.Checks.test_dense_oracle) ... ok
+test_high_subspace_oracle (__main__.Checks.test_high_subspace_oracle) ... ok
+test_mixed_nine_cli_data (__main__.Checks.test_mixed_nine_cli_data) ... ok
+test_polynomial_interior (__main__.Checks.test_polynomial_interior) ... ok
+test_rotation_leaks (__main__.Checks.test_rotation_leaks) ... ok
+test_transpose (__main__.Checks.test_transpose) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.200s
+
+OK
+point rho=0.996789818 high=0.986582795 first_sweep=438
+line-x rho=0.840494241 high=0.343540356 first_sweep=9
+line-y rho=0.996739904 high=0.986582795 first_sweep=431
+wrote 84 spectral endpoint comparisons to /tmp/2a9598-literature-v3/P02-out
+matched spectrum.csv
+matched subspace.csv

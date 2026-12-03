@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-88ba674b-P10",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P10",
+  "title": "失落的字幕卡 · Intertitle Splicer",
+  "category": "B",
+  "path": "intertitle-splicer--88ba674b--p10",
+  "owner": "/root/p10",
+  "core_mechanism": "镜头顺序锁定。各卡在证据表中对人物、时间和后续反应施加因果条件；可自拟补卡但须标注再创作。三卷给出准确修复、诚实补写和自相矛盾的映后评语，保留逐卡出处。",
+  "summary": "比对默片前后镜头与档案原页，恢复或补写字幕，并输出有署名的样片。",
+  "user_action": "放映一卷字幕遗失的原创短片，在空隙处核对场记、残留卡角和书信文本，为三个槽位挑选、校对及注明来源，再向试映厅放映自己的版本。",
+  "inputs_outputs": "短卷、残片与档案线索、放映选择 → 可回看的连贯短片、证据清单和放映结局。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "baf05c2a0b494d2ba107f8f6dbbb96313a3aa961",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "sample/roof.webm",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P10-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P10-product.md"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "keywords": [
+    "默片",
+    "字幕",
+    "修复"
+  ]
+}

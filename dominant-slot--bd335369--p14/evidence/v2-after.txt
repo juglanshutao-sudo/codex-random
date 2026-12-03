@@ -1,0 +1,5 @@
+replay.json exit= 0 stdout_lines= 90 Verified schema 1 replay: 4 rounds, drained.
+duplicate-id.invalid.json exit= 2 stdout_lines= 0 dominant-slot: duplicate JSON field 'id'
+changed-bus.json exit= 2 stdout_lines= 0 dominant-slot: replay mismatch at $.rounds[0].ticks[5].bus: saved 0, computed 1
+changed-next_open.json exit= 2 stdout_lines= 0 dominant-slot: replay mismatch at $.rounds[0].next_open: saved 25, computed 24
+tie-replay.json exit= 0 stdout_lines= 32 Verified schema 1 replay: 1 rounds, tie.

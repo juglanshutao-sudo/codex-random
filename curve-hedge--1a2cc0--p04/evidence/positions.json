@@ -1,0 +1,1488 @@
+{
+  "flat/covered": {
+    "input": {
+      "assets_years": [
+        1,
+        3,
+        6,
+        9,
+        12
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.03
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.03
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 84.14906222195296,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "face_amounts": [
+          17.34235653890961,
+          18.414747976234114,
+          20.148943676507933,
+          22.046456014659693,
+          24.122665218078698
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0207516942439003,
+        "net_parallel_convexity": 12.085734986275462,
+        "net_key_dv01": [
+          -0.0014892923182632156,
+          -0.003348373025406753,
+          0.009994290331759146
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.005156624988089176
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 3.904364607260737,
+        "scaled_residual": 5.551115123125783e-17,
+        "pv_weights": [
+          0.2404383469887784,
+          0.224885136608479,
+          0.20155532103802995,
+          0.17822550546758087,
+          0.15489568989713184
+        ],
+        "face_amounts": [
+          20.84883769552729,
+          20.706015571230605,
+          20.3056340564787,
+          19.64620383490756,
+          18.68248435555923
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.001891755137034,
+        "net_parallel_convexity": 4.147376408170658,
+        "net_key_dv01": [
+          -0.000834898284241747,
+          -0.0036737003451774303,
+          0.004508598629419182
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 7.47393811035417e-18
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 11.856917267440165,
+        "scaled_residual": 4.163336342344337e-16,
+        "pv_weights": [
+          0.09044917720211434,
+          0.3910223085086847,
+          0.2060143905071805,
+          0.22085614004643248,
+          0.09165798373558809
+        ],
+        "face_amounts": [
+          7.843009398450408,
+          36.00288632136346,
+          20.754861754396455,
+          24.345475885505973,
+          11.055174281088467
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0000140764080476,
+        "net_parallel_convexity": -4.973799150320701e-14,
+        "net_key_dv01": [
+          1.8684845275885424e-18,
+          7.47393811035417e-18,
+          -4.110665960694793e-17
+        ],
+        "funding_surplus": 1.4210854715202004e-14,
+        "net_parallel_dv01": -2.989575244141668e-17
+      }
+    }
+  },
+  "flat/short_tail": {
+    "input": {
+      "assets_years": [
+        2,
+        3.3,
+        5.8,
+        7.2,
+        9
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.03
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.03
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 84.14906222195296,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "face_amounts": [
+          17.870509924957826,
+          18.581228747748344,
+          20.02841197115983,
+          20.887520262868275,
+          22.046456014659693
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.9941412692139397,
+        "net_parallel_convexity": -5.84026501372454,
+        "net_key_dv01": [
+          -0.000811892367376494,
+          0.006461604435482488,
+          -0.0067201176844413416
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": -0.0010704056163353447
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 4.9226657562594625,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.18637892584439017,
+          0.1914966704693303,
+          0.20133848705575358,
+          0.20684990434415063,
+          0.21393601228637538
+        ],
+        "face_amounts": [
+          16.653432220525765,
+          17.791217192114054,
+          20.162450822013316,
+          21.60290784180405,
+          23.58265442411635
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.9979266250057353,
+        "net_parallel_convexity": -4.458407827983244,
+        "net_key_dv01": [
+          -0.001084177955483287,
+          0.0070632916118709395,
+          -0.005979113656387657
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.0
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 31.771435586038546,
+        "scaled_residual": 1.1102230246251565e-16,
+        "pv_weights": [
+          0.43626931757904863,
+          0.016098868874558248,
+          0.036492660781969305,
+          0.08353955491287232,
+          0.42759959785155144
+        ],
+        "face_amounts": [
+          38.98177584875483,
+          1.4956838256908633,
+          3.654450220325344,
+          8.724670729968087,
+          47.13527862960201
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.9999185925434113,
+        "net_parallel_convexity": 7.105427357601002e-15,
+        "net_key_dv01": [
+          -1.8684845275885424e-18,
+          3.736969055177085e-18,
+          0.0
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 7.47393811035417e-18
+      }
+    }
+  },
+  "flat/outside_keys": {
+    "input": {
+      "assets_years": [
+        0.5,
+        3,
+        6,
+        9,
+        14
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.03
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.03
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 84.14906222195296,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "face_amounts": [
+          17.0841624873331,
+          18.414747976234114,
+          20.148943676507933,
+          22.046456014659693,
+          25.614327528634547
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.033086376833694,
+        "net_parallel_convexity": 22.33573498627546,
+        "net_key_dv01": [
+          -0.002330782940482745,
+          -0.003348373025406753,
+          0.013360252820637263
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.007681096854747763
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 3.676381554029214,
+        "scaled_residual": 5.551115123125783e-17,
+        "pv_weights": [
+          0.24934035075588085,
+          0.2287818712742638,
+          0.20411169589632341,
+          0.179441520518383,
+          0.138324561555149
+        ],
+        "face_amounts": [
+          21.298855334810483,
+          21.064802505234013,
+          20.563175321657674,
+          19.780247946560927,
+          17.715453124641783
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0042253423290486,
+        "net_parallel_convexity": 9.00150519449867,
+        "net_key_dv01": [
+          -0.001759890606683925,
+          -0.0034744141900116873,
+          0.0052343047966956205
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 7.47393811035417e-18
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 7.162342977832892,
+        "scaled_residual": 5.551115123125783e-17,
+        "pv_weights": [
+          0.0763341632742277,
+          0.42587703888535156,
+          0.21577573020475685,
+          0.19428640308096012,
+          0.0877266645547039
+        ],
+        "face_amounts": [
+          6.520526243557605,
+          39.21209169969302,
+          21.738265173265084,
+          21.416633198854154,
+          11.235297594494204
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.001228139098641,
+        "net_parallel_convexity": 2.4372630667131645,
+        "net_key_dv01": [
+          0.0,
+          0.0,
+          3.736969055177085e-18
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 1.494787622070834e-17
+      }
+    }
+  },
+  "flat/replica": {
+    "input": {
+      "assets_years": [
+        1.6,
+        4,
+        8,
+        11
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.03
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.03
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 84.14906222195296,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "face_amounts": [
+          22.071681689086507,
+          23.719450679652237,
+          26.74360596250018,
+          29.262165897713025
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 0.24358002869647474,
+        "net_parallel_convexity": 8.77573498627546,
+        "net_key_dv01": [
+          -0.0007319507582656382,
+          -0.0012807103536673387,
+          0.0067485407889123885
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.004735879676979414
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 4.077518236529169,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2989903199708489,
+          0.27314927207413736,
+          0.23008085891295155,
+          0.19777954904206219
+        ],
+        "face_amounts": [
+          26.396876682058803,
+          25.915802748581648,
+          24.61276732112629,
+          23.149831900974775
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 0.1901813851332564,
+        "net_parallel_convexity": 1.6780389631054504,
+        "net_key_dv01": [
+          2.3506765106359062e-05,
+          -0.002054159275413172,
+          0.002030652510306809
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.0
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 33.45657694572796,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.22653461890365534,
+          0.3688955582561698,
+          0.23370072116541568,
+          0.17086910167475924
+        ],
+        "face_amounts": [
+          19.999999999999996,
+          34.99999999999999,
+          25.00000000000001,
+          20.0
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": true,
+        "face_l1_mismatch_per_liability_face": 2.1316282072803005e-16,
+        "net_parallel_convexity": 7.105427357601002e-15,
+        "net_key_dv01": [
+          0.0,
+          0.0,
+          3.736969055177085e-18
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 7.47393811035417e-18
+      }
+    }
+  },
+  "flat/rank_limited": {
+    "input": {
+      "assets_years": [
+        1,
+        3
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.03
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.03
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 84.14906222195296,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.5,
+          0.5
+        ],
+        "face_amounts": [
+          43.35589134727402,
+          46.036869940585284
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.893927612878593,
+        "net_parallel_convexity": -37.11426501372454,
+        "net_key_dv01": [
+          0.004821887348383257,
+          -0.014708496425370409,
+          -0.020299372068143924
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": -0.03018598114513107
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 6.323977247089293,
+        "scaled_residual": 1.3322676295501878e-15,
+        "pv_weights": [
+          -1.2936017555081016,
+          2.293601755508103
+        ],
+        "face_amounts": [
+          -112.17051431690436,
+          211.18049142764923
+        ],
+        "gross_pv_weight": 3.5872035110162046,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 4.233510057445536,
+        "net_parallel_convexity": -22.765450969659717,
+        "net_key_dv01": [
+          0.01236838263466604,
+          0.007930989433477906,
+          -0.020299372068143924
+        ],
+        "funding_surplus": 1.1368683772161603e-13,
+        "net_parallel_dv01": 2.989575244141668e-17
+      },
+      "key_rates": {
+        "status": "unmatched",
+        "rank": 2,
+        "constraints": 4,
+        "retained_condition": 4.567445892957097,
+        "scaled_residual": 1.0
+      }
+    }
+  },
+  "rising/covered": {
+    "input": {
+      "assets_years": [
+        1,
+        3,
+        6,
+        9,
+        12
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.015
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.045
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 82.12899176646482,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "face_amounts": [
+          16.67404250517105,
+          17.572816116406205,
+          19.919722314635198,
+          23.242814402698176,
+          28.18678269111548
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0559617803002608,
+        "net_parallel_convexity": 14.508208007433659,
+        "net_key_dv01": [
+          -0.0016906407685910836,
+          -0.0031741168855204662,
+          0.011392972899588434
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.006528215245476878
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 3.904364607260737,
+        "scaled_residual": 1.1102230246251565e-16,
+        "pv_weights": [
+          0.2524535758492617,
+          0.23227912359954567,
+          0.20201744522497161,
+          0.17175576685039756,
+          0.14149408847582354
+        ],
+        "face_amounts": [
+          21.047108271465067,
+          20.408991633474024,
+          20.1206570579673,
+          19.96043705748445,
+          19.941315619727522
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0147850964011838,
+        "net_parallel_convexity": 4.2111675791786,
+        "net_key_dv01": [
+          -0.0008621870572361508,
+          -0.0035859767305940647,
+          0.004448163787830229
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 7.294519811870333e-18
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 11.856917267440165,
+        "scaled_residual": 3.885780586188048e-16,
+        "pv_weights": [
+          0.09803353085267437,
+          0.4052122354296314,
+          0.20420679754144527,
+          0.2147845583813486,
+          0.07776287779490045
+        ],
+        "face_amounts": [
+          8.17307630184745,
+          35.603600506614065,
+          20.338713508932596,
+          24.96098813511588,
+          10.95942668920314
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0003580514171317,
+        "net_parallel_convexity": -5.684341886080802e-14,
+        "net_key_dv01": [
+          2.7354449294513747e-18,
+          3.6472599059351665e-18,
+          -4.011985896528683e-17
+        ],
+        "funding_surplus": 1.4210854715202004e-14,
+        "net_parallel_dv01": -3.647259905935166e-17
+      }
+    }
+  },
+  "rising/short_tail": {
+    "input": {
+      "assets_years": [
+        2,
+        3.3,
+        5.8,
+        7.2,
+        9
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.015
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.045
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 82.12899176646482,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "face_amounts": [
+          17.053460912035643,
+          17.75763686262242,
+          19.74294132733748,
+          21.089937401302535,
+          23.242814402698176
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.9888679090599624,
+        "net_parallel_convexity": -3.417791992566343,
+        "net_key_dv01": [
+          -0.0010295023848710418,
+          0.006400363647482904,
+          -0.0049201914078533795
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.00045066985475847874
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 4.9226657562594625,
+        "scaled_residual": 1.1102230246251565e-16,
+        "pv_weights": [
+          0.20587589838110587,
+          0.20366819089687532,
+          0.1994225995810474,
+          0.19704506844418376,
+          0.19398824269678766
+        ],
+        "face_amounts": [
+          17.554482928862054,
+          18.083328872069867,
+          19.685943414368673,
+          20.778340793616046,
+          22.544163606535026
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.9864625961545166,
+        "net_parallel_convexity": -4.013901543682223,
+        "net_key_dv01": [
+          -0.0009148627524062641,
+          0.006147036994245245,
+          -0.005232174241838982
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.0
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 31.771435586038546,
+        "scaled_residual": 1.6653345369377348e-16,
+        "pv_weights": [
+          0.4349390885176521,
+          0.03810570497015528,
+          0.05577427030937865,
+          0.08589978649741675,
+          0.3852811497053971
+        ],
+        "face_amounts": [
+          37.08608372576095,
+          3.3833363562712186,
+          5.505740731465617,
+          9.05810560007886,
+          44.77509127730358
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.9980835769088023,
+        "net_parallel_convexity": 7.105427357601002e-15,
+        "net_key_dv01": [
+          -1.8236299529675833e-18,
+          3.6472599059351665e-18,
+          0.0
+        ],
+        "funding_surplus": -1.4210854715202004e-14,
+        "net_parallel_dv01": 0.0
+      }
+    }
+  },
+  "rising/outside_keys": {
+    "input": {
+      "assets_years": [
+        0.5,
+        3,
+        6,
+        9,
+        14
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.015
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.045
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 82.12899176646482,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "face_amounts": [
+          16.549454973629057,
+          17.572816116406205,
+          19.919722314635198,
+          23.242814402698176,
+          30.8412527610057
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0812606056837435,
+        "net_parallel_convexity": 24.75820800743366,
+        "net_key_dv01": [
+          -0.002511930686255732,
+          -0.0031741168855204662,
+          0.014678132570247028
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.00899208499847082
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 3.676381554029214,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.2591823469534493,
+          0.23452303572284544,
+          0.20493186224612078,
+          0.17534068876939612,
+          0.12602206630818838
+        ],
+        "face_amounts": [
+          21.44663290432807,
+          20.606150909094634,
+          20.410928946818988,
+          20.37705543154169,
+          19.43339200237529
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0227416019415867,
+        "net_parallel_convexity": 8.764178743263983,
+        "net_key_dv01": [
+          -0.0018436000444774947,
+          -0.0033216704038351416,
+          0.005165270448312646
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.0
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 7.162342977832892,
+        "scaled_residual": 2.220446049250313e-16,
+        "pv_weights": [
+          0.07889719424059713,
+          0.4442688579178818,
+          0.21258438729528842,
+          0.18842575218634916,
+          0.07582380835988363
+        ],
+        "face_amounts": [
+          6.528527818152139,
+          39.03527473218366,
+          21.17310981674504,
+          21.89772393378057,
+          11.692506194646139
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 2.0032714249550754,
+        "net_parallel_convexity": 2.1033423355165937,
+        "net_key_dv01": [
+          9.118149764837916e-19,
+          0.0,
+          3.6472599059351665e-18
+        ],
+        "funding_surplus": 1.4210854715202004e-14,
+        "net_parallel_dv01": -7.294519811870333e-18
+      }
+    }
+  },
+  "rising/replica": {
+    "input": {
+      "assets_years": [
+        1.6,
+        4,
+        8,
+        11
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.015
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.045
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 82.12899176646482,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "face_amounts": [
+          21.106830753555748,
+          22.805385643207206,
+          27.47908835409765,
+          32.89844170028404
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 0.2867897516473023,
+        "net_parallel_convexity": 11.198208007433657,
+        "net_key_dv01": [
+          -0.0009514798426928996,
+          -0.0011560902306873317,
+          0.008225140360024794
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.0061175702866445554
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 4.077518236529169,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.31483975616618703,
+          0.28063856610050597,
+          0.22363658265770417,
+          0.18088509507560285
+        ],
+        "face_amounts": [
+          26.581077791561878,
+          25.60028290511494,
+          24.581317656238063,
+          23.803351019180223
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 0.20202828249389096,
+        "net_parallel_convexity": 1.8042526350682024,
+        "net_key_dv01": [
+          2.438204845005605e-05,
+          -0.0021551925019949185,
+          0.002130810453544867
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": 0.0
+      },
+      "key_rates": {
+        "status": "matched",
+        "rank": 4,
+        "constraints": 4,
+        "retained_condition": 33.45657694572796,
+        "scaled_residual": 1.1102230246251565e-16,
+        "pv_weights": [
+          0.23689013563335154,
+          0.383681299535763,
+          0.2274456823116559,
+          0.15198288251922956
+        ],
+        "face_amounts": [
+          20.000000000000064,
+          34.99999999999989,
+          25.00000000000007,
+          19.999999999999964
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": true,
+        "face_l1_mismatch_per_liability_face": 2.771116669464391e-15,
+        "net_parallel_convexity": 0.0,
+        "net_key_dv01": [
+          -9.118149764837916e-19,
+          0.0,
+          0.0
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": -7.294519811870333e-18
+      }
+    }
+  },
+  "rising/rank_limited": {
+    "input": {
+      "assets_years": [
+        1,
+        3
+      ],
+      "liabilities": [
+        [
+          1.6,
+          20
+        ],
+        [
+          4,
+          35
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          11,
+          20
+        ]
+      ],
+      "keys_years": [
+        1,
+        5,
+        12
+      ],
+      "base_curve": [
+        [
+          1,
+          0.015
+        ],
+        [
+          5,
+          0.03
+        ],
+        [
+          12,
+          0.045
+        ]
+      ],
+      "shock_bp": [
+        0,
+        -1,
+        1,
+        -25,
+        25,
+        -100,
+        100,
+        -250,
+        250
+      ]
+    },
+    "liability_pv0": 82.12899176646482,
+    "positions": {
+      "funding": {
+        "status": "matched",
+        "rank": 1,
+        "constraints": 1,
+        "retained_condition": 1.0,
+        "scaled_residual": 0.0,
+        "pv_weights": [
+          0.5,
+          0.5
+        ],
+        "face_amounts": [
+          41.685106262927626,
+          43.93204029101551
+        ],
+        "gross_pv_weight": 1.0,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 1.8561714655394315,
+        "net_parallel_convexity": -34.691791992566344,
+        "net_key_dv01": [
+          0.0044690336138937786,
+          -0.014261530773993222,
+          -0.018173464136338902
+        ],
+        "funding_surplus": 0.0,
+        "net_parallel_dv01": -0.02796596129643835
+      },
+      "duration": {
+        "status": "matched",
+        "rank": 2,
+        "constraints": 2,
+        "retained_condition": 6.168048463805439,
+        "scaled_residual": 4.440892098500626e-16,
+        "pv_weights": [
+          -1.2025632906805948,
+          2.2025632906805943
+        ],
+        "face_amounts": [
+          -100.25795711983302,
+          193.52619845938315
+        ],
+        "gross_pv_weight": 3.405126581361189,
+        "selected_cashflow_replica": false,
+        "face_l1_mismatch_per_liability_face": 3.9378415557921618,
+        "net_parallel_convexity": -21.07128566712159,
+        "net_key_dv01": [
+          0.011460523938003364,
+          0.006712940198335548,
+          -0.018173464136338902
+        ],
+        "funding_surplus": -2.842170943040401e-14,
+        "net_parallel_dv01": 0.0
+      },
+      "key_rates": {
+        "status": "unmatched",
+        "rank": 2,
+        "constraints": 4,
+        "retained_condition": 4.552834191125771,
+        "scaled_residual": 1.0
+      }
+    }
+  }
+}

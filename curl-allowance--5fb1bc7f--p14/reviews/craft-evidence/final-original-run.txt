@@ -1,0 +1,60 @@
+$ python curl.py new /tmp/lab41-craft-final-bm71ce64/v3-replay-14/class.json exit 0 已保存可编辑项目 /tmp/lab41-craft-final-bm71ce64/v3-replay-14/class.json
+
+$ python curl.py set /tmp/lab41-craft-final-bm71ce64/v3-replay-14/class.json /parts/15/release [9,9.2] /tmp/lab41-craft-final-bm71ce64/v3-replay-14/edit.json exit 0 已另存 /tmp/lab41-craft-final-bm71ce64/v3-replay-14/edit.json
+潮池的三枝  |  1 套 × 16 件  |  可按上界备料
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 已排 7 件，启用 3/5 条。
+  V: 已排 5 件，启用 3/4 条。
+  O: 已排 4 件，启用 2/2 条。
+
+$ python curl.py export /tmp/lab41-craft-final-bm71ce64/v3-replay-14/edit.json /tmp/lab41-craft-final-bm71ce64/v3-replay-14/kit exit 0 已导出 /tmp/lab41-craft-final-bm71ce64/v3-replay-14/kit
+潮池的三枝  |  1 套 × 16 件  |  可按上界备料
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 已排 7 件，启用 3/5 条。
+  V: 已排 5 件，启用 3/4 条。
+  O: 已排 4 件，启用 2/2 条。
+
+$ python curl.py reopen /tmp/lab41-craft-final-bm71ce64/v3-replay-14/kit exit 0 项目复开通过：6 项文件指纹匹配，重新求解一致，A4 印样 5 页；PDF / SVG 校尺 50.000 / 50.000 mm。
+潮池的三枝  |  1 套 × 16 件  |  可按上界备料
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 已排 7 件，启用 3/5 条。
+  V: 已排 5 件，启用 3/4 条。
+  O: 已排 4 件，启用 2/2 条。
+
+edited O4 shape round independent upper 102 planner 102
+unique physical cuts 16 count 16
+$ python curl.py check examples/short-stock.json exit 3 潮池的三枝  |  1 套 × 16 件  |  上界排料不可行
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 已排 7 件，启用 3/5 条。
+  V: 上界排料不可行 | {"status": "impossible", "reason": "total", "required": 1035, "available": 426}
+  O: 已排 4 件，启用 1/2 条。
+
+$ python curl.py check examples/tidal-garden.json --limit 1 exit 4 潮池的三枝  |  1 套 × 16 件  |  搜索未决
+  J / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，海松绿示范读数；无实体标定。
+  V / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，珊瑚朱示范读数；无实体标定。
+  O / loose: 模拟量测，2026-12-03，3 个样卷。本项目教学构造，潮沙金闭口示范读数；无实体标定。
+  O / open: 模拟量测，2026-12-03，2 个样卷。本项目教学构造，潮沙金无尾开口卷单独示范读数；无实体标定。
+  J: 搜索未决 | {"status": "undecided", "reason": "search_limit", "nodes": 1}
+  V: 搜索未决 | {"status": "undecided", "reason": "search_limit", "nodes": 1}
+  O: 搜索未决 | {"status": "undecided", "reason": "search_limit", "nodes": 1}
+
+$ python curl.py set /tmp/lab41-craft-final-bm71ce64/v3-replay-14/edit.json /parts/0/x -10 /tmp/lab41-craft-final-bm71ce64/v3-replay-14/invalid.json exit 2 无法完成： J1.x — 请输入 0 至 176 之间的有限数
+
+SVG root {'version': '1.1', 'width': '210mm', 'height': '297mm', 'viewBox': '0 0 595.2756 841.8898'}
+original PDF ruler x/y in pt and length in mm [(48.189, 691.654, 50.0)]
+SVG nominal width,height CSS in mm 209.996 296.999
+SVG actual print ruler x/y in pt and length in mm [(48.188, 691.647, 49.999)]
+$ python curl.py reopen /tmp/lab41-craft-final-bm71ce64/v3-replay-14/kit exit 2 无法完成： 归档文件的 SHA-256 不符：cuts.csv
+

@@ -1,0 +1,31 @@
+{
+  "case": "tide",
+  "version": 1,
+  "events": [
+    {
+      "kind": "mark",
+      "route": "AAA"
+    },
+    {
+      "kind": "open",
+      "clue": 1
+    },
+    {
+      "kind": "open",
+      "clue": 4
+    },
+    {
+      "kind": "open",
+      "clue": 3
+    },
+    {
+      "kind": "verdict",
+      "route": "BAA",
+      "owners": [
+        1,
+        2,
+        1
+      ]
+    }
+  ]
+}

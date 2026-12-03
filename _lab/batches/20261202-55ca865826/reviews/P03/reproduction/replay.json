@@ -1,0 +1,149 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "cwd": "/tmp/reproduction-v1-c57i7h9d/P03/wilks-bench--55ca86--p03",
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "wilks.py",
+        "audit",
+        "demo/measurements.csv",
+        "--position",
+        "1",
+        "--target",
+        "latent",
+        "--rounding",
+        "floor",
+        "--step",
+        ".1"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"design\": {\n    \"independent_batches\": 60,\n    \"content\": 0.95,\n    \"requested_confidence\": 0.95,\n    \"minimum_batches\": 59,\n    \"additional_batches\": 0,\n    \"maximum_order_confidence\": 0.953930201013048,\n    \"rank\": 60,\n    \"confidence_floor\": 0.953930201013048\n  },\n  \"target\": \"latent\",\n  \"position\": \"1\",\n  \"rounding\": \"floor\",\n  \"grid_step\": \"0.1\",\n  \"grid_origin\": \"0\",\n  \"rows\": 180,\n  \"repeats_range\": [\n    3,\n    3\n  ],\n  \"cell_upper_adjustment\": \"0.1\",\n  \"upper_limit\": \"1.0\",\n  \"decision\": \"available\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "wilks.py",
+        "audit",
+        "demo/measurements.csv",
+        "--position",
+        "1",
+        "--target",
+        "reported",
+        "--rounding",
+        "floor",
+        "--step",
+        ".1"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"design\": {\n    \"independent_batches\": 60,\n    \"content\": 0.95,\n    \"requested_confidence\": 0.95,\n    \"minimum_batches\": 59,\n    \"additional_batches\": 0,\n    \"maximum_order_confidence\": 0.953930201013048,\n    \"rank\": 60,\n    \"confidence_floor\": 0.953930201013048\n  },\n  \"target\": \"reported\",\n  \"position\": \"1\",\n  \"rounding\": \"floor\",\n  \"grid_step\": \"0.1\",\n  \"grid_origin\": \"0\",\n  \"rows\": 180,\n  \"repeats_range\": [\n    3,\n    3\n  ],\n  \"cell_upper_adjustment\": \"0\",\n  \"upper_limit\": \"0.9\",\n  \"decision\": \"available\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "wilks.py",
+        "audit",
+        "demo/duplicates.csv",
+        "--position",
+        "1",
+        "--target",
+        "latent",
+        "--rounding",
+        "floor",
+        "--step",
+        ".1"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"design\": {\n    \"independent_batches\": 20,\n    \"content\": 0.95,\n    \"requested_confidence\": 0.95,\n    \"minimum_batches\": 59,\n    \"additional_batches\": 39,\n    \"maximum_order_confidence\": 0.6415140775914581,\n    \"rank\": null,\n    \"confidence_floor\": null\n  },\n  \"target\": \"latent\",\n  \"position\": \"1\",\n  \"rounding\": \"floor\",\n  \"grid_step\": \"0.1\",\n  \"grid_origin\": \"0\",\n  \"rows\": 60,\n  \"repeats_range\": [\n    3,\n    3\n  ],\n  \"cell_upper_adjustment\": \"0.1\",\n  \"upper_limit\": null,\n  \"decision\": \"collect independent batches\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "study.py",
+        "--out",
+        "/tmp/reproduction-v1-c57i7h9d/output-P03/study",
+        "--seed",
+        "20261202",
+        "--trials",
+        "12000"
+      ],
+      "code": 0,
+      "stdout": "189 attainment estimates written to /tmp/reproduction-v1-c57i7h9d/output-P03/study\n",
+      "stderr": ""
+    },
+    {
+      "command": "verify.py on rerun",
+      "code": 0,
+      "stderr": "",
+      "summary": {
+        "rank_cases": 99,
+        "input_checks": 10,
+        "rates": 189,
+        "analytic_checks": 165,
+        "max_mc_standard_errors": 1.9833155298147545
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "frozen": "demo/latent.json",
+      "frozen_sha256": "79049d4a245e9e726636f5fcdc3e63df4a1230bbb7c3c48dd116277513f50e22",
+      "rerun_sha256": "79049d4a245e9e726636f5fcdc3e63df4a1230bbb7c3c48dd116277513f50e22",
+      "identical": true
+    },
+    {
+      "frozen": "demo/reported.json",
+      "frozen_sha256": "1edb46ac504d1a186dce9414cc6d3fad236ff430fbb042f988cb635de4f0450f",
+      "rerun_sha256": "1edb46ac504d1a186dce9414cc6d3fad236ff430fbb042f988cb635de4f0450f",
+      "identical": true
+    },
+    {
+      "frozen": "demo/shortfall.json",
+      "frozen_sha256": "73f65c58e3f06d5cb5861080131b9e1967d88b68bf1934e448b4af906bd0419d",
+      "rerun_sha256": "73f65c58e3f06d5cb5861080131b9e1967d88b68bf1934e448b4af906bd0419d",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/first_trials.csv",
+      "frozen_sha256": "f463964a0624982807fbd1f0fc85446227659ad0bf806dc3109e2a84eadcdf19",
+      "rerun_sha256": "f463964a0624982807fbd1f0fc85446227659ad0bf806dc3109e2a84eadcdf19",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/pairs.csv",
+      "frozen_sha256": "8b1732c47a1bfdec110fb8037ed24e1ec74fff52aeec75b22625e613b9fce633",
+      "rerun_sha256": "8b1732c47a1bfdec110fb8037ed24e1ec74fff52aeec75b22625e613b9fce633",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/rates.csv",
+      "frozen_sha256": "0cb85b90bd9fbf1c98a12921e5a5b596e537138ccacfdb4dafb09883982acb41",
+      "rerun_sha256": "0cb85b90bd9fbf1c98a12921e5a5b596e537138ccacfdb4dafb09883982acb41",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/study.json",
+      "frozen_sha256": "1ea619b1ba5186ced0ab6af29df454fdd52cd0437c11e8aaa406413ef156607d",
+      "rerun_sha256": "1ea619b1ba5186ced0ab6af29df454fdd52cd0437c11e8aaa406413ef156607d",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/trial_orders.npz",
+      "frozen_sha256": "608e0c90462a1ab290427386e04f576f05fa26a3dafc3cea4ab724312a40c9e9",
+      "rerun_sha256": "608e0c90462a1ab290427386e04f576f05fa26a3dafc3cea4ab724312a40c9e9",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/v1-verification.json",
+      "frozen_sha256": "d1cdf606b72e0c3e17f61a8ec753ce78e23ff5ff5d0351b8b748b235d2603bff",
+      "rerun_sha256": "d1cdf606b72e0c3e17f61a8ec753ce78e23ff5ff5d0351b8b748b235d2603bff",
+      "identical": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P06",
+  "project_owner": "/root/p06",
+  "versions": [
+    {
+      "stage": "V1",
+      "commit": "447c32d2b9e0c31f0af6b66e2a35da057a5cfeba"
+    },
+    {
+      "stage": "V2",
+      "commit": "3156bd30c72ae4d3562a8f2e76038c9e8d476943"
+    },
+    {
+      "stage": "V3",
+      "commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/review_tools",
+      "role": "实际工具流程与输入输出",
+      "evidence": "reviews/tools-final.md",
+      "commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e",
+      "result": "pass"
+    }
+  ]
+}

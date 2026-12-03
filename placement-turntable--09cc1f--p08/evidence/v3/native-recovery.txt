@@ -1,0 +1,18 @@
+9.0.2
+Wrote position data to '/tmp/tmpolf3papu/mm.csv'.
+Wrote position data to '/tmp/tmpolf3papu/mm-negated.csv'.
+Wrote position data to '/tmp/tmpolf3papu/inch.csv'.
+bottom_negate_x=False angle_view=component: exit=2 bundle_exists=False
+placement error: checkpoint verification failed:
+R2: layer Bottom (expected Bottom), distance 14 mm (limit 3e-05), angle delta +0 deg (limit 1e-05)
+D3: layer Bottom (expected Bottom), distance 12 mm (limit 3e-05), angle delta +0 deg (limit 1e-05)
+bottom_negate_x=True angle_view=top: exit=2 bundle_exists=False
+placement error: checkpoint verification failed:
+R2: layer Bottom (expected Bottom), distance 0 mm (limit 3e-05), angle delta +20 deg (limit 1e-05)
+D3: layer Bottom (expected Bottom), distance 0 mm (limit 3e-05), angle delta -105 deg (limit 1e-05)
+bottom_negate_x=True angle_view=component: exit=0 bundle_exists=True
+3 checkpoints passed
+Designator,Mid X,Mid Y,Layer,Rotation
+D3,6.000000,11.000000,Bottom,52.500000
+R2,7.000000,5.000000,Bottom,350.000000
+R1,3.000000,5.000000,Top,10.000000

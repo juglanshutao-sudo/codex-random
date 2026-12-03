@@ -1,0 +1,3093 @@
+{
+  "kernel_checked": true,
+  "steps": [
+    {
+      "step": 1,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "x",
+        "path": "../missing",
+        "expect": {
+          "error": "ENOENT"
+        }
+      },
+      "result": {
+        "error": "ENOENT"
+      },
+      "processes": {
+        "parent": {}
+      },
+      "descriptions": {},
+      "kernel": {
+        "result": {
+          "error": "ENOENT"
+        },
+        "processes": {
+          "parent": {}
+        }
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "x",
+        "path": "alpha",
+        "cloexec": true
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "x",
+        "path": "empty",
+        "expect": {
+          "error": "SLOT_BUSY"
+        }
+      },
+      "result": {
+        "error": "SLOT_BUSY"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "SLOT_BUSY"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "action": {
+        "p": "parent",
+        "op": "dup2",
+        "fd": "x",
+        "to": "x"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 5,
+      "action": {
+        "p": "parent",
+        "op": "read",
+        "fd": "x",
+        "count": 0,
+        "expect": {
+          "hex": "",
+          "offset": 0
+        }
+      },
+      "result": {
+        "hex": "",
+        "offset": 0
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "",
+          "offset": 0
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 6,
+      "action": {
+        "p": "parent",
+        "op": "dup2",
+        "fd": "x",
+        "to": "y"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 2
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 7,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "z",
+        "path": "empty",
+        "cloexec": true
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d7",
+            "cloexec": true
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 2
+        },
+        "d7": {
+          "path": "empty",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 8,
+      "action": {
+        "p": "parent",
+        "op": "dup2",
+        "fd": "x",
+        "to": "z"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": true
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 3
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": true
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 9,
+      "action": {
+        "p": "parent",
+        "op": "dup2",
+        "fd": "y",
+        "to": "x"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 3
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 10,
+      "action": {
+        "p": "parent",
+        "op": "fork",
+        "child": "A"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 6
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 11,
+      "action": {
+        "p": "parent",
+        "op": "fork",
+        "child": "B"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 9
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 12,
+      "action": {
+        "p": "A",
+        "op": "fork",
+        "child": "AA"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 0,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 0,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 0,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 13,
+      "action": {
+        "p": "AA",
+        "op": "read",
+        "fd": "x",
+        "count": 2,
+        "expect": {
+          "hex": "ff00"
+        }
+      },
+      "result": {
+        "hex": "ff00",
+        "offset": 2
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 2,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "ff00",
+          "offset": 2
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 2,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 2,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 2,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 2,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 2,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 14,
+      "action": {
+        "p": "B",
+        "op": "read",
+        "fd": "z",
+        "count": 9,
+        "expect": {
+          "hex": "80",
+          "offset": 3
+        }
+      },
+      "result": {
+        "hex": "80",
+        "offset": 3
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 3,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "80",
+          "offset": 3
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 15,
+      "action": {
+        "p": "A",
+        "op": "read",
+        "fd": "y",
+        "count": 1,
+        "expect": {
+          "hex": "",
+          "offset": 3
+        }
+      },
+      "result": {
+        "hex": "",
+        "offset": 3
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 3,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "",
+          "offset": 3
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 16,
+      "action": {
+        "p": "parent",
+        "op": "seek",
+        "fd": "x",
+        "whence": "CUR",
+        "offset": -4,
+        "expect": {
+          "error": "EINVAL"
+        }
+      },
+      "result": {
+        "error": "EINVAL"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 3,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "EINVAL"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 3,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 3,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 17,
+      "action": {
+        "p": "A",
+        "op": "seek",
+        "fd": "x",
+        "whence": "END",
+        "offset": 10,
+        "expect": {
+          "offset": 13
+        }
+      },
+      "result": {
+        "offset": 13
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 13,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "offset": 13
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 18,
+      "action": {
+        "p": "parent",
+        "op": "read",
+        "fd": "z",
+        "count": 1,
+        "expect": {
+          "hex": "",
+          "offset": 13
+        }
+      },
+      "result": {
+        "hex": "",
+        "offset": 13
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 13,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "",
+          "offset": 13
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 13,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 13,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 19,
+      "action": {
+        "p": "parent",
+        "op": "seek",
+        "fd": "x",
+        "whence": "SET",
+        "offset": 1,
+        "expect": {
+          "offset": 1
+        }
+      },
+      "result": {
+        "offset": 1
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {
+          "offset": 1
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 20,
+      "action": {
+        "p": "AA",
+        "op": "set_cloexec",
+        "fd": "y",
+        "value": true
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": true
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 12
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": true
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "action": {
+        "p": "AA",
+        "op": "close",
+        "fd": "y"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 22,
+      "action": {
+        "p": "AA",
+        "op": "close",
+        "fd": "y",
+        "expect": {
+          "error": "EBADF"
+        }
+      },
+      "result": {
+        "error": "EBADF"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "EBADF"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 23,
+      "action": {
+        "p": "B",
+        "op": "dup",
+        "fd": "missing",
+        "to": "x",
+        "expect": {
+          "error": "EBADF"
+        }
+      },
+      "result": {
+        "error": "EBADF"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "EBADF"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 24,
+      "action": {
+        "p": "parent",
+        "op": "dup",
+        "fd": "x",
+        "to": "z",
+        "expect": {
+          "error": "SLOT_BUSY"
+        }
+      },
+      "result": {
+        "error": "SLOT_BUSY"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "SLOT_BUSY"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 25,
+      "action": {
+        "p": "parent",
+        "op": "dup2",
+        "fd": "missing",
+        "to": "missing",
+        "expect": {
+          "error": "EBADF"
+        }
+      },
+      "result": {
+        "error": "EBADF"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "EBADF"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 26,
+      "action": {
+        "p": "parent",
+        "op": "set_cloexec",
+        "fd": "missing",
+        "value": true,
+        "expect": {
+          "error": "EBADF"
+        }
+      },
+      "result": {
+        "error": "EBADF"
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {
+          "error": "EBADF"
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 27,
+      "action": {
+        "p": "parent",
+        "op": "open",
+        "fd": "v",
+        "path": "empty"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "v": {
+            "ofd": "d27",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        },
+        "d27": {
+          "path": "empty",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "v": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 28,
+      "action": {
+        "p": "parent",
+        "op": "read",
+        "fd": "v",
+        "count": 1,
+        "expect": {
+          "hex": "",
+          "offset": 0
+        }
+      },
+      "result": {
+        "hex": "",
+        "offset": 0
+      },
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "v": {
+            "ofd": "d27",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        },
+        "d27": {
+          "path": "empty",
+          "offset": 0,
+          "refs": 1
+        }
+      },
+      "kernel": {
+        "result": {
+          "hex": "",
+          "offset": 0
+        },
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "v": {
+              "offset": 0,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "step": 29,
+      "action": {
+        "p": "parent",
+        "op": "close",
+        "fd": "v"
+      },
+      "result": {},
+      "processes": {
+        "parent": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "A": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "B": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "y": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        },
+        "AA": {
+          "x": {
+            "ofd": "d2",
+            "cloexec": false
+          },
+          "z": {
+            "ofd": "d2",
+            "cloexec": false
+          }
+        }
+      },
+      "descriptions": {
+        "d2": {
+          "path": "alpha",
+          "offset": 1,
+          "refs": 11
+        }
+      },
+      "kernel": {
+        "result": {},
+        "processes": {
+          "parent": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "A": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "B": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "y": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          },
+          "AA": {
+            "x": {
+              "offset": 1,
+              "cloexec": false
+            },
+            "z": {
+              "offset": 1,
+              "cloexec": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "differences": []
+}

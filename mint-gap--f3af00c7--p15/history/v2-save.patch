@@ -1,0 +1,123 @@
+diff --git a/mint-gap--f3af00c7--p15/mint.py b/mint-gap--f3af00c7--p15/mint.py
+index bce21d40..079a7b3a 100644
+--- a/mint-gap--f3af00c7--p15/mint.py
++++ b/mint-gap--f3af00c7--p15/mint.py
+@@ -3,6 +3,8 @@ import argparse
+ from collections import Counter, deque
+ from functools import lru_cache
+ import json
++import os
++import tempfile
+ from pathlib import Path
+ import sys
+ 
+@@ -176,8 +178,67 @@ def read_json(path):
+     return json.loads(Path(path).read_text(encoding="utf-8"))
+ 
+ 
+-def write_json(path, data):
+-    Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++def encoded(data):
++    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
++
++
++def publish(path, payload, replace=False):
++    """Prepare all bytes beside the target before atomically publishing them."""
++    fd, temp = tempfile.mkstemp(prefix=".mint-", dir=path.parent)
++    try:
++        with os.fdopen(fd, "wb") as output:
++            output.write(payload)
++            output.flush()
++            os.fsync(output.fileno())
++        if replace:
++            os.replace(temp, path)
++        else:
++            try:
++                os.link(temp, path)
++            except FileExistsError as err:
++                raise ValueError(f"文件已存在：{path}。请另选新路径，或用 --resume 续局。") from err
++    finally:
++        Path(temp).unlink(missing_ok=True)
++
++
++class SaveSession:
++    def __init__(self, path, board, original=None):
++        self.path = Path(path)
++        if original is None:
++            original = encoded(board.record())
++            publish(self.path, original)
++        self.expected = original
++
++    def commit(self, board):
++        # Coordinate concurrent copies, and detect an already-committed turn.
++        lock = self.path.with_name(self.path.name + ".mint-lock")
++        try:
++            lock.mkdir()
++        except FileExistsError as err:
++            raise ValueError(f"存档正被写入，稍后重试。锁目录 {lock}") from err
++        try:
++            require(self.path.read_bytes() == self.expected, "存档已改变，请重新载入棋谱")
++            payload = encoded(board.record())
++            publish(self.path, payload, replace=True)
++            self.expected = payload
++        finally:
++            lock.rmdir()
++
++
++def start_game(args):
++    original = None
++    if args.resume:
++        source = Path(args.resume).resolve()
++        raw = source.read_bytes()
++        board = restore(json.loads(raw))
++        if args.save and Path(args.save).resolve() == source:
++            original = raw
++    else:
++        board = from_args(args)
++    target = Path(args.save).absolute() if args.save else None
++    if original is not None:
++        target = source
++    return board, SaveSession(target, board, original) if target else None
+ 
+ 
+ def from_args(args):
+@@ -198,8 +259,6 @@ def replay(board):
+ 
+ def play(board, save):
+     print("铸数棋 · 双人对局　输入数字落子，? N 查封锁，hint 查胜负，q 离开。")
+-    if save:
+-        write_json(save, board.record())
+     print(describe(board))
+     while not board.finished:
+         try:
+@@ -218,9 +277,14 @@ def play(board, save):
+                 else:
+                     print("精确判定：轮到的一方必败。")
+             else:
+-                board.play(int(cmd))
++                move = int(cmd)
+                 if save:
+-                    write_json(save, board.record())
++                    candidate = restore(board.record())
++                    candidate.play(move)
++                    save.commit(candidate)
++                    board = candidate
++                else:
++                    board.play(move)
+                 print(describe(board))
+         except ValueError as err:
+             print("未执行。", err)
+@@ -257,11 +321,11 @@ def main(argv=None):
+     elif args.action == "replay":
+         replay(restore(read_json(args.file)))
+     elif args.action == "play":
+-        play(restore(read_json(args.resume)) if args.resume else from_args(args), args.save)
++        play(*start_game(args))
+     elif args.action == "proof":
+         proof = make_proof(from_args(args))
+         print("当前方胜负与已核对节点数", check_proof(proof))
+-        write_json(args.out, proof)
++        publish(Path(args.out), encoded(proof))
+     else:
+         b = from_args(args)
+         print(describe(b))

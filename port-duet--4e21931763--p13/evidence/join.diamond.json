@@ -1,0 +1,494 @@
+{
+  "format": "port-duet/diamond-1",
+  "book": {
+    "symbols": {
+      "Z": 0,
+      "S": 1,
+      "Add": 2,
+      "Copy": 2,
+      "Erase": 0
+    },
+    "rules": [
+      {
+        "lhs": [
+          "Add",
+          "Z"
+        ],
+        "nodes": {},
+        "wires": [
+          [
+            "@L1",
+            "@L2"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Add",
+          "S"
+        ],
+        "nodes": {
+          "sum": "Add",
+          "succ": "S"
+        },
+        "wires": [
+          [
+            "@R1",
+            "sum.0"
+          ],
+          [
+            "@L1",
+            "sum.1"
+          ],
+          [
+            "sum.2",
+            "succ.1"
+          ],
+          [
+            "succ.0",
+            "@L2"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Copy",
+          "Z"
+        ],
+        "nodes": {
+          "a": "Z",
+          "b": "Z"
+        },
+        "wires": [
+          [
+            "@L1",
+            "a.0"
+          ],
+          [
+            "@L2",
+            "b.0"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Copy",
+          "S"
+        ],
+        "nodes": {
+          "fork": "Copy",
+          "a": "S",
+          "b": "S"
+        },
+        "wires": [
+          [
+            "@R1",
+            "fork.0"
+          ],
+          [
+            "@L1",
+            "a.0"
+          ],
+          [
+            "@L2",
+            "b.0"
+          ],
+          [
+            "fork.1",
+            "a.1"
+          ],
+          [
+            "fork.2",
+            "b.1"
+          ]
+        ]
+      },
+      {
+        "lhs": [
+          "Erase",
+          "Z"
+        ],
+        "nodes": {},
+        "wires": []
+      },
+      {
+        "lhs": [
+          "Erase",
+          "S"
+        ],
+        "nodes": {
+          "erase": "Erase"
+        },
+        "wires": [
+          [
+            "@R1",
+            "erase.0"
+          ]
+        ]
+      }
+    ]
+  },
+  "initial": {
+    "nodes": {
+      "a": "S",
+      "b": "Z",
+      "c": "S",
+      "d": "S",
+      "join": "Add",
+      "left": "Add",
+      "right": "Add",
+      "za": "Z",
+      "zc": "Z",
+      "zd": "Z"
+    },
+    "free": [
+      "sum"
+    ],
+    "wires": [
+      [
+        "@sum",
+        "join.2"
+      ],
+      [
+        "a.0",
+        "left.0"
+      ],
+      [
+        "a.1",
+        "za.0"
+      ],
+      [
+        "b.0",
+        "left.1"
+      ],
+      [
+        "c.0",
+        "right.0"
+      ],
+      [
+        "c.1",
+        "zc.0"
+      ],
+      [
+        "d.0",
+        "right.1"
+      ],
+      [
+        "d.1",
+        "zd.0"
+      ],
+      [
+        "join.0",
+        "left.2"
+      ],
+      [
+        "join.1",
+        "right.2"
+      ]
+    ],
+    "loops": 0
+  },
+  "available": [
+    [
+      "a",
+      "left"
+    ],
+    [
+      "c",
+      "right"
+    ]
+  ],
+  "pairs": [
+    [
+      "a",
+      "left"
+    ],
+    [
+      "c",
+      "right"
+    ]
+  ],
+  "branches": [
+    {
+      "order": [
+        [
+          "a",
+          "left"
+        ],
+        [
+          "c",
+          "right"
+        ]
+      ],
+      "states": [
+        {
+          "nodes": {
+            "_r1_succ": "S",
+            "_r1_sum": "Add",
+            "b": "Z",
+            "c": "S",
+            "d": "S",
+            "join": "Add",
+            "right": "Add",
+            "za": "Z",
+            "zc": "Z",
+            "zd": "Z"
+          },
+          "free": [
+            "sum"
+          ],
+          "wires": [
+            [
+              "@sum",
+              "join.2"
+            ],
+            [
+              "_r1_succ.0",
+              "join.0"
+            ],
+            [
+              "_r1_succ.1",
+              "_r1_sum.2"
+            ],
+            [
+              "_r1_sum.0",
+              "za.0"
+            ],
+            [
+              "_r1_sum.1",
+              "b.0"
+            ],
+            [
+              "c.0",
+              "right.0"
+            ],
+            [
+              "c.1",
+              "zc.0"
+            ],
+            [
+              "d.0",
+              "right.1"
+            ],
+            [
+              "d.1",
+              "zd.0"
+            ],
+            [
+              "join.1",
+              "right.2"
+            ]
+          ],
+          "loops": 0
+        },
+        {
+          "nodes": {
+            "_r1_succ": "S",
+            "_r1_sum": "Add",
+            "_r2_succ": "S",
+            "_r2_sum": "Add",
+            "b": "Z",
+            "d": "S",
+            "join": "Add",
+            "za": "Z",
+            "zc": "Z",
+            "zd": "Z"
+          },
+          "free": [
+            "sum"
+          ],
+          "wires": [
+            [
+              "@sum",
+              "join.2"
+            ],
+            [
+              "_r1_succ.0",
+              "join.0"
+            ],
+            [
+              "_r1_succ.1",
+              "_r1_sum.2"
+            ],
+            [
+              "_r1_sum.0",
+              "za.0"
+            ],
+            [
+              "_r1_sum.1",
+              "b.0"
+            ],
+            [
+              "_r2_succ.0",
+              "join.1"
+            ],
+            [
+              "_r2_succ.1",
+              "_r2_sum.2"
+            ],
+            [
+              "_r2_sum.0",
+              "zc.0"
+            ],
+            [
+              "_r2_sum.1",
+              "d.0"
+            ],
+            [
+              "d.1",
+              "zd.0"
+            ]
+          ],
+          "loops": 0
+        }
+      ]
+    },
+    {
+      "order": [
+        [
+          "c",
+          "right"
+        ],
+        [
+          "a",
+          "left"
+        ]
+      ],
+      "states": [
+        {
+          "nodes": {
+            "_r1_succ": "S",
+            "_r1_sum": "Add",
+            "a": "S",
+            "b": "Z",
+            "d": "S",
+            "join": "Add",
+            "left": "Add",
+            "za": "Z",
+            "zc": "Z",
+            "zd": "Z"
+          },
+          "free": [
+            "sum"
+          ],
+          "wires": [
+            [
+              "@sum",
+              "join.2"
+            ],
+            [
+              "_r1_succ.0",
+              "join.1"
+            ],
+            [
+              "_r1_succ.1",
+              "_r1_sum.2"
+            ],
+            [
+              "_r1_sum.0",
+              "zc.0"
+            ],
+            [
+              "_r1_sum.1",
+              "d.0"
+            ],
+            [
+              "a.0",
+              "left.0"
+            ],
+            [
+              "a.1",
+              "za.0"
+            ],
+            [
+              "b.0",
+              "left.1"
+            ],
+            [
+              "d.1",
+              "zd.0"
+            ],
+            [
+              "join.0",
+              "left.2"
+            ]
+          ],
+          "loops": 0
+        },
+        {
+          "nodes": {
+            "_r1_succ": "S",
+            "_r1_sum": "Add",
+            "_r2_succ": "S",
+            "_r2_sum": "Add",
+            "b": "Z",
+            "d": "S",
+            "join": "Add",
+            "za": "Z",
+            "zc": "Z",
+            "zd": "Z"
+          },
+          "free": [
+            "sum"
+          ],
+          "wires": [
+            [
+              "@sum",
+              "join.2"
+            ],
+            [
+              "_r1_succ.0",
+              "join.1"
+            ],
+            [
+              "_r1_succ.1",
+              "_r1_sum.2"
+            ],
+            [
+              "_r1_sum.0",
+              "zc.0"
+            ],
+            [
+              "_r1_sum.1",
+              "d.0"
+            ],
+            [
+              "_r2_succ.0",
+              "join.0"
+            ],
+            [
+              "_r2_succ.1",
+              "_r2_sum.2"
+            ],
+            [
+              "_r2_sum.0",
+              "za.0"
+            ],
+            [
+              "_r2_sum.1",
+              "b.0"
+            ],
+            [
+              "d.1",
+              "zd.0"
+            ]
+          ],
+          "loops": 0
+        }
+      ]
+    }
+  ],
+  "status": "certified",
+  "bijection": {
+    "b": "b",
+    "d": "d",
+    "join": "join",
+    "za": "za",
+    "zc": "zc",
+    "zd": "zd",
+    "_r1_succ": "_r2_succ",
+    "_r1_sum": "_r2_sum",
+    "_r2_succ": "_r1_succ",
+    "_r2_sum": "_r1_sum"
+  }
+}

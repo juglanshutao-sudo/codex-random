@@ -1,0 +1,113 @@
+{
+  "format": "cellular-h1/v1",
+  "edge_order": [
+    "a",
+    "b"
+  ],
+  "face_order": [
+    "F",
+    "G"
+  ],
+  "forest": [],
+  "chords": [
+    "a",
+    "b"
+  ],
+  "cycle_basis": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "relation_matrix": [
+    [
+      4,
+      0
+    ],
+    [
+      0,
+      6
+    ]
+  ],
+  "operations": [
+    [
+      "row_add",
+      0,
+      1,
+      1
+    ],
+    [
+      "col_add",
+      1,
+      0,
+      -1
+    ],
+    [
+      "col_swap",
+      0,
+      1
+    ],
+    [
+      "row_add",
+      1,
+      0,
+      -3
+    ],
+    [
+      "col_add",
+      1,
+      0,
+      -2
+    ],
+    [
+      "row_neg",
+      1
+    ]
+  ],
+  "diagonal": [
+    2,
+    12
+  ],
+  "group": {
+    "free_rank": 0,
+    "torsion": [
+      2,
+      12
+    ]
+  },
+  "cycle_coordinates": [
+    1,
+    1
+  ],
+  "smith_coordinates": [
+    2,
+    5
+  ],
+  "summands": [
+    {
+      "modulus": 2,
+      "cycle": [
+        -2,
+        3
+      ],
+      "coordinate": 0
+    },
+    {
+      "modulus": 12,
+      "cycle": [
+        1,
+        -1
+      ],
+      "coordinate": 5
+    }
+  ],
+  "order": 12,
+  "filling": {
+    "F": 3,
+    "G": 2
+  }
+}

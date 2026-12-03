@@ -1,0 +1,315 @@
+{
+  "format": "prepared-room/replay/1",
+  "scenario": {
+    "format": 1,
+    "title": "A 已提交，B 仍在等待",
+    "tx": "R57",
+    "participants": [
+      "A",
+      "B"
+    ],
+    "events": [
+      "request A",
+      "deliver C A PREPARE",
+      "vote A YES",
+      "ballot A",
+      "deliver A C YES",
+      "request B",
+      "deliver C B PREPARE",
+      "vote B YES",
+      "ballot B",
+      "deliver B C YES",
+      "decide",
+      "tell A",
+      "deliver C A COMMIT",
+      "apply A",
+      "crash C",
+      "crash B",
+      "restart B",
+      "query B",
+      "mark WAIT",
+      "restart C",
+      "deliver B C QUERY",
+      "tell B",
+      "tell B",
+      "deliver C B COMMIT",
+      "apply B",
+      "deliver C B COMMIT"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "event": "request A",
+      "result": "C · 发 PREPARE → A"
+    },
+    {
+      "step": 2,
+      "event": "deliver C A PREPARE",
+      "result": "A · 收 PREPARE ← C"
+    },
+    {
+      "step": 3,
+      "event": "vote A YES",
+      "result": "A · 追加 PREPARED"
+    },
+    {
+      "step": 4,
+      "event": "ballot A",
+      "result": "A · 发 YES → C"
+    },
+    {
+      "step": 5,
+      "event": "deliver A C YES",
+      "result": "C · 收 YES ← A"
+    },
+    {
+      "step": 6,
+      "event": "request B",
+      "result": "C · 发 PREPARE → B"
+    },
+    {
+      "step": 7,
+      "event": "deliver C B PREPARE",
+      "result": "B · 收 PREPARE ← C"
+    },
+    {
+      "step": 8,
+      "event": "vote B YES",
+      "result": "B · 追加 PREPARED"
+    },
+    {
+      "step": 9,
+      "event": "ballot B",
+      "result": "B · 发 YES → C"
+    },
+    {
+      "step": 10,
+      "event": "deliver B C YES",
+      "result": "C · 收 YES ← B"
+    },
+    {
+      "step": 11,
+      "event": "decide",
+      "result": "C · 追加 COMMIT"
+    },
+    {
+      "step": 12,
+      "event": "tell A",
+      "result": "C · 发 COMMIT → A"
+    },
+    {
+      "step": 13,
+      "event": "deliver C A COMMIT",
+      "result": "A · 收 COMMIT ← C"
+    },
+    {
+      "step": 14,
+      "event": "apply A",
+      "result": "A · 追加 COMMIT"
+    },
+    {
+      "step": 15,
+      "event": "crash C",
+      "result": "C · 宕机，易失内存清空"
+    },
+    {
+      "step": 16,
+      "event": "crash B",
+      "result": "B · 宕机，易失内存清空"
+    },
+    {
+      "step": 17,
+      "event": "restart B",
+      "result": "B · 重启，回放 PREPARED"
+    },
+    {
+      "step": 18,
+      "event": "query B",
+      "result": "B · 发 QUERY → C"
+    },
+    {
+      "step": 19,
+      "event": "mark WAIT",
+      "result": "观察点 WAIT"
+    },
+    {
+      "step": 20,
+      "event": "restart C",
+      "result": "C · 重启，回放 COMMIT"
+    },
+    {
+      "step": 21,
+      "event": "deliver B C QUERY",
+      "result": "C · 收 QUERY ← B"
+    },
+    {
+      "step": 22,
+      "event": "tell B",
+      "result": "C · 发 COMMIT → B"
+    },
+    {
+      "step": 23,
+      "event": "tell B",
+      "result": "C · 发 COMMIT → B"
+    },
+    {
+      "step": 24,
+      "event": "deliver C B COMMIT",
+      "result": "B · 收 COMMIT ← C"
+    },
+    {
+      "step": 25,
+      "event": "apply B",
+      "result": "B · 追加 COMMIT"
+    },
+    {
+      "step": 26,
+      "event": "deliver C B COMMIT",
+      "result": "B · 收 COMMIT ← C"
+    }
+  ],
+  "cuts": {
+    "WAIT": {
+      "transaction": "R57",
+      "members": [
+        "A",
+        "B"
+      ],
+      "nodes": {
+        "C": {
+          "online": false,
+          "log": [
+            "BEGIN",
+            "COMMIT"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "发 PREPARE → A",
+            "收 YES ← A",
+            "发 PREPARE → B",
+            "收 YES ← B",
+            "追加 COMMIT",
+            "发 COMMIT → A",
+            "宕机，易失内存清空"
+          ]
+        },
+        "A": {
+          "online": true,
+          "log": [
+            "PREPARED",
+            "COMMIT"
+          ],
+          "invited": true,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "收 PREPARE ← C",
+            "追加 PREPARED",
+            "发 YES → C",
+            "收 COMMIT ← C",
+            "追加 COMMIT"
+          ]
+        },
+        "B": {
+          "online": true,
+          "log": [
+            "PREPARED"
+          ],
+          "invited": false,
+          "pending": "",
+          "votes": {},
+          "history": [
+            "收 PREPARE ← C",
+            "追加 PREPARED",
+            "发 YES → C",
+            "宕机，易失内存清空",
+            "重启，回放 PREPARED",
+            "发 QUERY → C"
+          ]
+        }
+      },
+      "network": [
+        [
+          "R57",
+          "B",
+          "C",
+          "QUERY"
+        ]
+      ]
+    }
+  },
+  "final": {
+    "transaction": "R57",
+    "members": [
+      "A",
+      "B"
+    ],
+    "nodes": {
+      "C": {
+        "online": true,
+        "log": [
+          "BEGIN",
+          "COMMIT"
+        ],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "发 PREPARE → A",
+          "收 YES ← A",
+          "发 PREPARE → B",
+          "收 YES ← B",
+          "追加 COMMIT",
+          "发 COMMIT → A",
+          "宕机，易失内存清空",
+          "重启，回放 COMMIT",
+          "收 QUERY ← B",
+          "发 COMMIT → B",
+          "发 COMMIT → B"
+        ]
+      },
+      "A": {
+        "online": true,
+        "log": [
+          "PREPARED",
+          "COMMIT"
+        ],
+        "invited": true,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "收 PREPARE ← C",
+          "追加 PREPARED",
+          "发 YES → C",
+          "收 COMMIT ← C",
+          "追加 COMMIT"
+        ]
+      },
+      "B": {
+        "online": true,
+        "log": [
+          "PREPARED",
+          "COMMIT"
+        ],
+        "invited": false,
+        "pending": "",
+        "votes": {},
+        "history": [
+          "收 PREPARE ← C",
+          "追加 PREPARED",
+          "发 YES → C",
+          "宕机，易失内存清空",
+          "重启，回放 PREPARED",
+          "发 QUERY → C",
+          "收 COMMIT ← C",
+          "追加 COMMIT",
+          "收 COMMIT ← C"
+        ]
+      }
+    },
+    "network": []
+  }
+}

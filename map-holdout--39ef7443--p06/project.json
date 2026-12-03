@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "旧图复测簿",
+  "project_id": "20261202-39ef7443-P06",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P06",
+  "category": "C",
+  "purpose": "让档案地图配准者知道哪些控制点值得回到原图复测",
+  "core_mechanism": "以局部米制坐标、仿射可辨识性和凸包外推标识，区分拟合残差与独立控制点误差",
+  "user_action": "读取控制点，逐一留出拟合并找出样本内误差掩盖的高杠杆点",
+  "input_output": "Allmaps控制点 → 预测偏差、外推证据与复测顺序",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "1d811ae5a1fbeec051e834732491ef0e5d22a76f",
+  "owner": "/root/p06",
+  "path": "map-holdout--39ef7443--p06",
+  "run": "python map_holdout.py examples/boston/annotation.json --origin -71.06 42.36 --neighbor-radius-px 150",
+  "demo": "examples/boston/review/neighborhood.csv",
+  "review": "docs/reviews/practical-final.md",
+  "keywords": [
+    "map-holdout",
+    "旧图复测簿"
+  ]
+}

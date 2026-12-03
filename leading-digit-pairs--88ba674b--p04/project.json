@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-88ba674b-P04",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P04",
+  "title": "Leading Digit Pairs · 连续幂的首位转移",
+  "category": "F",
+  "path": "leading-digit-pairs--88ba674b--p04",
+  "owner": "/root/p04",
+  "core_mechanism": "将 n log10(a) 的小数部分落入九个对数区间；把其中一个区间旋转 log10(a) 后与另一个区间求交，得到相邻数字对的极限频率，与边际概率乘积比较。",
+  "summary": "比较幂序列相邻首位与同频重排，反求一个指定首位串的全部起始有效数区间。",
+  "user_action": "比较连续整数幂与打乱顺序的同一组首位数字，寻找频数相同却永不相邻的数字对。",
+  "inputs_outputs": "底数、起始指数、序列长度、打乱种子 → 9×9 观察频数、旋转交长预测、乘积基线、禁现对及误差。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "d176b2f48d7e8d8f245736652e708f6c8a4e6db8",
+  "run": "python -B windows.py 2 124 --sample data/a2-n10000.json",
+  "demo": "data/classroom.png",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P04-literature.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P04-literature.md",
+    "../_lab/batches/20261202-88ba674b/reviews/P04-methods.md",
+    "../_lab/batches/20261202-88ba674b/reviews/P04-replication.md"
+  ],
+  "research": true,
+  "demand_evidence": null,
+  "keywords": [
+    "本福特",
+    "区间交",
+    "重排实验"
+  ]
+}

@@ -1,0 +1,7 @@
+V1 f491df993a66eefaccb07e18b9bcd5dd1abbe24e / independent reviewer A / Python 3.12.14
+((0, 3), 'single', [{'query': [0, 3], 'value': 2, 'source': 'flow', 'side': [0, 1, 2]}], 'exhaustive')
+((0, 3), 'all', [{'query': [0, 3], 'value': 2, 'source': 'old-witness', 'side': [2, 3], 'tree_edge': [1, 2], 'old_value': 2}], 'exhaustive')
+((3, 0), 'single', [{'query': [3, 0], 'value': 2, 'source': 'old-witness', 'side': [3], 'tree_edge': [3, 2], 'old_value': 2}], 'exhaustive')
+((3, 0), 'all', [{'query': [3, 0], 'value': 2, 'source': 'old-witness', 'side': [3], 'tree_edge': [3, 2], 'old_value': 2}], 'exhaustive')
+('tie', 384, 115)
+('spread', 384, 0)

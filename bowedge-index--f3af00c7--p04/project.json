@@ -1,0 +1,21 @@
+{
+  "title": "有限角分辨率会把液滴虹角向内推多少？",
+  "summary": "用 16 格射线实验复现主虹亮峰向内偏移，并比较两种单峰折射率反演。",
+  "core_mechanism": "两支截面测度加权、角响应卷积和不依赖真值的折叠峰校正。",
+  "category": "F",
+  "project_id": "20261202-f3af00c7-P04",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "几何光学",
+    "主虹",
+    "折射率反演",
+    "有限分辨率"
+  ],
+  "demo": "evidence/v1/REPORT.md",
+  "run": "python bowedge.py sweep --out run-grid",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "c381cbe031ff7be922a52cc5c35f2910707b4caf"
+}

@@ -1,0 +1,19 @@
+PREDICTED · each input is tested independently against the training data
+Constraints   A | B | C
+
+/choice/   2 possible strict winner(s)
+  [x]@2   possible   A > C > B
+  [y]@3   possible   A > B > C
+  [z]@4   impossible   core query:4/3 (LLL)
+
+/tie/   0 possible strict winner(s)
+  [t]@5   impossible   core query:5/6 (===)
+  [th]@6   impossible   core query:6/5 (===)
+
+/only/   1 possible strict winner(s)
+  [u]@7   possible   A > B > C
+
+Oracle verified   4 admissible total order(s)
+  /choice/   [x] 1, [y] 3, [z] 0, tied orders 0
+  /tie/   [t] 0, [th] 0, tied orders 4
+  /only/   [u] 4, tied orders 0

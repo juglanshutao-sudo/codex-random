@@ -1,0 +1,40 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py export /tmp/tmp5b8cfubk/tied.ttml /tmp/tmp5b8cfubk/report
+已导出 3/4 段 · /tmp/tmp5b8cfubk/report/index.html
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py inspect /tmp/tmp5b8cfubk/report C0003
+C0003  Cue & response
+29/8s → 5s  已导出
+/tt/body[1] [par] begin=2s
+  原点 media:0 @ 0s (00:00:00.000) → 开始 2s (00:00:02.000)
+  终点 5s (00:00:05.000) ← children
+/tt/body[1]/div[1] [seq] dur=3s timeContainer=seq
+  原点 /tt/body[1]:begin @ 2s (00:00:02.000) → 开始 2s (00:00:02.000)
+  终点 5s (00:00:05.000) ← /tt/body[1]/div[1] (dur→5s (00:00:05.000))
+/tt/body[1]/div[1]/p[1] [par] begin=125ms dur=3s
+  原点 /tt/body[1]/div[1]/div[1]:end @ 7/2s (00:00:03.500) → 开始 29/8s (00:00:03.625)
+  终点 5s (00:00:05.000) ← /tt/body[1]/div[1] (dur→53/8s (00:00:06.625))
+顺序前驱 · /tt/body[1]/div[1]/div[1] [par] 无显式时间
+  原点 /tt/body[1]/div[1]:begin @ 2s (00:00:02.000) → 开始 2s (00:00:02.000)
+  终点 7/2s (00:00:03.500) ← children
+决定组终点的子项 · /tt/body[1]/div[1]/div[1]/p[1] [par] begin=25t dur=125t
+  原点 /tt/body[1]/div[1]/div[1]:begin @ 2s (00:00:02.000) → 开始 9/4s (00:00:02.250)
+  终点 7/2s (00:00:03.500) ← /tt/body[1]/div[1]/div[1]/p[1] (dur→7/2s (00:00:03.500))
+决定组终点的子项 · /tt/body[1]/div[1]/div[1]/p[2] [par] begin=50t dur=1s
+  原点 /tt/body[1]/div[1]/div[1]:begin @ 2s (00:00:02.000) → 开始 5/2s (00:00:02.500)
+  终点 7/2s (00:00:03.500) ← /tt/body[1]/div[1]/div[1]/p[2] (dur→7/2s (00:00:03.500))
+$ ffprobe -v error -show_entries packet=pts_time,duration_time -of csv=p=0 /tmp/tmp5b8cfubk/report/subtitles.vtt
+2.250000,1.250000,
+2.500000,1.000000,
+3.625000,1.375000,
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py export /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p10-hidden.ttml /tmp/tmp5b8cfubk/hidden
+错误 · /tt/body[1]/div[1]/p[1]/span[1] 纯文本导出不能保留可见性属性 tts:display='none'
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B cue.py export /tmp/tmp5b8cfubk/headed.ttml /tmp/tmp5b8cfubk/hidden-head
+错误 · /tt/head[1]/styling[1]/style[1] 纯文本导出不能保留可见性属性 tts:visibility='hidden'
+Viewport desk 1170 820
+Tied causal branches ['决定组终点的子项C0001 · 左声道↗', '决定组终点的子项C0002 · 右声道↗']
+Limiter div[1] [{'x': 988.5, 'y': 153.515625, 'width': 93.921875, 'height': 19.5, 'top': 153.515625, 'right': 1082.421875, 'bottom': 173.015625, 'left': 988.5}, 'block', 'flex']
+Both branches, previous cue, limiting parent and byte-identical download verified.
+Viewport mobile 360 780
+Tied causal branches ['决定组终点的子项C0001 · 左声道↗', '决定组终点的子项C0002 · 右声道↗']
+Limiter div[1] [{'x': 241.078125, 'y': 157, 'width': 93.921875, 'height': 19.5, 'top': 157, 'right': 335, 'bottom': 176.5, 'left': 241.078125}, 'block', 'flex']
+Both branches, previous cue, limiting parent and byte-identical download verified.
+PASS

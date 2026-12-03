@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-7cefd08fc5-P14",
+  "slot": "P14",
+  "batch_id": "20261202-7cefd08fc5",
+  "title": "分区回收机",
+  "category": "G",
+  "status": "已完成",
+  "version": "V3",
+  "core_mechanism": "在顺序写分区之间搬迁有效块，切换回收策略并验证逻辑数据是否完整。",
+  "mechanism_detail": "Logical blocks map to physical append slots. Zones move among empty, open, closed and full states with monotonically advancing write pointers. A cleaning operation first reserves capacity outside the victim, copies only still-current sectors, switches their mappings and resets the victim. Readback and counter deltas expose wasted writes.",
+  "owner": "/root/p14",
+  "project_path": "zone-reclaimer--7cefd08fc5--p14",
+  "keywords": [
+    "zone-reclaimer"
+  ],
+  "review_status": "独立复验通过",
+  "run": "README.md",
+  "demo": "evidence/v3/replay.html",
+  "review": "REVIEW.md",
+  "code_commit": "67badea96f49687b0d229c40084ee3a31ef825cf"
+}

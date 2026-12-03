@@ -1,0 +1,50 @@
+{
+  "source": [
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      7
+    ]
+  ],
+  "sourceScore": "2:2",
+  "forkDepth": 1,
+  "branch": [
+    [
+      1,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      6,
+      8
+    ]
+  ],
+  "branchScore": "2:1",
+  "checks": [
+    "reload during third turn",
+    "both lines retained",
+    "JSON downloaded and parsed",
+    "fresh browser context imported and reloaded",
+    "cyclic parent rejected without changing active line",
+    "returned to correct original and variation"
+  ],
+  "pageErrors": []
+}

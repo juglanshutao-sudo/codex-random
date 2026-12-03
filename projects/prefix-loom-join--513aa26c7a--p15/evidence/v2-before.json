@@ -1,0 +1,85 @@
+{
+  "relations": [
+    {
+      "name": "Join",
+      "columns": [
+        "g",
+        "x"
+      ],
+      "rows": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "row_count": 1,
+  "order": [
+    "g",
+    "x"
+  ],
+  "build": [
+    {
+      "relation": "R",
+      "order": [
+        "g",
+        "x"
+      ],
+      "input_rows": 6,
+      "sorted_unique_rows": 6,
+      "projected_cells": 12,
+      "trie_edges": 8
+    },
+    {
+      "relation": "S",
+      "order": [
+        "g",
+        "x"
+      ],
+      "input_rows": 4,
+      "sorted_unique_rows": 4,
+      "projected_cells": 8,
+      "trie_edges": 6
+    }
+  ],
+  "levels": [
+    {
+      "column": "g",
+      "relations": [
+        "R",
+        "S"
+      ],
+      "opens": 2,
+      "seeks": 1,
+      "nexts": 2,
+      "keys_skipped": 1,
+      "hits": 2
+    },
+    {
+      "column": "x",
+      "relations": [
+        "R",
+        "S"
+      ],
+      "opens": 4,
+      "seeks": 5,
+      "nexts": 1,
+      "keys_skipped": 7,
+      "hits": 1
+    }
+  ],
+  "hit_prefixes": [
+    [
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "unrecorded_hits": 0
+}

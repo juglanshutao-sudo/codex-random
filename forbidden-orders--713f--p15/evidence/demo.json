@@ -1,0 +1,145 @@
+{
+  "enumeration": {
+    "basis": [
+      [
+        2,
+        3,
+        1
+      ]
+    ],
+    "levels": [
+      {
+        "n": 0,
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      {
+        "n": 1,
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      {
+        "n": 2,
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      },
+      {
+        "n": 3,
+        "attempted": 6,
+        "accepted": 5,
+        "rejected": 1
+      },
+      {
+        "n": 4,
+        "attempted": 20,
+        "accepted": 14,
+        "rejected": 6
+      }
+    ],
+    "permutations": [
+      [
+        4,
+        3,
+        2,
+        1
+      ],
+      [
+        3,
+        2,
+        1,
+        4
+      ],
+      [
+        4,
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        4,
+        3
+      ]
+    ],
+    "omitted": 10,
+    "first_pruned_in_traversal": {
+      "parent": [
+        3,
+        2,
+        1
+      ],
+      "insert_after": 1,
+      "certificate": {
+        "permutation": [
+          3,
+          4,
+          2,
+          1
+        ],
+        "basis": [
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "avoids": false,
+        "witness": {
+          "pattern": [
+            2,
+            3,
+            1
+          ],
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "values": [
+            3,
+            4,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "inspection": {
+    "permutation": [
+      3,
+      1,
+      4,
+      2
+    ],
+    "basis": [
+      [
+        2,
+        3,
+        1
+      ]
+    ],
+    "avoids": false,
+    "witness": {
+      "pattern": [
+        2,
+        3,
+        1
+      ],
+      "positions": [
+        1,
+        3,
+        4
+      ],
+      "values": [
+        3,
+        4,
+        2
+      ]
+    }
+  },
+  "verified": true
+}

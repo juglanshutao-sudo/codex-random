@@ -1,0 +1,13 @@
+canonical 30 states | lalr 16 states | 442 LR(1) items
+canonical: 0 conflict cells
+lalr: 0 conflict cells
+accepted
+reductions: 8 6 3 8 6 8 4 1
+  r8 F → n
+  r6 T → F
+  r3 E → T
+  r8 F → n
+  r6 T → F
+  r8 F → n
+  r4 T → T times F
+  r1 E → E plus T

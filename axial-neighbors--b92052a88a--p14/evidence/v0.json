@@ -1,0 +1,122 @@
+{
+  "samples": {
+    "A[B]C": [
+      {
+        "i": 0,
+        "char": "A",
+        "flat": [
+          null,
+          2
+        ],
+        "axial": [
+          null,
+          4
+        ]
+      },
+      {
+        "i": 2,
+        "char": "B",
+        "flat": [
+          0,
+          4
+        ],
+        "axial": [
+          0,
+          null
+        ]
+      },
+      {
+        "i": 4,
+        "char": "C",
+        "flat": [
+          2,
+          null
+        ],
+        "axial": [
+          0,
+          null
+        ]
+      }
+    ],
+    "A[+B[C]D][-E]F": [
+      {
+        "i": 0,
+        "char": "A",
+        "flat": [
+          null,
+          3
+        ],
+        "axial": [
+          null,
+          13
+        ]
+      },
+      {
+        "i": 3,
+        "char": "B",
+        "flat": [
+          0,
+          5
+        ],
+        "axial": [
+          0,
+          7
+        ]
+      },
+      {
+        "i": 5,
+        "char": "C",
+        "flat": [
+          3,
+          7
+        ],
+        "axial": [
+          3,
+          null
+        ]
+      },
+      {
+        "i": 7,
+        "char": "D",
+        "flat": [
+          5,
+          11
+        ],
+        "axial": [
+          3,
+          null
+        ]
+      },
+      {
+        "i": 11,
+        "char": "E",
+        "flat": [
+          7,
+          13
+        ],
+        "axial": [
+          0,
+          null
+        ]
+      },
+      {
+        "i": 13,
+        "char": "F",
+        "flat": [
+          11,
+          null
+        ],
+        "axial": [
+          0,
+          null
+        ]
+      }
+    ]
+  },
+  "signal": [
+    "XAAA",
+    "XXAA",
+    "XXXA",
+    "XXXX"
+  ]
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮退后的环衬 · 汐候印室</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">≋</span> 汐候印室 <span lang="en">TIDE PRESS</span></div><label class="load">载入配方 <span aria-hidden="true">↗</span><input id="load" type="file" accept=".json,application/json"></label></header>
+<main>
+<div class="intro"><div><div class="overline"><i></i> 装帧作品集 <b>／</b> BOOK ARTS</div><h1>潮退后的环衬</h1></div><p lang="en">After the Ebb<span>水拓双联版 · 潮汐日志</span></p></div>
+<div class="work">
+<section class="plate" aria-label="作品图版"><div class="platebar"><div class="tabs" aria-label="选择通页"><button id="front" aria-pressed="true">I　回浪</button><button id="back" aria-pressed="false">II　露沙</button></div><label class="fold"><input type="checkbox" id="fold" checked> 装订预览</label></div>
+<div id="board" class="board"><div class="paper"><canvas id="art" aria-label="当前通页的水拓颜料纹样" width="750" height="450"></canvas><div class="crease"></div></div></div>
+<div class="caption"><div><span id="folio">PLATE I</span><strong id="title">回浪</strong><em id="eng" lang="en">The returning tide</em></div><small>200 × 120 mm</small></div>
+<div class="timeline"><label for="step">工序回放</label><input id="step" type="range" min="0" value="0"><output id="readstep"></output></div>
+</section>
+<aside><div class="sidehead"><h2>手势校样</h2><span>ATELIER</span></div><label for="gesture">选一道手势</label><select id="gesture"></select><div id="controls"></div>
+<div class="exports"><h3>拉样与重印</h3><button id="print" class="primary">导出通页 PNG <span>↓</span></button><button id="press" aria-describedby="press-size">导出双版印刷 PDF <span>↓</span></button><p id="press-size">A4 横向 · 3 mm 出血 · 折标与裁切线</p><button id="proof">导出工序小样 <span>↓</span></button><button id="save">保存双版配方 <span>↓</span></button></div><p role="status" id="status"></p>
+</aside></div><footer><span>汐候印室 · 水拓版册</span><em lang="en">Endpapers for a tidal journal</em></footer></main>
+<script src="engine.js"></script><script src="edition.js"></script><script src="press.js"></script><script src="studio.js"></script></body></html>

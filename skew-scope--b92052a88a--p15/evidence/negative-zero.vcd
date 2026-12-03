@@ -1,0 +1,156 @@
+$version Skew Scope $end
+$timescale 1ns $end
+$comment Tick -2 begins at 0 ns. Each tick spans 10 ns; the rising edge latches acc. $end
+$scope module PE_0_0 $end
+$var wire 1 clk clk $end
+$var integer 32 tick tick $end
+$var wire 1 a_valid a_valid $end
+$var wire 3 a_row a_row $end
+$var wire 3 a_k a_k $end
+$var wire 12 a_value a_value $end
+$var wire 1 b_valid b_valid $end
+$var wire 3 b_k b_k $end
+$var wire 3 b_col b_col $end
+$var wire 12 b_value b_value $end
+$var wire 1 ideal_valid ideal_valid $end
+$var wire 3 ideal_k ideal_k $end
+$var wire 1 cross_k cross_k $end
+$var wire 1 mac_en mac_en $end
+$var integer 32 acc acc $end
+$upscope $end
+$enddefinitions $end
+#0
+0clk
+b11111111111111111111111111111110 tick
+1a_valid
+b000 a_row
+b000 a_k
+b000000000000 a_value
+1b_valid
+b000 b_k
+b000 b_col
+b000000000010 b_value
+0ideal_valid
+bx ideal_k
+0cross_k
+1mac_en
+b00000000000000000000000000000000 acc
+#5
+1clk
+b00000000000000000000000000000000 acc
+#10
+0clk
+b11111111111111111111111111111111 tick
+1a_valid
+b000 a_row
+b001 a_k
+b111111111110 a_value
+1b_valid
+b001 b_k
+b000 b_col
+b000000000010 b_value
+0ideal_valid
+bx ideal_k
+0cross_k
+1mac_en
+b00000000000000000000000000000000 acc
+#15
+1clk
+b11111111111111111111111111111100 acc
+#20
+0clk
+b00000000000000000000000000000000 tick
+0a_valid
+bx a_row
+bx a_k
+bx a_value
+0b_valid
+bx b_k
+bx b_col
+bx b_value
+1ideal_valid
+b000 ideal_k
+0cross_k
+0mac_en
+b11111111111111111111111111111100 acc
+#25
+1clk
+b11111111111111111111111111111100 acc
+#30
+0clk
+b00000000000000000000000000000001 tick
+0a_valid
+bx a_row
+bx a_k
+bx a_value
+0b_valid
+bx b_k
+bx b_col
+bx b_value
+1ideal_valid
+b001 ideal_k
+0cross_k
+0mac_en
+b11111111111111111111111111111100 acc
+#35
+1clk
+b11111111111111111111111111111100 acc
+#40
+0clk
+b00000000000000000000000000000010 tick
+0a_valid
+bx a_row
+bx a_k
+bx a_value
+0b_valid
+bx b_k
+bx b_col
+bx b_value
+0ideal_valid
+bx ideal_k
+0cross_k
+0mac_en
+b11111111111111111111111111111100 acc
+#45
+1clk
+b11111111111111111111111111111100 acc
+#50
+0clk
+b00000000000000000000000000000011 tick
+0a_valid
+bx a_row
+bx a_k
+bx a_value
+0b_valid
+bx b_k
+bx b_col
+bx b_value
+0ideal_valid
+bx ideal_k
+0cross_k
+0mac_en
+b11111111111111111111111111111100 acc
+#55
+1clk
+b11111111111111111111111111111100 acc
+#60
+0clk
+b00000000000000000000000000000100 tick
+0a_valid
+bx a_row
+bx a_k
+bx a_value
+0b_valid
+bx b_k
+bx b_col
+bx b_value
+0ideal_valid
+bx ideal_k
+0cross_k
+0mac_en
+b11111111111111111111111111111100 acc
+#65
+1clk
+b11111111111111111111111111111100 acc
+#70
+0clk

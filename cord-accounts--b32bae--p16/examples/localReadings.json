@@ -1,0 +1,71 @@
+{
+  "format": "cord-accounts/1",
+  "title": "两条可核对的悬绳",
+  "cords": {
+    "P1": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "lost"
+      }
+    ],
+    "P2": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "covered"
+      }
+    ],
+    "P1s1": [
+      {
+        "kind": "empty"
+      },
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "other",
+        "raw": "外缘带环，结型不明"
+      }
+    ],
+    "T1": [
+      {
+        "kind": "single",
+        "count": 1
+      },
+      {
+        "kind": "single",
+        "count": 3
+      },
+      {
+        "kind": "empty"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "total": "P2",
+      "parts": [
+        "P1"
+      ]
+    },
+    {
+      "total": "T1",
+      "parts": [
+        "P2",
+        "P1s1"
+      ]
+    }
+  ]
+}

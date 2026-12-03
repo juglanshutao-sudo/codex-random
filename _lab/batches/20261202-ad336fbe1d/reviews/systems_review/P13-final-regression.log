@@ -1,0 +1,87 @@
+$ gcc -gdwarf-5 -O0 -ffunction-sections -Wl,--gc-sections -no-pie /tmp/tmp55x6qoup/link.c -o /tmp/tmp55x6qoup/gcc.elf [rc=0]
+$ /tmp/tmp55x6qoup/gcc.elf [rc=0]
+nm used, dropped, main: ['0000000000401106 T used', '0000000000401115 T main']
+program headers
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x0004a8 0x0004a8 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x000131 0x000131 R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x0000ec 0x0000ec R   0x1000
+  LOAD           0x002e38 0x0000000000403e38 0x0000000000403e38 0x0001c8 0x0001d0 RW  0x1000
+llvm-dwarfdump rows
+0x0000000000401106      1     43      1   0             0       0  is_stmt
+0x000000000040110d      2     14      1   0             0       0  is_stmt
+0x0000000000401113      3      1      1   0             0       0  is_stmt
+0x0000000000401115      3      1      1   0             0       0  is_stmt end_sequence
+0x0000000000000000      4     46      1   0             0       0  is_stmt
+0x0000000000000007      5     14      1   0             0       0  is_stmt
+0x000000000000000c      6      1      1   0             0       0  is_stmt
+0x000000000000000e      6      1      1   0             0       0  is_stmt end_sequence
+0x0000000000401115      7     16      1   0             0       0  is_stmt
+0x0000000000401119      8     12      1   0             0       0  is_stmt
+0x0000000000401123      8     20      1   0             1       0  is_stmt
+0x0000000000401126      9      1      1   0             0       0  is_stmt
+0x0000000000401128      9      1      1   0             0       0  is_stmt end_sequence
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmp55x6qoup/gcc.elf 0 1 5 b e 0000000000401106 [rc=0]
+{"address": "0x0", "status": "unmapped", "matches": []}
+{"address": "0x1", "status": "unmapped", "matches": []}
+{"address": "0x5", "status": "unmapped", "matches": []}
+{"address": "0xb", "status": "unmapped", "matches": []}
+{"address": "0xe", "status": "unmapped", "matches": []}
+{"address": "0x401106", "status": "mapped", "matches": [{"start": "0x401106", "end": "0x40110d", "file": "/tmp/tmp55x6qoup/link.c", "line": 1, "column": 43, "unit": "0x0", "sequence": 0}]}
+$ addr2line -e /tmp/tmp55x6qoup/gcc.elf 0 1 5 b e 0000000000401106 [rc=0]
+??:0
+??:0
+??:0
+??:0
+??:0
+/tmp/tmp55x6qoup/link.c:1
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmp55x6qoup/gcc.elf nothex [rc=2]
+line-interval: invalid hexadecimal address: nothex
+$ clang -gdwarf-5 -O0 -ffunction-sections -Wl,--gc-sections -no-pie /tmp/tmp55x6qoup/link.c -o /tmp/tmp55x6qoup/clang.elf [rc=0]
+$ /tmp/tmp55x6qoup/clang.elf [rc=0]
+nm used, dropped, main: ['0000000000401110 T used', '0000000000401120 T main']
+program headers
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x0004a8 0x0004a8 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x000149 0x000149 R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x0000ec 0x0000ec R   0x1000
+  LOAD           0x002e38 0x0000000000403e38 0x0000000000403e38 0x0001c8 0x0001d0 RW  0x1000
+llvm-dwarfdump rows
+0x0000000000401110      1      0      1   0             0       0  is_stmt
+0x0000000000401117      2     12      1   0             0       0  is_stmt prologue_end
+0x000000000040111a      2     14      1   0             0       0 
+0x000000000040111d      2      5      1   0             0       0  epilogue_begin
+0x000000000040111f      2      5      1   0             0       0  end_sequence
+0x0000000000000000      4      0      1   0             0       0  is_stmt
+0x0000000000000007      5     12      1   0             0       0  is_stmt prologue_end
+0x000000000000000a      5     14      1   0             0       0 
+0x000000000000000c      5      5      1   0             0       0  epilogue_begin
+0x000000000000000e      5      5      1   0             0       0  end_sequence
+0x0000000000401120      7      0      1   0             0       0  is_stmt
+0x000000000040112f      8     12      1   0             0       0  is_stmt prologue_end
+0x0000000000401136      8     20      1   0             0       0 
+0x0000000000401139      8      5      1   0             0       0  epilogue_begin
+0x000000000040113f      8      5      1   0             0       0  end_sequence
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmp55x6qoup/clang.elf 0 1 5 b e 0000000000401110 [rc=0]
+{"address": "0x0", "status": "unmapped", "matches": []}
+{"address": "0x1", "status": "unmapped", "matches": []}
+{"address": "0x5", "status": "unmapped", "matches": []}
+{"address": "0xb", "status": "unmapped", "matches": []}
+{"address": "0xe", "status": "unmapped", "matches": []}
+{"address": "0x401110", "status": "mapped", "matches": [{"start": "0x401110", "end": "0x401117", "file": "/tmp/tmp55x6qoup/link.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}]}
+$ addr2line -e /tmp/tmp55x6qoup/clang.elf 0 1 5 b e 0000000000401110 [rc=0]
+??:0
+??:0
+??:0
+??:0
+??:0
+/tmp/tmp55x6qoup/link.c:1
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmp55x6qoup/clang.elf nothex [rc=2]
+line-interval: invalid hexadecimal address: nothex
+$ as /tmp/ad33-systems-final/line-interval--ad33--p13/samples/boundaries.s -o /tmp/tmp55x6qoup/zero.o [rc=0]
+$ ld -Ttext=0 /tmp/tmp55x6qoup/zero.o -o /tmp/tmp55x6qoup/zero [rc=0]
+legitimate zero link:   LOAD           0x001000 0x0000000000000000 0x0000000000000000 0x000020 0x000020 R E 0x1000
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmp55x6qoup/zero 0 3 4 8 b [rc=0]
+{"address": "0x0", "status": "mapped", "matches": [{"start": "0x0", "end": "0x2", "file": "edges.c", "line": 11, "column": 4, "unit": "0x0", "sequence": 0}]}
+{"address": "0x3", "status": "mapped", "matches": [{"start": "0x2", "end": "0x4", "file": "edges.c", "line": 14, "column": 4, "unit": "0x0", "sequence": 0}]}
+{"address": "0x4", "status": "unmapped", "matches": []}
+{"address": "0x8", "status": "mapped", "matches": [{"start": "0x8", "end": "0xb", "file": "edges.c", "line": 20, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0xb", "status": "unmapped", "matches": []}

@@ -1,0 +1,206 @@
+{
+  "machines": {
+    "Client": {
+      "start": 0,
+      "states": [
+        {
+          "kind": "send",
+          "peer": "Desk",
+          "on": {
+            "cancel": 1,
+            "pack": 2
+          },
+          "origin": [
+            {
+              "state": "order",
+              "line": 4
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "peer": null,
+          "on": {},
+          "origin": [
+            {
+              "state": "end"
+            }
+          ]
+        },
+        {
+          "kind": "receive",
+          "peer": "Courier",
+          "on": {
+            "receipt": 3
+          },
+          "origin": [
+            {
+              "state": "report",
+              "line": 7
+            }
+          ]
+        },
+        {
+          "kind": "send",
+          "peer": "Desk",
+          "on": {
+            "finish": 1,
+            "retry": 2
+          },
+          "origin": [
+            {
+              "state": "again",
+              "line": 8
+            }
+          ]
+        }
+      ]
+    },
+    "Desk": {
+      "start": 0,
+      "states": [
+        {
+          "kind": "receive",
+          "peer": "Client",
+          "on": {
+            "cancel": 1,
+            "pack": 2
+          },
+          "origin": [
+            {
+              "state": "order",
+              "line": 4
+            }
+          ]
+        },
+        {
+          "kind": "send",
+          "peer": "Courier",
+          "on": {
+            "stop": 3
+          },
+          "origin": [
+            {
+              "state": "notice",
+              "line": 6
+            }
+          ]
+        },
+        {
+          "kind": "send",
+          "peer": "Courier",
+          "on": {
+            "deliver": 4
+          },
+          "origin": [
+            {
+              "state": "parcel",
+              "line": 5
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "peer": null,
+          "on": {},
+          "origin": [
+            {
+              "state": "end"
+            }
+          ]
+        },
+        {
+          "kind": "receive",
+          "peer": "Client",
+          "on": {
+            "finish": 5,
+            "retry": 2
+          },
+          "origin": [
+            {
+              "state": "again",
+              "line": 8
+            }
+          ]
+        },
+        {
+          "kind": "send",
+          "peer": "Courier",
+          "on": {
+            "close": 3
+          },
+          "origin": [
+            {
+              "state": "done",
+              "line": 9
+            }
+          ]
+        }
+      ]
+    },
+    "Courier": {
+      "start": 0,
+      "states": [
+        {
+          "kind": "receive",
+          "peer": "Desk",
+          "on": {
+            "deliver": 1,
+            "stop": 2
+          },
+          "origin": [
+            {
+              "state": "notice",
+              "line": 6
+            },
+            {
+              "state": "parcel",
+              "line": 5
+            }
+          ]
+        },
+        {
+          "kind": "send",
+          "peer": "Client",
+          "on": {
+            "receipt": 3
+          },
+          "origin": [
+            {
+              "state": "report",
+              "line": 7
+            }
+          ]
+        },
+        {
+          "kind": "end",
+          "peer": null,
+          "on": {},
+          "origin": [
+            {
+              "state": "end"
+            }
+          ]
+        },
+        {
+          "kind": "receive",
+          "peer": "Desk",
+          "on": {
+            "close": 2,
+            "deliver": 1
+          },
+          "origin": [
+            {
+              "state": "done",
+              "line": 9
+            },
+            {
+              "state": "parcel",
+              "line": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

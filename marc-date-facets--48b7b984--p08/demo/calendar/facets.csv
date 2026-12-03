@@ -1,0 +1,5 @@
+record,id,type,date1,date2,role,kind,positions,start_min,start_max,end_min,end_max,end_state,verdict,compatible_year_count,overlap_example,disjoint_example,raw008
+1,leap-day,e,19uu,0229,detailed,point,07-10+11-14,1904,1996,,,single,possible,24,1972,1904,261203e19uu0229                         
+2,partial-mask,s,19u5,    ,single,point,07-10,1905,1995,,,single,miss,10,,1905,261203s19u5                             
+3,one-event,q,1963,1980,uncertain-single,possible-single-year,07-10+11-14,1963,1963,1980,1980,bounded,possible,18,1972,1963,261203q19631980                         
+4,partial-span,d,197u,1978,serial,coverage-span,07-10+11-14,1970,1978,1978,1978,bounded,possible,,1970..1978,1978..1978,261203d197u1978                         

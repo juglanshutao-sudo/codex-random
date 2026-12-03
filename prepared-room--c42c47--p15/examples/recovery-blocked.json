@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "title": "C 离线后回放决定",
+  "tx": "M",
+  "participants": [
+    "A",
+    "B"
+  ],
+  "events": [
+    "request A",
+    "deliver C A PREPARE",
+    "vote A YES",
+    "ballot A",
+    "deliver A C YES",
+    "request B",
+    "deliver C B PREPARE",
+    "vote B YES",
+    "ballot B",
+    "deliver B C YES",
+    "decide",
+    "crash C",
+    "mark CUT",
+    "timeout A",
+    "restart C",
+    "tell A",
+    "deliver C A COMMIT",
+    "apply A",
+    "tell B",
+    "deliver C B COMMIT",
+    "apply B"
+  ]
+}

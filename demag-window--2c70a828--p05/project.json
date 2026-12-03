@@ -1,0 +1,37 @@
+{
+  "title": "退磁分量窗",
+  "name": "退磁分量窗",
+  "slug": "demag-window",
+  "category": "C",
+  "project_id": "20261202-2c70a828-P05",
+  "batch_id": "20261202-2c70a828",
+  "path": "demag-window--2c70a828--p05",
+  "project_path": "demag-window--2c70a828--p05",
+  "version": "V3",
+  "status": "已完成独立终验",
+  "summary": "从岩芯标本逐步退磁测量选取处理窗，求自由线剩磁方向与 MAD、DANG，核对邻窗位移与排除原因。",
+  "user_action": "选择标本、界限与坏步，核对投影图和逐行记录。",
+  "mechanism": "中心化散布矩阵特征分解、按首末衰减定向、邻窗边界敏感性和退化判读",
+  "technology": "Python CLI、NumPy、Matplotlib SVG",
+  "keywords": [
+    "古地磁",
+    "逐步退磁",
+    "Zijderveld",
+    "MAD",
+    "DANG"
+  ],
+  "run": "python -B demag.py examples/eba24a.csv --specimen eba24a --window 20 80 --out my-fit",
+  "demo": "evidence/v3-eba24a/zijderveld.svg",
+  "evidence": [
+    "evidence/eba24a-fit/fit.json",
+    "evidence/v1-checks.txt",
+    "evidence/reference.json",
+    "STAGES.md",
+    "evidence/v2-validation.md",
+    "evidence/v3-eba24a/points.csv",
+    "evidence/v3-eba24a/chromium-focus.png",
+    "evidence/v3-checks.txt"
+  ],
+  "core_mechanism": "中心化散布矩阵特征分解、按首末衰减定向、邻窗边界敏感性和退化判读",
+  "review": "reviews/README.md"
+}

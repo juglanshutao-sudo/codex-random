@@ -1,0 +1,48 @@
+{
+  "title": "贴装坐标会签 · Placement Proof",
+  "name": "贴装坐标会签",
+  "project_id": "20261202-0f263ef70aef-P06",
+  "batch_id": "20261202-0f263ef70aef",
+  "slot": "P06",
+  "category": "C",
+  "status": "独立终验通过",
+  "version": "V3",
+  "author": "/root/p06",
+  "summary": "复核 KiCad 位置表与 CPL 的面别、双面坐标系及封装方向，输出异常位号和两端行号。",
+  "core_mechanism": "每面以两个命名点拟合保向与反向刚体，用其余独立位置验收；以选定矩阵变换方向向量并按封装证据核验。",
+  "keywords": [
+    "KiCad",
+    "CPL",
+    "PCB",
+    "fiducial",
+    "placement",
+    "mirror",
+    "rotation"
+  ],
+  "run": "python placement.py fixtures/duplex/cad.csv fixtures/duplex/cpl.csv fixtures/duplex/profile.json --out my-duplex",
+  "demo": "evidence/v3-duplex/overlay.svg",
+  "review": "reviews/accepted.md",
+  "evidence": [
+    "evidence/design.md",
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/duplex/report.json",
+    "evidence/opulo/report.json",
+    "fixtures/opulo/SOURCE.md",
+    "evidence/stages.md",
+    "evidence/v3-opulo/overlay.svg",
+    "evidence/v3-exports.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-sha256.txt",
+    "reviews/utility-v1.md"
+  ],
+  "dependencies": [
+    "Python >=3.10 (stdlib)"
+  ],
+  "registration": "8bbee24",
+  "exploration": false,
+  "independent_reviewers": [
+    "/root/p08"
+  ],
+  "reviewed_source": "8c176af7e5f0d3770267ad51d46d0e1ae6144a61"
+}

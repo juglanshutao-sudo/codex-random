@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P08",
+  "slot": "P08",
+  "category": "C",
+  "owner": "/root/p08",
+  "project_path": "score-awake--713f--p08",
+  "title": "返始排练路书",
+  "summary": "演奏者把反复与跳奏展开成可逐次定位的小节",
+  "core_mechanism": "MusicXML反复栈、房号与D.S./Coda导航状态机，生成双向小节索引和错误见证",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "run": "python3 score_awake.py examples/two-endings.musicxml",
+  "demo": "evidence/rehearsal.json",
+  "test": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v",
+  "technology": "Python 标准库 · MusicXML / MXL · CLI",
+  "inputs_outputs": "MusicXML/MXL 乐谱 → 排练路线、遍次、双向小节检索与 JSON 错误见证",
+  "keywords": [
+    "MusicXML",
+    "volta",
+    "D.S. al Coda",
+    "排练路书"
+  ],
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-review-probe.txt",
+    "evidence/v3-tests.txt",
+    "evidence/route.json",
+    "evidence/rehearsal.json"
+  ],
+  "entrypoint": "score_awake.py",
+  "requirements": "Python 3.9+ 标准库",
+  "stages": {
+    "V0": "房号与回返状态手写金样",
+    "V1": "XML/MXL 双向路书、21项测试",
+    "V2": "根据独立评审修正普通演奏文字误拒，22项测试",
+    "V3": "按出现次截取排练片段、校验回返实际出口、保留错误声部，28项测试"
+  },
+  "reviewed_implementation": "ba830e4f9439716b80a426a5f0aecdd937943413",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P08/final.md"
+}

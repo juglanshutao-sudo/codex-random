@@ -1,0 +1,23 @@
+{
+  "files": {"letters": "abcdef"},
+  "steps": [
+    {"op": "open", "fd": "src", "path": "letters", "cloexec": true},
+    {"op": "dup2", "fd": "src", "to": "src"},
+    {"op": "dup", "fd": "src", "to": "alias"},
+    {"op": "open", "fd": "separate", "path": "letters"},
+    {"op": "fork", "child": "child"},
+    {"op": "read", "fd": "src", "count": 1, "expect": {"hex": "61", "offset": 1}},
+    {"p": "child", "op": "read", "fd": "alias", "count": 1, "expect": {"hex": "62"}},
+    {"p": "child", "op": "read", "fd": "separate", "count": 1, "expect": {"hex": "61"}},
+    {"p": "child", "op": "set_cloexec", "fd": "alias", "value": true},
+    {"op": "dup2", "fd": "absent", "to": "alias", "expect": {"error": "EBADF"}},
+    {"op": "read", "fd": "alias", "count": 1, "expect": {"hex": "63"}},
+    {"p": "child", "op": "seek", "fd": "src", "whence": "END", "offset": -1, "expect": {"offset": 5}},
+    {"op": "read", "fd": "alias", "count": 4, "expect": {"hex": "66", "offset": 6}},
+    {"op": "dup2", "fd": "separate", "to": "src"},
+    {"p": "child", "op": "close", "fd": "alias"},
+    {"p": "child", "op": "close", "fd": "src"},
+    {"op": "close", "fd": "alias"},
+    {"op": "read", "fd": "src", "count": 1, "expect": {"hex": "62", "offset": 2}}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "pcm_sha256": "65f6a44a8d453ae9f351db44f38ca090ff80cf5b82469365da72a62a86bf36c1",
+  "seconds": 50.6,
+  "frames": 1619200,
+  "peak_dbfs": -1.31,
+  "chapter_pcm_concatenation_exact": true,
+  "part_correlation_LR": [
+    0.9771,
+    0.2481,
+    0.0506
+  ],
+  "last_bolt_rms_dbfs_250ms": {
+    "44.5": -24.46,
+    "45.0": -11.77,
+    "46.0": -33.3,
+    "47.0": -61.0,
+    "48.0": -86.21,
+    "49.0": -200.0
+  },
+  "digital_silence_report_floor_db": -200,
+  "controls": {
+    "A-dry": {
+      "first_nonzero_ms_after_source_LR": [
+        0.031,
+        0.031
+      ],
+      "correlation_LR": 1.0
+    },
+    "B-passage": {
+      "first_nonzero_ms_after_source_LR": [
+        64.031,
+        132.031
+      ],
+      "correlation_LR": -0.0558
+    },
+    "C-vacancy": {
+      "first_nonzero_ms_after_source_LR": [
+        242.031,
+        176.031
+      ],
+      "correlation_LR": -0.1178
+    }
+  }
+}

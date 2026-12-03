@@ -1,0 +1,8 @@
+all 16000 x 3 raw a,b,s values match bitwise
+-1 1 {'t_exact': 0.8861477663046073, 'WH_exact': 0.9587626432848233, 'restricted_critical': 2.7454382903965437, 'restricted_hits': 986, 'restricted_exact': 0.9500000000000002}
+1 inf {'t_exact': 0.9167045717082519, 'WH_exact': 0.9706769411922525, 'restricted_critical': 2.54123373524454, 'restricted_hits': 972, 'restricted_exact': 0.9500000000000001}
+-inf inf {'t_exact': 0.8667479073454878, 'WH_exact': 0.95, 'restricted_critical': 2.8645491844722786, 'restricted_hits': 981, 'restricted_exact': 0.95}
+----------------------------------------------------------------------
+Ran 13 tests in 1.502s
+
+OK

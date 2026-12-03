@@ -1,0 +1,58 @@
+{
+  "collision": {
+    "events": 8,
+    "snapshots": 25,
+    "simultaneous": 1,
+    "conservative_reads": 3,
+    "conservative_writes": 1
+  },
+  "harbor": {
+    "events": 16,
+    "snapshots": 49,
+    "simultaneous": 0,
+    "conservative_reads": 6,
+    "conservative_writes": 4
+  },
+  "fast_writer": {
+    "events": 2400,
+    "snapshots": 7201,
+    "simultaneous": 0,
+    "conservative_reads": 3,
+    "conservative_writes": 543
+  },
+  "fast_reader": {
+    "events": 2400,
+    "snapshots": 7201,
+    "simultaneous": 0,
+    "conservative_reads": 555,
+    "conservative_writes": 0
+  },
+  "same_edges": {
+    "events": 800,
+    "snapshots": 2401,
+    "simultaneous": 796,
+    "conservative_reads": 3,
+    "conservative_writes": 0
+  },
+  "offset": {
+    "events": 1000,
+    "snapshots": 3001,
+    "simultaneous": 0,
+    "conservative_reads": 3,
+    "conservative_writes": 197
+  },
+  "coprime": {
+    "events": 755,
+    "snapshots": 2266,
+    "simultaneous": 5,
+    "conservative_reads": 3,
+    "conservative_writes": 127
+  },
+  "jitter": {
+    "events": 4000,
+    "snapshots": 12001,
+    "simultaneous": 164,
+    "conservative_reads": 752,
+    "conservative_writes": 700
+  }
+}

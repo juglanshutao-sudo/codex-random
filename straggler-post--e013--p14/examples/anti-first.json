@@ -1,0 +1,8 @@
+[
+  ["deliver", "+opening"], ["run", "desk"],
+  ["deliver", "+quote"], ["run", "desk"],
+  ["deliver", "+correction"], ["run", "desk"], ["run", "desk"],
+  ["deliver", "-quote/0"], ["gvt"],
+  ["deliver", "+quote/0#5"], ["run", "clearing"],
+  ["deliver", "+quote/0#4"]
+]

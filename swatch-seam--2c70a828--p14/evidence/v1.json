@@ -1,0 +1,87 @@
+{
+  "oracle": {
+    "corners": 100,
+    "oracle_mismatches": 0,
+    "minimum_savings": 65,
+    "maximum_savings": 336,
+    "mean_savings": 190.25,
+    "rng_seed": 651
+  },
+  "editions": {
+    "tideline": {
+      "verified_pixels": 71680,
+      "placements": 63,
+      "result": {
+        "same_old_canvas_paths": {
+          "cut_ssd": 3208246,
+          "straight_ssd_on_same_overlap": 52357314,
+          "cut_samples": 4510,
+          "straight_samples_on_same_overlap": 4560
+        },
+        "dynamic": {
+          "edges": 6374,
+          "mean_abs_channel_jump": 28.4129
+        },
+        "straight": {
+          "edges": 3712,
+          "mean_abs_channel_jump": 38.0133
+        }
+      },
+      "same_seed_equal": true,
+      "minimal_replay_equal": true
+    },
+    "lichen": {
+      "verified_pixels": 71680,
+      "placements": 63,
+      "result": {
+        "same_old_canvas_paths": {
+          "cut_ssd": 1696259,
+          "straight_ssd_on_same_overlap": 39394994,
+          "cut_samples": 4362,
+          "straight_samples_on_same_overlap": 4560
+        },
+        "dynamic": {
+          "edges": 6088,
+          "mean_abs_channel_jump": 12.4799
+        },
+        "straight": {
+          "edges": 3712,
+          "mean_abs_channel_jump": 29.9291
+        }
+      },
+      "same_seed_equal": true,
+      "minimal_replay_equal": true
+    }
+  },
+  "variant_trace": {
+    "output_xy": [
+      110,
+      78
+    ],
+    "block_id": 19,
+    "block_width": 32,
+    "placed_at": [
+      80,
+      60
+    ],
+    "sampled_at": [
+      62,
+      41
+    ],
+    "source_xy": [
+      92,
+      59
+    ],
+    "rgb": [
+      241,
+      219,
+      173
+    ]
+  },
+  "errors": {
+    "existing_output": "choose a fresh directory",
+    "bad_overlap": "swatch: overlap must be 1..half the block",
+    "bad_coordinate": "swatch: coordinate outside edition; origin is top-left, axes x y",
+    "changed_source": "swatch: source pixels differ from the recorded source"
+  }
+}

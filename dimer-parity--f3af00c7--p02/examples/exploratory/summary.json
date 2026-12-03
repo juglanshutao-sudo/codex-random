@@ -1,0 +1,789 @@
+{
+  "reps_per_seed": 400,
+  "seeds": [
+    101,
+    503,
+    4019
+  ],
+  "layouts": [
+    {
+      "label": "m4-matched-even",
+      "gaps": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6
+      ],
+      "free_sites": 32,
+      "total_sites": 40,
+      "trials": 1200,
+      "capacity_sites": 32,
+      "capacity_free_pct": 100.0,
+      "exact_sites": "404/15",
+      "exact_free_pct": 84.16666666666667,
+      "observed_sites": 26.86,
+      "observed_free_pct": 83.9375,
+      "observed_ring_pct": 67.15,
+      "exact_ring_pct": 67.33333333333334,
+      "exact_acceptance_loss_sites": "76/15",
+      "observed_acceptance_loss_sites": 5.140000000000001,
+      "se_sites": 0.07248939412229106,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 26.965,
+        "503": 26.955,
+        "4019": 26.66
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "1424/225",
+        "predicted_mc_se_sites": 0.07262282061496975,
+        "probability_at_capacity": "448/10935",
+        "outcomes": [
+          {
+            "sites": 18,
+            "probability": "8/10935",
+            "draws": 0
+          },
+          {
+            "sites": 20,
+            "probability": "103/10935",
+            "draws": 9
+          },
+          {
+            "sites": 22,
+            "probability": "188/3645",
+            "draws": 79
+          },
+          {
+            "sites": 24,
+            "probability": "340/2187",
+            "draws": 178
+          },
+          {
+            "sites": 26,
+            "probability": "608/2187",
+            "draws": 341
+          },
+          {
+            "sites": 28,
+            "probability": "1072/3645",
+            "draws": 350
+          },
+          {
+            "sites": 30,
+            "probability": "1856/10935",
+            "draws": 200
+          },
+          {
+            "sites": 32,
+            "probability": "448/10935",
+            "draws": 43
+          }
+        ]
+      }
+    },
+    {
+      "label": "m4-odd",
+      "gaps": [
+        3,
+        5,
+        3,
+        5,
+        3,
+        5,
+        3,
+        5
+      ],
+      "free_sites": 32,
+      "total_sites": 40,
+      "trials": 1200,
+      "capacity_sites": 24,
+      "capacity_free_pct": 75.0,
+      "exact_sites": "24",
+      "exact_free_pct": 75.0,
+      "observed_sites": 24,
+      "observed_free_pct": 75.0,
+      "observed_ring_pct": 60.0,
+      "exact_ring_pct": 60.0,
+      "exact_acceptance_loss_sites": "0",
+      "observed_acceptance_loss_sites": 0,
+      "se_sites": 0.0,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 24,
+        "503": 24,
+        "4019": 24
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "0",
+        "predicted_mc_se_sites": 0.0,
+        "probability_at_capacity": "1",
+        "outcomes": [
+          {
+            "sites": 24,
+            "probability": "1",
+            "draws": 1200
+          }
+        ]
+      }
+    },
+    {
+      "label": "m4-explore-uniform",
+      "gaps": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "free_sites": 32,
+      "total_sites": 40,
+      "trials": 1200,
+      "capacity_sites": 32,
+      "capacity_free_pct": 100.0,
+      "exact_sites": "80/3",
+      "exact_free_pct": 83.33333333333334,
+      "observed_sites": 26.69333333333333,
+      "observed_free_pct": 83.41666666666666,
+      "observed_ring_pct": 66.73333333333332,
+      "exact_ring_pct": 66.66666666666667,
+      "exact_acceptance_loss_sites": "16/3",
+      "observed_acceptance_loss_sites": 5.306666666666668,
+      "se_sites": 0.07622207335598527,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 26.705,
+        "503": 26.805,
+        "4019": 26.57
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "64/9",
+        "predicted_mc_se_sites": 0.0769800358919501,
+        "probability_at_capacity": "256/6561",
+        "outcomes": [
+          {
+            "sites": 16,
+            "probability": "1/6561",
+            "draws": 0
+          },
+          {
+            "sites": 18,
+            "probability": "16/6561",
+            "draws": 2
+          },
+          {
+            "sites": 20,
+            "probability": "112/6561",
+            "draws": 20
+          },
+          {
+            "sites": 22,
+            "probability": "448/6561",
+            "draws": 77
+          },
+          {
+            "sites": 24,
+            "probability": "1120/6561",
+            "draws": 209
+          },
+          {
+            "sites": 26,
+            "probability": "1792/6561",
+            "draws": 328
+          },
+          {
+            "sites": 28,
+            "probability": "1792/6561",
+            "draws": 327
+          },
+          {
+            "sites": 30,
+            "probability": "1024/6561",
+            "draws": 191
+          },
+          {
+            "sites": 32,
+            "probability": "256/6561",
+            "draws": 46
+          }
+        ]
+      }
+    },
+    {
+      "label": "m6-matched-even",
+      "gaps": [
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        8
+      ],
+      "free_sites": 48,
+      "total_sites": 56,
+      "trials": 1200,
+      "capacity_sites": 48,
+      "capacity_free_pct": 100.0,
+      "exact_sites": "4156/105",
+      "exact_free_pct": 82.46031746031746,
+      "observed_sites": 39.733333333333334,
+      "observed_free_pct": 82.77777777777779,
+      "observed_ring_pct": 70.95238095238095,
+      "exact_ring_pct": 70.68027210884354,
+      "exact_acceptance_loss_sites": "884/105",
+      "observed_acceptance_loss_sites": 8.266666666666666,
+      "se_sites": 0.08166100699241637,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 39.745,
+        "503": 39.745,
+        "4019": 39.71
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "85312/11025",
+        "predicted_mc_se_sites": 0.08030177398736446,
+        "probability_at_capacity": "1142876/512578125",
+        "outcomes": [
+          {
+            "sites": 32,
+            "probability": "18612224/3588046875",
+            "draws": 9
+          },
+          {
+            "sites": 34,
+            "probability": "28770304/717609375",
+            "draws": 45
+          },
+          {
+            "sites": 36,
+            "probability": "473796608/3588046875",
+            "draws": 146
+          },
+          {
+            "sites": 38,
+            "probability": "124688384/512578125",
+            "draws": 274
+          },
+          {
+            "sites": 40,
+            "probability": "28186816/102515625",
+            "draws": 329
+          },
+          {
+            "sites": 42,
+            "probability": "100255568/512578125",
+            "draws": 251
+          },
+          {
+            "sites": 44,
+            "probability": "8773597/102515625",
+            "draws": 116
+          },
+          {
+            "sites": 46,
+            "probability": "10794896/512578125",
+            "draws": 26
+          },
+          {
+            "sites": 48,
+            "probability": "1142876/512578125",
+            "draws": 4
+          }
+        ]
+      }
+    },
+    {
+      "label": "m6-odd",
+      "gaps": [
+        5,
+        7,
+        5,
+        7,
+        5,
+        7,
+        5,
+        7
+      ],
+      "free_sites": 48,
+      "total_sites": 56,
+      "trials": 1200,
+      "capacity_sites": 40,
+      "capacity_free_pct": 83.33333333333333,
+      "exact_sites": "352/9",
+      "exact_free_pct": 81.48148148148148,
+      "observed_sites": 39.08166666666666,
+      "observed_free_pct": 81.42013888888889,
+      "observed_ring_pct": 69.78869047619047,
+      "exact_ring_pct": 69.84126984126985,
+      "exact_acceptance_loss_sites": "8/9",
+      "observed_acceptance_loss_sites": 0.9183333333333366,
+      "se_sites": 0.036908589781097303,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 39.065,
+        "503": 39.105,
+        "4019": 39.075
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "128/81",
+        "predicted_mc_se_sites": 0.036288736930121156,
+        "probability_at_capacity": "4096/6561",
+        "outcomes": [
+          {
+            "sites": 32,
+            "probability": "1/6561",
+            "draws": 0
+          },
+          {
+            "sites": 34,
+            "probability": "32/6561",
+            "draws": 9
+          },
+          {
+            "sites": 36,
+            "probability": "128/2187",
+            "draws": 69
+          },
+          {
+            "sites": 38,
+            "probability": "2048/6561",
+            "draws": 386
+          },
+          {
+            "sites": 40,
+            "probability": "4096/6561",
+            "draws": 736
+          }
+        ]
+      }
+    },
+    {
+      "label": "m6-explore-uniform",
+      "gaps": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "free_sites": 48,
+      "total_sites": 56,
+      "trials": 1200,
+      "capacity_sites": 48,
+      "capacity_free_pct": 100.0,
+      "exact_sites": "592/15",
+      "exact_free_pct": 82.22222222222223,
+      "observed_sites": 39.44833333333333,
+      "observed_free_pct": 82.18402777777777,
+      "observed_ring_pct": 70.44345238095238,
+      "exact_ring_pct": 70.47619047619048,
+      "exact_acceptance_loss_sites": "128/15",
+      "observed_acceptance_loss_sites": 8.55166666666667,
+      "se_sites": 0.08044391651914581,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 39.355,
+        "503": 39.4,
+        "4019": 39.59
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "1792/225",
+        "predicted_mc_se_sites": 0.08146801235477048,
+        "probability_at_capacity": "5764801/2562890625",
+        "outcomes": [
+          {
+            "sites": 32,
+            "probability": "16777216/2562890625",
+            "draws": 9
+          },
+          {
+            "sites": 34,
+            "probability": "117440512/2562890625",
+            "draws": 54
+          },
+          {
+            "sites": 36,
+            "probability": "359661568/2562890625",
+            "draws": 159
+          },
+          {
+            "sites": 38,
+            "probability": "629407744/2562890625",
+            "draws": 297
+          },
+          {
+            "sites": 40,
+            "probability": "137682944/512578125",
+            "draws": 349
+          },
+          {
+            "sites": 42,
+            "probability": "481890304/2562890625",
+            "draws": 215
+          },
+          {
+            "sites": 44,
+            "probability": "210827008/2562890625",
+            "draws": 88
+          },
+          {
+            "sites": 46,
+            "probability": "52706752/2562890625",
+            "draws": 25
+          },
+          {
+            "sites": 48,
+            "probability": "5764801/2562890625",
+            "draws": 4
+          }
+        ]
+      }
+    },
+    {
+      "label": "m8-matched-even",
+      "gaps": [
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "free_sites": 64,
+      "total_sites": 72,
+      "trials": 1200,
+      "capacity_sites": 64,
+      "capacity_free_pct": 100.0,
+      "exact_sites": "21544/405",
+      "exact_free_pct": 83.11728395061728,
+      "observed_sites": 53.11833333333333,
+      "observed_free_pct": 82.99739583333333,
+      "observed_ring_pct": 73.77546296296296,
+      "exact_ring_pct": 73.88203017832647,
+      "exact_acceptance_loss_sites": "4376/405",
+      "observed_acceptance_loss_sites": 10.881666666666668,
+      "se_sites": 0.07541561548409807,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 53.195,
+        "503": 53.01,
+        "4019": 53.15
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "8218016/1148175",
+        "predicted_mc_se_sites": 0.07723049617062412,
+        "probability_at_capacity": "985585217408/8141081016796875",
+        "outcomes": [
+          {
+            "sites": 46,
+            "probability": "1024802271368/542738734453125",
+            "draws": 2
+          },
+          {
+            "sites": 48,
+            "probability": "2547212801971151/56987567117578125",
+            "draws": 52
+          },
+          {
+            "sites": 50,
+            "probability": "190413994895408/1163011573828125",
+            "draws": 202
+          },
+          {
+            "sites": 52,
+            "probability": "2253618155628074/8141081016796875",
+            "draws": 345
+          },
+          {
+            "sites": 54,
+            "probability": "2192255115985352/8141081016796875",
+            "draws": 317
+          },
+          {
+            "sites": 56,
+            "probability": "265873643893528/1628216203359375",
+            "draws": 198
+          },
+          {
+            "sites": 58,
+            "probability": "513061251046592/8141081016796875",
+            "draws": 67
+          },
+          {
+            "sites": 60,
+            "probability": "122928231012704/8141081016796875",
+            "draws": 16
+          },
+          {
+            "sites": 62,
+            "probability": "116948418733952/56987567117578125",
+            "draws": 1
+          },
+          {
+            "sites": 64,
+            "probability": "985585217408/8141081016796875",
+            "draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "label": "m8-odd",
+      "gaps": [
+        7,
+        9,
+        7,
+        9,
+        7,
+        9,
+        7,
+        9
+      ],
+      "free_sites": 64,
+      "total_sites": 72,
+      "trials": 1200,
+      "capacity_sites": 56,
+      "capacity_free_pct": 87.5,
+      "exact_sites": "2392/45",
+      "exact_free_pct": 83.05555555555556,
+      "observed_sites": 53.221666666666664,
+      "observed_free_pct": 83.15885416666666,
+      "observed_ring_pct": 73.91898148148147,
+      "exact_ring_pct": 73.82716049382717,
+      "exact_acceptance_loss_sites": "128/45",
+      "observed_acceptance_loss_sites": 2.778333333333336,
+      "se_sites": 0.058743661880571514,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 53.16,
+        "503": 53.24,
+        "4019": 53.265
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "9184/2025",
+        "predicted_mc_se_sites": 0.06147701902591535,
+        "probability_at_capacity": "5473632256/26904200625",
+        "outcomes": [
+          {
+            "sites": 40,
+            "probability": "14641/26904200625",
+            "draws": 0
+          },
+          {
+            "sites": 42,
+            "probability": "649528/26904200625",
+            "draws": 0
+          },
+          {
+            "sites": 44,
+            "probability": "12253912/26904200625",
+            "draws": 3
+          },
+          {
+            "sites": 46,
+            "probability": "25616096/5380840125",
+            "draws": 4
+          },
+          {
+            "sites": 48,
+            "probability": "809640976/26904200625",
+            "draws": 23
+          },
+          {
+            "sites": 50,
+            "probability": "633416192/5380840125",
+            "draws": 124
+          },
+          {
+            "sites": 52,
+            "probability": "7492507648/26904200625",
+            "draws": 350
+          },
+          {
+            "sites": 54,
+            "probability": "9820340224/26904200625",
+            "draws": 465
+          },
+          {
+            "sites": 56,
+            "probability": "5473632256/26904200625",
+            "draws": 231
+          }
+        ]
+      }
+    },
+    {
+      "label": "m8-explore-uniform",
+      "gaps": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "free_sites": 64,
+      "total_sites": 72,
+      "trials": 1200,
+      "capacity_sites": 64,
+      "capacity_free_pct": 100.0,
+      "exact_sites": "5584/105",
+      "exact_free_pct": 83.0952380952381,
+      "observed_sites": 53.23166666666667,
+      "observed_free_pct": 83.17447916666667,
+      "observed_ring_pct": 73.93287037037038,
+      "exact_ring_pct": 73.86243386243387,
+      "exact_acceptance_loss_sites": "1136/105",
+      "observed_acceptance_loss_sites": 10.76833333333333,
+      "se_sites": 0.0754543123840121,
+      "mc_four_se_check": true,
+      "by_seed_sites": {
+        "101": 53.255,
+        "503": 53.275,
+        "4019": 53.165
+      },
+      "terminal_distribution": {
+        "variance_sites_squared": "77248/11025",
+        "predicted_mc_se_sites": 0.0764123752804083,
+        "probability_at_capacity": "1785793904896/14774554437890625",
+        "outcomes": [
+          {
+            "sites": 48,
+            "probability": "645753531245761/14774554437890625",
+            "draws": 41
+          },
+          {
+            "sites": 50,
+            "probability": "2473872683082352/14774554437890625",
+            "draws": 201
+          },
+          {
+            "sites": 52,
+            "probability": "592335712850704/2110650633984375",
+            "draws": 345
+          },
+          {
+            "sites": 54,
+            "probability": "567307443293632/2110650633984375",
+            "draws": 321
+          },
+          {
+            "sites": 56,
+            "probability": "67917088281632/422130126796875",
+            "draws": 206
+          },
+          {
+            "sites": 58,
+            "probability": "130094704314112/2110650633984375",
+            "draws": 56
+          },
+          {
+            "sites": 60,
+            "probability": "31149436244224/2110650633984375",
+            "draws": 29
+          },
+          {
+            "sites": 62,
+            "probability": "29833262881792/14774554437890625",
+            "draws": 1
+          },
+          {
+            "sites": 64,
+            "probability": "1785793904896/14774554437890625",
+            "draws": 0
+          }
+        ]
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "mean_gap": 4,
+      "exact_difference_pp": "55/6",
+      "observed_difference_pp": 8.937499999999998,
+      "independent_95pct_ci_pp": [
+        8.493502461000965,
+        9.381497538999032
+      ],
+      "threshold_5pp_met": true,
+      "first": "m4-matched-even",
+      "second": "m4-odd"
+    },
+    {
+      "mean_gap": 4,
+      "exact_difference_pp": "25/3",
+      "observed_difference_pp": 8.41666666666666,
+      "independent_95pct_ci_pp": [
+        7.949806467361251,
+        8.88352686597207
+      ],
+      "threshold_5pp_met": true,
+      "first": "m4-explore-uniform",
+      "second": "m4-odd"
+    },
+    {
+      "mean_gap": 6,
+      "exact_difference_pp": "185/189",
+      "observed_difference_pp": 1.3576388888888975,
+      "independent_95pct_ci_pp": [
+        0.9917128896682544,
+        1.7235648881095407
+      ],
+      "threshold_5pp_met": false,
+      "first": "m6-matched-even",
+      "second": "m6-odd"
+    },
+    {
+      "mean_gap": 6,
+      "exact_difference_pp": "20/27",
+      "observed_difference_pp": 0.7638888888888898,
+      "independent_95pct_ci_pp": [
+        0.4024857979261458,
+        1.1252919798516339
+      ],
+      "threshold_5pp_met": false,
+      "first": "m6-explore-uniform",
+      "second": "m6-odd"
+    },
+    {
+      "mean_gap": 8,
+      "exact_difference_pp": "5/81",
+      "observed_difference_pp": -0.16145833333333082,
+      "independent_95pct_ci_pp": [
+        -0.4542168810631549,
+        0.13130021439649325
+      ],
+      "threshold_5pp_met": false,
+      "first": "m8-matched-even",
+      "second": "m8-odd"
+    },
+    {
+      "mean_gap": 8,
+      "exact_difference_pp": "5/126",
+      "observed_difference_pp": 0.015625000000007994,
+      "independent_95pct_ci_pp": [
+        -0.2772270499932682,
+        0.3084770499932842
+      ],
+      "threshold_5pp_met": false,
+      "first": "m8-explore-uniform",
+      "second": "m8-odd"
+    }
+  ]
+}

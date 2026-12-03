@@ -1,0 +1,8 @@
+xy-cross|returned|<[A(B)]>|outer,inner,before-a,before-b,primary-a,primary-b,after-b,after-a,inner-back,outer-back
+yx-cross|returned|<[B]>|outer,inner,before-b,before-a,primary-b,after-a,after-b,inner-back,outer-back
+around-cut|returned|sealed|outer
+one-primary|returned|[B]|inner,before-b,primary-b,after-b,inner-back
+next-at-bottom|error|NO-NEXT-METHOD-ERROR|inner,before-a,primary-a
+no-primary|error|NO-PRIMARY-METHOD-ERROR|
+orphan-cut|error|NO-PRIMARY-METHOD-ERROR|
+empty|error|NO-APPLICABLE-METHOD-ERROR|

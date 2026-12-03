@@ -1,0 +1,38 @@
+{
+  "cases_by_family_and_status": {
+    "named": 5,
+    "acyclic": 239,
+    "optimal": 20149,
+    "ternary": 19683,
+    "random": 700
+  },
+  "median_ns": {
+    "named": {
+      "value_ns": 18297,
+      "certificate_ns": 8242,
+      "verify_ns": 8322,
+      "baseline_ns": 5839
+    },
+    "ternary": {
+      "value_ns": 12248,
+      "certificate_ns": 4506,
+      "verify_ns": 4227,
+      "baseline_ns": 5488
+    },
+    "random": {
+      "value_ns": 12213.0,
+      "certificate_ns": 7085.5,
+      "verify_ns": 5528.0,
+      "baseline_ns": 5944.0
+    }
+  },
+  "potential_method": "scc",
+  "python": "3.12.14",
+  "seed": 12022026,
+  "transformations": [
+    "w'=w+13",
+    "w'=3w-7"
+  ],
+  "mismatches": 0,
+  "verified_scale_trials": 12
+}

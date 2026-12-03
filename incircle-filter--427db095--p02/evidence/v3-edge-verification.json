@@ -1,0 +1,134 @@
+{
+  "x_32": {
+    "samples": 65,
+    "baseline_action_errors": 4,
+    "filtered_action_errors": 0,
+    "filtered_label_errors": 0,
+    "exact_stage_cases": 65,
+    "oracle_actions": {
+      "keep": 32,
+      "tie": 1,
+      "flip": 32
+    },
+    "certificate_runs": [
+      {
+        "first": -32,
+        "last": 32,
+        "mode": "exact"
+      }
+    ],
+    "baseline_error_steps": [
+      -6,
+      -2,
+      -1,
+      3
+    ]
+  },
+  "x_256": {
+    "samples": 513,
+    "baseline_action_errors": 4,
+    "filtered_action_errors": 0,
+    "filtered_label_errors": 0,
+    "exact_stage_cases": 300,
+    "oracle_actions": {
+      "keep": 256,
+      "tie": 1,
+      "flip": 256
+    },
+    "certificate_runs": [
+      {
+        "first": -256,
+        "last": -154,
+        "mode": "certified"
+      },
+      {
+        "first": -153,
+        "last": -153,
+        "mode": "exact"
+      },
+      {
+        "first": -152,
+        "last": -151,
+        "mode": "certified"
+      },
+      {
+        "first": -150,
+        "last": 148,
+        "mode": "exact"
+      },
+      {
+        "first": 149,
+        "last": 256,
+        "mode": "certified"
+      }
+    ],
+    "baseline_error_steps": [
+      -6,
+      -2,
+      -1,
+      3
+    ]
+  },
+  "y_4": {
+    "samples": 9,
+    "baseline_action_errors": 8,
+    "filtered_action_errors": 0,
+    "filtered_label_errors": 0,
+    "exact_stage_cases": 9,
+    "oracle_actions": {
+      "keep": 8,
+      "tie": 1
+    },
+    "certificate_runs": [
+      {
+        "first": -4,
+        "last": 4,
+        "mode": "exact"
+      }
+    ],
+    "baseline_error_steps": [
+      -4,
+      -3,
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "nonconvex": {
+    "concave": {
+      "eligible": false,
+      "label": "outside",
+      "action": "ineligible"
+    },
+    "collinear": {
+      "eligible": false,
+      "label": "degenerate",
+      "action": "ineligible"
+    },
+    "duplicate": {
+      "eligible": false,
+      "label": "on",
+      "action": "ineligible"
+    },
+    "crossed_order": {
+      "eligible": false,
+      "label": "on",
+      "action": "ineligible"
+    }
+  },
+  "reversed_boundary": {
+    "samples": 65,
+    "baseline_action_errors": 4,
+    "filtered_action_errors": 0,
+    "filtered_label_errors": 0,
+    "exact_stage_cases": 65,
+    "oracle_actions": {
+      "keep": 32,
+      "tie": 1,
+      "flip": 32
+    }
+  }
+}

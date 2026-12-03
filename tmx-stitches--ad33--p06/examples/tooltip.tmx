@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tmx version="1.4">
+  <header creationtool="Beacon Desk" creationtoolversion="1" segtype="sentence" o-tmf="html" adminlang="en" srclang="en" datatype="html"/>
+  <body>
+    <tu tuid="tooltip">
+      <tuv xml:lang="en"><seg>A<ph x="1">[tip:<sub><ph x="2">[N]</ph></sub>]</ph></seg></tuv>
+      <tuv xml:lang="fr"><seg>A<ph x="1">[tip]</ph><ph x="2">[N]</ph></seg></tuv>
+      <tuv xml:lang="de"><seg><ph x="1">[Hinweis:<sub><ph x="2">[N]</ph></sub>]</ph> A</seg></tuv>
+    </tu>
+    <tu tuid="label">
+      <tuv xml:lang="en"><seg><ph x="8">[label:<sub>Use <ph x="9">[link]</ph></sub>]</ph> <ph x="6">[icon]</ph></seg></tuv>
+      <tuv xml:lang="fr"><seg><ph x="6">[icône]</ph> <ph x="8">[étiquette:<sub><ph x="9">[lien]</ph> à utiliser</sub>]</ph></seg></tuv>
+      <tuv xml:lang="de"><seg><ph x="8">[Etikett]<sub>Link verwenden</sub></ph> <ph x="6">[Symbol:<sub><ph x="9">[Link]</ph></sub>]</ph></seg></tuv>
+    </tu>
+    <tu tuid="unclear">
+      <tuv xml:lang="en"><seg><ph>[tip:<sub><ph x="3">[N]</ph></sub>]</ph></seg></tuv>
+      <tuv xml:lang="fr"><seg><ph>[info:<sub><ph x="3">[N]</ph></sub>]</ph></seg></tuv>
+    </tu>
+  </body>
+</tmx>

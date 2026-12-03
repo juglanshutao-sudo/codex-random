@@ -1,0 +1,42 @@
+{
+  "slug": "list-inertia",
+  "title": "同样的请求频率会颠倒自组织列表的平均查找代价吗？",
+  "category": "F",
+  "user": "研究序列访问局部性的算法教师。",
+  "action": "选定相同边际频率与不同持续参数，对同一批请求重放移至表首和相邻交换，并读出配对代价与翻转区间。",
+  "mechanism": "生成留在上次请求或按固定边际重新抽样的平稳序列，在同一请求上累计位置代价；小列表上按排列与上次请求联合状态作逐步概率递推，得到有限时域期望。",
+  "io": "请求权重、持续概率、列表初态、时域与种子 → 精确/模拟均价、各时刻差、翻转见证与冷启动贡献。",
+  "difference": "缓存准入实验关注容量和命中，这里每个元素始终可访问，指标是查找比较次数及移动规则对时间相关性的响应。",
+  "nearby": "20261201-c345d13252-P02 scan-gate；20261201-3bac1db6-P03 freefield。",
+  "difficulties": [
+    "使用相同边际和固定初态；请求过程有历史，列表排列本身不能完整描述下一步概率。",
+    "有限时域启动代价和稳态效应需分别呈现；不同算法要复用同一外部请求轨迹。"
+  ],
+  "uncertainty": "强持续性是否令移至表首优于相邻交换，取决于权重、时域与初态。",
+  "test": "全请求同一处于第 k 位的项目，移首代价为 k+(T−1)，相邻交换可求逐项等差和。对 n=3、T≤6 枚举请求词与联合转移概率。",
+  "needs": "标准库 fractions、itertools、random；精确有限时域只用于小 n。",
+  "value": "把输入边际与时间相关性分别控制，展示相同柱状频率下平均查找代价变化的原因。",
+  "hypothesis": "独立静态访问模型下相邻交换的优势可能在高持续概率的访问轨迹上反转。",
+  "baseline": "不移动的频率排序、独立请求、完全重复轨迹的手算值。",
+  "refs": [
+    {
+      "title": "On Self-Organizing Sequential Search Heuristics",
+      "url": "https://people.csail.mit.edu/rivest/pubs/Riv76a.pdf",
+      "comparison": "Rivest 在静态请求模型比较移首和相邻交换，构成独立输入基线。"
+    },
+    {
+      "title": "Performance of the Move-To-Front Algorithm with Markov-Modulated Request Sequences",
+      "url": "https://www.cs.columbia.edu/~coffman/webpapers/mymtf6.pdf",
+      "comparison": "研究具有相关性的请求及移首成本，支持把上一请求纳入状态。"
+    },
+    {
+      "title": "Self-organizing linear search",
+      "url": "https://escholarship.org/uc/item/2n73s1m1",
+      "comparison": "比较列表搜索规则及局部性下的表现，本实验控制边际与共同轨迹。"
+    }
+  ],
+  "candidate_group": "numerics",
+  "slot": "P03",
+  "project_id": "20261202-cee797083aff-P03",
+  "project_path": "list-inertia--cee797--p03"
+}

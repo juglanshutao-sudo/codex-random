@@ -1,0 +1,39 @@
+{
+  "format": "descent-closure/1",
+  "program_sha256": "e82f08a8d669780fd025df7b0bcfa6419dd6ac46fb2d6e75a813310c51b657f0",
+  "budget": 256,
+  "generators": {
+    "equal#2": {
+      "source": "equal",
+      "target": "equal",
+      "rows": [
+        "<.",
+        ".<"
+      ]
+    }
+  },
+  "table": [
+    {
+      "source": "equal",
+      "target": "equal",
+      "rows": [
+        "<.",
+        ".<"
+      ],
+      "prefix": null,
+      "edge": "equal#2"
+    }
+  ],
+  "idempotents": [
+    {
+      "node": 0,
+      "strict_diagonal": [
+        "left",
+        "right"
+      ]
+    }
+  ],
+  "witness": null,
+  "omitted": null,
+  "status": "proved"
+}

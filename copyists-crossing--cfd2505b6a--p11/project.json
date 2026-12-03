@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P11",
+  "title": "错字家谱",
+  "category": "B",
+  "core_mechanism": "逐位对勘五份手稿，反证父本与跨支借叶；比较等价谱系对逐叶交接签的不同预测。",
+  "keywords": [
+    "手稿家谱",
+    "共同讹误",
+    "跨支借抄",
+    "证据推理",
+    "校勘",
+    "有向图"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "run": "python -m http.server 8011 --bind 127.0.0.1",
+  "demo": "index.html",
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1",
+  "showcase": {
+    "outcome": "四卷各有 1、1、1、4 个可行谱系。最后一卷可选两棵树，凭来源位点和交接签区分它们。",
+    "evidence": "evidence/v3-receipts.json",
+    "preview": "evidence/v3-desktop-inquiry.webp",
+    "limit": "原创有限语料，尚无真人定时可用性研究。",
+    "exploratory": false,
+    "demand_supported": false
+  }
+}

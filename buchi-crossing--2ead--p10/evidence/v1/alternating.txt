@@ -1,0 +1,9 @@
+NONEMPTY   "b" "a" · ("b" "a")^ω
+Verified common infinite word. * marks an accepting state.
+phase	step	symbol	left	right
+prefix	0	·	"start"	"start"
+prefix	1	"b"	"wait"	"seen-b"*
+prefix	2	"a"	"seen-a"*	"wait"
+loop 1	0	·	"seen-a"*	"wait"
+loop 1	1	"b"	"wait"	"seen-b"*
+loop 1	2	"a"	"seen-a"*	"wait"

@@ -1,0 +1,95 @@
+{
+  "shift": 1,
+  "station": "谷仓",
+  "route": [
+    "松岭",
+    "谷仓",
+    "海港"
+  ],
+  "operations": [
+    [
+      0,
+      "pick",
+      "SL 4102",
+      "松岭编组线",
+      "面粉袋",
+      1
+    ],
+    [
+      0,
+      "pick",
+      "CP 8027",
+      "松岭编组线",
+      "钢轨",
+      4
+    ],
+    [
+      1,
+      "drop",
+      "SL 4102",
+      "谷仓装卸台",
+      "面粉袋",
+      1
+    ]
+  ],
+  "source": "snapshot",
+  "line": "松港支线",
+  "train": "LG-17",
+  "cars": [
+    {
+      "id": "SL 4102",
+      "track": "谷仓装卸台",
+      "station": "谷仓",
+      "face": 2,
+      "target": "海港码头",
+      "cargo": "种粮",
+      "length": 40,
+      "ready": 3
+    },
+    {
+      "id": "CP 8027",
+      "track": null,
+      "station": "谷仓",
+      "face": 4,
+      "target": "海港码头",
+      "cargo": "钢轨",
+      "length": 42,
+      "ready": 1
+    },
+    {
+      "id": "MG 1940",
+      "track": "松岭编组线",
+      "station": "松岭",
+      "face": 1,
+      "target": "谷仓料斗线",
+      "cargo": "石料",
+      "length": 47,
+      "ready": 1
+    },
+    {
+      "id": "NH 706",
+      "track": "松岭编组线",
+      "station": "松岭",
+      "face": 1,
+      "target": "海港码头",
+      "cargo": "油料",
+      "length": 39,
+      "ready": 1
+    },
+    {
+      "id": "GT 522",
+      "track": "松岭编组线",
+      "station": "松岭",
+      "face": 1,
+      "target": "海港码头",
+      "cargo": "纸卷",
+      "length": 40,
+      "ready": 1
+    }
+  ],
+  "consist": {
+    "count": 1,
+    "length": 42
+  },
+  "number": "HJ-0001-F232057E18E3"
+}

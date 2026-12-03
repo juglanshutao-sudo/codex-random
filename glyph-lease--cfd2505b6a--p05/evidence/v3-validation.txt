@@ -1,0 +1,16 @@
+12 帧通过逐格重放。LOAD 10，逐帧重载 96，驻留命中 86，CELL 63（其中撤回旧引用 3）。
+通过：12 帧 / 384 格 / 3980 ms，零可见槽覆写。
+错误：第 2 帧需要 9 种不同点阵，只有 8 槽。名称@行,列（从 1 起）：light@1,1 = docklight@1,16；sun@1,9；port@2,1/2,16；ramp@2,2；crest@2,3/2,5/2,7/2,11/2,13；wake@2,4/2,6/2,8/2,12/2,14；cabin@2,9；bow@2,10；buoy@2,15
+错误：发现 2 次可见槽覆写；第一次 {'pc': 26, 'slot': 0, 'cells': [(0, 0), (0, 15)]}
+长驻留 GIF：11 个稳定画面，共 720890 ms；20×4 跨行字模逐格通过。
+定向检查通过。固定种子 44780：128 个随机场景，1536 帧，36864 个单元逐一还原。
+g++ (Debian 14.2.0-19) 14.2.0
+通过：3 帧 / 240 格 / 1320 ms，零可见槽覆写。
+本地 API 桩：两次播放各 273 个总线/停留事件，逐条等于 JSON；写入 40 个不同 DDRAM 地址，逐帧码位/点阵/驻留全部一致。
+官方 LiquidCrystal 1.0.7 四位 GPIO：两次播放各 273 个总线/停留事件，逐条等于 JSON；写入 40 个不同 DDRAM 地址，逐帧码位/点阵/驻留全部一致。
+四行两端：00–13 / 40–53 / 14–27 / 54–67；停留 190、460、670 ms。
+每个 CGRAM 行字节写入时均无旧引用；脏屏起播及原地再次播放均通过。
+arduino-cli  Version: 1.2.2 Commit: c11b9dd5 Date: 2025-04-22T13:51:01Z
+Sketch uses 3896 bytes (12%) of program storage space. Maximum is 32256 bytes.
+Global variables use 117 bytes (5%) of dynamic memory, leaving 1931 bytes for local variables. Maximum is 2048 bytes.
+3922c593edd70e84c27b9936e7bf8d26707818d66d89d166b9966fc3d35491ed  HarborPanel.ino.hex

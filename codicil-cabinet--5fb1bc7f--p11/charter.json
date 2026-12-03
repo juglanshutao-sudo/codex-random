@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "4.1",
+  "batch_id": "20261202-5fb1bc7f",
+  "project_id": "20261202-5fb1bc7f-P11",
+  "slot": "P11",
+  "name": "Codicil Cabinet",
+  "category": "B",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-5fb1bc7f/P11/1",
+  "transaction_id": "371cdc6f-6d90-4369-a3b2-da56e4fb1713",
+  "claim_sequence": 1512,
+  "based_on_coordination_commit": "13f2c35241b015b4e12a1b6788cc6da8a72c988e",
+  "purpose": "推理谜题玩家",
+  "main_user_action": "查看物证再锁定遗嘱修订序列和分配结果",
+  "core_mechanism": "候选遗嘱的逐步分物语义与证物排除，线索预算和终局回放",
+  "inputs_outputs": "案件与调查动作→分物、推理轨迹和输赢",
+  "distinct_from_related_projects": [
+    "与分配优化不同，玩家通过查证可执行修订推断实际遗产"
+  ],
+  "project_path": "codicil-cabinet--5fb1bc7f--p11",
+  "work_branch": "lab/20261202-5fb1bc7f",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:44:55.933785+00:00"
+}

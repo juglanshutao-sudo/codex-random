@@ -1,0 +1,96 @@
+{
+  "operation": "revert",
+  "precision": 9,
+  "guaranteed_precision": 9,
+  "steps": [
+    {
+      "degree": 1,
+      "known": "0",
+      "linear": "1",
+      "target": "1",
+      "coefficient": "1"
+    },
+    {
+      "degree": 2,
+      "known": "-1",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "1"
+    },
+    {
+      "degree": 3,
+      "known": "-2",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "2"
+    },
+    {
+      "degree": 4,
+      "known": "-5",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "5"
+    },
+    {
+      "degree": 5,
+      "known": "-14",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "14"
+    },
+    {
+      "degree": 6,
+      "known": "-42",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "42"
+    },
+    {
+      "degree": 7,
+      "known": "-132",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "132"
+    },
+    {
+      "degree": 8,
+      "known": "-429",
+      "linear": "1",
+      "target": "0",
+      "coefficient": "429"
+    }
+  ],
+  "f_of_g": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "g_of_f": [
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "coefficients": [
+    "0",
+    "1",
+    "1",
+    "2",
+    "5",
+    "14",
+    "42",
+    "132",
+    "429"
+  ]
+}

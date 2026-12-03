@@ -1,0 +1,55 @@
+{
+  "decoded_files": 9,
+  "sample_rate": 24000,
+  "samples": 1525632,
+  "duration_s": 63.568,
+  "attacks": 306,
+  "peak": 17073,
+  "pcm_sha256": "a47fe4862b98c2603cf0f8db385cfefd5b8ca45b335fd5201bf163dbcd3c61b6",
+  "residual_peak": 0,
+  "rerender_identical": true,
+  "invalid_slot_rejected": true,
+  "overwrite_rejected": true,
+  "measured": [
+    {
+      "speed": "fast",
+      "gap": 2,
+      "measured_hz": [
+        220,
+        247
+      ],
+      "cycles": 16,
+      "active_B_rms_dbfs": -15.6958
+    },
+    {
+      "speed": "fast",
+      "gap": 12,
+      "measured_hz": [
+        220,
+        440
+      ],
+      "cycles": 16,
+      "active_B_rms_dbfs": -15.6961
+    },
+    {
+      "speed": "slow",
+      "gap": 2,
+      "measured_hz": [
+        220,
+        247
+      ],
+      "cycles": 12,
+      "active_B_rms_dbfs": -15.6958
+    },
+    {
+      "speed": "slow",
+      "gap": 12,
+      "measured_hz": [
+        220,
+        440
+      ],
+      "cycles": 12,
+      "active_B_rms_dbfs": -15.6961
+    }
+  ]
+}

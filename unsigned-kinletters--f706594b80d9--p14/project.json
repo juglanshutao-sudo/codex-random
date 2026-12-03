@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P14",
+  "title": "没有署名的家书",
+  "category": "B",
+  "core_mechanism": "有限回邮辨出三套称谓规则，在新家系给不同旧物投递。末章两封信的收件人彼此有称谓，三条字迹共同约束一对有序收件人。",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 -B play.py",
+  "demo": "editions/letters.pdf",
+  "review": "reviews/README.md",
+  "validated_source_commit": "1663796c47561662c274a764ee48b56d27a6dd1c",
+  "independent_review": {
+    "frozen_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36",
+    "reviewers": [
+      {
+        "reviewer": "/root/design",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
+}

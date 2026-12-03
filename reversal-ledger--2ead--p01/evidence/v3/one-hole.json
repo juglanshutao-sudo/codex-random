@@ -1,0 +1,211 @@
+{
+  "nonnegative_envelope": {
+    "status": "bounded",
+    "point": [
+      1,
+      2
+    ],
+    "tail_interval": [
+      0,
+      0
+    ]
+  },
+  "grid": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "saturation": 2,
+  "observations": [
+    [
+      0,
+      0,
+      -2
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      0,
+      3,
+      2
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      3,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      3,
+      2
+    ]
+  ],
+  "cells": [
+    {
+      "lo": 0,
+      "hi": 1,
+      "estimate": 2,
+      "truth": 2,
+      "error": 0,
+      "needs": [],
+      "nonnegative_range": [
+        2,
+        2
+      ]
+    },
+    {
+      "lo": 0,
+      "hi": 2,
+      "estimate": null,
+      "truth": 0,
+      "error": null,
+      "needs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "nonnegative_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "lo": 0,
+      "hi": 3,
+      "estimate": null,
+      "truth": 0,
+      "error": null,
+      "needs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "nonnegative_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "lo": 1,
+      "hi": 2,
+      "estimate": null,
+      "truth": 0,
+      "error": null,
+      "needs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "nonnegative_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "lo": 1,
+      "hi": 3,
+      "estimate": null,
+      "truth": 0,
+      "error": null,
+      "needs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "nonnegative_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "lo": 2,
+      "hi": 3,
+      "estimate": 0,
+      "truth": 0,
+      "error": 0,
+      "needs": [],
+      "nonnegative_range": [
+        0,
+        0
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "path": "review-case",
+      "step": 0,
+      "field": 1,
+      "truth": 2,
+      "predicted": 2,
+      "baseline": 2,
+      "error": 0,
+      "baseline_error": 0,
+      "needs": [],
+      "nonnegative_range": [
+        2,
+        2
+      ]
+    },
+    {
+      "path": "review-case",
+      "step": 1,
+      "field": 2,
+      "truth": 2,
+      "predicted": null,
+      "baseline": 2,
+      "error": null,
+      "baseline_error": 0,
+      "needs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "nonnegative_range": [
+        2,
+        2
+      ]
+    }
+  ],
+  "metrics": {
+    "known_cells": 2,
+    "total_cells": 6,
+    "known_weight_l1": 0,
+    "full_weight_l1": null,
+    "known_negative_mass": 0,
+    "full_negative_mass": null,
+    "predicted_steps": 1,
+    "total_steps": 2,
+    "paired_steps": 1,
+    "paired_max_error": 0,
+    "paired_baseline_max_error": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P04",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P04",
+  "title": "岔口长链",
+  "category": "F",
+  "owner": "/root/p04",
+  "core_mechanism": "无立即回退的盲采与按自由邻居增长、连乘分支数的 Rosenbluth 估计比较方差",
+  "purpose": "统计物理学习者估计自回避格路条数并检查何时值得改用生长抽样",
+  "inputs_outputs": "链长、种子、尝试预算 → 计数误差、方差、陷死率",
+  "summary": "从抽样记录复算格路计数、方差与每次尝试的工作量。",
+  "path": "branching-walk--e013--p04",
+  "keywords": [
+    "branching-walk",
+    "F"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B cost_audit.py evidence/v3",
+  "demo": "evidence/v3/cost-report.md",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P04/README.md",
+  "verified_revision": "9b968fb177501f71ec115fa29b292eff0a0fe140",
+  "research": true,
+  "documented_demand": false
+}

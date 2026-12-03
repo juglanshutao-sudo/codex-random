@@ -1,0 +1,74 @@
+$ python3 -B tempo.py families examples/twin-feedback.json
+Period 4; 2 critical families
+  Nodes: infeed, sensor
+  Critical edges: ack, sample-A, sample-B
+  Nodes: press
+  Critical edges: fixture
+Tight edges between components: enable, send
+
+$ python3 -B tempo.py budget examples/inspection-cell.json stroke
+Baseline period 13/2; changing only stroke
+Allowable increase: 5/2; absolute limit: 21/2
+Last safe integer: 10
+Threshold witness cycle: stroke -> unload -> interlock
+At weight 11 this cycle averages 20/3 time units / step
+VERIFIED edge=stroke limit=21/2 first_breach=11 witness_mean=20/3
+
+$ python3 -B proof.py examples/inspection-cell.json examples/stroke.budget.json
+VERIFIED edge=stroke limit=21/2 first_breach=11 witness_mean=20/3
+
+$ python3 -B tempo.py compare examples/inspection-cell.json stroke 10
+BASELINE  stroke = 8
+Period      13/2 time units / step
+Lower bound 13 time units over 2 steps
+  feed --[acquire, +9]--> camera
+  camera --[camera-ready, +4]--> feed
+Upper bound  node potentials (scaled by denominator)
+  feed: 0
+  camera: 5
+  press: 3
+  release: 0
+VERIFIED mean=13/2 cycle_weight=13 steps=2 inequalities=6
+
+EDIT      stroke = 10
+Period      13/2 time units / step
+Lower bound 13 time units over 2 steps
+  feed --[acquire, +9]--> camera
+  camera --[camera-ready, +4]--> feed
+Upper bound  node potentials (scaled by denominator)
+  feed: 0
+  camera: 5
+  press: 7
+  release: 4
+VERIFIED mean=13/2 cycle_weight=13 steps=2 inequalities=6
+
+Period change: 0 time units / step
+
+$ python3 -B tempo.py compare examples/inspection-cell.json stroke 11
+BASELINE  stroke = 8
+Period      13/2 time units / step
+Lower bound 13 time units over 2 steps
+  feed --[acquire, +9]--> camera
+  camera --[camera-ready, +4]--> feed
+Upper bound  node potentials (scaled by denominator)
+  feed: 0
+  camera: 5
+  press: 3
+  release: 0
+VERIFIED mean=13/2 cycle_weight=13 steps=2 inequalities=6
+
+EDIT      stroke = 11
+Period      20/3 time units / step
+Lower bound 20 time units over 3 steps
+  feed --[stroke, +11]--> press
+  press --[unload, +5]--> release
+  release --[interlock, +4]--> feed
+Upper bound  node potentials (scaled by denominator)
+  feed: 0
+  camera: 7
+  press: 13
+  release: 8
+VERIFIED mean=20/3 cycle_weight=20 steps=3 inequalities=6
+
+Period change: 1/6 time units / step
+

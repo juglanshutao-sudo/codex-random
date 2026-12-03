@@ -1,0 +1,18 @@
+normal {'cfg': '6a0bb6cae657cc6791f81c5260199a37e3a93a280f76510dcc73bf07ba936b52', 'dat': 'ca4f850bb8020842fc0524c29e1095c33b52775fbb5b3c743c80d330ea4f8299', 'waveform.csv': 'd36e773e319f288a4ad5994795f4ff0d789337b29cc16791e77def9baa1ece1a'}
+exceptions []
+edited {'cfg': '6a0bb6cae657cc6791f81c5260199a37e3a93a280f76510dcc73bf07ba936b52', 'dat': '90d1c0f34c63a60dd90807efb3b50d5950b7de238151cfaa0f92aba3fbbcad2c', 'waveform.csv': 'a7e694389c098bbf0c7e9457fc0c22bacf360119486775a58901c1590afb9f8e'}
+exceptions [{'sample': 4, 'channel': 'A1', 'raw': 40000, 'quality': 'above_max'}]
+identical files and original inputs
+Verified | Yunhe Lab | nominal | 1 samples | 1 observed edges | 0 flagged analog values
+#4  1/4 ms  A1/IA=6 A [32, ok]  A2/VA=0.9 kV [20, ok]  D1/Trip=1  D2/52a=1
+  #4 Trip 0 → 1  (-1/4, 1/4] ms | exit 0
+unrelated DAT compared to source digest
+Trigger Folio: dat SHA-256 mismatch | exit 2
+CSV from the other export
+Trigger Folio: waveform.csv SHA-256 mismatch | exit 2
+single-bit change to original waveform.csv
+Trigger Folio: waveform.csv SHA-256 mismatch | exit 2
+restored original CSV, no local source pair
+Verified | Yunhe Lab | nominal | 1 samples | 1 observed edges | 0 flagged analog values
+#4  1/4 ms  A1/IA=6 A [32, ok]  A2/VA=0.9 kV [20, ok]  D1/Trip=1  D2/52a=1
+  #4 Trip 0 → 1  (-1/4, 1/4] ms | exit 0

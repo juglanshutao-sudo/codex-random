@@ -1,0 +1,66 @@
++ python3 -B ledger.py run --out reproduction
+Exact-score gains (nats/match); positive favors Dixon-Coles.
+regime     baseline NLL    fitted NLL      gain      paired 95% CI        exact E[gain]
+stable        2.882853      2.875274 +0.007579 [+0.006528, +0.008629] +0.007554
+null          2.884115      2.884376 -0.000261 [-0.000646, +0.000124] -0.000249
+reversal      2.881631      2.906597 -0.024966 [-0.027291, -0.022641] -0.023571
+
+Stable history: expected gain when future dependence weakens
+train      break-even rho      gain at -0.16     constrained fits / 40
+   80           -0.159539          +0.000055                  1
+  320           -0.095564          +0.006731                  0
+  960           -0.086611          +0.007301                  0
+ 2400           -0.081139          +0.007554                  0
+
+Registered gates: stable_gain=pass, rho_recovery=pass, null_expectation=pass, reversal_loss=pass, mass_and_marginals=pass
++ python3 -B ledger.py boundary
++ python3 -B ledger.py transfer --train 2400 -0.16 -0.10 -0.081139 0 0.16
++ cmp transfer-new.csv evidence/transfer-grid.csv
++ cmp boundary-new.csv evidence/boundary.csv
++ cat boundary-new.csv transfer-new.csv
+train,inset,mean_expected_gain_at_minus_016,fitted_boundary_count
+80,1e-14,-0.0006719566278349319,1
+80,1e-10,5.492112598305497e-05,1
+80,1e-06,0.0007817455087836565,1
+320,1e-14,0.006730558130238231,0
+320,1e-10,0.006730558130238231,0
+320,1e-06,0.006730558130238231,0
+960,1e-14,0.0073006107619847755,0
+960,1e-10,0.0073006107619847755,0
+960,1e-06,0.0073006107619847755,0
+2400,1e-14,0.007554162722592119,0
+2400,1e-10,0.007554162722592119,0
+2400,1e-06,0.007554162722592119,0
+train,future_rho,mean_expected_gain,mc_lo95,mc_hi95,training_histories_with_positive_expected_gain,histories
+2400,-0.16,0.007554162722592119,0.007482127796015249,0.007626197649168988,40,40
+2400,-0.1,0.0018066832457392364,0.0015197587777135689,0.002093607713764904,39,40
+2400,-0.081139,-3.69278094673655e-08,-0.0003790204760861719,0.0003789466204672372,22,40
+2400,0.0,-0.007772449215682234,-0.008553146856311948,-0.0069917515750525195,0,40
+2400,0.16,-0.023099061153956588,-0.02467681759104552,-0.021521304716867657,0,40
++ python3 -B -m unittest -v test_ledger
+test_analytic_diagonal_against_direct_pmf (test_ledger.LedgerTests.test_analytic_diagonal_against_direct_pmf) ... ok
+test_cli_rejects_invalid_replay (test_ledger.LedgerTests.test_cli_rejects_invalid_replay) ... ok
+test_fit_empty_and_one_sided (test_ledger.LedgerTests.test_fit_empty_and_one_sided) ... ok
+test_fit_recovers_population_truth (test_ledger.LedgerTests.test_fit_recovers_population_truth) ... ok
+test_null_and_mass_on_feasible_edges (test_ledger.LedgerTests.test_null_and_mass_on_feasible_edges) ... ok
+test_registered_run_export_and_refusal (test_ledger.LedgerTests.test_registered_run_export_and_refusal) ... ok
+test_two_phases_and_replay (test_ledger.LedgerTests.test_two_phases_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.810s
+
+OK
++ PYTHONPATH=.
++ python3 -B reviews/methods/v1_probe.py
+boundary -0.47619047619047616 0.2801120448179272 80-match fits near endpoints 1
+inset 1e-06 gain +0.00078175
+inset 1e-10 gain +0.00005492
+inset 1e-14 gain -0.00067196
+max fitted mass/row/column drift 8.326672684688674e-17
+
++ python3 -B reviews/methods/final_probe.py
+future=-0.16, independent mean=+0.0075541627, interval endpoint max difference=0, positive=40
+future=-0.1, independent mean=+0.0018066832, interval endpoint max difference=4.3e-19, positive=39
+future=-0.081139, independent mean=-0.0000000369, interval endpoint max difference=1.7e-18, positive=22
+future=0, independent mean=-0.0077724492, interval endpoint max difference=1.7e-18, positive=0
+future=0.16, independent mean=-0.0230990612, interval endpoint max difference=0, positive=0

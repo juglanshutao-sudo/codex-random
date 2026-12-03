@@ -1,0 +1,19 @@
+{
+  "title": "分耳织谱 · Ear Loom",
+  "category": "A",
+  "core_mechanism": "两条音高线逐拍路由至左右耳，切换监听并把逐耳听感连同条件保存",
+  "project_id": "20261202-2c70a828-P12",
+  "batch_id": "20261202-2c70a828",
+  "version": "V3",
+  "status": "已完成独立终验",
+  "run": "python -m http.server 8012 --bind 127.0.0.1",
+  "demo": "demo/meeting-points.json",
+  "keywords": [
+    "双耳听觉",
+    "声道路由",
+    "音阶错觉",
+    "主观听感",
+    "WAV"
+  ],
+  "review": "reviews/README.md"
+}

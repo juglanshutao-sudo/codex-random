@@ -1,0 +1,19 @@
+{
+  "generic": "native-quartet",
+  "parameters": [
+    {"name": "x", "classes": {"root-a": null, "a1": "root-a", "a2": "root-a"}},
+    {"name": "y", "classes": {"root-b": null, "b1": "root-b", "b2": "root-b"}}
+  ],
+  "order": ["x", "y"],
+  "args": ["a1", "b1"],
+  "methods": [
+    {"id": "outer", "group": "around", "on": ["a1", "b1"], "body": [{"record":"outer"},{"next":true},{"record":"outer-back"},{"wrap":["<",">"]}]},
+    {"id": "inner", "group": "around", "on": ["root-a", "root-b"], "body": [{"record":"inner"},{"next":true},{"record":"inner-back"},{"wrap":["[","]"]}]},
+    {"id": "before-a", "group": "before", "on": ["a1", "root-b"], "body": [{"record":"before-a"},{"value":"ignored-a"}]},
+    {"id": "before-b", "group": "before", "on": ["root-a", "b1"], "body": [{"record":"before-b"},{"value":"ignored-b"}]},
+    {"id": "primary-a", "group": "primary", "on": ["a1", "root-b"], "body": [{"record":"primary-a"},{"next":true},{"wrap":["A(",")"]}]},
+    {"id": "primary-b", "group": "primary", "on": ["root-a", "b1"], "body": [{"record":"primary-b"},{"value":"B"}]},
+    {"id": "after-a", "group": "after", "on": ["a1", "root-b"], "body": [{"record":"after-a"},{"value":"ignored-last-a"}]},
+    {"id": "after-b", "group": "after", "on": ["root-a", "b1"], "body": [{"record":"after-b"},{"value":"ignored-last-b"}]}
+  ]
+}

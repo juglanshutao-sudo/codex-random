@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P10",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P10",
+  "title": "四孔练习簿",
+  "category": "D",
+  "owner": "/root/p10",
+  "core_mechanism": "整曲移调约束、全半孔指法映射、节奏切分，提供遮去音名的练习稿和试听",
+  "purpose": "教师将含休止与连音的旋律转为可打印的四孔陶笛节拍练习卡",
+  "inputs_outputs": "有音域的旋律与指孔表 → 可重开源稿、节拍卡和示范音",
+  "summary": "将旋律配成可演奏的四孔指法、教师卡和节拍录音。",
+  "path": "pendant-phrasebook--e013--p10",
+  "keywords": [
+    "pendant-phrasebook",
+    "D"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B phrasebook.py practice demo/source.json class-drill --bar 3 --repeat 3 --tempo 72",
+  "demo": "practice-demo/focus.pdf",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P10/README.md",
+  "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+  "research": false,
+  "documented_demand": true
+}

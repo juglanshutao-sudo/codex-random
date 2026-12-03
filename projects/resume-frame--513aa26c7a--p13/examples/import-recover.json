@@ -1,0 +1,82 @@
+{
+  "handle": {
+    "body": {
+      "handle": {
+        "body": {
+          "add": [
+            {
+              "int": 10
+            },
+            {
+              "add": [
+                {
+                  "perform": [
+                    "malformed-field",
+                    {
+                      "int": 17
+                    }
+                  ]
+                },
+                {
+                  "perform": [
+                    "range-error",
+                    {
+                      "int": 81
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "return": [
+          "total",
+          {
+            "add": [
+              {
+                "var": "total"
+              },
+              {
+                "int": 1
+              }
+            ]
+          }
+        ],
+        "ops": {
+          "malformed-field": [
+            "column",
+            "repair",
+            {
+              "resume": [
+                "repair",
+                {
+                  "int": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "return": [
+      "v",
+      {
+        "var": "v"
+      }
+    ],
+    "ops": {
+      "range-error": [
+        "column",
+        "policy",
+        {
+          "resume": [
+            "policy",
+            {
+              "int": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

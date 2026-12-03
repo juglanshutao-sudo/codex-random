@@ -1,0 +1,23 @@
+{
+  "title": "余地棋室 · Chamber Arrows",
+  "category": "B",
+  "core_mechanism": "八方向滑后射箭永久封格，八连通分量呈现地形割裂，原创残局由独立穷举校验的胜负证书支撑逐手复盘。",
+  "project_id": "20261202-48b7b984-P09",
+  "batch_id": "20261202-48b7b984",
+  "version": "V3",
+  "status": "研发通过独立复验",
+  "run": "python3 -m http.server 18809 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "Amazons",
+    "亚马逊棋",
+    "滑后射墙",
+    "八连通分量",
+    "残局证书",
+    "浏览器游戏",
+    "候选着比较",
+    "条件胜负证书"
+  ],
+  "verified_commit": "8ebc428e45bcc229a00dde3631634c31b61f950e"
+}

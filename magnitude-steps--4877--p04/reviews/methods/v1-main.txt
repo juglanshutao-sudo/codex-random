@@ -1,0 +1,30 @@
+220 catalog events  |  bin width 0.01
+First center   Events  Geometric   Naive    Half-bin   95% geometric LR interval
+           2      220    0.3732   0.3748      0.3732   [0.3260, 0.4247]
+         2.2      220    0.4506   0.4530      0.4506   [0.3937, 0.5128]
+         2.4      217    0.5597   0.5633      0.5597   [0.4885, 0.6375]
+complete 0.1 0 median b 1.0011 coverage 0.954
+complete 0.2 0 median b 1.001 coverage 0.959
+complete 0.5 0 median b 1.0 coverage 0.9455
+thinned 0.2 0 median b 0.6903 coverage 0
+thinned 0.2 1 median b 0.8624 coverage 0.42
+thinned 0.2 2 median b 1.0013 coverage 0.949
+PASS coarse_naive_over_1.50
+PASS coarse_half_under_0.95
+PASS coarse_geometric_median_within_0.025
+PASS coarse_lr_coverage_in_band
+PASS thinned_low_cut_under_0.85
+PASS thinned_high_cut_within_0.04
+PASS higher_cut_loses_events
+PASS higher_cut_widens_interval
+test_actual_command_with_real_catalog (test_magnitude.InferenceTests.test_actual_command_with_real_catalog) ... ok
+test_aggregate_evidence (test_magnitude.InferenceTests.test_aggregate_evidence) ... ok
+test_bad_inputs (test_magnitude.InferenceTests.test_bad_inputs) ... ok
+test_boundary_mle (test_magnitude.InferenceTests.test_boundary_mle) ... ok
+test_counts_and_cut_rebasing (test_magnitude.InferenceTests.test_counts_and_cut_rebasing) ... ok
+test_rank_likelihood_and_profile (test_magnitude.InferenceTests.test_rank_likelihood_and_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.058s
+
+OK

@@ -1,0 +1,213 @@
+{
+  "schema": "author-year-lens/1",
+  "kind": "analysis",
+  "style": "editor",
+  "rows": [
+    {
+      "id": "a",
+      "initial": "Lee et al. 2020",
+      "final": "Lee, Roy, Jan van Meer 2020",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Lee",
+            "given": "Hong"
+          },
+          {
+            "family": "Roy",
+            "given": "Jim"
+          },
+          {
+            "family": "Meer",
+            "given": "Jan",
+            "dropping-particle": "van"
+          }
+        ],
+        "year": 2020,
+        "title": "a"
+      }
+    },
+    {
+      "id": "c",
+      "initial": "Lee et al. 2020",
+      "final": "Lee, Roy, Judy Meer, et al. 2020",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Lee",
+            "given": "Hong"
+          },
+          {
+            "family": "Roy",
+            "given": "Jim"
+          },
+          {
+            "family": "Meer",
+            "given": "Judy"
+          },
+          {
+            "family": "Park",
+            "given": "Mina"
+          }
+        ],
+        "year": 2020,
+        "title": "c"
+      }
+    }
+  ],
+  "collisions": [
+    {
+      "label": "Lee et al. 2020",
+      "ids": [
+        "a",
+        "c"
+      ]
+    }
+  ],
+  "remaining_collisions": [],
+  "rounds": [
+    {
+      "round": 1,
+      "operation": "add-author",
+      "fields": [
+        "author[1]"
+      ],
+      "before": [
+        {
+          "label": "Lee et al. 2020",
+          "ids": [
+            "a",
+            "c"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Lee, Roy, et al. 2020",
+          "ids": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "operation": "add-author",
+      "fields": [
+        "author[2]"
+      ],
+      "before": [
+        {
+          "label": "Lee, Roy, et al. 2020",
+          "ids": [
+            "a",
+            "c"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Lee, Roy, Meer 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Lee, Roy, Meer, et al. 2020",
+          "ids": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "operation": "given-initials",
+      "fields": [
+        "author[2].given",
+        "author[2].family",
+        "author[2].literal",
+        "author[2].dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "Lee, Roy, Meer 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Lee, Roy, Meer, et al. 2020",
+          "ids": [
+            "c"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Lee, Roy, J. Meer, et al. 2020",
+          "ids": [
+            "c"
+          ]
+        },
+        {
+          "label": "Lee, Roy, J. van Meer 2020",
+          "ids": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "operation": "given-full",
+      "fields": [
+        "author[2].given",
+        "author[2].family",
+        "author[2].literal",
+        "author[2].dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "Lee, Roy, J. Meer, et al. 2020",
+          "ids": [
+            "c"
+          ]
+        },
+        {
+          "label": "Lee, Roy, J. van Meer 2020",
+          "ids": [
+            "a"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Lee, Roy, Jan van Meer 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Lee, Roy, Judy Meer, et al. 2020",
+          "ids": [
+            "c"
+          ]
+        }
+      ]
+    }
+  ],
+  "bibliography_order": [
+    "a",
+    "c"
+  ],
+  "processor": {
+    "engine": "Pandoc citeproc",
+    "version": "pandoc 3.1.11.1",
+    "trace": "field-projection",
+    "style_sha256": "e153c0bb6606d849dda0d21d6a9d002d684c79c85cdc87f41a093d52ece4a886"
+  }
+}

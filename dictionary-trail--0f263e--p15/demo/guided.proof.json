@@ -1,0 +1,25 @@
+{
+  "format": "dictionary-trail/1",
+  "policy": "guided",
+  "choices": {
+    "root": "samePair"
+  },
+  "limits": {
+    "depth": 24,
+    "nodes": 512
+  },
+  "tree": {
+    "path": "root",
+    "goal": "Render(Pair(Int,Int))",
+    "matches": [
+      "leftInt",
+      "samePair"
+    ],
+    "instance": "samePair",
+    "bindings": {
+      "?a": "Int"
+    },
+    "children": [],
+    "status": "proved"
+  }
+}

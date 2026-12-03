@@ -1,0 +1,64 @@
+{
+  "roots": [
+    "httpx",
+    "httpcore"
+  ],
+  "rules": [
+    {
+      "id": "httpx/anyio",
+      "if": [
+        "httpx"
+      ],
+      "then": "anyio"
+    },
+    {
+      "id": "httpx/certifi",
+      "if": [
+        "httpx"
+      ],
+      "then": "certifi"
+    },
+    {
+      "id": "httpx/httpcore",
+      "if": [
+        "httpx"
+      ],
+      "then": "httpcore"
+    },
+    {
+      "id": "httpx/idna",
+      "if": [
+        "httpx"
+      ],
+      "then": "idna"
+    },
+    {
+      "id": "httpcore/certifi",
+      "if": [
+        "httpcore"
+      ],
+      "then": "certifi"
+    },
+    {
+      "id": "httpcore/h11",
+      "if": [
+        "httpcore"
+      ],
+      "then": "h11"
+    }
+  ],
+  "events": [
+    [
+      "withdraw",
+      "httpx"
+    ],
+    [
+      "withdraw",
+      "httpcore"
+    ],
+    [
+      "add",
+      "httpx"
+    ]
+  ]
+}

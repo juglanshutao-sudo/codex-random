@@ -1,0 +1,22 @@
+{
+  "servers": 12,
+  "load": 0.8,
+  "batches": [
+    1,
+    8
+  ],
+  "periods": [
+    "0.0",
+    "0.5",
+    "2.0",
+    "8.0",
+    "32.0"
+  ],
+  "warmup": "100.0",
+  "horizon": "400.0",
+  "first_seed": 6300,
+  "reps": 16,
+  "bootstrap_seed": 72031,
+  "resamples": 4000,
+  "time_ticks_per_unit": 1000000
+}

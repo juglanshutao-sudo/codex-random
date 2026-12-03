@@ -1,0 +1,10 @@
+counterflow layouts 2520 traces 5040 train/holdout waits [[308, 52, 52], [52, 308, 308]] ties 21 range [308, 308]
+fork layouts 5040 traces 10080 train/holdout waits [[150, 86, 70], [150, 134, 70]] ties 274 range [70, 70]
+full layouts 5040 traces 10080 train/holdout waits [[86, 70, 54], [84, 100, 36]] ties 2 range [36, 36]
+balanced layouts 6 traces 12 train/holdout waits [[6, 6, 6], [46, 46, 46]] ties 6 range [14, 46]
+boundary / phase checks 2885
+raw evidence, ties, CLI failure/recovery and exported CSV/JSON: passed
+all layouts [B slot, C slot, train wait, holdout wait] [(1, 2, 6, 46), (1, 3, 6, 46), (2, 1, 6, 14), (2, 3, 6, 46), (3, 1, 6, 14), (3, 2, 6, 14)]
+training optimum 6 tie count 6 range on holdout 14 46
+lexicographic selected layout {'A': 0, 'B': 1, 'C': 2} holdout wait 46
+drum.py tie count, optimum, range, and selected wait all matched

@@ -1,0 +1,17 @@
+https://annotations.allmaps.org/maps/1bfb1eb4198e7240  |  6/6 usable holdouts
+RMSE (m)  all controls 5.211  |  held out 31.397
+point    image x,y (px)         fit m      held m    training hull     status
+    3    10202.00,2743.00      1.879      72.534    outside           ok
+    4    10840.00,12239.00     5.161      17.223    outside           ok
+    2     3626.00,2403.00      3.799      12.954    outside           ok
+    6     8833.00,8026.00      8.697      11.036    inside            ok
+    5     6817.00,5667.00      5.958       7.485    inside            ok
+    1     7279.00,6817.00      2.676       3.358    inside            ok
+Neighborhood radius 2800 px  |  6/6 usable anchors
+point     held m    training hull     withheld point IDs    status
+    3     72.534    outside           3                     ok
+    4     17.223    outside           4                     ok
+    2     12.954    outside           2                     ok
+    6     10.840    inside            1 6                   ok
+    5      7.265    inside            1 5                   ok
+    1      1.608    inside            1 5 6                 ok

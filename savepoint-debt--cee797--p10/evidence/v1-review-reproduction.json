@@ -1,0 +1,33 @@
+{
+  "input": {
+    "operations": [
+      {
+        "op": "savepoint",
+        "name": "stage"
+      },
+      {
+        "op": "savepoint",
+        "name": "edit"
+      }
+    ]
+  },
+  "last_step_observed_before_injection": {
+    "savepoints": [
+      "stage",
+      "edit"
+    ],
+    "transaction_origin": "savepoint",
+    "can_continue_in_transaction": true
+  },
+  "injected": {
+    "savepoints": [
+      "bogus"
+    ],
+    "transaction_origin": "begin",
+    "can_continue_in_transaction": false
+  },
+  "sqlite_version": "3.53.1",
+  "differences": [],
+  "coverage": null,
+  "probes": []
+}

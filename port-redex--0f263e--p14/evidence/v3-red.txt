@@ -1,0 +1,46 @@
+test_decode_partial_then_completed_boundary_and_explain_refusal (test_inspect.InspectTests.test_decode_partial_then_completed_boundary_and_explain_refusal) ... FAIL
+test_prefix_checks_later_tamper_and_legacy_text (test_inspect.InspectTests.test_prefix_checks_later_tamper_and_legacy_text) ... FAIL
+test_seam_paths_and_circle_two_parallel_legs (test_inspect.InspectTests.test_seam_paths_and_circle_two_parallel_legs) ... FAIL
+
+======================================================================
+FAIL: test_decode_partial_then_completed_boundary_and_explain_refusal (test_inspect.InspectTests.test_decode_partial_then_completed_boundary_and_explain_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_inspect.py", line 50, in test_decode_partial_then_completed_boundary_and_explain_refusal
+    view = self.result(self.inspect(problem(),"--at",str(i)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_inspect.py", line 22, in result
+    self.assertEqual(raw.returncode,0,raw.stderr)
+AssertionError: 2 != 0 : usage: port_redex.py [-h] [--strategy {left,right}] [--steps STEPS]
+                     [--nodes NODES]
+                     input
+port_redex.py: error: unrecognized arguments: /tmp/tmpx8ot8h0i/saved.json --at 0
+
+
+======================================================================
+FAIL: test_prefix_checks_later_tamper_and_legacy_text (test_inspect.InspectTests.test_prefix_checks_later_tamper_and_legacy_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_inspect.py", line 73, in test_prefix_checks_later_tamper_and_legacy_text
+    self.assertIn("step 5",r.stderr)
+AssertionError: 'step 5' not found in 'usage: port_redex.py [-h] [--strategy {left,right}] [--steps STEPS]\n                     [--nodes NODES]\n                     input\nport_redex.py: error: unrecognized arguments: /tmp/tmp_8k7e65x/x.json --at 0 --text\n'
+
+======================================================================
+FAIL: test_seam_paths_and_circle_two_parallel_legs (test_inspect.InspectTests.test_seam_paths_and_circle_two_parallel_legs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_inspect.py", line 26, in test_seam_paths_and_circle_two_parallel_legs
+    view = self.result(self.inspect(seam(),"--at","0","--port","@u"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_inspect.py", line 22, in result
+    self.assertEqual(raw.returncode,0,raw.stderr)
+AssertionError: 2 != 0 : usage: port_redex.py [-h] [--strategy {left,right}] [--steps STEPS]
+                     [--nodes NODES]
+                     input
+port_redex.py: error: unrecognized arguments: /tmp/tmpan9mq6r2/saved.json --at 0 --port @u
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.309s
+
+FAILED (failures=3)

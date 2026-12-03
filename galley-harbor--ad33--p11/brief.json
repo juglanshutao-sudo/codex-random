@@ -1,0 +1,68 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P11",
+    "slot": "P11",
+    "owner": "/root/p11",
+    "name": "潮汐从灶台来",
+    "category": "A",
+    "claim_event_id": "ad33-claim-de2e23798-P11",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1279,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "潮汐从灶台来 · 让同一套自制拟音通过位置与前后关系分别描绘厨房与海港，重组左右声道可切换叙事",
+    "main_user_action": "声源和原创时间谱，运行并检查可播放立体声及声部分解",
+    "core_mechanism": "让同一套自制拟音通过位置与前后关系分别描绘厨房与海港，重组左右声道可切换叙事",
+    "inputs_outputs": "声源和原创时间谱→可播放立体声及声部分解",
+    "distinct_from_related_projects": [
+      "after-backspace 由键击递归再录，本作用可辨认同声异义及空间声场"
+    ],
+    "project_path": "galley-harbor--ad33--p11",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.002054+00:00"
+  },
+  "research": {
+    "title": "潮汐从灶台来",
+    "slug": "harbour-in-a-saucepan",
+    "medium": "原创双声道拟音广播剧，离线可渲染",
+    "experience": "先听左声道，以为码头工人在收缆。拨到右边，同一声摩擦变成家人拉开蒸笼。最后两只碗碰在一起的轻响同时回应船靠岸和饭上桌。",
+    "mechanism": "给同一套原创拟音编排两份空间声景，六个锚点共用完全相同的干声音频和起点。锅盖、湿布、木勺在左侧被港口远景解释，在右侧被近场炊具解释。成品含左场、右场和立体声合演三个版本，并把共享声样的时间码列入演出谱。",
+    "input": "六个自录或离线合成的短音、两份原创声场脚本、六个共享同步点以及各自的环境声。",
+    "output": "约三分钟的三版 WAV、共享波形清单和可切换监听的本地播放器。",
+    "challenges": [
+      "远近声景必须明显到能区分空间，同时给共享锚点留出足够空隙，让听众在第二次监听时认出它。",
+      "两边合听时在人声和高瞬态间留空，检查相位与电平，照顾只能听单声道的听众。"
+    ],
+    "unknown": "没有图像与道具名称时，同一声音是否真的会被具体地听成两种动作。",
+    "test": "限一小时先做20秒样段，含两个相同干声锚点。让6人分组以相反顺序盲听左右版，在自由描述中至少4人分别指向水边作业与做饭，至少3人第二次认出一处相同声音。若失败，仅改锚点前后的环境声重试一次。",
+    "tech": "可用本地音频编辑器或 Python 生成原创摩擦、冲击和水声，固定 48 kHz PCM 时间线；按同一谱离线输出。用同波形指纹与起点校验共享声音，单声道版本独立输出。",
+    "value": "让听众亲耳听到环境如何改变对劳动动作的理解，同一顿饭和一艘回港的船由同一只手敲响。",
+    "nearest_note": "after-backspace 用键击多代再录，foley-room 已有两场独立拟音戏。本案规定两场六处锚点共用同一代原始声样及精确时间码，借空间上下文而发生可盲听验证的错听。",
+    "refs": [
+      {
+        "title": "Janet Cardiff · The Missing Voice (Case Study B)",
+        "url": "https://cardiffmiller.com/walks/the-missing-voice-case-study-b/",
+        "read": "作品把现场感、叙述声音和虚构侦探线索织在同一段听觉路线中。",
+        "borrow": "用场景里的细声引导听众推断所在地点。",
+        "gap": "两处虚构地点靠可直接比对的同源声样联系，在家即可完整听完。"
+      },
+      {
+        "title": "Warner Bros. Studio Tour London · The Art of Foley",
+        "url": "https://www.wbstudiotour.co.uk/schools/resource-hub/the-art-of-foley/",
+        "read": "工作坊以身边物件为片段补脚步、动作和特定事件声。",
+        "borrow": "把可辨动作分成摩擦、击打与步点来排演。",
+        "gap": "同一条录音同时服务两种事件，听众可在两版中核对。"
+      },
+      {
+        "title": "INA GRM · Étude aux chemins de fer 试听及创作分析",
+        "url": "https://sites.inagrm.com/parcours/co/Boucle_revelation_exploration.html",
+        "read": "资料用舍费尔的铁路声练习说明录得的声源如何在聆听中成为可操纵的声音对象。",
+        "borrow": "先按声样自身的起音和质地来配对动作。",
+        "gap": "用相同声样恢复两种不同的来源联想，重心在场景因果与角色行动。"
+      }
+    ],
+    "slot": "P11"
+  }
+}

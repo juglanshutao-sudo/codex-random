@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/lab-obs/kiku-stitch-globe--48b7b984--p11/tests/selection.py", line 21, in <module>
+    page.locator('#remove').click();selection('B',1)
+                                    ^^^^^^^^^^^^^^^^
+  File "/workspace/lab-obs/kiku-stitch-globe--48b7b984--p11/tests/selection.py", line 14, in selection
+    assert page.locator('#'+group.lower()).get_attribute('aria-pressed')=='true',page.locator('#rowLabel').inner_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 正在编辑 · 第 1 圈 · B 组

@@ -1,0 +1,218 @@
+{
+  "shared_edits": "31: 山脊线 [1,5], 溪谷线 [3]; 3 printed visits updated",
+  "reopened": "download -> reload -> open; exact project equality",
+  "fork": "导入失败 · 访问 10 含分岔、换图或未支持的指令",
+  "rejected_links": {
+    "缺属性": "导入失败 · 路线 White · 访问 6 的 next 缺少有效目标编号",
+    "空串": "导入失败 · 路线 White · 访问 6 的 next 缺少有效目标编号",
+    "空白": "导入失败 · 路线 White · 访问 6 的 next 缺少有效目标编号",
+    "未知访问": "导入失败 · 路线 White · 访问 6 指向不存在的访问 bad-id",
+    "自环": "导入失败 · 路线 White · 访问 6 指向已访问的 6（循环）"
+  },
+  "upstream_routes": {
+    "White": [
+      "start",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "finish"
+    ],
+    "Yellow": [
+      "start",
+      "38",
+      "32",
+      "39",
+      "40",
+      "34",
+      "41",
+      "37",
+      "finish"
+    ],
+    "Orange": [
+      "start",
+      "42",
+      "43",
+      "44",
+      "45",
+      "39",
+      "46",
+      "34",
+      "37",
+      "finish"
+    ],
+    "Green": [
+      "start",
+      "50",
+      "57",
+      "43",
+      "45",
+      "52",
+      "56",
+      "40",
+      "54",
+      "41",
+      "37",
+      "finish"
+    ],
+    "Red": [
+      "start",
+      "47",
+      "48",
+      "49",
+      "50",
+      "44",
+      "45",
+      "51",
+      "52",
+      "53",
+      "46",
+      "54",
+      "55",
+      "37",
+      "finish"
+    ]
+  },
+  "draft_proof": {
+    "reopened": "missing finish, retained seven visits; first two PDF pages marked",
+    "misplaced": "山脊线 草稿 · 2 项待核对\n\n31 › 起点 › 34 › 38 › 42 › 31 › 终点 › 47\n\n访问 2 的起点应在首位\n访问 7 的终点应在末位\n调整访问顺序"
+  },
+  "pdf": [
+    {
+      "width_mm": 209.89,
+      "height_mm": 297.01,
+      "words": "50 mm　·　打印比例 100%\n山脊线\n北岭森林定向日\n1∶10000 · IOF 2018 · 6 mm\n符号卡　1 / 1\nA\nB\nC\nD\nE\nF\nG\nH\n1\n31\n2\n34\n2.5\n3\n38\n4\n42\n5\n31"
+    },
+    {
+      "width_mm": 209.89,
+      "height_mm": 297.01,
+      "words": "50 mm　·　打印比例 100%\n山脊线\n北岭森林定向日\n1∶10000 · IOF 2018 · 6 mm\n文字卡　1 / 1\n序\n点号\n地物与旗标位置\n△\n洼地\n1\n31\n石群 · 西北侧\n2\n34\n巨石 · 2."
+    },
+    {
+      "width_mm": 209.89,
+      "height_mm": 297.01,
+      "words": "50 mm　·　打印比例 100%\n溪谷线\n北岭森林定向日\n1∶7500 · IOF 2018 · 6 mm\n符号卡　1 / 1\nA\nB\nC\nD\nE\nF\nG\nH\n1\n42\n2\n38\n3\n31\n"
+    },
+    {
+      "width_mm": 209.89,
+      "height_mm": 297.01,
+      "words": "50 mm　·　打印比例 100%\n溪谷线\n北岭森林定向日\n1∶7500 · IOF 2018 · 6 mm\n文字卡　1 / 1\n序\n点号\n地物与旗标位置\n△\n洼地\n1\n42\n沼泽 · 东南侧\n2\n38\n两处小径的交汇处"
+    }
+  ],
+  "grid_pitch_mm": {
+    "6": [
+      5.9986,
+      5.9986,
+      5.9986,
+      5.9986,
+      5.9986,
+      5.9986,
+      6.0027
+    ],
+    "5": [
+      4.9981,
+      4.9981,
+      4.9981,
+      4.9981,
+      4.9981,
+      4.9981,
+      5.0023
+    ],
+    "7": [
+      6.9991,
+      6.9991,
+      6.9991,
+      6.9991,
+      6.9991,
+      6.9991,
+      6.9991
+    ]
+  },
+  "long_labels": [
+    {
+      "view": "sym",
+      "rows": 25,
+      "marginMm": 11.774433603439721,
+      "pdf_bottom_mm": 12.07
+    },
+    {
+      "view": "sym",
+      "rows": 25,
+      "marginMm": 11.774433603439721,
+      "pdf_bottom_mm": 12.07
+    },
+    {
+      "view": "sym",
+      "rows": 8,
+      "marginMm": 96.74632048949893,
+      "pdf_bottom_mm": 97.0
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 10,
+      "marginMm": 20.642467339176452,
+      "pdf_bottom_mm": 20.8
+    },
+    {
+      "view": "txt",
+      "rows": 4,
+      "marginMm": 98.92922110137258,
+      "pdf_bottom_mm": 99.12
+    }
+  ],
+  "long_pages": [
+    [
+      "sym",
+      21
+    ],
+    [
+      "sym",
+      21
+    ],
+    [
+      "sym",
+      16
+    ],
+    [
+      "txt",
+      21
+    ],
+    [
+      "txt",
+      21
+    ],
+    [
+      "txt",
+      16
+    ]
+  ],
+  "keyboard_mobile": "true",
+  "errors": []
+}

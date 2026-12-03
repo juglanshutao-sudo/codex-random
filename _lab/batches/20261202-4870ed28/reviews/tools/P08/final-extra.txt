@@ -1,0 +1,316 @@
+native tput 0 '91\n'
+native tput 1 '71\n'
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/cap-inheritance--4870ed28--p08/run.py /tmp/tmppzbwknv4/v0.ti /tmp/tmppzbwknv4/v1.ti --term rdesk --term ralias --cap cols --explain --json 
+ {
+  "diagnostics": {
+    "before": [],
+    "after": []
+  },
+  "terminals": [
+    {
+      "name": "ralias",
+      "before": "rdesk",
+      "after": "rdesk",
+      "status": "changed",
+      "changes": {
+        "cols": [
+          91,
+          71
+        ]
+      },
+      "queried": {
+        "cols": [
+          91,
+          71
+        ]
+      },
+      "explanations": {
+        "cols": {
+          "before": {
+            "kind": "multiple",
+            "effective": 91,
+            "witnesses": [
+              {
+                "path": [
+                  "rdesk",
+                  "rleft"
+                ],
+                "via": [
+                  "rleft"
+                ],
+                "field": "cols#91",
+                "blocked_by": null
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rleft",
+                  "rbase"
+                ],
+                "via": [
+                  "rleft",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": "rleft"
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rright",
+                  "rbase"
+                ],
+                "via": [
+                  "rright",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": null
+              }
+            ]
+          },
+          "after": {
+            "kind": "multiple",
+            "effective": 71,
+            "witnesses": [
+              {
+                "path": [
+                  "rdesk",
+                  "rleft"
+                ],
+                "via": [
+                  "rleft"
+                ],
+                "field": "cols#91",
+                "blocked_by": null
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rright",
+                  "rbase"
+                ],
+                "via": [
+                  "rright",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": null
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rleft",
+                  "rbase"
+                ],
+                "via": [
+                  "rleft",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": "rleft"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "rdesk",
+      "before": "rdesk",
+      "after": "rdesk",
+      "status": "changed",
+      "changes": {
+        "cols": [
+          91,
+          71
+        ]
+      },
+      "queried": {
+        "cols": [
+          91,
+          71
+        ]
+      },
+      "explanations": {
+        "cols": {
+          "before": {
+            "kind": "multiple",
+            "effective": 91,
+            "witnesses": [
+              {
+                "path": [
+                  "rdesk",
+                  "rleft"
+                ],
+                "via": [
+                  "rleft"
+                ],
+                "field": "cols#91",
+                "blocked_by": null
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rleft",
+                  "rbase"
+                ],
+                "via": [
+                  "rleft",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": "rleft"
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rright",
+                  "rbase"
+                ],
+                "via": [
+                  "rright",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": null
+              }
+            ]
+          },
+          "after": {
+            "kind": "multiple",
+            "effective": 71,
+            "witnesses": [
+              {
+                "path": [
+                  "rdesk",
+                  "rleft"
+                ],
+                "via": [
+                  "rleft"
+                ],
+                "field": "cols#91",
+                "blocked_by": null
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rright",
+                  "rbase"
+                ],
+                "via": [
+                  "rright",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": null
+              },
+              {
+                "path": [
+                  "rdesk",
+                  "rleft",
+                  "rbase"
+                ],
+                "via": [
+                  "rleft",
+                  "rb"
+                ],
+                "field": "cols#71",
+                "blocked_by": "rleft"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "affected_by_capability": {
+    "cols": [
+      "ralias",
+      "rdesk"
+    ]
+  },
+  "source_context": {
+    "before": {
+      "rbase": {
+        "uses": [],
+        "resolved": {},
+        "fields": {
+          "cols": "cols#71"
+        }
+      },
+      "rdesk": {
+        "uses": [
+          "rleft",
+          "rright"
+        ],
+        "resolved": {
+          "rleft": "rleft",
+          "rright": "rright"
+        },
+        "fields": {}
+      },
+      "rleft": {
+        "uses": [
+          "rb"
+        ],
+        "resolved": {
+          "rb": "rbase"
+        },
+        "fields": {
+          "cols": "cols#91"
+        }
+      },
+      "rright": {
+        "uses": [
+          "rb"
+        ],
+        "resolved": {
+          "rb": "rbase"
+        },
+        "fields": {}
+      }
+    },
+    "after": {
+      "rbase": {
+        "uses": [],
+        "resolved": {},
+        "fields": {
+          "cols": "cols#71"
+        }
+      },
+      "rdesk": {
+        "uses": [
+          "rright",
+          "rleft"
+        ],
+        "resolved": {
+          "rright": "rright",
+          "rleft": "rleft"
+        },
+        "fields": {}
+      },
+      "rleft": {
+        "uses": [
+          "rb"
+        ],
+        "resolved": {
+          "rb": "rbase"
+        },
+        "fields": {
+          "cols": "cols#91"
+        }
+      },
+      "rright": {
+        "uses": [
+          "rb"
+        ],
+        "resolved": {
+          "rb": "rbase"
+        },
+        "fields": {}
+      }
+    }
+  }
+}
+

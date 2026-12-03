@@ -1,0 +1,712 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "mode": "create_batch",
+  "projects": [
+    {
+      "slot": "P01",
+      "directory": "panel-tickets--cfd2505b6a--p01",
+      "title": "入席机会",
+      "category": "F",
+      "mechanism": "枚举有效委员会，用整数票册优化最低个人边际，与均匀抽有效委员会比较",
+      "status": "已通过独立复验",
+      "run": "python panel.py",
+      "demo": "evidence/opportunity.png",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "322bbcee4b90b4533427a64940c73ec5be588d5f"
+        },
+        {
+          "stage": "V2",
+          "commit": "b6d82b1d929b9f639d59ae68182ce5ff53a60e0e"
+        },
+        {
+          "stage": "V3",
+          "commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/research_sources",
+          "role": "原文、假设与结论",
+          "evidence": "reviews/sources-final.md",
+          "commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "方法与计量",
+          "evidence": "reviews/method-final.md",
+          "commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_repro",
+          "role": "独立复现与边界",
+          "evidence": "reviews/repro-final.md",
+          "commit": "01dd1b7ecfb7fc2e2d0848bbf7da47ab3feca659",
+          "result": "pass"
+        }
+      ],
+      "outcome": "252 组票数与名册对照中，166 组达到连续最优，86 组存在可核验的离散损失。",
+      "evidence": "evidence/graphs.csv",
+      "preview": "evidence/opportunity.png",
+      "limit": "大名册若上下界未重合，只能给区间。",
+      "exploratory": true,
+      "demand_supported": false
+    },
+    {
+      "slot": "P02",
+      "directory": "roundness-nulls--cfd2505b6a--p02",
+      "title": "看不见的谐波",
+      "category": "F",
+      "mechanism": "用三探头的二维平移投影零空间消去跳动，按逐阶传递和矩阵条件数定量识别圆度盲区",
+      "status": "已通过独立复验",
+      "run": "python run.py experiment",
+      "demo": "demo/index.html",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "8de0b93d19d08f48dda724b30db2a05c6059eef5"
+        },
+        {
+          "stage": "V2",
+          "commit": "970d21140d33734448280cecc3e23d25e9b244e5"
+        },
+        {
+          "stage": "V3",
+          "commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/research_sources",
+          "role": "原文、假设与结论",
+          "evidence": "reviews/sources-final.md",
+          "commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "方法与计量",
+          "evidence": "reviews/method-final.md",
+          "commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_repro",
+          "role": "独立复现与边界",
+          "evidence": "reviews/repro-final.md",
+          "commit": "fbc8204f5f4b3362163563a11cbeca58f5eb1b76",
+          "result": "pass"
+        }
+      ],
+      "outcome": "483 种布局与 48 个留出轮廓中，主要工况的中位重建误差从 0.20642 降至 0.19597 µm；18 例变差。",
+      "evidence": "evidence/robust-held-out.csv",
+      "preview": "evidence/lab-desktop.png",
+      "limit": "合成测量。25 点设计网格不能保证连续角域的下界；方案与首次结果在同一 Git 提交。",
+      "exploratory": true,
+      "demand_supported": false
+    },
+    {
+      "slot": "P03",
+      "directory": "fare-hold--cfd2505b6a--p03",
+      "title": "该留几张座",
+      "category": "F",
+      "mechanism": "两阶段订座的边际尾概率与精确收入枚举交叉复核，拆解条件信息价值和分布错设代价",
+      "status": "已通过独立复验",
+      "run": "python fare_hold.py",
+      "demo": "figures/decisions.png",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "5690790d471090cf5cacc7402bccd34859efb46e"
+        },
+        {
+          "stage": "V2",
+          "commit": "5a3be2aa0ecf921bb6ca4d81dd0a68256065d7c0"
+        },
+        {
+          "stage": "V3",
+          "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/research_sources",
+          "role": "原文、假设与结论",
+          "evidence": "reviews/sources-final.md",
+          "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "方法与计量",
+          "evidence": "reviews/method-final.md",
+          "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_repro",
+          "role": "独立复现与边界",
+          "evidence": "reviews/repro-final.md",
+          "commit": "3fb461ed76acdac0e75baaeab48789a8ce2e1f49",
+          "result": "pass"
+        }
+      ],
+      "outcome": "42 组正交对照中，24 组因允许随机化而改善。默认例混合保 4 和 5 席，最坏后悔从 4 降为 16/5。",
+      "evidence": "evidence/robust_grid.csv",
+      "preview": "figures/decisions.png",
+      "limit": "两阶段、单航段离散需求，未用航空公司的实际销售数据。",
+      "exploratory": true,
+      "demand_supported": false
+    },
+    {
+      "slot": "P04",
+      "directory": "integer-dominance--cfd2505b6a--p04",
+      "title": "两种资源的一席",
+      "category": "F",
+      "mechanism": "按 dominant share 的离散调度对照整数公平前沿，分离碎片、平局与利用率",
+      "status": "已通过独立复验",
+      "run": "python frontier.py --case bend --floor 7/24",
+      "demo": "evidence/v3/frontier.png",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "f01163234e9e0749b0d0cd578fb9592a8dd34cac"
+        },
+        {
+          "stage": "V2",
+          "commit": "edcd703d21e35faa07290579f6a1b781893656c6"
+        },
+        {
+          "stage": "V3",
+          "commit": "84f6383747454cd458a292d1b4158e2b5140a06b"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/research_sources",
+          "role": "原文、假设与结论",
+          "evidence": "reviews/sources-final.md",
+          "commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_method",
+          "role": "方法与计量",
+          "evidence": "reviews/method-final.md",
+          "commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+          "result": "pass"
+        },
+        {
+          "reviewer": "/root/research_repro",
+          "role": "独立复现与边界",
+          "evidence": "reviews/repro-final.md",
+          "commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+          "result": "pass"
+        }
+      ],
+      "outcome": "24×18 资源池中，一个七件非支配方案允许最低份额 7/24，任何线性权重却都选不到它。",
+      "evidence": "evidence/v3/frontier.png",
+      "preview": "evidence/v3/frontier.png",
+      "limit": "整数小池穷举，未测生产集群的性能与负载。",
+      "exploratory": true,
+      "demand_supported": false
+    },
+    {
+      "slot": "P05",
+      "directory": "glyph-lease--cfd2505b6a--p05",
+      "title": "第九个字模",
+      "category": "D",
+      "mechanism": "在八个 CGRAM 槽中安排动态字形寿命并识别显示单元别名",
+      "status": "已通过独立复验",
+      "run": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
+      "demo": "examples/ferry.gif",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "adc09c7acb4d07e425da9a644161700bbbb51884"
+        },
+        {
+          "stage": "V2",
+          "commit": "ddd0491d5a93d9cc25dc7900eb943158c8e37e72"
+        },
+        {
+          "stage": "V3",
+          "commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "实际工具流程与输入输出",
+          "evidence": "reviews/tools-final.md",
+          "commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec",
+          "result": "pass"
+        }
+      ],
+      "outcome": "20×4 的轮换字模编译成 Uno 固件。两遍重放每遍 273 个事件，逐个核对四位引脚与屏幕内容。",
+      "evidence": "evidence/v3-validation.txt",
+      "preview": "examples/ferry.gif",
+      "limit": "完成 Uno 交叉编译和驱动重放，尚未接线测量闪烁。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P06",
+      "directory": "sounding-layers--cfd2505b6a--p06",
+      "title": "探空逆温簿",
+      "category": "C",
+      "mechanism": "按 IGRA 记录、缺测标志和垂直连续性分段提取升温层",
+      "status": "已通过独立复验",
+      "run": "python3 sounding.py",
+      "demo": "examples/fairbanks-merged-00.svg",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "447c32d2b9e0c31f0af6b66e2a35da057a5cfeba"
+        },
+        {
+          "stage": "V2",
+          "commit": "3156bd30c72ae4d3562a8f2e76038c9e8d476943"
+        },
+        {
+          "stage": "V3",
+          "commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "实际工具流程与输入输出",
+          "evidence": "reviews/tools-final.md",
+          "commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e",
+          "result": "pass"
+        }
+      ],
+      "outcome": "Fairbanks 一条 85 m、回落 0.2 °C 的夹层使地表逆温层顶由 572 m 变为 1358 m。",
+      "evidence": "evidence/edge-thin-audit.json",
+      "preview": "examples/fairbanks-merged-00.svg",
+      "limit": "实际比较限于一站一天两次观测。合并界限由读者选择。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P07",
+      "directory": "paste-window--cfd2505b6a--p07",
+      "title": "钢网孔尺",
+      "category": "C",
+      "mechanism": "解析焊膏闪绘并按 A/(P·t) 与 w/t 精确反算允许厚度，定位全部限制孔与源行；另测轮廓间真实桥宽",
+      "status": "已通过独立复验",
+      "run": "python -m http.server 8077 --bind 127.0.0.1",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "8bf666f6a24a52fa01ccf52206dec14fcb08c680"
+        },
+        {
+          "stage": "V2",
+          "commit": "48ba816fd8d3f2435c6be5c15a80e457662e32aa"
+        },
+        {
+          "stage": "V3",
+          "commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "实际工具流程与输入输出",
+          "evidence": "reviews/tools-final.md",
+          "commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4",
+          "result": "pass"
+        }
+      ],
+      "outcome": "KiCad 板的 15 个圆孔共同决定 0.098485 mm 释放上限；减薄钢网后仍有 6 对薄桥。",
+      "evidence": "evidence/v3-boundaries.json",
+      "preview": "evidence/v3-desktop.png",
+      "limit": "几何门槛检查，未做实印与焊膏释放试验。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P08",
+      "directory": "roast-phases--cfd2505b6a--p08",
+      "title": "两锅之间",
+      "category": "C",
+      "mechanism": "事件锚定分段时轴，保留原始时钟与缺测遮罩，在对照相位积分温差并报告可比较覆盖范围",
+      "status": "已通过独立复验",
+      "run": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
+      "demo": "sample-report/sheet.svg",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "17bc362c84adf10cff690a3b983492e0406da21f"
+        },
+        {
+          "stage": "V2",
+          "commit": "cf374070d92f5adad70b9753ec8813b0c523e365"
+        },
+        {
+          "stage": "V3",
+          "commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_tools",
+          "role": "实际工具流程与输入输出",
+          "evidence": "reviews/tools-final.md",
+          "commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174",
+          "result": "pass"
+        }
+      ],
+      "outcome": "改变两锅的事件时刻后，自制样例褐变时差横跨 −10 至 +30 秒，Artisan 示例在同偏移下始终为负。",
+      "evidence": "sample-report/sensitivity/readout.txt",
+      "preview": "sample-report/sheet.svg",
+      "limit": "只比较给定候选，未推断现场传感器或人工标记误差分布。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P09",
+      "directory": "eccentric-gore--cfd2505b6a--p09",
+      "title": "偏心放样尺",
+      "category": "D",
+      "mechanism": "在偏心平行圆口之间建立三角带，用有向二圆交点逐片恢复平面顶点并复核三维边长",
+      "status": "已通过独立复验",
+      "run": "python -m http.server 8000 --bind 127.0.0.1",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "9e20850d6cdd4ab1c18de65e09707ef48e3681c8"
+        },
+        {
+          "stage": "V2",
+          "commit": "e393952adf8408234a95f715a4b0f3ad6c1e464c"
+        },
+        {
+          "stage": "V3",
+          "commit": "528eea2c64cdaae599698a5fde3f898e54daf362"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_workshop",
+          "role": "工单、图纸及成品实操",
+          "evidence": "reviews/workshop-final.md",
+          "commit": "528eea2c64cdaae599698a5fde3f898e54daf362",
+          "result": "pass"
+        }
+      ],
+      "outcome": "两份实际 PDF 的 264 条三角边复原，最大长度偏差 0.001839 mm；同一配件转向后从 10 张减至 8 张。",
+      "evidence": "evidence/paper-assembly.json",
+      "preview": "evidence/paper-tile.png",
+      "limit": "纸面数字几何已核对，尚未完成实体打印和试折。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P10",
+      "directory": "waybill-shift--cfd2505b6a--p10",
+      "title": "下一班货列",
+      "category": "C",
+      "mechanism": "按站序核算区段列长与目的股道空间，基于实际位置、送达回执与装卸留置班数，跨班持久推进四面循环运单。",
+      "status": "已通过独立复验",
+      "run": "python desk.py",
+      "demo": "evidence/receipt-shift-1.html",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "af48e028358256efb8ad64b7888a8a767a1410e4"
+        },
+        {
+          "stage": "V2",
+          "commit": "6c22dcaf9c3e5381cd1b6fe463c45c4b537951de"
+        },
+        {
+          "stage": "V3",
+          "commit": "4f09d64715689aeb2dd9b16d65e4ed2a7f2542d2"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_workshop",
+          "role": "工单、图纸及成品实操",
+          "evidence": "reviews/workshop-final.md",
+          "commit": "4f09d64715689aeb2dd9b16d65e4ed2a7f2542d2",
+          "result": "pass"
+        }
+      ],
+      "outcome": "两班实操后重印第一班，交班站、CP 8027 和 42 尺编组保持原状，十次并发交班仅留一份收据。",
+      "evidence": "evidence/v3-tests.txt",
+      "preview": "evidence/receipt-desktop.png",
+      "limit": "模拟单列模型铁路。旧班簿能恢复的字段取决于当时实际留存的回执。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P11",
+      "directory": "copyists-crossing--cfd2505b6a--p11",
+      "title": "错字家谱",
+      "category": "B",
+      "mechanism": "逐位对勘五份手稿，反证父本与跨支借叶；比较等价谱系对逐叶交接签的不同预测。",
+      "status": "已通过独立复验",
+      "run": "python -m http.server 8011 --bind 127.0.0.1",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "a0843d4c0b35bec6d4812d25e2617c0c16b30feb"
+        },
+        {
+          "stage": "V2",
+          "commit": "f719c7f9a22538ddb077b79f317037f063ef496d"
+        },
+        {
+          "stage": "V3",
+          "commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_works",
+          "role": "作品体验与可复验性",
+          "evidence": "reviews/works-final.md",
+          "commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1",
+          "result": "pass"
+        }
+      ],
+      "outcome": "四卷各有 1、1、1、4 个可行谱系。最后一卷可选两棵树，凭来源位点和交接签区分它们。",
+      "evidence": "evidence/v3-receipts.json",
+      "preview": "evidence/v3-desktop-inquiry.webp",
+      "limit": "原创有限语料，尚无真人定时可用性研究。",
+      "exploratory": false,
+      "demand_supported": false
+    },
+    {
+      "slot": "P12",
+      "directory": "dovetail-dividers--cfd2505b6a--p12",
+      "title": "分规走几步",
+      "category": "D",
+      "mechanism": "由共用截面的宽度守恒、单侧斜面偏移与镜像互补求解两板纸样，逐一筛选刀具窄端净空，复核双向分规末步。",
+      "status": "已通过独立复验",
+      "run": "python dovetail.py examples/drawer.json",
+      "demo": "demo/pair.pdf",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "948aaa652161e105d06aacdedd640a68cd6a6372"
+        },
+        {
+          "stage": "V2",
+          "commit": "65b6336508e9678074fb452c84ca4193c8872573"
+        },
+        {
+          "stage": "V3",
+          "commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_workshop",
+          "role": "工单、图纸及成品实操",
+          "evidence": "reviews/workshop-final.md",
+          "commit": "8cf0895b04028bac7f8e3cfb02e9dff30ecd60c0",
+          "result": "pass"
+        }
+      ],
+      "outcome": "对不对称板样标出哪条榫边在何深度先变紧或变松，并按真实 PDF 截面检查误差包络。",
+      "evidence": "evidence/v3-fit.json",
+      "preview": "evidence/current-pages.webp",
+      "limit": "公差模型针对纸面几何，木材湿胀、锯切与实体试配未经实测。",
+      "exploratory": false,
+      "demand_supported": true
+    },
+    {
+      "slot": "P13",
+      "directory": "submerged-third--cfd2505b6a--p13",
+      "title": "第三部在水下",
+      "category": "A",
+      "mechanism": "先谱写差频低音，以三种锚定方式反推两条干声，经四象限乘积得到和差双边带，编排干声与低通支路的前后景交换。",
+      "status": "已通过独立复验",
+      "run": "ffplay -nodisp -autoexit release/concert.m4a",
+      "demo": "release/concert.m4a",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "fb9e63cba4b1bd09dd78915c4f7edcfc9e0f4062"
+        },
+        {
+          "stage": "V2",
+          "commit": "96ace0c99482fe1f62603f5f412b57ee9d908d87"
+        },
+        {
+          "stage": "V3",
+          "commit": "4a6754b5cf6f91b66e09d870cdb73c036011f54b"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_works",
+          "role": "作品体验与可复验性",
+          "evidence": "reviews/works-final.md",
+          "commit": "4a6754b5cf6f91b66e09d870cdb73c036011f54b",
+          "result": "pass"
+        }
+      ],
+      "outcome": "53.4 秒三章合奏由两声部相乘生成低音；另有同句五种处理、十五个可跳转片段，供实际听辨。",
+      "evidence": "evidence/edit-cues.json",
+      "preview": "evidence/edit-spectrum.png",
+      "limit": "数字音轨和播放器输出已检验，未做主观盲听实验。",
+      "exploratory": false,
+      "demand_supported": false
+    },
+    {
+      "slot": "P14",
+      "directory": "once-ledger--cfd2505b6a--p14",
+      "title": "只交一次",
+      "category": "G",
+      "mechanism": "在直觉主义线性证明项上核验张量的上下文不交分割、局部绑定核销与持久规则复用；从声明有界合成后独立重建推导或守恒反证。多原子反证用精确有理消元发现，核验器逐条重算整数权重。",
+      "status": "已通过独立复验",
+      "run": "python3 ledger.py check examples/counter.once",
+      "demo": "demo.py",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "5087460fb60aecc3fccd624b31d42e0dfde6e226"
+        },
+        {
+          "stage": "V2",
+          "commit": "54620ffee5ee61c66a3ecf85c7b2e2ff5427facc"
+        },
+        {
+          "stage": "V3",
+          "commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_language",
+          "role": "读者体验与语言规则",
+          "evidence": "reviews/language-final.md",
+          "commit": "e4b677774bad57ee5bb60d1bf89f4b34f7565409",
+          "result": "pass"
+        }
+      ],
+      "outcome": "两种票券以 2 换 3 的规则产生组合守恒量，可重验库存 6 与目标 4 不相等的反证。",
+      "evidence": "evidence/exchange-ratio.json",
+      "preview": "evidence/v3-demo.txt",
+      "limit": "有界搜证遇到 UNKNOWN 时仍无结论。",
+      "exploratory": false,
+      "demand_supported": false
+    },
+    {
+      "slot": "P15",
+      "directory": "five-vowel-house--cfd2505b6a--p15",
+      "title": "五扇元音窗",
+      "category": "A",
+      "mechanism": "五篇英文单元音诗写同一码头事故，通过三页可跳回原句的对读谱、五段受限尾声、逐词索引和双路扫描供重读校勘。",
+      "status": "已通过独立复验",
+      "run": "python verify.py",
+      "demo": "edition/five-windows.pdf",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "4c06f522f52c3f72547923ced11f45ea6bb072ab"
+        },
+        {
+          "stage": "V2",
+          "commit": "145b9e0e5ef15f6d33488f94a03de8aac2247d5c"
+        },
+        {
+          "stage": "V3",
+          "commit": "16a306c5efd348572ec35bee935b9c9457762452"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_language",
+          "role": "读者体验与语言规则",
+          "evidence": "reviews/language-final.md",
+          "commit": "16a306c5efd348572ec35bee935b9c9457762452",
+          "result": "pass"
+        }
+      ],
+      "outcome": "五个角色各守一种元音。原诗和尾声共 466 个词，十五处互证引文可从十二页成书跳回原行。",
+      "evidence": "evidence/replay.txt",
+      "preview": "evidence/print-contact.jpg",
+      "limit": "已独立盲读和双渲染器排查，未做纸本印刷或群体读者试验。",
+      "exploratory": false,
+      "demand_supported": false
+    },
+    {
+      "slot": "P16",
+      "directory": "ferry-of-sounds--cfd2505b6a--p16",
+      "title": "改口的渡船",
+      "category": "B",
+      "mechanism": "从三地见证词选择并排序两条有环境的音变，用能推翻假说的询词和独立封存词检验馈入、阻断及等价排列。对调所选规则，对同一候询词并排重放中间式，区分推演与实录。",
+      "status": "已通过独立复验",
+      "run": "python -m http.server 8160 --bind 127.0.0.1",
+      "demo": "index.html",
+      "review": "reviews/README.md",
+      "versions": [
+        {
+          "stage": "V1",
+          "commit": "93485f167c915c490f762732e02c17191b1f51af"
+        },
+        {
+          "stage": "V2",
+          "commit": "865f9f4242a3b0178cdc2bcda705b905e0379a50"
+        },
+        {
+          "stage": "V3",
+          "commit": "c5dea1e9a57760672359bd0c8a0b40bb104470e4"
+        },
+        {
+          "stage": "V4",
+          "commit": "8b9a5472f849d6a20ce8708629878b57bfa9cde3"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "/root/review_language",
+          "role": "读者体验与语言规则",
+          "evidence": "reviews/language-v4.md",
+          "commit": "8b9a5472f849d6a20ce8708629878b57bfa9cde3",
+          "result": "pass"
+        }
+      ],
+      "outcome": "三册音变调查的相容排列为 1、1、2。末册可以在同一词上比较两种历史的不同中间音。",
+      "evidence": "evidence/v3-probe-audit.json",
+      "preview": "evidence/desktop-probe-3.png",
+      "limit": "三册为独立的虚构教学语料，尚无真人教学效果数据。",
+      "exploratory": false,
+      "demand_supported": false
+    }
+  ],
+  "totals": {
+    "projects": 16,
+    "exploratory": 4,
+    "demand_supported": 7,
+    "final_reviews": 24
+  }
+}

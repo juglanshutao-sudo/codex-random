@@ -1,0 +1,123 @@
+--- a/port_redex.py
++++ b/port_redex.py
+@@ -8,14 +8,11 @@
+ import re
+ import sys
+ 
+-from inspection import add_observations, explain_paths, render
+-
+ IDENT = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,95}\Z")
+ MAX_INPUT = 2_000_000
+ MAX_RECEIPT = 64_000_000
+ MAX_TRACE = 4_000_000
+ FORMAT = "port-redex/2"
+-ABSENT = object()
+ 
+ 
+ class InputError(ValueError):
+@@ -172,7 +169,7 @@
+     return sorted(wires), circles
+ 
+ 
+-def edit(net, x, y, rule, number, explain=False):
++def edit(net, x, y, rule, number):
+     nodes = net["nodes"]
+     if nodes[x] != rule["pair"][0]:
+         x, y = y, x
+@@ -197,16 +194,12 @@
+             if not all(end.endswith(":0") for end in touched):
+                 parts.append((a, b))
+                 cutpoints.update(touched)
+-    context_length = len(parts)
+     for a, b in rule["wires"]:
+         resolved = []
+         for end in (a, b):
+             name, ix = end.split(":")
+             resolved.append(mapping[name] + ":" + ix)
+         parts.append(resolved)
+-    if explain:
+-        return {"pair": [x, y], "rule": rule["pair"], "binding": mapping,
+-                "paths": explain_paths(parts, context_length)}
+     added_wires, loops = collapse(parts, cutpoints)
+     return {"step": number, "pair": [x, y], "rule": rule["pair"], "removed_nodes": removed,
+             "added_nodes": added, "removed_wires": removed_wires,
+@@ -271,20 +264,20 @@
+             "ready": ready, "unmatched": unmatched, "trace": trace}
+ 
+ 
+-def verify(receipt, source=ABSENT, old_steps=None, old_nodes=None, at=None, inspect=False, port=None):
++def verify(receipt, source=None, old_steps=None, old_nodes=None, at=None):
+     common = ("status", "strategy", "steps", "net", "ready", "unmatched", "trace")
+     obj(receipt, "receipt")
+     if "format" in receipt:
+         fields(receipt, (*common, "format", "input", "limits"), (), "receipt")
+         require(receipt["format"] == FORMAT, "unknown receipt format")
+-        if source is not ABSENT:
++        if source is not None:
+             check_claim(source, receipt["input"], "original input")
+         source = receipt["input"]
+         limits = receipt["limits"]
+         require(old_steps is None and old_nodes is None, "new receipts already contain limits")
+     else:
+         fields(receipt, common, (), "legacy receipt")
+-        require(source is not ABSENT, "V1 receipts need --input ORIGINAL.json")
++        require(source is not None, "V1 receipts need --input ORIGINAL.json")
+         limits = {"steps": 256 if old_steps is None else old_steps,
+                   "nodes": 4096 if old_nodes is None else old_nodes}
+     require(len(canonical(source)) <= MAX_INPUT, "embedded source exceeds input limit")
+@@ -325,14 +318,6 @@
+         check_claim(receipt[key], value, "final." + key)
+     snapshot["verified_steps"] = len(trace)
+     snapshot["final_status"] = status
+-    if inspect:
+-        selected = snapshot["net"]
+-        snapshot["next_rewrite"] = None
+-        if snapshot["status"] == "running":
+-            options, _ = principal_pairs(selected, rules)
+-            x, y, rule = options[0 if strategy == "left" else -1]
+-            snapshot["next_rewrite"] = edit(selected, x, y, rule, at + 1, explain=True)
+-        add_observations(snapshot, source["agents"], port)
+     return snapshot
+ 
+ 
+@@ -346,22 +331,18 @@
+ 
+ 
+ def main():
+-    command = sys.argv[1] if len(sys.argv) > 1 else ""
+-    is_replay = command in ("replay", "inspect")
++    is_replay = sys.argv[1:2] == ["replay"]
+     if is_replay:
+-        parser = argparse.ArgumentParser(prog=f"port_redex.py {command}",
++        parser = argparse.ArgumentParser(prog="port_redex.py replay",
+             description="Verify recorded edits and terminal claims against original rules.")
+         parser.add_argument("receipt", type=Path)
+         parser.add_argument("--input", type=Path, help="original input (required for a V1 trace)")
+         parser.add_argument("--steps", type=bounded(10000), help="original V1 step limit")
+         parser.add_argument("--nodes", type=bounded(20000), help="original V1 node limit")
+         parser.add_argument("--at", type=bounded(10000), help="return the graph after N steps")
+-        if command == "inspect":
+-            parser.add_argument("--port", help="probe an endpoint in the selected frame")
+-            parser.add_argument("--text", action="store_true", help="print the annotated wiring walk")
+         args = parser.parse_args(sys.argv[2:])
+     else:
+-        parser = argparse.ArgumentParser(description=__doc__, epilog="Verify: replay RECEIPT. Explore: inspect RECEIPT --at N --text.")
++        parser = argparse.ArgumentParser(description=__doc__, epilog="Replay: port_redex.py replay RECEIPT")
+         parser.add_argument("input", type=Path, help="JSON file containing agents, rules and net")
+         parser.add_argument("--strategy", choices=["left", "right"], default="left")
+         parser.add_argument("--steps", type=bounded(10000), default=256)
+@@ -369,12 +350,8 @@
+         args = parser.parse_args()
+     try:
+         if is_replay:
+-            source = read_json(args.input) if args.input else ABSENT
+-            result = verify(read_json(args.receipt, MAX_RECEIPT), source, args.steps, args.nodes,
+-                            args.at, command == "inspect", getattr(args, "port", None))
+-            if command == "inspect" and args.text:
+-                print(render(result))
+-                return 0
++            source = read_json(args.input) if args.input else None
++            result = verify(read_json(args.receipt, MAX_RECEIPT), source, args.steps, args.nodes, args.at)
+         else:
+             result = run(read_json(args.input), args.strategy, args.steps, args.nodes)
+         encoded = json.dumps(result, ensure_ascii=False, indent=2)

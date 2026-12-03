@@ -1,0 +1,35 @@
+{
+  "title": "方解石实验记录 · Cu Kα",
+  "peaks": "inputs/observed.csv",
+  "candidates": [
+    {
+      "name": "方解石",
+      "cif": "inputs/phase-1.cif"
+    },
+    {
+      "name": "石英 α",
+      "cif": "inputs/phase-2.cif"
+    },
+    {
+      "name": "白云石",
+      "cif": "inputs/phase-3.cif"
+    }
+  ],
+  "wavelength": 1.540598,
+  "range": [
+    15.0,
+    70.0
+  ],
+  "tolerance": 0.15,
+  "offset": 0.0,
+  "min_relative": 1.0,
+  "source": "Adriana Jiménez-Vázquez (2026), DOI 10.5281/zenodo.20032690, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Peak subset derived from Calcite.dat. Structures: COD 9009668 (Sitepu et al. 2005) and 9001004 (Reeder and Markgraf 1986), public domain, original CIF headers retained. Quartz: COD 5000035 (Will, Bellotto, Parrish & Hart 1988), public domain.",
+  "compare_tolerance": 0.25,
+  "compare_offset": 0.12,
+  "sha256": {
+    "inputs/observed.csv": "c437d615b31b77a344323e2bae9b70dece85fef968c573bba1a80832893c6a5b",
+    "inputs/phase-1.cif": "c34f7d18a4f64e8dd6640ea526b0550c67766d7e03656d131604786f56021bed",
+    "inputs/phase-2.cif": "84c235567bce8fd4a4c538969df70fbc758342498509729889011f59f3b717d5",
+    "inputs/phase-3.cif": "6a3c417c7f73a8aa843357594aae3e4934095716cf364ab7d0c3dbf0feacc885"
+  }
+}
