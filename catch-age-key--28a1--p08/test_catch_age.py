@@ -89,6 +89,56 @@ class CatchAgeTests(unittest.TestCase):
         self.assertEqual(self.launch(*args).returncode, 2)
         self.assertEqual(table(self.work/"result/balance.csv")[0]["total"], "2")
 
+    def test_parse_error_locates_file_and_physical_lines(self):
+        for name in ["a.csv","l.csv"]:
+            with self.subTest(name=name):
+                lengths, ages = self.inputs("a,L,3\n", "a,L,0,1\n")
+                path = self.work / name
+                with path.open("a") as handle:
+                    handle.write('"unterminated\ncontinued')
+                result = self.launch(lengths, ages)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(f"{path} 第 3–4 行", result.stderr)
+                self.assertFalse((self.work / "result").exists())
+        for path in self.inputs("a,L,3\n", "a,L,0,1\n"):
+            self.assertTrue(path.exists())
+        self.assertEqual(self.launch(lengths, ages).returncode, 0)
+
+    def test_prepare_rerun_diagnostics_and_recovery(self):
+        out = self.work / "prepared"
+        cmd = [sys.executable, str(ROOT / "prepare_spot.py")]
+        self.assertEqual(subprocess.run(cmd+[str(out)], capture_output=True).returncode, 0)
+        original = {p.name:p.read_bytes() for p in out.iterdir()}
+        for dest in [out, out/"ages.csv"/"child"]:
+            result = subprocess.run(cmd+[str(dest)], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn("Traceback", result.stderr)
+            self.assertIn(str(out),result.stderr)
+        self.assertEqual(original,{p.name:p.read_bytes() for p in out.iterdir()})
+        self.assertEqual(subprocess.run(cmd+[str(self.work/"new")], capture_output=True).returncode, 0)
+
+    def test_full_age_audit_and_missing_class(self):
+        out = self.work/"audit"
+        result = subprocess.run([sys.executable, str(ROOT/"audit_spot.py"),str(out)],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        rows = table(out/"age_errors.csv")
+        self.assertEqual([int(r["reference_count"]) for r in rows],[25,248,58,56,15,1])
+        self.assertEqual([int(r["retained_count"]) for r in rows],[3,38,10,18,3,0])
+        self.assertEqual(rows[-1]["in_estimated_ages"],"0")
+        self.assertEqual(rows[-1]["estimated_count"],"")
+        self.assertEqual(Fraction(rows[-1]["estimated_minus_reference"]),-1)
+        self.assertEqual(sum(Fraction(r["estimated_minus_reference"]) for r in rows),0)
+        self.assertEqual(table(out/"summary.csv")[0]["total_variation_exact"],"239/4030")
+        missing = table(out/"missed_age_lengths.csv")
+        self.assertEqual([(r["age"],r["teaching_length_in"],r["reference_count"]) for r in missing],
+                         [("5","12.4","1")])
+        from audit_spot import comparable
+        for full, retained in [([(7,None)],[(7,1)]), ([(7,1)],[(8,None)]),
+                               ([(7,1),(7,2)],[(7,1),(7,1)])]:
+            with self.assertRaises(ValueError):
+                comparable(full,retained)
+
     def test_spot_from_original_with_sql_oracle(self):
         raw = table(ROOT/"raw/SpotVA2.csv")
         self.assertEqual(len(raw),403)

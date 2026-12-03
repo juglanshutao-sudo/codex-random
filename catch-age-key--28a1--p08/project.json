@@ -23,9 +23,9 @@
     "otolith subsample",
     "alkAgeDist"
   ],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_recheck",
   "run": "d=$(mktemp -d) && python3 catch_age.py examples/spot/lengths.csv examples/spot/ages.csv \"$d/result\" && cat \"$d/result/ages.csv\"",
-  "demo": "evidence/v1/spot/ages.csv",
+  "demo": "evidence/v3/spot-audit/age_errors.csv",
   "review": "REVIEW.md"
 }

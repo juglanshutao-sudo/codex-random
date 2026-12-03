@@ -6,22 +6,35 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 import shutil
-import sys
 import tempfile
+
+
+def records(path, reader):
+    while True:
+        first = reader.line_num + 1
+        try:
+            cells = next(reader)
+        except StopIteration:
+            return
+        except csv.Error as error:
+            last = max(first, reader.line_num)
+            lines = str(first) if first == last else f"{first}–{last}"
+            raise ValueError(f"{path} 第 {lines} 行 CSV 格式错误（{error}）") from error
+        yield cells, f"{path} 第 {first} 行"
 
 
 def read_rows(path, fields):
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.reader(handle, strict=True)
-        if next(reader, []) != fields:
-            raise ValueError(f"{path} 表头须为 {','.join(fields)}")
-        for cells in reader:
+        rows = records(path, csv.reader(handle, strict=True))
+        if next(rows, ([], ""))[0] != fields:
+            raise ValueError(f"{path} 第 1 行表头须为 {','.join(fields)}")
+        for cells, where in rows:
             if not cells:
                 continue
             cells = [cell.strip() for cell in cells]
             if len(cells) != len(fields) or not all(cells):
-                raise ValueError(f"{path} 第 {reader.line_num} 行缺列、空值或列数不符")
-            yield cells, f"{path} 第 {reader.line_num} 行"
+                raise ValueError(f"{where} 缺列、空值或列数不符")
+            yield cells, where
 
 
 def integer(value, where):

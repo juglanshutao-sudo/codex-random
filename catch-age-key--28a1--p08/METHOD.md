@@ -2,7 +2,7 @@
 
 ## 403 尾 Spot 样本
 
-来源为 Old Dominion University 的 Center for Quantitative Fisheries Ecology 为 VMRC 编制的《Final Report on Finfish Ageing, 2002》第 8 章 Spot 的表 1，经 FSAdata 整理为 SpotVA2。上游说明记载，SpotVA1 每个一英寸全长档最多保留十尾耳石读龄，其余年龄被移除，用于年龄–体长键教学。因此，此处的 403 条是真实调查来源的记录，现有 72 个非缺失年龄代表教学子样本。案例中的分层标签以来源报告命名。每个体长观察计入长度表一次，每个非 NA 年龄另计入读龄表的分子。[固定版本数据说明](https://github.com/fishR-Core-Team/FSAdata/blob/2db85a9eaed25f9d13be5a3a5fde5dce0cf125c7/man/SpotVA2.Rd)
+来源为 Old Dominion University 的 Center for Quantitative Fisheries Ecology 为 VMRC 编制的《Final Report on Finfish Ageing, 2002》第 8 章 Spot 的表 1，经 FSAdata 整理为 SpotVA2。上游说明记载，SpotVA1 每个一英寸全长档最多保留十尾耳石读龄，其余年龄被移除，用于年龄–体长键教学。这 403 条源自调查分档表。FSA 的 SpotVA1.Rd 说明，最终逐尾体长由原长度类别起点加模拟的均匀误差形成。SpotVA2 再将其中一部分年龄移除，现有 72 个非缺失年龄代表教学子样本。案例中的分层标签以来源报告命名。每个体长观察计入长度表一次，每个非 NA 年龄另计入读龄表的分子。[固定版本数据说明](https://github.com/fishR-Core-Team/FSAdata/blob/2db85a9eaed25f9d13be5a3a5fde5dce0cf125c7/man/SpotVA2.Rd)
 
 `raw/` 内留存未经改写的 CSV、Rd、包 DESCRIPTION 和 COPYING。FSAdata 版本为 0.4.1，项目声明 GPL ≥ 2。读取日期为 2026-12-03 UTC；固定提交为 `2db85a9eaed25f9d13be5a3a5fde5dce0cf125c7`，CSV 的 SHA-256 为 `5ab43d709ae01d22a51b3084a19ae65fdcbbdc11c66ad74e207888fe440fb0ea`。导入时核对了上游 Git blob 标识；聚合脚本每次运行都会再次校验 CSV 的 SHA-256。全长以英寸为单位，取左闭右开的一英寸档，恰为 10.0 英寸的记录归入 [10,11)。[上游 CSV](https://github.com/fishR-Core-Team/FSAdata/blob/2db85a9eaed25f9d13be5a3a5fde5dce0cf125c7/data-raw/SpotVA2.csv) · [许可证](raw/COPYING)
 
@@ -21,3 +21,11 @@
 [加拿大渔业与海洋部工作说明](https://www.dfo-mpo.gc.ca/science/species-especes/otoliths/methods/analysis-eng.html) · [FSA 官方算例](https://fishr-core-team.github.io/FSA/articles/Age_Length_Keys.html) · [ICES 论文及 DOI](https://doi.org/10.1093/icesjms/fsz072)
 
 该演示支持把一个调查样本拆成总体测长与读龄子样本再抬升。推断整个上岸量或种群规模另需调查设计和总体扩张权重。
+
+## 完整读龄审计的证据范围
+
+另取 FSA 0.10.2 的 SpotVA1；`raw/fsa/` 收录数据、Rd、DESCRIPTION 和 LICENSE，包声明 GPL ≥ 2。固定提交 `e6aa38c79e7e8930d9c11a370dea70d49a066981`，CSV SHA-256 为 `0eef4a17f60966cc11be7c8e42428732dca2e5d5e8da7f94d86a1986f377a100`。[固定完整 CSV](https://github.com/fishR-Core-Team/FSA/blob/e6aa38c79e7e8930d9c11a370dea70d49a066981/data-raw/SpotVA1.csv) · [分档到逐尾教学体长的说明](https://github.com/fishR-Core-Team/FSA/blob/e6aa38c79e7e8930d9c11a370dea70d49a066981/man/SpotVA1.Rd)
+
+审计命令先用 SpotVA2 的 72 个年龄建键，随后对照 SpotVA1。它检查完整文件 SHA-256、403 个年龄均非缺失，两文件的逐尾长度多重集合相同，且每对保留的长度与年龄组合的数量都能由完整文件满足。缺失个体 ID 限制了逐尾追溯，审计按组合与计数配对。5 龄的教学体长为 12.4 英寸，所属 [12,13) 档共有 35 尾并保留了 10 个年龄。5 龄的子样本记录数为零。这个结论只适用于这对固定文件。
+
+`age_errors.csv` 的 `in_estimated_ages` 表示年龄是否在子样本估计表中，缺行时让 `estimated_count` 留空。`estimated_minus_reference` 用估计贡献减去完整读龄计数。`share_error_pp` 为该差除以 403 后乘以 100，单位为百分点。总变差距离取各龄误差绝对值之和除以两倍总数。它描述这一次教学抽取的结果；重复调查的方差与置信区间仍取决于实际抽样方案。
