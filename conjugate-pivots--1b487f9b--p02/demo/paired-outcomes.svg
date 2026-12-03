@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+<title id="title">改变孔距之后，有多少次可以配对？</title>
+<desc id="desc">按目标水平和孔距列出完整两对、仅余一对、没有可用对的次数。公共孔使用同一计时记录。</desc>
+<style>text{font-family:"Noto Sans CJK SC",sans-serif;fill:#183740}</style>
+<rect width="920" height="430" fill="#f9f9f3"/>
+<text x="44" y="48" font-size="29" font-weight="bold">改变孔距之后，有多少次可以配对？</text>
+<text x="44" y="79" font-size="15">每行 256 次　·　公共孔共享同一次测量　·　十周期总计时误差半宽 10 ms</text>
+<rect x="220" y="107" width="17" height="17" fill="#086b68"/><text x="245" y="122" font-size="15">完整两对</text>
+<rect x="390" y="107" width="17" height="17" fill="#d99445"/><text x="415" y="122" font-size="15">仅余一对</text>
+<rect x="560" y="107" width="17" height="17" fill="#c4c8c0"/><text x="585" y="122" font-size="15">无可用对</text>
+<text x="44" y="173" font-size="16">Δℓ 0.5 mm</text><text x="165" y="173" font-size="16">5 mm 孔距</text>
+<rect x="290.00" y="151" width="111.72" height="31" fill="#086b68"/>
+<text x="345.86" y="173" text-anchor="middle" font-size="15" style="fill:#ffffff">50</text>
+<rect x="401.72" y="151" width="252.48" height="31" fill="#d99445"/>
+<text x="527.96" y="173" text-anchor="middle" font-size="15" style="fill:#152c2f">113</text>
+<rect x="654.20" y="151" width="207.80" height="31" fill="#c4c8c0"/>
+<text x="758.10" y="173" text-anchor="middle" font-size="15" style="fill:#152c2f">93</text>
+<text x="44" y="222" font-size="16">Δℓ 0.5 mm</text><text x="165" y="222" font-size="16">20 mm 孔距</text>
+<rect x="290.00" y="200" width="234.61" height="31" fill="#086b68"/>
+<text x="407.30" y="222" text-anchor="middle" font-size="15" style="fill:#ffffff">105</text>
+<rect x="524.61" y="200" width="337.39" height="31" fill="#c4c8c0"/>
+<text x="693.30" y="222" text-anchor="middle" font-size="15" style="fill:#152c2f">151</text>
+<text x="44" y="286" font-size="16">Δℓ 60 mm</text><text x="165" y="286" font-size="16">5 mm 孔距</text>
+<rect x="290.00" y="264" width="572.00" height="31" fill="#086b68"/>
+<text x="576.00" y="286" text-anchor="middle" font-size="15" style="fill:#ffffff">256</text>
+<text x="44" y="335" font-size="16">Δℓ 60 mm</text><text x="165" y="335" font-size="16">20 mm 孔距</text>
+<rect x="290.00" y="313" width="572.00" height="31" fill="#086b68"/>
+<text x="576.00" y="335" text-anchor="middle" font-size="15" style="fill:#ffffff">256</text>
+<path d="M44 370 H871" stroke="#adbbb5"/>
+<text x="44" y="399" font-size="15">Δℓ 表示目标等效摆长超出最小值 2k 的距离。色块标出试次计数。</text></svg>

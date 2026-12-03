@@ -1,0 +1,274 @@
+{
+  "experiment": [
+    {
+      "case": "near",
+      "target_period_s": 1.5252013834505518,
+      "counts": {
+        "two_on_rod": 806,
+        "no_real_root": 194
+      },
+      "mean_abs_radius_error_mm_valid": 3.973370879262838,
+      "mean_abs_g_error_percent_all": 0.06824954305923407
+    },
+    {
+      "case": "far",
+      "target_period_s": 1.6018012098628351,
+      "counts": {
+        "two_on_rod": 1000
+      },
+      "mean_abs_radius_error_mm_valid": 0.4889297144547391,
+      "mean_abs_g_error_percent_all": 0.06498573844695321
+    }
+  ],
+  "grid": [
+    {
+      "input": "holes-5mm-0ms.csv",
+      "offset_m": 0.0005,
+      "target_period_s": 1.5252013834505518,
+      "crossings_x_m": [
+        -0.3008123310189566,
+        -0.2771886135187783,
+        0.2771886135187783,
+        0.3008123310189566
+      ],
+      "flat_segments_x_m": [],
+      "status": "two_pairs",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.2771886135187783,
+          "right_x_m": 0.3008123310189566,
+          "distance_m": 0.578000944537735,
+          "g_m_s2": 9.80920709909871,
+          "relative_product_residual": 0.0005810355739561679
+        },
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.3008123310189566,
+          "right_x_m": 0.2771886135187783,
+          "distance_m": 0.578000944537735,
+          "g_m_s2": 9.80920709909871,
+          "relative_product_residual": 0.0005810355739561679
+        }
+      ],
+      "fit_g_m_s2": 9.806649999999998,
+      "sample_count": 200,
+      "fit_free_intercept_s2_m": 0.3354731874489713
+    },
+    {
+      "input": "holes-5mm-0ms.csv",
+      "offset_m": 0.06,
+      "target_period_s": 1.6018012098628351,
+      "crossings_x_m": [
+        -0.4536522178484722,
+        -0.1837327839565881,
+        0.1837327839565881,
+        0.4536522178484722
+      ],
+      "flat_segments_x_m": [],
+      "status": "two_pairs",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.1837327839565881,
+          "right_x_m": 0.4536522178484722,
+          "distance_m": 0.6373850018050603,
+          "g_m_s2": 9.807184416661633,
+          "relative_product_residual": 0.0002094192005643869
+        },
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.4536522178484722,
+          "right_x_m": 0.1837327839565881,
+          "distance_m": 0.6373850018050603,
+          "g_m_s2": 9.807184416661633,
+          "relative_product_residual": 0.0002094192005643869
+        }
+      ],
+      "fit_g_m_s2": 9.806649999999998,
+      "sample_count": 200,
+      "fit_free_intercept_s2_m": 0.3354731874489713
+    },
+    {
+      "input": "holes-5mm-10ms.csv",
+      "offset_m": 0.0005,
+      "target_period_s": 1.5252013834505518,
+      "crossings_x_m": [
+        -0.29712353033317845,
+        -0.2866689126961177,
+        -0.28216814340803403,
+        -0.2730270713904521,
+        0.28357079605100116,
+        0.3053174204856144
+      ],
+      "flat_segments_x_m": [],
+      "status": "ambiguous",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.29712353033317845,
+          "right_x_m": 0.28357079605100116,
+          "distance_m": 0.5806943263841796,
+          "g_m_s2": 9.854916263726215,
+          "relative_product_residual": 0.011066672264758104
+        }
+      ],
+      "fit_g_m_s2": 9.807408561411181,
+      "sample_count": 200,
+      "fit_free_intercept_s2_m": 0.3354676037582397
+    },
+    {
+      "input": "holes-5mm-10ms.csv",
+      "offset_m": 0.06,
+      "target_period_s": 1.6018012098628351,
+      "crossings_x_m": [
+        -0.45475502223488506,
+        -0.1840830140365608,
+        0.18358609153535616,
+        0.45368555369383495
+      ],
+      "flat_segments_x_m": [],
+      "status": "two_pairs",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.1840830140365608,
+          "right_x_m": 0.45368555369383495,
+          "distance_m": 0.6377685677303957,
+          "g_m_s2": 9.813086189930628,
+          "relative_product_residual": 0.0021896497856845887
+        },
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.45475502223488506,
+          "right_x_m": 0.18358609153535616,
+          "distance_m": 0.6383411137702413,
+          "g_m_s2": 9.82189572354672,
+          "relative_product_residual": 0.0018403656581180705
+        }
+      ],
+      "fit_g_m_s2": 9.807408561411181,
+      "sample_count": 200,
+      "fit_free_intercept_s2_m": 0.3354676037582397
+    },
+    {
+      "input": "holes-20mm-0ms.csv",
+      "offset_m": 0.0005,
+      "target_period_s": 1.5252013834505518,
+      "crossings_x_m": [
+        -0.3005500179583281,
+        -0.2784000980826222,
+        0.2784000980826222,
+        0.3005500179583281
+      ],
+      "flat_segments_x_m": [],
+      "status": "two_pairs",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.2784000980826222,
+          "right_x_m": 0.3005500179583281,
+          "distance_m": 0.5789501160409503,
+          "g_m_s2": 9.82531541161202,
+          "relative_product_residual": 0.004077853739988591
+        },
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.3005500179583281,
+          "right_x_m": 0.2784000980826222,
+          "distance_m": 0.5789501160409503,
+          "g_m_s2": 9.82531541161202,
+          "relative_product_residual": 0.004077853739988591
+        }
+      ],
+      "fit_g_m_s2": 9.80665,
+      "sample_count": 50,
+      "fit_free_intercept_s2_m": 0.33547318744897126
+    },
+    {
+      "input": "holes-20mm-0ms.csv",
+      "offset_m": 0.06,
+      "target_period_s": 1.6018012098628351,
+      "crossings_x_m": [
+        -0.45354511094155886,
+        -0.18423396687813928,
+        0.18423396687813928,
+        0.45354511094155886
+      ],
+      "flat_segments_x_m": [],
+      "status": "two_pairs",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.18423396687813928,
+          "right_x_m": 0.45354511094155886,
+          "distance_m": 0.6377790778196981,
+          "g_m_s2": 9.813247904410467,
+          "relative_product_residual": 0.002700979363389644
+        },
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.45354511094155886,
+          "right_x_m": 0.18423396687813928,
+          "distance_m": 0.6377790778196981,
+          "g_m_s2": 9.813247904410467,
+          "relative_product_residual": 0.002700979363389644
+        }
+      ],
+      "fit_g_m_s2": 9.80665,
+      "sample_count": 50,
+      "fit_free_intercept_s2_m": 0.33547318744897126
+    },
+    {
+      "input": "holes-20mm-10ms.csv",
+      "offset_m": 0.0005,
+      "target_period_s": 1.5252013834505518,
+      "crossings_x_m": [
+        -0.2835093545057431,
+        -0.2796198919698279,
+        0.28804068320642845,
+        0.30374001888885893
+      ],
+      "flat_segments_x_m": [],
+      "status": "ambiguous",
+      "pairs": [],
+      "fit_g_m_s2": 9.806157273147404,
+      "sample_count": 50,
+      "fit_free_intercept_s2_m": 0.3354387372301449
+    },
+    {
+      "input": "holes-20mm-10ms.csv",
+      "offset_m": 0.06,
+      "target_period_s": 1.6018012098628351,
+      "crossings_x_m": [
+        -0.4530789068388723,
+        -0.18411647702976933,
+        0.18385292439863038,
+        0.4527684359314299
+      ],
+      "flat_segments_x_m": [],
+      "status": "two_pairs",
+      "pairs": [
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.18411647702976933,
+          "right_x_m": 0.4527684359314299,
+          "distance_m": 0.6368849129611992,
+          "g_m_s2": 9.799489752522106,
+          "relative_product_residual": 0.0003455520076840468
+        },
+        {
+          "kind": "cross_branch",
+          "left_x_m": -0.4530789068388723,
+          "right_x_m": 0.18385292439863038,
+          "distance_m": 0.6369318312375027,
+          "g_m_s2": 9.800211665003445,
+          "relative_product_residual": -0.0004014159320648858
+        }
+      ],
+      "fit_g_m_s2": 9.806157273147404,
+      "sample_count": 50,
+      "fit_free_intercept_s2_m": 0.3354387372301449
+    }
+  ]
+}

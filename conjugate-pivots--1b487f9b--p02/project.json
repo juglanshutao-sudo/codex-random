@@ -1,0 +1,22 @@
+{
+  "title": "等周期的两个陷阱",
+  "category": "F",
+  "core_mechanism": "共轭摆点与对称等距伪解的判别及重力反演病态性",
+  "project_id": "20261202-1b487f9b-P02",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "/root/p02",
+  "keywords": [
+    "复摆",
+    "共轭支点",
+    "重力",
+    "镜像",
+    "病态反演",
+    "测时"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python3 lab.py demo --out reproduced",
+  "demo": "demo/curve.png",
+  "review": "reviews/README.md",
+  "validated_source_commit": "f7056835b9661084d450f0ca13b976ceff8d17cf"
+}

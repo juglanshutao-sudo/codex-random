@@ -1,0 +1,23 @@
+test_peer_edges_and_real_small_intervals (test_decimal_edges.DecimalEdges.test_peer_edges_and_real_small_intervals) ... ok
+test_demo_consistency (test_passband.TestEnvi.test_demo_consistency) ... ok
+test_layout_units (test_passband.TestEnvi.test_layout_units) ... ok
+test_reject (test_passband.TestEnvi.test_reject) ... ok
+test_overlap_union_and_missing (test_passband.TestPhysics.test_overlap_union_and_missing) ... ok
+test_symmetry_constant_and_proof (test_passband.TestPhysics.test_symmetry_constant_and_proof) ... ok
+test_touch_and_outside (test_passband.TestPhysics.test_touch_and_outside) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK
+Spectral Python 0.26；ENVI 首行原始值一致。
+蓝绿窗口：独立库 0.285000000000，此实现 0.285000000000，|差| 0
+右肩：独立库 0.555000000000，此实现 0.555000000000，|差| 0
+nm ['400'] ['401.2', '1.2'] no_overlap None {'length_fraction': 0.0, 'response_fraction': 0.0}
+nm ['400', '401.3'] ['400.65', '2.6'] full 0.73 {'length_fraction': 1.0, 'response_fraction': 1.0}
+nm ['400'] ['401.19999999999', '1.2'] partial 0.73 {'length_fraction': 8.333333333333334e-12, 'response_fraction': 5.143871274820182e-12}
+nm ['400', '401.30000000001'] ['400.65', '2.6'] partial 0.73 {'length_fraction': 0.9999999999961539, 'response_fraction': 0.9999999999952518}
+µm ['400'] ['401.2', '1.2'] no_overlap None {'length_fraction': 0.0, 'response_fraction': 0.0}
+µm ['400', '401.3'] ['400.65', '2.6'] full 0.73 {'length_fraction': 1.0, 'response_fraction': 1.0}
+µm ['400'] ['401.19999999999', '1.2'] partial 0.73 {'length_fraction': 8.333333333333334e-12, 'response_fraction': 5.143871274820182e-12}
+µm ['400', '401.30000000001'] ['400.65', '2.6'] partial 0.73 {'length_fraction': 0.9999999999961539, 'response_fraction': 0.9999999999952518}

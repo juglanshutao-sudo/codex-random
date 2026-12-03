@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六码头换班 · Six Berths</title><link rel="stylesheet" href="style.css"></head><body>
+<header><span>音舌独奏录音</span><span>SIX BERTHS　/　STEREO</span></header>
+<main><section class="cover"><div class="title"><small>六音钢舌鼓　 ·　双手独奏</small><h1>六码头<br>换班<span>。</span></h1><p>三章，为一双交班的手而写。</p></div><div class="chart"><div class="charthead"><b>共鸣航迹</b><span id="range"></span></div><div id="map"></div><div class="key"><span>● 敲击</span><span id="contact-key">▌ 触压</span><span>─ 余响示意</span><span class="legend-note">尾长非实测</span></div></div></section>
+<section class="record"><div class="tabs" aria-label="选择乐章"><button data-ch="0"><em>I</em> 开港</button><button data-ch="1"><em>II</em> 换班</button><button data-ch="2"><em>III</em> 落闸</button></div>
+<div class="desk"><div><h2 id="chapter"></h2><p id="cue"></p></div><div class="versions" aria-label="录音版本"><button data-ver="0">作品母带</button><button data-ver="1">无压音对照</button></div></div>
+<div class="listen-point"><button id="point">回到触压前</button><span id="point-detail"></span></div>
+<div class="transport"><button id="play" aria-label="播放">▶</button><input id="seek" type="range" min="0" max="60" step="0.05" value="0" aria-label="全曲进度"><output id="clock">0:00 / 1:00</output></div>
+<audio src="album/six-berths.wav" preload="auto"></audio><p id="error" role="status"></p></section>
+<section class="lesson" aria-labelledby="lesson-title">
+<div class="lesson-head"><h2 id="lesson-title">听第 11 小节的两次换手</h2><a href="album/score.pdf#page=2">纸谱第 2 页 ↗</a></div>
+<div class="phrases"><button data-phrase="0"><strong>右手接低 D</strong><span>32.0–33.2 s</span></button><button data-phrase="1"><strong>左手收高 D</strong><span>32.4–34.2 s</span></button></div>
+<div id="detail" hidden><p id="hands"></p><div class="meterhead"><b>成品窄带电平</b><span id="meter-ver"></span></div><div id="meter"></div><p id="witness"></p><p class="units">低 D3（实线）与高 D5（虚线），各取基频 ±10 Hz。每 50 ms 计算双声道均方电平。</p><button id="whole">回到全曲播放</button></div></section>
+<footer><strong>带走录音与谱</strong><nav><a href="album/six-berths.wav" download>母带 WAV ↓</a><a href="album/open-tongues.wav" download>对照 WAV ↓</a><a href="album/score.pdf">双手谱 PDF ↗</a><a href="album/events.csv" download>事件表 CSV ↓</a></nav></footer></main>
+<script src="album/work.js"></script><script src="album/levels.js"></script><script src="player.js"></script></body></html>

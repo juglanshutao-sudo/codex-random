@@ -1,0 +1,15 @@
+录波分段时标簿  DEMO-17 / ArchiveBench
+首样−触发 -4000 µs  |  TIMEMULT 2 µs/tick  |  容差 ±1 µs
+可比 4/6 行  |  缺样区间 [[3, 3], [6, 7]]
+换段  #4 (3000 µs) → #5 (5000 µs)
+  末样 DAT:4 blank 记录 None µs / 残差 None µs
+  首样 DAT:3 recorded 记录 5000 µs / 残差 0 µs
+  首样 DAT:5 recorded 记录 4800 µs / 残差 -200 µs
+首次超限  DAT:5 样号 5，残差 -200 µs
+DAT行 样号 段 tick 推定µs 记录µs 残差µs 推定距触发µs 记录距触发µs 时间戳状态 / 标记
+1 1 1 0 0 0 0 -4000 -4000 recorded —
+2 2 1 500 1000 1000 0 -3000 -3000 recorded —
+3 5 2 2500 5000 5000 0 1000 1000 recorded forward_jump
+4 4 1 · 3000 · · -1000 · blank sample_reversal
+5 5 2 2400 5000 4800 -200 1000 800 recorded duplicate_sample,residual_exceeds,timestamp_reversal
+6 8 · 4600 · 9200 · · 5200 recorded forward_jump,outside_cfg

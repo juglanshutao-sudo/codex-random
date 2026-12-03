@@ -1,0 +1,35 @@
+[
+  {
+    "policy": "rfc6298",
+    "end_ms": 19000,
+    "sent": 6,
+    "acked": 6,
+    "pending": 0,
+    "retransmissions": 2,
+    "retransmitted_after_received": 1,
+    "outstanding_ms": 8770,
+    "last_progress_ms": 12300
+  },
+  {
+    "policy": "fixed",
+    "end_ms": 19000,
+    "sent": 6,
+    "acked": 6,
+    "pending": 0,
+    "retransmissions": 3,
+    "retransmitted_after_received": 2,
+    "outstanding_ms": 4470,
+    "last_progress_ms": 11400
+  },
+  {
+    "policy": "ambiguous",
+    "end_ms": 19000,
+    "sent": 6,
+    "acked": 6,
+    "pending": 0,
+    "retransmissions": 3,
+    "retransmitted_after_received": 2,
+    "outstanding_ms": 6732,
+    "last_progress_ms": 11985
+  }
+]
