@@ -9,10 +9,13 @@
   "inputs_outputs": "祖本及两分支→裁决文件、合并 EAF 与来源",
   "nearest_difference": "tier-splice 改时间轴，tier-relay 追祖先；本题合并并发编辑和解决冲突",
   "owner": "/root/p07",
-  "status": "V2 已修复全文件 ID 碰撞",
-  "version": "V2",
+  "status": "V3 候选，待独立复验",
+  "version": "V3",
   "entry": "accord.py",
-  "demo": "examples/base.eaf",
+  "demo": "evidence/v3-publication/merged.eaf",
   "evidence": "ITERATIONS.md",
-  "verify": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v"
+  "verify": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v",
+  "run": "python accord.py trace evidence/v3-publication/case.json slot/ts4_B",
+  "revision_owner": "/root/exp12",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P07/"
 }

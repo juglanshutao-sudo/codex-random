@@ -1,0 +1,42 @@
+{
+  "affected_entities": [
+    {
+      "distance": 1,
+      "entity": "ann/a3_B"
+    },
+    {
+      "distance": 2,
+      "entity": "ann/a4_B"
+    },
+    {
+      "distance": 2,
+      "entity": "ann/a5_B"
+    }
+  ],
+  "direct_dependents": [
+    {
+      "entity": "ann/a3_B",
+      "field": "TIME_SLOT_REF2"
+    }
+  ],
+  "events_in_application_order": [
+    {
+      "action": "entity",
+      "path": "slot/ts4_B/@entity",
+      "source": "B"
+    }
+  ],
+  "final_references": [],
+  "inputs": {
+    "B": {
+      "original_key": "slot/ts4",
+      "value": {
+        "ms": 2800
+      }
+    }
+  },
+  "key": "slot/ts4_B",
+  "result": {
+    "ms": 2800
+  }
+}

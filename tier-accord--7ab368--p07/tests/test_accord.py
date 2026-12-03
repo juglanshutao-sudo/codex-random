@@ -147,3 +147,35 @@ class ReviewTests(unittest.TestCase):
             invalid["inputs"]["A"]["sha256"]="0"*64
             reviewed.write_text(json.dumps(invalid))
             self.assertEqual(run("review",reviewed).returncode,2)
+
+    def test_handoff_query_and_tampering(self):
+        def invoke(*args, code=0):
+            out = subprocess.run([sys.executable,ROOT/"accord.py",*args],capture_output=True,text=True)
+            self.assertEqual(out.returncode,code,out.stderr)
+            return out.stdout
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            initial, chosen, bundle = p/"initial",p/"chosen",p/"bundle"
+            invoke("start",*(ROOT/"examples"/(s+".eaf") for s in ("base","A","B")),"-o",initial)
+            invoke("trace",initial,"ann/a1",code=2)
+            invoke("choose",initial,"ann/a1/value","B","--note","保留 B 的句首形式","-o",chosen)
+            invoke("export",chosen,"-o",bundle)
+            self.assertEqual(json.loads(invoke("audit",bundle))["renames"],5)
+            field = json.loads(invoke("trace",chosen,"ann/a1"))
+            decisions = [e for e in field["events_in_application_order"] if e["action"]=="decision"]
+            self.assertEqual(decisions[0]["note"],"保留 B 的句首形式")
+            word = json.loads(invoke("trace",chosen,"ann/a5_B"))
+            self.assertEqual(word["inputs"]["B"]["original_key"],"ann/a5")
+            self.assertNotIn("B",json.loads(invoke("trace",chosen,"ann/a5"))["inputs"])
+            slot = json.loads(invoke("trace",chosen,"slot/ts4_B"))
+            self.assertIn({"entity":"ann/a5_B","distance":2},slot["affected_entities"])
+            original = (bundle/"merged.eaf").read_bytes()
+            (bundle/"merged.eaf").write_bytes(original.replace(b"River.",b"Changed."))
+            invoke("audit",bundle,code=2)
+            (bundle/"merged.eaf").write_bytes(original)
+            provenance = json.loads((bundle/"provenance.json").read_text())
+            provenance["decision_notes"]["ann/a1/value"]="changed"
+            (bundle/"provenance.json").write_text(json.dumps(provenance))
+            invoke("audit",bundle,code=2)
+        # A pre-V3 publication has no notes; its handoff remains auditable.
+        self.assertEqual(json.loads(invoke("audit",ROOT/"evidence/publication"))["decisions"],1)

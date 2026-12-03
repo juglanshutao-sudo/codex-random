@@ -47,3 +47,11 @@ python evidence/interoperability.py
 ```
 
 [迭代与原始结果](ITERATIONS.md) · [完整演示交付](evidence/publication/) · [许可](LICENSE)。代码、示例 XML、中文例句与测试均为本项目原创，以 MIT 许可发布。没有分发第三方录音、模式文件或库源码。
+
+## 接手后追溯一条记录
+
+`python accord.py trace evidence/v3-publication/case.json slot/ts4_B` 从最终时槽找到三份源稿中的对应对象、直接引用和受影响的下游实体。时槽到主层注释是一条边，到子词是两条；`ann/a5_B` 能追到 B 稿原名 `ann/a5`。各事件按真实应用顺序列出，遇到结构裁决时，可看到它覆盖了哪些实体。`choose` 可用 `--note` 记录编辑取舍。
+
+`python accord.py audit evidence/v3-publication` 从封存输入和裁决重新合稿、重开 EAF，再逐字节比对成品和核对来源文件。未经同步的 EAF 修改或裁决理由变动都会使验证失败。该操作检查包内一致性；需要验证发件人身份时仍须另有可信签名或校验值。
+
+[选择 B 的交付 EAF](evidence/v3-publication/merged.eaf) 含 4 层、8 条注释、6 个时槽和 5 个重命名。MPI EAF 3.0 XSD 与独立 pympi-ling 1.71 均重开成功，实测三段主层时间、词所属的父注释和前驱正确。[核验命令结果](evidence/v3-audit.json) · [外部读回](evidence/v3-interop.txt) · [时槽追溯](evidence/v3-slot-trace.json) · [人工取舍](evidence/v3-decision-trace.json)
