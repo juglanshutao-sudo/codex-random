@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P12",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P12",
+  "title": "失物索引",
+  "category": "A",
+  "owner": "/root/p12",
+  "core_mechanism": "互见条目分散可信度不同的证词，三个阅读路线汇合，纸面索引保留同一线索图",
+  "purpose": "读者从遗失物条目不同入口推断离站前一小时发生的事",
+  "inputs_outputs": "所选入口与引用 → 可回访短篇网络和可打印编号索引",
+  "summary": "从三条物件线索追索最后一小时，屏幕和纸本均可跳读。",
+  "path": "index-of-left-things--e013--p12",
+  "keywords": [
+    "index-of-left-things",
+    "A"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -m http.server 41112",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P12/README.md",
+  "verified_revision": "b5d8b57ad0f9ff04b994e257c57e9a10f9f57395",
+  "research": false,
+  "documented_demand": false
+}

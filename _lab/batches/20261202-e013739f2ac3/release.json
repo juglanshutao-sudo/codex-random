@@ -1,0 +1,340 @@
+[
+  {
+    "slot": "P01",
+    "path": "lagged-dispatch--e013--p01",
+    "title": "迟报分流台",
+    "owner": "/root/p01",
+    "reviewers": [
+      "/root",
+      "/root/review_math",
+      "/root/review_rep"
+    ],
+    "acceptance_reports": [
+      "reviews/P01/root.md",
+      "reviews/P01/math-final.md",
+      "reviews/P01/rep-final.md"
+    ],
+    "verified_revision": "0199a952faf1c8556987008a4b5aa273845b3221",
+    "research": true,
+    "demand": false,
+    "stages": {
+      "V1": "44f0d69c7773654d524a9770a9d728245c9372c5",
+      "V2": "4c852f8aba1a8dcf3e6e0466b82970fa35b4b8f6",
+      "V3": "0199a952faf1c8556987008a4b5aa273845b3221"
+    }
+  },
+  {
+    "slot": "P02",
+    "path": "intact-labels--e013--p02",
+    "title": "整簇换签",
+    "owner": "/root/p02",
+    "reviewers": [
+      "/root",
+      "/root/review_math",
+      "/root/review_rep"
+    ],
+    "acceptance_reports": [
+      "reviews/P02/root.md",
+      "reviews/P02/math-final.md",
+      "reviews/P02/rep-final.md"
+    ],
+    "verified_revision": "362b62be691ae8fa4812937aa544c21cee3d17bc",
+    "research": true,
+    "demand": false,
+    "stages": {
+      "V1": "a7f6d7e8dcfe246b8309702c3f9151ce2b42d8ca",
+      "V2": "822b446a963253b2184b581fc77ec032e983baa8",
+      "V3": "362b62be691ae8fa4812937aa544c21cee3d17bc"
+    }
+  },
+  {
+    "slot": "P03",
+    "path": "heat-supersteps--e013--p03",
+    "title": "热步竞时",
+    "owner": "/root/p03",
+    "reviewers": [
+      "/root",
+      "/root/review_math",
+      "/root/review_rep"
+    ],
+    "acceptance_reports": [
+      "reviews/P03/root.md",
+      "reviews/P03/math-final.md",
+      "reviews/P03/rep-final.md"
+    ],
+    "verified_revision": "16a7dc56f80d82bfd500eae009a884e9ab2f0527",
+    "research": true,
+    "demand": false,
+    "stages": {
+      "V1": "4815ade19056aa59f43efd1bf7c5f6376209eadb",
+      "V2": "af18d1fd3117f192b60c147cf8a617ca6d529a6b",
+      "V3": "16a7dc56f80d82bfd500eae009a884e9ab2f0527"
+    }
+  },
+  {
+    "slot": "P04",
+    "path": "branching-walk--e013--p04",
+    "title": "岔口长链",
+    "owner": "/root/p04",
+    "reviewers": [
+      "/root",
+      "/root/review_math",
+      "/root/review_rep"
+    ],
+    "acceptance_reports": [
+      "reviews/P04/root.md",
+      "reviews/P04/math-final.md",
+      "reviews/P04/rep-final.md"
+    ],
+    "verified_revision": "9b968fb177501f71ec115fa29b292eff0a0fe140",
+    "research": true,
+    "demand": false,
+    "stages": {
+      "V1": "cdf60ed5a4d5afbdca36f5ae225dd2976c6692c1",
+      "V2": "ff909012051d09540df5c0f24a928494cd2149e7",
+      "V3": "9b968fb177501f71ec115fa29b292eff0a0fe140"
+    }
+  },
+  {
+    "slot": "P05",
+    "path": "perf-four--e013--p05",
+    "title": "四边齿度检尺",
+    "owner": "/root/p05",
+    "reviewers": [
+      "/root"
+    ],
+    "acceptance_reports": [
+      "reviews/P05/root.md"
+    ],
+    "verified_revision": "6c8c2d6e27bf9734a305c01c59768ee108ef4f6f",
+    "research": false,
+    "demand": true,
+    "stages": {
+      "V1": "6f06891cf97ac4057af46c6ac65240628fc303cb",
+      "V2": "e98d9bebd7c37864127a8a17e2d7429b826509f6",
+      "V3": "6c8c2d6e27bf9734a305c01c59768ee108ef4f6f"
+    }
+  },
+  {
+    "slot": "P06",
+    "path": "arff-unfold--e013--p06",
+    "title": "默认值账本",
+    "owner": "/root/p06",
+    "reviewers": [
+      "/root"
+    ],
+    "acceptance_reports": [
+      "reviews/P06/root.md"
+    ],
+    "verified_revision": "04e44fdf408ca0d28693bdc874a473eebb5ae898",
+    "research": false,
+    "demand": true,
+    "stages": {
+      "V1": "a7f6d7e8dcfe246b8309702c3f9151ce2b42d8ca",
+      "V2": "c7618cba8494b8387536af91db4f707061339e7c",
+      "V3": "04e44fdf408ca0d28693bdc874a473eebb5ae898"
+    }
+  },
+  {
+    "slot": "P07",
+    "path": "phosphor-cue--e013--p07",
+    "title": "磷光检片",
+    "owner": "/root/p07",
+    "reviewers": [
+      "/root"
+    ],
+    "acceptance_reports": [
+      "reviews/P07/root.md"
+    ],
+    "verified_revision": "c1236a31ba9fa2a3a7f4d299941ceff9aa234340",
+    "research": false,
+    "demand": true,
+    "stages": {
+      "V1": "e3a8414e19be69a86b8ad123064200282d8e46da",
+      "V2": "648f55ae7c4ac4e65f919b4dab0ef6692ccb0dd1",
+      "V3": "c1236a31ba9fa2a3a7f4d299941ceff9aa234340"
+    }
+  },
+  {
+    "slot": "P08",
+    "path": "floor-majority--e013--p08",
+    "title": "单舞决赛记分台",
+    "owner": "/root/p08",
+    "reviewers": [
+      "/root"
+    ],
+    "acceptance_reports": [
+      "reviews/P08/root.md"
+    ],
+    "verified_revision": "52ea3651d29f0102866dd841a4137d2c28c605b1",
+    "research": false,
+    "demand": true,
+    "stages": {
+      "V1": "ab717a130e4ef2989ac9e7fa86385bcde746b538",
+      "V2": "ab15c39407cf34166d7ce75e1856b5edab2c1f9e",
+      "V3": "52ea3651d29f0102866dd841a4137d2c28c605b1"
+    }
+  },
+  {
+    "slot": "P09",
+    "path": "cloudmark-rally--e013--p09",
+    "title": "云底折返",
+    "owner": "/root/p09",
+    "reviewers": [
+      "/root",
+      "/root/design"
+    ],
+    "acceptance_reports": [
+      "reviews/P09/root.md",
+      "reviews/P09/design-final.md"
+    ],
+    "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "82f7fa8ac208f9d1c70e6fa8c71a9462621119b0",
+      "V2": "4a8d05bc645791441726ea9563e65f6bc708dc2d",
+      "V3": "525d92f213278a96cc99d483ea445397670035bf"
+    }
+  },
+  {
+    "slot": "P10",
+    "path": "pendant-phrasebook--e013--p10",
+    "title": "四孔练习簿",
+    "owner": "/root/p10",
+    "reviewers": [
+      "/root"
+    ],
+    "acceptance_reports": [
+      "reviews/P10/root.md"
+    ],
+    "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+    "research": false,
+    "demand": true,
+    "stages": {
+      "V1": "82f7fa8ac208f9d1c70e6fa8c71a9462621119b0",
+      "V2": "b44106e1b1987f942edd08e827ad9fb51e7a5de9",
+      "V3": "525d92f213278a96cc99d483ea445397670035bf"
+    }
+  },
+  {
+    "slot": "P11",
+    "path": "last-small-change--e013--p11",
+    "title": "最后一枚零钱",
+    "owner": "/root/p11",
+    "reviewers": [
+      "/root/design"
+    ],
+    "acceptance_reports": [
+      "reviews/P11/design-final.md"
+    ],
+    "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "5912645df8edfff74824050bf955370211ac4e8a",
+      "V2": "48f1f841dd465ccc93ef68d5c2a8f604c86a9c43",
+      "V3": "525d92f213278a96cc99d483ea445397670035bf"
+    }
+  },
+  {
+    "slot": "P12",
+    "path": "index-of-left-things--e013--p12",
+    "title": "失物索引",
+    "owner": "/root/p12",
+    "reviewers": [
+      "/root/design"
+    ],
+    "acceptance_reports": [
+      "reviews/P12/design-final.md"
+    ],
+    "verified_revision": "b5d8b57ad0f9ff04b994e257c57e9a10f9f57395",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "a485d9a75fbe2c0a3b7a146b81ac1413fb41bcb0",
+      "V2": "927a9bce5bdbdafc62a4953c96d41876d9437240",
+      "V3": "b5d8b57ad0f9ff04b994e257c57e9a10f9f57395"
+    }
+  },
+  {
+    "slot": "P13",
+    "path": "chorus-projection--e013--p13",
+    "title": "合唱投影",
+    "owner": "/root/p13",
+    "reviewers": [
+      "/root/review_systems"
+    ],
+    "acceptance_reports": [
+      "reviews/P13/systems-final.md"
+    ],
+    "verified_revision": "e151ed473f09e2a49122b4ace04e785944a0cb8c",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "c566482a49dd32c9d3a1cd97d4157219b8854a99",
+      "V2": "05563a91c46d36b4156c5f7ae07e0c49626f3def",
+      "V3": "e151ed473f09e2a49122b4ace04e785944a0cb8c"
+    }
+  },
+  {
+    "slot": "P14",
+    "path": "straggler-post--e013--p14",
+    "title": "逆邮时钟",
+    "owner": "/root/p14",
+    "reviewers": [
+      "/root/review_systems"
+    ],
+    "acceptance_reports": [
+      "reviews/P14/systems-final.md"
+    ],
+    "verified_revision": "c2e635808e7428897bf20c251a6d410488b40de7",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "c566482a49dd32c9d3a1cd97d4157219b8854a99",
+      "V2": "05563a91c46d36b4156c5f7ae07e0c49626f3def",
+      "V3": "c2e635808e7428897bf20c251a6d410488b40de7"
+    }
+  },
+  {
+    "slot": "P15",
+    "path": "last-colour--e013--p15",
+    "title": "极大颜色",
+    "owner": "/root/p15",
+    "reviewers": [
+      "/root/review_systems"
+    ],
+    "acceptance_reports": [
+      "reviews/P15/systems-final.md"
+    ],
+    "verified_revision": "e151ed473f09e2a49122b4ace04e785944a0cb8c",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "cac5ac33d26f4b521df838e16cd75abb50d58a24",
+      "V2": "05563a91c46d36b4156c5f7ae07e0c49626f3def",
+      "V3": "e151ed473f09e2a49122b4ace04e785944a0cb8c"
+    }
+  },
+  {
+    "slot": "P16",
+    "path": "turning-forest--e013--p16",
+    "title": "翻径森林",
+    "owner": "/root/p16",
+    "reviewers": [
+      "/root/review_systems"
+    ],
+    "acceptance_reports": [
+      "reviews/P16/systems-final.md"
+    ],
+    "verified_revision": "bab3737a216d676090416d8a4f474bc192b21d3d",
+    "research": false,
+    "demand": false,
+    "stages": {
+      "V1": "cac5ac33d26f4b521df838e16cd75abb50d58a24",
+      "V2": "3e736a42cb88839723fb3885d9a3782ffcb765a6",
+      "V3": "bab3737a216d676090416d8a4f474bc192b21d3d"
+    }
+  }
+]

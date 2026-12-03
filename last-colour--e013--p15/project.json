@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P15",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P15",
+  "title": "极大颜色",
+  "category": "G",
+  "owner": "/root/p15",
+  "core_mechanism": "递归吸引域求胜区，独立验证位置策略对抗任意对手路径",
+  "purpose": "算法读者求解无限奇偶博弈并核对双方胜策",
+  "inputs_outputs": "带所有者与优先级的有向图 → 胜区、策略及错误证人",
+  "summary": "求奇偶博弈胜区和走法，用反例环检验策略。",
+  "path": "last-colour--e013--p15",
+  "keywords": [
+    "last-colour",
+    "G"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B game.py solve examples/crossroads.json",
+  "demo": "evidence/crossroads-check.json",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P15/README.md",
+  "verified_revision": "e151ed473f09e2a49122b4ace04e785944a0cb8c",
+  "research": false,
+  "documented_demand": false
+}
