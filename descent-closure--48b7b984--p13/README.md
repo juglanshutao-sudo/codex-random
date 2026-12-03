@@ -16,7 +16,7 @@ python3 -B tests/v0_probe.py
 python3 -B tests/test_workflow.py
 ```
 
-示范的闭包有 13 个矩阵，7 号矩阵对应 turn 的四次连续调用，严格对角为 x、y。解释输出可对照[实存路径](evidence/weave-explanation.json)，具体输入返回 1。要复现未证结果，用 samples/shadow.json 重跑 analyze，再看[缺证证书](evidence/shadow-certificate.json)中的 witness；同一文件从 count(5) 实际会[六步返回 0](evidence/shadow-trace.json)。两个实验分别回答统一终止问题和单个输入问题。
+示范的闭包有 13 个矩阵，7 号矩阵对应 turn 的四次连续调用，严格对角为 x、y。解释输出可对照[实存路径](evidence/weave-explanation.json)，具体输入返回 1。V1 的 [旧证书](evidence/shadow-certificate.json)保留了最后一条遮蔽调用。V3 按首条匹配排除此边，得出 [proved](evidence/shadow-v3.json)；同一文件从 count(5) 实际会[六步返回 0](evidence/shadow-trace.json)。两个实验分别回答统一终止问题和单个输入问题。
 
 真实教学任务可用 `python3 descent.py analyze samples/nat-eq.json` 和 `python3 descent.py run samples/nat-eq.json equal --args '[4,4]'`。保存了[独立编码所得证书](evidence/nat-eq-certificate.json)和[有限执行记录](evidence/nat-eq-trace.json)。
 
@@ -36,7 +36,7 @@ python3 -B tests/test_workflow.py
 
 ## 阅读关系图
 
-矩阵行对应调用方形参，列对应被调方形参。字符 `<` 表示新值严格小于原值，`=` 表示已知新值不大于原值，`.` 表示未知关系。复制产生弱边，前驱产生严格边，常数和任意赋值产生空列。弱边由等值复制引入，复合后仍只承诺非增。两条匹配边沿路径复合，任一边严格则复合为严格；任一边缺失则该中间位置不提供信息。多个可用中间位置取最强信息。这种取强只发生在同一次复合内部。对同一端点的不同路径积逐个保存，不合并。
+矩阵行对应调用方形参，列对应被调方形参。字符 `<` 表示新值严格小于原值，`=` 表示已知新值不大于原值，`.` 表示未知关系。复制产生弱边，前驱产生严格边，常数零对自然数来源给出非增边，对显式正守卫来源给出严格边；其他常数和任意赋值产生空列。弱边由等值复制引入，复合后仍只承诺非增。两条匹配边沿路径复合，任一边严格则复合为严格；任一边缺失则该中间位置不提供信息。多个可用中间位置取最强信息。这种取强只发生在同一次复合内部。对同一端点的不同路径积逐个保存，不合并。
 
 以 samples/weave.json 为例，turn 将两个参数交换给 take，take 在第一个参数为正时将其前驱交还给 turn。一次往返把 (x,y) 变为 (y-1,x)；两次往返后变为 (x-1,y-1)。后者的两个严格对角就能解释连续交换为何可以终止。
 

@@ -1,4 +1,5 @@
 """Validated first-order, total-branching natural-number language."""
+from itertools import product
 import hashlib
 import json
 import re
@@ -99,7 +100,15 @@ def generators(functions):
     edges = {}
     for name in sorted(functions):
         body = functions[name]
+        # The guards observe only zero versus positive; this finite partition is exact.
+        remaining = list(product(("zero", "pos"), repeat=len(body["params"])))
         for i, rule in enumerate(body["rules"], 1):
+            tests = [(body["params"].index(p), sign) for p, sign in rule["when"].items()]
+            matching = [state for state in remaining if all(state[k] == sign for k, sign in tests)]
+            if not matching:
+                continue
+            claimed = set(matching)
+            remaining = [state for state in remaining if state not in claimed]
             if "call" not in rule:
                 continue
             rows = [["."] * len(rule["args"]) for _ in body["params"]]

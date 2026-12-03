@@ -13,8 +13,17 @@ def same(a, b):
 def direct(functions, version):
     edges = {}
     for source, body in functions.items():
+        reachable = set()
+        if version >= 3:
+            # Construct one concrete representative per guard valuation and interpret first-match.
+            for mask in range(1 << len(body["params"])):
+                values = {p: (mask >> k) & 1 for k, p in enumerate(body["params"])}
+                for number, branch in enumerate(body["rules"], 1):
+                    if all(values[p] == int(sign == "pos") for p, sign in branch["when"].items()):
+                        reachable.add(number)
+                        break
         for i, rule in enumerate(body["rules"], 1):
-            if "args" not in rule:
+            if "args" not in rule or (version >= 3 and i not in reachable):
                 continue
             rel = set()
             for old, param in enumerate(body["params"]):
@@ -52,7 +61,7 @@ def verify(program, functions, cert):
     fields = {"format", "program_sha256", "budget", "generators", "table", "idempotents",
               "omitted", "witness", "status"}
     require(isinstance(cert, dict) and set(cert) == fields, "invalid report fields")
-    require(cert["format"] in ("descent-closure/1","descent-closure/2") and cert["program_sha256"] == digest(program),
+    require(cert["format"] in ("descent-closure/1","descent-closure/2","descent-closure/3") and cert["program_sha256"] == digest(program),
             "wrong certificate version or program digest")
     budget = cert["budget"]
     require(type(budget) is int and 1 <= budget <= 2048, "invalid budget")
