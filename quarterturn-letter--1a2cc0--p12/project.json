@@ -1,0 +1,12 @@
+{
+  "project_id": "20261202-1a2cc08d37-P12",
+  "batch_id": "20261202-1a2cc08d37",
+  "title": "四次开窗的信 · Quarterturn Letter",
+  "category": "D",
+  "core_mechanism": "6×6 方阵按九个四元旋转轨道各开一孔，四向行优先排字。修改四段文稿、方向与开孔，打印同尺度字页和纸窗，实际套合后逐向阅读。",
+  "version": "V1",
+  "status": "V1 已冻结待独立评审",
+  "run": "python -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "evidence/versions.md"
+}
