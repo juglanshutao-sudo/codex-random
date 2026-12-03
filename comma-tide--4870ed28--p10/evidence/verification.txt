@@ -1,10 +1,11 @@
 FLAC 24000 Hz mono s16 | 1055040 samples | 43.96 s | master peak -1.31 dBFS
 Decoded stem-sum residual: 0 PCM counts
 Maximum cue-boundary step: 0 PCM counts
-I · 引潮 11.28s   reeds 259.2000 / 256.0000 Hz   envelope 3.1981 beats/s
-II · 折帆 20.80s   reeds 262.4400 / 256.0000 Hz   envelope 6.4353 beats/s
-III · 满汐 31.76s   reeds 265.7205 / 256.0000 Hz   envelope 9.7178 beats/s
-Retuning at 10%, 40%, 70%, 90%: [np.float64(264.73), np.float64(261.79), np.float64(258.881), np.float64(256.958)] Hz; last stable note 256.0 Hz
+I · 引潮 11.28s   reeds 259.2000 / 256.0000 Hz   offset 21.5063 cents   envelope 3.1981 beats/s
+II · 折帆 20.80s   reeds 262.4400 / 256.0000 Hz   offset 43.0126 cents   envelope 6.4353 beats/s
+III · 满汐 31.76s   reeds 265.7205 / 256.0000 Hz   offset 64.5189 cents   envelope 9.7178 beats/s
+Retuning at 10%, 40%, 70%, 90%: [264.73, 261.79, 258.881, 256.958] Hz; last stable note 256.0 Hz
+4-window audition excerpt: 11.05 s
 SDL disk playback comma-tide    frames=133120  peak=21775
 SDL disk playback drift         frames=133120  peak=8861
 SDL disk playback mooring       frames=133120  peak=8330

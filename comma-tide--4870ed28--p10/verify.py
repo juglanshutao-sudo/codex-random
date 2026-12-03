@@ -46,6 +46,7 @@ def playback():
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--play",action="store_true")
+    p.add_argument("--excerpt",action="store_true", help="export four measured windows for immediate listening")
     args = p.parse_args()
     with (ROOT/"cents.csv").open() as fp:
         cues = list(csv.DictReader(fp))
@@ -70,6 +71,7 @@ def main():
         return audio[name][round(start*sr):round((start+length)*sr)]
     tonic = scores["tonic_hz"]
     holds = [r for r in cues if r["kind"]=="hold"]
+    slices = []
     for n, r in enumerate(holds,1):
         start = float(r["start_s"])+.28
         duration = float(r["duration_s"])-.56
@@ -83,7 +85,10 @@ def main():
         inside = peaks[(peaks>.13*sr)&(peaks<(duration-.13)*sr)]
         beats = sr*(len(inside)-1)/(inside[-1]-inside[0])
         assert abs(beats-(drift-ref))<.03
-        print(f"{r['section']} {start-.28:5.2f}s   reeds {drift:.4f} / {ref:.4f} Hz   envelope {beats:.4f} beats/s")
+        cents = 1200*np.log2(drift/ref)
+        assert abs(cents-float(r["offset_cents"]))<.02
+        slices.append(slab("comma-tide",start,2.5))
+        print(f"{r['section']} {start-.28:5.2f}s   reeds {drift:.4f} / {ref:.4f} Hz   offset {cents:.4f} cents   envelope {beats:.4f} beats/s")
     glide = next(r for r in cues if r["kind"]=="glide")
     start, duration = float(glide["start_s"]),float(glide["duration_s"])
     checkpoints = []
@@ -92,10 +97,25 @@ def main():
         observed = pitch(slab("drift",start+time-.07,.14),sr)
         target = tonic*(81/80)**(len(holds)*(1-fraction))
         assert abs(observed-target)<.02
-        checkpoints.append(round(observed,3))
+        checkpoints.append(round(float(observed),3))
     rest = pitch(slab("drift",float(cues[-1]["start_s"])+.3,1),sr)
     assert abs(rest-tonic)<.007
     print("Retuning at 10%, 40%, 70%, 90%:",checkpoints,"Hz; last stable note",round(rest,4),"Hz")
+    if args.excerpt:
+        slices.append(slab("comma-tide",float(cues[-1]["start_s"])+.28,2.5))
+        parts = []
+        for sound in slices:
+            clip = sound.astype(float)
+            ramp = np.linspace(0,1,round(.02*sr))
+            clip[:len(ramp)] *= ramp
+            clip[-len(ramp):] *= ramp[::-1]
+            if parts:
+                parts.append(np.zeros(round(.35*sr)))
+            parts.append(clip)
+        comparison = np.rint(np.concatenate(parts)).astype("<i2")
+        subprocess.run(["ffmpeg","-loglevel","error","-y","-f","s16le","-ar",str(sr),"-ac","1","-i","pipe:0",
+                        str(ROOT/"evidence/landings.flac")],input=comparison.tobytes(),check=True)
+        print("4-window audition excerpt:",len(comparison)/sr,"s")
     if args.play:
         playback()
 
