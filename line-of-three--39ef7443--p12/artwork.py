@@ -1,6 +1,7 @@
 """Press-ready vector plates. SVG user units are millimetres."""
 import xml.etree.ElementTree as ET
 from model import ticks
+from lettering import exact
 
 INK, ACCENT, MUTED, LINE, PAPER = "#202925", "#13594c", "#4e6159", "#a7b2a8", "#faf9f1"
 SERIF, SANS, MONO = "DejaVu Serif,serif", "DejaVu Sans,sans-serif", "DejaVu Sans Mono,monospace"
@@ -31,9 +32,6 @@ def fit(value, width, size):
     weight = sum(1.05 if ord(c)>127 else .78 for c in value)
     return min(size,width/max(weight,1))
 
-
-def num(val):
-    return format(val,".7g")
 
 
 def header(e, second=False):
@@ -95,7 +93,7 @@ def make_plate(layout,path):
             line(g,x,y,x+side*(2.5 if labeled else 1.3),y,col,.32 if labeled else .22,
                  data_value=repr(val),data_labeled=str(int(labeled)))
             if labeled:
-                label=str(val).removesuffix(".0")
+                label=exact(val)
                 text(g,x+side*3.5,y+1,label,fit(label,21,2.9),MONO,col,"end" if side<0 else "start")
             marks[role].append([val,y,labeled])
     line(r,12,e.height-53,e.width-12,e.height-53,INK,.4)
@@ -110,7 +108,7 @@ def make_plate(layout,path):
     return marks
 
 
-def make_card(layout, reads, path):
+def make_card(layout, reads, path, numbers):
     e=layout.e
     r=header(e,True)
     w,h=e.width,e.height
@@ -143,17 +141,18 @@ def make_card(layout, reads, path):
     row_h=min(14,(h-189)/len(reads))
     for i,row in enumerate(reads):
         y=112+row_h*(i+.72)
-        for j,v in enumerate([f"{i+1:02}",num(row["a"]),num(row["b"])]):
-            text(r,cols[j],y,v,min(3.6,.65*row_h),MONO)
+        for j,v in enumerate([f"{i+1:02}",exact(row["a"]),exact(row["b"])]):
+            text(r,cols[j],y,v,fit(v,cols[j+1]-cols[j]-3,min(3.6,.65*row_h)),MONO)
         line(r,cols[3],y+1,w-14,y+1,LINE,.25)
     y=h-65
     line(r,12,y,w-12,y,INK,.4)
     text(r,12,y+8,"Answer key",4.8,SERIF)
     for i,row in enumerate(reads):
         x=12+(i%4)*(w-23)/4
-        answer=num(row["read"]) if row["read"] is not None else "outside"
-        text(r,x,y+16+6*(i//4),f"{i+1:02}   {answer}",3.1,MONO,ACCENT)
-    note=f"Contact allowance   A ±{num(e.errors[0])} mm    B ±{num(e.errors[1])} mm"
+        answer=numbers.output(row["read"]) if row["read"] is not None else "outside"
+        label=f"{i+1:02}   {answer}"
+        text(r,x,y+16+6*(i//4),label,fit(label,(w-23)/4-2,3.1),MONO,ACCENT)
+    note=f"Contact allowance   A ±{exact(e.errors[0])} mm    B ±{exact(e.errors[1])} mm"
     text(r,12,h-33,note,3,MONO)
     text(r,12,h-27,"See the interval report for partial readings at either end of C.",3,SANS,MUTED)
     calibration(r,e)

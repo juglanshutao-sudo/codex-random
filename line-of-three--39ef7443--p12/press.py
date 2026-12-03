@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from artwork import make_card, make_plate
+from lettering import KeyNumbers, exact
 from model import Edition, Layout, SpecError
 from reread import Plate
 
@@ -40,7 +41,7 @@ def segment_report(ruler, delta, target):
                p-delta<y0-1e-8 or q+delta>y1+1e-8,rounding]
 
 
-def proof_note(e,layout,segments,reads):
+def proof_note(e,layout,segments,reads,numbers):
     """Group adjacent physical tick intervals that fail the specified target."""
     unit=e.axes["C"].unit
     runs=[]
@@ -61,7 +62,7 @@ def proof_note(e,layout,segments,reads):
            f"## 超过 ±{e.target:g} {unit} 的连续读数尺段",""]
     if runs:
         lines+=["| C 值域 | 最大可见偏移 |","|---|---:|"]
-        lines += [f"| {lo:g}–{hi:g} {unit} | {worst:.4g} {unit} |" for lo,hi,worst in runs]
+        lines += [f"| {exact(lo)}–{exact(hi)} {unit} | {worst:.4g} {unit} |" for lo,hi,worst in runs]
     else:
         lines+=["各段可见偏移均在目标以内。"]
     lines+=["","端部偏出尺外的部分另见 segments.csv 的 may_run_off_paper。"
@@ -72,9 +73,9 @@ def proof_note(e,layout,segments,reads):
     for row in reads:
         v=row["read"]
         bounds=row["on_scale_interval"]
-        visible=f"{bounds[0]:.5g}–{bounds[1]:.5g}" if bounds else "无刻度"
-        answer=f"{v:.6g}" if v is not None else "—"
-        lines.append(f"| {row['a']:g} | {row['b']:g} | {answer} | {visible} | {state[row['status']]} |")
+        visible=f"{numbers.output(bounds[0],'lower')}–{numbers.output(bounds[1],'upper')}" if bounds else "无刻度"
+        answer=numbers.output(v) if v is not None else "—"
+        lines.append(f"| {exact(row['a'])} | {exact(row['b'])} | {answer} | {visible} | {state[row['status']]} |")
     lines+=["","数值来自重新读取导出 SVG 的几何坐标。实物打印后，请用直尺量取 100 mm 标定线，再用题卡记录实际读数。"]
     return "\n".join(lines)+"\n"
 
@@ -89,12 +90,13 @@ def compile_edition(spec, out):
         marks=make_plate(layout,d/"plate.svg")
         plate=Plate(d/"plate.svg")
         reads=[plate.read(*pair) for pair in e.checks]
-        make_card(layout,reads,d/"practice.svg")
+        numbers=KeyNumbers(e.target,plate.rulers["C"])
+        make_card(layout,reads,d/"practice.svg",numbers)
         delta=(1-layout.t)*e.errors[0]+layout.t*e.errors[1]
         segments=list(segment_report(plate.rulers["C"],delta,e.target))
         write_csv(d/"segments.csv",["c_min","c_max","tick_spacing_mm","worst_visible_abs_shift",
                                    "exceeds_target","may_run_off_paper","nearest_tick_rounding_abs"],segments)
-        (d/"proof.md").write_text(proof_note(e,layout,segments,reads),encoding="utf-8")
+        (d/"proof.md").write_text(proof_note(e,layout,segments,reads,numbers),encoding="utf-8")
         write_csv(d/"layouts.csv",["middle_fraction","mm_per_term","term_error"],layout.candidates)
         report=dict(title=e.title,paper_mm=[e.width,e.height],middle_fraction=layout.t,
                     projected_contact_mm=delta,target_abs=e.target,printed_marks={k:len(v) for k,v in marks.items()},
@@ -115,12 +117,21 @@ def main():
     p.add_argument("plate",type=Path)
     p.add_argument("a",type=float)
     p.add_argument("b",type=float)
+    p=commands.add_parser("budget",help="certify placement tolerances over a continuous output range")
+    p.add_argument("plate",type=Path)
+    p.add_argument("low",type=float)
+    p.add_argument("high",type=float)
+    p.add_argument("target",type=float,help="required absolute output accuracy")
+    p.add_argument("out",type=Path,help="folder for budget.svg and budget.json")
     args=parser.parse_args()
     try:
         if args.command=="read":
             if not math.isfinite(args.a) or not math.isfinite(args.b):
                 raise SpecError("contacts must be finite")
             result=Plate(args.plate).read(args.a,args.b)
+        elif args.command=="budget":
+            from budget import issue
+            result=issue(args.plate,args.low,args.high,args.target,args.out)
         else:
             result=compile_edition(args.spec,args.out)
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))

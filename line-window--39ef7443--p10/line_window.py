@@ -5,6 +5,8 @@ import json
 from decimal import Decimal, DecimalException, localcontext
 from pathlib import Path
 
+from fits_axis import load_axis, native_edges
+
 C = Decimal("299792.458")  # km/s, exact
 UNITS = {"Hz": 1, "kHz": 1000, "MHz": 10**6, "GHz": 10**9}
 FRAMES = {"TOPOCENT", "GEOCENTR", "BARYCENT", "HELIOCEN", "LSRK", "LSRD",
@@ -63,10 +65,42 @@ def read_axis(data):
     if unit not in UNITS or not isinstance(values, list) or len(values) < 2:
         raise InputError("axis requires Hz/kHz/MHz/GHz and at least two edges")
     edges = [number(value, "edge") * UNITS[unit] for value in values]
+    return rest, frame(axis), edges
+
+
+def check_edges(edges):
     ascending = edges[1] > edges[0]
     if min(edges) <= 0 or any(a == b or (b > a) != ascending for a, b in zip(edges, edges[1:])):
         raise InputError("frequency edges must be positive and strictly monotonic")
-    return rest, frame(axis), edges
+
+
+def explicit_provenance(data, nchannels):
+    meta = data.get("provenance")
+    if meta is None:
+        return None, None
+    if not isinstance(meta, dict):
+        raise InputError("provenance must be an object")
+    if "native_edge_indices_descending" in meta or "native_edge_indices" in meta:
+        keys = [k for k in ("native_edge_indices", "native_edge_indices_descending",
+                             "native_fits_channels_1_based") if k in meta]
+        count = meta.get("native_channels")
+        if len(keys) != 1 or type(count) is not int or count < 1:
+            raise InputError("native edge mapping needs one mapping and positive native_channels")
+        ids = native_edges({"edge_indices": meta[keys[0]]}, count)
+        if keys[0].endswith("descending") and ids[-1] >= ids[0]:
+            raise InputError("declared descending native edge mapping is ascending")
+    elif "native_fits_channels_1_based" in meta:
+        limits = meta["native_fits_channels_1_based"]
+        if not isinstance(limits, list) or len(limits) != 2 or any(type(i) is not int or i < 1 for i in limits):
+            raise InputError("invalid native_fits_channels_1_based")
+        if abs(limits[1]-limits[0])+1 != nchannels:
+            raise InputError("native channel mapping does not match number of displayed channels")
+        ids = native_edges({"channels": limits}, max(limits))
+    else:
+        return meta, None
+    if len(ids) != nchannels+1:
+        raise InputError("native channel mapping does not match number of displayed channels")
+    return meta, ids
 
 
 def read_windows(data, rest, axis_frame):
@@ -97,10 +131,24 @@ def read_windows(data, rest, axis_frame):
     return results
 
 
-def analyze(data):
+def analyze(data, base_dir=None, fits_override=None):
     with localcontext() as ctx:
         ctx.prec = 64
-        rest, shared_frame, edges = read_axis(data)
+        if not isinstance(data, dict):
+            raise InputError("input must be a JSON object")
+        if "fits" in data:
+            settings = data["fits"]
+            if not isinstance(settings, dict) or any(k in data for k in ("axis", "rest_hz", "provenance")):
+                raise InputError("fits supplies the axis, rest_hz and provenance")
+            path = Path(fits_override) if fits_override else (Path(base_dir or ".") / required_text(settings, "file"))
+            rest, raw_frame, edges, provenance, ids = load_axis(path, settings, C, UNITS)
+            shared_frame = frame({"frame": raw_frame})
+        else:
+            if fits_override:
+                raise InputError("--fits requires a fits configuration")
+            rest, shared_frame, edges = read_axis(data)
+            provenance, ids = explicit_provenance(data, len(edges)-1)
+        check_edges(edges)
         wins = read_windows(data, rest, shared_frame)
         rows = []
         band = [min(edges[0], edges[-1]), max(edges[0], edges[-1])]
@@ -117,9 +165,15 @@ def analyze(data):
                 weights[name] = overlap / (high-low)
             rows.append(dict(index=index, hz=[low, high], fractions=weights,
                              disputed=len(set(weights.values())) > 1))
-        return dict(schema=1, line=required_text(data, "line"), rest_hz=rest,
+        if ids is not None:
+            for row, a, b in zip(rows, ids, ids[1:]):
+                row["native_channels_1_based"] = [min(a,b)+1, max(a,b)]
+        result = dict(schema=1, line=required_text(data, "line"), rest_hz=rest,
                     frame=shared_frame, order="ascending" if edges[-1] > edges[0] else "descending",
                     measure="frequency", windows=summaries, channels=rows)
+        if provenance is not None:
+            result["provenance"] = provenance
+        return result
 
 
 def report(result):
@@ -129,14 +183,17 @@ def report(result):
         lo, hi = w["hz"]
         lines.append(f'{name} ({w["convention"]})  {lo:,.3f} .. {hi:,.3f} Hz  '
                      f'| {w["in_band_fraction"]:.2%} of window in band')
-    lines.append("index  channel MHz (low .. high)          " + "  ".join(wins))
+    has_native = "native_channels_1_based" in result["channels"][0]
+    lines.append("index  channel MHz (low .. high)          " + "  ".join(wins)
+                 + ("  | native FITS (1-based)" if has_native else ""))
     for ch in result["channels"]:
         fractions = ch["fractions"].values()
         if any(fractions):
             lo, hi = ch["hz"]
             lines.append(f'{ch["index"]:>5}  {lo/10**6:>14.8f} .. {hi/10**6:<14.8f} '
                          + "  ".join(f"{v:.6f}" for v in fractions)
-                         + ("  *" if ch["disputed"] else ""))
+                         + ("  *" if ch["disputed"] else "")
+                         + (f'  | {ch["native_channels_1_based"][0]}..{ch["native_channels_1_based"][1]}' if has_native else ""))
     lines.append("* different frequency fractions across windows; channel index starts at 0.")
     return "\n".join(lines)
 
@@ -179,10 +236,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--json", action="store_true", help="include every channel, even outside the window")
+    parser.add_argument("--fits", type=Path, help="override the primary FITS or .hdr path in a fits configuration")
     args = parser.parse_args(argv)
     try:
         data = load_json(args.input)
-        result = analyze(data)
+        result = analyze(data, args.input.parent, args.fits)
         print(render_json(result) if args.json else report(result))
     except (OSError, ValueError, DecimalException) as exc:
         parser.exit(2, f"line-window: {exc}\n")

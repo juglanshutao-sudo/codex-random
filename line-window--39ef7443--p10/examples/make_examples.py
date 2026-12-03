@@ -1,10 +1,12 @@
 """Recreate examples using factual spectral WCS cards transcribed from the sources."""
 import argparse
-import json
+import sys
 from decimal import Decimal as D
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from line_window import render_json
 C = D("299792.458")
 CONVS = ("radio", "optical", "relativistic")
 HI4PI = "https://github.com/astropy/astropy-data/blob/b0396162e2c42ac7c28d52665080925b9e1228e5/tutorials/FITS-cubes/reduced_TAN_C14.fits"
@@ -12,12 +14,11 @@ VLA = "https://github.com/radio-astro-tools/spectral-cube/blob/a6128fd58432003fb
 
 
 def emit(name, line, rest, frame, edges, limits, metadata):
-    # Floats are used only for serializing this specific example frequency axis.
-    obj = dict(line=line, rest_hz=float(rest),
-               axis=dict(frame=frame, unit="Hz", edges=list(map(float, edges))),
+    obj = dict(line=line, rest_hz=rest,
+               axis=dict(frame=frame, unit="Hz", edges=list(edges)),
                windows=[dict(name=k, frame=frame, convention=k, km_s=limits) for k in CONVS],
                provenance=metadata)
-    (HERE / name).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+    (HERE / name).write_text(render_json(obj) + "\n")
 
 
 def make():
@@ -27,7 +28,7 @@ def make():
     edges = [D("1378351174.05") + (D(i) + D("0.5") - 32)*D("97656.25") for i in groups]
     emit("3c353.json", "3C353 · H I 21 cm", D("1420405752"), "TOPOCENT",
          reversed(edges), [8950, 9070],
-         dict(source=VLA, date_obs="1998-09-29", native_channels=63,
+         dict(source=VLA, wcs="primary", source_header_sha256="f367d7c3c4e5a3ca35a329b8d55a989e75a4cbd2bb8586dc2e60063fd2383a4b", date_obs="1998-09-29", native_channels=63,
               native_edge_indices_descending=groups[::-1],
               transformation="Grouped adjacent native channels; reversed frequency order."))
 
@@ -37,7 +38,7 @@ def make():
         v = (D(i) - D("0.5") - D("225.2033585224447")) * D("2670.899035984071") / 1000
         edges.append(D("1420405751.77") * (1-v/C))
     emit("hi4pi.json", "HI4PI C14 · H I 21 cm", D("1420405751.77"), "LSRK",
-         edges, [-8, 12], dict(source=HI4PI, native_fits_channels_1_based=[216, 234],
+         edges, [-8, 12], dict(source=HI4PI, wcs="primary", source_header_sha256="dd65d55db06383c7e3e20c42203d116b1b5786c7305871b32bb06baef9281850", native_fits_channels_1_based=[216, 234],
                                 transformation="Linear VRAD bounds converted to frequency."))
 
 

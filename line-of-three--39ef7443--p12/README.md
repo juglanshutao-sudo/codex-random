@@ -64,4 +64,24 @@ paper_mm 为 [宽, 高]，宽 170–420 mm，高 235–500 mm。min_tick_mm 限�
 
 - [V0 预设假设及判据](evidence/v0/hypothesis.md) 和 [实际探针输出](evidence/v0/observed.txt)。不等距对数尺中，按真实横坐标读 12；误用算术中点会读到 14.1311。
 - [V1 校验记录](evidence/v1/verification.md)、[900 组原始落点](evidence/v1/probes.csv) 和 [10 项测试输出](evidence/v1/tests.txt)。三款纸幅的 PDF 均已渲染、开图检查，并测量导出标定线。
-- [需求证据和三份公开参照](references.md)。[印样与源码冻结清单](evidence/v1/SHA256SUMS) 可在项目根目录执行 `sha256sum -c evidence/v1/SHA256SUMS` 核对。
+- [需求证据和三份公开参照](references.md)。[V1 印样与源码冻结清单](evidence/v1/SHA256SUMS) 对应评审基线 64072b47f409a002e7ac73d4ffcfe9712067b2b7。
+
+## 修订校样
+
+V2 修复大偏移窄值域的题卡和文字读数，新增静态 SVG 可见性核对。[修复记录与大数印样](evidence/v2/changes.md)。read 的输入应为本项目的静态版式，支持改动刻线坐标与可见数字。关闭的尺层、透明笔画、CSS、蒙版和变换等编辑会明确报错。
+
+## 从读数目标反推落尺公差
+
+印刷用量图要在 80–150 mL 范围内读到 ±1 mL，两端沿轴放置直尺时可以偏多少？V3 的 budget 命令直接读取已导出的图版，为选定的连续输出范围生成一页控制卡。第一张图展示同时可用的 A/B 公差组合，下方的横向 100 mm 与纵向 20 mm 线段供实印核尺。[可打印公差控制卡](demo/ink/budget/budget.pdf) · [原始结果](demo/ink/budget/budget.json)
+
+```sh
+python press.py budget demo/ink/plate.svg 80 150 1 /tmp/press-budget
+python render.py --budget /tmp/press-budget
+python evidence/v3/check.py
+```
+
+在该范围内，给中尺留 **0.2049 mm** 双向轴向余量即可保证目标。两外尺的合成公差为 0.64δA + 0.36δB。原定 ±0.35 和 ±0.55 mm 合计 0.422 mm，超出预算。若 B 仍取 ±0.55 mm，控制卡给出 A 可用 ±0.01079 mm；若要保留 A 的 ±0.35 mm，仅这一端对中轴的贡献已超过预算。按原定公差在 150 mL 附近落尺，独立解析计算得最大偏移约 2.060 mL。
+
+命令覆盖任意本项目变换，要求所选中心范围的每个值都能由两个外尺读到。对包含终端的范围，双侧且始终落在纸上的公差上限为零。接触模型只计两外尺沿轴偏差、假定中心连续插读。保守斜率下界可能留有余量。粗刻度取整另见 segments.csv，实体纸张的实际精度依赖打印和读尺操作。
+
+[反算原理与逐项复核](evidence/v3/verification.md) · [V2 源码快照](evidence/v2/source.tar.gz) · [V3 冻结清单](evidence/v3/SHA256SUMS)

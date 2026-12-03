@@ -5,6 +5,7 @@ No scale factor, middle fraction, analytic inverse or layout origin is imported.
 """
 from bisect import bisect_left
 import math
+import re
 from itertools import product
 import xml.etree.ElementTree as ET
 
@@ -102,15 +103,67 @@ class Ruler:
         return (lo+hi)/2
 
 
+def visible_rulers(root):
+    """Check the supported static SVG subset before decoding its ink."""
+    parents={child:parent for parent in root.iter() for child in parent}
+    allowed={N+t for t in ("svg","g","title","desc","rect","line","text","circle")}
+    for node in root.iter():
+        if node.tag not in allowed or any(k in node.attrib for k in (
+            "class","style","transform","filter","mask","clip-path"
+        )):
+            raise ValueError("unsupported SVG styling, transform, or element; use the static plate")
+    groups={}
+    for role in "ABC":
+        found=root.findall(f".//{N}g[@id='ruler-{role}']")
+        if len(found)!=1:
+            raise ValueError(f"expected one visible ruler {role}")
+        group=found[0]
+        nodes=list(group.iter())
+        parent=group
+        while parent in parents:
+            parent=parents[parent]
+            nodes.append(parent)
+        for node in nodes:
+            if node.get("display","inline")!="inline" or node.get("visibility","visible")!="visible":
+                raise ValueError(f"ruler {role} has hidden marks or layer")
+            for prop in ("opacity","stroke-opacity","fill-opacity"):
+                if float(node.get(prop,"1"))!=1:
+                    raise ValueError(f"ruler {role} uses unsupported transparency")
+            if node.tag==N+"line":
+                if float(node.get("stroke-width","0"))<=0 or node.get("stroke") not in ("#202925","#13594c"):
+                    raise ValueError(f"ruler {role} has an unprinted or unsupported stroke")
+            elif node.tag==N+"text":
+                if float(node.get("font-size","0"))<=0 or node.get("fill") not in ("#202925","#13594c"):
+                    raise ValueError(f"ruler {role} has an unprinted or unsupported numeral")
+        groups[role]=group
+    return groups
+
+
 class Plate:
     def __init__(self, path):
         try:
-            root = ET.parse(path).getroot()
+            document=ET.iterparse(path,events=("end","pi"))
+            for event,_ in document:
+                if event=="pi":
+                    raise ValueError("unsupported SVG processing instruction or stylesheet")
+            root=document.root
         except ET.ParseError as err:
             raise ValueError("invalid SVG XML") from err
         if root.tag != N+"svg" or any("transform" in el.attrib for el in root.iter()):
             raise ValueError("expected an untransformed Line of Three SVG")
-        self.rulers = {r:Ruler(root.find(f".//{N}g[@id='ruler-{r}']")) for r in "ABC"}
+        dims=[]
+        for key in ("width","height"):
+            match=re.fullmatch(r"(\d+(?:\.\d+)?)mm",root.get(key,""))
+            if not match:
+                raise ValueError("plate requires explicit paper dimensions in millimetres")
+            dims.append(float(match.group(1)))
+        try:
+            box=[float(v) for v in root.get("viewBox","").split()]
+        except ValueError as err:
+            raise ValueError("invalid paper viewBox") from err
+        if box!=[0,0,*dims] or min(dims)<=0 or any(node is not root for node in root.iter(N+"svg")):
+            raise ValueError("reading requires one viewport with one user unit per millimetre")
+        self.rulers = {r:Ruler(group) for r,group in visible_rulers(root).items()}
         if not self.rulers["A"].x < self.rulers["C"].x < self.rulers["B"].x:
             raise ValueError("middle axis must be between outside axes")
         self.err = [float(root.get("data-error-"+r,"nan")) for r in "ab"]

@@ -125,6 +125,44 @@ class PressTests(unittest.TestCase):
         tree.write(self.path)
         self.assertAlmostEqual(Plate(self.path).read(10,4)["read"],16,places=7)
 
+    def test_visible_questions_answers_and_outward_intervals_at_offset(self):
+        from decimal import Decimal
+        plate=self.build(json.loads((ROOT/'docs/reviews/arts-offset-v1.json').read_text()))
+        dest=self.path.parent
+        card=[n.text for n in ET.parse(dest/'practice.svg').iter(N+'text')]
+        for expected in ('1000000.1','1000000.4','01   1000000.35','02   1000000.65'):
+            self.assertIn(expected,card)
+        proof=(dest/'proof.md').read_text()
+        for a in (1000000.1,1000000.4):
+            line=next(s for s in proof.splitlines() if s.startswith(f"| {a} |"))
+            _,_,_,answer,interval,_,_=line.split('|')
+            self.assertEqual(float(answer),a+.25)
+            lo,hi=map(Decimal,interval.strip().split('–'))
+            row=plate.read(a,.25)
+            self.assertLessEqual(lo,Decimal(str(row['on_scale_interval'][0])))
+            self.assertGreaterEqual(hi,Decimal(str(row['on_scale_interval'][1])))
+
+    def test_visible_geometry(self):
+        self.build(BASE)
+        for node,key,val in [('group','display','none'),('parent','visibility','hidden'),
+                             ('group','style','display:none'),('line','stroke-width','0'),
+                             ('text','fill','none'),('text','opacity','0')]:
+            with self.subTest(node=node,key=key):
+                tree=ET.parse(self.path)
+                group=tree.find(f".//{N}g[@id='ruler-C']")
+                if node=='parent':
+                    parent=ET.SubElement(tree.getroot(),N+'g')
+                    tree.getroot().remove(group)
+                    parent.append(group)
+                    element=parent
+                else:
+                    element=group if node=='group' else group.find(N+node)
+                element.set(key,val)
+                bad=self.root/'invalid.svg'
+                tree.write(bad)
+                with self.assertRaises(ValueError):
+                    Plate(bad)
+
     def test_invalid_plate(self):
         for bad in ['<svg/>','not xml']:
             p=self.root/'bad.svg'

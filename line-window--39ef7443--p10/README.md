@@ -3,8 +3,8 @@
 给射电光谱的速度选窗算出每一道实际覆盖的频率比例。用同一组速度数值比较三种 Doppler 约定，或比较同一约定下的多个窗口。安装 Python 3.10+ 即可离线运行。
 
 ```sh
-python line_window.py examples/3c353.json
-python line_window.py examples/hi4pi.json
+python line_window.py examples/3c353-fits.json
+python line_window.py examples/hi4pi-fits.json
 python line_window.py examples/3c353.json --json > /tmp/line-window-result.json
 python -B -m unittest -v
 ```
@@ -12,6 +12,19 @@ python -B -m unittest -v
 **从 3C353 看差别。** VLA 的 3C353 频率轴来自已发表的天文 WCS 示例。我们沿原始 63 道的真实边界组成 19 个不等宽的展示道，按降频输出。把 8950–9070 km/s 解释为射电速度，第 11 道完整入窗，第 10 道入窗 30.4664%。若采用光学速度，第 6 道完整入窗，第 10 道完全落在窗外。第 7 道有 32.8560% 落在光学窗内，40.2122% 落在相对论窗内。这里的速度范围是演示选择。见 [终端输出](examples/3c353.txt) 与 [全道 JSON](examples/3c353-report.json)。
 
 **从 HI4PI 看小差别。** 在 HI4PI 的 C14 巡天数据上用 −8 至 +12 km/s 选窗。连续七道完整入窗，两端分别部分入窗。三种约定在红端只相差几 Hz，输出保留这个差别。程序给出的道号 6 对应原 FITS 谱轴的一基道号 222。可离线查看 [结果](examples/hi4pi.txt) 和 [同方向 19 个巡天通道的实测亮温](evidence/hi4pi-sightline.txt)。
+
+## 从 FITS 主谱轴选道
+
+随附的两个 `.hdr` 是从科学资料转录的最少主 WCS 数值卡，可离线体验。持有原始文件时，用 `--fits` 将同一选窗应用于二进制 FITS 主头或 ASCII 头表。读取器只需要主头块，不加载天区像素。每个命中道都列出 `native_channels_1_based`（首尾均含）；输入方向反转或合并不同数量的原通道后，仍可定位原数据。机器报告还带文件名、头指纹、指纹覆盖范围、主 WCS、谱轴编号和线性坐标卡。头指纹可核对坐标定义，整文件身份另见来源复核记录。
+
+```sh
+python line_window.py examples/hi4pi-fits.json --fits reduced_TAN_C14.fits --json
+python line_window.py examples/3c353-fits.json --fits greisen2006.hdr
+```
+
+配置示例见 [HI4PI 原道片段](examples/hi4pi-fits.json) 和 [VLA 不等宽分组](examples/3c353-fits.json)。`fits.channels: [216,234]` 选择原一基第 216 至 234 道；写作 `[234,216]` 可倒序。按组取道时用 `fits.edge_indices` 传入严格单调的**零基边界**，其中 0 为原道 1 的左像素界。连续边界 36、33 对应一基原道 34–36。两种选择写法择一；均省略时读取整条谱轴，单次最多一百万个连续道。文件相对路径以配置所在目录为准。
+
+主坐标解须显式给出可分离的线性 FREQ（Hz/kHz/MHz/GHz）或 VRAD（m/s、km/s）、CRPIX、CRVAL、CDELT、静止频率及 SPECSYS。谱轴 PC 项只支持单位行列，CD 矩阵、非零 CROTA、非线性谱轴、坐标扭曲和扩展 HDU 均超出接口范围。二进制输入为未压缩的 FITS 主头，文本头列表须以 `.hdr` 命名。文件可以包含备选 WCS，工具只取无后缀的主解。报告中的频率均按原坐标系给出。[实际 FITS 导出示例](examples/hi4pi-fits-report.json)
 
 ## 导入自己的数据
 

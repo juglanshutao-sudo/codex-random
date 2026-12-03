@@ -10,3 +10,15 @@
 python examples/make_examples.py
 python examples/make_examples.py --verify-cube reduced_TAN_C14.fits
 ```
+
+### 复核固定原件与 FITS 接口
+
+`headers/3c353.hdr` 与 `headers/hi4pi.hdr` 是自行整理的主谱轴数值卡摘要，供离线选道使用。FITS 模式中 `header_sha256` 总是对本次实际打开的文件内容计算：文本为完整列表，二进制为读至 END 所在块的整个主头。摘要与原文件的指纹因此不同。建议先对固定版本做一次全文件核验。以下脚本检查两个整文件的 SHA-256，然后通过实际 CLI 和 Astropy 的 WCS、Doppler equivalencies 核对每个半像素界和所有原道编号。
+
+```sh
+curl -fL https://raw.githubusercontent.com/radio-astro-tools/spectral-cube/a6128fd58432003fbf51627bb766e80d0038d906/spectral_cube/tests/data/greisen2006.hdr -o /tmp/greisen2006.hdr
+curl -fL https://raw.githubusercontent.com/astropy/astropy-data/b0396162e2c42ac7c28d52665080925b9e1228e5/tutorials/FITS-cubes/reduced_TAN_C14.fits -o /tmp/reduced_TAN_C14.fits
+python evidence/verify_sources.py /tmp/greisen2006.hdr /tmp/reduced_TAN_C14.fits
+```
+
+旧的道界 JSON 路径也保留 `provenance` 并验证来源道号的个数和顺序。若用户提供的频率列表没有原道索引，报告仅列能从输入确定的本地索引。
