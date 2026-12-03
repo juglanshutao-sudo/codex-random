@@ -1,0 +1,10 @@
+L=24 T=2.269185 abs_m; 1,000,000 neighbor slots (production only)
+method    warm slots  usable slots        ESS       MCSE  slots for target SE
+metro      2,359,296     1,000,000       7.50    0.05164           26,662,673
+wolff      2,295,209     1,000,000     184.23    0.01334            1,780,164
+Target SE = 0.01. Values are asymptotic estimates for one chain.
+L=24 T=2.269185 abs_m; 1,000,000 neighbor slots (including one mean warm-up)
+method    warm slots  usable slots        ESS       MCSE  slots for target SE
+metro      2,359,296             0       0.00        n/a           29,021,969
+wolff      2,295,209             0       0.00        n/a            4,075,373
+Target SE = 0.01. Values are asymptotic estimates for one chain.

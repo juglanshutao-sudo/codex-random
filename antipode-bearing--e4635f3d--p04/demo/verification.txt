@@ -1,0 +1,40 @@
+table01 s_m=0 azi1_deg=0 azi2_deg=0 m12_m=0
+table02 s_m=9.313e-10 azi1_deg=3.553e-15 azi2_deg=2.842e-14 m12_m=9.313e-10
+solve6 s_m=0.0001467
+solve9 s_m=0.0002419
+Double solution endpoint closure (m) [5.291611084071569e-10, 8.822803607884492e-10]
+960 次逆解扰动 · 30 个条件 · libproj.so.25
+H1 通过 7/7，最大分位数比 7.6e-06
+H2 反例 north-0.25m，方位差 +178.0790893°，距离差 -1.28629564 m
+条件                 半径 m    另支/可比     最大方位差
+ordinary-sphere        0.1      0/32       1.341429e-06°
+ordinary-sphere          1      0/32       1.341429e-05°
+ordinary-sphere         10      0/32       0.0001341429°
+ordinary-WGS84         0.1      0/32       1.330393e-06°
+ordinary-WGS84           1      0/32       1.330393e-05°
+ordinary-WGS84          10      0/32       0.0001330393°
+south-100m             0.1      0/32       8.786974e-05°
+south-100m               1      0/32       0.0008786975°
+south-100m              10      0/32       0.008786985°
+south-2m               0.1      0/32       8.800184e-05°
+south-2m                 1      0/32       0.0008800185°
+south-2m                10     13/32       178.0786°
+north-0.25m            0.1      0/32       8.80042e-05°
+north-0.25m              1     13/32       178.0712°
+north-0.25m             10     15/32       178.0791°
+exact-cut              0.1      0/0        多解
+exact-cut                1      0/0        多解
+exact-cut               10      0/0        多解
+north-2m               0.1      0/32       8.800183e-05°
+north-2m                 1      0/32       0.0008800184°
+north-2m                10     13/32       178.0786°
+north-100m             0.1      0/32       8.786925e-05°
+north-100m               1      0/32       0.0008786926°
+north-100m              10      0/32       0.008786936°
+edge-0.25m             0.1      0/32       0.005937435°
+edge-0.25m               1     13/32       13.97167°
+edge-0.25m              10     15/32       14.44962°
+outside-cut            0.1      0/32       0.0001288377°
+outside-cut              1      0/32       0.001288377°
+outside-cut             10      0/32       0.01288377°
+All reference, metric, ambiguity, branch, wrap and sphere checks passed.
