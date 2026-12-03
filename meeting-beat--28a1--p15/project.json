@@ -22,9 +22,24 @@
     "sundial choir"
   ],
   "version": "3.0",
-  "status": "awaiting_independent_retest",
+  "status": "已通过独立终审",
   "run": "python canon.py examples/middle.json \"$(mktemp -d)/middle\"",
-  "demo": [
+  "demo": "demo/middle/mix.wav",
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "meeting-beat--28a1--p15",
+  "validated_commit": "49b3a3880003e6904a6da04f57cb3d4e705310dc",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "49b3a3880003e6904a6da04f57cb3d4e705310dc"
+      }
+    ]
+  },
+  "demonstrations": [
     "demo/middle/mix.wav",
     "demo/middle/ruler.png",
     "demo/end/mix.wav",
@@ -35,6 +50,5 @@
     "demo/atlas/cues.csv",
     "demo/blind/fern.wav",
     "demo/blind/slate.wav"
-  ],
-  "review": "REVIEW.md"
+  ]
 }
