@@ -7,6 +7,7 @@ from itertools import combinations, product
 from pathlib import Path
 
 from panel import audit
+from verify import verify
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / "evidence"
@@ -71,7 +72,8 @@ def main():
     output.mkdir(exist_ok=True, parents=True)
     named = []
     for name, budgets in [("crossing", range(1, 13)), ("relaxed", range(1, 9)),
-                          ("symmetric", range(1, 9)), ("excluded", range(1, 9)), ("impossible", [2])]:
+                          ("symmetric", range(1, 9)), ("excluded", range(1, 9)), ("impossible", [2]),
+                          ("star", range(1, 7)), ("large", [1])]:
         case = load_case(name)
         for budget in budgets:
             row = audit(case, budget)
@@ -80,6 +82,7 @@ def main():
             else:
                 assert row["status"] == "ok"
                 check_row(case, row)
+            verify(case,row)
             named.append(dict(case=name, **row))
     with (output/"cases.jsonl").open("w", encoding="utf-8") as stream:
         for row in named:
@@ -91,6 +94,8 @@ def main():
             row = audit(case, budget)
             assert [tuple(p) for p in row["panels"]] == allowed
             check_row(case, row)
+            verify(case,row)
+            c = row["continuous"]
             oracle = independent(allowed, "ABCD", budget)
             assert Fraction(oracle, budget) == Fraction(row["optimal"]["minimum"])
             family.append(dict(mask=mask, allowed=" ".join("".join(e) for e in allowed),
@@ -98,7 +103,11 @@ def main():
                                structural_zero=" ".join(row["structural_zero"]),
                                uniform=row["uniform"]["minimum"], rounded=row["rounded"]["minimum"],
                                repaired=row["repaired"]["minimum"], optimal=row["optimal"]["minimum"],
-                               oracle_min_count=oracle))
+                               oracle_min_count=oracle, continuous_status=c["status"],
+                               continuous_lower=c["lower"],continuous_upper=c["upper"],
+                               loss_lower=c["loss_lower"],loss_upper=c["loss_upper"],
+                               committee_probabilities=" ".join(c["lottery"]),
+                               person_prices_ABCD=" ".join(c["person_weights"].values())))
     write_csv(output/"graphs.csv", family)
     drops = doubles = 0
     for i in range(0, len(family), 4):
@@ -113,6 +122,10 @@ def main():
                   optimal_beats_uniform=sum(Fraction(r["optimal"]) > Fraction(r["uniform"]) for r in family),
                   optimal_below_uniform=sum(Fraction(r["optimal"]) < Fraction(r["uniform"]) for r in family),
                   repair_below_optimal=sum(Fraction(r["repaired"]) < Fraction(r["optimal"]) for r in family))
+    counts.update(continuous_exact=sum(r["continuous_status"] == "exact" for r in family),
+                  zero_ticket_loss=sum(Fraction(r["loss_upper"]) == 0 for r in family),
+                  positive_ticket_loss=sum(Fraction(r["loss_lower"]) > 0 for r in family),
+                  maximum_ticket_loss=str(max(Fraction(r["loss_upper"]) for r in family)))
     (output/"summary.json").write_text(json.dumps(counts, indent=2)+"\n")
     print(json.dumps(counts, ensure_ascii=False))
 

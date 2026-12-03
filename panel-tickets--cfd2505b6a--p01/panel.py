@@ -1,11 +1,12 @@
 """Exact audits of finite uniform lotteries over quota-feasible committees."""
 import argparse
 import json
-import sys
 from fractions import Fraction
 from itertools import combinations, combinations_with_replacement
 from math import comb
 from pathlib import Path
+
+from continuous import bound
 
 MAX_PANELS = 100_000
 MAX_BOOKS = 200_000
@@ -117,7 +118,7 @@ def audit(data, budget):
     if not integer(budget) or not 1 <= budget <= MAX_TICKETS:
         raise ValueError(f"票数须为 1 到 {MAX_TICKETS} 之间的整数")
     ids, panels = feasible(data)
-    result = {"title": data["title"], "budget": budget, "seats": data["seats"],
+    result = {"schema_version":3, "title": data["title"], "budget": budget, "seats": data["seats"],
               "ids": ids, "panels": [[ids[i] for i in p] for p in panels]}
     if not panels:
         return dict(result, status="infeasible")
@@ -150,7 +151,7 @@ def audit(data, budget):
                 structural_zero=[key for key in ids if uniform["counts"][key] == 0],
                 uniform=uniform, rounded=metrics(ids, panels, rounded),
                 repaired=metrics(ids, panels, repaired), swaps=swaps,
-                optimal=metrics(ids, panels, optimum))
+                optimal=metrics(ids, panels, optimum), continuous=bound(ids,panels,optimum))
 
 
 def pretty(row):
@@ -165,6 +166,10 @@ def pretty(row):
         print("\t".join([person] + [row[key]["marginals"][person]
                                     for key in ("uniform", "rounded", "repaired", "optimal")]))
     print("最低\t" + "\t".join(row[k]["minimum"] for k in ("uniform", "rounded", "repaired", "optimal")))
+    c = row["continuous"]
+    print(f'有限票册最低机会 {row["optimal"]["minimum"]}，连续机会区间 [{c["lower"]}, {c["upper"]}]，'
+          f'整数票数损失 [{c["loss_lower"]}, {c["loss_upper"]}]。')
+    print("上下界相合，连续最优已证。" if c["status"] == "exact" else "上下界尚有间距。")
     first = 1
     print("最优票册（均匀抽一个编号）")
     for members, copies in zip(row["panels"], row["optimal"]["weights"], strict=True):

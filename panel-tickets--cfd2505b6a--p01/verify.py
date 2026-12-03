@@ -99,6 +99,40 @@ def verify_metrics(data, ids, panels, book, name):
     same(data, expected, name)
 
 
+def read_fraction(value):
+    require(isinstance(value, str), "见证分数类型")
+    try:
+        fraction = Fraction(value)
+    except (ValueError,ZeroDivisionError) as exc:
+        raise ValueError("见证含无效分数") from exc
+    require(str(fraction) == value and fraction >= 0, "见证须为非负最简分数")
+    return fraction
+
+
+def verify_continuous(data, ids, panels, finite):
+    require(isinstance(data,dict), "continuous")
+    same(sorted(data), sorted(["status","lottery","person_weights","lower","upper",
+                               "loss_lower","loss_upper"]), "连续证书字段")
+    lottery, prices = data["lottery"],data["person_weights"]
+    require(isinstance(lottery,list) and len(lottery) == len(panels), "连续票重数量")
+    require(isinstance(prices,dict) and set(prices) == set(ids), "对偶成员")
+    lottery = list(map(read_fraction,lottery))
+    prices = [read_fraction(prices[key]) for key in ids]
+    require(sum(lottery) == sum(prices) == 1, "两组见证权重之和")
+    margins = [Fraction(0)]*len(ids)
+    panel_sums = []
+    for mass,panel in zip(lottery,panels,strict=True):
+        panel_sums.append(sum(prices[i] for i in panel))
+        for i in panel:
+            margins[i] += mass
+    lower, upper = min(margins), max(panel_sums)
+    require(finite <= lower <= upper, "连续上下界关系")
+    for field,expected in (("lower",lower),("upper",upper),("loss_lower",lower-finite),
+                           ("loss_upper",upper-finite)):
+        same(data[field],str(expected),field)
+    same(data["status"],"exact" if lower == upper else "interval","连续证明状态")
+
+
 def verify(case, row):
     require(isinstance(row, dict), "证书对象")
     b = row.get("budget")
@@ -107,11 +141,16 @@ def verify(case, row):
     header = {"title":case["title"], "seats":case["seats"], "budget":b, "ids":ids,
               "panels":[[ids[i] for i in panel] for panel in panels],
               "status":"ok" if panels else "infeasible"}
+    current = "schema_version" in row
+    if current:
+        header["schema_version"] = 3
     if not panels:
         same(row, header, "空可行集字段")
         return "配额无可行委员会，票数与空结果结构已复核。"
     methods = {"uniform","rounded","repaired","optimal"}
     fields = set(header) | methods | {"books","maximin_books","structural_zero","swaps"}
+    if current:
+        fields.add("continuous")
     same(sorted(row), sorted(fields), "证书字段")
     for field,value in header.items():
         same(row[field], value, field)
@@ -128,7 +167,11 @@ def verify(case, row):
     same(row["maximin_books"], ties, "maximin_books")
     for label,book in (("uniform",range(m)), ("rounded",rounded), ("repaired",repaired), ("optimal",winner)):
         verify_metrics(row[label], ids, panels, book, label)
-    return f"四列票重、分母与边际一致。{method}核对 {books} 种票册，修补步数、最优值、二级决胜及主目标并列数一致。"
+    note = "旧版证书，只含有限票册。"
+    if current:
+        verify_continuous(row["continuous"],ids,panels,Fraction(row["optimal"]["minimum"]))
+        note = "连续上下界及整数损失的分数见证成立。"
+    return f"{note}四列票重、分母与边际一致。{method}核对 {books} 种票册，修补步数、最优值、二级决胜及主目标并列数一致。"
 
 
 def main():

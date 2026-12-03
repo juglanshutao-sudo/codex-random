@@ -33,6 +33,8 @@ def main():
         ax.tick_params(length=0,pad=5)
     xs = [r["budget"] for r in rows]
     ys = [float(Fraction(r["optimal"]["minimum"])) for r in rows]
+    continuous = [float(Fraction(r["continuous"]["upper"])) for r in rows]
+    left.plot(xs,continuous,color="#526474",linestyle=":",lw=2,label="Continuous optimum")
     left.plot(xs,ys,color=teal,marker="o",markersize=5,linewidth=2,label="Optimal ticket book")
     baseline = float(Fraction(at_two["uniform"]["minimum"]))
     left.axhline(baseline,color=gold,linestyle=(0,(4,3)),lw=1.6,label="Uniform over committees")
