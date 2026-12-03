@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from acoustics import RATE, ROOT, impulse, project, strike
+from acoustics import RATE, ROOT, impulse, project, resonance, strike
 
 
 from export_audio import CONTROLS, MASTER, publish, validate_names
@@ -18,6 +18,7 @@ def render(folder, out):
     score = json.loads((folder / "score.json").read_text())
     rooms = json.loads((folder / "spaces.json").read_text())
     fields = {name: impulse(room) for name, room in rooms.items()}
+    modal_fields = {name: resonance(room, len(fields[name])) for name, room in rooms.items() if room.get("modal_returns")}
     parts = score["parts"]
     with (folder / "phrases.csv").open() as f:
         phrases = list(csv.DictReader(f))
@@ -33,6 +34,9 @@ def render(folder, out):
         start, stretch, level, dry, send, pan = (float(row[k]) for k in ("start","stretch","level","direct","send","pan"))
         if not (0 <= start < end/RATE and stretch > 0 and -1 <= pan <= 1 and min(level, dry, send) >= 0):
             raise ValueError(f"phrases.csv:{line}: time, pan, or gain outside range")
+        ring = float(row.get("ring", 0))
+        if not 0 <= ring <= 1:
+            raise ValueError(f"phrases.csv:{line}: ring must lie between 0 and 1")
         side = (pan + 1) * math.pi / 4
         direct = dry * np.array([math.cos(side), math.sin(side)])
         part = max((p for p in parts if p["at"] <= start), key=lambda p: p["at"])
@@ -44,13 +48,16 @@ def render(folder, out):
             key = (room, note, voice["beater"])
             if key not in cache:
                 source = strike(note, voice["beater"])
-                cache[key] = source, project(source, fields[room])
-            source, field = cache[key]
+                modal = project(source, modal_fields[room]) if room in modal_fields else None
+                cache[key] = source, project(source, fields[room]), modal
+            source, field, modal = cache[key]
             if pos < 0 or pos + len(field) > end:
                 raise ValueError(f"phrases.csv:{line}: increase end_s to leave the complete decay")
             gain = level * voice["accent"]
             mix[pos:pos+len(source)] += gain * source[:, None] * direct
             mix[pos:pos+len(field)] += gain * send * field
+            if ring and modal is not None:
+                mix[pos:pos+len(modal)] += gain * send * ring * modal
     peak = np.max(np.abs(mix))
     if not 0 < peak < np.inf:
         raise ValueError("score is silent or non-finite")
@@ -61,6 +68,8 @@ def render(folder, out):
     controls = {CONTROLS[0]: np.repeat(source[:, None]/np.sqrt(2), 2, axis=1)}
     for key, room in zip(CONTROLS[1:], ("passage", "vacancy")):
         controls[key] = project(source, fields[room])
+        if room in modal_fields:
+            controls[key] += project(source, modal_fields[room])
     common = .75 / max(np.max(np.abs(x)) for x in controls.values())
     files = {MASTER + ".wav": mix}
     for i, part in enumerate(parts):

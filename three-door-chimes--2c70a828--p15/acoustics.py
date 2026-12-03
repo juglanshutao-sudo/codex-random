@@ -30,6 +30,24 @@ def impulse(room):
     return output
 
 
+def resonance(room, frames):
+    """Delayed pressure modes, driven by the same strike as the discrete reflections."""
+    response = np.zeros((frames, 2))
+    for mode in room.get("modal_returns", []):
+        hz, tau = mode["hz"], mode["decay_s"]
+        start = round(mode["onset_ms"] * RATE / 1000)
+        if not (0 < hz < RATE / 2 and tau > 0 and 0 <= start < frames):
+            raise ValueError("invalid modal return frequency, decay or onset")
+        time = np.arange(frames - start) / RATE
+        # Scale so the gain near resonance does not grow when decay is lengthened.
+        ring = (2 / (RATE * tau) * np.sin(2 * np.pi * hz * time)
+                * np.exp(-time / tau))
+        fade = min(len(ring), round(.025 * RATE))
+        ring[-fade:] *= np.linspace(1, 0, fade)
+        response[start:] += ring[:, None] * mode["gain_LR"]
+    return response
+
+
 def strike(note, timbre):
     """Three tools: hardwood, brass latch, glazed lip. Modal pairs model beating."""
     f0 = 440 * 2 ** ((note - 69) / 12)
