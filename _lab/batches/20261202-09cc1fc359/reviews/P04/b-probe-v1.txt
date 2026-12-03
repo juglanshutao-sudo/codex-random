@@ -1,0 +1,7 @@
+row alignment and deterministic fields equal: 3072 ['n', 'family', 'regime', 'seed', 'location', 'direction', 'size', 'locality', 'u', 'v', 'before', 'after', 'method', 'queries', 'hits', 'warm_flows', 'initial_flows', 'cold_flows']
+direction probe single [(2, 'flow'), (2, 'old-witness')]
+direction probe all [(2, 'old-witness'), (2, 'old-witness')]
+four CLI methods agree, edge before/after: 2 3 independent values: [2, 2, 0, 0, 2]
+four CLI methods agree, edge before/after: 2 0 independent values: [0, 0, 0, 0, 2]
+four CLI methods agree, edge before/after: 2 2 independent values: [2, 2, 0, 0, 2]
+four CLI methods agree, edge before/after: 340282366920938463463374607431768211463 340282366920938463463374607431768211464 independent values: [340282366920938463463374607431768211463, 340282366920938463463374607431768211463, 0, 0, 340282366920938463463374607431768211463]

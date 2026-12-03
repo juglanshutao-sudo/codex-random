@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root",
+  "commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
+  "tree": "335f1020c897df4081677c7a00b5ab204d77c57b",
+  "success": true,
+  "checks": [
+    {
+      "cmd": "reviews/independent_oracles.py 11",
+      "exit": 0,
+      "output": "54 signed first order gain cases, {'unstable': 24, 'critical_point': 6, 'stable': 24}\n"
+    },
+    {
+      "cmd": "verify.py",
+      "exit": 0,
+      "output": "PASS: 48 open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.\nPASS: 1,152 equal-cost quartets, 4,608 raw outcomes, 48 exact matrix aggregates; seeded static reproduces independent 19/64.\nPASS: sign for unstable open poles, closure and physical evaluations, DC and unsampled axis crossings, boundary guards, paired costs, 3 replay fixtures, 1152 study rows.\n"
+    }
+  ]
+}

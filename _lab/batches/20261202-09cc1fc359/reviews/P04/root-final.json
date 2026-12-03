@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root",
+  "commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
+  "tree": "5cf8897cb4bf14fa03eab49eb3f4b05152d9bc56",
+  "success": true,
+  "checks": [
+    {
+      "cmd": "reviews/independent_oracles.py 4",
+      "exit": 0,
+      "output": "ordered queries checked 1950 disagreements 0\n"
+    },
+    {
+      "cmd": "validate.py",
+      "exit": 0,
+      "output": "{\n  \"graphs\": 40,\n  \"updates\": 237,\n  \"pair_answers\": 17092,\n  \"old_witnesses\": 6088,\n  \"invalid_rejected\": 10\n}\n"
+    },
+    {
+      "cmd": "cli.py examples/interior.json --method all --audit",
+      "exit": 0,
+      "output": "{\n  \"method\": \"all\",\n  \"stats\": {\n    \"queries\": 2,\n    \"hits\": 2,\n    \"warm_flows\": 0,\n    \"initial_flows\": 3,\n    \"cold_flows\": 3,\n    \"warm_ns\": 231435,\n    \"initial_ns\": 1992720,\n    \"cold_ns\": 2224155\n  },\n  \"answers\": [\n    {\n      \"query\": [\n        0,\n        3\n      ],\n      \"value\": 1,\n      \"source\": \"old-witness\",\n      \"side\": [\n        2,\n        3\n      ],\n      \"tree_edge\": [\n        1,\n        2\n      ],\n      \"old_value\": 2\n    },\n    {\n      \"query\": [\n        3,\n        0\n      ],\n      \"value\": 1,\n      \"source\": \"old-witness\",\n      \"side\": [\n        2,\n        3\n      ],\n      \"tree_edge\": [\n        2,\n        1\n      ],\n      \"old_value\": 2\n    }\n  ],\n  \"verified_by\": \"exhaustive\"\n}\n"
+    }
+  ]
+}

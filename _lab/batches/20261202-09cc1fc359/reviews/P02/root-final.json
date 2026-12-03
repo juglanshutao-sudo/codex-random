@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root",
+  "commit": "a4a7f93f751611d769df1bda2d922243cfd2aa5e",
+  "tree": "3ee27552472940d214b12fd089d110d34ece34f8",
+  "success": true,
+  "checks": [
+    {
+      "cmd": "reviews/independent_oracles.py 2",
+      "exit": 0,
+      "output": "60 six-state microchains, max absolute triple mass error 2.7755575615628914e-17\n"
+    },
+    {
+      "cmd": "verify.py",
+      "exit": 0,
+      "output": "t_filter_vs_complete_path_enumeration (__main__.Mechanisms.test_filter_vs_complete_path_enumeration) ... ok\ntest_invalid_inputs (__main__.Mechanisms.test_invalid_inputs) ... ok\ntest_stationary_mass_below_output_range (__main__.Mechanisms.test_stationary_mass_below_output_range) ... ok\ntest_training_prefix_and_independent_test (__main__.Mechanisms.test_training_prefix_and_independent_test) ... ok\ntest_transient_groups_and_sparse_chain (__main__.Mechanisms.test_transient_groups_and_sparse_chain) ... ok\ntest_weak_bridge_stationary_and_conditional_information (__main__.Mechanisms.test_weak_bridge_stationary_and_conditional_information) ... ok\ntest_xor_false_negative_and_third_lag (__main__.Mechanisms.test_xor_false_negative_and_third_lag) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.982s\n\nOK\n"
+    },
+    {
+      "cmd": "chain_checks.py near",
+      "exit": 0,
+      "output": "4.9343245538895856e-17,\n            1.0\n          ]\n        ],\n        \"ck_max\": 1.1102230246251565e-16\n      },\n      {\n        \"lag\": 3,\n        \"direct\": [\n          [\n            0.9999999999999999,\n            1.1102230246251564e-16\n          ],\n          [\n            7.401486830834378e-17,\n            1.0\n          ]\n        ],\n        \"one_step_power\": [\n          [\n            1.0,\n            1.1102230246251565e-16\n          ],\n          [\n            7.401486830834378e-17,\n            1.0\n          ]\n        ],\n        \"ck_max\": 1.1102230246251565e-16\n      }\n    ],\n    \"order1\": 1.126155329356946e-15,\n    \"order2\": 1.126155329356946e-15,\n    \"cmi\": 1.903529977673211e-33\n  },\n  \"enumerated_reference_cmi\": \"1.90352997767321077230898796428792440114199840320109423801178589215597725300889653568296661E-33\",\n  \"max_abs_error\": 0.0\n}\n"
+    },
+    {
+      "cmd": "chain_checks.py xor",
+      "exit": 0,
+      "output": "\n  ],\n  \"means\": [\n    {\n      \"n\": 100,\n      \"order2_wins\": 16,\n      \"loss1\": 0.7132711677067705,\n      \"loss2\": 0.5314896170876989,\n      \"filter\": 0.5025865591852648,\n      \"gain\": 0.1817815506190715,\n      \"population1\": 0.7145729522716208,\n      \"population2\": 0.5299357122845962\n    },\n    {\n      \"n\": 1000,\n      \"order2_wins\": 16,\n      \"loss1\": 0.693811180051852,\n      \"loss2\": 0.5045042714091169,\n      \"filter\": 0.5025865591852648,\n      \"gain\": 0.1893069086427352,\n      \"population1\": 0.6941726780015325,\n      \"population2\": 0.5024404287346009\n    },\n    {\n      \"n\": 10000,\n      \"order2_wins\": 16,\n      \"loss1\": 0.6931942502651358,\n      \"loss2\": 0.5027162718007413,\n      \"filter\": 0.5025865591852648,\n      \"gain\": 0.1904779784643946,\n      \"population1\": 0.6933467056512819,\n      \"population2\": 0.500597554593047\n    }\n  ]\n}\n"
+    }
+  ]
+}
