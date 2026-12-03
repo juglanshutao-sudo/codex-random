@@ -74,15 +74,19 @@ class ContextTree:
         self.empty = Node([0, 0], self.ops.unit, self.ops.unit)
         self.nodes = {1: Node([0, 0], self.ops.unit, self.ops.unit)}
 
+    def _path(self):
+        # Heap indices encode a path in newest-first order; node 1 is root.
+        path = [1]
+        for char in reversed(self.history):
+            path.append(2 * path[-1] + int(char))
+        return path
+
     def _candidate(self, bit, commit=False):
         if bit not in ("0", "1"):
             raise ValueError("observation must be a single binary digit")
         digit = int(bit)
         ops = self.ops
-        # Heap indices encode a path in newest-first order; node 1 is root.
-        path = [1]
-        for char in reversed(self.history):
-            path.append(2 * path[-1] + int(char))
+        path = self._path()
         updated_child = None
         for level in range(self.depth, -1, -1):
             key = path[level]
@@ -106,6 +110,22 @@ class ContextTree:
     def predict(self):
         old = self.nodes[1].weighted
         return tuple(self.ops.ratio(self._candidate(bit), old) for bit in "01")
+
+    def forecast_by_depth(self):
+        """Partition the forecast by the active leaf of a posterior tree draw."""
+        reach = self.ops.ratio(self.ops.unit, self.ops.unit)
+        rows = []
+        for depth, key in enumerate(self._path()):
+            local = self.evidence(key)
+            mass = reach * local["stop_posterior"]
+            a, b = local["zero"], local["one"]
+            kt0 = self.ops.kt_step(a, a+b)
+            kt1 = self.ops.kt_step(b, a+b)
+            rows.append({"depth": depth, "suffix": local["suffix"], "mass": mass,
+                         "p0_contribution": mass * self.ops.ratio(kt0, self.ops.unit),
+                         "p1_contribution": mass * self.ops.ratio(kt1, self.ops.unit)})
+            reach *= local["split_posterior"]
+        return rows
 
     def observe(self, bit):
         old = self.nodes[1].weighted

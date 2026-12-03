@@ -1,0 +1,23 @@
+EE
+======================================================================
+ERROR: test_depth_forecast_and_independent_groups (test_weigh.WeighTests.test_depth_forecast_and_independent_groups)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/context-weigh--f76466f912--p16/test_weigh.py", line 52, in test_depth_forecast_and_independent_groups
+    depth_rows = out["next_by_depth"]
+                 ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'next_by_depth'
+
+======================================================================
+ERROR: test_trace_depth_and_numerical_parity (test_weigh.WeighTests.test_trace_depth_and_numerical_parity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/context-weigh--f76466f912--p16/test_weigh.py", line 70, in test_trace_depth_and_numerical_parity
+    exact, logged = [run("10", word, mode, depth_trace=True) for mode in ("exact", "log")]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run() got an unexpected keyword argument 'depth_trace'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (errors=2)

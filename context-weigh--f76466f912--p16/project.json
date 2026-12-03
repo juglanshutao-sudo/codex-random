@@ -4,11 +4,17 @@
   "title": "上下文秤",
   "category": "G",
   "core_mechanism": "二元上下文树加权、KT 证据与完整剪枝枚举",
-  "keywords": ["CTW", "Krichevsky–Trofimov", "序列预测", "上下文树", "对数损失"],
-  "status": "v1-ready-for-review",
-  "version": "V1",
+  "keywords": [
+    "CTW",
+    "Krichevsky–Trofimov",
+    "序列预测",
+    "上下文树",
+    "对数损失"
+  ],
+  "status": "V3 完成，待独立复验",
+  "version": "V3",
   "run": "python3 -B weigh.py exact --history 1 --bits 010010 --nodes",
-  "demo": "python3 -B demo.py",
-  "review": "V1 frozen for independent review",
+  "demo": "evidence/v3-depth.json",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P16/forecast/review.md",
   "test": "python3 -B -m unittest -v"
 }

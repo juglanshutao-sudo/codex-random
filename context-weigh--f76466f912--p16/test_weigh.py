@@ -4,6 +4,7 @@ import random
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 from fractions import Fraction
 from pathlib import Path
 
@@ -32,6 +33,69 @@ class WeighTests(unittest.TestCase):
                         self.assertEqual(root_stop, result["root"]["stop_posterior"])
                         checked += 1
         self.assertEqual(checked, 225)
+
+    def test_runtime_forecast_audit(self):
+        for bits, p1 in [("001", Fraction(3, 10)), ("100", Fraction(3, 8))]:
+            report = run("01", bits, "audit", trace=False)["audit"]
+            self.assertEqual(report["marginal"], Fraction(5, 64))
+            for key, expected in [("prior_sum", 1), ("marginal", Fraction(5, 64)),
+                                  ("next_p0", 1-p1), ("next_p1", p1)]:
+                self.assertEqual(report["checks"][key]["enumerated"], expected)
+                self.assertTrue(report["checks"][key]["matches"])
+        with patch.object(ContextTree, "predict", return_value=(Fraction(5, 8), Fraction(3, 8))):
+            with self.assertRaisesRegex(ArithmeticError, "next_p0.*7/10.*next_p1.*3/10"):
+                run("01", "001", "audit", trace=False)
+
+    def test_depth_forecast_and_independent_groups(self):
+        for history, bits in (("", ""), ("101", ""), ("01", "001"), ("01", "100"), ("100", "101001")):
+            out = run(history, bits, "audit", trace=False)
+            depth_rows = out["next_by_depth"]
+            self.assertEqual(len(depth_rows), len(history) + 1)
+            self.assertEqual(sum(r["mass"] for r in depth_rows), 1)
+            for bit in "01":
+                key = "p" + bit + "_contribution"
+                self.assertEqual(sum(r[key] for r in depth_rows), out["next_p" + bit])
+            explicit = out["audit"]["enumerated_by_depth"]
+            for row, oracle in zip(depth_rows, explicit):
+                self.assertEqual(row["suffix"], oracle["suffix"])
+                for key in ("mass", "p0_contribution", "p1_contribution"):
+                    self.assertEqual(row[key], oracle[key])
+                self.assertEqual(row["p0_contribution"] + row["p1_contribution"], row["mass"])
+        uniform = run("101", "")["next_by_depth"]
+        self.assertEqual([r["mass"] for r in uniform], [Fraction(1,2), Fraction(1,4),
+                                                        Fraction(1,8), Fraction(1,8)])
+
+    def test_audit_rejects_prior_and_depth_misattribution(self):
+        def wrong_prior(history, bits):
+            terms = enumerate_models(history, bits)
+            leaves, prior, likelihood, joint = terms[0]
+            terms[0] = leaves, prior/2, likelihood, joint
+            return terms
+
+        with patch("weigh.enumerate_models", side_effect=wrong_prior):
+            with self.assertRaisesRegex(ArithmeticError, "prior_sum: expected 1, enumerated 3/4"):
+                run("01", "001", "audit", trace=False)
+
+        forecast = ContextTree.forecast_by_depth
+
+        def wrong_depth(tree):
+            rows = forecast(tree)
+            rows[0]["p1_contribution"] -= Fraction(1, 100)
+            rows[1]["p1_contribution"] += Fraction(1, 100)
+            return rows
+
+        with patch.object(ContextTree, "forecast_by_depth", wrong_depth):
+            with self.assertRaisesRegex(ArithmeticError, r"depth\[0\].p1_contribution.*depth\[1\].p1_contribution"):
+                run("01", "001", "audit", trace=False)
+
+    def test_trace_depth_and_numerical_parity(self):
+        word = "11000101"
+        exact, logged = [run("10", word, mode, depth_trace=True) for mode in ("exact", "log")]
+        for i, (a, b) in enumerate(zip(exact["steps"], logged["steps"])):
+            self.assertEqual(a["depth_before"], run("10", word[:i], trace=False)["next_by_depth"])
+            for x, y in zip(a["depth_before"], b["depth_before"]):
+                for field in ("mass", "p0_contribution", "p1_contribution"):
+                    self.assertAlmostEqual(float(x[field]), y[field], places=12)
 
     def test_asymmetric_paths_and_each_prefix(self):
         history, bits = "110", "0001011100100101"
