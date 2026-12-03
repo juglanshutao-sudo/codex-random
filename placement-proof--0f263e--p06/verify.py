@@ -47,6 +47,25 @@ class PlacementAudit(unittest.TestCase):
             self.assertEqual(rows[ref]['status'],status)
         self.assertEqual(float(rows['U1']['offset_deg']),30)
 
+    def test_missing_factory_part_in_verified_and_ambiguous_frames(self):
+        _,rows=self.check_run(D/'cad.csv',D/'cpl.csv',D/'profile.json',1)
+        missing=rows['C9']
+        self.assertAlmostEqual(float(missing['expected_x_mm']),27.14)
+        self.assertAlmostEqual(float(missing['expected_y_mm']),42.86)
+        for key in ('actual_x_mm','actual_y_mm','dx_mm','dy_mm','distance_mm','delta_deg'):
+            self.assertEqual(missing[key],'')
+        svg=ET.parse(self.base/'report/overlay.svg')
+        self.assertTrue(any(n.text=='C9' for n in svg.iter() if n.tag.endswith('}text')))
+        cad=self.base/'cad.csv'
+        cpl=self.base/'cpl.csv'
+        cad.write_text((D/'cad.csv').read_text().replace('F3,Fid,Fiducial,0.25,0.5','F3,Fid,Fiducial,0.25,0'))
+        cpl.write_text((D/'cpl.csv').read_text().replace('F3,37.3,26.35','F3,50,26.35'))
+        result,rows=self.check_run(cad,cpl,D/'profile.json',1,'ambiguous')
+        self.assertEqual(result['frames']['top']['status'],'ambiguous')
+        self.assertEqual(rows['C9']['expected_x_mm'],'')
+        svg=ET.parse(self.base/'ambiguous/overlay.svg')
+        self.assertFalse(any(n.text=='C9' for n in svg.iter() if n.tag.endswith('}text')))
+
     def test_source(self):
         result, rows = self.check_run(O/'ftp-top.pos',O/'cpl.csv',O/'profile.json',1)
         self.assertEqual(result['counts'],{'ok':81,'position':1,'rotation':1})

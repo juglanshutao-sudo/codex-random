@@ -19,7 +19,8 @@ UNITS = {'mm': 1.0, 'in': 25.4}
 COLUMNS = ('ref', 'status', 'cad_side', 'cpl_side', 'package', 'cad_line', 'cpl_line',
            'cad_x_mm', 'cad_y_mm', 'expected_x_mm', 'expected_y_mm', 'actual_x_mm',
            'actual_y_mm', 'dx_mm', 'dy_mm', 'distance_mm', 'cad_raw_deg', 'cpl_raw_deg',
-           'expected_ccw_deg', 'actual_ccw_deg', 'delta_deg', 'offset_deg', 'angle_evidence')
+           'cad_ccw_deg', 'transformed_ccw_deg', 'expected_ccw_deg', 'actual_ccw_deg',
+           'delta_deg', 'offset_deg', 'angle_evidence', 'angle_missing')
 
 class InputError(ValueError):
     pass
@@ -140,6 +141,8 @@ def audit(cad, cpl, cfg):
     sides = {p.side for p in cad.values()}
     require(isinstance(cfg['fiducials'],dict) and set(cfg['fiducials']) == sides, 'configure fiducials for every CAD side')
     frames = {s:fit_side(s, refs, cad, cpl, limits['fiducial_mm']) for s,refs in cfg['fiducials'].items()}
+    models = {side: next((m for m in frame['candidates'] if m['kind'] == frame['selected']), None)
+              for side, frame in frames.items()}
     angles = cfg.get('angles',{})
     offsets = cfg.get('package_offsets',{})
     require(isinstance(angles,dict) and isinstance(offsets,dict), 'angles and package_offsets must be objects')
@@ -147,9 +150,13 @@ def audit(cad, cpl, cfg):
     for ref in sorted(set(cad) | set(cpl)):
         p, q = cad.get(ref), cpl.get(ref)
         row = {'ref':ref}
+        model = models[p.side] if p else None
+        expected = apply_model(model, p.point) if model is not None else None
         if p:
             row.update(cad_side=p.side,package=p.package,cad_line=p.line,cad_raw_deg=p.angle,
                        cad_x_mm=p.point.real,cad_y_mm=p.point.imag)
+        if expected is not None:
+            row.update(expected_x_mm=expected.real, expected_y_mm=expected.imag)
         if q:
             row.update(cpl_side=q.side,cpl_line=q.line,cpl_raw_deg=q.angle,actual_x_mm=q.point.real,actual_y_mm=q.point.imag)
         issues = []
@@ -162,11 +169,8 @@ def audit(cad, cpl, cfg):
             if f['selected'] is None:
                 issues.append(f['status']+'_frame')
             else:
-                m = next(x for x in f['candidates'] if x['kind']==f['selected'])
-                expected = apply_model(m,p.point)
                 err = q.point - expected
-                row.update(expected_x_mm=expected.real,expected_y_mm=expected.imag,dx_mm=err.real,
-                           dy_mm=err.imag,distance_mm=abs(err))
+                row.update(dx_mm=err.real,dy_mm=err.imag,distance_mm=abs(err))
                 if abs(err) > limits['position_mm'] + 1e-10:
                     issues.append('position')
                 if ref in cfg['fiducials'][p.side]:
@@ -174,22 +178,30 @@ def audit(cad, cpl, cfg):
                 else:
                     arc = angles.get(p.side,{})
                     require(isinstance(arc,dict),'angles side entry must be an object')
-                    source, target = convention(p.angle,arc.get('cad')), convention(q.angle,arc.get('cpl'))
+                    source = convention(p.angle,arc.get('cad'))
+                    target = convention(q.angle,arc.get('cpl'))
                     offset = offsets.get(p.package)
                     if offset is not None:
                         require(isinstance(offset,dict) and isinstance(offset.get('evidence'),str) and offset['evidence'].strip(),
                                 f'{p.package}: record offset evidence')
                         row.update(offset_deg=number(offset['deg'],'offset'), angle_evidence=offset['evidence'])
+                    if source is not None:
+                        rad = math.radians(source)
+                        ray = apply_model(model, complex(math.cos(rad),math.sin(rad)), point=False)
+                        transformed = math.degrees(math.atan2(ray.imag,ray.real)) % 360
+                        row.update(cad_ccw_deg=source, transformed_ccw_deg=transformed)
+                        if offset is not None:
+                            row['expected_ccw_deg'] = (transformed + row['offset_deg']) % 360
                     if target is not None:
                         row['actual_ccw_deg'] = target
-                    if source is None or target is None or offset is None:
+                    missing = [name for name,value in (('CAD angle convention',source),
+                               ('CPL angle convention',target),('package zero evidence',offset)) if value is None]
+                    if missing:
+                        row['angle_missing'] = ', '.join(missing)
                         issues.append('angle_unknown')
                     else:
-                        rad = math.radians(source)
-                        ray = apply_model(m, complex(math.cos(rad),math.sin(rad)), point=False)
-                        angle = (math.degrees(math.atan2(ray.imag,ray.real)) + row['offset_deg']) % 360
-                        difference = (target-angle+180) % 360-180
-                        row.update(expected_ccw_deg=angle,delta_deg=difference)
+                        difference = (target-row['expected_ccw_deg']+180) % 360-180
+                        row['delta_deg'] = difference
                         if abs(difference) > limits['angle_deg'] + 1e-10:
                             issues.append('rotation')
         row['status'] = '|'.join(issues) or 'ok'
@@ -201,14 +213,36 @@ def overlay(path, records, frames):
     ET.register_namespace('', ns)
     def add(parent, tag, **attrs):
         return ET.SubElement(parent, '{%s}%s' % (ns,tag), {k.replace('_','-'):str(v) for k,v in attrs.items()})
-    root=ET.Element('{%s}svg'%ns,viewBox='0 0 1000 485')
-    add(root,'rect',width=1000,height=485,fill='#fcfaf5')
+    def heading_arrow(parent, cx, cy, angle, length, source):
+        # SVG +Y points down. The report bearing is CCW, +Y up.
+        theta = math.radians(angle)
+        dx, dy = math.cos(theta), -math.sin(theta)
+        tipx, tipy = cx + length*dx, cy + length*dy
+        color = '#14649a' if source=='expected' else '#9c3726'
+        line = add(parent,'line',x1=cx,y1=cy,x2=tipx,y2=tipy,stroke=color,
+                   stroke_width=2,data_role=source+'-heading',data_ccw_deg=angle)
+        if source=='actual':
+            line.set('stroke-dasharray','4 2')
+        back, wing = min(length/3,6), min(length/4,3)
+        add(parent,'path',d=f'M {tipx-back*dx-wing*dy} {tipy-back*dy+wing*dx} L {tipx} {tipy} L {tipx-back*dx+wing*dy} {tipy-back*dy-wing*dx}',
+            stroke=color,stroke_width=2,fill='none')
+
+    def angle_text(row, key):
+        return f"{row[key]:.2f}°" if key in row else 'unavailable'
+
+    cases = [r for r in records if 'rotation' in r['status'] or 'angle_unknown' in r['status']
+             or r.get('offset_deg',0) != 0]
+    height = 553 + 102*len(cases)
+    root=ET.Element('{%s}svg'%ns,viewBox=f'0 0 1000 {height}',role='img')
+    root.set('aria-label','Placement and orientation audit in factory coordinates')
+    add(root,'rect',width=1000,height=height,fill='#fcfaf5')
     add(root,'text',x=22,y=30,font_size=21).text='Placement proof   /   factory coordinate frame'
     add(root,'text',x=22,y=55,font_size=14).text='CAD prediction: blue ring   ·   CPL: dark cross   ·   exceptions: red   ·   individual marks have hover details'
+    add(root,'text',x=22,y=73,font_size=13).text='Heading arrows on flagged parts: solid blue = predicted, dashed rust = CPL (directions only)'
     for col,side in enumerate(SIDES):
         x0=col*500+22
         f=frames.get(side,{})
-        add(root,'text',x=x0,y=90,font_size=18).text=f"{side.upper()}   /   {f.get('selected') or f.get('status','no CAD side')}"
+        add(root,'text',x=x0,y=97,font_size=18).text=f"{side.upper()}   /   {f.get('selected') or f.get('status','no CAD side')}"
         marks=[]
         for r in records:
             if r.get('cad_side')==side and 'expected_x_mm' in r:
@@ -230,9 +264,36 @@ def overlay(path, records, frames):
                 add(g,'circle',cx=xx,cy=yy,r=4.3,fill='none',stroke=color,stroke_width=1.5)
             else:
                 add(g,'path',d=f'M {xx-3} {yy} h 6 M {xx} {yy-3} v 6',stroke=color)
-                if r['status']!='ok':
-                    add(g,'text',x=xx+5,y=yy-3,font_size=10,fill=color).text=r['ref']
+            if 'rotation' in r['status']:
+                heading_arrow(g, xx, yy, r[t+'_ccw_deg'], 12 if t=='expected' else 16, t)
+            if r['status']!='ok' and (t=='actual' or r['status'] in ('missing_cpl','wrong_side')):
+                add(g,'text',x=xx+5,y=yy-3,font_size=10,fill=color).text=r['ref']
         add(root,'text',x=x0,y=469,font_size=12).text=f'X {min(xs):.3f} … {max(xs):.3f} mm    Y {min(ys):.3f} … {max(ys):.3f} mm    +Y up'
+    add(root,'line',x1=22,x2=978,y1=487,y2=487,stroke='#a7aaa3')
+    add(root,'text',x=22,y=512,font_size=19).text='Orientation review'
+    subheading = ('Rotation exceptions, missing conventions and applied nonzero package offsets. All arrows use factory XY axes.'
+                  if cases else 'No rotation exceptions, unresolved angle conventions or nonzero package offsets among verified matched parts.')
+    add(root,'text',x=22,y=534,font_size=13).text=subheading
+    for index,r in enumerate(cases):
+        y = 553 + index*102
+        panel = add(root,'g',data_ref=r['ref'],data_role='orientation-review')
+        cx, cy = 59, y+37
+        add(panel,'circle',cx=cx,cy=cy,r=28,fill='none',stroke='#c2c2b9')
+        add(panel,'line',x1=cx-30,x2=cx+30,y1=cy,y2=cy,stroke='#c2c2b9')
+        add(panel,'line',x1=cx,x2=cx,y1=cy-30,y2=cy+30,stroke='#c2c2b9')
+        for source,length in [('expected',26),('actual',33)]:
+            if source+'_ccw_deg' in r:
+                heading_arrow(panel,cx,cy,r[source+'_ccw_deg'],length,source)
+        add(panel,'text',x=110,y=y+15,font_size=17).text=f"{r['ref']}   ·   {r['cad_side']} / {r['package']}   ·   {r['status']}"
+        add(panel,'text',x=110,y=y+38,font_size=14).text=(
+            f"CAD {angle_text(r,'cad_ccw_deg')}   →   {frames[r['cad_side']]['selected']} {angle_text(r,'transformed_ccw_deg')}   +   "
+            f"package offset {angle_text(r,'offset_deg')}   →   predicted {angle_text(r,'expected_ccw_deg')}")
+        add(panel,'text',x=110,y=y+58,font_size=14).text=(
+            f"CPL {angle_text(r,'actual_ccw_deg')}     signed difference {angle_text(r,'delta_deg')}     "
+            f"source lines CAD {r['cad_line']}, CPL {r['cpl_line']}")
+        note = ('Missing: '+r['angle_missing']) if r.get('angle_missing') else r.get('angle_evidence','')
+        add(panel,'text',x=110,y=y+78,font_size=12).text=note[:112]
+        add(panel,'line',x1=22,x2=978,y1=y+90,y2=y+90,stroke='#dcddd6')
     ET.ElementTree(root).write(path,encoding='utf-8',xml_declaration=True)
 
 def run(args):

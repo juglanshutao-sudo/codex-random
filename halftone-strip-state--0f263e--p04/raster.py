@@ -22,7 +22,7 @@ def save_dots(path, dots):
     Image.fromarray(dots.astype('uint8') * 255).convert('1').save(path, format='PNG')
 
 
-def scan(pixels, start, stop, incoming=None):
+def scan(pixels, start, stop, incoming=None, *, origin=0):
     """Return dots for [start, stop), and the error entering row stop."""
     h, w = pixels.shape
     if not 0 <= start < stop <= h:
@@ -32,7 +32,7 @@ def scan(pixels, start, stop, incoming=None):
         raise ValueError('incorrect carry width')
     dots = np.empty((stop - start, w), dtype=np.uint8)
     for y in range(start, stop):
-        direction = 1 if y % 2 == 0 else -1
+        direction = 1 if (origin + y) % 2 == 0 else -1
         indices = range(w) if direction == 1 else range(w - 1, -1, -1)
         following = [0.0] * (w + 2)
         for x in indices:
@@ -56,8 +56,12 @@ def image_id(pixels):
 
 
 def pack_state(pixels, at, row):
+    return make_checkpoint(pixels.shape, image_id(pixels), at, row)
+
+
+def make_checkpoint(shape, digest, at, row):
     raw = np.asarray(row[1:-1], dtype='<f8').tobytes()
-    state = dict(algorithm=SCHEME, image_sha256=image_id(pixels), shape=list(pixels.shape),
+    state = dict(algorithm=SCHEME, image_sha256=digest, shape=list(shape),
                  next_row=at, error_le_f64=base64.b64encode(raw).decode())
     state['checksum'] = checksum(state)
     return state
@@ -68,19 +72,23 @@ def checksum(state):
 
 
 def unpack_state(pixels, record):
+    return restore_checkpoint(pixels.shape, image_id(pixels), record)
+
+
+def restore_checkpoint(shape, digest, record):
     if not isinstance(record, dict):
         raise ValueError('invalid checkpoint document')
     state = dict(record)
     if state.pop('checksum', None) != checksum(state):
         raise ValueError('checkpoint checksum mismatch')
-    if (state.get('algorithm') != SCHEME or state.get('shape') != list(pixels.shape)
-            or state.get('image_sha256') != image_id(pixels)):
+    if (state.get('algorithm') != SCHEME or state.get('shape') != list(shape)
+            or state.get('image_sha256') != digest):
         raise ValueError('checkpoint belongs to another input or algorithm')
     at = state.get('next_row')
-    if type(at) != int or not 0 <= at <= len(pixels):
+    if type(at) != int or not 0 <= at <= shape[0]:
         raise ValueError('invalid checkpoint row')
     raw = base64.b64decode(state['error_le_f64'], validate=True)
-    if len(raw) != 8 * pixels.shape[1]:
+    if len(raw) != 8 * shape[1]:
         raise ValueError('incorrect checkpoint width')
     row = np.frombuffer(raw, dtype='<f8')
     if not np.isfinite(row).all():

@@ -45,3 +45,7 @@ python strip_lab.py part evidence/study/images/edge-source.png --resume row31.js
 - [事前冻结的协议](docs/preregistered.txt) 规定了色阶、相位、裁切、滤波和联合拒绝条件。[实验设计](docs/design.md) 解释误差模型、数据字段、参照及差异。
 - [全部输入与二值输出](evidence/study/rasters.npz) 中 `src_*` 是 8 位灰度，`full_*` 是整图基线。`目标_高度_相位_策略` 是按行压位的数据，用 `np.unpackbits(bits,axis=1,count=160)` 还原。PNG 另含三组可单独观察的样本。
 - [V0 精确有理数试验](evidence/v0/output.txt) · [跨进程恢复样张](evidence/checkpoint/) · [V1 单元试验](evidence/tests-v1.txt) · [阶段记录](docs/iterations.md) · [审查入口](reviews/README.md)。
+
+**两种整图偏差。** 主假设检查“重置点阵减原图”的绝对偏差。色阶 24、相位 7 时，连续扫描本身偏暗 0.223397 个百分点，重置结果偏暗 1.334508 个百分点，相减得到重置新增的 −1.111111 个百分点。16 对中的最大新增偏差绝对值为 1.111111 个百分点。`compare` 的 `signed_mean` 和 `signed_change_from_carry` 分别给出相对目标及相对连续扫描的差，均为 0–1 单位。[16 对的百分点读数](evidence/v2/primary-bias.csv)
+
+`part` 和 `compare` 在写入前核对输入、断点及每个输出的路径和文件身份。指向输入或另一输出的硬链接、符号链接和重复路径都会报错。有效的多文件输出先私下写完，再逐一原子替换。提交异常时会回退已替换的目标。断电时多个文件没有单一事务保证。

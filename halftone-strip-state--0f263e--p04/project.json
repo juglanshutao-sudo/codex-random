@@ -1,5 +1,30 @@
 {
-  "title": "分条印刷的误差记忆", "project_id": "20261202-0f263ef70aef-P04", "batch_id": "20261202-0f263ef70aef", "slot": "P04", "category": "F", "author": "/root/p04", "owner_task": "/root/p04", "research": true,
-  "status": "V1 待独立评审", "version": "V1", "summary": "断点保存误差行并续印，在同位接缝测量重置的局部与整图代价。", "core_mechanism": "绝对行号与双精度跨带误差向量的持久化，以及固定图像网格的配对接缝剖面。",
-  "keywords": ["蛇形误差扩散", "扫描断点", "接缝", "半色调"], "run": "python strip_lab.py study --out my-study", "demo": "evidence/study/plate.png", "review": "reviews/README.md", "evidence": ["evidence/study/summary.json", "evidence/study/rasters.npz", "evidence/checkpoint/verification.json", "evidence/tests-v1.txt"], "iteration_record": "docs/iterations.md"
+  "title": "分条印刷的误差记忆",
+  "project_id": "20261202-0f263ef70aef-P04",
+  "batch_id": "20261202-0f263ef70aef",
+  "slot": "P04",
+  "category": "F",
+  "author": "/root/p04",
+  "owner_task": "/root/p04",
+  "research": true,
+  "status": "V2 修正完成",
+  "version": "V2",
+  "summary": "断点保存误差行并续印，在同位接缝测量重置的局部与整图代价。",
+  "core_mechanism": "绝对行号与双精度跨带误差向量的持久化，以及固定图像网格的配对接缝剖面。",
+  "keywords": [
+    "蛇形误差扩散",
+    "扫描断点",
+    "接缝",
+    "半色调"
+  ],
+  "run": "python strip_lab.py study --out my-study",
+  "demo": "evidence/study/plate.png",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/study/summary.json",
+    "evidence/study/rasters.npz",
+    "evidence/checkpoint/verification.json",
+    "evidence/tests-v1.txt"
+  ],
+  "iteration_record": "docs/iterations.md"
 }

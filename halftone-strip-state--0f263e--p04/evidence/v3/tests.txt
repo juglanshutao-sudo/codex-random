@@ -1,0 +1,17 @@
+test_corrupt_state (test_raster.StripTests.test_corrupt_state) ... ok
+test_extreme_flats_and_seam_coordinates (test_raster.StripTests.test_extreme_flats_and_seam_coordinates) ... ok
+test_full_equivalence_for_sizes_parities_and_cuts (test_raster.StripTests.test_full_equivalence_for_sizes_parities_and_cuts) ... ok
+test_row_phase_and_input_validation (test_raster.StripTests.test_row_phase_and_input_validation) ... ok
+test_separate_pixel_array_oracle (test_raster.StripTests.test_separate_pixel_array_oracle) ... ok
+test_split_process_and_reject_wrong_input (test_raster.StripTests.test_split_process_and_reject_wrong_input) ... ok
+test_all_checkpoint_aliases_keep_input_bytes (test_outputs.OutputTests.test_all_checkpoint_aliases_keep_input_bytes) ... ok
+test_failed_final_replace_restores_existing_outputs (test_outputs.OutputTests.test_failed_final_replace_restores_existing_outputs) ... ok
+test_output_outputs_and_compare_csv_hardlinks (test_outputs.OutputTests.test_output_outputs_and_compare_csv_hardlinks) ... ok
+test_all_block_parities_pbm_padding_and_checkpoint_portability (test_stream.StreamTests.test_all_block_parities_pbm_padding_and_checkpoint_portability) ... ok
+test_edge_references_reconstruct_and_match_preregistered_rows (test_stream.StreamTests.test_edge_references_reconstruct_and_match_preregistered_rows) ... ok
+test_malformed_input_and_changed_source_preserve_outputs (test_stream.StreamTests.test_malformed_input_and_changed_source_preserve_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.490s
+
+OK
