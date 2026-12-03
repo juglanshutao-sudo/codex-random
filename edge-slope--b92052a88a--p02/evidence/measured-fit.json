@@ -13,7 +13,7 @@
       "radius": 600.0,
       "rank": 2,
       "weighted_design_condition": 4.413884391481718,
-      "gain": 0.0014257242050525988,
+      "gain": 0.0014257242050525986,
       "nominal_sd": null,
       "weights": [
         {
@@ -1006,7 +1006,43 @@
           "kernel": 0.0,
           "derivative_weight": 0.0
         }
-      ]
+      ],
+      "replicate_uncertainty": {
+        "status": "ok",
+        "estimated_sd": 0.034648430462646145,
+        "sites": [
+          {
+            "x": 430.5380859375,
+            "replicates": 5,
+            "component_sd": 8.567809115887174e-07
+          },
+          {
+            "x": 512.0,
+            "replicates": 5,
+            "component_sd": 0.0009430066476792118
+          },
+          {
+            "x": 608.8740234375,
+            "replicates": 5,
+            "component_sd": 0.008789227843844548
+          },
+          {
+            "x": 724.0771484375,
+            "replicates": 5,
+            "component_sd": 0.003639245666911795
+          },
+          {
+            "x": 861.0771484375,
+            "replicates": 5,
+            "component_sd": 0.005540753525998966
+          },
+          {
+            "x": 1024.0,
+            "replicates": 5,
+            "component_sd": 0.03283945624553132
+          }
+        ]
+      }
     },
     {
       "method": "local-2",
@@ -2008,7 +2044,43 @@
           "kernel": 0.0,
           "derivative_weight": 0.0
         }
-      ]
+      ],
+      "replicate_uncertainty": {
+        "status": "ok",
+        "estimated_sd": 0.29975149427155223,
+        "sites": [
+          {
+            "x": 430.5380859375,
+            "replicates": 5,
+            "component_sd": 4.5260076997296524e-06
+          },
+          {
+            "x": 512.0,
+            "replicates": 5,
+            "component_sd": 0.0032718070871769786
+          },
+          {
+            "x": 608.8740234375,
+            "replicates": 5,
+            "component_sd": 0.00972980611009761
+          },
+          {
+            "x": 724.0771484375,
+            "replicates": 5,
+            "component_sd": 0.009674284308813823
+          },
+          {
+            "x": 861.0771484375,
+            "replicates": 5,
+            "component_sd": 0.2856898796531791
+          },
+          {
+            "x": 1024.0,
+            "replicates": 5,
+            "component_sd": 0.08962859664109525
+          }
+        ]
+      }
     },
     {
       "method": "secant",
@@ -2017,7 +2089,7 @@
       "radius": 162.9228515625,
       "rank": 2,
       "weighted_design_condition": null,
-      "gain": 0.003881932620060085,
+      "gain": 0.0038819326200600847,
       "nominal_sd": null,
       "weights": [
         {
@@ -3010,7 +3082,23 @@
           "kernel": 0.0,
           "derivative_weight": 0.0
         }
-      ]
+      ],
+      "replicate_uncertainty": {
+        "status": "ok",
+        "estimated_sd": 0.3066487624716256,
+        "sites": [
+          {
+            "x": 861.0771484375,
+            "replicates": 5,
+            "component_sd": 0.29702285978463494
+          },
+          {
+            "x": 1024.0,
+            "replicates": 5,
+            "component_sd": 0.07622915643463812
+          }
+        ]
+      }
     }
   ]
 }

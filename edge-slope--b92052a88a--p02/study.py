@@ -125,5 +125,27 @@ def run(out):
                    max_sign_error_difference=max(abs(r["mc_sign_error"]-r["sign_error"]) for r in rows),
                    quadratic_better_low=picked('local-2',small)['mse']<picked('local-1',small)['mse'],
                    linear_better_high=picked('local-1',large)['mse']<picked('local-2',large)['mse'])
+    summary["post_review_sparse_endpoint_iid_crossover_sigma"] = boundary_comparison(base,out)
     (out/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
     return summary
+
+
+def boundary_comparison(primary, out):
+    """Post-registration sensitivity analysis requested in independent review."""
+    linear = next(r for r in primary if r["sigma"]==0 and r["method"]=="local-1")
+    quad = next(r for r in primary if r["sigma"]==0 and r["method"]=="local-2")
+    cross = math.sqrt((linear["bias"]**2-quad["bias"]**2)/(quad["gain"]**2-linear["gain"]**2))
+    rows = []
+    x = design_curve(.55)
+    offsets = np.random.default_rng(479).normal(size=(1024,1))
+    responses = curve(x)[None,:]+.25*offsets
+    for r in primary:
+        if r["sigma"]!=.25:
+            continue
+        estimates = direct_refits(x,1.,{"k":9},r["method"],responses)
+        empirical = float(np.mean((estimates-derivative(1.))**2))
+        rows.append(dict(method=r["method"],sigma=.25,rho=1.,draws=1024,seed=479,
+                         iid_mse=r["mse"],common_shift_analytic_mse=r["bias"]**2,
+                         common_shift_mc_mse=empirical))
+    csv_out(out/"common-shift.csv",rows)
+    return cross

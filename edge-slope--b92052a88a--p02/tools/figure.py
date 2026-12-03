@@ -1,6 +1,7 @@
 """Render the study's two-panel figure from archived numeric results."""
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import matplotlib
@@ -18,6 +19,8 @@ def main():
         with (args.data/name).open() as file:
             return [r for r in csv.DictReader(file) if float(r["a"])==.55 and
                     float(r["target"])==1. and r["band"]=="k9"]
+    with (args.data/"summary.json").open() as file:
+        crossover = json.load(file)["post_review_sparse_endpoint_iid_crossover_sigma"]
     weights, records = subset("weights.csv"),subset("results.csv")
     fig, axes = plt.subplots(1,2,figsize=(10.6,4.6),layout="constrained")
     fig.set_facecolor("#f8f7f2")
@@ -49,11 +52,13 @@ def main():
         ax.plot(s,bias**2+(s*gain)**2,color=color,label=labels[method])
         ax.scatter([float(r["sigma"]) for r in data],[float(r["mse"]) for r in data],
                    color=color,s=23,zorder=3)
+    ax.axvline(crossover, color="#525953",ls=":",lw=1.2,zorder=0)
+    ax.text(crossover*1.05,4.2,f"Linear = quadratic\nσ = {crossover:.4f}",ha="left",va="top",fontsize=8,color="#404940")
     ax.set(xscale="log",yscale="log",xlabel="Response noise SD",ylabel="Slope mean squared error")
     ax.set_xticks([.005,.02,.08,.25],[".005",".02",".08",".25"])
     ax.set_title("B   Which estimate has lower error?",loc="left",fontsize=12,pad=12)
     ax.legend(frameon=False,fontsize=9)
-    fig.suptitle("Derivative risk at the sparse right edge",fontsize=18,fontweight="bold",
+    fig.suptitle("Derivative risk at the sparse right edge\n33 sites  ·  a = .55  ·  target = 1  ·  9 nearest  ·  independent Gaussian noise",fontsize=14,fontweight="bold",
                  ha="left",x=.004)
     fig.savefig(args.out,dpi=160,facecolor=fig.get_facecolor())
     plt.close(fig)

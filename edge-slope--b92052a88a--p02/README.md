@@ -6,11 +6,11 @@
 
 ```sh
 python -m pip install -r requirements.txt  # 环境已装 NumPy 时可跳过
-python edge_slope.py fit examples/crc-latency.csv --target 1024 --radius 600 --out measured.json
-python -c "import json; print([(m['method'], round(m['slope'], 4)) for m in json.load(open('measured.json'))['methods']])"
+python edge_slope.py fit examples/crc-latency.csv --target 1024 --radius 600 --noise-from-replicates --out measured.json
+python -c "import json; print([(m['method'], round(m['slope'], 4), round(m['replicate_uncertainty']['estimated_sd'], 4)) for m in json.load(open('measured.json'))['methods']])"
 ```
 
-在归档样本上，线性拟合得到 **+0.2667 µs/KiB**，二次拟合为 **−0.0062**，割线为 **−0.0424**。这些是同一组实际观测给出的端点估计。真实耗时曲线的导数未知，机器调度和缓存也会影响耗时，因此不能凭这三项结果判定真实符号。样本中的每个输入大小有五次观测，保留了重复位置。[原始样本](examples/crc-latency.csv) · [完整拟合](evidence/measured-fit.json)
+在归档样本上，线性拟合得到 **+0.2667 µs/KiB**，二次拟合为 **−0.0062**，割线为 **−0.0424**。这些是同一组实际观测给出的端点估计。真实耗时曲线的导数未知，机器调度和缓存也会影响耗时，因此不能凭这三项结果判定真实符号。每个输入大小有五次观测。在各次独立、同位置共享方差的工作假设下，重复测量给出的斜率抽样标准差依次为 **0.0346、0.2998、0.3066 µs/KiB**。861.08 KiB 这一组约占后二者估计方差的 91%、94%，可直接查阅其原始时间。标准差未包含拟合偏差。[原始样本](examples/crc-latency.csv) · [完整拟合](evidence/measured-fit.json)
 
 ## 已知真值的实验
 
@@ -22,9 +22,11 @@ python -c "import json; print([(m['method'], round(m['slope'], 4)) for m in json
 | 二次局部回归 | 11.275 | **0.00378** | 7.94562 | **46.95%** | **46.26%** |
 | 两点割线 | 9.514 | 0.04241 | 5.69701 | 49.34% | 48.34% |
 
-两条预设的均方误差不等式均成立。一次拟合受到单侧曲率的偏差影响，低噪声下几乎必然猜错符号。高噪声下二次拟合的均方误差最大，但它仍更常猜对方向。图 A 中，每个权重表示该观测增加一个响应单位时估计斜率的改变量。图 B 显示准确性如何随噪声变化，点为预设 σ 水平，线由解析公式计算。[条件摘要](evidence/study/summary.json)
+两条预设的均方误差不等式均成立。审查后另解 b₁²+σ²g₁²=b₂²+σ²g₂²，得到该设计下两种局部拟合的交叉值 **σ=0.0380612**，其中 g 为噪声增益。低于此值二次拟合的 MSE 更小，高于此值一次更小。该数值需要知道真曲线和设计。一次拟合受到单侧曲率的偏差影响，低噪声下几乎必然猜错符号。高噪声下二次拟合的均方误差最大，但它仍更常猜对方向。图 A 中，每个权重表示该观测增加一个响应单位时估计斜率的改变量。图 B 显示准确性如何随噪声变化，点为预设 σ 水平，线由解析公式计算。[条件摘要](evidence/study/summary.json)
 
 ![左图展示右端点对局部二次拟合的权重约 8.29，超过一次拟合的约 3.2。右图显示两种方法的均方误差随噪声升高发生交叉。](evidence/edge-risk.png)
+
+**共同偏移反例。** 审查后保持每点的边际 σ=.25，改让所有点共享同一个随机偏移量。含截距的斜率估计消去了该偏移，MSE 只剩偏差平方。1024 次直接重拟合得到一次 0.165789、二次 0.000603、割线 0.040151，优胜者随噪声依赖结构改变。这是补充敏感性实验。[逐方法数据](evidence/study/common-shift.csv)
 
 **内部对照。** 同一稀疏度和 k=9 在 t=.5 的物理半径为 .13466，在 t=1 为 .46652。另固定物理半径 h=.30，可让两个位置共享同一 x 尺度；内部有 20 个正核权重位置，端点只有 4 个。在 σ=.08 时二次斜率的条件标准差分别为 .1668 和 1.8169。这同时反映位置、采样密度和单侧性的差别，结果只对给定设计与真曲线成立。[全部权重](evidence/study/weights.csv)
 
@@ -38,7 +40,7 @@ python edge_slope.py study --out reproduced
 python verify.py
 ```
 
-`--sigma` 是用户提供的单次响应噪声标准差。在独立同方差假设下，输出的 `nominal_sd` 等于 σ 乘以噪声增益；若噪声未知，可以省略。无真值的 CSV 输出估计、条件数、邻域半径、权重、增益及可选标准差。它不估计曲率偏差。输入越界、非有限数、样本数错误会收到具体提示。个别方法无法辨识时，输出 `status=unavailable` 和原因，其余可计算的方法继续输出。近邻数包含最远处的零核权重点，重复测量会影响邻域半径，割线在同一点的重复响应取均值。
+`--sigma` 是用户提供的单次响应噪声标准差。在独立同方差假设下，输出的 `nominal_sd` 等于 σ 乘以噪声增益；若未输入噪声参数，输出仅含斜率、权重和增益。若同一位置有多次独立测量，可以改用 `--noise-from-replicates`。它按位置估计响应方差 sⱼ²，再计算斜率标准差 √(Σⱼ sⱼ² Σᵢ∈ⱼ wᵢ²)，允许位置间方差不同。`replicate_uncertainty.sites` 列出各组对坡度标准差的分量，分量按平方相加。任何有效位置只有一条观测时，该项会列出缺失位置并返回不可用，点估计仍可读取。无真值的 CSV 输出估计、条件数、邻域半径、权重、增益及可选标准差。它不估计曲率偏差。输入越界、非有限数、样本数错误会收到具体提示。个别方法无法辨识时，输出 `status=unavailable` 和原因，其余可计算的方法继续输出。近邻数包含最远处的零核权重点，重复测量会影响邻域半径，割线在同一点的重复响应取均值。
 
 ## 模型和证据
 
@@ -65,4 +67,4 @@ python -m pip install matplotlib==3.10.8  # 仅在重绘时需要
 python tools/figure.py --data reproduced --out reproduced/edge-risk.png
 ```
 
-运行依赖为 CPython 3.12.14（PSF License）及 NumPy 2.3.5（BSD-3-Clause）。重绘使用 Matplotlib 3.10.8（Matplotlib License，基于 PSF）。完整验收会在临时目录重跑所有实验并核对归档样本。[迭代记录](docs/stages.md)
+运行依赖为 CPython 3.12.14（PSF License）及 NumPy 2.3.5（BSD-3-Clause）。重绘使用 Matplotlib 3.10.8（Matplotlib License，基于 PSF）。完整验收会在临时目录重跑所有实验、审查者的极端量纲输入、重复测量方差手算例和共同偏移反例，并核对归档样本。[迭代记录](docs/stages.md)

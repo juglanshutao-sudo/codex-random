@@ -9,7 +9,7 @@ import sys
 
 # The reproducible workload uses small dense matrices.
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
-from slope import DesignError, design, local, secant
+from slope import DesignError, design, local, replicate_uncertainty, secant
 
 
 def read_pairs(path):
@@ -45,14 +45,20 @@ def report(args):
         method = f"local-{degree}" if degree else "secant"
         try:
             fit = local(x,args.target,degree,**rule) if degree else secant(x,args.target)
+            estimate = fit.estimate(y)
+            sd = fit.gain*args.sigma if args.sigma is not None else None
+            if sd is not None and not math.isfinite(sd):
+                raise DesignError("nominal response uncertainty exceeds finite numerical range")
         except DesignError as error:
             results.append(dict(method=method,status="unavailable",reason=str(error)))
             continue
-        results.append(dict(method=method,status="ok",slope=fit.estimate(y),radius=fit.radius,
+        results.append(dict(method=method,status="ok",slope=estimate,radius=fit.radius,
                             rank=fit.rank,weighted_design_condition=(fit.condition if degree else None),
-                            gain=fit.gain,nominal_sd=fit.gain*args.sigma if args.sigma is not None else None,
+                            gain=fit.gain,nominal_sd=sd,
                             weights=[dict(row=i+2,x=xi,kernel=float(ki),derivative_weight=float(wi))
                                      for i,(xi,ki,wi) in enumerate(zip(x,fit.kernel,fit.weights))]))
+        if args.noise_from_replicates:
+            results[-1]["replicate_uncertainty"] = replicate_uncertainty(fit,x,y)
     return dict(target=args.target,bandwidth=rule,sigma=args.sigma,sample_count=len(x),methods=results)
 
 
@@ -65,7 +71,10 @@ def main():
     bandwidth = fit.add_mutually_exclusive_group(required=True)
     bandwidth.add_argument("--k",type=int,help="neighbor count, including zero kernel weight at radius")
     bandwidth.add_argument("--radius",type=float,help="physical tricube radius in x units")
-    fit.add_argument("--sigma",type=float,help="optional assumed iid response noise SD, in y units")
+    noise = fit.add_mutually_exclusive_group()
+    noise.add_argument("--noise-from-replicates", action="store_true",
+                       help="estimate slope sampling SD from within-position replicate scatter")
+    noise.add_argument("--sigma",type=float,help="optional assumed iid response noise SD, in y units")
     fit.add_argument("--out",type=Path,help="save JSON (default: print)")
     study = sub.add_parser("study",help="reproduce all frozen experiments as CSV")
     study.add_argument("--out",type=Path,required=True)

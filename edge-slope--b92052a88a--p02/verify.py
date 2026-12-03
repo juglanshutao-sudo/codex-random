@@ -11,6 +11,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np
 
 from slope import curve, design_curve, local, risk, secant
+from tools.review_scales import collect
 
 HERE = Path(__file__).resolve().parent
 
@@ -57,23 +58,36 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         output = tmp/"fit.json"
-        command("fit","examples/crc-latency.csv","--target",1024,"--radius",600,"--out",output)
+        command("fit","examples/crc-latency.csv","--target",1024,"--radius",600,"--noise-from-replicates","--out",output)
         r = json.loads(output.read_text())
         saved = json.loads((HERE/"evidence/measured-fit.json").read_text())
         assert r["sample_count"]==165
         for new,old in zip(r["methods"],saved["methods"]):
             assert new["status"]=="ok" and new["nominal_sd"] is None
             np.testing.assert_allclose(new["slope"],old["slope"],rtol=1e-10,atol=1e-13)
+            assert new["replicate_uncertainty"]["status"]=="ok"
+            np.testing.assert_allclose(new["replicate_uncertainty"]["estimated_sd"],
+                                       old["replicate_uncertainty"]["estimated_sd"])
         sample = tmp/"pairs.csv"
         sample.write_text("x,y\n0,1\n1,3\n2,5\n3,7\n")
         report = json.loads(command("fit",sample,"--target",3,"--k",3,"--sigma",.15))
         assert [r["status"] for r in report["methods"]]==["ok","unavailable","ok"]
         assert abs(report["methods"][0]["slope"]-2.)<1e-12
         assert "domain" in command("fit",sample,"--target",4,"--k",3,ok=False)
+        missing = json.loads(command("fit",sample,"--target",3,"--k",3,"--noise-from-replicates"))
+        assert missing["methods"][0]["replicate_uncertainty"]["status"]=="unavailable"
+        sample.write_text("x,y\n0,-1\n0,1\n2,0\n2,4\n")
+        ref = json.loads(command("fit",sample,"--target",2,"--radius",3,"--noise-from-replicates"))
+        # secant using two replicate means, Var = (2/2 + 8/2) / 2²
+        sd = ref["methods"][2]["replicate_uncertainty"]["estimated_sd"]
+        np.testing.assert_allclose(sd,np.sqrt(1.25))
         sample.write_text("x,y\n0,1\n1,nan\n")
         assert "row 3" in command("fit",sample,"--target",1,"--k",2,ok=False)
         print("PASS  measured CSV, replicate sites, partial-rank report and malformed input")
 
+        scale_rows = collect(HERE)
+        assert len(scale_rows)==18 and all(r["replay_pass"] for r in scale_rows)
+        print("PASS  18 scale/replicate cases and independent replicate variance identity")
         summary=json.loads(command("study","--out",tmp/"study"))
         assert summary["cells"]==summary["sign_checks_passed"]==360
         assert summary["draws"]==8192
@@ -90,7 +104,15 @@ def main():
             # Heterogeneous noncentral-normal squared errors have this MC mean SE.
             se=np.sqrt((2*sd**4+4*b*b*sd*sd)/8192)
             assert abs(float(r["mc_mse"])-float(r["mse"])) <= 5*se+1e-11
-        for name in ("observations.csv","results.csv","weights.csv","failure-cases.csv"):
+        cross=summary["post_review_sparse_endpoint_iid_crossover_sigma"]
+        assert abs(cross-.03806119189256828)<1e-12
+        with (tmp/"study/common-shift.csv").open() as f:
+            alternative=list(csv.DictReader(f))
+        assert len(alternative)==3
+        for row in alternative:
+            np.testing.assert_allclose(float(row["common_shift_mc_mse"]),float(row["common_shift_analytic_mse"]),atol=1e-14)
+        print("PASS  fixed-design MSE crossover and shared-offset counterexample")
+        for name in ("observations.csv","results.csv","weights.csv","failure-cases.csv","common-shift.csv"):
             compare_rows(HERE/"evidence/study"/name,tmp/"study"/name)
         probe=subprocess.run([sys.executable,"-B","probe.py"],cwd=HERE,check=True,capture_output=True)
         (tmp/"probe.csv").write_bytes(probe.stdout)

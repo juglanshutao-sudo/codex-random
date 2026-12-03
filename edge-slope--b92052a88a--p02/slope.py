@@ -1,6 +1,6 @@
 """Conditional first-derivative estimators for a fixed one-dimensional design."""
 from dataclasses import dataclass
-from math import erfc, sqrt
+from math import erfc, hypot, isfinite, sqrt
 
 import numpy as np
 
@@ -21,7 +21,7 @@ class Stencil:
 
     @property
     def gain(self):
-        return float(np.linalg.norm(self.weights))
+        return hypot(*self.weights)
 
     def estimate(self, y):
         values = np.asarray(y, dtype=float)
@@ -29,7 +29,14 @@ class Stencil:
             raise ValueError("y must be finite and match the shape of x")
         # Center responses for invariance to constant offsets in finite precision.
         anchor = values[np.argmax(self.kernel)]
-        return float(self.weights @ (values - anchor))
+        with np.errstate(over="ignore", invalid="ignore"):
+            result = float(self.weights @ (values - anchor))
+            if not isfinite(result):
+                centered = values.astype(np.longdouble) - anchor
+                result = float(self.weights.astype(np.longdouble) @ centered)
+        if not isfinite(result):
+            raise DesignError("estimated slope exceeds finite numerical range")
+        return result
 
 
 def design(x, target):
@@ -47,7 +54,8 @@ def local(x, target, degree, *, k=None, radius=None):
         raise DesignError("degree must be 1 or 2")
     if (k is None) == (radius is None):
         raise DesignError("select exactly one of k and radius")
-    delta = x - target
+    with np.errstate(over="ignore"):
+        delta = x - target
     distances = np.abs(delta)
     if k is not None:
         if not isinstance(k, (int, np.integer)) or not 2 <= k <= len(x):
@@ -69,8 +77,9 @@ def local(x, target, degree, *, k=None, radius=None):
     if rank != degree+1 or condition > 1e10:
         raise DesignError(f"weighted design is ill-conditioned or rank deficient (rank={rank}, cond={condition:.5g})")
     weights = np.zeros(len(x))
-    weights[active] = ((right_t[:, 1]/s) @ left.T) * root / radius
-    if not np.isfinite(weights).all() or not np.isfinite(np.linalg.norm(weights)):
+    with np.errstate(over="ignore"):
+        weights[active] = ((right_t[:, 1]/s) @ left.T) * root / radius
+    if not 0 < hypot(*weights) < float("inf"):
         raise DesignError("derivative weights exceed finite numerical range")
     return Stencil(f"local-{degree}", target, float(radius), rank, condition, kernel, weights)
 
@@ -88,11 +97,19 @@ def secant(x, target):
         lo, hi = sites[sites < target][-1], sites[sites > target][0]
     weights = np.zeros(len(x))
     # Average replicate observations independently at each of the two sites.
-    weights[x == lo] = -1 / ((hi-lo) * np.sum(x == lo))
-    weights[x == hi] = 1 / ((hi-lo) * np.sum(x == hi))
-    if not np.isfinite(np.linalg.norm(weights)):
+    lo, hi = float(lo), float(hi)
+    gap = hi-lo
+    scale = 1.
+    if not isfinite(gap):
+        # Opposite endpoints can have a gap > max-float while its reciprocal
+        # and both distances from an interior target remain representable.
+        gap, scale = hi/2 - lo/2, .5
+    weights[x == lo] = -(scale / int(np.sum(x == lo))) / gap
+    weights[x == hi] = (scale / int(np.sum(x == hi))) / gap
+    radius = max(abs(target-lo), abs(hi-target))
+    if not 0 < hypot(*weights) < float("inf") or not isfinite(radius):
         raise DesignError("secant exceeds finite numerical range")
-    return Stencil("secant", target, float(max(abs(target-lo), abs(hi-target))), 2, 1.,
+    return Stencil("secant", target, radius, 2, 1.,
                    (weights != 0).astype(float), weights)
 
 
@@ -125,3 +142,38 @@ def curve(x):
 def derivative(t):
     d = t-1.
     return .24 + 2.8*d + 1.05*d*d
+
+
+def replicate_uncertainty(stencil, x, y):
+    """Estimate slope sampling SD from independent within-position replicates."""
+    x, y = np.asarray(x), np.asarray(y,dtype=float)
+    ids = np.argsort(x,kind="stable")
+    groups = np.split(ids,np.flatnonzero(np.diff(x[ids].astype(np.longdouble)) != 0)+1)
+    sites = []
+    missing = []
+    for idx in groups:
+        weight_norm = hypot(*stencil.weights[idx])
+        if weight_norm == 0:
+            continue
+        site = float(x[idx[0]])
+        if len(idx)<2:
+            missing.append(site)
+            continue
+        # Multiply response residuals by slope weights before taking a norm.
+        # Extended intermediate precision avoids losing a representable product
+        # solely because the variance in response units is too large to square.
+        responses = y[idx].astype(np.longdouble)
+        offset = responses-responses[0]
+        residual = offset-offset.mean()
+        weighted = residual*np.longdouble(weight_norm)/sqrt(len(idx)-1)
+        component = hypot(*weighted)
+        if not isfinite(component):
+            return dict(status="unavailable",reason="site uncertainty exceeds finite numerical range")
+        sites.append(dict(x=site,replicates=len(idx),component_sd=component))
+    if missing:
+        return dict(status="unavailable",reason="need two observations at every site with nonzero derivative weight",
+                    missing_positions=missing)
+    sd = hypot(*(site["component_sd"] for site in sites))
+    if not isfinite(sd):
+        return dict(status="unavailable",reason="combined uncertainty exceeds finite numerical range")
+    return dict(status="ok",estimated_sd=sd,sites=sites)
