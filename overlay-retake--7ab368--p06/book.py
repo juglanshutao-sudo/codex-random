@@ -97,6 +97,13 @@ def segment(e, path, anchor):
     sensitive = any(x.tag in SPECIAL or not isinstance(x.tag, str) or not x.tag.startswith(X)
                     or any(k.startswith("{http://www.w3.org/2001/10/synthesis}") for k in x.attrib)
                     or x.get("aria-label") or x.get("hidden") is not None for x in e.iter())
+    # A local override can change spoken language even when flattened text matches.
+    for child in e.iterdescendants():
+        if not isinstance(child.tag, str):
+            continue
+        local = child.get(XML+"lang", child.get("lang"))
+        if local is not None and local.casefold() != lang.casefold():
+            sensitive = True
     sensitive |= any(x.get(EP+"type") in ("footnote", "endnote", "noteref") or x.get("hidden") is not None for x in chain)
     return Segment(path+"#"+anchor, text_of(e), (block, lang, types), sensitive)
 
@@ -215,6 +222,7 @@ def add_overlays(old, new, rows, output):
 
     for chapter, segments in new.chapters.items():
         accepted = [r for r in rows if r["chapter"]==chapter and r["action"]=="REUSE"]
+        files[chapter]=serial(new.xml[chapter])
         if not accepted:
             continue
         key, name = item("retake-overlay",".smil","application/smil+xml")
@@ -237,7 +245,6 @@ def add_overlays(old, new, rows, output):
             E.SubElement(par,S+"audio",src=relative(name,audio_paths[source]),clipBegin=clip["begin"],clipEnd=clip["end"])
             seconds += clock(clip["end"])-clock(clip["begin"])
         files[name]=serial(root)
-        files[chapter]=serial(new.xml[chapter])
         duration(seconds,key)
         total += seconds
     if total:

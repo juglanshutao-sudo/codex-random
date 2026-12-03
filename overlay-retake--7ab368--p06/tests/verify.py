@@ -103,6 +103,31 @@ class Workflow(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(json.loads(result.stdout)["counts"]["REUSE"],8)
 
+    def test_inline_language_on_either_side(self):
+        for name, old, new in (("old", OLD, NEW), ("new", NEW, OLD)):
+            changed = self.folder/(name+".epub")
+            chapter = "EPUB/old-1.xhtml" if name == "old" else "EPUB/revised-1.xhtml"
+            mutate(old, changed, chapter, b"Watch the blue flag.", b'Watch the <span lang="fr">blue</span> flag.')
+            args = (changed, new) if name == "old" else (new, changed)
+            output = self.folder/("out-"+name)
+            self.assertEqual(run(*args, output).returncode, 0)
+            rows = json.loads((output/"report.json").read_text())["segments"]
+            self.assertEqual(next(r["action"] for r in rows if r["text"]=="Watch the blue flag."), "REVIEW")
+
+    def test_no_reuse_still_exports_new_anchor(self):
+        new = self.folder/"changed.epub"
+        with ZipFile(NEW) as src, ZipFile(new,"w") as dst:
+            for entry in src.infolist():
+                raw = src.read(entry)
+                if entry.filename == "EPUB/revised-2.xhtml":
+                    raw = raw[:raw.index(b"<body>")] + b"<body><p>New narration.</p></body></html>"
+                dst.writestr(entry, raw)
+        self.assertEqual(run(OLD, new, self.out).returncode, 0)
+        with ZipFile(self.out/"draft.epub") as draft:
+            for row in json.loads((self.out/"report.json").read_text())["segments"]:
+                name, anchor = row["target"].split("#")
+                self.assertIn(anchor, [node.get("id") for node in ET.fromstring(draft.read(name)).iter()])
+
     def test_destination_collision_preserves_file(self):
         self.out.mkdir()
         note=self.out/"report.json"
