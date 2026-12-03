@@ -15,7 +15,7 @@
   ],
   "status": "研发与独立复验通过",
   "version": "f8b70f93",
-  "run": "打开 index.html",
+  "run": "python -m http.server 8765 --bind 127.0.0.1",
   "demo": "evidence/demo.gif",
   "review": "reviews/README.md",
   "reviewers": [
@@ -25,5 +25,6 @@
   "demand_evidence": null,
   "references": "DESIGN.md",
   "verified_scope": "电脑或双人对弈、封轮、清仓、存档与复盘；两种主要视口及320像素窄屏已操作。",
-  "source_baseline": "f8b70f93"
+  "source_baseline": "f8b70f93",
+  "browse": "http://127.0.0.1:8765/"
 }

@@ -76,7 +76,7 @@
 
 受限位值轮、每次传递的归属和封轮资源共同决定胜负，给出电脑对手与重局。
 
-运行 `打开 index.html`。电脑或双人对弈、封轮、清仓、存档与复盘；两种主要视口及320像素窄屏已操作。
+运行 `python -m http.server 8765 --bind 127.0.0.1`。 打开 `http://127.0.0.1:8765/`。电脑或双人对弈、封轮、清仓、存档与复盘；两种主要视口及320像素窄屏已操作。
 
 [源码与说明](../../../projects/carry-quay--386df166--p09/) · [演示或结果](../../../projects/carry-quay--386df166--p09/evidence/demo.gif) · [独立评审](../../../projects/carry-quay--386df166--p09/reviews/README.md)
 
@@ -84,7 +84,7 @@
 
 同一场景因可转移的记忆与不可恢复的撤回次数而改变选择与结局。
 
-运行 `打开 index.html`。中文互动小说五种结局、撤回证词、关页重开、双标签陈旧写入与小屏均经实玩。
+运行 `python -m http.server 8765 --bind 127.0.0.1`。 打开 `http://127.0.0.1:8765/`。中文互动小说五种结局、撤回证词、关页重开、双标签陈旧写入与小屏均经实玩。
 
 [源码与说明](../../../projects/paper-recourse--386df166--p10/) · [演示或结果](../../../projects/paper-recourse--386df166--p10/index.html) · [独立评审](../../../projects/paper-recourse--386df166--p10/reviews/README.md)
 
