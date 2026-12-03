@@ -25,9 +25,23 @@ python3 -B dominion.py solve rerouted.pg | python3 -B dominion.py check rerouted
 
 第一次编辑让原先吸收于 3 的永久确认变成奇方胜，全图转为奇方胜。第二次编辑独立地从原图把 1 的确认出口从 3 改到超时点 5，只剩顶点 3 本身由偶方获胜。局面、策略在标准输出，输入错误在标准错误。检查通过返回 0，发现反例或不闭合的有效语法证书返回 1，输入错误或超出求解预算返回 2。编辑时使用不同的输出文件名。
 
+## 从一个位置回放两方决策
+
+```sh
+python3 -B dominion.py play examples/handshake.pg examples/handshake.sol --start 0 > normal.json
+python3 -B dominion.py play examples/handshake.pg examples/handshake.sol --start 0 --move 1 2 --move 2 1 > retry.json
+python3 -B dominion.py audit-play examples/handshake.pg examples/handshake.sol retry.json
+```
+
+`play` 先验整份证书，再固定双方的无记忆策略。可用多个 `--move 顶点 后继` 为两方分别指定动作；其余位置采用证书指定动作，证书允许对手自由选择的位置默认为输入中第一条边。从任意起点走到第一次顶点重复后停止。结果中的 `prefix` 以循环入口收尾，`cycle` 首尾相等。`decisions` 逐点列出控制方、优先级、标签、所选边和选择来源。
+
+默认从 0 会停留在确认点 3，循环最大优先级为 4。两个覆盖动作使环境能在 1、2 间重复，当前对局由奇方获胜。再将环境的覆盖改为 `--move 2 4`，便会重复经过优先级 2，偶方获胜。`winner` 表示实际对局结局，`certified_winner` 表示原证书承诺从该起点能强制获胜的一方。
+
+`audit-play` 重新读取局面、原证书和已保存的回放，检查证书、首个重复点、每一条决策、循环最大优先级与两个赢家字段。它允许回放中玩家主动偏离其获胜策略。回放篡改返回 1。项目自带可复核的[双方改变决策的回放](examples/retry-play.json)。
+
 ## 交换格式与胜负
 
-每行一条记录，编号覆盖 0 至 n−1。每个顶点至少一条不重复的合法出边。可用 `#` 开头的整行注释，标签可省略，支持 JSON 双引号字符串。标题可省略，导入兼容顶点数及最大编号两种标题值。只读取完整单策略证书。示例含标注节点名。
+每行一条记录，编号覆盖 0 至 n−1。每个顶点至少一条不重复的合法出边。可用 `#` 开头的整行注释，标签可省略，支持 JSON 双引号字符串。文件记录以 CR、LF 或 CRLF 分行，导出时对标签应用 JSON 转义，编辑后可恢复原 Unicode 文本。标题可省略，导入兼容顶点数及最大编号两种标题值。只读取完整单策略证书。示例含标注节点名。
 
 ```text
 parity 1;
@@ -48,6 +62,7 @@ parity 1;
 ```sh
 python3 -B test_dominion.py
 python3 -B evidence/v0.py
+python3 -B evidence/reopen_labels.py
 ```
 
-[立项与参照](CHARTER.md) · [阶段证据](STAGES.md) · [演示输出](evidence/demo.txt)
+[立项与参照](CHARTER.md) · [阶段证据](STAGES.md) · [演示输出](evidence/v3-demo.txt)

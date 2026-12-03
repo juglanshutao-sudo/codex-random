@@ -1,5 +1,7 @@
 """Independent positional-strategy product oracle and public-interface checks."""
+from copy import deepcopy
 from itertools import product
+import json
 from pathlib import Path
 import random
 import subprocess
@@ -9,6 +11,7 @@ import unittest
 from arena import Vertex, game_text, read_game, read_solution, solution_text
 from solver import solve
 from verify import verify
+from replay import audit_play, play
 
 BASE = Path(__file__).resolve().parent
 
@@ -115,6 +118,51 @@ class Checks(unittest.TestCase):
         self.assertEqual(read_game(game_text(self.game)), self.game)
         cert = solve(self.game)
         self.assertEqual(read_solution(solution_text(cert)), cert)
+
+    def test_all_sample_starts_and_both_players_policies(self):
+        cert = solve(self.game)
+        for start in self.game:
+            for even in policies(self.game, 0):
+                for odd in policies(self.game, 1):
+                    both = even | odd
+                    pairs = [list(pair) for pair in both.items()]
+                    report = play(self.game, cert, start, pairs)
+                    self.assertEqual(report["winner"], eventual_winner(self.game, both, start))
+                    self.assertTrue(audit_play(self.game, cert, report)["valid"])
+            default = play(self.game, cert, start, [])
+            self.assertEqual(default["winner"], cert[start][0])
+        transient = {0: Vertex(100, 0, (1,)), 1: Vertex(3, 1, (1,))}
+        report = play(transient, solve(transient), 0, [])
+        self.assertEqual(report["prefix"], [0, 1])
+        self.assertEqual(report["cycle"], [1, 1])
+        self.assertEqual(report["max_priority"], 3)
+
+    def test_saved_play_and_tampering(self):
+        cert = solve(self.game)
+        report = json.loads((BASE/"examples/retry-play.json").read_text())
+        self.assertTrue(audit_play(self.game, cert, report)["valid"])
+        for key, value in (("start", 2), ("start", True), ("prefix", [0, 2]),
+                           ("cycle", [1, 2]), ("cycle", [1, 2, 1, 2, 1]),
+                           ("winner", 0), ("max_priority", 4), ("overrides", [[1, 3]]),
+                           ("certified_winner", 1), ("overrides", [[1, 2], [1, 3]]),
+                           ("cycle", [1, 999, 1]), ("decisions", None)):
+            tampered = report | {key: value}
+            self.assertFalse(audit_play(self.game, cert, tampered)["valid"])
+        for key, value in (("source", "certificate"), ("owner", True), ("label", "other")):
+            tampered = deepcopy(report)
+            tampered["decisions"][1][key] = value
+            self.assertFalse(audit_play(self.game, cert, tampered)["valid"])
+
+    def test_replay_cli_errors(self):
+        cmd = [sys.executable, "-B", str(BASE/"dominion.py"), "play", str(BASE/"examples/handshake.pg")]
+        good = str(BASE/"examples/handshake.sol")
+        bad = str(BASE/"examples/bad-policy.sol")
+        for args, expected in [([good, "--start", "99"], 2),
+                               ([good, "--start", "0", "--move", "2", "5"], 2),
+                               ([good, "--start", "0", "--move", "1", "2", "--move", "1", "3"], 2),
+                               ([bad, "--start", "2"], 1)]:
+            run = subprocess.run(cmd+args, text=True, capture_output=True)
+            self.assertEqual(run.returncode, expected)
 
     def test_edit_through_cli(self):
         cmd = [sys.executable, "-B", str(BASE / "dominion.py")]

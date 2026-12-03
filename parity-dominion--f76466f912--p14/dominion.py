@@ -7,6 +7,7 @@ import sys
 
 from arena import game_text, read_game, read_solution, solution_text
 from verify import verify
+from replay import play, audit_play
 
 
 def load(path):
@@ -43,8 +44,21 @@ def main():
     edits = edit_cmd.add_mutually_exclusive_group(required=True)
     edits.add_argument("--priority", type=int, nargs=2, metavar=("VERTEX", "PRIORITY"))
     edits.add_argument("--edge", type=int, nargs=3, metavar=("VERTEX", "OLD", "NEW"))
+    play_cmd = commands.add_parser("play", help="follow two positional policies to their first repeated vertex")
+    play_cmd.add_argument("game")
+    play_cmd.add_argument("certificate")
+    play_cmd.add_argument("--start", type=int, required=True, metavar="VERTEX")
+    play_cmd.add_argument("--move", type=int, nargs=2, metavar=("FROM", "TO"), action="append", default=[],
+                          help="override either player’s move at this vertex (repeatable)")
+    audit_cmd = commands.add_parser("audit-play", help="verify a saved play against the game and its certificate")
+    audit_cmd.add_argument("game")
+    audit_cmd.add_argument("certificate")
+    audit_cmd.add_argument("report")
     args = parser.parse_args()
     try:
+        inputs = [getattr(args, name, None) for name in ("game", "certificate", "report")]
+        if inputs.count("-") > 1:
+            raise ValueError("only one input may read from stdin")
         game = read_game(load(args.game))
         if args.command == "solve":
             from solver import solve
@@ -52,10 +66,14 @@ def main():
         elif args.command == "edit":
             sys.stdout.write(edit(game, args))
         else:
-            if args.game == args.certificate == "-":
-                raise ValueError("only one input may read from stdin")
-            result = verify(game, read_solution(load(args.certificate)))
-            print(json.dumps(result, ensure_ascii=False))
+            cert = read_solution(load(args.certificate))
+            result = verify(game, cert)
+            if result["valid"] and args.command == "play":
+                print(json.dumps(play(game, cert, args.start, args.move), indent=2))
+                return 0
+            if result["valid"] and args.command == "audit-play":
+                result = audit_play(game, cert, json.loads(load(args.report)))
+            print(json.dumps(result))
             return 0 if result["valid"] else 1
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)

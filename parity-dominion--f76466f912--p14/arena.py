@@ -20,7 +20,7 @@ class Vertex:
 def records(source, header, pattern):
     rows = {}
     size = None
-    for line_number, raw in enumerate(source.splitlines(), 1):
+    for line_number, raw in enumerate(re.split(r"\r\n|\n|\r", source), 1):
         line = raw.strip()
         if not line or line.startswith('#'):
             continue
@@ -69,7 +69,7 @@ def game_text(game):
     lines = [f"parity {len(game)-1};"]
     for v, node in sorted(game.items()):
         successors = ','.join(map(str, node.edges))
-        label = ' ' + json.dumps(node.label, ensure_ascii=False) if node.label is not None else ''
+        label = ' ' + json.dumps(node.label) if node.label is not None else ''
         lines.append(f"{v} {node.priority} {node.owner} {successors}{label};")
     return '\n'.join(lines) + '\n'
 

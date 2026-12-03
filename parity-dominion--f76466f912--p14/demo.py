@@ -31,6 +31,17 @@ def main():
             result = json.loads(run("check", game, cert))
             print(f"{label:24} Even {result['even']}   Odd {result['odd']}")
         print("tampered strategy:", run("check", original, ROOT/"examples/bad-policy.sol", exit_code=1).strip())
+        for start, pairs in [(0, []), (0, [(1, 2), (2, 1)]), (2, [(1, 2), (2, 4)]),
+                             (6, [])]:
+            args = [item for v, w in pairs for item in ("--move", v, w)]
+            saved = folder / "play.json"
+            saved.write_text(run("play", original, ROOT/"examples/handshake.sol", "--start", start, *args))
+            play = json.loads(saved.read_text())
+            audited = json.loads(run("audit-play", original, ROOT/"examples/handshake.sol", saved))
+            print(f"play start={start}, overrides={pairs}: {play['prefix']} + {play['cycle']}*"
+                  f"  peak={audited['max_priority']} winner={audited['winner']}"
+                  f" certified={audited['certified_winner']} audit={audited['valid']}")
+
 
 
 if __name__ == "__main__":
