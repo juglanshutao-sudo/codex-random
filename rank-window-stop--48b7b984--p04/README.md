@@ -57,3 +57,5 @@ python boundary.py
 - V3 新增三类规则和等值处置的配对重放、教学提示及反向获胜见证。`python -B branch_audit.py /tmp/rank-window-branches` 给出 576 个联合结局格，包括零计数。联合表按纪录、单级、等值收、等值放四个布尔列排列。配对表的 right_only 为第二策略独赢次数。命令 `python -B verify.py` 从头重建并逐字节核对证据，与 V1 冻结版清单绑定。[验证输出](evidence/v3/reproduction.txt) · [评审和修订记录](review/README.md)
 - 命令可计算 N≤100 的精确递推，全排列独立核验限 N≤8。已知 N、均匀排序、无并列和相对排名信息共同限定结论。V1–V3 未实现文献中的双级近似和无穷规模渐近分析。阶段目标与失败条件见实验方案。
 - 源码、计数、合成例题和说明均为本项目原创，按 [MIT 许可证](LICENSE) 发布。论文内容归原作者及出版方所有，本目录仅保存阅读笔记和链接。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

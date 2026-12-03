@@ -83,3 +83,5 @@ python -B verify.py
 - [嵌套回返逐项记录](evidence/grid/returns.csv) · [每个反转窗的实测和预测面积](evidence/grid/windows.csv) · [作者复跑记录](evidence/verification.txt) · [独立评审入口](reviews/README.md)
 
 历史 CSV 中的空格分隔驱动各步，probe 列依次对应 −1、0、1、2、3。pair_ids 如 02 表示采用全局 0 和 2 号阈值对。equal 的权重均为 1，rank 的权重为全局编号加 1。模型、源代码、图和合成输入均为本项目编写，按 [MIT 许可](LICENSE) 提供。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

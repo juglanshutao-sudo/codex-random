@@ -5,10 +5,10 @@
   "project_id": "20261202-48b7b984-P09",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_independent_final_review",
+  "status": "研发通过独立复验",
   "run": "python3 -m http.server 18809 --bind 127.0.0.1",
   "demo": "index.html",
-  "review": "evidence/V3.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "Amazons",
     "亚马逊棋",
@@ -18,5 +18,6 @@
     "浏览器游戏",
     "候选着比较",
     "条件胜负证书"
-  ]
+  ],
+  "verified_commit": "8ebc428e45bcc229a00dde3631634c31b61f950e"
 }

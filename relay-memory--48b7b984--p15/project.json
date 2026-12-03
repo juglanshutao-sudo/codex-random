@@ -5,9 +5,16 @@
   "project_id": "20261202-48b7b984-P15",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_independent_recheck",
+  "status": "研发通过独立复验",
   "run": "python -B relay.py inputs/nested.json out/demo",
   "demo": "evidence/demo/loop.svg",
-  "review": "reviews/README.md",
-  "keywords": ["Preisach", "准静态磁滞", "返回点记忆", "反转点擦除", "事件积分"]
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "Preisach",
+    "准静态磁滞",
+    "返回点记忆",
+    "反转点擦除",
+    "事件积分"
+  ],
+  "verified_commit": "681d6628dab27b2f0cc28fb83266d6b1edc49b76"
 }

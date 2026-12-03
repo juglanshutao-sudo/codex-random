@@ -71,3 +71,5 @@ node tests/create-demo.mjs
 独立 Python 校验器与游戏没有共享合法着生成代码。它逐个枚举起点、终点、箭位并分别验证中间格，检查三份原题证书、每个根节点动作、最优距离和主要变化。执行 `python3 tests/check_all_branches.py` 另可验算 30 个原题起手和 214 个后续黑方应手的条件证书。浏览器复核新增操作使用 `python3 tests/study_browser.py --output /tmp/chamber-branches`，叠图与手机首屏检查加 `--overlay-only`。
 
 [初版验收](evidence/V1.md) · [独立初审](reviews/visual-v1.md) · [V2 手机分区与手数](evidence/V2.md) · [V3 分支研习与实测](evidence/V3.md)
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

@@ -5,15 +5,16 @@
   "project_id": "20261202-48b7b984-P04",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_reverification",
+  "status": "研发通过独立复验",
   "run": "python -B stop.py replay evidence/v3/n6-k3-strict.json",
   "demo": "evidence/v3/n6-k3-strict.txt",
-  "review": "review/README.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "秘书问题",
     "最优选停",
     "相对名次",
     "超几何分布",
     "有限随机排列"
-  ]
+  ],
+  "verified_commit": "9b3e22f55e10ed67e6f0bb35a42d29b3fa9e7601"
 }

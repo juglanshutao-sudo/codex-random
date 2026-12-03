@@ -60,3 +60,5 @@ V1 的原始 CSV 中空格分隔的向量按节点顺序排列，`energy` 为总
 [事先登记的预测、格点与失败条件](PROTOCOL.md) · [四份原作实读与取舍](REFERENCES.md) · [V0/V1 验证](evidence/V1.md) · [文献审查](reviews/alpha-v1.md) · [方法审查](reviews/method-v1.md) · [复现审查](reviews/replica-v1.md)
 
 全部源码、合成输入、表格、说明及据表生成的图由本项目编制，按 [MIT 许可证](LICENSE) 发布。外部资料各自保留权利，文中仅链接原作。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

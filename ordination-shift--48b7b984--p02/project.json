@@ -5,10 +5,10 @@
   "project_id": "20261202-48b7b984-P02",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "研发通过独立复验",
   "run": "python ordination.py data/witness.csv -k 2",
   "demo": "demo/witness.json",
-  "review": "review/README.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "PCoA",
     "Lingoes",
@@ -16,5 +16,6 @@
     "谱截断",
     "最近邻",
     "可复现实验"
-  ]
+  ],
+  "verified_commit": "ccacc671f5731359336af8be32df3bf8213440b1"
 }
