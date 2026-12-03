@@ -48,3 +48,19 @@ with TemporaryDirectory() as tmp:
  c.write_text('case,timestamp,lux\n'+f'C,{ts(0)},1\nC,{ts(0)},2\n')
  r=call(p,c,True);print('invalid:',r.returncode,r.stderr.strip()); assert r.returncode==2
 ```
+
+## V3 最终复验 · 2026-12-03
+
+从 ad9b1395404a4a03af41403c2945056df1c8338b 用 git archive 取出干净源码。关键文件 SHA-256 为 lux.py ff6ed8fa89c4d67a98ff4da48b324a1937f1f5a18c3bc99048852cf2f65109e5、gallery_calendar.py 7915c7ee4d7b36c30c4a65937ae0d2cd50036f2d866c589d312df022d8f08143。运行 `python3 -B -m unittest -q`，11 项全部通过。重跑前节的独立命令行参考脚本，六段恒定 1 lux 在秋季回拨整点精确累积到 1，两端都在巴黎 02:00+01:00 触额，归属历史插值段。办公室 6 行积分、演示馆历史区间、断测和冲突行诊断均通过。
+
+另从 CLI 使用空照度 CSV 和一个覆盖整段的未来陈列，设开放 1 lux、闭馆 0 lux，此时总剂量数值等于开馆小时。各测试以当地日历独立手算：
+
+| 巴黎日期与周历 | 预期 | 实测 |
+|---|---|---|
+| 12 月 21–27 日，常规周一至周五 09–17 点，周四替换为 18–24 点，周五假日全闭 | 3×8+6=30 小时 | 30 lx·h |
+| 3 月 29 日星期日开 00:00–24:00 | 春季跳时日 23 小时 | 23 lx·h |
+| 10 月 25 日星期日开 00:00–24:00 | 秋季回拨日 25 小时 | 25 lx·h |
+| 上述两日改以无偏移 02:30 开馆 | 不存在或有歧义，输入失败 | 两例退出码均为 2，报错指出日期、时刻及修复方式 |
+| 10 月 25 日指定 02:30+02:00 至 02:30+01:00 | 实际开放 1 小时 | 1 lx·h |
+
+另对 `examples/weekly.json`、`examples/rotation.json` 分别运行 `python3 -B lux.py PLAN examples/gallery.csv --json`，两种计划的 JSON 输出逐字节一致。最终独立复验通过。

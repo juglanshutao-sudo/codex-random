@@ -7,9 +7,9 @@
   "title": "Missing Strand · 缺掉的线",
   "name": "missing-strand",
   "category": "A",
-  "purpose": "供声音作品听众辨听一条被实际剪去片段的旋律",
-  "main_user_action": "在同一秒切换完整干声、静默缺口与噪声作品，然后用运动谱找出声部缺失的位置",
-  "core_mechanism": "保留区间写入目标轨，缺口保持整数零。带通噪声的裙边包住剪口，实时进度谱标出声部的实际能量。",
+  "purpose": "声音作品听众",
+  "main_user_action": "比较旋律在静默、噪声和真实连续三种段落中的消失",
+  "core_mechanism": "原创分层乐句与掩蔽片段构成听觉连续错觉，随谱指示实际发声区间",
   "technical_form": "原创声音三联、无损 PCM WAV、逐样本事件表、带现场游标的 MP4 时频谱",
   "keywords": [
     "听觉连续",
@@ -20,12 +20,22 @@
     "对照干声"
   ],
   "project_path": "missing-strand--0c9c--p10",
-  "status": "待独立终审",
-  "version": "1.2.0",
+  "status": "研发及独立复验通过",
+  "version": "V3",
   "development_stage": "V3",
   "run": "python -B verify.py",
   "demo": "release/moving-score.mp4",
   "evidence": "evidence/verification.json",
   "source": "render.py",
-  "review": null
+  "review": "reviews/acceptance.md",
+  "entry": "README.md",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p15"
+  ],
+  "exploratory": false,
+  "demand_driven": false,
+  "verified_code_commit": "133eedc5af494ac8ca0a8afc6f7ee189231157d8"
 }

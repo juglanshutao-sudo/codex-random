@@ -4,12 +4,12 @@
   "slot": "P07",
   "name": "Lux Rotation · 展品轮换账本",
   "owner": "/root/p07",
-  "category": "实用软件",
+  "category": "C",
   "demand_driven": true,
   "exploratory": false,
-  "purpose": "让藏品管理员按实测照度追踪逐物件的剂量与轮换时刻",
-  "main_user_action": "导入展柜日志与布展方案，复核剂量、断测和最早最迟触额时间",
-  "core_mechanism": "带时区样本与物件驻留、开闭馆区间相交，短时梯形积分与长时有界积分，反解累计预算过阈时刻",
+  "purpose": "纸质文物及展品保管员",
+  "main_user_action": "查展期累积光剂量及不确定时段，为轮换拟定预算",
+  "core_mechanism": "按带时区的实测照度和展期分段积分，将无数据时段转换为上下界",
   "keywords": [
     "博物馆",
     "藏品照明",
@@ -21,10 +21,19 @@
   "project_path": "lux-rotation--0c9c--p07",
   "technology": "Python 3.11+ CLI, IANA tzdata",
   "version": "V3",
-  "status": "final_review_requested",
+  "status": "研发及独立复验通过",
   "entry": "README.md",
   "demo": "evidence/rotation.txt",
   "evidence": "docs/development.md",
   "sources": "docs/sources.md",
-  "review": "reviews/acceptance.md"
+  "review": "reviews/acceptance.md",
+  "title": "Lux Rotation · 展品轮换账本",
+  "run": "python -B lux.py examples/rotation.json examples/gallery.csv",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p05"
+  ],
+  "verified_code_commit": "ad9b1395404a4a03af41403c2945056df1c8338b"
 }
