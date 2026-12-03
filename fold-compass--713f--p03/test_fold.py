@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from compass import analyze, site_rows, write_rows
-from fold import GRID, bootstrap, diagnose, profile, read_sites, rotate, simulate, vector
+from fold import GRID, bootstrap, diagnose, endpoint_comparison, profile, read_sites, rotate, simulate, vector
 from spike import calibration
 
 
@@ -50,6 +50,25 @@ class FoldTest(unittest.TestCase):
         explicit = np.array([np.linalg.eigvalsh(a[indices].mean(axis=0))[-1] for a in tensors])
         self.assertEqual(diagnose(explicit)['peak'], reported['peak'])
         self.assertAlmostEqual(diagnose(explicit)['tau_max'], reported['tau_max'], places=14)
+
+    def test_endpoint_ties_and_signed_effect(self):
+        for case in ('post','partial','pre','uniform'):
+            tau, *_ = profile(simulate(case, 51))
+            expected = {'post':0,'partial':100,'pre':100,'uniform':None}[case]
+            endpoint, delta = endpoint_comparison(tau)
+            self.assertEqual(endpoint, expected)
+            self.assertAlmostEqual(delta, float(tau[120]-tau[20]))
+
+    def test_csv_duplicate_header_and_ragged_rows(self):
+        header = 'site,dec_deg,inc_deg,strike_deg,dip_deg'
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'s.csv'
+            for text, reason in [(header+',dip_deg\nX,0,0,0,45,0', 'line 1: duplicate'),
+                                 (header+'\nX,0,0,0,45,0','line 2: field count'),
+                                 (header+'\nX,0,0,0','line 2: field count')]:
+                path.write_text(text)
+                with self.assertRaisesRegex(ValueError, reason):
+                    read_sites(path)
 
     def test_csv_roundtrip_and_bad_input(self):
         original = simulate('partial', 5)

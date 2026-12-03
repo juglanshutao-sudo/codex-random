@@ -8,6 +8,34 @@
   "title": "褶皱罗盘",
   "summary": "地球科学读者从站点产状与剩磁判断部分展开比例能否辨认",
   "core_mechanism": "三维旋转逐站点展平，扫描方向张量最大特征值与整站重抽，暴露层面同倾的退化",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "version": "V3",
+  "status": "待独立终审",
+  "exploration": true,
+  "technology": "Python / NumPy / Matplotlib",
+  "keywords": [
+    "古地磁",
+    "褶皱检验",
+    "磁方向",
+    "站点重抽"
+  ],
+  "run": "python compass.py experiment --out replay",
+  "demo": "fold-compass.png",
+  "references": [
+    "https://doi.org/10.1016/0012-821X(94)90006-X",
+    "https://pmagpy.github.io/PmagPy-docs/documentation_notebooks/PmagPy_plots_analysis.html#foldtest",
+    "https://pmagpy.github.io/Essentials-JupyterBook/appendix-b/",
+    "https://paleomagnetismo.org/foldtest/index.html"
+  ],
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0.json",
+    "evidence/results.json",
+    "evidence/trials.csv",
+    "evidence/test-v1.txt",
+    "evidence/test-v2.txt",
+    "evidence/test-v3.txt",
+    "evidence/compound/results.json",
+    "evidence/compound/opposite30/summary.json"
+  ],
+  "finding": "在100个理想双翼合成剖面中全部找回65%植入展开；同样严格的集中度峰在已知100%成磁、两翼反向旋转30°后移至75%–84%。"
 }

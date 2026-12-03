@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fold import CASES, GRID, LOSS, angles, bootstrap, diagnose, profile, read_sites, simulate
+from fold import CASES, GRID, LOSS, angles, bootstrap, diagnose, endpoint_comparison, profile, read_sites, simulate
 
 SEED = 713003
 DRAWS = 399
@@ -70,6 +70,7 @@ def experiment(out):
         write_rows(case_out/'sites.csv', site_rows(sample))
         example = analyze(sample, case_out, DRAWS, SEED+100000)
         errors, hits = [], 0
+        endpoint_counts = {'0': 0, '100': 0, 'tie': 0}
         for trial in range(100):
             sites = simulate(case, SEED+trial)
             tau, resultant, _ = profile(sites)
@@ -79,12 +80,15 @@ def experiment(out):
             if error is not None:
                 errors.append(error)
                 hits += abs(error) <= 10
-            endpoint = 0 if tau[20] > tau[120] else 100
+            endpoint, delta = endpoint_comparison(tau)
+            endpoint_counts[str(endpoint) if endpoint is not None else 'tie'] += 1
             rows.append(dict(case=case, trial=trial, seed=SEED+trial, truth_pct=truth,
                              status=diag['status'], peak_pct=peak, error_pp=error,
                              near_peak=band_string(diag['bands']), curve_span=diag['amplitude'],
-                             endpoint_pct=endpoint, resultant_at_truth=resultant[truth+20]))
+                             endpoint_pct=endpoint, endpoint_delta_tau=delta,
+                             endpoint_tie=endpoint is None, resultant_at_truth=resultant[truth+20]))
         summaries[case] = dict(trials=100, hits_within_10pp=hits, resolved=len(errors),
+                               endpoints=endpoint_counts,
                                mean_absolute_error_pp=float(np.mean(np.abs(errors))) if errors else None,
                                error_range_pp=[min(errors), max(errors)] if errors else None,
                                example=example)

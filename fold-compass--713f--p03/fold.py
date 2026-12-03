@@ -42,10 +42,15 @@ def read_sites(path):
     ids, values = [], []
     with open(path, newline='', encoding='utf-8-sig') as stream:
         reader = csv.DictReader(stream)
-        if not set(columns).issubset(reader.fieldnames or []):
+        header = reader.fieldnames or []
+        if len(set(header)) != len(header):
+            raise ValueError('line 1: duplicate CSV column name')
+        if not set(columns).issubset(header):
             raise ValueError('expected columns ' + ','.join(columns))
         for row in reader:
             line = reader.line_num
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f'line {line}: field count differs from header')
             try:
                 name = (row['site'] or '').strip()
                 numbers = np.array([float(row[key]) for key in columns[1:]])
@@ -116,6 +121,14 @@ def diagnose(tau):
         status = 'resolved'
     return dict(status=status, peak=peak if status == 'resolved' else None,
                 bands=bands, tau_max=float(np.max(tau)), amplitude=span)
+
+
+def endpoint_comparison(tau):
+    """Signed endpoint effect; suppress numerical ties within the flat-curve tolerance."""
+    difference = float(tau[GRID == 100][0] - tau[GRID == 0][0])
+    if abs(difference) <= 1e-12:
+        return None, difference
+    return (100 if difference > 0 else 0), difference
 
 
 def bootstrap(tensors, n_draws, seed):
