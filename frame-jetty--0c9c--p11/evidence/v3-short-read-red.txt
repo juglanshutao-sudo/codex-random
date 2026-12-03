@@ -1,0 +1,16 @@
+E
+======================================================================
+ERROR: test_archive_short_reads (test_framejetty.WireTests.test_archive_short_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-create/frame-jetty--0c9c--p11/test_framejetty.py", line 43, in test_archive_short_reads
+    self.assertEqual(list(read_records(archive, 3)), [b'abc', b''])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-create/frame-jetty--0c9c--p11/framejetty.py", line 131, in read_records
+    raise RecordError(f'offset {offset}: short length, got {len(header)} of 4 bytes')
+framejetty.RecordError: offset 0: short length, got 1 of 4 bytes
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

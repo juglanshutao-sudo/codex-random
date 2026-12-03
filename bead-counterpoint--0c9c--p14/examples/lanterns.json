@@ -1,0 +1,102 @@
+{
+  "format": "bead-counterpoint/1",
+  "title": "六盏纸灯 / Paper Lanterns",
+  "bpm": 132,
+  "palette": {
+    "K": 50,
+    "Q": 53,
+    "M": 55,
+    "L": 57,
+    "T": 60,
+    "R": 64
+  },
+  "voices": [
+    {
+      "name": "Kiln bass",
+      "program": 32,
+      "octave": -1,
+      "velocity": 90
+    },
+    {
+      "name": "Paper reed",
+      "program": 71,
+      "octave": 0,
+      "velocity": 68
+    },
+    {
+      "name": "Glazed keys",
+      "program": 11,
+      "octave": 1,
+      "velocity": 94
+    },
+    {
+      "name": "Thread harp",
+      "program": 46,
+      "octave": 0,
+      "velocity": 73
+    },
+    {
+      "name": "Glass light",
+      "program": 10,
+      "octave": 1,
+      "velocity": 60
+    },
+    {
+      "name": "Muted pluck",
+      "program": 28,
+      "octave": 0,
+      "velocity": 65
+    }
+  ],
+  "matrix": [
+    [
+      "K",
+      "M",
+      "Q",
+      "R",
+      "L",
+      "T"
+    ],
+    [
+      "Q",
+      "L",
+      "M",
+      "K",
+      "T",
+      "R"
+    ],
+    [
+      "M",
+      "T",
+      "L",
+      "Q",
+      "R",
+      "K"
+    ],
+    [
+      "L",
+      "R",
+      "T",
+      "M",
+      "K",
+      "Q"
+    ],
+    [
+      "T",
+      "K",
+      "R",
+      "L",
+      "Q",
+      "M"
+    ],
+    [
+      "R",
+      "Q",
+      "K",
+      "T",
+      "M",
+      "L"
+    ]
+  ],
+  "moves": []
+}

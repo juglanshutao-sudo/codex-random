@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {"id": "studio", "role": "host"},
+    {"id": "theme", "role": "program"},
+    {"id": "london", "role": "remote"},
+    {"id": "accra", "role": "remote"}
+  ],
+  "buses": ["floor"],
+  "sends": [
+    ["studio", "floor", "1/2"],
+    ["theme", "floor", "1/4"],
+    ["floor", "to-london", 1],
+    ["floor", "to-accra", 1],
+    ["accra", "to-london", "1/2"],
+    ["london", "to-accra", "1/2"]
+  ]
+}

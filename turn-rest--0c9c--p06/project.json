@@ -1,0 +1,27 @@
+{
+  "project_id": "20261202-0c9c263bc407-P06",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "category": "C",
+  "purpose": "分谱演奏者",
+  "main_user_action": "从 MusicXML 挑选可翻谱的页割",
+  "core_mechanism": "合并多声部活动与变速时间，再全局优化分页",
+  "project_path": "turn-rest--0c9c--p06",
+  "title": "Turn Rest",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "entry": "README.md",
+  "demo": "evidence/lantern.png",
+  "run": "python -B turnrest.py examples/lantern.musicxml --capacity 6 --seconds 1.5 --out my-edition",
+  "review": "reviews/acceptance.md",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p02"
+  ],
+  "exploratory": false,
+  "demand_driven": true,
+  "verified_code_commit": "455798060e439eac332d60bd2b0c0f6d2d2db6c5"
+}
