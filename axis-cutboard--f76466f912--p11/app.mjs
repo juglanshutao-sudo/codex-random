@@ -1,4 +1,4 @@
-import {sample,validate,view,cut,clone,uid,clamp,order,sideText,esc} from './model.mjs';
+import {sample,validate,view,cut,clone,uid,clamp,projectionText,sideText,esc} from './model.mjs';
 import {frame,stage} from './drawing.mjs';
 import {asPaper,readProject} from './paper.mjs';
 const $=id=>document.getElementById(id), key='axis-cutboard.v1';
@@ -21,9 +21,8 @@ function drawViews(){
   $('take').textContent='CAM '+pad(pos+1)+' / 16:9';
   $('cutPair').textContent=pos?'剪接 '+pad(pos)+' → '+pad(pos+1):'空间关系 / '+pad(1);
   $('cutTitle').textContent=w.title;$('detail').textContent=w.detail;
-  const before=w.old?sideText(w.old)+' '+order(w.old)+' → ':'';
-  const clipped=['a','b'].filter(k=>!w.v[k]||w.v[k].x<0||w.v[k].x>640);
-  $('order').textContent=before+sideText(w.v)+' '+order(w.v)+(clipped.length?'　·　'+clipped.join('、').toUpperCase()+' 中心在画外':'');
+  const before=w.old?sideText(w.old)+' '+projectionText(w.old)+' → ':'';
+  $('order').textContent=before+sideText(w.v)+' '+projectionText(w.v);
   document.querySelector('.witness').dataset.code=w.code;
   for(const b of document.querySelectorAll('[data-select]'))b.setAttribute('aria-pressed',String(b.dataset.select===active));
 }

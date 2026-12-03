@@ -49,12 +49,23 @@ export function order(v){
   if(Math.abs(v.a.x-v.b.x)<6)return 'A、B 左右重叠';
   return v.a.x<v.b.x?'A 左 · B 右':'B 左 · A 右';
 }
+// Screen evidence uses the same head reference point as the silhouette projection.
+export function projectionText(v){
+  const keys=['a','b'];
+  const missing=keys.filter(k=>!v[k]);
+  const outside=keys.filter(k=>v[k]&&(v[k].x<0||v[k].x>640||v[k].y<0||v[k].y>360));
+  const labels=keys=>keys.join('、').toUpperCase();
+  const notes=[order(v)];
+  if(outside.length)notes.push(labels(outside)+' 头部中心在画外');
+  if(missing.length)notes.push(labels(missing)+' 缺少前向投影');
+  return notes.join(' · ');
+}
 export function cut(prev,s){
   const v=view(s),old=prev?view(prev):null;
   let code='same',title='同侧衔接',detail='两机位相对于有向演员轴处在同一侧。';
   if(!v.aimValid){code='invalid';title='取景方向未定';detail='摄影机与瞄点重合，请移动机位或更换瞄点。';}
   else if(v.side===null){code='invalid';title='演员轴未定';detail='两人站位重合或过近，移动一人后再判断。';}
-  else if(v.side===0){code='neutral';title='轴上机位';detail='机位距离演员轴不超过 0.12 米，水平顺序接近重合。';}
+  else if(v.side===0){code='neutral';title='轴上机位';detail='机位距离 A→B 轴不超过 0.12 米。';}
   else if(!prev){code='start';title='起始镜头';detail='从这一镜建立人物的空间关系。';}
   else if(!old.aimValid||old.side===null){code='unknown';title='前镜方向未定';detail='前镜缺少可用空间参照。';}
   else if(old.side===0){code='rebuild';title='轴上后重建';detail='前镜为中性机位，本镜重新给出侧别。';}

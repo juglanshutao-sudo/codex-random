@@ -78,6 +78,13 @@ export function stage(s,active){
   if(v.aimValid)out+=`<path d="M${X(c)} ${Y(c)}l${(f-g*k)*255} ${(g+f*k)*255}L${X(c)+(f+g*k)*255} ${Y(c)+(g-f*k)*255}Z" fill="#eab85f" fill-opacity=".25" stroke="#b58b43" stroke-dasharray="5 5"/>`;
   const dx=b.x-a.x,dy=b.y-a.y;
   if(v.side!==null)out+=`<path d="M${X(a)-dx*90} ${Y(a)-dy*90}L${X(b)+dx*90} ${Y(b)+dy*90}" stroke="#5e7166" stroke-dasharray="9 6" stroke-width="1.7"/>`;
+  // Arrow and signed normal stay attached to the directed actor axis as it rotates.
+  if(v.side!==null){
+    const length=Math.hypot(dx,dy),ux=dx/length,uy=dy/length;
+    const mx=(X(a)+X(b))/2,my=(Y(a)+Y(b))/2,angle=Math.atan2(uy,ux)*180/Math.PI;
+    out+=`<g transform="translate(${mx} ${my}) rotate(${angle})" stroke="#465e50" stroke-width="2" fill="none"><path d="M-10 0h20l-5-4m5 4-5 4"/><path d="M0 6v13" stroke-width="1"/></g>`;
+    out+=`<text x="${mx-uy*27}" y="${my+ux*27+4}" text-anchor="middle" fill="#355444" stroke="#e5e3d4" stroke-width="3" paint-order="stroke" font-size="14" font-family="sans-serif">＋</text>`;
+  }
   out+='<g font-family="monospace" font-size="11" fill="#455448"><text x="35" y="33">10 × 6.4 m</text><path d="M35 311v5h50v-5" stroke="currentColor" fill="none"/><text x="92" y="319">1 m</text></g>';
   for(const [key,color,mark] of [['a',teal,'A'],['b',rust,'B'],['c',gold,'C']]){
     const p=s[key],x=X(p),y=Y(p);
