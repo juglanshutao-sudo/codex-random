@@ -29,6 +29,13 @@ def run(args):
             page.locator('#controls button').click();page.locator('#symbol').click()
             page.locator('#chart g').nth(16).locator('text').click()
             selected=page.locator('#readout').inner_text();assert '第 17 针' in selected
+            page.click('#mark');page.click('#unfinished')
+            assert page.locator('#needle').input_value()=='18'
+            page.click('#mark');page.click('#mark');page.click('#mark')
+            assert page.locator('#progress-count').inner_text()=='已绣 2 / 112 针'
+            if out:
+                page.locator('.plate').scroll_into_view_if_needed()
+                page.screenshot(path=str(out/f'{name}-progress.png'))
             paths={}
             for k in ['csv','svg','json']:
                 with page.expect_download() as event:page.click('#'+k)
@@ -39,12 +46,20 @@ def run(args):
             assert sum(int(row.split(',')[6]) for row in rows)==24*19
             page.select_option('#preset','2');page.set_input_files('#file',paths['json'])
             page.wait_for_function("document.querySelector('#title').textContent==='海湾实验'")
+            assert page.locator('#needle').input_value()=='18' and page.locator('#mark').get_attribute('aria-pressed')=='true'
+            assert page.locator('#progress-count').inner_text()=='已绣 2 / 112 针'
+            wrong=json.loads(paths['json'].read_text());wrong['progress']['runs']=[[17,18],[18,19]]
+            page.set_input_files('#file',{'name':'overlap.json','mimeType':'application/json','buffer':json.dumps(wrong).encode()})
+            page.wait_for_function("document.querySelector('#message').textContent.includes('重叠')")
+            assert page.locator('#progress-count').inner_text()=='已绣 2 / 112 针'
+            page.fill('#name','改名保留');page.locator('#controls button').click()
+            assert page.locator('#progress-count').inner_text()=='已绣 2 / 112 针'
             before=page.locator('#shape').inner_text()
             page.set_input_files('#file',{'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
             page.wait_for_function("document.querySelector('#message').textContent.includes('打开失败')")
             assert page.locator('#shape').inner_text()==before;assert not faults
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
-            results.append(dict(viewport=name,selected=selected,downloaded_stitches=count,reopened=doc['pattern']['name'],invalid_kept=True))
+            results.append(dict(viewport=name,selected=selected,downloaded_stitches=count,reopened=doc['pattern']['name'],invalid_kept=True,saved_marks=2,restored_cursor=18,overlap_rejected=True))
             # Inspect rendered printable text extents on an extreme legal four-column sheet.
             tiny={"format":"flame-stitch/1","pattern":dict(doc["pattern"],width=4,height=4,name="针"*50,
                   colors=["#888888"]*12)}

@@ -21,3 +21,19 @@ for(const p of presets){
 }
 assert.ok(!drawing(compile({...presets[0],name:'<tag>'})).includes('<tag>'));
 console.log(JSON.stringify({scanned_charts:charts,ledger_stitches:stitches,invalid_cases:6,coverage:'every cell exactly once'}));
+
+const {checkpoint,restore,nextOpen,remap}=await import('../progress.mjs');
+let masks=0;
+for(let bits=0;bits<256;bits++){
+  const done=new Set([...Array(8)].map((_,i)=>i+1).filter(id=>bits & (1<<(id-1))));
+  for(let needle=1;needle<=8;needle++){
+    const rebuilt=restore(checkpoint(done,needle),8);assert.deepEqual(rebuilt.done,done);assert.equal(rebuilt.needle,needle);
+    const wrapped=[1,2,3,4,5,6,7,8].map(i=>1+(needle-1+i)%8).find(id=>!done.has(id));
+    assert.equal(nextOpen(done,needle,8),wrapped??null);masks++;
+  }
+}
+for(const runs of [[[0,2]],[[1,3],[3,4]],[[5,4]],[[1,9]],[[1,2.5]]])assert.throws(()=>restore({needle:1,runs},8));
+const old=compile(presets[0]), subset=new Set([1,6,45,180]);
+const identical=compile({...presets[0],name:'新图名'});assert.deepEqual(remap(subset,old,identical),subset);
+const recolored=compile({...presets[0],colors:presets[0].colors.map(()=>'#ffffff')});assert.equal(remap(subset,old,recolored).size,0);
+console.log(JSON.stringify({completion_cursor_pairs:masks,invalid_runs:5,remap:'unchanged holes and color only'}));

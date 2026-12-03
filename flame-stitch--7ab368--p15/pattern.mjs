@@ -42,7 +42,7 @@ export function ledger(d){
 }
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
 const marks=['●','+','×','◆','▲','■','○','/','☆','◇','□','・'];
-export function drawing(d,{symbol=false,active=-1,print=false}={}){
+export function drawing(d,{symbol=false,active=-1,print=false,done=new Set()}={}){
   const {pattern:p,stitches}=d,cell=12,dy=23;
   const baseW=46+p.width*cell,w=print?Math.max(340,baseW):baseW;
   const dx=33+(w-baseW)/2;
@@ -63,6 +63,7 @@ export function drawing(d,{symbol=false,active=-1,print=false}={}){
     result.push(`<g data-id="${s.id}" stroke-linecap="round"><path d="M${x} ${y1+1}V${y2}" stroke="#7d7059" stroke-width="10.6"/><path d="M${x} ${y1+0.3}V${y2-.3}" stroke="${tint}" stroke-width="9.6"/>`);
     if(symbol)result.push(`<text x="${x}" y="${(y1+y2)/2+3}" font-size="8" text-anchor="middle" fill="#2b2d2a" font-family="sans-serif">${marks[s.color]}</text>`);
     else result.push(`<path d="M${x-2} ${y1+1}V${y2-.5}m4 0V${y1+1}" stroke="#fff" stroke-opacity=".22" stroke-width="1.3"/>`);
+    if(done.has(s.id))result.push(`<path d="M${x-3} ${(y1+y2)/2}l2 2 4-5" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M${x-3} ${(y1+y2)/2}l2 2 4-5" fill="none" stroke="#27392f" stroke-width="1.7"/>`);
     if(active===s.id)result.push(`<rect x="${x-6}" y="${y1-1}" width="12" height="${y2-y1+2}" fill="none" stroke="#172120" stroke-width="2.6"/>`);
     result.push('</g>');
   }

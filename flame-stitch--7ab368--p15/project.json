@@ -9,12 +9,12 @@
   "inputs_outputs": "阶差与布目→可复建纹样、逐色针位和施工图",
   "nearest_difference": "走针格谱用横纵跑针奇偶划分连通区域；本作是长直针端点和带级阶移",
   "owner": "/root/p15",
-  "status": "待独立评审",
-  "version": "V2",
+  "status": "待独立复验",
+  "version": "V3",
   "implementation_owner": "/root/lateb",
   "entry": "index.html",
   "demo": "index.html",
-  "exhibit_image": "evidence/v1/desktop.png",
+  "exhibit_image": "evidence/v3/desktop.png",
   "run": "python -m http.server 8000",
   "verify": "node tests/verify.mjs && python tests/browser.py"
 }
