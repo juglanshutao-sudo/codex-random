@@ -22,3 +22,19 @@ python rewind.py history examples/conflict/simultaneous.json --ocid ocds-example
 [Captured conflict and override](conflict.txt)
 
 Scope remaining at V1: core-only release packages, in-memory replay, historical state at publication times. The examples establish interoperability on the pinned fixtures and documented tutorial. They do not constitute an audit of every publisher's data. Independent review is pending.
+
+## V2 · Product review P06-1
+
+Reproduced the reviewer's modification of the first official tender package. In V1, both snapshot and history returned exit 0 and included a null element in the array of submission methods. Changed the type checker used **inside whole-list values** to inspect the declared type of each member and nested field. Field-level null still deletes a merged field. Nullable nested fields inside a replaced list retain a literal null.
+
+The original failure now exits 2 with the exact element path in both commands. An online schema service is unnecessary. Two CLI regression tests cover the original trigger, legal field deletion, nullable former_value, and nonnullable changes/property. All 17 upstream compiled fixtures and all V1 examples still match. [Original independent finding](../reviews/product.md) · [Pre-fix observations](v2-before.txt) · [Post-fix results](v2-results.txt)
+
+## V3 · Compare publication-time states
+
+Users can now select two inclusive cutoffs plus an optional field path. Snapshot, history and diff share a single release replay routine. Diff loads one immutable set of input documents, captures the start state, and preserves typed array identities and release chronology across the interval. Item removals, additions, changed fields, order-only changes and temporarily restored values are explicit. Rows cite baseline contributions and interval release IDs. Reports are available as JSON or reader-facing Markdown.
+
+The official Zambia guidance case supplies two input packages and a separately published compiled release. Its award value changes from 13,363.23 to 13,452.00 ZMW. Two keyed items enter the award. Six fields of another item are removed; its ID survives. A new amendment record supplies the tenth changed row. A verifier reads the generated report, resolves every row against the original first release and the official compiled release, and follows each cited source pointer into the original package. Both report formats reproduce byte for byte.
+
+The test suite additionally uses unsorted notices from two processes sharing a release ID, a retracted array rebuilt with a surviving, removed and new ID, a restored value, an order-only change, equal cutoffs in different zones, an empty baseline and reversed bounds. Reproduction: run all commands in the README validation section. [Raw V3 results](v3-results.txt) · [Generated report](../examples/output/zambia-diff.md)
+
+Comparison reports are bounded by the known packages and the pinned core schema. Markdown shows package positions. JSON retains the publisher's URI and diagnostics. Memory use includes eligible releases, the baseline and effective changes. The two report examples and fixture suite establish tested cases; schema validation outside replay semantics and extensions remain outside the supported profile.

@@ -17,3 +17,7 @@ The tutorial's five packages include the Public Domain Dedication and License 1.
 The 34 input/compiled JSON files under `tests/fixtures` are unchanged matching pairs from the pinned reference implementation. Their redistribution terms and copyright are included. [Upstream license copy](../tests/fixtures/LICENSE)
 
 The retrieval manifest lists the source URL, SHA-256 digest and extraction step for individual files, plus digests for the original HTML pages, schema and commit tarball. Guidance pages are mutable. Match the captured hashes when repeating the extraction. [Retrieval manifest](sources.json)
+
+## Zambia comparison dataset
+
+For V3 on 2026-12-03, the archived guidance HTML retrieved on 2026-12-02 matched its original SHA-256. Two complete packages (blocks 12–13) and the independently published compiled release (block 14, records[0].compiledRelease) were extracted from that verified HTML. The latter retains item 14111500 with its ID and empty nested unit and classification objects. The two replacement paper products have new IDs. This supplies both a practical use case and independently published endpoint values for the diff. The examples are distributed as part of the Apache-2.0-licensed OCDS documentation. These particular packages omit a separate data-license field. [OCDS example 3](https://standard.open-contracting.org/latest/en/guidance/build/merging/#example-3-deletion-of-array-items) · [Source manifest](sources.json)

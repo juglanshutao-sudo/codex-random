@@ -4,9 +4,9 @@
   "title": "Tender Rewind",
   "category": "C",
   "core_mechanism": "Time-ordered OCDS 1.1.5 core release replay with schema-directed identifier and whole-list merging and stable field provenance",
-  "version": "V1",
-  "status": "ready_for_independent_review",
-  "run": "python rewind.py history examples/releases/*.json --ocid ocds-213czf-000-00002 --path /tender/value/amount",
-  "demo": "examples/output/estimate-history.csv",
-  "review": null
+  "version": "V3",
+  "status": "ready_for_independent_reverification",
+  "run": "python rewind.py diff examples/zambia/*.json --ocid ocds-23g63a01-200502 --from 2018-12-31 --to 2019-01-21 --path /awards --format markdown",
+  "demo": "examples/output/zambia-diff.md",
+  "review": "reviews/product.md"
 }

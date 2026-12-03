@@ -61,6 +61,8 @@ def field(schema, key, path):
 
 
 def literal_type(value):
+    if value is None:
+        return 'null'
     if isinstance(value, bool):
         return 'boolean'
     if isinstance(value, int):
@@ -83,8 +85,6 @@ def check_type(value, schema, path):
 
 
 def check_literal(value, schema, path):
-    if value is None:
-        return
     check_type(value, schema, path)
     if isinstance(value, dict) and 'properties' in schema:
         for key, v in value.items():
@@ -249,9 +249,9 @@ def competing_writes(patches):
     return None
 
 
-def replay(files, ocid, cutoff=None, ties='reject', collect=True):
-    releases, notes = load_packages(files, ocid, cutoff)
-    state, history = {}, []
+def timeline(releases, ties, notes, collect=True):
+    """Yield each release, the live keyed state and that release's effective events."""
+    state = {}
     for _, group in groupby(releases, key=lambda r: r.time):
         batch = list(group)
         patches = []
@@ -272,12 +272,21 @@ def replay(files, ocid, cutoff=None, ties='reject', collect=True):
             else:
                 notes.append('same instant, compatible writes: ' + ', '.join(r.data['id'] for r in batch))
         for release, patch in patches:
+            events = []
             for path, value in patch:
                 for changed, operation, previous, new in apply(state, path, value):
                     if collect:
-                        history.append(dict(path=pointer(changed), operation=operation, before=previous, after=new,
+                        events.append(dict(path=pointer(changed), operation=operation, before=previous, after=new,
                                             release_id=release.data['id'], date=release.data['date'], tag=release.data['tag'],
                                             source=release.location, package_uri=release.uri))
+            yield release, state, events
+
+
+def replay(files, ocid, cutoff=None, ties='reject', collect=True):
+    releases, notes = load_packages(files, ocid, cutoff)
+    history = []
+    for release, state, events in timeline(releases, ties, notes, collect):
+        history.extend(events)
     compiled = materialize(state)
     last = releases[-1].data
     compiled.update(id=f'{ocid}-{last["date"]}', date=last['date'], tag=['compiled'])

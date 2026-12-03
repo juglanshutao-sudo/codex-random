@@ -19,6 +19,21 @@ python rewind.py snapshot examples/releases/*.json --ocid ocds-213czf-000-00002 
 
 [估价变动 CSV](examples/output/estimate-history.csv) 可以直接用表格软件打开。[1 月底快照](examples/output/january.json) 保留原估价。[最终快照](examples/output/compiled.json) 有两条独立的 award。按 3 月 2 日中午查询时只有第一条。
 
+## 两个截止点之间改了哪些条款？
+
+赞比亚的官方采购教程示例中，2019 年 1 月 21 日的修订将 award 1201 从 13,363.23 调至 13,452.00 ZMW，并新增两种纸品。原纸品 14111500 的数量从 130 变为缺失；其 ID 在两个截止点都存在。下方报告把那次调整拆成 10 条净变化，逐条列出期初来源和期间来源。
+
+```sh
+python rewind.py diff examples/zambia/*.json --ocid ocds-23g63a01-200502 --from 2018-12-31 --to 2019-01-21 --path /awards --format markdown
+```
+
+[查看两日期对照报告](examples/output/zambia-diff.md) · [结构化 JSON](examples/output/zambia-diff.json) · [原始公告](examples/zambia/01-award.json) · [原始修订](examples/zambia/02-amendment.json)
+
+- 两个截止点均包含指定时刻；期间公告位于 `(from, to]`。比较会保留每个 ID 的身份，新增或移除整个条目时显示完整对象，双方都有的条目仅显示变化的字段。已存在条目的相对顺序变化也会出现在报告里。整表数组显示替换前后的数组。
+- 日期相等或所选字段没有净变化时，JSON 返回 `status: unchanged`。期间先改后恢复的字段另见 `restored`。期初早于首次公告时使用空基线，期末仍需有已发布的公告。日期倒置返回退出码 2。
+- JSON 中 `baseline_sources` 列出构成期初值的公告，`interval_sources` 按时间列出期间触及该条目或字段的公告。到 `sources` 查公告日期、tag、本地包位置和包 URI。若需每次修改的具体数值，用同一路径运行 `history`。报告内的 `diagnostics` 记录去重与同刻处理。每份报告仅覆盖指定 OCID。
+- 缺失的输入公告会影响两个端点。比较基于选定公告中发布的值。生成的 compiled 元数据不列为交易条款的变化，状态中的 OCID 单列在报告表头。
+
 ## 查询自己的公告
 
 ```sh
@@ -45,6 +60,7 @@ python tools/probe.py
 python tools/check_sources.py
 python -m unittest discover -s tests -v
 python tools/verify_examples.py
+python tools/verify_diff.py
 ```
 
-[来源、授权和同类项目对照](evidence/research.md) · [42 个文件及原始下载的哈希](evidence/sources.json) · [阶段记录与重跑结果](evidence/stages.md) · [实际自动验证输出](evidence/v1-results.txt)
+[来源、授权和同类项目对照](evidence/research.md) · [45 个文件及原始下载的哈希](evidence/sources.json) · [阶段记录与重跑结果](evidence/stages.md) · [V1 自动验证](evidence/v1-results.txt) · [V2 缺陷修正验证](evidence/v2-results.txt) · [V3 两日期验证](evidence/v3-results.txt) · [独立产品评审](reviews/product.md)

@@ -238,6 +238,24 @@
       "path": "resources/release-schema-1.1.5.json",
       "url": "https://standard.open-contracting.org/schema/1__1__5/release-schema.json",
       "sha256": "bf701ac26180756de4c4ada8a94a86a24174f3025345a8b99fda9927de896f80"
+    },
+    {
+      "path": "examples/zambia/01-award.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "a84fde59b81529d0e70e879d7ea2d9b8665755914d952b0df2e303907faddb3c",
+      "extraction": "HTML pre[12], 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "examples/zambia/02-amendment.json",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "5e9a81bd88da793ddd5f10f7fea85cb91bcd03027f185c0bf923b044d0affeeb",
+      "extraction": "HTML pre[13], 2-space UTF-8 serialization with LF"
+    },
+    {
+      "path": "tests/fixtures/zambia.expected",
+      "url": "https://standard.open-contracting.org/latest/en/guidance/build/merging/",
+      "sha256": "9f23c00d4c7d817514de7cecf35f7962be431665995f063e6a50d62a6bd46185",
+      "extraction": "HTML pre[14], records[0].compiledRelease, 2-space UTF-8 serialization with LF"
     }
   ]
 }
