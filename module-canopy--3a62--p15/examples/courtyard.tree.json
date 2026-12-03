@@ -1,0 +1,89 @@
+{
+  "format": "module-canopy/tree-1",
+  "vertices": [
+    "北一",
+    "北二",
+    "北三",
+    "桥甲",
+    "桥乙",
+    "东",
+    "南",
+    "西"
+  ],
+  "root": {
+    "kind": "prime",
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "children": [
+      {
+        "kind": "series",
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "children": [
+          {
+            "vertex": "北一"
+          },
+          {
+            "vertex": "北二"
+          },
+          {
+            "vertex": "北三"
+          }
+        ]
+      },
+      {
+        "kind": "parallel",
+        "edges": [],
+        "children": [
+          {
+            "vertex": "桥甲"
+          },
+          {
+            "vertex": "桥乙"
+          }
+        ]
+      },
+      {
+        "vertex": "东"
+      },
+      {
+        "vertex": "南"
+      },
+      {
+        "vertex": "西"
+      }
+    ]
+  }
+}

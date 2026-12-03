@@ -1,0 +1,14 @@
+# 实际查阅的参照与需求证据
+
+下列原文在 2026-12-03 UTC 经网页检索工具打开。此项目的程序、示范图、oracle 及测量由本项目编写。未引入外部软件、论文图片或基准数据。下游授权沿用各来源，未将引用材料重新授权。
+
+|来源与访问方式|核读部分及采用的检验|项目的实际差距|
+|---|---|---|
+|Habib 与 Paul，Computer Science Review 4(1)，2010，41–59；打开作者托管 PDF。出版社论文，仅作引用。 [论文](https://www.irif.fr/~habib/Documents/HP10.pdf) · [DOI](https://doi.org/10.1016/j.cosrev.2010.01.001)|第 2 节 Definition 5 与 Observation 1 给出外部 splitter 及其在任何包含模块中的必然性，是最小点对包论证的基础。完全图有指数多模块，是明确的边界样本。|研究总结多种次二次、线性算法。这里用有界枚举换取逐子集的可核验结果，未实现其中的线性算法。|
+|SageMath Reference Manual，Graph Theory，打开官方 Modular Decomposition API 手册。SageMath 项目采用 GPL；本项目未复制代码。 [模块文档](https://doc.sagemath.org/html/en/reference/graphs/sage/graphs/graph_decompositions/modular_decomposition.html)|查阅 check_maximal_modules、permute_decomposition、md_tree_to_graph 和八面体手册例子。手册的 md_tree_to_graph 对素节点可传入生成器，默认用相同阶数的路径。取手册的八面体孩子对 (2,3)、(1,4)、(0,5)，逐组核验在串联根下均为并联对。|Sage 提供多算法与随机树检验。这里只支持无向简单图的小型 JSON 工作流。保存每个素商的实际邻接可以从命名证书还原同一张图。没有安装或运行 Sage。|
+|Jonas Spinner，A Practical Evaluation of Modular Decomposition Algorithms，KIT，2024；打开评估库 README。仓库主项目 MIT，其引用实现各有来源。 [库与示例](https://github.com/jonasspinner/modular-decomposition) · [论文](https://doi.org/10.5445/IR/1000170363)|README 展示多种实现、相同数据的相对时长评估，并以 4 顶点路径断言素根。我们用相同 P4 核对根类型，以相同 P5/C5 标签测试保存商边的收益。|该项目有 C++/Rust 算法及真实图性能评估。此处没有运行该库，未从孤立计时推出算法排名。|
+|Sage 用户 Acksl，2018-03-05；打开原始报告与已关闭的维护工单。只概述故障及最小数据。 [用户报告](https://ask.sagemath.org/question/41398/error-with-is_prime/) · [维护工单 #24898](https://github.com/sagemath/sage/issues/24898)|原始记录展示 Sage 8.1 对 27 个整数标签的图求素性时在叶子重标号处抛出 KeyError。维护者给出只有标签 1、2 的例子，工单记录在 8.2 里修复。|这是历史故障。本文推断可交换的具名证书有助于核对叶子身份；没有对当事人做访谈。27 顶点超出本项目上限，仅将最小二点样例转换为本工具的字符串标签格式，并另测乱序和 Unicode。|
+
+## 相同输入上的信息损失
+
+参考 Sage 文档中生成“具有同一树形的图”的接口，比较两种存储内容。在相同的五个标签上选择 P5 和 C5，两者的树均为「素根，顺序相同的五片叶」。若只留节点类型和孩子，两证书相同。保存商边后，verify 能指出 P5 缺少 0–4。两图均小到可以手算，此对照只检验逐标签重放的必要信息。运行 `python3 -B -m unittest -v test_canopy.CanopyTests.test_kind_only_baseline` 即可复验。
