@@ -140,6 +140,61 @@ def play(voyage):
             print("未执行：",exc)
 
 
+
+def paper_moves(args, deal):
+    if args.log is None:
+        if not args.moves:
+            raise ValueError("请给出纸上动作或 --log 记录文件")
+        code = args.voyage
+        moves = " ".join(args.moves).split()
+    else:
+        if args.moves or args.voyage is not None:
+            raise ValueError("使用 --log 时，由记录文件提供航次与动作")
+        lines = args.log.read_text(encoding="utf-8-sig").splitlines()
+        header = lines[0].split() if lines else []
+        if len(header) != 2 or header[0] != "航次":
+            raise ValueError("纸上记录的首行格式为：航次 航次号")
+        code = header[1]
+        moves = " ".join(lines[1:]).split()
+    if code is not None and code.upper() != deal.code:
+        raise ValueError(f"航次不符：纸上记录 {code}，存档 {deal.code}")
+    return moves
+
+
+def replay(deal, moves, retry):
+    voyage = Voyage(deal)
+    solver = Solver(200000)
+    can_win = solver.wins((voyage.row, voyage.orders))
+    initial_winnable = can_win
+    first_loss = None
+    print(f"航次 {deal.code}　从起点核对纸上记录")
+    for index, raw in enumerate(moves, 1):
+        cmd = raw.upper()
+        try:
+            voyage.move(cmd)
+        except ValueError as exc:
+            raise ValueError(f"第 {index} 步 {raw!r} 有误；前 {index-1} 步合法。{exc}") from exc
+        after = solver.wins((voyage.row, voyage.orders))
+        if can_win and not after:
+            first_loss = index
+        can_win = after
+        state = ("全数送达" if not voyage.orders and not voyage.row else
+                 "仍有胜线" if after else "已无胜线")
+        print(f"{index:2}  {cmd:3}   余 {len(voyage.row):2} 堆   已封 {3-len(voyage.orders)}/3   {state}")
+    if voyage.row and not list(actions(voyage.row, voyage.orders)):
+        print("记录末尾停航：无合法步。")
+    if first_loss is not None:
+        print(f"首次失去胜线：第 {first_loss} 步 {voyage.log[first_loss-1]}。")
+        resume = Voyage(deal, voyage.log[:first_loss-1])
+        print(f"分叉前河道（步 {len(resume.log)}）")
+        print(resume.status())
+    else:
+        resume = voyage
+        print("这段记录一直保有胜线。" if initial_winnable else "此开局原已无胜线。")
+    if retry is not None:
+        resume.save(retry)
+        print(f"已保存可复盘位置：第 {len(resume.log)} 步，{retry}")
+
 def main():
     parser = argparse.ArgumentParser(description="潮汐邮栈 · 可打印的河运独游")
     subs = parser.add_subparsers(dest="cmd",required=True)
@@ -154,6 +209,12 @@ def main():
         sub.add_argument("file")
         if cmd == "print":
             sub.add_argument("destination",help="输出目录或 .zip 纸样包")
+    review = subs.add_parser("replay",help="导入纸上记录，定位首次失去胜线的那一步")
+    review.add_argument("file",help="同一航次的存档，始终从开局复盘")
+    review.add_argument("moves",nargs="*",help="按顺序给出 L2 R3 S1 等动作")
+    review.add_argument("--voyage",help="核对纸样顶部航次号")
+    review.add_argument("--log",type=Path,help="文本记录，首行为“航次 航次号”")
+    review.add_argument("--retry",type=Path,help="保存首次败线前的位置（其余情况保存记录末尾）")
     args = parser.parse_args()
     try:
         if args.cmd == "new":
@@ -171,6 +232,9 @@ def main():
             voyage = Voyage.load(args.file)
             if args.cmd == "play":
                 play(voyage)
+            elif args.cmd == "replay":
+                moves = paper_moves(args, voyage.deal)
+                replay(voyage.deal, moves, args.retry)
             elif args.cmd == "show":
                 print(voyage.status())
             else:

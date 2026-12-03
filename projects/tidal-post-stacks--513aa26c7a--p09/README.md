@@ -32,11 +32,28 @@ python3 -B post.py new /tmp/post-custom.json --seed 46 --tickets A4,C4,B8 --atte
 
 默认最多抽 300 局，所有候选共享 45000 个搜索状态预算。抽不到或超限时报告原因。求解器枚举去重后的后继，状态由当前每堆的可见章、整堆重量及余单组成。物理上另一堆在顶若只改变牌号，可继续在终端自由选择，统计解题分支时两个等价后继计一次。只接纳既有可赢首步又有必败首步的开局。示例十种首步后继中四种可赢，该比例描述有解首步的数量，并非随机走完全局的胜率。
 
+## 从纸上走法找回分叉
+
+把日志每步的动作与位置写在一起，例如第 2 堆留左顶记作 `L2`。可在命令行顺序输入，也可用 UTF-8 文本，每行若干步，以空格或换行分隔。文本首行写“航次”及纸面页眉的十位航次号。以下两个示例属于十牌渡单 AEB2981075。
+
+```sh
+python3 -B post.py replay examples/branch.json L2 L1 L2 --voyage AEB2981075
+python3 -B post.py replay examples/branch.json --log examples/branch-loss.txt --retry /tmp/post-branch.json
+python3 -B post.py play /tmp/post-branch.json
+python3 -B post.py replay examples/branch.json --log examples/branch-delivered.txt
+```
+
+复盘从纸样开局起算，即使传入的同航次存档已走过几步。每步先检查是否合法，再标明这一步过后还有没有送完三单的走法。首次从可赢转入不可赢时，终端列出走错前的河道与顶到底牌序。两份示例的前八步相同，此时两堆锚邮分别重 8 和 2，两张余单也依次取锚 8、锚 2。败线第九步把它们合成一堆，失去分开签收的机会。[纸上败线](examples/branch-loss.txt) · [完整送达记录](examples/branch-delivered.txt)
+
+`--retry` 把首次失去胜线前的位置存入指定文件；一直可赢时则保存记录末尾。可在这个位置重开，用 `moves` 自己选下一步，需要时用 `hint` 看单步提示。记录中有非法动作时，输出指出动作编号、原文与合法前缀长度；航次不符或动作无效时保留原有的重试文件。记录导入仅支持文本动作码。每次核查最多搜索 200000 个状态，达到上限时终止并报告。
+
 ## 复现与证据
 
 ```sh
 python3 -B evidence/v0_probe.py
 python3 -B verify.py
+python3 -B verify_pack.py
+python3 -B verify_replay.py
 sha256sum -c evidence/v0.sha256
 ```
 
