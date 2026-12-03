@@ -76,10 +76,16 @@ def main():
             return {native:Math.sqrt(sqFull/detail.length),small:Math.sqrt(sqTiny/(w*h)),clipped:(await original(selected)).clipped/detail.length};}""",round(small['width']))
             assert data['small']<data['native']*.2 and data['clipped']<.003
             page.locator('#sigmaH').focus();page.keyboard.press('ArrowRight');page.wait_for_function(f"document.querySelector('#plate').dataset.params==='{i}/5/2.5'")
+            assert '自调校样' in page.locator('#edition').inner_text()
+            if i==0:
+                page.reload();page.wait_for_function("document.querySelector('#plate').dataset.params==='0/5/2.5'")
+                assert 'H2.5' in page.locator('#edition').inner_text()
+                page.locator('summary').click()
             with page.expect_download() as dl:page.locator('#download').click()
             changed=temp/f'changed-{i}.png';dl.value.save_as(changed)
             assert ImageChops.difference(Image.open(changed).convert('RGB'),image.convert('RGB')).getbbox()
             page.locator('#reset').click();page.wait_for_function(f"document.querySelector('#plate').dataset.params==='{i}/5/2'")
+            assert '原版' in page.locator('#edition').inner_text()
             if i==1:page.locator('#proof').screenshot(path=out/'proof.png')
             rows.append(dict(plate=i+1,near_width=big['width'],far_width=small['width'],max_area_sample_error=area_error,png_sha256=hashlib.sha256(fullpath.read_bytes()).hexdigest(),**data))
         for i,(img,tiny) in enumerate(captures):

@@ -12,7 +12,7 @@
 <div class="mount">
 <div class="stamp"><span id="plateCode"></span><span id="dimensions"></span></div>
 <div id="well"><figure id="paper"><canvas id="plate" width="640" height="480" aria-label="当前复合版画"></canvas></figure></div>
-<div class="mountfoot"><i></i><span>光学试印 · 原版</span><b>⊕</b></div></div>
+<div class="mountfoot"><i></i><span id="edition" role="status">正在制版</span><b>⊕</b></div></div>
 <div class="controls"><div class="controllabel"><label for="scale">观看尺度</label><output id="scaleout" for="scale"></output></div>
 <div class="track"><button id="far">远读</button><input id="scale" type="range" min="8" max="100" value="100"><button id="near">近读</button></div></div>
 <details id="proof"><summary>打开分频校样 <span>两层原形与印版参数</span></summary><div class="proofbody"><div class="proofs"><figure><canvas id="low" width="640" height="480"></canvas><figcaption id="lowtext"></figcaption></figure><figure><canvas id="high" width="640" height="480"></canvas><figcaption id="hightext"></figcaption></figure></div><p id="align"></p><div class="bands"><label>远层模糊半径 <output id="lowN"></output><input id="sigmaL" type="range" min="2" max="15" value="6"></label><label>近层细节半径 <output id="highN"></output><input id="sigmaH" type="range" min="1" max="5" step=".5" value="2"></label></div><button id="reset">恢复本幅原版</button></div></details>

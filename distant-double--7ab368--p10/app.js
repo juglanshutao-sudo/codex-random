@@ -5,6 +5,14 @@ const plates=[
   {name:'浮灯',code:'DRIFT LIGHT',near:'jelly',far:'bulb',nearTitle:'水母',farTitle:'灯泡',poem:'一盏灯沉进水里。每一根颤动的线，把微光向下牵。',anchor:'水母伞盖的顶点与灯泡冠顶相接（320, 66），两者共用垂直中轴。',ink:[[48,33,41],[169,117,116],[251,233,201]],l:5,h:2},
   {name:'渡影',code:'TIDAL PASSAGE',near:'fish',far:'boat',nearTitle:'游鱼',farTitle:'帆船',poem:'鳞片上有细小的波纹。等风起时，整片水面都向前行。',anchor:'鱼腹的下沿与船舷在（390, 323）附近相切。背鳍同帆面朝向画面上方。',ink:[[31,35,55],[129,135,169],[241,232,207]],l:5,h:2}
 ];
+const storageKey='distant-double.proofs.v1';
+let recipes={};
+try{recipes=JSON.parse(localStorage.getItem(storageKey))||{};}catch{recipes={};}
+function validInk(l,h){return Number.isInteger(l)&&l>=2&&l<=15&&Number.isInteger(h*2)&&h>=1&&h<=5;}
+function remember(i,l,h){
+  recipes[i]={l,h};
+  try{localStorage.setItem(storageKey,JSON.stringify(recipes));}catch{}
+}
 const seq=i=>String(i+1).padStart(2,'0');
 const sources=new Map(),initial=new Map();
 const master=document.createElement("canvas");master.width=640;master.height=480;
@@ -41,15 +49,18 @@ function thumb(i,result){
 async function render(){
   const token=++generation,i=selected,p=plates[i],l=+$('sigmaL').value,h=+$('sigmaH').value;
   $('lowN').textContent=l+' px';$('highN').textContent=h+' px';
-  $('download').disabled=true;ready=false;
+  $('download').disabled=true;ready=false;$('edition').textContent='正在制版';
   try{
     const result=(l===p.l&&h===p.h)?await original(i):await calc(p,l,h);
     if(token!==generation)return;
     paint(master,result.buffers[0]);paint($('low'),result.buffers[1]);paint($('high'),result.buffers[2]);
     sample=PrintEngine.areaSampler(result.buffers[0],640,480);shownWidth=0;size();
     $('plate').dataset.params=[i,l,h].join('/');
+    const isOriginal=l===p.l&&h===p.h;
+    $('edition').textContent=isOriginal?'光学试印 · 原版':'自调校样 · L'+l+' / H'+h;
+    remember(i,l,h);
     $('download').disabled=false;ready=true;
-  }catch(e){if(token===generation)$('status').textContent='未能读取原版。请通过本地 HTTP 服务打开画册。';}
+  }catch(e){if(token===generation)$('edition').textContent='制版失败';if(token===generation)$('status').textContent='未能读取原版。请通过本地 HTTP 服务打开画册。';}
 }
 function size(){
   const well=$('well').getBoundingClientRect(),fit=Math.min(640,well.width-20,(well.height-20)*4/3);
@@ -67,7 +78,9 @@ function select(i){
   [...$('plates').children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
   $('plateNo').textContent='圖 '+seq(i);$('title').textContent=p.name;$('plateCode').textContent='PL. '+seq(i)+' / '+p.code;
   $('poem').textContent=p.poem;$('lowtext').textContent='低通 · '+p.farTitle;$('hightext').textContent='高通 · '+p.nearTitle+'（中性底显影）';
-  $('align').textContent=p.anchor;$('sigmaL').value=p.l;$('sigmaH').value=p.h;
+  const saved=recipes[i];
+  const version=saved&&validInk(saved.l,saved.h)?saved:p;
+  $('align').textContent=p.anchor;$('sigmaL').value=version.l;$('sigmaH').value=version.h;
   $('proof').open=false;$('scale').value=100;$('status').textContent='';size();return render();
 }
 plates.forEach((p,i)=>{
@@ -79,7 +92,7 @@ $('scale').oninput=size;
 $('far').onclick=()=>{$('scale').value=8;size();};
 $('near').onclick=()=>{$('scale').value=100;size();};
 for(const id of ['sigmaL','sigmaH'])$(id).oninput=()=>{
-  $('download').disabled=true;ready=false;generation++;
+  $('download').disabled=true;ready=false;generation++;$('edition').textContent='正在制版';
   cancelAnimationFrame(renderFrame);renderFrame=requestAnimationFrame(render);
 };
 $('reset').onclick=()=>{const p=plates[selected];$('sigmaL').value=p.l;$('sigmaH').value=p.h;render();};
