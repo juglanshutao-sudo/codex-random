@@ -4,8 +4,16 @@
   "core_mechanism": "地点标定、两侧背景窗、独立峰尾核验与不等间隔浓度时间积分",
   "project_id": "20261202-2c70a828-P07",
   "batch_id": "20261202-2c70a828",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V2",
+  "status": "revision_verified_by_owner",
   "run": "python3 saltbook.py samples/creek2010/SD_data.csv samples/creek2010/review.json",
-  "demo": "python3 verify.py"
+  "demo": "evidence/v2/v2-after.json",
+  "keywords": [
+    "水文计量",
+    "盐示踪",
+    "温补比电导",
+    "背景漂移",
+    "梯形积分",
+    "采样覆盖"
+  ]
 }

@@ -27,10 +27,44 @@ def run(path, cfg, out, expected):
     return report
 
 
+def verify_window_edges(root):
+    controls = SAMPLES / "window-edge"
+    cfg = controls / "review.json"
+    out = root / "edge.json"
+    full = run(controls / "full.csv", cfg, out, 0)
+    assert full["discharge_L_s"] == 1500/44
+    assert [r["interval_area_mg_s_L"] for r in full["ledger"]] == [0.,8.,21.,15.]
+    assert full["diagnostics"]["max_observed_gap_s"] == 5
+    cut = run(controls / "hole.csv", cfg, out, 2)
+    assert cut["flags"] == ["sampling_gap"] and cut["discharge_L_s"] is None
+    qc = cut["diagnostics"]["coverage"]
+    assert qc["post_background"]["longest_interval"] == dict(
+        endpoints_s=[21,60], duration_s=39, overlap_s=19)
+    assert qc["integrated_event"]["longest_interval"]["duration_s"] == 4
+    edge = root / "edge.csv"
+    rows = (controls / "full.csv").read_text().splitlines()
+    # Keep two points in the front window, with a 30 s interval across its left edge.
+    edge.write_text("\n".join([rows[0], "-25,100", *rows[2:]])+"\n")
+    left = run(edge, cfg, out, 2)
+    assert left["flags"] == ["sampling_gap"]
+    assert left["diagnostics"]["coverage"]["pre_background"]["longest_interval"] == dict(
+        endpoints_s=[-25,5], duration_s=30, overlap_s=5)
+    # An interval ending exactly at the edge has zero overlap with the request.
+    edge.write_text("\n".join([rows[0], "-90,100", *rows[1:], "140,100"])+"\n")
+    assert run(edge, cfg, out, 0)["diagnostics"]["max_observed_gap_s"] == 5
+    # Capture stops before the window. Preserve coverage diagnostics despite no tail points.
+    edge.write_text("\n".join(rows[:6])+"\n")
+    missing = run(edge, cfg, out, 2)
+    q = missing["diagnostics"]["coverage"]["post_background"]
+    assert q["outside_record_s"] == 20 and q["longest_interval"] is None
+    print("PASS  complete edge threshold 5s | right 39s/19s overlap | left 30s/5s overlap | exterior touch | missing tail")
+
+
 def verify():
     cfg = SAMPLES / "triangle.json"
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
+        verify_window_edges(root)
         out, trace = root / "audit.json", root / "record.csv"
         control = run(SAMPLES / "triangle.csv", cfg, out, 0)
         assert control["discharge_L_s"] == 10.

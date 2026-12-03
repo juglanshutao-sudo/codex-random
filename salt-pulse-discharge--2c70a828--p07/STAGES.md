@@ -9,3 +9,7 @@ Run `python3 probe.py`. The saved standard output in `evidence/v0.json` records 
 ## V1 · Close the audit loop
 
 Implemented separate flank anchors, signed trapezoids using physical seconds, independent pretrend-to-tail comparison, explicit tolerances, strict ingest, atomic JSON export and raw-input hashes. Public command checks exercise the original CSV, flat and sloping analytical controls, irregular steps, a raised tail, a truncated real record, gaps, duplicate timestamps and non-finite input. The archived outputs are direct CLI summaries. The real trace yields 11,911.6472 L/s and 590 interval terms; the triangle yields 10 L/s. The raised-tail sample suppresses discharge. For a new audit use the commands in README. Field mixing, mass recovery, non-linear background drift and transferability of the original instrument assumptions remain outside single-point numerical verification.
+
+## V2 · 背景窗边界缺采
+
+独立评审用 21–60 s 的采样缺口复现了 V1 误发流量。使用同一 CSV 与同一配置，在修复前后分别执行公开 CLI。V1 报最长间隔 5 s 并给 34.090909 L/s，V2 报 39 s、后窗内交集 19 s、退出 2 且 Q=null。观测积分段仍然完整，其 8+21+15=44 mg·s/L 仍可查。完整对照 Q=34.090909 L/s。见 `samples/window-edge/`、`evidence/v2/{v1-before,v2-after,v2-full}.json` 以及同目录哈希。复验为 `python3 -B verify.py`。回归还覆盖左侧对称缺采、等于阈值、窗外间隔仅接触边界、后窗完全超出记录。现行算法显式给出两背景窗和名义/实际积分段各自的覆盖证据。V3 将量化原始样本中质量注释、标定解释与选窗对结论的影响。

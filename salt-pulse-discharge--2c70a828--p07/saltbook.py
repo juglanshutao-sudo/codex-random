@@ -71,6 +71,23 @@ def read_trace(raw):
     return trace
 
 
+def window_coverage(trace, bounds):
+    """Describe all observed intervals whose interior overlaps this time range."""
+    start, end = bounds
+    longest = None
+    max_overlap = 0.
+    for (a, _), (b, _) in zip(trace, trace[1:]):
+        overlap = min(end, b) - max(start, a)
+        if overlap <= 0:
+            continue
+        max_overlap = max(max_overlap, overlap)
+        if longest is None or b - a > longest["duration_s"]:
+            longest = dict(endpoints_s=[a, b], duration_s=b-a, overlap_s=overlap)
+    observed_span = max(0., min(end, trace[-1][0]) - max(start, trace[0][0]))
+    return dict(bounds_s=list(bounds), longest_interval=longest,
+                max_overlap_s=max_overlap, outside_record_s=end-start-observed_span)
+
+
 def analyze(trace, cfg):
     pre, post = cfg["pre_s"], cfg["post_s"]
     selected = [(t, ec) for t, ec in trace if pre[0] <= t <= post[1]]
@@ -80,6 +97,14 @@ def analyze(trace, cfg):
     result = dict(status="incomplete", flags=flags, discharge_L_s=None, settings=cfg,
                   input_points=len(trace), pre_points=len(left), post_points=len(right),
                   diagnostics={}, ledger=[])
+    coverage = {name: window_coverage(trace, bounds) for name, bounds in [
+        ("requested", [pre[0], post[1]]), ("pre_background", pre),
+        ("nominal_event", [pre[1], post[0]]), ("post_background", post)]}
+    longest = coverage["requested"]["longest_interval"]
+    gap = longest["duration_s"] if longest else None
+    result["diagnostics"].update(coverage=coverage, max_observed_gap_s=gap)
+    if gap is not None and gap > cfg["max_gap_s"]:
+        flags.append("sampling_gap")
     if trace[0][0] > pre[0] or trace[-1][0] < post[1]:
         flags.append("requested_windows_outside_record")
     if len(left) < 2 or len(right) < 2:
@@ -100,11 +125,9 @@ def analyze(trace, cfg):
     spread = max(abs(ec - (le + drift * (t - lt))) for t, ec in left + right)
     if spread > tol + 1e-10:
         flags.append("background_residual_above_tolerance")
-    gap = max(b[0] - a[0] for a, b in zip(selected, selected[1:]))
-    if gap > cfg["max_gap_s"]:
-        flags.append("sampling_gap")
     # Include the nearest measured flank on either side, never invent timestamps.
     first, last = left[-1][0], right[0][0]
+    coverage["integrated_event"] = window_coverage(trace, [first, last])
     event = [(t, ec) for t, ec in selected if first <= t <= last]
     terms = []
     peak = 0.
@@ -126,10 +149,10 @@ def analyze(trace, cfg):
         flags.append("no_resolved_positive_pulse")
     if any(r["excess_uS_cm"] < -tol - 1e-10 for r in result["ledger"]):
         flags.append("below_background_excursion")
-    result["diagnostics"] = dict(pre_anchor=[lt, le], post_anchor=[rt, re],
+    result["diagnostics"].update(pre_anchor=[lt, le], post_anchor=[rt, re],
         baseline_drift_uS_cm_s=drift, pretrend_uS_cm_s=pre_fit.slope,
         post_pretrend_max_error_uS_cm=tail_delta, background_max_error_uS_cm=spread,
-        max_observed_gap_s=gap, integrated_bounds_s=[first, last],
+        integrated_bounds_s=[first, last],
         peak_excess_uS_cm=peak, signed_area_mg_s_L=area)
     if not flags:
         result.update(status="complete", discharge_L_s=cfg["mass_mg"] / area)
