@@ -80,7 +80,27 @@
       const why = !aligned ? "清点基准不同" : i===j ? "同一轮次" : prev.status!=="有效" ? "前轮"+prev.status : r.status!=="有效" ? "本轮"+r.status : "";
       return {...r, previous:aligned ? prev.kgf : null,delta:why ? null : r.kgf-prev.kgf,why};
     });
-    return {rows,stats:b.stats,priorStats:a.stats,aligned};
+    const paired = {};
+    for (const side of sides) {
+      const common = rows.filter(row => row.side === side && row.delta !== null);
+      const count = common.length;
+      const average = key => count ? common.reduce((sum, row) => sum + row[key], 0) / count : null;
+      paired[side] = {
+        count, total: b.stats[side].total, beforeCount: a.stats[side].count, afterCount: b.stats[side].count,
+        beforeMean: average("previous"), afterMean: average("kgf"), meanDelta: average("delta"),
+        reason: !aligned ? "清点基准不同" : i === j ? "同一轮次" : !count ? "无共同有效孔位" : ""
+      };
+    }
+    return {rows,stats:b.stats,priorStats:a.stats,aligned,paired};
+  }
+  function bandMark(row, mode, band) {
+    if (row.status !== "有效") return {mark:"!", label:row.status, className:"invalid"};
+    if (mode === "position") return {mark:"",label:"",className:"neutral"};
+    const deviation = mode === "side" ? row.sidePct : row.targetPct;
+    if (deviation === null) return {mark:"–", label:"未设目标", className:"unset"};
+    if (deviation > band + 1e-9) return {mark:"↑",label:"高于参考带",className:"outside"};
+    if (deviation < -band - 1e-9) return {mark:"↓",label:"低于参考带",className:"outside"};
+    return {mark:"",label:"带内",className:"inside"};
   }
   function csv(text) {
     const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/);
@@ -91,7 +111,7 @@
       return {pos:Number(parts[0]),raw:parts[1]==="" ? null : Number(parts[1])};
     });
   }
-  const api={calibration,convert,validate,inspect,compare,csv};
+  const api={calibration,convert,validate,inspect,compare,bandMark,csv};
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else root.Spoke=api;
 })(globalThis);

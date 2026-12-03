@@ -48,8 +48,8 @@
   "group": "needs",
   "slot": "P06",
   "directory": "spoke-passes--2ead--p06",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "completed",
   "batch": "20261202-2ead8e54c8",
   "technology": [
     "offline HTML",
@@ -70,8 +70,19 @@
   "evidence": {
     "V0": "evidence/v0.sha256",
     "V1": "evidence/v1.sha256",
-    "desktop": "evidence/v1-desktop.png",
-    "mobile": "evidence/v1-mobile.png",
-    "browser": "evidence/v1-browser.txt"
+    "desktop": "evidence/v3-desktop.png",
+    "mobile": "evidence/v3-mobile.png",
+    "browser": "evidence/v3-browser.txt",
+    "V2": "evidence/v2.sha256",
+    "V3": "evidence/v3.sha256",
+    "model": "evidence/v3-model.txt",
+    "partial_pair": "examples/partial-pair.json"
+  },
+  "review": "reviews/independent.md",
+  "versions": {
+    "V0": "docs/V0.md",
+    "V1": "docs/V1.md",
+    "V2": "docs/V2.md",
+    "V3": "docs/V3.md"
   }
 }

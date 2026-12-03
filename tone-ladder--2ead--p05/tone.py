@@ -18,7 +18,7 @@ from statistics import fmean
 META = ("condition", "paper", "ink", "screen", "measurement")
 READING = (*META, "batch", "sheet", "nominal_pct", "plate_pct", "density_D")
 TARGET = ("nominal_pct", "target_pct")
-REVISION = "1.0"
+REVISION = "3.0"
 # A tiny tolerance for printed decimal area and plateau node serialization.
 AREA_EPS = 1e-8
 PLATE_TOL = 0.00501
@@ -122,7 +122,8 @@ def interpolate(xs, ys, x):
     j = bisect.bisect_left(xs, x)
     if xs[j] == x:
         return ys[j]
-    return ys[j-1] + (ys[j] - ys[j-1]) * (x - xs[j-1]) / (xs[j] - xs[j-1])
+    ratio = (x - xs[j-1]) / (xs[j] - xs[j-1])
+    return ys[j-1] + ratio * (ys[j] - ys[j-1])
 
 
 def inverse(xs, ys, goal):
@@ -132,7 +133,8 @@ def inverse(xs, ys, goal):
     if lo < hi:
         return xs[lo], xs[hi-1]
     j = bisect.bisect_left(ys, goal)
-    value = xs[j-1] + (goal - ys[j-1]) * (xs[j] - xs[j-1]) / (ys[j] - ys[j-1])
+    ratio = (goal - ys[j-1]) / (ys[j] - ys[j-1])
+    value = xs[j-1] + ratio * (xs[j] - xs[j-1])
     return value, value
 
 
@@ -159,7 +161,7 @@ def write_csv(path, header, rows):
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(header)
         for row in rows:
-            writer.writerow([format(v, ".15g") if isinstance(v, float) else v for v in row])
+            writer.writerow(row)  # float.__str__ preserves distinct binary64 CSV nodes.
 
 
 def metrics(differences):
@@ -167,17 +169,63 @@ def metrics(differences):
                 mean_abs_pp=fmean(map(abs, differences)))
 
 
+def plate_node(xs, fit, x, y):
+    low, high = inverse(xs, fit, y)
+    plate = (low + high) / 2 if x not in (0, 100) else x
+    predicted = interpolate(xs, fit, plate)
+    if abs(predicted - y) > AREA_EPS + 1e-12:
+        raise InputError(f"target {y!r}% at {x!r}%: plate spacing cannot resolve inverse in binary64")
+    return x, y, plate, low, high, predicted
+
+
+def sheet_sensitivity(base, goals, plates):
+    """Omit a whole sheet. Compare selected plates only on an unchanged grid."""
+    rows, folds = [], []
+    worst = None
+    full_grid = set(base["groups"])
+    for held_out in base["sheets"]:
+        retained = defaultdict(list)
+        for _, sheet, nominal, _, _, area in base["records"]:
+            if sheet != held_out:
+                retained[nominal].append(area)
+        missing = sorted(full_grid - retained.keys())
+        if not retained:
+            status = "no remaining sheet"
+        elif len(retained) < 3:
+            status = "no remaining interior"
+        elif missing:
+            status = "reduced grid"
+        else:
+            status = "full grid"
+        folds.append(dict(held_out=held_out, coverage=status, missing_baseline_nodes=missing))
+        enough = len(retained) >= 3
+        if enough:
+            xs, _, fit = fitted_curve(retained)
+        for x, y in goals:
+            refit = low = high = delta = None
+            note = status
+            if enough:
+                try:
+                    _, _, refit, low, high, _ = plate_node(xs, fit, x, y)
+                except InputError:
+                    note = "unresolvable inverse"
+                else:
+                    delta = refit - plates[x]
+                    if status == "full grid" and 0 < x < 100:
+                        if worst is None or abs(delta) > abs(worst["delta_plate_pp"]):
+                            worst = dict(held_out=held_out, nominal_pct=x, delta_plate_pp=delta)
+            rows.append((held_out, note, x, y, plates[x], refit, low, high, delta))
+    return rows, dict(folds=folds, worst_full_grid_interior=worst)
+
+
 def calibrate(args):
     base = read_run(args.baseline, baseline=True)
     xs, raw, fit = fitted_curve(base["groups"])
     goals, target_info = targets(args.target, xs)
     warnings = list(base["warnings"])
-    rows, plates = [], {}
-    for x, y in goals:
-        low, high = inverse(xs, fit, y)
-        plate = (low + high) / 2 if x not in (0, 100) else x
-        plates[x] = plate
-        rows.append((x, y, plate, low, high, interpolate(xs, fit, plate)))
+    rows = [plate_node(xs, fit, x, y) for x, y in goals]
+    plates = {row[0]: row[2] for row in rows}
+    sensitivity_rows, sensitivity_summary = sheet_sensitivity(base, goals, plates)
     for x, a, b in zip(xs, raw, fit):
         if abs(a - b) > AREA_EPS:
             warnings.append(f"baseline {x:g}%: monotone fit adjusted {a:.3f}% to {b:.3f}%")
@@ -214,6 +262,7 @@ def calibrate(args):
                    reprint=brief(second) if second else None, target=target_info,
                    units={"density_D": "log10 reflection density", "pct": "percent", "pp": "percentage points"},
                    count_target_interior=len(goals)-2, paired_interior=paired,
+                   baseline_sheet_sensitivity=sensitivity_summary,
                    warnings=warnings, status="reprint supplied" if second else "model prediction only")
     out = args.out
     if out.exists() or out.is_symlink():
@@ -226,6 +275,8 @@ def calibrate(args):
                    for x,a,b in zip(xs,raw,fit)])
         write_csv(stage/"lut.csv", ("nominal_pct","target_pct","plate_pct","plate_low_pct","plate_high_pct","predicted_pct"),rows)
         write_csv(stage/"comparison.csv", ("nominal_pct","target_pct","before_pct","before_error_pp","reprint_pct","reprint_error_pp"),comparisons)
+        write_csv(stage/"sensitivity.csv", ("held_out_sheet","status","nominal_pct","target_pct","full_plate_pct",
+                  "refit_plate_pct","refit_low_pct","refit_high_pct","delta_plate_pp"), sensitivity_rows)
         readings = base["records"] + (second["records"] if second else [])
         write_csv(stage/"normalized.csv", ("batch","sheet","nominal_pct","plate_pct","density_D","apparent_pct"),readings)
         (stage/"run.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
@@ -240,6 +291,12 @@ def calibrate(args):
         print(f"Paired interior {len(before_errors)}/{len(goals)-2} • max error {before_max:.3f} → {after_max:.3f} pp ({paired['result']})")
     else:
         print("No paired reprint interior measurements; predicted_pct is model output.")
+    worst = sensitivity_summary["worst_full_grid_interior"]
+    if worst:
+        print(f"Leave-one-sheet-out • largest full-grid plate shift {worst['delta_plate_pp']:+.3f} pp "
+              f"at {worst['nominal_pct']:g}% without {worst['held_out']}.")
+    else:
+        print("No comparable full-grid sheet omission; see sensitivity.csv for coverage.")
     if warnings:
         print(f"{len(warnings)} quality notes in {out}/run.json", file=sys.stderr)
 

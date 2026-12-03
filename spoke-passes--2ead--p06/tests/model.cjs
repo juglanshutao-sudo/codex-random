@@ -27,3 +27,28 @@ test('CSV 空值与重号保留；无效输入拒绝',()=>{
  for(const l of ['x,y','pos,raw\n1,NaN','pos,raw\n1.5,0','pos,raw\n1,0,0'])assert.throws(()=>csv(l));
  const w=sample();w.passes[0].readings[0].pos=99;assert.throws(()=>validate(w),/整数孔位/);
 });
+test('交错缺测分侧配对，整侧均值可变而共同两根持平',()=>{
+ const w=validate(structuredClone(require('../examples/partial-pair.json')));
+ const r=compare(w,0,1);
+ assert.equal(r.priorStats.L.mean,90);assert.ok(r.stats.L.mean>120);
+ assert.deepEqual(r.paired.L,{count:2,total:4,beforeCount:3,afterCount:3,beforeMean:115,afterMean:115,meanDelta:0,reason:''});
+ assert.deepEqual(r.paired.R,{count:0,total:4,beforeCount:2,afterCount:2,beforeMean:null,afterMean:null,meanDelta:null,reason:'无共同有效孔位'});
+ const restored=compare(validate(JSON.parse(JSON.stringify(w))),0,1);
+ assert.deepEqual(restored.paired,r.paired);
+ w.passes[1].basis.direction='逆时针';assert.equal(compare(w,0,1).paired.L.reason,'清点基准不同');
+ assert.equal(compare(w,0,0).paired.L.reason,'同一轮次');
+});
+test('完整两轮的左侧变化为零，右侧增加量使用八根分母',()=>{
+ const r=compare(sample(),0,1);assert.equal(r.paired.R.meanDelta,33.75/8);
+ assert.equal(r.paired.L.meanDelta,0);assert.equal(r.paired.R.count,8);
+});
+test('位置图带内、带边、超过允差、缺目标、超量程分别编码',()=>{
+ const {bandMark}=require('../model.js');
+ const row={status:'有效',sidePct:10+1e-14,targetPct:null};
+ assert.equal(bandMark(row,'side',10).className,'inside');
+ assert.equal(bandMark(row,'target',10).label,'未设目标');
+ assert.equal(bandMark({...row,sidePct:-10.01},'side',10).mark,'↓');
+ assert.equal(bandMark({...row,targetPct:11},'target',10).mark,'↑');
+ assert.equal(bandMark({...row,status:'超量程'},'target',10).mark,'!');
+ assert.equal(bandMark(row,'position',10).mark,'');
+});

@@ -32,9 +32,12 @@ def check(path):
         for q in (low,plate,high):
             for (u,a),(v,b) in zip(knots,knots[1:]):
                 if u<=q<=v:
-                    out = (a*(v-q)+b*(q-u))/(v-u)
+                    fraction = (q-u)/(v-u)
+                    out = a*(1-fraction)+b*fraction
                     break
-            worst = max(worst,abs(out-goal),abs(out-predicted))
+            worst = max(worst,abs(out-goal))
+            if q == plate:
+                worst = max(worst, abs(out-predicted))
         # Every plateau knot at the target must be inside the reported interval.
         if any(abs(y-goal)<1e-9 and (x<low-1e-8 or x>high+1e-8) for x,y in knots):
             raise ValueError(f"{nominal:g}% incomplete plateau interval")

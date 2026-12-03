@@ -119,6 +119,75 @@ class PressJob(unittest.TestCase):
                 self.call(BASE,"--target",write(self.root/"bad.csv",rows),ok=False)
                 self.assertFalse(self.out.exists())
 
+    def test_adjacent_binary64_positions_survive_csv(self):
+        self.call(BASE, "--target", HERE/"examples/near-nodes.csv")
+        saved = [float(r["nominal_pct"]) for r in read(self.out/"lut.csv")]
+        self.assertEqual(saved, [0, 50, math.nextafter(50.,100.), 100])
+        self.verify()
+
+    def test_unrepresentable_interior_plate_is_rejected(self):
+        rows=[]
+        for x,area in ((0,0),(50,30),(math.nextafter(50.,100.),70),(100,100)):
+            r=read(BASE)[0]
+            r.update(nominal_pct=x, plate_pct=x, density_D=-math.log10(1-.9*area/100))
+            rows.append(r)
+        msg=self.call(write(self.root/"adjacent.csv",rows),"--target",TARGET,ok=False)
+        self.assertIn("spacing",msg.stderr)
+        self.assertFalse(self.out.exists())
+
+    def test_sheet_omissions_match_separate_calibrations(self):
+        self.call(BASE,"--target",TARGET)
+        sensitivity = read(self.out/"sensitivity.csv")
+        self.assertEqual(len(sensitivity),21)
+        for sheet in ("S1","S2","S3"):
+            remaining=[r for r in read(BASE) if r["sheet"] != sheet]
+            self.out=self.root/("without-"+sheet)
+            self.call(write(self.root/"filtered.csv",remaining),"--target",TARGET)
+            lut=read(self.out/"lut.csv")
+            fold=[r for r in sensitivity if r["held_out_sheet"]==sheet]
+            for refit,independent in zip(fold,lut,strict=True):
+                self.assertEqual(refit["status"],"full grid")
+                self.assertEqual(refit["refit_plate_pct"],independent["plate_pct"])
+                self.assertEqual(refit["refit_low_pct"],independent["plate_low_pct"])
+                self.assertEqual(refit["refit_high_pct"],independent["plate_high_pct"])
+
+    def test_gaps_in_remaining_grid_are_explicit(self):
+        readings=[r for r in read(BASE) if r["sheet"]=="S1"
+                  or (r["sheet"]=="S2" and r["nominal_pct"] in ("0","25","100"))]
+        self.call(write(self.root/"gaps.csv",readings),"--target",TARGET)
+        data=json.loads((self.out/"run.json").read_text())["baseline_sheet_sensitivity"]
+        self.assertEqual(data["folds"][0]["missing_baseline_nodes"],[10,50,75,90])
+        self.assertEqual(data["folds"][0]["coverage"],"reduced grid")
+        self.assertEqual(data["worst_full_grid_interior"]["held_out"],"S2")
+        row=read(self.out/"sensitivity.csv")[3]
+        self.assertEqual(row["status"],"reduced grid")
+        self.assertTrue(row["refit_plate_pct"])
+
+    def test_omission_with_only_anchors_has_no_estimate(self):
+        rows=[r for r in read(BASE) if r["sheet"]=="S1"
+              or (r["sheet"]=="S2" and r["nominal_pct"] in ("0","100"))]
+        self.call(write(self.root/"anchors.csv",rows))
+        fold=[r for r in read(self.out/"sensitivity.csv") if r["held_out_sheet"]=="S1"]
+        self.assertTrue(all(r["refit_plate_pct"]=="" and r["status"]=="no remaining interior" for r in fold))
+
+    def test_public_reference_replays_luminance_and_has_one_reference_series(self):
+        self.call(HERE/"examples/gracol/reference.csv")
+        self.verify()
+        reference=read(HERE/"examples/gracol/black-y.csv")
+        source={float(r["K_pct"]):float(r["XYZ_Y"]) for r in reference}
+        curve=read(self.out/"curve.csv")
+        self.assertEqual(len(curve),21)
+        for row in curve:
+            y=source[float(row["plate_pct"])]
+            area=100*(source[0]-y)/(source[0]-source[100])
+            self.assertAlmostEqual(float(row["raw_mean_pct"]),area,places=10)
+        summary=json.loads((self.out/"run.json").read_text())
+        self.assertIsNone(summary["paired_interior"])
+        self.assertIsNone(summary["baseline_sheet_sensitivity"]["worst_full_grid_interior"])
+        for r in read(self.out/"sensitivity.csv"):
+            self.assertEqual(r["status"],"no remaining sheet")
+            self.assertEqual(r["delta_plate_pp"],"")
+
     def test_existing_directory_preserved(self):
         self.out.mkdir()
         marker=self.out/"keep"

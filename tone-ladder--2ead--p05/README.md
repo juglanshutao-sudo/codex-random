@@ -12,7 +12,7 @@ python tone.py examples/baseline.csv --target examples/target.csv --reprint exam
 python verify_lut.py build/proof
 ```
 
-本例有两个批号，每批三张样张，每张七个阶梯。两次测量都由独立的样例生成脚本合成。五个可配对的中间阶上，最大绝对偏差从 11.300 降到 0.774 个百分点。没有随附机台试印或实物密度计读数。可直接查阅已运行的[节点表](evidence/sample-run/lut.csv)、[逐阶比较](evidence/sample-run/comparison.csv)和[批次记录](evidence/sample-run/run.json)。
+本例有两个批号，每批三张样张，每张七个阶梯。两次测量都由独立的样例生成脚本合成。五个可配对的中间阶上，最大绝对偏差从 11.300 降到 0.774 个百分点。这是算法演示。另附一份真实发布的行业特性数据，供核查公开数据上的模型行为，详见下文。可直接查阅已运行的[节点表](evidence/v3-example/lut.csv)、[逐阶比较](evidence/v3-example/comparison.csv)和[批次记录](evidence/v3-example/run.json)。
 
 ## 换成车间数据
 
@@ -35,9 +35,14 @@ python verify_lut.py build/proof
 |---|---|
 | lut.csv | 将原稿 nominal_pct 映射到 plate_pct；target_pct 与 predicted_pct 为印刷表观面积。plate_low_pct / plate_high_pct 标出整个反演区间，内部节点使用中点，端点保留 0 或 100。 |
 | curve.csv | 每个原始制版输入对应的有效读数个数、表观面积均值、单调拟合、最小值和最大值。可定位重复性问题和拟合调整。 |
+| sensitivity.csv | 逐张去除基准样张后重算每个目标节点。可比较入版值、平台上下界及相对全批的有符号变化。 |
 | normalized.csv | 按批号和样张保留每次读数与换算面积，可追到某一张纸。 |
 | comparison.csv | 比较原稿同一阶梯的实读均值，带符号偏差为实读减目标，单位为百分点。空白表示该阶缺少读数。 |
 | run.json | 条件、源文件名与 SHA-256、各张纸白和实地、单位、质量提示及各批可配对中间阶的最大和平均绝对偏差。 |
+
+某张样张影响了多少制版补偿，可查看 sensitivity.csv。每次删去整张纸的全部读数，从其余样张各自已归一化的读数重新汇总、单调拟合和反演。在样例中，省去 S1 使原稿 75% 的制版输入从 61.364% 变为 61.126%，变化 −0.237 个百分点。run.json 仅在仍含全部原始基准节点的留出结果中比较最大绝对变化；它描述本批对单张样张的敏感度，不能当作预测置信区间或下批误差。
+
+缺少部分基准节点时，仍可从剩余节点插值，结果逐行标为 reduced grid，详细缺失节点在 run.json 中。仅剩端点或只有一套输入时没有可估算的变化，数值留空。表中 unresolvable inverse 表示有限精度下无法导出满足目标的制版节点。
 
 把整个输出目录作为一张校准单归档。终端的 improved / worse / unchanged 由覆盖到的中间阶中最大绝对误差决定，分母为目标中间阶的总数。单个阶梯是否退步要看 comparison.csv。拟合曲线上的预测可以精确回代，物理效果须靠另一次制版、试印与测量检验。
 
@@ -47,12 +52,21 @@ python verify_lut.py build/proof
 
 在相邻阶梯间做分段线性插值与反求；平台以 1e−8 个百分点识别。密度归一化会影响浅印、实地读数不稳定的样张，请对照 run.json 的端点及原始读数。补偿表为离散模型；高光最小网点、设备量化、ICC 多色管理和跨墨色套印不在当前范围。匹配批号、条件名称与版节点只能核对输入记录，不能鉴别仪器是否校准。
 
+## 用公开行业数据运行
+
+```bash
+python tone.py examples/gracol/reference.csv --out build/gracol
+python verify_lut.py build/gracol
+```
+
+这条命令读取 ANSI CGATS/GRACoL TR 006-2007 的纯 K 特性阶梯。依据公开 XYZ 的 Y 推导密度，21 个不同输入节点均经独立正向回代，50% 输入对应 69.704% 模型表观面积。材料只有一套特性数据，报告把留出分析和复印结果标为不可评估。原始 Y、样本编号、推导公式、注册来源和重建步骤见[数据说明](examples/gracol/README.md)。
+
 ## 复验
 
 ```bash
 python -m unittest -v
 python probe.py
-python verify_lut.py evidence/sample-run
+python verify_lut.py evidence/v3-example
 ```
 
 [生成样本](examples/make_samples.py) 使用独立设定的分段印刷响应、变化的纸白和实地、复印漂移与样张波动。运行 `python examples/make_samples.py` 可重新生成原始 CSV。独立核验器只回读导出的数字，逐段正向计算平台两端及选定制版节点。它验证数学一致性，不能代替复印或核实机台曲线。[工艺参照与范围](docs/references.md) · [阶段证据](docs/stages.md)
