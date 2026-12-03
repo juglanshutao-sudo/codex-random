@@ -6,7 +6,7 @@ const presets = {
 };
 presets.clean = {...presets.coincidence,rowOffsets:[0,0,0]};
 const names = {matched:"同 k",cross:"异 k 乘积",single:"单侧空泡",idle:"双空泡",shifted:"同 k 错时",gap:"应有项缺席"};
-let run, t, pos, timer;
+let run, t, pos, timer, previousRepair;
 function status(message="",error=false) {
   $("status").textContent=message;
   $("status").dataset.error=error;
@@ -22,6 +22,7 @@ function accept(data,preset="custom",view=null) {
   }
   const loc = view ?? next.firstCross ?? next.firstDeviation ?? {i:0,j:0,t:next.start};
   stop();run=next;t=loc.t;pos=[loc.i,loc.j];
+  previousRepair=null;$("undo").hidden=true;
   $("preset").value=preset;
   $("input").value=JSON.stringify(run.config,null,2);
   $("scrub").min=run.start;$("scrub").max=run.end;
@@ -31,12 +32,37 @@ function accept(data,preset="custom",view=null) {
     delays.forEach((d,i)=> $("lane").add(new Option(key+(key==="A"?" 行 ":" 列 ")+i+" ("+(d>0?"+":"")+d+")",key+i)));
   }
   if ([...$("lane").options].some(o=>o.value===oldLane)) $("lane").value=oldLane;
-  laneValue();drawResults();render();status();
+  laneValue();drawAlignment();drawResults();render();status();
 }
 function laneValue() {
   const lane=$("lane").value;
   $("offset").value=(lane[0]==="A"?run.config.rowOffsets:run.config.colOffsets)[Number(lane.slice(1))];
 }
+function signed(d) {return d>0?"+"+d:String(d);}
+function drawAlignment() {
+  const plan=Alignment.inspect(run.config);
+  const common=signed(plan.target)+" 拍";
+  $("minimal").disabled=!plan.edits.length;
+  if(plan.mode==="relative"){
+    $("alignTitle").textContent="相对错拍 · "+plan.relativeCells+" 个单元配对受损";
+    const edits=plan.edits.map(l=>l.name+"："+signed(l.value)+" → "+signed(plan.target));
+    $("alignDetail").textContent="保留最多现有通道，统一至 "+common+"。仅改 "+edits.join("、")+"。";
+  }else{
+    $("alignTitle").textContent=plan.mode==="common"?"共同偏移 "+common:"理想入阵时序";
+    $("alignDetail").textContent="全部同 k 配对完整，无需更改通道。";
+  }
+}
+$("minimal").onclick=()=>{
+  const previous={config:run.config,view:{t,i:pos[0],j:pos[1]}};
+  const plan=Alignment.inspect(run.config);
+  accept(Alignment.repair(run.config));
+  previousRepair=previous;$("undo").hidden=false;
+  status("重跑完成，修改 "+plan.edits.length+" 个通道；配对完整。");
+};
+$("undo").onclick=()=>{
+  if(previousRepair)accept(previousRepair.config,"custom",previousRepair.view);
+  status("已恢复改动前的输入、单元和时钟拍。");
+};
 function drawResults() {
   for (const id of ["actual","expected"]) {
     const matrix=document.createElement("div");matrix.className="matrix";
@@ -121,10 +147,15 @@ $("applyOffset").onclick=()=>{
 };
 $("repair").onclick=()=>{const config=structuredClone(run.config);config.rowOffsets.fill(0);config.colOffsets.fill(0);accept(config);status("已恢复理想入阵时序。");};
 $("apply").onclick=()=>{try{accept(JSON.parse($("input").value));status("已运行输入。");}catch(error){status(error.message,true);}};
+function download(text,type,filename) {
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const link=document.createElement("a");link.href=url;link.download=filename;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("vcd").onclick=()=>download(waveform(run,...pos),"text/plain","pe-"+pos.join("-")+".vcd");
 $("export").onclick=()=>{
   const saved={format:"skew-scope/1",config:run.config,view:{t,i:pos[0],j:pos[1]}};
-  const url=URL.createObjectURL(new Blob([JSON.stringify(saved,null,2)],{type:"application/json"}));
-  const link=document.createElement("a");link.href=url;link.download="skew-scope-replay.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  download(JSON.stringify(saved,null,2),"application/json","skew-scope-replay.json");
 };
 $("file").onchange=async()=>{
   try{

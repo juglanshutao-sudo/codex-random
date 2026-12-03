@@ -1,17 +1,35 @@
 [
   {
-    "file": "demo/intermezzo.wav",
-    "decoded_bytes": 3884604,
-    "decoded_pcm_sha256": "dd8de5b3bc9dd567203342f0eb1877c21fc149846de28b526ff09131a864c339",
+    "file": "demo/after-the-hammer.wav",
+    "decoded_bytes": 1204800,
+    "decoded_pcm_sha256": "0aea6401c6cca4ec30f22bd34759ca72edb083138e92b7775476654e39d20c3f",
     "codec_name": "pcm_s16le",
     "sample_rate": "24000",
     "channels": 2,
-    "duration": "40.464625"
+    "duration": "12.550000"
   },
   {
-    "file": "demo/unprepared.wav",
+    "file": "demo/held-node.wav",
+    "decoded_bytes": 1204800,
+    "decoded_pcm_sha256": "44fb3c4496a78dee962a327fd5f4391c5485324bd0a55b0e5d02ee09a69a6850",
+    "codec_name": "pcm_s16le",
+    "sample_rate": "24000",
+    "channels": 2,
+    "duration": "12.550000"
+  },
+  {
+    "file": "demo/held-open.wav",
+    "decoded_bytes": 1204800,
+    "decoded_pcm_sha256": "abf22d672b8bb07bbd8c8726b5ad878e4de7bd88be61518ee05716580724bcf3",
+    "codec_name": "pcm_s16le",
+    "sample_rate": "24000",
+    "channels": 2,
+    "duration": "12.550000"
+  },
+  {
+    "file": "demo/intermezzo.wav",
     "decoded_bytes": 3884604,
-    "decoded_pcm_sha256": "ec3df36aefcb84f8756f453d93e0224bd6c2996f76f2146a5b00b2e1c8a41447",
+    "decoded_pcm_sha256": "dd8de5b3bc9dd567203342f0eb1877c21fc149846de28b526ff09131a864c339",
     "codec_name": "pcm_s16le",
     "sample_rate": "24000",
     "channels": 2,
@@ -25,6 +43,15 @@
     "sample_rate": "24000",
     "channels": 2,
     "duration": "23.617000"
+  },
+  {
+    "file": "demo/unprepared.wav",
+    "decoded_bytes": 3884604,
+    "decoded_pcm_sha256": "ec3df36aefcb84f8756f453d93e0224bd6c2996f76f2146a5b00b2e1c8a41447",
+    "codec_name": "pcm_s16le",
+    "sample_rate": "24000",
+    "channels": 2,
+    "duration": "40.464625"
   },
   {
     "file": "v0/node-probe.wav",

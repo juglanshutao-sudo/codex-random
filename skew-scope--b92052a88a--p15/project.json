@@ -2,11 +2,17 @@
   "title": "错拍乘阵 · Skew Scope",
   "category": "F",
   "core_mechanism": "同步二维输出驻留 MAC 网格逐拍传递带源坐标的 A、B 令牌，比较实际标签、理想 k 与终值。",
-  "keywords": ["脉动阵列", "systolic array", "时钟偏移", "操作数溯源", "整数矩阵乘法"],
+  "keywords": [
+    "脉动阵列",
+    "systolic array",
+    "时钟偏移",
+    "操作数溯源",
+    "整数矩阵乘法"
+  ],
   "project_id": "20261202-b92052a88a-P15",
   "batch_id": "20261202-b92052a88a",
-  "status": "v1-ready-for-review",
-  "version": "V1",
+  "status": "v3-ready-for-independent-retest",
+  "version": "V3",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
   "demo": "index.html",
   "review": null

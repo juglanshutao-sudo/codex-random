@@ -1,12 +1,18 @@
 {
   "title": "毡落下以前 · Felt Intermezzo",
   "category": "A",
-  "core_mechanism": "A local contact weights the loss of each string mode by the square of its amplitude at that position. Felt changes sounding decays, while metal adds position-dependent secondary resonances across returns of the same six-note theme.",
-  "keywords": ["prepared piano", "预置钢琴", "局部阻尼", "毡", "虚拟准备谱"],
+  "core_mechanism": "Local contact integrates position-weighted modal loss through static or linearly sliding preparations. Metal secondary resonances start with a strike at its actual contact coordinate. Original performances include three returns of a six-note theme and a sustained-note study with fixed-node and open controls.",
+  "keywords": [
+    "prepared piano",
+    "预置钢琴",
+    "局部阻尼",
+    "毡",
+    "虚拟准备谱"
+  ],
   "project_id": "20261202-b92052a88a-P11",
   "batch_id": "20261202-b92052a88a",
-  "status": "v1_ready",
-  "version": "V1",
+  "status": "v3_pending_independent_retest",
+  "version": "V3",
   "run": "python intermezzo.py scores/intermezzo.json out/intermezzo.wav --chart out/preparations.svg",
   "demo": "demo/intermezzo.wav",
   "review": []

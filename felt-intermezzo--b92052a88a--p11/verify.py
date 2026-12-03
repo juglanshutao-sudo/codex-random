@@ -2,7 +2,7 @@
 import argparse
 import csv
 import hashlib
-import io
+import copy
 import json
 import math
 import subprocess
@@ -13,8 +13,9 @@ from pathlib import Path
 
 import numpy as np
 
-from intermezzo import RATE, check, render, write_wav
-from make_demo import ROOT, build
+from intermezzo import RATE, check, glide_exposure, position_at, render, spans, write_wav
+from make_demo import ASSETS, ROOT, build
+from verify_export import exercise as verify_exports
 
 def require(condition, message):
     if not condition:
@@ -67,8 +68,74 @@ def pcm_experiment(tmp):
     require(band(touch,second,.85)<.20*band(signals["open"],second,.85),"held string ignored new felt")
     return rows
 
+def measure_held_study(tmp):
+    score = json.loads((ROOT / "scores/after-the-hammer.json").read_text())
+    moved = decode(ROOT / "demo/after-the-hammer.wav")
+    fixed = decode(ROOT / "demo/held-node.wav")
+    opened = decode(ROOT / "demo/held-open.wav")
+    require(len(moved) == len(fixed) == len(opened), "held controls differ in duration")
+    others = copy.deepcopy(score)
+    for state in others["states"]:
+        for placement in state["placements"]:
+            placement["low"] = placement["high"] = "A6"
+    write_wav(tmp / "held-off-key.wav", render(others))
+    require(np.array_equal(decode(tmp / "held-off-key.wav"), opened), "held off-key control differs")
+    require(np.array_equal(moved[:round(.34 * RATE)], opened[:round(.34 * RATE)]), "early felt")
+    require(np.array_equal(moved[:round(.65 * RATE)], fixed[:round(.65 * RATE)]), "early glide")
+    require(.2 < np.abs(moved).max() < .95, "held study headroom")
+    f = 440 * 2**(-7/12)
+    stiffness = .000065 * 2**((62-56)/36)
+    second = 2*f*math.sqrt((1+4*stiffness)/(1+stiffness))
+    windows = []
+    for t in (.15, .48, .77, 1.02, 1.30, 1.52, 1.66, 3.88, 4.40, 5.11, 5.60):
+        i = round(t * RATE)
+        windows.append(dict(seconds=t,
+                            moving_mode2_dbfs=round(db(band(moved, second, t)), 3),
+                            fixed_mode2_dbfs=round(db(band(fixed, second, t)), 3),
+                            bare_mode2_dbfs=round(db(band(opened, second, t)), 3),
+                            moving_metal_dbfs=round(db(band(moved, 2.71*f, t)), 3),
+                            bare_metal_dbfs=round(db(band(opened, 2.71*f, t)), 3),
+                            window_rms_dbfs=round(db(rms(moved[i:i+RATE//10])), 3)))
+    readings = {row["seconds"]: row for row in windows}
+    before_end, after_end = readings[1.30], readings[1.52]
+    gap = before_end["fixed_mode2_dbfs"] - before_end["moving_mode2_dbfs"]
+    require(gap > 10 and after_end["moving_mode2_dbfs"] < before_end["moving_mode2_dbfs"] - 8,
+            "held motion or endpoint damping missing")
+    contact = readings[4.40]["moving_metal_dbfs"]
+    strike = readings[5.11]["moving_metal_dbfs"]
+    require(contact < -62 and strike-contact > 25 and readings[5.60]["moving_metal_dbfs"] > -60,
+            "contact, restrike or lifted ring does not match score")
+    return {"seconds": len(moved)/RATE, "peak_dbfs": round(db(abs(moved).max()), 3),
+            "off_key_equals_bare_pcm": True, "windows": windows}
+
+
+def verify_glide_integral():
+    for start, end in [(.5, .25), (.25, .79), (.46, .46)]:
+        mat = dict(glide_from=start, x=end, origin=.12, duration=.80)
+        for n in [1, 2, 11]:
+            for stop in [.63, .92, 1.31]:
+                grid = np.linspace(mat["origin"], stop, 20001)
+                trajectory = start + np.clip((grid-.12)/.80, 0, 1) * (end-start)
+                reference = np.trapezoid(np.sin(np.pi*n*trajectory)**2, grid)
+                require(abs(glide_exposure(mat, n, stop)-reference) < 3e-8,
+                        "glide integral disagrees with numerical quadrature")
+    # Another strike enters the first study's ongoing translation at its midpoint.
+    study = json.loads((ROOT / "scores/after-the-hammer.json").read_text())
+    material = next(spans(study["states"], 1.05, 62, 1, RATE))[2]
+    require(abs(position_at(material, 0)-.375)<1e-12, "new strike restarted the glide")
+    del study["states"][2]["placements"][0]["glide_beats"]
+    try:
+        check(study)
+    except ValueError as exc:
+        require("glide beats" in str(exc), "incomplete motion rejected for wrong reason")
+    else:
+        raise AssertionError("motion missing its duration was accepted")
+
+
 def compare(tmp):
     build(tmp/"rebuilt")
+    names = {p.name for p in (ROOT / "demo").iterdir() if p.is_file()}
+    require(names == set(ASSETS), "incomplete or unexpected released assets")
     hashes={}
     for path in sorted((ROOT/"demo").iterdir()):
         if path.is_file():
@@ -117,14 +184,22 @@ def main():
         tmp=Path(folder)
         meta=compare(tmp)
         rows=pcm_experiment(tmp)
+        exports = verify_exports(tmp / "export-checks")
+        study = measure_held_study(tmp)
+        verify_glide_integral()
     if args.evidence:
         args.evidence.mkdir(parents=True,exist_ok=True)
+        (args.evidence/"v2-export.json").write_text(json.dumps(exports, indent=2)+"\n")
+        (args.evidence/"held-transitions.json").write_text(json.dumps(study, indent=2)+"\n")
         (args.evidence/"release.json").write_text(json.dumps(meta,indent=2)+"\n")
         with (args.evidence/"pcm-probes.csv").open("w",newline="") as dest:
             writer=csv.DictWriter(dest,fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
     print(f"PASS · {meta['frames']/RATE:.3f} s stereo, peak {meta['peak_dbfs']} dBFS; full rebuild, 6 cues, custom score, invalid input and 5 decoded probes")
+    print(f"PASS · rollback of existing/new pair, directory companion, concurrent export")
+    print(f"PASS · {study['seconds']:.2f} s held study, peak {study['peak_dbfs']:.3f} dBFS, "
+          "fixed node/open/off-key controls and glide quadrature")
     for row in rows:
         print(f"{row['state']:8s}   2nd-mode decay {row['mode2_loss_db']:7.3f} dB   metal band {row['metal_band_dbfs']:7.3f} dBFS")
 

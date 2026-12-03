@@ -25,6 +25,13 @@ def main():
     raw_result = run("node", "probe/check-grid.js")
     assert raw_result == saved("evidence/grid-oracle.json")
     result = json.loads(raw_result)
+    for script, proof in [("probe/review-cases.js","evidence/v2-review-cases.json"),
+                          ("probe/check-wave.py","evidence/v3-wave-decode.json")]:
+        assert run("node" if script.endswith(".js") else sys.executable, script) == saved(proof)
+    for sample, i, j, proof in [("coincidence", "1", "0", "pe-1-0"), ("negative-wave", "0", "0", "negative-zero")]:
+        assert run("node","trace.js",f"examples/{sample}.json","--vcd",i,j) == saved(f"evidence/{proof}.vcd")
+    assert run("node","trace.js","examples/iris.json","--vcd","2","2",ok=False)==2
+    print("Five review conditions, four decoded VCD traces, two sample waveforms and bounds verified.")
     print(f"{result['runs']} runs, {result['framesChecked']} frames, {result['cellsChecked']} PE events, "
           f"{result['maskedRuns']} runs with masked faults. Saved traces reproduced.")
 

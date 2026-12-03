@@ -10,6 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
+from export_files import export_set
+
 RATE = 24000
 TAIL = 2.8
 OPEN = {"material": "open", "strength": 0.0, "x": 0.0}
@@ -59,6 +61,9 @@ def check(score):
             occupied.update(keys)
             number(obs["strength"], "strength", 0, 1)
             number(obs["x"], "string coordinate", 0, 1)
+            if "glide_from" in obs or "glide_beats" in obs:
+                number(obs.get("glide_from"), "initial glide coordinate", 0, 1)
+                number(obs.get("glide_beats"), "glide beats", 0.04, 24)
     if not isinstance(notes, list) or not 1 <= len(notes) <= 500:
         raise ValueError("provide 1–500 notes")
     end = 0
@@ -91,11 +96,34 @@ def spans(states, beat, midi, seconds_per_beat, samples):
         if i >= samples:
             break
         following = contact(state, midi)
+        if "glide_from" in following:
+            following = {**following, "origin": i / RATE,
+                         "duration": following["glide_beats"] * seconds_per_beat}
         if i > start and following != current:
             yield start, i, current
             start = i
         current = following
     yield start, samples, current
+
+
+def position_at(material, when):
+    if "glide_from" not in material:
+        return material["x"]
+    progress = np.clip((when - material["origin"]) / material["duration"], 0, 1)
+    return material["glide_from"] + progress * (material["x"] - material["glide_from"])
+
+
+def glide_exposure(material, n, when):
+    """Time integral of sin²(pi*n*x(t)) from the start of a linear move."""
+    elapsed = np.maximum(when - material["origin"], 0)
+    moving = np.minimum(elapsed, material["duration"])
+    start = material["glide_from"]
+    distance = (material["x"] - start) * moving / material["duration"]
+    # Midpoint form stays accurate for short distances, including zero motion.
+    varying = moving * .5 * (1 - np.cos(np.pi * n * (2*start + distance))
+                              * np.sinc(n * distance))
+    stopped = (elapsed - moving) * math.sin(math.pi * n * material["x"]) ** 2
+    return varying + stopped
 
 
 def strike(score, row, bare=False):
@@ -119,10 +147,17 @@ def strike(score, row, bare=False):
         base = natural * t + (5.7 + .22*n) * np.maximum(t - hold, 0)
         integral = 0.0
         for first, last, mat in segments:
-            w = math.sin(math.pi * n * mat["x"]) ** 2 * mat["strength"]
-            added = w * {"open": 0, "felt": 7.2 + .65*n, "metal": 1.3 + .16*n}[mat["material"]]
-            base[first:last] += integral + added * (t[first:last] - first / RATE)
-            integral += added * (last - first) / RATE
+            loss = {"open": 0, "felt": 7.2 + .65*n, "metal": 1.3 + .16*n}[mat["material"]]
+            if "glide_from" in mat:
+                strength = loss * mat["strength"]
+                before = glide_exposure(mat, n, first / RATE)
+                base[first:last] += integral + strength * (glide_exposure(mat, n, t[first:last]) - before)
+                integral += strength * (glide_exposure(mat, n, last / RATE) - before)
+            else:
+                w = math.sin(math.pi * n * mat["x"]) ** 2 * mat["strength"]
+                added = w * loss
+                base[first:last] += integral + added * (t[first:last] - first / RATE)
+                integral += added * (last - first) / RATE
         phase = 2 * math.pi * freq * t
         # Two unisons, a slow beat, slight stretching of upper partials.
         carrier = .72 * np.sin(phase) + .28 * np.sin(phase * 1.00082)
@@ -135,7 +170,7 @@ def strike(score, row, bare=False):
         for n, ratio, level, loss in [(1,2.71,.65,1.72), (2,4.13,.33,2.21), (3,6.34,.18,2.82)]:
             hz = f * ratio
             if hz < RATE * .47:
-                w = math.sin(n * math.pi * at_attack["x"]) ** 2 * at_attack["strength"]
+                w = math.sin(n * math.pi * position_at(at_attack, 0)) ** 2 * at_attack["strength"]
                 dry += level * w * (1-np.exp(-t*75)) * np.exp(-loss*t) * np.sin(2*math.pi*hz*t)
     dry *= .36 * velocity ** 1.5
     dry[-240:] *= np.linspace(1, 0, 240)
@@ -198,7 +233,15 @@ def chart(score, is_bare=False):
                     parts.append(f'<rect x="{x-9}" y="{y-11}" width="18" height="10" fill="{col}"/>')
                 else:
                     parts.append(f'<circle cx="{x}" cy="{y-6}" r="6" fill="#f7f4ea" stroke="{col}" stroke-width="3"/>')
-                txt(608,y,f'{obs["material"]}   x {obs["x"]:.2f}   strength {obs["strength"]:.2f}',17,col)
+                if "glide_from" in obs:
+                    x0 = 320 + 255*obs["glide_from"]
+                    parts.append(f'<circle cx="{x0}" cy="{y-6}" r="4" fill="#f7f4ea" stroke="{col}"/>')
+                    parts.append(f'<path d="M {x0} {y-6} H {x}" stroke="{col}" stroke-width="3"/>')
+                    txt(608,y,f'{obs["material"]}   x {obs["glide_from"]:.2f} → {obs["x"]:.2f}',17,col)
+                    y += 20
+                    txt(608,y,f'Sweep {obs["glide_beats"]*60/score["tempo"]:.2f} s   ·   strength {obs["strength"]:.2f}',15,col)
+                else:
+                    txt(608,y,f'{obs["material"]}   x {obs["x"]:.2f}   strength {obs["strength"]:.2f}',17,col)
             else:
                 txt(608,y,"open",17)
             y += 27
@@ -215,15 +258,15 @@ def main():
     parser.add_argument("--chart", type=Path, help="write a companion SVG from the same score")
     args = parser.parse_args()
     try:
-        paths = [p.resolve() for p in [args.score, args.wav, args.chart] if p is not None]
-        if len(paths) != len(set(paths)):
-            raise ValueError("score, recording, and chart must use distinct paths")
-        score = json.loads(args.score.read_text(encoding="utf-8"))
-        audio = render(score, args.bare)
-        write_wav(args.wav, audio)
+        destinations = {"wav": args.wav}
         if args.chart:
-            args.chart.parent.mkdir(parents=True, exist_ok=True)
-            args.chart.write_text(chart(score, args.bare), encoding="utf-8")
+            destinations["chart"] = args.chart
+        score = json.loads(args.score.read_text(encoding="utf-8"))
+        with export_set(destinations, inputs=[args.score]) as files:
+            audio = render(score, args.bare)
+            write_wav(files["wav"], audio)
+            if args.chart:
+                files["chart"].write_text(chart(score, args.bare), encoding="utf-8")
         print(f"{args.wav}: {len(audio)/RATE:.3f} s, stereo {RATE} Hz, peak {np.abs(audio).max():.5f}")
     except (ValueError, TypeError, KeyError, OSError, AttributeError) as exc:
         parser.exit(2, f"Cannot render: {exc}\n")
