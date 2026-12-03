@@ -32,9 +32,20 @@ def project_entry(plan):
     external = GITHUB + quote(plan["directory"])
     extra += [(external + "/README.md", "运行与源码"), (external + "/reviews", "独立审查")]
     links = " ".join(f'<a href="{esc(url)}">{esc(label)}</a>' for url, label in extra)
+    stills = {"P09": "evidence/v1/desktop-chain.png", "P10": "evidence/desktop.png",
+              "P11": "evidence/desktop.png", "P12": "evidence/desktop.png"}
+    still = stills.get(plan["slot"])
+    if not still and isinstance(demo, str) and demo.lower().endswith((".png", ".svg", ".jpg", ".webp")):
+        still = demo
+    preview = ""
+    if still and (directory / still).is_file():
+        subject = "运行截图" if plan["slot"] in stills else "结果图"
+        src = esc(prefix + quote(still))
+        preview = (f'<details><summary>{subject}</summary><a href="{src}">'
+                   f'<img loading="lazy" src="{src}" alt="{esc(plan["title"])}的{subject}"></a></details>')
     title = meta.get("title") or meta.get("name") or plan["title"]
     summary = meta.get("summary") or plan["action"]
-    return f'''<article data-category="{esc(plan['category'])}"><div class="slot">{esc(plan['slot'])}<span>{esc(LABELS[plan['category']])}</span></div><div class="copy"><h2>{esc(title)}</h2><p>{esc(summary)}</p><div class="links">{links}</div></div><div class="run"><span>{esc(meta['status'])}</span><code>{esc(str(meta['run']))}</code></div></article>'''
+    return f'''<article data-category="{esc(plan['category'])}"><div class="slot">{esc(plan['slot'])}<span>{esc(LABELS[plan['category']])}</span></div><div class="copy"><h2>{esc(title)}</h2><p>{esc(summary)}</p><div class="links">{links}</div>{preview}</div><div class="run"><span>{esc(meta['status'])}</span><code>{esc(str(meta['run']))}</code></div></article>'''
 
 
 def main():
