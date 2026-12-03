@@ -14,7 +14,7 @@ python -B plates.py examples/reversal.json --output report.json
 
 终端列出每个候选的首轮孔数和板数、总测试数和总板数的期望、复测超一板概率，以及两个目标各自的全部最优组长。若有并列且现场只需要一个组长，取有序列表中的第一个。设了风险上限还会列出合格候选中的两个最优组长；筛后为空时会告知无解。例中 5% 上限允许 k=1、2、3、4，其中两个目标均选 4。未传 `--output` 时可快速看排名；传入后生成可离线重开的完整报告。[演示终端记录](evidence/example-run.txt) · [48 件完整报告](evidence/reversal.json)
 
-报告的每个 `plans` 项都用同一个整数分母 `pmf_denominator`。在 `retest_well_counts` 中每对是 [复测孔数，概率分子]，在 `total_plate_counts` 中每对是 [两轮总板数，概率分子]。未列出的取值概率为零。分子与分母均为十进制字符串，支持无损读取。概要均值以浮点数显示，所有比较使用精确分数。以下命令可从导出文件复核组长 4 的超限概率。
+报告的每个 `plans` 项都用同一个整数分母 `pmf_denominator`。在 `retest_well_counts` 中每对是 [复测孔数，概率分子]，在 `total_plate_counts` 中每对是 [两轮总板数，概率分子]。未列出的取值概率为零。分子与分母均为十进制字符串，支持无损读取。V2 起，`overflow_probability` 是最多 16 位有效数字的十进制概率字符串，极小正值保留指数。`overflow_count` 给出超限事件的精确分子，分母仍为 `pmf_denominator`。概要均值以浮点数显示，所有比较使用精确分数。以下命令可从导出文件复核组长 4 的超限概率。
 
 ```sh
 python - <<'PY'
@@ -24,9 +24,37 @@ r = json.load(open("report.json"))
 plan = next(x for x in r["plans"] if x["k"] == 4)
 limit = r["scenario"]["wells_per_plate"]
 tail = sum(int(w) for load,w in plan["retest_well_counts"] if load > limit)
-print(float(Fraction(tail, int(plan["pmf_denominator"]))))
+print(plan["overflow_probability"], Fraction(tail, int(plan["pmf_denominator"])))
 PY
 ```
+
+## 用批次记录检查排列效应
+
+同一缺陷率足以对应完全不同的板位风险。示例中每批 48 件、恰有 3 件缺陷，按 6 件一组、12 孔一板处理。「相邻」和「等距」分别将一个固定图案循环平移 48 次，每个位置恰好在 3 批中有缺陷。若把图案的平移视为等可能，这 48 行完整覆盖其分布。
+
+![图中格带区分元件组，方点是有缺陷的位置。下图对照相邻、等距、独立模型与保留缺陷数的随机排列。](evidence/spatial-risk.png)
+
+| 排列或模型 | 复测孔数 | 超 12 孔的概率或样本率 | 每批平均板数 |
+|---|---|---:|---:|
+| 相邻三件，按原序 | 32 批需 6 孔，16 批需 12 孔 | 0/48 = 0% | 2.00000 |
+| 等距三件，按原序 | 48 批均需 18 孔 | 48/48 = 100% | 3.00000 |
+| 每批固定三件，均匀重排 | 全部 C(48,3) 种位置组合 | 69.93525% | 2.69935 |
+| 每件独立，p=3/48 | 每批缺陷件数可以变化 | 50.13667% | 2.53420 |
+
+在固定三件的重排中，超限要求三件落在三个不同组，恰有 C(8,3)×6³ 种排列。两组记录具有相同缺陷数，因而重排基线完全一致。保留原序再计算才能看到相邻缺陷与等距缺陷导致的风险差异。普通生产样本的 0 次超限和全数超限只描述输入的批次。单靠有限记录无法保证下一批的风险。
+
+```sh
+python -B examples/make_spatial.py > examples/spatial.csv
+python -B plates.py examples/spatial.json --batches examples/spatial.csv --output report.json
+python -B plates.py report.json --output reopened.json
+cmp report.json reopened.json
+```
+
+自备 CSV 可用 `defect_bits` 列（正好 N 个 0/1）或 `defect_mask_hex` 列（正好 ⌈N/4⌉ 个十六进制字符，左侧补零）。最高有效位代表排在首位的元件。可增加 `series` 列区分产线或批次系列，其余注释列忽略。每行是一批，各行等权；重复的位串按其出现次数计入。空表、长度不符、无效字符会报告错误，已有输出保留。例中 `overflow_limit` 为 50%，只有相邻系列的原序样本符合这个比例。工具先显示设定 p 的独立模型结果，再分别给出每系列原序与重排的超限率、平均板数和候选筛选结果。若样本率与设定 p 不同，终端会并列显示两者。[示例输入](examples/spatial.csv) · [命令输出](evidence/spatial-run.txt)
+
+重排保持每行的缺陷数 d，对 C(N,d) 种位置选择作精确计数。实现先计算在指定 j 个完整组及可选余组里放 d 个缺陷的位置数，再减去实际只占用更少完整组的方式，最后乘以从所有完整组中选择 j 组的方式数。余组占用与空置分别累加，单件余组免复测。各批次先各自归一化再等权合并，确保可重排方式较多的行没有额外权重。重排计算不需要随机种子。[组合计数源码](arrangements.py)
+
+格式 3 报告保留每个系列的全部原始掩码、各位置的缺陷计数，以及 `observed`（原序）和 `permuted`（保留每批缺陷数的均匀重排）两套完整负载、板数分布与候选决策。将报告本身交给 CLI 即可从内嵌的掩码重新计算，原 CSV 可以离线存放。复核 4,096 批模拟数据时，采用相同接口读入原始掩码，仍得到 k=4 超限 165 批、k=6 超限 547 批。[可重开的空间排列报告](evidence/spatial-results.json) · [模拟样本重放结果](evidence/paired-replay.txt)
 
 ## 结果与反例
 
@@ -65,10 +93,15 @@ python -B plates.py examples/agreement.json --output evidence/agreement.json
 python -B experiment.py
 python -B verify.py
 python -B plot_study.py
+python -B plates.py examples/spatial.json --batches examples/spatial.csv --output evidence/spatial-results.json
+python -B plot_arrangements.py
 ```
 
 - **V0，先检验排序。** 在 [预记判定](evidence/protocol.md) 写明两种预设情境与失败条件。独立脚本按等组二项分布展开，再与尾组条件展开相乘，留下 48 行数值。48 件组出现严格翻转，96 件组共同最优。此时尚未检验逐件位串、可靠导出或相关性。[独立闭式脚本](evidence/v0_probe.py) · [原始数值](evidence/v0.csv)
 - **V1，打通选组、导出与复核。** 实现逐组整数卷积和可选风险过滤，加入对照网格、混合批次、逐件模拟及分布图。六项测试通过。144 种小规模设置逐一穷举所有位串，复测分布每个取值与整数卷积完全一致。两个示例的 48 种组长与 V0 闭式在三个指标上精确相等。损坏 JSON 会保留已有输出，修正输入后重跑可重新读取完整报告。仍待现场确认实际缺陷相关性和夹具 OR 读数准确度。[验证源码](verify.py) · [运行记录](evidence/verification.txt)
+
+- **V2，修复极小风险的读数。** 方法评审以 N=512、p=0.000001、k=2、C=510 发现旧版摘要和终端均显示零，尽管零上限正确排除了该方案。实跑旧版保存了两种容量的对照，随后改用任意精度十进制表示并导出精确分子。相同输入的超限概率现为 1.157772687947173×10⁻¹⁴⁵⁹，终端以百分比报告 1.1577727×10⁻¹⁴⁵⁷%。当 C=512 时，超限概率精确为零，k=2 合格。七项测试通过。十进制摘要有显示精度，边界判定以精确分子／分母为准。[修复前](evidence/v1-tail-before.json) · [修复后](evidence/v2-tail-after.json) · [V2 验证](evidence/v2-verification.txt)
+- **V3，检验相同边际概率下的位置依赖。** 依据独立复现评审的排列反例加入掩码导入、保留缺陷数的精确重排、两种样本分布及独立模型对照。11 项验证通过，包括逐项枚举 N=1…9、所有组长和每个可能缺陷数、余组单件、不同缺陷数批次的等权混合、CSV 错误恢复，及导出后无原 CSV 重算、两个报告逐字节相同。V3 待独立复验；把样本频率外推至真实产线仍需要新的批次记录。[V3 验证](evidence/v3-verification.txt)
 
 ## 依据与署名
 
