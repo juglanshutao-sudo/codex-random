@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import itertools
+import io
 import json
 import subprocess
 import sys
@@ -10,6 +11,7 @@ from pathlib import Path
 
 from nfc import DATA, VERSION, StreamNFC, normalize, tables
 from splice import inspect
+from spill import SpillNFCWriter
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
@@ -24,6 +26,21 @@ def require(value, context):
         raise AssertionError(context)
 
 
+DISK = Counter()
+
+
+def disk_case(chunks, expected, context, limit=0):
+    sink = io.BytesIO()
+    with SpillNFCWriter(sink, limit) as writer:
+        for chunk in chunks:
+            writer.feed(chunk)
+            require(expected.startswith(sink.getvalue().decode()), ("disk unsafe prefix", context))
+        writer.finish()
+        require(sink.getvalue().decode() == expected, ("disk NFC", context))
+        DISK["cases"] += 1
+        DISK["spilled_segments"] += writer.runs.spills
+
+
 def stream_case(chunks, expected, context):
     stream = StreamNFC()
     prefix = ""
@@ -32,6 +49,7 @@ def stream_case(chunks, expected, context):
         require(expected.startswith(prefix), (context, "unsafe prefix", chunks, prefix, expected))
     result = prefix + stream.finish()
     require(result == expected, (context, chunks, result, expected))
+    disk_case(chunks, expected, context)
 
 
 def official():
@@ -55,6 +73,7 @@ def official():
             for col, text in enumerate(columns):
                 expected = columns[1 if col < 3 else 3]
                 require(normalize(text) == expected, (number, col, "batch"))
+                disk_case([text], expected, (number, col, "one chunk"))
                 batch_equalities += 1
                 for cut in range(len(text) + 1):
                     stream_case((text[:cut], text[cut:]), expected, (number, col + 1, cut))
@@ -78,6 +97,7 @@ def official():
             continue
         text = chr(cp)
         require(normalize(text) == text, ("part1 complement", hex(cp)))
+        disk_case([text], text, ("singleton", cp))
         identity["assigned" if cp in assigned else "other_scalar"] += 1
     return dict(row_count=sum(per_part.values()), parts=per_part, batch_equalities=batch_equalities,
                 single_cuts=single_cuts, part1_sources=len(part1), singleton_identity=identity)
@@ -162,6 +182,14 @@ def boundaries():
             require(report["first_difference"]["cross_chunk_events"], name)
         checks.append(name)
 
+    for name, chunks, expected_events in [
+        ("intra_only_reorder", ["A\u0316\u0334", "\u0301"], [1]),
+        ("true_cross_reorder", ["\u0301", "\u0323"], [0]),
+    ]:
+        d = inspect(chunks)
+        require(d["first_difference"]["cross_chunk_events"] == expected_events, name)
+        checks.append(name)
+
     size = 80_000
     stream = StreamNFC()
     require(stream.feed("B") == "", "starter")
@@ -197,10 +225,16 @@ def cli():
     for n in range(1, len(good.encode()) + 1):
         result = call(["normalize", "--read-size", str(n)], good.encode())
         require(result.returncode == 0 and result.stdout == ("Á\r\n각𐀀\ufeff").encode(), ("byte cuts", n))
+        spilled = call(["normalize", "--spill-after", "0", "--read-size", str(n)], good.encode())
+        require(spilled.returncode == 0 and result.stdout == spilled.stdout, ("disk byte cuts", n))
     lines = call(["inspect", "--lines"], "A\r\n\n\u0301\n".encode())
     d = json.loads(lines.stdout)
     require(d["nfc"] == "Á" and [s["input"] for s in d["steps"]] == ["A", "", "\u0301"], "line decoder")
+    maximum = call(["normalize", "--read-size", str(sys.maxsize)], good.encode())
+    require(maximum.returncode == 0 and maximum.stdout == "Á\r\n각𐀀\ufeff".encode(), "maximum size")
     invalid = [
+        (["normalize", "--spill-after", "-1"], b"x"),
+        (["normalize", "--read-size", str(1 << 100)], b"A"),
         (["normalize"], b"\xf0\x9f"), (["normalize"], b"\xc0\x80"),
         (["normalize", "--read-size", "0"], b"x"), (["inspect"], b"[true]"),
         (["inspect"], b'["\\ud800"]'), (["inspect"], b"[[1114112]]"), (["inspect"], b"[[true]]"),
@@ -208,9 +242,9 @@ def cli():
     ]
     for args, data in invalid:
         result = call(args, data)
-        require(result.returncode == 2 and result.stderr.startswith(b"splice: "), (args, data))
+        require(result.returncode == 2 and result.stderr.startswith(b"splice: ") and b"Traceback" not in result.stderr, (args, data))
     example = call(["inspect", str(HERE/"examples/seams.json")], b"")
-    require(example.stdout == (HERE/"evidence/demo.json").read_bytes() and example.returncode == 0, "demo reproduction")
+    require(example.stdout == (HERE/"evidence/demo-v3.json").read_bytes() and example.returncode == 0, "demo reproduction")
     return dict(utf8_read_sizes=len(good.encode()), invalid_cases=len(invalid), lines=True, demo_exact=True)
 
 
@@ -219,7 +253,7 @@ def main():
         with gzip.open(DATA / f"{name}.txt.gz", "rb") as f:
             require(hashlib.file_digest(f, "sha256").hexdigest() == expected, name)
     print(json.dumps(dict(version=VERSION, hashes=HASHES, official=official(), short=exhaustive(),
-                          boundary=boundaries(), cli=cli()), ensure_ascii=False, indent=2))
+                          boundary=boundaries(), cli=cli(), disk_backend=DISK), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

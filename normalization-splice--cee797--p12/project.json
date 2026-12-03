@@ -2,14 +2,14 @@
   "title": "跨块合字",
   "category": "G",
   "core_mechanism": "按固定 UCD 版本递归典范分解、按 combining class 稳定重排、执行受阻合成和 Hangul 算法。在能证明的安全边界前提交；保留仍可能与后续块重排或合成的尾段，末尾 flush。确定性字节输出需要跨块保留状态。",
-  "status": "待独立评审",
+  "status": "待独立复验",
   "project_id": "20261202-cee797083aff-P12",
   "batch_id": "20261202-cee797083aff",
-  "version": "V1",
+  "version": "V3",
   "owner": "/root/p12",
   "path": "normalization-splice--cee797--p12",
   "run": "python3 -B splice.py inspect examples/seams.json",
-  "demo": "evidence/demo.json",
+  "demo": "evidence/demo-v3.json",
   "keywords": [
     "Unicode 17.0.0",
     "NFC",
@@ -17,6 +17,8 @@
     "流式文本索引",
     "combining class",
     "Hangul",
-    "NormalizationTest"
+    "NormalizationTest",
+    "来源追踪",
+    "磁盘辅助长尾"
   ]
 }

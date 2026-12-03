@@ -1,0 +1,90 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "limit": 256,
+  "failure_paths": [
+    "partial output writes completed",
+    "downstream failure closed bucket descriptors",
+    "early exit closed bucket descriptors",
+    "unavailable temp directory closed writer"
+  ],
+  "cli": {
+    "input_bytes": 524299,
+    "read_size": 17,
+    "output_bytes": 524293,
+    "output_sha256": "a21f753a4acbb06d149b8cf11b70d5fbf70fe32750ae0da4be52032ed35afc66",
+    "invalid_exit_code": 2,
+    "invalid_emitted_bytes": 0
+  },
+  "rows": [
+    {
+      "backend": "memory",
+      "marks": 16384,
+      "chunk_marks": 512,
+      "python_peak_bytes": 2594850,
+      "wall_with_tracemalloc_s": 0.10576377699999284,
+      "expected_sha256": "35998a7b889752bd305eafb5e2af35dd3c50f31071b76a9b81883e667a2ae2d7",
+      "output_sha256": "35998a7b889752bd305eafb5e2af35dd3c50f31071b76a9b81883e667a2ae2d7",
+      "peak_pending": 16385
+    },
+    {
+      "backend": "spill",
+      "marks": 16384,
+      "chunk_marks": 512,
+      "python_peak_bytes": 111104,
+      "wall_with_tracemalloc_s": 0.11441392199981237,
+      "expected_sha256": "35998a7b889752bd305eafb5e2af35dd3c50f31071b76a9b81883e667a2ae2d7",
+      "output_sha256": "35998a7b889752bd305eafb5e2af35dd3c50f31071b76a9b81883e667a2ae2d7",
+      "peak_ram_marks": 256,
+      "spilled_segments": 1,
+      "scratch_payload_bytes": 65536,
+      "peak_pending": 16385
+    },
+    {
+      "backend": "memory",
+      "marks": 65536,
+      "chunk_marks": 512,
+      "python_peak_bytes": 10393834,
+      "wall_with_tracemalloc_s": 0.4693238359998304,
+      "expected_sha256": "d63d17ea6394a497f865bebb30165d1c208baa98cf3d2515d515e07eb61012a6",
+      "output_sha256": "d63d17ea6394a497f865bebb30165d1c208baa98cf3d2515d515e07eb61012a6",
+      "peak_pending": 65537
+    },
+    {
+      "backend": "spill",
+      "marks": 65536,
+      "chunk_marks": 512,
+      "python_peak_bytes": 113218,
+      "wall_with_tracemalloc_s": 0.45699780099994314,
+      "expected_sha256": "d63d17ea6394a497f865bebb30165d1c208baa98cf3d2515d515e07eb61012a6",
+      "output_sha256": "d63d17ea6394a497f865bebb30165d1c208baa98cf3d2515d515e07eb61012a6",
+      "peak_ram_marks": 256,
+      "spilled_segments": 1,
+      "scratch_payload_bytes": 262144,
+      "peak_pending": 65537
+    },
+    {
+      "backend": "memory",
+      "marks": 262144,
+      "chunk_marks": 512,
+      "python_peak_bytes": 41635042,
+      "wall_with_tracemalloc_s": 2.0110757229999763,
+      "expected_sha256": "a42f23ecf18405dab25b9aeedb37f1bd9ba42d541112fe11b69d6964f9d56521",
+      "output_sha256": "a42f23ecf18405dab25b9aeedb37f1bd9ba42d541112fe11b69d6964f9d56521",
+      "peak_pending": 262145
+    },
+    {
+      "backend": "spill",
+      "marks": 262144,
+      "chunk_marks": 512,
+      "python_peak_bytes": 113226,
+      "wall_with_tracemalloc_s": 1.9745621330000631,
+      "expected_sha256": "a42f23ecf18405dab25b9aeedb37f1bd9ba42d541112fe11b69d6964f9d56521",
+      "output_sha256": "a42f23ecf18405dab25b9aeedb37f1bd9ba42d541112fe11b69d6964f9d56521",
+      "peak_ram_marks": 256,
+      "spilled_segments": 1,
+      "scratch_payload_bytes": 1048576,
+      "peak_pending": 262145
+    }
+  ]
+}
