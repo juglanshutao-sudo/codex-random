@@ -7,6 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from contour import ranked
 from cycles import cycles
 from phrase import event, note_name, pitch, replay
 from sound import audio, midi
@@ -42,6 +43,7 @@ def options():
     sub = parser.add_subparsers(dest="action", required=True)
     for cmd, desc in [
         ("pairs", "list pair cycles and candidate anchors"),
+        ("suggest", "rank single trades by melodic travel in semitones"),
         ("show", "read the parts and pitches at a revision"),
         ("trade", "switch the orbit containing one symbol"),
         ("history", "print every changed beat, symbol and pitch"),
@@ -49,9 +51,13 @@ def options():
         ("render", "export MIDI or PCM, with optional solo and A/B audio")]:
         arg = sub.add_parser(cmd, help=desc)
         arg.add_argument("source", type=Path, help="source score JSON")
-        if cmd == "pairs":
+        if cmd == "suggest":
+            arg.add_argument("--goal", choices=("smooth", "angular"), default="smooth")
+            arg.add_argument("--loop", action="store_true", help="include last-to-first intervals")
+            arg.add_argument("--top", type=int, default=5, help="number of candidates to print")
+        if cmd in ("pairs", "suggest"):
             arg.add_argument("--pair", type=int, nargs=2, metavar=("VOICE", "VOICE"))
-        if cmd in ("show", "pairs", "render"):
+        if cmd in ("show", "pairs", "suggest", "render"):
             arg.add_argument("--at", type=int, help="revision number (0 = original)")
         if cmd == "trade":
             arg.add_argument("first", type=int)
@@ -79,6 +85,16 @@ def main():
         for i, row in enumerate(grid, 1):
             notes = [note_name(pitch(score, i, sym)) for sym in row]
             print(f"{i} {score['voices'][i-1]['name']:<16}  {' '.join(row):<22}  {' '.join(notes)}")
+    elif args.action == "suggest":
+        if args.top < 1:
+            raise ValueError("--top must be positive")
+        cost, choices = ranked(grid, score["palette"], args.pair, args.loop, args.goal == "angular")
+        mode = "looped" if args.loop else "open"
+        print(f"revision {revision} · {mode} phrase · {cost} semitones total · {len(choices)} trades")
+        if not choices:
+            print("No proper orbit in this selection.")
+        for delta, a, b, anchor, beats in choices[:args.top]:
+            print(f"  {cost + delta:>4} ({delta:+d})  trade {a} {b} {anchor}   beats {','.join(map(str, beats))}")
     elif args.action == "pairs":
         pairs = [args.pair] if args.pair else [(a, b) for a in range(1, n+1) for b in range(a+1, n+1)]
         for a, b in pairs:
