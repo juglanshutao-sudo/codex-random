@@ -69,8 +69,13 @@
       try {a.currentTime=position;} catch(err){fail("这个位置暂时无法读取");return;}
       if(play){notice("播放中");start(mode,v);} else notice("已暂停");
     }
-    if(a.readyState>=1)ready();
-    else if(a.error){fail("当前声部未能载入，请检查 audio 文件夹");}
+    if(a.error && play){
+      notice("重新载入中");
+      a.addEventListener("loadedmetadata",ready,{once:true});
+      a.load();
+    }
+    else if(a.error){fail("当前声部未能载入，请检查 audio 文件夹，再点播放");}
+    else if(a.readyState>=1)ready();
     else {notice("载入中");a.addEventListener("loadedmetadata",ready,{once:true});}
     display();
   }
