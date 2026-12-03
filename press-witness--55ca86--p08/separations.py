@@ -78,7 +78,7 @@ def render(source, page, folder, dpi):
         with Image.open(folder.parent/plate["file"]) as im:
             thumb=ImageOps.contain(im,(178,108))
             sheet.paste(thumb,(x+(178-thumb.width)//2,y))
-        label=plate["ink"].encode("ascii","backslashreplace").decode()
+        label="".join(ch if ch.isprintable() else repr(ch)[1:-1] for ch in plate["ink"])
         draw.text((x,y+110),label[:28],fill="#242623")
         draw.text((x,y+126),str(plate["marked_pixels"])+" marked pixels",fill="#454840")
     sheet.save(folder/"proof.png")

@@ -17,3 +17,11 @@ V1 仍把图像色空间、Pattern 绘制资源和注释外观留在未覆盖清
 评审从 V1 独立归档发现 Warm/Red、Café 被退件，Warning Red 被误列人工复查。evidence/v2/v1-probe.txt 用评审探针重放了原问题。V2 对设备文件名只做一次百分号解码，将所得原始字节按严格 UTF-8 与 PDF 中的墨名对照。原生文件路径保持设备输出，JSON 增记色名字节十六进制。无法解码的设备名走未知分支。识别设备的标准分色声明行后，再检查其余日志中的诊断。
 
 tools/verify_names.py 新增八次实际导出，逐例重开 TIFF、JSON 和 CSV。包含同页同时使用 Warm/Red 与字面 Warm%2FRed，分别匹配两个原始 TIFF，均为 3,888 有墨像素。正常 Warning Red 声明通过，另附真实日志摘录核对与独立 warning 行回归。tools/verify.py 和原评审 probe.py 在 V2 重放。证据见 evidence/v2。V1 的未嵌入字体控制件仍由 font.program 准确退回；对本环境 renderer.log 的复查显示附加诊断来自 Fontconfig 缓存错误，字体替代本身未获该日志证实。
+
+## V3 · 追踪已实际调用的图像与图案
+
+V1/V2 将 OpenPrinting 页的两幅图片与一处渐变笼统列为未知。V3 沿实际 Do、SCN/scn、sh 运算追踪图像 XObject、着色平铺图案和轴向/径向渐变，并记录嵌套 Form 与透明组的作用域。paint-sources.csv 可直接定位每个对象、源色空间、图像尺寸、位深、色源信息或缺证原因。
+
+独立运行 pdfimages -list 确认真实原件的 8 0 R（360×360、Gray、1 位）及 25 0 R（384×448、RGB、8 位）；7 0 R 的轴向渐变使用 DeviceRGB。重新渲染并打开全部原始 TIFF，四张过程版的像素数与 V1 独审一致。此单 V3 的有界色源清单通过，其他四项失败保留。
+
+新增 2×2 专色图像与平铺/渐变嵌套控制页。Image/Ruby 的四个样本位置为 0、255、127、0，Shade Violet 每个渐变周期的三个采样为 239、124、9；其余版在同处均为 255。移出允许清单的 Image/Ruby 同时触发静态与渲染退件。加入真实图像蒙版则保留可定位的 unknown。命令与原始证据见 tools/verify_paint.py、evidence/v3/paint.txt 和 demo/v3。单版 TIFF 与源对象未作逐像素归因。内联图像、复杂蒙版与渐变函数内部仍需另作检查。本阶段独立复验待主写者安排。

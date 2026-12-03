@@ -4,6 +4,7 @@ import math
 import xml.etree.ElementTree as ET
 
 import pikepdf as p
+from paint_evidence import color_space
 
 PROCESS = {"Cyan", "Magenta", "Yellow", "Black"}
 SPECIAL = PROCESS | {"All", "None"}
@@ -17,8 +18,8 @@ RULES = {
     "box.bounds": "MediaBox contains CropBox, which contains effective BleedBox and TrimBox",
     "job.trim": "Rotated, UserUnit-scaled effective trim dimensions agree with the work order",
     "font.program": "Named font resources in inspected scopes have nonempty embedded programs",
-    "content.coverage": "Page and invoked Form resources inspected; complex or unresolved scopes flagged",
-    "ink.declared": "Named Separation/DeviceN resources on the page and invoked Forms fall within the shop allowlist",
+    "content.coverage": "Identify reachable page/Form paint resources, image spaces, colored tiling patterns and axial/radial shading spaces; gaps listed",
+    "ink.declared": "Named Separation/DeviceN resources and colorants of inspected images/shadings fall within the shop allowlist",
     "ink.rendered": "Selected page produced identifiable process plates; all rendered spot plates with nonwhite pixels are allowed",
 }
 
@@ -139,15 +140,39 @@ def names_for(space):
     return []
 
 def resources(page, number, job, checks):
-    declared, selected, gaps = {}, [], []
+    declared, selected, gaps, paint = {}, [], [], []
     num_fonts = 0
     allowed = set(job["allowed_spots"])
+    def add_source(kind, owner, path, space, scope, **detail):
+        description, inks, missing = color_space(space,scope)
+        item=dict(kind=kind, object=ref(owner), context=path, color_space=description, **detail)
+        paint.append(item)
+        for ink in inks:
+            if ink not in SPECIAL:
+                declared.setdefault(ink,[]).append(dict(resource="/ColorSpace",object=ref(owner),context=path,kind=kind))
+        gaps.extend(path+": "+why for why in missing)
+
+    def shading_source(shade, owner, path, scope):
+        if shade is None:
+            gaps.append(path+": missing shading")
+            return
+        stype=shade.get("/ShadingType")
+        if stype not in (2,3):
+            gaps.append(path+": unsupported shading type "+str(stype))
+        source=shade if ref(shade)!="direct" else owner
+        add_source("shading",source,path,shade.get("/ColorSpace"),scope,shading_type=stype,
+                   shading_object=ref(shade,"direct in "+ref(owner)),
+                   coordinates=[float(v) for v in shade.get("/Coords",[])])
+
     def walk(node, scope, path, ancestry):
         nonlocal num_fonts
         obj = ref(node)
         if obj in ancestry or len(ancestry)>=64:
             gaps.append(path+": recursive or excessively deep form")
             return
+        group=node.get("/Group",{})
+        if group.get("/CS") is not None:
+            add_source("transparency-group",node,path+"/Group",group.get("/CS"),scope)
         colors = scope.get("/ColorSpace",{})
         for key, space in colors.items():
             for ink in names_for(space):
@@ -164,9 +189,25 @@ def resources(page, number, job, checks):
                 for ink in names_for(colors.get(key)):
                     selected.append(dict(ink=ink,operator=op,resource=key,object=obj,context=path))
             if op in {"scn","SCN"} and args and isinstance(args[-1],p.Name):
-                gaps.append(path+": pattern "+str(args[-1]))
-            if op in {"sh","INLINE IMAGE"}:
-                gaps.append(path+": "+op)
+                key=str(args[-1])
+                pattern=scope.get("/Pattern",{}).get(key)
+                place=path+key
+                if pattern is None:
+                    gaps.append(place+": unresolved pattern")
+                elif pattern.get("/PatternType")==2:
+                    if pattern.get("/ExtGState",{}).get("/SMask") is not None:
+                        gaps.append(place+": shading pattern opacity mask")
+                    shading_source(pattern.get("/Shading"),pattern,place+"/Shading",scope)
+                elif pattern.get("/PatternType")==1 and pattern.get("/PaintType")==1:
+                    paint.append(dict(kind="colored-tiling-pattern",object=ref(pattern),context=place))
+                    walk(pattern,pattern.get("/Resources",{}),place,ancestry|{obj})
+                else:
+                    gaps.append(place+": uncolored or unsupported pattern")
+            if op=="sh" and args:
+                key=str(args[-1])
+                shading_source(scope.get("/Shading",{}).get(key),node,path+key,scope)
+            if op=="INLINE IMAGE":
+                gaps.append(path+": inline image")
             if op=="Tf" and args and str(args[0]) not in scope.get("/Font",{}):
                 gaps.append(path+": unresolved font "+str(args[0]))
             if op=="gs" and args:
@@ -184,7 +225,15 @@ def resources(page, number, job, checks):
             elif str(child.get("/Subtype"))=="/Form":
                 walk(child,child.get("/Resources",scope),path+"/"+name[1:],ancestry|{obj})
             elif str(child.get("/Subtype"))=="/Image":
-                gaps.append(path+": image color space/mask "+name)
+                place=path+name
+                if child.get("/ImageMask",False):
+                    gaps.append(place+": stencil uses current graphics color")
+                    continue
+                add_source("image",child,place,child.get("/ColorSpace"),scope,
+                           width=child.get("/Width"),height=child.get("/Height"),
+                           bits_per_component=child.get("/BitsPerComponent"))
+                if any(key in child for key in ("/Mask","/SMask","/SMaskInData","/Alternates")):
+                    gaps.append(place+": image mask or alternate image requires inspection")
             else:
                 gaps.append(path+": unsupported XObject "+name)
     scope, owner = ancestor(page,"/Resources")
@@ -194,7 +243,7 @@ def resources(page, number, job, checks):
     if not num_fonts:
         checks.append(result("font.program",None if gaps else True,number,ref(page),resources=0))
     checks.append(result("content.coverage",None if gaps else True,number,ref(page),
-                         resource_owner=ref(owner),uninspected=sorted(set(gaps))))
+                         resource_owner=ref(owner),paint_sources=paint,uninspected=sorted(set(gaps))))
     unexpected = sorted(set(declared)-allowed)
     checks.append(result("ink.declared",not unexpected,number,ref(page),declared=declared,
                          selected=selected,unexpected=unexpected,allowed=sorted(allowed)))

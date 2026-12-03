@@ -55,7 +55,7 @@ def run_checks(tmp):
     assert geo["rotation"]==90 and geo["user_unit"]==2
     real,out=invoke("openprinting",REAL/"a4-portrait-vector-color.pdf",REAL/"job.json",rc=1)
     assert rules(real,"fail")=={"pdfx.xmp","intent.cmyk","box.trim","box.bleed"}
-    assert rules(real,"unknown")=={"content.coverage"} and real["input"]["pages"]==1
+    assert rules(real,"unknown")==set() and real["input"]["pages"]==1
     assert sum(c["rule"]=="font.program" and c["state"]=="pass" for c in real["checks"])==4
     plates=list(csv.DictReader((out/"inks.csv").open()))
     assert len(plates)==4 and all(int(row["marked_pixels"])>0 for row in plates)

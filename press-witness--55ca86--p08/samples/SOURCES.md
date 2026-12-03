@@ -13,3 +13,5 @@
 ## 外部参照
 
 GWG 测试套件的 ReadMes 限制商业使用。本发行保留对照方法和网址。源码、工作单和自绘控制标记采用本项目根目录 Apache-2.0 LICENSE。[GWG 测试与说明](https://gwg.org/resources/ghent-pdf-output-suite/)
+
+V3 的 samples/paint/image-pattern.pdf 与 masked.pdf 由 tools/paint_control.py 创建。2×2 灰阶样本、轴向渐变、平铺图案和验证用蒙版均为项目原创，复用同一份已署名的 FOGRA39L ICC。

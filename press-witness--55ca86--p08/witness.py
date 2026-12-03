@@ -11,13 +11,13 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "2.0"
+VERSION = "3.0"
 LIMITS = [
     "Shop intake subset only. Full ISO 15930-7 conformance and press matching require independent checks.",
     "Checks raw PDF page rectangles and job dimensions. Marks and design coverage in bleed are outside scope.",
     "Font check reads referenced program streams, without glyph, subset or shaping validation.",
     "ICC check covers header and condition identifier. Transform tables, press suitability and ICC authenticity require further validation.",
-    "Static ink inventory is scoped to page and invoked Form resources. Selection operators alone do not prove paint.",
+    "Static ink evidence includes page/invoked Form resources, image color spaces, colored tiling patterns and axial/radial shading color spaces. It describes source identity, not per-object device plate coverage. Image samples, shading functions, masks and blending are not simulated.",
     "Renderer plate names and nonwhite pixels describe this tiffsep configuration. Unrendered pages have unknown actual ink.",
 ]
 def load_job(path):
@@ -62,6 +62,22 @@ def save(folder,report,rows):
         writer=csv.DictWriter(file,fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
+    fields=["page","context","object","kind","family","color_space","detail"]
+    with (folder/"paint-sources.csv").open("w",newline="") as file:
+        writer=csv.DictWriter(file,fieldnames=fields)
+        writer.writeheader()
+        for check in report["checks"]:
+            if check["rule"]!="content.coverage":
+                continue
+            evidence=check["evidence"]
+            for source in evidence.get("paint_sources",[]):
+                space=source.get("color_space",{})
+                detail={k:v for k,v in source.items() if k not in {"context","object","kind","color_space"}}
+                writer.writerow(dict(page=check["page"],context=source["context"],object=source["object"],
+                                     kind=source["kind"],family=space.get("family",""),color_space=json.dumps(space,ensure_ascii=False),
+                                     detail=json.dumps(detail,ensure_ascii=False)))
+            for gap in evidence.get("uninspected",[]) or ([evidence["reason"]] if "reason" in evidence else []):
+                writer.writerow(dict(page=check["page"],object=check["object"],kind="uninspected",detail=gap))
     lines=[f"PRESS WITNESS {VERSION}  |  {report['input']['name']}",
            f"SUBSET INTAKE  {report['disposition']}   {dict(report['counts'])}",
            "Full ISO 15930-7 conformance requires separate validation.",""]
@@ -70,7 +86,7 @@ def save(folder,report,rows):
         lines.append(f"{check['state']:7} {scope:10} {check['object']:12} {check['rule']}")
         if check["state"]!="pass":
             lines.append("        "+json.dumps(check["evidence"],ensure_ascii=False))
-    lines.extend(["","JSON contains coordinates, object references, ICC digest and ink evidence. CSV lists allowed, declared and rendered inks."])
+    lines.extend(["","JSON contains coordinates, object references, ICC digest and ink evidence. inks.csv lists allowed, declared and rendered inks. paint-sources.csv traces image and pattern color-space evidence."])
     (folder/"handoff.txt").write_text("\n".join(lines)+"\n")
 
 def main():
