@@ -73,3 +73,5 @@ python tools/probe.py
 ```
 
 [阶段记录](evidence/stages.md) · [单元及流程测试](evidence/test-run.txt) · [V0 数值对照](evidence/v0-probe.txt)。[独立产品评审](reviews/product.md) · [评审回归和有序配对验证](evidence/v3-tests.txt)。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

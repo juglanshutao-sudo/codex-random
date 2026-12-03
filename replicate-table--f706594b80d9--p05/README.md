@@ -89,3 +89,5 @@ python3 tools/contrast_probe.py
 ```
 
 测试覆盖官方数值、非均匀分子和分母、负副本权重、零分母、覆盖错误、缺列、ZIP 选择、占比差边界及三个完整样例的逐字节重放。独立探针以逐列求和从公开样本重建州级校验值。[官方原始行摘录](examples/data/official.csv) · [探针原始输出](evidence/v0.json)
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

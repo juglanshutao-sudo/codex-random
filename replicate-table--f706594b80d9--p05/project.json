@@ -5,8 +5,18 @@
   "category": "C",
   "core_mechanism": "Stream full and 80 successive difference replicate numerator/denominator pairs per person domain; recompute percentages and paired percentage-point contrasts on matching replicate weights.",
   "version": "V3",
-  "status": "awaiting_final_independent_review",
+  "status": "已通过独立复验",
   "run": "python3 replicate_table.py examples/data/dc_person.csv.gz --definition examples/dc_contrasts.json --report contrasts",
   "demo": "examples/dc_contrast_result/contrasts.csv",
-  "review": "reviews/product.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "94873e8a06991512aa8d0978950d08de27a9fe32",
+  "independent_review": {
+    "frozen_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      {
+        "reviewer": "/root/data_review",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
 }

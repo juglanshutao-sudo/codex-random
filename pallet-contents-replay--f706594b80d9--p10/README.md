@@ -66,3 +66,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 [研究依据与样本来源](evidence/references.md) · [阶段记录](evidence/stages.md) · [V0 原始探针](evidence/v0.txt) · [V1 测试结果](evidence/v1-tests.txt) · [官方原文件实跑结果](evidence/official-9.6.3-result.json)。[V1 独立评审](reviews/product.md) · [V2 修复验证](evidence/v2-tests.txt) · [V3 验证](evidence/v3-tests.txt) · [官方收货示例双截点报告](evidence/v3-official-9.6.3.json)。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

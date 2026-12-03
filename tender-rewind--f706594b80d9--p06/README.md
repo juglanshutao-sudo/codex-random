@@ -64,3 +64,5 @@ python tools/verify_diff.py
 ```
 
 [来源、授权和同类项目对照](evidence/research.md) · [45 个文件及原始下载的哈希](evidence/sources.json) · [阶段记录与重跑结果](evidence/stages.md) · [V1 自动验证](evidence/v1-results.txt) · [V2 缺陷修正验证](evidence/v2-results.txt) · [V3 两日期验证](evidence/v3-results.txt) · [独立产品评审](reviews/product.md)
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

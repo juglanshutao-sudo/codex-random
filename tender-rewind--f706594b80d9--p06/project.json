@@ -5,8 +5,18 @@
   "category": "C",
   "core_mechanism": "Time-ordered OCDS 1.1.5 core release replay with schema-directed identifier and whole-list merging and stable field provenance",
   "version": "V3",
-  "status": "ready_for_independent_reverification",
+  "status": "已通过独立复验",
   "run": "python rewind.py diff examples/zambia/*.json --ocid ocds-23g63a01-200502 --from 2018-12-31 --to 2019-01-21 --path /awards --format markdown",
   "demo": "examples/output/zambia-diff.md",
-  "review": "reviews/product.md"
+  "review": "reviews/README.md",
+  "validated_source_commit": "987bff9cde08ef3fd38d51d8d3b8ad11598d202b",
+  "independent_review": {
+    "frozen_commit": "06913d1cc43da35828d44ce2e0a2ff973739f9a0",
+    "reviewers": [
+      {
+        "reviewer": "/root/data_review",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
 }
