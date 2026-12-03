@@ -17,8 +17,25 @@
     "种子排名"
   ],
   "version": "3.0",
-  "status": "V3-awaiting-independent-retest",
+  "status": "已通过独立终审",
   "run": "python3 poule.py demo",
   "demo": "evidence/v3/world-cup/report.txt",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "poule-proof--28a1--p11",
+  "validated_commit": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "USA Fencing 2025-03-03 的全国赛指南描述家长实际在每轮结束时逐格与裁判记分表比对，说明小组人数不同时相同胜场对应不同胜率。",
+    "sources": "BRIEF.json"
+  }
 }
