@@ -1,0 +1,7 @@
+{
+  "alphabet": {"seed": 0, "branch": 2},
+  "left": {"states": ["tree", "ghost"], "final": ["tree"],
+    "rules": [["seed", [], "tree"], ["branch", ["tree", "tree"], "tree"], ["branch", ["ghost", "ghost"], "ghost"]]},
+  "right": {"states": ["live"], "final": ["live"],
+    "rules": [["seed", [], "live"], ["branch", ["live", "live"], "live"]]}
+}

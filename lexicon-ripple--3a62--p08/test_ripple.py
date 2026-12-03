@@ -1,6 +1,9 @@
 import contextlib
+import csv
 import io
 import json
+import hashlib
+import os
 import shutil
 import tempfile
 import unittest
@@ -117,6 +120,113 @@ class RippleTests(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main([str(self.a),str(self.b),'-o',str(p)]),2)
         self.assertEqual(p.read_bytes(),original)
+
+
+    def test_each_declared_input_in_both_snapshots_is_protected(self):
+        for metadata in (self.a, self.b):
+            data = json.loads(metadata.read_text())
+            data['tables'].append({'url':'notes%20sheet.tsv', 'tableSchema':{'columns':[{'name':'Note'}]}})
+            data['dc:source'] = 'references.bib'
+            metadata.write_text(json.dumps(data))
+            for name in ('notes sheet.tsv', 'references.bib'):
+                (metadata.parent / name).write_text('Note\ncurator original\n')
+        targets = [source for directory in (self.a.parent,self.b.parent) for source in directory.iterdir()]
+        symlink = self.base / 'note-link'
+        symlink.symlink_to(self.b.parent / 'notes sheet.tsv')
+        hardlink = self.base / 'bib-alias'
+        os.link(self.a.parent / 'references.bib', hardlink)
+        sources = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
+        for target in [*targets, symlink, hardlink]:
+            with self.subTest(target=target):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(main([str(self.a),str(self.b),'-o',str(target)]), 2)
+                self.assertIn('output would overwrite input', err.getvalue())
+        self.assertEqual(sources, {p:hashlib.sha256(p.read_bytes()).hexdigest() for p in targets})
+        self.assertTrue(symlink.is_symlink())
+        self.assertTrue(hardlink.samefile(self.a.parent / 'references.bib'))
+
+    def test_declared_missing_input_and_replaceable_report(self):
+        data = json.loads(self.b.read_text())
+        data['tables'].append({'url':'notes.tsv', 'tableSchema':'notes-schema.json'})
+        self.b.write_text(json.dumps(data))
+        for name in ('notes.tsv', 'notes-schema.json'):
+            out = self.b.parent / name
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main([str(self.a),str(self.b),'-o',str(out)]), 2)
+            self.assertFalse(out.exists())
+        report = self.b.parent / 'existing-report.json'
+        report.write_text('old report')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main([str(self.a),str(self.b),'-o',str(report)]), 0)
+        self.assertEqual(json.loads(report.read_text())['summary'], self.compare()['summary'])
+
+    def test_output_failure_leaves_no_staged_file(self):
+        directory = self.base / 'cannot-be-a-report'
+        directory.mkdir()
+        original = set(self.base.iterdir())
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main([str(self.a),str(self.b),'-o',str(directory)]), 2)
+        self.assertEqual(set(self.base.iterdir()), original)
+
+
+    def test_local_change_with_identical_external_identity(self):
+        shutil.copytree(self.a.parent, self.b.parent, dirs_exist_ok=True)
+        p = self.b.parent / 'records.tsv'
+        p.write_text(p.read_text().replace('F1\t01\t10', 'F1\t01\t20'))
+        r = self.compare()
+        self.assertEqual([r['mappings'],r['cells']], [[],[]])
+        self.assertEqual([f['id'] for f in r['forms']], ['F1'])
+        f = r['forms'][0]
+        self.assertEqual(f['disposition'], 'same_external_cell')
+        self.assertEqual(f['causes'], ['concept.references_changed'])
+        for side, local_id, line in [('before','P',2),('after','Q',3)]:
+            self.assertEqual(f[side]['cell'], ['demo1234', '1'])
+            row = f[side]['parent_rows']['concept'][0]
+            self.assertEqual((row['id'],row['ids'],row['resource'],row['line']),
+                             (local_id,['1'],'prompts.tsv',line))
+        merged = next(c for c in r['merged_cells'] if c['concepticon_id']=='1')
+        self.assertEqual(sum(g['forms'] for g in merged['before']), sum(g['forms'] for g in merged['after']))
+        self.assertNotEqual(merged['before'],merged['after'])
+
+    def test_every_trace_resolves_to_reported_source_lines(self):
+        report = self.compare()
+        dispositions = {f['id']: f['disposition'] for f in report['forms']}
+        self.assertEqual(len(dispositions), len(report['forms']))
+        self.assertEqual({i:dispositions[i] for i in ('F0','F1','F3','F4','F5','F8','F10')},
+                         dict(F0='form_removed',F1='moved_external_cell',F3='became_resolved',
+                              F4='became_unresolved',F5='became_unresolved',
+                              F8='same_external_cell',F10='form_added'))
+        for form in report['forms']:
+            for side, metadata in [('before',self.a),('after',self.b)]:
+                src = form[side]
+                if src is None:
+                    continue
+                def row_at(loc):
+                    with (metadata.parent / loc['resource']).open(newline='') as source:
+                        return list(csv.DictReader(source,delimiter='\t'))[loc['line']-2]
+                token = row_at(src)
+                self.assertEqual(token['token'], form['id'])
+                for axis, local_col, external_col, source_col in [
+                    ('language','site','gl','place'), ('concept','prompt','registry','link' if side=='before' else 'elicit')]:
+                    for parent in src['parent_rows'][axis]:
+                        row = row_at(parent)
+                        self.assertEqual(row[local_col], parent['id'])
+                        self.assertEqual(row['code'], token[source_col])
+                        self.assertEqual(parent['join_key'], {'code':row['code']})
+                        self.assertEqual(src['foreign_keys'][axis], {source_col:token[source_col]})
+                        self.assertEqual(parent['mapping_column'], external_col)
+                        values = [] if row[external_col] == 'NA' else row[external_col].split('|')
+                        self.assertEqual(values,parent['ids'])
+
+    def test_unresolved_to_unresolved_preserves_all_evidence(self):
+        p = self.a.parent / 'prompts.tsv'
+        p.write_text(p.read_text().replace('T\t50\t5', 'T\t50\tNA'))
+        form = next(f for f in self.compare()['forms'] if f['id']=='F5')
+        self.assertEqual(form['disposition'],'unresolved_both')
+        self.assertEqual(form['before']['parent_rows']['concept'][0]['state'], 'unmapped')
+        self.assertEqual(form['after']['parent_rows']['concept'][0]['ids'], ['5','6'])
+        self.assertIsNone(form['after']['cell'])
 
 
 if __name__ == '__main__':

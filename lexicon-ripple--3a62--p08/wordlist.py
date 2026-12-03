@@ -39,6 +39,33 @@ def local_path(root, url):
     return resolved
 
 
+def declared_input_paths(metadata_path, meta):
+    """Collect local source paths even for tables outside the comparison."""
+    result = {metadata_path}
+
+    def remember(value):
+        for item in sequence(value):
+            if isinstance(item, dict):
+                item = item.get("@id")
+            if not isinstance(item, str) or not item:
+                continue
+            uri = urlsplit(item)
+            if uri.scheme not in ("", "file") or uri.netloc not in ("", "localhost") or not uri.path:
+                continue
+            result.add((metadata_path.parent / unquote(uri.path)).resolve())
+
+    for descriptor in [meta, *meta["tables"]]:
+        for key in ("url", "dc:source", "dialect", "tableSchema"):
+            remember(descriptor.get(key))
+        schema = descriptor.get("tableSchema", {})
+        if isinstance(schema, dict):
+            for fk in schema.get("foreignKeys", []):
+                reference = fk["reference"]
+                remember(reference.get("resource"))
+                remember(reference.get("schemaReference"))
+    return result
+
+
 @dataclass
 class Row:
     cells: dict
@@ -151,6 +178,7 @@ class Link:
         dest = target.check_names(ref["columnReference"], "reference")
         if len(dest) != len(self.source):
             raise AuditError(f"{forms.url}: foreign-key arity mismatch for #{prop}")
+        self.destination = dest
         self.index = {}
         for ident, row in target.rows.items():
             key = tuple(target.one(row, col) for col in dest)
@@ -195,19 +223,19 @@ class Snapshot:
             if len(match) != 1:
                 raise AuditError(f"{path.name}: expected exactly one {name}")
             self.tables[name] = Table(root, meta, match[0])
-        self.input_paths = {path, *(t.path for t in self.tables.values())}
+        self.input_paths = declared_input_paths(path, meta)
         self.maps, self.forms = {}, {}
         forms = self.tables["FormTable"]
         forms.column("form")
-        links = {}
+        self.links = {}
         for axis, (name, prop, mapping) in AXES.items():
             target = self.tables[name]
             col = target.properties.get(mapping)
             self.maps[axis] = {ident: target.values(row, col) if col else ()
                                for ident, row in target.rows.items()}
-            links[axis] = Link(root, forms, target, prop)
+            self.links[axis] = Link(root, forms, target, prop)
         for ident, row in forms.rows.items():
-            self.forms[ident] = {axis: link.resolve(forms, row) for axis, link in links.items()}
+            self.forms[ident] = {axis: link.resolve(forms, row) for axis, link in self.links.items()}
         self.provenance = dict(metadata=path.name, metadata_sha256=digest(path), title=meta.get("dc:title"),
                                license=meta.get("dc:license"), derived_from=meta.get("prov:wasDerivedFrom", []),
                                tables={k: dict(resource=t.url, sha256=digest(t.path), rows=len(t.rows))

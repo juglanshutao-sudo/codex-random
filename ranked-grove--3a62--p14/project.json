@@ -7,7 +7,10 @@
   "core_mechanism": "对同步积执行按高度/尺寸定义的最小见证搜索，明确隐式陷阱与不可生成状态并重放每个节点的状态",
   "main_user_action": "输入两台定阶自底向上树自动机，找出被恰好一方接受的最小见证树",
   "inputs_outputs": "定阶字母表、两台自动机→等价判定或可验证最小树、状态运行",
-  "title": "树语言分界线",
-  "status": "立项",
-  "version": "V0"
+  "title": "树语言分界线 · Ranked Grove",
+  "status": "awaiting independent review",
+  "version": "V1",
+  "demo": "examples/assignment.json",
+  "review": "REVIEW.md",
+  "run": "python3 grove.py compare examples/assignment.json"
 }

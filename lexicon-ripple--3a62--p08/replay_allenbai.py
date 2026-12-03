@@ -1,5 +1,6 @@
 """Verify the two historical Bai datasets and the committed audit extract."""
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -45,7 +46,23 @@ def verify(root, fetch):
     extract["affected_form_ids"] = [i["id"] for i in result["forms"]]
     if extract != expected:
         raise AuditError("computed evidence differs from evidence/allenbai.json")
+    # Reference rows in this CSV were read directly from the pinned files by ID.
+    trace_rows = []
+    for form in result["forms"]:
+        for side in ("before", "after"):
+            src = form[side]
+            language, = src["parent_rows"]["language"]
+            parameter, = src["parent_rows"]["concept"]
+            trace_rows.append([form["id"], side, str(src["line"]), language["id"], str(language["line"]),
+                               language["ids"][0], parameter["id"], str(parameter["line"]),
+                               parameter["ids"][0], form["disposition"]])
+    with (ROOT / "evidence/allenbai-traces.csv").open(newline="") as f:
+        reader = csv.reader(f)
+        next(reader)
+        if list(reader) != trace_rows:
+            raise AuditError("form or parent locators differ from the pinned trace evidence")
     print(json.dumps(result["summary"]))
+    print(f"Verified 8 input hashes and {len(trace_rows)} before/after form traces.", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -41,3 +41,23 @@ python -B evidence/v0.py /tmp/ripple-bai/17c0e3d64995713a702d65041663fa498f806a8
 - 实现只审查这三张表之间的归属。目录标识真实性、概念间历史合并关系、方言学同义性和其余 CLDF 表的合法性属于另外的整理步骤。复杂 CSVW 变换、虚拟列、远端表、无表头输入超出该读取配置。
 
 [检查设计](PROTOCOL.md) · [迭代记录](ITERATIONS.md)
+
+## 逐词形追溯与归并单元
+
+在完整 JSON 中，每个受影响的稳定词形 ID 占 `forms` 一条。先看 `disposition` 识别外部归属，再用 `causes` 定位变更发生在哪一轴。表内同时改变语言和概念的 F3 仍只计一次。
+
+| disposition | 示例 | 审核意义 |
+|---|---|---|
+| form_added / form_removed | F10 / F0 | 词形 ID 只出现于一侧 |
+| moved_external_cell | F1 | 两侧均能唯一归属，外部语言或概念改变 |
+| same_external_cell | F8 | 局部引用发生变化，外部归属相同 |
+| became_resolved / became_unresolved | F3 / F4、F5 | 一侧的归属待核，另一侧确定 |
+| unresolved_both | 测试中的 F5 | 两侧仍待核，局部引用或候选集合已改变 |
+
+例如 F8 在旧版读取 records.tsv 第 9 行的 link=10，经 prompts.tsv 第 2 行的 code=10 指到 P。新版从 tokens.tsv 第 6 行读出 elicit=20，经 prompts.tsv 第 3 行的 code=20 指到 Q。两侧外部格都为 demo1234 × 1。每侧的 `foreign_keys` 保留词形行里的实际列名和值，`parent_rows` 含两轴的局部 ID、匹配键、父表文件、行号、映射列和候选值。候选或父项有多个时，报告保留完整列表。
+
+`merged_cells` 列出至少一侧汇集多个局部「语言 ID × 提示项 ID」组合的外部格。demo1234 × 1 在旧版汇集 4 个局部组合，新版汇集 2 个；可按组合查到词形数。在 `cells` 查新增和移出的具体词形 ID。外部格成员完全相同、局部来源改变时，来源仍可在 `merged_cells` 和词形记录中核实。
+
+准备导出时，两个元数据文件和各自声明的本地表、书目、模式及外键资源都保留为输入。若目标是其中任何文件或其符号链接、硬链接别名，命令退出 2 并指出路径。另选报告路径即可重试。普通现有报告支持原子替换。[输出保护的 CLI 实测](evidence/output-guard.json)
+
+真实资料的 18 个词形均为 `moved_external_cell`。表格每行记录一个快照的三张源表行号、局部 ID 及外部 ID；共 36 行，可逐条回查。重放程序同时比对这份记录与早期的映射和单元摘录。[白语原表行号](evidence/allenbai-traces.csv) · [评审与回应](REVIEW.md)
