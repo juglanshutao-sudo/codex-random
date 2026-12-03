@@ -8,10 +8,13 @@
   "main_user_action": "从损坏页定位已排好版的物理印张并仅输出该张两面",
   "inputs_outputs": "PDF、配方、逻辑页→双面补印 PDF、帖内位置及校验清单",
   "title": "卡纸后的那一张",
-  "status": "V3 awaiting independent recheck",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "demo/repair/ticket.pdf",
-  "review": "REVIEW.md",
+  "review": "ACCEPTANCE.md",
   "run": "python recall.py recall demo/run --pages 1,2,8,13,2 --source demo/field-ledger.pdf --out my-repair",
-  "edition_demo": "demo/revision/change/ticket.pdf"
+  "edition_demo": "demo/revision/change/ticket.pdf",
+  "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
+  "exhibit": "demo/revision/change/ticket.pdf",
+  "exhibit_label": "修订版补印工单"
 }

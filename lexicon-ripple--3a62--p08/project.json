@@ -8,9 +8,12 @@
   "main_user_action": "比较两次 CLDF 词表中的外部概念和语言映射，并追溯受影响的具体词形",
   "inputs_outputs": "两个离线 CLDF Wordlist→变更证据、影响词条和待核表",
   "title": "词表映射变更清单",
-  "status": "awaiting independent recheck",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "demo/audit.json",
-  "review": "REVIEW.md",
-  "run": "python -B ripple.py demo/before/wordlist.json demo/after/wordlist.json -o /tmp/ripple-audit.json"
+  "review": "ACCEPTANCE.md",
+  "run": "python -B ripple.py demo/before/wordlist.json demo/after/wordlist.json -o /tmp/ripple-audit.json",
+  "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
+  "exhibit": "evidence/allenbai-traces.csv",
+  "exhibit_label": "18 条词形的出处"
 }

@@ -8,9 +8,12 @@
   "main_user_action": "在相同总时长和漂移限制下重排长短采样间隔，比较频率找回率",
   "inputs_outputs": "节拍、频带、随机种子→时刻表、频窗、频率回收原始表和区间",
   "title": "时隙与假峰",
-  "status": "awaiting independent recheck",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "demo/summary.json",
-  "review": "REVIEW.md",
-  "run": "python -B replay_trial.py --trial 20"
+  "review": "ACCEPTANCE.md",
+  "run": "python -B replay_trial.py --trial 20",
+  "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
+  "exhibit": "experiment.png",
+  "exhibit_label": "频窗与找回率"
 }

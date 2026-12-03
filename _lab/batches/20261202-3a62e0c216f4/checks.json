@@ -73,6 +73,11 @@
       "{python}",
       "-B",
       "demo.py"
+    ],
+    [
+      "{python}",
+      "-B",
+      "operations_demo.py"
     ]
   ],
   "P06": [
@@ -136,7 +141,8 @@
   "P09": [
     [
       "node",
-      "tests/rules.js"
+      "tests/rules.js",
+      "--variants"
     ],
     [
       "{python}",
@@ -155,10 +161,43 @@
     [
       "{python}",
       "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
       "foley.py",
       "scores/night.json",
       "--out",
       "{scratch}/rehearsal"
+    ],
+    [
+      "{python}",
+      "-B",
+      "verify_edition.py"
+    ]
+  ],
+  "P12": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
+      "replay.py",
+      "{scratch}/letters"
+    ],
+    [
+      "{python}",
+      "-B",
+      "replay_rehearsal.py",
+      "{scratch}/new-edition"
     ]
   ],
   "P13": [
@@ -173,6 +212,17 @@
       "{python}",
       "-B",
       "demo.py"
+    ],
+    [
+      "{python}",
+      "-B",
+      "ribbon.py",
+      "verify",
+      "evidence/itinerary.json",
+      "--source",
+      "examples/disjoint.json",
+      "--plan",
+      "examples/itinerary.json"
     ]
   ],
   "P14": [

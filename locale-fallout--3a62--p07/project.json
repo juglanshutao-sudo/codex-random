@@ -8,9 +8,12 @@
   "main_user_action": "比较两个版本实际还能显示的翻译并定位新增回退",
   "inputs_outputs": "两版本发行树→语言矩阵、逐消息回退来源及 CI 退出码",
   "title": "翻译退潮线",
-  "status": "V3 等待独立复核",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "evidence/demo-matrix.txt",
-  "review": "REVIEW.md",
-  "run": "python fallout.py demo/old demo/new --gate report"
+  "review": "ACCEPTANCE.md",
+  "run": "python fallout.py demo/old demo/new --gate report",
+  "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
+  "exhibit": "evidence/hello-fr.txt",
+  "exhibit_label": "法语发行差异"
 }

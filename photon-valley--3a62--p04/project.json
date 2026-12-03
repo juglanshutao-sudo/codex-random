@@ -8,11 +8,14 @@
   "main_user_action": "在严格校准误报率下比较两脉冲最小可分间距",
   "inputs_outputs": "模拟单/双脉冲、计数、间距→校准阈值、功效曲线、难例账",
   "title": "两峰之间的谷",
-  "status": "V3 awaiting independent recheck",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "demo/pulses.json",
-  "review": "REVIEW.md",
+  "review": "ACCEPTANCE.md",
   "run": "python -B valley.py demo/pulses.json",
   "results": "results/rates.csv",
-  "extension": "EXTENSION.md"
+  "extension": "EXTENSION.md",
+  "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
+  "exhibit": "results/power.png",
+  "exhibit_label": "双峰分辨率"
 }
