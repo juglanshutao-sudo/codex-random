@@ -24,3 +24,5 @@
 `node checks/spike.cjs` 重跑 V0。安装 Python Playwright、Chromium 和 pdftotext 后运行 `python checks/browser.py /tmp/last-words-check`；脚本启动仅监听回环地址的临时静态服务器，生成测试作品与截图。
 
 [来源、真实写作任务与四个方向](DESIGN.md) · [轮次与实测记录](ROUNDS.md)
+
+编辑引句时，“Matching end words in order” 会在新旧引句中找出尽可能长、次序一致的相同末词段列，优先采用前面的可配对词。保留的末词带着原开头、间隔及分节一起移动。对话框预览新增数和无法保留的原诗行。可切换 “Existing line numbers” 按原行位换词；“Restore previous draft” 可完整找回上一次的稿件。重复相同末词的主观对应由诗人判断。

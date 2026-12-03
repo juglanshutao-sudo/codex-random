@@ -26,6 +26,7 @@
 <label>Word boundaries<select id="mode"><option value="words">Spaces separate words</option><option value="marks">I place | between units</option></select></label>
 <p class="hint">For Chinese, choose | and write 灯影|落在|水面。 Each new line starts a new unit. Empty lines preserve the source stanzas.</p>
 <label>Source credit<input id="creditfield" maxlength="300" placeholder="Poet, title or original passage"></label>
-<p class="hint" id="formhint"></p><p id="formerror" role="alert"></p><div class="dialogbuttons"><button type="button" id="cancel">Cancel</button><button class="ink" id="apply">Create draft</button></div></form></dialog>
+<label id="retainlabel" hidden>Carry openings by<select id="retain"><option value="anchors">Matching end words in order</option><option value="lines">Existing line numbers</option></select></label>
+<p class="hint" id="formhint" aria-live="polite"></p><p id="formerror" role="alert"></p><div class="dialogbuttons"><button type="button" id="cancel">Cancel</button><button class="ink" id="apply">Create draft</button></div></form></dialog>
 <footer><span>Last Words</span><span>Golden Shovel writing desk</span></footer>
 </body></html>

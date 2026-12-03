@@ -76,7 +76,37 @@
     const first=d.rows[a], second=d.rows[b];
     [first.body,second.body]=[second.body,first.body];
   }
-  const api={tokenize,extract,create,validate,readings,transpose};
+  // Preserve a maximum-length sequence of equal end words. When a repeated
+  // word admits multiple alignments, prefer the earliest still-available pair.
+  function revise(old, next, mode='anchors') {
+    validate(old); validate(next);
+    requireValue(['anchors','lines'].includes(mode), 'Unknown revision mode.');
+    const a=old.rows, b=next.rows, pairs=[];
+    if(mode==='lines'){
+      for(let i=0;i<Math.min(a.length,b.length);i++)pairs.push([i,i]);
+    }else{
+      const remaining=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+      for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--){
+        remaining[i][j]=a[i].anchor===b[j].anchor
+          ?1+remaining[i+1][j+1]:Math.max(remaining[i+1][j],remaining[i][j+1]);
+      }
+      for(let i=0,j=0;i<a.length && j<b.length;){
+        if(a[i].anchor===b[j].anchor)pairs.push([i++,j++]);
+        else if(remaining[i][j+1]>=remaining[i+1][j])j++;
+        else i++;
+      }
+    }
+    const used=new Set();
+    for(const [i,j] of pairs){
+      used.add(i);
+      Object.assign(b[j],{body:a[i].body,before:j>0 && a[i].before});
+      if(a[i].anchor===b[j].anchor)Object.assign(b[j],{tail:a[i].tail,join:a[i].join});
+    }
+    validate(next);
+    return {draft:next,matched:pairs.length,added:b.length-pairs.length,
+      unused:a.map((row,i)=>({line:i+1,anchor:row.anchor,body:row.body})).filter(x=>!used.has(x.line-1))};
+  }
+  const api={tokenize,extract,create,validate,readings,transpose,revise};
   if(typeof module!=='undefined') module.exports=api;
   else window.Galley=api;
 })();

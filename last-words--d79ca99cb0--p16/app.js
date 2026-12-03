@@ -116,6 +116,20 @@
     persist();draw();report('Opening moved to line '+(active+1)+'.');
   }
   $('up').onclick=()=>swap(-1);$('down').onclick=()=>swap(1);
+  function plannedRevision(){
+    const next=G.create($('inputsource').value,$('mode').value,$('namefield').value,$('creditfield').value);
+    return G.revise(draft,next,$('retain').value);
+  }
+  function previewRevision(){
+    if(operation!=='source')return;
+    try{
+      const plan=plannedRevision();
+      const displaced=plan.unused.filter(x=>x.body);
+      const detail=displaced.map(x=>'L'+x.line+' «'+x.body+' … '+x.anchor+'»').join(' · ');
+      $('formhint').textContent=plan.matched+' retained, '+plan.added+' new. '+(detail?'Previous draft keeps: '+detail:'No written opening displaced.');
+    }catch(err){$('formhint').textContent=err.message;}
+  }
+  for(const id of ['inputsource','mode','retain'])$(id).addEventListener('input',previewRevision);
   function setup(action){
     operation=action;const fresh=action==='new';
     $('dialogtitle').textContent=fresh?'New draft':action==='rename'?'Edit title and credit':'Revise the source';
@@ -123,7 +137,9 @@
     $('mode').value=fresh?'words':draft.mode;$('creditfield').value=fresh?'':draft.credit;
     for(const id of ['inputsource','mode']) $(id).parentElement.hidden=action==='rename';
     document.querySelector('#setup .hint').hidden=action==='rename';
-    $('formhint').textContent=action==='source'?'Openings stay at the same line numbers. Shortening the source removes surplus lines from this version. Restore previous draft recovers the earlier version.':fresh?'Your current draft will be available under Restore previous draft.':'';
+    $('retainlabel').hidden=action!=='source';$('retain').value='anchors';
+    $('formhint').textContent=fresh?'Your current draft will be available under Restore previous draft.':'';
+    previewRevision();
     $('formerror').textContent='';$('apply').textContent=fresh?'Create draft':'Apply changes';
     $('setup').showModal();$(action==='source'?'inputsource':'namefield').focus();
   }
@@ -135,12 +151,8 @@
       if(operation==='rename'){
         draft.title=$('namefield').value;draft.credit=$('creditfield').value;persist();draw();
       }else{
-        const next=G.create($('inputsource').value,$('mode').value,$('namefield').value,$('creditfield').value);
-        if(operation==='source')next.rows.forEach((r,i)=>{
-          const old=draft.rows[i];if(!old)return;
-          r.body=old.body;r.before=old.before;
-          if(old.anchor===r.anchor){r.tail=old.tail;r.join=old.join;}
-        });
+        const next=operation==='source'?plannedRevision().draft:
+          G.create($('inputsource').value,$('mode').value,$('namefield').value,$('creditfield').value);
         install(next);
       }
       $('setup').close();report('');
