@@ -2,7 +2,7 @@
 
 模式为 create_batch。登记提交 [c4d1df9](https://github.com/juglanshutao-sudo/codex-random/commit/c4d1df9f7d8fdb8cc4e5a01d350e40477abd6438)，16 项顺序为 1784–1799。说明书为仓库 4.1 版本（blob dcbebc77acdb76aee25c3ddecd55c4c16fb619ad）。主工作区为 Linux x86_64、Python 3.12.14，浏览器 Chromium 156。初始分支 1ae619a，工作区独立新建。并发上限含主智能体为 7。
 
-[按类型查看运行方法、制品和审查记录](SHOWCASE.md) · [参照和避重记录](selection.md)
+[交付报告与逐项研究结果](report.md) · [按类型查看运行方法、制品和审查记录](SHOWCASE.md) · [参照和避重记录](selection.md)
 
 |槽位|项目|类别|立项依据|
 |---|---|---|---|
@@ -23,4 +23,4 @@
 |P15|三线相会 · 给速度卡农指定碰面的那一拍|D|[目标、参照、验收](../../../meeting-beat--28a1--p15/BRIEF.json)|
 |P16|一剪值半步 · 红蓝 Hackenbush 的接地局值|G|[目标、参照、验收](../../../ground-cut--28a1--p16/BRIEF.json)|
 
-立项记录仅表示登记。研发阶段、独立复验和远端整合须分别核实。
+逐项受评版本、复验结果、已知边界及证据见[交付报告](report.md)。
