@@ -1,40 +1,47 @@
 {
-  "label": "Freeze P04 and P06, preserve observed screenshots and verify the official BCF fixture",
+  "label": "Verify paper casting and concrete batches; preserve nine more browser captures",
   "tasks": [
     {
-      "directory": "sideband-fold--aab35e--p04",
-      "commands": [
-        [
-          "python3",
-          "verify.py",
-          "--scipy"
-        ]
-      ]
-    },
-    {
-      "directory": "sfz-portpack--aab35e--p06",
+      "directory": "leafcast-dose--aab35e--p07",
       "commands": [
         [
           "python3",
           "verify.py"
+        ],
+        [
+          "node",
+          "leafcast.cjs",
+          "inspect",
+          "examples/two-leaf.json"
+        ],
+        [
+          "node",
+          "leafcast.cjs",
+          "inspect",
+          "examples/futernick.json"
         ]
       ]
     },
     {
-      "directory": "bcf-rounds--aab35e--p05",
+      "directory": "ssd-batchwater--aab35e--p08",
       "commands": [
         [
-          "curl",
-          "-fsSL",
-          "https://raw.githubusercontent.com/buildingSMART/BCF-XML/bc48611d0d7a1587f028a2b69677a1aafd5cd0a8/Test%20Cases/v3.0/Markup/Document%20Reference%20External/document%20reference%20external.bcf",
-          "-o",
-          "/tmp/p05-official.bcf"
+          "python3",
+          "verify.py"
         ],
         [
-          "python3",
-          "verify.py",
-          "--reference",
-          "/tmp/p05-official.bcf"
+          "node",
+          "batchwater.cjs",
+          "examples/shift.json",
+          "--format",
+          "csv",
+          "--places",
+          "2"
+        ],
+        [
+          "node",
+          "batchwater.cjs",
+          "examples/aci.json"
         ]
       ]
     }

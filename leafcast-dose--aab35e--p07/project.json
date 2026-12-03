@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-aab35e60dc-P07",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P07",
+  "name": "补纸槽的浆量单",
+  "category": "C",
+  "path": "leafcast-dose--aab35e--p07",
+  "writer": "/root/p07",
+  "stage": "V1",
+  "status": "awaiting_independent_review",
+  "exploratory": false,
+  "demand_driven": true,
+  "entrypoint": "node leafcast.cjs inspect examples/two-leaf.json",
+  "verify": "python3 verify.py",
+  "mechanism": "物理裁框计量、同批试片成形比体积标定与同槽分叶投料核算",
+  "references": "docs/method.md",
+  "evidence": [
+    "evidence/v1-v8.txt",
+    "evidence/two-leaf.txt",
+    "evidence/futernick.txt"
+  ],
+  "limitations": "文献数值回放与合成掩模已验证。缺损语义、原件与实际沉积仍需修复师实测。"
+}
