@@ -18,6 +18,27 @@ python3 verify.py --rows /tmp/resume-frame-cases.jsonl
 
 省略 `--trace` 输出完整 JSON。 `--trace` 的行号是事件序号，`steps` 计入压栈、弹栈等机器步骤。 `--limit 100000` 设置默认机器步数上限。成功返回进程码 0，运行期错误返回 1，输入、语法或重放错误返回 2。示例中的 `reuse` 应返回 1，第二次 `resume` 的位置是 `/handle/ops/ask/2/add/1`。导出包含原程序、步数上限、全部轨迹及结果；重放重新运行并逐项比较，也能验证错误执行。
 
+## 跟踪一个恢复调用去了哪里
+
+模拟导入器依次遇到“第 17 列格式异常”和“第 81 列越界”。两个例子使用逐字相同的计算主体和内层处理规则。内层把格式错误补为 0，外层的范围检查策略决定是用 5 继续，还是用状态码 422 提前结束这条记录。这是两个有界错误事件的语义模型，输入是 JSON 程序。
+
+```sh
+python3 -B resume_frame.py run examples/import-abort.json --export /tmp/import.run.json
+python3 -B resume_frame.py inspect /tmp/import.run.json --at 2 --handle 1
+python3 -B resume_frame.py inspect /tmp/import.run.json
+python3 -B resume_frame.py inspect evidence/v3/import-recover.run.json --json
+python3 -B verify_inspect.py
+```
+
+`inspect` 先用归档的原始程序重放并比对所有事件，再按句柄编号连接捕获点、恢复值、恢复调用的返回点与返回值。处理器查找链从最内侧开始，末项为实际接收者，其前是本次跨过的处理器。帧列表保留截取时的次序。 `--at N` 只展示第 N 个事件刚刚结束时可观察到的状态，0 为起点；省略时同时显示整个程序的终态。 `--handle N` 聚焦一个当时已经出现的句柄。
+
+| 导入策略 | k1（格式修复） | k2（范围修复） | 最终值 |
+|---|---|---|---|
+| 外层用 5 恢复 | E2 以 0 恢复，E6 收到 16 | E4 以 5 恢复，E8 收到 16 | 10 + 0 + 5，再由内层返回子句加 1，得到 16 |
+| 外层立即退出 | E2 已恢复，原调用点没有收到返回 | E3 捕获后始终未恢复 | 422 |
+
+`captured`、`resumed`、`returned` 表示已观察到的动作。成功结束后，遗留的捕获标成 `never-resumed`，遗留的恢复调用标成 `exited-without-return`。对于达到机器步数上限、或因语言错误停止的执行，报告保留最后观察到的动作，不推断子句是否有意放弃句柄。旧版归档可以直接读入。比较 [继续策略](evidence/v3/import-recover.txt) 与 [中止策略](evidence/v3/import-abort.txt)。
+
 ## 编辑程序
 
 每个节点是只有一个标签的 JSON 对象。以下符号中，E、F 代表子表达式，名称取非空字符串。变量与续延有独立的词法名字空间。参数、加法两侧和 `resume` 的值参数从左到右严格求值。变量值仅为整数。

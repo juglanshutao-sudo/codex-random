@@ -1,0 +1,12 @@
+through event 8
+k1  malformed-field(17)  returned
+  E1 captured at /handle/body/handle/body/add/1/add/0
+  handler search #2@/handle/body | captured frames [2, 4, 5]
+  E2 resume 0 at /handle/body/handle/ops/malformed-field/2
+  E6 return 16 at /handle/body/handle/ops/malformed-field/2
+k2  range-error(81)  returned
+  E3 captured at /handle/body/handle/body/add/1/add/1
+  handler search #2@/handle/body → #1@<root> | captured frames [1, 8, 2, 4, 9]
+  E4 resume 5 at /handle/ops/range-error/2
+  E8 return 16 at /handle/ops/range-error/2
+program returned 16
