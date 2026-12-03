@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 
@@ -37,6 +38,7 @@ def plan(manifest):
     people = data.get("people")
     require(isinstance(people, dict) and people, "people 需要至少一个必到者代号")
     sources, facts, owners = [], [], {}
+    receipts, file_owners = {}, {}
     for person, specs in people.items():
         alias(person)
         require(isinstance(specs, list), "每位必到者使用快照片段数组")
@@ -52,6 +54,11 @@ def plan(manifest):
                 raise ValueError(ident+" "+str(e)) from e
             require(person not in owners or owners[person] == owner, ident+" 与同一代号其他片段主体不一致")
             require(owner not in [v for k, v in owners.items() if k != person], ident+" 主体已分配到另一个代号")
+            digest = records[0]["sha256"]
+            require(file_owners.setdefault(digest, person) == person, ident+" 同一原件不能绑定多个代号")
+            if "binding" in records[0]:
+                reference = records[0]["binding"]["reference"]
+                require(receipts.setdefault(reference, owner) == owner, ident+" 同一来源凭据指定了不同主体")
             owners[person] = owner
             sources.extend(records)
             facts.extend(items)
@@ -72,10 +79,23 @@ def read_report(path):
         alias(person)
     facts = []
     refs = set()
+    receipts, file_owners = {}, {}
     for source in report["sources"]:
         p, ref = source["person"], source["ref"]
         left, right = utc_cli(source["start"]), utc_cli(source["end"])
         require(p in people and ref not in refs and source["complete"] is True and left < right, "报告覆盖记录损坏")
+        digest = source["sha256"]
+        require(isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest)
+                and file_owners.setdefault(digest, p) == p, "报告原件散列或绑定损坏")
+        if source["method"] == "LOCAL-PUBLISH":
+            binding = source.get("binding")
+            require(isinstance(binding, dict) and binding.get("profile") == "busy-veil"
+                    and binding.get("sha256") == digest and binding.get("person") == p
+                    and source["coverage_source"] == "DTSTART/DTEND", "报告的本地交接依据损坏")
+            receipt = alias(binding.get("reference"))
+            require(receipts.setdefault(receipt, p) == p, "报告来源凭据重复绑定")
+        else:
+            require(source["method"] in {"PUBLISH", "REPLY"} and "binding" not in source, "报告来源角色有误")
         refs.add(ref)
         facts.append(Fact(p, "covered", ref, left, right))
         for item in source["periods"]:
@@ -104,6 +124,55 @@ def explain(report, start, policy):
                          "people": row["people"], "blockers": excluded})
     return {"policy": policy, "start": start, "end": stamp(right), "minutes": report["minutes"],
             "available": not blockers, "blockers": sorted(blockers), "segments": rows}
+
+
+def _source_versions(report):
+    by_person = {p: [] for p in report["people"]}
+    for s in report["sources"]:
+        # A file may be re-ordered in a new manifest; derive identity from its
+        # bytes, component coverage and declaration, not its positional label.
+        info = {k: s[k] for k in ("sha256","method","coverage_source","start","end")}
+        if "binding" in s:
+            info["reference"] = s["binding"]["reference"]
+        by_person[s["person"]].append(info)
+    for sources in by_person.values():
+        sources.sort(key=lambda item: json.dumps(item, sort_keys=True))
+    return by_person
+
+
+def compare(old, new, start, policy):
+    require(set(old["people"]) == set(new["people"]), "前后清单的必到者代号集合须一致")
+    require(old["minutes"] == new["minutes"], "前后报告会长不同，请以同一会长重算")
+    before = explain(old, start, policy)
+    after = explain(new, start, policy)
+    old_rows, new_rows = before["segments"], after["segments"]
+    changes = []
+    i = j = 0
+    # Both partitions span the same candidate. Advance at whichever edge
+    # comes first to preserve even a one-second change.
+    while i < len(old_rows) and j < len(new_rows):
+        a, b = old_rows[i], new_rows[j]
+        left, right = max(a["start"], b["start"]), min(a["end"], b["end"])
+        people = {p: {"before": a["people"][p], "after": b["people"][p]}
+                  for p in old["people"] if a["people"][p]["state"] != b["people"][p]["state"]}
+        if people:
+            changes.append({"start": left, "end": right, "seconds": epoch(right)-epoch(left),
+                            "people": people, "blocked_before": a["blockers"], "blocked_after": b["blockers"]})
+        i += a["end"] == right
+        j += b["end"] == right
+    old_sources, new_sources = _source_versions(old), _source_versions(new)
+    revisions = {p: {"before": old_sources[p], "after": new_sources[p]}
+                 for p in old["people"] if old_sources[p] != new_sources[p]}
+    next_start = None
+    for w in new["policies"][policy]["windows"]:
+        choices = w["start_range_inclusive"]
+        if choices and choices[1] >= start:
+            next_start = max(start, choices[0])
+            break
+    return {"policy": policy, "start": start, "end": after["end"], "minutes": new["minutes"],
+            "available_before": before["available"], "available_after": after["available"],
+            "blockers_before": before["blockers"], "blockers_after": after["blockers"],
+            "next_start_at_or_after_proposal": next_start, "state_changes": changes, "source_changes": revisions}
 
 
 def render(report):
@@ -147,6 +216,11 @@ def main():
     check.add_argument("report")
     check.add_argument("start", help="UTC 起点，如 2026-12-03T09:40:00Z")
     check.add_argument("--policy", choices=POLICIES, default="strict")
+    diff = commands.add_parser("compare", help="复核排期更新对既有提议的影响")
+    diff.add_argument("old_report")
+    diff.add_argument("new_report")
+    diff.add_argument("start", help="原提议的 UTC 起点")
+    diff.add_argument("--policy", choices=POLICIES, default="strict")
     args = cli.parse_args()
     try:
         if args.action == "plan":
@@ -156,6 +230,9 @@ def main():
             render(report)
         elif args.action == "show":
             render(read_report(args.report))
+        elif args.action == "compare":
+            result = compare(read_report(args.old_report), read_report(args.new_report), args.start, args.policy)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
         else:
             result = explain(read_report(args.report), args.start, args.policy)
             print(json.dumps(result, ensure_ascii=False, indent=2))

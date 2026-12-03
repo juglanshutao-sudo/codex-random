@@ -108,6 +108,39 @@ def alias(code):
     return code
 
 
+def identity(value):
+    require(isinstance(value, str) and value, "缺少来源主体")
+    scheme, sep, address = value.partition(":")
+    if sep and scheme.lower() == "mailto":
+        local, at, domain = address.rpartition("@")
+        require(at and local and domain and not any(c in address for c in "?#,<> ") and "@" not in local,
+                "mailto 需要单一邮箱地址")
+        return "mailto:" + local + "@" + domain.lower()
+    return scheme.lower() + sep + address if sep else value
+
+
+def binding_for(raw, person, spec, calendar, blocks, method):
+    binding = spec.get("binding")
+    if method:
+        require("binding" not in spec, "本地来源绑定仅适用于未标注 METHOD 的 Busy Veil 原件")
+        return None
+    require(isinstance(binding, dict), "无 METHOD，Busy Veil 原件需要 binding 来源绑定")
+    require(binding.keys() == {"profile","person","subject","reference","sha256"}
+            and binding["profile"] == "busy-veil", "Busy Veil 绑定需要 profile、person、subject、reference、sha256")
+    require(binding["person"] == person, "绑定的代号与清单不一致")
+    alias(binding["reference"])
+    require(isinstance(binding["subject"], str) and binding["subject"].lower().startswith(("mailto:", "urn:"))
+            and len(binding["subject"].split(":", 1)[1]) > 0, "绑定主体需要 mailto 地址或稳定的本地 URN")
+    require(hashlib.sha256(raw).hexdigest() == binding["sha256"], "原件 SHA-256 与本地来源绑定不一致")
+    require(field(calendar, "PRODID", plain=True) == "-//Busy Veil//EN" and len(blocks) == 1
+            and set(calendar) == {"VERSION", "PRODID"}, "绑定仅适用于单组件 Busy Veil 导出")
+    block = blocks[0]
+    require(block.keys() <= {"DTSTART","DTEND","DTSTAMP","UID","FREEBUSY"} and "DTSTART" in block and "DTEND" in block,
+            "Busy Veil 原件必须有内置覆盖，并仅含发布器支持的忙时属性")
+    require(all(not params for params, _ in block.get("FREEBUSY", [])), "Busy Veil 原件仅支持发布器的默认忙时类型")
+    return binding
+
+
 def snapshot(raw, person, ident, spec):
     require(spec.get("complete") is True, "需要 complete: true 的完整快照声明")
     calendar, blocks = sections(raw)
@@ -115,8 +148,11 @@ def snapshot(raw, person, ident, spec):
     field(calendar, "PRODID")
     require(not {"FREEBUSY", "DTSTART", "DTEND", "ATTENDEE", "ORGANIZER", "UID", "DTSTAMP", "REQUEST-STATUS"} & calendar.keys(),
             "忙时属性必须位于 VFREEBUSY 内")
-    method = field(calendar, "METHOD", plain=True).upper()
-    require(method in ("PUBLISH", "REPLY"), "需要明确的 METHOD:PUBLISH 或成功的 METHOD:REPLY")
+    declared = field(calendar, "METHOD", required=False, plain=True)
+    if declared is not None:
+        require(declared.upper() in ("PUBLISH", "REPLY"), "需要明确的 METHOD:PUBLISH 或成功的 METHOD:REPLY")
+    binding = binding_for(raw, person, spec, calendar, blocks, declared)
+    method = "LOCAL-PUBLISH" if binding else declared.upper()
     require(method != "REPLY" or len(blocks) == 1, "REPLY 必须对应一个返回主体")
     external = spec.get("external_coverage")
     facts, records, identities = [], [], set()
@@ -126,12 +162,12 @@ def snapshot(raw, person, ident, spec):
         require(not {"RRULE","RDATE","EXDATE","DURATION"} & block.keys(), "忙时组件不能包含递归或组件总时长")
         field(block, "UID")
         utc_ics(field(block, "DTSTAMP", plain=True))
-        owner = field(block, "ORGANIZER")
+        owner = binding["subject"] if binding else field(block, "ORGANIZER")
         if method == "REPLY":
             owner = field(block, "ATTENDEE")
         else:
             require("ATTENDEE" not in block and "REQUEST-STATUS" not in block, "发布件出现应答专用属性")
-        identities.add(owner)
+        identities.add(identity(owner))
         for _, status in block.get("REQUEST-STATUS", []):
             require(status.split(";")[0] == "2.0", "回复未明确成功或数据被截断")
         start = field(block, "DTSTART", False, True)
@@ -162,5 +198,8 @@ def snapshot(raw, person, ident, spec):
         records.append({"ref": source, "person": person, "method": method, "complete": True,
                         "coverage_source": provenance, "start": stamp(left), "end": stamp(right),
                         "sha256": hashlib.sha256(raw).hexdigest(), "periods": periods})
+        if binding:
+            records[-1]["binding"] = {"profile": "busy-veil", "person": person, "reference": binding["reference"],
+                                      "sha256": binding["sha256"]}
     require(len(identities) == 1, "同一快照含多个主体，请拆分")
     return facts, records, identities.pop()
