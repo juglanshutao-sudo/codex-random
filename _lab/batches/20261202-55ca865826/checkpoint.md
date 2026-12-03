@@ -12,13 +12,13 @@
 |P06 测站资格簿|[V1 dc7f2b3c](https://github.com/juglanshutao-sudo/codex-random/tree/dc7f2b3c4fb5931606cb56427c28a0c561d98a45/gage-qualifier--55ca86--p06)|待保存|
 |P07 浅滩双栅|[V1 1be16f40](https://github.com/juglanshutao-sudo/codex-random/tree/1be16f40fd85721c732a137d49dc97fa97d8ba72/shoal-pair--55ca86--p07)|待保存|
 |P08 交印凭单|[V1 45890227](https://github.com/juglanshutao-sudo/codex-random/tree/45890227e8fbd89cf6d5b58901aeea274652ec3b/press-witness--55ca86--p08)|待保存|
-|P09 双面家书|[V1 5ca2143d](https://github.com/juglanshutao-sudo/codex-random/tree/5ca2143d40b77ab0318d2a442846e7fd3f647452/foldback-cloth--55ca86--p09)|待保存|
-|P10 折信侦探台|[V1 94e5b65c](https://github.com/juglanshutao-sudo/codex-random/tree/94e5b65c6336e46c581006dffd5e340148707a13/packet-witness--55ca86--p10)|待保存|
-|P11 静场换景|[V1 80f12d3f](https://github.com/juglanshutao-sudo/codex-random/tree/80f12d3fc9b2e42a18ea454b8d1fb40475e4a8e5/silent-change--55ca86--p11)|待保存|
-|P12 正午还没到站|[V1 2289f8f3](https://github.com/juglanshutao-sudo/codex-random/tree/2289f8f3b2889fd7aa374380362e3a298c909229/noon-transfer--55ca86--p12)|待保存|
+|P09 双面家书|[V1 5ca2143d](https://github.com/juglanshutao-sudo/codex-random/tree/5ca2143d40b77ab0318d2a442846e7fd3f647452/foldback-cloth--55ca86--p09)|[visual](reviews/P09/visual.md)|
+|P10 折信侦探台|[V1 94e5b65c](https://github.com/juglanshutao-sudo/codex-random/tree/94e5b65c6336e46c581006dffd5e340148707a13/packet-witness--55ca86--p10)|[visual](reviews/P10/visual.md)|
+|P11 静场换景|[V1 80f12d3f](https://github.com/juglanshutao-sudo/codex-random/tree/80f12d3fc9b2e42a18ea454b8d1fb40475e4a8e5/silent-change--55ca86--p11)|[visual](reviews/P11/visual.md)|
+|P12 正午还没到站|[V1 2289f8f3](https://github.com/juglanshutao-sudo/codex-random/tree/2289f8f3b2889fd7aa374380362e3a298c909229/noon-transfer--55ca86--p12)|[visual](reviews/P12/visual.md)|
 |P13 双向帧谱|[V1 edb7def6](https://github.com/juglanshutao-sudo/codex-random/tree/edb7def66a69c3c494aaa76c401423ae1ab47ce3/frame-duet--55ca86--p13)|待保存|
 |P14 展开账本|[V1 b5190291](https://github.com/juglanshutao-sudo/codex-random/tree/b5190291fbf4116df4a12656322b6907ed09cc61/unwind-ledger--55ca86--p14)|待保存|
-|P15 不确定时钟|负责人已派，尚未冻结|待保存|
-|P16 撤回之后|负责人已派，尚未冻结|待保存|
+|P15 不确定时钟|[V1 72bdba2d](https://github.com/juglanshutao-sudo/codex-random/tree/72bdba2df7f7eb6e0b908d648ed46fb9a093f8eb/contingent-clock--55ca86--p15)|待保存|
+|P16 撤回之后|[V1 cfc81539](https://github.com/juglanshutao-sudo/codex-random/tree/cfc81539f0a3dc85bf23e2215040d8941806b1be/delta-folio--55ca86--p16)|待保存|
 
 每项参照与原始立项材料见 [选题记录](discovery/README.md)。源码以表中冻结版本为准。评审文本说明其执行范围和是否已复验。研发通过、远端保存与默认分支整合分别核对。
