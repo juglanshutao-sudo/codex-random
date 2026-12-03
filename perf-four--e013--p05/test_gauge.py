@@ -1,0 +1,70 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from PIL import Image
+from examples.make_scan import specimen
+from gauge import ScanError, measure
+
+
+class TestCalibration(unittest.TestCase):
+    def test_compound_and_missing_slots(self):
+        report=measure(specimen(missing=True),300)
+        self.assertAlmostEqual(report['axes']['horizontal']['gauge'],10.5,delta=.04)
+        self.assertAlmostEqual(report['axes']['vertical']['gauge'],11,delta=.04)
+        top=report['edges']['top']
+        self.assertEqual(top['missing_internal_slots'],[4,9])
+        self.assertEqual(len(top['tips']),len(top['used'])-3)
+        for tip in top['tips']:
+            a,b=tip['between_slots']
+            ends=[row['xy'] for row in top['used'] if row['slot'] in (a,b)]
+            self.assertLess(ends[0][0],tip['xy'][0])
+            self.assertLess(tip['xy'][0],ends[1][0])
+            self.assertLess(tip['xy'][1],min(x[1] for x in ends))
+
+    def test_optical_dpi_scales_gauge(self):
+        im=specimen()
+        normal=measure(im,300)
+        wrong=measure(im,450)
+        for axis in normal['axes']:
+            self.assertAlmostEqual(wrong['axes'][axis]['gauge'],1.5*normal['axes'][axis]['gauge'],delta=.025)
+
+    def test_disagreeing_edges(self):
+        axes=measure(specimen(opposite=12),300)['axes']
+        self.assertEqual(axes['horizontal'],{'status':'opposing_edges_disagree'})
+        self.assertEqual(axes['vertical']['status'],'confirmed')
+
+    def test_straight_edges(self):
+        report=measure(specimen(horizontal=None,vertical=None),300)
+        self.assertTrue(all(row['status']=='insufficient' for row in report['edges'].values()))
+
+    def test_bad_resolution_and_empty_scan(self):
+        for dpi in (0,9999,float('nan')):
+            with self.assertRaises(ScanError):
+                measure(specimen(),dpi)
+        with self.assertRaises(ScanError):
+            measure(Image.new('RGB',(400,360)),300)
+
+    def test_rotated_on_plain_background(self):
+        image=specimen().rotate(2,Image.Resampling.BICUBIC,fillcolor='#172526')
+        gauge=measure(image,300)['axes']
+        self.assertAlmostEqual(gauge['horizontal']['gauge'],10.5,delta=.09)
+        self.assertAlmostEqual(gauge['vertical']['gauge'],11,delta=.09)
+
+    def test_real_scan_through_cli(self):
+        with tempfile.TemporaryDirectory(dir='.') as target:
+            subprocess.run([sys.executable,'-B','gauge.py','examples/adams-600.jpg','--dpi','600','--out',target],
+                           check=True,capture_output=True)
+            report=json.loads((Path(target)/'report.json').read_text())
+            self.assertEqual(report['axes']['horizontal']['status'],'insufficient')
+            self.assertAlmostEqual(report['axes']['vertical']['gauge'],9.781,delta=.055)
+            self.assertAlmostEqual(report['axes']['vertical']['gauge'],10,delta=.30)
+            with Image.open(Path(target)/'proof.png') as im:
+                im.verify()
+
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)
