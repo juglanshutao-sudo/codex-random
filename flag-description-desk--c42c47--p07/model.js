@@ -45,10 +45,31 @@ function parsePpen(text){
   check([...e.children].every(n=>["code","location","description","punch-pattern","gaps","circle-gaps"].includes(n.tagName)),"检查点 "+id+" 有未支持的扩展说明");
   controls.push({id,kind,code:e.querySelector("code")?.textContent||"",box});
  }
+ const controlIds=new Set(controls.map(c=>c.id));
  for(const e of nodes("course")){
   check(e.getAttribute("kind")==="normal" && !e.querySelector("variation,relay,map-exchange"),"不支持积分、分岔或换图路线");
-  const visits=[],seen=new Set();let ref=e.querySelector("first")?.getAttribute("course-control");check(ref,"路线缺少起始访问");
-  while(ref){check(links.has(ref)&&!seen.has(ref),"断链或循环访问 "+ref);seen.add(ref);const link=links.get(ref);visits.push(link.getAttribute("control"));ref=link.querySelector("next")?.getAttribute("course-control")}
+  const routeName=e.querySelector("name")?.textContent||e.getAttribute("id");
+  const routeLabel="路线 "+routeName;
+  const visits=[],seen=new Set();
+  const first=e.querySelectorAll(":scope > first");
+  check(first.length===1,routeLabel+" 需要一个起始访问");
+  let ref=first[0].getAttribute("course-control");
+  check(clean(ref),routeLabel+" 的起始访问缺少有效目标编号");
+  let source="起始访问";
+  while(true){
+   check(links.has(ref),routeLabel+" · "+source+" 指向不存在的访问 "+ref);
+   check(!seen.has(ref),routeLabel+" · "+source+" 指向已访问的 "+ref+"（循环）");
+   seen.add(ref);
+   const link=links.get(ref);
+   const controlId=link.getAttribute("control");
+   check(controlIds.has(controlId),routeLabel+" · 访问 "+ref+" 的检查点编号无效");
+   visits.push(controlId);
+   const next=link.querySelector(":scope > next");
+   if(!next)break;
+   source="访问 "+ref;
+   ref=next.getAttribute("course-control");
+   check(clean(ref),routeLabel+" · "+source+" 的 next 缺少有效目标编号");
+  }
   routes.push({id:e.getAttribute("id"),name:e.querySelector("name")?.textContent,scale:Number(e.querySelector("options")?.getAttribute("print-scale")||event.querySelector("map")?.getAttribute("scale")),visits});
  }
  return validate({format:"flagdesk/1",standard:"2018",title:event.querySelector("title")?.textContent,controls,routes,words:{},layout:{mm:6,bind:"left",paper:"A4",lang:"zh"}});
@@ -74,4 +95,19 @@ function phrase(p,c){
   }else if(!junction || !["E","F"].includes(k))pieces.push(k==="size"?b.size+" m":label(b[k],p));
  }
  return pieces.join(en?" · ":" · ") || (en?"No description":"未填写说明");
+}
+
+
+function routeProof(p,r){
+ const rows=sequence(p,r);
+ const issues=[];
+ for(const [kind,name,edge] of [["start","起点",0],["finish","终点",rows.length-1]]){
+  const hits=rows.filter(row=>row.c.kind===kind);
+  if(!hits.length)issues.push((kind==="start"?"首位":"末位")+"缺少"+name);
+  for(const hit of hits){
+   if(hit.i!==edge)issues.push("访问 "+(hit.i+1)+" 的"+name+"应在"+(kind==="start"?"首位":"末位"));
+  }
+ }
+ if(!rows.some(row=>row.num))issues.push("全线没有普通打点");
+ return {issues,labels:rows.map(({c})=>c.kind==="start"?"起点":c.kind==="finish"?"终点":c.code)};
 }

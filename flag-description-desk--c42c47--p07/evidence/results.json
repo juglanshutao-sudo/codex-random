@@ -2,6 +2,13 @@
   "shared_edits": "31: 山脊线 [1,5], 溪谷线 [3]; 3 printed visits updated",
   "reopened": "download -> reload -> open; exact project equality",
   "fork": "导入失败 · 访问 10 含分岔、换图或未支持的指令",
+  "rejected_links": {
+    "缺属性": "导入失败 · 路线 White · 访问 6 的 next 缺少有效目标编号",
+    "空串": "导入失败 · 路线 White · 访问 6 的 next 缺少有效目标编号",
+    "空白": "导入失败 · 路线 White · 访问 6 的 next 缺少有效目标编号",
+    "未知访问": "导入失败 · 路线 White · 访问 6 指向不存在的访问 bad-id",
+    "自环": "导入失败 · 路线 White · 访问 6 指向已访问的 6（循环）"
+  },
   "upstream_routes": {
     "White": [
       "start",
@@ -69,6 +76,10 @@
       "finish"
     ]
   },
+  "draft_proof": {
+    "reopened": "missing finish, retained seven visits; first two PDF pages marked",
+    "misplaced": "山脊线 草稿 · 2 项待核对\n\n31 › 起点 › 34 › 38 › 42 › 31 › 终点 › 47\n\n访问 2 的起点应在首位\n访问 7 的终点应在末位\n调整访问顺序"
+  },
   "pdf": [
     {
       "width_mm": 209.89,
@@ -120,30 +131,86 @@
       6.9991
     ]
   },
+  "long_labels": [
+    {
+      "view": "sym",
+      "rows": 25,
+      "marginMm": 11.774433603439721,
+      "pdf_bottom_mm": 12.07
+    },
+    {
+      "view": "sym",
+      "rows": 25,
+      "marginMm": 11.774433603439721,
+      "pdf_bottom_mm": 12.07
+    },
+    {
+      "view": "sym",
+      "rows": 8,
+      "marginMm": 96.74632048949893,
+      "pdf_bottom_mm": 97.0
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 11,
+      "marginMm": 14.788324789151645,
+      "pdf_bottom_mm": 14.98
+    },
+    {
+      "view": "txt",
+      "rows": 10,
+      "marginMm": 20.642467339176452,
+      "pdf_bottom_mm": 20.8
+    },
+    {
+      "view": "txt",
+      "rows": 4,
+      "marginMm": 98.92922110137258,
+      "pdf_bottom_mm": 99.12
+    }
+  ],
   "long_pages": [
     [
       "sym",
-      20
+      21
     ],
     [
       "sym",
-      20
+      21
     ],
     [
       "sym",
-      18
+      16
     ],
     [
       "txt",
-      20
+      21
     ],
     [
       "txt",
-      20
+      21
     ],
     [
       "txt",
-      18
+      16
     ]
   ],
   "keyboard_mobile": "true",

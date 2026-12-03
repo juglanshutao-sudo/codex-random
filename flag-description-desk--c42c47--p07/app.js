@@ -98,27 +98,65 @@ function dictionary(){
  $("exportPreset").onclick=()=>download("club.preset.json",{format:"flagdesk-preset/1",words:project.words,layout:project.layout});
  $("presetFile").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;check(f.size<100000,"预设文件过大");const v=JSON.parse(await f.text());check(v.format==="flagdesk-preset/1","未识别的预设");validate({...project,words:v.words,layout:v.layout});write("载入俱乐部词表与预设",()=>{project.words=v.words;project.layout=v.layout});close()}catch(err){$("mError").textContent=err.message}};
 }
+function printReview(){
+ const proofs=project.routes.map(r=>({r,...routeProof(project,r)}));
+ const count=proofs.filter(row=>row.issues.length).length;
+ show('<h2>印前核对</h2><p class="help">'+esc(project.title)+' · '+project.layout.paper+' · '+project.layout.mm+' mm · '+(project.layout.bind==="top"?"顶部":"左侧")+'装订</p>'+
+  proofs.map(({r,issues,labels})=>'<section class="proofRoute"><h3>'+esc(r.name)+' <small>'+ (issues.length?"草稿 · "+issues.length+" 项待核对":"起终顺序完整")+'</small></h3><p class="chain">'+esc(labels.join(" › ")||"暂无访问")+'</p>'+
+   (issues.length?'<ul>'+issues.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul><button data-fix="'+esc(r.id)+'">调整访问顺序</button>':"")+'</section>').join("")+
+  '<div class="actions"><button id="sendPrint" class="accent">'+(count?"打印含草稿标记的双卡":"打印双卡")+'</button><button id="returnDesk">返回排版台</button></div>');
+ $("returnDesk").onclick=close;
+ $("sendPrint").onclick=()=>{close();window.print()};
+ $("modalbody").querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{rid=b.dataset.fix;index=0;render();editVisits()});
+}
+function printPage(r,view,rows,pageLabel,issues){
+ const {paper,mm,bind,lang}=project.layout;
+ const el=document.createElement("section");
+ el.className="page";el.dataset.view=view;el.style.width=(paper==="A5"?148:210)+"mm";el.style.height=(paper==="A5"?210:297)+"mm";
+ el.style.setProperty("--cell",mm+"mm");
+ const draft=issues.length?'<p class="draft">草稿 · '+esc(issues.slice(0,2).join("；")+(issues.length>2?"（共 "+issues.length+" 项）":""))+'</p>':"";
+ el.innerHTML='<div class="slip '+bind+'"><h3>'+esc(r.name)+'</h3><p class="sub">'+esc(project.title)+'<br>1∶'+r.scale+' · IOF 2018 · '+mm+' mm<br>'+(view==="sym"?"符号卡":lang==="en"?"Text card":"文字卡")+'　'+pageLabel+'</p>'+draft+table(rows,view)+'</div><div class="ruler"></div><div class="scaleprint">50 mm　·　打印比例 100%</div>';
+ return el;
+}
+function paginate(r,view,issues,out){
+ const rows=sequence(project,r);
+ if(!rows.length)return [[]];
+ // Use the formatted rows themselves, including the font metrics and wrapped header.
+ const measure=printPage(r,view,rows,"999 / 999",issues);
+ out.append(measure);
+ const heights=Array.from(measure.querySelectorAll("tbody tr"),tr=>tr.getBoundingClientRect().height);
+ const meter=measure.querySelector(".ruler").getBoundingClientRect().width/50;
+ const footerBottom=measure.querySelector(".scaleprint").getBoundingClientRect().bottom;
+ const pageBottom=measure.getBoundingClientRect().bottom;
+ const budget=heights.reduce((a,b)=>a+b,0)+(pageBottom-footerBottom)-11*meter;
+ measure.remove();
+ const chunks=[];let chunk=[],used=0;
+ heights.forEach((height,i)=>{
+  if(chunk.length && used+height>budget){chunks.push(chunk);chunk=[];used=0}
+  chunk.push(rows[i]);used+=height;
+ });
+ chunks.push(chunk);
+ return chunks;
+}
 function preparePrint(){
- const {paper,mm,bind}=project.layout;
- const [w,h]=paper==="A5"?[148,210]:[210,297];
- let style=$("paperSize");if(!style){style=document.createElement("style");style.id="paperSize";document.head.append(style)}style.textContent="@page{size:"+w+"mm "+h+"mm;margin:0}";
- const out=$("printout");out.replaceChildren();
- for(const r of project.routes)for(const view of ["sym","txt"]){
-  const all=sequence(project,r);const chunks=[];let chunk=[],used=0;
-  const limit=h-65-(bind==="top"?5:0);
-  for(const item of all){
-   // Reserve conservative space for every wrapped line in the three-column text card.
-   const chars=[...phrase(project,item.c)].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?1:0.65),0);
-   const rowHeight=view==="sym"?mm:Math.max(mm,Math.ceil(chars/Math.floor(mm*13/3.4))*3.8+2);
-   if(chunk.length && used+rowHeight>limit){chunks.push(chunk);chunk=[];used=0}chunk.push(item);used+=rowHeight;
+ const paper=project.layout.paper;
+ let style=$("paperSize");
+ if(!style){style=document.createElement("style");style.id="paperSize";document.head.append(style)}
+ style.textContent="@page{size:"+(paper==="A5"?"148mm 210mm":"210mm 297mm")+";margin:0}";
+ const out=$("printout");
+ out.replaceChildren();out.classList.add("measuring");
+ try{
+  for(const r of project.routes){
+   const {issues}=routeProof(project,r);
+   for(const view of ["sym","txt"]){
+    const chunks=paginate(r,view,issues,out);
+    chunks.forEach((rows,i)=>out.append(printPage(r,view,rows,(i+1)+" / "+chunks.length,issues)));
+   }
   }
-  if(chunk.length||!all.length)chunks.push(chunk);
-  chunks.forEach((rows,page)=>{const el=document.createElement("section");el.className="page";el.style.width=w+"mm";el.style.height=h+"mm";el.style.setProperty("--cell",mm+"mm");el.dataset.view=view;
-   el.innerHTML='<div class="slip '+bind+'"><h3>'+esc(r.name)+'</h3><p class="sub">'+esc(project.title)+'<br>1∶'+r.scale+' · IOF 2018 · '+mm+' mm<br>'+(view==="sym"?"符号卡":project.layout.lang==="en"?"Text card":"文字卡")+'　'+(page+1)+' / '+chunks.length+'</p>'+table(rows,view)+'</div><div class="ruler"></div><div class="scaleprint">50 mm　·　打印比例 100%</div>';out.append(el)});
- }
+ }finally{out.classList.remove("measuring")}
 }
 window.addEventListener("beforeprint",preparePrint);
-$("print").onclick=()=>{preparePrint();window.print()};
+$("print").onclick=printReview;
 $("open").onclick=()=>$("file").click();$("file").onchange=e=>{importFile(e.target.files[0]);e.target.value=""};$("save").onclick=()=>{download(project.title+".flag.json",project);say("已生成工程文件，可用「打开工程」复开")};
 function undo(){if(!stack.length)return;const s=stack.pop();project=JSON.parse(s.before);rid=s.rid;index=s.index;render();say("已撤销上一步")}
 $("undo").onclick=undo;window.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!e.shiftKey&&!$("modal").open&&!e.target.matches("input,textarea")){e.preventDefault();undo()}});
