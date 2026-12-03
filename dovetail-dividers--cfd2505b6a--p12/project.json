@@ -10,10 +10,12 @@
     "分规",
     "边半针",
     "木工",
-    "配对实尺纸样"
+    "配对实尺纸样",
+    "公差包络",
+    "紧松配合"
   ],
-  "status": "v2-revised",
-  "version": "2.0.0",
+  "status": "review_ready",
+  "version": "3.0.0",
   "run": "python dovetail.py examples/drawer.json",
   "demo": "demo/pair.pdf",
   "stage_log": "STAGES.md"
