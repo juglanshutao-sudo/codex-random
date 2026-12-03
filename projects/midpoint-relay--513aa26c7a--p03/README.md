@@ -70,3 +70,21 @@ python3 -B relay.py matrix --runs > /tmp/midpoint-runs.csv
 python3 -B relay.py matrix --baseline --check
 python3 -B relay.py scan --grid-bits 12 --q 12 --p 11 --check
 ```
+
+## 查询高精度反例与 IEEE 位串
+
+给定源输入，`locate --x` 直接找到它所在的目标格，返回该格的有符号分歧闭区间，以及查询输入的直达、中间和末级结果。给定目标格序号 `--cell` 则自动选距离中点最近的失败输入；危险侧宽度为零时，示范输入取中点，`interval` 为 null。两种查询都只访问一个目标格。g 可到 256，p 和 q 同样受 g+1 约束。跨语言读取大整数时，可使用 JSON 内的精确分数字符串 `query.x`、`first_x` 和 `last_x`。
+
+```sh
+python3 -B relay.py locate --grid-bits 48 --q 24 --p 11 --cell 1023
+python3 -B relay.py locate --grid-bits 48 --q 24 --p 11 --x 4095/2048
+python3 -B relay.py locate --grid-bits 256 --q 255 --p 254 --cell 0
+python3 -B relay.py matrix --analytic-runs --check
+python3 -B make_ieee_fixtures.py > /tmp/midpoint-ieee.jsonl
+```
+
+目标格从 0 编号。格的下邻数为偶时，中点右侧 (m,m+r] 内的输入经两次舍入产生 −1 ULP；下邻数为奇时，[m−r,m) 内产生 +1 ULP。此处 m 和 r 分别是中点与上节给出的危险侧宽度，单位均为源 tick。中点本身属于两路径一致的对照输入。解析导出的全部 1,524 个有符号闭区间与 V1 的逐点枚举导出逐行相同。最高支持网格的第一个目标格在 nearest 下只含一个反例，n=2²⁵⁶+5，其两个相邻 tick 均与直达一致。[256 位源格点的精确见证](examples/grid256.json)
+
+当 q=24、p=11 时，`query.ieee_hex` 同时给出源 binary64、中间 binary32 以及两种 binary16 结果的大端十六进制编码。若精确源输入超出 binary64 的有效位数，源位串填 null。上端见证 x=562812514467839/281474976710656 的直接结果为 0x3fff，经中间 0x3ffff000 后得到 0x4000。JSONL 夹具包含四个目标格的 28 种输入，覆盖危险侧内外端点、两种方向、精确中点和进位；每行已以 Python 标准库 struct 的 e/f/d 格式复核。20 个结果一致，4 个上偏，4 个下偏。向奇模式的中间位串代表该模型产出的值；struct 夹具的格式舍入仅验证 nearest。[可直接读取的回归夹具](examples/binary32-to-binary16.jsonl) · [V3 验证记录](evidence/v3/tests.txt)
+
+V1 独立初审另用 GNU MPFR 4.2.2 对 19,456 个输入与精度组合核对计数及首个见证，并用 struct 验证 20 个最近偶数实例。这里的高精度查询沿用正规 [1,2) 的输入范围。[文献与 MPFR 核验](reviews/literature-v1.md) · [格式转换核验](reviews/repro-v1.md)

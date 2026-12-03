@@ -82,6 +82,45 @@ class EndToEnd(unittest.TestCase):
         self.assertTrue(all(int(r["count_minus_predicted"]) == 0
                             for r in csv.DictReader(out.splitlines())))
 
+    def test_all_analytic_interval_endpoints(self):
+        output = invoke("matrix", "--analytic-runs", "--check")
+        self.assertEqual(output, (HERE / "evidence/failure-runs.csv").read_text())
+
+    def test_ieee_vectors_by_struct(self):
+        measured = subprocess.check_output([sys.executable, "-B", str(HERE / "make_ieee_fixtures.py")],
+                                           text=True)
+        self.assertEqual(measured, (HERE / "examples/binary32-to-binary16.jsonl").read_text())
+        cases = [json.loads(line) for line in measured.splitlines()]
+        self.assertEqual(len(cases), 28)
+        self.assertEqual({r["signed_ulp"] for r in cases}, {-1, 0, 1})
+        self.assertIn(("0x3fff", "0x4000"), {(r["direct_binary16"], r["via_binary16"]) for r in cases})
+
+    def test_direct_lookup_on_large_grid(self):
+        def lookup(g, q, p, *options):
+            return json.loads(invoke("locate", "--grid-bits", str(g), "--q", str(q),
+                                     "--p", str(p), *options))
+        high = lookup(256, 255, 254, "--cell", "0")
+        self.assertEqual(high, json.loads((HERE / "examples/grid256.json").read_text()))
+        self.assertEqual(high["query"]["tick"], (1 << 256) + 5)
+        self.assertEqual(high["query"]["signed_ulp"], -1)
+        for neighbor in (-1, 0, 1):
+            x = str(Fraction((1 << 256) + 5 + neighbor, 1 << 256))
+            row = lookup(256, 255, 254, "--x", x)
+            self.assertEqual(row["inside_interval"], neighbor == 0)
+        last = lookup(256, 255, 254, "--cell", str((1 << 253) - 1))
+        self.assertEqual(last["query"]["via"], "2")
+        self.assertEqual(last["query"]["signed_ulp"], 1)
+        close = lookup(12, 12, 11, "--cell", "0", "--via", "odd")
+        self.assertEqual(close["query"]["signed_ulp"], -1)
+        exact = lookup(12, 13, 11, "--cell", "0", "--via", "odd")
+        self.assertIsNone(exact["interval"])
+        self.assertEqual(exact["query"]["x"], exact["midpoint"])
+        non64 = lookup(256, 24, 11, "--cell", "0")
+        self.assertIsNone(non64["query"]["ieee_hex"]["source_binary64"])
+        for args in (["--cell", "-1"], ["--cell", "4"], ["--x", "2"],
+                     ["--cell", "0", "--x", "1"]):
+            self.assertIn("error:", invoke("locate", *args, ok=False))
+
     def test_matrix_and_exact_raw_failure_sets(self):
         for option, file in (("--check", "matrix"), ("--runs", "failure-runs")):
             self.assertEqual(invoke("matrix", option), (HERE / f"evidence/{file}.csv").read_text())
