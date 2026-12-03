@@ -2,12 +2,17 @@
 import argparse
 import base64
 from dataclasses import dataclass, replace
+import gzip
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
+import shutil
+import struct
 import sys
 import tempfile
+import zlib
 
 import numpy as np
 from scipy.io import netcdf_file
@@ -57,15 +62,33 @@ META = "cf_repack_provenance"
 ORDER = "cf_repack_source_row"
 
 
-def read(path):
-    with open(path, "rb") as stream:
-        magic = stream.read(4)
+def read_cdf(stream):
+    magic = stream.read(4)
     if magic not in {b"CDF\x01", b"CDF\x02"}:
         raise Problem("expected a NetCDF-3 CDF-1 or CDF-2 file")
-    with netcdf_file(path, "r", mmap=False, maskandscale=False) as f:
+    stream.seek(0)
+    with netcdf_file(stream, "r", mmap=False, maskandscale=False) as f:
         variables = {n: Variable(v.typecode(), v.dimensions, dict(v._attributes), v.data)
                      for n, v in f.variables.items()}
         return Dataset(magic[3], dict(f.dimensions), dict(f._attributes), variables)
+
+
+def read(path):
+    with open(path, "rb") as stream:
+        compressed = stream.read(2) == b"\x1f\x8b"
+        stream.seek(0)
+        if not compressed:
+            return read_cdf(stream)
+        # CDF headers refer to byte offsets. Inflate once into seekable storage;
+        # consume the trailer before parsing so a damaged gzip cannot be used.
+        with tempfile.SpooledTemporaryFile(max_size=8 * 1024 ** 2) as decoded:
+            try:
+                with gzip.GzipFile(fileobj=stream) as archive:
+                    shutil.copyfileobj(archive, decoded, length=1024 ** 2)
+            except (EOFError, gzip.BadGzipFile, zlib.error) as error:
+                raise Problem(f"invalid or incomplete gzip stream: {error}") from error
+            decoded.seek(0)
+            return read_cdf(decoded)
 
 
 class ClassicWriter(netcdf_file):
@@ -120,6 +143,80 @@ def check_references(ds):
                     raise Problem(f"{name}.{key} references absent variable {target}")
 
 
+# NetCDF classic numeric fill constants. NC_BYTE without an explicit fill
+# has no inferred missing value (netCDF Attribute Conventions, valid_range).
+DEFAULT_FILL = {"b": -127, "h": -32767, "i": -2147483647,
+                "f": 9.969209968386869e36, "d": 9.969209968386869e36}
+TIME_UNITS = re.compile(
+    r"^(?:seconds?|secs?|s|minutes?|mins?|hours?|hrs?|h|days?|d|weeks?|months?|years?|"
+    r"milliseconds?|ms|microseconds?|us|nanoseconds?|ns)\s+since\s+\S", re.IGNORECASE)
+
+
+def check_time_values(name, variable, ticks):
+    """Check stored time values before any packing operation changes their domain."""
+    a = variable.attrs
+    dtype = ticks.dtype
+    if dtype.kind not in "if" or label(a.get("_Unsigned", "false")).lower() != "false":
+        raise Problem(f"{name}: expected a signed integer or floating-point time coordinate")
+
+    def attribute(key, length, encoded=True):
+        arr = np.asarray(a[key])
+        if arr.dtype.kind not in "if" or arr.ndim > 1 or (length and arr.size != length):
+            raise Problem(f"{name}.{key}: invalid numeric attribute shape or type")
+        if encoded and (arr.dtype.kind, arr.itemsize) != (dtype.kind, dtype.itemsize):
+            byte_range = variable.kind == "b" and key.startswith("valid_") and arr.dtype.kind == "i"
+            if not byte_range:
+                raise Problem(f"{name}.{key}: attribute must use the stored time type")
+        return arr.reshape(-1)
+
+    def packing(key, default):
+        value = attribute(key, 1, encoded=False)[0] if key in a else default
+        if not np.isfinite(value):
+            raise Problem(f"{name}.{key}: packing requires a finite scalar")
+        return value
+
+    if not np.isfinite(ticks).all():
+        raise Problem(f"{name}: assigned observations have nonfinite times")
+    if "_FillValue" in a:
+        fill = attribute("_FillValue", 1)[0]
+    elif variable.kind != "b":
+        fill = dtype.type(DEFAULT_FILL[variable.kind])
+    else:
+        fill = None
+    if fill is not None and np.any(ticks == fill):
+        raise Problem(f"{name}: assigned observations contain the fill value")
+    if "missing_value" in a and np.isin(ticks, attribute("missing_value", None)).any():
+        raise Problem(f"{name}: assigned observations contain missing_value")
+
+    lo = hi = None
+    if "valid_range" in a:
+        if "valid_min" in a or "valid_max" in a:
+            raise Problem(f"{name}: valid_range conflicts with valid_min or valid_max")
+        lo, hi = attribute("valid_range", 2)
+    elif "valid_min" in a or "valid_max" in a:
+        lo = attribute("valid_min", 1)[0] if "valid_min" in a else None
+        hi = attribute("valid_max", 1)[0] if "valid_max" in a else None
+    elif fill is not None and np.isfinite(fill):
+        # Generic netCDF readers infer a valid boundary one integer step or
+        # two representable floating-point steps toward the interior.
+        direction = -1 if fill > 0 else 1
+        if dtype.kind == "i":
+            boundary = int(fill) + direction
+        else:
+            toward = dtype.type(-np.inf if direction < 0 else np.inf)
+            boundary = np.nextafter(np.nextafter(fill, toward), toward)
+        if direction < 0:
+            hi = boundary
+        else:
+            lo = boundary
+    if any(np.isnan(v) for v in (lo, hi) if v is not None) or (lo is not None and hi is not None and lo > hi):
+        raise Problem(f"{name}: invalid lower or upper valid bound")
+    if (lo is not None and np.any(ticks < lo)) or (hi is not None and np.any(ticks > hi)):
+        raise Problem(f"{name}: assigned time outside its stored valid range")
+    packing("add_offset", 0)
+    return packing("scale_factor", 1)
+
+
 def check_measurements(ds, station, sample, owners):
     times = []
     for name, v in ds.variables.items():
@@ -136,20 +233,16 @@ def check_measurements(ds, station, sample, owners):
             if bound.dims[:-1] != v.dims or len(bound.dims) != len(v.dims) + 1:
                 raise Problem(f"{name}.bounds must have coordinate dimensions followed by a vertex dimension")
         if v.dims == (sample,) and (label(v.attrs.get("standard_name", "")) == "time"
-                                    or label(v.attrs.get("axis", "")).upper() == "T"):
+                                    or label(v.attrs.get("axis", "")).upper() == "T"
+                                    or TIME_UNITS.match(label(v.attrs.get("units", "")).strip())):
             times.append((name, v))
     if not times:
-        return ["no time coordinate marked standard_name=time or axis=T along the sample dimension"]
+        return ["no time coordinate identified by standard_name, axis, or reference-time units along the sample dimension"]
     grouped = np.argsort(owners, kind="stable")
     same_station = owners[grouped][1:] == owners[grouped][:-1]
     for name, v in times:
-        if v.data.dtype.kind not in "ifu":
-            raise Problem(f"{name}: expected numeric time coordinate")
         ticks = v.data[grouped]
-        fills = [*np.atleast_1d(v.attrs.get("missing_value", [])), *np.atleast_1d(v.attrs.get("_FillValue", []))]
-        if not np.isfinite(ticks).all() or any(np.any(ticks == fill) for fill in fills):
-            raise Problem(f"{name}: assigned observations have missing times")
-        scale = v.attrs.get("scale_factor", 1)
+        scale = check_time_values(name, v, ticks)
         increasing = ticks[1:] > ticks[:-1] if scale > 0 else ticks[1:] < ticks[:-1]
         if scale == 0 or np.any(same_station & ~increasing):
             raise Problem(f"{name}: times must strictly increase within each station")
@@ -351,17 +444,20 @@ def publish(model, path):
     path = Path(path)
     if path.exists():
         raise Problem(f"output already exists: {path}")
-    fd, staged = tempfile.mkstemp(dir=path.parent, prefix=".cf-repack-", suffix=".nc")
-    os.close(fd)
-    try:
-        write(staged, model)
-        reopened = read(staged)
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".cf-repack-") as staging:
+        raw = Path(staging) / "data.nc"
+        write(raw, model)
+        artifact = raw
+        if path.suffix.lower() == ".gz":
+            artifact = Path(staging) / "data.nc.gz"
+            with raw.open("rb") as source, artifact.open("wb") as sink:
+                with gzip.GzipFile(fileobj=sink, filename="", mode="wb", mtime=0) as archive:
+                    shutil.copyfileobj(source, archive, length=1024 ** 2)
+        reopened = read(artifact)
         compare(model, reopened)
         layout = inspect(reopened)
         checked_record(reopened, layout)
-        os.link(staged, path)
-    finally:
-        os.unlink(staged)
+        os.link(artifact, path)
 
 
 def summary(ds):
@@ -379,7 +475,7 @@ def main(argv=None):
     commands.add_parser("audit", help="inspect CF station/sample ownership and references").add_argument("input")
     transform = commands.add_parser("repack", help="convert layout, or restore an earlier conversion")
     transform.add_argument("input")
-    transform.add_argument("output")
+    transform.add_argument("output", help="new CDF path; a .gz suffix writes a gzip archive")
     transform.add_argument("--to", required=True, choices=["indexed", "contiguous"])
     verify = commands.add_parser("verify", help="compare raw variable values, dimensions, types and attributes")
     verify.add_argument("input")
@@ -398,7 +494,7 @@ def main(argv=None):
             out = summary(result)
         print(json.dumps(out, ensure_ascii=False))
         return 0
-    except (ValueError, TypeError, KeyError, IndexError, OverflowError, OSError) as error:
+    except (ValueError, TypeError, KeyError, IndexError, OverflowError, OSError, EOFError, struct.error) as error:
         print(f"cf-ragged-repack: {error}", file=sys.stderr)
         return 2
 
