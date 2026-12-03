@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ebe8de"><title>回录之室 · Room Palimpsest</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+<header><div class="wordmark"><span class="mark" aria-hidden="true">≋</span> 回录声音档案</div><span class="mast-en">ARCHIVE OF ROOM TONES</span></header>
+<section class="intro"><div><p class="eyebrow">ROOM PALIMPSEST</p><h1>回录之室</h1></div>
+<p class="lede">让房间反复听见同一段声音。<br>每次回录，都把上一代的余音送回原处。</p></section>
+<div class="desk">
+<section class="listening" aria-label="试听工作面">
+<div class="plate">
+<div class="plot-heading"><div><span class="plate-label">时频印相 <i>/</i> SPECTROGRAM</span><h2 id="plot-title">第 0 代 · 原声</h2></div><div class="scale"><span></span><small>−76 → 0 dBFS</small></div></div>
+<div class="chartrow"><div class="freq" aria-hidden="true"><span data-hz="4000">4k</span><span data-hz="1000">1k</span><span data-hz="250">250</span><span data-hz="80">80</span></div><div class="field"><canvas id="spectrum" role="img" aria-label="横轴为时间、纵轴为频率的当前代声谱图"></canvas><div id="cursor" hidden></div></div></div>
+<div class="chartfoot"><span>Hz</span><div class="times" id="times"></div></div>
+</div>
+<div class="transport">
+<button type="button" class="primary" id="play" disabled><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">播放试听</span></button>
+<span class="time"><b id="elapsed">0.00</b> / <span id="length">—</span> s</span>
+<span class="transport-state" id="transport-state">准备中</span></div>
+<fieldset id="stops" disabled><legend>回录代数 <small>GENERATION</small></legend><div class="stops">
+<button type="button" data-gen="0" aria-pressed="true"><b>00</b><span>原声</span></button>
+<button type="button" data-gen="1" aria-pressed="false"><b>01</b><span>初次回录</span></button>
+<button type="button" data-gen="4" aria-pressed="false"><b>04</b><span>第四代</span></button>
+<button type="button" data-gen="8" aria-pressed="false"><b>08</b><span>第八代</span></button></div></fieldset>
+</section>
+<aside aria-label="空间、音源与演出">
+<div class="sectiontitle"><h2>房间档案</h2><small>ROOM FILE</small></div>
+<div class="roomsketch"><canvas id="room-art" width="510" height="192" role="img" aria-label="模拟空间轴测剖面示意"></canvas><span id="room-code">A</span></div>
+<label class="select-label" for="room">模拟空间</label>
+<select id="room"><option value="stair">水泥楼梯间</option><option value="cistern">拱顶蓄水池</option><option value="booth">木壁小室</option></select>
+<p id="room-notes"></p>
+<div class="source"><div class="sectiontitle"><h2>声源</h2><small>SOURCE</small></div>
+<strong id="source-name">《门里》</strong><p id="source-desc">原创合成元音与敲击 · 4.55 秒</p>
+<div class="source-ops"><label class="filebutton">导入 WAV<input id="local" type="file" accept=".wav,audio/wav,audio/x-wav"></label><button hidden id="reset" type="button">恢复《门里》</button></div></div>
+<div class="export"><div class="sectiontitle"><h2>演出节目单</h2><small>PROGRAMME</small></div>
+<p id="program">第 0 代</p><button type="button" id="download" disabled>导出演出 WAV <span aria-hidden="true">↓</span></button></div>
+</aside></div>
+<footer><span id="status" role="status" aria-live="polite">正在显影声谱…</span><span>MONO ✳ 16 kHz</span></footer>
+</main><script type="module" src="app.mjs"></script></body></html>

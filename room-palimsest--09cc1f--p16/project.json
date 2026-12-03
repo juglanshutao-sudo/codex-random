@@ -1,0 +1,49 @@
+{
+  "project_id": "20261202-09cc1fc359-P16",
+  "batch_id": "20261202-09cc1fc359",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "回录之室",
+  "category": "A",
+  "directory": "room-palimsest--09cc1f--p16",
+  "purpose": "愿意戴耳机探索空间共振的观众与声音作者",
+  "user_action": "播放一段原创读音与敲击，选定一个房间，逐代将上一代输出送回同一房间，切换第0、1、4、8代或导出一段演出。",
+  "core_mechanism": "用自定短反射与衰减振荡构成离散脉冲响应，每代对前代进行线性卷积、等响处理及有界尾音保留；谱图逐步显示相对放大的房间频带。",
+  "inputs_outputs": "原创音频或本地短 WAV、房间响应、代数 → 代际声音、频谱、按代排列的演出 WAV。",
+  "technical_form": "离线静态 ES 模块网页、Web Worker、Web Audio、Canvas，Node 复算与 Playwright 验证",
+  "keywords": [
+    "room impulse",
+    "Lucier",
+    "re-record",
+    "repeated convolution",
+    "回录",
+    "反复录音",
+    "房间共振",
+    "three-door-chimes",
+    "衰减积分"
+  ],
+  "status": "V1 待独立审核",
+  "version": "V1",
+  "run": "python3 -m http.server 8016 --bind 127.0.0.1",
+  "entry": "index.html",
+  "demo": "evidence/stair-programme.wav",
+  "stages": "STAGES.md",
+  "evidence": {
+    "V0": [
+      "tests/v0.mjs",
+      "evidence/v0.json"
+    ],
+    "V1": [
+      "samples/door-original.wav",
+      "samples/stair-generation-8.wav",
+      "tests/browser.py",
+      "evidence/browser.json",
+      "evidence/stair-programme.wav",
+      "evidence/desktop-original.png",
+      "evidence/desktop-generation-8.png",
+      "evidence/mobile-generation-4.png",
+      "evidence/v1-media.json"
+    ]
+  },
+  "demand_evidence": "brief.json"
+}

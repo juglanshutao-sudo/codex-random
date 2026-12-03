@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183c34"><meta name="description" content="在六乘六棋盘上沿苏拉卡尔塔的八条环轨吃子。练习残局，同屏双人，与电脑对弈，或逐手重放。"><title>环轨吃子 · Loopward</title><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<body>
+<header class="mast"><div class="wrap mast-in"><div class="brand"><img src="icon.svg" alt=""><span>Loopward</span></div><button id="rules" class="lightbutton"><span aria-hidden="true">ⓘ</span> 棋规</button></div></header>
+<main class="wrap">
+<div class="headline"><div><div class="eyebrow">BAS BASAN SEPUR</div><h1>环轨吃子</h1></div><button id="newgame" class="paperbutton"><b aria-hidden="true">＋</b> 新棋局</button></div>
+<div class="workspace">
+<section class="table" aria-label="对局棋盘">
+<div class="tablehead"><div><small id="setupType"></small> <strong id="setupName"></strong></div><span id="modeMark"></span></div>
+<div class="board-sheet"><svg id="board" viewBox="-2.52 -2.52 10.04 10.04" role="group" aria-label="六乘六环轨棋盘，方向键移动，回车选择交点"></svg></div>
+<div id="boardbar"><div><span id="barTitle"></span><small id="barInfo"></small></div><div class="bar-buttons"><button id="swap" hidden>换路线</button><button id="confirm" hidden>确认吃子</button></div></div>
+</section>
+<aside>
+<section class="desk turnbox"><div class="sectionhead"><h2>对局</h2><span id="ply"></span></div><div class="turntitle"><span id="turnStone" class="stone jade"></span><strong id="turn" aria-live="polite"></strong></div><p id="advice"></p><div class="countrow"><div><i class="stone jade"></i> 青方 <b id="jc"></b></div><div><i class="stone red"></i> 朱方 <b id="rc"></b></div></div></section>
+<section class="desk trackbox"><div class="sectionhead"><h2>线路手记</h2><span lang="en">ROUTE</span></div><div id="routeText"></div></section>
+<section class="desk recordbox"><div class="sectionhead"><h2>棋谱</h2><span lang="en">SCORE SHEET</span></div><div id="history"></div><div class="transport"><button id="first" aria-label="回到开局">⇤</button><button id="prev" aria-label="上一手">‹</button><output id="cursor"></output><button id="next" aria-label="下一手">›</button><button id="last" aria-label="回到实况">⇥</button></div><div class="record-tools"><button id="save">导出棋谱</button><button id="open">导入棋谱</button><button id="draw">和议</button></div><input type="file" id="file" accept=".json,application/json" hidden></section>
+</aside></div>
+<p id="notice" role="status"></p>
+</main>
+<dialog id="dialog"><form method="dialog" id="dialogForm"><div class="dialog-head"><h2 id="dialogTitle"></h2><button type="button" class="close" aria-label="关闭">×</button></div><div id="dialogBody"></div><div class="dialog-actions"><button id="cancel" value="cancel">取消</button><button id="accept" value="accept" class="primary"></button></div></form></dialog>
+<script type="module" src="app.mjs"></script></body></html>

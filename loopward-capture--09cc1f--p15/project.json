@@ -1,0 +1,79 @@
+{
+  "slug": "loopward-capture",
+  "title": "环轨吃子",
+  "slot": "P15",
+  "category": "B",
+  "user": "喜欢看清路线再出手的单人和同屏双人棋手",
+  "action": "在六乘六棋盘移动棋子，切向驶入一个或多个外环，沿畅通的轨道吃掉首个敌子；从练习残局进入完整对局。",
+  "mechanism": "有向状态记录所在交点、来向和是否过环，沿既定切线转移，遇首个占位即停，检测重复状态防止空轨死循环；普通移动独立采用八邻接。",
+  "io": "开局或残局和逐手选择 → 全程可视化吃子路径、胜负或和议、重放棋谱。",
+  "delta": "terrace-herd 使用虎跳过羊并落在空格；本作必须先过外环、沿无阻路线到达对方占位，路径方向在空交点不能任意转弯。",
+  "code_directory": "loopward-capture--09cc1f--p15",
+  "owner": "/root/p15",
+  "batch": "20261202-09cc1fc359",
+  "status": "V1 待独立评审",
+  "version": "V1",
+  "technology": "原生 HTML/CSS/SVG/ECMAScript 模块，本机浏览器运行，无前端依赖",
+  "keywords": [
+    "Surakarta",
+    "Bas Basan Sepur",
+    "苏拉卡尔塔",
+    "环轨吃子",
+    "泗水棋",
+    "外环吃子",
+    "terrace-herd"
+  ],
+  "entrypoint": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "sources": [
+    {
+      "name": "Ludii · Surakarta",
+      "url": "https://ludii.games/details.php?keyword=Surakarta",
+      "observation": "棋谱条目给出六乘六结构、经外环替换捕获及全吃结局。"
+    },
+    {
+      "name": "Quirios · Surakarta rules",
+      "url": "https://www.quirios.com/wp-content/uploads/2024/12/Regles-de-Surakarta-ENG.pdf",
+      "observation": "图示规定从切线进入和离开八条环轨，全程不得越子，吃子可选。"
+    },
+    {
+      "name": "Bead Game · Surakarta",
+      "url": "https://www.bead.game/games/traditional/surakarta",
+      "observation": "同样采用邻格普通步与外环捕获，但还列有成排连吃的版本，应在规则选择上明确区分。"
+    }
+  ],
+  "demo": "evidence/local-match.json",
+  "preview": "evidence/desktop-route.png",
+  "versions": {
+    "V0": {
+      "implementation": [
+        "engine.mjs",
+        "checks/v0.mjs"
+      ],
+      "evidence": [
+        "evidence/v0.txt"
+      ]
+    },
+    "V1": {
+      "implementation": [
+        "game.mjs",
+        "app.mjs",
+        "index.html",
+        "style.css",
+        "checks/games.mjs",
+        "checks/browser.py"
+      ],
+      "evidence": [
+        "evidence/browser.txt",
+        "evidence/engine.txt",
+        "evidence/local-match.json",
+        "evidence/solo-match.json",
+        "evidence/desktop-opening.png",
+        "evidence/desktop-route.png",
+        "evidence/desktop-ending.png",
+        "evidence/mobile-route.png",
+        "evidence/mobile-ending.png",
+        "STAGES.md"
+      ]
+    }
+  }
+}
