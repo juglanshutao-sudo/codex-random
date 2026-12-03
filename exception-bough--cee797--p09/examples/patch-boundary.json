@@ -1,0 +1,7 @@
+{
+  "tree": {"group": "batch", "children": [{"id": "a", "type": "ValueError", "message": "input"}]},
+  "handlers": [
+    {"id": "convert", "types": ["ValueError"], "action": "raise_new",
+     "exception": {"id": "new", "type": "RuntimeError", "message": "translated"}}
+  ]
+}

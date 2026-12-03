@@ -89,8 +89,8 @@ def validate(document):
             expected.add("exception")
         fields(rule, expected, path)
         name(rule["id"], f"{path}.id", handlers)
-        if action not in ("swallow", "reraise", "raise_new"):
-            raise InputError(f"{path}.action: expected swallow, reraise or raise_new")
+        if action not in ("swallow", "reraise", "raise_matched", "raise_new"):
+            raise InputError(f"{path}.action: expected swallow, reraise, raise_matched or raise_new")
         if not isinstance(rule["types"], list) or not rule["types"]:
             raise InputError(f"{path}.types: expected a nonempty array of types")
         for j, value in enumerate(rule["types"]):
@@ -108,40 +108,60 @@ def project(node, selected):
     return {"group": node["group"], "children": children} if children else None
 
 
-def analyze(document):
+def analyze(document, *, explain=False):
+    if sys.version_info < (3, 11, 4):
+        raise InputError("analysis requires Python 3.11.4+ for native single-replacement semantics")
     originals = validate(document)
     root = document["tree"]
     remaining, reraised = set(originals), set()
     sources = {key: {"id": key, "origin": "original", "path": path, "handler": None,
                      "outcome": "unmatched"} for key, (_, path) in originals.items()}
-    new_errors, steps = [], []
+    parts, steps, routing = [], [], []
     for rule in document["handlers"]:
         classes = tuple(MATCH_TYPES[t] for t in rule["types"])
         matched = {key for key in remaining if issubclass(LEAF_TYPES[originals[key][0]["type"]], classes)}
         remaining.difference_update(matched)
         action = rule["action"]
+        matched_tree = project(root, matched)
         steps.append({"handler": rule["id"], "action": action, "executed": bool(matched),
-                      "matched": project(root, matched), "remaining": project(root, remaining)})
+                      "matched": matched_tree, "remaining": project(root, remaining)})
         for key in matched:
             sources[key].update(handler=rule["id"], outcome={"swallow": "swallowed",
-                                "reraise": "reraised", "raise_new": "replaced"}[action])
+                                "reraise": "reraised", "raise_matched": "explicitly_raised",
+                                "raise_new": "replaced"}[action])
         if action == "reraise":
             reraised.update(matched)
+        if matched and action == "raise_matched":
+            parts.append(matched_tree)
         if matched and action == "raise_new":
             exc = dict(rule["exception"])
-            new_errors.append(exc)
+            parts.append(exc)
             sources[exc["id"]] = {"id": exc["id"], "origin": "handler", "handler": rule["id"],
                                   "outcome": "raised_new", "path": None}
 
-    parts = new_errors.copy()
-    old = project(root, remaining | reraised)
+        if explain and matched and action in ("raise_new", "raise_matched"):
+            routing.append({"kind": action, "handler": rule["id"],
+                            "source_ids": [key for key in originals if key in matched],
+                            "context": matched_tree if action == "raise_new" else None})
+
+    retained = remaining | reraised
+    old = project(root, retained)
     if old is not None:
         parts.append(old)
+        if explain:
+            routing.append({"kind": "original_projection", "handler": None,
+                            "source_ids": [key for key in originals if key in retained],
+                            "context": None})
     final = None
     if parts:
         final = parts[0] if len(parts) == 1 else {"group": "", "children": parts}
-    return {"steps": steps, "status": "propagated" if parts else "handled",
-            "final": final, "leaves": list(sources.values())}
+    result = {"steps": steps, "status": "propagated" if parts else "handled",
+              "final": final, "leaves": list(sources.values())}
+    if explain:
+        for i, entry in enumerate(routing):
+            entry["final_path"] = [i] if len(parts) > 1 else []
+        result["propagation"] = routing
+    return result
 
 
 def unique_members(pairs):
@@ -154,9 +174,11 @@ def unique_members(pairs):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Analysis targets Python 3.11.4+ except* semantics.")
     parser.add_argument("input", nargs="?", default="-", help="UTF-8 JSON file, or - for stdin")
     parser.add_argument("--types", action="store_true", help="list supported types and exit")
+    parser.add_argument("--explain", action="store_true",
+                        help="include final branch paths, source leaf IDs and implicit contexts")
     args = parser.parse_args(argv)
     try:
         if args.types:
@@ -167,7 +189,7 @@ def main(argv=None):
             else:
                 with open(args.input, encoding="utf-8") as source:
                     doc = json.load(source, object_pairs_hook=unique_members)
-            result = analyze(doc)
+            result = analyze(doc, explain=args.explain)
         print(json.dumps(result, ensure_ascii=True, indent=2))
     except (ValueError, OSError, RecursionError) as exc:
         print(f"bough: {exc}", file=sys.stderr)

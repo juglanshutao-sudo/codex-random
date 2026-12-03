@@ -22,7 +22,7 @@ def encode(exc, ids):
     return {"id": ids[exc], "type": type(exc).__name__, "message": exc.args[0]}
 
 
-def dispatch(tree, rules):
+def dispatch(tree, rules, *, inspect_routes=False):
     if len(rules) > 4:
         raise ValueError("the independent native fixture supports four slots")
     ids = {}
@@ -39,6 +39,8 @@ def dispatch(tree, rules):
 
     remainder = None
     final = None
+    emissions = {}
+    routes = []
     try:
         try:
             raise root
@@ -46,32 +48,72 @@ def dispatch(tree, rules):
             hits[0] = encode(part, ids)
             if actions[0] == "reraise":
                 raise
+            if actions[0] == "raise_matched":
+                emissions[part] = rules[0]
+                raise part
             if actions[0] == "raise_new":
+                emissions[new[0]] = rules[0]
                 raise new[0]
         except* types[1] as part:
             hits[1] = encode(part, ids)
             if actions[1] == "reraise":
                 raise
+            if actions[1] == "raise_matched":
+                emissions[part] = rules[1]
+                raise part
             if actions[1] == "raise_new":
+                emissions[new[1]] = rules[1]
                 raise new[1]
         except* types[2] as part:
             hits[2] = encode(part, ids)
             if actions[2] == "reraise":
                 raise
+            if actions[2] == "raise_matched":
+                emissions[part] = rules[2]
+                raise part
             if actions[2] == "raise_new":
+                emissions[new[2]] = rules[2]
                 raise new[2]
         except* types[3] as part:
             hits[3] = encode(part, ids)
             if actions[3] == "reraise":
                 raise
+            if actions[3] == "raise_matched":
+                emissions[part] = rules[3]
+                raise part
             if actions[3] == "raise_new":
+                emissions[new[3]] = rules[3]
                 raise new[3]
         except* Exception as rest:
             remainder = encode(rest, ids)
             raise
     except Exception as end:
         final = encode(end, ids)
-    return hits[:len(rules)], remainder, final
+        if inspect_routes:
+            def emitted_by(branch):
+                if branch in emissions:
+                    return emissions[branch]
+                # CPython may derive another group for a whole-root explicit raise.
+                # The original leaf objects, order and full group shape still identify that route.
+                if isinstance(branch, ExceptionGroup):
+                    observed = encode(branch, ids)
+                    for exc, rule in emissions.items():
+                        if rule["action"] == "raise_matched" and encode(exc, ids) == observed:
+                            return rule
+                return None
+
+            branches = [(end, [])]
+            if isinstance(end, ExceptionGroup) and emitted_by(end) is None:
+                if any(emitted_by(child) is not None for child in end.exceptions):
+                    branches = [(child, [i]) for i, child in enumerate(end.exceptions)]
+            for branch, path in branches:
+                rule = emitted_by(branch)
+                context = encode(branch.__context__, ids)
+                source = context if rule and rule["action"] == "raise_new" else encode(branch, ids)
+                routes.append({"final_path": path, "kind": rule["action"] if rule else "original_projection",
+                               "handler": rule["id"] if rule else None, "context": context,
+                               "source_ids": [n["id"] for n, _ in walk(source)]})
+    return hits[:len(rules)], remainder, final, routes
 
 
 def walk(tree, path=()):
@@ -84,9 +126,9 @@ def walk(tree, path=()):
         yield tree, list(path)
 
 
-def trace(doc):
+def trace(doc, *, explain=False):
     tree, rules = doc["tree"], doc["handlers"]
-    hits, tail, final = dispatch(tree, rules)
+    hits, tail, final, routes = dispatch(tree, rules, inspect_routes=explain)
     origins = {n["id"]: {"id": n["id"], "origin": "original", "path": p, "handler": None,
                           "outcome": "unmatched"} for n, p in walk(tree)}
     steps = []
@@ -99,10 +141,13 @@ def trace(doc):
             row = origins[n["id"]]
             row["handler"] = rule["id"]
             row["outcome"] = {"swallow": "swallowed", "reraise": "reraised",
-                              "raise_new": "replaced"}[rule["action"]]
+                              "raise_matched": "explicitly_raised", "raise_new": "replaced"}[rule["action"]]
         if hit is not None and rule["action"] == "raise_new":
             key = rule["exception"]["id"]
             origins[key] = {"id": key, "origin": "handler", "handler": rule["id"], "path": None,
                             "outcome": "raised_new"}
-    return {"steps": steps, "final": final, "status": "handled" if final is None else "propagated",
-            "leaves": list(origins.values())}
+    result = {"steps": steps, "final": final, "status": "handled" if final is None else "propagated",
+              "leaves": list(origins.values())}
+    if explain:
+        result["propagation"] = routes
+    return result

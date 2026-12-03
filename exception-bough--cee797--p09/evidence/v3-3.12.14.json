@@ -1,0 +1,294 @@
+{
+  "runtime": "CPython 3.12.14",
+  "baseline": {
+    "cases": 442,
+    "handler_steps": 883,
+    "model_exact_trace": 442,
+    "model_exact_final": 442,
+    "baseline_exact_final": 93
+  },
+  "expanded_matrix": {
+    "cases": 512,
+    "steps": 1024,
+    "branch_paths": 624,
+    "original_projection": 320,
+    "raise_matched": 152,
+    "raise_new": 152,
+    "contexts_with_multiple_sources": 96
+  },
+  "explicit_demo_routes": [
+    {
+      "final_path": [
+        0
+      ],
+      "kind": "raise_new",
+      "handler": "translate",
+      "context": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_ids": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "final_path": [
+        1
+      ],
+      "kind": "raise_matched",
+      "handler": "explicit",
+      "context": null,
+      "source_ids": [
+        "b"
+      ]
+    },
+    {
+      "final_path": [
+        2
+      ],
+      "kind": "original_projection",
+      "handler": null,
+      "context": null,
+      "source_ids": [
+        "d",
+        "e"
+      ]
+    }
+  ],
+  "bare_variant_routes": [
+    {
+      "kind": "raise_new",
+      "handler": "translate",
+      "source_ids": [
+        "a",
+        "c"
+      ],
+      "context": {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "final_path": [
+        0
+      ]
+    },
+    {
+      "kind": "original_projection",
+      "handler": null,
+      "source_ids": [
+        "b",
+        "d",
+        "e"
+      ],
+      "context": null,
+      "final_path": [
+        1
+      ]
+    }
+  ],
+  "native_taskgroup": {
+    "input_from_taskgroup": {
+      "tree": {
+        "group": "unhandled errors in a TaskGroup",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "id": "b",
+            "type": "KeyError",
+            "message": "same"
+          },
+          {
+            "id": "c",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "id": "d",
+            "type": "TypeError",
+            "message": "same"
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      },
+      "handlers": [
+        {
+          "id": "h0",
+          "types": [
+            "ValueError"
+          ],
+          "action": "raise_new",
+          "exception": {
+            "id": "replacement",
+            "type": "RuntimeError",
+            "message": "invalid batch"
+          }
+        },
+        {
+          "id": "h1",
+          "types": [
+            "LookupError"
+          ],
+          "action": "raise_matched"
+        },
+        {
+          "id": "h2",
+          "types": [
+            "OSError"
+          ],
+          "action": "reraise"
+        }
+      ]
+    },
+    "actual_final": {
+      "group": "",
+      "children": [
+        {
+          "id": "replacement",
+          "type": "RuntimeError",
+          "message": "invalid batch"
+        },
+        {
+          "group": "unhandled errors in a TaskGroup",
+          "children": [
+            {
+              "id": "b",
+              "type": "KeyError",
+              "message": "same"
+            }
+          ]
+        },
+        {
+          "group": "unhandled errors in a TaskGroup",
+          "children": [
+            {
+              "id": "d",
+              "type": "TypeError",
+              "message": "same"
+            },
+            {
+              "id": "e",
+              "type": "OSError",
+              "message": "same"
+            }
+          ]
+        }
+      ]
+    },
+    "actual_new_context": {
+      "group": "unhandled errors in a TaskGroup",
+      "children": [
+        {
+          "id": "a",
+          "type": "ValueError",
+          "message": "same"
+        },
+        {
+          "id": "c",
+          "type": "ValueError",
+          "message": "same"
+        }
+      ]
+    },
+    "model_routes": [
+      {
+        "kind": "raise_new",
+        "handler": "h0",
+        "source_ids": [
+          "a",
+          "c"
+        ],
+        "context": {
+          "group": "unhandled errors in a TaskGroup",
+          "children": [
+            {
+              "id": "a",
+              "type": "ValueError",
+              "message": "same"
+            },
+            {
+              "id": "c",
+              "type": "ValueError",
+              "message": "same"
+            }
+          ]
+        },
+        "final_path": [
+          0
+        ]
+      },
+      {
+        "kind": "raise_matched",
+        "handler": "h1",
+        "source_ids": [
+          "b"
+        ],
+        "context": null,
+        "final_path": [
+          1
+        ]
+      },
+      {
+        "kind": "original_projection",
+        "handler": null,
+        "source_ids": [
+          "d",
+          "e"
+        ],
+        "context": null,
+        "final_path": [
+          2
+        ]
+      }
+    ]
+  }
+}

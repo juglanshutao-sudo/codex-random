@@ -2,14 +2,14 @@
   "title": "异常分枝簿",
   "category": "G",
   "core_mechanism": "对叶类型按内建异常继承关系切分，保留祖先、原始叶身份和次序。每个处理器只看前序剩余子树，再把原样重抛和未命中的叶按原树结构投影合并，将处理器中新抛的异常独立归集。",
-  "status": "待独立评审",
+  "status": "待独立复验",
   "project_id": "20261202-cee797083aff-P09",
   "batch_id": "20261202-cee797083aff",
-  "version": "V1",
+  "version": "V3",
   "owner": "/root/p09",
   "path": "exception-bough--cee797--p09",
-  "run": "python3 bough.py examples/batch.json",
-  "demo": "examples/batch.trace.json",
+  "run": "python3 bough.py --explain examples/branch-origins.json",
+  "demo": "examples/branch-origins.trace.json",
   "keywords": [
     "Python",
     "ExceptionGroup",
@@ -17,6 +17,9 @@
     "异常树",
     "原样重抛",
     "叶身份",
-    "并发错误"
+    "并发错误",
+    "显式重抛",
+    "异常上下文",
+    "TaskGroup"
   ]
 }
