@@ -1,0 +1,3 @@
+linear red : Ticket;
+rule stamp : Ticket -o Receipt;
+goal Receipt * Receipt * Key;

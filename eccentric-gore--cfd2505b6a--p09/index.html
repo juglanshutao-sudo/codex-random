@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>偏心放样尺 · 圆管纸样工作台</title><link rel="stylesheet" href="style.css">
+<body><div class="workspace">
+<header><div class="identity"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M2 27L13 5H26L36 27ZM13 5L20 27L26 5M2 27L26 5" fill="none" stroke="#ffc777" stroke-width="1.8"/></svg><span>偏心放样尺</span></div><div class="fileops"><button id="openJob">打开工单</button><button id="saveJob" data-output>保存工单</button><input hidden type="file" id="file" accept=".json,application/json"></div></header>
+<main><div class="intro"><div><p class="kicker">平行圆口 &nbsp;/&nbsp; 毫米纸样</p><h1>偏心异径管<span>展开工作台</span></h1></div><div class="printwrap"><div class="intro-actions"><button id="svgBtn" data-output>下载毫米 SVG</button><button id="printBtn" class="primary" data-output>打印 A4 拼图 ↗</button></div><p id="printPlan"></p></div></div>
+<div class="desk"><section class="controls panel"><div class="heading"><h2>工件尺寸</h2><small>mm</small></div><label class="case">装入样例<select id="preset"><option value="custom">自定工件</option><option value="flush">齐边大小头 · 300 / 150</option><option value="skew">双向偏心 · 160 / 100</option><option value="tube">同径直管 · 80 / 80</option></select></label>
+<form id="params"><div class="fields" id="first"></div><h3>分段与接缝</h3><div class="fields" id="second"></div></form>
+<p class="hint">从小口向下俯视，起缝角从 +X 轴逆时针量取。搭边设为 0 可制作对接纸样。</p><div class="jobline">工单 <b id="jobId"></b></div><p id="state" role="status"></p></section>
+<section class="viewer"><div class="viewhead"><h2 id="viewTitle">放样图</h2><div class="switch"><button id="flatBtn" aria-pressed="true">展开</button><button id="formBtn" aria-pressed="false">成形</button></div></div><div id="canvas"></div><div class="legend"><span><i class="cut"></i>裁切线</span><span><i class="crease"></i>母线</span><span><i class="diag"></i>三角对角线</span><span class="seamLegend">S1 ↔ S2 合缝</span></div>
+<div class="inspector"><label for="station">检视分片 <output id="part"></output></label><input type="range" id="station" min="1" value="7"><span id="reading"></span></div></section>
+</div>
+<section class="audit panel"><div class="heading"><h2>边长检验</h2><button id="csvBtn" data-output>下载真长 CSV ↓</button></div><div class="metrics" id="metrics"></div>
+<details><summary>查看当前分片的 6 条三角边</summary><p>每片分成 a、b 两个三角形。B 标记大口顶点，U 标记小口顶点。缝边按 B0 对 BN、U0 对 UN 拼接。</p><table><thead><tr><th>三角形</th><th>两端顶点</th><th>三维真长 / mm</th><th>展开长度 / mm</th></tr></thead><tbody id="edgeTable"></tbody></table></details>
+<details><summary>下料、拼纸与合缝</summary><ol><li>选择 A4 直向、缩放 100%，关闭页眉页脚。先量取横向 50 mm 和纵向 10 mm 校尺。</li><li>按行列排列拼图，裁去妨碍重叠的页边，确认工单号、版式 A4.3 与图向一致，再对齐相邻两页共享的两个 P 号十字后固定。</li><li>沿轮廓实线裁开。沿虚线母线折出多边形，小点线用来检验对角真长。</li><li>把 S1 搭边压在 S2 下方，B 对 B、U 对 U。搭边为 0 时，从内侧贴胶带对接。</li></ol></details></section>
+</main></div><div id="printArea"></div><script src="geometry.js"></script><script src="drawing.js"></script><script src="app.js"></script></body></html>

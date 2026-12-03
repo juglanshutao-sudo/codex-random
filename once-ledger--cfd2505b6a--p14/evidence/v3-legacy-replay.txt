@@ -1,0 +1,27 @@
+manual 0 PROVED  (split crate ticket stub (drop1 stub (pair open (app pass ticket)))) | *-E  [crate, pass] ⊢ (Open * Receipt)
+replay 0 VERIFIED proof d43ea86601396a2c8f0eb672d4809e343f75301f87493df77170bbbaec3d23d3
+root ['crate', 'pass'] sha256 0eb7bed7938a26ae1b4e36ff91e8030d164ff8782f2e017620cde56acd6e6193
+equivalent statement 0 VERIFIED proof d43ea86601396a2c8f0eb672d4809e343f75301f87493df77170bbbaec3d23d3
+changed target 2 REJECTED 证书指纹与待验声明不符
+changed subtree 2 REJECTED 重建的推导或守恒见证与证书不符
+changed term 2 REJECTED 1:49  root.1.1.1  重复消费 pass，首次在 1:54 root.1.1.1.0，再次在 1:59 root.1.1.1.1
+duplicate key 2 REJECTED 重复的证书字段 kind
+wrong JSON shape 2 REJECTED 未知证书格式
+truncated JSON 2 REJECTED Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+same resource twice 2 REJECTED 2:7  root  重复消费 x，首次在 2:13 root.0，再次在 2:15 root.1 | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+free variable 2 REJECTED 1:15  root  未声明的资源 alien | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+unused initial 2 REJECTED 1:34  root  初始资源未消费 unused | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+unused local 2 REJECTED 1:20  root  局部资源未消费 x@root | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+duplicate local 2 REJECTED 1:33  root  重复绑定或遮蔽 x | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+malformed 2 REJECTED 1:10  需要 )（读到 ;） | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+same output path 2 REJECTED 输出路径与源程序相同 | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.once
+search exhausted 3 子目标 3 · 分割候选 1 · 深度界 7 · 工作界 4 | UNKNOWN  达到工作预算，尚无结论
+bad depth 2 REJECTED depth 范围 0..64，work 至少为 1 | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+bad work 2 REJECTED depth 范围 0..64，work 至少为 1 | 本次未生成证书，若目标已有文件则保留原件：/tmp/tmpdlop8jry/desk.json
+bounded success 0 子目标 7157 · 分割候选 7056 · 深度界 7 · 工作界 18000 | PROVED  (bind (app cut bar) v_103 (split v_103 v_104 v_105 (pair (app rivet v_104) v_105)))
+search replay 0 VERIFIED proof f304bc232a7fa117bd9c261e3c0e8f31c1899595d609dd7b2bf1da11d63b69f1
+minimum work 0 子目标 1 · 分割候选 0 · 深度界 0 · 工作界 1 | PROVED  unit
+negative weight 1 子目标 0 · 分割候选 0 · 深度界 0 · 工作界 1 | REFUTED  原子 A 的有符号权重必须守恒。库存 -1，目标 0
+refutation replay 0 VERIFIED obstruction e8358c4273481646700e89284bfe6ba595f043328109359fd235d2d64572ca8e
+boolean for integer 2 REJECTED 重建的推导或守恒见证与证书不符
+PASS

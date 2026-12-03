@@ -1,0 +1,143 @@
+{
+  "sample_rate": 48000,
+  "common_gain": 0.56,
+  "edge_fade_seconds": 0.016,
+  "between_cues_seconds": 0.32,
+  "cues": [
+    {
+      "title": "I · 水线显影 · 线性相加",
+      "phrase": "水线显影",
+      "kind": "linear",
+      "source_start": 397241,
+      "source_end": 662069,
+      "edit_start": 0,
+      "edit_end": 264828
+    },
+    {
+      "title": "I · 水线显影 · 双边带",
+      "phrase": "水线显影",
+      "kind": "product",
+      "source_start": 397241,
+      "source_end": 662069,
+      "edit_start": 280188,
+      "edit_end": 545016
+    },
+    {
+      "title": "I · 水线显影 · 滤出低音",
+      "phrase": "水线显影",
+      "kind": "low",
+      "source_start": 397241,
+      "source_end": 662069,
+      "edit_start": 560376,
+      "edit_end": 825204
+    },
+    {
+      "title": "I · 水线显影 · 合奏关低音",
+      "phrase": "水线显影",
+      "kind": "mute",
+      "source_start": 397241,
+      "source_end": 662069,
+      "edit_start": 840564,
+      "edit_end": 1105392
+    },
+    {
+      "title": "I · 水线显影 · 原合奏",
+      "phrase": "水线显影",
+      "kind": "concert",
+      "source_start": 397241,
+      "source_end": 662069,
+      "edit_start": 1120752,
+      "edit_end": 1385580
+    },
+    {
+      "title": "II · 倒流 · 线性相加",
+      "phrase": "倒流",
+      "kind": "linear",
+      "source_start": 1000729,
+      "source_end": 1165300,
+      "edit_start": 1400940,
+      "edit_end": 1565511
+    },
+    {
+      "title": "II · 倒流 · 双边带",
+      "phrase": "倒流",
+      "kind": "product",
+      "source_start": 1000729,
+      "source_end": 1165300,
+      "edit_start": 1580871,
+      "edit_end": 1745442
+    },
+    {
+      "title": "II · 倒流 · 滤出低音",
+      "phrase": "倒流",
+      "kind": "low",
+      "source_start": 1000729,
+      "source_end": 1165300,
+      "edit_start": 1760802,
+      "edit_end": 1925373
+    },
+    {
+      "title": "II · 倒流 · 合奏关低音",
+      "phrase": "倒流",
+      "kind": "mute",
+      "source_start": 1000729,
+      "source_end": 1165300,
+      "edit_start": 1940733,
+      "edit_end": 2105304
+    },
+    {
+      "title": "II · 倒流 · 原合奏",
+      "phrase": "倒流",
+      "kind": "concert",
+      "source_start": 1000729,
+      "source_end": 1165300,
+      "edit_start": 2120664,
+      "edit_end": 2285235
+    },
+    {
+      "title": "III · 底栖 · 线性相加",
+      "phrase": "底栖",
+      "kind": "linear",
+      "source_start": 2041097,
+      "source_end": 2284477,
+      "edit_start": 2300595,
+      "edit_end": 2543975
+    },
+    {
+      "title": "III · 底栖 · 双边带",
+      "phrase": "底栖",
+      "kind": "product",
+      "source_start": 2041097,
+      "source_end": 2284477,
+      "edit_start": 2559335,
+      "edit_end": 2802715
+    },
+    {
+      "title": "III · 底栖 · 滤出低音",
+      "phrase": "底栖",
+      "kind": "low",
+      "source_start": 2041097,
+      "source_end": 2284477,
+      "edit_start": 2818075,
+      "edit_end": 3061455
+    },
+    {
+      "title": "III · 底栖 · 合奏关低音",
+      "phrase": "底栖",
+      "kind": "mute",
+      "source_start": 2041097,
+      "source_end": 2284477,
+      "edit_start": 3076815,
+      "edit_end": 3320195
+    },
+    {
+      "title": "III · 底栖 · 原合奏",
+      "phrase": "底栖",
+      "kind": "concert",
+      "source_start": 2041097,
+      "source_end": 2284477,
+      "edit_start": 3335555,
+      "edit_end": 3578935
+    }
+  ]
+}

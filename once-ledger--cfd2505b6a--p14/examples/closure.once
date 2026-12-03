@@ -1,0 +1,4 @@
+# 先保留印章，待收到物品后交付一对。印章进入闭包的线性上下文。
+linear seal : Seal;
+goal Item -o (Item * Seal);
+proof (fun item Item (pair item seal));

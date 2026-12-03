@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P10",
+  "slot": "P10",
+  "title": "下一班货列",
+  "category": "C",
+  "core_mechanism": "按站序核算区段列长与目的股道空间，基于实际位置、送达回执与装卸留置班数，跨班持久推进四面循环运单。",
+  "keywords": [
+    "模型铁路",
+    "车卡",
+    "四面运单",
+    "waybill",
+    "switch list",
+    "SQLite",
+    "班次交接"
+  ],
+  "status": "已通过独立复验",
+  "version": "3.0.0",
+  "run": "python desk.py",
+  "demo": "evidence/receipt-shift-1.html",
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "4f09d64715689aeb2dd9b16d65e4ed2a7f2542d2",
+  "showcase": {
+    "outcome": "两班实操后重印第一班，交班站、CP 8027 和 42 尺编组保持原状，十次并发交班仅留一份收据。",
+    "evidence": "evidence/v3-tests.txt",
+    "preview": "evidence/receipt-desktop.png",
+    "limit": "模拟单列模型铁路。旧班簿能恢复的字段取决于当时实际留存的回执。",
+    "exploratory": false,
+    "demand_supported": true
+  }
+}

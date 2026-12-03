@@ -1,0 +1,209 @@
+{
+  "pcm": {
+    "master": {
+      "peak": 0.514267,
+      "rms": 0.145776,
+      "frames": 2563858
+    },
+    "x": {
+      "peak": 0.710013,
+      "rms": 0.389721,
+      "frames": 2563858
+    },
+    "y": {
+      "peak": 0.730003,
+      "rms": 0.404289,
+      "frames": 2563858
+    },
+    "product": {
+      "peak": 0.51796,
+      "rms": 0.172715,
+      "frames": 2563858
+    },
+    "difference": {
+      "peak": 0.259163,
+      "rms": 0.122127,
+      "frames": 2563858
+    }
+  },
+  "product_max_abs_error": 3.42635861263485e-05,
+  "boundaries": {
+    "DC": "rejected",
+    "near_DC": "rejected",
+    "nonpositive_carrier": "rejected",
+    "Nyquist_sum": "rejected",
+    "phase_boundary_abs_error": 1e-13
+  },
+  "spectral_windows": [
+    {
+      "movement": "I",
+      "phrase": "水线显影",
+      "window_samples": [
+        408281,
+        441881
+      ],
+      "frequencies_hz": {
+        "X": [
+          587.32954,
+          587.32954,
+          -2.97
+        ],
+        "Y": [
+          734.16192,
+          734.16192,
+          -3.75
+        ],
+        "difference": [
+          146.83238,
+          146.83238,
+          -12.74
+        ],
+        "sum": [
+          1321.49146,
+          1321.49146,
+          -12.74
+        ]
+      },
+      "delta_level_dBFS": {
+        "x": -145.29,
+        "y": -143.55,
+        "linear_sum": -138.36,
+        "product": -12.74
+      }
+    },
+    {
+      "movement": "II",
+      "phrase": "倒流",
+      "window_samples": [
+        1011769,
+        1045026
+      ],
+      "frequencies_hz": {
+        "X": [
+          494.44133,
+          494.44134,
+          -2.97
+        ],
+        "Y": [
+          659.25511,
+          659.25511,
+          -3.75
+        ],
+        "difference": [
+          164.81378,
+          164.81378,
+          -12.74
+        ],
+        "sum": [
+          1153.69645,
+          1153.69645,
+          -12.74
+        ]
+      },
+      "delta_level_dBFS": {
+        "x": -136.16,
+        "y": -150.05,
+        "linear_sum": -135.78,
+        "product": -12.74
+      }
+    },
+    {
+      "movement": "III",
+      "phrase": "底栖",
+      "window_samples": [
+        2052137,
+        2085737
+      ],
+      "frequencies_hz": {
+        "X": [
+          710.57468,
+          710.57468,
+          -2.97
+        ],
+        "Y": [
+          857.40706,
+          857.40706,
+          -3.75
+        ],
+        "difference": [
+          146.83238,
+          146.83238,
+          -12.74
+        ],
+        "sum": [
+          1567.98174,
+          1567.98174,
+          -12.74
+        ]
+      },
+      "delta_level_dBFS": {
+        "x": -138.35,
+        "y": -137.14,
+        "linear_sum": -153.25,
+        "product": -12.74
+      }
+    }
+  ],
+  "decodes": {
+    "concert.m4a / master": {
+      "codec": "aac",
+      "channels": 2,
+      "correlation": 0.999944,
+      "peak": 0.515269
+    },
+    "concert.m4a / chapters": [
+      "I · 测深线",
+      "II · 逆向渡口",
+      "III · 灯灭以后"
+    ],
+    "listening-room.mka / master": {
+      "codec": "opus",
+      "channels": 2,
+      "correlation": 0.9998555,
+      "peak": 0.51282
+    },
+    "listening-room.mka / x": {
+      "codec": "opus",
+      "channels": 1,
+      "correlation": 0.9999742,
+      "peak": 0.720196
+    },
+    "listening-room.mka / y": {
+      "codec": "opus",
+      "channels": 1,
+      "correlation": 0.999973,
+      "peak": 0.74019
+    },
+    "listening-room.mka / product": {
+      "codec": "opus",
+      "channels": 1,
+      "correlation": 0.9998095,
+      "peak": 0.520127
+    },
+    "listening-room.mka / difference": {
+      "codec": "opus",
+      "channels": 1,
+      "correlation": 0.9998141,
+      "peak": 0.26906
+    },
+    "listening-room.mka / chapters": [
+      "I · 测深线",
+      "II · 逆向渡口",
+      "III · 灯灭以后"
+    ]
+  },
+  "coda_transition": {
+    "dry_sends_close_at_frame": 2041097,
+    "frames_checked": 522761,
+    "maximum_pre_decay_residual": 0.0004272591326639607,
+    "last_frame_beyond_tolerance": 2044658,
+    "first_frame_after_last_exceedance": 2044659,
+    "frames_exceeding_tolerance": 2728,
+    "max_possible_echo_delay_frames": 7536,
+    "max_error_after_modelled_reflections": 3.1525620288685996e-05,
+    "max_error_from_delay_bound_to_end": 3.1525620288685996e-05,
+    "quantization_tolerance": 4e-05
+  },
+  "mono_fold_peak": 0.5040894802697836,
+  "mono_fold_rms": 0.1370691997916183
+}

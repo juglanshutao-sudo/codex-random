@@ -1,0 +1,91 @@
+{
+  "grid": {
+    "matrices_and_differences": 729,
+    "separating_witnesses": 200,
+    "mismatches": 0
+  },
+  "depth": 4,
+  "work": 1000,
+  "cases": [
+    {
+      "source": "exchange_short",
+      "single_atom_witnesses": [],
+      "status": "REFUTED",
+      "subgoals": 0,
+      "splits": 0,
+      "kind": "weighted-obstruction",
+      "weights": {
+        "Blue": 1,
+        "Green": 1
+      },
+      "stock_weight": 1,
+      "goal_weight": 2
+    },
+    {
+      "source": "exchange_exact",
+      "single_atom_witnesses": [],
+      "status": "PROVED",
+      "subgoals": 14,
+      "splits": 9,
+      "kind": "proof",
+      "weights": {}
+    },
+    {
+      "source": "exchange_reverse",
+      "single_atom_witnesses": [],
+      "status": "UNKNOWN",
+      "subgoals": 21,
+      "splits": 20,
+      "stop": "达到深度界"
+    },
+    {
+      "source": "exchange_ratio",
+      "single_atom_witnesses": [],
+      "status": "REFUTED",
+      "subgoals": 0,
+      "splits": 0,
+      "kind": "weighted-obstruction",
+      "weights": {
+        "Blue": 3,
+        "Green": 2
+      },
+      "stock_weight": 6,
+      "goal_weight": 4
+    },
+    {
+      "source": "unknown",
+      "single_atom_witnesses": [],
+      "status": "REFUTED",
+      "subgoals": 0,
+      "splits": 0,
+      "kind": "weighted-obstruction",
+      "weights": {
+        "Ink": 1,
+        "Mark": 1
+      },
+      "stock_weight": 0,
+      "goal_weight": 1
+    },
+    {
+      "source": "exchange_parity",
+      "single_atom_witnesses": [],
+      "status": "UNKNOWN",
+      "subgoals": 52,
+      "splits": 41,
+      "stop": "达到深度界"
+    },
+    {
+      "source": "refuted",
+      "single_atom_witnesses": [
+        "Key"
+      ],
+      "status": "REFUTED",
+      "subgoals": 0,
+      "splits": 0,
+      "kind": "obstruction",
+      "weights": {},
+      "stock_weight": 0,
+      "goal_weight": 1
+    }
+  ]
+}

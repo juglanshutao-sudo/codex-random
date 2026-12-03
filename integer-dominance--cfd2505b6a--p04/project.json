@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P04",
+  "slot": "P04",
+  "title": "两种资源的一席",
+  "category": "F",
+  "core_mechanism": "按 dominant share 的离散调度对照整数公平前沿，分离碎片、平局与利用率",
+  "keywords": [
+    "多资源公平",
+    "离散调度",
+    "整数枚举",
+    "主导份额",
+    "可复现研究"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "run": "python frontier.py --case bend --floor 7/24",
+  "demo": "evidence/v3/frontier.png",
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "84f6383747454cd458a292d1b4158e2b5140a06b",
+  "showcase": {
+    "outcome": "24×18 资源池中，一个七件非支配方案允许最低份额 7/24，任何线性权重却都选不到它。",
+    "evidence": "evidence/v3/frontier.png",
+    "preview": "evidence/v3/frontier.png",
+    "limit": "整数小池穷举，未测生产集群的性能与负载。",
+    "exploratory": true,
+    "demand_supported": false
+  }
+}

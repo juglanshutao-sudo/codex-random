@@ -85,6 +85,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[批次 20261202-cfd2505b6a 的 16 项作品、运行入口和独立复验](_lab/batches/20261202-cfd2505b6a/report.md)
+
 [弦模色散尺、夜蛾小志、燕归穿线卡等 16 项作品与独立复验](_lab/batches/20261202-c42c47b00d5e/report.md)
 
 [化石末现、换装工作单及同批 16 项作品的运行与独立复验](_lab/batches/20261202-4e21931763/report.md)

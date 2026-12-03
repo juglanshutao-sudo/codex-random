@@ -4557,6 +4557,29 @@
     "path": "convergence-score--7f16ad890e--p12"
   },
   {
+    "title": "错字家谱",
+    "summary": "逐位对勘五份手稿，反证父本与跨支借叶；比较等价谱系对逐叶交接签的不同预测。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "copyists-crossing--cfd2505b6a--p11/project.json",
+    "source_sha256": "2f8ee4e9814a6d6536bf5ec2d961df0ebf255e367aab6810d370ca8693bd06a6",
+    "project_id": "20261202-cfd2505b6a-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8011 --bind 127.0.0.1",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "手稿家谱",
+      "共同讹误",
+      "跨支借抄",
+      "证据推理",
+      "校勘",
+      "有向图"
+    ],
+    "path": "copyists-crossing--cfd2505b6a--p11"
+  },
+  {
     "title": "绳结账房",
     "summary": "逐位观察转录、显式汇总声明的连通分组求解、局部与全账见证、待解释记录及反向核验",
     "category": "G",
@@ -6645,6 +6668,31 @@
     "path": "double-bastion--7e32a9--p10"
   },
   {
+    "title": "分规走几步",
+    "summary": "由共用截面的宽度守恒、单侧斜面偏移与镜像互补求解两板纸样，逐一筛选刀具窄端净空，复核双向分规末步。",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "dovetail-dividers--cfd2505b6a--p12/project.json",
+    "source_sha256": "f8979ba2f86405235fc8b2bd5962dac7627860a86f40747ea98471846097f41f",
+    "project_id": "20261202-cfd2505b6a-P12",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "demo/pair.pdf",
+    "run": "python dovetail.py examples/drawer.json",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "燕尾榫",
+      "贯穿榫",
+      "分规",
+      "边半针",
+      "木工",
+      "配对实尺纸样",
+      "公差包络",
+      "紧松配合"
+    ],
+    "path": "dovetail-dividers--cfd2505b6a--p12"
+  },
+  {
     "title": "Drift Null",
     "summary": "以 Hadamard 三阶相位差与 Allan 二阶相位差的趋势消除阶数及含噪响应作配对试验",
     "category": "F",
@@ -6909,6 +6957,27 @@
       "泛音"
     ],
     "path": "eave-strings--88ba674b--p11"
+  },
+  {
+    "title": "偏心放样尺",
+    "summary": "在偏心平行圆口之间建立三角带，用有向二圆交点逐片恢复平面顶点并复核三维边长",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "eccentric-gore--cfd2505b6a--p09/project.json",
+    "source_sha256": "c6b8f420c7690310e159ae86ebf55e86d5365b228592870035491e927a826759",
+    "project_id": "20261202-cfd2505b6a-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "偏心异径管",
+      "三角展开",
+      "真长",
+      "拼页纸样"
+    ],
+    "path": "eccentric-gore--cfd2505b6a--p09"
   },
   {
     "title": "Echo Conservatory · 回声温室",
@@ -7551,6 +7620,29 @@
     "path": "far-coefficient--b9067e--p16"
   },
   {
+    "title": "该留几张座",
+    "summary": "两阶段订座的边际尾概率与精确收入枚举交叉复核，拆解条件信息价值和分布错设代价",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "fare-hold--cfd2505b6a--p03/project.json",
+    "source_sha256": "dd1df82c7a142e0699eabd6bd2e35a048d6cc7fe18f32f2e60a07c5a89a94b3d",
+    "project_id": "20261202-cfd2505b6a-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "figures/decisions.png",
+    "run": "python fare_hold.py",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "收益管理",
+      "Littlewood",
+      "订座保护",
+      "条件信息",
+      "模型错设",
+      "离散尾概率"
+    ],
+    "path": "fare-hold--cfd2505b6a--p03"
+  },
+  {
     "title": "Fault Choir · 电路故障合唱",
     "summary": "比较单个信号固定高低电平时的输出签名，生成能区分候选线路故障的输入向量。",
     "category": "G",
@@ -7614,6 +7706,28 @@
     "run": "ffplay -nodisp -autoexit listen/01-comb.mp3",
     "batch_id": "20261202-d79ca99cb0",
     "path": "fence-echo--d79ca99cb0--p11"
+  },
+  {
+    "title": "改口的渡船",
+    "summary": "从三地见证词选择并排序两条有环境的音变，用能推翻假说的询词和独立封存词检验馈入、阻断及等价排列。对调所选规则，对同一候询词并排重放中间式，区分推演与实录。",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "ferry-of-sounds--cfd2505b6a--p16/project.json",
+    "source_sha256": "789734240aef4de78ea2bca29759f6d154a3fce6d65a38b0620f2011825cf24d",
+    "project_id": "20261202-cfd2505b6a-P16",
+    "version": "V4",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8160 --bind 127.0.0.1",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "方言",
+      "历史音系",
+      "规则次序",
+      "独立留词",
+      "推理游戏"
+    ],
+    "path": "ferry-of-sounds--cfd2505b6a--p16"
   },
   {
     "title": "河岸最后一盏灯 · The Ferry Scroll",
@@ -7761,6 +7875,29 @@
       "可收藏纹样"
     ],
     "path": "five-incenses--f76466f912--p10"
+  },
+  {
+    "title": "五扇元音窗",
+    "summary": "五篇英文单元音诗写同一码头事故，通过三页可跳回原句的对读谱、五段受限尾声、逐词索引和双路扫描供重读校勘。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "five-vowel-house--cfd2505b6a--p15/project.json",
+    "source_sha256": "921a42c7f5f11934d278f2987b52f775133945c942f44b7a0317f046027262df",
+    "project_id": "20261202-cfd2505b6a-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "edition/five-windows.pdf",
+    "run": "python verify.py",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "原创英文诗",
+      "单元音",
+      "限制写作",
+      "五声部",
+      "码头",
+      "可打印诗集"
+    ],
+    "path": "five-vowel-house--cfd2505b6a--p15"
   },
   {
     "title": "Fivefold Press",
@@ -9311,6 +9448,30 @@
     "path": "glyph-kiln--5abd1a--p11"
   },
   {
+    "title": "第九个字模",
+    "summary": "在八个 CGRAM 槽中安排动态字形寿命并识别显示单元别名",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "glyph-lease--cfd2505b6a--p05/project.json",
+    "source_sha256": "21ec56f2827132faec98fa6d58f2dafece53d91fa7d48b0f5e8d794142fe2b9a",
+    "project_id": "20261202-cfd2505b6a-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/ferry.gif",
+    "run": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "HD44780",
+      "CGRAM",
+      "DDRAM",
+      "5×8",
+      "字符液晶",
+      "槽分配",
+      "独立重放"
+    ],
+    "path": "glyph-lease--cfd2505b6a--p05"
+  },
+  {
     "title": "字体子集校样",
     "summary": "将复杂文字实际整形，比较归一化轮廓与字位，避开 glyph ID 重编号假差异",
     "category": "C",
@@ -10549,6 +10710,28 @@
       "F"
     ],
     "path": "intact-labels--e013--p02"
+  },
+  {
+    "title": "两种资源的一席",
+    "summary": "按 dominant share 的离散调度对照整数公平前沿，分离碎片、平局与利用率",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "integer-dominance--cfd2505b6a--p04/project.json",
+    "source_sha256": "aa06780e3e943d96d3ddf571b953dbd007f0f77d2e0e1a47cb4c2231c36e1d75",
+    "project_id": "20261202-cfd2505b6a-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/frontier.png",
+    "run": "python frontier.py --case bend --floor 7/24",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "多资源公平",
+      "离散调度",
+      "整数枚举",
+      "主导份额",
+      "可复现研究"
+    ],
+    "path": "integer-dominance--cfd2505b6a--p04"
   },
   {
     "title": "Integer Volume · 整数格子的有向体积",
@@ -14563,6 +14746,30 @@
     "path": "omega-marking-tree--856be5--p15"
   },
   {
+    "title": "只交一次",
+    "summary": "在直觉主义线性证明项上核验张量的上下文不交分割、局部绑定核销与持久规则复用；从声明有界合成后独立重建推导或守恒反证。多原子反证用精确有理消元发现，核验器逐条重算整数权重。",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "once-ledger--cfd2505b6a--p14/project.json",
+    "source_sha256": "600c44326f8f09f841e0d2dfec6f5f15168a582644150aa2c8546eca6a8e36ee",
+    "project_id": "20261202-cfd2505b6a-P14",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "demo.py",
+    "run": "python3 ledger.py check examples/counter.once",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "线性逻辑",
+      "张量",
+      "线性蕴含",
+      "上下文分割",
+      "证明项",
+      "证书重放",
+      "整数守恒见证"
+    ],
+    "path": "once-ledger--cfd2505b6a--p14"
+  },
+  {
     "title": "只许一声",
     "summary": "双轨敲击核的有限延迟按拍异或；两种独立库存和尾音均受约束，逐拍前沿动态规划给出最少击数及贴近玩家谱面的提示。可回溯尾音原敲击、计算全部最省谱与不同首击，逐拍比较不同谱的抵消来源。",
     "category": "B",
@@ -15185,6 +15392,28 @@
     "path": "panel-relief--bd335369--p07"
   },
   {
+    "title": "入席机会",
+    "summary": "枚举有效委员会，用整数票册优化最低个人边际，与均匀抽有效委员会比较",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "panel-tickets--cfd2505b6a--p01/project.json",
+    "source_sha256": "575f584aac58ff20410e90584991127941314aed4b88a0b421e814ebf8f68def",
+    "project_id": "20261202-cfd2505b6a-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/opportunity.png",
+    "run": "python panel.py",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "公民审议团",
+      "配额抽签",
+      "最差边际",
+      "整数票册",
+      "组合枚举"
+    ],
+    "path": "panel-tickets--cfd2505b6a--p01"
+  },
+  {
     "title": "回针 · 残谱修复室",
     "summary": "修伞人寄来一张八音盒纸带。补丁把两个音孔盖住了，但她还记得那串雨滴落下的声音。听一遍原段，再听同一小节的残谱，把两枚音符找回来。",
     "category": "历史",
@@ -15490,6 +15719,29 @@
       "光谱重采样"
     ],
     "path": "passband-library--1b487f9b--p07"
+  },
+  {
+    "title": "钢网孔尺",
+    "summary": "解析焊膏闪绘并按 A/(P·t) 与 w/t 精确反算允许厚度，定位全部限制孔与源行；另测轮廓间真实桥宽",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "paste-window--cfd2505b6a--p07/project.json",
+    "source_sha256": "a7173d59d67bb1b2e36cfb04475d6fd021d1b27e3862ee90aaddf53f917d725f",
+    "project_id": "20261202-cfd2505b6a-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8077 --bind 127.0.0.1",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "Gerber",
+      "焊膏",
+      "钢网",
+      "面积比",
+      "薄桥",
+      "KiCad"
+    ],
+    "path": "paste-window--cfd2505b6a--p07"
   },
   {
     "title": "听音还原旋钮",
@@ -21668,6 +21920,30 @@
     "path": "riser-type--ece7--p15"
   },
   {
+    "title": "两锅之间",
+    "summary": "事件锚定分段时轴，保留原始时钟与缺测遮罩，在对照相位积分温差并报告可比较覆盖范围",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "roast-phases--cfd2505b6a--p08/project.json",
+    "source_sha256": "e29c80f576cdc5acb8e169ab09223c0e9955c235279ceb6789876c6a2350de34",
+    "project_id": "20261202-cfd2505b6a-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "sample-report/sheet.svg",
+    "run": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "咖啡烘焙",
+      "复烘",
+      "Artisan CSV",
+      "事件锚定",
+      "覆盖率",
+      "温差积分",
+      "事件时刻敏感性"
+    ],
+    "path": "roast-phases--cfd2505b6a--p08"
+  },
+  {
     "title": "选区覆片",
     "summary": "有理数像素中心扫描线、成员组合标签、真实 ImageJ ROI 来源映射",
     "category": "C",
@@ -22049,6 +22325,29 @@
     "run": "python microscope.py --mode all encode 61440",
     "batch_id": "20261201-2791e7e3",
     "path": "rounding-microscope--2791--p13"
+  },
+  {
+    "title": "看不见的谐波",
+    "summary": "用三探头的二维平移投影零空间消去跳动，按逐阶传递和矩阵条件数定量识别圆度盲区",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "roundness-nulls--cfd2505b6a--p02/project.json",
+    "source_sha256": "98e8b0558fc198970c0be10ce284fda1a79f771da7a1a9bd53624e757053a94b",
+    "project_id": "20261202-cfd2505b6a-P02",
+    "version": "3.0",
+    "review": "reviews/README.md",
+    "demo": "demo/index.html",
+    "run": "python run.py experiment",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "三探头",
+      "圆度",
+      "谐波抑制",
+      "零空间",
+      "误差分离",
+      "留出实验"
+    ],
+    "path": "roundness-nulls--cfd2505b6a--p02"
   },
   {
     "title": "封路之后",
@@ -24247,6 +24546,29 @@
     "path": "sounding-isles"
   },
   {
+    "title": "探空逆温簿",
+    "summary": "按 IGRA 记录、缺测标志和垂直连续性分段提取升温层",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "sounding-layers--cfd2505b6a--p06/project.json",
+    "source_sha256": "b5dd699fbf8ba653abc771edd3a02240be76b3cb4fdaca526cde02330cd6f637",
+    "project_id": "20261202-cfd2505b6a-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/fairbanks-merged-00.svg",
+    "run": "python3 sounding.py",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "IGRA 2.2",
+      "探空",
+      "逆温",
+      "位势高度",
+      "原始行",
+      "质量标志"
+    ],
+    "path": "sounding-layers--cfd2505b6a--p06"
+  },
+  {
     "title": "直带几何",
     "summary": "半开整数事件、自适应端点扫线与覆盖计数树、水平条带规范化及共享边界量测",
     "category": "G",
@@ -25673,6 +25995,29 @@
     "run": "bash verify.sh",
     "batch_id": "20261201-2cf221aeab",
     "path": "stylebook-concordance--2cf221aeab--p12"
+  },
+  {
+    "title": "第三部在水下",
+    "summary": "先谱写差频低音，以三种锚定方式反推两条干声，经四象限乘积得到和差双边带，编排干声与低通支路的前后景交换。",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "submerged-third--cfd2505b6a--p13/project.json",
+    "source_sha256": "74142978e30a768e35fe742026f2c65070db67b0f26fa810ca5ceb519efa4def",
+    "project_id": "20261202-cfd2505b6a-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "release/concert.m4a",
+    "run": "ffplay -nodisp -autoexit release/concert.m4a",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "电子室内乐",
+      "环形调制",
+      "差频",
+      "双边带",
+      "逆行主题",
+      "分轨试听"
+    ],
+    "path": "submerged-third--cfd2505b6a--p13"
   },
   {
     "title": "异读码簿",
@@ -28818,6 +29163,30 @@
       "registration proof"
     ],
     "path": "wax-ova--7c41--p10"
+  },
+  {
+    "title": "下一班货列",
+    "summary": "按站序核算区段列长与目的股道空间，基于实际位置、送达回执与装卸留置班数，跨班持久推进四面循环运单。",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "waybill-shift--cfd2505b6a--p10/project.json",
+    "source_sha256": "3329addf45c179d2d66306234960e2ceda60db4c16b9048ce164704eb2c6b1ea",
+    "project_id": "20261202-cfd2505b6a-P10",
+    "version": "3.0.0",
+    "review": "reviews/README.md",
+    "demo": "evidence/receipt-shift-1.html",
+    "run": "python desk.py",
+    "batch_id": "20261202-cfd2505b6a",
+    "keywords": [
+      "模型铁路",
+      "车卡",
+      "四面运单",
+      "waybill",
+      "switch list",
+      "SQLite",
+      "班次交接"
+    ],
+    "path": "waybill-shift--cfd2505b6a--p10"
   },
   {
     "title": "桥脚下的第五枚章",

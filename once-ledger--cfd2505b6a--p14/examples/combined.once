@@ -1,0 +1,6 @@
+# 双重前提使交付动作必须同时拿到钥匙和票根。
+rule release : (Key * Stub) -o Box;
+linear myKey : Key;
+linear myStub : Stub;
+goal Box;
+proof (app release (pair myKey myStub));

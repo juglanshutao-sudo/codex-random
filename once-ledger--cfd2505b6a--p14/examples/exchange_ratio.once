@@ -1,0 +1,4 @@
+# 二张蓝券换三张绿券。整数权重分别为 3、2。
+rule exchange : (Blue * Blue) -o (Green * Green * Green);
+linear tickets : Blue * Blue;
+goal Green * Green;

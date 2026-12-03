@@ -1,0 +1,29 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P07",
+  "title": "钢网孔尺",
+  "category": "C",
+  "core_mechanism": "解析焊膏闪绘并按 A/(P·t) 与 w/t 精确反算允许厚度，定位全部限制孔与源行；另测轮廓间真实桥宽",
+  "keywords": [
+    "Gerber",
+    "焊膏",
+    "钢网",
+    "面积比",
+    "薄桥",
+    "KiCad"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "run": "python -m http.server 8077 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "verified_code_commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4",
+  "showcase": {
+    "outcome": "KiCad 板的 15 个圆孔共同决定 0.098485 mm 释放上限；减薄钢网后仍有 6 对薄桥。",
+    "evidence": "evidence/v3-boundaries.json",
+    "preview": "evidence/v3-desktop.png",
+    "limit": "几何门槛检查，未做实印与焊膏释放试验。",
+    "exploratory": false,
+    "demand_supported": true
+  }
+}

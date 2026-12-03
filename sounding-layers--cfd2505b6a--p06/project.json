@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P06",
+  "title": "探空逆温簿",
+  "category": "C",
+  "core_mechanism": "按 IGRA 记录、缺测标志和垂直连续性分段提取升温层",
+  "keywords": [
+    "IGRA 2.2",
+    "探空",
+    "逆温",
+    "位势高度",
+    "原始行",
+    "质量标志"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "run": "python3 sounding.py",
+  "demo": "examples/fairbanks-merged-00.svg",
+  "stage_log": "STAGES.md",
+  "review": "reviews/README.md",
+  "verified_code_commit": "703b9ad28d2bc0693cc0dd06807e0b6cebb5fe9e",
+  "showcase": {
+    "outcome": "Fairbanks 一条 85 m、回落 0.2 °C 的夹层使地表逆温层顶由 572 m 变为 1358 m。",
+    "evidence": "evidence/edge-thin-audit.json",
+    "preview": "examples/fairbanks-merged-00.svg",
+    "limit": "实际比较限于一站一天两次观测。合并界限由读者选择。",
+    "exploratory": false,
+    "demand_supported": true
+  }
+}

@@ -1,0 +1,5 @@
+keep hours : Open;
+linear letter : Letter;
+rule sort : (Letter * Open) -o Sorted;
+goal Sorted * Open;
+proof (pair (app sort (pair letter hours)) hours);

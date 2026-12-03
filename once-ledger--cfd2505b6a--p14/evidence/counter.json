@@ -1,0 +1,66 @@
+{
+  "format": "once-ledger/1",
+  "statement": "04c467ab4495b19250805e825ad04b09f4ad6a8d1fb5870e68b39f47510f9c77",
+  "kind": "proof",
+  "term": "(pair (app stamp blue) (app stamp red))",
+  "tree": {
+    "rule": "*-I",
+    "type": "(Receipt * Receipt)",
+    "linear": [
+      "blue",
+      "red"
+    ],
+    "children": [
+      {
+        "rule": "-o-E",
+        "type": "Receipt",
+        "linear": [
+          "blue"
+        ],
+        "children": [
+          {
+            "rule": "keep",
+            "type": "(Ticket -o Receipt)",
+            "linear": [],
+            "children": [],
+            "name": "stamp"
+          },
+          {
+            "rule": "id",
+            "type": "Ticket",
+            "linear": [
+              "blue"
+            ],
+            "children": [],
+            "name": "blue"
+          }
+        ]
+      },
+      {
+        "rule": "-o-E",
+        "type": "Receipt",
+        "linear": [
+          "red"
+        ],
+        "children": [
+          {
+            "rule": "keep",
+            "type": "(Ticket -o Receipt)",
+            "linear": [],
+            "children": [],
+            "name": "stamp"
+          },
+          {
+            "rule": "id",
+            "type": "Ticket",
+            "linear": [
+              "red"
+            ],
+            "children": [],
+            "name": "red"
+          }
+        ]
+      }
+    ]
+  }
+}
