@@ -9,7 +9,7 @@ import stat
 import tempfile
 import zipfile
 
-from sfzdeps import PackError, analyze, valid_component
+from sfzdeps import PackError, analyze, collision_message, portable_key, valid_component
 
 
 FORMAT = "sfz-portpack/1"
@@ -62,7 +62,17 @@ def write_archive(path, root, manifest):
                 shutil.copyfileobj(source, packed)
 
 
-def unpack_members(archive, root):
+def referencing_sources(manifest, name):
+    sources = set()
+    for ref in manifest.get("references", []):
+        if isinstance(ref, dict):
+            target = ref.get("target")
+            if isinstance(target, str) and (target == name or target.startswith(name + "/")):
+                sources.add(f"{ref.get('source')}:{ref.get('line')}")
+    return sources
+
+
+def unpack_members(archive, root, manifest):
     seen = set()
     actual_files, actual_dirs = set(), set()
     spellings = {}
@@ -90,9 +100,11 @@ def unpack_members(archive, root):
             raise PackError(f"invalid ZIP path {name!r}")
         for i in range(1, len(parts) + 1):
             component_path = "/".join(parts[:i])
-            previous = spellings.setdefault(component_path.casefold(), component_path)
+            key = tuple(portable_key(part) for part in parts[:i])
+            previous = spellings.setdefault(key, component_path)
             if previous != component_path:
-                raise PackError(f"case collision in ZIP: {previous!r}, {component_path!r}")
+                variants = {p: referencing_sources(manifest, p) for p in (previous, component_path)}
+                raise PackError("ZIP " + collision_message(variants))
         target = root.joinpath(*parts)
         if info.is_dir():
             actual_dirs.add(relative)
@@ -111,14 +123,16 @@ def check(package):
     with tempfile.TemporaryDirectory(prefix="sfz-reopen-") as new_root:
         root = Path(new_root)
         with zipfile.ZipFile(package) as archive:
-            members, directories = unpack_members(archive, root)
+            if "manifest.json" not in archive.namelist():
+                raise PackError("ZIP is missing manifest.json")
             try:
                 declared = json.loads(archive.read("manifest.json").decode("utf-8"))
             except (UnicodeError, json.JSONDecodeError) as exc:
                 raise PackError("invalid UTF-8 JSON in manifest.json") from exc
-        if (not isinstance(declared, dict) or declared.get("format") != FORMAT
-                or not isinstance(declared.get("entry"), str)):
-            raise PackError("unsupported manifest format or missing entry")
+            if (not isinstance(declared, dict) or declared.get("format") != FORMAT
+                    or not isinstance(declared.get("entry"), str) or not isinstance(declared.get("references"), list)):
+                raise PackError("unsupported manifest format, missing entry or invalid references")
+            members, directories = unpack_members(archive, root, declared)
         computed = inventory(root, declared["entry"])
         expected = {row["path"] for row in computed["files"]}
         if expected != members or set(computed["directories"]) != directories:

@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
+import unicodedata
 
 
 class PackError(ValueError):
@@ -15,6 +16,46 @@ TOKEN = re.compile(r'"[^"]*"|<[^<>]+>|(?<![^\s>])([A-Za-z_][A-Za-z_0-9]*)[ \t]*=
 INCLUDE = re.compile(r'#include[ \t]+"([^"]+)"[ \t]*')
 
 
+def portable_key(part):
+    folded = unicodedata.normalize("NFC", part).casefold()
+    return unicodedata.normalize("NFC", folded)
+
+
+def spelling(path):
+    return repr(path) if path.isascii() else f"{path!r} ({ascii(path)})"
+
+
+def collision_message(variants):
+    label = "case collision" if len({p.casefold() for p in variants}) == 1 else "Unicode normalization collision"
+    details = []
+    for name, sources in variants.items():
+        refs = ", ".join(sorted(sources)) if sources else "on disk"
+        details.append(f"{spelling(name)} [{refs}]")
+    return label + ": " + " <> ".join(details)
+
+
+class PathSpellings:
+    def __init__(self):
+        self.entries = {}
+        self.conflicts = {}
+
+    def record(self, path, location=None):
+        name = path.as_posix()
+        key = tuple(portable_key(p) for p in path.parts)
+        variants = self.entries.setdefault(key, {})
+        sources = variants.setdefault(name, set())
+        if location:
+            sources.add(location)
+        if len(variants) > 1:
+            self.conflicts[key] = variants
+
+    def check(self):
+        for variants in self.conflicts.values():
+            sources = sorted({source for refs in variants.values() for source in refs})
+            location = sources[0] if sources else "library"
+            raise PackError(f"{location}: {collision_message(variants)}")
+
+
 def valid_component(component):
     return (bool(component) and component not in (".", "..")
             and not component.endswith((" ", "."))
@@ -22,7 +63,7 @@ def valid_component(component):
             and not any(c in '<>:"|?*\\/' or ord(c) < 32 for c in component))
 
 
-def relative_target(root, base, value, location, *, directory=False, visited=None):
+def relative_target(root, base, value, location, *, spellings, directory=False, visited=None):
     value = value.replace("\\", "/")
     if not value or value.startswith("/") or "$" in value or re.match(r"^[A-Za-z]:", value):
         raise PackError(f"{location}: expected a literal relative path, got {value!r}")
@@ -44,13 +85,22 @@ def relative_target(root, base, value, location, *, directory=False, visited=Non
             continue
         if not valid_component(part):
             raise PackError(f"{location}: non-portable path component {part!r}")
-        matches = sorted(p.name for p in current.iterdir() if p.name.casefold() == part.casefold())
-        if len(matches) > 1:
-            raise PackError(f"{location}: case collision in {current.relative_to(root)}: {matches}")
+        parent = current.relative_to(root)
+        matches = sorted(p.name for p in current.iterdir() if portable_key(p.name) == portable_key(part))
         if not matches:
             raise PackError(f"{location}: missing {value!r} (component {part!r})")
-        if matches[0] != part:
-            raise PackError(f"{location}: case mismatch: wrote {part!r}, found {matches[0]!r}")
+        if len(matches) > 1:
+            for name in matches:
+                spellings.record(parent / name)
+        spellings.record(parent / part, location)
+        if part not in matches:
+            if len(matches) > 1:
+                spellings.check()
+            physical = matches[0]
+            if unicodedata.normalize("NFC", physical) != unicodedata.normalize("NFC", part):
+                raise PackError(f"{location}: case mismatch: wrote {part!r}, found {physical!r}")
+            if not (current / part).exists():
+                raise PackError(f"{location}: normalization mismatch: wrote {spelling(part)}, found {spelling(physical)}")
         current = current / part
         if current.is_symlink():
             raise PackError(f"{location}: symbolic link in path {value!r}")
@@ -146,7 +196,8 @@ def analyze(library, entry):
     root = Path(library).resolve()
     if not root.is_dir():
         raise PackError(f"library root is not a directory: {root}")
-    entry_file = relative_target(root, root, entry, "entry:1")
+    spellings = PathSpellings()
+    entry_file = relative_target(root, root, entry, "entry:1", spellings=spellings)
     directories = {parent.relative_to(root).as_posix() for parent in entry_file.parents
                    if parent != root and root in parent.parents}
     top = entry_file.parent
@@ -167,9 +218,9 @@ def analyze(library, entry):
         for line, op, value in parsed[mapping]:
             here = f"{display}:{line}"
             if op == "default_path":
-                prefix = relative_target(root, top, value, here, directory=True, visited=directories) if value else top
+                prefix = relative_target(root, top, value, here, directory=True, visited=directories, spellings=spellings) if value else top
             elif op == "include":
-                dest = relative_target(root, top, value, here, visited=directories)
+                dest = relative_target(root, top, value, here, visited=directories, spellings=spellings)
                 name = dest.relative_to(root).as_posix()
                 result.references.add((display, line, op, name))
                 if dest in active:
@@ -183,7 +234,7 @@ def analyze(library, entry):
                     raise PackError(f"{here}: unknown built-in sample {value!r}")
                 result.references.add((display, line, "builtin", value))
             else:
-                dest = relative_target(root, prefix, value, here, visited=directories)
+                dest = relative_target(root, prefix, value, here, visited=directories, spellings=spellings)
                 name = dest.relative_to(root).as_posix()
                 result.add(name, "sample")
                 result.references.add((display, line, op, name))
@@ -192,4 +243,5 @@ def analyze(library, entry):
         return prefix
 
     walk(entry_file, top)
+    spellings.check()
     return result

@@ -104,6 +104,62 @@ class PortpackTests(unittest.TestCase):
         with self.assertRaisesRegex(PackError, r"regions.sfz:2: case collision"):
             inventory(self.root, ENTRY)
 
+    def test_single_accented_spelling_is_preserved(self):
+        for filename in ("Caf\u00e9.wav", "Cafe\u0301.wav"):
+            with self.subTest(filename=ascii(filename)):
+                self.output.unlink(missing_ok=True)
+                sample = self.root / "Keys" / filename
+                sample.write_bytes(b"accented recording")
+                (self.root / ENTRY).write_text(f"<region> sample={filename}\n", encoding="utf8")
+                built = pack(self.root, ENTRY, self.output)
+                self.assertEqual(check(self.output), built)
+                with zipfile.ZipFile(self.output) as archive:
+                    self.assertEqual(archive.read("library/Keys/" + filename), b"accented recording")
+                sample.unlink()
+
+    def test_equivalent_file_and_directory_names_locate_both_references(self):
+        for directory in (False, True):
+            with self.subTest(directory=directory):
+                base = self.root / "Keys"
+                names = ["Caf\u00e9", "Cafe\u0301"]
+                values = [name + ("/take.wav" if directory else ".wav") for name in names]
+                for index, path in enumerate(values):
+                    dest = base / path
+                    if directory:
+                        if dest.parent.exists() and index:
+                            self.skipTest("volume aliases canonically equivalent directory names")
+                        dest.parent.mkdir(exist_ok=True)
+                    if dest.exists() and index:
+                        self.skipTest("volume aliases canonically equivalent filenames")
+                    dest.write_bytes(bytes([index]))
+                (self.root / ENTRY).write_text("".join(f"<region> sample={s}\n" for s in values), encoding="utf8")
+                with self.assertRaisesRegex(PackError, "Unicode normalization collision") as failure:
+                    pack(self.root, ENTRY, self.output)
+                message = str(failure.exception)
+                for index, name in enumerate(names, 1):
+                    self.assertIn(name, message)
+                    self.assertIn(ENTRY + ":" + str(index), message)
+                self.assertFalse(self.output.exists())
+
+    def test_archive_equivalent_directory_prefixes_show_both_sources(self):
+        pack(self.root, ENTRY, self.output)
+        values = ["Caf\u00e9/low.wav", "Cafe\u0301/high.wav"]
+        def add_refs(name, data):
+            if name == "manifest.json":
+                manifest = json.loads(data)
+                for i, value in enumerate(values, 1):
+                    manifest["references"].append({"source": "split.sfz", "line": i, "opcode": "sample", "target": value})
+                return json.dumps(manifest).encode()
+            return data
+        changed = self.replace_zip(self.output, add_refs)
+        with zipfile.ZipFile(changed, "a") as archive:
+            for value in values:
+                archive.writestr("library/" + value, b"sample")
+        with self.assertRaisesRegex(PackError, "Unicode normalization collision") as failure:
+            check(changed)
+        self.assertIn("split.sfz:1", str(failure.exception))
+        self.assertIn("split.sfz:2", str(failure.exception))
+
     def test_path_escape_macro_and_unknown_directive(self):
         text_cases = [
             ('#include "../../escape.sfz"', "leaves library root"),

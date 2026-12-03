@@ -32,7 +32,7 @@ pack 在临时目录建立 ZIP，并运行与 check 相同的验证流程后才�
 - 所有 SFZ 映射均为 UTF-8（可带 BOM）。每条预处理指令独占一行，只支持带双引号的字面量 #include。嵌套 include 也从入口所在目录出发。
 - sample 默认从入口目录出发。default_path 相对入口目录，可带或省略末尾斜杠，显式空值重置为入口目录。include 如同文本内联，继承先前的 default_path，并将内部变更带回调用方。遇到新的 control 标头会保留当前前缀。目录必须存在。
 - 一个 opcode 的值在同一行读取，止于下个标头、由空白引出的下一项 opcode、注释或行尾。支持未加引号的空格名，也支持双引号包住的完整路径。文件名本身含空格和类似 key=60 的片段时请加双引号。支持 // 与跨行 /* … */ 注释。
-- 接受两种斜杠和根内的 ..，逐段检查大小写。拒绝同一目录下与引用名大小写折叠相同的多个名字、符号链接、盘符、绝对路径、越出根目录和 Windows 保留文件名。条件预处理、变量、宏以及动态路径不在当前范围。include 最深 200 层。
+- 接受两种斜杠和根内的 ..，逐段核对大小写，按 Unicode NFC 和大小写折叠检测同名冲突。错误保留各路径的原拼写与源行，附转义拼写以区分组合重音。单个带重音文件按映射使用的拼写入包。拒绝同一目录下与引用名大小写折叠相同的多个名字、符号链接、盘符、绝对路径、越出根目录和 Windows 保留文件名。条件预处理、变量、宏以及动态路径不在当前范围。include 最深 200 层。
 - 支持 *silence、*sine、*triangle、*saw、*square、*noise。其他以星号开头的名字会报告源行。遍历只追踪 include、default_path 和 sample，适用范围为仅依赖这些文件引用的乐器。具体播放器的扩展 opcode 或波形支持情况需另行确认。
 
 SFZ 格式参考：[模块化乐器](https://sfzformat.com/tutorials/modular_instruments/) · [sample opcode](https://sfzformat.com/opcodes/sample/)
