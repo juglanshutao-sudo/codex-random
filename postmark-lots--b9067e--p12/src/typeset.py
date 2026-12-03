@@ -63,9 +63,12 @@ class Book:
         self.links = []
 
     def page(self, num):
+        return self.canvas(self.doc[num-1],num,PAPER)
+
+    def canvas(self, page, num, paper):
         self.num = num
-        self.pg = self.doc[num-1]
-        self.rect(0, 0, W, H, fill=PAPER, pen=None)
+        self.pg = page
+        self.rect(0, 0, W, H, fill=paper, pen=None)
         for key, (path, _) in self.fonts.items():
             self.pg.insert_font(fontname=key, fontfile=str(path))
         return self
@@ -203,23 +206,27 @@ def cover(b):
 
 def question_page(b):
     b.page(2); b.top('扉页')
-    b.t(28,101,'今夜，你想问什么？',28,'big')
-    b.t(28,141,'雁背里投递站停办前夜，末班收进一只摸不出信纸的信封。',11.1)
-    b.t(28,163,'十七号搬到了堤上的四号，旧门早已拆走。',11.1)
+    b.t(28,86,'今夜，你想问什么？',26,'big')
+    b.t(28,116,'雁背里投递站停办前夜，末班收进一只摸不出信纸的信封。',10.8)
+    b.t(28,134,'十七号搬到了堤上的四号，旧门早已拆走。',10.8)
     for n,(label,question) in enumerate(zip(QUESTIONS,MS['questions'])):
-        y=206+n*49
+        y=152+n*34
         b.line(28,y,W-28,y)
-        b.t(30,y+28,label,14,'sans',RUST)
-        b.t(63,y+28,question,16,'body')
-        b.link(28,y,W-56,46,3)
-    b.line(28,353,W-28,353)
-    b.t(28,390,'选一问，掷一次六面骰。',17,'big')
-    b.t(28,419,'没有骰子，可在六张折起的纸条上写一至六，混匀抽一张。',10.8)
-    b.t(28,444,'记下问号和点数，翻 03 页。全程只掷这一次。',11,'sans',RUST)
-    b.link(28,426,354,31,3)
-    b.line(28,477,W-28,477,MUTED,.6,'[2 3] 0')
-    b.t(28,499,'巡投存根',10,'sans',MUTED)
-    b.t(28,523,'问  ____     点数  ____     首封  ____     回信  ____',12,'sans')
+        b.t(30,y+23,label,12,'sans',RUST)
+        b.t(62,y+23,question,14,'body')
+        b.link(28,y,W-56,33,3)
+    b.line(28,254,W-28,254)
+    b.t(28,280,'选一问，掷一次六面骰，翻 03 页。',15,'big')
+    b.t(28,301,'没有骰子，将一至六分写在六张纸条上，折起混匀抽一张。',10.5)
+    b.link(28,256,W-56,37,3)
+    b.line(28,321,W-28,321,MUTED,.6,'[2 3] 0')
+    b.t(28,348,'巡投存根',17,'big')
+    b.t(W-28,347,'重读可另印《巡投信笺》。',10,'sans',MUTED,'right')
+    for row, pair in enumerate((('问号','点数'),('街名','门牌'),('物件','戳字'),('首封页','回信页'))):
+        y=385+row*43
+        for x,label in zip((28,217),pair):
+            b.t(x,y,label,11,'sans',MUTED)
+            b.line(x+43,y+3,x+170,y+3,INK,.65)
     b.folio('任选一问  ／  一问只掷一次')
 
 def streets(b):
@@ -292,6 +299,8 @@ def poem(b, page, obj, v):
     b.t(28,504,'第三封',10,'sans',MUTED)
     b.t(88,504,'翻到 24 页，领取末班回执。',11.3,'sans',RUST)
     b.link(87,483,286,31,24)
+    b.t(28,532,'若又回到首封，核对存根的两个戳字，重查 23 页。',9.5,'sans',MUTED)
+    b.link(28,514,W-56,25,23)
     b.folio('诗信  ／  '+OBJECT_NOTES[obj])
 
 def stamps(b):
@@ -312,7 +321,9 @@ def stamps(b):
             b.t(x+33,top+27,f'{dest:02d}',13,'sans',RUST)
             b.link(x-2,top+1,76,41,dest)
     b.line(28,492,W-28,492)
-    b.t(28,521,'回信读完，用诗页下方「第二封」那一行。',11.8,'sans')
+    b.t(28,512,'误投或页码与首封相同？按 02 页存根翻回首封，',11.2,'sans',RUST)
+    b.t(28,532,'核对物件和两个戳字，重查本表。回信读「第二封」一行。',10.8,'sans')
+    b.link(28,493,W-56,26,2)
     b.folio('回程  ／  同一物件的另一份证词')
 
 def close(b):
@@ -328,23 +339,74 @@ def close(b):
     for i,s in enumerate(lines):
         b.t(28,264+i*29+(12 if i>=3 else 0),s,14.1,'big' if i==4 else 'body')
     b.line(28,442,W-28,442,MUTED,.7,'[2 3] 0')
-    b.t(28,472,'谁把一个家，寄给了谁？',16,'body')
-    b.t(28,504,'把一句回话写在存根旁。想重走，回 02 页换一问。',10.9,'sans',RUST)
-    b.link(28,481,W-56,31,2)
+    b.t(28,468,'谁把一个家，寄给了谁？',16,'body')
+    b.line(28,503,W-28,503,MUTED,.65)
+    b.t(28,530,'在此留一句回话，或写在巡投信笺上。想重走，回 02 页。',10.7,'sans',RUST)
+    b.link(28,510,W-56,31,2)
     b.folio('此轮已签收  ／  雁背里投递站')
 
-def build(output,font_dir):
+def route_slips(b,target):
+    # One half-sheet master, placed twice at full scale on an A4 landscape sheet.
+    with fitz.open() as master, fitz.open() as sheet:
+        card=master.new_page(width=W,height=H)
+        b.canvas(card,1,WHITE)
+        b.t(28,35,'退信签书',11,'big',RUST)
+        b.t(W-28,35,'雁背里投递站',10,'sans',MUTED,'right')
+        b.line(28,45,W-28,45)
+        b.t(28,82,'巡投信笺',26,'big')
+        b.t(W-28,80,'每轮留一张',10,'sans',MUTED,'right')
+        for i,(label,q) in enumerate(zip(QUESTIONS,MS['questions'])):
+            y=111+18*i
+            b.t(28,y,label,11,'sans',RUST)
+            b.t(55,y,q,12)
+        b.line(28,161,W-28,161)
+        b.t(28,179,'选一问，掷一次骰。03 页查街名和门牌，04 页查首封。',10.3,'sans')
+        b.t(28,196,'用首封的物件和戳字去 23 页找回信。若误回首封，核字再查。',10.3,'sans')
+        b.t(28,213,'第二封可补读第三人，或到 24 页签收。',10.3,'sans')
+        for i,pair in enumerate((('问号','点数'),('街名','门牌'),('物件','戳字'),('首封页','回信页'))):
+            y=251+i*36
+            for x,label in zip((28,217),pair):
+                b.t(x,y,label,11,'sans',MUTED)
+                b.line(x+43,y+3,x+170,y+3,INK,.65)
+        b.line(28,381,W-28,381,MUTED,.55,'[2 3] 0')
+        b.t(28,403,'首封里，我读到',12,'big')
+        b.line(28,435,W-28,435,MUTED,.65)
+        b.t(28,463,'回信里，另一人记得',12,'big')
+        b.line(28,495,W-28,495,MUTED,.65)
+        for x,label in zip((28,217),('补读页','签收日')):
+            b.t(x,533,label,11,'sans',MUTED)
+            b.line(x+43,536,x+170,536,INK,.65)
+        b.t(28,565,'沿纸中线裁开。读完一轮留底，下次换一张。',10,'sans',MUTED)
+        b.t(W-28,565,'存  根',10,'big',RUST,'right')
+        width=297/25.4*72
+        full=sheet.new_page(width=width,height=H)
+        for side in range(2):
+            x=side*width/2+(width/2-W)/2
+            full.show_pdf_page(fitz.Rect(x,0,x+W,H),master,0)
+        full.draw_line((width/2,12),(width/2,H-12),color=RULE,width=.55,dashes='[3 4] 0')
+        sheet.set_metadata(dict(title='退信签书 · 巡投信笺',subject='一张 A4 两轮纸上巡投'))
+        sheet.set_language('zh-CN')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        sheet.save(target,garbage=4,deflate=True)
+
+def build(output,font_dir,cards=None):
     validate(all_routes())
     with tempfile.TemporaryDirectory(prefix='postmark-fonts-') as tmp:
         b=Book(tmp,font_dir)
         cover(b); question_page(b); streets(b); gates(b)
         for i,(obj,v) in enumerate(LEAVES,5): poem(b,i,obj,v)
-        stamps(b); close(b); b.save(output)
-    print(f'{output.name}: 24 pages, 18 letters, internal destinations and embedded CJK.')
+        stamps(b); close(b)
+        cards = cards or output.with_name(output.stem+'-route-slips.pdf')
+        if output.resolve() == cards.resolve():
+            raise SystemExit('信笺与签书须使用不同的输出路径。')
+        route_slips(b,cards)
+        b.save(output)
+    print(f'{output.name}: 24 pages, 18 letters. {cards.name}: 2 route slips on one A4 sheet.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,default=ROOT/'edition/postmark-lots.pdf')
     parser.add_argument('--font-dir',type=Path,default=Path('/usr/share/fonts/opentype/noto'))
+    parser.add_argument('--cards',type=Path,help='Output path for the standalone two-up reader slips.')
     args=parser.parse_args()
-    build(args.output,args.font_dir)
+    build(args.output,args.font_dir,args.cards)

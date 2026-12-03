@@ -65,6 +65,27 @@ def verify(reader, rows):
             for j,line in enumerate(MS['pieces'][obj][VOICES[LEAVES[n-5][1]]].splitlines()):
                 need_text(p,(23,222+j*31,395,258+j*31),line)
     need_text(reader[23],(24,245,396,417),MS['closing'])
+    # Exercise the exact misdelivery noted in the blind review using printed
+    # cells / visual labels and their actual PDF destinations, not the route map.
+    for row, labels in enumerate((('问号','点数'),('街名','门牌'),('物件','戳字'),('首封页','回信页'))):
+        for x,label in zip((28,217),labels):
+            y=385+row*43
+            need_text(reader[1],(x-1,y-17,x+40,y+6),label)
+            # 127pt wide, 25pt high, visibly blank before the pencil baseline.
+            pm=reader[1].get_pixmap(clip=fitz.Rect(x+43,y-23,x+170,y+1),colorspace=fitz.csGRAY)
+            assert min(pm.samples)>225, (label, 'writing space occupied')
+    need_text(reader[2],(292,267,382,308),'裁衣埠 12')
+    need_text(reader[3],(232,446,302,489),'07 页')
+    need_text(reader[6],(158,412,217,447),'棉衣')
+    need_text(reader[22],(197,447,275,489),'空格 07')
+    need_link(reader[22],216,467,7)
+    need_text(reader[6],(25,514,394,541),'若又回到首封')
+    need_link(reader[6],190,527,23)
+    need_text(reader[22],(24,493,398,541),'按 02 页存根翻回首封')
+    need_link(reader[22],144,505,2)
+    need_text(reader[22],(98,447,176,489),'棉衣 18')
+    need_link(reader[22],113,467,18)
+    need_link(reader[17],255,469,24)
     for bad in [('甲','0'),('丁','3'),('甲','7'),('乙','fish')]:
         run=subprocess.run([sys.executable,str(ROOT/'src/routes.py'),*bad],capture_output=True)
         assert run.returncode==2, (bad,run.returncode)
@@ -87,7 +108,14 @@ def impose(reader,target):
         got=[]
         for p in proof:
             got.extend(int(i) for i in re.findall(r'(\d{2})\s*/\s*24',p.get_text()))
-        assert len(got)==24 and got[:4]==[24,1,2,23] and sorted(got)==list(range(1,25)),got
+        assert got == [page for i in range(6) for page in (24-2*i,1+2*i,2+2*i,23-2*i)],got
+        side=proof[1]
+        # Side two is the 02/23 spread. Re-read both revised areas in print size.
+        left=side.get_textbox(fitz.Rect(12,333,w/2-4,542))
+        right=side.get_textbox(fitz.Rect(w/2+4,490,w-12,544))
+        assert all(label in left for label in ('问号','点数','街名','门牌','物件','戳字','首封页','回信页'))
+        assert '存根翻回首封' in compact(right)
+        raster(side,1).save(ROOT/'evidence/plates/imposed-02-23.png',optimize=True)
 
 def raster(pg,zoom=1):
     pm=pg.get_pixmap(matrix=fitz.Matrix(zoom,zoom),alpha=False)
@@ -103,7 +131,7 @@ def plates(reader,dest):
         sheet=Image.new('RGB',(columns*(w+gutter)+gutter,((len(imgs)+columns-1)//columns)*(h+gutter)+gutter),'#c3c4b7')
         for i,im in enumerate(imgs): sheet.paste(im,(gutter+(i%columns)*(w+gutter),gutter+(i//columns)*(h+gutter)))
         sheet.save(dest/f'{name}.png',optimize=True)
-    for p in (4,16,20,23,24):
+    for p in (2,4,16,20,23,24):
         raster(reader[p-1],1.18).save(dest/f'folio-{p:02d}.png',optimize=True)
 
 if __name__=='__main__':
@@ -114,7 +142,7 @@ if __name__=='__main__':
     rows=all_routes()
     with fitz.open(a.pdf) as reader:
         count=verify(reader,rows)
-        print(f'PASS: 24 printed folios; 18 street, gate and return lookups; 72 manuscript lines; {count} internal links; three-voice routes, exits and four erroneous inputs.')
+        print(f'PASS: 24 printed folios; 18 street, gate and return lookups; 72 manuscript lines; {count} internal links; three-voice routes, exits and four erroneous inputs. Eight pencil areas; wrong 空格→07, recover 棉衣→18→24.')
         if a.artifacts:
             impose(reader,ROOT/'edition/postmark-lots-A4-booklet.pdf')
             plates(reader,ROOT/'evidence/plates')
