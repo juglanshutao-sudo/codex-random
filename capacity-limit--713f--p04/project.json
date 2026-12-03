@@ -1,13 +1,18 @@
 {
+  "title": "热容率的最后几位",
   "batch_id": "20261202-713f199d",
   "project_id": "20261202-713f199d-P04",
   "slot": "P04",
   "category": "F",
+  "purpose": "量化逆流换热器近等热容率工况的有效度与出口温度舍入误差",
+  "core_mechanism": "预注册网格的直接分式、expm1 全分式和阈值基线与精确输入 Decimal 参照交叉比较",
+  "format": "Python 数值研究 CLI",
+  "keywords": ["换热器", "有效度", "逆流", "浮点相消", "expm1", "NTU"],
+  "directory": "capacity-limit--713f--p04",
   "owner": "/root/p04",
-  "project_path": "capacity-limit--713f--p04",
-  "title": "等容极限",
-  "summary": "热工数值开发者量化近等热容率时有效度精度损失",
-  "core_mechanism": "同一浮点输入上比较直接逆流ε–NTU、平衡极限、expm1改写与高精度参照，定位误差地带",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "run": "python3 -B capacity.py sweep --out /tmp/capacity-replay",
+  "demo": "evidence/capacity.png",
+  "evidence": "docs/iterations.md",
+  "status": "independent_review_pending",
+  "version": "V1"
 }

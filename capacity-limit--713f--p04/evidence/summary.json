@@ -1,0 +1,68 @@
+{
+  "primary_points": 245,
+  "total_rows": 1052,
+  "methods": {
+    "direct": {
+      "worst": {
+        "ntu": 0.3,
+        "k": 52,
+        "cr_hex": "0x1.ffffffffffffep-1",
+        "epsilon": 0.3333333333333333,
+        "reference": "0.23076923076923076857383252980759937333624210304888282963100807654761703121977065",
+        "abs_error": "1.0256410256410255E-1"
+      },
+      "outside_unit_interval": 0,
+      "increasing_steps": 16,
+      "neighbor_pairs": 240,
+      "largest_upward_step": 0.1333333333333333,
+      "max_abs_energy_residual_W": 2.1316282072803006e-11
+    },
+    "numerator": {
+      "worst": {
+        "ntu": 0.3,
+        "k": 52,
+        "cr_hex": "0x1.ffffffffffffep-1",
+        "epsilon": 0.19999999999999998,
+        "reference": "0.23076923076923076857383252980759937333624210304888282963100807654761703121977065",
+        "abs_error": "3.0769230769230785E-2"
+      },
+      "outside_unit_interval": 0,
+      "increasing_steps": 110,
+      "neighbor_pairs": 240,
+      "largest_upward_step": 0.011428571428571427,
+      "max_abs_energy_residual_W": 2.1316282072803006e-11
+    },
+    "threshold": {
+      "worst": {
+        "ntu": 10.0,
+        "k": 20,
+        "cr_hex": "0x1.ffffe00000000p-1",
+        "epsilon": 0.9090909090909091,
+        "reference": "0.90909130317074958152673316626450367110490185294798026333935997927721157991444862",
+        "abs_error": "3.9407984052089645E-7"
+      },
+      "outside_unit_interval": 0,
+      "increasing_steps": 0,
+      "neighbor_pairs": 240,
+      "largest_upward_step": 0,
+      "max_abs_energy_residual_W": 1.5987211554602254e-11
+    },
+    "stable": {
+      "worst": {
+        "ntu": 10.0,
+        "k": 19,
+        "cr_hex": "0x1.ffffc00000000p-1",
+        "epsilon": 0.9090916972496791,
+        "reference": "0.90909169724967898022268508669303628832472510527926573170099159382043349911874946",
+        "abs_error": "1.0687787499534234E-16"
+      },
+      "outside_unit_interval": 0,
+      "increasing_steps": 1,
+      "neighbor_pairs": 240,
+      "largest_upward_step": 1.3877787807814457e-17,
+      "max_abs_energy_residual_W": 2.1316282072803006e-11
+    }
+  },
+  "direct_above_1e-4": true,
+  "stable_below_1e-14": true
+}
