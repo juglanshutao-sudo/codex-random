@@ -5,7 +5,8 @@
 <div class="workspace"><section class="screen" aria-label="针幕与放映"><div class="mat"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><div class="picture">
 <canvas id="plate" width="512" height="320" tabindex="0" aria-label="可编辑的渡口针幕，选择刻针工具后用方向键移动，回车压印"></canvas><i id="cursor" hidden></i></div></div>
 <div class="transport"><button id="play" class="play" aria-label="放映"><span id="playIcon">▶</span> <span id="playText">放映</span></button><span id="clock" class="mono">00:00</span>
-<input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="放映进度"><span class="mono duration">00:36</span></div></section>
+<div class="seekbox"><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="放映进度"><div id="markers" aria-hidden="true"></div></div><span class="mono duration">00:36</span></div>
+<div class="editNav" hidden><span id="editFeedback"></span><select id="editSelect" aria-label="跳到编辑点"></select><button id="restart">↶ 从头放映</button></div></section>
 <aside><div class="tabs" role="group" aria-label="操控台"><button id="lampTab" aria-pressed="true">调光</button><button id="toolTab" aria-pressed="false">刻针</button></div>
 <section id="lampPanel"><div class="panelHead"><h2>侧灯</h2><span>SIDE LIGHT</span></div>
 <div class="instrument"><div class="dial" aria-hidden="true"><i id="needle"></i></div><div><small>光源方位</small><strong id="azValue">132°</strong></div></div>

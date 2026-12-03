@@ -21,6 +21,7 @@ fs.mkdirSync(dir,{recursive:true});
  await page.screenshot({path:path.join(dir,'desktop.png'),fullPage:true});
  for(let i=0;i<3;i++){
    await page.locator('.chapter').nth(i).click();
+   if(i===2)await $('seek').fill('30');
    await $('plate').screenshot({path:path.join(dir,'act-'+(i+1)+'.png')});
  }
  await page.locator('.chapter').first().click();
@@ -57,9 +58,9 @@ fs.mkdirSync(dir,{recursive:true});
    await page.clock.fastForward(delta);
    assert.equal(await page.locator('.chapter').nth(act).getAttribute('aria-current'),'true');
  }
- assert.equal(await $('clock').textContent(),'00:36');assert.equal(await $('playText').textContent(),'重映');
+ assert.equal(await $('clock').textContent(),'00:36.0');assert.equal(await $('playText').textContent(),'重映');
  await $('play').click();await page.clock.fastForward(300);await $('play').click();
- assert.equal(await $('clock').textContent(),'00:00');
+ assert.match(await $('clock').textContent(),/^00:00[.]/);
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
  await mobile.goto(page.url());await mobile.screenshot({path:path.join(dir,'mobile.png'),fullPage:true});
  assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

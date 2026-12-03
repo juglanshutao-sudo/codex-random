@@ -3,7 +3,11 @@ const Score=(()=>{
   const W=Optics.W,H=Optics.H, source=document.createElement('canvas');
   source.width=W;source.height=H;
   const g=source.getContext('2d',{willReadFrequently:true});
-  const D=36;
+  const D=36,legacy='last-ferry-36s-v1',current='last-ferry-36s-v2';
+  const mix=(a,b,u)=>a+(b-a)*u;
+  function ease(t,a,b){const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u);}
+  // The pin at each foot stays at these exact bed coordinates across the change of scene.
+  const feet=[[7,58,19,4,12],[23,57,16,3,11],[37,56,14,3,10],[49,55,11,2,9],[59,54,9,2,8]];
   const ranks=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
   const acts=[
     {title:'候潮',english:'The berth',line:'栅门尚未合上，最后一盏灯守着跳板。'},
@@ -20,11 +24,11 @@ const Score=(()=>{
   function oval(x,y,rx,ry,n){
     g.fillStyle=ink(n);g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();
   }
-  function sea(t,horizon,sun,act) {
+  function sea(t,horizon,sun,act,skyTop=act===1?75:61) {
     rect(0,0,W,H,0);
     // Soft air is broken into halftone on the pin bed.
     const sky=g.createLinearGradient(0,0,0,horizon);
-    sky.addColorStop(0,ink(act===1?75:61));sky.addColorStop(.70,ink(14));sky.addColorStop(1,ink(6));
+    sky.addColorStop(0,ink(skyTop));sky.addColorStop(.70,ink(14));sky.addColorStop(1,ink(6));
     g.fillStyle=sky;g.fillRect(0,0,W,horizon);
     // The narrow drifting bands leave a broad quiet opening around the moon.
     for(let j=0;j<9;j++){
@@ -84,9 +88,37 @@ const Score=(()=>{
     path([[21,48],[40,52]],205,false,.8);
     g.restore();
   }
-  function image(t) {
+  function turning(t) {
+    const pan=ease(t,18,28),dawn=ease(t,25,36);
+    const sun=[mix(23,83,pan),mix(19,33,pan)-13*dawn,mix(6.5,10.5,pan)];
+    sea(t,mix(43,45,pan),sun,1+pan,mix(75,61,pan));
+    const x=mix(46+(t-12)*37/12,96,pan)+8*dawn;
+    const y=mix(53+.55*Math.sin(t),44.5,pan);
+    const size=mix(1.63,.53,pan)-.16*dawn;
+    g.save();g.globalAlpha=1-pan;
+    for(let j=0;j<5;j++)path([[x-32,y+4],[x-42-j*3,y+5+j],[x-66,y+4+j*2]],102-j*11,false,.85);
+    g.restore();boat(x,y,size,t);
+    gull(mix(91-(t-12)*13/12,35,pan),mix(13+(t-12)/6,18,pan),mix(3.3,2,pan));
+    gull(mix(99-(t-12)*16/12,42,pan),mix(11,16,pan),mix(2.1,1.4,pan));
+    const lift=ease(t,18,20.6), sink=ease(t,22,27.1);
+    const posts=feet.map(([x,y,len,width])=>({x,y,width,top:y-len*(1-sink)*lift}));
+    // Rail and slats subside into the same dark feet. The image below them is cast by
+    // the light in optics.js; this score draws no reflected post on the water.
+    g.save();g.globalAlpha=lift;
+    for(const {x,y,width,top} of posts){
+      path([[x-width/2,top+1],[x,top],[x+width/2,top+1],[x+width/2,y],[x-width/2,y]],224);
+      rect(x-width/2+.2,top+1,.55,Math.max(0,y-top-1),100);
+    }
+    g.globalAlpha=lift*(1-sink);
+    path(posts.map(p=>[p.x,p.top+2]),219,false,1.35);
+    path(posts.map(p=>[p.x,mix(p.top,p.y,.57)]),158,false,.8);
+    g.restore();
+  }
+  function image(t,edition=current) {
     const a=Math.min(2,Math.floor(t/12)),u=(t-12*a)/12;
-    if(a===0){
+    const revised=edition===current&&t>=18;
+    if(revised){turning(t);}
+    else if(a===0){
       sea(t,44,[76,17+u*3,9.5],0);
       boat(75+u*12,52+.45*Math.sin(t*.8),.98,t);
       quay(t,-u*1.7);
@@ -118,13 +150,36 @@ const Score=(()=>{
       const density=Math.min(1,pressure*1.48);
       if(rank<density)bed[i]=Math.max(1,Math.round(pressure*(4+rank*5)));
     }
+    if(revised){
+      // The far bank and receding boat are pressed shallow as the near feet catch low light.
+      const retreat=ease(t,22,27.6);
+      for(let y=0;y<53;y++){
+        const shallow=retreat*(1-ease(y,47,53));
+        for(let x=0;x<W;x++){
+          const i=y*W+x;
+          bed[i]-=Math.round(shallow*Math.max(0,bed[i]-2));
+        }
+      }
+      for(const [x,y,,width,level] of feet){
+        const height=Math.round(level*ease(t,18,20.6));
+        for(let dx=-Math.floor(width/2);dx<=Math.floor(width/2);dx++)
+          bed[y*W+x+dx]=Math.max(bed[y*W+x+dx],height);
+      }
+    }
     return bed;
   }
   // Azimuth measured anticlockwise from screen east; sunlight moves independently of the vessel.
-  function lamp(t){
+  function lamp(t,edition=current){
+    if(edition===current&&t>=18){
+      // At the feet, the lamp makes a half-turn. A 12-level ridge can throw a 14-cell
+      // shadow across the same stretch of water. More morning light shortens it again.
+      const toRail=ease(t,18,21.5),toWater=ease(t,21.5,27.6),rise=ease(t,29,36);
+      return {az:Math.round(mix(mix(135,269,toRail),89,toWater)-11*rise),
+        el:Math.round(mix(mix(32,29,toRail),18,toWater)+6*rise)};
+    }
     if(t<12)return {az:Math.round(132+t*2),el:Math.round(34-t*.55)};
     if(t<24)return {az:Math.round(156-(t-12)*3.5),el:Math.round(28+(t-12)*.6)};
     return {az:Math.round(114-(t-24)*6.5),el:Math.round(35-(t-24)*1.4)};
   }
-  return {D,acts,image,lamp};
+  return {D,acts,image,lamp,current,legacy};
 })();
