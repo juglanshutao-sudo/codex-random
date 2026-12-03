@@ -34,7 +34,7 @@ def wav(path, arr):
         out.writeframes(np.rint(np.clip(arr, -1, 1)*32767).astype('<i2').tobytes())
 
 
-def render(score, directory):
+def frame_grid(score):
     chords = list(score.chords.values())
     unit = Fraction(60 * RATE) / score.tempo
     boundaries = [round(c.start * unit) for c in chords]
@@ -48,17 +48,27 @@ def render(score, directory):
         for voice in VOICES:
             if not 24 <= score.hz[f'{chord.name}.{voice}'] <= 3500:
                 raise ScoreError(f'line {chord.line}: audio supports 24–3500 Hz fundamentals')
+    return chords, boundaries
+
+
+def voice_track(score, chords, boundaries, voice):
+    track = np.empty(boundaries[-1])
+    start = 0
+    for i, chord in enumerate(chords):
+        name = f'{chord.name}.{voice}'
+        if i+1 < len(chords) and (name, f'{chords[i+1].name}.{voice}') in score.holds:
+            continue
+        a, b = boundaries[start], boundaries[i+1]
+        track[a:b] = tone(voice, float(score.hz[name]), b-a)
+        start = i + 1
+    return track
+
+
+def render(score, directory):
+    chords, boundaries = frame_grid(score)
     mix = np.zeros((boundaries[-1], 2))
     for voice, pan in zip(VOICES, (0.38, 0.72, 0.25, 0.58)):
-        track = np.empty(boundaries[-1])
-        start = 0
-        for i, chord in enumerate(chords):
-            name = f'{chord.name}.{voice}'
-            if i+1 < len(chords) and (name, f'{chords[i+1].name}.{voice}') in score.holds:
-                continue
-            a, b = boundaries[start], boundaries[i+1]
-            track[a:b] = tone(voice, float(score.hz[name]), b-a)
-            start = i + 1
+        track = voice_track(score, chords, boundaries, voice)
         wav(directory / f'{voice}.wav', track)
         mix += track[:, None] * np.array([np.cos(pan*np.pi/2), np.sin(pan*np.pi/2)]) / 3.1
     wav(directory / 'mix.wav', mix)

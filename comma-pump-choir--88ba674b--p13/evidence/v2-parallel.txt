@@ -1,0 +1,18 @@
+line 14: inconsistent constraint
+shortest inconsistent cycle in first failing prefix: 10 edges
+L3   chord  forward I.B(C3, beat 1) -> I.S(E4, beat 1)   × 5/2   = 5/2
+L6   hold   forward I.S(E4, beat 1) -> vi.S(E4, beat 3)   × 1   = 5/2
+L5   chord  reverse vi.S(E4, beat 3) -> vi.T(A3, beat 3)   × 2/3   = 5/3
+L8   hold   forward vi.T(A3, beat 3) -> ii.T(A3, beat 5)   × 1   = 5/3
+L7   chord  forward ii.T(A3, beat 5) -> ii.A(D4, beat 5)   × 4/3   = 20/9
+L10  hold   forward ii.A(D4, beat 5) -> V.A(D4, beat 7)   × 1   = 20/9
+L9   chord  forward V.A(D4, beat 7) -> V.S(G4, beat 7)   × 4/3   = 80/27
+L12  hold   forward V.S(G4, beat 7) -> end.S(G4, beat 9)   × 1   = 80/27
+L11  chord  reverse end.S(G4, beat 9) -> end.B(C3, beat 9)   × 1/3   = 80/81
+L14  close  reverse end.B(C3, beat 9) -> I.B(C3, beat 1)   × 1   = 80/81
+cycle product 80/81 (-21.506290 cents)
+Single-hold candidates from this witness, each recompiled through the entire score:
+  L6 hold I.S -> vi.S: rejected; line 14: inconsistent constraint (cycle lines 3,13,5,8,7,10,9,12,11,14)
+  L8 hold vi.T -> ii.T: verified; T A3, beat 5; 220 -> 891/4 Hz, × 81/80 (+21.506290 cents)
+  L10 hold ii.A -> V.A: verified; A D4, beat 7; 880/3 -> 297 Hz, × 81/80 (+21.506290 cents)
+  L12 hold V.S -> end.S: verified; S G4, beat 9; 3520/9 -> 396 Hz, × 81/80 (+21.506290 cents)
