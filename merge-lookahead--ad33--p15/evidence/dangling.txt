@@ -1,0 +1,18 @@
+canonical 16 states | lalr 9 states | 59 LR(1) items
+canonical: 1 conflict cells
+  state 13 on else | r1 S → if cond then S • / r2 S → if cond then S • else S
+    [0] reduce 1
+      canonical 13: r1 S → if cond then S •, else
+    [1] shift 14
+      canonical 13: r2 S → if cond then S • else S, $
+      canonical 13: r2 S → if cond then S • else S, else
+    pair [0, 1] → canonical; common canonical states [13]
+lalr: 1 conflict cells
+  state 6 on else | r1 S → if cond then S • / r2 S → if cond then S • else S
+    [0] reduce 1
+      canonical 13: r1 S → if cond then S •, else
+    [1] shift 7
+      canonical 6: r2 S → if cond then S • else S, $
+      canonical 13: r2 S → if cond then S • else S, $
+      canonical 13: r2 S → if cond then S • else S, else
+    pair [0, 1] → canonical; common canonical states [13]

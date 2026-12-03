@@ -1,0 +1,5 @@
+classic.y: warning: 2 reduce/reduce conflicts [-Wconflicts-rr]
+classic.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+classic.y:7.4: warning: rule useless in parser due to conflicts [-Wother]
+    7 | B: c ;
+      |    ^
