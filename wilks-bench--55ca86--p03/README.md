@@ -74,3 +74,34 @@ python3 -B wilks.py audit demo/rank-boundary.csv --position A --target latent --
 ```
 
 对给定阈值，记单行低于阈值的概率为 t。共享硬币模型中，每批 m 行阈下计数的概率生成函数为 G(z)=ρ[(1−t)+tzᵐ]+(1−ρ)(1−t+tz)ᵐ。独立 B 批的总计数分布是 G(z)ᴮ，累加次数小于 r 的系数即为真实达成率。三种边际和每种候选方法分别取相应的阈值。这个解析公式只适用于所设共享机制；按独立批取一个预定代表的保证允许任意批内依赖。[189 格验证](evidence/v2/verification.json) · [默认重跑指纹](evidence/v2/default-replay.json) · [回归输入输出](evidence/v2/after.json)
+
+## V3 · 看完数据再挑位置，会损失多少置信度？
+
+同一组 60 个独立批，每批有 3 件，批内相关系数 .5。若一道工序总选读数最低的件作为该批记录，训练集代表值变小。对将来**未经过相同筛选**的同一位置，95/95 上限的真实达成率从 95.393% 降至 78.192%。相反，总选最高件将平均上限由 .984 提高到 .992，达成率升至 99.770%。这两个规则均改变了被记录件的分布。
+
+![事后挑位置与共同标定偏移对容许限达成率的影响](demo/v3/selection-calibration.png)
+
+对设定的均匀边际，令 t=F(q)，B 批中第 r 个次序的达成概率记为 C(t)=Pr{Bin(B,t)<r}。事后选最低件时，每批代表在 q 以下的概率是 ρt+(1−ρ)[1−(1−t)ᵐ]，选最高件时则是 ρt+(1−ρ)tᵐ。分别代入 C 即得表中精确值。批内完全复测时，最低、最高与预定位置对每一个样本都相同。
+
+**只有一个标定会话时，独立生产批仍可能出现共同测量误差。** 再令设备读数为 X+S，物理值 X 服从 U(0,1)，偏移 S 独立于生产，等概率取 ±.10。新标定会话设备读数的 95% 分位为 1.00。训练的 60 批各自独立标定时，设备目标达成率为 95.393%。同一台设备在一次标定中测量全部批时，每行的边际分布相同，但达成率降至 **49.910%**。在真分位 q 处，先给定 S，再对两种会话求平均，精确概率是 [C(F(q−d))+C(F(q+d))]/2。这里 d 必须是已知偏差幅度。
+
+| 共同标定下的目标与处理 | 目标真分位 | 精确达成率 | 实测成功 / 30,000 | 点态 95% 蒙特卡洛区间 |
+|---|---:|---:|---:|---:|
+| 新会话设备读数 | 1.00 | 49.910% | 14,841 | 48.90%–50.04% |
+| 物理真值，直接用设备上限 | .95 | 49.997% | 14,857 | 48.96%–50.09% |
+| 物理真值，设备上限加已知幅度 .10 | .95 | 97.697% | 29,318 | 97.55%–97.89% |
+
+原审计中的 latent 指量化前的测量值。V3 标定反例额外引入带偏差的设备测量和偏差之前的物理值，二者在此明确区分。只有在误差界能由测量系统另行保证时，逐项加界的修正才有上述解释。对任意未知漂移，本实验没有估计其界限。
+
+```sh
+python3 -B stress.py --out /tmp/wilks-stress
+python3 -B stress_check.py /tmp/wilks-stress
+python3 -B stress.py --out /tmp/wilks-edge --rho 1 --bias 0 --trials 12000
+python3 -B stress.py --out /tmp/wilks-higher --batches 100 --repeats 5 --rho 0 --bias .25 --trials 12000 --seed 7017
+python3 -B study.py --out /tmp/wilks-other --design 40x2 80x3 --rho .25 .75 --trials 12000
+python3 -B verify.py /tmp/wilks-other
+```
+
+30,000 组默认试验的[逐次原始次序](evidence/stress/orders.npz)、[配置与列顺序](evidence/stress/settings.json)、[成功数、区间及理论值](evidence/stress/rates.csv)、[配对差](evidence/stress/pairs.csv)以及[运行前判据](evidence/stress-protocol.md)可一起复算。变参测试中，完全复测且无偏差时七组方法逐试验相同；100 批五件、第 99 秩时，选最低件的解析达成率仅 4.83×10⁻¹⁰，12,000 次模拟为 0 次。另两个 B×m 设计和两种新相关系数的 78 格 PGF 对照全部满足预先判据。[边界参数](evidence/v3/full-repeat-zero-bias/rates.csv) · [高阶次序](evidence/v3/higher-order/rates.csv) · [变参 PGF 对照](evidence/v3/custom-pgf.json)
+
+独立于模拟器的有理数求和程序还从 NPZ 重算 7 个成功计数与 5 组配对计数。默认实验第二次运行的四个输出逐字节一致。[逐次数据复核](evidence/v3/stress-check.json) · [重放指纹](evidence/v3/default-stress-replay.json)
