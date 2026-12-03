@@ -1,0 +1,26 @@
+Soundings
+
+belLhouse
+  wArms
+ riNgs
+ weT
+ shEll
+   Receipt
+ peNcils
+
+Verified 7 lines · 100% · LANTERN
+Source night-ledger.txt · SHA-256 92595a00abe53c4293016eec77d6b7d3e9889a472460b7969c5637856b1822a7
+Offsets are zero-based Unicode code points; line and column are one-based.
+01  L  bellhouse  [10,19)  @13  L1 C14
+02  A  warms  [31,36)  @32  L1 C33
+    L→A  'house' + 'w'  excludes al  OK
+03  N  rings  [71,76)  @73  L2 C17
+    A→N  'rms' + 'ri'  excludes an  OK
+04  T  wet  [130,133)  @132  L3 C17
+    N→T  'gs' + 'we'  excludes nt  OK
+05  E  shell  [175,180)  @177  L4 C13
+    T→E  '' + 'sh'  excludes et  OK
+06  R  receipt  [258,265)  @258  L5 C29
+    E→R  'll' + ''  excludes er  OK
+07  N  pencils  [301,308)  @303  L6 C18
+    R→N  'eceipt' + 'pe'  excludes nr  OK
