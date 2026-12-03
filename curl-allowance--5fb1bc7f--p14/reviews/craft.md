@@ -11,3 +11,11 @@
 **验收与深化。** 将定位 SVG 的物理幅面表达成 A4，用实际导出的 SVG 和 PDF 分别在 100% 下量同一校尺，均应为 50 mm，误差小于 0.1 mm；将两个文件里的外框和三件不同纸批的轮廓叠合，毫米坐标应一致。更进一步可保存试卷修短量及操作者、纸批数据，用新一组实测检验先前预测区间覆盖多少件，保留模拟样本标签。
 
 从冻结目录运行 `python /path/to/reviews/craft-evidence/replay.py /tmp/new-p14-output`。提取使用 `git archive 43773f9c1809de8828bc29ed98e3e12f2cd0d58a:curl-allowance--5fb1bc7f--p14`。
+
+## V3 冻结终审｜通过
+
+完整提交 `3a867c63237adf099148c46036b3753c6b4b7932`，项目树 `5ec30d5226a3a74205f36da21d85a0b0a37088a9`，以此树的 Git 归档另外提取。用 V1 同一脚本重新备料、导出和打印。Chromium 下 SVG 固有纸幅为 209.996 × 296.999 mm，同一校尺在 PDF 为 50.000 mm，SVG 实印为 49.999 mm。再用 Inkscape 按自身物理幅面导出，SVG 校尺 50.0006 mm，框线偏差 0.00052 mm，三纸批的 14、10、6 条向量路径全数配对，最大采样偏差 0.00108 mm。原尺寸缺陷已闭合。[原夹具回放](craft-evidence/final-original-run.txt) · [向量测量](craft-evidence/final-vector.txt)
+
+对真实生成的两份 PDF 在相同纸面坐标分别以 300 与 400 dpi 栅格化，未平移或缩放配准。以各纸件附近的实色线检查：300 dpi 三色色线的交并比为 0.9919–0.9940，双向最远色像素偏差 0.0847 mm；400 dpi 为 0.9924–0.9948 和 0.0635 mm，均仅一个像素。实际打开了红青叠图，花瓣、叶和卷心无可辨位移。[叠图](craft-evidence/final-overlay.png)
+
+对新导出的生产包运行 trial-sheet，另配五笔同件模拟试卷，刻意涵盖区间内、低于、高于、放卷直径未达标和待测。报告为 5 笔中 3 笔达标、三种区间结果各 1 笔，唯一超预裁 3 mm；改动预测哈希及仅填写修短量都被拒绝。回查生产包每个文件的 SHA-256，全数保持原值。核准范围为可追溯的独立输入、计算、重开与数字印版；纸材弹性、现场成功率及实际设备套准仍缺少实物测量。可从冻结目录运行 `python /path/to/final-probe.py /tmp/new-p14-final`。[独立夹具](craft-evidence/final-probe.py) · [原始数字](craft-evidence/final-probe.txt)
