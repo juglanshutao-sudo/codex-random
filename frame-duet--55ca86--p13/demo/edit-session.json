@@ -1,0 +1,39 @@
+{
+  "before_hex": "010452656564e7020300003c5f0060404b0180435ca50080",
+  "after_hex": "010743656c65737461e7020200003c5f0060404ba50080",
+  "reopened": [
+    {
+      "kind": 1,
+      "body": {
+        "size": 7,
+        "title": "43656c65737461"
+      },
+      "vendor": "e7"
+    },
+    {
+      "kind": 2,
+      "body": {
+        "count": 2,
+        "notes": [
+          {
+            "delta": 0,
+            "pitch": 60,
+            "velocity": 95
+          },
+          {
+            "delta": 96,
+            "pitch": 64,
+            "velocity": 75
+          }
+        ]
+      },
+      "vendor": "a5"
+    },
+    {
+      "kind": 0,
+      "body": {},
+      "vendor": "80"
+    }
+  ],
+  "real_preset_roundtrips": 8
+}

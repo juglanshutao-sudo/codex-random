@@ -1,0 +1,15 @@
+test_accept_and_replay (test_ledger.LedgerTest.test_accept_and_replay) ... ok
+test_both_join_inputs_replay (test_ledger.LedgerTest.test_both_join_inputs_replay) ... ok
+test_cli_bytecode_roundtrip (test_ledger.LedgerTest.test_cli_bytecode_roundtrip) ... ok
+test_conservative_constant_branch (test_ledger.LedgerTest.test_conservative_constant_branch) ... ok
+test_leak_matches_observed_instruction (test_ledger.LedgerTest.test_leak_matches_observed_instruction) ... ok
+test_loop_end_and_bound (test_ledger.LedgerTest.test_loop_end_and_bound) ... ok
+test_malformed_bytecode (test_ledger.LedgerTest.test_malformed_bytecode) ... ok
+test_nested_handler_fail_precommit (test_ledger.LedgerTest.test_nested_handler_fail_precommit) ... ok
+test_scope_leak (test_ledger.LedgerTest.test_scope_leak) ... ok
+test_terminal_and_typing (test_ledger.LedgerTest.test_terminal_and_typing) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.046s
+
+OK

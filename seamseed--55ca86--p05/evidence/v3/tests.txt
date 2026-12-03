@@ -1,0 +1,18 @@
+test_capacity (test_review.ReviewRegression.test_capacity) ... ok
+test_contained_interval_classification (test_review.ReviewRegression.test_contained_interval_classification) ... ok
+test_cli_bad_input_still_returns_json (test_seamseed.Boundaries.test_cli_bad_input_still_returns_json) ... ok
+test_header_only_fractional_period (test_seamseed.Boundaries.test_header_only_fractional_period) ... ok
+test_invalid_framing_and_semantics (test_seamseed.Boundaries.test_invalid_framing_and_semantics) ... ok
+test_leap_day_leap_second (test_seamseed.Boundaries.test_leap_day_leap_second) ... ok
+test_nested_frontier_and_multiple_files (test_seamseed.Boundaries.test_nested_frontier_and_multiple_files) ... ok
+test_observed_and_jitter (test_seamseed.Boundaries.test_observed_and_jitter) ... ok
+test_removed_duplicate_shuffled_bad_crc_rate (test_seamseed.Boundaries.test_removed_duplicate_shuffled_bad_crc_rate) ... ok
+test_crossing_midnight_witness_and_expected_channel (test_window.WindowCases.test_crossing_midnight_witness_and_expected_channel) ... ok
+test_duplicate_reordering_and_crc_exclusion (test_window.WindowCases.test_duplicate_reordering_and_crc_exclusion) ... ok
+test_empty_whole_leap_day_and_touching_window_edges (test_window.WindowCases.test_empty_whole_leap_day_and_touching_window_edges) ... ok
+test_fractional_boundary_and_csv_cli (test_window.WindowCases.test_fractional_boundary_and_csv_cli) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.215s
+
+OK

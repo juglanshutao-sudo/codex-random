@@ -1,0 +1,7 @@
+29 records | 3 trusted sources | tolerance 1000 ns
+FDSN:GE_WLF__B_H_E  9 records  2024-04-30T23:59:53.750000000Z .. 2024-05-01T00:03:04.800001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_N  10 records  2024-04-30T23:59:43.350000000Z .. 2024-05-01T00:03:13.750001000Z  uncovered=1000 ns
+FDSN:GE_WLF__B_H_Z  10 records  2024-04-30T23:59:40.350000000Z .. 2024-05-01T00:03:08.950001000Z  uncovered=1000 ns
+within_tolerance FDSN:GE_WLF__B_H_E data/ge-wlf.ms3@10780 -> data/ge-wlf.ms3@11319 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_N data/ge-wlf.ms3@5390 -> data/ge-wlf.ms3@5929 signed_delta_ns=1000
+within_tolerance FDSN:GE_WLF__B_H_Z data/ge-wlf.ms3@0 -> data/ge-wlf.ms3@539 signed_delta_ns=1000

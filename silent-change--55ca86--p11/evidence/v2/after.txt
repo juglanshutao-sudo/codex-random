@@ -1,0 +1,4 @@
+{"case": "blank", "input": [], "screen": "空白排练谱　下一拍 01　可发声", "import_receipt": "已导入 · 空白排练谱。两组各选动作，准备第一拍。", "counter": "已发令 00 / 03 拍", "pdf_page1_and_page2": [true, true], "print_label": "　　空白排练谱 · 已发令 0 "}
+{"case": "prefix", "input": [["T", "hold"]], "screen": "排练中　下一拍 02　可发声", "import_receipt": "已导入 · 排练中。可继续发令，或撤回改谱。", "counter": "已发令 01 / 03 拍", "pdf_page1_and_page2": [true, true], "print_label": "　　排练中 · 已发令 1 / "}
+{"case": "missed", "input": [["hold", "hold"], ["hold", "hold"], ["hold", "hold"]], "screen": "亮灯未就位　已结场", "import_receipt": "已导入 · 亮灯未就位。拍数已用完。撤回一拍可改谱。", "counter": "已发令 03 / 03 拍", "pdf_page1_and_page2": [true, true], "print_label": "　　亮灯未就位 · 已发令 3 "}
+{"case": "won", "input": [["T", "hold"], ["flip", "hold"], ["C", "hold"]], "screen": "亮灯成功　已结场", "import_receipt": "导入验解通过 · 亮灯成功。两块景片已就位，可打印已验解的工作单。", "counter": "已发令 03 / 03 拍", "pdf_page1_and_page2": [true, true], "print_label": "　　亮灯成功 · 已发令 3 /"}

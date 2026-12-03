@@ -1,0 +1,43 @@
+{
+  "accepted": false,
+  "diagnostic": {
+    "code": "scope-leak",
+    "detail": "catch:IO leaves owners ['track'] behind",
+    "pc": 3,
+    "line": 5,
+    "instruction": [
+      "read",
+      "track"
+    ],
+    "incoming": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "path": [
+      {
+        "pc": 0,
+        "line": 1,
+        "via": "entry"
+      },
+      {
+        "pc": 1,
+        "line": 2,
+        "via": "next"
+      },
+      {
+        "pc": 2,
+        "line": 3,
+        "via": "next"
+      },
+      {
+        "pc": 3,
+        "line": 5,
+        "via": "next"
+      }
+    ],
+    "target": 8,
+    "edge": "catch:IO"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "rows": 12000,
+  "independent_probability_checks": 7,
+  "recovered_pair_counts": 5,
+  "rates": [
+    {
+      "method": "fixed",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    },
+    {
+      "method": "chosen_min",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    },
+    {
+      "method": "chosen_max",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    },
+    {
+      "method": "independent_device",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    },
+    {
+      "method": "shared_device",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    },
+    {
+      "method": "shared_latent",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    },
+    {
+      "method": "bounded_latent",
+      "exact_rational_as_float": 0.9539302010130479,
+      "recovered_hits": 11433
+    }
+  ]
+}

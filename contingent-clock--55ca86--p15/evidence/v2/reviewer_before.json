@@ -1,0 +1,58 @@
+{
+  "network": {
+    "name": "reviewer-one-world",
+    "horizon": 15,
+    "controls": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "links": [],
+    "rules": [
+      {
+        "id": "at_zero_A",
+        "from": "Z",
+        "to": "A",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_B",
+        "from": "Z",
+        "to": "B",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_C",
+        "from": "Z",
+        "to": "C",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_D",
+        "from": "Z",
+        "to": "D",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "at_zero_E",
+        "from": "Z",
+        "to": "E",
+        "min": 0,
+        "max": 0
+      }
+    ]
+  },
+  "synthesis_slots": 1048576,
+  "worlds": 1,
+  "ticks_per_world": 16,
+  "single_verified": 1,
+  "all_exit": 2,
+  "all_error": "clock: replay --all limited to networks with <= 1000000 search slots",
+  "outputs_identical": false
+}

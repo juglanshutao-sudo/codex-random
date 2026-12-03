@@ -1,0 +1,69 @@
+{
+  "feasible_count": 36,
+  "complete_optimum_ties": 24,
+  "canonical_complete_optimum": {
+    "switch": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "by_mask": {
+      "complete": 34.85084811854163,
+      "A shutdown": 21.186716059010855,
+      "B shutdown": 25.281081432377984,
+      "two shutdowns": 16.572935419663402
+    },
+    "worst_mask": "two shutdowns",
+    "minimum_info": 16.572935419663402
+  },
+  "best_break_of_complete_tie": {
+    "switch": [
+      4,
+      3,
+      2,
+      5
+    ],
+    "by_mask": {
+      "complete": 34.850848118541634,
+      "A shutdown": 25.28108143237798,
+      "B shutdown": 25.281081432377984,
+      "two shutdowns": 26.12146605839521
+    },
+    "worst_mask": "A shutdown",
+    "minimum_info": 25.28108143237798
+  },
+  "minimax": {
+    "switch": [
+      4,
+      3,
+      2,
+      5
+    ],
+    "by_mask": {
+      "complete": 34.850848118541634,
+      "A shutdown": 25.28108143237798,
+      "B shutdown": 25.281081432377984,
+      "two shutdowns": 26.12146605839521
+    },
+    "worst_mask": "A shutdown",
+    "minimum_info": 25.28108143237798
+  },
+  "worst_feasible": {
+    "switch": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "by_mask": {
+      "complete": 17.839734841099624,
+      "A shutdown": 11.893156560733084,
+      "B shutdown": 11.893156560733086,
+      "two shutdowns": 0.0
+    },
+    "worst_mask": "two shutdowns",
+    "minimum_info": 0.0
+  },
+  "minimum_info_relative_gain_vs_best_complete_tie": 0.0
+}

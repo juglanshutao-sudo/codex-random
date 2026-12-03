@@ -1,0 +1,16 @@
+01 PASS same meridian mean equals railway
+02 PASS same local dial at distinct railway instants
+03 PASS same instant shows three local dials
+04 PASS 18 pairs exhausted
+05 PASS exact transfer accepted
+06 PASS one minute short rejected
+07 PASS walk spans midnight
+08 PASS witness window inclusive
+09 PASS unique robust tickets
+10 PASS using previous-day equation changes verdict
+11 PASS missing railway reference stops certification
+12 PASS local mean date chooses earlier equation when railway has crossed midnight
+13 PASS apparent date differs from local mean date in inverse
+14 PASS forward jump at midnight leaves missing displayed minute
+15 PASS backward jump preserves both inverse readings
+16 PASS 24,840 forward/inverse memberships, all minutes over 46 h

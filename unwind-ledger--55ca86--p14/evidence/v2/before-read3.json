@@ -1,0 +1,161 @@
+{
+  "status": "returned",
+  "reason": null,
+  "trace": [
+    {
+      "pc": 0,
+      "line": 2,
+      "op": [
+        "slot",
+        "archive"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 1,
+      "line": 3,
+      "op": [
+        "scope",
+        "mix"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 2,
+      "line": 4,
+      "op": [
+        "slot",
+        "track"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 3,
+      "line": 5,
+      "op": [
+        "open",
+        "track"
+      ],
+      "slots": {},
+      "stack": [],
+      "allocated": 1
+    },
+    {
+      "pc": 4,
+      "line": 7,
+      "op": [
+        "read",
+        "track"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": []
+    },
+    {
+      "pc": 5,
+      "line": 8,
+      "op": [
+        "drop"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": [
+        1
+      ]
+    },
+    {
+      "pc": 6,
+      "line": 9,
+      "op": [
+        "read",
+        "track"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": []
+    },
+    {
+      "pc": 7,
+      "line": 10,
+      "op": [
+        "drop"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": [
+        2
+      ]
+    },
+    {
+      "pc": 8,
+      "line": 12,
+      "op": [
+        "move",
+        "track",
+        "archive"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": []
+    },
+    {
+      "pc": 9,
+      "line": 13,
+      "op": [
+        "jump",
+        13
+      ],
+      "slots": {
+        "archive": 1
+      },
+      "stack": []
+    },
+    {
+      "pc": 13,
+      "line": 19,
+      "op": [
+        "end",
+        "mix"
+      ],
+      "slots": {
+        "archive": 1
+      },
+      "stack": []
+    },
+    {
+      "pc": 14,
+      "line": 20,
+      "op": [
+        "close",
+        "archive"
+      ],
+      "slots": {
+        "archive": 1
+      },
+      "stack": [],
+      "released": 1
+    },
+    {
+      "pc": 15,
+      "line": 21,
+      "op": [
+        "ret"
+      ],
+      "slots": {},
+      "stack": []
+    }
+  ],
+  "live": {},
+  "releases": {
+    "1": 1
+  },
+  "steps": 13
+}

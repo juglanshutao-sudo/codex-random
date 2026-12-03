@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "source": "salmon-20240120.geojson",
+  "sha256": "79691a49c22765c37d1af3366cc83bfb7032c5ad199c546f3f0668bacb4893ad",
+  "zone": "America/Boise",
+  "start": "2024-01-20T07:00:00Z",
+  "end_exclusive": "2024-01-21T07:00:00Z",
+  "cadence_minutes": 240,
+  "phase_minutes": 0,
+  "anchor_utc": "2024-01-19T08:15:00Z",
+  "expected_series": [
+    [
+      "USGS-13306370",
+      "001a62db639c455cacfdff8202e1e88f",
+      "00060",
+      "00011"
+    ]
+  ],
+  "approval": "Approved",
+  "qualifiers": [
+    "ICE",
+    "ESTIMATED"
+  ],
+  "schedule_evidence": "Observed spacing on six published readings in salmon-20240119.geojson; checked on separate 2024-01-20 query.",
+  "report": "days",
+  "data_rows": 1,
+  "source_query": {
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-13306370&parameter_code=00060&time=2024-01-20T07%3A00%3A00Z%2F2024-01-21T06%3A59%3A59Z&limit=150",
+    "evidence": "GeoJSON self link",
+    "start": "2024-01-20T07:00:00+00:00",
+    "end_exclusive": "2024-01-21T06:59:59.000001+00:00",
+    "filters": {
+      "monitoring_location_id": [
+        "USGS-13306370"
+      ],
+      "parameter_code": [
+        "00060"
+      ]
+    }
+  },
+  "scope_basis": "source query intersected with declared window",
+  "csv_sha256": "9ba80838b18c61ced3de4527f9c5ce2b7cf74193dc9e10cb873fc3b08b12560b"
+}

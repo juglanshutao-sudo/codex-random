@@ -1,0 +1,26 @@
+{
+  "seed": 34009,
+  "trials": 20000,
+  "results": {
+    "60_independent_max": {
+      "successes": 19148,
+      "estimate": 0.9574,
+      "analytic": 0.953930201013048
+    },
+    "20_times_3_pooled_max": {
+      "successes": 12788,
+      "estimate": 0.6394,
+      "analytic": 0.6415140775914581
+    },
+    "60_floor_as_latent": {
+      "successes": 0,
+      "estimate": 0.0,
+      "analytic": 0.0
+    },
+    "60_cell_upper_as_latent": {
+      "successes": 19958,
+      "estimate": 0.9979,
+      "analytic": 0.9982029897000856
+    }
+  }
+}
