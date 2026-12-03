@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "track": "night-line.cdg",
+  "total_packets": 4800,
+  "decoded_packets": 4591,
+  "decoded_prefix_sha256": "8409fe9d78974ab2b4cb0c7280d36ad60ae684b1fe20b6aa2216e5ca24419423",
+  "view": "display",
+  "channels": [
+    0,
+    1
+  ],
+  "transparency": "table",
+  "requests": [
+    {
+      "requested": "4.5",
+      "packet": 1350
+    },
+    {
+      "requested": "6.9",
+      "packet": 2070
+    },
+    {
+      "requested": "7.1",
+      "packet": 2130
+    },
+    {
+      "requested": "12.5",
+      "packet": 3750
+    },
+    {
+      "requested": "15.3",
+      "packet": 4590
+    },
+    {
+      "requested": "00:04.500",
+      "packet": 1350
+    }
+  ],
+  "status_counts": {
+    "ok": 1356,
+    "repeat": 30,
+    "idle": 3205
+  },
+  "first_warnings": [],
+  "frames": [
+    {
+      "packet": 1350,
+      "seconds": "4.500000",
+      "path": "frames/000001350.png",
+      "sheet": "sheets/001.png",
+      "cell": 1,
+      "warnings_before_or_at": 0,
+      "png_sha256": "c3896594c26d004ac7744f53f17a0d5199f76b6a946f2a637e4497aae7fa46f3"
+    },
+    {
+      "packet": 2070,
+      "seconds": "6.900000",
+      "path": "frames/000002070.png",
+      "sheet": "sheets/001.png",
+      "cell": 2,
+      "warnings_before_or_at": 0,
+      "png_sha256": "b4291f259ec5f13a495f8dceac82660c032822f34c613683d6de82f82dbf52ff"
+    },
+    {
+      "packet": 2130,
+      "seconds": "7.100000",
+      "path": "frames/000002130.png",
+      "sheet": "sheets/001.png",
+      "cell": 3,
+      "warnings_before_or_at": 0,
+      "png_sha256": "2a6153d3535e3abf9ee55f5002eb6cd225fafcadb959d13289fca6fa6714e6a6"
+    },
+    {
+      "packet": 3750,
+      "seconds": "12.500000",
+      "path": "frames/000003750.png",
+      "sheet": "sheets/001.png",
+      "cell": 4,
+      "warnings_before_or_at": 0,
+      "png_sha256": "4cad4a257a39af4cc1bc6d299abf93ac9ac05b7e322ce6582ed1d11bd8105fee"
+    },
+    {
+      "packet": 4590,
+      "seconds": "15.300000",
+      "path": "frames/000004590.png",
+      "sheet": "sheets/001.png",
+      "cell": 5,
+      "warnings_before_or_at": 0,
+      "png_sha256": "c76aaabbc480bb889291fd9e08d15a0f3af11bfdf67e6eb2e52843eeab708cff"
+    }
+  ],
+  "sheets": 1
+}

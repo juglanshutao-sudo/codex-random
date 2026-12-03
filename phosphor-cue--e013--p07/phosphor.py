@@ -2,8 +2,10 @@
 """Phosphor Cue: inspect a raw CD+G graphics track at its packet clock."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack, contextmanager
 import csv
 from fractions import Fraction
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -171,8 +173,36 @@ def seconds(value):
     return minute * 60 + sec
 
 
+def packet_at(value, total):
+    t = seconds(value)
+    if t > Fraction(total, RATE):
+        raise ValueError('time exceeds track duration')
+    return min(int(t * RATE), total-1)
+
+
+@contextmanager
+def output_file(destination):
+    with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as temporary:
+        staging = Path(temporary.name)
+        try:
+            yield temporary
+            temporary.close()
+            os.replace(staging, destination)
+        finally:
+            staging.unlink(missing_ok=True)
+
+
+def replay(track, state, last):
+    with track.open('rb') as source:
+        for number in range(last+1):
+            packet = source.read(PACKET)
+            if len(packet) != PACKET:
+                raise ValueError(f'file shortened while reading packet {number}')
+            yield number, packet, state.apply(packet)
+
+
 def run(args):
-    if args.action == 'frame' and (args.output.resolve() == args.track.resolve()
+    if args.action in ('frame','batch') and (args.output.resolve() == args.track.resolve()
             or (args.output.exists() and args.output.samefile(args.track))):
         raise ValueError('output and input refer to the same file')
     size = args.track.stat().st_size
@@ -181,32 +211,43 @@ def run(args):
         raise ValueError(f'invalid track length {size}: {total} full packets plus {tail} trailing bytes')
     state = Graphics(args.transparency, args.channel)
     scan = args.action == 'scan'
+    batch = args.action == 'batch'
     last = total - 1
-    if not scan:
+    if batch:
+        requests = [dict(requested=v,packet=packet_at(v,total)) for v in args.at]
+        targets = {r['packet'] for r in requests}
+        last = max(targets)
+        digest = sha256()
+        try:
+            from contact import ContactArchive
+        except ImportError as exc:
+            raise ValueError('batch requires Pillow >= 10.1: python3 -m pip install "Pillow>=10.1"') from exc
+    elif not scan:
         if args.packet is not None:
             last = args.packet
         elif args.at is not None:
-            t = seconds(args.at)
-            if t > Fraction(total, RATE):
-                raise ValueError('time exceeds track duration')
-            last = min(int(t * RATE), total-1)
+            last = packet_at(args.at,total)
         if not 0 <= last < total:
             raise ValueError(f'packet outside valid range 0..{total-1}')
+
     writer = None
     if scan and args.format == 'tsv':
         writer = csv.writer(sys.stdout, delimiter='\t', lineterminator='\n')
         writer.writerow(('packet', 'seconds', 'byte', 'instruction', 'status', 'detail'))
     counts = Counter()
     first_warnings = []
-    with args.track.open('rb') as f:
-        for number in range(last+1):
-            packet = f.read(PACKET)
-            if len(packet) != PACKET:
-                raise ValueError(f'file shortened while reading packet {number}')
-            name, status, detail = state.apply(packet)
+    with ExitStack() as outputs:
+        if batch:
+            sink = outputs.enter_context(output_file(args.output))
+            archive = outputs.enter_context(ContactArchive(sink))
+        for number, packet, (name,status,detail) in replay(args.track,state,last):
             counts[status] += 1
             if status == 'warning' and len(first_warnings) < 5:
                 first_warnings.append(f'#{number} {name} {detail}')
+            if batch:
+                digest.update(packet)
+                if number in targets:
+                    archive.add(number,state.png(args.view),counts['warning'])
             if scan and (status != 'idle' or args.all_packets):
                 stamp = f'{number/RATE:.6f}'
                 if writer:
@@ -214,20 +255,17 @@ def run(args):
                 else:
                     print(json.dumps(dict(packet=number, seconds=stamp, byte=number*PACKET,
                                           instruction=name, status=status, detail=detail)))
+        if batch:
+            archive.finish(dict(schema_version=1, track=args.track.name, total_packets=total,
+                                decoded_packets=last+1, decoded_prefix_sha256=digest.hexdigest(),
+                                view=args.view, channels=args.channel, transparency=args.transparency,
+                                requests=requests, status_counts=counts, first_warnings=first_warnings))
     if args.action == 'pixel':
         point = state.pixel(args.view, *args.xy)
         print(json.dumps(dict(packet=last, byte=last*PACKET, **point)))
     if args.action == 'frame':
-        data = state.png(args.view)
-        with tempfile.NamedTemporaryFile(dir=args.output.parent, delete=False) as temporary:
-            staging = Path(temporary.name)
-            try:
-                temporary.write(data)
-                temporary.flush()
-                temporary.close()
-                os.replace(staging, args.output)
-            finally:
-                staging.unlink(missing_ok=True)
+        with output_file(args.output) as output:
+            output.write(state.png(args.view))
     print(f'packets={total} duration={total/RATE:.6f}s last={last} '
           + ' '.join(f'{k}={v}' for k,v in sorted(counts.items())), file=sys.stderr)
     for warning in first_warnings:
@@ -263,8 +301,12 @@ def main():
         group.add_argument('--at', metavar='SECONDS|MM:SS', help='inclusive packet start time (default end)')
         group.add_argument('--packet', type=int, help='inclusive packet number, starting at zero')
         sub.add_argument('--view', choices=('display','tv','memory'), default='display')
-    frame.add_argument('-o','--output', type=Path, required=True)
-    for sub in (scan, frame, pixel):
+    batch = actions.add_parser('batch', help='one-pass indexed frames and contact sheets in a ZIP')
+    batch.add_argument('--at', nargs='+', action='extend', required=True, metavar='TIME')
+    batch.add_argument('--view', choices=('display','tv','memory'), default='display')
+    for sub in (batch, frame):
+        sub.add_argument('-o','--output', type=Path, required=True)
+    for sub in (scan, frame, pixel, batch):
         sub.add_argument('track', type=Path)
         sub.add_argument('--channel', type=channels, default=(0,1), help='tile channels, e.g. 0,2 or all (default 0,1)')
         sub.add_argument('--transparency', choices=('index','table'), default='table',

@@ -1,6 +1,6 @@
 # 磷光检片 · Phosphor Cue
 
-用一个时间位置取回卡拉 OK 字幕图像，再从时间表追到改变它的 24 字节包。输入是已经提取的原始 `.cdg` 图形轨。主程序只需要 Python 3.9+ 标准库。负责人为本批 P07。
+用一个时间位置取回卡拉 OK 字幕图像，再从时间表追到改变它的 24 字节包。输入是已经提取的原始 `.cdg` 图形轨。单帧、定位和扫描需要 Python 3.9+ 标准库，批量联络表另需 Pillow 10.1+。负责人为本批 P07。
 
 ```sh
 python3 phosphor.py frame examples/night-line.cdg --at 00:04.5 -o dusk.png
@@ -8,6 +8,8 @@ python3 phosphor.py scan examples/night-line.cdg > commands.tsv
 python3 phosphor.py frame examples/night-line.cdg --packet 2070 --view tv -o fine-scroll.png
 python3 -B -m unittest -v
 ```
+
+同时复查多个位置可直接打开 [五帧联络表](evidence/v3/contacts.png)。
 
 **演示路径**　先看 [4.5 秒的暮色站台](evidence/v1/dusk.png) 与 [12.5 秒的日出站台](evidence/v1/dawn.png)。每个场景第一行已变金色，第二行仍待唱。在 [时间表](evidence/v1/timeline.tsv) 搜索 `2070`，可找到 6.900000 秒处的细滚指令和源文件字节位置 49680。再打开 [7.1 秒电视画面](evidence/v1/scroll.png)，可看到画面已粗滚一格和固定外框。末尾的[透明度导出](evidence/v1/fade.png)保留半透明金色字幕。[16 秒带声播放示范](evidence/v1/night-line.mp4)使用 FFmpeg 自己的 CDGraphics 解码器，滚屏时可与本程序对照。
 
@@ -57,7 +59,7 @@ python3 -B -m unittest -v
 
 ## 重建样本与验证
 
-随仓样本由本项目创作。点阵字、站台图、两句歌词与合成短旋律均在 [生成脚本](examples/make_track.py) 中描述，无需下载歌曲或字库。图形包生成 GF(64) 的 Q/P 校验；异常样本特意含越界操作数。主程序使用 Python 标准库。复核和重新作图另需 Pillow 与 PATH 中的 FFmpeg / ffprobe。
+随仓样本由本项目创作。点阵字、站台图、两句歌词与合成短旋律均在 [生成脚本](examples/make_track.py) 中描述，无需下载歌曲或字库。图形包生成 GF(64) 的 Q/P 校验；异常样本特意含越界操作数。单帧与时间表使用 Python 标准库。复核和重新作图另需 Pillow 与 PATH 中的 FFmpeg / ffprobe。
 
 ```sh
 python3 -m pip install Pillow
@@ -91,3 +93,21 @@ python3 phosphor.py pixel evidence/v2/fine-x.cdg --packet 25 --xy 0 0
 第一行可见字块的六个原始索引为 `2 2 3 3 2 2`。第 24 包后，屏幕 (0,0) 对应内存 (6,12)，因此取 2。第 25 包（字节 600）设 PH=2、PV=0，屏幕首像素取字块第 3 列，即内存 (8,12) 的 3。独立 FFmpeg 7.1.5 同一点输出索引 4，对应左侧暂存字块。在 [16 × 12 像素的原样放大图](evidence/v2/fine-x-crop.png) 中可直接比较首列与中间色带。[IEC 60908 第 22.4、22.5.4–5 节](https://decode-orc.github.io/analogue-video-specifications/efm/IEC-60908-1999/IEC-60908-1999/)
 
 两种粗滚各自检查四个方向及对角。水平、垂直单轴的八组都与 FFmpeg 整幅内存一致。向右滚动后的内存 (0,12) 在 Preset 为填色 10，在 Copy 为从 (294,12) 环回的 5。向右下 Copy 后内存 (0,0) 则应由 (294,204) 环回得 9，FFmpeg 得 1。另一份 [先设边框、后右移的轨道](evidence/v2/border-right.cdg) 在第 26 包把暂存边缘色 4 带入屏幕 (0,0)，FFmpeg 显示边框色 11。两种差异由独立轨道分别触发。14 个轨道共 869,184 个索引，与直接按原始色块坐标反推的判据均一致。当前边界仍为软件与公开规范复核，未覆盖实机。[逐案源坐标、实测索引与首个差异位置](evidence/v2/pixel-traces.json) · [原始运行记录](evidence/v2/checks.txt) · [V2 源码指纹](evidence/v2/source.sha256)
+
+## V3 · 一次解码复查多个时点
+
+复核一段曲子时，可以一次给出所有时间点。打开[示例联络表](evidence/v3/contacts.png)即可并排比较两次歌词高亮、滚屏和透明度变化。需要逐像素检查时，从[示例归档包](evidence/v3/night-line-cues.zip)的 `frames/` 目录取出对应编号的原始索引 PNG。
+
+```sh
+python3 -m pip install 'Pillow>=10.1'
+python3 -B phosphor.py batch examples/night-line.cdg \
+  --at 4.5 6.9 7.1 12.5 15.3 00:04.500 -o night-line-cues.zip
+python3 -m zipfile -l night-line-cues.zip
+python3 -B verify_batch.py
+```
+
+`batch` 接受与 `frame` 相同的时间格式、通道、透明度模式和三种视图。程序按时间顺序通过原文件一次，到最晚目标包即停止。不同写法落在同一包时共用一张 PNG；[清单](evidence/v3/manifest.json)保留全部请求的顺序、原始输入、实际包号、每帧哈希以及该时点之前（含当包）的异常数。联络表按包序排列，每页九张，标注时间与包号，棋盘底用于观察透明像素。清单中的源摘要只涵盖实际解码的前缀。非法时间在写档前报告，写入中断时保留已有输出。
+
+**复核代价。** 在同一原创曲轨上通过正常 CLI 参数解析，计数器直接记录 `Graphics.apply` 的实际调用次数。六个请求分别执行 `frame` 共应用 15,246 包，人工预先合并重复时间后五次执行共 13,895 包；同一组交给 `batch` 后只应用 4,591 包，比已去重的手工流程减少 66.96%。五个独立 PNG 的文件内容均与逐次导出相同。这一指标衡量解码工作量，联络表排版、压缩与写盘耗时未纳入。[实测计数与文件哈希](evidence/v3/operation-counts.json)
+
+额外回归走正常命令入口，验证乱序时间、重复的终点、10 张图分两页、两种视图、索引 PNG 字节、联络表图块像素、异常时间范围以及写档中途失败的回滚。联络表采用 Pillow 字体，版式像素可随 Pillow 版本变化。本机 Pillow 13.0.0。单帧、像素定位与时间表仍只用 Python 标准库。归档的用途限于离线抽查，本版未测历史商业盘或实机播放兼容性。[批量归档代码](contact.py) · [复核脚本](verify_batch.py)
