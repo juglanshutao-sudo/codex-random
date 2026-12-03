@@ -1,0 +1,14 @@
+capture k1 a 10  at /handle/handle/add/0  handler /handle
+        next → add-right@/handle/handle → handler@/handle
+resume  k1.1  10  at /handle/ops/a/2  handler /handle
+capture k2 b 3  at /handle/handle/add/1  handler <root>
+        next → sum@/handle/handle → handler@/handle → reply@/handle/ops/a/2 → handler@<root>
+resume  k2.2  1  at /ops/b/2/add/0  handler <root>
+reply   k1.1  11  at /handle/ops/a/2  handler /handle
+        returns inside call 2
+reply   k2.2  11  at /ops/b/2/add/0  handler <root>
+resume  k2.3  2  at /ops/b/2/add/1  handler <root>
+reply   k1.1  12  at /handle/ops/a/2  handler /handle
+        returns inside call 3
+reply   k2.3  12  at /ops/b/2/add/1  handler <root>
+result  23   (52 transitions)

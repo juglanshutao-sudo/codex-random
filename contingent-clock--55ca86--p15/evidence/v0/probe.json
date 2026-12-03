@@ -1,0 +1,29 @@
+[
+  {
+    "offset": 1,
+    "clairvoyant_feasible": 5,
+    "online": true,
+    "conflicting_pairs": 0,
+    "first": null
+  },
+  {
+    "offset": 0,
+    "clairvoyant_feasible": 5,
+    "online": true,
+    "conflicting_pairs": 0,
+    "first": null
+  },
+  {
+    "offset": -1,
+    "clairvoyant_feasible": 5,
+    "online": false,
+    "conflicting_pairs": 10,
+    "first": {
+      "tick": 1,
+      "possible_ready_ticks": [
+        2,
+        3
+      ]
+    }
+  }
+]

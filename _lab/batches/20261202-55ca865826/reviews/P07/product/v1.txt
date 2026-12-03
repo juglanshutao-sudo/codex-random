@@ -1,0 +1,6 @@
+real 0 
+exports [('layers.csv', 40), ('regions.csv', 158), ('nodes.csv', 179)] 179
+cutoff 0 
+threshold {'layer': 'fine-2-3', 'rows': '40', 'cols': '40', 'sw_center_x': '598148.4197251892', 'sw_center_y': '2798304.775225189', 'dx': '18.44445037841797', 'dy': '18.44445037841797', 'elevation_fill': '1000000.0', 'uncertainty_fill': '1000000.0', 'selected': '1', 'both_absent': '0', 'valid_elevation': '1', 'paired': '1', 'missing_uncertainty': '0', 'orphan_uncertainty': '0', 'negative_uncertainty': '0', 'over_threshold': '0', 'zero_uncertainty': '0', 'elevation_min': '-349.5903015136719', 'elevation_max': '-349.5903015136719', 'uncertainty_min': '25.67462158203125', 'uncertainty_max': '25.67462158203125', 'effective_depth_area': '340.19774976192275', 'effective_paired_area': '340.19774976192275'}
+gap 0 
+gap [{'source': 'derived-one-gap.bag', 'layer': 'fine-2-3', 'kind': 'missing_uncertainty', 'region': 'fine-2-3.missing_uncertainty.1', 'row': '8', 'col': '22', 'x': '598554.1976335144', 'y': '2798452.3308282164', 'elevation': '-349.5903015136719', 'uncertainty': '1000000.0'}]

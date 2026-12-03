@@ -1,0 +1,265 @@
+[
+  {
+    "name": "封住最后一班",
+    "history": [
+      "DF",
+      "AF",
+      "AC",
+      "AB",
+      "CF",
+      "AE",
+      "BC",
+      "CD",
+      "CE",
+      "DE"
+    ],
+    "independentNodes": 4,
+    "optimal": [
+      "BD"
+    ],
+    "candidates": [
+      {
+        "edge": "AD",
+        "win": false,
+        "plies": 3,
+        "line": [
+          "AD",
+          "BD",
+          "BE"
+        ],
+        "triangles": [
+          "BCE"
+        ]
+      },
+      {
+        "edge": "BD",
+        "win": true,
+        "plies": 2,
+        "line": [
+          "BD",
+          "AD"
+        ],
+        "triangles": [
+          "ADE"
+        ]
+      },
+      {
+        "edge": "BE",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "BE"
+        ],
+        "triangles": [
+          "BCE"
+        ]
+      },
+      {
+        "edge": "BF",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "BF"
+        ],
+        "triangles": [
+          "BCF"
+        ]
+      },
+      {
+        "edge": "EF",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "EF"
+        ],
+        "triangles": [
+          "CEF"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "隔岸换灯",
+    "history": [
+      "AD",
+      "BF",
+      "CE",
+      "CD",
+      "BD",
+      "CF",
+      "BE",
+      "DE",
+      "AE"
+    ],
+    "independentNodes": 35,
+    "optimal": [
+      "EF"
+    ],
+    "candidates": [
+      {
+        "edge": "AB",
+        "win": false,
+        "plies": 5,
+        "line": [
+          "AB",
+          "EF",
+          "AC",
+          "DF",
+          "AF"
+        ],
+        "triangles": [
+          "ABF",
+          "ACF"
+        ]
+      },
+      {
+        "edge": "AC",
+        "win": false,
+        "plies": 5,
+        "line": [
+          "AC",
+          "EF",
+          "AB",
+          "DF",
+          "AF"
+        ],
+        "triangles": [
+          "ABF",
+          "ACF"
+        ]
+      },
+      {
+        "edge": "AF",
+        "win": false,
+        "plies": 3,
+        "line": [
+          "AF",
+          "EF",
+          "AB"
+        ],
+        "triangles": [
+          "ABF"
+        ]
+      },
+      {
+        "edge": "BC",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "BC"
+        ],
+        "triangles": [
+          "BCF"
+        ]
+      },
+      {
+        "edge": "DF",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "DF"
+        ],
+        "triangles": [
+          "CDF"
+        ]
+      },
+      {
+        "edge": "EF",
+        "win": true,
+        "plies": 4,
+        "line": [
+          "EF",
+          "AF",
+          "AB",
+          "AC"
+        ],
+        "triangles": [
+          "ACE"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "延长夜航",
+    "history": [
+      "BD",
+      "CE",
+      "AB",
+      "DE",
+      "BE",
+      "AF",
+      "EF",
+      "BC",
+      "CF",
+      "DF"
+    ],
+    "independentNodes": 16,
+    "optimal": [
+      "AC"
+    ],
+    "candidates": [
+      {
+        "edge": "AC",
+        "win": false,
+        "plies": 5,
+        "line": [
+          "AC",
+          "AE",
+          "CD",
+          "BF",
+          "AD"
+        ],
+        "triangles": [
+          "ABD",
+          "ACD"
+        ]
+      },
+      {
+        "edge": "AD",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "AD"
+        ],
+        "triangles": [
+          "ABD"
+        ]
+      },
+      {
+        "edge": "AE",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "AE"
+        ],
+        "triangles": [
+          "ABE"
+        ]
+      },
+      {
+        "edge": "BF",
+        "win": false,
+        "plies": 1,
+        "line": [
+          "BF"
+        ],
+        "triangles": [
+          "BEF"
+        ]
+      },
+      {
+        "edge": "CD",
+        "win": false,
+        "plies": 3,
+        "line": [
+          "CD",
+          "AC",
+          "AD"
+        ],
+        "triangles": [
+          "ABD"
+        ]
+      }
+    ]
+  }
+]

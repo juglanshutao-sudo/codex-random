@@ -1,0 +1,49 @@
+{
+  "mask_relative": 1e-09,
+  "mask_abs_threshold": 1.99e-09,
+  "h_max_abs": 1.99,
+  "h_min_abs": 0.010000000000000009,
+  "h_min_retained_abs": 0.010000000000000009,
+  "retained_condition": 198.99999999999983,
+  "max_retained_zf_gain": 99.99999999999991,
+  "computed_zero_bins": "",
+  "masked_nonzero_bins": "",
+  "n": 32,
+  "cp": 8,
+  "channel": "deep",
+  "taps": "[[0,1.0,0.0],[4,0.99,0.0]]",
+  "seed": 7,
+  "offset": -4,
+  "snr_db": 25.0,
+  "noise_draw": 0,
+  "usable_bins": 32,
+  "safe": true,
+  "equalizers": {
+    "zf": {
+      "bias_mse": 5.152559101035385e-33,
+      "boundary_mse": 1.4811169437179226e-29,
+      "bias_boundary_cross": -7.30455685848101e-33,
+      "expected_mse": 3.9549430173620164,
+      "expected_noise_mse": 3.9549430173620164,
+      "conditional_variance": 3.9062502614699053,
+      "noise_mse": 1.909406754815834,
+      "signal_noise_cross": -2.0783071408038728e-16,
+      "active_mse": 1.9094067548158336,
+      "all_bin_mse": 1.9094067548158336,
+      "closure_scaled": 1.1628983943049263e-16
+    },
+    "regularized": {
+      "bias_mse": 0.11746238069061865,
+      "boundary_mse": 8.862143060012988e-31,
+      "bias_boundary_cross": -1.8455567204833778e-17,
+      "expected_mse": 0.12325593793809349,
+      "expected_noise_mse": 0.005793557247474879,
+      "conditional_variance": 0.0002218331884054508,
+      "noise_mse": 0.004238192656206576,
+      "signal_noise_cross": 0.0070950043582138815,
+      "active_mse": 0.1287955777050391,
+      "all_bin_mse": 0.1287955777050391,
+      "closure_scaled": 0.0
+    }
+  }
+}

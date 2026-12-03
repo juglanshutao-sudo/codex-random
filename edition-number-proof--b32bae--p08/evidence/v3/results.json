@@ -1,0 +1,47 @@
+{
+  "stage": "v3",
+  "browser": "156.0.8078.79",
+  "input_repr": "'  978-0-12-340101-4  '",
+  "json_repr": "'  978-0-12-340101-4  '",
+  "json_raw_preserved": true,
+  "html_raw_preserved": true,
+  "isbn13": "9780123401014",
+  "normalized_owner": [
+    "COAST-HB"
+  ],
+  "input_hash_matches": true,
+  "revision_action_available": true,
+  "mobile_steps": [
+    "COAST-HB",
+    "COAST-PB",
+    "FIELD-01",
+    "COAST-PB",
+    "COAST-HB"
+  ],
+  "revision_counts": {
+    "cleared": 2,
+    "open": 3,
+    "new_issues": 0,
+    "clean": 2,
+    "reference_changed": 0,
+    "not_returned": 0,
+    "added": 0
+  },
+  "first_scan_change": {
+    "field": "scan_ean",
+    "before": "9780123401021",
+    "after": "9780123401014"
+  },
+  "reopened_handoff_rows": 7,
+  "unreturned_is_not_cleared": true,
+  "second_return_uses_initial_file": true,
+  "duplicate_return_preserves_batch": true,
+  "mixed_return_statuses": {
+    "COAST-HB": "reference_changed",
+    "COAST-PB": "cleared",
+    "FIELD-01": "new_issues",
+    "ISLE-HB": "not_returned",
+    "NEW-01": "added"
+  },
+  "page_errors": []
+}

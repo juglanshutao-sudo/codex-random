@@ -1,0 +1,10 @@
+initial (31, 26, 21): after_quiet_move; step=2; prefix counts=[2, 1, 0]; witness=[31, 26]; exit=1
+initial (32, 28, 23): after_quiet_move; step=2; prefix counts=[2, 1, 0]; witness=[32, 28]; exit=1
+initial (31, 25): illegal_hop; step=1; prefix counts=[2, 0]; witness=[31, 26]; exit=1
+short (32, 23): must_continue; step=None; prefix counts=[1, 1]; witness=[32, 23, 12]; exit=1
+short (32, 21): short_capture; step=None; prefix counts=[1, 0]; witness=[32, 23, 12]; exit=1
+short (32, 23, 11): illegal_hop; step=2; prefix counts=[1, 1, 0]; witness=[32, 23, 12]; exit=1
+short (32, 23, 12, 17): illegal_hop; step=3; prefix counts=[1, 1, 1, 0]; witness=[32, 23, 12]; exit=1
+blocker (28, 17, 39): illegal_hop; step=2; prefix counts=[6, 1, 0]; witness=[28, 17]; exit=1
+blocker (28, 23, 19): capture_required; step=1; prefix counts=[6, 0, 0]; witness=[28, 6]; exit=1
+initial (20, 25): wrong_origin; step=None; prefix counts=[0, 0]; witness=[31, 26]; exit=1

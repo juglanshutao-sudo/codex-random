@@ -1,0 +1,23 @@
+test_cli_from_another_directory (__main__.ScoreTest.test_cli_from_another_directory) ... ok
+test_dates_errors_and_unknown_boat (__main__.ScoreTest.test_dates_errors_and_unknown_boat) ... ok
+test_held_sheets_retain_records (__main__.ScoreTest.test_held_sheets_retain_records) ... ok
+test_midnight_tie_and_out_of_order_sheet (__main__.ScoreTest.test_midnight_tie_and_out_of_order_sheet) ... ok
+test_ordinary_same_course (__main__.ScoreTest.test_ordinary_same_course) ... ok
+test_precision_and_half_up (__main__.ScoreTest.test_precision_and_half_up) ... ok
+test_unique_keys_and_csv (__main__.ScoreTest.test_unique_keys_and_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.061s
+
+OK
+test_cli_replays_the_saved_race (__main__.Rulings.test_cli_replays_the_saved_race) ... ok
+test_edit_rejected_record_is_stale_supersede_and_withdraw (__main__.Rulings.test_edit_rejected_record_is_stale_supersede_and_withdraw) ... ok
+test_malformed_decisions_fail_atomically (__main__.Rulings.test_malformed_decisions_fail_atomically) ... ok
+test_ruling_reorders_fleet_and_preserves_both_observations (__main__.Rulings.test_ruling_reorders_fleet_and_preserves_both_observations) ... ok
+test_stale_single_observation_can_be_released (__main__.Rulings.test_stale_single_observation_can_be_released) ... ok
+test_unrelated_edit_and_moved_records (__main__.Rulings.test_unrelated_edit_and_moved_records) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.075s
+
+OK

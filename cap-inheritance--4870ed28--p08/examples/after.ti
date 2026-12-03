@@ -1,0 +1,10 @@
+# New serial concentrator exposes 132 columns, disables the bell.
+ci-base|ci-vt|local serial VT100 profile,
+	am, cols#132, lines#24, clear=\E[H\E[J$<50>,
+	cup=\E[%i%p1%d;%p2%dH$<5>, kbs=^H,
+ci-field|ci-site|field workstation,
+	use=ci-vt,
+ci-kiosk|fixed-size kiosk,
+	cols#80, bel@, use=ci-base,
+ci-new|replacement receiver,
+	cols#132,

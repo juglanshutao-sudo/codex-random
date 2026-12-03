@@ -1,0 +1,15 @@
+Lost 1  |  surviving 5  |  never 1
+R1  "examples/mapped/reports/local.json"  sha256=ee53c5e54124e402e270d14ed4e486fd8165cd30aed442b148291182a69f00ca
+R2  "examples/mapped/reports/express.json"  sha256=41b07fe8d6527fdc3df64f84b73a5a61a88e616d9c73480a8b609e3ade6a3f01
+
+"rates.py"  (measured in R1, R2)
+      7  surviving remaining: "" [R1,R2]
+      8  surviving removed: "drop" [R2]  remaining: "keep" [R1]
+                    R1 physical lines: 8, 9
+                    R2 physical lines: 8, 9, 10
+     12  surviving removed: "drop" [R2]  remaining: "keep" [R1]
+     13  lost      removed: "drop" [R2]
+                    R2 physical lines: 13, 14, 15
+     17  surviving remaining: "keep" [R1]
+     18  never     
+     19  surviving remaining: "keep" [R1]

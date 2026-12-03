@@ -1,0 +1,338 @@
+[
+  {
+    "mode": "hygienic",
+    "definitions": {
+      "m1": {
+        "name": "invoice",
+        "at": "3:11",
+        "parameters": [
+          "goods"
+        ]
+      }
+    },
+    "calls": [
+      {
+        "id": "e1",
+        "macro": "m1",
+        "name": "invoice",
+        "at": "7:8",
+        "origin": "source",
+        "parent": null,
+        "via": []
+      }
+    ],
+    "bindings": {
+      "v1": {
+        "name": "fee",
+        "at": "2:8",
+        "origin": "source",
+        "calls": [],
+        "via": []
+      },
+      "v2": {
+        "name": "fee",
+        "at": "6:12",
+        "origin": "source",
+        "calls": [],
+        "via": []
+      },
+      "v3": {
+        "name": "tmp",
+        "at": "6:21",
+        "origin": "source",
+        "calls": [],
+        "via": []
+      },
+      "v4": {
+        "name": "tmp",
+        "at": "4:12",
+        "origin": "e1",
+        "calls": [
+          "e1"
+        ],
+        "via": []
+      }
+    },
+    "references": [
+      {
+        "name": "tmp",
+        "at": "7:16",
+        "binding": "v3",
+        "origin": "source",
+        "calls": [
+          "e1"
+        ],
+        "via": [
+          "e1.goods"
+        ]
+      },
+      {
+        "name": "tmp",
+        "at": "5:19",
+        "binding": "v4",
+        "origin": "e1",
+        "calls": [
+          "e1"
+        ],
+        "via": []
+      },
+      {
+        "name": "fee",
+        "at": "5:23",
+        "binding": "v1",
+        "origin": "e1",
+        "calls": [
+          "e1"
+        ],
+        "via": []
+      }
+    ],
+    "core": {
+      "type": "let",
+      "bindings": [
+        {
+          "binding": "v1",
+          "init": {
+            "type": "int",
+            "value": 3,
+            "at": "2:12"
+          }
+        }
+      ],
+      "body": {
+        "type": "let",
+        "bindings": [
+          {
+            "binding": "v2",
+            "init": {
+              "type": "int",
+              "value": 40,
+              "at": "6:16"
+            }
+          },
+          {
+            "binding": "v3",
+            "init": {
+              "type": "int",
+              "value": 12,
+              "at": "6:25"
+            }
+          }
+        ],
+        "body": {
+          "type": "let",
+          "bindings": [
+            {
+              "binding": "v4",
+              "init": {
+                "type": "int",
+                "value": 7,
+                "at": "4:16"
+              }
+            }
+          ],
+          "body": {
+            "type": "+",
+            "args": [
+              {
+                "type": "ref",
+                "binding": "v3",
+                "at": "7:16"
+              },
+              {
+                "type": "+",
+                "args": [
+                  {
+                    "type": "ref",
+                    "binding": "v4",
+                    "at": "5:19"
+                  },
+                  {
+                    "type": "ref",
+                    "binding": "v1",
+                    "at": "5:23"
+                  }
+                ],
+                "at": "5:17"
+              }
+            ],
+            "at": "5:8"
+          },
+          "at": "4:6"
+        },
+        "at": "6:6"
+      },
+      "at": "2:2"
+    },
+    "value": 22,
+    "visits": 15
+  },
+  {
+    "mode": "naive",
+    "definitions": {
+      "m1": {
+        "name": "invoice",
+        "at": "3:11",
+        "parameters": [
+          "goods"
+        ]
+      }
+    },
+    "calls": [
+      {
+        "id": "e1",
+        "macro": "m1",
+        "name": "invoice",
+        "at": "7:8",
+        "origin": "source",
+        "parent": null,
+        "via": []
+      }
+    ],
+    "bindings": {
+      "v1": {
+        "name": "fee",
+        "at": "2:8",
+        "origin": "source",
+        "calls": [],
+        "via": []
+      },
+      "v2": {
+        "name": "fee",
+        "at": "6:12",
+        "origin": "source",
+        "calls": [],
+        "via": []
+      },
+      "v3": {
+        "name": "tmp",
+        "at": "6:21",
+        "origin": "source",
+        "calls": [],
+        "via": []
+      },
+      "v4": {
+        "name": "tmp",
+        "at": "4:12",
+        "origin": "e1",
+        "calls": [
+          "e1"
+        ],
+        "via": []
+      }
+    },
+    "references": [
+      {
+        "name": "tmp",
+        "at": "7:16",
+        "binding": "v4",
+        "origin": "source",
+        "calls": [
+          "e1"
+        ],
+        "via": [
+          "e1.goods"
+        ]
+      },
+      {
+        "name": "tmp",
+        "at": "5:19",
+        "binding": "v4",
+        "origin": "e1",
+        "calls": [
+          "e1"
+        ],
+        "via": []
+      },
+      {
+        "name": "fee",
+        "at": "5:23",
+        "binding": "v2",
+        "origin": "e1",
+        "calls": [
+          "e1"
+        ],
+        "via": []
+      }
+    ],
+    "core": {
+      "type": "let",
+      "bindings": [
+        {
+          "binding": "v1",
+          "init": {
+            "type": "int",
+            "value": 3,
+            "at": "2:12"
+          }
+        }
+      ],
+      "body": {
+        "type": "let",
+        "bindings": [
+          {
+            "binding": "v2",
+            "init": {
+              "type": "int",
+              "value": 40,
+              "at": "6:16"
+            }
+          },
+          {
+            "binding": "v3",
+            "init": {
+              "type": "int",
+              "value": 12,
+              "at": "6:25"
+            }
+          }
+        ],
+        "body": {
+          "type": "let",
+          "bindings": [
+            {
+              "binding": "v4",
+              "init": {
+                "type": "int",
+                "value": 7,
+                "at": "4:16"
+              }
+            }
+          ],
+          "body": {
+            "type": "+",
+            "args": [
+              {
+                "type": "ref",
+                "binding": "v4",
+                "at": "7:16"
+              },
+              {
+                "type": "+",
+                "args": [
+                  {
+                    "type": "ref",
+                    "binding": "v4",
+                    "at": "5:19"
+                  },
+                  {
+                    "type": "ref",
+                    "binding": "v2",
+                    "at": "5:23"
+                  }
+                ],
+                "at": "5:17"
+              }
+            ],
+            "at": "5:8"
+          },
+          "at": "4:6"
+        },
+        "at": "6:6"
+      },
+      "at": "2:2"
+    },
+    "value": 54,
+    "visits": 15
+  }
+]

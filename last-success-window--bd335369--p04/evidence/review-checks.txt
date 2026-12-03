@@ -1,0 +1,4 @@
+large_input: N=90 p=1/100000000000000000000000000000000000000000000000001 rho=0 exit=0 stdout_bytes=826311 complete_rows=90 stderr_bytes=0
+closed_form_optimum=N*p*(1-p)^(N-1), all row numerators/denominators verified
+parity: paths=000,011,101,110 marginals=1/2,1/2,1/2 adjacent_P11=1/4,1/4 path_wins=0,1,1,1 history_rule=3/4 history_optimum=3/4
+iid: paths=000,001,010,011,100,101,110,111 marginals=1/2,1/2,1/2 adjacent_P11=1/4,1/4 path_wins=0,1,0,1,0,1,1,0 history_rule=1/2 history_optimum=1/2

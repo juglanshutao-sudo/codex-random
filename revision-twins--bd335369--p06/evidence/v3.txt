@@ -1,0 +1,12 @@
+footnote 2 del 'Pier A' body paragraph 2
+footnote 2 ins 'Pier B' body paragraph 2
+endnote 2 del '2022' body paragraph 3
+endnote 2 ins '2025' body paragraph 3
+accept LibreOffice PDF: Harbor survey: corrections to the field edition Gauge coverage1 was verified. The tidal datumi is listed at the end. i Datum edition: 2025. 1 Source: Pier B.
+reject LibreOffice PDF: Harbor survey: corrections to the field edition Gauge coverage1 was verified. The tidal datumi is listed at the end. i Datum edition: 2022. 1 Source: Pier A.
+custom note part name resolved; only note XML changed; separators and anchors preserved
+separator revision-twins: word/footnotes.xml /w:footnotes[1]/w:footnote[3]/w:p[1]/w:del[1]: revision in a special note separator or continuation notice no delivery
+duplicate revision-twins: word/footnotes.xml /w:footnotes[1]/w:footnote[3]: duplicate note ID 0 no delivery
+orphan revision-twins: word/footnotes.xml /w:footnotes[1]/w:footnote[3]/w:p[1]/w:del[1]: edited note ('footnote', 2) has no body reference no delivery
+anchor change revision-twins: word/document.xml /w:document[1]/w:body[1]/w:p[2]/w:ins[1]: unsupported run content w:footnoteReference no delivery
+paragraph mark revision-twins: word/footnotes.xml /w:footnotes[1]/w:footnote[3]/w:p[1]/w:pPr[1]/w:rPr[1]/w:del[1]: revision outside supported paragraph text no delivery

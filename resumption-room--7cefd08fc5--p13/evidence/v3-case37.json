@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "value": -27,
+  "steps": 60,
+  "events": [
+    {
+      "event": "capture",
+      "source": "/let/2/handle/handle/add/0",
+      "handler": "/let/2",
+      "capture": 1,
+      "op": "a",
+      "value": 5,
+      "frames": [
+        {
+          "tag": "add-right",
+          "source": "/let/2/handle/handle"
+        },
+        {
+          "tag": "handler",
+          "source": "/let/2/handle"
+        },
+        {
+          "tag": "handler",
+          "source": "/let/2"
+        }
+      ]
+    },
+    {
+      "event": "resume",
+      "source": "/let/2/ops/a/2",
+      "handler": "/let/2",
+      "capture": 1,
+      "call": 1,
+      "value": 5
+    },
+    {
+      "event": "reply",
+      "source": "/let/2/ops/a/2",
+      "handler": "/let/2",
+      "capture": 1,
+      "call": 1,
+      "value": -27,
+      "enclosing_calls": []
+    }
+  ]
+}

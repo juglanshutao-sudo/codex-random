@@ -1,0 +1,67 @@
+{
+  "path": [
+    31,
+    26,
+    21
+  ],
+  "maximum": 0,
+  "nodes": 20,
+  "status": "rejected",
+  "reason": "after_quiet_move",
+  "witness": {
+    "path": [
+      31,
+      26
+    ],
+    "victims": []
+  },
+  "prefixes": [
+    {
+      "prefix": [
+        31
+      ],
+      "completions": 2,
+      "complete": false,
+      "next_landings": [
+        26,
+        27
+      ],
+      "witness": {
+        "path": [
+          31,
+          26
+        ],
+        "victims": []
+      }
+    },
+    {
+      "prefix": [
+        31,
+        26
+      ],
+      "completions": 1,
+      "complete": true,
+      "next_landings": [],
+      "witness": {
+        "path": [
+          31,
+          26
+        ],
+        "victims": []
+      }
+    },
+    {
+      "prefix": [
+        31,
+        26,
+        21
+      ],
+      "completions": 0,
+      "complete": false,
+      "next_landings": [],
+      "witness": null
+    }
+  ],
+  "step": 2,
+  "captured": 0
+}

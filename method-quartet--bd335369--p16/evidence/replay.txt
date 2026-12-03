@@ -1,0 +1,53 @@
+回放吻合 · 已重新执行嵌入的输入并核对完整结果
+
+make-caption(Vessel, Paper)   优先序 object > medium
+
+候选  距离依声明顺序；排序键依参数优先序，数值越小越具体
+  typeset (CollectionObject, Medium)  [1, 1]  排序键 [1, 1]
+  proof (Vessel, Paper)  [0, 0]  排序键 [0, 0]
+  check-metadata (CollectionObject, Medium)  [1, 1]  排序键 [1, 1]
+  check-mark (Vessel, Paper)  [0, 0]  排序键 [0, 0]
+  paper-caption (CollectionObject, Paper)  [1, 0]  排序键 [1, 0]
+  vessel-caption (Vessel, Medium)  [0, 1]  排序键 [0, 1]
+  audio-caption (CollectionObject, Audio)  [1, None]  medium: Paper is not a subtype of Audio
+  log-print (Vessel, Paper)  [0, 0]  排序键 [0, 0]
+  archive (CollectionObject, Medium)  [1, 1]  排序键 [1, 1]
+
+各组次序  after 已按执行方向排列
+  around  proof → typeset
+  before  check-mark → check-metadata
+  primary vessel-caption → paper-caption
+  after   archive → log-print
+
+实际轨迹
+  1 enter  proof
+  2 record proof  "开始校对"
+  3 next   proof
+  4   enter  typeset
+  5   record typeset  "开始排版"
+  6   next   typeset
+  7     enter  check-mark
+  8     record check-mark  "核对底款"
+  9     return check-mark  ""
+ 10     enter  check-metadata
+ 11     record check-metadata  "检查通用字段"
+ 12     return check-metadata  "checked"
+ 13     enter  vessel-caption
+ 14     record vessel-caption  "加入器物信息"
+ 15     next   vessel-caption
+ 16       enter  paper-caption
+ 17       record paper-caption  "生成纸签"
+ 18       return paper-caption  "纸签"
+ 19     return vessel-caption  "器物［纸签］"
+ 20     enter  archive
+ 21     record archive  "存档版式"
+ 22     return archive  "archived"
+ 23     enter  log-print
+ 24     record log-print  "登记送印"
+ 25     return log-print  "logged"
+ 26   record typeset  "结束排版"
+ 27   return typeset  "馆藏【器物［纸签］】"
+ 28 record proof  "签发送印"
+ 29 return proof  "校样〈馆藏【器物［纸签］】〉"
+
+返回 "校样〈馆藏【器物［纸签］】〉"

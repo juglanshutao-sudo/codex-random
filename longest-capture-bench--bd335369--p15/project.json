@@ -1,0 +1,15 @@
+{
+  "title": "最长吃子裁判席 · Longest Capture Bench",
+  "summary": "为 10×10 国际跳棋裁定完整落点路径，给出最长吃子见证、逐跃暂留棋面与可重新验证的存档。",
+  "category": "G",
+  "status": "研发与独立终验通过",
+  "project_id": "20261202-bd335369-P15",
+  "batch_id": "20261202-bd335369",
+  "version": "V3",
+  "run": "python3 bench.py score samples/initial.json samples/jansen-wesselink.score",
+  "demo": "evidence/score-public.txt",
+  "review": "reviews/README.md",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "verified_source": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+}

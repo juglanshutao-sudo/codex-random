@@ -1,0 +1,35 @@
+test_keyring_refuses_unsigned_and_forged (test_signed.KeyringChecks.test_keyring_refuses_unsigned_and_forged) ... FAIL
+test_missing_keyring_fails_closed (test_signed.KeyringChecks.test_missing_keyring_fails_closed) ... ok
+test_signed_fixture_and_physical_line_numbers (test_signed.KeyringChecks.test_signed_fixture_and_physical_line_numbers) ... FAIL
+test_verified_manifest_still_checks_changed_artifact (test_signed.KeyringChecks.test_verified_manifest_still_checks_changed_artifact) ... FAIL
+
+======================================================================
+FAIL: test_keyring_refuses_unsigned_and_forged (test_signed.KeyringChecks.test_keyring_refuses_unsigned_and_forged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_signed.py", line 38, in test_keyring_refuses_unsigned_and_forged
+    self.assertIn("verification failed", changed.stderr)
+AssertionError: 'verification failed' not found in 'usage: triptych.py [-h] [--root ROOT] [--json] manifest\ntriptych.py: error: unrecognized arguments: --keyring /tmp/tmp_lnygs1b/test.changes\n'
+
+======================================================================
+FAIL: test_signed_fixture_and_physical_line_numbers (test_signed.KeyringChecks.test_signed_fixture_and_physical_line_numbers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_signed.py", line 24, in test_signed_fixture_and_physical_line_numbers
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : usage: triptych.py [-h] [--root ROOT] [--json] manifest
+triptych.py: error: unrecognized arguments: --keyring /tmp/tmplqjohu1_/test.changes
+
+
+======================================================================
+FAIL: test_verified_manifest_still_checks_changed_artifact (test_signed.KeyringChecks.test_verified_manifest_still_checks_changed_artifact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-lark/upload-triptych--4870ed28--p07/tests/test_signed.py", line 44, in test_verified_manifest_still_checks_changed_artifact
+    self.assertEqual(result.returncode, 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.162s
+
+FAILED (failures=3)

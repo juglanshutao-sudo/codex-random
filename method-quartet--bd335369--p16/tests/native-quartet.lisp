@@ -1,0 +1,55 @@
+;;; A second implementation of the fixture, using native CLOS dispatch and method combination.
+(defpackage #:quartet-oracle (:use #:cl))
+(in-package #:quartet-oracle)
+
+(defclass root-a () ())
+(defclass a1 (root-a) ())
+(defclass a2 (root-a) ())
+(defclass root-b () ())
+(defclass b1 (root-b) ())
+(defclass b2 (root-b) ())
+
+(defvar *marks*)
+(defvar *closed*)
+(defun mark (text) (push text *marks*))
+
+(defmacro define-combination (name order)
+  `(progn
+     (defgeneric ,name (x y) (:argument-precedence-order ,@order))
+     (defmethod ,name :around ((x a1) (y b1))
+       (mark "outer")
+       (if *closed* "sealed"
+           (let ((v (call-next-method))) (mark "outer-back") (format nil "<~A>" v))))
+     (defmethod ,name :around ((x root-a) (y root-b))
+       (mark "inner")
+       (let ((v (call-next-method))) (mark "inner-back") (format nil "[~A]" v)))
+     (defmethod ,name :before ((x a1) (y root-b)) (mark "before-a") "ignored-a")
+     (defmethod ,name :before ((x root-a) (y b1)) (mark "before-b") "ignored-b")
+     (defmethod ,name ((x a1) (y root-b))
+       (mark "primary-a") (format nil "A(~A)" (call-next-method)))
+     (defmethod ,name ((x root-a) (y b1)) (mark "primary-b") "B")
+     (defmethod ,name :after ((x a1) (y root-b)) (mark "after-a") "ignored-last-a")
+     (defmethod ,name :after ((x root-a) (y b1)) (mark "after-b") "ignored-last-b")))
+
+(define-combination method-xy (x y))
+(define-combination method-yx (y x))
+
+(defgeneric orphan (x y))
+(defmethod orphan :around ((x root-a) (y root-b)) (mark "orphan") "sealed")
+(defgeneric no-methods (x y))
+
+(defun run-case (name function x y &optional closed)
+  (let ((*marks* nil) (*closed* closed))
+    (multiple-value-bind (status outcome)
+        (handler-case (values "returned" (funcall function (make-instance x) (make-instance y)))
+          (error (condition) (values "error" (symbol-name (class-name (class-of condition))))))
+      (format t "~A|~A|~A|~{~A~^,~}~%" name status outcome (reverse *marks*)))))
+
+(run-case "xy-cross" #'method-xy 'a1 'b1)
+(run-case "yx-cross" #'method-yx 'a1 'b1)
+(run-case "around-cut" #'method-xy 'a1 'b1 t)
+(run-case "one-primary" #'method-xy 'a2 'b1)
+(run-case "next-at-bottom" #'method-xy 'a1 'b2)
+(run-case "no-primary" #'method-xy 'a2 'b2)
+(run-case "orphan-cut" #'orphan 'a2 'b2)
+(run-case "empty" #'no-methods 'a1 'b1)

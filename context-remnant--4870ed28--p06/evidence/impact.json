@@ -1,0 +1,215 @@
+{
+  "schema": "context-remnant/1",
+  "reports": [
+    {
+      "id": "R1",
+      "path": "examples/reports/west.json",
+      "version": "7.12.0",
+      "sha256": "bfb724a2732b46aebf7a7e3642e5e8fb3762f57787fce69c33f7014299f82f05"
+    },
+    {
+      "id": "R2",
+      "path": "examples/reports/east.json",
+      "version": "7.12.0",
+      "sha256": "c6177d83519ade98e97f5a4d03e463229a7c8a3d7991e24ec04e7eaa03bfeb0b"
+    }
+  ],
+  "removed_contexts": [
+    "test_tariff.py::test_rate[night]|run",
+    "test_tariff.py::test_rate[storm]|run"
+  ],
+  "totals": {
+    "lost": 2,
+    "surviving": 9,
+    "never": 2
+  },
+  "files": {
+    "tariff.py": {
+      "measured_in": [
+        "R1",
+        "R2"
+      ],
+      "absent_from": [],
+      "excluded": [
+        18,
+        19
+      ],
+      "counts": {
+        "lost": 2,
+        "surviving": 9,
+        "never": 2
+      },
+      "lines": [
+        {
+          "line": 1,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "": [
+              "R1",
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 2,
+          "state": "surviving",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 3,
+          "state": "surviving",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "state": "lost",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {}
+        },
+        {
+          "line": 5,
+          "state": "surviving",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 6,
+          "state": "lost",
+          "removed": {
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {}
+        },
+        {
+          "line": 7,
+          "state": "surviving",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 8,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 9,
+          "state": "surviving",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 10,
+          "state": "never",
+          "removed": {},
+          "remaining": {}
+        },
+        {
+          "line": 11,
+          "state": "surviving",
+          "removed": {
+            "test_tariff.py::test_rate[night]|run": [
+              "R1"
+            ],
+            "test_tariff.py::test_rate[storm]|run": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "test_tariff.py::test_staff|run": [
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 14,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "": [
+              "R1",
+              "R2"
+            ]
+          }
+        },
+        {
+          "line": 15,
+          "state": "never",
+          "removed": {},
+          "remaining": {}
+        }
+      ]
+    }
+  }
+}

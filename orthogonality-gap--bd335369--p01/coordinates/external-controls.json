@@ -1,0 +1,128 @@
+{
+  "literature_8x16_sparse": {
+    "CGS": {
+      "status": "ok",
+      "projections": 28,
+      "orth_fro": 0.1422343417217302,
+      "orth_max": 0.06961947755725502,
+      "rel_residual": 7.321838316134116e-17,
+      "worst_i": 7,
+      "worst_j": 8,
+      "worst_dot": -0.06961947755725502
+    },
+    "MGS": {
+      "status": "ok",
+      "projections": 28,
+      "orth_fro": 3.0217027768396605e-16,
+      "orth_max": 1.0693693493027053e-16,
+      "rel_residual": 1.8037279272531884e-24,
+      "worst_i": 3,
+      "worst_j": 4,
+      "worst_dot": -5.2824657977140035e-17
+    },
+    "CGS2": {
+      "status": "ok",
+      "projections": 56,
+      "orth_fro": 4.3698066740980365e-16,
+      "orth_max": 3.6235408429159918e-16,
+      "rel_residual": 5.5511151231257574e-17,
+      "worst_i": 2,
+      "worst_j": 3,
+      "worst_dot": -5.4805277718056374e-17
+    },
+    "Householder": {
+      "status": "ok",
+      "projections": null,
+      "orth_fro": 5.894516150320955e-16,
+      "orth_max": 3.787508964289274e-16,
+      "rel_residual": 9.426575792934907e-24,
+      "worst_i": 3,
+      "worst_j": 5,
+      "worst_dot": -8.729064244922402e-17
+    }
+  },
+  "literature_8x16_mixed": {
+    "CGS": {
+      "status": "ok",
+      "projections": 28,
+      "orth_fro": 0.32649981080989915,
+      "orth_max": 0.14285714285714307,
+      "rel_residual": 8.373748044947715e-17,
+      "worst_i": 2,
+      "worst_j": 3,
+      "worst_dot": 0.14285714285714307
+    },
+    "MGS": {
+      "status": "ok",
+      "projections": 28,
+      "orth_fro": 1.1444283405328496e-08,
+      "orth_max": 5.268356088085564e-09,
+      "rel_residual": 2.7755571618896673e-17,
+      "worst_i": 1,
+      "worst_j": 2,
+      "worst_dot": -5.268356088085564e-09
+    },
+    "CGS2": {
+      "status": "ok",
+      "projections": 56,
+      "orth_fro": 7.218990597532716e-16,
+      "orth_max": 4.440892098500627e-16,
+      "rel_residual": 9.116092460894084e-17,
+      "worst_i": 1,
+      "worst_j": 8,
+      "worst_dot": 1.0333966874395462e-16
+    },
+    "Householder": {
+      "status": "ok",
+      "projections": null,
+      "orth_fro": 1.434534084872557e-15,
+      "orth_max": 8.521844144598863e-16,
+      "rel_residual": 3.25107724274666e-16,
+      "worst_i": 6,
+      "worst_j": 7,
+      "worst_dot": -2.85970664143792e-16
+    }
+  },
+  "reproduction_diagonal": {
+    "CGS": {
+      "status": "ok",
+      "projections": 28,
+      "orth_fro": 0.0,
+      "orth_max": 0.0,
+      "rel_residual": 0.0,
+      "worst_i": 1,
+      "worst_j": 2,
+      "worst_dot": 0.0
+    },
+    "MGS": {
+      "status": "ok",
+      "projections": 28,
+      "orth_fro": 0.0,
+      "orth_max": 0.0,
+      "rel_residual": 0.0,
+      "worst_i": 1,
+      "worst_j": 2,
+      "worst_dot": 0.0
+    },
+    "CGS2": {
+      "status": "ok",
+      "projections": 56,
+      "orth_fro": 0.0,
+      "orth_max": 0.0,
+      "rel_residual": 0.0,
+      "worst_i": 1,
+      "worst_j": 2,
+      "worst_dot": 0.0
+    },
+    "Householder": {
+      "status": "ok",
+      "projections": null,
+      "orth_fro": 0.0,
+      "orth_max": 0.0,
+      "rel_residual": 0.0,
+      "worst_i": 1,
+      "worst_j": 2,
+      "worst_dot": 0.0
+    }
+  }
+}

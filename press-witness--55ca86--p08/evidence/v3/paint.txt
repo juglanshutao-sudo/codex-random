@@ -1,0 +1,15 @@
+openprinting HOLD {'fail': 4, 'pass': 10}
+  Poppler agrees with images [('8 0 R', 'DeviceGray', {'width': 360, 'height': 360, 'bits_per_component': 1}), ('25 0 R', 'DeviceRGB', {'width': 384, 'height': 448, 'bits_per_component': 8})]
+  Shading page/p7/Shading 7 0 R {"shading_type": 2, "shading_object": "direct in 7 0 R", "coordinates": [20.0, 32.5, 200.0, 32.5]}
+  TIFF pixel totals {'Black': 27760, 'Cyan': 113866, 'Magenta': 90441, 'Yellow': 110229}
+painted-spots PASS (subset) {'pass': 11}
+  Black TIFF marked=0 image quadrants=[255, 255, 255, 255] gradient=[255, 255, 255, 255, 255, 255]
+  Cyan TIFF marked=0 image quadrants=[255, 255, 255, 255] gradient=[255, 255, 255, 255, 255, 255]
+  Image/Ruby TIFF marked=1200 image quadrants=[0, 255, 127, 0] gradient=[255, 255, 255, 255, 255, 255]
+  Magenta TIFF marked=0 image quadrants=[255, 255, 255, 255] gradient=[255, 255, 255, 255, 255, 255]
+  Shade Violet TIFF marked=3200 image quadrants=[255, 255, 255, 255] gradient=[239, 124, 9, 239, 124, 9]
+  Yellow TIFF marked=0 image quadrants=[255, 255, 255, 255] gradient=[255, 255, 255, 255, 255, 255]
+forbidden-image-ink HOLD {'pass': 9, 'fail': 2}
+masked REVIEW {'pass': 9, 'unknown': 2}
+  mask boundary ['page/Photo: image mask or alternate image requires inspection']
+All actual-sample, object, CSV, plate and remaining-gap assertions passed.

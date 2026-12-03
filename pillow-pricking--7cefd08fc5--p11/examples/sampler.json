@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "Copper selvedge",
+  "pairs": [
+    {"id":"A","x":5,"y":2,"threads":["Copper","Flax"]},
+    {"id":"B","x":17,"y":2,"threads":["Indigo","Sage"]},
+    {"id":"C","x":29,"y":2,"threads":["Ochre","Pine"]},
+    {"id":"D","x":41,"y":2,"threads":["Plum","Slate"]}
+  ],
+  "sites": [
+    {"id":"S1","x":10,"y":15,"in":["A","B"],"stitch":"CTC","pin":"middle"},
+    {"id":"S2","x":23,"y":17,"in":["S1.R","C"],"stitch":"CT","pin":"middle"},
+    {"id":"S3","x":39,"y":19,"in":["S2.R","D"],"stitch":"CTC","pin":"right"},
+    {"id":"S4","x":36,"y":31,"in":["S3.L","S3.R"],"stitch":"CTC","pin":"middle"},
+    {"id":"S5","x":22,"y":33,"in":["S2.L","S4.L"],"stitch":"CT","pin":"middle"},
+    {"id":"S6","x":5,"y":35,"in":["S1.L","S5.L"],"stitch":"CTC","pin":"left"},
+    {"id":"S7","x":9,"y":47,"in":["S6.L","S6.R"],"stitch":"CT","pin":"middle"},
+    {"id":"S8","x":23,"y":49,"in":["S7.R","S5.R"],"stitch":"CTC","pin":"middle"},
+    {"id":"S9","x":38,"y":51,"in":["S8.R","S4.R"],"stitch":"CTC","pin":"right"}
+  ]
+}

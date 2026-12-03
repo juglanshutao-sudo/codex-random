@@ -1,0 +1,11 @@
+{
+  "vertices": {"A":"1.25","B":2,"C":1,"Z":"1.000001"},
+  "edges":[
+    {"id":"ab0","from":"A","to":"B","registers":0},
+    {"id":"ab1","from":"A","to":"B","registers":1},
+    {"id":"bc","from":"B","to":"C","registers":0},
+    {"id":"ca","from":"C","to":"A","registers":2},
+    {"id":"zz","from":"Z","to":"Z","registers":1}
+  ],
+  "target":"2.25"
+}

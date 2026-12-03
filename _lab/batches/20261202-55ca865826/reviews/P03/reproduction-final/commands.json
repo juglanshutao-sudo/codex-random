@@ -1,0 +1,234 @@
+{
+  "cwd": "/tmp/reproduction-v3-g1ujgiv7/P03/wilks-bench--55ca86--p03",
+  "work": "/tmp/reproduction-v3-g1ujgiv7/out-P03",
+  "log": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/lab-batch/_lab/batches/20261202-55ca865826/reviews/P03/reproduction/challenge.py",
+        "/tmp/reproduction-v3-g1ujgiv7/P03/wilks-bench--55ca86--p03"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"plans\": [\n    {\n      \"cli\": {\n        \"independent_batches\": 3,\n        \"content\": 0.2,\n        \"requested_confidence\": 0.8959999999999999,\n        \"content_decimal\": \"0.2\",\n        \"requested_confidence_decimal\": \"0.8959999999999999\",\n        \"minimum_batches\": 2,\n        \"additional_batches\": 0,\n        \"maximum_order_confidence\": 0.992,\n        \"rank\": 2,\n        \"confidence_floor\": 0.896\n      },\n      \"exact_cdfs\": [\n        \"64/125\",\n        \"112/125\",\n        \"124/125\"\n      ],\n      \"tight_rank\": 2\n    },\n    {\n      \"cli\": {\n        \"independent_batches\": 3,\n        \"content\": 0.2,\n        \"requested_confidence\": 0.896,\n        \"content_decimal\": \"0.2\",\n        \"requested_confidence_decimal\": \"0.896\",\n        \"minimum_batches\": 2,\n        \"additional_batches\": 0,\n        \"maximum_order_confidence\": 0.992,\n        \"rank\": 2,\n        \"confidence_floor\": 0.896\n      },\n      \"exact_cdfs\": [\n        \"64/125\",\n        \"112/125\",\n        \"124/125\"\n      ],\n      \"tight_rank\": 2\n    },\n    {\n      \"cli\": {\n        \"independent_batches\": 3,\n        \"content\": 0.2,\n        \"requested_confidence\": 0.8960000000000001,\n        \"content_decimal\": \"0.2\",\n        \"requested_confide",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "regression.py"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"rank_cases\": [\n    {\n      \"n\": 3,\n      \"p\": \".2\",\n      \"gamma\": \".8959999999999999\",\n      \"exact_cdfs\": [\n        \"64/125\",\n        \"112/125\",\n        \"124/125\"\n      ],\n      \"rank\": 2,\n      \"cli\": {\n        \"independent_batches\": 3,\n        \"content\": 0.2,\n        \"requested_confidence\": 0.8959999999999999,\n        \"content_decimal\": \"0.2\",\n        \"requested_confidence_decimal\": \"0.8959999999999999\",\n        \"minimum_batches\": 2,\n        \"additional_batches\": 0,\n        \"maximum_order_confidence\": 0.992,\n        \"rank\": 2,\n        \"confidence_floor\": 0.896\n      }\n    },\n    {\n      \"n\": 3,\n      \"p\": \".2\",\n      \"gamma\": \".896\",\n      \"exact_cdfs\": [\n        \"64/125\",\n        \"112/125\",\n        \"124/125\"\n      ],\n      \"rank\": 2,\n      \"cli\": {\n        \"independent_batches\": 3,\n        \"content\": 0.2,\n        \"requested_confidence\": 0.896,\n        \"content_decimal\": \"0.2\",\n        \"requested_confidence_decimal\": \"0.896\",\n        \"minimum_batches\": 2,\n        \"additional_batches\": 0,\n        \"maximum_order_confidence\": 0.992,\n        \"rank\": 2,\n        \"confidence_floor\": 0.896\n      }\n    },\n    {\n      \"n\": 3,\n      \"p\": \".2\",\n      \"gamma\": \".89600000000000000000001",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "study.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/v1"
+      ],
+      "rc": 0,
+      "stdout": "189 attainment estimates written to /tmp/reproduction-v3-g1ujgiv7/out-P03/v1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify.py",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/v1"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"rank_cases\": 99,\n  \"input_checks\": 10,\n  \"rates\": 189,\n  \"analytic_checks\": 189,\n  \"max_mc_standard_errors\": 1.9833155298147545,\n  \"checked\": [\n    {\n      \"cell\": \"b60_m1_rho0\",\n      \"margin\": \"uniform\",\n      \"method\": \"pooled_raw\",\n      \"analytic\": 0.953930201013048,\n      \"observed\": 0.9541666666666667,\n      \"se\": 0.0019137087162595609,\n      \"abs_error\": 0.00023646565361867822\n    },\n    {\n      \"cell\": \"b60_m1_rho0\",\n      \"margin\": \"uniform\",\n      \"method\": \"pooled_floor\",\n      \"analytic\": 0.0,\n      \"observed\": 0.0,\n      \"se\": 0.0,\n      \"abs_error\": 0.0\n    },\n    {\n      \"cell\": \"b60_m1_rho0\",\n      \"margin\": \"uniform\",\n      \"method\": \"pooled_upper\",\n      \"analytic\": 0.9982029897000856,\n      \"observed\": 0.9981666666666666,\n      \"se\": 0.0003866287036568392,\n      \"abs_error\": 3.6323033418939055e-05\n    },\n    {\n      \"cell\": \"b60_m1_rho0\",\n      \"margin\": \"uniform\",\n      \"method\": \"pooled_reported\",\n      \"analytic\": 0.9982029897000856,\n      \"observed\": 0.9981666666666666,\n      \"se\": 0.0003866287036568392,\n      \"abs_error\": 3.6323033418939055e-05\n    },\n    {\n      \"cell\": \"b60_m1_rho0\",\n      \"margin\": \"uniform\",\n      \"method\": \"batch_raw\",\n      \"anal",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "stress.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/v3"
+      ],
+      "rc": 0,
+      "stdout": "fixed                 exact  95.393%   observed  95.427%\nchosen_min            exact  78.192%   observed  78.230%\nchosen_max            exact  99.770%   observed  99.797%\nindependent_device    exact  95.393%   observed  95.333%\nshared_device         exact  49.910%   observed  49.470%\nshared_latent         exact  49.997%   observed  49.523%\nbounded_latent        exact  97.697%   observed  97.727%\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "stress_check.py",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/v3"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"rows\": 30000,\n  \"independent_probability_checks\": 7,\n  \"recovered_pair_counts\": 5,\n  \"rates\": [\n    {\n      \"method\": \"fixed\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 28628\n    },\n    {\n      \"method\": \"chosen_min\",\n      \"exact_rational_as_float\": 0.7819246767079608,\n      \"recovered_hits\": 23469\n    },\n    {\n      \"method\": \"chosen_max\",\n      \"exact_rational_as_float\": 0.9977033410707968,\n      \"recovered_hits\": 29939\n    },\n    {\n      \"method\": \"independent_device\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 28600\n    },\n    {\n      \"method\": \"shared_device\",\n      \"exact_rational_as_float\": 0.4991014948500428,\n      \"recovered_hits\": 14841\n    },\n    {\n      \"method\": \"shared_latent\",\n      \"exact_rational_as_float\": 0.4999708857540033,\n      \"recovered_hits\": 14857\n    },\n    {\n      \"method\": \"bounded_latent\",\n      \"exact_rational_as_float\": 0.9769650845607425,\n      \"recovered_hits\": 29318\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "stress.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/full-repeat-zero-bias",
+        "--rho",
+        "1",
+        "--bias",
+        "0",
+        "--trials",
+        "12000"
+      ],
+      "rc": 0,
+      "stdout": "fixed                 exact  95.393%   observed  95.275%\nchosen_min            exact  95.393%   observed  95.275%\nchosen_max            exact  95.393%   observed  95.275%\nindependent_device    exact  95.393%   observed  95.275%\nshared_device         exact  95.393%   observed  95.275%\nshared_latent         exact  95.393%   observed  95.275%\nbounded_latent        exact  95.393%   observed  95.275%\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "stress_check.py",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/full-repeat-zero-bias"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"rows\": 12000,\n  \"independent_probability_checks\": 7,\n  \"recovered_pair_counts\": 5,\n  \"rates\": [\n    {\n      \"method\": \"fixed\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    },\n    {\n      \"method\": \"chosen_min\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    },\n    {\n      \"method\": \"chosen_max\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    },\n    {\n      \"method\": \"independent_device\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    },\n    {\n      \"method\": \"shared_device\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    },\n    {\n      \"method\": \"shared_latent\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    },\n    {\n      \"method\": \"bounded_latent\",\n      \"exact_rational_as_float\": 0.9539302010130479,\n      \"recovered_hits\": 11433\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "stress.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/higher-order",
+        "--batches",
+        "100",
+        "--repeats",
+        "5",
+        "--rho",
+        "0",
+        "--bias",
+        ".25",
+        "--trials",
+        "12000",
+        "--seed",
+        "7017"
+      ],
+      "rc": 0,
+      "stdout": "fixed                 exact  96.292%   observed  96.083%\nchosen_min            exact   0.000%   observed   0.000%\nchosen_max            exact 100.000%   observed 100.000%\nindependent_device    exact  96.292%   observed  96.225%\nshared_device         exact  49.984%   observed  49.850%\nshared_latent         exact  50.000%   observed  49.867%\nbounded_latent        exact  98.146%   observed  97.925%\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "stress_check.py",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P03/higher-order"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"rows\": 12000,\n  \"independent_probability_checks\": 7,\n  \"recovered_pair_counts\": 5,\n  \"rates\": [\n    {\n      \"method\": \"fixed\",\n      \"exact_rational_as_float\": 0.9629187906726447,\n      \"recovered_hits\": 11530\n    },\n    {\n      \"method\": \"chosen_min\",\n      \"exact_rational_as_float\": 4.833885682274207e-10,\n      \"recovered_hits\": 0\n    },\n    {\n      \"method\": \"chosen_max\",\n      \"exact_rational_as_float\": 0.9999999997800518,\n      \"recovered_hits\": 12000\n    },\n    {\n      \"method\": \"independent_device\",\n      \"exact_rational_as_float\": 0.9629187906726447,\n      \"recovered_hits\": 11547\n    },\n    {\n      \"method\": \"shared_device\",\n      \"exact_rational_as_float\": 0.49983915597340295,\n      \"recovered_hits\": 5982\n    },\n    {\n      \"method\": \"shared_latent\",\n      \"exact_rational_as_float\": 0.4999999999999929,\n      \"recovered_hits\": 5984\n    },\n    {\n      \"method\": \"bounded_latent\",\n      \"exact_rational_as_float\": 0.9814593953363224,\n      \"recovered_hits\": 11751\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "comparisons": [
+    {
+      "frozen": "evidence/study/trial_orders.npz",
+      "rerun": "v1/trial_orders.npz",
+      "frozen_sha256": "608e0c90462a1ab290427386e04f576f05fa26a3dafc3cea4ab724312a40c9e9",
+      "rerun_sha256": "608e0c90462a1ab290427386e04f576f05fa26a3dafc3cea4ab724312a40c9e9",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/pairs.csv",
+      "rerun": "v1/pairs.csv",
+      "frozen_sha256": "8b1732c47a1bfdec110fb8037ed24e1ec74fff52aeec75b22625e613b9fce633",
+      "rerun_sha256": "8b1732c47a1bfdec110fb8037ed24e1ec74fff52aeec75b22625e613b9fce633",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/rates.csv",
+      "rerun": "v1/rates.csv",
+      "frozen_sha256": "0cb85b90bd9fbf1c98a12921e5a5b596e537138ccacfdb4dafb09883982acb41",
+      "rerun_sha256": "0cb85b90bd9fbf1c98a12921e5a5b596e537138ccacfdb4dafb09883982acb41",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/first_trials.csv",
+      "rerun": "v1/first_trials.csv",
+      "frozen_sha256": "f463964a0624982807fbd1f0fc85446227659ad0bf806dc3109e2a84eadcdf19",
+      "rerun_sha256": "f463964a0624982807fbd1f0fc85446227659ad0bf806dc3109e2a84eadcdf19",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/study.json",
+      "rerun": "v1/study.json",
+      "frozen_sha256": "1ea619b1ba5186ced0ab6af29df454fdd52cd0437c11e8aaa406413ef156607d",
+      "rerun_sha256": "1ea619b1ba5186ced0ab6af29df454fdd52cd0437c11e8aaa406413ef156607d",
+      "match": true
+    },
+    {
+      "frozen": "evidence/stress/settings.json",
+      "rerun": "v3/settings.json",
+      "frozen_sha256": "cdb868ea2bb380d7b9f3e86f9bd95d4307530d2fc7a5402d8463a16da504381f",
+      "rerun_sha256": "cdb868ea2bb380d7b9f3e86f9bd95d4307530d2fc7a5402d8463a16da504381f",
+      "match": true
+    },
+    {
+      "frozen": "evidence/stress/pairs.csv",
+      "rerun": "v3/pairs.csv",
+      "frozen_sha256": "6ad54b757e0f158cf7cccfdf51da869a1a11b0bfa008ee25cf5cc15373fd7d72",
+      "rerun_sha256": "6ad54b757e0f158cf7cccfdf51da869a1a11b0bfa008ee25cf5cc15373fd7d72",
+      "match": true
+    },
+    {
+      "frozen": "evidence/stress/orders.npz",
+      "rerun": "v3/orders.npz",
+      "frozen_sha256": "7f10b90975357518e7b81f157ad9c2db51ccfbbdf71510ca2295fd45c880392a",
+      "rerun_sha256": "7f10b90975357518e7b81f157ad9c2db51ccfbbdf71510ca2295fd45c880392a",
+      "match": true
+    },
+    {
+      "frozen": "evidence/stress/rates.csv",
+      "rerun": "v3/rates.csv",
+      "frozen_sha256": "2f1ea2b7e9196b4ad6ed828506e3c7bd921eeab4787755bf6e200c8512d49f74",
+      "rerun_sha256": "2f1ea2b7e9196b4ad6ed828506e3c7bd921eeab4787755bf6e200c8512d49f74",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/full-repeat-zero-bias/pairs.csv",
+      "rerun": "full-repeat-zero-bias/pairs.csv",
+      "frozen_sha256": "69ec136d014928c3d3d16cf763251a80858701af1f121794297d6a69735dfb6c",
+      "rerun_sha256": "69ec136d014928c3d3d16cf763251a80858701af1f121794297d6a69735dfb6c",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/full-repeat-zero-bias/rates.csv",
+      "rerun": "full-repeat-zero-bias/rates.csv",
+      "frozen_sha256": "7f378dbc340c5df1c6288b08cb73ff5431e906bba172e279e29d907ecd2a0a54",
+      "rerun_sha256": "7f378dbc340c5df1c6288b08cb73ff5431e906bba172e279e29d907ecd2a0a54",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/full-repeat-zero-bias/settings.json",
+      "rerun": "full-repeat-zero-bias/settings.json",
+      "frozen_sha256": "7c85a11155d035433b20abd3e027405b5714c9fd5f2d60331a1d72c2adb98eb8",
+      "rerun_sha256": "7c85a11155d035433b20abd3e027405b5714c9fd5f2d60331a1d72c2adb98eb8",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/higher-order/pairs.csv",
+      "rerun": "higher-order/pairs.csv",
+      "frozen_sha256": "9f4180b37a301f50eafd84319108063990e8cf6be116bf105c1eca092344207d",
+      "rerun_sha256": "9f4180b37a301f50eafd84319108063990e8cf6be116bf105c1eca092344207d",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/higher-order/rates.csv",
+      "rerun": "higher-order/rates.csv",
+      "frozen_sha256": "526583bbbb3ae5c87cb5f1f3d600d8c421b101c22a7223a311e82bb90d3ab79c",
+      "rerun_sha256": "526583bbbb3ae5c87cb5f1f3d600d8c421b101c22a7223a311e82bb90d3ab79c",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/higher-order/settings.json",
+      "rerun": "higher-order/settings.json",
+      "frozen_sha256": "596dee5410614cdcb06eb4fc33c100e25f645c86d51be4d165fa1f60ba51ca68",
+      "rerun_sha256": "596dee5410614cdcb06eb4fc33c100e25f645c86d51be4d165fa1f60ba51ca68",
+      "match": true
+    }
+  ]
+}

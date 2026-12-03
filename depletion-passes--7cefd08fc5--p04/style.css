@@ -1,0 +1,42 @@
+:root{color-scheme:light;font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:#183b33;background:#f6f4ea}
+*{box-sizing:border-box}
+body{margin:0}
+.mast,main{max-width:1120px;margin:auto}
+.mast{display:flex;align-items:center;gap:.65rem;border-bottom:1px solid #b9c0ac;padding:16px 0;font-size:.91rem;font-weight:650;letter-spacing:.035em}
+.strokes{font:2.2rem/1 Georgia;color:#3e7158}
+.discipline{margin-left:auto;font-weight:450;letter-spacing:0}
+main{padding-bottom:36px}
+h1,h2,p{margin:0}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(2.35rem,5vw,4.1rem);margin:28px 0 10px;letter-spacing:-.045em}
+.intro{max-width:70ch;color:#41594a}
+.workspace{display:grid;grid-template-columns:minmax(250px, .8fr) minmax(0,1.65fr);gap:18px;margin:26px 0 20px}
+form{border:1px solid #bbc3af;background:#edeedf;padding:24px}
+h2{font-size:1.85rem;letter-spacing:-.03em}
+label{display:block;font-weight:650;margin:14px 0 5px;font-size:.86rem}
+input,select,button{width:100%;border:1px solid #a5ae99;border-radius:3px;padding:9px 10px;font:inherit;color:inherit;background:#fbfbf3}
+input{font-family:"IBM Plex Mono",monospace}
+small{display:block;font-size:.81rem;line-height:1.45;color:#45584a}
+form small{margin-top:4px}
+button{margin-top:18px;text-align:left;background:#204e3b;color:#fff;border:0;font-weight:650;cursor:pointer}
+button span{float:right}button:hover{background:#306445}
+:focus-visible{outline:3px solid #b85e27;outline-offset:3px}
+#message{font-size:.84rem;margin-top:9px;min-height:1.25em}
+#results{padding:22px 26px;background:#153c33;color:#eef3de}
+.result-title,.metrics{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.result-title{border-bottom:1px solid #49695a;padding-bottom:12px}
+#total{font: .8rem/1.4 monospace;color:#c4d1be;text-align:right}
+.metrics{justify-content:flex-start;gap:clamp(1.6rem,4vw,4rem);align-items:flex-start;margin:16px 0 0}
+.metrics small{color:#c9d8bf}.metrics strong{font:2.05rem/1.2 Georgia;color:#ecf3d4}
+#chart{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.support{border-top:1px solid #49695a;padding-top:10px}
+.support span{margin-left:8px;font-family:monospace;color:#e4edbd}
+#meaning{font-size:.9rem;color:#d5dfce;margin-top:5px}.warn{color:#ffe1b2!important}
+details{border-block:1px solid #bac0ad;padding:12px 0}summary{cursor:pointer;font-weight:600}
+details p{max-width:90ch;margin-top:.7rem}
+@media(max-width:1190px){body{padding-inline:4%}}
+@media(max-width:700px){.workspace{display:flex;flex-direction:column;gap:15px;margin-top:18px}form,#results{padding:18px}.mast{padding-block:8px}h1{margin-top:17px}.intro{font-size:.94rem}.result-title{align-items:center}h2{font-size:1.55rem}.metrics strong{font-size:1.75rem}label{margin-top:10px}.metrics{margin-top:12px}.support span{margin-left:2px}}
+.axis-caption{color:#c9d8bf;font-size:.76rem;margin-top:10px}
+@media(max-width:700px){#chart text{font-size:21px}}
+
+.tail-note{border-top:1px solid #49695a;margin-top:12px;padding-top:9px;font-size:.9rem}.tail-note b{color:#e2ecbc}.tail-note p{margin-top:2px;color:#d5dfce}

@@ -1,0 +1,18 @@
+{
+  "thickness_m": [0.012, 0.018],
+  "conductivity_W_mK": [1.8, 3.0],
+  "capacity_J_m3K": [1600000, 2200000],
+  "same_probes_m": [0.004, 0.010],
+  "cross_probes_m": [0.004, 0.016],
+  "R_m2K_W": 0.004,
+  "B_m2K_W": 0.008,
+  "flux_W_m2": 250,
+  "weak_flux_W_m2": 8,
+  "sigma_K": 0.08,
+  "times_s": [8,15,25,40,60,85,120,160,220,300,400,560,760,1000,1500,2300],
+  "R_search_max": 0.036,
+  "cells_per_layer": 12,
+  "truth_cells_per_layer": 32,
+  "repeats": 40,
+  "seed": 1742
+}

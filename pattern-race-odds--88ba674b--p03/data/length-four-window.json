@@ -1,0 +1,64 @@
+{
+  "A": "HHTT",
+  "B": "HTHH",
+  "p_H": "1/2",
+  "win_A": "3/7",
+  "wait_A_alone": "16",
+  "wait_B_alone": "18",
+  "mean_race_tosses": "72/7",
+  "baseline": "reversed",
+  "states": {
+    "": {
+      "H": "H",
+      "T": "",
+      "win_a": "3/7",
+      "mean_remaining": "72/7"
+    },
+    "H": {
+      "H": "HH",
+      "T": "HT",
+      "win_a": "3/7",
+      "mean_remaining": "58/7"
+    },
+    "HH": {
+      "H": "HH",
+      "T": "HHT",
+      "win_a": "4/7",
+      "mean_remaining": "40/7"
+    },
+    "HT": {
+      "H": "HTH",
+      "T": "",
+      "win_a": "2/7",
+      "mean_remaining": "62/7"
+    },
+    "HHT": {
+      "H": "HTH",
+      "T": "HHTT",
+      "win_a": "4/7",
+      "mean_remaining": "26/7"
+    },
+    "HTH": {
+      "H": "HTHH",
+      "T": "HT",
+      "win_a": "1/7",
+      "mean_remaining": "38/7"
+    }
+  },
+  "finite_window": {
+    "toss_limit": 12,
+    "A_by_limit": "663/2048",
+    "B_by_limit": "53/128",
+    "still_open": "537/2048",
+    "mean_capped_tosses": "4269/512",
+    "A_wins_after_limit": "1503/14336",
+    "open_prefix_masses": {
+      "HH": "25/512",
+      "HHT": "115/4096",
+      "HTH": "173/4096",
+      "HT": "185/4096",
+      "": "127/2048",
+      "H": "147/4096"
+    }
+  }
+}

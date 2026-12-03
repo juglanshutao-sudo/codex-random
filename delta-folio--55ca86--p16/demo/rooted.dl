@@ -1,0 +1,5 @@
+input root/1
+input dep/2
+output active
+active(A) :- root(A).
+active(B) :- active(A), dep(A,B).

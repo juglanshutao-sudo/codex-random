@@ -1,0 +1,567 @@
+{
+  "batch": "20261202-bd335369",
+  "main": "436ec0b8cd312866dffca63d97bc39883b2d591d",
+  "registry": "127ef4285bdc6fe258e04ff122ae720be9591988",
+  "proposals": [
+    {
+      "slug": "orthogonality-gap",
+      "title": "小残差里的斜基底",
+      "category": "F",
+      "goal": "检验同一矩阵的 QR 相对重构误差仍小于 1e-12 时，经典 Gram–Schmidt 的最大正交缺陷能否超过 1e-3，同时第二遍正交化能否将缺陷降至 1e-12 以下。用此判定重构误差能否单独充当基底质量指标。",
+      "action": "用一个命令逐个扫描列数与近共线强度，打开最早跨阈值样本，查看哪两列丢失了直角及多做一遍投影的成本。",
+      "mechanism": "构造第一行全 1、下方为 μI 的 Läuchli 矩阵。以一次经典 Gram–Schmidt 为基线，对照逐向量更新的 MGS 和两遍 CGS2。在同一 binary64 算术与固定累加顺序下输出逐列内积、QR 重构、投影计算次数。κ₂=√(n+μ²)/μ 提供独立横轴。",
+      "io": "输入 n=4,8,16 与 μ=2^(-k) 的网格；输出每格 CSV、跨阈值反例 JSON、最坏列对及可重绘 SVG。纯 Python 标准库，无外部数据。",
+      "distinct": "sqrt-observer--d5305138--p02 用 QR 更新卡尔曼协方差；residual-ledger--891262b57f--p04 研究共轭梯度重启。这里直接构造逐渐近共线的列，以两个独立诊断衡量 QR 基底及投影代价。",
+      "risks": [
+        "CGS 与 MGS 的内积输入不同，错误地提前更新残量会使二者变成同一算法。",
+        "第二遍投影系数须累加回 R；极小 μ 的近数值秩亏与正交性损失需分别记录，切勿删除失败格。"
+      ],
+      "test": "小矩阵用 Decimal.from_float 以 75 位精度独立重算两种诊断；单位矩阵、秩亏 μ=0 与列置换为对照。指定 n=8, μ=2^-26、2^-28 等格报告数值，若未越阈则报告未支持。记录 dot 计数及同预算比较的适用范围。",
+      "terms": "L[aä]uchli|Gram.?Schmidt|reorthogonali[sz]|正交缺陷|再正交|格拉姆.{0,6}施密特|正交分解",
+      "refs": [
+        "https://math.nist.gov/MatrixMarket/deli/Lauchli/information.html",
+        "https://doi.org/10.1007/s00211-005-0615-4",
+        "https://cerfacs.fr/algor/reports/2002/TR_PA_02_33.pdf"
+      ],
+      "slot": "P01",
+      "project_path": "orthogonality-gap--bd335369--p01",
+      "project_id": "20261202-bd335369-P01",
+      "owner": "/root/p01"
+    },
+    {
+      "slug": "compound-wrap",
+      "title": "折回零格的概率",
+      "category": "F",
+      "goal": "固定保留的前 K 个概率桶，检验短 FFT 下尾部折回是否让前缀质量明显偏高，以及同长度指数倾斜能否使低位桶的最大绝对误差降低一个数量级。在过强倾斜下同时寻找反解放大舍入误差的边界。",
+      "action": "修改泊松强度、单个事件的离散幅值、变换长度及倾斜强度，查看某个低位桶从哪些高位同余桶收到折回质量。",
+      "mechanism": "N~Poisson(λ)，整数非负步幅 X。基线直接在 L 次单位根计算 exp(λ(F(z)-1)) 后逆变换；候选先以 exp(-θj) 加权步幅再逆加权输出。以普通 Panjer 递推 g_k=λ/k·Σ j f_j g_(k-j)，g_0=exp(λ(f_0-1)) 核对。短 DFT 可用 cmath 直算且无需任何安装。",
+      "io": "输入 λ、含零或跳跃间隔的步幅 PMF、L、θL、固定前缀 K<L；输出逐桶误差、同余尾部近似分解、网格 CSV 与最大失败样本。短 DFT 用 O(L²)，可选 numpy FFT 仅提速。",
+      "distinct": "rare-count--7e91ac--p04 比较非同质伯努利计数的近似；foldback-bench--2791--p01 比较音频插值滤波器。这里研究随机个数的整数步幅和、概率母函数变换以及保留桶中可回溯的错置质量。",
+      "risks": [
+        "前向与逆变换的号必须配对，否则展现的是倒序而非折回；含零步幅会改变递推起点。",
+        "低质量桶的相对误差不稳定；尾部截断需用 Poisson 次数余量给出上界，不可把截断的同余和当作精确真值。"
+      ],
+      "test": "常量步幅 d 时只在 d 的倍数出现质量，解析泊松系数组成独立真值。另按事件次数卷积混合至 Poisson 剩余质量低于 1e-13，核对两点 PMF。分别扫描 θL=0,2,5,10,20,40，记录前缀最大绝对误差和指定高位舍入，不将较大 L 的额外资源混入同长比较。",
+      "terms": "Panjer|compound[ -]Poisson|compound distribution|复合泊松|复合分布|概率母函数|循环折回|aggregate.loss",
+      "refs": [
+        "https://doi.org/10.1017/S0515036100006796",
+        "https://people.math.ethz.ch/~embrecht/ftp/PanjerVsFFT.pdf",
+        "https://doi.org/10.2143/AST.23.2.2005093"
+      ],
+      "slot": "P02",
+      "project_path": "compound-wrap--bd335369--p02",
+      "project_id": "20261202-bd335369-P02",
+      "owner": "/root/p02"
+    },
+    {
+      "slug": "junction-premium",
+      "title": "共享接点值多少钱",
+      "category": "F",
+      "goal": "在多个终端各自偏爱彼此的直连边、却可以合用一个枢纽的图族中，检验终端距离闭包生成树的连接成本是否高出最优值至少 20%，并定位成本阈值。推广到固定种子扰动看差距是否消失。",
+      "action": "选择终端数、枢纽边与直连边的价格比，重跑近似与精确解，逐边查看哪条共享线路被遗漏。",
+      "mechanism": "在正整数加权无向图上实现 KMB 基线：终端最短路闭包、MST、展开边并集、再次 MST、剪非终端叶。用 Dreyfus–Wagner 终端子集 DP 精确求值并回溯边集；另加单枢纽枚举作为专门针对该图族的可解释中间基线。",
+      "io": "输入手工枢纽图和种子图、边权、2–7 个终端；输出两棵树的边证书、计价 CSV、近似比、误差最大的可重放 JSON/双色 SVG。Python heapq/itertools，无外部图包。",
+      "distinct": "aisle-ledger--18dc73--p04 的距离闭包求一条经过货位的巡回路线；这里的目标是用一组边把终端连通，共用边只计费一次，允许任意非终端节点充当接点。",
+      "risks": [
+        "最短路展开后可能成环、重复边，若按终端距离直接相加会高估输出树。",
+        "子集 DP 的连接传递与子集合并先后次序，以及并列最短路的稳定选择，会影响回溯证书。"
+      ],
+      "test": "星形枢纽边为 4、所有终端间边为 7 时，k≥3 的最优值为 min(4k,7(k−1))，近似为 7(k−1)；k=5 应得 28 对 20。小图独立枚举所有允许的非终端子集并求诱导 MST，验证精确值。核查所得边确实存在、连通无环且总价相符，并变换点名检查成本。",
+      "terms": "Steiner|斯坦纳|施泰纳|Dreyfus.{0,4}Wagner|Kou.{0,8}Markowsky|终端树|共享枢纽",
+      "refs": [
+        "https://doi.org/10.1007/BF00288961",
+        "https://doi.org/10.1002/net.3230010302",
+        "https://people.mpi-inf.mpg.de/~mehlhorn/ftp/SteinerTrees.pdf"
+      ],
+      "slot": "P03",
+      "project_path": "junction-premium--bd335369--p03",
+      "project_id": "20261202-bd335369-P03",
+      "owner": "/root/p03"
+    },
+    {
+      "slug": "last-success-window",
+      "title": "该在倒数哪一次停手",
+      "category": "F",
+      "goal": "所有时点成功率相同，改变相邻试验相关性。检验独立假设导出的赔率停时策略是否损失至少 10 个百分点，并寻找最优停止时点集合不连成单一后缀的例子。",
+      "action": "选择总期数、平稳成功率和相邻相关系数，查看每个观察到成功的时点应当停止还是继续，以及两种策略精确获胜概率。",
+      "mechanism": "二态平稳链的 P(1|0)=p(1−ρ)，P(1|1)=p+(1−p)ρ 使各期边际成功率恒定。独立赔率后缀策略为基线。候选用 Bellman 反推逐时刻比较「其后全为零」和继续观察的概率。用该链的真实分布为两策略计分。",
+      "io": "输入有理数 p、合法 ρ 和 N；给出每期停/继续价值与并列标志、胜率差、扫描 CSV 和反例路径。纯 Python fractions.Fraction，完全可复现。",
+      "distinct": "stopping-ledger--fd6--p02 关注顺序观察下置信区间；relay-pool-trials--6f39c2--p01 用二态相关性比较组检成本。这里的获胜事件是恰好停在最后一次成功，动作可随剩余时长变化。",
+      "risks": [
+        "最后一期成功的赢率为 1；全程无成功计为失败，必须明确零概率和并列规则。",
+        "须按平稳分布初始化，并限制 ρ 使两行转移概率有效；逐期边际相同不代表独立。"
+      ],
+      "test": "N≤12 枚举所有 2^N 条路径乘条件概率，重算胜率。ρ=0 应复现独立赔率法。N=12,p=3/10,ρ=3/5 时参考值为最优 0.30000、独立后缀 0.17136；ρ=3/10 时检查是否恰在第 10、12 次成功时应停并另列严格与平局。报告负相关、短列与 N=1。",
+      "terms": "last.success|sum.the.odds|Bruss|Hsiau|最后一次成功|最后成功|最优停时|赔率停时",
+      "refs": [
+        "https://doi.org/10.1214/aop/1019160340",
+        "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/selecting-the-last-success-in-markovdependent-trials/09D192C389B4BA5D4E2CA678E11B31CC",
+        "https://www.math.ucla.edu/~tom/papers/oddsThm.pdf"
+      ],
+      "slot": "P04",
+      "project_path": "last-success-window--bd335369--p04",
+      "project_id": "20261202-bd335369-P04",
+      "owner": "/root/p04"
+    },
+    {
+      "slug": "measured-reaches",
+      "title": "按巡检里程生成路线事件图层",
+      "category": "C",
+      "goal": "让河道或道路巡检人员从已有线路编号及起讫里程生成地图上可打开的事件线段和点。",
+      "action": "导入带显式 M 值的标定路线部件及事件 CSV，以路线编号加起讫量距定位闭合端点，打开 GeoJSON 并逐行复核未定位项。",
+      "mechanism": "在每个单调量距的连通部件内按 M 分段线性插值，裁出经过的中间折点。缺测跳段保持多线，对重复量值与多候选保留歧义；输入起讫顺序决定输出方向。M 与 XY 距离相互独立。",
+      "io": "路线表（经纬度、部件、点序、M）和 point/line 事件 CSV → WGS84 GeoJSON、未定位明细和源顶点范围。可用标准库，在 QGIS 或 GeoJSON 阅读器离线打开。",
+      "distinct": "trail-stations--1cb6--p16 从 GPX 球面弧长按固定间距生成桩点。此题已有独立标定量距，按业务事件起讫位置切出折线，能处理几何长度与里程比例不符及多部件空档。 同期 f76466f912/P05 转换前后桩号的多解符号坐标。本项将点和区间事件放入真实二维路线，生成地理要素及分段覆盖报告。",
+      "risks": [
+        "路线折返和 M 下降时，按 XY 欧距会选错位置；断开的同号路线可出现相同 M 的多个候选。",
+        "落在两个部件共同量距端点或量距平台上时唯一位置不确定；超界或跨空档时要显式报告覆盖范围。"
+      ],
+      "test": "用 M 不等距折线手算端点与中间折点，覆盖逆向区间、恰落顶点、点事件、多部件无连接、平台与重复定位；独立和 PostGIS ST_LocateBetween/Along 的文档例核对常规范围。",
+      "terms": "linear.referenc|dynamic.segmentation|chainage|route.event|milepost|线性参照|桩号|步道里程|动态分段",
+      "refs": [
+        "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/linear-referencing/make-route-event-layer.html",
+        "https://postgis.net/docs/ST_LocateBetween.html",
+        "https://postgis.net/docs/ST_LocateAlong.html",
+        "https://gdal.org/en/stable/programs/ogrlineref.html"
+      ],
+      "demand": "2026-12-02 查阅 ArcGIS 路线事件图层文档，路线及事件表通过动态分段生成可显示的要素；PostGIS 关于量距区间和单点位置的两种几何函数分别给出输出行为。推断为把离线巡检表直接导出 GIS 几何可省逐点制作，检验可定位事件数及跨空档错误连线数。",
+      "slot": "P05",
+      "project_path": "measured-reaches--bd335369--p05",
+      "project_id": "20261202-bd335369-P05",
+      "owner": "/root/p05"
+    },
+    {
+      "slug": "revision-twins",
+      "title": "同一份修订稿的两个交付版本",
+      "category": "C",
+      "goal": "让文稿编辑从一份带修订的 DOCX 取得可读的修改前稿与修改后稿，并能追到哪段话来自哪一次插入或删除。",
+      "action": "一次输入文档，生成各自可打开的接受稿、拒绝稿及作者/部件/段落索引，用任意 DOCX 阅读器复核。",
+      "mechanism": "在主体、页眉、页脚的段落文字层解释 WordprocessingML 插入和删除 run（含表格单元格内文字）；向前视图展开插入并移去删除，向后视图移去插入并将 delText 还原为 t，保留 run 属性、空格和部件关系。遇到段落标记修订、整行修订、属性修订或移动范围则报告精确位置并拒绝产出不完整双稿。",
+      "io": "输入普通 Transitional .docx；输出 accepted.docx、rejected.docx、变更索引。Python 标准库可读写；本机有 python-docx 与 Pandoc 可作独立读取验证。限定文字增删的支持范围，扫描所有有修订的相关部件。",
+      "distinct": "style-descent--deda--p07 解释 ODT 样式继承和来源变化；margin-anchor--fadabdc2--p06 为两版文章重定位外部批注。本项目在同一个 Word 包内还原修订前后的文字，并打包为两个可再编辑文件。",
+      "risks": [
+        "同名 w:ins、w:del 在字符内容、段落标记、表格行具有不同语义；仅凭标签名会误删整行或错误合段。",
+        "跨多个 run 的替换、保留前导空格、页眉页脚关系与图片字节可能在重写 XML 时损坏；未覆盖部件中的修订也可能造成错误的成功报告。"
+      ],
+      "test": "含格式跨 run、表格、页眉、图片、只增/只删与混合编辑的最小文档，核对两份输出的段落、图片 SHA256、关系目标、索引 ID；以 Pandoc --track-changes=accept/reject 的主体纯文本作独立基线。段落标记删除和行插入应明确报告，无半成品；对两输出重复运行应得到同样文本。",
+      "terms": "wordprocessingml|tracked.change|redlin(e|ing)|w:del|w:ins|DOCX|接受修订|拒绝修订|修订稿|ODT|批注定位",
+      "refs": [
+        "https://support.microsoft.com/en-us/word/accept-or-reject-tracked-changes-in-word",
+        "https://learn.microsoft.com/en-us/office/open-xml/word/how-to-accept-all-revisions-in-a-word-processing-document",
+        "https://help.libreoffice.org/latest/en-US/text/shared/01/02230000.html"
+      ],
+      "demand": "2026-12-02 查阅 Microsoft Word 接受/拒绝修订流程、Open XML SDK 对段落标记和行修订的示例、LibreOffice Writer 的修订管理说明。直接观察为编辑需在分享前处理修订且隐藏标记不会执行接受/拒绝。推断为一次给出可读的前后版本与索引可减少分存和人工定位步骤；以两个文件独立重开的文本与原修订逻辑一致作为可观察改善。",
+      "slot": "P06",
+      "project_path": "revision-twins--bd335369--p06",
+      "project_id": "20261202-bd335369-P06",
+      "owner": "/root/p06"
+    },
+    {
+      "slug": "panel-relief",
+      "title": "开赛前的裁判替补单",
+      "category": "C",
+      "goal": "让小型辩论赛的裁判长在缺席通知后修补本轮已公布的裁判表，把需要迁移或换任的裁判数量控制到最低。",
+      "action": "载入各室队伍、现有裁判和角色、到场与回避名单，运行重排并给现场人员一张变更清单；不存在合法补位时返回可定位的空缺。",
+      "mechanism": "为每间房生成满足现有席位配置、主席资格、队伍/院校及裁判互斥的合法小组，以互斥候选组覆盖房间并保持每名到场裁判至多一席。先最小化现有在场人员的房间/角色变化，再最小化重复执裁与升降任代价；已缺席人员的必然退出单列。",
+      "io": "离线输入小型赛事一轮 JSON（每室一名主席或主席加两翼、裁判资格和原表），输出新表、受影响人员列表和目标函数分项。仅在声明的小规模穷尽/有界搜索范围内声称最优。",
+      "distinct": "movement-docket--f9ea--p08 审计桥牌牌手与牌副移动后果；kit-shortfall--7ef6--p08 做替代库存流分配。此题遇到裁判缺席时生成有角色、组内互斥和既有表最少改动的替补方案。",
+      "risks": [
+        "同室裁判间回避不能拆成互相独立的单席匹配；能分别坐各席不保证同组合法。",
+        "出现多人请假或没资格当主席时可能无解；搜索预算耗尽不能报告已证明无解。同样最优的双翼互换座次不应计为两位改任。"
+      ],
+      "test": "小例由独立全排列验证最少变更数和重复代价，含必须跨两室调人、同校回避、翼席交换、无合格主席、候选池不足、平局确定性与超限输入；报告贪心直接补缺失败而联合修补成功的一例。",
+      "terms": "tabbycat|debate.tournament|adjudicator|panel.allocat|staff.rost|裁判|辩论|替补|牌手|人员排班",
+      "refs": [
+        "https://tabbycat.readthedocs.io/en/stable/features/adjudicator-allocation.html",
+        "https://tabbycat.readthedocs.io/en/stable/features/preformed-panels.html",
+        "https://developers.google.com/optimization/scheduling/employee_scheduling"
+      ],
+      "demand": "2026-12-02 查阅 Tabbycat 的自动和手工裁判分配及预组评审团工作流，可直接看到当轮到场、主席、机构/个人冲突和重复执裁的管理；OR-Tools 的人员排班例说明同人同一时段占席与偏好代价的建模。临赛缺席后最少通知几人是本题的推断，衡量指标为合法新表相对原表的受影响人数。",
+      "slot": "P07",
+      "project_path": "panel-relief--bd335369--p07",
+      "project_id": "20261202-bd335369-P07",
+      "owner": "/root/p07"
+    },
+    {
+      "slug": "detector-kitchen",
+      "title": "把 CCD 原片校准成可测量图像",
+      "category": "C",
+      "goal": "让天文小组从已知兼容的一组单色偏置、暗场、平场及科学图实际生成校准 FITS 与坏像素图，能够检查哪一步引入误差。",
+      "action": "输入按类型列举的 FITS 和曝光秒数，构造主校准帧并导出科学图、掩膜与各像素修正量，选取基准像素复算。",
+      "mechanism": "逐像素堆叠主偏置；先去偏置再按曝光求暗电流率；把各平场去偏置与暗电流并各自归一后堆叠；科学帧扣除偏置及对应曝光暗电流，再除以主平场。在掩膜或无有效样本处传播无效标志。按帧保留曝光和归一因子。",
+      "io": "同一滤镜、温控/相机设置/尺寸的单色二维 FITS 图与显式清单 → master-bias、dark-rate、normalized-flat、calibrated、mask FITS 和记录。NumPy 可用，支持的 FITS 主图/像素类型与 BSCALE/BZERO 策略要公开；可用系统 CFITSIO 独立读回。",
+      "distinct": "projects/calframe-match--3b56c536--p06 从头信息查已有主帧是否匹配；aperture-card--fadabdc2--p05 从已校准图提取通量。此题实际计算像素级主帧、写出校准图，刚好位于前者配对与后者测光之间。",
+      "risks": [
+        "带偏置暗场在按时间缩放前未去偏置会产生系统残差；不同平场亮度直接堆叠也会偏置灵敏度估计。",
+        "暗电流按时间线性及温控一致是条件；平场的零值/饱和/坏像素必须随处理传播以免出现伪信号。"
+      ],
+      "test": "独立正向模型造有已知梯度、点源、暗电流、偏置、两个曝光长度、不同照明亮度和死像素的数据，核对恢复到已定归一尺度的逐像素误差与星孔径和；用错误双扣偏置基线制造反例。CFITSIO/独立读器读回实际浮点 FITS，覆盖尺寸不配、零曝光和全无效平场。",
+      "terms": "ccdproc|ccd.calib|dark.frame|flat.field|bias.frame|暗场|平场|主偏置|calframe|aperture.card",
+      "refs": [
+        "https://www.astropy.org/ccd-reduction-and-photometry-guide/v/dev/notebooks/01-05-Calibration-overview.html",
+        "https://siril.readthedocs.io/en/stable/preprocessing/calibration.html",
+        "https://docs.astropy.org/projects/ccdproc/en/stable/api/ccdproc.ccd_process.html"
+      ],
+      "demand": "2026-12-02 查阅 Astropy CCD Reduction Guide 对仪器偏置、暗电流、平场响应的成像模型，Siril 的校准实际操作，以及 ccdproc 接口对曝光、坏像素掩膜及暗电流缩放的约束。直接需求为还原非均匀探测器上可供测量的科学图；能手动复算指定像素并恢复已知注入星的孔径和，是本项目选择的可观察指标。",
+      "slot": "P08",
+      "project_path": "detector-kitchen--bd335369--p08",
+      "project_id": "20261202-bd335369-P08",
+      "owner": "/root/p08"
+    },
+    {
+      "slug": "sette-sweep",
+      "title": "码头七枚金币 · Sette Sweep",
+      "category": "B",
+      "goal": "两人玩的意式 Scopa 牌局。三场原创码头残局教玩家判断何时扫桌、何时留下一个坏牌面，然后可与电脑打完整一副四十张牌。",
+      "action": "选择一张手牌，再在桌上点选要收的组合。桌上存在同点单牌时只能选一张同点牌，否则收取点和恰等于手牌的组合；无解则放到桌面。每轮三张手牌用完再发牌。",
+      "mechanism": "四种原创图案花色各十张；独立列举捕牌子集、追踪上一位收牌者及扫桌奖励，最后一手不计扫桌。终局按持牌数、金币花色数、金币七、四花色各最高 primiera 牌与扫桌标记独立结算。电脑只接收自己手牌及可见行动。",
+      "io": "整副牌种子、选牌及收牌动作 → 可玩的终局、每项得分与原始牌例、逐手可导入重放的棋谱。可另附可打印残局题卡。",
+      "distinct": "peg-table--ece7--p13 从四列牌顶出牌追求连续点数 15/31；本项目从双人共享桌面捕捉点数组合并结算整副牌。undertow-tricks--a9f31e--p15 通过跟牌赢墩及合约取得分数，本作无牌墩，玩家选择要取走的几张牌。",
+      "risks": [
+        "同点单牌优先、收走的牌组与末手扫桌是最易误判的三个具体局面，须在规则卡注明地区口径。",
+        "primiera 特殊权重与缺花色的判分、牌数与金币平手必须能逐项看懂。基础条件为本地 Python 或离线浏览器、四十个可区分牌面和一份自写规则卡。"
+      ],
+      "test": [
+        "构造同时有 7 及 3+4 的桌面，验证只能收单牌；构造两种都能收的复合，必须由玩家选择。",
+        "逐手核查四十张牌守恒，末手扫空不加分，手算测试四花色均有、缺一种及双方平手；回放同一种子得到同一结算；实际打完一局。"
+      ],
+      "terms": "scopa|scopone|意式扫桌|意大利捕牌|捕牌|primiera|settebello|peg-table|undertow-tricks",
+      "refs": [
+        "Pagat《Scopa》核对普通捕牌、最后收牌与地域规则。https://www.pagat.com/fishing/scopa.html",
+        "Board Game Arena 的 Scopa 牌桌可参考一眼区分手牌、桌面与已收牌的布局。https://boardgamearena.com/gamepanel?game=scopa",
+        "Pagat《Cassino》可对照另一类捕牌游戏怎样展示组合；本作只实施选定的 Scopa 规则。https://www.pagat.com/fishing/cassino.html"
+      ],
+      "slot": "P09",
+      "project_path": "sette-sweep--bd335369--p09",
+      "project_id": "20261202-bd335369-P09",
+      "owner": "/root/p09"
+    },
+    {
+      "slug": "split-flap-story",
+      "title": "临时改站的字轮",
+      "category": "A",
+      "goal": "让读者从只能前进的分瓣字轮上读一则公告临时改站的叙事。",
+      "action": "换一次站名，逐轮查看途经的字母，再以逐帧页册重演。",
+      "mechanism": "在六列不同字序的环上限定前进距离，按字盘行程安排中间短句与终点，求出可共同停留的读句时刻。",
+      "io": "六个字环与起讫位置到逐帧分瓣字板、可打印动画翻页册。",
+      "distinct": "异于环轨抓取、普通字幕转场与单纯相位钟，文本只由实际字轮途经状态产生。 28a1b902efaa/P12 的独立诗行可任意翻页。本作仅允许真实字盘的连续推进，中间字受圆盘传动与停留同步约束。",
+      "risks": [
+        "跨字环同步可读性",
+        "换站文字唯一性与等待时长"
+      ],
+      "test": "用手动转轮抽查每列沿路文本、帧间终态、停留与循环，然后打开导出打印页。",
+      "terms": "split.?flap|分瓣字|翻页站牌",
+      "refs": [
+        "Solari Cifra 3",
+        "Solari departure board",
+        "Vestaboard"
+      ],
+      "slot": "P10",
+      "project_path": "split-flap-story--bd335369--p10",
+      "project_id": "20261202-bd335369-P10",
+      "owner": "/root/p10"
+    },
+    {
+      "slug": "ribbon-cascade",
+      "title": "沿窗落下的蓝手套 · Ribbon Cascade",
+      "category": "A",
+      "goal": "创作一件由六块独立硬纸板与三条带子组成的雅各布梯玩具书：翻动最上方一片，蓝手套在六扇窗之间逐次显现；反向触发，让沿路伸出的手构成另一段阅读。两面的图都按机构确实能展示的顺序编排。",
+      "action": "打印、裁切并叠合每块板的正反图；沿带路图将三条带交替包边并只贴指定区域，编号端朝上持握，分别向两个方向触发。也可查看逐铰翻下的数字分镜，核对当前帧显露哪扇窗。",
+      "mechanism": "中带与两根外带在每块板交替跨过相反短边，形成交替可动铰。记录各带在哪块板哪一面进入/离开及黏合段，再用折展姿态依次求可见面、上下朝向与遮挡次序。把图像注册到物理面的坐标，而非直接切换第二套图片。",
+      "io": "六块板的十二幅原创图、尺寸、带宽、胶区及各带端点 → 原尺寸打印 PDF、三带穿行及逐步粘合图、实际可见面表和双向触发的逐帧动画/联系表。",
+      "distinct": "flexagon-atelier--bcb7c28963--p10 沿共边三角面折成屈折纸环，ribbon-cascade 由三根连续带在独立平板的相反边轮换构成翻落铰。淘汰两种曾考虑的作品：last-train-peepshow--4e21931763--p12 已登记景片视锥，cloth-remembers--9b6d7c--p11 已登记盲压双模和掠光；本作采用可实际装配的丝带翻板。",
+      "risks": [
+        "外带配对与中带走错一层就会锁死，贴错短边或把活动跨边粘死同样会中断翻落。需给实际端点、正反面和仅可粘合区域编号。",
+        "玩具会产生板块“沿梯滚落”的错觉，叙事须按照每个物理面的朝向和遮挡设计。条件为硬纸板、三条扁带、剪刀与胶；如仅有数字模拟，应说明重力、摩擦与实际手感未经实测。"
+      ],
+      "test": [
+        "将三根带从首端串接到尾端，对每块板核查中/外带由相反边跨过、相邻板铰边轮换，动画面号须可追溯到 PDF 页面和粘合图。",
+        "从两种允许的首板触发朝向逐铰检查朝上面、正向阅读及显露次序。将工作包内成品 PDF 光栅化，核对毫米、编号、翻面镜向、胶位与分镜，一次完整演示六阶段。"
+      ],
+      "terms": "jacob.{0,6}ladder|雅各.{0,4}梯|丝带翻板|缎带翻板|梯板玩具|魔术翻板|绸带路线|ribbon.cascade|交替包边|flexagon-atelier",
+      "refs": [
+        "传统 Jacob’s ladder 木板玩具提供三带跨边与连续翻落机构。https://en.wikipedia.org/wiki/Jacob%27s_ladder_(toy)",
+        "Bruno Munari《Nella notte buia》可参考用可触摸的纸面转换组织无对白场景。",
+        "驹形克己《Little Eyes》系列可参考如何让一次揭开图面改变相邻图形的叙事含义。"
+      ],
+      "slot": "P11",
+      "project_path": "ribbon-cascade--bd335369--p11",
+      "project_id": "20261202-bd335369-P11",
+      "owner": "/root/p11"
+    },
+    {
+      "slug": "triangle-curfew",
+      "title": "六灯熄红前 · Triangle Curfew",
+      "category": "B",
+      "goal": "六个灯位间任选一条还未上色的边。两位玩家轮流用自己的固定颜色接线，首先完成自己颜色的三角者输。可同屏、挑战电脑或破解三场可达残局。",
+      "action": "选两个端点预览连线，再确认着色；从残局开始时先判断哪条边是安全的。线色同时使用实线/虚线标记。",
+      "mechanism": "完整 K6 上的两套边掩码与三点三边关联表，刚刚落下的边只需检查四个可能的第三端点。安全走法会耗尽，因此选择可迫使对手先成环；残局求解器给出保胜或拖延的完整变化。",
+      "io": "初始六灯、玩家颜色、依次点击的端点对 → 对局和构成败局的三个端点、可重放棋谱及残局提示。",
+      "distinct": "fourfold-gift--4326--p09 在格点放别人挑选的棋子，凑出共享性状即胜。本作占用边、故意回避自己的单色三角，拓扑、动作和终局均独立。目录及登记未检到相同规则。 较早的 P12 候选 fragment-nightshift 与 20261202-cc15d0bdd0/P09 同采用词片段质疑和出词作证，已转历史候选。",
+      "risks": [
+        "交叉画线不能算成新的灯位，画面须明确孤立交叉与固定六端点，浅色/深色及虚实同时标示。",
+        "可同时闭合多组三角；终局应列全，且初始残局须附无早停的可达前史。条件为浏览器或离线终端，电脑只在剩余边较少时作精确搜索。"
+      ],
+      "test": [
+        "独立枚举全部 2^15 种终盘边染色，验证每种含某色三角；逐边把增量闭合结果与直接枚举 20 个三点组核对。",
+        "双人从空盘落到首次闭合、终局禁继续；三套残局逐条回放前史，穷举末局核对答案和解释。"
+      ],
+      "terms": "ramsey|拉姆齐|单色三角|同色三角|避三角|monochromatic.triangle|triangle.avoidance|six.point|fourfold-gift",
+      "refs": [
+        "Gustavus Simmons 发明的《Sim》作为六点涂边游戏的直接规则来源。https://en.wikipedia.org/wiki/Sim_(pencil_game)",
+        "NRICH《The Game of Sim》可参考学生实际寻找安全边的题面安排。",
+        "Martin Gardner 的数学游戏专栏关于 Ramsey theory 的六人聚会问题，可参考终盘必出现同色三角的直观图解。"
+      ],
+      "slot": "P12",
+      "project_path": "triangle-curfew--bd335369--p12",
+      "project_id": "20261202-bd335369-P12",
+      "owner": "/root/p12"
+    },
+    {
+      "slug": "inherited-rank",
+      "title": "锁主借位 · Inherited Rank",
+      "category": "G",
+      "goal": "让实时系统课学生复现高优先级作业因低优先级持锁而延迟的过程，解释优先级继承怎样沿两把锁传到最终持锁者。",
+      "action": "安排作业到达、计算块、加锁和解锁脚本，在继承关闭与打开两次运行中逐拍比较处理器归属、等待依赖与每个作业的实际优先级。",
+      "mechanism": "在单核离散模型中按固定优先级执行，就绪同级以任务号打破平局。阻塞作业向锁主传递实际优先级，嵌套等待传递至固定点，解锁后从当前等候边重算优先级。递归自锁报错，等待环产出可重放的环见证。",
+      "io": "作业脚本、固定优先级及继承开关 → 调度轨迹、基础/实际优先级、每次捐赠链、首个锁阻塞区间与复盘记录。",
+      "distinct": "Deadline Glass 对独立周期任务比较 EDF 与固定优先级。锁主借位处理由锁所有权和等待边引起的阻塞、继承及撤销。；此前公开宣告候选与 20261202-39ef7443/P09 同机制，故转选可传递的锁等待优先级。",
+      "risks": "难点一是多个等待者时解锁不能把未释放的另一把锁所获得的捐赠一并撤销。难点二是嵌套等待要跨越多级且要能解释停止原因。不确定点是同拍事件先后会改变耗时，因此公开锁操作零时长、就绪顺序和同拍释放语义。",
+      "test": "经典高、中、低三个任务中，高等低持有的锁时，开启继承后中等任务不得抢走锁主的 CPU。另用两把锁重现高→中→低传递和解锁后逐级撤销；逐时刻以等待图可达者的基础优先级最大值作为独立基准，复算所有实际优先级。",
+      "terms": "priority inheritance|priority ceiling|ceilings protocol|优先级继承|优先级上限|优先级天花板|优先级反转|priority inversion|priority donation",
+      "refs": [
+        "deadline-glass--a93e6c--p14",
+        "rendezvous-rings--993475da--p02",
+        "history-witness--d5305138--p12"
+      ],
+      "slot": "P13",
+      "project_path": "inherited-rank--bd335369--p13",
+      "project_id": "20261202-bd335369-P13",
+      "owner": "/root/p13"
+    },
+    {
+      "slug": "dominant-slot",
+      "title": "显性位仲裁台 · Dominant Slot",
+      "category": "G",
+      "goal": "让数字通信学生从位级轨迹说明同一拍争用虚拟链路时哪一帧获权、另一发送者在哪一位退出。",
+      "action": "给各虚拟站安排到达时刻和标准 11 位标识符，选择数据帧或远程帧，逐轮对齐候选位、合成总线位并跟踪落选者的下次重试。",
+      "mechanism": "限定经典 CAN 基本帧的 SOF 至 RTR 仲裁片段。以 0 为显性对当前发送者逐位求与，发送 1 却看到 0 的节点退出本轮；区分逻辑仲裁位序号与占用实际拍数的填充位，在示例指定的占用间隔后开放下一轮。",
+      "io": "纯本地站点与帧到达脚本 → 各轮获权者、逐位驱动表、失败发生的逻辑位及物理拍、重试列表和复播日志。",
+      "distinct": "Hazard Relay 通过门延迟队列追踪组合电路毛刺。本作重放多个虚拟发送者共同形成每个仲裁位和主动退出的历史。",
+      "risks": "难点一是长同位串中的填充位不应被误称为淘汰某站的仲裁位。难点二是同 ID 的标准数据帧与远程帧须在 RTR 才分出顺序。不确定点是载荷阶段的占时依赖完整帧，故输入明示占用间隔，平局单独报告。",
+      "test": "枚举短标识符映射到 11 位域的全部不同二元组，与数值顺序的独立判定比较胜者。固定样例覆盖同 ID 的数据帧胜远程帧、全相同仲裁字段报告并列、长零串出现填充、落选者下一轮获权及帧占用中途到达等待。",
+      "terms": "CAN bus|CAN 总线|CAN总线|controller area network|dominant bit|显性位|bit.stuff|位填充|仲裁丢失|CAN arbitration",
+      "refs": [
+        "hazard-relay--a9f31e--p14",
+        "projects/packet-fair--7cd83307--p01",
+        "rendezvous-rings--993475da--p02"
+      ],
+      "slot": "P14",
+      "project_path": "dominant-slot--bd335369--p14",
+      "project_id": "20261202-bd335369-P14",
+      "owner": "/root/p14"
+    },
+    {
+      "slug": "longest-capture-bench",
+      "title": "最长吃子裁判席 · Longest Capture Bench",
+      "category": "G",
+      "goal": "让国际跳棋规则编写者检查某一条完整走法能否被接受，并得到一条更长吃子线路作为拒绝理由。",
+      "action": "提交 10×10 棋面、行棋方以及按格号给出的落点路径，列举所有合法完整着法，或者裁定指定路径并逐跃回放。",
+      "mechanism": "在五十个可用格上枚举兵的双向跳吃与飞王射线的所有可选落点。用已吃棋子集合禁止二次捕吃，同时让这些棋子作为阻挡留到整手结束。计算全盘各棋子的最大吃子数，保留数量相同的所有路径，终点决定兵是否升王。",
+      "io": "可读棋面、轮次、候选完整线路 → 合法完整线路、逐跃路径与被吃格、拒绝见证、落子后的棋面及可重播记录。",
+      "distinct": "Terrace Herd 处理围虎棋中每手任选一次跳吃。本作处理国际跳棋的整手多跳、全盘最大吃子义务与延迟移除，交付可调用的规则裁判和诊断命令。",
+      "risks": "难点一是过早拿走已吃棋子会为飞王制造虚假射线。难点二是兵途中经过升变行再离开时保持兵身份。不确定点是飞王分支可能极多，因此小盘枚举验证覆盖所有情况，完整大盘按明确预算返回未完成状态。",
+      "test": "提供一个短路吃一子、长路吃两子的局面，拒绝前者并返回后者。其他固定棋面覆盖同长两路均合法、途中到达底线再离开、原地保留被吃子造成阻挡。对少子残局用独立二维坐标慢枚举比较完整路径集合；对每条接纳路径复核回放后的棋子数变化。",
+      "terms": "draughts|international checkers|flying king|maximum capture|delayed removal|国际跳棋|飞王|吃多|最长吃子|延迟移除|连跳|跳吃",
+      "refs": [
+        "terrace-herd--ef739a--p10",
+        "branch-goban--789b--p08",
+        "seed-court--d389ba24--p10"
+      ],
+      "slot": "P15",
+      "project_path": "longest-capture-bench--bd335369--p15",
+      "project_id": "20261202-bd335369-P15",
+      "owner": "/root/p15"
+    },
+    {
+      "slug": "method-quartet",
+      "title": "方法四重奏 · Method Quartet",
+      "category": "G",
+      "goal": "让语言学习者用同一组实参找出通用函数真正执行的主方法、包围方法及两侧的附加方法，并能解释替换参数优先次序后结果怎样变化。",
+      "action": "声明每个实参维度的单继承类树、通用函数参数优先序和带限定符的方法；传入类型元组，查看适用方法到实际执行轨迹，再改动 around 中的 next 或交换参数优先序重放。",
+      "mechanism": "对全部参数检查特化类型的适用性，按声明的实参维度顺序逐级比较具体程度。按 CLOS 标准组合的受限语义执行 around 的嵌套、从具体到一般的 before、primary 的显式 next、从一般到具体的 after。两类 next 只允许传原参数，方法体支持记录事件、常量返回和包装下层结果。",
+      "io": "类树、方法签名、记录动作、实参元组 → 候选和淘汰理由、各组次序、进入/返回事件、最终值或缺失主方法等诊断、可重放调用记录。",
+      "distinct": "MRO Atelier 和继承次序台都从接收类的 C3 顺序选择实现。这里每个实参都参与决定优先级；同一次调用自动组合四种方法，并允许 around 返回常量截断后续执行。",
+      "risks": "难点一是不同参数上各有一个更具体的方法时，必须按实参优先顺序决定先后。难点二是 around 可以完全跳过后续方法，after 逆序且不改变主方法值。不确定点是完整 CLOS 的对象与异常语义太广，明确仅接纳单继承类特化、正常返回和原参数 next。",
+      "test": "固定 (A子,B) 与 (A,B子) 两个方法，调用 (A子,B子) 时调换参数优先序应对调首选。给两级四组方法编排十个可核实事件，校验 before/after 方向、primary 的 next 返回值、around 提前返回时无内部事件；再核验同组重复签名和缺少 next 的诊断。以固定调用场景手写预期轨迹，与解释器重放比较。",
+      "terms": "CLOS\\b|call.next.method|method combination|多方法|多重派发|多重分派|多分派|方法组合|generic function|通用函数|多参分派|multiple dispatch|next.method|multi.method",
+      "refs": [
+        "mro-atelier--e9485e--p11",
+        "mro-loom--228c491e5f--p13",
+        "thunk-ledger--fd6--p11"
+      ],
+      "slot": "P16",
+      "project_path": "method-quartet--bd335369--p16",
+      "project_id": "20261202-bd335369-P16",
+      "owner": "/root/p16"
+    }
+  ],
+  "reserves": [
+    {
+      "slug": "finite-shutter-transit",
+      "title": "曝光中的凌星边缘",
+      "category": "F",
+      "goal": "均匀亮度圆盘上，长曝光会平均入凌和出凌段。比较在曝光中央瞬时取样与多点曝光平均对预测光度的误差，检验曝光接近入凌时长时，八分点平均能否把最坏误差压至瞬时估计的十分之一。",
+      "action": "设置行星半径、冲击参数、曝光时长及采样相位，选择一张曝光并观察被时间积分抹平的接触点。",
+      "mechanism": "两个圆的解析相交面积给出瞬时通量；以中点单样本为基线，复合中点模型与按物理接触时刻分段的自适应 Simpson 参考做差。扫曝光/入凌比和开始相位，并收录擦边轨道。",
+      "io": "输入半径比、冲击参数、匀速直线轨迹、曝光与相位；输出整数 ppm 最大/均方误差、最差曝光时窗及光变曲线。仅用 math/csv，不依赖外部星表。",
+      "distinct": "kepler-18-observatory 用真实开普勒长采样测光估计凌星计时变化；本题是一项有解析瞬态基准的曝光前向模型实验，探查单次曝光在接触处造成的积分误差。",
+      "risks": [
+        "接触附近反余弦参数和 Heron 型根号需要受控舍入；完全覆盖、相切、无交分支各自验证。",
+        "擦边凌星无第二与第三接触，不能沿用完整凌星入凌时长定义，须改用首接触至中点或单独呈现。"
+      ],
+      "test": "用积分圆盘垂向切片独立核对瞬时面积；均匀全遮挡与无接触窗给定精确平台，时间反演应对称。对参考积分再减半容差，并报告是否足以区别目标误差。",
+      "terms": "凌星|掩星|transit.photometry|transit.light|finite.exposure|Mandel.{0,6}Agol|limb.darkening|首接触",
+      "refs": [
+        "https://arxiv.org/abs/1004.3741",
+        "https://arxiv.org/abs/astro-ph/0210099",
+        "https://arxiv.org/abs/1507.08285"
+      ]
+    },
+    {
+      "slug": "tied-rank-bridge",
+      "title": "并列读数上的两样本桥",
+      "category": "F",
+      "goal": "两组数据来自相同的量化读数总体。检验有大量并列值时，沿用连续型双样本 KS 精确零分布会否让 5% 阈值下的实际条件拒绝率下降至少两个百分点。",
+      "action": "输入两组整数读数或一个合并直方图，比较保留并列组的条件置换 p 值与连续型参考 p 值，查看阻止越界的并列组。",
+      "mechanism": "逐个并列组推进格点，依已分配 A 标签数携带组合数权重 C(t,a)，用整数 |n_B i−n_A j| 与观测界阈比较。基线把每个标签视作单独有序的步，使用同一观测 D 与无并列零分布。枚举阈值输出完整条件校准曲线。",
+      "io": "输入两组离散读数、并列块和 alpha；输出 D 的有理数、两种 p 值、精确拒绝率、格点数及最差合并直方图。Python math.comb/fractions 标准库。",
+      "distinct": "interval-mass--bcb7c28963--p01 拟合区间删失的经验质量；此题条件于合并样本并枚举随机标签，研究 KS 的并列块零分布、拒绝率和保守性。",
+      "risks": [
+        "统计量只能在整个并列块结束后更新；以任意顺序拆块会产生人为极值。",
+        "两侧检验的相等边界必须进入上尾，且分母是全部等概率标签分配，不能按不同直方图等权。"
+      ],
+      "test": "N≤14 以 itertools.combinations 逐一分配标签核对每个质量和 p 值；全并列时 D=0,p=1，无并列时两算法一致；互换样本和单调重标号不变。扫描量化块大小、平衡与不平衡样本数，区分零假设校准和检验功效。",
+      "terms": "Kolmogorov|Smirnov|Schr[oö]er|科尔莫戈|斯米尔诺夫|并列秩|并列读数|置换分布",
+      "refs": [
+        "https://www.sciencedirect.com/science/article/pii/016794739400040P",
+        "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/ks.test.html",
+        "https://www.sciencedirect.com/science/article/pii/0378375894900957"
+      ]
+    },
+    {
+      "slug": "roast-reprise",
+      "title": "两炉咖啡的事件对齐复盘",
+      "category": "C",
+      "goal": "让小型烘豆工作室比较同款生豆的两次记录，分别看见各阶段实际时长与阶段内温度轨迹偏差。",
+      "action": "载入两份记录，标定入豆、转黄、一爆与出豆，在真实时间和事件对齐的视图间复核差异，导出带缺测区间的复盘图。",
+      "mechanism": "先按各自原时间计算阶段时长及局部升温率；用相邻事件间分段线性时间映射把两组温度叠图，仅在连续有效采样范围内插值，区分温度偏差与阶段长度差。温标统一并在原时间上估计导数。",
+      "io": "两份秒数/温度/事件 CSV（声明摄氏或华氏与最大允许缺测间隔）→ 阶段表、可追到原样本的偏差行、可离线打开的 SVG。只解释相同测温装置和可比较豆样。",
+      "distinct": "oven-tide--ece7--p09 是按炉位与目标温度调度面包的游戏；此题使用烘豆探针历史记录复盘实际阶段时间与温差。",
+      "risks": [
+        "事件误标会把计时差人工压平；时间变换后的导数不是实际每分钟升温率，应在原时间轴上单算。",
+        "不规则采样、热探针缺测与温标混用会产生虚假的温度差；缺少事件不能凭曲线外观猜测。"
+      ],
+      "test": "已知线性斜坡、常温、两阶段变速与缺测的手算数据，检验华氏摄氏转换后偏差为零、两炉等形异时在对齐视图重合而阶段表不同、缺测断线、前后交换温差变号。",
+      "terms": "roast.profile|rate.of.rise|first.crack|cropster|咖啡烘焙|烘豆|一爆|烘烤|焙炒",
+      "refs": [
+        "https://docs.artisan.tools/desktop/features/roast-comparator/",
+        "https://help.cropster.com/en_US/roasting/setting-a-reference-curve",
+        "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.savgol_filter.html"
+      ],
+      "demand": "2026-12-02 查阅 Artisan Roast Comparator 对同款豆样按投豆、转黄等事件对齐的操作说明，Cropster 的参考曲线工作流，以及 SciPy 对导数与采样间距的明示要求。推断为同时保留阶段真时长和对齐温差可减少把延迟误读为温差的情况；以已知平移、分段伸缩和探针缺测样例核查。",
+      "availability": "先登记重复，已撤下。"
+    },
+    {
+      "slug": "replicate-desk",
+      "title": "八十列权重的调查分组表",
+      "category": "C",
+      "goal": "让使用 ACS 人口微数据的分析员把一个自定义人群的加权人数、比例及 90% 误差幅度一起交给读者。",
+      "action": "给人员 PUMS CSV 指定分组列、分母范围和命中条件，生成分组发布表和逐复制估计明细，定位误差幅度无法计算的组。",
+      "mechanism": "按完整 PWGTP 与 PWGTP1–PWGTP80 分别汇总相同口径的分子分母；每组先重算各自比例再以 (4/80)Σ(θr−θ)² 求 SDR 方差，保留原始样本量、分子分母和异常复制序号。",
+      "io": "输入 Census 人员权重命名的 CSV 与分组/指标设定；生成 estimates.csv、replicates.csv 和口径说明。离线标准库；交付一组可手算的完整 80 列样本，真实子集若使用则标出年份、链接及筛选操作。",
+      "distinct": "phase-walk--5abd1a--p01 枚举虚拟样带的抽样设计误差；projects/rounded-bootstrap-coverage--3b56c536--p03 研究自助法中位数区间。此题计算官方已给定的复制权重下，用户所选实际分组的统计量及误差。",
+      "risks": [
+        "人数和比例的分母定义不同；排除缺失时必须将同一人员排除在相应完整估计和80个复制中。",
+        "小组中某一复制权重分母为零时，填零或略去复制都会伪造确定度；组内点估计与误差幅度要分别标状态。"
+      ],
+      "test": "手算仅一列复制偏离的两人例，独立逐列重算加权比例与官方误差公式；验证全常数权重、等比例整体缩放、点估计分母为零、仅一列分母为零、缺列/重复权重列和行重排。",
+      "terms": "PWGTP|replicate.weight|successive.difference.replication|survey.microdata|复制权重|重复权重|抽样设计|调查误差|抽样误差|bootstrap.median",
+      "refs": [
+        "https://www2.census.gov/programs-surveys/acs/tech_docs/pums/2024ACS_PUMS_User_Guide.pdf",
+        "https://usa.ipums.org/usa/repwt.shtml",
+        "https://www.stata.com/manuals/svysvysdr.pdf"
+      ],
+      "demand": "2026-12-02 查阅 Census 2024 PUMS User Guide 第11页，分析员须计算80次复制估计并以相对全样本估计的平方偏差计算方差；IPUMS USA 说明个人与家庭复制权重和所得量的对应关系；Stata svy sdr 手册提供成熟计算参照。推断是按组同时交付分子、分母和误差幅度能省去人工追查失败复制。衡量指标为可重算组数与能定位的异常复制数。",
+      "availability": "先登记重复，已撤下。"
+    },
+    {
+      "slug": "crossing-runners",
+      "title": "五线折返 · Crossing Runners",
+      "category": "B",
+      "goal": "玩家在传统 Squadro 十条相交赛道上交替推进棋子，各有五枚，先有四枚完整往返者获胜。",
+      "action": "选择一枚棋子，使它按当前方向所在赛道给定的步数前进；出程抵达对边后下一次改为回程；遇到对方棋子按规则跳过并使其该程重来。可同屏或挑战电脑。",
+      "mechanism": "分别保存五条横道/纵道、每枚棋子去程/回程状态和固定速度；遇子时沿连续的一串对方棋子跳过并终止该次推进，被越过者分别退回其当前行程起点。",
+      "io": "初始设置与走子 → 一盘双人竞赛、每次越过及退回记录、终局与局面回放。",
+      "distinct": "tack-signals--1cb6--p10 以风向和同时选令驱动双船航速。此作使用相交的限定直线、双程速度、跳越重置与轮流选子。",
+      "risks": [
+        "跳过的对手可能正处在回程，须退到其回程起点并保持正确行向。",
+        "临近终点的精确停车、相邻多枚连跳和已完成棋子的行动禁用都需要明确规则版本。条件为本地浏览器/终端与自绘棋盘。"
+      ],
+      "test": [
+        "用规则样例构造跳过两枚、退回回程起点、抵边换向、第四枚抵家立即终局。",
+        "人工走完一盘，重放逐步核对十枚棋子位置与各自方向，小末局全枚举核对电脑建议。"
+      ],
+      "terms": "squadro|折返棋|穿棋折返|四枚往返|赛道折返棋|道路交叉.{0,8}折返|tack-signals",
+      "refs": [
+        "Gigamic《Squadro》是完整往返和路口跳跃的直接规则来源。",
+        "Board Game Arena《Squadro》可参考每个滑块方向与可走状态的可见性。https://boardgamearena.com/gamepanel?game=squadro",
+        "Gigamic《Quoridor》可作简单赛跑目的、双方当前位置与越线结果的清晰棋盘参照。"
+      ]
+    },
+    {
+      "slug": "closing-time-verses",
+      "title": "熄灯前还有一位 · Closing Time Verses",
+      "category": "A",
+      "goal": "给读者一本可裁成五排独立翻条的原创中文诗集，讲最后一位客人离开理发店之前的五个瞬间。三份母诗分别从理发师、椅上的孩子和玻璃外的旁观者出发，每次换一条就改变同一晚的叙述。",
+      "action": "先读三首完整母诗，再从每行的三种版本自由选一条。选页编号给出一首可以寄给别人的完整诗；打印预排页，横切到装订线便可独立翻五行。",
+      "mechanism": "手写十五行，每行在其固定位置承担相同叙事/语法功能；约定每首由门铃、镜子、剪声、找钱、熄灯依次推进，让跨人称跳接仍围绕同一行动。三进制五位索引规定243种读法，将同一个组合编号映射到实际纸条位置与独立阅读页。",
+      "io": "三首原创母诗、行条编号、剪至线和装订边 → 可打印装订的矢量 PDF、三首完整母诗与至少六首作者选读及简短批注、任意编号的整诗导出。",
+      "distinct": "spine-poem--6f39c2--p12 从输入原文依序抽词以形成藏名，本作交付由作者预先创作、跨母本互读的行条与装订实物。淘汰的水拓提案与 ink-basin--7f16ad890e--p10（20261202-7f16ad890e/P10）、20261202-427db095/P09 同用墨滴扩排和梳齿逆映射，两个先到登记均已记录。",
+      "risks": [
+        "243种组合若只保留形式会读成无意义的碎句。先写三首可独立朗读的母诗，再逐对人工读完36种相邻衔接，选择六种跨母本读法细读；不可把算法检查当作品质量。",
+        "文字跨条或错页会破坏实物。条件为能嵌入中文字形的本地字体和 PDF 导出器，版面预留切线、装订位和可抓取的条端。"
+      ],
+      "test": [
+        "穷举从00000到22222的243个编号，逐行比对字面、检验编号往返和整诗不重复；从00000、11111、22222重读三首母诗。",
+        "独立光栅化 PDF，核对三张可装订母页的五条裁线、行序及一处换条示例。给出六首实际成诗与作者为何在此换条的具体说明。"
+      ],
+      "terms": "queneau|cent.mille|逐行互换|组合诗|切条诗|翻条书|诗条|独立翻页|sonnet|spine-poem",
+      "refs": [
+        "Raymond Queneau《Cent mille milliards de poèmes》提供可独立翻转的逐行纸条形式。",
+        "bpNichol《First Screening》以作者编排而非随机抽取来决定屏幕上每行诗的出现，可作数字阅读节奏参照。",
+        "王维《鹿柴》以有限可见物、远处声音和光线完成视点移转，可作短篇中文诗中感官接力的参照。"
+      ],
+      "availability": "同期28a1b902efaa/P12，撤下"
+    },
+    {
+      "slug": "announcement-chamber",
+      "title": "宣告之后 · Announcement Chamber",
+      "category": "G",
+      "goal": "让逻辑课学生解释同一句公开消息如何改变不同观察者能确定的事实，并交付每轮仍可能的世界名单。",
+      "action": "载入世界、事实和每人能区分的观察分区，选实际世界，逐轮宣布一个公式，再查询个人知识或群体共同知识；点查否定答案对应的另一种世界。",
+      "mechanism": "在有限 S5 模型上递归计算公式的满足集合，以分区等价类实现个人知识，以各关系的并集可达闭包实现共同知识。每次宣告先在整个旧模型计算真值，再同时限制世界和可达关系，保留宣告前后的见证。",
+      "io": "世界表、观察分区、实际世界及宣告查询脚本 → 各轮保留和排除表、查询真值、共同知识反例的最短观察链、可离线重播的记录。",
+      "distinct": "Proof Loom 判定经典命题在所有赋值上是否有效。本作以显式观察分区限制每个人可见的赋值，并让宣告改变下一轮的求值模型。",
+      "risks": "难点一是含“我不知道”的宣告在更新后可能自行失效。难点二是人人各自知道与群体共同知道需要不同的可达范围。不确定点是嵌套公式的可解释展示规模，先限制样例深度并记录公式和世界规模。",
+      "test": "三孩泥点模型从 8 个世界开始，宣布至少一人脸脏，再两次公开无人知道自身状态，剩余世界数须为 7、4、1。对双世界模型验证 p 且甲不知道 p 在宣告前为真、成功宣告后变假。逐条重放反例链并校验相邻两世界的指定观察者无法区分它们。",
+      "terms": "epistemic|public announcement|common knowledge|Kripke|muddy children|认识逻辑|知识逻辑|公共宣告|公开宣告|共同知识|可能世界|泥孩子",
+      "refs": [
+        "proof-loom--c714--p10",
+        "projects/shannon-cabinet--88bb--p13",
+        "state-lens--7c41--p14"
+      ],
+      "availability": "排除：新登记重合，保留选题历史。"
+    }
+  ]
+}

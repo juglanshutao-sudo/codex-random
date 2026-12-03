@@ -1,0 +1,122 @@
+{
+  "accepted": false,
+  "diagnostic": {
+    "code": "exception-leak",
+    "detail": "uncaught IO exits with ['track']",
+    "pc": 7,
+    "line": 13,
+    "instruction": [
+      "read",
+      "track"
+    ],
+    "incoming": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "path": [
+      {
+        "pc": 0,
+        "line": 3,
+        "via": "entry"
+      },
+      {
+        "pc": 1,
+        "line": 4,
+        "via": "next"
+      },
+      {
+        "pc": 2,
+        "line": 6,
+        "via": "next"
+      },
+      {
+        "pc": 6,
+        "line": 12,
+        "via": "catch:IO"
+      },
+      {
+        "pc": 7,
+        "line": 13,
+        "via": "next"
+      }
+    ],
+    "exception": "IO"
+  },
+  "witnesses": [
+    {
+      "role": "runtime-fault",
+      "endpoint": 7,
+      "path_length": 5,
+      "outcome": "replayed",
+      "replay": [
+        "python3",
+        "ledger.py",
+        "run",
+        "examples/retry-leak.asm",
+        "--fail-at",
+        "read#1:IO",
+        "--fail-at",
+        "read#2:IO",
+        "--steps",
+        "1000"
+      ],
+      "observed_prefix": [
+        [
+          0,
+          "entry"
+        ],
+        [
+          1,
+          "next"
+        ],
+        [
+          2,
+          "next"
+        ],
+        [
+          6,
+          "catch:IO"
+        ],
+        [
+          7,
+          "next"
+        ]
+      ],
+      "observed_frame": {
+        "stack": [],
+        "owned": [
+          "track"
+        ]
+      },
+      "run_status": "fault",
+      "run_reason": "exception-leak",
+      "releases": {
+        "1": 0
+      },
+      "selectors": [
+        {
+          "name": "read",
+          "attempt": 1,
+          "requested": "IO",
+          "observed_attempts": 2,
+          "outcome": "hit",
+          "pc": 2,
+          "line": 6,
+          "exception": "IO"
+        },
+        {
+          "name": "read",
+          "attempt": 2,
+          "requested": "IO",
+          "observed_attempts": 2,
+          "outcome": "hit",
+          "pc": 7,
+          "line": 13,
+          "exception": "IO"
+        }
+      ]
+    }
+  ]
+}

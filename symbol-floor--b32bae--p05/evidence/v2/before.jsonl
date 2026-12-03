@@ -1,0 +1,7 @@
+{"case": "output-output", "json": "report", "text": "report", "status": 0, "changed": ["report"], "retry": 0, "stderr": ""}
+{"case": "output-lexical", "json": "report", "text": "nested/../report", "status": 0, "changed": ["report"], "retry": 0, "stderr": ""}
+{"case": "left-scenario", "json": "arm64.json", "text": "report", "status": 0, "changed": ["arm64.json", "report"], "retry": 1, "stderr": ""}
+{"case": "right-manifest-hardlink", "json": "report", "text": "hard", "status": 0, "changed": ["hard", "report"], "retry": 0, "stderr": ""}
+{"case": "include-symlink", "json": "report", "text": "alias", "status": 0, "changed": ["alias", "report"], "retry": 0, "stderr": ""}
+{"case": "root-snapshot", "json": "B.symbols", "text": "report", "status": 0, "changed": ["B.symbols", "report"], "retry": 2, "stderr": ""}
+{"case": "invalid-second-parent", "json": "report", "text": "absent/out", "status": 1, "changed": ["report"], "retry": 0, "stderr": "symbol-floor: [Errno 2] No such file or directory: '<fixture>/absent/tmp60kw5ezy'"}

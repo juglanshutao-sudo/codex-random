@@ -1,0 +1,6 @@
+A=harbour/1 B=roof/1 order=AB recovered=('A页新修', 'B页新修')
+A=harbour/1 B=roof/1 order=BA recovered=('A页新修', 'B页新修')
+A=harbour/1 B=harbour/2 order=AB recovered=('A页新修', 'B页新修')
+A=harbour/1 B=harbour/2 order=BA recovered=('A页新修', 'B页新修')
+Concurrent edits of one slot retained both labeled drafts across reloads; explicitly choosing B converged on both pages.
+Real V1 storage migration: old handwritten text, document identity and superseded wording survived reload; changed draft required explicit rereading.

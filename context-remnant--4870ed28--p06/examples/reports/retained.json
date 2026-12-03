@@ -1,0 +1,545 @@
+{
+    "meta": {
+        "format": 3,
+        "version": "7.12.0",
+        "timestamp": "2026-12-02T18:47:33.995192",
+        "branch_coverage": true,
+        "show_contexts": true
+    },
+    "files": {
+        "tariff.py": {
+            "executed_lines": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                8,
+                9,
+                11,
+                14,
+                18,
+                19
+            ],
+            "summary": {
+                "covered_lines": 9,
+                "num_statements": 13,
+                "percent_covered": 61.904761904761905,
+                "percent_covered_display": "62",
+                "missing_lines": 4,
+                "excluded_lines": 2,
+                "percent_statements_covered": 69.23076923076923,
+                "percent_statements_covered_display": "69",
+                "num_branches": 8,
+                "num_partial_branches": 4,
+                "covered_branches": 4,
+                "missing_branches": 4,
+                "percent_branches_covered": 50.0,
+                "percent_branches_covered_display": "50"
+            },
+            "missing_lines": [
+                4,
+                6,
+                10,
+                15
+            ],
+            "excluded_lines": [
+                18,
+                19
+            ],
+            "contexts": {
+                "1": [
+                    ""
+                ],
+                "14": [
+                    ""
+                ],
+                "18": [
+                    ""
+                ],
+                "19": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "2": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "3": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "5": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "7": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "8": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "9": [
+                    "test_tariff.py::test_staff|run"
+                ],
+                "11": [
+                    "test_tariff.py::test_staff|run"
+                ]
+            },
+            "executed_branches": [
+                [
+                    3,
+                    5
+                ],
+                [
+                    5,
+                    7
+                ],
+                [
+                    7,
+                    8
+                ],
+                [
+                    9,
+                    11
+                ]
+            ],
+            "missing_branches": [
+                [
+                    3,
+                    4
+                ],
+                [
+                    5,
+                    6
+                ],
+                [
+                    7,
+                    9
+                ],
+                [
+                    9,
+                    10
+                ]
+            ],
+            "functions": {
+                "charge": {
+                    "executed_lines": [
+                        2,
+                        3,
+                        5,
+                        7,
+                        8,
+                        9,
+                        11
+                    ],
+                    "summary": {
+                        "covered_lines": 7,
+                        "num_statements": 10,
+                        "percent_covered": 61.111111111111114,
+                        "percent_covered_display": "61",
+                        "missing_lines": 3,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 70.0,
+                        "percent_statements_covered_display": "70",
+                        "num_branches": 8,
+                        "num_partial_branches": 4,
+                        "covered_branches": 4,
+                        "missing_branches": 4,
+                        "percent_branches_covered": 50.0,
+                        "percent_branches_covered_display": "50"
+                    },
+                    "missing_lines": [
+                        4,
+                        6,
+                        10
+                    ],
+                    "excluded_lines": [],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "8": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_staff|run"
+                        ]
+                    },
+                    "executed_branches": [
+                        [
+                            3,
+                            5
+                        ],
+                        [
+                            5,
+                            7
+                        ],
+                        [
+                            7,
+                            8
+                        ],
+                        [
+                            9,
+                            11
+                        ]
+                    ],
+                    "missing_branches": [
+                        [
+                            3,
+                            4
+                        ],
+                        [
+                            5,
+                            6
+                        ],
+                        [
+                            7,
+                            9
+                        ],
+                        [
+                            9,
+                            10
+                        ]
+                    ]
+                },
+                "dormant": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 1,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 1,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 0.0,
+                        "percent_statements_covered_display": "0",
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0,
+                        "percent_branches_covered": 100.0,
+                        "percent_branches_covered_display": "100"
+                    },
+                    "missing_lines": [
+                        15
+                    ],
+                    "excluded_lines": [],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "8": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_staff|run"
+                        ]
+                    },
+                    "executed_branches": [],
+                    "missing_branches": []
+                },
+                "trace_note": {
+                    "executed_lines": [
+                        19
+                    ],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 0,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 1,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100",
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0,
+                        "percent_branches_covered": 100.0,
+                        "percent_branches_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [
+                        19
+                    ],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "8": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_staff|run"
+                        ]
+                    },
+                    "executed_branches": [],
+                    "missing_branches": []
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        14,
+                        18
+                    ],
+                    "summary": {
+                        "covered_lines": 2,
+                        "num_statements": 2,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 1,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100",
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0,
+                        "percent_branches_covered": 100.0,
+                        "percent_branches_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [
+                        18
+                    ],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "8": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_staff|run"
+                        ]
+                    },
+                    "executed_branches": [],
+                    "missing_branches": []
+                }
+            },
+            "classes": {
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        3,
+                        5,
+                        7,
+                        8,
+                        9,
+                        11,
+                        14,
+                        18,
+                        19
+                    ],
+                    "summary": {
+                        "covered_lines": 9,
+                        "num_statements": 13,
+                        "percent_covered": 61.904761904761905,
+                        "percent_covered_display": "62",
+                        "missing_lines": 4,
+                        "excluded_lines": 2,
+                        "percent_statements_covered": 69.23076923076923,
+                        "percent_statements_covered_display": "69",
+                        "num_branches": 8,
+                        "num_partial_branches": 4,
+                        "covered_branches": 4,
+                        "missing_branches": 4,
+                        "percent_branches_covered": 50.0,
+                        "percent_branches_covered_display": "50"
+                    },
+                    "missing_lines": [
+                        4,
+                        6,
+                        10,
+                        15
+                    ],
+                    "excluded_lines": [
+                        18,
+                        19
+                    ],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "8": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_staff|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_staff|run"
+                        ]
+                    },
+                    "executed_branches": [
+                        [
+                            3,
+                            5
+                        ],
+                        [
+                            5,
+                            7
+                        ],
+                        [
+                            7,
+                            8
+                        ],
+                        [
+                            9,
+                            11
+                        ]
+                    ],
+                    "missing_branches": [
+                        [
+                            3,
+                            4
+                        ],
+                        [
+                            5,
+                            6
+                        ],
+                        [
+                            7,
+                            9
+                        ],
+                        [
+                            9,
+                            10
+                        ]
+                    ]
+                }
+            }
+        }
+    },
+    "totals": {
+        "covered_lines": 9,
+        "num_statements": 13,
+        "percent_covered": 61.904761904761905,
+        "percent_covered_display": "62",
+        "missing_lines": 4,
+        "excluded_lines": 2,
+        "percent_statements_covered": 69.23076923076923,
+        "percent_statements_covered_display": "69",
+        "num_branches": 8,
+        "num_partial_branches": 4,
+        "covered_branches": 4,
+        "missing_branches": 4,
+        "percent_branches_covered": 50.0,
+        "percent_branches_covered_display": "50"
+    }
+}

@@ -1,0 +1,90 @@
+{
+  "source": "harbor-notes.docx",
+  "revision_count": 4,
+  "changes": [
+    {
+      "part": "word/footnotes.xml",
+      "paragraph": 3,
+      "path": "/w:footnotes[1]/w:footnote[3]/w:p[1]/w:del[1]",
+      "type": "del",
+      "id": "0",
+      "author": "0",
+      "date": null,
+      "text": "Pier A",
+      "note": {
+        "kind": "footnote",
+        "id": "2",
+        "references": [
+          {
+            "part": "word/document.xml",
+            "paragraph": 2,
+            "path": "/w:document[1]/w:body[1]/w:p[2]/w:r[2]/w:footnoteReference[1]"
+          }
+        ]
+      }
+    },
+    {
+      "part": "word/footnotes.xml",
+      "paragraph": 3,
+      "path": "/w:footnotes[1]/w:footnote[3]/w:p[1]/w:ins[1]",
+      "type": "ins",
+      "id": "1",
+      "author": "0",
+      "date": null,
+      "text": "Pier B",
+      "note": {
+        "kind": "footnote",
+        "id": "2",
+        "references": [
+          {
+            "part": "word/document.xml",
+            "paragraph": 2,
+            "path": "/w:document[1]/w:body[1]/w:p[2]/w:r[2]/w:footnoteReference[1]"
+          }
+        ]
+      }
+    },
+    {
+      "part": "word/endnotes.xml",
+      "paragraph": 3,
+      "path": "/w:endnotes[1]/w:endnote[3]/w:p[1]/w:del[1]",
+      "type": "del",
+      "id": "2",
+      "author": "0",
+      "date": null,
+      "text": "2022",
+      "note": {
+        "kind": "endnote",
+        "id": "2",
+        "references": [
+          {
+            "part": "word/document.xml",
+            "paragraph": 3,
+            "path": "/w:document[1]/w:body[1]/w:p[3]/w:r[2]/w:endnoteReference[1]"
+          }
+        ]
+      }
+    },
+    {
+      "part": "word/endnotes.xml",
+      "paragraph": 3,
+      "path": "/w:endnotes[1]/w:endnote[3]/w:p[1]/w:ins[1]",
+      "type": "ins",
+      "id": "3",
+      "author": "0",
+      "date": null,
+      "text": "2025",
+      "note": {
+        "kind": "endnote",
+        "id": "2",
+        "references": [
+          {
+            "part": "word/document.xml",
+            "paragraph": 3,
+            "path": "/w:document[1]/w:body[1]/w:p[3]/w:r[2]/w:endnoteReference[1]"
+          }
+        ]
+      }
+    }
+  ]
+}

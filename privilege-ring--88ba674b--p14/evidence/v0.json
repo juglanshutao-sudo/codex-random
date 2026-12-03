@@ -1,0 +1,65 @@
+[
+  {
+    "n": 4,
+    "k": 2,
+    "states": 16,
+    "edges": 32,
+    "legal": 8,
+    "unsafe_path_starts_by_min_length": [
+      8,
+      8
+    ],
+    "closure_violations": 0,
+    "worst": null
+  },
+  {
+    "n": 4,
+    "k": 3,
+    "states": 81,
+    "edges": 189,
+    "legal": 21,
+    "unsafe_path_starts_by_min_length": [
+      60,
+      54,
+      48,
+      42,
+      36,
+      33,
+      30,
+      27,
+      21,
+      18,
+      15,
+      9,
+      3,
+      0
+    ],
+    "closure_violations": 0,
+    "worst": 13
+  },
+  {
+    "n": 4,
+    "k": 4,
+    "states": 256,
+    "edges": 640,
+    "legal": 40,
+    "unsafe_path_starts_by_min_length": [
+      216,
+      192,
+      168,
+      144,
+      96,
+      88,
+      80,
+      64,
+      40,
+      36,
+      28,
+      16,
+      4,
+      0
+    ],
+    "closure_violations": 0,
+    "worst": 13
+  }
+]

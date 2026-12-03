@@ -1,0 +1,15 @@
+{
+  "title": "同一读数上的两次抵消",
+  "spaces": {"ambient": ["dx","dy","dz"], "patch": ["du","dv"], "point": []},
+  "maps": {
+    "fold": {"from": "patch", "to": "ambient", "matrix": [[1,2],[2,4],[0,1]]},
+    "point_sample": {"from": "point", "to": "patch", "matrix": [[],[]]}
+  },
+  "cells": [
+    {"id": "sensor", "op": "form", "space": "ambient", "terms": [
+      [1,["dx","dy"]], [2,["dx","dz"]], [-1,["dy","dz"]], [0,["dy"]], ["3/7",[]]
+    ]},
+    {"id": "patch_reading", "op": "pullback", "map": "fold", "input": "sensor"},
+    {"id": "point_reading", "op": "pullback", "map": "point_sample", "input": "patch_reading"}
+  ]
+}

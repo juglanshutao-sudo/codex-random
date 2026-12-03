@@ -1,0 +1,24 @@
+{
+  "name": "same_tick",
+  "horizon": 7,
+  "controls": [
+    "Curtain"
+  ],
+  "links": [
+    {
+      "event": "Ready",
+      "start": "Z",
+      "min": 2,
+      "max": 6
+    }
+  ],
+  "rules": [
+    {
+      "id": "cue",
+      "from": "Ready",
+      "to": "Curtain",
+      "min": 0,
+      "max": 0
+    }
+  ]
+}

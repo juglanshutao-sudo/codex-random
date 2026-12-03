@@ -1,0 +1,26 @@
+test_canonical_projection_preserves_people_and_ropes (test_stage.AlgebraAndDiagram.test_canonical_projection_preserves_people_and_ropes) ... ok
+test_forward_from_grid (test_stage.AlgebraAndDiagram.test_forward_from_grid) ... ok
+test_physical_half_turn (test_stage.AlgebraAndDiagram.test_physical_half_turn) ... ok
+test_projection_crossings_and_coloring (test_stage.AlgebraAndDiagram.test_projection_crossings_and_coloring) ... ok
+test_representatives (test_stage.AlgebraAndDiagram.test_representatives) ... ok
+test_blind_variants (test_stage.BlackBox.test_blind_variants) ... ok
+test_boundaries (test_stage.BlackBox.test_boundaries) ... ok
+test_demo (test_stage.BlackBox.test_demo) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.225s
+
+OK
+matrix words (length 0..8): 511; forward-only returns to zero: 511
+RR: [(0, 1), (1, 0), (0, 1)]
+SSRS: [(0, 1), (1, 1), (2, 1), (-1, 2), (1, 2)]
+SSRSRSS: [(0, 1), (1, 1), (2, 1), (-1, 2), (1, 2), (-2, 1), (-1, 1), (0, 1)]
+SSRS rejects SWAP sign reversal: (1,-2)
+SSRS rejects ROTATE sign reversal: (3,2)
+复演一致　7 步　终场 0/1
+SSRSRSS / final stations, raw and standard: {'NW': 'B', 'NE': 'C', 'SE': 'A', 'SW': 'D'} {'NW': 'B', 'NE': 'C', 'SE': 'A', 'SW': 'D'}
+Canonical horizontal ropes top to bottom: ['BC', 'AD']
+dance.pdf [(1, (0, 0, 595, 842), 571), (2, (0, 0, 595, 842), 581), (3, (0, 0, 595, 842), 351)]
+blind-half.pdf [(1, (0, 0, 595, 842), 470)]
+eight.pdf [(1, (0, 0, 595, 842), 481), (2, (0, 0, 595, 842), 574)]
+infinite.pdf [(1, (0, 0, 595, 842), 428)]

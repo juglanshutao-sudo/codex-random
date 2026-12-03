@@ -1,0 +1,148 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "matplotlib": "3.10.8",
+  "cwd": "/tmp/reproduction-v1-c57i7h9d/P01/limit-stair--55ca86--p01",
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/check.py"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "test_all_undetected_and_small_sample_extremes (__main__.Controls.test_all_undetected_and_small_sample_extremes) ... ok\ntest_finite_sample_sharp_bounds (__main__.Controls.test_finite_sample_sharp_bounds) ... ok\ntest_first_miss_replays_from_seed (__main__.Controls.test_first_miss_replays_from_seed) ... ok\ntest_no_censoring_exact_empirical_inverse (__main__.Controls.test_no_censoring_exact_empirical_inverse) ... ok\ntest_published_june_sample (__main__.Controls.test_published_june_sample) ... ok\ntest_report_bounds_with_nonzero_floor (__main__.Controls.test_report_bounds_with_nonzero_floor) ... ok\ntest_threshold_and_schema_validation (__main__.Controls.test_threshold_and_schema_validation) ... ok\ntest_ties_risk_and_probability_mass (__main__.Controls.test_ties_risk_and_probability_mass) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.013s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/audit_study.py"
+      ],
+      "code": 0,
+      "stdout": "PASS: 54 method cells, 108000 unique replicate results; coverage, availability, errors and paired MCSE reconstructed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/analyze.py",
+        "demo/atrazine-june.csv",
+        "--p",
+        ".1",
+        "--floor",
+        "0",
+        "--out",
+        "/tmp/reproduction-v1-c57i7h9d/output-P01/june"
+      ],
+      "code": 0,
+      "stdout": "{\"n\": 24, \"nondetects\": 9, \"p\": 0.1, \"floor\": 0.0, \"rkm\": {\"point\": null, \"point_status\": \"bounded\", \"point_bounds\": [0.0, 0.01], \"tail_mass\": 0.375, \"tail_cap\": 0.01, \"ci95\": [0.0, 0.01], \"ci_sources\": [\"physical_floor\", \"unresolved_tail_cap\"], \"ci_type\": \"lower_open\"}, \"sample_completion\": {\"rank\": 3, \"bounds\": [0.0, 0.01], \"upper_attained\": false}}\n",
+      "stderr": "Fontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/replay.py",
+        "evidence/study/settings.json",
+        "--law",
+        "lognormal",
+        "--mode",
+        "independent2",
+        "--n",
+        "30",
+        "--rep",
+        "11",
+        "--out",
+        "/tmp/reproduction-v1-c57i7h9d/output-P01/first_miss.csv"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/study.py",
+        "--out",
+        "/tmp/reproduction-v1-c57i7h9d/output-P01/study"
+      ],
+      "code": 0,
+      "stdout": "{\"cells\": [{\"n\": 30, \"rkm\": 0.9785, \"half\": 0.9995, \"meets_floor\": true, \"closer_to_nominal\": true}, {\"n\": 100, \"rkm\": 0.951, \"half\": 0.5395, \"meets_floor\": true, \"closer_to_nominal\": true}, {\"n\": 300, \"rkm\": 0.952, \"half\": 0.0905, \"meets_floor\": true, \"closer_to_nominal\": true}], \"joint_hypothesis_survives\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "comparisons": [
+    {
+      "frozen": "demo/groundwater/report.json",
+      "frozen_sha256": "5a499c92c16dbde34039d42f899f961e792ebd337e4f8e4ddcbe8cf0f1b72aec",
+      "rerun_sha256": "5a499c92c16dbde34039d42f899f961e792ebd337e4f8e4ddcbe8cf0f1b72aec",
+      "identical": true
+    },
+    {
+      "frozen": "demo/groundwater/staircase.png",
+      "frozen_sha256": "658a78bf96d08c9950dd361b027309c1d8f16f3a1ad740f313fc2c5304cd6667",
+      "rerun_sha256": "658a78bf96d08c9950dd361b027309c1d8f16f3a1ad740f313fc2c5304cd6667",
+      "identical": true
+    },
+    {
+      "frozen": "demo/groundwater/steps.csv",
+      "frozen_sha256": "277f7a0fe913061ffcdc1a3b6fcf0acf1df99d1f584d3a59fc8509a95c62dfac",
+      "rerun_sha256": "277f7a0fe913061ffcdc1a3b6fcf0acf1df99d1f584d3a59fc8509a95c62dfac",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/first_miss.csv",
+      "frozen_sha256": "8006e70a534646039f064d053e2bf6947d2a61ab196b3a21fbe752c07f05d0f4",
+      "rerun_sha256": "8006e70a534646039f064d053e2bf6947d2a61ab196b3a21fbe752c07f05d0f4",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/first_miss.json",
+      "frozen_sha256": "48cb1e9446b35081430b6af66b9109902dc8912f0ce3cdd0cfe929b3e7074ece",
+      "rerun_sha256": "48cb1e9446b35081430b6af66b9109902dc8912f0ce3cdd0cfe929b3e7074ece",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/first_sample.csv",
+      "frozen_sha256": "cbb801dcad62cbdb23b4f1622f5465d0e329393e2a1daf31e3a186237f9f45c2",
+      "rerun_sha256": "cbb801dcad62cbdb23b4f1622f5465d0e329393e2a1daf31e3a186237f9f45c2",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/hypothesis.json",
+      "frozen_sha256": "654ccb16c1bc00f4b00d9f6e6554c8c8963df8bbd75fdd6242d5ff0da3434b45",
+      "rerun_sha256": "654ccb16c1bc00f4b00d9f6e6554c8c8963df8bbd75fdd6242d5ff0da3434b45",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/paired.csv",
+      "frozen_sha256": "cd45ab46a1c215edd223af61cf0350d3ed222880222b8cb4dc9a52f7db17d23a",
+      "rerun_sha256": "cd45ab46a1c215edd223af61cf0350d3ed222880222b8cb4dc9a52f7db17d23a",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/replicates.csv.gz",
+      "frozen_sha256": "687bcc4c4421975ecbac2d826e859273c5ff56b48b051a08b28478118e86079e",
+      "rerun_sha256": "687bcc4c4421975ecbac2d826e859273c5ff56b48b051a08b28478118e86079e",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/settings.json",
+      "frozen_sha256": "b111a18a5bd1b66151ce574ca8cf39e996209541fd08d03c4968f7a75d154a8d",
+      "rerun_sha256": "b111a18a5bd1b66151ce574ca8cf39e996209541fd08d03c4968f7a75d154a8d",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/summary.csv",
+      "frozen_sha256": "c5ae41a83ae38a9071c442799057a57ea92ea1d7b8b9ab66f0702508b19c6f37",
+      "rerun_sha256": "c5ae41a83ae38a9071c442799057a57ea92ea1d7b8b9ab66f0702508b19c6f37",
+      "identical": true
+    },
+    {
+      "frozen": "evidence/study/first_miss.csv",
+      "frozen_sha256": "8006e70a534646039f064d053e2bf6947d2a61ab196b3a21fbe752c07f05d0f4",
+      "rerun_sha256": "8006e70a534646039f064d053e2bf6947d2a61ab196b3a21fbe752c07f05d0f4",
+      "identical": true
+    }
+  ]
+}

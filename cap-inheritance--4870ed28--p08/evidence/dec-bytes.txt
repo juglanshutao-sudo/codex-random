@@ -1,0 +1,22 @@
+$ tic -x -o $work/before examples/dec/before.ti
+$ TERMINFO=$work/before tput -T ci-desk dch1   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-desk dl1   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-desk il1   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-desk rmir   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-desk smir   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-locked dch1   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-locked dl1   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-locked il1   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-locked rmir   rc=1   hex=(empty)
+$ TERMINFO=$work/before tput -T ci-locked smir   rc=1   hex=(empty)
+$ tic -x -o $work/after examples/dec/after.ti
+$ TERMINFO=$work/after tput -T ci-desk dch1   rc=0   hex=1b 5b 50
+$ TERMINFO=$work/after tput -T ci-desk dl1   rc=0   hex=1b 5b 4d
+$ TERMINFO=$work/after tput -T ci-desk il1   rc=0   hex=1b 5b 4c
+$ TERMINFO=$work/after tput -T ci-desk rmir   rc=0   hex=1b 5b 34 6c
+$ TERMINFO=$work/after tput -T ci-desk smir   rc=0   hex=1b 5b 34 68
+$ TERMINFO=$work/after tput -T ci-locked dch1   rc=1   hex=(empty)
+$ TERMINFO=$work/after tput -T ci-locked dl1   rc=1   hex=(empty)
+$ TERMINFO=$work/after tput -T ci-locked il1   rc=1   hex=(empty)
+$ TERMINFO=$work/after tput -T ci-locked rmir   rc=1   hex=(empty)
+$ TERMINFO=$work/after tput -T ci-locked smir   rc=1   hex=(empty)

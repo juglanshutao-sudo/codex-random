@@ -1,0 +1,37 @@
+P04 | source 1365eab24d3d32966e9dfce4c48ca516eeae61ca | project period-braid--4870ed28--p04
+CPython 3.12.14 | x86_64
+$ git ls-tree -rz 1365eab24d3d32966e9dfce4c48ca516eeae61ca -- period-braid--4870ed28--p04 | tree listing sha256 4c91060b9ed491e9269ad5aaf73deef77323170899c4310a1e1ba051df54d944
+All 16 frozen blobs materialized by git cat-file and independently checked against their Git blob IDs.
+$ python3 -B -m unittest discover -v
+test_cyclic_four_has_only_four_directed_transitions (test_braid.DesignTests.test_cyclic_four_has_only_four_directed_transitions) ... ok
+test_first_period_only_is_unidentifiable (test_braid.DesignTests.test_first_period_only_is_unidentifiable) ... ok
+test_preregistered_complete_data_bias (test_braid.DesignTests.test_preregistered_complete_data_bias) ... ok
+test_williams_periods_and_ordered_pairs (test_braid.DesignTests.test_williams_periods_and_ordered_pairs) ... ok
+test_bad_args (test_study.StudyTests.test_bad_args) ... ok
+test_reproducibility_and_dropout (test_study.StudyTests.test_reproducibility_and_dropout) ... ok
+test_schedule_json (test_study.StudyTests.test_schedule_json) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.425s
+
+OK
+exit 0
+$ python3 -B run.py schedule --treatments 5 --design williams
+exit 0
+examples/williams5.json: generated_sha256=514e0e55407fcb25295bc9273b76d57e5caf15cec39f37037bf3727117117a7d baseline_sha256=514e0e55407fcb25295bc9273b76d57e5caf15cec39f37037bf3727117117a7d bytes=1288
+$ python3 -B examples/check_complete.py
+exit 0
+evidence/v0.csv: generated_sha256=d24f50b9a174cd717a5a4871bf30bd4fcc767d6fcf1093e6d10d478f2fc285ab baseline_sha256=d24f50b9a174cd717a5a4871bf30bd4fcc767d6fcf1093e6d10d478f2fc285ab bytes=357
+$ python3 -B run.py study --out reproduced
+reproduced/summary.csv
+exit 0
+evidence/study/config.json: generated_sha256=26547d5dfafd2ad90bb6ffa61f46cd7b16dd26f4ccaa2ded9178cf8a2751bbf9 baseline_sha256=26547d5dfafd2ad90bb6ffa61f46cd7b16dd26f4ccaa2ded9178cf8a2751bbf9 bytes=252
+evidence/study/estimates.csv: generated_sha256=84e062bbd982ef9ec6532643f4ac0c7296ae287991ed35c7dd2c012be2275b2c baseline_sha256=84e062bbd982ef9ec6532643f4ac0c7296ae287991ed35c7dd2c012be2275b2c bytes=447116
+evidence/study/observations.csv.gz: generated_sha256=29f977e61838e2dae3577a66786732ceda8b1d899aa6e2c031563dd1a2bbc6d9 baseline_sha256=29f977e61838e2dae3577a66786732ceda8b1d899aa6e2c031563dd1a2bbc6d9 bytes=556592
+evidence/study/summary.csv: generated_sha256=7410460e74a0629ff98f4113497c8eaa0eb21eda7c3e85037bfd60603bc19b2f baseline_sha256=7410460e74a0629ff98f4113497c8eaa0eb21eda7c3e85037bfd60603bc19b2f bytes=3924
+$ python3 -B <review>/P04_oracle.py
+NumPy 2.3.5
+Audited 62 generated schedules over every supported k=2..32; complete Williams ordered-pair counts and cyclic adjacency exact.
+Independent full-indicator SVD: 1024 trial designs, 4096 estimate rows, 134 genuinely unidentifiable, max absolute discrepancy 4.06e-14.
+100% dropout after first observation, seed=2207 repeats=3: 0 eligible per group across all 16 configurations; mean error blank.
+exit 0

@@ -1,0 +1,5 @@
+{"test": "public_records_isolated", "snapshots": [[["reach", ["app", "core"]]], [], [["reach", ["x", "y"]]], [["reach", ["app", "core"]]]], "ok": true}
+{"test": "repeated_signed_count", "input": "{\"time\":0,\"relation\":\"dep\",\"row\":[\"a\",\"b\"],\"signed_count\":-1,\"signed_count\":1}", "exit": 2, "stdout": "", "stderr": "folio: events line 2: duplicate field signed_count", "ok": true}
+{"test": "repeated_signed_count", "input": "{\"time\":0,\"relation\":\"dep\",\"row\":[\"a\",\"b\"],\"signed_count\":1,\"signed_count\":-1}", "exit": 2, "stdout": "", "stderr": "folio: events line 2: duplicate field signed_count", "ok": true}
+{"test": "repeated_time", "input": "{\"time\":8,\"relation\":\"dep\",\"row\":[\"a\",\"b\"],\"signed_count\":1,\"time\":0}", "exit": 2, "stdout": "", "stderr": "folio: events line 2: duplicate field time", "ok": true}
+{"test": "repeated_frontier", "input": "{\"frontier\":200,\"frontier\":1}", "exit": 2, "stdout": "", "stderr": "folio: events line 2: duplicate field frontier", "ok": true}

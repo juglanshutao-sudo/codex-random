@@ -1,0 +1,10 @@
+GF(5), order 2: four training rows / two coordinates; fresh points 0,2,3; fourth refused, empty stdout
+handwritten report for 3x + 4x^2 and characteristic [1,0,4]: {'status': 'valid_certificate', 'candidate_status': 'checked', 'verified_terms': 2, 'verified_training': 4, 'verified_holdout': 3, 'failed_holdout_rows': []}
+terms 1 root => terms[1].root: expected 1, got 4
+terms 0 coefficient => train[0] at x=1: candidate predicts 1, observed 2
+holdout_check 1 residual => holdout_check[1].residual: expected 0, got 1
+train_check 0 observed => train_check[0].observed: expected int, got bool
+changed original evidence, untouched report: holdout_check[1].observed: expected 3, got 2
+honest mismatch report {'status': 'valid_certificate', 'candidate_status': 'holdout_mismatch', 'verified_terms': 2, 'verified_training': 4, 'verified_holdout': 3, 'failed_holdout_rows': [1]}
+training_only accepted with zero holdout, relabel rejected; no-candidate status unsupported
+contradictory repeat x=1: rows 0 and 2

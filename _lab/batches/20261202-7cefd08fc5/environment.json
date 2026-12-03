@@ -1,0 +1,25 @@
+{
+  "mode": "create_batch",
+  "batch_id": "20261202-7cefd08fc5",
+  "rule_blob": "dcbebc77acdb76aee25c3ddecd55c4c16fb619ad",
+  "initial_main": "1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b",
+  "initial_coordination": "697d5898b1570c89038061b6f876ab156314854d",
+  "initial_catalog_records": 1183,
+  "initial_registry_json_files": 1145,
+  "existing_catalog_drift": [
+    "branch-goban--789b--p08",
+    "projects/ledger-ctc--3eeb--p15"
+  ],
+  "initial_workspace": "new isolated clone; clean initialized index",
+  "applicable_repo_agents_files": [],
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "tools": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "playwright": "1.62.0",
+    "pillow": "13.0.0"
+  },
+  "max_live_agents_including_root": 7,
+  "selected_designer_commit": "8485e3bc873d5c6395afc0cfbcbae52560ca8ce3"
+}

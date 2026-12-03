@@ -1,0 +1,42 @@
+[
+  {
+    "source": "check_dark-023.fits",
+    "sha256": "622d4e20c1a57bb0cf95fe972ee202e0e6b1a9a8377287bc0ef5e468bca3b412",
+    "exposure_s": 7.0,
+    "residual_fits": "check-dark-001-residual.fits",
+    "valid": 4096,
+    "invalid": 0,
+    "bias_only": {
+      "median_adu": 43.0,
+      "median_absolute_error_adu": 43.0,
+      "mad_about_median_adu": 4.0,
+      "p95_absolute_error_adu": 53.0
+    },
+    "bias_and_scaled_dark": {
+      "median_adu": 41.50666666666667,
+      "median_absolute_error_adu": 41.50666666666667,
+      "mad_about_median_adu": 4.0,
+      "p95_absolute_error_adu": 51.27333333333333
+    }
+  },
+  {
+    "source": "check_dark-017.fits",
+    "sha256": "339e327d5ccf93ca1040114733646877d1f3625a8aca483ee6c88724a3fab03a",
+    "exposure_s": 70.0,
+    "residual_fits": "check-dark-002-residual.fits",
+    "valid": 4096,
+    "invalid": 0,
+    "bias_only": {
+      "median_adu": 56.0,
+      "median_absolute_error_adu": 56.0,
+      "mad_about_median_adu": 4.0,
+      "p95_absolute_error_adu": 66.0
+    },
+    "bias_and_scaled_dark": {
+      "median_adu": 40.6,
+      "median_absolute_error_adu": 40.6,
+      "mad_about_median_adu": 3.766666666666673,
+      "p95_absolute_error_adu": 49.66666666666667
+    }
+  }
+]

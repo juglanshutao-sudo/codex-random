@@ -1,0 +1,57 @@
+{
+  "old_counterexample": {
+    "schedule_checks": 1048576,
+    "scope": {
+      "Z": 0,
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 0
+    },
+    "required_steps": 16,
+    "equal_replays": true,
+    "budget15": {
+      "required_steps": 16,
+      "replay_budget": 15,
+      "verified": 0,
+      "status": "UNKNOWN",
+      "reason": "world-tick budget exceeded"
+    }
+  },
+  "counter_reopened": {
+    "status": "VERIFIED",
+    "network_sha256": "60caf850c3b2e74e234591ace1942a55f4006823c6fd60cb4210ddc4d46523b8",
+    "worlds": 5,
+    "decision_nodes": 2,
+    "failure_leaves": 3,
+    "work": 77,
+    "budget": 2000000
+  },
+  "pruned": "clock: invalid counterstrategy: missing action branch",
+  "false_leaf": "clock: invalid counterstrategy: claimed impossible action has a completion",
+  "false_impossible_world": "clock: invalid counterstrategy: claimed infeasible world has a schedule",
+  "counter_budget0": {
+    "status": "UNKNOWN",
+    "reason": "independent enumeration or proof traversal exceeds verify budget",
+    "work": 0,
+    "budget": 0
+  },
+  "two_stage": {
+    "worlds": 12,
+    "ticks": 96,
+    "compression": {
+      "tree_nodes_including_terminals": 61,
+      "graph_nodes_including_terminal": 21
+    },
+    "equal_all_traces": true
+  },
+  "cycle": "clock: forward, cyclic or missing graph reference",
+  "live_ready4": {
+    "finished": {
+      "Z": 0,
+      "Ready": 4,
+      "Curtain": 5
+    }
+  }
+}

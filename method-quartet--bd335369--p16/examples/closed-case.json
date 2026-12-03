@@ -1,0 +1,15 @@
+{
+  "generic": "open-case",
+  "parameters": [
+    {"name":"case","classes":{"Case":null,"LoanCase":"Case"}},
+    {"name":"visitor","classes":{"Visitor":null,"Registrar":"Visitor"}}
+  ],
+  "order": ["visitor","case"],
+  "args": ["LoanCase","Visitor"],
+  "methods": [
+    {"id":"embargo","group":"around","on":["LoanCase","Visitor"],"body":[{"record":"查验借展期限"},{"value":"展柜封存"}]},
+    {"id":"check-key","group":"before","on":["Case","Visitor"],"body":[{"record":"借钥匙"}]},
+    {"id":"open","group":"primary","on":["Case","Visitor"],"body":[{"value":"已打开"}]},
+    {"id":"log-opening","group":"after","on":["Case","Visitor"],"body":[{"record":"登记开柜"}]}
+  ]
+}

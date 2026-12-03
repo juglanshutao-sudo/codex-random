@@ -1,0 +1,6 @@
+matrix words (length 0..8): 511; forward-only returns to zero: 511
+RR: [(0, 1), (1, 0), (0, 1)]
+SSRS: [(0, 1), (1, 1), (2, 1), (-1, 2), (1, 2)]
+SSRSRSS: [(0, 1), (1, 1), (2, 1), (-1, 2), (1, 2), (-2, 1), (-1, 1), (0, 1)]
+SSRS rejects SWAP sign reversal: (1,-2)
+SSRS rejects ROTATE sign reversal: (3,2)

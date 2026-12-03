@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "geometry": {
+    "zones": 2,
+    "capacity": 2,
+    "max_open": 1
+  },
+  "policy": "greedy",
+  "initial": {
+    "zones": [
+      {
+        "zone": 0,
+        "state": "empty",
+        "wp": 0,
+        "slots": [
+          null,
+          null
+        ]
+      },
+      {
+        "zone": 1,
+        "state": "empty",
+        "wp": 0,
+        "slots": [
+          null,
+          null
+        ]
+      }
+    ],
+    "mapping": {},
+    "counters": {
+      "host": 0,
+      "copied": 0,
+      "physical": 0,
+      "resets": 0,
+      "wa": null
+    }
+  },
+  "events": [
+    {
+      "step": 1,
+      "op": {
+        "op": "write",
+        "key": "A",
+        "value": {
+          "counter": 9007199254740993,
+          "note": "雪 <desk>"
+        }
+      },
+      "ok": true,
+      "result": {
+        "address": [
+          0,
+          0
+        ]
+      },
+      "state": {
+        "zones": [
+          {
+            "zone": 0,
+            "state": "open",
+            "wp": 1,
+            "slots": [
+              {
+                "key": "A",
+                "value": {
+                  "counter": 9007199254740993,
+                  "note": "雪 <desk>"
+                },
+                "status": "live"
+              },
+              null
+            ]
+          },
+          {
+            "zone": 1,
+            "state": "empty",
+            "wp": 0,
+            "slots": [
+              null,
+              null
+            ]
+          }
+        ],
+        "mapping": {
+          "A": [
+            0,
+            0
+          ]
+        },
+        "counters": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      }
+    },
+    {
+      "step": 2,
+      "op": {
+        "op": "read",
+        "key": "A"
+      },
+      "ok": true,
+      "result": {
+        "found": true,
+        "address": [
+          0,
+          0
+        ],
+        "value": {
+          "counter": 9007199254740993,
+          "note": "雪 <desk>"
+        }
+      },
+      "state": {
+        "zones": [
+          {
+            "zone": 0,
+            "state": "open",
+            "wp": 1,
+            "slots": [
+              {
+                "key": "A",
+                "value": {
+                  "counter": 9007199254740993,
+                  "note": "雪 <desk>"
+                },
+                "status": "live"
+              },
+              null
+            ]
+          },
+          {
+            "zone": 1,
+            "state": "empty",
+            "wp": 0,
+            "slots": [
+              null,
+              null
+            ]
+          }
+        ],
+        "mapping": {
+          "A": [
+            0,
+            0
+          ]
+        },
+        "counters": {
+          "host": 1,
+          "copied": 0,
+          "physical": 1,
+          "resets": 0,
+          "wa": 1.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "format": "support-score/1",
+  "title": "斜线与回声",
+  "meter": 4,
+  "bpm": 76,
+  "initial": "R",
+  "bars": 4,
+  "stride": 1,
+  "instructions": "面向舞台上方，从右脚承重开始。左脚用两拍向前，再让两脚交替走过斜线。",
+  "events": [
+    {
+      "id": "s1",
+      "lane": "LG",
+      "at": "0",
+      "dur": "3/2",
+      "dir": "F",
+      "kind": "move"
+    },
+    {
+      "id": "s2",
+      "lane": "RS",
+      "at": "2",
+      "dur": "1",
+      "dir": "FR",
+      "kind": "move"
+    },
+    {
+      "id": "s3",
+      "lane": "LS",
+      "at": "3",
+      "dur": "1",
+      "dir": "L",
+      "kind": "move"
+    },
+    {
+      "id": "s4",
+      "lane": "RG",
+      "at": "4",
+      "dur": "2",
+      "dir": "FR",
+      "kind": "move"
+    },
+    {
+      "id": "s5",
+      "lane": "RS",
+      "at": "6",
+      "dur": "2",
+      "dir": "BR",
+      "kind": "move"
+    },
+    {
+      "id": "s6",
+      "lane": "LS",
+      "at": "8",
+      "dur": "2",
+      "dir": "BL",
+      "kind": "move"
+    },
+    {
+      "id": "s7",
+      "lane": "RS",
+      "at": "10",
+      "dur": "1",
+      "dir": "B",
+      "kind": "move"
+    },
+    {
+      "id": "s8",
+      "lane": "LS",
+      "at": "11",
+      "dur": "1",
+      "dir": "FL",
+      "kind": "move"
+    },
+    {
+      "id": "s9",
+      "lane": "RS",
+      "at": "12",
+      "dur": "2",
+      "dir": "C",
+      "kind": "move"
+    },
+    {
+      "id": "s10",
+      "lane": "LS",
+      "at": "14",
+      "dur": "2",
+      "dir": "C",
+      "kind": "move"
+    },
+    {
+      "id": "s11",
+      "lane": "RS",
+      "at": "14",
+      "dur": "2",
+      "dir": "C",
+      "kind": "hold"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "project_id": "20261202-4870ed28-P13",
+  "batch_id": "20261202-4870ed28",
+  "title": "双槽迁居 · Eviction Atlas",
+  "category": "G",
+  "owner": "/root/p13",
+  "version": "V3",
+  "status": "V3 完成，独立终验通过",
+  "runtime": "Python >= 3.8, standard library",
+  "run": "python3 -B run.py replay examples/yard.json examples/yard.trace.json",
+  "demo": "evidence/replay.txt",
+  "entry": "run.py",
+  "core_mechanism": "双源广度优先搬迁；容量不足时提取完整连通分量，由独立校验器重放与核证。",
+  "commands": {
+    "place": "python3 -B run.py place examples/yard.json",
+    "check": "python3 -B run.py check examples/yard.json examples/yard.trace.json",
+    "oracle": "python3 -B tests/oracle.py",
+    "test": "python3 -B -m unittest discover -s tests -v",
+    "canonical": "python3 -B run.py check examples/yard.json examples/yard.trace.json --mode canonical",
+    "core": "python3 -B run.py core examples/yard.json examples/yard.trace.json --mode canonical",
+    "check_core": "python3 -B run.py check-core examples/yard.json examples/yard.core.json",
+    "core_oracle": "python3 -B evidence/v3/oracle.py"
+  },
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/oracle.txt",
+    "examples/yard.trace.json",
+    "evidence/replay.txt",
+    "evidence/v2/before.txt",
+    "evidence/v2/after.txt",
+    "evidence/v2/rejected.txt",
+    "examples/yard.core.json",
+    "evidence/v3/oracle.txt",
+    "evidence/v3/performance.txt"
+  ],
+  "slot": "P13",
+  "project_path": "eviction-atlas--4870ed28--p13",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P13.md",
+  "reviewed_commit": "7075e4e1a63580c107a7b04fc90189214947ee5a"
+}

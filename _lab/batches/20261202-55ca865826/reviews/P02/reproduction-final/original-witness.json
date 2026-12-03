@@ -1,0 +1,426 @@
+{
+  "boundaries": [
+    {
+      "inputs": [
+        ".1",
+        ".3"
+      ],
+      "rows": [
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "mean_in",
+          "center": "0.2",
+          "scale": "0.1",
+          "score": "-1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-1"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "mean_out",
+          "center": "0.3",
+          "scale": "0.1",
+          "score": "-2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "-2"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "median_in",
+          "center": "0.2",
+          "scale": "0.1",
+          "score": "-1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-1"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "median_out",
+          "center": "0.3",
+          "scale": "0.1",
+          "score": "-2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "-2"
+        },
+        {
+          "lab": "B",
+          "value": "0.3",
+          "method": "mean_in",
+          "center": "0.2",
+          "scale": "0.1",
+          "score": "1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "1"
+        },
+        {
+          "lab": "B",
+          "value": "0.3",
+          "method": "mean_out",
+          "center": "0.1",
+          "scale": "0.1",
+          "score": "2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "2"
+        },
+        {
+          "lab": "B",
+          "value": "0.3",
+          "method": "median_in",
+          "center": "0.2",
+          "scale": "0.1",
+          "score": "1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "1"
+        },
+        {
+          "lab": "B",
+          "value": "0.3",
+          "method": "median_out",
+          "center": "0.1",
+          "scale": "0.1",
+          "score": "2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "2"
+        }
+      ]
+    },
+    {
+      "inputs": [
+        "10.1",
+        "10.3"
+      ],
+      "rows": [
+        {
+          "lab": "A",
+          "value": "10.1",
+          "method": "mean_in",
+          "center": "10.2",
+          "scale": "0.1",
+          "score": "-1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-1"
+        },
+        {
+          "lab": "A",
+          "value": "10.1",
+          "method": "mean_out",
+          "center": "10.3",
+          "scale": "0.1",
+          "score": "-2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "-2"
+        },
+        {
+          "lab": "A",
+          "value": "10.1",
+          "method": "median_in",
+          "center": "10.2",
+          "scale": "0.1",
+          "score": "-1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-1"
+        },
+        {
+          "lab": "A",
+          "value": "10.1",
+          "method": "median_out",
+          "center": "10.3",
+          "scale": "0.1",
+          "score": "-2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "-2"
+        },
+        {
+          "lab": "B",
+          "value": "10.3",
+          "method": "mean_in",
+          "center": "10.2",
+          "scale": "0.1",
+          "score": "1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "1"
+        },
+        {
+          "lab": "B",
+          "value": "10.3",
+          "method": "mean_out",
+          "center": "10.1",
+          "scale": "0.1",
+          "score": "2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "2"
+        },
+        {
+          "lab": "B",
+          "value": "10.3",
+          "method": "median_in",
+          "center": "10.2",
+          "scale": "0.1",
+          "score": "1",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "1"
+        },
+        {
+          "lab": "B",
+          "value": "10.3",
+          "method": "median_out",
+          "center": "10.1",
+          "scale": "0.1",
+          "score": "2",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "2"
+        }
+      ]
+    },
+    {
+      "inputs": [
+        ".1",
+        ".29999999999999"
+      ],
+      "rows": [
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "mean_in",
+          "center": "0.199999999999995",
+          "scale": "0.1",
+          "score": "-0.99999999999995",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-19999999999999/20000000000000"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "mean_out",
+          "center": "0.29999999999999",
+          "scale": "0.1",
+          "score": "-1.9999999999999",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-19999999999999/10000000000000"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "median_in",
+          "center": "0.199999999999995",
+          "scale": "0.1",
+          "score": "-0.99999999999995",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-19999999999999/20000000000000"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "median_out",
+          "center": "0.29999999999999",
+          "scale": "0.1",
+          "score": "-1.9999999999999",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-19999999999999/10000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.29999999999999",
+          "method": "mean_in",
+          "center": "0.199999999999995",
+          "scale": "0.1",
+          "score": "0.99999999999995",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "19999999999999/20000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.29999999999999",
+          "method": "mean_out",
+          "center": "0.1",
+          "scale": "0.1",
+          "score": "1.9999999999999",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "19999999999999/10000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.29999999999999",
+          "method": "median_in",
+          "center": "0.199999999999995",
+          "scale": "0.1",
+          "score": "0.99999999999995",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "19999999999999/20000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.29999999999999",
+          "method": "median_out",
+          "center": "0.1",
+          "scale": "0.1",
+          "score": "1.9999999999999",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "19999999999999/10000000000000"
+        }
+      ]
+    },
+    {
+      "inputs": [
+        ".1",
+        ".30000000000001"
+      ],
+      "rows": [
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "mean_in",
+          "center": "0.200000000000005",
+          "scale": "0.1",
+          "score": "-1.00000000000005",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-20000000000001/20000000000000"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "mean_out",
+          "center": "0.30000000000001",
+          "scale": "0.1",
+          "score": "-2.0000000000001",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "-20000000000001/10000000000000"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "median_in",
+          "center": "0.200000000000005",
+          "scale": "0.1",
+          "score": "-1.00000000000005",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "-20000000000001/20000000000000"
+        },
+        {
+          "lab": "A",
+          "value": "0.1",
+          "method": "median_out",
+          "center": "0.30000000000001",
+          "scale": "0.1",
+          "score": "-2.0000000000001",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "-20000000000001/10000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.30000000000001",
+          "method": "mean_in",
+          "center": "0.200000000000005",
+          "scale": "0.1",
+          "score": "1.00000000000005",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "20000000000001/20000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.30000000000001",
+          "method": "mean_out",
+          "center": "0.1",
+          "scale": "0.1",
+          "score": "2.0000000000001",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "20000000000001/10000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.30000000000001",
+          "method": "median_in",
+          "center": "0.200000000000005",
+          "scale": "0.1",
+          "score": "1.00000000000005",
+          "threshold": "2",
+          "flag": "0",
+          "score_fraction": "20000000000001/20000000000000"
+        },
+        {
+          "lab": "B",
+          "value": "0.30000000000001",
+          "method": "median_out",
+          "center": "0.1",
+          "scale": "0.1",
+          "score": "2.0000000000001",
+          "threshold": "2",
+          "flag": "1",
+          "score_fraction": "20000000000001/10000000000000"
+        }
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "k": 0,
+      "threshold_in": 1.7530450811531626,
+      "threshold_out": 2.1913063514414537,
+      "flags_disagree": 0,
+      "comparisons": 100000,
+      "null_false_alarm": 0.05059,
+      "miss": null
+    },
+    {
+      "k": 1,
+      "threshold_in": 1.7530450811531626,
+      "threshold_out": 2.1913063514414537,
+      "flags_disagree": 0,
+      "comparisons": 100000,
+      "null_false_alarm": 0.0868125,
+      "miss": 0.3917
+    },
+    {
+      "k": 2,
+      "threshold_in": 1.7530450811531626,
+      "threshold_out": 2.1913063514414537,
+      "flags_disagree": 0,
+      "comparisons": 100000,
+      "null_false_alarm": 0.19993333333333332,
+      "miss": 0.611325
+    },
+    {
+      "k": 5,
+      "threshold_in": 1.7530450811531626,
+      "threshold_out": 2.1913063514414537,
+      "flags_disagree": 0,
+      "comparisons": 100000,
+      "null_false_alarm": null,
+      "miss": 0.94941
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "bobbin-backtrack/1",
+  "title": "布针入门",
+  "colors": [
+    "松绿",
+    "赭红",
+    "金棕",
+    "靛蓝"
+  ],
+  "pins": [
+    {
+      "name": "布针",
+      "start": 1,
+      "ops": "CTC"
+    }
+  ],
+  "checks": [
+    {
+      "step": 1,
+      "mode": "id",
+      "slot": 2
+    },
+    {
+      "step": 1,
+      "mode": "color",
+      "slot": 2
+    },
+    {
+      "step": 3,
+      "mode": "topColor",
+      "slot": 1
+    }
+  ],
+  "confirmed": 0,
+  "observations": [
+    {
+      "step": 3,
+      "mode": "id",
+      "slot": 1,
+      "value": "A"
+    },
+    {
+      "step": 3,
+      "mode": "id",
+      "slot": 2,
+      "value": "B"
+    },
+    {
+      "step": 3,
+      "mode": "id",
+      "slot": 3,
+      "value": "C"
+    },
+    {
+      "step": 3,
+      "mode": "id",
+      "slot": 4,
+      "value": "D"
+    }
+  ]
+}

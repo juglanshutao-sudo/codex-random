@@ -1,0 +1,5209 @@
+{
+  "summary": {
+    "cases": 127,
+    "controllable": 46,
+    "weak_only": 6,
+    "infeasible": 75,
+    "audited_replays": 127
+  },
+  "cases": [
+    {
+      "network": {
+        "name": "after",
+        "horizon": 7,
+        "controls": [
+          "Curtain"
+        ],
+        "links": [
+          {
+            "event": "Ready",
+            "start": "Z",
+            "min": 2,
+            "max": 6
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue",
+            "from": "Ready",
+            "to": "Curtain",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 40,
+      "game_work": 58,
+      "audited_replays": 5
+    },
+    {
+      "network": {
+        "name": "before",
+        "horizon": 7,
+        "controls": [
+          "Curtain"
+        ],
+        "links": [
+          {
+            "event": "Ready",
+            "start": "Z",
+            "min": 2,
+            "max": 6
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue",
+            "from": "Ready",
+            "to": "Curtain",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 40,
+      "game_work": 6,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "horizon",
+        "horizon": 3,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "Ready",
+            "start": "Z",
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "rules": [
+          {
+            "id": "after",
+            "from": "Ready",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "origin",
+        "horizon": 0,
+        "controls": [],
+        "links": [],
+        "rules": []
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 1,
+      "game_work": 3,
+      "audited_replays": 1
+    },
+    {
+      "network": {
+        "name": "same_tick",
+        "horizon": 7,
+        "controls": [
+          "Curtain"
+        ],
+        "links": [
+          {
+            "event": "Ready",
+            "start": "Z",
+            "min": 2,
+            "max": 6
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue",
+            "from": "Ready",
+            "to": "Curtain",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 40,
+      "game_work": 58,
+      "audited_replays": 5
+    },
+    {
+      "network": {
+        "name": "simultaneous",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "left",
+            "from": "L",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "right",
+            "from": "R",
+            "to": "B",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 38,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "two_stage",
+        "horizon": 7,
+        "controls": [
+          "Start",
+          "Curtain"
+        ],
+        "links": [
+          {
+            "event": "Ready",
+            "start": "Start",
+            "min": 1,
+            "max": 3
+          },
+          {
+            "event": "Sound",
+            "start": "Ready",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "Badge",
+            "start": "Z",
+            "min": 2,
+            "max": 3
+          }
+        ],
+        "rules": [
+          {
+            "id": "start_time",
+            "from": "Z",
+            "to": "Start",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "playback",
+            "from": "Sound",
+            "to": "Curtain",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "badge_first",
+            "from": "Badge",
+            "to": "Curtain",
+            "min": 0,
+            "max": 6
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 768,
+      "game_work": 135,
+      "audited_replays": 12
+    },
+    {
+      "network": {
+        "name": "seed331107_case0",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "R",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case1",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case2",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "L",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 21,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case3",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 36,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case4",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case5",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 15,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case6",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "R",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "R",
+            "to": "Z",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case7",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "B",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 16,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case8",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "L",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case9",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "R",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case10",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "B",
+            "min": -1,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "Z",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "B",
+            "to": "A",
+            "min": -2,
+            "max": -2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case11",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "Z",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case12",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "R",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 36,
+      "game_work": 22,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case13",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "L",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "B",
+            "to": "A",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case14",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case15",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "Z",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case16",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case17",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case18",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 39,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case19",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case20",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case21",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "A",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "R",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case22",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "A",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case23",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 21,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case24",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "R",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case25",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case26",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": -1,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 12,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case27",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "R",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 12,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case28",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 23,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case29",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 21,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case30",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "R",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case31",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case32",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": -2
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case33",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "R",
+            "min": -2,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 36,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case34",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 16,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case35",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "L",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case36",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "R",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case37",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case38",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -2,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case39",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "R",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "R",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "R",
+            "to": "L",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case40",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case41",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": -1
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "L",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case42",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "R",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case43",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -2,
+            "max": -2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case44",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 12,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case45",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "R",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case46",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case47",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case48",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "R",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 31,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case49",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "B",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "B",
+            "min": -2,
+            "max": -2
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "A",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case50",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": -2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "A",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "L",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case51",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "Z",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "B",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case52",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case53",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 12,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case54",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "B",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 36,
+      "game_work": 24,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case55",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": -2,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case56",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 19,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case57",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 5,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case58",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "B",
+            "min": -2,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case59",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": -2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -2,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case60",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "R",
+            "min": -2,
+            "max": -2
+          },
+          {
+            "id": "W1",
+            "from": "R",
+            "to": "B",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case61",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": -2,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "B",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case62",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 18,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case63",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case64",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "B",
+            "min": -2,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "B",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case65",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case66",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 32,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case67",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case68",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": -1,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "A",
+            "min": -1,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "B",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case69",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "A",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 33,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case70",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "B",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case71",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "L",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case72",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "R",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 3,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case73",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case74",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "B",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "B",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "B",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 23,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case75",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "L",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case76",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case77",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": -1,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case78",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 31,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case79",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "L",
+            "min": -2,
+            "max": -1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 21,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case80",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case81",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case82",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "B",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "Z",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 25,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case83",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "A",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 5,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case84",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "R",
+            "to": "B",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "R",
+            "to": "L",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case85",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case86",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "L",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case87",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "R",
+            "to": "L",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "R",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 36,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case88",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": -2,
+            "max": -2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case89",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": -1,
+            "max": -1
+          },
+          {
+            "id": "W2",
+            "from": "A",
+            "to": "L",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case90",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "R",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 12,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case91",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case92",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "B",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case93",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "R",
+            "to": "Z",
+            "min": 0,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 20,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case94",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "B",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case95",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case96",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "R",
+            "min": -2,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case97",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case98",
+        "horizon": 2,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 6,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case99",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "R",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case100",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": -2,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 21,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case101",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": 0,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 50,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case102",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "R",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "R",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "R",
+            "to": "L",
+            "min": -2,
+            "max": -2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case103",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "L",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case104",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": -2,
+            "max": 0
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case105",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "L",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "R",
+            "min": -1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 16,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case106",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "B",
+            "min": -2,
+            "max": 1
+          },
+          {
+            "id": "W2",
+            "from": "Z",
+            "to": "B",
+            "min": 0,
+            "max": 1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case107",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case108",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 40,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case109",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 14,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case110",
+        "horizon": 3,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "Z",
+            "min": -2,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 8,
+      "game_work": 17,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case111",
+        "horizon": 4,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "B",
+            "min": -2,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 100,
+      "game_work": 33,
+      "audited_replays": 4
+    },
+    {
+      "network": {
+        "name": "seed331107_case112",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "Z",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 16,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case113",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "L",
+            "min": 0,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case114",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "L",
+            "min": -1,
+            "max": 1
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case115",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "B",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "B",
+            "to": "L",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 5,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case116",
+        "horizon": 2,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "Z",
+            "to": "A",
+            "min": -1,
+            "max": -1
+          },
+          {
+            "id": "W1",
+            "from": "Z",
+            "to": "A",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "W2",
+            "from": "B",
+            "to": "L",
+            "min": -1,
+            "max": 2
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 18,
+      "game_work": 0,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case117",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "R",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "B",
+            "to": "R",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 64,
+      "game_work": 5,
+      "audited_replays": 0
+    },
+    {
+      "network": {
+        "name": "seed331107_case118",
+        "horizon": 4,
+        "controls": [
+          "A"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "A",
+            "to": "Z",
+            "min": -1,
+            "max": 0
+          }
+        ]
+      },
+      "weak": true,
+      "oracle_online": true,
+      "status": "CONTROLLABLE",
+      "schedules_checked": 10,
+      "game_work": 18,
+      "audited_replays": 2
+    },
+    {
+      "network": {
+        "name": "seed331107_case119",
+        "horizon": 3,
+        "controls": [
+          "A",
+          "B"
+        ],
+        "links": [
+          {
+            "event": "L",
+            "start": "A",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "W0",
+            "from": "L",
+            "to": "A",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "id": "W1",
+            "from": "A",
+            "to": "Z",
+            "min": -2,
+            "max": 2
+          },
+          {
+            "id": "W2",
+            "from": "L",
+            "to": "B",
+            "min": -1,
+            "max": -1
+          }
+        ]
+      },
+      "weak": false,
+      "oracle_online": false,
+      "status": "UNCONTROLLABLE",
+      "schedules_checked": 32,
+      "game_work": 0,
+      "audited_replays": 0
+    }
+  ]
+}

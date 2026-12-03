@@ -1,0 +1,27 @@
+SYMBOL FLOOR  /  符号依赖下限校样
+
+L  zlib / old  ·  amd64  ·  ../../evidence/v0/zlib.symbols  ·  old.refs.json
+R  zlib / next  ·  amd64  ·  ../../evidence/v0/zlib.symbols  ·  next.refs.json
+
+实景结果  /  Observed inputs
+
+[L] complete
+  zlib1g (>= 1:1.2.0)  ·  来源 symbols  ·  符号 1:1.2.0  ·  构建 —
+    old.so → libz.so.1 compressBound@ZLIB_1.2.0  zlib.symbols:22
+
+[R] complete
+  zlib1g (>= 1:1.2.13.dfsg)  ·  来源 symbols  ·  符号 1:1.2.13.dfsg  ·  构建 —
+    next.so → libz.so.1 crc32_combine_gen@ZLIB_1.2.12  zlib.symbols:27
+
+交叉回放  /  固定架构与构建输入，各换一个因素
+环境 / 快照 / 清单     已知包级下限     完整性
+L/L/L                zlib1g (>= 1:1.2.0)                  complete
+L/L/R                zlib1g (>= 1:1.2.13.dfsg)            complete
+L/R/L                zlib1g (>= 1:1.2.0)                  complete
+L/R/R                zlib1g (>= 1:1.2.13.dfsg)            complete
+
+逐因素变化  /  保持其余输入固定
+  manifest  L/L/L → L/L/R  zlib1g  symbol_floor 1:1.2.0 → 1:1.2.13.dfsg, known_floor 1:1.2.0 → 1:1.2.13.dfsg
+  manifest  L/R/L → L/R/R  zlib1g  symbol_floor 1:1.2.0 → 1:1.2.13.dfsg, known_floor 1:1.2.0 → 1:1.2.13.dfsg
+
+partial 表示尚有未决项，已知下限仅供核查。完整见证、包含链及各格错误可在 JSON 中查看。

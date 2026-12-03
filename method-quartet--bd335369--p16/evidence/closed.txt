@@ -1,0 +1,20 @@
+open-case(LoanCase, Visitor)   优先序 visitor > case
+
+候选  距离依声明顺序；排序键依参数优先序，数值越小越具体
+  embargo (LoanCase, Visitor)  [0, 0]  排序键 [0, 0]
+  check-key (Case, Visitor)  [1, 0]  排序键 [0, 1]
+  open (Case, Visitor)  [1, 0]  排序键 [0, 1]
+  log-opening (Case, Visitor)  [1, 0]  排序键 [0, 1]
+
+各组次序  after 已按执行方向排列
+  around  embargo
+  before  check-key
+  primary open
+  after   log-opening
+
+实际轨迹
+  1 enter  embargo
+  2 record embargo  "查验借展期限"
+  3 return embargo  "展柜封存"
+
+返回 "展柜封存"

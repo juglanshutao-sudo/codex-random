@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><link rel="icon" href="data:,"><title>支撑谱 · 单人舞谱工作台</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast"><div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 32 34" width="29" aria-hidden="true"><path fill="currentColor" d="M2 6 13 1v21l-11 6zM18 12l11-6v21l-11 6z"/></svg><strong>支撑谱</strong><span>Support Score</span></div>
+  <nav><button id="fileBtn">文件</button><button id="libraryBtn" class="library">短句谱库 <span aria-hidden="true">↗</span></button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+ <div><div class="meta" id="phraseMeta"></div><h1 id="title"></h1><p id="instructions"></p></div>
+ <button id="settingsBtn" class="outline">谱面设置 <span aria-hidden="true">⚙︎</span></button>
+</section>
+<div id="issues" class="issues" hidden role="alert"></div>
+<div class="workbench">
+<section class="card sheet"><div class="heading"><div><span class="kicker">MOVEMENT SCORE</span><h2>动作谱页</h2></div><button class="outline" id="addBtn">＋ 加符号</button></div>
+ <div class="sheetTools"><div class="pageNav"><button id="prevBar" aria-label="上一小节">‹</button><strong id="barText"></strong><button id="nextBar" aria-label="下一小节">›</button></div><span>由下向上读谱 ↑</span></div>
+ <div id="staff" aria-label="可编辑的四栏动作谱"></div>
+ <div class="scoreHint"><span class="swatch"></span>承重 <span class="swatch hollow"></span>姿态 <span class="holdLegend">○</span> 持重</div>
+ <div class="cardFoot">点击符号编辑拍长，或拖到另一栏。细框标出当前动作。<button id="undoBtn" hidden>撤销编辑</button></div>
+</section>
+<section class="card floorCard"><div class="heading"><div><span class="kicker">FLOOR STUDY</span><h2>足迹俯视</h2></div><button id="mirrorBtn" class="outline" aria-pressed="false">⇄ 左右互换</button></div>
+ <div id="floor" class="floor"></div>
+ <div class="reading"><div><span class="small muted">当前阶段</span><strong id="phase"></strong></div><div><span class="small muted">承重</span><strong id="weight"></strong></div></div>
+ <div class="transport"><div class="transportTop"><button id="play" class="play">▶ 播放</button><button class="skip" id="prev" aria-label="后退半拍">−½</button><button class="skip" id="next" aria-label="前进半拍">+½</button><output id="clock"></output></div><input id="seek" aria-label="播放拍位" type="range" min="0" step="1"><div class="rLabels"><span>起拍</span><span id="endLabel"></span></div>
+ <div class="practiceRow"><button id="rangeBtn" class="outline">片段排练</button><span id="rangeInfo">全曲播放</span><button id="rangeA" class="edge" hidden>到 A</button><button id="rangeB" class="edge" hidden>到 B</button></div></div>
+</section></div>
+<section class="tableCard"><div class="heading"><div><span class="kicker">BEAT LOG</span><h2>拍位核对表</h2></div><button class="outline" id="csvBtn">↓ 全曲 CSV</button></div>
+ <p class="tableHelp">点选拍位查看当时的接触、姿态和重量。每半拍及符号边界均有记录。</p><div class="tableWrap"><table><thead><tr><th>经过拍数</th><th>阶段</th><th>左脚</th><th>右脚</th><th>承重</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+<footer><span>支撑谱 · 单人舞谱工作台</span><span>固定朝向 / 中位 / 教学示意</span></footer>
+</main>
+<dialog id="modal"><div class="modalHead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog><div id="notice" role="status"></div>
+<script src="engine.js"></script><script src="repertoire.js"></script><script src="app.js"></script>
+</body></html>

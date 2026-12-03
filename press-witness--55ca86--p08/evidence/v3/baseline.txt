@@ -1,0 +1,25 @@
+control              exit=0  PASS (subset) | 1 page(s) | {'pass': 11} | control/handoff.txt
+  TIFF Amber    expected=[0, 255, 0, 128] observed=[0, 255, 0, 128]
+  TIFF Black    expected=[255, 255, 255, 255] observed=[255, 255, 255, 255]
+  TIFF Cyan     expected=[255, 255, 255, 255] observed=[255, 255, 255, 255]
+  TIFF Magenta  expected=[255, 255, 255, 255] observed=[255, 255, 255, 255]
+  TIFF Violet   expected=[255, 0, 0, 192] observed=[255, 0, 0, 192]
+  TIFF Yellow   expected=[255, 255, 255, 255] observed=[255, 255, 255, 255]
+missing-bleed        exit=1  HOLD | 1 page(s) | {'pass': 10, 'fail': 1} | missing-bleed/handoff.txt
+  held rules: ['box.bleed']
+unembedded           exit=1  HOLD | 1 page(s) | {'pass': 9, 'fail': 1, 'unknown': 1} | unembedded/handoff.txt
+  held rules: ['font.program']
+case-split           exit=1  HOLD | 1 page(s) | {'pass': 9, 'fail': 2} | case-split/handoff.txt
+  held rules: ['ink.declared', 'ink.rendered']
+rotate-userunit      exit=0  PASS (subset) | 1 page(s) | {'pass': 11} | rotate-userunit/handoff.txt
+openprinting         exit=1  HOLD | 1 page(s) | {'fail': 4, 'pass': 10} | openprinting/handoff.txt
+no-render            exit=1  REVIEW | 1 page(s) | {'pass': 10, 'unknown': 1} | no-render/handoff.txt
+no-gs                exit=1  REVIEW | 1 page(s) | {'pass': 10, 'unknown': 1} | no-gs/handoff.txt
+no-parser            exit=3  Required object-inspection dependency unavailable: No module named 'pikepdf'. Install requirements.txt or Debian python3-pikepdf.
+selected-page        exit=1  REVIEW | 2 page(s) | {'pass': 18, 'unknown': 1} | selected-page/handoff.txt
+locked               exit=2  Input/output error: PDF structure unreadable, encrypted, or password required; page and color evidence unavailable: locked.pdf: invalid password
+absent               exit=2  Input/output error: [Errno 2] No such file or directory: 'absent.pdf'
+broken               exit=2  Input/output error: PDF structure unreadable, encrypted, or password required; page and color evidence unavailable: broken.pdf: can't find startxref
+bad-page             exit=2  Input/output error: --pages includes page outside 1..1
+control              exit=2  Input/output error: --out must point to a new directory
+All object, plate-pixel, actual-sample and error-path assertions passed.

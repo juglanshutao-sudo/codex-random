@@ -1,0 +1,6 @@
+drift = 80/81; release A3 = 81/80; repaired return = 1; all 60 vertical intervals exact
+paths.choir: enumerated 21 inconsistent cycles; lengths [3, 4, 5, 6]; shortest = 3
+tie.choir: enumerated 10 inconsistent cycles; lengths [3, 4, 5]; shortest = 3
+double-edge.choir: enumerated 5 inconsistent cycles; lengths [2, 3, 4]; shortest = 2
+single chord, separate anchors, missing anchor, unknown event, invalid ratio, octave/voice ties, self-loop, source-order stop: OK
+CLI status codes, score save/reopen, conflict no output, overwrite refusal, all seven regenerated files byte-identical: OK

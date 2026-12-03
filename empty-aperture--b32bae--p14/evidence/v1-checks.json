@@ -1,0 +1,132 @@
+{
+  "album": {
+    "rate": 48000,
+    "channels": 2,
+    "frames": 1748571,
+    "rest_confirmed_seconds": 1.46,
+    "movements": [
+      {
+        "title": "一口气的五度",
+        "frames": 548571,
+        "seconds": 11.4285625,
+        "rms_dbfs": [
+          -20.803,
+          -21.362
+        ],
+        "peak_dbfs": [
+          -2.847,
+          -2.751
+        ]
+      },
+      {
+        "title": "把圆折三次",
+        "frames": 480000,
+        "seconds": 10.0,
+        "rms_dbfs": [
+          -24.715,
+          -25.419
+        ],
+        "peak_dbfs": [
+          -5.886,
+          -5.852
+        ]
+      },
+      {
+        "title": "留一个空孔",
+        "frames": 720000,
+        "seconds": 15.0,
+        "rms_dbfs": [
+          -22.111,
+          -22.296
+        ],
+        "peak_dbfs": [
+          -1.5,
+          -1.615
+        ]
+      }
+    ],
+    "sha256": "a281ab93c848b7419c8d8d4a738aef39ed3365e5803b682b9a81acd492a0c6fe"
+  },
+  "listening": {
+    "fold": {
+      "clip": "A",
+      "first_repeat_ticks": 90,
+      "first_repeat_ms": 12.5,
+      "strongest_fft_hz": 560,
+      "relative_error_12_5ms": 0.0,
+      "relative_error_100ms": 0.0,
+      "rms_dbfs": -18.000579217462622
+    },
+    "home": {
+      "clip": "B",
+      "first_repeat_ticks": 30,
+      "first_repeat_ms": 4.166666666666667,
+      "strongest_fft_hz": 240,
+      "relative_error_12_5ms": 0.0,
+      "relative_error_100ms": 0.0,
+      "rms_dbfs": -18.00062204972052
+    },
+    "fifth": {
+      "clip": "C",
+      "first_repeat_ticks": 20,
+      "first_repeat_ms": 2.7777777777777777,
+      "strongest_fft_hz": 360,
+      "relative_error_12_5ms": 1.519111544823216,
+      "relative_error_100ms": 0.0,
+      "rms_dbfs": -18.00028823448401
+    },
+    "slip": {
+      "clip": "D",
+      "first_repeat_ticks": 720,
+      "first_repeat_ms": 100.0,
+      "strongest_fft_hz": 560,
+      "relative_error_12_5ms": 0.24970224302859526,
+      "relative_error_100ms": 0.0,
+      "rms_dbfs": -18.000579217462622
+    }
+  },
+  "motor": {
+    "seconds": 4,
+    "max_phase_error_turns": 1.4210854715202004e-13,
+    "final_turns": 50.218749999999964
+  },
+  "aliasing": {
+    "width_ticks": 1,
+    "rps": 23.317,
+    "reference_oversampling": 32,
+    "direct_rms_error": 0.01111053350402249,
+    "production_rms_error": 3.888725392827723e-05,
+    "improvement_db": 49.118552746925566
+  },
+  "recovery": {
+    "rejected": [
+      "bass 出现重合孔或交叠孔",
+      "bass 同轨气门重叠或超出乐段",
+      "home 同轨气门重叠或超出乐段",
+      "乐段间转速必须连续",
+      "width 应在 1 至 180 之间",
+      "move group 应在 0 至 11 之间"
+    ],
+    "reopened_files_sha256": {
+      "valves.svg": "9347857c57e1552fc093e17cc6acff60934c640948d1a86192cefe8fcf055f89",
+      "key.tsv": "d30643886dfb34126cf254165bd244c0dc1c94a6a0d677f0603f6da8ecb3d3e3",
+      "listener.tsv": "891891edd900260e2491e2b05c4605adb16c4275d5013b9873cc465fd4d4edf0",
+      "triptych.wav": "a281ab93c848b7419c8d8d4a738aef39ed3365e5803b682b9a81acd492a0c6fe",
+      "blind.wav": "688be549f2ee6022adf09ee3ee8bda3167d9e82ebcf526cca1aa14e896e2c424",
+      "score.json": "4fa722dc52bcd1080a94019f8b1834f19e369854cee5a316c5c6e3c1efbe1ff4",
+      "cues.tsv": "3af4b6054a4d0a3914b5993071053421cf535995434b7d49a304578f7fd9b589",
+      "disc.svg": "60ac3a806221bda96dd59ce935303ed8b98f4b9c47e4f2fabbcf101ed641b17b"
+    },
+    "engraved_apertures": 198,
+    "failed_build_left_no_output": true,
+    "listener_notes_preserved": true,
+    "edited_edition": {
+      "ring": "home",
+      "holes": 24,
+      "period_ticks": 90,
+      "strongest_hz": 560,
+      "first_gate_beats": 0.85,
+      "alternate_album_sha256": "fad8a835d510ce36d119e312a19ef427d903ac85d1132c2c852a5007c33a18a8"
+    }
+  }
+}

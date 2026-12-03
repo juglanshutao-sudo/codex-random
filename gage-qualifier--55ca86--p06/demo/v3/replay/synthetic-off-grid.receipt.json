@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "source": "SYNTHETIC-after.geojson",
+  "sha256": "17c0621fb55caf827f101bb92af8432fc50d5995610f43e4a9625b9330408806",
+  "zone": "America/New_York",
+  "start": "2024-11-03T04:00:00Z",
+  "end_exclusive": "2024-11-03T09:00:01Z",
+  "cadence_minutes": 15,
+  "phase_minutes": 0,
+  "anchor_utc": null,
+  "expected_series": [],
+  "approval": null,
+  "qualifiers": [],
+  "schedule_evidence": null,
+  "report": "off-grid",
+  "data_rows": 1,
+  "source_query": {
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00065&time=2024-11-03T04%3A00%3A00Z%2F2024-11-03T09%3A00%3A00Z&limit=30",
+    "evidence": "declared synthetic test window",
+    "start": "2024-11-03T04:00:00+00:00",
+    "end_exclusive": "2024-11-03T09:00:00.000001+00:00",
+    "filters": {
+      "monitoring_location_id": [
+        "USGS-01646500"
+      ],
+      "parameter_code": [
+        "00065"
+      ]
+    }
+  },
+  "scope_basis": "source query intersected with declared window",
+  "csv_sha256": "1930f404ad05d8241064a58cd844b29d1043c39d4dd6468289a1df80b03b12f5"
+}

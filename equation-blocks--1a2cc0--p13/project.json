@@ -1,0 +1,12 @@
+{
+  "title": "方程分块 · Equation Blocks",
+  "project_id": "20261202-1a2cc08d37-P13",
+  "batch_id": "20261202-1a2cc08d37",
+  "category": "G",
+  "core_mechanism": "命名关联表或 Matrix Market 稀疏矩阵精确装配、交替图 Dulmage–Mendelsohn 粗细分解、局部 Hall 缺陷与命名块依赖证书。",
+  "version": "V3",
+  "status": "V3 已通过独立终验",
+  "run": "python -B run.py examples/cooling-loop.json",
+  "demo": "evidence/demo.txt",
+  "review": "reviews/acceptance.md"
+}

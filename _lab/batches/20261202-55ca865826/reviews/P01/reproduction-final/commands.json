@@ -1,0 +1,306 @@
+{
+  "cwd": "/tmp/reproduction-v3-g1ujgiv7/P01/limit-stair--55ca86--p01",
+  "work": "/tmp/reproduction-v3-g1ujgiv7/out-P01",
+  "log": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/lab-batch/_lab/batches/20261202-55ca865826/reviews/P01/reproduction/challenge.py",
+        "/tmp/reproduction-v3-g1ujgiv7/P01/limit-stair--55ca86--p01"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"cli_report\": {\n    \"n\": 100,\n    \"nondetects\": 99,\n    \"p\": 0.1,\n    \"floor\": 0.0,\n    \"rkm\": {\n      \"point\": 0.37,\n      \"point_status\": \"estimated\",\n      \"point_bounds\": [\n        0.37,\n        0.37\n      ],\n      \"tail_mass\": 0.0,\n      \"tail_cap\": 0.37,\n      \"ci95\": [\n        0.0,\n        2.0\n      ],\n      \"ci_sources\": [\n        \"completion_floor\",\n        \"strict_reporting_limit\"\n      ],\n      \"ci_type\": \"lower_open\",\n      \"population_interval\": {\n        \"method\": \"equal_tail_binomial_rank_completion\",\n        \"level\": 0.95,\n        \"ci95\": [\n          0.0,\n          2.0\n        ],\n        \"upper_closed\": false,\n        \"ci_sources\": [\n          \"completion_floor\",\n          \"strict_reporting_limit\"\n        ],\n        \"ci_type\": \"lower_open\",\n        \"ranks\": [\n          5,\n          17\n        ],\n        \"complete_sample_coverage_lower_bound\": 0.9556901071912229,\n        \"lower_exceeds_floor\": false\n      },\n      \"effective_information\": {\n        \"n\": 100,\n        \"detected_total\": 1,\n        \"residual_unlocated_mass\": 0.0,\n        \"point_probability_range\": {\n          \"lower_exclusive\": 0.0,\n          \"upper_exclusive\": 1.0\n        },\n        \"at_point\": {\n  ",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/analyze.py",
+        "demo/atrazine-june.csv",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P01/june"
+      ],
+      "rc": 0,
+      "stdout": "{\"n\": 24, \"nondetects\": 9, \"p\": 0.1, \"floor\": 0.0, \"rkm\": {\"point\": null, \"point_status\": \"bounded\", \"point_bounds\": [0.0, 0.01], \"tail_mass\": 0.375, \"tail_cap\": 0.01, \"ci95\": [0.0, 0.01], \"ci_sources\": [\"no_lower_rank\", \"strict_reporting_limit\"], \"ci_type\": \"lower_open\", \"population_interval\": {\"method\": \"equal_tail_binomial_rank_completion\", \"level\": 0.95, \"ci95\": [0.0, 0.01], \"upper_closed\": false, \"ci_sources\": [\"no_lower_rank\", \"strict_reporting_limit\"], \"ci_type\": \"lower_open\", \"ranks\": [0, 7], \"complete_sample_coverage_lower_bound\": 0.9925438530617369, \"lower_exceeds_floor\": false}, \"effective_information\": {\"n\": 24, \"detected_total\": 15, \"residual_unlocated_mass\": 0.375, \"point_probability_range\": {\"lower_exclusive\": 0.375, \"upper_exclusive\": 1.0}, \"at_point\": null}, \"greenwood_diagnostic\": {\"method\": \"V1_Greenwood_plugin_diagnostic\", \"coverage_guarantee\": false, \"interval\": [0.0, 0.01], \"v1_sources\": [\"physical_floor\", \"unresolved_tail_cap\"], \"v1_type\": \"lower_open\", \"zero_width\": false}}, \"sample_completion\": {\"rank\": 3, \"bounds\": [0.0, 0.01], \"upper_attained\": false}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/analyze.py",
+        "evidence/v3/study/paired_sample.csv",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P01/paired",
+        "--independent-low-limit",
+        ".25"
+      ],
+      "rc": 0,
+      "stdout": "{\"n\": 100, \"nondetects\": 31, \"p\": 0.1, \"floor\": 0.0, \"rkm\": {\"point\": 0.4786287574555844, \"point_status\": \"estimated\", \"point_bounds\": [0.4786287574555844, 0.4786287574555844], \"tail_mass\": 0.0432, \"tail_cap\": 0.25, \"ci95\": [0.0, 0.8668445786885528], \"ci_sources\": [\"completion_floor\", \"detected_order_statistic\"], \"ci_type\": \"lower_open\", \"population_interval\": {\"method\": \"equal_tail_binomial_rank_completion\", \"level\": 0.95, \"ci95\": [0.0, 0.8668445786885528], \"upper_closed\": true, \"ci_sources\": [\"completion_floor\", \"detected_order_statistic\"], \"ci_type\": \"lower_open\", \"ranks\": [5, 17], \"complete_sample_coverage_lower_bound\": 0.9556901071912229, \"lower_exceeds_floor\": false}, \"effective_information\": {\"n\": 100, \"detected_total\": 69, \"residual_unlocated_mass\": 0.0432, \"point_probability_range\": {\"lower_exclusive\": 0.0432, \"upper_exclusive\": 1.0}, \"at_point\": {\"value\": 0.4786287574555844, \"risk\": 5, \"detections\": 1, \"nondetections\": 0, \"exhausted\": false}}, \"greenwood_diagnostic\": {\"method\": \"V1_Greenwood_plugin_diagnostic\", \"coverage_guarantee\": false, \"interval\": [0.0, 0.5738741163175244], \"v1_sources\": [\"physical_floor\", \"band\"], \"v1_type\": \"lower_open\", \"zero_width\": false}}, \"samp",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/check.py"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_all_undetected_and_small_sample_extremes (__main__.Controls.test_all_undetected_and_small_sample_extremes) ... ok\ntest_finite_sample_sharp_bounds (__main__.Controls.test_finite_sample_sharp_bounds) ... ok\ntest_first_miss_replays_from_seed (__main__.Controls.test_first_miss_replays_from_seed) ... ok\ntest_no_censoring_exact_empirical_inverse (__main__.Controls.test_no_censoring_exact_empirical_inverse) ... ok\ntest_published_june_sample (__main__.Controls.test_published_june_sample) ... ok\ntest_report_bounds_with_nonzero_floor (__main__.Controls.test_report_bounds_with_nonzero_floor) ... ok\ntest_threshold_and_schema_validation (__main__.Controls.test_threshold_and_schema_validation) ... ok\ntest_ties_risk_and_probability_mass (__main__.Controls.test_ties_risk_and_probability_mass) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.025s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/rank_controls.py"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_analytic_binomial_events (__main__.RankControls.test_analytic_binomial_events) ... ok\ntest_compatible_order_enclosure (__main__.RankControls.test_compatible_order_enclosure) ... ok\ntest_minimal_counterexample (__main__.RankControls.test_minimal_counterexample) ... ok\ntest_tied_upper_closed_if_attainable (__main__.RankControls.test_tied_upper_closed_if_attainable) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.015s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/width_controls.py"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "test_no_arm_is_a_refusal (__main__.WidthControls.test_no_arm_is_a_refusal) ... ok\ntest_one_member_is_whole_support (__main__.WidthControls.test_one_member_is_whole_support) ... ok\ntest_strict_upper_boundary_excluded (__main__.WidthControls.test_strict_upper_boundary_excluded) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/audit_study.py"
+      ],
+      "rc": 0,
+      "stdout": "PASS: 54 method cells, 108000 unique replicate results; coverage, availability, errors and paired MCSE reconstructed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/review_scenarios.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P01/v2"
+      ],
+      "rc": 0,
+      "stdout": "scenario,detections_bin,reps,v1_covered,v1_zero_width,rank_covered,rank_two_sided,rank_mean_width\nsingle_low_uniform,all,2000,0,2000,2000,0,10.0\nsingle_low_atom,all,2000,203,203,2000,0,10.0\nrare_low_random,all,10000,4209,3671,10000,0,2.0\nrare_low_random,1,3671,0,3671,3671,0,2.0\nrare_low_random,0,3674,3674,0,3674,0,2.0\nrare_low_random,3,611,155,0,611,0,2.0\nrare_low_random,2,1876,316,0,1876,0,2.0\nrare_low_random,4,130,44,0,130,0,2.0\nrare_low_random,5,38,20,0,38,0,2.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/width_study.py",
+        "evidence/study/settings.json",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P01/v3"
+      ],
+      "rc": 0,
+      "stdout": "{\"cells\": [{\"n\": 100, \"mean_paired_width_change\": -0.30908684877609494, \"joint_issue_cover\": 0.975}, {\"n\": 300, \"mean_paired_width_change\": -0.4883380070786716, \"joint_issue_cover\": 0.959}], \"criteria_on_ran_cells\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/width_audit.py",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P01/v3"
+      ],
+      "rc": 0,
+      "stdout": "PASS: 152000 raw rows, 76 method cells; refusals, strict-boundary coverage, finite widths and paired effects independently rebuilt\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "src/study.py",
+        "--out",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P01/legacy"
+      ],
+      "rc": 0,
+      "stdout": "{\"cells\": [{\"n\": 30, \"rkm\": 0.9785, \"half\": 0.9995, \"meets_floor\": true, \"closer_to_nominal\": true}, {\"n\": 100, \"rkm\": 0.951, \"half\": 0.5395, \"meets_floor\": true, \"closer_to_nominal\": true}, {\"n\": 300, \"rkm\": 0.952, \"half\": 0.0905, \"meets_floor\": true, \"closer_to_nominal\": true}], \"joint_hypothesis_survives\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/p01-R/root/usr/lib/R/bin/exec/R",
+        "--no-echo",
+        "--no-save",
+        "--no-restore",
+        "--file=tests/r_reference.R",
+        "--args",
+        "."
+      ],
+      "rc": 0,
+      "stdout": "R version 4.5.0 (2025-04-11) ; survival 3.8.3 \ndemo/atrazine-june.csv : 8 steps, 8 interior bands, 6 generalized inverses agree\nevidence/study/first_sample.csv : 23 steps, 22 interior bands, 6 generalized inverses agree\ndemo/tied.csv : 2 steps, 2 interior bands, 6 generalized inverses agree\nPASS: 33 steps; 32 interior bands; 18 quantiles\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/p01-R/root/usr/lib/R/bin/exec/R",
+        "--no-echo",
+        "--no-save",
+        "--no-restore",
+        "--file=tests/r_rank_reference.R",
+        "--args",
+        "."
+      ],
+      "rc": 0,
+      "stdout": "R version 4.5.0 (2025-04-11) ; PASS: 15 population intervals (ranks, bounds, openness, binomial mass)\n",
+      "stderr": ""
+    }
+  ],
+  "comparisons": [
+    {
+      "frozen": "demo/v2/groundwater/staircase.png",
+      "rerun": "june/staircase.png",
+      "frozen_sha256": "658a78bf96d08c9950dd361b027309c1d8f16f3a1ad740f313fc2c5304cd6667",
+      "rerun_sha256": "658a78bf96d08c9950dd361b027309c1d8f16f3a1ad740f313fc2c5304cd6667",
+      "match": true
+    },
+    {
+      "frozen": "demo/v2/groundwater/steps.csv",
+      "rerun": "june/steps.csv",
+      "frozen_sha256": "277f7a0fe913061ffcdc1a3b6fcf0acf1df99d1f584d3a59fc8509a95c62dfac",
+      "rerun_sha256": "277f7a0fe913061ffcdc1a3b6fcf0acf1df99d1f584d3a59fc8509a95c62dfac",
+      "match": true
+    },
+    {
+      "frozen": "demo/v2/groundwater/report.json",
+      "rerun": "june/report.json",
+      "frozen_sha256": "2abc12af0046260e1005aefebaffcd2f0d8ebd78e9637b5fc90cd311d13b724a",
+      "rerun_sha256": "2abc12af0046260e1005aefebaffcd2f0d8ebd78e9637b5fc90cd311d13b724a",
+      "match": true
+    },
+    {
+      "frozen": "demo/v3/paired_sample/staircase.png",
+      "rerun": "paired/staircase.png",
+      "frozen_sha256": "667ee6b116aeeb727fe343818dc47c517fde8725ade882bcd262969fbd1b0828",
+      "rerun_sha256": "667ee6b116aeeb727fe343818dc47c517fde8725ade882bcd262969fbd1b0828",
+      "match": true
+    },
+    {
+      "frozen": "demo/v3/paired_sample/steps.csv",
+      "rerun": "paired/steps.csv",
+      "frozen_sha256": "759dfd5f02efa0afb3a8c32f03fa9165b54fd123271e1894ab43b3b22f1241f8",
+      "rerun_sha256": "759dfd5f02efa0afb3a8c32f03fa9165b54fd123271e1894ab43b3b22f1241f8",
+      "match": true
+    },
+    {
+      "frozen": "demo/v3/paired_sample/report.json",
+      "rerun": "paired/report.json",
+      "frozen_sha256": "cad9c051672942fd838d538f89be9456c06e30ab51ced009497112501f919a8f",
+      "rerun_sha256": "cad9c051672942fd838d538f89be9456c06e30ab51ced009497112501f919a8f",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v2/regression_rows.csv.gz",
+      "rerun": "v2/regression_rows.csv.gz",
+      "frozen_sha256": "f9895abff85113f3204103222256d7e043f28d03e2cbf764b2698009a80a7aa4",
+      "rerun_sha256": "f9895abff85113f3204103222256d7e043f28d03e2cbf764b2698009a80a7aa4",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v2/regression_summary.csv",
+      "rerun": "v2/regression_summary.csv",
+      "frozen_sha256": "39fac4f98e8f5775008097e11cad74f07f4e9f2ac1f257f19d93791618521786",
+      "rerun_sha256": "39fac4f98e8f5775008097e11cad74f07f4e9f2ac1f257f19d93791618521786",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/study/paired_sample.csv",
+      "rerun": "v3/paired_sample.csv",
+      "frozen_sha256": "0bbf5ea47f330fbf0ded180ec2d41613a327b33890cfc14e7df8e3db69a49daa",
+      "rerun_sha256": "0bbf5ea47f330fbf0ded180ec2d41613a327b33890cfc14e7df8e3db69a49daa",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/study/design.json",
+      "rerun": "v3/design.json",
+      "frozen_sha256": "89473a50569a986459a8bf5fc99f8f3b22c9df61517e405ccca7a0296ae2aec2",
+      "rerun_sha256": "89473a50569a986459a8bf5fc99f8f3b22c9df61517e405ccca7a0296ae2aec2",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/study/outcome.json",
+      "rerun": "v3/outcome.json",
+      "frozen_sha256": "4a10e2355919c3df71cfe7cbc3853ef9c4d47254959348925221887c97fb0d7f",
+      "rerun_sha256": "4a10e2355919c3df71cfe7cbc3853ef9c4d47254959348925221887c97fb0d7f",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/study/width_summary.csv",
+      "rerun": "v3/width_summary.csv",
+      "frozen_sha256": "de8f01f2d7d038cc4b5eafa5759c8ac3927b44d94a02677f22d8830d1325ea7a",
+      "rerun_sha256": "de8f01f2d7d038cc4b5eafa5759c8ac3927b44d94a02677f22d8830d1325ea7a",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/study/width_paired.csv",
+      "rerun": "v3/width_paired.csv",
+      "frozen_sha256": "bc37f51c4578f49743b51e5af74035e66f6c174b185c6fba73723f384c7a2a51",
+      "rerun_sha256": "bc37f51c4578f49743b51e5af74035e66f6c174b185c6fba73723f384c7a2a51",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/study/width_replicates.csv.gz",
+      "rerun": "v3/width_replicates.csv.gz",
+      "frozen_sha256": "d0b6b8a7c5a4b5e5e613a5bae4f5cc6427711c071b5a90185bfee5f0628ff696",
+      "rerun_sha256": "d0b6b8a7c5a4b5e5e613a5bae4f5cc6427711c071b5a90185bfee5f0628ff696",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/summary.csv",
+      "rerun": "legacy/summary.csv",
+      "frozen_sha256": "c5ae41a83ae38a9071c442799057a57ea92ea1d7b8b9ab66f0702508b19c6f37",
+      "rerun_sha256": "c5ae41a83ae38a9071c442799057a57ea92ea1d7b8b9ab66f0702508b19c6f37",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/paired.csv",
+      "rerun": "legacy/paired.csv",
+      "frozen_sha256": "cd45ab46a1c215edd223af61cf0350d3ed222880222b8cb4dc9a52f7db17d23a",
+      "rerun_sha256": "cd45ab46a1c215edd223af61cf0350d3ed222880222b8cb4dc9a52f7db17d23a",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/hypothesis.json",
+      "rerun": "legacy/hypothesis.json",
+      "frozen_sha256": "654ccb16c1bc00f4b00d9f6e6554c8c8963df8bbd75fdd6242d5ff0da3434b45",
+      "rerun_sha256": "654ccb16c1bc00f4b00d9f6e6554c8c8963df8bbd75fdd6242d5ff0da3434b45",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/settings.json",
+      "rerun": "legacy/settings.json",
+      "frozen_sha256": "b111a18a5bd1b66151ce574ca8cf39e996209541fd08d03c4968f7a75d154a8d",
+      "rerun_sha256": "b111a18a5bd1b66151ce574ca8cf39e996209541fd08d03c4968f7a75d154a8d",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/first_miss.json",
+      "rerun": "legacy/first_miss.json",
+      "frozen_sha256": "48cb1e9446b35081430b6af66b9109902dc8912f0ce3cdd0cfe929b3e7074ece",
+      "rerun_sha256": "48cb1e9446b35081430b6af66b9109902dc8912f0ce3cdd0cfe929b3e7074ece",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/replicates.csv.gz",
+      "rerun": "legacy/replicates.csv.gz",
+      "frozen_sha256": "687bcc4c4421975ecbac2d826e859273c5ff56b48b051a08b28478118e86079e",
+      "rerun_sha256": "687bcc4c4421975ecbac2d826e859273c5ff56b48b051a08b28478118e86079e",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/first_sample.csv",
+      "rerun": "legacy/first_sample.csv",
+      "frozen_sha256": "cbb801dcad62cbdb23b4f1622f5465d0e329393e2a1daf31e3a186237f9f45c2",
+      "rerun_sha256": "cbb801dcad62cbdb23b4f1622f5465d0e329393e2a1daf31e3a186237f9f45c2",
+      "match": true
+    },
+    {
+      "frozen": "evidence/study/first_miss.csv",
+      "rerun": "legacy/first_miss.csv",
+      "frozen_sha256": "8006e70a534646039f064d053e2bf6947d2a61ab196b3a21fbe752c07f05d0f4",
+      "rerun_sha256": "8006e70a534646039f064d053e2bf6947d2a61ab196b3a21fbe752c07f05d0f4",
+      "match": true
+    }
+  ]
+}

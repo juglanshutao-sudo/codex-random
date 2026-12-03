@@ -1,0 +1,21 @@
+first_profile	next_profile	param	dbar	change	old_delta	new_delta	old_first	new_first	old_next	new_next
+0	0	TEMP	1.0	unchanged			outside_range	outside_range	outside_range	outside_range
+0	0	TEMP	10.0	unchanged	0.3333995796201634	0.3333995796201634	linear	linear	exact	exact
+0	0	TEMP	100.0	unchanged	0.1988550318722062	0.1988550318722062	linear	linear	linear	linear
+0	0	TEMP	500.0	withheld	0.4261714636561429		linear	gap_too_wide	linear	gap_too_wide
+0	0	TEMP	2000.0	reason_changed			outside_range	outside_range	linear	gap_too_wide
+0	0	PSAL	1.0	unchanged			outside_range	outside_range	outside_range	outside_range
+0	0	PSAL	10.0	unchanged	-0.013800048065604642	-0.013800048065604642	linear	linear	exact	exact
+0	0	PSAL	100.0	unchanged	0.12600019836099818	0.12600019836099818	linear	linear	linear	linear
+0	0	PSAL	500.0	withheld	0.056088178905930874		linear	gap_too_wide	linear	gap_too_wide
+0	0	PSAL	2000.0	reason_changed			outside_range	outside_range	linear	gap_too_wide
+1	1	TEMP	1.0	unchanged			qc_rejected	qc_rejected	qc_rejected	qc_rejected
+1	1	TEMP	10.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	TEMP	100.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	TEMP	500.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	TEMP	2000.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	PSAL	1.0	unchanged			qc_rejected	qc_rejected	qc_rejected	qc_rejected
+1	1	PSAL	10.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	PSAL	100.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	PSAL	500.0	unchanged			outside_range	outside_range	outside_range	outside_range
+1	1	PSAL	2000.0	unchanged			outside_range	outside_range	outside_range	outside_range

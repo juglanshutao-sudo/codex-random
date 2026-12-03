@@ -1,0 +1,20 @@
+{
+  "initial_status": "UNCONTROLLABLE",
+  "sufficient_rule_ids": [
+    "cue"
+  ],
+  "tests": [
+    {
+      "without": "cue",
+      "retained_at_test": [],
+      "status": "CONTROLLABLE"
+    }
+  ],
+  "inclusion_minimal": true,
+  "fixed_background": [
+    "horizon",
+    "all_activations",
+    "all_required_events",
+    "observation_order"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "manifest_sha256": "977ac409f34e104c0a27b0fa29dac9e82791fa601676bffb1ded3df772ab8823",
+  "saturation_adu": 60000,
+  "frames": [
+    {
+      "group": "bias",
+      "path": "bias-1.fits",
+      "sha256": "aa61aa342c9f729919c1ef63770006bcffbf8270b299891a2f6a01eda0d0aac6",
+      "exposure_s": 0,
+      "unusable_raw": 1
+    },
+    {
+      "group": "bias",
+      "path": "bias-2.fits",
+      "sha256": "94a61fcea2b3668fc3ff204f190880b6db9f3d708cee8104e5546f4e3163fd0c",
+      "exposure_s": 0,
+      "unusable_raw": 1
+    },
+    {
+      "group": "bias",
+      "path": "bias-3.fits",
+      "sha256": "fa0662aaa0a938733f2c43790572ac4f70f22d69b697b7bb1e2ca8997f740317",
+      "exposure_s": 0,
+      "unusable_raw": 1
+    },
+    {
+      "group": "dark",
+      "path": "dark-1.fits",
+      "sha256": "5faca08c91e7d3e48b498f750dd90e10cca6f3d69b649bf4921185d307f87a15",
+      "exposure_s": 10,
+      "unusable_raw": 0
+    },
+    {
+      "group": "dark",
+      "path": "dark-2.fits",
+      "sha256": "c3459a58336e7c58ed1bc2001aa3911d6934297d774318222f89d599252e405e",
+      "exposure_s": 20,
+      "unusable_raw": 0
+    },
+    {
+      "group": "dark",
+      "path": "dark-3.fits",
+      "sha256": "8de746557b93044ab1b670f8b3a52ba57df6c9c3645cba06f7f17c62c2ef9dc4",
+      "exposure_s": 35,
+      "unusable_raw": 0
+    },
+    {
+      "group": "flat",
+      "path": "flat-1.fits",
+      "sha256": "42f494ac49da2c9d9fb25ab4853c407c32d917eb301638887654b135ba4e163a",
+      "exposure_s": 2,
+      "unusable_raw": 1,
+      "normalization_adu": 1500.0,
+      "usable_for_normalization": 764
+    },
+    {
+      "group": "flat",
+      "path": "flat-2.fits",
+      "sha256": "4dbc22538ae06edb9d8468a2b6099c483d0373b9049354b89e04d72f3dcaa283",
+      "exposure_s": 4,
+      "unusable_raw": 1,
+      "normalization_adu": 870.0,
+      "usable_for_normalization": 764
+    },
+    {
+      "group": "flat",
+      "path": "flat-3.fits",
+      "sha256": "08346ae94cb6d2624db0b19facb877217943847f08863ba9f89fe86ec2e4f4dd",
+      "exposure_s": 7,
+      "unusable_raw": 1,
+      "normalization_adu": 2300.0,
+      "usable_for_normalization": 764
+    },
+    {
+      "group": "science",
+      "path": "science-1.fits",
+      "sha256": "74aea4491a9f48ff35406bf9297d3ad7246629df273fa824157a9623a49c804d",
+      "exposure_s": 20,
+      "unusable_raw": 2,
+      "raw_probe_adu": 564.8880952380953
+    },
+    {
+      "group": "science",
+      "path": "science-2.fits",
+      "sha256": "106ef92116e3cbfdcc4f94ccb11e69dd7baaa7454c988d5266cbe31605da20ac",
+      "exposure_s": 40,
+      "unusable_raw": 2,
+      "raw_probe_adu": 1039.2761904761905
+    }
+  ],
+  "products": [
+    {
+      "source": "science-1.fits",
+      "prefix": "science-001",
+      "valid": 762,
+      "invalid": 6,
+      "probe": {
+        "bias_adu": 90.5,
+        "dark_adu": 35.75,
+        "flat": 1.0476190476190477,
+        "calibrated_adu": 418.7,
+        "raw_adu": 564.8880952380953
+      },
+      "probe_mask": 0
+    },
+    {
+      "source": "science-2.fits",
+      "prefix": "science-002",
+      "valid": 762,
+      "invalid": 6,
+      "probe": {
+        "bias_adu": 90.5,
+        "dark_adu": 71.5,
+        "flat": 1.0476190476190477,
+        "calibrated_adu": 837.4,
+        "raw_adu": 1039.2761904761905
+      },
+      "probe_mask": 0
+    }
+  ],
+  "mask_bits": {
+    "1": "static mask",
+    "2": "no bias",
+    "4": "no dark rate",
+    "8": "no usable flat",
+    "16": "invalid or saturated science pixel",
+    "32": "nonfinite calculation"
+  },
+  "min_relative_flat": 0.01,
+  "static_mask": {
+    "path": "bad.fits",
+    "sha256": "47c84141353d5f71ce80b58a299db8189387bd0ab3f45aef9db0b4d8df5b9af8"
+  },
+  "shape_yx": [
+    24,
+    32
+  ],
+  "probe_xy": [
+    18,
+    12
+  ],
+  "final_flat_median": 1.0
+}

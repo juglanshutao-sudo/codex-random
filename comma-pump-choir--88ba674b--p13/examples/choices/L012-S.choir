@@ -1,0 +1,14 @@
+# Five chords. Beat 1 = score start. B T A S are four distinct singers.
+tempo 96
+chord I   2 B=C3@1 T=G3@3/2 A=C4@2   S=E4@5/2
+anchor I.B 132
+chord vi  2 B=A2@1 T=A3@2   A=C4@12/5 S=E4@3
+hold I.S vi.S
+chord ii  2 B=D3@1 T=A3@3/2 A=D4@2   S=F4@12/5
+hold vi.T ii.T
+chord V   2 B=G2@1 T=B3@5/2 A=D4@3   S=G4@4
+hold ii.A V.A
+chord end 3 B=C3@1 T=C4@2   A=E4@5/2 S=G4@3
+# released: hold V.S end.S
+hold I.A vi.A
+close I.B end.B

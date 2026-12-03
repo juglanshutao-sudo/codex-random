@@ -1,0 +1,4 @@
+V1 cfe87560 · 2026-12-03 复现，均使用 /tmp/p14-7ce/old 中的独立副本
+同一输入和 --json 指向同一文件，退出 0，顶层键变为 format/geometry/policy/initial/events。
+数字 9007199254740993，V1 HTML 内嵌 JSON 交给 Node JSON.parse 后读值为 9007199254740992。
+输入 1e400，终端打印 Infinity，V1 HTML 内嵌 JSON 解析失败 Unexpected token 'I'。
