@@ -1,0 +1,84 @@
+{
+  "format": "freshword/profile/1",
+  "cases": [
+    {
+      "format": "freshword/budget/1",
+      "result": "equivalent",
+      "relation": [
+        [
+          "dead",
+          "dead",
+          "empty"
+        ],
+        [
+          "first",
+          "first",
+          "empty"
+        ],
+        [
+          "pair",
+          "pair",
+          "shared"
+        ]
+      ],
+      "budget": 1
+    },
+    {
+      "format": "freshword/budget/1",
+      "result": "equivalent",
+      "relation": [
+        [
+          "dead",
+          "dead",
+          "empty"
+        ],
+        [
+          "first",
+          "first",
+          "empty"
+        ],
+        [
+          "pair",
+          "pair",
+          "shared"
+        ],
+        [
+          "third",
+          "third",
+          "apart"
+        ],
+        [
+          "yes",
+          "yes",
+          "empty"
+        ]
+      ],
+      "budget": 2
+    },
+    {
+      "format": "freshword/budget/1",
+      "result": "different",
+      "word": [
+        [
+          "scan",
+          "a"
+        ],
+        [
+          "scan",
+          "b"
+        ],
+        [
+          "scan",
+          "c"
+        ]
+      ],
+      "budget": 3
+    }
+  ],
+  "optimum": {
+    "fewest_names": 3,
+    "steps_at_fewest": 3,
+    "shortest_steps": 3,
+    "names_for_shortest": 3
+  }
+}

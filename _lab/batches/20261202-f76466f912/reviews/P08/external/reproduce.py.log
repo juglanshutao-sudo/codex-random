@@ -1,0 +1,52 @@
+from pathlib import Path
+from fractions import Fraction as F
+import itertools,hashlib,json,shutil,subprocess,sys,tempfile
+src=Path(sys.argv[1]).resolve();t=Path(tempfile.mkdtemp());entry=src/'seed_sheet.py'
+def run(path,*args,rc=0):
+ p=subprocess.run([sys.executable,'-B',str(entry),str(path),*args],capture_output=True,text=True);assert p.returncode==rc,(p.stdout,p.stderr)
+ print('run',path.name,*args,'exit',rc)
+ return p.stdout
+def comp(s,p,g,h,d):
+ return dict(species=s,purity_pct=p,germ_pct=g,hard_pct=h,dormant_pct=d)
+def lot(id,mode,stock,components,draw=None):
+ b=dict(id=id,tag='independent scale '+id,purity_basis='whole_lot_bulk',mode=mode,stock_bulk=stock,components=components)
+ if draw is not None:b['draw_bulk']=draw
+ return b
+def save(name,data):
+ p=t/name;p.write_text(json.dumps(data,indent=2)+'\n');return p
+d=dict(job='external',mass_unit='kg',area_unit='ha',area='1.5',scale_step='0.25',credit={'hard':False,'dormant':False},
+ targets=[{'species':'X','pls_per_area':'1'},{'species':'Y','pls_total':'0.4'}],
+ lots=[lot('bin-X','topup','2.22',[comp('X',100,40,20,15)]),
+ lot('blend','fixed','4.12',[comp('X',55,40,15,20),comp('Y',40,80,10,0)],'1.5'),
+ lot('bin-X2','topup','0.4',[comp('X',95,50,15,10)])])
+def yields(c,h,o):return F(c['purity_pct'])*(c['germ_pct']+h*c['hard_pct']+o*c['dormant_pct'])/10000
+def oracle(h,o):
+ fixed=F('1.5');stock={l['id']:F(l['stock_bulk']) for l in d['lots']};step=F('0.25')
+ a,b,c=d['lots'];first= fixed*yields(b['components'][0],h,o); off=fixed*yields(b['components'][1],h,o)
+ # enumerate all legal gross draws and choose them in the prescribed order, including zero.
+ rem=F('1.5')-first; supplied=first;tails=F(0);draws={'blend':fixed}
+ for lot in [a,c]:
+  frac=yields(lot['components'][0],h,o);stock=F(lot['stock_bulk']);options=[step*i for i in range(int(stock/step)+1)]
+  draw=next((w for w in options if w*frac>=rem),options[-1]);draws[lot['id']]=draw
+  supplied+=draw*frac;rem=max(F(0),F('1.5')-supplied);tails+=(stock%step)*frac
+ return draws,supplied,off,rem,min(rem,tails),rem-min(rem,tails)
+p=save('original-work-order.json',d); raw=run(p,'--compare-policies','--json',rc=3)
+reportfile=t/'comparison.json';reportfile.write_text(raw);j=json.loads(reportfile.read_bytes());assert j['input_sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+for k,case in enumerate(j['scenarios']):
+ h,o=case['credit']['hard'],case['credit']['dormant'];draws,s,y,short,grid,stock=oracle(h,o)
+ assert case['selected']==(not h and not o) and case['input_sha256']==j['input_sha256']
+ assert {r['id']:F(r['planned_bulk']) for r in case['lots']}==draws
+ for row in case['lots']:
+  assert F(row['left_bulk'])+draws[row['id']]==F(row['stock_bulk'])
+ x,yy=case['species'];assert F(x['target_pls'])==F('1.5') and F(x['supplied_pls'])==s and F(yy['supplied_pls'])==y
+ assert tuple(F(x[k]) for k in ('short_pls','scale_short_pls','stock_short_pls'))==(short,grid,stock)
+ print('credit',h,o,'X supply',s,'X short total/scale/stock',short,grid,stock,'Y supply',y,'draws',dict((k,str(v)) for k,v in draws.items()))
+ savep=save('contract-'+str(k)+'.json',dict(d,credit=case['credit']));stand=json.loads(run(savep,'--json',rc=3 if short else 0))
+ assert {k:v for k,v in stand.items() if k!='input_sha256'}=={k:v for k,v in case.items() if k not in ['selected','input_sha256']}
+r=t/'reopen'/'job.json';r.parent.mkdir();shutil.copyfile(p,r);assert run(r,'--compare-policies','--json',rc=3)==raw
+assert all(k in run(p,'--compare-policies',rc=3) for k in ['FOUR LABEL-CREDIT','kg PLS'])
+bad=save('unit.json',dict(d,mass_unit='g'));run(bad,'--json',rc=2)
+bad=save('offgrid.json',dict(d,lots=[dict(d['lots'][1],draw_bulk='1.55')]));run(bad,rc=2)
+bad=save('badlabel.json',dict(d,lots=[lot('bad','topup','1',[comp('X',100,90,8,5)])]));run(bad,rc=2)
+for name,rc in [('paddock',0),('short',3),('policy-trial',0)]:
+ o=json.loads(run(src/'examples'/(name+'.json'),'--json',rc=rc));print(name,o['status'],o['species'])

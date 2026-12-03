@@ -1,0 +1,62 @@
+from collections import defaultdict
+from fractions import Fraction as F
+from pathlib import Path
+import json,math,random,subprocess,sys,tempfile
+src=Path(sys.argv[1]).resolve();t=Path(tempfile.mkdtemp());entry=src/'weigh.py'
+def run(mode,h,flag,b,*opts,rc=0):
+ p=subprocess.run([sys.executable,'-B',str(entry),mode,'--history',h,flag,str(b),*opts],capture_output=True,text=True)
+ assert p.returncode==rc,(p.args,p.stderr)
+ if rc:print('rejected',mode,p.stderr.strip());return
+ return json.loads(p.stdout)
+def candidates(d):
+ # Give every internal vertex an independent fair split bit, including unreachable vertices.
+ # Identical prunings get their correct prior by counting assignments.
+ priors=defaultdict(F);indices=(1<<d)-1
+ for mask in range(1<<indices):
+  fringe=[(1,'')];leaves=[]
+  while fringe:
+   i,s=fringe.pop()
+   if i>indices or not mask&(1<<(i-1)):leaves.append(s)
+   else:fringe.extend([(2*i,'0'+s),(2*i+1,'1'+s)])
+  priors[tuple(sorted(leaves))]+=F(1,1<<indices)
+ return priors
+def reference(h,bits):
+ tables=candidates(len(h)); weights=dict(tables); counts={k:{leaf:[0,0] for leaf in k} for k in tables};past=h;timeline=[]
+ for sym in list(bits)+[None]:
+  z=sum(weights.values()); buckets=[[F(0)]*3 for _ in range(len(h)+1)]
+  for tree in tables:
+   active,= [s for s in tree if past.endswith(s)]
+   a,b=counts[tree][active];p0=F(2*a+1,2*(a+b+1));row=buckets[len(active)];post=weights[tree]/z
+   row[0]+=post;row[1]+=post*p0;row[2]+=post*(1-p0)
+   if sym is not None:
+    bit=int(sym);weights[tree]*=p0 if bit==0 else 1-p0;counts[tree][active][bit]+=1
+  timeline.append((z,buckets,past))
+  if sym is not None:past+=sym
+ return timeline
+def eqrows(actual,ref,past):
+ assert len(actual)==len(ref)
+ for i,(r,x) in enumerate(zip(actual,ref)):
+  assert r['depth']==i and r['suffix']==(past[-i:] if i else '')
+  assert [F(r[k]) for k in ('mass','p0_contribution','p1_contribution')]==x
+for h,b in [('', '10001'),('1',''),('10','011011'),('101','0100010110011'),('001','1111001110')]:
+ rows=reference(h,b);ref_layer=rows[-1];q=run('audit',h,'--bits',b,'--trace-depth')
+ archive=t/('binary-'+str(len(b))+'.bits');archive.write_text(' \n'.join(b)+'\n')
+ reopened=run('audit',h,'--file',archive,'--trace-depth'); assert reopened==q
+ out=t/'report.json';out.write_text(json.dumps(q)); q=json.loads(out.read_text())
+ assert q['audit']['model_count']==[1,2,5,26][len(h)] and all(x['matches'] for x in q['audit']['checks'].values())
+ assert F(q['root']['weighted'])==ref_layer[0]
+ for st,(z,x,past) in zip(q['steps'],rows):
+  eqrows(st['depth_before'],x,past)
+  assert F(st['p0_before'])==sum(row[1] for row in x) and F(st['p1_before'])==sum(row[2] for row in x)
+ eqrows(q['next_by_depth'],ref_layer[1],ref_layer[2])
+ for key,n in [('next_p0',1),('next_p1',2)]: assert F(q[key])==sum(row[n] for row in ref_layer[1])
+ log=run('log',h,'--file',archive,'--summary')
+ assert abs(log['loss_bits']+math.log2(ref_layer[0]))<1e-12
+ for a,ex in zip(log['next_by_depth'],ref_layer[1]):
+  assert max(abs(a[k]-float(v)) for k,v in zip(['mass','p0_contribution','p1_contribution'],ex))<1e-12
+ print('history',repr(h),'n',len(b),'models',q['audit']['model_count'],'W',q['root']['weighted'],'P1',q['next_p1'],'all prefix depth rows verified',len(rows))
+rng=random.Random(73411);bits=''.join(rng.choice('01') for _ in range(18000));long=t/'long.bits';long.write_text('\n'.join(bits[i:i+73] for i in range(0,len(bits),73)))
+q=run('log','10010011','--file',long,'--summary')
+assert abs(q['next_p0']+q['next_p1']-1)<1e-10 and abs(sum(row['p1_contribution'] for row in q['next_by_depth'])-q['next_p1'])<1e-10 and q['loss_bits']>16000
+print('18000 random observations log2 evidence',q['root']['weighted'],'next sum',q['next_p0']+q['next_p1'],'depth sum',sum(x['mass'] for x in q['next_by_depth']))
+run('audit','1111','--bits','10',rc=2);run('exact','11','--bits','10x',rc=2)

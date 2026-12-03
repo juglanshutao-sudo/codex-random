@@ -1,0 +1,26 @@
+test_negative_export_numeric_columns_and_original_text (test_seam.WorksheetTests.test_negative_export_numeric_columns_and_original_text) ... 
+  test_negative_export_numeric_columns_and_original_text (test_seam.WorksheetTests.test_negative_export_numeric_columns_and_original_text) (csv='points') ... ERROR
+  test_negative_export_numeric_columns_and_original_text (test_seam.WorksheetTests.test_negative_export_numeric_columns_and_original_text) (csv='sample_minima') ... ERROR
+
+======================================================================
+ERROR: test_negative_export_numeric_columns_and_original_text (test_seam.WorksheetTests.test_negative_export_numeric_columns_and_original_text) (csv='points')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/seam-teardown--f76466f912--p07/test_seam.py", line 151, in test_negative_export_numeric_columns_and_original_text
+    self.assertEqual(Decimal(exported), Decimal(report[name][0][field]))
+                     ^^^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+======================================================================
+ERROR: test_negative_export_numeric_columns_and_original_text (test_seam.WorksheetTests.test_negative_export_numeric_columns_and_original_text) (csv='sample_minima')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/seam-teardown--f76466f912--p07/test_seam.py", line 151, in test_negative_export_numeric_columns_and_original_text
+    self.assertEqual(Decimal(exported), Decimal(report[name][0][field]))
+                     ^^^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.053s
+
+FAILED (errors=2)

@@ -1,0 +1,71 @@
+{
+  "tags": [
+    "scan"
+  ],
+  "start": "first",
+  "accept": [
+    "yes"
+  ],
+  "states": {
+    "first": {
+      "scan": {
+        "same": [
+          "pair",
+          "store"
+        ],
+        "other": [
+          "pair",
+          "store"
+        ]
+      }
+    },
+    "pair": {
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "third",
+          "store"
+        ]
+      }
+    },
+    "third": {
+      "scan": {
+        "same": [
+          "yes",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "yes": {
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "dead": {
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    }
+  }
+}

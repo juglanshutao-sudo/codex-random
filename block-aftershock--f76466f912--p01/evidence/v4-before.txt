@@ -1,0 +1,37 @@
+FFFF
+======================================================================
+FAIL: test_external_global_report_must_be_complete (test_aftershock.BlockDesignTests.test_external_global_report_must_be_complete) (subset=('design_breakdown_number',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/block-aftershock--f76466f912--p01/test_aftershock.py", line 104, in test_external_global_report_must_be_complete
+    self.assertNotEqual(readback(partial).returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_external_global_report_must_be_complete (test_aftershock.BlockDesignTests.test_external_global_report_must_be_complete) (subset=('most_vulnerable_pairs',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/block-aftershock--f76466f912--p01/test_aftershock.py", line 104, in test_external_global_report_must_be_complete
+    self.assertNotEqual(readback(partial).returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_external_global_report_must_be_complete (test_aftershock.BlockDesignTests.test_external_global_report_must_be_complete) (subset=('design_breakdown_number', 'most_vulnerable_pairs'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/block-aftershock--f76466f912--p01/test_aftershock.py", line 104, in test_external_global_report_must_be_complete
+    self.assertNotEqual(readback(partial).returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_external_global_report_must_be_complete (test_aftershock.BlockDesignTests.test_external_global_report_must_be_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/block-aftershock--f76466f912--p01/test_aftershock.py", line 107, in test_external_global_report_must_be_complete
+    self.assertNotEqual(readback(forged).returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.244s
+
+FAILED (failures=4)

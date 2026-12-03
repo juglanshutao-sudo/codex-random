@@ -235,6 +235,28 @@
     "path": "anchor-retime--fd6--p07"
   },
   {
+    "title": "石线随流 · Andamento Studio",
+    "summary": "开放中心线弧长分割、曲线偏移、折返/碰撞留空与逐片修订",
+    "category": "D",
+    "status": "已完成研发与独立终验",
+    "source": "andamento-studio--f76466f912--p12/project.json",
+    "source_sha256": "7e028c18ee287e172a929fe89c345567df9f7f4d064ea7bf7cc7c0e9d21669d7",
+    "project_id": "20261202-f76466f912-P12",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P12/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 7112 --bind 127.0.0.1",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "andamento",
+      "镶嵌",
+      "矢量艺术",
+      "曲率",
+      "石片"
+    ],
+    "path": "andamento-studio--f76466f912--p12"
+  },
+  {
     "title": "Angle Bin Spacings · 量角刻度的误报率",
     "summary": "保留相同角度产生的零间距，加上首尾跨零间距；把 Greenwood 平方间距和分别同连续均匀、按仪器分度取整的均匀零分布比较。",
     "category": "F",
@@ -547,6 +569,29 @@
     "run": "python axis_cabinet.py inspect fixtures/NotoSansArmenian-VF.ttf",
     "batch_id": "20261201-e903cee0",
     "path": "axis-cabinet--e903cee0--p08"
+  },
+  {
+    "title": "转场的那一侧",
+    "summary": "演员有向轴、摄影机侧别及针孔投影给出相邻镜头的几何见证，保留有意重新建立的创作决定。",
+    "category": "D",
+    "status": "已完成研发与独立终验",
+    "source": "axis-cutboard--f76466f912--p11/project.json",
+    "source_sha256": "c46338b4a82d810655a438387a4b70869b3eb99d395d8210d32710bb48503c3c",
+    "project_id": "20261202-f76466f912-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P11/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 7111 --bind 127.0.0.1",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "双人戏",
+      "分镜",
+      "机位图",
+      "越轴",
+      "屏幕方向",
+      "预演"
+    ],
+    "path": "axis-cutboard--f76466f912--p11"
   },
   {
     "title": "轴向条纹 · Axis Stripe",
@@ -1216,6 +1261,28 @@
       "SVG"
     ],
     "path": "blazon-block--8e47ad13--p16"
+  },
+  {
+    "title": "缺一块之后",
+    "summary": "区组信息矩阵、交换动作重数与部分保护分档、最小整块割和区组不相交路径证词",
+    "category": "F",
+    "status": "已完成研发与独立终验",
+    "source": "block-aftershock--f76466f912--p01/project.json",
+    "source_sha256": "c945b0650b87211546021a3d19dbe12e254d937f8dd576420ecb720f6e0e80ab",
+    "project_id": "20261202-f76466f912-P01",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P01/README.md",
+    "demo": "evidence/cut-exchange.json",
+    "run": "python3 -B aftershock.py cut examples/bridge.json --pair A D",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "不完全区组设计",
+      "处理差可估性",
+      "单块丢失",
+      "方差系数",
+      "Pareto"
+    ],
+    "path": "block-aftershock--f76466f912--p01"
   },
   {
     "title": "分块索引图 · Block Atlas",
@@ -4045,6 +4112,28 @@
     "path": "context-remnant--4870ed28--p06"
   },
   {
+    "title": "上下文秤",
+    "summary": "二元上下文树加权、KT 证据与完整剪枝枚举",
+    "category": "G",
+    "status": "已完成研发与独立终验",
+    "source": "context-weigh--f76466f912--p16/project.json",
+    "source_sha256": "9d54e33574ee0c18ccd9b8ee21336a3daf6bf579354d63c6c8995783b03f2f65",
+    "project_id": "20261202-f76466f912-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P16/README.md",
+    "demo": "evidence/v3-depth.json",
+    "run": "python3 -B weigh.py audit --history 01 --bits 001 --nodes",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "CTW",
+      "Krichevsky–Trofimov",
+      "序列预测",
+      "上下文树",
+      "对数损失"
+    ],
+    "path": "context-weigh--f76466f912--p16"
+  },
+  {
     "title": "不确定时钟",
     "summary": "在声明的有限离散时间/情景语义中对不可区分观察前缀求存在决策与全称环境的制胜策略",
     "category": "G",
@@ -5200,6 +5289,29 @@
       "sprite sheet"
     ],
     "path": "cycle-plates--09cc1f--p12"
+  },
+  {
+    "title": "循环节拍",
+    "summary": "Karp 精确最大循环均值、紧边分量及带可验阈值的单边延时预算",
+    "category": "G",
+    "status": "已完成研发与独立终验",
+    "source": "cycle-tempo--f76466f912--p15/project.json",
+    "source_sha256": "687cbf221c5e45408bdc78b7cd95f1ff3aa865e875a59818b4bf407939f5b84f",
+    "project_id": "20261202-f76466f912-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P15/README.md",
+    "demo": "evidence/v3-demo.txt",
+    "run": "python3 -B tempo.py solve examples/inspection-cell.json",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "重复事件图",
+      "最大循环均值",
+      "平行边",
+      "临界环",
+      "节点势",
+      "时序分析"
+    ],
+    "path": "cycle-tempo--f76466f912--p15"
   },
   {
     "title": "环均值凭证",
@@ -6947,6 +7059,28 @@
     "path": "finiteglass--fe49a5ab--p16"
   },
   {
+    "title": "五缕香札",
+    "summary": "听五段合成声，把同音色划为等价组，比较十对关系并把五柱线纹收入折帖。",
+    "category": "B",
+    "status": "已完成研发与独立终验",
+    "source": "five-incenses--f76466f912--p10/project.json",
+    "source_sha256": "8155aa3582315a82235c4b17edcd92cb302a34c005db223808e2e6df15310c0f",
+    "project_id": "20261202-f76466f912-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P10/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 7110 --bind 127.0.0.1",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "源氏香改编",
+      "听觉记忆",
+      "集合划分",
+      "Web Audio",
+      "可收藏纹样"
+    ],
+    "path": "five-incenses--f76466f912--p10"
+  },
+  {
     "title": "Fivefold Press",
     "summary": "De Bruijn five-family multigrid dualization turns pair intersections into Penrose thick/thin rhombi with reproducible decorations",
     "category": "A",
@@ -7460,6 +7594,28 @@
     "path": "folio-splits--bcb7c28963--p16"
   },
   {
+    "title": "随访镜面 · Follow-up Mirror",
+    "summary": "离散事件优先的精确逆 Kaplan–Meier 风险集与保持边际的依赖删失模拟、任意依赖下的有限队列锐界与逐人观察等价见证",
+    "category": "F",
+    "status": "已完成研发与独立终验",
+    "source": "followup-mirror--f76466f912--p04/project.json",
+    "source_sha256": "2eeda3c8a1e2410e4b1b4ef0c4ade11cceda192b2ac0e918650a2b5e268b90b4",
+    "project_id": "20261202-f76466f912-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P04/README.md",
+    "demo": "evidence/bounds.txt",
+    "run": "python3 -B mirror.py bounds examples/equivalent.csv --median 9",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "逆 Kaplan–Meier",
+      "随访中位数",
+      "风险集",
+      "并列",
+      "依赖删失"
+    ],
+    "path": "followup-mirror--f76466f912--p04"
+  },
+  {
     "title": "字体点名册",
     "summary": "跨字体聚合 name ID 1/2/6/16/17 与 OS/2、head 样式位，分辨重复文件、同名异体与粗斜体重位",
     "category": "C",
@@ -7831,6 +7987,28 @@
     "run": "python3 -B freight.py examples/conflict.json --policy exact",
     "batch_id": "20261202-bcb7c28963",
     "path": "freight-lots--bcb7c28963--p02"
+  },
+  {
+    "title": "新字见证 · Freshword",
+    "summary": "相等关系轨道商、广度优先最短数据词和可独立检查的归纳闭包",
+    "category": "G",
+    "status": "已完成研发与独立终验",
+    "source": "freshword--f76466f912--p13/project.json",
+    "source_sha256": "a09d70f53fd866d92a97033907d15d55dd1a264a5a7bbbbc4bffc93a1dd3ca99",
+    "project_id": "20261202-f76466f912-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P13/README.md",
+    "demo": "evidence/v3-tradeoff.json",
+    "run": "python3 -B freshword.py compare examples/left.json examples/right.json",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "register automata",
+      "orbit finite",
+      "equivalence",
+      "data words",
+      "最短反例"
+    ],
+    "path": "freshword--f76466f912--p13"
   },
   {
     "title": "Fretwalk",
@@ -8477,6 +8655,30 @@
     "run": "README.md",
     "batch_id": "20261201-33bd978d",
     "path": "grain-museum--33bd978d--p16"
+  },
+  {
+    "title": "Gran 滴定簿",
+    "summary": "稀释修正 Gran F1 酸端回归与选窗敏感度",
+    "category": "C",
+    "status": "已完成研发与独立终验",
+    "source": "gran-intercept--f76466f912--p06/project.json",
+    "source_sha256": "738158a12f4517246be3a943defadebe178f6a4e24a67a0163aa448b76e59be5",
+    "project_id": "20261202-f76466f912-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P06/README.md",
+    "demo": "evidence/hansen-v3/report.txt",
+    "run": "python3 -B gran.py examples/hansen.json examples/hansen.csv --out result-hansen",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "水化学",
+      "滴定",
+      "Gran",
+      "碱度",
+      "ANC",
+      "实验室",
+      "CLI"
+    ],
+    "path": "gran-intercept--f76466f912--p06"
   },
   {
     "title": "借星 · Flyby",
@@ -11227,6 +11429,28 @@
     "path": "lineage-type--c792--p12"
   },
   {
+    "title": "整线置信带",
+    "summary": "Working–Hotelling 回归带与点态 t 带，整线解析最坏方向和有限区间检验",
+    "category": "F",
+    "status": "已完成研发与独立终验",
+    "source": "linewide-bands--f76466f912--p03/project.json",
+    "source_sha256": "b25cf0269552aebbc15349295bccda6383375baa4136fa266ed082455e4e44e8",
+    "project_id": "20261202-f76466f912-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P03/README.md",
+    "demo": "evidence/v3/demo.json",
+    "run": "python3 -B run.py --n 12 --interval -1 1",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "regression",
+      "Working–Hotelling",
+      "simultaneous confidence band",
+      "均值回归",
+      "连续域覆盖"
+    ],
+    "path": "linewide-bands--f76466f912--p03"
+  },
+  {
     "title": "Linkage Almanac",
     "summary": "Analytic circle intersection with open/crossed assembly tracking, toggle and transmission-angle diagnostics",
     "category": "F",
@@ -11390,6 +11614,28 @@
       "浮长"
     ],
     "path": "loom-lift--7f42--p08"
+  },
+  {
+    "title": "回环渡口 · Loop Harbour",
+    "summary": "有向环路逐点追踪、单子阻挡、可切换的合法吃子路线与逐手复盘",
+    "category": "B",
+    "status": "已完成研发与独立终验",
+    "source": "loop-harbour--f76466f912--p09/project.json",
+    "source_sha256": "59483725fe0b2618a6b09e7347b10e5cda9e1d5cc7d59b060895f257bbc15957",
+    "project_id": "20261202-f76466f912-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P09/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 7109 --bind 127.0.0.1",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "Surakarta",
+      "桌游",
+      "有向轨道",
+      "残局",
+      "复盘"
+    ],
+    "path": "loop-harbour--f76466f912--p09"
   },
   {
     "title": "Loop Head · 闭环水头",
@@ -13676,6 +13922,28 @@
     "run": "python3 -B compare_filings.py --before-rr examples/releases/2021-11-18/rr.xml --before-exceptions examples/releases/2021-11-18/repex.xml --after-rr examples/releases/2022-02-09/rr.xml --after-exceptions examples/releases/2022-02-09/repex.xml --watchlist examples/releases/fixed-watchlist.txt",
     "batch_id": "20261202-f706594b80d9",
     "path": "parent-filing-map--f706594b80d9--p15"
+  },
+  {
+    "title": "胜区契约 · Parity Dominion",
+    "summary": "双层吸引子递归求无记忆策略，逐优先级阈值查找可能失败的子环",
+    "category": "G",
+    "status": "已完成研发与独立终验",
+    "source": "parity-dominion--f76466f912--p14/project.json",
+    "source_sha256": "648048015790f764ec6c048a42092d8c4b8b881276851c09b9c742bf815bc813",
+    "project_id": "20261202-f76466f912-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P14/README.md",
+    "demo": "evidence/v3-demo.txt",
+    "run": "python3 -B demo.py",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "奇偶博弈",
+      "无记忆策略",
+      "Zielonka",
+      "PGSolver",
+      "反例套索"
+    ],
+    "path": "parity-dominion--f76466f912--p14"
   },
   {
     "title": "Parquet Sieve",
@@ -19931,6 +20199,27 @@
     "path": "roster-repair--d5305138--p06"
   },
   {
+    "title": "轮换菱形",
+    "summary": "完整严格偏好下稳定匹配格的覆盖关系与旋转、局部菱形独立性实验",
+    "category": "F",
+    "status": "已完成研发与独立终验",
+    "source": "rotation-diamonds--f76466f912--p02/project.json",
+    "source_sha256": "1199d297492f33d245f0b67940ed5e6fa4ab9ed1841e47d675f94c89412fb274",
+    "project_id": "20261202-f76466f912-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P02/README.md",
+    "demo": "evidence/route.json",
+    "run": "python3 -B lab.py --input examples/cube.json graph",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "稳定匹配",
+      "轮换偏序",
+      "相邻干预",
+      "独立穷举"
+    ],
+    "path": "rotation-diamonds--f76466f912--p02"
+  },
+  {
     "title": "回线印务所 · Roulette Press",
     "summary": "一间可以带走的滚圆制版工坊。选一张样版，挪动一个齿轮或笔孔，就能看到整张纹样如何改变。每次走线各占一个版层，最后可把一至四层套印为独立 SVG。",
     "category": "历史",
@@ -20506,6 +20795,27 @@
     "path": "seam-atlas--4326--p08"
   },
   {
+    "title": "卷边拆检簿 · Seam Teardown",
+    "summary": "拆检测点归组、单位换算、量测来源与欠项追溯",
+    "category": "C",
+    "status": "已完成研发与独立终验",
+    "source": "seam-teardown--f76466f912--p07/project.json",
+    "source_sha256": "b4b1d52badd597de97804b41b388766d4b93e83af9f93271e5e6456ec5abd5cd",
+    "project_id": "20261202-f76466f912-P07",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P07/README.md",
+    "demo": "evidence/v3-zero.txt",
+    "run": "python3 -B seam.py inspect examples/plan.json examples/complete.csv",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "seam teardown",
+      "封罐",
+      "千分尺",
+      "光学截面"
+    ],
+    "path": "seam-teardown--f76466f912--p07"
+  },
+  {
     "title": "消失的细线",
     "summary": "同一合成几何场景计算前向和后向切缝，跟踪原像素邻接与细线存活",
     "category": "F",
@@ -20648,6 +20958,28 @@
     "run": "python plan.py examples/design/report.json",
     "batch_id": "20261202-05fda3b412",
     "path": "section-urn--05fda3--p03"
+  },
+  {
+    "title": "净活种称量单",
+    "summary": "逐物种标签净度与可计入活性折算，叠加预混供给后在秤分度和库存约束下逐批补足",
+    "category": "C",
+    "status": "已完成研发与独立终验",
+    "source": "seed-blend-sheet--f76466f912--p08/project.json",
+    "source_sha256": "68eb150d75e3735b19087c8a832c8c29aa275055421171e27f03430f69393371",
+    "project_id": "20261202-f76466f912-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P08/README.md",
+    "demo": "evidence/v3-policy-trial.txt",
+    "run": "python3 -B seed_sheet.py examples/paddock.json",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "pure live seed",
+      "agriculture",
+      "bulk inventory",
+      "seed premix",
+      "label audit"
+    ],
+    "path": "seed-blend-sheet--f76466f912--p08"
   },
   {
     "title": "Seed Circuit",
@@ -22673,6 +23005,29 @@
     "run": "python relay.py --db demo.sqlite import examples/01-open.ofx examples/02-overlap.ofx",
     "batch_id": "20261201-b19e74a3",
     "path": "statement-relay--b19e--p15"
+  },
+  {
+    "title": "前后桩号簿 · Station Equations",
+    "summary": "用闭区段还原前后桩号的有向里程；精确反查实地点，并扫描全线缺号、重号及同址区段见证",
+    "category": "C",
+    "status": "已完成研发与独立终验",
+    "source": "station-equations--f76466f912--p05/project.json",
+    "source_sha256": "c11bb1ba7bd05ebd2dfacc1332b87ae133c9298bdabb2eeebc99d5c481e12fdd",
+    "project_id": "20261202-f76466f912-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-f76466f912/reviews/P05/README.md",
+    "demo": "evidence/coverage.json",
+    "run": "python3 -B station.py examples/missouri.json coverage",
+    "batch_id": "20261202-f76466f912",
+    "keywords": [
+      "station equations",
+      "道路测量",
+      "桩号",
+      "断链",
+      "linear referencing",
+      "CLI"
+    ],
+    "path": "station-equations--f76466f912--p05"
   },
   {
     "title": "Station Occasion · 红外相机检出历史整理器",

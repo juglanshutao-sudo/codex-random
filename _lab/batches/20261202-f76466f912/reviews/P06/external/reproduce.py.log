@@ -1,0 +1,48 @@
+from pathlib import Path
+import csv,hashlib,io,json,math,subprocess,sys,tempfile
+from decimal import Decimal as D,getcontext
+getcontext().prec=55
+src=Path(sys.argv[1]).resolve(); t=Path(tempfile.mkdtemp()); entry=src/'gran.py'
+def run(meta,raw,dest,*args,rc=0):
+ p=subprocess.run([sys.executable,'-B',str(entry),str(meta),str(raw),'--out',str(dest),*args],capture_output=True,text=True)
+ assert p.returncode==rc,(p.args,p.stderr); print('run',meta.name,raw.name,list(args),'exit',rc,p.stdout.splitlines()[1] if not rc else p.stderr.strip())
+ if not rc:return json.loads((dest/'result.json').read_text())
+ assert not dest.exists()
+def put(name,b):p=t/name;p.write_bytes(b);return p
+meta=put('soil-water.json',b'\xef\xbb\xbf'+json.dumps(dict(sample_id='independent',sample_type='whole',sample_ml='100',acid_factor='1.05',acid_eq_per_l='.2',counts_per_ml=400)).encode())
+xx=[D(i)/10 for i in (4,6,9,12,17,21,27)]
+noise=[D(i)/100 for i in (0,0,1,-2,8,-1,2)]
+ys=[D('.2')*(x-D('.23'))*(1+n) for x,n in zip(xx,noise)]
+ph=[str(-((y/(100+x)).log10())) for x,y in zip(xx,ys)]
+def endpoint(xx,yy):
+ n=D(len(xx));sx=sum(xx);sy=sum(yy);sxy=sum(x*y for x,y in zip(xx,yy));sxx=sum(x*x for x in xx)
+ return -(sy*sxx-sx*sxy)/(n*sxy-sx*sy)
+end=endpoint(xx,ys);ref={}
+for i in range(len(xx)):
+ ref[i+2]=endpoint(xx[:i]+xx[i+1:],ys[:i]+ys[i+1:])
+for unit,mul in [('ml',1),('ul',1000),('counts',400)]:
+ raw=put(unit+'.csv',('acid_'+unit+',pH\r\n'+''.join(f'{x*mul},{h}\r\n' for x,h in zip(xx,ph))).encode('utf-8-sig'))
+ dest=t/('work-'+unit);r=run(meta,raw,dest)
+ assert r['quantity']=='ANC' and abs(r['selected']['endpoint_ml']-float(end))<2e-14
+ assert abs(r['selected']['meq_l']-float(end*D('2.1')))<2e-14
+ assert abs(r['selected']['mg_l_as_caco3']-float(end*D('2.1')*D('50.0435')))<2e-12
+ rows=list(csv.DictReader((dest/'points.csv').open()))
+ for row in rows:
+  line=int(row['source_line'])
+  assert abs(float(row['omit_endpoint_ml'])-float(ref[line]))<2e-14
+  assert abs(float(row['omit_delta_meq_l'])-float((ref[line]-end)*D('2.1')))<5e-14
+ assert r['leave_one_out']['strongest_source_line']==max(ref,key=lambda l:abs(ref[l]-end))
+ print('independent Decimal intercept',str(end)[:21],'worst line',r['leave_one_out']['strongest_source_line'],'units and seven omissions verified',unit)
+ for k,org in [('metadata',meta),('readings',raw)]:
+  stored=dest/r['sources'][k]['archive'];assert stored.read_bytes()==org.read_bytes();assert r['sources'][k]['sha256']==hashlib.sha256(org.read_bytes()).hexdigest()
+ dest2=t/('reopened-'+unit);r2=run(dest/'source/sample.json',dest/'source/readings.csv',dest2)
+ assert r2['selected']==r['selected'] and (dest/'points.csv').read_bytes()==(dest2/'points.csv').read_bytes() and (dest/'windows.csv').read_bytes()==(dest2/'windows.csv').read_bytes()
+dest=t/'four';r=run(meta,raw,dest,'--rows','3:6','--reason','field check')
+assert r['leave_one_out']['valid']==0
+for row in csv.DictReader((dest/'points.csv').open()):
+ assert bool(row['omit_issue'])==(row['selected']=='1') and not row['omit_endpoint_ml']
+p=put('bad.json',meta.read_bytes().replace(b'"sample_ml": "100"',b'"sample_ml": "100", "sample_ml":"1"'))
+run(p,raw,t/'bad',rc=2)
+run(meta,put('repeat.csv',raw.read_bytes()+raw.read_bytes().splitlines()[-1]+b'\n'),t/'badread',rc=2)
+h=run(src/'examples/hansen.json',src/'examples/hansen.csv',t/'hansen')
+print('Hansen',h['selected']['endpoint_ml']*800,h['selected']['meq_l'],h['leave_one_out'])

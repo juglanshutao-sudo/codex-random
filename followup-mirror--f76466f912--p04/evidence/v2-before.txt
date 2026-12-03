@@ -1,0 +1,24 @@
+test_fair_baseline_on_fully_observed_c (test_revisions.MedianTests.test_fair_baseline_on_fully_observed_c) ... ERROR
+test_integer_and_half_integer_on_wide_clock (test_revisions.MedianTests.test_integer_and_half_integer_on_wide_clock) ... FAIL
+
+======================================================================
+ERROR: test_fair_baseline_on_fully_observed_c (test_revisions.MedianTests.test_fair_baseline_on_fully_observed_c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/followup-mirror--f76466f912--p04/test_revisions.py", line 19, in test_fair_baseline_on_fully_observed_c
+    self.assertEqual(result["observed_lower"], result["oracle"])
+                     ~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'observed_lower'
+
+======================================================================
+FAIL: test_integer_and_half_integer_on_wide_clock (test_revisions.MedianTests.test_integer_and_half_integer_on_wide_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/followup-mirror--f76466f912--p04/test_revisions.py", line 27, in test_integer_and_half_integer_on_wide_clock
+    self.assertEqual(result["observed_median_midpoint"], F(a+b, 2))
+AssertionError: 9007199254740992.0 != Fraction(9007199254740993, 1)
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1, errors=1)

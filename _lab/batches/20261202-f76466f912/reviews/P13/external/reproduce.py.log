@@ -1,0 +1,73 @@
+from pathlib import Path
+from itertools import product
+from collections import deque,Counter
+import copy,json,random,subprocess,sys,tempfile
+src=Path(sys.argv[1]).resolve();t=Path(tempfile.mkdtemp());rng=random.Random(230428)
+def save(name,obj):p=t/name;p.write_text(json.dumps(obj,ensure_ascii=False));return p
+def run(cmd,*args,rc=0):
+ p=subprocess.run([sys.executable,'-B',str(src/cmd),*map(str,args)],capture_output=True,text=True)
+ assert p.returncode==rc,(p.args,p.stdout,p.stderr)
+ if rc:print('rejected',p.stderr.strip());return
+ return json.loads(p.stdout)
+def delta(m,s,reg,tag,n):
+ target,act=m['states'][s][tag]['same' if n==reg else 'other']
+ return target,{'keep':reg,'clear':None,'store':n}[act]
+def word_accept(m,word):
+ s,reg=m['start'],None
+ for tag,n in word:s,reg=delta(m,s,reg,tag,n)
+ return s in m['accept']
+def length(a,b,k):
+ # Concrete registers and actual atom labels in the full reachable graph, no orbit quotient or shared imports.
+ start=(a['start'],None,b['start'],None); q=deque([(start,0)]);seen={start}
+ while q:
+  (sa,xa,sb,xb),d=q.popleft()
+  if (sa in a['accept'])!=(sb in b['accept']):return d
+  for tag,n in product(a['tags'],range(k)):
+   nxt=delta(a,sa,xa,tag,n)+delta(b,sb,xb,tag,n)
+   if nxt not in seen:seen.add(nxt);q.append((nxt,d+1))
+ return None
+def checkpair(a,b,verbose=False):
+ la,rb=save('left.json',a),save('right.json',b)
+ report=run('freshword.py','profile',la,rb)
+ cert=save('handoff.json',report); checked=run('check.py',la,rb,cert)
+ lens=[length(a,b,k) for k in range(1,5)]
+ assert lens[2]==lens[3]; assert checked['verified']=='profile'
+ for i,c in enumerate(report['cases']):
+  if lens[i] is None: assert c['result']=='equivalent'
+  else:
+   w=c['word'];assert len(w)==lens[i] and len({n for _,n in w})<=i+1 and word_accept(a,w)!=word_accept(b,w)
+   if verbose:
+    trace=run('freshword.py','replay',la,rb,save('budget.json',c));assert trace['left']['accept']!=trace['right']['accept']
+ if verbose:print('budgets 1,2,3,4',lens,'profile optimum',report['optimum'])
+ return lens,report,la,rb
+def load(name):return json.loads((src/'examples'/(name+'.json')).read_text())
+lens,r,la,rb=checkpair(load('tradeoff-left'),load('tradeoff-right'),True)
+assert lens==[4,4,3,3]
+bad=copy.deepcopy(r);bad['optimum']['shortest_steps']=4;run('check.py',la,rb,save('bad.json',bad),rc=2)
+lens,r,la,rb=checkpair(load('left'),load('right'),True)
+assert lens==[None,None,3,3]
+bad=copy.deepcopy(r);bad['cases'][1]['relation'].pop();run('check.py',la,rb,save('broken-closure.json',bad),rc=2)
+bad=copy.deepcopy(r['cases'][2]);bad['budget']=2
+for op in ['check','replay']:
+ cmd,args=('check.py',[la,rb]) if op=='check' else ('freshword.py',['replay',la,rb])
+ run(cmd,*args,save('excess-names.json',bad),rc=2)
+uni=[['scan',n] for n in ['阿','β','⭐']];u=run('freshword.py','replay',la,rb,save('unicode.json',uni));assert u['left']['accept']!=u['right']['accept']
+checkpair(load('left'),load('renamed'),True)
+for aN,bN in [('left','right'),('left','renamed')]:
+ a,b=load(aN),load(bN);p,q=save('m1.json',a),save('m2.json',b);c=run('freshword.py','compare',p,q)
+ dest=save('global-cert.json',c);out=run('check.py',p,q,dest)
+ assert out['verified']==c['result']
+ if c['result']=='different':
+  steps=run('freshword.py','replay',p,q,dest);assert out['shortest_length']==length(a,b,4) and steps['left']['accept']!=steps['right']['accept']
+ print('unlimited compare / reload / verify',c['result'],out)
+counts=Counter()
+for z in range(30):
+ states=list('ABCDE');tags=['read','keep']
+ a={'tags':tags,'start':'A','accept':['D','E'],'states':{s:{tag:{guard:[rng.choice(states),rng.choice(['keep','clear','store'])] for guard in ['same','other']} for tag in tags} for s in states}}
+ b=copy.deepcopy(a)
+ if z%6==0:b['accept'].append('A')
+ elif z%6:
+  for j in range(1+(z%4)):
+   s,tag,guard=rng.choice(states),rng.choice(tags),rng.choice(['same','other']);b['states'][s][tag][guard]=[rng.choice(states),rng.choice(['keep','clear','store'])]
+ lens,*_=checkpair(a,b);counts[tuple(lens[:3])]+=1
+print('30 machine pairs, 4 literal finite name domains each, fixed seed 230428',dict(counts))

@@ -1,0 +1,47 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P01",
+  "title": "缺一块之后",
+  "category": "F",
+  "core_mechanism": "区组信息矩阵、交换动作重数与部分保护分档、最小整块割和区组不相交路径证词",
+  "keywords": [
+    "不完全区组设计",
+    "处理差可估性",
+    "单块丢失",
+    "方差系数",
+    "Pareto"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V4",
+  "run": "python3 -B aftershock.py cut examples/bridge.json --pair A D",
+  "demo": "evidence/cut-exchange.json",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P01/README.md",
+  "audience": "试验设计者比较相同预算的处理分配",
+  "main_user_action": "换两个处理并逐块删除，检查哪些对比还能估计",
+  "inputs_outputs": "处理×区组清单 → 可估对、方差、反事实排名",
+  "path": "block-aftershock--f76466f912--p01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "delivery_summary": "相同预算下，交换后的 A−D 要失去 3 个区组才不可估；全设计最弱处理对为 2。",
+  "limits": "固定加性、独立同方差区组模型；交换搜索覆盖单次邻域。",
+  "reviewed_tree": "78761cdbd7845f5b00250693680d45f1d9598aba",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_literature",
+      "report": "reviews/P01/literature/final-v4.md"
+    },
+    {
+      "reviewer": "/root/qa_methods",
+      "report": "reviews/P01/methods/final-v4.md"
+    },
+    {
+      "reviewer": "/root/qa_reproduction",
+      "report": "reviews/P01/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P01/reproduction/final.md"
+    }
+  ],
+  "verified_code_commit": "f17c99428ca2fe78cb9217c003b564645788212a"
+}

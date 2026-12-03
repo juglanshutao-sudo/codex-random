@@ -1,0 +1,51 @@
+{
+  "start": 0,
+  "overrides": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "prefix": [
+    0,
+    1
+  ],
+  "cycle": [
+    1,
+    2,
+    1
+  ],
+  "decisions": [
+    {
+      "vertex": 0,
+      "owner": 0,
+      "priority": 0,
+      "label": "entry",
+      "move": 1,
+      "source": "certificate"
+    },
+    {
+      "vertex": 1,
+      "owner": 0,
+      "priority": 0,
+      "label": "send",
+      "move": 2,
+      "source": "override"
+    },
+    {
+      "vertex": 2,
+      "owner": 1,
+      "priority": 1,
+      "label": "busy",
+      "move": 1,
+      "source": "override"
+    }
+  ],
+  "max_priority": 1,
+  "winner": 1,
+  "certified_winner": 0
+}

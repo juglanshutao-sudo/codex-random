@@ -1,0 +1,16 @@
+Lot 14 • cover crop weigh order  |  COVERED  |  2 ac
+Scale 0.25 lb  |  Credit germination + hard=True + dormant=False
+Input SHA-256 4358ffdda11464043fae60ad42bebd0e8b51995acbcf528685f219e35b1a784e
+
+LOT WEIGHTS (lb bulk); fixed draws before single-species top-ups
+M-07  WEIGH 10  |  stock 13.5  left 3.5  [fixed_draw]
+  tag Illustrative premix M-07, label 2
+  Radish: 60% pure × 75% credited × 10 = 4.5 lb PLS
+  Alfalfa: 30% pure × 90% credited × 10 = 2.7 lb PLS
+R-14  WEIGH 5  |  stock 8.12  left 3.12  [target_covered]
+  tag SD TN 16 p10 example; inventory illustrative
+  Radish: 96% pure × 74% credited × 5 = 3.552 lb PLS
+
+SPECIES BALANCE (lb PLS)
+Radish  target 8  supplied 8.052  short 0  extra 0.052
+Alfalfa  target 2.4  supplied 2.7  short 0  extra 0.3

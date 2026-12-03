@@ -1,0 +1,10 @@
+complete C 50 0 0
+examples/equivalent.csv median bounds 1 None target 1 verified 4 subjects
+examples/equivalent.csv median bounds 1 None target 9 verified 4 subjects
+examples/equivalent.csv median bounds 1 None target 50000 verified 4 subjects
+examples/finite-bounds.csv median bounds 2 5 target 3 verified 4 subjects
+replicates observed/lower/oracle [('1.5', '1', '2'), ('1.5', '1', '1'), ('2', '1', '7')]
+----------------------------------------------------------------------
+Ran 11 tests in 0.226s
+
+OK

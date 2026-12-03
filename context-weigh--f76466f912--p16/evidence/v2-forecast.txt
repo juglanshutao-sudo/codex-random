@@ -1,0 +1,11 @@
+history=01 bits=001 checks
+prior_sum 1 1 True
+marginal 5/64 5/64 True
+next_p0 7/10 7/10 True
+next_p1 3/10 3/10 True
+history=01 bits=100 checks
+prior_sum 1 1 True
+marginal 5/64 5/64 True
+next_p0 5/8 5/8 True
+next_p1 3/8 3/8 True
+injected alternative forecast rejected: audit mismatch: next_p0: expected 5/8, enumerated 7/10; next_p1: expected 3/8, enumerated 3/10

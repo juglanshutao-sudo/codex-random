@@ -1,0 +1,11 @@
+$ node tests/geometry.mjs
+river {"stones":274,"holes":0,"short":false}
+straight {"stones":274,"holes":0,"short":false}
+aligned {"stones":270,"holes":0,"short":false}
+tight return {"stones":278,"holes":12,"short":false}
+crossing {"stones":165,"holes":109,"short":false}
+zero length {"stones":0,"holes":0,"short":true}
+split painted piece {"stones":275,"holes":0,"short":false}
+state round-trip, invalid drafts and SVG count passed
+
+Exit: 0

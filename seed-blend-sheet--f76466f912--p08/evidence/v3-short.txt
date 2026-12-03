@@ -1,0 +1,19 @@
+Stocktake • short lot  |  SHORT  |  1 ha
+Scale 0.25 kg  |  Credit germination + hard=False + dormant=False
+Input SHA-256 be40dac3b166760ceefc83532b514c1f65f25cdc95b3e5fdce0ca353b2346600
+
+LOT WEIGHTS (kg bulk); fixed draws before single-species top-ups
+R-empty  WEIGH 0  |  stock 3  left 3  [zero_credited_yield]
+  leftover below one scale division: 0 kg bulk
+  tag Synthetic test label A
+  Radish: 100% pure × 0% credited × 0 = 0 kg PLS
+    left 0 kg PLS, including 0 in the sub-division tail
+R-open  WEIGH 1  |  stock 1.12  left 0.12  [stock_and_scale_limited]
+  leftover below one scale division: 0.12 kg bulk
+  tag Synthetic test label B
+  Radish: 100% pure × 75% credited × 1 = 0.75 kg PLS
+    left 0.09 kg PLS, including 0.09 in the sub-division tail
+
+SPECIES BALANCE (kg PLS)
+Radish  target 2  supplied 0.75  short 1.25  extra 0
+  shortfall breakdown: 1.16 kg PLS beyond eligible stock + 0.09 kg PLS due to scale divisions
