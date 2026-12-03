@@ -50,3 +50,15 @@ python3 -B -m unittest -v
 - *Preisach modelling of lithium-iron-phosphate battery hysteresis* 利用一阶反转支辨识 Everett 函数。此处采用已知有限阈值格并显式检查每个单元。[原论文](https://www.sciencedirect.com/science/article/pii/S2352152X1530013X)
 - Heslop 等（2020）讨论导数对测量噪声的放大及平滑参数的选择。本实验固定单点有符号扰动，保留原始差分结果以测量放大程度。[原论文](https://doi.org/10.1029/2020JB020418)
 - Hu 等（2018）第 2.1 节描述从正饱和降至反转场、上升测量及使用相邻观测计算混合导数的流程。这里据此限定可测三角区域。[原论文](https://doi.org/10.1002/2017JB015195)
+
+## 缺测时可辨识到什么程度
+
+默认的 `null` 表示带符号线性反演所需的读数缺失。已知继电元质量非负时，一个缺点仍可能有唯一物理解。例如只在 (0,1) 放入质量 2、删去 (1,2) 读数，默认线性式无法给出最后一个时刻；加入非负约束后输出的精确范围为 [2,2]。
+
+```bash
+python3 -B ledger.py examples/one-hole.json --nonnegative
+```
+
+单缺点模式把缺失尾和记作 t，每格质量都是 a+bt。逐格求 a+bt≥0 与 [0,S] 的交集，就得到全部可行 t。对各格和路径在两端回代即得精确范围。多个自由尾和会返回多缺点状态，超出一维区间法的范围。完整但出现负质量的噪声样本标记为非负约束不可行。默认输出仍保留原始负质量。
+
+V2 修复了空权重表的零和类型，验证见 [回归输出](evidence/v2/tests.txt)。V3 加入单缺点非负界并重现了评审反例。[输入](examples/one-hole.json) · [界与逐步数据](evidence/v3/one-hole.json)

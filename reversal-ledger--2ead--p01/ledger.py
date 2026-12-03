@@ -41,7 +41,7 @@ def step_truth(grid, weights, drive):
                 state[lo, hi] = -1
             elif field > previous and field >= hi:
                 state[lo, hi] = 1
-        output.append(sum(w * state[c] for c, w in weights.items()))
+        output.append(sum((w * state[c] for c, w in weights.items()), Fraction()))
         previous = field
     return output
 
@@ -124,7 +124,40 @@ def is_down(cell, history):
     return False
 
 
-def analyze(case):
+def nonnegative_envelope(forms, tails, saturation):
+    """Exact feasible interval for one unmeasured tail, with nonnegative relay masses."""
+    absent = set().union(*(set(row) for row in forms.values())) - tails.keys()
+    if saturation == 0:
+        if any(tails.values()):
+            return {"status": "infeasible"}, None
+        return {"status": "zero_saturation"}, lambda terms: [Fraction(), Fraction()]
+    if len(absent) > 1:
+        return {"status": "multiple_missing_tails", "count": len(absent)}, None
+    if not absent:
+        feasible = all(evaluate(row, tails)[0] >= 0 for row in forms.values())
+        return {"status": "complete" if feasible else "infeasible"}, None
+    point = absent.pop()
+    expanded = {**tails, point: Fraction()}
+    low, high = Fraction(), saturation
+    for terms in forms.values():
+        intercept = evaluate(terms, expanded)[0]
+        slope = terms.get(point, 0)
+        if slope > 0:
+            low = max(low, -intercept / slope)
+        elif slope < 0:
+            high = min(high, -intercept / slope)
+        elif intercept < 0:
+            return {"status": "infeasible"}, None
+    if low > high:
+        return {"status": "infeasible"}, None
+    def interval(terms):
+        intercept = evaluate(terms, expanded)[0]
+        slope = terms.get(point, 0)
+        return sorted([intercept + slope * low, intercept + slope * high])
+    return {"status": "bounded", "point": list(point), "tail_interval": [number(low), number(high)]}, interval
+
+
+def analyze(case, nonnegative=False):
     grid, sat, truth, obs, paths = read_case(case)
     tails = {key: (sat - y) / 2 for key, y in obs.items()}
     tails.update({(r, grid[-1]): Fraction() for r in grid})
@@ -132,10 +165,11 @@ def analyze(case):
     by_field = defaultdict(list)
     for (_, h), y in obs.items():
         by_field[h].append(y)
-    baseline = {h: sum(ys)/len(ys) for h, ys in by_field.items()}
+    baseline = {h: sum(ys, Fraction()) / len(ys) for h, ys in by_field.items()}
 
     forms = {(grid[i], grid[j]): coefficients(grid, i, j)
              for i, j in combinations(range(len(grid)), 2)}
+    envelope, interval = nonnegative_envelope(forms, tails, sat) if nonnegative else (None, None)
     cells = []
     estimates = []
     errors = []
@@ -149,6 +183,8 @@ def analyze(case):
             errors.append(abs(error))
         cells.append(dict(lo=cell[0], hi=cell[1], estimate=number(estimate), truth=number(target),
                           error=number(error), needs=missing))
+        if interval:
+            cells[-1]["nonnegative_range"] = list(map(number, interval(terms)))
     scores = []
     for name, drive in paths.items():
         targets = step_truth(grid, truth, drive) if truth is not None else [None]*len(drive)
@@ -163,6 +199,9 @@ def analyze(case):
             scores.append(dict(path=name, step=t, field=field, truth=number(target), predicted=number(y),
                                baseline=number(mean), error=number(difference(y, target)),
                                baseline_error=number(difference(mean, target)), needs=missing))
+            if interval:
+                low, high = interval(down)
+                scores[-1]["nonnegative_range"] = [number(sat - 2 * high), number(sat - 2 * low)]
     paired = [s for s in scores if s["error"] is not None and s["baseline_error"] is not None]
 
     def max_pair_error(key):
@@ -177,7 +216,7 @@ def analyze(case):
                    predicted_steps=sum(s["predicted"] is not None for s in scores), total_steps=len(scores),
                    paired_steps=len(paired), paired_max_error=max_pair_error("error"),
                    paired_baseline_max_error=max_pair_error("baseline_error"))
-    return dict(grid=grid, saturation=number(sat), observations=[[r,h,number(y)] for (r,h),y in sorted(obs.items())],
+    return dict(**({"nonnegative_envelope": envelope} if nonnegative else {}), grid=grid, saturation=number(sat), observations=[[r,h,number(y)] for (r,h),y in sorted(obs.items())],
                 cells=cells, steps=scores, metrics=metrics)
 
 
@@ -185,10 +224,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="JSON weight or observation case")
     parser.add_argument("--output", type=Path, help="optional JSON result file")
+    parser.add_argument("--nonnegative", action="store_true", help="also bound a single missing tail using nonnegative relay mass constraints")
     args = parser.parse_args()
     try:
         case = json.loads(args.input.read_text(encoding="utf-8"), parse_float=str)
-        report = json.dumps(analyze(case), indent=2, ensure_ascii=False) + "\n"
+        report = json.dumps(analyze(case, args.nonnegative), indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.write_text(report, encoding="utf-8")
         else:

@@ -48,3 +48,12 @@ diff evidence/summary.json my-results/summary.json
 ```
 
 `repair.py` 含修订器及重放入口，`oracle4.py` 只实现独立的直接邻位图，`v0_probe.py` 验证配偶提升假设，`study.py` 生成完整比较和规模对照。`evidence/` 保留实际输出，`examples/` 保存小型输入。实现和生成数据均为本批次编写，来源仅作方法与问题参照，无第三方数据或程序依赖。项目负责人为批次 20261202-2ead8e54c8 的 P04，代理角色 /root/p04。[迭代记录](docs/stages.md)
+
+## 为什么这个八人档案一定要改两次
+
+```bash
+python bounds.py examples/two-cycles.json
+python repair.py solve examples/two-cycles.json
+```
+
+上界来自可重放的两步修订。下界检查器枚举互不重叠、成员全部优先组内且组内无稳定解的偶数组。若完全未动某组，组内全配就有阻挡对；若有人外配，外配人数为正偶数，其中两位都更愿意彼此配对。每个这样的组至少需要一次组员偏好改动。检查器求能同时使用的最大不相交组数，在此返回 2。一般输入该界可能为零；它是能独立解释的下界。[下界](evidence/two-cycles-bound.json) · [上界证书](evidence/two-cycles-repair.json)

@@ -1,0 +1,13 @@
+{
+  "slot": "P05",
+  "title": "墨阶回正",
+  "slug": "tone-ladder",
+  "category": "C",
+  "owner": "p05",
+  "directory": "tone-ladder--2ead--p05",
+  "status": "V1 ready for independent review",
+  "entry": "python tone.py examples/baseline.csv --target examples/target.csv --reprint examples/reprint.csv --out build/proof",
+  "mechanism": "Per-sheet Murray–Davies conversion, weighted isotonic fit, interval inversion and paired reprint verification",
+  "evidence": ["evidence/sample-run/run.json", "evidence/v1-tests.txt", "evidence/v1-cli.txt", "docs/stages.md"],
+  "limits": "Single ink and condition. Original demonstration data are synthetic. Physical press and instrument compatibility unverified."
+}

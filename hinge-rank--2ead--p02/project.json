@@ -4,7 +4,7 @@
   "title": "铰架秩证",
   "category": "F",
   "path": "hinge-rank--2ead--p02",
-  "core_mechanism": "用 Laman 子集上界与有理数雅可比秩比较同一根撑杆在抽象图和给定构形中的独立增量。",
+  "core_mechanism": "对不超过九点的简单图按 Laman 子集不等式贪心选择独立杆件得一般秩；对实际二维坐标构造长度平方约束的雅可比矩阵，分数消元，比较每根候选斜撑的独立增量。",
   "keywords": [
     "平面刚性",
     "有理数",
@@ -12,10 +12,10 @@
     "无穷小运动",
     "加撑"
   ],
-  "status": "研究、独立审查及复验通过",
-  "version": "V3",
-  "demo": "evidence/brace-demo.txt",
-  "run": "python hinge.py examples/leaf.json --brace C E",
+  "status": "研究已复验",
+  "version": "V4",
+  "demo": "evidence/brace-comparison.png",
+  "run": "python -B hinge.py examples/leaf.json",
   "evidence": [
     "evidence/v0.txt",
     "evidence/study.json",
@@ -26,9 +26,12 @@
     "evidence/tests-v3.txt",
     "evidence/v3-sources.sha256"
   ],
-  "review": "review.md",
+  "review": "reviews/README.md",
   "figure": "evidence/brace-comparison.png",
   "purpose": "区分整体计数、一般刚性秩与给定构形一阶刚性，并核验撑杆选择。",
   "action": "移动顶点、选择候选撑杆，比较两个秩增量并直接验算证明。",
-  "owner": "/root/p02"
+  "owner": "/root/p02",
+  "slot": "P02",
+  "inputs_outputs": "顶点有理坐标、杆件、候选撑杆 → 两种秩、局部过密子集或零空间速度、候选撑杆增量。",
+  "research_verdict": "在声明的离散模型或有限实验范围内获得支持"
 }

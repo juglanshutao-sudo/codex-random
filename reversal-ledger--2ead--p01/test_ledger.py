@@ -36,6 +36,10 @@ class LedgerTests(unittest.TestCase):
         self.assertTrue(all(s["truth"] is None for s in replay["steps"]))
         self.assertEqual([s["predicted"] for s in replay["steps"]], [s["truth"] for s in analyze(EXAMPLE)["steps"]])
 
+    def test_empty_grid_of_weights(self):
+        case = dict(grid=[0, 1], weights=[], paths={"x": [0, 1]})
+        self.assertEqual(analyze(case)["metrics"]["paired_max_error"], 0)
+
     def test_impossible_scan_is_rejected(self):
         with self.assertRaises(ValueError):
             analyze(dict(grid=[0,1], saturation=1, observations=[[1,0,0]], paths={"a":[0]}))

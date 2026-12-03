@@ -1,8 +1,17 @@
 """Verify brace-specific proofs from a saved hinge.py --json report."""
 import argparse
+from decimal import Decimal
+import re
 from fractions import Fraction
 import json
 from pathlib import Path
+
+
+def proof_value(text):
+    if not isinstance(text, str) or not re.fullmatch(r"-?[0-9]+(?:/[1-9][0-9]*)?", text):
+        raise ValueError("证书系数须为整数字符串或规范分数")
+    top, _, bottom = text.partition("/")
+    return Fraction(int(Decimal(top)), int(Decimal(bottom or "1")))
 
 
 def row(points, edge):
@@ -31,7 +40,7 @@ def check_state(state):
         candidate = row(points, option["edge"])
         proof = option["realized_proof"]
         if option["realized_gain"] == 1 and proof["kind"] == "unit_rate_motion":
-            velocity = {name: tuple(map(Fraction, xy)) for name, xy in proof["velocities"].items()}
+            velocity = {name: tuple(map(proof_value, xy)) for name, xy in proof["velocities"].items()}
             if (velocity.keys() != points.keys() or any(len(xy) != 2 for xy in velocity.values()) or
                     any(rates(bar, velocity) for bar in bars.values()) or rates(candidate, velocity) != 1):
                 raise ValueError(f"单位导数运动验证失败 {option['edge']}")
@@ -39,7 +48,7 @@ def check_state(state):
             total = {name: [Fraction(0), Fraction(0)] for name in points}
             for term in proof["terms"]:
                 basis = bars[frozenset(term["edge"])]
-                weight = Fraction(term["weight"])
+                weight = proof_value(term["weight"])
                 for n, xy in basis.items():
                     for axis in (0, 1):
                         total[n][axis] += weight * xy[axis]

@@ -86,6 +86,11 @@ def named(edge, names):
     return [names[v] for v in edge]
 
 
+def proof_text(value):
+    top = str(Decimal(value.numerator))
+    return top if value.denominator == 1 else top + "/" + str(Decimal(value.denominator))
+
+
 def describe(names, points, bars, candidates):
     n = len(names)
     basis, rejections = generic_basis(n, bars)
@@ -95,18 +100,18 @@ def describe(names, points, bars, candidates):
     witness = None
     if vector is not None:
         residuals = [sum(v * w for v, w in zip(row, vector)) for row in rows]
-        witness = {"velocities": {name: list(map(str, vector[2*i:2*i+2])) for i, name in enumerate(names)},
-                   "bar_residuals": list(map(str, residuals)), "trivial_plus_witness_rank": trivial + 1}
+        witness = {"velocities": {name: list(map(proof_text, vector[2*i:2*i+2])) for i, name in enumerate(names)},
+                   "bar_residuals": list(map(proof_text, residuals)), "trivial_plus_witness_rank": trivial + 1}
     options = []
     for edge in candidates:
         enhanced, _ = generic_basis(n, basis + [edge])
         candidate_row = rigidity_matrix(points, [edge])[0]
         kind, certificate = brace_proof(rows, candidate_row)
         if kind == "unit_rate_motion":
-            proof = {"kind": kind, "velocities": {name: list(map(str, certificate[2*i:2*i+2]))
+            proof = {"kind": kind, "velocities": {name: list(map(proof_text, certificate[2*i:2*i+2]))
                                                  for i, name in enumerate(names)}}
         else:
-            proof = {"kind": kind, "terms": [{"edge": named(bar, names), "weight": str(weight)}
+            proof = {"kind": kind, "terms": [{"edge": named(bar, names), "weight": proof_text(weight)}
                                              for bar, weight in zip(bars, certificate) if weight]}
         options.append({"edge": named(edge, names), "generic_gain": len(enhanced) - len(basis),
                         "realized_gain": int(kind == "unit_rate_motion"), "realized_proof": proof})

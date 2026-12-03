@@ -100,3 +100,31 @@ def census_rows(rule, length):
         else:
             for bit in (1, 0):
                 pending.append((prefix + str(bit), product(matrix, edges[bit])))
+
+
+def indexed_witness(rule, target, matrix, index):
+    """Select a closed walk in start-pair and then next-pair order, indexed from zero."""
+    if not 0 <= index < sum(matrix[i][i] for i in range(4)):
+        raise ValueError("index must be less than the closed count and nonnegative")
+    for start in range(4):
+        if index < matrix[start][start]:
+            break
+        index -= matrix[start][start]
+    edges = transitions(rule)
+    ways = [None] * (len(target) + 1)
+    ways[-1] = tuple(int(state == start) for state in range(4))
+    for t in range(len(target) - 1, -1, -1):
+        ways[t] = tuple(sum(ways[t + 1][dest] for dest, arc in enumerate(row) if arc)
+                        for row in edges[int(target[t])])
+    state = start
+    bits = []
+    for t, bit in enumerate(target):
+        bits.append(str(state & 1))
+        for dest, arc in enumerate(edges[int(bit)][state]):
+            if arc:
+                count = ways[t + 1][dest]
+                if index < count:
+                    state = dest
+                    break
+                index -= count
+    return "".join(bits)

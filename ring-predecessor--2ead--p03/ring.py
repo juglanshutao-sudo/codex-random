@@ -6,7 +6,7 @@ from decimal import Decimal
 import json
 
 from oracle import replay
-from transfer import boundary_counts, census_rows, repeated_product, witness
+from transfer import boundary_counts, census_rows, indexed_witness, repeated_product, witness
 
 CENSUS_LIMIT = 16
 WITNESS_LIMIT = 100_000
@@ -18,16 +18,26 @@ def decimal_string(value):
     return str(Decimal(value))
 
 
-def query(rule, pattern, repeat=1, with_witness=False):
+def query(rule, pattern, repeat=1, with_witness=False, index=None):
     length = len(pattern) * repeat
-    if with_witness and length > WITNESS_LIMIT:
-        raise ValueError(f"explicit witnesses limited to {WITNESS_LIMIT} cells; omit --witness for counts")
     matrix = repeated_product(rule, pattern, repeat)
     closed, open_count = boundary_counts(matrix)
     result = dict(rule=rule, pattern=pattern, repeat=repeat, length=length,
                   closed=decimal_string(closed), open=decimal_string(open_count),
                   open_excess=decimal_string(open_count - closed))
-    if with_witness:
+    if index is not None:
+        if length > 4096:
+            raise ValueError("indexed walks limited to 4096 cells")
+        target = pattern * repeat
+        example = indexed_witness(rule, target, matrix, index)
+        if replay(rule, example) != target:
+            raise ArithmeticError("indexed witness failed replay")
+        result.update(index=index, witness=example, replay=target)
+    elif with_witness and not closed:
+        result.update(witness=None, replay=None)
+    elif with_witness:
+        if length > WITNESS_LIMIT:
+            raise ValueError(f"explicit witnesses limited to {WITNESS_LIMIT} cells; omit --witness for counts")
         target = pattern * repeat
         example = witness(rule, target, matrix)
         next_state = replay(rule, example) if example is not None else None
@@ -67,6 +77,7 @@ def main():
     single = commands.add_parser("count", help="count preimages of an observed pattern")
     single.add_argument("rule", type=int)
     single.add_argument("pattern", help="observed bit string, in left-to-right order")
+    single.add_argument("--index", type=int, help="select a zero-based distinct preimage by exact closed-walk rank")
     single.add_argument("--repeat", type=int, default=1)
     single.add_argument("--witness", action="store_true", help="emit a predecessor and its replay if possible")
     all_targets = commands.add_parser("census", help="classify every possible observation")
@@ -76,7 +87,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == "count":
-            result = query(args.rule, args.pattern, args.repeat, args.witness)
+            result = query(args.rule, args.pattern, args.repeat, args.witness, args.index)
         else:
             result = census(args.rule, args.length, args.by_target)
     except ValueError as exc:
