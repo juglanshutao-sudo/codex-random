@@ -585,6 +585,29 @@
     "path": "bdf-kerntable--8e47ad13--p05"
   },
   {
+    "title": "Bead Counterpoint",
+    "summary": "双行的符号置换分解为循环，交换非平凡真子循环，同时保持每行每列的音符多重集",
+    "category": "D",
+    "status": "研发及独立复验通过",
+    "source": "bead-counterpoint--0c9c--p14/project.json",
+    "source_sha256": "75b98b50ee7ec01c5daaab8868aee1afa696c37a0f5f28e0f0306f47230b887f",
+    "project_id": "20261202-0c9c263bc407-P14",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/duet-ab.wav",
+    "run": "python -B bead.py suggest examples/lanterns.json --goal smooth",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "Latin square",
+      "row cycle",
+      "counterpoint",
+      "MIDI",
+      "audition",
+      "melodic contour"
+    ],
+    "path": "bead-counterpoint--0c9c--p14"
+  },
+  {
     "title": "Bead Partition",
     "summary": "One-based static selection algebra over sparse intervals with group-membership multiplicity and source-line provenance",
     "category": "C",
@@ -797,6 +820,29 @@
     "run": "python -B binder.py replay evidence/cross-scope.json --step 0 --indices --explain",
     "batch_id": "20261201-60acf055",
     "path": "binder-trace--60acf055--p13"
+  },
+  {
+    "title": "Binding Proof",
+    "summary": "用 Pratt 解析与带结合方向的上下文比较求括号并验证 AST 往返",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "binding-proof--0c9c--p13/project.json",
+    "source_sha256": "b90cbdbf81836419c61052a89820de44ec3622eead19c6c0963d91dad614a7bc",
+    "project_id": "20261202-0c9c263bc407-P13",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/mixed-report.json",
+    "run": "python -B binding.py examples/mixed.json",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "Pratt",
+      "AST",
+      "最少括号",
+      "表达式打印",
+      "动态规划",
+      "编译器"
+    ],
+    "path": "binding-proof--0c9c--p13"
   },
   {
     "title": "Binomial Coverage Atlas",
@@ -1165,6 +1211,28 @@
     "run": "make demo",
     "batch_id": "20261202-d5305138",
     "path": "boundary-vault--d5305138--p11"
+  },
+  {
+    "title": "Boxmark Reconcile · 箱号复核",
+    "summary": "ISO 6346 校验约束结合人工许可的 OCR 混淆及双源对照，列出见证",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "boxmark-reconcile--0c9c--p08/project.json",
+    "source_sha256": "a5d6ccc601d44f805e589d11a5c5f1fa851c85db471ba724c3ca56da34dc1f05",
+    "project_id": "20261202-0c9c263bc407-P08",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/v3-conflict.json",
+    "run": "python -B boxmark.py MSCU9721961",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "集装箱",
+      "OCR",
+      "双份抄录",
+      "ISO 6346",
+      "校验位"
+    ],
+    "path": "boxmark-reconcile--0c9c--p08"
   },
   {
     "title": "夹逼求根账 · Bracket Ledger",
@@ -4017,6 +4085,28 @@
     "path": "decimal-witness--7c41--p16"
   },
   {
+    "title": "Degree Witness",
+    "summary": "Gale–Ryser 前缀不等式反例或构造性实现，独立核对边集",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "degree-witness--0c9c--p16/project.json",
+    "source_sha256": "26e00fe3987660f959e8994e276587cf7bdbd65c862e8320d3f4e399291c998c",
+    "project_id": "20261202-0c9c263bc407-P16",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/loom.png",
+    "run": "python -B witness.py examples/loom.json -o my-proof.json --sheet my-sheet.html",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "简单二部图",
+      "Gale–Ryser",
+      "零一矩阵",
+      "精确度数",
+      "唯一性"
+    ],
+    "path": "degree-witness--0c9c--p16"
+  },
+  {
     "title": "Delay Ladder",
     "summary": "Elmore 一阶矩传播与阶跃半幅过零时间对照并分析极点分布",
     "category": "F",
@@ -5645,6 +5735,27 @@
       "Fox Thread"
     ],
     "path": "fox-thread--7c41--p09"
+  },
+  {
+    "title": "Frame Jetty",
+    "summary": "COBS 的流式有界接收、坏帧拒绝与下一分隔点恢复",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "frame-jetty--0c9c--p11/project.json",
+    "source_sha256": "fccd26f95ec5d9186034474e718215fbe4bab3a9923892c80f9416df33d85dab",
+    "project_id": "20261202-0c9c263bc407-P11",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/packets.cobs",
+    "run": "python -B framejetty.py inspect examples/packets.cobs --chunk 2",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "COBS",
+      "串口",
+      "二进制",
+      "流式解码"
+    ],
+    "path": "frame-jetty--0c9c--p11"
   },
   {
     "title": "Frame Lattice · 桁架力学实验台",
@@ -8096,6 +8207,21 @@
     "path": "lantern-survival--e903cee0--p03"
   },
   {
+    "title": "Last Double",
+    "summary": "点格棋额外回合与链控制，附精确小盘对手及可回放残局",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "last-double--0c9c--p15/project.json",
+    "source_sha256": "12f8cc9bae420fc3200bfaf1442772e897b2a108ac31ca760c7e6ae03e1eda97",
+    "project_id": "20261202-0c9c263bc407-P15",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261202-0c9c263bc407",
+    "path": "last-double--0c9c--p15"
+  },
+  {
     "title": "最后一筐床单",
     "summary": "原创中文 pantoum 三联诗，每首四节四行，八个独立原句按 ABCD / BEDF / EGFH / GCHA 重现；新邻行与断句使旧句改变说话对象。三个时点各完成一个叙事转折。",
     "category": "A",
@@ -8815,6 +8941,29 @@
     "path": "lumen-rake--e903cee0--p09"
   },
   {
+    "title": "Lux Rotation · 展品轮换账本",
+    "summary": "按带时区的实测照度和展期分段积分，将无数据时段转换为上下界",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "lux-rotation--0c9c--p07/project.json",
+    "source_sha256": "8e2a2f831454acfd4ce6f81a33bf42673886596dfefbf2eb8d9f2643aa54b335",
+    "project_id": "20261202-0c9c263bc407-P07",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/rotation.txt",
+    "run": "python -B lux.py examples/rotation.json examples/gallery.csv",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "博物馆",
+      "藏品照明",
+      "lux-hour",
+      "断测",
+      "积分",
+      "夏令时"
+    ],
+    "path": "lux-rotation--0c9c--p07"
+  },
+  {
     "title": "Marble Parish",
     "summary": "掩码记录珠位、每次跨跳减一，线性位置类不变量可快速反驳错误终点，并搜索可行残局并打印",
     "category": "B",
@@ -9333,6 +9482,29 @@
     "run": "python3 catalog.py examples/ordered.json --rank 2",
     "batch_id": "20261202-ef739a",
     "path": "missing-ribbon--ef739a--p13"
+  },
+  {
+    "title": "Missing Strand · 缺掉的线",
+    "summary": "原创分层乐句与掩蔽片段构成听觉连续错觉，随谱指示实际发声区间",
+    "category": "A",
+    "status": "研发及独立复验通过",
+    "source": "missing-strand--0c9c--p10/project.json",
+    "source_sha256": "65a6a598eba5c5c56b5571f4b3b9849975c96ea2d5535f4fe2d84823f735b79c",
+    "project_id": "20261202-0c9c263bc407-P10",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "release/moving-score.mp4",
+    "run": "python -B verify.py",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "听觉连续",
+      "原创音乐",
+      "时频谱",
+      "物理剪切",
+      "遮蔽",
+      "对照干声"
+    ],
+    "path": "missing-strand--0c9c--p10"
   },
   {
     "title": "Mix Ticket · 分段面团称量单",
@@ -10349,6 +10521,21 @@
     "path": "pairseat--13021313--p11"
   },
   {
+    "title": "Pairwise Margin",
+    "summary": "带格容量约束的整数运输上下界，输出可行见证表，比较极小极大选格与最大对角基线",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "pairwise-margin--0c9c--p04/project.json",
+    "source_sha256": "4661a931cf8aeed015adb896c8c8490fe533c3baefdbb58f1b777b0429d47678",
+    "project_id": "20261202-0c9c263bc407-P04",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/witnesses.png",
+    "run": "python -B run.py examples/desk.json --audit",
+    "batch_id": "20261202-0c9c263bc407",
+    "path": "pairwise-margin--0c9c--p04"
+  },
+  {
     "title": "Palace of Sums",
     "summary": "列进位约束搜索生成或验证唯一解，不泄露非请求答案",
     "category": "B",
@@ -10700,6 +10887,28 @@
       "音乐档案"
     ],
     "path": "paula-map--8e47ad13--p08"
+  },
+  {
+    "title": "Pearl Circuit",
+    "summary": "同时验证相邻转弯和单环连通，提供可复玩的题组、撤销与解题反馈",
+    "category": "B",
+    "status": "研发及独立复验通过",
+    "source": "pearl-circuit--0c9c--p09/project.json",
+    "source_sha256": "d6561d2610b371a6d08011be88d467d837a165fb0ae8e50b0527c79242ed5c4b",
+    "project_id": "20261202-0c9c263bc407-P09",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3000 --bind 127.0.0.1",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "Masyu",
+      "单环",
+      "逻辑谜题",
+      "撤销",
+      "唯一解"
+    ],
+    "path": "pearl-circuit--0c9c--p09"
   },
   {
     "title": "石库 · Pebble Vault",
@@ -14238,6 +14447,21 @@
     "path": "queue-orbit--c1d9afb7--p02"
   },
   {
+    "title": "Queue Toll",
+    "summary": "隐去服务时长，模拟有行走成本的换队并测逐人损益",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "queue-toll--0c9c--p03/project.json",
+    "source_sha256": "f6e4ca9b26acbfcd287b47b2cd012a320313e3b3cfa34c339950471ee4edadfe",
+    "project_id": "20261202-0c9c263bc407-P03",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "results/summary.csv",
+    "run": "python -B lab.py sweep --out /tmp/queue-study",
+    "batch_id": "20261202-0c9c263bc407",
+    "path": "queue-toll--0c9c--p03"
+  },
+  {
     "title": "Quiet Ladder · 弱音的八位量化实验",
     "summary": "固定满量程的 8 位 μ-law 和线性量化在扫幅与过载上比较信噪比",
     "category": "F",
@@ -15216,6 +15440,29 @@
     "run": "python3 quarry.py examples/history.json",
     "batch_id": "20261201-68f0cdf3",
     "path": "retry-quarry--68f0cdf3--p08"
+  },
+  {
+    "title": "Return Bus · 远端返送校线台",
+    "summary": "以有向图传播增益与路径证据，检出重复/间接自返和缺失",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "return-bus--0c9c--p05/project.json",
+    "source_sha256": "b4ccf2f953dd2d9684e71201aed26e30a0b6c0795a8d1548690bb3a3d74bb821",
+    "project_id": "20261202-0c9c263bc407-P05",
+    "version": "V3",
+    "review": "reviews/p04.md",
+    "demo": "evidence/to-london.wav",
+    "run": "python -B verify.py",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "audio",
+      "mix minus",
+      "remote guest",
+      "linear gain",
+      "PCM",
+      "bus routing"
+    ],
+    "path": "return-bus--0c9c--p05"
   },
   {
     "title": "逆页机 · Reverse Leaf",
@@ -17043,6 +17290,21 @@
     "path": "shuttle-score"
   },
   {
+    "title": "Sidelobe Ledger",
+    "summary": "基于合成可见度的脏波束与 Högbom CLEAN 盲源恢复对照",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "sidelobe-ledger--0c9c--p02/project.json",
+    "source_sha256": "40cbe36452e41293195ef48c6cbadfe6b76fa2f055333f3d495128dcee60973c",
+    "project_id": "20261202-0c9c263bc407-P02",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "results/example.png",
+    "run": "python -B experiment.py sweep --out replay",
+    "batch_id": "20261202-0c9c263bc407",
+    "path": "sidelobe-ledger--0c9c--p02"
+  },
+  {
     "title": "目镜漂移标定簿 · Sidereal Crossing",
     "summary": "关跟踪恒星过场计时按赤纬校正，逐光路出具可追溯真视场标定卡",
     "category": "C",
@@ -17436,6 +17698,21 @@
     "run": "python3 emulsion.py --lat 31.23 --lon 121.47 --season autumn --year 2025 --seed 507 --output shanghai-print",
     "batch_id": "20261201-2791e7e3",
     "path": "solar-emulsion--2791--p11"
+  },
+  {
+    "title": "Soliton Post",
+    "summary": "按接收开销配对比较 LT 度分布，用 GF(2) 秩区分信息不足与剥离停滞",
+    "category": "F",
+    "status": "研发及独立复验通过",
+    "source": "soliton-post--0c9c--p01/project.json",
+    "source_sha256": "3e239371ff13b5f4b91401b060cdf1f841f11c057be8f7045570bbdd1c7a4059",
+    "project_id": "20261202-0c9c263bc407-P01",
+    "version": "V3",
+    "review": "reviews/",
+    "demo": "evidence/finite-recovery.png",
+    "run": "python -B tests.py -v",
+    "batch_id": "20261202-0c9c263bc407",
+    "path": "soliton-post--0c9c--p01"
   },
   {
     "title": "Sonogram Letterpress",
@@ -18981,6 +19258,27 @@
     "path": "tag-loom--33f78d6c--p11"
   },
   {
+    "title": "Tag Orbit",
+    "summary": "周期程序指针与位队列联合决定动态追加；回放和有限运行证书验证",
+    "category": "G",
+    "status": "研发及独立复验通过",
+    "source": "tag-orbit--0c9c--p12/project.json",
+    "source_sha256": "073d9eec4d380f7e495123587203b7226f86e8045d86efea359f7df51d720349",
+    "project_id": "20261202-0c9c263bc407-P12",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "examples/middle.trace",
+    "run": "python -B tag.py walk examples/phase-trap.json",
+    "batch_id": "20261202-0c9c263bc407",
+    "keywords": [
+      "cyclic tag system",
+      "Brent",
+      "reversible debugger",
+      "certificate"
+    ],
+    "path": "tag-orbit--0c9c--p12"
+  },
+  {
     "title": "异质计数的尾部抽样",
     "summary": "用二分求统一 log-odds 偏移令新分布期望落在阈值处，以对数似然比回权；动态规划独立计算尾概率和估计器二阶矩。",
     "category": "F",
@@ -20236,6 +20534,21 @@
       "directed edges"
     ],
     "path": "turn-relation-book--18dc73--p05"
+  },
+  {
+    "title": "Turn Rest",
+    "summary": "合并多声部活动与变速时间，再全局优化分页",
+    "category": "C",
+    "status": "研发及独立复验通过",
+    "source": "turn-rest--0c9c--p06/project.json",
+    "source_sha256": "637e4be8da7f4f8a373cc843104c605c93bf0af0f9207e6fe0a8eec1e443d060",
+    "project_id": "20261202-0c9c263bc407-P06",
+    "version": "V3",
+    "review": "reviews/acceptance.md",
+    "demo": "evidence/lantern.png",
+    "run": "python -B turnrest.py examples/lantern.musicxml --capacity 6 --seconds 1.5 --out my-edition",
+    "batch_id": "20261202-0c9c263bc407",
+    "path": "turn-rest--0c9c--p06"
   },
   {
     "title": "Turn Rest",

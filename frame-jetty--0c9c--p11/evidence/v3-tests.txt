@@ -1,0 +1,14 @@
+test_chunk_range (test_cli.CaptureCLI.test_chunk_range) ... ok
+test_record_errors_preserve_completed_prefix (test_cli.CaptureCLI.test_record_errors_preserve_completed_prefix) ... ok
+test_records_preserve_empty_and_multiple_payloads (test_cli.CaptureCLI.test_records_preserve_empty_and_multiple_payloads) ... ok
+test_recovery_to_archive (test_cli.CaptureCLI.test_recovery_to_archive) ... ok
+test_archive_short_reads (test_framejetty.WireTests.test_archive_short_reads) ... ok
+test_exact_boundary (test_framejetty.WireTests.test_exact_boundary) ... ok
+test_golden (test_framejetty.WireTests.test_golden) ... ok
+test_offsets_every_partition (test_framejetty.WireTests.test_offsets_every_partition) ... ok
+test_oversize_and_eof (test_framejetty.WireTests.test_oversize_and_eof) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.730s
+
+OK
