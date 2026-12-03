@@ -1,0 +1,22 @@
+{
+  "triangle": 0,
+  "corner": {
+    "winner": 1,
+    "reason": "stuck"
+  },
+  "east": {
+    "winner": 0,
+    "reason": "own"
+  },
+  "west": {
+    "winner": 1,
+    "reason": "goal"
+  },
+  "seeds": 64,
+  "outcomes": {
+    "stuck": 39,
+    "goal": 13,
+    "own": 12
+  },
+  "longest": 121
+}

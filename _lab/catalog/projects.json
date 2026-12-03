@@ -4141,6 +4141,21 @@
     "path": "codec-verdict--68f0cdf3--p15"
   },
   {
+    "title": "衍纸定长尺",
+    "summary": "用阿基米德螺线弧长反解紧卷圈数，安排量尺、检定线、裁切清单与可测量图版。",
+    "category": "D",
+    "status": "已完成独立复验",
+    "source": "coil-template--4877--p14/project.json",
+    "source_sha256": "08f4a812791c95a523b1d642df9551b8fd034717bfe8a20ddf881168348f488c",
+    "project_id": "20261202-4877b1d2b9-P14",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "demo/worksheet.pdf",
+    "run": "python3 -B coil.py examples/bench.csv --paper A4 --out my-sheets",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "coil-template--4877--p14"
+  },
+  {
     "title": "碰撞计数台",
     "summary": "在等宽等深同哈希的 Count-Min Sketch 上对照普通加一与仅提升最小值的 conservative update，按频率阶层量化碰撞误差",
     "category": "G",
@@ -5010,6 +5025,21 @@
     "run": "python3 eclipse.py trace --rate 3 --duration 10 --seed 41",
     "batch_id": "20261201-fd6c785e3e",
     "path": "counter-eclipse--fd6--p03"
+  },
+  {
+    "title": "列表编号校样",
+    "summary": "实现 CSS Counter Styles 的子集算法、范围、补位、负号与 fallback；能与真实浏览器示例核对。",
+    "category": "C",
+    "status": "已完成独立复验",
+    "source": "counter-specimen--4877--p08/project.json",
+    "source_sha256": "d72250f3f36f541b98ffe7decdd0eb38de19d954849044b05ad291240678379a",
+    "project_id": "20261202-4877b1d2b9-P08",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/v3/accents.pdf",
+    "run": "node counter.mjs examples/accents.json cs-accent 1,2,3,2,4..7 --audit",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "counter-specimen--4877--p08"
   },
   {
     "title": "守恒缺读账本 · Countergap Ledger",
@@ -8784,6 +8814,21 @@
     "path": "folded-night-moths--c42c47--p09"
   },
   {
+    "title": "折起站台",
+    "summary": "以实体内折隐藏中栏，外侧人物几何与两侧句段在折缝重新配准，组成原创连作及可核准打印模板。",
+    "category": "A",
+    "status": "已完成独立复验",
+    "source": "folded-platform--4877--p16/project.json",
+    "source_sha256": "8bbc96ecaf0e37d8212692e36486fc5ddb0aee35c5f907773c6ddbe942fb792d",
+    "project_id": "20261202-4877b1d2b9-P16",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "art/platform-a4.pdf",
+    "run": "python3 -B build.py --out my-proof",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "folded-platform--4877--p16"
+  },
+  {
     "title": "归档建议台",
     "summary": "从有标签路径训练词元模型、以置信度拒答、人工反馈后再估计",
     "category": "E",
@@ -9744,6 +9789,21 @@
     "path": "gauge-shaper--7ef6--p07"
   },
   {
+    "title": "方格素因子",
+    "summary": "范数分解联动高斯欧几里得算法和分裂有理素数的平方和表示，输出逐因子整除证书与见证。",
+    "category": "G",
+    "status": "已完成独立复验",
+    "source": "gaussian-factors--4877--p15/project.json",
+    "source_sha256": "2a6d02643cd9b8ac00e3180e1a06c8b1ba51d25d0c4728f7568e1959ecdb5708",
+    "project_id": "20261202-4877b1d2b9-P15",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "examples/111-plus-78i.txt",
+    "run": "python3 -B gaussian.py factor 111 78",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "gaussian-factors--4877--p15"
+  },
+  {
     "title": "齿轮历 Gear Almanac",
     "summary": "广义 CRT 合并、原始规则最小冲突见证、整数序列计数及按秩分页",
     "category": "G",
@@ -9776,6 +9836,21 @@
     "demo": "examples/mill.ged",
     "batch_id": "20261201-b7f31",
     "path": "gedcom-kin--b7f31--p06"
+  },
+  {
+    "title": "双子文集",
+    "summary": "同源 Gemini 链接、章节与标题定位转换，保留预排版语义并生成 EPUB 阅读顺序与导航。",
+    "category": "C",
+    "status": "已完成独立复验",
+    "source": "gemtext-folio--4877--p05/project.json",
+    "source_sha256": "dfdb7369d8d116ac00e4f4c69d01c3ca14ef8d8698b277c534adbf9736a7aaf9",
+    "project_id": "20261202-4877b1d2b9-P05",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "example/fog-radio.epub",
+    "run": "python3 -B folio.py build example/folio.json fog-radio.epub",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "gemtext-folio--4877--p05"
   },
   {
     "title": "分度轮手册",
@@ -11692,6 +11767,21 @@
     "run": "python3 -B issue_clock.py query examples/tradeoff.json --cap 3 --resources examples/shared-unit.json",
     "batch_id": "20261201-fadabdc2",
     "path": "issue-clock--fadabdc2--p03"
+  },
+  {
+    "title": "试题计分镜",
+    "summary": "解析 QTI choiceInteraction、match_correct/map_response，对合法选项组合计分并给反直觉得分证据。",
+    "category": "C",
+    "status": "已完成独立复验",
+    "source": "item-weigh--4877--p07/project.json",
+    "source_sha256": "944efc053bbc24782d7782614c008a182b481d9b7dd3694af130218e3813b036",
+    "project_id": "20261202-4877b1d2b9-P07",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/revision-diff.json",
+    "run": "python3 -B weigh.py examples/press-check.xml --all",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "item-weigh--4877--p07"
   },
   {
     "title": "车流记忆 · Jam Memory",
@@ -13624,6 +13714,21 @@
     "path": "lotline--993475da--p04"
   },
   {
+    "title": "低比分账本",
+    "summary": "Dixon–Coles 四格校正与独立泊松对照；只拟合过去数据，测留出对数分与依赖转移盈亏点。",
+    "category": "F",
+    "status": "已完成独立复验",
+    "source": "low-score-ledger--4877--p03/project.json",
+    "source_sha256": "af3f0b2227c1e42122219cfb2b992628253a7c43fbc46718d860b5fe073d5c61",
+    "project_id": "20261202-4877b1d2b9-P03",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/transfer.png",
+    "run": "python3 -B ledger.py run",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "low-score-ledger--4877--p03"
+  },
+  {
     "title": "LU Afterimage · 混合精度回代实验",
     "summary": "复用FP32因子，FP64修正与70位独立误差对照",
     "category": "F",
@@ -13716,6 +13821,21 @@
     "run": "python3 -B study.py run --input examples/noisy-xor.json --lags 1 2 3 6 --lengths 100 10000",
     "batch_id": "20261202-09cc1fc359",
     "path": "macrostate-memory--09cc1f--p02"
+  },
+  {
+    "title": "震级刻度",
+    "summary": "以离散几何似然对照连续近似及半箱修正，研究数据分箱与小事件漏检时斜率偏差及区间覆盖。",
+    "category": "F",
+    "status": "已完成独立复验",
+    "source": "magnitude-steps--4877--p04/project.json",
+    "source_sha256": "9ce83f829bdcb112cf041ff233435a7ae9c8fc8f14ed9365b80f27db0ac5ce3c",
+    "project_id": "20261202-4877b1d2b9-P04",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/small-coverage.csv",
+    "run": "python3 -B magnitude_steps.py examples/ridgecrest-ml.csv --width 0.01 --first-center 2.0 --cut 0 20 40",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "magnitude-steps--4877--p04"
   },
   {
     "title": "分信规则试排",
@@ -15342,6 +15462,21 @@
     "path": "notebook-attachment-export--48b7b984--p07"
   },
   {
+    "title": "更正沿革",
+    "summary": "区分更新通知和被更新作品，规范 DOI、保留方向与原始字段、区分缺记录和无已知通知。",
+    "category": "C",
+    "status": "已完成独立复验",
+    "source": "notice-trails--4877--p06/project.json",
+    "source_sha256": "060077c486f72a34ca21b6af75079a1526c17b094b4a99e8422f49af72d6b091",
+    "project_id": "20261202-4877b1d2b9-P06",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/dossier.txt",
+    "run": "python3 -B notice_trails.py audit examples/bibliography.txt examples/snapshots/*.json",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "notice-trails--4877--p06"
+  },
+  {
     "title": "临界点环绕簿",
     "summary": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
     "category": "F",
@@ -15553,6 +15688,21 @@
       "整数守恒见证"
     ],
     "path": "once-ledger--cfd2505b6a--p14"
+  },
+  {
+    "title": "缺印鉴定室",
+    "summary": "有限射影平面生成相交恰一的牌，受控单格损坏和全牌交集见证驱动推断关卡。",
+    "category": "B",
+    "status": "已完成独立复验",
+    "source": "one-common-mark--4877--p12/project.json",
+    "source_sha256": "edc4ee7f8f5721c713890ecc0169bd07975277c0c9095e18f1b15142e6e320ba",
+    "project_id": "20261202-4877b1d2b9-P12",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8012 --bind 127.0.0.1",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "one-common-mark--4877--p12"
   },
   {
     "title": "只许一声",
@@ -16549,6 +16699,21 @@
     "path": "passage-clock--fadabdc2--p01"
   },
   {
+    "title": "河网通行组合",
+    "summary": "沿唯一路径乘通行率，按预算比较树动态规划、边际增益贪心和穷举。",
+    "category": "F",
+    "status": "已完成独立复验",
+    "source": "passage-portfolio--4877--p02/project.json",
+    "source_sha256": "cd35272f694b799357173075ea92b017e4251aaf6a49d585631dcf40dea3ff96",
+    "project_id": "20261202-4877b1d2b9-P02",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/budget-curve.json",
+    "run": "python3 -B plan.py evidence/witness.json --curve --verify",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "passage-portfolio--4877--p02"
+  },
+  {
     "title": "光谱过带台",
     "summary": "源带与高斯或分段线性目标响应的交叠积分，按有效源测量归一并列示逐项贡献、区间并集覆盖",
     "category": "C",
@@ -16852,6 +17017,21 @@
     "run": "python phase_study.py --out output/phase",
     "batch_id": "20261201-993475da",
     "path": "pendulum-clock--993475da--p01"
+  },
+  {
+    "title": "摆迹字帖",
+    "summary": "耦合/独立的衰减摆在纸面轨迹上按经过时间分层，时标、近闭合拍频、定相叠印组成一套图版。",
+    "category": "A",
+    "status": "已完成独立复验",
+    "source": "pendulum-types--4877--p10/project.json",
+    "source_sha256": "f5f8f9f7ccba211851e00aec11da12ed88638773c70bddb66cdc090a42f0894e",
+    "project_id": "20261202-4877b1d2b9-P10",
+    "version": "V4",
+    "review": "reviews/README.md",
+    "demo": "plates/pendulum-types.pdf",
+    "run": "python3 -B edition.py --score score.json --phase 0 --out reprint",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "pendulum-types--4877--p10"
   },
   {
     "title": "风旗弯道",
@@ -21815,6 +21995,21 @@
     "path": "rds-typesetter--c714--p08"
   },
   {
+    "title": "折线球场",
+    "summary": "边不可复用，抵达旧点继续行动，抵达新点换手；陷困和进球终局，种子残局与可回放对手。",
+    "category": "B",
+    "status": "已完成独立复验",
+    "source": "rebound-paper--4877--p11/project.json",
+    "source_sha256": "7a8bb3a9b2696a1ee83aaaa6889c1256bbbc99331394eb67d5bfa4a0143d2bc6",
+    "project_id": "20261202-4877b1d2b9-P11",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "rebound-paper--4877--p11"
+  },
+  {
     "title": "回弹车站",
     "summary": "共用双面站牌提供本段旧面步长，一手可沿不重复无向边接力多次，落定后借力牌同时翻面，同起终点可得不同的反击局面。",
     "category": "B",
@@ -24197,6 +24392,21 @@
     "path": "seatfield--d389ba24--p01"
   },
   {
+    "title": "截面计数台",
+    "summary": "合成球体的单切面轮廓与成对切面消失事件计数，对照截距期望、边界偏差、过大间距失效。",
+    "category": "F",
+    "status": "已完成独立复验",
+    "source": "section-census--4877--p01/project.json",
+    "source_sha256": "095b175808ed7e6ffd6c773efb90d7c22c9d1e718077604cdfec274193248571",
+    "project_id": "20261202-4877b1d2b9-P01",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/quantitative/summary.csv",
+    "run": "python3 -B section_census.py run examples/registered.json --out results",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "section-census--4877--p01"
+  },
+  {
     "title": "透物室 · Section Room",
     "summary": "从一个方向照过鹦鹉螺，能量在每条射线上累积，你得到的是一条曲线。把探测器转一个角度再测，曲线会变。透物室把你采到的曲线逐条反投影，让螺壳隔壁、玛瑙条带和莲蓬籽室逐渐显现。",
     "category": "历史",
@@ -26261,6 +26471,21 @@
     "path": "split-ring--e4635f3d--p03"
   },
   {
+    "title": "一耳两路",
+    "summary": "以 ABA– 音组的音程与速度轨迹演奏并保存同拍的分层听辨对照和事件谱。",
+    "category": "A",
+    "status": "已完成独立复验",
+    "source": "split-stream-score--4877--p09/project.json",
+    "source_sha256": "2009a9c49aacf5f45d9baf8b64d9d45c5929d48b32e766705d991306edd290b8",
+    "project_id": "20261202-4877b1d2b9-P09",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "release/one-ear-two-lines.flac",
+    "run": "python3 -B verify.py",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "split-stream-score--4877--p09"
+  },
+  {
     "title": "Spoke Fork",
     "summary": "利用不同模态中张力项按阶数平方而刚度项按四次方增长，解耦线密度已知时的张力与刚度并构造模型失配反例",
     "category": "F",
@@ -27450,6 +27675,21 @@
       "迁移回归"
     ],
     "path": "suite-shift--7f42--p13"
+  },
+  {
+    "title": "望远镜求和簿",
+    "summary": "由 Gosper 正规形与多项式方程求可独立核对的有理证书，验证望远镜恒等式并报告无解或奇点。",
+    "category": "G",
+    "status": "已完成独立复验",
+    "source": "sum-certificate--4877--p13/project.json",
+    "source_sha256": "0d5359aac036faacb912f32cdffaef86a16683b30cdfa6c21edf0d8b022512e3",
+    "project_id": "20261202-4877b1d2b9-P13",
+    "version": "V3",
+    "review": "reviews/README.md",
+    "demo": "evidence/rank-obstruction.json",
+    "run": "python3 -B ledger.py demo",
+    "batch_id": "20261202-4877b1d2b9",
+    "path": "sum-certificate--4877--p13"
   },
   {
     "title": "总点数推断 · Sum Die Studio",

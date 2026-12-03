@@ -1,0 +1,15 @@
+criterion,method,width,observed,target,tolerance,passed
+agreement_4se,slab_center,1,5.856333333333333,5.8999999999999995,0.16488418738034963,True
+agreement_4se,slab_adjusted,1,0.9925988700564972,1.0,0.027946472437347405,True
+agreement_4se,slab_center,3,2.613888888888889,2.633333333333333,0.0644031772255219,True
+agreement_4se,slab_adjusted,3,0.9926160337552742,1.0,0.024456902743869077,True
+agreement_4se,slab_center,8,1.6054166666666667,1.6124999999999998,0.032411735759668554,True
+agreement_4se,slab_adjusted,8,0.9956072351421191,1.0,0.020100301246306084,True
+agreement_4se,pair_center,1,0.9786666666666667,1.0,0.07034895551164434,True
+agreement_4se,pair_center,2,0.988,1.0,0.052230098875184316,True
+agreement_4se,pair_center,5,0.7000666666666667,0.7,0.027368206010070215,True
+agreement_4se,pair_center,14,0.34761904761904766,0.35,0.011287943819210569,True
+positive_edge_excess,slab_touch,1,1.7646666666666666,0,,True
+positive_edge_excess,slab_touch,3,0.7679999999999997,0,,True
+positive_edge_excess,slab_touch,8,0.45333333333333337,0,,True
+wide_gap_shortfall,pair_center,14,0.34761904761904766,1,,True

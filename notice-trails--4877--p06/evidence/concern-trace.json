@@ -1,0 +1,76 @@
+{
+  "link": "L1",
+  "notice": "10.1016/j.lungcan.2026.109332",
+  "affected_work": "10.1016/j.lungcan.2003.10.006",
+  "review": [
+    "multiple reported dates"
+  ],
+  "source_assertions": [
+    {
+      "snapshot": "concern-notice.json",
+      "sha256": "834c089b95af4d0a2ada9953e4e6f865fe811c771db11f4124598c6d688e61f0",
+      "pointer": "/message/update-to/0",
+      "assertion": {
+        "DOI": "10.1016/j.lungcan.2003.10.006",
+        "type": "expression_of_concern",
+        "label": "Expression of concern",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              1
+            ]
+          ],
+          "date-time": "2026-05-01T00:00:00Z",
+          "timestamp": 1777593600000
+        }
+      }
+    },
+    {
+      "snapshot": "concern-original.json",
+      "sha256": "f542c5f7589b3da3817323401d05f752c4044ca37ae3825ce98be189e7a0410d",
+      "pointer": "/message/updated-by/0",
+      "assertion": {
+        "DOI": "10.1016/j.lungcan.2026.109332",
+        "type": "expression_of_concern",
+        "label": "Expression of concern",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              13
+            ]
+          ],
+          "date-time": "2026-02-13T00:00:00Z",
+          "timestamp": 1770940800000
+        }
+      }
+    },
+    {
+      "snapshot": "concern-original.json",
+      "sha256": "f542c5f7589b3da3817323401d05f752c4044ca37ae3825ce98be189e7a0410d",
+      "pointer": "/message/updated-by/1",
+      "assertion": {
+        "DOI": "10.1016/j.lungcan.2026.109332",
+        "type": "expression_of_concern",
+        "label": "Expression of concern",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              1
+            ]
+          ],
+          "date-time": "2026-05-01T00:00:00Z",
+          "timestamp": 1777593600000
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P11",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P11",
+  "title": "折线球场",
+  "category": "B",
+  "core_mechanism": "边不可复用，抵达旧点继续行动，抵达新点换手；陷困和进球终局，种子残局与可回放对手。",
+  "user_action": "玩家在纸笔球场延伸轨迹，借已访问节点连续反弹，把球送入球门，复盘转折。",
+  "input_output": "逐步方向 → 球路、进球或困局、棋谱回放",
+  "path": "rebound-paper--4877--p11",
+  "owner": "/root/p11",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "index.html",
+  "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+  "review": "reviews/README.md",
+  "v1_commit": "539f75f05b20722715ea093b4af8eb35bae515be",
+  "source_commit": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "verified_commits": {
+    "review_games": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P14",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P14",
+  "title": "衍纸定长尺",
+  "category": "D",
+  "core_mechanism": "用阿基米德螺线弧长反解紧卷圈数，安排量尺、检定线、裁切清单与可测量图版。",
+  "user_action": "纸艺作者按纸带长度、厚度和芯半径制作定长纸卷模板并按毫米打印。",
+  "input_output": "毫米材料规格 → 1:1 模板与长度账单",
+  "path": "coil-template--4877--p14",
+  "owner": "/root/p14",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "demo/worksheet.pdf",
+  "run": "python3 -B coil.py examples/bench.csv --paper A4 --out my-sheets",
+  "review": "reviews/README.md",
+  "v1_commit": "896714f85f919fd4a6289f899f063f889d2a8225",
+  "source_commit": "dbdaf0d35c4dfa751f9420605f0b86b5179b62e3",
+  "verified_commits": {
+    "review_editions": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
+}

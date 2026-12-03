@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P16",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P16",
+  "title": "折起站台",
+  "category": "A",
+  "core_mechanism": "以实体内折隐藏中栏，外侧人物几何与两侧句段在折缝重新配准，组成原创连作及可核准打印模板。",
+  "user_action": "读者按印在纸上的两条折线折起中段，在完整站台与折后团聚两种图像、句子间来回读。",
+  "input_output": "原创图文与实尺折线 → 可印图册与模拟折后见证",
+  "path": "folded-platform--4877--p16",
+  "owner": "/root/p16",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "demo": "art/platform-a4.pdf",
+  "run": "python3 -B build.py --out my-proof",
+  "review": "reviews/README.md",
+  "v1_commit": "7b945dfffed48874b9bdc93c20a1bb0dfe53cdf6",
+  "source_commit": "6a53b05ca31d554f4763eef314c7b75a21e7d764",
+  "verified_commits": {
+    "review_editions": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
+}

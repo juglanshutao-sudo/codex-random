@@ -1,0 +1,50 @@
++ python3 -B study.py --out reproduction
+complete 0.1 0 median b 1.0011 coverage 0.954
+complete 0.2 0 median b 1.001 coverage 0.959
+complete 0.5 0 median b 1.0 coverage 0.9455
+thinned 0.2 0 median b 0.6903 coverage 0
+thinned 0.2 1 median b 0.8624 coverage 0.42
+thinned 0.2 2 median b 1.0013 coverage 0.949
+PASS coarse_naive_over_1.50
+PASS coarse_half_under_0.95
+PASS coarse_geometric_median_within_0.025
+PASS coarse_lr_coverage_in_band
+PASS thinned_low_cut_under_0.85
+PASS thinned_high_cut_within_0.04
+PASS higher_cut_loses_events
+PASS higher_cut_widens_interval
++ python3 -B small_coverage.py
++ python3 -B magnitude_steps.py examples/two-events.csv --width .2 --first-center 2.0
+2 catalog events  |  bin width 0.2
+First center   Events  Geometric   Naive    Half-bin   95% geometric LR interval
+           2        2    1.5051   2.1715      1.4476   [0.2462, 4.8495]
+              Small-catalog exact 95% interval: [0.1520, 5.1275]
++ python3 -B -m unittest -v test_magnitude
+test_actual_command_with_real_catalog (test_magnitude.InferenceTests.test_actual_command_with_real_catalog) ... ok
+test_aggregate_evidence (test_magnitude.InferenceTests.test_aggregate_evidence) ... ok
+test_bad_inputs (test_magnitude.InferenceTests.test_bad_inputs) ... ok
+test_boundary_mle (test_magnitude.InferenceTests.test_boundary_mle) ... ok
+test_counts_and_cut_rebasing (test_magnitude.InferenceTests.test_counts_and_cut_rebasing) ... ok
+test_rank_likelihood_and_profile (test_magnitude.InferenceTests.test_rank_likelihood_and_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.063s
+
+OK
++ PYTHONPATH=.
++ python3 -B reviews/methods/v1_probe.py
+one-event exact coverage 0.9899999999999999 included counts [0, 1, 2, 3] omitted tail <= 1.0000000000000015e-30
+n 200 actual width 0.2783474772637816 70-digit LR width 0.27834747726377973 asymptotic 0.2780012598861259 ratio 1.0000000000000069
+n 2000000000000 actual width 2.780012598790904e-06 70-digit LR width 2.780012598861681e-06 asymptotic 2.7800125988612587e-06 ratio 0.9999999999745408
+n 20000000000000000 actual width 2.7800125979027257e-08 70-digit LR width 2.780012598861335e-08 asymptotic 2.7800125988612586e-08 ratio 0.999999999655178
+n 200000000000000000000 actual width 2.7800117763376875e-10 70-digit LR width 2.7800125988613347e-10 asymptotic 2.7800125988612587e-10 ratio 0.9999997041295253
+
++ python3 -B reviews/methods/final_probe.py
+n=1, width=0.2, direct negative-binomial acceptance coverage=0.984151068075, difference=0
+n=1, width=0.5, direct negative-binomial acceptance coverage=0.990000000000, difference=0
+n=2, width=0.2, direct negative-binomial acceptance coverage=0.978388705006, difference=1.1e-16
+n=2, width=0.5, direct negative-binomial acceptance coverage=0.986026334039, difference=0
+n=5, width=0.2, direct negative-binomial acceptance coverage=0.972565609077, difference=3.3e-16
+n=5, width=0.5, direct negative-binomial acceptance coverage=0.986619766650, difference=0
+n=10, width=0.2, direct negative-binomial acceptance coverage=0.957049859004, difference=1.1e-16
+n=10, width=0.5, direct negative-binomial acceptance coverage=0.963956561381, difference=1.1e-16

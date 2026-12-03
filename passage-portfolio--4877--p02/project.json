@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-4877b1d2b9-P02",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P02",
+  "title": "河网通行组合",
+  "category": "F",
+  "core_mechanism": "沿唯一路径乘通行率，按预算比较树动态规划、边际增益贪心和穷举。",
+  "user_action": "河网研究者输入有权重树和修复预算，寻找能改善栖息地两两可达性的组合。",
+  "input_output": "河网 JSON → 组合、增益、反例与原始数据",
+  "path": "passage-portfolio--4877--p02",
+  "owner": "/root/p02",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "v1_commit": "36d9f9a98879c2304690885f7954acc28ea23511",
+  "demo": "evidence/budget-curve.json",
+  "run": "python3 -B plan.py evidence/witness.json --curve --verify",
+  "review": "reviews/README.md",
+  "source_commit": "b78ac8ee4e823b250e4cf2ee036a8933038e1ce7",
+  "verified_commits": {
+    "research_sources": "539f75f05b20722715ea093b4af8eb35bae515be",
+    "research_methods": "b0726defab1c04ebee88a45225553006b4fbb881",
+    "research_repro": "b0726defab1c04ebee88a45225553006b4fbb881"
+  }
+}

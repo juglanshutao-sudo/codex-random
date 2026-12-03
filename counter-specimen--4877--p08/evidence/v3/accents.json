@@ -1,0 +1,218 @@
+{
+  "collisions": [
+    {
+      "marker": "é) ",
+      "codepoints": [
+        "U+00E9",
+        "U+0029",
+        "U+0020"
+      ],
+      "values": [
+        1,
+        3
+      ],
+      "positions": [
+        1,
+        3
+      ],
+      "id": "E1"
+    }
+  ],
+  "repeatedRequests": [
+    {
+      "value": 2,
+      "positions": [
+        2,
+        4
+      ]
+    }
+  ],
+  "canonicalGroups": [
+    {
+      "id": "N1",
+      "nfc": "é) ",
+      "variants": [
+        {
+          "marker": "é) ",
+          "codepoints": [
+            "U+00E9",
+            "U+0029",
+            "U+0020"
+          ],
+          "values": [
+            1,
+            3
+          ],
+          "positions": [
+            1,
+            3
+          ]
+        },
+        {
+          "marker": "é) ",
+          "codepoints": [
+            "U+0065",
+            "U+0301",
+            "U+0029",
+            "U+0020"
+          ],
+          "values": [
+            2
+          ],
+          "positions": [
+            2,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "value": 1,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "é",
+      "marker": "é) ",
+      "codepoints": [
+        "U+00E9",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 2,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "é",
+      "marker": "é) ",
+      "codepoints": [
+        "U+0065",
+        "U+0301",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 3,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "é",
+      "marker": "é) ",
+      "codepoints": [
+        "U+00E9",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 2,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "é",
+      "marker": "é) ",
+      "codepoints": [
+        "U+0065",
+        "U+0301",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 4,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "A",
+      "marker": "A) ",
+      "codepoints": [
+        "U+0041",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 5,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "Α",
+      "marker": "Α) ",
+      "codepoints": [
+        "U+0391",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 6,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "①",
+      "marker": "①) ",
+      "codepoints": [
+        "U+2460",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    },
+    {
+      "value": 7,
+      "style": "cs-accent",
+      "used": "cs-accent",
+      "representation": "1",
+      "marker": "1) ",
+      "codepoints": [
+        "U+0031",
+        "U+0029",
+        "U+0020"
+      ],
+      "trace": [
+        {
+          "style": "cs-accent",
+          "reason": "used"
+        }
+      ]
+    }
+  ]
+}

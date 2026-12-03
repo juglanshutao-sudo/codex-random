@@ -1,0 +1,9 @@
+{
+  "reaches": {"Fork": 4, "Pool": 7, "Riffle": 3, "Brook": 5},
+  "barriers": [
+    {"id": "weir", "a": "Fork", "b": "Pool", "passage": 0.25, "cost": 4},
+    {"id": "crossing", "a": "Fork", "b": "Riffle", "passage": 0.5, "cost": 2},
+    {"id": "pipe", "a": "Riffle", "b": "Brook", "passage": 0, "cost": 3}
+  ],
+  "budget": 5
+}

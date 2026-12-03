@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-4877b1d2b9-P09",
+  "batch_id": "20261202-4877b1d2b9",
+  "slot": "P09",
+  "title": "一耳两路",
+  "category": "A",
+  "core_mechanism": "以 ABA– 音组的音程与速度轨迹演奏并保存同拍的分层听辨对照和事件谱。",
+  "user_action": "听众在三段原创声作中跟踪由一条节律分裂成两条的听觉线索。",
+  "input_output": "分幕乐谱 → 立体声录音、分轨与听辨谱",
+  "path": "split-stream-score--4877--p09",
+  "owner": "/root/p09",
+  "status": "已完成独立复验",
+  "version": "V3",
+  "registration_commit": "6599523adb139aeb6d9a648fb3ac167cf4a9a9fb",
+  "v1_commit": "f1231f79bbb5edbd9e45304dae935242caa4e7b3",
+  "demo": "release/one-ear-two-lines.flac",
+  "run": "python3 -B verify.py",
+  "review": "reviews/README.md",
+  "source_commit": "62e8125ebd72e5d914127dd2b37836bf9edae544",
+  "verified_commits": {
+    "review_editions": "6a53b05ca31d554f4763eef314c7b75a21e7d764"
+  }
+}

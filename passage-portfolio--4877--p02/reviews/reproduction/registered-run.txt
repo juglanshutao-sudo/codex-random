@@ -1,0 +1,87 @@
++ python3 -B plan.py evidence/witness.json --verify
+{
+  "budget": 5,
+  "baseline_dci": 24.9851279,
+  "exact": {
+    "ids": [
+      "B4",
+      "B5"
+    ],
+    "spent": 5,
+    "dci": 42.656900654,
+    "gain_points": 17.671772754
+  },
+  "greedy": {
+    "ids": [
+      "B1",
+      "B3",
+      "B5"
+    ],
+    "spent": 5,
+    "dci": 34.101725164,
+    "gain_points": 9.116597264
+  },
+  "greedy_steps": [
+    {
+      "id": "B3",
+      "cost": 2,
+      "marginal_points": 6.870910173,
+      "points_per_cost": 3.435455086
+    },
+    {
+      "id": "B1",
+      "cost": 1,
+      "marginal_points": 1.070791196,
+      "points_per_cost": 1.070791196
+    },
+    {
+      "id": "B5",
+      "cost": 2,
+      "marginal_points": 1.174895895,
+      "points_per_cost": 0.587447948
+    }
+  ],
+  "lost_gain_fraction": 0.484115296,
+  "oracle_dci": 42.656900654
+}
++ python3 -B experiment.py --out results
+{
+  "cases": 144,
+  "positive_optimal_gain": 144,
+  "oracle_exact_matches": 144,
+  "zero_and_full_budget_controls_each": 72,
+  "greedy_optimal": 121,
+  "loss_at_least_10pct": 16,
+  "median_loss": 0.0,
+  "worst_loss": 0.4841152956027772,
+  "witness": {
+    "shape": "chain",
+    "seed": 7,
+    "cost_mode": "varied",
+    "budget_fraction": "1/4",
+    "budget": 5,
+    "baseline_dci": "24.985127900",
+    "greedy_dci": "34.101725164",
+    "exact_dci": "42.656900654",
+    "oracle_dci": "42.656900654",
+    "greedy_spend": 5,
+    "exact_spend": 5,
+    "greedy_ids": "B1 B3 B5",
+    "exact_ids": "B4 B5",
+    "loss_fraction": "0.484115296"
+  }
+}
++ python3 -B -m unittest -v
+test_closed_pair_by_hand (test_passage.PassageTests.test_closed_pair_by_hand) ... ok
+test_decimal_is_exact (test_passage.PassageTests.test_decimal_is_exact) ... ok
+test_invalid_inputs (test_passage.PassageTests.test_invalid_inputs) ... ok
+test_normal_entry_and_witness (test_passage.PassageTests.test_normal_entry_and_witness) ... ok
+test_singleton_and_ties (test_passage.PassageTests.test_singleton_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.156s
+
+OK
++ diff results/panel.csv evidence/panel.csv
++ diff results/witness.json evidence/witness.json
++ diff results/summary.json evidence/summary.json
