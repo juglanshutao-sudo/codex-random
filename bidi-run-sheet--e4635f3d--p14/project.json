@@ -14,6 +14,21 @@
   "inputs_outputs": "UTF-8 文本、基方向和断行点 → 行内逻辑/视觉映射、字符层级、带码点标签的排版轨迹。",
   "research": false,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+  "run": "python sheet.py replay examples/after.json --pick utf16:18",
+  "demo": "evidence/after.txt",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P14-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/secondbench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P14-practical-final.md",
+      "code": "ad929225ccf95530e5fcae984234409918e73001"
+    }
+  ],
+  "scope": "检查双向文本在既定换行处的视觉次序、逻辑位置与段级/行级差异，并核验存档与独立实现。",
+  "limits": "绑定 Unicode 16.0、FriBidi 与指定 ICU 对照，覆盖双向布局；字形塑形和字体渲染另由排版系统完成。"
 }

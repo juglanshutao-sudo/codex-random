@@ -14,6 +14,21 @@
   "inputs_outputs": "单极化/总强度 8 或 16 位 SIGPROC filterbank、频率与采样头、已知地面视周期、DM、坏道和离脉窗 → 带权脉冲轮廓 CSV、子带/子积分快照、参数与有效样本报告。",
   "research": false,
   "demand_driven": true,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+  "run": "python demo.py --out run-excerpt",
+  "demo": "evidence/full/band-agreement.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P07-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/bench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P07-practical-final.md",
+      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+    }
+  ],
+  "scope": "对 CAMRAS 真实记录做延迟校正、折叠与归档比对，分别显示时半和子带间的脉冲重复性。",
+  "limits": "最高两个子带的轮廓相关较弱，数据不能单独确定物理成因。"
 }

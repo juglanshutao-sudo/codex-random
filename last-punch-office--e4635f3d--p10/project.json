@@ -14,6 +14,21 @@
   "inputs_outputs": "票面、成对查询和最终预测 → 判票记录、仍可相容的规程、胜负与反例复盘。",
   "research": false,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+  "run": "python3 -m http.server 3000 --bind 127.0.0.1",
+  "demo": "evidence/desktop.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P10-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/design",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P10-practical-final.md",
+      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+    }
+  ],
+  "scope": "在六班末班车上用单孔对照试验筛选判票规程，签发后以乘客来票检验假说并复盘反例。",
+  "limits": "验证覆盖内置规则词汇和六章有限状态空间；没有真人玩家的难度或留存测量。"
 }

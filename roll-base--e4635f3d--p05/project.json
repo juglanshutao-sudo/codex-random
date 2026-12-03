@@ -14,6 +14,21 @@
   "inputs_outputs": "同卷线性 RGB 16 位 TIFF、裁切区、片基与中性区 → 正片 TIFF、带帧号的接触表、重扫清单与可重开的配方。",
   "research": false,
   "demand_driven": true,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+  "run": "python rollbase.py trial examples/field.json 01 new-trial",
+  "demo": "evidence/field-trial/comparison.jpg",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P05-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/bench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P05-practical-final.md",
+      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+    }
+  ],
+  "scope": "从两处片基锁定整卷参考，定位异常通道，以逐帧试调和可重开配方交付 RGB16 正片。",
+  "limits": "公开实拍只有一帧，跨帧隔离用控制样本验证；没有实拍整卷的绝对色准测量。"
 }
