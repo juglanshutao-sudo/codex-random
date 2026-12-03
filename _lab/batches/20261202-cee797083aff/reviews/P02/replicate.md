@@ -78,3 +78,73 @@ def check(p):
     print(p.name,'edge-sign assignments',total_signings,'draws',sum(map(len,allobs.values())),'repeat-budget rows',len(allreps),'summary',len(summary))
 check(root/'evidence/v1');check(here/'dense02')
 ```
+
+## V3 终审追加
+
+冻结提交 `f65563019bc9230d0f401cba9372d54b704205eb`。原作者与评审身份同上。以下复核针对本版的算法、运行入口和实际导出。
+
+**复核通过，大预算下溢已关闭。** 以真实 CLI 重跑 K₂,₂ 的 1074 与 1075 抽。与 40 位精度独立计算的 2 的负预算次幂比较，相对误差均低于 10⁻²²。第二项导出 2.47032822920623272088284×10⁻³²⁴，单次精确底数仍为 1/2。
+
+**校准新增量通过。** 冻结的 calibration.csv 分别从 V1 原始数据、K₄,₄ 的 repeats/cases 重跑，32 行和 3 行均逐字节相等。独立试算逐一枚举八个基准矩阵和新增 K₄,₄ 的全部原始边签名，用排列展开而非消元求平方。K₄,₄ 得 0、64、256 的整数计数依次是 43,264、21,504、768。再按各种分数各出现多少次直接枚举无序占数，以组合数计算份数；从样本相对误差平方的完整分布直接计算尾概率和 MSE 的抽样标准误，未使用作者的四阶矩推导。独立比对 35 行的精确尾部、标准误及经验超限个数（未定义行检查状态）。B=11 时超限 67/96，理论比例约 0.63342425024128862。符合固定图、独立重复与公开预算的解释。没有剩余复现阻塞。
+
+在新建临时目录中，将下列程序保存为 check-v3.py 后，用同一冻结快照复跑。
+
+```sh
+export SRC=/tmp/ember-audits/f65563019bc9230d0f401cba9372d54b704205eb/sign-permanent--cee797--p02
+python3 -B check-v3.py
+```
+
+```python
+import csv,json,os,subprocess
+from collections import Counter,defaultdict
+from pathlib import Path
+from fractions import Fraction as F
+from decimal import Decimal,localcontext
+from math import factorial,comb
+from itertools import product,permutations
+src=Path(os.environ['SRC'])
+def read(p):return list(csv.DictReader(p.open()))
+def dec(f):return Decimal(f.numerator)/Decimal(f.denominator)
+def near(a,b):return abs(a-b)<Decimal('2e-22')*max(abs(b),Decimal(1))
+def trial(m):
+    n=len(m);edges=[(i,j) for i in range(n) for j in range(n) if m[i][j]]
+    terms=[]
+    for p in permutations(range(n)):
+        if all(m[i][j] for i,j in enumerate(p)):
+            sign=(-1)**sum(p[i]>p[j] for i in range(n) for j in range(i+1,n));mask=sum(1<<edges.index((i,j)) for i,j in enumerate(p));terms.append((sign,mask))
+    return Counter(sum(s*(-1)**((v&mask).bit_count()%2) for s,mask in terms)**2 for v in range(2**len(edges)))
+def hist(law,b):
+    # Count unordered occupancies by choosing positions for each score class.
+    def rec(vals,k,s,weight):
+        if len(vals)==1:
+            x=vals[0];yield s+x*k,weight*law[x]**k
+        else:
+            x=vals[0]
+            for u in range(k+1):yield from rec(vals[1:],k-u,s+x*u,weight*comb(k,u)*law[x]**u)
+    return list(rec(list(law),b,0,1))
+for label,run,cal in [('default',src/'evidence/v1',src/'evidence/v3/calibration.csv'),('k44',src/'evidence/v3/k44',src/'evidence/v3/k44/calibration.csv')]:
+    meta=json.loads((run/'cases.json').read_text());cases=meta['cases'];obs=defaultdict(list)
+    for row in read(run/'repeats.csv'):obs[row['case'],int(row['budget'])].append(int(row['score_sum']))
+    laws={name:trial(v['matrix']) for name,v in cases.items()}
+    subprocess.run(['python3','-B',src/'calibrate.py','--run',run,'--out','cal.csv'],check=True,stdout=subprocess.DEVNULL)
+    assert Path('cal.csv').read_bytes()==cal.read_bytes()
+    for row in read(cal):
+        n=row['case']; law=laws[n]; truth=cases[n]['truth'];b=int(row['budget']);R=int(row['repeats']);tol=F(row['tolerance'])
+        if not truth:assert row['tail_status']=='relative_undefined';continue
+        masses=hist(law,b);tot=sum(law.values())**b
+        sq=lambda s:F((s-b*truth)**2,(b*truth)**2)
+        tail=F(sum(w for s,w in masses if sq(s)>tol**2),tot);mean=sum(F(w,tot)*sq(s) for s,w in masses)
+        var=sum(F(w,tot)*(sq(s)-mean)**2 for s,w in masses)/R
+        with localcontext() as ctx:
+            ctx.prec=50
+            assert near(Decimal(row['theory_tail']),dec(tail)) and near(Decimal(row['theory_mse_se']),dec(var).sqrt())
+        assert int(row['observed_tail_count'])==sum(sq(s)>tol**2 for s in obs[n,b])
+    print(label,'rows',len(read(cal)),'laws',laws['custom'] if label=='k44' else len(laws))
+subprocess.run(['python3','-B',src/'study.py','--matrix',src/'examples/k22.json','--budgets','1074,1075','--repeats','2','--out','k22'],stdout=subprocess.DEVNULL,check=True)
+with localcontext() as ctx:
+    ctx.prec=40
+    for r in read(Path('k22/summary.csv')):
+        expected=Decimal(2)**(-int(r['budget']));actual=Decimal(r['theory_all_zero'])
+        assert abs(actual/expected-1)<Decimal('1e-22') and F(r['theory_single_p_zero'])==F(1,2)
+        print(r['budget'],actual)
+```

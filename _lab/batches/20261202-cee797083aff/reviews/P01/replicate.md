@@ -101,3 +101,63 @@ for deck in ('RRBB','RBRB'):
             assert int(entry['first_'+rule])==next(k for k,v in enumerate(run) if v[i][0]<=F(1,5))
     print(deck,'one-round block / round',run[1][2][0],run[1][3][0])
 ```
+
+## V3 终审追加
+
+冻结提交 `f65563019bc9230d0f401cba9372d54b704205eb`。原作者与评审身份同上。以下复核针对本版的算法、运行入口和实际导出。
+
+**复核通过，回升与有限窗口的区分已关闭。** 实跑新的 CLI 并逐字段对比 rebound.json。用物理左右包交错卷积至第 12 轮，对照 v3-physical-rebound.tsv 的 13 行，逐项比较手牌质量与标号、手牌两项总变差。RBRRBR 的手牌总变差从第 1 轮的 1/160 上升到第 2 轮的 21/2560。对容限 1/140、1/160、21/2560、0、1 和六种窗口终点组成的 30 个条件，我从独立质量序列先求穿越、反弹和当前连续达标起点，再读取实际导出比较。闭开阈值的两个边界亦吻合。
+
+容限 1/140 时，第 8 轮仍缺永久证书，第 9 轮的标号距离 273730070125/70368744177664 已低于容限。由于同一随机转移保持标号均匀分布且总变差收缩，此后所有投影均有同一上界。结合已穷举的第 3 至 8 轮，永久起点可定位为 3。全红常数投影在容限为零且仅看第 0 轮也得到合法永久证书。结论限于重复独立 GSR。没有剩余复现阻塞。
+
+在新建临时目录中，将下列程序保存为 check-v3.py 后，用同一冻结快照复跑。
+
+```sh
+export SRC=/tmp/ember-audits/f65563019bc9230d0f401cba9372d54b704205eb/riffle-projection--cee797--p01
+python3 -B check-v3.py
+```
+
+```python
+from pathlib import Path
+import os, subprocess, json, csv
+from fractions import Fraction as F
+from itertools import permutations,combinations
+from collections import Counter
+src=Path(os.environ['SRC'])
+base=tuple(range(6)); permutations6=list(permutations(base)); ops=[]
+for l in range(7):
+    for left in combinations(base,l):
+        lp=iter(base[:l]);rp=iter(base[l:])
+        ops.append(tuple(next(lp) if i in left else next(rp) for i in base))
+cur={base:1}; data=list(csv.DictReader((src/'evidence/v3-physical-rebound.tsv').open(),delimiter='\t'))
+for k,row in enumerate(data):
+    assert int(row['k'])==k
+    weight=Counter()
+    for ordering,w in cur.items():weight[sum('RBRRBR'[i]=='R' for i in ordering[::2])]+=w
+    assert [weight[j] for j in (1,2,3)]==[int(row[f'weight_{j}red']) for j in (1,2,3)]
+    den=64**k; ref=Counter(sum('RBRRBR'[i]=='R' for i in p[::2]) for p in permutations6)
+    hand=sum(abs(F(weight[j],den)-F(ref[j],720)) for j in ref)/2
+    full=sum(abs(F(cur.get(p,0),den)-F(1,720)) for p in permutations6)/2
+    assert (hand,full)==(F(row['hand_tv']),F(row['labeled_tv']))
+    nxt=Counter()
+    for p,w in cur.items():
+        for op in ops:nxt[tuple(p[i] for i in op)]+=w
+    cur=nxt
+def cli(deck,k,t):
+    subprocess.run(['python3','-B',src/'riffle.py','--deck',deck,'--rounds',str(k),'--deal','round','--tolerance',str(t),'--json','p01-out.json'],stdout=subprocess.DEVNULL,check=True)
+    return json.load(open('p01-out.json'))
+truth=json.loads((src/'examples/rebound.json').read_text())
+assert cli('RBRRBR',9,'1/140')==truth
+for threshold in map(F,('1/140','1/160','21/2560','0','1')):
+    for horizon in (0,1,2,8,9,12):
+        obj=cli('RBRRBR',horizon,threshold)
+        rows=data[:horizon+1]; ins=[F(r['hand_tv'])<=threshold for r in rows]
+        hit=next((k for k,b in enumerate(ins) if b),None)
+        fail=next((k for k in range(hit or 0,len(ins)) if hit is not None and not ins[k]),None)
+        expected=(max([k for k,v in enumerate(ins) if not v],default=-1)+1 if ins[-1] else None)
+        assert (obj['first_at_or_below']['hands_round'],obj['first_above_after_crossing']['hands_round'],obj['in_range_since']['hands_round'])==(hit,fail,expected)
+        cert=obj['tail_certificates']['hands_round'];at=next((k for k,r in enumerate(rows) if F(r['labeled_tv'])<=threshold),None)
+        assert (cert is None) if at is None else (cert['verified_at']==at and cert['permanent_from']==expected)
+print('13 exact physical rows; 30 threshold/horizon combinations; permanent',truth['tail_certificates']['hands_round'])
+assert cli('RRRR',0,'0')['tail_certificates']['hands_round']['permanent_from']==0
+```

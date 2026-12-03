@@ -102,3 +102,80 @@ for row in read(p,'figure-data.csv'):
     close(sum(m-t for m,t in ca)/60,row['finite_gap'])
 print('101 finite curve points reproduced')
 ```
+
+## V3 终审追加
+
+冻结提交 `f65563019bc9230d0f401cba9372d54b704205eb`。原作者与评审身份同上。以下复核针对本版的算法、运行入口和实际导出。
+
+**复核通过，罕见事件的假零宽区间已关闭。** 对 9998:1:1、完全持续、T=3 的 512 个复本，实跑全部成对总成本相等；初始第 3 位唯一多耗一个总比较，精确平均差为 −1/30000。命令行报告 no_sample_variation，将正态上下限留空，有界区间 [−0.1600538,+0.1600538] 包含这个值。V1 独立评审指出的小样本正态近似仍可能猜错方向，其余非退化样本区间仍应按近似解读。
+
+**V3 全域证书核验通过。** 以复制/重抽赔率 q=0,1,…,T−1 逐点构建新的两规则联合状态递推，独立计算有限期两种平均成本，全程使用整数权重与分数。在每个点逐一比较冻结文件的两个 Bernstein 多项式。主例 60 点、逆序短期 4 点、两元素 60 点全部严格相等。因为两边乘以 (1+q)^(T−1) 均为次数最多 T−1 的多项式，T 个不同点的一致性认证了整个多项式。读取符号变化和端点直接验证主例恰一内根，证书区间 [51/256,13/64] 两端异号；逆序短期无根，两元素恒等为零。另实际运行 reproduce.py，四个正常入口导出的 8+8+8+6 个文件逐字节吻合。多变号的一般曲线仍只保证 Descartes 上界；本组三例均可定性。没有剩余复现阻塞。
+
+在新建临时目录中，将下列程序保存为 check-v3.py 后，用同一冻结快照复跑。
+
+```sh
+export SRC=/tmp/ember-audits/f65563019bc9230d0f401cba9372d54b704205eb/list-inertia--cee797--p03
+python3 -B check-v3.py
+python3 -B "$SRC/reproduce.py"
+```
+
+```python
+from pathlib import Path
+import os,csv,json,subprocess
+from fractions import Fraction as F
+from functools import lru_cache
+from math import comb
+from collections import defaultdict
+src=Path(os.environ['SRC'])
+read=lambda p:list(csv.DictReader(p.open()))
+@lru_cache(None)
+def transition(mt,tr,i):
+    a,b=list(mt),list(tr);l,r=mt.index(i),tr.index(i)
+    a.insert(0,a.pop(l));b.insert(max(0,r-1),b.pop(r))
+    return (tuple(a),tuple(b),i),l+1,r+1
+def joint(weights,initial,steps,q):
+    # Hold copy/redraw odds fixed at q. Propagate both lists together
+    # in one integer dynamic program, without conditioning on copy count.
+    total=sum(weights);start=tuple(initial);layer={}
+    for i,v in enumerate(weights):
+        if v:
+            state,a,b=transition(start,start,i);layer[state]=(v,v*a,v*b)
+    for t in range(1,steps):
+        nxt=defaultdict(lambda:[0,0,0])
+        for (m,n,last),(mass,cm,cn) in layer.items():
+            for i,base in enumerate(weights):
+                w=base+(i==last)*q*total
+                if not w:continue
+                state,a,b=transition(m,n,i);res=nxt[state]
+                res[0]+=mass*w;res[1]+=(cm+mass*a)*w;res[2]+=(cn+mass*b)*w
+        layer=nxt
+    z=sum(v[0] for v in layer.values())
+    return [F(sum(v[j] for v in layer.values()),z*steps) for j in (1,2)]
+for kind in ('principal','reversed-short','two-items'):
+    p=src/'demo'/kind;cfg=json.loads((p/'config.json').read_text());co=read(p/'bernstein.csv');d=len(co)-1
+    assert d==cfg['steps']-1
+    for q in range(d+1):
+        oracle=joint(cfg['weights'],cfg['initial'],cfg['steps'],q)
+        for role,val in zip(('conditional_mtf','conditional_transpose'),oracle):
+            assert val==sum(F(row[role])*comb(d,i)*q**i for i,row in enumerate(co))/(1+q)**d
+    signs=[]
+    for row in co:
+        gap=F(row['conditional_mtf'])-F(row['conditional_transpose']);assert gap==F(row['gap'])
+        if gap:signs.append(1 if gap>0 else -1)
+    variations=sum(a!=b for a,b in zip(signs,signs[1:]))
+    cert=json.loads((p/'certificate.json').read_text());assert cert['sign_variations_ignoring_zeros']==variations
+    assert (cert['interior_count']=='infinite') if not signs else cert['interior_count']==variations
+    if kind=='principal':
+        br=cert['unique_interior_bracket'];pts=[F(br[s]) for s in ('lo','hi')]
+        vals=[sum(comb(d,i)*F(r['gap'])*x**i*(1-x)**(d-i) for i,r in enumerate(co)) for x in pts]
+        assert vals[0]>0>vals[1] and list(map(F,(br['lo_gap'],br['hi_gap'])))==vals
+    print(kind,'exact finite rational evaluations',len(co),'sign changes',variations,'count',cert['interior_count'])
+subprocess.run(['python3','-B',src/'experiment.py','--weights','9998,1,1','--rho','1','--steps','3','--replicates','512','--limit','--out','rare03'],check=True,stdout=subprocess.DEVNULL)
+p=Path('rare03');row=read(p/'summary.csv')[0]; reps=read(p/'replicates.csv')
+assert all(int(r['mtf_total'])==int(r['transpose_total']) for r in reps)
+# Last initial item, probability 1/10000, costs 3+1+1 vs. 3+2+1; others tie.
+assert abs(float(row['exact_gap'])+1/30000)<1e-17 and abs(float(row['exact_gap']))>0
+assert row['ci_status']=='no_sample_variation' and not row['approx_ci95_low'] and not row['approx_ci95_high']
+assert F(row['bounded_ci95_low'])<F(-1,30000)<F(row['bounded_ci95_high'])
+print('rare 512 equal sampled totals, exact gap -1/30000,',row['ci_status'])
+```

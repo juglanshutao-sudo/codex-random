@@ -99,3 +99,90 @@ for s in ('fine','released'):
     assert F(a[s]['regression']['slope'])==-F(other[s]['regression']['slope'])
 print('group swap, release increment',a['width_increase'])
 ```
+
+## V3 终审追加
+
+冻结提交 `f65563019bc9230d0f401cba9372d54b704205eb`。原作者与评审身份同上。以下复核针对本版的算法、运行入口和实际导出。
+
+**复核通过，原四区反例已关闭。** 重跑 skip_zero.csv 的目标零查询。细区为界外，合并后为格点间不可达；零左右最近值确为 −14/55、2/55。另将 weight_flip.csv 的三个区各复制一次或按人数复制，再分别解含截距的普通最小二乘方程，得到 −11/13 与 +1/2，与新入口的两种回归吻合。
+
+**固定发布区数的方案选择通过。** 独立遍历向 K 个具名槽位的所有满射，然后按区名集合消去重复；对每个合并区分别试遍 A、B 参与人数并约束其和，构造可行差值全集。三个命名样例的 72 条原始划分记录全量吻合。另自选四区 (3,1,2)、(4,2,4)、(6,1,1)、(2,2,0)，逐一请求 K=1…4。对所有案例、所有 K，用实际 CLI 验证符号方案数、两类最优、并列数、不可行时空值、目标 1/12 的可达性及获选分组的端点四格见证。五区样例 K=2 的唯一最窄宽 7/24，允许正负；唯一保留负号的最窄宽 35/48。K=1 保号无解。研究范围限于没有额外邻接或保密约束的任意分区合并。没有剩余复现阻塞。
+
+在新建临时目录中，将下列程序保存为 check-v3.py 后，用同一冻结快照复跑。
+
+```sh
+export SRC=/tmp/ember-audits/f65563019bc9230d0f401cba9372d54b704205eb/margin-witness--cee797--p04
+python3 -B check-v3.py
+```
+
+```python
+import csv,json,os,itertools,subprocess
+from pathlib import Path
+from fractions import Fraction as F
+from functools import lru_cache
+from collections import Counter
+src=Path(os.environ['SRC']);read=lambda p:list(csv.DictReader(p.open()))
+@lru_cache(None)
+def pooled(rows):
+    # Counts of all A and B subsets for each participation total, ignoring group labels.
+    n,a,y=map(sum,zip(*rows));return {xa for xa,xb in itertools.product(range(a+1),range(n-a+1)) if xa+xb==y}
+def form(rows,keys):
+    chunks=[tuple(rows[j] for j in range(len(keys)) if keys[j]==k) for k in sorted(set(keys))]
+    na,a,y=map(sum,zip(*rows));b=na-a
+    return {F(sum(xx),a)-F(y-sum(xx),b) for xx in itertools.product(*map(pooled,chunks))}
+def signs(v):return tuple(s for n,s in ((-1,'negative'),(0,'zero'),(1,'positive')) if any((x>0)-(x<0)==n for x in v))
+def witness(row,gr):
+    for label in ('lower','upper'):
+        sa=sb=xa=xb=0
+        for c in row[label+'_witness']:
+            vals=[c[k] for k in ('A_yes','A_no','B_yes','B_no')];assert min(vals)>=0
+            n,a,y=gr[c['district']];assert [sum(vals),sum(vals[:2]),vals[0]+vals[2]]==[n,a,y]
+            sa+=a;sb+=n-a;xa+=vals[0];xb+=vals[2]
+        assert str(F(xa,sa)-F(xb,sb))==row['contrast'][label]
+raw=read(src/'evidence/v3/all-example-partitions.csv');nraw=0
+for kind in ('decision','weight_flip','skip_zero','extra'):
+    p=src/'examples'/(kind+'.csv')
+    if kind=='extra':
+        p=Path('extra.csv');p.write_text('district,N,A,Y\nH,3,1,2\nI,4,2,4\nJ,6,1,1\nK,2,2,0\n')
+    parsed=sorted(read(p),key=lambda r:r['district']);names=[r['district'] for r in parsed];rows=[tuple(int(r[k]) for k in ('N','A','Y')) for r in parsed];n=len(rows)
+    orig=form(rows,list(range(n)))
+    for k in range(1,n+1):
+        ans=json.loads(subprocess.check_output(['python3','-B',src/'margin_witness.py',p,'--plan',str(k),'--weights','--target=1/12','--json']))
+        plans={}
+        for labs in itertools.product(range(k),repeat=n):
+            if len(set(labs))!=k:continue
+            # Canonicalize by the sorted partitions of the actual input names.
+            groups=tuple(sorted(tuple(sorted(names[i] for i in range(n) if labs[i]==x)) for x in range(k)))
+            if groups not in plans:plans[groups]=form(rows,labs)
+        assert len(plans)==ans['scanned_partitions']
+        for row in (r for r in raw if r['example']==kind and int(r['K'])==k):
+            parts=tuple(sorted(tuple(sorted(b.split('+'))) for b in row['blocks'].split('|')));vals=plans[parts];nraw+=1
+            assert (min(vals),max(vals),len(vals),signs(vals))==(F(row['min_gap']),F(row['max_gap']),int(row['count']),tuple(row['signs'].split(',')))
+        assert Counter(signs(v) for v in plans.values())=={tuple(r['signs']):r['partitions'] for r in ans['sign_counts']}
+        for choice in ('narrowest','narrowest_preserving_signs'):
+            eligible={g:v for g,v in plans.items() if choice=='narrowest' or signs(v)==signs(orig)}
+            got=ans['choices'][choice]
+            if not eligible:assert got is None;continue
+            w=min(max(v)-min(v) for v in eligible.values());best={g for g,v in eligible.items() if max(v)-min(v)==w}
+            mapping=got['grouping'];groups=tuple(sorted(tuple(sorted(i for i in names if mapping[i]==lab)) for lab in set(mapping.values())))
+            assert groups in best and len(best)==got['optimal_partitions']
+            vals=plans[groups];rel=got['released'];target=F(1,12);assert (target in vals)==rel['target']['attainable']
+            merged={lab:tuple(map(sum,zip(*(rows[i] for i,z in enumerate(names) if mapping[z]==lab)))) for lab in set(mapping.values())}
+            witness(rel,merged)
+            if kind=='decision' and k==2:print(choice,'width',w,'ties',len(best),'signs',signs(vals))
+print('all stored individual partition rows',nraw);assert nraw==len(raw)==72
+p=src/'examples/skip_zero.csv';grp=src/'examples/skip_zero_map.csv'
+r=json.loads(subprocess.check_output(['python3','-B',src/'margin_witness.py',p,'--merge',grp,'--weights','--target','0','--json']))
+assert [r[z]['target']['reason'] for z in ('fine','released')]==['outside_bounds','off_lattice']
+assert [r['released']['target'][k] for k in ('at_or_below','at_or_above')]==['-14/55','2/55']
+print('original four-district counterexample closed:',r['released']['target'])
+rows=read(src/'examples/weight_flip.csv')
+pts=[(F(r['A'])/int(r['N']),F(r['Y'])/int(r['N']),int(r['N'])) for r in rows]
+wf=json.loads(subprocess.check_output(['python3','-B',src/'margin_witness.py',src/'examples/weight_flip.csv','--weights','--json']))['fine']
+for name in ('regression','population_regression'):
+    # Replicate each point once per district or once per person and apply unweighted normal equations.
+    xy=[(x,y) for x,y,n in pts for _ in range(n if name=='population_regression' else 1)]
+    sx=sum(x for x,y in xy);sy=sum(y for x,y in xy);m=len(xy)
+    slope=(m*sum(x*y for x,y in xy)-sx*sy)/(m*sum(x*x for x,y in xy)-sx*sx)
+    assert str(slope)==wf[name]['slope'];print(name,slope)
+```
