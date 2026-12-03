@@ -1,0 +1,8 @@
+{
+  "costs": {"ACT": 3, "PRE": 2, "RD": 2},
+  "requests": [
+    {"id": "return", "row": "A", "arrival": 100},
+    {"id": "open", "row": "A", "arrival": 8},
+    {"id": "turn", "row": "B", "arrival": 101}
+  ]
+}

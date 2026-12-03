@@ -1,0 +1,21 @@
+A1_arrival,policy,completion_order,hits,command_count,B0_wait,finish
+0,fifo,A0 A1 B0,1,6,3,9
+0,hit_first,A0 A1 B0,1,6,3,9
+1,fifo,A0 B0 A1,0,8,2,13
+1,hit_first,A0 A1 B0,1,6,3,9
+2,fifo,A0 B0 A1,0,8,2,13
+2,hit_first,A0 A1 B0,1,6,3,9
+3,fifo,A0 B0 A1,0,8,2,13
+3,hit_first,A0 A1 B0,1,6,3,9
+4,fifo,A0 B0 A1,0,8,2,13
+4,hit_first,A0 B0 A1,0,8,2,13
+5,fifo,A0 B0 A1,0,8,2,13
+5,hit_first,A0 B0 A1,0,8,2,13
+6,fifo,A0 B0 A1,0,8,2,13
+6,hit_first,A0 B0 A1,0,8,2,13
+7,fifo,A0 B0 A1,0,8,2,13
+7,hit_first,A0 B0 A1,0,8,2,13
+8,fifo,A0 B0 A1,0,8,2,13
+8,hit_first,A0 B0 A1,0,8,2,13
+9,fifo,A0 B0 A1,0,8,2,14
+9,hit_first,A0 B0 A1,0,8,2,14

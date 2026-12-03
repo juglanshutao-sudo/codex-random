@@ -1,0 +1,320 @@
+{
+  "fifo": {
+    "services": [
+      {
+        "id": "A0",
+        "row": "A",
+        "arrival": 0,
+        "open_before": null,
+        "hit": false,
+        "passed": [],
+        "start": 0,
+        "end": 3,
+        "wait": 0,
+        "service": 3,
+        "response": 3
+      },
+      {
+        "id": "B0",
+        "row": "B",
+        "arrival": 1,
+        "open_before": "A",
+        "hit": false,
+        "passed": [],
+        "start": 3,
+        "end": 8,
+        "wait": 2,
+        "service": 5,
+        "response": 7
+      },
+      {
+        "id": "A1",
+        "row": "A",
+        "arrival": 2,
+        "open_before": "B",
+        "hit": false,
+        "passed": [],
+        "start": 8,
+        "end": 13,
+        "wait": 6,
+        "service": 5,
+        "response": 11
+      },
+      {
+        "id": "A2",
+        "row": "A",
+        "arrival": 3,
+        "open_before": "A",
+        "hit": true,
+        "passed": [],
+        "start": 13,
+        "end": 14,
+        "wait": 10,
+        "service": 1,
+        "response": 11
+      },
+      {
+        "id": "A3",
+        "row": "A",
+        "arrival": 4,
+        "open_before": "A",
+        "hit": true,
+        "passed": [],
+        "start": 14,
+        "end": 15,
+        "wait": 10,
+        "service": 1,
+        "response": 11
+      },
+      {
+        "id": "A4",
+        "row": "A",
+        "arrival": 5,
+        "open_before": "A",
+        "hit": true,
+        "passed": [],
+        "start": 15,
+        "end": 16,
+        "wait": 10,
+        "service": 1,
+        "response": 11
+      }
+    ],
+    "commands": [
+      {
+        "id": "A0",
+        "op": "ACT",
+        "row": "A",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "id": "A0",
+        "op": "RD",
+        "row": "A",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "id": "B0",
+        "op": "PRE",
+        "row": "A",
+        "start": 3,
+        "end": 5
+      },
+      {
+        "id": "B0",
+        "op": "ACT",
+        "row": "B",
+        "start": 5,
+        "end": 7
+      },
+      {
+        "id": "B0",
+        "op": "RD",
+        "row": "B",
+        "start": 7,
+        "end": 8
+      },
+      {
+        "id": "A1",
+        "op": "PRE",
+        "row": "B",
+        "start": 8,
+        "end": 10
+      },
+      {
+        "id": "A1",
+        "op": "ACT",
+        "row": "A",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "id": "A1",
+        "op": "RD",
+        "row": "A",
+        "start": 12,
+        "end": 13
+      },
+      {
+        "id": "A2",
+        "op": "RD",
+        "row": "A",
+        "start": 13,
+        "end": 14
+      },
+      {
+        "id": "A3",
+        "op": "RD",
+        "row": "A",
+        "start": 14,
+        "end": 15
+      },
+      {
+        "id": "A4",
+        "op": "RD",
+        "row": "A",
+        "start": 15,
+        "end": 16
+      }
+    ],
+    "finish": 16
+  },
+  "hit_first": {
+    "services": [
+      {
+        "id": "A0",
+        "row": "A",
+        "arrival": 0,
+        "open_before": null,
+        "hit": false,
+        "passed": [],
+        "start": 0,
+        "end": 3,
+        "wait": 0,
+        "service": 3,
+        "response": 3
+      },
+      {
+        "id": "A1",
+        "row": "A",
+        "arrival": 2,
+        "open_before": "A",
+        "hit": true,
+        "passed": [
+          "B0"
+        ],
+        "start": 3,
+        "end": 4,
+        "wait": 1,
+        "service": 1,
+        "response": 2
+      },
+      {
+        "id": "A2",
+        "row": "A",
+        "arrival": 3,
+        "open_before": "A",
+        "hit": true,
+        "passed": [
+          "B0"
+        ],
+        "start": 4,
+        "end": 5,
+        "wait": 1,
+        "service": 1,
+        "response": 2
+      },
+      {
+        "id": "A3",
+        "row": "A",
+        "arrival": 4,
+        "open_before": "A",
+        "hit": true,
+        "passed": [
+          "B0"
+        ],
+        "start": 5,
+        "end": 6,
+        "wait": 1,
+        "service": 1,
+        "response": 2
+      },
+      {
+        "id": "A4",
+        "row": "A",
+        "arrival": 5,
+        "open_before": "A",
+        "hit": true,
+        "passed": [
+          "B0"
+        ],
+        "start": 6,
+        "end": 7,
+        "wait": 1,
+        "service": 1,
+        "response": 2
+      },
+      {
+        "id": "B0",
+        "row": "B",
+        "arrival": 1,
+        "open_before": "A",
+        "hit": false,
+        "passed": [],
+        "start": 7,
+        "end": 12,
+        "wait": 6,
+        "service": 5,
+        "response": 11
+      }
+    ],
+    "commands": [
+      {
+        "id": "A0",
+        "op": "ACT",
+        "row": "A",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "id": "A0",
+        "op": "RD",
+        "row": "A",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "id": "A1",
+        "op": "RD",
+        "row": "A",
+        "start": 3,
+        "end": 4
+      },
+      {
+        "id": "A2",
+        "op": "RD",
+        "row": "A",
+        "start": 4,
+        "end": 5
+      },
+      {
+        "id": "A3",
+        "op": "RD",
+        "row": "A",
+        "start": 5,
+        "end": 6
+      },
+      {
+        "id": "A4",
+        "op": "RD",
+        "row": "A",
+        "start": 6,
+        "end": 7
+      },
+      {
+        "id": "B0",
+        "op": "PRE",
+        "row": "A",
+        "start": 7,
+        "end": 9
+      },
+      {
+        "id": "B0",
+        "op": "ACT",
+        "row": "B",
+        "start": 9,
+        "end": 11
+      },
+      {
+        "id": "B0",
+        "op": "RD",
+        "row": "B",
+        "start": 11,
+        "end": 12
+      }
+    ],
+    "finish": 12
+  }
+}
