@@ -1,0 +1,75 @@
+{
+  "status": "step-limit",
+  "reason": "execution budget exhausted",
+  "trace": [
+    {
+      "pc": 0,
+      "line": 2,
+      "op": [
+        "slot",
+        "archive"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 1,
+      "line": 3,
+      "op": [
+        "scope",
+        "mix"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 2,
+      "line": 4,
+      "op": [
+        "slot",
+        "track"
+      ],
+      "slots": {},
+      "stack": []
+    },
+    {
+      "pc": 3,
+      "line": 5,
+      "op": [
+        "open",
+        "track"
+      ],
+      "slots": {},
+      "stack": [],
+      "allocated": 1
+    },
+    {
+      "pc": 4,
+      "line": 7,
+      "op": [
+        "read",
+        "track"
+      ],
+      "slots": {
+        "track": 1
+      },
+      "stack": []
+    }
+  ],
+  "live": {
+    "track": 1
+  },
+  "releases": {
+    "1": 0
+  },
+  "steps": 5,
+  "selectors": [
+    {
+      "name": "read",
+      "attempt": 2,
+      "requested": "*",
+      "observed_attempts": 1,
+      "outcome": "budget-unobserved"
+    }
+  ]
+}

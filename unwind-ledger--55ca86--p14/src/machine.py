@@ -6,18 +6,27 @@ def run(p, choices="", failures=None, budget=1000):
     failures = failures or {}
     slots, releases, stack, trace = {}, {}, [], []
     calls, toss = Counter(), 0
+    hits = {}
     pc = 0
 
     def finish(status, reason=None):
+        selectors = []
+        for key, requested in failures.items():
+            name, attempt = key
+            outcome = "hit" if key in hits else "budget-unobserved" if status == "step-limit" else "not-reached"
+            selectors.append(dict(name=name, attempt=attempt, requested=requested,
+                                  observed_attempts=calls[name], outcome=outcome, **hits.get(key, {})))
         return dict(status=status, reason=reason, trace=trace, live=dict(slots),
-                    releases=dict(releases), steps=len(trace))
+                    releases=dict(releases), steps=len(trace), selectors=selectors)
 
     def event(name, kinds):
         calls[name] += 1
         selected = failures.get((name, calls[name]))
-        if selected == "*":
-            return kinds[0] if kinds else None
-        return selected if selected in kinds else None
+        actual = kinds[0] if selected == "*" and kinds else selected
+        if actual in kinds:
+            hits[(name, calls[name])] = {"pc": pc, "line": p.lines[pc], "exception": actual}
+            return actual
+        return None
 
     def release(s):
         handle = slots.pop(s)

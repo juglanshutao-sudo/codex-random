@@ -58,3 +58,14 @@ V0 仅分析正常执行，接受 open/read/read/close；独立执行在任意�
 - Move 验证器文档把资源与引用安全列为单独检查，并描述在可信函数签名下逐函数验证。这里用可见的 borrow/consume 签名展示调用提交点与唯一所有者，语言范围限定为不可复制的本地句柄，不包含泛型、全局存储或借用图。[Move Bytecode Verifier](https://github.com/move-language/move/blob/main/language/move-bytecode-verifier/README.md)
 
 源码、原创教学样例与实验数据采用 MIT 许可证。实现和复验工具为 Python 标准库 argparse、json、collections、unittest 和 subprocess。没有音频、二进制第三方样本或联网运行依赖。
+
+## 故障注入是否真的发生
+
+查看 run 报告的 selectors。每项列出 name、attempt、requested 与 observed_attempts。hit 另附实际 exception、pc、line。若程序已结束而未走到请求次数，记为 not-reached；若执行因预算暂停，记为 budget-unobserved。多次请求分别报告。用下列命令复现评审的四个边界；对应 JSON 和修改前的第三次读取报告在 [V2 记录](evidence/v2/)。
+
+```sh
+python3 ledger.py run examples/track.asm --fail-at 'read#2'
+python3 ledger.py run examples/track.asm --fail-at 'read#3'
+python3 ledger.py run examples/track.asm --fail-at 'read#2' --fail-at 'read#3'
+python3 ledger.py run examples/track.asm --fail-at 'read#2' --steps 5
+```
