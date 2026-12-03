@@ -2,7 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import shutil,threading
+import shutil,threading,sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         assert bbox['width']>=30 and tab.locator('#maphint').is_visible()
         assert tab.locator('#circle').evaluate("e=>e.classList.contains('quiet')")
         assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        tab.screenshot(path=root/'evidence'/f'v2-start-{width}.png')
+        if '--checks-only' not in sys.argv:tab.screenshot(path=root/'evidence'/f'v2-start-{width}.png')
         move.tap();tab.locator('#circle').tap()
         assert tab.locator('#turn').inner_text().startswith('02')
         print(width,'viewport; NE hit target',round(bbox['width'],1),'px; touch glide/orbit OK')

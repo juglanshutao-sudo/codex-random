@@ -25,6 +25,19 @@ python -B phrasebook.py build lesson.json lesson-v1
 | [传统轮唱完整旋律](examples/frere-jacques.json) | 用 `check` 试一次不可行的编排。退出码 2 和[区间证明](evidence/folk-range.json)指出其音域比四孔表宽。 |
 | [项目记录](DESIGN.md) | 课堂情境、参照比较、设计取舍和实际验证。 |
 
+## 抽出难换指的小节慢练
+
+打开[第三小节换指卡](practice-demo/focus.pdf)看原谱第二拍 C4 到第三拍 G4。此处左右中指同时从全闭转全开，两只食指维持覆盖。[排练谱](practice-demo/teacher.pdf)把原第三小节连续写三遍；随[72 BPM 录音](practice-demo/rehearsal.wav)先数四拍，在每一遍的首个半拍重新起音，下一半拍休止。[遮名版](practice-demo/recall.pdf)可在第三遍填音名。
+
+```sh
+python -B phrasebook.py practice demo/source.json class-drill --bar 3 --repeat 3 --tempo 72
+python -B phrasebook.py build class-drill/source.json reopened-drill
+```
+
+省略 `--bar` 会按全曲中分值最高、出现最早的换指选小节。指定小节时，以换指的落点归属小节。跨小节的换指会保留前后两小节。每动一指计 1，每处涉及半孔的移动再计 1，这是排练提示用的排序规则。休止前后的两音、延音本身和重复同音都不会计作换指。全部候选、原谱小节/拍位及逐指状态写在[换指清单](practice-demo/changes.json)；`offbeat: true` 对应拍数字后的「+」。原曲从休止到下一拍的空隙保持原长。截取范围开头的延音若失去前一音，练习谱会将它改为起音并在换指卡标明。
+
+生成的[独立练习源谱](practice-demo/source.json)保存展开后的各遍、原调位和新速度，可编辑并用 `build` 重建教师卡、遮名卡、WAV、证明和源稿。教师换指分析页及清单记录原曲坐标，可用原曲与同一条 `practice` 命令再生成。
+
 ## 读写谱面
 
 `beats_per_bar` 取 2、3、4，单位拍为四分音符。每个 `bars` 元素是一整小节。长度以八分音符为 1，范围 1–8。例如四拍小节 `D4/2 Eb4/1 E4/1 G4/2 R/2` 对应一拍、半拍、半拍、一拍、一拍休止。前缀 `~` 把音符接到紧邻的同音上，允许跨小节，只起音一次。普通连续同音各自起音。每小节必须装满，支持 1–64 小节；限制来自为课堂纸卡选定的规模和八分音符精度。
@@ -37,9 +50,9 @@ python -B phrasebook.py build lesson.json lesson-v1
 
 ```sh
 python -B evidence/v0_probe.py
-python -B verify.py
+python -B -m unittest -v verify test_practice
 ```
 
-验证 PDF 还需 Poppler 的 `pdfinfo`、`pdftotext`；日常导出只需 ReportLab 和 Python 标准库。四个端到端测试覆盖编辑重开、失败恢复、整份位移证明、两页纸卡和 PCM 实际采样。原始结果在 [V0](evidence/v0-raw.txt) 和 [V1](evidence/v1-check.txt)。[教师打印预览](evidence/teacher.png)与[学生打印预览](evidence/recall.png)来自导出 PDF 的光栅化。
+验证 PDF 还需 Poppler 的 `pdfinfo`、`pdftotext`；日常导出只需 ReportLab 和 Python 标准库。八组测试覆盖分段选取与循环试听、保存谱当前调位、编辑重开、失败恢复、整份位移证明、两页纸卡和 PCM 实际采样。原始结果在 [V0](evidence/v0-raw.txt) 、[V1](evidence/v1-check.txt)、[V2](evidence/v2-checks.txt) 和 [V3](evidence/v3-checks.txt)。[教师打印预览](evidence/teacher.png)与[学生打印预览](evidence/recall.png)来自导出 PDF 的光栅化。
 
-[谱面与求解](model.py) · [纸卡排印](engrave.py) · [声音生成](rehearsal.py) · [编译入口](phrasebook.py) · [端到端校验](verify.py)。源码与自编练习采用 [MIT](LICENSE)。ReportLab 使用 BSD 许可，PDF 拉丁字体取自该包的 Bitstream Vera，随附[字体许可](VERA-LICENSE.txt)。课堂教学资料仅作查阅。传统曲《Frère Jacques》由本项目按熟悉的旋律重录为单声部，未复制外部编排或曲集排版。
+[谱面与求解](model.py) · [纸卡排印](engrave.py) · [声音生成](rehearsal.py) · [换指与分段排练](practice.py) · [编译入口](phrasebook.py) · [端到端校验](verify.py)。源码与自编练习采用 [MIT](LICENSE)。ReportLab 使用 BSD 许可，PDF 拉丁字体取自该包的 Bitstream Vera，随附[字体许可](VERA-LICENSE.txt)。课堂教学资料仅作查阅。传统曲《Frère Jacques》由本项目按熟悉的旋律重录为单声部，未复制外部编排或曲集排版。

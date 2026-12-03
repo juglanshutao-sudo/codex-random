@@ -26,11 +26,16 @@ def serial(value):
 def main():
     parser = argparse.ArgumentParser(description="四孔练习簿 · 制作纸卡与节拍试听")
     commands = parser.add_subparsers(dest="command", required=True)
-    for action, desc in [("check", "查看完整移调证明"), ("build", "导出练习包到全新目录")]:
+    for action, desc in [("check", "查看完整移调证明"), ("build", "导出练习包到全新目录"),
+                         ("practice", "按换指难度抽取和重复排练小节")]:
         cmd = commands.add_parser(action, help=desc)
         cmd.add_argument("source", type=Path)
-        if action == "build":
+        if action != "check":
             cmd.add_argument("output", type=Path)
+        if action == "practice":
+            cmd.add_argument("--bar", type=int, help="只选落在指定原谱小节的换指")
+            cmd.add_argument("--repeat", type=int, default=3, help="连续练习的遍数（2–8）")
+            cmd.add_argument("--tempo", type=int, help="独立练习的每分钟拍数（40–220）")
         cmd.add_argument("--shift", type=int, help="固定移调半音数，优先于谱面 shift")
     args = parser.parse_args()
     score = load(args.source)
@@ -51,6 +56,12 @@ def main():
     if args.command == "check" or not valid:
         print(serial({**proof, "selection": selection}), end="")
         return 0 if valid else 1
+    report = None
+    if args.command == "practice":
+        from practice import drill, focus_card
+        score, report = drill(score, events, chart, shift, args.bar, args.repeat, args.tempo)
+        chart, events = validate(score)
+        proof = solve(chart, events)
     from engrave import cards
     from rehearsal import write_wav
     target = args.output
@@ -68,6 +79,9 @@ def main():
         proof["mapping"] = {name(p): name(p+shift) for p in sorted(
             {e.pitch for e in events if e.pitch is not None})}
         (bundle / "proof.json").write_text(serial(proof), encoding="utf-8")
+        if report is not None:
+            focus_card(bundle / "focus.pdf", score, report)
+            (bundle / "changes.json").write_text(serial(report),encoding="utf-8")
         bundle.rename(target)
     print(f"{target} · 移调 {shift:+d} 半音 · {len(score['bars'])} 小节 · {score['tempo']} BPM")
     return 0
