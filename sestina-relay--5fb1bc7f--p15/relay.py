@@ -11,6 +11,7 @@ import tempfile
 sys.dont_write_bytecode = True
 from src import relay as R
 from src.edition import printed, plaintext
+from src.collation import FOCI, collate, html_edition, text_edition
 
 
 def dump(obj):
@@ -103,6 +104,9 @@ def parser():
     q.add_argument('baseline'); q.add_argument('out'); q.add_argument('packets', nargs='+')
     q = sub.add_parser('status', help='列出待决异文与形式诊断')
     q.add_argument('session'); q.add_argument('--json', action='store_true')
+    q = sub.add_parser('collate', help='对校某词尾或收束式涉及的格位、原稿、两份异文与邻行')
+    q.add_argument('session'); q.add_argument('focus', choices=FOCI)
+    q.add_argument('--format', choices=['text', 'json', 'html'], default='text')
     q = sub.add_parser('show', help='查看一格的全部来源、当前采用文本及历史')
     q.add_argument('session'); q.add_argument('field', choices=R.FIELDS)
     q = sub.add_parser('resolve', help='指定基线、作者或编辑文本')
@@ -138,6 +142,9 @@ def main():
             sys.stdout.write(dump(data))
         else:
             print_report(data)
+    elif a.cmd == 'collate':
+        data = collate(state(a.session), a.focus)
+        sys.stdout.write({'text':text_edition, 'json':dump, 'html':html_edition}[a.format](data))
     elif a.cmd == 'show':
         s = state(a.session)
         k = a.field

@@ -195,28 +195,48 @@ def decide(s, key, editor, mode, arg=None):
     s['history'].append(e)
 
 
+def obligations(k, values):
+    stanza, line = k.split('.')
+    i = int(line) - 1
+    if stanza == 'VII':
+        profile = PROFILES.get(values.get('envoi.profile'))
+        if not profile:
+            return []
+        inner, end = profile[i]
+        return [('行内', inner), ('末词', end)]
+    return [('末词', ORDERS[STANZAS.index(stanza)][i])]
+
+
+def check_line(k, values):
+    if k not in values:
+        return []
+    roles = obligations(k, values)
+    if not roles:
+        return []
+    pieces = tokens(values[k])
+    if not pieces:
+        return [f'{k} 缺诗行']
+    issues = []
+    for role, letter in roles:
+        word = values.get('word.' + letter)
+        if not word:
+            continue
+        if role == '末词' and canon(word) != pieces[-1]:
+            issues.append(f'{k} 末词应为 {word}（实为 {pieces[-1]}）')
+        if role == '行内' and canon(word) not in pieces[:-1]:
+            issues.append(f'{k} 行内缺 {word}（须在末词前独立出现）')
+    return issues
+
+
 def diagnostics(values):
     errors = []
-    words = {c: values.get('word.' + c) for c in LETTERS}
-    if all(words.values()):
+    if all(k in values for k in WORD_KEYS):
         try:
-            words_ok(list(words.values()))
+            words_ok([values[k] for k in WORD_KEYS])
         except ValueError as err:
             errors.append(str(err))
-    profile = PROFILES.get(values.get('envoi.profile'), ())
-    for s, order in zip(STANZAS, ORDERS + [profile]):
-        for n, pair in enumerate(order, 1):
-            k = f'{s}.{n}'
-            if k not in values:
-                continue
-            pieces = tokens(values[k])
-            end = words[pair[-1]]
-            if not pieces:
-                errors.append(f'{k} 缺诗行')
-            elif end and pieces[-1] != canon(end):
-                errors.append(f'{k} 末词应为 {end}（实为 {pieces[-1]}）')
-            if s == 'VII' and pieces and words[pair[0]] and canon(words[pair[0]]) not in pieces[:-1]:
-                errors.append(f'{k} 行内缺 {words[pair[0]]}（须在末词前独立出现）')
+    for k in LINES:
+        errors.extend(check_line(k, values))
     return errors
 
 
