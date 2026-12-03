@@ -63,6 +63,8 @@ python -m playwright install chromium
 python tools/player_check.py examples/field-notes.zip evidence/responses.csv --cache /tmp/press-player --fetch -o player.json
 ```
 
+播放器的 SCORE 使用绝对误差 ≤ 10⁻¹³ 比较。输入百分比最多七位小数，因此最小评分步长是 10⁻⁹ 分，等于容差的 10000 倍。报告保留原始分数、期望分数和误差；作答有效性、选择和反馈仍须逐项匹配。例如浏览器计算 0.1 + 0.2 得到 0.30000000000000004，可以通过。若选项实际多计 0.000000001 分，检查会报错。[十进制真实题例](examples/decimal.gift) · [浏览器正负对照及复跑步骤](evidence/score-comparison.md)
+
 已有 Chromium 时可追加 `--chromium /usr/bin/chromium`。首次运行核对 npm 发布包的 SHA-512，并缓存 903272 字节的 JS 模块。以后省略 `--fetch`。脚本读取 ZIP 清单，测试由输入 CSV 指定的作答，逐例保存结果；出现差异时返回 1。要复验自己的完整题库，先运行上面的 `review --responses` 生成全组合作答表。
 
 在 Chromium 156.0.8078.79 中，原创题库的 27 种作答全部匹配；官方 Moodle 夹具的四题另有 26 种作答全部匹配。把第二题的最小选择数改成 2，播放器将空答及四种单项作答判为无效，产生五个差异。此次测试覆盖包内每个题目的呈现、交互、处理和反馈；商业 LMS 的整库导入仍待实测。[逐例实测](evidence/player.json) · [Moodle 实测](evidence/player-moodle.json) · [负对照](evidence/player-control.json)
@@ -76,4 +78,4 @@ python press.py review /tmp/supported.gift /tmp/moodle.zip --responses -o /tmp/m
 python tools/player_check.py /tmp/moodle.zip /tmp/moodle.csv --cache /tmp/press-player -o /tmp/moodle-player.json
 ```
 
-[调研与样本说明](evidence/references.md) · [V0–V3 阶段记录](evidence/stages.md) · [V1 运行输出](evidence/v1.txt) · [V2 回归](evidence/v2.txt) · [V1 独立评审](reviews/product.md)
+[调研与样本说明](evidence/references.md) · [阶段记录](evidence/stages.md) · [V1 运行输出](evidence/v1.txt) · [V2 回归](evidence/v2.txt) · [V1 独立评审](reviews/product.md) · [V3 独立终验](reviews/final-product.md)

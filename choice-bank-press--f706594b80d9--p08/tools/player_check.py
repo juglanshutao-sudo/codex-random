@@ -3,7 +3,7 @@
 import argparse
 import base64
 import csv
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import hashlib
 import html
 from importlib.metadata import version
@@ -16,8 +16,6 @@ from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from playwright.sync_api import sync_playwright
-
 PLAYER = '@citolab/qti-components'
 VERSION = '9.6.2'
 DIST = 'https://registry.npmjs.org/@citolab/qti-components/-/qti-components-9.6.2.tgz'
@@ -26,6 +24,20 @@ JS_SHA256 = 'bb8f4553795c5b6ebe1f03db1429b68122be3c5f93395c2065057fa6e6943389'
 CP = '{http://www.imsglobal.org/xsd/qti/qtiv3p0/imscp_v1p1}'
 Q = '{http://www.imsglobal.org/xsd/imsqtiasi_v3p0}'
 ORIGIN = 'http://player.test'
+# At most 12 unit-sized terms are added. This margin covers binary64
+# accumulation, yet is 10,000 times smaller than a 0.0000001% GIFT increment.
+SCORE_TOLERANCE = Decimal('1e-13')
+
+
+def compare_score(expected, observed):
+    try:
+        reference, actual = Decimal(expected), Decimal(str(observed))
+    except (InvalidOperation, TypeError):
+        return None, False
+    if not reference.is_finite() or not actual.is_finite():
+        return None, False
+    error = abs(actual - reference)
+    return error, error <= SCORE_TOLERANCE
 
 
 def digest(data):
@@ -69,6 +81,8 @@ def read_items(path):
 
 
 def check(args):
+    from playwright.sync_api import sync_playwright
+
     module = load_player(args.cache, args.fetch)
     items = read_items(args.package)
     with args.responses.open(encoding='utf-8', newline='') as f:
@@ -79,7 +93,8 @@ def check(args):
     if len(keys) != len(set(keys)):
         raise ValueError('duplicate reference response')
     report = dict(player=PLAYER, version=VERSION, tarball=DIST, integrity='sha512-'+SRI,
-                  module_sha256=digest(module), package_sha256=digest(args.package.read_bytes()),
+                  absolute_score_tolerance=str(SCORE_TOLERANCE), module_sha256=digest(module),
+                  package_sha256=digest(args.package.read_bytes()),
                   reference_sha256=digest(args.responses.read_bytes()), playwright=version('playwright'),
                   item_sha256={k:digest(data) for k,(data,_) in items.items()}, cases=[])
 
@@ -140,11 +155,14 @@ def check(args):
             }""")
             actual = observed['response']
             answers = [] if actual is None else (actual if isinstance(actual, list) else [actual])
+            error, score_matches = compare_score(case['source_score'], observed['score'])
             passed = (observed['valid'] and observed['processed'] and answers == selection
-                      and Decimal(str(observed['score'])) == Decimal(case['source_score'])
+                      and score_matches
                       and '\n'.join(observed['open_feedback']) == case['visible_feedback'])
             report['cases'].append(dict(item=key, clicked=selection, expected_score=case['source_score'],
-                                        expected_feedback=case['visible_feedback'], **observed, passed=passed))
+                                        expected_feedback=case['visible_feedback'], **observed,
+                                        absolute_score_error=str(error) if error is not None else None,
+                                        score_matches=score_matches, passed=passed))
         report['browser_errors'] = errors
         browser.close()
     report['passed'] = sum(c['passed'] for c in report['cases'])

@@ -4,9 +4,9 @@
   "title": "Choice Bank Press",
   "category": "C",
   "core_mechanism": "Lex and validate a scored GIFT subset, compile bounded QTI 3 response processing into an item-bank ZIP, and independently replay every legal response against the source.",
-  "version": "V3",
+  "version": "V4",
   "status": "ready_for_independent_reverification",
   "run": "python press.py convert examples/field-notes.gift -o bank.zip",
   "demo": "examples/field-notes.zip",
-  "review": "reviews/product.md"
+  "review": "reviews/final-product.md"
 }
