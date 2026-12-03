@@ -1,6 +1,6 @@
 """Independent reconstruction. Reads released PDFs/CSV only, never scene or build."""
 from pathlib import Path
-import csv,json,hashlib,io,sys
+import csv,json,hashlib,io,sys,argparse
 from collections import Counter
 import numpy as np
 from PIL import Image,ImageDraw
@@ -75,13 +75,19 @@ gaps={'ridge_to_shore':clearance(lines[0],lines[1]),'shore_to_tide':clearance(li
 assert min(gaps.values())>2
 # Ignore a 0.2 mm halo only for the exact source-pixel test; report full error too.
 safe=~ndi.binary_dilation(walls,iterations=2)
-result={};thumbs=[]
+result={};thumbs=[];wrong_hull={}
 for k,(_,_,truth) in zip(['morning','evening'],stocks(art,0)):
     isA=np.isin(out,[int(r['part']) for r in rows if r[k]=='A'])
     recon=np.where(isA[:,:,None],images['A'],images['B'])
     err=np.any(recon!=truth,axis=2)
     assert not np.any(err & safe)
     assert err.mean()<.004
+    # Deliberately swap the two hulls while keeping every contour unchanged.
+    other=np.where(isA[:,:,None],images['B'],images['A'])
+    wrong=np.where(bw(6)[:,:,None],other,recon)
+    hull_pixels=safe&bw(6);hit=np.any(wrong!=truth,axis=2)&hull_pixels
+    wrong_hull[k]={'tested':int(hull_pixels.sum()),'rejected_pixels':int(hit.sum())}
+    assert hit.sum()>=hull_pixels.sum()*.999
     thumbs.append(Image.fromarray(recon).resize((304,356),Image.Resampling.LANCZOS))
     def light(rgb):
         a=rgb/255;return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)@np.array([.2126,.7152,.0722])
@@ -95,5 +101,6 @@ for kerf in [.2,.6,1.2,2.4,5.0,8.0]:
     struct=xx**2+yy**2<=(radius*px)**2
     counts[str(kerf)]=[int(ndi.label(ndi.binary_erosion(bw(i),structure=struct))[1]) for i in range(1,8)]
 assert all(v==1 for v in counts['0.6'])
-data={'pdf_pages':{'kit':len(kit),'art':len(art)},'ruler_mm':round(ruler,5),'knife_component_count':n,'sheet_registration_mm':[29,51,152,178],'unique_positive_length_segments':len(edges),'cut_paths':len(lines),'trim_paths':1,'min_interboundary_mm':gaps,'material_count':14,'reconstruction':result,'remaining_piece_component_counts_by_kerf_mm':counts,'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.is_file()}}
-(E/'v1-verification.json').write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n');print(json.dumps({k:v for k,v in data.items() if k!='sha256'},indent=2))
+data={'wrong_hull_regression':wrong_hull,'pdf_pages':{'kit':len(kit),'art':len(art)},'ruler_mm':round(ruler,5),'knife_component_count':n,'sheet_registration_mm':[29,51,152,178],'unique_positive_length_segments':len(edges),'cut_paths':len(lines),'trim_paths':1,'min_interboundary_mm':gaps,'material_count':14,'reconstruction':result,'remaining_piece_component_counts_by_kerf_mm':counts,'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(OUT.iterdir()) if p.is_file()}}
+args=argparse.ArgumentParser();args.add_argument('--out',type=Path,default=E/'v3-verification.json');output=args.parse_args().out
+output.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n');print(json.dumps({k:v for k,v in data.items() if k!='sha256'},indent=2))

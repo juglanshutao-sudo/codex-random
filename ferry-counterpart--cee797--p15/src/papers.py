@@ -1,6 +1,7 @@
 """Draw two original colour woodcut papers at 254 ppi."""
 from PIL import Image,ImageDraw
 from scene import *
+from light import registered_light
 import random
 S=10
 WARM=[(242,187,126),(250,208,149),(234,164,116),(198,113,81),(232,160,99),(249,202,132),(233,148,98)]
@@ -115,5 +116,6 @@ def material(name):
             xx0+=le+rng.uniform(.8,4.4)
     for x,y,size in [(78,32,1.55),(85,29,1.15),(90,32.5,.85)]:
         line([(x-2*size,y-.5*size),(x-size,y-.45*size),(x,y+.4*size),(x+.8*size,y-.4*size),(x+1.6*size,y-.7*size)],ink,.26)
+    im=registered_light(im,name,S)
     im.save('edition/paper-'+name+'.png',optimize=True,dpi=(254,254))
     return im

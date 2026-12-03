@@ -2,7 +2,7 @@
 import csv, json,io
 from pathlib import Path
 import numpy as np
-from PIL import Image,ImageFont,ImageDraw
+from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
@@ -10,10 +10,10 @@ from reportlab.lib.colors import HexColor
 import fitz
 from scene import *
 from papers import material,S
+from edition_fonts import register
+register()
 OUT=Path('edition');OUT.mkdir(exist_ok=True)
 TEAL='#204f55';INK='#283837';CLAY='#994f36';PAPER='#f6f0e4'
-PXS=14
-FONTS={'serif':'/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc','bold':'/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc','sans':'/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'}
 def color(c,v):c.setFillColor(HexColor(v))
 def line(c,ps,col,w=.14):
     c.setStrokeColor(HexColor(col));c.setLineWidth(w*mm)
@@ -22,13 +22,8 @@ def line(c,ps,col,w=.14):
         (p.lineTo if i else p.moveTo)(x*mm,(c.ht-y)*mm)
     c.drawPath(p)
 def txt(c,x,y,st,sz,face='sans',col=INK):
-    # Each glyph is embedded as an alpha mask, including all Chinese inscriptions.
-    f=ImageFont.truetype(FONTS[face],round(sz*PXS),index=2)
-    box=f.getbbox(st,anchor='ls',stroke_width=0)
-    w=box[2]-box[0]+2;h=box[3]-box[1]+2
-    im=Image.new('RGBA',(w,h));dd=ImageDraw.Draw(im)
-    dd.text((1-box[0],1-box[1]),st,fill=col,font=f,anchor='ls')
-    c.drawImage(ImageReader(im),(x+(box[0]-1)/PXS)*mm,(c.ht-y-(box[3]+1)/PXS)*mm,w/PXS*mm,h/PXS*mm,mask='auto')
+    c.setFont('FerryWorkshop'+('Serif' if face=='serif' else 'Sans'),sz*mm)
+    color(c,col);c.drawString(x*mm,(c.ht-y)*mm,st)
 def latin(c,x,y,st,sz=2.9,col=INK,font='Courier'):
     c.setFont(font,sz*mm);color(c,col);c.drawString(x*mm,(c.ht-y)*mm,st)
 def page(c,w,h):
@@ -78,9 +73,9 @@ def kithead(c,num,en,title,sub):
     latin(c,18,14,'FERRY / COUNTERPART     |     WORKSHOP EDITION',2.65,TEAL)
     latin(c,173,14,f'{num} / 06',2.65,TEAL);line(c,[(18,18),(192,18)],TEAL,.21)
     txt(c,18,32,title,7.2,'serif');latin(c,130,31,en,3,CLAY)
-    txt(c,18,40,sub,3.1)
+    txt(c,18,40,sub,3.5)
 def kitfoot(c,lin1,lin2):
-    txt(c,21,248,lin1,3.25);txt(c,21,256,lin2,3.25)
+    txt(c,21,248,lin1,3.65);txt(c,21,257,lin2,3.65)
     line(c,[(21,278),(71,278)],INK,.25)
     for x in [21,31,41,51,61,71]:line(c,[(x,276),(x,279)],INK,.23)
     latin(c,21,285,'50 mm   |   ACTUAL SIZE',2.5)
@@ -92,7 +87,7 @@ for k,cn,n in [('A','赭金纹纸',1),('B','靛青纹纸',2)]:
     kitfoot(c,'图心 152 × 178 毫米。打印驱动选择「实际大小」，关闭适合页面。','先用直尺核对下方 50 毫米线段，再对齐两张纹纸。');c.showPage()
 kithead(c,'03','SHARED KNIFE','共用刀路','母样在上，纹纸 A 居中，B 在下。三张朝向相同，对准十字后固定白边。')
 marks(c);toolpath(c)
-kitfoot(c,'内岛先切：日轮、篷窗、船体。随后切三条横贯边界，外框留到最后。','图心内的黑线每条只走一次。交叉定位标和比例尺留在废边。');c.showPage()
+kitfoot(c,'先切 02 日轮、07 篷窗、06 船体，再切三条横线，最后裁外框。','图心内的黑线每条只走一次。交叉定位标和比例尺留在废边。');c.showPage()
 for rev in [False,True]:
     nm='暮汐' if rev else '晨潮'; num='05' if rev else '04'
     kithead(c,num,'MOUNT / '+('II' if rev else 'I'),nm+' · 装配底板','底板正面朝上，按片号和材料字母在轮廓内试拼，核对后粘贴。')
@@ -120,7 +115,7 @@ svg='<svg xmlns="http://www.w3.org/2000/svg" width="152mm" height="178mm" viewBo
 for key,ps in P.items():svg+=f'<path id="{key}" d="{svgpath(ps)}"/>'
 svg+='<path id="trim" d="M0 0H152V178H0Z"/></g></svg>'
 (OUT/'knife.svg').write_text(svg)
-render(dip,0,105,'evidence/blind-diptych.png')
+render(dip,0,105,'evidence/diptych-labeled.png')
 render(kit,2,84,'evidence/blind-knife.png')
 render(kit,3,84,'evidence/blind-map.png')
 # Proof the entire six-page sequence from PDF rasterization, including backs.
@@ -131,5 +126,3 @@ with fitz.open(kit) as doc:
         im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
         contact.paste(im,(7+(i%3)*312,7+(i//3)*442))
     contact.save('evidence/kit-contact.png')
-with Image.open('evidence/blind-diptych.png') as im:
-    im.thumbnail((390,480),Image.Resampling.LANCZOS);im.save('evidence/blind-small.png')
