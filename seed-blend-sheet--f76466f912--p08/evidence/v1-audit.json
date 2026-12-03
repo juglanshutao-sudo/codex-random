@@ -1,0 +1,102 @@
+{
+  "job": "Lot 14 • cover crop weigh order",
+  "mass_unit": "lb",
+  "area_unit": "ac",
+  "area": "2",
+  "scale_step": "0.25",
+  "credit": {
+    "hard": true,
+    "dormant": false
+  },
+  "target_inputs": [
+    {
+      "species": "Radish",
+      "basis": "pls_per_area",
+      "value": "4"
+    },
+    {
+      "species": "Alfalfa",
+      "basis": "pls_total",
+      "value": "2.4"
+    }
+  ],
+  "lots": [
+    {
+      "id": "M-07",
+      "tag": "Illustrative premix M-07, label 2",
+      "mode": "fixed",
+      "stock_bulk": "13.5",
+      "planned_bulk": "10",
+      "purity_basis": "whole_lot_bulk",
+      "components": [
+        {
+          "species": "Radish",
+          "purity_pct": "60",
+          "germ_pct": "75",
+          "hard_pct": "0",
+          "dormant_pct": "0",
+          "credited_pct": "75",
+          "pls_fraction": "0.45",
+          "contribution_pls": "4.5"
+        },
+        {
+          "species": "Alfalfa",
+          "purity_pct": "30",
+          "germ_pct": "80",
+          "hard_pct": "10",
+          "dormant_pct": "0",
+          "credited_pct": "90",
+          "pls_fraction": "0.27",
+          "contribution_pls": "2.7"
+        }
+      ],
+      "input_position": 2,
+      "left_bulk": "3.5",
+      "reason": "fixed_draw"
+    },
+    {
+      "id": "R-14",
+      "tag": "SD TN 16 p10 example; inventory illustrative",
+      "mode": "topup",
+      "stock_bulk": "8.12",
+      "planned_bulk": "5",
+      "purity_basis": "whole_lot_bulk",
+      "components": [
+        {
+          "species": "Radish",
+          "purity_pct": "96",
+          "germ_pct": "74",
+          "hard_pct": "0",
+          "dormant_pct": "0",
+          "credited_pct": "74",
+          "pls_fraction": "0.7104",
+          "contribution_pls": "3.552"
+        }
+      ],
+      "input_position": 1,
+      "deficit_before_topup_pls": "3.5",
+      "left_bulk": "3.12",
+      "reason": "target_covered"
+    }
+  ],
+  "species": [
+    {
+      "species": "Radish",
+      "requested": true,
+      "target_pls": "8",
+      "supplied_pls": "8.052",
+      "short_pls": "0",
+      "extra_pls": "0.052"
+    },
+    {
+      "species": "Alfalfa",
+      "requested": true,
+      "target_pls": "2.4",
+      "supplied_pls": "2.7",
+      "short_pls": "0",
+      "extra_pls": "0.3"
+    }
+  ],
+  "status": "covered",
+  "input_sha256": "4358ffdda11464043fae60ad42bebd0e8b51995acbcf528685f219e35b1a784e"
+}
