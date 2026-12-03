@@ -1,5 +1,6 @@
 """Run against a local static server. Use --out for a fresh evidence directory."""
-import argparse, json, math, os, shutil, tempfile
+import argparse, json, math, shutil, tempfile
+import fitz
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -46,7 +47,13 @@ with sync_playwright() as api:
     assert page.locator('#circ').input_value()=='240'
     with page.expect_download() as ev:page.locator('#pdf').click()
     ev.value.save_as(p.out/'runtime-atlas.pdf')
-    assert (p.out/'runtime-atlas.pdf').read_bytes()==(root/'examples/cinnabar-atlas.pdf').read_bytes()
+    actual_pdf=p.out/'runtime-atlas.pdf'; sample_pdf=root/'examples/cinnabar-atlas.pdf'
+    pdf_bytes_match=actual_pdf.read_bytes()==sample_pdf.read_bytes()
+    # The embedded title bitmap uses the exporting device's font. Check diagrams and print text across platforms.
+    with fitz.open(actual_pdf) as actual,fitz.open(sample_pdf) as sample:
+        assert len(actual)==len(sample)
+        for a,b in zip(actual,sample):
+            assert a.rect==b.rect and a.get_text()==b.get_text() and a.get_drawings()==b.get_drawings()
     page.locator('#file').set_input_files(str(p.out/'edited.kiku.json'))
     page.wait_for_function("document.getElementById('circ').value==='300'")
     page.locator('#edit').click();page.locator('#step').focus();page.keyboard.press('Home')
@@ -81,5 +88,5 @@ with sync_playwright() as api:
     assert phone.evaluate('document.documentElement.scrollWidth===innerWidth')
     phone.screenshot(path=p.out/'mobile.png',full_page=True)
     assert not errors,errors
-    print(json.dumps({'browser':browser.version,'desktop':[1350,960],'mobile':[390,844],'restoredCircumference':300,'selectedStep':13,'redoNearPct':float(saved['anchors']['A']['near'])*100,'rounds':len(saved['rows']),'mobileOverflow':False,'pageErrors':errors,'pdfByteMatch':True,'crossings':overlap},indent=2))
+    print(json.dumps({'browser':browser.version,'desktop':[1350,960],'mobile':[390,844],'restoredCircumference':300,'selectedStep':13,'redoNearPct':float(saved['anchors']['A']['near'])*100,'rounds':len(saved['rows']),'mobileOverflow':False,'pageErrors':errors,'pdfByteMatch':pdf_bytes_match,'pdfPrintContentMatch':True,'crossings':overlap},indent=2))
     browser.close()

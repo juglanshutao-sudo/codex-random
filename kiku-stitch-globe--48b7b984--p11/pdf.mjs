@@ -4,6 +4,34 @@ const F=n=>(n*PT).toFixed(4);
 const pagePt=(x,y)=>F(x)+' '+F(H-y);
 const rgb=c=>[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255).toFixed(4)).join(' ');
 const literal=t=>t.replace(/[()\\]/g,s=>'\\'+s);
+// Stamp the device's rendered glyphs once so the printed pages can travel without its CJK fonts.
+function titleStamp(name) {
+  if(typeof document==='undefined')return null;
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  const font='64px "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.font=font;const metrics=ctx.measureText(name);
+  const left=Math.max(0,Math.ceil(metrics.actualBoundingBoxLeft));
+  const width=canvas.width=Math.max(1,Math.ceil(Math.max(metrics.width,metrics.actualBoundingBoxRight))+left+4);
+  const ascent=Math.ceil(metrics.actualBoundingBoxAscent),descent=Math.ceil(metrics.actualBoundingBoxDescent);
+  const height=canvas.height=Math.max(1,ascent+descent+4);
+  ctx.font=font;ctx.fillText(name,left+2,ascent+2);
+  const pixels=ctx.getImageData(0,0,width,height).data,bytesPerRow=Math.ceil(width/8);
+  const bits=new Uint8Array(bytesPerRow*height);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    if(pixels[4*(y*width+x)+3]>=96)bits[y*bytesPerRow+(x>>3)]|=128>>(x&7);
+  }
+  return {width,height,hex:Array.from(bits,b=>b.toString(16).padStart(2,'0')).join('')+'>'};
+}
+function printName(sheet,name,stamp,x,y,available) {
+  const utf16=name.split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+  const size=Math.min(10,available*PT/Math.max(1,[...name].length));
+  // The Unicode text layer remains searchable. The image mask supplies identical visible glyphs on every sheet.
+  sheet.ops.push('BT /CJK '+size.toFixed(3)+' Tf '+(stamp?'3':'0')+' Tr '+pagePt(x,y)+' Td <'+utf16+'> Tj 0 Tr ET');
+  if(!stamp)return;
+  const scale=Math.min(10/(PT*64),available/stamp.width);
+  const w=stamp.width*scale,h=stamp.height*scale;
+  sheet.ops.push('q '+rgb('#233d32')+' rg '+F(w)+' 0 0 '+F(h)+' '+pagePt(x,y+.45)+' cm /Name Do Q');
+}
 class Sheet {
   constructor(){this.ops=['1 J 1 j'];}
   line(x,y,X,Y,color='#243d35',width=.25){
@@ -20,12 +48,20 @@ class Sheet {
     this.path(Array.from({length:81},(_,i)=>[x+r*Math.sin(i*TAU/80),y+r*Math.cos(i*TAU/80)]),color,w);
   }
 }
-function createPDF(sheets) {
+function createPDF(sheets,stamp) {
   const o=['','<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+  o.push('<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UTF16-H /DescendantFonts [5 0 R] >>',
+    '<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 5 >> /FontDescriptor 6 0 R /DW 1000 >>',
+    '<< /Type /FontDescriptor /FontName /STSong-Light /Flags 6 /FontBBox [-250 -250 1100 1000] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 700 /StemV 80 >>');
+  let imageResource='';
+  if(stamp){
+    imageResource='/XObject << /Name '+o.length+' 0 R >>';
+    o.push('<< /Type /XObject /Subtype /Image /Width '+stamp.width+' /Height '+stamp.height+' /ImageMask true /BitsPerComponent 1 /Decode [1 0] /Filter /ASCIIHexDecode /Length '+stamp.hex.length+' >>\nstream\n'+stamp.hex+'\nendstream');
+  }
   const pages=[];
   for(const sheet of sheets){
     const id=o.length,content=sheet.ops.join('\n');pages.push(id+' 0 R');
-    o.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+F(W)+' '+F(H)+'] /Resources << /Font << /F1 3 0 R >> >> /Contents '+(id+1)+' 0 R >>');
+    o.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+F(W)+' '+F(H)+'] /Resources << /Font << /F1 3 0 R /CJK 4 0 R >> '+imageResource+' >> /Contents '+(id+1)+' 0 R >>');
     o.push('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
   }
   o[2]='<< /Type /Pages /Count '+sheets.length+' /Kids ['+pages.join(' ')+'] >>';
@@ -95,5 +131,8 @@ export function patternPDF(d) {
     s.text(16,280,'Return to the first meridian after stitch 8. Park the thread and follow the next round.',9);
     s.text(16,288,String(ri+2).padStart(2,'0')+'  /  STITCH CARD');
   });
-  return createPDF(sheets);
+  const name=d.name.replace(/\s+/gu,' ').trim(),stamp=titleStamp(name);
+  printName(cover,name,stamp,17,36,175);
+  for(const sheet of sheets)printName(sheet,name,stamp,77,287,116);
+  return createPDF(sheets,stamp);
 }

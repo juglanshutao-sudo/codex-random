@@ -4,7 +4,7 @@ import {patternPDF} from './pdf.mjs';
 const $=id=>document.getElementById(id),key='temari-studio:p11:v1',globe=new Globe($('globe'));
 let d=example(),errorOnLoad='';
 try {const stored=localStorage.getItem(key);if(stored)d=validate(JSON.parse(stored));}catch(e){errorOnLoad='本地工程无法读取，已显示示例。'+e.message;}
-let seg=compile(d),step=seg.length,selected=0,group='A',editing=false,grid=true,timer=null,gesture=null;
+let seg=compile(d),step=seg.length,selected=0,group=d.rows[0].group,editing=false,grid=true,timer=null,gesture=null;
 const undo=[],redo=[];
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function status(message,bad=false){$('status').textContent=message;$('status').dataset.error=String(bad);}
@@ -15,19 +15,26 @@ function push(prior){
   undo.push(prior);if(undo.length>60)undo.shift();redo.length=0;persist();
 }
 function halt(){if(timer!==null){clearInterval(timer);timer=null;}$('play').textContent='播放';}
-function setDesign(next,full=false){
+function snapshot(){
+  return {design:d,index:selected,group};
+}
+function selectRow(index,activeGroup=group){
+  selected=index<0?d.rows.findIndex(row=>row.group===activeGroup):clamp(index,0,d.rows.length-1);
+  group=selected<0?activeGroup:d.rows[selected].group;
+}
+function setDesign(next,index=selected,activeGroup=group,full=false){
   validate(next);const wasFull=step===seg.length;
-  d=next;seg=compile(d);selected=clamp(selected,0,d.rows.length-1);
+  d=next;seg=compile(d);selectRow(index,activeGroup);
   step=full||wasFull?seg.length:Math.min(step,seg.length);
 }
-function modify(fn,after){
+function modify(fn,index=selected){
   const next=structuredClone(d);
-  try{fn(next);validate(next);if(equal(next,d)){render();return;}const prior=d;setDesign(next);push(prior);after?.();}catch(e){status(e.message,true);}
+  try{fn(next);validate(next);if(equal(next,d)){render();return;}const prior=snapshot();setDesign(next,index);push(prior);}catch(e){status(e.message,true);}
   halt();render();
 }
 function history(from,to){
   if(!from.length)return;
-  halt();to.push(d);setDesign(from.pop());persist();render();
+  halt();to.push(snapshot());const prior=from.pop();setDesign(prior.design,prior.index,prior.group);persist();render();
 }
 function draw(){globe.draw(d,seg,step,{group,edit:editing,grid});}
 function pressed(id,state){$(id).setAttribute('aria-pressed',String(state));}
@@ -49,19 +56,21 @@ function render(){
   const fragment=document.createDocumentFragment();d.rows.forEach((row,i)=>{
     const b=document.createElement('button');b.className='bobbin';b.style.setProperty('--yarn',row.color);
     b.textContent=row.group+' '+String(i+1).padStart(2,'0');b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label','第 '+(i+1)+' 圈，'+row.group+' 组');
-    b.onclick=()=>{selected=i;group=row.group;render();$('rows').children[i].focus({preventScroll:true});};fragment.append(b);
+    b.onclick=()=>{selectRow(i);render();$('rows').children[i].focus({preventScroll:true});};fragment.append(b);
   });$('rows').replaceChildren(fragment);
-  const row=d.rows[selected];$('rowLabel').textContent='正在编辑 · 第 '+(selected+1)+' 圈 · '+row.group+' 组';
-  $('length').textContent='本圈球面线长 '+mm(surfaceLength(seg.slice(selected*8,selected*8+8),d.circumference))+' mm（另留固定线头）';
-  $('color').value=row.color;$('gap').value=mm(q*row.gap);$('gap').min=mm(q*.004);$('gap').max=mm(q*.1);
-  const first=!d.rows.slice(0,selected).some(r=>r.group===row.group);
+  const row=d.rows[selected];
+  $('rowLabel').textContent=row?'正在编辑 · 第 '+(selected+1)+' 圈 · '+group+' 组':group+' 组尚无绣圈';
+  $('length').textContent=row?'本圈球面线长 '+mm(surfaceLength(seg.slice(selected*8,selected*8+8),d.circumference))+' mm（另留固定线头）':'可先定位，再加一圈。';
+  $('color').disabled=!row;$('color').value=row?.color??'#888888';
+  $('gap').value=row?mm(q*row.gap):'';$('gap').min=mm(q*.004);$('gap').max=mm(q*.1);
+  const first=!row||!d.rows.slice(0,selected).some(r=>r.group===group);
   $('gap').disabled=first;$('gapLabel').title=first?'每组首圈由定位点决定':'至同组前一圈的距离';
-  $('up').disabled=selected===0;$('down').disabled=selected===d.rows.length-1;
-  $('add').disabled=d.rows.length>=32;$('remove').disabled=d.rows.length<=1;
+  $('up').disabled=selected<=0;$('down').disabled=!row||selected===d.rows.length-1;
+  $('add').disabled=d.rows.length>=32;$('remove').disabled=!row||d.rows.length<=1;
   displayStep();draw();
 }
 for(let i=1;i<=8;i++)$('start').add(new Option('M'+i,i));
-function setGroup(g){group=g;const i=d.rows.findIndex(r=>r.group===g);if(i>=0)selected=i;render();}
+function setGroup(g){selectRow(-1,g);render();}
 $('a').onclick=()=>setGroup('A');$('b').onclick=()=>setGroup('B');
 $('edit').onclick=()=>{editing=true;globe.tilt=0;render();};$('rotate').onclick=()=>{editing=false;render();};
 $('grid').onclick=()=>{grid=!grid;render();};$('pole').onclick=()=>{globe.tilt=0;globe.yaw=-Math.PI/2;draw();};$('side').onclick=()=>{globe.tilt=Math.PI/2;draw();};
@@ -71,8 +80,14 @@ $('color').onchange=()=>modify(n=>{n.rows[selected].color=$('color').value;});
 $('gap').onchange=()=>modify(n=>{n.rows[selected].gap=Number($('gap').value)/(d.circumference/4);});
 for(const [id,delta] of [['up',-1],['down',1]])$(id).onclick=()=>modify(n=>{
   const i=selected+delta;[n.rows[selected],n.rows[i]]=[n.rows[i],n.rows[selected]];
-},()=>{selected+=delta;});
-$('add').onclick=()=>modify(n=>{const row={...n.rows[selected],group};n.rows.splice(selected+1,0,row);},()=>{selected++;});
+},selected+delta);
+$('add').onclick=()=>{
+  const insert=selected<0?d.rows.length:selected+1;
+  modify(n=>{
+    const row=selected<0?{group,color:group==='A'?'#d87944':'#a9b39a',gap:.038}:{...n.rows[selected]};
+    n.rows.splice(insert,0,row);
+  },insert);
+};
 $('remove').onclick=()=>modify(n=>{n.rows.splice(selected,1);});
 $('undo').onclick=()=>history(undo,redo);$('redo').onclick=()=>history(redo,undo);
 function go(k,stop=true){if(stop)halt();step=clamp(k,0,seg.length);displayStep();draw();}
@@ -97,7 +112,7 @@ canvas.onpointermove=e=>{
 function finish(e,cancel=false){
   if(gesture?.id!==e.pointerId)return;
   const prior=gesture.prior;
-  if(gesture.handle&&!equal(d,prior)){if(cancel)setDesign(prior);else push(prior);}
+  if(gesture.handle&&!equal(d,prior)){if(cancel)setDesign(prior);else push({design:prior,index:selected,group});}
   gesture=null;render();
 }
 canvas.onpointerup=e=>finish(e);canvas.onpointercancel=e=>finish(e,true);
@@ -119,7 +134,7 @@ $('pdf').onclick=()=>{download(patternPDF(d),fileName()+'-针路卡.pdf','applic
 $('open').onclick=()=>$('file').click();$('file').onchange=async()=>{
   const file=$('file').files[0];$('file').value='';if(!file)return;
   try{if(file.size>150000)throw Error('文件上限为 150 KB');const n=validate(JSON.parse(await file.text()));
-    const old=d;halt();setDesign(n,true);selected=0;group=d.rows[0].group;push(old);render();status('已打开工程「'+d.name+'」');
+    const old=snapshot();halt();setDesign(n,0,n.rows[0].group,true);push(old);render();status('已打开工程「'+d.name+'」');
   }catch(e){status('打开失败 · '+e.message,true);}
 };
 $('rename').onclick=()=>{$('newName').value=d.name;$('naming').showModal();$('newName').select();};
