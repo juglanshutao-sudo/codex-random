@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-427db095",
+  "project_id": "P16",
+  "title": "等候写回",
+  "category": "G",
+  "core_mechanism": "生产者标签重命名、每类独立保留站与非流水执行单元、最老优先的可变宽度写回总线，逐拍回放并与独立顺序解释器对照。",
+  "status": "awaiting_independent_review",
+  "version": "V1",
+  "run": "python3 -B replay.py examples/same-register.asm",
+  "demo": "evidence/same-register.json",
+  "review": "REVIEW.md"
+}

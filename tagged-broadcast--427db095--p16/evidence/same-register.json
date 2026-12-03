@@ -1,0 +1,775 @@
+{
+  "config": {
+    "add": 1,
+    "mul": 6,
+    "buses": 1,
+    "stations": 3
+  },
+  "instructions": [
+    [
+      "MUL",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    [
+      "ADD",
+      "R6",
+      "R1",
+      "R4"
+    ],
+    [
+      "ADD",
+      "R1",
+      "R4",
+      "R5"
+    ],
+    [
+      "SUB",
+      "R7",
+      "R1",
+      "R2"
+    ]
+  ],
+  "initial": {
+    "R0": 0,
+    "R1": 0,
+    "R2": 2,
+    "R3": 3,
+    "R4": 4,
+    "R5": 5,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "R10": 0,
+    "R11": 0,
+    "R12": 0,
+    "R13": 0,
+    "R14": 0,
+    "R15": 0
+  },
+  "cycles": 10,
+  "final": {
+    "R0": 0,
+    "R1": 9,
+    "R2": 2,
+    "R3": 3,
+    "R4": 4,
+    "R5": 5,
+    "R6": 10,
+    "R7": 7,
+    "R8": 0,
+    "R9": 0,
+    "R10": 0,
+    "R11": 0,
+    "R12": 0,
+    "R13": 0,
+    "R14": 0,
+    "R15": 0
+  },
+  "results": {
+    "I3": 9,
+    "I4": 7,
+    "I1": 6,
+    "I2": 10
+  },
+  "timing": {
+    "I1": {
+      "issue": 1,
+      "start": 2,
+      "finish": 7,
+      "write": 8
+    },
+    "I2": {
+      "issue": 2,
+      "start": 9,
+      "finish": 9,
+      "write": 10
+    },
+    "I3": {
+      "issue": 3,
+      "start": 4,
+      "finish": 4,
+      "write": 5
+    },
+    "I4": {
+      "issue": 4,
+      "start": 6,
+      "finish": 6,
+      "write": 7
+    }
+  },
+  "trace": [
+    {
+      "cycle": 1,
+      "eligible": [],
+      "bus": [],
+      "start": [],
+      "finish": [],
+      "issue": "I1",
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R1": "I1"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 0,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 2,
+      "eligible": [],
+      "bus": [],
+      "start": [
+        "I1"
+      ],
+      "finish": [],
+      "issue": "I2",
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "running",
+          "remaining": 5,
+          "result": null
+        },
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            "I1",
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R1": "I1",
+        "R6": "I2"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 0,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 3,
+      "eligible": [],
+      "bus": [],
+      "start": [],
+      "finish": [],
+      "issue": "I3",
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "running",
+          "remaining": 4,
+          "result": null
+        },
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            "I1",
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        },
+        {
+          "tag": "I3",
+          "op": "ADD",
+          "dst": "R1",
+          "args": [
+            4,
+            5
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R1": "I3",
+        "R6": "I2"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 0,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 4,
+      "eligible": [],
+      "bus": [],
+      "start": [
+        "I3"
+      ],
+      "finish": [
+        "I3"
+      ],
+      "issue": "I4",
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "running",
+          "remaining": 3,
+          "result": null
+        },
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            "I1",
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        },
+        {
+          "tag": "I3",
+          "op": "ADD",
+          "dst": "R1",
+          "args": [
+            4,
+            5
+          ],
+          "pool": "add",
+          "state": "completed",
+          "remaining": 0,
+          "result": 9
+        },
+        {
+          "tag": "I4",
+          "op": "SUB",
+          "dst": "R7",
+          "args": [
+            "I3",
+            2
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R1": "I3",
+        "R6": "I2",
+        "R7": "I4"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 0,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 5,
+      "eligible": [
+        "I3"
+      ],
+      "bus": [
+        {
+          "tag": "I3",
+          "value": 9,
+          "dst": "R1",
+          "wrote": true,
+          "woke": [
+            "I4.A"
+          ]
+        }
+      ],
+      "start": [],
+      "finish": [],
+      "issue": null,
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "running",
+          "remaining": 2,
+          "result": null
+        },
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            "I1",
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        },
+        {
+          "tag": "I4",
+          "op": "SUB",
+          "dst": "R7",
+          "args": [
+            9,
+            2
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R6": "I2",
+        "R7": "I4"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 9,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 6,
+      "eligible": [],
+      "bus": [],
+      "start": [
+        "I4"
+      ],
+      "finish": [
+        "I4"
+      ],
+      "issue": null,
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "running",
+          "remaining": 1,
+          "result": null
+        },
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            "I1",
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        },
+        {
+          "tag": "I4",
+          "op": "SUB",
+          "dst": "R7",
+          "args": [
+            9,
+            2
+          ],
+          "pool": "add",
+          "state": "completed",
+          "remaining": 0,
+          "result": 7
+        }
+      ],
+      "owners": {
+        "R6": "I2",
+        "R7": "I4"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 9,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 7,
+      "eligible": [
+        "I4"
+      ],
+      "bus": [
+        {
+          "tag": "I4",
+          "value": 7,
+          "dst": "R7",
+          "wrote": true,
+          "woke": []
+        }
+      ],
+      "start": [],
+      "finish": [
+        "I1"
+      ],
+      "issue": null,
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I1",
+          "op": "MUL",
+          "dst": "R1",
+          "args": [
+            2,
+            3
+          ],
+          "pool": "mul",
+          "state": "completed",
+          "remaining": 0,
+          "result": 6
+        },
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            "I1",
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R6": "I2"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 9,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 7,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 8,
+      "eligible": [
+        "I1"
+      ],
+      "bus": [
+        {
+          "tag": "I1",
+          "value": 6,
+          "dst": "R1",
+          "wrote": false,
+          "woke": [
+            "I2.A"
+          ]
+        }
+      ],
+      "start": [],
+      "finish": [],
+      "issue": null,
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            6,
+            4
+          ],
+          "pool": "add",
+          "state": "waiting",
+          "remaining": 0,
+          "result": null
+        }
+      ],
+      "owners": {
+        "R6": "I2"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 9,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 7,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 9,
+      "eligible": [],
+      "bus": [],
+      "start": [
+        "I2"
+      ],
+      "finish": [
+        "I2"
+      ],
+      "issue": null,
+      "stall": null,
+      "stations": [
+        {
+          "tag": "I2",
+          "op": "ADD",
+          "dst": "R6",
+          "args": [
+            6,
+            4
+          ],
+          "pool": "add",
+          "state": "completed",
+          "remaining": 0,
+          "result": 10
+        }
+      ],
+      "owners": {
+        "R6": "I2"
+      },
+      "regs": {
+        "R0": 0,
+        "R1": 9,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 0,
+        "R7": 7,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    },
+    {
+      "cycle": 10,
+      "eligible": [
+        "I2"
+      ],
+      "bus": [
+        {
+          "tag": "I2",
+          "value": 10,
+          "dst": "R6",
+          "wrote": true,
+          "woke": []
+        }
+      ],
+      "start": [],
+      "finish": [],
+      "issue": null,
+      "stall": null,
+      "stations": [],
+      "owners": {},
+      "regs": {
+        "R0": 0,
+        "R1": 9,
+        "R2": 2,
+        "R3": 3,
+        "R4": 4,
+        "R5": 5,
+        "R6": 10,
+        "R7": 7,
+        "R8": 0,
+        "R9": 0,
+        "R10": 0,
+        "R11": 0,
+        "R12": 0,
+        "R13": 0,
+        "R14": 0,
+        "R15": 0
+      }
+    }
+  ],
+  "sequential_check": {
+    "final": {
+      "R0": 0,
+      "R1": 9,
+      "R2": 2,
+      "R3": 3,
+      "R4": 4,
+      "R5": 5,
+      "R6": 10,
+      "R7": 7,
+      "R8": 0,
+      "R9": 0,
+      "R10": 0,
+      "R11": 0,
+      "R12": 0,
+      "R13": 0,
+      "R14": 0,
+      "R15": 0
+    },
+    "results": {
+      "I1": 6,
+      "I2": 10,
+      "I3": 9,
+      "I4": 7
+    },
+    "matched": true
+  }
+}
