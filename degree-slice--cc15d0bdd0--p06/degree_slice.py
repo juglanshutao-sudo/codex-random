@@ -3,7 +3,10 @@ import argparse
 import csv
 import json
 import math
-import sys
+import os
+import shutil
+from contextlib import ExitStack
+from tempfile import TemporaryDirectory
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
@@ -64,14 +67,15 @@ def parse_day(text):
     return result
 
 
-def parse_hour(text):
+def parse_hour(text, minutes=60):
     stamp = datetime.fromisoformat(text)
-    if stamp.tzinfo or stamp.time() != time(stamp.hour) or "T" not in text and " " not in text:
-        raise ValueError("expected a whole hour on the station's fixed local standard clock")
+    if (stamp.tzinfo or stamp.minute % minutes or stamp.second or stamp.microsecond
+            or "T" not in text and " " not in text):
+        raise ValueError(f"expected a {minutes}-minute boundary on the station's fixed local standard clock")
     return stamp
 
 
-def read_csv(path, hourly=False):
+def read_csv(path, hourly=False, minutes=60):
     rows = {}
     columns = ("time", "temp") if hourly else ("date", "tmin", "tmax")
     with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -83,7 +87,7 @@ def read_csv(path, hourly=False):
             try:
                 if None in row or any(row[c] is None for c in columns):
                     raise ValueError("wrong number of columns")
-                key = parse_hour(row["time"]) if hourly else parse_day(row["date"])
+                key = parse_hour(row["time"], minutes) if hourly else parse_day(row["date"])
                 if key in rows:
                     raise ValueError(f"duplicate {key}")
                 values = [parse_temp(row[c]) for c in columns[1:]]
@@ -165,6 +169,40 @@ def evaluate(daily, hourly, start, end, lower, upper, unit, output_unit):
     return results, summary
 
 
+def compare_fine(rows, summary, bins):
+    """Compare hourly linear reconstruction to measured five-minute interval means."""
+    lower, upper = summary["lower"], summary["upper"]
+    from_c = summary["input_unit"] == "C"
+    scale = 1 if summary["input_unit"] == summary["degree_day_unit"] else (1.8 if from_c else 5/9)
+    pairs = []
+    valid_days = 0
+    for row in rows:
+        start = datetime.combine(date.fromisoformat(row["date"]), time())
+        temps = [bins.get(start + timedelta(minutes=5 * i)) for i in range(1, 289)]
+        measured = [x for x in temps if x is not None]
+        row["five_minute_bins"] = len(measured)
+        fine = None
+        if len(measured) == 288:
+            valid_days += 1
+            fine = scale * math.fsum(max(0.0, min(t, upper)-lower) for t in measured) / 288
+        row["five_minute"] = fine
+        row["hourly_minus_five_minute"] = None
+        if fine is not None and row["hourly"] is not None:
+            row["hourly_minus_five_minute"] = row["hourly"] - fine
+            pairs.append(row)
+    deltas = [r["hourly_minus_five_minute"] for r in pairs]
+    worst = max(pairs, key=lambda r: abs(r["hourly_minus_five_minute"]), default=None)
+    summary["five_minute_comparison"] = {
+        "valid_five_minute_days": valid_days, "paired_days": len(pairs),
+        "hourly_sum": math.fsum(r["hourly"] for r in pairs) if pairs else None,
+        "five_minute_sum": math.fsum(r["five_minute"] for r in pairs) if pairs else None,
+        "cumulative_difference": math.fsum(deltas) if pairs else None,
+        "mean_absolute_daily_difference": math.fsum(map(abs, deltas))/len(pairs) if pairs else None,
+        "largest_absolute_difference_date": worst["date"] if worst else None,
+        "difference_on_that_date": worst["hourly_minus_five_minute"] if worst else None,
+    }
+
+
 def display(rows, summary):
     def fmt(x):
         return f"{x:8.3f}" if x is not None else "       —"
@@ -180,10 +218,64 @@ def display(rows, summary):
           f" triangle {fmt(summary['paired_bias']['triangle']).strip()}, sine {fmt(summary['paired_bias']['sine']).strip()}")
 
 
+    if "five_minute_comparison" in summary:
+        cmp = summary["five_minute_comparison"]
+        print(f"Five-minute interval means · {cmp['paired_days']}/{len(rows)} paired days")
+        print("Station day  5-min DD    H−5min   Bins")
+        for row in rows:
+            print(row["date"], fmt(row["five_minute"]), fmt(row["hourly_minus_five_minute"]),
+                  f"{row['five_minute_bins']:4d}/288")
+        print("Paired cumulative difference", fmt(cmp["cumulative_difference"]),
+              "  Mean absolute daily difference", fmt(cmp["mean_absolute_daily_difference"]))
+
+
+def write_reports(rows, summary, csv_path, json_path):
+    """Stage both reports on their destination filesystems and roll back publish errors."""
+    with ExitStack() as stack:
+        pending = []
+        for kind, requested in (("csv", csv_path), ("json", json_path)):
+            if requested is None:
+                continue
+            target = requested.resolve()
+            temp = Path(stack.enter_context(TemporaryDirectory(prefix=".degree-slice-", dir=target.parent)))
+            backup = None
+            if target.exists():
+                if not target.is_file():
+                    raise ValueError(f"output is not a regular file: {target}")
+                backup = temp / "previous"
+                shutil.copy2(target, backup)
+            staged = temp / "report"
+            with staged.open("w", newline="", encoding="utf-8") as handle:
+                if kind == "csv":
+                    writer = csv.DictWriter(handle, rows[0].keys(), lineterminator="\n")
+                    writer.writeheader()
+                    for row in rows:
+                        writer.writerow({k: round(v, 8) if isinstance(v, float) else v for k,v in row.items()})
+                else:
+                    json.dump(summary, handle, indent=2, allow_nan=False)
+                    handle.write("\n")
+            if backup:
+                shutil.copymode(backup, staged)
+            pending.append((staged, target, backup))
+        published = []
+        try:
+            for staged, target, backup in pending:
+                os.replace(staged, target)
+                published.append((target, backup))
+        except OSError:
+            for target, backup in reversed(published):
+                if backup is None:
+                    target.unlink()
+                else:
+                    os.replace(backup, target)
+            raise
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--daily", type=Path, help="CSV with date,tmin,tmax")
     parser.add_argument("--hourly", type=Path, help="point samples CSV with time,temp on a fixed standard clock")
+    parser.add_argument("--five-minute", type=Path, help="CSV of five-minute interval means time,temp (end-stamped), requires --hourly")
     parser.add_argument("--lower", required=True, type=float)
     parser.add_argument("--upper", required=True, type=float, help="horizontal upper cutoff")
     parser.add_argument("--unit", required=True, choices=["C","F"], help="input temperatures and thresholds")
@@ -198,8 +290,10 @@ def main(argv=None):
             raise ValueError("supply --daily or --hourly, or both")
         if not all(map(math.isfinite, (args.lower, args.upper))) or args.lower >= args.upper:
             raise ValueError("thresholds must be finite and lower < upper")
+        if args.five_minute and not args.hourly:
+            raise ValueError("--five-minute requires --hourly for the comparison")
         paths = [p.resolve() for p in (args.csv, args.json) if p]
-        if len(paths) != len(set(paths)) or any(p.resolve() in paths for p in (args.daily,args.hourly) if p):
+        if len(paths) != len(set(paths)) or any(p.resolve() in paths for p in (args.daily,args.hourly,args.five_minute) if p):
             raise ValueError("choose separate input and output file paths")
         daily = read_csv(args.daily) if args.daily else None
         hourly = read_csv(args.hourly, hourly=True) if args.hourly else {}
@@ -209,14 +303,9 @@ def main(argv=None):
             raise ValueError("supply a nonempty date interval with start <= end")
         rows, summary = evaluate(daily, hourly, start, end, args.lower, args.upper,
                                  args.unit, args.output_unit or args.unit)
-        if args.csv:
-            with args.csv.open("w", newline="", encoding="utf-8") as handle:
-                writer = csv.DictWriter(handle, rows[0].keys(), lineterminator="\n")
-                writer.writeheader()
-                for row in rows:
-                    writer.writerow({k: round(v, 8) if isinstance(v, float) else v for k,v in row.items()})
-        if args.json:
-            args.json.write_text(json.dumps(summary, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+        if args.five_minute:
+            compare_fine(rows, summary, read_csv(args.five_minute, hourly=True, minutes=5))
+        write_reports(rows, summary, args.csv, args.json)
         display(rows, summary)
     except (ValueError, OSError, csv.Error, OverflowError) as err:
         parser.exit(2, f"degree-slice: {err}\n")
