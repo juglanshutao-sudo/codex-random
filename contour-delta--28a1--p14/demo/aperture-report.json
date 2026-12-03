@@ -1,0 +1,499 @@
+{
+  "title": "字腔 A",
+  "tolerance": 0,
+  "contours": [
+    {
+      "name": "外缘",
+      "index": 0,
+      "retained": [
+        0,
+        2,
+        5
+      ],
+      "points": [
+        {
+          "index": 0,
+          "coord": [
+            0,
+            0
+          ],
+          "delta": [
+            0,
+            0
+          ],
+          "target": [
+            0,
+            0
+          ],
+          "neighbors": [
+            0,
+            0
+          ],
+          "rules": [
+            "explicit",
+            "explicit"
+          ],
+          "derivation": [
+            "显式",
+            "显式"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 1,
+          "coord": [
+            60,
+            160
+          ],
+          "delta": [
+            30,
+            20
+          ],
+          "target": [
+            30,
+            20
+          ],
+          "neighbors": [
+            0,
+            2
+          ],
+          "rules": [
+            "interpolate",
+            "interpolate"
+          ],
+          "derivation": [
+            "0 + (60 − 0) × (60 − 0) / (120 − 0)",
+            "0 + (40 − 0) × (160 − 0) / (320 − 0)"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 2,
+          "coord": [
+            120,
+            320
+          ],
+          "delta": [
+            60,
+            40
+          ],
+          "target": [
+            60,
+            40
+          ],
+          "neighbors": [
+            2,
+            2
+          ],
+          "rules": [
+            "explicit",
+            "explicit"
+          ],
+          "derivation": [
+            "显式",
+            "显式"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 3,
+          "coord": [
+            180,
+            320
+          ],
+          "delta": [
+            90,
+            40
+          ],
+          "target": [
+            90,
+            40
+          ],
+          "neighbors": [
+            2,
+            5
+          ],
+          "rules": [
+            "interpolate",
+            "clamp_high"
+          ],
+          "derivation": [
+            "60 + (150 − 60) × (180 − 120) / (300 − 120)",
+            "钳在高坐标端"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 4,
+          "coord": [
+            240,
+            160
+          ],
+          "delta": [
+            120,
+            20
+          ],
+          "target": [
+            120,
+            20
+          ],
+          "neighbors": [
+            2,
+            5
+          ],
+          "rules": [
+            "interpolate",
+            "interpolate"
+          ],
+          "derivation": [
+            "60 + (150 − 60) × (240 − 120) / (300 − 120)",
+            "40 + (0 − 40) × (160 − 320) / (0 − 320)"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 5,
+          "coord": [
+            300,
+            0
+          ],
+          "delta": [
+            150,
+            0
+          ],
+          "target": [
+            150,
+            0
+          ],
+          "neighbors": [
+            5,
+            5
+          ],
+          "rules": [
+            "explicit",
+            "explicit"
+          ],
+          "derivation": [
+            "显式",
+            "显式"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 6,
+          "coord": [
+            236,
+            0
+          ],
+          "delta": [
+            118,
+            0
+          ],
+          "target": [
+            118,
+            0
+          ],
+          "neighbors": [
+            5,
+            0
+          ],
+          "rules": [
+            "interpolate",
+            "same_coord_same_delta"
+          ],
+          "derivation": [
+            "150 + (0 − 150) × (236 − 300) / (0 − 300)",
+            "同坐标同位移，沿用"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 7,
+          "coord": [
+            210,
+            80
+          ],
+          "delta": [
+            105,
+            0
+          ],
+          "target": [
+            105,
+            44
+          ],
+          "neighbors": [
+            5,
+            0
+          ],
+          "rules": [
+            "interpolate",
+            "same_coord_same_delta"
+          ],
+          "derivation": [
+            "150 + (0 − 150) × (210 − 300) / (0 − 300)",
+            "同坐标同位移，沿用"
+          ],
+          "error_squared": 1936
+        },
+        {
+          "index": 8,
+          "coord": [
+            90,
+            80
+          ],
+          "delta": [
+            45,
+            0
+          ],
+          "target": [
+            45,
+            44
+          ],
+          "neighbors": [
+            5,
+            0
+          ],
+          "rules": [
+            "interpolate",
+            "same_coord_same_delta"
+          ],
+          "derivation": [
+            "150 + (0 − 150) × (90 − 300) / (0 − 300)",
+            "同坐标同位移，沿用"
+          ],
+          "error_squared": 1936
+        },
+        {
+          "index": 9,
+          "coord": [
+            64,
+            0
+          ],
+          "delta": [
+            32,
+            0
+          ],
+          "target": [
+            32,
+            0
+          ],
+          "neighbors": [
+            5,
+            0
+          ],
+          "rules": [
+            "interpolate",
+            "same_coord_same_delta"
+          ],
+          "derivation": [
+            "150 + (0 − 150) × (64 − 300) / (0 − 300)",
+            "同坐标同位移，沿用"
+          ],
+          "error_squared": 0
+        }
+      ],
+      "first_failure": 7,
+      "max_error": 44.0,
+      "max_error_squared": 1936,
+      "optimal": {
+        "anchors": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "solutions": 4,
+        "mandatory": [
+          0,
+          5
+        ],
+        "removable_from_full": 6,
+        "deltas": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            20
+          ],
+          [
+            60,
+            40
+          ],
+          [
+            90,
+            40
+          ],
+          [
+            120,
+            20
+          ],
+          [
+            150,
+            0
+          ],
+          [
+            118,
+            0
+          ],
+          [
+            105,
+            44
+          ],
+          [
+            45,
+            44
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "max_error_squared": 0
+      },
+      "deletion_only": null
+    },
+    {
+      "name": "字腔",
+      "index": 1,
+      "retained": [
+        0,
+        1,
+        2
+      ],
+      "points": [
+        {
+          "index": 0,
+          "coord": [
+            114,
+            142
+          ],
+          "delta": [
+            57,
+            34
+          ],
+          "target": [
+            57,
+            34
+          ],
+          "neighbors": [
+            0,
+            0
+          ],
+          "rules": [
+            "explicit",
+            "explicit"
+          ],
+          "derivation": [
+            "显式",
+            "显式"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 1,
+          "coord": [
+            150,
+            248
+          ],
+          "delta": [
+            75,
+            31
+          ],
+          "target": [
+            75,
+            31
+          ],
+          "neighbors": [
+            1,
+            1
+          ],
+          "rules": [
+            "explicit",
+            "explicit"
+          ],
+          "derivation": [
+            "显式",
+            "显式"
+          ],
+          "error_squared": 0
+        },
+        {
+          "index": 2,
+          "coord": [
+            186,
+            142
+          ],
+          "delta": [
+            93,
+            34
+          ],
+          "target": [
+            93,
+            34
+          ],
+          "neighbors": [
+            2,
+            2
+          ],
+          "rules": [
+            "explicit",
+            "explicit"
+          ],
+          "derivation": [
+            "显式",
+            "显式"
+          ],
+          "error_squared": 0
+        }
+      ],
+      "first_failure": null,
+      "max_error": 0.0,
+      "max_error_squared": 0,
+      "optimal": {
+        "anchors": [
+          0,
+          1,
+          2
+        ],
+        "solutions": 1,
+        "mandatory": [
+          0,
+          1,
+          2
+        ],
+        "removable_from_full": 0,
+        "deltas": [
+          [
+            57,
+            34
+          ],
+          [
+            75,
+            31
+          ],
+          [
+            93,
+            34
+          ]
+        ],
+        "max_error_squared": 0
+      },
+      "deletion_only": {
+        "anchors": [
+          0,
+          1,
+          2
+        ],
+        "solutions": 1,
+        "mandatory": [
+          0,
+          1,
+          2
+        ],
+        "further_removable": 0
+      }
+    }
+  ]
+}
