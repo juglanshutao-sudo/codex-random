@@ -119,12 +119,30 @@ def key_result(key, prior, later, targeted, target_changed):
     return {"key": key, "outcome": outcome, "before": a, "after": b}
 
 
-def preview(root, target, proposal, key=None):
+def relocation_destination(root, target, dest):
+    if dest is None or dest == target:
+        return target
+    if dest.is_absolute() or ".." in dest.parts or not raw_directory(dest.parent.parts):
+        raise ValueError(f"destination must be a relative path inside the raw hierarchy: {dest}")
+    entities(dest.name)
+    if dest.name != "bold.json" and not dest.name.endswith("_bold.json"):
+        raise ValueError("destination must be a BOLD JSON filename")
+    folder = root / dest.parent
+    if not folder.is_dir() or folder.resolve() != folder:
+        raise ValueError(f"destination requires an existing regular directory: {dest.parent}")
+    if os.path.lexists(root / dest):
+        raise ValueError(f"destination already exists: {dest}")
+    return dest
+
+
+def preview(root, target, proposal, key=None, move_to=None):
     scans, sidecars = inventory(root)
     if target not in sidecars.get(target.parent, {}):
         raise ValueError(f"target must be an existing raw BOLD sidecar relative to the root: {target}")
     if proposal.resolve().is_relative_to(root):
         raise ValueError("save the proposed sidecar outside the raw dataset")
+    dest = relocation_destination(root, target, move_to)
+    moved = dest != target
     meta, hashes = {}, {}
 
     def read(path):
@@ -146,23 +164,48 @@ def preview(root, target, proposal, key=None):
         paths = [p for group in groups for p in group]
         for path in paths:
             read(path)
-        targeted = target in paths
-        item = {"scan": scan.as_posix(), "target_applies": targeted,
-                "groups": [[p.as_posix() for p in group] for group in groups]}
-        if any(len(group) > 1 for group in groups):
-            item.update(outcome="ambiguous", keys=[])
+        if moved:
+            next_pool = {p: fields for p, fields in pool.items() if p != target}
+            if dest.parent in scan.parents:
+                next_pool[dest] = entities(dest.name)
+            next_groups = levels(scan, next_pool)
         else:
-            prior = chains(groups, meta)
-            later = chains(groups, {p: proposed if p == target else meta[p] for p in paths})
+            next_groups = groups
+        after_paths = [p for group in next_groups for p in group]
+        after_meta = {p: proposed if p == dest else meta[p] for p in after_paths}
+        before_applies, after_applies = target in paths, dest in after_paths
+        targeted = before_applies or after_applies
+        conflict_before = any(len(group) > 1 for group in groups)
+        conflict_after = any(len(group) > 1 for group in next_groups)
+        prior = None if conflict_before else chains(groups, meta)
+        later = None if conflict_after else chains(next_groups, after_meta)
+        item = {"scan": scan.as_posix(), "target_applies": before_applies,
+                "after_target_applies": after_applies,
+                "groups": [[p.as_posix() for p in group] for group in groups],
+                "after_groups": [[p.as_posix() for p in group] for group in next_groups]}
+        if conflict_before or conflict_after:
+            transition = "persistent" if conflict_before and conflict_after else (
+                "introduced" if conflict_after else "resolved")
+            item.update(outcome="ambiguous", conflict_transition=transition, keys=[])
+            # A resolved side remains auditable even when a two-sided diff is impossible.
+            for label, resolved in (("before", prior), ("after", later)):
+                if resolved is not None:
+                    item[f"{label}_resolved_chains"] = (dict(resolved) if key is None
+                                                        else {key: resolved.get(key, [])})
+        else:
             keys = sorted(prior.keys() | later.keys()) if key is None else [key]
-            details = [key_result(k, prior, later, targeted, k in edited) for k in keys]
+            touched = edited
+            if moved:
+                touched = (old.keys() if before_applies else set()) | (proposed.keys() if after_applies else set())
+            details = [key_result(k, prior, later, targeted, k in touched) for k in keys]
             states = {r["outcome"] for r in details}
             outcome = next((s for s in ("value_changed", "source_only", "protected") if s in states),
                            "unchanged" if targeted else "out_of_scope")
             item.update(outcome=outcome, keys=details)
         items.append(item)
-    return {"format": 1, "target": target.as_posix(), "filter_key": key,
+    return {"format": 2, "after_target": dest.as_posix(), "target": target.as_posix(), "filter_key": key,
             "target_diagnostic": matching_diagnostic(target, scans),
+            "after_target_diagnostic": matching_diagnostic(dest, scans) if moved else None,
             "edited_keys": sorted(edited), "proposal": proposed,
             "proposal_sha256": hashlib.sha256(data).hexdigest(),
             "originals": {p.as_posix(): m for p, m in sorted(meta.items())},
@@ -180,14 +223,21 @@ def export(report, dest):
         with (stage / "impact.csv").open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow(["scan", "scan_outcome", "key", "key_outcome", "before_chain_json",
-                             "after_chain_json", "applicable_groups_json"])
+                             "after_chain_json", "applicable_groups_json", "after_groups_json",
+                             "conflict_transition", "before_resolved_json", "after_resolved_json"])
             for scan in report["scans"]:
                 for row in scan["keys"] or [None]:
                     writer.writerow([scan["scan"], scan["outcome"],
                                      row["key"] if row else "", row["outcome"] if row else "",
                                      json.dumps(row["before"], ensure_ascii=False) if row else "",
                                      json.dumps(row["after"], ensure_ascii=False) if row else "",
-                                     json.dumps(scan["groups"], ensure_ascii=False)])
+                                     json.dumps(scan["groups"], ensure_ascii=False),
+                                     json.dumps(scan["after_groups"], ensure_ascii=False),
+                                     scan.get("conflict_transition", ""),
+                                     json.dumps(scan["before_resolved_chains"], ensure_ascii=False)
+                                     if "before_resolved_chains" in scan else "",
+                                     json.dumps(scan["after_resolved_chains"], ensure_ascii=False)
+                                     if "after_resolved_chains" in scan else ""])
         dest.mkdir()
         try:
             stage.replace(dest)
@@ -202,13 +252,14 @@ def main(argv=None):
     p.add_argument("target", type=Path, help="existing sidecar path relative to raw")
     p.add_argument("proposal", type=Path, help="full replacement JSON outside raw")
     p.add_argument("--key", help="limit scan classifications and chains to one top-level key")
+    p.add_argument("--move-to", type=Path, help="simulate a move to a free raw BOLD JSON path")
     p.add_argument("--out", type=Path, help="create a fresh directory with JSON and CSV")
     args = p.parse_args(argv)
     try:
         root = args.raw.resolve()
         if args.out and args.out.resolve().is_relative_to(root):
             raise ValueError("export directory must be outside the raw dataset")
-        report = preview(root, args.target, args.proposal, args.key)
+        report = preview(root, args.target, args.proposal, args.key, args.move_to)
         if args.out:
             export(report, args.out.resolve())
         print("TARGET", report["target"], "| KEY", repr(args.key) if args.key is not None else "(all)")
@@ -218,12 +269,22 @@ def main(argv=None):
                   "mismatching entities:", json.dumps(diag["mismatch_counts"], sort_keys=True))
         for candidate in diag["index_variants"]:
             print("INDEX SPELLING", candidate["scan"], json.dumps(candidate["differences"]))
+        if report["after_target_diagnostic"] is not None:
+            after_diag = report["after_target_diagnostic"]
+            print("MOVE TO", report["after_target"], "| exact matches before/after:",
+                  diag["exact_matches"], after_diag["exact_matches"])
+            for candidate in after_diag["index_variants"]:
+                print("AFTER INDEX SPELLING", candidate["scan"], json.dumps(candidate["differences"]))
         for item in report["scans"]:
             print(item["outcome"], item["scan"], sep="\t")
             if item["outcome"] == "ambiguous":
-                for group in item["groups"]:
-                    if len(group) > 1:
-                        print("  conflict", " | ".join(group))
+                print("  conflict:", item["conflict_transition"])
+                for label, groups in (("before", item["groups"]), ("after", item["after_groups"])):
+                    for group in groups:
+                        if len(group) > 1:
+                            print("  ", label, " | ".join(group))
+                    if label + "_resolved_chains" in item:
+                        print("  ", label, json.dumps(item[label + "_resolved_chains"], ensure_ascii=False))
             for row in item["keys"]:
                 print(" ", row["key"], row["outcome"], json.dumps(row["before"], ensure_ascii=False),
                       "->", json.dumps(row["after"], ensure_ascii=False))
