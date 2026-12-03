@@ -109,6 +109,42 @@ class Rig:
                 self.cache[frame] = None, count, None, str(exc)
         return self.cache[frame]
 
+    def side_errors(self, start, stop):
+        target = self.xyz[:,self.target]
+        errors = []
+        for i in range(max(0,start), min(len(target),stop)):
+            if self.calibration[0] <= i < self.calibration[1] or not np.isfinite(target[i]).all():
+                continue
+            pred,_,_,_ = self.predict(i)
+            if pred is not None:
+                errors.append(float(np.linalg.norm(pred-target[i])))
+        return errors
+
+    def replay(self, start, stop):
+        """Compare both estimators on the identical visible slice [start, stop)."""
+        target = self.xyz[:,self.target]
+        audit = dict(start=start, stop=stop)
+        if start < 1 or stop >= len(target):
+            return dict(audit, reason='trial_edge')
+        if start-1 < self.calibration[1] and stop+1 > self.calibration[0]:
+            return dict(audit, reason='calibration_overlap')
+        if not np.isfinite(target[start-1:stop+1]).all():
+            return dict(audit, reason='target_missing')
+        rigid_errors = []
+        linear_errors = []
+        for i in range(start,stop):
+            pred,_,_,reason = self.predict(i)
+            if pred is None:
+                return dict(audit, reason=reason)
+            alpha = (i-start+1)/(stop-start+1)
+            linear = (1-alpha)*target[start-1]+alpha*target[stop]
+            rigid_errors.append(float(np.linalg.norm(pred-target[i])))
+            linear_errors.append(float(np.linalg.norm(linear-target[i])))
+        def rmse(values):
+            return float(np.sqrt(np.mean(np.square(values))))
+        return dict(audit, reason='', n=stop-start, rigid_rmse_mm=rmse(rigid_errors),
+                    linear_rmse_mm=rmse(linear_errors))
+
     def review(self, tol):
         if not np.isfinite(tol) or tol <= 0:
             raise ValueError('Tolerance must be finite and positive')
@@ -116,19 +152,21 @@ class Rig:
         target = self.xyz[:,self.target]
         for lo,hi in runs(~np.isfinite(target).all(axis=1)):
             lo,hi = int(lo),int(hi)
-            errors = []
-            for frame in [*range(max(0,lo-15),lo), *range(hi,min(len(target),hi+15))]:
-                if self.calibration[0] <= frame < self.calibration[1] or not np.isfinite(target[frame]).all():
-                    continue
-                pred,_,_,_ = self.predict(frame)
-                if pred is not None:
-                    errors.append(np.linalg.norm(pred-target[frame]))
-            p95 = float(np.percentile(errors,95)) if errors else None
             reasons = set()
-            if len(errors) < 5:
-                reasons.add('insufficient_holdout')
-            if p95 is not None and p95 > tol:
-                reasons.add('holdout_error')
+            sides = {}
+            errors = []
+            for side,start,stop in [('left',lo-15,lo),('right',hi,hi+15)]:
+                values = self.side_errors(start,stop)
+                p95 = float(np.percentile(values,95)) if values else None
+                sides[side] = dict(n=len(values),p95_mm=p95)
+                if len(values) < 5:
+                    reasons.add(f'{side}_support')
+                if p95 is not None and p95 > tol:
+                    reasons.add(f'{side}_error')
+                errors.extend(values)
+            p95 = float(np.percentile(errors,95)) if errors else None
+            length = hi-lo
+            probes = dict(left=self.replay(lo-1-length,lo-1),right=self.replay(hi+1,hi+1+length))
             frames = []
             for frame in range(lo,hi):
                 pred,count,drift,reason = self.predict(frame)
@@ -137,5 +175,6 @@ class Rig:
                 if drift is not None and drift > tol:
                     reasons.add('donor_drift')
                 frames.append((frame,pred,count,drift))
-            result.append(dict(lo=lo,hi=hi,n=len(errors),p95=p95,reasons=sorted(reasons),frames=frames))
+            result.append(dict(lo=lo,hi=hi,n=len(errors),p95=p95,sides=sides,probes=probes,
+                               reasons=sorted(reasons),frames=frames))
         return result

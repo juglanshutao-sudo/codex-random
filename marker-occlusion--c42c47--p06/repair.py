@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
-import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -36,45 +35,6 @@ def trc(path, trial, xyz):
             w.writerow([i+trial.first,i/trial.hz,*[repr(float(v)) if np.isfinite(v) else '' for v in row.flat]])
 
 
-def plot(path, trial, target, gaps, tol, cal):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    f,axes = plt.subplots(4,1,figsize=(10,6.7),sharex=True,gridspec_kw={'height_ratios':[1,1,1,1.25]})
-    f.patch.set_facecolor('#faf8f3')
-    x = np.arange(len(trial.xyz))+trial.first
-    color = '#235955'
-    for j,ax in enumerate(axes[:3]):
-        ax.plot(x,trial.xyz[:,target,j],color=color,lw=1.25)
-        ax.axvspan(*cal,color='#acb9a5',alpha=.17)
-        ax.set_ylabel(f'{"XYZ"[j]} (mm)')
-    for gap in gaps:
-        lo,hi = gap['lo']+trial.first,gap['hi']+trial.first
-        ink = '#ad492a' if gap['reasons'] else '#16738c'
-        for j,ax in enumerate(axes[:3]):
-            ax.axvspan(lo-.5,hi-.5,color=ink,alpha=.12)
-            ax.plot(np.arange(lo,hi),[p[j] if p is not None else np.nan for _,p,_,_ in gap['frames']],color=ink,lw=2)
-        frames=np.arange(lo,hi)
-        axes[3].plot(frames,[d if d is not None else np.nan for _,_,_,d in gap['frames']],color=ink,lw=2)
-        if gap['p95'] is not None:
-            axes[3].hlines(gap['p95'],lo-.5,hi-.5,color=ink,linestyle='dotted',lw=2)
-    axes[3].axhline(tol,color='#5f5751',lw=1,ls='--')
-    axes[3].set_ylabel('Evidence (mm)')
-    axes[3].set_xlabel('C3D frame')
-    axes[3].set_ylim(bottom=0)
-    for ax in axes:
-        ax.set_facecolor('#faf8f3')
-        ax.grid(axis='y',color='#d9d7ce',lw=.6)
-        ax.spines[['top','right']].set_visible(False)
-        ax.tick_params(labelsize=9)
-    f.subplots_adjust(top=.84,bottom=.12,hspace=.23,left=.11,right=.97)
-    f.text(.11,.94,f'{trial.labels[target]}   /   Occlusion review',size=21,weight='bold',color='#243c35')
-    f.text(.11,.892,'Observed  ·  green       Calibration  ·  shaded grey       Eligible  ·  teal       Refused  ·  rust',size=10)
-    f.text(.11,.025,'Evidence: solid = donor edge change     dotted = adjacent holdout P95     dashed = tolerance',size=9)
-    f.savefig(path,dpi=135)
-    plt.close(f)
-
-
 def save(args, trial, target, donors, gaps, dest):
     first = trial.first
     limits = lambda g:(g['lo']+first,g['hi']+first-1)
@@ -86,27 +46,45 @@ def save(args, trial, target, donors, gaps, dest):
     repaired=trial.xyz.copy()
     with (dest/'patch.csv').open('w',newline='') as f:
         writer=csv.writer(f)
-        writer.writerow('target,frame,gap_first,gap_last,decision,selected,x_mm,y_mm,z_mm,donors,edge_drift_mm,holdout_n,holdout_p95_mm,reasons'.split(','))
+        writer.writerow('target,frame,gap_first,gap_last,decision,selected,x_mm,y_mm,z_mm,donors,edge_drift_mm,holdout_n,holdout_p95_mm,left_n,left_p95_mm,right_n,right_p95_mm,reasons'.split(','))
         for g in gaps:
             a,b=limits(g)
             chosen=(a,b) in selected
             status='refused' if g['reasons'] else 'eligible'
             entry=dict(first=a,last=b,status=status,selected=chosen,reasons=g['reasons'],holdout_n=g['n'],holdout_p95_mm=g['p95'])
+            entry['holdout'] = g['sides']
+            entry['paired_replay'] = {}
+            for side,probe in g['probes'].items():
+                info = dict(probe)
+                info['first'] = info.pop('start') + first
+                info['last'] = info.pop('stop') + first - 1
+                entry['paired_replay'][side] = info
             report.append(entry)
+            left,right = g['sides']['left'],g['sides']['right']
             for i,p,n,d in g['frames']:
                 if chosen:
                     repaired[i,target] = p
-                writer.writerow([args.target,i+first,a,b,status,chosen,*(p if p is not None else ['']*3),n,d,g['n'],g['p95'],'|'.join(g['reasons'])])
+                writer.writerow([args.target,i+first,a,b,status,chosen,*(p if p is not None else ['']*3),n,d,g['n'],g['p95'],left['n'],left['p95_mm'],right['n'],right['p95_mm'],'|'.join(g['reasons'])])
+    with (dest/'comparison.csv').open('w',newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['gap_first','gap_last','side','probe_first','probe_last','compared_frames','rigid_rmse_mm','linear_rmse_mm','unavailable_reason'])
+        for row in report:
+            for side,probe in row['paired_replay'].items():
+                writer.writerow([row['first'],row['last'],side,probe['first'],probe['last'],probe.get('n',0),
+                                 probe.get('rigid_rmse_mm'),probe.get('linear_rmse_mm'),probe['reason']])
     metadata=dict(source=args.input.name,source_sha256=hashlib.sha256(args.input.read_bytes()).hexdigest(),
                   target=args.target,donors=args.donors,calibration=args.cal,tolerance_mm=args.tol,
-                  first_frame=first,rate_hz=trial.hz,units='mm',gaps=report)
+                  first_frame=first,rate_hz=trial.hz,units='mm',policy='bilateral_v2',
+                  min_checks_per_side=5,side_window_frames=15,gaps=report)
     (dest/'review.json').write_text(json.dumps(metadata,indent=2,ensure_ascii=False)+'\n')
     (dest/'refused.json').write_text(json.dumps([r for r in report if r['status']=='refused'],indent=2)+'\n')
     trc(dest/'selected.trc',trial,repaired)
-    plot(dest/'review.png',trial,target,gaps,args.tol,args.cal)
+    from report_plot import plot
+    plot(dest,trial,target,gaps,report,args.tol,args.cal)
     for row in report:
         why=', '.join(row['reasons'])
-        print(f"{row['first']:6d}–{row['last']:<6d}  {row['status']:<9} {'selected' if row['selected'] else ''} {why}")
+        sides='  '.join(f"{name} n={d['n']} P95={round(d['p95_mm'],2) if d['n'] else '—'}" for name,d in row['holdout'].items())
+        print(f"{row['first']:6d}–{row['last']:<6d}  {row['status']:<9} {'selected' if row['selected'] else ''} {why}  {sides}")
     if not gaps:
         print('No missing target frames.')
 

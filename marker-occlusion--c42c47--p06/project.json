@@ -1,12 +1,12 @@
 {
   "title": "遮挡帧修复台",
   "category": "C",
-  "core_mechanism": "C3D 实测残差判缺、无反射刚体拟合、邻窗留出与供体漂移拒绝、手选区间 TRC 导出",
+  "core_mechanism": "C3D 残差判缺、无反射刚体拟合、双侧误差与漂移筛选、同长伪缺口对照、手选区间 TRC 导出",
   "project_id": "20261202-c42c47b00d5e-P06",
   "batch_id": "20261202-c42c47b00d5e",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
   "run": "python repair.py samples/masked.c3d --list",
-  "demo": "demo/selected/review.png",
+  "demo": "demo/v3-selected/review.png",
   "review": "reviews/README.md"
 }
