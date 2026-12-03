@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     a,b=at(p,170,180);c,d=at(p,166,185);p.mouse.move(a,b);p.mouse.down();p.mouse.move(c,d,steps=5);p.mouse.up()
     assert getdoc(p)['polys'][2][0]==[166,185],getdoc(p)['polys'][2]
     p.click('#add-node');assert len(getdoc(p)['polys'][2])==4;p.click('#undo');assert len(getdoc(p)['polys'][2])==3
-    p.click('#redo');p.click('#del-hole');assert len(getdoc(p)['polys'])==2
+    p.click('#redo');p.select_option('#node','2,0');p.click('#del-hole');assert len(getdoc(p)['polys'])==2
     p.click('#outline')
     for x,y in [(60,40),(419,40),(419,313),(60,313)]:click_at(p,x,y)
     p.click('#finish');assert len(getdoc(p)['polys'])==1

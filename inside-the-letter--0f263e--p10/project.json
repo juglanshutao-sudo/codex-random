@@ -1,0 +1,19 @@
+{
+  "title": "字中的器物 · Inside the Letter",
+  "name": "字中的器物",
+  "project_id": "20261202-0f263ef70aef-P10",
+  "batch_id": "20261202-0f263ef70aef",
+  "slot": "P10",
+  "author": "/root/p10",
+  "category": "D",
+  "status": "V1 frozen for independent review",
+  "version": "V1",
+  "summary": "给中文图像诗作者的器形工作台，支持绘外缘及孔洞、保存工程、检索印刷 SVG 和顺读原文。",
+  "core_mechanism": "整字高度覆盖带与边界投影求交，奇偶判断可排线段，跨孔按指定读序安排字素，保留原文与溢出尾稿。",
+  "keywords": ["图像诗","中文排版","器形","孔洞","字素","校样","可检索SVG"],
+  "run": "python -m http.server 8010 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/",
+  "evidence": ["evidence/design.md","evidence/v0.txt","evidence/v1.txt","evidence/desktop.png","evidence/mobile-edited.png","evidence/products/plate-1.svg","evidence/products/edited-project.json"],
+  "registration": "8bbee24"
+}

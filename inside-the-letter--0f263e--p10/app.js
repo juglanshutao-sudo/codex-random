@@ -66,7 +66,7 @@ function render(){
   result=T.layout(doc);illustration($('paper'),true);$('paper').classList.toggle('editing',editing);$('paper').classList.toggle('drawing',!!draft);
   $('undo').disabled=!back.length;$('redo').disabled=!forward.length;
   value('preset',Works.findIndex(p=>JSON.stringify(T.validate(p))===JSON.stringify(T.validate(doc))));
-  value('title',doc.title);value('poem',doc.text);value('size',doc.size);value('leading',doc.leading);value('order',doc.order);
+  value('subtitle',doc.subtitle);value('title',doc.title);value('poem',doc.text);value('size',doc.size);value('leading',doc.leading);value('order',doc.order);
   $('sizeval').textContent=doc.size+' u';$('leadval').textContent=doc.leading+' u';$('length').textContent=result.total+' 字素';
   $('fit-indicator').textContent=result.overflow?'有待排尾稿':doc.text?'原文已排完':'等待诗文';$('fit-indicator').className=result.overflow?'warn':'';
   $('counts').textContent=result.placed+' / '+result.total+' 字素 · '+(doc.polys.length-1)+' 孔';
@@ -87,7 +87,7 @@ function setMode(v){editing=v;draft=null;lastGroup=null;render();}
 $('proof').onclick=()=>setMode(false);$('shape').onclick=()=>setMode(true);
 $('undo').onclick=()=>history(back,forward);$('redo').onclick=()=>history(forward,back);
 $('preset').onchange=e=>{const n=Number(e.target.value);if(n<0)return;draft=null;pick=[0,0];change(clone(Works[n]));};
-for(const [id,k] of [['title','title'],['poem','text'],['size','size'],['leading','leading'],['order','order']]){
+for(const [id,k] of [['subtitle','subtitle'],['title','title'],['poem','text'],['size','size'],['leading','leading'],['order','order']]){
   const el=$(id);el.oninput=e=>{
     if(e.isComposing)return;
     if(k==='title'&&!el.value.trim()) return;
@@ -150,7 +150,7 @@ $('file-input').onchange=async e=>{
 $('export').onclick=()=>{
   if(result.overflow||!doc.text||draft)return;
   const target=svg('svg',{xmlns:ns,viewBox:'0 0 600 530',width:'180mm',height:'159mm',role:'img','xml:lang':'zh-CN'});
-  illustration(target,false);target.insertBefore(svg('style',{},face),target.firstChild);
+  illustration(target,false);target.append(svg('metadata',{},vesselFontLicense));target.insertBefore(svg('style',{},face),target.firstChild);
   download(doc.title+'.svg','image/svg+xml',new XMLSerializer().serializeToString(target));notice('已导出完整印刷 SVG。');
 };
 render();
