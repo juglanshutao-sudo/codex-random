@@ -1,6 +1,6 @@
 from fractions import Fraction as F
 import unittest
-from weigh import analyze
+from weigh import analyze, fraction_text
 
 
 class WeighTests(unittest.TestCase):
@@ -33,6 +33,15 @@ class WeighTests(unittest.TestCase):
                 result = self.case(m=m, coefficients=[17,"-3/4"], a_delay=delta, A="1/2", B="17/5")
                 self.assertEqual(result["observed_bias"], F(-3,4)*F(delta))
                 self.assertTrue(result["certificate_matches"])
+
+    def test_large_fraction_wire(self):
+        n = 10**4400
+        self.assertEqual(fraction_text(F(-n, n+1)), "-"+"1"+"0"*4400+"/"+"1"+"0"*4399+"1")
+
+    def test_transition_delay(self):
+        result = self.case(times=[0,1,2,"13/4",4,"21/4",6,7])
+        self.assertEqual(result["observed_bias"], F(1,8))
+        self.assertEqual(self.case(a_delay="1/4")["observed_bias"], F(1,4))
 
     def test_bad_inputs(self):
         for fields in [{"m":True},{"m":1},{"m":7},{"scheme":"AAAAAAAB"},{"scheme":"AAB"},

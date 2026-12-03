@@ -29,6 +29,21 @@ python3 -B weigh.py examples/timestamps.json
 | 等距，三次 | −52 | 21 | −12 |
 | A 晚 1/4，一次 | −3/4 | 1/4 | 1/4 |
 
+### 把换件偏时和容差纳入选择
+
+如果仅从 B 切换到 A 时才晚读，初始 A 与连续的 A 都按时，使用显式时间戳。八步排程中晚读的只有第 4、6 次。斜率为 1、偏时为 1/4 时，A 的四次读数平均偏晚 1/8。每次 A 都晚 1/4 的模型则得到 1/4。现场若一次换件延迟还推迟后续各读数，请直接回放整串实际时间戳。[仅在换件时晚读的输入](examples/transition.json) · [逐笔输出](evidence/v2/transition.json)
+
+已知每次 A 都晚 d、漂移至多二次，并且名义起点为零时，运行下列命令比较 8、16、32、64 步。输入的时间单位须与 c₁、c₂ 相配。工具用绝对偏差与含端点的容限比较，输出首个合格的最短排程及逐步时刻。如无合格方案，结果为 `null`。若 d 大到造成非递增时刻，各候选会显示原因。
+
+```bash
+python3 -B budget.py examples/fixed-step.json
+python3 -B budget.py examples/fixed-duration.json
+```
+
+固定步距 h、N=2^m、m≥3 时，D₂=d(N−1)h+d²。每步相隔一个时间单位、所有 A 均晚 1/4、漂移为 t² 时，四种长度的偏差分别是 29/16、61/16、125/16、253/16。八步已消去等距下的二次项；继续加长块，会加大这一偏时造成的二次残差。[逐阶对照](evidence/v3/arrival.csv)
+
+`fixed-step.json` 的漂移为 −3t/5+t²/8，d=1/8、容限为 1/8。每步相隔 1 时，八步偏差 93/2560，十六步已达 413/2560，只有八步合格。若工作台要求**首条到末条实际读数恰为 14 个时间单位**，改用 `duration`；保持漂移系数与物理偏时相同，四种长度均超出该容限。两种示例都以首个 A 的名义时刻为 0，首个实际时刻为 d。[固定步距结果](evidence/v3/fixed-step.json) · [固定实际时长结果](evidence/v3/fixed-duration.json)
+
 ## 复现实验
 
 ```bash
@@ -38,3 +53,10 @@ python3 -B -m unittest -v
 ```
 
 [原始风险试验](evidence/v0/result.csv) 给出四组手算判据；[逐项注入记录](evidence/v1/sweep.csv) 给出 150 组结果，其中每个阶数都包含超过预期消除阶的首个单项式。示例的逐笔输出见 [等距](evidence/v1/eight.json)、[固定偏时](evidence/v1/late.json)、[非均匀时刻](evidence/v1/timestamps.json)。另见 [参照与方法](METHOD.md)、[阶段记录](HISTORY.md) 及 [独立评审状态](REVIEW.md)。
+
+精确导出保留整数或 `分子/分母` 的 JSON 字符串；在本批 CPython 3.12 上，两端均有 4321 位的分数也可完整写出。输出规模随输入增长，探针在临时目录重建并逐位校核，不需保存几兆字节的演示文件。输入整数的解析仍遵循本机解释器的十进制输入限制，无法解析时返回 2。[大数探针记录](evidence/v2/export.txt)
+
+```bash
+python3 -B experiments/export_probe.py
+python3 -B experiments/arrival.py
+```

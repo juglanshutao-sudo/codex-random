@@ -96,6 +96,16 @@ def analyze(config):
             "observed_bias": observed, "predicted_bias": predicted, "certificate_matches": observed == predicted}
 
 
+def fraction_text(value):
+    """以完整十进制输出整数分子、分母，不受 int 转串位数上限影响。"""
+    if not isinstance(value, F):
+        raise TypeError(f"无法编码 {type(value).__name__}")
+    numerator = str(Decimal(value.numerator))
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + str(Decimal(value.denominator))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path, help="单组实验的 JSON 输入")
@@ -106,7 +116,7 @@ def main():
         report = analyze(config)
     except (ValueError, OSError) as exc:
         parser.exit(2, f"输入错误：{exc}\n")
-    print(json.dumps(report, ensure_ascii=False, indent=2, default=str))
+    print(json.dumps(report, ensure_ascii=False, indent=2, default=fraction_text))
     return 0 if report["certificate_matches"] else 1
 
 

@@ -16,14 +16,16 @@
     "shortest decomposition",
     "denominator bound"
   ],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_final_review",
   "run": "python3 -B lab.py solve 5/12 --cap 6 --terms 2",
   "demo": [
     "evidence/witness.txt",
     "evidence/pairs.csv",
     "evidence/flips.csv",
-    "evidence/v1-scan.txt"
+    "evidence/v1-scan.txt",
+    "evidence/v2-boundaries.txt",
+    "evidence/v3-audit.txt"
   ],
   "review": "REVIEW.md"
 }
