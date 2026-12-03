@@ -1,0 +1,30 @@
+{
+  "player": "ffplay -nodisp -autoexit",
+  "driver": "SDL disk s16le stereo, 48000 Hz",
+  "frames_recorded": 1802240,
+  "file_duration_s": 37.54666666666667,
+  "preroll_frames": 2048,
+  "compared_stereo_frames": 1800000,
+  "max_abs_lsb_difference": 0,
+  "aligned_player_pcm_sha256": "f0b2626f15d5de51b527aa13e93c81b7c93ea457d5fd8d52543bb6fd523b3b1c",
+  "chapters": [
+    {
+      "title": "A · 恒速单层",
+      "probe_score_s": 2.75,
+      "probe_driver_s": 2.792666666666667,
+      "rms_s16": 1192.5752809746086
+    },
+    {
+      "title": "B · 加速单层",
+      "probe_score_s": 15.5,
+      "probe_driver_s": 15.542666666666667,
+      "rms_s16": 1916.5395091479331
+    },
+    {
+      "title": "C · 全部声部",
+      "probe_score_s": 28.25,
+      "probe_driver_s": 28.292666666666666,
+      "rms_s16": 1242.289643695597
+    }
+  ]
+}
