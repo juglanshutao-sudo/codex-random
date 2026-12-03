@@ -75,6 +75,16 @@ $("restore").addEventListener("submit",event=>{
   }
   show(code);signal("已重读选本 "+code+"。");
 });
+$("copy-code").addEventListener("click",async()=>{
+  const code=current;
+  try {
+    await navigator.clipboard.writeText(code);
+    signal("已复制页码 "+code+"。把六个数字交给另一位读者。");
+  } catch {
+    $("address").value=code;$("address").focus();$("address").select();
+    signal("已选中页码 "+code+"，请使用系统的复制操作。");
+  }
+});
 $("plate").addEventListener("click",()=>window.print());
 window.addEventListener("hashchange",()=>{
   if(Slipway.valid(pageHash())) {show(pageHash(),false);signal("已重读选本 "+current+"。");}

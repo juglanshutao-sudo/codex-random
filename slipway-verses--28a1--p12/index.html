@@ -14,18 +14,18 @@
 </section>
 <section class="work" aria-label="翻读诗册">
 <div class="book">
-<div class="bookhead"><div><p class="label">当夜选本</p><strong id="folio"></strong></div><div class="folio-index"><span id="ordinal"></span><small> / 4096</small></div></div>
-<p class="tip">点书口箭头，每次只翻一行。</p>
+<div class="bookhead"><div><p class="label">当夜选本 · 页码</p><strong id="folio"></strong></div><div class="folio-index" aria-label="选本序号"><span id="ordinal"></span><small> / 4096</small></div></div>
+<p class="tip">点箭头翻一行。书口从上到下的六个数字就是页码。</p>
 <div id="strips"></div>
 <div class="source"><span>整首翻到</span><div id="mothers"></div></div>
 </div>
-<div class="readback"><form id="restore" novalidate><label for="address">按页码重读</label><div><input id="address" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="六位页码" aria-describedby="message"><button type="submit">翻到</button></div></form><button type="button" id="plate" class="plate">印藏书票 <span aria-hidden="true">↗</span></button></div>
+<div class="readback"><form id="restore" novalidate><label for="address">按页码重读</label><div><input id="address" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="六位页码" aria-describedby="message"><button type="submit">翻到</button></div></form><div class="handoff"><button type="button" id="copy-code">复制页码</button><button type="button" id="plate" class="plate">印藏书票 <span aria-hidden="true">↗</span></button></div></div>
 <p id="message" role="status" aria-live="polite"></p>
 <details id="notes"><summary>编选者的三页折角</summary><div id="choices"></div></details>
 </section>
 </main>
 <section id="printplate" aria-hidden="true">
-<div class="ptag">船台留声　·　藏书票</div><h2>空船台的<br>最后一夜</h2><div id="printlines"></div><div class="pc">选本页码 <strong id="printcode"></strong></div><div class="psign">藏者 ___________________</div>
+<div class="ptag">船台留声　·　藏书票</div><h2>空船台的<br>最后一夜</h2><div id="printlines"></div><div class="pc">选本页码 <strong id="printcode"></strong></div><p class="pguide">从上到下，逐条翻到页码所示书叶。</p><div class="psign">藏者 ___________________</div>
 </section>
 <script src="corpus.js"></script><script src="engine.js"></script><script src="reader.js"></script>
 </body></html>

@@ -56,6 +56,7 @@ with serve() as url, sync_playwright() as p:
     desk.pdf(path=ROOT/"samples/bookplate-122213.pdf",prefer_css_page_size=True,print_background=True)
     plate=fitz.open(ROOT/"samples/bookplate-122213.pdf")
     assert len(plate)==1
+    assert abs(plate[0].rect.width*25.4/72-105)<.5 and abs(plate[0].rect.height*25.4/72-148)<.5,plate[0].rect
     for line in get_lines(desk): assert line in plate[0].get_text()
     assert "122213" in plate[0].get_text()
     plate[0].get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(OUT/"bookplate.png")
@@ -63,6 +64,19 @@ with serve() as url, sync_playwright() as p:
     assert dl.value.suggested_filename=="cut-leaves.pdf"
     paper=fitz.open(dl.value.path())
     paper[0].get_pixmap().save(OUT/"paper.png")
+    context=desk.context
+    context.grant_permissions(["clipboard-read","clipboard-write"])
+    desk.locator("#copy-code").click()
+    assert desk.evaluate("navigator.clipboard.readText()")=="122213"
+    # Take the number off the actual PDF, rather than supplying the web code twice.
+    import re
+    printed_code=re.search(r"(?<![0-9])[1-4]{6}(?![0-9])",plate[0].get_text()).group()
+    receiver=browser.new_page()
+    receiver.goto(url)
+    receiver.locator("#address").fill(printed_code);receiver.locator("#address").press("Enter")
+    assert get_lines(receiver)==get_lines(desk)
+    receiver.close()
+    print("Printed bookplate code",printed_code,"restored in a fresh browser context; clipboard matches")
     print("Chromium",browser.version,"desktop 1366x900; switched exactly row 3, keyboard backward/wrap, error recovery and URL reload")
     print("4 source-leaf screen reads; three curated codes available; print action / one-page A6 PDF / downloadable 4-page A4 verified")
     touch=browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True,device_scale_factor=1,reduced_motion="reduce")
