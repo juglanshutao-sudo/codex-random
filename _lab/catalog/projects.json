@@ -688,6 +688,28 @@
     "path": "asset-turn--d5305138--p05"
   },
   {
+    "title": "隔枝相认",
+    "summary": "括号跳表索引主轴与侧枝的双向邻接，规则按同一旧代取样并同时拼接后继，逐模块解释邻居、跳过区间与新代位置。",
+    "category": "G",
+    "status": "已通过独立验收",
+    "source": "axial-neighbors--b92052a88a--p14/project.json",
+    "source_sha256": "03fcd9ea80daf5e586d3fd289bf491de377a80c945f69d3c994ef6d4092a892d",
+    "project_id": "20261202-b92052a88a-P14",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/crossing.txt",
+    "run": "python3 -B axial.py inspect examples/crossing.json --at 4",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "L-system",
+      "轴向邻接",
+      "并行重写",
+      "旧代",
+      "上下文"
+    ],
+    "path": "axial-neighbors--b92052a88a--p14"
+  },
+  {
     "title": "Axis Cabinet",
     "summary": "Parse sfnt fvar, avar and multilingual name tables, map designer coordinates to normalized axis positions and diagnose inconsistent records",
     "category": "C",
@@ -1695,6 +1717,28 @@
       "变量顺序"
     ],
     "path": "boolean-cofactor--7e91ac--p11"
+  },
+  {
+    "title": "第二个换机点 · Second Cue",
+    "summary": "Choose the incoming leader and time the motor start and coupled picture/sound throw across two independent film transports. Score the resulting audience frames.",
+    "category": "B",
+    "status": "已通过独立验收",
+    "source": "booth-second-cue--b92052a88a--p12/project.json",
+    "source_sha256": "e4be2ffcea26865067d5d20643d920a6adb445007952bb76358d19e19c8a678f",
+    "project_id": "20261202-b92052a88a-P12",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "proof/v3/report-desktop.png",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "projectionist",
+      "reel change",
+      "cue mark",
+      "胶片换卷",
+      "换机点"
+    ],
+    "path": "booth-second-cue--b92052a88a--p12"
   },
   {
     "title": "把一拍借给我",
@@ -3208,6 +3252,27 @@
       "topology"
     ],
     "path": "cavity-catalog--7e32a9--p15"
+  },
+  {
+    "title": "封闭漫反射腔里，残差变小就足够了吗？",
+    "summary": "闭腔漫反射交换网络中的 Anderson 仿射残差混合、同矩阵乘法预算与独立误差校验",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "cavity-residual--b92052a88a--p04/project.json",
+    "source_sha256": "b058b6fe83776316f9c2041eefa8192737ef46f2d7faea44ce1ac74fe62cffc0",
+    "project_id": "20261202-b92052a88a-P04",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/strong-convergence.png",
+    "run": "python cavity.py run examples/strong.json --out runs/first",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "Anderson acceleration",
+      "radiosity",
+      "contraction residual",
+      "view factor"
+    ],
+    "path": "cavity-residual--b92052a88a--p04"
   },
   {
     "title": "Cell Reckoner",
@@ -6294,6 +6359,28 @@
     "path": "demand-blocks--427db095--p10"
   },
   {
+    "title": "穿筘配线单",
+    "summary": "按经线总数、目标密度和筘容量求可行整数齿数，按精确有理数密度误差与穿线周期排序，以平衡累计取整生成居中的逐齿经线号施工单。 支持多经密替代查表，逐筘列实际幅宽、循环穿法与次数，并导出所选目标的完整工作单。",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "dent-balance--b92052a88a--p05/project.json",
+    "source_sha256": "3548b458d72acd0d9aae021f380900bb7233564e2b00e33f158eba895a5311d3",
+    "project_id": "20261202-b92052a88a-P05",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/studio-sheet.txt",
+    "run": "python dent.py examples/studio-16.json",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "穿筘",
+      "sleying",
+      "reed substitution",
+      "sett",
+      "经线分配"
+    ],
+    "path": "dent-balance--b92052a88a--p05"
+  },
+  {
     "title": "版权段落地图",
     "summary": "解释DEP5 Files模式的顺序覆盖、遗漏和遮蔽，模拟修改的版权归属差异",
     "category": "C",
@@ -6618,6 +6705,29 @@
       "C"
     ],
     "path": "disc-pathbook--a91b87--p06"
+  },
+  {
+    "title": "帆船联赛弃分复核簿",
+    "summary": "Exact Appendix A exclusion and A8 tie decisions, keyed decision diffs across corrections, and prefix replay with declared allowance schedules.",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "discard-buoy--b92052a88a--p07/project.json",
+    "source_sha256": "0a94c5d0340595e8ff12527e0db04243159865173cf2369c2a2f10620469c0a3",
+    "project_id": "20261202-b92052a88a-P07",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/club-history.txt",
+    "run": "python buoy.py rank examples/club.json examples/club.csv",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "regatta scoring",
+      "series ties",
+      "discard",
+      "A8.1",
+      "A8.2",
+      "帆船系列赛"
+    ],
+    "path": "discard-buoy--b92052a88a--p07"
   },
   {
     "title": "相同净变化的两张配对表",
@@ -7250,6 +7360,27 @@
     "path": "echo-courier--62de97--p16"
   },
   {
+    "title": "两个相邻的响应时滞能分开吗？",
+    "summary": "Stationary two-tap AR(1) simulation with common inverse filtering, fixed-anchor Pearson lag profiles, paired exact recovery and held-out familywise null calibration.",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "echo-lags--b92052a88a--p03/project.json",
+    "source_sha256": "fcbd88c9336ddc77aeec683520e676d6e1c8ce96915e09b3a746965ef2fd22c5",
+    "project_id": "20261202-b92052a88a-P03",
+    "version": "V4",
+    "review": "REVIEW.md",
+    "demo": "results/study/study.png",
+    "run": "python echo_lags.py inspect --csv examples/delaware.csv --max-lag 8 --out my-river",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "prewhitening",
+      "transfer function",
+      "cross-covariance",
+      "two lags"
+    ],
+    "path": "echo-lags--b92052a88a--p03"
+  },
+  {
     "title": "回声锁定实验",
     "summary": "GCC-PHAT 和普通互相关在有色激励、反射下的配对试验",
     "category": "F",
@@ -7333,6 +7464,28 @@
     "run": "python3 -m http.server 8000 --bind 127.0.0.1",
     "batch_id": "20261202-a9f31e",
     "path": "edge-quilt--a9f31e--p10"
+  },
+  {
+    "title": "曲线走到边缘还能看出斜率吗？",
+    "summary": "On fixed irregular designs, compare centered tricube local-linear and local-quadratic derivative weights with a two-site secant, decompose finite-sample bias and variance, and check Gaussian sign risk by direct response refits.",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "edge-slope--b92052a88a--p02/project.json",
+    "source_sha256": "08a0c981052b125a148a6b1bf111d634ea67847b85bcabad3437b08427cb388f",
+    "project_id": "20261202-b92052a88a-P02",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/edge-risk.png",
+    "run": "python edge_slope.py fit examples/crc-latency.csv --target 1024 --radius 600 --noise-from-replicates",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "LOESS",
+      "local polynomial derivative",
+      "boundary variance",
+      "equivalent weights",
+      "conditional sign risk"
+    ],
+    "path": "edge-slope--b92052a88a--p02"
   },
   {
     "title": "编辑走廊 · Edit Corridor",
@@ -7931,6 +8084,28 @@
     "run": "python3 -m http.server 8000 --bind 127.0.0.1",
     "batch_id": "20261202-8fd9f3ac07",
     "path": "faultline-duel--8fd9--p10"
+  },
+  {
+    "title": "毡落下以前 · Felt Intermezzo",
+    "summary": "Local contact integrates position-weighted modal loss through static or linearly sliding preparations. Metal secondary resonances start with a strike at its actual contact coordinate. Original performances include three returns of a six-note theme and a sustained-note study with fixed-node and open controls.",
+    "category": "A",
+    "status": "已通过独立验收",
+    "source": "felt-intermezzo--b92052a88a--p11/project.json",
+    "source_sha256": "d6f3b34f72cb3b8f5c1470de8dc5472bd8af0cfca86cf6f4f863aae7eab3cb31",
+    "project_id": "20261202-b92052a88a-P11",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/intermezzo.wav",
+    "run": "python intermezzo.py scores/intermezzo.json out/intermezzo.wav --chart out/preparations.svg",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "prepared piano",
+      "预置钢琴",
+      "局部阻尼",
+      "毡",
+      "虚拟准备谱"
+    ],
+    "path": "felt-intermezzo--b92052a88a--p11"
   },
   {
     "title": "会唱歌的围栏 · The Singing Fence",
@@ -16657,6 +16832,28 @@
     "path": "phase-ballot--c792--p02"
   },
   {
+    "title": "Phase Bin · 仪表取整后，方差应当减去多少？",
+    "summary": "分箱截断矩与取整误差协方差分解，检验 Sheppard 方差校正在仪表相位变化时的收益",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "phase-bin--b92052a88a--p01/project.json",
+    "source_sha256": "929916b3a449f50dfd54b807971a5c2a0aa2afd2ee3b5e46225f0c0e8487cf5f",
+    "project_id": "20261202-b92052a88a-P01",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/study",
+    "run": "python3 phasebin.py case --shape uniform --step 0.8660254037844386 --phase 0.5 --out my-reading",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "Sheppard correction",
+      "grouped variance",
+      "grid phase",
+      "rounding",
+      "quantization covariance"
+    ],
+    "path": "phase-bin--b92052a88a--p01"
+  },
+  {
     "title": "异拍谱",
     "summary": "独立欧几里得节奏周期和旋转在一个时钟上相遇，从同一事件表渲染",
     "category": "D",
@@ -22473,6 +22670,28 @@
     "path": "rim-account--28a1--p05"
   },
   {
+    "title": "树轮错位复测单",
+    "summary": "按物理树等权、排除整棵目标树的连续年对数差参考，固定年集双向扫描、冲突区间及逐棵删树敏感性复算",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "ring-shift--b92052a88a--p08/project.json",
+    "source_sha256": "6e33941724a1bee1cd9dae04eab785114b24f0ac912c94d6c94b851709d97ff8",
+    "project_id": "20261202-b92052a88a-P08",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/injected",
+    "run": "python3 ring_shift.py data/injected.csv --out results-first",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "dendrochronology",
+      "crossdating",
+      "leave-one-out",
+      "树轮",
+      "复测"
+    ],
+    "path": "ring-shift--b92052a88a--p08"
+  },
+  {
     "title": "波光灯室 · Ripple Lantern",
     "summary": "根据水面法线折射光线，在底面累积光通量形成可复现焦散纹理",
     "category": "A",
@@ -22544,6 +22763,28 @@
       "拼页"
     ],
     "path": "riser-type--ece7--p15"
+  },
+  {
+    "title": "验潮站共同基期",
+    "summary": "Decode PSMSL RLR monthly time and octal flags, intersect station eligibility by calendar month and center each station against the same selected months.",
+    "category": "C",
+    "status": "已通过独立验收",
+    "source": "rlr-overlap--b92052a88a--p06/project.json",
+    "source_sha256": "2ad9d2c90e8ff71626f94a77fa2db775f4d2d401237a13a79b91e42f33dd8469",
+    "project_id": "20261202-b92052a88a-P06",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/strict.json",
+    "run": "python3 overlap.py --demo --basis longest --output baseline.json",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "PSMSL",
+      "RLR",
+      "共同基期",
+      "tide gauge",
+      "MTL"
+    ],
+    "path": "rlr-overlap--b92052a88a--p06"
   },
   {
     "title": "两锅之间",
@@ -23543,6 +23784,27 @@
       "linkage"
     ],
     "path": "script-link--4e0021--p07"
+  },
+  {
+    "title": "岩芯双簿 · Seam Archive",
+    "summary": "Orient public two-material strips over adjacent ordered wells, then compete to extract directional contacts with a limited drilling budget.",
+    "category": "B",
+    "status": "已通过独立验收",
+    "source": "seam-archive--b92052a88a--p09/project.json",
+    "source_sha256": "9e65d36e374bc5f474c3ffd66097e23a90d06ccd404f1c0c717fd53af3653f7a",
+    "project_id": "20261202-b92052a88a-P09",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/demo.txt",
+    "run": "python -B archive.py play --solo --seed 17",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "stratigraphy",
+      "pen and paper",
+      "directed contacts",
+      "shared stacks"
+    ],
+    "path": "seam-archive--b92052a88a--p09"
   },
   {
     "title": "跨日界线",
@@ -24952,6 +25214,28 @@
     "path": "sketch-census--8fd9--p02"
   },
   {
+    "title": "错拍乘阵 · Skew Scope",
+    "summary": "同步二维输出驻留 MAC 网格逐拍传递带源坐标的 A、B 令牌，比较实际标签、理想 k 与终值。",
+    "category": "F",
+    "status": "已通过独立验收",
+    "source": "skew-scope--b92052a88a--p15/project.json",
+    "source_sha256": "7d83a223b49d3eb220b0f6ee4972e5d95dc190a81152ffe56a9d0176d9fc8c93",
+    "project_id": "20261202-b92052a88a-P15",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/desktop.png",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "脉动阵列",
+      "systolic array",
+      "时钟偏移",
+      "操作数溯源",
+      "整数矩阵乘法"
+    ],
+    "path": "skew-scope--b92052a88a--p15"
+  },
+  {
     "title": "导数刻尺 · Skew Stencil",
     "summary": "实际二进制坐标上的精确插值权重、误差分解与构造性扰动见证",
     "category": "F",
@@ -25000,6 +25284,29 @@
     "run": "打开 print/puzzle.pdf；print/answer.pdf 可独立核对。",
     "batch_id": "20261201-68f0cdf3",
     "path": "skyline-folio--68f0cdf3--p12"
+  },
+  {
+    "title": "袖山走缝台 · Sleevewalk",
+    "summary": "开放缝线按弧长测量局部吃势，以规定的袖窿走距和吃势反求成对刀口；精确拆分原曲线并导出毫米图纸。",
+    "category": "D",
+    "status": "已通过独立验收",
+    "source": "sleevecap-walk--b92052a88a--p13/project.json",
+    "source_sha256": "c7bb8371873cc2074989810eb27173671c5cf75ebbb694c6018050a196d9e599",
+    "project_id": "20261202-b92052a88a-P13",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/v3-desktop.png",
+    "run": "python3 -m http.server 8130 --bind 127.0.0.1",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "袖山",
+      "袖窿",
+      "刀口",
+      "吃势",
+      "stitching lines",
+      "seam walking"
+    ],
+    "path": "sleevecap-walk--b92052a88a--p13"
   },
   {
     "title": "遥测积分边界",
@@ -27030,6 +27337,28 @@
       "跨小节片段排练"
     ],
     "path": "support-score--b32bae--p10"
+  },
+  {
+    "title": "撤据推断机",
+    "summary": "局部暂撤与有根重推，最小根支持变化、可重放根证明与最小撤回组合",
+    "category": "G",
+    "status": "已通过独立验收",
+    "source": "support-withdrawal--b92052a88a--p16/project.json",
+    "source_sha256": "b3a5521aa4291eba5f16b714ccccce641d48192051744e40f4b17bc6f18e9da2",
+    "project_id": "20261202-b92052a88a-P16",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "evidence/eligibility-trace.json",
+    "run": "python3 -B withdraw.py replay examples/eligibility.json --watch eligible",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "truth maintenance",
+      "逻辑撤回",
+      "独立支持",
+      "无根环",
+      "规则引擎"
+    ],
+    "path": "support-withdrawal--b92052a88a--p16"
   },
   {
     "title": "词形落点表",
@@ -29268,6 +29597,28 @@
     "demo": "edition/standard/full.pdf",
     "batch_id": "20261201-60acf055",
     "path": "two-mouths-at-closing--60acf055--p11"
+  },
+  {
+    "title": "走廊的两端 · Two Station Fold",
+    "summary": "Finite-station nearest-ray visibility, inverse pinhole texturing on accordion faces, and reprojection of the embedded printable ink.",
+    "category": "D",
+    "status": "已通过独立验收",
+    "source": "two-station-fold--b92052a88a--p10/project.json",
+    "source_sha256": "9f64802c7f276e5698b3b3d526d0e4a6c4b740abff16428f0f18d2263ef1a356",
+    "project_id": "20261202-b92052a88a-P10",
+    "version": "V3",
+    "review": "REVIEW.md",
+    "demo": "demo/print.pdf",
+    "run": "python fold.py --out my-print",
+    "batch_id": "20261202-b92052a88a",
+    "keywords": [
+      "agamograph",
+      "tabula scalata",
+      "双向折画",
+      "风琴褶",
+      "视点反投影"
+    ],
+    "path": "two-station-fold--b92052a88a--p10"
   },
   {
     "title": "一张纸的两岸",
