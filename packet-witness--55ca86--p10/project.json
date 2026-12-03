@@ -20,12 +20,12 @@
   "claim_event_id": "55ca865826-intake-P10",
   "claim_sequence": 1329,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V1_ready_for_independent_review",
+  "status": "V2_owner_regression_checked",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
   "blocker_or_next_action": "独立评审及针对性返工",
-  "version": "V1",
+  "version": "V2",
   "run": "python3 -m http.server 8000 --bind 127.0.0.1",
   "demo": "demo/dossier.pdf",
-  "review": "pending"
+  "review": "V1 independent issues reproduced and addressed; external recheck pending"
 }

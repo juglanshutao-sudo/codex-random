@@ -49,11 +49,19 @@
     const holes=layers.map(f=>f.folds.reduceRight((q,axis)=>reflect(q,axis),p)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
     return {count:layers.length,holes,top:tag(layers.at(-1)),bottomToTop:layers.map(tag)};
   }
+  function matchesEvidence(actual, clue){
+    if(clue.kind==="holes"){
+      // Hole records are an unordered multiset; preserve repeats and the source record.
+      const sorted=points=>[...points].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      return JSON.stringify(sorted(actual))===JSON.stringify(sorted(clue.value));
+    }
+    return JSON.stringify(actual)===JSON.stringify(clue.value);
+  }
   function judge(c,level){
     if(![1,2].includes(level))throw Error("证据阶段须为 1 或 2");
     return c.histories.map(history=>{
       const result=inspect(c,history);
-      const conflict=c.clues.slice(0,level).find(k=>JSON.stringify(result[k.kind])!==JSON.stringify(k.value));
+      const conflict=c.clues.slice(0,level).find(k=>!matchesEvidence(result[k.kind],k));
       return {history,...result,firstConflict:conflict?{id:conflict.id,expected:conflict.value,actual:result[conflict.kind]}:null};
     });
   }

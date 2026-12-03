@@ -43,6 +43,8 @@ function passed(){
 function conflictText(f){const format=v=>Array.isArray(v)?positions(v):String(v);return "物证 "+f.id+" 记录 "+format(f.expected)+"，该折法得到 "+format(f.actual);}
 function replay(h){
   const c=cases[current],steps=walk(c,h).reverse(),r=inspect(c,h);
+  const row=judge(c,2).find(item=>item.history===h);
+  $("replayVerdict").textContent="正在复折「"+labels[h]+"」 · "+(row.firstConflict?"排除。"+conflictText(row.firstConflict):"与两份物证相容。");
   $("controls").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.replay===h));
   $("steps").innerHTML=steps.map((st,i)=>{
     // Map the same initial-paper holes forward into this intermediate frame.
@@ -65,6 +67,6 @@ $("ballot").onsubmit=e=>{
   if(msg){$("feedback").textContent=msg;return;}
   s.passed=true;save();passed();
 };
-document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{current=b.dataset.case;render();});
+document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{if(current===b.dataset.case)return;current=b.dataset.case;render();});
 $("reset").onclick=()=>{progress[current]={level:1,passed:false};save();render();};
 render();
