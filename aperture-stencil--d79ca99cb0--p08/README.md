@@ -65,3 +65,7 @@ python3 -B evidence/verify_difference.py  # 需要系统 libcfitsio
 ```
 
 第一条重跑 V0 的四个边界样本。完整测试还包括独立 CFITSIO 核对（系统需有 libcfitsio，缺少时此项标为 skipped）。对照测试从 CFITSIO 获取四个原语的成员关系，再由 CFITSIO 读取本工具的 FITS，覆盖 1,008 个像素判定。测试范围、研究来源、样例授权和逐轮输出见 [设计记录](docs/design.md) 和 [轮次记录](docs/rounds.md)。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

@@ -87,3 +87,7 @@ python3 sensitivity.py --source evidence/trials.jsonl --out evidence
 
 
 V2 根据三份冻结版评审逐点计数，并使见证、真值覆盖和穷举校验在 `python3 -O` 下同样有效。重新跑 `python3 -BO -m unittest -v` 可以复核缺失标签、尾部长度、单调性前件及互斥结果分类。V3 的原始错配行以 seed 对应 `trials.jsonl` 中 cadence=dropouts、error=2、anchors=ends 的同一输入；按 `boundaries.json` 的时刻调整锚点并替换速度、误差即可重建。每个冲突行的 `true_tuple_conflict` 给出下界、上界、两点速度预算与差额。重新绘制已提交的图可运行 `python3 plot_calibration.py`，仅该命令需要 Matplotlib。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

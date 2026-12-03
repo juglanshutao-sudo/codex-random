@@ -58,3 +58,7 @@ python gage.py compare before.zip after.zip > revisions.csv
 python evidence/v0_probe.py
 python -m unittest discover -s tests -v
 ```
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

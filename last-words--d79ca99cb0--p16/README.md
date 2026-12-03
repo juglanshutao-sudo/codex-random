@@ -34,3 +34,7 @@
 每个旧句首最多使用一次。选择已被占用的旧句首，会交换两个新位置的分配。选择 **Leave this opening unwritten** 会释放原来的句首。词相同时原行自定标点随之迁移；跨词重配时使用新词本身的标点与间隔。**Keep placements** 保留这次试排，外层 **Apply changes** 才改动诗稿。再次更改引句或分词方式会从自动匹配重新开始。
 
 [修订后母稿](examples/eaves-after.lastwords.json) · [修订后印本](examples/eaves-after.pdf) · [两种读法](examples/eaves-after.txt)。这首诗和引句同样为项目原创，采用 CC0 1.0。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

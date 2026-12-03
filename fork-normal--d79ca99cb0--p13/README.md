@@ -54,3 +54,7 @@ python3 fork_normal.py verify examples/closed-cycles.trs /tmp/cycles.json
 从 `start` 可选 `box(l0)` 或 `box(r0)`。左边只在 `box(l0)`、`box(l1)` 间来回，右边只在 `box(r0)`、`box(r1)` 间来回；每一项均可继续重写。检查器由根开始，按证书中更早的父节点编号、规则和位置重建每个成员；随后枚举每个成员上全部位置与规则的一步后继，确认同侧集合包含每个后继。两侧成员集合没有交集，根据路径长度归纳，两条分支永远无法相遇。把深度改成 0 或状态上限改成 1 后，只能得到未知。
 
 闭集证书使用 `fork-normal/2`，当前检查器也接受原有 `fork-normal/1` 中的汇合、不同不可约形及未知证书。[示例证书](evidence/closed-cycles-proof.json) · [V3 运行记录](evidence/v3.txt)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

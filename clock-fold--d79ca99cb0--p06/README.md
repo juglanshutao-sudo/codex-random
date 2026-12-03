@@ -83,3 +83,7 @@ python3 evidence/replay.py
 - V0 用独立的逐分钟枚举器检验了跨午夜、重复小时及三重重叠。手算失败条件为两个民用日中任一项不符。[验证程序](evidence/v0_probe.py) · [原始结果](evidence/v0.txt)
 - V1 的八个命令行黑箱用例还覆盖了太平洋跳日、回拨到前一天、春季缺时、重复行、相邻端点、异常输入、CSV 及错误时区。回放命令重新生成三个输出并与已保存的 UTF-8 文件逐字节比对。[测试](tests/test_cli.py) · [回放](evidence/replay.py)
 - 批次 `20261202-d79ca99cb0`，槽位 P06，项目负责人 `/root/p06`。独立评审的 Lord Howe 案例已加入回归测试，V2 实现逐端点审定，V3 增加候选时长解释和时区候选回放校验。[前后对照与复验](evidence/review-followup.md)。开发采用测试驱动开发、Python unittest 与标准库，无构建步骤。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

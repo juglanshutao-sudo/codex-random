@@ -65,3 +65,7 @@ python tests/browser.py
 将画板停在第一帧，按「前 12」把末帧的青色实线叠上来，再按「后 02」显示下一帧的紫色虚线。拖动顶点可比较三帧轮廓的位置，浓度滑块适用于深浅不同的色块。画板边的 ‹ 与 › 可循环换帧，窄屏也能就地检查接缝。按钮上的数字随当前帧及作品帧数更新。套描只属于编辑视图，按原稿导出的盘面和样片可用于对照。
 
 运行 `python tests/onion.py`，可验证首尾连接、辅助轮廓顶点、键盘和触屏操作，并逐字节比较开关套描前后的 JSON 和两种 SVG。[校核记录](evidence/v3.txt) · [桌面套描](evidence/v3-onion-desktop.png) · [手机套描](evidence/v3-onion-mobile.png)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

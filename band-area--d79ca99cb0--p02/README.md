@@ -103,3 +103,7 @@ Eilers 在《A Perfect Smoother》的补充材料中讨论了直接处理不等�
 - pybaselines 列出了 AsLS 的二阶差分矩阵、正负残差权重和 λ 随点数变化的提示。本项目用带状正定求解，并用独立的小型稠密矩阵计算交叉核对。点数和惩罚在两组输入上固定。[Whittaker baselines](https://pybaselines.readthedocs.io/en/latest/algorithms/whittaker.html)
 - NumPy 的一维线性插值以严格递增采样位置为前提。这里统一光谱方向、拒绝重复或折返的坐标，并阻止积分界限越过实际测量范围。[numpy.interp](https://numpy.org/doc/stable/reference/generated/numpy.interp.html)
 - SciPy 的复合梯形积分按输入坐标顺序计算。对此处的吸收带指标，统一方向能避免降序光谱无意中得到反号的面积。[scipy.integrate.trapezoid](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.trapezoid.html)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

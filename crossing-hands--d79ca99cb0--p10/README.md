@@ -52,3 +52,7 @@ PYTHONDONTWRITEBYTECODE=1 python tests/workbench_browser.py
 * [各轮记录与实际产物](ROUNDS.md)
 * [核心运算](engine.js) · [关卡](levels.js) · [独立数值对照](tests/oracle.js) · [全路线穷举](tests/routes.js)
 * 五关全部开放，最短解长分别为 2、3、4、5、6。暂限单人本地与内置关卡。代码、绘图、图标、题面和关卡为本项目原创，无外链素材或在线字体。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

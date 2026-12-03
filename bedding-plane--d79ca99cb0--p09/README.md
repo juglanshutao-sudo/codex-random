@@ -42,3 +42,7 @@ python tests/browser.py
 [设计及参照](docs/design.md) · [迭代记录](docs/rounds.md) · [桌面](evidence/v1-desktop.png) · [探查后的风险](evidence/v1-risk.png) · [入藏结果](evidence/v1-complete.png) · [手机](evidence/v1-mobile.png) · [断裂结果](evidence/v1-fracture-mobile.png)
 
 V3 的切线研究可比较[初始推演](evidence/v3-open-cut.png)、[探查后证据](evidence/v3-proven-safe.png)和[手机触摸实例](evidence/v3-touch-study.png)。
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

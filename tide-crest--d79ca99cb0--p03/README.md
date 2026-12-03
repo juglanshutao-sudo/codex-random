@@ -88,3 +88,7 @@ diff evidence/robustness.json /tmp/tide-robustness/robustness.json
 ```
 
 [逐种子数据](evidence/seed-sensitivity.csv) · [分组汇总、逐峰反例及中心周期误判](evidence/robustness.json) · [桌面反例图](evidence/paired-desktop.png) · [手机反例图](evidence/paired-mobile.png)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

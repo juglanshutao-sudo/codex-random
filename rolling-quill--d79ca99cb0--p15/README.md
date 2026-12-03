@@ -56,3 +56,7 @@ python tests/press.py /tmp/quill-press-screenshots
 
 - [需求依据、优秀参照和四个设计方向](docs/design.md)
 - [轮次、实测记录与视觉验收范围](docs/rounds.md)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

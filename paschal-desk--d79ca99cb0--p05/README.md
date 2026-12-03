@@ -69,3 +69,7 @@ python3 evidence/browser-check.py
 第一项只需 Node。第二项需要 Python 的 python-dateutil，逐年以其 Julian、Orthodox、Western 三种方法和标准库 Gregorian 序数比较。第三项需要 Python Playwright 和位于 `/usr/bin/chromium` 的 Chromium，启动本地回环服务器，真实操作三种工作模式、无效日期后的恢复、键盘载入、JSON 下载及 390px 窄屏布局，并重新生成五张 PNG。
 
 [实施前封存验收](evidence/acceptance.md) · [六个方向与四种界面方案](evidence/design.md) · [实际浏览器比较状态](evidence/comparison.png)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)

@@ -83,3 +83,7 @@ D[0,0] = 0
 - Griewank 与 Walther 的 Revolve 系统化地安排伴随计算的保存、恢复与重算。这里将实际执行与调度生成分开，限定为固定段首和局部窗口。[Algorithm 799: Revolve](https://doi.org/10.1145/347837.347846)
 - Beaumont 等研究计算和存储需求因层而异的链，分析特定内存持久性模型的最优重算。本实验固定激活尺寸，专门改变成本的空间分布。[Optimal checkpointing for heterogeneous chains](https://arxiv.org/abs/1911.13214)
 - Jain 等在 Checkmate 中把张量重算置于内存预算约束下求解。本实验用短链穷举实测来检验简化模型的动态规划。[Checkmate, MLSys 2020](https://proceedings.mlsys.org/paper_files/paper/2020/hash/0b816ae8f06f8dd3543dc3d9ef196cab-Abstract.html)
+
+## 独立验收与本批展示
+
+[已审源码、发现与复验](REVIEW.md) · [批次交付记录](../_lab/batches/20261202-d79ca99cb0/DELIVERY.md) · [作品展览](../_lab/batches/20261202-d79ca99cb0/index.html)
