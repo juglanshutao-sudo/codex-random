@@ -14,6 +14,33 @@
   "inputs_outputs": "参数、预算 → 逐时刻真值/估计/前沿泄漏/内部精度/调用数 CSV、误差分区图及失败例。",
   "research": true,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+  "run": "python check.py example",
+  "demo": "example/contours.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P01-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/literature",
+      "role": "问题与文献",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P01-sources-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "方法与实现",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P01-method-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/replicate",
+      "role": "独立复现与反例",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P01-reproduction-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    }
+  ],
+  "scope": "用延迟信号的闭式真值分离反演轮廓失效与精度不足，逐点误差可从保存的数值回算。",
+  "limits": "十倍判定只适用于登记的训练与留出域。解析去时移需要已知延迟及未移位变换。"
 }

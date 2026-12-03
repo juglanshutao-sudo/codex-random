@@ -14,6 +14,33 @@
   "inputs_outputs": "潜在标靶、截止、剂量、条纹、平移和种子 → 各环真值功率/相关、越界比例及其区间、截止估计与未定义计数。",
   "research": true,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+  "run": "python split_ring.py examples/quick.json quick-run",
+  "demo": "evidence/phase/phase-figure.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P03-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/literature",
+      "role": "问题与文献",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P03-sources-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "方法与实现",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P03-method-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/replicate",
+      "role": "独立复现与反例",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P03-reproduction-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    }
+  ],
+  "scope": "用已知光学截止的合成标靶，测出固定条纹的伪相关如何随曝光复位相位变化。",
+  "limits": "仿真模型中的条纹环会越阈。默认网格的首次下穿位置仍接近真实截止。"
 }

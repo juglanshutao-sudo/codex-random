@@ -14,6 +14,33 @@
   "inputs_outputs": "温度、格点、种子和预算 → 轨迹、簇大小、相关函数、分块误差、成本换算表和效率比区间。",
   "research": true,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+  "run": "python budget.py --size 24 --temperature tc --observable abs_m --budget 1000000",
+  "demo": "evidence/critical-sensitivity.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P02-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/literature",
+      "role": "问题与文献",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P02-sources-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "方法与实现",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P02-method-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/replicate",
+      "role": "独立复现与反例",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P02-reproduction-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    }
+  ],
+  "scope": "按邻边槽位计费，比较临界伊辛格两种采样器的独立样本成本，附精确小格及独立长链。",
+  "limits": "64.63 倍对应 L=24 临界点、绝对磁化与指定分块，95% 区间为 52.23–79.98。"
 }

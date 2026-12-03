@@ -14,6 +14,33 @@
   "inputs_outputs": "成对坐标及扰动尺度 → 距离差、方位圆周差、约化长度、支路翻转比例、残差分区与可追溯反例。",
   "research": true,
   "demand_driven": false,
-  "status": "已登记，工作分支",
-  "references": "charter.json"
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200",
+  "run": "python bearing.py study --out new-study",
+  "demo": "demo/short/short-baselines.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P04-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/literature",
+      "role": "问题与文献",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P04-sources-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/method",
+      "role": "方法与实现",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P04-method-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    },
+    {
+      "reviewer": "/root/replicate",
+      "role": "独立复现与反例",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P04-reproduction-final.md",
+      "code": "8ae39c709dcd681615b0f52f3f6388aad7f0b200"
+    }
+  ],
+  "scope": "重建近对跖端点造成约 178° 方位翻转的双支证据，并用短基线反例限定一阶预测。",
+  "limits": "原规则在新增 27 格中失败 17 格，后验筛选通过 9 格，未获得普遍误差保证。"
 }
