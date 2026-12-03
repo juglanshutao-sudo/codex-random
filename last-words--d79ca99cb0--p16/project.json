@@ -8,7 +8,11 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "末行来信 · Last Words",
   "core_mechanism": "将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。",
-  "version": "registered",
-  "status": "已登记，待验收",
-  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e"
+  "version": "V3",
+  "status": "诗行重配独立复验中",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "verified_source_commit": "8c6801e4fe5e89235cabdcd2153ec7ec93df083d",
+  "demo": "index.html",
+  "run": "python -m http.server 3000",
+  "preview": "evidence/placement-desktop.png"
 }

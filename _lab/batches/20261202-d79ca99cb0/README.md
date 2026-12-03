@@ -2,7 +2,7 @@
 
 各入口按槽位和用途排列。能直接运行的命令均从相应项目目录执行。
 
-[选题与查重](discovery.md) · [登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/d0028e907100e97f7d1fdf8cae7a4accfa9d091e) · [全仓分类索引](../../catalog/README.md)
+[交付与研究结论](DELIVERY.md) · [选题与查重](discovery.md) · [登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/d0028e907100e97f7d1fdf8cae7a4accfa9d091e) · [全仓分类索引](https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md)
 
 | 项目 | 类别与机制 | 实际状态 | 体验、运行与审查 |
 |---|---|---|---|
@@ -16,9 +16,9 @@
 | [P08 · 孔径蒙版 · Aperture Stencil](../../../aperture-stencil--d79ca99cb0--p08/) | C · 将 DS9 图像坐标的包含与排除形状编译成可检查的像素蒙版。 | V3 已通过独立复验 | [演示](../../../aperture-stencil--d79ca99cb0--p08/examples/difference/comparison.json) · [审查](../../../aperture-stencil--d79ca99cb0--p08/REVIEW.md) · `python stencil.py probe examples/edition 14 10` |
 | [P09 · 化石层面 · Bedding Plane](../../../bedding-plane--d79ca99cb0--p09/) | B · 通过付费探查与不可逆切割，从岩板中完整取出化石。 | V3 已通过独立复验 | [演示](../../../bedding-plane--d79ca99cb0--p09/index.html) · [审查](../../../bedding-plane--d79ca99cb0--p09/REVIEW.md) · `python -m http.server 3000` |
 | [P10 · 交错时针 · Crossing Hands](../../../crossing-hands--d79ca99cb0--p10/) | B · 编排两枚圆盘指针的同步运动，通过交叉交换货物并准确送达。 | V3 已通过独立复验 | [演示](../../../crossing-hands--d79ca99cb0--p10/index.html) · [审查](../../../crossing-hands--d79ca99cb0--p10/REVIEW.md) · `python -m http.server 3000` |
-| [P11 · 会唱歌的围栏 · The Singing Fence](../../../fence-echo--d79ca99cb0--p11/) | A · 让步行路径和栏杆间距改变反射的抵达时刻，组成三乐章立体声作品。 | V1 已保存，独立评审中 | [演示](../../../fence-echo--d79ca99cb0--p11/listen/01-comb.mp3) · `ffplay -nodisp -autoexit listen/01-comb.mp3` |
+| [P11 · 会唱歌的围栏 · The Singing Fence](../../../fence-echo--d79ca99cb0--p11/) | A · 让步行路径和栏杆间距改变反射的抵达时刻，组成三乐章立体声作品。 | 自制密谱的独立复验发现分页问题，修订中 | [演示](../../../fence-echo--d79ca99cb0--p11/listen/01-comb.mp3) · `ffplay -nodisp -autoexit listen/01-comb.mp3` |
 | [P12 · 纸上日蚀 · Paper Eclipse](../../../paper-eclipse--d79ca99cb0--p12/) | D · 将运动帧排成开槽动画盘，并生成能逐帧核对的快门观看样片。 | V3 已通过独立复验 | [演示](../../../paper-eclipse--d79ca99cb0--p12/index.html) · [审查](../../../paper-eclipse--d79ca99cb0--p12/REVIEW.md) · `python -m http.server 3000` |
 | [P13 · 分叉与合流 · Fork Normal](../../../fork-normal--d79ca99cb0--p13/) | G · 找出一阶重写规则重叠产生的分叉，生成有界可回放的汇合证明。 | V3 已通过独立复验 | [演示](../../../fork-normal--d79ca99cb0--p13/evidence/closed-cycles-proof.json) · [审查](../../../fork-normal--d79ca99cb0--p13/REVIEW.md) · `python fork_normal.py verify examples/closed-cycles.trs evidence/closed-cycles-proof.json` |
 | [P14 · 区间法庭 · Interval Court](../../../interval-court--d79ca99cb0--p14/) | G · 传播十三种区间关系并在限定规模内求解真实端点模型。 | V3 已通过独立复验 | [演示](../../../interval-court--d79ca99cb0--p14/evidence/v3-core.json) · [审查](../../../interval-court--d79ca99cb0--p14/REVIEW.md) · `python court.py check-core examples/audit-disagreement.json evidence/v3-core.json` |
-| [P15 · 滚动的笔 · Rolling Quill](../../../rolling-quill--d79ca99cb0--p15/) | D · 跟随凸多边形滚动时不断切换的支点，绘出连贯且可编辑的精确笔迹。 | 已登记，待验收 |  |
-| [P16 · 末行来信 · Last Words](../../../last-words--d79ca99cb0--p16/) | D · 将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。 | 已登记，待验收 |  |
+| [P15 · 滚动的笔 · Rolling Quill](../../../rolling-quill--d79ca99cb0--p15/) | D · 跟随凸多边形滚动时不断切换的支点，绘出连贯且可编辑的精确笔迹。 | 套印版独立复验中 | [演示](../../../rolling-quill--d79ca99cb0--p15/index.html) · `python -m http.server 3000` |
+| [P16 · 末行来信 · Last Words](../../../last-words--d79ca99cb0--p16/) | D · 将原诗的词依序锁定在另一首诗的每一行末，校对并输出双篇读本。 | 诗行重配独立复验中 | [演示](../../../last-words--d79ca99cb0--p16/index.html) · `python -m http.server 3000` |

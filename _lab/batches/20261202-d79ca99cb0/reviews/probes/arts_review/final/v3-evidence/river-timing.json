@@ -1,0 +1,58 @@
+{
+  "movement": "River Knot",
+  "strike": 5,
+  "voice": "heel",
+  "sample_rate_hz": 48000,
+  "times_on_route_s": [
+    3.15,
+    21.25
+  ],
+  "arrivals_ms_by_ear": {
+    "A": [
+      {
+        "direct_ms": 5.039685597920738,
+        "first_return_ms": 10.212193682145424,
+        "last_return_ms": 39.614832998576354
+      },
+      {
+        "direct_ms": 5.476162451218857,
+        "first_return_ms": 10.45901220947861,
+        "last_return_ms": 40.11962593333534
+      }
+    ],
+    "B": [
+      {
+        "direct_ms": 5.03968559792074,
+        "first_return_ms": 10.275724987866354,
+        "last_return_ms": 46.78702793689749
+      },
+      {
+        "direct_ms": 5.476162451218859,
+        "first_return_ms": 10.528569497045652,
+        "last_return_ms": 47.296994353760226
+      }
+    ]
+  },
+  "segments": [
+    {
+      "sample": 0,
+      "seconds": 0.0,
+      "segment": "A full"
+    },
+    {
+      "sample": 48000,
+      "seconds": 1.0,
+      "segment": "B full"
+    },
+    {
+      "sample": 96000,
+      "seconds": 2.0,
+      "segment": "A returns"
+    },
+    {
+      "sample": 144000,
+      "seconds": 3.0,
+      "segment": "B returns"
+    }
+  ]
+}

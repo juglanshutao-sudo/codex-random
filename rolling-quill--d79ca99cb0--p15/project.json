@@ -8,7 +8,11 @@
   "batch_id": "20261202-d79ca99cb0",
   "title": "滚动的笔 · Rolling Quill",
   "core_mechanism": "跟随凸多边形滚动时不断切换的支点，绘出连贯且可编辑的精确笔迹。",
-  "version": "registered",
-  "status": "已登记，待验收",
-  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e"
+  "version": "V3",
+  "status": "套印版独立复验中",
+  "registry_commit": "d0028e907100e97f7d1fdf8cae7a4accfa9d091e",
+  "verified_source_commit": "624af27bb32bc08cfeb719116c96f3b8cb11091d",
+  "demo": "index.html",
+  "run": "python -m http.server 3000",
+  "preview": "evidence/v3/v3-separation-1440.png"
 }
