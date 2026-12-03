@@ -5329,6 +5329,27 @@
     "path": "cycle-wage--ad33--p04"
   },
   {
+    "title": "省道搬家",
+    "summary": "围绕胸点转省；绕缝止点合省后修顺净边，按折向展开真实省口，核验两腿重合及实尺寸输出。",
+    "category": "D",
+    "status": "独立复验通过",
+    "source": "dart-apex-studio--4e21931763--p11/project.json",
+    "source_sha256": "a2bcc75bcc1e02521452516c93307d5f6bb966ba22c12ff214e46a200cbeb805",
+    "project_id": "20261202-4e21931763-P11",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8011",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "纸样",
+      "省道转移",
+      "贝塞尔曲线",
+      "实尺寸打印"
+    ],
+    "path": "dart-apex-studio--4e21931763--p11"
+  },
+  {
     "title": "双倍收镖簿",
     "summary": "用回合起分、当前余分、剩余镖数及回合预算计算爆镖回退与适应性收镖概率",
     "category": "B",
@@ -5735,6 +5756,29 @@
       "depletion-passes"
     ],
     "path": "depletion-passes--7cefd08fc5--p04"
+  },
+  {
+    "title": "递降印契",
+    "summary": "从自然数程序提取大小变化图，按非空调用路径饱和，复合幂等自环并核对严格对角元，独立稀疏弧重放完整性",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "descent-seal--4e21931763--p16/project.json",
+    "source_sha256": "54ddfb633175f65eedc55d8e959e65df2c3a910fc46c18166d60e483e41c624a",
+    "project_id": "20261202-4e21931763-P16",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "evidence/v3.txt",
+    "run": "python3 -B seal.py check examples/relay.json",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "终止性",
+      "大小变化原理",
+      "互递归",
+      "SCT",
+      "证书",
+      "size-change termination"
+    ],
+    "path": "descent-seal--4e21931763--p16"
   },
   {
     "title": "口述影像留白排程",
@@ -6219,6 +6263,28 @@
       "punch-tape"
     ],
     "path": "drum-map-press--09cc1f--p05"
+  },
+  {
+    "title": "磁鼓的下一扇窗",
+    "summary": "磁鼓指令布局逐拍重放与精确枚举，比较已知频数最优和未知频数的最小最坏后悔",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "drum-window--4e21931763--p04/project.json",
+    "source_sha256": "c83778b9da4c7350ea91d02bcf15d6dec1281079e005ddc1d8f888d048266f0f",
+    "project_id": "20261202-4e21931763-P04",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "demo.html",
+    "run": "python drum.py examples/counterflow.json",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "磁鼓存储",
+      "指令布局",
+      "精确枚举",
+      "工作负载偏移",
+      "最小最大后悔"
+    ],
+    "path": "drum-window--4e21931763--p04"
   },
   {
     "title": "声管双探针的盲频",
@@ -7766,6 +7832,28 @@
     "path": "forward-ledger--d87c50--p02"
   },
   {
+    "title": "最后一层化石",
+    "summary": "把分层采集努力积成连续坐标，用最高次序统计量反演局部消失上界，测量错设保存率、接近零努力与窗口删失的影响。",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "fossil-last-bed--4e21931763--p01/project.json",
+    "source_sha256": "afd145cc459a65b3aa2891dd7c6d29480f0a02ba81dc60e2b02218010bfcf852",
+    "project_id": "20261202-4e21931763-P01",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "demo.html",
+    "run": "python lastbed.py data/effort.csv data/fossils.csv",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "古生物",
+      "地层",
+      "灭绝",
+      "分层采集",
+      "覆盖率"
+    ],
+    "path": "fossil-last-bed--4e21931763--p01"
+  },
+  {
     "title": "Four Corners",
     "summary": "One original movable-degree fuging score drives four-shape engraving, named electronic practice voices and an ensemble MIDI file.",
     "category": "A",
@@ -8044,6 +8132,28 @@
       "耳消去"
     ],
     "path": "frieze-atlas--7f42--p15"
+  },
+  {
+    "title": "相步失准以后",
+    "summary": "在共享相步上剖面化四帧线性拟合，对照固定正交基线及已知步长参照，测量循环误差和退化。",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "fringe-detune--4e21931763--p03/project.json",
+    "source_sha256": "40431411c060a72aa4f9f611535aa4578964eed9757ceb014c894bee3c1505eb",
+    "project_id": "20261202-4e21931763-P03",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "evidence/centers.png",
+    "run": "python experiment.py case --out /tmp/fringe-example",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "相移干涉",
+      "最小二乘",
+      "可识别性",
+      "谐波",
+      "数值实验"
+    ],
+    "path": "fringe-detune--4e21931763--p03"
   },
   {
     "title": "相位折返线 · Fringe Ledger",
@@ -9615,6 +9725,28 @@
     "path": "inkgap--e9485e--p04"
   },
   {
+    "title": "黑白转色谱",
+    "summary": "三枚纸盘用共同暗半周与六圈原创断弧组成节奏，定点取样把每环的黑白写成可正反逐格阅读的谱。",
+    "category": "A",
+    "status": "独立复验通过",
+    "source": "inkphase-discs--4e21931763--p15/project.json",
+    "source_sha256": "b38ee24b94aa60cf1f8f47e5c5f7d04d10fbc37e5ace6faa6e4f1e39c23d191e",
+    "project_id": "20261202-4e21931763-P15",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "纸上光学",
+      "原创版画",
+      "Benham 型圆盘",
+      "明暗时序",
+      "逐相位读谱"
+    ],
+    "path": "inkphase-discs--4e21931763--p15"
+  },
+  {
     "title": "Inline Vow",
     "summary": "Interpret XLIFF inline code constraints within a unit, relate paired and isolated source/target code occurrences, classify permitted edits and produce location-specific diagnostics.",
     "category": "C",
@@ -10633,6 +10765,29 @@
     "path": "landmark-detour--228c491e5f--p03"
   },
   {
+    "title": "泳池排道簿",
+    "summary": "按距离循环编组、中心向外分道、冻结同分抽签及追踪退赛修订",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "lane-draw--4e21931763--p08/project.json",
+    "source_sha256": "575afae45e41d9605481c7a46a67be965cc9fbcad2da0c436b1f0cbb96311395",
+    "project_id": "20261202-4e21931763-P08",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "demo/revision/index.html",
+    "run": "python -B lane_draw.py audit data/history/r1.json data/history/r2.json data/history/r3.json data/history/r4.json --entries data/club.csv --lots data/club-lots.json",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "游泳",
+      "预赛",
+      "分组排道",
+      "同分抽签",
+      "竞技体育",
+      "CSV"
+    ],
+    "path": "lane-draw--4e21931763--p08"
+  },
+  {
     "title": "灯下探洞 · Lantern Descent",
     "summary": "有种子的洞穴拓扑、已探信息和消耗性照明共同决定撤退时机",
     "category": "B",
@@ -10983,6 +11138,29 @@
     "source": "last-train/README.md",
     "source_sha256": "a0c5837d79af0713969489c9e2b611e43b1d4a8efcd7b53a625cb80272b31194",
     "path": "last-train"
+  },
+  {
+    "title": "末班车从书里开过",
+    "summary": "两条等距侧褶展开六张纸景，三个偏置视孔沿各自透视光路露出不同人物与远墙尾句。",
+    "category": "A",
+    "status": "独立复验通过",
+    "source": "last-train-peepshow--4e21931763--p12/project.json",
+    "source_sha256": "ef6043ad45a67f7d87a5cc717c6f40940296c775c026e37d90b441695466f427",
+    "project_id": "20261202-4e21931763-P12",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "隧道书",
+      "纸剧场",
+      "视差",
+      "剪刻",
+      "风琴折",
+      "可打印"
+    ],
+    "path": "last-train-peepshow--4e21931763--p12"
   },
   {
     "title": "闩门花园 · Latch Garden",
@@ -12569,6 +12747,27 @@
     "path": "monotone-bench--a27f--p03"
   },
   {
+    "title": "只升不降的存储页",
+    "summary": "单调位集合格上的最坏保证与期望寿命动态规划",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "monotone-page--4e21931763--p02/project.json",
+    "source_sha256": "5c00c426b621c2d80f1a35d9fdaa1b7bab5578578f986d3c8c672d565909cc83",
+    "project_id": "20261202-4e21931763-P02",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "examples/replay.json",
+    "run": "python -B wom.py compare",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "写一次存储",
+      "编码理论",
+      "动态规划",
+      "精确期望"
+    ],
+    "path": "monotone-page--4e21931763--p02"
+  },
+  {
     "title": "Morphotype",
     "summary": "双场 Gray–Scott 数值演进、确定性原创构图、可编辑局部无通量屏障与墨色映射。",
     "category": "A",
@@ -12878,6 +13077,29 @@
     "run": "python3 night_queue.py plan examples/wrap-night.json --text",
     "batch_id": "20261201-fd6c785e3e",
     "path": "night-queue--fd6--p15"
+  },
+  {
+    "title": "夜班的两台打字机",
+    "summary": "互补文字重音在同一单声道中交错，通过格长与音区距离展开两条音流，再以同拍同音署名。",
+    "category": "A",
+    "status": "成品及技术独立复验通过，真人听感待测",
+    "source": "night-shift-duet--4e21931763--p10/project.json",
+    "source_sha256": "f8db3b8b8d7d60288aada4d018cb6c8c9ed322856617a39d095fff2dced6392c",
+    "project_id": "20261202-4e21931763-P10",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "单声道",
+      "听觉分组",
+      "原创音乐",
+      "打字机",
+      "物理音色合成",
+      "事件谱"
+    ],
+    "path": "night-shift-duet--4e21931763--p10"
   },
   {
     "title": "夜班调度室 · Night Shift",
@@ -15118,6 +15340,30 @@
     "path": "pollen-sumbook--856be5--p07"
   },
   {
+    "title": "端口二重奏",
+    "summary": "可定义规则的线性交互网，按主端口活动对重接开放边界并保留闭环，多调度归约及逐步回放",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "port-duet--4e21931763--p13/project.json",
+    "source_sha256": "da80067fc525347ef93f301a61226eb8e0833a9f1430877a8d74f489ef253f4d",
+    "project_id": "20261202-4e21931763-P13",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "evidence/demo.txt",
+    "run": "python -B duet.py run examples/arithmetic.rules.json examples/join.net.json --steps",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "交互网",
+      "图重写",
+      "interaction nets",
+      "线性端口",
+      "调度",
+      "Peano",
+      "交换方块证书"
+    ],
+    "path": "port-duet--4e21931763--p13"
+  },
+  {
     "title": "Port of Masks",
     "summary": "Blind alternating illustration with deliberately restricted seam visibility, anchor continuity, local handoff and a curated original mask performance/edition.",
     "category": "A",
@@ -15392,6 +15638,29 @@
     "run": "python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out press-report",
     "batch_id": "20261202-55ca865826",
     "path": "press-witness--55ca86--p08"
+  },
+  {
+    "title": "气密试验归算台",
+    "summary": "对多点鼓风门建筑有符号压差扣基线，在对数域拟合包络风量幂律，并重算逐点残差、剔除影响和同条件改造前后差。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "pressure-fit--4e21931763--p07/project.json",
+    "source_sha256": "a4934d652188328744644b0730e59c7441446004e4e7f681664fbf058b103e20",
+    "project_id": "20261202-4e21931763-P07",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "demo.html",
+    "run": "node cli.js import data/dtu-meta.json data/dtu-readings.csv /tmp/p07-dtu",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "建筑气密性",
+      "鼓风门",
+      "幂律拟合",
+      "基线修正",
+      "漏风量",
+      "ACH50"
+    ],
+    "path": "pressure-fit--4e21931763--p07"
   },
   {
     "title": "素数证词 · Prime Affidavit",
@@ -21627,6 +21896,29 @@
     "path": "shelf-return--fd6--p08"
   },
   {
+    "title": "退潮换壳局",
+    "summary": "有限调位下在两池传递带身份的空壳，前一只蟹释放的旧壳决定下一只蟹是否搬家。",
+    "category": "B",
+    "status": "独立复验通过",
+    "source": "shell-after-tide--4e21931763--p09/project.json",
+    "source_sha256": "350f07364a5d0da2d1c535e4ce48e7f8323b4b4b5be52560a9b5f6b5cea2e23e",
+    "project_id": "20261202-4e21931763-P09",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "index.html",
+    "run": "python -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "离线网页游戏",
+      "寄居蟹",
+      "换壳链",
+      "回合制策略",
+      "穷举棋谱",
+      "策略分支复盘"
+    ],
+    "path": "shell-after-tide--4e21931763--p09"
+  },
+  {
     "title": "合器 · The Sherd Room",
     "summary": "一间可以带走的陶器修复室。先看完整器形，再把散落的陶片放回修复台。鹿角的一笔黑彩、莲瓣的一道刻线、鱼身的一排细鳞，都是寻找相邻断口的线索。",
     "category": "历史",
@@ -25413,6 +25705,29 @@
     "path": "triangle-curfew--bd335369--p12"
   },
   {
+    "title": "三角通行税",
+    "summary": "提案方选内点提出两色，答方定色；一次性封印可独断。每个新完成的三色单位面归本手提案方。",
+    "category": "B",
+    "status": "独立复验通过",
+    "source": "triangle-toll--4e21931763--p14/project.json",
+    "source_sha256": "ad77152171421d9477743fe7e861d3f2391df3bf0567ef2a8cfbddf4c37f2880",
+    "project_id": "20261202-4e21931763-P14",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "index.html",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "Sperner",
+      "斯佩纳",
+      "双人桌游",
+      "博弈树",
+      "封印",
+      "三角网格"
+    ],
+    "path": "triangle-toll--4e21931763--p14"
+  },
+  {
     "title": "三杯盲评",
     "summary": "六种次序平衡与盲码配盘分离主持及答题记录并用精确二项尾检验",
     "category": "C",
@@ -26345,6 +26660,28 @@
     "path": "vtt-spritesheet--fen--p07"
   },
   {
+    "title": "一条断面的流量",
+    "summary": "逐垂线中断面归算、可打印站号流量图、配对版本的相邻分区与有符号流量差归因",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "wading-section--4e21931763--p05/project.json",
+    "source_sha256": "601b2620d518bf5a9d156ff20bde3f3c964a927b2c74b99a330e5148300eed85",
+    "project_id": "20261202-4e21931763-P05",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "evidence/deer-creek/section.svg",
+    "run": "python -B section.py examples/deer-creek/section.json examples/deer-creek/observations.csv --out audit",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "水文",
+      "断面测流",
+      "中断面法",
+      "CLI",
+      "USGS"
+    ],
+    "path": "wading-section--4e21931763--p05"
+  },
+  {
     "title": "候间长度 · waiting-room-length",
     "summary": "普通与长度偏倚间隔抽样对照解析剩余寿命",
     "category": "F",
@@ -26394,6 +26731,30 @@
     "run": "python3 -B experiment.py --out reproduced",
     "batch_id": "20261202-bcb7c28963",
     "path": "wall-inverse--bcb7c28963--p03"
+  },
+  {
+    "title": "后台换装工作单",
+    "summary": "按时钟回放演员穿脱和衣物流转，再将能走到的任务接成路径，用二分图匹配求最少服装工和同等大小的冲突凭证。",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "wardrobe-track--4e21931763--p06/project.json",
+    "source_sha256": "748bd9dd0c597e8b7d7bc5283a88b336721c7d0d5925ac73c759509f617cb26b",
+    "project_id": "20261202-4e21931763-P06",
+    "version": "V3",
+    "review": "RELEASE.md",
+    "demo": "demo/closed-amendments.html",
+    "run": "python -B wardrobe.py reopen demo/closed-handoff.json",
+    "batch_id": "20261202-4e21931763",
+    "keywords": [
+      "剧场",
+      "服装连续性",
+      "快速换装",
+      "路径覆盖",
+      "工作单",
+      "交班修订",
+      "优先级"
+    ],
+    "path": "wardrobe-track--4e21931763--p06"
   },
   {
     "title": "Warp Letter · 名字织谱",

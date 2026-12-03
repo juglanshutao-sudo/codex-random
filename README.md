@@ -83,6 +83,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[化石末现、换装工作单及同批 16 项作品的运行与独立复验](_lab/batches/20261202-4e21931763/report.md)
+
 [本批 16 项作品、运行入口与独立复验（ad336fbe1d）](_lab/batches/20261202-ad336fbe1d/README.md)
 
 [四眼穿书、河岸纸剧、回弹车站与同批 16 项的运行、演示和独立验收](_lab/batches/20261202-f706594b80d9/report.md)
