@@ -107,6 +107,69 @@
     }
     return scene;
   }
-  const api={blank,lighthouse};
+  function moonpass(){
+    const scene=blank();scene.title='一苇渡月';scene.sequence=[-34,0,34];
+    function sample(layer,curve,steps,weight=1){
+      for(let j=0;j<=steps;j++){
+        const [x,y]=curve(j/steps);
+        scene.layers[layer].points.push([+x.toFixed(2),+y.toFixed(2),weight]);
+      }
+    }
+    function stroke(layer,pts,step,weight){
+      for(let i=1;i<pts.length;i++){
+        const [x,y]=pts[i-1],[u,v]=pts[i];
+        sample(layer,t=>[x+(u-x)*t,y+(v-y)*t],Math.ceil(Math.hypot(u-x,v-y)/step),weight);
+      }
+    }
+    function curve(layer,fn,steps,weight){sample(layer,fn,steps,weight);}
+    // At zero phase the moon centre, mast and the centre of the near reflection share x = 500.
+    const X=500,Y=175,R=87;
+    curve(0,t=>[X+R*Math.cos(t*Math.PI*2),Y+R*Math.sin(t*Math.PI*2)],181,1.30);
+    for(let k=-15;k<=15;k++){
+      const dy=k*5.2,w=Math.sqrt(R*R-dy*dy);
+      const right=w*(.11+.22*Math.cos(k*.19));
+      stroke(0,[[X-w+1,Y+dy],[X+right,Y+dy]],4.5,.75);
+    }
+    for(let row=0;row<3;row++){
+      curve(0,t=>[49+t*898,343+row*12-25*Math.sin(2.9*t+.6)**2-24*Math.sin(7.5*t+row*.25)**4],198,.66-row*.08);
+    }
+    for(let k=0;k<66;k++){
+      const x=52+(k*157%895),y=43+(k*67%196);
+      if(Math.hypot(x-X,y-Y)>R+6)scene.layers[0].points.push([x,y,.62+(k%5)*.12]);
+    }
+    // The lateen sail's stitched ribs grow shorter toward the bow.
+    stroke(1,[[500,153],[500,372]],2.8,1.36);
+    stroke(1,[[503,170],[617,347],[506,333],[503,170]],2.4,1.35);
+    for(let k=1;k<=19;k++){
+      const t=k/20;
+      const left=[503+3*t,170+163*t],right=[503+114*t,170+177*t];
+      const bend=8*t;
+      curve(1,s=>[left[0]+(right[0]-left[0])*s,left[1]+(right[1]-left[1])*s+bend*Math.sin(s*Math.PI)],
+        Math.max(2,Math.round(t*27)),.77+(k%3)*.11);
+    }
+    stroke(1,[[495,202],[424,337],[493,326],[495,202]],3,1.02);
+    for(let k=1;k<13;k++){
+      const t=k/13;
+      stroke(1,[[495-2*t,202+124*t],[495-71*t,202+135*t]],4,.70);
+    }
+    stroke(1,[[404,356],[475,370],[608,363],[648,348],[623,379],[568,392],[455,391],[421,380],[404,356]],2.7,1.38);
+    for(let k=1;k<=5;k++)
+      curve(1,t=>[421+208*t,359+6*k+8*Math.sin(t*Math.PI)-9*t],56,.68+k*.055);
+    // Broken waterlines leave a breathing space around the central moon path.
+    for(let row=0;row<22;row++){
+      const y=400+row*6.3,w=16+row*2.15;
+      for(let j=-2;j<=2;j++){
+        const a=X+j*w*.38+Math.sin(row*1.4+j)*3;
+        stroke(2,[[a,y],[a+w*.32,y+.8*Math.sin(row)]],3,.85+(2-Math.abs(j))*.12);
+      }
+      for(let j=0;j<8;j++){
+        const a=48+((j*127+row*43)%880),len=12+(j*17+row*13)%35;
+        if(Math.abs(a-X)<w+32)continue;
+        curve(2,t=>[a+t*len,y+1.7*Math.sin(t*3+j)],Math.ceil(len/4),.51+(j%3)*.1);
+      }
+    }
+    return scene;
+  }
+  const api={blank,lighthouse,moonpass};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.Scenes=api;
 })(globalThis);

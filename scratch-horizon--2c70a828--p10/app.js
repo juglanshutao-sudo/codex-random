@@ -25,7 +25,8 @@ function remember(before){
 function draw(){renderer.draw(scene,cursor);}
 function refresh(invalidate=true){
   if(invalidate)renderer.cacheValid=false;
-  $('title').textContent=scene.title;$('total').textContent=count().toLocaleString('en-US');
+  $('title').textContent=scene.title;
+  $('guide').textContent=scene.title==='一苇渡月'?'在 0° 对齐月心、桅杆与倒影，再扫光看它们分离。':'左右拖动刻片，观察三层光景的视差。';$('total').textContent=count().toLocaleString('en-US');
   $('layers').replaceChildren(...scene.layers.map((l,i)=>{
     const b=document.createElement('button');b.className='layer';b.dataset.layer=i;
     b.setAttribute('aria-pressed',String(i===selected));
@@ -165,6 +166,40 @@ $('file').onchange=async e=>{
   try{if(f.size>2000000)throw Error('文件超过 2 MB');const loaded=Optics.validate(JSON.parse(await f.text()));update(()=>{scene=loaded;cursor=null;});say('已载入作品与重演序列。');}
   catch(err){say('打开失败：'+(err instanceof SyntaxError?'文件不是有效 JSON':err.message)+'。原作品已保留。');}
   e.target.value='';
+};
+let currentProof=null;
+$('proofOpen').onclick=()=>{
+  stop();
+  currentProof=makeProof(scene);
+  $('proofTitle').textContent=scene.title;
+  $('proofFrames').replaceChildren(...currentProof.frames.map((frame,i)=>{
+    const figure=document.createElement('figure'),caption=document.createElement('figcaption');
+    caption.textContent=['起点','中间','终点'][i]+'   '+phaseText(currentProof.angles[i]);
+    frame.setAttribute('aria-label',scene.title+'，'+caption.textContent);
+    figure.append(frame,caption);return figure;
+  }));
+  $('proofRows').replaceChildren(...currentProof.distances.map((dx,i)=>{
+    const row=document.createElement('tr');
+    [layerNames[i],scene.layers[i].radius+' u',travelText(dx)+' u',travelText(dx/4)+' mm'].forEach((v,j)=>{
+      const cell=document.createElement(j?'td':'th');
+      if(!j)cell.scope='row';cell.textContent=v;row.append(cell);
+    });
+    return row;
+  }));
+  $('proofDialog').showModal();$('proofDialog').scrollTop=0;
+};
+$('proofClose').onclick=()=>$('proofDialog').close();
+$('proofDialog').onclose=()=>{currentProof=null;};
+$('proofPNG').onclick=()=>{
+  if(!currentProof)return;
+  proofSheet(scene,currentProof).toBlob(blob=>{
+    if(blob)download(blob,'scratch-horizon-phases.png');
+    say(blob?'已导出三相光位样张。':'三相样张导出失败。');
+  },'image/png');
+};
+$('proofCoupon').onclick=()=>{
+  download(new Blob([couponSVG(scene.layers)],{type:'image/svg+xml'}),'scratch-horizon-coupon.svg');
+  say('已导出试刻标定片。');
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 refresh();

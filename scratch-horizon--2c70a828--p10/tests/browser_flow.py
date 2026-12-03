@@ -1,4 +1,4 @@
-"""Run the UI with Chromium. Supply --record to write screenshots and example exports."""
+"""Run the UI with Chromium. Supply --record DIRECTORY to capture a fresh run without replacing versioned evidence."""
 import argparse
 import hashlib
 import functools
@@ -13,8 +13,10 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--record', action='store_true')
+parser.add_argument('--record', type=Path, metavar='DIRECTORY')
 args = parser.parse_args()
+if args.record:
+    args.record.mkdir(parents=True,exist_ok=True)
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -50,9 +52,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler,direct
     page.locator('#layers .layer').first.wait_for()
     page.evaluate('document.fonts.ready')
     if args.record:
-        page.screenshot(path=ROOT/'evidence/v1-desktop.png',full_page=True)
-        export(page,'#saveBtn',ROOT/'examples/lighthouse.json')
-        export(page,'#png',ROOT/'examples/lighthouse.png')
+        page.screenshot(path=args.record/'desktop.png',full_page=True)
+        export(page,'#saveBtn',args.record/'lighthouse.json')
+        export(page,'#png',args.record/'lighthouse.png')
     export(page,'#saveBtn',tmp/'before.json')
     initial=json.loads((tmp/'before.json').read_text())
     board=page.locator('#canvas')
@@ -124,7 +126,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler,direct
     mobile.evaluate('document.fonts.ready')
     assert mobile.evaluate('document.documentElement.scrollWidth')==390
     if args.record:
-        mobile.screenshot(path=ROOT/'evidence/v1-mobile.png',full_page=True)
+        mobile.screenshot(path=args.record/'mobile.png',full_page=True)
     mobile.locator('[data-tool="draw"]').tap()
     mobile.locator('[data-layer="0"]').tap()
     mobile.locator('#canvas').tap(position={'x':90,'y':90})
@@ -137,6 +139,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler,direct
             'mobile_tap_count':len(document(mobile)['layers'][0]['points']),
             'error_import_recovered':True,'page_errors':errors}
     if args.record:
-        (ROOT/'evidence/v1-browser.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        (args.record/'browser.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))
     browser.close()
