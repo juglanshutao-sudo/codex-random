@@ -52,4 +52,4 @@ python -B evidence/check_v3_cases.py
 
 ## 交付与复验
 
-[V3 初评](docs/review.md) · [V3 独立复验](docs/retest.md) · [V4 裁后认向与量测](docs/orientation-v4.md)
+[V3 初评](docs/review.md) · [V3 独立复验](docs/retest.md) · [V4 裁后认向与量测](docs/orientation-v4.md) · [V4 独立终审与 B05 盲验](docs/v4-review/p10-final.md)

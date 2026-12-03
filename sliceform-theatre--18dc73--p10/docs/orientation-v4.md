@@ -27,3 +27,11 @@ python -B evidence/check_v3_cases.py
 ```
 
 [七套 PDF 回归输出](../evidence/v4-orientation.txt) · [96 组参数对照](../evidence/v4-layout-compat.txt) · [V3 独立复验](retest.md)
+
+## W3-SLICE 复核回执
+
+原盲读用的四页山脊 PDF 与候选 `c3ad8789` 随附文件逐字节一致。原终审者沿用先看印版再看源码的辨向记录，并在本轮重新读取默认山脊、1.15 高度山脊及窄鱼的输出。默认山脊 B05 的印字面朝右、近端箭头朝观者、槽口向下。默认版 A02/B05 正向槽根余量为 0.081 mm，反向重叠 13.797 mm。[独立终审](v4-review/p10-final.md)
+
+批次执行者分别从 V3 基线 `dc7b5d3a` 和产品候选 `c3ad8789` 的 Git 对象导出项目，用同一组参数调用每版自己的 `build` 和 `write_sheets`。三种形体分别组合四种宽度（55、80、112、136 mm）、四种节距（6、9、12、16 mm）和两种高度系数（0.75、1.2），纸厚、总间隙及槽根余隙分别固定为 0.38、0.16、0.08 mm。两版的 96 行结果，包括拒绝原因，与原存档逐字节一致，均为 45 组接受、51 组拒绝。三份记录的 SHA-256 同为 `9a79ebe4df8595c81adcb5bdee36ec137e03ed854de2e31f0f87265e5d7ee66f`。[逐项实跑输出](../evidence/w3-slice-96.txt)
+
+在配套文档提交 `3fd79850` 的干净导出中重跑 `verify.py` 及 `evidence/` 下的 `check_v3_cases.py`、`check_pdf.py`、`check_layout.py`、`check_orientation.py`，五条命令均以 0 退出。七套 PDF 的方向检查输出与上次记录逐字节一致。实体裁切、装配及摩擦表现仍待实测。
