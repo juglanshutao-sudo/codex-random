@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P09",
+  "slot": "P09",
+  "owner": "/root/p09",
+  "title": "词尾质询",
+  "category": "B",
+  "project_path": "ghost-deposition--cc15d0bdd0--p09",
+  "purpose": "两名玩家或一人对电脑在词前缀上虚张声势并质询",
+  "main_user_action": "逐字扩展或挑战，给出辩词、轮输赢和整场复盘",
+  "core_mechanism": "有限词库前缀允许虚构，挑战时以私下拟词作证，终词与无证分开结算",
+  "distinct_from_related_projects": "lexicon-restarts压缩词典；本作以质询和举证承担博弈后果",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P09/",
+  "run": "python3 -B play.py",
+  "demo": "evidence/match.json"
+}
