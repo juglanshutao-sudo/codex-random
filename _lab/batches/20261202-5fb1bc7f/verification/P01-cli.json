@@ -1,0 +1,14 @@
+{
+  "project": "P01",
+  "tested_commit": "da7fa96433d707cdf5a793b7d5309c0334a7e4b5",
+  "command": [
+    "python",
+    "cli.py",
+    "solve",
+    "examples/rectangle.json",
+    "--out",
+    "demo"
+  ],
+  "exit": 0,
+  "stdout": "J = 4573.6335 mm⁴\n转角 = 0.0084094054 rad\n已写入 demo\n"
+}

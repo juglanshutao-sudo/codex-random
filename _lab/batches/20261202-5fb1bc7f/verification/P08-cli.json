@@ -1,0 +1,10 @@
+{
+  "project": "P08",
+  "tested_commit": "9356affb79a982f7722700d6187e58ecbe5e75ce",
+  "command": [
+    "sh",
+    "demo.sh"
+  ],
+  "exit": 0,
+  "stdout": "1. 公开样例两种几何表达\nBoundary Twins  |  rp1810-02.geometry.gbxml  |  2 个空间 · 13 个表面\n声明无效 2  双侧一致 1  单侧一致 8  遮阳面 2\nSurface\t结果\t声明房间\t几何房间\naim0194\t双侧一致\taim0030,aim0090\taim0030,aim0090\n  面积 9.290303999999997 m²   标记 —\n  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²\n  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²\n  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²\n2. 注入一处错邻、一处漏邻，导出复核清单\nBoundary Twins  |  fault.gbxml  |  2 个空间 · 13 个表面\n声明无效 2  单侧一致 7  漏邻 1  遮阳面 2  错邻 1\nSurface\t结果\t声明房间\t几何房间\naim0138\t错邻\taim0090\taim0030\naim0182\t声明无效\taim0030,aim0030\taim0030\naim0194\t漏邻\taim0030\taim0030,aim0090\naim0250\t声明无效\taim0090,aim0090\taim0090\n3. 从 JSON 重开虚拟分隔面的诊断\nBoundary Twins  |  fault.gbxml  |  2 个空间 · 13 个表面\n声明无效 2  单侧一致 7  漏邻 1  遮阳面 2  错邻 1\nSurface\t结果\t声明房间\t几何房间\naim0194\t漏邻\taim0030\taim0030,aim0090\n  面积 9.290303999999997 m²   标记 undeclared_geometry\n  aim0030  室内方向 -  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²\n  aim0090  室内方向 +  采用 SpaceBoundary  覆盖 9.290304 m²  残余 0.000000 m²  热边界 9.290304 m²  壳面 7.803861 m²\n  双侧共同覆盖 9.290304 m²  双侧残余 0.000000 m²\n已回读 CSV，15 行。请比较 aim0138 与 aim0194 的 declared、geometry_rooms。\n报告目录 /tmp/boundary-twins-demo-6J5TOW\n"
+}

@@ -1,0 +1,10 @@
+{
+  "project": "P07",
+  "tested_commit": "e37418e14a90a03c568e4a642c36aa50f06a3812",
+  "command": [
+    "sh",
+    "reproduce.sh"
+  ],
+  "exit": 0,
+  "stdout": "Python 3.12.14\n3 次测流 · {'OK': 3}\n逐项复算一致 · 3 次测流 · {'OK': 3}\n3 次测流 · {'OK': 3}\n逐项复算一致 · 3 次测流 · {'OK': 3}\n逐项复算一致 · 1 次测流 · {'OK': 1}\n逐项复算一致 · 6 次测流 · {'OK': 3, 'CORRECTION_OUT_OF_RANGE': 1, 'STATION_MISMATCH': 1, 'NO_PERIOD': 1}\n已导出 3 行 → /tmp/tmp.An5P5YunCr/ledger.csv\ntest_base_and_exsa_role_validation (test_review.ReviewCases.test_base_and_exsa_role_validation) ... ok\ntest_cannot_swap_files_or_cross_station (test_review.ReviewCases.test_cannot_swap_files_or_cross_station) ... ok\ntest_date_boundary_and_residual_sign_by_hand (test_review.ReviewCases.test_date_boundary_and_residual_sign_by_hand) ... ok\ntest_hydraulic_shift_interpolates_at_gage_height (test_review.ReviewCases.test_hydraulic_shift_interpolates_at_gage_height) ... ok\ntest_mismatched_version_and_corrupted_correction (test_review.ReviewCases.test_mismatched_version_and_corrupted_correction) ... ok\ntest_no_extrapolation_after_applying_shifts (test_review.ReviewCases.test_no_extrapolation_after_applying_shifts) ... ok\ntest_output_reopen_tamper_detection_and_failed_write (test_review.ReviewCases.test_output_reopen_tamper_detection_and_failed_write) ... ok\ntest_per_measurement_reasons_do_not_abort_batch (test_review.ReviewCases.test_per_measurement_reasons_do_not_abort_batch) ... ok\ntest_real_raw_water_level_and_hydraulic_shifts (test_review.ReviewCases.test_real_raw_water_level_and_hydraulic_shifts) ... ok\ntest_real_visits_have_independent_published_answers (test_review.ReviewCases.test_real_visits_have_independent_published_answers) ... ok\ntest_reextract_public_measurements (test_review.ReviewCases.test_reextract_public_measurements) ... ok\ntest_refuses_missing_or_unsorted_points (test_review.ReviewCases.test_refuses_missing_or_unsorted_points) ... ok\ntest_rejects_ambiguous_or_reversed_windows (test_review.ReviewCases.test_rejects_ambiguous_or_reversed_windows) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.370s\n\nOK\n"
+}
