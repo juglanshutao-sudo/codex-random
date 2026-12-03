@@ -1,0 +1,4870 @@
+{
+  "checks": [
+    "sparse costs",
+    "sparse executed costs",
+    "sparse reference",
+    "sparse forward",
+    "sparse forecast",
+    "sparse cuts",
+    "empty cuts",
+    "non-array cuts",
+    "invalid allocation"
+  ],
+  "checkedAllocations": 312,
+  "shortBudgetQueries": 99,
+  "shortPlans": 9216,
+  "terminalOracle": {
+    "partitions": 39711,
+    "min": 144,
+    "ties": 35,
+    "terminalPolicies": {
+      "even": {
+        "starts": [
+          0,
+          16,
+          32,
+          48
+        ],
+        "terms": 144,
+        "terminalStageCalls": 0
+      },
+      "quantile": {
+        "starts": [
+          0,
+          48,
+          62,
+          63
+        ],
+        "terms": 328,
+        "terminalStageCalls": 0
+      },
+      "optimal": {
+        "starts": [
+          0,
+          13,
+          30,
+          47
+        ],
+        "terms": 144,
+        "terminalStageCalls": 0
+      }
+    }
+  },
+  "budgets": [
+    {
+      "profile": "cluster",
+      "shift": 0,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 3933,
+          "observed": 3933,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            32
+          ],
+          "expected": 1472,
+          "observed": 1472,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            23,
+            32
+          ],
+          "expected": 1640,
+          "observed": 1640,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 0,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 2424,
+          "observed": 2424,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            32
+          ],
+          "expected": 812,
+          "observed": 812,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            23,
+            32
+          ],
+          "expected": 643,
+          "observed": 643,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            21,
+            26,
+            32
+          ],
+          "expected": 696,
+          "observed": 696,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            20,
+            26,
+            32,
+            48
+          ],
+          "expected": 1000,
+          "observed": 1000,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 0,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 1770,
+          "observed": 1770,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            32
+          ],
+          "expected": 597,
+          "observed": 597,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            22,
+            32
+          ],
+          "expected": 450,
+          "observed": 450,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            21,
+            26,
+            32
+          ],
+          "expected": 416,
+          "observed": 416,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            20,
+            25,
+            32,
+            48
+          ],
+          "expected": 429,
+          "observed": 429,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            19,
+            22,
+            27,
+            32,
+            47
+          ],
+          "expected": 472,
+          "observed": 472,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            18,
+            21,
+            24,
+            28,
+            32,
+            48
+          ],
+          "expected": 696,
+          "observed": 696,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 0,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 1188,
+          "observed": 1188,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            32
+          ],
+          "expected": 428,
+          "observed": 428,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            22,
+            32
+          ],
+          "expected": 325,
+          "observed": 325,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            23,
+            32,
+            47
+          ],
+          "expected": 304,
+          "observed": 304,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            17,
+            24,
+            32,
+            47
+          ],
+          "expected": 283,
+          "observed": 283,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            17,
+            18,
+            25,
+            32,
+            45
+          ],
+          "expected": 276,
+          "observed": 276,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            17,
+            20,
+            26,
+            32,
+            42,
+            53
+          ],
+          "expected": 269,
+          "observed": 269,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            8,
+            17,
+            22,
+            27,
+            32,
+            41,
+            51
+          ],
+          "expected": 265,
+          "observed": 265,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            17,
+            20,
+            24,
+            28,
+            32,
+            42,
+            52
+          ],
+          "expected": 265,
+          "observed": 265,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            8,
+            17,
+            20,
+            23,
+            26,
+            29,
+            32,
+            42,
+            53
+          ],
+          "expected": 281,
+          "observed": 281,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            18,
+            20,
+            22,
+            24,
+            26,
+            29,
+            32,
+            42,
+            53
+          ],
+          "expected": 402,
+          "observed": 402,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        8,
+        9
+      ],
+      "observed": [
+        8,
+        9
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 8,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 3288,
+          "observed": 3933,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            40
+          ],
+          "expected": 1504,
+          "observed": 2464,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            31,
+            40
+          ],
+          "expected": 1632,
+          "observed": 2472,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 8,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 2034,
+          "observed": 2424,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            40
+          ],
+          "expected": 828,
+          "observed": 1308,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            31,
+            40
+          ],
+          "expected": 640,
+          "observed": 925,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            29,
+            34,
+            40
+          ],
+          "expected": 684,
+          "observed": 1074,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            14,
+            29,
+            34,
+            40
+          ],
+          "expected": 1022,
+          "observed": 1802,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 8,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 1500,
+          "observed": 1770,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            40
+          ],
+          "expected": 608,
+          "observed": 923,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            30,
+            40
+          ],
+          "expected": 447,
+          "observed": 597,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            29,
+            34,
+            40
+          ],
+          "expected": 410,
+          "observed": 605,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            28,
+            32,
+            36,
+            40
+          ],
+          "expected": 424,
+          "observed": 679,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            13,
+            27,
+            30,
+            35,
+            40
+          ],
+          "expected": 489,
+          "observed": 789,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            14,
+            28,
+            32,
+            36,
+            40,
+            52
+          ],
+          "expected": 692,
+          "observed": 1412,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 8,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 1023,
+          "observed": 1188,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            40
+          ],
+          "expected": 435,
+          "observed": 615,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            30,
+            40
+          ],
+          "expected": 323,
+          "observed": 398,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            25,
+            31,
+            40
+          ],
+          "expected": 301,
+          "observed": 316,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            10,
+            25,
+            32,
+            40
+          ],
+          "expected": 290,
+          "observed": 320,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            13,
+            26,
+            33,
+            40,
+            51
+          ],
+          "expected": 275,
+          "observed": 350,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            11,
+            25,
+            28,
+            34,
+            40,
+            51
+          ],
+          "expected": 267,
+          "observed": 342,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            12,
+            25,
+            26,
+            30,
+            35,
+            40,
+            51
+          ],
+          "expected": 263,
+          "observed": 353,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            15,
+            25,
+            28,
+            32,
+            36,
+            40,
+            51
+          ],
+          "expected": 267,
+          "observed": 402,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            7,
+            16,
+            25,
+            28,
+            31,
+            34,
+            37,
+            40,
+            51
+          ],
+          "expected": 284,
+          "observed": 509,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            17,
+            26,
+            28,
+            30,
+            32,
+            34,
+            37,
+            40,
+            52
+          ],
+          "expected": 407,
+          "observed": 827,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        8
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 16,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 2658,
+          "observed": 3933,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            47
+          ],
+          "expected": 1584,
+          "observed": 3384,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            39,
+            48
+          ],
+          "expected": 1752,
+          "observed": 4377,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 16,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 1659,
+          "observed": 2424,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            47
+          ],
+          "expected": 868,
+          "observed": 1768,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            39,
+            48
+          ],
+          "expected": 680,
+          "observed": 1565,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            35,
+            41,
+            48
+          ],
+          "expected": 736,
+          "observed": 1711,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            18,
+            37,
+            42,
+            48
+          ],
+          "expected": 994,
+          "observed": 2899,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 16,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 1230,
+          "observed": 1770,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            45
+          ],
+          "expected": 625,
+          "observed": 1150,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            38,
+            48
+          ],
+          "expected": 469,
+          "observed": 949,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            37,
+            42,
+            48
+          ],
+          "expected": 436,
+          "observed": 1066,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            17,
+            36,
+            41,
+            48
+          ],
+          "expected": 428,
+          "observed": 1073,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            17,
+            35,
+            38,
+            43,
+            48
+          ],
+          "expected": 471,
+          "observed": 1416,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            17,
+            35,
+            38,
+            41,
+            44,
+            48
+          ],
+          "expected": 694,
+          "observed": 2674,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        5
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "cluster",
+      "shift": 16,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 828,
+          "observed": 1188,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            43
+          ],
+          "expected": 440,
+          "observed": 710,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            38,
+            48
+          ],
+          "expected": 335,
+          "observed": 590,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            17,
+            39,
+            48
+          ],
+          "expected": 303,
+          "observed": 588,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            15,
+            33,
+            40,
+            48
+          ],
+          "expected": 283,
+          "observed": 493,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            14,
+            33,
+            34,
+            41,
+            48
+          ],
+          "expected": 276,
+          "observed": 546,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            11,
+            22,
+            33,
+            36,
+            42,
+            48
+          ],
+          "expected": 267,
+          "observed": 387,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            9,
+            20,
+            33,
+            34,
+            38,
+            43,
+            48
+          ],
+          "expected": 266,
+          "observed": 506,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            10,
+            20,
+            33,
+            36,
+            40,
+            44,
+            48,
+            55
+          ],
+          "expected": 266,
+          "observed": 596,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            11,
+            22,
+            33,
+            36,
+            39,
+            42,
+            45,
+            48,
+            55
+          ],
+          "expected": 282,
+          "observed": 717,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            16,
+            25,
+            34,
+            36,
+            39,
+            42,
+            45,
+            48,
+            56
+          ],
+          "expected": 407,
+          "observed": 1262,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        8,
+        9
+      ],
+      "observed": [
+        7
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 0,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 1953,
+          "observed": 1953,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            30
+          ],
+          "expected": 1309,
+          "observed": 1309,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            21,
+            39
+          ],
+          "expected": 1548,
+          "observed": 1548,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 0,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 1194,
+          "observed": 1194,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            30
+          ],
+          "expected": 693,
+          "observed": 693,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            21,
+            39
+          ],
+          "expected": 557,
+          "observed": 557,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            12,
+            30,
+            48
+          ],
+          "expected": 547,
+          "observed": 547,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            48
+          ],
+          "expected": 786,
+          "observed": 786,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 0,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 870,
+          "observed": 870,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            30
+          ],
+          "expected": 493,
+          "observed": 493,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            21,
+            39
+          ],
+          "expected": 368,
+          "observed": 368,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            12,
+            30,
+            48
+          ],
+          "expected": 312,
+          "observed": 312,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            48
+          ],
+          "expected": 293,
+          "observed": 293,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            39,
+            48
+          ],
+          "expected": 315,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            39,
+            48,
+            57
+          ],
+          "expected": 402,
+          "observed": 402,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        5
+      ],
+      "observed": [
+        5
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 0,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 588,
+          "observed": 588,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            30
+          ],
+          "expected": 309,
+          "observed": 309,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            21,
+            39
+          ],
+          "expected": 208,
+          "observed": 208,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            12,
+            30,
+            48
+          ],
+          "expected": 195,
+          "observed": 195,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            48
+          ],
+          "expected": 162,
+          "observed": 162,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            39,
+            48
+          ],
+          "expected": 143,
+          "observed": 143,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            12,
+            21,
+            30,
+            39,
+            48,
+            57
+          ],
+          "expected": 110,
+          "observed": 110,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            3,
+            12,
+            21,
+            30,
+            39,
+            48,
+            57
+          ],
+          "expected": 82,
+          "observed": 82,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            3,
+            7,
+            12,
+            21,
+            30,
+            39,
+            48,
+            57
+          ],
+          "expected": 94,
+          "observed": 94,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            3,
+            7,
+            12,
+            16,
+            21,
+            30,
+            39,
+            48,
+            57
+          ],
+          "expected": 114,
+          "observed": 114,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            3,
+            7,
+            12,
+            16,
+            21,
+            25,
+            30,
+            39,
+            48,
+            57
+          ],
+          "expected": 180,
+          "observed": 180,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        8
+      ],
+      "observed": [
+        8
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 8,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 1953,
+          "observed": 1953,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            29
+          ],
+          "expected": 1326,
+          "observed": 1536,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            20,
+            38
+          ],
+          "expected": 1598,
+          "observed": 2138,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 8,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 1209,
+          "observed": 1194,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            29
+          ],
+          "expected": 709,
+          "observed": 814,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            20,
+            38
+          ],
+          "expected": 574,
+          "observed": 784,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            11,
+            29,
+            47
+          ],
+          "expected": 549,
+          "observed": 894,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            47
+          ],
+          "expected": 821,
+          "observed": 1496,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 8,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 885,
+          "observed": 870,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            29
+          ],
+          "expected": 494,
+          "observed": 584,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            20,
+            38
+          ],
+          "expected": 369,
+          "observed": 504,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            11,
+            29,
+            47
+          ],
+          "expected": 313,
+          "observed": 478,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            47
+          ],
+          "expected": 310,
+          "observed": 565,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            38,
+            47
+          ],
+          "expected": 317,
+          "observed": 662,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            38,
+            47,
+            56
+          ],
+          "expected": 413,
+          "observed": 1088,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        5
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 8,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 588,
+          "observed": 588,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            29
+          ],
+          "expected": 310,
+          "observed": 370,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            20,
+            38
+          ],
+          "expected": 223,
+          "observed": 283,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            11,
+            29,
+            47
+          ],
+          "expected": 195,
+          "observed": 270,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            47
+          ],
+          "expected": 178,
+          "observed": 313,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            38,
+            47
+          ],
+          "expected": 144,
+          "observed": 309,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            11,
+            20,
+            29,
+            38,
+            47,
+            56
+          ],
+          "expected": 109,
+          "observed": 289,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            1,
+            11,
+            20,
+            29,
+            38,
+            47,
+            56
+          ],
+          "expected": 85,
+          "observed": 295,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            1,
+            5,
+            11,
+            20,
+            29,
+            38,
+            47,
+            56
+          ],
+          "expected": 97,
+          "observed": 382,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            1,
+            6,
+            11,
+            15,
+            20,
+            29,
+            38,
+            47,
+            56
+          ],
+          "expected": 118,
+          "observed": 478,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            1,
+            6,
+            11,
+            15,
+            20,
+            24,
+            29,
+            38,
+            47,
+            56
+          ],
+          "expected": 188,
+          "observed": 788,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        8
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 16,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 1653,
+          "observed": 1953,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            37
+          ],
+          "expected": 1154,
+          "observed": 1529,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            19,
+            37
+          ],
+          "expected": 1365,
+          "observed": 2085,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 16,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 1029,
+          "observed": 1194,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            28
+          ],
+          "expected": 621,
+          "observed": 801,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            19,
+            37
+          ],
+          "expected": 486,
+          "observed": 786,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            9,
+            28,
+            46
+          ],
+          "expected": 497,
+          "observed": 857,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            46
+          ],
+          "expected": 693,
+          "observed": 1413,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 16,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 765,
+          "observed": 870,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            37
+          ],
+          "expected": 421,
+          "observed": 586,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            19,
+            37
+          ],
+          "expected": 311,
+          "observed": 506,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            9,
+            28,
+            46
+          ],
+          "expected": 287,
+          "observed": 452,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            46
+          ],
+          "expected": 252,
+          "observed": 552,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            37,
+            46
+          ],
+          "expected": 261,
+          "observed": 651,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 261,
+          "observed": 981,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        5
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "spikes",
+      "shift": 16,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 513,
+          "observed": 588,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            28
+          ],
+          "expected": 266,
+          "observed": 371,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            19,
+            37
+          ],
+          "expected": 193,
+          "observed": 283,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            9,
+            28,
+            46
+          ],
+          "expected": 182,
+          "observed": 242,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            46
+          ],
+          "expected": 149,
+          "observed": 254,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            37,
+            46
+          ],
+          "expected": 115,
+          "observed": 295,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            9,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 79,
+          "observed": 289,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            9,
+            14,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 275,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            4,
+            9,
+            13,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 93,
+          "observed": 348,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            4,
+            9,
+            14,
+            19,
+            23,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 112,
+          "observed": 397,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            4,
+            9,
+            14,
+            19,
+            23,
+            28,
+            32,
+            37,
+            46,
+            55
+          ],
+          "expected": 176,
+          "observed": 596,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 0,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 693,
+          "observed": 693,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 512,
+          "observed": 512,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 651,
+          "observed": 651,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 0,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 429,
+          "observed": 429,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 272,
+          "observed": 272,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            20,
+            42
+          ],
+          "expected": 238,
+          "observed": 238,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            15,
+            30,
+            47
+          ],
+          "expected": 256,
+          "observed": 256,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 378,
+          "observed": 378,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 0,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 315,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 192,
+          "observed": 192,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 144,
+          "observed": 144,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 146,
+          "observed": 146,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            9,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 170,
+          "observed": 170,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            18,
+            27,
+            36,
+            45,
+            54
+          ],
+          "expected": 261,
+          "observed": 261,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 0,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 213,
+          "observed": 213,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 128,
+          "observed": 128,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            19,
+            38
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 88,
+          "observed": 88,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            8,
+            19,
+            34,
+            49
+          ],
+          "expected": 83,
+          "observed": 83,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            7,
+            14,
+            25,
+            38,
+            51
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            6,
+            12,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 79,
+          "observed": 79,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            5,
+            10,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56
+          ],
+          "expected": 84,
+          "observed": 84,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            5,
+            10,
+            15,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            5,
+            10,
+            16,
+            22,
+            28,
+            34,
+            40,
+            46,
+            52,
+            58
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        7
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 8,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 693,
+          "observed": 693,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 512,
+          "observed": 512,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 651,
+          "observed": 651,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 8,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 429,
+          "observed": 429,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 272,
+          "observed": 272,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            20,
+            42
+          ],
+          "expected": 238,
+          "observed": 238,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            15,
+            30,
+            47
+          ],
+          "expected": 256,
+          "observed": 256,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 378,
+          "observed": 378,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 8,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 315,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 192,
+          "observed": 192,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 144,
+          "observed": 144,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 146,
+          "observed": 146,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            9,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 170,
+          "observed": 170,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            18,
+            27,
+            36,
+            45,
+            54
+          ],
+          "expected": 261,
+          "observed": 261,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 8,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 213,
+          "observed": 213,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 128,
+          "observed": 128,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            19,
+            38
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 88,
+          "observed": 88,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            8,
+            19,
+            34,
+            49
+          ],
+          "expected": 83,
+          "observed": 83,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            7,
+            14,
+            25,
+            38,
+            51
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            6,
+            12,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 79,
+          "observed": 79,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            5,
+            10,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56
+          ],
+          "expected": 84,
+          "observed": 84,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            5,
+            10,
+            15,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            5,
+            10,
+            16,
+            22,
+            28,
+            34,
+            40,
+            46,
+            52,
+            58
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        7
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 16,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 693,
+          "observed": 693,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 512,
+          "observed": 512,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 651,
+          "observed": 651,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 16,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 429,
+          "observed": 429,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 272,
+          "observed": 272,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            20,
+            42
+          ],
+          "expected": 238,
+          "observed": 238,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            15,
+            30,
+            47
+          ],
+          "expected": 256,
+          "observed": 256,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 378,
+          "observed": 378,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 16,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 315,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 192,
+          "observed": 192,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 144,
+          "observed": 144,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 146,
+          "observed": 146,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            9,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 170,
+          "observed": 170,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            18,
+            27,
+            36,
+            45,
+            54
+          ],
+          "expected": 261,
+          "observed": 261,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "uniform",
+      "shift": 16,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 213,
+          "observed": 213,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 128,
+          "observed": 128,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            19,
+            38
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 88,
+          "observed": 88,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            8,
+            19,
+            34,
+            49
+          ],
+          "expected": 83,
+          "observed": 83,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            7,
+            14,
+            25,
+            38,
+            51
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            6,
+            12,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 79,
+          "observed": 79,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            5,
+            10,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56
+          ],
+          "expected": 84,
+          "observed": 84,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            5,
+            10,
+            15,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            5,
+            10,
+            16,
+            22,
+            28,
+            34,
+            40,
+            46,
+            52,
+            58
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        7
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 0,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 693,
+          "observed": 693,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 512,
+          "observed": 512,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 651,
+          "observed": 651,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 0,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 429,
+          "observed": 429,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 272,
+          "observed": 272,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            20,
+            42
+          ],
+          "expected": 238,
+          "observed": 238,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            15,
+            30,
+            47
+          ],
+          "expected": 256,
+          "observed": 256,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 378,
+          "observed": 378,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 0,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 315,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 192,
+          "observed": 192,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            21,
+            42
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 144,
+          "observed": 144,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            12,
+            25,
+            38,
+            51
+          ],
+          "expected": 146,
+          "observed": 146,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            9,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 170,
+          "observed": 170,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            9,
+            18,
+            27,
+            36,
+            45,
+            54
+          ],
+          "expected": 261,
+          "observed": 261,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 0,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 213,
+          "observed": 213,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            31
+          ],
+          "expected": 128,
+          "observed": 128,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            19,
+            38
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            13,
+            30,
+            47
+          ],
+          "expected": 88,
+          "observed": 88,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            8,
+            19,
+            34,
+            49
+          ],
+          "expected": 83,
+          "observed": 83,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            7,
+            14,
+            25,
+            38,
+            51
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            6,
+            12,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 79,
+          "observed": 79,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            5,
+            10,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            14,
+            21,
+            28,
+            35,
+            42,
+            49,
+            56
+          ],
+          "expected": 84,
+          "observed": 84,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            5,
+            10,
+            15,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            5,
+            10,
+            16,
+            22,
+            28,
+            34,
+            40,
+            46,
+            52,
+            58
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        7
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 8,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 3106,
+          "observed": 693,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            8
+          ],
+          "expected": 800,
+          "observed": 800,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            36
+          ],
+          "expected": 784,
+          "observed": 784,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        1
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 8,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 1953,
+          "observed": 429,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            8
+          ],
+          "expected": 416,
+          "observed": 416,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            8,
+            36
+          ],
+          "expected": 282,
+          "observed": 282,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            8,
+            26,
+            45
+          ],
+          "expected": 277,
+          "observed": 277,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            22,
+            36,
+            50
+          ],
+          "expected": 392,
+          "observed": 392,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 8,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 1331,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            8
+          ],
+          "expected": 288,
+          "observed": 288,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            8,
+            34
+          ],
+          "expected": 183,
+          "observed": 183,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            8,
+            25,
+            43
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            8,
+            21,
+            34,
+            48
+          ],
+          "expected": 152,
+          "observed": 152,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            8,
+            19,
+            30,
+            41,
+            52
+          ],
+          "expected": 172,
+          "observed": 172,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            17,
+            26,
+            35,
+            44,
+            54
+          ],
+          "expected": 262,
+          "observed": 262,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        5
+      ],
+      "observed": [
+        5
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 8,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 975,
+          "observed": 213,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            8
+          ],
+          "expected": 187,
+          "observed": 187,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            8,
+            36
+          ],
+          "expected": 115,
+          "observed": 115,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            8,
+            25,
+            42
+          ],
+          "expected": 94,
+          "observed": 94,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            8,
+            19,
+            34,
+            49
+          ],
+          "expected": 83,
+          "observed": 83,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            8,
+            15,
+            25,
+            38,
+            51
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            8,
+            14,
+            20,
+            31,
+            42,
+            53
+          ],
+          "expected": 79,
+          "observed": 79,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            8,
+            13,
+            19,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            8,
+            15,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 84,
+          "observed": 84,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            8,
+            13,
+            18,
+            23,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 103,
+          "observed": 103,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            13,
+            18,
+            23,
+            28,
+            34,
+            40,
+            46,
+            52,
+            58
+          ],
+          "expected": 158,
+          "observed": 158,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        7
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 16,
+      "budget": 4,
+      "rows": [
+        {
+          "k": 1,
+          "w": 3,
+          "starts": [
+            0
+          ],
+          "expected": 2725,
+          "observed": 693,
+          "peak": 4
+        },
+        {
+          "k": 2,
+          "w": 2,
+          "starts": [
+            0,
+            16
+          ],
+          "expected": 640,
+          "observed": 640,
+          "peak": 4
+        },
+        {
+          "k": 3,
+          "w": 1,
+          "starts": [
+            0,
+            16,
+            40
+          ],
+          "expected": 672,
+          "observed": 672,
+          "peak": 4
+        }
+      ],
+      "predicted": [
+        2
+      ],
+      "observed": [
+        2
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 16,
+      "budget": 6,
+      "rows": [
+        {
+          "k": 1,
+          "w": 5,
+          "starts": [
+            0
+          ],
+          "expected": 1699,
+          "observed": 429,
+          "peak": 6
+        },
+        {
+          "k": 2,
+          "w": 4,
+          "starts": [
+            0,
+            16
+          ],
+          "expected": 336,
+          "observed": 336,
+          "peak": 6
+        },
+        {
+          "k": 3,
+          "w": 3,
+          "starts": [
+            0,
+            16,
+            39
+          ],
+          "expected": 245,
+          "observed": 245,
+          "peak": 6
+        },
+        {
+          "k": 4,
+          "w": 2,
+          "starts": [
+            0,
+            16,
+            31,
+            47
+          ],
+          "expected": 256,
+          "observed": 256,
+          "peak": 6
+        },
+        {
+          "k": 5,
+          "w": 1,
+          "starts": [
+            0,
+            16,
+            28,
+            40,
+            52
+          ],
+          "expected": 384,
+          "observed": 384,
+          "peak": 6
+        }
+      ],
+      "predicted": [
+        3
+      ],
+      "observed": [
+        3
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 16,
+      "budget": 8,
+      "rows": [
+        {
+          "k": 1,
+          "w": 7,
+          "starts": [
+            0
+          ],
+          "expected": 1204,
+          "observed": 315,
+          "peak": 8
+        },
+        {
+          "k": 2,
+          "w": 6,
+          "starts": [
+            0,
+            16
+          ],
+          "expected": 235,
+          "observed": 235,
+          "peak": 8
+        },
+        {
+          "k": 3,
+          "w": 5,
+          "starts": [
+            0,
+            16,
+            38
+          ],
+          "expected": 160,
+          "observed": 160,
+          "peak": 8
+        },
+        {
+          "k": 4,
+          "w": 4,
+          "starts": [
+            0,
+            16,
+            30,
+            47
+          ],
+          "expected": 144,
+          "observed": 144,
+          "peak": 8
+        },
+        {
+          "k": 5,
+          "w": 3,
+          "starts": [
+            0,
+            16,
+            26,
+            38,
+            51
+          ],
+          "expected": 149,
+          "observed": 149,
+          "peak": 8
+        },
+        {
+          "k": 6,
+          "w": 2,
+          "starts": [
+            0,
+            7,
+            16,
+            27,
+            38,
+            51
+          ],
+          "expected": 176,
+          "observed": 176,
+          "peak": 8
+        },
+        {
+          "k": 7,
+          "w": 1,
+          "starts": [
+            0,
+            8,
+            16,
+            25,
+            34,
+            44,
+            54
+          ],
+          "expected": 263,
+          "observed": 263,
+          "peak": 8
+        }
+      ],
+      "predicted": [
+        4
+      ],
+      "observed": [
+        4
+      ]
+    },
+    {
+      "profile": "terminal",
+      "shift": 16,
+      "budget": 12,
+      "rows": [
+        {
+          "k": 1,
+          "w": 11,
+          "starts": [
+            0
+          ],
+          "expected": 848,
+          "observed": 213,
+          "peak": 12
+        },
+        {
+          "k": 2,
+          "w": 10,
+          "starts": [
+            0,
+            16
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 12
+        },
+        {
+          "k": 3,
+          "w": 9,
+          "starts": [
+            0,
+            16,
+            36
+          ],
+          "expected": 105,
+          "observed": 105,
+          "peak": 12
+        },
+        {
+          "k": 4,
+          "w": 8,
+          "starts": [
+            0,
+            16,
+            30,
+            47
+          ],
+          "expected": 88,
+          "observed": 88,
+          "peak": 12
+        },
+        {
+          "k": 5,
+          "w": 7,
+          "starts": [
+            0,
+            16,
+            24,
+            34,
+            49
+          ],
+          "expected": 84,
+          "observed": 84,
+          "peak": 12
+        },
+        {
+          "k": 6,
+          "w": 6,
+          "starts": [
+            0,
+            7,
+            16,
+            25,
+            38,
+            51
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 7,
+          "w": 5,
+          "starts": [
+            0,
+            6,
+            16,
+            22,
+            31,
+            42,
+            53
+          ],
+          "expected": 79,
+          "observed": 79,
+          "peak": 12
+        },
+        {
+          "k": 8,
+          "w": 4,
+          "starts": [
+            0,
+            7,
+            16,
+            21,
+            28,
+            37,
+            46,
+            55
+          ],
+          "expected": 80,
+          "observed": 80,
+          "peak": 12
+        },
+        {
+          "k": 9,
+          "w": 3,
+          "starts": [
+            0,
+            7,
+            16,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 85,
+          "observed": 85,
+          "peak": 12
+        },
+        {
+          "k": 10,
+          "w": 2,
+          "starts": [
+            0,
+            5,
+            10,
+            16,
+            22,
+            29,
+            36,
+            43,
+            50,
+            57
+          ],
+          "expected": 102,
+          "observed": 102,
+          "peak": 12
+        },
+        {
+          "k": 11,
+          "w": 1,
+          "starts": [
+            0,
+            5,
+            10,
+            16,
+            22,
+            28,
+            34,
+            40,
+            46,
+            52,
+            58
+          ],
+          "expected": 155,
+          "observed": 155,
+          "peak": 12
+        }
+      ],
+      "predicted": [
+        7
+      ],
+      "observed": [
+        7
+      ]
+    }
+  ]
+}

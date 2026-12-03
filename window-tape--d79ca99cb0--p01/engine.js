@@ -1,10 +1,14 @@
 'use strict';
 const WindowTape = (() => {
-  function check(costs, k, w) {
+  function checkCosts(costs) {
     if (!Array.isArray(costs) || costs.length < 1 || costs.length > 256 ||
-        costs.some(c => !Number.isInteger(c) || c < 1 || c > 128)) {
+        Array.from(costs).some(c => !Number.isInteger(c) || c < 1 || c > 128)) {
       throw new RangeError('需要 1–256 个阶段，每级成本须为 1–128 的整数。');
     }
+  }
+
+  function check(costs, k, w) {
+    checkCosts(costs);
     if (!Number.isInteger(k) || k < 1 || k > costs.length ||
         !Number.isInteger(w) || w < 1 || w > costs.length) {
       throw new RangeError('快照与窗口数量须在 1 和链长之间。');
@@ -12,8 +16,9 @@ const WindowTape = (() => {
   }
 
   function profile(kind, n = 64) {
-    if (!['cluster','spikes','uniform'].includes(kind)) throw new RangeError('未知负载');
+    if (!['cluster','spikes','uniform','terminal'].includes(kind)) throw new RangeError('未知负载');
     return Array.from({length:n}, (_,i) => {
+      if (kind === 'terminal' && i === n-1) return 128;
       if (kind === 'cluster' && i >= n / 4 && i < n / 2) return 16;
       if (kind === 'spikes' && i % 9 === 2) return 16;
       return 1;
@@ -21,6 +26,7 @@ const WindowTape = (() => {
   }
 
   function shifted(costs, delta) {
+    checkCosts(costs);
     const n = costs.length;
     return costs.map((_,i) => costs[((i - delta) % n + n) % n]);
   }
@@ -69,6 +75,23 @@ const WindowTape = (() => {
     return starts;
   }
 
+  // Optimize the partition for each allocation using only its forecast.
+  function budgetSweep(actual, forecast, budget) {
+    checkCosts(actual); checkCosts(forecast);
+    if (actual.length !== forecast.length) throw new RangeError('真实与预测链长须一致。');
+    const n=actual.length;
+    if (!Number.isInteger(budget) || budget<2 || budget>2*n) throw new RangeError('总槽数超出范围。');
+    const rows=[];
+    for (let k=Math.max(1,budget-n); k<=Math.min(n,budget-1); k++) {
+      const w=budget-k;
+      const starts=schedule(forecast,k,w,'optimal');
+      const expected=execute(forecast,starts,w);
+      const observed=execute(actual,starts,w);
+      rows.push({k,w,starts,expected:expected.terms,observed:observed.terms,peak:observed.peakSlots});
+    }
+    return rows;
+  }
+
   function forwardStage(x, i, c, count) {
     let sum = 0;
     for (let j=1; j<=c; j++) {
@@ -85,10 +108,12 @@ const WindowTape = (() => {
   }
 
   function evaluate(costs, input) {
+    checkCosts(costs);
     return costs.reduce((x,c,i) => forwardStage(x,i,c),input);
   }
 
   function fullTape(costs,input=0.37) {
+    checkCosts(costs);
     let x=input;
     const tape=[];
     costs.forEach((c,i) => { tape.push(x); x=forwardStage(x,i,c); });
@@ -98,9 +123,10 @@ const WindowTape = (() => {
   }
 
   function execute(costs, starts, w, input=0.37) {
+    if (!Array.isArray(starts) || starts.length === 0) throw new RangeError('需要非空快照起点数组。');
     check(costs, starts.length, w);
     const n=costs.length;
-    if (starts[0]!==0 || starts.some((a,i)=>!Number.isInteger(a) || a>=n ||
+    if (starts[0]!==0 || Array.from(starts).some((a,i)=>!Number.isInteger(a) || a>=n ||
         (i>0 && a<=starts[i-1]))) throw new RangeError('快照起点须从 0 起严格递增。');
     const snapshots=[];
     let x=input;
@@ -134,6 +160,6 @@ const WindowTape = (() => {
     return {value,gradient,calls,terms:counter.terms,peakLocal,
       peakSlots:snapshots.length+peakLocal,trace};
   }
-  return {profile, shifted, schedule, execute, fullTape, evaluate};
+  return {profile, shifted, schedule, execute, fullTape, evaluate, budgetSweep};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports=WindowTape;
