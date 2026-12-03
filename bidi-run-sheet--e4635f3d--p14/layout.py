@@ -60,7 +60,7 @@ def engine():
     return Engine()
 
 
-def arrange(classes, resolved, base):
+def arrange(classes, resolved, base, steps=None):
     """Apply L1 and L2 to one line, omitting the X9 positions."""
     levels = list(resolved)
     reset = True
@@ -80,6 +80,7 @@ def arrange(classes, resolved, base):
     if odds:
         highest = max(levels[i] for i in order)
         for threshold in range(highest, min(odds) - 1, -1):
+            ranges = []
             start = None
             for j in range(len(order) + 1):
                 if j < len(order) and levels[order[j]] >= threshold:
@@ -87,7 +88,11 @@ def arrange(classes, resolved, base):
                         start = j
                 elif start is not None:
                     order[start:j] = reversed(order[start:j])
+                    if steps is not None and j-start > 1:
+                        ranges.append([start, j])
                     start = None
+            if steps is not None:
+                steps.append((threshold, ranges, order.copy()))
     return levels, order
 
 

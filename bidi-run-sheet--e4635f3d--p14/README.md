@@ -29,6 +29,17 @@ python3 sheet.py diff before-run.json after-run.json
 
 直接阅读终端实录 [修改前](evidence/before.txt)、[修改后](evidence/after.txt)、[16 项逐字符变化](evidence/diff.txt)。在大量重复字符的不同文本间，diff 按逻辑序最长连续匹配块对齐。两套原始坐标可用各自的 replay 精确核验。
 
+## 跟踪一次行级翻转
+
+```sh
+python3 sheet.py trace examples/mixed.json --pick utf16:5
+python3 sheet.py trace examples/after.json --line 0
+```
+
+第一条追踪阿德拉姆大写字母 ALIF（U+1E900）。该字母占 UTF-16 的 [4,6)、UTF-8 的 [6,10)。第 0 行的末尾空格从段级 1 重置到行级 0。L2 在层级 2 交换槽 [6,8)，所选字母仍在槽 4；层级 1 翻转 [2,10)，字母进入槽 7。每个区间指当轮翻转前的视觉槽，行下方列出翻转后的全局标量顺序。追踪控制字符时也会显示 X9 的移除位置。[实测逐步轨迹](evidence/mixed-trace.txt)
+
+两份映射之间的 `diff` 用 `move` 标记换行或槽发生变化，`levels` 标记位置相同的级别变化。两端同时给出段级、行级和视觉槽。重放逐个核对 JSON 字段、值、类型及数组位置，遇到不一致返回首个字段路径。[段级变化、损坏复开及四坐标实录](evidence/review-checks.txt)
+
 ## 坐标与规则
 
 | 字段 | 坐标约定 |
@@ -50,13 +61,20 @@ X9 类（含 BN、显式嵌入/覆盖控制符和 PDF）保留源索引，视觉
 ```sh
 python3 test_sheet.py
 python3 verify_icu.py
+python3 test_icu.py
 python3 verify_corpus.py --quick
 python3 verify_corpus.py
 ```
 
 - 完整 Unicode 16.0.0 BidiCharacterTest 逐码点及 BidiTest 逐方向位共 **861,948** 个案例，层级与视觉次序全部匹配。BidiCharacterTest 同时检查段落基准层级。官方数据仅覆盖单行至 L2。压缩文件解压后的 SHA-256 随运行校验，原始散列和计数见[全量结果](evidence/conformance.json)。[官方 BidiCharacterTest](https://www.unicode.org/Public/16.0.0/ucd/BidiCharacterTest.txt) · [官方 BidiTest](https://www.unicode.org/Public/16.0.0/ucd/BidiTest.txt) · [数据许可](data/UNICODE-LICENSE.txt)
-- 另一条实现调用 ICU 的 `ubidi_setPara`、`ubidi_setLine`、`ubidi_getLevels` 和 `ubidi_getVisualMap`。六组真实字符输入共 15 行，逐条核对层级和视觉顺序，含代理对、组合符、嵌套隔离、X9、换行截断的空格。对照程序显式物化 L1 后的级别数组。ICU 76.1 在 “A אב  ג! B” 的断点 6 直接取 visual map 时会交换两个行尾空格，先取 levels 后顺序为 4、5。[版本与逐例计数](evidence/icu.json)
-- 7 组回归覆盖硬换行、从整段继承数字方向、反向查询、隔离失配、控制符、原子输出及错误后重试。终端示例的第二个段落在相同断点下展示隔离外数字降级和视觉移动。
+- 另一条实现调用 ICU 的 `ubidi_setPara`、`ubidi_setLine`、`ubidi_getLevels` 和 `ubidi_getVisualMap`。10 组输入覆盖 27 个非空行，包括补充平面字符、嵌套隔离、X9、CRLF 和 U+2028；25 行的级别与次序逐项一致，2 行通过下面的单向优化等价检验，27 行的视觉次序全部一致。对照程序显式物化 L1 后的级别数组。ICU 76.1 在 “A אב  ג! B” 的断点 6 直接取 visual map 时会交换两个行尾空格，先取 levels 后顺序为 4、5。[版本与逐例计数](evidence/icu.json)
+- 10 组产品回归覆盖硬换行、从整段继承数字方向、反向查询、隔离失配、控制符、原子输出及错误后重试。终端示例的第二个段落在相同断点下展示隔离外数字降级和视觉移动。
+
+### ICU 等价级别如何核验
+
+对于 `abc א🙂 ב٣ x`，在标量 4、8 前换行，末行逻辑索引为 8、9、10。ICU 原始段级为 [2,0,0]，其中标量 8 的类别为 AN。验证器用 ICU 的原始类别和段级独立正向实施 L1，结果仍为 [2,0,0]，与产品一致。ICU 原生行对象报告单向 LTR，返回 [0,0,0]；两张视觉表同为 [8,9,10]。另一例的嵌套隔离行具有奇数段级 [3,3]，ICU 单向 RTL 行返回 [1,1]，视觉表均为 [6,5]。[ICU 76.1 单向行实现](https://github.com/unicode-org/icu/blob/release-76-1/icu4c/source/common/ubidiln.cpp)
+
+验证器先检查 ICU 的 UTF-16 视觉排列、代理对连续性及折合标量后的全序，一处错位即报 `visual-order-mismatch`。对于同视序的级别差异，只有原生行确认为单向、原生读数全部等于该行基级、产品各级与方向同奇偶、且逐项等于独立 L1 推导，才记为 `equivalent-unidirectional-line`。其余差异报 `normative-level-mismatch`，需回到 UAX #9 与数据复核。`test_icu.py` 的 3 组检验分别确认两种等价、交换视觉索引必报错、将 AN 层级人为改为 0、3 或 4 必报错。对等价的判断限于能从 ICU 段级独立验证的切行；官方全表仍逐项比较规范层级与顺序。
 
 ## 三项参照与边界
 
@@ -70,4 +88,6 @@ python3 verify_corpus.py
 
 - **V0** 检验行内末尾空格和段落层级能否分离。在 “A אב  ג! B” 标量 6 前换行，逻辑 4、5 的段级均为 1，行级均为 0。行首 6 个视觉索引为 0、1、3、2、4、5；`test_line_l1_differs_from_paragraph` 可复验。仅靠单行官方数据无法覆盖这项断行行为。
 - **V1** 完成 UTF-8 文件/stdin、逐行两套映射、四类坐标查询、隔离匹配、两份 JSON 的重放比较及离线验证。上列全量官方数据、ICU 多行样本、CLI 正常及恢复路径均已执行。缺口是仅凭行级别及结果仍须手工还原每一层的 L2 翻转。
-- 本批次 P14 实作与实测由 Codex 项目负责人完成，批次统筹为 Codex 主智能体。Unicode Consortium、ICU 和 FriBidi 为规范、数据与参考实现来源。
+- **V2** 根据独立首审复现固定位置的空格被报为 move、false 被当作数值 0、原生 ICU 截行压平造成误报。修复 diff、按字段路径的强类型复开，以及视觉、严格级别与单向等价分类。独立反例原文 `A א  A`的两处空格保持行级 0，输出已分别显示段级 0→1。原档可复开，修改数值类型的副本以退出码 2 返回字段位置。
+- **V3** 增加可直接追踪字符的 `trace`，复用生产 L1/L2 路径生成每一层翻转后的槽和标量顺序。用 UTF-16 代理对内部、UTF-8 多字节内部、标量及视觉四种入口复核 U+1E900；加入偶数与奇数压平例、视觉错位和层级伪匹配反例。重跑官方全部 861,948 个案例、10 组产品回归、3 组 ICU 回归、27 行 ICU 对照，并逐份复开三份档案。当前轨迹按标量解释，无法给出字体塑形后的像素位置。
+- 本批次 P14 实作与实测由 Codex 项目负责人完成，批次统筹为 Codex 主智能体，独立实用及基础系统首审为 Codex secondbench。Unicode Consortium、ICU 和 FriBidi 为规范、数据与参考实现来源。

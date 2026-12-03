@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from layout import build
-from sheet import main, pick, replay, save_report
+from sheet import compare, explain, main, pick, replay, save_report
 
 
 class LayoutTests(unittest.TestCase):
@@ -72,6 +72,50 @@ class LayoutTests(unittest.TestCase):
             saved["chars"][0]["line_level"] = 8
             save_report(out,saved)
             self.assertEqual(call(["replay",str(out)]), 2)
+
+    def test_paragraph_only_diff_names_changed_field(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            compare(build("A א  A", "ltr", [5]), build("A א  אA", "ltr", [5]))
+        for index in [3, 4]:
+            unchanged_slot = f"L{index}:SP row:slot 0:{index}"
+            self.assertIn(f"levels  {unchanged_slot} para=0 line=0  ->  {unchanged_slot} para=1 line=0", out.getvalue())
+        self.assertIn("move    L5:A", out.getvalue())
+
+    def test_replay_field_types_and_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp)/"sheet.json"
+            for path, field, value in [("chars[0].line_level", "line_level", False),
+                                        ("chars[0].visual", "visual", 0.0),
+                                        ("chars[0].bidi_control", "bidi_control", 0)]:
+                with self.subTest(path=path):
+                    report = build("A")
+                    report["chars"][0][field] = value
+                    save_report(target, report)
+                    with self.assertRaises(ValueError) as error:
+                        replay(target)
+                    self.assertIn(path,str(error.exception))
+            target.write_text('{"schema":"first","schema":"second"}')
+            with self.assertRaisesRegex(ValueError, "duplicate JSON field"):
+                replay(target)
+
+    def test_mixed_line_trace_and_cross_coordinates(self):
+        report = build("A אב𞤀 12 ב  ג", "ltr", [11])
+        selected = pick(report, "utf16:5")
+        for query in ("byte:9", "visual:0:7", "scalar:4"):
+            self.assertEqual(pick(report, query), selected)
+        self.assertEqual(selected["utf16"], [4,6])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            explain(report, 0, selected)
+        trace = out.getvalue()
+        for statement in ("L10 SP: 1 -> 0", "reverse slot ranges [6,8)",
+                          "reverse slot ranges [2,10)", "[L4 slot 4]", "[L4 slot 7]"):
+            self.assertIn(statement, trace)
+        report = build("A\u202bב\u202c")
+        with contextlib.redirect_stdout(out):
+            explain(report, 0, report["chars"][1])
+        self.assertIn("[L1 slot removed by X9]",out.getvalue())
 
     def test_illegal_breaks(self):
         for cuts in ([0], [3], [1,1], [2,1], [-1]):
