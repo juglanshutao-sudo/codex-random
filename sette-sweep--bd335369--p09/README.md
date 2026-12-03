@@ -7,12 +7,12 @@
 在本目录运行：
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+python -m http.server 8019 --bind 127.0.0.1
 ```
 
-浏览器打开 http://127.0.0.1:8000/index.html 。实现只使用本地 HTML、CSS、JavaScript 和原创矢量牌面，不需账号、远端接口或编译。关闭服务前可在“棋谱”导出记录；刷新后返回默认牌局。导入用于逐手回放。练习、查看棋谱、返回牌局的切换会保留当前进行中的整局。
+浏览器打开 http://127.0.0.1:8019/index.html 。实现只使用本地 HTML、CSS、JavaScript 和原创矢量牌面，不需账号、远端接口或编译。关闭服务前可在“棋谱”导出记录；刷新后返回默认牌局。导入用于逐手回放。练习、查看棋谱、返回牌局的切换会保留当前进行中的整局。
 
-[进入实战演示](demo.html) · [下载完整棋谱](evidence/full-deal.json) · [查看小屏](evidence/mobile.png)
+[进入实战演示](demo.html) · [下载完整棋谱](evidence/full-deal.json) · [查看小屏](evidence/v3/mobile.png)
 
 ## 玩法与题目
 
@@ -22,6 +22,10 @@ python -m http.server 8000 --bind 127.0.0.1
 
 电脑是确定性启发式对手。它权衡金币七、扫桌、金币数量、收牌数、四花权重提升和易被扫的桌面点和。决策输入只含自己的手牌、桌牌、己方已收牌及公共的末手标志。程序没有联网或训练模型。
 
+## 复盘一次选择
+
+导入棋谱或打开演示后，「定位棋谱」列出每一手及对应的金币七、扫桌、终局事件。选中一手后，「推演此手」恢复到这手前的公共桌面，列出行牌者当时可以打出的牌。切换手牌后可比较每组合法捕牌的即时收益、余桌点数与扫桌机会。本功能只推演一手；回到牌桌仍处于实战记录的同一手数。完整谱和未完的部分谱均能使用。手机上这些控件位于记分板。
+
 ## 运行与复查
 
 游戏数据和种子回放在 engine.js；图形在 art.js；应用及残局在 ui.js。棋谱格式 sette-sweep/1 以 0–39 表示四花各十牌。0–9 为金币，10–19 为酒杯，20–29 为宝剑，30–39 为木桨；区间内按 1–10 排列。导入逐手验证合法性，长度最多 36 手。
@@ -29,9 +33,10 @@ python -m http.server 8000 --bind 127.0.0.1
 ```sh
 node tests/rules.cjs
 python tests/browser.py
+python tests/revisions.py --review-replay
 ```
 
-第二条使用本机 Chromium、Python Playwright，自启回环 HTTP 服务，重写 evidence 内的截图和 JSON。原始运行日志见 [V0](evidence/v0-rules.txt) 和 [V1](evidence/v1-browser.txt)。测试环境 Node 24.22.3、Python 3.12、Playwright 1.62.0、Chromium 156；Playwright 与 Chromium 仅为测试工具，分别为 Apache-2.0 与 BSD 类许可及各组件许可。应用不打包第三方库或字体。
+两项浏览器测试使用本机 Chromium 和 Python Playwright，自启回环 HTTP 服务，重写 evidence/v3 内的截图与实战棋谱。原始运行日志见 [V0](evidence/v0-rules.txt)、[V1](evidence/v1-browser.txt)、[V2 修正](evidence/v2-after.txt)、[V3 实战](evidence/v3/browser.txt)及[回放推演](evidence/v3/replay.txt)。测试环境 Node 24.22.3、Python 3.12、Playwright 1.62.0、Chromium 156；Playwright 与 Chromium 仅为测试工具，分别为 Apache-2.0 与 BSD 类许可及各组件许可。应用不打包第三方库或字体。
 
 ## 三份参照与范围
 
@@ -41,4 +46,4 @@ python tests/browser.py
 
 规则文字自行整理。金币、酒杯、宝剑、木桨为本项目绘制的单色图案，木桨替代传统棍棒花色。界面采用本地字体回退。参照材料未打包。代码的项目级许可遵循仓库适用条款。
 
-[任务与验收](BRIEF.md) · [阶段记录](STAGES.md) · [送审索引](reviews/v1.md)
+[任务与验收](BRIEF.md) · [阶段记录](STAGES.md) · [评审索引](reviews/README.md)

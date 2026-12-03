@@ -6,7 +6,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "evidence"
+OUT = ROOT / "evidence" / "v3"
+OUT.mkdir(exist_ok=True)
 def readface(button):
     return int(button.locator(".rank").inner_text())
 def set_choices(cards, value):

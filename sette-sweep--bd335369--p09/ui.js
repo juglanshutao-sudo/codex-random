@@ -9,18 +9,17 @@ const studies=[
     why:"留下 3＋8 后，点和为 11，一张牌最多为 10。若留下 3＋2，马雷正好用宝剑5 扫桌。"}
 ];
 let live=G.start("PORTO-2800"), state=live, mode="play", lesson=-1, feedback="", selected=null, picks=[];
-let film=null,frame=0, savedFocus=null;
+let film=null,filmHistory=[],frame=0;
 function elem(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;}
 function btn(txt,fn,cls="plain"){const b=elem("button",txt,cls);b.type="button";b.onclick=fn;return b;}
 function para(root,txt,cls){root.append(elem("p",txt,cls));}
 function heading(root,txt){root.append(elem("h3",txt));}
 function openDialog(title){
-  const dialog=$("dialog");if(!dialog.open)savedFocus=document.activeElement;
+  const dialog=$("dialog");
   $("dlgTitle").textContent=title;$("body").replaceChildren();
   if(!dialog.open)dialog.showModal();return $("body");
 }
 function dismiss(){if($("dialog").open)$("dialog").close();}
-$("dialog").addEventListener("close",()=>{if(savedFocus?.isConnected)savedFocus.focus();});
 $("close").onclick=dismiss;
 function resetSelection(){selected=null;picks=[];}
 function resume(){dismiss();state=live;mode="play";feedback="";resetSelection();render();}
@@ -60,11 +59,22 @@ function render(){
   }else{
     $("detail").hidden=false;const grid=elem("div",undefined,"scoregrid");
     for(const cell of ["","你","马雷"])grid.append(elem("b",cell));
-    for(const [label,arr] of [["收牌",state.pile.map(p=>p.length)],["扫桌",state.sweeps.map(p=>p.length)]])
-      grid.append(elem("span",label),...arr.map(n=>elem("span",String(n),"num")));
-    score.append(grid);
+    const {players}=G.score(state);
+    const rows=[
+      ["收牌",p=>p.count],["金币数",p=>p.coins],["扫桌",p=>p.sweeps],
+      ["四花权重",p=>p.prime.value ?? p.prime.best.filter(c=>c!==null).length+"/4 花"]
+    ];
+    for(const [label,read] of rows){
+      grid.append(elem("span",label),...players.map(p=>elem("span",String(read(p)),label==="四花权重"?"primeStat":"num")));
+    }
+    const seven=players.findIndex(p=>p.seven);
+    const sevenText=seven>=0 ? labels[seven]+"已收" : state.table.includes(6)?"在桌上":"尚未收取";
+    score.append(grid,elem("p","金币七 · "+sevenText,"sevenStat"));
     if(mode==="replay"){const bar=elem("div",undefined,"replaybar");
-      const back=btn("← 上一手",()=>go(frame-1));back.disabled=frame===0;bar.append(back,btn("退出回放",resume));score.append(bar);}
+      const back=btn("← 上一手",()=>go(frame-1));back.id="previous";back.disabled=frame===0;
+      const locate=btn("定位棋谱",locateMove);locate.id="locate";
+      const study=btn("推演此手",compareMove);study.disabled=frame===0;study.id="compare";
+      bar.append(back,locate,study,btn("退出回放",resume));score.append(bar);}
   }
   const log=$("history");log.replaceChildren();
   const last=state.history.slice(-3).reverse();
@@ -121,19 +131,87 @@ $("new").onclick=()=>{const root=openDialog("开一副新牌");para(root,"相同
  const label=elem("label","洗牌种子"),input=elem("input");input.type="text";input.maxLength=80;input.value="PORTO-"+Math.random().toString(36).slice(2,8).toUpperCase();label.append(input);root.append(label);
  const err=elem("p","","notice");root.append(btn("发牌",()=>{try{live=G.start(input.value.trim());resume();}catch(e){err.textContent=e.message;}},"solid"),err);
 };
+function replayError(error){
+  if(error instanceof SyntaxError)return "棋谱的 JSON 结构不完整或有误。请重新导出并导入完整文件。";
+  if(error instanceof URIError)return "回放链接的编码不完整。请重新复制整个链接。";
+  return error.message;
+}
 function download(rec){
   const url=URL.createObjectURL(new Blob([JSON.stringify(rec,null,2)],{type:"application/json"}));const a=elem("a");
   a.href=url;a.download="sette-sweep.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-function go(n){frame=n;state=G.replay(film,n);resetSelection();render();}
-function beginReplay(rec){G.replay(rec);dismiss();mode="replay";feedback="";film=rec;go(0);}
+function go(n){
+  const activeId=document.activeElement.id;
+  frame=n;state=G.replay(film,n);resetSelection();render();
+  if(activeId==="previous" || activeId==="locate")$(activeId)?.focus({preventScroll:true});
+}
+function beginReplay(rec){
+  const complete=G.replay(rec);
+  dismiss();mode="replay";feedback="";film=rec;filmHistory=complete.history;go(0);
+}
+function locateMove(){
+  const root=openDialog("定位棋谱");
+  const choose=elem("select");choose.setAttribute("aria-label","选择手数");
+  function add(n,caption){const option=elem("option",caption);option.value=n;choose.append(option);}
+  add(0,"开桌 · 四张公共牌");
+  filmHistory.forEach((h,i)=>add(i+1,"第 "+(i+1)+" 手 · "+movesText(h)));
+  choose.value=frame;
+  const jump=n=>{dismiss();go(n);$("locate").focus({preventScroll:true});};
+  root.append(choose,btn("跳到此手",()=>jump(Number(choose.value)),"solid"));
+  heading(root,"关键手");
+  let found=0;
+  filmHistory.forEach((h,i)=>{
+    const events=[];
+    if(h.take.length && (h.card===6 || h.take.includes(6)))events.push("收金币七");
+    if(h.sweep)events.push("扫桌");
+    if(h.leftovers.length)events.push("余牌归集");
+    if(i===35)events.push("终局");
+    if(events.length){found++;root.append(btn("第 "+(i+1)+" 手 · "+events.join("、"),()=>jump(i+1),"eventbtn"));}
+  });
+  if(!found)para(root,"这段棋谱尚无扫桌、金币七收取或终局。","compact");
+}
+function compareMove(){
+  if(!frame)return;
+  const before=G.replay(film,frame-1), actual=filmHistory[frame-1];
+  const root=openDialog("第 "+frame+" 手 · 换一张会怎样");
+  para(root,"出牌前桌面："+(before.table.map(G.name).join("、")||"空桌")+"。");
+  para(root,"实战："+movesText(actual)+"。","compact");
+  const label=elem("label",labels[actual.who]+"当时可出的手牌");
+  const select=elem("select");select.setAttribute("aria-label","推演手牌");
+  before.hands[actual.who].forEach(c=>{const option=elem("option",G.name(c));option.value=c;select.append(option);});
+  select.value=actual.card;label.append(select);root.append(label);
+  const output=elem("div");output.setAttribute("aria-live","polite");root.append(output);
+  function show(){
+    output.replaceChildren();const card=Number(select.value);
+    for(const take of G.options(card,before.table)){
+      const alternate=structuredClone(before),h=G.play(alternate,card,take);
+      const exact=card===actual.card && G.same(take,actual.take);
+      heading(output,(exact?"实战走法":"可选走法")+" · "+(take.length?"收 "+take.map(G.name).join("＋"):"放 "+G.name(card)));
+      const gain=alternate.pile[h.who].length-before.pile[h.who].length;
+      const gainCoins=alternate.pile[h.who].filter(c=>G.suit(c)===0).length-before.pile[h.who].filter(c=>G.suit(c)===0).length;
+      let desc="本手收牌 "+gain+" 张，其中金币 "+gainCoins+" 张。";
+      if(h.sweep)desc+="桌面清空，扫桌加 1 分。";
+      if(alternate.done){
+        if(h.leftovers.length)desc+="余牌 "+h.leftovers.map(G.name).join("、")+" 归"+labels[alternate.last]+"。";
+        else desc+="全副末手清桌，扫桌不加分。";
+      }else if(alternate.table.length){
+        const sum=alternate.table.reduce((n,c)=>n+G.rank(c),0);
+        desc+="余桌点和 "+sum+"。";
+        if(G.visible(alternate).final)desc+="对手只余全副末手，清空也没有扫桌奖励。";
+        else desc+=sum>10?"单张最高为 10，对手下手无法扫桌。":"对手若有 "+sum+"，下手可以扫桌。";
+      }
+      para(output,desc,"compact");
+    }
+  }
+  select.onchange=show;show();
+}
 $("files").onclick=()=>{const root=openDialog("棋谱与回放");const rec=mode==="replay"?film:G.record(live);
  para(root,"棋谱含种子、出牌与收牌组合。可从开桌逐手重放。");
  root.append(btn("回看"+(mode==="replay"?"此谱":"当前整局"),()=>beginReplay(rec),"solid"),btn("导出 JSON",()=>download(rec)));
  heading(root,"导入棋谱");const input=elem("input");input.type="file";input.accept=".json,application/json";input.setAttribute("aria-label","导入 JSON 棋谱");root.append(input);
  const err=elem("p","","notice");err.setAttribute("role","alert");root.append(err);input.onchange=async()=>{try{
    const f=input.files[0];if(!f)return;if(f.size>150000)throw Error("棋谱过大");beginReplay(JSON.parse(await f.text()));
- }catch(e){err.textContent="无法导入："+e.message;}};
+ }catch(e){err.textContent="无法导入："+replayError(e);}};
 };
 $("brandIcon").innerHTML=Art.emblem(0);
 studies.forEach((l,i)=>{const b=btn("",()=>loadLesson(i),"lessbtn");const txt=elem("div");txt.append(elem("span","0"+(i+1)),document.createTextNode(l.title));b.append(txt,document.createTextNode("↗"));$("lessons").append(b);});
@@ -141,5 +219,5 @@ render();
 
 if(location.hash.startsWith("#replay=")){
   try{if(location.hash.length>15000)throw Error("棋谱过大");beginReplay(JSON.parse(decodeURIComponent(location.hash.slice(8))));}
-  catch(e){para(openDialog("无法打开回放"),e.message);}
+  catch(e){para(openDialog("无法打开回放"),replayError(e));}
 }
