@@ -92,7 +92,7 @@ def timeline(score, scenario, events, out):
     g.rectangle((0,0,16,h),fill=INK)
     label(55,38,'三线相会   /   速度卡农演奏谱',25)
     label(55,97,score['title']+' · '+scenario['title'],53)
-    label(57,188,'横轴为演奏秒数。色块从起音延伸至收音，黑色竖线标出指定的同一主题位置。',23)
+    label(57,188,'横轴读秒；色块左端是起音，长度是时值，上下起伏是各自旋律音高。黑线标出指定会合。',23)
     l,r=236,w-92
     maxt=max(float(F(e['off_s'])) for e in events)
     def xpos(t):

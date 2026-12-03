@@ -4,7 +4,7 @@ import csv
 import json
 import math
 import wave
-from collections import Counter, defaultdict
+from collections import defaultdict
 from fractions import Fraction as F
 from pathlib import Path
 
@@ -53,7 +53,7 @@ def onset_from_gap(data, left, right):
     return left+int(active[0])
 
 
-def inspect(scenario_path, out, replacement=None):
+def inspect(scenario_path, out, replacement=None, table_only=False):
     scene=read_json(scenario_path)
     raw=read_json(scenario_path.parent/scene['score'])
     sol=read_json(out/'solution.json')
@@ -63,7 +63,10 @@ def inspect(scenario_path, out, replacement=None):
     rate=raw['sample_rate']
     def local(v,n,edge):
         return piecewise(tempo[v],F(n['at'])+(F(n['duration']) if edge=='release' else 0))
+    if replacement:
+        require(replacement[0] in voices and not table_only,'指定有效的核验声部并使用完整音频模式')
     if sol['status']=='conflict':
+        require({p.name for p in out.iterdir()}=={'solution.json'},'冲突结果含额外的谱面或音频')
         constraints={m['id']:m for m in scene['meetings']}
         cycle=sol['cycle']
         require(bool(cycle),'空矛盾圈')
@@ -92,7 +95,11 @@ def inspect(scenario_path, out, replacement=None):
         a,b=m['voices']
         key='on_s' if m['edge']=='attack' else 'off_s'
         require(events[a,m['note']][key]==events[b,m['note']][key],'指定主题位置未会合')
-    for r in read_csv(out/'echo.csv'):
+    from itertools import combinations
+    expected_echoes={(a,b,n_id) for n_id in notes for a,b in combinations(voices,2)}
+    echo_rows=read_csv(out/'echo.csv')
+    require(len(echo_rows)==len(expected_echoes) and {(r['a'],r['b'],r['note']) for r in echo_rows}==expected_echoes,'回声表缺失或重复')
+    for r in echo_rows:
         a,b,n=r['a'],r['b'],r['note']
         require(F(r['delta_b_minus_a_s'])==F(events[b,n]['on_s'])-F(events[a,n]['on_s']),'回声时差不符')
     attacks=defaultdict(list)
@@ -101,8 +108,18 @@ def inspect(scenario_path, out, replacement=None):
     coincidences={t:pair for t,pair in attacks.items() if len({n for _,n in pair})>1}
     result=dict(case=scenario_path.stem,events=len(rows),meetings=len(scene['meetings']),entries_s=sol['entry_s'],
                 accidental_examples=list(coincidences.items())[:2])
-    if not (out/'mix.wav').exists():
+    if table_only:
+        result['scope']='events_only'
         return result
+    expected=['mix.wav','ruler.png','performance.mid'] + [k+'.wav' for k in voices]
+    missing=[name for name in expected if not (out/name).is_file()]
+    require(not missing,'完整作品缺少：'+', '.join(missing))
+    from PIL import Image
+    with Image.open(out/'ruler.png') as img:
+        require(img.format=='PNG' and img.width>=1 and img.height>=1,'无效标尺')
+        img.load()
+    require((out/'performance.mid').read_bytes().startswith(b'MThd'),'无效 MIDI')
+    result['scope']='complete'
     mix_rate,mix=signal(out/'mix.wav')
     require(mix_rate==rate and mix.shape[1]==2,'混音格式不符')
     recombined=np.zeros(mix.shape)
@@ -138,10 +155,11 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('scenario',type=Path)
     parser.add_argument('out',type=Path)
+    parser.add_argument('--table-only',action='store_true',help='只审查数学证书及表格；默认要求全部媒体')
     parser.add_argument('--replace-stem',nargs=2,metavar=('VOICE','FILE'))
     args=parser.parse_args()
     try:
-        print(json.dumps(inspect(args.scenario,args.out,args.replace_stem),ensure_ascii=False))
+        print(json.dumps(inspect(args.scenario,args.out,args.replace_stem,args.table_only),ensure_ascii=False))
     except (ValueError,OSError,KeyError) as e:
         parser.exit(1,f'核验失败：{e}\n')
 

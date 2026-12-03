@@ -1,0 +1,40 @@
+{
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P15",
+  "slot": "P15",
+  "name": "meeting-beat",
+  "title": "三线相会 · 给速度卡农指定碰面的那一拍",
+  "category": "D",
+  "core_mechanism": "每声部按有理数秒/拍积分分段速度表，将同主题指定拍点必须相遇写成入场时差方程。在声部约束图上解各自起点并用有向和非零的闭环解释矛盾；可行谱生成音符表、会聚前后的回声时差和实际音轨。",
+  "owner": "/root/p15",
+  "project_path": "meeting-beat--28a1--p15",
+  "slug": "meeting-beat",
+  "keywords": [
+    "tempo canon",
+    "convergence point",
+    "proportional canon",
+    "mensuration canon",
+    "polytempo",
+    "player piano",
+    "tempo switch",
+    "augmentation canon",
+    "retrograde room",
+    "sundial choir"
+  ],
+  "version": "3.0",
+  "status": "awaiting_independent_retest",
+  "run": "python canon.py examples/middle.json \"$(mktemp -d)/middle\"",
+  "demo": [
+    "demo/middle/mix.wav",
+    "demo/middle/ruler.png",
+    "demo/end/mix.wav",
+    "demo/switch/mix.wav",
+    "demo/middle/performance.mid",
+    "demo/impossible/solution.json",
+    "demo/atlas/comparison.wav",
+    "demo/atlas/cues.csv",
+    "demo/blind/fern.wav",
+    "demo/blind/slate.wav"
+  ],
+  "review": "REVIEW.md"
+}

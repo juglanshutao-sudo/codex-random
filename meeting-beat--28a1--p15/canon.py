@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import sys
+import tempfile
 from collections import deque
 from fractions import Fraction as F
 from itertools import combinations
@@ -27,8 +28,9 @@ def read_score(path):
     voices = score['voices']
     ids = [v['id'] for v in voices]
     note_ids = [n['id'] for n in notes]
-    if not ids or len(set(ids)) != len(ids) or any(not re.fullmatch(r'[A-Za-z0-9_-]+', i) for i in ids):
-        raise ValueError('声部 ID 须唯一，使用字母、数字、横线或下划线')
+    if (not ids or any(not isinstance(i,str) or not re.fullmatch(r'[A-Za-z0-9_-]+', i) for i in ids)
+            or len({i.casefold() for i in ids})!=len(ids) or any(i.casefold()=='mix' for i in ids)):
+        raise ValueError('声部 ID 须唯一（忽略大小写）且不能为 mix，使用字母、数字、横线或下划线')
     if not notes or len(set(note_ids)) != len(notes):
         raise ValueError('主题须含唯一编号的音符')
     last = F(0)
@@ -153,8 +155,7 @@ def write_csv(path, rows, fields=None):
         writer.writerows(rows)
 
 
-def publish(score, scenario, solution, out, table_only=False):
-    # Each run owns a new destination, so failures cannot leave old audio labeled feasible.
+def write_bundle(score, scenario, solution, out, table_only=False):
     out.mkdir(parents=True,exist_ok=False)
     write_json(out/'solution.json',solution)
     if solution['status'] == 'conflict':
@@ -170,6 +171,18 @@ def publish(score, scenario, solution, out, table_only=False):
     if not table_only:
         from render import render
         render(score,scenario,events,out)
+
+
+def publish(score, scenario, solution, out, table_only=False):
+    if out.exists():
+        raise FileExistsError(f'输出目录已存在：{out}')
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='.canon-',dir=out.parent) as temporary:
+        staged = Path(temporary)/'bundle'
+        write_bundle(score,scenario,solution,staged,table_only)
+        if out.exists():
+            raise FileExistsError(f'输出目录已存在：{out}')
+        staged.rename(out)
 
 
 def main():
