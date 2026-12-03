@@ -9,6 +9,7 @@ from pathlib import Path
 from src.format import FormatError, Program, assemble
 from src.checker import verify
 from src.machine import run
+from src.witness import witnesses
 
 
 def print_json(obj):
@@ -18,12 +19,13 @@ def print_json(obj):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
-    for name in ("assemble", "verify", "run"):
+    for name in ("assemble", "verify", "run", "witness"):
         sub = commands.add_parser(name)
         sub.add_argument("input", type=Path, help="assembly source, or .ulb JSON bytecode")
         if name == "run":
             sub.add_argument("--choices", default="", help="coin outcomes as 0/1 bits; default tail is zero")
             sub.add_argument("--fail-at", action="append", default=[], metavar="NAME#N[:KIND]")
+        if name in ("run", "witness"):
             sub.add_argument("--steps", type=int, default=1000)
     args = cli.parse_args()
     try:
@@ -33,6 +35,12 @@ def main():
             print_json(p.obj)
         elif args.command == "verify":
             result = verify(p)
+            print_json(result)
+            return 0 if result["accepted"] else 1
+        elif args.command == "witness":
+            if args.steps < 1:
+                raise FormatError("expected a positive step budget")
+            result = witnesses(p, str(args.input), args.steps)
             print_json(result)
             return 0 if result["accepted"] else 1
         else:

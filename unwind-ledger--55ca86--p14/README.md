@@ -2,6 +2,20 @@
 
 音轨程序在正常路径上关闭了句柄，第二次读取触发 IO 时还能关闭吗？展开账本把同一份教学字节码交给两个独立实现：一个沿控制流传播栈类型和资源所有权，另一个按给定的异常和分支选择执行，每次获取都分配可追踪的编号。适合编译原理课堂检查异常处理表的半开区间、演示移动语义和解释验证器的保守判定。
 
+## 从静态诊断生成重放输入
+
+```sh
+python3 ledger.py witness examples/retry-leak.asm
+python3 demo/witnesses.py
+python3 tests/loop_experiment.py > /tmp/ledger-loop.jsonl
+```
+
+retry-leak.asm 的第一次读取失败会进入重试处理器，第二次读取也失败才会泄漏。witness 输出可直接传给子进程的 replay 参数数组。此例推导出 `--fail-at 'read#1:IO' --fail-at 'read#2:IO'`。解释器确认两次注入都命中，最后一个入口帧仍持有 track，退出时编号 1 的释放次数为 0。[重放输出](evidence/v3/witness-tour.txt)
+
+对汇合冲突，工具分别验证两条路径实际抵达同一 pc 的栈和持有槽。路径可能抵达后正常结束，报告故将前驱帧角色与运行终态分列。对于 conservative.asm，常量 1 计算出真，而第二条静态路径需要假；工具将这一条标为 infeasible-path，并列出发生冲突的源行、所需值与计算值。[分支诊断](evidence/v3/conflict-witness.json)
+
+输入推导沿给定前驱链恢复每处 coin 的序号、read/call 的动态尝试次数和异常种类。UL1 的布尔值不能复制，整数常量与读取序号均可直接求值。随后独立解释器逐步比较 pc、实际进入边和终点类型/所有权。只有复现这些条件、命中所有注入且（对具体故障）重现原故障时才会报告 replayed。预算不足为 budget-unobserved；其他未能独立确认的候选为 unconfirmed。未遍历其他可能到达同一 pc 的历史路径。witness 的退出码沿用 verify；返回 1 表示静态验证拒绝，见证的具体分类在 JSON 中。
+
 ## 第一次实验
 
 需要 Python 3.9 或更高版本，仅使用标准库。从本目录运行。
@@ -69,3 +83,7 @@ python3 ledger.py run examples/track.asm --fail-at 'read#3'
 python3 ledger.py run examples/track.asm --fail-at 'read#2' --fail-at 'read#3'
 python3 ledger.py run examples/track.asm --fail-at 'read#2' --steps 5
 ```
+
+## 循环与组合故障实测
+
+mix-loop.asm 在每轮正常读取和受保护的 IO 出口都进入同一决策点。固定循环 1 至 5 次，对每种长度穷举所有读取失败子集。62 条调度中有 42 条包含至少两次失败，共发生 258 次读取。每条都在指定次数处实际抛错并恰好释放编号 1。该结果只覆盖本例、列出的次数与输入域。22 个单元测试还检查重新打开 JSON 字节码文件并重放、循环回边帧冲突、预算边界以及静态条件矛盾。[调度原始数据](evidence/v3/loop-trials.jsonl) · [测试记录](evidence/v3/tests.txt)

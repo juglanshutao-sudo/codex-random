@@ -39,12 +39,12 @@ def verify(p):
     def transfer(t, edge, st, own):
         new = Frame(tuple(st), frozenset(own))
         if not 0 <= t < len(p.code):
-            fail("fall-off", "execution reaches the end without ret or throw")
+            fail("fall-off", "execution reaches the end without ret or throw", edge=edge)
         src_scope, dest_scope = p.scopes[pc], p.scopes[t]
         if edge == "next" and op == "scope":
             src_scope += (args[0],)
         if src_scope[:len(dest_scope)] != dest_scope:
-            fail("scope-entry", f"{edge} jumps into scope {dest_scope}", target=t)
+            fail("scope-entry", f"{edge} jumps into scope {dest_scope}", target=t, edge=edge)
         escaping = [s for s in sorted(own) if not p.visible(s, t)]
         if escaping:
             fail("scope-leak", f"{edge} leaves owners {escaping} behind", target=t, edge=edge)

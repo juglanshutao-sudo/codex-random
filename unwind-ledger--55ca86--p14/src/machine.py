@@ -7,7 +7,7 @@ def run(p, choices="", failures=None, budget=1000):
     slots, releases, stack, trace = {}, {}, [], []
     calls, toss = Counter(), 0
     hits = {}
-    pc = 0
+    pc, via = 0, "entry"
 
     def finish(status, reason=None):
         selectors = []
@@ -37,9 +37,9 @@ def run(p, choices="", failures=None, budget=1000):
         if not 0 <= pc < len(p.code):
             return finish("fault", "fall-off")
         op, *a = p.code[pc]
-        step = dict(pc=pc, line=p.lines[pc], op=p.code[pc], slots=dict(slots), stack=list(stack))
+        step = dict(pc=pc, via=via, line=p.lines[pc], op=p.code[pc], slots=dict(slots), stack=list(stack))
         trace.append(step)
-        next_pc, kind = pc + 1, None
+        next_pc, kind, via = pc + 1, None, "next"
         if op == "open":
             if a[0] in slots:
                 return finish("fault", "overwrite")
@@ -81,12 +81,12 @@ def run(p, choices="", failures=None, budget=1000):
                 return finish("fault", "stack")
             stack.pop()
         elif op == "jump":
-            next_pc = a[0]
+            next_pc, via = a[0], "taken"
         elif op == "branch":
             if not stack or type(stack[-1]) is not bool:
                 return finish("fault", "stack")
             if stack.pop():
-                next_pc = a[0]
+                next_pc, via = a[0], "taken"
         elif op == "ret":
             if slots:
                 return finish("fault", "return-leak")
@@ -104,6 +104,7 @@ def run(p, choices="", failures=None, budget=1000):
             next_pc = min(matches, key=lambda g: g[1] - g[0])[3]
             stack = [kind]
             step["handler"] = next_pc
+            via = "catch:" + kind
         if 0 <= next_pc < len(p.code):
             dest = p.scopes[next_pc]
             source = p.scopes[pc] + ((a[0],) if op == "scope" else ())
@@ -111,5 +112,7 @@ def run(p, choices="", failures=None, budget=1000):
                 return finish("fault", "scope-entry")
             if any(p.slots[s] != dest[:len(p.slots[s])] for s in slots):
                 return finish("fault", "scope-leak")
+        else:
+            return finish("fault", "fall-off")
         pc = next_pc
     return finish("step-limit", "execution budget exhausted")

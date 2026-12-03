@@ -20,15 +20,16 @@
   "claim_event_id": "55ca865826-intake-P14",
   "claim_sequence": 1333,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v2-review-fix",
+  "status": "v3-frozen-awaiting-independent-retest",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "验证静态路径的可重放输入",
-  "version": "V2",
+  "blocker_or_next_action": "主写者安排独立复验",
+  "version": "V3",
   "run": "python3 ledger.py verify examples/track.asm",
-  "demo": "python3 demo/replay.py",
+  "demo": "python3 demo/witnesses.py",
   "review": {
-    "status": "v1 independently reviewed; V2 awaiting retest",
-    "finding": "absent fault coverage"
+    "status": "V1 independent review received; V2 and V3 retest pending",
+    "finding": "missing fault coverage",
+    "author_regression": "evidence/v2/tests.txt"
   }
 }
