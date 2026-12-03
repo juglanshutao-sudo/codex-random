@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇铃谱 · Sink Bell</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="mast"><span class="mark" aria-hidden="true">♩</span><div><span class="wordmark">SINK BELL</span><span class="brand">汇铃谱</span></div></div><button id="rulesOpen">玩法说明</button></header>
+<main>
+<div class="heading"><div><div class="kicker" id="chapter"></div><h1 id="title">汇铃谱</h1><p id="subtitle"></p></div><label class="selectLabel">曲目<select id="level" aria-label="选择关卡"></select></label></div>
+<div id="notice" role="status"></div>
+<div class="desk"><section class="mapCard" aria-label="投币网络"><div class="cardtop"><span>放电网络</span><span id="capacity"></span></div><div class="map" id="map"></div><div class="mapFoot"><span><i class="dot"></i> 站内枚数 / 放电阈值</span><span><i class="dot sinkDot"></i> 汇铃只收不发</span></div></section>
+<section class="scoreCard"><div class="cardtop"><span>逐拍铃谱</span><span id="beat"></span></div><div class="music" id="music"></div><div class="ledger"><h2>终局存量</h2><table id="ledger"></table></div><p id="gate"></p></section></div>
+<div id="result" role="status"></div>
+<section class="tray"><div class="trayTitle"><div class="kicker">COIN TRAY</div><h2>选择投币站</h2></div><div id="coins" class="coins"></div></section>
+<section class="console"><div><h2>演奏记录</h2><p id="summary"></p></div><div id="history"></div><div class="actions"><button id="undo">撤回一拍</button><button id="restart">重新演奏</button><button id="hint">求解提示</button><button id="next" hidden>下一曲 →</button></div></section>
+<section class="archive"><details id="tapes"><summary>存档与回放</summary><p>浏览器会保存当前进度。可导出 JSON 转移到其他设备，或逐拍查看已投筹码。</p><div class="actions"><button id="save">导出存档</button><label class="file">导入存档<input type="file" id="file" accept=".json,application/json"></label><button id="replay">逐拍回放</button></div><div id="replayArea" hidden><div id="frame"></div><div class="actions"><button id="prevFrame">上一帧</button><button id="nextFrame">下一帧</button></div></div></details></section>
+</main>
+<dialog id="rules"><h2>怎样敲出一首曲子</h2><ol><li>每拍选择一个有余币的站投一枚。站内筹码达到阈值时，它向每个邻点各发一枚。连锁持续到每个站都低于阈值。</li><li>流入 S 的总枚数就是这一拍的铃声，0 表示休止。实际数一旦偏离目标就失手，可撤回重试。</li><li>全部拍数结束时，还要让每站的存量符合目标。深层关卡有多余筹码。</li><li>烧灼门从已烧的 S 出发。存量大于等于未烧邻点数的站可烧。全烧通即为复发态。</li></ol><p id="lesson"></p><button id="closeRules">回到乐谱</button></dialog>
+<script src="/app.js"></script></body></html>
