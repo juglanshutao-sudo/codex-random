@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 from build import ROOT,browser
 from check import extract,tabletop
 parser=argparse.ArgumentParser()
-parser.add_argument('--out',type=Path,default=ROOT/'evidence/v1')
+parser.add_argument('--out',type=Path,default=ROOT/'evidence/v3')
 args=parser.parse_args()
 args.out.mkdir(exist_ok=True,parents=True)
 books=extract()
@@ -29,8 +29,8 @@ srv=ThreadingHTTPServer(('127.0.0.1',0),partial(ProjectPage,directory=str(ROOT))
 Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=browser(p)
-    for bits,viewport,label in [([0]*4,dict(width=1280,height=900),'desktop'),([1]*4,dict(width=390,height=844),'small')]:
-        ctx=b.new_context(viewport=viewport,is_mobile=label=='small',has_touch=label=='small',device_scale_factor=1)
+    for bits,viewport,label in [([0]*4,dict(width=1280,height=900),'desktop'),([1,0,0,0],dict(width=390,height=844),'small'),([0,0,1,0],dict(width=1280,height=900),'scarf-bowl'),([1,0,1,0],dict(width=390,height=844),'scarf-pit')]:
+        ctx=b.new_context(viewport=viewport,is_mobile=viewport['width']<500,has_touch=viewport['width']<500,device_scale_factor=1)
         page=ctx.new_page()
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
@@ -42,10 +42,14 @@ with sync_playwright() as p:
         for i,row in enumerate(paper):
             assert page.locator('#scene h2').inner_text()==row['title']
             assert row['heard'] in page.locator('.cue').inner_text()
-            if i==4: break
+            if 'witness' in row:
+                assert page.locator('.memory p').inner_text()==row['witness']
+            if i==4:
+                page.screenshot(path=str(args.out/(label+'-ending.png')))
+                break
             choice=page.locator('.choice').nth(bits[i])
             assert choice.inner_text()==row['spoken']
-            if label=='small': choice.tap()
+            if viewport['width']<500: choice.tap()
             else: choice.focus(); page.keyboard.press('Enter')
             if i==1:
                 page.reload()
@@ -59,12 +63,13 @@ with sync_playwright() as p:
         with page.expect_download() as dl: page.get_by_text('下载本场节目单').click()
         downloaded=Path(dl.value.path()).read_text()
         assert all(row['spoken'] in downloaded for row in paper)
+        assert all(row['witness'] in downloaded for row in paper if 'witness' in row)
         (args.out/(label+'-program.txt')).write_text(downloaded)
         page.reload()
         assert page.locator('.program li').count()==5
         page.get_by_text('再演一场').click()
         assert page.locator('#scene h2').inner_text()==paper[0]['title']
-        page.evaluate("localStorage.setItem('dijiao-late-broadcast-route-v1','{')")
+        page.evaluate("localStorage.clear();sessionStorage.setItem('dijiao-rehearsal-draft-v2','{'); localStorage.setItem('dijiao-late-broadcast-route-v1','{')")
         page.reload()
         assert page.locator('#scene h2').inner_text()==paper[0]['title']
         assert not errors

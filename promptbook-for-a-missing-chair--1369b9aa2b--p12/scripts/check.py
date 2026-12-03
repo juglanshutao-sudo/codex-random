@@ -7,7 +7,7 @@ import re
 import pymupdf
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from play import SCENES, ROLES
+from play import SCENES, ROLES, WITNESS
 
 def routes(scenes):
     edges={}
@@ -30,8 +30,8 @@ def routes(scenes):
         for _,word,target in sc['choices']:
             assert word not in edges, "duplicate cue"
             edges[word]=target
-    for sc in scenes.values():
-        for p in sc['paragraphs']:
+    for key,sc in scenes.items():
+        for p in [*sc['paragraphs'], *WITNESS.get(key,())]:
             for sentence in re.split('[。？！]',p):
                 assert not any(sentence.endswith(c) for c in edges),("false cue",sentence)
     visit('on',[])
@@ -76,6 +76,13 @@ def tabletop(leaves,bits):
     for i in range(5):
         role,page,title,text=leaves[cue]
         entry=dict(heard=cue,role=role,page=page,title=title)
+        if i>=3:
+            # Match the printed directions against the opening word heard on this route.
+            opening = records[1]['heard']
+            mark = re.search(r'〔搪瓷碗〕(.*?)〔桃核〕(.*?)(?:任选一句念出|两路同读)', text.replace('\n',''))
+            assert mark, text
+            entry['witness'] = mark[1 if opening=='搪瓷碗' else 2]
+            entry['object'] = opening
         if i<4:
             options=text.split('把声音交出去\n')[1].split(f'\n{page:02d}\n')[0]
             # Complete printed choices can wrap over lines. Each ends in a unique registered tail.
@@ -106,4 +113,8 @@ if __name__=='__main__':
     trials={''.join(map(str,t)):tabletop(leaves,t) for t in itertools.product(range(2),repeat=4)}
     for p,trial in zip(paths,trials.values()):
         assert [SCENES[k]['title'] for k in p]==[r['title'] for r in trial]
-    print(json.dumps(dict(route_count=len(paths),sheet_check='all imposed sides match exact logical pages',negative_controls=['missing receiver','duplicate cue'],table_reads={k:trials[k] for k in ('0000','1111')}),ensure_ascii=False,indent=2))
+        assert all(r['witness']==WITNESS[k][int(trial[1]['heard']=='桃核')] for k,r in zip(p[3:],trial[3:]))
+    for left,right in [('0000','1000'),('0010','1010')]:
+        assert trials[left][-1]['heard']==trials[right][-1]['heard']
+        assert trials[left][-1]['witness']!=trials[right][-1]['witness']
+    print(json.dumps(dict(route_count=len(paths),sheet_check='all imposed sides match exact logical pages',negative_controls=['missing receiver','duplicate cue'],table_reads={k:trials[k] for k in ('0000','1000','0010','1010')}),ensure_ascii=False,indent=2))
