@@ -22,3 +22,8 @@ else
     [ "$code" = 2 ] || exit "$code"
     echo 'diagnosed, exit 2'
 fi
+
+printf '\n%s\n' 'reopen a one-node proof for six new targets without fresh sampling'
+python3 omega.py examples/send.json --nodes 1 --witness-states 2 --export "$stage/partial.json"
+python3 omega.py examples/send.json --reuse "$stage/partial.json" --targets examples/send-new-targets.json --witness-states 0 --export "$stage/requeried.json"
+python3 check.py examples/send.json "$stage/requeried.json" --targets examples/send-new-targets.json

@@ -2,7 +2,7 @@
 import argparse
 import json
 import sys
-from model import Invalid, OMEGA, digest, fields, read_json, validate
+from model import Invalid, OMEGA, digest, fields, read_json, validate, with_targets
 
 
 def require(test, message):
@@ -104,13 +104,11 @@ def verify(net, cert):
         fields(query, ["target", "status", "node", "witness"], loc)
         exact(query["target"], target, loc + ".target")
         first = next((j for j, n in enumerate(nodes) if all(enough(x, y) for x, y in zip(n["mark"], target))), None)
-        status = "covered" if first is not None else ("uncoverable" if complete else "unknown")
-        exact(query["status"], status, loc + ".status")
         exact(query["node"], first, loc + ".node")
         witness = query["witness"]
         if witness is not None:
             fields(witness, ["trace", "final"], loc + ".witness")
-            require(first is not None and type(witness["trace"]) is list, loc + ": unexpected witness")
+            require(type(witness["trace"]) is list, loc + ": expected witness trace")
             state = net["initial"]
             for s in witness["trace"]:
                 require(type(s) is str and s in by_name, loc + ": unknown witness transition")
@@ -118,7 +116,10 @@ def verify(net, cert):
                 require(state is not None, loc + ": disabled witness transition")
             exact(witness["final"], state, loc + ".witness.final")
             require(all(x >= y for x, y in zip(state, target)), loc + ": trace falls below target")
+            require(first is not None or not complete, loc + ": witness contradicts complete tree")
             traces += 1
+        status = "covered" if first is not None or witness is not None else ("uncoverable" if complete else "unknown")
+        exact(query["status"], status, loc + ".status")
     expected_places = []
     for j, place in enumerate(net["places"]):
         labels = [n["mark"][j] for n in nodes]
@@ -137,9 +138,14 @@ def main():
     parser = argparse.ArgumentParser(description="Independently verify an omega-tree/1 certificate against the input model.")
     parser.add_argument("model")
     parser.add_argument("certificate")
+    parser.add_argument("--targets", metavar="FILE", help="check claims against this JSON array of targets")
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(read_json(args.model), read_json(args.certificate)), indent=2))
+        net = read_json(args.model)
+        validate(net)
+        if args.targets:
+            net = with_targets(net, read_json(args.targets))
+        print(json.dumps(verify(net, read_json(args.certificate)), indent=2))
     except (OSError, ValueError, RecursionError) as exc:
         print(f"invalid: {exc}", file=sys.stderr)
         return 2

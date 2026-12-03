@@ -62,6 +62,12 @@ def validate(net):
         natural_vector(target, n, f"targets[{i}]")
 
 
+def with_targets(net, targets):
+    queried = dict(net, targets=targets)
+    validate(queried)
+    return queried
+
+
 def digest(net):
     data = json.dumps(net, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(data.encode("utf8")).hexdigest()

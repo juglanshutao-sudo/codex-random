@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
-from engine import analyze
-from model import read_json, validate
+from engine import analyze, requery
+from model import read_json, validate, with_targets
 
 
 def human(net, result):
@@ -60,17 +60,27 @@ def save(path, data):
 def main():
     p = argparse.ArgumentParser(description="Compute an ancestor-accelerated coverability tree of a weighted P/T net.")
     p.add_argument("model", help="JSON model and targets")
-    p.add_argument("--nodes", type=int, default=10000, help="maximum tree nodes, including root (default 10000)")
+    p.add_argument("--nodes", type=int, help="maximum tree nodes, including root (default 10000)")
     p.add_argument("--witness-states", type=int, default=2000, help="ordinary BFS state budget, 0 disables traces")
+    p.add_argument("--targets", metavar="FILE", help="JSON array of replacement finite target markings")
+    p.add_argument("--reuse", metavar="TREE", help="verify an existing certificate against MODEL and reuse its nodes and traces")
     p.add_argument("--export", metavar="FILE", help="save independent checker's JSON certificate")
     p.add_argument("--json", action="store_true", help="print the certificate as JSON")
     args = p.parse_args()
     try:
         net = read_json(args.model)
         validate(net)
-        if args.export and Path(args.export).resolve() == Path(args.model).resolve():
-            raise ValueError("choose an export file different from the input model")
-        result = analyze(net, args.nodes, args.witness_states)
+        input_paths = [args.model, args.reuse, args.targets]
+        if args.export and Path(args.export).resolve() in {Path(p).resolve() for p in input_paths if p}:
+            raise ValueError("choose an export file different from all input files")
+        targets = read_json(args.targets) if args.targets else net["targets"]
+        if args.reuse:
+            if args.nodes is not None:
+                raise ValueError("--reuse keeps the saved tree budget; omit --nodes")
+            result = requery(net, read_json(args.reuse), targets, args.witness_states)
+        else:
+            result = analyze(with_targets(net, targets), 10000 if args.nodes is None else args.nodes,
+                             args.witness_states)
         if args.export:
             save(args.export, result)
         if args.json:

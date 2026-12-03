@@ -1,6 +1,6 @@
 """Ancestor-only Karp–Miller tree. IDs follow breadth-first model transition order."""
 from collections import deque
-from model import OMEGA, digest
+from model import OMEGA, digest, with_targets
 
 
 def below(left, right):
@@ -61,7 +61,7 @@ def tree(net, limit):
 
 
 def sample(net, targets, budget):
-    """Bounded ordinary BFS, only for human-sized concrete witness traces."""
+    """Bounded ordinary BFS over finite markings. Each hit is a positive proof."""
     if not budget or not targets:
         return {}
     start = tuple(net["initial"])
@@ -97,16 +97,36 @@ def sample(net, targets, budget):
 def analyze(net, limit, witness_budget):
     if type(limit) is not int or limit < 1 or type(witness_budget) is not int or witness_budget < 0:
         raise ValueError("nodes must be positive and witness states nonnegative")
-    nodes = tree(net, limit)
+    return describe(net, tree(net, limit), limit, witness_budget)
+
+
+def requery(net, cert, targets, witness_budget):
+    # Verify all provenance, edges, accelerations and existing concrete witnesses first.
+    from check import verify
+    verify(net, cert)
+    queried_net = with_targets(net, targets)
+    traces = [{"trace": [], "final": net["initial"]}]
+    traces.extend(q["witness"] for q in cert["queries"] if q["witness"] is not None)
+    return describe(queried_net, cert["nodes"], cert["node_budget"], witness_budget, traces)
+
+
+def describe(net, nodes, limit, witness_budget, traces=()):
+    if type(witness_budget) is not int or witness_budget < 0:
+        raise ValueError("witness states must be nonnegative")
     complete = not any(n["missing"] for n in nodes)
     queries = []
     for target in net["targets"]:
         hit = next((i for i, n in enumerate(nodes) if below(target, n["mark"])), None)
-        status = "covered" if hit is not None else ("uncoverable" if complete else "unknown")
-        queries.append(dict(target=target, status=status, node=hit, witness=None))
-    examples = sample(net, [tuple(q["target"]) for q in queries if q["status"] == "covered"], witness_budget)
+        cached = next((w for w in traces if below(target, w["final"])), None)
+        status = "covered" if hit is not None or cached is not None else ("uncoverable" if complete else "unknown")
+        queries.append(dict(target=target, status=status, node=hit, witness=cached))
+    pending = [tuple(q["target"]) for q in queries if q["status"] != "uncoverable" and q["witness"] is None]
+    examples = sample(net, pending, witness_budget)
     for q in queries:
-        q["witness"] = examples.get(tuple(q["target"]))
+        if q["witness"] is None:
+            q["witness"] = examples.get(tuple(q["target"]))
+        if q["witness"] is not None:
+            q["status"] = "covered"
     places = []
     for p, name in enumerate(net["places"]):
         hit = next((i for i, node in enumerate(nodes) if node["mark"][p] == OMEGA), None)

@@ -1,0 +1,6 @@
+exact reachability oracle [(1, 0, 2), (1, 1, 1), (3, 0, 0)] 64 targets 12 covered 0
+certificate re-open {   "verified": true,   "complete": true,   "nodes_checked": 4,   "edges_checked": 3,   "accelerations_checked": 0,   "traces_replayed": 12,   "open_edges": 0 }
+incorrect open branch 2 invalid: nodes[0]: enabled branches mismatch
+one enabled firing, budget 1 symbolic / 2 concrete [('covered', {'trace': ['send'], 'final': [0, 1]}), ('unknown', None)] 0
+model as export 2 preserved True
+boolean arc 2 invalid: transitions[0].pre: expected 2 nonnegative integers
