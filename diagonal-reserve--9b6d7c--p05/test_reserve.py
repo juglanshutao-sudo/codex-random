@@ -19,10 +19,11 @@ class ReportTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.work = Path(self.temp.name)
 
-    def run_cli(self, as_of, tail="1", source=SOURCE, out="out", success=True):
+    def run_cli(self, as_of, tail="1", source=SOURCE, out="out", success=True, start=None):
         path = self.work / out
+        extra = ["--backtest-from", str(start)] if start is not None else []
         result = subprocess.run([sys.executable, str(ROOT / "reserve.py"), str(source),
-                                 "--as-of", str(as_of), "--tail", tail, "--out", str(path)],
+                                 "--as-of", str(as_of), "--tail", tail, "--out", str(path), *extra],
                                 capture_output=True, text=True)
         if success:
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -146,6 +147,34 @@ class ReportTests(unittest.TestCase):
         self.assertNotEqual(h1, h2)
         for p in before.glob("*.csv"):
             self.assertEqual(p.read_bytes(),(after/p.name).read_bytes())
+
+    def test_rolling_raw_oracle_and_open_end(self):
+        raa = self.run_cli(1989, start=1981)
+        oracle = subprocess.run([sys.executable, str(ROOT/"research/check_vintages.py"), str(raa)],
+                                capture_output=True, text=True)
+        self.assertEqual(oracle.returncode, 0, oracle.stderr)
+        opened = self.run_cli(1990, start=1989, out="open")
+        vintages = self.rows(opened,"vintages")
+        self.assertEqual((vintages[-1]["missing_actual"], vintages[-1]["coverage_pct"],
+                          vintages[-1]["mae"]), ("9","",""))
+        self.assertEqual(vintages[0]["mae"],"1754.50")
+        self.assertIn("backtest-from", self.run_cli(1989,start=1990,out="invalid",success=False))
+        self.assertFalse((self.work/"invalid").exists())
+
+    def test_each_vintage_fits_only_observations_then_available(self):
+        def read_run(out, table, year):
+            return [r for r in self.rows(out,table) if r["as_of"]==str(year)]
+        body = "origin,1,2,3\n2020,20,40,50\n2021,10,30,40\n2022,12,17,20\n2023,20,22,\n"
+        base = self.run_cli(2022,start=2020,source=self.sample(body))
+        changed = self.run_cli(2022,start=2020,source=self.sample(body.replace(",40,50",",40,60")),
+                               out="changed")
+        for year in (2020,2021):
+            self.assertEqual(read_run(base,"vintage_factors",year), read_run(changed,"vintage_factors",year))
+            before = read_run(base,"vintage_holdouts",year)
+            after = read_run(changed,"vintage_holdouts",year)
+            self.assertEqual([r["predicted"] for r in before],[r["predicted"] for r in after])
+        self.assertNotEqual(read_run(base,"vintage_factors",2022), read_run(changed,"vintage_factors",2022))
+        self.assertNotEqual(read_run(base,"vintage_holdouts",2021), read_run(changed,"vintage_holdouts",2021))
 
     def test_output_preserved_on_retry(self):
         first = self.run_cli(1990)

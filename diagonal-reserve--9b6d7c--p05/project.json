@@ -1,0 +1,21 @@
+{
+  "project_id": "20261202-9b6d7c-P05",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P05",
+  "title": "赔款发展三角回测台",
+  "category": "C",
+  "core_mechanism": "按事故年与发展期封存日历估值截面，以相同事故年的分子分母聚合链梯发展，逐期计算未决赔款，并滚动比较下一对角线与同格持平基线。",
+  "version": "V3",
+  "status": "待终验",
+  "keywords": ["赔款三角","准备金","chain ladder","滚动回测","精算"],
+  "run": "python -B reserve.py examples/raa.csv --backtest-from 1981 --as-of 1989 --tail 1 --out rolling-raa",
+  "demo": "evidence/raa-rolling/vintages.csv",
+  "review": "reviews/",
+  "code_evidence": [
+    {"code":"reserve.py (observed_at, fit, project)","evidence":"evidence/raa-1990/summary.json"},
+    {"code":"reserve.py (reconciliation, project)","evidence":"evidence/rounding-2021/reserves.csv"},
+    {"code":"reserve.py (rolling_report, metrics)","evidence":"evidence/raa-rolling/vintage_holdouts.csv"},
+    {"code":"research/check_vintages.py","evidence":"evidence/v3-raw-check.json"},
+    {"code":"test_reserve.py","evidence":"evidence/v3-tests.txt"}
+  ]
+}

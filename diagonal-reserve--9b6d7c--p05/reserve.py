@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -139,38 +140,91 @@ def project(observed, links, width, tail):
     }
 
 
+@dataclass(frozen=True)
+class Score:
+    calendar: int
+    origin: int
+    age: int
+    baseline: Fraction | None
+    predicted: Fraction | None
+    actual: Fraction | None
+    status: str
+
+    def export(self):
+        error = self.predicted - self.actual if self.status == "scored" else None
+        base_error = self.baseline - self.actual if self.status == "scored" else None
+        return (self.calendar, self.origin, self.age, fmt(self.baseline), fmt(self.predicted),
+                fmt(self.actual), fmt(error), fmt(base_error), self.status,
+                str(error) if error is not None else "", str(base_error) if base_error is not None else "")
+
+
+FACTOR_FIELDS = "from_age,to_age,pairs,denominator,numerator,factor,status"
+SCORE_FIELDS = ("calendar,origin,age,baseline,predicted,actual,pred_minus_actual,"
+                "baseline_minus_actual,status,error_exact,baseline_error_exact")
+
+
 def score_next(triangle, observed, links, width, as_of):
     results = []
-    errors = []
-    existing_actual = 0
     for origin, row in triangle.items():
         age = as_of+2-origin
         if not 1 <= age <= width:
             continue
         actual = row[age-1]
-        predicted = baseline = error = base_error = None
+        predicted = baseline = None
         if origin not in observed:
             status = "new_origin"
         else:
-            existing_actual += actual is not None
             baseline = observed[origin][-1]
             link, status = links[age-1]
             predicted = baseline * link if link is not None else None
             if actual is None:
                 status = "missing_actual" if link is not None else f"{status}+missing_actual"
-            if predicted is not None and actual is not None:
-                error = predicted - actual
-                base_error = baseline - actual
-                errors.append((error, base_error))
+            elif link is not None:
                 status = "scored"
-        results.append((as_of+1, origin, age, fmt(baseline), fmt(predicted), fmt(actual),
-                        fmt(error), fmt(base_error), status))
+        results.append(Score(as_of+1, origin, age, baseline, predicted, actual, status))
+    return results
+
+
+def metrics(scores):
+    existing = [s for s in scores if s.status != "new_origin"]
+    with_actual = sum(s.actual is not None for s in existing)
+    matched = [s for s in existing if s.status == "scored"]
+    errors = [s.predicted-s.actual for s in matched]
     n = len(errors)
-    return results, {
-        "calendar_year": as_of+1, "existing_with_actual": existing_actual,
-        "scored": n, "mae": fmt(sum(abs(e) for e, _ in errors)/n) if n else None,
-        "same_cells_latest_mae": fmt(sum(abs(e) for _, e in errors)/n) if n else None
+    return {
+        "existing_due": len(existing), "existing_with_actual": with_actual,
+        "missing_actual": len(existing)-with_actual, "unestimable_with_actual": with_actual-n,
+        "new_origins": len(scores)-len(existing), "scored": n,
+        "coverage_pct": fmt(Fraction(100*n, with_actual)) if with_actual else None,
+        "mae": fmt(sum(abs(e) for e in errors)/n) if n else None,
+        "same_cells_latest_mae": fmt(sum(abs(s.baseline-s.actual) for s in matched)/n) if n else None,
+        "mean_signed_error": fmt(sum(errors)/n) if n else None,
     }
+
+
+def rolling_report(triangle, width, start, end, end_factors, end_scores):
+    vintages = []
+    factors = []
+    all_scores = []
+    for cutoff in range(start, end+1):
+        if cutoff == end:
+            factor_rows, scores = end_factors, end_scores
+        else:
+            observed = observed_at(triangle, cutoff)
+            links, factor_rows, _ = fit(observed, width)
+            scores = score_next(triangle, observed, links, width, cutoff)
+        vintages.append({"as_of": cutoff, "target_calendar": cutoff+1, **metrics(scores)})
+        factors.extend((cutoff, *row) for row in factor_rows)
+        all_scores.extend(scores)
+    tables = [
+        ("vintages", ",".join(vintages[0]), (r.values() for r in vintages)),
+        ("vintage_factors", "as_of,"+FACTOR_FIELDS, factors),
+        ("vintage_holdouts", "as_of,"+SCORE_FIELDS,
+         ((s.calendar-1, *s.export()) for s in all_scores)),
+    ]
+    summary = {"from_as_of": start, "through_as_of": end, "cutoffs": len(vintages),
+               "pooled": metrics(all_scores)}
+    return tables, summary
 
 
 def write_csv(path, header, rows):
@@ -180,9 +234,11 @@ def write_csv(path, header, rows):
         writer.writerows(rows)
 
 
-def run(path, as_of, tail_text, output):
+def run(path, as_of, tail_text, output, backtest_from=None):
     if not 1000 <= as_of <= 9999:
         raise ValueError("as-of must be a four-digit calendar year")
+    if backtest_from is not None and not 1000 <= backtest_from <= as_of:
+        raise ValueError("backtest-from must be a four-digit year no later than as-of")
     tail = number(tail_text, monetary=False)
     if tail == 0:
         raise ValueError("tail factor must be positive")
@@ -192,15 +248,19 @@ def run(path, as_of, tail_text, output):
     observed = observed_at(triangle, as_of)
     links, factors, pairs = fit(observed, width)
     cells, reserves, totals = project(observed, links, width, tail)
-    scores, coverage = score_next(triangle, observed, links, width, as_of)
+    scores = score_next(triangle, observed, links, width, as_of)
+    coverage = {"calendar_year": as_of+1, **metrics(scores)}
     summary = dict(as_of=as_of, tail=tail_text, source_sha256=source_hash, totals=totals, next_diagonal=coverage)
     tables = [
-        ("factors", "from_age,to_age,pairs,denominator,numerator,factor,status", factors),
+        ("factors", FACTOR_FIELDS, factors),
         ("pairs", "from_age,to_age,origin,from_calendar,to_calendar,start,end,increment", pairs),
         ("triangle", "origin,age,calendar,cumulative,status", cells),
         ("reserves", "origin,latest_age,latest,ultimate,outstanding,status,display_adjustment,ultimate_exact,outstanding_exact", reserves),
-        ("holdout", "calendar,origin,age,baseline,predicted,actual,pred_minus_actual,baseline_minus_actual,status", scores)
+        ("holdout", SCORE_FIELDS, (s.export() for s in scores))
     ]
+    if backtest_from is not None:
+        extra, summary["rolling"] = rolling_report(triangle, width, backtest_from, as_of, factors, scores)
+        tables.extend(extra)
     # Publish only after all files are complete, on the same filesystem.
     with TemporaryDirectory(dir=output.parent) as work:
         stage = Path(work) / "report"
@@ -218,9 +278,11 @@ def main():
     parser.add_argument("--as-of", type=int, required=True, help="last calendar year visible to fitting")
     parser.add_argument("--tail", required=True, help="positive multiplier from final age to ultimate")
     parser.add_argument("--out", type=Path, required=True, help="new directory under an existing parent")
+    parser.add_argument("--backtest-from", type=int, metavar="YEAR",
+                        help="refit each year from YEAR through --as-of and score the following diagonal")
     args = parser.parse_args()
     try:
-        summary = run(args.triangle, args.as_of, args.tail, args.out)
+        summary = run(args.triangle, args.as_of, args.tail, args.out, args.backtest_from)
     except (OSError, ValueError, csv.Error) as exc:
         parser.exit(2, f"reserve: {exc}\n")
     print(json.dumps(summary, indent=2))
