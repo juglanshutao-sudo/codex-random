@@ -1,0 +1,46 @@
++ python3 -V
+Python 3.12.14
++ uname -srm
+Linux 6.18.64 x86_64
++ python3 -B -m unittest -v
+test_bad_inputs (test_orbit.OrbitTests.test_bad_inputs) ... ok
+test_grid (test_orbit.OrbitTests.test_grid) ... ok
+test_halving_accounting (test_orbit.OrbitTests.test_halving_accounting) ... ok
+test_reference_examples (test_orbit.OrbitTests.test_reference_examples) ... ok
+test_sign_and_improper (test_orbit.OrbitTests.test_sign_and_improper) ... ok
+test_audit_against_raw_rows (test_sensitivity.SensitivityTests.test_audit_against_raw_rows) ... ok
+test_frozen_mixed_reference (test_sensitivity.SensitivityTests.test_frozen_mixed_reference) ... ok
+test_validation (test_sensitivity.SensitivityTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.283s
+
+OK
++ python3 -B experiment.py
++ cmp evidence/v1-experiment.jsonl replay.jsonl
++ python3 -B model_compare.py
++ cmp evidence/v2-models.jsonl replay-v2.jsonl
++ python3 -B sensitivity.py examples/mixed.json --weights 1 4 16
++ cmp evidence/v3-mixed.json replay-mixed.json
++ python3 -B sensitivity.py examples/dense.json --weights 1 4 16
++ cmp evidence/v3-dense.json replay-dense.json
++ python3 -B /workspace/1369b9aa2b-work/_lab/batches/20261202-1369b9aa2b/reviews/P04/replicate-oracle.py
+Floyd cycle oracle matched 1212 shapes
+short none {'raw': 60, 'walk': 46, 'order': 145} []
+short shared {'raw': 60, 'walk': 56, 'order': 155} []
+mixed none {'raw': 5562, 'walk': 1907, 'order': 415} [7]
+mixed shared {'raw': 5562, 'walk': 1927, 'order': 435} [7]
+dense none {'raw': 14364, 'walk': 5328, 'order': 2304} []
+dense shared {'raw': 14364, 'walk': 865, 'order': 802} []
+forward flips [7]
+trial_mod weight 1 final gap -1492 cumulative signs [1, 1, 1, 1, 1, 1, -1, -1, -1, -1]
+trial_mod weight 4 final gap -1123 cumulative signs [1, 1, 1, 1, 1, 1, 1, -1, -1, -1]
+trial_mod weight 16 final gap 353 cumulative signs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+trial_mod weight 64 final gap 6257 cumulative signs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+reverse flips []
+trial_mod weight 1 final gap -1492 cumulative signs [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+trial_mod weight 4 final gap -1123 cumulative signs [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+trial_mod weight 16 final gap 353 cumulative signs [1, -1, -1, -1, -1, -1, 1, 1, 1, 1]
+trial_mod weight 64 final gap 6257 cumulative signs [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+SymPy 1.14.0: all 183 shape/certificate checks passed.
+Three stream orders tied exactly at 1615/123; one step (1/123) below and above gave -1 and +1 event.
