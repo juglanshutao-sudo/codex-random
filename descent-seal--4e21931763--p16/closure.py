@@ -2,23 +2,33 @@
 from collections import defaultdict
 from language import digest, require
 
-SCHEMA = "descent-seal/1"
+SCHEMA = "descent-seal/2"
 
 
-def generators(source):
+def relation(param, arg, positive, schema):
+    if arg == {"pred": param}:
+        return "<"
+    if arg == param:
+        return "="
+    if schema == SCHEMA and arg == 0:
+        return "<" if param in positive else "="
+    return "."
+
+
+def generators(source, schema=SCHEMA):
     edges = []
     for name, fn in sorted(source["functions"].items()):
-        def visit(node, site):
+        def visit(node, site, positive):
             if "if0" in node:
-                visit(node["zero"], site + ".z")
-                visit(node["positive"], site + ".p")
+                visit(node["zero"], site + ".z", positive)
+                visit(node["positive"], site + ".p", positive | {node["if0"]})
             elif "call" in node:
                 rows = []
                 for p in fn["params"]:
-                    rows.append("".join("<" if a == {"pred": p} else "=" if a == p else "."
+                    rows.append("".join(relation(p, a, positive, schema)
                                         for a in node["args"]))
                 edges.append((site, name, node["call"], tuple(rows)))
-        visit(fn["body"], name)
+        visit(fn["body"], name, set())
     return edges
 
 

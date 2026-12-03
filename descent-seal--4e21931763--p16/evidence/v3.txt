@@ -1,0 +1,102 @@
+$ python3 -B seal.py check examples/reset.json --save evidence/reset.cert.json
+PROVED | 1 functions
+Rows = caller parameters; columns = callee parameters; < strict, = nonincrease, . unknown
+1 graphs | 1 idempotents
+CALL reset.p: reset -> reset
+  source  n
+       n  <
+#0 reset -> reset | strict: n
+[exit 0]
+
+$ python3 -B replay.py examples/reset.json evidence/reset.cert.json
+VERIFIED proved | 1 call sites | 1 graphs | 1 idempotents
+[exit 0]
+
+$ python3 -B replay.py examples/reset.json evidence/reset.v1.cert.json
+VERIFIED unproved | 1 call sites | 1 graphs | 1 idempotents
+[exit 0]
+
+$ python3 -B seal.py explain examples/reset.json evidence/reset.cert.json 0
+VERIFIED proved | 1 call sites | 1 graphs | 1 idempotents
+CALL reset.p: reset -> reset
+  guards: n>0
+  reset.n <- 0
+  zero rule: zero is below each positive parameter and <= every natural
+  source  n
+       n  <
+  accumulated #0: reset -> reset
+    source  n
+         n  <
+[exit 0]
+
+$ python3 -B seal.py explain examples/reset.json evidence/reset.v1.cert.json 0
+VERIFIED unproved | 1 call sites | 1 graphs | 1 idempotents
+CALL reset.p: reset -> reset
+  guards: n>0
+  reset.n <- 0
+  zero rule: constants give no arc in schema 1
+  source  n
+       n  .
+  accumulated #0: reset -> reset
+    source  n
+         n  .
+[exit 0]
+
+$ python3 -B seal.py probe examples/reset.json evidence/reset.cert.json --node 0
+#0 | reset.p
+One traversal: feasible from [1]
+Two consecutive traversals: impossible: lap 2, site reset.p requires n > 0
+One-lap fixed point: none. Other paths and longer periods are outside this query.
+[exit 0]
+
+$ python3 -B seal.py probe examples/lost.json evidence/lost.cert.json
+#0 | once.z
+One traversal: feasible from [0]
+Two consecutive traversals: impossible: lap 2, site once.z requires n = 0
+One-lap fixed point: none. Other paths and longer periods are outside this query.
+[exit 0]
+
+$ python3 -B seal.py check examples/repeat.json --save evidence/repeat.cert.json
+UNPROVED | 1 functions
+Rows = caller parameters; columns = callee parameters; < strict, = nonincrease, . unknown
+2 graphs | 1 idempotents
+CALL swap.p: swap -> swap
+  source  a  b
+       a  .  =
+       b  =  .
+#1 swap -> swap | strict: (none)
+Abstract cycle: swap.p -> swap.p
+[exit 1]
+
+$ python3 -B replay.py examples/repeat.json evidence/repeat.cert.json
+VERIFIED unproved | 1 call sites | 2 graphs | 1 idempotents
+[exit 0]
+
+$ python3 -B seal.py probe examples/repeat.json evidence/repeat.cert.json
+#1 | swap.p -> swap.p
+One traversal: feasible from [1, 1]
+Two consecutive traversals: feasible from [1, 1]
+Concrete repeating state: swap[1, 1]; one lap replayed.
+[exit 0]
+
+$ python3 -B seal.py probe examples/relay.json evidence/relay.cert.json --node 2 --json
+{"entry": "left", "path": ["left.p", "right"], "one_lap": {"feasible": true, "example": [1, 0]}, "two_laps": {"feasible": true, "example": [2, 0]}, "fixed_point": null}
+[exit 0]
+
+$ python3 -B seal.py probe examples/relay.json evidence/relay.cert.json --node 0
+ERROR: selected matrix is not a self-loop
+[exit 2]
+
+$ python3 -B verify_guards.py
+reset.v1.cert.json VERIFIED unproved | 1 call sites | 1 graphs | 1 idempotents
+reset.cert.json VERIFIED proved | 1 call sites | 1 graphs | 1 idempotents
+all 25 assignments x,y=0..4 checked against their exact branch and emitted arcs
+positive-guard zero strict; zero/untested weak; 3 unknown; legacy downgrade/upgrade mismatch rejected
+[exit 0]
+
+$ python3 -B verify_probe.py
+122 one- and two-edge paths checked on 81 concrete starts each; finite traversal and fixed-point results agree
+7 source fixtures including mutual, mixed arities, empty parameter tuple and guard conflicts
+CLI reopened current and legacy archives; rejected non-loops, corrupt and incomplete archives
+[exit 0]
+

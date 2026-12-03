@@ -5,15 +5,17 @@ from collections import defaultdict
 from language import canonical, digest, program, read_json, require
 
 
-def call_sites(source):
+def call_sites(source, schema):
     sites = {}
     for name, definition in source["functions"].items():
         params = definition["params"]
-        pending = [(name, definition["body"])]
+        pending = [(name, definition["body"], ())]
         while pending:
-            address, expr = pending.pop()
+            address, expr, guards = pending.pop()
             if "if0" in expr:
-                pending.extend([(address + ".p", expr["positive"]), (address + ".z", expr["zero"])])
+                index = params.index(expr["if0"])
+                pending.extend([(address + ".p", expr["positive"], guards + (index,)),
+                                (address + ".z", expr["zero"], guards)])
             if "call" in expr:
                 arcs = set()
                 for j, arg in enumerate(expr["args"]):
@@ -21,6 +23,9 @@ def call_sites(source):
                         arcs.add((params.index(arg), j, False))
                     elif isinstance(arg, dict):
                         arcs.add((params.index(arg["pred"]), j, True))
+                    elif schema == "descent-seal/2" and arg == 0:
+                        for row in range(len(params)):
+                            arcs.add((row, j, row in guards))
                 sites[address] = (name, expr["call"], frozenset(arcs))
     return sites
 
@@ -37,14 +42,14 @@ def joined(left, right):
 
 
 def verify(source, cert):
-    require(isinstance(cert, dict) and cert.get("schema") == "descent-seal/1", "unknown certificate schema")
+    require(isinstance(cert, dict) and cert.get("schema") in ("descent-seal/1", "descent-seal/2"), "unknown certificate schema")
     require(cert.get("source_sha256") == digest(source), "different source")
     require(set(cert) == {"schema", "source_sha256", "nodes", "loops", "status", "witness"},
             "expected a completed certificate; check its fields and resource status")
     nodes = cert["nodes"]
     require(isinstance(nodes, list) and len(nodes) <= 100000, "invalid node table")
     functions = source["functions"]
-    sites = call_sites(source)
+    sites = call_sites(source, cert["schema"])
     outgoing = defaultdict(set)
     for edge in sites.values():
         outgoing[edge[0]].add(edge)

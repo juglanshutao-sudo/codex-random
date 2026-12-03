@@ -1,0 +1,2 @@
+{"functions":{"swap":{"params":["a","b"],"body":{"if0":"b",
+  "zero":{"return":0},"positive":{"call":"swap","args":["b","a"]}}}}}

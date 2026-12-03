@@ -46,7 +46,10 @@ def run():
     cert = analyze(source, 5)
     assert (cert["status"], len(cert["nodes"]), len(cert["loops"])) == ("proved", 5, 2)
     assert analyze(source, 4)["status"] == "budget"
-    assert cert == read_json(BASE / "evidence/relay.cert.json")
+    legacy = read_json(BASE / "evidence/relay.cert.json")
+    assert legacy["schema"] == "descent-seal/1"
+    assert {**cert, "schema": legacy["schema"]} == legacy
+    verify(source, legacy)
     for n, tag in product(range(10), repeat=2):
         assert evaluate(source, "left", [n, tag], 2*n) == {"status":"returned","value":tag,"calls":2*n}
     print("100 concrete relay inputs match return value and exact tail-call count")

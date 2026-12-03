@@ -17,7 +17,7 @@ python3 -B seal.py run examples/relay.json left 3 19 --trace
 
 `left(remaining, tag)` 在 `remaining>0` 时去 `right(tag, remaining-1)`，随后回到 `left(remaining-1, tag)`。两张直接矩阵都没有严格对角元。闭包有 5 张不同的矩阵，第 2 号自环在 `remaining` 上严格下降，第 3 号在 `right.count` 上严格下降。实跑从 `left(3,19)` 经六次尾调用返回 19。
 
-[完整演示和退出码](evidence/demo.txt) · [可重开的成功证书](evidence/relay.cert.json) · [可重开的未证明见证](evidence/lost.cert.json)
+[V3 守卫、可达性与退出码](evidence/v3.txt) · [V1 完整演示](evidence/demo.txt) · [可重开的成功证书](evidence/relay.cert.json) · [可重开的未证明见证](evidence/lost.cert.json)
 
 ## 写一个程序
 
@@ -31,7 +31,7 @@ python3 -B seal.py run examples/relay.json left 3 19 --trace
 
 每个函数声明有序的 `params` 和一个 `body`。分支使用 `if0/zero/positive`，可以嵌套；同一路径每个参数最多测试一次。叶子是 `return` 或尾调用 `call/args`。表达式可用自然数常量、参数名和已知为正的参数的 `pred`。禁止负数、布尔值、重复键、缺分支、未声明的变量、错误元数或越过守卫的前驱。函数数为 1–32，每个函数 0–8 个参数。入口名和参数名使用 ASCII 字母、数字、下划线，最长 64 字符，开头须为字母或下划线。
 
-每条路径含唯一调用地址，如 `left.p` 是该函数正分支，`.z` 是零分支。复合矩阵始终以初始调用者参数为行、最终被调者参数为列。`<` 表示列参数严格小于行参数，`=` 表示小于等于，`.` 表示缺乏比较信息。复制参数产生弱弧，受守卫的前驱产生严格弧，常量保守地产生未知列。用一对明确的函数名保留零行和零列矩阵的类型。
+每条路径含唯一调用地址，如 `left.p` 是该函数正分支，`.z` 是零分支。复合矩阵始终以初始调用者参数为行、最终被调者参数为列。`<` 表示列参数严格小于行参数，`=` 表示小于等于，`.` 表示缺乏比较信息。复制参数产生弱弧，受守卫的前驱产生严格弧，在证书格式 2 中，字面量 0 对已知为正的行参数产生严格弧，对其他自然数行产生弱弧。其他常量保守地产生未知列。格式 1 的所有常量都产生未知列；重放、解释会选用档案中声明的版本。用一对明确的函数名保留零行和零列矩阵的类型。
 
 ## 如何相信结论
 
@@ -48,13 +48,39 @@ python3 -B seal.py run examples/relay.json left 3 19 --trace
 | 非法输入、证书被拒绝 | 2 | 修正报告所指的问题后重新运行 |
 | `replay VERIFIED` 或 `run returned` | 0 | 分别表示档案的结论复核成功、一次实跑返回 |
 
-`check --budget N` 限制不同图的总数（默认 2048，范围 1–100000），只在再发现新的图时超限；恰好装下全部闭包可正常出证书。超限保存的是含阶段计数的报告，复核器会拒绝把它当完整证书。`run --fuel N` 限制尾调用数，若第 N 次调用后到达返回分支仍可返回。已保存证书可用 `explain` 按编号查看调用来源与累计矩阵，已存在的输出路径会被完整替换。
+`check --budget N` 限制不同图的总数（默认 2048，范围 1–100000），只在再发现新的图时超限；恰好装下全部闭包可正常出证书。超限保存的是含阶段计数的报告，复核器会拒绝把它当完整证书。`run --fuel N` 限制尾调用数，若第 N 次调用后到达返回分支仍可返回。已保存证书可用 `explain` 按编号查看源分支守卫、实参表达式、零常量规则及累计矩阵，已存在的输出路径会被完整替换。
+
+## 这个环能真的走第二圈吗？
+
+同一段调用序列在大小变化图中可以重复，具体程序还要满足每一条分支守卫。`probe` 先重放整个证书，再精确求解所选自环的一圈、连续两圈和一圈后原状态重复三个问题。默认检查失败见证，也能通过 `--node` 选择已证程序中的自环。
+
+```sh
+python3 -B seal.py check examples/reset.json --save /tmp/reset.cert.json
+python3 -B seal.py explain examples/reset.json /tmp/reset.cert.json 0
+python3 -B seal.py probe examples/reset.json /tmp/reset.cert.json --node 0
+python3 -B seal.py probe examples/lost.json evidence/lost.cert.json
+python3 -B seal.py probe examples/repeat.json evidence/repeat.cert.json
+python3 -B seal.py probe examples/relay.json evidence/relay.cert.json --node 2 --json
+```
+
+| 选中的调用路径 | 一圈 | 连续两圈 | 一圈后完全相同的具体状态 |
+| --- | --- | --- | --- |
+| `reset.p` 把正参数设为 0 | 从 1 可走 | 第二次要求参数仍为正，矛盾 | 无 |
+| `once.z` 从 0 跳到 7 | 从 0 可走 | 第二次要求 7 等于 0，矛盾 | 无 |
+| `swap.p → swap.p` 连续两次交换 | 从 [1,1] 可走 | 可走 | [1,1]，按源程序回放后相同 |
+| `left.p → right` 交换并递减 | 从 [1,0] 可走 | 从 [2,0] 可走 | 无 |
+
+每个活跃参数在这门语言里始终是原始变量加一个整数偏移，或是一个常量。沿路径代入可以把每个零/正守卫化为原始变量的整数上下界，区间相交为空时给出首个冲突位置。若一圈后要求状态相同，输出表达式又给出变量间的平移等式或常量锚点。解算器沿等式图传播偏移，求与区间相容的整数解，并在返回固定点前用源程序实际执行一圈。空元组也是合法的固定点，对应 JSON 的 `[]`。
+
+没有固定点的结论只覆盖所选路径的一圈。即使这个环不能走两圈，其他路径仍需单独分析；工具保留原证书的 `unproved` 判词。确认了相同函数和参数可重复时，这个确定性语言才有相应输入发散的具体见证。`--json` 输出给出可行初值、冲突守卫和固定点，便于再检查。
 
 ## 校验与边界
 
 ```sh
 python3 -B evidence/v0.py
 python3 -B verify.py
+python3 -B verify_guards.py
+python3 -B verify_probe.py
 python3 -B seal.py check examples/arity.json
 python3 -B seal.py check examples/relay.json --budget 4
 python3 -B seal.py check examples/lost.json --save /tmp/lost.cert.json

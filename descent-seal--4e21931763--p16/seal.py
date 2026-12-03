@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 from closure import analyze, generators, path
 from language import evaluate, program, read_json, require
 from replay import verify
+from witness import call_detail, diagnose, formula
 
 
 def save(pathname, document):
@@ -43,6 +44,11 @@ def main():
     show.add_argument("source")
     show.add_argument("certificate")
     show.add_argument("node", type=int)
+    probe = actions.add_parser("probe", help="check concrete feasibility of one certified cycle")
+    probe.add_argument("source")
+    probe.add_argument("certificate")
+    probe.add_argument("--node", type=int, help="self-loop graph number (default: failure witness)")
+    probe.add_argument("--json", action="store_true", help="emit the diagnostic as JSON")
     run = actions.add_parser("run", help="evaluate one call over natural numbers")
     run.add_argument("source")
     run.add_argument("function")
@@ -55,14 +61,45 @@ def main():
         report = evaluate(source, args.function, args.arguments, args.fuel, args.trace)
         print(json.dumps(report))
         return 3 if report["status"] == "fuel" else 0
+    if args.action == "probe":
+        cert = read_json(args.certificate)
+        verify(source, cert)
+        index = cert["witness"] if args.node is None else args.node
+        require(index is not None, "select a self-loop using --node")
+        entries = list(path(cert, index))
+        end = entries[-1][1]
+        require(end["from"] == end["to"], "selected matrix is not a self-loop")
+        report = diagnose(source, [r["site"] for _, r in entries])
+        if args.json:
+            print(json.dumps(report))
+        else:
+            print(f"#{index} | " + " -> ".join(report["path"]))
+            for label, key in [("One traversal", "one_lap"), ("Two consecutive traversals", "two_laps")]:
+                fact = report[key]
+                output = f"feasible from {fact['example']}" if fact["feasible"] else f"impossible: {fact['conflict']}"
+                print(f"{label}: {output}")
+            if report["fixed_point"] is None:
+                print("One-lap fixed point: none. Other paths and longer periods are outside this query.")
+            else:
+                print(f"Concrete repeating state: {report['entry']}{report['fixed_point']}; one lap replayed.")
+        return 0
     if args.action == "explain":
         cert = read_json(args.certificate)
         print(verify(source, cert))
-        original = {site: (s, t, m) for site, s, t, m in generators(source)}
+        original = {site: (s, t, m) for site, s, t, m in generators(source, cert["schema"])}
         for index, rec in path(cert, args.node):
             site = rec["site"]
             src, dst, rows = original[site]
             print(f"CALL {site}: {src} -> {dst}")
+            _, params, guards, call = call_detail(source, site)
+            guard_text = [f"{p}{'>0' if positive else '=0'}" for p, positive in guards]
+            print("  guards:", ", ".join(guard_text) or "(none)")
+            for target, expr in zip(source["functions"][dst]["params"], call["args"]):
+                print(f"  {dst}.{target} <- {formula(expr)}")
+            if 0 in call["args"]:
+                rule = ("zero is below each positive parameter and <= every natural"
+                        if cert["schema"] == "descent-seal/2" else "constants give no arc in schema 1")
+                print("  zero rule:", rule)
             display_matrix(source, src, dst, rows)
             print(f"  accumulated #{index}: {rec['from']} -> {rec['to']}")
             display_matrix(source, rec["from"], rec["to"], rec["matrix"], "    ")
