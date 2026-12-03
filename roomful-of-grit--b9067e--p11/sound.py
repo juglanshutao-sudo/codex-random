@@ -5,7 +5,12 @@ from scipy.signal import butter, sosfilt
 
 RATE=24000
 
-def audio(score,seed):
+def brush_duration(score,index,start):
+    if index==len(score['brushes'])-1:
+        return score['brush_release']-start
+    return (.48,.61,.42)[index%3]
+
+def audio(score,seed,mute_cloth=False):
     rng=np.random.default_rng(seed)
     out=np.zeros((round(score['seconds']*RATE),2))
     def noise(t,low,high):
@@ -22,11 +27,15 @@ def audio(score,seed):
     for ch in range(2):
         out[:,ch]=.025*noise(t,85,380)+.009*np.sin(2*np.pi*(78+ch*.13)*t)
     for i,at in enumerate(score['brushes']):
-        dur=(.48,.61,.42)[i%3]
+        dur=brush_duration(score,i,at)
         t=clock(dur)
         envelope=np.sin(np.pi*t/dur)**1.7
+        if i==len(score['brushes'])-1:
+            # A short, damped release leaves the abrasion under the first wood knock.
+            envelope=np.minimum(1,t/.14)**1.4*np.minimum(1,(dur-t)/.018)**1.25
         a=(.78*noise(t,620,4120)+.15*noise(t,120,380))*envelope*(.68+.32*np.sin(2*np.pi*(13*t+9*t*t))**2)
-        add(at,a,np.linspace(-.56,.16,len(t))*(1 if i%2 else -1))
+        if not mute_cloth:
+            add(at,a,np.linspace(-.56,.16,len(t))*(1 if i%2 else -1))
     for i,at in enumerate(score['footsteps']):
         t=clock(.42)
         a=np.exp(-t*15)*(.40*np.sin(2*np.pi*(52*t+9*(1-np.exp(-t*9))))+.46*noise(t,80,590))

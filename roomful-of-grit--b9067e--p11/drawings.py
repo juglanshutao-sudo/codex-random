@@ -176,18 +176,30 @@ def on_stairs(p, g, lower):
         p.path('M 471 217 L 679 143 L 672 153 L 483 221 Z',37)
         p.path('M 305 355 C 426 342 566 359 708 376',55,3)
 
+RACK_TAG={'offer':(374,216),'above':(489,166),'hung':(489,203),
+          'open':(489,203),'leave':(489,203),'day':(489,203)}
+
 def counter(p, g, stage):
     if g == 'tag':
-        coords={'offer':(378,199),'hung':(489,157),'leave':(489,157),'day':(489,157)}
-        tag(p,*coords[stage],1.02)
+        x,y=RACK_TAG[stage]
+        tag(p,x,y,.87,ring=False)
+        # Braided cord converges at a single eye. Its apex clears the lip of the
+        # hook on approach, then settles in the bowl as the fingers loosen.
+        p.place(1,x,y)
+        p.path('M -1 4 C -12 -17 -21 -34 -12 -53 C -8 -62 1 -63 8 -55 C 20 -42 10 -18 2 3',221,3)
+        p.ellipse((-3,0,4,7),205)
+        p.place()
     if g == 'wood':
-        # Two rows of pegs: all empty but the one directly under the glass.
-        p.path('M 418 60 L 661 60 L 665 282 L 421 284 Z',44)
-        p.path('M 418 60 L 661 60 L 664 282 L 421 284 Z',212,6)
-        p.path('M 429 75 L 648 74 L 649 267 L 434 267 Z',89,3)
-        for x in (489,550,609):
-            p.ellipse((x-5,111,x+5,120),220)
-            p.path(f'M {x} 116 C {x} 128 {x+8} 129 {x+9} 114',225,4)
+        # An open wall rail: the air behind each full J is bare lit glass.
+        p.path('M 418 73 L 670 70 L 692 75 L 689 98 L 419 101 L 407 96 L 408 78 Z',123)
+        p.path('M 409 94 C 492 96 616 91 688 92 L 689 99 L 419 103 Z',201)
+        p.path('M 425 82 C 471 78 510 82 548 78 M 548 78',16,2)
+        p.path('M 578 86 C 614 82 648 84 671 82',20,2)
+        for x in (474,557,640):
+            p.ellipse((x-7,82,x+7,96),230)
+            p.ellipse((x-2,85,x+2,89),15)
+            p.path(f'M {x} 91 L {x} 126 C {x} 153 {x+22} 155 {x+25} 130 L {x+26} 119',239,7)
+            p.ellipse((x+22,116,x+29,123),227)
         p.path('M 392 319 C 499 312 596 306 712 310 L 717 321 L 406 335 L 385 329 Z',197)
         p.path('M 413 335 L 425 334 L 424 366 L 417 369 Z',190)
         p.path('M 688 324 L 704 325 L 703 361 L 692 364 Z',198)
@@ -195,10 +207,13 @@ def counter(p, g, stage):
         p.path('M 600 302 C 602 287 612 282 622 281 L 624 276 L 632 276 L 634 281 C 645 283 655 288 657 301 Z',211)
         p.path('M 596 304 L 661 303 L 663 308 L 594 310 Z',232)
     if g == 'keeper':
-        if stage in ('offer','hung'):
-            x,y=(0,0) if stage=='offer' else (111,-42)
+        if stage in ('offer','above','hung','open'):
+            x,y={'offer':(0,0),'above':(115,-50),'hung':(115,-13),'open':(67,-5)}[stage]
             p.place(1,x,y)
-            p.path('M -122 294 C -22 282 71 261 181 222 L 224 205 L 257 194 C 284 183 305 177 323 168 L 346 154 C 355 148 363 147 373 149 L 379 151 C 385 153 381 158 375 159 L 359 159 L 344 171 C 357 166 365 165 372 166 C 379 169 375 172 370 174 L 353 181 L 336 192 C 319 208 294 218 265 221 L 232 227 C 139 280 66 317 -85 359 Z',210)
+            if stage=='open':
+                p.path('M -122 294 C -20 285 93 245 187 214 L 229 197 L 282 184 L 329 157 L 357 140 C 367 134 375 134 378 138 L 379 142 L 358 153 L 345 166 L 366 160 L 390 156 L 395 160 L 391 164 L 371 168 L 344 183 L 359 186 L 375 186 L 376 191 L 367 194 L 345 194 L 324 190 C 307 204 282 216 255 219 L 231 228 C 133 282 44 327 -85 359 Z',210)
+            else:
+                p.path('M -122 294 C -22 282 71 261 181 222 L 224 205 L 257 194 C 284 183 305 177 323 168 L 346 154 C 355 148 363 147 373 149 L 379 151 C 385 153 381 158 375 159 L 359 159 L 344 171 C 357 166 365 165 372 166 C 379 169 375 172 370 174 L 353 181 L 336 192 C 319 208 294 218 265 221 L 232 227 C 139 280 66 317 -85 359 Z',210)
             p.path('M 189 218 L 214 209 L 235 230 L 216 240 Z',15)
             p.path('M 336 184 C 343 182 350 179 356 175',8,3)
             p.path('M 20 286 C 80 270 129 253 172 239',50,3)
@@ -207,7 +222,7 @@ def counter(p, g, stage):
         p.place()
     if g == 'seam':
         # The risers open into two ribbons. The gap between them receives dawn.
-        level={'offer':210,'hung':198,'leave':182,'day':169}[stage]
+        level={'offer':210,'above':202,'hung':198,'open':193,'leave':182,'day':169}[stage]
         p.path(f'M 52 {level+17} C 103 {level+5} 157 {level-4} 210 {level-2} C 241 {level} 263 {level+5} 294 {level+1} L 309 {level+6} C 220 {level+18} 143 {level+6} 53 {level+23} Z',190)
         p.path(f'M 52 {level+32} C 145 {level+9} 221 {level+22} 311 {level+12} L 314 {level+18} C 249 {level+31} 147 {level+24} 52 {level+39} Z',139)
         p.path('M 45 66 L 57 66 L 59 280 L 45 287 Z',160)
@@ -218,7 +233,7 @@ def counter(p, g, stage):
         p.path('M 319 274 L 367 308 L 383 309 L 325 270 Z',73)
         p.path('M 57 289 C 135 304 230 321 313 351 C 206 325 119 310 42 300 Z',55)
         p.path('M 407 378 C 500 360 646 353 715 363',65,3)
-        p.path('M 575 84 C 591 82 621 81 637 84',65,2)
+        p.path('M 575 80 C 591 78 621 76 638 78',40,2)
         if stage in ('leave','day'):
             # A distant chimney, then two swifts. They emerge as the sleeve recedes.
             horizon = 169 if stage == 'day' else 182
@@ -228,7 +243,7 @@ def counter(p, g, stage):
                 p.path('M 230 119 C 235 118 238 121 240 123 C 244 118 248 117 253 118 C 249 119 245 122 241 126 Z',78)
 
 
-SCENES = ('bed','tidy','key','upper','lower','offer','hung','leave','day')
+SCENES = ('bed','tidy','key','upper','lower','offer','above','hung','open','leave','day')
 def mask(scene, group):
     p=Plate()
     if scene in ('bed','tidy'):

@@ -9,11 +9,14 @@
     {"from":"key","to":"upper","start":10.25,"end":13.95,"stroke":"rake","bend":35,"delay":0.34},
     {"from":"upper","to":"lower","start":14.55,"end":16.75,"stroke":"steps","bend":-5,"delay":0},
     {"from":"lower","to":"offer","start":17.25,"end":20.55,"stroke":"scrape","bend":-32,"delay":0.31},
-    {"from":"offer","to":"hung","start":21.05,"end":22.95,"stroke":"lift","bend":-13,"delay":0},
-    {"from":"hung","to":"leave","start":23.50,"end":25.65,"stroke":"withdraw","bend":15,"delay":0.12},
+    {"from":"offer","to":"above","start":20.9,"end":22.05,"stroke":"lift","bend":-9,"delay":0},
+    {"from":"above","to":"hung","start":22.35,"end":23.14,"stroke":"seat","bend":0,"delay":0},
+    {"from":"hung","to":"open","start":23.32,"end":24.00,"stroke":"let-go","bend":1,"delay":0},
+    {"from":"open","to":"leave","start":24.16,"end":25.75,"stroke":"withdraw","bend":15,"delay":0.12},
     {"from":"leave","to":"day","start":26.0,"end":28.1,"stroke":"clear","bend":-9,"delay":0.11}
   ],
-  "brushes":[0.84,1.90,3.08,5.34,6.16,7.05,10.52,11.48,12.48,17.55,18.58,19.55,21.34],
+  "brushes":[0.84,1.90,3.08,5.34,6.16,7.05,10.52,11.48,12.48,17.55,18.58,19.55,21.34,22.70],
+  "brush_release":23.20,
   "footsteps":[14.80,15.45,16.15],
   "door":23.16
 }

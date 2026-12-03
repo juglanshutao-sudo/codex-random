@@ -9,15 +9,16 @@ import subprocess
 import tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from drawings import W,H,GROUPS,COUNTS,SCENES,mask
+from drawings import W,H,GROUPS,COUNTS,SCENES,RACK_TAG,mask
 from sound import audio,write_wav
 
 HERE=Path(__file__).resolve().parent
 SCORE=json.loads((HERE/'score.json').read_text())
 FPS=SCORE['fps']
 FRAMES=FPS*SCORE['seconds']
-TIMES=(4.55,6.55,8.45,10.05,12.05,14.10,17.05,18.9,20.7,21,23.25,28.8)
+TIMES=(4.55,6.55,8.45,10.05,12.05,14.10,17.05,18.9,20.7,22.12,23.23,28.8)
 RIM=21000
+TAG_IDS=slice(sum(COUNTS[:3]),sum(COUNTS[:4]))
 
 def sample(weights,count,seed):
     rng=np.random.default_rng(seed)
@@ -68,7 +69,10 @@ class Film:
             pose=[]
             for gi,(g,count) in enumerate(zip(GROUPS,COUNTS)):
                 m=mask(scene,g)
-                if g in last_masks and np.array_equal(last_masks[g][0],m):
+                if g=='tag' and scene in RACK_TAG and 'offer' in self.poses:
+                    delta=np.subtract(RACK_TAG[scene],RACK_TAG['offer']).astype('f')
+                    pos=self.poses['offer'][TAG_IDS]+delta
+                elif g in last_masks and np.array_equal(last_masks[g][0],m):
                     pos=last_masks[g][1]
                 else:
                     target=sample(m,count,seed+100*(gi+1))
@@ -123,6 +127,14 @@ class Film:
                 else:
                     xy[:,1]+=g['bend']*shape*self.width
                     xy[:,0]+=shape*(np.sin(a[:,1]*.065+self.brush_phase*.6)*5)
+                if g['from'] in RACK_TAG and g['to'] in RACK_TAG:
+                    # The cord and stamped number travel as one already-formed object.
+                    # Every grain in the fob experiences the same hand displacement.
+                    progress=float(smooth(u))
+                    lift=math.sin(math.pi*progress)*g['bend']
+                    xy[TAG_IDS]=a[TAG_IDS]+delta[TAG_IDS]*progress
+                    if np.any(delta[TAG_IDS]):
+                        xy[TAG_IDS,1]+=lift
                 return np.clip(xy,(0,0),(W-1,H-1)).astype('f')
         return self.poses[SCENES[-1]]
 

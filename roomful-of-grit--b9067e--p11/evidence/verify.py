@@ -10,6 +10,7 @@ from PIL import Image
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 from render import Film,SCORE,W,H,FPS,FRAMES
+from sound import audio,brush_duration,RATE
 
 def cli(*args):
     return subprocess.run([sys.executable,'-B','render.py',*args],capture_output=True,text=True)
@@ -42,7 +43,29 @@ def main():
         return round(float(np.sqrt(np.mean(a*a))),4)
     cue={k:rms(a,b) for k,a,b in [('linen',1.92,2.32),('latch',23.16,23.32),('pause',24.20,24.90),('birds',25.86,26.06)]}
     assert cue['linen']>3*cue['pause'] and cue['latch']>3*cue['pause'] and cue['birds']>cue['pause']
-    assert max(SCORE['brushes'])+.61<SCORE['door']
+    # Recover the decoded brush by subtracting a sample-aligned, identically seeded
+    # background mix. The door transient alone would pass a simple RMS test.
+    duration=brush_duration(SCORE,len(SCORE['brushes'])-1,SCORE['brushes'][-1])
+    end=SCORE['brushes'][-1]+duration
+    offset=end-SCORE['door']
+    assert 0<=offset<=.050
+    original=audio(SCORE,SCORE['seed']+901).astype('f')/32768
+    bare=audio(SCORE,SCORE['seed']+901,mute_cloth=True).astype('f')/32768
+    dry=original-bare
+    recovered=stereo[:len(bare)]-bare
+    def interval(signal,t0,t1):
+        return signal[round(t0*RATE):round(t1*RATE)].ravel()
+    def level(signal):
+        return float(np.sqrt(np.mean(signal**2)))
+    for label,t0,t1 in [('before',end-.100,SCORE['door']),('under latch',SCORE['door']+.004,end-.008)]:
+        want=interval(dry,t0,t1)
+        got=interval(recovered,t0,t1)
+        similarity=float(np.corrcoef(want,got)[0,1])
+        assert level(got)>.035 and similarity>.70
+        print(f'Decoded linen {label}: t={t0:.3f}..{t1:.3f}, RMS={level(got):.4f}, source correlation={similarity:.4f}')
+    after=interval(recovered,end+.03,end+.11)
+    assert level(after)<.020 and np.all(dry[round(end*RATE):]==0)
+    print(f'Linen releases {offset*1000:.1f} ms after latch onset, decoded residual after release={level(after):.4f}')
     print('Decoded audio RMS:',cue)
     with TemporaryDirectory() as temp:
         dest=Path(temp)/'frame.png'

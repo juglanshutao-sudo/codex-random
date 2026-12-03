@@ -21,7 +21,7 @@ with sync_playwright() as playwright:
     v.wait_for()
     v.evaluate('(v)=>{v.controls=false;v.currentTime=0;v.playbackRate=1;return v.play()}')
     samples=[]
-    for target in (3.4,6.5,8.8,12,14.3,18.6,20.8,22.95,25.8,29.1):
+    for target in (3.4,6.5,8.8,12,14.3,18.6,20.70,22.16,22.70,23.22,24.05,25.80,29.1):
         page.wait_for_function('(target)=>document.querySelector("video").currentTime>=target',arg=target,timeout=13000)
         samples.append(v.evaluate('(v)=>({time:v.currentTime,rate:v.playbackRate,frames:v.getVideoPlaybackQuality().totalVideoFrames,dropped:v.getVideoPlaybackQuality().droppedVideoFrames,paused:v.paused})'))
         if args.stills:

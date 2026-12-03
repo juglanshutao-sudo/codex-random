@@ -1,9 +1,12 @@
-Source SHA-256 and decoded-frame mean absolute RGB error: {0: 2.168, 118: 2.542, 218: 2.528, 341: 3.091, 418: 2.648, 539: 2.518}
-Per-frame physical constraints: 128500 centres, 19.337 px max step
-Decoded audio RMS: {'linen': 0.1802, 'latch': 0.1395, 'pause': 0.0076, 'birds': 0.0196}
+Source SHA-256 and decoded-frame mean absolute RGB error: {0: 2.168, 118: 2.542, 218: 2.528, 341: 3.011, 418: 2.496, 539: 2.258}
+Per-frame physical constraints: 128500 centres, 19.836 px max step
+Decoded linen before: t=23.100..23.160, RMS=0.2494, source correlation=0.9966
+Decoded linen under latch: t=23.164..23.192, RMS=0.2306, source correlation=0.9921
+Linen releases 40.0 ms after latch onset, decoded residual after release=0.0029
+Decoded audio RMS: {'linen': 0.1802, 'latch': 0.1654, 'pause': 0.0076, 'birds': 0.0196}
 Rejected input: ('frame', '--number', '540') render.py: error: frame number must be in 0..539
 Rejected input: ('frame', '--number', '-1') render.py: error: frame number must be in 0..539
 Rejected input: ('frame', '--number', '0', '--seed') render.py: error: seed must be in 0..4294967295
-Rejected input: ('sheet', '--video', '/tmp/tmp58u613sx/missing.mp4') render.py: error: video file does not exist
+Rejected input: ('sheet', '--video', '/tmp/tmpc61e_jkt/missing.mp4') render.py: error: video file does not exist
 RGB frame 118 seed 70197 ac36bfa692d59b1dc10502d22ab25bcefda405fed7446d7f9a1058f7706874a3
 RGB frame 118 seed 70198 008ececb5a6fd32f76ef1aec5afcb1472b268142337808e49f376608be38b4f4
