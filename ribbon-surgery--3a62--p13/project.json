@@ -8,10 +8,13 @@
   "main_user_action": "用半边旋转置换计算面并对边做手术，然后查看曲面改变",
   "inputs_outputs": "显式半边配对与顶点轮序→面、欧拉账、双对偶及手术轨迹",
   "title": "带图裁缝",
-  "status": "V3 awaiting independent recheck",
+  "status": "已完成 · 独立复验通过",
   "version": "V3",
   "demo": "demo.py",
-  "review": "REVIEW.md",
+  "review": "ACCEPTANCE.md",
   "run": "python -B demo.py",
-  "test": "python -B -m unittest -v"
+  "test": "python -B -m unittest -v",
+  "tested_commit": "ae7e4d24a6727c27def379f513f34bf95a9edd58",
+  "exhibit": "evidence/demo-v3.txt",
+  "exhibit_label": "三步手术与追溯"
 }

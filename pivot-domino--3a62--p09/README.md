@@ -49,6 +49,6 @@ node tests/rules.js --variants
 python tests/browser.py --screenshots evidence
 ```
 
-最后一项需要 Python Playwright 与本机 Chromium，默认路径为 /usr/bin/chromium。默认通过浏览器请求拦截提供本目录的静态文件。若已按前述命令启动服务，可执行 `python tests/browser.py --base-url http://127.0.0.1:3109` 对常规服务入口重跑。逐组合记录依次为局面、先行方、横竖方轴额度（1 为可用）、实际或假设、合法行动数、制胜首手。公开背景、参照及许可见 [references.md](references.md)。
+最后一项是 Linux 验证脚本，需要 Python Playwright，并从固定路径 `/usr/bin/chromium` 启动 Chromium。游玩只需浏览器。默认通过浏览器请求拦截提供本目录的静态文件。若已按前述命令启动服务，可执行 `python tests/browser.py --base-url http://127.0.0.1:3109` 对常规服务入口重跑。逐组合记录依次为局面、先行方、横竖方轴额度（1 为可用）、实际或假设、合法行动数、制胜首手。公开背景、参照及许可见 [references.md](references.md)。
 
 [发布版本的独立验收与复验命令](ACCEPTANCE.md)

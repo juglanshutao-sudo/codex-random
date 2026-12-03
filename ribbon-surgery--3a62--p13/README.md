@@ -72,3 +72,5 @@ python -B ribbon.py verify journey.json --plan examples/stale-plan.json
 [保存的三步记录](evidence/itinerary.json) · [复核回执](evidence/verified.json) · [基线对照](REFERENCES.md) · [迭代记录](ITERATIONS.md)
 
 评审的[四孤点计划](examples/four-isolates.json) 收缩 bridge、删除 meridian、收缩 longitude。末图中没有半边，仍可从步骤追到 east 合入 west，而 hub 的两个空区间各成为一张孤盘。[四孤点回执](evidence/verified-four-isolates.json) · [独立 V1 系统评审](../_lab/batches/20261202-3a62e0c216f4/reviews/systems/P13.md)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

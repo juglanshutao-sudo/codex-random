@@ -6,7 +6,7 @@
 
 ## 演奏与改谱
 
-Python 3.10+、NumPy、SciPy、Pillow；生成或解码 FLAC 还需可执行程序 ffmpeg。已验证的环境见下方记录。从本项目目录运行，输出目录的上级目录须已存在。每次演奏使用一个新目录，重放使用一个新文件名。
+Python 3.10+、NumPy、SciPy、Pillow；生成或解码 FLAC 还需可执行程序 ffmpeg。重绘带中文字的动作图谱时，Linux 需安装 Noto Sans CJK 正常与粗体（Debian 包名 `fonts-noto-cjk`）；随附 PNG 可直接查看。已验证的环境见下方记录。从本项目目录运行，输出目录的上级目录须已存在。每次演奏使用一个新目录，重放使用一个新文件名。
 
 ```sh
 python tube.py perform score.json my-take

@@ -72,3 +72,5 @@ diff -u evidence/review-cases-v3.json /tmp/grove-reviewed.json
 ```
 
 [V0 预登记](evidence/protocol.md) 与 [枚举原始结果](evidence/v0.json) 保存了手算样例。V1 在 [224 对输入](evidence/matched.csv) 上与独立枚举及同步高度闭包比对：14,816 次具体树比较，89 对等价、135 对不等价。样本包括一状态、一个常量和一个二元符号的全部 64 对自动机，以及固定种子的 160 对二状态随机自动机。枚举覆盖节点数 1–7，闭包另行检验无界等价性；一般最小性依靠上面的证明。等价测试包含不可生成的终态和可达的陷阱。一棵 2,097,151 节点的重复二叉树只需 21 行证书。V3 将同一组配对逐份重放，所有判定与见证成本保持一致。[最新测试运行](evidence/tests-v3.txt) · [独立评审反馈与复验](REVIEW.md) · [参考来源](REFERENCES.md) · [迭代记录](ITERATIONS.md)
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

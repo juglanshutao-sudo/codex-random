@@ -19,3 +19,5 @@ diff -u evidence/matched.csv /tmp/grove-matched.csv
 ```
 
 评审后本地运行 13 项单元测试，并对原先 224 对输入复验两种报告。实测比较只涉及本项目的两个版本；文献中的优化库没有在本机执行。
+
+[发布版本的独立验收与复验命令](ACCEPTANCE.md)

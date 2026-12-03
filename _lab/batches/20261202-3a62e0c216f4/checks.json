@@ -240,6 +240,11 @@
       "replay",
       "examples/assignment.json",
       "examples/assignment-report.json"
+    ],
+    [
+      "{python}",
+      "-B",
+      "review_cases.py"
     ]
   ],
   "P15": [
@@ -273,6 +278,33 @@
       "examples/crossing.json",
       "--step",
       "5"
+    ],
+    [
+      "{python}",
+      "-B",
+      "ledger.py",
+      "inspect",
+      "examples/after-five.json",
+      "--workload",
+      "examples/crossing.json"
+    ],
+    [
+      "{python}",
+      "-B",
+      "mix.py",
+      "compare",
+      "examples/mixes.json",
+      "--write-cost",
+      "2"
+    ],
+    [
+      "{python}",
+      "-B",
+      "mix.py",
+      "explain",
+      "examples/mixes.json",
+      "repair-mix",
+      "restore-nine"
     ]
   ]
 }
