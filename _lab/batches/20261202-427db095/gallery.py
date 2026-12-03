@@ -26,7 +26,7 @@ def build():
             meta = json.loads((ROOT / folder / 'project.json').read_text())
             path = '../../../' + folder + '/'
             lines.extend([f"### {slot}　{meta['title']}", '',
-                          meta['core_mechanism'] + '。', '',
+                          meta['core_mechanism'].rstrip('。.') + '。', '',
                           f"{meta['status']} · {meta['version']}", '',
                           f"[运行说明]({path}README.md) · [演示]({path}{meta['demo']}) · [独立审查]({path}{meta['review']})", '',
                           '```sh', meta['run'], '```', ''])
