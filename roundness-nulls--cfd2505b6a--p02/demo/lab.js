@@ -94,7 +94,7 @@ function update(){
   const h=response(angles,weights,k);
   [...spectrum.children].forEach((btn,j)=>{
     const gain=response(angles,weights,j+1).g;
-    btn.firstElementChild.style.height=(gain/Math.sqrt(3)*74)+"%";
+    btn.firstElementChild.style.setProperty("--gain",gain/1.8);
     btn.setAttribute("aria-pressed",j+1===k);
     btn.setAttribute("aria-label",(j+1)+" 阶，增益 "+gain.toFixed(3));
     btn.title=btn.getAttribute("aria-label");
@@ -119,7 +119,10 @@ function update(){
     const error=Math.hypot(recoveredRe-Math.cos(.4),recoveredIm-Math.sin(.4));
     reason="真值振幅 1.000 µm，复系数误差 "+error.toFixed(4)+" µm。";
   }
-  el("reason").textContent=reason;polar(angles,k);
+  el("reason").textContent=reason;
+  el("uncertainty").textContent=blind?"零增益使有限精度的形状反演无解。":
+    "本次噪声设定下，"+(weak?"若强制反演，":"")+"复系数噪声的理论 RMS 为 "+(2*sigma/Math.sqrt(n)/h.g).toFixed(4)+" µm。";
+  polar(angles,k);
 }
 for(const input of document.querySelectorAll("input"))input.addEventListener("input",update);
 for(const button of el("presets").children)button.addEventListener("click",()=>{

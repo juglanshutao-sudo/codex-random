@@ -21,6 +21,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler,dire
         assert "盲阶" in page.locator("#verdict").inner_text()
         page.get_by_role("button",name="近盲布局").click()
         assert "近盲" in page.locator("#verdict").inner_text()
+        assert "0.2481 µm" in page.locator("#uncertainty").inner_text()
+        assert page.locator(".scale span").all_text_contents()==["1.8","0.9","0"]
         assert page.locator("#amp").inner_text()=="—"
         if name=="desktop":
             page.get_by_role("button",name="频带选角").click()

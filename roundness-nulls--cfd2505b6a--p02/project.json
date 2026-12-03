@@ -4,9 +4,16 @@
   "title": "看不见的谐波",
   "category": "F",
   "core_mechanism": "用三探头的二维平移投影零空间消去跳动，按逐阶传递和矩阵条件数定量识别圆度盲区",
-  "keywords": ["三探头", "圆度", "谐波抑制", "零空间", "误差分离", "留出实验"],
-  "status": "v1_ready_for_independent_review",
-  "version": "1.0",
+  "keywords": [
+    "三探头",
+    "圆度",
+    "谐波抑制",
+    "零空间",
+    "误差分离",
+    "留出实验"
+  ],
+  "status": "v2_revisions_verified",
+  "version": "2.0",
   "run": "python run.py experiment",
   "demo": "demo/index.html",
   "license": "MIT"

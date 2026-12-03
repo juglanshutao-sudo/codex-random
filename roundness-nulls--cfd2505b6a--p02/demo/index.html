@@ -7,9 +7,9 @@
 <section class="presets" aria-label="探头布局"><strong>探头布局</strong><div id="presets"><button data-a="120" data-b="240" aria-pressed="true">等距三角</button><button data-a="119" data-b="240">近盲布局</button><button data-a="110" data-b="245">偏置布局</button><button data-a="60" data-b="200">频带选角</button></div></section>
 <div class="workbench">
 <section class="plate"><div class="plate-head"><h2>探头与工件</h2><span class="tag">俯视图</span></div><canvas id="polar" role="img" aria-label="三探头角位置与合成真值轮廓"></canvas><div class="legend"><i></i>合成真值轮廓 <span>径向偏差放大显示</span></div></section>
-<section class="lab"><div class="plate-head"><h2>频阶增益</h2><span class="tag">|Hₖ|</span></div><div class="spectrum" id="spectrum" aria-label="点击频阶选择观测"></div><div class="spectrum-axis">阶次 k <span>1 至 12 次 / 转</span></div>
+<section class="lab"><div class="plate-head"><h2>频阶增益</h2><span class="tag">|Hₖ|</span></div><div class="gain-plot"><div class="scale" aria-label="增益刻度"><span>1.8</span><span>0.9</span><span>0</span></div><div class="spectrum" id="spectrum" aria-label="点击频阶选择观测"></div></div><div class="spectrum-axis">阶次 k <span>1 至 12 次 / 转</span></div>
 <div class="metrics" aria-live="polite"><div><small>当前增益</small><b id="gain"></b></div><div><small>逆增益 1 / |Hₖ|</small><b id="inverse"></b></div><div><small>估计振幅 <em>µm</em></small><b id="amp"></b></div></div>
-<div class="finding"><strong id="verdict"></strong><p id="reason"></p></div></section>
+<div class="finding"><strong id="verdict"></strong><p id="reason"></p><p id="uncertainty"></p></div></section>
 </div>
 <section class="adjust"><h2>调节实验</h2><div class="ranges">
 <label>探头 B <output for="a" id="ao"></output><input id="a" type="range" min="30" max="150" value="120"></label>

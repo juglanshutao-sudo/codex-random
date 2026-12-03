@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from model import (N, ORDERS, THETA, FLOOR, ZERO, candidates, geometry, invert,
+from model import (N, ORDERS, THETA, FLOOR, ZERO, TIE_TOL, candidates, geometry, invert,
                    profile, rank_condition, rms_profile, sense, transfer)
 
 SEEDS = range(73100, 73124)
@@ -23,7 +23,8 @@ def save_csv(path, fields, rows):
 def compare(out):
     out.mkdir(parents=True, exist_ok=True)
     grid, chosen = candidates()
-    save_csv(out/"angle-grid.csv", ["probe_B_deg","probe_C_deg","min_gain","weakest_order"], grid)
+    save_csv(out/"angle-grid.csv", ["probe_B_deg","probe_C_deg","min_gain","weakest_orders"],
+             ((a,b,gain," ".join(map(str,tied))) for a,b,gain,tied in grid))
     layouts = {"equal":[0,120,240], "near":[0,119,240], "offset":[0,110,245], "grid":chosen}
     spectrum_rows = []
     for name, angles in layouts.items():
@@ -80,11 +81,36 @@ def compare(out):
     save_csv(out/"summary.csv",["layout","sigma_um","jitter_bound_deg","reported","rejected",
                                 "median_reported_rmse_um","median_common_rmse_um","median_unmeasured_truth_rms_um",
                                 "p95_reported_rmse_um"],summary)
+    paired = []
+    for jitter in JITTER:
+        errors = {name:{r[1]: r[8] for r in rows if (r[0],r[2],r[3])==(name,.06,jitter)
+                  and r[6]==len(ORDERS)} for name in ("grid","offset")}
+        assert all(set(v)==set(SEEDS) for v in errors.values())
+        deltas = []
+        for seed in SEEDS:
+            grid_error, offset_error = errors["grid"][seed], errors["offset"][seed]
+            change = offset_error-grid_error
+            outcome = "win" if change>TIE_TOL else "loss" if change< -TIE_TOL else "tie"
+            deltas.append(change)
+            paired.append((seed,.06,jitter,grid_error,offset_error,change,outcome))
+        if jitter==0:
+            assert np.median(list(errors["grid"].values())) < np.median(list(errors["offset"].values()))
+    save_csv(out/"paired-v2.csv",["seed","sigma_um","jitter_bound_deg","grid_rmse_um","offset_rmse_um",
+                                 "improvement_um","grid_outcome"],paired)
     metrics = verify(chosen, out)
     print(json.dumps({"grid_layout":chosen,"grid_candidates":len(grid),"trial_rows":len(rows),**metrics},indent=2))
 
 
 def verify(chosen, out):
+    for a,b,k in ((120,240,2),(119,240,2),(60,200,5)):
+        original = inspect(a,b,k,0.,73100)
+        for delta in (-36000000000,36000000000):
+            shifted = inspect(a+delta,b-delta,k,0.,73100)
+            assert {kk:v for kk,v in shifted.items() if kk!="degrees"} == {
+                kk:v for kk,v in original.items() if kk!="degrees"}
+    grid,_ = candidates()
+    assert sum(len(row[3])>1 for row in grid)==123
+    assert all(row[3]==(8,10) for row in grid if abs(row[2]-max(x[2] for x in grid))<TIE_TOL)
     k = 5
     _, axes, w = geometry(chosen)
     phase = .77

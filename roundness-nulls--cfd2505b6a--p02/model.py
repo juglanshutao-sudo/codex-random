@@ -6,10 +6,11 @@ ORDERS = np.arange(2, 13)
 THETA = 2 * np.pi * np.arange(N) / N
 FLOOR = 0.08
 ZERO = 1e-10
+TIE_TOL = 1e-12
 
 
 def geometry(degrees):
-    angles = np.deg2rad(degrees)
+    angles = np.deg2rad(np.remainder(degrees, 360.0))
     axes = np.column_stack((np.cos(angles), np.sin(angles)))
     weights = np.cross(axes[:, 0], axes[:, 1])
     if np.linalg.norm(weights) < ZERO:
@@ -69,7 +70,9 @@ def candidates():
     for a in range(50, 151, 5):
         for b in range(200, 311, 5):
             gains = abs(transfer([0, a, b], ORDERS))
-            rows.append((a, b, float(min(gains)), int(ORDERS[np.argmin(gains)])))
+            weakest = float(min(gains))
+            tied = ORDERS[gains <= weakest + TIE_TOL]
+            rows.append((a, b, weakest, tuple(map(int, tied))))
     # Symmetry-related ties at floating point precision resolve lexicographically.
     best = min(rows, key=lambda r: (-round(r[2], 12), r[0], r[1]))
     return rows, [0, best[0], best[1]]
