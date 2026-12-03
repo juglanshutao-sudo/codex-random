@@ -2,7 +2,7 @@
 
 双手都能持杯的本地速叠游戏。先在六杯练习桌把一列杯拆成三、二、一层，再任选方向跑 3–3–3 或 3–6–3。上一次同赛道、同领手的完整用时会随输入记录一起留在本浏览器。
 
-![三站同时搭完，即将从第一站收杯](evidence/desktop-upstack.png)
+![三站同时搭完，即将从第一站收杯](evidence/v3/desktop-upstack.png)
 
 ## 上桌
 
@@ -15,9 +15,9 @@ python -m http.server 8000 --bind 127.0.0.1
 打开 <http://127.0.0.1:8000/>。切换到「六杯练习」，选领手，按下并松开起跑键。左手领从左站开始，右手领从右站开始，收叠沿同一方向。
 
 1. 搭六杯可让一手从 2 位抓 3 只，另一手从同一位抓 2 只，留 1 只做底座。
-2. 持杯手分别在 1、3 位放杯，再分别放到 4、5 位，最后把一只放到 6 位。每次只放一只，分杯顺序可变。三杯站有两个底位和一个顶位。
+2. 持杯手分别在 1、3 位放杯，再分别放到 4、5 位，最后把一只放到 6 位。遇到两手都有杯、底座却已占满，可把一组退回仍嵌套的原列后重分。每次只放一只，分杯顺序可变。三杯站有两个底位和一个顶位。
 3. 全部搭完才进入收叠。先点裸露的上杯，两手都可以接着收。点「收」位把所持整组套回去。最后一站收齐、双手空置后，按停表。
-4. 松杯遇到已有杯、缺少支承、跨站或拖出杯位松手会掉一只。下一步须回收，原手重新持有该杯。赛段记录显示每一站的实际耗时；回放可逐时观看、暂停、定位首次掉杯、重播。
+4. 松杯遇到已有杯、缺少支承、跨站或拖出杯位松手会掉一只。下一步须回收，原手重新持有该杯。赛段记录显示每一站的实际耗时；回放可逐时观看、暂停、逐次定位掉杯并重播，两种颜色的虚线给出两手最近的触点。落杯现场标明落点、缺少的支承位及回收耗时。点击「从落杯前重练」，重建失误发生前的杯列与两手；用原手完成一次稳定放杯即成功，可返回原回放。复练使用独立时钟，成绩不进入赛道记录。
 5. 重来会清空当前未完成的桌面，已完成的上次记录保存在本机。新的完整用时即使更慢也成为同组下一次的比较基准。
 
 |键位|功能|
@@ -41,13 +41,14 @@ python -m http.server 8000 --bind 127.0.0.1
 ```bash
 node tests/spike.mjs
 node tests/rules.mjs
+node tests/rehearsal.mjs
 python tests/browser.py
 ```
 
-前两项需 Node 20+。浏览器检查需 Python Playwright、Chromium（默认 /usr/bin/chromium，可设 CHROMIUM 指向本机文件）与可用的本机回环端口。游戏本体不依赖 Playwright。美术的可选重绘命令为 python assets/draw.py，依赖 Pillow。测试会重写 evidence/ 中的样例和截图。
+前三项需 Node 20+。浏览器检查需 Python Playwright、Chromium（默认 /usr/bin/chromium，可设 CHROMIUM 指向本机文件）与可用的本机回环端口。游戏本体不依赖 Playwright。美术的可选重绘命令为 python assets/draw.py，依赖 Pillow。规则测试会重建合成样例。浏览器测试将本次录像、截图写入 evidence/current/，可通过 CAPTURE_SET 指定输出子目录。
 
-- [V0 六杯分手与掉杯守恒](evidence/v0.log)，[V1 所有赛道与边界](evidence/rules-v1.log)，[浏览器实操](evidence/browser-v1.log)。
-- [故意三次掉杯的合成动作](evidence/sample-run.json)与[一次实际自动键盘操作的录制](evidence/keyboard-run.json)。输入自动化用时只说明可复现性。
-- [开场桌面](evidence/desktop-ready.png)、[桌面掉杯](evidence/desktop-fumble.png)、[搭完十二杯](evidence/desktop-upstack.png)、[窄屏六杯](evidence/touch-pyramid.png)。
+- [V0 六杯分手与掉杯守恒](evidence/v0.log)，[V3 所有赛道、边界与 350 个固定种子输入前缀](evidence/rules-v3.log)，[掉杯前快照与同毫秒排序](evidence/rehearsal-v3.log)，[浏览器实操](evidence/browser-v3.log)。
+- [故意三次掉杯的合成动作](evidence/sample-run.json)与[一次实际自动键盘操作的录制](evidence/v3/keyboard-run.json)。输入自动化用时只说明可复现性。
+- [开场桌面](evidence/v3/desktop-ready.png)、[回放定位掉杯](evidence/v3/replay-fumble.png)、[改练成功](evidence/v3/corrected-step.png)、[搭完十二杯](evidence/v3/desktop-upstack.png)、[窄屏六杯](evidence/v3/touch-pyramid.png)。
 
 已经通过 Chromium 的触屏模拟走完练习，尚未观察真实触屏设备的手感。释放偏角按是否滑出杯位的二维边界判断。本地虚拟时间使用浏览器时钟。正式比赛使用实际器具、计时和裁判；具体规则差距列在来源记录内。

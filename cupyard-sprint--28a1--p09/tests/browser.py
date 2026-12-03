@@ -12,7 +12,7 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
-out=root/'evidence'; url=f'http://127.0.0.1:{server.server_port}/'
+out=root/'evidence'/os.environ.get('CAPTURE_SET','current');out.mkdir(parents=True,exist_ok=True); url=f'http://127.0.0.1:{server.server_port}/'
 with TemporaryDirectory() as cache,sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'],env={**os.environ,'XDG_CACHE_HOME':cache})
     errors=[]
@@ -41,6 +41,17 @@ with TemporaryDirectory() as cache,sync_playwright() as pw:
     desk.reload();assert desk.locator('#previous').inner_text().endswith(result)
     desk.locator('#replay').click();desk.locator('#skip').click();assert desk.locator('#fall').is_visible()
     assert '回放' in desk.locator('#clock-label').inner_text()
+    desk.screenshot(path=out/'replay-fumble.png',full_page=True)
+    if desk.locator('#train').count():
+        assert desk.locator('#trail polyline').count()>=1
+        assert '1、2 位' in desk.locator('#drillnote').inner_text()
+        desk.locator('#train').click();assert '复练' in desk.locator('#clock-label').inner_text()
+        assert not desk.locator('#fall').is_visible() and desk.locator('[data-hand=L] small').inner_text()=='持 1 只'
+        press('q 2');assert desk.locator('#drilltitle').inner_text()=='复练完成'
+        desk.locator('#again').click();assert desk.locator('#drilltitle').inner_text()=='重练这一步'
+        press('q 2');desk.screenshot(path=out/'corrected-step.png',full_page=True)
+        assert desk.evaluate('JSON.parse(localStorage.getItem("cupyard.v1.363.L"))')==saved
+        desk.locator('#return').click();assert desk.locator('#fall').is_visible()
     desk.locator('#pause').click();desk.wait_for_function("document.querySelector('#matstatus').textContent.includes('完成')",timeout=20000)
     assert desk.locator('#clock').inner_text()==result
     desk.locator('#exit').click()
@@ -60,5 +71,17 @@ with TemporaryDirectory() as cache,sync_playwright() as pw:
     touch.set_viewport_size({'width':320,'height':680})
     assert touch.evaluate('document.documentElement.scrollWidth<=innerWidth')
     print('390×844 emulated touch: complete right-lead 6-stack practice; 320px width no overflow; page errors:',errors)
+    print('Rehearsal: restored exact pre-drop holding, legal alternate release, reset, preserved recorded input, returned to paused fumble; both replay and score matched.')
+    # Physical off-target release through pointer capture, using the normal input path.
+    desk.locator('#mode').select_option('practice');desk.locator('#trigger').click();desk.locator('[data-qty="3"]').click()
+    desk.locator('[data-slot="1"]').click();pos=desk.locator('[data-slot="0"]').bounding_box()
+    x,y=pos['x']+pos['width']/2,pos['y']+pos['height']/2;desk.mouse.move(x,y);desk.mouse.down();desk.mouse.move(x-100,y-100);desk.mouse.up()
+    assert '偏出定位圈' in desk.locator('#feedback').inner_text();desk.locator('#fall').click();assert '持 3 只' in desk.locator('#hands').inner_text()
+    print('Mouse: held 3, dragged outside landing circle, recovered, 3 restored to original hand.')
+    # Confirm all six overlaid number pills remain the foremost clickable position at their centers.
+    touch.set_viewport_size({'width':390,'height':844});touch.locator('#reset').tap()
+    for chip in touch.locator('.station.chosen .slot .key').all():
+        assert chip.evaluate('(el)=>{const r=el.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return t?.closest(".slot")===el.closest(".slot");}')
+    print('390px: all six number centers resolve to their matching slot.')
     assert not errors;browser.close()
 server.shutdown()

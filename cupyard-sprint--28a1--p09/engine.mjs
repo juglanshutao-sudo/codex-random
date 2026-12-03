@@ -54,8 +54,13 @@ export function act(s,e){
   if(e.off)return say('手已离开定位圈，本次没有抓杯。');
   if(s.phase==='up'){
     if(holding){
+      if(slot===home(n)&&pile[slot]>1){
+        pile[slot]+=holding;s.hands[hand]=0;
+        return say(HAND[hand]+'把整组退回原列，可以重新分杯。');
+      }
       if(pile[slot])return slip('落点已有杯');
-      if(!supports(n,slot).every(i=>pile[i]===1))return slip('下方缺少两只独立承托杯');
+      const needed=supports(n,slot);
+      if(!needed.every(i=>pile[i]===1))return slip('下方 '+needed.map(i=>i+1).join('、')+' 位须各有一只承托杯');
       pile[slot]++;s.hands[hand]--;say(HAND[hand]+'放下一只杯。');
     }else{
       if(!pile[slot])return say('这里是空位。可从有杯的位置抓取。');
@@ -101,6 +106,7 @@ export function tactic(s){
     if(holder)return move(holder,slot);
   }
   // All holding positions can be rebuilt from singleton cups; no destructive undo.
+  if(p[base]>1&&s.hands[h]&&s.hands[other])return move(h,base);
   const source=p.findIndex((v,i)=>v&&!covered(p,i)&&v>1);
   if(source>=0)return move(h,source,Math.min(3,p[source]-1));
   return null;

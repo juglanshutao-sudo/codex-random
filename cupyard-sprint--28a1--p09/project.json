@@ -24,14 +24,17 @@
     "飞叠杯",
     "双手分杯"
   ],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_final_review",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
-  "demo": [
-    "index.html",
-    "evidence/desktop-upstack.png",
-    "evidence/touch-pyramid.png",
-    "evidence/sample-run.json"
-  ],
-  "review": "REVIEW.md"
+  "demo": "index.html",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/v3/desktop-upstack.png",
+    "evidence/v3/touch-pyramid.png",
+    "evidence/v3/replay-fumble.png",
+    "evidence/v3/corrected-step.png",
+    "evidence/v3/keyboard-run.json",
+    "evidence/browser-v3.log"
+  ]
 }
