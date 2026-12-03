@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-9b6d7c-P03",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P03",
+  "title": "洗牌时最后一张没碰过的牌",
+  "category": "F",
+  "core_mechanism": "枚举置换移顶链及独立触牌出生链，用首次命中联合计数与容斥复核停时、总变差和分离距离。",
+  "version": "V3",
+  "status": "待终验",
+  "keywords": ["随机洗牌", "移到顶端", "强平稳时间", "首达时间", "总变差", "分离距离", "马尔可夫链"],
+  "run": "python3 -B stopped.py examples/four.json --target 3",
+  "demo": "STOPPING.md",
+  "review": "reviews/",
+  "code_evidence": [
+    {"code": "checks/v0_words.py", "evidence": "evidence/v0_words.csv", "claim": "逐词枚举原始基线"},
+    {"code": "shuffle.py", "evidence": "evidence/three/final-orders.csv", "claim": "按排列精确移顶与逐步分布"},
+    {"code": "experiment.py", "evidence": "evidence/sweep/distances.csv", "claim": "150 格的两种距离与两种停时尾概率"},
+    {"code": "checks/validation_modes.py", "evidence": "evidence/validation-modes.csv", "claim": "普通及优化模式故障注入与冻结表复现"},
+    {"code": "stopped.py", "evidence": "evidence/first-three/stopped-orders.csv", "claim": "首次停止的时刻与末牌序的联合概率"},
+    {"code": "stopping_study.py", "evidence": "evidence/stopping/first-hit-sweep.csv", "claim": "450 格联合停时计数与独立公式核对"},
+    {"code": "stopping_study.py", "evidence": "evidence/stopping/reverse-kernel.csv", "claim": "反向洗牌逐置换取逆核对"}
+  ]
+}
