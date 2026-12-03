@@ -110,26 +110,30 @@ def average(rows):
     return combine((1/n, row) for row in rows)
 
 
-def refine(rows, faces, topo, boundary):
+def refine(rows, faces, topo, boundary, creases):
     edges, incident, neighbors, boundaries = topo
+    sharp_neighbors = [list(pair) for pair in boundaries]
+    for a, b in sorted(creases):
+        sharp_neighbors[a].append(b)
+        sharp_neighbors[b].append(a)
     face_rows = [average([rows[i] for i in face]) for face in faces]
     edge_rows, edge_ids = [], {}
     for pair, uses in sorted(edges.items()):
         a, b = pair
         terms = [rows[a], rows[b]]
-        if len(uses) == 2:
+        if len(uses) == 2 and pair not in creases:
             terms.extend(face_rows[fi] for fi, _ in uses)
         edge_ids[pair] = len(rows) + len(edge_rows)
         edge_rows.append(average(terms))
 
     vertex_rows = []
     for i, fan in enumerate(incident):
-        if boundaries[i]:
-            if boundary == "corners" and len(fan) == 1:
-                new = rows[i]
-            else:
-                a, b = boundaries[i]
-                new = combine([(0.75, rows[i]), (0.125, rows[a]), (0.125, rows[b])])
+        sharp = sharp_neighbors[i]
+        if len(sharp) >= 3 or (boundaries[i] and boundary == "corners" and len(fan) == 1):
+            new = rows[i]
+        elif len(sharp) == 2:
+            a, b = sharp
+            new = combine([(0.75, rows[i]), (0.125, rows[a]), (0.125, rows[b])])
         else:
             # (F + 2R + (n-3)P)/n; 2R is P plus the mean of its edge neighbors.
             n = len(fan)
@@ -145,7 +149,9 @@ def refine(rows, faces, topo, boundary):
             outgoing = edge_ids[edge(a, face[(j+1) % len(face)])]
             incoming = edge_ids[edge(face[j-1], a)]
             quads.append((a, outgoing, face_offset + fi, incoming))
-    return vertex_rows + edge_rows + face_rows, quads
+    # Each tagged source edge splits into two child edges at its one shared midpoint.
+    children = {edge(v, edge_ids[pair]) for pair in creases for v in pair}
+    return vertex_rows + edge_rows + face_rows, quads, children
 
 
 def evaluate(points, rows):
@@ -156,13 +162,20 @@ def evaluate(points, rows):
     return result
 
 
-def subdivide(cage, levels, boundary):
+def subdivide(cage, levels, boundary, creases=(), sharp_levels=0):
     faces = cage.faces
     rows = [{i: 1.0} for i in range(len(cage.points))]
     topo = topology(len(rows), faces)
-    for _ in range(levels):
+    for pair in creases:
+        if len(topo[0].get(pair, ())) != 2:
+            a,b = pair
+            raise ValueError(f"crease {a+1}--{b+1} must be a shared interior control edge")
+    active = set(creases)
+    for level in range(levels):
+        if level >= sharp_levels:
+            active.clear()
         if sum(map(len, faces)) > 100_000:
             raise ValueError("requested level exceeds the 100,000 output face limit")
-        rows, faces = refine(rows, faces, topo, boundary)
+        rows, faces, active = refine(rows, faces, topo, boundary, active)
         topo = topology(len(rows), faces)
     return Mesh(evaluate(cage.points, rows), faces), rows

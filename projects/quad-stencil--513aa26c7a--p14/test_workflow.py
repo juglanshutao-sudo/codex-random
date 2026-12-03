@@ -160,6 +160,46 @@ class Workflow(unittest.TestCase):
             self.assertIn(message, error.stderr)
             self.assertFalse(out.exists())
 
+    def creased(self, *paths, levels=1, sharp=1, out="creased"):
+        target = self.tmp / out
+        args = []
+        for path in paths:
+            args.extend(("--crease", path))
+        self.cli("build", FIX / "cube.obj", "--levels", levels, "--sharp-levels", sharp,
+                 "--out", target, *args)
+        return target
+
+    def test_sharp_loop_and_decay(self):
+        chain = "5,6,7,8,5"
+        out = self.creased(chain)
+        pts, _ = obj(out / "mesh.obj")
+        self.assertEqual(pts[4], (-0.75, -0.75, 1))
+        self.assertIn((0, -1, 1), pts)
+        table = json.loads((out / "stencils.json").read_text())
+        self.assertEqual(dict(table["weights"][4]), {5: 0.75, 6: 0.125, 8: 0.125})
+        self.assertEqual(table["crease_edges"], [[5,6],[5,8],[6,7],[7,8]])
+        self.assertEqual(table["sharp_levels"], 1)
+        expired = self.creased(chain, levels=2, sharp=1, out="expired")
+        held = self.creased(chain, levels=2, sharp=2, out="held")
+        self.assertLess(obj(expired / "mesh.obj")[0][4][2], 1)
+        self.assertEqual(obj(held / "mesh.obj")[0][4], (-0.6875, -0.6875, 1))
+        rebuilt = self.tmp / "reopened.obj"
+        self.cli("replay", held / "stencils.json", FIX / "cube.obj", "--out", rebuilt)
+        self.assertEqual(obj(rebuilt), obj(held / "mesh.obj"))
+
+    def test_crease_dart_junction_and_invalid_selection(self):
+        dart = self.creased("1,2")
+        smooth = self.build(FIX / "cube.obj")
+        self.assertEqual(obj(dart / "mesh.obj")[0][:2], obj(smooth / "mesh.obj")[0][:2])
+        junction = self.creased("2,1,4", "1,5", out="junction")
+        self.assertEqual(obj(junction / "mesh.obj")[0][0], (-1,-1,-1))
+        for source, chain in [("cube", "1,7"), ("cube", "5,6,5"),
+                              ("square", "1,2"), ("cube", "9,1"), ("cube", "4")]:
+            out = self.tmp / "invalid"
+            err = self.cli("build", FIX/(source+".obj"), "--crease", chain, "--out", out, success=False)
+            self.assertIn("crease", err.stderr)
+            self.assertFalse(out.exists())
+
     def test_failures_leave_no_partial_bundle(self):
         out = self.tmp / "absent"
         err = self.cli("build", FIX / "touching-fans.obj", "--out", out, success=False)

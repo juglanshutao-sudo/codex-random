@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 from preview import render
-from surface import Mesh, evaluate, obj_text, read_obj, subdivide, topology
+from surface import Mesh, edge, evaluate, obj_text, read_obj, subdivide, topology
 
 SCHEMA = "quad-stencil/1"
 
@@ -55,19 +55,44 @@ def load_stencil(path):
     return data, rows
 
 
+def crease_selection(paths):
+    """Translate ordered one-based control paths into distinct undirected edges."""
+    selected = set()
+    for path in paths:
+        try:
+            ids = [int(i) - 1 for i in path.split(",")]
+        except ValueError as err:
+            raise ValueError(f"crease path must use comma-separated vertex IDs: {path}") from err
+        if len(ids) < 2 or min(ids) < 0:
+            raise ValueError("crease path needs at least two positive control vertex IDs")
+        for a, b in zip(ids, ids[1:]):
+            pair = edge(a,b)
+            if a == b or pair in selected:
+                raise ValueError(f"repeated or zero-length crease edge {a+1}--{b+1}")
+            selected.add(pair)
+    return selected
+
+
 def build(args):
     if args.out.exists():
         raise ValueError(f"output already exists: {args.out}")
     cage = read_obj(args.obj)
-    mesh, rows = subdivide(cage, args.levels, args.boundary)
+    creases = crease_selection(args.crease)
+    if args.sharp_levels and not creases:
+        raise ValueError("--sharp-levels requires a --crease path")
+    sharp_levels = (args.sharp_levels or 1) if creases else 0
+    mesh, rows = subdivide(cage, args.levels, args.boundary, creases, sharp_levels)
     data = serialize(cage, mesh, rows, args)
+    if creases:
+        data["crease_edges"] = [[a+1,b+1] for a,b in sorted(creases)]
+        data["sharp_levels"] = sharp_levels
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
         bundle = Path(temp) / "bundle"
         bundle.mkdir()
         (bundle / "mesh.obj").write_text(obj_text(mesh), encoding="utf-8")
         (bundle / "stencils.json").write_text(json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
-        (bundle / "preview.svg").write_text(render(cage, mesh, args.levels, args.boundary, args.obj.name), encoding="utf-8")
+        (bundle / "preview.svg").write_text(render(cage, mesh, args.levels, args.boundary, args.obj.name, creases, sharp_levels), encoding="utf-8")
         bundle.rename(args.out)
     print(f"{args.out}: {len(mesh.points)} vertices, {len(mesh.faces)} quads")
 
@@ -79,6 +104,10 @@ def main():
     create.add_argument("obj", type=Path)
     create.add_argument("--levels", type=int, choices=range(1, 7), default=2)
     create.add_argument("--boundary", choices=["smooth", "corners"], default="smooth")
+    create.add_argument("--crease", action="append", default=[], metavar="I,J,...",
+                        help="tag interior edges along a path of one-based control IDs; repeat for more paths")
+    create.add_argument("--sharp-levels", type=int, choices=range(1, 7),
+                        help="apply the crease mask for this many refinements, then smooth (default 1)")
     create.add_argument("--out", type=Path, required=True)
     query = sub.add_parser("query", help="show control IDs and weights for an OBJ output vertex")
     query.add_argument("stencil", type=Path)

@@ -35,6 +35,23 @@ python3 -B quad_stencil.py build fixtures/square.obj --levels 1 --boundary corne
 
 每个面点是全体面角的均值。内边点平均两个端点和两个相邻面点。内顶点取 (F + 2R + (n−3)P)/n，其中 F 是邻接面点均值，R 是相邻边中点均值，n 是价数。每个旧面角按“原顶点、出边点、面点、入边点”的顺序生成四边形，相邻面使用同一个出入边点索引。所有模板逐层合并到原控制点，权重不按阈值裁剪。
 
+## 给控制笼指定折痕
+
+想保留立方体的顶盖，同时把底角收圆，可以给顶环指定两级折痕。左侧锈红线圈出控制边，右侧可见保留的顶盖和底部平滑过渡。
+
+![顶环折痕与二级输出](evidence/v3-crease.png)
+
+```sh
+python3 -B quad_stencil.py build fixtures/cube.obj --levels 2 --crease 5,6,7,8,5 --sharp-levels 2 --out lid
+python3 -B quad_stencil.py query lid/stencils.json 5
+python3 -B quad_stencil.py replay lid/stencils.json fixtures/cube.obj --out lid-replay.obj
+python3 -B evidence/measure_crease.py
+```
+
+沿控制顶点依次列出连续内边，首尾重复表示闭环。可重复给出 `--crease` 选择多段路径。所有路径共用 1 至 6 的整级锐度期限，默认为一级。每次有效细分都使用折边两端的中点，并把标记传给两个子边。一个顶点只有一个锐边方向时取普通内点模板；两个方向取 1∶6∶1；三个及以上方向汇合时保持顶点。已有开边也作为锐边方向计数。期限过后，内边及其子边恢复平滑。
+
+使用同一控制笼细分两级，原点号 5 的新高度在普通平滑、仅首级折痕、连续两级折痕下分别为 0.509259、0.777778、1。连续两级时该点由原点号 5、6、8 以 0.6875、0.15625、0.15625 加权。将控制点 5 抬高 2，重放与重新细分的全部 98 点坐标逐点一致。重复边、体对角线或边界边作为折痕输入时会给出错误。当前仅实现同一整级期限；小数锐度插值、各边不同的衰减时间及自适应细分不在当前输入模型内。[可编辑结果](example-crease/mesh.obj) · [实测权重与反例](evidence/v3-measurements.json)
+
 ## 文件、模型与范围
 
 - 每次 build 同时产生 mesh.obj、stencils.json 和 preview.svg。JSON 记录原面序列、结果四边面、策略、级数及每个结果点的 [原顶点号, 系数] 列表。[可重放的示例模板](example/stencils.json)
@@ -49,7 +66,7 @@ python3 -B quad_stencil.py build fixtures/square.obj --levels 1 --boundary corne
 
 - CGAL 提供以粗网格驱动多级细分的 CAD 示例，并分别定义 PQQ 的三类模板与边界 1∶6∶1 规则。本项目的单位方片与共享内边检查采用这些定义。[CGAL 3D Surface Subdivision Methods](https://doc.cgal.org/6.1.1/Subdivision_method_3/index.html)
 - OpenSubdiv 描述平滑边界和固定仅邻接单面的角点两种插值规则。本工具将选择暴露为可复现的命令行参数。[OpenSubdiv Subdivision Surfaces](https://opensubdiv.org/docs/subdivision_surfaces.html)
-- DeRose、Kass、Truong 的角色造型实例说明了控制笼、非常规价数和轮廓锐度的作用。本实现处理顶点价数和开边角点，未实现逐边半锐度标签。[Subdivision Surfaces in Character Animation](https://graphics.pixar.com/library/Geri/paper.pdf)
+- DeRose、Kass、Truong 的角色造型实例说明了控制笼、非常规价数和轮廓锐度的作用。本实现可标记内边链，在指定的整级细分内传播折痕，并在后续层恢复平滑。[Subdivision Surfaces in Character Animation](https://graphics.pixar.com/library/Geri/paper.pdf)
 
 源码、合成控制笼、数据和预览均为本项目生成。三项参照用于方法与需求说明，其软件、示例模型、论文插图均未打包。Inkscape 用于渲染随附检视图，运行程序不依赖 Inkscape。实测环境为 Linux 与 Python 3.12。
 

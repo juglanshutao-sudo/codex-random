@@ -36,7 +36,7 @@ def sheet_frame(points):
     return right, cross(normal, right), normal
 
 
-def render(cage, mesh, levels, boundary, filename):
+def render(cage, mesh, levels, boundary, filename, creases=(), sharp_levels=0):
     # Normalize before projection to keep wide, finite OBJ values printable.
     magnitude = max(abs(x) for p in cage.points for x in p) or 1.0
     source = [tuple(a/magnitude for a in pt) for pt in cage.points]
@@ -82,6 +82,16 @@ def render(cage, mesh, levels, boundary, filename):
             coords = " ".join(f"{screen[i][0]:.3f},{screen[i][1]:.3f}" for i in f)
             stroke = "#67583f" if ix == 0 else "#30594f"
             out.append(f'<polygon points="{coords}" fill="{color}" stroke="{stroke}" stroke-width="{1.5 if ix == 0 else 0.8}" stroke-linejoin="round"/>')
+            if ix == 0 and creases:
+                for a,b in zip(f, f[1:]+f[:1]):
+                    if tuple(sorted((a,b))) in creases:
+                        x,y,_ = screen[a]
+                        u,v,_ = screen[b]
+                        out.append(f'<line x1="{x:.3f}" y1="{y:.3f}" x2="{u:.3f}" y2="{v:.3f}" stroke="#a54123" stroke-width="3"/>')
+    if creases:
+        duration = "level" if sharp_levels == 1 else "levels"
+        out.extend(['<path d="M386 417h22" stroke="#a54123" stroke-width="3"/>',
+                    f'<text x="416" y="421" font-size="13">Crease · {sharp_levels} sharp {duration}</text>'])
     shortname = filename if len(filename) < 45 else filename[:41] + "…"
     out.extend([f'<text x="29" y="421" font-size="14">{escape(shortname)}</text>',
                 '<text x="930" y="421" text-anchor="end" font-size="13">Orthographic projection  ·  shared scale</text>',
