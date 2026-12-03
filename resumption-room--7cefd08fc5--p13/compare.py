@@ -6,7 +6,7 @@ from pathlib import Path
 import random
 import sys
 
-from request_tree import interpret
+from request_tree import DEFAULT_WORK_LIMIT, ReferenceLimit, interpret
 from room import execute, load_program
 
 
@@ -74,7 +74,11 @@ def generate(seed, index):
     return {"let":["x",literal(),body]}
 
 
-def check(program):
+class OutsideDomain(Exception):
+    """The VM input or resource bounds precluded a semantic comparison."""
+
+
+def check(program, work_limit=DEFAULT_WORK_LIMIT):
     actual = execute(program, 100000)
     if actual["ok"]:
         result = ("value", actual["value"])
@@ -82,13 +86,17 @@ def check(program):
         error = actual["error"]
         result = ("error",error["kind"],error["path"])
     if result[0] == "error" and result[1] in ("syntax", "integer_limit", "budget"):
-        raise ValueError(f"outside comparison domain: {result}")
+        raise OutsideDomain(f"VM comparison boundary: {result}")
     events = [(e["event"],e["source"],e["handler"],e["capture"],e.get("call"),e["value"])
               for e in actual["events"]]
-    expected, expected_events = interpret(program)
-    if (result,events) != (expected,expected_events):
-        raise ValueError(dict(expected=expected, actual=result,
-                              tree_events=expected_events, vm_events=events))
+    expected, expected_events = interpret(program, work_limit)
+    if result != expected:
+        raise ValueError(f"results differ: VM {result!r}, tree {expected!r}")
+    if events != expected_events:
+        for n, (vm_event, tree_event) in enumerate(zip(events, expected_events)):
+            if vm_event != tree_event:
+                raise ValueError(f"event {n}: VM {vm_event!r}, tree {tree_event!r}")
+        raise ValueError(f"event counts differ: VM {len(events)}, tree {len(expected_events)}")
     return result, events
 
 
@@ -98,13 +106,19 @@ def main():
     cli.add_argument("--count", type=int, default=512)
     cli.add_argument("--case", type=int, help="emit the source of one indexed case as JSON")
     cli.add_argument("--file", type=Path, help="compare a small JSON program (file or - for stdin)")
+    cli.add_argument("--tree-steps", type=int, default=DEFAULT_WORK_LIMIT,
+                     help=f"reference work budget per case (default {DEFAULT_WORK_LIMIT})")
     args = cli.parse_args()
+    if args.tree_steps < 1:
+        cli.error("--tree-steps must be positive")
     if args.case is not None:
         print(json.dumps(generate(args.seed, args.case),indent=2))
         return
     if args.file:
         try:
-            result, events = check(load_program(args.file))
+            result, events = check(load_program(args.file), args.tree_steps)
+        except (OutsideDomain, ReferenceLimit) as exc:
+            cli.exit(1, f"not compared: {exc}\n")
         except (OSError, ValueError, RecursionError) as exc:
             cli.exit(1, f"comparison failed: {exc}\n")
         print(f"agree: {result}, {len(events)} matching semantic events")
@@ -112,19 +126,29 @@ def main():
     if args.count < 1:
         cli.error("--count must be positive")
     counts = Counter()
+    uncompared = mismatches = 0
     for i in range(args.count):
         program = generate(args.seed,i)
         try:
-            result, events = check(program)
+            result, events = check(program, args.tree_steps)
+        except (OutsideDomain, ReferenceLimit) as exc:
+            uncompared += 1
+            print(f"not compared: seed={args.seed} index={i} tree_steps={args.tree_steps}: {exc}",
+                  file=sys.stderr)
+            continue
         except ValueError as exc:
-            sys.exit(f"mismatch in case {i} / seed {args.seed}: {exc}")
+            mismatches += 1
+            print(f"mismatch: seed={args.seed} index={i}: {exc}", file=sys.stderr)
+            continue
         counts[result[0]] += 1
         counts.update(e[0] for e in events)
         replies = Counter(e[4] for e in events if e[0] == "reply")
         counts["cases_with_replayed_reply"] += any(n > 1 for n in replies.values())
-    print(f"seed={args.seed} compared={args.count} mismatches=0")
+    print(f"seed={args.seed} compared={args.count-uncompared} mismatches={mismatches}"
+          f" attempted={args.count} uncompared={uncompared}")
     print(json.dumps(counts,sort_keys=True))
+    return int(uncompared > 0 or mismatches > 0)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

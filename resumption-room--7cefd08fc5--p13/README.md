@@ -2,7 +2,7 @@
 
 在代数效应课上，给同一个暂停的加法送入 2 和 3，两次分别得到多少？这里的两个处理器都会改写返回值。在终端运行同一段程序，可以定位哪一次恢复得到了 1112，哪一次得到了 1113，以及两次调用为何共用一个捕获编号。
 
-## V4 入口
+## V5 入口
 
 在此目录执行以下命令。前两条观察教学案例，第三条核对回归，最后两条用第二种语义模型对照抽象机。
 
@@ -60,6 +60,18 @@ python3 room.py examples/unhandled.json
 
 * **V4** F 的文件边界复验发现，差分入口以默认 JSON 解码读取时会保留重复键的最后一个值。旧版对 `examples/duplicate.json` 报告两种语义同意 7，主解释器同时报告输入错误。现在两种 CLI 共用有界二进制读取和严格 JSON 解码，均在求值前拒绝重复键。对象各自限定键的唯一性，转义后的同名键也会被检测。入口同时拒绝尾随数据、非法编码、非标准数字常量和超过 1 MiB 的文件。运行 `python3 -B compare.py --file examples/duplicate.json` 可见 duplicate JSON member 'add'，退出码 1。两种 CLI 的九组文件边界回归和 1536 项语义对照通过。原始记录见 `evidence/v3-duplicate.txt`、`evidence/v4-duplicate.txt` 与 `evidence/v4-check.txt`。
 
+* **V5** F 找到一个默认 Python 递归栈无法承受的恢复链。种子 455191、索引 329 在旧版参考解释器触发 RecursionError，机器完成了 29438 步。现在参考模型将函数调用及其后续工作延迟至显式工作表处理，保留请求树的传播与折叠语义。原例在默认资源下比较通过，整数为 −71936，有序事件 10840 个。该种子的前 330 项全部完成比对。旧版复现见 `evidence/v4-long-case.txt`，新版输出见 `evidence/v5-replay.txt`。
+
+### 长恢复链与工作上限
+
+```sh
+python3 -B compare.py --seed 455191 --count 330
+python3 -B compare.py --seed 455191 --case 329 | python3 -B compare.py --file -
+python3 -B compare.py --seed 455191 --count 8 --tree-steps 100
+```
+
+最后一条演示超限行为，退出码为 1。每个案例有独立的参考模型工作预算，默认 200 万次调度，与机器的十万次比较预算分别计数。调度一步执行一次挂起调用、安装或消耗一层后续工作、或交付结果。超限时列出种子、零起算索引及上限，并继续检查后面的案例。此处索引 4、5 超限，最终 6 项已比对，2 项未比对。用 `--case 4` 导出源码再传入 `--file - --tree-steps 100` 可重放单个超限。汇总的 compared 含已取得双方结果的案例，mismatches 是其中的差异数。任一差异或未比对都会令批次返回 1。
+
 ## 复现一个生成项
 
 ```sh
@@ -69,7 +81,7 @@ python3 -B compare.py --file /tmp/resumption-room-case37.json
 python3 -B room.py /tmp/resumption-room-case37.json --json
 ```
 
-索引直接决定源码，调大总数仍能复现同一项。第 37 项的完整实跑轨迹在 `evidence/v3-case37.json`，结果为 -27。给 `compare.py --file` 一个自写、结构良好的小程序即可检查它的语义。请求树以 Python 函数递归，适用于课堂规模的输入。
+索引直接决定源码，调大总数仍能复现同一项。第 37 项的完整实跑轨迹在 `evidence/v3-case37.json`，结果为 -27。给 `compare.py --file` 一个自写、结构良好的小程序即可检查它的语义。请求树以显式工作表驱动，适用于给定工作预算内的输入。
 
 ## 所读参照与实现取舍
 

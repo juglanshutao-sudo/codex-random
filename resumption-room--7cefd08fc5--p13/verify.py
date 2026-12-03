@@ -79,6 +79,23 @@ def check_input_contract():
     print(f"{len(tests)} file-boundary cases passed for both public CLIs")
 
 
+def check_long_replay():
+    compare = [sys.executable, "-B", str(ROOT/"compare.py")]
+    seed = ["--seed", "455191"]
+    src = subprocess.check_output([*compare, *seed, "--case", "329"])
+    run = subprocess.run([*compare, "--file", "-"], input=src, capture_output=True, check=True)
+    assert b"('value', -71936), 10840 matching semantic events" in run.stdout
+    vm = execute(json.loads(src), 100000)
+    assert vm["steps"] == 29438 and vm["value"] == -71936 and len(vm["events"]) == 10840
+    print("seed 455191 / index 329: VM and request tree agree on -71936 and 10840 events")
+    run = subprocess.run([*compare, *seed, "--count", "8", "--tree-steps", "100"],
+                         capture_output=True, text=True)
+    assert run.returncode == 1 and "compared=6 mismatches=0 attempted=8 uncompared=2" in run.stdout
+    for i in (4,5):
+        assert f"not compared: seed=455191 index={i} tree_steps=100" in run.stderr
+    print("tree budget 100: indices 4 and 5 unverified, cases 6 and 7 still checked; exit 1")
+
+
 def main():
     for s, expected, replies in [
         ("forward", 2225, [1112, 1113]), ("once", 15, [15]),
@@ -142,6 +159,7 @@ def main():
         assert p.returncode == status and expected in p.stdout+p.stderr, (cmd, p)
     print("four CLI stdin/JSON/exit assertions: pass")
     check_input_contract()
+    check_long_replay()
 
 
 if __name__ == "__main__":
