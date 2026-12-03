@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+for example in ring pipeline exclusive producer
+do
+    printf '\n%s\n' "$example"
+    python3 omega.py "examples/$example.json" --export "$stage/tree.json"
+    python3 check.py "examples/$example.json" "$stage/tree.json"
+done
+printf '\n%s\n' 'node budget = 2'
+python3 omega.py examples/pipeline.json --nodes 2 --export "$stage/tree.json"
+python3 check.py examples/pipeline.json "$stage/tree.json"
+printf '\n%s\n' 'unsupported reset arc'
+if python3 omega.py examples/invalid-reset.json; then
+    echo 'unexpected acceptance' >&2
+    exit 1
+else
+    code=$?
+    [ "$code" = 2 ] || exit "$code"
+    echo 'diagnosed, exit 2'
+fi
