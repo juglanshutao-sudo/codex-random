@@ -103,11 +103,14 @@ def reversal_estimate(trials, discard):
 
 class Likelihood:
     """Maximize the conditional log likelihood on an explicit bounded grid."""
-    def __init__(self, design, slope, points=801):
+    def __init__(self, design, slope, points=801, bounds=None):
         if not isfinite(slope) or slope <= 0 or points < 3:
             raise ValueError("fit slope must be finite and positive and grid needs >=3 points")
         self.design, self.slope = design, slope
-        self.grid = np.linspace(design.low, design.high, points)
+        low, high = bounds if bounds is not None else (design.low, design.high)
+        if not (isfinite(low) and isfinite(high) and low < high):
+            raise ValueError("fit bounds must be finite and increasing")
+        self.grid = np.linspace(low, high, points)
         self._cache = {}
 
     def contributions(self, level):

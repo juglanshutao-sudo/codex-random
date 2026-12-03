@@ -14,8 +14,7 @@ def experiment(threshold, n):
     design = Design(trials=40, threshold=threshold)
     trials = [simulate(design,20263902+i) for i in range(n)]
     for lo,hi in [(0.,8.),(-2.,10.),(-4.,12.)]:
-        model = Likelihood(design,design.slope)
-        model.grid = np.linspace(lo,hi,round((hi-lo)/0.01)+1)
+        model = Likelihood(design, design.slope, points=round((hi-lo)/0.01)+1, bounds=(lo,hi))
         states = Counter()
         errors = []
         for seq in trials:

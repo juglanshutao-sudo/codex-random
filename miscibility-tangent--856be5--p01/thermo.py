@@ -152,7 +152,7 @@ class Hull:
     def _single(self, x):
         return {"phases": 1, "x_left": x, "x_right": None, "fraction_left": 1.,
                 "fraction_right": 0., "f_hom": self._absolute(x), "f_equilibrium": self._absolute(x),
-                "gain": 0., "mass_residual": 0.}
+                "gain": 0., "gain_precision": "single", "mass_residual": 0.}
 
     def _absolute(self, x):
         if x in (0, 1):
@@ -170,7 +170,7 @@ class Hull:
         return {"phases": 2, "x_left": float(a), "x_right": float(b),
                 "fraction_left": float(left), "fraction_right": float(right),
                 "f_hom": self._absolute(x), "f_equilibrium": float(chord) + self.chi/4 - log(2),
-                "gain": gain, "mass_residual": float(abs(left*a + right*b - x))}
+                "gain": gain, "gain_precision": "binary64", "mass_residual": float(abs(left*a + right*b - x))}
 
     def summary(self):
         b = self.ref.binodal if self.ref else None
