@@ -23,6 +23,14 @@
 
 左右页边保留 8 mm，楼与楼间保留 3 mm 纸桥。最小宽、高、深分别为 14、12、6 mm。h+d≤97 mm，在纸张闭合时为层叠纸条保留 8 mm 边缘余量。参数族按 x 区间分离，无法设计跨楼嵌套或任意形状的切口。模型假设纸张零厚度、铰链自由转动，未做实体纸样试折；纸纹、厚度、实际打印缩放与耐久度需实物实测。
 
+## 在侧剖面量测开合
+
+选中一栋楼，切换 **Side section**，拖动同一根开角滑块。橙线表示真实顶片与立面，绿线表示切口之外的完整背页、地页。圆弧是棱点绕脚铰的轨迹。在投影位置为负时，棱点已越到书脊后侧。**Strip range** 给出两个纸片合计的最小和最大水平坐标。折角以平纸为零，谷折记正，山折记负。
+
+例如，钟表工坊的立面长 68 mm、顶片长 19 mm。开到 125° 时，棱点实际高度 55.70 mm，在脊后 20.00 mm；纸条范围为 −39.00 至 +19.00 mm。背铰和脚铰均折 +55°，棱部反折 −55°。**Section SVG** 下载当前姿态的 1:1 侧剖面报告。**Sweep CSV** 下载 0 至 180° 每一度的三个铰点坐标、真实尺寸、折角和投影范围。该报告与用来裁纸的 A4 印样各有单独的导出按钮。
+
+[125° 剖面报告](examples/atelier-section.svg) · [181 个角度的测量表](examples/atelier-sweep.csv) · [独立的测量表复验](evidence/section-check.txt) · [移动端剖面实拍](evidence/section-mobile.png)
+
 ## 需求观察和参照
 
 | 已查材料和观察 | 采用的能力 | 本工具的适用界限 |
@@ -42,6 +50,7 @@ python tests/v0.py
 node tests/core.test.js
 node examples/build.js
 python tests/sheet_check.py
+python tests/section_check.py
 python tests/browser_check.py
 ```
 

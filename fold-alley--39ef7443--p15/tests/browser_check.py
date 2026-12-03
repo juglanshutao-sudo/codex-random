@@ -33,6 +33,31 @@ with sync_playwright() as api, tempfile.TemporaryDirectory() as tmp:
         assert page.evaluate("document.documentElement.scrollWidth") == width
         page.screenshot(path=ROOT/"evidence"/(name+".png"), full_page=True)
         assert page.locator(".row").count() == 5
+        page.locator("#sectionTab").click()
+        page.locator("#angle").fill("125")
+        assert page.locator("#measurements").get_by_text("-20 mm",exact=True).count()==1
+        assert page.locator("#measurements").get_by_text("55.7 mm",exact=True).count()==1
+        assert page.locator("#measurements").get_by_text("-55°",exact=True).count()==1
+        page.screenshot(path=ROOT/"evidence"/("section-"+name+".png"),full_page=True)
+        for button in ["saveSection","saveSweep"]:
+            with page.expect_download() as dl:
+                page.locator("#"+button).click()
+            result=Path(tmp)/dl.value.suggested_filename
+            dl.value.save_as(result)
+            if button=="saveSection":
+                import xml.etree.ElementTree as ET
+                root=ET.parse(result).getroot()
+                assert root.get("width")=="256mm" and root.find(".//*[@data-point='Ridge']").get("data-y-mm")=="-20.0032"
+                report=browser.new_page(viewport={"width":1000,"height":740})
+                report.set_content(result.read_text());report.locator("svg").screenshot(path=ROOT/"evidence"/"section-export.png")
+                report.close()
+            else:
+                import csv
+                with result.open() as table: rows=list(csv.DictReader(table))
+                assert len(rows)==181 and rows[125]["mountain_deg"]=="-55"
+        page.locator("#angle").fill("90")
+        page.locator("#modelTab").click()
+        print(name,"selected side-section, signed measurements and both native exports passed")
         page.locator("#angle").focus()
         page.keyboard.press("ArrowLeft")
         assert page.locator("#degree").text_content() == "89°"
