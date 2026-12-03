@@ -1,0 +1,20 @@
+{
+  "title": "校准转台 · Plumb Rotor",
+  "category": "G",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "core_mechanism": "单位方向的加权 Wahba 四元数特征解、并列最优旋转见证和逐条剔除可辨识性诊断",
+  "keywords": [
+    "三维方向",
+    "夹具标定",
+    "四元数",
+    "谱间隙"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python -B rotor.py examples/fixture.json --leave-one-out",
+  "demo": "evidence/fixture-v3.txt",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P13/README.md"
+}

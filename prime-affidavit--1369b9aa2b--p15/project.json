@@ -1,0 +1,20 @@
+{
+  "title": "素数证词 · Prime Affidavit",
+  "category": "G",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "core_mechanism": "Build bounded partial n−1 Pocklington proof trees and replay every factor, modular-power and gcd claim with a standalone verifier.",
+  "keywords": [
+    "Pocklington",
+    "primality certificates",
+    "partial factorization",
+    "integer arithmetic"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python3 verify.py 998244353 examples/998244353.json",
+  "demo": "examples/998244353.json",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P15/README.md"
+}

@@ -1,0 +1,395 @@
+{
+  "policy": "shared",
+  "model": "unit",
+  "given": {
+    "prefixes": [
+      {
+        "index": 1,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 3
+        },
+        "cache_state": "miss",
+        "constant": 4,
+        "trial_coefficient": 0,
+        "equal_at": "none"
+      },
+      {
+        "index": 2,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 9
+        },
+        "cache_state": "miss",
+        "constant": 16,
+        "trial_coefficient": 6,
+        "equal_at": "-8/3"
+      },
+      {
+        "index": 3,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 11
+        },
+        "cache_state": "miss",
+        "constant": 26,
+        "trial_coefficient": 10,
+        "equal_at": "-13/5"
+      },
+      {
+        "index": 4,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 27
+        },
+        "cache_state": "miss",
+        "constant": 45,
+        "trial_coefficient": 20,
+        "equal_at": "-9/4"
+      },
+      {
+        "index": 5,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 37
+        },
+        "cache_state": "miss",
+        "constant": 70,
+        "trial_coefficient": 29,
+        "equal_at": "-70/29"
+      },
+      {
+        "index": 6,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 97
+        },
+        "cache_state": "miss",
+        "constant": -4,
+        "trial_coefficient": 40,
+        "equal_at": "1/10"
+      },
+      {
+        "index": 7,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 193
+        },
+        "cache_state": "miss",
+        "constant": -171,
+        "trial_coefficient": 54,
+        "equal_at": "19/6"
+      },
+      {
+        "index": 8,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 389
+        },
+        "cache_state": "miss",
+        "constant": -540,
+        "trial_coefficient": 71,
+        "equal_at": "540/71"
+      },
+      {
+        "index": 9,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 983
+        },
+        "cache_state": "miss",
+        "constant": -1500,
+        "trial_coefficient": 99,
+        "equal_at": "500/33"
+      },
+      {
+        "index": 10,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 997
+        },
+        "cache_state": "miss",
+        "constant": -1615,
+        "trial_coefficient": 123,
+        "equal_at": "1615/123"
+      }
+    ],
+    "weights": {
+      "1": {
+        "delta": [
+          4,
+          22,
+          36,
+          65,
+          99,
+          36,
+          -117,
+          -469,
+          -1401,
+          -1492
+        ],
+        "sign_reversals": [
+          7
+        ]
+      },
+      "4": {
+        "delta": [
+          4,
+          40,
+          66,
+          125,
+          186,
+          156,
+          45,
+          -256,
+          -1104,
+          -1123
+        ],
+        "sign_reversals": [
+          8
+        ]
+      },
+      "16": {
+        "delta": [
+          4,
+          112,
+          186,
+          365,
+          534,
+          636,
+          693,
+          596,
+          84,
+          353
+        ],
+        "sign_reversals": []
+      }
+    },
+    "group_totals": {
+      "miss": {
+        "count": 10,
+        "walk": {
+          "gcd_mod": 53,
+          "divide": 20,
+          "cache_read": 10,
+          "modmul": 1834,
+          "cache_write": 10
+        },
+        "order": {
+          "gcd_mod": 53,
+          "divide": 96,
+          "cache_read": 10,
+          "multiply": 10,
+          "modmul": 133,
+          "cache_write": 10,
+          "trial_mod": 123
+        }
+      }
+    }
+  },
+  "reversed": {
+    "prefixes": [
+      {
+        "index": 1,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 997
+        },
+        "cache_state": "miss",
+        "constant": -115,
+        "trial_coefficient": 24,
+        "equal_at": "115/24"
+      },
+      {
+        "index": 2,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 983
+        },
+        "cache_state": "miss",
+        "constant": -1075,
+        "trial_coefficient": 52,
+        "equal_at": "1075/52"
+      },
+      {
+        "index": 3,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 389
+        },
+        "cache_state": "miss",
+        "constant": -1444,
+        "trial_coefficient": 69,
+        "equal_at": "1444/69"
+      },
+      {
+        "index": 4,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 193
+        },
+        "cache_state": "miss",
+        "constant": -1611,
+        "trial_coefficient": 83,
+        "equal_at": "1611/83"
+      },
+      {
+        "index": 5,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 97
+        },
+        "cache_state": "miss",
+        "constant": -1685,
+        "trial_coefficient": 94,
+        "equal_at": "1685/94"
+      },
+      {
+        "index": 6,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 37
+        },
+        "cache_state": "miss",
+        "constant": -1660,
+        "trial_coefficient": 103,
+        "equal_at": "1660/103"
+      },
+      {
+        "index": 7,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 27
+        },
+        "cache_state": "miss",
+        "constant": -1641,
+        "trial_coefficient": 113,
+        "equal_at": "1641/113"
+      },
+      {
+        "index": 8,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 11
+        },
+        "cache_state": "miss",
+        "constant": -1631,
+        "trial_coefficient": 117,
+        "equal_at": "1631/117"
+      },
+      {
+        "index": 9,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 9
+        },
+        "cache_state": "miss",
+        "constant": -1619,
+        "trial_coefficient": 123,
+        "equal_at": "1619/123"
+      },
+      {
+        "index": 10,
+        "input": {
+          "base": 10,
+          "num": 1,
+          "den": 3
+        },
+        "cache_state": "miss",
+        "constant": -1615,
+        "trial_coefficient": 123,
+        "equal_at": "1615/123"
+      }
+    ],
+    "weights": {
+      "1": {
+        "delta": [
+          -91,
+          -1023,
+          -1375,
+          -1528,
+          -1591,
+          -1557,
+          -1528,
+          -1514,
+          -1496,
+          -1492
+        ],
+        "sign_reversals": []
+      },
+      "4": {
+        "delta": [
+          -19,
+          -867,
+          -1168,
+          -1279,
+          -1309,
+          -1248,
+          -1189,
+          -1163,
+          -1127,
+          -1123
+        ],
+        "sign_reversals": []
+      },
+      "16": {
+        "delta": [
+          269,
+          -243,
+          -340,
+          -283,
+          -181,
+          -12,
+          167,
+          241,
+          349,
+          353
+        ],
+        "sign_reversals": [
+          2,
+          7
+        ]
+      }
+    },
+    "group_totals": {
+      "miss": {
+        "count": 10,
+        "walk": {
+          "gcd_mod": 53,
+          "divide": 20,
+          "cache_read": 10,
+          "modmul": 1834,
+          "cache_write": 10
+        },
+        "order": {
+          "gcd_mod": 53,
+          "divide": 96,
+          "cache_read": 10,
+          "trial_mod": 123,
+          "multiply": 10,
+          "modmul": 133,
+          "cache_write": 10
+        }
+      }
+    }
+  }
+}

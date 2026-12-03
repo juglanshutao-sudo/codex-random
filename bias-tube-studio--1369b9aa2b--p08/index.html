@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bias Tube Studio · 斜裁包边制图台</title><link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="plan-file.js"></script><script defer src="ruler.js"></script><script defer src="studio.js"></script></head>
+<body><header class="mast"><div class="brand"><span class="swatch" aria-hidden="true"></span>Bias Tube Studio</div><button id="print" class="ink">打印工位单 ↗</button></header>
+<main><section class="intro"><h1>斜裁包边制图台</h1><p>用一块方布规划连续包边。先追踪接缝，再动剪。</p></section>
+<div class="bench"><aside><h2>布料尺寸</h2><div class="units"><label for="unit">计量单位</label><select id="unit"><option value="in">英寸 · in</option><option value="cm">厘米 · cm</option></select></div>
+<div class="field"><label for="side">方布边长</label><input type="number" min="0" step="any" id="side" value="18"></div>
+<div class="field"><label for="width">裁条宽度</label><input type="number" min="0" step="any" id="width" value="2.25"></div>
+<div class="field"><label for="seam">单边缝份</label><input type="number" min="0" step="any" id="seam" value="0.25"></div>
+<div class="field"><label for="offset">错位行数</label><input type="number" step="1" id="offset" value="1"></div>
+<p class="hint">正数由右端接至左端更大的编号。常规连续包边错开一行。</p>
+<button id="reset" class="plain">恢复 18 英寸示例</button><div class="files"><h2>工位方案</h2><p id="saved" role="status"></p><div><button id="export">导出方案</button><button id="import">打开方案</button></div><input type="file" id="upload" accept=".json,application/json" hidden><button id="revert" class="plain" hidden>恢复上次有效方案</button><p id="filemsg" role="status"></p></div></aside>
+<section class="work"><div id="error" role="alert" hidden></div><div id="output">
+<div class="sheethead"><div><h2>布背展开图</h2><p id="spec"></p></div><span class="scale">缩放示意图</span></div>
+<div id="drawing"></div>
+<div class="legend"><span><i></i>裁线</span><span><i class="dash"></i>管口缝线</span><span><i class="join"></i>已拼接缝</span><span><i class="hatch"></i>余布</span><span><i class="origin"></i>起量点</span></div>
+<div class="metrics"><div><small>完整裁条行</small><b id="count"></b></div><div><small>余布宽度</small><b id="scrap"></b></div><div><small>全部布行合计</small><b id="budget"></b></div><div><small>最长开口布条</small><b id="longest"></b></div></div>
+<div class="trace"><div class="tracehead"><h2>走线复核</h2><strong id="verdict" role="status"></strong></div>
+<p id="explain"></p><div class="ctl"><label for="path">选择布条</label><select id="path"></select><button id="next">追踪下一行 →</button></div><p id="current" aria-live="polite"></p><div id="routes"></div></div>
+<section class="transfer"><div><h2>布上定位尺</h2><p>首张尺上的 0 对准上侧斜边与<strong>管口缝线</strong>的交点。沿虚线剪下 L、R 尺条；将基线放在对应缝线上，从零点向余布方向转印。</p><details><summary>拼尺和校准方法</summary><p>用 A4 横向纸按 100% 实际大小打印。先用直尺核对横向 50 mm 和纵向 20 mm。在前页末端十字处沿 TRIM 线剪齐，再把后页垫到前页下方。重叠 10 mm，对齐两个十字后固定。上方编号是本侧针位，下方为对侧配对号；FREE 表示外露。两尺都从各自的斜边交点起量。</p></details></div><div class="ruler-download"><button id="ruler">下载 1∶1 定位尺 PDF ↓</button><small id="rulerspec"></small></div></section>
+<section class="ledger"><h2>配对针位</h2><p>从各自缝线与上侧斜裁边的交点（0）起，沿缝线向下量。R 和 L 均为裁线边界编号。</p><table><thead><tr><th>右端</th><th>距 R0</th><th>左端</th><th>距 L0</th></tr></thead><tbody id="pins"></tbody></table></section>
+<section class="method"><h2>布上操作</h2><ol><li>去布边，裁正方形，沿对角线分成两片。两片正面相贴，取一对直纹边拼缝，使缝线两端的斜边交点对齐。熨开缝份，修去突角。</li><li>布背朝上，转到长斜边水平。沿两侧直纹毛边向内量缝份，画平行虚线。沿长斜边按裁条宽度垂直分行，画线至毛边。阴影余布单独修掉。</li><li>将直纹边正面对合。按针位表把针穿过两侧缝线交点，复核后沿缝线缝合并熨开。留出的首尾不相接。</li><li>连续包边使用一行错位。由外露端沿画线用剪刀单层剪绕，剪到另一个外露端。实际布料松紧和熨压会改变长度。</li></ol></section>
+</div></section></div></main>
+</body></html>

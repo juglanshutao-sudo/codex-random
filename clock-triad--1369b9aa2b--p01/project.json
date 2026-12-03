@@ -1,0 +1,22 @@
+{
+  "title": "三钟归因台",
+  "summary": "三钟样本协方差的数值稳定归因、双参考敏感性实验与不可识别证书",
+  "category": "F",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P01",
+  "slot": "P01",
+  "owner": "/root/p01",
+  "core_mechanism": "三组同步成对方差线性逆解，对比相关性造成的偏差与有限样本误差",
+  "keywords": [
+    "三角帽",
+    "计量",
+    "频率稳定度",
+    "协方差",
+    "不可识别"
+  ],
+  "status": "已完成",
+  "version": "V4",
+  "run": "python -B run.py examples/bench.json",
+  "demo": "evidence/demo.txt",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P01/README.md"
+}

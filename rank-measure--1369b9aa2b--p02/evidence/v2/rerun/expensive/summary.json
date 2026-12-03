@@ -1,0 +1,78 @@
+{
+  "config": {
+    "population": {
+      "kind": "uniform"
+    },
+    "k": 4,
+    "shuffle_probability": 0.25,
+    "budget": 120,
+    "assay_cost": 5,
+    "screen_cost": 1,
+    "repeats": 6000,
+    "seed": 136906
+  },
+  "origin_fraction": "0",
+  "centered_truth_mean": 0.5,
+  "truth_mean": 0.5,
+  "truth_variance": 0.08333333333333333,
+  "counts": {
+    "cycles": 3,
+    "rss_measured": 12,
+    "rss_screened": 48,
+    "rss_spend": 108.0,
+    "srs_equal_measured": 12,
+    "srs_equal_spend": 60.0,
+    "srs_budget_measured": 24,
+    "srs_budget_spend": 120.0,
+    "srs_screened": 0
+  },
+  "methods": {
+    "rss": {
+      "bias": 4.1724342159530136e-05,
+      "bias_mcse": 0.0008821950747573156,
+      "mse": 0.004668832372327196
+    },
+    "srs_equal": {
+      "bias": -0.0006266647148459924,
+      "bias_mcse": 0.0010774211023133193,
+      "mse": 0.006964249262693412
+    },
+    "srs_budget": {
+      "bias": -0.0006970111964486247,
+      "bias_mcse": 0.0007670915009193454,
+      "mse": 0.0035304736199333556
+    }
+  },
+  "ratios": {
+    "equal_measure": {
+      "estimate": 0.6703999521294465,
+      "ci95": [
+        0.6375633908111064,
+        0.7049277017668671
+      ],
+      "log_se": 0.025622841380805585
+    },
+    "equal_budget": {
+      "estimate": 1.322437971485347,
+      "ci95": [
+        1.258758415302476,
+        1.3893390242050834
+      ],
+      "log_se": 0.025179148321252124
+    }
+  },
+  "theoretical_equal_measure": 0.6625,
+  "theoretical_equal_budget": 1.325,
+  "integer_budget_boundary": {
+    "status": "strict_advantage",
+    "min_cycles": 4,
+    "favorable_prices": {
+      "min": 0,
+      "max": 0.625,
+      "max_fraction": "5/8",
+      "min_inclusive": true,
+      "max_inclusive": true
+    }
+  },
+  "continuous_screen_crossover_estimate": 0.6145586056942909
+}
