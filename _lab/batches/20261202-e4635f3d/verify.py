@@ -60,7 +60,7 @@ def main():
         experiments += record["research"]
         needs += record["demand_driven"]
         print(record["slot"], record["verified_code"][:12], len(reviews), record["demo"])
-    print(f"{complete}/16 delivered, {experiments} research, {needs} demand-driven")
+    print(f"{complete}/16 independently accepted, {experiments} research, {needs} demand-driven")
     return 0 if complete == 16 and experiments >= 4 and needs >= 4 else 1
 
 
