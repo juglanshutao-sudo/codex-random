@@ -60,6 +60,18 @@ class SurfaceSpanTests(unittest.TestCase):
         d = json.loads(stdin(node("é",row("1","e\u0301"))).stdout)["first_difference"]
         self.assertEqual((d["char"],d["reference"],d["reconstructed"]), (0,"é","e"))
 
+    def test_missing_separator_and_actual_form_change(self):
+        sample = ROOT / "examples/missing-gap.conllu"
+        p = files(str(sample))
+        self.assertEqual(p.returncode, 1)
+        d = json.loads(p.stdout)["first_difference"]
+        self.assertEqual((d["char"], d["byte"], d["line"], d["token_id"], d["location"]),
+                         (1, 3, 3, "1", "missing_separator_after"))
+        self.assertEqual(d["source_column"], "MISC")
+        raw = node("甲丙", row("1", "甲", "SpaceAfter=No"), row("2", "乙"))
+        d = json.loads(stdin(raw).stdout)["first_difference"]
+        self.assertEqual((d["line"], d["location"], d["source_column"]), (4, "form", "FORM"))
+
     def test_prefix_eof_on_either_side(self):
         for ref, form, expected in [("é","éa",(None,"a")),("éa","é",("a",None))]:
             d = json.loads(stdin(node(ref,row("1",form))).stdout)["first_difference"]
@@ -102,6 +114,67 @@ class SurfaceSpanTests(unittest.TestCase):
         r = json.loads(stdin(s).stdout)
         self.assertEqual(r["notices"][0]["attribute"],r"SpacesAfter=\n")
         self.assertEqual(r["status"],"match")
+
+    def test_annotated_all_escapes_and_source_slices(self):
+        # FORM is the normalized spelling. Its annotated spelling contains a tab and pipe.
+        text = node("xy 🌊", row("1","xy",r"SpacesBefore=\s\t|SpacesInToken=x\t\py|SpacesAfter=\r\n"),
+                    row("2","🌊",r"SpacesAfter=\\"))
+        p = stdin(text, "--annotated")
+        self.assertEqual(p.returncode, 0)
+        record = json.loads(p.stdout)
+        fragment = record["annotated_fragment"]
+        self.assertEqual(record["text"], "xy 🌊")
+        self.assertEqual(fragment["text"], " \tx\t|y\r\n🌊\\")
+        spans = fragment["segments"]
+        expected_parts = [" \t", "x\t|y", "\r\n", "🌊", "\\"]
+        for s, expected in zip(spans, expected_parts, strict=True):
+            self.assertEqual(fragment["text"][slice(*s["char"])],expected)
+            self.assertEqual(fragment["text"].encode()[slice(*s["byte"])],expected.encode())
+        self.assertEqual([s["line"] for s in spans], [3,3,3,4,4])
+        self.assertEqual(spans[1]["encoded"], r"x\t\py")
+        self.assertEqual((spans[3]["char"], spans[3]["byte"]), ([8,9],[8,12]))
+        raw = stdin(text,"--format","fragment","--sent-id","id")
+        self.assertEqual((raw.stdout, raw.returncode), (fragment["text"].encode(),0))
+
+    def test_invalid_annotated_attributes_only_affect_explicit_mode(self):
+        for bad in [r"SpacesAfter=\q", "SpacesAfter=" + "\\", "SpacesAfter", r"SpacesAfter=\t|SpacesAfter=\t",
+                    r"SpaceAfter=No|SpacesAfter=\s"]:
+            with self.subTest(bad=bad):
+                s = node("x",row("1","x",bad))
+                self.assertEqual(stdin(s).returncode,0)
+                p = stdin(s,"--annotated")
+                self.assertEqual(p.returncode,2)
+                self.assertEqual(json.loads(p.stdout)["error"]["line"],3)
+        p = stdin(node("a a",row("1"),row("2",misc=r"SpacesBefore=\t")),"--annotated")
+        self.assertEqual(json.loads(p.stdout)["error"]["line"],4)
+
+    def test_annotated_surface_owns_boundaries_and_member_attributes(self):
+        text = node("aux!", row("1-2","aux",r"SpaceAfter=No|SpacesBefore=\n"),
+                    row("1","à",r"SpacesAfter=\q"),row("2","les"),row("3","!"))
+        fragment = json.loads(stdin(text,"--annotated").stdout)["annotated_fragment"]
+        self.assertEqual(fragment["text"],"\naux!")
+        self.assertEqual([s["id"] for s in fragment["segments"]], ["1-2"]*3+["3"]*2)
+        self.assertEqual(fragment["segments"][2]["source"],"MISC.SpaceAfter=No")
+
+    def test_byte_export_waits_for_unique_sentence(self):
+        s = node("甲",row("1","甲",r"SpacesAfter=\s\n"))
+        for text, sid in [(s+s,"id"),(s,"absent"),(node("a",row("1",misc=r"SpacesAfter=\x")),"id")]:
+            p = stdin(text,"--format","fragment","--sent-id",sid)
+            self.assertEqual((p.returncode,p.stdout),(2,b""))
+        p = stdin(s,"--format","fragment","--sent-id","id")
+        self.assertEqual(p.stdout,"甲 \n".encode())
+        self.assertEqual(stdin(s,"--format","fragment").returncode,2)
+
+    def test_bhojpuri_release_sample(self):
+        f = str(ROOT/"examples/bhojpuri.conllu")
+        record = json.loads(files(f,"--annotated").stdout)
+        fragment = record["annotated_fragment"]
+        trace = next(s for s in fragment["segments"] if s.get("encoded"))
+        self.assertEqual((trace["line"],trace["char"],trace["byte"],trace["encoded"]),
+                         (9,[33,34],[89,90],r"\n"))
+        self.assertEqual(fragment["text"].replace("\n"," "), record["reference"])
+        p = subprocess.run(CLI+[f,"--format","fragment","--sent-id","f1-46"],capture_output=True)
+        self.assertEqual(p.stdout,(ROOT/"evidence/bhojpuri-fragment.txt").read_bytes())
 
     def test_end_to_end_batch_failure_continues(self):
         p = files(EDGE)

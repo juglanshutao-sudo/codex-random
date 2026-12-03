@@ -20,3 +20,9 @@
 `examples/french-gsd.conllu` 原样节选 UD French-GSD r2.15 的一个完整句块 `fr-ud-test_00002`。句块第 1 行的句号保留，文件内行号因节选而重计。该发行版标注按 CC BY-SA 4.0 提供，许可同样适用于此标注节选；上游声明底层文本的原权利状态独立。树库维护者包括 Marie-Catherine de Marneffe、Bruno Guillaume、Matias Grioni、Carly Dickerson 和 Guy Perrier。原始树库参见 McDonald 等，*Universal Dependency Annotation for Multilingual Parsing*，ACL 2013；法语转换参见 Guillaume、de Marneffe、Perrier，TAL 2019。完整测试集仅作复验时下载。[固定版原文件](https://raw.githubusercontent.com/UniversalDependencies/UD_French-GSD/r2.15/fr_gsd-ud-test.conllu) · [作者与使用说明](https://github.com/UniversalDependencies/UD_French-GSD/blob/r2.15/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 `examples/edge-cases.conllu`、V0 探针、命令行、测试及统计脚本为本项目原创。边界样本特意省略大部分句法列内容，并包含一个损坏范围，专用于表层重建测试。
+
+## V3 扩展空白样本
+
+2026-12-03 实际下载并逐行核对 UD Bhojpuri-BHTB r2.15 测试集和发行说明，取未经改写的句块 `f1-46` 作为随附实例。该语料及标注采用 CC BY-SA 4.0，节选与其恢复片段沿用此许可。署名 Atul Kr. Ojha、Daniel Zeman，*Universal Dependency Treebanks for Low-Resource Indian Languages: The Case of Bhojpuri*，WILDRE5 2020，33–38 页。完整数据下载时由验证脚本核对固定哈希。[版本文件](https://raw.githubusercontent.com/UniversalDependencies/UD_Bhojpuri-BHTB/r2.15/bho_bhtb-ud-test.conllu) · [贡献者与许可](https://github.com/UniversalDependencies/UD_Bhojpuri-BHTB/blob/r2.15/README.md) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+该语料有句中换行、双空格、空格后换行及两次换行四种尾部编码。其 `# text` 保持可读单行，额外 MISC 记录另一种表层字节形态。明确区分这两类坐标后，维护者能够按原树库定位差异并复核单句的扩展空白。转义表与文档级边界限制参照 [UD MISC](https://universaldependencies.org/misc.html#spacesafter) 与 [UDPipe 1 使用手册 1.3.1](https://ufal.mff.cuni.cz/udpipe/1/users-manual)。

@@ -1,12 +1,12 @@
 {
   "batch_id": "20261202-427db095",
-  "project_id": "P07",
+  "project_id": "20261202-427db095-P07",
   "title": "词形落点表",
   "category": "C",
   "core_mechanism": "从 CoNLL-U 范围、整数与空节点还原表层词形，并把源行与句内字符和 UTF-8 字节半开区间对应，定位与原句的首处分歧。",
-  "status": "awaiting_independent_review",
-  "version": "V1",
+  "status": "awaiting_final_review",
+  "version": "V3",
   "run": "python surface_span.py examples/french-gsd.conllu --sent-id fr-ud-test_00002",
   "demo": "evidence/french-table.txt",
-  "review": "REVIEW.md"
+  "review": "reviews/"
 }

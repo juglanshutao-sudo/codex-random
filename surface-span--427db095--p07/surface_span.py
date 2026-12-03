@@ -27,6 +27,7 @@ class Token:
     line: int
     no_space: bool
     members: list
+    spacing: list
 
 
 def blocks(stream):
@@ -83,7 +84,7 @@ def scan(block, result):
         if len(fields) != 10 or any(f == "" for f in fields):
             raise InputError(line, "need 10 nonempty tab-separated columns")
         key, form, misc = fields[0], fields[1], fields[9].split("|")
-        entry = Token(key, form, line, "SpaceAfter=No" in misc, [])
+        entry = Token(key, form, line, "SpaceAfter=No" in misc, [], [])
         if WORD.fullmatch(key):
             word = index_value(key, line)
             if word != seen_word + 1:
@@ -115,6 +116,7 @@ def scan(block, result):
         for attr in misc:
             name = attr.partition("=")[0]
             if name in {"SpacesBefore", "SpacesAfter", "SpacesInToken"}:
+                entry.spacing.append(attr)
                 notices.append({"line": line, "attribute": attr, "reason": "extended spacing excluded from basic reconstruction"})
             if name == "SpaceAfter" and attr != "SpaceAfter=No":
                 raise InputError(line, f"invalid spacing attribute {attr!r}")
@@ -132,7 +134,7 @@ def first_diff(gold, actual, tokens):
     pos = next((i for i, (a, b) in enumerate(zip(gold, actual)) if a != b), min(len(gold), len(actual)))
     source = tokens[-1]
     place = "sentence_end"
-    for t in tokens:
+    for i, t in enumerate(tokens):
         start, end = t["char"]
         if pos < end:
             source, place = t, "form"
@@ -140,15 +142,89 @@ def first_diff(gold, actual, tokens):
         if pos == end and t["after"]:
             source, place = t, "separator_after"
             break
+        if pos == end and i + 1 < len(tokens) and gold[pos:pos+1].isspace():
+            if gold[pos:].lstrip().startswith(tokens[i+1]["form"]):
+                source, place = t, "missing_separator_after"
+                break
     return {"char": pos, "byte": len(actual[:pos].encode()), "reference": gold[pos:pos+1] or None,
             "reconstructed": actual[pos:pos+1] or None, "line": source["line"],
-            "token_id": source["id"], "location": place}
+            "token_id": source["id"], "location": place,
+            "source_column": {"form": "FORM", "sentence_end": None}.get(place, "MISC")}
 
 
-def inspect(block, ordinal):
+ESCAPES = {"s": " ", "t": "\t", "r": "\r", "n": "\n", "p": "|", "\\": "\\"}
+
+
+def decode_spacing(value, line, name):
+    decoded = []
+    i = 0
+    while i < len(value):
+        char = value[i]
+        if char == "\\":
+            escape = value[i+1:i+2]
+            if escape not in ESCAPES:
+                raise InputError(line, f"{name}: unknown or unfinished escape at value index {i}")
+            char = ESCAPES[escape]
+            i += 1
+        decoded.append(char)
+        i += 1
+    return "".join(decoded)
+
+
+def annotated_fragment(surface):
+    """Trace every character to a surface row; keep explicit encoded attributes."""
+    segments, parts = [], []
+    chars = octets = 0
+
+    def append(token, kind, raw, source, encoded=None):
+        nonlocal chars, octets
+        char_end = chars + len(raw)
+        byte_end = octets + len(raw.encode())
+        seg = {"kind": kind, "id": token.id, "line": token.line, "source": source,
+               "char": [chars, char_end], "byte": [octets, byte_end]}
+        if encoded is not None:
+            seg["encoded"] = encoded
+        segments.append(seg)
+        parts.append(raw)
+        chars, octets = char_end, byte_end
+
+    for i, token in enumerate(surface):
+        attrs = {}
+        for attr in token.spacing:
+            name, equals, value = attr.partition("=")
+            if not equals or name in attrs:
+                raise InputError(token.line, f"missing '=' or repeated {name}")
+            attrs[name] = value
+        if "SpacesBefore" in attrs:
+            if i:
+                raise InputError(token.line, "SpacesBefore is supported only on the first surface token")
+            value = attrs["SpacesBefore"]
+            append(token, "before", decode_spacing(value, token.line, "SpacesBefore"), "MISC.SpacesBefore", value)
+        if "SpacesInToken" in attrs:
+            value = attrs["SpacesInToken"]
+            append(token, "token", decode_spacing(value, token.line, "SpacesInToken"), "MISC.SpacesInToken", value)
+        else:
+            append(token, "token", token.form, "FORM")
+        if "SpacesAfter" in attrs:
+            if token.no_space:
+                raise InputError(token.line, "SpacesAfter conflicts with SpaceAfter=No")
+            value = attrs["SpacesAfter"]
+            append(token, "after", decode_spacing(value, token.line, "SpacesAfter"), "MISC.SpacesAfter", value)
+        elif token.no_space:
+            append(token, "after", "", "MISC.SpaceAfter=No")
+        elif i + 1 < len(surface):
+            append(token, "after", " ", "default_space")
+        else:
+            append(token, "after", "", "sentence_end")
+    return {"text": "".join(parts), "offset_basis": "annotated_sentence_fragment", "segments": segments}
+
+
+def inspect(block, ordinal, annotated=False):
     result = {"ordinal": ordinal, "sent_id": None, "start_line": block[0][0], "text_line": None}
     try:
         surface, empty, notices, gold = scan(block, result)
+        if annotated:
+            result["annotated_fragment"] = annotated_fragment(surface)
     except InputError as exc:
         return {**result, "status": "invalid", "error": {"line": exc.line, "reason": exc.reason}}
     chars = octets = 0
@@ -190,6 +266,12 @@ def table(result):
     if result["first_difference"]:
         print(f"# text line {result['text_line']} ", quoted(result["reference"]))
         print("first difference ", quoted(result["first_difference"]))
+    if "annotated_fragment" in result:
+        fragment = result["annotated_fragment"]
+        print("annotated fragment ", quoted(fragment["text"]))
+        for span in fragment["segments"]:
+            if "encoded" in span:
+                print("annotated source ", quoted(span))
     for notice in result["notices"]:
         print("spacing notice ", quoted(notice))
     print()
@@ -198,8 +280,9 @@ def table(result):
 def run(args, stream):
     counts = Counter()
     seen = {}
+    fragment = None
     for ordinal, block in enumerate(blocks(stream), 1):
-        r = inspect(block, ordinal)
+        r = inspect(block, ordinal, args.annotated or args.format == "fragment")
         sid = r["sent_id"]
         if args.sent_id is not None and args.sent_id != sid:
             continue
@@ -209,7 +292,9 @@ def run(args, stream):
         elif sid is not None:
             seen[sid] = r["start_line"]
         counts[r["status"]] += 1
-        if args.format == "jsonl":
+        if args.format == "fragment" and "annotated_fragment" in r:
+            fragment = r["annotated_fragment"]["text"]
+        elif args.format == "jsonl":
             print(quoted(r))
         elif args.format == "table":
             table(r)
@@ -218,9 +303,9 @@ def run(args, stream):
                 print(r["text"])
             else:
                 print(quoted(r), file=sys.stderr)
-        if args.format in {"summary", "text"} and r["status"] in {"mismatch", "unverified"}:
+        if args.format in {"summary", "text", "fragment"} and r["status"] in {"mismatch", "unverified"}:
             print(quoted({k:r[k] for k in ("sent_id", "status", "start_line", "first_difference")}), file=sys.stderr)
-        if args.format == "summary" and r["status"] == "invalid":
+        if args.format in {"summary", "fragment"} and r["status"] == "invalid":
             print(quoted(r), file=sys.stderr)
     if not counts:
         print("sent_id not found" if args.sent_id is not None else "no sentences found", file=sys.stderr)
@@ -229,6 +314,8 @@ def run(args, stream):
         print(quoted({"sentences": sum(counts.values()), **dict(sorted(counts.items()))}))
     if counts["invalid"]:
         return 2
+    if args.format == "fragment":
+        sys.stdout.buffer.write(fragment.encode("utf-8"))
     return int(bool(counts["mismatch"] or counts["unverified"]))
 
 
@@ -236,8 +323,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file", help="CoNLL-U file, or - for UTF-8 stdin")
     p.add_argument("--sent-id", help="select exact sentence ID")
-    p.add_argument("--format", choices=("table","jsonl","text","summary"), default="table")
+    p.add_argument("--annotated", action="store_true", help="also decode MISC spacing and trace the sentence fragment")
+    p.add_argument("--format", choices=("table","jsonl","text","summary","fragment"), default="table")
     args = p.parse_args()
+    if args.format == "fragment" and args.sent_id is None:
+        p.error("--format fragment extracts one sentence and requires --sent-id")
     try:
         with (nullcontext(sys.stdin.buffer) if args.file == "-" else open(args.file, "rb")) as stream:
             return run(args, stream)
