@@ -1,0 +1,12 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P15",
+  "title": "Parent Filing Map",
+  "category": "C",
+  "core_mechanism": "按子 LEI 与直接或最终角色归并 RR-CDF 与 RepEx，按快照、关系有效期、登记状态及披露原因生成带证据的覆盖率表。",
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 filing_map.py --rr examples/official/GoldenCopy_rr.xml --exceptions examples/official/GoldenCopy_repex.xml --watchlist examples/watchlist.txt --as-of 2021-11-10",
+  "demo": "demo/official-map.csv",
+  "review": null
+}
