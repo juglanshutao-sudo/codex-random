@@ -1,0 +1,14 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P14",
+  "slot": "P14",
+  "title": "胜区契约 · Parity Dominion",
+  "category": "G",
+  "core_mechanism": "双层吸引子递归求无记忆策略，逐优先级阈值查找可能失败的子环",
+  "keywords": ["奇偶博弈", "无记忆策略", "Zielonka", "PGSolver", "反例套索"],
+  "status": "V1 冻结，待独立评审",
+  "version": "V1",
+  "run": "python3 -B demo.py",
+  "demo": "evidence/demo.txt",
+  "review": "STAGES.md"
+}
