@@ -1,0 +1,7 @@
+# Run with --capacity 6 --keep-going. The failed allocation restores 'pin'.
+alloc pin 0 0
+alloc large !pin 0 0
+read $pin.0
+drop pin
+alloc exact 9 8 7 6 5
+read $exact.4

@@ -1,0 +1,23 @@
+test_cli_prefix_error_and_json_output (test_crossing.CrossingTest.test_cli_prefix_error_and_json_output) ... ok
+test_diamond_forwarding_and_writes (test_crossing.CrossingTest.test_diamond_forwarding_and_writes) ... ok
+test_empty_space_and_deep_nonrecursive_cycle (test_crossing.CrossingTest.test_empty_space_and_deep_nonrecursive_cycle) ... ok
+test_exhaustion_rolls_back_ownership_and_can_resume (test_crossing.CrossingTest.test_exhaustion_rolls_back_ownership_and_can_resume) ... ok
+test_generated_instruction_sequences (test_crossing.CrossingTest.test_generated_instruction_sequences) ... ok
+test_inactive_old_header_contains_physical_forward (test_crossing.CrossingTest.test_inactive_old_header_contains_physical_forward) ... ok
+test_oversized_request_and_duplicate_consumption (test_crossing.CrossingTest.test_oversized_request_and_duplicate_consumption) ... ok
+test_transit_is_the_only_reachable_source (test_crossing.CrossingTest.test_transit_is_the_only_reachable_source) ... ok
+test_validation_has_no_partial_semantic_write (test_crossing.CrossingTest.test_validation_has_no_partial_semantic_write) ... ok
+test_original_five_line_program (test_identity.IdentityTest.test_original_five_line_program) ... ok
+test_original_review_mutation (test_identity.IdentityTest.test_original_review_mutation) ... ok
+test_stale_wrong_active_interior_and_scalar_addresses (test_identity.IdentityTest.test_stale_wrong_active_interior_and_scalar_addresses) ... ok
+test_damaged_forwarding_header_despite_truthful_event (test_trace.TraceTest.test_damaged_forwarding_header_despite_truthful_event) ... ok
+test_reopen_json_without_trusting_verified_flag (test_trace.TraceTest.test_reopen_json_without_trusting_verified_flag) ... ok
+test_report_bound_to_original_program_and_capacity (test_trace.TraceTest.test_report_bound_to_original_program_and_capacity) ... ok
+test_tampered_flip_wrong_active_and_generation (test_trace.TraceTest.test_tampered_flip_wrong_active_and_generation) ... ok
+test_tampered_moves_and_all_event_kinds (test_trace.TraceTest.test_tampered_moves_and_all_event_kinds) ... ok
+test_tampered_temporary_root_and_failed_allocation (test_trace.TraceTest.test_tampered_temporary_root_and_failed_allocation) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.180s
+
+OK

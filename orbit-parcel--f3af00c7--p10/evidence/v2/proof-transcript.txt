@@ -1,0 +1,30 @@
+潮汐锁 | claim A B2 · erase B2 · hint · undo · reset · submit · show · quit
+    A B C D E
+ 1  · E E · ·
+ 2  · E E · ·
+ 3  F F D C C
+ 4  B · A · ·
+ 5  B · A · ·
+    A B C D E
+ 1  · E E · C
+ 2  · E E · ·
+ 3  F F D C C
+ 4  B · A · ·
+ 5  B · A C ·
+    A B C D E
+ 1  · E E · C
+ 2  · E E · C
+ 3  F F D C C
+ 4  B · A C ·
+ 5  B · A C ·
+A1 与 B5 必属星核 F。
+A 的对应格越界
+B 的对应格越界
+C 的对应格越界
+D 的反证见下方逐步推演
+E 的反证见下方逐步推演
+假设 A1、E5 属 D。
+即使走过空格，D 的 A1 也到不了核接触格 C3。从它可到 A1、A2；四邻出口遇棋盘边界或被 B1(E)、B2(E)、A3(F) 占住。
+假设 A1、D2 属 E。
+B4 只可选 F（A 的对应格 D5 已属 C；B 越界；C 越界；D 的对应格 D2 已属 E；E 越界）。试 F，配对 B4、A2。
+E4 没有可用星核：A 的对应格 A5 已属 B；B 越界；C 的对应格 D2 已属 E；D 的对应格 A2 已属 F；E 越界；F 越界。

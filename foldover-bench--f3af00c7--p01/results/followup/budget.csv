@@ -1,0 +1,16 @@
+plan,block,runs,rank,A,BD,CE
+repeat_twice,0-original,8,8,,,
+repeat_twice,1-original,16,8,,,
+repeat_twice,2-original,24,8,,,
+repeat_A,0-original,8,8,,,
+repeat_A,1-A,16,13,0.0,,
+repeat_A,2-A,24,13,0.0,,
+separate,0-original,8,8,,,
+separate,1-A,16,13,0.0,,
+separate,2-B,24,16,0.0,2.0,-0.5
+mixed_prefix,0-original,8,8,,,
+mixed_prefix,1-A,12,11,0.0,,
+mixed_prefix,2-B,16,14,0.0,2.0,-0.5
+mixed_parity,0-original,8,8,,,
+mixed_parity,1-A,12,12,,,
+mixed_parity,2-B,16,15,,2.0,

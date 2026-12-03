@@ -1,0 +1,4 @@
+x = NOT x => ? models []
+x = x => ? models [0, 1]
+x = x OR NOT x => ? models [1]
+x = x AND 0 => 0 models [0]

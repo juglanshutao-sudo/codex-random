@@ -1,0 +1,252 @@
+[
+  {
+    "mode": "hygienic",
+    "result": 55,
+    "core": [
+      "let",
+      1,
+      [
+        "int",
+        5
+      ],
+      [
+        "let",
+        3,
+        [
+          "int",
+          50
+        ],
+        [
+          "+",
+          [
+            "ref",
+            1
+          ],
+          [
+            "ref",
+            3
+          ]
+        ]
+      ]
+    ],
+    "bindings": [
+      {
+        "id": 1,
+        "kind": "value",
+        "name": "k",
+        "at": "1:6",
+        "scopes": [
+          1
+        ],
+        "trail": []
+      },
+      {
+        "id": 2,
+        "kind": "macro",
+        "name": "offset",
+        "at": "2:11",
+        "scopes": [
+          1,
+          2
+        ],
+        "trail": []
+      },
+      {
+        "id": 3,
+        "kind": "value",
+        "name": "k",
+        "at": "4:10",
+        "scopes": [
+          1,
+          2,
+          3
+        ],
+        "trail": []
+      }
+    ],
+    "references": [
+      {
+        "name": "offset",
+        "at": "4:16",
+        "scopes": [
+          1,
+          2,
+          3
+        ],
+        "trail": [],
+        "binding": 2,
+        "stack": []
+      },
+      {
+        "name": "k",
+        "at": "3:8",
+        "scopes": [
+          1,
+          2,
+          4
+        ],
+        "trail": [
+          "1:template"
+        ],
+        "binding": 1,
+        "stack": [
+          1
+        ]
+      },
+      {
+        "name": "k",
+        "at": "4:23",
+        "scopes": [
+          1,
+          2,
+          3
+        ],
+        "trail": [
+          "1:argument/e"
+        ],
+        "binding": 3,
+        "stack": [
+          1
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": 1,
+        "name": "offset",
+        "binding": 2,
+        "definition": "2:11",
+        "use": "4:16",
+        "intro": 4,
+        "stack": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "naive",
+    "result": 100,
+    "core": [
+      "let",
+      1,
+      [
+        "int",
+        5
+      ],
+      [
+        "let",
+        3,
+        [
+          "int",
+          50
+        ],
+        [
+          "+",
+          [
+            "ref",
+            3
+          ],
+          [
+            "ref",
+            3
+          ]
+        ]
+      ]
+    ],
+    "bindings": [
+      {
+        "id": 1,
+        "kind": "value",
+        "name": "k",
+        "at": "1:6",
+        "scopes": [
+          1
+        ],
+        "trail": []
+      },
+      {
+        "id": 2,
+        "kind": "macro",
+        "name": "offset",
+        "at": "2:11",
+        "scopes": [
+          1,
+          2
+        ],
+        "trail": []
+      },
+      {
+        "id": 3,
+        "kind": "value",
+        "name": "k",
+        "at": "4:10",
+        "scopes": [
+          1,
+          2,
+          3
+        ],
+        "trail": []
+      }
+    ],
+    "references": [
+      {
+        "name": "offset",
+        "at": "4:16",
+        "scopes": [
+          1,
+          2,
+          3
+        ],
+        "trail": [],
+        "binding": 2,
+        "stack": []
+      },
+      {
+        "name": "k",
+        "at": "3:8",
+        "scopes": [
+          1,
+          2,
+          4
+        ],
+        "trail": [
+          "1:template"
+        ],
+        "binding": 3,
+        "stack": [
+          1
+        ]
+      },
+      {
+        "name": "k",
+        "at": "4:23",
+        "scopes": [
+          1,
+          2,
+          3
+        ],
+        "trail": [
+          "1:argument/e"
+        ],
+        "binding": 3,
+        "stack": [
+          1
+        ]
+      }
+    ],
+    "calls": [
+      {
+        "id": 1,
+        "name": "offset",
+        "binding": 2,
+        "definition": "2:11",
+        "use": "4:16",
+        "intro": 4,
+        "stack": [
+          1
+        ]
+      }
+    ]
+  }
+]

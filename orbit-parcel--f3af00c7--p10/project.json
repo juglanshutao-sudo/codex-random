@@ -1,0 +1,21 @@
+{
+  "project_id": "20261202-f3af00c7-P10",
+  "batch_id": "20261202-f3af00c7",
+  "title": "星核分野 · Orbit Parcel",
+  "category": "B",
+  "summary": "在四幅原创星图上，以纸笔可核的半转配对和四邻连通划分领地。",
+  "core_mechanism": "半转成对认领与连通分区，精确反证树定位不可通的格区或无候选格，可打印坐标证明。",
+  "status": "已通过独立复验",
+  "version": "V3",
+  "keywords": [
+    "逻辑谜题",
+    "半转对称",
+    "连通性",
+    "精确搜索"
+  ],
+  "demo": "index.html",
+  "run": "node cli.js perihelion < examples/replay.txt",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "f3fe6a95afa918400ce3823dc95754bc0ecea9d4"
+}

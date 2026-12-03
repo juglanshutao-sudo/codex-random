@@ -1,0 +1,34 @@
+SEMISPACE CROSSING  |  6 words per space
+
+L02  alloc pin 0 0
+  => "@0"
+  A [3/6]  pin=@0
+
+L03  alloc large !pin 0 0
+  GC (allocation)  base 0 -> 6  |  3 occupied -> 3 live words
+    scan=  6 free=  6  start
+    scan=  6 free=  9  copy     argument 0  @0 -> @6
+    scan=  9 free=  9  scanned  @6
+  ERROR  heap full: requested 4 words, live 3, available 3, capacity 6
+  B [3/6]  pin=@6
+
+L04  read $pin.0
+  => 0
+  B [3/6]  pin=@6
+
+L05  drop pin
+  B [3/6]  (empty)
+
+L06  alloc exact 9 8 7 6 5
+  GC (allocation)  base 6 -> 0  |  3 occupied -> 0 live words
+    scan=  0 free=  0  start
+  => "@0"
+  A [6/6]  exact=@0
+
+L07  read $exact.4
+  => 5
+  A [6/6]  exact=@0
+
+Reachable graph (BFS labels, field order preserved)
+{"roots": {"exact": {"ref": 0}}, "objects": [[{"int": 9}, {"int": 8}, {"int": 7}, {"int": 6}, {"int": 5}]]}
+Stable-ID cross-check passed for 6 instructions. Audited 2 collections and 4 events.

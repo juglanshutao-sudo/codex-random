@@ -1,0 +1,22 @@
+{
+  "title": "音界复核 · Phone Verdict",
+  "summary": "用真实录音和两份原生 Praat TextGrid，定位需要优先回听的争议音素边界。",
+  "core_mechanism": "按标签编辑数和时间代价有序配准，追踪所有最优伙伴，逐个计量两侧稳定相邻的内部边界。",
+  "category": "C",
+  "project_id": "20261202-f3af00c7-P05",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "Praat",
+    "TextGrid",
+    "语音标注",
+    "音素边界",
+    "动态规划"
+  ],
+  "demo": "examples/review-demo/review.TextGrid",
+  "run": "python3 phone_verdict.py examples/reference.TextGrid examples/candidate.TextGrid --threshold-ms 20 --out my-review",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "f1446ab2b51d62060a2c02159690b7c5ec38e81a"
+}

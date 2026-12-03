@@ -1,0 +1,22 @@
+{
+  "title": "同样多的阻塞格，空档奇偶会让环上二聚体少铺多少？",
+  "summary": "预登记实验与三尺度等方差对照测量有限阻塞环的吸附覆盖率，给出每个终态占用数的精确概率。",
+  "core_mechanism": "随机无放回环边吸附、首落分割精确递推与最大匹配容量对照",
+  "category": "F",
+  "project_id": "20261202-f3af00c7-P02",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "随机顺序吸附",
+    "二聚体",
+    "有限格点",
+    "解析期望",
+    "堵塞覆盖率"
+  ],
+  "demo": "examples/registered/report.md",
+  "run": "python3 -B dimer.py study",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "c381cbe031ff7be922a52cc5c35f2910707b4caf"
+}

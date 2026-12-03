@@ -1,0 +1,21 @@
+{
+  "title": "触发窗 · Trigger Folio",
+  "summary": "从录波 CFG/DAT 裁出触发前后波形，按记录单位换算并标注开关状态变化的相邻观测区间。",
+  "core_mechanism": "以触发时刻为零点并列显式与分段名义时轴，保留窗外前态定位数字边沿。",
+  "category": "C",
+  "project_id": "20261202-f3af00c7-P08",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "COMTRADE",
+    "录波",
+    "数字边沿",
+    "触发窗"
+  ],
+  "demo": "examples/window/waveform.csv",
+  "run": "python demo.py",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "9448c180cf43e0c5ca57b33d68673c627cea8084"
+}
