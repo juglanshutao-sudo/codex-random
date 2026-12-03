@@ -8,8 +8,8 @@
   "main_user_action": "重放增删查负载，在环形簇中逐格查看驱逐和回移",
   "inputs_outputs": "定址键、容量、负载操作→槽快照、探测分位数、逐步见证",
   "title": "探测距离账本",
-  "status": "awaiting independent review",
-  "version": "V1",
+  "status": "awaiting final independent verification",
+  "version": "V3",
   "demo": "examples/crossing.json",
   "review": "REVIEW.md",
   "run": "python3 -B ledger.py replay examples/crossing.json --step 5"

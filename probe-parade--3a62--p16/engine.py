@@ -163,15 +163,25 @@ class Table:
         table.size = len(keys)
         # Independent path witness: each earlier bucket must permit the
         # search to continue. A simple sort-by-DIB test would be incorrect.
+        crossed = bytearray(capacity)
         for target, row in enumerate(table.slots):
             if row is None:
                 continue
             key = row[0]
             for d in range(table.distance(key, target)):
                 pos = (key + d) % capacity
+                crossed[pos] = 1
                 before = table.slots[pos]
                 if before is None or (policy == "robin" and table.distance(before[0], pos) < d):
                     raise FormatError(f"{policy}: key {key} at {target} unreachable past {pos}")
+        # The insertion that consumed the last empty slot ended there. No
+        # existing search path crossed the edge leaving it, and that insertion
+        # could not extend a path beyond it. Full-table updates preserve it.
+        if table.size == capacity and all(crossed):
+            raise FormatError(
+                f"{policy}: full-ring cycle: paths cover every edge from slot 0 "
+                f"around slot {capacity - 1} back to 0; no cut after the last insertion"
+            )
         return table
 
 

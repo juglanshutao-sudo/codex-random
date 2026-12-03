@@ -1,0 +1,22 @@
+{
+  "tables": {
+    "crossing": {"capacity":5,"warmup":[{"op":"put","key":4,"value":"copper"},{"op":"put","key":0,"value":"linen"},{"op":"put","key":9,"value":"violet"}]},
+    "one-home": {"capacity":5,"warmup":[{"op":"put","key":4,"value":"copper"},{"op":"put","key":9,"value":"violet"},{"op":"put","key":14,"value":"ivory"}]}
+  },
+  "events": {
+    "hot-zero":{"op":"get","key":0},
+    "edge-miss":{"op":"get","key":14},
+    "empty-miss":{"op":"get","key":3},
+    "remove-nine":{"op":"del","key":9},
+    "restore-nine":{"op":"put","key":9,"value":"violet"},
+    "same-hit":{"op":"get","key":9},
+    "same-miss":{"op":"get","key":19}
+  },
+  "profiles": {
+    "hot-heavy":{"table":"crossing","repeat":20,"cycle":["hot-zero","hot-zero","hot-zero","hot-zero","edge-miss"]},
+    "miss-heavy":{"table":"crossing","repeat":20,"cycle":["hot-zero","edge-miss","edge-miss","edge-miss","edge-miss"]},
+    "empty-home":{"table":"crossing","repeat":20,"cycle":["hot-zero","empty-miss","empty-miss","empty-miss","empty-miss"]},
+    "repair-mix":{"table":"crossing","repeat":20,"cycle":["hot-zero","edge-miss","edge-miss","edge-miss","remove-nine","restore-nine"]},
+    "same-home":{"table":"one-home","repeat":20,"cycle":["same-hit","same-miss","same-miss","same-miss","same-miss"]}
+  }
+}

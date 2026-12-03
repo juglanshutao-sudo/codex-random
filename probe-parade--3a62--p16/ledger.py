@@ -32,6 +32,15 @@ def fields(obj, required, optional=()):
     return isinstance(obj, dict) and set(required) <= set(obj) <= set(required) | set(optional)
 
 
+def validate_op(op, context):
+    if not isinstance(op, dict) or op.get("op") not in ("put", "get", "del"):
+        raise FormatError(f"{context}: expected put, get or del")
+    names = ("op", "key", "value") if op["op"] == "put" else ("op", "key")
+    if (not fields(op, names) or type(op["key"]) is not int
+            or ("value" in op and type(op["value"]) is not str)):
+        raise FormatError(f"{context}: integer key required; only put takes a text value")
+
+
 def workload(path):
     data = read_json(path)
     if not fields(data, ("capacity", "ops"), ("title",)):
@@ -42,12 +51,7 @@ def workload(path):
     if not isinstance(data["ops"], list):
         raise FormatError("ops must be an array")
     for number, op in enumerate(data["ops"], 1):
-        if not isinstance(op, dict) or op.get("op") not in ("put", "get", "del"):
-            raise FormatError(f"operation {number}: expected put, get or del")
-        names = ("op", "key", "value") if op["op"] == "put" else ("op", "key")
-        if (not fields(op, names) or type(op["key"]) is not int
-                or ("value" in op and type(op["value"]) is not str)):
-            raise FormatError(f"operation {number}: integer key required; only put takes a text value")
+        validate_op(op, f"operation {number}")
     identity = {"capacity": data["capacity"], "ops": data["ops"]}
     digest = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
     return data, digest
@@ -101,6 +105,8 @@ class Match:
         result.model = contents(result.tables[0])
         if result.model != contents(result.tables[1]):
             raise FormatError("snapshot policies disagree on key/value contents")
+        if doc["completed"] < len(result.model):
+            raise FormatError("snapshot cursor is smaller than its live count")
         result.cursor = doc["completed"]
         return result
 
@@ -137,6 +143,22 @@ def show_detail(match, before, traces):
         print(f"  {table.policy}  after   {ring(table)}")
 
 
+def verify_prefix(match, doc, data, digest):
+    if (doc["workload_sha256"] != digest or match.capacity != data["capacity"]
+            or match.cursor > len(data["ops"])):
+        raise FormatError("checkpoint does not match this workload")
+    expected = Match(data["capacity"])
+    for op in data["ops"][:match.cursor]:
+        expected.play(op)
+    for saved, rebuilt in zip(match.tables, expected.tables):
+        for pos, (actual, wanted) in enumerate(zip(saved.slots, rebuilt.slots)):
+            if actual != wanted:
+                raise FormatError(
+                    f"{saved.policy} slot {pos} differs from replayed prefix {match.cursor}: "
+                    f"saved {actual!r}, expected {wanted!r}"
+                )
+
+
 def run(args):
     source = Path(args.workload)
     data, digest = workload(source)
@@ -147,15 +169,7 @@ def run(args):
     if args.resume:
         doc = read_json(args.resume)
         match = Match.reopen(doc)
-        if doc["workload_sha256"] != digest or match.capacity != data["capacity"] or match.cursor > len(ops):
-            raise FormatError("checkpoint does not match this workload")
-        # Reconstruct the prefix independently to authenticate its logical state
-        # against the supplied operations rather than trust a user-edited cursor.
-        expected = Match(data["capacity"])
-        for op in ops[:match.cursor]:
-            expected.play(op)
-        if expected.snapshot(digest) != doc:
-            raise FormatError("checkpoint layout or cursor differs from replayed prefix")
+        verify_prefix(match, doc, data, digest)
     start = match.cursor
     end = args.step if args.step is not None else (len(ops) if args.through is None else args.through)
     if args.step is not None and not start < end <= len(ops):
@@ -204,10 +218,19 @@ def main():
     play.add_argument("--resume", metavar="FILE", help="validate checkpoint against this workload then continue")
     inspect = subs.add_parser("inspect", help="validate and print a saved snapshot")
     inspect.add_argument("snapshot")
+    inspect.add_argument("--workload", help="verify physical layouts against the original workload prefix")
     args = parser.parse_args()
     try:
         if args.cmd == "inspect":
-            match = Match.reopen(read_json(args.snapshot))
+            doc = read_json(args.snapshot)
+            match = Match.reopen(doc)
+            if args.workload:
+                data, digest = workload(args.workload)
+                verify_prefix(match, doc, data, digest)
+                print(f"workload prefix verified: operations 1..{match.cursor}" if match.cursor
+                      else "workload prefix verified: empty prefix")
+            else:
+                print("layout structure verified; workload prefix unchecked")
             print(f"checkpoint after {match.cursor} | {len(match.model)}/{match.capacity} live | key^DIB")
             for table in match.tables:
                 print(f"{table.policy:<6}  {ring(table)}")

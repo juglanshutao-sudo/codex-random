@@ -34,11 +34,19 @@ python3 -B ledger.py replay examples/crossing.json --step 5
 ```sh
 python3 -B ledger.py replay examples/crossing.json --through 5 --save /tmp/probe-p16.json
 python3 -B ledger.py inspect /tmp/probe-p16.json
+python3 -B ledger.py inspect /tmp/probe-p16.json --workload examples/crossing.json
 python3 -B ledger.py replay examples/crossing.json --resume /tmp/probe-p16.json --step 6
 python3 -B ledger.py replay examples/crossing.json --resume /tmp/probe-p16.json --stats
 ```
 
-`inspect` 检查版本、记录类型、槽数、唯一键、每个 DIB、从家槽沿途的可达性，以及两份布局的键值一致性。`--resume` 还对照当前负载摘要并重新执行前缀，检查每个槽位和游标。由此能发现两份表一起被改值的情况，恢复成本包含一次前缀重放。保存使用同目录临时文件和原子替换。批量输入会先完整校验。例如 `{"capacity":3,"ops":[{"op":"put","key":true,"value":"x"}]}` 在运行前报告 `operation 1: integer key required` 并以状态 2 退出。
+`inspect` 单独检查版本、类型、槽数、唯一键、DIB、可达的前驱路径、满环切口及两表键值一致性。结果标记 `layout structure verified; workload prefix unchecked`。满表时，最后填上的空槽之后必有一条未被任何键的查找路径越过的边。填入之前没有搜索能够穿过这个空槽，最后一次插入也在这里结束。若所有边都被覆盖，就能指出矛盾的完整环。把两把家槽不同的键都向右挪一格就能重现这个问题：
+
+```sh
+python3 -B ledger.py inspect examples/forged-cycle.json
+# 预期退出 2，输出 full-ring cycle，指出 0 → 1 → 0 的路径覆盖
+```
+
+单表上，沿未越过的边切开，从下一格开始按槽序插入，可以重建通过检查的满表。局部路径条件保证每个键途经的驻留者都能保留原位置。这个构造给出一个可能的插入顺序；两张表是否源于同一指定操作序列，还需提供原始负载。`inspect --workload` 和 `replay --resume` 都会比对输入摘要、重放前缀，并核对每一槽。同步改动两表的文本值也会报告第一处相异的策略、槽号、已存值与应有值。认证范围限于与所给输入的一致性。恢复成本包含前缀重放。保存使用同目录临时文件和原子替换。批量输入会先完整校验。例如 `{"capacity":3,"ops":[{"op":"put","key":true,"value":"x"}]}` 在运行前报告 `operation 1: integer key required` 并以状态 2 退出。
 
 ## 环形路径与停止条件
 
@@ -59,7 +67,7 @@ python3 -B ledger.py replay examples/crossing.json --resume /tmp/probe-p16.json 
 | 均匀 | 114 | 10 / 68 | 10 / 16 |
 | 全部同一槽 | 114 | 115 / 115 | 108 / 108 |
 
-在 114 个均匀家槽输入的条件下（114 个条目，家槽可碰撞），查缺尾部满足预登记判据。插入平均读槽均为 21.33 次，平均写槽分别为 12.15 和 1.00 次。命中读取均值分别为 4.26 和 4.14 次。单一家槽使两者查缺整段簇，负对照显示相等。上述比较仅限这批负载。[全组汇总](evidence/summary.csv) · [逐种子探测频数与写槽和](evidence/probes.csv)
+在 114 个条目、家槽均匀抽取的条件下，查缺尾部满足预登记判据。插入平均读槽均为 21.33 次，平均写槽分别为 12.15 和 1.00 次。命中读取均值分别为 4.26 和 4.14 次。单一家槽使两者查缺整段簇，负对照显示相等。上述比较仅限这批负载。[全组汇总](evidence/summary.csv) · [逐种子探测频数与写槽和](evidence/probes.csv)
 
 ```sh
 python3 -B benchmark.py run --hist /tmp/probe-p16-hist.csv > /tmp/probe-p16-summary.csv
@@ -71,3 +79,29 @@ python3 -B -m unittest -v test_ledger
 ```
 
 第 118 步是种子 0、114 次预填充之后的第一次查缺。检查完整探测链可在任意一步加 `--step`，查看整段则用 `--trace`。[参考与需求出处](REFERENCES.md) · [版本记录](ITERATIONS.md)
+
+## 同一张表上，换一批查询会怎样？
+
+五槽演示的三个预填键保持相同，只改变查询频率或缺失键的家槽。表中的数值是每个计量操作的平均读槽次数。每个具名事件都可展开为原始操作并逐槽复查。[完整配方](examples/mixes.json)
+
+| 配方 | 每一轮实际操作 | Robin / 普通 |
+|---|---|---:|
+| hot-heavy | 命中键 0 四次，查缺 14 一次 | 2.20 / 1.60 |
+| miss-heavy | 命中键 0 一次，查缺 14 四次 | 2.80 / 3.40 |
+| empty-home | 命中键 0 一次，查缺 3 四次 | 1.20 / 1.00 |
+| same-home | 改用共用单一家槽的预填键，查 9 一次、查缺 19 四次 | 3.60 / 3.60 |
+
+热点键 0 在普通表里就在家，查一次便命中；在 Robin 表里要读两格。缺失键 14 的家槽在碰撞簇中，Robin 和普通表各读 3 与 4 格。把缺失键改成 3，其家槽原本就空，两个策略均只读一格。可见同样 80% 的查缺率也会因查询指向不同家槽而改变排序。
+
+带修改的 `repair-mix` 每轮依次命中 0、三次查缺 14、删除 9、重新插入 9。20 轮共 120 步，Robin 读 360 写 80，普通表读 400 写 40。以一次读为单位，定义每次操作的成本为 `(总读数 + λ × 总写数) / 操作数`。λ 为 0 时，两种策略成本为 3 与 10/3；λ 为 1 时打平；λ 为 2 时为 13/3 与 4。λ 是使用者设定的价格，其单位为读槽当量。[完整汇总](evidence/mixed-cost.txt) · [520 条计量操作](evidence/mixed-ops.csv)
+
+```sh
+python3 -B mix.py compare examples/mixes.json --write-cost 2
+python3 -B mix.py explain examples/mixes.json repair-mix restore-nine
+python3 -B mix.py emit examples/mixes.json repair-mix > /tmp/probe-p16-mix.json
+python3 -B ledger.py replay /tmp/probe-p16-mix.json --step 9
+python3 -B mix.py compare examples/mixes.json --csv /tmp/probe-p16-ops.csv
+cmp /tmp/probe-p16-ops.csv evidence/mixed-ops.csv
+```
+
+每个配方从自己的空表开始。`tables` 定义容量和预填操作，`events` 给普通操作命名，`cycle` 按顺序列出名称，`repeat` 决定重复次数。重复名称改变事件频率。每轮使用上一轮的真实表状态。CSV 将预填排除在计量区间之外，同时保存原始负载步号。例如首次 `restore-nine` 是计量第 6 步、完整负载第 9 步，Robin 的两次写分别用于交换和放置被逐出的键。[该步原始见证](evidence/mixed-reinsert.txt) · [独立评审与处理记录](REVIEW.md)

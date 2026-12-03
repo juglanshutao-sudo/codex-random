@@ -1,4 +1,5 @@
 import copy
+import csv
 import itertools
 import json
 from pathlib import Path
@@ -9,8 +10,9 @@ import tempfile
 import unittest
 
 from benchmark import measure
-from engine import FormatError, Table
+from engine import FormatError, Table, Trace
 from ledger import Match, contents, read_json
+from mix import crossover, recipes, run_profile
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLE = ROOT / "examples/crossing.json"
@@ -165,11 +167,102 @@ class Persistence(unittest.TestCase):
             f.write_text('{"capacity":3,"capacity":5,"ops":[]}')
             self.assertIn("duplicate JSON field", cli("replay", f).stderr)
 
+    def test_full_ring_cut_against_all_orders(self):
+        for n in range(1, 5):
+            for homes in itertools.product(range(n), repeat=n):
+                keys = tuple(i*n + home for i, home in enumerate(homes))
+                for policy in ("robin", "linear"):
+                    reachable = set()
+                    for order in itertools.permutations(keys):
+                        table = Table(n, policy)
+                        for key in order:
+                            table.apply(op("p", key), Trace())
+                        reachable.add(tuple(row[0] for row in table.slots))
+                    for layout in itertools.permutations(keys):
+                        image = [dict(key=k, value="", dib=(i-k) % n) for i, k in enumerate(layout)]
+                        if layout in reachable:
+                            self.assertEqual(Table.restore(n, policy, image).image(), image)
+                        else:
+                            with self.assertRaises(FormatError):
+                                Table.restore(n, policy, image)
+
+    def test_standalone_and_bound_inspection(self):
+        bad = ROOT / "examples/forged-cycle.json"
+        for tail in ([], ["--workload", ROOT / "examples/full-ring-work.json"]):
+            result = cli("inspect", bad, *tail)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("full-ring cycle", result.stderr)
+        result = cli("inspect", SAVED, "--workload", EXAMPLE)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("workload prefix verified", result.stdout)
+        with tempfile.TemporaryDirectory() as td:
+            doc = read_json(SAVED)
+            for policy in ("robin", "linear"):
+                doc[policy][0]["value"] = "changed"
+            path = Path(td) / "edited.json"
+            path.write_text(json.dumps(doc))
+            self.assertIn("workload prefix unchecked", cli("inspect", path).stdout)
+            r = cli("inspect", path, "--workload", EXAMPLE)
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("robin slot 0 differs from replayed prefix 5", r.stderr)
+
     def test_zero_and_out_of_range_steps(self):
         self.assertIn("verified 0/16", cli("replay", EXAMPLE, "--through", 0).stdout)
         self.assertEqual(cli("replay", EXAMPLE, "--step", 0).returncode, 2)
         self.assertEqual(cli("replay", EXAMPLE, "--step", 17).returncode, 2)
         self.assertIn("interval (5, 6]", cli("replay", EXAMPLE, "--resume", SAVED, "--step", 6, "--stats").stdout)
+
+
+class MixedWorkloads(unittest.TestCase):
+    source = ROOT / "examples/mixes.json"
+
+    def test_profile_counts_and_crossover(self):
+        data = recipes(self.source)
+        expected = {
+            "hot-heavy": (100, [220, 160], [0, 0], "none"),
+            "miss-heavy": (100, [280, 340], [0, 0], "none"),
+            "empty-home": (100, [120, 100], [0, 0], "none"),
+            "repair-mix": (120, [360, 400], [80, 40], "1"),
+            "same-home": (100, [360, 360], [0, 0], "all"),
+        }
+        for name, want in expected.items():
+            n, reads, writes = run_profile(data, name)
+            self.assertEqual((n, reads, writes, crossover(reads, writes)), want)
+
+    def test_raw_drilldown_matches_standard_replay(self):
+        def mix(*args):
+            return subprocess.run([sys.executable, "-B", str(ROOT / "mix.py"), *map(str,args)],
+                                  text=True, capture_output=True)
+        with tempfile.TemporaryDirectory() as td:
+            csv_path = Path(td) / "rows.csv"
+            costs = []
+            for price in ("0", "1", "2"):
+                result = mix("compare", self.source, "--write-cost", price, "--csv", csv_path)
+                self.assertEqual(result.returncode, 0)
+                line = next(x for x in result.stdout.splitlines() if x.startswith("repair-mix"))
+                costs.append(line.split()[-2])
+            self.assertEqual(costs, ["robin","tie","linear"])
+            with csv_path.open() as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(len(rows), 520)
+            self.assertTrue(all(int(r["workload_step"]) == int(r["measured_step"]) + 3 for r in rows))
+            first = next(r for r in rows if r["profile"] == "repair-mix" and r["event"] == "restore-nine")
+            self.assertEqual((first["workload_step"],first["robin_writes"],first["linear_writes"]),("9","2","1"))
+            case = Path(td) / "work.json"
+            case.write_text(mix("emit", self.source, "repair-mix").stdout)
+            replay = cli("replay", case, "--step", 9)
+            self.assertEqual(replay.returncode, 0)
+            detail = mix("explain", self.source, "repair-mix", "restore-nine")
+            self.assertEqual(detail.returncode, 0)
+            for text in ("    steal        slot=0 key=9 evicted=0", "    place        slot=1 key=9"):
+                self.assertIn(text, replay.stdout)
+                self.assertIn(text, detail.stdout)
+            result = mix("compare", self.source, "--write-cost", "NaN")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("write cost", result.stderr)
+            result = mix("explain", self.source, "repair-mix", "no-such-event")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("absent", result.stderr)
 
 
 if __name__ == "__main__":
