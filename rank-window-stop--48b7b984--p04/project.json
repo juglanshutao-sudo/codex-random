@@ -4,10 +4,16 @@
   "core_mechanism": "用超几何尾概率和有理数后向递推求有限 top-k 选停规则，通过每个排列的成对命中次数检验优化纪录基线与逐时规则的差距。",
   "project_id": "20261202-48b7b984-P04",
   "batch_id": "20261202-48b7b984",
-  "version": "V1",
-  "status": "awaiting_review",
-  "run": "python stop.py replay examples/n5-optimal-only.json",
-  "demo": "evidence/v1/replay-optimal.txt",
+  "version": "V3",
+  "status": "awaiting_reverification",
+  "run": "python -B stop.py replay evidence/v3/n6-k3-strict.json",
+  "demo": "evidence/v3/n6-k3-strict.txt",
   "review": "review/README.md",
-  "keywords": ["秘书问题", "最优选停", "相对名次", "超几何分布", "有限随机排列"]
+  "keywords": [
+    "秘书问题",
+    "最优选停",
+    "相对名次",
+    "超几何分布",
+    "有限随机排列"
+  ]
 }

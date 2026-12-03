@@ -2,6 +2,7 @@
 import argparse
 import json
 import random
+from functools import cached_property
 from dataclasses import dataclass
 from fractions import Fraction as F
 from math import comb
@@ -22,6 +23,31 @@ class Policy:
     def skips(self):
         best = max(self.records)
         return [s for s, value in enumerate(self.records) if value == best]
+
+
+    @cached_property
+    def levels(self):
+        """Values for all (skip, cap) pairs; increasing cap updates a prefix sum."""
+        values = {}
+        sums = [F(0)] * (self.n + 1)
+        for cap in range(1, self.n + 1):
+            value = F(self.k, self.n)
+            values[self.n-1, cap] = value
+            for t in range(self.n - 1, 0, -1):
+                if cap <= t:
+                    sums[t] += self.rewards[t][cap]
+                wait_slots = max(t - cap, 0)
+                value = (sums[t] + wait_slots * value) / t
+                values[t-1, cap] = value
+        return values
+
+    @cached_property
+    def best_levels(self):
+        best = max(self.levels.values())
+        return sorted(pair for pair, value in self.levels.items() if value == best)
+
+    def accepts_if_wait_on_tie(self, t, r):
+        return t == self.n or self.rewards[t][r] > self.wait[t]
 
 
 def solve(n, k):
@@ -62,6 +88,9 @@ def report(p):
     base = max(p.records)
     print(f"N={p.n}  目标=前 {p.k} 名    最优={p.optimal}    最佳纪录={base}    差={p.optimal-base}")
     print("最优观察张数 s =", ", ".join(map(str,p.skips)))
+    single = p.levels[p.best_levels[0]]
+    print(f"最佳单级={single}，固定名次放宽增益={single-base}，逐时调整增益={p.optimal-single}")
+    print(f"单级演示 (s,a)={p.best_levels[0]}，并列最优 {len(p.best_levels)} 对（按 s、a 升序）")
     print("时点   可收下的相对名次    放弃后最优胜率")
     for t in range(1, p.n+1):
         c = p.cutoff[t]
@@ -84,12 +113,19 @@ def load_deck(path):
 def replay(p, deck):
     report(p)
     s = p.skips[0]
+    skip, cap = p.best_levels[0]
     selected = {}
-    print("\n重放（在每项策略首次收下后停止展示其动作）")
-    print("张   相对名次  立即胜率   等待胜率   逐时策略 / 纪录策略")
-    for t,r in observations(deck):
+    print("\n重放：各列在自己的首次收下后结束。逐时有两列，用于交换等值处理。")
+    print("张   相对名次  立即胜率   等待胜率   逐时等值收 / 纪录 / 固定单级 / 逐时等值放")
+    for t, r in observations(deck):
         moves = []
-        for name, accept in (("逐时",r <= p.cutoff[t]), ("纪录",t == p.n or (t > s and r == 1))):
+        actions = (
+            ("逐时", r <= p.cutoff[t]),
+            ("纪录", t == p.n or (t > s and r == 1)),
+            ("单级", t == p.n or (t > skip and r <= cap)),
+            ("等值放", p.accepts_if_wait_on_tie(t,r)),
+        )
+        for name, accept in actions:
             if name in selected:
                 moves.append("已结束")
             elif accept:
@@ -99,14 +135,16 @@ def replay(p, deck):
                 moves.append("放弃")
         wait = p.wait[t] if t < p.n else "强收"
         print(f"{t:>2}   {r:>3}       {str(p.rewards[t][r]):<8}   {str(wait):<8}   {' / '.join(moves)}")
-        if len(selected) == 2:
+        if t < p.n and p.rewards[t][r] == p.wait[t] and any(move != "已结束" for move in (moves[0],moves[-1])):
+            print("     此处等值，收下与按最优规则继续的条件胜率相同。")
+        if len(selected) == len(actions):
             break
     for name,t in selected.items():
         rank = deck[t-1]
         print(f"{name}在第 {t} 张选中全局第 {rank} 名，{'命中' if rank <= p.k else '失手'}。")
 
 
-def play(p, seed):
+def play(p, seed, coach=False):
     deck = list(range(1,p.n+1))
     random.Random(seed).shuffle(deck)
     print(f"共 {p.n} 张，收下一张全局前 {p.k} 即赢。a 收下，p 放弃。")
@@ -118,6 +156,10 @@ def play(p, seed):
             action = input("a / p > ").lower().strip()
             while action not in ("a","p"):
                 action = input("请输入 a 收下或 p 放弃 > ").lower().strip()
+            if coach:
+                stop, wait = p.rewards[t][r], p.wait[t]
+                chosen = stop if action == "a" else wait
+                print(f"收下 {stop}，放弃后最优 {wait}。此步相对较优动作的条件胜率损失 {max(stop,wait)-chosen}。")
             if action == "p":
                 continue
         print(f"你在第 {t} 张收下全局第 {deck[t-1]} 名，{'命中' if deck[t-1] <= p.k else '失手'}。")
@@ -133,6 +175,7 @@ def main():
         cmd.add_argument('k',type=int)
         if name == 'play':
             cmd.add_argument('--seed',type=int,default=None)
+            cmd.add_argument('--coach',action='store_true',help='每次作答后显示两种动作的条件胜率')
     commands.add_parser('replay').add_argument('file')
     args = parser.parse_args()
     try:
@@ -143,7 +186,7 @@ def main():
             if args.command == 'table':
                 report(p)
             else:
-                play(p,args.seed)
+                play(p,args.seed,args.coach)
     except EOFError:
         parser.exit(2, "输入已结束。\n")
     except (ValueError,OSError) as exc:
