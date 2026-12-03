@@ -1,0 +1,98 @@
+[
+  {
+    "case": "query-only",
+    "href": "%E5%85%89.html?mode=1",
+    "parameters": "?lang=en",
+    "ims_literal": "course/modules/light/%E5%85%89.html?mode=1&lang=en",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?mode=1&lang=en",
+      "csv": "course/modules/light/%E5%85%89.html?mode=1&lang=en",
+      "text": "course/modules/light/%E5%85%89.html?mode=1&lang=en"
+    },
+    "matches": true
+  },
+  {
+    "case": "both-supplied-by-item",
+    "href": "%E5%85%89.html",
+    "parameters": "view=a%23b#ch2",
+    "ims_literal": "course/modules/light/%E5%85%89.html?view=a%23b#ch2",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?view=a%23b#ch2",
+      "csv": "course/modules/light/%E5%85%89.html?view=a%23b#ch2",
+      "text": "course/modules/light/%E5%85%89.html?view=a%23b#ch2"
+    },
+    "matches": true
+  },
+  {
+    "case": "query-then-item-both",
+    "href": "%E5%85%89.html?mode=1",
+    "parameters": "?lang=en#it",
+    "ims_literal": "course/modules/light/%E5%85%89.html?mode=1&lang=en#it",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?mode=1&lang=en#it",
+      "csv": "course/modules/light/%E5%85%89.html?mode=1&lang=en#it",
+      "text": "course/modules/light/%E5%85%89.html?mode=1&lang=en#it"
+    },
+    "matches": true
+  },
+  {
+    "case": "resource-fragment-item-query",
+    "href": "%E5%85%89.html#red",
+    "parameters": "?lang=en",
+    "ims_literal": "course/modules/light/%E5%85%89.html#red?lang=en",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?lang=en#red",
+      "csv": "course/modules/light/%E5%85%89.html?lang=en#red",
+      "text": "course/modules/light/%E5%85%89.html?lang=en#red"
+    },
+    "matches": false
+  },
+  {
+    "case": "resource-both-item-query",
+    "href": "%E5%85%89.html?mode=1#red",
+    "parameters": "?lang=en",
+    "ims_literal": "course/modules/light/%E5%85%89.html?mode=1#red&lang=en",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?mode=1&lang=en#red",
+      "csv": "course/modules/light/%E5%85%89.html?mode=1&lang=en#red",
+      "text": "course/modules/light/%E5%85%89.html?mode=1&lang=en#red"
+    },
+    "matches": false
+  },
+  {
+    "case": "resource-both-item-both",
+    "href": "%E5%85%89.html?mode=1#red",
+    "parameters": "?lang=en#it",
+    "ims_literal": "course/modules/light/%E5%85%89.html?mode=1#red&lang=en#it",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?mode=1&lang=en#red",
+      "csv": "course/modules/light/%E5%85%89.html?mode=1&lang=en#red",
+      "text": "course/modules/light/%E5%85%89.html?mode=1&lang=en#red"
+    },
+    "matches": false
+  },
+  {
+    "case": "resource-empty-query-item-fragment",
+    "href": "%E5%85%89.html?",
+    "parameters": "#it",
+    "ims_literal": "course/modules/light/%E5%85%89.html?#it",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html#it",
+      "csv": "course/modules/light/%E5%85%89.html#it",
+      "text": "course/modules/light/%E5%85%89.html#it"
+    },
+    "matches": false
+  },
+  {
+    "case": "resource-fragment-item-fragment",
+    "href": "%E5%85%89.html?mode=1#red",
+    "parameters": "#it",
+    "ims_literal": "course/modules/light/%E5%85%89.html?mode=1#red",
+    "actual": {
+      "json": "course/modules/light/%E5%85%89.html?mode=1#red",
+      "csv": "course/modules/light/%E5%85%89.html?mode=1#red",
+      "text": "course/modules/light/%E5%85%89.html?mode=1#red"
+    },
+    "matches": true
+  }
+]

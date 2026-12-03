@@ -39,16 +39,23 @@ def resolve(base, href):
         p, parent = urlsplit(href), urlsplit(base)
     except ValueError as exc:
         raise Problem("invalid_path", str(exc)) from exc
+    # RFC 3986 §5.2.2 distinguishes an undefined query from a defined empty
+    # query. urlsplit alone does not. Preserve the original encoded suffix.
+    before_fragment, fragment_mark, fragment = href.partition("#")
+    _, query_mark, query = before_fragment.partition("?")
+    if not (p.scheme or p.netloc or p.path or query_mark):
+        _, query_mark, query = base.partition("#")[0].partition("?")
+    suffix = query_mark + query + fragment_mark + fragment
     if p.scheme or p.netloc or parent.scheme or parent.netloc:
         uri = urljoin(base, href)
         parts = urlsplit(uri)
         if parts.scheme.lower() not in {"http","https",""} or not parts.netloc:
             raise Problem("invalid_path", f"Unsupported launch URI {uri!r}")
-        return uri
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, "", "")) + suffix
     if "//" in p.path or p.path.startswith("/") or re.search(r"%(?![0-9a-fA-F]{2})", p.path):
         raise Problem("invalid_path", f"Invalid package-relative name {href!r}")
     if not p.path:
-        return urlunsplit(("", "", parent.path, p.query or parent.query, p.fragment))
+        return parent.path + suffix
     # Keep URI segments encoded until the final ZIP lookup. Validate decoded segments
     # during traversal so an encoded dot or slash cannot change the route afterward.
     stack = parent.path.split("/")[:-1] if parent.path else []
@@ -72,7 +79,32 @@ def resolve(base, href):
         else:
             stack.append(segment)
     path = "/".join(stack) + ("/" if stack and trailing else "")
-    return urlunsplit(("", "", path, p.query, p.fragment))
+    return path + suffix
+
+
+def activity_launch(resource_uri, parameters, *, scorm_2004):
+    """Combine item parameters with a resolved resource URI, preserving encoded text."""
+    parameters = parameters.lstrip("?&")
+    if not resource_uri or not parameters:
+        return resource_uri
+
+    if scorm_2004:
+        # CAM Illustration 3-32 tests the complete URI and appends literally.
+        if parameters.startswith("#"):
+            return resource_uri if "#" in resource_uri else resource_uri + parameters
+        separator = "&" if "?" in resource_uri else "?"
+        return resource_uri + separator + parameters
+
+    # Preserve this tool's query-before-fragment policy for legacy packages.
+    target, resource_hash, resource_fragment = resource_uri.partition("#")
+    query, item_hash, item_fragment = parameters.partition("#")
+    if query:
+        separator = "&" if "?" in target else "?"
+        target += separator + query
+
+    if resource_hash:
+        return target + resource_hash + resource_fragment
+    return target + item_hash + item_fragment
 
 
 class Archive:
@@ -199,10 +231,18 @@ class Inspector:
             bases[node]=base
             todo.extend((child,base,depth+1) for child in reversed(node))
         self.bases = bases
-        for node in root.findall(f"{tag('resources')}/{tag('resource')}"):
+        resource_nodes = root.findall(f"{tag('resources')}/{tag('resource')}")
+        for node in resource_nodes:
             self.resource(node)
         if len(self.resources)>2000:
             raise Problem("limit","More than 2,000 resources")
+        version = self.report["scorm_version"].strip().casefold()
+        self.scorm_2004 = version.split()[:1] == ["2004"] or version in {"cam 1.3", "1.3"}
+        if not version:
+            self.scorm_2004 = any(
+                f"{{{ADL[1]}}}scormType" in node.attrib
+                for node in resource_nodes
+            )
         self.validate_graph()
         self.index_error_routes()
         orgs = root.findall(tag("organizations"))
@@ -330,6 +370,9 @@ class Inspector:
             rid=item.get("identifierref")
             a=dict(organization=oid,item=iid,trail=trail,title=item.findtext(self.tag("title"),""),
                    resource=rid,kind="container",launch=None,closure=[],status="container")
+            parameters = item.get("parameters", "")
+            if "parameters" in item.attrib:
+                a["parameters"] = parameters
             self.report["activities"].append(a)
             if rid is None:
                 continue
@@ -360,11 +403,7 @@ class Inspector:
                     self.issue("external_dependency", where, "Local launch references an external resource", severity="warning")
                 else:
                     status = "ready"
-            uri=launch["uri"] if launch else None
-            params=item.get("parameters","").lstrip("?&")
-            if uri and params:
-                p=urlsplit(uri)
-                uri=urlunsplit((p.scheme,p.netloc,p.path,"&".join(filter(None,[p.query,params])),p.fragment))
+            uri = activity_launch(launch["uri"], parameters, scorm_2004=self.scorm_2004) if launch else None
             a.update(kind=res["kind"],launch=uri,closure=closure,status=status)
 
 

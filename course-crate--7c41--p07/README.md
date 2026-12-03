@@ -34,6 +34,21 @@ python3 course_crate.py samples/museum.zip --format csv > activity-list.csv
 
 **验收与不确定性。** 同一个博物馆资源从两个组织共三次抵达署名文件，删除该文件应恰好阻断三条路线。上游 Adapt 模板的唯一入口应解析成 `index_lms.html`；Moodle 的缺清单和错层级用例应分别得到准确诊断。用公共样本和独立小探针对照这些结果。作者节省的排障时间尚未测量。主要技术难点是区分查询与实际文件名、传播跨活动依赖错误，并在重复或错误声明时给出可操作的位置。
 
+### 活动参数与启动地址
+
+SCORM 2004 的 `launch` 给出 CAM 示例 3-32 构造的**字面启动地址**。先解析 `xml:base` 和资源 `href`，保留编码字符及显式空查询（例如 `page.html?`）。随后去掉活动参数开头的 `?` 和 `&`。以 `#` 开头的参数只在资源地址没有 `#` 时追加。其他参数整串追加到地址末尾，分隔符由整个地址中是否已经出现 `?` 决定。[IMS Content Packaging §4.2](https://www.imsglobal.org/content/packaging/cpv1p1p4/imscp_infov1p1p4.html) · [SCORM 2004 Testing Requirements，REQ_30.6.3.6.4.2](https://adlnet.gov/assets/uploads/SCORM_2004_4ED_v1_1_TR_20090814.pdf#page=72) · [RFC 3986 §5.2.2](https://www.rfc-editor.org/rfc/rfc3986#section-5.2.2)
+
+| 资源地址 | 活动 parameters | SCORM 2004 的 launch |
+|---|---|---|
+| `lesson.html?mode=1#red` | `#overview` | `lesson.html?mode=1#red` |
+| `lesson.html?` | `#overview` | `lesson.html?#overview` |
+| `lesson.html?mode=1` | `?lang=en#scene` | `lesson.html?mode=1&lang=en#scene` |
+| `lesson.html?mode=1#red` | `?lang=en#scene` | `lesson.html?mode=1#red&lang=en#scene` |
+
+最后一行的浏览器查询是 `mode=1`，片段是 `red&lang=en#scene`。旧实现把 `lang=en` 插到第一个 `#` 前，并保留 `red` 作为片段。该行为在 SCORM 1.2 中继续作为本工具的兼容规则。程序按清单中的 `schemaversion` 识别 2004、CAM 1.3 和 1.3，缺少版本声明时用资源的 ADL v1p3 `scormType` 判断。其余包走兼容规则。两种规则都适用于本地和外部地址。可在 JSON 中分别核对活动原始 `parameters`、资源原始 `href` 和包内文件路径。[SCORM 1.2 CAM，Item 的 Parameters 项](https://lms.technology/for/scorm/1.2/standards/SCORM_1.2_CAM.pdf#page=126)
+
+修订 r1 在三种输出中通过四例，复查新增的八个混合输入时通过四例。修订 r2 通过全部十二例，另复验六份对照包的退出码和完整报告字节。运行 `python3 -B -m unittest -v` 可复验项目回归用例。[r1 原始记录](evidence/activity-parameters-r1.txt) · [r2 作者复验](evidence/activity-parameters-r2.txt)
+
 ## 公开参照与样本
 
 | 参照 | 对设计及验收的约束 |

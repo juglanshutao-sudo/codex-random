@@ -5,9 +5,10 @@ import subprocess
 import sys
 import unittest
 import warnings
+from xml.sax.saxutils import quoteattr
 from zipfile import ZIP_STORED, ZipFile
 
-from course_crate import inspect
+from course_crate import inspect, resolve
 from samples.make_demo import GRAPH, SAMPLES, pack
 
 
@@ -185,7 +186,80 @@ class CourseTest(unittest.TestCase):
 
     def test_item_parameters(self):
         r = self.modified(GRAPH.replace('identifier="item-light"', 'identifier="item-light" parameters="lang=zh"'))
-        self.assertTrue(r["activities"][1]["launch"].endswith("?mode=1&amp;lang=zh#red".replace("&amp;","&")))
+        self.assertTrue(r["activities"][1]["launch"].endswith("?mode=1#red&lang=zh"))
+
+    def test_activity_launch_suffixes(self):
+        base = "course/modules/light/%E5%85%89.html"
+        original = "%E5%85%89.html?mode=1#red"
+        cases = [
+            ("?mode=1#red", "#overview", "?mode=1#red"),
+            ("", "#scene", "#scene"),
+            ("?mode=1", "#scene", "?mode=1#scene"),
+            ("#red", "?lang=en", "#red?lang=en"),
+            ("?mode=1#red", "?lang=en#new", "?mode=1#red&lang=en#new"),
+            ("?mode=1", "lang=en#new", "?mode=1&lang=en#new"),
+            ("", "topic=a%23b&topic=a%26b#x%3Fy", "?topic=a%23b&topic=a%26b#x%3Fy"),
+            ("?mode=1#red", "?&&", "?mode=1#red"),
+            ("", "?&#scene", "#scene"),
+            ("?document=%23chapter", "#scene", "?document=%23chapter#scene"),
+            ("#", "#overview", "#"),
+            ("?", "#it", "?#it"),
+            ("?#", "lang=en", "?#&lang=en"),
+            ("#what?now", "a=1", "#what?now&a=1"),
+            ("?mode=1", "?lang=en", "?mode=1&lang=en"),
+            ("#", "?lang=en#it", "#?lang=en#it"),
+        ]
+        for suffix, params, expected in cases:
+            with self.subTest(suffix=suffix, parameters=params):
+                xml = GRAPH.replace('href="' + original + '"', 'href=' + quoteattr("%E5%85%89.html" + suffix))
+                xml = xml.replace('identifier="item-light"',
+                                  'identifier="item-light" parameters=' + quoteattr(params))
+                report = self.modified(xml)
+                activity = report["activities"][1]
+                self.assertEqual((activity["launch"], activity["status"]), (base + expected, "ready"))
+                self.assertEqual(report["activities"][3]["launch"], base + suffix)
+                self.assertEqual(report["resources"]["light"]["launch"]["path"], "course/modules/light/光.html")
+                self.assertEqual(report["diagnostics"], [])
+
+    def test_version_specific_item_parameters(self):
+        item = 'identifier="item-light"'
+        xml = GRAPH.replace(item, item + ' parameters="?lang=en#it"')
+        for version in ["2004 4th Edition", "2004 3rd Edition", "CAM 1.3", "1.2"]:
+            with self.subTest(version=version):
+                report = self.modified(xml.replace("2004 4th Edition", version))
+                route = report["activities"][1]
+                expected = "?mode=1&lang=en#red" if version == "1.2" else "?mode=1#red&lang=en#it"
+                self.assertTrue(route["launch"].endswith(expected))
+                self.assertEqual(route["parameters"], "?lang=en#it")
+        # A 2004 ADL resource identifies the edition family if metadata is absent.
+        inferred = self.modified(xml.replace("<schemaversion>2004 4th Edition</schemaversion>", ""))
+        self.assertTrue(inferred["activities"][1]["launch"].endswith("?mode=1#red&lang=en#it"))
+        # Validate the legacy policy using the actual SCORM 1.2 template and namespace.
+        adapt = (SAMPLES / "adapt-1.2-imsmanifest.xml").read_text()
+        adapt = adapt.replace('identifier="item_1"', 'identifier="item_1" parameters="?lang=en"')
+        adapt = adapt.replace('href="index_lms.html"', 'href="index_lms.html?q=1#red"', 1)
+        report = self.modified(adapt, {"index_lms.html": "ready"})
+        self.assertEqual(report["activities"][0]["launch"], "index_lms.html?q=1&lang=en#red")
+
+    def test_query_presence_during_base_resolution(self):
+        for prefix in ("", "https://example.org/"):
+            for base, href, result in [
+                    ("page?old#f", "?", "page?"), ("page?", "#s", "page?#s"),
+                    ("page?a=1#f", "#", "page?a=1#"), ("page?old", "next", "next"),
+                    ("page?old", "next?#f", "next?#f"), ("page?old", "next?x=%23#%3F", "next?x=%23#%3F")]:
+                with self.subTest(prefix=prefix, base=base, href=href):
+                    self.assertEqual(resolve(prefix + base, href), prefix + result)
+        xml = GRAPH.replace('xml:base="light/" href="%E5%85%89.html?mode=1#red"',
+                            'xml:base="light/%E5%85%89.html?" href="#red"')
+        report = self.modified(xml.replace('identifier="item-light"', 'identifier="item-light" parameters="x=1"'))
+        self.assertEqual(report["activities"][1]["launch"], "course/modules/light/%E5%85%89.html?#red&x=1")
+
+    def test_external_activity_fragment(self):
+        xml = GRAPH.replace('identifier="remote"', 'identifier="remote" parameters="#gallery"')
+        xml = xml.replace('href="https://example.org/museum"', 'href="https://example.org/museum?lang=en"')
+        report = self.modified(xml)
+        remote = report["activities"][-1]
+        self.assertEqual((remote["launch"], remote["status"]), ("https://example.org/museum?lang=en#gallery", "external"))
 
     def test_utf16_dtd(self):
         r = self.modified(('<!DOCTYPE manifest>' + GRAPH).encode('utf-16'))

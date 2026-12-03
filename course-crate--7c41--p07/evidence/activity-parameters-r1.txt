@@ -1,0 +1,22 @@
+dot-v4-7c41-P07-repair r1 · implementation verification
+Baseline dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2; Python 3.12.14
+Unmodified reviewer probe: python -B fragment_probe.py <project> <fresh-dir> --expect-fixed
+Baseline: reproduced exit 1. Expected URI matched repeat only. item-light, item-shadow and remote mismatched.
+After repair:
+Original source SHA256 8f592b301c061d312e7e4a875cf1265ade8ffb1303abab2dd4fb074665ef3c54
+New fixture SHA256 b0ee0422fbc092d7b19cbf829bb6a1511af1651628f8649f817ddba90df82c6b
+CLI statuses {"activities": 5, "resources": 5, "statuses": {"container": 1, "ready": 3, "external": 1}, "errors": 0} JSON/text/CSV exits all 0
+item-light PASS {"expected": "course/modules/light/%E5%85%89.html?mode=1#red", "actual": "course/modules/light/%E5%85%89.html?mode=1#red", "actual_fragment": "red"}
+item-shadow PASS {"expected": "course/modules/shadow/start.html#scene", "actual": "course/modules/shadow/start.html#scene", "actual_fragment": "scene"}
+repeat PASS {"expected": "course/modules/light/%E5%85%89.html?mode=1#red", "actual": "course/modules/light/%E5%85%89.html?mode=1#red", "actual_fragment": "red"}
+remote PASS {"expected": "https://example.org/museum?lang=en#gallery", "actual": "https://example.org/museum?lang=en#gallery", "actual_fragment": "gallery"}
+museum: exit 0; complete JSON equals independently recorded baseline.
+adapt-control: exit 0; complete JSON equals independently recorded baseline.
+museum-missing: exit 1; complete JSON equals independently recorded baseline.
+moodle-validscorm: exit 1; complete JSON equals independently recorded baseline.
+moodle-badscorm: exit 1; complete JSON equals independently recorded baseline.
+moodle-invalid: exit 1; complete JSON equals independently recorded baseline.
+----------------------------------------------------------------------
+Ran 24 tests in 0.351s
+
+OK
