@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "axis_noise.py",
+      "study",
+      "--design",
+      "evidence/v2/vertical.json",
+      "--out",
+      "evidence/v2/vertical"
+    ],
+    "returncode": 0,
+    "trials": 3,
+    "models": {
+      "ols": "finite",
+      "deming_x0.25": "vertical",
+      "deming_x1": "finite",
+      "deming_x4": "finite"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "axis_noise.py",
+      "study",
+      "--design",
+      "evidence/v2/isotropic.json",
+      "--out",
+      "evidence/v2/isotropic"
+    ],
+    "returncode": 0,
+    "trials": 3,
+    "models": {
+      "ols": "finite",
+      "deming_x0.5": "isotropic",
+      "deming_x1": "finite"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "axis_noise.py",
+      "study",
+      "--design",
+      "evidence/v2/zero.json",
+      "--out",
+      "evidence/v2/zero"
+    ],
+    "returncode": 0,
+    "trials": 4,
+    "models": {
+      "ols": "finite",
+      "deming_x0.25": "vertical",
+      "deming_x1": "finite",
+      "deming_x4": "finite"
+    }
+  },
+  {
+    "registered_files_byte_identical": {
+      "trials.csv.gz": true,
+      "counterexample.csv": true,
+      "report.md": true,
+      "design.json": true,
+      "summary.csv": true
+    }
+  }
+]

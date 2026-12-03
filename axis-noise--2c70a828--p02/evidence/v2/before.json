@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "axis_noise.py",
+      "study",
+      "--design",
+      "evidence/v2/vertical.json",
+      "--out",
+      "evidence/v2/vertical"
+    ],
+    "returncode": 2,
+    "stderr": "axis-noise: optimal line is vertical; no finite slope",
+    "published": false
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "axis_noise.py",
+      "study",
+      "--design",
+      "evidence/v2/isotropic.json",
+      "--out",
+      "evidence/v2/isotropic"
+    ],
+    "returncode": 2,
+    "stderr": "axis-noise: slope unidentified: all directions minimize loss",
+    "published": false
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "axis_noise.py",
+      "study",
+      "--design",
+      "evidence/v2/zero.json",
+      "--out",
+      "evidence/v2/zero"
+    ],
+    "returncode": 2,
+    "stderr": "axis-noise: optimal line is vertical; no finite slope",
+    "published": false
+  }
+]

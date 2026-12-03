@@ -3,6 +3,14 @@ from dataclasses import dataclass
 from math import fsum, hypot, isfinite, sqrt
 
 
+class UndefinedSlope(ValueError):
+    """A geometric direction with no unique finite slope."""
+
+    def __init__(self, status, reason):
+        super().__init__(reason)
+        self.status = status
+
+
 @dataclass(frozen=True)
 class Scatter:
     mx: float
@@ -39,7 +47,7 @@ def deming(s, ratio):
         raise ValueError("variance ratio must be finite and strictly positive")
     scale = max(s.xx, abs(s.xy), s.yy)
     if scale == 0:
-        raise ValueError("slope unidentified: coincident observations")
+        raise UndefinedSlope("coincident", "slope unidentified: coincident observations")
     xx, xy, yy = s.xx/scale, s.xy/scale, s.yy/scale
     if ratio <= 1:
         diff = yy - ratio*xx
@@ -49,9 +57,9 @@ def deming(s, ratio):
         cross = xy/sqrt(ratio)
     if xy == 0:
         if diff > 0:
-            raise ValueError("optimal line is vertical; no finite slope")
+            raise UndefinedSlope("vertical", "optimal line is vertical; no finite slope")
         if diff == 0:
-            raise ValueError("slope unidentified: all directions minimize loss")
+            raise UndefinedSlope("isotropic", "slope unidentified: all directions minimize loss")
         return 0.0
     radius = hypot(diff, 2*cross)
     # Select the root along the major direction. Use its conjugate when

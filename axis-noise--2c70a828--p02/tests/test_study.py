@@ -88,6 +88,28 @@ class EndToEnd(unittest.TestCase):
         for file in out.iterdir():
             self.assertEqual(file.read_bytes(),(other/file.name).read_bytes())
 
+    def test_undefined_population_keeps_trials_and_sibling_methods(self):
+        for name, expected in (("vertical", "vertical"), ("isotropic", "isotropic"),
+                               ("zero", "vertical")):
+            with self.subTest(name=name):
+                design = PROJECT/"evidence"/"v2"/(name+".json")
+                config = json.loads(design.read_text())
+                output = self.tmp/name
+                result = self.cli("study","--design",design,"--out",output)
+                self.assertEqual(result.returncode,0,result.stderr)
+                with (output/"summary.csv").open() as f:
+                    rows = list(csv.DictReader(f))
+                self.assertEqual(len(rows),1+len(config["ratio_factors"]))
+                self.assertEqual([r["population_status"] for r in rows if not r["population_slope"]], [expected])
+                self.assertTrue(all(float(r["population_slope"]) == 0 for r in rows if r["population_status"] == "finite"))
+                with gzip.open(output/"trials.csv.gz","rt") as f:
+                    trials = list(csv.DictReader(f))
+                self.assertEqual(len(trials),config["repeats"])
+                for r in rows:
+                    empirical = sum(abs(float(t[r["method"]])) for t in trials)/len(trials)
+                    self.assertAlmostEqual(float(r["mae"]),empirical)
+                self.assertIn(expected,(output/"report.md").read_text())
+
     def test_errors_and_fit_status(self):
         path = self.tmp/"sample.csv"
         path.write_text("x,y\n1,1\n1,2\n")

@@ -10,7 +10,7 @@ from pathlib import Path
 import random
 from statistics import fmean, median
 
-from model import Scatter, deming, ols, scatter
+from model import Scatter, UndefinedSlope, deming, ols, scatter
 
 
 def load_design(path):
@@ -92,6 +92,14 @@ def summary_report(config, summaries, case):
     else:
         lines.append("该条件下没有观测到符合规则的反例。")
     lines += ["", "summary.csv 包含每个错设倍率与 OLS 的分层指标、总体目标及配对胜率。trials.csv.gz 保存逐次样本矩和系数。分层判决描述这些重复的结果，近零协方差可能产生极端有限斜率。", ""]
+    missing = [r for r in summaries if r["population_slope"] is None]
+    if missing:
+        lines += ["## 总体目标的退化方向", "",
+                  "summary.csv 对应行的 population_slope 留空。vertical 表示主轴竖直，isotropic 表示白化后各方向等价。其余方法的有限目标和所有逐次样本误差仍可读取。", "",
+                  "| 种子 | n | β | sx | sy | 方法 | 总体方向 |", "|---|---:|---:|---:|---:|---|---|"]
+        for r in missing:
+            lines.append(f"| {r['seed']} | {r['n']} | {r['beta']} | {r['sx']} | {r['sy']} | {r['method']} | {r['population_status']} |")
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -130,13 +138,23 @@ def study(config, out):
                 pop = Scatter(0,2,1+sx*sx,beta,beta*beta+sy*sy)
                 for k,slopes in zip([None,*factors],slopelists):
                     ratio = (sy/sx)**2*k if k is not None else None
+                    try:
+                        target = {"population_slope": ols(pop) if k is None else deming(pop,ratio)}
+                    except UndefinedSlope as exc:
+                        target = {"population_slope": None, "population_status": exc.status}
                     summaries.append(dict(seed=seed,n=n,beta=beta,sx=sx,sy=sy,
                         method="ols" if k is None else method_name(k),
                         factor=k,lambda_y_over_x=ratio,
-                        population_slope=ols(pop) if k is None else deming(pop,ratio),
+                        **target,
                         **metrics(slopes,slopelists[0],beta)))
     with (out/"summary.csv").open("w",newline="") as f:
-        writer = csv.DictWriter(f,fieldnames=list(summaries[0]))
+        fields = list(summaries[0])
+        if any("population_status" in row for row in summaries):
+            if "population_status" not in fields:
+                fields.append("population_status")
+            for row in summaries:
+                row.setdefault("population_status","finite")
+        writer = csv.DictWriter(f,fieldnames=fields)
         writer.writeheader()
         writer.writerows(summaries)
     (out/"report.md").write_text(summary_report(config,summaries,case),encoding="utf-8")

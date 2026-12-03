@@ -46,3 +46,5 @@ python3 -m unittest discover -s tests -v
 ```
 
 [实验前的协议及反驳条件](PROTOCOL.md) · [三项外部参照与数据来源](REFERENCES.md) · [阶段记录](STAGES.md) · [V0 独立数值比对](evidence/v0-oracle.json)
+
+自定义 β=0 时，低估仪器方差比可使理论主轴竖直，白化后两轴方差相等时各方向等价。含此类理论目标的实验在 summary.csv 增加 population_status 列，vertical 或 isotropic 行的 population_slope 为空，finite 行照常给值。各行的实测 MAE、RMSE 和逐次估计均保留。[竖直与等向配置的复现结果](evidence/v2/after.json)
