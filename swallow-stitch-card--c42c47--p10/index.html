@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一线两面 · 燕归 | 双面穿线谜</title><link rel="stylesheet" href="src/style.css">
+<header><div class="wrap mast"><div class="brand"><svg viewBox="0 0 60 32" aria-hidden="true"><path d="m1 3 19 6 8 8 4-5 5 3 21-13-10 15-12 4 1 9-7-7-9 7 4-11-9-4Z" fill="currentColor"/></svg><span>燕归针线社</span></div><a href="demo/cards-a4.pdf">纸样下载 ↗</a></div></header>
+<main class="wrap"><div class="intro"><div><p class="micro">双面穿线谜</p><h1>一线两面<span> · </span>燕归</h1></div><p>从起孔出针，每穿一针便翻一次面。<br>两面的实线都走过一次，就可以收针。</p></div>
+<nav id="cards" aria-label="题卡"></nav>
+<div class="desk"><section class="sheet"><div class="cardhead"><div><div id="edition" class="micro"></div><h2 id="title"></h2></div><span id="face"></span></div>
+<div id="drawing"></div><div class="cardfoot"><span><i></i> 必走线</span><span><i class="dot"></i> 可选线</span><span><i class="sewn"></i> 已穿线</span></div></section>
+<aside><div id="indicator" class="micro"></div><h2 id="instruction"></h2><p class="note" id="status" aria-live="polite"></p><div id="choices"></div><div class="actions"><button id="flip">翻看另一面</button><button id="undo">撤一针</button></div>
+<div class="progress"><div><span>已走必线</span><b id="count"></b></div><progress id="bar"></progress></div>
+<details id="clues"><summary>查看剩余线索</summary><div id="missing"></div></details>
+<details id="journal"><summary>针序与回看</summary><p id="trail"></p><label for="seek">滑动查看每一针</label><input id="seek" type="range" min="0" step="1"><div class="actions"><button id="live">回到针尖</button><button id="export">导出针序</button></div></details>
+</aside></div><footer><span>纸上穿线时，沿长边左右翻卡。</span><a href="answers/answer-key.pdf">独立答案册 ↗</a></footer></main>
+<script src="src/cards.js"></script><script src="src/drawing.js"></script><script src="src/play.js"></script></html>

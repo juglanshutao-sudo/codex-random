@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一杯到站 · 夜行茶务</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><span class="brand"><span class="mark" aria-hidden="true">≋</span> 夜行茶务 <small>NIGHT TRAIN TEA</small></span><button id="help">玩法与回放</button></header>
+<div class="mast"><div><p class="eyebrow">餐车调度手册 <span>／</span> TEA SERVICE</p><h1>一杯到站<span>。</span></h1><p class="intro">编排推车节拍，把一杯热茶平稳送到桌边。</p></div><nav aria-label="选择关卡" id="levels"></nav></div>
+<div class="stage">
+<section class="view" aria-label="实时车厢"><div class="scene"><canvas id="art" aria-label="夜车窗口与实时茶水车侧视图"></canvas><div class="scene-name"><small id="sceneSerial"></small><b id="sceneName"></b></div><span class="signal" id="phase"></span></div><div class="rail"><span>起点</span><div class="track"><i id="marker"></i><em id="destination"></em></div><span id="railLabel"></span></div></section>
+<aside class="ticket"><div class="ticket-head"><span>送茶单</span><small>SERVICE TICKET</small></div><div class="order"><div><small>桌位 / TABLE</small><strong id="table"></strong></div><div><b id="tea"></b><small id="cup"></small><small id="spill"></small></div></div>
+<ul id="targets"></ul><div class="meter"><span>液面摆幅</span><canvas id="wave" aria-label="液面摆幅随时间变化"></canvas><b id="amp"></b></div></aside>
+</div>
+<section class="desk"><div class="desk-head"><div><p class="eyebrow">运行编排 <span>／</span> BEAT SCORE</p><h2>推车节拍</h2></div><div class="edit-actions"><button id="undo">↶ 撤回一拍</button><button id="clear">清空</button></div></div>
+<div class="strip" id="strip" role="group" aria-label="节拍编辑"></div>
+<div class="commands"><div class="palette"><button data-cmd="1"><b>→</b> 前推</button><button data-cmd="0"><b>—</b> 滑行</button><button data-cmd="-1"><b>←</b> 反推</button></div><div class="transport"><button id="step">逐拍 ▹</button><button class="primary" id="run">▶ 发车试跑</button></div></div>
+<p id="instructions">点选拍格，再选指令。键盘用 ← → 选拍，1 / 2 / 3 填入前推、滑行、反推。</p>
+<div class="report" id="report" aria-live="polite"></div>
+</section>
+<footer><span>夜行茶务局 · 车上工作簿</span><span id="progress"></span></footer>
+</main>
+<dialog id="guide"><div class="dialog-head"><h2>乘务员手册</h2><button id="closeHelp">关闭 ×</button></div>
+<h3>把茶送到桌边</h3><p>箭头代表持续一拍的推力。滑行保留车速，反推可刹车。结束编排后，系统还会观察 1.20 秒，末尾需连续 0.30 秒在桌边停稳且液面低于限值。</p><p>第一趟已装入一张练习谱。先跑一次，看送茶单哪一项落空，再选拍格改写。空格按滑行处理。收车星级取决于余茶与摆幅。</p><p>左右方向键选格，1 / 2 / 3 写指令，空格试跑或暂停。逐拍可单独进入观察窗的前半和后半。</p>
+<h3>本关车谱</h3><div class="library"><button id="bad">载入失手谱</button><button id="good">载入通关谱</button><button id="export">导出车谱</button><label class="file" for="import">导入车谱</label><input id="import" type="file" accept=".json,application/json"></div><p id="fileMsg" role="status"></p>
+</dialog><script src="engine.js"></script><script src="examples/routes.js"></script><script src="scene.js"></script><script src="app.js"></script></body></html>
