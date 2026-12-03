@@ -57,3 +57,9 @@ python3 demo/replay.py
 V0 的逐杆独立验算覆盖 145 个正负差点；V1 互验扩大至 291 个差点，并对论文卡全 18 洞交叉检查。实际回放会在临时目录依次建包、重开、查差异、导出及演示失败，可以重复运行。
 
 [样本、需求和三方参照](evidence/sources.md) · [V0 假设](evidence/V0.md) · [阶段记录](evidence/stages.md) · [V1 验证输出](evidence/tests-v1.txt)
+
+## 复核两版计分卡
+
+`python stableford.py compare before.zip after.zip` 先独立验证两个包，再按球手和洞号比对原始杆数、状态、积分、申报值、来源行以及前九、后九、全轮差额。JSON 输出含两份原件摘要。仅更换换行符等导致摘要变化时，内容相同的洞不会列为改分。原有 v1 包仍可验证和导出原始成员；展示摘要时从原件重算新的逐九有效洞数。
+
+`python -B demo/revision.py` 将保留的 v1 样本与一份纠正第 1 洞的新版比较。该球手从 35 分变为 36 分，输出只列对应球手和改动洞。[修订示例](demo/revision.json)

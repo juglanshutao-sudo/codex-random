@@ -17,7 +17,8 @@ from zipfile import BadZipFile, ZipFile, ZipInfo
 COURSE = "hole par si target".split()
 CARD = "player handicap phase hole score reported".split()
 DETAIL = "player handicap phase hole par si target allowance raw state gross net points reported delta flag course_line card_line".split()
-SUMMARY = "player handicap phase scored_holes known_out known_in known_points unresolved differences return_points".split()
+LEGACY_SUMMARY = "player handicap phase scored_holes known_out known_in known_points unresolved differences return_points".split()
+SUMMARY = LEGACY_SUMMARY + ["out_scored_holes","in_scored_holes"]
 INPUT_NAMES = ("course.csv", "cards.csv")
 TABLE_NAMES = ("holes.csv", "summary.csv", "issues.csv")
 MEMBERS = (*INPUT_NAMES, *TABLE_NAMES, "manifest.json")
@@ -147,6 +148,7 @@ def reconcile(course, cards):
         flags = Counter()
         totals = [0, 0]
         known = 0
+        counted = [0,0]
         for n in range(1, 19):
             hole = holes[n]
             entry = entries.get((player, n))
@@ -160,6 +162,7 @@ def reconcile(course, cards):
                 flags[flag] += 1
             if points is not None:
                 known += 1
+                counted[(n-1)//9] += 1
                 totals[(n-1)//9] += points
             values = [player, label, phase, n, hole.par, hole.si, hole.target, received,
                       entry.raw if entry else "", state, gross, net, points, claimed, delta,
@@ -167,7 +170,7 @@ def reconcile(course, cards):
             details.append(dict(zip(DETAIL, values)))
         returned = sum(totals) if phase == "returned" and known == 18 else None
         values = [player, label, phase, known, *totals, sum(totals), 18-known,
-                  flags["points-differ"], returned]
+                  flags["points-differ"], returned, *counted]
         summaries.append(dict(zip(SUMMARY, values)))
     return details, summaries
 
@@ -180,12 +183,14 @@ def csv_bytes(rows, columns):
     return output.getvalue().encode("utf-8")
 
 
-def package(course, cards):
+def package(course, cards, version=2):
     details, summaries = reconcile(course, cards)
+    columns = SUMMARY if version == 2 else LEGACY_SUMMARY
+    summaries = [{k:row[k] for k in columns} for row in summaries]
     files = {"course.csv": course, "cards.csv": cards, "holes.csv": csv_bytes(details, DETAIL),
-             "summary.csv": csv_bytes(summaries, SUMMARY),
+             "summary.csv": csv_bytes(summaries, columns),
              "issues.csv": csv_bytes((r for r in details if r["flag"]), DETAIL)}
-    manifest = {"format": "stableford-return/1", "sha256": {
+    manifest = {"format": f"stableford-return/{version}", "sha256": {
         name: hashlib.sha256(content).hexdigest() for name, content in files.items()}}
     files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
     if any(len(value) > LIMIT for value in files.values()):
@@ -208,7 +213,11 @@ def reopen(path):
         if any(info.file_size > LIMIT for info in archive.infolist()):
             raise DataError("packet member exceeds 16 MiB")
         saved = {name: archive.read(name) for name in MEMBERS}
-    expected = package(saved["course.csv"], saved["cards.csv"])
+    manifest = json.loads(saved["manifest.json"])
+    if not isinstance(manifest,dict) or manifest.get("format") not in {"stableford-return/1","stableford-return/2"}:
+        raise DataError("unknown packet format")
+    version = int(manifest["format"][-1])
+    expected = package(saved["course.csv"], saved["cards.csv"],version)
     for name in MEMBERS:
         if expected[name] != saved[name]:
             raise DataError(f"packet failed recomputation: {name}")
@@ -233,6 +242,26 @@ def write_packet(stream, files):
             archive.writestr(ZipInfo(name), data)
 
 
+def compare_packets(before, after):
+    """Verify both packets first, compare rows by identity, and retain source-only edits."""
+    left, right = reopen(before), reopen(after)
+    report = {"sources": {}, "holes": [], "summary": []}
+    for name in INPUT_NAMES:
+        hashes = [hashlib.sha256(store[name]).hexdigest() for store in (left,right)]
+        report["sources"][name] = {"before":hashes[0], "after":hashes[1], "changed":hashes[0]!=hashes[1]}
+    views = [reconcile(store["course.csv"],store["cards.csv"]) for store in (left,right)]
+    for index, label in enumerate(("holes","summary")):
+        keys = ("player","hole") if label=="holes" else ("player",)
+        maps = [{tuple(r[k] for k in keys):r for r in view[index]} for view in views]
+        for key in sorted(set(maps[0]) | set(maps[1])):
+            lrow,rrow = (m.get(key,{}) for m in maps)
+            changes = {k:{"before":lrow.get(k),"after":rrow.get(k)} for k in sorted(set(lrow)|set(rrow))
+                       if k not in keys and (k not in lrow or k not in rrow or lrow[k]!=rrow[k])}
+            if changes:
+                report[label].append({**dict(zip(keys,key)),"changes":changes})
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -248,7 +277,13 @@ def main():
     export.add_argument("packet", type=Path)
     export.add_argument("member", choices=MEMBERS)
     export.add_argument("output", type=Path)
+    compare = sub.add_parser("compare", help="recompute two packets and identify revisions")
+    compare.add_argument("before", type=Path)
+    compare.add_argument("after", type=Path)
     args = parser.parse_args()
+    if args.action == "compare":
+        print(json.dumps(compare_packets(args.before,args.after),indent=2,ensure_ascii=False))
+        return
     if args.action == "build":
         files = package(read_input(args.course), read_input(args.cards))
         publish(args.output, lambda stream: write_packet(stream, files))
@@ -262,7 +297,11 @@ def main():
             if args.player and args.player not in {r["player"] for r in csv.DictReader(
                     io.StringIO(files["summary.csv"].decode()))}:
                 raise DataError(f"unknown player: {args.player}")
-            reader = csv.DictReader(io.StringIO(files[args.table+".csv"].decode()))
+            view = files[args.table+".csv"]
+            if args.table=="summary":
+                rows = reconcile(files["course.csv"], files["cards.csv"])[1]
+                view = csv_bytes(rows,SUMMARY)
+            reader = csv.DictReader(io.StringIO(view.decode()))
             writer = csv.DictWriter(sys.stdout, fieldnames=reader.fieldnames, lineterminator="\n")
             writer.writeheader()
             writer.writerows(r for r in reader if not args.player or args.player == r["player"])

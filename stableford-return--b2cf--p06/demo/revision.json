@@ -1,0 +1,61 @@
+{
+  "sources": {
+    "course.csv": {
+      "before": "b05ffe21ae2159953a85c5a94b1ede1e34401cf482c976f09cd5666480a2e8d1",
+      "after": "b05ffe21ae2159953a85c5a94b1ede1e34401cf482c976f09cd5666480a2e8d1",
+      "changed": false
+    },
+    "cards.csv": {
+      "before": "e4f2d49b824484ae74e7f8ccc170ec7a70c91e51a6b1887e10817daf11ac33ef",
+      "after": "0951b2f63462d4eeec4d5da0cd52ef3ddaa25d749a06bb91d84bd4a1b02a063f",
+      "changed": true
+    }
+  },
+  "holes": [
+    {
+      "player": "Table1",
+      "hole": 1,
+      "changes": {
+        "gross": {
+          "before": 6,
+          "after": 5
+        },
+        "net": {
+          "before": 6,
+          "after": 5
+        },
+        "points": {
+          "before": 1,
+          "after": 2
+        },
+        "raw": {
+          "before": "6",
+          "after": "5"
+        },
+        "reported": {
+          "before": 1,
+          "after": 2
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "player": "Table1",
+      "changes": {
+        "known_out": {
+          "before": 17,
+          "after": 18
+        },
+        "known_points": {
+          "before": 35,
+          "after": 36
+        },
+        "return_points": {
+          "before": 35,
+          "after": 36
+        }
+      }
+    }
+  ]
+}
