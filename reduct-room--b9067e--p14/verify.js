@@ -23,6 +23,7 @@ function oracle(rules, candidate) {
   return model(candidate) && !powers(candidate).some(s => s.length < candidate.length && model(s));
 }
 let seed = 712431, checked = 0, models = 0;
+const certificateCounts = {least_model:0, proper_submodel:0, not_model:0};
 function next(n) { seed = (Math.imul(seed,1664525) + 1013904223) >>> 0; return Math.floor(seed / 4294967296 * n); }
 for (let i=0;i<600;i++) {
   const atoms = ["a","b","c","d"], definitions = [];
@@ -34,7 +35,24 @@ for (let i=0;i<600;i++) {
   const want = [];
   for (const c of powers(atoms)) {
     const yes = oracle(definitions,c);
-    assert.equal(inspect(program,c).stable,yes,"seeded program "+i);
+    const info = inspect(program,c);
+    assert.equal(info.stable,yes,"seeded program "+i);
+    const reduct = program.rules.filter(r => r.neg.every(x => !c.includes(x)));
+    const broken = s => reduct.filter(r => r.pos.every(x => s.includes(x)) && !s.includes(r.head));
+    const cert = info.minimality;
+    certificateCounts[cert.kind]++;
+    if (cert.kind === "proper_submodel") {
+      assert.equal(broken(c).length, 0);
+      assert.equal(broken(cert.subset).length, 0);
+      assert.ok(cert.subset.every(x => c.includes(x)) && cert.subset.length < c.length);
+      assert.deepEqual(cert.removed,c.filter(x => !cert.subset.includes(x)));
+    } else if (cert.kind === "not_model") {
+      assert.ok(broken(c).length);
+      assert.deepEqual(cert.violatedRules.map(r => r.id),broken(c).map(r => r.id));
+    } else {
+      assert.equal(cert.kind,"least_model");
+      assert.ok(yes);
+    }
     if (yes) want.push(c);
     checked++;
   }
@@ -64,3 +82,5 @@ assert.equal(enumerate(at(13)).status,"limit");
 assert.equal(enumerate(at(13)).models,null);
 assert.equal(inspect(at(13),at(13).atoms).stable,true);
 console.log("Passed derivation witnesses, constraint scopes, syntax diagnostics, null/empty, rule/text and 12/13 atom boundaries.");
+
+console.log("Rechecked each minimality certificate:", JSON.stringify(certificateCounts));

@@ -10,11 +10,12 @@
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-[交互页面](index.html) · [桌面演示](evidence/desktop.png) · [手机失败案例](evidence/mobile.png)
+[交互页面](index.html) · [正环反例的桌面核查](evidence/v3-desktop-proof.png) · [手机核查第 64 个答案](evidence/v3-mobile-candidate.png)
 
 1. 选择“货件分流”或粘贴程序，点击“计算答案”。每行一条事实、单头规则或约束，以句点结束。可用 `F1:` 标记规则，用 `%` 注释；无标签行按原始行号命名。
 2. 点击一个稳定模型，或单独点选原子。查看与当前候选对应的归约、推导轮次与约束命中。编辑规则后需要重新计算。
-3. “保存会话”将规则和所选候选写入当前浏览器的本地存储。使用同一地址重新打开即可恢复。
+3. 超过四个答案时，使用模型选择框查看完整列表。“核查候选”可从编辑区直达候选原子；在文本框上按 Tab 两次、Enter，再按 Tab 即可操作首个原子。
+4. “保存会话”将规则和所选候选写入当前浏览器的本地存储。保持规则不变再次计算会保留所选候选。使用同一地址重新打开即可恢复。
 
 ### 例题：货件分流
 
@@ -44,9 +45,19 @@ python -m playwright install chromium
 python browser_check.py
 ```
 
-[外部答案基准](evidence/clingo.json) · [最小性检验实测](evidence/verification.txt) · [浏览器操作实测](evidence/browser.txt)
+要复查多答案边界与极小性解释，在上述 Python 环境中执行：
+
+```sh
+python oracle_many.py > /tmp/reduct-room-many.json
+diff -u evidence/v3-clingo.json /tmp/reduct-room-many.json
+python revision_browser.py v3
+```
+
+[64 答案示例程序](examples/six-pairs.lp) · [V3 浏览器实测](evidence/v3-browser.txt) · [极小性见证复核](evidence/v3-verify.txt) · [外部答案基准](evidence/clingo.json) · [最小性检验实测](evidence/verification.txt) · [浏览器操作实测](evidence/browser.txt)
 
 ## 输出与边界
+
+单候选 JSON 的 `minimality.kind` 有三种值。若为 `not_model`，`violatedRules` 列出每条被候选违反的归约规则及其正前提。若为 `proper_submodel`，候选已满足归约，却存在更小的模型；`subset` 给出这个真子集，`removed` 是删除的原子。例如 `p :- p.` 的候选 {p} 满足规则，空集也满足，足以判定 {p} 不极小。若为 `least_model`，候选就是满足全部归约规则的最小模型。
 
 程序保留不含候选中默认否定原子的规则，并移去其中的默认否定文字。从空集开始同步应用正向有头规则直到不再增长。稳定候选等于该闭包，且通过约束。检查失败时分别列出候选集与闭包触发的约束。候选中无支撑的原子旁列出能产生它的规则，附被哪项假设取消或缺少哪些正前提。
 

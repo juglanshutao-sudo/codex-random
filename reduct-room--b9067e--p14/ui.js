@@ -30,7 +30,20 @@
       target.append(item);
     }
     const ref = rule => rule.id + " · 第 " + rule.line + " 行";
-    if (!info.stable) {
+    heading("极小性核查");
+    const certificate = info.minimality;
+    if (certificate.kind === "proper_submodel") {
+      row("真子模型", setName(certificate.subset) + " ⊊ " + setName(info.candidate),
+        "候选满足归约。移除 " + certificate.removed.join(", ") + " 后仍满足所有保留规则与约束。");
+    } else if (certificate.kind === "not_model") {
+      for (const rule of certificate.violatedRules) {
+        const reason = rule.premises.length ? "前提 " + rule.premises.join(", ") + " 全部成立" : "正前提为空";
+        row("不满足", ref(rule), reason + (rule.head === null ? "，触发无头约束。" : "，候选缺少结论 " + rule.head + "。"));
+      }
+    } else {
+      row("最小模型", setName(info.candidate), "候选等于从空集推出的闭包，且满足归约约束。");
+    }
+    if (!info.stable && (info.extra.length || info.unsupported.length)) {
       heading("差异见证");
       for (const x of info.extra) row("漏选", x.atom,
         "第 " + x.round + " 轮由 " + x.by.map(ref).join("、") + " 推出。");
@@ -72,6 +85,8 @@
     }
     for (const button of $("models").querySelectorAll("button"))
       button.setAttribute("aria-pressed", button.dataset.key === JSON.stringify(chosen));
+    const modelChoice = $("modelChoice");
+    if (modelChoice) modelChoice.value = info.stable ? JSON.stringify(chosen) : "";
     const verdict = $("verdict");
     verdict.className = info.stable ? "" : "bad";
     const suffix = info.candidateViolations.length && !info.extra.length && !info.unsupported.length ? " · 候选违反约束" : "";
@@ -85,7 +100,22 @@
     $("stats").textContent = program.rules.length + " 条规则 · " + program.atoms.length + " 个原子";
     $("count").textContent = results.models ? results.models.length + " 个答案" : "超出上限";
     $("scanned").textContent = results.status === "limit" ? "全枚举上限为 " + ReductRoom.LIMIT + " 个原子，仍可在候选审理中逐一检查。" : "已核查 " + results.checked + " 个候选。";
-    if (results.models) results.models.forEach((model,i) => {
+    if (results.models && results.models.length > 4) {
+      const label = elem("label","选择要核查的模型","modelPicker");
+      const picker = elem("select");
+      picker.id = "modelChoice";
+      picker.add(new Option("当前为自选候选", ""));
+      picker.options[0].disabled = true;
+      results.models.forEach((model,i) => {
+        picker.add(new Option("M" + (i + 1) + "　" + setName(model), JSON.stringify(model)));
+      });
+      picker.onchange = () => {
+        selectAtoms(JSON.parse(picker.value),picker);
+        notice("尚未保存");
+      };
+      label.append(picker);
+      $("models").append(label);
+    } else if (results.models) results.models.forEach((model,i) => {
       const button = elem("button", undefined, "model");
       button.dataset.key = JSON.stringify(model);
       button.append(elem("span","M" + (i+1)),document.createTextNode(setName(model)));
@@ -140,7 +170,7 @@
     $("source").value = examples[$("example").value]; notice("尚未保存"); run();
   };
   $("source").oninput = () => { nameExample(); pending(); };
-  $("solve").onclick = () => run();
+  $("solve").onclick = () => run(dirty ? undefined : chosen);
   $("save").onclick = () => {
     if (dirty && !run()) return;
     try {

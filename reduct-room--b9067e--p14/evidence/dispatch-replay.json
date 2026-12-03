@@ -4,6 +4,19 @@
     "release"
   ],
   "stable": false,
+  "minimality": {
+    "kind": "not_model",
+    "violatedRules": [
+      {
+        "id": "R4",
+        "line": 5,
+        "head": "dispatch",
+        "premises": [
+          "release"
+        ]
+      }
+    ]
+  },
   "closure": [
     "dispatch",
     "logged",

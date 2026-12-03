@@ -6,13 +6,19 @@
   "title": "假设审理室 · 稳定模型解释器",
   "category": "G",
   "purpose": "让有限命题规则的作者核对候选为何成立或失败",
-  "core_mechanism": "Gelfond–Lifschitz 归约、最小不动点、逐轮规则来源与候选约束见证",
-  "keywords": ["答案集", "稳定模型", "缺省否定", "逻辑程序", "归约"],
-  "version": "V1",
-  "status": "V1 作者验证完成，待独立评审",
+  "core_mechanism": "Gelfond–Lifschitz 归约、最小闭包、来源行追踪与可重验的真子模型见证",
+  "keywords": [
+    "答案集",
+    "稳定模型",
+    "缺省否定",
+    "逻辑程序",
+    "归约"
+  ],
+  "version": "V3",
+  "status": "V3 作者验证完成，待独立复验",
   "run": "node cli.js solve examples/dispatch.lp",
   "entrypoint": "index.html",
   "demo": "index.html",
-  "review": "REVIEW.md",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P14/README.md",
   "verify": "node verify.js"
 }

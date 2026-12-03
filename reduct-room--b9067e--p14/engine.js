@@ -77,7 +77,20 @@ const ReductRoom = (() => {
         id:r.id, line:r.line, blockedBy:r.blockedBy, missing:r.pos.filter(x => !known.has(x))
       }))
     }));
-    return {candidate, stable:!extra.length && !unsupported.length && !candidateViolations.length,
+    // In a normal reduct, the least headed-rule closure is contained in every
+    // model. If the candidate satisfies all constraints, so does that subset.
+    const violatedRules = active.filter(rule =>
+      rule.pos.every(atom => assumed.has(atom)) && (rule.head === null || !assumed.has(rule.head))
+    ).map(rule => ({id:rule.id, line:rule.line, head:rule.head, premises:rule.pos}));
+    let minimality;
+    if (violatedRules.length) {
+      minimality = {kind:"not_model", violatedRules};
+    } else if (unsupported.length) {
+      minimality = {kind:"proper_submodel", subset:ordered(known), removed:unsupported.map(node => node.atom)};
+    } else {
+      minimality = {kind:"least_model"};
+    }
+    return {candidate, stable:minimality.kind === "least_model", minimality,
       closure:ordered(known), rules, rounds, extra, unsupported, candidateViolations, closureViolations};
   }
   function enumerate(program) {
