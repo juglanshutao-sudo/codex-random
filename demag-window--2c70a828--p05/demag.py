@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 import numpy as np
 
@@ -123,14 +124,70 @@ def analyze(rows, low, high, excluded):
     ledger = []
     for row in rows:
         flags = []
+        causes = []
         if not low <= row["step"] <= high:
             flags.append("outside window")
+            causes.append("window")
         if row["quality"] == "bad":
             flags.append(row["reason"])
+            causes.append("quality")
         if row["row"] in excluded:
             flags.append(excluded[row["row"]])
-        ledger.append(dict(**row, included=not flags, exclusion_reasons=flags))
+            causes.append("manual")
+        ledger.append(dict(**row, included=not flags, exclusion_reasons=flags, exclusion_sources=causes))
     return dict(fit=primary, sensitivity=sensitivity, measurements=ledger)
+
+
+def decision(row):
+    if row["included"]:
+        return "fit"
+    return "outside" if "window" in row["exclusion_sources"] else "excluded"
+
+
+def write_point_table(report, path):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["csv_row", "step", "step_unit", "status", "north", "west", "up",
+                         "source_quality", "source_note", "window_excluded", "manual_reason"])
+        for row in report["measurements"]:
+            x, y, z = row["vector"]
+            reasons = dict(zip(row["exclusion_sources"], row["exclusion_reasons"]))
+            writer.writerow([row["row"], row["step"], report["step_unit"], decision(row),
+                             x, -y, -z, row["quality"], row["reason"],
+                             "yes" if "window" in reasons else "no", reasons.get("manual", "")])
+
+
+def add_point_titles(path, groups, step_unit):
+    # Filled markers may use shared glyphs; unfilled shapes may be inline paths.
+    ns = "http://www.w3.org/2000/svg"
+    ET.register_namespace("", ns)
+    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+    tree = ET.parse(path)
+    svg = tree.getroot()
+    for group_id, (rows, projection) in groups.items():
+        group = svg.find(f".//*[@id='{group_id}']")
+        glyphs = list(group.iter(f"{{{ns}}}use")) or group.findall(f"{{{ns}}}path")
+        if len(glyphs) != len(rows):
+            raise ValueError("unexpected SVG marker layout; point trace unavailable")
+        parents = {child: parent for parent in group.iter() for child in parent}
+        for glyph, row in zip(glyphs, rows):
+            # SVG use-shadow trees vary between viewers. Put <title> on a real group.
+            parent = parents[glyph]
+            xy = (row["vector"][0], -row["vector"][1 if projection == "H" else 2])
+            annotations = [f"{src}: {note}" for src, note in
+                           zip(row["exclusion_sources"], row["exclusion_reasons"])]
+            label = (f"CSV row {row['row']} | {row['step']:g} {step_unit} | {projection} "
+                     f"({xy[0]:.7g}, {xy[1]:.7g}) | {decision(row)}")
+            if annotations:
+                label += " | " + " | ".join(annotations)
+            marker = ET.Element(f"{{{ns}}}g", {"id": f"point-{projection}-r{row['row']}",
+                                               "tabindex": "0", "aria-label": label})
+            ET.SubElement(marker, f"{{{ns}}}title").text = label
+            # Preserve source order where two physical rows project to the same point.
+            parent.insert(list(parent).index(glyph), marker)
+            parent.remove(glyph)
+            marker.append(glyph)
+    tree.write(path, encoding="utf-8", xml_declaration=True)
 
 
 def draw(report, path):
@@ -146,24 +203,49 @@ def draw(report, path):
     divisor = 10.0**max(-308,exponent)
     exponent = max(-308,exponent)
     points, ends = points/divisor, ends/divisor
-    f, ax = plt.subplots(figsize=(7,6), layout="constrained")
+    f, ax = plt.subplots(figsize=(8.4, 6))
+    f.subplots_adjust(left=.12, right=.72, bottom=.12, top=.93)
     ax.axhline(0,color="#a6afb1",lw=0.7)
     ax.axvline(0,color="#a6afb1",lw=0.7)
-    chosen = np.array([r["included"] for r in rows])
-    for col, color, name in [(1,"#267464","Horizontal (N, -E)"),(2,"#774192","Vertical (N, -Down)")]:
-        xy, ep = points[:,0], -points[:,col]
-        ax.plot(xy,ep,color="#a8aeae",lw=1,zorder=1)
-        ax.scatter(xy[~chosen],ep[~chosen],s=24,facecolors="none",edgecolors="#8c9394",marker="s",zorder=2)
-        ax.scatter(xy[chosen],ep[chosen],s=32,facecolors=color if col==1 else "white",
-                   edgecolors=color,label=name,zorder=4)
-        ax.plot(ends[:,0],-ends[:,col],color=color,lw=2,ls="--",zorder=3)
-    ax.plot([],[],marker="s",mfc="none",color="#8c9394",ls="none",label="Outside / excluded")
-    ax.plot([],[],color="#333b3d",ls="--",label="Projected free line")
+    groups = {}
+    for col, projection, color, name in [
+        (1, "H", "#236c61", "Horizontal (N, -E)"), (2, "V", "#733e86", "Vertical (N, -Down)")
+    ]:
+        xy, ep = points[:, 0], -points[:, col]
+        ax.plot(xy, ep, color="#b4bbbb", lw=1, zorder=1)
+        for state, symbol, line_color, fill, legend in [
+            ("outside", "s", "#8c9394", "none", "Outside window"),
+            ("excluded", "x", "#b24b22", "#b24b22", "Excluded in window"),
+            ("fit", "o", color, color if col == 1 else "white", name),
+        ]:
+            indices = [i for i, row in enumerate(rows) if decision(row) == state]
+            if not indices:
+                continue
+            group_id = f"markers-{projection}-{state}"
+            style = {"c": line_color} if symbol == "x" else {"edgecolors": line_color, "facecolors": fill}
+            ax.scatter(xy[indices], ep[indices], marker=symbol, s=38, linewidths=1.3,
+                       gid=group_id, zorder=4 if state != "outside" else 2,
+                       label=legend if col == 1 or state == "fit" else "_nolegend_", **style)
+            groups[group_id] = ([rows[i] for i in indices], projection)
+        ax.plot(ends[:, 0], -ends[:, col], color=color, lw=2, ls="--", zorder=3)
+    ax.plot([], [], color="#333b3d", ls="--", label="Projected free line")
+    # Mark selected endpoints and up to three residual in-window exclusions on paper.
+    included = [i for i, r in enumerate(rows) if r["included"]]
+    omitted = [i for i, r in enumerate(rows) if decision(r) == "excluded"]
+    anchors = [included[0], included[-1], *omitted[:3]]
+    for ix, (dx, dy) in zip(anchors, [(10, 13), (-10, -15), (-10, 17), (10,-17), (14,5)]):
+        row = rows[ix]
+        ax.annotate(f"r{row['row']}  {row['step']:g} {report['step_unit']}",
+                    (points[ix, 0], -points[ix, 1]), xytext=(dx, dy), textcoords="offset points",
+                    ha="left" if dx > 0 else "right", va="center", fontsize=7,
+                    color="#9a431f" if ix in omitted else "#234f47",
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": .86, "pad": 1},
+                    arrowprops={"arrowstyle": "-", "color": "#6f827e", "lw": .6}, zorder=6)
     ax.set_aspect("equal",adjustable="box")
     ax.set_xlabel(f"North (specimen X), ×10^{exponent} source units")
     ax.set_ylabel(f"West / Up, ×10^{exponent} source units")
     ax.set_title(f"{report['specimen']}  |  {report['fit']['first']:g}–{report['fit']['last']:g} {report['step_unit']}",loc="left")
-    ax.legend(fontsize=8,loc="best")
+    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.01, 1), frameon=False)
     for side in ("right","top"):
         ax.spines[side].set_visible(False)
     # Use a common span even when both projections fall on the same axis.
@@ -178,6 +260,7 @@ def draw(report, path):
     ax.set_ylim(y_center - half_span, y_center + half_span)
     f.savefig(path, metadata={"Date":None})
     plt.close(f)
+    add_point_titles(path, groups, report["step_unit"])
 
 
 def main():
@@ -209,12 +292,14 @@ def main():
             bundle=Path(temp)/"report"
             bundle.mkdir()
             (bundle/"fit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+            write_point_table(report, bundle/"points.csv")
             draw(report,bundle/"zijderveld.svg")
             bundle.rename(args.out)
         f=report["fit"]
         print(f"{args.specimen} | {f['n']} rows | D={f['dec_deg']} I={f['inc_deg']:.4f} MAD={f['mad_deg']:.4f} DANG={f['dang_deg']}")
         print(args.out/"fit.json")
         print(args.out/"zijderveld.svg")
+        print(args.out/"points.csv")
     except (ValueError, OSError, UnicodeError, csv.Error, np.linalg.LinAlgError) as err:
         parser.exit(2,f"demag: {err}\n")
 
