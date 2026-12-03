@@ -1,0 +1,112 @@
+{
+  "graph": {
+    "arguments": [
+      "a",
+      "b",
+      "c"
+    ],
+    "attacks": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "a"
+      ]
+    ]
+  },
+  "grounded_rounds": [
+    {
+      "from": [],
+      "to": [],
+      "added": [],
+      "fixed": true
+    }
+  ],
+  "semantics": {
+    "grounded": {
+      "extension_count": 1,
+      "extensions": [
+        []
+      ],
+      "query": {
+        "argument": "a",
+        "status": "none",
+        "credulous": false,
+        "skeptical": false,
+        "forall_logical": false,
+        "positive_count": 0,
+        "negative_count": 1,
+        "positive": [],
+        "negative": [
+          {
+            "extension": [],
+            "label": "undec",
+            "attacks_from_extension": [],
+            "defence_obligations": [
+              {
+                "attack": [
+                  "c",
+                  "a"
+                ],
+                "counterattacks": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "preferred": {
+      "extension_count": 1,
+      "extensions": [
+        []
+      ],
+      "query": {
+        "argument": "a",
+        "status": "none",
+        "credulous": false,
+        "skeptical": false,
+        "forall_logical": false,
+        "positive_count": 0,
+        "negative_count": 1,
+        "positive": [],
+        "negative": [
+          {
+            "extension": [],
+            "label": "undec",
+            "attacks_from_extension": [],
+            "defence_obligations": [
+              {
+                "attack": [
+                  "c",
+                  "a"
+                ],
+                "counterattacks": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "stable": {
+      "extension_count": 0,
+      "extensions": [],
+      "query": {
+        "argument": "a",
+        "status": "no_extensions",
+        "credulous": false,
+        "skeptical": null,
+        "forall_logical": true,
+        "positive_count": 0,
+        "negative_count": 0,
+        "positive": [],
+        "negative": []
+      }
+    }
+  }
+}

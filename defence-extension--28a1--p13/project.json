@@ -1,0 +1,29 @@
+{
+  "name": "defence-extension",
+  "slug": "defence-extension",
+  "title": "谁有资格留下 · 有向论证图的三种外延",
+  "category": "G",
+  "core_mechanism": "在有限攻击图上求防御算子最小不动点、极大可容许集和覆盖全部外部论点的稳定集。逐查询列举支持与反驳见证，并输出实际攻击与防御边；对单边改动比较三种语义。",
+  "owner": "/root/p13",
+  "project_id": "20261203-28a1b902efaa-P13",
+  "slot": "P13",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "defence-extension--28a1--p13",
+  "keywords": [
+    "Dung",
+    "abstract argumentation framework",
+    "stable extension",
+    "preferred extension",
+    "grounded extension",
+    "argument defense",
+    "credulous acceptance",
+    "skeptical acceptance",
+    "argumentation semantics",
+    "clause kiln"
+  ],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨天质疑",
+  "demo": "evidence/v1-demo.txt",
+  "review": "REVIEW.md"
+}
