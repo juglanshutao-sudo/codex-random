@@ -11,3 +11,14 @@
 | P05 | /root/p05 | 5e4c7e30a668 | python verify.py |
 
 P01—P04 的第一轮独立评审按同一冻结基线 5552713b2b21 分配给 /root/literature、/root/method、/root/replicate，分别负责问题与文献、方法与实现、复现与反例。完成及修复状态以实际回执为准。P05 公共单张真实底片与受控三帧验证的证据边界分列在项目说明中。
+
+P06 原咖啡烘焙声明在独立复核后释放。新声明为纸张试条，事件 1870，登记提交 8d1b0189808ff611d8c3513a3f074df1495be1c1，原事件与设计均可追溯。当前完整的六个备选保存在 candidates.json。P07 完整处理 CAMRAS 396680×256 观测；可离线复算制品随工作分支保存。P09 三幕短片已输出 36 秒、360 帧视频，并经桌面/窄屏回放、导出及真实盲审。P13 深图独立小步长积分检验已复现。
+
+|追加检查点|源码版本|适用入口|
+|---|---|---|
+|P02 V2/V3 返修|c3df2184bbc1|python validate_analysis.py；长链数据与区间另见项目说明|
+|P07 V1|d04d3d3899ac|python -B demo.py --out run-excerpt|
+|P09 V1|7cc2be9dfa90|index.html；evidence/last-ferry.mp4|
+|P13 V1|137e4cb96493|python -B verify.py|
+
+科研 12 份初审已经完成并保存。继续时按 reviews 中的具体复现与验收条件逐项处理；V1 的研究结论及实用程序尚需完成各自闭环。
