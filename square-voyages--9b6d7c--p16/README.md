@@ -4,6 +4,18 @@
 
 ![三格斜航，首段从方格 1 的内部驶出右边](evidence/desktop.png)
 
+## 先穿哪条边？
+
+直接用浏览器打开[六例离线对照](static/order-study.html)。探查同一张三格曲面、同一起始格和同一方向上，为什么仅仅互换 x、y 就会改变等待时间。选起点，再切换速度；下方图、逐段日志与证书都跟随所选行。可把任一例的证书下载后在自由设定界面继续探索。
+
+| 从方格 2 出发 | 穿边顺序 | 同位方格序列 | 速度 (1,1) | 速度 (2,2) |
+|---|---|---|---|---|
+| (1/2,1/3) | R → U | 2 → 1 → 2 | 首返 2 | 首返 1 |
+| (1/2,1/2) | 两边同时到达 | 首触 NE，顶点类 V1 | 首触 1/2 | 首触 1/4 |
+| (1/3,1/2) | U → R | 2 → 2 | 首返 1 | 首返 1/2 |
+
+前后两条边的作用次序决定基回合末的方格。对照曲面取 h=[1,3,2]、v=[2,3,1]。从方格 2 先 R 再 U，穿边经过 2→3→1；先 U 再 R，经过 2→3→2。第二种顺序一回合就返回。换成双倍速度只缩短每个回合的参数时间，箭头所经方格可逐段检查。两个闭返回合置换互为共轭，循环长度的总分布相同；固定标签 2 所属的循环可以不同。[六份完整证书](evidence/order-study.json) · [桌面图](evidence/study-desktop.png) · [小屏图](evidence/study-mobile.png)
+
 ## 动手航行
 
 要求 Python 3.10 或更高版本，运行时仅用标准库。进入本项目目录，执行：
@@ -80,4 +92,25 @@ cmp evidence/experiment.csv /tmp/square-voyages-experiment.csv
 ## 轮次
 
 - **V0**．建立独立精确步进器，验证六个端到端算例并保存逐事件结果。[六个原始日志](evidence/v0.json)
-- **V1**．建立单回合穿边、方格置换、角等价类与逐分量拓扑双算；加入三格航线浏览器、证书重开、实验表与边界测试。实验覆盖上述确定性样本；界面接受的最大输入另有压力算例。两张实际截图由作者打开检查，首次小屏观察发现事件栏右侧需要横滑，调整了末列换行、轴字号和逐段按钮高度后重截。独立评审待执行。[立项和设计方向](DESIGN.md)
+- **V1**．建立单回合穿边、方格置换、角等价类与逐分量拓扑双算；加入三格航线浏览器、证书重开、实验表与边界测试。实验覆盖上述确定性样本；界面接受的最大输入另有压力算例。两张实际截图由作者打开检查，首次小屏观察发现事件栏右侧需要横滑，调整了末列换行、轴字号和逐段按钮高度后重截。首轮独立发现见 [评审记录](reviews/)。[立项和设计方向](DESIGN.md)
+
+- **V2**．复现首轮方法评审的故障注入，V1 会输出 450 条顶层时间为零、局部起点和目的格错误的记录。新校验器从输入重新积分，逐段核对 t₀、t₁、原格、出发与到达坐标、向量位移、事件、贴合后的目的格，并核对顶层时间、类型和终点。原故障在第一个数据行生成前被拒绝；14 种单字段破坏分别检验。450 行真实结果与 V1 逐字节一致。图中补上目的格入口，结果栏直接给出最终格和位置。390×844 视口选择日志第二行时，修改前作者复现图底 −219px，修改后为 +472px，图与段号均可见。[证书复核](tests/certificate.py) · [故障注入](tests/test_certificate.py) · [浏览器原始记录](evidence/v2-browser.txt)
+- **V3**．原页面允许手工改七个字段，新增控制变量的 3×2 实验，把边词、同位格序列和倍速时刻并列。选一行即可检查先后两次穿边的精确时刻、回合末格、完整日志、角点和拓扑。六例由生产求解器生成，逐份与局部步进器及手算的两组置换核对。借鉴 surface-dynamics 的置换、sage-flatsurf 的逐段查询及 Zorich 的顶点循环，在同一证书中检查这三层的对应。三个起点使用同一曲面，不能由这一组例子估计一般曲面的周期分布。
+
+### 分轮复验
+
+以下命令从项目目录执行。第一组验证 V2 的数据生成，第二组验证 V3 的六个算例、原始证书及自包含展品。
+
+```sh
+python3 -B tests/test_certificate.py
+python3 -B tests/experiment.py > /tmp/square-voyages-v2.csv
+cmp /tmp/square-voyages-v2.csv evidence/experiment.csv
+
+python3 -B tests/test_study.py
+python3 -B study.py > /tmp/square-voyages-six.json
+cmp /tmp/square-voyages-six.json evidence/order-study.json
+python3 -B study.py --html > /tmp/square-voyages-order.html
+cmp /tmp/square-voyages-order.html static/order-study.html
+```
+
+启动自由设定服务后，小屏回看可用 `python3 -B reviews/systems_browser.py http://127.0.0.1:7416` 独立重走。V3 交互可用 `python3 -B tests/study_browser.py http://127.0.0.1:7416 /tmp/square-voyages-study-shots` 复跑。桌面端从常规入口点击进入对照，移动端断网后将独立 HTML 文件内容载入 Chromium，六种状态、逐段回看、实际下载、横向溢出和外部请求数均已核对。当前托管 Chromium 限制直接导航到 file://，离线文件按字节载入的路径与本地双击打开有此差异。[浏览器验证输出](evidence/v3-browser.txt)

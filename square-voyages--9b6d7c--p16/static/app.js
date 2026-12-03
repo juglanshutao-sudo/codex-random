@@ -151,4 +151,4 @@ $('upload').addEventListener('change',async()=>{
   } catch(err) { $('error').textContent='无法打开文件。'+err.message; }
   $('upload').value='';
 });
-launch(original);
+if (!document.getElementById('study-data')) launch(original);
