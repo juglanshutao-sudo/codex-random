@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import posixpath
 import re
+import unicodedata
 from urllib.parse import quote, unquote, urlsplit
 
 
@@ -54,8 +55,13 @@ def resolve(raw, source, origin, catalog):
     except ValueError as error:
         raise FolioError("malformed URL") from error
     if parts.scheme in {"http", "https", "gopher", "mailto"}:
-        if parts.scheme != "mailto" and not parts.hostname:
-            raise FolioError("external URL has no host")
+        if parts.scheme != "mailto":
+            if not parts.hostname:
+                raise FolioError("external URL has no host")
+            try:
+                port = parts.port   # urllib validates port digits and range on access.
+            except ValueError as error:
+                raise FolioError("invalid external URL port") from error
         return raw
     if parts.scheme and parts.scheme != "gemini":
         raise FolioError(f"unsupported URL scheme {parts.scheme!r}")
@@ -82,6 +88,8 @@ def resolve(raw, source, origin, catalog):
         raise FolioError(f"chapter {path!r} is absent from the manifest")
     dest = catalog[path]
     fragment = _decode(parts.fragment)
+    if fragment and fragment not in dest.anchors:
+        fragment = unicodedata.normalize("NFC", fragment.casefold())
     if fragment and fragment not in dest.anchors:
         raise FolioError(f"heading #{fragment} does not exist in {path!r}")
     return dest.output + ("#" + quote(fragment, safe="-._~") if fragment else "")

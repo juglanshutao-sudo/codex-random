@@ -210,8 +210,15 @@ def read_utf8(path, label):
 
 def manifest_info(path):
     name = path.name
+    def unique_fields(pairs):
+        result = {}
+        for field, value in pairs:
+            if field in result:
+                raise FolioError(f"{name}: duplicate manifest field {field!r}")
+            result[field] = value
+        return result
     try:
-        obj = json.loads(read_utf8(path, name))
+        obj = json.loads(read_utf8(path, name), object_pairs_hook=unique_fields)
     except json.JSONDecodeError as error:
         raise FolioError(f"{name}:{error.lineno}: {error.msg}") from error
     if not isinstance(obj, dict):
