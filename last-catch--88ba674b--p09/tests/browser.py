@@ -77,6 +77,15 @@ def run(make_movie=False):
             x=full(p,i,arms,drops,restore=i==1);assert x['phase']==('curtain' if i==4 else 'won')
             if i<4:press(p,'mainAction')
         shot(p,'curtain');p.reload();assert '谢幕' in p.locator('#instruction').inner_text()
+        p.locator('#archive').click();exported={}
+        for label in ['导出最近一场','导出四幕']:
+            with p.expect_download() as d:
+                p.get_by_role('button',name=label,exact=True).click()
+            with open(d.value.path(),encoding='utf-8') as f: exported[label]=json.load(f)['records']
+        assert len(exported['导出最近一场'])==1 and len(exported['导出四幕'])==4
+        assert exported['导出最近一场'][0]==exported['导出四幕'][-1]
+        logs.append({'curtain_exports':{'last_act':exported['导出最近一场'][0]['act']+1,'programme':[r['act']+1 for r in exported['导出四幕']]}})
+        shot(p,'exports');p.keyboard.press('Escape')
         press(p,'mainAction')
         while p.locator('#forward').count():advance(p,1)
         assert p.locator('#mainAction').inner_text()=='返回舞台'
@@ -101,6 +110,10 @@ def run(make_movie=False):
                 logs.append({'movie_frames':frame})
         m=context(True);shot(m,'mobile')
         out=full(m,1,[5],[3],True);assert out['phase']=='miss'
+        expect(m.locator('#coaching')).to_contain_text('从第 6 拍提前到第 5 拍')
+        expect(m.locator('#actions button').first).to_have_text('只重排接手')
+        ruler=m.locator('#ruler').bounding_box();rail=m.locator('.trackRail').first.bounding_box()
+        assert abs(ruler['x']-rail['x'])<=1 and abs(ruler['width']-rail['width'])<=1
         shot(m,'miss')
         # Repeat only the flyer. Checkpoint is the beat before the failed release.
         for i in range(2):
@@ -116,6 +129,21 @@ def run(make_movie=False):
         while state(m)['phase']=='fly':advance(m,1,True)
         x=state(m);assert x['phase']=='won' and x['drops']==old
         logs.append({'touch_repaired_catcher':x['history'][-1],'preserved_flyer':old})
+        expect(m.locator('#tracks .compare')).to_contain_text('放手 仍为 4')
+        expect(m.locator('#tracks .compare')).to_contain_text('6–7 → 5–6.63')
+        press(m,'playback',True)
+        assert m.locator('.trackRail .catcher').count()==2 and m.locator('.trackRail .flyer').count()==2
+        seek=m.locator('#seek');box=seek.bounding_box()
+        m.touchscreen.tap(box['x']+box['width']*.75,box['y']+box['height']/2)
+        expect(m.locator('#phase')).to_have_text('暂停');assert 0<int(seek.input_value())<int(seek.get_attribute('max'))
+        moved=int(seek.input_value());shot(m,'replay-compare')
+        seek.press('End');expect(m.locator('#instruction')).to_have_text('回放完成')
+        seek.press('Home');expect(m.locator('#instruction')).to_have_text('重播两条动作轨')
+        assert int(seek.input_value())==0
+        press(m,'mainAction',True)
+        while m.locator('#forward').count():advance(m,1,True)
+        press(m,'mainAction',True);assert state(m)['phase']=='won' and state(m)['falls']==1
+        logs.append({'mobile_replay_seek':moved,'same_act_comparison':'catcher 6 to 5; flyer stayed on 4','campaign_preserved':True})
         m.locator('#archive').tap()
         m.locator('#tapeFile').set_input_files({'name':'wrong.json','mimeType':'application/json','buffer':b'{}'})
         expect(m.locator('#dialogbody [role=status]')).to_contain_text('无法回放')
@@ -129,6 +157,18 @@ def run(make_movie=False):
         assert m.locator('#mainAction').inner_text()=='返回舞台'
         press(m,'mainAction',True);assert state(m)['phase']=='won'
         logs.append({'portable_records':'download verified; invalid JSON schema rejected; four-act fixture replayed'})
+        other=context(True);out=full(other,1,[4],[4],True)
+        assert out['phase']=='miss'
+        expect(other.locator('#coaching')).to_contain_text('把放手从第 5 拍提前到第 4 拍')
+        expect(other.locator('#actions button').first).to_have_text('只重试飞人')
+        press(other,'mainAction',True);advance(other,1,True);press(other,'mainAction',True)
+        while state(other)['phase']=='fly':advance(other,1,True)
+        fixed=state(other);assert fixed['phase']=='won' and fixed['windows']==out['windows']
+        logs.append({'touch_repaired_flyer':fixed['history'][-1],'preserved_catcher':out['windows']})
+        absent=context(True);out=full(absent,1,[],[],True)
+        expect(absent.locator('#coaching')).to_contain_text('两角这样配合')
+        press(absent,'both',True);assert state(absent)['phase']=='record' and state(absent)['falls']==1
+        logs.append({'both_inputs_missing':'two-role retake opened with one fall retained'})
         live=context();choose(live,'现场 ×1');live.clock.install();press(live,'mainAction')
         live.clock.run_for(2000);press(live,'mainAction');press(live,'seal');press(live,'mainAction')
         live.clock.run_for(1500);press(live,'mainAction');live.clock.run_for(350);shot(live,'flight')

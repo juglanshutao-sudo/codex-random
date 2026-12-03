@@ -92,6 +92,17 @@
       }
     },
     {
+      "curtain_exports": {
+        "last_act": 4,
+        "programme": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
       "movie_frames": 214
     },
     {
@@ -160,7 +171,73 @@
       ]
     },
     {
+      "mobile_replay_seek": 186,
+      "same_act_comparison": "catcher 6 to 5; flyer stayed on 4",
+      "campaign_preserved": true
+    },
+    {
       "portable_records": "download verified; invalid JSON schema rejected; four-act fixture replayed"
+    },
+    {
+      "device": "touch",
+      "act": 1,
+      "phase": "miss",
+      "falls": 1,
+      "run": {
+        "act": 0,
+        "windows": [
+          [
+            240,
+            338
+          ]
+        ],
+        "drops": [
+          240
+        ],
+        "status": "miss",
+        "end": 360,
+        "reason": "手腕未会合"
+      }
+    },
+    {
+      "touch_repaired_flyer": {
+        "act": 0,
+        "windows": [
+          [
+            240,
+            338
+          ]
+        ],
+        "drops": [
+          180
+        ],
+        "status": "won",
+        "end": 241,
+        "reason": ""
+      },
+      "preserved_catcher": [
+        [
+          240,
+          338
+        ]
+      ]
+    },
+    {
+      "device": "touch",
+      "act": 1,
+      "phase": "miss",
+      "falls": 1,
+      "run": {
+        "act": 0,
+        "windows": [],
+        "drops": [],
+        "status": "miss",
+        "end": 360,
+        "reason": "没有放手"
+      }
+    },
+    {
+      "both_inputs_missing": "two-role retake opened with one fall retained"
     },
     {
       "realtime": {
