@@ -5,6 +5,7 @@ import http.server
 import json
 import shutil
 import threading
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -14,7 +15,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output', type=Path, default=ROOT/'evidence/v1')
+    parser.add_argument('--output', type=Path, default=Path(tempfile.gettempdir())/'absent-bass-player')
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=ROOT.parent))
@@ -48,7 +49,7 @@ def main():
         page.reload();page.locator('#replay').click();page.wait_for_function('playing')
         assert page.evaluate('cues')==saved['cues']
         seek(17.9);page.wait_for_function('playing');assert page.locator('#reed').get_attribute('aria-pressed')=='false'
-        page.locator('#ref').click();page.wait_for_timeout(150);ref=level();assert ref>.02 and not page.evaluate('playing')
+        page.locator('#skip').click();page.locator('#ref').click();page.wait_for_timeout(150);ref=level();assert ref>.02 and not page.evaluate('playing')
         page.locator('nav button').nth(1).click();seek(1.7);run();assert level()>.005
         page.locator('nav button').nth(2).click();seek(4);run();assert level()>.005
         seek(27.6);page.wait_for_function('playing');page.wait_for_function('!playing')

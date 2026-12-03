@@ -6,6 +6,11 @@ const key = 'absent-bass.performance.v1';
 let score = [], chapter = 0, position = 0, playing = false, origin = 0;
 let context, sources = [], gains = [], reference, request = 0;
 let cues = [{t:0,mask:3}];
+const drafts = new Map();
+let activeChapter = false, previewFrom = null, loading = false;
+function remember(){
+  if(activeChapter && previewFrom===null) drafts.set(chapter,{position:stamp(),cues});
+}
 const decoded = new Map();
 const track = () => score[chapter];
 const clock = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2,'0');
@@ -16,10 +21,10 @@ function offReference(){
   if(reference){reference.onended=null;try{reference.stop()}catch{}reference=null;}
 }
 function halt(){
-  position = stamp(); playing = false; request++;
+  position = stamp(); playing = false; loading = false; request++;
   for(const source of sources){source.stop();source.disconnect();}
   for(const gain of gains) gain.disconnect();
-  sources=[]; gains=[]; offReference();
+  sources=[]; gains=[]; offReference(); stopPhrase();
   if(score.length) update();
 }
 function audioContext(){
@@ -53,7 +58,7 @@ async function start(){
   halt();
   if(position>=track().seconds-.005) position=0;
   const job=request, m=track();
-  $('play').textContent='载入声轨…';
+  loading=true; update();
   try{
     await audioContext().resume();
     const pair=await buffers(m);
@@ -66,7 +71,7 @@ async function start(){
       src.connect(gain);gain.connect(context.destination);src.start(onset,position);
       gains.push(gain);sources.push(src);
     }
-    playing=true; schedule();report('正在演奏第 '+roman[chapter]+' 乐章。'); update();
+    loading=false; playing=true; schedule();report((previewFrom===null?'正在演奏第 ':'正在回听存档：第 ')+roman[chapter]+' 乐章。'); update();
   }catch{if(job===request){halt();report('声轨未能读取。请重试播放，或使用页首的全曲下载。');}}
 }
 function mix(v){
@@ -78,14 +83,24 @@ function mix(v){
   update();
   report(mask===0?'两个声部均已移走。时间轴仍可继续。':'声部组合已写入本乐章的演出。');
 }
-function choose(n){
-  halt();chapter=n;position=0;cues=[{t:0,mask:3}];
+function showChapter(n,state){
+  chapter=n;position=state.position;cues=state.cues;activeChapter=true;
   const m=track();
   document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-current',String(i===n)));
   $('movementCount').textContent='第 '+roman[n]+' 乐章  /  '+m.zh;
   $('cueName').textContent=m.title;$('program').textContent=m.description;
-  $('end').textContent=clock(m.seconds);$('seek').max=m.seconds;
-  report('已翻至第 '+roman[n]+' 乐章。');update();
+  $('end').textContent=clock(m.seconds);$('seek').max=m.seconds;showJournal();update();
+}
+function choose(n){
+  if(activeChapter && n===chapter && previewFrom===null) return;
+  halt();remember();previewFrom=null;
+  showChapter(n,drafts.get(n) || {position:0,cues:[{t:0,mask:3}]});
+  report(drafts.has(n)?'已回到第 '+roman[n]+' 乐章上次编辑的位置。':'已翻至第 '+roman[n]+' 乐章。');
+}
+function leavePreview(){
+  if(previewFrom===null)return;
+  const n=previewFrom;halt();previewFrom=null;
+  showChapter(n,drafts.get(n));report('已返回第 '+roman[n]+' 乐章的排练。');
 }
 function saved(){
   try{
@@ -140,14 +155,17 @@ let previousPaint='';
 function update(){
   if(!score.length)return;
   const t=stamp(),mask=stateAt(t),note=noteAt(t);
-  $('play').textContent=playing?'Ⅱ 暂停':(position>=track().seconds?'↺ 重新演奏':'▶ 播放');
+  const preview=previewFrom!==null;
+  for(const button of ['felt','reed','save','reset']) $(button).disabled=preview;
+  $('back').hidden=!preview;
+  $('play').textContent=loading?'取消载入':playing?'Ⅱ 暂停':(position>=track().seconds?'↺ 重新演奏':'▶ 播放');
   $('elapsed').textContent=clock(t);$('seek').value=t;
-  $('noteLabel').textContent=note?.hz?'推定 '+note.name+' · '+note.hz.toFixed(1)+' Hz':'休止';
+  $('noteLabel').textContent=!journal[chapter].revealed?'':note?.hz?'推定 '+note.name+' · '+note.hz.toFixed(1)+' Hz':'休止';
   [$('felt'),$('reed')].forEach((b,v)=>{
     const on=!!(mask&(1<<v));b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'●':'○';
   });
   const id=[chapter,Math.round(t*28),mask,$('roll').clientWidth,devicePixelRatio].join('/');
-  if(previousPaint!==id){draw(t,mask);previousPaint=id;}
+  if(journal[chapter].revealed && previousPaint!==id){draw(t,mask);previousPaint=id;}
 }
 function tick(){
   if(playing && stamp()>=track().seconds){halt();report('第 '+roman[chapter]+' 乐章结束。可重放或选择其他乐章。');}
@@ -162,16 +180,24 @@ async function init(){
       const b=document.createElement('button'),num=document.createElement('b'),label=document.createElement('span');
       num.textContent=roman[i];label.textContent=m.zh;b.append(num,label);b.onclick=()=>choose(i);$('movements').append(b);
     }
-    choose(0);$('play').disabled=false;$('replay').disabled=!saved();
-    $('play').onclick=()=>{if(playing){halt();report('演奏暂停。');}else start();};
+    initJournal();choose(0);$('play').disabled=false;$('replay').disabled=!saved();
+    $('play').onclick=()=>{if(playing || loading){halt();report('演奏暂停。');}else start();};
     // The input value changes before halt() refreshes the controls.
     $('seek').oninput=e=>{const dest=e.target.valueAsNumber,was=playing;halt();position=dest;update();if(was)start();};
     $('felt').onclick=()=>mix(0);$('reed').onclick=()=>mix(1);$('ref').onclick=solo;
     $('save').onclick=()=>{
+      const old=saved();
+      if(old && !window.confirm('覆盖第 '+roman[old.chapter]+' 乐章的设备存档？')){report('已保留原存档。');return;}
       try{localStorage.setItem(key,JSON.stringify({v:1,chapter,cues}));$('replay').disabled=false;report('已保存第 '+roman[chapter]+' 乐章的 '+cues.length+' 个声部状态。');}
       catch{report('设备存储不可用，这次演奏仍可继续。');}
     };
-    $('replay').onclick=()=>{const x=saved();if(!x){$('replay').disabled=true;report('存档无法读取。');return;}choose(x.chapter);cues=x.cues;update();start();};
+    $('replay').onclick=()=>{const x=saved();if(!x){$('replay').disabled=true;report('存档无法读取。');return;}halt();if(previewFrom===null){remember();previewFrom=chapter;}
+      showChapter(x.chapter,{position:0,cues:x.cues});start();};
+    $('back').onclick=leavePreview;
+    $('reset').onclick=()=>{
+      if(!window.confirm('清除本章本次排练的声部切换并回到开头？设备存档会保留。'))return;
+      halt();showChapter(chapter,{position:0,cues:[{t:0,mask:3}]});remember();report('已重置本章排练。');
+    };
     window.addEventListener('resize',update);requestAnimationFrame(tick);
   }catch{report('乐谱未能读取。请通过本地网页服务器打开此页，或下载页首的全曲。');}
 }
