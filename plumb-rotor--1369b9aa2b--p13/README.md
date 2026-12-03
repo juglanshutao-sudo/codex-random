@@ -41,4 +41,4 @@ python -B test_rotor.py
 - Markley 的两向量研究使用已知参考方向和观测方向确定姿态，并讨论双观测的几何条件。原型用两根接近平行的标线定量检验绕轴扭转灵敏度。本文例子使用桌面台架和合成读数。[Fast Quaternion Attitude Estimation From Two Vector Measurements](https://ntrs.nasa.gov/api/citations/20010068636/downloads/20010068636.pdf)
 - Markley 的矩阵法论文描述最优矩阵解和四元数法的联系。主程序用对称特征分解，测试另以带行列式校正的矩阵 SVD 为参照。程序只支持有限且严格为正的观测权重。[Attitude Determination Using Vector Observations](https://www.malcolmdshuster.com/FC_Markley_1993_J_FOAM_JAS_MDSscan.pdf)
 
-本目录程序、台架数据和文字在本批次原创；参考论文、其图表及外部软件遵循各自许可。依赖 NumPy 使用 BSD-3-Clause。
+本目录的原创程序、文档和台架样例由权利人保留全部依法享有的权利。参考论文、其图表及外部软件遵循各自许可。依赖 NumPy 使用 BSD-3-Clause。

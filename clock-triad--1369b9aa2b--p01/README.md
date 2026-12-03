@@ -47,4 +47,4 @@ V4 逐试次用 (帽−基线)×(帽+基线−2×真值) 计算配对差。CSV �
 - Tavella 与 Premoli 讨论相关频标、负估计及协方差矩阵非唯一性。本实验用显式共同驱动控制协方差，真值仅用于评分；从差分推断任意完整协方差矩阵超出可识别范围。[NASA NTRS 原文](https://ntrs.nasa.gov/citations/19920024130)
 - AllanTools 的 three_cornered_hat_phase 文档列出三对观测、独立假设和按钟反演公式。这里保留带符号的方差，读数来自模拟，未对接其实测相位文件。[AllanTools 函数说明](https://allantools.readthedocs.io/en/latest/functions.html#allantools.three_cornered_hat_phase)
 
-所有代码、配置与算例为本项目原创。实验记录由上述命令生成，未包含第三方数据或软件；遵循仓库适用许可。迭代与回归记录见 [实验记录](ITERATIONS.md)。
+本项目的代码、文档、配置与算例均为原创，实验记录由上述命令生成。本目录未授予这些原创内容开源许可，权利由相应权利人依法保留。上述文献和软件文档仅以链接引用，各来源的原有权利及使用条款继续适用。迭代与回归记录见 [实验记录](ITERATIONS.md)。

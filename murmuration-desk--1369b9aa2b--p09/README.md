@@ -46,4 +46,10 @@ node tests/debrief.cjs
 python tests/browser.py
 ```
 
-[模型实测](evidence/v1-tests.txt) · [V3 浏览器测试](evidence/v3-browser.txt) · [逐关复盘原始结果](evidence/v3-debrief.txt) · [阶段记录](iterations.md)。源代码、关卡、文字和程序绘制的画面均为本项目原创，无外部运行时资源。授权沿用仓库既有约定。项目号 20261202-1369b9aa2b-P09，负责人 /root/p09。
+[模型实测](evidence/v1-tests.txt) · [V3 浏览器测试](evidence/v3-browser.txt) · [逐关复盘原始结果](evidence/v3-debrief.txt) · [阶段记录](iterations.md)。
+
+## 权利与来源
+
+本项目原创的源代码、关卡、文字与程序绘制的画面均保留所有权利。上表链接的论文、游戏及自然史资料仅供查阅，相关作品的权利归各自权利人。游戏离线运行所用的画面由本项目代码生成。
+
+项目号 20261202-1369b9aa2b-P09，负责人 /root/p09。
