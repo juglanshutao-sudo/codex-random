@@ -41,6 +41,25 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
     print(f'Independent move values and captures match all 128 endgame subsets / {checked} legal edges.')
     rem0=frozenset(range(7))
     assert [value(rem0,i) for i in range(2)]==[-2,2]
+    page.locator('#compare').tap()
+    for i,name in enumerate(labels):
+        page.get_by_role('combobox',name='Line A first edge').select_option(label=name)
+        future=(6+value(rem0,i))//2
+        expected=f'Final  {2+future} – {6-future}'
+        assert page.locator('.projection').first.text_content()==expected
+    page.get_by_role('combobox',name='Line A first edge').select_option(label=labels[1])
+    for k in range(7):
+        page.locator('#study-next').tap()
+        assert page.locator('#study-step').inner_text()==f'Move {k+1} / 7'
+        if k==1: assert 'Scored 2' in page.locator('.step-caption').first.inner_text()
+    assert page.locator('#study-next').is_disabled()
+    assert page.locator('.miniature').first.get_attribute('aria-label').endswith('Moss 6, Clay 2')
+    assert page.locator('.miniature').last.get_attribute('aria-label').endswith('Moss 4, Clay 4')
+    for _ in range(7):page.locator('#study-back').tap()
+    assert page.locator('#study-back').is_disabled()
+    page.locator('#close').tap()
+    assert page.locator('#step').inner_text()=='0 / 0' and page.locator('#s0').inner_text()=='02'
+    print('Seven first-edge projections match the coordinate oracle; 7 forward/back steps preserve the live match.')
     for branch,first in enumerate((0,1)):
         if branch:
             for _ in range(7): page.locator('#prev').tap()
