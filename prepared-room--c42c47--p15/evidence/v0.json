@@ -1,0 +1,25 @@
+[
+  {
+    "cut": "after decision append",
+    "a_at_cut": [
+      "PREPARED"
+    ],
+    "coordinator_at_cut": [
+      "BEGIN",
+      "COMMIT"
+    ],
+    "recovered_vote_cache": [],
+    "a_after_recovery": "COMMIT"
+  },
+  {
+    "cut": "before decision append",
+    "a_at_cut": [
+      "PREPARED"
+    ],
+    "coordinator_at_cut": [
+      "BEGIN"
+    ],
+    "recovered_vote_cache": [],
+    "a_after_recovery": "ABORT"
+  }
+]
