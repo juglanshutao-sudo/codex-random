@@ -1,0 +1,165 @@
+"""Stdlib verification, with optional independent SciPy check for every candidate."""
+import argparse
+import csv
+import json
+import math
+import subprocess
+import sys
+import tempfile
+from dataclasses import replace
+from fractions import Fraction as F
+from itertools import product
+from math import comb
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from experiment import grid, run
+from model import Scenario, solve
+
+ROOT = Path(__file__).resolve().parent
+
+
+def near(x,y,atol=3e-11):
+    assert math.isclose(float(x),float(y),abs_tol=atol,rel_tol=2e-10), (x,y)
+
+
+def exact(sizes,p,rho):
+    """Exact rising-factorial masses plus enumeration over group totals."""
+    def rising(x,n):
+        return math.prod(x+i for i in range(n))
+    def mass(n,k):
+        if rho == 0:
+            return comb(n,k)*p**k*(1-p)**(n-k)
+        if rho == 1:
+            return (1-p if k==0 else 0)+(p if k==n else 0)
+        a,b = p*(1-rho)/rho,(1-p)*(1-rho)/rho
+        return comb(n,k)*rising(a,k)*rising(b,n-k)/rising(a+b,n)
+    blocks = [[mass(n,k) for k in range(n+1)] for n in sizes]
+    out = [F(0)]*(sum(sizes)+1)
+    for counts in product(*(range(n+1) for n in sizes)):
+        out[sum(counts)] += math.prod(g[k] for g,k in zip(blocks,counts))
+    return out
+
+
+def check_edges():
+    for p,rho in product([F(0),F(2,3),F(1)],[F(0),F(1,4),F(1)]):
+        s = Scenario(capacity=4,low=0,high=8,p=float(p),rho=float(rho),groups=(3,1,4))
+        for row in solve(s)["rows"]:
+            n = row["bookings"]
+            sizes = ([min(n,3)] if n else [])+([1] if n>3 else [])+([n-4] if n>4 else [])
+            assert row["sizes"] == sizes
+            expected = exact(sizes,p,rho)
+            for x,y in zip(row["pmf"],expected,strict=True):
+                near(x,y)
+            near(row["loss"],sum(m*(max(4-k,0)+5*max(k-4,0)) for k,m in enumerate(expected)))
+    base = Scenario(capacity=2,low=0,high=5,group=1,p=.5,empty=1,excess=1)
+    for change,winners in (({},[3,4]),({"empty":0,"excess":0},list(range(6))),
+                           ({"p":0},list(range(6))),({"p":1},[2]),({"capacity":0},[0])):
+        assert solve(replace(base,**change))["best"]==winners
+    assert solve(replace(base,high=0))["full"]["bookings"]==2
+    assert solve(replace(base,high=0,capacity=0))["rows"][0]["pmf"]==[1.]
+    s=Scenario(capacity=8,low=0,high=20,p=.81,rho=.65,groups=(2,7,3,8))
+    a,b=solve(s),solve(replace(s,empty=7,excess=35))
+    assert a["best"]==b["best"]
+    near(7*a["regret"],b["regret"])
+    for change in [dict(p=float("nan")),dict(rho=-1),dict(groups=(1,0)),dict(group=0),
+                   dict(excess=float("inf")),dict(low=80),dict(high=201),dict(groups=(2,3))]:
+        try:
+            replace(s,**change)
+        except ValueError:
+            continue
+        raise AssertionError(change)
+
+
+def check_grid(reference):
+    if reference:
+        from research.reference import distribution,loss
+    errors = [0.]*4
+    count=rows=0
+    for s in grid():
+        r=solve(s)
+        count+=1
+        for row in r["rows"]:
+            rows+=1
+            n,pmf=row["bookings"],row["pmf"]
+            assert sum(row["sizes"])==n and len(pmf)==n+1 and min(pmf)>=0
+            mean=math.fsum(k*m for k,m in enumerate(pmf))
+            variance=math.fsum((k-n*s.p)**2*m for k,m in enumerate(pmf))
+            theory=s.p*(1-s.p)*sum(g*(1+(g-1)*s.rho) for g in row["sizes"])
+            for i,(x,y) in enumerate([(sum(pmf),1),(mean,n*s.p),(variance,theory)]):
+                errors[i]=max(errors[i],abs(x-y))
+                near(x,y)
+            near(row["prob_empty"]+row["prob_exact"]+row["prob_over"],1)
+            near(row["expected_empty"]-row["expected_over"],s.capacity-mean)
+            assert r["regret"]>=0
+            if s.group==1 or s.rho==0:
+                near(row["loss"],row["independent_loss"])
+                assert r["best"]==r["independent_best"]
+            if reference:
+                oracle=distribution(row["sizes"],s.p,s.rho)
+                errors[3]=max(errors[3],max(abs(x-y) for x,y in zip(pmf,oracle,strict=True)))
+                near(loss(oracle,s.capacity,s.empty,s.excess),row["loss"])
+        if s.group==5 and s.excess==5 and s.p==.84 and s.rho in (.25,.85):
+            assert r["best"]==([43] if s.rho==.25 else [41]) and r["independent_best"]==[45]
+    assert (count,rows)==(120,3240) and errors[3] < 2e-12
+    print("120 scenarios / 3240 candidates; maximum mass, mean, variance errors:", *("%.3g"%v for v in errors[:3]))
+    if reference:
+        print("SciPy/NumPy maximum absolute PMF difference:",format(errors[3],".3g"))
+
+
+def compare_csv(path,expected):
+    with path.open() as f, expected.open() as g:
+        left,right=csv.reader(f),csv.reader(g)
+        assert next(left)==next(right)
+        for row,ref in zip(left,right,strict=True):
+            for x,y in zip(row,ref,strict=True):
+                if x!=y:
+                    near(x,y,1e-13)
+
+
+def cli(*args,ok=True):
+    proc=subprocess.run([sys.executable,"-B",str(ROOT/"booking.py"),*map(str,args)],capture_output=True,text=True)
+    assert proc.returncode==(0 if ok else 2),(proc.stdout,proc.stderr)
+    return proc
+
+
+def check_flow():
+    with tempfile.TemporaryDirectory() as tmp:
+        dest=Path(tmp)
+        run(dest)
+        for name in ["policies.csv","candidates.csv"]:
+            compare_csv(dest/name,ROOT/"data"/name)
+        for rho,name in [(.25,"primary-pmf.csv"),(.85,"high-rho-pmf.csv")]:
+            out=cli("scan","--rho",rho,"--inspect",43,"--pmf-csv",dest/name,"--csv",dest/"scan.csv")
+            assert "arrivals,probability,weighted_loss" in out.stdout
+            compare_csv(dest/name,ROOT/"data"/name)
+            assert len((dest/"scan.csv").read_text().splitlines())==28
+        assert "2|4" in cli("scan","--capacity",4,"--low",0,"--high",7,"--groups","2,5","--inspect",6).stdout
+        for args in [("--p","nan"),("--groups","5,x"),("--groups","4,5"),("--inspect",2),("--csv",dest,"--pmf-csv",dest)]:
+            assert cli("scan",*args,ok=False).stderr
+    proc=subprocess.Popen([sys.executable,"-B",str(ROOT/"booking.py"),"serve","--port","0"],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
+    try:
+        url=proc.stdout.readline().strip()
+        with urlopen(url,timeout=10) as page:
+            assert "逐案比较" in page.read().decode()
+        for payload,expected in [({"rho":.85},200),({"groups":[0]},400)]:
+            req=Request(url+"model",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+            try:
+                with urlopen(req,timeout=10) as resp:
+                    assert resp.status==expected and json.load(resp)["best"]==[41]
+            except HTTPError as e:
+                assert e.code==expected and json.load(e)["error"]
+    finally:
+        proc.terminate()
+        proc.wait(timeout=10)
+    print("PASS: exact rational reference, ties, limits, custom groups, CSV regeneration, CLI, local HTTP")
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--reference",action="store_true")
+    args=parser.parse_args()
+    check_edges()
+    check_grid(args.reference)
+    check_flow()

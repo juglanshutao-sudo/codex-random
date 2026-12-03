@@ -49,6 +49,7 @@ def main():
     failures = []
     env = os.environ.copy()
     env["CHROME_BIN"] = shutil.which("google-chrome") or shutil.which("chromium") or ""
+    env["CHROME_PATH"] = env["CHROME_BIN"]
     tasklist = json.loads((HERE / "checks.json").read_text())
     for task in tasklist["tasks"]:
         folder = (ROOT / task["directory"]).resolve()

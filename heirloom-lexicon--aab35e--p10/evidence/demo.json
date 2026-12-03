@@ -1,0 +1,403 @@
+{
+  "type": "纯策略模拟，无真人参与",
+  "conditions": "苇湾 / 散词 / 种子 41；相同输入可重复生成。archive[0] 为创港词表；后三列按代。内部货号从 0 起，对应 A–L。每段 edges 指向上一代观测到的货物。",
+  "port": 0,
+  "mode": "drift",
+  "seed": 41,
+  "archive": [
+    [
+      "pov",
+      "kel",
+      "dar",
+      "dal",
+      "por",
+      "dam",
+      "sim",
+      "kes",
+      "mar",
+      "lul",
+      "hul",
+      "fev"
+    ],
+    [
+      "lun",
+      "pom",
+      "siv",
+      "dal",
+      "nim",
+      "sir",
+      "sim",
+      "kes",
+      "mar",
+      "lul",
+      "bam",
+      "fev"
+    ],
+    [
+      "pol",
+      "ral",
+      "maz",
+      "dal",
+      "nir",
+      "raz",
+      "sim",
+      "kes",
+      "mar",
+      "lul",
+      "pom",
+      "fev"
+    ],
+    [
+      "pol",
+      "siz",
+      "maz",
+      "dan",
+      "mar",
+      "raz",
+      "sim",
+      "niv",
+      "ran",
+      "lul",
+      "pom",
+      "ken"
+    ]
+  ],
+  "rounds": [
+    {
+      "tags": [
+        {
+          "id": 3,
+          "word": "dal"
+        },
+        {
+          "id": 6,
+          "word": "sim"
+        },
+        {
+          "id": 7,
+          "word": "kes"
+        },
+        {
+          "id": 8,
+          "word": "mar"
+        },
+        {
+          "id": 9,
+          "word": "lul"
+        },
+        {
+          "id": 11,
+          "word": "fev"
+        }
+      ],
+      "orders": [
+        {
+          "id": 9,
+          "word": "lul",
+          "seen": true
+        },
+        {
+          "id": 11,
+          "word": "fev",
+          "seen": true
+        },
+        {
+          "id": 0,
+          "word": "pov",
+          "seen": false
+        },
+        {
+          "id": 2,
+          "word": "dar",
+          "seen": false
+        }
+      ],
+      "answers": [
+        9,
+        11,
+        5,
+        2
+      ],
+      "score": {
+        "seen": 2,
+        "unseen": 1
+      },
+      "edges": [
+        [],
+        [],
+        [],
+        [
+          {
+            "id": 3,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "id": 6,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 8,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [
+          {
+            "id": 11,
+            "kind": "整名沿用"
+          }
+        ]
+      ],
+      "next": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "tags": [
+        {
+          "id": 3,
+          "word": "dal"
+        },
+        {
+          "id": 6,
+          "word": "sim"
+        },
+        {
+          "id": 7,
+          "word": "kes"
+        },
+        {
+          "id": 8,
+          "word": "mar"
+        },
+        {
+          "id": 9,
+          "word": "lul"
+        },
+        {
+          "id": 11,
+          "word": "fev"
+        }
+      ],
+      "orders": [
+        {
+          "id": 4,
+          "word": "nim",
+          "seen": false
+        },
+        {
+          "id": 3,
+          "word": "dal",
+          "seen": true
+        },
+        {
+          "id": 0,
+          "word": "lun",
+          "seen": false
+        },
+        {
+          "id": 8,
+          "word": "mar",
+          "seen": true
+        }
+      ],
+      "answers": [
+        2,
+        3,
+        0,
+        8
+      ],
+      "score": {
+        "seen": 2,
+        "unseen": 1
+      },
+      "edges": [
+        [],
+        [],
+        [],
+        [
+          {
+            "id": 3,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "id": 6,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 8,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [
+          {
+            "id": 11,
+            "kind": "整名沿用"
+          }
+        ]
+      ],
+      "next": [
+        0,
+        2,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "tags": [
+        {
+          "id": 0,
+          "word": "pol"
+        },
+        {
+          "id": 2,
+          "word": "maz"
+        },
+        {
+          "id": 5,
+          "word": "raz"
+        },
+        {
+          "id": 6,
+          "word": "sim"
+        },
+        {
+          "id": 9,
+          "word": "lul"
+        },
+        {
+          "id": 10,
+          "word": "pom"
+        }
+      ],
+      "orders": [
+        {
+          "id": 8,
+          "word": "mar",
+          "seen": false
+        },
+        {
+          "id": 9,
+          "word": "lul",
+          "seen": true
+        },
+        {
+          "id": 1,
+          "word": "ral",
+          "seen": false
+        },
+        {
+          "id": 0,
+          "word": "pol",
+          "seen": true
+        }
+      ],
+      "answers": [
+        4,
+        9,
+        1,
+        0
+      ],
+      "score": {
+        "seen": 2,
+        "unseen": 1
+      },
+      "edges": [
+        [
+          {
+            "id": 0,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [
+          {
+            "id": 2,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "id": 5,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 6,
+            "kind": "整名沿用"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "id": 9,
+            "kind": "整名沿用"
+          }
+        ],
+        [
+          {
+            "id": 10,
+            "kind": "整名沿用"
+          }
+        ],
+        []
+      ],
+      "next": [
+        0,
+        6,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ]
+}

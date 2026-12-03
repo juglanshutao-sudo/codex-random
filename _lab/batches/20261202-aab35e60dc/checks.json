@@ -1,22 +1,68 @@
 {
-  "revision": 2,
+  "revision": 3,
   "tasks": [
     {
-      "directory": "bcf-rounds--aab35e--p05",
+      "directory": "group-overbook--aab35e--p01",
       "commands": [
         [
           "python3",
           "verify.py"
+        ],
+        [
+          "python3",
+          "verify.py",
+          "--reference"
+        ],
+        [
+          "python3",
+          "booking.py",
+          "scan",
+          "--rho",
+          ".85",
+          "--inspect",
+          "41"
+        ],
+        [
+          "python3",
+          "research/browser_smoke.py",
+          "--out",
+          "evidence/screens"
         ]
+      ],
+      "capture": [
+        "evidence/screens/desktop.png",
+        "evidence/screens/mobile.png",
+        "evidence/screens/high-rho.png"
+      ]
+    },
+    {
+      "directory": "heirloom-lexicon--aab35e--p10",
+      "port": 8120,
+      "commands": [
+        [
+          "node",
+          "tests/selftest.cjs"
+        ],
+        [
+          "node",
+          "tests/materials.cjs"
+        ],
+        [
+          "node",
+          "scripts/browser-check.mjs",
+          "http://127.0.0.1:8120/",
+          "evidence/browser"
+        ]
+      ],
+      "capture": [
+        "evidence/browser/desktop-six-signs.png",
+        "evidence/browser/mobile-delivery.png",
+        "evidence/browser/reed-print-preview.png"
       ]
     },
     {
       "directory": "tabletop-pas--aab35e--p11",
       "commands": [
-        [
-          "node",
-          "scripts/verify.cjs"
-        ],
         [
           "node",
           "scripts/browser-check.cjs",
@@ -26,21 +72,8 @@
       "capture": [
         "evidence/ci/desktop.png",
         "evidence/ci/mobile.png",
-        "evidence/ci/overlap.png"
-      ]
-    },
-    {
-      "directory": "spoolshift--aab35e--p16",
-      "commands": [
-        [
-          "node",
-          "test.js"
-        ],
-        [
-          "node",
-          "cli.js",
-          "--demo"
-        ]
+        "evidence/ci/overlap.png",
+        "evidence/ci/browser-result.json"
       ]
     }
   ]

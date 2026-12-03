@@ -1,0 +1,30 @@
+{
+  "project_id": "20261202-aab35e60dc-P10",
+  "batch_id": "20261202-aab35e60dc",
+  "name": "heirloom-lexicon",
+  "title": "遗词渡口",
+  "category": "B",
+  "path": "heirloom-lexicon--aab35e--p10",
+  "owner": "/root/p10",
+  "users": "语言兴趣小组、社团活动带领人，三至五人逐代传递",
+  "experience": "玩家接手一盒无字的渡口货物图和上一代只留下的六张名签。取走名签后给见过及没见过的货物命名。下一位先按口信找出指定货物，随后决定在六张名签里留下哪些给后人。末代才打开创始人的名录，比对词根从哪里存活或转义。",
+  "core_mechanism": "传递容量小于货物种类。玩家要在保留旧名、让新名具有可推断的组合规律和解释相似图形之间取舍；见过与未见过的指认题分别计分。词源连线由游戏者勾选，拼写相似的猜测单独标注。",
+  "keywords": [
+    "迭代学习",
+    "纸上语言接力",
+    "合成词根",
+    "有限继承",
+    "可打印桌游"
+  ],
+  "version": "V1",
+  "development_stage": "V1",
+  "status": "V1 作者运行完毕，待独立评审",
+  "run": "open index.html or print/reed.html or print/mist.html",
+  "demo": "docs/example.md",
+  "evidence": [
+    "evidence/rules.json",
+    "evidence/materials.json",
+    "evidence/demo.json"
+  ],
+  "source_dependencies": "Browser classic JavaScript and optional Node 22+ for tests; self-contained"
+}
