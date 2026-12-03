@@ -1,0 +1,9 @@
+# P01 文献与研究结论终验
+
+独立评审甲 · 2026-12-03 UTC · **通过本角色复验**。冻结提交 `6ab0998ce5c49115db50f317101864754b18dbaf`，项目树 `8c8b647dba560071a8d874c67a7c89b31c416d60`。在 /tmp/c42-lit-final 的 Git blob 校验副本执行，Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0，OPENBLAS_NUM_THREADS=1。
+
+- **平滑网格反例闭环。** `python -B lab.py audit --out /tmp/c42-lit-final/p01audit` 输出 `32 cross-mesh checks, 1836 two-span checks, 2 rejected ill-conditioned grids`。三张 CSV 均与归档逐字节相同。A=.6 的平滑映射在 N=96 的两个固定模态得到带符号误差 −5.11654842884e−5、+2.83320951013e−5，末段阶 1.99942049、1.98314023。初审所见的反例已进入主叙述。另一个平滑族属于同一正弦映射的邻近振幅，结论依据是存在反例，并未以两者证实所有平滑族必为二阶。
+- **有限弦中点与频带跳变。** 重新按单元差矩阵 G 和绝对值矩阵 S 装配 K=Gᵀdiag(1/d)G、M=Sᵀdiag(d/4)S+Gᵀdiag(d/12)G、D=diag(Sᵀd/2)，再划去固定端列，以稠密广义本征值直接比较 `periodic_ratios`。新测 (N,ε,a)=(2,.73,.31)、(22,−.4,.71)、(74,.77,.29)，所有模态频率比的最大绝对偏差分别为 0、3.33e−15、1.15e−13 以下。N=2 仅有中心解。新增解释明确区分低支、高支和中心解。
+- **带内选网。** `python -B lab.py plan --family alternating --amplitude .5 --through-mode 8 --max-elements 40 --max-error-pct 1 --out /tmp/c42-lit-final/p01plan` 实测 10 个候选，N=26 的最差模态为 8，误差 1.19221418%，N=28 首次通过。该最小值限于枚举的网格族、物理模型和误差目标。`python -B verify.py` 的 10 项测试全部通过。
+
+Ainsworth–Wajid 提供长波混合质量背景；Wess 支持 P1 质量装配；INF5620 的时空离散与边界没有被直接拿来充当半离散固定端解。文献和自有推导的适用边界清楚。测量噪声、时间步进误差和任意网格族的锋利误差界仍属范围外。本角色无重要未闭项。[机构库摘要](https://strathprints.strath.ac.uk/28107/) · [Wess §5.3](https://markuswess.github.io/waves/explicit_methods/mass_lumping.html) · [INF5620](https://hplgit.github.io/num-methods-for-PDEs/doc/pub/web-INF5620/fem1D_project.html)

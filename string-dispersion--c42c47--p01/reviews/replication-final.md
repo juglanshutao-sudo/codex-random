@@ -1,0 +1,69 @@
+# V3 独立复验 · 误差阶与选网结果
+
+冻结提交 `6ab0998ce5c49115db50f317101864754b18dbaf`，评审人 `/root/research_replication`，Linux x86_64、Python 3.12.14、NumPy 2.3.5、SciPy 1.17.0、Matplotlib 3.10.8。独立副本根目录为 `/tmp/c42-final-independent.rxcpyhwl`。以初审报告中的 `git ls-tree` 与 `git cat-file blob` 流程从该提交提取完整目录，工作树仅写本报告。在临时副本中执行下列命令，绘图缓存也指向临时目录。
+
+```sh
+export OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg
+# 执行本项目初审报告中保留的独立 Python 实验
+python - <<'PY'
+s = open('reviews/replication-initial.md').read().split("python - <<'PY'\n")[1].split("\nPY\n")[0]
+exec(s)
+PY
+```
+
+## 原反例与正式产物
+
+平滑映射 x(s)=s+0.095 sin(2πs) 下，第 2 模态的半混合误差继续为 +8.721701410e−4、+2.448298696e−4、+6.286462179e−5、+1.581947486e−5。最后一次加密 N=64→128 的阶为 1.990547。独立求 K−λB 的第二有序特征值零点，四次与 CLI 的相对频率误差之差均小于 9.6e−14。V3 已将这一边界列入正式归档。
+
+```sh
+python lab.py study --out study-copy
+cmp study-copy/measurements.csv evidence/study/measurements.csv
+cmp study-copy/orders.csv evidence/study/orders.csv
+python lab.py audit --out out-audit
+diff -qr evidence/boundaries out-audit
+python lab.py plan --family alternating --amplitude .5 --weight .5 --through-mode 8 --max-error-pct 1 --max-elements 96 --out selection-copy
+diff -qr examples/selection selection-copy
+python verify.py
+```
+
+1,584 条原始测量与 27 条阶估计逐字节重现。32 条跨网格检查、1,836 条两单元周期谱检查、两条病态网格拒绝记录及图均逐字节重现。周期解析与矩阵方案的最大相对频率差为 7.174261185127762e−13。示例遍历 10 个候选，N=26 最差 1.1922%，第一张小于 1% 的网格是 N=28，三份选网文件完全相同。10 项检查通过。
+
+## 额外选网对照
+
+另选三组几何、带宽与误差线，以手写三对角式对每个候选、每个目标模态求根，再由 CLI 正常入口测试。三次都交还第一次合格的 N。
+
+| 网格 | 前几阶 | 容差 | 第一个合格 N | 参考带内最大误差 |
+|---|---:|---:|---:|---:|
+| 平滑幅度 .47 | 4 | 1% | 11 | .793866% |
+| 交替幅度 −.36 | 7 | 1.7% | 20 | 1.370104% |
+| 均匀 | 6 | .3% | 18 | .260850% |
+
+```sh
+python - <<'PY'
+from scipy.linalg import eigvalsh_tridiagonal
+from scipy.optimize import brentq
+import numpy as np, subprocess, json
+from pathlib import Path
+for family,amp,m,tol in [('smooth',.47,4,1),('alternating',-.36,7,1.7),('uniform',0.,6,.3)]:
+    def peak(n):
+        t=np.arange(n+1)/n
+        if family=='smooth': t=t+amp*np.sin(2*np.pi*t)/(2*np.pi)
+        if family=='alternating': t[1:-1:2]+=amp/n
+        h=np.diff(t)
+        def root(j):
+            def loc(v):
+                return eigvalsh_tridiagonal(1/h[:-1]+1/h[1:]-v*5*(h[:-1]+h[1:])/12,
+                    -1/h[1:-1]-v*h[1:-1]/12,select='i',select_range=(j-1,j-1))[0]
+            return brentq(loc,0.,(3*j*np.pi)**2)
+        return max(100*abs(np.sqrt(root(j))/(j*np.pi)-1) for j in range(1,m+1))
+    pairs=[(n,peak(n)) for n in range(m+1,41) if family!='alternating' or n%2==0]
+    expected=next(pair for pair in pairs if pair[1]<tol)
+    d=Path('fresh-'+family)
+    subprocess.run(['python','lab.py','plan','--family',family,'--amplitude',str(amp),'--weight','.5','--through-mode',str(m),'--max-error-pct',str(tol),'--max-elements','40','--out',str(d)],check=True,capture_output=True)
+    result=json.loads((d/'selection.json').read_text())
+    assert result['first_passing_elements']==expected[0]
+    print(family,m,tol,*expected)
+PY
+```
+
+**复验通过。** 平滑网格的阶数反例、离散频带边界以及选网所报的最先通过候选均有可复算证据。结果适用固定端 P1 半离散弦、所选频带及通过数值条件检查的网格。
