@@ -93,6 +93,8 @@ function show(){
   $('detail').textContent=!b.open?'Final score '+score.join(' – ')+'. Review any move below.':replay?'Step through the record, or play a new line from here.':thinking()?'Clay is choosing an edge.':last?.taken.length?'Closed '+last.taken.length+' box'+(last.taken.length===1?'':'es')+'. Choose another open edge.':pos==='handout'&&!cursor?'Two boxes lie open on the top row. Which edge keeps control?':'Choose a dashed edge between two dots.';
   $('undo').disabled=!game.moves.length||replay;
   $('hint').disabled=!b.open||thinking()||replay;
+  $('compare').hidden=b.open<2||b.open>G.LIMIT;
+  $('compare').disabled=thinking();
   $('prev').disabled=!cursor;$('next').disabled=cursor===game.moves.length;
   $('step').textContent=cursor+' / '+game.moves.length;$('branch').hidden=!replay;
   $('advice').textContent=suggestion?.text||'';
@@ -129,7 +131,7 @@ $('hint').onclick=()=>{
   suggestion={id:o.id,text:(r.exact?'Exact':'Heuristic')+' · '+G.label(b.edges[o.id])+'. '+(r.exact?'Best play from here gives '+names[b.turn]+' a remaining-box margin of '+coef+o.value+'.':'Prioritizes captures, then avoids opening three-sided boxes.')};show();
 };
 function modal(title,html){
-  clearTimeout(timer);$('dialogTitle').textContent=title;$('body').innerHTML=html;$('dialog').showModal();
+  clearTimeout(timer);$('dialog').classList.remove('study-dialog');$('dialogTitle').textContent=title;$('body').innerHTML=html;$('dialog').showModal();
 }
 $('close').onclick=()=>$('dialog').close();$('dialog').addEventListener('close',schedule);
 $('rules').onclick=()=>modal('How to play','<p>Choose a dashed horizontal or vertical edge between neighboring dots. A move that closes the fourth side claims the box and scores one point. Completing two boxes at once scores two.</p><p>After a capture, the same player must draw again. Otherwise play passes. Claim the most boxes to win. Equal scores draw.</p><p>In a study, the first position is already set. Use the arrows in Move record to replay your choices. Branch &amp; keep line saves the previous record under Saved lines. Select it to restore the full route, including its score.</p><p>Tab to an open edge and press Enter or Space. Moss uses a ring and Clay a diamond. A rust-colored line marks the latest move.</p><p>The computer searches every continuation with 14 or fewer open edges. On larger positions it uses a capture-and-risk heuristic.</p>');
@@ -138,4 +140,5 @@ $('new').onclick=()=>{
   $('setting').value=pos;$('players').value=game.mode;
   $('start').onclick=()=>{const data=initial($('setting').value,$('players').value);$('dialog').close();setup(data);persist()};
 };
+$('compare').onclick=()=>showStudy(pos,game.moves.slice(0,cursor));
 setup(load());

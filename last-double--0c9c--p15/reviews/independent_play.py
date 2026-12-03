@@ -26,6 +26,19 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
     page=browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
     page.goto(f'http://127.0.0.1:{srv.server_port}/')
     page.locator('#new').tap();page.locator('#players').select_option('local');page.locator('#start').tap()
+    table=page.evaluate("""labels=>Array.from({length:128},(_,rem)=>{
+      const g=LastDouble.make('handout');
+      const ids=labels.map(label=>g.edges.findIndex(e=>LastDouble.label(e)===label));
+      ids.forEach((id,i)=>{if(!(rem&(1<<i))) LastDouble.place(g,id)});
+      return LastDouble.rank(g).options.map(o=>[ids.indexOf(o.id),o.value,o.score]);
+    })""",labels)
+    checked=0
+    for mask,options in enumerate(table):
+        remaining=frozenset(i for i in range(7) if mask>>i&1)
+        expected=sorted((i,value(remaining,i),capture(remaining,i)) for i in remaining)
+        assert expected==sorted(tuple(v) for v in options)
+        checked+=len(options)
+    print(f'Independent move values and captures match all 128 endgame subsets / {checked} legal edges.')
     rem0=frozenset(range(7))
     assert [value(rem0,i) for i in range(2)]==[-2,2]
     for branch,first in enumerate((0,1)):
@@ -49,5 +62,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root))) as 
         page.reload();assert page.locator('#step').inner_text()=='7 / 7'
         assert page.locator('#turn').inner_text()==('Drawn match' if branch==0 else 'Moss wins')
         print(f'{labels[first]}: expected / reached {score}, sequence {sequence}')
+    page.locator('#saved button',has_text='4–4').tap()
+    assert page.locator('#turn').inner_text()=='Drawn match'
+    page.reload()
+    page.locator('#saved button',has_text='6–2').tap()
+    assert page.locator('#turn').inner_text()=='Moss wins'
+    assert page.locator('#saved button',has_text='4–4').count()==1
+    print('Saved lines restored both complete records and scores after reload.')
     assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
     browser.close()

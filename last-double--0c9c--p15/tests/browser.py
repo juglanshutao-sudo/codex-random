@@ -20,6 +20,18 @@ with sync_playwright() as pw:
     def check(page): assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
     check(desk)
     if args.shots: desk.screenshot(path=ROOT/'evidence'/f'{args.shots}-desktop.png')
+    desk.locator('#compare').click()
+    assert desk.locator('.projection').all_inner_texts()==['Final 6 – 2','Final 4 – 4']
+    for i in range(2):desk.locator('#study-next').click()
+    assert 'Scored 2.' in desk.locator('.step-caption').first.inner_text()
+    if args.shots: desk.screenshot(path=ROOT/'evidence'/f'{args.shots}-compare.png')
+    desk.get_by_label('Line B first edge').select_option('17')
+    assert desk.locator('.projection').last.inner_text()=='Final 2 – 6'
+    for i in range(5): desk.locator('#study-next').click()
+    assert desk.locator('#study-next').is_disabled()
+    desk.locator('#close').click()
+    assert desk.locator('#step').inner_text()=='0 / 0'
+    print('PASS detached line comparison: 6-2, 4-4 and 2-6; complete playback without changing game')
     desk.get_by_role('button',name='Draw E1–E2',exact=True).click()
     desk.wait_for_function("document.querySelector('#turn').textContent==='Moss to move'")
     assert desk.locator('#s1').inner_text()=='02'
@@ -52,6 +64,11 @@ with sync_playwright() as pw:
     mobile.goto(url);check(mobile)
     mobile.locator('#hint').tap()
     if args.shots:mobile.screenshot(path=ROOT/'evidence'/f'{args.shots}-mobile.png')
+    mobile.locator('#compare').tap()
+    mobile.locator('#study-next').tap(); mobile.locator('#study-next').tap()
+    check(mobile)
+    assert mobile.locator('dialog').evaluate('el=>el.scrollWidth===el.clientWidth')
+    mobile.locator('#close').tap()
     mobile.locator('[data-id="16"]').tap()
     mobile.wait_for_function("document.querySelector('#s1').textContent==='02'")
     assert not errors,errors

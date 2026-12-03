@@ -13,3 +13,21 @@ Analyze move 高亮一条建议；剩余至多 14 边时用极小极大求得未
 ## 核查
 
 运行 `node tests/engine.cjs`。棋规与求解在 [engine.js](engine.js)，交互在 [app.js](app.js)。[方案与参照](design.md) · [初版求解输出](evidence/v0-results.txt)。素材为本作几何标记与系统字体。网页本体无需第三方组件。
+
+## 并排研究两种首手
+
+还剩 2–14 条边时，点 **Compare two lines**。每栏选一条首手，再用下方箭头同步向前走。图中的圆和菱形表示此步时各格归属，Final 表示这条路线的预计终局，两方分数按 Moss、Clay 排列。右栏默认优先比较眼前能拿格的应对。退出研究视图后可在原局实走。最佳应对并列时取边号在前的一条。
+
+![双格让渡与贪吃在第 2 手的对照](evidence/v3-compare.png)
+
+[桌面棋盘](evidence/v3-desktop.png) · [小屏触控与建议边](evidence/v3-mobile.png) · [研发复盘与求解依据](retrospective.md) · [独立验收](reviews/acceptance.md)
+
+如需重跑验证，从本目录执行：
+
+```sh
+node tests/engine.cjs
+node tests/oracle.cjs
+python -B tests/browser.py
+```
+
+浏览器测试使用 Python Playwright、系统 Chromium（/usr/bin/chromium）和临时回环 HTTP 服务。当前环境浏览器策略要求通过 HTTP 打开，静态托管或下载后在本地运行 `python -m http.server 8000` 均可。工程源码与截图都在本目录。

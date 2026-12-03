@@ -1,1 +1,17 @@
-{"title":"Last Double","version":"V1","category":"B","entry":"index.html","demo":"index.html","run":"Open index.html or python -m http.server 8000","language":"JavaScript","runtime_dependencies":[]}
+{
+  "title": "Last Double",
+  "version": "V3",
+  "category": "B",
+  "entry": "README.md",
+  "demo": "index.html",
+  "run": "python -m http.server 8000, open http://localhost:8000/",
+  "language": "JavaScript",
+  "runtime_dependencies": [],
+  "review": "reviews/acceptance.md",
+  "test": [
+    "node tests/engine.cjs",
+    "node tests/oracle.cjs",
+    "python -B tests/browser.py"
+  ],
+  "retrospective": "retrospective.md"
+}
