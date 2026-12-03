@@ -48,3 +48,7 @@
 代码运行于 Linux x86-64、Python 3.12、Node 24 和 Chromium 156。项目按需使用 NumPy、SciPy、Matplotlib、Playwright、Inkscape、Poppler、FFmpeg 或 CFITSIO。P11 的播放器信号经过 SDL 文件音频设备，真人耳听尚未进行。P12 的镜面验证由浏览器和实际 PDF 的栅格取样完成；实体纸盘及 P15 绘图仪套色均未实测。手机尺寸和触控均用浏览器模拟。代码、原创图文及声音与外部依赖的来源和适用许可分别见各项目的研究记录，USGS 样本保留原有来源说明。
 
 共同登记先在 `lab/coordination` 完成，再推进独立工作分支 `batch/20261202-d79ca99cb0`。登记序号为 1240–1255。产品树的冻结 SHA 列于表中；整合使用远端最新主分支和现有总索引生成器。默认分支合入和登记关闭的实际 SHA 由交付回执关联，避免文件引用自身提交。[登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/d0028e907100e97f7d1fdf8cae7a4accfa9d091e) · [批次工作分支](https://github.com/juglanshutao-sudo/codex-random/tree/batch/20261202-d79ca99cb0)
+
+## 干净包实测
+
+从已审产品和最终展页提交 `64220ae9c46b6d6dfdc0a27f0b2aeab70e40bb67` 的 Git 对象单独打包，在不含其他项目的目录中执行 29 条入口命令。16 张项目卡都通往登记的演示，10 个实际浏览器页面无脚本或请求错误，249 个本地链接与资源均可读取。测试前后提取目录零文件变化。24 个外部来源链接保留在文档中，这次离线检查覆盖的是随包分发内容。从仓库根可运行 `python _lab/batches/20261202-d79ca99cb0/verify_package.py --repo . --ref HEAD --out /tmp/d79-clean-replay`，输出目录需为新目录。[原始摘要](gallery-evidence/clean-package-64220ae.json) · [桌面目录](gallery-evidence/desktop-catalogue.png) · [手机目录](gallery-evidence/mobile-catalogue.png)
