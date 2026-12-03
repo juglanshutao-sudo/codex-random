@@ -20,7 +20,7 @@ def svg_source(path,item,strokes,size):
     Path(path).write_text('\n'.join(elements+['</svg>'])+'\n')
 
 
-def make_pdf(path,item,strokes,size,paper,gap):
+def make_pdf(path,item,strokes,size,paper,gap,lid_shifts=None,trial_caption=None):
     canvas = Canvas(str(path), pagesize=A4, invariant=1, pageCompression=1)
     canvas.setTitle(f'The Cloth Remembers | {item["english"]} | body and lid')
     sheet_w,sheet_h = 210,297
@@ -56,6 +56,8 @@ def make_pdf(path,item,strokes,size,paper,gap):
         for s in strokes:
             ridge = (s.sign < 0) if lid else (s.sign > 0)
             perimeter = outline(s,s.width/2+(0 if ridge else gap))
+            if lid and lid_shifts:
+                perimeter = perimeter + lid_shifts[s.name]
             pts = [(210-ox-x if lid else ox+x, oy+y) for x,y in perimeter]
             shape = canvas.beginPath()
             x,y=pts[0]
@@ -71,6 +73,8 @@ def make_pdf(path,item,strokes,size,paper,gap):
         label(15,246,'DARK      Paste a raised narrow strip here. Cut a donor from a second copy.')
         label(15,252,'PALE       Cut this opening through the face sheet. Mount face sheet on flat backing.')
         label(15,258,'PUNCH   The three crosses register the contact faces. Align sheet at four corner ticks.')
+        if trial_caption:
+            label(15,264,trial_caption,points=8)
         if item['id']=='04':
             label(15,264,'TRIAL     Top to bottom 1.5 / 2.0 / 2.8 mm. First group is recessed on the print.')
         canvas.setStrokeColor(color)
