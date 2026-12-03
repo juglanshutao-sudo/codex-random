@@ -11,3 +11,7 @@
 批次工单在目录与登记中查到的近邻包括 gauge-shaper 的跨行边缘塑形和 stitch-grammar 的已有针谱校核。这里输入本行目标及保留区间，结果是新生成的操作位置和可抄用说明。近邻比较依据批次检索摘要，没有实测近邻软件。
 
 界面使用[指定提交的 Codex Designer](https://github.com/juglanshutao-sudo/codex-designer/tree/8485e3bc873d5c6395afc0cfbcbae52560ca8ce3)，通过 GitHub 文件接口阅读 SKILL、design-methodology、craft-patterns 与纸面目录示例；四个方向及取舍见[阶段记录](STAGES.md)。
+
+## V3 工作流对照
+
+Rowloft 在同一篇说明中把原图与分组计数相联系，还建议用标记保持自己在针谱中的位置。V1 独立评审的腰线与袖口两件衣片复现了换件后丢失位置。V3 允许以衣片为单位选回针数组合和勾选位置，纸样库同时列出手法与进度，复验用两件衣片和一份进度副本。原图仍由织者另行保管。[Rowloft 的纸样与跟踪说明](https://rowloft.com/increase-decrease-calculator)

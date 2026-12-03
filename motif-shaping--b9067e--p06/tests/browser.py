@@ -31,6 +31,7 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
     page.locator("#openSave").click()
+    page.locator("#openSave:enabled").wait_for()
     assert "还没有" in page.locator("#notice").inner_text()
     page.locator("#target").fill("21")
     page.locator('label:has([value="k2tog"])').click()
@@ -44,11 +45,14 @@ with sync_playwright() as pw:
     page.locator("#save").click()
     page.locator("#steps input").nth(0).check()
     page.locator("#steps input").nth(1).check()
+    page.locator("#openSave:enabled").wait_for()
     page.reload()
+    page.locator("#openSave:enabled").wait_for()
     assert "双麻花腰线" == page.locator("#sheetName").inner_text()
     assert page.locator("#steps input:checked").count() == 2
     page.locator("#target").fill("20")
     page.locator("#openSave").click()
+    page.locator("#openSave:enabled").wait_for()
     assert page.locator("#target").input_value() == "21"
     page.locator("#openSave").focus()
     page.keyboard.press("Tab")
@@ -74,14 +78,25 @@ with sync_playwright() as pw:
     assert phone.locator("#pageNumber").inner_text().startswith("2 /")
     phone.locator("#save").tap()
     phone.locator("#steps input").nth(0).check()
+    phone.locator("#openSave:enabled").wait_for()
     phone.reload()
+    phone.locator("#openSave:enabled").wait_for()
     assert phone.locator("#sheetName").inner_text() == "双麻花袖口" and phone.locator("#steps input:checked").count() == 1
     phone.locator("#next").tap()
     assert phone.evaluate("document.documentElement.scrollWidth === innerWidth")
     phone.screenshot(path=out / "mobile.png")
-    phone.evaluate("localStorage.setItem('motif-shaping:pattern:1','bad')")
-    phone.reload()
-    assert "无法读取" in phone.locator("#notice").inner_text() and phone.locator("#sheetName").inner_text() == "双麻花衣片"
+    # A corrupt V1 record on first open should leave a usable example.
+    fresh=browser.new_context()
+    fresh.add_init_script("localStorage.setItem('motif-shaping:pattern:1','bad')")
+    damaged=fresh.new_page()
+    damaged.goto(url)
+    damaged.locator("#openSave:enabled").wait_for()
+    assert "无法读取" in damaged.locator("#notice").inner_text() and damaged.locator("#sheetName").inner_text() == "双麻花衣片"
+    damaged.locator("#save").click()
+    damaged.locator("#openSave:enabled").wait_for()
+    damaged.reload()
+    damaged.locator("#openSave:enabled").wait_for()
+    assert "已恢复" in damaged.locator("#notice").inner_text()
     assert not errors, errors
     print("Desktop 1280×880 and phone 390×844: generate, impossible-input recovery, focus, local save, reopen, reload, progress, export, print, page navigation, corrupt record fallback and horizontal viewport fit passed.")
     browser.close()

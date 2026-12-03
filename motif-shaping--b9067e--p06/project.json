@@ -1,15 +1,22 @@
 {
-  "batch_id":"20261202-b9067e688427",
-  "project_id":"20261202-b9067e688427-P06",
-  "slot":"P06",
-  "project_path":"motif-shaping--b9067e--p06",
-  "category":"D",
-  "title":"花样保留加减针单",
-  "core_mechanism":"按 M1、kfb、k2tog 的实际占针建立合法锚点，以动态规划最小化平织中点偏差，再输出可勾选纸样、逐针映射和耗针校验。",
-  "keywords":["针织","平织","麻花","加减针","离散优化","可打印纸样"],
-  "version":"V1",
-  "status":"awaiting_independent_review",
-  "run":"python3 -m http.server 8000 --bind 127.0.0.1",
-  "demo":"demo/row.pdf",
-  "review":"reviews/README.md"
+  "batch_id": "20261202-b9067e688427",
+  "project_id": "20261202-b9067e688427-P06",
+  "slot": "P06",
+  "project_path": "motif-shaping--b9067e--p06",
+  "category": "D",
+  "title": "花样保留加减针单",
+  "core_mechanism": "按 M1、kfb、k2tog 的实际占针建立合法锚点，以动态规划最小化平织中点偏差，再输出可勾选纸样、逐针映射和耗针校验。",
+  "keywords": [
+    "针织",
+    "平织",
+    "麻花",
+    "加减针",
+    "离散优化",
+    "可打印纸样"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "demo/row.pdf",
+  "review": "../_lab/batches/20261202-b9067e688427/reviews/P06/README.md"
 }

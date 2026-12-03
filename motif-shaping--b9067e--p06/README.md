@@ -16,7 +16,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - **kfb** 在同一枚自由针的前侧、后侧各织一次，再脱下旧针，耗 1 针、成 2 针。
 - **k2tog** 将相邻的两枚自由针一起织下针，耗 2 针、成 1 针。并过的针不能再参与本行下一次并针。
 
-针位图中线条连接旧针与新针，斜线底纹标出保留针，赭色标出加减针。宽图会分段。按「逐段跟织」的原针号向前织，做完一段就勾选。点击「保存纸样」将当前纸样和进度写入本浏览器的一个存档位，再次保存会更新此位。之后的勾选会自动保存。重新打开同一地址会恢复；「打开已存纸样」也可找回保存版本。隐私模式、浏览器设置和清除网站数据会影响本机存储。
+针位图中线条连接旧针与新针，斜线底纹标出保留针，赭色标出加减针。宽图会分段。按「逐段跟织」的原针号向前织，做完一段就勾选。点击「保存纸样」给本行建立一份独立衣片存档。之后的勾选或取消会更新同一份纸样。改变参数、重新生成并保存，会建立另一份存档，原衣片的进度可继续使用。
+
+「打开已存纸样」在只有一件衣片时直接打开它；有多件时可以按名称、针数变化、手法和已织段数选取，重名纸样也有存档标识。同一标签页刷新会回到该页的衣片。新的标签页从最近显式打开或保存的衣片开始。两页都打开同一衣片时，如果其中一页已经更新，另一页再保存会出现两个选择：载入最新进度，或把本页勾选另存为副本。也可先打印或导出当前进度。存档保存在当前浏览器同一网站地址的 IndexedDB 内，V1 的旧纸样会自动迁入。隐私模式、清除网站数据和更换端口会影响访问。
 
 「打印」可生成带有勾选状态、步骤、原新针号和针数验算的纸本或 PDF。「导出 JSON」保存完整针位映射与已织段号。其中 `oldToNew[i-1]` 给出旧针 i 的所有新针，`newToOld[j-1]` 给出来源旧针；M1 的新针来源数组为空，插入位置在 `units[].after`。JSON 是用于留档和其他工具读取的结果，浏览器的恢复按钮读取本机存档。
 
@@ -52,7 +54,10 @@ node tests/oracle.cjs
 python3 -m pip install playwright==1.62.0
 python3 -m playwright install chromium
 python3 tests/browser.py --output /tmp/motif-shaping-demo
+python3 tests/workbook.py --output /tmp/motif-shaping-workbook
 ```
+
+[双页存档测试输出](evidence/workbook-v3.txt) · [衣片选择截图](demo/workbook/workbook.png) · [同一纸样桌面](demo/workbook/waist-desktop.png) · [同一纸样手机](demo/workbook/waist-mobile.png)
 
 [阶段记录](STAGES.md) · [原始穷举输出](evidence/oracle.txt) · [需求依据与参照](REFERENCES.md) · [审查记录](reviews/README.md)
 

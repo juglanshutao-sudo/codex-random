@@ -6,13 +6,23 @@
 <meta name="theme-color" content="#173e36">
 <title>花样保留加减针单 · 针织工作纸</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="shaper.js"></script><script defer src="ui.js"></script>
+<script defer src="shaper.js"></script><script defer src="storage.js"></script><script defer src="ui.js"></script>
 </head>
 <body>
 <header><div class="wrap mast"><div class="brand"><span class="mark" aria-hidden="true">⋈</span><span>针织工作纸</span></div><div class="tools"><button type="button" id="openSave">打开已存纸样</button><button type="button" id="save">保存纸样</button></div></div></header>
+<dialog id="library" aria-labelledby="libraryTitle">
+<div class="libraryHead"><h2 id="libraryTitle">已存衣片</h2><button type="button" id="closeLibrary">关闭</button></div>
+<p id="libraryHint">选择衣片，接着已勾选的段落织。</p>
+<div id="libraryList"></div>
+</dialog>
 <main class="wrap">
 <div class="title"><div><h1>花样保留加减针单</h1><p>标出边针与花样，在自由针之间分配本行的加减针。</p></div></div>
-<p class="notice" id="notice" role="status"></p>
+<p class="notice" id="notice" role="status" tabindex="-1"></p>
+<div id="conflict" class="storagePanel" tabindex="-1" role="region" aria-label="纸样进度冲突" hidden>
+<p>另一页已更新这份纸样。本页的勾选仍可打印或导出。</p>
+<button id="useLatest" type="button">载入最新进度</button>
+<button id="keepCopy" type="button">将本页另存为副本</button>
+</div>
 <div class="workspace">
 <details class="settings" id="settings" open><summary>编排此行 <span aria-hidden="true">＋</span></summary>
 <form id="form" novalidate>

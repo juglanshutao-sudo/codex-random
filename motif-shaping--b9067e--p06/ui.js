@@ -1,9 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {plan,defaults,instruction,range}=Shaper;
-const key='motif-shaping:pattern:1';
 const hints={M1:'两枚自由针之间挑横线，耗 0 针、成 1 针。',kfb:'同一枚自由针织前后两次，耗 1 针、成 2 针。',k2tog:'两枚相邻自由针合织，耗 2 针、成 1 针。'};
-let result, checked=new Set(), page=0, pages=[], dirty=false, savedPlan=false;
+let result, checked=new Set(), page=0, pages=[], dirty=false, owner=null, conflict=false, busy=false;
 const mobile=window.matchMedia('(max-width:740px)');
 function getForm(){
   const data={};
@@ -18,8 +17,7 @@ function setForm(data){
 }
 function setDirty(value){
   dirty=value;
-  for(const k of ['save','export','print']) $(k).disabled=value;
-  $('steps').querySelectorAll('input').forEach(input=>input.disabled=value);
+  updateControls();
 }
 function notice(message){$('notice').textContent=message;}
 function drawChart(){
@@ -64,9 +62,36 @@ function drawChart(){
 function updateProgress(){
   $('progress').textContent='已织 '+checked.size+' / '+result.steps.length+' 段';
 }
-function writeSaved(){
-  const record={kind:'motif-workpaper',version:1,config:result.config,done:[...checked].sort((a,b)=>a-b)};
-  localStorage.setItem(key,JSON.stringify(record)); savedPlan=true;
+function updateControls(){
+  $('save').disabled=busy || dirty || conflict;
+  $('openSave').disabled=busy;
+  $('export').disabled=$('print').disabled=dirty;
+  $('form').querySelectorAll('input,button').forEach(control=>control.disabled=busy);
+  $('steps').querySelectorAll('input').forEach(control=>control.disabled=busy || dirty);
+  $('library').querySelectorAll('button').forEach(control=>control.disabled=busy);
+  $('conflict').hidden=!conflict;
+  $('conflict').querySelectorAll('button').forEach(control=>control.disabled=busy || dirty);
+}
+async function storageAction(work, failure='本机存储不可用。本页进度仍在，可打印或导出。'){
+  if (busy) return;
+  busy=true;updateControls();
+  let feedback;
+  try { await work(); }
+  catch(error){
+    if(error.name==='WorksheetConflict'){
+      conflict=true;feedback=$('conflict');notice('检测到另一页的新版本。请选择使用哪份进度。');
+    }else {feedback=$('notice');notice(failure);}
+  }finally{
+    busy=false;updateControls();
+    if(feedback){feedback.focus({preventScroll:true});feedback.scrollIntoView({block:'center'});}
+  }
+}
+async function persist(activate){
+  const record=await Papers.save(owner,result.config,checked,{activate});
+  owner={id:record.id, revision:record.revision};
+}
+function useRecord(record){
+  apply(record.config,record.done,{id:record.id,revision:record.revision});
 }
 function render(){
   const {config:c}=result;
@@ -90,24 +115,17 @@ function render(){
     box.onchange=()=>{
       if(box.checked) checked.add(i);else checked.delete(i);
       updateProgress();
-      if(savedPlan) try{writeSaved();}catch{notice('本机存储不可用。请打印或导出纸样。');}
+      if(owner && !conflict) storageAction(()=>persist(false));
     };
   });
   updateProgress();
   $('checksum').textContent='针数核对　耗 '+result.consumed+' 针　·　成 '+result.produced+' 针　·　保留 '+result.kinds.filter(k=>k!=='knit').length+' 针';
 }
-function apply(data,done=[],saved=false){
+function apply(data,done=[],identity=null){
   const fresh=plan(data);
   result=fresh;checked=new Set(done.filter(i=>Number.isInteger(i)&&i>=0&&i<fresh.steps.length));
-  savedPlan=saved;page=0;$('error').textContent='';
+  owner=identity;conflict=false;page=0;$('error').textContent='';
   setForm(fresh.config);render();setDirty(false);
-}
-function readSaved(){
-  const str=localStorage.getItem(key);
-  if(!str) return false;
-  const doc=JSON.parse(str);
-  if(doc.kind!=='motif-workpaper'||doc.version!==1||!Array.isArray(doc.done)) throw Error('记录格式有误。');
-  apply(doc.config,doc.done,true);return true;
 }
 $('form').oninput=()=>{
   $('methodHint').textContent=hints[getForm().method]; $('error').textContent='';
@@ -120,8 +138,46 @@ $('form').onsubmit=e=>{
     if(mobile.matches){$('settings').open=false;$('settings').querySelector('summary').focus();}
   }catch(error){setDirty(true);$('error').textContent=error.message;notice('请修正编排参数。下方仍为上一份纸样。');}
 };
-$('save').onclick=()=>{try{writeSaved();notice('已保存在此浏览器。勾选进度会随纸样保存。');}catch{notice('本机存储不可用。请打印或导出纸样。');}};
-$('openSave').onclick=()=>{try{notice(readSaved()?'已打开已存纸样和跟织进度。':'此浏览器还没有已存纸样。');}catch{notice('本机纸样无法读取。可重新生成并保存。');}};
+$('save').onclick=()=>storageAction(async()=>{
+  await persist(true);notice('已保存纸样。勾选进度会随纸样保存。');
+});
+function openPaper(id){
+  return storageAction(async()=>{
+    useRecord(await Papers.open(id));$('library').close();
+    notice('已打开已存纸样和跟织进度。');
+  }).then(()=>{if(!$('library').open) $('openSave').focus();});
+}
+function showLibrary(records){
+  const list=$('libraryList');
+  list.replaceChildren();
+  for(const paper of records){
+    const item=document.createElement('button');
+    const title=document.createElement('strong'), detail=document.createElement('span'), date=document.createElement('small');
+    const {name,old,target,method}=paper.config;
+    title.textContent=name;
+    detail.textContent=old+' → '+target+' 针 · '+method+' · 已织 '+paper.done.length+' 段';
+    date.textContent=new Date(paper.updated).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+
+      ' · '+(paper.id===owner?.id?'本页纸样':'存档 '+paper.id.slice(-5));
+    item.append(title,detail,date);item.onclick=()=>openPaper(paper.id);list.append(item);
+  }
+  $('library').showModal();
+}
+$('openSave').onclick=()=>storageAction(async()=>{
+  const records=await Papers.list();
+  if(records.length===1){
+    useRecord(await Papers.open(records[0].id));notice('已打开已存纸样和跟织进度。');
+  }else if(records.length){showLibrary(records);}
+  else notice('此浏览器还没有已存纸样。');
+});
+$('closeLibrary').onclick=()=>$('library').close();
+$('useLatest').onclick=()=>storageAction(async()=>{
+  useRecord(await Papers.open(owner.id));notice('已载入此纸样的最新进度。');
+});
+$('keepCopy').onclick=()=>storageAction(async()=>{
+  const config={...result.config,name:result.config.name.slice(0,55)+'（副本）'};
+  const copy=await Papers.save(null,config,checked,{activate:true});
+  useRecord(copy);notice('本页进度已另存成副本，原纸样仍可打开。');
+});
 $('print').onclick=()=>window.print();
 $('export').onclick=()=>{
   const out={format:'motif-shaping/1',...result,completedSteps:[...checked].sort((a,b)=>a-b).map(i=>i+1)};
@@ -131,5 +187,8 @@ $('export').onclick=()=>{
 $('prev').onclick=()=>{page--;drawChart();};$('next').onclick=()=>{page++;drawChart();};
 mobile.addEventListener('change',()=>{page=0;drawChart();});
 $('settings').open=!mobile.matches;
-try{if(readSaved()) notice('已恢复本机纸样和跟织进度。');else apply(defaults);}
-catch{apply(defaults);notice('本机纸样无法读取，现已打开双麻花示例。');}
+apply(defaults);
+storageAction(async()=>{
+  const record=await Papers.resume();
+  if(record){useRecord(record);notice('已恢复本机纸样和跟织进度。');}
+},'本机纸样无法读取，现已打开双麻花示例。仍可打印或导出。');
