@@ -5,10 +5,20 @@
   "category": "F",
   "project_id": "20261202-f3af00c7-P01",
   "batch_id": "20261202-f3af00c7",
-  "status": "V1 待独立审查",
-  "keywords": ["试验设计", "析因设计", "折叠试验", "可估性", "模拟研究"],
-  "demo": "results/demo.json",
-  "run": "python foldover.py examples/screen.json",
-  "version": "1.0",
-  "review": []
+  "status": "V3 待独立复验",
+  "keywords": [
+    "试验设计",
+    "析因设计",
+    "折叠试验",
+    "可估性",
+    "模拟研究"
+  ],
+  "demo": "results/followup/separate.json",
+  "run": "python attribution.py results/followup/separate.csv --focus A,BD,CE",
+  "version": "3.0",
+  "review": [
+    "A-v1",
+    "B-v1",
+    "C-v1"
+  ]
 }

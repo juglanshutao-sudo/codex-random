@@ -4,7 +4,22 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from tempfile import NamedTemporaryFile
 from bench import experiment
+
+
+def write_report(destination, body, inputs):
+    if destination.exists() and any(destination.samefile(path) for path in inputs):
+        raise ValueError("output points to an input file; choose a different path")
+    # Replace a complete sibling file. Following any existing output symlink keeps its target semantics.
+    target = destination.resolve()
+    with NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+        staged = Path(stream.name)
+    try:
+        staged.write_text(body, encoding="utf8")
+        staged.replace(target)
+    finally:
+        staged.unlink(missing_ok=True)
 
 
 def main():
@@ -19,7 +34,7 @@ def main():
         report = experiment(spec)
         body = json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n"
         if args.output:
-            args.output.write_text(body,encoding="utf8")
+            write_report(args.output, body, [args.config])
         else:
             sys.stdout.write(body)
     except (OSError, ValueError, KeyError, TypeError, OverflowError) as exc:

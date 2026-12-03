@@ -15,7 +15,34 @@ python -m unittest -v
 
 [直接查看示例报告](results/demo.json) · [部分折叠算例](results/partial.json) · [镜像反例](results/mirror.json) · [试验汇总](results/summary.csv) · [原始试验](results/raw.csv) · [预注册](PREREG.md)
 
-从第一份报告的 `before` 开始：A、BD 和 CE 三列完全相同，三个系数无法凭这八行分别识别。追加八行、只翻转 A 后，A 列与 BD、CE 正交。A 的边际估计归零，整体秩从 8 升至 13（共 16 个参数）；BD 和 CE 在这个模型内仍不能各自估计。若研究问题是区分 BD 和 CE，还要改变设计。
+从第一份报告的 `before` 开始：A、BD 和 CE 三列完全相同，三个系数无法凭这八行分别识别。追加八行、只翻转 A 后，A 列与 BD、CE 正交。A 的边际估计归零，整体秩从 8 升至 13（共 16 个参数）；BD 和 CE 在这个模型内仍不能各自估计。若研究问题是区分 BD 和 CE，可在相同的八次追加预算内混合两种部分折叠，也可扩到 24 次，见下表。
+
+## 从响应表找出是哪项交互造成读数
+
+这是评审后的教学扩展。原预注册结论使用完整八行追加块。这里另比较拆分追加块及增加预算的情形。以下数值从 [24 行响应](results/followup/separate.csv) 和 [16 行混合响应](results/followup/mixed_prefix.csv) 逐阶段拟合得到。两份 CSV 都是无噪声模拟，分析命令仅读取列水平与响应。
+
+| 总运行数 | 追加至原 8 行的方案 | 秩 / 16 | 可独立估计的目标系数 |
+|---:|---|---:|---|
+| 16 | 原块重复一次 | 8 | 三项均不可估 |
+| 16 | 完整翻 A | 13 | A = 0 |
+| 16 | 翻 A、翻 B 各取基准序列前四行 | 14 | A = 0，BD = 2，CE = −0.5 |
+| 16 | 翻 A 取第 1、3、5、7 行，翻 B 取第 2、4、6、8 行 | 15 | BD = 2 |
+| 24 | 原块重复两次 | 8 | 三项均不可估 |
+| 24 | 两个追加块都翻 A | 13 | A = 0 |
+| 24 | 追加两个完整块，分别翻 A、翻 B | 16 | A = 0，BD = 2，CE = −0.5 |
+
+项目按首个因子变化最慢的顺序编号；这决定了两种四行选择的含义。秩 14 的混合设计足以回答三项归因，秩 15 的反例却只能识别 BD。这里比较指定布局，未搜索最少试验数量或普适最优布局。[全部阶段、预算及可估系数](results/followup/budget.csv)
+
+完整三块算例也可手算。各块中用 A 列计算的边际对比依次为 1.5、−1.5、−2.5。它们分别测到 A+BD+CE、A−BD−CE、A−BD+CE。前两块确定 A=0 及 BD+CE=1.5，第三块将其分解为 BD=2、CE=−0.5。报告中的删列整数秩从 16 降至 15，再次确认每个待估系数可单独识别。[从行数据拟合的阶段报告](results/followup/separate.json)
+
+```sh
+python attribution.py results/followup/separate.csv --focus A,BD,CE
+python attribution.py results/followup/mixed_prefix.csv --focus A,BD,CE -o my-attribution.json
+python followup.py --out reproduced-followup
+python foldover.py examples/nist-seven.json -o nist-check.json
+```
+
+替换自己的响应时，CSV 保留 `block`、`y` 和 1–7 个单字母大写因子列。所有因子水平必须为 ±1，响应为有限数；同一阶段的行相邻。程序按读入顺序累计观测，不需要真系数或生成元，逐块给出对比和累积最小二乘结果。`null` 表示给定设计无法唯一估计该坐标。此为二阶模型诊断，跨块漂移和更高阶交互会改变真实响应的归因。两个 CLI 都拒绝以输入文件或其链接为输出。
 
 ## 输入和读数
 
@@ -30,7 +57,7 @@ python -m unittest -v
 
 ## 固定预算对照结果
 
-四个场景各分三档噪声、32 个配对种子。随机盲选基线穷举每个因子后等权汇总。分母始终是每个方案 8+8 次。设计几何的比例没有抽样误差；噪声下 RMSE 是这 32 个序列的样本量，配对重复不能扩大独立种子数。
+四个场景各分三档噪声、32 个配对种子。随机盲选基线穷举每个因子后等权汇总。分母始终是每个方案 8+8 次。设计几何的比例由枚举得到。噪声下的 RMSE 从这 32 个序列的估计误差计算，配对重复不能扩大独立种子数。
 
 | 场景 | 指标 | 直接重复 | 盲选一项 | 目标选一项 | 全镜像 |
 |---|---|---:|---:|---:|---:|
@@ -47,7 +74,9 @@ python -m unittest -v
 ## 参照、边界与研发
 
 1. NIST 表 3.34 的 D=AB、E=AC 给出 R3 控制设计；读者可以比对八个处理组合（行的排列方式不同）。单项报告按工作模型给出每项的可估性。[NIST 镜像折叠](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3381.htm)
-2. NIST 表 3.36 的七因子实例在只反转第四列时保留其余主效应的部分别名。本版的预注册比较使用较小模型；标准表中的实例与半折叠行选择不属于本轮研究数据。[NIST 选择性折叠](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3382.htm)
-3. Penn State §8.3 强调追加全镜像或单因子各自可识别的项。程序展示两种结果和 R4 的镜像反例；命令行仅提供模拟，不取代生产中的运行顺序随机化、区组建模或软件的显著性检验。[Penn State STAT 503](https://online.stat.psu.edu/stat503/Lesson08)
+2. NIST 表 3.36 的七因子实例在只反转第四列时保留其余主效应的部分别名。我们逐行核对了表中八行新处理组合，原表标题的 X5 符号与数字行不一致；按数字行使用 E=AC。秩从 8 到 15，D 和涉及 D 的六个二阶项分别可估，AB、CG、EF 仍混杂。[七因子核验报告](results/nist-seven.json)。[NIST 选择性折叠](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3382.htm)
+3. Penn State §8.3 强调追加全镜像或单因子各自可识别的项。程序展示两种结果和 R4 的镜像反例；固定顺序适用于本算例。实际实验需考虑随机顺序、区组效应和误差估计。[Penn State STAT 503](https://online.stat.psu.edu/stat503/Lesson08)
+
+4. Li 与 Lin 的研究讨论允许翻多列的最优折叠方案与等价设计。本项目预注册评分只枚举一个待翻列名，针对指定目标的可估性与内积，没有优化全设计的最小偏差准则。[Li & Lin, Technometrics (2003)](https://doi.org/10.1198/004017003188618779)
 
 贡献范围为离线、可审计的教学比较与数字实例；所用设计及折叠性质已有文献。源代码、输入和仿真输出为本项目原创，按 [MIT](LICENSE) 提供。外部教材链接保留各自版权。使用 Python、标准库 unittest 和网页原始资料。目录负责人 P01；批次 20261202-f3af00c7。见 [开发实录](history/iterations.md)。
