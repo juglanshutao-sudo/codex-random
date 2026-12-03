@@ -32,14 +32,18 @@ def save_json(path, value):
 def describe(book):
     request = book["request"]
     print(f"Bounded reconstruction   |n| <= {request['max_num']},  1 <= d <= {request['max_den']}")
-    print("\nImage   congruence         gcd   canonical residue / effective modulus")
+    print("\nImage   congruence         gcd   gain   canonical residue / effective modulus")
     for i, (item, row) in enumerate(zip(request["images"], book["crt"]), 1):
         relation = f"{row['normalized']} mod {item['modulus']}"
         if "x" in row:
+            gain = item["modulus"] // row["gcd"]
+            contribution = str(gain) if gain > 1 else "1*"
             result = f"{row['x']} / {row['modulus']}"
         else:
+            contribution = "—"
             result = f"conflict: difference mod gcd = {row['difference_mod_gcd']}"
-        print(f"{i:5d}   {relation:16} {row['gcd']:4d}   {result}")
+        print(f"{i:5d}   {relation:16} {row['gcd']:4d}   {contribution:>4}   {result}")
+    print("gain = multiplier in the effective modulus; 1* = redundant consistent observation")
     print(f"\nStrict uniqueness threshold   M > {book['strict_threshold']}")
     if book["probe"] is not None:
         print("Euclidean divisions          [quotient, remainder, residue coefficient]")
