@@ -72,12 +72,22 @@ def fit(distances, length, width):
     rms = scale * sqrt(float(np.mean(np.square(y/scale))))
     q = (rms/width)**2
     flat = q >= 1/3
-    if abs(q - 1/3) < 8 * np.finfo(float).eps:
+    near_flat_gap = None
+    if abs(q - 1/3) < 1e-8:
         # Near a zero score, compare the exact binary inputs before taking roots.
         squares = sum(Fraction.from_float(float(v)) ** 2 for v in y)
-        flat = 3 * squares >= n * Fraction.from_float(float(width)) ** 2
+        scaled_width = n * Fraction.from_float(float(width)) ** 2
+        difference = Fraction(1, 3) - squares / scaled_width
+        flat = difference <= 0
+        if not flat:
+            near_flat_gap = float(difference)
     if flat:
         status, sigma = "flat", inf
+    elif near_flat_gap is not None:
+        # Invert 1/3-moment(t) = 4t/45 - 8t²/945 + O(t³).
+        linear = near_flat_gap * 45/4
+        t = linear + (2/21)*linear*linear
+        status, sigma = "interior", width/sqrt(2*t)
     elif rms/width < 0.04:
         # Above 25 standard deviations truncation is below float precision.
         status, sigma = "interior", rms
