@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 from ledger import solve
-from records import load
+from records import load, validate
 from replay import verify
 
 
@@ -62,6 +62,29 @@ def describe(book):
         print(f"Recovered fraction: {n}/{d}")
 
 
+def omission_report(request):
+    """Compare single-row omissions; keep training and holdout roles fixed."""
+    validate(request)
+    baseline = solve(request)
+    trials = []
+    for group in ("images", "holdouts"):
+        rows = request[group]
+        for index, removed in enumerate(rows):
+            result = {"group": group, "row": index + 1, **removed}
+            remaining = rows[:index] + rows[index + 1:]
+            if group == "images" and not remaining:
+                result.update(status="untestable", reason="no_training_images", fraction=None)
+            else:
+                subset = dict(request, **{group: remaining})
+                book = solve(subset)
+                verify(subset, book)
+                result.update(status=book["status"], reason=book["reason"],
+                              fraction=book["fraction"])
+            trials.append(result)
+    return {"format": "residue-omissions/1", "baseline": baseline["status"],
+            "baseline_reason": baseline["reason"], "trials": trials}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -73,9 +96,14 @@ def main(argv=None):
         cmd = commands.add_parser(name, help=desc)
         cmd.add_argument("input", type=Path)
         cmd.add_argument("certificate", type=Path)
+    diagnose = commands.add_parser("omit-one", help="test every single observation omission")
+    diagnose.add_argument("input", type=Path)
     args = parser.parse_args(argv)
     try:
         request = load(args.input)
+        if args.command == "omit-one":
+            save_json(None, omission_report(request))
+            return 0
         if args.command == "solve":
             if args.output is not None and args.output.resolve() == args.input.resolve():
                 raise ValueError("output would overwrite the input")
