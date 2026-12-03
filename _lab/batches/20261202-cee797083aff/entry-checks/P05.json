@@ -1,0 +1,24 @@
+{
+  "source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "slot": "P05",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "chronology.py",
+        "influence",
+        "demo",
+        "1183"
+      ],
+      "status": 0,
+      "stdout_bytes": 1116,
+      "stdout_sha256": "c1177f269c0265a5591c4ad81931110a65d3be33a83915e406fa4e7a6ac0534e",
+      "excerpt": "1183  full=1.1414997016418849  depth=15\nomitted      refit index   change from full   remaining   refit method\nCAM082          1.072294          -0.069206          14   biweight\nCAM162          1.075728          -0.065771          14   biweight\nCAM122          1.203958          +0.062458          14   biweight\nCAM132          1.200202          +0.058703          14   biweight\nCAM131          1.199845          +0.058345          14   biweight\nCAM211          1.194499          +0.052999          14   biweight\nCAM081          1.191700          +0.050200          14   biweight\nCAM141          1.187760          +0.046260          14   biweight\nCAM",
+      "stderr": ""
+    }
+  ],
+  "demo": "evidence/influence-1183.txt",
+  "demo_size": 1116,
+  "demo_sha256": "c1177f269c0265a5591c4ad81931110a65d3be33a83915e406fa4e7a6ac0534e"
+}

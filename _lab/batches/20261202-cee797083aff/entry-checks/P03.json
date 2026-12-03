@@ -1,0 +1,22 @@
+{
+  "source_commit": "f65563019bc9230d0f401cba9372d54b704205eb",
+  "slot": "P03",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "reproduce.py"
+      ],
+      "status": 0,
+      "stdout_bytes": 1666,
+      "stdout_sha256": "5311fc9ea2666e9b8750c9c9e0bd2d6f635a5af7d6e24549793c64c06fdb851e",
+      "excerpt": "principal: all 8 exports matched\n  rho=   0   MTF - transpose = +0.0465314\n  rho= 1/4   MTF - transpose = -0.0086029\n  rho= 1/2   MTF - transpose = -0.0334113\n  rho= 3/4   MTF - transpose = -0.0300517\n  rho=9/10   MTF - transpose = -0.0151482\n  rho=   1   MTF - transpose = -0.0016667\n{\n  \"strict_sign_changes\": [\n    {\n      \"source_interval\": [\n        \"0\",\n        \"1/4\"\n      ],\n      \"lo\": \"51/256\",\n      \"hi\": \"205/1024\",\n      \"lo_gap\": 4.4326961115035495e-05,\n      \"hi_gap\": -0.00013385476585217363,\n      \"lo_sign\": 1,\n      \"hi_sign\": -1\n    }\n  ],\n  \"grid_ties\": []\n}\n  interior roots: 1  /  exact_count\nreversed-short: all 8 exports mat",
+      "stderr": ""
+    }
+  ],
+  "demo": "demo/principal/summary.csv",
+  "demo_size": 2112,
+  "demo_sha256": "126ddcb0fa9deeb925e03fc9ea8368dddf61f60c09e6a4a80ec21ded21158d7a"
+}
