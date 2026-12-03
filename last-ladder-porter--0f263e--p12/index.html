@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182b29"><title>Last Ladder Porter</title><link rel="stylesheet" href="style.css"><script defer src="cases.js"></script><script defer src="engine.js"></script><script defer src="game.js"></script></head>
 <body>
 <header><div class="topline"><span class="brand"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path d="M3 28V12l8-8v16l8-8V4h10v24H3z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m6 24 8-8m1 8 9-9" stroke="currentColor" stroke-width="2"/></svg>PORTER WORKS</span><button id="rules" class="ghost">How to play <b>?</b></button></div>
-<div class="intro"><div><h1>Last Ladder <i>Porter</i></h1><p>Set the arrows. Send the passengers to their assigned exits.</p></div><div class="selector"><label for="boardSelect">SERVICE DIRECTORY</label><select id="boardSelect"></select></div></div></header>
+<div class="intro"><div><h1>Last Ladder <i>Porter</i></h1><p>Cross from an arrow’s tail and it reverses for the next passenger. Match every exit.</p></div><div class="selector"><label for="boardSelect">SERVICE DIRECTORY</label><select id="boardSelect"></select></div></div></header>
 <main><div class="left">
 <section class="panel" aria-label="Ladder control board"><div class="panelhead"><div><span class="kicker">LADDER DIAGRAM</span><h2 id="boardTitle"></h2></div><span id="phase" class="phase"></span></div>
 <div class="diagram" id="diagram"><div class="trackArea" id="trackArea"><svg id="rails" preserveAspectRatio="none" aria-hidden="true"></svg><div id="terminals"></div><div id="switches"></div></div></div>
