@@ -25,6 +25,28 @@ class Portable(unittest.TestCase):
             self.assertEqual(list(r), rows)
             self.assertEqual(r.encode(), bytes.fromhex(hex_data))
 
+    def test_run_sweep(self):
+        # Force run input, including representations longer than an auto-encoder chooses.
+        rng = random.Random(20261203)
+        specimens = [[(0, WIDTH)], [(0, 1), (WIDTH-1, WIDTH)], [(2, 5), (9, 12)],
+                     [(5, 9)], [(0, 5), (12, WIDTH)]]
+        for _ in range(8):
+            ends = sorted(rng.sample(range(256), 32))
+            specimens.append(list(zip(ends[::2], ends[1::2])))
+        for runs_a in specimens:
+            for runs_b in specimens:
+                a, b = Runs(runs_a), Runs(runs_b)
+                values_a, values_b = set(a), set(b)
+                for op, want in (("and", values_a & values_b), ("or", values_a | values_b),
+                                 ("diff", values_a - values_b)):
+                    result = RowSet({0:a}).operation(RowSet({0:b}), op)
+                    self.assertEqual(list(decode(result.encode())), sorted(want))
+                    if want:
+                        self.assertEqual(result.rank(result.select(result.size//2)), result.size//2+1)
+        full = RowSet({0: Runs([(0, WIDTH)])})
+        fragment = RowSet({0: Runs((x, x+1) for x in range(0, WIDTH, 2))})
+        self.assertEqual(full.operation(fragment, "and").entries[0].kind, "bitmap")
+
     def test_threshold(self):
         for n, kind in [(4095, "array"), (4096, "array"), (4097, "bitmap")]:
             r = RowSet.from_rows(range(0, 2*n, 2))
@@ -92,6 +114,21 @@ class Portable(unittest.TestCase):
         for cut in range(len(good)):
             with self.assertRaises(ValueError):
                 decode(good[:cut])
+
+    def test_invalid_run_cannot_replace_published_output(self):
+        malformed = bytes.fromhex("3b300000010000050002006400020067000200")
+        legal = bytes.fromhex("3b30000001000005000200640002006a000200")
+        with tempfile.TemporaryDirectory() as folder:
+            bad, good, output = (Path(folder) / name for name in ("bad", "good", "output"))
+            bad.write_bytes(malformed)
+            good.write_bytes(legal)
+            output.write_bytes(legal)
+            for op in ("and", "or", "diff"):
+                for left, right in ((bad, good), (good, bad)):
+                    with self.assertRaisesRegex(ValueError, "overlap or touch"):
+                        main([op, str(left), str(right), str(output)])
+                    self.assertEqual(output.read_bytes(), legal)
+            self.assertEqual(list(decode(legal)), [100, 101, 102, 106, 107, 108])
 
     def test_cli_and_errors(self):
         with tempfile.TemporaryDirectory() as folder:

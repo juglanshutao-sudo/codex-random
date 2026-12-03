@@ -1,6 +1,6 @@
 """32-bit portable Roaring row sets. Python 3.10+, standard library."""
 from bisect import bisect_left, bisect_right
-from itertools import accumulate
+from itertools import accumulate, chain
 import struct
 
 LIMIT = 1 << 32
@@ -128,7 +128,47 @@ def from_bits(bits):
     return Bitmap(bits)
 
 
+def combine_runs(left, right, op):
+    """Sweep paired boundaries without expanding runs. Intervals are half-open and may end at WIDTH."""
+    left_edges = chain.from_iterable(left.spans)
+    right_edges = chain.from_iterable(right.spans)
+    sentinel = WIDTH + 1
+    a, b = next(left_edges, sentinel), next(right_edges, sentinel)
+    in_left = in_right = False
+    start = None
+    spans = []
+    while a != sentinel or b != sentinel:
+        x = min(a, b)
+        # Apply simultaneous edges together so adjacent output spans coalesce.
+        if x == a:
+            in_left = not in_left
+            a = next(left_edges, sentinel)
+        if x == b:
+            in_right = not in_right
+            b = next(right_edges, sentinel)
+        if op == "and":
+            included = in_left and in_right
+        elif op == "or":
+            included = in_left or in_right
+        else:
+            included = in_left and not in_right
+        if included and start is None:
+            start = x
+        elif not included and start is not None:
+            spans.append((start, x))
+            start = None
+
+    result = Runs(spans)
+    if 2 + 4 * len(spans) < min(2 * result.size, 8192):
+        return result
+    if result.size <= 4096:
+        return Array(result)
+    return Bitmap(result.bits())
+
+
 def combine(left, right, op):
+    if isinstance(left, Runs) and isinstance(right, Runs):
+        return combine_runs(left, right, op)
     if isinstance(left, Array) and isinstance(right, Array):
         a, b = set(left), set(right)
         values = a & b if op == "and" else (a | b if op == "or" else a - b)
@@ -269,8 +309,8 @@ def decode(data):
             spans = []
             for a, length in struct.iter_unpack("<HH", c.take(4 * nr)):
                 end = a + length + 1
-                require(end <= WIDTH and (not spans or a >= spans[-1][1]),
-                        "overlapping or overflowing runs")
+                require(end <= WIDTH, "run exceeds uint16 domain")
+                require(not spans or a > spans[-1][1], "run spans overlap or touch")
                 spans.append((a, end))
             obj = Runs(spans)
         elif size <= 4096:
