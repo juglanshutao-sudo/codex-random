@@ -74,3 +74,28 @@ class Study(unittest.TestCase):
             for invalid in ['[[1,0]]', '[[1.0]]', '[[true]]', '[]', '{}', '[[2]]']:
                 matrix.write_text(invalid)
                 self.assertNotEqual(self.cli(*args).returncode, 0)
+
+    def test_positive_risk_across_binary64_boundary_and_degenerate_cases(self):
+        from decimal import Decimal
+        from fractions import Fraction
+        with tempfile.TemporaryDirectory(dir='.') as tmp:
+            folder = Path(tmp)
+            fixture = folder / 'matrix.json'
+            def rows(matrix, limit=12):
+                fixture.write_text(json.dumps(matrix))
+                result = self.cli('--matrix', fixture, '--budgets', '1074,1075', '--repeats', 1,
+                                  '--exact-rank', limit, '--out', folder / 'out')
+                self.assertEqual(result.returncode, 0, result.stderr)
+                with (folder / 'out/summary.csv').open() as f:
+                    return list(csv.DictReader(f))
+            for r in rows([[1,1],[1,1]]):
+                b = int(r['budget'])
+                val = Decimal(r['theory_all_zero'])
+                self.assertTrue(val > 0 and abs(val * 2 ** b - 1) < Decimal('1e-15'))
+                self.assertEqual(Fraction(r['theory_single_p_zero']) ** b, Fraction(1, 2 ** b))
+            for matrix, p in [([[1]], 0), ([[0]], 1)]:
+                for r in rows(matrix):
+                    self.assertEqual(Decimal(r['theory_all_zero']), p)
+                    self.assertEqual(Fraction(r['theory_single_p_zero']), p)
+            for r in rows([[1,1],[1,1]], 0):
+                self.assertEqual((r['theory_single_p_zero'], r['theory_all_zero']), ('',''))

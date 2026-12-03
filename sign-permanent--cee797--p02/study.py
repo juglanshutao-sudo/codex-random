@@ -9,6 +9,7 @@ import json
 import random
 import sys
 from contextlib import ExitStack
+from decimal import Decimal, MAX_EMAX, MIN_EMIN, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -69,6 +70,16 @@ def reference(matrix, count, components, max_rank):
     return rank, dist, var, p0
 
 
+def all_zero_probability(base, budget):
+    """Decimal display; the CSV also gives the exact base and integer exponent."""
+    if base is None:
+        return ''
+    with localcontext() as ctx:
+        ctx.prec = 24
+        ctx.Emax, ctx.Emin = MAX_EMAX, MIN_EMIN
+        return (Decimal(base.numerator) / Decimal(base.denominator)) ** budget
+
+
 def write_csv(stack, path, fields):
     formatter = csv.writer(stack.enter_context(path.open('w', newline='', encoding='utf-8')))
     formatter.writerow(fields.split())
@@ -87,7 +98,7 @@ def run(out, cases, budgets, repeats, seed, max_rank):
         reps = write_csv(stack, out / 'repeats.csv',
                          'case repeat budget score_sum mean relative_error all_zero')
         summary = write_csv(stack, out / 'summary.csv', 'case n truth budget repeats observed_mean '
-                            'observed_relative_mse theory_relative_mse observed_all_zero theory_all_zero')
+                            'observed_relative_mse theory_relative_mse observed_all_zero theory_all_zero theory_single_p_zero')
         for label, matrix, components in cases:
             count = matchings(matrix)
             rank, dist, var, p0 = reference(matrix, count, components, max_rank)
@@ -124,7 +135,7 @@ def run(out, cases, budgets, repeats, seed, max_rank):
                 summary.writerow((label, len(matrix), count, b, repeats, summed / (repeats * b),
                                   squares / (repeats * (b * count) ** 2) if count else '',
                                   float(var / (b * count ** 2)) if count and var is not None else '',
-                                  zeros / repeats, float(p0 ** b) if p0 is not None else ''))
+                                  zeros / repeats, all_zero_probability(p0, b), str(p0) if p0 is not None else ''))
             print(f'{label:<22} n={len(matrix)}  P={count}  rank={rank}  Pr[X=0]={p0}')
     (out / 'cases.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(f'结果目录 {out}')

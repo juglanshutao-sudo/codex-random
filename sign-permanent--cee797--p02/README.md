@@ -8,6 +8,7 @@ Python 3.10+，只需标准库。在本目录执行：
 
 ```sh
 python3 -B study.py --out run
+python3 -B calibrate.py --run run --tolerance 1/4
 python3 -B study.py --n 10 --budgets 4,16,64 --repeats 200 --seed 21 --out run-n10
 python3 -B study.py --matrix examples/chord.json --budgets 1,8 --repeats 200 --out run-custom
 python3 -B -m unittest -v
@@ -31,11 +32,36 @@ python3 -B audit_arithmetic.py
 
 这两种风险量给出的预算不同。四环图若只要求全零概率低于 5%，至少需要 47 次抽样；若希望相对均方根误差至多 25%，至少需要 240 次抽样。一次实验即使碰到非零值，仍可能偏离真值。
 
+## 一次估计偏离真值超过四分之一的概率
+
+`calibrate.py` 读取实验目录的矩阵清单和各组整数总分。它同时给出两种量：一次 B 抽估计的误差超限概率，以及用 R 组估计来测量 MSE 时，实测 MSE 自身的标准误。门槛可写成分数或十进制，误差恰为门槛时算作达标。以下为 96 组、B=16、容限 1/4 的结果。[完整校准数据](evidence/v3/calibration.csv)
+
+| 环的单侧大小 | 全零概率 | 理论超限率 | 实测超限组 | 实测 MSE | 实测 MSE 的理论标准误 |
+|---|---:|---:|---:|---:|---:|
+| 3+3+2 | 11.81% | 71.09% | 66 / 96 | 0.4349 | 0.06618 |
+| 2+2+2+2 | 35.61% | 62.02% | 59 / 96 | 0.8021 | 0.15698 |
+
+四环图的非零次数 K 服从 Binomial(16, 1/16)，只有 K=1 时达标。三环图须恰好 K=2 才达标。虽然四环的全零概率和相对 MSE 都更高，这个特定预算与容限下，三环的超限率更高。四环实测 MSE 与理论值 0.9375 相差 −0.86 个标准误。
+
+校准从精确单次分布统计 B 抽分数和的概率。两点分布用二项式递推；多点分布使用整数系数卷积。设 σ²、μ₄ 分别为单次估值的方差及四阶中心矩，R 组实测相对 MSE 的方差等于 [μ₄+(2B−3)σ⁴]/[R·B³·P⁴]，标准误取其平方根。z 值是实测 MSE 与预测值之差除以这个标准误。标准误描述重复整个实验时 MSE 的波动；z 列没有正态置信度解释。各预算共享前缀，跨预算行的 z 值也有关联。
+
+除单点分布外，校准先以可达分数和的格点数上界限制精确尾部计算，默认 4096，可用 `--max-states` 调整。超限的图与预算标为 `lattice_limit`，保留四阶矩和观测结果；缺少单次理论分布标为 `single_law_unavailable`。匹配数为零时，相对指标为空，状态为 `relative_undefined`。退化的零标准误使 z 值无定义。
+
+四正则 K₄,₄ 的单次估值有 0、64、256 三种。在 B=11、容限 1/4 时，卷积求得超限概率 63.3424%，96 组中实测 67 组超限。独立复验另用置换展开，在全部 65,536 个原始边签名上求得单次分布，再用多项式系数直接枚举三种估值的次数，分别核对尾概率和标准误。[K₄,₄ 完整数据](evidence/v3/k44/calibration.csv) · [独立枚举原始计数](evidence/v3/k44-audit.txt)
+
+```sh
+python3 -B study.py --matrix examples/k44.json --budgets 1,4,11 --repeats 96 --seed 53 --out run-k44
+python3 -B calibrate.py --run run-k44
+python3 -B verify_calibration.py
+```
+
 ## 检验公式的边界
 
 在单环内部从第 1 行向第 3 列加一条弦，真值从 2 变为 3。精确枚举的单次估值为 1、9，概率分别为 3/4、1/4，相对方差为 4/3，出现零的概率为 0。若把唯一新增的边接在两个各自平衡的环之间，则没有完美匹配能经过这座桥，真值 4、单次全零概率 3/4 均保留。两个加边例子的每侧度数多重集相同。判断新增边能否参与完美匹配，比只数边或数整个图的连通分量更能解释这次差异。
 
 上双对角矩阵只有对角线这一组匹配，每次估值都为 1。Hall 对照中前两行共享唯一邻居，真值和所有估值都是 0。此时相对误差与相对 MSE 无定义，CSV 对应位置留空。
+
+汇总的 `theory_all_zero` 以十进制有效数字展示严格正的小概率，`theory_single_p_zero` 保存单次风险的精确分数。将它提升到同一行的整数 `budget` 次幂即可重建精确概率。0 为不可能，1 为必然，空栏表示未取得理论分布。K₂,₂ 在预算 1075 下为 2⁻¹⁰⁷⁵，十进制显示约 2.47033×10⁻³²⁴。[V1 下溢记录](evidence/v2/before.csv) · [修订后相同输入](evidence/v2/after/summary.csv)
 
 ## 计算方法与证据
 
@@ -49,6 +75,6 @@ python3 -B audit_arithmetic.py
 
 算法思想参考以下文献；Python 实现、矩阵生成器、推导说明和输出数据均为本项目独立编写、生成。目录仅保留题录及链接，文献版权归原权利人。
 
-1. Chien、Rasmussen、Sinclair，Clifford algebras and approximating the permanent。本文参考其中实符号估计与方差问题的背景。[论文](https://people.eecs.berkeley.edu/~sinclair/clifford.pdf)
+1. Chien、Rasmussen、Sinclair，Clifford algebras and approximating the permanent。独立实符号行列式平方估计来自 Godsil 与 Gutman。Chien、Rasmussen、Sinclair 的 §3.2 分析全一 2×2 对角块族；§3.3 定理 3.7 证明前的观察 (iv) 将不交偶环和独立边的分布归约为按环数取块的情形。实符号下四块的二阶矩为 8⁴、真值为 2⁴，故相对方差为 8⁴/(2⁴)² − 1 = 15。本实验将已知规律转为固定度序列下的预算扫描，公开逐次及逐重复数据，另构造同度数多重集的弦与桥对照。[论文](https://people.eecs.berkeley.edu/~sinclair/clifford.pdf)
 2. Aditya Shrotri，博士论文第七章 Matrix Permanent。用于核对永久量与二分图完美匹配计数的对应关系。[论文](https://www.cs.rice.edu/CS/Verification/Theses/Archive/thesis-Shrotri-Aditya-PhD-2022-05.pdf#page=101)
 3. Jerrum、Sinclair，Approximating the Permanent。其近均匀匹配与计数归约提供另一条随机计数路线；本实验的运行数据只比较本目录中的算法与解析值。[论文](https://people.eecs.berkeley.edu/~sinclair/perm.pdf)
