@@ -1,0 +1,16 @@
+test_external_sender_can_distinguish_labels (test_projection.MergeRules.test_external_sender_can_distinguish_labels) ... ok
+test_receives_from_different_peers_conflict (test_projection.MergeRules.test_receives_from_different_peers_conflict) ... ok
+test_uninformed_sender_cannot_select (test_projection.MergeRules.test_uninformed_sender_cannot_select) ... ok
+test_full_loop_and_delayed_delivery (test_workflow.Commands.test_full_loop_and_delayed_delivery) ... ok
+test_global_alias_loop_rejected (test_workflow.Commands.test_global_alias_loop_rejected) ... ok
+test_hidden_selection_reports_role_and_both_source_sites (test_workflow.Commands.test_hidden_selection_reports_role_and_both_source_sites) ... ok
+test_identical_input_labels_merge_their_continuations (test_workflow.Commands.test_identical_input_labels_merge_their_continuations) ... ok
+test_known_fifo_language_all_permutations (test_workflow.Commands.test_known_fifo_language_all_permutations) ... ok
+test_known_three_role_machines (test_workflow.Commands.test_known_three_role_machines) ... ok
+test_prefix_keeps_inflight_message (test_workflow.Commands.test_prefix_keeps_inflight_message) ... ok
+test_unrelated_silent_loop_terminates_unused_role (test_workflow.Commands.test_unrelated_silent_loop_terminates_unused_role) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.438s
+
+OK

@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "line": 1,
+      "event": "Writer ! Reader red",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 1
+    },
+    {
+      "line": 2,
+      "event": "Writer ! Reader blue",
+      "from": 1,
+      "to": 2,
+      "channel_depth": 2
+    },
+    {
+      "line": 3,
+      "event": "Reader ? Writer red",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 1
+    },
+    {
+      "line": 4,
+      "event": "Reader ? Writer blue",
+      "from": 1,
+      "to": 2,
+      "channel_depth": 0
+    }
+  ],
+  "cursors": {
+    "Writer": 2,
+    "Reader": 2
+  },
+  "queues": {}
+}

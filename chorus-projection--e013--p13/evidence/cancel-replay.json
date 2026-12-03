@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "line": 1,
+      "event": "Client ! Desk cancel",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 1
+    },
+    {
+      "line": 2,
+      "event": "Desk ? Client cancel",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 0
+    },
+    {
+      "line": 3,
+      "event": "Desk ! Courier stop",
+      "from": 1,
+      "to": 3,
+      "channel_depth": 1
+    },
+    {
+      "line": 4,
+      "event": "Courier ? Desk stop",
+      "from": 0,
+      "to": 2,
+      "channel_depth": 0
+    }
+  ],
+  "cursors": {
+    "Client": 1,
+    "Desk": 3,
+    "Courier": 2
+  },
+  "queues": {}
+}

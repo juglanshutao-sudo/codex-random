@@ -1,0 +1,83 @@
+{
+  "transport": [
+    {
+      "arrival": [
+        "old+",
+        "old-",
+        "new+"
+      ],
+      "visible_sums": [
+        10,
+        0,
+        17
+      ]
+    },
+    {
+      "arrival": [
+        "old+",
+        "new+",
+        "old-"
+      ],
+      "visible_sums": [
+        10,
+        27,
+        17
+      ]
+    },
+    {
+      "arrival": [
+        "old-",
+        "old+",
+        "new+"
+      ],
+      "visible_sums": [
+        0,
+        0,
+        17
+      ]
+    },
+    {
+      "arrival": [
+        "old-",
+        "new+",
+        "old+"
+      ],
+      "visible_sums": [
+        0,
+        17,
+        17
+      ]
+    },
+    {
+      "arrival": [
+        "new+",
+        "old+",
+        "old-"
+      ],
+      "visible_sums": [
+        17,
+        27,
+        17
+      ]
+    },
+    {
+      "arrival": [
+        "new+",
+        "old-",
+        "old+"
+      ],
+      "visible_sums": [
+        17,
+        17,
+        17
+      ]
+    }
+  ],
+  "network_timestamps": [
+    3
+  ],
+  "commit_before": 3,
+  "fossils": [
+    2
+  ]
+}

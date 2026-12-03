@@ -1,0 +1,13 @@
+{
+  "horizon": 8,
+  "initial": {"stock": 10, "dock": 0},
+  "rules": {
+    "reserve": {"op": "add"},
+    "offer": {"op": "add", "send": {"to": "dock", "kind": "load", "delay": 1, "value": "state", "at_least": 10}},
+    "load": {"op": "add"}
+  },
+  "roots": [
+    {"id": "offer", "t": 5, "to": "stock", "kind": "offer", "value": 1},
+    {"id": "debit", "t": 3, "to": "stock", "kind": "reserve", "value": -7}
+  ]
+}
