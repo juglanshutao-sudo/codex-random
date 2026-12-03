@@ -22,7 +22,8 @@ assert swapped["axis1_deg"]==90 and swapped["matched_max_deg"]==0 and swapped["p
 rows["permutation"]=swapped
 for tag,x in (("inner_repeat",[1,1,2]),("outer_repeat",[1,2,2]),("below_resolution",[1,np.nextafter(1.,2.),2])):
     m=metrics(np.diag(x),np.diag(x))
-    assert m["axis1_deg"] is None
+    assert m["axis1_deg"] == (0.0 if tag=="outer_repeat" else None)
+    assert m["axis2_deg"] is None and m["matched_max_deg"] is None
     assert (m["plane_deg"] is None)==(tag=="outer_repeat")
     rows[tag]=m
 a=np.diag([1.,1.00000001,1.00050001])

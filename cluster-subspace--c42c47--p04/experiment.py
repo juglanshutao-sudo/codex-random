@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 import numpy as np
 import scipy
+from refine import crossing
 from eiglab import coupling, metrics, plane_rotation
 
 DEFAULT_RTOL = 32 * np.finfo(float).eps
@@ -95,15 +96,20 @@ def boundaries(rows,threshold):
         for phi in range(0,91,15):
             previous=None
             first=None
+            missing=False
             for r in rows:
                 if (r["inner_over_eta"],r["phi_deg"])!=(dr,phi):
                     continue
-                if r["plane_deg"] is not None and r["plane_deg"]>threshold:
+                if r["plane_deg"] is None:
+                    missing=True
+                    continue
+                if r["plane_deg"]>threshold:
                     first=r["outer_over_eta"]
                     break
                 previous=r["outer_over_eta"]
             out.append({"inner_over_eta":dr,"phi_deg":phi,"threshold_deg":threshold,
-                        "first_above_ratio":first,"previous_ratio":previous})
+                        "first_above_ratio":first,"previous_ratio":previous,
+                        **crossing(dr,phi,threshold,first,previous,missing)})
     return out
 
 

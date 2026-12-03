@@ -45,10 +45,14 @@ for row in bounds:
     lo=float(row["first_above_ratio"])
     hi=float(row["previous_ratio"] or lo)
     br.plot([lo,hi],[phi,phi],lw=3,color="#9aafa9")
-    br.plot(lo,phi,"o",color="#08786f",ms=5)
+    critical = row.get("critical_ratio")
+    if critical:
+        br.plot(float(critical),phi,"D",color="#08786f",ms=4.8)
+    else:
+        br.plot(lo,phi,"o",color="#08786f",ms=5)
 br.set(xlabel=r"Outer gap  $g/\eta$",ylabel="Perturbation direction (degrees)",yticks=list(range(0,91,15)))
 br.set_xlim(left=0)
-fig.text(.09,.038,"Dots give the first sampled exceedance. Each short bar reaches the preceding sampled gap.",
+fig.text(.09,.038,"Bars span successive samples. Diamonds mark refined crossings; 0° is a change in cluster membership." if "critical_ratio" in bounds[0] else "Dots give the first sampled exceedance. Each short bar reaches the preceding sampled gap.",
          fontsize=9,color="#4c626c")
 with args.png.open("xb") as f:
     fig.savefig(f,format="png",dpi=155)
