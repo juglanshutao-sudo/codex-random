@@ -4,9 +4,9 @@
   "title": "河岸最后一盏灯 · The Ferry Scroll",
   "category": "A",
   "core_mechanism": "手动推移一幅连续河岸画带，在五个停点把固定影片依次对成桥墩、船篷与灯罩，前摇、停摇和回摇决定揭示时机。双轴纸卷套件与数字景窗等比。",
-  "version": "V1",
-  "status": "ready_for_independent_review",
+  "version": "V3",
+  "status": "ready_for_independent_recheck",
   "run": "python3 -m http.server 8012 --bind 127.0.0.1",
-  "demo": "evidence/performance.webp",
-  "review": "reviews/"
+  "demo": "examples/crossing.ferry.json",
+  "review": "reviews/product.md"
 }

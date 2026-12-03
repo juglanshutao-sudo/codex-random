@@ -105,7 +105,7 @@ def pier(x,y,s):
         line(f"M{k} -3l4 -2","#cba678",.8)
     end()
 
-raw(f'<svg xmlns="http://www.w3.org/2000/svg" width="{LENGTH}" height="{HEIGHT}" viewBox="0 0 {LENGTH} {HEIGHT}">')
+raw(f'<svg xmlns="http://www.w3.org/2000/svg" width="{LENGTH}" height="{HEIGHT}" preserveAspectRatio="none" viewBox="0 0 {LENGTH} {HEIGHT}">')
 raw('''<defs>
 <linearGradient id="sky"><stop stop-color="#f1d6a8"/><stop offset=".25" stop-color="#e5bd87"/><stop offset=".49" stop-color="#aeb6a4"/><stop offset=".68" stop-color="#9aa5a0"/><stop offset=".82" stop-color="#889899"/><stop offset="1" stop-color="#677d82"/></linearGradient>
 <linearGradient id="water"><stop stop-color="#a1ada0"/><stop offset=".24" stop-color="#aab1a0"/><stop offset=".47" stop-color="#859e9a"/><stop offset=".73" stop-color="#779391"/><stop offset="1" stop-color="#577a7c"/></linearGradient>
@@ -234,4 +234,4 @@ for x,w,y in [(743,88,256),(1453,118,234),(2275,125,273),(2939,115,252),(3740,10
 rect(0,0,LENGTH,HEIGHT,"url(#fiber)")
 raw('</svg>')
 (ROOT/"assets/river.svg").write_text("".join(parts))
-(ROOT/"assets/shadow.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300"><path d="{MASK}" fill="{ink}"/></svg>')
+(ROOT/"assets/shadow.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" preserveAspectRatio="none" viewBox="0 0 800 300"><path d="{MASK}" fill="{ink}"/></svg>')

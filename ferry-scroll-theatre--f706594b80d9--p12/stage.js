@@ -24,8 +24,9 @@ wheel.tabIndex = 0;
 wheel.setAttribute('aria-label', '摇柄，顺时针正摇，逆时针回摇');
 wheel.setAttribute('aria-valuemin', '0');
 wheel.setAttribute('aria-valuemax', String(limit));
-function moveTo(target) {
+function moveTo(target, source = "performer") {
   position = Math.min(limit, Math.max(0, target));
+  if (source === "performer") window.dispatchEvent(new CustomEvent("ferry-move", {detail: position}));
   const index = Math.round(position / cueStep);
   const cue = SCORE[index];
   paper.style.transform = 'translateX(' + (-100 * position / (limit + 800)) + '%)';

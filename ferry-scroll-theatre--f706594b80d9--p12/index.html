@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>河岸最后一盏灯 · The Ferry Scroll</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="screen.css">
-<script defer src="assets/score.js"></script><script defer src="stage.js"></script></head>
+<script defer src="assets/score.js"></script><script defer src="stage.js"></script><script defer src="recorder.js"></script></head>
 <body><header><div class="mast"><div class="imprint"><img src="assets/mark.svg" alt=""><span>河岸纸剧社<small>RIVERSIDE PAPER THEATRE</small></span></div>
 <a class="print-link" href="kit/ferry-scroll.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg>打印演出套件<span>PDF ↗</span></a></div></header>
 <main><section class="title-row"><div><p class="eyebrow"><i></i> 手摇纸剧场 <span>/</span> A MOVING PANORAMA</p><h1>河岸最后一盏灯</h1></div><p class="english">The Ferry Scroll</p></section>
-<section class="cabinet" aria-label="可操作的河岸长卷"><div class="rail top"><i></i><span>RIVERSIDE &nbsp; / &nbsp; 移景台</span><i></i></div>
+<section class="cabinet" aria-label="可操作的河岸长卷"><div class="rail top"><i></i><span>RIVERSIDE &nbsp; / &nbsp; 移景台</span><button type="button" id="stage-action" hidden></button><i></i></div>
 <div class="aperture" id="window" tabindex="0" role="slider" aria-label="拖动长卷；方向键调卷，Home 和 End 至首尾" aria-valuemin="0" aria-valuemax="3040" aria-valuenow="0">
 <img class="paper" src="assets/river.svg" alt="" draggable="false"><img class="shadow" src="assets/shadow.svg" alt="" draggable="false"></div>
 <div class="rail bottom"><i></i><span id="stage-caption">第一幕 · 候潮</span><i></i></div></section>
@@ -13,8 +13,13 @@
 <div class="score-label"><span class="cue-number" id="cue-count">01 / 05</span><span>演出停点</span><span class="rule"></span></div>
 <nav id="stops" aria-label="五幕停点"></nav></div>
 <div class="drive"><div class="wheel" id="wheel" aria-hidden="true"><div class="pointer"></div><div class="hub"></div></div>
-<div class="drive-body"><span class="control-label">手动摇卷</span><div class="buttons"><button id="back" aria-label="回摇，按住连续后退">← 回摇</button><button id="forward" aria-label="正摇，按住连续前进">正摇 →</button></div></div></div>
+<div class="drive-body"><span class="control-label">按住摇卷，松手即停</span><div class="buttons"><button id="back" aria-label="回摇，按住连续后退">← 回摇</button><button id="forward" aria-label="正摇，按住连续前进">正摇 →</button></div></div></div>
 </section>
 <section class="script" aria-label="本幕表演谱"><div class="act"><span class="eyebrow"><i></i> 本幕台本</span><h2 id="act-title">候潮</h2><em id="act-en">The waiting quay</em></div><div class="dialogue" aria-live="polite" aria-atomic="true"><p><b id="speaker"></b><span id="line"></span></p><p><b id="reply"></b><span id="answer"></span></p><div class="direction"><strong>摇卷提示</strong><span id="action"></span></div></div></section>
-<details><summary>怎样表演这出纸剧？</summary><p>把五个幕名当作停摇记号。拖动画面或绕着圆柄转动，就能用快慢控制走船；按住正摇或回摇也可以，松手即停。点幕名可对准该幕。</p><p>键盘聚焦景窗或圆柄，← → 细摇，Shift 加方向键大步移动，Home / End 到达首尾。也可用 Tab 选择幕名和摇卷按钮。台词随场景更新，慢慢念，完全由你决定何时继续。</p><p><a href="kit/ferry-scroll.pdf" download>下载纸剧场图纸与五幕表演谱（A4 横向 PDF）</a></p></details>
+<section class="recorder" id="recorder" aria-labelledby="recorder-title">
+<div class="rec-head"><div><span class="eyebrow"><i></i> 排练手记</span><h2 id="recorder-title">我的手摇谱</h2></div><span class="rec-state" id="rec-state" role="status">就绪</span></div>
+<p class="rec-help">开始记录后照常摇卷、停顿和念白。结束时可按原来的节奏重演。</p>
+<div class="rec-tools"><button id="rec-start" type="button">● 开始记录</button><button id="rec-play" type="button" disabled>▶ 回放</button><button id="rec-open" type="button">打开谱</button><button id="rec-save" type="button" disabled>导出谱</button><a href="examples/crossing.ferry.json" download>下载示例谱</a><input type="file" id="rec-file" hidden accept=".json,application/json"></div>
+<div id="rec-chart" hidden><div class="chart-body"><div class="y-axis"><span>归渡</span><span>候潮</span></div><svg viewBox="0 0 760 90" preserveAspectRatio="none" aria-label="卷位随时间变化。水平段停摇，下降段回摇。"><path class="grid" d="M0 2H760M0 23H760M0 45H760M0 67H760M0 88H760"/><path id="trace"/><line id="playhead" y1="0" y2="90"/></svg></div><div class="timeline"><label for="rec-seek">演出时间</label><input type="range" id="rec-seek" min="0" max="1" value="0" step="1"><output id="rec-time">0:00 / 0:00</output></div></div>
+</section><details><summary>怎样表演这出纸剧？</summary><p>把五个幕名当作停摇记号。拖动画面或绕着圆柄转动，就能用快慢控制走船；按住正摇或回摇也可以，松手即停。点幕名可对准该幕。</p><p>键盘聚焦景窗或圆柄，← → 细摇，Shift 加方向键大步移动，Home / End 到达首尾。也可用 Tab 选择幕名和摇卷按钮。台词随场景更新，慢慢念，完全由你决定何时继续。</p><p><a href="kit/ferry-scroll.pdf" download>下载纸剧场图纸与五幕表演谱（A4 横向 PDF）</a></p></details>
 </main><footer><span>河岸纸剧社</span><span>THE FERRY SCROLL</span></footer></body></html>

@@ -16,6 +16,14 @@ python3 -m http.server 8012 --bind 127.0.0.1
 - **用键盘**　Tab 进入景窗或摇柄。← → 细摇，Shift 加方向键走大步，Home / End 到达首尾。五个幕名也可用 Tab 和 Enter 直接选择。
 - **纸上演出**　[下载六页 A4 横向套件](kit/ferry-scroll.pdf)。按实际大小打印，量好第 1 页的 50 mm 校准线。第 1 页做固定窗和影片，第 2–5 页拼画带，第 6 页是五幕表演谱。纸箱、两根铅笔和透明胶带需自备。
 
+## 把一次演出留成手摇谱
+
+在台本下方的「我的手摇谱」点「开始记录」，景窗会回到眼前。按自己的节奏摇卷，念白时松手。点景窗右上角的「结束」后，时间图上的水平段对应停顿，下降段对应倒摇。点「回放」即可重演，也可暂停后拖时间轴，从指定时刻继续。回放中手动摇卷即可接手。
+
+「导出谱」保存一个 `.ferry.json` 文件；换一台设备后，用「打开谱」读取。浏览器也会在同一网站保存最近完成的谱。打开[这份演出示例](examples/crossing.ferry.json)可以试演五幕之间的两次短暂倒摇。文件内存放毫秒时间、卷位和总时长，念白由表演者现场完成。
+
+[录制中的舞台](evidence/recording.png) · [回放与时间图](evidence/replay.png) · [手机上的手摇谱](evidence/score-narrow.png)
+
 ## 作品与证据
 
 [浏览原幅长卷](assets/river.svg) · [观看浏览器实录](evidence/performance.webp) · [看数字与纸样对照](evidence/print-match.jpg)
@@ -34,8 +42,9 @@ python3 tests/v0.py
 python3 src/art.py
 python3 src/kit.py
 python3 tests/performance.py --output /tmp/ferry-scroll-check
+python3 tests/score.py --output /tmp/ferry-scroll-score
 ```
 
-最后一步临时启动回环文件服务，真实拖动、转柄、长按、下载 PDF，并在 320 px 宽的触控环境派发触摸事件。它用 MuPDF 读取导出的 PDF，裁出四张画带，检查三条重叠边，再把纸样影片合成到五处停点，逐张与浏览器渲染比较。运行时间与点击时序会让长按的具体位移略有变动。
+表演与乐谱测试均临时启动回环文件服务，真实拖动、转柄、长按、下载 PDF，并在 320 px 宽的触控环境派发触摸事件。纸样测试用 MuPDF 读取成品中的黑色箭尖及读数口墨线，由实测中心裁出五幕，再与浏览器画面对照。乐谱测试实录一场演出，在新的浏览器会话打开下载文件，拿实际画带位移和五张停点截图核验节奏与落点。运行时间与点击时序会让长按的具体位移略有变动。
 
-[参照与设计](evidence/research.md) · [V0](evidence/v0.md) · [V1](evidence/v1.md)。独立评审记录由评审者另行写入 `reviews/`。当前验证覆盖数字表演与 PDF 重拼，尚无纸箱装配、真实人群辨识或印刷色样的实测。
+[参照与设计](evidence/research.md) · [V0](evidence/v0.md) · [V1](evidence/v1.md) · [V2 纸样修正](evidence/v2.md) · [V3 排练与回放](evidence/v3.md) · [独立评审](reviews/product.md)。当前验证覆盖数字表演与 PDF 重拼，尚无纸箱装配、真实人群辨识或印刷色样的实测。

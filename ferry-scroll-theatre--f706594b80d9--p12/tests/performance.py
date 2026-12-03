@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from local_server import serving
+from registration import measure
 
 def crop_mm(image, left, top, width, height):
     unit = 1/.24
@@ -29,16 +30,21 @@ def proof(pdf, frames, destination):
     for p in doc:
         px = p.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False)
         images.append(Image.frombytes("RGB",(px.width,px.height),px.samples))
+    register=measure(doc,destination)
+    widths=(1040,1020,1060,1040)
+    edge=0
     assembled = Image.new("RGB",(4160,300),"white")
     prev = None
     seams = []
     for i,page in enumerate(images[1:5]):
-        strip = crop_mm(page,15,42,259.2 if i<3 else 249.6,72)
+        width=widths[i]
+        strip = crop_mm(page,15,42,(width+(40 if i<3 else 0))*.24,72)
         if prev:
             # Remove outline edges when matching each repeated 9.6 mm join.
-            a=prev.crop((1043,4,1077,296));b=strip.crop((3,4,37,296))
+            a=prev.crop((widths[i-1]+3,4,widths[i-1]+37,296));b=strip.crop((3,4,37,296))
             seams.append(round(mean(ImageStat.Stat(ImageChops.difference(a,b)).mean),3))
-        assembled.paste(strip.crop((0,0,1040,300)),(i*1040,0));prev = strip
+        assembled.paste(strip.crop((0,0,width,300)),(edge,0));prev = strip
+        edge+=width
     assert max(seams)<8, seams
     assert ImageStat.Stat(assembled.crop((4,4,150,296))).mean[0]>248
     assert ImageStat.Stat(assembled.crop((4005,4,4153,296))).mean[0]>248
@@ -49,8 +55,9 @@ def proof(pdf, frames, destination):
     mask=mask.point(lambda p:255 if p>110 else 0)
     mae=[]
     strips=[]
+    reveal_mae=[]
     for i,frame in enumerate(frames):
-        start=160+i*760
+        start=round(register["trim_offsets_from_actual_ink_units"][i])
         work=assembled.crop((start,0,start+800,300))
         work.paste(guide,(0,0),mask)
         digital=frame.resize((800,300),Image.Resampling.LANCZOS)
@@ -58,8 +65,14 @@ def proof(pdf, frames, destination):
         a=work.crop((3,3,797,297)).resize((397,147),Image.Resampling.BOX)
         b=digital.crop((3,3,797,297)).resize((397,147),Image.Resampling.BOX)
         mae.append(round(mean(ImageStat.Stat(ImageChops.difference(a,b)).mean),3))
+        if 1<=i<=3:
+            # Tight zone around the actual seam between mask and each supporting object.
+            d=digital.crop((411,149,513,189)).resize((51,20),Image.Resampling.BOX)
+            q=work.crop((411,149,513,189)).resize((51,20),Image.Resampling.BOX)
+            reveal_mae.append(round(mean(ImageStat.Stat(ImageChops.difference(d,q)).mean),3))
         strips.append((a,b))
     assert max(mae)<12, mae
+    assert max(reveal_mae)<18, reveal_mae
     proof_sheet=Image.new("RGB",(824,5*169+56),"#f7f2e7")
     pen=ImageDraw.Draw(proof_sheet)
     pen.text((8,6),"DIGITAL STAGE / BROWSER",fill="#263832")
@@ -89,7 +102,7 @@ def proof(pdf, frames, destination):
                     break
         if run:break
     assert run is not None and abs(run*.24-50)<.5,run
-    return {"A4_pages":len(doc),"join_MAE_RGB_0_255":seams,"five_composite_MAE_RGB_0_255":mae,"leader_mm_each":38.4,"measured_calibration_mm":round(run*.24,2)}
+    return {"A4_pages":len(doc),"join_MAE_RGB_0_255":seams,"five_composite_MAE_RGB_0_255":mae,"pier_canopy_lamp_local_MAE":reveal_mae,"leader_mm_each":38.4,"measured_calibration_mm":round(run*.24,2)}
 
 def main():
     parser=argparse.ArgumentParser()
