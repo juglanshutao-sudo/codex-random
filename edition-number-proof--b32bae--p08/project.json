@@ -1,0 +1,27 @@
+{
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P08",
+  "owner": "20261202-b32bae84e856/P08",
+  "slot": "P08",
+  "title": "封底书号校样 · Edition Number Proof",
+  "category": "C",
+  "core_mechanism": "按 ISBN 范围 XML 的两级闭区间确定分段，关联出版社版次登记、封底展示号与 EAN 主码，定位校验位正确的跨 SKU 错配。",
+  "status": "V1",
+  "version": "V1",
+  "demo": "index.html",
+  "run": "python -m http.server 48108 --bind 127.0.0.1",
+  "keywords": [
+    "ISBN",
+    "EAN-13",
+    "出版印前",
+    "范围校验",
+    "SKU",
+    "版次错配"
+  ],
+  "evidence": {
+    "desktop": "evidence/desktop.png",
+    "mobile": "evidence/mobile.png",
+    "test_results": "evidence/v1-results.json",
+    "report": "evidence/proof.html"
+  }
+}
