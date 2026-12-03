@@ -14,3 +14,7 @@ Wrote, timed and synthesized three original percussion scenes. Exported three st
 * This environment supplied a file-backed audio device. Physical headphone monitoring and subjective listener reports remain unverified. The playback check documents decoded sound and signal arriving at the player output.
 
 Verification dependencies are FFmpeg, ffprobe and ffplay with the SDL disk driver; these are separate from the listening edition itself. The saved scores, synthesis and geometry were authored for this edition. No recordings, melodies or figures were copied from the research sources.
+
+## V2 · A player can follow the two routes on paper
+
+Independent playback and score review found that the times on the walking map could not be recovered from the printed edition. The rebuilt score gives each walking keyframe in seconds and both performers’ positions in metres. Movement 2 distinguishes holding at the opening from restarting the long pattern at 14.24 s. In movement 3 the walking turn occurs at 13.10 s and the reversed percussion cue occurs at 13.43 s. The three pages were regenerated and their text extracted with pdftotext; the rasterized third page showed the timing table alongside the map. All six existing geometry, playback and failure-path tests passed. [Tests](evidence/V2-tests.txt) · [Performing score](walking-score.pdf)

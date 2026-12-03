@@ -26,7 +26,7 @@ def write_score(files, dest):
             caption(.08,.795,p["subtitle"],size=15,style="italic",family="DejaVu Serif")
             caption(.08,.728,"PLAN   /   METRES",size=9,weight="bold")
             caption(.92,.728,"▲  striker       ○  listener       |  post",ha="right",size=9)
-            ax=fig.add_axes([.10,.49,.81,.205],facecolor=PAPER)
+            ax=fig.add_axes([.085,.49,.54,.205],facecolor=PAPER)
             row=np.array(posts(p))
             ax.scatter(*row.T,s=55,marker="|",lw=1.2,color=INK)
             route=np.array(p["path"])
@@ -39,6 +39,12 @@ def write_score(files, dest):
                     if x0!=x1 or y0!=y1:
                         a=np.array([x0,y0]); d=np.array([x1-x0,y1-y0])
                         ax.annotate("",a+.58*d,a+.40*d,arrowprops=dict(arrowstyle="->",color=color,lw=1.2))
+            # Keep every timed vertex in print, including different times spent at one point.
+            caption(.65,.685,"WALKING KEYFRAMES",size=8,weight="bold")
+            caption(.65,.658,"time (s)    striker (x,y)      listener (x,y)",size=7.4,family="DejaVu Sans Mono")
+            for n,(seconds,sx,sy,lx,ly) in enumerate(route):
+                data=f"{seconds:>5.2f}     ({sx:5.2f},{sy:4.2f})     ({lx:5.2f},{ly:4.2f})"
+                caption(.65,.63-n*.025,data,size=7.2,family="DejaVu Sans Mono")
             ax.set_aspect("equal",adjustable="box")
             ax.set_ylim(-1,5.4)
             ax.set_xlim(min(row[:,0].min(),route[:,[1,3]].min())-1,
@@ -62,7 +68,7 @@ def write_score(files, dest):
             st.spines[["top","left","right"]].set_visible(False)
             st.tick_params(axis="y",length=0,labelsize=9,pad=9)
             st.tick_params(axis="x",length=3,labelsize=8)
-            caption(.08,.181,"WALKING INSTRUCTIONS",size=9,weight="bold")
+            caption(.08,.181,"PERFORMANCE CUES",size=9,weight="bold")
             for i,(t,cue) in enumerate(p["guide"]):
                 caption(.08,.145-i*.033,f"{t:05.2f} s",size=9,family="DejaVu Sans Mono")
                 caption(.19,.145-i*.033,cue,size=10.3)
