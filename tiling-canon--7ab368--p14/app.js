@@ -33,7 +33,8 @@ function drawCover(){
 function inspect(beat){
   picked=beat;
   const xs=C.sourceMap(state)[beat];
-  $('readout').textContent='格 '+beat+'  /  '+(xs.length?xs.map(x=>'声部 '+(x.voice+1)+'（动机 '+x.a+' + 入场 '+x.b+'）').join('、'):'空拍，没有声部击响');
+  const audible=xs.filter(hit=>!state.muted[hit.voice]).length;
+  $('readout').textContent='格 '+beat+'  /  '+(xs.length?xs.map(x=>'声部 '+(x.voice+1)+'（动机 '+x.a+' + 入场 '+x.b+'）').join('、'):'总谱空拍')+' · 当前可听 '+audible+' 击';
   document.querySelectorAll('.beat').forEach((el,i)=>{el.classList.toggle('picked',i===beat);el.setAttribute('aria-pressed',String(i===beat));});
 }
 function displayBeat(i){
@@ -65,6 +66,24 @@ async function start(reset=false){
     update();
   }catch(error){stop();notify('试听失败：'+error.message);}
 }
+function toggleMute(voice){
+  const muted=state.muted.slice();
+  muted[voice]=!muted[voice];
+  state=C.project({...state,muted});
+  if(source){
+    const mix=C.synth(state);
+    const buffer=context.createBuffer(2,mix.left.length,mix.rate);
+    buffer.copyToChannel(mix.left,0);buffer.copyToChannel(mix.right,1);
+    const previous=source, next=context.createBufferSource();
+    next.buffer=buffer;next.loop=true;next.connect(context.destination);
+    const at=context.currentTime+.015;
+    next.start(at,(at-clock)%buffer.duration);
+    previous.onended=()=>previous.disconnect();
+    previous.stop(at);
+    source=next;
+  }
+  archive();makeGrid();live=-1;
+}
 function update(s, rescan=true){
   const valid=C.project(s);
   stop();state=valid;picked=Math.min(picked,state.n-1);archive();
@@ -84,17 +103,19 @@ function makeGrid(){
     const row=make('div','gridrow'),label=make('div','track'),inst=C.instrument(state,v);
     const mute=make('button');mute.setAttribute('aria-pressed',String(state.muted[v]));mute.setAttribute('aria-label','静音声部 '+(v+1)+' '+C.drums[inst]);
     mute.title='切换静音：'+C.drums[inst];mute.append(make('small','',String(v+1).padStart(2,'0')),document.createTextNode(C.drums[inst]));
-    mute.onclick=()=>{const muted=[...state.muted];muted[v]=!muted[v];change({muted});};label.append(mute);
+    mute.onclick=()=>toggleMute(v);label.append(mute);
     const phaseSelect=make('select');phaseSelect.setAttribute('aria-label','声部 '+(v+1)+' 入场');
     for(let i=0;i<state.n;i++)option(phaseSelect,i,'+'+i);
     phaseSelect.value=phase;phaseSelect.onchange=()=>{const phases=[...state.phases];phases[v]=Number(phaseSelect.value);change({phases});};
     label.append(phaseSelect);row.append(label);
     beats.forEach((xs,i)=>{const hit=xs.some(x=>x.voice===v),c=make('span','cell'+(hit?'':' empty'),hit?C.symbols[inst]:'·');
-      if(hit)c.style.color=sheen[inst];c.dataset.beat=i;row.append(c);});
+      if(hit){c.style.color=sheen[inst];if(state.muted[v])c.style.opacity='.35';}c.dataset.beat=i;row.append(c);});
     grid.append(row);
   });
   const gaps=beats.filter(xs=>!xs.length).length,clash=beats.filter(xs=>xs.length>1).length;
-  $('coverage').textContent=gaps||clash?'空拍 '+gaps+' 格 · 合击 '+clash+' 格':'✓ '+state.n+' / '+state.n+' 格恰响一声';
+  const sounding=beats.map(xs=>xs.filter(x=>!state.muted[x.voice]).length);
+  const written=gaps||clash?'空拍 '+gaps+' 格 · 合击 '+clash+' 格':state.n+' / '+state.n+' 格各一击';
+  $('coverage').textContent='总谱 '+written+' ｜ 可听 '+sounding.filter(x=>x>0).length+' / '+state.n+' 格';
   inspect(picked);
 }
 function paint(){

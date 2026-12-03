@@ -30,6 +30,12 @@ def main(capture):
         tab.locator('#restart').click();tab.wait_for_function("document.querySelector('#play').textContent.includes('暂停')")
         tab.get_by_label('静音声部 1 低鼓').click()
         assert tab.get_by_label('静音声部 1 低鼓').get_attribute('aria-pressed')=='true'
+        assert '暂停' in tab.locator('#play').inner_text()
+        assert '可听 9 / 12' in tab.locator('#coverage').inner_text()
+        for i in [1,2,3]: tab.locator('.track button').nth(i).click()
+        assert '可听 0 / 12' in tab.locator('#coverage').inner_text()
+        assert '暂停' in tab.locator('#play').inner_text()
+        for i in [1,2,3]: tab.locator('.track button').nth(i).click()
         tab.get_by_label('声部 2 入场').select_option('4');assert '空拍 2 格 · 合击 2 格' in tab.locator('#coverage').inner_text()
         tab.locator('#bpm').fill('152');tab.locator('#bpm').press('Tab')
         tab.locator('#loops').select_option('2')
