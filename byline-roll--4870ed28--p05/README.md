@@ -37,9 +37,11 @@ python -m json.tool attribution.json
 - **counts** 记录每个规范身份的旧、新和净提交数。不同身份对调提交可能使所有净数都为零。
 - **flows** 记录所有非空的「旧身份 → 新身份」和计数，包括保留原身份的提交。每条流的 witness 是其中字典序最小的完整对象 ID，不依赖日志输出顺序。
 - **merges / splits** 按新身份是否接收多个旧身份、旧身份是否流向多个新身份定义。同一身份可以同时参与合并和拆分；单独改名也是迁移，但各只有一端时两者都不计。
+- **resolved_revisions** 保留本次实际传给日志遍历的完整提交 ID。前缀 `^` 表示排除该提交及其祖先。即使稍后移动发布标签，也能用这些 ID 向本地 Git 查询原范围。
+- **walk_sha256** 对遍历到的每个完整提交 ID 加 ASCII 换行后，按遍历顺序计算 SHA-256。即使固定了端点，补全浅克隆或替换对象仍可能影响可见历史；该摘要可核对实际遍历是否一致。
 - **maps_sha256** 记录本次实际读入的两份规则的字节摘要，便于核对文件版本。原始提交及被审目录中的规则都只读。
 
-空范围生成零提交报告。找不到仓库、修订或映射文件返回退出码 2 和 stderr，修正参数可直接重跑。映射语法交由本机 Git 解释；Git 可以忽略个别格式错误的行。工具要求映射返回的署名可按 UTF-8 解码，分析结果只覆盖本地可见的历史（浅克隆相应受限）。
+两个端点相同等合法空范围会生成零提交报告。轻量和注解标签均可作端点。tree、blob、未知修订或映射文件缺失时返回退出码 2，错误写入 stderr，修正后可直接重跑。映射语法交由本机 Git 解释；Git 可以忽略个别格式错误的行。工具要求映射返回的署名可按 UTF-8 解码，分析结果只覆盖本地可见的历史（浅克隆相应受限）。
 
 ## 依据和验证
 
@@ -52,6 +54,19 @@ python -B evidence/probe.py
 python -B -m unittest discover -s tests -v
 ```
 
-V0 复现附加规则串入旧归属的问题，并验证隔离环境的确切输出。V1 建立真实标签范围、批量映射、流量聚合、文本/JSON 及失败后重试。集成测试用 git shortlog -se 核对两侧边际计数，并用 git show 核实每股流的见证。当前版本在内存读取日志；大仓库的峰值内存及规则变更时的完整历史复查仍待进一步验证。[预研](evidence/design.md) · [探针输出](evidence/v0.txt) · [V1 测试](evidence/v1-tests.txt)
+V0 复现附加规则串入旧归属的问题，并验证隔离环境的确切输出。V1 建立真实标签范围、批量映射、流量聚合、文本/JSON 及失败后重试。集成测试用 git shortlog -se 核对两侧计数，并用 git show 核实每条流的见证。[预研](evidence/design.md) · [探针输出](evidence/v0.txt) · [V1 测试](evidence/v1-tests.txt)
+
+V2 处理独审发现的输入错误。原版本对 `r2^{tree}`、`r1..r2^{tree}` 和 `r1^{tree}..r2` 都返回成功。现在先让 Git 展开包含/排除的端点，再用 git cat-file 批量验证每一端可剥离至 commit，随后用固定对象 ID 遍历。回归覆盖注解标签、合法空范围、非提交对象和标签移动后的旧范围复查。[独审初检](../_lab/batches/20261202-4870ed28/reviews/tools/P05/review.md) · [修正前](evidence/v2-before.txt) · [修正后](evidence/v2-after.txt)
+
+V3 按提交逐行读日志，内存只保留每个原始身份的计数和最小见证，以及最后汇总所需的映射和流。四万枚真实提交、12 个原始身份的对照中，两个版本均报告 40,000 枚迁移、12 → 3 个身份。边际计数、流量、各条见证及规则文件的联合摘要也逐字节一致。Python tracemalloc 峰值从 10,411,138 字节降到 99,051 字节（该输入约减 99.05%）。测量覆盖本次 Python 比较调用，未计入 Git 子进程 RSS。全是不同作者的仓库仍须为每位作者保留状态。[V1 原始测量](evidence/40k-v1.json) · [V3 原始测量](evidence/40k-v3.json) · [完整测试](evidence/v3-tests.txt)
+
+要重建这份对照，在项目目录执行下列命令。历史生成器固定每个提交的父对象、作者、时间戳和消息；以 HEAD 和结果摘要核对复现。两次测量请在不同 Python 进程运行。仓库空间不足时可用 `--size` 生成更小的试验。
+
+```sh
+python -B evidence/history_bench.py create /tmp/byline-40000
+python -B evidence/history_bench.py measure /tmp/byline-40000
+git show 9b16c4f6cbf86d12fb0efddf2a4ed4187a4452aa:byline-roll--4870ed28--p05/run.py > /tmp/byline-v1.py
+python -B evidence/history_bench.py measure /tmp/byline-40000 --program /tmp/byline-v1.py
+```
 
 项目编号 20261202-4870ed28-P05，C 类，负责人 /root/p05。

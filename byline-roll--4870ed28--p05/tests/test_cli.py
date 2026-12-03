@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -56,6 +57,34 @@ class CLI(unittest.TestCase):
         self.assertEqual(self.report("--rev", "r1..r2")["commits"], 4)
         report = self.report("--rev", "r1..r1")
         self.assertEqual((report["commits"], report["flows"]), (0, []))
+
+    def test_annotated_tag_and_fixed_range(self):
+        self.git("-c", "user.name=Reviewer", "-c", "user.email=rev@example.org",
+                 "-c", "tag.gpgSign=false", "tag", "-a", "-m", "Release", "annotated", "r2")
+        head, first = self.git("rev-parse", "r2"), self.git("rev-parse", "r1")
+        report = self.report("--rev", "r1..annotated")
+        self.assertEqual(report["commits"], 4)
+        expected_walk = self.git("rev-list", "r1..annotated") + "\n"
+        self.assertEqual(report["walk_sha256"], hashlib.sha256(expected_walk.encode()).hexdigest())
+        self.assertEqual(set(report["resolved_revisions"]), {head, "^" + first})
+        self.assertEqual(self.report("--rev", "annotated")["resolved_revisions"], [head])
+        empty = self.report("--rev", "annotated..r2")
+        self.assertEqual(empty["commits"], 0)
+        self.assertEqual(empty["walk_sha256"], hashlib.sha256(b"").hexdigest())
+        self.assertEqual(self.report("--rev", "r1~2^@")["commits"], 0)
+        self.git("tag", "-f", "r1", "r2")
+        self.assertEqual(self.report("--rev", "r1..annotated")["commits"], 0)
+        self.assertEqual(self.git("rev-list", "--count", *report["resolved_revisions"]), "4")
+
+    def test_refuses_noncommit_objects_at_either_end(self):
+        blob = subprocess.check_output(["git", "-C", self.repo, "hash-object", "-w", "--stdin"],
+                                       input=b"release notes").decode().strip()
+        for expr in ("r2^{tree}", "r1..r2^{tree}", "r1^{tree}..r2", blob, blob + "..r2"):
+            with self.subTest(expr=expr):
+                proc = self.run_cli("--rev", expr)
+                self.assertEqual(proc.returncode, 2)
+                self.assertIn("commit", proc.stderr)
+                self.assertEqual(proc.stdout, "")
 
     def test_swap_despite_zero_net_counts(self):
         empty, swapped = self.base / "empty", self.base / "swapped"

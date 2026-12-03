@@ -42,23 +42,60 @@ class Bucket:
             self.witness = witness
 
 
-def read_authors(repo, rev):
+def resolve_revisions(repo, rev):
+    """Expand one Git revision expression and peel every endpoint to a pinned commit."""
     if not rev or rev.startswith("-"):
         raise InputError("范围需要提交名或 A..B 形式，例如 HEAD 或 v1..v2")
-    data = git(repo, "-c", "log.showSignature=false", "log", "--no-notes", "--no-color",
-               "--no-decorate", "--no-patch", "--encoding=UTF-8", "-z",
-               "--format=%H%x00%an%x00%ae", "--end-of-options", rev, "--")
-    fields = data.split(b"\0")
-    if fields.pop() or len(fields) % 3:
-        raise InputError("Git 日志字段不完整")
+    terms = git(repo, "rev-parse", "--revs-only", "--end-of-options", rev, "--").splitlines()
+    if not terms:
+        return []  # For example, all parents of a root commit.
+
+    queries = [term.lstrip(b"^") + b"^{commit}" for term in terms]
+    checked = git(repo, "cat-file", "--batch-check=%(objectname) %(objecttype)",
+                  data=b"\n".join(queries) + b"\n").splitlines()
+    if len(terms) != len(checked):
+        raise InputError("Git 返回的范围端点数量不一致")
+    resolved = []
+    for term, record in zip(terms, checked):
+        oid, kind = record.split()
+        if kind != b"commit":
+            raise InputError(f"修订 {rev!r} 含无法解析为 commit 的端点 {term.decode('ascii')}")
+        resolved.append(("^" if term.startswith(b"^") else "") + oid.decode("ascii"))
+    return resolved
+
+
+def read_authors(repo, revisions):
+    """Aggregate each author as Git emits commits. Also fingerprint the actual walk."""
     raw = defaultdict(Bucket)
-    for i in range(0, len(fields), 3):
-        oid, name, email = fields[i:i + 3]
-        contact = (name + b" " if name else b"") + b"<" + email + b">"
-        if b"\n" in contact or b"\r" in contact:
-            raise InputError(f"署名包含换行，无法将 {oid.decode()} 提交给 Git 映射")
-        raw[contact].add(1, oid.decode("ascii"))
-    return raw
+    walk_hash = hashlib.sha256()
+    if not revisions:
+        return raw, walk_hash.hexdigest()
+    command = ["git", "-C", str(repo), "-c", "log.showSignature=false", "log",
+               "--no-notes", "--no-color", "--no-decorate", "--no-patch", "--encoding=UTF-8",
+               "--format=tformat:%H%x00%an%x00%ae", "--end-of-options", *revisions, "--"]
+    # Keep Git errors off the stdout pipe, even if the child emits a large diagnostic.
+    with tempfile.TemporaryFile() as errors, subprocess.Popen(
+        command, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL, stderr=errors, env=git_env()
+    ) as child:
+        try:
+            for line in child.stdout:
+                if not line.endswith(b"\n") or line.count(b"\0") != 2:
+                    raise InputError("Git 日志中的署名含换行或字段不完整")
+                oid, name, email = line[:-1].split(b"\0")
+                contact = (name + b" " if name else b"") + b"<" + email + b">"
+                if b"\r" in contact:
+                    raise InputError(f"署名包含回车，无法将 {oid.decode()} 提交给 Git 映射")
+                raw[contact].add(1, oid.decode("ascii"))
+                walk_hash.update(oid + b"\n")
+            if child.wait():
+                errors.seek(0)
+                raise InputError(errors.read(8192).decode("utf-8", "replace").strip()
+                                 or "Git 日志读取失败")
+        finally:
+            # A parsing failure can leave the child blocked writing the next record.
+            if child.poll() is None:
+                child.kill()
+    return raw, walk_hash.hexdigest()
 
 
 def map_authors(directory, contacts, rules):
@@ -80,7 +117,8 @@ def file_bytes(path):
 
 def compare(repo, rev, before_path, after_path):
     before_rules, after_rules = file_bytes(before_path), file_bytes(after_path)
-    raw = read_authors(repo, rev)
+    resolved = resolve_revisions(repo, rev)
+    raw, walk_hash = read_authors(repo, resolved)
     with tempfile.TemporaryDirectory(prefix="byline-") as temp:
         isolated = Path(temp)
         git(isolated, "init", "-q", "--template=")
@@ -100,7 +138,8 @@ def compare(repo, rev, before_path, after_path):
         origins[b].add(a)
 
     return {
-        "schema": 1, "revision": rev,
+        "schema": 1, "revision": rev, "resolved_revisions": resolved,
+        "walk_sha256": walk_hash,
         "maps_sha256": {k: hashlib.sha256(v).hexdigest()
                         for k, v in (("before", before_rules), ("after", after_rules))},
         "commits": sum(old_counts.values()), "raw_authors": len(raw),
@@ -122,6 +161,7 @@ def display(value):
 
 def render(report):
     lines = [f"修订范围  {display(report['revision'])}",
+             "固定端点  " + (" ".join(report["resolved_revisions"]) or "空集合"),
              f"提交  {report['commits']}    署名变化  {report['moved_commits']}    "
              f"身份  {report['before_authors']} → {report['after_authors']}",
              f"合并  {len(report['merges'])}    拆分  {len(report['splits'])}"]
