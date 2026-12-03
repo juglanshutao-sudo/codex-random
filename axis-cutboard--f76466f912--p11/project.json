@@ -1,0 +1,15 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P11",
+  "slot": "P11",
+  "title": "转场的那一侧",
+  "category": "D",
+  "core_mechanism": "演员有向轴、摄影机侧别及针孔投影给出相邻镜头的几何见证，保留有意重新建立的创作决定。",
+  "keywords": ["双人戏","分镜","机位图","越轴","屏幕方向","预演"],
+  "status": "v1_frozen_for_review",
+  "version": "V1",
+  "run": "python -m http.server 7111 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "V1 基线等待独立评审",
+  "examples": ["examples/scene.axis.json","examples/scene.storyboard.html","examples/scene.pdf"]
+}

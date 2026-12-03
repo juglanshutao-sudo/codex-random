@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {sample,validate,view,cut,clone,order} from '../model.mjs';
+const doc=sample(), [a,b,c]=doc.shots;
+assert.equal(validate(doc),doc);
+assert.equal(cut(a,b).code,'same'); assert.equal(cut(b,c).geometry,'机位过轴');
+assert.equal(order(view(a)),'A 左 · B 右');assert.equal(order(view(c)),'B 左 · A 右');
+assert.equal(cut(b,{...c,reset:true}).geometry,'机位过轴');assert.equal(cut(b,{...c,reset:true}).code,'reset');
+const q={...a,a:{x:40,y:30},b:{x:60,y:30}},n={...q,c:{x:20,y:30}};
+assert.equal(cut(q,n).code,'neutral');assert.equal(cut(n,q).code,'rebuild');
+assert.equal(cut(q,{...q,a:q.b,b:q.a}).geometry,'走位换向');
+assert.equal(cut(q,{...q,a:q.b}).title,'演员轴未定');
+assert.equal(cut(q,{...q,c:{x:50,y:30}}).title,'取景方向未定');
+for(const invalid of [[],{}, {...doc,shots:[]},{...doc,shots:[a,a]},{...doc,shots:[{...a,lens:200}]},{...doc,shots:[{...a,c:{x:-1,y:20}}]}])assert.throws(()=>validate(invalid));
+assert.deepEqual(validate(JSON.parse(JSON.stringify(doc))),clone(doc));
+console.log('PASS same / reversal / reset with retained geometry / neutral / rebuild / actors exchanged / degenerate / projected order / validation / round trip');
