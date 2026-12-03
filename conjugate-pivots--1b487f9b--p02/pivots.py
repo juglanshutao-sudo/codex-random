@@ -108,12 +108,28 @@ def analyze(data, length, target):
         h = abs(x)
         branch = "double" if within(h,k) else ("inner" if h < k else "outer")
         groups[(-1 if x < 0 else 1,branch)].append(x)
+    # A continuum blocks its own side/branch, including every branch it spans.
+    blocked = set()
+    for a, b in flats:
+        side = -1 if a < 0 else 1
+        lo, hi = sorted((abs(a), abs(b)))
+        if lo < k:
+            blocked.add((side, "inner"))
+        if hi > k:
+            blocked.add((side, "outer"))
+        if (lo <= k <= hi) or within(lo,k) or within(hi,k):
+            blocked.add((side, "double"))
+    measured_tangencies = {x for x, t in data if t == target and within(abs(x), k)}
     pairs = []
-    for branch, other in (("inner","outer"),("outer","inner")):
+    for branch, other in (("inner","outer"),("outer","inner"),("double","double")):
         left, right = groups[-1,branch], groups[1,other]
-        if len(left) == len(right) == 1 and not flats:
+        if (-1,branch) in blocked or (1,other) in blocked:
+            continue
+        if len(left) == len(right) == 1:
             a,b = left[0],right[0]
-            pairs.append({"left_x_m":a,"right_x_m":b,"distance_m":b-a,
+            if branch == "double" and not {a,b} <= measured_tangencies:
+                continue
+            pairs.append({"kind":"tangent" if branch == "double" else "cross_branch","left_x_m":a,"right_x_m":b,"distance_m":b-a,
                           "g_m_s2":(b-a)*(TAU/target)**2,
                           "relative_product_residual":abs(a*b)/(k*k)-1})
     u = [x*x for x,t in data]
@@ -123,6 +139,8 @@ def analyze(data, length, target):
     slope = sum((z-mu)*(w-mv) for z,w in zip(u,v))/denom if denom else None
     fit = TAU**2 / slope if slope is not None and slope > 0 else None
     has_ambiguous = bool(flats) or any(len(points) > 1 for points in groups.values())
+    if len(pairs) > 1 and any(p["kind"] == "tangent" for p in pairs):
+        has_ambiguous = True
     return {"target_period_s":target, "crossings_x_m":hits, "flat_segments_x_m":flats,
             "status":"ambiguous" if has_ambiguous else ("two_pairs" if len(pairs)==2 else
                       "one_pair" if pairs else "no_identifiable_pair"),

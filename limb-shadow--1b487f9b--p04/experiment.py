@@ -5,7 +5,7 @@ import json
 from math import hypot
 from pathlib import Path
 from reference import strip_reference
-from transit import central_depth, geometry, measure, ring_depth, uniform_depth
+from transit import central_depth, geometry, measure, radial_quadrature, ring_depth, uniform_depth
 
 
 def write_csv(path, rows):
@@ -41,7 +41,7 @@ def convergence():
         ref = strip_reference(b,k,u)
         analytic = central_depth(k,u) if b == 0 else uniform_depth(b,k) if u == 0 else None
         for n in (16,32,64,128,256):
-            depth = ring_depth(b,k,u,n)
+            depth = radial_quadrature(b,k,u,n)
             yield dict(b=b,k=k,u=u,n=n,ring=depth,strip=ref,analytic=analytic,
                        ring_minus_strip_ppm=1e6*(depth-ref),
                        ring_minus_analytic_ppm=None if analytic is None else 1e6*(depth-analytic))

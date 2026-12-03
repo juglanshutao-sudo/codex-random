@@ -1,16 +1,17 @@
 """A radial stellar transit integral and a separate uniform-disc inversion."""
 from dataclasses import dataclass
-from math import acos, atan2, cos, expm1, fsum, isfinite, log1p, pi, sin, sqrt
+from sys import float_info
+from math import acos, asin, atan2, cos, expm1, fsum, isfinite, log1p, pi, sin, sqrt
 
 
 def geometry(z, k):
-    if z >= 1 + k:
-        return 'external_contact' if z == 1 + k else 'outside'
+    if z > 1 and z >= 1+k:
+        return 'external_contact' if z == 1+k else 'outside'
     if z == 0:
         return 'concentric'
-    if z == abs(1-k):
+    if z == abs(1-k) and abs(1-k) != 1:
         return 'internal_contact'
-    if z < abs(1-k):
+    if (k < 1 and k < 1-z) or (k > 1 and z < k-1):
         return 'planet_inside' if k < 1 else 'star_inside'
     return 'partial'
 
@@ -25,13 +26,15 @@ def _segment(angle):
 
 def uniform_depth(z, k):
     """Exact area of the lens divided by pi, including both containment cases."""
-    if z >= 1 + k or k == 0:
+    if (z > 1 and z >= 1+k) or k == 0:
         return 0.
-    if z <= abs(1-k):
+    if (k <= 1 and k <= 1-z) or (k >= 1 and z <= k-1):
         return min(1., k*k)
-    v = sqrt(max(0., (1+k-z)*(1+k+z)*(z+1-k)*(z+k-1)))
+    last = z+(k-1) if k > .5 else k+(z-1)
+    v = sqrt(max(0., k-(z-1))) * sqrt(1+k+z) * sqrt(max(0., z+(1-k))) * sqrt(max(0., last))
     star_angle = atan2(v, z*z+(1-k)*(1+k))
-    planet_angle = atan2(v, z*z+(k-1)*(k+1))
+    p_dot = z*z+(k-1)*(k+1) if k > .5 else (z-1)*(z+1)+k*k
+    planet_angle = atan2(v,p_dot)
     return (_segment(star_angle) + k*k*_segment(planet_angle))/pi
 
 
@@ -50,9 +53,9 @@ def _ring_angle(r, z, k):
     return 2*acos(max(-1., min(1., c)))
 
 
-def ring_depth(z, k, u, n=64):
+def radial_quadrature(z, k, u, n=64):
     """Composite Simpson rule after a cosine map on each geometric interval."""
-    if z >= 1+k:
+    if z > 1 and z >= 1+k:
         return 0.
     if k >= z+1:
         return 1.
@@ -73,6 +76,86 @@ def ring_depth(z, k, u, n=64):
     return fsum(interval(a,b) for a,b in zip(cuts, cuts[1:]))/(pi*(1-u/3))
 
 
+def _integrate_part(a, b, n, func):
+    """Cosine-mapped Simpson quadrature with zero endpoint Jacobians."""
+    if b <= a:
+        return 0.
+    h = pi/n
+    terms = []
+    for j in range(1, n):
+        t = j*h
+        x = a+(b-a)*sin(t/2)**2
+        terms.append((2 if j%2 == 0 else 4)*sin(t)*func(x))
+    return (b-a)*h*fsum(terms)/6
+
+
+def _local_depth(z,k,u,n):
+    # Integrate in planet-radius units. Small arc angles never enter the calculation.
+    top = min(1., (1-z)/k)
+    cuts = [-1.,top]
+    if z and k > 1-z:
+        switch = (((1-z)/k)*(1+z)-k)/(2*z)
+        if -1 < switch < top:
+            cuts.insert(1,switch)
+
+    def column(t):
+        star_sq = max(0., ((1-z)-k*t)*((1+z)+k*t))
+        star = sqrt(star_sq)
+        if star == 0:
+            return 0.
+        h = min(sqrt(max(0.,(1-t)*(1+t))), star/k)
+        arg = min(1., k*h/star)
+        ratio = asin(arg)/arg if arg else 1.
+        integral = h*star*(sqrt(max(0.,(1-arg)*(1+arg)))+ratio)
+        return 2*(1-u)*h+u*integral
+
+    return k*k*fsum(_integrate_part(a,b,n,column) for a,b in zip(cuts,cuts[1:]))/(pi*(1-u/3))
+
+
+def _near_full_visible(z,k,u,n):
+    # q is distance inward from the stellar limb; q stays resolved even when 1-q rounds to 1.
+    inner = max(0.,(1-k)-z)
+    outer = min(1.,(1-k)+z)
+    area = inner*(2-inner)
+    annulus = ((1-u)*area+(2*u/3)*area*sqrt(area))/(1-u/3)
+    if z == 0 or outer <= inner:
+        return annulus
+
+    def visible(q):
+        r = 1-q
+        opposite = (((q-(1-k))/z)*(k+r)-z)/(2*r)
+        angle = 2*acos(max(-1.,min(1.,opposite)))
+        return (1-u+u*sqrt(q*(2-q)))*r*angle
+
+    return annulus+_integrate_part(inner,outer,n,visible)/(pi*(1-u/3))
+
+
+def flux_pair(z,k,u,n=64):
+    """Return (lost, visible) flux. Geometry determines physical endpoints."""
+    if z > 1 and z >= 1+k:
+        return 0.,1.
+    if k >= 1 and z <= k-1:
+        return 1.,0.
+    if k > .9 and z < .1:
+        if u == 0 and k <= 1-z:
+            return k*k,(1-k)*(1+k)
+        visible = _near_full_visible(z,k,u,n)
+        return 1-visible,visible
+    if u == 0:
+        d = uniform_depth(z,k)
+    elif z == 0:
+        d = central_depth(k,u)
+    elif k < .0001:
+        d = _local_depth(z,k,u,n)
+    else:
+        d = radial_quadrature(z,k,u,n)
+    return d,1-d
+
+
+def ring_depth(z,k,u,n=64):
+    return flux_pair(z,k,u,n)[0]
+
+
 @dataclass(frozen=True)
 class Radius:
     value: float | None
@@ -82,15 +165,20 @@ class Radius:
 
 def infer_uniform(z, depth):
     """Allowed radius ratios k>=0. None as an upper bound means unbounded."""
-    if depth <= 0.:
+    if not 0 <= depth <= 1:
+        raise ValueError('中点深度超出物理范围')
+    if depth == 0.:
         upper = max(0., z-1.)
         return Radius(0. if upper == 0 else None, 0., upper)
-    if depth >= 1.:
+    if depth == 1.:
         return Radius(None, 1.+z, None)
-    if z+sqrt(depth) <= 1.:
+    if sqrt(depth) <= 1-z:
         k = sqrt(depth)
         return Radius(k,k,k)
-    a, b = max(0., z-1.), z+1.
+    a = max(0., z-1.)
+    b = min(1+z,max(2*a,a+2*sqrt(depth)))
+    while b < 1+z and uniform_depth(z,b) < depth:
+        b = min(1+z,2*b)
     for _ in range(64):
         m = (a+b)/2
         if uniform_depth(z,m) < depth:
@@ -112,11 +200,25 @@ def validate(k, b, u, n):
 
 def measure(k, b, u, n):
     validate(k,b,u,n)
-    depth = ring_depth(b,k,u,n)
-    radius = infer_uniform(b,depth)
-    naive = sqrt(depth)
-    return dict(k=k,b=b,u=u,n=n,geometry=geometry(b,k),depth=depth,
-                uniform_depth=uniform_depth(b,k),sqrt_depth=naive,
-                naive_bias_pct=100*(naive/k-1) if depth else None,
-                inferred_k=radius.value,k_low=radius.low,k_high=radius.high,
-                bias_pct=100*(radius.value/k-1) if radius.value is not None else None)
+    geo = geometry(b,k)
+    depth,visible = flux_pair(b,k,u,n)
+    full = k >= 1 and b <= k-1
+    numeric_limit = (geo not in ('outside','external_contact') and not full and
+                     (not 0 < depth < 1 or depth < float_info.min))
+    radius = None if numeric_limit else infer_uniform(b,depth)
+    if numeric_limit:
+        status = 'precision_limit'
+    elif full:
+        status = 'full_coverage_interval'
+    elif depth == 0:
+        status = 'zero_depth_interval'
+    else:
+        status = 'unique'
+    naive = sqrt(depth) if not numeric_limit else None
+    value = radius.value if radius else None
+    return dict(k=k,b=b,u=u,n=n,geometry=geo,inference_status=status,depth=depth,
+                visible_flux=visible,uniform_depth=uniform_depth(b,k),sqrt_depth=naive,
+                naive_bias_pct=100*(naive/k-1) if naive else None,
+                inferred_k=value,k_low=radius.low if radius else None,
+                k_high=radius.high if radius else None,
+                bias_pct=100*(value/k-1) if value is not None else None)

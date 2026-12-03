@@ -63,6 +63,27 @@ class RodTests(unittest.TestCase):
         self.assertTrue(crossings([(.1,2),(.2,2)],2)[1])
         self.assertEqual(analyze([(-.2,1),(.2,1)],1,1)["fit_g_m_s2"],None)
 
+    def test_tangent_observation(self):
+        target = 1.5245413805321204
+        data = read_measurements(Path(__file__).parent/"evidence/cases/tangent.csv",1)
+        result = analyze(data,1,target)
+        self.assertEqual(result["status"],"one_pair")
+        self.assertEqual(result["pairs"][0]["kind"],"tangent")
+        self.assertAlmostEqual(result["pairs"][0]["g_m_s2"],G,places=12)
+        self.assertIsNone(result["fit_g_m_s2"])
+        for other in ([(.1,target)], [(data[0][0]+.0001,target),(-data[0][0]-.0001,target)]):
+            self.assertFalse(analyze(other+[data[0]],1,target)["pairs"])
+
+    def test_local_flat(self):
+        data = read_measurements(Path(__file__).parent/"evidence/cases/flat.csv",1)
+        result = analyze(data,1,1.6)
+        self.assertEqual(result["status"],"ambiguous")
+        self.assertEqual(len(result["pairs"]),1)
+        self.assertAlmostEqual(result["pairs"][0]["distance_m"],.53)
+        self.assertAlmostEqual(result["pairs"][0]["g_m_s2"],8.17326614465,places=9)
+        both = [(x,1.6 if x in (-.3,-.2) else t) for x,t in data]
+        self.assertEqual(analyze(both,1,1.6)["pairs"],[])
+
     def test_invalid(self):
         for x in (0,float("nan"),float("inf"),.51):
             with self.assertRaises(ValueError):

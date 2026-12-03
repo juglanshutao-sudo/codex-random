@@ -4,7 +4,7 @@ import subprocess
 import sys
 import unittest
 from reference import strip_reference
-from transit import central_depth, geometry, infer_uniform, measure, ring_depth, uniform_depth
+from transit import central_depth, geometry, infer_uniform, measure, radial_quadrature, ring_depth, uniform_depth
 
 
 class TransitTest(unittest.TestCase):
@@ -12,12 +12,12 @@ class TransitTest(unittest.TestCase):
         for k in (.04,.08,.16,.9,1.):
             for b in (0.,.001,.4,1-k,1.,1+k-.0001,1+k,2.7):
                 with self.subTest(k=k,b=b):
-                    self.assertLess(abs(ring_depth(b,k,0,256)-uniform_depth(b,k)),5e-8)
+                    self.assertLess(abs(radial_quadrature(b,k,0,256)-uniform_depth(b,k)),5e-8)
 
     def test_central_formula(self):
         for k in (.01,.08,.49,.99,1.):
             for u in (0.,.6,1.):
-                self.assertLess(abs(ring_depth(0.,k,u,256)-central_depth(k,u)),5e-8)
+                self.assertLess(abs(radial_quadrature(0.,k,u,256)-central_depth(k,u)),5e-8)
 
     def test_independent_strips(self):
         for k,b,u in [(.08,0,.6),(.08,.97,.6),(.25,.25,1.),(.8,.95,.7),(.01,1.0099,1.)]:
@@ -50,6 +50,32 @@ class TransitTest(unittest.TestCase):
         for z,label in [(0.,'concentric'),(.2,'planet_inside'),(1.-.08,'internal_contact'),
                         (1.,'partial'),(1.+.08,'external_contact'),(1.1,'outside')]:
             self.assertEqual(geometry(z,.08),label)
+
+    def test_review_tiny_and_near_full(self):
+        for k,b,u,n in [(.99999,0,0,8),(.99999999,0,0,64),(.999999,1e-6,0,8),
+                        (1e-9,.7,0,64),(1e-9,.5,0,64),(1e-9,.5,.6,64)]:
+            row = measure(k,b,u,n)
+            ref = k*k*(1-u+u*math.sqrt(1-b*b))/(1-u/3)
+            self.assertEqual(row['inference_status'],'unique')
+            self.assertLess(abs(row['depth']/ref-1),1e-8)
+        almost = measure(.9999999999,1e-10,.1,64)
+        self.assertEqual(almost['inference_status'],'unique')
+        self.assertTrue(1.85e-10 < almost['visible_flux'] < 1.88e-10)
+        self.assertTrue(.9999999998 < almost['inferred_k'] < 1.)
+
+    def test_precision_is_distinct_from_true_endpoints(self):
+        for k,b,u in [(1.,1e-20,1.),(1e-200,.5,.6)]:
+            row = measure(k,b,u,64)
+            self.assertEqual(row['inference_status'],'precision_limit')
+            self.assertIsNone(row['k_low'])
+            self.assertIsNone(row['inferred_k'])
+        self.assertGreater(measure(1.,1e-20,1.,64)['visible_flux'],0)
+        self.assertEqual(measure(1.,0,1,64)['inference_status'],'full_coverage_interval')
+        self.assertEqual(measure(.08,1.08,.6,64)['inference_status'],'zero_depth_interval')
+        tiny = measure(1e-110,1.,.6,64)
+        self.assertEqual(tiny['geometry'],'partial')
+        self.assertAlmostEqual(tiny['depth']/1e-220,.25,places=7)
+        self.assertAlmostEqual(tiny['inferred_k']/1e-110,math.sqrt(.5),places=7)
 
     def test_cli_inputs(self):
         for flag,val in [('--b','nan'),('--k','0'),('--u','1.2'),('--n','9'),('--b','-1')]:
