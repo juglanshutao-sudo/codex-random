@@ -77,6 +77,16 @@ def main():
     ]:
         error = execute(expr)["error"]
         assert (error["kind"], error["path"]) == (code, p)
+    replayed = execute(sample("replayed-reply"))
+    assert replayed["value"] == 23 and replayed["steps"] == 52
+    replies = [(e["call"], e["value"], e["enclosing_calls"]) for e in replayed["events"]
+               if e["event"] == "reply"]
+    assert replies == [(1, 11, [2]), (2, 11, []), (1, 12, [3]), (3, 12, [])]
+    for op, escaped in [("bad/name", "bad~1name"), ("x~/y", "x~0~1y"), ("", "")]:
+        err = execute(handle(0, {op:["p","k",0]}))["error"]
+        assert err["path"] == "/ops/" + escaped and err["kind"] == "syntax"
+    print("replayed reply: call 1 returns 11 inside call 2, 12 inside call 3; total 23")
+    print("invalid operation keys: slash, tilde and empty JSON Pointer tokens verified")
     steps = execute(sample("forward"))["steps"]
     assert execute(sample("forward"), steps)["value"] == 2225
     assert execute(sample("forward"), steps-1)["error"]["kind"] == "budget"

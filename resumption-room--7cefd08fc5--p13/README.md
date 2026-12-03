@@ -2,6 +2,20 @@
 
 在代数效应课上，给同一个暂停的加法送入 2 和 3，两次分别得到多少？这里的两个处理器都会改写返回值。在终端运行同一段程序，可以定位哪一次恢复得到了 1112，哪一次得到了 1113，以及两次调用为何共用一个捕获编号。
 
+## V3 入口
+
+在此目录执行以下命令。前两条观察教学案例，第三条核对回归，最后两条用第二种语义模型对照抽象机。
+
+```sh
+python3 -B room.py examples/forward.json
+python3 -B room.py examples/replayed-reply.json
+python3 -B verify.py
+python3 -B compare.py --file examples/replayed-reply.json
+python3 -B compare.py --seed 20261203 --count 512
+```
+
+第二个案例提出一个不同的问题：**同一次调用可以回到调用者几次？** 内层调用 1 读到 10，准备加上 b 的结果。外层捕获 b 时把内层调用的返程帧也收入续延。外层调用 2 和调用 3 各重放一次这段返程，所以调用 1 先在调用 2 内返回 11，又在调用 3 内返回 12，最外层得到 23。文本输出在每条内层 reply 后标出外层调用号；JSON 的 `enclosing_calls` 按最外至最内顺序列出仍在栈中的回复边界，空数组表示根分支。归属按回复发生时的上下文确定；单凭调用号无法区分这两份答案。
+
 ## 五分钟演示
 
 进入本项目目录，使用 Python 3.10+。全程离线，只依赖标准库。
@@ -40,7 +54,20 @@ python3 room.py examples/unhandled.json
 
 * **V0** 首先检验穿过空处理器后，返回子句能否保留。失败判据为任一分支与手算 1112、1113 不同，或最终合计不等于 2225。`python3 v0/probe.py` 以请求树与函数组合构造单个探针。实际记录见 `evidence/v0.txt`。这一步验证转发规则，尚不能读源码和定位故障。
 * **V1** `room.py` 实施显式求值栈，对整个 AST 做形状检查；捕获使用不可变的帧元组，环境扩展产生新映射。教员能改源码、运行、按路径找到捕获与两次局部答案。`PYTHONDONTWRITEBYTECODE=1 python3 verify.py`，四个手算样例、作用域与边界、六个定位错误、精确预算、256 个纯项对照和四个 CLI 检查通过。原始输出见 `evidence/v1-check.txt` 与 `evidence/v1-forward.{txt,json}`。
-* **深化方向** 对带效应的组合程序建立独立请求树解释器，系统生成可复验的嵌套、转发和多次恢复例子。V1 的随机交叉检查仅覆盖纯表达式。
+* **V2** 根据独立评审 F 的两个反例，在原 V1 复现“同一调用的两条回复没有分支归属”和“操作名定位仅到 /ops”。前后轨迹在 `evidence/v{1,2}-replayed-reply.txt`，诊断在 `evidence/v{1,2}-invalid-operation.json`。前后都用 52 步算得 23，V2 为两条回复分别记录调用 2、3，对 `bad/name` 的诊断精确到 `/ops/bad~1name`。执行 `python3 -B verify.py` 验证转义斜杠、波浪线、空键和三种分支归属。`evidence/v2-source.sha256` 绑定这一阶段的机器、检查和两份输入。
+* **V3** V1 对 256 个纯项做自动交叉检查；现在另有可运行的请求树语义 `request_tree.py` 与差分入口 `compare.py`。参考解释器直接遍历 JSON，将未匹配操作表示为“操作、参数、位置、后续函数”。函数组合传播请求，每次恢复重新折叠同一个子树。实现独立于 VM 的解析、栈和调度器。每个例子逐项比较最终整数或错误种类/位置，以及有序语义事件的种类、源码位置、处理器位置、捕获号、调用号和值。参考模型不产生 VM 帧或分支栈；这两个实现细节由手算反例另外验证。
+* 固定种子 20261203 的 512 项中，376 项得值，136 项产生错误，15 项重放同一调用的返程。第二个种子 179003 的 1024 项中，745 项得值，279 项产生错误，9 项重放返程。合计 1536 项、两个种子均为零差异。两次总数及事件原始统计在 `evidence/v3-differential.txt`。这批生成式检查涵盖有界的作用域、转发、重入、变换正常返回、零至多次恢复和操作逃逸；不覆盖所有程序，预算、输入语法和整数溢出须用机器自身验证。
+
+## 复现一个生成项
+
+```sh
+python3 -B compare.py --seed 179003 --count 1024
+python3 -B compare.py --seed 20261203 --case 37 > /tmp/resumption-room-case37.json
+python3 -B compare.py --file /tmp/resumption-room-case37.json
+python3 -B room.py /tmp/resumption-room-case37.json --json
+```
+
+索引直接决定源码，调大总数仍能复现同一项。第 37 项的完整实跑轨迹在 `evidence/v3-case37.json`，结果为 -27。给 `compare.py --file` 一个自写、结构良好的小程序即可检查它的语义。请求树以 Python 函数递归，适用于课堂规模的输入。
 
 ## 所读参照与实现取舍
 

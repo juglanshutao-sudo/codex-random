@@ -51,8 +51,8 @@ def parse(x, p="", depth=0):
             raise Fault("syntax", p + "/ops", "expected operation table")
         clauses = {}
         for op, spec in x["ops"].items():
-            name(op, p + "/ops")
-            q = f"/ops/{op}"
+            q = "/ops/" + op.replace("~", "~0").replace("/", "~1")
+            name(op, p + q)
             arg, k, body = parts(spec, 3, p + q)
             name(arg, p + q + "/0")
             name(k, p + q + "/1")
@@ -182,7 +182,8 @@ def execute(tree, budget=20000):
             elif tag == "reply":
                 number, handler, call = a
                 events.append(dict(event="reply", source=p, handler=handler,
-                                   capture=number, call=call, value=value))
+                                   capture=number, call=call, value=value,
+                                   enclosing_calls=[f.args[2] for f in stack if f.tag == "reply"]))
         return dict(ok=True, value=value, steps=steps, events=events)
     except Fault as fault:
         return dict(ok=False, error=fault.detail, steps=steps, events=events)
@@ -197,6 +198,8 @@ def human(result):
             who += f'.{event["call"]}'
         print(f'{event["event"]:7} {who} {event.get("op", "")} {event["value"]}'
               f'  at {loc(event["source"])}  handler {loc(event["handler"])}')
+        if event.get("enclosing_calls"):
+            print("        returns inside call " + " → ".join(map(str, event["enclosing_calls"])))
         if "frames" in event:
             print("        next → " + " → ".join(f'{f["tag"]}@{loc(f["source"])}' for f in event["frames"]))
     if result["ok"]:
