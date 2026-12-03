@@ -23,6 +23,13 @@ with sync_playwright() as pw:
         with page.expect_download() as info:page.locator('#'+id).click()
         info.value.save_as(out/filename)
     export('pdf','three-bands.pdf');export('save','three-bands.json')
+    # A pointer drag must move the physical centre by the displayed scale.
+    hit=page.locator('[data-station="2"] rect').first.bounding_box()
+    width=page.locator('#drawing svg').bounding_box()['width']
+    x=hit['x']+hit['width']/2;y=hit['y']+hit['height']/2
+    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+width*684/800*10/210,y,steps=8);page.mouse.up()
+    assert abs(float(page.locator('#center').input_value())-64)<.1
+    page.locator('#file').set_input_files(out/'three-bands.json')
     page.locator('#preset').select_option('five')
     export('pdf','five.pdf')
     page.locator('#stations button').nth(1).click()
@@ -51,5 +58,5 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width':390,'height':844});page.screenshot(path=out/'mobile.png',full_page=True)
     assert page.evaluate('document.documentElement.scrollWidth')<=390
     assert not errors,errors
-    print('Real browser: presets, edit, double flip, conflict guard, paper overflow, JSON reopening, malformed input, calibration and mobile width passed.')
+    print('Real browser: presets, pointer drag, edit, double flip, conflict guard, paper overflow, JSON reopening, malformed input, calibration and mobile width passed.')
     browser.close()

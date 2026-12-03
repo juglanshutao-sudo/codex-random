@@ -8,7 +8,8 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
-from slope import Learner, greedy, rollout
+from diagnostics import support_grid
+from slope import Learner, rollout
 
 def chinese_font():
     for family in ("Noto Sans CJK SC","Noto Sans CJK JP","Microsoft YaHei","PingFang SC","SimHei"):
@@ -60,15 +61,15 @@ def render(data,dest):
     ax.set(xlabel="训练回合",ylabel="步数（十回合滑动均值）")
     ax.legend(title="种子",ncols=3,fontsize=8)
     ax=axs[0,1]
-    palette=["#c46540","#f0dfad","#336778"]
-    def action(x,v):
-        return greedy(models[0].values(models[0].tiles((x,v))))
-    ax.imshow([[action(-1.2+(i+.5)*1.8/120,-.07+(j+.5)*.14/72) for i in range(120)]
-               for j in range(72)],extent=(-1.2,.6,-.07,.07),aspect="auto",origin="lower",
-               cmap=ListedColormap(palette),vmin=0,vmax=2,interpolation="nearest")
-    ax.set_title("B   位置与速度决定的动作 / 种子 11",loc="left")
+    palette=["#c46540","#edcb75","#336778","#985e99","#dbded9"]
+    pixels,_=support_grid(models[0])
+    ax.imshow(pixels,extent=(-1.2,.6,-.07,.07),aspect="auto",origin="lower",
+              cmap=ListedColormap(palette),vmin=0,vmax=4,interpolation="nearest")
+    ax.set_title("B   动作值唯一最高、并列或全零 / 种子 11",loc="left")
     ax.set(xlabel="位置",ylabel="速度")
-    ax.legend(handles=[Patch(color=c,label=l) for c,l in zip(palette,["左推","滑行","右推"])],loc="lower center",ncols=3,fontsize=8)
+    labels=["左推","滑行","右推","最高值并列","全零"]
+    ax.legend(handles=[Patch(color=c,label=l) for c,l in zip(palette,labels)],
+              loc="upper center",bbox_to_anchor=(.5,-.2),ncols=5,fontsize=8)
     ax=axs[1,0]
     for cond,ct,ls in [("standard","标准","-"),("headwind","联合扰动","--")]:
         for rule,rt,color in [("learned","学习策略","#174953"),("momentum","顺速度","#cc5f26")]:

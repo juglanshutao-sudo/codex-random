@@ -1,7 +1,8 @@
 """Sparse overlapping tile semi-gradient SARSA in the Mountain Car valley."""
 import math
 
-CONDITIONS = {"standard": (.0025, 0.), "headwind": (.003, .009)}
+CONDITIONS = {"standard": (.0025, 0.), "steep": (.003, 0.),
+              "drag": (.0025, .009), "headwind": (.003, .009)}
 LIMIT = 200
 
 def move(state, action, condition):
@@ -55,6 +56,20 @@ class Learner:
                 b += w[1]
                 c += w[2]
         return (a,b,c)
+
+    def explain(self, state):
+        ids = self.tiles(state)
+        q = self.values(ids)
+        choice = greedy(q)
+        winners = tuple(a for a, value in enumerate(q) if value == q[choice])
+        if all(value == 0 for value in q):
+            kind = "zero"
+        elif len(winners) > 1:
+            kind = "tie"
+        else:
+            kind = ("left", "coast", "right")[choice]
+        return dict(values=q, action=choice, best=winners, kind=kind,
+                    active=len(ids), recorded=sum(i in self.weights for i in ids))
 
     def update(self, ids, action, value, reward, next_value, terminal):
         delta = reward + (0. if terminal else next_value) - value

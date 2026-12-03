@@ -69,7 +69,11 @@ def main():
         if not -1.2<=args.start<=.6 or not -.07<=args.velocity<=.07:
             p.error("位置范围 [-1.2,0.6]，速度范围 [-0.07,0.07]")
         ids=agent.tiles((args.start,args.velocity))
-        print("瓦片",*ids,"\n左、滑、右的动作值",*agent.values(ids))
+        info=agent.explain((args.start,args.velocity))
+        reasons={"zero":"三个动作值全零，按并列顺序选择", "tie":"最高动作值并列，按滑、左、右顺序选择"}
+        print("瓦片",*ids,"\n左、滑、右的动作值",*info["values"])
+        print(f"已在训练档记录的活动瓦片 {info['recorded']}/{info['active']}。"
+              f"{reasons.get(info['kind'],'最高动作值唯一')}。选择{ACTIONS[info['action']]}。")
     elif args.cmd=="eval":
         for name in ["learned","momentum"]:
             traces=[rollout(agent,s,args.condition,name) for s in STARTS]

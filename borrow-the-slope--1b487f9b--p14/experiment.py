@@ -1,6 +1,7 @@
 """Reproduce all training, evaluations and example rollouts, no network."""
 import argparse
 from pathlib import Path
+from diagnostics import paired_effects, support_grid
 from slope import CONDITIONS, STARTS, Learner, rollout, summary, write_csv
 
 def run(out):
@@ -31,6 +32,13 @@ def run(out):
                 write_csv(out/"trace-zero-limit.csv",rollout(policy,-.5))
     write_csv(out/"trials.csv",trials)
     write_csv(out/"summary.csv",stats)
+    write_csv(out/"paired-effects.csv",paired_effects(trials))
+    grid_counts=[]
+    for seed in (11,29,47):
+        _,counts=support_grid(Learner.load(out/f"SARSA.{seed}.json"))
+        grid_counts.extend(dict(seed=seed,kind=kind,n=n,grid_total=120*72)
+                           for kind,n in counts.items())
+    write_csv(out/"action-grid.csv",grid_counts)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

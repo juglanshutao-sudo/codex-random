@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 let p=preset('bands'),sel=2,drag=null,lastCustom=null;
+function normalize(model){return {format:model.format,output:model.output||'single',length:model.length,head:model.head,tail:model.tail,paper:model.paper,origin:model.origin,stations:model.stations};}
 function presetKey(model){return ['bands','five'].find(key=>JSON.stringify(model)===JSON.stringify(preset(key)))||'custom';}
 const headName=()=>p.origin==='head'?'书头':'书尾';
 const station=()=>p.stations.find(s=>s.id===sel);
@@ -26,16 +27,23 @@ function preview(){
     const crosses=holes(s).map(h=>{const z=xx(h);return '<path d="M'+(z-4)+' 110h8 M'+z+' 104v12" stroke-width="2.4" stroke="'+color+'"/>';}).join('');
     markers+=crosses+'<g class="hit" data-station="'+s.id+'" tabindex="0" role="button" aria-label="选择 '+name(s.id)+'"><path d="M'+x+' 138V'+(hy-20)+'" stroke="'+color+'" stroke-dasharray="2 3"/><rect x="'+(x-20)+'" y="'+(hy-19)+'" width="40" height="20" rx="3" fill="'+(active?color:'#eeeade')+'" stroke="'+color+'"/><text x="'+x+'" y="'+(hy-5)+'" text-anchor="middle" fill="'+(active?'white':color)+'" font-weight="700" font-size="13">'+name(s.id)+'</text><rect x="'+(x-11)+'" y="90" width="22" height="'+(hy-90)+'" fill="transparent"/></g>';
   }
-  $('drawing').innerHTML='<svg viewBox="0 0 800 234" aria-label="针站布带与毫米尺" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="weave" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="#dec79a"/><path d="M-1 2l4 -4M0 6l7 -7M3 7l4 -4" stroke="#ab8d61" stroke-width=".6"/></pattern></defs><g font-family="monospace"><g text-anchor="middle" fill="#455d4d" font-size="13">'+labels+'</g><path d="M58 60H742" stroke="#637764"/><g stroke="#637764">'+ticks+'</g><rect x="48" y="78" width="708" height="70" rx="2" fill="#9aa890" opacity=".32"/><rect x="44" y="73" width="712" height="70" fill="#fcf7e5" stroke="#a69f82"/><rect x="'+x0+'" y="76" width="'+Math.max(0,Math.min(L,safeLo))*scale+'" height="64" fill="#ede9d8"/><rect x="'+(x0+Math.max(0,Math.min(L,safeHi))*scale)+'" y="76" width="'+Math.max(0,L-Math.max(0,safeHi))*scale+'" height="64" fill="#ede9d8"/>'+bands+'<path d="M58 110H742" stroke="#6d7666" stroke-dasharray="6 4"/><path d="M58 74v67M742 74v67" stroke="#4b6051"/>'+markers+'<g fill="#355844" font-size="14" font-family="sans-serif"><text x="45" y="222">'+headName()+' · 0 mm</text><text x="754" y="222" text-anchor="end">'+endText+' · '+L+' mm</text></g></g></svg>';
+  const parts=pagePlan(p);
+  const joins=parts.slice(1).map((part,i)=>{
+    const middle=(part.lo+parts[i].hi)/2, x=x0+middle*scale;
+    return '<path d="M'+x+' 66v81" stroke="#694878" stroke-dasharray="2 3"/><text x="'+x+'" y="68" text-anchor="middle" fill="#553465" font-size="12">J'+(i+1)+'</text>';
+  }).join('');
+  $('drawing').innerHTML='<svg viewBox="0 0 800 234" aria-label="针站布带与毫米尺" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="weave" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="#dec79a"/><path d="M-1 2l4 -4M0 6l7 -7M3 7l4 -4" stroke="#ab8d61" stroke-width=".6"/></pattern></defs><g font-family="monospace"><g text-anchor="middle" fill="#455d4d" font-size="13">'+labels+'</g><path d="M58 60H742" stroke="#637764"/><g stroke="#637764">'+ticks+'</g><rect x="48" y="78" width="708" height="70" rx="2" fill="#9aa890" opacity=".32"/><rect x="44" y="73" width="712" height="70" fill="#fcf7e5" stroke="#a69f82"/><rect x="'+x0+'" y="76" width="'+Math.max(0,Math.min(L,safeLo))*scale+'" height="64" fill="#ede9d8"/><rect x="'+(x0+Math.max(0,Math.min(L,safeHi))*scale)+'" y="76" width="'+Math.max(0,L-Math.max(0,safeHi))*scale+'" height="64" fill="#ede9d8"/>'+bands+'<path d="M58 110H742" stroke="#6d7666" stroke-dasharray="6 4"/><path d="M58 74v67M742 74v67" stroke="#4b6051"/>'+joins+markers+'<g fill="#355844" font-size="14" font-family="sans-serif"><text x="45" y="222">'+headName()+' · 0 mm</text><text x="754" y="222" text-anchor="end">'+endText+' · '+L+' mm</text></g></g></svg>';
 }
 function render(){
   const s=station(),r=inspect(p);
-  for(const id of ['length','head','tail','paper','origin'])$(id).value=p[id];
+  for(const id of ['length','head','tail','paper','origin','output'])$(id).value=p[id]??'single';
   const key=presetKey(p);
   if((key==='custom'||lastCustom)&&!$('preset').querySelector('[value="custom"]'))$('preset').add(new Option('上次自定义方案','custom'));
   $('preset').value=key;
   $('stats').textContent=p.stations.length+' 针站　/　'+r.positions.length+' 孔';
   $('capacity').textContent='保留两端各 16 mm 纸边，单张可印书脊长 '+r.capacity+' mm。';
+  const sheets=pagePlan(p);
+  if(p.output==='tiles')$('capacity').textContent+=sheets.length===1?' 此样板可用一张纸。':' 将输出 '+sheets.length+' 张，邻页重合 12 mm。可在透光处对齐同号上下两个十字，再固定纸条。';
   $('errors').replaceChildren(...r.errors.map(t=>{const a=document.createElement('p');a.textContent=t;return a;}));
   $('pdf').disabled=!!r.errors.length;$('remove').disabled=p.stations.length===1;$('add').disabled=p.stations.length>=40;
   $('stations').innerHTML=sorted().map(a=>'<button data-id="'+a.id+'" aria-pressed="'+(a.id===sel)+'" class="'+(a.id===sel?'active':'')+'">'+name(a.id)+'</button>').join('');
@@ -57,9 +65,9 @@ function commit(){
 }
 try{
   const saved=JSON.parse(localStorage.getItem('sewing-stations/custom'));
-  if(schema(saved))lastCustom=saved;
+  if(schema(saved))lastCustom=normalize(saved);
   const q=JSON.parse(localStorage.getItem('sewing-stations/current'));
-  if(schema(q)){p=q;sel=p.stations[0].id;if(presetKey(p)==='custom')lastCustom=structuredClone(p);}
+  if(schema(q)){p=normalize(q);sel=p.stations[0].id;if(presetKey(p)==='custom')lastCustom=structuredClone(p);}
 }catch{}
 $('preset').onchange=e=>{
   const custom=e.target.value==='custom';
@@ -83,14 +91,16 @@ for(const id of ['head','tail','length','center','width','clear'])$(id).onchange
   else p[id]=mm(n);
   msg('');commit();
 };
-for(const id of ['paper','origin'])$(id).onchange=e=>{p[id]=e.target.value;msg('');commit();};
+for(const id of ['paper','origin','output'])$(id).onchange=e=>{p[id]=e.target.value;msg('');commit();};
 $('kind').onchange=e=>{const s=station();s.kind=e.target.value;if(s.kind==='band'&&!s.w){s.w=12;s.a=1;}commit();};
 $('stations').onclick=e=>{if(e.target.dataset.id){sel=Number(e.target.dataset.id);render();}};
 $('add').onclick=()=>{
   const occupied=[p.head,...inspect(p).positions.map(a=>a.x).filter(v=>v>=p.head&&v<=p.length-p.tail),p.length-p.tail].sort((a,b)=>a-b);
   let gap=-1,centre=p.length/2;
   for(let i=1;i<occupied.length;i++){const a=occupied[i-1],b=occupied[i];if(b-a>gap&&!p.stations.some(s=>s.kind==='band'&&a>=holes(s)[0]&&b<=holes(s)[1])){gap=b-a;centre=(a+b)/2;}}
-  sel=Math.max(...p.stations.map(s=>s.id))+1;p.stations.push(make(sel,mm(centre)));commit();
+  sel=Math.max(...p.stations.map(s=>s.id))+1;
+  if(sel>1e6){sel=1;while(p.stations.some(s=>s.id===sel))sel++;}
+  p.stations.push(make(sel,mm(centre)));commit();
 };
 $('remove').onclick=()=>{if(p.stations.length>1){p.stations=p.stations.filter(s=>s.id!==sel);sel=p.stations[0].id;commit();}};
 $('drawing').onpointerdown=e=>{const g=e.target.closest('[data-station]');if(!g)return;const svg=g.ownerSVGElement,rect=svg.getBoundingClientRect();sel=+g.dataset.station;drag={start:e.clientX,base:station().c,ratio:p.length/(684/800*rect.width),id:e.pointerId};$('drawing').setPointerCapture(e.pointerId);render();};
@@ -102,7 +112,7 @@ $('pdf').onclick=()=>{download(makePDF(p),'application/pdf','sewing-stations-'+p
 $('save').onclick=()=>{download(JSON.stringify(p,null,2),'application/json','sewing-stations.json');msg('已保存可重新编辑的方案。');};
 $('open').onclick=()=>$('file').click();
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-  try{if(f.size>200000)throw Error();const q=JSON.parse(await f.text());if(!schema(q))throw Error();p=q;sel=p.stations[0].id;msg('方案已打开。');commit();}catch{msg('无法打开：文件须为本工具保存的有效 JSON 方案。');}
+  try{if(f.size>200000)throw Error();const q=JSON.parse(await f.text());if(!schema(q))throw Error();p=normalize(q);sel=p.stations[0].id;msg('方案已打开。');commit();}catch{msg('无法打开：文件须为本工具保存的有效 JSON 方案。');}
   e.target.value='';
 };
 $('measured').oninput=e=>{const n=e.target.valueAsNumber;$('diagnosis').textContent=!Number.isFinite(n)||n<=0?'':Math.abs(n-100)<0.0001?'实测与标称一致。':'纸样比例为 '+mm(n)+'%，相差 '+mm(n-100)+' mm。关闭“适应页面”并重打复测。';};
