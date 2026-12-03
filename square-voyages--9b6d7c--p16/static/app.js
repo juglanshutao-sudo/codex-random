@@ -50,12 +50,18 @@ function tile(sheet) {
   const s=result.segments[selected];
   const active=s.sheet===sheet;
   const lines=result.segments.filter(r=>r.sheet===sheet).map(r=>line(r,false)).join('');
+  const next=result.segments[selected+1];
+  let arrival='';
+  if(next && next.sheet===sheet) {
+    const [x,y]=at(next.from);
+    arrival='<circle class="arrival" cx="'+x+'" cy="'+y+'" r="4.7" fill="#f6f7ed" stroke="#126d75" stroke-width="2.1"/>';
+  }
   const label = '方格 '+String(sheet).padStart(2,'0');
   return '<div class="tile"><svg role="img" aria-label="'+label+(active?' 当前航段':' 全程轨迹')+
     '" viewBox="0 0 180 180"><rect x="18" y="21" width="144" height="144" fill="#f6f7ed"/>'+
     '<g fill="none" stroke="#d4dfd4" stroke-width=".85">'+grid+'</g>'+
     '<path d="M18 21h144v144H18z" fill="none" stroke="'+(active?'#233f44':'#97aaa1')+
-    '" stroke-width="'+(active?'1.9':'1.1')+'"/>'+lines+(active?line(s,true):'')+
+    '" stroke-width="'+(active?'1.9':'1.1')+'"/>' +lines+(active?line(s,true):'')+arrival+
     '<g fill="#536c66" font-family="monospace" font-size="10"><text x="10" y="176">0</text>'+
     '<text x="159" y="176">1</text><text x="6" y="26">1</text></g></svg>'+
     '<div class="tile-label '+(active?'hot':'')+'">'+label+'</div></div>';
@@ -80,7 +86,7 @@ function present(d) {
   $('time').textContent=d.time;
   $('kind').textContent=d.kind==='return'?'首返时间':'顶点首触时间';
   if (d.kind==='return') {
-    $('why').innerHTML='<b>同一位置的方格序列</b>'+[...d.orbit,d.orbit[0]].join(' → ')+
+    $('why').innerHTML='<b>t = '+d.time+'，回到方格 '+d.input.sheet+' 的 ('+d.input.x+', '+d.input.y+')</b>'+[...d.orbit,d.orbit[0]].join(' → ')+
       '。每过 '+d.base_period+' 时间单位，基环面坐标重复一次。';
   } else {
     $('why').innerHTML='<b>方格 '+d.vertex.sheet+' 的 '+d.vertex.corner+' 角</b>横、纵两边同时到达。归入顶点类 V'+d.vertex.class+'，航线在这里结束。';
@@ -118,7 +124,14 @@ $('prev').addEventListener('click',()=>go(selected-1));
 $('next').addEventListener('click',()=>go(selected+1));
 $('rows').addEventListener('click',e=>{
   const row=e.target.closest('tr');
-  if(row) go(Number(row.querySelector('button').dataset.index));
+  if(!row) return;
+  go(Number(row.querySelector('button').dataset.index));
+  const chart=document.querySelector('.chart');
+  const bounds=chart.getBoundingClientRect();
+  if(bounds.top<0 || bounds.bottom>innerHeight) {
+    chart.scrollIntoView({behavior:'instant',block:'center'});
+  }
+  $('step-count').focus({preventScroll:true});
 });
 $('save').addEventListener('click',()=>{
   if(!result) return;
