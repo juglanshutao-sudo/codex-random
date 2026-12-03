@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from reference_count import exact_fallback
+
 
 def coeff(values):
     a = np.array(values, dtype=float)
@@ -221,7 +223,7 @@ def estimate(loop, gain, low, radius, budget, method):
     return result, full
 
 
-def reference(loop, k):
+def reference_result(loop, k):
     poly = np.polyadd(loop.d, k*loop.n)
     roots = np.roots(poly)
     derivative = np.polyder(poly)
@@ -230,16 +232,21 @@ def reference(loop, k):
         # Independent caution for ill-conditioned roots of the full characteristic
         # polynomial: estimate sensitivity to coefficient-scale rounding.
         if slope == 0:
-            return None
+            return exact_fallback(poly)
         uncertainty = 32*np.finfo(float).eps * horner(abs(poly), abs(r)) / slope
         if abs(r.real) <= max(uncertainty, 1e-9*max(abs(r), 1e-12)):
-            return None
-    return int(sum(r.real > 0 for r in roots))
+            return exact_fallback(poly)
+    return int(sum(r.real > 0 for r in roots)),"counted"
 
 
-def score(result, truth):
+def reference(loop, k):
+    """Backwards-compatible numeric reference; None is described by reference_result."""
+    return reference_result(loop,k)[0]
+
+
+def score(result, truth, reference_status="unknown"):
     if result["status"] not in ("stable", "unstable"):
         return "undecided"
     if truth is None:
-        return "wrong"
+        return "wrong" if reference_status=="axis_boundary" else "unscored"
     return "correct" if result["z_est"] == truth else "wrong"

@@ -3,12 +3,14 @@ import csv
 import gzip
 import json
 import math
+import subprocess
+import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from nyquist import METHODS, Loop, estimate, reference, score
+from nyquist import METHODS, Loop, estimate, reference, reference_result, score
 from run import process
 
 ROOT = Path(__file__).resolve().parent
@@ -54,6 +56,31 @@ def check_boundaries():
     print(f"PASS: {count} open-axis multiplicity × frequency × method cases, mixed parity, near-axis controls, DC/AC contact and accepted/raw boundaries.")
 
 
+def check_reference():
+    # Cover repeated real/complex roots on either side, and a singular Routh
+    # table caused by symmetric poles away from the imaginary axis.
+    for factor, per_factor in (([1,2],0),([1,-2],1),([1,2,2],0),
+                                ([1,-2,2],2),([1,0,-4],1),([1,0,1],None)):
+        for multiplicity in range(1,8//(len(factor)-1)+1):
+            poly=np.polynomial.polynomial.polypow(factor[::-1],multiplicity)[::-1]
+            loop=Loop.build([1],poly)
+            expect=(None,"axis_boundary") if per_factor is None else (multiplicity*per_factor,"counted")
+            assert reference_result(loop,0)==expect, (factor,multiplicity,expect)
+    decision={"status":"stable","z_est":0}
+    assert score(decision,None,"unknown")=="unscored"
+    assert score(decision,None,"axis_boundary")=="wrong"
+    with tempfile.TemporaryDirectory() as temp:
+        cmd=[sys.executable,"-B",str(ROOT/"run.py"),str(ROOT/"examples/repeated-closed-loop.json"),
+             "--out",temp,"--methods",*METHODS]
+        subprocess.run(cmd,check=True,capture_output=True,text=True)
+        with (Path(temp)/"summary.csv").open() as f:
+            rows=list(csv.DictReader(f))
+        assert [r["method"] for r in rows]==list(METHODS)
+        assert all((r["status"],r["z_est"],r["reference_z"],r["reference_status"],r["outcome"],r["evaluations"])
+                   ==("stable","0","0","counted","correct","48") for r in rows)
+    print("PASS: public CLI scores (s+2)^2 correctly for four methods; signed repeated and symmetric roots through degree 8, genuine boundary vs unknown.")
+
+
 def check_ablation():
     with gzip.open(ROOT/"evidence/v3/trials.csv.gz","rt") as f:
         rows=list(csv.DictReader(f))
@@ -82,6 +109,7 @@ def check_ablation():
 
 
 def main():
+    check_reference()
     check_boundaries()
     check_ablation()
     for method in ("fixed","adaptive"):

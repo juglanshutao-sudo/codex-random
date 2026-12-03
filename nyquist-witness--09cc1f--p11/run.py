@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from nyquist import METHODS, Loop, estimate, reference, score, turn
+from nyquist import METHODS, Loop, estimate, reference_result, score, turn
 
 
 def table(path, rows, fields):
@@ -34,8 +34,9 @@ def process(spec, out, methods=("fixed","adaptive")):
                                    f_re=f.real, f_im=f.imag, l_re=f.real-1, l_im=f.imag,
                                    accumulated_turns=angle/(2*math.pi)))
             table(out/file, points, ["index","part","reflected","s_re","s_im","f_re","f_im","l_re","l_im","accumulated_turns"])
-            truth = reference(loop, k)
-            rows.append(dict(**result, reference_z=truth, outcome=score(result, truth), contour=file))
+            truth, ground_status = reference_result(loop, k)
+            rows.append(dict(**result, reference_z=truth, reference_status=ground_status,
+                             outcome=score(result, truth, ground_status), contour=file))
     table(out/"summary.csv", rows, list(rows[0]))
     (out/"input.json").write_text(json.dumps(spec, indent=2)+"\n")
     return rows
@@ -49,6 +50,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         for row in process(json.loads(args.input.read_text()), args.out, args.methods):
-            print(f"{row['method']:8s} K={row['gain']:.7g} status={row['status']:17s} Z_est={row['z_est']} Z_raw={row['z_raw']} Z_ref={row['reference_z']} calls={row['evaluations']}")
+            print(f"{row['method']:8s} K={row['gain']:.7g} status={row['status']:17s} Z_est={row['z_est']} Z_raw={row['z_raw']} Z_ref={row['reference_z']} ref_status={row['reference_status']} outcome={row['outcome']} calls={row['evaluations']}")
     except (KeyError, ValueError, OverflowError, ArithmeticError) as e:
         parser.exit(2, f"input or numerical range error: {e}\n")

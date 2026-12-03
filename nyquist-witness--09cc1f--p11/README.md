@@ -11,6 +11,7 @@ python -B run.py examples/lesson.json --out replay
 python -B run.py examples/boundary.json --out replay-boundary
 python -B run.py examples/adaptive-miss.json --out replay-miss
 python -B run.py examples/repeated-pole.json --out replay-axis
+python -B run.py examples/repeated-closed-loop.json --out replay-double --methods fixed anchored_static unanchored_adaptive adaptive
 python -B run.py examples/lesson.json --methods fixed anchored_static unanchored_adaptive adaptive --out replay-four
 python -B experiment.py --out reproduced
 python -B ablation.py --out reproduced-ablation
@@ -36,7 +37,7 @@ python -B verify.py
 | radius_unverified | 当前半径未通过包围整个相关根集的充分条件。 |
 | budget_unresolved | 用尽预算后出现辐角跳变大于 2.7 rad、弦距小于 10⁻⁶、负根数估计或圈数不闭合。 |
 
-status 为未决时 z_est 留空。w、z_raw 记录已完成折线的原始诊断量，提前终止时也为空。open_axis_omega 是开环疑似轴极点频率，boundary_omega 是闭环临界穿越频率。临界点检查把 D(jω)+KN(jω) 写成 E(ω²)+jωO(ω²)，只测试 ω=0 或两个实多项式在正实轴的共同零点。这个步骤不会计数闭环半平面的根；实验评分才调用完整 D+KN 的 NumPy 求根。开环轴极点检查对分母的奇偶项与导数求候选，可识别重复虚轴极点。独立评分以特征根的导数估计舍入敏感性，无法分辨边界时 reference_z 留空。所有数值均为双精度，接近容差的病态重根可进一步用高精度复核。
+status 为未决时 z_est 留空。w、z_raw 记录已完成折线的原始诊断量，提前终止时也为空。open_axis_omega 是开环疑似轴极点频率，boundary_omega 是闭环临界穿越频率。临界点检查把 D(jω)+KN(jω) 写成 E(ω²)+jωO(ω²)，只测试 ω=0 或两个实多项式在正实轴的共同零点。这个步骤不会计数闭环半平面的根；实验评分才调用完整 D+KN 的 NumPy 求根。开环轴极点检查对分母的奇偶项与导数求候选，可识别重复虚轴极点。独立评分先检查 NumPy 闭环特征根与导数给出的舍入敏感性。遇到不可靠的导数时，依据当前浮点系数的精确有理表示构造 Routh 表；表退化时用奇偶部公因子和 Sturm 符号变化辨认轴根，并在需要时比较轴两侧平移表的根数。reference_status 为 counted 时 reference_z 给出确定的参考根数，axis_boundary 表示实际轴根，unknown 表示没有得到参考结论。后两者的 reference_z 均为空。采样器有确定判断但参考未知时，outcome 为 unscored；对已确认轴根给出确定判断则记 wrong。采样器自己报告未决的行始终记 undecided。
 
 ## 配对实验
 
@@ -84,3 +85,5 @@ status 为未决时 z_est 留空。w、z_raw 记录已完成折线的原始诊�
 | V1 | `python -B experiment.py` 完成 1,152 行判定；`python -B run.py` 对上述三个样例各实际执行一次；`python -B verify.py` 检查符号、方向、费用、临界穿越、故障状态和样例重放。[自检结果](evidence/v1/verification.txt) | 独立评审发现三重轴极点除零，并要求分离锚点与细分贡献。 |
 | V2 | 修复重复轴极点、舍入不可靠的除法和未决导出计数；`python -B verify.py` 覆盖 48 组重数/频率/方法、近轴与边界回归。[前后记录与命令](evidence/v2/NOTES.md) | 病态近轴情形可保守未决。 |
 | V3 | `python -B ablation.py` 完成两个种子的四组消融、4,608 次判定。[实际运行输出](evidence/v3/stdout.txt) | 等待作者以外的最终复验；结果适用于本三阶生成器。 |
+
+乙审在最终复验中还发现，(s+2)² 的零导数使旧参考程序把四个正确判断记错。修订后的四法均从公开命令行输出 stable、Z_est=Z_ref=0、correct、48 次；回归同时覆盖左右半平面远轴重根、对称非轴根及真正的重复轴根。[前后输出与公开复现命令](evidence/v3/reference-recheck/NOTES.md)
