@@ -4,7 +4,9 @@ from pathlib import Path
 import fitz
 from PIL import Image
 from fontTools import subset
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, newTable
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.pens.cu2quPen import Cu2QuPen
 ROOT=Path(__file__).resolve().parents[1]
 plates=json.loads((ROOT/'src/plates.json').read_text())
 parser=argparse.ArgumentParser()
@@ -14,7 +16,15 @@ extra='对折以后，夜蛾醒了图版集一本虚构的夜行观察手记见�
 chars=extra+str(plates)+''.join(chr(i) for i in range(32,128))
 def font(path):
     f=TTFont('/usr/share/fonts/opentype/noto/'+path,fontNumber=2)
-    sub=subset.Subsetter();sub.populate(text=chars);sub.subset(f);out=io.BytesIO();f.save(out);return out.getvalue()
+    sub=subset.Subsetter();sub.populate(text=chars);sub.subset(f)
+    # Convert the subset's CFF CID outlines to indexed TrueType glyphs for PDF readers.
+    order=f.getGlyphOrder();source=f.getGlyphSet();glyf=newTable('glyf');glyf.glyphs={}
+    for name in order:
+        pen=TTGlyphPen(None);source[name].draw(Cu2QuPen(pen,1,reverse_direction=True));glyf.glyphs[name]=pen.glyph()
+    del f['CFF '];f['glyf']=glyf;f['loca']=newTable('loca');f.sfntVersion='\x00\x01\x00\x00'
+    maxp=newTable('maxp');maxp.tableVersion=0x10000;maxp.numGlyphs=len(order);maxp.maxZones=1
+    for attr in ['maxTwilightPoints','maxStorage','maxFunctionDefs','maxInstructionDefs','maxStackElements','maxSizeOfInstructions','maxComponentElements','maxComponentDepth']:setattr(maxp,attr,0)
+    f['maxp']=maxp;f['post'].formatType=3.0;out=io.BytesIO();f.save(out);return out.getvalue()
 serif=font('NotoSerifCJK-Regular.ttc'); sans=font('NotoSansCJK-Regular.ttc')
 mm=72/25.4;w,h=148*mm,210*mm
 ink=(.14,.15,.13);rust=(.58,.22,.12);gray=(.31,.32,.30)
