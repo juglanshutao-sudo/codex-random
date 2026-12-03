@@ -41,3 +41,30 @@ def chains(groups, metadata):
         for key, value in metadata[path].items():
             traces[key].append({"source": path.as_posix(), "value": value})
     return traces
+
+
+def matching_diagnostic(target, scans):
+    """Recognize index spelling differences without treating labels as integers."""
+    wanted = entities(target.name)
+    ancestor_scans = exact = 0
+    variants, mismatch_counts = [], defaultdict(int)
+    for scan in scans:
+        if target.parent not in scan.parents:
+            continue
+        ancestor_scans += 1
+        actual = entities(scan.name)
+        differences = [{"entity": k, "target": v, "scan": actual.get(k)}
+                       for k, v in wanted.items() if actual.get(k) != v]
+        if not differences:
+            exact += 1
+            continue
+        for diff in differences:
+            mismatch_counts[diff["entity"]] += 1
+        # Leading zeros are a possible orthographic variant only on BOLD indices.
+        if all(d["entity"] in {"run", "echo"} and d["target"].isascii() and d["target"].isdigit()
+               and d["scan"] and d["scan"].isascii() and d["scan"].isdigit()
+               and d["target"].lstrip("0") == d["scan"].lstrip("0") for d in differences):
+            variants.append({"scan": scan.as_posix(), "differences": differences})
+    return {"exact_matches": exact, "ancestor_scans": ancestor_scans,
+            "outside_directory": len(scans) - ancestor_scans,
+            "mismatch_counts": dict(mismatch_counts), "index_variants": variants}

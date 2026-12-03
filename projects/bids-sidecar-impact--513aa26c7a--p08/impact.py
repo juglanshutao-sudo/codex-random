@@ -10,7 +10,7 @@ import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from inheritance import chains, entities, levels
+from inheritance import chains, entities, levels, matching_diagnostic
 
 
 def decode(data, name):
@@ -162,6 +162,7 @@ def preview(root, target, proposal, key=None):
             item.update(outcome=outcome, keys=details)
         items.append(item)
     return {"format": 1, "target": target.as_posix(), "filter_key": key,
+            "target_diagnostic": matching_diagnostic(target, scans),
             "edited_keys": sorted(edited), "proposal": proposed,
             "proposal_sha256": hashlib.sha256(data).hexdigest(),
             "originals": {p.as_posix(): m for p, m in sorted(meta.items())},
@@ -211,6 +212,12 @@ def main(argv=None):
         if args.out:
             export(report, args.out.resolve())
         print("TARGET", report["target"], "| KEY", repr(args.key) if args.key is not None else "(all)")
+        diag = report["target_diagnostic"]
+        if diag["exact_matches"] == 0:
+            print("ZERO MATCH", diag["ancestor_scans"], "scans in directory scope;",
+                  "mismatching entities:", json.dumps(diag["mismatch_counts"], sort_keys=True))
+        for candidate in diag["index_variants"]:
+            print("INDEX SPELLING", candidate["scan"], json.dumps(candidate["differences"]))
         for item in report["scans"]:
             print(item["outcome"], item["scan"], sep="\t")
             if item["outcome"] == "ambiguous":

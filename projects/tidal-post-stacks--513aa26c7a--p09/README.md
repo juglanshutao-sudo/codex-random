@@ -51,3 +51,11 @@ sha256sum -c evidence/v0.sha256
 - PySolFC 的提示、撤销与辅助选项启发了单步提示和可回退对局。[辅助选项](https://pysolfc.sourceforge.io/doc/assist_options.html)
 
 已有项目 domino-scorebook 会在落子时烧掉邻牌，peg-table 使用限和出牌。此处把相邻聚合、继承顶章、有序精确签收放进同一套局面约束。上述外部作品作为概念参考，其源码与图像未复制。项目内 Python、图形与文字原创。使用环境需可显示中文的 SVG 阅读器，纸样首选思源或 Noto 中文字体，亦可使用系统中文回退。屏幕上已实际渲染检视两页与数码纸牌推演。实体印刷、剪牌、真机纸张缩放及真人试玩未测。
+
+## 两页纸一起换版
+
+`python3 -B post.py print examples/ferry.json /tmp/ferry.zip` 会生成一个含 cards.svg 与 journal.svg 的完整 ZIP。下载或复制纸样时可以携带这一个文件。解压后按首页的打印说明操作。
+
+向目录印制时，两个公开文件名共同指向该目录隐藏子目录 `.tidal-post` 中的同一版；切换前必须写完两页。第一次覆盖 V1 普通文件时保留原版，有只读页即拒绝换版。终端还会打印当前版本的固定路径。若别的进程正好在重新印制，从这个固定路径读取两页可锁定同一版。移动整套目录时须连同隐藏子目录一起移动。每个不同版占两张 SVG 的空间，相同版复用。目录模式需要 POSIX 文件锁和支持符号链接的文件系统，ZIP 模式只需 Python 标准库。
+
+验证印制故障、正常覆盖及 ZIP 重开：`python3 -B verify_pack.py`。[V1 故障复现](evidence/v2-before.txt) · [V2 修复后记录](evidence/v2-raw.txt)

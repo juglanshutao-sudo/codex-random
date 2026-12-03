@@ -49,7 +49,13 @@ BIDS Validator 说明了从数据文件回溯祖先并合并 sidecar 的机制�
 ```sh
 python3 -B evidence/v0/check.py
 python3 -B verify.py
-sha256sum -c evidence/v1/sha256.txt
+sha256sum -c evidence/v2/sha256.txt
 ```
 
 [开发记录](HISTORY.md)列出 V0、V1 的检查命令及剩余工作。[测试原始输出](evidence/v1/tests.txt)给出各项 CLI 回归的实际结果。
+
+## V2 · 诊断索引拼写
+
+终端 ZERO MATCH 和 JSON 的 target_diagnostic 显示精确命中数、目录范围内/外扫描数、实体差异计数。同一份扫描可计入多种实体差异。INDEX SPELLING 仅列出所有差异都属于 run、echo 数字补零的扫描，逐项给出目标和影像的原始拼写；有部分精确匹配时仍会列出混写。sub、ses、task 都按标签分别处理。分类继续使用字面匹配，近似项供管理员核对命名。
+
+`python3 -B evidence/v2/index_probe.py --expect-diagnostics` 会生成一次三扫描演示。安装了可选 PyBIDS 0.22.0 的环境可追加 `--pybids`。实测同一个 run-1 sidecar 对 run-01 图像，PyBIDS 能取出 RepetitionTime；另一个 task 和写成 sub-1 的参与者均未命中。比较模式使用空影像并关闭文件名验证，核对的是元数据继承。两种工具对索引混写的差别应在移交数据前处理。[对照输出](evidence/v2/after.txt)

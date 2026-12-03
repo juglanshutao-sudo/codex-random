@@ -1,5 +1,9 @@
 """Vector artwork in A4 millimetres. Page layouts share one deal fingerprint."""
+import hashlib
+import os
 from pathlib import Path
+import tempfile
+import zipfile
 from xml.etree import ElementTree as ET
 from game import NAMES
 
@@ -124,8 +128,89 @@ def journal_page(deal):
     return root
 
 
-def print_pack(deal,directory):
-    directory.mkdir(parents=True,exist_ok=True)
-    for name,root in (("cards",cards_page(deal)),("journal",journal_page(deal))):
-        target=Path(directory)/(name+".svg")
-        ET.ElementTree(root).write(target,encoding="utf-8",xml_declaration=True)
+PAGE_NAMES = ("cards.svg", "journal.svg")
+
+
+def stage_edition(store, pages):
+    """A completed edition has a stable path even after another print run."""
+    digest = hashlib.sha256()
+    for name, data in sorted(pages.items()):
+        digest.update(name.encode() + b"\0" + hashlib.sha256(data).digest())
+    final = store/digest.hexdigest()
+    if final.exists():
+        if any((final/name).read_bytes() != data for name, data in pages.items()):
+            raise ValueError("存档版纸样已被外部修改，请另选输出目录")
+        return final
+    with tempfile.TemporaryDirectory(dir=store) as temporary:
+        work = Path(temporary)
+        edition = work/"edition"
+        edition.mkdir()
+        for name, data in pages.items():
+            (edition/name).write_bytes(data)
+        edition.rename(final)
+    return final
+
+
+def publish_directory(directory, pages):
+    # flock serializes first-time migration from V1 ordinary SVG files as well
+    # as simultaneous print commands. Only the final pointer selects a new pair.
+    try:
+        import fcntl
+    except ImportError as exc:
+        raise ValueError("当前系统请把输出路径设为 .zip 文件") from exc
+    directory.mkdir(parents=True, exist_ok=True)
+    lock = os.open(directory, os.O_RDONLY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        store = directory/".tidal-post"
+        current = store/"current"
+        if store.is_symlink():
+            raise ValueError("纸样存储目录指向外部，请另选目录")
+        has_legacy = False
+        for name in PAGE_NAMES:
+            path = directory/name
+            if path.is_symlink() and os.readlink(path) != ".tidal-post/current/"+name:
+                raise ValueError(f"{name} 是其他符号链接，请另选目录")
+            if path.exists():
+                if not path.is_file() or not os.access(path, os.W_OK):
+                    raise ValueError(f"{name} 不可写，保留原纸样")
+                if not path.is_symlink():
+                    has_legacy = True
+        store.mkdir(exist_ok=True)
+        edition = stage_edition(store, pages)
+        with tempfile.TemporaryDirectory(dir=store) as temporary:
+            work = Path(temporary)
+            if has_legacy:
+                # If interrupted halfway through converting V1 names into
+                # aliases, both still resolve to the exact previous edition.
+                old_pages = {name:(directory/name).read_bytes() for name in PAGE_NAMES
+                             if (directory/name).exists()}
+                old = stage_edition(store, old_pages)
+                (work/"old").symlink_to(old.name)
+                (work/"old").replace(current)
+            for name in PAGE_NAMES:
+                target = directory/name
+                if not target.is_symlink():
+                    alias = work/name
+                    alias.symlink_to(".tidal-post/current/"+name)
+                    alias.replace(target)
+            (work/"next").symlink_to(edition.name)
+            (work/"next").replace(current)
+        return edition
+    finally:
+        os.close(lock)
+
+
+def print_pack(deal, destination):
+    pages = {name: ET.tostring(page, encoding="utf-8", xml_declaration=True)
+             for name, page in zip(PAGE_NAMES, (cards_page(deal), journal_page(deal)))}
+    if destination.suffix.lower() != ".zip" or destination.is_dir():
+        return publish_directory(destination, pages)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
+        path = Path(temporary)/"pack.zip"
+        with zipfile.ZipFile(path,"w",compression=zipfile.ZIP_DEFLATED) as pack:
+            for name, data in pages.items():
+                pack.writestr(name, data)
+        path.replace(destination)
+    return destination

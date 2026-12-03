@@ -153,7 +153,7 @@ def main():
         sub = subs.add_parser(cmd)
         sub.add_argument("file")
         if cmd == "print":
-            sub.add_argument("directory")
+            sub.add_argument("destination",help="输出目录或 .zip 纸样包")
     args = parser.parse_args()
     try:
         if args.cmd == "new":
@@ -174,8 +174,8 @@ def main():
             elif args.cmd == "show":
                 print(voyage.status())
             else:
-                print_pack(voyage.deal,Path(args.directory))
-                print("已印制开局牌和收件日志",voyage.deal.code)
+                edition = print_pack(voyage.deal,Path(args.destination))
+                print("已印制开局牌和收件日志",voyage.deal.code,edition)
     except (OSError,ValueError,Budget) as exc:
         parser.exit(2,f"未执行：{exc}\n")
 
