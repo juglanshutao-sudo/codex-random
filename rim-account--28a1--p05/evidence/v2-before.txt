@@ -1,0 +1,35 @@
+test_directory_appears_during_export (test_review.ReviewCases.test_directory_appears_during_export) ... FAIL
+test_multiline_identifier (test_review.ReviewCases.test_multiline_identifier) ... FAIL
+test_scanned_columns (test_review.ReviewCases.test_scanned_columns) ... FAIL
+test_source_with_standalone_cr_roundtrips (test_review.ReviewCases.test_source_with_standalone_cr_roundtrips) ... ok
+
+======================================================================
+FAIL: test_directory_appears_during_export (test_review.ReviewCases.test_directory_appears_during_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/rim-account--28a1--p05/tests/test_review.py", line 47, in test_directory_appears_during_export
+    with self.assertRaises((ValueError, FileExistsError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'FileExistsError'>) not raised
+
+======================================================================
+FAIL: test_multiline_identifier (test_review.ReviewCases.test_multiline_identifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/rim-account--28a1--p05/tests/test_review.py", line 54, in test_multiline_identifier
+    with self.assertRaisesRegex(ValueError, "第 3 行.*context"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_scanned_columns (test_review.ReviewCases.test_scanned_columns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/rim-account--28a1--p05/tests/test_review.py", line 32, in test_scanned_columns
+    self.assertIn("直径栏为 ?", plate["source"])
+AssertionError: '直径栏为 ?' not found in 'CAT 1499 App 4 row 4 (finds no. 12) · 原表 2?；按示值重放'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (failures=3)

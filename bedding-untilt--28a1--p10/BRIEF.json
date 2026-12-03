@@ -1,0 +1,66 @@
+{
+  "slug": "bedding-untilt",
+  "mechanism": "按采样点的倾向与倾角绕走向轴旋转实测磁方向，得到地层坐标。对每站的单位向量相加，输出地理坐标和校正坐标的平均偏角、倾角、合向量长度与样本量。",
+  "action": "古地磁实验室助理把现场层面记录与已经解释好的方向表按站号配对，复核地层校正前后的差异并追踪异常站点。",
+  "io": "定向数据 CSV（样本、站号、地理偏角/倾角）+ 层面 CSV（站号、倾向、倾角）→ 逐样本校正方向及逐站对比 CSV。",
+  "difference": "目录和登记库未见古地磁地层旋转与方向均值项目。独有输入是现场层面方向与样品磁方向，按指定轴校正后比较两种坐标。",
+  "risks": "倾向与走向相差 90°、倾角正向、359° 与 1° 附近的平均、极点偏角无定义、等量反向造成合向量为零。",
+  "unknown": "首版只接受倾向+向下倾角，不替用户推断磁化时代或极性，不混合翻转层面与普通倾角。",
+  "verify": "水平层校正为恒等，平行走向的向量在旋转下不动，向下倾斜且平行层面的向量校正后应水平；359° 与 1° 的水平向量均值应近 0°。",
+  "value": "把方向逐样本还原到地层坐标，避免直接平均角度造成跨北向的假结果。",
+  "demand": "1990 年 Northern Cady Mountains 研究已进入 MagIC。PmagPy 教学材料直接从该研究的站点数据区分地理、地层校正两套坐标并计算方向均值。",
+  "refs": [
+    {
+      "name": "PmagPy，Calculating means on directional data in MagIC format",
+      "date": "示例研究 1990；访问 2026-12-02",
+      "url": "https://pmagpy.github.io/PmagPy-docs/example_notebooks/template_notebooks/mean_determination.html",
+      "observation": "工作示例载入 Northern Cady Mountains 研究；用 dir_tilt_correction 标记同站点的不同坐标，避免混合求均值。",
+      "title": "PmagPy，Calculating means on directional data in MagIC format"
+    },
+    {
+      "name": "Essentials of Paleomagnetism，Appendix B",
+      "date": "访问 2026-12-02",
+      "url": "https://pmagpy.github.io/Essentials-JupyterBook/appendix-b/",
+      "observation": "展示倾向 40°、走向 310° 的层面和实测/校正磁方向之间的关系。",
+      "title": "Essentials of Paleomagnetism，Appendix B"
+    },
+    {
+      "name": "PmagPy，Working with the MagIC database",
+      "date": "访问 2026-12-02",
+      "url": "https://pmagpy.github.io/PmagPy-docs/documentation_notebooks/PmagPy_MagIC.html",
+      "observation": "区分带有 bedding_dip_direction 与 bedding_dip 的采样表以及采用右手走向的 AZDIP 表。",
+      "title": "PmagPy，Working with the MagIC database"
+    }
+  ],
+  "terms": [
+    "bedding-untilt",
+    "paleomagnetic",
+    "palaeomagnetic",
+    "bedding tilt correction",
+    "Fisher mean",
+    "stratigraphic coordinates",
+    "bedding dip direction"
+  ],
+  "checked": "2026-12-02",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P10",
+  "slot": "P10",
+  "name": "bedding-untilt",
+  "title": "地层倾斜还原簿 · Bedding Untilt",
+  "category": "C",
+  "owner": "/root/p10",
+  "claim_event_id": "20261203-28a1b902efaa/P10/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1793,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "把方向逐样本还原到地层坐标，避免直接平均角度造成跨北向的假结果。",
+  "main_user_action": "古地磁实验室助理把现场层面记录与已经解释好的方向表按站号配对，复核地层校正前后的差异并追踪异常站点。",
+  "core_mechanism": "按采样点的倾向与倾角绕走向轴旋转实测磁方向，得到地层坐标。对每站的单位向量相加，输出地理坐标和校正坐标的平均偏角、倾角、合向量长度与样本量。",
+  "inputs_outputs": "定向数据 CSV（样本、站号、地理偏角/倾角）+ 层面 CSV（站号、倾向、倾角）→ 逐样本校正方向及逐站对比 CSV。",
+  "distinct_from_related_projects": "目录和登记库未见古地磁地层旋转与方向均值项目。独有输入是现场层面方向与样品磁方向，按指定轴校正后比较两种坐标。",
+  "project_path": "bedding-untilt--28a1--p10",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

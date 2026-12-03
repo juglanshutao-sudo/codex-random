@@ -1,0 +1,27 @@
+{
+  "name": "rim-account",
+  "slug": "rim-account",
+  "title": "口沿份额簿 · Rim Account",
+  "category": "C",
+  "core_mechanism": "按考古地层、陶质和器形统计口沿保存圆周的百分比总和并除以 100，形成 rim EVE，分别汇总片数、克重、可测口沿与不可测口沿。用该组在整体可测 EVE 中的占比对照其重量占比，保留明细来源。",
+  "owner": "/root/p05",
+  "project_id": "20261203-28a1b902efaa-P05",
+  "slot": "P05",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "rim-account--28a1--p05",
+  "keywords": [
+    "rim-account",
+    "estimated vessel equivalent",
+    "rim EVE",
+    "pottery quantification",
+    "rim percentage",
+    "ceramic fabric",
+    "sherd weight",
+    "sherd room"
+  ],
+  "version": "V3",
+  "status": "awaiting_independent_final_review",
+  "run": "python3 rim_account.py examples/west_mersea.csv --out output/site",
+  "demo": "demo/west-mersea/report.txt",
+  "review": "REVIEW.md"
+}

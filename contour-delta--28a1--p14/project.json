@@ -1,0 +1,33 @@
+{
+  "name": "contour-delta",
+  "title": "哪个控制点不能省 · 可变字形的稀疏位移",
+  "category": "G",
+  "core_mechanism": "闭合轮廓按点号寻找前后显式点，再分别按原始 X、Y 坐标推断该轴的 gvar 位移。逐条解释区间内插、端外钳定、同坐标同差与不同差、单点和无点；逆向从全量位移求给定误差内最少的显式点集，忽略字节打包费用。",
+  "owner": "/root/p14",
+  "project_id": "20261203-28a1b902efaa-P14",
+  "slot": "P14",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "contour-delta--28a1--p14",
+  "keywords": [
+    "gvar",
+    "IUP",
+    "inferred deltas",
+    "untouched point interpolation",
+    "variable font",
+    "sparse glyph contour",
+    "TrueType variation",
+    "fontTools iup",
+    "axis cabinet",
+    "meter type"
+  ],
+  "version": "V1",
+  "status": "awaiting_independent_review",
+  "run": "python3 -B contour.py examples/aperture.json",
+  "demo": [
+    "demo/aperture.svg",
+    "demo/aperture.png",
+    "demo/aperture-report.json",
+    "demo/turnback-sweep.csv"
+  ],
+  "review": "REVIEW.md"
+}

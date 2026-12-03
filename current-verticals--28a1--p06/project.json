@@ -1,0 +1,26 @@
+{
+  "name": "current-verticals",
+  "slug": "current-verticals",
+  "title": "河宽测流簿 · Current Verticals",
+  "owner": "/root/p06",
+  "project_id": "20261203-28a1b902efaa-P06",
+  "slot": "P06",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "current-verticals--28a1--p06",
+  "category": "C",
+  "core_mechanism": "把河面断面上的每一条测速垂线分配到前后测点的中点，按 0.6 深法或 0.2/0.8 双点法计算均速，再逐条乘以水深和分配宽度求部分流量。左右岸端点、符号与测站行序都有明确约定。",
+  "keywords": [
+    "current-verticals",
+    "midsection method",
+    "mid-section discharge",
+    "velocity-area method",
+    "stream gaging",
+    "current meter",
+    "gauging verticals"
+  ],
+  "version": "1.0.0",
+  "status": "awaiting_independent_review",
+  "run": "sh evidence/reproduce.sh",
+  "demo": "demo/red-creek/verticals.csv",
+  "review": "REVIEW.md"
+}
