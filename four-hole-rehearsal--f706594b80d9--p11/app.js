@@ -66,3 +66,45 @@ by('download').onclick=()=>{
 render();
 
 matchMedia('(max-width:640px)').addEventListener('change',render);
+
+const recordKey='four-hole-rehearsal.print-check.v1';
+const calInputs=['measured-x','measured-y','printed-percent','auto-fit','printer'];
+let savedRecord=null;
+function measure(){
+ const x=by('measured-x').valueAsNumber,y=by('measured-y').valueAsNumber;
+ const current=by('printed-percent').valueAsNumber,unknown=by('auto-fit').checked;
+ by('printed-percent').disabled=unknown;
+ if(!by('measured-x').value||!by('measured-y').value||(!unknown&&!by('printed-percent').value))
+   return {state:'empty',title:'等待读数',detail:'填入纸上两条标尺的实际长度，核对能否按这张纸样打孔。'};
+ const result=PunchCalibration.assess(x,y,unknown?100:current);
+ if(unknown&&['adjust','precision','range'].includes(result.state))
+   return {state:'unknown',title:'以已知倍率重新试印',detail:'上一次使用了自动缩放或倍率未知。关闭适应页面，以 A4、100% 实际大小试印并复量两轴，再计算修正倍率。'};
+ if(unknown&&result.state==='pass')return {...result,detail:'这张纸的两轴读数合格。裁切前复量外框；下次更改打印设置后仍需重新测量。'};
+ return result;
+}
+function measurementFields(){
+ return calInputs.map(id=>id==='auto-fit'?by(id).checked:by(id).value);
+}
+function showMeasurement(){
+ const result=measure();
+ by('cal-title').textContent=result.title;by('cal-advice').textContent=result.detail;
+ by('cal-live').dataset.state=result.state;by('save-cal').disabled=['empty','invalid'].includes(result.state);
+ const same=savedRecord&&JSON.stringify(measurementFields())===JSON.stringify(savedRecord.values);
+ by('saved-status').textContent=savedRecord?(same?'已保存在此浏览器 · ':'当前修改未保存 · 上次保存于 ')+new Date(savedRecord.date).toLocaleString('zh-CN'):'记录保存在此浏览器。';
+}
+for(const id of calInputs)by(id).addEventListener('input',showMeasurement);
+try{
+ const r=JSON.parse(localStorage.getItem(recordKey));
+ if(r&&Array.isArray(r.values)&&r.values.length===calInputs.length&&r.values.every((v,i)=>i===3?typeof v==='boolean':typeof v==='string')&&Number.isFinite(Date.parse(r.date))){
+   calInputs.forEach((id,i)=>{if(id==='auto-fit')by(id).checked=r.values[i];else by(id).value=r.values[i]});
+   savedRecord=r;
+ }
+}catch(_){/* An unavailable store does not prevent measurement. */}
+by('save-cal').onclick=()=>{
+ const result=measure();
+ if(['empty','invalid'].includes(result.state))return;
+ const record={date:new Date().toISOString(),values:measurementFields(),result};
+ try{localStorage.setItem(recordKey,JSON.stringify(record));savedRecord=record;showMeasurement()}
+ catch(_){by('saved-status').textContent='此浏览器无法保存。请手动记下两轴读数、本次倍率与核对结果。'}
+};
+showMeasurement();

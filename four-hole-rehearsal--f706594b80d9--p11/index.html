@@ -4,7 +4,7 @@
 <body>
 <header><div class="mast"><span class="brand"><svg width="32" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path d="M3 4h23v21H3zM6 27h23V7" stroke="currentColor" stroke-width="1.7"/><path d="M4 8h5m-5 4h5m-5 5h5m-5 5h5M9 6v18" stroke="currentColor" stroke-width="1.4"/></svg>装帧手帖 <span>Bindery notes</span></span><a class="params-link" href="#settings">书册设置 <span aria-hidden="true">↘</span></a></div></header>
 <main>
-<div class="intro"><div><p class="eng">Four-hole rehearsal</p><h1>四眼穿书</h1><p class="dek">翻面看线，逐针练习四眼装订，再印一张自己的打孔纸样。</p></div><button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载打孔纸样 <small>PDF</small></button></div>
+<div class="intro"><div><p class="eng">Four-hole rehearsal</p><h1>四眼穿书</h1><p class="dek">翻面看线，逐针练习四眼装订，再印一张自己的打孔纸样。</p></div><div class="print-entry"><button id="download" class="outline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>下载打孔纸样 <small>PDF</small></button><p>初次打印选 A4、100% 实际大小。先量横纵两条 50 mm 标尺，再沿外框裁切，将粗边对齐书脊。</p><a href="#calibration">核对打印倍率 ↓</a></div></div>
 <div class="workbench">
 <section class="plate" aria-label="双面书册示意">
 <div class="plate-head"><span class="caption" id="plate-label">正面图</span><div class="segmented" aria-label="书面视角"><button id="front" aria-pressed="true">正面</button><button id="back" aria-pressed="false">反面</button></div></div>
@@ -23,6 +23,18 @@
 <div class="settings-layout"><fieldset><legend>开本与装订</legend><div id="numbers"></div><div class="side"><span>书脊在正面的</span> <label><input type="radio" name="side" value="left"> 左侧</label><label><input type="radio" name="side" value="right" checked> 右侧</label></div><p id="error" role="alert"></p></fieldset>
 <div class="estimate"><div><span>建议裁线</span><strong id="cut"></strong></div><details><summary>查看用线明细</summary><dl id="lengths"></dl><p>按直角书边和直孔估算，另留 12 cm 给针尾和打结，向上取整到厘米。</p></details></div></div>
 </section>
+<section id="calibration" aria-labelledby="calibration-title">
+<div class="section-head"><h2 id="calibration-title">纸样实测</h2><span class="rule-label">50 mm × 2</span></div>
+<div class="cal-layout"><div class="measurement">
+<p>在打印好的纸上，从端点中心量到另一端中心。横尺在页脚，纵尺在书册外框内。每轴以 50 ± 0.25 mm 为本工具的核对容差。</p>
+<label class="auto-fit"><input type="checkbox" id="auto-fit"> 本次使用了「适应页面」或倍率未知</label>
+<div class="cal-fields"><label>实测横尺<span class="input-wrap"><input id="measured-x" type="number" min="0.01" max="210" step="any" inputmode="decimal" placeholder="50.0"><small>mm</small></span></label>
+<label>实测纵尺<span class="input-wrap"><input id="measured-y" type="number" min="0.01" max="297" step="any" inputmode="decimal" placeholder="50.0"><small>mm</small></span></label>
+<label>本次打印倍率<span class="input-wrap"><input id="printed-percent" type="number" min="0.01" max="1000" step="any" value="100" inputmode="decimal"><small>%</small></span></label></div>
+<label class="device-label">打印机 / 纸型（选填）<input id="printer" maxlength="90" placeholder="例如 工作室喷墨 · A4 普通纸"></label></div>
+<div class="cal-result"><div id="cal-live" role="status" aria-live="polite"><h3 id="cal-title">等待读数</h3><p id="cal-advice"></p></div>
+<button id="save-cal" class="outline" disabled>保存本次核对</button><p id="saved-status" role="status"></p></div></div>
+</section>
 <footer>四眼穿书 <span>Four-hole rehearsal</span></footer>
-</main><script src="model.js"></script><script src="guide.js"></script><script src="plate.js"></script><script src="app.js"></script>
+</main><script src="model.js"></script><script src="fonts/punch-glyphs.js"></script><script src="guide.js"></script><script src="plate.js"></script><script src="calibration.js"></script><script src="app.js"></script>
 </body></html>
