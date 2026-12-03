@@ -1,43 +1,34 @@
 {
-  "label": "Freeze P15 rights review and replay four independently written research oracles",
+  "label": "Freeze plate-spinning game and run five independent professional-workflow probes",
   "tasks": [
     {
-      "directory": "onix-rights--aab35e--p15",
-      "port": 8115,
+      "directory": "wobblewaiter--aab35e--p14",
       "commands": [
         [
-          "python3",
-          "-m",
-          "unittest",
-          "discover",
-          "-s",
-          "tests",
-          "-v"
+          "node",
+          "tests/mechanics.cjs"
         ],
         [
           "python3",
-          "rights.py",
-          "demo",
+          "tests/browser.py",
           "--out",
-          "/tmp/p15-rights"
-        ],
-        [
-          "python3",
-          "../_lab/batches/20261202-aab35e60dc/verify-rights-browser.py"
+          "artifacts"
         ]
       ],
       "capture": [
-        "evidence/screens/desktop.png",
-        "evidence/screens/mobile.png"
+        "artifacts/desktop.png",
+        "artifacts/mobile.png",
+        "artifacts/curtain.png",
+        "artifacts/browser-result.json"
       ]
     },
     {
-      "directory": "matching-sensitivity--aab35e--p03",
+      "directory": "bcf-rounds--aab35e--p05",
       "commands": [
         [
-          "sh",
-          "-c",
-          "cd .. && node _lab/batches/20261202-aab35e60dc/reviews/replay-oracles.mjs"
+          "python3",
+          "../_lab/batches/20261202-aab35e60dc/reviews/practical-probe.py",
+          ".."
         ]
       ]
     }
