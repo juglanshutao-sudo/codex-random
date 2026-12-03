@@ -75,6 +75,17 @@ def main():
         assert blocks[2]["minimum_day"] == "2020-01-05"
         print("手算两支点夹五日，逐日 2/2.5/3/3.5/4；平手最小值取早日。")
 
+        sample(src, enumerate([8,2,6,4,10,'',9,3,11], 1))
+        run(src, tmp/"isolated", "--block-days", "1")
+        mixed = read(tmp/"isolated"/"daily.csv")
+        assert mixed[7]["status"] == "turn" and mixed[7]["base"] == "" and mixed[7]["quick"] == ""
+        counts = json.loads((tmp/"isolated"/"summary.json").read_text())
+        assert (counts["turning_blocks"], counts["linked_turns"], counts["isolated_turns"]) == (3, 2, 1)
+        assert 'Isolated turn: 2020-01-08' in (tmp/"isolated"/"hydrograph.svg").read_text()
+        svg = (out/"hydrograph.svg").read_text()
+        assert '2002-04-28' in svg and '578' in svg and '2002-03' in svg
+        print("孤立支点、已配对支点和洪峰日期可在图与表中逐项追溯。")
+
         sample(src, [(1,1),(2,2),(3,1),(4,""),(6,2),(7,1),(8,2)])
         run(src, tmp/"gap", "--block-days","1")
         g = read(tmp/"gap"/"daily.csv")

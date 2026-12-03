@@ -42,3 +42,7 @@ python verify.py
 python evidence/v0_probe.py
 python verify.py
 ```
+
+### V2 分开记录转折与插值支撑
+
+在缺口分段中，即使仅出现一个合格转折，逐日表仍保留 `turn`，图上以空心圆标识它。该日基流和快流为空，不纳入 BFI。汇总分别记录 `linked_turns`、`isolated_turns`。水文过程图标出中间月份和实测最大流量的日期；并列最大时标出最早一天。示例可从图中 2002-04-28 的 578 ft³/s 定位到逐日表。参见[独立问题与复现](reviews/p08-v1.md)。

@@ -133,6 +133,10 @@ def separate(days, width, factor):
             for idx in (left, right):
                 days[idx].status = "turn"
                 days[idx].left = days[idx].right = days[idx].time
+        # A single detected minimum remains an observation, even when
+        # a second anchor is unavailable to support an interpolated span.
+        if len(anchors) == 1:
+            days[anchors[0]].status = "turn"
         blocks.extend(details)
     return blocks
 
@@ -145,6 +149,8 @@ def summarize(station, days, blocks, width, factor):
                 block_days=width, factor=str(factor), calendar_days=len(days),
                 observed_days=sum(d.flow is not None for d in days), supported_days=len(supported),
                 turning_blocks=sum(b["decision"] == "turn" for b in blocks),
+                linked_turns=sum(d.status == "turn" for d in supported),
+                isolated_turns=sum(d.status == "turn" and d.base is None for d in days),
                 clipped_days=sum(d.clipped for d in supported), segments=max((d.segment or 0 for d in days)),
                 supported_total_ft3=float(flow_sum*86400), estimated_base_ft3=float(base_sum*86400),
                 bfi=float(base_sum/flow_sum) if flow_sum else None)
@@ -168,6 +174,19 @@ def chart(days, summary):
              f'<text x="80" y="43" font-size="26" font-weight="bold">Daily hydrograph · {station}</text>',
              f'<text x="80" y="77" font-size="17">BFI {bfi}   ·   {summary["supported_days"]} of {len(days)} days supported</text>',
              '<text x="80" y="109" font-size="15">Discharge (ft³/s)</text>']
+    observed = [(i, d) for i, d in enumerate(days) if d.flow is not None]
+    if observed:
+        peak_idx, peak_day = max(observed, key=lambda pair: pair[1].flow)
+        peak_label = f"Peak: {peak_day.time} · {peak_day.flow} ft³/s"
+        parts += [f'<text x="960" y="109" text-anchor="end" font-size="15">{peak_label}</text>',
+                  f'<path d="M{x(peak_idx):.2f} {y0}v{height}" stroke="#80501a" stroke-dasharray="3 5"><title>{peak_label}</title></path>']
+    last_tick = x0
+    for i, d in enumerate(days):
+        position = x(i)
+        if d.time.day == 1 and position-last_tick >= 65 and x0+width-position >= 75:
+            parts += [f'<path d="M{position:.2f} {y0+height}v6" stroke="#657770"/>',
+                      f'<text x="{position:.2f}" y="404" text-anchor="middle" font-size="12">{d.time:%Y-%m}</text>']
+            last_tick = position
     for i in range(5):
         level = roof*i/4
         yy = y(level)
@@ -188,11 +207,14 @@ def chart(days, summary):
         parts.append(f'<path d="{" ".join(commands)}" fill="none" stroke="{color}" stroke-width="{weight}"/>')
     for idx, day in enumerate(days):
         if day.status == "turn":
-            parts.append(f'<circle cx="{x(idx):.2f}" cy="{y(day.base):.2f}" r="2.4" fill="#00686b"/>')
+            isolated = day.base is None
+            label = "Isolated turn" if isolated else "Linked turn"
+            fill = "#ffffff" if isolated else "#00686b"
+            parts.append(f'<circle cx="{x(idx):.2f}" cy="{y(day.flow):.2f}" r="3" fill="{fill}" stroke="#00686b"><title>{label}: {day.time}</title></circle>')
     parts += [f'<text x="80" y="406">{days[0].time}</text>',
               f'<text x="960" y="406" text-anchor="end">{days[-1].time}</text>',
               '<text x="80" y="436" fill="#80501a">━ Observed total</text>',
-              '<text x="280" y="436" fill="#00686b">━ Estimated base flow   • Turning point</text></g></svg>']
+              '<text x="280" y="436" fill="#00686b">━ Estimated base flow   • Linked turn   ○ Isolated turn</text></g></svg>']
     return "\n".join(parts)
 
 
