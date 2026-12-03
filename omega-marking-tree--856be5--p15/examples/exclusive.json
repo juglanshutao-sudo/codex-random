@@ -1,0 +1,11 @@
+{
+  "places": ["idle", "mode_a", "mode_b", "stock_a", "stock_b"],
+  "initial": [1, 0, 0, 0, 0],
+  "transitions": [
+    {"name": "choose_a", "pre": [1, 0, 0, 0, 0], "post": [0, 1, 0, 0, 0]},
+    {"name": "choose_b", "pre": [1, 0, 0, 0, 0], "post": [0, 0, 1, 0, 0]},
+    {"name": "make_a", "pre": [0, 1, 0, 0, 0], "post": [0, 1, 0, 1, 0]},
+    {"name": "make_b", "pre": [0, 0, 1, 0, 0], "post": [0, 0, 1, 0, 1]}
+  ],
+  "targets": [[0, 0, 0, 3, 0], [0, 0, 0, 0, 4], [0, 0, 0, 1, 1]]
+}

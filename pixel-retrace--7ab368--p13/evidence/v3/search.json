@@ -1,0 +1,161 @@
+{
+  "scope": "goal-directed monotone source edits",
+  "depth": 2,
+  "budget": 64,
+  "stop": "domain_complete_within_depth",
+  "counters": {
+    "anchor_expansions": 6,
+    "primitive_proposals": 54,
+    "eligible_moves": 12,
+    "depth_leaves": 0,
+    "solutions": 8
+  },
+  "distinct_final_sources": 8,
+  "kept": 8,
+  "paths": [
+    {
+      "steps": [
+        {
+          "want": "0,0=b",
+          "pick": "shade/b"
+        },
+        {
+          "want": "4,0=c",
+          "pick": "shade/c"
+        }
+      ],
+      "source_lines": 2,
+      "collateral": 2,
+      "source_sha256": "3e39dabece31bc0d90c2db69b64383d511d53b3148e988ae67e9dd86ea15c1a0",
+      "after": [
+        "bbaacc"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "4,0=c",
+          "pick": "shade/c"
+        },
+        {
+          "want": "0,0=b",
+          "pick": "shade/b"
+        }
+      ],
+      "source_lines": 2,
+      "collateral": 2,
+      "source_sha256": "f97187d76e40c734f0a304a2e8929b0477e47f61803f811b209a38d326154069",
+      "after": [
+        "bbaacc"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "0,0=b",
+          "pick": "fork/b"
+        },
+        {
+          "want": "4,0=c",
+          "pick": "shade/c"
+        }
+      ],
+      "source_lines": 5,
+      "collateral": 1,
+      "source_sha256": "549eabb4d105063d3bada24496ba83f61c2eaf66d5a261e865f11d4ac0191844",
+      "after": [
+        "baaacc"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "0,0=b",
+          "pick": "shade/b"
+        },
+        {
+          "want": "4,0=c",
+          "pick": "fork/c"
+        }
+      ],
+      "source_lines": 5,
+      "collateral": 1,
+      "source_sha256": "332d6aee42548bd0e8ef7a1f2172e9496117529e2d02f05c90a977bb59cb2a6e",
+      "after": [
+        "bbaaca"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "4,0=c",
+          "pick": "fork/c"
+        },
+        {
+          "want": "0,0=b",
+          "pick": "shade/b"
+        }
+      ],
+      "source_lines": 5,
+      "collateral": 1,
+      "source_sha256": "c18c94ce95952e9ff8d5dcbaf595b56d3e7a43678bc50668023f1dbc109b3f04",
+      "after": [
+        "bbaaca"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "4,0=c",
+          "pick": "shade/c"
+        },
+        {
+          "want": "0,0=b",
+          "pick": "fork/b"
+        }
+      ],
+      "source_lines": 5,
+      "collateral": 1,
+      "source_sha256": "06b10f13496211babf4db20925947476a8ebf68751af823f9421039a29e7de63",
+      "after": [
+        "baaacc"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "0,0=b",
+          "pick": "fork/b"
+        },
+        {
+          "want": "4,0=c",
+          "pick": "fork/c"
+        }
+      ],
+      "source_lines": 8,
+      "collateral": 0,
+      "source_sha256": "f4d77ebf0b7ed4124d6b81d6bdc257a0a9bd3cc7e32a294e228496767a020dc3",
+      "after": [
+        "baaaca"
+      ]
+    },
+    {
+      "steps": [
+        {
+          "want": "4,0=c",
+          "pick": "fork/c"
+        },
+        {
+          "want": "0,0=b",
+          "pick": "fork/b"
+        }
+      ],
+      "source_lines": 8,
+      "collateral": 0,
+      "source_sha256": "0f6a810c748dce003d3e7b9b248f3cc4703c51d11afd3b053c76645e76e428c4",
+      "after": [
+        "baaaca"
+      ]
+    }
+  ]
+}

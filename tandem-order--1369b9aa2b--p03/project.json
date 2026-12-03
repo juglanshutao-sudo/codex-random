@@ -1,0 +1,21 @@
+{
+  "title": "双工序换组台",
+  "category": "F",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "core_mechanism": "两机流水车间，以有向族换型下的等预算移位搜索检验 Johnson 种子和族聚类种子，用全排列校验小实例最优差距。",
+  "keywords": [
+    "flow shop",
+    "Johnson",
+    "换型",
+    "排序",
+    "配对实验"
+  ],
+  "status": "已完成",
+  "version": "3.0",
+  "run": "python3 tandem.py examples/print-shop.json",
+  "demo": "examples/print-shop-report.json",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P03/README.md"
+}

@@ -1,0 +1,418 @@
+{
+  "policy": "shared",
+  "count": 6,
+  "agreements": 6,
+  "first_query": {
+    "raw": 30,
+    "walk": 24,
+    "order": 31
+  },
+  "total": {
+    "raw": 117,
+    "walk": 83,
+    "order": 107
+  },
+  "total_by_event": {
+    "raw": {
+      "gcd_mod": 14,
+      "divide": 12,
+      "initial_mod": 6,
+      "table_read": 31,
+      "table_write": 27,
+      "modmul": 27
+    },
+    "walk": {
+      "gcd_mod": 43,
+      "divide": 18,
+      "cache_read": 4,
+      "modmul": 15,
+      "cache_write": 3
+    },
+    "order": {
+      "gcd_mod": 43,
+      "divide": 31,
+      "cache_read": 4,
+      "trial_mod": 9,
+      "multiply": 3,
+      "modmul": 14,
+      "cache_write": 3
+    }
+  },
+  "sign_reversals": [],
+  "rows": [
+    {
+      "query": {
+        "base": 10,
+        "num": 1,
+        "den": 28
+      },
+      "reduced": [
+        1,
+        28
+      ],
+      "prefix": 2,
+      "period": 6,
+      "terminates": false,
+      "certificate": {
+        "entry": 16,
+        "return": 16,
+        "m": 7,
+        "order_residue": 1,
+        "proper_powers": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "agreement": true,
+      "cost": {
+        "raw": {
+          "gcd_mod": 2,
+          "divide": 2,
+          "initial_mod": 1,
+          "table_read": 9,
+          "table_write": 8,
+          "modmul": 8
+        },
+        "walk": {
+          "gcd_mod": 12,
+          "divide": 4,
+          "cache_read": 1,
+          "modmul": 6,
+          "cache_write": 1
+        },
+        "order": {
+          "gcd_mod": 12,
+          "divide": 8,
+          "cache_read": 1,
+          "trial_mod": 3,
+          "multiply": 1,
+          "modmul": 5,
+          "cache_write": 1
+        }
+      },
+      "audit_cost": {
+        "modmul": 17,
+        "trial_mod": 2,
+        "divide": 3
+      },
+      "cache_hits": {
+        "walk": false,
+        "order": false
+      },
+      "cumulative": {
+        "raw": 30,
+        "walk": 24,
+        "order": 31
+      }
+    },
+    {
+      "query": {
+        "base": 10,
+        "num": -6,
+        "den": 42
+      },
+      "reduced": [
+        -1,
+        7
+      ],
+      "prefix": 0,
+      "period": 6,
+      "terminates": false,
+      "certificate": {
+        "entry": 1,
+        "return": 1,
+        "m": 7,
+        "order_residue": 1,
+        "proper_powers": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "agreement": true,
+      "cost": {
+        "raw": {
+          "gcd_mod": 2,
+          "divide": 2,
+          "initial_mod": 1,
+          "table_read": 7,
+          "table_write": 6,
+          "modmul": 6
+        },
+        "walk": {
+          "gcd_mod": 6,
+          "divide": 2,
+          "cache_read": 1
+        },
+        "order": {
+          "gcd_mod": 6,
+          "divide": 2,
+          "cache_read": 1
+        }
+      },
+      "audit_cost": {
+        "modmul": 15,
+        "trial_mod": 2,
+        "divide": 3
+      },
+      "cache_hits": {
+        "walk": true,
+        "order": true
+      },
+      "cumulative": {
+        "raw": 54,
+        "walk": 33,
+        "order": 40
+      }
+    },
+    {
+      "query": {
+        "base": 12,
+        "num": 5,
+        "den": 96
+      },
+      "reduced": [
+        5,
+        96
+      ],
+      "prefix": 3,
+      "period": 0,
+      "terminates": true,
+      "certificate": {
+        "entry": 0,
+        "return": 0,
+        "m": 1,
+        "order_residue": null,
+        "proper_powers": []
+      },
+      "agreement": true,
+      "cost": {
+        "raw": {
+          "gcd_mod": 3,
+          "divide": 2,
+          "initial_mod": 1,
+          "table_read": 3,
+          "table_write": 3,
+          "modmul": 3
+        },
+        "walk": {
+          "gcd_mod": 9,
+          "divide": 5
+        },
+        "order": {
+          "gcd_mod": 9,
+          "divide": 5
+        }
+      },
+      "audit_cost": {
+        "modmul": 5
+      },
+      "cache_hits": {
+        "walk": false,
+        "order": false
+      },
+      "cumulative": {
+        "raw": 69,
+        "walk": 47,
+        "order": 54
+      }
+    },
+    {
+      "query": {
+        "base": 12,
+        "num": 1,
+        "den": 28
+      },
+      "reduced": [
+        1,
+        28
+      ],
+      "prefix": 1,
+      "period": 6,
+      "terminates": false,
+      "certificate": {
+        "entry": 12,
+        "return": 12,
+        "m": 7,
+        "order_residue": 1,
+        "proper_powers": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "agreement": true,
+      "cost": {
+        "raw": {
+          "gcd_mod": 2,
+          "divide": 2,
+          "initial_mod": 1,
+          "table_read": 8,
+          "table_write": 7,
+          "modmul": 7
+        },
+        "walk": {
+          "gcd_mod": 9,
+          "divide": 3,
+          "cache_read": 1,
+          "modmul": 6,
+          "cache_write": 1
+        },
+        "order": {
+          "gcd_mod": 9,
+          "divide": 7,
+          "cache_read": 1,
+          "trial_mod": 3,
+          "multiply": 1,
+          "modmul": 5,
+          "cache_write": 1
+        }
+      },
+      "audit_cost": {
+        "modmul": 16,
+        "trial_mod": 2,
+        "divide": 3
+      },
+      "cache_hits": {
+        "walk": false,
+        "order": false
+      },
+      "cumulative": {
+        "raw": 96,
+        "walk": 67,
+        "order": 81
+      }
+    },
+    {
+      "query": {
+        "base": 16,
+        "num": 0,
+        "den": -63
+      },
+      "reduced": [
+        0,
+        1
+      ],
+      "prefix": 0,
+      "period": 0,
+      "terminates": true,
+      "certificate": {
+        "entry": 0,
+        "return": 0,
+        "m": 1,
+        "order_residue": null,
+        "proper_powers": []
+      },
+      "agreement": true,
+      "cost": {
+        "raw": {
+          "gcd_mod": 1,
+          "divide": 2,
+          "initial_mod": 1
+        },
+        "walk": {
+          "gcd_mod": 1,
+          "divide": 2
+        },
+        "order": {
+          "gcd_mod": 1,
+          "divide": 2
+        }
+      },
+      "audit_cost": {
+        "modmul": 2
+      },
+      "cache_hits": {
+        "walk": false,
+        "order": false
+      },
+      "cumulative": {
+        "raw": 100,
+        "walk": 70,
+        "order": 84
+      }
+    },
+    {
+      "query": {
+        "base": 2,
+        "num": 19,
+        "den": 7
+      },
+      "reduced": [
+        19,
+        7
+      ],
+      "prefix": 0,
+      "period": 3,
+      "terminates": false,
+      "certificate": {
+        "entry": 5,
+        "return": 5,
+        "m": 7,
+        "order_residue": 1,
+        "proper_powers": [
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "agreement": true,
+      "cost": {
+        "raw": {
+          "gcd_mod": 4,
+          "divide": 2,
+          "initial_mod": 1,
+          "table_read": 4,
+          "table_write": 3,
+          "modmul": 3
+        },
+        "walk": {
+          "gcd_mod": 6,
+          "divide": 2,
+          "cache_read": 1,
+          "modmul": 3,
+          "cache_write": 1
+        },
+        "order": {
+          "gcd_mod": 6,
+          "divide": 7,
+          "cache_read": 1,
+          "trial_mod": 3,
+          "multiply": 1,
+          "modmul": 4,
+          "cache_write": 1
+        }
+      },
+      "audit_cost": {
+        "modmul": 9,
+        "divide": 1
+      },
+      "cache_hits": {
+        "walk": false,
+        "order": false
+      },
+      "cumulative": {
+        "raw": 117,
+        "walk": 83,
+        "order": 107
+      }
+    }
+  ]
+}

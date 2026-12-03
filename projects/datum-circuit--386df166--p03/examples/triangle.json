@@ -1,0 +1,8 @@
+{
+  "datum": "A", "height_m": 100.0, "nodes": ["A","B","C"],
+  "edges": [
+    {"id":"AB","from":"A","to":"B","dh_m":1.0,"sigma_mm":1},
+    {"id":"BC","from":"B","to":"C","dh_m":2.0,"sigma_mm":2},
+    {"id":"CA","from":"C","to":"A","dh_m":-2.986,"sigma_mm":3}
+  ]
+}

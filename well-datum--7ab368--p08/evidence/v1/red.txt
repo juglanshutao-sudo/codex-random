@@ -1,0 +1,61 @@
+F.FFF
+======================================================================
+FAIL: test_effective_time_point_and_release (test_replay.ReplayTest.test_effective_time_point_and_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 37, in test_effective_time_point_and_release
+    result = self.report()
+             ^^^^^^^^^^^^^
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 33, in report
+    self.run_cli(*extra)
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 29, in run_cli
+    self.assertEqual(proc.returncode, expected, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/well_datum.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_explicit_local_datum_tie (test_replay.ReplayTest.test_explicit_local_datum_tie)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 56, in test_explicit_local_datum_tie
+    result = self.report("--transforms", EX / "transforms.csv")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 33, in report
+    self.run_cli(*extra)
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 29, in run_cli
+    self.assertEqual(proc.returncode, expected, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/well_datum.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_published_figure (test_replay.ReplayTest.test_published_figure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 51, in test_published_figure
+    result = self.report()
+             ^^^^^^^^^^^^^
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 33, in report
+    self.run_cli(*extra)
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 29, in run_cli
+    self.assertEqual(proc.returncode, expected, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/well_datum.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_unknown_datum_preserves_native_values (test_replay.ReplayTest.test_unknown_datum_preserves_native_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 62, in test_unknown_datum_preserves_native_values
+    row = self.report()["O05"]
+          ^^^^^^^^^^^^^
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 33, in report
+    self.run_cli(*extra)
+  File "/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/tests/test_replay.py", line 29, in run_cli
+    self.assertEqual(proc.returncode, expected, proc.stderr)
+AssertionError: 2 != 0 : /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3: can't open file '/workspace/lab-20261202-7ab3684e07cb/well-datum--7ab368--p08/well_datum.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.084s
+
+FAILED (failures=4)

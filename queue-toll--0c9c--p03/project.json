@@ -1,0 +1,31 @@
+{
+  "project_id": "20261202-0c9c263bc407-P03",
+  "batch_id": "20261202-0c9c263bc407",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "category": "F",
+  "purpose": "运营研究学习者",
+  "main_user_action": "回放同一批服务票据比较换队和静止策略",
+  "core_mechanism": "隐去服务时长，模拟有行走成本的换队并测逐人损益",
+  "project_path": "queue-toll--0c9c--p03",
+  "title": "Queue Toll",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "entry": "README.md",
+  "demo": "results/summary.csv",
+  "run": "python -B lab.py sweep --out /tmp/queue-study",
+  "review": "reviews/",
+  "review_evidence": [
+    "reviews/sources-p02.md",
+    "reviews/method-p06.md",
+    "reviews/reproduction-p08.md"
+  ],
+  "independent_reviewers": [
+    "/root/p02",
+    "/root/p06",
+    "/root/p08"
+  ],
+  "exploratory": true,
+  "demand_driven": false,
+  "verified_code_commit": "ca3c2cf5d91b664cd5a29337dbadf5ffa163c5fd"
+}

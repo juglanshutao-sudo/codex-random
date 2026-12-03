@@ -1,0 +1,123 @@
+{
+  "format": "omega-tree/1",
+  "model_sha256": "5299c812052621e4a95939431da7126038051d9ea64cdbd7a097eeacaa04d742",
+  "node_budget": 1,
+  "complete": false,
+  "nodes": [
+    {
+      "parent": null,
+      "via": null,
+      "raw": [
+        1,
+        0
+      ],
+      "mark": [
+        1,
+        0
+      ],
+      "accelerations": [],
+      "repeat": null,
+      "missing": [
+        "send"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "target": [
+        1,
+        0
+      ],
+      "status": "covered",
+      "node": 0,
+      "witness": {
+        "trace": [],
+        "final": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "target": [
+        0,
+        0
+      ],
+      "status": "covered",
+      "node": 0,
+      "witness": {
+        "trace": [],
+        "final": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "target": [
+        0,
+        1
+      ],
+      "status": "covered",
+      "node": null,
+      "witness": {
+        "trace": [
+          "send"
+        ],
+        "final": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "target": [
+        1,
+        1
+      ],
+      "status": "unknown",
+      "node": null,
+      "witness": null
+    },
+    {
+      "target": [
+        0,
+        2
+      ],
+      "status": "unknown",
+      "node": null,
+      "witness": null
+    },
+    {
+      "target": [
+        0,
+        1
+      ],
+      "status": "covered",
+      "node": null,
+      "witness": {
+        "trace": [
+          "send"
+        ],
+        "final": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "places": [
+    {
+      "place": "outbox",
+      "status": "unknown",
+      "maximum": null,
+      "omega_node": null
+    },
+    {
+      "place": "inbox",
+      "status": "unknown",
+      "maximum": null,
+      "omega_node": null
+    }
+  ]
+}

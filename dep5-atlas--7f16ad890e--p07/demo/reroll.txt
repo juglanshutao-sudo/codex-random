@@ -1,0 +1,24 @@
+6 paths · 2 changed · 4 unchanged
+
+assets/grid.txt  [coverage-gained]
+BEFORE
+  assets/grid.txt  — UNCOVERED
+AFTER
+  assets/grid.txt
+    F5@L24       wins       assets/*
+    License     Local-Grant
+    Copyright   2026 Quay Archive
+
+src/detail/glyph.c  [copyright, rule]
+BEFORE
+  src/detail/glyph.c
+    F1@L4        overridden src/*
+    F2@L9        wins       src/detail/*.c
+    License     Local-Grant
+    Copyright   2025 Harbour Lab
+AFTER
+  src/detail/glyph.c
+    F1@L4        overridden src/detail/*.c
+    F2@L9        wins       src/*
+    License     Local-Grant
+    Copyright   2026 North Quay

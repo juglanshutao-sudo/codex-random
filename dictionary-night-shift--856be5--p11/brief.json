@@ -1,0 +1,32 @@
+{
+  "slot": "P11",
+  "slug": "dictionary-night-shift",
+  "title": "夜班词典",
+  "category": "A",
+  "purpose": "读者沿一班末班车读三组原创短诗，探索固定替换约束如何改变同一句子的城市、身体和记忆三层含义。",
+  "action": "拨动词典位移，钉住一处名词，逐行对照原文与新诗；保存一张仍能重放全部选择的诗笺。",
+  "mechanism": "受 Oulipo 的 S+7 启发，在作者给定、有明确次序的三册短词典内作带符号的循环位移。每个可变词有稳定身份及语法位；分册、各行偏移和钉词构成可逆演奏谱。每个新词可追查来源及走过的词距。",
+  "io": "三套原作、位移、钉词和切册顺序 → 可读变体、逐词对应、可重新加载的诗谱与打印诗笺。",
+  "differences": [
+    "spine-poem--6f39c2--p12 选原文中的脊字组成另一文本；本作以词典序为乐谱，通过读者固定或偏移原作的词位改变意象。",
+    "mirror-verse 按镜像行序双读，不计算词典序替换。"
+  ],
+  "challenges": [
+    "维持多轮替换的可读性与原创文本的意义，不以随机生成填充内容。",
+    "负位移、谜面重复和跨册长度差之下仍能准确重开并追查逐词来源。"
+  ],
+  "uncertainty": "有限词库能否让不同偏移带来情感或叙事的差异，而不仅是词表轮换。",
+  "validation": "独立评审通读原作和三种固定演奏谱；测试正负循环、钉住同字不同位、损坏谱件、保存重开与打印，比较桌面和窄屏。",
+  "requirements": "原创诗、词库和固定谱；离线浏览器，稳定可查阅读路径及可重印的成品。",
+  "value": "读者亲手决定原诗中哪些意象被城市词典带走、哪些被留在原地。",
+  "sources": [
+    "Oulipo La contrainte S+7 (Jean Lescure)",
+    "Raymond Queneau, Cent mille milliards de poèmes",
+    "Nick Montfort, Taroko Gorge"
+  ],
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P11",
+  "owner": "/root/p11",
+  "project_path": "dictionary-night-shift--856be5--p11",
+  "claim_sequence": 1718
+}

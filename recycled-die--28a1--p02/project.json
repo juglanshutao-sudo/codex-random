@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261203-28a1b902efaa-P02",
+  "batch_id": "20261203-28a1b902efaa",
+  "slot": "P02",
+  "name": "recycled-die",
+  "title": "公平位能省几次抛掷",
+  "category": "F",
+  "project_path": "recycled-die--28a1--p02",
+  "owner": "/root/p02",
+  "purpose": "为公平抛掷或受限随机源给出能重算的位成本和超预算概率。",
+  "core_mechanism": "保留拒绝后仍均匀的剩余区间，逐位扩展再判定，按停止深度计算未终止质量与各面质量。",
+  "inputs_outputs": "面数 n、深度 B、演示位串 → 逐位轨迹、各输出已停概率、剩余质量、期望位数上下界和收益。",
+  "main_user_action": "随机模拟作者输入面数和位预算，查每种采样器得到每面的概率、逾时率和平均用位。",
+  "keywords": [
+    "fast dice roller",
+    "randomness recycling",
+    "unbiased integer",
+    "fair coin flips",
+    "rejection sampling",
+    "Knuth Yao",
+    "random bit"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "exploration": true,
+  "demand_driven": false,
+  "technical_form": "Python 标准库精确概率 CLI",
+  "entry": "die.py",
+  "run": "python3 -B die.py 17 8 --bits 10001011101",
+  "demo": "examples/demo.txt",
+  "review": "REVIEW.md",
+  "evidence": [
+    "evidence/v0.jsonl",
+    "evidence/v1-scan.csv",
+    "evidence/v2-test.txt",
+    "evidence/v3-census.csv",
+    "evidence/v3-check.txt"
+  ],
+  "research": true,
+  "path": "recycled-die--28a1--p02",
+  "validated_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/literature-final.md",
+        "reviewer": "/root/lit",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/method-final.md",
+        "reviewer": "/root/method",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/reproduction-final.md",
+        "reviewer": "/root/reproduce",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      }
+    ]
+  }
+}

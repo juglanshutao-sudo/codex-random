@@ -1,0 +1,50 @@
+{
+  "name": "drift-weighing-order",
+  "slug": "drift-weighing-order",
+  "title": "两件量块先量哪一件",
+  "category": "F",
+  "core_mechanism": "按二进位数奇偶生成 Thue–Morse 的两组均衡取样时序，计算两组实际采样时刻幂和差，与合成读数中估出的 A−B 偏差逐项比较。",
+  "owner": "/root/p03",
+  "project_id": "20261203-28a1b902efaa-P03",
+  "slot": "P03",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "drift-weighing-order--28a1--p03",
+  "keywords": [
+    "Thue Morse",
+    "Prouhet Tarry Escott",
+    "drift eliminating design",
+    "ABBA sequence",
+    "instrument drift",
+    "equal power sums"
+  ],
+  "version": "V3",
+  "status": "已通过独立终审",
+  "run": "python3 -B weigh.py examples/eight.json",
+  "demo": "evidence/v3/fixed-step.json",
+  "review": "REVIEW.md",
+  "research": true,
+  "path": "drift-weighing-order--28a1--p03",
+  "validated_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/literature-final.md",
+        "reviewer": "/root/lit",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/method-final.md",
+        "reviewer": "/root/method",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      },
+      {
+        "report": "reviews/reproduction-final.md",
+        "reviewer": "/root/reproduce",
+        "verdict": "passed",
+        "commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4"
+      }
+    ]
+  }
+}

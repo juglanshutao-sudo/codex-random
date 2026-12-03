@@ -1,0 +1,57 @@
+failed branch 47 child-inconclusive 2 23 ['Raise --bases up to 256 or choose a different sufficient factorization.']
+failed branch 23 child-inconclusive 2 11 ['Raise --bases up to 256 or choose a different sufficient factorization.']
+failed branch 11 child-inconclusive 2 5 ['Raise --bases up to 256 or choose a different sufficient factorization.']
+failed branch 5 witness-limit 4 1 ['Raise --bases up to 256 or choose a different sufficient factorization.']
+47 receipt Rejected: $.status: expected a prime proof or composite witness
+Lucas 5 n-1 {2: 2} full-order base 2
+Lucas 11 n-1 {2: 1, 5: 1} full-order base 2
+Lucas 23 n-1 {2: 1, 11: 1} full-order base 5
+Lucas 47 n-1 {2: 1, 23: 1} full-order base 5
+47 retry Verified prime 47
+limited 211 insufficient-factorization {'trial_limit': 2, 'bases_per_q': 64, 'nodes': 512, 'visited': 2} Rejected: $.status: expected a prime proof or composite witness
+limited 97 witness-limit {'trial_limit': 2, 'bases_per_q': 2, 'nodes': 512, 'visited': 2} Rejected: $.status: expected a prime proof or composite witness
+limited 66990992482109972239851690247 node-limit {'trial_limit': 2, 'bases_per_q': 64, 'nodes': 7, 'visited': 7} Rejected: $.status: expected a prime proof or composite witness
+limited 66990992482109972239851690247 child-inconclusive {'trial_limit': 2, 'bases_per_q': 64, 'nodes': 8, 'visited': 4} Rejected: $.status: expected a prime proof or composite witness
+Lucas 3 n-1 {2: 1} full-order base 2
+Lucas 73 n-1 {2: 3, 3: 2} full-order base 5
+Lucas 7 n-1 {2: 1, 3: 1} full-order base 3
+Lucas 17 n-1 {2: 4} full-order base 3
+Lucas 1667 n-1 {2: 1, 7: 2, 17: 1} full-order base 2
+Lucas 251 n-1 {2: 1, 5: 3} full-order base 6
+Lucas 5021 n-1 {2: 2, 5: 1, 251: 1} full-order base 3
+Lucas 239 n-1 {2: 1, 7: 1, 17: 1} full-order base 7
+Lucas 67 n-1 {2: 1, 3: 1, 11: 1} full-order base 2
+Lucas 139 n-1 {2: 1, 3: 1, 23: 1} full-order base 2
+Lucas 1669 n-1 {2: 2, 3: 1, 139: 1} full-order base 2
+Lucas 65537 n-1 {2: 16} full-order base 3
+Lucas 656287519 n-1 {2: 1, 3: 1, 1669: 1, 65537: 1} full-order base 3
+Lucas 6595689565951 n-1 {2: 1, 3: 1, 5: 2, 67: 1, 656287519: 1} full-order base 6
+Lucas 66207531863016139 n-1 {2: 1, 3: 1, 7: 1, 239: 1, 6595689565951: 1} full-order base 2
+Lucas 664856034968408067839 n-1 {2: 1, 5021: 1, 66207531863016139: 1} full-order base 13
+Lucas 6649890061754017494525679 n-1 {2: 1, 3: 1, 1667: 1, 664856034968408067839: 1} full-order base 3
+Lucas 66990992482109972239851690247 n-1 {2: 1, 3: 1, 23: 1, 73: 1, 6649890061754017494525679: 1} full-order base 6
+96-bit Verified prime 66990992482109972239851690247
+target mismatch Rejected: $.n: target mismatch
+reopen mutation 0 node Rejected: $.proof.n: child target mismatch
+reopen mutation 0 exponent Rejected: $.proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 0 base Rejected: $.proof.factors[0].a: order gcd differs from one
+reopen mutation 1 node Rejected: $.proof.factors[0].proof.n: child target mismatch
+reopen mutation 1 exponent Rejected: $.proof.factors[0].proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 1 base Rejected: $.proof.factors[0].proof.factors[0].a: order gcd differs from one
+reopen mutation 2 node Rejected: $.proof.factors[0].proof.factors[0].proof.n: child target mismatch
+reopen mutation 2 exponent Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 2 base Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one
+reopen mutation 3 node Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch
+reopen mutation 3 exponent Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 3 base Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one
+reopen mutation 4 node Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch
+reopen mutation 4 exponent Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 4 base Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one
+reopen mutation 5 node Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch
+reopen mutation 5 exponent Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 5 base Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one
+reopen mutation 6 node Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch
+reopen mutation 6 exponent Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].e: prime power does not divide remaining product
+reopen mutation 6 base Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].a: order gcd differs from one
+reopen mutation 7 node Rejected: $.proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.factors[0].proof.n: child target mismatch
+isolated directory ['certificate.json', 'verify.py']

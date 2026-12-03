@@ -1,0 +1,43 @@
+{
+  "name": "current-verticals",
+  "slug": "current-verticals",
+  "title": "河宽测流簿 · Current Verticals",
+  "owner": "/root/p06",
+  "project_id": "20261203-28a1b902efaa-P06",
+  "slot": "P06",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "current-verticals--28a1--p06",
+  "category": "C",
+  "core_mechanism": "把河面断面上的每一条测速垂线分配到前后测点的中点，按 0.6 深法或 0.2/0.8 双点法计算均速，再逐条乘以水深和分配宽度求部分流量。左右岸端点、符号与测站行序都有明确约定。",
+  "keywords": [
+    "current-verticals",
+    "midsection method",
+    "mid-section discharge",
+    "velocity-area method",
+    "stream gaging",
+    "current meter",
+    "gauging verticals"
+  ],
+  "version": "3.0.0",
+  "status": "已通过独立终审",
+  "run": "sh evidence/reproduce.sh",
+  "demo": "demo/red-creek/verticals.csv",
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "current-verticals--28a1--p06",
+  "validated_commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root/fieldreview",
+        "verdict": "passed",
+        "commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "USGS 2010 年测流站手册将获得点流速、河宽、现场记录和断面流量列入水文技术员日常工作。",
+    "sources": "BRIEF.json"
+  }
+}

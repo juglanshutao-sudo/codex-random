@@ -1,0 +1,436 @@
+{
+  "frame_hex": "00 00 00 40 21 30 03 00 00 28 00 00 00",
+  "iid_payload_bits_per_symbol": "48/37",
+  "tunstall": {
+    "source_symbols": 64,
+    "header_bits": 32,
+    "payload_bits": 69,
+    "alignment_bits": 3,
+    "frame_bits": 104,
+    "frame_bytes": 13,
+    "frame_bits_per_symbol": "13/8"
+  },
+  "fixed_symbol_baseline": {
+    "source_symbols": 64,
+    "header_bits": 32,
+    "payload_bits": 128,
+    "alignment_bits": 0,
+    "frame_bits": 160,
+    "frame_bytes": 20,
+    "frame_bits_per_symbol": "5/2"
+  },
+  "baseline_symbol_width": 2,
+  "phrases": [
+    {
+      "frame_bits": [
+        32,
+        35
+      ],
+      "source_span": [
+        0,
+        3
+      ],
+      "id": 1,
+      "bits": "001",
+      "source": [
+        "hold",
+        "hold",
+        "rise"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        35,
+        38
+      ],
+      "source_span": [
+        3,
+        6
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        38,
+        41
+      ],
+      "source_span": [
+        6,
+        9
+      ],
+      "id": 2,
+      "bits": "010",
+      "source": [
+        "hold",
+        "hold",
+        "drop"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        41,
+        44
+      ],
+      "source_span": [
+        9,
+        11
+      ],
+      "id": 3,
+      "bits": "011",
+      "source": [
+        "hold",
+        "rise"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        44,
+        47
+      ],
+      "source_span": [
+        11,
+        14
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        47,
+        50
+      ],
+      "source_span": [
+        14,
+        17
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        50,
+        53
+      ],
+      "source_span": [
+        17,
+        20
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        53,
+        56
+      ],
+      "source_span": [
+        20,
+        22
+      ],
+      "id": 3,
+      "bits": "011",
+      "source": [
+        "hold",
+        "rise"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        56,
+        59
+      ],
+      "source_span": [
+        22,
+        25
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        59,
+        62
+      ],
+      "source_span": [
+        25,
+        28
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        62,
+        65
+      ],
+      "source_span": [
+        28,
+        31
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        65,
+        68
+      ],
+      "source_span": [
+        31,
+        34
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        68,
+        71
+      ],
+      "source_span": [
+        34,
+        37
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        71,
+        74
+      ],
+      "source_span": [
+        37,
+        40
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        74,
+        77
+      ],
+      "source_span": [
+        40,
+        41
+      ],
+      "id": 5,
+      "bits": "101",
+      "source": [
+        "rise"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        77,
+        80
+      ],
+      "source_span": [
+        41,
+        44
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        80,
+        83
+      ],
+      "source_span": [
+        44,
+        47
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        83,
+        86
+      ],
+      "source_span": [
+        47,
+        50
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        86,
+        89
+      ],
+      "source_span": [
+        50,
+        53
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        89,
+        92
+      ],
+      "source_span": [
+        53,
+        56
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        92,
+        95
+      ],
+      "source_span": [
+        56,
+        59
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        95,
+        98
+      ],
+      "source_span": [
+        59,
+        62
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold",
+        "hold"
+      ],
+      "tail_fill": []
+    },
+    {
+      "frame_bits": [
+        98,
+        101
+      ],
+      "source_span": [
+        62,
+        64
+      ],
+      "id": 0,
+      "bits": "000",
+      "source": [
+        "hold",
+        "hold"
+      ],
+      "tail_fill": [
+        "hold"
+      ]
+    }
+  ]
+}

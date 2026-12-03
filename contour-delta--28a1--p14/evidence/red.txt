@@ -1,0 +1,23 @@
+test_optimum_and_tied_solutions (test_iup.Rules.test_optimum_and_tied_solutions) ... FAIL
+test_ring_axis_and_degenerate_rules (test_iup.Rules.test_ring_axis_and_degenerate_rules) ... FAIL
+
+======================================================================
+FAIL: test_optimum_and_tied_solutions (test_iup.Rules.test_optimum_and_tied_solutions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/contour-delta--28a1--p14/test_iup.py", line 21, in test_optimum_and_tied_solutions
+    self.assertIsNotNone(importlib.util.find_spec('iup'), '还没有最少锚点求解模块')
+AssertionError: unexpectedly None : 还没有最少锚点求解模块
+
+======================================================================
+FAIL: test_ring_axis_and_degenerate_rules (test_iup.Rules.test_ring_axis_and_degenerate_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261203-28a1b902efaa/contour-delta--28a1--p14/test_iup.py", line 8, in test_ring_axis_and_degenerate_rules
+    self.assertIsNotNone(importlib.util.find_spec('iup'), '还没有逐点推断模块')
+AssertionError: unexpectedly None : 还没有逐点推断模块
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

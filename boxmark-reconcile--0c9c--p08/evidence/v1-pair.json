@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "reads": {
+    "A": {
+      "raw": "MSCU9721[09][56]1",
+      "tokens": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "[09]",
+        "[56]",
+        "1"
+      ],
+      "ocr_positions": [],
+      "domains": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "09",
+        "56",
+        "1"
+      ],
+      "legal_combinations": 4,
+      "valid_count": 2,
+      "unreadable_positions": []
+    },
+    "B": {
+      "raw": "MSCU9721961",
+      "tokens": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "9",
+        "6",
+        "1"
+      ],
+      "ocr_positions": [],
+      "domains": [
+        "M",
+        "S",
+        "C",
+        "U",
+        "9",
+        "7",
+        "2",
+        "1",
+        "9",
+        "6",
+        "1"
+      ],
+      "legal_combinations": 1,
+      "valid_count": 1,
+      "unreadable_positions": [],
+      "body_check": {
+        "weighted_sum": 6392,
+        "remainder": 1,
+        "expected_digit": "1"
+      }
+    }
+  },
+  "witnesses": [
+    {
+      "code": "MSCU9721961",
+      "check": {
+        "weighted_sum": 6392,
+        "remainder": 1,
+        "expected_digit": "1"
+      },
+      "choices": {
+        "A": [
+          {
+            "position": 9,
+            "observed": "[09]",
+            "used": "9",
+            "basis": "declared"
+          },
+          {
+            "position": 10,
+            "observed": "[56]",
+            "used": "6",
+            "basis": "declared"
+          }
+        ],
+        "B": []
+      }
+    }
+  ],
+  "witness_limit": 8,
+  "count": 1,
+  "omitted": 0,
+  "differing_positions": {},
+  "incompatible_positions": [],
+  "status": "unique_review",
+  "reason": "one_supported_candidate"
+}

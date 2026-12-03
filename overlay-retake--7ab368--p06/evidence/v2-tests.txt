@@ -1,0 +1,20 @@
+test_crossing_unique_sentences (__main__.Workflow.test_crossing_unique_sentences) ... ok
+test_destination_collision_preserves_file (__main__.Workflow.test_destination_collision_preserves_file) ... ok
+test_inline_language_on_either_side (__main__.Workflow.test_inline_language_on_either_side) ... ok
+test_invalid_clock_fails (__main__.Workflow.test_invalid_clock_fails) ... ok
+test_manual_chapter_mapping (__main__.Workflow.test_manual_chapter_mapping) ... ok
+test_missing_fragment_fails_without_writing (__main__.Workflow.test_missing_fragment_fails_without_writing) ... ok
+test_no_reuse_still_exports_new_anchor (__main__.Workflow.test_no_reuse_still_exports_new_anchor) ... ok
+test_reopen_all_audio_and_anchors (__main__.Workflow.test_reopen_all_audio_and_anchors) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.916s
+
+OK
+Python 3.12.14
+migrate exit 0 {"counts": {"REUSE": 8, "RECORD": 2, "REVIEW": 4}, "reused_seconds": "9.545", "output": "/tmp/tmpu6ps60wy/first"} 
+Original pickup/copy {'REUSE': 8, 'RECORD': 2, 'REVIEW': 4} 9.545 SMIL 2
+migrate exit 0 {"counts": {"REUSE": 4, "REVIEW": 6, "RECORD": 1}, "reused_seconds": "4.775", "output": "/tmp/tmpu6ps60wy/second"} 
+probe [('EPUB/revised-1.xhtml#retake-segment-2', 'REVIEW', 'Watch the blue flag.'), ('EPUB/revised-2.xhtml#retake-segment-1', 'REVIEW', 'Fresh independent narration.')]
+new, entirely unvoiced chapter pickup locator found in draft: True
+changed pronunciation automatically reused: False

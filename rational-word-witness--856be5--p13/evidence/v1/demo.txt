@@ -1,0 +1,9 @@
+account-equivalent: equivalent; basis dimension=2 [verified]
+account-regression: word=['deposit', 'tick'] left=3/4 right=1 difference=-1/4 [verified]
+cancel: equivalent; basis dimension=2 [verified]
+fourth-difference: word=['t', 't', 't', 't'] left=352 right=328 difference=24 [verified]
+empty-witness: word=[] left=2 right=1/2 difference=3/2 [verified]
+first-token: word=['z'] left=2 right=1 difference=1 [verified]
+invalid_proof: closure mismatch for 'deposit'
+invalid_input: left.final[0]: expected integer or signed 'p/q' with positive denominator
+inconclusive: scalar work budget exceeded

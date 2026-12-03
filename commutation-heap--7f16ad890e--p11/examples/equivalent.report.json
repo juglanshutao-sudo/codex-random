@@ -1,0 +1,44 @@
+{
+  "format": "heaptrace/2",
+  "equivalent": true,
+  "left_layers": [
+    [
+      "open"
+    ],
+    [
+      "read:amber",
+      "read:blue"
+    ],
+    [
+      "read:blue"
+    ],
+    [
+      "commit"
+    ]
+  ],
+  "right_layers": [
+    [
+      "open"
+    ],
+    [
+      "read:amber",
+      "read:blue"
+    ],
+    [
+      "read:blue"
+    ],
+    [
+      "commit"
+    ]
+  ],
+  "proof": {
+    "kind": "swaps",
+    "moves": [
+      [
+        3,
+        1
+      ]
+    ],
+    "adjacent_swaps": 2
+  }
+}

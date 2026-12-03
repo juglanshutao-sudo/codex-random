@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f0e6"><title>暮鸟领航 · 飞行手记</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header class="mast"><div class="emblem" aria-hidden="true">≋</div><div><p class="latin">MURMURATION DESK</p><h1>暮鸟领航</h1></div><button id="rulesBtn" class="quiet" aria-expanded="false" aria-controls="rules">飞行规则</button></header>
+<section id="rules" class="guide" hidden><h2>怎样领航</h2><p>每一拍，鸟群都会向右飞一步。先选择高、中或低杆来预览，靠近旗杆的鸟会向该高度靠拢。点“飞一拍”才会耗用一面旗；随风飞行可省旗。风和相邻的鸟也会改变方向。</p><p>图中实鸟是当前位置，白圈和虚线是下一拍的确切落点。竖直栖带标出接鸟的航程与高度，经过它们的鸟会留下。最后一拍达到本关归巢目标即为过关；可以撤回任意一步。</p></section>
+<nav id="atlas" aria-label="选择栖地"></nav>
+<div class="layout"><article><div class="plate-head"><p class="latin" id="siteEnglish"></p><span id="siteTime"></span></div>
+<p id="frameLabel" hidden></p><div class="scene"><canvas id="sky" aria-label="飞行图，轨迹与栖带以图下文字同步描述" role="img"></canvas></div>
+<div class="legend"><b id="targetLine"></b><span><i class="sample bird">⌁</i>飞鸟</span><span><i class="sample circle"></i>下一拍</span><span><i class="sample gate"></i>栖带</span></div>
+<section id="review" hidden aria-labelledby="reviewTitle"><p class="latin">ROOST REPORT</p><h2 id="reviewTitle">归巢复盘</h2><ul id="gatesReport"></ul><div id="tracks" role="group" aria-label="选择回放路线"><button id="actualTrack">实际路线</button><button id="altTrack">对照路线</button></div><label for="scrub" id="scrubLabel"></label><input type="range" min="0" value="0" id="scrub" step="1"><p id="frameText" aria-live="polite"></p></section></article>
+<aside><div class="turn"><div><p class="latin">FLIGHT CONTROL</p><h2 id="turn"></h2></div><strong id="clock" aria-label="当前风向"></strong></div>
+<div class="meter"><div><small>已归巢 / 过关只数</small><b id="tally"></b></div><div><small>余旗</small><b id="stock"></b></div></div>
+<div id="flightTools"><h3>选择旗讯</h3><div id="actions" role="group" aria-label="预览旗讯"></div><p class="prediction" id="prediction" aria-live="polite"></p><button class="primary" id="advance">飞一拍 <span aria-hidden="true">→</span></button></div>
+<section id="ending" hidden><h3 id="outcome" tabindex="-1"></h3><p id="last"></p><p id="decision"></p><button class="quiet" id="replayLink">逐拍复盘</button><button class="primary" id="next"></button></section>
+<div class="lower"><button id="undo" class="quiet">↶ 撤回一拍</button><button id="reset" class="quiet">从头飞</button></div>
+<details><summary>风序与栖带</summary><p id="windline"></p><p id="gateinfo"></p><p id="positions"></p></details></aside><div class="caption"><div><p class="latin">FIELD NOTE</p><h2 id="name"></h2></div><p id="story"></p></div></div>
+<section class="route"><p class="latin">FLIGHT LOG</p><div><h2>飞行手记</h2><button id="export" class="quiet">保存手记</button></div><ol id="timeline"></ol></section>
+</main><script src="flock.js"></script><script src="debrief.js"></script><script src="scene.js"></script><script src="app.js"></script></body></html>

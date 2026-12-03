@@ -1,0 +1,47 @@
++ python3 -V
+Python 3.12.14
++ uname -srm
+Linux 6.18.64 x86_64
++ python3 -B -m unittest -v
+test_budget_prefix_is_standalone_search (test_extensions.Extensions.test_budget_prefix_is_standalone_search) ... ok
+test_construct_charged_against_observed_lengths (test_extensions.Extensions.test_construct_charged_against_observed_lengths) ... ok
+test_insertion_candidates_and_tie_choice (test_extensions.Extensions.test_insertion_candidates_and_tie_choice) ... ok
+test_paired_enumeration_and_decomposition (test_extensions.Extensions.test_paired_enumeration_and_decomposition) ... ok
+test_primary_bytes_and_move_seed_agree (test_extensions.Extensions.test_primary_bytes_and_move_seed_agree) ... ok
+test_exact_certificate_count_and_trace (test_tandem.ShopTests.test_exact_certificate_count_and_trace) ... ok
+test_invalid_inputs (test_tandem.ShopTests.test_invalid_inputs) ... ok
+test_johnson_zero_setup_against_all_permutations (test_tandem.ShopTests.test_johnson_zero_setup_against_all_permutations) ... ok
+test_limits (test_tandem.ShopTests.test_limits) ... ok
+test_moves_and_budget (test_tandem.ShopTests.test_moves_and_budget) ... ok
+test_nonanticipatory_hand_timeline (test_tandem.ShopTests.test_nonanticipatory_hand_timeline) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.170s
+
+OK
++ python3 -B experiment.py replay
++ cmp evidence/v1/paired.csv replay/paired.csv
++ cmp evidence/v1/summary.json replay/summary.json
++ python3 -B sensitivity.py replay-v2
++ python3 -B construction.py experiment replay-v3
++ for name in by-move-seed.csv by-shop.csv raw.csv.gz summary.json
++ cmp evidence/v2/by-move-seed.csv replay-v2/by-move-seed.csv
++ for name in by-move-seed.csv by-shop.csv raw.csv.gz summary.json
++ cmp evidence/v2/by-shop.csv replay-v2/by-shop.csv
++ for name in by-move-seed.csv by-shop.csv raw.csv.gz summary.json
++ cmp evidence/v2/raw.csv.gz replay-v2/raw.csv.gz
++ for name in by-move-seed.csv by-shop.csv raw.csv.gz summary.json
++ cmp evidence/v2/summary.json replay-v2/summary.json
++ for name in charged.csv.gz summary.json
++ cmp evidence/v3/charged.csv.gz replay-v3/charged.csv.gz
++ for name in charged.csv.gz summary.json
++ cmp evidence/v3/summary.json replay-v3/summary.json
++ python3 -B /workspace/1369b9aa2b-work/_lab/batches/20261202-1369b9aa2b/reviews/P03/replicate-oracle.py
+80 instances x 720 critical paths; optima, first witnesses, tie counts, both starts and finishes match.
+move seed 1 delta at 1x,8x 0.16554470939184393 -1.4494831591334987
+move seed 3 delta at 1x,8x 0.029904306220095656 -1.3124075985154646
+move seed 11 delta at 1x,8x 0.7914719958167081 -0.7950291373539109
+move seed 47 delta at 1x,8x 0.17316017316017315 -5.039298683358667
+move seed 82 delta at 1x,8x -0.0006632946915772764 0.03611520601730414
+At scale 8 and budget 24: win/tie/loss [14, 0, 2] insertion mean gap 3.549520596116885
+15360 cost records; independent scoring, insertion and moves reproduced all 300 selected rows.

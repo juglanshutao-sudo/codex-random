@@ -1,0 +1,11 @@
+PLACES outbox | inbox
+TREE partial (node budget) • 1 nodes
+  #0    root  [1, 0]
+        open transitions: send
+TARGETS
+  [0, 1]  covered
+    concrete ['send'] → [0, 1]
+  [9, 9]  unknown
+BOUNDS
+  outbox  unknown
+  inbox  unknown

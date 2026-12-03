@@ -1,0 +1,67 @@
+{
+  "slug": "serial-runs",
+  "mechanism": "读取 MARCXML 馆藏记录，以 $8 的关联号配对 853 卷期题名与 863 卷期值、以序号数字排序。按显示指示符和显式中断码区分持有、未出版、馆藏缺口、需采用 866 的文字描述，保留原始字段位置。",
+  "action": "连续出版物馆员选择馆藏记录，核查某卷应显示的卷号、期号和年月，打印供馆际互借人员回答读者的卷期清单。",
+  "io": "MARCXML holdings 记录或集合→ 每份记录的可读馆藏运行清单、带源字段号的 CSV 和无法展示项。首版限定卷/期及年/月，区间端点原样保存。",
+  "difference": "Folio Sort 用 MARCXML 控制号和 ISBN 检索书目。此项目解释连续出版物馆藏字段与显示指示符，输出卷期及明示的中断。",
+  "risks": "不同 853 同时存在、$8 的 .10 若按字串会先于 .2、未知关联号、将馆藏缺失与本就未出版混淆。",
+  "unknown": "复杂出版规律、压缩区间细化和 866 链接应有明确覆盖边界；没有原文依据时仅保留区间与状态，不生成虚构单期。",
+  "verify": "用国会图书馆教材的 v.3:no.1(1999:June) 手算显示，用规范中 v.8–9 未出版与 v.10–11 馆缺的实例独立验算。乱序放入两个 $8 号及 .2/.10，检查输出依据正确。",
+  "value": "馆员能追索到缺期记载的来源，读者与馆际互借人员能分辨未出版的期号与本馆未入藏的期号。",
+  "demand": "2020-05-29 提交 MARC 社群的 2020-DP09 专文记录仅有日期标识的连续出版物在馆藏系统中的处理问题；2009 年馆藏培训材料给出现场可用的显示示例。",
+  "refs": [
+    {
+      "name": "MARC 2020-DP09，Chronology-Only Data",
+      "date": "2020-05-29",
+      "url": "https://www.loc.gov/marc/mac/2020/2020-dp09.html",
+      "observation": "记录年代标识只能挤进卷期字段所造成的转换与表示困难，含实务示例。",
+      "title": "MARC 2020-DP09，Chronology-Only Data"
+    },
+    {
+      "name": "MARC 21 Holdings，863–865",
+      "date": "2021-06",
+      "url": "https://www.loc.gov/marc/holdings/hd863865.html",
+      "observation": "给出 $8 关联、馆藏范围压缩状态、文字展示、未出版说明及 $w 中断码的案例。",
+      "title": "MARC 21 Holdings，863–865"
+    },
+    {
+      "name": "CONSER SCCTP Holdings Instructor Manual",
+      "date": "2009",
+      "url": "https://www.loc.gov/aba/pcc/conser/scctp/documents/pdf/Holdings_Instructor-Manual_2009.pdf#page=139",
+      "observation": "教学样例把 853 的题名和 863 的项目值组合成 v.3:no.1(1999:June)，可以独立回放。",
+      "title": "CONSER SCCTP Holdings Instructor Manual"
+    }
+  ],
+  "terms": [
+    "serial-runs",
+    "MARC holdings",
+    "serials holdings",
+    "863 enumeration",
+    "853 captions",
+    "MARCXML",
+    "serial holdings statement",
+    "textual holdings"
+  ],
+  "checked": "2026-12-02",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P07",
+  "slot": "P07",
+  "name": "serial-runs",
+  "title": "期刊卷期馆藏单 · Serial Runs",
+  "category": "C",
+  "owner": "/root/p07",
+  "claim_event_id": "20261203-28a1b902efaa/P07/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1790,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "馆员能追索到缺期记载的来源，读者与馆际互借人员能分辨未出版的期号与本馆未入藏的期号。",
+  "main_user_action": "连续出版物馆员选择馆藏记录，核查某卷应显示的卷号、期号和年月，打印供馆际互借人员回答读者的卷期清单。",
+  "core_mechanism": "读取 MARCXML 馆藏记录，以 $8 的关联号配对 853 卷期题名与 863 卷期值、以序号数字排序。按显示指示符和显式中断码区分持有、未出版、馆藏缺口、需采用 866 的文字描述，保留原始字段位置。",
+  "inputs_outputs": "MARCXML holdings 记录或集合→ 每份记录的可读馆藏运行清单、带源字段号的 CSV 和无法展示项。首版限定卷/期及年/月，区间端点原样保存。",
+  "distinct_from_related_projects": "Folio Sort 用 MARCXML 控制号和 ISBN 检索书目。此项目解释连续出版物馆藏字段与显示指示符，输出卷期及明示的中断。",
+  "project_path": "serial-runs--28a1--p07",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

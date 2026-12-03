@@ -1,0 +1,146 @@
+{
+  "scale": 1,
+  "budget": 24,
+  "seed": 47,
+  "construction": {
+    "order": [
+      "柚皮-075",
+      "柚皮-110",
+      "海盐-180",
+      "海盐-060",
+      "岩茶-050",
+      "岩茶-120"
+    ],
+    "makespan": 47,
+    "steps": [
+      {
+        "inserted": "岩茶-120",
+        "order": [
+          "岩茶-120"
+        ],
+        "makespan": 13,
+        "objective_calls": 1,
+        "job_visits": 1
+      },
+      {
+        "inserted": "柚皮-110",
+        "order": [
+          "柚皮-110",
+          "岩茶-120"
+        ],
+        "makespan": 20,
+        "objective_calls": 2,
+        "job_visits": 4
+      },
+      {
+        "inserted": "海盐-060",
+        "order": [
+          "柚皮-110",
+          "海盐-060",
+          "岩茶-120"
+        ],
+        "makespan": 31,
+        "objective_calls": 3,
+        "job_visits": 9
+      },
+      {
+        "inserted": "海盐-180",
+        "order": [
+          "柚皮-110",
+          "海盐-180",
+          "海盐-060",
+          "岩茶-120"
+        ],
+        "makespan": 34,
+        "objective_calls": 4,
+        "job_visits": 16
+      },
+      {
+        "inserted": "柚皮-075",
+        "order": [
+          "柚皮-075",
+          "柚皮-110",
+          "海盐-180",
+          "海盐-060",
+          "岩茶-120"
+        ],
+        "makespan": 41,
+        "objective_calls": 5,
+        "job_visits": 25
+      },
+      {
+        "inserted": "岩茶-050",
+        "order": [
+          "柚皮-075",
+          "柚皮-110",
+          "海盐-180",
+          "海盐-060",
+          "岩茶-050",
+          "岩茶-120"
+        ],
+        "makespan": 47,
+        "objective_calls": 6,
+        "job_visits": 36
+      }
+    ],
+    "calls": 21,
+    "job_visits": 91
+  },
+  "arms": {
+    "johnson": {
+      "end": [
+        "柚皮-110",
+        "岩茶-120",
+        "岩茶-050",
+        "柚皮-075",
+        "海盐-180",
+        "海盐-060"
+      ],
+      "end_makespan": 47,
+      "calls": 24,
+      "full_length_calls": 24,
+      "job_visits": 144
+    },
+    "family": {
+      "end": [
+        "岩茶-050",
+        "岩茶-120",
+        "海盐-180",
+        "海盐-060",
+        "柚皮-110",
+        "柚皮-075"
+      ],
+      "end_makespan": 46,
+      "calls": 24,
+      "full_length_calls": 24,
+      "job_visits": 144
+    },
+    "insertion": {
+      "end": [
+        "柚皮-075",
+        "柚皮-110",
+        "海盐-180",
+        "海盐-060",
+        "岩茶-050",
+        "岩茶-120"
+      ],
+      "end_makespan": 47,
+      "calls": 24,
+      "full_length_calls": 9,
+      "job_visits": 109
+    }
+  },
+  "exact": {
+    "makespan": 44,
+    "witness": [
+      "柚皮-110",
+      "柚皮-075",
+      "海盐-180",
+      "海盐-060",
+      "岩茶-050",
+      "岩茶-120"
+    ],
+    "ties": 2,
+    "calls": 720
+  }
+}

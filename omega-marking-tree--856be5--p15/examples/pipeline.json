@@ -1,0 +1,9 @@
+{
+  "places": ["raw", "finished"],
+  "initial": [0, 0],
+  "transitions": [
+    {"name": "supply", "pre": [0, 0], "post": [2, 0]},
+    {"name": "assemble", "pre": [3, 0], "post": [0, 1]}
+  ],
+  "targets": [[0, 3], [4, 2]]
+}

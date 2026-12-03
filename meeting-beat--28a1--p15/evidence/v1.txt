@@ -1,0 +1,6 @@
+{"status": "ok", "entry_s": {"A": "0", "B": "1", "C": "2"}, "components": [["A", "B", "C"]], "free_relative_offsets": 0, "normalization": "each component earliest entry at 0"}
+{"status": "ok", "entry_s": {"A": "0", "B": "2", "C": "4"}, "components": [["A", "B", "C"]], "free_relative_offsets": 0, "normalization": "each component earliest entry at 0"}
+{"status": "ok", "entry_s": {"A": "0", "B": "1", "C": "2"}, "components": [["A", "B", "C"]], "free_relative_offsets": 0, "normalization": "each component earliest entry at 0"}
+{"status": "conflict", "cycle": [{"source": "A", "target": "B", "delta_s": "1", "meeting": "middle-A-B"}, {"source": "B", "target": "A", "delta_s": "-2", "meeting": "end-A-B"}], "sum_s": "-1"}
+{"status": "ok", "entry_s": {"A": "0", "B": "1", "C": "0"}, "components": [["A", "B"], ["C"]], "free_relative_offsets": 1, "normalization": "each component earliest entry at 0"}
+{"status": "ok", "entry_s": {"A": "0", "B": "9/4", "C": "9/2"}, "components": [["A", "B", "C"]], "free_relative_offsets": 0, "normalization": "each component earliest entry at 0"}

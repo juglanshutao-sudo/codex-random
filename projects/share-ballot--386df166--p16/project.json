@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P16",
+  "batch_id": "20261202-386df166",
+  "slot": "P16",
+  "title": "Share Ballot · 公共预算的等份账",
+  "category": "G",
+  "owner": "/root/p16",
+  "purpose": "集体决策算法学习者",
+  "main_user_action": "重放每轮项目选择与各选票支付，核查预算耗尽情形",
+  "core_mechanism": "等份法用逐层抬高的共同支付阈值计算可负担项目，精确处理平手并导出支付见证",
+  "inputs_outputs": "项目成本、批准票和预算→逐轮支付与余额",
+  "project_path": "projects/share-ballot--386df166--p16",
+  "distinct_from_related_projects": [
+    "既有席位分配与配对投票均不维护逐人支付余额"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "4d794b43",
+  "run": "python share.py replay examples/quayside.json examples/quayside.ledger.json",
+  "demo": "evidence/v2-replay.txt",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p15"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "README.md",
+  "verified_scope": "批准票等份法、逐票分数账本与图卢兹公开实例，所用平手政策见说明。",
+  "source_baseline": "4d794b43"
+}

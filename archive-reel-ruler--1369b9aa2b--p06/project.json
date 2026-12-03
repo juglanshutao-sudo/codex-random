@@ -1,0 +1,20 @@
+{
+  "title": "胶片卷尺 · Archive Reel Ruler",
+  "category": "C",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "core_mechanism": "按片包和芯的直径范围求环形面积界，再按有效层厚、片规和速率生成逐卷片长与时长清单",
+  "keywords": [
+    "电影胶片",
+    "档案编目",
+    "有效层厚",
+    "实物卷测量"
+  ],
+  "status": "已完成",
+  "version": "V3",
+  "run": "python3 ruler.py examples/bench.csv",
+  "demo": "examples/catalog.csv",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P06/README.md"
+}

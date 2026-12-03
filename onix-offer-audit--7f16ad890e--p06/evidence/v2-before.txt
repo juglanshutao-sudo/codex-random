@@ -1,0 +1,80 @@
+test_common_gln_with_extra_local_identifier (test_review.ReviewedInputs.test_common_gln_with_extra_local_identifier) ... FAIL
+test_contradictory_connected_ids (test_review.ReviewedInputs.test_contradictory_connected_ids) ... FAIL
+test_deletion_with_and_without_residual_prices (test_review.ReviewedInputs.test_deletion_with_and_without_residual_prices) ... FAIL
+test_different_gln_same_name_and_different_types_or_namespaces (test_review.ReviewedInputs.test_different_gln_same_name_and_different_types_or_namespaces) ... FAIL
+test_invalid_gln_and_contradiction_inside_one_supplier (test_review.ReviewedInputs.test_invalid_gln_and_contradiction_inside_one_supplier) ... FAIL
+
+======================================================================
+FAIL: test_common_gln_with_extra_local_identifier (test_review.ReviewedInputs.test_common_gln_with_extra_local_identifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 61, in test_common_gln_with_extra_local_identifier
+    self.assertEqual(len(r['conflicts']),1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_contradictory_connected_ids (test_review.ReviewedInputs.test_contradictory_connected_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 70, in test_contradictory_connected_ids
+    self.assertEqual([o['state'] for o in r['offers']],['review','review'])
+AssertionError: Lists differ: ['included', 'included'] != ['review', 'review']
+
+First differing element 0:
+'included'
+'review'
+
+- ['included', 'included']
++ ['review', 'review']
+
+======================================================================
+FAIL: test_deletion_with_and_without_residual_prices (test_review.ReviewedInputs.test_deletion_with_and_without_residual_prices)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 54, in test_deletion_with_and_without_residual_prices
+    self.assertEqual((r['offers'],r['conflicts']),([],[]))
+AssertionError: Tuples differ: ([{'record': 'same-name', 'product_path': '[1587 chars], []) != ([], [])
+
+First differing element 0:
+[{'record': 'same-name', 'product_path': '[1582 chars]ed'}]
+[]
+
+Diff is 2314 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_different_gln_same_name_and_different_types_or_namespaces (test_review.ReviewedInputs.test_different_gln_same_name_and_different_types_or_namespaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 66, in test_different_gln_same_name_and_different_types_or_namespaces
+    self.assertEqual(snapshot(with_ids(ids))['conflicts'],[])
+AssertionError: Lists differ: [{'record': 'same-name', 'supplier': 'Harb[237 chars]]']}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'record': 'same-name', 'supplier': 'Harbour Books', 'currency': 'USD', 'price_type': '02', 'qualifier': '', 'amounts': ['10', '11'], 'paths': ['/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]', '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]']}
+
++ []
+- [{'amounts': ['10', '11'],
+-   'currency': 'USD',
+-   'paths': ['/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]',
+-             '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]'],
+-   'price_type': '02',
+-   'qualifier': '',
+-   'record': 'same-name',
+-   'supplier': 'Harbour Books'}]
+
+======================================================================
+FAIL: test_invalid_gln_and_contradiction_inside_one_supplier (test_review.ReviewedInputs.test_invalid_gln_and_contradiction_inside_one_supplier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 75, in test_invalid_gln_and_contradiction_inside_one_supplier
+    self.assertEqual(snapshot(with_ids([ids]))['offers'][0]['state'],'review')
+AssertionError: 'included' != 'review'
+- included
++ review
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (failures=5)

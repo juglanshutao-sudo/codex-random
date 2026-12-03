@@ -1,0 +1,32 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P08",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "井口基点修订簿",
+  "category": "C",
+  "core_mechanism": "从带有效期的基准高程、测点与量尺方向逐笔复算，区分无依据转换与真实修订",
+  "purpose": "水文记录员查出测点复测对历史发布水位的影响",
+  "main_user_action": "重放分期测点与新旧修订，核对受影响测读",
+  "inputs_outputs": "现场原尺读数和测点账→两版水位、修订区间、复核清单",
+  "nearest_difference": "通用时间段拼接和传感器漂移均不处理测点修订链与逐笔水位回算",
+  "owner": "/root/p08",
+  "status": "已完成",
+  "version": "V3",
+  "entry": "well_datum.py",
+  "demo": "evidence/v3/with-tie/releases.csv",
+  "evidence": "evidence/v1/demo",
+  "verify": "python3 -B -m unittest discover -s tests -v",
+  "run": "sh demo.sh my-well-report",
+  "technical_form": "Python 标准库、分期水位重算",
+  "keywords": [
+    "地下水",
+    "垂直基准",
+    "有效期",
+    "归档"
+  ],
+  "directory": "well-datum--7ab368--p08",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P08/",
+  "reviewed_commit": "362faa6a740d6818c4c3e0e9c445f90f43e32004",
+  "reviewed_project_tree": "040b779f7d09de0fbcb03338b384d0a23fbd03aa",
+  "verified_result": "两条公开测尺图重算为 1.2192 m、1.95072 m；撤回基准转换后留存原高程并把对应发布批次移入复核。",
+  "verified_evidence": "evidence/v3"
+}

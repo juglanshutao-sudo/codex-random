@@ -1,0 +1,13 @@
+single pulse [] 0 stable ['steady'] [('initial', None, ['pulse']), ('internal', 'pulse', [])]
+single pulse ['-O'] 0 stable ['steady'] [('initial', None, ['pulse']), ('internal', 'pulse', [])]
+parallel prefix 0 ['a1', 'b1'] ['a1/t1', 'b1/t1'] [('exit', 'b1'), ('exit', 'a1'), ('take', None), ('take', None), ('enter', 'a2'), ('enter', 'b2')] ['a2', 'b2']
+limit 3 ['s'] ['later'] True
+unsupported (2, {'schema': 1, 'status': 'error', 'error': '1:76: unsupported element <history>'})
+transition without event or target 2 error 1:79 <transition>: transition requires event or target in this profile
+nested orthogonal a1 l1 ['l1', 'a1', 's0'] [{'transition': 'start/t1', 'source': 'start', 'target': ['a1', 'l1'], 'line': 1, 'selected_by': ['start'], 'exit_set': ['start']}]
+nested orthogonal s1 a1 l1 ['l1', 'a1', 's1'] [{'transition': 'start/t1', 'source': 'start', 'target': ['s1', 'a1', 'l1'], 'line': 1, 'selected_by': ['start'], 'exit_set': ['start']}]
+invalid targets l0 l1 2 1:80 <transition>: multiple targets must be in orthogonal regions
+invalid targets right a1 2 1:80 <transition>: multiple targets must be in orthogonal regions
+invalid targets s1 s1 2 1:80 <transition>: target list must contain distinct state IDs
+invalid targets not_found a1 2 1:80 <transition>: unknown target 'not_found'
+ignored internal followed by transition: optimized JSON identical ['done']

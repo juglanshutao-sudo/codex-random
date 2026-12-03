@@ -1,0 +1,7 @@
+fontTools 4.61.1
+0 (3, 1) same_coord_conflict interpolate (0, Fraction(5, 1)) (0, 5.0) [0, 5]
+1 (1, 1) explicit explicit (7, 2) (7, 2) [7, 2]
+2 (1, 3) same_coord_conflict clamp_low (0, 2) (0, 2.0) [0, 2]
+3 (3, 3) explicit explicit (4, 8) (4, 8) [4, 8]
+4 (3, 1) same_coord_conflict clamp_high (0, 8) (0, 8.0) [0, 8]
+PASS: 5 points, 2 anchors, 1 gap across the seam

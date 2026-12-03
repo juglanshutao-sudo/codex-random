@@ -1,0 +1,14 @@
+independent empirical -8.795010959723873 analytic -8.592990526315788 alternate 20000 trials mean/se -8.576940026853196 0.023797365177551696
+shared_AC empirical 67.0505054455838 analytic 69.3830094736842 alternate 20000 trials mean/se 69.40359033062671 0.121808908598811
+negative_A empirical 11.570562631974402 analytic 11.372088421052627 alternate 20000 trials mean/se 11.345016905386363 0.041550657645946766
+common_all empirical 14.666018450457601 analytic 14.52700947368421 alternate 20000 trials mean/se 14.546067386014068 0.013685871181882366
+All 24 pair readings identical; exact variances 8/7 and 40/7.
+Scale stress: {'truth': 1e-06, 'hat_expectation': 1e-06, 'base_expectation': 1000000000000.0, 'hat_mse': 10526.315789473685, 'base_mse': 1.0210526315789473e+24, 'loss_delta': -1.0210526315789473e+24, 'truth_residual': 8.688525159755711e-23} independent expected covariance 1e-06
+independent 16 cells; crossings {'B': [0.264515833895796], 'C': [5.039550889784893]}
+shared_AC 16 cells; crossings {'B': [2.9334128350353934], 'C': []}
+Every comparison matched exact rational matrix theory and a fresh paired-loss aggregate.
+independent B delta -8.59299053 paired se 0.29507137
+independent C delta -0.38854316 paired se 0.02331695
+shared_AC B delta 69.38300947 paired se 1.70482166
+shared_AC C delta 11.28682526 paired se 0.65574983
+matrix formula, paired MC intervals and target rows verified 32 2560

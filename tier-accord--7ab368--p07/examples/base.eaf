@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ANNOTATION_DOCUMENT xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" AUTHOR="Field workshop" DATE="2026-12-02T08:00:00+00:00" FORMAT="3.0" VERSION="3.0" xsi:noNamespaceSchemaLocation="http://www.mpi.nl/tools/elan/EAFv3.0.xsd">
+  <HEADER MEDIA_FILE="" TIME_UNITS="milliseconds">
+    <MEDIA_DESCRIPTOR MEDIA_URL="file:///archive/river.wav" RELATIVE_MEDIA_URL="./river.wav" MIME_TYPE="audio/x-wav" />
+    <PROPERTY NAME="lastUsedAnnotationId">2</PROPERTY>
+  </HEADER>
+  <TIME_ORDER>
+    <TIME_SLOT TIME_SLOT_ID="ts1" TIME_VALUE="0" />
+    <TIME_SLOT TIME_SLOT_ID="ts2" TIME_VALUE="1000" />
+  </TIME_ORDER>
+  <TIER TIER_ID="utterance" LINGUISTIC_TYPE_REF="utterance">
+    <ANNOTATION>
+      <ALIGNABLE_ANNOTATION ANNOTATION_ID="a1" TIME_SLOT_REF1="ts1" TIME_SLOT_REF2="ts2">
+        <ANNOTATION_VALUE>river</ANNOTATION_VALUE>
+      </ALIGNABLE_ANNOTATION>
+    </ANNOTATION>
+  </TIER>
+  <TIER TIER_ID="translation" LINGUISTIC_TYPE_REF="translation" PARENT_REF="utterance">
+    <ANNOTATION>
+      <REF_ANNOTATION ANNOTATION_ID="a2" ANNOTATION_REF="a1">
+        <ANNOTATION_VALUE>河</ANNOTATION_VALUE>
+      </REF_ANNOTATION>
+    </ANNOTATION>
+  </TIER>
+  <TIER TIER_ID="words" LINGUISTIC_TYPE_REF="words" PARENT_REF="utterance" />
+  <TIER TIER_ID="syllables" LINGUISTIC_TYPE_REF="syllables" PARENT_REF="utterance" />
+  <LINGUISTIC_TYPE LINGUISTIC_TYPE_ID="utterance" GRAPHIC_REFERENCES="false" TIME_ALIGNABLE="true" />
+  <LINGUISTIC_TYPE LINGUISTIC_TYPE_ID="translation" GRAPHIC_REFERENCES="false" TIME_ALIGNABLE="false" CONSTRAINTS="Symbolic_Association" />
+  <LINGUISTIC_TYPE LINGUISTIC_TYPE_ID="words" GRAPHIC_REFERENCES="false" TIME_ALIGNABLE="false" CONSTRAINTS="Symbolic_Subdivision" />
+  <LINGUISTIC_TYPE LINGUISTIC_TYPE_ID="syllables" GRAPHIC_REFERENCES="false" TIME_ALIGNABLE="true" CONSTRAINTS="Included_In" />
+  <CONSTRAINT STEREOTYPE="Symbolic_Association" DESCRIPTION="Symbolic Association" />
+  <CONSTRAINT STEREOTYPE="Symbolic_Subdivision" DESCRIPTION="Symbolic Subdivision" />
+  <CONSTRAINT STEREOTYPE="Included_In" DESCRIPTION="Included In" />
+</ANNOTATION_DOCUMENT>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173e41"><title>进位码头 · Carry Quay</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<header><a href="./" class="brand" aria-label="进位码头首页"><span class="brandmark" aria-hidden="true">⚓</span><b>CARRY QUAY</b></a><nav><button id="rules">玩法说明</button><button id="newGame">＋ 新对局</button></nav></header>
+<main><section class="mast"><img class="harbour" src="art/harbour.svg" alt=""><div class="mastcopy"><h1>进位码头</h1><p>选一个货轮加一，进位得分。远洋轮进位即清仓。</p></div></section>
+<div class="layout"><section class="console" aria-label="轮盘操作台"><div class="sectionhead"><div><h2>轮盘操作台</h2></div><span class="turn" id="turn"></span></div>
+<div class="wheels" id="wheels"></div>
+<div class="command"><p id="preview" aria-live="polite"></p><div class="controls"><label id="sealControl"><span>下回合封轮</span><select id="seal"><option value="-1">保留封签</option><option value="0">封 A 轮</option><option value="1">封 B 轮</option><option value="2">封 C 轮</option></select></label><button id="analyse" hidden>逐手复盘</button><button class="primary" id="commit"></button></div></div>
+</section><aside><section class="scores"><div class="sectionhead"><div><h2>码头计分</h2></div></div><div id="scores"></div></section><section class="journal"><div class="sectionhead"><div><h2>航运记录</h2></div><small id="count"></small></div><div id="journal"></div></section></aside></div>
+<footer><span><span id="config"></span><small id="storage" role="status"></small></span><button id="openSetup">更换开局 ↗</button></footer></main></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialogHead"><span class="tag" id="dialogTag"></span><button id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+<script src="engine.js"></script><script src="game.js"></script></body></html>

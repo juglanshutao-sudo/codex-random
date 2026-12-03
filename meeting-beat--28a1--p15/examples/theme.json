@@ -1,0 +1,145 @@
+{
+  "title": "桥面上的三滴雨",
+  "voices": [
+    {
+      "id": "A",
+      "name": "木舌低音",
+      "instrument": "wood",
+      "transpose": -12,
+      "pan": -0.72,
+      "tempo": [
+        [
+          0,
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "name": "簧片中音",
+      "instrument": "reed",
+      "transpose": 0,
+      "pan": 0,
+      "tempo": [
+        [
+          0,
+          "3/4"
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "name": "玻璃高音",
+      "instrument": "glass",
+      "transpose": 12,
+      "pan": 0.72,
+      "tempo": [
+        [
+          0,
+          "1/2"
+        ]
+      ]
+    }
+  ],
+  "theme": [
+    {
+      "id": "n00",
+      "at": "0",
+      "duration": "1/2",
+      "midi": 62,
+      "accent": 0.85
+    },
+    {
+      "id": "n01",
+      "at": "3/4",
+      "duration": "3/8",
+      "midi": 69,
+      "accent": 0.62
+    },
+    {
+      "id": "n02",
+      "at": "3/2",
+      "duration": "1/4",
+      "midi": 65,
+      "accent": 0.61
+    },
+    {
+      "id": "n03",
+      "at": "2",
+      "duration": "1/2",
+      "midi": 64,
+      "accent": 0.7
+    },
+    {
+      "id": "n04",
+      "at": "11/4",
+      "duration": "1/4",
+      "midi": 60,
+      "accent": 0.56
+    },
+    {
+      "id": "n05",
+      "at": "13/4",
+      "duration": "3/8",
+      "midi": 64,
+      "accent": 0.68
+    },
+    {
+      "id": "n06",
+      "at": "4",
+      "duration": "1/2",
+      "midi": 69,
+      "accent": 1
+    },
+    {
+      "id": "n07",
+      "at": "19/4",
+      "duration": "1/4",
+      "midi": 72,
+      "accent": 0.65
+    },
+    {
+      "id": "n08",
+      "at": "11/2",
+      "duration": "1/4",
+      "midi": 67,
+      "accent": 0.69
+    },
+    {
+      "id": "n09",
+      "at": "6",
+      "duration": "1/2",
+      "midi": 65,
+      "accent": 0.77
+    },
+    {
+      "id": "n10",
+      "at": "27/4",
+      "duration": "1/8",
+      "midi": 64,
+      "accent": 0.63
+    },
+    {
+      "id": "n11",
+      "at": "7",
+      "duration": "1/4",
+      "midi": 60,
+      "accent": 0.55
+    },
+    {
+      "id": "n12",
+      "at": "15/2",
+      "duration": "1/4",
+      "midi": 64,
+      "accent": 0.69
+    },
+    {
+      "id": "n13",
+      "at": "8",
+      "duration": "1",
+      "midi": 62,
+      "accent": 1
+    }
+  ],
+  "sample_rate": 22050
+}

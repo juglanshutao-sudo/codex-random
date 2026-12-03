@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P01",
+  "slot": "P01",
+  "title": "静音刻线 QuietRail",
+  "category": "F",
+  "core_mechanism": "对同一安静波形开关TPDF、误差反馈；分频带、闲置线与削顶配对对照",
+  "user_action": "音频工程者比较16位极低电平量化",
+  "inputs_outputs": "种子与量化输入 → 误差谱、线幅、代价",
+  "directory": "quietrail--7f16ad890e--p01",
+  "owner": "/root/p01",
+  "keywords": [
+    "音频量化",
+    "频谱",
+    "误差反馈"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "9739423af442c495d88a31cf373e67e2fb7412d7",
+  "run": "python quietrail.py run --out reproduced",
+  "demo": "results/spectra.png",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P01-final.md"
+}

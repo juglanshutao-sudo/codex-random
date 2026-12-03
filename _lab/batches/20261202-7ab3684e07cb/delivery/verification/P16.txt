@@ -1,0 +1,206 @@
+test_budget_diagnosis_vs_scalar (test_ward.WardTest.test_budget_diagnosis_vs_scalar) ... ok
+test_exact_negative_and_duplicate_replay (test_ward.WardTest.test_exact_negative_and_duplicate_replay) ... ok
+test_failed_flush_and_concurrent_creation (test_ward.WardTest.test_failed_flush_and_concurrent_creation) ... ok
+test_missing_middle (test_ward.WardTest.test_missing_middle) ... ok
+test_requires_original_failure (test_ward.WardTest.test_requires_original_failure) ... ok
+test_save_keeps_source_files_and_occupied_destinations (test_ward.WardTest.test_save_keeps_source_files_and_occupied_destinations) ... ok
+test_search_counts (test_ward.WardTest.test_search_counts) ... ok
+test_submission_and_tampering (test_ward.WardTest.test_submission_and_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.828s
+
+OK
+[
+  {
+    "puzzle": "01-middle.json",
+    "candidates": {
+      "enumerated": 4,
+      "over_budget": 0,
+      "conflicts": 0,
+      "solutions": 1,
+      "minimum_edits": 1,
+      "minimum_choices": [
+        {
+          "M": 2
+        }
+      ]
+    },
+    "checked": [
+      {
+        "changes": {},
+        "wrong_binary": 4,
+        "wrong_permutations": 16
+      },
+      {
+        "changes": {
+          "M": 2
+        },
+        "wrong_binary": 0,
+        "wrong_permutations": 0
+      }
+    ]
+  },
+  {
+    "puzzle": "02-twin.json",
+    "candidates": {
+      "enumerated": 12,
+      "over_budget": 0,
+      "conflicts": 2,
+      "solutions": 2,
+      "minimum_edits": 2,
+      "minimum_choices": [
+        {
+          "A": 1,
+          "B": 1
+        },
+        {
+          "A": 2,
+          "B": 2
+        }
+      ]
+    },
+    "checked": [
+      {
+        "changes": {},
+        "wrong_binary": 2,
+        "wrong_permutations": 32
+      },
+      {
+        "changes": {
+          "A": 1,
+          "B": 1
+        },
+        "wrong_binary": 0,
+        "wrong_permutations": 0
+      },
+      {
+        "changes": {
+          "A": 2,
+          "B": 2
+        },
+        "wrong_binary": 0,
+        "wrong_permutations": 0
+      }
+    ]
+  },
+  {
+    "puzzle": "03-alternate.json",
+    "candidates": {
+      "enumerated": 9,
+      "over_budget": 4,
+      "conflicts": 0,
+      "solutions": 2,
+      "minimum_edits": 1,
+      "minimum_choices": [
+        {
+          "R": 1
+        },
+        {
+          "L": 1
+        }
+      ]
+    },
+    "checked": [
+      {
+        "changes": {},
+        "wrong_binary": 4,
+        "wrong_permutations": 16
+      },
+      {
+        "changes": {
+          "R": 1
+        },
+        "wrong_binary": 0,
+        "wrong_permutations": 0
+      },
+      {
+        "changes": {
+          "L": 1
+        },
+        "wrong_binary": 0,
+        "wrong_permutations": 0
+      }
+    ]
+  },
+  {
+    "puzzle": "04-short.json",
+    "candidates": {
+      "enumerated": 4,
+      "over_budget": 1,
+      "conflicts": 0,
+      "solutions": 0,
+      "minimum_edits": null,
+      "minimum_choices": []
+    },
+    "checked": [
+      {
+        "changes": {},
+        "wrong_binary": 2,
+        "wrong_permutations": 32
+      }
+    ]
+  }
+]
+[
+  {
+    "wires": 3,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 3,
+    "network": "damaged",
+    "wrong_binary": 1,
+    "wrong_permutations": 2
+  },
+  {
+    "wires": 4,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 4,
+    "network": "damaged",
+    "wrong_binary": 1,
+    "wrong_permutations": 4
+  },
+  {
+    "wires": 5,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 5,
+    "network": "damaged",
+    "wrong_binary": 2,
+    "wrong_permutations": 32
+  },
+  {
+    "wires": 6,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 6,
+    "network": "damaged",
+    "wrong_binary": 2,
+    "wrong_permutations": 88
+  },
+  {
+    "wires": 7,
+    "network": "original",
+    "wrong_binary": 0,
+    "wrong_permutations": 0
+  },
+  {
+    "wires": 7,
+    "network": "damaged",
+    "wrong_binary": 3,
+    "wrong_permutations": 992
+  }
+]

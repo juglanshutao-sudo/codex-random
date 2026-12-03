@@ -1,0 +1,53 @@
+prior
+First miss in deterministic search of seeds for k=64: 162501 [-0.9991137124165721, -0.9921980395097617, -0.9904437887019845, -0.9921101276445935]
+random miss n, k, coefficients, seed: 32 64 1 0 162501
+{'method': 'nested', 'estimate': 1.0, 'diagnostic': 0.0, 'wrong': True, 'accepted': True, 'oracle_delta': 0.0, 'calls': 64}
+{'method': 'fixed', 'estimate': 1.0, 'diagnostic': 0.0, 'wrong': True, 'accepted': True, 'oracle_delta': 0.0, 'calls': 64}
+{'method': 'random', 'estimate': -0.9934664170682279, 'diagnostic': 0.008669923714587635, 'wrong': True, 'accepted': True, 'oracle_delta': 0.0, 'calls': 64}
+roundoff n, k, coefficients, seed: 18 65535 10000000000.0 10000000000.0 8931
+{'method': 'nested', 'estimate': 0.0, 'diagnostic': 0.0, 'wrong': False, 'accepted': True, 'oracle_delta': 0.0, 'calls': 36}
+{'method': 'fixed', 'estimate': 0.0, 'diagnostic': 6.357828776041666e-07, 'wrong': False, 'accepted': True, 'oracle_delta': 3.178914388020833e-07, 'calls': 36}
+{'method': 'random', 'estimate': 7.947285970052083e-08, 'diagnostic': 9.5367431640625e-07, 'wrong': False, 'accepted': True, 'oracle_delta': 6.357828776041666e-07, 'calls': 36}
+Independent k mod (N/2,N,2N): [6, 15, 15]
+
+study
+N=32  每种方法 64 次求值  主种子 58411  诊断容差=误差阈值=0.01
+族 / 方法           假收敛/全族   接受数   正确拒绝   准确却拒绝   平均绝对误差    最大绝对误差
+low      nested       0/64       64        0         0        0       0
+low      fixed        0/64       64        0         0        0       0
+low      random       0/64       64        0         0        0       0
+resonant nested      64/64       64        0         0        0.646725       0.997536
+resonant fixed       64/64       64        0         0        0.646725       0.997536
+resonant random       0/64        0       63         1        0.188222       0.606285
+mixed    nested      32/64       32       31         1        0.571289       1.82237
+mixed    fixed        0/64        0       63         1        0.571289       1.82237
+mixed    random       0/64        0       63         1        0.365073       1.35707
+
+配对假收敛差（随机减嵌套，百分点）  改善例 / 变差例
+low        +0.000 pp     0 /  0
+resonant -100.000 pp    64 /  0
+mixed     -50.000 pp    32 /  0
+全部 576 条方法记录的最大解析复核差 4.44e-16
+
+additional
+2 [0, 0, 0, 0] means [-3.8163916471489756e-17, -3.8163916471489756e-17, -3.8163916471489756e-17, -3.8163916471489756e-17] max point difference 1.7763568394002505e-15
+10 [0, 0.25, 0.5, 0.75] means [-1.9915985002059212e-16, -1.3322676295501882e-15, -6.890185696795331e-16, 4.44089209850063e-16] max point difference 3.1086244689504383e-15
+38 [0.01, 0.01000001, 0.24, 0.9807] means [2.0643209364124004e-16, 6.245004513516506e-17, -7.806255641895632e-17, 2.0816681711721685e-16] max point difference 1.3322676295501878e-15
+4096 [0.9999999999999999, 0, 0.125, 0.5] means [-2.7755575615628914e-16, -2.498001805406602e-16, 1.3877787807814457e-16, 1.942890293094024e-16] max point difference 1.6375789613221059e-15
+largest node mean, point discrepancy, highest harmonic: 1.3322676295501882e-15 3.1086244689504383e-15 8192
+
+tests
+test_bad_input (test_quadrature.QuadratureTest.test_bad_input) ... ok
+test_call_budget_by_observing_evaluations (test_quadrature.QuadratureTest.test_call_budget_by_observing_evaluations) ... ok
+test_cli_json_and_error (test_quadrature.QuadratureTest.test_cli_json_and_error) ... ok
+test_constructed_blind_spots (test_quadrature.QuadratureTest.test_constructed_blind_spots) ... ok
+test_joint_blind_spot_and_custom_true_alarm (test_quadrature.QuadratureTest.test_joint_blind_spot_and_custom_true_alarm) ... ok
+test_numerical_counterexamples (test_quadrature.QuadratureTest.test_numerical_counterexamples) ... ok
+test_separate_decision_and_accuracy_thresholds (test_quadrature.QuadratureTest.test_separate_decision_and_accuracy_thresholds) ... ok
+test_shift_sign_with_sine (test_quadrature.QuadratureTest.test_shift_sign_with_sine) ... ok
+test_study_budget_oracle_and_predeclared_criteria (test_quadrature.QuadratureTest.test_study_budget_oracle_and_predeclared_criteria) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.343s
+
+OK

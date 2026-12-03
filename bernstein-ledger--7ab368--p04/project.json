@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P04",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "重根误差账",
+  "category": "F",
+  "core_mechanism": "以两个独立有理目标校核系数舍入及实际浮点求值，成对比较基底求和与 de Casteljau",
+  "purpose": "数值计算者追溯多重根附近的错误符号",
+  "main_user_action": "改变根、阶数和机器输入，分离两种误差",
+  "inputs_outputs": "根与浮点参数→精确误差分解、变号图与失败例",
+  "nearest_difference": "Chord Error 比较曲线细分几何误差，此题研究数值求值和存储多项式变化",
+  "owner": "/root/p04",
+  "status": "已完成",
+  "version": "V3",
+  "entry": "ledger.py",
+  "demo": "evidence/v3/precision.json",
+  "evidence": "evidence/v3/precision.json",
+  "verify": "python -B tests/verify.py",
+  "run": "python -B ledger.py point --root 2/7 --degree 7 --t-hex 0x1.2592492492492p-2",
+  "exhibit_image": "evidence/v1/signs.svg",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P04/",
+  "technical_form": "Python 精确有理数与多精度实验",
+  "keywords": [
+    "Bernstein",
+    "重根",
+    "舍入",
+    "精度"
+  ],
+  "directory": "bernstein-ledger--7ab368--p04",
+  "reviewed_commit": "82e59f715b8d2ae7dfa594f1389d7fee9ab72351",
+  "reviewed_project_tree": "2c35a1496bfaacbf659bbd228da86e009d9f80b7",
+  "verified_result": "在 272 位十进制精度下，380 个结果全部与存储多项式同号，仍有 69 个与原多项式异号。",
+  "verified_evidence": "evidence/v3/precision.json"
+}

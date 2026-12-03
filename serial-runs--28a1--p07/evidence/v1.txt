@@ -1,0 +1,21 @@
++ python3 --version
+Python 3.12.14
++ python3 serial_runs.py examples/desk.xml --record LOC-BREAK
+馆际互借 · 卷期馆藏单    记录 2 / LOC-BREAK
+馆藏声明
+  持有（压缩）  v.5-7(1962-1965)    [863@2 + 853@1；$8 1.1 | 1]
+  未出版  v.8-9(1966-1967)    [863@3 + 853@1；$8 1.2 | 1]
+  馆藏缺口  v.10-11    [863@3 + 863@4 + 853@1；$8 1.2 | 1.3 | 1]
+    $w=g；原因也可能不详；据相邻整数端点计算
+  持有（压缩）  v.12-14(1970-1972)    [863@4 + 853@1；$8 1.3 | 1]
+
++ wc -l demo/report.txt demo/fields.csv
+  42 demo/report.txt
+  19 demo/fields.csv
+  61 total
++ sha256sum examples/desk.xml examples/loc-break.xml examples/scctp.xml demo/fields.csv demo/report.txt
+6ab98bb037a4983aae8c36aebd7d2202757de8211ae679551c84bcc7f149e5b1  examples/desk.xml
+5ecc038c723f8c7e8c46a5845679802f3b5cc7f81bf73d0fe86e2b1887ddd548  examples/loc-break.xml
+04d06fa985db4d650c966d776c6c7f8a9005ee858051b0ff45f5c6cd756f27c7  examples/scctp.xml
+f1ba2aa8173520ce506b2edd02eb70cffaa6b906aa1f2b58a75f5f054ff1b4a4  demo/fields.csv
+48934eeef52fe560d87bf2b2d15f4837869d428ab4492ab0f93539e2795fbb52  demo/report.txt
