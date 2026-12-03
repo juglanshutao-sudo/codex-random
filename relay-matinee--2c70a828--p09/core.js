@@ -56,6 +56,31 @@
     const won=phase==='live' && route.at(-1)===stage.exit;
     return {stage,echo,route,won};
   }
+  function cueSheet(input) {
+    const {stage,route,echo}=inspect(input);
+    const live=input.phase==='live';
+    const actions=live?input.live:input.record;
+    const positions=live?route:echo;
+    function switchesAt(t) {
+      const other=live?echo[Math.min(t,echo.length-1)]:-1;
+      return plates(stage,positions[t],other);
+    }
+    return Array.from(actions,(action,index)=>{
+      const t=index+1;
+      const before=switchesAt(index), after=switchesAt(t);
+      const from=positions[index], to=positions[t];
+      const [dx,dy]=moves[action];
+      const target=stage.cells[from+dx+stage.width*dy];
+      const gate=target==='A'||target==='B'?target:'';
+      let result='move';
+      if(action==='W') result='wait';
+      else if(from===to) result=gate?'closed':'wall';
+      else if(gate) result='cross';
+      else if(to===stage.exit) result='finish';
+      const changes=['A','B'].filter(key=>before[key]!==after[key]);
+      return {t,action,before,after,result,gate,changes,held:live&&t>input.record.length};
+    });
+  }
   function blank(id) { return {version:1,stage:id,phase:'record',record:'',live:''}; }
-  return {stages,moves,plates,step,trace,inspect,blank};
+  return {stages,moves,plates,step,trace,inspect,blank,cueSheet};
 });

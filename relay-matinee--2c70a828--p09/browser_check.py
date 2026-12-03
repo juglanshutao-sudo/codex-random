@@ -39,13 +39,21 @@ def run():
                     prior=page.locator("#clock").inner_text()
                     page.reload()
                     assert page.locator("#clock").inner_text()==prior
-                    page.screenshot(path=ROOT/"evidence/desktop.png", full_page=True)
+                    assert "09" in prior
             assert page.locator("#scene").inner_text()=="放映成功"
             print(f"Reel {i+1}: keyboard recording {record}, live {live}, won")
             if i+1<len(solutions):
                 page.locator("#primary").click()
         assert "5 / 5" in page.locator("#progress").inner_text()
         page.locator("#replay").click()
+        page.locator("#cues").select_option("9")
+        assert "向下穿过 A 门" in page.locator("#outcome").inner_text()
+        assert page.locator(".gate-track").count()==2
+        assert page.locator(".gate-track").first.locator(".sel").inner_text()=="开"
+        page.screenshot(path=ROOT/"evidence/desktop.png", full_page=True)
+        page.locator("#cues").select_option("13")
+        assert "向下穿过 B 门" in page.locator("#outcome").inner_text()
+        page.locator("#cues").select_option("0")
         page.locator("#forth").click()
         assert page.locator("#frame").inner_text()=="1 / 15"
         page.locator("#play").click()
@@ -73,13 +81,30 @@ def run():
         for cmd in solutions[0][0]:
             mobile.locator(f'[data-move="{cmd}"]').tap()
         mobile.locator("#primary").tap()
-        for cmd in "WWR":
-            mobile.locator(f'[data-move="{cmd}"]').tap()
-        mobile.screenshot(path=ROOT/"evidence/mobile.png",full_page=True)
-        assert mobile.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        for cmd in "RRR":
-            mobile.locator(f'[data-move="{cmd}"]').tap()
+        for _ in range(6):
+            mobile.locator('[data-move="R"]').tap()
         assert mobile.locator("#scene").inner_text()=="放映成功"
+        mobile.locator("#replay").tap()
+        mobile.locator("#cues").select_option("3")
+        assert "遇到关闭的 A 门" in mobile.locator("#outcome").inner_text()
+        assert "A 门打开" in mobile.locator("#switches").inner_text()
+        assert mobile.locator(".gate-track .sel").inner_text()=="·"
+        assert "下一步可过 A 门" in mobile.locator("#readout").inner_text()
+        mobile.screenshot(path=ROOT/"evidence/mobile.png",full_page=True)
+        mobile.locator("#forth").tap()
+        assert "穿过 A 门" in mobile.locator("#outcome").inner_text()
+        assert mobile.locator(".track.record .sel").inner_text()=="驻"
+        assert mobile.locator(".gate-track .sel").inner_text()=="开"
+        assert mobile.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        mobile.locator("#close").tap()
+        mobile.locator("#stage").select_option("1")
+        mobile.locator("#up").tap()
+        mobile.keyboard.press("Space")
+        assert mobile.locator(".track.record .used").all_text_contents()==["↑","·"]
+        mobile.locator("#primary").focus()
+        mobile.keyboard.press("Space")
+        assert "第二班" in mobile.locator("#mode").inner_text()
+        print("Replay events: desktop final A crossing at beat 9 and B at 13. Mobile first reel blocked and A opens after 3, crosses on 4 with echo held.")
         assert not errors, errors
         print("390px touch playthrough won; no horizontal overflow or page errors.")
         browser.close()

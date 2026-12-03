@@ -7,3 +7,13 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 
 .cell.hold{font-size:11px;color:#684b18;border-color:#bbaa7e;background:repeating-linear-gradient(135deg,#e7d9b3 0 3px,#f1e6ca 3px 6px)}
+
+.console.reviewing .pad,.console.reviewing .controls{display:none}
+#cue-detail{border-top:1px solid #aaad99;margin-top:3px;padding:9px 0;min-width:0}
+#cue-detail h3{font-size:15px;margin:0 0 7px}
+#cue-detail p{font-size:13px}
+#cue-detail label{display:block;font-size:12px;color:#485044;margin:8px 0 4px}
+#cues{width:100%;min-width:0;font-size:13px;padding:6px;background:#efeddf}
+.gate-track .cell{font-size:11px}.gate-track .available{font-weight:bold;background:#d3dfb6;color:#2e461d;border-color:#98a77c}
+.gate-track .shut{color:#696c5c}
+@media(max-width:760px){.console.reviewing{display:block}.console.reviewing #readout{min-height:0}#cue-detail{padding:6px 0}#cue-detail p{margin:2px 0}}

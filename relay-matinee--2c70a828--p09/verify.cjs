@@ -56,3 +56,22 @@ assert.equal(trace(first,delayed,trace(first,example[0].record)).at(-1),first.ex
 assert.notEqual(trace(first,delayed,noTail).at(-1),first.exit);
 console.log('Missing the timed plate window changes the final route. A replay whose echo vanishes at reel end cannot solve reel one with a delayed start.');
 console.log('Door timing, standing in a closing gate, malformed tapes, all reels and saved reel verified.');
+
+// A deliberately mistimed first reel shows a blocked action and a new
+// opening in the very same frame. Only the following action can enter.
+const {cueSheet}=require('./core');
+const mistimed={...example[0],live:'RRRRRR'};
+const cues=cueSheet(mistimed);
+assert.equal(cues[2].result,'closed');
+assert.equal(cues[2].before.A,false);
+assert.deepEqual(cues[2].changes,['A']);
+assert.equal(cues[2].after.A,true);
+assert.equal(cues[3].result,'cross');
+assert(cues[3].before.A && cues[3].held);
+assert.equal(cues[5].result,'finish');
+const recordingOnly=cueSheet({...blank(0),record:'ULLW'});
+assert.equal(recordingOnly[3].result,'wait');
+assert(!recordingOnly[3].held);
+const finalCues=cueSheet(fixture);
+assert.deepEqual(finalCues.filter(row=>row.result==='cross').map(row=>[row.t,row.gate]),[[5,'B'],[9,'A'],[13,'B']]);
+console.log('Cue sheet: first reel beat 3 blocked at A and opens A for next beat; beat 4 crosses. Final B/A/B entries at 5/9/13 verified.');

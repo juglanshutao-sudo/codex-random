@@ -1,5 +1,5 @@
 'use strict';
-const {stages,blank,inspect,plates}=Matinee;
+const {stages,blank,inspect,plates,cueSheet}=Matinee;
 const $=id=>document.getElementById(id);
 const arrows={U:'↑',R:'→',D:'↓',L:'←',W:'·'};
 const storeKey='relay-matinee.1';
@@ -119,6 +119,51 @@ function strip(seq,kind,max,t,holdUntil=0){
   });
   return '<div class="track '+kind+'"><b>'+(kind==='live'?'现场':'胶片')+'</b><div class="frames">'+cells.join('')+'</div></div>';
 }
+const actionNames={U:'向上',R:'向右',D:'向下',L:'向左',W:'停拍'};
+function outcomeText(row){
+  const action=actionNames[row.action];
+  switch(row.result){
+    case 'closed': return action+'遇到关闭的 '+row.gate+' 门，留在原格';
+    case 'cross': return action+'穿过 '+row.gate+' 门';
+    case 'wall': return action+'遇墙，留在原格';
+    case 'wait': return '主动停拍，留在原格';
+    case 'finish': return action+'抵达银幕';
+    default: return action+'移动一格';
+  }
+}
+function changesText(row){
+  return row.changes.map(key=>key+' 门'+(row.after[key]?'打开':'关闭')).join('、');
+}
+function cueName(row){
+  const change=changesText(row);
+  const important=['closed','cross','finish'].includes(row.result);
+  if(!change&&!important)return '';
+  return '第 '+row.t+' 拍 · '+[important?outcomeText(row):'',change].filter(Boolean).join('，');
+}
+function gateStrip(key,rows,max,t){
+  const cells=Array.from({length:max},(_,i)=>{
+    const row=rows[i];
+    const open=row?.before[key];
+    const title=row?'第 '+row.t+' 拍起步时 '+key+' 门'+(open?'开放':'关闭'):'尚未行动';
+    const content=row?(open?'开':'·'):'';
+    const style=(row?(open?' available':' shut'):'')+(t===i+1?' sel':'');
+    return '<span class="cell'+style+'" title="'+title+'">'+content+'</span>';
+  });
+  return '<div class="track gate-track"><b>'+key+' 门</b><div class="frames">'+cells.join('')+'</div></div>';
+}
+function showCues(rows,t){
+  const row=rows[t-1];
+  $('outcome').textContent=row?'第 '+t+' 拍：'+outcomeText(row)+'。':'还在起点。第一步根据起点的触点状态判定。';
+  const changes=row?changesText(row):'';
+  $('switches').textContent=row?(changes?'落脚后'+changes+'，从下一拍起生效。':'本拍前后，门的开合状态相同。'):'';
+  const options=[new Option('起点',0)];
+  for(const entry of rows){
+    const label=cueName(entry);
+    if(label)options.push(new Option(label,entry.t));
+    else if(entry.t===t)options.push(new Option('第 '+t+' 拍 · '+outcomeText(entry),t));
+  }
+  $('cues').replaceChildren(...options);$('cues').value=String(t);
+}
 function render(){
   const v=getView(), {stage:s,recorded,t,won,sequence,doors}=v, reviewing=cursor!==null;
   const locked=reviewing||won||sequence.length>=s.limit;
@@ -129,8 +174,8 @@ function render(){
   $('clock').textContent=String(t).padStart(2,'0')+' / '+s.limit+' 拍';
   $('mode').textContent=reviewing?'逐帧检查':recorded?'第一班 · 录制':'第二班 · 现场';
   $('phase-count').textContent=best[s.id]?'最佳 '+best[s.id].live.length+' 拍':'';
-  $('scene').textContent=reviewing?'查看这一拍':won?'放映成功':recorded?'留下你的走位':'借光穿过片门';
-  $('objective').textContent=reviewing?'拖动拍标，对照替身与现场的位置。':won?'两班在 '+state.live.length+' 拍完成放映。可以检查双轨，或换卷再试。':recorded?s.tip:'随替身一起走向出口。触点在本拍踩下，下一步就能穿门。';
+  $('scene').textContent=reviewing?'逐拍看机关':won?'放映成功':recorded?'留下你的走位':'借光穿过片门';
+  $('objective').textContent=reviewing?'门行显示每拍起步时的状态，开表示可以进入。':won?'两班在 '+state.live.length+' 拍完成放映。可以检查双轨，或换卷再试。':recorded?s.tip:'随替身一起走向出口。触点在本拍踩下，下一步就能穿门。';
   const open=Object.keys(doors).filter(k=>doors[k]).join('、');
   $('readout').textContent=locked&&!won&&!reviewing?'本卷已满，可以撤一拍或重新安排。':open?'下一步可过 '+open+' 门。':'下一步的门都关闭。';
   if(!recorded && t>state.record.length) $('readout').textContent+=' 胶片已播完，替身停驻末格。';
@@ -142,6 +187,15 @@ function render(){
   $('reset').disabled=reviewing||!state.record.length;
   $('replay').disabled=reviewing||!sequence.length;
   $('strips').innerHTML=strip(state.record,'record',s.limit,t,recorded?0:state.live.length)+strip(state.live,'live',s.limit,recorded?0:t);
+  $('cue-detail').hidden=!reviewing;
+  document.querySelector('.console').classList.toggle('reviewing',reviewing);
+  if(reviewing){
+    const rows=cueSheet(state);
+    for(const key of ['A','B']){
+      if(s.cells.includes(key)) $('strips').insertAdjacentHTML('beforeend',gateStrip(key,rows,s.limit,t));
+    }
+    showCues(rows,t);
+  }
   $('playback').hidden=!reviewing;
   $('scrub').max=sequence.length;$('scrub').value=t;$('frame').textContent=t+' / '+sequence.length;
   $('play').textContent=timer?'暂停':t===sequence.length?'从头播放':'播放';
@@ -163,6 +217,7 @@ $('primary').onclick=()=>{
 $('stage').onchange=e=>changeStage(Number(e.target.value));
 $('replay').onclick=()=>setFrame(0);
 $('close').onclick=()=>{leaveReplay();render();};
+$('cues').onchange=e=>setFrame(Number(e.target.value));
 $('back').onclick=()=>setFrame(cursor-1);$('forth').onclick=()=>setFrame(cursor+1);
 $('scrub').oninput=e=>setFrame(Number(e.target.value));
 $('play').onclick=()=>{
