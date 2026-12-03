@@ -59,7 +59,7 @@ python3 -B history/v0/kernel.py
 |V0|先冻结问题、阈值和种子，再以枚举与朴素递推检验首落分割|[可执行探针](history/v0/kernel.py) 与 [0–8 格输出](history/v0/enumeration.csv) 逐项一致|未建跨越首尾的整环模拟与覆盖率统计|
 |V1|新增整环采样、精确容量和期望、固定种子分层、CLI 以及 CSV/JSON/报告|[测试实录](history/v1/tests.txt) 与 [主报告](examples/registered/report.md)|独立复现一致，A 提出方差匹配，B 复现输出路径报错，C 提议检验 m=8|
 |V2|修复 B 指出的报错与部分文件写入，依 A 增加方差相同的对照|[V2 差异](history/v2/dimer-v1-to-v2.patch)、[9 项测试](history/v2/tests.txt)、[双尺度对照](history/v2/control-report.md)|需检验大尺度微小差值、几何容量的达到概率|
-|V3|依 C 扩到 m=8，结合 B 的独立状态枚举思路求完整终态分布，增加容量达到率和精确方差|[探索设计](history/v3/EXPLORATION.md)、[10 项测试](history/v3/tests.txt)、[复现记录](history/v3/reproduction.txt)|等方差组的高阶矩不同，V3 等待独立复验|
+|V3|依 C 扩到 m=8，结合 B 的独立状态枚举思路求完整终态分布，增加容量达到率和精确方差|[探索设计](history/v3/EXPLORATION.md)、[10 项测试](history/v3/tests.txt)、[复现记录](history/v3/reproduction.txt)|等方差组的高阶矩不同，[独立复验通过](REVIEW.md)|
 
 V1 三项独立评审绑定提交 7695ce8a74004e1910cb1d84980c95a15f490c79。A 检查了文献和问题范围，B 检查了方法及导出工作流，C 逐项复现原始数据并测试反例。V2 的变更文件和哈希记录对应 V2 时点。
 

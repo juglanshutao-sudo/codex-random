@@ -82,6 +82,6 @@ python3 -B verify_measured.py downloaded-ethanol.jdx
 | V0 | [整数中继探针](versions/v0/relay_probe.py)用手算 12 点验证多行正负差分、DUP 次数及损坏接点拒绝；[原始输出](evidence/v0.txt)。当时只接受已分解的操作，未处理真实文件。 |
 | V1 | 完整 CLI、解码器、成对发布及失败恢复。四份不同编码与手算序列一致，涵盖多位 DUP、末尾差分与混合编码、缺测、两种坐标方向、舍入及导出重读；[测试输出](evidence/v1-tests.txt)。V1 于提交 `c606fd77128d7a0b509d05866a12b9c4cf91aedf` 接受独立复核。 |
 | V2 | [V1 独立审查](../_lab/batches/20261202-f3af00c7/reviews/P07/root-v1.md)的 OR-01 复现了缺失因子时误标物理单位的问题。V2 强制两轴显式标定，保留书写值及源行；仅缺 X、仅缺 Y、双缺、修复后重试均已验证。[9 项测试](evidence/v2-tests.txt)及[相对 V1 的代码修改](versions/v2-calibration.patch)。 |
-| V3 | 针对 OR-02，加入交接包重读、源摘要、逐字段报告比对、CSV 单元格及行数验证；支持标明版本的旧包复核。人为篡改 CSV、报告及摘要均触发诊断，NIST 乙醇 880 点的实测交接包复核成功。[13 项测试](evidence/v3-tests.txt)。V3 待独立复验。 |
+| V3 | 针对 OR-02，加入交接包重读、源摘要、逐字段报告比对、CSV 单元格及行数验证；支持标明版本的旧包复核。人为篡改 CSV、报告及摘要均触发诊断，NIST 乙醇 880 点的实测交接包复核成功。[13 项测试](evidence/v3-tests.txt)。[独立复验通过](REVIEW.md)。 |
 
 源码和文档使用 [MIT 许可证](LICENSE)。五份自编示例及其输出按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。外部论文、读取器及 NIST 光谱适用各自的许可，仓库未分发其源文件。项目负责人为该批次 P07 的 Ordinate Relay 开发者。

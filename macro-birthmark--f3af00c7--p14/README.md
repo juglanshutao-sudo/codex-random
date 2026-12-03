@@ -84,6 +84,6 @@ python3 birthmark.py examples/capture.sexpr --limit 1
 | V0 | 手工构造定义与引用的集合，验证防捕获和定义点引用 | [可执行探针](evidence/v0_probe.py) 与 [实际结果](evidence/v0.txt) | 真实源码、嵌套模板和求值 |
 | V1 | 增加读取器、作用域展开器、朴素基线、编号核心树求值器、中文 CLI 和 JSON 轨迹 | [端到端记录](evidence/session.txt)，[13 项测试](evidence/v1-tests.txt)，[JSON 样例](evidence/definition.json) | 独立运行、反例检查与复验 |
 | V2 | 修正独立审查 MB-01。嵌套声明保护新形参，分别处理模板和主体中的替换环境，保留宏名构造 | [修正前](evidence/shadow-before.txt)、[修正后](evidence/shadow-after.txt)、[17 项测试](evidence/v2-tests.txt)，含三级重名、开放形参、改名与错误声明 | 同一源位置多次出现还需手工连表 |
-| V3 | 处理 MB-02。按引用位置保留每次实际选择、同名候选、排除原因及调用链，将 Racket 的子集规则在单次求值中逐例呈现 | [两次展开查询](evidence/v3-lookup.txt)、[21 项测试](evidence/v3-tests.txt) | 等待独立复验；查询适用于成功展开中实际访问的引用 |
+| V3 | 处理 MB-02。按引用位置保留每次实际选择、同名候选、排除原因及调用链，将 Racket 的子集规则在单次求值中逐例呈现 | [两次展开查询](evidence/v3-lookup.txt)、[21 项测试](evidence/v3-tests.txt) | [独立复验通过](REVIEW.md)；查询适用于成功展开中实际访问的引用 |
 
 验收路径是修改嵌套示例中的外层值，核对引用编号及手写展开，检查重命名不改卫生结果，再用预算示例触发诊断。独立审查状态随批次记录。

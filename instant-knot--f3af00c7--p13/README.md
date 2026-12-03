@@ -58,4 +58,4 @@ python3 -m unittest discover -s tests -v
 | V2 · IK-01 | 把经典穷举预算移到残余未决线，同时让独立二值解释器检查完整候选的每条方程。 | 15 根已证线加一个取反自环时，V1 [跳过枚举](evidence/review-before-residual.txt)；V2 [只试两组、确认无解](evidence/v2-residual.txt)。[9 项测试](evidence/v2-tests.txt)覆盖零剩余、边界、超限、完整见证及不正确候选的复核。尚缺环内逐边闭合证书。 |
 | V3 · IK-02 | 为每个入口求最短闭环并与到环路径拼接。增加有界多输入条件扫描，重现控制端切断反馈的情况。 | 对 a=b、b=c、c=a、d=b，原先[只走到 b](evidence/review-before-ring.txt)，现在[可追完 d→b→c→a→b](evidence/v3-ring.txt)。在图 1 上[四个向量、两个极大条件](evidence/v3-conditions.txt)均吻合论文。[12 项测试](evidence/v3-tests.txt)覆盖多分量、自环、屏蔽支路以及每条见证边。每个环节点最多新增一次 O(V+E) 搜索，紧凑输入条件分析另受六输入界限约束。 |
 
-P13，批次 20261202-f3af00c7，类别 G，负责人 p13。V1 冻结提交 3d05da41 已于独立审查中发现 IK-01、IK-02。V3 等待独立复验。源代码、例题和运行记录均为本项目原创，使用 MIT 许可，文献权利归原作者。实现及验证工具为 Python 标准库、unittest 和命令行。
+P13，批次 20261202-f3af00c7，类别 G，负责人 p13。V1 冻结提交 3d05da41 已于独立审查中发现 IK-01、IK-02。[独立复验通过](REVIEW.md)。源代码、例题和运行记录均为本项目原创，使用 MIT 许可，文献权利归原作者。实现及验证工具为 Python 标准库、unittest 和命令行。
