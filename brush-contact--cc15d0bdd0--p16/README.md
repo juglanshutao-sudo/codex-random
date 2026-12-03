@@ -1,5 +1,7 @@
 # 刷痕声谱 · Brush Contact
 
+**交付 V3** · [已审源码 da3cba28](https://github.com/juglanshutao-sudo/codex-random/tree/da3cba28bd1df39b6ceb5c242d3016c9e3eea53b/brush-contact--cc15d0bdd0--p16) · [p13 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P16/p13-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 用两支鼓刷写一首连续的摩擦乐曲。时间、鼓面位置和指压都能入谱。相同路线反向扫过时，钢丝迎着刷毛展开方向运动，产生不同的高频比例。两只手可以交错、各自收起或留在原地。
 
 **打开作品**　[《潮汐表》立体声 WAV](demo/performance.wav) · [可编辑原谱](scores/tide-table.json) · [动作轨迹 CSV](demo/trajectory.csv) · [读谱图](evidence/tide-table.png)

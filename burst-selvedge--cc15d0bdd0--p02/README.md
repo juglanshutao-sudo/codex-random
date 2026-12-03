@@ -1,5 +1,7 @@
 # 突发织边 · Burst Selvedge
 
+**交付 V3** · [已审源码 65143f98](https://github.com/juglanshutao-sudo/codex-random/tree/65143f9807ede9dff2e5750a1cbeb667a192b7dc/burst-selvedge--cc15d0bdd0--p02) · [p06 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P02/p06-final.md) · [p07 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P02/p07-final.md) · [p08 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P02/p08-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 同样六个连续比特翻转，接收方会拒收一帧，也可能交付两个错误的十六进制数位。这个实验让编码课学生从一条线上错误追到每个码字的判决，再用完整枚举检验交织深度怎样改变结果。负责人为批次 20261202-cc15d0bdd0 的 /root/p02，类别为 F 工程与科研。
 
 ## 重演六位反例

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品实验册 · cc15d0bdd0</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ec;--ink:#1c2a26;--green:#175744;--muted:#4d6159;--rule:#a8b4a9;--wash:#e5e9df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Source Sans 3",system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,56px)}
+a{color:var(--green);text-underline-offset:.25em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9b4917;outline-offset:3px}
+.mast{padding:16px 0 28px;border-top:6px solid var(--ink);border-bottom:1px solid var(--ink)}
+.mast h1{font:600 clamp(2.45rem,8vw,5.5rem)/1.2 "Source Serif 4",Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.06em;margin:.25em 0}
+.mast p{margin:0;color:var(--muted)}.mast a{font-size:.9rem}
+form{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:26px 0}
+label{display:grid;gap:3px;font-size:.85rem;color:var(--muted)}
+input,select{background:white;color:var(--ink);font:inherit;font-size:1rem;min-height:44px;border:1px solid var(--rule);border-radius:3px;padding:7px 10px;max-width:100%}
+output{margin-left:auto;color:var(--muted);padding:8px 0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+article{min-width:0;align-self:start;border-top:2px solid var(--ink);padding:12px 0 20px}
+[hidden]{display:none!important}article header{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted)}
+h2{font-family:"Source Serif 4",Georgia,"Noto Serif CJK SC",serif;font-size:clamp(1.6rem,3vw,2.25rem);margin:.45em 0 .15em}
+.intro{margin:.15em 0 .85em}.plate{display:block;padding:6px;background:#fff;border:1px solid var(--rule)}
+.plate img{width:100%;max-height:300px;object-fit:contain;display:block}audio{width:100%}.finding{border-left:3px solid var(--green);padding-left:.8em}
+details{margin:14px 0}summary{color:var(--green);cursor:pointer}pre{background:var(--wash);padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:7px 18px}footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:25px}
+@media(max-width:680px){section{grid-template-columns:1fr;gap:12px}form{gap:8px}form label:first-child{width:100%}output{margin-left:6px}}
+</style>
+<main>
+<div class="mast"><a href="README.md">批次报告</a><h1>作品实验册</h1><p>自主研发实验室 · 20261202-cc15d0bdd0</p></div>
+<form role="search" onsubmit="return false">
+<label>搜索作品、机制或用途<input id="query" type="search"></label>
+<label>类别<select id="type"><option value="">全部类型</option><option value="A">视觉与交互</option><option value="B">游戏</option><option value="C">实用软件</option><option value="D">创作工具</option><option value="F">工程与科研</option><option value="G">基础系统</option></select></label>
+<output id="found" aria-live="polite">16 项作品</output>
+</form>
+<section><article id="P01" data-category="F">
+<header><span>P01 / 工程与科研</span><span>已通过独立复验</span></header>
+<h2>顺序留下多少分</h2>
+<p class="intro">交叉试验设计者比较配对与仅首期估计</p>
+<a class="plate" href="../../../crossover-ledger--cc15d0bdd0--p01/results/comparison.png"><img loading="lazy" src="../../../crossover-ledger--cc15d0bdd0--p01/results/comparison.png" alt="顺序留下多少分的实验结果或实际运行画面"></a><p class="finding">在 48+48 人的加性模型里，两种估计器的理论均方误差在携带效应差 |δ|≈1.354 处分界。近交点的有限模拟无法分辨，改变逐期误差相关也会翻转排序。</p>
+<details><summary>机制与运行命令</summary><p>分序列AB/BA对照，用闭式期望交叉核对独立蒙特卡洛并揭示首期估计的代价</p><pre><code>python -B crossover.py analyze results/example.csv</code></pre></details>
+<nav aria-label="顺序留下多少分的入口"><a href="../../../crossover-ledger--cc15d0bdd0--p01/results/comparison.png">体验或演示</a><a href="../../../crossover-ledger--cc15d0bdd0--p01/README.md">说明与源码</a><a href="../../../crossover-ledger--cc15d0bdd0--p01/../_lab/batches/20261202-cc15d0bdd0/reviews/P01/">独立审查</a></nav>
+</article>
+<article id="P02" data-category="F">
+<header><span>P02 / 工程与科研</span><span>已通过独立复验</span></header>
+<h2>突发织边</h2>
+<p class="intro">编码学生检验一次突发错误能否被正确恢复</p>
+<a class="plate" href="../../../burst-selvedge--cc15d0bdd0--p02/evidence/risk.png"><img loading="lazy" src="../../../burst-selvedge--cc15d0bdd0--p02/evidence/risk.png" alt="突发织边的实验结果或实际运行画面"></a><p class="finding">同样六位连续翻转，错误交付从 93/251 增至 176/251；两种深度下已交付帧的条件错误率均为 100%。可以逐位追踪拒收如何变为误纠。</p>
+<details><summary>机制与运行命令</summary><p>固定SECDED码穷举连续突发的全部位置，将误纠、静默交付、检测拒收和正确数据分开</p><pre><code>python burst.py scan --out /tmp/burst-selvedge-demo</code></pre></details>
+<nav aria-label="突发织边的入口"><a href="../../../burst-selvedge--cc15d0bdd0--p02/evidence/risk.png">体验或演示</a><a href="../../../burst-selvedge--cc15d0bdd0--p02/README.md">说明与源码</a><a href="../../../burst-selvedge--cc15d0bdd0--p02/../_lab/batches/20261202-cc15d0bdd0/reviews/P02/">独立审查</a></nav>
+</article>
+<article id="P03" data-category="F">
+<header><span>P03 / 工程与科研</span><span>已通过独立复验</span></header>
+<h2>重项逆流</h2>
+<p class="intro">流算法学习者重排同一批键检查近似重频结果</p>
+<a class="plate" href="../../../counter-current--cc15d0bdd0--p03/evidence/order-effects.png"><img loading="lazy" src="../../../counter-current--cc15d0bdd0--p03/evidence/order-effects.png" alt="重项逆流的实验结果或实际运行画面"></a><p class="finding">同一组 2,000 个键事件先后到达可把重项召回从 1/4 改为 4/4。另在 12,600 个小排列中，1,080 个会仅因改名改变误报或漏报数。</p>
+<details><summary>机制与运行命令</summary><p>固定多重集改变到达顺序，用SpaceSaving、Misra–Gries和精确计数进行等预算对照</p><pre><code>python counter_current.py replay evidence/tiny-replay.json</code></pre></details>
+<nav aria-label="重项逆流的入口"><a href="../../../counter-current--cc15d0bdd0--p03/evidence/order-effects.png">体验或演示</a><a href="../../../counter-current--cc15d0bdd0--p03/README.md">说明与源码</a><a href="../../../counter-current--cc15d0bdd0--p03/../_lab/batches/20261202-cc15d0bdd0/reviews/P03/">独立审查</a></nav>
+</article>
+<article id="P04" data-category="F">
+<header><span>P04 / 工程与科研</span><span>已通过独立复验</span></header>
+<h2>叠窗自由度</h2>
+<p class="intro">频谱分析者判断重叠取段会否夸大Welch功率谱估计的置信精度</p>
+<a class="plate" href="../../../overlap-degrees--cc15d0bdd0--p04/evidence/default/coverage.png"><img loading="lazy" src="../../../overlap-degrees--cc15d0bdd0--p04/evidence/default/coverage.png" alt="叠窗自由度的实验结果或实际运行画面"></a><p class="finding">同一批 4,096 条白噪声中，19 Hz 逐点覆盖从 85.57% 提到 95.51%。有色噪声直流处另以加权卡方计算双尾误差和窗平滑偏差。</p>
+<details><summary>机制与运行命令</summary><p>按窗重叠内积近似段间周期图相关，对照真实白噪声谱值与蒙特卡洛覆盖，检查边缘频点限制</p><pre><code>python -B welch_lab.py --out spectrum</code></pre></details>
+<nav aria-label="叠窗自由度的入口"><a href="../../../overlap-degrees--cc15d0bdd0--p04/evidence/default/coverage.png">体验或演示</a><a href="../../../overlap-degrees--cc15d0bdd0--p04/README.md">说明与源码</a><a href="../../../overlap-degrees--cc15d0bdd0--p04/../_lab/batches/20261202-cc15d0bdd0/reviews/P04/">独立审查</a></nav>
+</article>
+<article id="P05" data-category="C">
+<header><span>P05 / 实用软件</span><span>已通过独立复验</span></header>
+<h2>同行时标</h2>
+<p class="intro">轨迹档案人员将Google Earth带时间轨迹交给GPX读者</p>
+<p class="finding">将 Garmin 带时轨迹按原槽位转为 GPX。缺坐标时保留后续点的真实时间；50,000 点样本用独立 XML 解析器逐点核实。</p>
+<details><summary>机制与运行命令</summary><p>按平行when/coord数组的位置保留轨迹段与空槽，明确报告不可配对位置，避免时刻错位</p><pre><code>python track_twins.py fixtures/edge705-excerpt.kml new-output</code></pre></details>
+<nav aria-label="同行时标的入口"><a href="../../../track-twins--cc15d0bdd0--p05/evidence/edge705/audit.json">体验或演示</a><a href="../../../track-twins--cc15d0bdd0--p05/README.md">说明与源码</a><a href="../../../track-twins--cc15d0bdd0--p05/../_lab/batches/20261202-cc15d0bdd0/reviews/P05/">独立审查</a></nav>
+</article>
+<article id="P06" data-category="C">
+<header><span>P06 / 实用软件</span><span>已通过独立复验</span></header>
+<h2>积温切片</h2>
+<p class="intro">农事气象资料整理者用日高低温估计有效积温，并以小时测温复核偏差</p>
+<p class="finding">日温度极值与 NOAA 逐小时测温按同一组完整日比较；进一步用同站 4,032 个五分钟区间区分估算误差与小时采样误差。</p>
+<details><summary>机制与运行命令</summary><p>把单三角及单正弦温度曲线按上下限截取面积，用独立的逐小时曲线积分作观测对照，不插补缺日</p><pre><code>python degree_slice.py --daily examples/daily.csv --hourly examples/hourly.csv --lower 10 --upper 20 --unit C</code></pre></details>
+<nav aria-label="积温切片的入口"><a href="../../../degree-slice--cc15d0bdd0--p06/evidence/fine-summary.json">体验或演示</a><a href="../../../degree-slice--cc15d0bdd0--p06/README.md">说明与源码</a><a href="../../../degree-slice--cc15d0bdd0--p06/../_lab/batches/20261202-cc15d0bdd0/reviews/P06/">独立审查</a></nav>
+</article>
+<article id="P07" data-category="C">
+<header><span>P07 / 实用软件</span><span>已通过独立复验</span></header>
+<h2>晶位合账</h2>
+<p class="intro">晶体结构整理者检查无序位点的占据率声明</p>
+<p class="finding">真实期刊 CIF 中两个无序组各含八个位点。从原子行追溯标称值分歧；共同一倍标准不确定度允许占据和在 0.992–1.008 内，仍保留待审。</p>
+<details><summary>机制与运行命令</summary><p>用assembly/group识别替代构型并检查组内占据一致、替代占据总和；不盲加同组多个原子</p><pre><code>python seats.py examples/mw2156-block1-sites.cif</code></pre></details>
+<nav aria-label="晶位合账的入口"><a href="../../../disorder-seats--cc15d0bdd0--p07/evidence/v3-real.txt">体验或演示</a><a href="../../../disorder-seats--cc15d0bdd0--p07/README.md">说明与源码</a><a href="../../../disorder-seats--cc15d0bdd0--p07/../_lab/batches/20261202-cc15d0bdd0/reviews/P07/">独立审查</a></nav>
+</article>
+<article id="P08" data-category="C">
+<header><span>P08 / 实用软件</span><span>已通过独立复验</span></header>
+<h2>星历成对</h2>
+<p class="intro">业余观测者核整多日卫星TLE档案</p>
+<p class="finding">从带损坏和重复的历史档案筛选指定历元前的有效 TLE。Vallado 验证档筛出 29 个对象，导出再开仍为 29 个，冲突记录可追到原始行。</p>
+<details><summary>机制与运行命令</summary><p>定列逐行校验、卫星号交叉配对、两位年与分数历元比较，按as-of避免使用未来记录</p><pre><code>python epoch_pair.py examples/vallado.tle examples/damaged.tle --as-of 2000-06-28T00:00:00Z</code></pre></details>
+<nav aria-label="星历成对的入口"><a href="../../../epoch-pair--cc15d0bdd0--p08/evidence/v3-full.json">体验或演示</a><a href="../../../epoch-pair--cc15d0bdd0--p08/evidence/v3-decisions.json">冲突与字段出处</a><a href="../../../epoch-pair--cc15d0bdd0--p08/README.md">说明与源码</a><a href="../../../epoch-pair--cc15d0bdd0--p08/../_lab/batches/20261202-cc15d0bdd0/reviews/P08/">独立审查</a></nav>
+</article>
+<article id="P09" data-category="B">
+<header><span>P09 / 游戏</span><span>已通过独立复验</span></header>
+<h2>词尾质询</h2>
+<p class="intro">两名玩家或一人对电脑在词前缀上虚张声势并质询</p>
+<a class="plate" href="../../../ghost-deposition--cc15d0bdd0--p09/evidence/v3/desktop-turn.png"><img loading="lazy" src="../../../ghost-deposition--cc15d0bdd0--p09/evidence/v3/desktop-turn.png" alt="词尾质询的实验结果或实际运行画面"></a><p class="finding">七轮双人词局导出的判罚为 5∶2。新会话可逐手定位原字串、质询人和罚字，活动局公开记录不会泄露尚未揭开的私证。</p>
+<details><summary>机制与运行命令</summary><p>有限词库前缀允许虚构，挑战时以私下拟词作证，终词与无证分开结算</p><pre><code>python3 -B play.py</code></pre></details>
+<nav aria-label="词尾质询的入口"><a href="/table/" id="play-game" hidden>进入词局</a><a href="../../../ghost-deposition--cc15d0bdd0--p09/evidence/v3/desktop-match.json">体验或演示</a><a href="../../../ghost-deposition--cc15d0bdd0--p09/README.md">说明与源码</a><a href="../../../ghost-deposition--cc15d0bdd0--p09/../_lab/batches/20261202-cc15d0bdd0/reviews/P09/">独立审查</a></nav>
+</article>
+<article id="P10" data-category="A">
+<header><span>P10 / 视觉与交互</span><span>已通过独立复验</span></header>
+<h2>交错印痕</h2>
+<p class="intro">观看者移动扫线并留下几何线束的套印记录</p>
+<a class="plate" href="../../../crossing-impressions--cc15d0bdd0--p10/evidence/v3/compare-desktop.png"><img loading="lazy" src="../../../crossing-impressions--cc15d0bdd0--p10/evidence/v3/compare-desktop.png" alt="交错印痕的实验结果或实际运行画面"></a><p class="finding">同一扫线上的多个交点可逐个辨认；可用滑杆比较两张旧印样，逐色借墨制作第三张，再导出纯净的合印和单墨版。</p>
+<details><summary>机制与运行命令</summary><p>由线段交点事件置换垂直次序，按相邻线带成形并在跨越点交换印色，记录空间累积</p><pre><code>python -m http.server 8010 --bind 127.0.0.1</code></pre></details>
+<nav aria-label="交错印痕的入口"><a href="../../../crossing-impressions--cc15d0bdd0--p10/index.html">体验或演示</a><a href="../../../crossing-impressions--cc15d0bdd0--p10/README.md">说明与源码</a><a href="../../../crossing-impressions--cc15d0bdd0--p10/../_lab/batches/20261202-cc15d0bdd0/reviews/P10/">独立审查</a></nav>
+</article>
+<article id="P11" data-category="D">
+<header><span>P11 / 创作工具</span><span>已通过独立复验</span></header>
+<h2>交脊实形</h2>
+<p class="intro">建筑制模者把两片非等坡屋面沿交线展成按比例纸样</p>
+<a class="plate" href="../../../hip-trace--cc15d0bdd0--p11/evidence/plate.png"><img loading="lazy" src="../../../hip-trace--cc15d0bdd0--p11/evidence/plate.png" alt="交脊实形的实验结果或实际运行画面"></a><p class="finding">两张 1∶25 展开纸样的交脊边均量得 131.522396 mm。窄片靠单线、双线对接；另有垂直脊线测量的可裁折角样板。</p>
+<details><summary>机制与运行命令</summary><p>求两个高度场交线、裁切屋面边界，再分别等距变换到各自纸面，重合边可复量</p><pre><code>python3 -B hiptrace.py examples/pavilion.json my-pavilion</code></pre></details>
+<nav aria-label="交脊实形的入口"><a href="../../../hip-trace--cc15d0bdd0--p11/examples/pattern/face-A.svg">体验或演示</a><a href="../../../hip-trace--cc15d0bdd0--p11/examples/pattern/face-B.svg">另一片屋面</a><a href="../../../hip-trace--cc15d0bdd0--p11/examples/pattern/angle-gauge.svg">折角样板</a><a href="../../../hip-trace--cc15d0bdd0--p11/README.md">说明与源码</a><a href="../../../hip-trace--cc15d0bdd0--p11/../_lab/batches/20261202-cc15d0bdd0/reviews/P11/">独立审查</a></nav>
+</article>
+<article id="P12" data-category="D">
+<header><span>P12 / 创作工具</span><span>已通过独立复验</span></header>
+<h2>非八度键盘铸谱</h2>
+<p class="intro">微分音作曲者设计不等分或非八度键盘并交付调律消息</p>
+<audio controls preload="none" src="../../../keymap-foundry--cc15d0bdd0--p12/demo/stride2/stair.wav" aria-label="试听非八度键盘铸谱"></audio><p class="finding">含跳键的非八度键盘可导出 MIDI 调律消息；两种布局演奏同一首《折梯》，独立读回音高并与 WAV 逐音核对。</p>
+<details><summary>机制与运行命令</summary><p>把带跳键的键盘周期映到任意音阶周期，用绝对音高14位小数编码并反解量化误差</p><pre><code>python3 -B foundry.py build examples/lantern.scl examples/lantern.kbm result --chunk 8</code></pre></details>
+<nav aria-label="非八度键盘铸谱的入口"><a href="../../../keymap-foundry--cc15d0bdd0--p12/demo/stride2/stair.wav">体验或演示</a><a href="../../../keymap-foundry--cc15d0bdd0--p12/demo/stride3/stair.wav">《折梯》步幅 3 试听</a><a href="../../../keymap-foundry--cc15d0bdd0--p12/evidence/stair.csv">两版逐音核对</a><a href="../../../keymap-foundry--cc15d0bdd0--p12/README.md">说明与源码</a><a href="../../../keymap-foundry--cc15d0bdd0--p12/../_lab/batches/20261202-cc15d0bdd0/reviews/P12/">独立审查</a></nav>
+</article>
+<article id="P13" data-category="G">
+<header><span>P13 / 基础系统</span><span>已通过独立复验</span></header>
+<h2>状态回廊</h2>
+<p class="intro">状态机作者逐事件比较嵌套模式恢复后的实际叶状态</p>
+<p class="finding">从同一事件字母表找到区分浅、深历史策略的最短四步输入，左右轨迹分别落在 draft、proof，均可独立重放。</p>
+<details><summary>机制与运行命令</summary><p>记录历史伪状态在复合状态离开时的直接子状态或叶配置，重放返回与首次缺省转移</p><pre><code>python3 run.py run examples/editor.scxml examples/deep.json</code></pre></details>
+<nav aria-label="状态回廊的入口"><a href="../../../history-chamber--cc15d0bdd0--p13/evidence/witness.txt">体验或演示</a><a href="../../../history-chamber--cc15d0bdd0--p13/README.md">说明与源码</a><a href="../../../history-chamber--cc15d0bdd0--p13/../_lab/batches/20261202-cc15d0bdd0/reviews/P13/">独立审查</a></nav>
+</article>
+<article id="P14" data-category="G">
+<header><span>P14 / 基础系统</span><span>已通过独立复验</span></header>
+<h2>首拍时钟</h2>
+<p class="intro">同步数据流语言学习者逐拍排查初始化和寄存语义</p>
+<p class="finding">以 why 从某个输出拍号逐步回到实际输入、分支及上一拍样本，能解释“当前值为什么还是空的”。表格与记录可按声明复演。</p>
+<details><summary>机制与运行命令</summary><p>实现有明确定义的Lustre子集，首拍箭头与pre分时求值，并分离即时依赖和迟一拍反馈</p><pre><code>python3 clock.py why examples/chain.lus --inputs examples/chain.json --stream y --at 1</code></pre></details>
+<nav aria-label="首拍时钟的入口"><a href="../../../initial-clock--cc15d0bdd0--p14/evidence/v3-demo.txt">体验或演示</a><a href="../../../initial-clock--cc15d0bdd0--p14/README.md">说明与源码</a><a href="../../../initial-clock--cc15d0bdd0--p14/../_lab/batches/20261202-cc15d0bdd0/reviews/P14/">独立审查</a></nav>
+</article>
+<article id="P15" data-category="G">
+<header><span>P15 / 基础系统</span><span>已通过独立复验</span></header>
+<h2>单位根拆账</h2>
+<p class="intro">代数学生从整数多项式读出单位根阶数与重数</p>
+<p class="finding">单位根的阶数、重数和余因子一起出证。核验器既能识别藏在余因子里的遗漏，也能拒绝少保留零根的证书；另有 9,216 阶基准。</p>
+<details><summary>机制与运行命令</summary><p>用 x^n−1 的整除递推构造圆分因子、反复整除原式并核验乘积与余因子；限定搜索范围</p><pre><code>python3 -B unity.py examples/mixed.json | python3 -B verify.py --explain examples/mixed.json -</code></pre></details>
+<nav aria-label="单位根拆账的入口"><a href="../../../unity-factors--cc15d0bdd0--p15/examples/mixed.certificate.json">体验或演示</a><a href="../../../unity-factors--cc15d0bdd0--p15/README.md">说明与源码</a><a href="../../../unity-factors--cc15d0bdd0--p15/../_lab/batches/20261202-cc15d0bdd0/reviews/P15/">独立审查</a></nav>
+</article>
+<article id="P16" data-category="D">
+<header><span>P16 / 创作工具</span><span>已通过独立复验</span></header>
+<h2>刷痕声谱</h2>
+<p class="intro">打击乐创作者编写鼓刷的往复、停顿和压力并听取材质差异</p>
+<a class="plate" href="../../../brush-contact--cc15d0bdd0--p16/evidence/tide-table.png"><img loading="lazy" src="../../../brush-contact--cc15d0bdd0--p16/evidence/tide-table.png" alt="刷痕声谱的实验结果或实际运行画面"></a><audio controls preload="none" src="../../../brush-contact--cc15d0bdd0--p16/demo/performance.wav" aria-label="试听刷痕声谱"></audio><p class="finding">原创双手鼓刷《潮汐表》长 13.333 秒；短句《探水》可在同增益下比较扫向、压力和材质，连 8 ms 触点也能从图上定位。</p>
+<details><summary>机制与运行命令</summary><p>用有向轨迹速度驱动摩擦激励、压力控制接触频谱，抬刷切断接触，保留回程的变化</p><pre><code>python brush.py demo --out brush-performance</code></pre></details>
+<nav aria-label="刷痕声谱的入口"><a href="../../../brush-contact--cc15d0bdd0--p16/demo/performance.wav">体验或演示</a><a href="../../../brush-contact--cc15d0bdd0--p16/listening/pairs.wav">《探水》同增益试听</a><a href="../../../brush-contact--cc15d0bdd0--p16/listening/key.csv">对照答案</a><a href="../../../brush-contact--cc15d0bdd0--p16/README.md">说明与源码</a><a href="../../../brush-contact--cc15d0bdd0--p16/../_lab/batches/20261202-cc15d0bdd0/reviews/P16/">独立审查</a></nav>
+</article></section>
+<footer><a href="https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md">全库作品索引</a></footer>
+</main>
+<script>
+const query=document.getElementById('query');
+const category=document.getElementById('type');
+const output=document.getElementById('found');
+const articles=Array.from(document.querySelectorAll('article'));
+const records=articles.map(article=>[article, article.textContent.toLocaleLowerCase()]);
+function filter(){
+  const terms=query.value.trim().toLocaleLowerCase().split(/\s+/);
+  let visible=0;
+  for(const [article,words] of records){
+    const match=(!category.value||article.dataset.category===category.value)&&terms.every(term=>words.includes(term));
+    article.hidden=!match;
+    if(match)visible++;
+  }
+  output.textContent=visible?visible+' 项作品':'没有匹配的作品';
+}
+query.addEventListener('input',filter);
+category.addEventListener('change',filter);
+const gameLink=document.getElementById('play-game');
+if(gameLink && /^https?:$/.test(location.protocol)){
+  fetch('/exhibit-runtime.json').then(response=>response.ok?response.json():null)
+    .then(info=>{if(info && info.game==='/table/')gameLink.hidden=false;}).catch(()=>{});
+}
+</script>
+</html>

@@ -1,5 +1,7 @@
 # 顺序留下多少分？
 
+**交付 V3** · [已审源码 df826475](https://github.com/juglanshutao-sudo/codex-random/tree/df8264754a14d818ad4d17712ed814972b225e06/crossover-ledger--cc15d0bdd0--p01) · [p06 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P01/p06-final.md) · [p07 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P01/p07-final.md) · [p08 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P01/p08-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 **模拟输入设备实验 · AB/BA 两期交叉设计**　｜　P01 研究负责人，批次 20261202-cc15d0bdd0
 
 假设新设备 B 在初用时比 A 多得 2 分。每人都试两台设备，其中一半先试 A。若用过 B 学到的技巧比用过 A 多迁移 4 分，两期配对结果的期望就会降到 0。此时增加人数会让结果更集中地落在零附近。只取第一期仍能估计初用优势，但会失去参与者给自己作对照带来的精度。

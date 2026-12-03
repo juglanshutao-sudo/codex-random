@@ -14,8 +14,14 @@
   "exploration": false,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P10/",
   "run": "python -m http.server 8010 --bind 127.0.0.1",
-  "demo": "index.html"
+  "demo": "index.html",
+  "reviewed_commit": "fc6c51c964de7c19dc82d13daf8f32349590101c",
+  "reviewers": [
+    "p05"
+  ],
+  "result": "同一扫线上的多个交点可逐个辨认；可用滑杆比较两张旧印样，逐色借墨制作第三张，再导出纯净的合印和单墨版。",
+  "preview_asset": "evidence/v3/compare-desktop.png"
 }

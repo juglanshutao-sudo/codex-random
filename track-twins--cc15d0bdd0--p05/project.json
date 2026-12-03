@@ -14,8 +14,13 @@
   "exploration": false,
   "demand_driven": true,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P05/",
   "run": "python track_twins.py fixtures/edge705-excerpt.kml new-output",
-  "demo": "evidence/edge705/audit.json"
+  "demo": "evidence/edge705/audit.json",
+  "reviewed_commit": "d5bd66fde8cf65cb06e49bcd783440cbc2ced124",
+  "reviewers": [
+    "p01"
+  ],
+  "result": "将 Garmin 带时轨迹按原槽位转为 GPX。缺坐标时保留后续点的真实时间；50,000 点样本用独立 XML 解析器逐点核实。"
 }

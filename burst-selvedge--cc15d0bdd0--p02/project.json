@@ -14,8 +14,15 @@
   "exploration": true,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P02/",
   "run": "python burst.py scan --out /tmp/burst-selvedge-demo",
-  "demo": "evidence/risk.png"
+  "demo": "evidence/risk.png",
+  "reviewed_commit": "65143f9807ede9dff2e5750a1cbeb667a192b7dc",
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "result": "同样六位连续翻转，错误交付从 93/251 增至 176/251；两种深度下已交付帧的条件错误率均为 100%。可以逐位追踪拒收如何变为误纠。"
 }

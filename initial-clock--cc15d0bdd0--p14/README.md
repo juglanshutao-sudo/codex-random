@@ -1,5 +1,7 @@
 # 首拍时钟 · Initial Clock
 
+**交付 V3** · [已审源码 54b98c66](https://github.com/juglanshutao-sudo/codex-random/tree/54b98c66e088f80f2ee7daefad7420a43662ccf1/initial-clock--cc15d0bdd0--p14) · [p11 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P14/p11-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 遮住读数窗两拍，再打开。你会看见上一次**开窗**时的读数，还是上一**拍**的读数？首拍时钟是一个可编辑、可逐拍验证的 Lustre 微型解释器。它为同步数据流语言学习者显示输入、输出、局部量，以及每个 `pre` 表达式在本拍读出和写入的值。
 
 负责人为本批 P14 项目负责人，批次 `20261202-cc15d0bdd0`，类型 G（语言系统）。运行环境为 Python 3.8 或更新版本，使用标准库。从本目录开始。

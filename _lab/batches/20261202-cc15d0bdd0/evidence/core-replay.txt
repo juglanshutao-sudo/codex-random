@@ -1,0 +1,58 @@
+Command: python3 -B verify.py --run
+Linux, Python 3.12.14. Files copied to new temporary directories for execution.
+Selected output from the completed aggregate run:
+
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 11 tests in 0.214s
+P01 crossover-ledger--cc15d0bdd0--p01 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 6 tests in 0.284s
+P02 burst-selvedge--cc15d0bdd0--p02 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 7 tests in 0.572s
+P03 counter-current--cc15d0bdd0--p03 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 10 tests in 2.659s
+P04 overlap-degrees--cc15d0bdd0--p04 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 8 tests in 0.414s
+P05 track-twins--cc15d0bdd0--p05 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 13 tests in 0.178s
+P06 degree-slice--cc15d0bdd0--p06 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 15 tests in 0.011s
+P07 disorder-seats--cc15d0bdd0--p07 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+Ran 13 tests in 0.807s
+P08 epoch-pair--cc15d0bdd0--p08 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check.py
+Ran 9 tests in 0.012s
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B play.py --demo
+P09 ghost-deposition--cc15d0bdd0--p09 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/v0.py
+ + node tests/core.cjs
+PASS simultaneous, disjoint, endpoint, parallel, duplicate, deterministic seed, independent inversion oracle across 100 families / 2322 slabs, file validation, print plates.
+P10 crossing-impressions--cc15d0bdd0--p10 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+PASS: both envelopes, exported outlines, marks, scale bar, idempotent rerun and eight rejected cases.
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify_assembly.py
+PASS: retained single/double ticks, signed assembly side, physical gauge cut matched to two independent section rays.
+P11 hip-trace--cc15d0bdd0--p11 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 10 tests in 0.581s
+P12 keymap-foundry--cc15d0bdd0--p12 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+Ran 15 tests in 0.008s
+P13 history-chamber--cc15d0bdd0--p13 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 18 tests in 0.568s
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B experiment.py
+P14 initial-clock--cc15d0bdd0--p14 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -v
+Ran 13 tests in 0.330s
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B evidence/oracle.py
+P15 unity-factors--cc15d0bdd0--p15 checked
+ + /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check.py
+P16 brush-contact--cc15d0bdd0--p16 checked
+16 project(s) checked.

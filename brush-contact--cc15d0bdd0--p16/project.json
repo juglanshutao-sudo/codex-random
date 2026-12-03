@@ -14,8 +14,24 @@
   "exploration": false,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P16/",
   "run": "python brush.py demo --out brush-performance",
-  "demo": "demo/performance.wav"
+  "demo": "demo/performance.wav",
+  "reviewed_commit": "da3cba28bd1df39b6ceb5c242d3016c9e3eea53b",
+  "reviewers": [
+    "p13"
+  ],
+  "result": "原创双手鼓刷《潮汐表》长 13.333 秒；短句《探水》可在同增益下比较扫向、压力和材质，连 8 ms 触点也能从图上定位。",
+  "preview_asset": "evidence/tide-table.png",
+  "supplementary_demos": [
+    [
+      "《探水》同增益试听",
+      "listening/pairs.wav"
+    ],
+    [
+      "对照答案",
+      "listening/key.csv"
+    ]
+  ]
 }

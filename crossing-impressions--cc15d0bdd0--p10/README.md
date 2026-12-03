@@ -1,5 +1,7 @@
 # 交错印痕 · Crossing Impressions
 
+**交付 V3** · [已审源码 fc6c51c9](https://github.com/juglanshutao-sudo/codex-random/tree/fc6c51c964de7c19dc82d13daf8f32349590101c/crossing-impressions--cc15d0bdd0--p10) · [p05 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P10/p05-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 用一条竖直扫线在静止的线束上作版画。扫线左边累积已经过的色带，右边保留待印线稿。两根线换位时，相邻区域的上边线改变，所携的墨色和网纹随之交接。把不同位置或配色拉成印样，可以并排看同一构图的变化。留好两张后，打开校版台，沿纸面滑动分界线，对准两张旧版的同一条色带。
 
 **负责人**　P10 / `/root/p10`，批次 20261202-cc15d0bdd0，A 类表达作品，create_batch。

@@ -14,8 +14,13 @@
   "exploration": false,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P13/",
   "run": "python3 run.py run examples/editor.scxml examples/deep.json",
-  "demo": "evidence/deep.trace.json"
+  "demo": "evidence/witness.txt",
+  "reviewed_commit": "75b54995e6977f0b53c66aaddf7a9086309f1405",
+  "reviewers": [
+    "p07"
+  ],
+  "result": "从同一事件字母表找到区分浅、深历史策略的最短四步输入，左右轨迹分别落在 draft、proof，均可独立重放。"
 }

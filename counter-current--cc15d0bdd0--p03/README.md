@@ -1,5 +1,7 @@
 # 重项逆流 · Counter Current
 
+**交付 V3** · [已审源码 047f208f](https://github.com/juglanshutao-sudo/codex-random/tree/047f208f7512a6f8e12353e60b09d14645e847db/counter-current--cc15d0bdd0--p03) · [p06 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P03/p06-final.md) · [p07 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P03/p07-final.md) · [p08 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P03/p08-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 同一批 2,000 条事件，先送入热门键，SpaceSaving 的八个槽只留下四个真重项中的一个，另报七个假阳性。把整条流倒放，四个真重项都出现，另报三个假阳性。这个命令行实验保留排列、精确频数和每个键的摘要区间，让读者找出误差发生在哪里。
 
 ![左图展示相同多重集在两个相反块顺序上的误报，右图展示小样本全部排列的漏报分布](evidence/order-effects.png)

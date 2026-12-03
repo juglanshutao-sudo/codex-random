@@ -1,5 +1,7 @@
 # 星历成对 · Epoch Pair
 
+**交付 V3** · [已审源码 099454ae](https://github.com/juglanshutao-sudo/codex-random/tree/099454aef3f5a5ca50f12a9855ab42f2641124e4/epoch-pair--cc15d0bdd0--p08) · [p03 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P08/p03-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 一个离线 TLE 档案筛选器。给出一份或多份历史元素集和带时区的截止时刻，导出每个对象截至该时刻的最新合格两行，同时给出可回查的文件、物理行号、候选历元与取舍理由。负责人为 P08（非 Dot 独立负责人）。Python 3.9+，仅标准库。
 
 ## 从本目录运行

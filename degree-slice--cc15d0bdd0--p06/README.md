@@ -1,5 +1,7 @@
 # 积温切片 · Degree Slice
 
+**交付 V3** · [已审源码 72810e40](https://github.com/juglanshutao-sudo/codex-random/tree/72810e4044a50039653f04632ba339272e59a091/degree-slice--cc15d0bdd0--p06) · [p01 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P06/p01-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 农事气象资料整理者可以用一张逐日账表回答两个问题：从日高低温估出来的热量有多少，有小时测温可对照的日子里又偏了多少。示例使用美国内布拉斯加州 Lincoln 8 ENE 气象站的真实春季记录。2024 年 5 月 2 日，10–20 °C 水平截断下，单正弦给出 3.640 °C·d，小时积分为 2.553 °C·d。同一组阈值，次日估计与小时积分之差变为 −0.937 °C·d。
 
 负责人为 P06 独立作者。批次 20261202-cc15d0bdd0，C 类，Python 3.10+ 标准库。已完成 V0 风险实验、V1 双输入流程、V2 输出修复及 V3 五分钟实测对照。

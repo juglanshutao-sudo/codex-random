@@ -1,5 +1,7 @@
 # Ghost Deposition · 词尾质询
 
+**交付 V3** · [已审源码 ce7fba87](https://github.com/juglanshutao-sudo/codex-random/tree/ce7fba87ea1e39b12755e9655beef7d60109a73b/ghost-deposition--cc15d0bdd0--p09) · [p04 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P09/p04-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 两人共用一段英文字母。出字时你可以私下封存打算拼出的单词，也可以空着。对手必须决定是接着拼，还是要求公开你刚才留下的证词。比如同样面对 **GH**，前一手若封存了 **GHOST**，质询者受罚；若没有封存，出字者受罚。玩到有人集齐五个罚字 **G H O S T** 为止。
 
 批次 `20261202-cc15d0bdd0`，P09，类别 B，负责人 `/root/p09`。网页版和终端版使用同一套 Python 规则。英文界面配英文字库。仅需 Python 3.9 或更高版本，无第三方运行依赖。

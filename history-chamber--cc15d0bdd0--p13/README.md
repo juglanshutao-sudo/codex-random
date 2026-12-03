@@ -1,5 +1,7 @@
 # 状态回廊 · History Chamber
 
+**交付 V3** · [已审源码 75b54995](https://github.com/juglanshutao-sudo/codex-random/tree/75b54995e6977f0b53c66aaddf7a9086309f1405/history-chamber--cc15d0bdd0--p13) · [p07 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P13/p07-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 同一位校对员在校样页合上工作台。再打开时，产品承诺的是“回到上次栏目”，还是“回到上次那一页”？这个单分支 SCXML 解释器让状态机作者重放输入，查看暂停时保存的状态、恢复时选择的目标和每个动作的顺序。
 
 负责人为 P13 独立智能体，批次 20261202-cc15d0bdd0。主要难点在复合状态的外部转移、历史首次访问和多次退出覆盖记忆。验收要求是同一暂停前缀具有逐项相同的记录，返回后两种历史呈现预期的不同叶状态，独立手算的动作顺序也能对上。

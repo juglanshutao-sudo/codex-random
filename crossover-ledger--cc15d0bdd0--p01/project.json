@@ -14,8 +14,15 @@
   "exploration": true,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P01/",
   "run": "python -B crossover.py analyze results/example.csv",
-  "demo": "results/comparison.png"
+  "demo": "results/comparison.png",
+  "reviewed_commit": "df8264754a14d818ad4d17712ed814972b225e06",
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "result": "在 48+48 人的加性模型里，两种估计器的理论均方误差在携带效应差 |δ|≈1.354 处分界。近交点的有限模拟无法分辨，改变逐期误差相关也会翻转排序。"
 }

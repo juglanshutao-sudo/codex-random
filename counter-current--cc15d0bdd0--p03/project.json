@@ -14,8 +14,15 @@
   "exploration": true,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P03/",
   "run": "python counter_current.py replay evidence/tiny-replay.json",
-  "demo": "evidence/order-effects.png"
+  "demo": "evidence/order-effects.png",
+  "reviewed_commit": "047f208f7512a6f8e12353e60b09d14645e847db",
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "result": "同一组 2,000 个键事件先后到达可把重项召回从 1/4 改为 4/4。另在 12,600 个小排列中，1,080 个会仅因改名改变误报或漏报数。"
 }

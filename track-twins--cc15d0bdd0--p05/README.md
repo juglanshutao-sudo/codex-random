@@ -1,5 +1,7 @@
 # 同行时标 · Track Twins
 
+**交付 V3** · [已审源码 d5bd66fd](https://github.com/juglanshutao-sudo/codex-random/tree/d5bd66fde8cf65cb06e49bcd783440cbc2ced124/track-twins--cc15d0bdd0--p05) · [p01 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P05/p01-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 把 Google Earth 的带时刻 KML 轨迹交给 GPX 阅读器，同时留下能追溯到 XML 原文行号的逐点审计。适合整理旧骑行、徒步记录时查清哪些点被保留，以及为什么在某处断开。
 
 ## 跑一次

@@ -14,8 +14,23 @@
   "exploration": false,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P12/",
   "run": "python3 -B foundry.py build examples/lantern.scl examples/lantern.kbm result --chunk 8",
-  "demo": "demo/lantern.wav"
+  "demo": "demo/stride2/stair.wav",
+  "reviewed_commit": "1e440c93fde6c6d08225d2419e0ca2f3e43f975a",
+  "reviewers": [
+    "p06"
+  ],
+  "result": "含跳键的非八度键盘可导出 MIDI 调律消息；两种布局演奏同一首《折梯》，独立读回音高并与 WAV 逐音核对。",
+  "supplementary_demos": [
+    [
+      "《折梯》步幅 3 试听",
+      "demo/stride3/stair.wav"
+    ],
+    [
+      "两版逐音核对",
+      "evidence/stair.csv"
+    ]
+  ]
 }

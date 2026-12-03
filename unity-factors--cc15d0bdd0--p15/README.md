@@ -1,5 +1,7 @@
 # 单位根拆账 · Unity Factors
 
+**交付 V3** · [已审源码 53b854f2](https://github.com/juglanshutao-sudo/codex-random/tree/53b854f2216aefcc365b67a521fc51fdf00a32b1/unity-factors--cc15d0bdd0--p15) · [p12 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P15/p12-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 给定一个非零整数多项式和闭区间 `[L,H]`，找出区间中所有单位根的**精确阶与重数**，留下完整的整数余因子。比如六阶原始单位根共有两个。如果各自出现两次，按重数计就有四个。负责人为本批次 P15 独立作者，项目类型 G。
 
 ## 从样例开始

@@ -14,8 +14,15 @@
   "exploration": true,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P04/",
   "run": "python -B welch_lab.py --out spectrum",
-  "demo": "evidence/default/coverage.png"
+  "demo": "evidence/default/coverage.png",
+  "reviewed_commit": "6aed170a302c4dbae5ac6b49f163727bd6e82b20",
+  "reviewers": [
+    "p01",
+    "p02",
+    "p03"
+  ],
+  "result": "同一批 4,096 条白噪声中，19 Hz 逐点覆盖从 85.57% 提到 95.51%。有色噪声直流处另以加权卡方计算双尾误差和窗平滑偏差。"
 }

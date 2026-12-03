@@ -14,8 +14,13 @@
   "exploration": false,
   "demand_driven": false,
   "version": "V3",
-  "status": "V3 已实现，待独立终验",
+  "status": "已通过独立复验",
   "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P15/",
   "run": "python3 -B unity.py examples/mixed.json | python3 -B verify.py --explain examples/mixed.json -",
-  "demo": "examples/mixed.certificate.json"
+  "demo": "examples/mixed.certificate.json",
+  "reviewed_commit": "53b854f2216aefcc365b67a521fc51fdf00a32b1",
+  "reviewers": [
+    "p12"
+  ],
+  "result": "单位根的阶数、重数和余因子一起出证。核验器既能识别藏在余因子里的遗漏，也能拒绝少保留零根的证书；另有 9,216 阶基准。"
 }

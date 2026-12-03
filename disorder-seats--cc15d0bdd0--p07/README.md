@@ -1,5 +1,7 @@
 # 晶位合账 · Disorder Seats
 
+**交付 V3** · [已审源码 765b852b](https://github.com/juglanshutao-sudo/codex-random/tree/765b852b1e8ca09d63a43cc06686f57c2817554c/disorder-seats--cc15d0bdd0--p07) · [p02 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P07/p02-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 把小分子晶体 CIF 的无序构型声明变成逐组审查单。每个 assembly 单独核算，每个可确定的 group 只贡献一个占据率。整理者可以从结果中的原子标签和行号回到精修记录，或者通过独立关系文件补充已知组分。
 
 负责人为 P07（`/root/p07`），批次 20261202-cc15d0bdd0，类别 C。使用 Python 3.9+ 标准库，在本目录运行。

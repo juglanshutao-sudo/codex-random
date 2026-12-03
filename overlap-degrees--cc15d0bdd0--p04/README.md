@@ -1,5 +1,7 @@
 # 叠窗自由度 · Overlap Degrees
 
+**交付 V3** · [已审源码 6aed170a](https://github.com/juglanshutao-sudo/codex-random/tree/6aed170a302c4dbae5ac6b49f163727bd6e82b20/overlap-degrees--cc15d0bdd0--p04) · [p01 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P04/p01-final.md) · [p02 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P04/p02-final.md) · [p03 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P04/p03-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 同一段白噪声分出 29 个重叠片段，能得到多少独立信息？在预定的 19 Hz 频点，按 29 个独立片段计算的 95% 区间覆盖了 4,096 条记录中的 3,505 条。按窗的重叠修正自由度后，区间覆盖 3,912 条，平均宽度从 0.01214 提高到 0.01770 V²/Hz。
 
 ![三幅实测覆盖率图，比较矩形窗、Hann 窗与有色噪声的两种真值](evidence/default/coverage.png)

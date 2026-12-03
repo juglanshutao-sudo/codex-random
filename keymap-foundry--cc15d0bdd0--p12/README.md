@@ -1,5 +1,7 @@
 # 非八度键盘铸谱 · Keymap Foundry
 
+**交付 V3** · [已审源码 1e440c93](https://github.com/juglanshutao-sudo/codex-random/tree/1e440c93fde6c6d08225d2419e0ca2f3e43f975a/keymap-foundry--cc15d0bdd0--p12) · [p06 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P12/p06-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 给微分音作曲者的离线调律工具。将一个 Scala 音阶和一张键盘映射编译成可发送给合成器的 MIDI Tuning Standard 单音调律文件，用 128 键对照表查出每个音的实际落点。负责人为批次 P12 独立作者。Python 3.11+，主流程只用标准库。
 
 **先听作品。** [《瓷灯》7.93 秒 WAV](demo/lantern.wav) 从低音 53 开始，升到高音 70，再回到相隔一个三倍频周期的 53 与 60。第 3.25 拍的 61 键落在空槽，留出了第二句前的一次呼吸。声音来自交付的 [SysEx](demo/tuning.syx) 反解出的频率。可改 [乐谱 CSV](examples/lantern.csv) 的拍点、键号、时值、力度，叠行即为和音。

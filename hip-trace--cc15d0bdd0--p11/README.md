@@ -1,5 +1,7 @@
 # 交脊实形 · Hip Trace
 
+**交付 V3** · [已审源码 0637240a](https://github.com/juglanshutao-sudo/codex-random/tree/0637240ab8e7f94cacbf23c176b5872c2d72caa3/hip-trace--cc15d0bdd0--p11) · [p05 复验](../_lab/batches/20261202-cc15d0bdd0/reviews/P11/p05-final.md) · [批次展册](../_lab/batches/20261202-cc15d0bdd0/README.md)
+
 把共用一个凸形底图的两片斜屋面展开成纸模型。输入原型毫米坐标与两组坡度，得到每面一张按比例绘制的 A4 裁片、一张折角样板，以及空间端点和所有顶点的可复量坐标。项目负责人为本批 P11 / p11。用途为造型制模，承载与结构验算超出适用范围。
 
 ![五边形屋亭的两张 A4 裁片](evidence/plate.png)
