@@ -52,3 +52,26 @@ if __name__ == "__main__":
         file.write_text(json.dumps(certificate), encoding="utf-8")
         show("调换商图的两个端点后，第一处边差异", invoke("verify", GRAPH, file, expected=1))
     print(invoke("decompose", "examples/bad-duplicate.json", expected=2))
+
+    report = invoke("impact", "examples/square.json", "examples/path4.json")
+    print("\n方环拆除边 0–3 后")
+    for row in report["lost"]:
+        w = row["in_other_graph"]
+        print(f"失去 {row['members']}：外点 {w['splitter']} 连 {w['adjacent']}，跳过 {w['nonadjacent']}。")
+    for row in report["changed"]:
+        print(f"保留 {row['members']}，商图由 {row['before']['kind']} 变为 {row['after']['kind']}。")
+    with TemporaryDirectory(prefix="p15-3a62-replay-") as tmp:
+        f = Path(tmp) / "impact.json"
+        f.write_text(json.dumps(report), encoding="utf-8")
+        revised = invoke("apply", "examples/square.json", f)
+        restored = invoke("apply", "examples/path4.json", f, "--reverse")
+        print(f"已校验报告并双向重放：正向 {len(revised['edges'])} 条边，逆向 {len(restored['edges'])} 条边。")
+        labels = [f"λ{i}" for i in range(17)]
+        p17 = {"vertices":labels,"edges":[[labels[i],labels[i+1]] for i in range(16)]}
+        gfile = Path(tmp) / "p17.json"
+        tfile = Path(tmp) / "p17.tree.json"
+        gfile.write_text(json.dumps(p17), encoding="utf-8")
+        tree = invoke("decompose", gfile)
+        tfile.write_text(json.dumps(tree), encoding="utf-8")
+        check = invoke("verify", gfile, tfile)
+        print(f"P17 的根为 {tree['root']['kind']}，重开证书核对了 {check['pairs_checked']} 对顶点。")

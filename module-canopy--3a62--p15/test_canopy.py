@@ -44,6 +44,7 @@ def exhaustive_row(n, code):
     data = graph_data(n, [p for i, p in enumerate(pairs) if code & (1 << i)])
     graph = Graph(data)
     cert = graph.decompose()
+    assert cert == graph.decompose("exact"), (n, code, "solver disagreement")
     modules, strong = family(data)
     assert set(structural_types(cert["root"])) == strong, (n, code, "strong")
     assert expand(cert) == data, (n, code, "expand")
@@ -151,7 +152,7 @@ class CanopyTests(unittest.TestCase):
 
     def test_bad_input_and_empty(self):
         for data in [example("bad-duplicate"), {"vertices": ["a"], "edges": [["a", "a"]]},
-                     {"vertices": ["a"], "edges": [["a", "z"]]}, graph_data(17, []),
+                     {"vertices": ["a"], "edges": [["a", "z"]]}, graph_data(129, []),
                      {"vertices": [False], "edges": []}, {"vertices": ["a", "a"], "edges": []}]:
             with self.assertRaises(InputError):
                 Graph(data)
