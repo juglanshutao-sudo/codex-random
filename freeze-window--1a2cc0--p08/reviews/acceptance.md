@@ -12,4 +12,4 @@
 
 结果描述该站的历史覆盖与观测，缺温形成上下界，无法给出某一未来年份结果。
 
-[运行说明](../README.md) · [体验或输出](../examples/madison-comparison/comparison.html) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../examples/madison-comparison/comparison.html) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

@@ -12,4 +12,4 @@
 
 有限域、稀疏项数、指数范围与观测条件须满足文档假设；留出不符保留独立诊断。
 
-[运行说明](../README.md) · [体验或输出](../evidence/v1/reading.txt) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/v1/reading.txt) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

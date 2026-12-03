@@ -14,4 +14,4 @@
 
 合成现金流和设定的冲击族。一阶上界与两条见证曲线的全价重估各有其范围。
 
-[运行说明](../README.md) · [体验或输出](../evidence/curve-shifts.png) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/curve-shifts.png) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

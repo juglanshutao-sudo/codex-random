@@ -14,4 +14,4 @@
 
 有限长度三符号、已知信道与噪声方差。固定矩阵结论受擦除阈值与数值条件约束。
 
-[运行说明](../README.md) · [体验或输出](../evidence/v3/noise-frontier.png) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/v3/noise-frontier.png) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

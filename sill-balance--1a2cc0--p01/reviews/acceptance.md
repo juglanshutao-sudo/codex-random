@@ -14,4 +14,4 @@
 
 一维反射边界浅水模型；新弱波解析对照限双湿区且在壁面反射抵达前。
 
-[运行说明](../README.md) · [体验或输出](../evidence/comparison.png) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/comparison.png) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

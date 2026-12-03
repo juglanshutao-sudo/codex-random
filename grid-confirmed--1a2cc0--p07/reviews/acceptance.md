@@ -12,4 +12,4 @@
 
 官方格式和规则可核对；教学通联是合成样例，实物卡及奖项资格由持有人和受理方确认。
 
-[运行说明](../README.md) · [体验或输出](../evidence/reconciled/grids.csv) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/reconciled/grids.csv) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

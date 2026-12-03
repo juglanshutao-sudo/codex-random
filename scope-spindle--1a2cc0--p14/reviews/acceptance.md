@@ -12,4 +12,4 @@
 
 适用本项目文档中的受限宏语言及解释器资源上限。
 
-[运行说明](../README.md) · [体验或输出](../evidence/v3-routes.txt) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/v3-routes.txt) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

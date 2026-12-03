@@ -12,4 +12,4 @@
 
 支持文档列明的 ChordPro 子集；打印尺寸与对齐在实际生成的 PDF 上核验。
 
-[运行说明](../README.md) · [体验或输出](../demo/rehearsal/rehearsal.html) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../demo/rehearsal/rehearsal.html) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

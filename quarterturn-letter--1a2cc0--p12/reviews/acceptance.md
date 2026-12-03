@@ -12,4 +12,4 @@
 
 已按页尺寸和实际 PDF 墨迹复核；没有进行实体裁切。
 
-[运行说明](../README.md) · [体验或输出](../index.html) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../index.html) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

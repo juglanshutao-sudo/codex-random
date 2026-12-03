@@ -12,4 +12,4 @@
 
 数字模型、有限深度状态搜索与 Icarus RTL 验证；没有 FPGA/芯片或模拟亚稳态测量。
 
-[运行说明](../README.md) · [体验或输出](../evidence/harbor.txt) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/harbor.txt) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

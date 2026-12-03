@@ -12,4 +12,4 @@
 
 估计依赖所选支点规则与数据覆盖，未支撑日期保留空值。
 
-[运行说明](../README.md) · [体验或输出](../examples/water-year-2002/hydrograph.svg) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../examples/water-year-2002/hydrograph.svg) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

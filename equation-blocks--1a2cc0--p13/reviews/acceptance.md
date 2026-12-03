@@ -12,4 +12,4 @@
 
 结构秩取决于所选非零/存储模式；不等同于数值秩。
 
-[运行说明](../README.md) · [体验或输出](../evidence/demo.txt) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/demo.txt) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

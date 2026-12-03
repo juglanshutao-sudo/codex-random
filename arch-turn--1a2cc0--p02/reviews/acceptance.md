@@ -14,4 +14,4 @@
 
 对称单自由度静态双杆模型，不含非对称屈曲、材料屈服与动力跃迁。
 
-[运行说明](../README.md) · [体验或输出](../evidence/matrix/rise-0.075/equilibrium.png) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../evidence/matrix/rise-0.075/equilibrium.png) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)

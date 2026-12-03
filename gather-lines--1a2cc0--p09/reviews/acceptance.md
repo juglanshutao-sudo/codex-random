@@ -12,4 +12,4 @@
 
 推演覆盖接下来两手；更长远的局势仍需继续落子。
 
-[运行说明](../README.md) · [体验或输出](../index.html) · [批次交付](../../../_lab/batches/20261202-1a2cc08d37/report.md)
+[运行说明](../README.md) · [体验或输出](../index.html) · [批次交付](../../_lab/batches/20261202-1a2cc08d37/report.md)
