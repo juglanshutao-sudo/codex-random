@@ -3,6 +3,7 @@ const el = id => document.getElementById(id);
 const ink="#173e38", paper="#faf8ef", orange="#bd4829", muted="#9ea99a";
 const results={"south-arrival":"南方抵达北终点","north-arrival":"北方抵达南终点","south-blockade":"南方封锁获胜","north-blockade":"北方封锁获胜","draw-repetition":"三次重复 · 和棋"};
 let score, board, cursor=0, selection=[], mode="local", reviewing=false, busy=false;
+let lesson=null, graded=null, revealed=false;
 const sideName=s=>s==="south"?"南方":"北方";
 const matching=()=>board.routes.filter(r=>selection.every((p,i)=>r.path[i]===p));
 const complete=()=>matching().find(r=>r.path.length===selection.length);
@@ -27,7 +28,7 @@ async function update(s,index,review){
   score=s;cursor=index;reviewing=review;board=next;selection=[];
 }
 async function replyIfNeeded(){
-  if(mode==="cpu"&&board.turn==="north"&&!reviewing&&!board.result){
+  if(!lesson&&mode==="cpu"&&board.turn==="north"&&!reviewing&&!board.result){
     render();
     const data=await request(score,cursor,true);
     const advanced={...score,moves:[...score.moves,data.suggestion]};
@@ -35,14 +36,53 @@ async function replyIfNeeded(){
   }
 }
 async function openLine(id){
+  if(id.startsWith("lesson-")){
+    const response=await fetch("/lessons/"+id.slice(7));
+    if(!response.ok)throw Error("无法打开课程");
+    const data=await response.json();
+    const opening={format:"rebound/1",title:data.title,note:"战术题仅评价此全新开局的第一手。示范按胜方最快、负方尽量拖延选择。",opening:data.opening,moves:[]};
+    await update(opening,0,false);
+    lesson=data;graded=null;revealed=false;mode="local";el("line").value=id;
+    return;
+  }
   const response=await fetch("/examples/"+id+".json");
   if(!response.ok)throw Error("未找到线路");
   const data=await response.json();
   await update(data,0,data.moves.length>0);
-  el("line").value=id;
+  lesson=null;graded=null;el("line").value=id;
   await replyIfNeeded();
 }
 
+function describe(value,depth){
+  const side=lesson.opening.turn;
+  if(value==="D")return sideName(side)+"可守和";
+  const winner=value==="W"?side:(side==="south"?"north":"south");
+  return sideName(winner)+"可强制 "+depth+" 手胜";
+}
+async function studyAnswer(answer,show){
+  const line={...score,moves:answer.line.moves};
+  await update(line,1,true);
+  graded=answer;revealed=show;
+}
+function renderLesson(){
+  el("lesson").hidden=!lesson;
+  el("classBtn").disabled=busy;
+  if(!lesson)return;
+  el("question").textContent=lesson.prompt;
+  const text=el("judgment");text.replaceChildren();
+  if(graded){
+    const heading=document.createElement("strong");
+    heading.textContent=(revealed?"最优示范":graded.best?"答对了":"本次选线")+" · "+describe(graded.outcome,graded.distance);
+    const flips=graded.relays.map(p=>p+" "+lesson.opening.stations[p].split("").join("→")).join("、");
+    const feedback=!graded.in_focus?"题目要求从 A1 落到 A2。":graded.best?"":("最优选线下，"+describe(lesson.outcome,lesson.distance)+"。");
+    text.append(heading,document.createTextNode((flips?"首手翻面 "+flips+"。":"首手没有翻面。")+feedback+(graded.outcome==="D"?"示范给出一条实际三次重复的守和线路。":"逐手查看双方最佳应对，手数包含刚选的第一手。")));
+  }
+  el("answer").disabled=busy||revealed;
+  el("tryAgain").disabled=busy||(!graded&&!selection.length);
+  for(const id of ["studyPrev","studyNext","studyCursor"])el(id).hidden=!graded;
+  el("studyPrev").disabled=busy||!cursor;el("studyNext").disabled=busy||cursor===score.moves.length;
+  el("studyCursor").textContent=cursor+" / "+score.moves.length+" 手";
+}
 const svgNS="http://www.w3.org/2000/svg";
 function svg(parent,tag,attrs,text){
   const node=document.createElementNS(svgNS,tag);
@@ -62,12 +102,23 @@ function track(map,a,b,attrs={}){
   const [x1,y1]=point(a),[x2,y2]=point(b);
   svg(map,"line",{x1,y1,x2,y2,stroke:muted,"stroke-width":2,...attrs});
 }
+function displayedRun(){
+  if(selection.length){
+    const relays=(matching()[0]?.relays||[]).filter(p=>selection.includes(p));
+    return {path:selection,relays};
+  }
+  return ((reviewing||board.result)&&board.last)||{path:[],relays:[]};
+}
+function terminalTag(result){
+  if(result.endsWith("arrival"))return "抵达终点 / ARRIVAL";
+  if(result.endsWith("blockade"))return "封锁终局 / BLOCKADE";
+  return "三次重复 / DRAW";
+}
 function paint(){
   const map=el("map"), n=board.size;
   map.replaceChildren();
   const allowed=writable()?nextStops():new Set();
-  const route=selection.length?selection:(reviewing&&board.last?board.last.path:[]);
-  const relays=selection.length?(matching()[0]?.relays||[]).filter(p=>selection.includes(p)):(reviewing&&board.last?board.last.relays:[]);
+  const {path:route,relays}=displayedRun();
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const p=station(x,y);
     if(x+1<n)track(map,p,station(x+1,y));
@@ -120,16 +171,16 @@ function presentRoute(route,relays){
 }
 function render(){
   const live=writable(), result=board.result, chosen=complete(), matches=matching();
+  renderLesson();
   el("lineName").textContent=typeof score.title==="string"?score.title:"自定线路";
   el("scale").textContent=board.size+" × "+board.size+" / "+score.opening.turn.toUpperCase()+" START";
   el("turnNumber").textContent=String(cursor+(result?0:1)).padStart(2,"0");
-  el("statusTag").textContent=result?"终局 / ARRIVED":reviewing?"棋谱回放 / REPLAY":board.turn==="south"?"北行 ↑ NORTHBOUND":"南行 ↓ SOUTHBOUND";
+  el("statusTag").textContent=result?terminalTag(result):reviewing?"棋谱回放 / REPLAY":board.turn==="south"?"北行 ↑ NORTHBOUND":"南行 ↓ SOUTHBOUND";
   el("turn").textContent=results[result]||(sideName(board.turn)+"发车");
   el("help").textContent=result?(result.endsWith("blockade")?"轮到的一方在最近有牌横排无路可走。":result.startsWith("draw")?"相同牌面、位置与行棋方第三次出现。":"列车在最后一步准确驶入对侧终点。"):
     reviewing?"使用下方行车记录逐手回放，或从此处开始对弈。":busy?"正在核对行车路线…":!selection.length?"从橙框站牌出发，或在清单选择完整路线。":chosen?"本条路线已完整，可确认发车。":"在图上点选下一站，虚线框标出合法接续。";
-  const path=selection.length?selection:(reviewing&&board.last?board.last.path:[]);
-  const relays=selection.length?(matches[0]?.relays||[]).filter(p=>selection.includes(p)):(reviewing&&board.last?board.last.relays:[]);
-  el("itinerary").textContent=presentRoute(path,relays);
+  const {path,relays}=displayedRun();
+  el("itinerary").textContent=result&&!path.length?"初始局面无合法路线":presentRoute(path,relays);
   const detail=document.createElement("small");
   if(selection.length){
     const pivot=relays.length?relays[relays.length-1]:selection[0];
@@ -138,14 +189,16 @@ function render(){
     detail.textContent="第 "+(relays.length+1)+" 段　"+used+" / "+board.stations[pivot][0]+" 步";
     if(relays.length)detail.textContent+="　·　落定翻面 "+relays.map(p=>p+" "+board.stations[p].split("").join("→")).join("、");
   }
-  else if(!path.length)detail.textContent="大数为行程，右侧小数为背面";
-  else if(reviewing&&board.last)detail.textContent=board.last.relays.length?"已翻面　"+board.last.relays.map(p=>p+" "+board.stations[p][1]+"→"+board.stations[p][0]).join(" · "):"本手没有接力翻面";
+  else if(!path.length&&!result)detail.textContent="大数为行程，右侧小数为背面";
+  else if(board.last&&path.length)detail.textContent=board.last.relays.length?"已翻面　"+board.last.relays.map(p=>p+" "+board.stations[p][1]+"→"+board.stations[p][0]).join(" · "):"本手没有接力翻面";
   if(detail.textContent)el("itinerary").append(detail);
   const picker=el("routes");picker.replaceChildren(new Option(!live?"当前不可发车":"选择路线（"+matches.length+" 条）",""));
   if(live)matches.forEach(r=>{const option=new Option(presentRoute(r.path,r.relays),String(board.routes.indexOf(r)));if(chosen===r)option.selected=true;picker.append(option)});
   picker.disabled=!live;el("send").disabled=!live||!chosen;el("back").disabled=!live||!selection.length;
   for(const id of ["cpu","local"]){el(id).setAttribute("aria-pressed",String(mode===id));el(id).disabled=busy}
-  el("modeNote").textContent=mode==="cpu"?"你执南方，电脑执北方。":"两位玩家在本机交替发车。";
+  if(lesson){el("cpu").disabled=true;el("local").disabled=true}
+  el("modeNote").textContent=lesson?"教室中由你选首手，随后可以复盘双方应对。":mode==="cpu"?"你执南方，电脑执北方。":"两位玩家在本机交替发车。";
+  el("send").firstChild.textContent=lesson?"提交选线 ":"确认发车 ";
   el("prev").disabled=busy||cursor===0;el("next").disabled=busy||cursor===score.moves.length;
   el("branch").disabled=busy||!reviewing||!!result;el("restart").disabled=busy;el("line").disabled=busy;
   el("upload").disabled=busy;el("download").disabled=busy;
@@ -156,20 +209,25 @@ function render(){
 }
 el("routes").onchange=e=>{if(e.target.value!==""&&writable()){selection=[...board.routes[Number(e.target.value)].path];render()}};
 el("back").onclick=()=>{selection.pop();render()};
-el("send").onclick=()=>{if(!writable()||!complete())return;const path=[...selection];change(async()=>{const next={...score,moves:[...score.moves,path]};await update(next,next.moves.length,false);await replyIfNeeded()})};
+el("send").onclick=()=>{if(!writable()||!complete())return;const path=[...selection];change(async()=>{if(lesson){const answer=lesson.answers.find(a=>a.path.join()===path.join());await studyAnswer(answer,false);return}const next={...score,moves:[...score.moves,path]};await update(next,next.moves.length,false);await replyIfNeeded()})};
 for(const id of ["cpu","local"])el(id).onclick=()=>change(async()=>{mode=id;await replyIfNeeded()});
 el("line").onchange=e=>{const id=e.target.value;change(()=>openLine(id))};
 el("prev").onclick=()=>change(()=>update(score,cursor-1,true));
 el("next").onclick=()=>change(()=>update(score,cursor+1,true));
-el("branch").onclick=()=>change(async()=>{await update({...score,moves:score.moves.slice(0,cursor)},cursor,false);await replyIfNeeded()});
-el("restart").onclick=()=>change(async()=>{await update({...score,moves:[]},0,false);await replyIfNeeded()});
+el("branch").onclick=()=>change(async()=>{await update({...score,moves:score.moves.slice(0,cursor)},cursor,false);if(lesson){lesson=null;graded=null;el("line").selectedIndex=-1}await replyIfNeeded()});
+el("restart").onclick=()=>change(async()=>{if(lesson){await openLine("lesson-"+lesson.id);return}await update({...score,moves:[]},0,false);await replyIfNeeded()});
 el("upload").onclick=()=>el("file").click();
 el("file").onchange=e=>{
   const file=e.target.files[0];if(!file)return;
-  change(async()=>{if(file.size>2000000)throw Error("棋谱超过 2 MB");const data=JSON.parse(await file.text());await update(data,0,data.moves?.length>0);el("line").selectedIndex=-1;await replyIfNeeded()});
+  change(async()=>{if(file.size>2000000)throw Error("棋谱超过 2 MB");const data=JSON.parse(await file.text());await update(data,0,data.moves?.length>0);lesson=null;graded=null;el("line").selectedIndex=-1;await replyIfNeeded()});
   e.target.value="";
 };
 el("download").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(score,null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="rebound-score.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+el("classBtn").onclick=()=>change(()=>openLine("lesson-twins"));
+el("answer").onclick=()=>change(()=>studyAnswer(lesson.answers.find(a=>a.best),true));
+el("tryAgain").onclick=()=>change(()=>openLine("lesson-"+lesson.id));
+el("studyPrev").onclick=()=>change(()=>update(score,cursor-1,true));
+el("studyNext").onclick=()=>change(()=>update(score,cursor+1,true));
 el("rulesBtn").onclick=()=>el("rules").showModal();
 el("closeRules").onclick=()=>el("rules").close();
 change(()=>openLine("opening"));

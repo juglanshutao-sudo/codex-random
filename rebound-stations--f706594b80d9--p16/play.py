@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
+from tablebase import LESSONS, exercise
 from railway import HOME, computer, label, load_file, named, read_score, runs
 import json
 
@@ -40,6 +41,9 @@ class LocalMap(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
+        lesson_key = path.removeprefix("/lessons/")
+        if path.startswith("/lessons/") and lesson_key in LESSONS:
+            return self.reply_json(exercise(lesson_key))
         names = ("opening","switchback","vacancy","junction","blocked","threefold")
         if path in {f"/examples/{name}.json" for name in names}:
             return self.reply_json(load_file(HOME/path[1:]))

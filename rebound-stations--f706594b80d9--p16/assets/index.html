@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>回弹车站 · Rebound Stations</title><link rel="stylesheet" href="/map.css"></head>
 <body>
-<header><div class="header-inner"><div class="identity"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#d9eea2"/><g fill="none" stroke="#143e39" stroke-width="3.5" stroke-linecap="round"><path d="M9 30V19a5 5 0 0 1 5-5h13m-4-5 5 5-5 5M33 12v12a5 5 0 0 1-5 5H15m4-5-5 5 5 5"/></g></svg><div><h1>回弹车站</h1><span lang="en">Rebound Stations</span></div></div><button id="rulesBtn" class="outline">行车规则 <span aria-hidden="true">↗</span></button></div></header>
+<header><div class="header-inner"><div class="identity"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#d9eea2"/><g fill="none" stroke="#143e39" stroke-width="3.5" stroke-linecap="round"><path d="M9 30V19a5 5 0 0 1 5-5h13m-4-5 5 5-5 5M33 12v12a5 5 0 0 1-5 5H15m4-5-5 5 5 5"/></g></svg><div><h1>回弹车站</h1><span lang="en">Rebound Stations</span></div></div><div class="head-actions"><button id="classBtn" class="outline">战术教室</button><button id="rulesBtn" class="outline">行车规则 <span aria-hidden="true">↗</span></button></div></div></header>
 <main>
-<div class="linehead"><div><span class="eyebrow">线路图 / LINE MAP</span><h2 id="lineName">通勤线</h2></div><label class="picker"><span>线路档案</span><select id="line" aria-label="线路档案"><option value="opening">通勤线 · 标准开局</option><option value="switchback">折返线 · 反击棋谱</option><option value="vacancy">空台快车 · 反击棋谱</option><option value="junction">双岔支线 · 反击棋谱</option><option value="blocked">封锁终局 · 判负棋谱</option><option value="threefold">环线和棋 · 重复棋谱</option></select></label></div>
+<div class="linehead"><div><span class="eyebrow">线路图 / LINE MAP</span><h2 id="lineName">通勤线</h2></div><label class="picker"><span>线路档案</span><select id="line" aria-label="线路档案"><option value="opening">通勤线 · 标准开局</option><option value="switchback">折返线 · 反击棋谱</option><option value="vacancy">空台快车 · 反击棋谱</option><option value="junction">双岔支线 · 反击棋谱</option><option value="blocked">封锁终局 · 判负棋谱</option><option value="threefold">环线和棋 · 重复棋谱</option><optgroup label="战术教室"><option value="lesson-twins">同站异途 · 找胜</option><option value="lesson-hold">临界换乘 · 守和</option><option value="lesson-delay">最后一班 · 延缓</option></optgroup></select></label></div>
+<section id="lesson" class="lesson" hidden aria-label="战术教室">
+  <div class="lesson-head"><span class="eyebrow">战术教室 / ROUTE STUDY</span><span id="lessonScope">3×3 · 全新开局</span></div>
+  <h3 id="question"></h3>
+  <div id="judgment" role="status"></div>
+  <div class="study-actions"><button id="answer">查看最优线路</button><button id="tryAgain">重做此题</button><button id="studyPrev">← 上一手</button><button id="studyNext">下一手 →</button><span id="studyCursor"></span></div>
+</section>
 <div class="console">
 <section class="map-panel" aria-label="棋盘"><div class="map-top"><span class="map-tag">轨道网络</span><span id="scale"></span></div><svg id="map" viewBox="0 0 540 492" aria-label="交互轨道图"></svg><div class="legend"><span><i class="dot"></i>空站</span><span><i class="chip"></i>共用站牌</span><span><i class="available"></i>可选站</span><span><i class="track"></i>已选路线</span></div></section>
 <aside>

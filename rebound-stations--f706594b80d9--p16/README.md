@@ -18,6 +18,18 @@ python3 -B play.py
 - 本地双人交替操作，挑战电脑时你执南方。电脑检查全部直接应手，以可达站点和威胁比较后局，遇到立即取胜机会会直接冲线或封锁。
 - “线路档案”提供标准开局和五盘棋谱。用行车记录的箭头逐手回放。“从此处对弈”保留当前节点以前的棋步，开始一个分支。切换线路、重开或刷新会更换内存中的对局，想保留的棋谱可先导出 JSON。
 
+## 战术教室
+
+点页首“战术教室”进入“同站异途”。在图上选第一手，按“提交选线”查看双方最佳应对时的结果、手数和翻面。可重做换一条路线，也可逐手播放示范。另两道题可从“线路档案”选择。
+
+| 练习 | 目标 |
+| --- | --- |
+| 同站异途 | 从 A1 抵达 A2，确定该不该借 B1。两条路线会让不同的一方获胜。 |
+| 临界换乘 | 找到能保和的接力，回放双方如何走到三次重复。 |
+| 最后一班 | 在对手已有胜势时，用接力尽量拖延终局。 |
+
+结果仅用于每道题的全新开局，双方各走一次计两手。胜方选最快胜线，负方尽量延缓。可将示范导出，也可从其中一手分支继续自由对弈。[证明方法及边界](TABLEBASE.md) · [五手最佳应对棋谱](examples/proven-win.json) · [实操作答截图](evidence/classroom-win.png)
+
 ## 行车规则
 
 1. 上方为北，列从 A 起向右编号，行从 1 起向下编号。南方驶向 N，北方驶向 S。终点只与本端中列相邻格连通。
@@ -47,6 +59,7 @@ python3 -B play.py --check examples/junction.json
 ```sh
 python3 -B tests/test_game.py
 python3 -B tests/oracle.py
+python3 -B tests/tablebase_audit.py
 ```
 
 可选浏览器复演依赖 Python 包 `playwright` 与 Chromium。脚本自动启动临时本机服务，默认按系统路径查找 `chromium`，也可用 `CHROMIUM` 设定可执行文件。以下命令只向指定的临时目录写截图。
@@ -55,7 +68,7 @@ python3 -B tests/oracle.py
 python3 -B tests/browser_flow.py --evidence /tmp/rebound-screens
 ```
 
-- [原始 oracle 结果](evidence/oracle.json) 记录逐条路径与结算后局的独立比对。[规则测试](evidence/tests.txt)、[棋谱复核输出](evidence/replays.txt) 与 [Chromium 流程](evidence/browser.txt) 可对照上述命令。
+- [原始 oracle 结果](evidence/oracle.json) 记录逐条路径与结算后局的独立比对。[规则测试](evidence/tests.txt)、[棋谱复核输出](evidence/replays.txt) 与 [Chromium 流程](evidence/browser-v3.txt) 可对照上述命令。
 - [桌面接力回放](evidence/desktop-relay.png) 与 [390 像素手机布局](evidence/mobile-route.png) 展示同一应用的真实操作状态。
 - [设计与来源](DESIGN.md) 列出 Claude Leroy 的 Gygès、出版方示例与 Boardspace 实现的逐项参照。[阶段记录](STAGES.md) 保留试验范围及结论。图形、界面、样本和双面结算规则为本项目制作，未采用参照游戏的图片、程序或棋谱。
-- 本版本完成作者自测，冻结后的独立评审由批次协调者记录。规则验证覆盖限定的小盘位置集合；电脑使用有限搜索，未求出全盘最优策略。
+- [V1 独立评审](reviews/product.md) 指出的末手路线和终局标签已修复。V3 完成作者自测，独立复验待协调者记录。标准对局电脑使用有限搜索，精确解覆盖战术教室所用的小盘集合。
