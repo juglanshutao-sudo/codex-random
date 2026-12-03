@@ -5,7 +5,6 @@ import hashlib
 import json
 import math
 import re
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +19,27 @@ def finite(value, label):
     return value
 
 def validate(s):
+    def mapping(value, field, required=()):
+        if not isinstance(value, dict):
+            raise ValueError(f"{field} 需要 JSON 对象")
+        for key in required:
+            if key not in value:
+                raise ValueError(f"{field}.{key} 缺少字段")
+
+    mapping(s, "score", ("sample_rate","duration","speed_of_sound","master_gain",
+                         "door","frames","listeners","events"))
+    mapping(s["door"], "door", ("closing_starts","sealed_at","closed_gain","cutoff_hz"))
+    mapping(s["frames"], "frames")
+    mapping(s["listeners"], "listeners", ("A","B"))
+    if not isinstance(s["events"],list) or not s["events"]:
+        raise ValueError("events 需要非空事件数组")
+    if not s["frames"]:
+        raise ValueError("frames 需要至少一个参照系")
+    for label, item in s["listeners"].items():
+        mapping(item, f"listeners.{label}", ("frame","side","path"))
+    for index, ev in enumerate(s["events"]):
+        mapping(ev, f"events[{index}]", ("id","frame","side","path","file","start","length","level"))
+
     fs = s["sample_rate"]
     length = finite(s["duration"], "duration")
     speed = finite(s["speed_of_sound"], "speed_of_sound")
@@ -39,6 +59,8 @@ def validate(s):
             raise ValueError("轨迹速度超出该直达声模型的范围")
 
     door = s["door"]
+    if type(door.get("occlusion_enabled",True)) is not bool:
+        raise ValueError("door.occlusion_enabled 需要布尔值")
     if not 0 <= finite(door["closing_starts"],"closing_starts") < finite(door["sealed_at"],"sealed_at") <= length:
         raise ValueError("门的闭合时段越界")
     if not 0 < finite(door["closed_gain"],"closed_gain") <= 1 or not 0 < finite(door["cutoff_hz"],"cutoff_hz") < fs/2:
@@ -47,8 +69,6 @@ def validate(s):
         path_ok(path)
     if set(s["listeners"]) != {"A","B"}:
         raise ValueError("需要 A 和 B 两位听者")
-    if not s["events"]:
-        raise ValueError("事件谱为空")
     ids = set()
     for item in [*s["listeners"].values(),*s["events"]]:
         if item["frame"] not in s["frames"] or item["side"] not in {"platform","train","threshold"}:
@@ -86,7 +106,7 @@ def geometry(s, ev, listener, t):
     door = s["door"]
     sealed = np.clip((t-door["closing_starts"])/(door["sealed_at"]-door["closing_starts"]),0,1)
     cross = ev["side"] != listener["side"] and ev["side"] != "threshold"
-    closure = sealed if cross else np.zeros_like(t)
+    closure = sealed if cross and door.get("occlusion_enabled",True) else np.zeros_like(t)
     return arrival, distance, theta, gain, closure
 
 def project(s, ev, listener, dry, out_times):
