@@ -13,3 +13,5 @@
 §7.6.6.2 规定 around 可截断，before、after 方向相反，附加方法的值不进入主结果，而且没有适用主方法时报告错误。由此确定“截断时仍须有适用主方法”和“after 返回另一个值也不影响结果”两个验收例。[Standard Method Combination](https://www.lispworks.com/documentation/HyperSpec/Body/07_ffb.htm)
 
 源码、中文事件和馆藏教学夹具均为本项目原创。外部资料仅用于核对语义、参照设计，未复制其中的源码和数据。唯一运行时依赖为 Python 及其标准库，由 Python Software Foundation License 等 Python 发行版所附许可覆盖。[Python 许可](https://docs.python.org/3/license.html)
+
+V3 于 2026-12-03 取 Debian trixie 的 amd64 SBCL 发行包，运行版本为 SBCL 2.5.2.debian，下载文件 SHA-256 为 `c4153abbe1def77e5e2bd62d2f25295d60df80333ea1a13c44b53209d179ef67`。作者分别写出测试用 defgeneric/defmethod 声明和模型 JSON，用本机真实执行代替仅凭文档手算的参照。仓库只提交原创 Lisp 夹具和程序输出。SBCL 仅在选择实时交叉核验时使用。[Debian 发行包](https://deb.debian.org/debian/pool/main/s/sbcl/sbcl_2.5.2-1_amd64.deb) · [SBCL 项目及许可](https://www.sbcl.org/)

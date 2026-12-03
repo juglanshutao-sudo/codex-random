@@ -1,0 +1,18 @@
+{
+  "status": "error",
+  "error": {
+    "code": "replay-mismatch",
+    "detail": "report.events[0].depth · 存档 false · 重算 0",
+    "difference": {
+      "path": "report.events[0].depth",
+      "recorded": {
+        "present": true,
+        "value": false
+      },
+      "recomputed": {
+        "present": true,
+        "value": 0
+      }
+    }
+  }
+}

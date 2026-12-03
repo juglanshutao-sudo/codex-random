@@ -53,3 +53,23 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 [立项目标与验收](BRIEF.md) · [逐轮记录及证据](ROUNDS.md) · [参照、来源与许可](REFERENCES.md) · [独立审查入口](reviews/README.md)
+
+## 并排解释两种优先序
+
+```sh
+python3 quartet.py compare examples/exhibition.json --order medium object
+python3 quartet.py compare examples/native-quartet.json --order y x --json
+```
+
+compare 固定实参，执行声明中的原次序和给定的新次序。输出两侧实际进入的方法、最终值或错误，以及每个次序发生变化的组中**首个不同位置**。器物例中该位置是 primary 组的第 1 位。object 优先时 vessel-caption 到 object 的距离为 0，paper-caption 为 1，两者次序就此确定。换成 medium 优先时，首处分歧移到 medium，两者距离也随之对调。after 的距离解释依据其从一般到具体的执行方向。比较完成退出 0，两侧的分派状态分别保留。[并排实录](evidence/v3-compare.txt)
+
+回放报告的首处失配含字段路径、存档值、重算值。列表从 0 计数，额外或缺少的字段用 present 表示，能区分缺失和 JSON null。对同一个对象的多个失配，按字段名排序查找，对数组按下标顺序查找。[将事件深度 0 改成 false 的诊断](evidence/v2-after.json)
+
+## 用真实 Common Lisp 对照
+
+```sh
+python3 -B tests/check_native.py
+python3 -B tests/check_native.py --sbcl sbcl
+```
+
+第一条命令用 Python 重算八个场景，与仓内保存的 SBCL 原始输出逐项核对。第二条使用本机 SBCL 执行另一份手写的原生 Lisp 定义，直接核对本次运行。两套定义都调用各自语言的方法组合机制。对照项为最终字符串或错误类别、方法体主动记录的全部标记与先后顺序。Python 的进入、next、返回和深度字段另由手写轨迹测试核验。程序运行无需安装 SBCL。[平行的 JSON 声明](examples/native-quartet.json) · [原生 CLOS 源码](tests/native-quartet.lisp) · [SBCL 原始输出](evidence/v3-native.txt) · [真实运行对照](evidence/v3-live-check.txt)

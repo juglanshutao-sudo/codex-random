@@ -144,6 +144,53 @@ class RecordTests(unittest.TestCase):
             code, result = self.cli("replay", dest, "--json")
             self.assertEqual((code, result["error"]["code"]), (2,"replay-mismatch"))
 
+    def test_first_mismatch_includes_typed_sides_and_absence(self):
+        saved = quartet.read_json(ROOT / "evidence/exhibition-call.json")
+        variants = [
+            (lambda r: r["events"][0].update(depth=False),
+             "report.events[0].depth", {"present": True, "value": False}, {"present": True, "value": 0}),
+            (lambda r: r["events"][0].pop("depth"),
+             "report.events[0].depth", {"present": False}, {"present": True, "value": 0}),
+            (lambda r: r["events"].append(None),
+             "report.events[29]", {"present": True, "value": None}, {"present": False}),
+            (lambda r: r.update({"unexpected.key": None}),
+             'report["unexpected.key"]', {"present": True, "value": None}, {"present": False})]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "changed.json"
+            for mutate, field, left, right in variants:
+                with self.subTest(path=field):
+                    changed = json.loads(json.dumps(saved))
+                    mutate(changed["report"])
+                    path.write_text(json.dumps(changed))
+                    code, result = self.cli("replay", path, "--json")
+                    self.assertEqual(code, 2)
+                    self.assertEqual(json.dumps(result["error"]["difference"], sort_keys=True),
+                                     json.dumps(dict(path=field, recorded=left, recomputed=right), sort_keys=True))
+
+    def test_compare_witness_and_after_direction(self):
+        src = ROOT / "examples/native-quartet.json"
+        code, comparison = self.cli("compare", src, "--order", "y", "x", "--json")
+        self.assertEqual(code, 0)
+        moves = {row["group"]: row for row in comparison["first_changed_position"]}
+        self.assertEqual(set(moves), {"before", "primary", "after"})
+        self.assertEqual(comparison["original"]["value"], "<[A(B)]>")
+        self.assertEqual(comparison["alternate"]["value"], "<[B]>")
+        self.assertNotIn("primary-a", comparison["alternate"]["entered"])
+        for group, row in moves.items():
+            self.assertEqual(row["position"], 1)
+            self.assertEqual(row["original_reason"]["parameter"], "x")
+            self.assertEqual(row["alternate_reason"]["parameter"], "y")
+            self.assertEqual(row["original"], group + ("-b" if group == "after" else "-a"))
+
+    def test_compare_unchanged_order_and_dispatch_errors(self):
+        src = ROOT / "examples/native-quartet.json"
+        code, comparison = self.cli("compare", src, "--args", "a1", "b2", "--order", "x", "y", "--json")
+        self.assertEqual(code, 0)
+        self.assertEqual(comparison["original"], comparison["alternate"])
+        self.assertEqual(comparison["original"]["error"]["code"], "no-next-method")
+        self.assertEqual(comparison["first_changed_position"], [])
+        self.assertEqual(self.cli("compare", src, "--order", "x", "x", "--json")[0], 2)
+
     def test_duplicate_keys_and_input_collision(self):
         with tempfile.TemporaryDirectory() as tmp:
             src = Path(tmp) / "copy.json"

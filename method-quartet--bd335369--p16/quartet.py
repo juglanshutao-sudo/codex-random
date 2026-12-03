@@ -227,6 +227,38 @@ def dumped(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2)
 
 
+ABSENT = object()
+
+
+def check_replay(recorded, recomputed, path="report"):
+    """Locate the first mismatch without conflating bool, integer, null and absence."""
+    if type(recorded) is type(recomputed):
+        if isinstance(recorded, dict):
+            for key in sorted(recorded.keys() | recomputed.keys()):
+                suffix = "." + key if key.isidentifier() else "[" + json.dumps(key, ensure_ascii=False) + "]"
+                check_replay(recorded.get(key, ABSENT), recomputed.get(key, ABSENT), path + suffix)
+            return
+        if isinstance(recorded, list):
+            for index in range(max(len(recorded), len(recomputed))):
+                left = recorded[index] if index < len(recorded) else ABSENT
+                right = recomputed[index] if index < len(recomputed) else ABSENT
+                check_replay(left, right, f"{path}[{index}]")
+            return
+        if recorded == recomputed:
+            return
+
+    def side(value):
+        return {"present": False} if value is ABSENT else {"present": True, "value": value}
+
+    def display(value):
+        return "（缺失）" if value is ABSENT else json.dumps(value, ensure_ascii=False)
+
+    detail = f"{path} · 存档 {display(recorded)} · 重算 {display(recomputed)}"
+    error = Diagnostic("replay-mismatch", detail)
+    error.difference = {"path": path, "recorded": side(recorded), "recomputed": side(recomputed)}
+    raise error
+
+
 def save_record(path, spec, report):
     payload = dumped(dict(format=RECORD_FORMAT, input=spec, report=report)) + "\n"
     stage = None
@@ -260,6 +292,56 @@ def present(report):
         print(f"\n错误 {report['error']['code']}  {report['error']['detail']}")
 
 
+def compare_orders(spec, order):
+    first = evaluate(spec)
+    second = evaluate(dict(spec, order=order))
+    ranks = {row["id"]: dict(zip(first["parameters"], row["distances"]))
+             for row in first["candidates"] if not row["rejected"]}
+    moves = []
+    for group in GROUPS:
+        left = first["groups"][group]
+        right = second["groups"][group]
+        for index, (a, b) in enumerate(zip(left, right)):
+            if a != b:
+                # This is the first disagreement in execution order, including reversed after.
+                def witness(precedence):
+                    axis = next(p for p in precedence if ranks[a][p] != ranks[b][p])
+                    return dict(parameter=axis, distances={a: ranks[a][axis], b: ranks[b][axis]})
+
+                moves.append(dict(group=group, position=index + 1, original=a, alternate=b,
+                                  original_reason=witness(first["order"]), alternate_reason=witness(order)))
+                break
+
+    def summary(report):
+        result = {"order": report["order"], "status": report["status"],
+                  "entered": [e["method"] for e in report["events"] if e["event"] == "enter"]}
+        key = "value" if report["status"] == "returned" else "error"
+        result[key] = report[key]
+        return result
+
+    return dict(generic=first["generic"], args=first["args"], original=summary(first),
+                alternate=summary(second), first_changed_position=moves)
+
+
+def present_comparison(result):
+    print(f"{result['generic']}({', '.join(result['args'])})")
+    for key, label in (("original", "原次序"), ("alternate", "新次序")):
+        side = result[key]
+        outcome = side.get("value") if side["status"] == "returned" else side["error"]["code"]
+        print(f"\n{label} {' > '.join(side['order'])} · {side['status']} {json.dumps(outcome, ensure_ascii=False)}")
+        print("  实际进入 " + (" → ".join(side["entered"]) or "∅"))
+    moves = result["first_changed_position"]
+    if not moves:
+        print("\n各组次序相同")
+    for move in moves:
+        rule = "一般者先执行" if move["group"] == "after" else "具体者先执行"
+        print(f"\n{move['group']} 第 {move['position']} 位 · {rule}")
+        for label, key, reason in (("原次序", "original", "original_reason"), ("新次序", "alternate", "alternate_reason")):
+            witness = move[reason]
+            distances = ", ".join(f"{name}={value}" for name, value in witness["distances"].items())
+            print(f"  {label} {move[key]} 在前。首个不同参数 {witness['parameter']} ({distances})")
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(description="推演多参数分派与 CLOS 标准方法组合")
     subs = cli.add_subparsers(dest="command", required=True)
@@ -268,9 +350,13 @@ def main(argv=None):
     run.add_argument("--order", nargs="+", metavar="PARAM", help="按参数名覆盖优先序")
     run.add_argument("--args", nargs="+", metavar="CLASS", help="按声明顺序覆盖实参")
     run.add_argument("--record", type=Path, help="保存含实参、声明和完整结果的 JSON 记录")
+    compare = subs.add_parser("compare", help="保持实参不变，解释调换优先序后的首个组内分歧")
+    compare.add_argument("file", type=Path)
+    compare.add_argument("--order", required=True, nargs="+", metavar="PARAM", help="第二次调用的优先序")
+    compare.add_argument("--args", nargs="+", metavar="CLASS", help="两侧共用的实参")
     replay = subs.add_parser("replay", help="重新解释记录中的输入并逐项核对结果")
     replay.add_argument("file", type=Path)
-    for command in (run, replay):
+    for command in (run, replay, compare):
         command.add_argument("--json", action="store_true", help="以结构化 JSON 输出")
     args = cli.parse_args(argv)
     try:
@@ -279,17 +365,22 @@ def main(argv=None):
             fields(data, ("format", "input", "report"), "record")
             require(data["format"] == RECORD_FORMAT, "record-format", "unsupported record version")
             report = evaluate(data["input"])
-            # A JSON type-sensitive comparison also distinguishes booleans from integers.
-            require(json.dumps(report, sort_keys=True) == json.dumps(data["report"], sort_keys=True),
-                    "replay-mismatch", "recomputed candidates, order, events, result or diagnostic differs")
+            check_replay(data["report"], report)
             if not args.json:
                 print("回放吻合 · 已重新执行嵌入的输入并核对完整结果\n")
         else:
             require(isinstance(data, dict), "shape", "declaration must be an object")
-            if args.order is not None:
-                data["order"] = args.order
             if args.args is not None:
                 data["args"] = args.args
+            if args.command == "compare":
+                comparison = compare_orders(data, args.order)
+                if args.json:
+                    print(dumped(comparison))
+                else:
+                    present_comparison(comparison)
+                return 0
+            if args.order is not None:
+                data["order"] = args.order
             report = evaluate(data)
             if args.record:
                 require(args.record.resolve() != args.file.resolve()
@@ -303,6 +394,8 @@ def main(argv=None):
         return int(args.command == "run" and report["status"] == "error")
     except (Diagnostic, OSError, ValueError, TypeError) as error:
         problem = {"code": getattr(error, "code", "input"), "detail": str(error)}
+        if hasattr(error, "difference"):
+            problem["difference"] = error.difference
         if args.json:
             print(dumped({"status": "error", "error": problem}))
         else:
