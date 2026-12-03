@@ -60,6 +60,8 @@ def main():
     from test_boundaries import check
     check()
     oracle()
+    from test_phase import check_phase
+    check_phase(matrix)
     design = json.loads((ROOT/"examples/registered.json").read_text())
     replay = run(design)
     assert replay["passed"] and sum(r["status"] == "singular" for r in replay["cases"]) == 1

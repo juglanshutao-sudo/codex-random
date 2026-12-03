@@ -9,10 +9,14 @@
   "inputs_outputs": "窗与位移→谱界、RMS、失效条件",
   "nearest_difference": "Sonogram Letterpress 和 Spectral Void 处理声音编辑，本项检验可逆帧的两种噪声放大",
   "owner": "/root/p02",
-  "status": "V2 评审响应已实现",
-  "version": "V2",
+  "status": "V3 候选，待独立复验",
+  "version": "V3",
   "entry": "frame_noise.py",
   "demo": "examples/registered.json",
   "evidence": "evidence/registered.txt",
-  "verify": "python verify.py"
+  "verify": "python verify.py",
+  "run": "python phase_scan.py examples/registered.json --output result.json",
+  "exhibit_image": "evidence/coverage.png",
+  "revision_owner": "/root/exp12",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P02/"
 }
