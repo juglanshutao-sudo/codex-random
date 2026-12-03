@@ -1,17 +1,20 @@
 const Ledger=(()=>{
   const R=typeof Rules==='undefined'?require('./engine.js'):Rules;
+  function segment(before,from,to,actor,turn,part,length){
+    const jump=Math.abs(from%5-to%5)===2,over=jump?(from+to)/2:null;
+    const b=R.step(before,from,to);
+    const changed=jump && !!b[over] && before[over][0]!==b[over][0];
+    const text=R.coord(from)+(jump?' × ':' → ')+R.coord(to)+(jump?' · '+R.coord(over)+(changed?' 易主':' 取顶'):'');
+    return {b,before,s:part===length?R.other(actor):actor,actor,text,turn,from,to,over,changed,part,length};
+  }
   function state(start,first,moves){
     let b=start,s=first;
     const seen=new Map([[R.key(b,s),1]]);
     const frames=[{b,s,text:'开局',turn:0}];
     moves.forEach((path,i)=>{
       for(let j=1;j<path.length;j++){
-        const from=path[j-1],to=path[j],jump=Math.abs(from%5-to%5)===2,over=(from+to)/2;
-        const next=R.step(b,from,to);
-        const change=jump && next[over] && next[over][0]!==b[over][0];
-        const text=R.coord(from)+(jump?' × ':' → ')+R.coord(to)+(jump?' · '+R.coord(over)+(change?' 易主':' 取顶'):'');
-        frames.push({b:next,s:j===path.length-1?R.other(s):s,text,turn:i+1,from,to,over:jump?over:null});
-        b=next;
+        const frame=segment(b,path[j-1],path[j],s,i+1,j,path.length-1);
+        frames.push(frame);b=frame.b;
       }
       s=R.other(s);
       const k=R.key(b,s);seen.set(k,(seen.get(k)||0)+1);
@@ -36,6 +39,6 @@ const Ledger=(()=>{
     }
     return {start,first:data.first,moves};
   }
-  return {state,pathId,encode,decode};
+  return {segment,state,pathId,encode,decode};
 })();
 if(typeof module!=='undefined')module.exports=Ledger;

@@ -3,8 +3,8 @@
   "project_id": "20261202-0f263ef70aef-P09",
   "batch_id": "20261202-0f263ef70aef",
   "category": "B",
-  "status": "V2 frozen after review fixes",
-  "version": "V2",
+  "status": "V3 frozen for independent retest",
+  "version": "V3",
   "summary": "原创五乘五叠柱棋，六道强制胜残局与人机、双人短局。",
   "core_mechanism": "跳过敌柱只取冠片垫底，残柱立即易主。保存层序与完整跳径，第三次重复和棋。",
   "keywords": [
@@ -22,10 +22,11 @@
   "author": "/root/p09",
   "evidence": [
     "evidence/oracle.json",
-    "evidence/rules.txt",
-    "evidence/v1/browser.txt",
-    "evidence/v1/desktop-opening.png",
-    "evidence/v1/mobile-chain.png",
-    "evidence/v1/source.sha256"
+    "evidence/v3/rules.txt",
+    "evidence/v3/browser.txt",
+    "evidence/v3/variations.txt",
+    "evidence/v3/desktop-release.png",
+    "evidence/v3/mobile-release.png",
+    "evidence/v3/source.sha256"
   ]
 }

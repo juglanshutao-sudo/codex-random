@@ -6,7 +6,7 @@ const faces={
   A:'<circle cx="20" cy="17" r="7"/><path d="M20 2v4m0 22v4M4 17h5m22 0h5M9 6l3 3m16 16 4 4m0-23-4 4M8 29l4-4"/>'
 };
 const fresh=(mode='study',id=0)=>({mode,id,start:mode==='study'?R.arrangement(Studies[id].setup):R.start.slice(),first:'F',moves:[],partial:[]});
-let game=fresh(),inspected=R.index('D4'),cursor=R.index('E3'),replay=null,timer,completed=[],storageError='';
+let game=fresh(),inspected=R.index('D4'),cursor=R.index('E3'),replay=null,variation=null,timer,completed=[],storageError='';
 const localKey='understory-columns-v1';
 function save(){
   try{localStorage.setItem(localKey,JSON.stringify({mode:game.mode,id:game.id,partial:game.partial,position:L.encode(game),completed}));}
@@ -48,10 +48,63 @@ function inspect(b){
 function action(container,label,fn,primary=false){
   const b=document.createElement('button');b.textContent=label;if(primary)b.className='primary';b.onclick=fn;container.append(b);return b;
 }
+const narrow=window.matchMedia('(max-width:700px)');
+function placeCapture(){
+  $(narrow.matches?'mobile-capture':'desktop-capture').append($('capture'));
+}
+narrow.addEventListener('change',placeCapture);placeCapture();
+function showCapture(frame){
+  const box=$('capture');box.hidden=!frame||frame.over==null;box.replaceChildren();
+  if(box.hidden)return;
+  const over=frame.over,prior=frame.before[over],now=frame.b[over];
+  const head=document.createElement('div');head.className='sectionhead';
+  const title=document.createElement('h3');title.textContent=R.coord(over)+' · '+(frame.changed?'原柱易主':now?'原柱留守':'原柱移空');
+  const route=document.createElement('small');route.textContent=R.coord(frame.from)+' × '+R.coord(frame.to);
+  head.append(title,route);box.append(head);
+  const info=document.createElement('p');
+  info.textContent='取下'+names[prior[0]]+'冠片，垫入 '+R.coord(frame.to)+' 柱底。'+(now?'原地露出'+names[now[0]]+'。':'原格已空。');box.append(info);
+  function row(label,stack){
+    const line=document.createElement('div');line.className='layer-row';
+    const name=document.createElement('span');name.textContent=label;line.append(name);
+    const seq=document.createElement('div');seq.className='chipseq';seq.setAttribute('aria-label',label+'，从顶到底：'+([...stack].map(f=>names[f]).join('、')||'空柱'));
+    for(const f of stack){const mark=document.createElement('i');mark.className='mark '+f;mark.title=names[f];seq.append(mark);}
+    if(!stack)seq.textContent='空格';line.append(seq);box.append(line);
+  }
+  const key=document.createElement('small');key.className='orientation';key.textContent='冠片 → 底片';box.append(key);
+  row(R.coord(over)+' 取前',prior);row(R.coord(over)+' 取后',now);row(R.coord(frame.to)+' 落柱',frame.b[frame.to]);
+}
+function startReplay(){variation=null;replay=0;render();}
+function replayMenus(a,x,frame){
+  if(!game.moves.length)return;
+  const turn=variation?.turn||Math.max(1,frame.turn);
+  const first=x.frames.findIndex(f=>f.turn===turn);
+  function menu(label,opts,value,onchange){
+    const group=document.createElement('label');group.className='replay-select';group.textContent=label;
+    const select=document.createElement('select');
+    opts.forEach(([v,t])=>select.add(new Option(t,String(v))));select.value=String(value);
+    select.onchange=()=>onchange(Number(select.value));group.append(select);a.append(group);
+  }
+  menu('跳到手数',[[0,'开局'],...game.moves.map((m,i)=>[i+1,'第 '+(i+1)+' 手 · '+L.pathId(m)])],variation?turn:frame.turn,n=>{
+    variation=null;replay=n?x.frames.findIndex(f=>f.turn===n):0;render();
+  });
+  const base=x.frames[first-1],actual=game.moves[turn-1];
+  const legal=R.legal(base.b,base.s);
+  const chosen=variation?.path||actual;
+  const ix=legal.findIndex(m=>L.pathId(m)===L.pathId(chosen));
+  menu('比较第 '+turn+' 手的合法路径',legal.map((m,i)=>[i,(L.pathId(m)===L.pathId(actual)?'实战 · ':'变化 · ')+L.pathId(m)]),ix,i=>{
+    const next=legal[i];
+    variation=L.pathId(next)===L.pathId(actual)?null:{turn,path:next};
+    replay=first;render();
+  });
+  if(variation)action(a,'返回实战走法',()=>{variation=null;replay=first;render();});
+}
 function render(restoreFocus=false){
   clearTimeout(timer);
-  const x=live(),review=replay!==null,frame=review?x.frames[replay]:null,b=frame?frame.b:x.shown,p=game.partial,
-    options=x.paths.filter(m=>matches(m,p)),locked=review||x.done||activeCpu(x)||game.mode==='record',
+  const x=live(),review=replay!==null;
+  const viewed=review&&variation?L.state(game.start,game.first,[...game.moves.slice(0,variation.turn-1),variation.path]):x;
+  const frame=review?viewed.frames[replay]:null,b=frame?frame.b:x.shown,p=game.partial;
+  const last=frame||(p.length>1?L.segment(R.apply(x.b,p.slice(0,-1)),p.at(-2),p.at(-1),x.s,game.moves.length+1,p.length-1,null):x.frames.at(-1));
+  const options=x.paths.filter(m=>matches(m,p)),locked=review||x.done||activeCpu(x)||game.mode==='record',
     targets=p.length?new Set(options.map(m=>m[p.length])):new Set(),
     sources=new Set(x.paths.map(m=>m[0])),jump=x.paths.some(m=>Math.abs(m[0]%5-m[1]%5)===2);
   $('studies').classList.toggle('current',game.mode==='study'&&!review);
@@ -70,6 +123,10 @@ function render(restoreFocus=false){
     if(frame?.to===i)cell.classList.add('last');
     cell.setAttribute('aria-label',R.coord(i)+'，'+(s?[...s].map(f=>names[f]).join('、'):'空格')+(cell.classList.contains('target')?'，可落子':''));
     cell.innerHTML=(s?stack(s):'')+'<span class="inspect-tag" aria-hidden="true">'+R.coord(i)+'</span>';
+    if(last?.over===i){
+      cell.classList.add('crossed');
+      const flag=document.createElement('span');flag.className='capture-tag';flag.textContent=last.changed?'易主':'取顶';cell.append(flag);
+    }
     cell.onfocus=()=>{cursor=i;inspected=i;inspect(b);for(const q of root.querySelectorAll('button'))q.tabIndex=q===cell?0:-1;};
     cell.onkeydown=e=>{
       const row=Math.floor(i/5),col=i%5;
@@ -93,13 +150,17 @@ function render(restoreFocus=false){
     root.append(cell);
   });
   const study=Studies[game.id],a=$('actions');a.replaceChildren();
+  const playback=$('playback');playback.replaceChildren();playback.hidden=!review;
+  showCapture(last);
   if(review){
-    $('chapter').textContent='棋谱回放 / REPLAY';$('progress').textContent=replay+' / '+(x.frames.length-1);
-    $('name').textContent='逐跳复盘';$('en').textContent='Move Ledger';$('tip').textContent=frame.text;
+    $('chapter').textContent=variation?'变化回放 / VARIATION':'棋谱回放 / REPLAY';$('progress').textContent=replay+' / '+(viewed.frames.length-1);
+    $('name').textContent='逐跳复盘';$('en').textContent='Move Ledger';$('tip').textContent=frame.turn?'第 '+frame.turn+' 手 · 第 '+frame.part+' / '+frame.length+' 段 · '+frame.text:'开局 · 选择下一步或直接跳到指定手数。';
     $('objective').textContent='第 '+frame.turn+' 手 · '+names[frame.s]+'执棋';
-    action(a,'← 上一步',()=>{replay--;render();}).disabled=replay===0;
-    action(a,'下一步 →',()=>{replay++;render();},true).disabled=replay===x.frames.length-1;
-    action(a,'返回棋局',()=>{replay=null;render();});
+    const floor=variation?x.frames.findIndex(f=>f.turn===variation.turn):0;
+    action(playback,'← 上一步',()=>{replay--;render();}).disabled=replay<=floor;
+    action(playback,'下一步 →',()=>{replay++;render();},true).disabled=replay===viewed.frames.length-1;
+    action(playback,'返回棋局',()=>{replay=null;variation=null;render();});
+    replayMenus(a,x,frame);
   }else{
     const isStudy=game.mode==='study';
     $('chapter').textContent=isStudy?'残局手册 / FIELD STUDY':game.mode==='cpu'?'人机对弈 / MATCH':game.mode==='record'?'导入棋谱 / ARCHIVE':'双人对弈 / MATCH';
@@ -129,7 +190,7 @@ function render(restoreFocus=false){
   },380);
 }
 function begin(mode,id=0){
-  game=fresh(mode,id);replay=null;cursor=R.legal(game.start,game.first)[0][0];inspected=mode==='study'&&id===0?R.index('D4'):cursor;
+  game=fresh(mode,id);replay=null;variation=null;cursor=R.legal(game.start,game.first)[0][0];inspected=mode==='study'&&id===0?R.index('D4'):cursor;
   $('dialog').close();save();render();
 }
 function modal(title){
@@ -149,7 +210,7 @@ $('rules').onclick=()=>{
   const c=modal('林间棋规');c.className='dtext';c.innerHTML='<p><b>胜负</b>　轮到对手时，若对手没有合法走法，你便获胜。冷杉先行。</p><p><b>棋柱</b>　冠片决定整根柱的归属。树形是冷杉，日纹是琥珀。斜向相邻的空深格都可以落子，双方始终可朝四个斜向移动。</p><p><b>跳吃</b>　隔着敌柱有空格时必须跳过去，只拿走它的冠片，垫到自己柱的最底下。余柱原地立即按新冠片归属。</p><p><b>续跳</b>　同一根柱还有跳法就必须继续，在分岔处自己选路。一手内每根敌柱最多跳过一次，无升变。</p><p><b>和局</b>　每手结束，若同一方执棋且全盘所有层序第三次相同，立即和棋。开局算第一次。</p><p><b>键盘</b>　Tab 进入棋盘，方向键逐格检查柱序，回车或空格选柱与落点。Esc 取消尚未起跳的选择。</p>';
 };
 $('close').onclick=()=>$('dialog').close();
-$('board-review').onclick=()=>{replay=0;render();};
+$('board-review').onclick=startReplay;
 $('restart').onclick=()=>{
   game.moves=[];game.partial=[];replay=null;
   cursor=R.legal(game.start,game.first)[0]?.[0]??R.cells[0];
@@ -162,11 +223,11 @@ $('undo').onclick=()=>{
   save();render();
 };
 function loadRecord(data){
-  const g=L.decode(data);game={...g,mode:'record',id:0,partial:[]};replay=0;inspected=cursor=g.moves[0]?.[0]??R.cells[0];save();$('dialog').close();render();
+  const g=L.decode(data);game={...g,mode:'record',id:0,partial:[]};replay=0;variation=null;inspected=cursor=g.moves[0]?.[0]??R.cells[0];save();$('dialog').close();render();
 }
 $('records').onclick=()=>{
   const c=simpleMenu('棋谱');
-  action(c,'回放当前棋局',()=>{replay=0;$('dialog').close();render();});
+  action(c,'回放当前棋局',()=>{$('dialog').close();startReplay();});
   action(c,'读入新手棋谱 · 林间第一局（20 手）',()=>loadRecord(SampleMatch));
   const desc=document.createElement('small');desc.textContent='导出包含初始层序及所有完整回合。';c.append(desc);
   action(c,'下载当前棋谱 JSON',()=>{

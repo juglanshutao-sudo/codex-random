@@ -19,7 +19,7 @@
 
 ## 读谱
 
-「棋谱」支持内置 20 手新手棋谱、下载 JSON、粘贴或选择 JSON 文件导入。回放逐跳显示坐标、被取顶的位置及易主情况。导出在完整回合边界截断，正在进行的续跳仍保存于当前浏览器。
+「棋谱」支持内置 20 手新手棋谱、下载 JSON、粘贴或选择 JSON 文件导入。回放逐跳显示坐标、被取顶的位置、原柱取前与取后的层序及落柱结果。可跳到某手，另选该手的合法路径逐段比较，再返回实战。导出在完整回合边界截断，正在进行的续跳仍保存于当前浏览器。
 
 [新手棋谱](evidence/first-match.json) 由本项目规则生成，双人可按此走通整盘。[演示路线](docs/demo.md) 记录第一题、导入复盘与普通对局的体验步骤。自定义局面可用相同格式，`columns` 的字符串从冠片到底片，`F` 为冷杉，`A` 为琥珀。导入时逐手验证，拒绝非法层序、跳径或终局后的走子；存档最多 600 手、128 片，每根初始柱最多 64 片。导入非终局棋谱后可返回棋局接续双人对弈。
 
@@ -29,14 +29,16 @@
 node evidence/v0.mjs
 python tests/oracle.py
 node tests/rules.cjs
+python tests/restart.py /tmp/understory-restart
+python tests/variations.py /tmp/understory-analysis
 python tests/browser.py --output /tmp/understory-browser
 ```
 
 领域测试需要 Node.js 18+ 与 Python 3。浏览器脚本用 Python Playwright 和本机 Chromium，在回环地址启动临时静态服务。可设置 `CHROMIUM_PATH` 指定可执行文件。页面和自动化均无需加载网络资源。
 
-[立项、四种设计方向和参考](docs/design.md) · [V0–V1 验证](docs/versions.md) · [六题穷举](evidence/oracle.json) · [浏览器运行记录](evidence/v1/browser.txt) · [评审入口](reviews/)
+[立项、四种设计方向和参考](docs/design.md) · [V0–V3 版本与验证](docs/versions.md) · [六题穷举](evidence/oracle.json) · [浏览器运行记录](evidence/v3/browser.txt) · [评审入口](reviews/)
 
-桌面 [初始局面](evidence/v1/desktop-opening.png) 与 [强制续跳](evidence/v1/desktop-chain.png)，手机 [第一跳之后](evidence/v1/mobile-chain.png) 与 [整盘终局](evidence/v1/mobile-match-end.png)。常规电脑限深三手，六题仅证明各自回合上限内的强制胜，尚未求解整款游戏。棋盘显示至多四层的立体轮廓，完整层序与总高度见右侧剖面。实测浏览器为 Chromium。
+桌面 [强制续跳与易主](evidence/v3/desktop-release.png) 与 [逐跳棋谱](evidence/v3/desktop-ledger.png)，手机 [第一跳之后](evidence/v3/mobile-release.png) 与 [整盘终局](evidence/v3/mobile-match-end.png)。常规电脑限深三手，六题仅证明各自回合上限内的强制胜，尚未求解整款游戏。棋盘显示至多四层的立体轮廓，完整层序与总高度见右侧剖面。实测浏览器为 Chromium。
 
 ## 许可
 
