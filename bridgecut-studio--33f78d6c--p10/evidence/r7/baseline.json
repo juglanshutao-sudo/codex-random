@@ -1,0 +1,42 @@
+{
+  "chromium": "156.0.8078.79",
+  "baseline": true,
+  "checkpoints": {
+    "2944": {
+      "sha256": "0c74c1eeb4a57b3f0e2bf9d66428df8719ebe3db3c046c32500856f9694cb289",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 1695
+    },
+    "3000": {
+      "sha256": "9f2098b6c37751b16ffd2f627c9dd56bc4379f3bfa53fe91c1d287216532225c",
+      "notice": "已重开设计。",
+      "reopened": true,
+      "islands": 1472
+    },
+    "3001": {
+      "sha256": "733017c16d654568f7aa11ed7cff7acffbf06990416f42f42e5153618753d35c",
+      "notice": "无法打开设计。文件格式或画板尺寸不符。",
+      "reopened": false
+    },
+    "3008": {
+      "sha256": "536d15e1f642d261b23061979a267ad4dcb443930492e0a97f2540f68a48778a",
+      "notice": "无法打开设计。文件格式或画板尺寸不符。",
+      "reopened": false
+    },
+    "3399": {
+      "sha256": "4f4c77bc82b40221ef6c4811bc75dc70679b1f17c1153e70d10aaa8c98edab1b",
+      "notice": "无法打开设计。文件格式或画板尺寸不符。",
+      "reopened": false
+    }
+  },
+  "undo_from_3002": 3002,
+  "undo_errors": [
+    "文件格式或画板尺寸不符。"
+  ],
+  "reload_after_generating_3008": {
+    "bridges": 0,
+    "design": "夜航蛾"
+  },
+  "invalid_large_file_controls": {}
+}
