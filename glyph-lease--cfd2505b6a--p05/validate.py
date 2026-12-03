@@ -45,6 +45,10 @@ def main():
         stream["ops"][boundary:boundary] = [["LOAD", 0, [31]*8], ["LOAD", 0, old]]
         out.write_text(json.dumps(stream))
         print(run("verify", "examples/ferry.json", out, code=2))
+        export = Path(tmp) / "example.h"
+        export.write_text("previous result")
+        assert "覆写" in run("arduino", out, "-o", export, code=2)
+        assert export.read_text() == "previous result"
         for broken in (["LOAD", 8, old], ["WAIT", True], ["CELL", 2, 0, 32], ["CELL", 0, 0, 0]):
             stream["ops"] = [broken, ["WAIT", 1]]
             try:
@@ -67,6 +71,15 @@ def main():
         {"cells":[[names[(c+r)%8] for c in range(20)] for r in range(4)], "ms":300},
         {"cells":[[names[1+(c+r)%8] for c in range(20)] for r in range(4)], "ms":500}])
     assert check_program(panel)["stats"]["guard_blanks"] > 0
+    crowded_cells = [r[:] for r in panel["frames"][0]["cells"]]
+    crowded_cells[3][19] = "8"
+    crowded = dict(width=20, height=4, glyphs=bank, frames=[{"ms":7, "cells":crowded_cells}])
+    try:
+        compile_scene(crowded)
+    except ValueError as exc:
+        assert "9 种" in str(exc) and "8@4,20" in str(exc)
+    else:
+        raise AssertionError("第九种点阵必须报错")
     from PIL import Image
     from preview import export_gif
     long_hold = {"width":1, "height":1, "glyphs":{}, "frames":[{"cells":[[None]],"ms":65535}]*11}
@@ -80,6 +93,18 @@ def main():
                 animation.seek(i)
                 times.append(animation.info["duration"])
             assert len(times)==11 and sum(times)==720890
+        # Distinguish an actual final changed frame from a duplicate long hold.
+        long_hold["glyphs"] = {"lit":[31]*8}
+        long_hold["frames"].append({"cells":[["lit"]], "ms":230})
+        mixed, _ = replay(check_program(long_hold))
+        export_gif(target,mixed,1,1)
+        with Image.open(target) as animation:
+            assert animation.n_frames == 12 and "loop" not in animation.info
+            animation.seek(10)
+            old = animation.convert("RGB").getpixel((10,10))
+            animation.seek(11)
+            assert animation.info["duration"] == 230
+            assert animation.convert("RGB").getpixel((10,10)) != old
         print("长驻留 GIF：11 个稳定画面，共 720890 ms；20×4 跨行字模逐格通过。")
     rng = random.Random(44780)
     bank = {f"p{i}":[i+1]*8 for i in range(14)}

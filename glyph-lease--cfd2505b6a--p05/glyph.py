@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from arduino_export import header
 from machine import replay
 from planner import compile_scene, verify
 from preview import export_gif, terminal
@@ -54,6 +55,10 @@ def main():
     check = commands.add_parser("verify", help="对照源帧逐格核对指令流")
     check.add_argument("scene", type=Path)
     check.add_argument("program", type=Path)
+    export = commands.add_parser("arduino", help="从已编译指令流导出 LiquidCrystal C++ 播放头文件")
+    export.add_argument("program", type=Path)
+    export.add_argument("-o", "--output", required=True, type=Path)
+    export.add_argument("--name", default="animation", help="导出命名空间 glyph_ 后面的名称")
     args = parser.parse_args()
     try:
         if args.action == "compile":
@@ -71,7 +76,14 @@ def main():
             stream = load(args.program)
             frames, hazards = replay(stream)
             w, h = stream["width"], stream["height"]
-            if args.action == "verify":
+            if args.action == "arduino":
+                different(args.output, [args.program])
+                if hazards:
+                    raise ValueError(f"指令流覆写仍在显示的字模，无法导出：{hazards[0]}")
+                code = header(stream, args.name)
+                save(args.output, lambda p: p.write_text(code, encoding="utf-8"))
+                print(f"{args.output}  ·  glyph_{args.name}::play(lcd)  ·  {w}×{h} / {len(frames)} 帧")
+            elif args.action == "verify":
                 verify(load(args.scene), stream, frames, hazards)
                 print(f"通过：{len(frames)} 帧 / {len(frames)*w*h} 格 / {sum(s.ms for s in frames)} ms，零可见槽覆写。")
             else:

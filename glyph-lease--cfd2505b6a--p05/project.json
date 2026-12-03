@@ -13,11 +13,14 @@
     "槽分配",
     "独立重放"
   ],
-  "status": "V2 修正待复验",
-  "version": "V2",
+  "status": "review_ready",
+  "version": "V3",
   "run": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
   "demo": "examples/ferry.gif",
   "artifact": "examples/ferry.gif",
   "validation": "python validate.py",
-  "license": "MIT"
+  "license": "MIT",
+  "demo_command": "python glyph.py replay examples/ferry.ops.json --frame 7",
+  "arduino_demo": "examples/HarborPanel/HarborPanel.ino",
+  "arduino_validation": "python validate_arduino.py"
 }
