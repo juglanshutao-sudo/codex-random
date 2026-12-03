@@ -5,7 +5,7 @@
   "category": "B",
   "project_id": "20261202-f3af00c7-P12",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 已冻结待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "六角棋",
     "Yavalath",
@@ -16,5 +16,7 @@
   "demo": "index.html",
   "run": "python3 -m http.server 43112 --bind 127.0.0.1",
   "version": "V3",
-  "review": "V1 独立审查 594c6f65，教学目标和键盘焦点在 V2 修正；V3 增加逐项应手复盘，待复验。"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "f6c7c31f40e4325afcc7d9006148d58122bdc2ed"
 }
