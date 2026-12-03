@@ -47,3 +47,5 @@ python scripts/browser.py
 [修订前后图审证据](docs/evidence/v2/README.md) · [预演与回放复验](docs/evidence/v3/README.md)
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

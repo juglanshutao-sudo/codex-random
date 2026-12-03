@@ -59,3 +59,5 @@ python cone.py reopen dispersion-audit.json
 立项假设与三个产品参照见 [DESIGN](DESIGN.md)。环境、独立基线与命令回读见[验证记录](docs/evidence/README.md)。
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

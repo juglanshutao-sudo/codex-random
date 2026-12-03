@@ -78,3 +78,5 @@ Chariklo 的三倍带首末轨迹例中，对 Windhoek C14 再扰动 ±0.25 s，
 [核查命令、原始输出与已知误差](docs/evidence/V1.md)
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

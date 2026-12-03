@@ -72,3 +72,5 @@ MPLBACKEND=Agg python tools/compare_oracle.py iri-reference
 公开断面与其人工镜像分别比较了 27 个 20 m 段，最大绝对误差均为 1.86×10⁻¹¹ m/km。实测条件、公共资料依据、外部验证边界见 [证据](docs/evidence/README.md) 和 [设计与验收](DESIGN.md)。工程合同的滤波、前导、采样与分段约定需单独核对。
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

@@ -51,3 +51,5 @@ python window_grain.py inspect examples/seam.csv --boundary clipped --radii .11 
 V2 保留相近半径的完整输出精度，并按实际取值扩大纵轴。评审触发的 0.11000001 和 0.11000002 现在可分别读取，小样本约 1.179 的均值也出现在图内。[相邻尺度的回读](docs/evidence/v2-close-radii.csv) · [修订图](docs/evidence/v2-plot.png) · [八项回归](docs/evidence/v3-tests.txt)
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

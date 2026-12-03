@@ -39,7 +39,7 @@
 
 问题与文献评审通过源码版本和旧登记定位了《截面里的球》。前作已从双半径球群的截圆记录反推母群比例，并提供区间。初筛没有搜到它，P03 V1 的双档实验因此仅作为复现基线。新认领保留原项目号，主问题改为多粒径与检测截断下的部分可辨识区间、极值组成的正演核验，以及候选分箱能否有效缩小区间。旧事件 1584 在历史中保留，新事件序号为 1848。研究者另需关闭求解器错误见证，再按新范围接受三项独立复验。
 
-[直接前作](../../../section-sphere-inversion--228c491e5f--p01/) · [问题与文献初审](../../../section-urn--05fda3--p03/reviews/v1-literature.md) · [共同登记变更](https://github.com/juglanshutao-sudo/codex-random/commit/403701415718352bdc5585c12bb376fa39cea881)
+[直接前作](https://github.com/juglanshutao-sudo/codex-random/tree/00d7c156ccaefb6a6caf9931cf09d6610fbfcb89/section-sphere-inversion--228c491e5f--p01) · [问题与文献初审](../../../section-urn--05fda3--p03/reviews/v1-literature.md) · [共同登记变更](https://github.com/juglanshutao-sudo/codex-random/commit/403701415718352bdc5585c12bb376fa39cea881)
 
 ## P16 原声音作品与替代题
 

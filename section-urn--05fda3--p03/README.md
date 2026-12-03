@@ -41,7 +41,7 @@ python -B -m unittest discover -s tests -v
 
 ## 与同库双档前作的关系
 
-《截面里的球》已经实现两档的单阈闭式校正，以及 Wilson 和 Clopper–Pearson 变换区间。取本项目同一份 200 个原始圆，仅将 CSV 列名改为前作格式；原程序得到 152 个半径大于 1 的圆，估计大球数量比为 .580850，Clopper–Pearson 区间为 [.482748,.684859]。本项目用 12 个箱拟合得到 .549427。单份样本的差值不衡量方法优劣。本文的新问题是多档、检测截断下的结构可行集与补测分界；二档实验保留作基线。[前作](../section-sphere-inversion--228c491e5f--p01/README.md) · [前作原程序的同输入输出](docs/evidence/prior-infer.json)
+《截面里的球》已经实现两档的单阈闭式校正，以及 Wilson 和 Clopper–Pearson 变换区间。取本项目同一份 200 个原始圆，仅将 CSV 列名改为前作格式；原程序得到 152 个半径大于 1 的圆，估计大球数量比为 .580850，Clopper–Pearson 区间为 [.482748,.684859]。本项目用 12 个箱拟合得到 .549427。单份样本的差值不衡量方法优劣。本文的新问题是多档、检测截断下的结构可行集与补测分界；二档实验保留作基线。[前作](https://github.com/juglanshutao-sudo/codex-random/tree/00d7c156ccaefb6a6caf9931cf09d6610fbfcb89/section-sphere-inversion--228c491e5f--p01) · [前作原程序的同输入输出](docs/evidence/prior-infer.json)
 
 ## 初版研究与样例
 
@@ -99,3 +99,5 @@ python figure.py --dir /tmp/section-urn-demo
 生成器从真实数量比例抽球，再独立生成球心高度并筛出相交、可见的球。拟合端只接触圆半径、标称档与箱界。种子、判败线、参照出处和实验变量见 [预登记设计](DESIGN.md)。训练和留出数据由不同的子种子生成，每个尺寸、n、阈值、重复编号都能独立复现。
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

@@ -54,3 +54,5 @@ python verdict.py examples/event.json examples/punches.csv --run DOUBLE --route 
 V3 同时计数匹配点之前与之后的最优对齐。固定一个应访点和一条实打后，将两侧解释数相乘，再按行或应访点相加，便能回答它在多少种全局最优解释中出现，无需遍历所有轨迹。示例的第 34、35 行各被两种解释中的一种采用，第 32、33、36 行则两种解释都需要。JSON 还提供逐访的分子和分母。V2 修正了空筛选值意外显示全赛事的错误；空卡次与空线路现在退出 2。[复核清单](examples/decision-certainty.txt) · [13 项回归](docs/evidence/V3-tests.txt)
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

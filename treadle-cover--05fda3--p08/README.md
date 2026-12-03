@@ -52,3 +52,5 @@ python treadle.py examples/tim14.wif examples/ten.json /tmp/tim-repeat --budget 
 实机空踏仍须由使用该织机的人完成，实际开口净高与脚感没有测量。
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)

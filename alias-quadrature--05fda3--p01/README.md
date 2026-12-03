@@ -56,3 +56,5 @@ python alias_lab.py inspect examples/common-blind.json --seed 162501
 独立评审指出，高频率乘已经舍入的节点坐标会改变绝对阈值判定。V2 将格点和二进制平移量表示为有理数，把相位在整数域约到最近的四分之一周期后求三角值。两例曾错误分类的高幅信号现在通过，576 条主实验记录的最大解析偏差为 4.44×10⁻¹⁶。节点上的函数值及最终累加仍使用双精度。V3 加入上述可导出、可回读的反例构造器，覆盖任选四相位、重复相位和对称相位。[回归及边界测试](docs/evidence/v3-tests.txt) · [修订后数据](examples/trials-v3.csv) · [修订后统计](docs/evidence/v3-study.txt)
 
 [独立评审与修复复验](reviews/README.md)
+
+[本批数据、作品材料和依赖的来源与使用条件](../_lab/batches/20261202-05fda3b412/sources.md)
