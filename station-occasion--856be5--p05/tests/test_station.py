@@ -54,6 +54,54 @@ class SurveyChecks(unittest.TestCase):
             explain(self.result, "reed", 1)
         self.assertEqual(json.loads(stdout.getvalue()), first)
 
+    def test_invalid_rows_cannot_establish_classification_coverage(self):
+        src = self.temp / "marsh"
+        src.mkdir()
+        shutil.copy(ROOT / "examples/wetland/settings.json", src)
+        (src / "deployments.csv").write_text(
+            "deploymentID,locationID,deploymentStart,deploymentEnd\n"
+            "A,marsh,2025-03-01T00:00:00Z,2025-03-02T00:00:00Z\n")
+        (src / "outages.csv").write_text(
+            "deploymentID,start,end,reason\nA,2025-03-01T03:00:00Z,2025-03-01T04:00:00Z,battery\n")
+        obs = src / "observations.csv"
+        header = "observationID,deploymentID,eventStart,eventEnd,observationType,observationLevel,scientificName\n"
+        def row(ident, time, level):
+            return f"{ident},A,{time},{time},animal,{level},Vulpes vulpes\n"
+        media = row("m", "2025-03-01T02:00:00Z", "media")
+        after = row("end", "2025-03-02T05:00:00Z", "event")
+        off = row("off", "2025-03-01T03:00:00Z", "event")
+        valid = row("ok", "2025-03-01T05:00:00Z", "event")
+        for i, (records, outcome, errors) in enumerate([
+                ("", "0", []), (media, "NA", []),
+                (media + after, "NA", ["outside_deployment"]),
+                (media + off, "NA", ["during_outage"]),
+                (off, "NA", ["during_outage"]), (media + valid, "1", [])]):
+            with self.subTest(records=records):
+                obs.write_text(header + records)
+                target = self.temp / str(i)
+                build(src, target)
+                self.assertEqual(csv_rows(target/"history.csv")[0]["O1"], outcome)
+                self.assertEqual([r["disposition"] for r in csv_rows(target/"exceptions.csv")], errors)
+                if outcome == "NA":
+                    self.assertEqual(float(csv_rows(target/"station_days.csv")[0]["O1"]), 0)
+
+    def test_staggered_camtrapr_published_three_station_matrices(self):
+        cells = self.run_example("camtrapr-staggered")
+        for site, history, last, start in [
+                ("StationA", "0100100", 0.5, "2009-04-01"),
+                ("StationB", "0101000", 1.5, "2009-04-02"),
+                ("StationC", "0010000", 1.5, "2009-04-03")]:
+            station = [c for c in cells if c["locationID"] == site]
+            self.assertEqual([c["detection"] for c in station], list(history))
+            self.assertEqual([c["station_days"] for c in station], [6.5,7,7,7,7,7,last])
+            self.assertEqual(station[0]["start_utc"], start + "T16:00:00Z")
+
+    def test_anchor_map_rejects_missing_extra_or_ambiguous_stations(self):
+        for change in [{"station_starts": {"bogus": "2009-04-01T00:00:00Z"}},
+                       {"survey_start": "2009-04-01T00:00:00Z"}]:
+            with self.subTest(change=change), self.assertRaises(InputError):
+                self.run_example("camtrapr-staggered", **change)
+
     def test_published_camtrapr_matrix(self):
         cells = self.run_example("camtrapr")
         self.assertEqual([c["detection"] for c in cells], list("0100100"))

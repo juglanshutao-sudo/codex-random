@@ -11,6 +11,8 @@ python3 -B station.py build examples/wetland results-01
 python3 -B station.py explain results-01 reed 1
 python3 -B station.py build examples/mica mica-results
 python3 -B station.py build examples/camtrapr camtrapr-results
+python3 -B station.py build examples/camtrapr-staggered staggered-results
+python3 -B station.py explain staggered-results StationC 3
 python3 -B -m unittest discover -s tests -v
 ```
 
@@ -29,11 +31,13 @@ python3 -B station.py explain evidence/wetland reed 1
 | deployments.csv | deploymentID, locationID, deploymentStart, deploymentEnd | 每次部署一行，每个地点可有多台。可选 cameraID 用于检查同一台相机重复部署。可选 timestampIssues=true 会把该部署整段隔离。 |
 | observations.csv | observationID, deploymentID, eventStart, eventEnd, observationLevel, observationType, scientificName | 观察 ID 唯一。可选 eventID 保留关联。以 eventStart 分窗，事件跨窗只登记一次，检测必须由同一有效部署覆盖整个事件。 |
 | outages.csv（可省略） | deploymentID, start, end, reason | 故障时间必须包含在所属部署内；多条重叠记录可保留不同原因。 |
-| settings.json | species, survey_start, occasion_hours, occasions, partial, level | 复制示例改为目标物种、带时区的起点、正整数窗长（小时）和窗数。partial 选 any 或 full，level 选 event 或 media。 |
+| settings.json | species, survey_start 或 station_starts, occasion_hours, occasions, partial, level | 复制示例改为目标物种、带时区的起点、正整数窗长（小时）和窗数。partial 选 any 或 full，level 选 event 或 media。 |
 
 时间用带 T、秒及 Z 或 ±hh:mm 的 ISO 时间戳，可到微秒。全部转换为 UTC 进行计算，报告也采用 UTC。窗长按经过的小时数计算，因此跨夏令时后当地钟面起点可能改变。部署、调查窗口、故障均为左闭右开区间；事件结束时间是最后一个观察时刻，若恰好落在设备退出或故障开始时刻，则整行进入异常清单。部署最后一刻的媒体应按项目的取回时间定义复查。
 
-将 survey_start 或 partial 的变体保存在另一份 JSON，可经 `--settings variant.json` 传给 build。未标时区、未知策略、重复观察 ID、同一 cameraID 重叠部署或错误故障区间使本次导入停止。没有 cameraID 时按独立部署计设备时长。未提供故障表意味着按登记的部署时间连续有效；操作前应确认所选分类层和时间范围已完成调查数据整理。
+共同起点用 survey_start。错峰调查可改用 station_starts 对象，逐一写入每个 locationID 及其带时区的起算时刻。两项择一，逐站配置须恰好覆盖部署表中的全部地点。同列 O1 表示各站从自身起点开始的第一窗，绝对时间可在 cells.jsonl 中查询。三站的完整示范见 [错峰设定](examples/camtrapr-staggered/settings.json)。该例按当地布设日零点分窗，相机从当日中午投入使用。
+
+将调查起点或 partial 的变体保存在另一份 JSON，可经 `--settings variant.json` 传给 build。未标时区、未知策略、重复观察 ID、同一 cameraID 重叠部署或错误故障区间使本次导入停止。没有 cameraID 时按独立部署计设备时长。未提供故障表意味着按登记的部署时间连续有效；操作前应确认所选分类层和时间范围已完成调查数据整理。
 
 ## 解读输出
 
@@ -45,6 +49,6 @@ python3 -B station.py explain evidence/wetland reed 1
 | observations-audit.csv、exceptions.csv | 每条原始观察的处理结果；异常子表列出未知部署、时钟故障、超出部署或与离线时段冲突的行。 |
 | settings.json | 此次使用的设定，能用作下次 build 的 --settings。原始 CSV 由用户连同结果目录归档。 |
 
-any 接受只要有正时长的窗。full 要求该站点在整个窗内至少一台可用相机，部分窗即使有阳性也输出 NA，同时在单元审计中保存阳性。两种策略均把零时长记作 NA。若该部署的所有记录都只出现在另一分类层，则该部署的所选层覆盖未知，记作 level_unavailable。已完成标注且确无观察的部署仍提供调查努力。动物学名采用大小写敏感精确匹配，不能用近似拼写匹配替代分类学确认。
+any 接受只要有正时长的窗。full 要求该站点在整个窗内至少一台可用相机，部分窗即使有阳性也输出 NA，同时在单元审计中保存阳性。两种策略均把零时长记作 NA。部署有观察行时，须至少一条所选层记录完整落在该设备正常运转期间，才将其视为具有所选层覆盖。其余正常时段标记 level_unavailable。故障、时钟问题和部署外的行优先写入异常清单，并保留原行号。已完成标注且确无观察的部署仍提供调查努力。动物学名采用大小写敏感精确匹配，不能用近似拼写匹配替代分类学确认。
 
 本工具输出调查史和努力量；适用性依赖于人工对记录完整性、相机视域及物种辨识的判断。[参照、需求证据与样例出处](docs/references.md) · [预先手算的边界](docs/validation-plan.md) · [阶段记录](docs/iterations.md)

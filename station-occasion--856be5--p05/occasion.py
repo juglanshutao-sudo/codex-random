@@ -3,7 +3,7 @@ from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from station_io import DAY, HOUR, instant, iso
+from station_io import DAY, HOUR, InputError, instant, iso
 
 
 @dataclass
@@ -53,27 +53,49 @@ def deployment_segments(dep, outages, disabled):
 
 
 def analyze(config, deployments, outages, observations):
-    start = instant(config["survey_start"], "survey_start")
     width = config["occasion_hours"] * HOUR
     n = config["occasions"]
-    end = start + width * n
     sites = sorted({dep.station for dep in deployments.values()})
+    if "station_starts" in config:
+        anchors = config["station_starts"]
+        if set(anchors) != set(sites):
+            raise InputError(f"station_starts: missing {sorted(set(sites)-set(anchors))}, "
+                             f"unknown {sorted(set(anchors)-set(sites))}")
+    else:
+        anchors = dict.fromkeys(sites, config["survey_start"])
+    starts = {site: instant(anchors[site], site) for site in sites}
     cells = {(site, i): Cell(site, i+1, start+i*width, start+(i+1)*width)
-             for site in sites for i in range(n)}
+             for site, start in starts.items() for i in range(n)}
+
+    segments = {d.id: list(deployment_segments(d, outages[d.id], "timestamp_issue" if d.clock_issue else ""))
+                for d in deployments.values()}
+    # Index physical uptime independently of the survey and selected annotation layer.
+    uptime = {key: [(a,b) for a,b,state,_ in parts if state == "active"] for key,parts in segments.items()}
+    uptime_starts = {key: [a for a,b in runs] for key,runs in uptime.items()}
+    physical_errors = {}
     levels = defaultdict(set)
+    recorded = {obs.dep for obs in observations}
     for obs in observations:
-        levels[obs.dep].add(obs.level)
-    active_intervals, active_starts = {}, {}
+        dep = deployments.get(obs.dep)
+        if dep is None:
+            physical_errors[obs.id] = "unknown_deployment"
+        elif dep.clock_issue:
+            physical_errors[obs.id] = "timestamp_issue"
+        elif not dep.start <= obs.start <= obs.end < dep.end:
+            physical_errors[obs.id] = "outside_deployment"
+        else:
+            pos = bisect_right(uptime_starts[dep.id], obs.start) - 1
+            if pos < 0 or obs.end >= uptime[dep.id][pos][1]:
+                physical_errors[obs.id] = "during_outage"
+            else:
+                levels[dep.id].add(obs.level)
     for dep in deployments.values():
-        disabled = ""
-        if dep.clock_issue:
-            disabled = "timestamp_issue"
-        elif levels[dep.id] and config["level"] not in levels[dep.id]:
-            disabled = "level_unavailable"
-        runs = []
-        for a, b, state, causes in deployment_segments(dep, outages[dep.id], disabled):
-            if state == "active":
-                runs.append((a, b))
+        start = starts[dep.station]
+        end = start + n * width
+        layer_missing = dep.id in recorded and config["level"] not in levels[dep.id]
+        for a, b, state, causes in segments[dep.id]:
+            if state == "active" and layer_missing:
+                state = "level_unavailable"
             lo, hi = max(start, a), min(end, b)
             if lo >= hi:
                 continue
@@ -86,32 +108,22 @@ def analyze(config, deployments, outages, observations):
                         deployment_row=dep.line, start_utc=iso(left), end_utc=iso(right),
                         state=state, outage_rows=[o.line for o in causes],
                         outage_reasons=[o.reason for o in causes]))
-        active_intervals[dep.id] = runs
-        active_starts[dep.id] = [a for a, b in runs]
     ledger = []
     for obs in observations:
         dep = deployments.get(obs.dep)
-        i = (obs.start - start) // width
+        i = (obs.start - starts[dep.station]) // width if dep else -1
         in_survey = 0 <= i < n
         cell = cells.get((dep.station, i)) if dep and in_survey else None
-        if not dep:
-            status = "unknown_deployment"
+        if obs.id in physical_errors:
+            status = physical_errors[obs.id]
         elif obs.level != config["level"]:
             status = "other_level"
         elif not in_survey:
             status = "outside_survey"
-        elif dep.clock_issue:
-            status = "timestamp_issue"
-        elif not dep.start <= obs.start <= obs.end < dep.end:
-            status = "outside_deployment"
+        elif obs.kind != "animal" or obs.species != config["species"]:
+            status = "other_taxon_or_type"
         else:
-            pos = bisect_right(active_starts[dep.id], obs.start) - 1
-            if pos < 0 or active_intervals[dep.id][pos][1] <= obs.end:
-                status = "during_outage"
-            elif obs.kind != "animal" or obs.species != config["species"]:
-                status = "other_taxon_or_type"
-            else:
-                status = "detected"
+            status = "detected"
         record = dict(locationID=dep.station if dep else "", occasion=i+1 if in_survey else "",
                       observationID=obs.id, observations_row=obs.line, deploymentID=obs.dep,
                       eventID=obs.event, eventStart=iso(obs.start), eventEnd=iso(obs.end),

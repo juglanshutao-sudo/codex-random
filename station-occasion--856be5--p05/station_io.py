@@ -33,9 +33,9 @@ def iso(ticks):
 
 def load_settings(path):
     config = json.loads(path.read_text(encoding="utf-8-sig"))
-    required = set("species survey_start occasion_hours occasions partial level".split())
-    if not isinstance(config, dict) or set(config) != required:
-        raise InputError(f"{path.name}: expected fields {', '.join(sorted(required))}")
+    required = set("species occasion_hours occasions partial level".split())
+    if not isinstance(config, dict) or set(config) - required not in ({"survey_start"}, {"station_starts"}) or not required <= set(config):
+        raise InputError(f"{path.name}: expected {', '.join(sorted(required))} and either survey_start or station_starts")
     for key in ("occasion_hours", "occasions"):
         if type(config[key]) != int or config[key] < 1:
             raise InputError(f"{path.name}: {key} must be a positive integer")
@@ -43,11 +43,15 @@ def load_settings(path):
         raise InputError(f"{path.name}: partial must be any/full and level event/media")
     if not isinstance(config["species"], str) or not config["species"].strip():
         raise InputError(f"{path.name}: empty species")
-    start = instant(config["survey_start"], f"{path.name} survey_start")
-    try:
-        iso(start + HOUR * config["occasion_hours"] * config["occasions"])
-    except OverflowError as exc:
-        raise InputError(f"{path.name}: survey ends outside supported calendar") from exc
+    anchors = config.get("station_starts", {"survey_start": config.get("survey_start")})
+    if not isinstance(anchors, dict) or not anchors or not all(anchors):
+        raise InputError(f"{path.name}: station_starts must map location IDs to timestamps")
+    for key, value in anchors.items():
+        start = instant(value, f"{path.name} anchor {key}")
+        try:
+            iso(start + HOUR * config["occasion_hours"] * config["occasions"])
+        except OverflowError as exc:
+            raise InputError(f"{path.name}: survey ends outside supported calendar at {key}") from exc
     return config
 
 
