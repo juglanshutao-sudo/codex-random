@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import sys
 import tempfile
 from model import InputError, FAMILY, ORIGIN, STATUS, compile_score
@@ -84,7 +83,7 @@ def export(folder,s,plan,limit):
 
 def reopen(folder):
     import fitz
-    from xml.etree import ElementTree
+    from printcheck import validate_print_pair
     mf=read_score(folder/'manifest.json')
     if not isinstance(mf,dict) or mf.get('schema')!='curl-bundle/1' or not isinstance(mf.get('sha256'),dict):
         raise InputError("清单版本或哈希记录无效")
@@ -101,9 +100,9 @@ def reopen(folder):
         assert_pages=all(abs(page.rect.width-210*72/25.4)<.1 and abs(page.rect.height-297*72/25.4)<.1 for page in doc)
         if not assert_pages or len(doc)<4:raise InputError("印样页数或纸张尺寸异常")
         pages=len(doc)
-    svg=ElementTree.parse(folder/'placement.svg')
-    if not svg.getroot().tag.endswith('svg'):raise InputError("定位图 SVG 无效")
-    print(f"项目复开通过：{len(FILES)} 项文件指纹匹配，重新求解一致，A4 印样 {pages} 页，SVG 可解析。")
+    values=validate_print_pair(folder/'kit.pdf',folder/'placement.svg')
+    print(f"项目复开通过：{len(FILES)} 项文件指纹匹配，重新求解一致，A4 印样 {pages} 页；"
+          f"PDF / SVG 校尺 {values[0]:.3f} / {values[1]:.3f} mm。")
     return s,p
 
 
@@ -147,11 +146,28 @@ def main(argv=None):
         if cmd=='set':
             p.add_argument('pointer');p.add_argument('value');p.add_argument('output',type=Path)
     rp=subs.add_parser('reopen',help='核对归档并重新计算');rp.add_argument('directory',type=Path)
+    for cmd in ('trial-sheet','trial-report'):
+        p=subs.add_parser(cmd,help='创建独立试卷记录' if cmd=='trial-sheet' else '根据冻结区间审核试卷修短量')
+        p.add_argument('directory',type=Path)
+        if cmd=='trial-report':p.add_argument('log',type=Path)
+        p.add_argument('output',type=Path)
     a=parser.parse_args(argv)
     try:
         if a.command=='new':
             write_new(a.output,read_score(Path(__file__).parent/'examples/tidal-garden.json'))
             print("已保存可编辑项目",a.output);return 0
+        if a.command in ('trial-sheet','trial-report'):
+            from trials import blank_log,evaluate,report_text
+            s,p=reopen(a.directory)
+            score_hash=digest(a.directory/'score.json');plan_hash=digest(a.directory/'plan.json')
+            if a.command=='trial-sheet':
+                write_new(a.output,blank_log(p,score_hash,plan_hash))
+                print("已生成待填试卷表，请记录操作者、数据来源、修短量与捏形前实测直径。")
+            else:
+                result=evaluate(s,p,read_score(a.log),score_hash,plan_hash)
+                write_new(a.output,result);print(report_text(result))
+            print("已保存",a.output)
+            return 0
         if a.command=='reopen':
             s,p=reopen(a.directory)
             return report(s,p)

@@ -1,5 +1,6 @@
 """Typeset the full-scale placement plate, bill of materials and cut maps as vector PDF."""
 import math
+import re
 from pathlib import Path
 import fitz
 from model import FAMILY, ORIGIN, STATUS
@@ -250,5 +251,10 @@ def write_print(directory,s,plan):
     doc.set_metadata({'title':s['title']+' — Curl Allowance','author':'Curl Allowance','subject':origins(s)})
     doc.subset_fonts()
     doc.save(str(Path(directory)/'kit.pdf'),garbage=4,deflate=True,no_new_id=True)
-    (Path(directory)/'placement.svg').write_text(doc[0].get_svg_image(),encoding='utf-8')
+    svg=doc[0].get_svg_image()
+    root,separator,body=svg.partition('>')
+    # MuPDF's viewBox is in PDF points. Explicit mm preserve the print scale in CSS/SVG.
+    root=re.sub(r'\bwidth="[^"]+"', 'width="210mm"', root, count=1)
+    root=re.sub(r'\bheight="[^"]+"', 'height="297mm"', root, count=1)
+    (Path(directory)/'placement.svg').write_text(root+separator+body,encoding='utf-8')
     doc.close()

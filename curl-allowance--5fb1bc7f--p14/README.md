@@ -20,7 +20,7 @@ python curl.py export my-class-edited.json class-kit
 python curl.py reopen class-kit
 ```
 
-这一处修改将金色 O4 的预裁长从 79 mm 改为 102 mm。打开 `class-kit/kit.pdf`，打印选 A4 / 实际大小 / 100%，关闭缩放适配。量尺检查首张标出的 50 mm，再按裁图上列出的毫米坐标量切。裁图的比例条各自归一到原料全长。PDF 及 SVG 可离线打开。将 `class-kit/score.json` 复制出来即可接着创作，`set` 与 `export` 均使用新的目标名称。
+这一处修改将金色 O4 的预裁长从 79 mm 改为 102 mm。打开 `class-kit/kit.pdf`，打印选 A4 / 实际大小 / 100%，关闭缩放适配。量尺检查首张标出的 50 mm，再按裁图上列出的毫米坐标量切。裁图的比例条各自归一到原料全长。PDF 及 SVG 可离线打开。两份定位图均为 A4，SVG 根节点以 210 mm × 297 mm 指定自然打印尺寸。复开时还会在两份成品中分别读取 50 mm 校尺的实际向量长度与位置。V1 旧 SVG 可使用同包 score.json 重新导出。将 `class-kit/score.json` 复制出来即可接着创作，`set` 与 `export` 均使用新的目标名称。
 
 | 输出 | 用法 |
 |---|---|
@@ -55,6 +55,25 @@ python curl.py reopen class-kit
 
 每批先检验最长单件、总量和给定长度门槛所需的件数，再按剩余长度对称性去重并完全搜索。搜索完仍无解会记录状态数。同一份项目及预算可重算搜索。退出码 0 表示完整可排，2 为无效输入、依赖或读写错误，3 为上界方案不可行，4 为搜索预算用完且无已证不可行批次。多批混合时每批独立标注。失败方案同样可导出，PDF 会显示相应纸批的见证。物理用量可能落在低端，区间上沿不可排只针对该保守备料要求。总单件数上限 240、原料上限 200，每批默认 100000 个搜索状态。
 
+## 独立试卷：验证修短后的实际用量
+
+备课前先导出一份预测。用同批同组纸另做若干试件，保留每次试卷的操作者、日期、来源、纸批、实际取用的纸条长度和最后剪掉的总量。若需换取更长的单根纸，填入该根的实际起始长度。纸条最终用量含粘接端；试卷在与标定相同的放卷阶段读直径。单批次预测和试卷记录各自保留来源类型，控制台与报告均可区分。
+
+```sh
+python curl.py trial-sheet demo class-trials.json
+# 编辑 class-trials.json 的来源、操作者及实际试卷读数，然后保存
+python curl.py trial-report demo class-trials.json class-trial-report.json
+
+# 跑已填好的模拟课堂例，不需手动录入
+python curl.py trial-report demo examples/trial-session.json simulated-report.json
+```
+
+`trial-sheet` 从已保存的预测生成 16 行待填记录，并绑定项目与预测文件的 SHA-256。一次记录对应一个操作者和一次量测来源，`origin` 填 `measured` 或 `simulated`，`source`、`operator`、`date` 必填。各次试件的 `id` 唯一，也可复制一行并改编号来重复试卷。每行 `part` 对应原部件，`blank_mm` 预填课程预裁长，实际另取长度时请修改；`trim_mm` 填修短总长，`release_mm` 填捏形前实读直径。两条读数均留空时记为待测，只填一条将报错。
+
+只有达到原目标直径的独立试件参与区间命中统计。报告逐件保存两端预测值、预裁量、最终用量和超预裁量，并按纸批汇总。课程样例的 7 条教学模拟记录中，5 件直径达标，其中 2 件落于区间，1 件低于下界，2 件高于上界；另有 1 件直径偏离、1 件待测。朱色 V1 在达标时用 216 mm，超原预裁 10 mm。金色 O4 用 79 mm，略高于连续区间上端，仍在整毫米预裁额内。试卷数据不会回填原标定或改写生产切图。若据此修改标定，应另存后重新出包、使用新的独立试件验证。
+
+这批模拟读数专为覆盖各结果而构造，没有估计真实覆盖率或课室节材率。另应记录并自行判断胶合、成形美观及湿度变化。[模拟试卷表](examples/trial-session.json) · [逐件报告](evidence/v3/trial-report.json) · [实际 CLI 与三色守恒核对](evidence/v3/cli.txt)
+
 ## 需求、参照与差距
 
 | 真实参照 | 据此作出的设计与已知差距 |
@@ -71,10 +90,11 @@ python curl.py reopen class-kit
 python v0_check.py
 python selfcheck.py
 python evidence/run.py
+python evidence/trial-replay.py
 # 重生成审图用 PNG 另需 Pillow
 python evidence/render.py
 ```
 
-[真实操作记录](evidence/cli-run.txt) 含编辑、导出、复开、错误码与打印校尺向量复核。[自动检查](evidence/test-run.txt) 包括 180 个小实例与独立笛卡尔枚举的对照、跨批、双套守恒、改动档案检测。[四种版面试排](evidence/four-directions.png) · [实际页面缩略图](evidence/all-pages.png) · [V0 条件](versions/V0.md) · [V1 交付记录](versions/V1.md)
+[真实操作记录](evidence/cli-run.txt) 含编辑、导出、复开、错误码与打印校尺向量复核。[V1 自动检查](evidence/test-run.txt) 包括 180 个小实例与独立笛卡尔枚举的对照、跨批、双套守恒、改动档案检测。[四种版面试排](evidence/four-directions.png) · [实际页面缩略图](evidence/all-pages.png) · [V0 条件](versions/V0.md) · [V1 交付记录](versions/V1.md) · [V2 双格式实尺](versions/V2.md) · [V3 留出试卷与证据](versions/V3.md)
 
 数值检验限于软件、合成样本与离散排料；湿度、捏形手法、纸条纤维、实体打印比例和胶水对成形的影响尚待实物试制。此版本以命令和固定 A4 印样交付，未设计窄屏交互。图样可由教师复制修改。[创作与依赖授权](LICENSES.md)

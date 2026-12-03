@@ -89,6 +89,22 @@ class Mechanics(unittest.TestCase):
         s['stocks']=[r for r in s['stocks'] if r['batch']!='V']
         self.assertEqual(compile_score(s)['groups']['V']['reason'],'longest')
 
+    def test_print_geometry_with_consistent_hashes(self):
+        import hashlib
+        import shutil
+        from curl import reopen
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td)/'kit';shutil.copytree(BASE/'demo',folder)
+            svg=folder/'placement.svg';original=svg.read_text()
+            raw=folder/'manifest.json';manifest=read_score(raw)
+            for old,new,expected in [('width="210mm"','width="595.2756"','毫米单位'),
+                                     ('viewBox="0 0','viewBox="0 20','校尺')]:
+                text=original.replace(old,new,1);self.assertNotEqual(text,original)
+                svg.write_text(text)
+                manifest['sha256']['placement.svg']=hashlib.sha256(svg.read_bytes()).hexdigest()
+                raw.write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(InputError,expected):reopen(folder)
+
     def test_real_cli_save_print_reopen_errors(self):
         def call(*args,code=0):
             cp=subprocess.run([sys.executable,str(BASE/'curl.py'),*map(str,args)],capture_output=True,text=True)
