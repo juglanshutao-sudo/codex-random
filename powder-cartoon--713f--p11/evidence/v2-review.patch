@@ -1,0 +1,124 @@
+--- a/print.js
++++ b/print.js
+@@ -4,11 +4,15 @@
+   const {geometry,random}=root.Pounce||require('./engine.js');
+   const defaults={format:'night-pounce/1',moth:'luna',spacing:1.25,spread:.42,dx:0,dy:0,seed:713};
+   const limits={spacing:[.75,2.5],spread:[.1,1.35],dx:[-4,4],dy:[-4,4],seed:[0,999999]};
++  const parameterNames={spacing:'目标孔距',spread:'粉末扩散',dx:'B 版横移',dy:'B 版纵移'};
++  const millimeterStep=.001;
+   function validate(v){
+     if(!v || v.format!==defaults.format || !catalog.some(x=>x.id===v.moth))throw Error('配方格式或图版名称无效');
+     const recipe={format:v.format,moth:v.moth};
+     for(const [key,[lo,hi]] of Object.entries(limits)){
+       if(typeof v[key]!=='number'||!Number.isFinite(v[key])||v[key]<lo||v[key]>hi||(key==='seed'&&!Number.isInteger(v[key]))) throw Error('参数超出范围：'+key);
++      if(key!=='seed' && Number(v[key].toFixed(3))!==v[key])
++        throw Error(parameterNames[key]+'支持至 0.001 毫米，请调整配方数值。');
+       recipe[key]=v[key];
+     }
+     return recipe;
+@@ -62,7 +66,7 @@
+       }
+     }
+     for(const [index,key] of ['A','B'].entries()){
+-      const shift=proof&&key==='B'?' transform="translate('+n(r.dx*3.2)+' '+n(r.dy*3.2)+')"':'';
++      const shift=proof&&key==='B'?' transform="translate('+Number((r.dx*3.2).toFixed(4))+' '+Number((r.dy*3.2).toFixed(4))+')"':'';
+       const style=stage==='drawing'?'fill="none" stroke="'+color[index]+'" stroke-width="1.2" stroke-linecap="round"':'fill="'+(master?'#181b18':color[index])+'"';
+       contents+='<g data-separation="'+key+'" '+style+shift+'>'+groups[key].join('')+'</g>';
+     }
+@@ -76,7 +80,7 @@
+     const r=validate(recipe),lines=paths(r);
+     return '<svg xmlns="http://www.w3.org/2000/svg" width="600mm" height="143.75mm" viewBox="0 0 1920 460"><title>夜蛾工序三联</title>'+['drawing','pins','proof'].map((s,i)=>plate(r,s,{lines,prefix:'tri'+i}).replace('<svg ','<svg x="'+i*640+'" y="0" ').replace('width="200mm" height="143.75mm"','width="640" height="460"')).join('')+'</svg>';
+   }
+-  const api={defaults,limits,validate,paths,plate,triptych};
++  const api={defaults,limits,parameterNames,millimeterStep,validate,paths,plate,triptych};
+   root.Print=api;
+   if(typeof module!=='undefined') module.exports=api;
+ })(globalThis);
+--- a/check.cjs
++++ b/check.cjs
+@@ -26,6 +26,8 @@
+   assert(wide/tight>3.95 && wide/tight<4.05);
+   summary[item.id]={fine:count(fine),coarse:count(coarse),default:count(print.paths(r)),tightRms:tight,wideRms:wide,sha256:checksum(base)};
+ }
+-for(const bad of [{seed:-2},{seed:1.2},{seed:NaN},{spread:0},{spacing:9},{dx:null},{moth:'x'},{format:'?'}]) assert.throws(()=>print.validate({...print.defaults,...bad}));
++assert.equal(print.validate({...print.defaults,spacing:1.273}).spacing,1.273);
++assert(print.plate({...print.defaults,dx:.001}).includes('translate(0.0032 0)'));
++for(const bad of [{spacing:1.2731},{spread:.42301},{dx:.00001},{seed:-2},{seed:1.2},{seed:NaN},{spread:0},{spacing:9},{dx:null},{moth:'x'},{format:'?'}]) assert.throws(()=>print.validate({...print.defaults,...bad}));
+ assert.throws(()=>engine.geometry({start:[0,0],segs:[]},0));
+ console.log(JSON.stringify(summary,null,2));
+--- a/ui.js
++++ b/ui.js
+@@ -1,17 +1,17 @@
+ (() => {
+   'use strict';
+   const $=id=>document.getElementById(id);
+-  const {defaults,limits,paths,plate,triptych,validate}=Print;
++  const {defaults,limits,parameterNames,millimeterStep,paths,plate,triptych,validate}=Print;
+   let recipe={...defaults}, stage='proof',compare=false,queued=false;
+   let cachedKey='',lines;
+-  const knobs=[['spacing','目标孔距',.05],['spread','粉末扩散',.01],['dx','B 版横移',.1],['dy','B 版纵移',.1]];
++  const knobs=Object.entries(parameterNames);
+   const icons=[
+     'M20 16 Q14 6 2 5 Q5 12 12 16 Q8 22 13 23 Q18 24 12 29 Q20 26 20 18 Q21 24 28 29 Q23 23 27 23 Q32 20 28 16 Q37 12 38 5 Q27 6 20 16Z',
+     'M20 14 Q14 4 7 3 Q4 10 8 19 Q10 23 14 21 Q12 28 17 29 Q20 28 20 20 Q20 28 23 29 Q28 28 26 21 Q31 23 32 19 Q36 10 33 3 Q26 3 20 14Z',
+     'M20 13 Q9 8 1 11 Q6 12 13 17 L17 18 Q16 24 19 25 L20 29 L21 25 Q24 24 23 18 L27 17 Q34 12 39 11 Q31 8 20 13Z'
+   ];
+   $('catalog').innerHTML=Moths.catalog.map((a,i)=>'<button data-moth="'+a.id+'"><svg aria-hidden="true" viewBox="0 0 40 32"><rect width="40" height="32" fill="'+a.ground+'"/><path fill="'+a.colors[0]+'" d="'+icons[i]+'"/></svg><span>'+a.name+'</span><small>'+a.latin+'</small></button>').join('');
+-  $('controls').innerHTML=knobs.map(([k,label,step])=>'<div class="param"><div><label for="'+k+'">'+label+'</label><output id="v-'+k+'" for="'+k+'"></output></div><input id="'+k+'" type="range" min="'+limits[k][0]+'" max="'+limits[k][1]+'" step="'+step+'"></div>').join('');
++  $('controls').innerHTML=knobs.map(([k,label])=>'<div class="param"><div><label for="'+k+'">'+label+'</label><output id="v-'+k+'" for="'+k+'"></output></div><input id="'+k+'" type="range" min="'+limits[k][0]+'" max="'+limits[k][1]+'" step="'+millimeterStep+'"></div>').join('');
+   function draw(){
+     queued=false;
+     const art=Moths.catalog.find(a=>a.id===recipe.moth);
+@@ -31,7 +31,7 @@
+     $('compare').setAttribute('aria-pressed',compare);
+     for(const [k] of knobs){
+       $(k).value=recipe[k];
+-      $('v-'+k).textContent=recipe[k].toFixed(k==='dx'||k==='dy'?1:2)+' mm';
++      $('v-'+k).textContent=String(recipe[k])+' mm';
+     }
+     $('seed').value=recipe.seed;
+   }
+--- a/evidence/check.py
++++ b/evidence/check.py
+@@ -3,11 +3,12 @@
+ from functools import partial
+ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+ from threading import Thread
+-import json, tempfile, xml.etree.ElementTree as ET
++import json, tempfile, sys, xml.etree.ElementTree as ET
+ from playwright.sync_api import sync_playwright
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-OUT = ROOT / 'evidence'
++OUT = Path(sys.argv[1]) if len(sys.argv)>1 else Path(tempfile.mkdtemp(prefix='nocturnes-check-'))
++OUT.mkdir(exist_ok=True,parents=True)
+ N = {'s': 'http://www.w3.org/2000/svg'}
+ def inspect(svg):
+     root = ET.parse(svg).getroot()
+@@ -40,7 +41,7 @@
+     errors=[]
+     page.on('pageerror',lambda exc:errors.append(str(exc)))
+     page.goto(base+'index.html')
+-    page.screenshot(path=OUT/'v1-desktop.png')
++    page.screenshot(path=OUT/'desktop.png')
+     current=page.locator('#field').inner_html()
+     for name in ['drawing','pins','proof']:
+         page.locator(f'[data-stage="{name}"]').click()
+@@ -55,7 +56,7 @@
+     page.locator('#compare').click()
+     assert page.locator('#field [data-separation="B"]').first.get_attribute('transform')=='translate(0 0)'
+     assert page.locator('#field [data-separation="B"]').last.get_attribute('transform')=='translate(8.64 -2.88)'
+-    page.screenshot(path=OUT/'v1-compare.png')
++    page.screenshot(path=OUT/'compare.png')
+     downloaded={}
+     for mode in ['pinA','pinB','proof','triptych','recipe']:
+         with page.expect_download() as dl:
+@@ -72,7 +73,7 @@
+     assert restored==page.locator('#field svg').evaluate('(e)=>e.outerHTML')
+     page.locator('#reset').click()
+     page.set_viewport_size({'width':390,'height':844});page.evaluate('window.scrollTo(0,0)')
+-    page.wait_for_timeout(400);page.screenshot(path=OUT/'v1-mobile.png',full_page=True)
++    page.wait_for_timeout(400);page.screenshot(path=OUT/'mobile.png',full_page=True)
+     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+     page.goto(base+'plates/luna-triptych.svg')
+     assert page.locator('svg > svg').count()==3

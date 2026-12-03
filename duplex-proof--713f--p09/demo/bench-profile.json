@@ -1,0 +1,54 @@
+{
+  "format": "duplex-proof/profile-1",
+  "paper_mm": [
+    210.0,
+    297.0
+  ],
+  "edge": "long",
+  "source": "Digital fixture: +1.50 and -0.70 mm at sheet center, +0.32 degrees; readings rounded to 0.01 mm",
+  "offsets_mm": {
+    "A": [
+      2.19,
+      -1.16
+    ],
+    "B": [
+      2.19,
+      -0.23
+    ],
+    "C": [
+      0.81,
+      -0.24
+    ],
+    "D": [
+      0.81,
+      -1.17
+    ]
+  },
+  "center_motion_dx_dy_mm_clockwise_deg": [
+    1.5,
+    -0.700000000000017,
+    0.3203935805068012
+  ],
+  "residual_observed_minus_fitted_mm": {
+    "A": [
+      -0.0018965618821304986,
+      0.002196287497650218
+    ],
+    "B": [
+      0.0006988082809300522,
+      0.0039419267778022515
+    ],
+    "C": [
+      0.0018965618821482622,
+      -0.0021962874976679814
+    ],
+    "D": [
+      -0.0006988082809478158,
+      -0.0039419267778271205
+    ]
+  },
+  "rms_residual_mm": 0.0034962655419975637,
+  "max_residual_mm": 0.0040033885316406335,
+  "inspection_threshold_mm": 0.3,
+  "inspection_required": false
+}

@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P09",
+  "slot": "P09",
+  "category": "D",
+  "owner": "/root/p09",
+  "project_path": "duplex-proof--713f--p09",
+  "title": "双面试印台",
+  "summary": "卡牌制作者校准双面印张的方向与套准",
+  "core_mechanism": "翻边坐标反射、四角测量拟合与逐卡前后面几何复核",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "accepted": false,
+  "exploratory": false,
+  "run": "python3 proof.py deck examples/deck.json --edge long --out my-cards",
+  "demo": "demo/print-long/cards.pdf",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1-tests.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v3-tests.txt",
+    "evidence/contact-sheet.jpg"
+  ],
+  "demand_evidence": "https://shufflekit.com/tutorials/print-at-home",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P09/final.md",
+  "purpose": "卡牌制作者校准双面印张的方向与套准",
+  "main_user_action": "用四角试印读数生成补偿印张、逐卡透视叠图与打印机档案",
+  "inputs_outputs": "牌面牌背或内置卡面定义、份数、四角毫米读数 → A4双面PDF、透视预检、机型档与逐卡误差报告",
+  "reviewed_implementation": "d363059d7c8745f2396ab9e7a5137d1beec14b57"
+}

@@ -1,0 +1,5 @@
+Compared both exact endgame variations; explored another continuation until terminal; study board and selected stone intact.
+Switch between study and free replay; restored replay cursor and selected study piece across refresh.
+Imported unfinished 1-ply record stays at 1 / 1 after 850 ms, including across reload; explicit resume permits AI response to 2 / 2.
+Desktop: four openings, AI reply, 4×4 whole game, winner, export/import, invalid file, cursor persistence, branch and both study landings; no uncaught errors or external fetches.
+Mobile 390×844: localhost start; context switched offline before touch remove/select/jump, local AI replies, no horizontal overflow.

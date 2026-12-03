@@ -1,0 +1,21 @@
+{
+  "title": "风口的回声",
+  "tempo": 88,
+  "standard": ["G3", "D4", "A4", "E5"],
+  "tunings": [
+    {"name":"常规定弦", "strings":["G3","D4","A4","E5"]},
+    {"name":"交叉定弦", "strings":["A3","E4","A4","E5"]}
+  ],
+  "max_stop": 14,
+  "max_span": 5,
+  "events": [
+    {"notes":["A3","E4"],"beats":1.5}, {"notes":["A4"],"beats":0.5},
+    {"notes":["B4","E5"],"beats":1}, {"notes":["A4","A4"],"beats":1},
+    {"notes":["E4","A4"],"beats":1}, {"notes":["F#4","B4"],"beats":1},
+    {"notes":["A4","C#5"],"beats":1.5}, {"notes":[],"beats":0.5},
+    {"notes":["B4","F#5"],"beats":1}, {"notes":["F#5","C#6"],"beats":0.5},
+    {"notes":["B4","E5"],"beats":0.5}, {"notes":["A4","A4"],"beats":2},
+    {"notes":["F#4","C#5"],"beats":1}, {"notes":["E4","B4"],"beats":1},
+    {"notes":["A3","E4","A4"],"beats":2}
+  ]
+}

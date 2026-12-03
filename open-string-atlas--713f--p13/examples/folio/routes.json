@@ -1,0 +1,853 @@
+{
+  "title": "风口的回声",
+  "tempo": 88,
+  "standard": [
+    55,
+    62,
+    69,
+    76
+  ],
+  "max_stop": 14,
+  "max_span": 5,
+  "events": [
+    {
+      "sound": [
+        57,
+        64
+      ],
+      "beats": 1.5,
+      "pins": null
+    },
+    {
+      "sound": [
+        69
+      ],
+      "beats": 0.5,
+      "pins": null
+    },
+    {
+      "sound": [
+        71,
+        76
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        69,
+        69
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        64,
+        69
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        66,
+        71
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        69,
+        73
+      ],
+      "beats": 1.5,
+      "pins": null
+    },
+    {
+      "sound": [],
+      "beats": 0.5,
+      "pins": null
+    },
+    {
+      "sound": [
+        71,
+        78
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        78,
+        85
+      ],
+      "beats": 0.5,
+      "pins": null
+    },
+    {
+      "sound": [
+        71,
+        76
+      ],
+      "beats": 0.5,
+      "pins": null
+    },
+    {
+      "sound": [
+        69,
+        69
+      ],
+      "beats": 2,
+      "pins": null
+    },
+    {
+      "sound": [
+        66,
+        73
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        64,
+        71
+      ],
+      "beats": 1,
+      "pins": null
+    },
+    {
+      "sound": [
+        57,
+        64,
+        69
+      ],
+      "beats": 2,
+      "pins": null
+    }
+  ],
+  "tunings": [
+    {
+      "name": "常规定弦",
+      "strings": [
+        55,
+        62,
+        69,
+        76
+      ],
+      "possible": true,
+      "cost": 54,
+      "shift_distance": 2,
+      "open_count": 7,
+      "path": [
+        {
+          "event": 1,
+          "beats": 1.5,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 4,
+          "choices": 3,
+          "notes": [
+            {
+              "sound": 57,
+              "written": 57,
+              "string": 4,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 64,
+              "written": 64,
+              "string": 3,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 2,
+          "beats": 0.5,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 0,
+          "choices": 29,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 3,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 2,
+          "choices": 9,
+          "notes": [
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 76,
+              "written": 76,
+              "string": 1,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 4,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 2,
+          "choices": 8,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 3,
+              "stop": 7,
+              "finger": 4
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 5,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 2,
+          "choices": 9,
+          "notes": [
+            {
+              "sound": 64,
+              "written": 64,
+              "string": 3,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 6,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 6,
+          "choices": 9,
+          "notes": [
+            {
+              "sound": 66,
+              "written": 66,
+              "string": 3,
+              "stop": 4,
+              "finger": 2
+            },
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 7,
+          "beats": 1.5,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 7,
+          "choices": 18,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 3,
+              "stop": 7,
+              "finger": 4
+            },
+            {
+              "sound": 73,
+              "written": 73,
+              "string": 2,
+              "stop": 4,
+              "finger": 2
+            }
+          ]
+        },
+        {
+          "event": 8,
+          "beats": 0.5,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 0,
+          "choices": 14,
+          "notes": []
+        },
+        {
+          "event": 9,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 4,
+          "choices": 11,
+          "notes": [
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 78,
+              "written": 78,
+              "string": 1,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 10,
+          "beats": 0.5,
+          "anchor": 3,
+          "shift": 1,
+          "effort": 5,
+          "choices": 8,
+          "notes": [
+            {
+              "sound": 78,
+              "written": 78,
+              "string": 2,
+              "stop": 9,
+              "finger": 4
+            },
+            {
+              "sound": 85,
+              "written": 85,
+              "string": 1,
+              "stop": 9,
+              "finger": 4
+            }
+          ]
+        },
+        {
+          "event": 11,
+          "beats": 0.5,
+          "anchor": 2,
+          "shift": -1,
+          "effort": 2,
+          "choices": 9,
+          "notes": [
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 76,
+              "written": 76,
+              "string": 1,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 12,
+          "beats": 2,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 2,
+          "choices": 8,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 3,
+              "stop": 7,
+              "finger": 4
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 13,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 4,
+          "choices": 13,
+          "notes": [
+            {
+              "sound": 66,
+              "written": 66,
+              "string": 3,
+              "stop": 4,
+              "finger": 2
+            },
+            {
+              "sound": 73,
+              "written": 73,
+              "string": 2,
+              "stop": 4,
+              "finger": 2
+            }
+          ]
+        },
+        {
+          "event": 14,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 4,
+          "choices": 11,
+          "notes": [
+            {
+              "sound": 64,
+              "written": 64,
+              "string": 3,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 15,
+          "beats": 2,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 4,
+          "choices": 3,
+          "notes": [
+            {
+              "sound": 57,
+              "written": 57,
+              "string": 4,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 64,
+              "written": 64,
+              "string": 3,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "交叉定弦",
+      "strings": [
+        57,
+        64,
+        69,
+        76
+      ],
+      "possible": true,
+      "cost": 38,
+      "shift_distance": 1,
+      "open_count": 14,
+      "path": [
+        {
+          "event": 1,
+          "beats": 1.5,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 0,
+          "choices": 14,
+          "notes": [
+            {
+              "sound": 57,
+              "written": 55,
+              "string": 4,
+              "stop": 0,
+              "finger": 0
+            },
+            {
+              "sound": 64,
+              "written": 62,
+              "string": 3,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 2,
+          "beats": 0.5,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 0,
+          "choices": 28,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 3,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 2,
+          "choices": 17,
+          "notes": [
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 76,
+              "written": 76,
+              "string": 1,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 4,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 2,
+          "choices": 6,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 67,
+              "string": 3,
+              "stop": 5,
+              "finger": 3
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 5,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 0,
+          "choices": 28,
+          "notes": [
+            {
+              "sound": 64,
+              "written": 62,
+              "string": 3,
+              "stop": 0,
+              "finger": 0
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 6,
+          "beats": 1,
+          "anchor": 2,
+          "shift": 0,
+          "effort": 4,
+          "choices": 9,
+          "notes": [
+            {
+              "sound": 66,
+              "written": 64,
+              "string": 3,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 7,
+          "beats": 1.5,
+          "anchor": 3,
+          "shift": 1,
+          "effort": 3,
+          "choices": 15,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            },
+            {
+              "sound": 73,
+              "written": 71,
+              "string": 3,
+              "stop": 9,
+              "finger": 4
+            }
+          ]
+        },
+        {
+          "event": 8,
+          "beats": 0.5,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 0,
+          "choices": 14,
+          "notes": []
+        },
+        {
+          "event": 9,
+          "beats": 1,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 5,
+          "choices": 16,
+          "notes": [
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 78,
+              "written": 78,
+              "string": 1,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 10,
+          "beats": 0.5,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 5,
+          "choices": 8,
+          "notes": [
+            {
+              "sound": 78,
+              "written": 78,
+              "string": 2,
+              "stop": 9,
+              "finger": 4
+            },
+            {
+              "sound": 85,
+              "written": 85,
+              "string": 1,
+              "stop": 9,
+              "finger": 4
+            }
+          ]
+        },
+        {
+          "event": 11,
+          "beats": 0.5,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 3,
+          "choices": 17,
+          "notes": [
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            },
+            {
+              "sound": 76,
+              "written": 76,
+              "string": 1,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 12,
+          "beats": 2,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 3,
+          "choices": 6,
+          "notes": [
+            {
+              "sound": 69,
+              "written": 67,
+              "string": 3,
+              "stop": 5,
+              "finger": 2
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        },
+        {
+          "event": 13,
+          "beats": 1,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 5,
+          "choices": 11,
+          "notes": [
+            {
+              "sound": 66,
+              "written": 64,
+              "string": 4,
+              "stop": 9,
+              "finger": 4
+            },
+            {
+              "sound": 73,
+              "written": 71,
+              "string": 3,
+              "stop": 9,
+              "finger": 4
+            }
+          ]
+        },
+        {
+          "event": 14,
+          "beats": 1,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 3,
+          "choices": 18,
+          "notes": [
+            {
+              "sound": 64,
+              "written": 62,
+              "string": 3,
+              "stop": 0,
+              "finger": 0
+            },
+            {
+              "sound": 71,
+              "written": 71,
+              "string": 2,
+              "stop": 2,
+              "finger": 1
+            }
+          ]
+        },
+        {
+          "event": 15,
+          "beats": 2,
+          "anchor": 3,
+          "shift": 0,
+          "effort": 0,
+          "choices": 14,
+          "notes": [
+            {
+              "sound": 57,
+              "written": 55,
+              "string": 4,
+              "stop": 0,
+              "finger": 0
+            },
+            {
+              "sound": 64,
+              "written": 62,
+              "string": 3,
+              "stop": 0,
+              "finger": 0
+            },
+            {
+              "sound": 69,
+              "written": 69,
+              "string": 2,
+              "stop": 0,
+              "finger": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

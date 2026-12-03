@@ -1,0 +1,5 @@
+4/4 inputs rejected at line 2, empty stdout
+valid signed fractional/trailing decimal and mixed case end-to-end OK
+offset 0 flagged local first_groups []
+offset 0.1 flagged local first_groups [[1, 2]]
+junction first_groups [[3], [9, 10, 11]]

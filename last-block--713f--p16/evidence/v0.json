@@ -1,0 +1,40 @@
+{
+  "samples": [
+    {
+      "inks": 2,
+      "permutations": 2,
+      "order": [
+        "clay",
+        "ochre"
+      ],
+      "sum_squared_error": 4.561728,
+      "independent_minimum": 4.561728,
+      "relief": [
+        16,
+        8
+      ]
+    },
+    {
+      "inks": 4,
+      "permutations": 24,
+      "order": [
+        "midnight",
+        "estuary",
+        "clay",
+        "ochre"
+      ],
+      "sum_squared_error": 5.213192,
+      "independent_minimum": 5.213192,
+      "relief": [
+        20,
+        15,
+        10,
+        5
+      ]
+    }
+  ],
+  "incompatible_single_coats": {
+    "independent_blocks_sse": 0,
+    "reduction_sse": 759.1778
+  }
+}

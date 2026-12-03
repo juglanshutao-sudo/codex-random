@@ -1,0 +1,24 @@
+{
+  "protocol_version": "4.1",
+  "batch_id": "20261202-713f199d",
+  "project_id": "20261202-713f199d-P08",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "name": "返始排练路书",
+  "category": "C",
+  "claim_event_id": "20261202-713f199d-claim-P08",
+  "transaction_id": "20261202-713f199d-claim",
+  "based_on_coordination_commit": "7b1f7482411f9314e35edc10d0f2539105eff683",
+  "claim_sequence": 1667,
+  "purpose": "演奏者把反复与跳奏展开成可逐次定位的小节",
+  "main_user_action": "演奏者把反复与跳奏展开成可逐次定位的小节",
+  "core_mechanism": "MusicXML反复栈、房号与D.S./Coda导航状态机，生成双向小节索引和错误见证",
+  "inputs_outputs": "乐谱→展开播放路线和小节出现表",
+  "distinct_from_related_projects": [
+    "已有排练提示及换页工具不解释反复和跳奏的控制流"
+  ],
+  "project_path": "score-awake--713f--p08",
+  "work_branch": "lab/create-20261202-713f199d",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:48:02.598805+00:00"
+}

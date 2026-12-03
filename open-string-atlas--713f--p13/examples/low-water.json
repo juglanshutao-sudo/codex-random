@@ -1,0 +1,54 @@
+{
+  "title": "桥下的低音",
+  "tempo": 88,
+  "standard": [
+    "G3",
+    "D4",
+    "A4",
+    "E5"
+  ],
+  "tunings": [
+    {
+      "name": "常规定弦",
+      "strings": [
+        "G3",
+        "D4",
+        "A4",
+        "E5"
+      ]
+    },
+    {
+      "name": "交叉定弦",
+      "strings": [
+        "A3",
+        "E4",
+        "A4",
+        "E5"
+      ]
+    }
+  ],
+  "max_stop": 14,
+  "max_span": 5,
+  "events": [
+    {
+      "notes": [
+        "G3",
+        "D4"
+      ],
+      "beats": 2
+    },
+    {
+      "notes": [
+        "A3",
+        "E4"
+      ],
+      "beats": 1
+    },
+    {
+      "notes": [
+        "G3"
+      ],
+      "beats": 1
+    }
+  ]
+}

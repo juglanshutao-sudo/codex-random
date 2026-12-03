@@ -1,0 +1,16 @@
+; Lantern Loom — synthetic cave field book.  Distances in metres.
+; Compass reversed on one observation. A blind spur joins the south chamber.
+*data normal from to tape compass clino
+*units tape metres
+*units compass clino degrees
+a b 8 270 0
+b c 6 0 0
+c a 10 233.130102354156 0
+a d 6 180 0
+d b 10 53.130102354156 0
+d e 4 125 -30
+; Another survey component, a vertical-sided loop with a short tape reading.
+*data normal compass clino tape from to
+90 0 3 x y
+0 90 4 y z
+270 -53.130102354156 4 z x

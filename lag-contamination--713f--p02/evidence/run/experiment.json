@@ -1,0 +1,44 @@
+{
+  "n": 256,
+  "rho": 0.8,
+  "last_lag": 12,
+  "reps": 200,
+  "profile_seed": 71302,
+  "bootstrap_seed": 1000071302,
+  "bootstrap_draws": 999,
+  "cases_start_width_shift": {
+    "clean": [
+      128,
+      1,
+      0
+    ],
+    "mid5": [
+      128,
+      1,
+      5
+    ],
+    "mid10": [
+      128,
+      1,
+      10
+    ],
+    "mid15": [
+      128,
+      1,
+      15
+    ],
+    "edge15": [
+      0,
+      1,
+      15
+    ],
+    "block15": [
+      126,
+      5,
+      15
+    ]
+  },
+  "primary_case": "mid15",
+  "threshold": 0.35,
+  "primary_met": true
+}

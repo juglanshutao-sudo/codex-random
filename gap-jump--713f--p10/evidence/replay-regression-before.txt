@@ -1,0 +1,4 @@
+Actual V1 Chromium run, served on loopback. Opened a valid partial AI game with one move [[0,0]], then clicked the next replay arrow once.
+Imported record length = 1; after stepping to end: 1 / 1
+Same document 900 ms later without user input: 2 / 2
+Terminal frame of an imported unfinished replay entered the white AI's live turn. Desired: stay at 1 / 1 until explicitly resumed.
