@@ -1,0 +1,787 @@
+{
+  "format": "wedge-notebook/1",
+  "title": "一块面积在投影下还剩多少？",
+  "cells": [
+    {
+      "id": "alpha",
+      "op": "form",
+      "space": "ambient",
+      "terms": [
+        [
+          "1/2",
+          [
+            "dx"
+          ]
+        ],
+        [
+          "1",
+          [
+            "dy"
+          ]
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "term[0]",
+          "raw": [
+            "1/2",
+            [
+              "dx"
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dx"
+          ],
+          "delta": "1/2",
+          "before": "0",
+          "after": "1/2"
+        },
+        {
+          "stage": "term[1]",
+          "raw": [
+            1,
+            [
+              "dy"
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dy"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        }
+      ]
+    },
+    {
+      "id": "beta",
+      "op": "form",
+      "space": "ambient",
+      "terms": [
+        [
+          "1",
+          [
+            "dx"
+          ]
+        ],
+        [
+          "2",
+          [
+            "dy"
+          ]
+        ],
+        [
+          "1",
+          [
+            "dz"
+          ]
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "term[0]",
+          "raw": [
+            1,
+            [
+              "dx"
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dx"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        },
+        {
+          "stage": "term[1]",
+          "raw": [
+            2,
+            [
+              "dy"
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dy"
+          ],
+          "delta": "2",
+          "before": "0",
+          "after": "2"
+        },
+        {
+          "stage": "term[2]",
+          "raw": [
+            1,
+            [
+              "dz"
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dz"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "op": "wedge",
+      "space": "ambient",
+      "terms": [
+        [
+          "1/2",
+          [
+            "dx",
+            "dz"
+          ]
+        ],
+        [
+          "1",
+          [
+            "dy",
+            "dz"
+          ]
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "wedge",
+          "factors": [
+            [
+              "1/2",
+              [
+                "dx"
+              ]
+            ],
+            [
+              "1",
+              [
+                "dx"
+              ]
+            ]
+          ],
+          "repeated": [
+            "dx"
+          ]
+        },
+        {
+          "stage": "wedge",
+          "factors": [
+            [
+              "1/2",
+              [
+                "dx"
+              ]
+            ],
+            [
+              "2",
+              [
+                "dy"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dx",
+            "dy"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        },
+        {
+          "stage": "wedge",
+          "factors": [
+            [
+              "1/2",
+              [
+                "dx"
+              ]
+            ],
+            [
+              "1",
+              [
+                "dz"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dx",
+            "dz"
+          ],
+          "delta": "1/2",
+          "before": "0",
+          "after": "1/2"
+        },
+        {
+          "stage": "wedge",
+          "factors": [
+            [
+              "1",
+              [
+                "dy"
+              ]
+            ],
+            [
+              "1",
+              [
+                "dx"
+              ]
+            ]
+          ],
+          "inversions": 1,
+          "blade": [
+            "dx",
+            "dy"
+          ],
+          "delta": "-1",
+          "before": "1",
+          "after": "0"
+        },
+        {
+          "stage": "wedge",
+          "factors": [
+            [
+              "1",
+              [
+                "dy"
+              ]
+            ],
+            [
+              "2",
+              [
+                "dy"
+              ]
+            ]
+          ],
+          "repeated": [
+            "dy"
+          ]
+        },
+        {
+          "stage": "wedge",
+          "factors": [
+            [
+              "1",
+              [
+                "dy"
+              ]
+            ],
+            [
+              "1",
+              [
+                "dz"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dy",
+            "dz"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "op": "form",
+      "space": "ambient",
+      "terms": [
+        [
+          "2/3",
+          []
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "term[0]",
+          "raw": [
+            "2/3",
+            []
+          ],
+          "inversions": 0,
+          "blade": [],
+          "delta": "2/3",
+          "before": "0",
+          "after": "2/3"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "op": "add",
+      "space": "ambient",
+      "terms": [
+        [
+          "2/3",
+          []
+        ],
+        [
+          "1/2",
+          [
+            "dx",
+            "dz"
+          ]
+        ],
+        [
+          "1",
+          [
+            "dy",
+            "dz"
+          ]
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "left",
+          "blade": [
+            "dx",
+            "dz"
+          ],
+          "delta": "1/2",
+          "before": "0",
+          "after": "1/2"
+        },
+        {
+          "stage": "left",
+          "blade": [
+            "dy",
+            "dz"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        },
+        {
+          "stage": "right",
+          "blade": [],
+          "delta": "2/3",
+          "before": "0",
+          "after": "2/3"
+        }
+      ]
+    },
+    {
+      "id": "on_sheet",
+      "op": "pullback",
+      "space": "sheet",
+      "terms": [
+        [
+          "2/3",
+          []
+        ],
+        [
+          "5/4",
+          [
+            "du",
+            "dv"
+          ]
+        ]
+      ],
+      "trace": [
+        {
+          "stage": {
+            "collect": []
+          },
+          "blade": [],
+          "delta": "2/3",
+          "before": "0",
+          "after": "2/3"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dx",
+              "dz"
+            ],
+            "substitute": "dx"
+          },
+          "factors": [
+            [
+              "1/2",
+              []
+            ],
+            [
+              "1",
+              [
+                "du"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "du"
+          ],
+          "delta": "1/2",
+          "before": "0",
+          "after": "1/2"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dx",
+              "dz"
+            ],
+            "substitute": "dx"
+          },
+          "factors": [
+            [
+              "1/2",
+              []
+            ],
+            [
+              "1",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dv"
+          ],
+          "delta": "1/2",
+          "before": "0",
+          "after": "1/2"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dx",
+              "dz"
+            ],
+            "substitute": "dz"
+          },
+          "factors": [
+            [
+              "1/2",
+              [
+                "du"
+              ]
+            ],
+            [
+              "1/2",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "du",
+            "dv"
+          ],
+          "delta": "1/4",
+          "before": "0",
+          "after": "1/4"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dx",
+              "dz"
+            ],
+            "substitute": "dz"
+          },
+          "factors": [
+            [
+              "1/2",
+              [
+                "dv"
+              ]
+            ],
+            [
+              "1/2",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "repeated": [
+            "dv"
+          ]
+        },
+        {
+          "stage": {
+            "collect": [
+              "dx",
+              "dz"
+            ]
+          },
+          "blade": [
+            "du",
+            "dv"
+          ],
+          "delta": "1/4",
+          "before": "0",
+          "after": "1/4"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dy",
+              "dz"
+            ],
+            "substitute": "dy"
+          },
+          "factors": [
+            [
+              "1",
+              []
+            ],
+            [
+              "2",
+              [
+                "du"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "du"
+          ],
+          "delta": "2",
+          "before": "0",
+          "after": "2"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dy",
+              "dz"
+            ],
+            "substitute": "dy"
+          },
+          "factors": [
+            [
+              "1",
+              []
+            ],
+            [
+              "-1",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dv"
+          ],
+          "delta": "-1",
+          "before": "0",
+          "after": "-1"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dy",
+              "dz"
+            ],
+            "substitute": "dz"
+          },
+          "factors": [
+            [
+              "2",
+              [
+                "du"
+              ]
+            ],
+            [
+              "1/2",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "du",
+            "dv"
+          ],
+          "delta": "1",
+          "before": "0",
+          "after": "1"
+        },
+        {
+          "stage": {
+            "origin": [
+              "dy",
+              "dz"
+            ],
+            "substitute": "dz"
+          },
+          "factors": [
+            [
+              "-1",
+              [
+                "dv"
+              ]
+            ],
+            [
+              "1/2",
+              [
+                "dv"
+              ]
+            ]
+          ],
+          "repeated": [
+            "dv"
+          ]
+        },
+        {
+          "stage": {
+            "collect": [
+              "dy",
+              "dz"
+            ]
+          },
+          "blade": [
+            "du",
+            "dv"
+          ],
+          "delta": "1",
+          "before": "1/4",
+          "after": "5/4"
+        }
+      ]
+    },
+    {
+      "id": "surface_area",
+      "op": "grade",
+      "space": "sheet",
+      "terms": [
+        [
+          "5/4",
+          [
+            "du",
+            "dv"
+          ]
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "grade",
+          "blade": [],
+          "coefficient": "2/3",
+          "keep": false
+        },
+        {
+          "stage": "grade",
+          "blade": [
+            "du",
+            "dv"
+          ],
+          "coefficient": "5/4",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "id": "on_line",
+      "op": "pullback",
+      "space": "line",
+      "terms": [
+        [
+          "2/3",
+          []
+        ]
+      ],
+      "trace": [
+        {
+          "stage": {
+            "collect": []
+          },
+          "blade": [],
+          "delta": "2/3",
+          "before": "0",
+          "after": "2/3"
+        },
+        {
+          "stage": {
+            "origin": [
+              "du",
+              "dv"
+            ],
+            "substitute": "du"
+          },
+          "factors": [
+            [
+              "5/4",
+              []
+            ],
+            [
+              "1",
+              [
+                "dt"
+              ]
+            ]
+          ],
+          "inversions": 0,
+          "blade": [
+            "dt"
+          ],
+          "delta": "5/4",
+          "before": "0",
+          "after": "5/4"
+        },
+        {
+          "stage": {
+            "origin": [
+              "du",
+              "dv"
+            ],
+            "substitute": "dv"
+          },
+          "factors": [
+            [
+              "5/4",
+              [
+                "dt"
+              ]
+            ],
+            [
+              "2",
+              [
+                "dt"
+              ]
+            ]
+          ],
+          "repeated": [
+            "dt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseline",
+      "op": "grade",
+      "space": "line",
+      "terms": [
+        [
+          "2/3",
+          []
+        ]
+      ],
+      "trace": [
+        {
+          "stage": "grade",
+          "blade": [],
+          "coefficient": "2/3",
+          "keep": true
+        }
+      ]
+    }
+  ]
+}
