@@ -5,6 +5,9 @@ from pathlib import Path
 import random
 import sys
 
+from diamond import describe_diamond, diamond, verify_diamond
+from outputs import save
+
 from netcore import (NetError, component_codes, component_count, digest, fields, insist, integer, normal_net,
                      pairs, read_output, reduce_pair, rulebook)
 
@@ -19,12 +22,8 @@ def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=object_pairs)
 
 
-def emit(value, path=None):
-    data = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
-    if path:
-        Path(path).write_text(data, encoding="utf-8")
-    else:
-        print(data, end="")
+def emit(value):
+    print(json.dumps(value, ensure_ascii=False, indent=2))
 
 
 def summary(net, symbols, table):
@@ -129,7 +128,12 @@ def cli(argv=None):
     commands = parser.add_subparsers(dest="cmd", required=True)
     inspect = commands.add_parser("inspect", help="validate a system and list its available pairs")
     execute = commands.add_parser("run", help="execute an editable network")
-    for p in (inspect, execute):
+    square = commands.add_parser("diamond", help="check a commuting square for two currently enabled pairs")
+    square.add_argument("--pair", nargs=2, action="append", metavar=("A", "B"))
+    square.add_argument("--certificate", help="save a portable witness after successful verification")
+    checker = commands.add_parser("check-diamond", help="recompute both legs and verify a port bijection")
+    checker.add_argument("certificate")
+    for p in (inspect, execute, square):
         p.add_argument("book")
         p.add_argument("net")
     execute.add_argument("--fuel", type=int, default=100)
@@ -143,21 +147,26 @@ def cli(argv=None):
     verify.add_argument("trace")
     verify.add_argument("--steps", action="store_true")
     args = parser.parse_args(argv)
-    if args.cmd == "replay":
+    if args.cmd == "check-diamond":
+        describe_diamond(verify_diamond(read(args.certificate)))
+    elif args.cmd == "replay":
         result = replay(read(args.trace))
         print("replay verified")
         describe(result, args.steps)
     else:
         book, net = read(args.book), read(args.net)
-        if args.cmd == "inspect":
+        if args.cmd == "diamond":
+            report = diamond(book, net, args.pair)
+            if report["status"] == "certified":
+                save([args.book, args.net], [(args.certificate, report)])
+            describe_diamond(report)
+            return {"certified": 0, "inapplicable": 3, "counterexample": 4}[report["status"]]
+        elif args.cmd == "inspect":
             symbols, table = rulebook(book)
             emit(summary(normal_net(net, symbols), symbols, table))
         else:
             result = run(book, net, args.fuel, args.schedule, args.seed, args.pick)
-            if args.trace:
-                emit(result, args.trace)
-            if args.save_net:
-                emit(result["final"], args.save_net)
+            save([args.book, args.net], [(args.trace, result), (args.save_net, result["final"])])
             describe(result, args.steps)
     return 0
 

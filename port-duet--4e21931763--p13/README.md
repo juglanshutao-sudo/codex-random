@@ -19,6 +19,26 @@ python -B duet.py replay /tmp/duet-first.json --steps
 
 [六步演示](evidence/demo.txt) · [完整可回放轨迹](evidence/join.replay.json) · [验收账本](REVIEW.md)
 
+## 两种顺序会在哪一步重新汇合？
+
+先选择同时启用的两对，只走两步。在算术例中，左右两臂消耗相同的四个实例，但新分配的节点名取决于执行顺序。检查器给出 10 个实例的一一对应，沿对应映射核对 10 根线，并固定输出 `@sum`。
+
+```sh
+python -B duet.py diamond examples/arithmetic.rules.json examples/join.net.json --pair a left --pair c right --certificate /tmp/duet-square.json
+python -B duet.py check-diamond /tmp/duet-square.json
+python -B duet.py diamond examples/splice.rules.json examples/crossed.net.json
+```
+
+最后一例的两对通过辅助端口交叉相连。第一步留下两个既有线圈，第二步将交叉部分收成第三个线圈；独立的自由线 `@left—@right` 始终保留。可把任意合法规则书和接线表传给同一命令，也可先保存某个运行中间态，从那里选择两对。
+
+- `certified`（退出 0）表示这一个方块闭合。证书内含规则、初网、两条两步路径的中间网和终网，以及显式的节点双射。检查时逐步重新归约，随后验证未参与归约的实例保持原名、符号一致、每条线的两端及端口编号一致、具名边界及无端点环数一致。省略 `--pair` 时选择最先列出的两对。
+- `inapplicable`（退出 3）表示没有两个指定且同时可用的不同活动对。`counterexample`（退出 4）表示实际局部归约中另一对消失，或两步残网的精确结构编码不同。这两种结果均保留已有证书文件。语法或证书校验错误退出 2。
+- 证书覆盖给定网、两对和两步。检查较长运行或其他网需要新的证据。[可重开的算术交换证书](evidence/join.diamond.json) · [256 组自定义规则检验](evidence/v3.txt)
+
+## 保存文件
+
+输出路径必须与规则书、输入网和其他输出互异。程序检查解析后的路径和已有文件的设备号及 inode，可识别相对路径、符号链接和硬链接别名。指定已有普通文件会更新内容。所有输出先在各目标所在文件系统写完，再逐一替换；后一个替换报错时回退已完成的替换。在实测 Linux 环境，并发使用此 CLI 的写入者按固定顺序锁住目标目录。多个目标的重命名有先后，外部读者读取多个文件时可能看见过渡状态；进程被强杀或整机断电不在本次恢复保证内。[冲突、失败恢复和并发实测](evidence/v2.txt)
+
 ## 编写自己的符号、规则和网
 
 规则文件含 `symbols` 和 `rules`。符号的整数元数只数辅助端口，每个实例另有唯一主端口 `.0`。辅助端口按 `.1`、`.2` 排序。`lhs` 指定相遇的两个符号，只有主端口相连才匹配；同一无序符号对只能定义一次。右侧通过 `@L1`、`@R1` 等引用左、右实例原辅助端口。每一个接口和右侧新节点的每一个端口必须出现恰好一次。同种符号的规则要求交换左右接口后右侧同构，避免实例名影响语义。
@@ -43,6 +63,8 @@ python -B duet.py run examples/arithmetic.rules.json examples/copy-erase.net.jso
 python -B duet.py run examples/spin.rules.json examples/spin.net.json --fuel 3 --steps
 python -B duet.py replay evidence/join.replay.json
 python -B verify.py
+python -B verify_files.py
+python -B verify_diamonds.py
 ```
 
 第一个算例去掉两只 Tie，留下 1 个线圈；第二个保留自由边界，得到 `@x—@y`。复制与擦除算例在构造子上递归复制数 1，一份输出，另一份由 Erase 消耗，终网只留 S 与 Z。最后的 Tick 规则把相同活动对重新造出，任意有限燃料都会报告 `fuel`。非法端点或重复接线会提示行内端口，退出码 2；修改输入后可重新运行。

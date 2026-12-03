@@ -199,6 +199,18 @@ def glue(segments):
     return normal_wires(edges), loops
 
 
+def fresh_ids(nodes, local_nodes, tick):
+    # Deterministic, globally fresh within this transition, including retiring nodes.
+    names = {}
+    for local in local_nodes:
+        fresh = f"_r{tick}_{local}"
+        while fresh in nodes or fresh in names.values():
+            fresh += "_"
+        names[local] = fresh
+
+    return names
+
+
 def reduce_pair(net, symbols, table, pair, tick):
     a, b = pair
     nodes = net["nodes"]
@@ -218,13 +230,7 @@ def reduce_pair(net, symbols, table, pair, tick):
             segments.append((seam.get(p, p), seam.get(q, q)))
         else:
             retained.append(wire)
-    # Deterministic, globally fresh within this transition, including retiring nodes.
-    names = {}
-    for local in rhs["nodes"]:
-        fresh = f"_r{tick}_{local}"
-        while fresh in nodes or fresh in names.values():
-            fresh += "_"
-        names[local] = fresh
+    names = fresh_ids(nodes, rhs["nodes"], tick)
 
     def attach(p):
         if p.startswith("@"):

@@ -4,9 +4,17 @@
   "title": "端口二重奏",
   "category": "G",
   "core_mechanism": "可定义规则的线性交互网，按主端口活动对重接开放边界并保留闭环，多调度归约及逐步回放",
-  "status": "V1 ready for independent review",
-  "version": "V1",
-  "keywords": ["交互网", "图重写", "interaction nets", "线性端口", "调度", "Peano"],
+  "status": "V3 ready for independent recheck",
+  "version": "V3",
+  "keywords": [
+    "交互网",
+    "图重写",
+    "interaction nets",
+    "线性端口",
+    "调度",
+    "Peano",
+    "交换方块证书"
+  ],
   "run": "python -B duet.py run examples/arithmetic.rules.json examples/join.net.json --steps",
   "demo": "evidence/demo.txt",
   "review": "REVIEW.md"
