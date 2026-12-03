@@ -56,3 +56,7 @@ curl -fsSL https://deb.debian.org/debian/pool/main/a/adduser/adduser_3.152.tar.x
 ~~~
 
 第一条离线检查特殊模式、覆盖、影子/空段、符号链接、输入错误，并通过真实 CLI 重建并重开演示。第二条是可选的真实包复核，读取源码归档目录，没有解包或执行其中的程序。脚本核对 [Debian 发布描述文件](https://deb.debian.org/debian/pool/main/a/adduser/adduser_3.152.dsc) 所列归档字节数与 SHA256。结果见 [实测证书](evidence/adduser-3.152.json)。项目自身与原创演示文件使用 [ISC 许可证](LICENSE)。演示声明中的组织名与授权字段是测试数据。仓库不重新分发 adduser 源文件。版本检验经过见 [阶段记录](STAGES.md)。
+
+## 单个模式的删除影响
+
+运行 `python3 dep5atlas.py impact demo/source demo/before.dep5 --rule 1 --pattern 1`，可以在不改动声明的情况下检查删掉某一处模式的影响。两个数字从 1 起数。报告按实际源码路径区分后段仍胜出、同段另一个模式也命中、回退到前段、失去覆盖，并列出变动前后的段号；加 `--json` 可查看双方完整版权及许可证字段。示例的 src/* 命中两条路径，其中一条仍由 F2 决定，另一条会失去声明。[示例报告](demo/pattern-impact.json)

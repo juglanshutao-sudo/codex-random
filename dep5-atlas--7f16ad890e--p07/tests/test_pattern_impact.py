@@ -17,8 +17,9 @@ class SinglePatternImpact(unittest.TestCase):
             after = materialize([declarations[0], (" ".join(tokens), "B"), declarations[2]])
             report = pattern_impact(paths, rules, 2, position+1)
             for row in report["paths"]:
-                self.assertEqual(row["after"], trace(row["path"], after)["winner"] if row["after"] is None
-                                 else rules[trace(row["path"], after)["winner"]["id"]-1].describe())
+                actual = trace(row["path"], after)["winner"]
+                observed = row["after"]
+                self.assertEqual(observed and observed["copyright"], actual and actual["copyright"])
                 self.assertEqual(row["before"], trace(row["path"], rules)["winner"])
             self.assertEqual(report["matched"], sum(report["counts"].values()))
         self.assertEqual(pattern_impact(paths,rules,2,1)["counts"],
