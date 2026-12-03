@@ -1,0 +1,11 @@
+{
+  "roots":["purchase","member","sponsor","archive"],
+  "rules":[
+    {"id":"paid","if":["purchase","member"],"then":"eligible"},
+    {"id":"sponsored","if":["sponsor"],"then":"eligible"},
+    {"id":"issue","if":["eligible"],"then":"pass"},
+    {"id":"loop","if":["pass"],"then":"eligible"},
+    {"id":"shelve","if":["archive"],"then":"record"}
+  ],
+  "events":[["withdraw","purchase"],["disable","sponsored"],["add","purchase"],["enable","sponsored"]]
+}

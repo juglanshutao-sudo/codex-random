@@ -1,0 +1,238 @@
+{
+  "ferry": {
+    "perfect": {
+      "joins": [
+        {
+          "from": 0,
+          "tick": 196,
+          "auto": false,
+          "start": 116,
+          "leader": 72,
+          "outgoing": 196,
+          "incoming": 0
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0
+        }
+      ],
+      "summary": {
+        "score": 100,
+        "win": true,
+        "missing": 0,
+        "blank": 0,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 0
+      },
+      "ticks": 472
+    },
+    "lateThrow": {
+      "joins": [
+        {
+          "from": 0,
+          "tick": 202,
+          "auto": false,
+          "start": 116,
+          "leader": 72,
+          "outgoing": 202,
+          "incoming": 6
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0
+        }
+      ],
+      "summary": {
+        "score": 70,
+        "win": false,
+        "missing": 6,
+        "blank": 6,
+        "repeated": 0,
+        "lostVoice": 6,
+        "rescues": 0
+      },
+      "ticks": 472
+    },
+    "earlyThrow": {
+      "joins": [
+        {
+          "from": 0,
+          "tick": 190,
+          "auto": false,
+          "start": 116,
+          "leader": 72,
+          "outgoing": 190,
+          "incoming": -6
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 184,
+          "incoming": 0
+        }
+      ],
+      "summary": {
+        "score": 70,
+        "win": false,
+        "missing": 6,
+        "blank": 6,
+        "repeated": 0,
+        "lostVoice": 6,
+        "rescues": 0
+      },
+      "ticks": 472
+    },
+    "lateMotor": {
+      "joins": [
+        {
+          "from": 0,
+          "tick": 196,
+          "auto": false,
+          "start": 122,
+          "leader": 72,
+          "outgoing": 196,
+          "incoming": -6
+        },
+        {
+          "from": 1,
+          "tick": 380,
+          "auto": false,
+          "start": 296,
+          "leader": 72,
+          "outgoing": 178,
+          "incoming": 0
+        }
+      ],
+      "summary": {
+        "score": 70,
+        "win": false,
+        "missing": 6,
+        "blank": 6,
+        "repeated": 0,
+        "lostVoice": 6,
+        "rescues": 0
+      },
+      "ticks": 472
+    }
+  },
+  "isolatedLateMotor": {
+    "joins": [
+      {
+        "from": 0,
+        "tick": 196,
+        "auto": false,
+        "start": 122,
+        "leader": 72,
+        "outgoing": 196,
+        "incoming": -6
+      },
+      {
+        "from": 1,
+        "tick": 386,
+        "auto": false,
+        "start": 302,
+        "leader": 72,
+        "outgoing": 184,
+        "incoming": 0
+      }
+    ],
+    "summary": {
+      "score": 94,
+      "win": true,
+      "missing": 0,
+      "blank": 6,
+      "repeated": 0,
+      "lostVoice": 0,
+      "rescues": 0
+    },
+    "ticks": 478
+  },
+  "programmes": [
+    {
+      "film": "ferry",
+      "ticks": 472,
+      "perfect": {
+        "score": 100,
+        "win": true,
+        "missing": 0,
+        "blank": 0,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 0
+      },
+      "safety": {
+        "score": 0,
+        "win": false,
+        "missing": 0,
+        "blank": 212,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 2
+      }
+    },
+    {
+      "film": "mail",
+      "ticks": 485,
+      "perfect": {
+        "score": 100,
+        "win": true,
+        "missing": 0,
+        "blank": 0,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 0
+      },
+      "safety": {
+        "score": 0,
+        "win": false,
+        "missing": 0,
+        "blank": 210,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 2
+      }
+    },
+    {
+      "film": "glass",
+      "ticks": 501,
+      "perfect": {
+        "score": 100,
+        "win": true,
+        "missing": 0,
+        "blank": 0,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 0
+      },
+      "safety": {
+        "score": 0,
+        "win": false,
+        "missing": 0,
+        "blank": 212,
+        "repeated": 0,
+        "lostVoice": 0,
+        "rescues": 2
+      }
+    }
+  ],
+  "identicalCadences": [
+    7,
+    30,
+    60
+  ],
+  "comparedRows": 472
+}

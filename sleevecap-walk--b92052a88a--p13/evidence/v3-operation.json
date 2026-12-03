@@ -1,0 +1,34 @@
+{
+  "Chinese": {
+    "width_mm": 124,
+    "station_right_mm": 64.28911590576172,
+    "station": "1 · 前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前前",
+    "calibration_mm": 50
+  },
+  "Latin": {
+    "width_mm": 124,
+    "station_right_mm": 61.675689697265625,
+    "station": "1 · WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "calibration_mm": 50
+  },
+  "paired_notch": {
+    "input": "ease-plan.json",
+    "arm_offset_mm": 25,
+    "assigned_ease_mm": 6,
+    "split_ease_mm": [
+      6,
+      2
+    ],
+    "front_cap_xy": [
+      30.999999999999996,
+      0
+    ],
+    "front_arm_xy": [
+      15,
+      20
+    ],
+    "invalid_then_recovered": true,
+    "reopened_rows_equal": true,
+    "operation_feedback": "Ease mark placed. Ease before +6.00 mm, after +2.00 mm."
+  }
+}

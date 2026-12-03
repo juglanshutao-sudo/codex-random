@@ -1,0 +1,294 @@
+[
+  {
+    "name": "review_late",
+    "plan": {
+      "target": 2,
+      "edits": [],
+      "distance": 0,
+      "relativeCells": 0,
+      "mode": "common"
+    },
+    "before": [
+      [
+        31
+      ]
+    ],
+    "expected": [
+      [
+        31
+      ]
+    ],
+    "first": {
+      "t": 0,
+      "i": 0,
+      "j": 0,
+      "kind": "gap"
+    },
+    "cross": null,
+    "after": [
+      [
+        31
+      ]
+    ],
+    "rowOffsets": [
+      2
+    ],
+    "colOffsets": [
+      2
+    ],
+    "afterFirst": {
+      "t": 0,
+      "i": 0,
+      "j": 0,
+      "kind": "gap"
+    }
+  },
+  {
+    "name": "review_early",
+    "plan": {
+      "target": -2,
+      "edits": [],
+      "distance": 0,
+      "relativeCells": 0,
+      "mode": "common"
+    },
+    "before": [
+      [
+        31
+      ]
+    ],
+    "expected": [
+      [
+        31
+      ]
+    ],
+    "first": {
+      "t": -2,
+      "i": 0,
+      "j": 0,
+      "kind": "shifted"
+    },
+    "cross": null,
+    "after": [
+      [
+        31
+      ]
+    ],
+    "rowOffsets": [
+      -2
+    ],
+    "colOffsets": [
+      -2
+    ],
+    "afterFirst": {
+      "t": -2,
+      "i": 0,
+      "j": 0,
+      "kind": "shifted"
+    }
+  },
+  {
+    "name": "review_relative",
+    "plan": {
+      "target": 0,
+      "edits": [
+        {
+          "name": "A0",
+          "value": 1
+        }
+      ],
+      "distance": 1,
+      "relativeCells": 1,
+      "mode": "relative"
+    },
+    "before": [
+      [
+        14
+      ]
+    ],
+    "expected": [
+      [
+        31
+      ]
+    ],
+    "first": {
+      "t": 0,
+      "i": 0,
+      "j": 0,
+      "kind": "single"
+    },
+    "cross": {
+      "t": 1,
+      "i": 0,
+      "j": 0,
+      "kind": "cross"
+    },
+    "after": [
+      [
+        31
+      ]
+    ],
+    "rowOffsets": [
+      0
+    ],
+    "colOffsets": [
+      0
+    ],
+    "afterFirst": null
+  },
+  {
+    "name": "preserve_majority",
+    "plan": {
+      "target": -2,
+      "edits": [
+        {
+          "name": "A1",
+          "value": 1
+        }
+      ],
+      "distance": 3,
+      "relativeCells": 2,
+      "mode": "relative"
+    },
+    "before": [
+      [
+        -4,
+        -6
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      [
+        -4,
+        -6
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "first": {
+      "t": -2,
+      "i": 0,
+      "j": 0,
+      "kind": "shifted"
+    },
+    "cross": null,
+    "after": [
+      [
+        -4,
+        -6
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "rowOffsets": [
+      -2,
+      -2
+    ],
+    "colOffsets": [
+      -2,
+      -2
+    ],
+    "afterFirst": {
+      "t": -2,
+      "i": 0,
+      "j": 0,
+      "kind": "shifted"
+    }
+  },
+  {
+    "name": "equal_values",
+    "plan": {
+      "target": 0,
+      "edits": [
+        {
+          "name": "A1",
+          "value": 1
+        }
+      ],
+      "distance": 1,
+      "relativeCells": 3,
+      "mode": "relative"
+    },
+    "before": [
+      [
+        12,
+        8,
+        -4
+      ],
+      [
+        12,
+        8,
+        -4
+      ],
+      [
+        9,
+        6,
+        -3
+      ]
+    ],
+    "expected": [
+      [
+        12,
+        8,
+        -4
+      ],
+      [
+        12,
+        8,
+        -4
+      ],
+      [
+        9,
+        6,
+        -3
+      ]
+    ],
+    "first": {
+      "t": 1,
+      "i": 1,
+      "j": 0,
+      "kind": "single"
+    },
+    "cross": {
+      "t": 2,
+      "i": 1,
+      "j": 0,
+      "kind": "cross"
+    },
+    "after": [
+      [
+        12,
+        8,
+        -4
+      ],
+      [
+        12,
+        8,
+        -4
+      ],
+      [
+        9,
+        6,
+        -3
+      ]
+    ],
+    "rowOffsets": [
+      0,
+      0,
+      0
+    ],
+    "colOffsets": [
+      0,
+      0,
+      0
+    ],
+    "afterFirst": null
+  }
+]

@@ -1,0 +1,7 @@
+# Listening and measurement plan
+
+Play the full stereo piece once. Follow the six-note treble contour at 0.00, 9.23, and 20.00 seconds. Keep the volume fixed. Play the three solo statements in the triptych, then the whole bare performance. Listen to the last A4 of the metal statement as the next lower note enters. The bass is the constant reference.
+
+Before measuring V1 we fixed the following comparisons. At A4 = 440 Hz, strike D4 once for two beats at quarter = 60 and velocity 0.72. Keep the same rendering and 16-bit encoding. Compare open, felt at one half, felt at one quarter, metal at 0.32 and an attachment confined to another register. Project a Hann-windowed mono mix on the slightly stretched second partial in 0.15–0.25 and 0.65–0.75 seconds. Demand at least 12 dB more loss for the quarter than the half position, and less than 1 dB difference between the half position and open. A resonance at 2.71 times the fundamental should exceed open by 18 dB with the metal attachment. The off-register control should match open sample for sample. A real piano measurement or human listening-panel result would answer a separate question.
+
+Read WAV frames back before analysis. Report peak and channel RMS per section of the released piece, including the first 50 ms immediately following a material change. Repeat a separate tail-only cue test using a felt strip added halfway through a held note. All probes, phrases and negative controls are original synthetic data.

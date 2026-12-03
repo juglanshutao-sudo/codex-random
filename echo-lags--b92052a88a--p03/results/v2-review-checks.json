@@ -1,0 +1,48 @@
+{
+  "literature": {
+    "factor": 1e-180,
+    "max_abs_ccf_difference": 0.0,
+    "hit_counts": {
+      "raw": 13,
+      "oracle": 24,
+      "fitted": 24
+    },
+    "trial_method_rows": 261
+  },
+  "methods": {
+    "factor": 1e-200,
+    "max_abs_ccf_difference": 0.0,
+    "hit_counts": {
+      "raw": 1,
+      "oracle": 2,
+      "fitted": 2
+    },
+    "trial_method_rows": 75
+  },
+  "reproduction": {
+    "factor": 1e-200,
+    "max_abs_ccf_difference": 0.0,
+    "hit_counts": {
+      "raw": 1,
+      "oracle": 4,
+      "fitted": 6
+    },
+    "trial_method_rows": 117
+  },
+  "origin_control": {
+    "raw": [
+      2,
+      5
+    ],
+    "fitted": [
+      2,
+      3
+    ]
+  },
+  "origins_tested": [
+    0,
+    5000000000000000,
+    1000000000000000000000000000000
+  ],
+  "colored_noise_variance_ratio": 0.19034201495804196
+}

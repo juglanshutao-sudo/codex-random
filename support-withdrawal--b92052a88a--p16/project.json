@@ -1,0 +1,23 @@
+{
+  "title": "撤据推断机",
+  "category": "G",
+  "core_mechanism": "局部暂撤与有根重推，最小根支持变化、可重放根证明与最小撤回组合",
+  "keywords": [
+    "truth maintenance",
+    "逻辑撤回",
+    "独立支持",
+    "无根环",
+    "规则引擎"
+  ],
+  "project_id": "20261202-b92052a88a-P16",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python3 -B withdraw.py replay examples/eligibility.json --watch eligible",
+  "demo": "evidence/eligibility-trace.json",
+  "review": "REVIEW.md",
+  "reviewed_commit": "d7d22624cf49e289ffc0a6b96cd443f9c7f9c252",
+  "independent_reviewers": [
+    "/root"
+  ]
+}

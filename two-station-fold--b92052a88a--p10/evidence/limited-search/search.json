@@ -1,0 +1,38 @@
+{
+  "target_wrong_pct_each": 0.0,
+  "max_outward_mm_each": 5,
+  "step_mm": 5,
+  "candidate_pairs": 4,
+  "feasible_pairs": 0,
+  "baseline_job": {
+    "paper": "Letter",
+    "faces": 16,
+    "face_mm": 13,
+    "height_mm": 69,
+    "angle_deg": 50,
+    "left": [
+      -91,
+      160
+    ],
+    "right": [
+      115,
+      174
+    ]
+  },
+  "baseline": {
+    "left_move_mm": 0,
+    "right_move_mm": 0,
+    "left_wrong_pct": 17.0,
+    "right_wrong_pct": 12.0,
+    "meets_target": false
+  },
+  "status": "infeasible",
+  "minimum_motion": null,
+  "lowest_spill": {
+    "left_move_mm": 5,
+    "right_move_mm": 0,
+    "left_wrong_pct": 15.25,
+    "right_wrong_pct": 11.875,
+    "meets_target": false
+  }
+}

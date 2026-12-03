@@ -1,0 +1,41 @@
+{
+  "fact": "q",
+  "present": true,
+  "direct": false,
+  "alternatives": [
+    {
+      "rule": "last",
+      "premises": [
+        "z"
+      ],
+      "state": "grounded",
+      "proof": {
+        "a": {
+          "root": true
+        },
+        "z": {
+          "rule": "ra",
+          "premises": [
+            "a"
+          ]
+        }
+      }
+    }
+  ],
+  "minimal_root_supports": {
+    "sets": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "complete": true,
+    "stop_reason": null,
+    "evaluations": 4,
+    "limit": 32,
+    "budget": 5000
+  },
+  "unrooted_cycles": []
+}
