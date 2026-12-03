@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193d3d"><title>错字家谱 · 柳津抄本馆</title><link rel="stylesheet" href="style.css">
+<script defer src="cases.js"></script><script defer src="model.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="bar"><a class="brand" href="#top"><span class="seal" aria-hidden="true">校</span>错字家谱</a><span class="library">柳津抄本馆</span><span class="spacer"></span><label class="case-switch">换卷 <select id="case" aria-label="选择案卷"></select></label><button id="rules-button" class="plain">玩法</button></div></header>
+<main id="top">
+<section class="hero"><div class="hero-copy"><div class="archive"><i></i><span id="catalog"></span></div><h1 id="title"></h1><p id="story"></p></div><img src="art/watergate.webp" alt="原创版画，水闸木阁横跨柳津河面，一叶小船泊在桥下"></section>
+<nav class="mobile-nav" aria-label="工作台导航"><a href="#collation">对读案台 ↓</a><a href="#proposal">写下假说 ↓</a></nav>
+<div class="desk"><section id="collation"><div class="section-line"><div class="over">COLLATION</div><span class="folio" id="evidence-count"></span></div><h2>五本对读</h2><p class="hint">点一个字词，查看它在这一册中的原句。赭色字词与祖本有异。</p>
+<table id="table"><caption class="sr">三叶六处异文，按祖本、甲乙丙丁四见证对齐</caption></table>
+<div class="reader" id="reader"></div><details class="transcript"><summary>展读整册原文</summary><div id="full-text"></div></details></section>
+<section class="proposal" id="proposal"><div class="section-line"><div class="over">HYPOTHESIS</div><span class="pen">校勘笺</span></div><h2>你的谱系</h2>
+<p class="hint">甲、乙各自抄自祖本。请补上后两代。</p><div id="tree" aria-label="假说谱系预览"></div>
+<div class="parents"><label>丙的父本<select id="cp"><option value="">待定</option><option value="A">甲本</option><option value="B">乙本</option></select></label><label>丁的父本<select id="dp"><option value="">待定</option><option value="A">甲本</option><option value="B">乙本</option><option value="C">丙本</option></select></label></div>
+<label class="borrow-label" for="leaf">丁本借抄哪一叶？</label><div class="loan"><select id="leaf"><option value="-1">全卷直抄</option><option value="0">上叶　01–02</option><option value="1">中叶　03–04</option><option value="2">下叶　05–06</option></select><label id="source-label">取自 <select id="donor" aria-label="借抄来源"></select></label></div>
+<div class="hand" id="hand"></div><button id="submit" class="primary">提交案卷 <span>→</span></button><div aria-live="polite" id="pending"></div>
+<div id="verdict" tabindex="-1" aria-live="polite"></div></section></div>
+<footer><span>柳津抄本馆　·　四卷值夜录</span><span id="progress"></span></footer></main>
+<dialog id="rules"><div class="section-line"><div class="over">READER’S GUIDE</div><button id="close" class="plain">关闭 ×</button></div><h2>如何校勘</h2><ol>
+<li><b>先看年代。</b>祖本最早，甲、乙分别在两署独立誊录；随后是丙，最后是丁。丙跟随甲或乙，丁跟随甲、乙或丙。</li>
+<li><b>再看异文。</b>一叶两处，三叶共六处。老读法可能自然保留；甲乙也可能各自写出同一错字。点击任意词可读原句、圈作证据。</li>
+<li><b>看朱笔题记。</b>每卷都有一个明确的丙本自改。其余位点，丙逐字跟随父本。丁可直抄或从另一支的一个较早抄本替换完整一叶；丁没有自改。甲乙分属两支，丙归其父本所在支。</li>
+<li><b>交卷看反证。</b>判断依据是能否生成现存读法。点回矛盾处可以修订；若证据不足，另一个相容的假说同样可以结案。</li></ol><p>“换卷”可自由探索四案，结案数量保存在当前浏览器。</p></dialog>
+</body></html>
