@@ -1,0 +1,13 @@
+Python 3.12.14
+exit 0 U1488 | Rosenthal et al. 2018 • shipboard → Drury et al. 2021 • revised | 103 samples, 106 pieces
+{"gained": 2, "lost": 2, "moved": 96, "same": 3} 
+exit 0 U1488 | Drury et al. 2021 • revised → Rosenthal et al. 2018 • shipboard | 103 samples, 106 pieces
+{"gained": 2, "lost": 2, "moved": 96, "same": 3} 
+U1488 independent reverse/forward agree on every record; 103 records Counter({'moved': 96, 'same': 3, 'lost': 2, 'gained': 2})
+exit 0 station | A → B | 3 samples, 4 pieces
+{"same": 3} 
+whole 0 100 selected ["1"]
+whole 100 125 outside []
+last 100 100 selected ["1"]
+after 100 120 outside []
+positive-length pieces above final depth mislabeled: []

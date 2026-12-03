@@ -133,7 +133,7 @@ class Version:
         self.terminal = tuple(sorted(stops[self.cuts[-1]], key=lambda s: s.name))
 
     def locate(self, depth, core, point):
-        if depth < self.cuts[0] or depth > self.cuts[-1]:
+        if depth < self.cuts[0] or depth > self.cuts[-1] or (depth == self.cuts[-1] and not point):
             return "outside", (), False
         live = self.active[bisect_right(self.cuts, depth) - 1]
         if point and depth == self.cuts[-1]:
