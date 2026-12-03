@@ -1,0 +1,45 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P12",
+  "slot": "P12",
+  "writer": "/root/p12",
+  "path": "vanishing-parade--aab35e--p12",
+  "slug": "vanishing-parade",
+  "title": "少一把伞",
+  "category": "A",
+  "version": "V1",
+  "status": "待独立评审",
+  "entry": "index.html",
+  "summary": "两条实体纸带移一孔，撑伞者从六变五或七变六。套印原件追踪身份，再由两站线尾补回缺失的伞骨。",
+  "keywords": [
+    "纸魔术",
+    "环移",
+    "身份追踪",
+    "守恒",
+    "逆问题",
+    "SVG"
+  ],
+  "artifacts": [
+    "print",
+    "evidence"
+  ],
+  "evidence": [
+    "evidence/v0-enumeration.json",
+    "evidence/geometry.json",
+    "evidence/quay-1.png",
+    "docs/iterations.md"
+  ],
+  "commands": [
+    "node scripts/v0.js",
+    "node scripts/verify.js",
+    "node scripts/build.js --check",
+    "python scripts/screen.py --out evidence/screens"
+  ],
+  "verification": {
+    "geometry": "作者已运行",
+    "artwork": "作者已查看舞台光栅",
+    "browser": "提供离线验收脚本，待 Ubuntu CI",
+    "hardware": "未做实体剪贴验证",
+    "independent_review": "待审"
+  }
+}

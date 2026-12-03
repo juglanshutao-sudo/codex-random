@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少一把伞 · 雨中移位纸魔术</title><link rel="stylesheet" href="style.css">
+<header><div class="mast"><span class="chop" aria-hidden="true">雨</span><span>雨具印刷室</span></div><a href="#paper">剪纸本 ↘</a></header>
+<main><div class="headline"><div><div class="kicker">VANISHING PARADE</div><h1>少一把伞<span>。</span></h1></div><p>先数一遍撑伞的人。<br>移动上纸带，再沿台阶数一遍。</p></div>
+<div class="work"><section class="display"><div class="platehead"><strong id="editionName"></strong><span id="stop"></span></div>
+<div class="picture" id="picture"></div><div class="binding"><span>固定下带</span><span id="registration"></span></div>
+<div class="controls"><button class="primary" id="shift"></button><button id="count" aria-expanded="false">核对人数</button><output id="total" aria-live="polite"></output></div></section>
+<aside><label for="edition">选择纸本</label><select id="edition"><option value="quay">渡口细雨</option><option value="lantern">灯市夜雨</option></select><div class="rule"></div>
+<h2>翻开校样</h2><p>套印上下带，看看同一位旅人的伞骨和衣摆去了哪里。</p><button id="trace" aria-pressed="false">查看笔画去向</button>
+<div class="rule"></div><h2>补一笔伞骨</h2><p>下带 B 的帽檐少了一段金线。用两次对孔，找出能接通两站的笔画。</p><button id="solve" aria-pressed="false">打开缺段题</button></aside></div>
+<section class="drawer" id="tracePanel" hidden><div class="drawer-title"><div><div class="kicker">REGISTRATION PROOF</div><h2>透明套印校样</h2></div><div class="key"><i></i>上带 <i></i>下带</div></div>
+<label for="origin">在首站选一位旅人</label><select id="origin"></select><p id="provenance"></p><details><summary>查看这位旅人的逐笔画账本</summary><table><thead><tr><th>物理笔号</th><th>笔画</th><th>线长 / 格</th><th>现站</th></tr></thead><tbody id="ledger"></tbody></table></details></section>
+<section class="drawer" id="puzzlePanel" hidden><div class="drawer-title"><div><div class="kicker">MISSING STROKE</div><h2>帽檐上的金线</h2></div></div><p>图中帽檐放大显示。看两站上带的金色线尾，分别在左、右刻度选一点，与菱形眼相连。</p>
+<div id="puzzleArt"></div><div class="puzzleControls"><label>左端 <select id="left"><option value="">请选择</option><option>-8</option><option>-4</option></select></label><label>右端 <select id="right"><option value="">请选择</option><option>4</option><option>8</option></select></label><button id="check">验两站</button></div><p id="judgment" role="status"></p></section>
+<section id="paper"><div class="paperTitle"><div class="kicker">PAPER EDITIONS</div><h2>把游行剪下来</h2></div><div><p>选上方纸本，在打印设置中使用 A4 横向、实际大小。用 50 mm 校准尺检查缩放。把两带各自粘成环，将上带 I 对准下带 0，转至 II 后再数一周。</p>
+<nav id="files" aria-label="纸本下载"></nav></div></section>
+</main><footer>少一把伞 · 可追溯的消失游行 <span>纸张 / 套印 / 环移</span></footer>
+<script src="geometry.js"></script><script src="plate.js"></script><script src="app.js"></script></html>

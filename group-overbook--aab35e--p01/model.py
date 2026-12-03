@@ -1,6 +1,7 @@
 """Exact finite booking decisions for independent groups with exchangeable members."""
 from dataclasses import dataclass
-from math import fsum, isclose, isfinite
+from decimal import Context, Decimal, localcontext
+from math import isfinite
 
 
 @dataclass(frozen=True)
@@ -41,7 +42,7 @@ def next_block(pmf, p, rho):
     if n == 0:
         return [1-p, p]
     den = (1-rho) + n*rho
-    out = [0.] * (n+2)
+    out = [0] * (n+2)
     for k, mass in enumerate(pmf):
         out[k] += mass * (((1-p)*(1-rho) + (n-k)*rho)/den)
         out[k+1] += mass * ((p*(1-rho) + k*rho)/den)
@@ -51,7 +52,7 @@ def next_block(pmf, p, rho):
 def convolve(left, right):
     if len(left) == 1:
         return right.copy()
-    out = [0.] * (len(left)+len(right)-1)
+    out = [0] * (len(left)+len(right)-1)
     for i, a in enumerate(left):
         if a:
             for j, b in enumerate(right):
@@ -60,17 +61,18 @@ def convolve(left, right):
 
 
 def sequence(s):
-    yield 0, [1.], [1.], []
-    whole, sizes, independent = [1.], [], [1.]
+    p, rho = Decimal(str(s.p)), Decimal(str(s.rho))
+    yield 0, [1], [1], []
+    whole, sizes, independent = [1], [], [1]
     n = 0
     for group in s.schedule():
-        partial = [1.]
+        partial = [1]
         for size in range(1, group+1):
             if n >= max(s.capacity, s.high):
                 return
             n += 1
-            partial = next_block(partial, s.p, s.rho)
-            independent = next_block(independent, s.p, 0)
+            partial = next_block(partial, p, rho)
+            independent = next_block(independent, p, 0)
             joint = convolve(whole, partial)
             yield n, joint, independent, [*sizes, size]
         whole = joint
@@ -79,14 +81,34 @@ def sequence(s):
 
 def scores(pmf, s):
     under, over = pmf[:s.capacity], pmf[s.capacity+1:]
-    vacant = fsum((s.capacity-k)*m for k,m in enumerate(under))
-    spill = fsum(d*m for d,m in enumerate(over, 1))
-    return dict(prob_empty=fsum(under), prob_exact=pmf[s.capacity] if s.capacity < len(pmf) else 0.,
-                prob_over=fsum(over), expected_empty=vacant, expected_over=spill,
-                loss=s.empty*vacant+s.excess*spill)
+    vacant = sum(((s.capacity-k)*m for k,m in enumerate(under)), Decimal(0))
+    spill = sum((d*m for d,m in enumerate(over, 1)), Decimal(0))
+    return dict(prob_empty=sum(under), prob_exact=pmf[s.capacity] if s.capacity < len(pmf) else 0,
+                prob_over=sum(over), expected_empty=vacant, expected_over=spill,
+                loss=Decimal(str(s.empty))*vacant+Decimal(str(s.excess))*spill)
+
+
+def public_number(value):
+    # Keep scientific-notation text available for the open tails of binary64.
+    if isinstance(value, Decimal) and value and value.adjusted() < -300:
+        return value
+    return float(value)
+
+
+def public_row(row):
+    return {key: (value if key in ("bookings","sizes") else
+                  [public_number(m) for m in value] if key == "pmf" else public_number(value))
+            for key,value in row.items()}
 
 
 def solve(s):
+    # Input probabilities are Python binary64 parameters; N<=200 bounds the needed
+    # exponent range. 50 significant digits exceeds the declared 1e-12 tie precision.
+    with localcontext(Context(prec=50, Emin=-999999, Emax=999999)):
+        return _solve(s)
+
+
+def _solve(s):
     rows = []
     for n, pmf, indie, sizes in sequence(s):
         if not (s.low <= n <= s.high or n == s.capacity):
@@ -99,10 +121,11 @@ def solve(s):
 
     def winners(key):
         minimum = min(r[key] for r in rows)
-        return [r["bookings"] for r in rows if isclose(r[key], minimum, rel_tol=1e-12, abs_tol=0)]
+        return [r["bookings"] for r in rows if r[key] - minimum <= Decimal("1e-12") * r[key]]
 
     best, independent_best = winners("loss"), winners("independent_loss")
     minimum = min(r["loss"] for r in rows)
     true_indie = rows[independent_best[0]-s.low]["loss"]
-    return dict(rows=rows, best=best, independent_best=independent_best, best_loss=minimum,
-                independent_true_loss=true_indie, regret=true_indie-minimum, full=full)
+    return dict(rows=[public_row(row) for row in rows], best=best, independent_best=independent_best,
+                best_loss=public_number(minimum), independent_true_loss=public_number(true_indie),
+                regret=public_number(true_indie-minimum), full=public_row(full))

@@ -47,3 +47,7 @@ python verify.py
 ## 资料与许可
 
 Coughlan 的航空超订模型说明空席与拒载代价如何进入授权决策，GAO 的报告提供行业背景，SciPy 提供单组 PMF 对照。这里仅讨论单场固定客群、固定损失与同团相关性。近邻库存删失、调运与独立异质事件项目的机制差别记录于 brief。代码、页面和合成数据为本项目原创。第三方论文、报告、字体与库均未打包。NumPy 与 SciPy 使用 BSD-3-Clause，Playwright 使用 Apache-2.0，浏览器由使用环境提供。[Coughlan 论文](https://mural.maynoothuniversity.ie/id/eprint/6586/1/JC-Airline-Overbooking.pdf) · [SciPy betabinom](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.betabinom.html) · [GAO-20-191](https://www.gao.gov/assets/gao-20-191.pdf)
+
+## V2 数值与移动端复验
+
+求解器内部采用 50 位十进制有效数字、扩展指数推导概率、加权损失和相对并列，再转换输出。非零量小于 1e-300 时，CSV 保留科学计数，HTTP JSON 以十进制字符串保留指数。输入仍沿用 Python float 可表示的参数。C=1、p=1e-162、个人独立、空席无成本、超额代价 1e12 时，接 2 人的双到概率为 1e-324，损失为 1e-312，唯一最优为接 1 人。手机逐案表将期望损失放在订位人数旁。[V2 验证和边界](evidence/V2.md)

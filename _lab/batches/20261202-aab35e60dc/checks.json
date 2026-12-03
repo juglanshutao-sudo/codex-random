@@ -1,25 +1,44 @@
 {
-  "label": "Freeze plate-spinning game and run five independent professional-workflow probes",
+  "label": "Freeze parade V1, repair booking subnormal losses, replay practical and performance reviews",
   "tasks": [
     {
-      "directory": "wobblewaiter--aab35e--p14",
+      "directory": "group-overbook--aab35e--p01",
       "commands": [
         [
-          "node",
-          "tests/mechanics.cjs"
+          "python3",
+          "verify.py",
+          "--reference"
         ],
         [
           "python3",
-          "tests/browser.py",
+          "booking.py",
+          "scan",
+          "--capacity",
+          "1",
+          "--low",
+          "1",
+          "--high",
+          "2",
+          "--p",
+          "1e-162",
+          "--rho",
+          "0",
+          "--excess",
+          "1e12",
+          "--empty",
+          "0",
+          "--inspect",
+          "2"
+        ],
+        [
+          "python3",
+          "research/browser_smoke.py",
           "--out",
-          "artifacts"
+          "evidence/v2-screens"
         ]
       ],
       "capture": [
-        "artifacts/desktop.png",
-        "artifacts/mobile.png",
-        "artifacts/curtain.png",
-        "artifacts/browser-result.json"
+        "evidence/v2-screens/mobile.png"
       ]
     },
     {
@@ -29,7 +48,56 @@
           "python3",
           "../_lab/batches/20261202-aab35e60dc/reviews/practical-probe.py",
           ".."
+        ],
+        [
+          "python3",
+          "../_lab/batches/20261202-aab35e60dc/reviews/external-sources.py",
+          ".."
         ]
+      ]
+    },
+    {
+      "directory": "tabletop-pas--aab35e--p11",
+      "commands": [
+        [
+          "python3",
+          "../_lab/batches/20261202-aab35e60dc/reviews/p11-browser-replay.py"
+        ]
+      ]
+    },
+    {
+      "directory": "vanishing-parade--aab35e--p12",
+      "commands": [
+        [
+          "node",
+          "scripts/v0.js"
+        ],
+        [
+          "node",
+          "scripts/verify.js"
+        ],
+        [
+          "node",
+          "scripts/build.js",
+          "--check"
+        ],
+        [
+          "python3",
+          "scripts/screen.py",
+          "--out",
+          "evidence/screens"
+        ]
+      ],
+      "capture": [
+        "evidence/screens/desktop-quay-0.png",
+        "evidence/screens/desktop-quay-1.png",
+        "evidence/screens/desktop-lantern-0.png",
+        "evidence/screens/desktop-lantern-1.png",
+        "evidence/screens/mobile-quay-0.png",
+        "evidence/screens/mobile-quay-1.png",
+        "evidence/screens/mobile-lantern-0.png",
+        "evidence/screens/mobile-lantern-1.png",
+        "evidence/screens/report.json"
       ]
     }
   ]

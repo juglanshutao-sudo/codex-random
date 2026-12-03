@@ -4,6 +4,7 @@ import csv
 import json
 import sys
 from dataclasses import asdict
+from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -60,7 +61,7 @@ def serve(port):
                 if not 2 <= length <= 12000:
                     raise ValueError("参数长度超出范围")
                 scenario = Scenario(**json.loads(self.rfile.read(length)))
-                self.reply(200,json.dumps(solve(scenario),allow_nan=False).encode(),"application/json")
+                self.reply(200,json.dumps(solve(scenario),allow_nan=False,default=str).encode(),"application/json")
             except (ValueError,TypeError) as err:
                 self.reply(400,json.dumps({"error":str(err)}).encode(),"application/json")
 
@@ -112,7 +113,8 @@ def main():
             print("arrivals,probability,weighted_loss")
             for k,m in enumerate(row["pmf"]):
                 cost = max(s.capacity-k,0)*s.empty+max(k-s.capacity,0)*s.excess
-                print(f"{k},{m:.12g},{cost*m:.12g}")
+                weighted_loss = Decimal(str(cost))*Decimal(str(m))
+                print(f"{k},{m:.12g},{weighted_loss:.12g}")
     except (OSError,ValueError) as err:
         parser.exit(2,f"输入或输出错误 · {err}\n")
 

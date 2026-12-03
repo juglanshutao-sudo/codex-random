@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 from dataclasses import replace
+from decimal import Decimal
 from fractions import Fraction as F
 from itertools import product
 from math import comb
@@ -53,6 +54,16 @@ def check_edges():
             for x,y in zip(row["pmf"],expected,strict=True):
                 near(x,y)
             near(row["loss"],sum(m*(max(4-k,0)+5*max(k-4,0)) for k,m in enumerate(expected)))
+    tiny = Scenario(capacity=1, low=1, high=2,p=1e-162,rho=0,group=1,empty=0,excess=1e12)
+    tiny_result = solve(tiny)
+    assert tiny_result["best"] == tiny_result["independent_best"] == [1]
+    tail = tiny_result["rows"][1]
+    assert Decimal(str(tail["loss"])) == Decimal("1e-312")
+    assert Decimal(str(tail["pmf"][2])) == Decimal("1e-324")
+    # Below binary64 even after weighting, the decision still distinguishes zero.
+    deeper = solve(replace(tiny,p=1e-220))
+    assert deeper["best"] == deeper["independent_best"] == [1]
+    assert Decimal(str(deeper["rows"][1]["loss"])) == Decimal("1e-428")
     base = Scenario(capacity=2,low=0,high=5,group=1,p=.5,empty=1,excess=1)
     for change,winners in (({},[3,4]),({"empty":0,"excess":0},list(range(6))),
                            ({"p":0},list(range(6))),({"p":1},[2]),({"capacity":0},[0])):
@@ -136,6 +147,14 @@ def check_flow():
             compare_csv(dest/name,ROOT/"data"/name)
             assert len((dest/"scan.csv").read_text().splitlines())==28
         assert "2|4" in cli("scan","--capacity",4,"--low",0,"--high",7,"--groups","2,5","--inspect",6).stdout
+        tiny=cli("scan","--capacity",1,"--low",1,"--high",2,"--p","1e-162","--rho",0,
+                 "--group",1,"--empty",0,"--excess","1e12","--inspect",2,"--csv",dest/"tiny.csv")
+        with (dest/"tiny.csv").open() as source:
+            items=list(csv.DictReader(source))
+        assert "团体最优上限 1  最低期望损失" in tiny.stdout
+        assert Decimal(items[1]["loss"])==Decimal("1e-312")
+        n,prob,weighted=tiny.stdout.splitlines()[-1].split(",")
+        assert n=="2" and Decimal(prob)==Decimal("1e-324") and Decimal(weighted)==Decimal("1e-312")
         for args in [("--p","nan"),("--groups","5,x"),("--groups","4,5"),("--inspect",2),("--csv",dest,"--pmf-csv",dest)]:
             assert cli("scan",*args,ok=False).stderr
     proc=subprocess.Popen([sys.executable,"-B",str(ROOT/"booking.py"),"serve","--port","0"],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)

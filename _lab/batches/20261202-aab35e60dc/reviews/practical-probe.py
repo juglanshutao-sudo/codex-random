@@ -67,7 +67,7 @@ def p07(d):
     def issue():return json.loads(run("07",["node","leafcast.cjs","issue",str(path),"--by","R","--format","json"],0).stdout)
     first=issue();assert abs(first["total"]["stock_ml"]-28.125)<1e-10
     job["leaves"].append(leaf("Two"));put(path,job);double=issue()
-    assert double["total"]["loss_cm2"]==36 and double["total"]["stock_ml"]==56.25
+    assert double["total"]["loss_cm2"]==36 and abs(double["total"]["stock_ml"]-56.25)<1e-10
     job["leaves"][1]["area_check"]=dict(method="grid",cm2=1,tolerance_cm2=0);put(path,job)
     e=run("07",["node","leafcast.cjs","issue",str(path),"--by","R","--format","json"],2)
     out("P07",single_ml=first["total"]["stock_ml"],two_leaf_status=double["status"],frame_cm2=24,two_leaf_loss_cm2=36,two_leaf_ml=double["total"]["stock_ml"],bad_measure=e.stderr.strip())

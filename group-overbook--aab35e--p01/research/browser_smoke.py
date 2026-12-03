@@ -53,6 +53,10 @@ def run(dest):
             page.set_viewport_size({"width":390,"height":844})
             page.evaluate("window.scrollTo(0,0)")
             assert page.locator("html").evaluate("e=>e.scrollWidth<=window.innerWidth")
+            cost = page.get_by_role("columnheader", name="期望损失")
+            bounds = cost.bounding_box()
+            assert bounds and 0 <= bounds["x"] and bounds["x"] + bounds["width"] <= 390
+            expect(page.locator(".pan")).to_be_visible()
             page.screenshot(path=dest/"mobile.png",full_page=True)
             assert not errors, errors
             browser.close()
