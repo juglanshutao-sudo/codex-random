@@ -9,3 +9,7 @@ aside{min-width:0}.meter{border-top:2px solid var(--ink);border-bottom:1px solid
 .trace-dot{width:11px;height:11px;background:transparent;border:1px solid #80623e;color:#805d34;border-radius:50%;transform:none;font:bold 7px/10px var(--mono);text-align:center}
 #guide-open span{display:inline-grid;place-items:center;border:1px solid #777763;border-radius:50%;width:13px;height:13px;font:9px var(--mono)}
 @media(max-width:370px){.heading h1{font-size:39px}.heading{gap:7px}.heading p{font-size:12px}.ticks{gap:3px}.caption{font-size:8px}}
+
+#cut-study{margin-top:11px;border-top:1px dotted #bcb5a2}#cut-study summary{padding:8px 1px 1px;cursor:pointer;color:#4c5643;font-size:13px;text-decoration:underline;text-underline-offset:3px}#cut-study summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.study-body{margin-top:9px;padding:12px 13px;background:#eae5d7;border-left:2px solid #a68157}.study-body h3{font:normal 25px/1.1 var(--serif);letter-spacing:-.035em;margin:0}.study-body p{font-size:12px;line-height:1.4;color:#535348;margin:5px 0 9px}#witnesses{display:flex;gap:17px;flex-wrap:wrap}#witnesses figure{margin:0;max-width:45%}#witnesses b,#witnesses figcaption{font:11px/1.3 var(--mono)}#witnesses b{display:block;margin-bottom:3px;font-weight:700}#witnesses canvas{display:block;width:115px;height:115px;max-width:100%;object-fit:contain}#witnesses figcaption{margin-top:4px}.study-body .evidence-key{font-size:11px;margin:8px 0 0;color:#606252}
+
+#cut-study summary{-webkit-tap-highlight-color:transparent}

@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 import json
 import os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path(os.environ.get("BEDDING_EVIDENCE", ROOT/"evidence"))
 OUT.mkdir(exist_ok=True)
@@ -25,6 +25,17 @@ with sync_playwright() as pw:
     p.on("pageerror",lambda e:errors.append(str(e)))
     p.goto(URL)
     p.screenshot(path=OUT/"v1-desktop.png")
+    p.locator('#cells button').nth(15).focus()
+    p.keyboard.press('3')
+    p.locator('#cut-study summary').focus()
+    p.keyboard.press('Enter')
+    expect(p.locator('#study-head')).to_have_text('0–3 possible fractures')
+    assert '4,004 compatible layouts' in p.locator('#study-intro').inner_text()
+    assert p.locator('#witnesses figure').count()==2
+    assert p.locator('#budget').inner_text()=='7'
+    p.screenshot(path=OUT/"v3-open-cut.png")
+    p.keyboard.press('Enter')
+    p.locator('#cells button').nth(15).focus();p.keyboard.press('1')
     p.get_by_role('button',name="Field guide").click()
     assert p.locator('#guide').is_visible()
     p.keyboard.press('Escape')
@@ -32,6 +43,14 @@ with sync_playwright() as pw:
     p.keyboard.press('ArrowLeft'); p.keyboard.press('ArrowRight'); p.keyboard.press('Enter')
     assert p.locator('#budget').inner_text()=='6'
     assert '5 fossil traces' in p.locator('#last').inner_text()
+    p.locator('#cells button').nth(15).focus();p.keyboard.press('3')
+    p.locator('#cut-study summary').click()
+    expect(p.locator('#study-head')).to_have_text('0 possible fractures')
+    assert '4 compatible layouts' in p.locator('#study-intro').inner_text()
+    assert p.locator('#witnesses figcaption').inner_text()=='0 fractured · 1 lifted'
+    assert p.locator('#budget').inner_text()=='6'
+    p.screenshot(path=OUT/"v3-proven-safe.png")
+    print('MARL-01: free study of row 3/4 by keyboard showed 0–3 fractures across 4004 fits; one paid probe reduced to four fits, all lifting one')
     p.reload()
     assert p.locator('#budget').inner_text()=='6'
     assert p.locator('#cells button').nth(14).get_attribute('aria-label')=='C3, Trilobite'
@@ -73,6 +92,11 @@ with sync_playwright() as pw:
     assert m.evaluate("document.documentElement.scrollWidth===innerWidth")
     m.screenshot(path=OUT/"v1-mobile.png")
     m.locator('[data-tool=horizontal]').tap();m.locator('#cells button').nth(8).tap()
+    m.locator('#cut-study summary').tap()
+    expect(m.locator('#study-head')).to_have_text('0–2 possible fractures')
+    assert m.locator('#witnesses figcaption').last.inner_text()=='2 fractured · 1 lifted'
+    assert m.evaluate("document.documentElement.scrollWidth===innerWidth")
+    m.screenshot(path=OUT/"v3-touch-study.png",full_page=True)
     m.locator('#act').tap()
     assert '1 intact, 2 fractured' in m.locator('#summary').inner_text()
     m.screenshot(path=OUT/"v1-fracture-mobile.png",full_page=True)

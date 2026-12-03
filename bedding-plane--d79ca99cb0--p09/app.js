@@ -100,6 +100,60 @@
       }
     }
   }
+  function drawWitness(canvas, map, rect, example, edge) {
+    const unit=34, inset=5;
+    canvas.width=unit*6+inset*2;canvas.height=canvas.width;
+    const c=canvas.getContext('2d');
+    c.fillStyle='#e4dfd0';c.fillRect(0,0,canvas.width,canvas.height);c.translate(inset,inset);
+    const stamps=new Map();
+    for(const {id,cells} of example.witness) for(const i of cells)stamps.set(i,id);
+    for(let i=0;i<36;i++){
+      const x=i%6*unit,y=Math.floor(i/6)*unit;
+      if(!E.inside(rect,i))continue;
+      c.fillStyle='#f7f4e9';c.fillRect(x+1,y+1,unit-2,unit-2);
+      const id=stamps.get(i);
+      if(id===undefined){
+        if(map[i]===-1){c.fillStyle='#878b7b';c.fillRect(x+16,y+16,3,3);}
+        continue;
+      }
+      const known=map[i]===id, ink=['#615037','#495c59','#566044'][id];
+      c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=2;
+      c.setLineDash(known?[]:[3,3]);
+      if(known)c.fillRect(x+3,y+3,unit-6,unit-6);
+      else c.strokeRect(x+4,y+4,unit-8,unit-8);
+      c.setLineDash([]);c.fillStyle=known?'#fff9e9':ink;
+      c.font='bold 18px monospace';c.textAlign='center';c.textBaseline='middle';
+      c.fillText('TAF'[id],x+unit/2,y+unit/2+1);
+    }
+    const v=tool==='vertical',pos=edge*unit;
+    c.strokeStyle='#a84f2c';c.lineWidth=4;c.beginPath();
+    c.moveTo(v?pos:rect.x*unit,v?rect.y*unit:pos);
+    c.lineTo(v?pos:(rect.x+rect.w)*unit,v?(rect.y+rect.h)*unit:pos);c.stroke();
+  }
+  function renderStudy() {
+    const drawer=$('cut-study'), p=E.preview(state,tool,cell);
+    drawer.hidden=tool==='probe' || !!p.error;
+    if(drawer.hidden || !drawer.open)return;
+    const {map,activeIds}=E.evidenceForSection(state,p.rect);
+    const {total,outcomes}=CutStudy.study(map,p.rect,activeIds,tool,p.edge,E.solution);
+    const best=outcomes[0],worst=outcomes.at(-1),mixed=outcomes.length>1;
+    const range=best.broken===worst.broken?String(best.broken):best.broken+'–'+worst.broken;
+    $('study-head').textContent=range+' possible fracture'+(range==='1'?'':'s');
+    $('study-intro').textContent=total.toLocaleString('en-US')+' compatible layout'+(total===1?'':'s')+' in this section. '+
+      (mixed?'Examples show the best and worst outcomes.':'Every layout yields the same outcome.');
+    const examples=mixed?[best,worst]:[best];
+    $('witnesses').replaceChildren(...examples.map((example,index)=>{
+      const figure=document.createElement('figure'),title=document.createElement('b');
+      title.textContent=mixed?(index===0?'Best case':'Worst case'):'One possible layout';
+      const drawing=document.createElement('canvas');
+      drawing.setAttribute('role','img');
+      drawing.setAttribute('aria-label',example.witness.map(g=>E.names[g.id]+' '+g.cells.map(E.coord).join(' ')).join('. '));
+      drawWitness(drawing,map,p.rect,example,p.edge);
+      const caption=document.createElement('figcaption');
+      caption.textContent=example.broken+' fractured · '+example.lifted+' lifted';
+      figure.append(title,drawing,caption);return figure;
+    }));
+  }
   function render() {
     const lifted=state.status.filter(x=>x==='lifted').length;
     $('budget').textContent=state.budget;
@@ -134,12 +188,12 @@
       $('selection').textContent=probe?'Probe window · '+E.coord(cell):(v?'Vertical':'Horizontal')+' cut · '+(p.label||E.coord(cell));
       $('forecast').textContent=p.error|| (probe?'Map '+p.area.length+' new cells inside the outlined window.':
         p.risk.length?'Known fracture risk: '+p.risk.join(' + ')+'. This cut is permanent.':
-        p.unknown?p.unknown+' unverified crossing'+(p.unknown===1?'':'s')+' along this guide. Probe or commit.':'Surveyed clear. No intact fossil crosses this guide.');
+        p.unknown?p.unknown+' seam interval'+(p.unknown===1?'':'s')+' still lack'+(p.unknown===1?'s':'')+' direct sampling.':'Surveyed clear. No intact fossil crosses this guide.');
       $('act').disabled=!!p.error;
       $('act').replaceChildren(document.createTextNode(probe?'Probe '+E.coord(cell):'Cut '+(p.label||'slab')));
       const cost=document.createElement('span');cost.textContent=probe?'−1 shift':'−2 shifts';$('act').append(cost);
     }
-    paint();
+    renderStudy();paint();
   }
   function commit() {
     if(state.ending)return;
@@ -166,6 +220,7 @@
   }
   document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;render();}));
   $('act').addEventListener('click',commit);
+  $('cut-study').addEventListener('toggle',renderStudy);
   $('guide-open').onclick=()=>$('guide').showModal();
   $('change').onclick=()=>{$('seed-input').value=state.seed;$('new-slab').showModal();$('seed-input').focus();$('seed-input').select();};
   $('shuffle').onclick=()=>{const r=new Uint32Array(1);crypto.getRandomValues(r);$('seed-input').value='BED-'+r[0].toString(36).toUpperCase();};

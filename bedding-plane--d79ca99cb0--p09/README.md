@@ -16,7 +16,8 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 1. 在工作台点击一格定位。选择 **Probe** 后，虚线框显示 3 × 3 的取样窗。确认消耗 1 工时。T、A、F 分别表示三叶虫、菊石和蕨叶；圆点代表已查明的空岩。
 2. 选择 **Vertical** 或 **Horizontal**，选择目标岩块中的一格。切线位于该格的右侧或下侧，贯穿当前整块岩片。预览中的断裂提示来自已探明格子，未知区间仍需自行判断。确认消耗 2 工时。
-3. 切过同一化石的两格会将它永久折断。只剩一枚完整化石的独立岩块自动入藏。三枚全收即胜。剩余工时低于 2 或所有岩块都已处理时结算。可以同盘重试。
+3. 切割前可展开 **Study possible outcomes**。它把现场证据允许的所有三格形状拼进岩块，列出最好与最坏结果。小图实心字母是已观察的格子，虚线字母是用于说明结果的假设位置。查看免费。
+4. 切过同一化石的两格会将它永久折断。只剩一枚完整化石的独立岩块自动入藏。三枚全收即胜。剩余工时低于 2 或所有岩块都已处理时结算。可以同盘重试。
 
 按 Tab 聚焦岩板，再用方向键移动。数字 1 / 2 / 3 切换探查、竖切和横切，Enter 执行。触屏操作是轻点岩格、再点动作按钮。每次付费行动后写入浏览器本地存储，刷新会重演经过验证的动作。保存限于当前浏览器和来源，换盘会替换本局。
 
@@ -32,9 +33,12 @@ python3 -m http.server 8080 --bind 127.0.0.1
 ```sh
 node tests/spike.cjs
 node tests/rules.cjs
+node tests/deduction.cjs
 python tests/browser.py
 ```
 
-前两项只需 Node。浏览器测试需要 Python Playwright 和 Chromium，默认使用 `/usr/bin/chromium`，可用 `CHROMIUM` 指定位置。脚本自建临时本地 HTTP 服务。默认截图写入 `evidence/`，可用 `BEDDING_EVIDENCE` 指定新目录。使用本环境 Chromium 156，1024 个测试编号全部可用两刀收全，桌面键盘通关，390 × 844 的 Chromium 触摸模拟覆盖断裂、用尽工时与重开。尚未在实体手机或 Safari 上测试。
+前三项只需 Node。浏览器测试需要 Python Playwright 和 Chromium，默认使用 `/usr/bin/chromium`，可用 `CHROMIUM` 指定位置。脚本自建临时本地 HTTP 服务。默认截图写入 `evidence/`，可用 `BEDDING_EVIDENCE` 指定新目录。使用本环境 Chromium 156，1024 个测试编号全部可用两刀收全，桌面键盘通关，390 × 844 的 Chromium 触摸模拟覆盖断裂、用尽工时与重开。尚未在实体手机或 Safari 上测试。
 
 [设计及参照](docs/design.md) · [迭代记录](docs/rounds.md) · [桌面](evidence/v1-desktop.png) · [探查后的风险](evidence/v1-risk.png) · [入藏结果](evidence/v1-complete.png) · [手机](evidence/v1-mobile.png) · [断裂结果](evidence/v1-fracture-mobile.png)
+
+V3 的切线研究可比较[初始推演](evidence/v3-open-cut.png)、[探查后证据](evidence/v3-proven-safe.png)和[手机触摸实例](evidence/v3-touch-study.png)。

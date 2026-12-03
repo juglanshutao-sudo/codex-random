@@ -76,6 +76,13 @@
       seen:groups.map(g=>g[0]), budget:BUDGET, moves:[], seams:[], ending:null, log:[]};
   }
   const owner = (s,i) => s.groups.findIndex(g=>g.includes(i));
+  function evidenceForSection(s, rect) {
+    const map=Array(N*N).fill(-2);
+    for (const i of s.seen) map[i]=owner(s,i);
+    const activeIds=s.status.flatMap((status,id) =>
+      status==='buried' && s.seen.some(i => map[i]===id && inside(rect,i)) ? [id] : []);
+    return {map,activeIds};
+  }
   function preview(s,mode,cell) {
     if (s.ending) return {error:'This survey is closed.'};
     if (!Number.isInteger(cell) || cell<0 || cell>=N*N) return {error:'Choose a square on the slab.'};
@@ -153,7 +160,7 @@
       if (!a || apply(s,a.mode,a.cell)) throw new Error('Invalid survey move.');
     return s;
   }
-  const engine={N,BUDGET,names,coord,inside,layout,solution,create,owner,preview,apply,save,restore,rng};
+  const engine={N,BUDGET,names,coord,inside,layout,solution,create,owner,evidenceForSection,preview,apply,save,restore,rng};
   if (typeof module==='object') module.exports=engine;
   else root.Bedding=engine;
 })(globalThis);
