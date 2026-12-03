@@ -1,0 +1,20 @@
+# P12 independent paper-reader review
+
+Frozen baseline 5ef6c035c8fa55420c6756aa299359a8d7a8d233. Scope is create_batch 20261202-b9067e688427.
+
+## First viewing, before reading rationale
+
+The full-size proof immediately reads as a Chinese returned-mail book. On its cover the 17 is crossed through and replaced by 04, which makes the correction visible before one reads the bottom caption. The next sample has a die-result column and three question columns. I understand that I am to carry a street and number to page 04. Page 06 gives a short, distinct voice and a boxed stamp, followed by instructions that depend on how many letters I have read. On the overview the three questions, second lookup, letter pages, reply index and final receipt are distinguishable by their headings. Most letter folios have the same amount of air and the same placement of the small object. The redirection on the cover, the postage layout and the stamp are the strongest cues. The preferred next move after opening a reply is harder to read in the overview because the entire instruction lives in the fine footer. I will follow the printed directions at reading size before judging it.
+
+## Two routes through the printed PDF
+
+I used the folios of edition/postmark-lots.pdf, independently of routes.json, and kept the same question 丙「有什么到了，又有什么没到？」 for both entries. These are digitized reading proofs. I did not print physical copies.
+
+- On die 2, page 03 gives 裁衣埠 12. Its cell on 04 points to 07. 梅姨 feels a button, takes up her needle, and discovers the button is still with the sender. The boxed 棉衣 under object 纽扣 takes me through 23 to 18, where 阿绫 tried sending the heavy copper button and chose to press it against the page instead. On 18 I chose the middle instruction, which sends me to 14. The postal clerk weighs the object as absent and the letter as present. On folio 14 I followed the third instruction to 24. The same impression can carry a request to mend a coat, a thumb's pressure, and an administrative judgment. [Folio route](evidence/route-bing-2.jpg)
+- On die 6, 03 gives 绞索弄 12, then 04 gives 10. 梅姨 recognizes the thick end of a cord but puts the arriving boat at the other end. The boxed 线结 under 红线 leads via 23 to 22, where 小曲 weighs the cord at less than one gram and watches two hands hold it. A short run goes directly to 24. I also tried the offered third voice at 15. 阿绫's apron thread was long enough to mark the way from the stove to the crossing. The knot has guided two people in opposite directions. [Folio route](evidence/route-bing-6.jpg)
+
+On a deliberate wrong turn for 丙2, I took the adjacent 纽扣 stamp 空格 rather than 棉衣 on 23. It led back to 07, where the footer still offers every routing role. Nothing in this wrong cell signals the repeat. The written page number would let me reconstruct the route, and all 18 stamps are unique, so a reader with just the correct stamp can also scan the whole table. What failed was the reader's written hand-off between lookups.
+
+**P12-M1 · Give the reader a place to keep the address and return stamp.** Page 03 explicitly says to copy the street and gate. Page 23 asks for the object and the two stamp characters. Page 02 supplies only four blanks, 问、点数、首封、回信. The four occupy one line. Provide labeled and writable space for the carried street/gate and object/stamp in the actual book, retain the two folio numbers, and put a brief way back to the recorded first letter beside the return lookup. Retest the mistaken 空格 route, the correct route and the imposed copy.
+
+I ran src/probe.py and src/proof.py against the delivered reader. All 18 paper entries, 72 lines of poetry and 133 internal links passed. The injected swapped destinations, wrong folio and self-return cases were rejected. Independent PDF text-box inspection across both halves of all 12 imposed sides found the correct signature order, starting 24|01 and 02|23 and ending 14|11 and 12|13. This establishes digital imposition. Real printer registration and folding were outside the review.
