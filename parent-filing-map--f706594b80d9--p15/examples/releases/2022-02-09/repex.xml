@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repex:ReportingExceptionData xmlns:gleif="http://www.gleif.org/concatenated-file/header-extension/2.0" xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+  <repex:Header>
+    <repex:ContentDate>2022-02-09T18:26:25Z</repex:ContentDate>
+    <repex:Originator>506700GE1G29325QX363</repex:Originator>
+    <repex:FileContent>GLEIF_FULL_PUBLISHED</repex:FileContent>
+    <repex:RecordCount>34</repex:RecordCount>
+    <repex:Extension>
+      <gleif:Sources>
+        <gleif:Source>
+          <gleif:ContentDate>2022-02-09T18:14:37Z</gleif:ContentDate>
+          <gleif:Originator>TEST00HRVYC4JFTR1624</gleif:Originator>
+          <gleif:RecordCount>8</gleif:RecordCount>
+        </gleif:Source>
+        <gleif:Source>
+          <gleif:ContentDate>2022-02-09T18:14:37Z</gleif:ContentDate>
+          <gleif:Originator>TEST00OMTOGX9Z6IN826</gleif:Originator>
+          <gleif:RecordCount>26</gleif:RecordCount>
+        </gleif:Source>
+      </gleif:Sources>
+    </repex:Extension>
+  </repex:Header>
+  <repex:ReportingExceptions>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00HRVYC4JFTR1624</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NATURAL_PERSONS</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00HRVYC4JFTR1624</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NATURAL_PERSONS</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00CMZ8YXZLN58Z28</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NO_LEI</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00CMZ8YXZLN58Z28</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NO_LEI</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00KMU5Y1N9KOLO09</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00KMU5Y1N9KOLO09</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00PYMIZZ9B75I024</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NO_KNOWN_PERSON</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00PYMIZZ9B75I024</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NO_KNOWN_PERSON</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00OMTOGX9Z6IN826</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NATURAL_PERSONS</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00OMTOGX9Z6IN826</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NATURAL_PERSONS</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00MQAW5HO72MA343</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00MQAW5HO72MA343</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00TMK9T49CEL2767</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00TMK9T49CEL2767</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00R8J7OTMF1AQX48</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00R8J7OTMF1AQX48</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST0033WLIZ5R2IE259</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST0033WLIZ5R2IE259</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00CFPLJNM9ZT5A04</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00CFPLJNM9ZT5A04</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00NLEUNOT4RLHG91</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00NLEUNOT4RLHG91</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00TRLGPML17ONA17</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00TRLGPML17ONA17</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00DKTUNCA5A7N881</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00DKTUNCA5A7N881</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_PUBLIC</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00PTM582Z8F2S919</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00PTM582Z8F2S919</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00FX1EZXQRJDLZ25</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00FX1EZXQRJDLZ25</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00O308Z10Q2ILT13</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NATURAL_PERSONS</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00O308Z10Q2ILT13</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NATURAL_PERSONS</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00MWUV12VP51SD83</repex:LEI>
+      <repex:ExceptionCategory>DIRECT_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+    <repex:Exception xmlns:repex="http://www.gleif.org/data/schema/repex/2016">
+      <repex:LEI>TEST00MWUV12VP51SD83</repex:LEI>
+      <repex:ExceptionCategory>ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT</repex:ExceptionCategory>
+      <repex:ExceptionReason>NON_CONSOLIDATING</repex:ExceptionReason>
+    </repex:Exception>
+  </repex:ReportingExceptions>
+</repex:ReportingExceptionData>

@@ -15,3 +15,9 @@
 [原始 ZIP](https://www.gleif.org/lei-data/access-and-use-lei-data/supporting-documents/2021-11-23_lei-cdf-3.1-and-rr-cdf-2.1-and-repex-cdf-2.1-xml-samples_v1.1-final.zip) 共 7110 字节，SHA-256 为 `d16cdb555b2476a76d3b36a165394b0e8de1f5bbc5b7a73f5534aca879a243b3`。只解出 XML/ 下的三个数据文件，逐字节散列见 [provenance.json](../examples/official/provenance.json)。GLEIF 将通过 Access Service 提供的 LEI 参考数据按 CC0 1.0 许可发布，并提供格式样例用于验证和测试。[GLEIF 数据使用条款](https://www.gleif.org/en/meta/lei-data-terms-of-use)
 
 RR 为 2021-11-10 05:21:24 UTC，有四条记录。RepEx 为同日 05:21:17 UTC，有十二条例外。LEI 为 11 月 17 日 21:33:51 UTC，十一条。示范清单采用第三份文件里的十一个标识，关系计算只使用前两份同日文件。示例中的 TEST 前缀实体是 GLEIF 格式演示的一部分。另一个目录 boundary 中的实体和事实全部由本项目虚构，用于复现冲突、重复、多个原因、登记失效与时区边界。
+
+## 两期原生样本核查
+
+2026-12-03 再次查阅官方 Supporting Documents 表中 Concatenated XML 的两个下载项，对每个 ZIP 计算 SHA-256，并将包内成员与交付的 RR、RepEx、LEI 文件逐字节比对。首包文件名的 2022-01-17 是样包日期；RR 与 RepEx 文件头分别为 2021-11-18 的 09:26:10 和 09:27:18 UTC。次包的两个文件头为 2022-02-09 的 18:26:10 和 18:26:25 UTC。配套 LEI 文件只用于抽取名录。次包 LEI 文件比该 RR 晚 40 分 33 秒；首包还含有多个相同 LEI 的记录。因此对照入口避免将名称历史引入关系比较。[官方清单](https://www.gleif.org/en/lei-data/access-and-use-lei-data/supporting-documents) · [两包 URL、成员名、散列与名录数量](../examples/releases/provenance.json)
+
+两个 README 演示的输入都是这两份独立格式示例：明确使用原名录或固定并集，才能解释分母。独立 XPath 核对了角色、状态、原因、父标识、集合内序号、去重名录与每期文件 SHA-256。原包 URL 和档案指纹可用于另行从 GLEIF 验证下载。[原始比对结果](v3-release-oracle.json)

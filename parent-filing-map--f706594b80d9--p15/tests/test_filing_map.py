@@ -169,6 +169,47 @@ class FilingMapTest(unittest.TestCase):
         self.assertEqual(row['status'], 'LAPSED')
         self.assertIn('NO_RELATIONSHIP_PERIOD', row['evidence'][0]['flags'])
 
+    def test_self_parent_for_both_roles(self):
+        for n, role in [(0, 'ultimate'), (1, 'direct')]:
+            with self.subTest(role=role):
+                self.official()
+                def make_self(root):
+                    rec = root[1][n]
+                    rec.find('.//{*}EndNode/{*}NodeID').text = rec.findtext('.//{*}StartNode/{*}NodeID')
+                self.mutate('rr', make_self)
+                data = self.cli()
+                pair = [r for r in data['rows'] if r['child_lei'] == '5493007BPZS3LU7J0U61']
+                row, other = sorted(pair, key=lambda r: r['role'] != role)
+                self.assertEqual((row['status'], other['status'], data['summary']['covered_slots']),
+                                 ('AMBIGUOUS', 'REPORTED', 13))
+                self.assertEqual(row['parent_ids'], [])
+                self.assertEqual(row['evidence'][0]['ref'], f'rr:RelationshipRecord[{n+1}]')
+                self.assertEqual(row['evidence'][0]['parent'], row['child_lei'])
+                self.assertIn('SELF_PARENT', row['evidence'][0]['flags'])
+
+    def test_nanosecond_edges_and_precise_error(self):
+        cases = [('StartDate', '2021-11-10T05:21:24.00000000000Z', 'REPORTED'),
+                 ('StartDate', '2021-11-10T05:21:24.0000001Z', 'NOT_CURRENT'),
+                 ('EndDate', '2021-11-10T05:21:23.999999999Z', 'NOT_CURRENT'),
+                 ('EndDate', '2021-11-10T06:21:24.000000000+01:00', 'REPORTED'),
+                 ('StartDate', '2021-11-10T05:21:24.0000000001Z', 'error')]
+        for key, value, status in cases:
+            with self.subTest(value=value):
+                self.official()
+                def set_bound(root):
+                    per = root[1][0].find('.//{*}RelationshipPeriod')
+                    field = per.find('{*}' + key)
+                    if field is None:
+                        field = ET.SubElement(per, '{' + RR_NS[''] + '}' + key)
+                    field.text = value
+                self.mutate('rr', set_bound)
+                if status == 'error':
+                    self.assertIn('RelationshipRecord[1]: fraction finer than one nanosecond', self.cli(success=False))
+                else:
+                    data = self.cli()
+                    self.assertEqual(data['rows'][3]['status'], status)
+                    self.assertEqual(data['summary']['covered_slots'], 14 if status == 'REPORTED' else 13)
+
     def test_csv_and_json_align(self):
         self.official()
         csv_rows = self.cli(fmt='csv')

@@ -7,6 +7,7 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -26,10 +27,32 @@ LAYOUT = {
 }
 
 
+@dataclass(frozen=True, order=True)
+class Instant:
+    second: datetime
+    nanosecond: int
+
+    def nanoseconds_since(self, other):
+        delta = self.second - other.second
+        return ((delta.days * 86400 + delta.seconds) * 10**9
+                + self.nanosecond - other.nanosecond)
+
+
 def instant(value):
-    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})', value):
+    parts = re.fullmatch(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:\d{2})', value)
+    if not parts:
         raise ValueError(f'expected timezone-qualified CDF date-time, got {value!r}')
-    return datetime.fromisoformat(value.replace('Z', '+00:00')).astimezone(timezone.utc)
+    wall, fraction, offset = parts.groups()
+    digits = (fraction or '').rstrip('0')
+    if len(digits) > 9:
+        raise ValueError(f'fraction finer than one nanosecond: {value!r}')
+    if offset != 'Z' and (offset[1:] > '14:00' or int(offset[-2:]) > 59):
+        raise ValueError(f'invalid timezone offset: {offset!r}')
+    try:
+        second = datetime.fromisoformat(wall + offset.replace('Z', '+00:00')).astimezone(timezone.utc)
+    except OverflowError as e:
+        raise ValueError(f'timestamp outside supported UTC date range: {value!r}') from e
+    return Instant(second, int(digits.ljust(9, '0')))
 
 
 def check_lei(value):
@@ -40,9 +63,10 @@ def check_lei(value):
     raise ValueError(f'invalid LEI format or check digits: {value!r}')
 
 
-def watchlist(path):
+def read_watchlist(path):
+    raw = path.read_bytes()
     ordered = {}
-    for n, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
+    for n, line in enumerate(raw.decode('utf-8-sig').splitlines(), 1):
         line = line.strip()
         if line and not line.startswith('#'):
             try:
@@ -51,7 +75,7 @@ def watchlist(path):
                 raise ValueError(f'{path.name} line {n}: {e}') from e
     if not ordered:
         raise ValueError('watchlist contains no LEIs')
-    return ordered
+    return ordered, {'file': path.name, 'sha256': hashlib.sha256(raw).hexdigest(), 'entities': len(ordered)}
 
 
 class DigestReader:
@@ -160,7 +184,10 @@ def relationship_fact(node, ns, ref, as_of):
         flags.append('RENEWAL_DUE_PASSED')
     if not windows:
         flags.append('NO_RELATIONSHIP_PERIOD')
-    if registered_at > as_of or updated_at > as_of or updated_at < registered_at:
+    if target == get('Relationship/StartNode/NodeID'):
+        disposition = 'uncertain'
+        flags.append('SELF_PARENT')
+    elif registered_at > as_of or updated_at > as_of or updated_at < registered_at:
         disposition = 'uncertain'
         flags.append('REGISTRATION_TIMELINE_INCONSISTENT')
     elif reg in {'ANNULLED', 'DUPLICATE', 'TRANSFERRED'}:
@@ -208,7 +235,11 @@ def classify(evidence):
 
 
 def build(rr, exceptions, watch, lei=None, as_of=None, max_skew_seconds=900):
-    entities = watchlist(watch)
+    entities, _ = read_watchlist(watch)
+    return build_for_entities(rr, exceptions, entities, lei, as_of, max_skew_seconds)
+
+
+def build_for_entities(rr, exceptions, entities, lei=None, as_of=None, max_skew_seconds=900):
     facts = defaultdict(list)
     ignored = Counter()
 
@@ -257,13 +288,14 @@ def build(rr, exceptions, watch, lei=None, as_of=None, max_skew_seconds=900):
         sources['lei'] = read_cdf('lei', lei, name_record)
 
     dates = [instant(s['content_date']) for s in sources.values()]
-    snapshot_day = dates[0].date()
-    if any(d.date() != snapshot_day for d in dates) or (as_of and as_of != snapshot_day):
+    snapshot_day = dates[0].second.date()
+    if any(d.second.date() != snapshot_day for d in dates) or (as_of and as_of != snapshot_day):
         raise ValueError('content dates and --as-of must refer to the same UTC snapshot day')
     if len({(s['file_content'], s['originator']) for s in sources.values()}) != 1:
         raise ValueError('source publisher or scope differs across inputs')
-    skew = (max(dates) - min(dates)).total_seconds()
-    if max_skew_seconds < 0 or skew > max_skew_seconds:
+    skew_ns = max(dates).nanoseconds_since(min(dates))
+    skew = skew_ns / 10**9
+    if max_skew_seconds < 0 or skew_ns > max_skew_seconds * 10**9:
         raise ValueError(f'source content dates span {skew:g}s; verify the publication and --max-skew-seconds')
     rows = []
     for child in entities:
