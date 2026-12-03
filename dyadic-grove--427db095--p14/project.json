@@ -1,12 +1,12 @@
 {
   "batch_id": "20261202-427db095",
-  "project_id": "P14",
+  "project_id": "20261202-427db095-P14",
   "title": "半步枝园",
   "category": "B",
-  "core_mechanism": "有限红蓝接地多重图的精确二进局值、目标值逆向造茎、独立合成与两盘补差，存档逐刀复算。",
-  "status": "awaiting_independent_review",
-  "version": "V1",
-  "run": "python -B cli.py play",
-  "demo": "evidence/match-v1.txt",
-  "review": "REVIEW.md"
+  "core_mechanism": "红蓝接地图的精确二进局值，按目标逆向造茎、合成与补差；限料调平谜题比较最省边解，封存后可对弈及逐刀回放。",
+  "status": "候终审",
+  "version": "V3",
+  "run": "python -B cli.py puzzle",
+  "demo": "evidence/puzzle-v3.txt",
+  "review": "reviews/"
 }

@@ -152,7 +152,8 @@ def display(game):
         print('  ┴─ bare ground')
     legal = game.legal()
     if legal:
-        print(f'{PLAYER[game.side]} to cut  /  ' + ' '.join(b.edges[i].id for i in legal))
+        print(f'{PLAYER[game.side]} to move')
+        print('  ' + '  |  '.join('cut ' + b.edges[i].id for i in legal))
     else:
         print(f'{PLAYER[game.side]} has no cut. {PLAYER[OTHER[game.side]]} wins.')
 
@@ -173,8 +174,8 @@ def replay(game):
 
 
 def interact(game):
-    print('Cut an edge by ID. Type help for more.')
-    print('hint  /  auto  /  undo  /  save FILE')
+    print('Use cut ID.  hint / auto / undo')
+    print('save FILE / replay / workshop / help')
     display(game)
     while True:
         try:
@@ -192,7 +193,20 @@ def interact(game):
             if cmd == 'quit' and not args:
                 return
             if cmd == 'help' and not args:
-                print('cut ID | ID | hint | auto | undo | board | save FILE | replay | reset B|R | quit')
+                print('cut ID / hint / auto / undo / board')
+                print('save FILE / replay / reset B|R / quit')
+                print('workshop: make, sum, balance and load')
+                continue
+            if cmd == 'workshop' and not args:
+                print('From your shell, run python -B cli.py with:')
+                print('  puzzle [FILE]        solve a graft')
+                print('  forge --help         author a puzzle')
+                print('  make TARGET OUT      grow a stalk')
+                print('  sum OUT BOARD ...    join groves')
+                print('  balance BASE REF OUT match REF')
+                print('  play BOARD           start a game')
+                print('  play SAVE            resume a save')
+                print('  replay SAVE          verify history')
                 continue
             if cmd == 'save' and len(args) == 1:
                 write_json(args[0], game.save())
@@ -205,7 +219,7 @@ def interact(game):
                 i = game.best()
                 v = game.board.value(game.board.cut(game.mask, i))
                 winning = v >= 0 if game.side == 'B' else v <= 0
-                print(f'Try {game.board.edges[i].id} -> {v}. ' +
+                print(f'Try cut {game.board.edges[i].id} -> {v}. ' +
                       ('Wins with perfect play.' if winning else 'No forced win from here.'))
                 continue
             if cmd == 'undo' and not args:

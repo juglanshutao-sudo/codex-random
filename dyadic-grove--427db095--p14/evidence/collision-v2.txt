@@ -1,0 +1,46 @@
+Use cut ID.  hint / auto / undo
+save FILE / replay / workshop / help
+
+DYADIC GROVE   /   move 0
+Value 2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  tip
+  │ B  auto
+  ┴─ 2
+BLUE to move
+  cut auto  |  cut tip
+grove> From your shell, run python -B cli.py with:
+  make TARGET OUT      grow a stalk
+  sum OUT BOARD ...    join groves
+  balance BASE REF OUT match REF
+  play BOARD           start a game
+  play SAVE            resume a save
+  replay SAVE          verify history
+grove> 01  BLUE cut auto  /  2 -> 0
+    Fell: tip
+
+DYADIC GROVE   /   move 1
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> 
+DYADIC GROVE   /   move 0
+Value 2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  tip
+  │ B  auto
+  ┴─ 2
+BLUE to move
+  cut auto  |  cut tip
+grove> Try cut tip -> 1. Wins with perfect play.
+grove> 01  BLUE cut tip  /  2 -> 1
+    Fell: none
+
+DYADIC GROVE   /   move 1
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  auto
+  ┴─ 1
+RED has no cut. BLUE wins.
+grove> 
