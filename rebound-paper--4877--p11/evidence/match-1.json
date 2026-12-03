@@ -1,0 +1,157 @@
+{
+  "seed": 1,
+  "kind": "finish",
+  "setupLength": 13,
+  "dirs": [
+    4,
+    1,
+    4,
+    4,
+    7,
+    2,
+    0,
+    4,
+    5,
+    4,
+    6,
+    5,
+    3,
+    2,
+    4,
+    2
+  ],
+  "moves": [
+    {
+      "step": 1,
+      "actor": "蓝",
+      "key": "D",
+      "from": "F5",
+      "to": "G5",
+      "result": "handoff"
+    },
+    {
+      "step": 2,
+      "actor": "橙",
+      "key": "W",
+      "from": "G5",
+      "to": "G4",
+      "result": "handoff"
+    },
+    {
+      "step": 3,
+      "actor": "蓝",
+      "key": "D",
+      "from": "G4",
+      "to": "H4",
+      "result": "handoff"
+    },
+    {
+      "step": 4,
+      "actor": "橙",
+      "key": "D",
+      "from": "H4",
+      "to": "I4",
+      "result": "handoff"
+    },
+    {
+      "step": 5,
+      "actor": "蓝",
+      "key": "C",
+      "from": "I4",
+      "to": "J5",
+      "result": "handoff"
+    },
+    {
+      "step": 6,
+      "actor": "橙",
+      "key": "E",
+      "from": "J5",
+      "to": "K4",
+      "result": "bounce"
+    },
+    {
+      "step": 7,
+      "actor": "橙",
+      "key": "Q",
+      "from": "K4",
+      "to": "J3",
+      "result": "handoff"
+    },
+    {
+      "step": 8,
+      "actor": "蓝",
+      "key": "D",
+      "from": "J3",
+      "to": "K3",
+      "result": "bounce"
+    },
+    {
+      "step": 9,
+      "actor": "蓝",
+      "key": "Z",
+      "from": "K3",
+      "to": "J4",
+      "result": "handoff"
+    },
+    {
+      "step": 10,
+      "actor": "橙",
+      "key": "D",
+      "from": "J4",
+      "to": "K4",
+      "result": "bounce"
+    },
+    {
+      "step": 11,
+      "actor": "橙",
+      "key": "X",
+      "from": "K4",
+      "to": "K5",
+      "result": "handoff"
+    },
+    {
+      "step": 12,
+      "actor": "蓝",
+      "key": "Z",
+      "from": "K5",
+      "to": "J6",
+      "result": "handoff"
+    },
+    {
+      "step": 13,
+      "actor": "橙",
+      "key": "A",
+      "from": "J6",
+      "to": "I6",
+      "result": "handoff"
+    },
+    {
+      "step": 14,
+      "actor": "蓝",
+      "key": "E",
+      "from": "I6",
+      "to": "J5",
+      "result": "bounce"
+    },
+    {
+      "step": 15,
+      "actor": "蓝",
+      "key": "D",
+      "from": "J5",
+      "to": "K5",
+      "result": "bounce"
+    },
+    {
+      "step": 16,
+      "actor": "蓝",
+      "key": "E",
+      "from": "K5",
+      "to": "东门",
+      "result": "goal"
+    }
+  ],
+  "final": {
+    "winner": 0,
+    "reason": "goal"
+  }
+}
