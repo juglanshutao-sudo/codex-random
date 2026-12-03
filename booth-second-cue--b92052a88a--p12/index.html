@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161d1d">
+<title>Second Cue · Lantern House</title><link rel="stylesheet" href="booth.css"></head><body>
+<header><div class="rail mast"><div class="house"><span class="housemark" aria-hidden="true">◉</span> LANTERN HOUSE</div><span class="mastnote">PROJECTION ROOM</span><button id="sound" aria-pressed="false">Sound off</button></div></header>
+<main class="rail">
+<section class="intro"><div><div class="eyebrow">A TWO-PROJECTOR GAME</div><h1>Second Cue<span>.</span></h1></div><label class="programme">Tonight’s programme<select id="films"></select></label></section>
+<div class="desk">
+<section class="screen-area" aria-label="Audience projection">
+<div class="screen"><canvas id="picture" width="1160" height="540" aria-label="Illustrated film projected through the active gate"></canvas><div id="burn" hidden aria-label="Cue dot"></div><div id="caption"></div></div>
+<div class="screenline"><div><span class="pip"></span><b id="screentag">Audience screen</b></div><span id="frame"></span></div>
+<div class="machines" id="machines"></div>
+</section>
+<section class="console"><div class="eyebrow brass">OPERATOR’S DESK</div><h2 id="consoleTitle">Thread the standby</h2>
+<p id="guide">Choose the leader. At the first dot, start the incoming motor. At the second, throw the changeover.</p>
+<div class="leaderbox"><label for="leader">Incoming leader <output id="leaderOut"></output></label><input id="leader" type="range" min="36" max="96" step="1" value="72"><div id="calibrate"></div></div>
+<button id="go" class="primary">Begin screening <span>→</span></button>
+<div id="hands"><button id="motor">Start motor <kbd>M</kbd></button><button id="cut">Throw changeover <kbd>C</kbd></button></div>
+<div class="transport"><button id="pause">Pause</button><button id="step">Step 1 frame</button><span id="time">0:00.00</span></div>
+<div role="status" id="status">Ready to roll.</div></section></div>
+<section class="programme-info"><div><div class="eyebrow">ON THE REELS</div><h2 id="filmName"></h2></div><p id="brief"></p></section>
+<section id="result" hidden><div class="resultshead"><div><div class="eyebrow brass">PROJECTION REPORT</div><h2 id="verdict"></h2></div><button id="again">Screen again ↺</button></div><div id="marks"></div><div id="joinList"></div>
+<div class="inspect"><label for="scrub">Audience strip <output id="tickLabel"></output></label><input type="range" id="scrub" min="0" value="0"><div class="stripbuttons"><button id="prev">Previous frame</button><button id="next">Next frame</button><button id="watch">Play strip</button></div><p id="source"></p></div></section>
+<details id="manual"><summary>Booth notes &amp; replay files</summary><div class="notes"><div><h3>Changeover drill</h3><p>Each show has three reels and two joins. Your incoming machine runs at half speed during pickup. At the first dot, a leader equal to the cue lead minus the pickup loss will reach picture at the join. The second dot allows time for the shutter throw.</p><p>Use M to start the motor, C to throw, Space to pause, and the right arrow to advance while paused. Stepping is available for every show. Sound plays the audience soundtrack, including breakups.</p></div><div><h3>Projection records</h3><p>Play a saved show or load your own action JSON. Finished shows save in this browser when storage is available.</p><div class="records"><button id="example">Open sample run</button><button id="restore">Last saved run</button><button id="export">Export this run</button><label class="filebtn">Open JSON<input type="file" id="load" accept=".json,application/json"></label></div><p id="filemsg" role="status"></p></div></div></details>
+</main><script src="engine.js"></script><script src="assets/dialogue.js"></script><script src="booth.js"></script></body></html>
