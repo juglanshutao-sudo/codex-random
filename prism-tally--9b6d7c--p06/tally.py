@@ -6,6 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import sensitivity
 from archive import reopen
 from inventory import InputError, TIE, estimate
 
@@ -74,6 +75,10 @@ def main():
     inspect.add_argument("tree")
     verify = sub.add_parser("verify", help="recalculate every tree, point, species and stand total")
     verify.add_argument("report", type=Path)
+    analyze = sub.add_parser("sensitivity", help="rank trees affected by a horizontal distance error band")
+    analyze.add_argument("report", type=Path)
+    analyze.add_argument("--horizontal-error-ft", required=True, help="symmetric error in horizontal feet")
+    analyze.add_argument("--output", type=Path, help="optional JSON sensitivity report")
     args = parser.parse_args()
     try:
         if args.cmd == "run":
@@ -87,6 +92,13 @@ def main():
             report = reopen(args.report)
             if args.cmd == "trace":
                 trace(report, args.point, args.tree)
+            elif args.cmd == "sensitivity":
+                result = sensitivity.analyze(report, args.horizontal_error_ft)
+                if args.output:
+                    if args.output.resolve() == args.report.resolve():
+                        raise InputError("choose an output path distinct from the field report")
+                    publish(args.output, result)
+                sensitivity.display(result)
             else:
                 print(f"Verified {len(report['trees'])} tree records, {len(report['points'])} points, "
                       f"{len(report['species'])} species and stand totals · {report['format']}")

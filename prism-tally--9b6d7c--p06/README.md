@@ -47,3 +47,32 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 Alabama 八点公开练习列出每点计数，结果为 720/8 = **90 ft²/ac**。其原表没有逐木胸径和距离，因此只据此校验断面积。V1 测试将原计数展开为明确标注的测试行。另附 Clemson 表 3 原始五株树种、胸径和现场入样记录，无需补造距离，可直接算得 **50 ft²/ac，102.894 株/ac**。[参照逐项核对](REFERENCES.md) · [公开调查卡报告](evidence/clemson.json) · [首轮探针](evidence/v0.txt) · [版本与遗留项](VERSIONS.md)
+
+## 收到归档报告后核账
+
+```sh
+python3 -B tally.py verify evidence/field.json
+python3 -B tally.py trace evidence/field.json R01 02
+python3 -B -m unittest discover -s tests -p 'test_archive.py' -v
+```
+
+重开时从内嵌的样点、BAF、树卡原始字段和政策重新判定全部树，逐字段核对每株展开、逐点、树种以及林分合计。任一处出现计量冲突，命令退出 2，指出字段及保存值和复算值。原卡文件可离线存放。原文件指纹可另行对照，报告内部一致性检查无法鉴别所有原始字段与其结果一起被重写的情况。新报告以文本保留原始 BAF 精度。早期 `prism-tally/1` 报告从归档数字恢复 BAF；极高精度 BAF 若早已被舍入，需要用原 CSV 重新导入。[初评问题](reviews/practice-v1.md) · [修前重现](evidence/v2-before.txt) · [修后重验](evidence/v2-after.txt)
+
+## 按断面积影响安排复测
+
+```sh
+python3 -B tally.py sensitivity evidence/field.json --horizontal-error-ft 0.1 --output my-remeasurement.json
+python3 -B -m unittest discover -s tests -p 'test_sensitivity.py' -v
+```
+
+输入一个足以覆盖卷尺或水平投影误差的半宽，单位为**水平英尺**，例如 0.1。程序先核账，再让每株量测木的真实水平距在 [max(0, H−0.1), H+0.1] 内变化。它用本次归档政策决定端点恰好触界时的权重。同一张训练卡的结果如下。
+
+| 距离情景 | 断面积 ft²/ac | 株/ac |
+|---|---:|---:|
+| 全部量测距离移到最远端 | 15.000 | 26.929 |
+| 原卡 | 18.333 | 33.041 |
+| 全部量测距离移到最近端 | 20.000 | 36.096 |
+
+四株量测木中只有两株可能改判。优先复测 R01/02，其入样变化能使林分断面积摆动 3.3333 ft²/ac。其次是 R01/01，其最远端恰好触界，半株到整株的影响为 1.6667 ft²/ac。归档 JSON 同时给出原始行号、当前余量（ft）、远近端权重、林分断面积与株数的摆幅。相同断面积影响时，按株数影响从大到小排序。携带清单回现场补测，再更新原卡重新运行 `run`。
+
+该区间回答指定距离误差下的最坏情况，假设胸径、BAF、样点位置和不同点的权重固定，目测取舍保持原状。坡距先按原坡度折算成水平距，然后施加误差。参数需要按仪器与现场协议确定；本例的 0.1 ft 用于演示。抽样方差、测量误差概率和漏木风险需要额外资料。把参数设为 0 可复验原估计。[终端展示](evidence/v3-distance.txt) · [可重开复测清单](evidence/distance-01.json) · [端点与零误差测试](evidence/v3-tests.txt)

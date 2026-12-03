@@ -1,0 +1,58 @@
+{
+  "format": "prism-sensitivity/1",
+  "source_cards": {
+    "points": {
+      "file": "points.csv",
+      "sha256": "702448558075ea41562d70c078be5aa685af97ee6d7090b7763c88692ad69b75"
+    },
+    "trees": {
+      "file": "trees.csv",
+      "sha256": "a68b07f5ea753ad1ba8c12fc840f78bc57bc7ae7bb2abc05287ad8a66e4ba2d4"
+    }
+  },
+  "horizontal_error_ft": "0.1",
+  "boundary_policy": "half",
+  "points": 3,
+  "measured_trees": 4,
+  "prism_only_trees": 2,
+  "current": {
+    "ba_ft2_ac": 18.333333333333332,
+    "tpa": 33.04056618587747
+  },
+  "all_far": {
+    "ba_ft2_ac": 15.0,
+    "tpa": 26.92901637114869
+  },
+  "all_near": {
+    "ba_ft2_ac": 20.0,
+    "tpa": 36.09634109324187
+  },
+  "remeasure": [
+    {
+      "point": "R01",
+      "tree": "02",
+      "species": "white oak",
+      "source_line": 3,
+      "basis": "slope",
+      "margin_ft": 0.0,
+      "current_weight": 0.5,
+      "far_weight": 0.0,
+      "near_weight": 1.0,
+      "stand_ba_span_ft2_ac": 3.3333333333333335,
+      "stand_tpa_span": 6.1115498147287814
+    },
+    {
+      "point": "R01",
+      "tree": "01",
+      "species": "shortleaf pine",
+      "source_line": 2,
+      "basis": "horizontal",
+      "margin_ft": 0.1,
+      "current_weight": 1.0,
+      "far_weight": 0.5,
+      "near_weight": 1.0,
+      "stand_ba_span_ft2_ac": 1.6666666666666667,
+      "stand_tpa_span": 3.0557749073643907
+    }
+  ]
+}

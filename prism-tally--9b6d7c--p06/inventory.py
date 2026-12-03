@@ -54,28 +54,38 @@ def label(text, field):
     return text
 
 
-def measure(row, baf, boundary):
-    dbh = positive(row["dbh_in"], "dbh_in")
-    radius_sq = dbh ** 2 * 43560 / (576 * baf)
-    radius = math.sqrt(radius_sq)
+def distance_squared(row):
     basis = row["basis"]
-    horizontal = margin = None
     if basis in ("prism-in", "prism-out"):
         if row["distance_ft"] or row["slope_pct"]:
             raise InputError("prism sighting: leave distance_ft and slope_pct blank")
-        status = basis.removeprefix("prism-")
+        return None
+    if basis not in ("horizontal", "slope"):
+        raise InputError("basis: expected horizontal, slope, prism-in or prism-out")
+    distance = number(row["distance_ft"], "distance_ft")
+    if distance < 0:
+        raise InputError("distance_ft: must be nonnegative")
+    if basis == "slope":
+        grade = number(row["slope_pct"], "slope_pct") / 100
+        return distance ** 2 / (1 + grade ** 2)
+    if row["slope_pct"]:
+        raise InputError("horizontal: leave slope_pct blank")
+    return distance ** 2
+
+
+def limit_squared(dbh, baf):
+    return dbh ** 2 * 43560 / (576 * baf)
+
+
+def measure(row, baf, boundary):
+    dbh = positive(row["dbh_in"], "dbh_in")
+    radius_sq = limit_squared(dbh, baf)
+    radius = math.sqrt(radius_sq)
+    horizontal = margin = None
+    horizontal_sq = distance_squared(row)
+    if horizontal_sq is None:
+        status = row["basis"].removeprefix("prism-")
     else:
-        if basis not in ("horizontal", "slope"):
-            raise InputError("basis: expected horizontal, slope, prism-in or prism-out")
-        distance = number(row["distance_ft"], "distance_ft")
-        if distance < 0:
-            raise InputError("distance_ft: must be nonnegative")
-        horizontal_sq = distance ** 2
-        if basis == "slope":
-            grade = number(row["slope_pct"], "slope_pct") / 100
-            horizontal_sq /= 1 + grade ** 2
-        elif row["slope_pct"]:
-            raise InputError("horizontal: leave slope_pct blank")
         delta_sq = radius_sq - horizontal_sq
         status = "in" if delta_sq > 0 else "out" if delta_sq < 0 else "boundary"
         horizontal = math.sqrt(horizontal_sq)

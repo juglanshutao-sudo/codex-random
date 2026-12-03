@@ -15,3 +15,7 @@ RMRS-GTR-245，第 2 章 “Expansion Factors” 的式 3–5 将树干直径、
 ## 数据来源与改善量化
 
 `examples/clemson_*.csv` 是以上公开表 3 中参与此计算的字段，`examples/alabama_counts.csv` 来自原书表 15.2。`examples/points.csv` 和 `trees.csv` 是自拟三点训练资料，同时覆盖两种 BAF、坡距、现场判定和空点。通过对自拟卡做一次一个变量的改动，实际测得漏掉空点会把林分断面积从 18.33333 抬高至 27.5（+50%），用坡距 34.375 ft 直接比较 27.5 ft 则会把半株误排为零。这是可复算的输入反例，未测量真实人员作业速度或错误发生率。[逐项改动与输出](evidence/scenarios.csv)
+
+## 从分株测距到复测优先顺序
+
+两份推广资料都要求量测有争议树的中心距离，并按 DBH 决定相应的临界半径。FIA 的展开式表明，同一断面积权重下，小径木入样变化会引起更大的株数变化。本项目把这两个环节连在一起：固定用户指定的水平距误差区间，为每株计算全林分 ft²/ac 与株/ac 的最大摆幅。输入的误差半宽与排序规则由本工具提供，三个参照均未给出示例半宽的测量精度保证。[Alabama 第 15 章](https://www.aces.edu/wp-content/uploads/2022/02/Chapter-15_FOR-2082_021622L-G.pdf) · [Clemson 图 4](https://lgpress.clemson.edu/journal/how-to-conduct-a-timber-cruise/) · [FIA 展开式](https://www.fs.usda.gov/rm/pubs/rmrs_gtr245.pdf#page=19)
