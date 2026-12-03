@@ -50,3 +50,5 @@ python -B verify.py
 | [river](results/river) | 观测数据曲线、数据指纹、CCF、拟合系数 |
 
 Python 3.12.14（PSF License）、NumPy 2.3.5（BSD-3-Clause）、SciPy 1.17.0（BSD-3-Clause）、Matplotlib 3.10.8（Matplotlib License，基于 PSF）实测。项目附属依赖由 pip 解析。模拟序列、绘图和协议均为本项目原创。USGS 数据及三项方法参照的出处和能力差距见 [来源](docs/sources.md)。阶段结果见 [实验日志](docs/stages.md)。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)
