@@ -6,6 +6,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 import shutil
 from playwright.sync_api import sync_playwright
+from persistence import check as check_persistence
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--out',type=Path)
@@ -54,6 +55,17 @@ with sync_playwright() as p:
     page.evaluate('window.print=()=>window.askedForPrint=true')
     page.locator('#print').click()
     assert page.evaluate('window.askedForPrint')
+    with page.expect_download() as ruler_download:
+        page.locator('#ruler').click()
+    import tempfile
+    with tempfile.TemporaryDirectory() as directory:
+        target=Path(directory)/'scale.pdf'
+        ruler_download.value.save_as(target)
+        assert target.read_bytes()==(root/'demo/satomi-ruler-a4.pdf').read_bytes()
+    page.locator('#side').fill('20')
+    page.locator('#width').fill('.2')
+    assert page.locator('#ruler').is_disabled() and '8 mm' in txt('rulerspec')
+    page.locator('#reset').click()
     if args.out:
         page.pdf(path=args.out/'plate.pdf',format='A4',print_background=True)
     mobile=browser.new_page(viewport={'width':375,'height':812},has_touch=True,is_mobile=True,device_scale_factor=1)
@@ -62,6 +74,17 @@ with sync_playwright() as p:
     if args.out: mobile.screenshot(path=args.out/'mobile.png',full_page=True)
     mobile.locator('#next').tap()
     assert '当前布行 2' in mobile.locator('#current').inner_text()
+    check_persistence(page)
+    if args.out:
+        page.locator('#offset').fill('-2')
+        page.locator('#unit').select_option('cm')
+        page.locator('#path').select_option('1')
+        page.locator('#next').click()
+        page.locator('.transfer details').evaluate('(e)=>e.open=true')
+        page.screenshot(path=args.out/'transfer.png',full_page=True)
+        with page.expect_download() as design_download:
+            page.locator('#export').click()
+        design_download.value.save_as(args.out/'split-plan.json')
     assert not errors,errors
     browser.close()
     print('Desktop, narrow touch, keyboard trace, 5 invalid inputs, unit round trip, offset changes and print invocation passed.')
