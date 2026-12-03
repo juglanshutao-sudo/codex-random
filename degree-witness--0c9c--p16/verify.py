@@ -11,8 +11,8 @@ def verify(problem, proof):
     if not isinstance(proof, dict):
         raise ValueError("Certificate must be an object")
     kind = proof.get("kind")
-    if kind == "graph":
-        fields(proof, ("kind", "edges"))
+    if kind in ("graph", "unique-graph"):
+        fields(proof, ("kind", "edges", "chain") if kind == "unique-graph" else ("kind", "edges"))
         edges = proof["edges"]
         if not isinstance(edges, list):
             raise ValueError("Edges must be a list")
@@ -33,6 +33,15 @@ def verify(problem, proof):
             for name, wanted in side.items():
                 if actual[name] != wanted:
                     raise ValueError(f"{name!r} requires {wanted}, found {actual[name]}")
+        if kind == "unique-graph":
+            chain = proof["chain"]
+            if (not isinstance(chain, list) or len(chain) != len(left)
+                    or not all(isinstance(x, str) for x in chain) or set(chain) != set(left)):
+                raise ValueError("Chain must list every left vertex exactly once")
+            # Column v of degree d must occupy exactly the final d rows.
+            rank = {u: i for i, u in enumerate(chain)}
+            if any(rank[u] < len(chain) - right[v] for u, v in seen):
+                raise ValueError("Column contradicts the claimed nested chain")
     elif kind == "unequal-totals":
         fields(proof, ("kind", "left_total", "right_total"))
         a, b = proof["left_total"], proof["right_total"]

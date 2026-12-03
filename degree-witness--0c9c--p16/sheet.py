@@ -2,6 +2,7 @@
 from html import escape
 from construct import profile
 from problem import sides
+from variations import analyze
 
 
 def render(problem, proof):
@@ -28,6 +29,14 @@ def render(problem, proof):
             for u in left:
                 content.append(f"<dt>{escape(u)} ({left[u]})</dt><dd>{', '.join(adjacent[u]) or 'Isolated'}</dd>")
             content.append("</dl>")
+        result = analyze(problem, proof)
+        if "chain" in result:
+            chain = " ⊆ ".join(escape(name) for name in result["chain"])
+            content.append(f"<h2>Unique labelled realization</h2><p>Left neighborhoods are nested: {chain or 'empty chain'}. Every right vertex of degree d must connect to the last d members.</p>")
+        else:
+            def format_edges(pairs):
+                return ", ".join(f"{escape(u)} → {escape(v)}" for u, v in pairs)
+            content.append(f'<h2>Another graph fits</h2><p>Remove <b>{format_edges(result["remove"])}</b>. Add <b>{format_edges(result["add"])}</b>. Each of the four endpoints keeps its degree.</p>')
     elif status == "prefix":
         names = ", ".join(escape(x) for x in proof["vertices"])
         content.append(f'<p><strong>{names}</strong> together require {proof["demand"]} edges. Across these {proof["k"]} vertices, the right side can supply at most {proof["capacity"]}.</p>')

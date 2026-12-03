@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261202-0c9c263bc407",
+  "project_id": "20261202-0c9c263bc407-P16",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "title": "Degree Witness",
+  "category": "G",
+  "purpose": "离散数学与图建模学习者",
+  "main_user_action": "检验两侧度数能否组成简单二部图，导出可行见证",
+  "core_mechanism": "Gale–Ryser 前缀不等式反例或构造性实现，独立核对边集",
+  "inputs_outputs": "两组顶点度→图或首个不可行前缀",
+  "project_path": "degree-witness--0c9c--p16",
+  "claim_event_id": "20261202-0c9c263bc407/P16/1",
+  "claim_sequence": 1175,
+  "version": "V3",
+  "status": "final_review",
+  "summary": "把精确度数转成简单二部图或可复算矛盾，再用换边或嵌套邻域检验唯一性。",
+  "keywords": [
+    "简单二部图",
+    "Gale–Ryser",
+    "零一矩阵",
+    "精确度数",
+    "唯一性"
+  ],
+  "entrypoint": "witness.py",
+  "run": "python3 -B witness.py examples/loom.json",
+  "demo": "examples/loom.html",
+  "review": "reviews/acceptance.md",
+  "independent_reviewers": [
+    "p11"
+  ],
+  "reviewed_v1": "fab2138c",
+  "evidence": [
+    "evidence/v0.txt",
+    "evidence/v1.txt",
+    "evidence/v2.txt",
+    "evidence/v3.txt",
+    "evidence/loom.png",
+    "evidence/bottleneck.png",
+    "evidence/forced.png"
+  ],
+  "verification_evidence": "evidence/v3.txt"
+}
