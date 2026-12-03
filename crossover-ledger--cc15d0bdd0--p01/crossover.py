@@ -19,19 +19,22 @@ class Design:
     delta: float = 0.0
     person_sd: float = 3.0
     error_sd: float = 2.0
+    error_corr: float = 0.0
 
     def __post_init__(self):
         if min(self.ab, self.ba) < 1:
             raise ValueError("each sequence must have at least one participant")
         if min(self.person_sd, self.error_sd) < 0:
             raise ValueError("standard deviations must be nonnegative")
+        if not -1 <= self.error_corr <= 1:
+            raise ValueError("error correlation must be in [-1, 1]")
         if not all(math.isfinite(x) for x in (self.effect, self.practice, self.delta,
                                                self.person_sd, self.error_sd)):
             raise ValueError("all design parameters must be finite")
 
     def theory(self):
         r = 1 / self.ab + 1 / self.ba
-        paired = self.error_sd**2 * r / 2
+        paired = self.error_sd**2 * (1 - self.error_corr) * r / 2
         first = (self.person_sd**2 + self.error_sd**2) * r
         frac = self.ab / (self.ab + self.ba)
         return {
@@ -44,11 +47,15 @@ class Design:
 
 
 def scores(rng, d, sequence, count, trials):
-    """One random intercept and two independent errors per simulated person."""
+    """Draw person intercepts and two within-person errors with the requested correlation."""
     shape = (trials, count)
     person = 50 + rng.normal(0, d.person_sd, shape)
-    first = person + rng.normal(0, d.error_sd, shape)
-    second = person + rng.normal(0, d.error_sd, shape) + d.practice
+    error1 = rng.normal(0, d.error_sd, shape)
+    error2 = rng.normal(0, d.error_sd, shape)
+    if d.error_corr != 0:
+        error2 = d.error_corr*error1 + math.sqrt(1-d.error_corr**2)*error2
+    first = person + error1
+    second = person + error2 + d.practice
     if sequence == "AB":
         second += d.effect + d.delta / 2
     else:
@@ -83,6 +90,9 @@ def estimates(means, ab, ba):
 def summarize(means, d):
     estim = estimates(means, d.ab, d.ba)
     row = dict(d.__dict__, repetitions=len(means))
+    if d.error_corr == 0:
+        # The registered independent-error grid retains its original CSV schema.
+        del row["error_corr"]
     row.update(d.theory())
     for name, vals in estim.items():
         err = vals - d.effect
@@ -114,7 +124,12 @@ def read_trial(path):
     ids = set()
     with Path(path).open(newline="", encoding="utf-8-sig") as file:
         rows = csv.DictReader(file)
-        if not {"id", "sequence", "period1", "period2"} <= set(rows.fieldnames or []):
+        required = ("id", "sequence", "period1", "period2")
+        header = rows.fieldnames or []
+        duplicate = [name for name in required if header.count(name) > 1]
+        if duplicate:
+            raise ValueError("CSV header repeats required field(s): " + ", ".join(duplicate))
+        if not set(required).issubset(header):
             raise ValueError("CSV requires id,sequence,period1,period2")
         for i, row in enumerate(rows, start=2):
             if row["sequence"] not in groups:
@@ -143,6 +158,7 @@ def design_arguments(parser):
         ("effect", 2., "direct B minus A"), ("practice", 3., "period-two practice gain"),
         ("delta", 0., "residual after A minus residual after B"),
         ("person-sd", 3., "between-person SD"), ("error-sd", 2., "measurement SD"),
+        ("error-corr", 0., "correlation of period errors after removing the person intercept"),
     ]:
         parser.add_argument("--"+name, type=type(default), default=default, help=desc)
     parser.add_argument("--seed", type=int, default=61202)
