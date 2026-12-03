@@ -87,6 +87,25 @@ def ratio(value, reference):
     return abs(value/reference) if reference else None
 
 
+def exact_text(value):
+    """Ordinary fractions stay decimal; very long ratios use integer hex literals."""
+    if value is None:
+        return None
+    if max(value.numerator.bit_length(), value.denominator.bit_length()) <= 2000:
+        return str(value)
+    return f'{value.numerator:#x}/{value.denominator:#x}'
+
+
+def parse_exact(text):
+    """Read an exact JSON field, including any binary64 endpoint-scale fraction."""
+    if text is None:
+        return None
+    if '0x' in text:
+        numerator, denominator = text.split('/')
+        return F(int(numerator, 16), int(denominator, 16))
+    return F(text)
+
+
 def point(a,n,x):
     b,p,q,kappa_numer = exact_targets(a,n,x)
     data = q-p
@@ -215,6 +234,16 @@ def sweep(grid,out):
         writer=csv.DictWriter(f,fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
+    categories = ('all_agree','storage_changed','evaluation_changed','restored','both_changed')
+    strata = Counter((r['root'], r['degree'], r['method'], r['sign_path']) for r in rows)
+    with (out/'strata.csv').open('w',newline='') as stream:
+        writer = csv.writer(stream)
+        writer.writerow(('root','degree','method','requested_points',*categories))
+        for a in roots:
+            for n in degrees:
+                for method in ('direct','casteljau'):
+                    counts = [strata[str(a), n, method, cat] for cat in categories]
+                    writer.writerow((str(a),n,method,sum(counts),*counts))
     summary=dict(points=len(rows)//2,unique_points=len(unique_inputs),rows=len(rows),
                  classes={m:dict(sorted((c,v) for (name,c),v in totals.items() if name==m))
                           for m in ('direct','casteljau')},
@@ -245,7 +274,7 @@ def main():
             x=float.fromhex(args.t_hex)
             if not math.isfinite(x) or not 0<=x<=1:
                 raise ValueError('t must be finite in [0,1]')
-            print(json.dumps({m:{k:str(v) if v is not None else None for k,v in d.items()}
+            print(json.dumps({m:{k:exact_text(v) for k,v in d.items()}
                               for m,d in point(a,n,x)},indent=2))
     except (ValueError,ZeroDivisionError,OSError,OverflowError) as exc:
         parser.exit(2,f'input error: {exc}\n')

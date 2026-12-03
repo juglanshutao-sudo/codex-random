@@ -44,6 +44,20 @@ class Study(unittest.TestCase):
                 self.assertEqual(row['total'],row['storage']+row['evaluation'])
                 self.assertEqual(row['total_rel_p'] is None,x==.375)
 
+    def test_subnormal_exact_json(self):
+        x = float.fromhex('0x1p-1074')
+        for a in (F(1,3), F(2,7)):
+            out = subprocess.check_output([sys.executable,'-B',str(ROOT/'ledger.py'),'point',
+                                          '--root',str(a),'--degree','20','--t-hex',x.hex()])
+            self.assertLess(len(out), 300_000)
+            for row in json.loads(out).values():
+                values = {k:ledger.parse_exact(v) for k,v in row.items()}
+                self.assertEqual(values['p'],(F(x)-a)**20)
+                # Independent exact triangular recurrence on binary coefficients.
+                b = [F(float(c)) for c in ledger.coefficients(a,20)]
+                self.assertEqual(values['q'],ledger.casteljau(b,F(x)))
+                self.assertEqual(values['total'],values['storage']+values['evaluation'])
+
     def test_replay_and_bad_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)
@@ -57,6 +71,15 @@ class Study(unittest.TestCase):
             with (path/'points.csv').open() as stream:
                 rows=list(csv.DictReader(stream))
             self.assertEqual(len(rows),760)
+            self.assertEqual((path/'strata.csv').read_bytes(),(ROOT/'evidence/v2/strata.csv').read_bytes())
+            with (path/'strata.csv').open() as stream:
+                strata = list(csv.DictReader(stream))
+            self.assertEqual(len(strata),40)
+            for group in strata:
+                subset = [r for r in rows if all(r[k]==group[k] for k in ('root','degree','method'))]
+                self.assertEqual(len(subset),int(group['requested_points']))
+                for cat in ('all_agree','storage_changed','evaluation_changed','restored','both_changed'):
+                    self.assertEqual(int(group[cat]),sum(r['sign_path']==cat for r in subset))
             self.assertEqual(len(json.loads((path/'summary.json').read_text())['decimal_crosschecks']),12)
             self.assertTrue(ET.parse(path/'signs.svg').getroot().tag.endswith('svg'))
             found=next(r for r in rows if r['root']=='2/7' and r['offset']=='+1@10' and r['degree']=='7')

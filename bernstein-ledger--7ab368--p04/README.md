@@ -50,3 +50,14 @@ python -B tests/verify.py
 - SciPy BPoly 的区间归一化、系数次序和二项式权重定义给出基底约定。它提供通用分段曲线接口；本工具专注于 [0,1] 上单个可追溯目标，提供原值与存储值两种有理真值。[BPoly 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BPoly.html)
 
 实验未覆盖有限精度根求解、升阶曲线、其他平台的融合乘加或任意基底。机器实现的浮点幂运算可能随运行库产生末位差异。默认网格的输出和逐字节重放记录于 [实验迭代](ITERATIONS.md)。代码、输入、图像和表格均为本项目原创，许可见 [MIT License](LICENSE)。引文均为外部参考链接。
+
+## 从边界输入回读精确分数
+
+`point` 对短分数沿用十进制有理数字符串。若约分后的分子或分母超过 2000 个二进制位，则写成两个带符号支持的十六进制整数，以斜线分隔，如 `-0x1/0x10`。这个有界输入域内无需调整解释器的十进制转换限制。读回函数 `ledger.parse_exact(field)` 返回 Fraction，空比值仍是 None。可以直接检查最小正 binary64 值。
+
+```sh
+python -B ledger.py point --root 2/7 --degree 20 --t-hex 0x1p-1074 > subnormal.json
+python -c "import json,ledger; r=json.load(open('subnormal.json'))['direct']; print(ledger.parse_exact(r['total']) == ledger.parse_exact(r['storage']) + ledger.parse_exact(r['evaluation']))"
+```
+
+每次 `sweep` 还输出 [根 × 次数 × 方法的完整分层表](evidence/v2/strata.csv)。五类互斥，含零计数。默认 40 组每组 19 个请求点；自建网格若有重复机器坐标仍按请求数计。
