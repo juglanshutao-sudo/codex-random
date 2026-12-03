@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "未访峰",
+  "project_id": "20261202-39ef7443-P01",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P01",
+  "category": "F",
+  "purpose": "研究重要性采样诊断何时漏报未覆盖的混合分量",
+  "core_mechanism": "由已知混合密度生成配对抽样，用潜在分量访问与解析积分区分未访事件和诊断静默误差",
+  "user_action": "调整提议概率，在固定样本预算下比较估计、诊断和真实误差",
+  "input_output": "预设质量、分离度、预算、种子 → 逐次积分估计、告警率、反例",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "006ea998755442fbf19cf1ad8219c34e1734f888",
+  "owner": "/root/p01",
+  "path": "unseen-mode--39ef7443--p01",
+  "run": "python run.py --out run/local",
+  "demo": "results/threshold-audit/thresholds.png",
+  "review": "docs/reviews/README.md",
+  "keywords": [
+    "unseen-mode",
+    "探索实验"
+  ]
+}
