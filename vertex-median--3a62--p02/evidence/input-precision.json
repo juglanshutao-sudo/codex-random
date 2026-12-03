@@ -1,0 +1,49 @@
+{
+  "requested_integer_rows": [
+    [
+      10000000000000000,
+      10000000000000000,
+      1
+    ],
+    [
+      10000000000000002,
+      9999999999999999,
+      1
+    ],
+    [
+      10000000000000002,
+      10000000000000001,
+      1
+    ]
+  ],
+  "parsed_binary64_rows": [
+    [
+      1e+16,
+      1e+16,
+      1.0
+    ],
+    [
+      1.0000000000000002e+16,
+      1e+16,
+      1.0
+    ],
+    [
+      1.0000000000000002e+16,
+      1e+16,
+      1.0
+    ]
+  ],
+  "requested_distinct_sites": 3,
+  "parsed_distinct_sites": 2,
+  "parsed_ulp_y": 2.0,
+  "intended_triangle_optimum_offset_x": 1.4226497308103743,
+  "parsed_collinear_optimum_offset_x": 2,
+  "computed_offset_x": 2.0,
+  "parsed_geometry_world_audit": {
+    "lower": 0.6666666666666666,
+    "upper": 0.6666666666666667,
+    "own_cut_gap_over_scale": 0.0,
+    "gap_over_scale": 0.0,
+    "certified": true
+  }
+}

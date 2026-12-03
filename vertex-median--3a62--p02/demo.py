@@ -52,7 +52,7 @@ def experiment(destination):
                        native_residual=f["native_residual"], position_error_over_scale=hypot(f["x"]-sx,f["y"]-sy)/cloud.unit)
             outcomes.append(row)
             for k in (0,1,8,64,256):
-                if k > len(path)-1 and r["termination"] != "fixed_point":
+                if k > len(path)-1 and r["termination"] not in ("fixed_point", "numerical_stall"):
                     continue
                 checkpoints.append(dict(**key, budget_checkpoint=k, **path[min(k,len(path)-1)]))
             if case["family"]=="triangle":

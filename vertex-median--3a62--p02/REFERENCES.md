@@ -11,7 +11,9 @@
 文献反映的是作者报告的奇异点问题和公开接口的具体停止准则。让学习者亲手观察同一个起点的两种判据，是本项目据此做出的教学设计，未进行用户访谈。
 
 - [Vardi & Zhang 书目信息](https://pubmed.ncbi.nlm.nih.gov/10677477/) · [论文全文镜像](https://studylib.net/doc/7983148/the-multivariate-l1-median-and-associated-data-depth)
-- [Pillutla 等论文摘要与版本](https://arxiv.org/abs/1912.13445) · [作者论文 PDF](https://projects.iq.harvard.edu/files/kakade/files/1912-13445-2019.pdf#page=19)
+- [Pillutla 等论文摘要与版本](https://arxiv.org/abs/1912.13445) · [2019 年 v1 原文，补充材料 A.2 式 15](https://arxiv.org/pdf/1912.13445v1) · [作者论文 PDF](https://projects.iq.harvard.edu/files/kakade/files/1912-13445-2019.pdf#page=19)
 - [PostGIS 官方函数文档](https://postgis.net/docs/ST_GeometricMedian.html)
 
 来源按各自出版方或项目许可提供。本文仅链接、引用书目信息和描述算法；未复制论文、文档例程、图像或第三方数据，也未引入其源代码。
+
+2026-12-03 根据独立文献评审，另行打开并核对 arXiv v1 全文的 38 页版式、附录 A.2 式 15 和算法 4，补入固定版本链接。

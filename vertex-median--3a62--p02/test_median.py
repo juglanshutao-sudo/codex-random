@@ -2,6 +2,10 @@ import contextlib
 import io
 import math
 import tempfile
+from decimal import localcontext
+from fractions import Fraction as Q
+from audit import norm_upper
+from conditioning import forward_error
 import unittest
 from pathlib import Path
 from median import Cloud, main, snapshot, solve
@@ -72,6 +76,64 @@ class MedianTests(unittest.TestCase):
         for kwargs in [dict(budget=-1),dict(epsilon=0),dict(tolerance=math.nan)]:
             with self.assertRaises(ValueError):
                 solve(cloud,**kwargs)
+
+    def test_translated_triangle_regressions(self):
+        for tx,ty in [(1e12,0.0),(1e14,1e14),(1e15,0.0)]:
+            c = Cloud(dict(points=[[tx,ty,1],[tx+2,ty-1,1],[tx+2,ty+1,1]]))
+            for method,step in [("modified",23),("smooth",38)]:
+                with self.subTest(tx=tx,method=method):
+                    s, rows = solve(c,method,audit=True)
+                    self.assertGreater(rows[1]["offset_x"],0)
+                    self.assertTrue(all(0 <= r["offset_x"] <= 2 for r in rows))
+                    self.assertTrue(all(b["native_objective"] <= a["native_objective"] + 1e-15
+                                        for a,b in zip(rows,rows[1:])))
+                    self.assertEqual(s["first_certificate"],step)
+                    self.assertIsNone(s["first_world_certificate"])
+                    f = s["final"]
+                    self.assertAlmostEqual(f["offset_x"],2-1/math.sqrt(3),places=14)
+                    self.assertEqual(s["world_precision"]["ulp_x"],math.ulp(f["x"]))
+                    self.assertEqual(f["world_objective"],snapshot(c.sites,(f["x"],f["y"]))[2]["objective"])
+                    self.assertTrue(s["audit"]["split"]["certified"])
+                    self.assertEqual(s["audit"]["world"]["certified"],tx==1e12)
+                    with localcontext() as ctx:
+                        ctx.prec = 90
+                        actual = forward_error(f["x"]-tx)
+                    self.assertLessEqual(actual,s["audit"]["world"]["gap_over_scale"])
+                    self.assertLessEqual(f["world_rounding_distance"],math.ulp(f["x"])/2)
+
+    def test_world_stop_does_not_use_split_cut(self):
+        c = Cloud(dict(points=[[1e15,0,1],[1e15+2,-1,1],[1e15+2,1,1]]))
+        s,_ = solve(c,stop="world-certificate")
+        self.assertNotEqual(s["termination"],"world-certificate")
+        s,_ = solve(c,stop="certificate")
+        self.assertEqual(s["termination"],"certificate")
+        self.assertEqual(s["final"]["step"],s["first_certificate"])
+
+    def test_local_frame_preserves_start_and_sites(self):
+        c = Cloud(dict(points=[[1e16,3,1],[1,3,1],[2,4,1]],start=[1,3]))
+        for (x,y,w),(a,b,_) in zip(c.sites,c.local_sites):
+            self.assertEqual(Q(x),Q(c.origin[0])+Q(a))
+            self.assertEqual(Q(y),Q(c.origin[1])+Q(b))
+        row = solve(c,budget=0)[1][0]
+        self.assertEqual((row["x"],row["y"]),c.start)
+        self.assertGreater(row["site_mass"],0)
+
+    def test_rational_audit_at_singular_points(self):
+        for case, optimum in [(dict(points=[[0,0,2],[0,0,3],[3,4,1]]),Q(5,6)),
+                              (dict(points=[[0,0,1],[4,0,1]],start=[1,0]),Q(2)),
+                              (dict(points=[[3,4,9]]),Q(0))]:
+            s,_ = solve(Cloud(case),audit=True)
+            for a in s["audit"].values():
+                self.assertLessEqual(Q(a["lower"]),optimum)
+                self.assertGreaterEqual(Q(a["upper"]),optimum)
+                self.assertEqual(a["gap_over_scale"],0)
+
+    def test_rational_norm_upper_across_magnitudes(self):
+        for n in (-600,-81,0,87,600):
+            x, y = Q(2)**n / 7, Q(2)**n / 3
+            up = norm_upper(x,y)
+            self.assertGreaterEqual(up*up,x*x+y*y)
+            self.assertLess(up*up,(x*x+y*y)*(1+Q(1,2**75)))
 
     def test_cli_and_trace(self):
         here = Path(__file__).parent/"examples"

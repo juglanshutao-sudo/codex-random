@@ -4,6 +4,7 @@ import csv
 import json
 import math
 import sys
+from audit import end_audit
 from pathlib import Path
 
 
@@ -30,6 +31,7 @@ class Cloud:
         if any(w <= 0 for x, y, w in rows):
             raise ValueError("every weight must be positive")
         self.start = vector(data.get("start", rows[0][:2]), 2)
+        self.original_rows = rows
         highest = max(w for x, y, w in rows)
         total = math.fsum(w / highest for x, y, w in rows)
         self.sites = [(x, y, (w / highest) / total) for x, y, w in rows]
@@ -41,11 +43,28 @@ class Cloud:
             raise ValueError("coordinate span exceeds floating-point range; rescale units")
         # The unit for a single distinct site is arbitrary, but must be positive.
         self.unit = self.scale or 1.0
+        self.origin = tuple(frame_origin([*axis, start]) for axis, start in zip((xs, ys), self.start))
+        self.local_sites = [(x - self.origin[0], y - self.origin[1], w) for x, y, w in self.sites]
 
 
-def snapshot(sites, point):
-    x, y = point
-    terms = [(px-x, py-y, w, math.hypot(px-x, py-y)) for px, py, w in sites]
+def frame_origin(values):
+    if min(values) <= 0 <= max(values):
+        return 0.0
+    anchor = values[0]
+    for value in values:
+        offset = value-anchor
+        if not math.isfinite(offset) or math.fsum((value,-anchor,-offset)) != 0:
+            return 0.0
+    return anchor
+
+
+def snapshot(sites, point, origin=(0.0, 0.0)):
+    # Accurate differences at a two-component position (origin, offset).
+    terms = []
+    for px, py, w in sites:
+        dx = math.fsum((px, -origin[0], -point[0]))
+        dy = math.fsum((py, -origin[1], -point[1]))
+        terms.append((dx, dy, w, math.hypot(dx, dy)))
     if any(not math.isfinite(d) for dx, dy, w, d in terms):
         raise ValueError("distance exceeds floating-point range; rescale units")
     force = (math.fsum(w * (dx/d) for dx, dy, w, d in terms if d),
@@ -90,8 +109,8 @@ def smooth_diagnostics(terms, radius):
     return math.hypot(*grad), math.fsum(w*smoothed(d) for _, _, w, d in terms)
 
 
-def solve(cloud, method="modified", epsilon=1e-4, tolerance=1e-8, budget=256, stop="budget"):
-    if method not in ("modified", "smooth") or stop not in ("budget", "certificate"):
+def solve(cloud, method="modified", epsilon=1e-4, tolerance=1e-8, budget=256, stop="budget", audit=False):
+    if method not in ("modified", "smooth") or stop not in ("budget", "certificate", "world-certificate"):
         raise ValueError("unknown method or stop mode")
     if not math.isfinite(epsilon) or epsilon <= 0 or not math.isfinite(tolerance) or tolerance <= 0:
         raise ValueError("epsilon and tolerance must be positive and finite")
@@ -100,16 +119,23 @@ def solve(cloud, method="modified", epsilon=1e-4, tolerance=1e-8, budget=256, st
     radius = cloud.unit * epsilon
     if method == "smooth" and (not math.isfinite(radius) or radius <= 0):
         raise ValueError("smoothing radius is outside floating-point range")
-    point = cloud.start
+    point = tuple(s-o for s,o in zip(cloud.start,cloud.origin))
     rows = []
-    first_native = first_cert = None
+    first_native = first_cert = first_world = None
     for k in range(budget+1):
-        terms, shrink, info = snapshot(cloud.sites, point)
+        terms, shrink, info = snapshot(cloud.sites, point, cloud.origin)
         native, objective = (smooth_diagnostics(terms, radius) if method == "smooth"
                              else (info["residual"], info["objective"]))
         relative = info["gap"] / cloud.unit
-        row = dict(step=k, x=point[0], y=point[1], **info, gap_over_scale=relative,
-                   native_residual=native, native_objective=objective)
+        world = tuple(o+v for o,v in zip(cloud.origin,point))
+        rounding = tuple(math.fsum((a,-o,-v)) for a,o,v in zip(world,cloud.origin,point))
+        world_info = snapshot(cloud.sites, world)[2] if any(rounding) else info
+        row = dict(step=k, x=world[0], y=world[1], **info, gap_over_scale=relative,
+                   native_residual=native, native_objective=objective,
+                   origin_x=cloud.origin[0], origin_y=cloud.origin[1],
+                   offset_x=point[0], offset_y=point[1], world_objective=world_info["objective"],
+                   world_lower=world_info["lower"], world_gap_over_scale=world_info["gap"]/cloud.unit,
+                   world_residual=world_info["residual"], world_rounding_distance=math.hypot(*rounding))
         if not all(math.isfinite(v) for v in row.values()):
             raise ValueError("diagnostics exceed floating-point range; rescale units")
         rows.append(row)
@@ -117,20 +143,28 @@ def solve(cloud, method="modified", epsilon=1e-4, tolerance=1e-8, budget=256, st
             first_native = k
         if relative <= tolerance and first_cert is None:
             first_cert = k
-        if stop == "certificate" and first_cert is not None:
-            reason = "certificate"
+        if row["world_gap_over_scale"] <= tolerance and first_world is None:
+            first_world = k
+        if ((stop == "certificate" and first_cert is not None) or
+                (stop == "world-certificate" and first_world is not None)):
+            reason = stop
             break
         if k == budget:
             reason = "budget"
             break
-        nxt = update(cloud.sites, point, terms, shrink, method, radius)
+        nxt = update(cloud.local_sites, point, terms, shrink, method, radius)
         if nxt == point:
-            reason = "fixed_point"
+            reason = "fixed_point" if native <= tolerance else "numerical_stall"
             break
         point = nxt
     summary = dict(method=method, scale=cloud.scale, epsilon_over_scale=epsilon if method=="smooth" else None,
                    budget=budget, tolerance=tolerance, termination=reason, first_certificate=first_cert,
+                   origin=list(cloud.origin), first_world_certificate=first_world,
                    first_native=first_native, final=rows[-1])
+    summary["world_precision"] = dict(ulp_x=math.ulp(world[0]), ulp_y=math.ulp(world[1]),
+                                      x_hex=world[0].hex(), y_hex=world[1].hex())
+    if audit:
+        summary["audit"] = end_audit(cloud, point, world, tolerance)
     return summary, rows
 
 
@@ -141,13 +175,14 @@ def main(argv=None):
     parser.add_argument("--epsilon", type=float, default=1e-4, help="smoothed radius divided by coordinate span")
     parser.add_argument("--tol", type=float, default=1e-8, help="dimensionless threshold")
     parser.add_argument("--budget", type=int, default=256)
-    parser.add_argument("--stop", choices=["budget","certificate"], default="budget")
+    parser.add_argument("--stop", choices=["budget","certificate","world-certificate"], default="budget")
+    parser.add_argument("--audit", action="store_true", help="bound terminal gaps using exact rational arithmetic")
     parser.add_argument("--trace", type=Path, help="write a combined per-iterate CSV")
     args = parser.parse_args(argv)
     try:
         cloud = Cloud(json.loads(args.input.read_text(encoding="utf-8")))
         methods = ("modified","smooth") if args.method == "both" else (args.method,)
-        results = [solve(cloud, m, args.epsilon, args.tol, args.budget, args.stop) for m in methods]
+        results = [solve(cloud, m, args.epsilon, args.tol, args.budget, args.stop, args.audit) for m in methods]
         if args.trace:
             if args.trace.resolve() == args.input.resolve():
                 raise ValueError("trace destination must differ from input")

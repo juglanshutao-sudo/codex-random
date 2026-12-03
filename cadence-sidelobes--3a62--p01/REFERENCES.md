@@ -11,3 +11,5 @@
 **授权** 两篇论文的 arXiv 页面指向非独占分发授权。本项目仅链接和概述。Astropy 核心软件采用三条款 BSD 许可。运行依赖为 NumPy（BSD-3-Clause），可选绘图依赖 Matplotlib（Matplotlib 自有、基于 PSF 的许可）。[arXiv 分发授权](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) · [Astropy](https://www.astropy.org/about.html) · [NumPy](https://numpy.org/doc/stable/license.html) · [Matplotlib](https://matplotlib.org/stable/project/license.html)
 
 **需求证据** 2006 年论文记载了机器人望远镜目标捕获开销对总曝光时间的影响；2012 年论文给出了实际采样规律改变假峰结构的案例。本项目据此构造一道有人为约束的排程题。2/3 库存、漂移限额和漏采概率均为实验设定，未测量真实台站、观测员或用户工作流。
+
+V3 于 2026-12-03 查阅 SciPy 对两个矩阵列空间主角的定义和计算参照。扩展以 NumPy 的奇异值分解求方向投影，并把平方投影长度表示成可解释方差比例；直接最小二乘提供独立检查。[SciPy 参考手册](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.subspace_angles.html)

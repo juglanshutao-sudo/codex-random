@@ -23,6 +23,7 @@ TRIALS = 256
 WINDOW_BINS = np.arange(16, FFT // 2 + 1)
 DESIGNS = ("alternating", "random", "selected")
 SCENARIOS = ("complete", "skip19")
+TIE_POWER_ATOL = 1e-12  # absolute tolerance in fraction of observed variance
 
 
 def read_times(gaps):
@@ -70,12 +71,16 @@ def window(times):
 
 def detector(times, values, keep, bins):
     """Project centered values onto centered cos/sin pairs using FFT sufficient statistics."""
+    values = np.asarray(values, dtype=float)
     if np.any(keep.sum(axis=1) < 4):
         raise ValueError("at least four observations per trial are required")
+    bins = np.sort(bins)
     count = keep.sum(axis=1, keepdims=True)
     centered = keep * (values - (keep * values).sum(axis=1, keepdims=True) / count)
     variation = (centered**2).sum(axis=1, keepdims=True)
-    if np.any(variation <= np.finfo(float).tiny):
+    constant = np.max(values, axis=1, where=keep, initial=-np.inf) == np.min(
+        values, axis=1, where=keep, initial=np.inf)
+    if constant.any() or np.any(variation <= np.finfo(float).tiny):
         raise ValueError("constant observations do not identify a frequency")
     train = np.zeros((len(values), FFT))
     train[:, times] = keep
@@ -92,13 +97,23 @@ def detector(times, values, keep, bins):
     det = cc * ss - cs**2
     regular = det > np.finfo(float).eps * count**2 * 16
     numerator = ss*yc**2 - 2*cs*yc*ys + cc*ys**2
-    gain = np.full_like(det, -np.inf)
+    gain = np.empty_like(det)
     np.divide(numerator, det, where=regular, out=gain)
-    if np.any(~regular.any(axis=1)):
-        raise ValueError("all frequency fits are degenerate")
-    best = np.argmax(gain, axis=1)
-    row = np.arange(len(values))
-    return bins[best] / FFT, gain[row, best] / variation[:, 0]
+    # Singular harmonic columns can still explain variance. Compute these rare
+    # fits directly. Taking the integer phase modulo FFT keeps exact repeats equal.
+    for trial, index in np.argwhere(~regular):
+        observed = keep[trial]
+        phase = 2*np.pi*((times[observed]*bins[index]) % FFT)/FFT
+        design = np.column_stack([np.ones(phase.size), np.cos(phase), np.sin(phase)])
+        response = centered[trial, observed]
+        coefficients = np.linalg.lstsq(design, response, rcond=None)[0]
+        fitted = design @ coefficients
+        gain[trial, index] = fitted @ fitted
+    power = gain / variation
+    # Sorted bins make the first numerically co-maximal model the lowest frequency.
+    tied = power >= power.max(axis=1, keepdims=True) - TIE_POWER_ATOL
+    best = np.argmax(tied, axis=1)
+    return bins[best] / FFT, power[np.arange(len(values)), best]
 
 
 def choose_schedules(group, seed):
