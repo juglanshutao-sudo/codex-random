@@ -9,9 +9,15 @@
   "inputs_outputs": "源文件树与版权声明 → 路径/段落解释、差异",
   "directory": "dep5-atlas--7f16ad890e--p07",
   "owner": "/root/p07",
-  "version": "V1",
-  "status": "V1 已冻结，独立评审中",
-  "verified_code": "2e758317c1f91c90c5b6bc3bf11eb14646309af7",
+  "keywords": [
+    "Debian",
+    "版权",
+    "覆盖"
+  ],
+  "version": "V4",
+  "status": "已通过独立复验",
+  "verified_code": "9ba2548dcef73a7caab63dcffd27fefba6b11a79",
   "run": "python dep5atlas.py diff demo/source demo/before.dep5 demo/after.dep5",
-  "demo": "demo/reroll.txt"
+  "demo": "demo/reroll.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P07-final.md"
 }

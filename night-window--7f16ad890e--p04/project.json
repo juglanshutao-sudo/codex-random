@@ -9,9 +9,15 @@
   "inputs_outputs": "夜间数据与注入频率 → 校准阈值、混叠归因",
   "directory": "night-window--7f16ad890e--p04",
   "owner": "/root/p04",
-  "version": "V1",
-  "status": "V1 已冻结，独立评审中",
-  "verified_code": "eddf8a244898a6005bfe4708968326b49546c1d2",
+  "keywords": [
+    "天文",
+    "周期图",
+    "采样窗"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "4dd1eaba6513fe8ae196f6ddd0d69b64916e45b6",
   "run": "python experiment.py --out reproduced",
-  "demo": "results/recovery.png"
+  "demo": "results/recovery.png",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P04-final.md"
 }

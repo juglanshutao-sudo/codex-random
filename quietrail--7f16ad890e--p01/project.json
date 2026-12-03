@@ -9,9 +9,15 @@
   "inputs_outputs": "种子与量化输入 → 误差谱、线幅、代价",
   "directory": "quietrail--7f16ad890e--p01",
   "owner": "/root/p01",
-  "version": "V1",
-  "status": "V1 已冻结，独立评审中",
-  "verified_code": "ed69f853f83ccb9b6c19410cda3b30a2e32498d1",
+  "keywords": [
+    "音频量化",
+    "频谱",
+    "误差反馈"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "9739423af442c495d88a31cf373e67e2fb7412d7",
   "run": "python quietrail.py run --out reproduced",
-  "demo": "results/spectra.png"
+  "demo": "results/spectra.png",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P01-final.md"
 }

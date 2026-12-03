@@ -14,9 +14,10 @@
     "正规形",
     "交换"
   ],
-  "version": "V1",
-  "status": "V1 已冻结，待独立终审",
-  "verified_code": "70305337607f1cdc725e448267f41b56f05ba0bb",
-  "run": "python trace.py walk examples/equivalent.json examples/equivalent.report.json",
-  "demo": "examples/equivalent.report.json"
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "95737e4140ec2d97a4e898fb6306d310e7522bbc",
+  "run": "python trace.py replay examples/equivalent.json examples/detour.steps.json",
+  "demo": "evidence/v3-user-steps.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P11-final.md"
 }

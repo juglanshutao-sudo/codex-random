@@ -9,9 +9,15 @@
   "inputs_outputs": "ONIX XML+ 查询 → 逐条报价决策",
   "directory": "onix-offer-audit--7f16ad890e--p06",
   "owner": "/root/p06",
-  "version": "V1",
-  "status": "V1 已冻结，独立评审中",
-  "verified_code": "ba226b7790906bff9f2cee5f3ff4ae5b40b40c89",
+  "keywords": [
+    "ONIX",
+    "出版",
+    "价格"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "14d5dca6e602234dc8b6dd326043e36bde652d31",
   "run": "python onix_audit.py examples/winter-offers.xml --country US --date 2016-01-02",
-  "demo": "evidence/winter.txt"
+  "demo": "evidence/winter.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P06-final.md"
 }

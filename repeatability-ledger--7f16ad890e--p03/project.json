@@ -1,23 +1,23 @@
 {
-  "project_id": "20261202-7f16ad890e-P03",
   "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P03",
+  "slot": "P03",
   "title": "Repeatability Ledger · 重复测量的一致性界限",
   "category": "F",
-  "status": "V1 已冻结，独立评审中",
-  "core_mechanism": "用六种工件重复采样机制检验 Bland–Altman 端点置信区间的覆盖率，解析分离重测次数与工件权重的影响",
-  "keywords": [
-    "测量一致性",
-    "聚类重抽样",
-    "信息性重复",
-    "蒙特卡洛覆盖率"
-  ],
-  "demo": "evidence/reference/coverage.png",
-  "run": "python study.py run --out reproduced",
-  "version": "V1",
-  "slot": "P03",
+  "core_mechanism": "模拟双仪表差值，对照行与簇抽样，区分信息性重复和等权目标",
   "user_action": "计量者评估重复工件的测量一致性",
   "inputs_outputs": "受试者簇/重复次数 → 端点覆盖与区间宽度",
   "directory": "repeatability-ledger--7f16ad890e--p03",
   "owner": "/root/p03",
-  "verified_code": "b34a5ce8c85129cf07f96d8a9094f3312a6ab1a3"
+  "keywords": [
+    "计量",
+    "工件重测",
+    "覆盖率"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "a75349753a148c3c05439d601942d6dece685636",
+  "run": "python study.py analyze evidence/revised/sample.csv --seed 2026 --draws 999",
+  "demo": "evidence/revised/coverage.png",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P03-final.md"
 }

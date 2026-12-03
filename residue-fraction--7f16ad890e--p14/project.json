@@ -14,9 +14,10 @@
     "模像",
     "有理重构"
   ],
-  "version": "V1",
-  "status": "V1 已冻结，待独立终审",
-  "verified_code": "a5a17d1811bd35cba8c00dda6376503ee1f78566",
-  "run": "python residue.py show examples/negative.json evidence/negative.certificate.json",
-  "demo": "evidence/negative.certificate.json"
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "0bdca4f165b479186272a1829cd3ec78635e2512",
+  "run": "python residue.py omit-one examples/suspect-row.json",
+  "demo": "evidence/overlap-growth.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P14-final.md"
 }

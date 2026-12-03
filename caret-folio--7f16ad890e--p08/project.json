@@ -9,9 +9,15 @@
   "inputs_outputs": "字体 → 带来源的连字光标清单",
   "directory": "caret-folio--7f16ad890e--p08",
   "owner": "/root/p08",
-  "version": "V1",
-  "status": "V1 已冻结，独立评审中",
-  "verified_code": "23426d8d0ef3203157bba5f8445330b02cc6e1fb",
-  "run": "python caret_folio.py samples/NotoSansArabic-Regular.ttf --glyph uniFDF2",
-  "demo": "evidence/arabic.txt"
+  "keywords": [
+    "OpenType",
+    "连字",
+    "光标"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "4d7e013be6a6a35f20c8d94c99f348fcaf37ff3d",
+  "run": "python caret_folio.py samples/AxisProof.ttf --glyph fi --harfbuzz ltr --axis wght=650",
+  "demo": "evidence/axis-650.json",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P08-final.md"
 }
