@@ -12,7 +12,7 @@
 
 **旋转校准。** 上游 PmagPy 提交 `c34867a62027d29572ac9e453a71951978b6bb38` 的 `data_files/di_tilt` 含 80 行四列输入和 80 行参考解，配套程序说明字段为 D、I、倾向、倾角，输出方向保留一位小数。原文件完整随附。第 1–40 行与第 41–80 行分属两种层面。原件未提供实测地点、站号或样本号，`BED-*` 和 `row-*` 是由本项目生成的复算标签。同一产状可出现在许多地质站，通用 CLI 始终要求显式站号。[固定版数据](https://github.com/PmagPy/PmagPy/tree/c34867a62027d29572ac9e453a71951978b6bb38/data_files/di_tilt) · [上游程序](https://github.com/PmagPy/PmagPy/blob/c34867a62027d29572ac9e453a71951978b6bb38/programs/di_tilt.py)
 
-**具名样本与站均值。** 同一提交的 `data_files/dmag_magic` 教学用目录含研究 DOI 10.1002/GGGE.20174 的贡献记录，站表中列出 Jan Mayen 的真实站号。筛选 `location=Jan Mayen`、地理坐标 0、方法代码含独立标记 `DE-FM`、描述为 `Site direction included in results table`，保留全部六站并排除 VGP 重复行。随附这六站的完整样本行、六条站均值行和行号对照。适配器选 `result_quality=g`、分量 A、地理坐标 0 的 42 行；每站提取明示的 `bed_dip_direction/bed_dip`（均为 0/0），随后用 `sample` 和 `site` 串联输出。固定样表可能经过教学整理，复核对象为所引版本。[上游样表](https://github.com/PmagPy/PmagPy/tree/c34867a62027d29572ac9e453a71951978b6bb38/data_files/dmag_magic) · [研究](https://doi.org/10.1002/ggge.20174) · [原始行号](data/jan_mayen/raw/source_rows.csv)
+**具名样本与站均值。** 同一提交的 `data_files/dmag_magic` 教学用目录含研究 DOI 10.1002/GGGE.20174 的贡献记录，站表中列出 Jan Mayen 的真实站号。筛选 `location=Jan Mayen`、地理坐标 0、方法代码含独立标记 `DE-FM`、描述为 `Site direction included in results table`，保留全部六站并排除 VGP 重复行。随附这六站的完整样本行、六条站均值行、站表成员中 A 分量/地理坐标 0/质量 g 的全部 42 条标本行，以及原始行号对照。适配器选 `result_quality=g`、分量 A、地理坐标 0 的 42 行；每站提取明示的 `bed_dip_direction/bed_dip`（均为 0/0），随后用 `sample` 和 `site` 串联输出。固定样表可能经过教学整理，复核对象为所引版本。[上游样表](https://github.com/PmagPy/PmagPy/tree/c34867a62027d29572ac9e453a71951978b6bb38/data_files/dmag_magic) · [研究](https://doi.org/10.1002/ggge.20174) · [原始行号](data/jan_mayen/raw/source_rows.csv)
 
 **归属。** PmagPy 仓库的 BSD 三条款许可随项目保留，原数据贡献和引用见贡献记录。文档中对三种参照的说明均为本项目分析。[许可](data/PMAGPY-LICENSE.txt) · [贡献记录](data/jan_mayen/raw/contribution.txt)
 
@@ -23,3 +23,4 @@
 | `dmag_magic/samples.txt`（完整上游文件） | `e9afd65ae043570fd481b478ae845f38206ed1872e89b37f87f2aea86b88ab63` |
 | `dmag_magic/sites.txt`（完整上游文件） | `649e72bd54e79d342615fb484c208d42550b9e6263105f5b4efe55a53fb6c74e` |
 | `dmag_magic/contribution.txt` | `d6f6b47aaf22ed505020fa3d8f5075cf761aca17c36fa22a32b004673c1680c3` |
+| `dmag_magic/specimens.txt`（完整上游文件） | `1cbfcb515faf174de3b0cff37098899d2025dbd6180d5dd8ffd9a1c2304d3c23` |

@@ -17,14 +17,17 @@
     "stratigraphic coordinates",
     "bedding dip direction"
   ],
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_final_review",
   "run": "python3 -B audit_examples.py",
   "demo": [
     "demo/pmagpy/samples.csv",
     "demo/pmagpy/stations.csv",
     "demo/jan_mayen/stations.csv",
-    "evidence/v1-audit.log"
+    "evidence/v1-audit.log",
+    "evidence/v2-fault.log",
+    "evidence/v3-stations.csv",
+    "evidence/v3-members.csv"
   ],
   "review": "REVIEW.md"
 }

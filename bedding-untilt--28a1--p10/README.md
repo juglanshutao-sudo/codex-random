@@ -38,11 +38,14 @@ Jan Mayen 示例有 42 个具名样本、6 个站，研究贡献记录的 DOI �
 ```sh
 python3 -B untilt.py data/jan_mayen/directions.csv data/jan_mayen/bedding.csv result-field
 python3 -B audit_examples.py
+python3 -B trace_stations.py
 python3 -B experiments/v0.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-固定版 PmagPy 的 80 条参考解全部达到其 0.1° 刊印精度。在随附 Jan Mayen 站表中，4 站的 D、I、R、n 在末位精度内吻合；jm009 与 jm021 的复算均值相对站表分别偏离 4.55° 和 19.52°。复核时先按这两个站号回查样本分量、来源文件及处理记录。这一结果只说明该版本的两张示例表未完全吻合，差异原因待查。[实样站表](demo/jan_mayen/stations.csv) · [逐站对照](evidence/v1-audit.log)
+固定版 PmagPy 的 80 条参考解全部达到其 0.1° 刊印精度。在随附 Jan Mayen 站表中，4 站的 D、I、R、n 在末位精度内吻合；jm009 与 jm021 的复算均值相对站表分别偏离 4.55° 和 19.52°。以站表明列的 42 个标本方向复算，六站全部吻合；其中 13 个样本的偏角与其关联标本不同。逐对追踪保留了来源行号和敏感性排序，无法据此判定地质成因。[两站对照](FIELD_NOTES.md) · [实样站表](demo/jan_mayen/stations.csv) · [逐站对照](evidence/v1-audit.log)
+
+审计命令对固定示例的 80 行旋转、六站成员数、已登记的差异类别和两个异常站的空间夹角逐项验收。通过时退出 0，复算回归或参考数字变动时退出 1，并列出行号或站号。
 
 两套拆分输入均可从随附原文重新生成，输出到自选的空目录：
 
