@@ -1,0 +1,974 @@
+{
+  "batch_id": "20261203-28a1b902efaa",
+  "checked_at_utc": "2026-12-03T10:39:59.655695+00:00",
+  "python": "3.12.14",
+  "scope": "One registered entry point per isolated project. Python execution events identify project modules; static-server smoke checks verify delivered HTML and browser interactions, and hash the served JS, HTML and CSS. stdout/stderr hashes cover original bytes; summaries express paths relative to the project copy. Independently reviewed research and release status are outside this smoke run.",
+  "tested": 16,
+  "passed": 16,
+  "matched_frozen_source": 16,
+  "results": [
+    {
+      "slot": "P01",
+      "project_id": "20261203-28a1b902efaa-P01",
+      "project_path": "euler-crossover--28a1--p01",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "9e88b733b20b04a38ee3a5701663a10fb69c72f26a8fcf608b4f5908113dbabb",
+      "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+      "readme_sha256": "c84bbb807cb3d0f9ce554cc1c04a7cc78d1d13dd028e72438e71d1e3f8c8f3c8",
+      "started_utc": "2026-12-03T10:39:53.331876+00:00",
+      "registered_command": "python3 -B crossover.py --family geom --q 4/5 --n 16 --tol 1e-6",
+      "command": "python3 -B crossover.py --family geom --q 4/5 --n 16 --tol 1e-6",
+      "exit_code": 0,
+      "stdout_summary": "geom   q = 4/5   N = 16   差分次数 普通 0 / Euler 120\n方法   binary64             截断 (A−S)       舍入 (fl−A)       总误差 (fl−S)\n普通    0.539918056849408      -1.56374987E-2  -3.20546466E-17   -1.56374987E-2\nEuler 0.5555555555555555    -5.55555556E-17  -3.07951241E-17  -8.63506797E-17\n绝对误差比 Euler/普通    截断 3.55271368E-15（Euler）    binary64 5.52202634E-15（Euler）\n首次总误差未下降 普通 范围内无  Euler 范围内无\n首次浮点和未变 普通 范围内无  Euler 范围内无\n首次实测排序偏离截断排序 范围内无\n首次达容差 普通 范围内未达  Euler 6",
+      "stderr_summary": "",
+      "stdout_sha256": "07b9edb928fab07b60002feb69f051bf0e513080e732d3acbc7bc4711773d7cb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "crossover.py": "a67267dd2ecd49d68281b4ed088f6ecfa3591a3bac9c822c090749f94dd0fa14"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.394914+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "compared_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P02",
+      "project_id": "20261203-28a1b902efaa-P02",
+      "project_path": "recycled-die--28a1--p02",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "cd2e1ea2f6367ad3b1d7d7be666f54043bc6c6c6b2f3dc2edd7a47059a41bd36",
+      "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+      "readme_sha256": "175a14e07bf1a2a94d9cc1cd603da9035f5c2d0325ea53e7993928ef231be6ff",
+      "started_utc": "2026-12-03T10:39:53.319524+00:00",
+      "registered_command": "python3 -B die.py 17 8 --bits 10001011101",
+      "command": "python3 -B die.py 17 8 --bits 10001011101",
+      "exit_code": 0,
+      "stdout_summary": "公平位账本  |  17 面 · 预算 8 位 · 面号从 0 起\n\n整块拒绝\n逾时概率 15/32  |  预算内每一面的无条件概率 1/32\n截断平均 205/32 位  |  完整平均位数 ∈ [160/17, 160/17]\n恰在各深度停止（深度=概率，略去零项） 5=17/32\n    1  读 1  候选 1 / 区间长 2  继续  →  值 1 / 长 2\n    2  读 0  候选 2 / 区间长 4  继续  →  值 2 / 长 4\n    3  读 0  候选 4 / 区间长 8  继续  →  值 4 / 长 8\n    4  读 0  候选 8 / 区间长 16  继续  →  值 8 / 长 16\n    5  读 1  候选 17 / 区间长 32  整块重抽  →  值 0 / 长 1\n    6  读 0  候选 0 / 区间长 2  继续  →  值 0 / 长 2\n    7  读 1  候选 1 / 区间长 4  继续  →  值 1 / 长 4\n    8  读 1  候选 3 / 区间长 8  继续  →  值 3 / 长 8\n轨迹 预算用尽 · 总计读 8 位 · 面号 — · 未读后缀 101\n\n余区间回收（FDR）\n逾时概率 1/256  |  预算内每一面的无条件概率 15/256\n截断平均 735/128 位  |  完整平均位数 ∈ [1471/256, 1487/256]\n恰在各深度停止（深度=概率，略去零项） 5=17/32 6=17/64 7=17/128 8=17/256\n    1  读 1  候选 1 / 区间长 2  继续  →  值 1 / 长 2\n    2  读 0  候选 2 / 区间长 4  继续  →  值 2 / 长 4\n    3  读 0  候选 4 / 区间长 8  继续  →  值 4 / 长 8\n    4  读 0  候选 8 / 区间长 16  继续  →  值 8 / 长 16\n    5  读 1  候选 17 / 区间长 32  回收  →  值 0 / 长 15\n    6  读 0  候选 0 / 区间长 30  取面  →  值 0 / 长 30\n轨迹 已停止 · 总计读 6 位 · 面号 0 · 未读后缀 11101\n\n完整平均的精确值：回收 98/17 位，整块 160/17 位。\n余数序列：前段 0 项，周期 8 项（0 表示到零）。\n精确节省 62/17 位，占基线 31/80（约 38.750000%）。\n按预算截断估计，每个完整输出节省 [15681/4352, 15953/4352] 位\n节省比例（近似显示） 38.283691% 至 38.947754%",
+      "stderr_summary": "",
+      "stdout_sha256": "115b073d417c04f1d1444fb84a859d8dbf1aa54bdebe46447143b61935fd9b6a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "die.py": "7ff30a49843ec91290f110171d468af3f0441c033b0f6ec88b0539b139038170"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.407455+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "compared_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P03",
+      "project_id": "20261203-28a1b902efaa-P03",
+      "project_path": "drift-weighing-order--28a1--p03",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "5c90950987152f16821743ca7ceb347db6afb075b1439957bb4036a077743802",
+      "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+      "readme_sha256": "92319c0356fac1c51709bb33d733efa254345deab4fc6ef4fae23e32f45f8355",
+      "started_utc": "2026-12-03T10:39:53.334895+00:00",
+      "registered_command": "python3 -B weigh.py examples/eight.json",
+      "command": "python3 -B weigh.py examples/eight.json",
+      "exit_code": 0,
+      "stdout_summary": "{\n  \"order\": \"ABBABAAB\",\n  \"group_size\": 4,\n  \"readings\": [\n    {\n      \"i\": 0,\n      \"block\": \"A\",\n      \"t\": \"0\",\n      \"reading\": \"5013/5\"\n    },\n    {\n      \"i\": 1,\n      \"block\": \"B\",\n      \"t\": \"1\",\n      \"reading\": \"8015/8\"\n    },\n    {\n      \"i\": 2,\n      \"block\": \"B\",\n      \"t\": \"2\",\n      \"reading\": \"2003/2\"\n    },\n    {\n      \"i\": 3,\n      \"block\": \"A\",\n      \"t\": \"3\",\n      \"reading\": \"40059/40\"\n    },\n    {\n      \"i\": 4,\n      \"block\": \"B\",\n      \"t\": \"4\",\n      \"reading\": \"2003/2\"\n    },\n    {\n      \"i\": 5,\n      \"block\": \"A\",\n      \"t\": \"5\",\n      \"reading\": \"40079/40\"\n    },\n    {\n      \"i\": 6,\n      \"block\": \"A\",\n      \"t\": \"6\",\n      \"reading\": \"5013/5\"\n    },\n    {\n      \"i\": 7,\n      \"block\": \"B\",\n      \"t\": \"7\",\n      \"reading\": \"8027/8\"\n    }\n  ],\n  \"moments\": [\n    {\n      \"k\": 0,\n      \"sum_A\": \"4\",\n      \"sum_B\": \n…\nterm\": \"0\"\n    },\n    {\n      \"k\": 3,\n      \"sum_A\": \"368\",\n      \"sum_B\": \"416\",\n      \"raw_difference\": \"-48\",\n      \"mean_difference\": \"-12\",\n      \"coefficient\": \"0\",\n      \"bias_term\": \"0\"\n    }\n  ],\n  \"tested_through\": 3,\n  \"first_nonzero\": 3,\n  \"means\": {\n    \"A\": \"80173/80\",\n    \"B\": \"16033/16\"\n  },\n  \"true_A_minus_B\": \"1/10\",\n  \"estimated_A_minus_B\": \"1/10\",\n  \"observed_bias\": \"0\",\n  \"predicted_bias\": \"0\",\n  \"certificate_matches\": true\n}",
+      "stderr_summary": "",
+      "stdout_sha256": "fc6aa6ac74a6f3e961ef48c5d417c6e46db5678b39c2322e97b249c31c6648ed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "weigh.py": "ef067e3c742fd5142e1cde520122264c753aef14c7467c7b71fbfba9fef70501"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.401306+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "compared_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P04",
+      "project_id": "20261203-28a1b902efaa-P04",
+      "project_path": "unit-fraction-cap--28a1--p04",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "f7c8950ad57f426829b3b4d3835f1a8900698b4bc743534c5d1863524ee7e5ac",
+      "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+      "readme_sha256": "458e2aab853cb20eb37501c2f68351766e91bb33970f5f031cfbce7027bd421d",
+      "started_utc": "2026-12-03T10:39:53.332490+00:00",
+      "registered_command": "python3 -B lab.py solve 5/12 --cap 6 --terms 2",
+      "command": "python3 -B lab.py solve 5/12 --cap 6 --terms 2",
+      "exit_code": 0,
+      "stdout_summary": "目标 5/12　2 ≤ d ≤ 6　最多 2 项\n贪心\n  5/12 − 1/3 = 1/12\n  需要分母 12，已超过上限。\n最短搜索\n  5/12 − 1/4 = 1/6\n  1/6 − 1/6 = 0\n  恰 1 项，访问 1 个节点，已穷尽。\n  恰 2 项，访问 3 个节点，找到见证。",
+      "stderr_summary": "",
+      "stdout_sha256": "e52fefe2cf5d6f00c84daba8eb8d1c280eb9070b12c91cdcb7e1cded43d8633a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "lab.py": "963a614f36a4840e739cce4eb1147b94d4f9029233483d6ed85ecd849f6824af"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.441530+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "compared_commit": "e06f469f66b64b6fc86747a565d83182c7b6b6f4",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P05",
+      "project_id": "20261203-28a1b902efaa-P05",
+      "project_path": "rim-account--28a1--p05",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "ac2ab1a3d42307b64392c6be686d29fc574f34f2cef9aed527111bce8c89a726",
+      "validated_commit_at_copy": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+      "readme_sha256": "f7febe934358b220f1bc2829012e281f3acfda101e03ce2a22b9dd6f8ffbcbd9",
+      "started_utc": "2026-12-03T10:39:53.341204+00:00",
+      "registered_command": "python3 rim_account.py examples/west_mersea.csv --out output/site",
+      "command": "python3 rim_account.py examples/west_mersea.csv --out output/site",
+      "exit_code": 0,
+      "stdout_summary": "口沿份额簿  |  west_mersea.csv\n全场分母  已测 EVE 0.11  ·  重量 42 g\n筛选  地层 全部  ·  陶质 全部\n地层 / 片数 / 克重 / 已测 EVE / 全场 EVE% / 全场重量% / 已测·不可测·无沿·未载（批次）\nF02 / 1 / 13 / 0.05 / 45.4545 / 30.9524 / 1·0·0·0\nF07 / 12 / 18 / — / — / 42.8571 / 0·0·0·2\nF22 / 2 / 2 / 0.02 / 18.1818 / 4.7619 / 1·0·0·1\nF25 / 1 / 9 / 0.04 / 36.3636 / 21.4286 / 1·0·0·0\n选区合计 / 16 / 42 / 0.11 / 100.0000 / 100.0000 / 3·0·0·3",
+      "stderr_summary": "",
+      "stdout_sha256": "485770e45714079e74a7ac02fdd1531a32f6cbb708be3810fca17f1c1d2851b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "rim_account.py": "597e75362325afbcfdd9b0e2b6ccd870f3f24134a2e00b42afb15eae849f5e6d"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.419764+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+        "compared_commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      },
+      "inspected_generated_artifacts": {
+        "coverage.csv": {
+          "size": 419,
+          "sha256": "30dd6f8e1c72a663f73f90019abc8a5139fff0aa950d9ef535535665c5f081b4",
+          "columns": [
+            "context",
+            "fabric",
+            "form",
+            "rim_status",
+            "batches",
+            "sherds",
+            "weight_g",
+            "measured_eve",
+            "group_weight_pct",
+            "site_weight_pct"
+          ],
+          "data_rows": 6
+        },
+        "groups.csv": {
+          "size": 437,
+          "sha256": "ffd157b423203f86d4a6d8f23102d7e9b61a8b6bc24d1dc00b74cdea106456ff",
+          "columns": [
+            "context",
+            "fabric",
+            "form",
+            "batches",
+            "sherds",
+            "weight_g",
+            "measured_batches",
+            "unmeasurable_batches",
+            "no_rim_batches",
+            "unrecorded_batches",
+            "measured_eve",
+            "site_eve_pct",
+            "site_weight_pct"
+          ],
+          "data_rows": 6
+        },
+        "records.csv": {
+          "size": 674,
+          "sha256": "4274f4ef0b58bd11f6c19f329baf07301a24ac5378f16f3edc497a0e2fc482e1",
+          "columns": [
+            "input_line_start",
+            "input_line",
+            "batch_id",
+            "context",
+            "fabric",
+            "form",
+            "sherds",
+            "weight_g",
+            "rim_status",
+            "rim_pct",
+            "source"
+          ],
+          "data_rows": 6
+        },
+        "report.txt": {
+          "size": 510,
+          "sha256": "485770e45714079e74a7ac02fdd1531a32f6cbb708be3810fca17f1c1d2851b5"
+        },
+        "scope.json": {
+          "size": 777,
+          "sha256": "563d06d0e5dbcfb23065779cd0e1b4990b7aabba758736a33c8bba699a836268"
+        },
+        "unmeasurable.csv": {
+          "size": 100,
+          "sha256": "a3d22cf8b917ba06457167242d62b45b4d31484a4b74a3d29e52bcaced0ca506",
+          "columns": [
+            "input_line_start",
+            "input_line",
+            "batch_id",
+            "context",
+            "fabric",
+            "form",
+            "sherds",
+            "weight_g",
+            "rim_status",
+            "rim_pct",
+            "source"
+          ],
+          "data_rows": 0
+        },
+        "unrecorded.csv": {
+          "size": 384,
+          "sha256": "4c15ddef155aec87c97e3e73add66de768db35dbd274fad2f88a922555898eea",
+          "columns": [
+            "input_line_start",
+            "input_line",
+            "batch_id",
+            "context",
+            "fabric",
+            "form",
+            "sherds",
+            "weight_g",
+            "rim_status",
+            "rim_pct",
+            "source"
+          ],
+          "data_rows": 3
+        }
+      }
+    },
+    {
+      "slot": "P06",
+      "project_id": "20261203-28a1b902efaa-P06",
+      "project_path": "current-verticals--28a1--p06",
+      "meta_version": "3.0.0",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "c33127477a7f9555ef2c91d1daca7efaea633953402eed5aeb210b13c42a0f5b",
+      "validated_commit_at_copy": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+      "readme_sha256": "1ac4d10c762de111c6ce0be54f0787edc364a707c70f7bcce29f6dc1578f5809",
+      "started_utc": "2026-12-03T10:39:53.444231+00:00",
+      "registered_command": "sh evidence/reproduce.sh",
+      "command": "sh evidence/reproduce.sh",
+      "exit_code": 0,
+      "stdout_summary": "acceptance widths_m= ['1', '3', '4', '2'] area_m2= 10 flow_m3_s= 8\npaired widths_m= ['1', '3', '4', '2'] area_m2= 10 flow_m3_s= 8\nreverse widths_m= ['1', '3', '4', '2'] area_m2= 10 flow_m3_s= -4\n净流量 8 m³/s  断面面积 10 m²\n按绝对部分流量回查：V01（第 3 行，6 m³/s，占绝对部分流量和 75%）\n净流量 -4 m³/s  断面面积 10 m²\n按绝对部分流量回查：V01（第 3 行，-6 m³/s，占绝对部分流量和 75%）\n净流量 2.0822963042506752 m³/s  断面面积 13.3450571808 m²\n按绝对部分流量回查：ft-34（第 15 行，0.1354366455648768 m³/s，占绝对部分流量和 6.5042%）\n复算 73.535600，原表 73.390000，差额 +0.145600 ft³/s。最大分区绝对差 0.049400 ft³/s，回查 ft-40。",
+      "stderr_summary": "test_methods_equivalent (test_gauging.FieldBookTests.test_methods_equivalent) ... ok\ntest_normal_entrypoint (test_gauging.FieldBookTests.test_normal_entrypoint) ... ok\ntest_publication (test_gauging.FieldBookTests.test_publication) ... ok\ntest_reject_invalid_transcription (test_gauging.FieldBookTests.test_reject_invalid_transcription) ... ok\ntest_reverse_and_ties (test_gauging.FieldBookTests.test_reverse_and_ties) ... ok\ntest_stagnation (test_gauging.FieldBookTests.test_stagnation) ... ok\ntest_widths_ends_and_areas (test_gauging.FieldBookTests.test_widths_ends_and_areas) ... ok\ntest_id_join_with_reordered_si_reference (test_gauging.ReconciliationTests.test_id_join_with_reordered_si_reference) ... ok\ntest_real_sheet_residuals (test_gauging.ReconciliationTests.test_real_sheet_residuals) ... ok\ntest_concurrent_empty_dest_and_missing_parents (test_gauging.ReviewRegressionTests.test_concurrent_empty_dest_and_missing_parents) ... ok\ntest_cross_line_record (test_gauging.ReviewRegressionTests.test_cross_line_record) ... ok\ntest_peak_external_and_cancellation (test_gauging.ReviewRegressionTests.test_peak_external_and_cancellation) ... ok\ntest_unterminated_quote_line_span (test_gauging.ReviewRegressionTests.test_unterminated_quote_line_span) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.410s\n\nOK",
+      "stdout_sha256": "a840f20a1a98f1e89df20b735b5ec9cfdf5b35a6dc68bf2b0e5fb418d94f447b",
+      "stderr_sha256": "6f82d6b116c87c38b8eef3896830fe59e2bcd8de9c0044b109f2a0f45f891189",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "evidence/reproduce.sh": "0173c5b149f04cd17248f1cf54152f3d8b53e7cfa5bb501fa240e72babb4f17b",
+        "examples/convert_sheet.py": "ff3b740b4df4fb88a4c636daf0b8368e43cfcd081b221a00359b4d31fb93ed0b",
+        "experiments/v0.py": "8cdca97f303e3b499adb199b343ee097ff4edd11bef376b6f161401a890aa38a",
+        "gauging.py": "5b39b91cf7786778ff186fdb2083da2cfba45dc368e6acdb22ec7a4442699d07",
+        "reconcile.py": "e55d4fb9533b375bc5ad76a95bad04d80dfbecdf33c8dfbafa46cbbee56d85f0",
+        "test_gauging.py": "e8954af960432c0494d269d816be6f49f60217065101b8ef9e8f8a4d979c157f"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:54.508335+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+        "compared_commit": "6f7f1e1fcfd06ab64769fb70bb71545a382e64b9",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P07",
+      "project_id": "20261203-28a1b902efaa-P07",
+      "project_path": "serial-runs--28a1--p07",
+      "meta_version": "3.0.0",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "cd075c52dfa15c0adab737684357f9187071a551aad3e5944ecae8f75099620b",
+      "validated_commit_at_copy": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+      "readme_sha256": "00f810ed7a52ae6e73d453dd539ba859f87b8c7e7dbd71b5ac0ad572065f45c4",
+      "started_utc": "2026-12-03T10:39:53.440787+00:00",
+      "registered_command": "python3 serial_runs.py examples/desk.xml",
+      "command": "python3 serial_runs.py examples/desk.xml",
+      "exit_code": 0,
+      "stdout_summary": "馆际互借 · 卷期馆藏单    记录 1 / SCCTP-3-19\n馆藏声明\n  馆藏（形式未注明）  v.3:no.1(1999:June)    [863@2 + 853@1；$8 1.1 | 1]\n\n馆际互借 · 卷期馆藏单    记录 2 / LOC-BREAK\n馆藏声明\n  持有（压缩）  v.5-7(1962-1965)    [863@2 + 853@1；$8 1.1 | 1]\n  未出版  v.8-9(1966-1967)    [863@3 + 853@1；$8 1.2 | 1]\n  馆藏缺口  v.10-11    [863@3 + 863@4 + 853@1；$8 1.2 | 1.3 | 1]\n    $w=g；原因也可能不详；据相邻整数端点计算\n  持有（压缩）  v.12-14(1970-1972)    [863@4 + 853@1；$8 1.3 | 1]\n\n馆际互借 · 卷期馆藏单    记录 3 / DESK-SYN\n馆藏声明\n  持有（逐项）  v.6:no.2(2025:Feb.)    [863@5 + 853@4；$8 1.2 | 1]\n    阅览室保存\n  持有（逐项）  v.6:no.10(2025:Oct.)    [863@2 + 853@4；$8 1.10 | 1]\n  文字馆藏  秋季合刊（外借前查册）    [866@7 + 863@6；$8 1.11 | 1.11]\n  持有（逐项）  pt.4(2025)    [863@3 + 853@1；$8 2.1 | 2]\n待馆员复核\n  待核  须用 866 文字显示，未找到适用的 866    [863@8；$8 2.2]\n  待核  未找到唯一的 853 题名    [863@9；$8 9.1]\n\n馆际互借 · 卷期馆藏单    记录 4 / LOC-TEXT\n馆藏声明\n  持有（逐项）  no.54(2003:08/09)    [863@2 + 853@1；$8\n…\n6(2003:Dec./2004:Jan.)    [866@5 + 863@3；$8 1.2 | 1.2]\n  馆藏缺口  两条记录之间（卷期未定）    [863@3 + 863@4 + 853@1；$8 1.2 | 1.3 | 1]\n    $w=g；原因也可能不详\n  持有（逐项）  no.58(2004:04/05)    [863@4 + 853@1；$8 1.3 | 1]\n\n馆际互借 · 卷期馆藏单    记录 5 / DP09-YEAR\n馆藏声明\n  持有（压缩）  1964-1981    [863@2 + 853@1；$8 1.1 | 1]\n\n馆际互借 · 卷期馆藏单    记录 6 / LOC-TEXT-ALL\n馆藏声明\n  文字馆藏  1974-1981    [866@7 + 863@2 + 863@3 + 863@4 + 863@5 + 863@6；$8 0 | 1.1 | 1.2 | 1.3 | 1.4 | 1.5]\n    Some issues lost",
+      "stderr_summary": "",
+      "stdout_sha256": "48934eeef52fe560d87bf2b2d15f4837869d428ab4492ab0f93539e2795fbb52",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "serial_runs.py": "5bd856825e8e572b436dc8157ee9b3c55ee24af70603100df218e6a50e7ea2c6"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.546841+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+        "compared_commit": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P08",
+      "project_id": "20261203-28a1b902efaa-P08",
+      "project_path": "catch-age-key--28a1--p08",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "bc19895b118730083ee1b696f34ed80a8beb8cf51344bf789817fd8a2dfd67c3",
+      "validated_commit_at_copy": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+      "readme_sha256": "f93e6a0796dde172e4325e643865baacee54dd34d8bd047f91fee0e23672a801",
+      "started_utc": "2026-12-03T10:39:53.456962+00:00",
+      "registered_command": "d=$(mktemp -d) && python3 catch_age.py examples/spot/lengths.csv examples/spot/ages.csv \"$d/result\" && cat \"$d/result/ages.csv\"",
+      "command": "d=$(mktemp -d) && python3 catch_age.py examples/spot/lengths.csv examples/spot/ages.csv \"$d/result\" && cat \"$d/result/ages.csv\"",
+      "exit_code": 0,
+      "stdout_summary": "VMRC-2002-Spot：总体 403 尾，已读 72 尾，已分配 403 尾，待补读档含 0 尾\nstratum,age,expected_exact,expected_count,covered_total,prop_among_covered,total,assigned_share_of_total\nVMRC-2002-Spot,0,117/10,11.7,403,0.02903225806451613,403,0.02903225806451613\nVMRC-2002-Spot,1,2611/10,261.1,403,0.6478908188585608,403,0.6478908188585608\nVMRC-2002-Spot,2,563/10,56.3,403,0.1397022332506203,403,0.1397022332506203\nVMRC-2002-Spot,3,334/5,66.8,403,0.1657568238213400,403,0.1657568238213400\nVMRC-2002-Spot,4,71/10,7.1,403,0.01761786600496278,403,0.01761786600496278",
+      "stderr_summary": "",
+      "stdout_sha256": "3c337e5d4f7cc7085284ada3cbc0168b53a8ccab23ca521daf790486fddcdf89",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "catch_age.py": "a4c27d66d2eda993cc131deee98ab7d9e3929489311580a228befbfc35297d85"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.517429+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+        "compared_commit": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+        "source": "coordinator freeze",
+        "executed_files_match": true,
+        "mismatches": []
+      },
+      "inspected_generated_artifacts": {
+        "ages.csv": {
+          "size": 483,
+          "sha256": "a933274fdbabf59a60b89d810b39103b9a54f90cc41e6897350020ceb3c607e2",
+          "columns": [
+            "stratum",
+            "age",
+            "expected_exact",
+            "expected_count",
+            "covered_total",
+            "prop_among_covered",
+            "total",
+            "assigned_share_of_total"
+          ],
+          "data_rows": 5
+        },
+        "balance.csv": {
+          "size": 84,
+          "sha256": "5f9e7d5d0aea0d5e203c01e9dad7daec4c27ffd6e5b616597aa0dc4242f4703e",
+          "columns": [
+            "stratum",
+            "total",
+            "read_total",
+            "assigned",
+            "unassigned",
+            "coverage"
+          ],
+          "data_rows": 1
+        },
+        "bins.csv": {
+          "size": 429,
+          "sha256": "4caf6771239d4a9487328630b2bc9e33652ca3fb7e953e30d4dc373cd7799c7d",
+          "columns": [
+            "stratum",
+            "length_bin",
+            "total",
+            "read_total",
+            "assigned",
+            "unassigned",
+            "status"
+          ],
+          "data_rows": 8
+        },
+        "key.csv": {
+          "size": 1927,
+          "sha256": "6a30cce5adb289f0231f45adbf57809878d5237b124888f6efa915e2110752b8",
+          "columns": [
+            "stratum",
+            "length_bin",
+            "age",
+            "read_count",
+            "read_total",
+            "p_age_given_bin",
+            "total",
+            "expected_exact",
+            "expected_count"
+          ],
+          "data_rows": 40
+        }
+      }
+    },
+    {
+      "slot": "P09",
+      "project_id": "20261203-28a1b902efaa-P09",
+      "project_path": "cupyard-sprint--28a1--p09",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "72f8cbbcaba3e2cc4961affbcd1e430f629bdf73217c41f6686f2a08e94c037b",
+      "validated_commit_at_copy": "3b95cb3b7589c1d5c9e09c0a2e9f9b6d171d0a8f",
+      "readme_sha256": "49fedb784c48d0bc06b15dd9698db56156bab20ce3530be53c1bd4f877ec665a",
+      "started_utc": "2026-12-03T10:39:54.540220+00:00",
+      "registered_command": "python -m http.server 8000 --bind 127.0.0.1",
+      "command": "python -m http.server 35007 --bind 127.0.0.1",
+      "exit_code": 0,
+      "server_exit_code": -15,
+      "server_stop": "intentional after browser assertions",
+      "browser_assertions": {
+        "title": "杯场 · Cupyard Sprint",
+        "http_status": 200,
+        "chromium": "156.0.8078.79",
+        "ready": "就位",
+        "after_start": "搭叠 · 1 号站",
+        "hands_after_pickup": "左手\n持 3 只\nQ\n右手\n空手\nE"
+      },
+      "page_errors": [],
+      "local_served_status": {
+        "index.html": 200,
+        "style.css": 200,
+        "assets/masthead.png": 200,
+        "app.mjs": 200,
+        "rehearsal.mjs": 200,
+        "engine.mjs": 200,
+        "assets/cup.png": 200
+      },
+      "stdout_summary": "{\"title\": \"杯场 · Cupyard Sprint\", \"http_status\": 200, \"chromium\": \"156.0.8078.79\", \"ready\": \"就位\", \"after_start\": \"搭叠 · 1 号站\", \"hands_after_pickup\": \"左手\\n持 3 只\\nQ\\n右手\\n空手\\nE\"}",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "app.mjs": "69ce2966a785e86774a98784aa0a547e20c50e4e3db1506fdaf05328be3dc2ef",
+        "engine.mjs": "4b83f8f195b2a56bfd861d67c07353bd8a22dd42b418e1f430f02a66281d313d",
+        "index.html": "822309fb5a48396196e004ba89d59a53728597ce4548d92a01ed2cfe270baddd",
+        "rehearsal.mjs": "ddbb5e4f14f6305de9c5ae59b5771a8796e3749736abcb108e0efa3cd0f0ccfc",
+        "style.css": "144912024eac9d21761f611cc5564c6eb764910de34bfded536a9422867293a6"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:57.380637+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "3b95cb3b7589c1d5c9e09c0a2e9f9b6d171d0a8f",
+        "compared_commit": "3b95cb3b7589c1d5c9e09c0a2e9f9b6d171d0a8f",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P10",
+      "project_id": "20261203-28a1b902efaa-P10",
+      "project_path": "bedding-untilt--28a1--p10",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "a5795683945bb8366cc581fc1ee267451feee680ed829917aa4c44acb7016861",
+      "validated_commit_at_copy": "901991489210c2196e2d7d29ef70039a520793ee",
+      "readme_sha256": "7762337e3dab72c8345b2c38762f771aba1049ddbdcb62f744ce237522b586f1",
+      "started_utc": "2026-12-03T10:39:53.469084+00:00",
+      "registered_command": "python3 -B audit_examples.py",
+      "command": "python3 -B audit_examples.py",
+      "exit_code": 0,
+      "stdout_summary": "PmagPy rows=80 at_half_of_last_digit=80 max_component_error_deg=0.04963259\nsite,n,calc_D,ref_D,calc_I,ref_I,calc_R,ref_R,separation_deg,status\njm009,8,51.542868,19.6,82.979683,81.4,7.9525801,7.9825,4.54712,inspect\njm013,8,22.890590,22.9,78.885596,78.9,7.9546796,7.9547,0.01452,match\njm015,6,294.495291,294.5,79.502058,79.5,5.9421353,5.9421,0.00223,match\njm017,7,353.382828,353.4,77.440606,77.4,6.9750669,6.9751,0.04078,match\njm021,8,95.632149,27.8,72.327712,72.3,7.9887454,7.9887,19.51928,inspect\njm023,5,329.092450,329.1,67.665965,67.7,4.9404499,4.9404,0.03416,match",
+      "stderr_summary": "",
+      "stdout_sha256": "7df2bc19a65dfb4662fa64d3f99f569a1eeea7f0e40b846a0cb158533397bcc0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "audit_examples.py": "dba7ba2075f4aafdc6c905eb35e583c444e5538c3d422fc284c9766463d5f67d",
+        "untilt.py": "a359ed6b12c316fb7a4a253b40ffbc97c7eca4e04fbdf61df45449d5df728444"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.563913+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "901991489210c2196e2d7d29ef70039a520793ee",
+        "compared_commit": "901991489210c2196e2d7d29ef70039a520793ee",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P11",
+      "project_id": "20261203-28a1b902efaa-P11",
+      "project_path": "poule-proof--28a1--p11",
+      "meta_version": "3.0",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "88dc9c604386c8602e74ad6627309c5aa4fdd7a98efe4146488758c5b44e662e",
+      "validated_commit_at_copy": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853",
+      "readme_sha256": "75f5792d38be5202376756ab354fb7f5a11aa416e14ef5d787f03721608418d1",
+      "started_utc": "2026-12-03T10:39:53.493342+00:00",
+      "registered_command": "python3 poule.py demo",
+      "command": "python3 poule.py demo",
+      "exit_code": 0,
+      "stdout_summary": "击剑小组赛签表复核\n五分制个人循环小组 / FIE 组织规则 2025-12 o.73\n\n输入：roster=./examples/alberta/roster.csv  bouts=./examples/alberta/bouts.csv  paper=./examples/alberta/paper.csv\n纸表核对：逐格复录\n参赛者 5 人 · 有效场次 10 · 待查 0 项\n\n组 C · pool-01.csv · 10/10 场 · 总 TS/TR 68/68\n\n跨组种子依据\n名次区间   ID   姓名   V/M   TS/TR   分差   裁定\n  1        C3  示例剑手三  3/4  17/9  +8  已定\n  2        C1  示例剑手一  3/4  17/13  +4  已定\n  3        C5  示例剑手五  2/4  12/11  +1  已定\n  4        C4  示例剑手四  1/4  12/18  -6  已定\n  5        C2  示例剑手二  1/4  10/17  -7  已定\n\n逐格来源见 cells.csv；交叉表行代表得分方，列为对手的纸表座号。\n文件目录：../work/poule-qpyxw3cp/audit",
+      "stderr_summary": "",
+      "stdout_sha256": "9eee38ec8b485374c0e2e80cf8016b32fc4c80aa52dd873389363b58d032bc1b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "poule.py": "103d9e694bf70b541bb272d04eadcce57b5c02b115af497a6b6fcd4f8509bf2a"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.637225+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853",
+        "compared_commit": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      },
+      "inspected_generated_artifacts": {
+        "cells.csv": {
+          "size": 1314,
+          "sha256": "4830e87006d9b0f2c098060bc8157f84d0a00825fd4d7024dcaea67d77f76681",
+          "columns": [
+            "pool",
+            "row_seat",
+            "col_seat",
+            "id",
+            "opponent",
+            "mark",
+            "TS",
+            "TR",
+            "winner",
+            "state",
+            "bout_line",
+            "score_column",
+            "paper_line",
+            "paper_mark"
+          ],
+          "data_rows": 20
+        },
+        "comparison.csv": {
+          "size": 232,
+          "sha256": "2c21cffc36df54abfabd8531a050f2ce678b7a1e09dddded3ea4ff1cd8437e70",
+          "columns": [
+            "conflict_pool",
+            "a",
+            "b",
+            "bout_source",
+            "paper_a_source",
+            "paper_b_source",
+            "bout_marks",
+            "paper_marks",
+            "affected_id",
+            "reason",
+            "bout_V/M",
+            "paper_V/M",
+            "bout_TS",
+            "paper_TS",
+            "bout_TR",
+            "paper_TR",
+            "bout_IND",
+            "paper_IND",
+            "bout_rank_from",
+            "bout_rank_to",
+            "paper_rank_from",
+            "paper_rank_to"
+          ],
+          "data_rows": 0
+        },
+        "issues.csv": {
+          "size": 19,
+          "sha256": "b8f3d6718324147ff4c63e7102dbde825535cab6e01d1826123078afb7c29bac",
+          "columns": [
+            "code",
+            "source",
+            "detail"
+          ],
+          "data_rows": 0
+        },
+        "pool-01.csv": {
+          "size": 302,
+          "sha256": "21a79a57acee291c8d6b178ce6095eb5bc04646b2bcb3eb948290b4e2becb142",
+          "columns": [
+            "seat",
+            "id",
+            "name",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "V",
+            "M",
+            "V/M",
+            "TS",
+            "TR",
+            "IND"
+          ],
+          "data_rows": 5
+        },
+        "report.txt": {
+          "size": 1014,
+          "sha256": "71d6fbb47df5768f9bb6f23fd4afdd681cd835c178ddf4c3c9a9f83a19bc0a4a"
+        },
+        "seeds.csv": {
+          "size": 461,
+          "sha256": "afe76d5d19349948a878a901d476d22d6c21fd8f1734337c17d1aff78e3980ed",
+          "columns": [
+            "rank_from",
+            "rank_to",
+            "status",
+            "pool",
+            "seat",
+            "id",
+            "name",
+            "V",
+            "M",
+            "V/M",
+            "TS",
+            "TR",
+            "IND",
+            "evidence"
+          ],
+          "data_rows": 5
+        }
+      }
+    },
+    {
+      "slot": "P12",
+      "project_id": "20261203-28a1b902efaa-P12",
+      "project_path": "slipway-verses--28a1--p12",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "77b29cb5804eb784f0a4ea268e743935f753f449de0698211eabeb872bcd25ec",
+      "validated_commit_at_copy": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf",
+      "readme_sha256": "f6b5bb66e456aacbded88bccaeb424cfa5759433c2cda66984a4cf5b96272122",
+      "started_utc": "2026-12-03T10:39:57.400464+00:00",
+      "registered_command": "python -m http.server 8000 --bind 127.0.0.1",
+      "command": "python -m http.server 8000 --bind 127.0.0.1",
+      "exit_code": 0,
+      "server_exit_code": -15,
+      "server_stop": "intentional after browser assertions",
+      "browser_assertions": {
+        "title": "船台留声 · 翻条诗册",
+        "http_status": 200,
+        "chromium": "156.0.8078.79",
+        "initial": "111111",
+        "restored": "122211",
+        "two_last_line_turns": "122213",
+        "last_line": "来呀，把月亮当作下一只船来迎。"
+      },
+      "page_errors": [],
+      "local_served_status": {
+        "index.html": 200,
+        "style.css": 200,
+        "assets/empty-slipway.png": 200,
+        "corpus.js": 200,
+        "engine.js": 200,
+        "reader.js": 200
+      },
+      "stdout_summary": "{\"title\": \"船台留声 · 翻条诗册\", \"http_status\": 200, \"chromium\": \"156.0.8078.79\", \"initial\": \"111111\", \"restored\": \"122211\", \"two_last_line_turns\": \"122213\", \"last_line\": \"来呀，把月亮当作下一只船来迎。\"}",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "corpus.js": "df73555487bdd7da0ba169397a57e24fb92d4cb5ff0c176d5cb148537184ea9e",
+        "engine.js": "766aa4330528501ade1ce3d5a6b803d364255f6546216b708247b4512957c797",
+        "index.html": "ddd1428315ae9eb77b9527517c260ce2ab852762530cdeb4490aa9f5d609bdff",
+        "reader.js": "ad189fa712136094b42dfa947eecc803b9ad2e625b4edd3bcd8614ae566260a3",
+        "style.css": "7f304b5593a1c294dbf3b42c4406d31f1a1dce0efb6d1839cf69eb10a70e3cc0"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:59.632930+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf",
+        "compared_commit": "b9c1778014099cbd2e3b2497c390b6ecd6e5e6bf",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P13",
+      "project_id": "20261203-28a1b902efaa-P13",
+      "project_path": "defence-extension--28a1--p13",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "b41e76bed00f1f0b57563b5c08760a460687310178625ab02d08d271fb8cd824",
+      "validated_commit_at_copy": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+      "readme_sha256": "c20112778f799737e76343b5d0b4fdcef53c2a144d0ad40e55c3a845157ec5dc",
+      "started_utc": "2026-12-03T10:39:53.529403+00:00",
+      "registered_command": "python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨天质疑",
+      "command": "python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨天质疑",
+      "exit_code": 0,
+      "stdout_summary": "【改动前】\n论点 {应开放, 有顶棚, 雨天质疑}\n反驳边 雨天质疑 → 应开放\n  F 第 1 轮  ∅ → {有顶棚, 雨天质疑}   新增 {有顶棚, 雨天质疑}\n  F 第 2 轮  {有顶棚, 雨天质疑} → {有顶棚, 雨天质疑}   已达不动点\ngrounded  共 1 个外延   {有顶棚, 雨天质疑}\n  应开放：零个；正见证 0，反见证 1\n    {有顶棚, 雨天质疑}  被外延成员反驳\n      雨天质疑 → 应开放；外延反击：无\npreferred  共 1 个外延   {有顶棚, 雨天质疑}\n  应开放：零个；正见证 0，反见证 1\n    {有顶棚, 雨天质疑}  被外延成员反驳\n      雨天质疑 → 应开放；外延反击：无\nstable  共 1 个外延   {有顶棚, 雨天质疑}\n  应开放：零个；正见证 0，反见证 1\n    {有顶棚, 雨天质疑}  被外延成员反驳\n      雨天质疑 → 应开放；外延反击：无\n\n【改动后】 添加 有顶棚 → 雨天质疑\n论点 {应开放, 有顶棚, 雨天质疑}\n反驳边 有顶棚 → 雨天质疑，雨天质疑 → 应开放\n  F 第 1 轮  ∅ → {有顶棚}   新增 {有顶棚}\n  F 第 2 轮  {有顶棚} → {应开放, 有顶棚}   新增 {应开放}\n  F 第 3 轮  {应开放, 有顶棚} → {应开放, 有顶棚}   已达不动点\ngrounded  共 1 个外延   {应开放, 有顶棚}\n  应开放：全部；正见证 1，反见证 0\n    {应开放, 有顶棚}  纳入\n      雨天质疑 → 应开放；外延反击：有顶棚 → 雨天质疑\npreferred  共 1 个外延   {应开放, 有顶棚}\n  应开放：全部；正见证 1，反见证 0\n    {应开放, 有顶棚}  纳入\n      雨天质疑 → 应开放；外延反击：有顶棚 → 雨天质疑\nstable  共 1 个外延   {应开放, 有顶棚}\n  应开放：全部；正见证 1，反见证 0\n    {应开放, 有顶棚}  纳入\n      雨天质疑 → 应开放；外延反击：有顶棚 → 雨天质疑\n\n【外延变化】\ngrounded  移除 {有顶棚, 雨天质疑}  新增 {应开放, 有顶棚}\npreferred  移除 {有顶棚, 雨天质疑}  新增 {应开放, 有顶棚}\nstable  移除 {有顶棚, 雨天质疑}  新增 {应开放, 有顶棚}",
+      "stderr_summary": "",
+      "stdout_sha256": "8e593e93ca79c28e53c53f460ae636ae4ea4aee0ffb4561bd1ac3432c691c1db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "defence.py": "96dfa0c039f9522475679e56b3e41b37da46293a9138d09d3c982080dec980f3"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.587902+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+        "compared_commit": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+        "source": "coordinator freeze",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P14",
+      "project_id": "20261203-28a1b902efaa-P14",
+      "project_path": "contour-delta--28a1--p14",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "55e25724d1399e24eb59820a02088d136e24606d9da4151484f5366a7bae95ca",
+      "validated_commit_at_copy": "7c436e80aae7ba2f32396b3665d75487a0a76359",
+      "readme_sha256": "34abe48bb461e4f2e369fba8e10989a987a4afeb41139a044b821133b233b3d3",
+      "started_utc": "2026-12-03T10:39:53.591438+00:00",
+      "registered_command": "python3 -B contour.py examples/aperture.json",
+      "command": "python3 -B contour.py examples/aperture.json",
+      "exit_code": 0,
+      "stdout_summary": "字腔 A  |  逐点欧氏容差 0\n\n[0] 外缘 · 当前锚点 [0, 2, 5]\n最大误差 44，首个超差点 7\n全量最优保留 [0, 2, 5, 7]，可省 6 点；共 4 个最优解，共同必留点 [0, 5]\n从当前显式点继续删除无法达标。\n  p00 (0, 0)  邻点 (0, 0)  X 显式 → 0  /  Y 显式 → 0  |  误差² 0\n  p01 (60, 160)  邻点 (0, 2)  X 0 + (60 − 0) × (60 − 0) / (120 − 0) → 30  /  Y 0 + (40 − 0) × (160 − 0) / (320 − 0) → 20  |  误差² 0\n  p02 (120, 320)  邻点 (2, 2)  X 显式 → 60  /  Y 显式 → 40  |  误差² 0\n  p03 (180, 320)  邻点 (2, 5)  X 60 + (150 − 60) × (180 − 120) / (300 − 120) → 90  /  Y 钳在高坐标端 → 40  |  误差² 0\n  p04 (240, 160)  邻点 (2, 5)  X 60 + (150 − 60) × (240 − 120) / (300 − 120) → 120  /  Y 40 + (0 − 40) × (160 − 320) / (0 − 320) → 20  |  误差² 0\n  p05 (300, 0)  邻点 (5, 5)  X 显式 → 150  /  Y 显式 → 0  |  误差² 0\n  p06 (236, 0)  邻点 (5, 0)  X 150 + (0 − 150) × (236 − 300) / (0 − 300) → 118  /  Y 同坐标同位移，沿用 → 0  |  误差² 0\n  p07 (210, 80)  邻点 (5, 0)  X 150 + (0 − 150) × (210 − 300)\n…\n→ 45  /  Y 同坐标同位移，沿用 → 0  |  误差² 1936\n  p09 (64, 0)  邻点 (5, 0)  X 150 + (0 − 150) × (64 − 300) / (0 − 300) → 32  /  Y 同坐标同位移，沿用 → 0  |  误差² 0\n\n[1] 字腔 · 当前锚点 [0, 1, 2]\n最大误差 0，首个超差点 无\n全量最优保留 [0, 1, 2]，可省 0 点；共 1 个最优解，共同必留点 [0, 1, 2]\n只从当前锚点中挑选，可再删 0 点，保留 [0, 1, 2]\n  p00 (114, 142)  邻点 (0, 0)  X 显式 → 57  /  Y 显式 → 34  |  误差² 0\n  p01 (150, 248)  邻点 (1, 1)  X 显式 → 75  /  Y 显式 → 31  |  误差² 0\n  p02 (186, 142)  邻点 (2, 2)  X 显式 → 93  /  Y 显式 → 34  |  误差² 0",
+      "stderr_summary": "",
+      "stdout_sha256": "18ed2b5026fb65a5a8e1dd10204681359671bceb9dd5dd344c87fab35864f352",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "contour.py": "370357bbd4ccd86ba57cc0b08261e7d72cc1f345d7811cc9952e40d916f24c8c",
+        "iup.py": "3e3847a65c1e7f008759191e79cb49b73b11720e217cd97f73bb4fa2e3a3bdbb"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.695591+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "7c436e80aae7ba2f32396b3665d75487a0a76359",
+        "compared_commit": "7c436e80aae7ba2f32396b3665d75487a0a76359",
+        "source": "coordinator freeze",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    },
+    {
+      "slot": "P15",
+      "project_id": "20261203-28a1b902efaa-P15",
+      "project_path": "meeting-beat--28a1--p15",
+      "meta_version": "3.0",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "cd30c73916964f3b8942fc4e2e1046875fc09a5468c4b1febd05bb3729f3b20b",
+      "validated_commit_at_copy": "49b3a3880003e6904a6da04f57cb3d4e705310dc",
+      "readme_sha256": "f3c144e029de51567d6b233f39b355496f97c44bce67beb069958120f0ae7d4e",
+      "started_utc": "2026-12-03T10:39:53.635324+00:00",
+      "registered_command": "python canon.py examples/middle.json \"$(mktemp -d)/middle\"",
+      "command": "python canon.py examples/middle.json \"$(mktemp -d)/middle\"",
+      "exit_code": 0,
+      "stdout_summary": "{\"status\": \"ok\", \"entry_s\": {\"A\": \"0\", \"B\": \"1\", \"C\": \"2\"}, \"components\": [[\"A\", \"B\", \"C\"]], \"free_relative_offsets\": 0, \"normalization\": \"each component earliest entry at 0\"}",
+      "stderr_summary": "",
+      "stdout_sha256": "2f36d55b9d9fd24f081bc4f7812b7f06d0d7b13e4a1efc3404c8c8378751c4b6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "canon.py": "c1120e42480ad98a368e1cc9b56fa248b53dc6451549dc025cb96d9ba5bb7e1d",
+        "render.py": "9722423ce64accf9d16cb2b6aef28f6c78673a7b79cd8a4866ac55b6886befab"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:54.016296+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "49b3a3880003e6904a6da04f57cb3d4e705310dc",
+        "compared_commit": "49b3a3880003e6904a6da04f57cb3d4e705310dc",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      },
+      "inspected_generated_artifacts": {
+        "A.wav": {
+          "size": 405764,
+          "sha256": "cb086a78212141574028054b257f3305b30ab3faaf65201ed2378cf5990fe2a0",
+          "audio": {
+            "channels": 1,
+            "sample_width_bytes": 2,
+            "rate_hz": 22050,
+            "frames": 202860
+          }
+        },
+        "B.wav": {
+          "size": 405764,
+          "sha256": "86f927caf73b0c7609c720b66e91b062a37602e14ae4932e5fe8e5826d88e245",
+          "audio": {
+            "channels": 1,
+            "sample_width_bytes": 2,
+            "rate_hz": 22050,
+            "frames": 202860
+          }
+        },
+        "C.wav": {
+          "size": 405764,
+          "sha256": "e0b1ca95f3f95ad21d56bde561587aac6b62f4dc27b8ca2272bb6322a4a04752",
+          "audio": {
+            "channels": 1,
+            "sample_width_bytes": 2,
+            "rate_hz": 22050,
+            "frames": 202860
+          }
+        },
+        "echo.csv": {
+          "size": 744,
+          "sha256": "3eaae7d8a4a1bb24ec71b32699b396df7023defb32390d6727990fc25abcce9f",
+          "columns": [
+            "note",
+            "beat",
+            "a",
+            "b",
+            "delta_b_minus_a_s"
+          ],
+          "data_rows": 42
+        },
+        "events.csv": {
+          "size": 1718,
+          "sha256": "00a731f2e95f761f924332800033f489be043200c37853464d6b4001cbab0ca4",
+          "columns": [
+            "voice",
+            "note",
+            "beat",
+            "duration_beats",
+            "midi",
+            "on_s",
+            "off_s",
+            "on_sample",
+            "off_sample"
+          ],
+          "data_rows": 42
+        },
+        "mix.wav": {
+          "size": 811484,
+          "sha256": "436bbbaa1d4ab056ea45156d28d74e00eb99456f87fdeaa3e305dbf2dcd95c99",
+          "audio": {
+            "channels": 2,
+            "sample_width_bytes": 2,
+            "rate_hz": 22050,
+            "frames": 202860
+          }
+        },
+        "performance.mid": {
+          "size": 507,
+          "sha256": "f8038f85096ff42bbad781037aceb56740e4c5604ecd36a0b8d4ee445901e949",
+          "midi_header_valid": true
+        },
+        "ruler.png": {
+          "size": 71608,
+          "sha256": "58a567cf83cad95d887a7f1ac676205e5af087d2943ed6cb52761ddde5d5988c"
+        },
+        "solution.json": {
+          "size": 236,
+          "sha256": "7be344691a45976628ee707f2224146c9960213710f483a45e804c8b1a4ff48f"
+        }
+      }
+    },
+    {
+      "slot": "P16",
+      "project_id": "20261203-28a1b902efaa-P16",
+      "project_path": "ground-cut--28a1--p16",
+      "meta_version": "V3",
+      "status_at_copy": "已通过独立终审",
+      "metadata_sha256": "09d42b5084d1806713f09944e565eda6847bb29e217ccf6f1ee089e9d14a7ec9",
+      "validated_commit_at_copy": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+      "readme_sha256": "d0bd44b5bea42ae9b0c6d954a602212a0ff91de17650093c4f1cef4b520e7086",
+      "started_utc": "2026-12-03T10:39:53.610874+00:00",
+      "registered_command": "python -B cut.py examples/crowned.json",
+      "command": "python -B cut.py examples/crowned.json",
+      "exit_code": 0,
+      "stdout_summary": "开局值 -1/2　初始未接地边 ∅\n现存 foot、west、east、roof　局值 -1/2　下一手 B\n蓝方最佳选项 -3/4　红方最佳选项 -1/4\n蓝先胜者 R　红先胜者 R\n  R 剪 foot　随落 west、east、roof　余值 0\n  B 剪 west　随落 ∅　余值 -3/4 ★\n  B 剪 east　随落 ∅　余值 -3/4 ★\n  R 剪 roof　随落 ∅　余值 -1/4 ★\n★ 为该色最优余值　已访问 8 个局面，限额 32768",
+      "stderr_summary": "",
+      "stdout_sha256": "0ca9f464fbbe28663635524befdac28ce226f53f87c6d86d16db2c2752cf2fe7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outcome": "passed",
+      "executed_code_sha256": {
+        "cut.py": "14bdae88094e65e41248964a9acd009e034cc01d5666ca245c8a62c485fe1120",
+        "game.py": "8ee996b1607fa3be0128c8851e2576733b199cfdc7f98640d1ec96ecd938bfc5"
+      },
+      "copy_still_matches_at_finish": {
+        "executed_files": true,
+        "metadata": true
+      },
+      "repeat_when_updated": false,
+      "ended_utc": "2026-12-03T10:39:53.717751+00:00",
+      "commit_binding": {
+        "validated_commit_at_copy": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+        "compared_commit": "b8b398783c95178b73df86ac418d54c9f5c891ec",
+        "source": "project metadata",
+        "executed_files_match": true,
+        "mismatches": []
+      }
+    }
+  ]
+}

@@ -58,7 +58,7 @@ python3 -B lab.py solve 5/12 --cap 6 --terms 2
 
 发掘项目陶器专家在移交报告前读入陶片批次 CSV，选一处地层或一种陶质，取回可直接核对的实物记录与报表。
 
-版本 V3，研发状态 awaiting_independent_final_review。
+版本 V3，研发状态 已通过独立终审。
 
 ```sh
 python3 rim_account.py examples/west_mersea.csv --out output/site
@@ -70,7 +70,7 @@ python3 rim_account.py examples/west_mersea.csv --out output/site
 
 水文技术员从现场测流簿转录垂线，核算此次断面实测流量，并找出哪条垂线占最大流量以回查原表。
 
-版本 1.0.0，研发状态 awaiting_independent_review。
+版本 3.0.0，研发状态 已通过独立终审。
 
 ```sh
 sh evidence/reproduce.sh
@@ -82,7 +82,7 @@ sh evidence/reproduce.sh
 
 连续出版物馆员选择馆藏记录，核查某卷应显示的卷号、期号和年月，打印供馆际互借人员回答读者的卷期清单。
 
-版本 1.0.0，研发状态 awaiting_independent_review。
+版本 3.0.0，研发状态 已通过独立终审。
 
 ```sh
 python3 serial_runs.py examples/desk.xml
@@ -94,25 +94,25 @@ python3 serial_runs.py examples/desk.xml
 
 渔业数据员合并码头长度频数与较小的读龄表，为当期调查导出分层年龄组成，并定位需要补读的体长档。
 
-版本 V1，研发状态 awaiting_independent_review。
+版本 V3，研发状态 已通过独立终审。
 
 ```sh
 d=$(mktemp -d) && python3 catch_age.py examples/spot/lengths.csv examples/spot/ages.csv "$d/result" && cat "$d/result/ages.csv"
 ```
 
-[立项与参照](../../../catch-age-key--28a1--p08/BRIEF.json) · [演示或实验结果](../../../catch-age-key--28a1--p08/evidence/v1/spot/ages.csv) · [审查记录](../../../catch-age-key--28a1--p08/REVIEW.md)
+[立项与参照](../../../catch-age-key--28a1--p08/BRIEF.json) · [演示或实验结果](../../../catch-age-key--28a1--p08/evidence/v3/spot-audit/age_errors.csv) · [审查记录](../../../catch-age-key--28a1--p08/REVIEW.md)
 
 ### P10 · [地层倾斜还原簿 · Bedding Untilt](../../../bedding-untilt--28a1--p10/)
 
 古地磁实验室助理把现场层面记录与已经解释好的方向表按站号配对，复核地层校正前后的差异并追踪异常站点。
 
-版本 V1，研发状态 awaiting_independent_review。
+版本 V3，研发状态 已通过独立终审。
 
 ```sh
 python3 -B audit_examples.py
 ```
 
-[立项与参照](../../../bedding-untilt--28a1--p10/BRIEF.json) · [审查记录](../../../bedding-untilt--28a1--p10/REVIEW.md)
+[立项与参照](../../../bedding-untilt--28a1--p10/BRIEF.json) · [演示或实验结果](../../../bedding-untilt--28a1--p10/demo/pmagpy/samples.csv) · [审查记录](../../../bedding-untilt--28a1--p10/REVIEW.md)
 
 ### P11 · [击剑小组赛签表复核 · Poule Proof](../../../poule-proof--28a1--p11/)
 
@@ -160,7 +160,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 添一条反驳或撤一条反驳，查一个论点在所有、部分或零个外延出现；要求程序出示正反例，分辨无稳定外延与空集合恰为某个外延。
 
-版本 V1，研发状态 awaiting_independent_review。
+版本 V3，研发状态 已通过独立终审。
 
 ```sh
 python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨天质疑
@@ -172,25 +172,25 @@ python3 -B defence.py samples/hearing.json --query 应开放 --add 有顶棚 雨
 
 给一条真实或自画简单字形的点轮廓去掉标记；检查哪一个点首先偏离目标，再求最多还能删多少点。
 
-版本 V1，研发状态 awaiting_independent_review。
+版本 V3，研发状态 已通过独立终审。
 
 ```sh
 python3 -B contour.py examples/aperture.json
 ```
 
-[立项与参照](../../../contour-delta--28a1--p14/BRIEF.json) · [审查记录](../../../contour-delta--28a1--p14/REVIEW.md)
+[立项与参照](../../../contour-delta--28a1--p14/BRIEF.json) · [演示或实验结果](../../../contour-delta--28a1--p14/demo/aperture.svg) · [审查记录](../../../contour-delta--28a1--p14/REVIEW.md)
 
 ### P16 · [一剪值半步 · 红蓝 Hackenbush 的接地局值](../../../ground-cut--28a1--p16/)
 
 调换同一枝上红蓝两段的顺序，或给悬枝加一条地面支撑；剪边后看掉落结果，并检验为何红蓝边数相同仍能相差整整一步。
 
-版本 V1，研发状态 in_review。
+版本 V3，研发状态 已通过独立终审。
 
 ```sh
 python -B cut.py examples/crowned.json
 ```
 
-[立项与参照](../../../ground-cut--28a1--p16/BRIEF.json) · [演示或实验结果](../../../ground-cut--28a1--p16/demo/replay.txt)
+[立项与参照](../../../ground-cut--28a1--p16/BRIEF.json) · [演示或实验结果](../../../ground-cut--28a1--p16/demo/choice.txt) · [审查记录](../../../ground-cut--28a1--p16/REVIEW.md)
 
 ## 创作工具
 
