@@ -63,6 +63,18 @@ def validate(cfg):
         raise ValueError("请填写样品名称 title")
 
 
+def calculate(cfg, out, obs):
+    result = {}
+    low,high = cfg["range"]
+    angles = [p[0] for p in obs]
+    for candidate in cfg["candidates"]:
+        lines = pattern(out/candidate["cif"], cfg["wavelength"], low, high,
+                        cfg["min_relative"], cfg["offset"])
+        assignments, edges = match(angles, [p.angle for p in lines], cfg["tolerance"])
+        result[candidate["name"]] = (lines, assignments, edges)
+    return result
+
+
 def run(session, output, overrides):
     cfg=json.loads(session.read_text(encoding="utf-8"))
     cfg.update({key:v for key,v in overrides.items() if v is not None})
@@ -81,13 +93,19 @@ def run(session, output, overrides):
         outside=[p for p in peaks if not low<=p[0]<=high]
         if not obs:
             raise ValueError("角域内没有实测峰")
-        result={}
-        for c in cfg["candidates"]:
-            lines=pattern(out/c["cif"],cfg["wavelength"],low,high,cfg["min_relative"],cfg["offset"])
-            assignments,edges=match([p[0] for p in obs],[p.angle for p in lines],cfg["tolerance"])
-            result[c["name"]]=(lines,assignments,edges)
+        result=calculate(cfg,out,obs)
         from report import write_results
         stats=write_results(out,cfg,obs,result,outside)
+        scenarios = []
+        for key,label in (("tolerance","容差对照"),("offset","零偏对照")):
+            option = "compare_"+key
+            if option in cfg:
+                other = dict(cfg, **{key:cfg[option]})
+                validate(other)
+                scenarios.append((other,calculate(other,out,obs),label))
+        if scenarios:
+            from sensitivity import export
+            export(out,obs,cfg,result,scenarios)
         # Claim a fresh target atomically. A competing export can never replace it.
         output.mkdir()
         try:
@@ -103,7 +121,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("session",type=Path,help="输入 JSON 或结果包中的 session.json")
     parser.add_argument("output",type=Path,help="新输出目录")
-    for key in ("wavelength","offset","tolerance","min-relative"):
+    for key in ("wavelength","offset","tolerance","min-relative","compare-tolerance","compare-offset"):
         parser.add_argument("--"+key,type=float)
     parser.add_argument("--range",nargs=2,type=float)
     args=parser.parse_args()
@@ -116,6 +134,8 @@ def main():
         print(f'{p["phase"]:<16} {p["matches"]}/{p["observed"]} matched · {p["missing_reflections"]} missing model lines · RMS {rms}')
     print(f'{stats["ambiguous"]} shared · {stats["unassigned"]} outside all candidates · {stats["outside"]} outside scan window')
     print(args.output/"overlay.png")
+    if (args.output/"sensitivity.md").is_file():
+        print(args.output/"sensitivity.md")
 
 
 if __name__=="__main__":

@@ -7,6 +7,8 @@ import textwrap
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
+from matplotlib import font_manager
+from matplotlib.ft2font import FT2Font
 from matplotlib.lines import Line2D
 
 COLORS = {"unique":"#276b63", "ambiguous":"#ad6111", "unassigned":"#aa3c53"}
@@ -57,14 +59,44 @@ def write_results(out, cfg, obs, result, outside):
     return stats
 
 
+def font_families(text):
+    """Select installed text faces with verified glyphs, preserving Latin metrics."""
+    default = "DejaVu Sans"
+    chosen = [default]
+    def coverage(path):
+        return set(FT2Font(path).get_charmap())
+    required = {ord(ch) for ch in text if not ch.isspace()}
+    missing = required - coverage(font_manager.findfont(default))
+    if not missing:
+        return chosen
+    preferred = ["Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC",
+                 "Source Han Sans SC", "Noto Sans CJK JP", "WenQuanYi Zen Hei"]
+    families = sorted({font.name for font in font_manager.fontManager.ttflist},
+                      key=lambda name: (preferred.index(name) if name in preferred else len(preferred), name))
+    for family in families:
+        if family == default:
+            continue
+        regular = font_manager.findfont(font_manager.FontProperties(family=[family]))
+        bold = font_manager.findfont(font_manager.FontProperties(family=[family], weight="bold"))
+        supported = coverage(regular) & coverage(bold)
+        if missing & supported:
+            chosen.append(family)
+            missing -= supported
+        if not missing:
+            return chosen
+    absent = "".join(chr(ch) for ch in sorted(missing)[:12])
+    raise ValueError(f"标题或相名缺少可显示 {absent} 的字体。请安装 Noto Sans CJK 或相应文字字体再导出。")
+
+
 def draw(path, cfg, obs, result, states, summary):
     """Separate normalized observation and model tracks on a shared 2θ ruler."""
+    fonts = font_families(cfg["title"] + "".join(result))
     count = len(result)
     fig, axes = plt.subplots(count+1,1,sharex=True,figsize=(10.5,3.3+1.05*count),
                              gridspec_kw={"height_ratios":[1.65]+[1]*count})
     fig.patch.set_facecolor("#faf9f4")
-    fig.subplots_adjust(left=.15,right=.965,top=1-1.30/(3.3+1.05*count),bottom=.91/(3.3+1.05*count),hspace=.32)
-    fig.text(.04, .95, textwrap.shorten(cfg["title"],68,placeholder="…"), fontsize=18, weight="bold",va="top",color="#202d36")
+    fig.subplots_adjust(left=.15,right=.965,top=1-1.30/(3.3+1.05*count),bottom=1.12/(3.3+1.05*count),hspace=.32)
+    fig.text(.04, .95, (cfg["title"][:65]+"…" if len(cfg["title"])>66 else cfg["title"]), fontfamily=fonts, fontsize=18, weight="bold",va="top",color="#202d36")
     fig.text(.04,.95-.42/(3.3+1.05*count),
              f'λ {cfg["wavelength"]:.6f} Å     |     ±{cfg["tolerance"]:g}° matching window     |     model floor {cfg["min_relative"]:g}%     |     offset {cfg["offset"]:+g}°',
              fontsize=9,color="#45545b",va="top")
@@ -84,7 +116,7 @@ def draw(path, cfg, obs, result, states, summary):
         oa.plot(angle,100*intensity/max_count,marker={"unique":"o","ambiguous":"D","unassigned":"x"}[state],
                 color=COLORS[state],ms=4)
     def side(ax, title, note):
-        ax.text(-.02,.53,textwrap.fill(title,16),transform=ax.transAxes,ha="right",va="bottom",fontsize=10,weight="bold")
+        ax.text(-.02,.53,textwrap.fill(title,16),transform=ax.transAxes,ha="right",va="bottom",fontfamily=fonts,fontsize=10,weight="bold")
         ax.text(-.02,.38,note,transform=ax.transAxes,ha="right",va="top",fontsize=8,color="#46515a")
     side(oa,"Observed",f"{len(obs)} picked")
     legends = [Line2D([],[],color=c,ls="",marker=m,ms=5,label=l)
@@ -98,5 +130,10 @@ def draw(path, cfg, obs, result, states, summary):
     axes[-1].set_xlim(cfg["range"])
     axes[-1].set_xlabel("2θ (degrees)  ·  each track normalized to its strongest line",fontsize=9)
     fig.text(.15,.035,"Model sticks: solid = assigned     dashed = missing",color="#46515a",fontsize=8)
+    flags = [f"#{i} {angle:.2f}° ({state})" for i,((angle,_),state) in enumerate(zip(obs,states),1)
+             if state != "unique"]
+    if flags:
+        fig.text(.15,.073,"Inspect: " + "   ·   ".join(flags[:3]) + ("   ·   see peaks.csv" if len(flags)>3 else ""),
+                 color="#46515a", fontsize=8)
     fig.savefig(path,dpi=150)
     plt.close(fig)

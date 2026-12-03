@@ -1,0 +1,9 @@
+阶段 V2 / 独立初审缺字复现与修正
+Linux Python 3.12.14 · Matplotlib Agg 3.10.8 · 系统 Noto Sans CJK
+输入：examples/calcite.json 的同一 CSV/CIF；标题「方解石实验记录」，依次「方解石」「石英」「白云石」。
+V1 复现：缺字警告 10 条，PNG SHA-256 362433edd5409b4597edc464ddbae1bcf0e390051ff168db92e984872de17c7d，与初审一致。
+V2 同输入：缺字警告 0 条。亲自打开 PNG，题名、三个轨名、图例、数值与编号可识别。
+新结果包 session.json 复开：缺字警告 0 条，匹配计数仍为 12/14、2/14、0/14。
+V2 导出与复开 PNG SHA-256 均为 87d787248d14934081afb670ac2de19d87ecf3388290be13baaec1d1661bd9c0。
+V3 随包混排输入：examples/review.json。题名「方解石实验记录 · Cu Kα」及相名「石英 α」。
+亲自打开 review-demo/overlay.png，核对上述混排与底部两个显式观测位置；verify_revision.py 将缺字警告提升为错误后再完整导出及复开。
