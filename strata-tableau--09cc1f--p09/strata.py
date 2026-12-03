@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import tempfile
 
+from prediction import predict, render_predictions
 from oracle import first_order
 from tableau import order_names, parse, render, replay, revise, snapshot
 
@@ -30,6 +31,15 @@ def save(path, data, source_path):
         Path(temporary).unlink(missing_ok=True)
 
 
+def unique_object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError(f"snapshot contains duplicate JSON key {key!r}")
+        value[key] = item
+    return value
+
+
 def cli(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -40,6 +50,11 @@ def cli(argv=None):
     check.add_argument("source", type=Path, metavar="JSON")
     oracle = commands.add_parser("oracle", help="independently enumerate strict total orders (up to 7 constraints)")
     oracle.add_argument("source", type=Path)
+    forecast = commands.add_parser("predict", help="find all possible strict winners of unlabelled inputs")
+    forecast.add_argument("source", metavar="TRAINING", type=Path)
+    forecast.add_argument("query", metavar="QUERY", type=Path)
+    forecast.add_argument("--check", action="store_true", help="verify by exhaustive ranking (up to 7 constraints)")
+    forecast.add_argument("--json", action="store_true", help="emit structured predictions and ordering witnesses")
     edit = commands.add_parser("revise", help="write a revised copy of one input's observations")
     edit.add_argument("source", type=Path)
     edit.add_argument("--input", required=True, metavar="INPUT")
@@ -49,6 +64,11 @@ def cli(argv=None):
     args = parser.parse_args(argv)
     try:
         data = args.source.read_bytes().decode("utf-8")
+        if args.command == "predict":
+            query = args.query.read_bytes().decode("utf-8")
+            forecast = predict(parse(data), parse(query, labelled=False), args.check)
+            print(json.dumps(forecast, ensure_ascii=False, indent=2) if args.json else render_predictions(forecast))
+            return int(forecast["status"] == "training-conflict")
         if args.command == "revise":
             updated = revise(data, args.input, args.winner, args.set)
             save(args.out, updated, args.source)
@@ -65,7 +85,7 @@ def cli(argv=None):
                   "RANKED · " + " > ".join(order_names(table, order)))
             return int(order is None)
         if args.command == "replay":
-            document = replay(json.loads(data))
+            document = replay(json.loads(data, object_pairs_hook=unique_object))
             print("Replay verified · source and analysis agree")
         else:
             document = snapshot(data)

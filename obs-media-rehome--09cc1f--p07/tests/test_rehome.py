@@ -35,7 +35,7 @@ class Migration(unittest.TestCase):
         return doc
 
     def run_cli(self, *args, expected=0, source=None, rules=None):
-        cmd = [sys.executable, str(ENTRY), str(source or self.source), "--root", str(self.root)]
+        cmd = [sys.executable, "-B", str(ENTRY), str(source or self.source), "--root", str(self.root)]
         if rules is not None:
             file = self.dir / "rules.json"
             file.write_text(json.dumps(rules), encoding="utf8")
@@ -135,3 +135,34 @@ class Migration(unittest.TestCase):
         first = self.run_cli("--output", self.output, rules=mapping)
         self.assertEqual(first["entries"][0]["new"], str(destination))
         self.assertEqual(self.run_cli(source=self.output, rules=mapping)["changed"], 0)
+
+    def test_uuid_rules_guard_changed_source_and_duplicate_identity(self):
+        first = image("a", "/old/duplicate.png")
+        second = image("b", "/old/duplicate.png")
+        first["uuid"], second["uuid"] = "first", "second"
+        self.collection([second, first])
+        asset = self.asset("moved/renamed.png")
+        rule = {"uuid": "first", "field": "file", "old": "/old/duplicate.png", "new": str(asset)}
+        rules = {"bindings": [rule]}
+        result = self.run_cli(rules=rules, expected=3)
+        self.assertEqual(result["entries"][1]["binding_anchor"], "uuid")
+        self.assertEqual(result["entries"][1]["new"], str(asset))
+        first["settings"]["file"] = "/new/other.png"
+        self.collection([first, second])
+        self.assertIn("过期", self.run_cli(rules=rules, expected=2))
+        second["uuid"] = "first"
+        self.collection([first, second])
+        self.assertIn("不唯一", self.run_cli(rules=rules, expected=2))
+        rule["uuid"] = "deleted"
+        self.assertIn("过期", self.run_cli(rules=rules, expected=2))
+
+    def test_legacy_warning_and_duplicate_legacy_with_shared_value(self):
+        old = "/old/duplicate.png"
+        asset = self.asset("valid.png")
+        rule = {"pointer": "/sources/0/settings/file", "old": old, "new": str(asset)}
+        self.collection([image("one", old)])
+        self.assertIn("warnings", self.run_cli(rules={"bindings": [rule]}))
+        self.collection([image("two", old), image("one", old)])
+        msg = self.run_cli("--output", self.output, rules={"bindings": [rule]}, expected=2)
+        self.assertIn("UUID", msg)
+        self.assertFalse(self.output.exists())

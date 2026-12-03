@@ -8,7 +8,7 @@
   "directory": "obs-media-rehome--09cc1f--p07",
   "purpose": "迁移磁盘、重装系统或跨机交换 OBS 场景集合的直播制作者。",
   "user_action": "提供原导出、本地媒体根和旧新目录映射，核对候选与歧义，把确定的本地媒体写入可重新导入的场景副本。",
-  "core_mechanism": "按原生来源 ID 与 schema 找到 image_source.file 和 ffmpeg_source 的本地文件；解析 Windows/Unix 路径，优先验证显式目录映射；按完整路径后缀缩小候选，同名冲突保留给人工显式绑定，输出逐处可审计差异。",
+  "core_mechanism": "按原生源 UUID 和字段验证旧路径，将同名候选批量固化为可跨导出复用的规则，输出已验证的本地路径及逐源审计。",
   "inputs_outputs": "OBS 场景 JSON、目录映射、媒体树、可选人工绑定 → 修复副本、逐来源状态、尚缺或同名候选清单。",
   "technical_form": "Python 3.9+ 标准库 CLI",
   "keywords": [
@@ -21,10 +21,10 @@
     "ffmpeg_source",
     "image_source"
   ],
-  "status": "V1 待独立审核",
-  "version": "V1",
+  "status": "V3 作者端冻结，待独立复验",
+  "version": "V3",
   "run": "python3 -B demo.py",
-  "demo": "evidence/demo.json",
+  "demo": "evidence/uuid/obs/reopen.json",
   "stages": "STAGES.md",
   "evidence": {
     "V0": [
@@ -36,6 +36,17 @@
       "evidence/demo.json",
       "evidence/native-apply.json",
       "evidence/v1-tests.txt"
+    ],
+    "V2": [
+      "bindings.py",
+      "tests/uuid_replay.py",
+      "evidence/v2-v3-result.json"
+    ],
+    "V3": [
+      "review.py",
+      "evidence/uuid/frozen.json",
+      "evidence/uuid/obs/reopen.json",
+      "evidence/v3-tests.txt"
     ]
   },
   "demand_evidence": "brief.json"

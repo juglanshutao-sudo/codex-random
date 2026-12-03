@@ -9,6 +9,7 @@ import re
 import sys
 import tempfile
 
+from bindings import anchor, bind_positions
 from paths import Inventory, in_roots, mapped_target, old_path
 
 
@@ -53,9 +54,10 @@ def parse_config(config, inventory):
         if not isinstance(items, list):
             raise ValueError(f"{key} 必须是数组")
         for item in items:
-            fields = {"old", "new", "pointer"} if key == "bindings" else {"old", "new"}
-            if not isinstance(item, dict) or set(item) != fields:
-                raise ValueError(f"{key} 规则字段应为 {sorted(fields)}")
+            if not isinstance(item, dict) or not {"old", "new"} <= set(item):
+                raise ValueError(f"{key} 规则需要 old、new")
+            if key == "mappings" and set(item) != {"old", "new"}:
+                raise ValueError("目录映射字段应为 old、new")
             if not isinstance(item["old"], str) or not item["old"]:
                 raise ValueError("规则中的 old 必须为非空字符串")
             new = local_path(config.parent, item["new"])
@@ -71,12 +73,12 @@ def parse_config(config, inventory):
                     raise ValueError(f"映射目标目录不存在: {new}")
                 mappings.append((prefix, new))
             else:
-                pointer = item["pointer"]
-                if not isinstance(pointer, str) or pointer in bindings:
-                    raise ValueError(f"无效或重复的绑定位置: {pointer}")
+                identity = anchor(item)
+                if identity in bindings:
+                    raise ValueError(f"重复的绑定: {identity}")
                 if not inventory.verified(new):
                     raise ValueError(f"绑定没有指向可用的媒体文件: {new}")
-                bindings[pointer] = (item["old"], new)
+                bindings[identity] = (item["old"], new)
     return mappings, bindings
 
 
@@ -90,7 +92,8 @@ def select_path(value, record, inventory, mappings, binding):
         if binding is None:
             return
     if binding is not None:
-        expected, new = binding
+        expected, new, mode = binding
+        record["binding_anchor"] = mode
         if value == str(new):
             record["status"] = "existing"
             return
@@ -125,6 +128,7 @@ def migrate(collection, inventory, mappings, bindings):
     sources = collection.get("sources")
     if not isinstance(sources, list):
         raise ValueError("集合必须含原生的 sources 数组")
+    bindings = bind_positions(bindings, sources)
     unused = set(bindings)
     entries = []
     for index, source in enumerate(sources):
@@ -202,6 +206,8 @@ def main(argv=None):
             write_copy(args.output, raw)
         report = dict(mode="apply" if args.output else "preview", changed=changed,
                       unresolved=unresolved, counts=counts, entries=entries)
+        if any(entry.get("binding_anchor") == "pointer" for entry in entries):
+            report["warnings"] = ["旧指针规则依赖数组位置；重导出或换源后请用 UUID 固化选择。"]
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 3 if unresolved else 0
     except (ValueError, OSError) as error:

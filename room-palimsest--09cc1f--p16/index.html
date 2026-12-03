@@ -10,7 +10,7 @@
 <section class="listening" aria-label="试听工作面">
 <div class="plate">
 <div class="plot-heading"><div><span class="plate-label">时频印相 <i>/</i> SPECTROGRAM</span><h2 id="plot-title">第 0 代 · 原声</h2></div><div class="scale"><span></span><small>−76 → 0 dBFS</small></div></div>
-<div class="chartrow"><div class="freq" aria-hidden="true"><span data-hz="4000">4k</span><span data-hz="1000">1k</span><span data-hz="250">250</span><span data-hz="80">80</span></div><div class="field"><canvas id="spectrum" role="img" aria-label="横轴为时间、纵轴为频率的当前代声谱图"></canvas><div id="cursor" hidden></div></div></div>
+<div class="chartrow"><div class="freq" aria-hidden="true"><span data-hz="4000">4k</span><span data-hz="1000">1k</span><span data-hz="250">250</span><span data-hz="80">80</span></div><div class="field"><canvas id="spectrum" role="img" aria-label="横轴为时间、纵轴为频率的当前代声谱图"></canvas><div id="ending" hidden><span></span></div><div id="cursor" hidden></div></div></div>
 <div class="chartfoot"><span>Hz</span><div class="times" id="times"></div></div>
 </div>
 <div class="transport">
@@ -22,6 +22,11 @@
 <button type="button" data-gen="1" aria-pressed="false"><b>01</b><span>初次回录</span></button>
 <button type="button" data-gen="4" aria-pressed="false"><b>04</b><span>第四代</span></button>
 <button type="button" data-gen="8" aria-pressed="false"><b>08</b><span>第八代</span></button></div></fieldset>
+<div class="audition">
+<div class="cue-head"><label for="seek">试听位置</label><span>切代沿用此处</span></div>
+<input id="seek" type="range" min="0" max="0" value="0" step="0.01" disabled>
+<div class="ab-row"><button id="compare" type="button" disabled>对听原声与第 8 代</button><small id="ab-info">同一位置，各 0.80 秒</small></div>
+</div>
 </section>
 <aside aria-label="空间、音源与演出">
 <div class="sectiontitle"><h2>房间档案</h2><small>ROOM FILE</small></div>

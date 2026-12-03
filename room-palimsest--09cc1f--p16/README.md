@@ -7,9 +7,10 @@
 在本目录执行 `python3 -m http.server 8016 --bind 127.0.0.1`，打开 <http://127.0.0.1:8016>。作品使用原生浏览器 JavaScript、Canvas 和 Web Audio，运行期间完全本地计算。浏览器需要支持 ES 模块、Web Worker 和 Web Audio。
 
 1. 先播放原声，留意两记敲门声之后由圆转开的元音。
-2. 选择房间，再在 0、1、4、8 代之间切换。播放时切换将从新一代起点试听，每一代都经过中间所有代的回录。
-3. 选中想停下的代数，导出从原声到这一代的节目。四个可选代构成节目单，各段间留出 0.35 秒静默。声音与谱图来自同一份浮点样本。
-4. 也可导入不超过 8 秒的本地 PCM WAV。多声道求平均后重采为 16 kHz 单声道。可随时回到《门里》。
+2. 选择房间，再在 0、1、4、8 代之间切换。切代时保留当前播放位置，暂停状态也会保留。如果新一代已在该处结束，播放会停在该代末尾。虚线标明该代声音的结束时刻。
+3. 将「试听位置」拖到约 1.98 秒，选第八代，按「对听原声与第 8 代」。先听《门里》的同一个 /a/，再听它在房间里的共振，每段 0.80 秒，中间停 0.18 秒。对听结束会保留起点，可重复听或换代。选中原声时，默认对照第八代。
+4. 选中想停下的代数，导出从原声到这一代的节目。四个可选代构成节目单，各段间留出 0.35 秒静默。声音与谱图来自同一份浮点样本。
+5. 也可导入不超过 8 秒的本地 PCM WAV。多声道求平均后重采为 16 kHz 单声道。可随时回到《门里》。
 
 ## 设计与边界
 
@@ -35,10 +36,13 @@ three-door-chimes 展示同次敲击的并列空间差异。本项目每次固�
 - [试听原作《门里》](samples/door-original.wav)
 - [试听水泥楼梯间第八代](samples/stair-generation-8.wav)
 - [浏览器实际导出的四段演出](evidence/stair-programme.wav)
-- [原声桌面实拍](evidence/desktop-original.png) · [第八代桌面实拍](evidence/desktop-generation-8.png) · [窄屏木壁小室第四代](evidence/mobile-generation-4.png)
+- [同一元音的原声／第八代 A/B 试听](evidence/v3/same-vowel-ab.wav)
+- [原声桌面实拍](evidence/v3/desktop-original.png) · [第八代同位对听实拍](evidence/v3/desktop-same-position.png) · [窄屏木壁小室对听](evidence/v3/mobile-same-position.png)
 
-`node tests/v0.mjs` 复算单位冲激、双频和全部房间的能量分布。`node tests/media.mjs` 检查 WAV、生成两段试听。`python3 -B tests/browser.py` 启动临时本地 HTTP 入口，使用 Python Playwright 与 Chromium 操作页面并写入实拍和结果。可用 CHROMIUM 环境变量指定浏览器。应用本身无需 Python 第三方包或 Node。
+`node tests/v0.mjs` 复算单位冲激、双频和全部房间的能量分布。`node tests/media.mjs` 检查 WAV、生成两段试听。
+
+`python3 -B tests/race.py` 在正常与延迟文件读取、工作线程计算中切换房间和音源，复查最终落地的组合。`python3 -B tests/browser.py` 启动临时本地 HTTP 入口，使用 Python Playwright 与 Chromium 操作页面并写入实拍和结果。可用 CHROMIUM 环境变量指定浏览器。应用本身无需 Python 第三方包或 Node。
 
 三个房间分别使用 3–4 个早期反射与 3 个衰减共振频率。每代实行 FFT 零填充线性卷积，再保留最长为原声加 2 秒的尾音，截断时末端做 40 ms 半余弦淡出。以 0.115 RMS、0.88 峰值上限做近似电平匹配。谱图使用 1024 点 Hann 窗、65–7400 Hz 对数频轴，所有代使用相同的时间范围、颜色和 dBFS 标尺。选择某代时播放截止于该代音频尾端，共同时间范围中的其余空白供观察余音增长。
 
-两份量化后的试听和演出均为 16 kHz 单声道 PCM。实际声卡、真实房间、耳机与扬声器主观听辨尚未测量。详见 [阶段记录](STAGES.md) 和 [浏览器回读记录](evidence/browser.json)。
+两份量化后的试听和演出均为 16 kHz 单声道 PCM。实际声卡、真实房间、耳机与扬声器主观听辨尚未测量。详见 [阶段记录](STAGES.md) 和 [浏览器回读记录](evidence/v3/browser.json)。

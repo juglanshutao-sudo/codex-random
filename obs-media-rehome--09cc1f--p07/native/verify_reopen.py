@@ -21,7 +21,16 @@ def verify(port, password, collection, repaired, destination):
     destination.mkdir(parents=True, exist_ok=True)
     expected = {s["name"]: s["settings"] for s in json.loads(repaired.read_text())["sources"]}
     obs = OBS(port, password)
-    obs.call("SetCurrentSceneCollection", sceneCollectionName=collection)
+    for attempt in range(100):
+        try:
+            current = obs.call("GetSceneCollectionList")["currentSceneCollectionName"]
+            break
+        except RuntimeError as err:
+            if attempt == 99 or err.args[0][1].get("code") != 207:
+                raise
+            time.sleep(.1)
+    if current != collection:
+        obs.call("SetCurrentSceneCollection", sceneCollectionName=collection)
     for _ in range(50):
         if obs.call("GetSceneCollectionList")["currentSceneCollectionName"] == collection:
             break
@@ -32,6 +41,8 @@ def verify(port, password, collection, repaired, destination):
               "repaired_collection_sha256": hashlib.sha256(repaired.read_bytes()).hexdigest(),
               "sources": []}
     assert report["opened_collection"] == collection
+    input_ids = {s["inputName"]: s["inputUuid"] for s in obs.call("GetInputList")["inputs"]}
+    expected_ids = {s["name"]: s["uuid"] for s in json.loads(repaired.read_text())["sources"]}
     for name, kind, _, _ in SOURCES:
         field = "file" if kind == "image_source" else "local_file"
         actual = obs.call("GetInputSettings", inputName=name)
@@ -40,7 +51,8 @@ def verify(port, password, collection, repaired, destination):
         assert str(path) == expected[name][field] and path.is_file(), path
         extracted = obs.capture(name)
         screenshot = pixels(extracted)
-        entry = {"name": name, "kind": kind, "property": field, "path": str(path),
+        assert input_ids[name] == expected_ids[name]
+        entry = {"name": name, "uuid": input_ids[name], "kind": kind, "property": field, "path": str(path),
                  "frame_dimensions": list(screenshot.size)}
         if kind == "image_source":
             with Image.open(path) as card:

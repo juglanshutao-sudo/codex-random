@@ -36,3 +36,14 @@ python -B native/make_media.py /tmp/rehome-new-run/generated-media
 `samples/original.json` 是 OBS 自动保存的原件。`native/menu-export.json` 是同一场景在 OBS「场景集合 → 导出」所得的另一份原件。菜单导出按源名更改了 sources 排列。将两份文档的 sources 按 UUID 排序后，两个完整的 JSON 对象相等。依据某份文档的源索引录入人工绑定时，应以该份文档的预检报告为准。
 
 `native/import-dialog.png` 记录自动保存原件修复后的 GUI 导入，`native/reopen.json` 和三张 OBS 源截图记录实际打开后的图像与视频核验。证据中的绝对路径属于当次运行。
+
+## UUID 规则的冷启动复验
+
+`native/isolated_reopen.py` 在 Linux 的独立 Xvfb 中使用一次性 OBS 配置，从场景目录真正打开修复副本，并用 OBS WebSocket 取得源 UUID、渲染图像和媒体播放状态。需要 Xvfb、OBS 和上面两个检验用 Python 包。使用已安装到 PATH 的 Linux 程序，可执行以下命令。两个输出目录请用新的路径。
+
+```sh
+python3 -B tests/uuid_replay.py --save /tmp/obs-uuid-example
+python3 -B native/isolated_reopen.py /tmp/obs-uuid-example/fixed.json /tmp/obs-uuid-frames
+```
+
+实验中使用 Debian 解包程序，向上一条命令补充 `--obs /tmp/lab09-pkgs/root/usr/bin/obs --xvfb /tmp/lab09-pkgs/root/usr/bin/Xvfb --install-prefix /tmp/lab09-pkgs/root/usr`。实际冻结输出为 [reopen.json](../evidence/uuid/obs/reopen.json)，同目录保存了当时的两张图卡和视频帧。

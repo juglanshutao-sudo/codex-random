@@ -12,7 +12,7 @@ PROJECT = Path(__file__).resolve().parent
 
 
 def run(scene, media, *args, code=0):
-    ret = subprocess.run([sys.executable, str(PROJECT / "rehome.py"), str(scene),
+    ret = subprocess.run([sys.executable, "-B", str(PROJECT / "rehome.py"), str(scene),
                           "--root", str(media), *map(str, args)], text=True, capture_output=True)
     if ret.returncode != code:
         raise RuntimeError(ret.stderr or ret.stdout)

@@ -1,0 +1,110 @@
+{
+  "status": "predicted",
+  "constraints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "inputs": {
+    "/choice/": [
+      {
+        "candidate": "[x]",
+        "line": 2,
+        "possible": true,
+        "witness_order": [
+          "A",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "candidate": "[y]",
+        "line": 3,
+        "possible": true,
+        "witness_order": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "candidate": "[z]",
+        "line": 4,
+        "possible": false,
+        "blocking_core": [
+          {
+            "source": "query",
+            "input": "/choice/",
+            "winner_line": 4,
+            "rival_line": 3,
+            "signs": "LLL"
+          }
+        ]
+      }
+    ],
+    "/tie/": [
+      {
+        "candidate": "[t]",
+        "line": 5,
+        "possible": false,
+        "blocking_core": [
+          {
+            "source": "query",
+            "input": "/tie/",
+            "winner_line": 5,
+            "rival_line": 6,
+            "signs": "==="
+          }
+        ]
+      },
+      {
+        "candidate": "[th]",
+        "line": 6,
+        "possible": false,
+        "blocking_core": [
+          {
+            "source": "query",
+            "input": "/tie/",
+            "winner_line": 6,
+            "rival_line": 5,
+            "signs": "==="
+          }
+        ]
+      }
+    ],
+    "/only/": [
+      {
+        "candidate": "[u]",
+        "line": 7,
+        "possible": true,
+        "witness_order": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  "oracle": {
+    "admissible_orders": 4,
+    "unique_winner_orders": {
+      "/choice/": {
+        "[x]": 1,
+        "[y]": 3,
+        "[z]": 0
+      },
+      "/tie/": {
+        "[t]": 0,
+        "[th]": 0
+      },
+      "/only/": {
+        "[u]": 4
+      }
+    },
+    "tied_orders": {
+      "/choice/": 0,
+      "/tie/": 4,
+      "/only/": 0
+    }
+  }
+}

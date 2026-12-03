@@ -22,11 +22,11 @@
     "three-door-chimes",
     "衰减积分"
   ],
-  "status": "V1 待独立审核",
-  "version": "V1",
+  "status": "V2、V3 已实现，待独立复验",
+  "version": "V3",
   "run": "python3 -m http.server 8016 --bind 127.0.0.1",
   "entry": "index.html",
-  "demo": "evidence/stair-programme.wav",
+  "demo": "evidence/v3/stair-programme.wav",
   "stages": "STAGES.md",
   "evidence": {
     "V0": [
@@ -43,6 +43,20 @@
       "evidence/desktop-generation-8.png",
       "evidence/mobile-generation-4.png",
       "evidence/v1-media.json"
+    ],
+    "V2": [
+      "tests/race.py",
+      "evidence/v2-before.json",
+      "evidence/v2-after.json"
+    ],
+    "V3": [
+      "tests/browser.py",
+      "evidence/v3/browser.json",
+      "evidence/v3/same-vowel-ab.wav",
+      "evidence/v3/stair-programme.wav",
+      "evidence/v3/desktop-original.png",
+      "evidence/v3/desktop-same-position.png",
+      "evidence/v3/mobile-same-position.png"
     ]
   },
   "demand_evidence": "brief.json"

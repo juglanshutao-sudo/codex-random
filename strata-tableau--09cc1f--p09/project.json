@@ -3,7 +3,7 @@
   "title": "音系排序证据簿",
   "category": "G",
   "user": "教音系学的教师与比较候选发音的研究生",
-  "action": "编辑每个输入的候选违反数，标出期待胜者，重新求解，并沿证据回到矛盾的原表行。",
+  "action": "编辑每个输入的候选违反数，标出期待胜者，重新求解，并沿证据回到矛盾的原表行。用未标记表预测每项可能的严格胜者，检查其排序见证。",
   "mechanism": "将严格胜者与每个竞争者比较成 W/L/等号向量；递归选取所有尚无 L 的约束成层并删除已被 W 解释的行。停滞时逐行删除求包含极小的矛盾子集。",
   "io": "TSV 候选表（输入、候选、胜者、各约束计数）→ 分层排序或带行号矛盾见证、可回放的 JSON 与文本表。",
   "delta": "登记 de2e237 的 1,249 个 P 文件中无主题命中。既有转导器着重状态映射；此项目反求可解释胜负的约束优先级。",
@@ -46,21 +46,24 @@
   "code_directory": "strata-tableau--09cc1f--p09",
   "owner": "/root/p09",
   "batch": "20261202-09cc1fc359",
-  "version": "V1",
-  "status": "ready_for_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_reverification",
   "form": "Python 3.10+ 标准库离线 CLI",
   "keywords": [
     "优选论",
     "音系学",
     "约束降级",
     "比较表",
-    "删除极小核"
+    "删除极小核",
+    "严格胜者预测"
   ],
   "entrypoint": "python -B strata.py solve examples/lesson.tsv",
   "reproduce": [
     "python -B check_mechanism.py",
-    "python -B -m unittest -v test_tableau",
-    "python -B demonstrate.py --out rerun"
+    "python -B demonstrate.py --out rerun",
+    "python -B -m unittest -v",
+    "python -B check_prediction.py",
+    "python -B strata.py predict examples/prediction-training.tsv examples/unseen.tsv --check"
   ],
   "versions": {
     "V0": {
@@ -88,6 +91,35 @@
         "evidence/session/performance.json",
         "STAGES.md"
       ]
+    },
+    "V2": {
+      "code": [
+        "strata.py",
+        "test_prediction.py"
+      ],
+      "evidence": [
+        "evidence/revision/v1-before.json",
+        "evidence/revision/v2-after.json"
+      ]
+    },
+    "V3": {
+      "code": [
+        "prediction.py",
+        "ranking.py",
+        "oracle.py",
+        "tableau.py",
+        "strata.py",
+        "check_prediction.py",
+        "test_prediction.py"
+      ],
+      "evidence": [
+        "evidence/revision/predictions.json",
+        "evidence/revision/predictions.txt",
+        "evidence/revision/prediction-oracle.json",
+        "evidence/revision/tests.txt",
+        "STAGES.md"
+      ]
     }
-  }
+  },
+  "review_scope": "V1 由 /root 独立评审，V2/V3 已自验冻结，待独立复验。"
 }

@@ -11,12 +11,18 @@
   "mechanism": "稳定索引与分带整数置换，最小公倍数时间环与预算内片段导出",
   "inputs_outputs": "索引像素、RGB、色带参数 → 工程 JSON、RGBA PNG 精灵表与逐帧清单",
   "form": "离线浏览器 Canvas 创作工具",
-  "keywords": ["色彩循环", "索引像素", "palette cycling", "sprite sheet"],
+  "keywords": [
+    "色彩循环",
+    "索引像素",
+    "palette cycling",
+    "sprite sheet"
+  ],
   "directory": "cycle-plates--09cc1f--p12",
   "run": "python -m http.server 8000 --bind 127.0.0.1",
-  "verify": "node tests/spike.cjs && python -B tests/browser.py",
+  "verify": "node tests/spike.cjs && python -B tests/browser.py && python -B tests/touch.py",
   "demo": "evidence/desktop.png",
-  "version": "V1",
-  "status": "待独立评审",
-  "release_ready": false
+  "version": "V3",
+  "status": "V2 修复与 V3 创作改进已冻结，待独立复验",
+  "release_ready": false,
+  "review_baseline": "8c6d611e18245410008b992cd0ca9735447b0ff5"
 }

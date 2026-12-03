@@ -86,3 +86,19 @@ export function spectrogram(x,horizon){
   }
   return {w,h,values};
 }
+
+// A and B use the same absolute sample interval, including silence past the source end.
+export const PASSAGE_SECONDS=.8, PASSAGE_GAP=.18;
+export function pairedPassage(dry,wet,seconds){
+  const start=Math.max(0,Math.round(seconds*RATE));
+  const count=Math.round(PASSAGE_SECONDS*RATE),gap=Math.round(PASSAGE_GAP*RATE),fade=Math.round(.006*RATE);
+  const pair=new Float32Array(2*count+gap);
+  function copy(input,offset){
+    for(let i=0;i<count&&start+i<input.length;i++){
+      const gain=Math.min(1,i/fade,(count-1-i)/fade);
+      pair[offset+i]=input[start+i]*gain;
+    }
+  }
+  copy(dry,0);copy(wet,count+gap);
+  return pair;
+}

@@ -25,7 +25,7 @@ def field(page, id, val):
     page.locator("#"+id).fill(str(val))
 def confirm(page):
     page.locator("#confirm").click()
-    assert not page.locator("dialog").is_visible(), page.locator("#error").inner_text()
+    assert not page.locator("#dialog").is_visible(), page.locator("#error").inner_text()
 def add_band(page,start,end,hold,direction,phase):
     page.locator("#addBand").click()
     for id,value in [("bs",start),("be",end),("bh",hold),("bp",phase)]: field(page,id,value)

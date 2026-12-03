@@ -17,17 +17,24 @@ class Comparison:
     winner: Candidate
     rival: Candidate
     signs: str
+    source: str
+
+
+def rival_rows(group, winner, candidates, source):
+    rows = []
+    for rival in candidates:
+        if rival != winner:
+            signs = "".join("W" if w < r else "L" if w > r else "="
+                            for w, r in zip(winner.counts, rival.counts))
+            rows.append(Comparison(group, winner, rival, signs, source))
+    return rows
 
 
 def compare(groups):
     comparisons = []
     for group, candidates in groups.items():
         winner = next(candidate for candidate in candidates if candidate.winner)
-        for rival in candidates:
-            if rival != winner:
-                signs = "".join("W" if w < r else "L" if w > r else "="
-                                for w, r in zip(winner.counts, rival.counts))
-                comparisons.append(Comparison(group, winner, rival, signs))
+        comparisons.extend(rival_rows(group, winner, candidates, "training"))
     return comparisons
 
 
@@ -50,7 +57,7 @@ def demote(width, rows):
     return stages, pending
 
 
-def contradiction(width, pending):
+def minimal_core(width, pending):
     core = list(pending)
     index = 0
     while index < len(core):
@@ -59,6 +66,11 @@ def contradiction(width, pending):
             core = trial
         else:
             index += 1
+    return core
+
+
+def contradiction(width, pending):
+    core = minimal_core(width, pending)
     repairs = []
     for index in range(len(core)):
         stages, stuck = demote(width, core[:index] + core[index + 1:])

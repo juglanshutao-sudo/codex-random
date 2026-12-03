@@ -3,3 +3,15 @@
 @media(max-width:760px){main{padding:16px 18px}.intro{gap:20px;align-items:flex-start;flex-direction:column;padding:20px 0;gap:8px}.intro h1{font-size:46px}.lede{font-size:13px;margin:0}.lede br{display:none}.desk{grid-template-columns:minmax(0,1fr);gap:27px}.plate{padding:16px 13px 12px}.plot-heading{margin-bottom:14px}.scale span{width:56px}.field{height:195px}.stops button{gap:2px;flex-direction:column;min-height:60px}.transport{gap:10px;padding:10px}.transport-state{font-size:10px}.primary{padding:6px 12px}.mast-en{font-size:8px}.chartrow,.chartfoot{grid-template-columns:25px minmax(0,1fr)}.freq span{right:5px}fieldset{margin-top:18px}aside{border-left:0;border-top:1px solid var(--rule);padding:15px 0 0}.roomsketch canvas{height:110px}.source-ops>*,select,#download{min-height:42px}footer{margin-top:22px}}
 @media(max-width:360px){.transport-state{display:none}.mast-en{letter-spacing:0}.scale small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#ending{position:absolute;top:0;bottom:0;border-left:1px dashed #bdc8b3;pointer-events:none}
+#ending span{position:absolute;top:2px;right:4px;white-space:nowrap;background:#263234;color:#e1decc;padding:1px 3px;font:10px var(--mono)}
+.audition{margin:13px 0 0;border-top:1px solid var(--rule);padding:11px 0 0;display:grid;grid-template-columns:max-content minmax(100px,1fr);align-items:center;gap:6px 12px}
+.cue-head{display:flex;flex-direction:column;gap:1px}.cue-head label{font-weight:600;font-size:13px}.cue-head span,.ab-row small{font-size:11px;color:var(--muted)}
+#seek{display:block;margin:0;width:100%;accent-color:var(--rust);cursor:pointer;min-height:32px}#seek:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.ab-row{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#compare{background:transparent;border:1px solid #939a89;padding:6px 13px;font-size:12px;min-height:35px}
+#compare:hover{background:#dddece}#compare[aria-pressed=true]{color:var(--paper);background:var(--rust)}
+@media(max-width:760px){#compare{min-height:42px}.audition{margin-top:13px}.ab-row{gap:8px}}
+
+#ending[data-near-start=true] span{right:auto;left:4px}
+@media(max-width:360px){.transport{flex-wrap:wrap}.transport-state{display:block}}

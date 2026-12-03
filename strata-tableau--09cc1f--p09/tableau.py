@@ -29,12 +29,16 @@ def count(value, where):
         raise ValueError(f"{where}: violation count exceeds this Python's integer limit") from None
 
 
-def parse(source):
+def parse(source, *, labelled=True):
     lines = re.split(r"\r\n?|\n", source.removeprefix("\ufeff"))
     header = lines[0].split("\t")
-    if header[:3] != ["input", "candidate", "winner"] or len(header) < 4:
-        raise ValueError("line 1: use tab-separated input, candidate, winner, then one or more constraints")
-    names = [label(name, 1) for name in header[3:]]
+    prefix = ["input", "candidate", "winner"] if labelled else ["input", "candidate"]
+    offset = len(prefix)
+    if header[:offset] != prefix or len(header) <= offset:
+        raise ValueError(f"line 1: use tab-separated {', '.join(prefix)}, then one or more constraints")
+    names = [label(name, 1) for name in header[offset:]]
+    if not labelled and "winner" in names:
+        raise ValueError("line 1: remove the winner column from the unlabelled query")
     if len(set(header)) != len(header):
         raise ValueError("line 1: duplicate column name")
     groups = {}
@@ -49,14 +53,14 @@ def parse(source):
         if (group, name) in seen:
             raise ValueError(f"line {line}: duplicate candidate {name!r} in {group!r}")
         seen.add((group, name))
-        if cells[2] not in ("1", "0"):
+        if labelled and cells[2] not in ("1", "0"):
             raise ValueError(f"line {line}: winner must be 1 or 0")
-        counts = tuple(count(value, f"line {line}, {key}") for value, key in zip(cells[3:], names))
-        groups.setdefault(group, []).append(Candidate(line, name, counts, cells[2] == "1"))
+        counts = tuple(count(value, f"line {line}, {key}") for value, key in zip(cells[offset:], names))
+        groups.setdefault(group, []).append(Candidate(line, name, counts, labelled and cells[2] == "1"))
     if not groups:
         raise ValueError("no candidates after the header")
     for group, candidates in groups.items():
-        if sum(c.winner for c in candidates) != 1:
+        if labelled and sum(c.winner for c in candidates) != 1:
             raise ValueError(f"line {candidates[0].line}: input {group!r} needs exactly one winner (1)")
     return Table(names, groups)
 
