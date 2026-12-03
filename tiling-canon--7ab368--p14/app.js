@@ -118,6 +118,21 @@ function makeGrid(){
   $('coverage').textContent='总谱 '+written+' ｜ 可听 '+sounding.filter(x=>x>0).length+' / '+state.n+' 格';
   inspect(picked);
 }
+let suggested=null;
+function clearRepair(){
+  suggested=null;
+  $('repairResult').textContent='';
+  $('applyRepair').hidden=true;
+}
+$('locked').onchange=clearRepair;
+$('findRepair').onclick=()=>{
+  suggested=C.repair(state,solutionSet.solutions,Number($('locked').value));
+  $('applyRepair').hidden=!suggested||!suggested.moved.length;
+  $('repairResult').textContent=!suggested?'在相同声部数与固定入场下找不到精确解。':
+    !suggested.moved.length?'当前总谱已完整覆盖，可以保留全部声部。':
+    '最少移动 '+suggested.moved.length+' 个声部。'+suggested.moved.map(v=>'声部 '+(v+1)+'：+'+state.phases[v]+' → +'+suggested.phases[v]).join('，');
+};
+$('applyRepair').onclick=()=>{if(suggested){change({phases:suggested.phases});notify('已采用修复，其余声部与静音设置保留。');}};
 function paint(){
   const {n,motif,phases}=state,k=C.kits[state.kit],sol=solutionSet,groups=Object.values(sol.groups);
   $('scoreTitle').textContent=state.title;$('title').value=state.title;$('piece').value=state.kit;
@@ -131,7 +146,11 @@ function paint(){
     if(key===phases.join(','))selected=key;
   }));select.value=selected;select.disabled=!sol.solutions.length;
   $('note').textContent=JSON.stringify(phases)===JSON.stringify(k.phases)&&JSON.stringify(motif)===JSON.stringify(k.motif)&&n===k.n?k.note:'演出时各声部从格 0 同时读谱，各自只敲本行的图形。';
-  makeGrid();drawCover();
+  const locked=$('locked'),prior=locked.value;
+  locked.replaceChildren();option(locked,-1,'无');
+  phases.forEach((b,v)=>option(locked,v,'声部 '+(v+1)+' · +'+b));
+  if(prior && Number(prior)<phases.length)locked.value=prior;
+  clearRepair();makeGrid();drawCover();
 }
 $('motifForm').onsubmit=e=>{
   e.preventDefault();

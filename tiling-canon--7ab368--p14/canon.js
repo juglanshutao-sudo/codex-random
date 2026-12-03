@@ -72,6 +72,31 @@
     if(n%a.length===0) visit(masks[0],[0]);
     return {solutions,groups,period,branches};
   }
+  // Keep each voice on its own phase if that phase belongs to the target.
+  // This realizes the lower bound given by the size of the set difference.
+  function repair(s,solutions,locked=-1) {
+    if(!Number.isInteger(locked)||locked < -1||locked>=s.phases.length)throw Error('要固定的声部无效。');
+    let best=null;
+    const visited=new Set();
+    for(const row of solutions){
+      if(row.length!==s.phases.length)continue;
+      for(let rotation=0;rotation<s.n;rotation++){
+        const target=sorted(row.map(phase=>(phase+rotation)%s.n)),key=target.join(',');
+        if(visited.has(key))continue;
+        visited.add(key);
+        const targetSet=new Set(target);
+        if(locked!==-1&&!targetSet.has(s.phases[locked]))continue;
+        const moved=s.phases.map((phase,voice)=>targetSet.has(phase)?-1:voice).filter(v=>v>=0);
+        if(best && moved.length>=best.moved.length)continue;
+        const open=target.filter(phase=>!s.phases.includes(phase));
+        const phases=s.phases.slice();
+        moved.forEach((voice,i)=>{phases[voice]=open[i];});
+        best={phases,moved};
+        if(!moved.length)return best;
+      }
+    }
+    return best;
+  }
   function instrument(s,v){ return (kits[s.kit].offset+v)%drums.length; }
   function events(s, sampleRate=24000) {
     const step = sampleRate*30/s.bpm, data = [];
@@ -146,7 +171,7 @@
     return {format:'interlock-cover/1',title:s.title,n:s.n,motif:s.motif,phases:s.phases,
       exact:beats.every(x=>x.length===1),beats:beats.map((sources,beat)=>({beat,sources}))};
   }
-  const api = {colors,kits,drums,symbols,mod,project,preset,sourceMap,orbitKey,solve,instrument,events,synth,wav,score,certificate};
+  const api = {colors,kits,drums,symbols,mod,project,preset,sourceMap,orbitKey,solve,repair,instrument,events,synth,wav,score,certificate};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Canon=api;
 })(globalThis);

@@ -49,6 +49,13 @@ def main(capture):
         with wave.open(str(files['audio'])) as sound:
             assert (sound.getframerate(),sound.getnchannels(),sound.getnframes())==(24000,2,round(24000*30/152*12*2))
         assert '我的移位' in files['print'].read_text()
+        tab.locator('#locked').select_option('0')
+        tab.locator('#findRepair').click()
+        assert '最少移动 1 个声部' in tab.locator('#repairResult').inner_text()
+        if capture: tab.screenshot(path=capture/'desktop-repair.png',full_page=True)
+        tab.locator('#applyRepair').click()
+        assert tab.get_by_label('声部 2 入场').input_value()=='3'
+        assert tab.get_by_label('静音声部 1 低鼓').get_attribute('aria-pressed')=='true'
         tab.locator('#piece').select_option('1')
         assert '3 组入场' in tab.locator('#result').inner_text() and '2 类' in tab.locator('#result').inner_text()
         tab.locator('#motif').fill('0,1,4');tab.locator('#motifForm button').click()
@@ -64,6 +71,12 @@ def main(capture):
         if capture: mobile.screenshot(path=capture/'mobile.png')
         mobile.locator('.gridscroll').evaluate('(e)=>e.scrollLeft=e.scrollWidth')
         mobile.locator('.beat').last.click();assert '格 11' in mobile.locator('#readout').inner_text()
+        mobile.get_by_label('声部 2 入场').select_option('4')
+        mobile.locator('#findRepair').click()
+        assert '最少移动 1 个声部' in mobile.locator('#repairResult').inner_text()
+        if capture: mobile.screenshot(path=capture/'mobile-repair.png',full_page=True)
+        mobile.locator('#applyRepair').click()
+        assert '12 / 12' in mobile.locator('#coverage').inner_text()
         assert not errors,errors
         print(json.dumps({'chromium':browser.version,'flows':['play','pause','restart','mute','shift with collision','tempo','loop count','WAV/SVG/project/certificate download','multi-class','no solution','import','reload','invalid import atomicity','mobile last beat'],'widths':[1280,390],'pageErrors':errors},ensure_ascii=False))
         browser.close()

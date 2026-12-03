@@ -48,3 +48,24 @@ for(let j=0;j<3;j++){
   console.log(JSON.stringify({piece:j,frames:ev.frames,seconds:ev.frames/24000,stemError:maxDiff,rms:Math.sqrt(energy/ev.frames),wavSha256:crypto.createHash('sha256').update(buf).digest('hex')}));
 }
 console.log('OK');
+
+let checked=0;
+for(let n=2;n<=8;n+=2){
+  const motif=[0,1], solutions=C.solve(n,motif).solutions, exact=oracle(n,motif);
+  const allTargets=exact.flatMap(row=>Array.from({length:n},(_,i)=>row.map(x=>(x+i)%n)));
+  for(const input of combinations(0,n,n/2))for(let lock=-1;lock<input.length;lock++){
+    const proj={...C.preset(0),n,motif,phases:input}, candidates=allTargets.filter(xs=>lock<0||xs.includes(input[lock]));
+    const next=C.repair(proj,solutions,lock);
+    if(!candidates.length){assert.equal(next,null);continue;}
+    const minimum=Math.min(...candidates.map(xs=>input.filter(x=>!xs.includes(x)).length));
+    assert.equal(next.moved.length,minimum);
+    assert(C.certificate({...proj,phases:next.phases}).exact);
+    if(lock>=0)assert.equal(next.phases[lock],input[lock]);
+    checked++;
+  }
+}
+const shifted={...C.preset(0),phases:[1,4,7,11]};
+const fix=C.repair(shifted,C.solve(12,shifted.motif).solutions,0);
+assert.deepEqual(fix,{phases:[1,4,7,10],moved:[3]});
+assert.equal(C.repair({...shifted,motif:[0,1,4]},[],0),null);
+console.log(JSON.stringify({repairOracleCases:checked,unanchoredBest:fix}));
