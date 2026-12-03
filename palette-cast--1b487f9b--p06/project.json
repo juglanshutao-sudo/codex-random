@@ -12,10 +12,11 @@
     "槽位反查",
     "图层"
   ],
-  "status": "待独立终验",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python palette_cast.py samples/soundings.ttf",
   "demo": "evidence/v3-record.txt",
-  "review": "reviews/",
-  "gallery_preview": "evidence/foreground-proof.png"
+  "review": "reviews/README.md",
+  "gallery_preview": "evidence/foreground-proof.png",
+  "validated_source_commit": "3e79f1e1d7ab0c2bde9e0b11beed3809ee5e77d1"
 }
