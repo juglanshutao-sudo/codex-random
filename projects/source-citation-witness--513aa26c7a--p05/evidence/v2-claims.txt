@@ -1,0 +1,10 @@
+;visit=typo | exit 1 | unverified | local verified | None invalid_snapshot_id
+;visit=swh:1:snp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 1 | unverified | local verified | None ignored_without_origin
+;origin=https://example.org/a%20b;visit=swh:1:snp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 0 | verified | local verified | unverified_declaration unverified_declaration
+;origin=https://example.org;visit=swh:1:cnt:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 1 | unverified | local verified | unverified_declaration invalid_snapshot_id
+;origin=typo;visit=swh:1:snp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 1 | unverified | local verified | invalid_uri invalid_origin_context
+;origin=https:// | exit 1 | unverified | local verified | invalid_uri None
+;origin=https://host/%ZZ | exit 1 | unverified | local verified | invalid_uri None
+;origin=https://bad host/a | exit 1 | unverified | local verified | invalid_uri None
+;origin=file:///tmp/paper | exit 0 | verified | local verified | unverified_declaration None
+;origin=urn:example:paper | exit 0 | verified | local verified | unverified_declaration None

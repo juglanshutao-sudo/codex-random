@@ -1,0 +1,9 @@
+{"handle":{
+  "body":{"handle":{
+    "body":{"add":[{"perform":["ask",{"int":1}]},{"perform":["tick",{"int":2}]}]},
+    "return":["v",{"add":[{"var":"v"},{"int":1}]}],
+    "ops":{"tick":["n","t",{"resume":["t",{"var":"n"}]}]}
+  }},
+  "return":["v",{"add":[{"var":"v"},{"int":100}]}],
+  "ops":{"ask":["a","outer",{"resume":["outer",{"int":4}]}]}
+}}

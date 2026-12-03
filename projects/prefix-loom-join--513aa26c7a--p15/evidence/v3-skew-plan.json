@@ -1,0 +1,38 @@
+{
+  "objective": "sum_of_proper_intermediate_rows",
+  "plan": [
+    "R",
+    "T",
+    "S"
+  ],
+  "intermediate_total": 32,
+  "intermediate_rows": [
+    32
+  ],
+  "subsets": [
+    {
+      "tables": [
+        "R",
+        "S"
+      ],
+      "rows": 1024,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "R",
+        "T"
+      ],
+      "rows": 32,
+      "method": "shared_key_frequencies"
+    },
+    {
+      "tables": [
+        "S",
+        "T"
+      ],
+      "rows": 32,
+      "method": "shared_key_frequencies"
+    }
+  ]
+}

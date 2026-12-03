@@ -1,0 +1,6 @@
+同引辨名室 · editor
+a  Wu et al. 2020 → Wu, Jane Meer, et al. 2020
+b  Wu et al. 2020 → Wu, Jan van Meer, et al. 2020
+#1 add-author  Wu et al. 2020 → Wu, Meer, et al. 2020 (a) | Wu, van Meer, et al. 2020 (b)  [author[1]]
+#2 given-initials  Wu, Meer, et al. 2020 | Wu, van Meer, et al. 2020 → Wu, J. Meer, et al. 2020 (a) | Wu, J. van Meer, et al. 2020 (b)  [author[1].given, author[1].family, author[1].literal, author[1].non-dropping-particle]
+#3 given-full  Wu, J. Meer, et al. 2020 | Wu, J. van Meer, et al. 2020 → Wu, Jan van Meer, et al. 2020 (b) | Wu, Jane Meer, et al. 2020 (a)  [author[1].given, author[1].family, author[1].literal, author[1].non-dropping-particle]

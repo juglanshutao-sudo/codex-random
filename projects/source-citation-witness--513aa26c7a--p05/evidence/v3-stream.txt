@@ -1,0 +1,9 @@
+random UTF-8/CR/LF vectors 300 seed 513; 4097 empty lines -> excerpt_limit
+file bytes 33816593 Git dir 8cd3cd82acb5138d37827f399e5573ea14f2a8ed Git cnt 847b5d8e3b93717d0a4518149e5dfe3c09754769
+V2 same input: unverified {'requested': [32770, 32771], 'excerpt': [], 'status': 'text_size_limit', 'limit_bytes': 16777216}
+V3 same input: verified {"requested": [32770, 32771], "excerpt": [{"number": 32770, "text": "实测\r"}, {"number": 32771, "text": "末行"}], "available": 32771, "status": "valid"}
+peak Python allocated bytes during one-file verification 535523
+32772 {'requested': [32772, 32772], 'excerpt': [], 'available': 32771, 'status': 'out_of_bounds'}
+1-1025 {'requested': [1, 1025], 'excerpt': [], 'available': 32771, 'status': 'excerpt_limit', 'selected_bytes': 1049600, 'limit_bytes': 1048576, 'limit_lines': 4096}
+suffix 00 after selected line -> binary_nul
+suffix e6 after selected line -> non_utf8

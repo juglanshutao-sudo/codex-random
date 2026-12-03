@@ -1,0 +1,38 @@
+{
+  "status": "solved",
+  "count": 1,
+  "count_exact": true,
+  "states": 6,
+  "remaining_after_locks": {
+    "A": 2,
+    "C": 1,
+    "E": 5,
+    "F": 2,
+    "G": 3,
+    "H": 4,
+    "I": 3,
+    "K": 1,
+    "N": 4,
+    "O": 5,
+    "P": 1,
+    "R": 5,
+    "S": 1,
+    "T": 6,
+    "U": 2,
+    "V": 1,
+    "W": 1
+  },
+  "locks": {
+    "B": "WEIGHTS"
+  },
+  "answers": [
+    "COUNTER",
+    "WEIGHTS",
+    "WEATHER",
+    "PROOFING",
+    "AFTERTHOUGHTS",
+    "OVERTHINKING"
+  ],
+  "reason": "complete enumeration in supplied bank",
+  "revision": "ae5ae2f52d2a6bc0f83aa3b7fbc01ef9a7c4c51ab595b1542620cca1642f7cf7"
+}

@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P10",
+  "slot": "P10",
+  "title": "十二音双签",
+  "category": "D",
+  "owner": "/root/p10",
+  "purpose": "让作曲学生把音列及互补配置写成两段可听、可修改的十二音二重奏。",
+  "main_user_action": "录入自创的十二音序列，为乐段指定上声部形态、两条节奏及音域；列出可配下声部，锁一个版本试听，再改节奏导出。",
+  "core_mechanism": "枚举 P/I/R/RI 的移调形态；配对要求前六与前六、后六与后六都覆盖十二个音级，并保持各声部音序。按每个乐句边界同步、声部音域和相邻音跳距选八度；两声部从同一事件表并行写入 MIDI。",
+  "inputs_outputs": "音列、乐段配置及节奏 → 可回读乐稿、互补证书、两通道 MIDI 与可试听 WAV。",
+  "keywords": [
+    "十二音",
+    "六音互补",
+    "MIDI"
+  ],
+  "project_path": "projects/aggregate-duet--513aa26c7a--p10",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": false,
+  "run": "python3 -B duet.py pairs examples/bridge.json 1",
+  "demo": "examples/performance/duet.wav",
+  "review": "reviews/",
+  "checks": [
+    [
+      "verify.py"
+    ],
+    [
+      "evidence/v2/extreme.py"
+    ],
+    [
+      "evidence/v3/test_ab.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P10.json"
+}

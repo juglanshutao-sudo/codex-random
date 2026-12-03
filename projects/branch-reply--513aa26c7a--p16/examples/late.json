@@ -1,0 +1,4 @@
+{
+  "states": ["start", "both", "done"], "initial": "start",
+  "transitions": [["start", "a", "both"], ["both", "b", "done"], ["both", "c", "done"]]
+}

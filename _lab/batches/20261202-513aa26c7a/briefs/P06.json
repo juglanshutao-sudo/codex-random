@@ -1,0 +1,49 @@
+{
+  "name": "源卷抽条簿",
+  "slug": "source-reel-pulls",
+  "purpose": "为剪辑助理将线上套底前的 CMX3600 事件变成按源卷排列的素材拉片清单。",
+  "action": "导入视频直切单和卷库存，设前后余量，核对拉片段、回剪覆盖和源卷边缘不足。",
+  "mechanism": "将 EDL 的每个源卷半开源区间按余帧扩张并裁至实际卷边界，按卷并集生成最省帧数的拉片段；为每条剪辑反建相对于拉片段起点的帧位。",
+  "io": "CMX3600 直切 EDL、源卷起止 CSV、帧率与余量 → 带帧时码的 pull CSV、回剪映射、超边界诊断和源量统计。",
+  "diff": "cut-audit--c345--p05 算记录线上缺口/重叠，reel-reconnect 把离线镜头推测匹配到文件；本案已知卷号，以源时间轴求并集再导出可复算的回剪位。",
+  "hard": [
+    "掉帧时码每逢十分钟的例外、24/25/30 NDF 与 29.97 DF 的合法帧号；内部统一整数帧。",
+    "来自远处时间线的重用镜头可部分重叠；被卷边界截掉的余量与未覆盖内容要分别追溯原事件。"
+  ],
+  "uncertainty": "声明仅支持单视频轨直切、同速事件和一个明确帧率，无转码；转场、变速等必须逐行诊断，避免静默给出漏拉段。",
+  "verify": [
+    "两处重复/相交及同码不同卷，逐事件算回原始切点；用小卷逐帧枚举比较最小并集。",
+    "卷首尾缺余帧、未知卷、源内容越界、DF 第一分钟跳帧/第十分钟不跳、未支持转场，实跑检查退出码和清单。"
+  ],
+  "requirements": "Python 标准库，原创合法 EDL+库存即可；明确 00:00 跨午夜策略或给诊断。",
+  "value": "按卷去重后的总拉片量及逐事件回剪坐标，让素材提取与核对可以分工。",
+  "refs": [
+    {
+      "name": "Adobe Premiere Project Manager",
+      "url": "https://helpx.adobe.com/premiere/desktop/organize-media/transfer-files/copy-transcode-or-archive-project.html",
+      "capability": "用过镜头前后加帧并 consolidate"
+    },
+    {
+      "name": "OpenTimelineIO CMX3600 adapter",
+      "url": "https://github.com/OpenTimelineIO/otio-cmx3600-adapter",
+      "capability": "公开适配器与测试可作源时序参照"
+    },
+    {
+      "name": "Avid Media Composer Editing Guide",
+      "url": "https://resources.avid.com/SupportFiles/attach/Media_Composer/Media_Composer_v2025.x_Editing_Guide.pdf#page=940",
+      "capability": "List Tool 按 CMX 格式生成 EDL，选择 source tape/file 及 TC 输出"
+    }
+  ],
+  "demand": {
+    "url": "https://helpx.adobe.com/premiere/desktop/organize-media/transfer-files/copy-transcode-or-archive-project.html",
+    "evidence": "Project Manager 明确支持只保留选定片段、并在头尾指定额外素材帧。",
+    "improvement": "使只持有跨系统 EDL 及源卷库存的资料员也能计算相同性质的抽条需求和重叠节省量。"
+  },
+  "category": "实用软件",
+  "candidate_role": "primary",
+  "slot": "P06",
+  "project_path": "projects/source-reel-pulls--513aa26c7a--p06",
+  "owner": "/root/p06",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

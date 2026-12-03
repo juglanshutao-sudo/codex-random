@@ -1,0 +1,162 @@
+{
+  "options": {
+    "status": "solved",
+    "count": 2,
+    "count_exact": true,
+    "states": 8,
+    "remaining_after_locks": {
+      "A": 2,
+      "C": 1,
+      "E": 6,
+      "F": 2,
+      "G": 4,
+      "H": 5,
+      "I": 4,
+      "K": 1,
+      "N": 4,
+      "O": 5,
+      "P": 1,
+      "R": 5,
+      "S": 2,
+      "T": 7,
+      "U": 2,
+      "V": 1,
+      "W": 2
+    },
+    "locks": {},
+    "answers": [
+      "COUNTER",
+      "WEATHER",
+      "WEIGHTS",
+      "PROOFING",
+      "AFTERTHOUGHTS",
+      "OVERTHINKING"
+    ],
+    "reason": "complete enumeration in supplied bank",
+    "candidates": [
+      {
+        "rank": 1,
+        "answers": [
+          "COUNTER",
+          "WEATHER",
+          "WEIGHTS",
+          "PROOFING",
+          "AFTERTHOUGHTS",
+          "OVERTHINKING"
+        ],
+        "changes_from_first": {},
+        "selection": "1.9e78c61d833b82ea32ae17500f64cf57dbad6cf1f9d37e846371a40c552e3848"
+      },
+      {
+        "rank": 2,
+        "answers": [
+          "COUNTER",
+          "WEIGHTS",
+          "WEATHER",
+          "PROOFING",
+          "AFTERTHOUGHTS",
+          "OVERTHINKING"
+        ],
+        "changes_from_first": {
+          "B": {
+            "from": "WEATHER",
+            "to": "WEIGHTS",
+            "clue": "What a scale compares."
+          },
+          "C": {
+            "from": "WEIGHTS",
+            "to": "WEATHER",
+            "clue": "It changes with the wind."
+          }
+        },
+        "selection": "2.2c3b1ed89d194ec24e7d526a33a9d12c7edd51ba6357d486b97b81db9278110a"
+      }
+    ]
+  },
+  "reopened": [
+    {
+      "cells": 54,
+      "signature": "CWWPAO",
+      "revision": "9e78c61d833b82ea32ae17500f64cf57dbad6cf1f9d37e846371a40c552e3848"
+    },
+    {
+      "cells": 54,
+      "signature": "CWWPAO",
+      "revision": "2c3b1ed89d194ec24e7d526a33a9d12c7edd51ba6357d486b97b81db9278110a"
+    }
+  ],
+  "stale": "quote-weft: candidate no longer matches this draft; run solve --show again",
+  "low_budget": "budget",
+  "invalid_token": "usage: quote_weft.py make [-h] [--choose TOKEN] [--lock SLOT=WORD]\n                          [--unlock SLOT] [--budget BUDGET]\n                          draft directory\nquote_weft.py make: error: argument --choose: use a selection token from solve --show",
+  "permutation_oracle": {
+    "total": 720,
+    "shown": 12,
+    "states": 64,
+    "counts_at_each_budget": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      16,
+      18,
+      24,
+      30,
+      32,
+      33,
+      34,
+      36,
+      40,
+      42,
+      48,
+      60,
+      64,
+      66,
+      72,
+      90,
+      96,
+      120,
+      144,
+      150,
+      152,
+      153,
+      154,
+      156,
+      160,
+      162,
+      168,
+      180,
+      184,
+      186,
+      192,
+      210,
+      216,
+      240,
+      288,
+      300,
+      304,
+      306,
+      312,
+      330,
+      336,
+      360,
+      432,
+      450,
+      456,
+      480,
+      576,
+      600,
+      720
+    ]
+  }
+}

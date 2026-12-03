@@ -1,0 +1,37 @@
+100644 blob f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f	fan.c
+040000 tree 44f6620988cb5b7a27c939bae60546d53fb386e6	fan
+100755 blob ca916d098dabfe85979d791e4534bf1def02ef84	fan/run
+120000 blob 5b18f61cde46a1fe7a342f5664c5da4cc3607ed9	link
+exported dir a480a79990052718c2d03b73729a29b0da25718f git write-tree a480a79990052718c2d03b73729a29b0da25718f
+empty SWH dir 4b825dc642cb6eb9a060e54bf8d69288fbee4904
+empty child parent f4ec99e8174c01eab488469b4c2680500bbb18da
+published | match found match valid
+append | mismatch found mismatch valid
+chmod | mismatch found match valid
+move | mismatch missing unavailable unavailable
+line 12 | match found match out_of_bounds
+opaque bytes | mismatch found mismatch non_utf8
+NUL | mismatch found mismatch binary_nul
+via link | mismatch symlink_component unavailable unavailable
+syntax / unsupported profiles OK
+Git mixed-mode fixture | match found match valid
+link leaf | match found match valid
+Git mixed-mode oracle dir e8996a0fc7e20c20006681674c60a7be86ec26d7
+;visit=typo | exit 1 | unverified | local verified | None invalid_snapshot_id
+;visit=swh:1:snp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 1 | unverified | local verified | None ignored_without_origin
+;origin=https://example.org/a%20b;visit=swh:1:snp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 0 | verified | local verified | unverified_declaration unverified_declaration
+;origin=https://example.org;visit=swh:1:cnt:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 1 | unverified | local verified | unverified_declaration invalid_snapshot_id
+;origin=typo;visit=swh:1:snp:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | exit 1 | unverified | local verified | invalid_uri invalid_origin_context
+;origin=https:// | exit 1 | unverified | local verified | invalid_uri None
+;origin=https://host/%ZZ | exit 1 | unverified | local verified | invalid_uri None
+;origin=https://bad host/a | exit 1 | unverified | local verified | invalid_uri None
+;origin=file:///tmp/paper | exit 0 | verified | local verified | unverified_declaration None
+;origin=urn:example:paper | exit 0 | verified | local verified | unverified_declaration None
+random UTF-8/CR/LF vectors 300 seed 513; 4097 empty lines -> excerpt_limit
+file bytes 33816593 Git dir 8cd3cd82acb5138d37827f399e5573ea14f2a8ed Git cnt 847b5d8e3b93717d0a4518149e5dfe3c09754769
+V3 same input: verified {"requested": [32770, 32771], "excerpt": [{"number": 32770, "text": "实测\r"}, {"number": 32771, "text": "末行"}], "available": 32771, "status": "valid"}
+peak Python allocated bytes during one-file verification 535523
+32772 {'requested': [32772, 32772], 'excerpt': [], 'available': 32771, 'status': 'out_of_bounds'}
+1-1025 {'requested': [1, 1025], 'excerpt': [], 'available': 32771, 'status': 'excerpt_limit', 'selected_bytes': 1049600, 'limit_bytes': 1048576, 'limit_lines': 4096}
+suffix 00 after selected line -> binary_nul
+suffix e6 after selected line -> non_utf8

@@ -1,0 +1,24 @@
+vanished ambiguous similar_distances 36 {'first': 0.29814239699997197, 'second_at_same_age': 0.0, 'second_at_same_cohort': 0.0}
+kept age_locked lower_residual_distance 36 {'first': 0.29814239699997197, 'second_at_same_age': 0.29814239699997197, 'second_at_same_cohort': 0.29814239699997197}
+translated cohort_locked lower_residual_distance 36 {'first': 0.29814239699997197, 'second_at_same_age': 0.29814239699997197, 'second_at_same_cohort': 0.29814239699997197}
+7-pairs ambiguous insufficient_pairs 7 {'first': 0.6761234037828133, 'second_at_same_age': 0.0, 'second_at_same_cohort': 0.6761234037828133}
+8-pairs cohort_locked lower_residual_distance 8 {'first': 0.6324555320336759, 'second_at_same_age': 0.0, 'second_at_same_cohort': 0.6324555320336759}
+V1 [1996, 2003] ambiguous (weak_first_wave_signal), n=33
+V1 [1996, 2003] ambiguous (weak_first_wave_signal), n=33
+all/known/called/wrong 792 396 227 3
+
+test_cli_roundtrip_and_duplicate (test_echo.PopulationTest.test_cli_roundtrip_and_duplicate) ... ok
+test_counterexample (test_echo.PopulationTest.test_counterexample) ... ok
+test_grid_raw_and_conditional_denominators (test_echo.PopulationTest.test_grid_raw_and_conditional_denominators) ... ok
+test_integer_moves (test_echo.PopulationTest.test_integer_moves) ... ok
+test_only_second_wave_edge_feature (test_echo.PopulationTest.test_only_second_wave_edge_feature) ... ok
+test_saved_experiments_recompute (test_echo.PopulationTest.test_saved_experiments_recompute) ... ok
+test_short_support_and_missing_neighbors (test_echo.PopulationTest.test_short_support_and_missing_neighbors) ... ok
+test_single_birth_and_boundaries (test_echo.PopulationTest.test_single_birth_and_boundaries) ... ok
+test_tail_digit_evidence_separate_from_alignment (test_echo.PopulationTest.test_tail_digit_evidence_separate_from_alignment) ... ok
+test_whipple_landmarks (test_echo.PopulationTest.test_whipple_landmarks) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.652s
+
+OK

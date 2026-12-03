@@ -1,0 +1,39 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P05",
+  "slot": "P05",
+  "title": "引文归址",
+  "category": "C",
+  "owner": "/root/p05",
+  "purpose": "让论文复现者用已取得的源码核对引用的精确文件与行段。",
+  "main_user_action": "给本地源码目录和一条带目录 anchor、path、lines 的 SWHID，逐层核对并导出引文回执。",
+  "core_mechanism": "按 Git blob/tree 的字节框定、名称字节排序、条目模式与符号链接内容计算 cnt 和 dir，再把 path 绑定到重算的目录锚，独立核对内容 ID 与行区间。",
+  "inputs_outputs": "源码树、带目录锚点的 qualified cnt SWHID → 基线目录/内容核对、分量状态、逐行摘录和机器可读回执。",
+  "keywords": [
+    "软件归档",
+    "SWHID",
+    "文件引文"
+  ],
+  "project_path": "projects/source-citation-witness--513aa26c7a--p05",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": false,
+  "run": "python3 -B witness.py example/source \"$(cat example/citation.txt)\" > /tmp/citation-receipt.json",
+  "demo": "example/receipt.json",
+  "review": "reviews/",
+  "checks": [
+    [
+      "v0_oracle.py"
+    ],
+    [
+      "verify.py"
+    ],
+    [
+      "verify_claims.py"
+    ],
+    [
+      "verify_stream.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P05.json"
+}

@@ -1,0 +1,15 @@
+oracle: 13 rows × 48 upper forms × 48 lower forms; duplicate aliases and reversal flags checked
+R2           直接逆行  9 6 10 7 11 8 4 0 3 1 5 2
+RI3          非平凡   8 11 7 10 6 9 1 5 2 4 0 3
+P8           非平凡   8 11 7 9 6 10 2 5 1 4 0 3
+I9           非平凡   9 6 10 8 11 7 3 0 4 1 5 2
+MIDI decoded: [[74, 77, 73, 75, 72, 76, 80, 83, 79, 82, 78, 81, 81, 78, 82, 80, 83, 79, 75, 72, 76, 73, 77, 74], [56, 59, 55, 57, 54, 58, 50, 53, 49, 52, 48, 51, 50, 53, 49, 52, 48, 51, 55, 59, 56, 58, 54, 57]]
+checked shipped output, channels, 4 hexachord boundaries, pitch ranges, tempo and WAV duration
+reopened score: all four outputs byte-identical
+variant I9 and rhythm edit decoded; moved upper onsets: [0, 720, 864, 1008, 1152, 1296]
+collision: 乐稿错误 · 输出目录已存在，请另取版本名 /tmp/tmpfmra_jhw/original
+incompatible: 乐稿错误 · P2 与 P2 不互补
+rejected: 乐稿错误 · row 有重号或缺号，每个音级须恰用一次
+rejected: 乐稿错误 · row 需要十二个 0–11 的整数音级
+rejected: 乐稿错误 · 音域 [70, 73] 容不下音级 2
+rejected: 乐稿错误 · 每声部 rhythm 须有十二个 1–32 的整数权重

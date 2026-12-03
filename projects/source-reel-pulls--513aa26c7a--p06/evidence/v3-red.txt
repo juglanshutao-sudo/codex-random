@@ -1,0 +1,23 @@
+test_record_conflicts (__main__.Reels.test_record_conflicts) ... ERROR
+test_receiver_integrity (__main__.Reels.test_receiver_integrity) ... FAIL
+
+======================================================================
+ERROR: test_record_conflicts (__main__.Reels.test_record_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/verify.py", line 117, in test_record_conflicts
+    from pull import record_conflicts
+ImportError: cannot import name 'record_conflicts' from 'pull' (/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/pull.py)
+
+======================================================================
+FAIL: test_receiver_integrity (__main__.Reels.test_receiver_integrity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/verify.py", line 143, in test_receiver_integrity
+    self.assertEqual(command(ROOT/"samples/track-conflict.edl", ROOT/"samples/reels.csv", out).returncode, 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.059s
+
+FAILED (failures=1, errors=1)

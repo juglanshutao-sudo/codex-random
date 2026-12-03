@@ -1,0 +1,13 @@
+checked=2024 domain=[0,6) maximum_requests=3
+requests [(1, 4), (3, 6), (1, 4)] pulls [(1, 6)]
+test_all_minute_boundaries (__main__.Reels.test_all_minute_boundaries) ... ok
+test_drop_frame_cli (__main__.Reels.test_drop_frame_cli) ... ok
+test_enumerated_requests (__main__.Reels.test_enumerated_requests) ... ok
+test_fatal_and_empty_inputs (__main__.Reels.test_fatal_and_empty_inputs) ... ok
+test_reopen_incomplete_demo (__main__.Reels.test_reopen_incomplete_demo) ... ok
+test_reopen_valid_demo (__main__.Reels.test_reopen_valid_demo) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.572s
+
+OK

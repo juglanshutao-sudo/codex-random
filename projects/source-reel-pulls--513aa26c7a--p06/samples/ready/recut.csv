@@ -1,0 +1,6 @@
+line,event,reel,status,track_status,src_in_tc,src_out_tc,rec_in_tc,rec_out_tc,pull_id,offset_in,offset_out,covered_rec_in_tc,covered_rec_out_tc,covered_frames,pre_missing,post_missing,content_head_missing,content_tail_missing
+4,001,CAM_A,full,clear,00:00:00:10,00:00:00:20,01:00:00:00,01:00:00:10,P00001,2,12,01:00:00:00,01:00:00:10,10,3,0,0,0
+5,002,CAM_B,full,clear,00:00:00:10,00:00:00:20,01:00:00:10,01:00:00:20,P00003,5,15,01:00:00:10,01:00:00:20,10,0,0,0,0
+6,003,CAM_A,full,clear,00:00:00:17,00:00:01:00,01:00:00:20,01:00:01:03,P00001,9,17,01:00:00:20,01:00:01:03,8,0,0,0,0
+7,004,CAM_A,full,clear,00:00:01:15,00:00:01:19,01:00:01:03,01:00:01:07,P00002,5,9,01:00:01:03,01:00:01:07,4,0,3,0,0
+8,005,CAM_A,full,clear,00:00:00:10,00:00:00:20,01:12:30:00,01:12:30:10,P00001,2,12,01:12:30:00,01:12:30:10,10,3,0,0,0

@@ -1,0 +1,58 @@
+[
+  {
+    "truth_scope": "mixed",
+    "dimension": "all",
+    "value": "all",
+    "method": "first_whipple",
+    "n": 396,
+    "age_locked": 392,
+    "cohort_locked": 0,
+    "ambiguous": 4,
+    "wrong": null,
+    "classified": 392,
+    "coverage": 0.98989898989899,
+    "error_given_classified": null
+  },
+  {
+    "truth_scope": "mixed",
+    "dimension": "all",
+    "value": "all",
+    "method": "residual",
+    "n": 396,
+    "age_locked": 135,
+    "cohort_locked": 91,
+    "ambiguous": 170,
+    "wrong": null,
+    "classified": 226,
+    "coverage": 0.5707070707070707,
+    "error_given_classified": null
+  },
+  {
+    "truth_scope": "unique",
+    "dimension": "all",
+    "value": "all",
+    "method": "first_whipple",
+    "n": 396,
+    "age_locked": 312,
+    "cohort_locked": 0,
+    "ambiguous": 84,
+    "wrong": 180,
+    "classified": 312,
+    "coverage": 0.7878787878787878,
+    "error_given_classified": 0.5769230769230769
+  },
+  {
+    "truth_scope": "unique",
+    "dimension": "all",
+    "value": "all",
+    "method": "residual",
+    "n": 396,
+    "age_locked": 76,
+    "cohort_locked": 151,
+    "ambiguous": 169,
+    "wrong": 3,
+    "classified": 227,
+    "coverage": 0.5732323232323232,
+    "error_given_classified": 0.013215859030837005
+  }
+]

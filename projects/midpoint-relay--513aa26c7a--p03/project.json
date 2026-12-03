@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P03",
+  "slot": "P03",
+  "title": "两次舍入之间",
+  "category": "G",
+  "owner": "/root/p03",
+  "purpose": "让编译器及数值课程使用者找出二进制窄化时中间精度产生的中点误选。",
+  "main_user_action": "指定输入二进有理数、三个有效位宽与两级舍入方式，查看逐位邻数、真实中点和最短反例。",
+  "core_mechanism": "在单一正正规 binade 内枚举整数格点；直接最近偶数、两次最近偶数与中间向奇数舍入进行三路精确对照；按末位奇偶及到中点距离汇总不一致比例。",
+  "inputs_outputs": "输入格点宽度、q、p 与可选二进有理数 → 最小整数见证、两条舍入链、ULP 差、各精度格点失败占比。",
+  "keywords": [
+    "浮点数",
+    "双重舍入",
+    "最近偶数"
+  ],
+  "project_path": "projects/midpoint-relay--513aa26c7a--p03",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": true,
+  "run": "python3 -B relay.py trace --grid-bits 6 --q 4 --p 3 --x 73/64",
+  "demo": "examples/73-of-64.json",
+  "review": "reviews/",
+  "checks": [
+    [
+      "verify.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P03.json"
+}
