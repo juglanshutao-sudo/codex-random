@@ -10,6 +10,8 @@
 python -B run.py schedule --treatments 5 --design williams
 python -B examples/check_complete.py
 python -B run.py study --out my-study
+python -B run.py paired --estimates my-study/estimates.csv --out my-pairs
+python -B run.py sensitivity --out my-grid
 python -B -m unittest discover -v
 ```
 
@@ -36,11 +38,37 @@ python -B -m unittest discover -v
 
 四处理脱落后的 Williams 调整模型可估次数比循环方少 3 次，两模型的 RMSE 分别只包括各自可估的重复。有限次试验的 `mean_error` 会偏离条件期望；按每个场景给出的 `bias_mcse` 是样本误差均值的 Monte Carlo 标准误。零残留负对照下，两种模型的条件偏差在所有可估情形下均应为数值零。不同的残留标签和对比会改变遗漏偏差；此设定不能推广到非随机退出、处理间残留交互或真实临床疗效。
 
+### 同一批可估重复中的误差
+
+固定风险 0.2、末标签残留 +1，以下均为调整模型。每一行的四项计数相加为 128。“两者可估”列给出计算两项 RMSE 的共同分母。每个共同重复的损失差为 Williams 的误差平方减循环方的误差平方。最后一列列出这些配对差的均值和 Monte Carlo 标准误（配对差的样本标准差除以共同分母的平方根），量纲为响应单位的平方。
+
+| k | 两者可估 | 仅循环 | 仅 Williams | 均不可估 | 循环 RMSE | Williams RMSE | 平均平方误差差 ± MCSE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 96 | 9 | 6 | 17 | 1.360 | 0.743 | −1.298 ± 0.254 |
+| 5 | 111 | 1 | 15 | 1 | 1.400 | 0.679 | −1.500 ± 0.301 |
+
+上述误差差异针对两设计均能估计同一目标时的条件样本。不可估的重复没有数值误差，设计失去估计能力的频率由四项计数体现。逐次可估状态与配对损失可用原实验的 estimates.csv 直接重算。[配对原始结果](evidence/paired/paired-trials.csv) · [全部组合汇总](evidence/paired/paired-summary.csv)
+
+### 残留位置反转与截期
+
+完整排程下，把相同的 +1 残留移到首标签，保持末减首的对比。四处理的循环与 Williams 遗漏偏差变为 0、+0.25；五处理分别为 0、+0.20。两种设计的绝对偏差排序因此反转。我们另枚举所有单一残留标签和无序处理对，按较大标签减较小标签计算，148 项数值与各自的解析式相符。[原始排程](evidence/sensitivity/schedule-cells.csv) · [逐项解析与实算](evidence/sensitivity/carry-grid.csv)
+
+另做统一截期实验。让每位被试都只完成前 d 期，并对全部直接处理差逐项调整前序。下表给出可估数 / 总对比数。
+
+| 处理数 | 完成期数 | 循环方 | Williams |
+|---|---:|---:|---:|
+| 4 | 2 | 0/6 | 0/6 |
+| 4 | 3 | 6/6 | 0/6 |
+| 5 | 2 | 0/10 | 10/10 |
+| 5 | 3 | 10/10 | 10/10 |
+
+这些结果仅涉及所列具体排程、共同截期和直接处理对比。Godolphin 等人的永久连通性结论另有设计构造条件，要求所有被试完成前两期，并考察后续任意退出及相应整组对比。本实验对比了四、五处理各一个构造；该观察不能推导一般的奇偶定律。[所有截期汇总](evidence/sensitivity/prefix-summary.csv) · [逐对比结果及单位噪声标准差](evidence/sensitivity/prefix-contrasts.csv)
+
 ## 复核数据
 
 - [原始计划与观察](evidence/study/observations.csv.gz) 包含 41,984 个被试周期行。用 k、design、risk、repeat 组成一次试验编号，再加 subject、period 可唯一定位一行。subject、period 从 1 开始。current、previous 用零起始标签，第一期的前序为空。observed=0 后的处理是计划值。mean_zero 为零残留无噪声均值，y_zero 和 y_spike 是共享噪声的两种响应；三列在未观察期留空。
 - [逐次估计](evidence/study/estimates.csv) 有 4,096 行，包括观察数、可估标志、条件偏差、估计、误差和单位噪声下的理论标准差。不可估时四个估计指标留空；汇总报告其个数。
-- [配置](evidence/study/config.json) 与 [逐组汇总](evidence/study/summary.csv) 可用默认 study 命令重建。在同一 Python 与压缩库环境下，可用 `diff -rq my-study evidence/study` 对比产出。当前证据来自 CPython 3.12.14。
+- [配置](evidence/study/config.json) 与 [逐组汇总](evidence/study/summary.csv) 可用默认 study 命令重建。在同一 Python 与压缩库环境下，可用 `diff -rq my-study evidence/study` 对比产出。配对和敏感性输出可分别用 `diff -rq my-pairs evidence/paired`、`diff -rq my-grid evidence/sensitivity` 复核。当前证据来自 CPython 3.12.14。
 - [阶段记录](docs/stages.md) 提供验证命令、实测值及待评问题。
 
 ## 三个参照

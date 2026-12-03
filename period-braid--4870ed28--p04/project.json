@@ -7,10 +7,18 @@
   "category": "F",
   "exploratory": true,
   "demand_driven": false,
-  "keywords": ["交叉试验", "Williams 设计", "拉丁方", "残留效应", "脱落", "可估性"],
+  "keywords": [
+    "交叉试验",
+    "Williams 设计",
+    "拉丁方",
+    "残留效应",
+    "脱落",
+    "可估性"
+  ],
   "core_mechanism": "逐项计数有向前序，在等人数的奇偶交叉设计上投影处理对比，测量遗漏前序时的偏差与退出后的可估性",
-  "version": "V1",
-  "status": "V1 实验完成，待独立审查",
+  "version": "V3",
+  "status": "V2/V3 完成，待独立复验",
   "run": "python -B run.py schedule --treatments 5 --design williams",
-  "demo": "evidence/study/summary.csv"
+  "demo": "README.md",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/method/P04/review.md"
 }
