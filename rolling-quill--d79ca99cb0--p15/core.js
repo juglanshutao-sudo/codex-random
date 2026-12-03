@@ -71,12 +71,17 @@
     return [x,y,Math.max(...xs)+pad-x,Math.max(...ys)+pad-y];
   }
   const escapeXML=s=>s.replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
-  function svg(m) {
-    const lines=m.doc.pens.map(p=>trace(m,p)), box=bounds(lines.flatMap(l=>l.pts),3);
+  function layout(m) {
+    const lines=m.doc.pens.map(p=>trace(m,p));
+    const box=bounds(lines.flatMap(l=>l.pts),3);
     const layers=lines.map((l,i)=>'<g inkscape:groupmode="layer" inkscape:label="Pen '+(i+1)+'"><path fill="none" stroke="'+m.doc.pens[i].ink+'" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round" d="'+l.d+'"/></g>');
-    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+fmt(box[2])+'mm" height="'+fmt(box[3])+'mm" viewBox="'+box.map(fmt).join(' ')+'"><title>'+escapeXML(m.doc.title)+'</title>\n'+layers.join('\n')+'\n</svg>\n';
+    return {lines,box,layers,viewBox:box.map(fmt).join(' ')};
   }
-  const api={validate,compile,transform,locate,trace,bounds,svg,fmt};
+  function svg(m) {
+    const page=layout(m), box=page.box;
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="'+fmt(box[2])+'mm" height="'+fmt(box[3])+'mm" viewBox="'+page.viewBox+'"><title>'+escapeXML(m.doc.title)+'</title>\n'+page.layers.join('\n')+'\n</svg>\n';
+  }
+  const api={validate,compile,transform,locate,trace,bounds,layout,svg,fmt};
   if (typeof module!=="undefined" && module.exports) module.exports=api;
   else root.Quill=api;
 })(globalThis);

@@ -6,9 +6,9 @@
 <div class="sheetbar"><div><div class="kicker">ROLLING PROOF</div><h2 id="workName"></h2></div><div class="seg" role="group" aria-label="预览模式"><button id="motion" aria-pressed="true">运动校样</button><button id="art" aria-pressed="false">净稿</button></div></div>
 <div class="plate"><div class="platecap"><span id="plateName"></span><span id="plateMetric"></span></div>
 <svg id="stage" role="img" aria-label="全部绘笔的滚线与当前轮廓"></svg>
-<div class="footplate"><span id="legend">● 当前支点　━ 所选绘笔</span><span>1 unit = 1 mm</span></div></div>
-<div class="transport"><button id="play" class="primary">▶ 播放</button><label class="timeline"><span>滚动进度 <output id="percent"></output></span><input id="scrub" aria-label="滚动进度" type="range" min="0" max="1000" value="285"></label><button id="next">下一支点 →</button></div>
-<div class="readings"><div><small>正在绕行的顶点</small><strong id="pivot"></strong></div><div><small>本段转角</small><strong id="angle"></strong></div><div><small>一圈前进</small><strong id="perimeter"></strong></div></div>
+<div class="footplate"><span id="legend">● 当前支点　━ 所选绘笔</span><span id="units">1 unit = 1 mm</span></div></div>
+<div id="transport" class="transport"><button id="play" class="primary">▶ 播放</button><label class="timeline"><span>滚动进度 <output id="percent"></output></span><input id="scrub" aria-label="滚动进度" type="range" min="0" max="1000" value="285"></label><button id="next">下一支点 →</button></div>
+<div id="readings" class="readings"><div><small>正在绕行的顶点</small><strong id="pivot"></strong></div><div><small>本段转角</small><strong id="angle"></strong></div><div><small>一圈前进</small><strong id="perimeter"></strong></div></div>
 <details id="contacts"><summary>接触记录 <span id="totalEvents"></span></summary><div class="scrolltable"><table><thead><tr><th>圈</th><th>顶点</th><th>支点 x / mm</th><th>转角 / °</th><th>累计角 / °</th></tr></thead><tbody id="rows"></tbody></table></div><button id="csv">下载接触表 CSV</button></details></section>
 <aside><div class="asidehead"><div class="kicker">PEN CARRIAGE</div><h2>笔架</h2></div><div class="bodybox"><svg id="rig" viewBox="0 0 296 174" aria-label="笔架局部坐标，拖动绘笔或在下方输入坐标"></svg></div>
 <div class="hint">点选色号，或拖动图中的圆点移笔。</div>

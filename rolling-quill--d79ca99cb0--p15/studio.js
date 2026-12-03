@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id), Q=window.Quill, examples=window.QuillEditions;
 const key="rolling-quill.plate.v1", deg=a=>a*180/Math.PI;
-let doc=Q.validate(examples[0]), m, lines, selected=0, phase=.285, proof=true;
+let doc=Q.validate(examples[0]), m, page, selected=0, phase=.285, proof=true;
 let frame=0, lastTime=0, rigFrame, drag=null;
 function message(s,bad=false){$("status").textContent=s;$("status").className=bad?"error":"";}
 try{
@@ -19,20 +19,25 @@ function download(s,type,ext){
 }
 const coords=p=>Q.fmt(p[0])+","+Q.fmt(-p[1]);
 function renderStage(){
-  const stage=$("stage"), artPoints=lines.flatMap(l=>l.pts);
-  const points=proof?artPoints.concat(doc.vertices.flatMap(at=>Q.trace(m,{at}).pts),[[0,0]]):artPoints;
-  const box=Q.bounds(points,5);
-  stage.setAttribute("viewBox",box.join(" "));
-  const art=lines.map((l,i)=>'<path d="'+l.d+'" fill="none" stroke="'+doc.pens[i].ink+'" stroke-width="0.42" stroke-linecap="round"/>').join("");
-  const lo=box[0], hi=lo+box[2];
-  const marks=m.events.map(e=>'<path d="M '+e.x+' -.65 v 1.3" stroke="#8d967f" stroke-width=".28"/>').join("");
-  const base='<path d="M '+lo+' 0 H '+hi+'" stroke="#9c9c83" stroke-width=".24" stroke-dasharray=".9 .7"/>'+marks;
-  stage.innerHTML=(proof?base:"")+art+'<g id="body"></g>';
+  const stage=$("stage"), b=page.box;
+  let box=b, guides="";
+  if(proof){
+    const points=page.lines.flatMap(l=>l.pts).concat(doc.vertices.flatMap(at=>Q.trace(m,{at}).pts),[[0,0]]);
+    box=Q.bounds(points,5);
+    const marks=m.events.map(e=>'<path d="M '+e.x+' -.65 v 1.3" stroke="#8d967f" stroke-width=".28"/>').join("");
+    guides='<path d="M '+box[0]+' 0 H '+(box[0]+box[2])+'" stroke="#9c9c83" stroke-width=".24" stroke-dasharray=".9 .7"/>'+marks;
+  }else{
+    guides='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" fill="#fffaf0" stroke="#a4a58d" vector-effect="non-scaling-stroke" stroke-width="1"/>';
+  }
+  stage.setAttribute("viewBox",proof?box.map(Q.fmt).join(" "):page.viewBox);
+  stage.dataset.mode=proof?"motion":"art";
+  stage.setAttribute("aria-label",proof?"绘笔的滚线与当前轮板姿态":"实际输出画幅与绘笔路径");
+  stage.innerHTML=guides+page.layers.join("")+(proof?'<g id="body"></g>':"");
   $("motion").setAttribute("aria-pressed",String(proof));$("art").setAttribute("aria-pressed",String(!proof));
-  $("legend").textContent=proof?"● 当前支点　◎ 所选绘笔":"仅显示出图笔迹";
-  $("play").disabled=!proof;$("scrub").disabled=!proof;$("next").disabled=!proof;
+  $("legend").textContent=proof?"● 当前支点　◎ 所选绘笔":"纸边留白 3 mm　·　笔宽 0.35 mm";
+  $("units").textContent=proof?"1 unit = 1 mm":"实际画幅";
+  $("transport").hidden=!proof;$("readings").hidden=!proof;
   $("plateName").textContent=doc.vertices.length+" 边轮  /  "+doc.pens.length+" 支绘笔  /  "+doc.cycles+" 圈";
-  const b=Q.bounds(artPoints,3);
   $("plateMetric").textContent=b[2].toFixed(1)+" × "+b[3].toFixed(1)+" mm";
   paintPose();
 }
@@ -50,7 +55,7 @@ function paintPose(){
   $("pivot").innerHTML="V"+(e.i+1)+' <span>· 圈 '+e.cycle+"/"+doc.cycles+"</span>";
   $("angle").innerHTML=deg(e.angle).toFixed(1)+'<span> °</span>';
   const rows=$("rows").children;
-  for(let i=0;i<rows.length;i++)rows[i].classList.toggle("active",i===index);
+  for(let i=0;i<rows.length;i++)rows[i].classList.toggle("active",proof && i===index);
 }
 function renderRig(keepScale=false){
   const all=doc.vertices.concat(doc.pens.map(p=>p.at));
@@ -83,7 +88,7 @@ function renderNibs(){
   $("add").disabled=doc.pens.length>=8;$("remove").disabled=doc.pens.length<=1;
 }
 function rebuild({sync=false,keepScale=false}={}){
-  m=Q.compile(doc); lines=doc.pens.map(p=>Q.trace(m,p));
+  m=Q.compile(doc);page=Q.layout(m);
   $("workName").textContent=doc.title;$("perimeter").innerHTML=m.perimeter.toFixed(2)+' <span>mm</span>';
   $("totalEvents").textContent=m.events.length+" 次";$("rows").innerHTML=m.events.map(e=>"<tr>"+[e.cycle,"V"+(e.i+1),e.x.toFixed(3),deg(e.angle).toFixed(2),deg(e.swept).toFixed(2)].map(s=>"<td>"+s+"</td>").join("")+"</tr>").join("");
   renderRig(keepScale);renderNibs();renderStage();
