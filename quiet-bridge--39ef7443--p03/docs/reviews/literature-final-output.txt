@@ -1,0 +1,28 @@
+----------------------------------------------------------------------
+Ran 12 tests in 0.186s
+
+OK
+impulse separation 128 direct DFT delta 0.0 implementation agreement 1.3877787807814457e-17
+impulse separation 127 direct DFT delta 0.0 implementation agreement 2.0816681711721685e-17
+impulse separation 53 direct DFT delta 0.5646850804937769 implementation agreement 9.194034422677078e-16
+{
+  "window": "gaussian",
+  "size": 128,
+  "hop": 32,
+  "separation": 127,
+  "offset": 0,
+  "left": 384,
+  "right": 511,
+  "sigma": 0.03,
+  "shared_frames": 1,
+  "shared_centers": "448",
+  "changed_frames": 1,
+  "exact_equal": 0,
+  "numerical_tie": 0,
+  "distance": 0.007925435648378436,
+  "predicted_error": 0.44745631775607486
+}
+middle flip: distance 0.032329022; frames [15, 16, 17] at seed 823.
+bridge only: distance 0.032329022; frames [15, 16, 17] at seed 823.
+fixed bridge: distance 0.0506066051; frames [18, 19, 20] at seed 823.
+no bridge: distance 0; frames [] at seed 823.

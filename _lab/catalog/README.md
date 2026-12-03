@@ -1042,7 +1042,7 @@
 - [轨迹校对台](../../trail-likelihood--8fd9--p12/) · completed。从标记轨迹学习噪声及转移参数，用 Viterbi 路径比较和修正后再训练 [体验](../../trail-likelihood--8fd9--p12/evidence/trail-review.png) [审查](../../trail-likelihood--8fd9--p12/../_lab/batches/20261202-8fd9f3ac07/reviews/P12/formats_review.md)
 - [Word Pair Atelier · 双语词对齐工作台](../../word-pair-atelier--bcb7c28963--p11/) · 已完成。含空对齐的 IBM Model 1 EM、双向估计及词边交集，逐词输出不确定性 [体验](../../word-pair-atelier--bcb7c28963--p11/evidence/heldout-score.json) [审查](../../word-pair-atelier--bcb7c28963--p11/docs/reviews/README.md)
 
-## 工程与科研（427）
+## 工程与科研（430）
 
 - [Abel Rim](../../abel-rim--5fb1bc7f--p02/) · 研发及独立终验通过。壳层弦长投影、正则化逆解与未正则基线分辨率/误差比较 · Abel inversion、轴对称投影、正则化、双峰分辨率 [体验](../../abel-rim--5fb1bc7f--p02/evidence/v3/seed1-diagnosis.json) [审查](../../abel-rim--5fb1bc7f--p02/reviews/README.md)
 - [同意率相同的两组标注](../../agreement-margins--b2cf--p04/) · 完成 · 独立复验通过。固定二元双评分者的同意数，精确枚举整数列联表与机会校正系数，用等价类分组查找严格反序及其最小证据。 · inter-rater agreement、Cohen kappa、Gwet AC1、contingency tables、边际敏感性 [体验](../../agreement-margins--b2cf--p04/evidence/findings.md) [审查](../../agreement-margins--b2cf--p04/REVIEW.md)
@@ -1332,6 +1332,7 @@
 - [队列观察窗 · Queue Lens](../../queue-lens--c714--p03/) · 研发及独立复验通过。在交替负载与更新到达过程中比较顾客到达采样和时间加权占用估计，含泊松对照 [体验](../../queue-lens--c714--p03/examples/periodic.csv) [审查](../../queue-lens--c714--p03/docs/independent-review/README.md)
 - [排队的代价 · Queue Orbit](../../queue-orbit--c1d9afb7--p02/) · 已完成。带老化的优先队列同 FIFO 比较 [体验](../../queue-orbit--c1d9afb7--p02/evidence/example/dispatch.csv) [审查](../../queue-orbit--c1d9afb7--p02/REVIEW.md)
 - [Queue Toll](../../queue-toll--0c9c--p03/) · 研发及独立复验通过。隐去服务时长，模拟有行走成本的换队并测逐人损益 [体验](../../queue-toll--0c9c--p03/results/summary.csv) [审查](../../queue-toll--0c9c--p03/reviews/)
+- [静桥符号](../../quiet-bridge--39ef7443--p03/) · 已通过独立终审。将仅翻转后半段符号的信号配对，从局部STFT支撑的连接性到幅值扰动和重建失败逐级核对 · quiet-bridge、探索实验 [体验](../../quiet-bridge--39ef7443--p03/geometry-results/alignment.png) [审查](../../quiet-bridge--39ef7443--p03/docs/reviews/README.md)
 - [Quiet Ladder · 弱音的八位量化实验](../../quiet-ladder--789b--p04/) · delivered。固定满量程的 8 位 μ-law 和线性量化在扫幅与过载上比较信噪比 · audio、companding、quantization、SQNR [体验](../../quiet-ladder--789b--p04/evidence/sweep.png) [审查](../../quiet-ladder--789b--p04/REVIEW.md)
 - [Quiet Lattice](../../quiet-lattice--993475da--p03/) · 已完成 · 独立终验通过。对比舍入、非减法 TPDF 与减法均匀抖动，量化频谱线、误差和信号依赖性，分析削波反例 [体验](../../quiet-lattice--993475da--p03/evidence/four-ways.wav) [审查](../../quiet-lattice--993475da--p03/reviews/README.md)
 - [静音刻线 QuietRail](../../quietrail--7f16ad890e--p01/) · 已通过独立复验。对同一安静波形开关TPDF、误差反馈；分频带、闲置线与削顶配对对照 · 音频量化、频谱、误差反馈 [体验](../../quietrail--7f16ad890e--p01/results/spectra.png) [审查](../../quietrail--7f16ad890e--p01/../_lab/batches/20261202-7f16ad890e/reviews/P01-final.md)
@@ -1438,6 +1439,7 @@
 - [时距带](../../tempo-ribbon--68f0cdf3--p04/) · 独立复验通过。带约束 DTW 对比全 DTW、时钟对角线，已知真值与不可辨识反例 · DTW、时间规整、时钟漂移、传感器仿真 [体验](../../tempo-ribbon--68f0cdf3--p04/evidence/paths.png) [审查](../../tempo-ribbon--68f0cdf3--p04/REVIEW.md)
 - [热波测深实验](../../thermal-lockin--a91b87--p01/) · V3 验证通过 · 批次分支。复正弦投影及截距拟合反演半无限体热波，两种估计与已知真值对照 · 热波测深实验、F [体验](../../thermal-lockin--a91b87--p01/evidence/spacing.png) [审查](../../thermal-lockin--a91b87--p01/reviews/README.md)
 - [Thermal Step Atlas](../../thermal-step-atlas--2cf221aeab--p04/) · 已通过独立评审及主控复验。用谱解区分线性稳定、能量守恒与局部正性 [体验](../../thermal-step-atlas--2cf221aeab--p04/evidence/multiscale.json) [审查](../../thermal-step-atlas--2cf221aeab--p04/REVIEW.md)
+- [熵温航线](../../thermal-transport--39ef7443--p02/) · 已通过独立终审。用精确一维单调配对及小规模线性规划区分熵偏差、边际约束残差与数值收敛误差 · thermal-transport、探索实验 [体验](../../thermal-transport--39ef7443--p02/evidence/v3/temperature.png) [审查](../../thermal-transport--39ef7443--p02/docs/reviews/README.md)
 - [热双模采样台](../../thermal-twin-design--52f415bb--p01/) · 已交付。优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样 [体验](../../thermal-twin-design--52f415bb--p01/evidence/v1/experiment.svg) [审查](../../thermal-twin-design--52f415bb--p01/reviews/)
 - [Thermistor Arc · 热敏电阻校准布点实验](../../thermistor-arc--789b--p01/) · delivered。由 NTC 标称电阻表取校准点，比较两点 Beta 与三点 Steinhart-Hart 模型在保留温度的误差和噪声敏感性 [体验](../../thermistor-arc--789b--p01/evidence/v1/placement.png) [审查](../../thermistor-arc--789b--p01/REVIEW.md)
 - [恒温采样偏向哪一维](../../thermostat-moments--427db095--p04/) · 已通过独立终审。组合谐振 Langevin 分裂的离散仿射映射，比较 Lyapunov 固定点、Gibbs 基线与独立物理子步轨迹二阶矩。 [体验](../../thermostat-moments--427db095--p04/evidence/scan.txt) [审查](../../thermostat-moments--427db095--p04/reviews/README.md)
@@ -1456,6 +1458,7 @@
 - [分流转盘实验台](../../turnstile-bench--c792--p04/) · 研发与独立复验通过。用转盘边序控制粒子分流，与精确吸收概率比较 [体验](../../turnstile-bench--c792--p04/evidence/finite-budgets.png) [审查](../../turnstile-bench--c792--p04/../_lab/batches/20261201-c79237b0b4/reviews/P04-method.md)
 - [环面回归 · turnstile-orbits](../../turnstile-orbits--b7f31--p01/) · 研发及独立复验通过。整数模矩阵置换和完整轨道分解，逐步分箱熵、集合交集与配对实验 [体验](../../turnstile-orbits--b7f31--p01/evidence/recurrence.png) [审查](../../turnstile-orbits--b7f31--p01/../_lab/batches/20261201-b7f31/report.md)
 - [分母封顶的单位分数](../../unit-fraction-cap--28a1--p04/) · 已通过独立终审。从同一组有限候选分母中按项数做完整搜索，用剩余值和可选倒数总和剪枝；与每步取最大可行单位分数的贪心法进行配对。 · Egyptian fraction、unit fraction、Sylvester greedy、restricted denominators、shortest decomposition、denominator bound [体验](../../unit-fraction-cap--28a1--p04/evidence/witness.txt) [审查](../../unit-fraction-cap--28a1--p04/REVIEW.md)
+- [未访峰](../../unseen-mode--39ef7443--p01/) · 已通过独立终审。由已知混合密度生成配对抽样，用潜在分量访问与解析积分区分未访事件和诊断静默误差 · unseen-mode、探索实验 [体验](../../unseen-mode--39ef7443--p01/results/threshold-audit/thresholds.png) [审查](../../unseen-mode--39ef7443--p01/docs/reviews/README.md)
 - [初碰分布 · urn-collision](../../urn-collision--fen--p04/) · 已完成。泊松无碰撞近似与精确生存递推、非均匀类别的对称多项式真值比较 [体验](../../urn-collision--fen--p04/evidence/survival.png) [审查](../../urn-collision--fen--p04/../_lab/batches/20261201-fen-781d/reviews/P04-final.md)
 - [配对抽样实验室](../../urn-coupling--c792--p03/) · 研发与独立复验通过。为共同抽样的两种离散分布求一致概率与估计方差的权衡 [体验](../../urn-coupling--c792--p03/evidence/frontier-middle.json) [审查](../../urn-coupling--c792--p03/../_lab/batches/20261201-c79237b0b4/reviews/P03-method.md)
 - [帷幕问卷 · Veil Survey](../../veil-survey--a9e47c31--p03/) · 已通过独立评审与复验。等隐私比约束下对称 Warner 与不对称强迫应答通道的精确二项风险、裁剪偏差与不合规敏感性 [体验](../../veil-survey--a9e47c31--p03/evidence/comparison.txt) [审查](../../veil-survey--a9e47c31--p03/docs/review-p01.md)

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "静桥符号",
+  "project_id": "20261202-39ef7443-P03",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P03",
+  "category": "F",
+  "purpose": "量化两个声段之间何时失去相对符号的信息",
+  "core_mechanism": "将仅翻转后半段符号的信号配对，从局部STFT支撑的连接性到幅值扰动和重建失败逐级核对",
+  "user_action": "更改静默间隔、连接强度、窗口后测幅谱可分辨性和重建",
+  "input_output": "双声段样本、窗口、噪声 → 相对符号反例、误差及可辨识性图",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "b44cd518f28db221fd06dd3d4a7fbe489c1d3951",
+  "owner": "/root/p03",
+  "path": "quiet-bridge--39ef7443--p03",
+  "run": "python study.py case --family tone --gap 192 --bridge .01 --sigma 0 --seed 7 --sign=-1 --out run/local",
+  "demo": "geometry-results/alignment.png",
+  "review": "docs/reviews/README.md",
+  "keywords": [
+    "quiet-bridge",
+    "探索实验"
+  ]
+}

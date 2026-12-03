@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "熵温航线",
+  "project_id": "20261202-39ef7443-P02",
+  "batch_id": "20261202-39ef7443",
+  "slot": "P02",
+  "category": "F",
+  "purpose": "测量熵正则运输在有限迭代下的代价偏差",
+  "core_mechanism": "用精确一维单调配对及小规模线性规划区分熵偏差、边际约束残差与数值收敛误差",
+  "user_action": "扫描正则强度和求解预算，同精确运输进行比较",
+  "input_output": "带权点云、温度、迭代预算 → 可行性、误差分解、最优预算区间",
+  "status": "已通过独立终审",
+  "version": "V3",
+  "reviewed_code": "d4768c61a85e9c94831c82a4d7011ecc7152b7a7",
+  "owner": "/root/p02",
+  "path": "thermal-transport--39ef7443--p02",
+  "run": "python choose.py --cloud samples/crossing.json --budget 64",
+  "demo": "evidence/v3/temperature.png",
+  "review": "docs/reviews/README.md",
+  "keywords": [
+    "thermal-transport",
+    "探索实验"
+  ]
+}

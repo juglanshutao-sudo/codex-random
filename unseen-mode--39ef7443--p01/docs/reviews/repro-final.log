@@ -1,0 +1,110 @@
+Frozen batch tree 006ea998755442fbf19cf1ad8219c34e1734f888
+Project subtree 46b371034aeee02970352ead39fe2f8c89b76f97
+Verified every input against its Git blob before copying into separate directory.
+
+$ tar xzf snapshots/v2-src.tar.gz -C ../v2p01
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache1 XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache1
++ XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg1
++ ln -s ../p01/results results
++ ln -s ../../p01/evidence/psis-reference.json evidence/psis-reference.json
++ python -m unittest -v
+test_boundary_cosine_and_truth (test_integrity.RecordIntegrityTests.test_boundary_cosine_and_truth) ... ok
+test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) ... ok
+test_entire_missing_cell_rejected (test_integrity.RecordIntegrityTests.test_entire_missing_cell_rejected) ... ok
+test_shuffled_csv_is_identical (test_integrity.RecordIntegrityTests.test_shuffled_csv_is_identical) ... ok
+test_tiny_d_rejected_without_traceback (test_integrity.RecordIntegrityTests.test_tiny_d_rejected_without_traceback) ... ok
+test_aggregates (test_study.ExperimentTests.test_aggregates) ... ok
+test_archive_shape_and_primary_replay (test_study.ExperimentTests.test_archive_shape_and_primary_replay) ... ok
+test_archived_reference_psis (test_study.ExperimentTests.test_archived_reference_psis) ... ok
+test_clipping_and_shift_invariance (test_study.ExperimentTests.test_clipping_and_shift_invariance) ... ok
+test_equal_weights_and_tail_ties (test_study.ExperimentTests.test_equal_weights_and_tail_ties) ... ok
+test_invalid_inputs (test_study.ExperimentTests.test_invalid_inputs) ... ok
+test_paired_reproducibility_and_edge_mixtures (test_study.ExperimentTests.test_paired_reproducibility_and_edge_mixtures) ... ok
+test_truth_and_proposal_normalization (test_study.ExperimentTests.test_truth_and_proposal_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.293s
+
+OK
++ python reaggregate.py results/study --out ../out1/v2-rebuild
+Verified 17100 unique trial-arm records. Rebuilt 684 paired comparisons.
++ cmp results/study/summary.csv ../out1/v2-rebuild/summary.csv
++ cmp results/study/paired.csv ../out1/v2-rebuild/paired.csv
++ set +e
++ python run.py --d 1e-200 --reps 2 --out ../out1/tiny-v2
+usage: run.py [-h] [--mode {study,single}] --out OUT [--reps REPS]
+              [--seed SEED] [--d D] [--p P] [--q Q] [--n N]
+              [--defense DEFENSE]
+run.py: error: require 0.001 <= d <= 100 and probabilities in [0, 1]
++ s=2
++ echo archived-v2-tiny-return=2
+archived-v2-tiny-return=2
++ test 2 = 2
+
+V3 project root
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache1 XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MPLCONFIGDIR=/tmp/ind-rep-final-39ef/cache1
++ XDG_CACHE_HOME=/tmp/ind-rep-final-39ef/xdg1
++ python -m unittest -v
+test_boundary_cosine_and_truth (test_integrity.RecordIntegrityTests.test_boundary_cosine_and_truth) ... ok
+test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) ... ok
+test_entire_missing_cell_rejected (test_integrity.RecordIntegrityTests.test_entire_missing_cell_rejected) ... ok
+test_shuffled_csv_is_identical (test_integrity.RecordIntegrityTests.test_shuffled_csv_is_identical) ... ok
+test_tiny_d_rejected_without_traceback (test_integrity.RecordIntegrityTests.test_tiny_d_rejected_without_traceback) ... ok
+test_all_audit_keys_and_monotonic_counts (test_sensitivity.SensitivityTests.test_all_audit_keys_and_monotonic_counts) ... ok
+test_frozen_thresholds_match_every_standard_row (test_sensitivity.SensitivityTests.test_frozen_thresholds_match_every_standard_row) ... ok
+test_strict_error_and_inclusive_ess_edges (test_sensitivity.SensitivityTests.test_strict_error_and_inclusive_ess_edges) ... ok
+test_aggregates (test_study.ExperimentTests.test_aggregates) ... ok
+test_archive_shape_and_primary_replay (test_study.ExperimentTests.test_archive_shape_and_primary_replay) ... ok
+test_archived_reference_psis (test_study.ExperimentTests.test_archived_reference_psis) ... ok
+test_clipping_and_shift_invariance (test_study.ExperimentTests.test_clipping_and_shift_invariance) ... ok
+test_equal_weights_and_tail_ties (test_study.ExperimentTests.test_equal_weights_and_tail_ties) ... ok
+test_invalid_inputs (test_study.ExperimentTests.test_invalid_inputs) ... ok
+test_paired_reproducibility_and_edge_mixtures (test_study.ExperimentTests.test_paired_reproducibility_and_edge_mixtures) ... ok
+test_truth_and_proposal_normalization (test_study.ExperimentTests.test_truth_and_proposal_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 4.155s
+
+OK
++ python run.py --mode study --out ../out1/study
+57 cells × 100 trials. Base joint silent failures in focal cell: 90/100 (Wilson 95% 0.826–0.945).
+/tmp/ind-rep-final-39ef/out1/study
++ python run.py --p .02 --d 12 --q .0001 --n 1024 --seed 91723 --reps 400 --out ../out1/weak-mode
+1 cells × 400 trials. Base joint silent failures in focal cell: 0/400 (Wilson 95% 0.000–0.010).
+/tmp/ind-rep-final-39ef/out1/weak-mode
++ python sensitivity.py ../out1/study ../out1/weak-mode --show study/46 study/10 study/52 weak-mode/1000 --out ../out1/threshold-audit
+16704 threshold configurations. 4 chart panels.
++ python reaggregate.py ../out1/study --out ../out1/rebuilt
+Verified 17100 unique trial-arm records. Rebuilt 684 paired comparisons.
++ diff -qr results/study ../out1/study
++ diff -qr results/weak-mode ../out1/weak-mode
++ diff -qr results/threshold-audit ../out1/threshold-audit
++ cmp results/study/summary.csv ../out1/rebuilt/summary.csv
++ cmp results/study/paired.csv ../out1/rebuilt/paired.csv
++ PYTHONPATH=.
++ python docs/reviews/repro-v1-check.py ../out1/weak-mode
+weak-mode base n/nohit/bad/bad-and-nohit/silent 400 364 36 0 0
+weak-mode defense n/nohit/bad/bad-and-nohit/silent 400 367 0 0 0
+weak-mode direct n/nohit/bad/bad-and-nohit/silent 400 0 0 0 0
+weak-mode independent n/nohit/bad/bad-and-nohit 400 352 48 0
++ set +e
++ python run.py --d 1e-200 --reps 2 --out ../out1/tiny
+usage: run.py [-h] [--mode {study,single}] --out OUT [--reps REPS]
+              [--seed SEED] [--d D] [--p P] [--q Q] [--n N]
+              [--defense DEFENSE]
+run.py: error: require 0.001 <= d <= 100 and probabilities in [0, 1]
++ s=2
++ echo tiny-return=2
+tiny-return=2
++ test 2 = 2
+
+$ OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python docs/reviews/repro-final-check.py ../out1
+weak-mode ESS=.50 cutoff 0.01 silent/nohit/sampled (364, 400) (364, 364) (36, 36)
+weak-mode ESS=.50 cutoff 0.075 silent/nohit/sampled (0, 400) (0, 364) (36, 36)
+16,704 threshold configurations; independently matched 133,632 pairs of counts and denominators

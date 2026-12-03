@@ -1,0 +1,21 @@
+test_blindness_and_positive_controls (test_quietbridge.QuietBridgeTests.test_blindness_and_positive_controls) ... ok
+test_global_and_burst_alignment (test_quietbridge.QuietBridgeTests.test_global_and_burst_alignment) ... ok
+test_heap_phase_tone_transport (test_quietbridge.QuietBridgeTests.test_heap_phase_tone_transport) ... ok
+test_oracle_independent_full_observations (test_quietbridge.QuietBridgeTests.test_oracle_independent_full_observations) ... ok
+test_relative_fit_and_matched_cost (test_quietbridge.QuietBridgeTests.test_relative_fit_and_matched_cost) ... ok
+test_transform_boundary_impulses_and_roundtrip (test_quietbridge.QuietBridgeTests.test_transform_boundary_impulses_and_roundtrip) ... ok
+test_validation (test_quietbridge.QuietBridgeTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.155s
+
+OK
+
+findings.png byte identical
+oracle.csv 1632 rows identical excluding timing
+reconstruction.csv 3888 rows identical excluding timing
+summary.json identical excluding timing
+
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 7 0.0323331180861484 0.0323331180861484 0.0501655440521478 0
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 733 0.0323342650051155 0.0323342650051155 0.0475631653902179 0
+seed, full pair, isolated bridge, flip packet with bridge fixed, no bridge 796 0.0323954465903497 0.0323954465903497 0.0568225917836512 0

@@ -1,0 +1,65 @@
+{
+  "sources": [
+    {
+      "archive": "study",
+      "config": {
+        "mode": "study",
+        "reps": 100,
+        "seed": 20261202,
+        "defense": 0.05,
+        "versions": {
+          "python": "3.12.14",
+          "numpy": "2.3.5",
+          "scipy": "1.17.0",
+          "matplotlib": "3.10.8"
+        }
+      },
+      "sha256": {
+        "trials.csv.gz": "0b62d0ad1bde9b5b0fb40a7a09569a31e2e2013eeee54003f9e2f8abec93537a",
+        "run.json": "cb0ca9ce123dd632d7424919c6aa90c57a6bb994c43ec7fca5804672a98c3229",
+        "cells.csv": "4455ca71c5520eb61c788dec73167a6e5c2eb424dcba16fd2c86638cf6143690"
+      }
+    },
+    {
+      "archive": "weak-mode",
+      "config": {
+        "mode": "single",
+        "reps": 400,
+        "seed": 91723,
+        "defense": 0.05,
+        "versions": {
+          "python": "3.12.14",
+          "numpy": "2.3.5",
+          "scipy": "1.17.0",
+          "matplotlib": "3.10.8"
+        }
+      },
+      "sha256": {
+        "trials.csv.gz": "94fb33248defc90ec08890e02aadd690ff96c32b7ac62c27c7fc657489aafb17",
+        "run.json": "c496dd56501cf24db0399c3f3b55204175fef4aed4aeb6035a23cfab9d56520e",
+        "cells.csv": "d0ab7696ff0ecb3aaa2dcd476f9afcd0ac49abf3911ddccb6bac0b70847c7de0"
+      }
+    }
+  ],
+  "panels": [
+    "study/46",
+    "study/10",
+    "study/52",
+    "weak-mode/1000"
+  ],
+  "error_cuts": [
+    0.01,
+    0.03,
+    0.075,
+    0.15,
+    0.3,
+    0.4
+  ],
+  "ess_cuts": [
+    0.25,
+    0.5,
+    0.8,
+    0.98
+  ],
+  "rows": 16704
+}

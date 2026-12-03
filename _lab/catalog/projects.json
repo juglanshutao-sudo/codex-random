@@ -21855,6 +21855,25 @@
     "path": "queue-toll--0c9c--p03"
   },
   {
+    "title": "静桥符号",
+    "summary": "将仅翻转后半段符号的信号配对，从局部STFT支撑的连接性到幅值扰动和重建失败逐级核对",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "quiet-bridge--39ef7443--p03/project.json",
+    "source_sha256": "0d6b16605fd6c5cff517a6cf95d1ca53780b20d87fb01870b3bd9e7ebbaf268f",
+    "project_id": "20261202-39ef7443-P03",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "geometry-results/alignment.png",
+    "run": "python study.py case --family tone --gap 192 --bridge .01 --sigma 0 --seed 7 --sign=-1 --out run/local",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "quiet-bridge",
+      "探索实验"
+    ],
+    "path": "quiet-bridge--39ef7443--p03"
+  },
+  {
     "title": "Quiet Ladder · 弱音的八位量化实验",
     "summary": "固定满量程的 8 位 μ-law 和线性量化在扫幅与过载上比较信噪比",
     "category": "F",
@@ -29401,6 +29420,25 @@
     "path": "thermal-step-atlas--2cf221aeab--p04"
   },
   {
+    "title": "熵温航线",
+    "summary": "用精确一维单调配对及小规模线性规划区分熵偏差、边际约束残差与数值收敛误差",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "thermal-transport--39ef7443--p02/project.json",
+    "source_sha256": "cb70c714313cdef36530dc1fa7dce56e287b6a80342cc9116ae2fdbb6743e281",
+    "project_id": "20261202-39ef7443-P02",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "evidence/v3/temperature.png",
+    "run": "python choose.py --cloud samples/crossing.json --budget 64",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "thermal-transport",
+      "探索实验"
+    ],
+    "path": "thermal-transport--39ef7443--p02"
+  },
+  {
     "title": "热双模采样台",
     "summary": "优化最坏局部 Fisher 方差并对带噪双指数作有序反演，比对等距和对数采样",
     "category": "F",
@@ -31181,6 +31219,25 @@
     "run": "python3 -m http.server 8080 --bind 127.0.0.1",
     "batch_id": "20261201-f032a235",
     "path": "universe-patch--f032a235--p11"
+  },
+  {
+    "title": "未访峰",
+    "summary": "由已知混合密度生成配对抽样，用潜在分量访问与解析积分区分未访事件和诊断静默误差",
+    "category": "F",
+    "status": "已通过独立终审",
+    "source": "unseen-mode--39ef7443--p01/project.json",
+    "source_sha256": "b1747b32f137f28c33c103d2a9c0322f3f2f4699da6cdca71ae9c6c0adaff442",
+    "project_id": "20261202-39ef7443-P01",
+    "version": "V3",
+    "review": "docs/reviews/README.md",
+    "demo": "results/threshold-audit/thresholds.png",
+    "run": "python run.py --out run/local",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "unseen-mode",
+      "探索实验"
+    ],
+    "path": "unseen-mode--39ef7443--p01"
   },
   {
     "title": "没有署名的家书",

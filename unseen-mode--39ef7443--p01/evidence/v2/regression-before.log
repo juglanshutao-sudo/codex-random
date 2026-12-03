@@ -1,0 +1,92 @@
+test_boundary_cosine_and_truth (test_integrity.RecordIntegrityTests.test_boundary_cosine_and_truth) ... ok
+test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) ... 
+  test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='duplicate') ... ERROR
+  test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='missing') ... ERROR
+  test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='missing') ... ERROR
+  test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='unexpected') ... ERROR
+  test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='unexpected') ... ERROR
+test_entire_missing_cell_rejected (test_integrity.RecordIntegrityTests.test_entire_missing_cell_rejected) ... ERROR
+test_shuffled_csv_is_identical (test_integrity.RecordIntegrityTests.test_shuffled_csv_is_identical) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/report.py:56: RuntimeWarning: Mean of empty slice.
+  rmse=np.sqrt(np.mean(err ** 2)), mae=np.abs(err).mean(),
+ERROR
+test_tiny_d_rejected_without_traceback (test_integrity.RecordIntegrityTests.test_tiny_d_rejected_without_traceback) ... FAIL
+
+======================================================================
+ERROR: test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='duplicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 41, in test_duplicate_and_missing_are_rejected
+    summarize([self.cell], rows, 0, expected_reps=40)
+TypeError: summarize() got an unexpected keyword argument 'expected_reps'
+
+======================================================================
+ERROR: test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 41, in test_duplicate_and_missing_are_rejected
+    summarize([self.cell], rows, 0, expected_reps=40)
+TypeError: summarize() got an unexpected keyword argument 'expected_reps'
+
+======================================================================
+ERROR: test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 41, in test_duplicate_and_missing_are_rejected
+    summarize([self.cell], rows, 0, expected_reps=40)
+TypeError: summarize() got an unexpected keyword argument 'expected_reps'
+
+======================================================================
+ERROR: test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='unexpected')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 41, in test_duplicate_and_missing_are_rejected
+    summarize([self.cell], rows, 0, expected_reps=40)
+TypeError: summarize() got an unexpected keyword argument 'expected_reps'
+
+======================================================================
+ERROR: test_duplicate_and_missing_are_rejected (test_integrity.RecordIntegrityTests.test_duplicate_and_missing_are_rejected) (error='unexpected')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 41, in test_duplicate_and_missing_are_rejected
+    summarize([self.cell], rows, 0, expected_reps=40)
+TypeError: summarize() got an unexpected keyword argument 'expected_reps'
+
+======================================================================
+ERROR: test_entire_missing_cell_rejected (test_integrity.RecordIntegrityTests.test_entire_missing_cell_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 45, in test_entire_missing_cell_rejected
+    summarize([self.cell, grid()[0]], self.rows, 0, expected_reps=40)
+TypeError: summarize() got an unexpected keyword argument 'expected_reps'
+
+======================================================================
+ERROR: test_shuffled_csv_is_identical (test_integrity.RecordIntegrityTests.test_shuffled_csv_is_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 25, in test_shuffled_csv_is_identical
+    actual = summarize([self.cell], [{k: str(v) for k, v in r.items()} for r in reordered], 0)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/report.py", line 62, in summarize
+    result.update(rate_fields(name, event, condition))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/report.py", line 25, in rate_fields
+    num, den = int((mask & eligible).sum()), int(eligible.sum())
+                    ~~~~~^~~~~~~~~~
+TypeError: ufunc 'bitwise_and' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+
+======================================================================
+FAIL: test_tiny_d_rejected_without_traceback (test_integrity.RecordIntegrityTests.test_tiny_d_rejected_without_traceback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/20261202-39ef7443/unseen-mode--39ef7443--p01/test_integrity.py", line 53, in test_tiny_d_rejected_without_traceback
+    self.assertEqual(p.returncode, 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.798s
+
+FAILED (failures=1, errors=7)
