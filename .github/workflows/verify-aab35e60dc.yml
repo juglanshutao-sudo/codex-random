@@ -1,0 +1,18 @@
+name: Verify research batch aab35e60dc
+on:
+  push:
+    branches: [batch/20261202-aab35e60dc]
+    paths:
+      - '.github/workflows/verify-aab35e60dc.yml'
+      - '_lab/batches/20261202-aab35e60dc/checks.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 _lab/batches/20261202-aab35e60dc/run-checks.py
