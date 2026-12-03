@@ -57,9 +57,9 @@ function showSensitivity() {
     lastSensitivity=RaterBudget.sensitivity(lastMatrix,lastResult.maxPanel,lastResult.target);
     const all=lastSensitivity.rows;
     const visible=all.length<=15 ? all : [...all.slice(0,13),...all.slice(-2)];
-    const statuses={undefined:"Undefined",unreachable:"Unreachable","above budget":"Above budget","too few levels":"Too few levels"};
+    const statuses={undefined:"Undefined",unreachable:"Unreachable","above budget":"Above budget","too few levels":"Too few levels","outside numeric range":"Outside numeric range"};
     const text=c=>c.k===null?statuses[c.status]:c.k;
-    el("sensitivityRows").innerHTML=visible.map(r=>"<tr><td>"+r.scenario+"</td><td>"+text(r.relative)+"</td><td>"+text(r.absolute)+"</td></tr>").join("");
+    el("sensitivityRows").innerHTML=visible.map(r=>"<tr><td>"+r.scenario+(r.reason?"<small>"+r.reason+"</small>":"")+"</td><td>"+text(r.relative)+"</td><td>"+text(r.absolute)+"</td></tr>").join("");
     el("sensInfo").textContent="Target "+lastResult.target+" · limit "+lastResult.maxPanel+" · showing "+visible.length+" of "+all.length+" scenarios.";
     el("download").disabled=false;
   } catch(error) {

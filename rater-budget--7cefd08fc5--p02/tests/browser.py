@@ -60,6 +60,17 @@ with sync_playwright() as p:
         page.screenshot(path=str(out/(name+'-sensitivity.png')))
         page.locator('#preset').select_option('checker')
         assert 'Too few levels' in page.locator('#sensitivityRows').inner_text()
+        page.locator('#scores').fill((root/'examples/mixed-scale.csv').read_text())
+        page.locator('#form button').click()
+        assert page.locator('#sensitivityRows tr').count() == 6
+        assert 'Outside numeric range' in page.locator('#sensitivityRows tr').nth(4).inner_text()
+        assert page.locator('#sensitivityRows tr').last.inner_text().split()[-2:] == ['1','3']
+        with page.expect_download() as download:
+            page.locator('#download').click()
+        download.value.save_as(out/(name+'-mixed-scale.csv'))
+        assert (out/(name+'-mixed-scale.csv')).read_bytes() == (root/'evidence/v4/mixed-scale.csv').read_bytes()
+        page.locator('#sensitivity summary').evaluate("el=>el.scrollIntoView({block:'start'})")
+        page.screenshot(path=str(out/(name+'-mixed-scale.png')))
         assert not errors, errors
         print(name, width, height, 'target=.9 => 4 and 23; negative, missing, recovery pass')
         page.close()

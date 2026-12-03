@@ -29,23 +29,35 @@
     return [x < 0 ? -mantissa : mantissa, field ? field - 1075 : -1074];
   }
 
+  class NumericRangeError extends RangeError {}
+  function checkSpread(low,high) {
+    if (high>low && high-low<1e-100)
+      throw new NumericRangeError("Rescale scores to a spread of at least 1e-100.");
+  }
+
   function summarize(matrix, keepOmissions = false) {
     const n = matrix.length, r = matrix[0]?.length;
     if (!Array.isArray(matrix) || n < 2 || !Number.isInteger(r) || r < 2)
       throw Error("Use at least two subjects and two raters.");
     if (n * r > 100000) throw Error("Use 100,000 scores or fewer.");
     let unit = Infinity, low = Infinity, high = -Infinity;
+    const minima = keepOmissions ? Array(r).fill(Infinity) : null;
+    const maxima = keepOmissions ? Array(r).fill(-Infinity) : null;
     const rows = matrix.map(row => {
       if (!Array.isArray(row) || row.length !== r) throw Error("Every subject must have the same number of scores.");
-      return row.map(x => {
+      return row.map((x,j) => {
         if (!Number.isFinite(x) || Math.abs(x) > 1e100) throw Error("Use finite scores with magnitude at most 1e100.");
         low = Math.min(low,x); high = Math.max(high,x);
+        if (keepOmissions) {
+          minima[j]=Math.min(minima[j],x);
+          maxima[j]=Math.max(maxima[j],x);
+        }
         const pair = dyadic(x);
         if (pair[0]) unit = Math.min(unit,pair[1]);
         return pair;
       });
     });
-    if (high > low && high-low < 1e-100) throw Error("Rescale scores to a spread of at least 1e-100.");
+    checkSpread(low,high);
     if (!Number.isFinite(unit)) unit = 0;
     const columnSums = Array(r).fill(0n);
     const columnSquares = keepOmissions ? Array(r).fill(0n) : null;
@@ -67,7 +79,7 @@
       total += rowSum;
     }
     const columnSquareSum = columnSums.reduce((sum,v) => sum+v*v,0n);
-    return {n,r,unit,rowSquareSum,columnSquareSum,scoreSquareSum,total,columnSums,columnSquares,rowProducts};
+    return {n,r,unit,rowSquareSum,columnSquareSum,scoreSquareSum,total,columnSums,columnSquares,rowProducts,minima,maxima};
   }
 
   function fitSummary({n,r,unit,rowSquareSum,columnSquareSum,scoreSquareSum,total}) {
@@ -86,7 +98,7 @@
       const mantissa = Number(magnitude >> BigInt(shift))/Number(denominator);
       const normalizedExp = Math.floor(Math.log2(mantissa));
       const value = (mantissa / 2**normalizedExp) * 2**(2*unit+shift+normalizedExp);
-      if (value === 0) throw Error("A nonzero variance is too small to report. Rescale scores.");
+      if (value === 0) throw new NumericRangeError("A nonzero variance is too small to report. Rescale scores.");
       return sign*value;
     }
     const df = {subject:n-1,rater:r-1,residual:(n-1)*(r-1)};
@@ -162,26 +174,40 @@
   function sensitivity(matrix,maxPanel=20,target=0.8) {
     checkDesign(maxPanel,target);
     const s = summarize(matrix,true);
-    function describe(scenario,subjects,raters,fit) {
-      const unavailable = {status:"too few levels",k:null};
+    function describe(scenario,subjects,raters,fit,status="too few levels",reason) {
+      const unavailable = {status,k:null};
       const decisions = fit ? crossings(fit.bounded,maxPanel,target) : {relative:unavailable,absolute:unavailable};
-      return {scenario,subjects,raters,...decisions,raw:fit?.raw || null};
+      return {scenario,subjects,raters,...decisions,raw:fit?.raw || null,...(reason ? {reason} : {})};
     }
     const rows=[describe("Full sample",s.n,s.r,fitSummary(s))];
-    for (let j=0;j<s.r;j++) {
-      let fit=null;
-      if (s.r>2) {
-        const sum=s.columnSums[j], squares=s.columnSquares[j];
-        // Removing column j changes each row total by its score in column j.
-        fit=fitSummary({...s,r:s.r-1,total:s.total-sum,scoreSquareSum:s.scoreSquareSum-squares,
-          columnSquareSum:s.columnSquareSum-sum*sum,rowSquareSum:s.rowSquareSum-2n*s.rowProducts[j]+squares});
+    function subsetScenario(label,n,r,refit) {
+      if (n<2 || r<2) return describe(label,n,r,null);
+      try {
+        return describe(label,n,r,refit());
+      } catch (error) {
+        if (!(error instanceof NumericRangeError)) throw error;
+        return describe(label,n,r,null,"outside numeric range",error.message);
       }
-      rows.push(describe("Omit rater "+(j+1),s.n,s.r-1,fit));
+    }
+    // The most extreme remaining column is either the first or the second
+    // extremum. Retain ties, so deleting one of two tied columns stays valid.
+    const columnOrder = Array.from({length:s.r},(_,j)=>j);
+    const lowOrder=[...columnOrder].sort((a,b)=>s.minima[a]-s.minima[b]);
+    const highOrder=[...columnOrder].sort((a,b)=>s.maxima[b]-s.maxima[a]);
+    for (const j of columnOrder) {
+      rows.push(subsetScenario("Omit rater "+(j+1),s.n,s.r-1,()=>{
+        const lo=lowOrder[0]===j ? lowOrder[1] : lowOrder[0];
+        const hi=highOrder[0]===j ? highOrder[1] : highOrder[0];
+        checkSpread(s.minima[lo],s.maxima[hi]);
+        const sum=s.columnSums[j], squares=s.columnSquares[j];
+        return fitSummary({...s,r:s.r-1,total:s.total-sum,scoreSquareSum:s.scoreSquareSum-squares,
+          columnSquareSum:s.columnSquareSum-sum*sum,rowSquareSum:s.rowSquareSum-2n*s.rowProducts[j]+squares});
+      }));
     }
     for (let parity=0;parity<=1;parity++) {
       const subset=matrix.filter((_,i)=>i%2===parity);
-      rows.push(describe(parity===0 ? "Odd subject rows" : "Even subject rows",subset.length,s.r,
-        subset.length>=2 ? estimate(subset) : null));
+      rows.push(subsetScenario(parity===0 ? "Odd subject rows" : "Even subject rows",
+        subset.length,s.r,()=>estimate(subset)));
     }
     return {maxPanel,target,rows};
   }
@@ -192,6 +218,10 @@
     for (const row of result.rows)
       lines.push([row.scenario,row.subjects,row.raters,result.maxPanel,result.target,row.relative.status,row.relative.k,
         row.absolute.status,row.absolute.k,row.raw?.subject,row.raw?.rater,row.raw?.residual]);
+    if (result.rows.some(row => row.reason)) {
+      lines[0].push("reason");
+      result.rows.forEach((row,i) => lines[i+1].push(row.reason || ""));
+    }
     return lines.map(line=>line.join(",")).join("\n")+"\n";
   }
   const api = {parseMatrix,estimate,project,study,sensitivity,sensitivityCSV};
