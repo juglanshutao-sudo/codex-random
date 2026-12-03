@@ -1,0 +1,28 @@
+examples/blocked.json
+1 A3 → B3 → B2 | relays —
+south-blockade | turn north | stations {'A1': '32', 'B1': '31', 'C1': '32', 'A2': '31', 'B2': '23', 'C2': '32'}
+
+examples/junction.json
+1 B3 → A3 → A2 → B2 → B1 → C1 → C2 → C3 → B3 | relays A3,B2,C2
+2 B2 → A2 → A3 → B3 → S | relays A3,B3
+north-arrival | turn south | stations {'C2': '32', 'A3': '21', 'B3': '21', 'S': '23'}
+
+examples/opening.json
+in progress | turn south | stations {'A1': '12', 'C1': '23', 'E2': '31', 'A4': '31', 'C5': '23', 'E5': '12'}
+
+examples/switchback.json
+1 B3 → C3 → C2 → B2 → A2 → A1 | relays C3,A2
+2 A1 → A2 → B2 → C2 → C3 → B3 → S | relays A2,C3
+north-arrival | turn south | stations {'C1': '12', 'A2': '13', 'A3': '23', 'C3': '32', 'S': '13'}
+
+examples/threefold.json
+1 A2 → B2 | relays —
+2 B2 → A2 | relays —
+3 A2 → B2 | relays —
+4 B2 → A2 | relays —
+draw-repetition | turn south | stations {'A2': '12'}
+
+examples/vacancy.json
+1 C5 → C4 → C3 → D3 → D4 | relays D3
+2 D3 → C3 → B3 → B4 → C4 → D4 → D5 → C5 → S | relays B4,D4
+north-arrival | turn south | stations {'A4': '12', 'B4': '32', 'D4': '13', 'E4': '21', 'E5': '23', 'S': '31'}

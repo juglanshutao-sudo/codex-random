@@ -1,0 +1,41 @@
+{
+  "spectra": 45,
+  "matched": 45,
+  "counts": {
+    "within": 43,
+    "exceeds": 2,
+    "incomplete": 0
+  },
+  "max_time_offset_s": 0,
+  "absolute_tolerances": {
+    "dH_m": 0.02,
+    "dTp_s": 0.05,
+    "dTm02_s": 0.1
+  },
+  "integration_centers_Hz": [
+    0.0325,
+    0.485
+  ],
+  "integration_bandwidth_Hz": 0.465,
+  "residuals": {
+    "dH_m": {
+      "n": 45,
+      "mae": 0.002568915964231561,
+      "max_abs": 0.007030895936039672
+    },
+    "dTp_s": {
+      "n": 45,
+      "mae": 0.0015799154350417332,
+      "max_abs": 0.004814814814812607
+    },
+    "dTm02_s": {
+      "n": 45,
+      "mae": 0.02953923305625366,
+      "max_abs": 0.26344562966064444
+    }
+  },
+  "plotted": [
+    "46042",
+    "2005-01-15T00:00:00Z"
+  ]
+}

@@ -1,0 +1,3 @@
+// Does changing a binder preserve this lambda with an unknown body fragment?
+lam([a]pair(a, X)) = lam([b]pair(b, Y))
+d # (d c)*Y

@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "case": "transport",
+      "input": "a # X\nX = (a b)*Y\nY = b\nZ = m\n[c]C = [a]a",
+      "subsets": 32,
+      "exhaustive_cores": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "returned": [
+        1,
+        2,
+        3
+      ],
+      "replay": "Replayed 5 conflict steps and checked 3 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 1,
+          "witness": {
+            "X": "a",
+            "Y": "b"
+          },
+          "rejected_lines": [
+            "L1"
+          ]
+        },
+        {
+          "deletion": 2,
+          "witness": {
+            "X": "[w]w",
+            "Y": "b"
+          },
+          "rejected_lines": [
+            "L2"
+          ]
+        },
+        {
+          "deletion": 3,
+          "witness": {
+            "X": "[w]w",
+            "Y": "[w]w"
+          },
+          "rejected_lines": [
+            "L3"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "occurs",
+      "input": "X = pair(Y,Y)\nY = box(Z)\nW = leaf()\nZ = X",
+      "subsets": 16,
+      "exhaustive_cores": [
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "returned": [
+        1,
+        2,
+        4
+      ],
+      "replay": "Replayed 3 conflict steps and checked 3 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 1,
+          "witness": {
+            "X": "[w]w",
+            "Y": "box([w]w)",
+            "Z": "[w]w"
+          },
+          "rejected_lines": [
+            "L1"
+          ]
+        },
+        {
+          "deletion": 2,
+          "witness": {
+            "X": "pair([w]w, [w]w)",
+            "Y": "[w]w",
+            "Z": "pair([w]w, [w]w)"
+          },
+          "rejected_lines": [
+            "L2"
+          ]
+        },
+        {
+          "deletion": 4,
+          "witness": {
+            "X": "pair(box([w]w), box([w]w))",
+            "Y": "box([w]w)",
+            "Z": "[w]w"
+          },
+          "rejected_lines": [
+            "L4"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "capture",
+      "input": "[a]X = [b]Y\nY = pair(a,Z)\nZ = c\nW = e",
+      "subsets": 16,
+      "exhaustive_cores": [
+        [
+          1,
+          2
+        ]
+      ],
+      "returned": [
+        1,
+        2
+      ],
+      "replay": "Replayed 6 conflict steps and checked 2 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 1,
+          "witness": {
+            "X": "[w]w",
+            "Y": "pair(a, c)",
+            "Z": "c"
+          },
+          "rejected_lines": [
+            "L1"
+          ]
+        },
+        {
+          "deletion": 2,
+          "witness": {
+            "X": "[w]w",
+            "Y": "[w]w",
+            "Z": "c"
+          },
+          "rejected_lines": [
+            "L2"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "independent",
+      "input": "X = a\nX = b\nY = c\nY = d\nY = e",
+      "subsets": 32,
+      "exhaustive_cores": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "returned": [
+        4,
+        5
+      ],
+      "replay": "Replayed 2 conflict steps and checked 2 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 4,
+          "witness": {
+            "Y": "e"
+          },
+          "rejected_lines": [
+            "L4"
+          ]
+        },
+        {
+          "deletion": 5,
+          "witness": {
+            "Y": "d"
+          },
+          "rejected_lines": [
+            "L5"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unequal-sizes",
+      "input": "// Two independent contradictions of different sizes.\nX = a\nX = b\n\nY = c\nY = Z\nZ = d\n",
+      "subsets": 32,
+      "exhaustive_cores": [
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "returned": [
+        5,
+        6,
+        7
+      ],
+      "replay": "Replayed 3 conflict steps and checked 3 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 5,
+          "witness": {
+            "Y": "d",
+            "Z": "d"
+          },
+          "rejected_lines": [
+            "L5"
+          ]
+        },
+        {
+          "deletion": 6,
+          "witness": {
+            "Y": "c",
+            "Z": "d"
+          },
+          "rejected_lines": [
+            "L6"
+          ]
+        },
+        {
+          "deletion": 7,
+          "witness": {
+            "Y": "c",
+            "Z": "c"
+          },
+          "rejected_lines": [
+            "L7"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "duplicate-lines",
+      "input": "a # X\na # X\nX = a",
+      "subsets": 8,
+      "exhaustive_cores": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "returned": [
+        2,
+        3
+      ],
+      "replay": "Replayed 3 conflict steps and checked 2 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 2,
+          "witness": {
+            "X": "a"
+          },
+          "rejected_lines": [
+            "L2"
+          ]
+        },
+        {
+          "deletion": 3,
+          "witness": {
+            "X": "[w]w"
+          },
+          "rejected_lines": [
+            "L3"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "late-singleton",
+      "input": "X = a\nb # b",
+      "subsets": 4,
+      "exhaustive_cores": [
+        [
+          2
+        ]
+      ],
+      "returned": [
+        2
+      ],
+      "replay": "Replayed 1 conflict steps and checked 1 deletion witnesses.",
+      "ground_checks": [
+        {
+          "deletion": 2,
+          "witness": {},
+          "rejected_lines": [
+            "L2"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "empty",
+      "input": "// no constraints",
+      "subsets": 1,
+      "exhaustive_cores": [],
+      "returned": [],
+      "replay": "Ground witness satisfies all 0 constraints.",
+      "ground_checks": []
+    },
+    {
+      "case": "consistent",
+      "input": "[a]X = [b]b\na # [a]X",
+      "subsets": 4,
+      "exhaustive_cores": [],
+      "returned": [],
+      "replay": "Ground witness satisfies all 2 constraints.",
+      "ground_checks": []
+    }
+  ],
+  "subsets": 145,
+  "witnesses": 16
+}

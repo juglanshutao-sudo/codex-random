@@ -1,0 +1,551 @@
+{
+  "fresh_openings": 2702,
+  "unique_successor_edges_per_state_summed": 13764,
+  "oracle_bellman_mismatches": 0,
+  "outcomes": {
+    "D": 1242,
+    "L": 256,
+    "W": 1204
+  },
+  "maximum_decisive_distance": 8,
+  "lessons": {
+    "twins": {
+      "opening": {
+        "size": 3,
+        "turn": "north",
+        "stations": {
+          "A1": "12",
+          "B1": "23"
+        }
+      },
+      "best": {
+        "path": [
+          "A1",
+          "B1",
+          "B2",
+          "A2"
+        ],
+        "outcome": "W",
+        "distance": 5,
+        "relays": [
+          "B1"
+        ],
+        "in_focus": true,
+        "best": true,
+        "line": {
+          "moves": [
+            [
+              "A1",
+              "B1",
+              "B2",
+              "A2"
+            ],
+            [
+              "A2",
+              "B2"
+            ],
+            [
+              "B1",
+              "A1",
+              "A2",
+              "B2",
+              "B1"
+            ],
+            [
+              "B2",
+              "A2",
+              "A1"
+            ],
+            [
+              "B1",
+              "B2",
+              "B3",
+              "S"
+            ]
+          ],
+          "result": "north-arrival"
+        }
+      },
+      "first_move_outcomes": [
+        {
+          "path": [
+            "A1",
+            "B1",
+            "C1",
+            "C2"
+          ],
+          "relays": [
+            "B1"
+          ],
+          "outcome": "W",
+          "distance": 5,
+          "best": false
+        },
+        {
+          "path": [
+            "A1",
+            "B1",
+            "B2",
+            "A2"
+          ],
+          "relays": [
+            "B1"
+          ],
+          "outcome": "W",
+          "distance": 5,
+          "best": true
+        },
+        {
+          "path": [
+            "A1",
+            "B1",
+            "B2",
+            "C2"
+          ],
+          "relays": [
+            "B1"
+          ],
+          "outcome": "W",
+          "distance": 5,
+          "best": false
+        },
+        {
+          "path": [
+            "A1",
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "relays": [
+            "B1"
+          ],
+          "outcome": "W",
+          "distance": 5,
+          "best": false
+        },
+        {
+          "path": [
+            "A1",
+            "A2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 6,
+          "best": false
+        },
+        {
+          "path": [
+            "B1",
+            "C1",
+            "C2"
+          ],
+          "relays": [],
+          "outcome": "D",
+          "distance": null,
+          "best": false
+        },
+        {
+          "path": [
+            "B1",
+            "B2",
+            "A2"
+          ],
+          "relays": [],
+          "outcome": "D",
+          "distance": null,
+          "best": false
+        },
+        {
+          "path": [
+            "B1",
+            "B2",
+            "C2"
+          ],
+          "relays": [],
+          "outcome": "D",
+          "distance": null,
+          "best": false
+        },
+        {
+          "path": [
+            "B1",
+            "B2",
+            "B3"
+          ],
+          "relays": [],
+          "outcome": "D",
+          "distance": null,
+          "best": false
+        }
+      ]
+    },
+    "hold": {
+      "opening": {
+        "size": 3,
+        "turn": "south",
+        "stations": {
+          "B1": "21",
+          "B2": "13"
+        }
+      },
+      "best": {
+        "path": [
+          "B2",
+          "B1",
+          "A1",
+          "A2"
+        ],
+        "outcome": "D",
+        "distance": null,
+        "relays": [
+          "B1"
+        ],
+        "in_focus": true,
+        "best": true,
+        "line": {
+          "moves": [
+            [
+              "B2",
+              "B1",
+              "A1",
+              "A2"
+            ],
+            [
+              "B1",
+              "A1"
+            ],
+            [
+              "A2",
+              "B2"
+            ],
+            [
+              "A1",
+              "A2"
+            ],
+            [
+              "A2",
+              "A1"
+            ],
+            [
+              "A1",
+              "A2"
+            ],
+            [
+              "A2",
+              "A1"
+            ]
+          ],
+          "result": "draw-repetition"
+        }
+      },
+      "first_move_outcomes": [
+        {
+          "path": [
+            "B2",
+            "B1",
+            "A1",
+            "A2"
+          ],
+          "relays": [
+            "B1"
+          ],
+          "outcome": "D",
+          "distance": null,
+          "best": true
+        },
+        {
+          "path": [
+            "B2",
+            "B1",
+            "C1",
+            "C2"
+          ],
+          "relays": [
+            "B1"
+          ],
+          "outcome": "D",
+          "distance": null,
+          "best": true
+        },
+        {
+          "path": [
+            "B2",
+            "A2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 4,
+          "best": false
+        },
+        {
+          "path": [
+            "B2",
+            "C2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 4,
+          "best": false
+        },
+        {
+          "path": [
+            "B2",
+            "B3"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        }
+      ]
+    },
+    "delay": {
+      "opening": {
+        "size": 3,
+        "turn": "south",
+        "stations": {
+          "A3": "21",
+          "C3": "31"
+        }
+      },
+      "best": {
+        "path": [
+          "A3",
+          "B3",
+          "C3",
+          "C2",
+          "C1",
+          "B1"
+        ],
+        "outcome": "L",
+        "distance": 6,
+        "relays": [
+          "C3"
+        ],
+        "in_focus": true,
+        "best": true,
+        "line": {
+          "moves": [
+            [
+              "A3",
+              "B3",
+              "C3",
+              "C2",
+              "C1",
+              "B1"
+            ],
+            [
+              "B1",
+              "A1",
+              "A2"
+            ],
+            [
+              "C3",
+              "C2"
+            ],
+            [
+              "A2",
+              "B2",
+              "C2",
+              "C3"
+            ],
+            [
+              "C3",
+              "B3",
+              "B2"
+            ],
+            [
+              "B2",
+              "B3",
+              "S"
+            ]
+          ],
+          "result": "north-arrival"
+        }
+      },
+      "first_move_outcomes": [
+        {
+          "path": [
+            "A3",
+            "A2",
+            "A1"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 4,
+          "best": false
+        },
+        {
+          "path": [
+            "A3",
+            "A2",
+            "B2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "A3",
+            "B3",
+            "B2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "A3",
+            "B3",
+            "C3",
+            "C2",
+            "C1",
+            "B1"
+          ],
+          "relays": [
+            "C3"
+          ],
+          "outcome": "L",
+          "distance": 6,
+          "best": true
+        },
+        {
+          "path": [
+            "A3",
+            "B3",
+            "C3",
+            "C2",
+            "B2",
+            "B1"
+          ],
+          "relays": [
+            "C3"
+          ],
+          "outcome": "L",
+          "distance": 6,
+          "best": true
+        },
+        {
+          "path": [
+            "A3",
+            "B3",
+            "C3",
+            "C2",
+            "B2",
+            "A2"
+          ],
+          "relays": [
+            "C3"
+          ],
+          "outcome": "L",
+          "distance": 6,
+          "best": true
+        },
+        {
+          "path": [
+            "A3",
+            "B3",
+            "C3",
+            "C2",
+            "B2",
+            "B3"
+          ],
+          "relays": [
+            "C3"
+          ],
+          "outcome": "L",
+          "distance": 6,
+          "best": true
+        },
+        {
+          "path": [
+            "C3",
+            "C2",
+            "C1",
+            "B1"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "C3",
+            "C2",
+            "B2",
+            "B1"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "C3",
+            "C2",
+            "B2",
+            "A2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "C3",
+            "C2",
+            "B2",
+            "B3"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "C3",
+            "B3",
+            "B2",
+            "B1"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "C3",
+            "B3",
+            "B2",
+            "A2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        },
+        {
+          "path": [
+            "C3",
+            "B3",
+            "B2",
+            "C2"
+          ],
+          "relays": [],
+          "outcome": "L",
+          "distance": 2,
+          "best": false
+        }
+      ]
+    }
+  }
+}

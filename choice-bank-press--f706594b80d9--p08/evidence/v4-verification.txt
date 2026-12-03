@@ -1,0 +1,31 @@
+test_explicit_full_limit_and_schema_defaults_are_equivalent (test_cardinality.InteractionLimits.test_explicit_full_limit_and_schema_defaults_are_equivalent) ... ok
+test_restricted_or_infeasible_does_not_publish_report (test_cardinality.InteractionLimits.test_restricted_or_infeasible_does_not_publish_report) ... ok
+test_scoring_refuses_illegal_responses (test_cardinality.InteractionLimits.test_scoring_refuses_illegal_responses) ... ok
+test_single_declaration_cannot_back_select_many_interaction (test_cardinality.InteractionLimits.test_single_declaration_cannot_back_select_many_interaction) ... ok
+test_absolute_threshold_and_smallest_scoring_increment (test_player_scores.PlayerScores.test_absolute_threshold_and_smallest_scoring_increment) ... ok
+test_nonfinite_and_absent_scores_fail (test_player_scores.PlayerScores.test_nonfinite_and_absent_scores_fail) ... ok
+test_reported_browser_roundoff (test_player_scores.PlayerScores.test_reported_browser_roundoff) ... ok
+test_atomic_failure_and_repair (test_press.PressTests.test_atomic_failure_and_repair) ... ok
+test_comment_inside_multiline_question (test_press.PressTests.test_comment_inside_multiline_question) ... ok
+test_demo_reproducible (test_press.PressTests.test_demo_reproducible) ... ok
+test_escapes_multiline_xml_and_duplicate_titles (test_press.PressTests.test_escapes_multiline_xml_and_duplicate_titles) ... ok
+test_feedback_visibility (test_press.PressTests.test_feedback_visibility) ... ok
+test_plain_html_character_data (test_press.PressTests.test_plain_html_character_data) ... ok
+test_source_oracle_all_scores (test_press.PressTests.test_source_oracle_all_scores) ... ok
+test_syntax_locations (test_press.PressTests.test_syntax_locations) ... ok
+test_tampered_score_does_not_publish_review (test_press.PressTests.test_tampered_score_does_not_publish_review) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.670s
+
+OK
+
+Decimal positive-scoring control, official item XSD
+Compiled 10 SHA-256-verified official schema documents
+VALID items/ITEM_0001.xml dfb377eac70486fd9e75209fe8706d4cf33030ed3fb5a922b875081e774fd2f1
+REJECTED negative control (missing required item identifier)
+
+Decimal negative-scoring control, official item XSD
+Compiled 10 SHA-256-verified official schema documents
+VALID items/ITEM_0001.xml b96ba89f540a6c9219d947c6422846546665f4039132a18b4757cd25de51431e
+REJECTED negative control (missing required item identifier)

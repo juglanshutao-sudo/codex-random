@@ -1,0 +1,15 @@
+input '(a b)(b c)*X = a'
+bindings {'X': 'c'} fresh [] conflict None
+rules ['bind']
+input '[a]X = [b]X'
+bindings {} fresh [('a', 'X'), ('b', 'X')] conflict None
+rules ['rename-binder', 'fresh-suspension', 'disagreement', 'fresh-suspension', 'fresh-suspension']
+input '[a]X = [b]Y\nY = a'
+bindings {'X': 'b', 'Y': 'a'} fresh [] conflict {'reason': 'atom occurs free', 'source': 'L1.guard.recheck', 'goal': 'a # a'}
+rules ['rename-binder', 'fresh-suspension', 'bind', 'bind', 'conflict']
+input 'X = f(Y)\nY = (a b)*X'
+bindings {'X': 'f(Y)'} fresh [] conflict {'reason': 'occurs check', 'source': 'L2', 'goal': 'Y = f((a b)*Y)'}
+rules ['bind', 'conflict']
+input '[a][a]a = [b][c]c'
+bindings {} fresh [] conflict None
+rules ['rename-binder', 'fresh-abstraction', 'fresh-atom', 'rename-binder', 'fresh-atom', 'same-atom']

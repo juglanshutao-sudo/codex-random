@@ -1,0 +1,10 @@
+{
+  "version": "1.1",
+  "uri": "https://example.org/releases/simultaneous",
+  "publishedDate": "2024-03-02T12:00:00Z",
+  "publisher": {"name": "Tender Rewind example publisher"},
+  "releases": [
+    {"ocid":"ocds-example-tie","id":"notice-A","date":"2024-03-01T12:00:00Z","tag":["tenderUpdate"],"initiationType":"tender","tender":{"id":"T1","value":{"currency":"USD","amount":110}}},
+    {"ocid":"ocds-example-tie","id":"notice-B","date":"2024-03-01T14:00:00+02:00","tag":["tenderUpdate"],"initiationType":"tender","tender":{"id":"T1","value":{"currency":"USD","amount":120}}}
+  ]
+}

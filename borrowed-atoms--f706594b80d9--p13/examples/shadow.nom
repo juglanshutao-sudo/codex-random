@@ -1,0 +1,2 @@
+// The innermost binder shadows the outer occurrence of the same name.
+[a][a]pair(a, X) = [b][c]pair(c, c)

@@ -1,0 +1,46 @@
+{
+  "spectra": 12,
+  "matched": 12,
+  "counts": {
+    "within": 12,
+    "exceeds": 0,
+    "incomplete": 0
+  },
+  "max_time_offset_s": 2400.0,
+  "absolute_tolerances": {
+    "dH_m": 0.02,
+    "dTp_s": 0.05,
+    "dTm02_s": 0.1
+  },
+  "integration_centers_Hz": [
+    0.0325,
+    0.485
+  ],
+  "integration_bandwidth_Hz": 0.465,
+  "residuals": {
+    "dH_m": {
+      "n": 12,
+      "mae": 0.002336677378321328,
+      "max_abs": 0.004788129740676883
+    },
+    "dTp_s": {
+      "n": 12,
+      "mae": 0.00222525042510191,
+      "max_abs": 0.004814814814812607
+    },
+    "dTm02_s": {
+      "n": 12,
+      "mae": 0.004456642632585384,
+      "max_abs": 0.010524211756802515
+    }
+  },
+  "plotted": null,
+  "matching_strategy": "ordered",
+  "station_assignments": {
+    "46042": {
+      "matched": 12,
+      "total_absolute_offset_s": 28800.0,
+      "multiple_optimal_pair_sets": false
+    }
+  }
+}

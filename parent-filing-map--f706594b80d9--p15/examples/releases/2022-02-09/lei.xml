@@ -1,0 +1,872 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lei:LEIData xmlns:gleif="http://www.gleif.org/concatenated-file/header-extension/2.0" xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+  <lei:LEIHeader>
+    <lei:ContentDate>2022-02-09T19:06:43Z</lei:ContentDate>
+    <lei:Originator>506700GE1G29325QX363</lei:Originator>
+    <lei:FileContent>GLEIF_FULL_PUBLISHED</lei:FileContent>
+    <lei:RecordCount>18</lei:RecordCount>
+    <lei:Extension>
+      <gleif:Sources>
+        <gleif:Source>
+          <gleif:ContentDate>2022-02-09T18:14:37Z</gleif:ContentDate>
+          <gleif:Originator>TEST00HRVYC4JFTR1624</gleif:Originator>
+          <gleif:RecordCount>4</gleif:RecordCount>
+        </gleif:Source>
+        <gleif:Source>
+          <gleif:ContentDate>2022-02-09T18:14:37Z</gleif:ContentDate>
+          <gleif:Originator>TEST00OMTOGX9Z6IN826</gleif:Originator>
+          <gleif:RecordCount>14</gleif:RecordCount>
+        </gleif:Source>
+      </gleif:Sources>
+    </lei:Extension>
+  </lei:LEIHeader>
+  <lei:LEIRecords>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00HRVYC4JFTR1624</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>ManagingLOU Still Using the Old Formats</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.951+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.951+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.951+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00HRVYC4JFTR1624</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00CMZ8YXZLN58Z28</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Fund Managing Entity</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2015-04-21T12:34:56.789+02:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.983+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>LAPSED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2016-04-21T12:34:56.789+02:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00HRVYC4JFTR1624</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00KMU5Y1N9KOLO09</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Umbrella Fund Name - Sub-Fund Name One (CDF 2.1)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>FUND</lei:EntityCategory>
+        <lei:AssociatedEntity type="FUND_FAMILY">
+          <lei:AssociatedLEI>TEST00CMZ8YXZLN58Z28</lei:AssociatedLEI>
+        </lei:AssociatedEntity>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.990+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.990+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.990+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00HRVYC4JFTR1624</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00PYMIZZ9B75I024</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Merged Entity Name (CDF 2.1)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityExpirationDate>2021-12-31T00:00:00+01:00</lei:EntityExpirationDate>
+        <lei:EntityExpirationReason>CORPORATE_ACTION</lei:EntityExpirationReason>
+        <lei:SuccessorEntity>
+          <lei:SuccessorEntityName>Successor Entity Name (No LEI)</lei:SuccessorEntityName>
+        </lei:SuccessorEntity>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2014-11-21T12:34:56.789+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:37.011+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>MERGED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2021-11-21T12:34:56.789+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00HRVYC4JFTR1624</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00OMTOGX9Z6IN826</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>ManagingLOU Already Using the New Formats</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>GENERAL</lei:EntityCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2005-04-01T00:00:00+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.915+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.915+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.915+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST000TASYDG4PVGX76</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">CDF 3.1 Full Sample - Legal Name</lei:LegalName>
+        <lei:OtherEntityNames>
+          <lei:OtherEntityName type="ALTERNATIVE_LANGUAGE_LEGAL_NAME" xml:lang="fr">CDF 3.1 Échantillon complet - Nom légal</lei:OtherEntityName>
+          <lei:OtherEntityName type="PREVIOUS_LEGAL_NAME" xml:lang="en">Previous Legal Name</lei:OtherEntityName>
+          <lei:OtherEntityName type="TRADING_OR_OPERATING_NAME" xml:lang="en">Trading or Operating Name</lei:OtherEntityName>
+        </lei:OtherEntityNames>
+        <lei:TransliteratedOtherEntityNames>
+          <lei:TransliteratedOtherEntityName type="AUTO_ASCII_TRANSLITERATED_LEGAL_NAME" xml:lang="en">cdf 31 full sample legal name</lei:TransliteratedOtherEntityName>
+        </lei:TransliteratedOtherEntityNames>
+        <lei:LegalAddress xml:lang="fr">
+          <lei:FirstAddressLine>Adresse légale première ligne</lei:FirstAddressLine>
+          <lei:AddressNumber>Numéro d'adresse légale</lei:AddressNumber>
+          <lei:AddressNumberWithinBuilding>Numéro d'adresse légale dans le bâtiment</lei:AddressNumberWithinBuilding>
+          <lei:MailRouting>Adresse légale Routage du courrier</lei:MailRouting>
+          <lei:AdditionalAddressLine>Adresse légale Ligne d'adresse supplémentaire 1</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Adresse légale Ligne d'adresse supplémentaire 2</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Adresse légale Ligne d'adresse supplémentaire 3</lei:AdditionalAddressLine>
+          <lei:City>Adresse légale Ville</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+          <lei:PostalCode>123 456</lei:PostalCode>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress xml:lang="fr">
+          <lei:FirstAddressLine>Adresse du siège social première ligne</lei:FirstAddressLine>
+          <lei:AddressNumber>Numéro d'adresse du siège social</lei:AddressNumber>
+          <lei:AddressNumberWithinBuilding>Numéro d'adresse du siège social dans le bâtiment</lei:AddressNumberWithinBuilding>
+          <lei:MailRouting>Adresse du siège social Routage du courrier</lei:MailRouting>
+          <lei:AdditionalAddressLine>Adresse du siège social Ligne d'adresse supplémentaire 1</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Adresse du siège social Ligne d'adresse supplémentaire 2</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Adresse du siège social Ligne d'adresse supplémentaire 3</lei:AdditionalAddressLine>
+          <lei:City>Adresse du siège social Ville</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+          <lei:PostalCode>123 456</lei:PostalCode>
+        </lei:HeadquartersAddress>
+        <lei:OtherAddresses>
+          <lei:OtherAddress xml:lang="en" type="ALTERNATIVE_LANGUAGE_LEGAL_ADDRESS">
+            <lei:FirstAddressLine>Legal Address First Line</lei:FirstAddressLine>
+            <lei:AddressNumber>Legal Address Number</lei:AddressNumber>
+            <lei:AddressNumberWithinBuilding>Legal Address Number Within Building</lei:AddressNumberWithinBuilding>
+            <lei:MailRouting>Legal Address Mail Routing</lei:MailRouting>
+            <lei:AdditionalAddressLine>Legal Address Additional Address Line 1</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Legal Address Additional Address Line 2</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Legal Address Additional Address Line 3</lei:AdditionalAddressLine>
+            <lei:City>Legal Address City</lei:City>
+            <lei:Region>CA-QC</lei:Region>
+            <lei:Country>CA</lei:Country>
+            <lei:PostalCode>123 456</lei:PostalCode>
+          </lei:OtherAddress>
+          <lei:OtherAddress xml:lang="en" type="ALTERNATIVE_LANGUAGE_HEADQUARTERS_ADDRESS">
+            <lei:FirstAddressLine>Headquarters Address First Line</lei:FirstAddressLine>
+            <lei:AddressNumber>Headquarters Address Number</lei:AddressNumber>
+            <lei:AddressNumberWithinBuilding>Headquarters Address Number Within Building</lei:AddressNumberWithinBuilding>
+            <lei:MailRouting>Headquarters Address Mail Routing</lei:MailRouting>
+            <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 1</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 2</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 3</lei:AdditionalAddressLine>
+            <lei:City>Headquarters Address City</lei:City>
+            <lei:Region>CA-QC</lei:Region>
+            <lei:Country>CA</lei:Country>
+            <lei:PostalCode>123 456</lei:PostalCode>
+          </lei:OtherAddress>
+        </lei:OtherAddresses>
+        <lei:TransliteratedOtherAddresses>
+          <lei:TransliteratedOtherAddress xml:lang="fr" type="AUTO_ASCII_TRANSLITERATED_LEGAL_ADDRESS">
+            <lei:FirstAddressLine>Adresse legale premiere ligne</lei:FirstAddressLine>
+            <lei:AddressNumber>Numero d'adresse legale</lei:AddressNumber>
+            <lei:AddressNumberWithinBuilding>Numero d'adresse legale dans le batiment</lei:AddressNumberWithinBuilding>
+            <lei:MailRouting>Adresse legale Routage du courrier</lei:MailRouting>
+            <lei:AdditionalAddressLine>Adresse legale Ligne d'adresse supplementaire 1</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Adresse legale Ligne d'adresse supplementaire 2</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Adresse legale Ligne d'adresse supplementaire 3</lei:AdditionalAddressLine>
+            <lei:City>Adresse legale Ville</lei:City>
+            <lei:Region>CA-ON</lei:Region>
+            <lei:Country>CA</lei:Country>
+            <lei:PostalCode>123 456</lei:PostalCode>
+          </lei:TransliteratedOtherAddress>
+          <lei:TransliteratedOtherAddress xml:lang="fr" type="AUTO_ASCII_TRANSLITERATED_HEADQUARTERS_ADDRESS">
+            <lei:FirstAddressLine>Adresse du siege social premiere ligne</lei:FirstAddressLine>
+            <lei:AddressNumber>Numero d'adresse du siege social</lei:AddressNumber>
+            <lei:AddressNumberWithinBuilding>Numero d'adresse du siege social dans le batiment</lei:AddressNumberWithinBuilding>
+            <lei:MailRouting>Adresse du siege social Routage du courrier</lei:MailRouting>
+            <lei:AdditionalAddressLine>Adresse du siege social Ligne d'adresse supplementaire 1</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Adresse du siege social Ligne d'adresse supplementaire 2</lei:AdditionalAddressLine>
+            <lei:AdditionalAddressLine>Adresse du siege social Ligne d'adresse supplementaire 3</lei:AdditionalAddressLine>
+            <lei:City>Adresse du siege social Ville</lei:City>
+            <lei:Region>CA-ON</lei:Region>
+            <lei:Country>CA</lei:Country>
+            <lei:PostalCode>123 456</lei:PostalCode>
+          </lei:TransliteratedOtherAddress>
+        </lei:TransliteratedOtherAddresses>
+        <lei:RegistrationAuthority>
+          <lei:RegistrationAuthorityID>RA888888</lei:RegistrationAuthorityID>
+          <lei:OtherRegistrationAuthorityID>Registration Authority Name</lei:OtherRegistrationAuthorityID>
+          <lei:RegistrationAuthorityEntityID>Registration Authority Entity ID</lei:RegistrationAuthorityEntityID>
+        </lei:RegistrationAuthority>
+        <lei:LegalJurisdiction>CA-QC</lei:LegalJurisdiction>
+        <lei:EntityCategory>RESIDENT_GOVERNMENT_ENTITY</lei:EntityCategory>
+        <lei:EntitySubCategory>STATE_GOVERNMENT</lei:EntitySubCategory>
+        <lei:LegalForm>
+          <lei:EntityLegalFormCode>8888</lei:EntityLegalFormCode>
+          <lei:OtherLegalForm>Other Legal Form Name</lei:OtherLegalForm>
+        </lei:LegalForm>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2020-01-01T00:00:00Z</lei:EntityCreationDate>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00TMK9T49CEL2767</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00R8J7OTMF1AQX48</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorEntityName xml:lang="en">Successor 3 Legal Name</lei:SuccessorEntityName>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorEntityName xml:lang="fr">Nom Légal du Successeur Quatre</lei:SuccessorEntityName>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST0033WLIZ5R2IE259</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:LegalEntityEvents>
+          <lei:LegalEntityEvent group_type="CHANGE_LEGAL_FORM_AND_NAME" event_status="COMPLETED" group_id="abc123">
+            <lei:LegalEntityEventType>CHANGE_LEGAL_NAME</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2022-01-01T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2022-02-09T19:14:36.953+01:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>ACCOUNTS_FILING</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.file</lei:ValidationReference>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="CHANGE_LEGAL_FORM_AND_NAME" event_status="COMPLETED" group_id="abc123">
+            <lei:LegalEntityEventType>CHANGE_LEGAL_FORM</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2022-01-01T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2022-02-09T19:14:36.953+01:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>ACCOUNTS_FILING</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.file</lei:ValidationReference>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="CHANGE_LEGAL_FORM_AND_NAME" event_status="IN_PROGRESS" group_id="xyz890">
+            <lei:LegalEntityEventType>CHANGE_LEGAL_NAME</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2022-01-01T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2021-10-15T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>CONTRACTS</lei:ValidationDocuments>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:LegalName">CDF 3.1 Full Sample - Legal Name</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="CHANGE_LEGAL_FORM_AND_NAME" event_status="IN_PROGRESS" group_id="xyz890">
+            <lei:LegalEntityEventType>CHANGE_LEGAL_FORM</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2022-01-01T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2021-10-15T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>CONTRACTS</lei:ValidationDocuments>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:LegalForm/lei:EntityLegalFormCode">8888</lei:AffectedField>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:LegalForm/lei:OtherLegalForm">Other Legal Form Name</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>SPINOFF</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2021-06-30T00:00:00.000+02:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2021-10-15T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>SUPPORTING_DOCUMENTS</lei:ValidationDocuments>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST00TMK9T49CEL2767</lei:AffectedField>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST00R8J7OTMF1AQX48</lei:AffectedField>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorEntityName">Successor 3 Legal Name</lei:AffectedField>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorEntityName">Nom Légal du Successeur Quatre</lei:AffectedField>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST0033WLIZ5R2IE259</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+        </lei:LegalEntityEvents>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2020-01-11T12:34:56.789+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.953+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-01-11T12:34:56.789+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+        <lei:ValidationSources>ENTITY_SUPPLIED_ONLY</lei:ValidationSources>
+        <lei:ValidationAuthority>
+          <lei:ValidationAuthorityID>RA888888</lei:ValidationAuthorityID>
+          <lei:OtherValidationAuthorityID>Validation Authority Name</lei:OtherValidationAuthorityID>
+          <lei:ValidationAuthorityEntityID>Validation Authority Entity ID</lei:ValidationAuthorityEntityID>
+        </lei:ValidationAuthority>
+        <lei:OtherValidationAuthorities>
+          <lei:OtherValidationAuthority>
+            <lei:ValidationAuthorityID>RA888888</lei:ValidationAuthorityID>
+            <lei:OtherValidationAuthorityID>Additional Validation Authority 1 Name</lei:OtherValidationAuthorityID>
+            <lei:ValidationAuthorityEntityID>Additional Validation Authority 1 Entity ID</lei:ValidationAuthorityEntityID>
+          </lei:OtherValidationAuthority>
+          <lei:OtherValidationAuthority>
+            <lei:ValidationAuthorityID>RA888888</lei:ValidationAuthorityID>
+            <lei:OtherValidationAuthorityID>Additional Validation Authority 2 Name</lei:OtherValidationAuthorityID>
+            <lei:ValidationAuthorityEntityID>Additional Validation Authority 2 Entity ID</lei:ValidationAuthorityEntityID>
+          </lei:OtherValidationAuthority>
+        </lei:OtherValidationAuthorities>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00MQAW5HO72MA343</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">CDF 3.1 Full Sample Direct and Ultimate Parent</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-ON</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-ON</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:LegalJurisdiction>CA</lei:LegalJurisdiction>
+        <lei:EntityCategory>RESIDENT_GOVERNMENT_ENTITY</lei:EntityCategory>
+        <lei:EntitySubCategory>CENTRAL_GOVERNMENT</lei:EntitySubCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2021-06-30T00:00:00.000+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.953+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.953+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.953+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00TMK9T49CEL2767</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">Successor Entity 1 Record (for TEST000TASYDG4PVGX76)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:LegalJurisdiction>CA-QC</lei:LegalJurisdiction>
+        <lei:EntityCategory>RESIDENT_GOVERNMENT_ENTITY</lei:EntityCategory>
+        <lei:EntitySubCategory>LOCAL_GOVERNMENT</lei:EntitySubCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2021-06-30T00:00:00.000+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.953+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.953+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.953+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00R8J7OTMF1AQX48</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">Successor Entity 2 Record (for TEST000TASYDG4PVGX76)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:LegalJurisdiction>CA-QC</lei:LegalJurisdiction>
+        <lei:EntityCategory>RESIDENT_GOVERNMENT_ENTITY</lei:EntityCategory>
+        <lei:EntitySubCategory>SOCIAL_SECURITY</lei:EntitySubCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2021-06-30T00:00:00.000+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.953+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.953+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.953+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST0033WLIZ5R2IE259</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">Successor Entity 5 Record (for TEST000TASYDG4PVGX76)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Region>CA-QC</lei:Region>
+          <lei:Country>CA</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:LegalJurisdiction>CA-QC</lei:LegalJurisdiction>
+        <lei:EntityCategory>RESIDENT_GOVERNMENT_ENTITY</lei:EntityCategory>
+        <lei:EntitySubCategory>LOCAL_GOVERNMENT</lei:EntitySubCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2021-06-30T00:00:00.000+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.954+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.954+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.954+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00CFPLJNM9ZT5A04</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">CDF 3.1 Sample with Multiple Successor Entities</lei:LegalName>
+        <lei:LegalAddress xml:lang="en">
+          <lei:FirstAddressLine>Legal Address First Line</lei:FirstAddressLine>
+          <lei:AddressNumber>Legal Address Number</lei:AddressNumber>
+          <lei:AddressNumberWithinBuilding>Legal Address Number Within Building</lei:AddressNumberWithinBuilding>
+          <lei:MailRouting>Legal Address Mail Routing</lei:MailRouting>
+          <lei:AdditionalAddressLine>Legal Address Additional Address Line 1</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Legal Address Additional Address Line 2</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Legal Address Additional Address Line 3</lei:AdditionalAddressLine>
+          <lei:City>Legal Address City</lei:City>
+          <lei:Region>GB-ENG</lei:Region>
+          <lei:Country>GB</lei:Country>
+          <lei:PostalCode>123 456</lei:PostalCode>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress xml:lang="en">
+          <lei:FirstAddressLine>Headquarters Address First Line</lei:FirstAddressLine>
+          <lei:AddressNumber>Headquarters Address Number</lei:AddressNumber>
+          <lei:AddressNumberWithinBuilding>Headquarters Address Number Within Building</lei:AddressNumberWithinBuilding>
+          <lei:MailRouting>Headquarters Address Mail Routing</lei:MailRouting>
+          <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 1</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 2</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 3</lei:AdditionalAddressLine>
+          <lei:City>Headquarters Address City</lei:City>
+          <lei:Region>GB-ENG</lei:Region>
+          <lei:Country>GB</lei:Country>
+          <lei:PostalCode>123 456</lei:PostalCode>
+        </lei:HeadquartersAddress>
+        <lei:RegistrationAuthority>
+          <lei:RegistrationAuthorityID>RA000585</lei:RegistrationAuthorityID>
+          <lei:RegistrationAuthorityEntityID>Registration Authority Entity ID</lei:RegistrationAuthorityEntityID>
+        </lei:RegistrationAuthority>
+        <lei:LegalJurisdiction>GB</lei:LegalJurisdiction>
+        <lei:EntityCategory>GENERAL</lei:EntityCategory>
+        <lei:LegalForm>
+          <lei:EntityLegalFormCode>HX6D</lei:EntityLegalFormCode>
+        </lei:LegalForm>
+        <lei:EntityStatus>INACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2015-01-01T00:00:00Z</lei:EntityCreationDate>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00NLEUNOT4RLHG91</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorEntityName xml:lang="en">Successor 2 Legal Name</lei:SuccessorEntityName>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00TRLGPML17ONA17</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorEntityName xml:lang="en">Successor 4 Legal Name</lei:SuccessorEntityName>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00DKTUNCA5A7N881</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:LegalEntityEvents>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>MERGERS_AND_ACQUISITIONS</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2022-01-31T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2022-02-09T19:14:36.967+01:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>OTHER_OFFICIAL_DOCUMENTS</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.document</lei:ValidationReference>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST00DKTUNCA5A7N881</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>SPINOFF</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2021-01-31T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2021-06-13T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>CONTRACTS</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.document</lei:ValidationReference>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorEntityName">Successor 4 Legal Name</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>SPINOFF</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2020-01-31T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2020-02-14T12:34:56.789+01:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>SUPPORTING_DOCUMENTS</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.document</lei:ValidationReference>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST00TRLGPML17ONA17</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>SPINOFF</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2019-01-31T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2019-04-05T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>REGULATORY_FILING</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.document</lei:ValidationReference>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorEntityName">Successor 2 Legal Name</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>SPINOFF</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2018-01-31T00:00:00.000+01:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2018-03-31T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>ACCOUNTS_FILING</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.document</lei:ValidationReference>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST00NLEUNOT4RLHG91</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+        </lei:LegalEntityEvents>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2018-01-04T12:34:56.789+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.967+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>RETIRED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-01-04T12:34:56.789+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+        <lei:ValidationSources>FULLY_CORROBORATED</lei:ValidationSources>
+        <lei:ValidationAuthority>
+          <lei:ValidationAuthorityID>RA000585</lei:ValidationAuthorityID>
+          <lei:ValidationAuthorityEntityID>Validation Authority Entity ID</lei:ValidationAuthorityEntityID>
+        </lei:ValidationAuthority>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00NLEUNOT4RLHG91</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Successor Entity 1 Record (for TEST00CFPLJNM9ZT5A04)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>GENERAL</lei:EntityCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2018-01-31T00:00:00.00+01:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.967+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.967+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.967+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00TRLGPML17ONA17</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Successor Entity 3 Record (for TEST00CFPLJNM9ZT5A04)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>GENERAL</lei:EntityCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2020-01-31T00:00:00.00+01:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.967+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.967+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.967+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00DKTUNCA5A7N881</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Successor Entity 5 Record (for TEST00CFPLJNM9ZT5A04)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>GENERAL</lei:EntityCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2016-01-01T00:00:00.00+01:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.967+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.967+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.967+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00PTM582Z8F2S919</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Umbrella Fund</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>FUND</lei:EntityCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2006-10-01T00:00:00.000+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.986+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.986+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.986+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00FX1EZXQRJDLZ25</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName>Sub-Fund Name Two (CDF 3.1)</lei:LegalName>
+        <lei:LegalAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress>
+          <lei:FirstAddressLine>First Address Line</lei:FirstAddressLine>
+          <lei:City>City</lei:City>
+          <lei:Country>US</lei:Country>
+        </lei:HeadquartersAddress>
+        <lei:EntityCategory>FUND</lei:EntityCategory>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2006-11-01T00:00:00.000+02:00</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:36.993+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:36.993+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:36.993+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00O308Z10Q2ILT13</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">Duplicate Record of LEI TEST00CFPLJNM9ZT5A04</lei:LegalName>
+        <lei:LegalAddress xml:lang="en">
+          <lei:FirstAddressLine>Legal Address First Line</lei:FirstAddressLine>
+          <lei:AddressNumber>Legal Address Number</lei:AddressNumber>
+          <lei:AddressNumberWithinBuilding>Legal Address Number Within Building</lei:AddressNumberWithinBuilding>
+          <lei:MailRouting>Legal Address Mail Routing</lei:MailRouting>
+          <lei:AdditionalAddressLine>Legal Address Additional Address Line 1</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Legal Address Additional Address Line 2</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Legal Address Additional Address Line 3</lei:AdditionalAddressLine>
+          <lei:City>Legal Address City</lei:City>
+          <lei:Region>GB-ENG</lei:Region>
+          <lei:Country>GB</lei:Country>
+          <lei:PostalCode>123 456</lei:PostalCode>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress xml:lang="en">
+          <lei:FirstAddressLine>Headquarters Address First Line</lei:FirstAddressLine>
+          <lei:AddressNumber>Headquarters Address Number</lei:AddressNumber>
+          <lei:AddressNumberWithinBuilding>Headquarters Address Number Within Building</lei:AddressNumberWithinBuilding>
+          <lei:MailRouting>Headquarters Address Mail Routing</lei:MailRouting>
+          <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 1</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 2</lei:AdditionalAddressLine>
+          <lei:AdditionalAddressLine>Headquarters Addresss Additional Address Line 3</lei:AdditionalAddressLine>
+          <lei:City>Headquarters Address City</lei:City>
+          <lei:Region>GB-ENG</lei:Region>
+          <lei:Country>GB</lei:Country>
+          <lei:PostalCode>123 456</lei:PostalCode>
+        </lei:HeadquartersAddress>
+        <lei:RegistrationAuthority>
+          <lei:RegistrationAuthorityID>RA000585</lei:RegistrationAuthorityID>
+          <lei:RegistrationAuthorityEntityID>Registration Authority Entity ID</lei:RegistrationAuthorityEntityID>
+        </lei:RegistrationAuthority>
+        <lei:LegalJurisdiction>GB</lei:LegalJurisdiction>
+        <lei:EntityCategory>GENERAL</lei:EntityCategory>
+        <lei:LegalForm>
+          <lei:EntityLegalFormCode>HX6D</lei:EntityLegalFormCode>
+        </lei:LegalForm>
+        <lei:EntityStatus>NULL</lei:EntityStatus>
+        <lei:EntityCreationDate>2015-01-01T00:00:00Z</lei:EntityCreationDate>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00CFPLJNM9ZT5A04</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:SuccessorEntity>
+          <lei:SuccessorLEI>TEST00NLEUNOT4RLHG91</lei:SuccessorLEI>
+        </lei:SuccessorEntity>
+        <lei:LegalEntityEvents>
+          <lei:LegalEntityEvent group_type="STANDALONE" event_status="COMPLETED">
+            <lei:LegalEntityEventType>SPINOFF</lei:LegalEntityEventType>
+            <lei:LegalEntityEventEffectiveDate>2018-01-31T00:00:00.000+02:00</lei:LegalEntityEventEffectiveDate>
+            <lei:LegalEntityEventRecordedDate>2018-04-02T12:34:56.789+02:00</lei:LegalEntityEventRecordedDate>
+            <lei:ValidationDocuments>ACCOUNTS_FILING</lei:ValidationDocuments>
+            <lei:ValidationReference>http://link.to.document</lei:ValidationReference>
+            <lei:AffectedFields>
+              <lei:AffectedField field_xpath="/lei:LEIData/lei:LEIRecords/lei:LEIRecord/lei:Entity/lei:SuccessorEntity/lei:SuccessorLEI">TEST00NLEUNOT4RLHG91</lei:AffectedField>
+            </lei:AffectedFields>
+          </lei:LegalEntityEvent>
+        </lei:LegalEntityEvents>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2018-01-04T12:34:56.789+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2019-08-23T12:34:56.789+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>DUPLICATE</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2019-01-04T12:34:56.789+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+        <lei:ValidationSources>FULLY_CORROBORATED</lei:ValidationSources>
+        <lei:ValidationAuthority>
+          <lei:ValidationAuthorityID>RA000585</lei:ValidationAuthorityID>
+          <lei:ValidationAuthorityEntityID>Validation Authority Entity ID</lei:ValidationAuthorityEntityID>
+        </lei:ValidationAuthority>
+      </lei:Registration>
+    </lei:LEIRecord>
+    <lei:LEIRecord xmlns:lei="http://www.gleif.org/data/schema/leidata/2016">
+      <lei:LEI>TEST00MWUV12VP51SD83</lei:LEI>
+      <lei:Entity>
+        <lei:LegalName xml:lang="en">CDF 3.1 Sample with Extensions</lei:LegalName>
+        <lei:LegalAddress xml:lang="en">
+          <lei:FirstAddressLine>245 Summer St</lei:FirstAddressLine>
+          <lei:AddressNumber>245</lei:AddressNumber>
+          <lei:City>Boston</lei:City>
+          <lei:Region>US-MA</lei:Region>
+          <lei:Country>US</lei:Country>
+          <lei:PostalCode>02210</lei:PostalCode>
+        </lei:LegalAddress>
+        <lei:HeadquartersAddress xml:lang="en">
+          <lei:FirstAddressLine>245 Summer St</lei:FirstAddressLine>
+          <lei:AddressNumber>245</lei:AddressNumber>
+          <lei:City>Boston</lei:City>
+          <lei:Region>US-MA</lei:Region>
+          <lei:Country>US</lei:Country>
+          <lei:PostalCode>02210</lei:PostalCode>
+        </lei:HeadquartersAddress>
+        <lei:RegistrationAuthority>
+          <lei:RegistrationAuthorityID>RA999999</lei:RegistrationAuthorityID>
+        </lei:RegistrationAuthority>
+        <lei:LegalJurisdiction>XX</lei:LegalJurisdiction>
+        <lei:EntityCategory>INTERNATIONAL_ORGANIZATION</lei:EntityCategory>
+        <lei:LegalForm>
+          <lei:EntityLegalFormCode>9999</lei:EntityLegalFormCode>
+          <lei:OtherLegalForm>Other Legal Form Name</lei:OtherLegalForm>
+        </lei:LegalForm>
+        <lei:EntityStatus>ACTIVE</lei:EntityStatus>
+        <lei:EntityCreationDate>2020-01-01T00:00:00Z</lei:EntityCreationDate>
+      </lei:Entity>
+      <lei:Registration>
+        <lei:InitialRegistrationDate>2022-02-09T19:14:37.017+01:00</lei:InitialRegistrationDate>
+        <lei:LastUpdateDate>2022-02-09T19:14:37.017+01:00</lei:LastUpdateDate>
+        <lei:RegistrationStatus>ISSUED</lei:RegistrationStatus>
+        <lei:NextRenewalDate>2023-02-09T19:14:37.017+01:00</lei:NextRenewalDate>
+        <lei:ManagingLOU>TEST00OMTOGX9Z6IN826</lei:ManagingLOU>
+        <lei:ValidationSources>FULLY_CORROBORATED</lei:ValidationSources>
+        <lei:ValidationAuthority>
+          <lei:ValidationAuthorityID>RA777777</lei:ValidationAuthorityID>
+          <lei:OtherValidationAuthorityID>Name of the Treaty Establishing the International Organization</lei:OtherValidationAuthorityID>
+        </lei:ValidationAuthority>
+      </lei:Registration>
+      <lei:Extension>
+        <ext:CIF xmlns:ext="http://lei.es.extension/2014">A98765432</ext:CIF>
+        <leifr:SIREN xmlns:leifr="http://xml.lei-france.fr/schema/2014/">123456789</leifr:SIREN>
+        <leifr:EconomicActivity xmlns:leifr="http://xml.lei-france.fr/schema/2014/">
+          <leifr:NACEClassCode>64.91</leifr:NACEClassCode>
+          <leifr:SousClasseNAF>64.91Z</leifr:SousClasseNAF>
+        </leifr:EconomicActivity>
+        <leifr:LegalFormCodification xmlns:leifr="http://xml.lei-france.fr/schema/2014/" uri="http://id.insee.fr/codes/cj/n2">57</leifr:LegalFormCodification>
+        <gleif:Geocoding xmlns:gleif="http://www.gleif.org/data/schema/golden-copy/extensions/1.0">
+          <gleif:original_address>245 Summer St, Boston, MA 02210, United States</gleif:original_address>
+          <gleif:relevance>1.00</gleif:relevance>
+          <gleif:match_type>pointAddress</gleif:match_type>
+          <gleif:lat>42.3514</gleif:lat>
+          <gleif:lng>-71.05385</gleif:lng>
+          <gleif:geocoding_date>2022-01-01T12:00:00Z</gleif:geocoding_date>
+          <gleif:bounding_box>TopLeft.Latitude: 42.3525242, TopLeft.Longitude: -71.0553711, BottomRight.Latitude: 42.3502758, BottomRight.Longitude: -71.0523289</gleif:bounding_box>
+          <gleif:match_level>houseNumber</gleif:match_level>
+          <gleif:formatted_address>245 Summer St, Boston, MA 02210, United States</gleif:formatted_address>
+          <gleif:mapped_location_id>NT_PYMT6GOD3rrAC9q2Al5jZB_yQTN</gleif:mapped_location_id>
+          <gleif:mapped_street>Summer St</gleif:mapped_street>
+          <gleif:mapped_housenumber>245</gleif:mapped_housenumber>
+          <gleif:mapped_postalcode>02210</gleif:mapped_postalcode>
+          <gleif:mapped_city>Boston</gleif:mapped_city>
+          <gleif:mapped_district>Downtown Boston</gleif:mapped_district>
+          <gleif:mapped_state>MA</gleif:mapped_state>
+          <gleif:mapped_country>USA</gleif:mapped_country>
+        </gleif:Geocoding>
+      </lei:Extension>
+    </lei:LEIRecord>
+  </lei:LEIRecords>
+</lei:LEIData>
