@@ -46,6 +46,10 @@ def main():
         if status == "PROVED":
             print("PROVED ", cert["term"])
             print("\n".join(tree_text(cert["tree"])))
+        elif cert["kind"] == "weighted-obstruction":
+            formula = "，".join(f"{name}={weight}" for name, weight in cert["weights"].items())
+            print(f"REFUTED  原子权重 {formula}。库存 {cert['stock_weight']}，目标 {cert['goal_weight']}")
+            print("持久声明净权重 " + "，".join(f"{n}={w}" for n, w in cert["persistent_weights"].items()))
         else:
             print(f"REFUTED  原子 {cert['atom']} 的有符号权重必须守恒。库存 {cert['stock_weight']}，目标 {cert['goal_weight']}")
         return 0 if status == "PROVED" else 1

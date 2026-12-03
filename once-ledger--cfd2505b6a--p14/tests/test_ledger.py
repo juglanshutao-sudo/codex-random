@@ -110,7 +110,7 @@ class KernelTests(unittest.TestCase):
                 replay(p, prove(p, term))
         p = example("production")
         self.assertEqual(Search(p, 7, 4).run(), ("UNKNOWN", "达到工作预算"))
-        self.assertEqual(Search(example("unknown"), 2, 200).run()[0], "UNKNOWN")
+        self.assertEqual(Search(example("exchange_reverse"), 2, 200).run()[0], "UNKNOWN")
 
     def test_negative_sign_of_arrow(self):
         p = parse("linear f:A -o B; linear a:A; goal B;")

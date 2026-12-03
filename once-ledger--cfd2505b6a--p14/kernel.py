@@ -136,6 +136,28 @@ def obstruction(problem, atom):
             "atom": atom, "stock_weight": stock, "goal_weight": goal}
 
 
+def weighted_obstruction(problem, weights):
+    if not isinstance(weights, dict) or not weights:
+        return None
+    if any(type(value) is not int or value == 0 for value in weights.values()):
+        return None
+    atoms = set()
+    def evaluate(ty):
+        counts = balance(ty)
+        atoms.update(counts)
+        return sum(count * weights.get(atom, 0) for atom, count in counts.items())
+
+    persistent = {name: evaluate(ty) for name, ty in problem.keep.items()}
+    linear = {name: evaluate(ty) for name, ty in problem.linear.items()}
+    goal = evaluate(problem.goal)
+    stock = sum(linear.values())
+    if weights.keys() - atoms or any(persistent.values()) or stock == goal:
+        return None
+    return {"format": FORMAT, "kind": "weighted-obstruction", "statement": problem.digest(),
+            "weights": weights, "persistent_weights": persistent, "linear_weights": linear,
+            "stock_weight": stock, "goal_weight": goal}
+
+
 def replay(problem, cert):
     if not isinstance(cert, dict) or cert.get("format") != FORMAT:
         raise LedgerError("未知证书格式")
@@ -145,6 +167,8 @@ def replay(problem, cert):
         rebuilt = prove(problem, parse_term(cert["term"]))
     elif cert.get("kind") == "obstruction" and isinstance(cert.get("atom"), str):
         rebuilt = obstruction(problem, cert["atom"])
+    elif cert.get("kind") == "weighted-obstruction":
+        rebuilt = weighted_obstruction(problem, cert.get("weights"))
     else:
         raise LedgerError("证书种类或载荷无效")
     # 用精确 JSON 比较排除 False == 0、1 == 1.0 等 Python 宽松等价。

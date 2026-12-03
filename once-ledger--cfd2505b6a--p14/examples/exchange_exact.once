@@ -1,0 +1,5 @@
+# 同一兑换台，实际拥有两张蓝券。
+rule exchange : Blue -o Green;
+linear left : Blue;
+linear right : Blue;
+goal Green * Green;

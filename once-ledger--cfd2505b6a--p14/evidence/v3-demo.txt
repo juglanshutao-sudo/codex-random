@@ -1,0 +1,48 @@
+
+交付两张票
+$ python3 ledger.py check examples/counter.once -o CERT.json
+PROVED  (pair (app stamp blue) (app stamp red))
+*-I  [blue, red] ⊢ (Receipt * Receipt)
+├─ -o-E  [blue] ⊢ Receipt
+│  ├─ keep  stamp  [∅] ⊢ (Ticket -o Receipt)
+│  └─ id  blue  [blue] ⊢ Ticket
+└─ -o-E  [red] ⊢ Receipt
+   ├─ keep  stamp  [∅] ⊢ (Ticket -o Receipt)
+   └─ id  red  [red] ⊢ Ticket
+
+另一进程重建推导树
+$ python3 verify.py examples/counter.once CERT.json
+VERIFIED proof 04c467ab4495b19250805e825ad04b09f4ad6a8d1fb5870e68b39f47510f9c77
+
+擅自复用许可证
+$ python3 ledger.py check examples/double_function.once
+REJECTED 5:7  root  重复消费 permit，首次在 5:18 root.0.0，再次在 5:33 root.1.0
+
+四单位预算试制零件
+$ python3 ledger.py solve examples/production.once --work 4
+子目标 3 · 分割候选 1 · 深度界 7 · 工作界 4
+UNKNOWN  达到工作预算，尚无结论
+
+寻找守恒矛盾
+$ python3 ledger.py solve examples/refuted.once -o CERT.json
+子目标 0 · 分割候选 0 · 深度界 7 · 工作界 18000
+REFUTED  原子 Key 的有符号权重必须守恒。库存 0，目标 1
+
+核验反证
+$ python3 verify.py examples/refuted.once CERT.json
+VERIFIED obstruction 1d212f856a09a0493c792ea572baaf305e4de0c901e483635fc1027771b5d8e3
+
+二换三的兑换台
+$ python3 ledger.py solve examples/exchange_ratio.once -o CERT.json
+子目标 0 · 分割候选 0 · 深度界 7 · 工作界 18000
+REFUTED  原子权重 Blue=3，Green=2。库存 6，目标 4
+持久声明净权重 exchange=0
+
+重算两种券的总权重
+$ python3 verify.py examples/exchange_ratio.once CERT.json
+VERIFIED weighted-obstruction 61bfbe5e18da4ef41339dfef927d3b0d12fe71c69ca4825bcc14660242009821
+
+反向兑换保持总权重
+$ python3 ledger.py solve examples/exchange_reverse.once --depth 2
+子目标 10 · 分割候选 9 · 深度界 2 · 工作界 18000
+UNKNOWN  达到深度界，尚无结论

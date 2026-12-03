@@ -7,6 +7,8 @@ python3 demo.py
 python3 ledger.py check examples/counter.once -o /tmp/my-ticket-proof.json
 python3 verify.py examples/counter.once /tmp/my-ticket-proof.json
 python3 ledger.py solve examples/production.once -o /tmp/my-work-proof.json
+python3 ledger.py solve examples/exchange_ratio.once -o /tmp/my-exchange.json
+python3 verify.py examples/exchange_ratio.once /tmp/my-exchange.json
 ```
 
 ### 写一份交付
@@ -70,7 +72,18 @@ proof (pair (app stamp blue) (app stamp red));
 
 `solve` 根据声明工作，可省略 `proof`。算法按目标构造证明，向下分配线性上下文，拆张量或单位库存，构造函数，或将函数结论引入余下的子证明。搜索的单位是推导子目标和上下文分割候选，`--work` 为两者之和的上界；`--depth` 为递归规则深度。默认值依次为 18000 和 7。工作界不含解析、一次顶层守恒检查及内核重放。这是有限试探，预算不足可能错过已有的解。
 
-守恒见证选定一个原子，给它权重 1，给其他原子和单位权重 0。张量取权重和，蕴含取结论减前提。若持久声明的权重全为 0，由各条推导规则归纳可知根目标权重等于线性库存权重之和。不相等便能否证目标。单坐标守恒只能识别部分不可证情形。
+### 二换三的兑换台
+
+在 `examples/exchange_ratio.once` 中，唯一持久规则把两张蓝券换成三张绿券。要找一把两边读数不变的秤，给蓝券权重 3、绿券权重 2 就行。两张蓝券的库存总重为 6；目标两张绿券总重为 4。每次兑换的净变化为 0，所以无论兑换多少次，都不能交付这个目标。示例文件与可直接重验的 [整数见证](evidence/exchange-ratio.json) 已配套保存。
+
+```text
+REFUTED  原子权重 Blue=3，Green=2。库存 6，目标 4
+持久声明净权重 exchange=0
+```
+
+在一般公式中，单位权重为 0，张量取权重和，蕴含取结论减前提。合成器先试单原子，再对持久声明的有符号原子计数做精确有理行消元，求得的权重清除分母、约去公因数。新证书列出原子系数、每条持久声明的净权重、各份线性库存的贡献及目标权重。独立内核只按声明做整数运算，要求所有持久净权重均为 0 且库存总量与目标不同。已有单原子证书仍能重验。
+
+总重相同意味着本次称重无法判断可达性。把一张绿券拿去只接受蓝券的柜台，或从只成双发券的柜台索取一张券，都能展示加权等式的边界。这两例在规定预算下返回 `UNKNOWN`。
 
 `-o` 会在得到证明或反证后原子替换指定文件。命令退出 2 或 3 时，终端给出未写证书的回执和输出路径，路径中原有文件仍属于先前的运行。重验时提供原声明及 JSON；核验器检查规范声明的 SHA-256，重新计算每个节点的类型、绑定身份、消费集合及子树，再核对整个证书。声明指纹不含注释、声明次序或可选的手写证明。它绑定定理内容，不提供发布者签名。核验器单独运行只导入 `files.py`、`syntax.py`、`kernel.py` 及标准库。
 
@@ -83,16 +96,21 @@ proof (pair (app stamp blue) (app stamp red));
 | closure.once / one_use.once / double_function.once | 函数封存资源、消费一次许可证、定位跨支重复调用 |
 | package.once / unit.once | 拆封袋，消费空白件，保留另一份资源 |
 | production.once | 两步生产合成带中间绑定的证明，仅给库存与工序 |
-| refuted.once / unknown.once | 证实凭空出现钥匙不可能，再观察预算停止 |
+| refuted.once / unknown.once | 钥匙的单原子守恒；V1 未决的纸墨题现由 Ink 与 Mark 联合权重否证 |
+| exchange_short.once / exchange_exact.once | 一换一时向库存索取两张回执；补足两张输入后可证明 |
+| exchange_ratio.once / exchange_reverse.once / exchange_parity.once | 二换三的整数权重；单向兑换及成双发券的边界 |
 
 ```sh
-python3 ledger.py solve examples/unknown.once --depth 2 --work 200
+python3 ledger.py solve examples/exchange_reverse.once --depth 2 --work 200
+python3 verify.py examples/exchange_ratio.once evidence/exchange-ratio.json
 python3 ledger.py solve examples/production.once --work 4
 python3 ledger.py solve examples/refuted.once -o /tmp/my-obstruction.json
 python3 verify.py examples/refuted.once /tmp/my-obstruction.json
 python3 -m unittest discover -s tests -v
 python3 experiment.py > /tmp/once-ledger-observed.json
 diff -u evidence/experiment.json /tmp/once-ledger-observed.json
+python3 experiment_weights.py > /tmp/once-weights-observed.json
+diff -u evidence/weights-observations.json /tmp/once-weights-observed.json
 ```
 
 完整的原始观测、三份设计参照和阶段记录见 [实验记录](RESEARCH.md) 与 [阶段日志](STAGES.md)。源码、案例、自产实验数据及说明采用 [MIT 许可证](LICENSE)。

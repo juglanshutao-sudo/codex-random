@@ -1,6 +1,6 @@
 """不可信的有界构造器。每个答案随后须经过 kernel.prove。"""
 from itertools import combinations
-from kernel import balance, obstruction
+from invariants import find_obstruction
 from syntax import ONE, term
 
 
@@ -111,13 +111,9 @@ class Search:
         return None
 
     def run(self):
-        atoms = set(balance(self.problem.goal))
-        for ty in self.problem.linear.values():
-            atoms.update(balance(ty))
-        for atom in sorted(atoms):
-            cert = obstruction(self.problem, atom)
-            if cert:
-                return "REFUTED", cert
+        cert = find_obstruction(self.problem)
+        if cert:
+            return "REFUTED", cert
         try:
             proof = self.derive(self.problem.goal, self.problem.linear, self.depth)
         except WorkLimit:

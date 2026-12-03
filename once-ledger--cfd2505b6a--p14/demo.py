@@ -17,6 +17,9 @@ def main():
             ("四单位预算试制零件", ["ledger.py", "solve", "examples/production.once", "--work", "4"], 3),
             ("寻找守恒矛盾", ["ledger.py", "solve", "examples/refuted.once", "-o", cert], 1),
             ("核验反证", ["verify.py", "examples/refuted.once", cert], 0),
+            ("二换三的兑换台", ["ledger.py", "solve", "examples/exchange_ratio.once", "-o", cert], 1),
+            ("重算两种券的总权重", ["verify.py", "examples/exchange_ratio.once", cert], 0),
+            ("反向兑换保持总权重", ["ledger.py", "solve", "examples/exchange_reverse.once", "--depth", "2"], 3),
         ):
             print(f"\n{title}\n$ python3 " + " ".join("CERT.json" if s == cert else s for s in args), flush=True)
             result = subprocess.run([sys.executable, *args], cwd=ROOT, stderr=subprocess.STDOUT)

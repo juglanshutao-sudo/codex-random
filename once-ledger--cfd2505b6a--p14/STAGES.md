@@ -19,3 +19,12 @@
 ## V2 · 指定证明书路径时的失败回执
 
 独立读者在同一定理的上次证书仍可重验时，无法从本次停止消息判断文件属于哪次运行。现在使用 -o 时，UNKNOWN 和 REJECTED 会在标准错误说明本次没有产生证书以及既有文件的处置。tests/test_receipt.py 先创建真实可验的旧证书，核对停止与拒绝的退出码、回执、绝对路径和旧字节，也验证缺少原文件及未指定输出的情况。13 项自动检查通过，见 evidence/v2-receipts.txt。主智能体承担本阶段修订。
+
+## V3 · 从单原子扩大到多原子整数守恒
+
+V2 已由主管冻结为 `54620ffee5ee61c66a3ecf85c7b2e2ff5427facc`。据 Murata 的守恒分析，把“没有任何一个原子单独守恒”拆成可实测的兑换问题。新增精确有理稀疏消元及整数见证，保留原有证明和单原子证书格式。每份新证书都列出持久声明、库存及目标权重，由不含合成器的四文件核验器重新计算。新增一换一的充足与短缺、反向兑换、二换三、成双发券五例，更新 CLI 与现场演示。
+
+- `python3 ledger.py solve examples/exchange_ratio.once -o evidence/exchange-ratio.json` 返回 1，Blue=3、Green=2，库存 6、目标 4；`python3 verify.py examples/exchange_ratio.once evidence/exchange-ratio.json` 返回 0。篡改蓝券权重后，独立进程返回 2。
+- `python3 -m unittest discover -s tests -v` 共 19 项通过。覆盖旧证明/反证兼容、持久事实、负权、两个独立自由坐标、超过浮点精确整数范围的有理运算、伪造小计及声明、JSON 布尔型系数等。运行记录为 `evidence/v3-tests.txt`。
+- `python3 experiment_weights.py`，729 个矩阵与差额组合的独立真值对照全部一致。7 个具名题面的量化输出在 `evidence/weights-observations.json`。两项示例证书为 `evidence/exchange-short.json`、`evidence/exchange-ratio.json`。
+- `python3 demo.py` 可观看同一交付系统中的成功、违规、单/多原子反证与 UNKNOWN。`reviews/language-proof-replay.py` 的原有回放也再次按项目入口执行。本阶段自测完成，等待独立复验。高维精确消元的成本与正向可达性、奇偶约束仍是边界。

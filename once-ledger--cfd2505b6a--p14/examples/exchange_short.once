@@ -1,0 +1,4 @@
+# 一张蓝券可换成一张绿券，但目标要求两张绿券。
+rule exchange : Blue -o Green;
+linear ticket : Blue;
+goal Green * Green;
