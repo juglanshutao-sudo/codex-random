@@ -62,3 +62,9 @@ sha256sum -c evidence/v0/SHA256SUMS
 同库的 lacuna-folio 以删词写诗，mirror-verse 逆读词素，ink-census 处理有限字模。引文经纬另外要求全句字母逐实例耗尽，同时满足竖读署名，再将题面和题号绑定。搜索先固定锁词，按候选数递增分配槽，以深度、剩余字母计数和已用答案集合记忆化。编号阶段为同一个字母的不同出现位置建立队列，以版本哈希确定取号次序。
 
 示例可随本项目自由打印、修改及再分发。选词时参考了开发机的美式英语 Hunspell 词表来找可匹配组合，发行物只含手选的普通词与原创释义，运行不依赖该词表。引用网页及其内容归各自权利人所有，未复制其题目。软件与自编材料按 [MIT 许可](LICENSE) 使用。
+
+## 六槽纸样
+
+[Workshop margins 空白题](editions/workshop/worksheet.svg) · [谜底](editions/workshop/answer.svg) · [印刷边界实测](evidence/v2/geometry.json)
+
+这份稿来自独立评审的六槽排版测试，四行引文包含 54 个字母。长题的填写格保留 35 个画布单位高度，全版仍为一张 A4。运行 `python -B verify_layout.py` 可检查普通六槽、极端长提示及重新导出的纸面。[原始测试稿与说明](reviews/independent-v1.md)
