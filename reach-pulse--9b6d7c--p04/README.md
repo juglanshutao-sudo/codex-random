@@ -16,6 +16,8 @@ python -B pulse.py examples/pulse-8h.csv --k 4 --x 0.25 --out pulse-output.csv
 
 终端 JSON 的 `first_negative_step` 为 3。打开 `pulse-output.csv`，第 3 步（24 h）的上游入流为 0，离散出流为 −0.09329446 m³/s，解析出流为 +0.03008151 m³/s。此刻离散蓄量为 −1007.58 m³，单步水量余差约 −9.1 × 10⁻¹³ m³。负蓄量和负出流都是该次演算失去物理意义的证据。
 
+要复算手册的实测事件，可直接运行 `python -B benchmark.py rerun`。图表和源数据见 [HEC‑1 算例](#hec1-benchmark)。
+
 换上 [三角洪峰输入](examples/triangle-2h.csv) 可查看峰值与峰时：
 
 ```sh
@@ -48,7 +50,7 @@ python -B pulse.py examples/triangle-2h.csv --k 4 --x 0.25 --out triangle-output
 | 4 | 0 | 34.160 | 12 | +1.701 | 无 |
 | 8 | −1.333 | 34.694 | 16 | +2.235 | 4 |
 
-2 h 和 4 h 均在保正带内，后者的峰值误差仍比前者大。这个实验只评估给定 K、X、单河段、零基流和分段线性入流。连续参考同样采用线性蓄泄假设，不能代替下游实测流量。侧向汇入、回水、现场率定和多子河段均在本实验范围之外。
+2 h 和 4 h 均在保正带内，后者的峰值误差仍比前者大。这个实验只评估给定 K、X、单河段、零基流和分段线性入流。连续参考同样采用线性蓄泄假设，不能代替下游实测流量。本节的单河段证明采用无侧向汇入假设。V3 另用 HEC‑1 刊载的观测窗研究多子河段，见下文。
 
 ## 开放证据与复算
 
@@ -86,7 +88,7 @@ V0 用有理数逐步解平衡式，验证预计的 −1/7 和 −32/343 两个�
 
 ### V2 · 十进制端点与负值报告
 
-三份初评发现，V1 会把十进制下端点 K=3、X=0.2、d=1.2 以及上端点 K=1.5、X=0.3、d=2.1 误判为带外。V2 保留 CSV 步长和命令行参数的十进制文本，并用精确分数计算保正判据及递推系数，最后才将系数转成浮点数演算流量。以 Python float 调用时采用该数的十进制字符串；需要更多有效位时可以传入字符串。终端的时间和权重摘要仍以浮点数显示，审核超高精度输入时应一并保存输入文件及命令。
+三份初评发现，V1 会把十进制下端点 K=3、X=0.2、d=1.2 以及上端点 K=1.5、X=0.3、d=2.1 误判为带外。V2 保留 CSV 步长和命令行参数的十进制文本，并用精确分数计算保正判据及递推系数，最后才将系数转成浮点数演算流量。以 Python float 调用时采用该数的十进制字符串；需要更多有效位时可以传入字符串。摘要同时给出可逆的参数分数字符串 k_h_fraction、x_fraction、dt_h_fraction，可直接复核超高精度输入。
 
 `first_strict_negative_step` 给出浮点出流首次严格小于零的步号；`first_negative_step` 沿用 V1 的含义，即首次小于负报告阈值的步号。阈值的正幅度直接载于 `negative_reporting_threshold_m3_s`。例如 d=6.00000000001 h、K=4、X=.25 时，第 3 步为 −5.56×10⁻¹³ m³/s，严格负值步号为 3，超阈值步号为空。参数在理论闭区间内外的判定独立于流量的报告阈值。
 
@@ -97,3 +99,33 @@ python -B -m unittest -v test_boundary
 python -B boundary.py boundary-check.csv
 cmp boundary-check.csv evidence/v2-boundary.csv
 ```
+
+<a id="hec1-benchmark"></a>
+
+### V3 · 重算 HEC‑1 的观测洪峰
+
+HEC‑1 手册第 12.5 节表 12.5 提供 16 个观测时刻的上游入流、下游实测、局部入流和软件输出，采样间隔 12 h。V3 用该算例补充零基流合成实验。这里总 K 固定为手册最后一轮迭代表所印的 21.558 h，X=0.018。逐项抄录原表的 INFLOW、LOCAL、OUTFLOW 和 ACTUAL，时间起点换为第一条观测的 0 h，流量单位 cfs 即 ft³/s。[刊载原表，PDF 第 170 页](https://www.hec.usace.army.mil/publications/ComputerProgramDocumentation/HEC-1_UsersManual_%28CPD-1a%29.pdf#page=170) · [项目输入 CSV](examples/hec1-example5.csv)
+
+把总 K 均分给 N 个子河段。各段初始出流等于上游初值 2200 cfs，上一段的出流再作为下一段的入流。按原表 LOCAL 列在出口加上刊载的局部来水，和 ACTUAL 列比较。程序以 1 cfs = 0.028316846592 m³/s 转成 SI 单位计算储量。在 0–180 h 的实测窗口上积分，并保留非零起、末蓄量；全河段水量余差只用各段演算的出流，等价于在出口总出流中扣回 LOCAL。该窗口的实际出流尚未退尽。
+
+| 子河段数 | 各段处于保正带 | 模拟峰值 (cfs) | 峰值与实测之差 (cfs) | 全窗实测 RMSE (cfs) | 与 HEC‑1 表逐点最大差 (cfs) |
+| ---: | :---: | ---: | ---: | ---: | ---: |
+| 1 | 是 | 26,053.44 | −3,046.56 | 1,721.87 | 2,458.01 |
+| 2 | 是 | 27,937.97 | −1,162.03 | 1,316.77 | 3.97 |
+| 3 | 是 | 29,107.23 | +7.23 | 1,410.38 | 1,173.23 |
+| 4 | 否 | 29,915.06 | +815.06 | 1,556.39 | 1,981.06 |
+
+手册的最终选择为两段。这一配置对刊载软件输出的最大差是 3.97 cfs，其对下游实测的 RMSE 则为 1316.77 cfs。原表给出的参数和局部流量经过舍入，因此这里比较打印精度下的近似复算。观测峰值为 29,100 cfs，四种配置都在观测窗的第 72 h 达峰。三段模型的峰值更近，但两段模型的全过程 RMSE 更小。四段模型的每一段都使用了带外步长，其在这次事件中的出口流量仍全部为正。
+
+![HEC‑1 表 12.5 的入流、两段模型和实测出流，以及一至三段相对观测的逐时误差。](evidence/hec1-event.png)
+
+此比较使用手册率定所用的同一场观测及其已发表参数，衡量的是重算一致性和样本内拟合。新洪水、不同河段的预测精度仍需独立资料。程序没有重建 HEC‑1 的局部来水率定或优化目标。`every_stage_positive` 仅报告单级保正条件是否满足于每一段；该比较没有推导级联系统带外的完整必要条件。
+
+```sh
+python -B benchmark.py rerun
+python -B -m unittest -v test_benchmark
+cmp rerun/hec1-traces.csv evidence/hec1-traces.csv
+cmp rerun/hec1-scores.csv evidence/hec1-scores.csv
+```
+
+要观察参数敏感性，可运行 `python -B benchmark.py alternative --k 20 --x .1 --subreaches 1 2 4`。每个时刻的储量、出口、对观测和出版软件的带符号误差都在[逐时表](evidence/hec1-traces.csv)，体积误差和窗内水量余差见[比较总表](evidence/hec1-scores.csv)。可选重绘命令为 `python -B benchmark_figure.py rerun/hec1-traces.csv rerun/hec1-event.png`。

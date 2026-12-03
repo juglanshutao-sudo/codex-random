@@ -1,3 +1,7 @@
+test_cascade_translates_one_sample_per_stage (test_benchmark.PublishedRun.test_cascade_translates_one_sample_per_stage) ... ok
+test_published_hydrograph (test_benchmark.PublishedRun.test_published_hydrograph) ... ok
+test_terminal_retains_sub_float_precision (test_boundary.DecimalBoundary.test_terminal_retains_sub_float_precision) ... ok
+test_text_endpoints_and_both_sides (test_boundary.DecimalBoundary.test_text_endpoints_and_both_sides) ... ok
 test_reopen_and_reject (test_routing.Command.test_reopen_and_reject) ... ok
 test_exact_balance_reference (test_routing.Physics.test_exact_balance_reference) ... ok
 test_extrema_and_sign_boundaries (test_routing.Physics.test_extrema_and_sign_boundaries) ... ok
@@ -8,6 +12,6 @@ test_invalid_and_zero (test_routing.Physics.test_invalid_and_zero) ... ok
 test_steady_and_linear_reservoir (test_routing.Physics.test_steady_and_linear_reservoir) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.108s
+Ran 12 tests in 0.144s
 
 OK

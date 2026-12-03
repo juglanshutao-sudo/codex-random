@@ -104,7 +104,7 @@ class Command(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             src, dst = Path(tmp)/"in.csv", Path(tmp)/"out.csv"
             src.write_text("time_h,in_m3_s\n0,0\n8,1\n16,0\n")
-            cmd = [sys.executable, "pulse.py", str(src), "--k", "4", "--x", ".25", "--out", str(dst)]
+            cmd = [sys.executable, "-B", "pulse.py", str(src), "--k", "4", "--x", ".25", "--out", str(dst)]
             proc = subprocess.run(cmd, capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertEqual(json.loads(proc.stdout)["first_negative_step"], 3)

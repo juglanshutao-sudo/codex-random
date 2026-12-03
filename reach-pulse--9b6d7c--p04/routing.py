@@ -28,6 +28,7 @@ class Reach:
         if not isfinite((2 * self.k + self.dt) * 3600):
             raise ValueError("时间参数超出浮点数范围")
         lower, upper = 2 * k * x, 2 * k * (1 - x)
+        self.exact_parameters = (str(k), str(x), str(dt))
         self.positive_for_every_event = lower <= dt <= upper
         denominator = dt + upper
         self.coefficients = tuple(float(v / denominator) for v in
@@ -123,6 +124,8 @@ def route(reach, flow, limit=100_000):
     strict = next((p.step for p in rows if p.out_m3_s < 0), None)
     vin, vout = fsum(volume_in), fsum(volume_out)
     return rows, dict(k_h=reach.k, x=reach.x, dt_h=reach.dt,
+                      k_h_fraction=reach.exact_parameters[0], x_fraction=reach.exact_parameters[1],
+                      dt_h_fraction=reach.exact_parameters[2],
                       positive_for_every_event=reach.positive_for_every_event,
                       first_strict_negative_step=strict,
                       negative_reporting_threshold_m3_s=reporting_threshold,
