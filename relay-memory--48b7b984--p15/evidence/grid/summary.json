@@ -1,0 +1,37 @@
+{
+  "seed": null,
+  "fields": [
+    -1,
+    0,
+    1,
+    2,
+    3
+  ],
+  "pair_id_mapping": {
+    "0": [
+      0,
+      1
+    ],
+    "1": [
+      0,
+      2
+    ],
+    "2": [
+      1,
+      2
+    ]
+  },
+  "histories": 8750,
+  "prefix_comparisons": 43750,
+  "prefix_mismatches": 0,
+  "probe_comparisons": 43750,
+  "probe_mismatches": 0,
+  "paths_erasing_extrema": 3290,
+  "baseline_nonzero_prefix_errors": 4000,
+  "returns_checked": 210,
+  "returns_failed": 0,
+  "windows": 140,
+  "windows_zero_area": 52,
+  "windows_failed": 0,
+  "max_absolute_baseline_prefix_error": "2"
+}
