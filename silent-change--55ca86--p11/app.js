@@ -39,10 +39,24 @@ function render(){
   $('#dialogue').textContent='发令台词　'+plot.go+'　／　截止第 '+plot.limit+' 拍';
   $('#log').innerHTML=r.history.length?r.history.map(e=>'<div class="row"><span class="number">'+fmt(e.beat)+'</span><span>'+e.actions[0]+'</span><span>'+e.actions[1]+'</span><small>'+([...e.notes,e.beat===moves.length&&r.win?'亮灯':''].filter(Boolean).join(' · ')||'可发声')+'</small></div>').join(''):'<div class="empty">两组各选一个动作，按 GO 记录第一拍。</div>';
   setMessage(message||(done?phase.note:''),bad);
+  refreshStudy();
 }
 function commit(next){moves=next;store(plot.id,JSON.stringify(moves));message='';bad=false;render();}
 $('#plot').innerHTML=S.plots.map((p,i)=>'<option value="'+p.id+'">'+fmt(i+1)+'　'+p.name+'</option>').join('');
 $('#plot').onchange=e=>change(e.target.value);
+$('#zoom').onclick=()=>{
+  const expanded=$('#map').classList.toggle('expanded');
+  $('#zoom').setAttribute('aria-pressed',String(expanded));
+  $('#zoom').textContent=expanded?'收起放大图':'放大图面';
+  if(expanded){
+    $('#map').tabIndex=0;
+    $('#map').setAttribute('aria-label','放大地板图，可横向滚动');
+  }else{
+    $('#map').removeAttribute('tabindex');
+    $('#map').removeAttribute('aria-label');
+    $('#map').scrollLeft=0;
+  }
+};
 $('#go').onclick=()=>{
   const next=[...moves,[$('#act0').value,$('#act1').value]], r=S.replay(plot,next);
   if(r.error) return setMessage('第 '+r.beat+' 拍未执行 · '+r.error.message,true);
@@ -55,10 +69,11 @@ $('#hint').onclick=()=>{
   if(!h.path) return setMessage('从当前站位已赶不上亮灯。撤回最近一拍，再检查接续与静默。',true);
   if(h.path.length)setMessage('一种可行发令：铜组'+S.mark(h.path[0][0])+'，绒组'+S.mark(h.path[0][1])+'。');
 };
-$('#save').onclick=()=>{
-  const url=URL.createObjectURL(new Blob([JSON.stringify(moves,null,2)+'\n'],{type:'application/json'})), a=document.createElement('a');
-  a.href=url;a.download=plot.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
+function saveScore(score,filename){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(score,null,2)+'\n'],{type:'application/json'})), a=document.createElement('a');
+  a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('#save').onclick=()=>saveScore(moves,plot.id+'.json');
 $('#load').onclick=()=>$('#upload').click();
 $('#upload').onchange=async e=>{
   const file=e.target.files[0], original=plot;
@@ -81,4 +96,45 @@ function sheets(p,commands){
 function refreshPrint(){ $('#sheets').innerHTML=sheets(plot,moves);}
 $('#paper').onclick=()=>{refreshPrint();window.print();};
 window.addEventListener('beforeprint',refreshPrint);
+let studyReport, selectedPair, alternative;
+function compact(action){
+  return action==='hold'?'候令':action==='flip'?'翻面':S.stations[action];
+}
+function refreshStudy(){
+  const max=Math.min(moves.length+1,plot.limit);
+  $('#studyBeat').innerHTML=Array.from({length:max},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 拍'+(i<moves.length?' · 已发令':' · 下一拍')+'</option>').join('');
+  $('#studyBeat').value=String(max);
+  if($('#strategy').open) showStudy();
+}
+function showStudy(){
+  const beat=Number($('#studyBeat').value);
+  studyReport=CueStrategy.compare(plot,moves,beat);
+  const {pairs,recorded,before,options}=studyReport;
+  const prefix=beat===1?'起始位':'执行完第 '+(beat-1)+' 拍';
+  $('#studyIntro').textContent=prefix+'：铜组在'+S.stations[before[0]]+'，绒组在'+S.stations[before[2]]+'。'+conditions(plot,beat)+'。';
+  let header='<tr><th scope="col">铜 ＼ 绒</th>'+options[1].map(a=>'<th scope="col">'+compact(a)+'</th>').join('')+'</tr>';
+  let rows=options[0].map((a,i)=>'<tr><th scope="row">'+compact(a)+'</th>'+options[1].map((b,j)=>{
+    const index=i*options[1].length+j,pair=pairs[index];
+    const result=pair.outcome==='conflict'?'冲突':pair.outcome==='late'?'误期':pair.ways+' 条';
+    return '<td><button class="cell '+pair.outcome+'" data-pair="'+index+'" aria-label="铜'+S.mark(a)+'，绒'+S.mark(b)+'，'+result+'">'+result+'</button></td>';
+  }).join('')+'</tr>').join('');
+  $('#matrix').innerHTML='<table><thead>'+header+'</thead><tbody>'+rows+'</tbody></table>';
+  let first=recorded?pairs.findIndex(p=>p.cue.every((a,i)=>a===recorded[i])):pairs.findIndex(p=>p.outcome==='on-time');
+  showPair(Math.max(first,0));
+}
+function showPair(index){
+  selectedPair=index;
+  const pair=studyReport.pairs[index], detail=CueStrategy.inspect(plot,studyReport,index);
+  $('#matrix').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pair)===index)));
+  const wasCalled=studyReport.recorded?.every((a,i)=>a===pair.cue[i]);
+  $('#studyTitle').textContent=(wasCalled?'已发令':'试排')+'　铜'+compact(pair.cue[0])+' ／ 绒'+compact(pair.cue[1]);
+  $('#studyPosition').textContent=pair.after?S.explain(plot,studyReport.before,pair.after,studyReport.beat,pair.cue).actions.join('。')+'。':'这一拍不能执行。';
+  $('#studyReason').textContent=detail.reason;
+  alternative=detail.readyScore||null;
+  $('#branchExport').hidden=!alternative;
+}
+$('#strategy').ontoggle=()=>{if($('#strategy').open)showStudy();};
+$('#studyBeat').onchange=showStudy;
+$('#matrix').onclick=e=>{const button=e.target.closest('button[data-pair]');if(button)showPair(Number(button.dataset.pair));};
+$('#branchExport').onclick=()=>{if(alternative)saveScore(alternative,plot.id+'-beat-'+studyReport.beat+'-'+studyReport.pairs[selectedPair].cue.join('-')+'.json');};
 change(read('plot'));

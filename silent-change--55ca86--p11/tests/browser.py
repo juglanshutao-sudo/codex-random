@@ -55,6 +55,17 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.evaluate('window.scrollTo(0,0)')
         page.screenshot(path=E/(label+'.png'))
+        if touch:
+            page.click('#zoom')
+            assert page.locator('#zoom').get_attribute('aria-pressed')=='true'
+            assert page.locator('#map').evaluate('(e)=>e.scrollWidth>e.clientWidth')
+            page.locator('#map').evaluate('(e)=>e.scrollLeft=e.scrollWidth')
+            assert page.locator('#map').evaluate('(e)=>e.scrollLeft>0')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.screenshot(path=E/'touch-map-detail.png')
+            page.click('#zoom')
+            assert page.locator('#map').evaluate('(e)=>e.scrollLeft===0')
+
         page.click('#undo')
         assert page.locator('#count').inner_text()=='已发令 02 / 06 拍'
         for command in cmds[2:]:fire(page,command)

@@ -14,7 +14,7 @@ root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--observe-v1',action='store_true')
 args=parser.parse_args()
-evidence=root/'evidence'/'v2'
+evidence=root/'evidence'/json.loads((root/'project.json').read_text())['version'].lower()
 cases=[
     ('blank',[],'空白排练谱'),
     ('prefix',[['T','hold']],'排练中'),
