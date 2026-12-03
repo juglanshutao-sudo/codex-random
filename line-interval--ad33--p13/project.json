@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-ad336fbe1d-P13",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P13",
+  "title": "行号间隙",
+  "category": "G",
+  "core_mechanism": "解码已链接 ELF 的 DWARF 5 行号状态机，为序列间隙、重复地址和地址区间提供可查说明",
+  "owner": "/root/p13",
+  "path": "line-interval--ad33--p13",
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "make demo",
+  "demo": "evidence/v3/summary.json",
+  "source_revision": "3d407e701ae2f498acafad9039b693a1f42923bc",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P13.md",
+  "reviewers": [
+    "systems_review"
+  ],
+  "evidence": "evidence/v3/summary.json",
+  "open_validation": [],
+  "summary": "从 DWARF 5 行号状态机还原地址区间，显示可执行边界，分清真实零地址与链接回收留下的墓碑。六个 ELF 共核对 308 个探针。"
+}

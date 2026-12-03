@@ -1,0 +1,121 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x401020
+There are 14 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000400040 0x0000000000400040 0x000310 0x000310 R   0x8
+  INTERP         0x000394 0x0000000000400394 0x0000000000400394 0x00001c 0x00001c R   0x1
+      [Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]
+  LOAD           0x000000 0x0000000000400000 0x0000000000400000 0x0004a8 0x0004a8 R   0x1000
+  LOAD           0x001000 0x0000000000401000 0x0000000000401000 0x000159 0x000159 R E 0x1000
+  LOAD           0x002000 0x0000000000402000 0x0000000000402000 0x000114 0x000114 R   0x1000
+  LOAD           0x002e38 0x0000000000403e38 0x0000000000403e38 0x0001d8 0x0001e0 RW  0x1000
+  DYNAMIC        0x002e48 0x0000000000403e48 0x0000000000403e48 0x000190 0x000190 RW  0x8
+  NOTE           0x000350 0x0000000000400350 0x0000000000400350 0x000020 0x000020 R   0x8
+  NOTE           0x000370 0x0000000000400370 0x0000000000400370 0x000024 0x000024 R   0x4
+  NOTE           0x0020f4 0x00000000004020f4 0x00000000004020f4 0x000020 0x000020 R   0x4
+  GNU_PROPERTY   0x000350 0x0000000000400350 0x0000000000400350 0x000020 0x000020 R   0x8
+  GNU_EH_FRAME   0x002004 0x0000000000402004 0x0000000000402004 0x000034 0x000034 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+  GNU_RELRO      0x002e38 0x0000000000403e38 0x0000000000403e38 0x0001c8 0x0001c8 R   0x1
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .note.gnu.property .note.gnu.build-id .interp .gnu.hash .dynsym .dynstr .gnu.version .gnu.version_r .rela.dyn 
+   03     .init .text .fini 
+   04     .rodata .eh_frame_hdr .eh_frame .note.ABI-tag 
+   05     .init_array .fini_array .dynamic .got .got.plt .data .bss 
+   06     .dynamic 
+   07     .note.gnu.property 
+   08     .note.gnu.build-id 
+   09     .note.ABI-tag 
+   10     .note.gnu.property 
+   11     .eh_frame_hdr 
+   12     
+   13     .init_array .fini_array .dynamic .got .got.plt 
+
+0000000000401000 T _init
+0000000000401020 T _start
+0000000000401050 T _dl_relocate_static_pie
+0000000000401060 t deregister_tm_clones
+0000000000401090 t register_tm_clones
+00000000004010d0 t __do_global_dtors_aux
+0000000000401100 t frame_dummy
+0000000000401110 T used
+0000000000401120 T dropped
+0000000000401130 T main
+0000000000401150 T _fini
+0000000000402000 R _IO_stdin_used
+0000000000402004 r __GNU_EH_FRAME_HDR
+00000000004020f0 r __FRAME_END__
+00000000004020f4 r __abi_tag
+0000000000403e38 d __frame_dummy_init_array_entry
+0000000000403e40 d __do_global_dtors_aux_fini_array_entry
+0000000000403e48 d _DYNAMIC
+0000000000403fe8 d _GLOBAL_OFFSET_TABLE_
+0000000000404000 D __data_start
+0000000000404000 W data_start
+0000000000404008 D __dso_handle
+0000000000404010 D __TMC_END__
+0000000000404010 B __bss_start
+0000000000404010 D _edata
+0000000000404010 b completed.0
+0000000000404018 B _end
+
+clang-keep:	file format elf64-x86-64
+
+.debug_line contents:
+debug_line[0x00000000]
+Line table prologue:
+    total_length: 0x0000009c
+          format: DWARF32
+         version: 5
+    address_size: 8
+ seg_select_size: 0
+ prologue_length: 0x00000037
+ min_inst_length: 1
+max_ops_per_inst: 1
+ default_is_stmt: 1
+       line_base: -5
+      line_range: 14
+     opcode_base: 13
+standard_opcode_lengths[DW_LNS_copy] = 0
+standard_opcode_lengths[DW_LNS_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_advance_line] = 1
+standard_opcode_lengths[DW_LNS_set_file] = 1
+standard_opcode_lengths[DW_LNS_set_column] = 1
+standard_opcode_lengths[DW_LNS_negate_stmt] = 0
+standard_opcode_lengths[DW_LNS_set_basic_block] = 0
+standard_opcode_lengths[DW_LNS_const_add_pc] = 0
+standard_opcode_lengths[DW_LNS_fixed_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_set_prologue_end] = 0
+standard_opcode_lengths[DW_LNS_set_epilogue_begin] = 0
+standard_opcode_lengths[DW_LNS_set_isa] = 1
+include_directories[  0] = "."
+file_names[  0]:
+           name: "samples/link-gc.c"
+      dir_index: 0
+   md5_checksum: dc1d49f542990d915ffbc0ab319e7fe8
+
+Address            Line   Column File   ISA Discriminator OpIndex Flags
+------------------ ------ ------ ------ --- ------------- ------- -------------
+0x0000000000401110      1      0      0   0             0       0  is_stmt
+0x0000000000401117      2     12      0   0             0       0  is_stmt prologue_end
+0x000000000040111a      2     14      0   0             0       0 
+0x000000000040111d      2      5      0   0             0       0  epilogue_begin
+0x000000000040111f      2      5      0   0             0       0  end_sequence
+0x0000000000401120      4      0      0   0             0       0  is_stmt
+0x0000000000401127      5     12      0   0             0       0  is_stmt prologue_end
+0x000000000040112a      5     14      0   0             0       0 
+0x000000000040112c      5      5      0   0             0       0  epilogue_begin
+0x000000000040112e      5      5      0   0             0       0  end_sequence
+0x0000000000401130      7      0      0   0             0       0  is_stmt
+0x000000000040113f      8     12      0   0             0       0  is_stmt prologue_end
+0x0000000000401146      8     20      0   0             0       0 
+0x0000000000401149      8      5      0   0             0       0  epilogue_begin
+0x000000000040114f      8      5      0   0             0       0  end_sequence
+

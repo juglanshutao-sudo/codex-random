@@ -1,0 +1,47 @@
+test_ambiguous_owner_or_sibling_subs (test_subflow.SubflowTests.test_ambiguous_owner_or_sibling_subs) ... FAIL
+test_changed_owner_and_depth (test_subflow.SubflowTests.test_changed_owner_and_depth) ... ERROR
+test_ept_owner_uses_bpt_x (test_subflow.SubflowTests.test_ept_owner_uses_bpt_x) ... ERROR
+test_move_out_of_tooltip (test_subflow.SubflowTests.test_move_out_of_tooltip) ... FAIL
+test_sibling_code_order_is_free (test_subflow.SubflowTests.test_sibling_code_order_is_free) ... ok
+
+======================================================================
+ERROR: test_changed_owner_and_depth (test_subflow.SubflowTests.test_changed_owner_and_depth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_subflow.py", line 27, in test_changed_owner_and_depth
+    self.assertEqual(report(a, b)["findings"][0]["code"], "subflow-change")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_ept_owner_uses_bpt_x (test_subflow.SubflowTests.test_ept_owner_uses_bpt_x)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_subflow.py", line 47, in test_ept_owner_uses_bpt_x
+    self.assertEqual(report(a,c)["findings"][0]["code"], "subflow-change")
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_ambiguous_owner_or_sibling_subs (test_subflow.SubflowTests.test_ambiguous_owner_or_sibling_subs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_subflow.py", line 35, in test_ambiguous_owner_or_sibling_subs
+    self.assertIn("subflow-unresolved", codes)
+AssertionError: 'subflow-unresolved' not found in ['unanchored', 'unanchored']
+
+======================================================================
+FAIL: test_move_out_of_tooltip (test_subflow.SubflowTests.test_move_out_of_tooltip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_subflow.py", line 11, in test_move_out_of_tooltip
+    self.assertEqual(row["status"], "difference")
+AssertionError: 'pass' != 'difference'
+- pass
++ difference
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=2, errors=2)

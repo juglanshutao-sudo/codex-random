@@ -1,0 +1,62 @@
+{
+  "uniform_trials_per_menu": 2000,
+  "seeds": "0..1999",
+  "menus": {
+    "river": {
+      "uniform_wins": 19,
+      "greedy_win": true,
+      "greedy_bowls": [
+        "藕藕芋",
+        "鱼鱼藕",
+        "笋笋藕",
+        "芋鱼鱼",
+        "菇菇菇",
+        "豆豆豆"
+      ]
+    },
+    "ferry": {
+      "uniform_wins": 0,
+      "greedy_win": false,
+      "greedy_bowls": [
+        "藕笋笋",
+        "鱼鱼藕",
+        "笋菇菇",
+        "芋藕鱼",
+        "菇笋鱼",
+        "笋芋芋"
+      ]
+    }
+  },
+  "ferry_fork": {
+    "win_before_fifth": true,
+    "win_if_changed_fourth": false,
+    "search_from_kept": {
+      "visited": 103,
+      "memoized_failures": 6
+    },
+    "search_from_changed": {
+      "visited": 226,
+      "memoized_failures": 15
+    },
+    "winning_bowls": [
+      "藕笋藕",
+      "鱼芋菇",
+      "笋鱼笋",
+      "芋鱼菇",
+      "菇空鱼",
+      "笋芋豆"
+    ],
+    "changed_bowls": [
+      "藕笋藕",
+      "鱼芋菇",
+      "笋鱼鱼",
+      "芋鱼菇",
+      "菇空藕",
+      "笋芋藕"
+    ],
+    "identical_counts": true,
+    "differing_moves": [
+      4
+    ]
+  }
+}

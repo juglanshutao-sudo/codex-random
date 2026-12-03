@@ -1,0 +1,573 @@
+{
+  "wrong_length": {
+    "graph": "examples/backpointer.json",
+    "target": 7,
+    "exact_k_costs": {
+      "3": 4,
+      "6": 7,
+      "7": 10,
+      "8": 9
+    },
+    "ratios": {
+      "3": "1",
+      "6": "1",
+      "7": "-1"
+    },
+    "maximizing_k": [
+      3,
+      6
+    ],
+    "selected_maximizing_k": 6,
+    "suggested_length": 2,
+    "has_length_two_cycle": false,
+    "certified_cycle": [
+      "s-a",
+      "a-b",
+      "b-s"
+    ],
+    "certificate_mean": [
+      1,
+      1
+    ]
+  },
+  "float_tie": {
+    "graph": "examples/near-tie.json",
+    "better": "36028797018963969/2",
+    "worse": "18014398509481985",
+    "binary64_hex": [
+      "0x1.0000000000000p+54",
+      "0x1.0000000000000p+54"
+    ],
+    "certificate": {
+      "status": "optimal",
+      "mean": [
+        36028797018963969,
+        2
+      ],
+      "cycle": [
+        "half-a",
+        "half-b"
+      ],
+      "potential": [
+        0,
+        0,
+        -1
+      ],
+      "slack": {
+        "expensive": 1,
+        "half-a": 0,
+        "half-b": 0
+      },
+      "min_slack": 0
+    }
+  },
+  "rejected": [
+    {
+      "case": "parallel-wrong-id",
+      "reason": "回放环的实际均值与所报值不等",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-costly",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "open-walk",
+      "reason": "环首尾或相邻端点不闭合",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "unknown-id",
+      "reason": "环必须给出非空、已知的边 ID 序列",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "missing"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "empty-walk",
+      "reason": "环必须给出非空、已知的边 ID 序列",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "repeated-cycle",
+      "reason": "环中出现重复顶点",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap",
+          "return",
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "missing-isolated-potential",
+      "reason": "每个顶点均需一个整数势值",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "unreduced",
+      "reason": "mean 必须约分且分母为正",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -6,
+          4
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "zero-denominator",
+      "reason": "mean 必须约分且分母为正",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          0
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "omit-sink-edge",
+      "reason": "约化成本必须覆盖每条原图边",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "boolean-minimum",
+      "reason": "最小约化成本不符",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": false
+      }
+    },
+    {
+      "case": "edit-slack",
+      "reason": "边 'sink' 的约化成本与证书不符",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -24,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 1
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "negative-reduced-cost",
+      "reason": "边 'out-cheap' 的约化成本为负数 -1",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -3,
+          2
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          -15,
+          -23,
+          -35,
+          -34,
+          0,
+          -37,
+          0
+        ],
+        "slack": {
+          "out-cheap": 0,
+          "out-costly": 2,
+          "return": 0,
+          "one-way": 0,
+          "loop": 3,
+          "forward": 0,
+          "back": 0,
+          "inlet": 0,
+          "sink": 0
+        },
+        "min_slack": 0
+      }
+    },
+    {
+      "case": "valid-lower-bound-wrong-upper",
+      "reason": "回放环的实际均值与所报值不等",
+      "certificate": {
+        "status": "optimal",
+        "mean": [
+          -100,
+          1
+        ],
+        "cycle": [
+          "out-cheap",
+          "return"
+        ],
+        "potential": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "slack": {
+          "out-cheap": 94,
+          "out-costly": 95,
+          "return": 103,
+          "one-way": 93,
+          "loop": 100,
+          "forward": 99,
+          "back": 98,
+          "inlet": 91,
+          "sink": 80
+        },
+        "min_slack": 80
+      }
+    },
+    {
+      "case": "false-dag",
+      "reason": "边 'return' 违反拓扑序",
+      "certificate": {
+        "status": "acyclic",
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "case": "reversed-dag",
+      "reason": "边 'negative' 违反拓扑序",
+      "certificate": {
+        "status": "acyclic",
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "case": "duplicate-vertex",
+      "reason": "拓扑序必须包含每个顶点一次",
+      "certificate": {
+        "status": "acyclic",
+        "order": [
+          3,
+          2,
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

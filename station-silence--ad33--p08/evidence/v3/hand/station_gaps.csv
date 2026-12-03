@@ -1,0 +1,4 @@
+id,station,element,start,end,days,left_censored,right_censored,duration_kind,sentinel_days,quality_flag_days,missing_row_days
+TEST000000A.PRCP.2023-12-29,TEST000000A,PRCP,2023-12-29,2024-01-02,5,1,0,lower_bound,5,0,0
+TEST000000B.PRCP.2023-12-31,TEST000000B,PRCP,2023-12-31,2024-01-03,4,0,1,lower_bound,4,0,0
+TEST000000C.PRCP.2024-01-01,TEST000000C,PRCP,2024-01-01,2024-01-01,1,0,0,exact,0,1,0

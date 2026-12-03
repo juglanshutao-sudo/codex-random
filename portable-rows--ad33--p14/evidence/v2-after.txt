@@ -1,0 +1,19 @@
+PyRoaring 1.2.0 CRoaring v5.2.2
+separate wire 3b30000001000005000200640002006a000200 CRoaring(input) [100, 101, 102, 106, 107, 108]
+CLI decode separate.roar exit 0 out '100\n101\n102\n106\n107\n108\n' err ''
+CLI or separate.roar empty.roar separate.union exit 0 out '' err ''
+published 3b30000001000005000200640002006a000200 CRoaring(output) [100, 101, 102, 106, 107, 108]
+touching wire 3b300000010000050002006400020067000200 CRoaring(input) Invalid bitmap after deserialization: run start equal to last end, should have combined
+CLI decode touching.roar exit 1 out '' err 'rows: run spans overlap or touch\n'
+CLI or touching.roar empty.roar touching.union exit 1 out '' err 'rows: run spans overlap or touch\n'
+overlap wire 3b300000010000050002006400020066000200 CRoaring(input) Invalid bitmap after deserialization: run start less than last end
+CLI decode overlap.roar exit 1 out '' err 'rows: run spans overlap or touch\n'
+CLI or overlap.roar empty.roar overlap.union exit 1 out '' err 'rows: run spans overlap or touch\n'
+overflow wire 3b3000000100000400020064000200ffff0100 CRoaring(input) Invalid bitmap after deserialization: run start + length too large
+CLI decode overflow.roar exit 1 out '' err 'rows: run exceeds uint16 domain\n'
+CLI or overflow.roar empty.roar overflow.union exit 1 out '' err 'rows: run exceeds uint16 domain\n'
+CLI decode cross.roar exit 0 out '0\n65534\n65535\n65536\n65537\n4294967295\n' err ''
+CLI count cross.roar 65535 65537 exit 0 out '2\n' err ''
+CLI rank cross.roar 65536 exit 0 out '4\n' err ''
+CLI select cross.roar 5 exit 0 out '4294967295\n' err ''
+CLI select cross.roar 6 exit 1 out '' err 'rows: ordinal outside set\n'

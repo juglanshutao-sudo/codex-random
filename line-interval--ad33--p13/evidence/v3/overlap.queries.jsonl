@@ -1,0 +1,33 @@
+{"address": "0x0", "status": "unmapped", "matches": []}
+{"address": "0x1", "status": "unmapped", "matches": []}
+{"address": "0x2", "status": "unmapped", "matches": []}
+{"address": "0x3", "status": "unmapped", "matches": []}
+{"address": "0x4", "status": "unmapped", "matches": []}
+{"address": "0x5", "status": "unmapped", "matches": []}
+{"address": "0x6", "status": "unmapped", "matches": []}
+{"address": "0x7", "status": "unmapped", "matches": []}
+{"address": "0x8", "status": "unmapped", "matches": []}
+{"address": "0x9", "status": "unmapped", "matches": []}
+{"address": "0xa", "status": "unmapped", "matches": []}
+{"address": "0xb", "status": "unmapped", "matches": []}
+{"address": "0xc", "status": "unmapped", "matches": []}
+{"address": "0xd", "status": "unmapped", "matches": []}
+{"address": "0xe", "status": "unmapped", "matches": []}
+{"address": "0x3ffd", "status": "unmapped", "matches": []}
+{"address": "0x3ffe", "status": "unmapped", "matches": []}
+{"address": "0x3fff", "status": "unmapped", "matches": []}
+{"address": "0x4000", "status": "mapped", "matches": [{"start": "0x4000", "end": "0x4004", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}]}
+{"address": "0x4001", "status": "mapped", "matches": [{"start": "0x4000", "end": "0x4004", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}]}
+{"address": "0x4002", "status": "ambiguous", "matches": [{"start": "0x4000", "end": "0x4004", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x4002", "end": "0x4004", "file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x4003", "status": "ambiguous", "matches": [{"start": "0x4000", "end": "0x4004", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x4002", "end": "0x4004", "file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x4004", "status": "unmapped", "matches": []}
+{"address": "0x4005", "status": "unmapped", "matches": []}
+{"address": "0x4006", "status": "unmapped", "matches": []}
+{"address": "0x4007", "status": "unmapped", "matches": []}
+{"address": "0x4008", "status": "ambiguous", "matches": [{"start": "0x4008", "end": "0x400c", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x4008", "end": "0x400a", "file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x4009", "status": "ambiguous", "matches": [{"start": "0x4008", "end": "0x400c", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x4008", "end": "0x400a", "file": "overlap.c", "line": 42, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x400a", "status": "mapped", "matches": [{"start": "0x4008", "end": "0x400c", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}]}
+{"address": "0x400b", "status": "mapped", "matches": [{"start": "0x4008", "end": "0x400c", "file": "overlap.c", "line": 31, "column": 0, "unit": "0x0", "sequence": 0}]}
+{"address": "0x400c", "status": "unmapped", "matches": []}
+{"address": "0x400d", "status": "unmapped", "matches": []}
+{"address": "0x400e", "status": "unmapped", "matches": []}

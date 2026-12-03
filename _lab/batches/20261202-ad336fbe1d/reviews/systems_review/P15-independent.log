@@ -1,0 +1,49 @@
+arithmetic optimize False canonical {'reached': 30, 'edges': 63, 'ours_nodes': 30, 'bison_nodes_minus_final_eof': 30}
+arithmetic optimize False lalr {'reached': 16, 'edges': 35, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+arithmetic optimize True canonical {'reached': 30, 'edges': 63, 'ours_nodes': 30, 'bison_nodes_minus_final_eof': 30}
+arithmetic optimize True lalr {'mismatch': 'edge labels', 'path': (), 'ours': [], 'bison': ['E', 'F', 'T', 'lp', 'n']}
+classic optimize False canonical {'reached': 14, 'edges': 13, 'ours_nodes': 14, 'bison_nodes_minus_final_eof': 14}
+classic optimize False lalr {'reached': 13, 'edges': 13, 'ours_nodes': 13, 'bison_nodes_minus_final_eof': 13}
+classic optimize True canonical {'reached': 14, 'edges': 13, 'ours_nodes': 14, 'bison_nodes_minus_final_eof': 14}
+classic optimize True lalr {'mismatch': 'edge labels', 'path': (), 'ours': [], 'bison': ['S', 'a', 'b']}
+dangling optimize False canonical {'reached': 16, 'edges': 21, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+dangling optimize False lalr {'reached': 9, 'edges': 12, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+dangling optimize True canonical {'reached': 16, 'edges': 21, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+dangling optimize True lalr {'mismatch': 'edge labels', 'path': (), 'ours': [], 'bison': ['S', 'if', 'other']}
+nullable optimize False canonical {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize False lalr {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize True canonical {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize True lalr {'mismatch': 'edge labels', 'path': (), 'ours': [], 'bison': ['A', 'S', 'a']}
+CLI -B /tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py /tmp/ad33-systems-review/merge-lookahead--ad33--p15/examples/nullable.json --tokens a exit 0
+canonical 9 states | lalr 9 states | 23 LR(1) items
+canonical: 0 conflict cells
+lalr: 0 conflict cells
+accepted
+reductions: 2 3 6 5 1
+  r2 A → a
+  r3 B → ε
+  r6 D → ε
+  r5 C → D
+  r1 S → A B C
+CLI -O -B /tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py /tmp/ad33-systems-review/merge-lookahead--ad33--p15/examples/nullable.json --tokens a exit 1
+Traceback (most recent call last):
+  File "/tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py", line 310, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py", line 295, in main
+    doc['parse'] = m.parse(args.tokens, args.mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py", line 225, in parse
+    stack.append(edges[stack[-1]][lhs])
+                 ~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'A'
+CLI -B /tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py /tmp/ad33-systems-review/merge-lookahead--ad33--p15/examples/nullable.json --tokens b a exit 1
+canonical 9 states | lalr 9 states | 23 LR(1) items
+canonical: 0 conflict cells
+lalr: 0 conflict cells
+rejected at 0 on b (state 0); expected ['a']
+reductions: ∅
+CLI -B /tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py /tmp/ad33-systems-review/merge-lookahead--ad33--p15/examples/classic.json --tokens a c d exit 2
+lalr table has unresolved conflicts
+CLI -B /tmp/ad33-systems-review/merge-lookahead--ad33--p15/mirror.py /tmp/ad33-systems-review/merge-lookahead--ad33--p15/examples/classic.json --max-states 1 exit 3
+incomplete analysis: state budget exceeded; last fully expanded canonical state=-1; stored states=1, items=5

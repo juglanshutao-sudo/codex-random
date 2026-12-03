@@ -1,0 +1,150 @@
+{
+  "status": "unique_geometry",
+  "header_zero_means": "retained",
+  "declarations": [
+    {
+      "line": 2,
+      "key": "unit",
+      "value": "mm",
+      "command": "METRIC"
+    }
+  ],
+  "survivors": [
+    "G001"
+  ],
+  "candidates": [
+    {
+      "id": "C001",
+      "unit": "mm",
+      "format": [
+        2,
+        3
+      ],
+      "pad": "left",
+      "group": "G001",
+      "passed": true,
+      "reasons": []
+    },
+    {
+      "id": "C002",
+      "unit": "mm",
+      "format": [
+        2,
+        4
+      ],
+      "pad": "left",
+      "group": "G002",
+      "passed": false,
+      "reasons": [
+        "参照 2：0.223606797749978969640917366873127623544061835961152572427089724541052092563780489941441440837878 mm，偏差 2.01139320225002103035908263312687237645593816403884742757291027545894790743621951005855855916212 mm 超公差 0.02 mm"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "kind": "distance",
+      "lines": [
+        7,
+        8
+      ],
+      "mm": "0.55",
+      "tolerance_mm": "0.45",
+      "source": "原有的模拟宽容差记录"
+    },
+    {
+      "kind": "distance",
+      "lines": [
+        7,
+        9
+      ],
+      "mm": "2.235",
+      "tolerance_mm": "0.02",
+      "source": "单独设定的模拟复测读数，用作闭环验证"
+    }
+  ],
+  "groups": {
+    "G001": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            8
+          ],
+          "mm": "0.55",
+          "tolerance_mm": "0.45",
+          "source": "原有的模拟宽容差记录",
+          "actual_mm": "1",
+          "error_mm": "0.45",
+          "passed": true
+        },
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            9
+          ],
+          "mm": "2.235",
+          "tolerance_mm": "0.02",
+          "source": "单独设定的模拟复测读数，用作闭环验证",
+          "actual_mm": "2.23606797749978969640917366873127623544061835961152572427089724541052092563780489941441440837878",
+          "error_mm": "0.00106797749978969640917366873127623544061835961152572427089724541052092563780489941441440837878",
+          "passed": true
+        }
+      ],
+      "candidates": [
+        "C001"
+      ],
+      "passed": true,
+      "hole_count": 3,
+      "coords": "G001-holes.csv",
+      "svg": "G001.svg"
+    },
+    "G002": {
+      "checks": [
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            8
+          ],
+          "mm": "0.55",
+          "tolerance_mm": "0.45",
+          "source": "原有的模拟宽容差记录",
+          "actual_mm": "0.1",
+          "error_mm": "0.45",
+          "passed": true
+        },
+        {
+          "kind": "distance",
+          "lines": [
+            7,
+            9
+          ],
+          "mm": "2.235",
+          "tolerance_mm": "0.02",
+          "source": "单独设定的模拟复测读数，用作闭环验证",
+          "actual_mm": "0.223606797749978969640917366873127623544061835961152572427089724541052092563780489941441440837878",
+          "error_mm": "2.01139320225002103035908263312687237645593816403884742757291027545894790743621951005855855916212",
+          "passed": false
+        }
+      ],
+      "candidates": [
+        "C002"
+      ],
+      "passed": false,
+      "hole_count": 3,
+      "coords": "G002-holes.csv",
+      "svg": "G002.svg"
+    }
+  },
+  "next_measurement": {
+    "tolerance_mm": "0.02",
+    "geometry_count": 1,
+    "line_count": 3,
+    "line_scope": "all",
+    "possible_pairs": 3,
+    "examined_pairs": 0,
+    "status": "single_geometry"
+  }
+}

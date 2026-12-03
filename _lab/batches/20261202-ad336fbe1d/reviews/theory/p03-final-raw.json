@@ -1,0 +1,105 @@
+{
+  "slot": "p03",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "giant_integer": "4301 digits, exact square and certificate match",
+    "original_positive": {
+      "opt": 1,
+      "greedy": 36
+    },
+    "original_greedy_family": [
+      {
+        "n": 4,
+        "exact_sq": 8100,
+        "greedy_sq": 18225,
+        "length_ratio": "3/2",
+        "predicted": "3/2"
+      },
+      {
+        "n": 6,
+        "exact_sq": 129600,
+        "greedy_sq": 1476225,
+        "length_ratio": "27/8",
+        "predicted": "27/8"
+      },
+      {
+        "n": 8,
+        "exact_sq": 2073600,
+        "greedy_sq": 119574225,
+        "length_ratio": "243/32",
+        "predicted": "243/32"
+      },
+      {
+        "n": 12,
+        "exact_sq": 530841600,
+        "greedy_sq": 784526490225,
+        "length_ratio": "19683/512",
+        "predicted": "19683/512"
+      },
+      {
+        "n": 16,
+        "exact_sq": 135895449600,
+        "greedy_sq": 5147278302366225,
+        "length_ratio": "1594323/8192",
+        "predicted": "1594323/8192"
+      }
+    ],
+    "transpose": [
+      {
+        "threshold_sq": 1,
+        "reachable": false,
+        "first_dead_row": 64,
+        "visited_cells": 16640,
+        "total_cells": 65536
+      },
+      {
+        "threshold_sq": 1,
+        "reachable": false,
+        "first_dead_row": 64,
+        "visited_cells": 65536,
+        "total_cells": 65536
+      },
+      {
+        "threshold_sq": 1,
+        "reachable": false,
+        "first_dead_row": null,
+        "visited_cells": 65536,
+        "total_cells": 65536
+      },
+      {
+        "threshold_sq": 1,
+        "reachable": false,
+        "first_dead_row": null,
+        "visited_cells": 65536,
+        "total_cells": 65536
+      }
+    ],
+    "paired_repeat": {
+      "rows": 288,
+      "matched_columns": [
+        "case",
+        "orientation",
+        "rows",
+        "columns",
+        "spike_index_in_A",
+        "threshold_sq",
+        "exact_sq",
+        "trial",
+        "order",
+        "early_stop",
+        "reachable",
+        "first_dead_row",
+        "cells",
+        "python",
+        "system"
+      ]
+    },
+    "paired_groups": 16,
+    "deterministic": [
+      "v3-unique-trap.json",
+      "v3-validation.json",
+      "v3-paired.csv"
+    ]
+  }
+}

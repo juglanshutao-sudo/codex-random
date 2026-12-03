@@ -1,0 +1,60 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P13",
+    "slot": "P13",
+    "owner": "/root/p13",
+    "name": "行号间隙",
+    "category": "G",
+    "claim_event_id": "ad33-claim-de2e23798-P13",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1281,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "行号间隙 · 解码已链接 ELF 的 DWARF 5 行号状态机，为序列间隙、重复地址和地址区间提供可查说明",
+    "main_user_action": "ELF 与链接地址，运行并检查文件行列及区间",
+    "core_mechanism": "解码已链接 ELF 的 DWARF 5 行号状态机，为序列间隙、重复地址和地址区间提供可查说明",
+    "inputs_outputs": "ELF 与链接地址→文件行列及区间",
+    "distinct_from_related_projects": [
+      "symbol-shelf 处理独立调试文件的标识匹配，不解释行号机"
+    ],
+    "project_path": "line-interval--ad33--p13",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.002578+00:00"
+  },
+  "research": {
+    "slug": "dwarf-line-map",
+    "title": "从 ELF 行号表还原指令对应的源文件与行",
+    "status": "拟选",
+    "purpose": "发布工程师有链接完成的带调试信息的 ELF 和日志中的链接期指令地址，想找出对应的源码位置，并辨别哪些地址缺少映射。",
+    "mechanism": "从小端 x86-64 ELF 可执行文件定位未压缩的 DWARF 5 行号段及字符串段，自行解释标准、特殊和扩展行号指令。以 end_sequence 分段，为有长度的地址区间建立有序索引并支持批量查找。",
+    "io": "输入 ELF 和一列十六进制链接期地址。输出每个地址命中的文件、行、列、左闭右开区间，或明确的未映射状态。提供一个多源文件 C 小程序及其可重建命令。",
+    "difficulties": [
+      "指令能同时推进地址和源码行。相同地址可连续产生多行，零长度行和序列终点不能独占一段地址。",
+      "DWARF 5 用描述符指定目录表与文件表字段的编码。读取内联字符串及 .debug_line_str/.debug_str 中的引用，才能还原不同编译器发出的路径。"
+    ],
+    "risk": "把运行时 ASLR 地址、分离调试文件或不同 DWARF 表单混入第一版会掩盖行号机错误。首版明确要求链接期地址，固定 x86-64、DWARF32 单元和声明支持的表单，对其他编码给出单元偏移及原因。",
+    "validation_conditions": "Linux，GCC 和 Clang 编译 -gdwarf-5 -O0 的非 PIE 多编译单元样例，另备含重复地址、序列间隙的固定行表；验证工具为 llvm-dwarfdump 和 GNU addr2line。",
+    "validation_method": "与 llvm-dwarfdump --debug-line 逐行比对状态及顺序，再对唯一归属区间的首地址、末字节和紧接的边界作查询，用 addr2line -e 对照路径和行号。间隙与最后一个 end_sequence 由手算期望验证。",
+    "value": "同一份产物可同时测出解码和区间查询是否正确；真实地址和源码行能由两种独立工具重现。",
+    "demand": "GNU addr2line 手册描述了接收可执行文件和地址并输出源码位置的实际调试工作流。",
+    "references": [
+      [
+        "DWARF 5 标准第 6.2 节",
+        "https://dwarfstd.org/doc/DWARF5.pdf",
+        "采用行号寄存器、目录字段描述符、序列终止和地址跨度的标准语义。"
+      ],
+      [
+        "LLVM llvm-dwarfdump",
+        "https://llvm.org/docs/CommandGuide/llvm-dwarfdump.html",
+        "用 --debug-line 的逐行输出定位首次偏离的状态，而不只比对最终行号。"
+      ],
+      [
+        "GNU Binutils addr2line",
+        "https://sourceware.org/binutils/docs/binutils/addr2line.html",
+        "借鉴批量地址查询和未知文件或行的输出约定，作为端到端对照。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P09",
+    "slot": "P09",
+    "owner": "/root/p09",
+    "name": "转到你跟前",
+    "category": "B",
+    "claim_event_id": "ad33-claim-de2e23798-P09",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1277,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "转到你跟前 · 在六格内盘分放有限份数的菜并转盘，让固定席位的客人在亮席时取到够得着的菜，九次亮席后核算分餐",
+    "main_user_action": "菜序、偏好、动作，运行并检查可打印桌游、实得分餐及复盘",
+    "core_mechanism": "在六格内盘分放有限份数的菜并转盘，让固定席位的客人在亮席时取到够得着的菜，九次亮席后核算分餐",
+    "inputs_outputs": "菜序、偏好、动作→可打印桌游、实得分餐及复盘",
+    "distinct_from_related_projects": [
+      "carousel-shift 通过桥转交双行李环，本作以单转台上的可达份数分给固定客人"
+    ],
+    "project_path": "turntable-supper--ad33--p09",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.001415+00:00"
+  },
+  "research": {
+    "title": "转到你跟前",
+    "slug": "turn-the-table-your-way",
+    "medium": "单人可打印旋转棋盘桌游",
+    "experience": "主人只有三轮上菜。外婆爱吃的菜刚转到她眼前，另一侧的客人也终于够到一块。玩家在桌面上扭转圆盘，看见照顾一人如何改变所有人的一餐。",
+    "mechanism": "固定六位宾客与六个等分席位，内盘六格盛菜，每道按份数放豆子。每回合从三张候选牌取一道补入空格，选转动零、一或两格（任一方向），再让本轮标亮的两位客人从自己面前的格子夹一份。三轮、每轮三回合，六人各获一次所愿且人人至少吃两份为胜。场景从给定菜序开始，记录转盘朝向可逐步重演。",
+    "input": "双层圆盘、六张客人偏好卡、九次出菜顺序及当前进餐的两位客人。",
+    "output": "A4 可打印桌游、基本与挑战两局固定菜谱、实物或屏幕回放的餐桌终局与分餐记录。",
+    "challenges": [
+      "生成既有有效策略又有权衡的菜序，防止某席在已知初态就无饭可吃。",
+      "旋转时菜盘随内圈移动，席位与份数要始终易认，家用黑白印件也要支持核算。"
+    ],
+    "unknown": "满足人数最少的宾客这一目标，是否真的鼓励提前照顾冷落席位，还是仅靠最后一轮补足。",
+    "test": "45分钟先做四席纸模与六个回合，用穷举核对至少两条不同解及一条可逆的早期失误；找3人盲玩，若至少2人能说出某次转动提前照顾了谁，再扩到六席。若解法接近唯一，增加一份共享菜或改变亮席顺序再试。",
+    "tech": "纸、剪刀与一枚纸扣即可成盘，离线矢量 PDF 输出。可选本地穷举器检验预设局可解性并生成回放，先把单份/空盘和剩菜处理写入规则。",
+    "value": "每一次转盘都把别人的可达范围带到眼前，游戏把一桌人是否吃得好变成可以观察的共同结果。",
+    "refs": [
+      {
+        "title": "Next Move Games · Azul 官方规则",
+        "url": "https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN-Azul-Rules-Next-Move-web.pdf",
+        "read": "从工坊取同色瓷砖后，余砖进入中央供后续选择。",
+        "borrow": "让本次取用同时改变下一次可选物。",
+        "gap": "所有宾客共用一张物理旋转盘，改变的是谁能夹到菜和余量。"
+      },
+      {
+        "title": "Floodgate Games · Sagrada",
+        "url": "https://floodgate.games/products/sagrada",
+        "read": "玩家从公共池拿骰子，兼顾颜色、点数、相邻限制和目标。",
+        "borrow": "让局部判断与长期目标同时可见。",
+        "gap": "采用旋转后随时间变化的可达关系，胜利取决于全桌最低保障。"
+      },
+      {
+        "title": "Gamewright · Sushi Go Party!",
+        "url": "https://gamewright.com/product/Sushi-Go-Party",
+        "read": "各道菜采用不同组合计分，菜单可重组。",
+        "borrow": "先设计少量能改变选菜思路的菜单。",
+        "gap": "胜负依赖固定轮流就餐、菜的份数和空间朝向，每位宾客都要实际夹到菜。"
+      }
+    ],
+    "slot": "P09"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "weight": 13,
+  "weighted_comparisons": 16,
+  "mean": "16/13",
+  "dummy_visit_cost": 26,
+  "tree_cost": 16,
+  "candidates": {
+    "knuth": 9,
+    "full": 10
+  },
+  "tree": {
+    "root": "key:0",
+    "nodes": [
+      {
+        "id": "key:0",
+        "key": "amber",
+        "weight": 1,
+        "comparisons": 1,
+        "left": "gap:0",
+        "right": "key:1"
+      },
+      {
+        "id": "gap:0",
+        "weight": 10,
+        "comparisons": 1
+      },
+      {
+        "id": "key:1",
+        "key": "birch",
+        "weight": 1,
+        "comparisons": 2,
+        "left": "gap:1",
+        "right": "key:2"
+      },
+      {
+        "id": "gap:1",
+        "weight": 0,
+        "comparisons": 2
+      },
+      {
+        "id": "key:2",
+        "key": "cedar",
+        "weight": 1,
+        "comparisons": 3,
+        "left": "gap:2",
+        "right": "gap:3"
+      },
+      {
+        "id": "gap:2",
+        "weight": 0,
+        "comparisons": 3
+      },
+      {
+        "id": "gap:3",
+        "weight": 0,
+        "comparisons": 3
+      }
+    ]
+  },
+  "roots_by_start": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2
+    ]
+  ]
+}

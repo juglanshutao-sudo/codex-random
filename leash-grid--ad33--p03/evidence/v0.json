@@ -1,0 +1,34 @@
+[
+  {
+    "case": "early",
+    "exact_sq": 4,
+    "threshold_sq": 1,
+    "reachable": false,
+    "cells": 120,
+    "dead_row": 5
+  },
+  {
+    "case": "middle",
+    "exact_sq": 4,
+    "threshold_sq": 1,
+    "reachable": false,
+    "cells": 220,
+    "dead_row": 10
+  },
+  {
+    "case": "late",
+    "exact_sq": 4,
+    "threshold_sq": 1,
+    "reachable": false,
+    "cells": 400,
+    "dead_row": 19
+  },
+  {
+    "case": "same",
+    "exact_sq": 0,
+    "threshold_sq": 1,
+    "reachable": true,
+    "cells": 400,
+    "dead_row": null
+  }
+]

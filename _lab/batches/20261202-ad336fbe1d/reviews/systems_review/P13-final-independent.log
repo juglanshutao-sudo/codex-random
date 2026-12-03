@@ -1,0 +1,109 @@
+$ gcc -gdwarf-5 -O0 -fno-pie -ffunction-sections -c /tmp/tmpnm76r3lz/both.c -o /tmp/tmpnm76r3lz/both.o
+
+$ ld -Ttext=0 --gc-sections -e kept /tmp/tmpnm76r3lz/both.o -o /tmp/tmpnm76r3lz/gcc
+
+$ nm -n /tmp/tmpnm76r3lz/gcc
+0000000000000000 T kept
+0000000000002000 R __bss_start
+0000000000002000 R _edata
+0000000000002000 R _end
+$ readelf -Wl /tmp/tmpnm76r3lz/gcc
+
+Elf file type is EXEC (Executable file)
+Entry point 0x0
+There are 3 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0x0000000000000000 0x0000000000000000 0x00000f 0x00000f R E 0x1000
+  LOAD           0x002000 0x0000000000001000 0x0000000000001000 0x000038 0x000038 R   0x1000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text 
+   01     .eh_frame 
+   02
+$ llvm-dwarfdump --debug-line /tmp/tmpnm76r3lz/gcc
+LLVM rows [['0x0000000000000000', '1', '17', '1', '0', '0', '0', 'is_stmt'], ['0x0000000000000007', '1', '28', '1', '0', '0', '0', 'is_stmt'], ['0x0000000000000010', '1', '33', '1', '0', '0', '0', 'is_stmt'], ['0x0000000000000012', '1', '33', '1', '0', '0', '0', 'is_stmt', 'end_sequence'], ['0x0000000000000000', '2', '17', '1', '0', '0', '0', 'is_stmt'], ['0x0000000000000007', '2', '28', '1', '0', '0', '0', 'is_stmt'], ['0x000000000000000d', '2', '33', '1', '0', '0', '0', 'is_stmt'], ['0x000000000000000f', '2', '33', '1', '0', '0', '0', 'is_stmt', 'end_sequence']]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py audit /tmp/tmpnm76r3lz/gcc
+{"record": "executable_loads", "basis": "PT_LOAD/PF_X, file-backed bytes", "loads": [{"header": 0, "flags": "0x5", "offset": "0x1000", "start": "0x0", "file_end": "0xf", "memory_end": "0xf"}], "non_executable_loads": [{"header": 1, "flags": "0x4", "offset": "0x2000", "start": "0x1000", "file_end": "0x1038", "memory_end": "0x1038"}]}
+{"record": "line_span", "reason": "outside_file_backed_executable_load", "action": "clipped", "raw": {"start": "0x7", "end": "0x10"}, "source": {"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, "retained": [{"start": "0x7", "end": "0xf", "headers": [0]}], "excluded": [{"start": "0xf", "end": "0x10", "reason": "outside_loads", "headers": []}]}
+{"record": "line_span", "reason": "outside_file_backed_executable_load", "action": "excluded", "raw": {"start": "0x10", "end": "0x12"}, "source": {"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 33, "unit": "0x0", "sequence": 0}, "retained": [], "excluded": [{"start": "0x10", "end": "0x12", "reason": "outside_loads", "headers": []}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0x0", "end": "0x7", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0x7", "end": "0xd", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0xd", "end": "0xf", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 33, "unit": "0x0", "sequence": 1}]}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmpnm76r3lz/gcc 0x0 0x1 0x2 0x3 0x4 0x5 0x6 0x7 0x8 0x9 0xa 0xb 0xc 0xd 0xe 0xf 0x10 0x11
+{"address": "0x0", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x1", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x2", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x3", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x4", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x5", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x6", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 17, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 17, "unit": "0x0", "sequence": 1}]}
+{"address": "0x7", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0x8", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0x9", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0xa", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0xb", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0xc", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0xd", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0xd", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 33, "unit": "0x0", "sequence": 1}]}
+{"address": "0xe", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0xd", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 33, "unit": "0x0", "sequence": 1}]}
+{"address": "0xf", "status": "unmapped", "matches": []}
+{"address": "0x10", "status": "unmapped", "matches": []}
+{"address": "0x11", "status": "unmapped", "matches": []}
+PASS gcc 18 addresses 3 overlaps
+$ clang -gdwarf-5 -O0 -fno-pie -ffunction-sections -c /tmp/tmpnm76r3lz/both.c -o /tmp/tmpnm76r3lz/both.o
+
+$ ld -Ttext=0 --gc-sections -e kept /tmp/tmpnm76r3lz/both.o -o /tmp/tmpnm76r3lz/clang
+
+$ nm -n /tmp/tmpnm76r3lz/clang
+0000000000000000 T kept
+0000000000002000 R __bss_start
+0000000000002000 R _edata
+0000000000002000 R _end
+$ readelf -Wl /tmp/tmpnm76r3lz/clang
+
+Elf file type is EXEC (Executable file)
+Entry point 0x0
+There are 3 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0x0000000000000000 0x0000000000000000 0x00000f 0x00000f R E 0x1000
+  LOAD           0x002000 0x0000000000001000 0x0000000000001000 0x000038 0x000038 R   0x1000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text 
+   01     .eh_frame 
+   02
+$ llvm-dwarfdump --debug-line /tmp/tmpnm76r3lz/clang
+LLVM rows [['0x0000000000000000', '1', '0', '0', '0', '0', '0', 'is_stmt'], ['0x0000000000000007', '1', '28', '0', '0', '0', '0', 'is_stmt', 'prologue_end'], ['0x000000000000000b', '1', '19', '0', '0', '0', '0', 'epilogue_begin'], ['0x000000000000000d', '1', '19', '0', '0', '0', '0', 'end_sequence'], ['0x0000000000000000', '2', '0', '0', '0', '0', '0', 'is_stmt'], ['0x0000000000000007', '2', '26', '0', '0', '0', '0', 'is_stmt', 'prologue_end'], ['0x000000000000000a', '2', '28', '0', '0', '0', '0'], ['0x000000000000000d', '2', '19', '0', '0', '0', '0', 'epilogue_begin'], ['0x000000000000000f', '2', '19', '0', '0', '0', '0', 'end_sequence']]
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py audit /tmp/tmpnm76r3lz/clang
+{"record": "executable_loads", "basis": "PT_LOAD/PF_X, file-backed bytes", "loads": [{"header": 0, "flags": "0x5", "offset": "0x1000", "start": "0x0", "file_end": "0xf", "memory_end": "0xf"}], "non_executable_loads": [{"header": 1, "flags": "0x4", "offset": "0x2000", "start": "0x1000", "file_end": "0x1038", "memory_end": "0x1038"}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0x0", "end": "0x7", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0x7", "end": "0xa", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 26, "unit": "0x0", "sequence": 1}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0xa", "end": "0xb", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"record": "overlap", "reason": "multiple_line_claims", "start": "0xb", "end": "0xd", "headers": [0], "sources": [{"file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}, {"file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 19, "unit": "0x0", "sequence": 0}]}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B /tmp/ad33-systems-final/line-interval--ad33--p13/line_interval.py query /tmp/tmpnm76r3lz/clang 0x0 0x1 0x2 0x3 0x4 0x5 0x6 0x7 0x8 0x9 0xa 0xb 0xc 0xd 0xe 0xf 0x10 0x11
+{"address": "0x0", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x1", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x2", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x3", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x4", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x5", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x6", "status": "ambiguous", "matches": [{"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 0, "unit": "0x0", "sequence": 0}, {"start": "0x0", "end": "0x7", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 0, "unit": "0x0", "sequence": 1}]}
+{"address": "0x7", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xb", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xa", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 26, "unit": "0x0", "sequence": 1}]}
+{"address": "0x8", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xb", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xa", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 26, "unit": "0x0", "sequence": 1}]}
+{"address": "0x9", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xb", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0x7", "end": "0xa", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 26, "unit": "0x0", "sequence": 1}]}
+{"address": "0xa", "status": "ambiguous", "matches": [{"start": "0x7", "end": "0xb", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 28, "unit": "0x0", "sequence": 0}, {"start": "0xa", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}]}
+{"address": "0xb", "status": "ambiguous", "matches": [{"start": "0xa", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}, {"start": "0xb", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 19, "unit": "0x0", "sequence": 0}]}
+{"address": "0xc", "status": "ambiguous", "matches": [{"start": "0xa", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 28, "unit": "0x0", "sequence": 1}, {"start": "0xb", "end": "0xd", "file": "/tmp/tmpnm76r3lz/both.c", "line": 1, "column": 19, "unit": "0x0", "sequence": 0}]}
+{"address": "0xd", "status": "mapped", "matches": [{"start": "0xd", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 19, "unit": "0x0", "sequence": 1}]}
+{"address": "0xe", "status": "mapped", "matches": [{"start": "0xd", "end": "0xf", "file": "/tmp/tmpnm76r3lz/both.c", "line": 2, "column": 19, "unit": "0x0", "sequence": 1}]}
+{"address": "0xf", "status": "unmapped", "matches": []}
+{"address": "0x10", "status": "unmapped", "matches": []}
+{"address": "0x11", "status": "unmapped", "matches": []}
+PASS clang 18 addresses 4 overlaps

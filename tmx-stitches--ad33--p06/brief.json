@@ -1,0 +1,73 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P06",
+    "slot": "P06",
+    "owner": "/root/p06",
+    "name": "译段标签对针",
+    "category": "C",
+    "claim_event_id": "ad33-claim-de2e23798-P06",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1274,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "译段标签对针 · 逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+    "main_user_action": "TMX，运行并检查可定位的标签配对与修复线索",
+    "core_mechanism": "逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+    "inputs_outputs": "TMX→可定位的标签配对与修复线索",
+    "distinct_from_related_projects": [
+      "tm-concord 以检索为目标，本项验证标记完整性"
+    ],
+    "project_path": "tmx-stitches--ad33--p06",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.000468+00:00"
+  },
+  "research": {
+    "slot": "P06",
+    "status": "拟选",
+    "slug": "tmx-code-pairs",
+    "title": "TMX 跨语种内联代码配对检查",
+    "scenario": "本地化负责人接收供应商导出的多语言 TMX，在导入生产翻译记忆前，需要找出哪些语段会在复用时丢失样式或占位符。",
+    "pain_operation": "指定源语和目标语，逐条查看 tuid、原译片段、孤立配对号和丢失的外部标识；将有确切证据的缺陷与缺少标识的待核条目分别交给供应商。",
+    "mechanism": "按 tu 流式枚举 tuv；用片段内 i 对应 bpt/ept，用匹配到的 bpt.x 与 ph.x、it.x 等构造跨语言多重集；按代码类型、it 方向和匹配计数比较，允许词序换位。同一翻译单元多目标语独立审计。",
+    "inputs": "TMX 1.4/1.4b XML、源语和目标语筛选；可选供应商允许的代码增减规则。",
+    "outputs": "每对语言和 tuid 的 JSONL/CSV，列出缺少、重复、片段内未配对、缺乏跨语锚点及两个片段的代码位置。",
+    "difficulties": [
+      "i 只在同一语段内配对，源译文的 i 可重新编号；检查跨语对应要依据 x。缺少可选 x 时保留不确定性。",
+      "嵌套 sub 和独立 it 与常规成对格式不同。必须把合法译序换位与同一 x 重复、代码计数变化分别报告，避免靠标签出现顺序匹配。"
+    ],
+    "uncertainty": "合法排版调整也可能造成跨语代码数量不同；差异是否需要修复取决于交付合同。",
+    "validation": "在样例中令源文有 x=1、2 两对，译文交换两对顺序且重编 i，跨语一致性应通过。删去 x=2 的 ept 会定位目标语未配对；另一个完整目标语仍通过。源译都无 x 时输出证据不足。",
+    "conditions": "仅解析可信本地 TMX，按实际 xml:lang 选段，header.srclang 为 *all* 时需显式指定源语。用 ElementTree.iterparse、collections.Counter 实现。",
+    "origins": [
+      [
+        "ETSI GS LIS 002，定义封装、局部 i 及外部 x，在语言间换序仍可对应",
+        "https://www.etsi.org/deliver/etsi_gs/lis/001_099/002/01.04.02_60/gs_lis002v010402p.pdf",
+        "2013-02"
+      ],
+      [
+        "TMXValidator 历史注明加强 i / x 验证，构成实际供应链质量需求信号",
+        "https://maxprograms.com/products/tmxvalidator.html",
+        "2023-07-04"
+      ]
+    ],
+    "references": [
+      [
+        "Maxprograms TMXValidator",
+        "https://maxprograms.com/products/tmxvalidator.html",
+        "以 DTD 和 TMX 规范验证大型文件，版本记录单列 x 和 i 属性验证。"
+      ],
+      [
+        "OmegaT 的标签问题检查",
+        "https://omegat.sourceforge.io/manual-standard/en/chapter.how.to.html",
+        "译者可在 Check Issues 中聚焦缺失标签，然后定位原译段修复。"
+      ],
+      [
+        "Okapi Framework TMX Filter",
+        "https://okapiframework.org/wiki/index.php/TMX",
+        "把 TMX 当作多语种输入供流水线处理，支持格式转换。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P03",
+    "slot": "P03",
+    "owner": "/root/p03",
+    "name": "牵绳格径",
+    "category": "F",
+    "claim_event_id": "ad33-claim-de2e23798-P03",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1271,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "牵绳格径 · 比较离散 Fréchet 单调耦合的阈值可达、双行极小极大递推及局部贪心",
+    "main_user_action": "两条离散轨迹，运行并检查配对路径、瓶颈与反例",
+    "core_mechanism": "比较离散 Fréchet 单调耦合的阈值可达、双行极小极大递推及局部贪心",
+    "inputs_outputs": "两条离散轨迹→配对路径、瓶颈与反例",
+    "distinct_from_related_projects": [
+      "区别于同时刻走位最短距离，保持轨迹点序但允许一方停留"
+    ],
+    "project_path": "leash-grid--ad33--p03",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:29.999526+00:00"
+  },
+  "research": {
+    "key": "discrete-frechet",
+    "status": "selected",
+    "title": "有序轨迹的阈值判定能提前多少格结束",
+    "goal": "在两条依序采样的轨迹上，给定容差，判断是否存在保持次序的单调配对，并量化对同一问题做整表距离计算与早停判定的差异。",
+    "mechanism": "精确双行动态规划在每格取三个前驱瓶颈的最小值，再与本格平方距离取最大值。布尔判定只传播距离≤阈值的可达格；若某行没有可达格，后续整行均可跳过。记录可选父指针时能重放配对，小样本另行重建。",
+    "inputs": "非空整数二维点序列、非负平方阈值；设计平行、逆序、早/晚偏离、单点、重复点、门形障碍等轨迹。",
+    "outputs": "精确平方瓶颈距离、阈值答案、首个不可达行、访问单元数；对选择的例子给出从两端起终点构成的单调配对证据。",
+    "difficulties": [
+      "首行、首列和对角移动均易错；禁止把不可达的格子接进祖先链，比较阈值用包含等号的整数条件。",
+      "若采用双行存储又要输出路径，需要单列出证书阶段的完整父表开销；不得把预处理或后续验证从某一个基线单方面扣除。"
+    ],
+    "unknown": "拒绝发生在轨迹前、中、后段时，整行早停节省数与坐标计算、布尔传播开销之间怎样变化？",
+    "hypothesis": "判定始终与精确距离≤阈值相同；将等长两轨迹在第 n/4 行起分离到其整行都超阈值，判定最多访问 n/4+1 行。反向但点集完全一致时，离散 Fréchet 可严格大于 0。",
+    "fair_baseline": "精确与阈值方法使用相同点序、平方欧氏距离和端点预检策略；将二者都关闭端点预检，或让测试轨迹最后一点重合，避免把已知端点结果误记为行剪枝。",
+    "falsifier": "任一阈值/精确答案不同即推翻正确性。可达的密集走廊或直到末行才失败构成加速反例；报告它们扫描近整张表的结果。",
+    "validation": "对短序列穷举三种步进方式生成全部配对路径；从最优距离两侧选相邻整数阈值验证边界；另测交换两条轨迹不改距离和插入重复点不改距离。",
+    "environment": "Python 3 标准库 itertools、random、time；整数平方距离免几何库。",
+    "value": "按路线顺序比较轨迹并给出瓶颈点对，区分点集重合但行进顺序相反的路径，并预测容差筛查的实际成本。",
+    "sources": [
+      [
+        "Eiter、Mannila，Computing Discrete Fréchet Distance",
+        "https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/cdtr9464.pdf",
+        "单调 coupling 的定义、瓶颈代价与格点动态规划。"
+      ],
+      [
+        "Bringmann、Mulzer，Approximability of the Discrete Fréchet Distance",
+        "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SOCG.2015.739",
+        "简单贪心近似可极差；局部最近配对不适合作为精确真值。"
+      ],
+      [
+        "spiros/discrete_frechet 参考实现说明",
+        "https://github.com/spiros/discrete_frechet/blob/master/README.md",
+        "列出首行、首列、三个前驱的完整递推，可逐格对照独立实现。"
+      ]
+    ]
+  }
+}

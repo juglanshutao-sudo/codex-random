@@ -1,0 +1,39 @@
+highest inherited fd 3 exit 0 initial token=51 final tokens=51
+stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "task", "line": 2, "status": "ok", "returncode": 0}
+{"type": "task", "line": 3, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 3, "counts": {"ok": 3}, "exit": 0}
+ stderr 
+events {"event": "acquire", "time_ns": 2585706051407, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2585706541512, "line": 1, "slot": "implicit", "pid": 26139}
+{"event": "acquire", "time_ns": 2585706570866, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "start", "time_ns": 2585706856208, "line": 2, "slot": "fifo", "pid": 26140, "hex": "51"}
+{"event": "release", "time_ns": 2586034520407, "line": 1, "slot": "implicit"}
+{"event": "release", "time_ns": 2586034637150, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "acquire", "time_ns": 2586034662528, "line": 3, "slot": "implicit"}
+{"event": "start", "time_ns": 2586035076350, "line": 3, "slot": "implicit", "pid": 26159}
+{"event": "release", "time_ns": 2586365200309, "line": 3, "slot": "implicit"}
+
+highest inherited fd 1026 exit 0 initial token=51 final tokens=51
+stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "task", "line": 2, "status": "ok", "returncode": 0}
+{"type": "task", "line": 3, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 3, "counts": {"ok": 3}, "exit": 0}
+ stderr 
+events {"event": "acquire", "time_ns": 2586411088677, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2586413916873, "line": 1, "slot": "implicit", "pid": 26179}
+{"event": "acquire", "time_ns": 2586413949140, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "start", "time_ns": 2586417170247, "line": 2, "slot": "fifo", "pid": 26180, "hex": "51"}
+{"event": "release", "time_ns": 2586744544978, "line": 1, "slot": "implicit"}
+{"event": "release", "time_ns": 2586745015314, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "acquire", "time_ns": 2586745052789, "line": 3, "slot": "implicit"}
+{"event": "start", "time_ns": 2586748719415, "line": 3, "slot": "implicit", "pid": 26185}
+{"event": "release", "time_ns": 2587075684625, "line": 3, "slot": "implicit"}
+
+argv case '\U0001f4da' exit 0 earlier-task-ran True
+stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "task", "line": 2, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 2, "counts": {"ok": 2}, "exit": 0}
+ stderr '📚\n'
+argv case '\ud800' exit 2 earlier-task-ran False
+stdout  stderr 'seats: line 2: argument cannot be encoded for exec\n'

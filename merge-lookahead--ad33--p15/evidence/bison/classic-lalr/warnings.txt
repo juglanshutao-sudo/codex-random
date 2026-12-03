@@ -1,0 +1,5 @@
+grammar.y: warning: 2 reduce/reduce conflicts [-Wconflicts-rr]
+grammar.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+grammar.y:17.4: warning: rule useless in parser due to conflicts [-Wother]
+   17 | B: c ;
+      |    ^

@@ -2434,6 +2434,21 @@
     "path": "canvas-folio--8fd9--p06"
   },
   {
+    "title": "页框配准",
+    "summary": "将 ALTO 原页文本行经裁剪、旋转和尺度转换映射为 IIIF Canvas 补充标注",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "canvas-register--ad33--p07/project.json",
+    "source_sha256": "1df0c5b3910088a37e7ec2488ce2557a0809108c7a37c927e6e72090b31422fc",
+    "project_id": "20261202-ad336fbe1d-P07",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P07.md",
+    "demo": "evidence/overlay.png",
+    "run": "python3 -B register.py examples/manifest.json examples/registration.json --out result",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "canvas-register--ad33--p07"
+  },
+  {
     "title": "终端能力谱",
     "summary": "分别编译两份自包含 terminfo 源，比较每个终端名的生效能力与别名归属，沿继承关系回看覆盖和取消。",
     "category": "C",
@@ -4453,6 +4468,21 @@
     "path": "crease-census--7ef6--p10"
   },
   {
+    "title": "河名折三次",
+    "summary": "三扇独立可翻纸门各改变同一张地图上地名、地物或动作，让三对证词组合成八种路线",
+    "category": "A",
+    "status": "八态数字折读通过独立复验，实体首读待验",
+    "source": "crease-choir--ad33--p12/project.json",
+    "source_sha256": "0f5ff02d47fd18bdba7ae8f90b8baa183b10b23f1d6aed8a98bb7a65f62ff253",
+    "project_id": "20261202-ad336fbe1d-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P12.md",
+    "demo": "river-book.pdf",
+    "run": "打开 index.html 或按实际大小双面打印 river-book.pdf",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "crease-choir--ad33--p12"
+  },
+  {
     "title": "折线议会",
     "summary": "端部连续票堆逆序翻面覆盖相邻堆，以新接缝符号分配得分并求解终局",
     "category": "B",
@@ -5057,6 +5087,21 @@
       "覆盖率"
     ],
     "path": "cycle-lens--7e91ac--p01"
+  },
+  {
+    "title": "环均值凭证",
+    "summary": "按强连通分量计算最小平均权环，以精确势函数下界及等值环上界交叉验算",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "cycle-wage--ad33--p04/project.json",
+    "source_sha256": "1ffee7420db44a91c783599c351316d299ca6ae004b71aac011ce0a74f90835a",
+    "project_id": "20261202-ad336fbe1d-P04",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P04.md",
+    "demo": "evidence/demo-check.json",
+    "run": "python3 -B solve.py examples/multigraph.json --stats",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "cycle-wage--ad33--p04"
   },
   {
     "title": "双倍收镖簿",
@@ -5878,6 +5923,21 @@
     "path": "drift-weighing-order--28a1--p03"
   },
   {
+    "title": "旧钻带定标",
+    "summary": "枚举 Excellon 省零与小数位假设，以独立尺寸参照筛选，保留多解和不一致的解释",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "drill-decipher--ad33--p05/project.json",
+    "source_sha256": "802d33061e143fab0a2708686507391c13d6da6115722404ed7620119752fbc9",
+    "project_id": "20261202-ad336fbe1d-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P05.md",
+    "demo": "evidence/measured/preview.png",
+    "run": "python3 -B decipher.py examples/legacy.drl examples/measured.json --out result",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "drill-decipher--ad33--p05"
+  },
+  {
     "title": "Drill Register",
     "summary": "绝对十进制 Excellon 状态机与名义胶囊钻切冲突检查",
     "category": "C",
@@ -6232,6 +6292,21 @@
     "run": "python stair.py examples/freight-return.json take",
     "batch_id": "20261201-d87c50",
     "path": "endless-stair-score--d87c50--p11"
+  },
+  {
+    "title": "端点余量",
+    "summary": "以独立的端点余量评估双指数积分，比较舍入后坐标计算及停止准则",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "endpoint-ledger--ad33--p02/project.json",
+    "source_sha256": "971ef154084b29fbc88728ca2dbb2c893961d9d0f8f3e12fbd2438597d2bc27a",
+    "project_id": "20261202-ad336fbe1d-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P02.md",
+    "demo": "evidence/phase-comparison.png",
+    "run": "python3 -B ledger.py --family right-power --levels 11 --budget 8193",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "endpoint-ledger--ad33--p02"
   },
   {
     "title": "Envelope Spool · 信封卷宗",
@@ -7728,6 +7803,21 @@
     "run": "sh tools/replay.sh gage-report",
     "batch_id": "20261202-55ca865826",
     "path": "gage-qualifier--55ca86--p06"
+  },
+  {
+    "title": "潮汐从灶台来",
+    "summary": "让同一套自制拟音通过位置与前后关系分别描绘厨房与海港，重组左右声道可切换叙事",
+    "category": "A",
+    "status": "母带与播放器通过独立复验，真人盲听待验",
+    "source": "galley-harbor--ad33--p11/project.json",
+    "source_sha256": "01d20a6499646a58a29b20674f77aec7605f1f590745e01b0d6b77a54d2e5cde",
+    "project_id": "20261202-ad336fbe1d-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P11.md",
+    "demo": "audio/duet.wav",
+    "run": "python3 -B src/serve.py",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "galley-harbor--ad33--p11"
   },
   {
     "title": "缺测频稳谱",
@@ -10407,6 +10497,21 @@
     "path": "last-lot--c345--p09"
   },
   {
+    "title": "巷口最后一张年画",
+    "summary": "一块版连续四次不可逆刻除，每次分别印取当前单版与累积套印，将原创灯市逐层刻成闭市景象",
+    "category": "A",
+    "status": "数字版画通过独立复验，真人观画待验",
+    "source": "last-market-print--ad33--p10/project.json",
+    "source_sha256": "be7a2f82f84811cc4842d49a0b24a91cd86ca4842c6562fe0f4d4370b9ad37f4",
+    "project_id": "20261202-ad336fbe1d-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P10.md",
+    "demo": "edition/last-market.pdf",
+    "run": "python3 -B print.py verify",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "last-market-print--ad33--p10"
+  },
+  {
     "title": "末班邮路 · Last Post",
     "summary": "时刻表、旅行耗时和递送时间窗共同改变作者写作的故事结局",
     "category": "B",
@@ -10659,6 +10764,21 @@
     "run": "python3 leafdelta.py diff examples/intake.json examples/catalogued.json",
     "batch_id": "20261201-c1d9afb7",
     "path": "leaf-delta--c1d9afb7--p08"
+  },
+  {
+    "title": "牵绳格径",
+    "summary": "比较离散 Fréchet 单调耦合的阈值可达、双行极小极大递推及局部贪心",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "leash-grid--ad33--p03/project.json",
+    "source_sha256": "8b99ea6b548b9cc084615ff4cc7d1d2b58041f4bf7eda7ecfc741754329bb0f0",
+    "project_id": "20261202-ad336fbe1d-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P03.md",
+    "demo": "evidence/trap.json",
+    "run": "python3 -B leash.py examples/trap.json --certificate",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "leash-grid--ad33--p03"
   },
   {
     "title": "景深随身卡",
@@ -10914,6 +11034,21 @@
     "run": "python3 -B foundry.py examples/press-note.txt --width 18 --lines 13 --json",
     "batch_id": "20261201-891262b57f",
     "path": "line-foundry--891262b57f--p16"
+  },
+  {
+    "title": "行号间隙",
+    "summary": "解码已链接 ELF 的 DWARF 5 行号状态机，为序列间隙、重复地址和地址区间提供可查说明",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "line-interval--ad33--p13/project.json",
+    "source_sha256": "83fa327b4651ea078422e4323a29d33bdabe92c01e4fe68e90026566f4422495",
+    "project_id": "20261202-ad336fbe1d-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P13.md",
+    "demo": "evidence/v3/summary.json",
+    "run": "make demo",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "line-interval--ad33--p13"
   },
   {
     "title": "多态类型推演台",
@@ -11241,6 +11376,21 @@
     "path": "lux-rotation--0c9c--p07"
   },
   {
+    "title": "构建作业席",
+    "summary": "接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "make-seats--ad33--p16/project.json",
+    "source_sha256": "0102578098a29778340956a4357154ddc0e56638a2d4af5eb10edc99840ef724",
+    "project_id": "20261202-ad336fbe1d-P16",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P16.md",
+    "demo": "evidence/v4/trees.jsonl",
+    "run": "make --no-print-directory --jobserver-style=pipe -j3 -f examples/pipe.mk",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "make-seats--ad33--p16"
+  },
+  {
     "title": "Marble Parish",
     "summary": "掩码记录珠位、每次跨跳减一，线性位置类不变量可快速反驳错误终点，并搜索可行残局并打印",
     "category": "B",
@@ -11488,6 +11638,21 @@
     "run": "python3 merge_lexicon.py audit evidence/model.json examples/heldout.jsonl",
     "batch_id": "20261201-3bac1db6",
     "path": "merge-lexicon--3bac--p11"
+  },
+  {
+    "title": "展望符合并镜",
+    "summary": "在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "merge-lookahead--ad33--p15/project.json",
+    "source_sha256": "e7bf98022ccbd30d82d39cb54cda4b1880d30451cd45da19b0bc57d4904c602b",
+    "project_id": "20261202-ad336fbe1d-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P15.md",
+    "demo": "evidence/v3/declaration.txt",
+    "run": "python3 -B mirror.py examples/declaration.json",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "merge-lookahead--ad33--p15"
   },
   {
     "title": "热量格点 · Mesh Heat",
@@ -11800,6 +11965,21 @@
     "source": "mispick/README.md",
     "source_sha256": "f8316849bc10abea65b933cf9db6c8e6d88a34a2b35f87e6ac747c8d229824df",
     "path": "mispick"
+  },
+  {
+    "title": "查找与落空",
+    "summary": "按成功及间隙频数比较 Knuth 单调根界与全区间 DP，重建树并核对加权访问成本",
+    "category": "F",
+    "status": "独立复验通过",
+    "source": "miss-tree--ad33--p01/project.json",
+    "source_sha256": "0c508dc16986bcee868a9ed1624926edab42d535135d958e37c0c439124902e8",
+    "project_id": "20261202-ad336fbe1d-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P01.md",
+    "demo": "evidence/demo.json",
+    "run": "python3 -B obst.py examples/left-gap.json",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "miss-tree--ad33--p01"
   },
   {
     "title": "最短缺串",
@@ -14419,6 +14599,21 @@
       "无源性"
     ],
     "path": "port-paper--4326--p07"
+  },
+  {
+    "title": "行集交换",
+    "summary": "实现 32 位 portable Roaring 数组、位图、游程互换和跨容器集合运算",
+    "category": "G",
+    "status": "独立复验通过",
+    "source": "portable-rows--ad33--p14/project.json",
+    "source_sha256": "d7d73fbee1a0534dbfdc24b75302d8424a7bf544c62589cc05aee0a23a42a1eb",
+    "project_id": "20261202-ad336fbe1d-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P14.md",
+    "demo": "evidence/v3-exchange.json",
+    "run": "sh examples/demo.sh ./demo-output",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "portable-rows--ad33--p14"
   },
   {
     "title": "跨页拼印",
@@ -22168,6 +22363,21 @@
     "path": "station-occasion--856be5--p05"
   },
   {
+    "title": "测站断档联查",
+    "summary": "按气象要素展开站点日历，测量跨月年截尾缺口并求相邻测站共同缺测区间",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "station-silence--ad33--p08/project.json",
+    "source_sha256": "6acf5aa9572efbd38539315ab24d6696b7141720c220d43b3117d0d6b12b227e",
+    "project_id": "20261202-ad336fbe1d-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P08.md",
+    "demo": "evidence/v3/noaa_leaveout.json",
+    "run": "python3 -B station_silence.py examples/hand/*.dly --element PRCP --start 2023-12-29 --end 2024-01-03 --coverage examples/hand/coverage.csv --out report",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "station-silence--ad33--p08"
+  },
+  {
     "title": "Station Thread",
     "summary": "Build a directed multigraph of GTFS Pathways with mode, directionality, traversal-time and conditional accessibility evidence; compute route witnesses and lift-outage sensitivity.",
     "category": "C",
@@ -24050,6 +24260,21 @@
     "path": "tm-concord--a9f31e--p06"
   },
   {
+    "title": "译段标签对针",
+    "summary": "逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+    "category": "C",
+    "status": "独立复验通过",
+    "source": "tmx-stitches--ad33--p06/project.json",
+    "source_sha256": "ab295417a364e6916df60d57aa3dadfb56869b6de5075c5344187ed740bc0270",
+    "project_id": "20261202-ad336fbe1d-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P06.md",
+    "demo": "evidence/parcel.jsonl",
+    "run": "python3 -B stitches.py examples/parcel.tmx",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "tmx-stitches--ad33--p06"
+  },
+  {
     "title": "Token Mill",
     "summary": "Thompson NFA、子集确定化与最长匹配/规则优先级",
     "category": "G",
@@ -24694,6 +24919,21 @@
     "demo": "evidence/recurrence.png",
     "batch_id": "20261201-b7f31",
     "path": "turnstile-orbits--b7f31--p01"
+  },
+  {
+    "title": "转到你跟前",
+    "summary": "在六格内盘分放有限份数的菜并转盘，让固定席位的客人在亮席时取到够得着的菜，九次亮席后核算分餐",
+    "category": "B",
+    "status": "游戏与复盘通过独立复验，真人桌面试玩待验",
+    "source": "turntable-supper--ad33--p09/project.json",
+    "source_sha256": "978d398e964016c9a252d592df9e18f952ea7408264a3c4fea6533fd1c7d5c7d",
+    "project_id": "20261202-ad336fbe1d-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P09.md",
+    "demo": "print/supper-a4.pdf",
+    "run": "python3 -B table.py play river",
+    "batch_id": "20261202-ad336fbe1d",
+    "path": "turntable-supper--ad33--p09"
   },
   {
     "title": "矩阵栈画室 · turtle-stack",

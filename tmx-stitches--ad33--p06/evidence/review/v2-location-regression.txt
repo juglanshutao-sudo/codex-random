@@ -1,0 +1,48 @@
+test_cli_csv_matches_json (test_locations.LocationTests.test_cli_csv_matches_json) ... ERROR
+test_missing_target_and_default_schema (test_locations.LocationTests.test_missing_target_and_default_schema) ... ERROR
+test_source_spelling_and_bytes (test_locations.LocationTests.test_source_spelling_and_bytes) ... 
+  test_source_spelling_and_bytes (test_locations.LocationTests.test_source_spelling_and_bytes) (encoding='utf-8-sig') ... ERROR
+  test_source_spelling_and_bytes (test_locations.LocationTests.test_source_spelling_and_bytes) (encoding='utf-16') ... ERROR
+
+======================================================================
+ERROR: test_cli_csv_matches_json (test_locations.LocationTests.test_cli_csv_matches_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_locations.py", line 40, in test_cli_csv_matches_json
+    raw = subprocess.run(args, capture_output=True, text=True, check=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', '/workspace/lab-dec02/tmx-stitches--ad33--p06/stitches.py', '/workspace/lab-dec02/tmx-stitches--ad33--p06/examples/tooltip.tmx', '--locations']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_missing_target_and_default_schema (test_locations.LocationTests.test_missing_target_and_default_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_locations.py", line 56, in test_missing_target_and_default_schema
+    row, = audit(io.BytesIO(doc),targets=["fr"],locations=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: audit() got an unexpected keyword argument 'locations'
+
+======================================================================
+ERROR: test_source_spelling_and_bytes (test_locations.LocationTests.test_source_spelling_and_bytes) (encoding='utf-8-sig')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_locations.py", line 23, in test_source_spelling_and_bytes
+    row, = audit(io.BytesIO(original), locations=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: audit() got an unexpected keyword argument 'locations'
+
+======================================================================
+ERROR: test_source_spelling_and_bytes (test_locations.LocationTests.test_source_spelling_and_bytes) (encoding='utf-16')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/tmx-stitches--ad33--p06/tests/test_locations.py", line 23, in test_source_spelling_and_bytes
+    row, = audit(io.BytesIO(original), locations=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: audit() got an unexpected keyword argument 'locations'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.037s
+
+FAILED (errors=4)

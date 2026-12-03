@@ -1,0 +1,27 @@
+{
+  "project_id": "20261202-ad336fbe1d-P10",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P10",
+  "title": "巷口最后一张年画",
+  "category": "A",
+  "core_mechanism": "一块版连续四次不可逆刻除，每次分别印取当前单版与累积套印，将原创灯市逐层刻成闭市景象",
+  "owner": "/root/p10",
+  "path": "last-market-print--ad33--p10",
+  "version": "V3",
+  "status": "数字版画通过独立复验，真人观画待验",
+  "run": "python3 -B print.py verify",
+  "demo": "edition/last-market.pdf",
+  "source_revision": "662f2be0fc1f64c71bb2f5b52c0ea0fe749b4ff4",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": false,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P10.md",
+  "reviewers": [
+    "art_review"
+  ],
+  "evidence": "edition/last-market.pdf",
+  "open_validation": [
+    "四位首次人类观众的盲排与动作口述尚待实施，目标为至少三位排对并指出动作。四位首次观察代理分别给出回执，仓内保留署名摘要。实体纸墨效果未经打样。"
+  ],
+  "summary": "在同一块版上连续刻去材料，以四次套印显出招客、取下鱼灯、卷纸和离开。四套版态、留样和最终 PDF 可从源码重印。"
+}
