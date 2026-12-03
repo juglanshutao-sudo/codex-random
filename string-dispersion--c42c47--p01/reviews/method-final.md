@@ -33,3 +33,20 @@ python -B lab.py spectrum --length 1e162 --speed 1e162 --elements 4 --weights 0 
 ```
 
 V3 两次都成功返回。第一例输出 0.48724767920221645 Hz，第二例输出 0.5002964922605952 Hz，差约 +2.68%；后者甚至把误差相对连续频率 0.5 Hz 的符号改为正。其缩放残差是 .00688577。最终物理频率可用双精度表示；`string_modes.py:94` 实际求单位波速、有量纲 K、B 的本征值，微小的 λ 丢失有效位，再在第 99 行乘回波速。建议先在无量纲坐标上求解，最后乘 c/L；也可明确拒绝该尺度并保留正常单位的输出。验收应同时覆盖两例、保留初审近重合节点的拒绝行为。本缺陷不改变预置单位算例的结论。
+
+## V4 当前结论 · 方法与实现通过
+
+2026-12-03 UTC，独立复验提交 `015b7702cc80a990a088e11b5c7aac467adf7a88`，项目树 `ff7ed9d786f845c6b7c2286d7f1c229da381e2e9`。从 Git 树导出至 `/tmp/c42-method-v4`，沿用上述依赖环境。V3 的极端单位尺度反例已闭合。
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B verify.py
+for e in 0 162 -162 300 -300; do python -B lab.py spectrum --elements 4 --length "1e$e" --speed "1e$e" --weights 0,.5,1 --modes 1,2,3 --out "../u$e"; done
+python -B lab.py audit --out ../audit01
+python -B lab.py study --out ../study01
+python -B lab.py plan --family alternating --amplitude .5 --weight .5 --through-mode 8 --max-error-pct 1 --max-elements 96 --out ../plan01
+```
+
+四单元集中质量第 1 模态在 c=L=1 和 c=L=1e162 均为 0.48724767920221645 Hz，残差均为 1.3695295060415255e−16。五种共同尺度、三种权重、全部三阶共 45 项与独立均匀网格闭式逐项对照，最大绝对差 3.331e−16 Hz。物理矩阵导出亦保留量纲，各尺度的 K₁₁L=8、D₁₁/L=.25（舍入内）。此前 2⁻⁴⁸、2⁻⁵² 短单元仍以退出码 2 拒绝，未留下输出。
+
+11 项测试通过。两份研究表、三份边界表、两份选网表复算后与既有结果逐字节一致。选网仍在 28 单元首次通过 1% 门槛。判断适用于项目支持的固定端 P1 模型，极端输入须使导出矩阵和频率落入所声明的正规 float64 范围。独立签署 /root/research_methods。

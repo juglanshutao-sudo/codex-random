@@ -34,3 +34,18 @@ python -B coherence_lab.py measure ../tail-large.csv --bin 8
 ```
 
 首个输入返回 0、K=13、discarded_tail=1、MSC=.05539689799616831。第二个输入返回 2，并称该格能量低于数值分辨率。丢弃点在 `spectral.py:61` 参与全道峰值计算；完整窗口被整体压小，后续能量乘积下溢。建议在截取用于完整窗的记录后进行归一化，导出的 normalization_peak_per_channel 也应与实际使用的缩放相符（`coherence_lab.py:86`）。验收需在相同完整帧、不同被丢弃值下得到相同阈值、MSC、判断与可重建系数，并保持上述真正零能量和低幅度正例。正式研究使用的无尾分段不受此项影响。
+
+## V4 当前结论 · 方法与实现通过
+
+2026-12-03 UTC，独立复验提交 `015b7702cc80a990a088e11b5c7aac467adf7a88`，项目树 `2d3ace5edba87120b747de4eba6749b957e28453`。从 Git 树导出至 `/tmp/c42-method-v4`，沿用上述依赖环境。V3 遗留的尾采样干扰已闭合。
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python -B verify.py
+python -B verify_revision.py
+python -B calibration.py --out ../cal02
+```
+
+另按上文种子 90210 再生成同一 256×2 前缀，分别使用无尾部、单行零、单行两道 1e85、连续 15 行 (1.7e308,−1.7e308)。逐次运行 `python -B coherence_lab.py measure INPUT.csv --bin 8 --segments OUTPUT.csv`。程序均返回 0，discarded_tail 依次为 0、1、1、15。四份系数 CSV 字节相同，SHA-256 前缀均为 `2a41bb6015440b7f`，每道峰值均为 [2.9435180680748823, 2.2159139932673333]。MSC=.05539689799616831，两条阈值为 .2209221919455559、.391529046118519，均未超限。FFT 与导出元数据都只对参与完整窗口的样本取峰值。
+
+复验还覆盖三项不可分辨输入、两项可分辨微弱信号和 18 项 SciPy 全频格对照。留出实验重新运行后，五张统计 CSV 与归档逐字节一致；重建的 fit(32×4095)、null(32×4096)、signal(32×4096) 三个数值数组逐元素一致。结论限于有限实数输入、预选单格以及协议明确的模型匹配条件。独立签署 /root/research_methods。

@@ -13,6 +13,8 @@ ARMS = (("fit", 421301, 4095, 0.), ("null", 421302, 4096, 0.), ("signal", 421303
 
 
 def values(setup, bins, phi, coupling, count, seed):
+    # Null records share exactly the geometry observed by the complete windows.
+    setup = replace(setup, n=setup.used_samples)
     rng = np.random.default_rng(np.random.SeedSequence([seed,setup.n]))
     out = np.empty((len(bins),count))
     chunk = max(1, min(128, 1000000//(2*setup.k*setup.length)))

@@ -16,9 +16,8 @@ def measure(nodes, speed, weights, modes, epsilon):
     K, M, D = assemble(nodes)
     rows = []
     for weight in weights:
-        spec = solve(nodes, speed, weight, (K, M, D))
-        for m in modes:
-            i = m - 1
+        spec = solve(nodes, speed, weight, (K, M, D), modes=modes)
+        for i, m in enumerate(modes):
             rows.append(dict(elements=n, epsilon=epsilon, weight=weight, mode=m,
                              elements_per_wavelength_mean=2*n/m, exact_Hz=spec.exact[i],
                              fem_Hz=spec.fe[i], signed_relative_error=spec.error[i],

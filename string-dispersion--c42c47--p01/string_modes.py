@@ -88,7 +88,7 @@ class Spectrum:
     residual: np.ndarray
 
 
-def solve(nodes, speed, weight, matrices=None):
+def solve(nodes, speed, weight, matrices=None, modes=None):
     x = validate_nodes(nodes)
     if not math.isfinite(speed) or speed <= 0:
         raise ValueError("wave speed must be finite and positive")
@@ -106,12 +106,22 @@ def solve(nodes, speed, weight, matrices=None):
     eigenvalues, vectors = eigh(K, B)
     if np.any(eigenvalues <= 0):
         raise ValueError("computed nonpositive eigenvalue; check mesh conditioning")
-    mode = np.arange(1, len(x) - 1)
+    if modes is None:
+        mode = np.arange(1, len(x) - 1)
+    else:
+        mode = np.asarray(modes)
+        if mode.ndim != 1 or mode.dtype.kind not in "iu" or not len(mode) or np.any(mode < 1) or np.any(mode > len(eigenvalues)):
+            raise ValueError("mode outside the internal spectrum")
+        eigenvalues = eigenvalues[mode - 1]
+        vectors = vectors[:, mode - 1]
     angular_unit = np.sqrt(eigenvalues)
+    # Form the continuum fundamental without overflowing c/L before division by two.
+    c_fraction, c_exponent = math.frexp(speed)
+    l_fraction, l_exponent = math.frexp(length)
+    fraction, exponent = c_fraction / l_fraction, c_exponent - l_exponent - 1
     with np.errstate(over="ignore", under="ignore"):
-        rate = speed / length
-        fe = (rate / (2 * np.pi)) * angular_unit
-        exact = rate * mode / 2
+        fe = np.ldexp((fraction / np.pi) * angular_unit, exponent)
+        exact = np.ldexp(fraction * mode, exponent)
     if not (np.isfinite(fe).all() and np.isfinite(exact).all() and np.all(fe >= np.finfo(float).tiny) and np.all(exact >= np.finfo(float).tiny)):
         raise ValueError("frequency outside floating point range; rescale physical units")
     error = angular_unit * (1. / np.pi) / mode - 1

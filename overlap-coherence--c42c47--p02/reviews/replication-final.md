@@ -62,3 +62,38 @@ PY
 ```
 
 **复验通过。** 新种子复现两端谱峰处有效段数规则误报偏高的方向，匹配模型线的三项点估计均落在 3.5–6.5% 内。三个点不能代替全部频格或未知谱的校准证明；经验线假设已知 AR(1) 零模型且与验证记录独立。
+
+## V4 尾样本归一化复验 · 模型判定未通过
+
+冻结提交 `015b7702cc80a990a088e11b5c7aac467adf7a88`。从该提交的 Git 对象另行提取至 `/tmp/c42-v4ind.xxeifds7`，环境同上，所有命令设 `OPENBLAS_NUM_THREADS=1`。
+
+`python verify_revision.py` 的尾幅控制通过，`python calibration.py --out fitv4` 与 `diff -qr results/heldout fitv4` 重建所有已归档留出产物。重跑前节独立直接 DFT，奇数窗末格仍为 834/923；第三组留出 8,192 条的模型超限仍为负 AR 368、正 AR 417、白噪声 441。
+
+同长度的未使用尾段换成大值后，归一化峰值、MSC、复数系数和模型判定均一致。再将相同 256 行的示例分别追加 0、2、15 行，所有输出的 13 段复数系数文件均为同样的 1,096 字节，MSC 始终为 0.37440090557989364。在默认拟合参数和 `--null-phi 0` 下，仅增加两行被丢弃的零就会翻转 5% 的模型判定。
+
+| 丢弃行数 | 尾值 | 模型阈值 | Monte Carlo p | 模型拒绝 |
+|---:|---:|---:|---:|---|
+| 0 | — | .365966958322166 | .0458984375 | 是 |
+| 2 | 0 | .3783112060037091 | .0517578125 | 否 |
+| 2 | 1e305 | .3783112060037091 | .0517578125 | 否 |
+| 15 | −1e299 | .36488177079260775 | .045654296875 | 是 |
+
+`calibration.values` 播种与生成样本时仍使用包含尾段的 n。统计量和完整段均相同，改动尾段长度会挑选另一批拟合记录。V4 已完成尾幅归一化修正，模型判定仍有未关闭项。验收应使同一完整段、同一校准种子在不同未使用尾长下，除 `discarded_tail` 外所有回执字段及逐段文件完全相同。
+
+```sh
+python - <<'PY'
+from pathlib import Path
+import numpy as np,subprocess,json
+data=np.loadtxt('examples/pair.csv',delimiter=',')
+for n,v in ((0,0.),(2,0.),(2,1e305),(15,-1e299)):
+    name='comparison-'+str(n)+'-'+str(v)
+    f=name+'.csv'; coef=name+'.coef'
+    np.savetxt(f,np.vstack([data,np.full((n,2),v)]),delimiter=',')
+    cmd=['python','coherence_lab.py','measure',f,'--null-phi','0','--segments',coef]
+    r=json.loads(subprocess.check_output(cmd))
+    raw=Path(coef).read_bytes()
+    if n==0: orig=raw
+    assert raw==orig
+    print(n,v,r['msc'],r['threshold_model'],r['monte_carlo_p'],r['reject_model'],len(raw))
+PY
+```

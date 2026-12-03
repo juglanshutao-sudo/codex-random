@@ -48,6 +48,27 @@ class ModelTests(unittest.TestCase):
                     assert_allclose(actual.error, expected.error, atol=7e-15)
                     self.assertLess(max(actual.residual), 1e-13)
 
+    def test_representable_high_frequencies(self):
+        for length, speed, n, fundamental in [(1e-306, 70., 4, 3.5e307), (1e-307, 20., 2, 1e308)]:
+            x = make_mesh(n, length)
+            for weight in (0., .5, 1.):
+                computed = solve(x, speed, weight, assemble(x))
+                multiples = np.arange(1, n)
+                assert_allclose(computed.exact/fundamental, multiples, rtol=2e-15)
+                assert_allclose(computed.fe/fundamental,
+                                multiples * symbol_ratio(multiples*np.pi/n, weight), rtol=3e-15)
+
+    def test_very_high_modes_are_checked_individually(self):
+        x = make_mesh(4)
+        for speed,length in [(1.1e308, 1.), (1.e308, .375)]:
+            n = 4 if length == 1. else 2
+            spec = solve(make_mesh(n,length),speed,0.)
+            assert_allclose(spec.exact[-1]/speed, (n-1)/(2*length), rtol=2e-15)
+        single = solve(x, 1.7e308, .5, modes=[1])
+        self.assertTrue(np.isfinite(single.fe[0]))
+        with self.assertRaises(ValueError):
+            solve(x, 1.7e308, .5)
+
     def test_fixed_and_fractional_modes(self):
         for a, target in [(0.,2),(.5,4),(1.,2)]:
             fine = solve(make_mesh(96), 1., a)

@@ -67,3 +67,39 @@ PY
 ```
 
 **复验通过。** 平滑网格的阶数反例、离散频带边界以及选网所报的最先通过候选均有可复算证据。结果适用固定端 P1 半离散弦、所选频带及通过数值条件检查的网格。
+
+## V4 极端长度单位复验 · 未通过
+
+冻结提交 `015b7702cc80a990a088e11b5c7aac467adf7a88`。从该提交的 Git 对象另行提取至 `/tmp/c42-v4ind.xxeifds7`，环境同上，所有命令设 `OPENBLAS_NUM_THREADS=1`。
+
+`python verify.py` 的 11 项测试通过。以 `python lab.py audit --out auditv4` 与 `python lab.py study --out studyv4` 重建的边界目录和原 1,584/27 条数值表与发布档一致。重跑前节独立实验，平滑网格最后一级仍为 1.990547，三种新选网条件的首个 N 仍为 11、20、18。令 c/L=2，分别以 L=10⁻²⁹⁵、1、10²⁹⁸ 测量 N=16 的全部模态及 0/.375/1 三个质量权重，三组各 45 个频率与独立均匀符号的最大相对差均低于 1.16×10⁻¹⁴。
+
+两个可表示输出仍被正常 CLI 误拒。两条命令均返回 2 和 `frequency outside floating point range; rescale physical units`。
+
+```sh
+python lab.py spectrum --length 1e-307 --speed 20 --elements 2 --weights 0 --out physical-a
+python lab.py spectrum --length 1e-306 --speed 70 --elements 4 --weights 0 --out physical-b
+```
+
+| 长度、波速、单元数 | 解析连续频率（Hz） | 集中质量离散频率（Hz） |
+|---|---|---|
+| 1e−307、20、2 | 1.0e308 | 9.003163161571061e307 |
+| 1e−306、70、4 | 3.5e307、7.0e307、1.05e308 | 3.4107337544155144e307、6.302214213099743e307、8.234239687553641e307 |
+
+连续频率可用 `((c/2)/L)*m` 核算，离散频率再乘 `2*sin(m*pi/(2*N))/(m*pi/N)`。两个案例的物理矩阵非零条目与所有频率均属 binary64 正常数。第一例先求 c/L 就溢出；第二例先求 (c/L)×3 再除 2 时溢出。V4 已解决共同缩放，但本次不能签认物理回执的全部声明范围。验收应同时跑通此两例并核对全部频率；真正越界或次正规输出仍应给出有理由的错误。
+
+```sh
+python - <<'PY'
+import csv, subprocess, tempfile
+from math import pi,sin,sqrt
+for label,L,c in [('small','1e-295','2e-295'),('unit','1','2'),('large','1e298','2e298')]:
+    cmd=['python','lab.py','spectrum','--length',L,'--speed',c,'--elements','16','--weights','0,.375,1','--out',label]
+    subprocess.run(cmd, check=True, capture_output=True)
+    errors=[]
+    for r in csv.DictReader(open(label+'/spectrum.csv')):
+        m=int(r['mode']); a=float(r['weight']); t=m*pi/16
+        expected=m*2*sin(t/2)/t / sqrt(1-2*a*sin(t/2)**2/3)
+        errors.append(abs(float(r['fem_Hz'])/expected-1))
+    print(label,len(errors),max(errors))
+PY
+```

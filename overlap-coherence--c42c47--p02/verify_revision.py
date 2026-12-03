@@ -105,3 +105,21 @@ with tempfile.TemporaryDirectory() as tmp:
     assert receipts[0] == receipts[1]
     print("Tail CLI matched: MSC", receipts[0][0]["msc"], "K", receipts[0][0]["k"],
           "peaks", receipts[0][0]["normalization_peak_per_channel"])
+
+# Varying the tail length must also preserve the fitted cutoff and finite-sample p.
+with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp)
+    pair = np.loadtxt(ROOT/"examples/pair.csv", delimiter=",")
+    reference = None
+    for tail in (0, 2, 15):
+        path, coef = folder/f"{tail}.csv", folder/f"coeff-{tail}.csv"
+        np.savetxt(path, np.vstack([pair,np.full((tail,2),1e305)]), delimiter=",")
+        result = cli(path,"--segments",coef,"--null-phi","0")
+        assert result.returncode == 0, result.stderr
+        receipt = json.loads(result.stdout)
+        assert receipt.pop("discarded_tail") == tail
+        if reference is None:
+            reference = receipt, coef.read_bytes()
+        assert (receipt,coef.read_bytes()) == reference
+    print("Tail lengths 0/2/15: threshold",receipt["threshold_model"],"p",receipt["monte_carlo_p"],
+          "reject",receipt["reject_model"],"MSC",receipt["msc"])
