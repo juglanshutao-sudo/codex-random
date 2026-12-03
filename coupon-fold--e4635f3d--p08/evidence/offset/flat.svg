@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="95.8309472836mm" height="29mm" viewBox="-2 -2 95.8309472836 29">
+<svg xmlns="http://www.w3.org/2000/svg" width="95.8309472836mm" height="43mm" viewBox="-2 -2 95.8309472836 43">
 <title>偏置支架 · 两次反向折 | 1:1 mm | 8007a664303f60c3b051205fe66e43427cd7af09ba06072a8dd3597b4344722f</title>
 <desc>Datum: left cut edge x=0. CUT is the outline. BEND lines are neutral arc midpoints.</desc>
 <g id="CUT" fill="none" stroke="#172c35" stroke-width="0.18"><rect x="0" y="0" width="91.8309472836" height="25"/></g>
@@ -7,5 +7,11 @@
 </g>
 <g id="BEND_DOWN" stroke="#ae4c1e" stroke-width="0.15" stroke-dasharray="3 1 0.5 1">
 <line id="B2" x1="56.3004292339" x2="56.3004292339" y1="0" y2="25"><title>B2 DOWN -60°</title></line>
+</g>
+<g id="INSPECTION_NOTES" fill="#172c35" font-family="sans-serif" font-size="3.7" text-anchor="middle">
+<path d="M 33.8849555922 25 V 27.6 H 33.8849555922" fill="none" stroke="#52646d" stroke-width=".18"/>
+<text x="33.8849555922" y="32">B1 ↑ 33.885 mm</text>
+<path d="M 56.3004292339 25 V 33.6 H 56.3004292339" fill="none" stroke="#52646d" stroke-width=".18"/>
+<text x="56.3004292339" y="38">B2 ↓ 56.300 mm</text>
 </g>
 </svg>

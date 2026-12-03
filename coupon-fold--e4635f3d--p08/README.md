@@ -2,7 +2,7 @@
 
 用已成形试片估计一个具体工况的折弯扣除，再给直线等宽截面出下料尺寸及折线。适合手里有成形前坯长、成形后外尺寸和工装记录的钣金设计师。输入为 CSV 和 JSON，输出为本地尺寸包。校准、复算与导出仅需 Python 标准库。本项目属于批次 20261202-e4635f3d，槽位 P08，类型 C。
 
-**先看成品**　[偏置支架复核单](evidence/offset/sheet.html) · [桌面样张](evidence/desktop.png) · [窄屏样张](evidence/narrow.png) · [1∶1 展开 SVG](evidence/offset/flat.svg) · [量尺草图](examples/measure.svg)
+**先看成品**　[偏置支架复核单](evidence/offset/sheet.html) · [桌面样张](evidence/desktop.png) · [窄屏样张](evidence/narrow.png) · [灰度打印预览](evidence/print-gray.png) · [1∶1 展开 SVG](evidence/offset/flat.svg) · [量尺草图](examples/measure.svg)
 
 该例使用明确标注的合成试片。两组数据分别回算 K = 0.40000、0.36000。35 / 24 / 36 mm 的三段外虚交长配 +90°、−60° 两折，展开长为 **91.83095 mm**，从左切边量取的中性弧中点为 **33.88496、56.30043 mm**。条宽为 25 mm。示例证明软件的单位、几何和溯源路径；实物加工精度仍需用同工况的零件验证。
 
@@ -18,7 +18,7 @@ python3 -B fold.py reopen trial-packet/calibration.lock.json
 python3 -B fold.py unfold trial-packet/calibration.lock.json trial-packet/plan.json reopened-packet
 ```
 
-用浏览器打开 `trial-packet/sheet.html`。快照嵌入完整原始 CSV 和工况配置，以 SHA-256 检查意外修改。每次重开均从原始量尺记录重新校准。需修订测量时保留旧文件，编辑原始记录，锁为新文件。命令遇到错误返回 2，并显示试片行号、工况或目标段号；已有输出受到保护。校验值用于识别版本和意外变更，不提供身份认证。
+用浏览器打开 `trial-packet/sheet.html`。快照嵌入完整原始 CSV 和工况配置，以 SHA-256 检查意外修改。每次重开均从原始量尺记录重新校准。需修订测量时保留旧文件，编辑原始记录，锁为新文件。输入或文件错误返回 2，并显示试片行号、工况或目标段号；已有输出受到保护。校验值用于识别版本和意外变更，不提供身份认证。
 
 ## 量尺与录入
 
@@ -29,7 +29,8 @@ python3 -B fold.py unfold trial-packet/calibration.lock.json trial-packet/plan.j
 3. 复制 [工况配置](examples/config.json) 与 [试片 CSV](examples/coupons.csv)。配置的 `source` 取 `measured` 或 `synthetic`，`basis` 填写数据来历。每行单位均需明确写 `in` 或 `mm`，数值使用小数点，CSV 中含逗号的文字请用双引号。试片表头及顺序保持与示例相同。
 4. 每个锁定工况至少纳入三块独立试片。先运行 `inspect` 检查逐件 BD、BA、K 与留一预测误差。永久保留剔除行，在 `exclude` 写入量尺、测量或工艺异常原因。BD 离群可复测，在 `review` 写明保留原因。板外 K 和没有直段的试片必须复测或有因剔除。工况完全不匹配的行隔离显示，在快照中仍可追踪。
 5. 配置内的 `conditions` 定义标称工况；默认 t、r、回转角精确匹配，仅有单位换算的十亿分之一 mm 或度数值余量。如测量散布要求一个明确验收窗口，可在单个工况加 `"coupon_window":{"r":0.02,"turn":0.1}`。半径和厚度使用配置的长度单位，角度为度。窗口仅用于试片收录；目标截面的每一折都必须命中已锁定标称条件。一个试片落入两个窗口时必须先收紧窗口。
-6. 复制 [目标截面](examples/offset.json)，由左端向末端填写 N+1 段外虚交长、N 个有符号回转角和条宽。左转为正，右转为负；每一折独立指定弯内面、刀模和半径。反折时两局部外虚交尖角位于中段的不同表面，中间外尺寸取沿该段轴向的投影差。填斜对角距离会引入板厚误差。
+6. 给板带两面各定一个唯一标签，整件沿同一走向量尺。目标可用 `inside_faces` 明确 `positive`、`negative` 两种折向对应的物理面，支持现场标签。旧文件未填写时从首次出现的两种折向推断，随后逐折检查一致性。同向折使用相同弯内面，反向折使用另一面；整件镜像时同时反转全部角度符号与正负面映射。[冲突示例](examples/face-conflict.json) 会指出第二折。
+7. 复制 [目标截面](examples/offset.json)，由左端向末端填写 N+1 段外虚交长、N 个有符号回转角和条宽。左转为正，右转为负；每一折独立指定弯内面、刀模和半径。反折时两局部外虚交尖角位于中段的不同表面，中间外尺寸取沿该段轴向的投影差。填斜对角距离会引入板厚误差。
 
 ## 复算与不确定度
 
@@ -57,10 +58,11 @@ K = (BA / α − r) / t
 | 尺寸包文件 | 作用 |
 |---|---|
 | `sheet.html` | 成形截面、展开预览、逐折 BA/BD 与中心、切点复算、试片及留一误差；长度使用目标输入单位 |
-| `flat.svg` | 1∶1 毫米 SVG；CUT 为切边矩形，BEND_UP、BEND_DOWN 为两类折线。画布带 2 mm 页边，每一侧均以切边定位 |
+| `flat.svg` | 1∶1 毫米 SVG；CUT 为切边矩形，BEND_UP、BEND_DOWN 为两类折线。INSPECTION_NOTES 在切边外绘制折号、方向、X 中心及引线，邻近标注分行；可按图层移除。含标注的画布大于实际坯料，始终以 CUT 边定位 |
 | `section.svg` | 按真实厚度和内半径构造的截面与折号示意 |
 | `bends.csv` | 可导入表格的逐折定位与补偿数据，长度列均明确标作 mm |
 | `result.json` | 完整规范化几何量（mm）与不确定度，以及原输入单位、截面和工况版本 |
+| `firstoff-template.json` | 与本次截面及标定快照双重绑定的空白首件测量记录 |
 | `plan.json`、`calibration.lock.json` | 可移至另一目录或机器的截面、工况和全部原始量尺记录 |
 
 ```sh
@@ -78,9 +80,24 @@ python3 -B fold.py unfold evidence/calibration.lock.json examples/overlap.json r
 | 同件改用英寸、试片 CSV 混用 mm/in、60° 用夹角 120° 输入 | 坯长与折线 X 坐标与公制基准一致 |
 | 两次同向使用同工况 | 中性弧与共享均值的不确定度各自通过独立断言 |
 | 错刀模、半径、板厚、弯内面、角度；重叠；离群；NaN；重复编号；样本不足 | 返回 2；无新下料包 |
-| 删除原快照，在独立目录通过包内原料重开 | 七个文件逐字节一致 |
+| 删除原快照，在独立目录通过包内原料重开 | 八个文件逐字节一致 |
 
 重跑记录见 [验证日志](evidence/validation.txt) 和 [逐片审查](evidence/inspection.txt)。运行环境 Python 3.12.14。可选截图脚本 `python3 evidence/render.py` 使用 Playwright 1.62.0 与 Chromium 156.0.8078.79，经本机回环端口读取静态文件，检查 1120×870 与 390×820 两种尺寸下的图纸、横向表格和 1∶1 SVG 链接。生产命令无需安装这些组件。
+
+## 用首件检查下料预测
+
+在尺寸包内复制 `firstoff-template.json` 为新的检验记录。保留 `job` 指纹；填入首件编号、来源 `measured` 或 `synthetic`、量具或记录依据和单位。按该件实际读数填写折前坯长、材料、方向、厚度、成形后各段外虚交长，以及每折实用的刀模、弯内面、实测内半径与有符号回转角。空字段须填完才能进行比对。
+
+将图纸或本次检验约定的双边公差半宽填入 `tolerances`。此版本对全部外长度使用同一 `leg` 半宽，各折亦分别共用一个半径、一个角度半宽。工具按输入的公差与实际读数比对，未做量具不确定度护带判定。独立试片、首件核对与最终验收应保留各自的记录。
+
+```sh
+python3 -B fold.py firstoff evidence/offset examples/firstoff-offset.json
+python3 -B published_check.py
+```
+
+第一条的[合成首件](examples/firstoff-offset.json)模拟两段误差抵消。实测总 BD 减去预测为 **+0.01895 mm**，但 L1 +0.180 mm、L2 −0.170 mm 都超过输入的 ±0.10 mm，命令返回 **3** 并列出两段。所有项在录入范围内返回 0，数据未填全或尺寸包指纹不符返回 2。若刀模、材料、方向、弯内面不符，或实测板厚、半径、角度超出该次允许范围，仍显示实测总扣除，并暂停对锁定扣除的偏差归因。单个完整件的总扣除无法识别各折分别偏了多少。[首件计量输出](evidence/firstoff-offset.txt)
+
+第二条从独立发表的单个算例读取 CRCA 外腿 101.85、101.77 mm，坯长 200.00 mm，厚 2.00 mm，成形内半径 2.10 mm，回转 90°。它走与 CSV 相同的试片回算路径，得到 BD 3.62000 mm、BA 4.58000 mm、K 0.4078593。按原文显示精度，K 为 0.41。文中未给逐件散布和量具标准不确定度，因此这组数值仅作独立几何核对，未计入合成标定样本或生成生产工况。只给该外腿 A 加 0.05 mm 会让 K 变 −0.01592；单独将内半径加 0.10 mm 则让 K 变 +0.01366。这两项为用公开基准做的单因素扰动，不能作为仪器标准不确定度。[Ganesh Multitech 原文](https://www.ganeshmultitech.com/blog/k-factor-in-sheet-metal-bending) · [录入值](examples/ganesh-published.json) · [复算结果](evidence/ganesh-published.txt)
 
 ## 适用范围
 
@@ -100,5 +117,7 @@ python3 -B fold.py unfold evidence/calibration.lock.json examples/overlap.json r
 |---|---|---|
 | V0 | 独立构造 90° 的两段切线与一段中性弧。[脚本](evidence/v0.py) 得到 97.76991118 mm、BD 2.23008882 mm、K 0.40000000。[记录](evidence/v0.txt) | 建立重复试片与多折尺寸包。 |
 | V1 | 实现 CSV 逐片校准、工况锁定、两类角度及单位、正反折、误差传播、局部折区校验、可重开制品。通过端到端几何对照、重开与错误恢复；完成桌面/窄屏尺寸单实际阅读。 | 待独立冻结审查；尚无物理试片。 |
+| V2 | 按实用与盲审意见复现旧版接受同向相反板面的错误；修正正负折向与物理板面的全件映射。验证 +90/+60 同板面、+90/−60 不同面、镜像、旧记录推断、两类冲突；展开 SVG 增加折号、方向、毫米中心及独立复核图层，成形图扩大折号。[V2 复测](evidence/v2-validation.txt) | 补一条可复核的现场首件工作流和独立几何算例。 |
+| V3 | 随图创建与工况/截面指纹绑定的首件实测表，按实读角度、半径、物理面与逐段公差比对，验证两段偏差抵消、错图错工况和英寸重开；并独立复算 Ganesh 公开单例与量尺扰动。[最终复测](evidence/validation.txt) | 尚待车间真实重复试片和首件长期验证；外部单例只能检验几何。 |
 
-开发与验证由批次 P08 负责人 `/root/p08` 执行，`/root` 发起工单并协调独立审查。示例为程序构造，未委托或虚构车间测量人员。
+开发与验证由批次 P08 负责人 `/root/p08` 执行，`/root` 发起工单并协调审查，`/root/secondbench` 独立复现实用问题，批次独立截图盲审指出折线标注的可读性问题。偏置件校准试片和首件读数为程序构造。另列的公开单例仅转录已发表尺寸。

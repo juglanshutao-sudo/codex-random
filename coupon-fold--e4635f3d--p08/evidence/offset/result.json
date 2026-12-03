@@ -43,6 +43,10 @@
       "x": 56.30042923394694
     }
   ],
+  "inside_faces": {
+    "positive": "A inside",
+    "negative": "B inside"
+  },
   "u_mean": 0.03851406669427565,
   "u_next": 0.0498330546256645,
   "source_plan": {
@@ -71,7 +75,11 @@
         "turn": -60,
         "face": "B inside"
       }
-    ]
+    ],
+    "inside_faces": {
+      "positive": "A inside",
+      "negative": "B inside"
+    }
   },
   "geometry_unit": "mm",
   "snapshot": "8007a664303f60c3b051205fe66e43427cd7af09ba06072a8dd3597b4344722f"

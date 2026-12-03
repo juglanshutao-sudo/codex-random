@@ -12,9 +12,12 @@ from xml.etree import ElementTree as ET
 
 ROOT=Path(__file__).resolve().parent
 EX=ROOT/"examples"
-def run(*args,ok=True):
+def run(*args,ok=True,code=None):
     r=subprocess.run([sys.executable,"-B",str(ROOT/"fold.py"),*map(str,args)],capture_output=True,text=True)
-    assert (r.returncode==0)==ok,(args,r.stdout,r.stderr)
+    if code is None:
+        assert (r.returncode==0)==ok,(args,r.stdout,r.stderr)
+    else:
+        assert r.returncode==code,(args,r.stdout,r.stderr)
     return r.stdout+r.stderr
 
 def close(a,b):
@@ -57,11 +60,43 @@ def main():
             for b in p["bends"]:
                 line=svg.find(f".//{{*}}line[@id='{b['id']}']")
                 close(float(line.attrib["x1"]),b["x"])
+            notes=svg.findall(".//{*}g[@id='INSPECTION_NOTES']/{*}text")
+            assert len(notes)==len(p["bends"])
+            for note,b in zip(notes,p["bends"]):
+                assert b["id"] in note.text and f'{b["x"]:.3f} mm' in note.text
+                assert ("↑" if b["turn"]>0 else "↓") in note.text
             assert (out/"sheet.html").is_file()
             assert len(list(csv.DictReader((out/"bends.csv").open())))==len(centers)
             assert (out/"calibration.lock.json").read_bytes()==lock.read_bytes()
             assert "已存在" in run("unfold",lock,EX/(case+".json"),out,ok=False)
             print(f"PASS {case}: length {n:.8f} mm, centers {[round(x,7) for x in centers]}, physical SVG and CSV")
+        # Preserve old plans with inferred physical labels, enforce explicit
+        # mappings and allow a whole-section mirror with its mapping reversed.
+        conflict=read(EX/"face-conflict.json")
+        path=root/"faces.json"
+        for explicit in (True,False):
+            p=copy.deepcopy(conflict)
+            if not explicit: del p["inside_faces"]
+            write(path,p)
+            err=run("unfold",lock,path,root/"conflict",ok=False)
+            assert "B2 板面冲突" in err and not (root/"conflict").exists()
+        mirror=read(EX/"offset.json")
+        for b in mirror["bends"]: b["turn"]*=-1
+        mirror["inside_faces"]={"positive":"B inside","negative":"A inside"}
+        write(path,mirror)
+        run("unfold",lock,path,root/"mirror")
+        close(read(root/"mirror"/"result.json")["length"],read(root/"offset"/"result.json")["length"])
+        # A separately calibrated 60° positive bend on the same physical face.
+        cfg=read(EX/"config.json");cfg["conditions"][1]["face"]="A inside"
+        write(root/"samecfg.json",cfg)
+        (root/"samecsv").write_text((EX/"coupons.csv").read_text().replace("B inside","A inside"))
+        fresh=root/"same.lock";run("lock",root/"samecfg.json",root/"samecsv",fresh)
+        conflict["bends"][1]["face"]="A inside";write(path,conflict)
+        run("unfold",fresh,path,root/"right-same")
+        assert all(b["turn"]>0 for b in read(root/"right-same"/"result.json")["bends"])
+        conflict["bends"][1]["turn"]=-60;del conflict["inside_faces"];write(path,conflict)
+        assert "B2 板面冲突" in run("unfold",fresh,path,root/"bad-reverse",ok=False)
+        print("PASS V2 physical faces: reject inconsistent same and reverse turns, valid +90/+60 same side, +90/-60, mirrored sheet, labeled SVG")
         # Same-sign U section, repeated use of a single estimated BD.
         u=read(EX/"offset.json");u["bends"]=[u["bends"][0]]*2;path=root/"u.json";write(path,u)
         run("unfold",lock,path,root/"u");out=read(root/"u"/"result.json")
@@ -92,12 +127,36 @@ def main():
         assert "校验失败" in run("reopen",root/"altered",ok=False)
         assert "已存在" in run("unfold",lock,EX/"offset.json",root/"offset",ok=False)
         print("PASS insufficient samples, unreviewed outlier, duplicate, nonfinite, tamper and overwrite recovery")
+        packet=root/"offset"
+        measured=read(EX/"firstoff-offset.json")
+        record=root/"firstoff.json"
+        checked=run("firstoff",packet,EX/"firstoff-offset.json",code=3)
+        assert "L1、L2" in checked and "+0.01895 mm" in checked
+        measured["actual"]["legs"]=[35,24,36]
+        write(record,measured)
+        assert "各项读数落在" in run("firstoff",packet,record)
+        inch=copy.deepcopy(measured);inch["unit"]="in"
+        for key in ("t","blank"): inch["actual"][key]/=25.4
+        inch["actual"]["legs"]=[v/25.4 for v in inch["actual"]["legs"]]
+        for b in inch["actual"]["bends"]: b["r"]/=25.4
+        for k in ("leg","blank","t","r"):inch["tolerances"][k]/=25.4
+        write(record,inch)
+        assert "3.15800 mm" in run("firstoff",packet,record)
+        assert "与该尺寸包" in run("firstoff",root/"single",record,code=2)
+        measured["actual"]["bends"][1]["tool"]="other"
+        write(record,measured)
+        diag=run("firstoff",packet,record,code=3)
+        assert "暂停归因" in diag and "实测减预测" not in diag
+        assert "无法完成" in run("firstoff",packet,packet/"firstoff-template.json",code=2)
+        public=subprocess.run([sys.executable,"-B",str(ROOT/"published_check.py")],check=True,capture_output=True,text=True)
+        assert "3.62000 mm" in public.stdout and "4.58000 mm" in public.stdout
+        print("PASS V3 first article: compensating leg errors, correct result, mixed units, bound job, invalid labels with withheld attribution, empty template, single published coupon")
         # Rebuild from exported inputs in a clean directory after original files are gone.
         packet=root/"offset";lock.unlink()
         run("unfold",packet/"calibration.lock.json",packet/"plan.json",root/"reopen")
         for p in packet.iterdir():
             assert p.read_bytes()==(root/"reopen"/p.name).read_bytes()
-        print("PASS reopened packet regenerates all 7 artifacts byte-for-byte")
+        print(f"PASS reopened packet regenerates all {len(list(packet.iterdir()))} artifacts byte-for-byte")
 
 if __name__=="__main__":
     main()

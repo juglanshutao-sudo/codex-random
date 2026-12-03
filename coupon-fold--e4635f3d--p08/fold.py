@@ -225,6 +225,14 @@ def develop(data, plan):
     title = label(plan["name"],"截面名称")
     width = number(plan["width"],"板带宽度",True)*sc
     dims = [number(x,"外虚交长",True)*sc for x in plan["legs"]]
+    faces = {}
+    if "inside_faces" in plan:
+        mapping = plan["inside_faces"]
+        if not isinstance(mapping,dict) or set(mapping)!={"positive","negative"}:
+            raise Invalid("inside_faces 应同时指定 positive 与 negative 的物理板面标签")
+        faces = {sign:label(f,"inside_faces."+sign) for sign,f in mapping.items()}
+        if faces["positive"]==faces["negative"]:
+            raise Invalid("正、负弯内面须对应板带的两个不同物理面")
     bends = []
     for i,b in enumerate(plan["bends"],1):
         turn = number(b["turn"],"有符号回转角")
@@ -233,6 +241,13 @@ def develop(data, plan):
         found = [(name,g) for name,g in data["groups"].items() if same(c,g["condition"],{})]
         if len(found)!=1:
             raise Invalid(f"B{i} 无已锁定的标称工况 {c}，核对单位、面向或另做试片")
+        side,other = ("positive","negative") if turn>0 else ("negative","positive")
+        face = c["face"]
+        if side in faces and face!=faces[side]:
+            raise Invalid(f"B{i} 板面冲突：{turn:+g}° 应以 {faces[side]!r} 为弯内面，收到 {face!r}")
+        if faces.get(other)==face:
+            raise Invalid(f"B{i} 板面冲突：{face!r} 已用于相反折向，请核对两面的物理标记")
+        faces[side]=face
         name,g = found[0]
         bends.append(dict(id=f"B{i}",group=name,turn=turn,ba=g["ba"],bd=g["bd"],k=g["k"],
                           setback=setback(c),r=c["r"],direction="UP" if turn>0 else "DOWN"))
@@ -256,7 +271,7 @@ def develop(data, plan):
     vprocess = sum(counts[name]*g["sd"]**2 for name,g in data["groups"].items())
     umean = math.sqrt(vmean + (len(bends)*math.sqrt(3)*data["u"]["length"])**2)
     return dict(name=title,unit=plan["unit"],width=width,length=total,legs=dims,straights=flats,
-                bends=bends,u_mean=umean,u_next=math.hypot(umean,math.sqrt(vprocess)),source_plan=plan)
+                bends=bends,inside_faces=faces,u_mean=umean,u_next=math.hypot(umean,math.sqrt(vprocess)),source_plan=plan)
 
 
 def fingerprint(body):
@@ -274,6 +289,83 @@ def from_lock(path):
     return lock,data
 
 
+def firstoff(packet, record):
+    """Check a first article against the exact, recalculated released job."""
+    lock,data = from_lock(packet/"calibration.lock.json")
+    plan = load_json(packet/"plan.json")
+    p = develop(data,plan)
+    job = fingerprint({"plan":plan,"calibration":lock["sha256"]})
+    if record["schema"] != "coupon-fold/firstoff/1" or record["job"] != job:
+        raise Invalid("首件记录与该尺寸包的截面或标定版本不符，请核对表头")
+    serial = label(record["part_id"],"首件编号")
+    if record["source"] not in ("measured","synthetic"):
+        raise Invalid("首件 source 须标注 measured 或 synthetic")
+    basis=label(record["basis"],"首件测量来源")
+    sc=factor(record["unit"])
+    m,limits=record["actual"],record["tolerances"]
+    if len(m["legs"])!=len(p["legs"]) or len(m["bends"])!=len(p["bends"]):
+        raise Invalid("首件实测段数或折数与绑定截面不一致")
+    tol={}
+    for key in ("leg","blank","t","r","turn"):
+        tol[key]=number(limits[key],"公差 "+key)*(1 if key=="turn" else sc)
+        if tol[key]<0:
+            raise Invalid("公差须为非负半宽")
+    print(f"首件 {serial}  |  {record['source']}  |  {basis}")
+    print(f"尺寸包 {job[:12]}  |  工况来源 {lock['body']['config']['source']}  |  所有长度 mm")
+    flagged=[]
+    def check(name,actual,nominal,limit,angular=False):
+        delta=actual-nominal
+        passed=abs(delta)<=limit+EPS
+        unit="°" if angular else "mm"
+        print(f"{name:<12} 实测 {actual:10.4f}  目标 {nominal:10.4f}  差 {delta:+10.4f}  ±{limit:g} {unit}  {'范围内' if passed else '超限'}")
+        if not passed:
+            flagged.append(name)
+        return passed
+    matched=True
+    def same_label(name,actual,expected):
+        actual=label(actual,name)
+        if actual==expected:
+            return True
+        print(f"{name} 工况不符，实测 {actual!r} / 锁定 {expected!r}")
+        flagged.append(name)
+        return False
+    for key in ("material","grain"):
+        matched=same_label(key,m[key],plan[key]) and matched
+    t=number(m["t"],"实测 t",True)*sc
+    matched=check("t",t,float(plan["t"])*factor(plan["unit"]),tol["t"]) and matched
+    for b,mb in zip(p["bends"],m["bends"]):
+        c=data["groups"][b["group"]]["condition"]
+        for key in ("tool","face"):
+            matched=same_label(b["id"]+" "+key,mb[key],c[key]) and matched
+        r=number(mb["r"],b["id"]+" 实测 r",True)*sc
+        turn=number(mb["turn"],b["id"]+" 实测回转角")
+        if not 0<abs(turn)<180:
+            raise Invalid(b["id"]+" 实测回转角应非零且绝对值小于 180°")
+        matched=check(b["id"]+" R",r,b["r"],tol["r"]) and matched
+        matched=check(b["id"]+" 回转",turn,b["turn"],tol["turn"],True) and matched
+        if (turn>0)!=(b["turn"]>0):
+            flagged.append(b["id"]+" 折向相反")
+            matched=False
+    blank=number(m["blank"],"实测原坯",True)*sc
+    check("原坯",blank,p["length"],tol["blank"])
+    legs=[number(v,"实测外虚交长",True)*sc for v in m["legs"]]
+    for i,(act,nom) in enumerate(zip(legs,p["legs"]),1):
+        check(f"L{i}",act,nom,tol["leg"])
+    observed=sum(legs)-blank
+    predicted=sum(b["bd"] for b in p["bends"])
+    print(f"整件实测总 BD {observed:.5f} mm")
+    if matched:
+        print(f"锁定预测总 BD {predicted:.5f} mm；实测减预测 {observed-predicted:+.5f} mm。")
+        print("一次整件复核只能观测总扣除；逐折偏差需独立试片或附加测量。")
+    else:
+        print("工况或折向超出本次检验范围，暂停归因于工况 BD。")
+    if flagged:
+        print("需复核项目："+"、".join(flagged))
+    else:
+        print("各项读数落在本次录入的公差内。")
+    return 3 if flagged else 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action",required=True)
@@ -289,7 +381,12 @@ def main():
     cmd.add_argument("snapshot")
     cmd.add_argument("plan")
     cmd.add_argument("output")
+    cmd = sub.add_parser("firstoff",help="按尺寸包复核已折首件的外尺寸和实际工况")
+    cmd.add_argument("packet",type=Path)
+    cmd.add_argument("record")
     args=p.parse_args()
+    if args.action=="firstoff":
+        return firstoff(args.packet,load_json(args.record))
     if args.action in ("inspect","lock"):
         body=dict(config=load_json(args.config),csv=Path(args.csv).read_text(encoding="utf-8-sig"))
         data=calibrate(body["config"],body["csv"])
@@ -314,12 +411,13 @@ def main():
             present(data)
         else:
             part=develop(data,load_json(args.plan))
-            export_packet(Path(args.output),part,lock,data)
+            job=fingerprint({"plan":part["source_plan"],"calibration":lock["sha256"]})
+            export_packet(Path(args.output),part,lock,data,job)
             print(f"{part['name']}   {part['length']:.5f} × {part['width']:.3f} mm   {args.output}")
 
 if __name__=="__main__":
     try:
-        main()
+        sys.exit(main())
     except (Invalid,KeyError,TypeError,AttributeError,OSError,csv.Error,OverflowError,ValueError) as exc:
         print(f"无法完成：{exc}",file=sys.stderr)
         sys.exit(2)
