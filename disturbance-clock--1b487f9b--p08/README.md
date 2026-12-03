@@ -38,3 +38,7 @@ python3 stages/v0.py
 3. OMICRON TransView 可查看故障录波的模拟和二进制量及曲线。用户现有浏览器可配合本工具的逐行时间证据；这里没有实现波形查看和多信号交互测量。该项根据批内研究者查阅的产品页，负责人访问时产品站返回 HTTP 403，未操作商业软件。[TransView 产品](https://www.omicronenergy.com/en/products/transview/) · [SEL 应用背景](https://selinc.com/api/download/104557/?lang=en)
 
 先验、反例与结果见 [证伪标准](stages/00-protocol.md)、[原型输出](evidence/v0.txt)、[测试记录](evidence/tests-v1.txt) 和 [版本记录](stages/history.md)。
+
+## 换段现场记录
+
+每个换段同时列出旧段的最后样号、新段的最初样号及各自所有 DAT 见证行。行号保持原顺序，重复样本逐一保留，空戳标出原因，缺号的一侧显示“缺号”。从报告可直接区分推定换段时间与记录仪实际留下的数值。JSON 的 `last_observations` 与 `next_observations` 提供相同明细。[含乱序与重复的报告](evidence/boundary-witnesses.txt) · [末尾 SUB 的处理](stages/V2.md) · [十项回归](evidence/tests-v3.txt)

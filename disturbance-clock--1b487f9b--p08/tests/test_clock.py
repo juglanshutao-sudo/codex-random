@@ -31,6 +31,14 @@ class ClockTests(unittest.TestCase):
             with self.assertRaisesRegex(FormatError,'SUB'):
                 check(dat=data)
 
+    def test_all_boundary_witnesses_or_missing(self):
+        dat = "1,0,0,1\n4,1500,0,1\n4,,0,1\n7,4500,0,1"
+        boundary = check(dat=dat)['boundaries'][0]
+        self.assertEqual([w['line'] for w in boundary['last_observations']],[2,3])
+        self.assertEqual(boundary['last_observations'][0]['residual_us'],'0')
+        self.assertEqual(boundary['last_observations'][1]['stamp_state'],'blank')
+        self.assertEqual(boundary['next_observations'],[])
+
     def test_blanks_and_all_zeros(self):
         for dat, state in [("1,,1,1\n2,,1,1", "blank"), ("1,0,1,1\n2,0,1,1", "ambiguous_zero_column")]:
             with self.subTest(state=state):

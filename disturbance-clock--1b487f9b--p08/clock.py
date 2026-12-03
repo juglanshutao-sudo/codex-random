@@ -212,10 +212,17 @@ def audit(cfg, data, tolerance=None):
         seen.add(n)
     missing = missing_ranges(seen, cfg.ends[-1])
     boundaries = []
+    endpoints = {n for end in cfg.ends[:-1] for n in (end, end+1)}
+    witnesses = {n: [] for n in endpoints}
+    for row in rows:
+        if row['sample'] in endpoints:
+            witnesses[row['sample']].append({k:row[k] for k in
+                ('line','stamp_state','recorded_us','residual_us','flags')})
     for i, end in enumerate(cfg.ends[:-1]):
         boundaries.append(dict(from_segment=i + 1, last_sample=end,
                                last_inferred_us=exact(cfg.infer(end)[1]),
-                               next_sample=end + 1, next_inferred_us=exact(cfg.infer(end + 1)[1])))
+                               next_sample=end + 1, next_inferred_us=exact(cfg.infer(end + 1)[1]),
+                               last_observations=witnesses[end], next_observations=witnesses[end+1]))
     return dict(station=cfg.station, device=cfg.device, start=cfg.start.isoformat(),
                 trigger=cfg.trigger.isoformat(), start_minus_trigger_us=offset,
                 timemult_us=exact(cfg.multiplier), tolerance_us=exact(tol),
@@ -244,6 +251,13 @@ def render(result, form, handle):
     print(f'可比 {result["comparable"]}/{len(rows)} 行  |  缺样区间 {result["missing_ranges"]}', file=handle)
     for boundary in result["boundaries"]:
         print("换段  #{last_sample} ({last_inferred_us} µs) → #{next_sample} ({next_inferred_us} µs)".format(**boundary), file=handle)
+        for label, side in (("末样","last_observations"),("首样","next_observations")):
+            evidence = boundary[side]
+            if not evidence:
+                print(f"  {label}缺号", file=handle)
+            for item in evidence:
+                print(f"  {label} DAT:{item['line']} {item['stamp_state']} 记录 {item['recorded_us']} µs"
+                      f" / 残差 {item['residual_us']} µs", file=handle)
     excess = result["first_excess"]
     print("首次超限  " + (f'DAT:{excess["line"]} 样号 {excess["sample"]}，残差 {excess["residual_us"]} µs'
                        if excess else "无可判定的超限行"), file=handle)

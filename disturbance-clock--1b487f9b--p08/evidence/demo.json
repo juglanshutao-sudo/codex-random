@@ -22,7 +22,27 @@
       "last_sample": 4,
       "last_inferred_us": "3000",
       "next_sample": 5,
-      "next_inferred_us": "5000"
+      "next_inferred_us": "5000",
+      "last_observations": [
+        {
+          "line": 4,
+          "stamp_state": "recorded",
+          "recorded_us": "3000",
+          "residual_us": "0",
+          "flags": []
+        }
+      ],
+      "next_observations": [
+        {
+          "line": 5,
+          "stamp_state": "recorded",
+          "recorded_us": "5006",
+          "residual_us": "6",
+          "flags": [
+            "residual_exceeds"
+          ]
+        }
+      ]
     }
   ],
   "missing_ranges": [],
