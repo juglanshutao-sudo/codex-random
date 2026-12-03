@@ -93,6 +93,38 @@ def all_orders(frame):
         yield (frame[0], *tail)
 
 
+def shuffled_design(frame, n):
+    """Mix uniform cyclic orders, weighting each start cell by its true mass."""
+    mass = defaultdict(F)
+    conditional_variance = F(0)
+    orders = 0
+    for order in all_orders(frame):
+        result = design(order, n)
+        orders += 1
+        conditional_variance += result["variance"]
+        for item in result["mass"]:
+            mass[item["sample"]] += item["probability"]
+    weighted = {u.id: u.value / result["pi"][u.id] for u in frame}
+    ids = sorted(weighted)
+    joint = {i: {j: F(0) for j in ids} for i in ids}
+    samples = []
+    mean = F(0)
+    variance = F(0)
+    for sample, weight in sorted(mass.items()):
+        probability = weight / orders
+        estimate = sum(weighted[i] for i in sample)
+        mean += probability * estimate
+        variance += probability * (estimate - result["total"]) ** 2
+        samples.append(dict(sample=sample, probability=probability, ht=estimate))
+        for i in sample:
+            for j in sample:
+                joint[i][j] += probability
+    return dict(orders=orders, expectation=mean, variance=variance,
+                mean_conditional_variance=conditional_variance/orders,
+                joint=joint, zero_pairs=[(i,j) for i,j in combinations(ids,2) if joint[i][j]==0],
+                mass=samples)
+
+
 def describe(result):
     return f"{' → '.join(result['order'])}   方差 {result['variance']}   零对 {len(result['zero_pairs'])}"
 
@@ -111,6 +143,7 @@ def main():
     parser.add_argument("--all", action="store_true", help="固定首项遍历循环顺序")
     parser.add_argument("--start", type=parse_start, help="检查输入清册的起点，可用分数")
     parser.add_argument("--json", type=Path, help="保存起点、矩阵、样本和比较")
+    parser.add_argument("--shuffle", action="store_true", help="每次独立打乱清册后再抽样，计算混合设计的精确联合矩阵")
     args = parser.parse_args()
     try:
         frame = read_frame(args.csv)
@@ -136,6 +169,11 @@ def main():
                 best = func(rows, key=lambda r: r["variance"])
                 output[name] = design([by_id[i] for i in best["order"]], args.n)
                 print(name, describe(best))
+        if args.shuffle:
+            mixture = shuffled_design(frame, args.n)
+            output["shuffle"] = mixture
+            print(f"均匀打乱 {mixture['orders']} 个循环顺序，支持 {len(mixture['mass'])} 种样本，"
+                  f"零对 {len(mixture['zero_pairs'])}，混合方差 {mixture['variance']}")
         if args.json:
             args.json.write_text(json.dumps(output, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
     except (OSError, ValueError, csv.Error) as exc:

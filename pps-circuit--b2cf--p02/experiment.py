@@ -5,7 +5,7 @@ from fractions import Fraction as F
 import json
 from pathlib import Path
 
-from pps import Unit, all_orders, design, named_orders, read_frame
+from pps import Unit, all_orders, design, named_orders, read_frame, shuffled_design
 
 
 def tickets(frame, n):
@@ -53,12 +53,18 @@ def run(folder):
         by_id = {u.id: u for u in frame}
         witness = {tag: design([by_id[i] for i in row["order"]], 3)
                    for tag, row in [("min", lo), ("max", hi)]}
-        counts_differ = any(row["zero_pairs"] != rows[0]["zero_pairs"] for row in rows)
-        h1 = hi["variance"] > lo["variance"] and hi["variance"] >= 4 * lo["variance"] and counts_differ
+        ordered = sorted(rows, key=lambda row: row["variance"])
+        h1_witness = next(([a, b] for a in ordered for b in reversed(ordered)
+                           if b["variance"] > a["variance"] and b["variance"] >= 4 * a["variance"]
+                           and a["zero_pairs"] != b["zero_pairs"]), None)
+        h1 = h1_witness is not None
+        mixture = shuffled_design(frame, 3)
+        assert mixture["expectation"] == sum(u.value for u in frame)
+        assert mixture["variance"] == mixture["mean_conditional_variance"]
         pair = next(([a, b] for j, a in enumerate(rows) for b in rows[j + 1:]
                      if len(a["zero_pairs"]) == len(b["zero_pairs"]) and a["variance"] != b["variance"]), None)
         summaries[name] = {"orders": len(rows), "all_checks": True, "H1": h1, "H2": bool(pair),
-                           "same_zero_count_witness": pair, "extremes": witness,
+                           "same_zero_count_witness": pair, "extremes": witness, "H1_witness": h1_witness, "shuffle": mixture,
                            "named": {k: design(v, 3) for k, v in named_orders(frame).items()}}
         if name == "proportional":
             assert hi["variance"] == 0
