@@ -1,0 +1,843 @@
+{
+  "schema": 1,
+  "tail_ticks": 9,
+  "frames": [
+    {
+      "name": "poll",
+      "station": "scope",
+      "arrival": 0,
+      "identifier": 0,
+      "kind": "remote"
+    },
+    {
+      "name": "sample",
+      "station": "sensor",
+      "arrival": 0,
+      "identifier": 0,
+      "kind": "data"
+    },
+    {
+      "name": "delta",
+      "station": "meter",
+      "arrival": 0,
+      "identifier": 1,
+      "kind": "data"
+    },
+    {
+      "name": "late",
+      "station": "clock",
+      "arrival": 16,
+      "identifier": 2,
+      "kind": "data"
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "start": 0,
+      "prefix_end": 15,
+      "candidates": [
+        "poll",
+        "sample",
+        "delta"
+      ],
+      "ticks": [
+        {
+          "tick": 0,
+          "logical": 0,
+          "field": "SOF",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 1,
+          "logical": 1,
+          "field": "ID10",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 2,
+          "logical": 2,
+          "field": "ID9",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 3,
+          "logical": 3,
+          "field": "ID8",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 4,
+          "logical": 4,
+          "field": "ID7",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 5,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "poll": 1,
+            "sample": 1,
+            "delta": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 6,
+          "logical": 5,
+          "field": "ID6",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 7,
+          "logical": 6,
+          "field": "ID5",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 8,
+          "logical": 7,
+          "field": "ID4",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 9,
+          "logical": 8,
+          "field": "ID3",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 10,
+          "logical": 9,
+          "field": "ID2",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 11,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "poll": 1,
+            "sample": 1,
+            "delta": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 12,
+          "logical": 10,
+          "field": "ID1",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 13,
+          "logical": 11,
+          "field": "ID0",
+          "drives": {
+            "poll": 0,
+            "sample": 0,
+            "delta": 1
+          },
+          "bus": 0,
+          "lost": [
+            "delta"
+          ]
+        },
+        {
+          "tick": 14,
+          "logical": 12,
+          "field": "RTR",
+          "drives": {
+            "poll": 1,
+            "sample": 0
+          },
+          "bus": 0,
+          "lost": [
+            "poll"
+          ]
+        }
+      ],
+      "losses": [
+        {
+          "frame": "delta",
+          "field": "ID0",
+          "logical": 11,
+          "tick": 13
+        },
+        {
+          "frame": "poll",
+          "field": "RTR",
+          "logical": 12,
+          "tick": 14
+        }
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "sample"
+      ],
+      "next_open": 24,
+      "retry": [
+        "delta",
+        "poll"
+      ]
+    },
+    {
+      "number": 2,
+      "start": 24,
+      "prefix_end": 39,
+      "candidates": [
+        "poll",
+        "delta",
+        "late"
+      ],
+      "ticks": [
+        {
+          "tick": 24,
+          "logical": 0,
+          "field": "SOF",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 25,
+          "logical": 1,
+          "field": "ID10",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 26,
+          "logical": 2,
+          "field": "ID9",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 27,
+          "logical": 3,
+          "field": "ID8",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 28,
+          "logical": 4,
+          "field": "ID7",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 29,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "poll": 1,
+            "delta": 1,
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 30,
+          "logical": 5,
+          "field": "ID6",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 31,
+          "logical": 6,
+          "field": "ID5",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 32,
+          "logical": 7,
+          "field": "ID4",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 33,
+          "logical": 8,
+          "field": "ID3",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 34,
+          "logical": 9,
+          "field": "ID2",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 35,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "poll": 1,
+            "delta": 1,
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 36,
+          "logical": 10,
+          "field": "ID1",
+          "drives": {
+            "poll": 0,
+            "delta": 0,
+            "late": 1
+          },
+          "bus": 0,
+          "lost": [
+            "late"
+          ]
+        },
+        {
+          "tick": 37,
+          "logical": 11,
+          "field": "ID0",
+          "drives": {
+            "poll": 0,
+            "delta": 1
+          },
+          "bus": 0,
+          "lost": [
+            "delta"
+          ]
+        },
+        {
+          "tick": 38,
+          "logical": 12,
+          "field": "RTR",
+          "drives": {
+            "poll": 1
+          },
+          "bus": 1,
+          "lost": []
+        }
+      ],
+      "losses": [
+        {
+          "frame": "late",
+          "field": "ID1",
+          "logical": 10,
+          "tick": 36
+        },
+        {
+          "frame": "delta",
+          "field": "ID0",
+          "logical": 11,
+          "tick": 37
+        }
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "poll"
+      ],
+      "next_open": 48,
+      "retry": [
+        "late",
+        "delta"
+      ]
+    },
+    {
+      "number": 3,
+      "start": 48,
+      "prefix_end": 63,
+      "candidates": [
+        "delta",
+        "late"
+      ],
+      "ticks": [
+        {
+          "tick": 48,
+          "logical": 0,
+          "field": "SOF",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 49,
+          "logical": 1,
+          "field": "ID10",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 50,
+          "logical": 2,
+          "field": "ID9",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 51,
+          "logical": 3,
+          "field": "ID8",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 52,
+          "logical": 4,
+          "field": "ID7",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 53,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "delta": 1,
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 54,
+          "logical": 5,
+          "field": "ID6",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 55,
+          "logical": 6,
+          "field": "ID5",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 56,
+          "logical": 7,
+          "field": "ID4",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 57,
+          "logical": 8,
+          "field": "ID3",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 58,
+          "logical": 9,
+          "field": "ID2",
+          "drives": {
+            "delta": 0,
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 59,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "delta": 1,
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 60,
+          "logical": 10,
+          "field": "ID1",
+          "drives": {
+            "delta": 0,
+            "late": 1
+          },
+          "bus": 0,
+          "lost": [
+            "late"
+          ]
+        },
+        {
+          "tick": 61,
+          "logical": 11,
+          "field": "ID0",
+          "drives": {
+            "delta": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 62,
+          "logical": 12,
+          "field": "RTR",
+          "drives": {
+            "delta": 0
+          },
+          "bus": 0,
+          "lost": []
+        }
+      ],
+      "losses": [
+        {
+          "frame": "late",
+          "field": "ID1",
+          "logical": 10,
+          "tick": 60
+        }
+      ],
+      "outcome": "winner",
+      "survivors": [
+        "delta"
+      ],
+      "next_open": 72,
+      "retry": [
+        "late"
+      ]
+    },
+    {
+      "number": 4,
+      "start": 72,
+      "prefix_end": 87,
+      "candidates": [
+        "late"
+      ],
+      "ticks": [
+        {
+          "tick": 72,
+          "logical": 0,
+          "field": "SOF",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 73,
+          "logical": 1,
+          "field": "ID10",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 74,
+          "logical": 2,
+          "field": "ID9",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 75,
+          "logical": 3,
+          "field": "ID8",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 76,
+          "logical": 4,
+          "field": "ID7",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 77,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 78,
+          "logical": 5,
+          "field": "ID6",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 79,
+          "logical": 6,
+          "field": "ID5",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 80,
+          "logical": 7,
+          "field": "ID4",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 81,
+          "logical": 8,
+          "field": "ID3",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 82,
+          "logical": 9,
+          "field": "ID2",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 83,
+          "logical": null,
+          "field": "STUFF",
+          "drives": {
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 84,
+          "logical": 10,
+          "field": "ID1",
+          "drives": {
+            "late": 1
+          },
+          "bus": 1,
+          "lost": []
+        },
+        {
+          "tick": 85,
+          "logical": 11,
+          "field": "ID0",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        },
+        {
+          "tick": 86,
+          "logical": 12,
+          "field": "RTR",
+          "drives": {
+            "late": 0
+          },
+          "bus": 0,
+          "lost": []
+        }
+      ],
+      "losses": [],
+      "outcome": "winner",
+      "survivors": [
+        "late"
+      ],
+      "next_open": 96,
+      "retry": []
+    }
+  ],
+  "status": "drained",
+  "arbitration_wins": [
+    "sample",
+    "poll",
+    "delta",
+    "late"
+  ],
+  "pending": [],
+  "attempts": {
+    "poll": 2,
+    "sample": 1,
+    "delta": 3,
+    "late": 3
+  }
+}

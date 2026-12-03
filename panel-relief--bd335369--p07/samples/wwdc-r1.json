@@ -1,0 +1,17 @@
+{
+  "round": "WWDC 2024 · Round 1 · 两室节选",
+  "note": "真实对阵与投票席结构；裁判用席位代号。缺席、替补、资格与回避均为演练假设。",
+  "rooms": [
+    {"id": "Room 1", "teams": [{"id": "RPS 2", "school": "Rajagiri Public School"}, {"id": "Team Qatar", "school": "Team Qatar"}], "chair": "1-C", "wings": ["1-P1", "1-P2"]},
+    {"id": "Room 10", "teams": [{"id": "LIS Battle of Wits", "school": "Loyola International School"}, {"id": "SWS Great Debaters", "school": "Swiss International School"}], "chair": "10-C", "wings": ["10-P1", "10-P2"]}
+  ],
+  "judges": [
+    {"id": "1-C", "present": true, "can_chair": true},
+    {"id": "1-P1", "present": true, "can_chair": false},
+    {"id": "1-P2", "present": true, "can_chair": false},
+    {"id": "10-C", "present": true, "can_chair": true},
+    {"id": "10-P1", "present": true, "can_chair": false},
+    {"id": "10-P2", "present": true, "can_chair": false},
+    {"id": "Reserve", "present": true, "can_chair": true, "apart": ["1-P1"]}
+  ]
+}

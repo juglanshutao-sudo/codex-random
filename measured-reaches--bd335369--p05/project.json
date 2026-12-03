@@ -1,0 +1,15 @@
+{
+  "title": "按巡检里程生成路线事件图层",
+  "summary": "把带独立标定量距的河道与道路事件表裁成可复核的点线 GeoJSON，保留源顶点、方向与缺段。",
+  "category": "C",
+  "status": "研发与独立终验通过",
+  "project_id": "20261202-bd335369-P05",
+  "batch_id": "20261202-bd335369",
+  "version": "V3",
+  "run": "python locate.py samples/routes.csv samples/events.csv my-layer",
+  "demo": "demo/events.geojson",
+  "review": "reviews/README.md",
+  "slot": "P05",
+  "owner": "/root/p05",
+  "verified_source": "6647a0e6dd69908064cf31e071af98609697e3f0"
+}

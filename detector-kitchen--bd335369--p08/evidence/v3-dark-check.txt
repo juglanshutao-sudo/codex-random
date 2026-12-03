@@ -1,0 +1,6 @@
+science-001: 4022 valid, 74 masked; pixel [33, 32] = 2038.2410950690175 ADU
+7 s: median bias-only 43.000; bias plus dark 41.507 ADU; all 4096 residual pixels match.
+70 s: median bias-only 56.000; bias plus dark 40.600 ADU; all 4096 residual pixels match.
+All six Palomar V1 FITS match after holding out two unrelated dark observations.
+Synthetic: recovered 7 ADU offset and -3 ADU column. Three invalid pixels are NaN.
+Byte-identical training frame under a different name rejected; no output directory.

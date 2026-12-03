@@ -1,0 +1,98 @@
+{
+  "masters": {
+    "bias": {
+      "frames": 3,
+      "pixels_by_contributor_count": {
+        "0": 2,
+        "3": 766
+      },
+      "single_contributor_pixels": 0
+    },
+    "dark": {
+      "frames": 3,
+      "pixels_by_contributor_count": {
+        "0": 2,
+        "3": 766
+      },
+      "single_contributor_pixels": 0
+    },
+    "flat": {
+      "frames": 3,
+      "pixels_by_contributor_count": {
+        "0": 4,
+        "3": 764
+      },
+      "single_contributor_pixels": 0
+    }
+  },
+  "conditions": {
+    "bias": {
+      "frames": 3,
+      "dates": [],
+      "missing_date": 3,
+      "missing_ccd_temperature": 3,
+      "ccd_temperature_c_range": null
+    },
+    "dark": {
+      "frames": 3,
+      "dates": [],
+      "missing_date": 3,
+      "missing_ccd_temperature": 3,
+      "ccd_temperature_c_range": null
+    },
+    "flat": {
+      "frames": 3,
+      "dates": [],
+      "missing_date": 3,
+      "missing_ccd_temperature": 3,
+      "ccd_temperature_c_range": null
+    },
+    "science": {
+      "frames": 2,
+      "dates": [],
+      "missing_date": 2,
+      "missing_ccd_temperature": 2,
+      "ccd_temperature_c_range": null
+    }
+  },
+  "science": [
+    {
+      "prefix": "science-001",
+      "source": "science-1.fits",
+      "exposure_s": 20,
+      "exposure_position": "within",
+      "scale_to_nearest_dark_exposure": 1.0,
+      "mask_bit_pixel_counts": {
+        "1": 1,
+        "2": 2,
+        "4": 2,
+        "8": 4,
+        "16": 2,
+        "32": 0
+      },
+      "valid": 762,
+      "invalid": 6
+    },
+    {
+      "prefix": "science-002",
+      "source": "science-2.fits",
+      "exposure_s": 40,
+      "exposure_position": "above",
+      "scale_to_nearest_dark_exposure": 1.1428571428571428,
+      "mask_bit_pixel_counts": {
+        "1": 1,
+        "2": 2,
+        "4": 2,
+        "8": 4,
+        "16": 2,
+        "32": 0
+      },
+      "valid": 762,
+      "invalid": 6
+    }
+  ],
+  "dark_exposure_range_s": [
+    10,
+    35
+  ]
+}

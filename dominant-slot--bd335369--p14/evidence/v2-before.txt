@@ -1,0 +1,51 @@
+dominant-slot: scenario requires exactly tail_ticks and frames
+replay exit=2
+DOMINANT SLOT  ·  tail=0 ticks
+Physical tick is absolute; logical 0=SOF, 1..11=ID10..ID0, 12=RTR.
+STUFF consumes one tick. A dot means the sender already withdrew.
+  q @ A  arrival=0  ID=0x003  data
+  p @ B  arrival=0  ID=0x002  data
+
+Round 1  ·  start=0  candidates=q, p
+  tick logical field   q p  | bus  withdraw
+     0       0 SOF     0 0  |  0
+     1       1 ID10    0 0  |  0
+     2       2 ID9     0 0  |  0
+     3       3 ID8     0 0  |  0
+     4       4 ID7     0 0  |  0
+     5       - STUFF   1 1  |  1
+     6       5 ID6     0 0  |  0
+     7       6 ID5     0 0  |  0
+     8       7 ID4     0 0  |  0
+     9       8 ID3     0 0  |  0
+    10       9 ID2     0 0  |  0
+    11       - STUFF   1 1  |  1
+    12      10 ID1     1 1  |  1
+    13      11 ID0     1 0  |  0   q
+    14      12 RTR     . 0  |  0
+  WON: p. Reserved tail [15, 15).
+  Retry @ 15: q
+
+Round 2  ·  start=15  candidates=q
+  tick logical field   q  | bus  withdraw
+    15       0 SOF     0  |  0
+    16       1 ID10    0  |  0
+    17       2 ID9     0  |  0
+    18       3 ID8     0  |  0
+    19       4 ID7     0  |  0
+    20       - STUFF   1  |  1
+    21       5 ID6     0  |  0
+    22       6 ID5     0  |  0
+    23       7 ID4     0  |  0
+    24       8 ID3     0  |  0
+    25       9 ID2     0  |  0
+    26       - STUFF   1  |  1
+    27      10 ID1     1  |  1
+    28      11 ID0     1  |  1
+    29      12 RTR     0  |  0
+  WON: q. Reserved tail [30, 30).
+
+Status: drained
+Arbitration wins: p, q
+Pending: (none)
+duplicate exit=0
