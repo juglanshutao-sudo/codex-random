@@ -11,7 +11,10 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from brevet import LIMITS, clock_minutes, coverage, instant, kilometers, load, zone
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+from workbook import staff_conflicts
+from brevet import Shift, LIMITS, clock_minutes, coverage, instant, kilometers, load, zone
 from workbook import duty, exports, local, minutes
 
 E = ROOT / "examples"
@@ -25,6 +28,17 @@ def demo():
 
 
 class Planning(unittest.TestCase):
+    def test_multi_service_conflicts_measure_unique_time(self):
+        base = datetime(2026, 7, 7, tzinfo=timezone.utc)
+        def shift(a, b, duty):
+            return Shift(base + timedelta(minutes=a), base + timedelta(minutes=b), "Sam", duty)
+        locations = [SimpleNamespace(id="MILL", shifts=[shift(0, 120, "water"), shift(15, 105, "stamp")]),
+                     SimpleNamespace(id="LAKE", shifts=[shift(30, 60, "stamp"), shift(60, 90, "water")]),
+                     SimpleNamespace(id="END", shifts=[shift(120, 150, "door")])]
+        self.assertEqual(list(staff_conflicts(locations)),
+                         [("Sam", "LAKE", "MILL", (base + timedelta(minutes=30)).isoformat(),
+                           (base + timedelta(minutes=90)).isoformat(), 60)])
+
     def test_public_600km_clock_anchors(self):
         _, stations = demo()
         observed = {s.id: [local(t, s.zone) for t in [s.begin, s.end]] for s in stations}

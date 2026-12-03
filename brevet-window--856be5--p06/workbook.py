@@ -136,18 +136,28 @@ def csv_text(headers, data):
 def staff_conflicts(stations):
     """Find a named lead scheduled at distinct stations at overlapping UTC times."""
     by_lead = {}
-    for s in stations:
-        for shift in s.shifts:
-            by_lead.setdefault(shift.lead, []).append((shift.begin, shift.end, s.id))
-    for lead, assignments in sorted(by_lead.items()):
+    for station in stations:
+        for shift in station.shifts:
+            schedule = by_lead.setdefault(shift.lead, {}).setdefault(station.id, [])
+            schedule.append((shift.begin, shift.end))
+    for lead, site_schedules in sorted(by_lead.items()):
+        assignments = []
+        for station, schedule in site_schedules.items():
+            merged = []
+            for start, end in sorted(schedule):
+                if merged and start <= merged[-1][1]:
+                    merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+                else:
+                    merged.append((start, end))
+            assignments.extend((a, b, station) for a, b in merged)
         active = []
-        for start, end, station in sorted(set(assignments)):
-            active = [prior for prior in active if prior[1] > start]
+        for start, end, station in sorted(assignments):
+            active = [item for item in active if item[1] > start]
             for _, prior_end, prior_station in active:
-                if prior_station != station:
-                    until = min(end, prior_end)
-                    yield (lead, prior_station, station, start.isoformat(), until.isoformat(), minutes(start,until))
-            active.append((start,end,station))
+                until = min(end, prior_end)
+                first, second = sorted((station, prior_station))
+                yield (lead, first, second, start.isoformat(), until.isoformat(), minutes(start, until))
+            active.append((start, end, station))
 
 
 def exports(event, stations):
