@@ -46,7 +46,22 @@
     });
     return events;
   }
-  const api={fraction,address,owners,cardEvents};
+  function beats(level, plan, states) {
+    const start=states[0];
+    const result=[{
+      kind:"departure", card:null, leg:0, time:"0", title:"Departure",
+      detail:"Both couriers are at their starting stops.", ...start
+    }];
+    for(let i=0; i<plan.length; i++){
+      const card=plan[i];
+      for(const e of cardEvents(states[i],states[i+1],level.deck[card])) {
+        result.push({...e,card,leg:i+1});
+      }
+      if(states[i+1].load.every(c=>c===null)) break;
+    }
+    return result;
+  }
+  const api={fraction,address,owners,cardEvents,beats};
   root.PostScore=api;
   if(typeof module!=="undefined") module.exports=api;
 })(globalThis);

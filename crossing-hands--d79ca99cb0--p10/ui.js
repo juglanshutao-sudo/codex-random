@@ -44,7 +44,8 @@
     const theta=a*Math.PI/6;
     return [220+r*Math.sin(theta),210-r*Math.cos(theta)];
   }
-  function fixedDial() {
+  function fixedDial(board=$("dial")) {
+    const prefix=board.id==="dial"?"":"bench-";
     let svg='<circle cx="220" cy="213" r="189" fill="#819581" opacity=".28"/><circle cx="220" cy="210" r="190" fill="#eff0df" stroke="#506654" stroke-width="2"/><circle cx="220" cy="210" r="185" fill="#f9f6e8" stroke="#8b9c85"/><circle cx="220" cy="210" r="130" fill="#eeedda" stroke="#b4bba6"/><circle cx="220" cy="210" r="120" fill="none" stroke="#bcc4ae" stroke-dasharray="2 5"/><circle cx="220" cy="210" r="82" fill="none" stroke="#c8cbb5"/>';
     for(let j=0;j<60;j++){
       const major=j%5===0, [x,y]=point(j/5,181), [u,v]=point(j/5,major?166:174);
@@ -54,10 +55,10 @@
       const [x,y]=point(n,148);
       svg+='<text x="'+x+'" y="'+(y+6.5)+'" text-anchor="middle" fill="#2f423a" font-family="Georgia,serif" font-size="22">'+pad(n)+'</text>';
     }
-    svg+='<g fill="#89987f" font-family="Georgia,serif" text-anchor="middle"><path d="M179 262h22m38 0h22" stroke="#a4ae95"/><text x="220" y="265" font-size="12" font-style="italic">Post</text></g><g id="targets"></g><g id="hands"></g><circle cx="220" cy="210" r="13" fill="#304139" stroke="#f7f2da" stroke-width="3"/><circle cx="220" cy="210" r="4" fill="#cdb47c"/>';
-    $("dial").innerHTML=svg;
+    svg+='<g fill="#89987f" font-family="Georgia,serif" text-anchor="middle"><path d="M179 262h22m38 0h22" stroke="#a4ae95"/><text x="220" y="265" font-size="12" font-style="italic">Post</text></g><g id="'+prefix+'targets" data-part="targets"></g><g id="'+prefix+'hands" data-part="hands"></g><circle cx="220" cy="210" r="13" fill="#304139" stroke="#f7f2da" stroke-width="3"/><circle cx="220" cy="210" r="4" fill="#cdb47c"/>';
+    board.innerHTML=svg;
   }
-  function draw(pos,load,stampProgress) {
+  function draw(pos,load,stampProgress,board=$("dial")) {
     let marks="";
     for(let cargo=0;cargo<2;cargo++){
       const n=level().routes[cargo][stampProgress[cargo]];
@@ -65,7 +66,7 @@
       const [x,y]=point(n,195);
       marks+='<g transform="translate('+x+' '+y+')"><rect x="-12" y="-11" width="24" height="22" rx="3" fill="#32443c"/><use href="#'+icons[cargo]+'" x="-8" y="-8" width="16" height="16" color="#fff9eb"/></g>';
     }
-    $("targets").innerHTML=marks;
+    board.querySelector('[data-part="targets"]').innerHTML=marks;
     const radii=[120,82];
     let hands="";
     pos.forEach((angle,i)=>{
@@ -74,7 +75,7 @@
       if(load[i]!==null) hands+='<use href="#'+icons[load[i]]+'" x="'+(x-9)+'" y="'+(y-9)+'" width="18" height="18" color="white"/>';
       else hands+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="#f5f0db"/>';
     });
-    $("hands").innerHTML=hands;
+    board.querySelector('[data-part="hands"]').innerHTML=hands;
   }
   function positionText(s) {
     return s.pos.map((n,i)=>colors[i]+" "+pad(n)+" · "+(s.load[i]===null?"empty":names[s.load[i]].toLowerCase())).join("   /   ");
@@ -114,6 +115,7 @@
     }
     Array.from($("deck").children).forEach((b,id)=>b.disabled=!planning||queue.includes(id));
     $("queue").innerHTML=queue.length?queue.map((id,i)=>'<span class="queued '+((isLive()&&i===completed)?'active':'')+'">'+idLabel(id)+'</span>').join('<span aria-hidden="true">›</span>'):"Choose the first card";
+    $("inspect").disabled=isLive();
     $("undo").disabled=isLive()||(planning&&!queue.length);
     $("undo").textContent=mode==="done"?"Edit queue":"↶ Undo";
     const won=mode==="done"&&Hands.solved(current);
@@ -176,7 +178,7 @@
   const modal=$("modal");
   function open(title,contents) {
     if(mode==="running")$("run").click();
-    $("modalbody").innerHTML='<h2>'+title+'</h2>'+contents;
+    $("modalbody").innerHTML='<h2 id="modal-title">'+title+'</h2>'+contents;
     modal.showModal();
   }
   $("close").onclick=()=>modal.close();
@@ -185,6 +187,19 @@
     open("Route book",Routes.map((l,i)=>'<button class="levelbtn" data-route="'+i+'"><strong><b>'+pad(i+1)+'</b>　'+l.name+'</strong><span>'+(data.best[i]?'✓ BEST '+data.best[i].length:'PAR '+l.par)+'</span></button>').join("")+(data.best[index]?'<p><button class="dialogbutton" id="best">Replay this route’s best</button></p>':''));
     $("modalbody").querySelectorAll("[data-route]").forEach(b=>b.onclick=()=>{modal.close();change(Number(b.dataset.route));});
     if($("best"))$("best").onclick=()=>{modal.close();change(index,true);};
+  };
+  $("inspect").onclick=()=>{
+    if(isLive()) return;
+    PostBench.open({
+      modal, openDialog:open, level:level(), queue, fixedDial, draw,
+      onApply:plan=>{
+        replayOnly=false;
+        queue=[...plan];
+        resetRound();
+        save();
+        $("inspect").focus();
+      }
+    });
   };
   fixedDial();view();
 })();

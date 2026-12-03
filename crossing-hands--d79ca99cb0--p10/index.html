@@ -23,12 +23,12 @@
 <div id="slips"></div>
 <div class="sectionline"><h3>Instruction cards</h3><span id="remaining"></span></div>
 <p class="guide">Tap a card to queue both moves. Each card plays once.</p><div id="deck"></div>
-<div class="sectionline"><h3>Dispatch queue</h3><button id="undo">↶ Undo</button></div><div id="queue"></div>
+<div class="sectionline"><h3>Dispatch queue</h3><div class="queue-tools"><button id="inspect">Trace &amp; branch</button><button id="undo">↶ Undo</button></div></div><div id="queue"></div>
 <div class="actions"><button id="run"></button><button id="action2" hidden></button></div>
 <p id="storemsg" role="status"></p>
 </section></div>
 <section id="logwrap" hidden><div class="sectionline"><h3>Dispatch record</h3><span id="logcount"></span></div><ol id="log"></ol></section>
 </main><footer><span>CIRCULAR POST</span><span id="bestcount"></span></footer>
 </div>
-<dialog id="modal"><button id="close" aria-label="Close dialog">×</button><div id="modalbody"></div></dialog>
-<script src="engine.js"></script><script src="levels.js"></script><script src="score.js"></script><script src="ui.js"></script></body></html>
+<dialog id="modal" aria-labelledby="modal-title"><button id="close" aria-label="Close dialog">×</button><div id="modalbody"></div></dialog>
+<script src="engine.js"></script><script src="levels.js"></script><script src="score.js"></script><script src="workbench.js"></script><script src="ui.js"></script></body></html>
