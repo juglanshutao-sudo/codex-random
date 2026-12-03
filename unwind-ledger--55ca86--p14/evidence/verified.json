@@ -1,0 +1,187 @@
+{
+  "accepted": true,
+  "frames": {
+    "0": {
+      "stack": [],
+      "owned": []
+    },
+    "1": {
+      "stack": [],
+      "owned": []
+    },
+    "2": {
+      "stack": [],
+      "owned": []
+    },
+    "3": {
+      "stack": [],
+      "owned": []
+    },
+    "4": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "5": {
+      "stack": [
+        "int"
+      ],
+      "owned": [
+        "track"
+      ]
+    },
+    "6": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "7": {
+      "stack": [
+        "int"
+      ],
+      "owned": [
+        "track"
+      ]
+    },
+    "8": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "9": {
+      "stack": [],
+      "owned": [
+        "archive"
+      ]
+    },
+    "10": {
+      "stack": [
+        "error"
+      ],
+      "owned": [
+        "track"
+      ]
+    },
+    "11": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "12": {
+      "stack": [],
+      "owned": []
+    },
+    "13": {
+      "stack": [],
+      "owned": [
+        "archive"
+      ]
+    },
+    "14": {
+      "stack": [],
+      "owned": [
+        "archive"
+      ]
+    },
+    "15": {
+      "stack": [],
+      "owned": []
+    },
+    "16": {
+      "stack": [],
+      "owned": []
+    }
+  },
+  "edges": [
+    [
+      0,
+      "next",
+      1
+    ],
+    [
+      1,
+      "next",
+      2
+    ],
+    [
+      2,
+      "next",
+      3
+    ],
+    [
+      3,
+      "next",
+      4
+    ],
+    [
+      4,
+      "catch:IO",
+      10
+    ],
+    [
+      4,
+      "next",
+      5
+    ],
+    [
+      10,
+      "next",
+      11
+    ],
+    [
+      5,
+      "next",
+      6
+    ],
+    [
+      11,
+      "next",
+      12
+    ],
+    [
+      6,
+      "catch:IO",
+      10
+    ],
+    [
+      6,
+      "next",
+      7
+    ],
+    [
+      12,
+      "taken",
+      16
+    ],
+    [
+      7,
+      "next",
+      8
+    ],
+    [
+      8,
+      "next",
+      9
+    ],
+    [
+      9,
+      "taken",
+      13
+    ],
+    [
+      13,
+      "next",
+      14
+    ],
+    [
+      14,
+      "next",
+      15
+    ]
+  ],
+  "unreachable": []
+}

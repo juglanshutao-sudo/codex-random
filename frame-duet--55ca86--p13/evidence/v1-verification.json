@@ -1,0 +1,58 @@
+{
+  "all_nonempty_partitions": {
+    "hex": [
+      "00ff",
+      "0100aa",
+      "0103526564e7",
+      "0200a5",
+      "020101807f00a5"
+    ],
+    "schedules": 106
+  },
+  "random_stream": {
+    "seed": 631936,
+    "records": 250,
+    "bytes": 8556,
+    "schedules": 20,
+    "sha256": "91dd06da7f41975e82e04e5138755287c3610a12c2f51d44cb2f2a98952468b5"
+  },
+  "malformed_examples": {
+    "03": [
+      "unknown-tag",
+      "$.body",
+      1
+    ],
+    "0131": [
+      "limit",
+      "$.body.title",
+      2
+    ],
+    "0221": [
+      "limit",
+      "$.body.notes",
+      2
+    ],
+    "0201000080": [
+      "range",
+      "$.body.notes[0].pitch",
+      4
+    ]
+  },
+  "edit": {
+    "before": "010452656564e7020300003c5f0060404b0180435ca50080",
+    "after": "010743656c65737461e7020200003c5f0060404ba50080"
+  },
+  "shorter_candidates_independent_full_alphabet": 257,
+  "rejected_schemas": 12,
+  "TimGM6mb_preset_names": [
+    "Flute TB",
+    "Orchestra",
+    "Brush",
+    "Jazz",
+    "TR 808",
+    "Electronic",
+    "Power",
+    "Room"
+  ],
+  "standalone_and_cli": "both generated modules reproducible; isolated import and CLI roundtrip passed"
+}

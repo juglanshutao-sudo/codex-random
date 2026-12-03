@@ -1,0 +1,10 @@
+scenario,detections_bin,reps,v1_covered,v1_zero_width,rank_covered,rank_two_sided,rank_mean_width
+single_low_uniform,all,2000,0,2000,2000,0,10.0
+single_low_atom,all,2000,203,203,2000,0,10.0
+rare_low_random,all,10000,4209,3671,10000,0,2.0
+rare_low_random,1,3671,0,3671,3671,0,2.0
+rare_low_random,0,3674,3674,0,3674,0,2.0
+rare_low_random,3,611,155,0,611,0,2.0
+rare_low_random,2,1876,316,0,1876,0,2.0
+rare_low_random,4,130,44,0,130,0,2.0
+rare_low_random,5,38,20,0,38,0,2.0

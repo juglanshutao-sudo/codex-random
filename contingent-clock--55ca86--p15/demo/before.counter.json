@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "semantics": "integer-closed/observe-then-act/v1",
+  "network_sha256": "60caf850c3b2e74e234591ace1942a55f4006823c6fd60cb4210ddc4d46523b8",
+  "schedule_checks_required": 40,
+  "schedule_budget": 100000,
+  "game_budget": 60000,
+  "scenarios": [
+    {
+      "durations": {
+        "Ready": 2
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 1,
+        "Ready": 2
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 3
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 2,
+        "Ready": 3
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 4
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 3,
+        "Ready": 4
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 5
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 4,
+        "Ready": 5
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    },
+    {
+      "durations": {
+        "Ready": 6
+      },
+      "feasible_schedules": 1,
+      "witness": {
+        "Z": 0,
+        "Curtain": 5,
+        "Ready": 6
+      },
+      "violation_counts_over_all_schedules": {
+        "cue": 7
+      }
+    }
+  ],
+  "scenario_count": 5,
+  "every_scenario_feasible": true,
+  "status": "UNCONTROLLABLE",
+  "counterstrategy": {
+    "tick": 0,
+    "observe": [],
+    "possible_worlds": 5,
+    "every_action_loses": [
+      {
+        "action": [],
+        "then": {
+          "tick": 1,
+          "observe": [],
+          "possible_worlds": 5,
+          "every_action_loses": [
+            {
+              "action": [],
+              "no_completion_in": {
+                "Ready": 2
+              },
+              "feasible_actions_in_that_world": [
+                [
+                  "Curtain"
+                ]
+              ]
+            },
+            {
+              "action": [
+                "Curtain"
+              ],
+              "no_completion_in": {
+                "Ready": 3
+              },
+              "feasible_actions_in_that_world": [
+                []
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "action": [
+          "Curtain"
+        ],
+        "no_completion_in": {
+          "Ready": 2
+        },
+        "feasible_actions_in_that_world": [
+          []
+        ]
+      }
+    ]
+  },
+  "game_work_units": 6
+}

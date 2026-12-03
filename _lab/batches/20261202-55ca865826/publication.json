@@ -1,0 +1,698 @@
+{
+  "batch_id": "20261202-55ca865826",
+  "policy": "公共目录元数据取自独立终验。涉及 project.json 的 V3 校验行随发行字节更新，其他校验行保留原文。",
+  "frozen_verification": "每项 reviewed_source 指向完整冻结项目。用 git archive <reviewed_commit> <path> 在新目录解包，进入项目目录后运行 sha256sum -c <v3_manifest.path>。",
+  "offline_reconstruction": "在解压副本中以 UTF-8 原样写回 project_json.frozen_utf8；按 v3_manifest.project_json_rows 的一基行号将前 64 字节由 after_sha256 换回 before_sha256。分别复核整个文件的 before_sha256；其余文件与冻结树一致。",
+  "release_sha256": "06bfa516155487fd7560f7ca54c3e3bc99c0b7b0244c5f394f95743f6db4ca49",
+  "snapshots_sha256": "d0c3ae66a2b0b643e61a6f2de2acaba7ee9bfed200457b662019de22dfd71236",
+  "projects": {
+    "P01": {
+      "path": "limit-stair--55ca86--p01",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "46d3e47e53327ffd7ebd5cf64e9addbfefc2f13c",
+          "tree": "945f73fa42ca2ed6a4d99ed86044811725bada52"
+        },
+        "V2": {
+          "commit": "58d67564beb8d35809c079b42d614da54289ab1e",
+          "tree": "d8b473caa57ecd499a43ab38e9aa2550714b815f"
+        },
+        "V3": {
+          "commit": "d3f73ec48c3e4ab94d9bc4e4c6a0130188aff897",
+          "tree": "3e2c74770a31b2e2a5fc81c3149676e63da9a1cb"
+        }
+      },
+      "reviewed_commit": "d3f73ec48c3e4ab94d9bc4e4c6a0130188aff897",
+      "reviewed_project_tree": "3e2c74770a31b2e2a5fc81c3149676e63da9a1cb",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/d3f73ec48c3e4ab94d9bc4e4c6a0130188aff897/limit-stair--55ca86--p01",
+      "final_reviews": {
+        "literature": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P01/literature-final.md",
+          "sha256": "58db652e2eea36e3070fd8220980cb3fe1380611dba8984afcf0fa253b6edb32"
+        },
+        "methods": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P01/methods-final.md",
+          "sha256": "f44f4a6a5897fc7b94c81bf49798919aaf068411ed182b55df83fc1253105347"
+        },
+        "reproduction": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P01/reproduction-final.md",
+          "sha256": "eb49e9a54c5fec1680dc496d3446511dc092c8fbd90cdfeb548a08ec2e9c36f1"
+        }
+      },
+      "project_json": {
+        "before_sha256": "2ada924750163a3bce09af5007863344b9b769e98f8ece3130acee5e950bfbd8",
+        "after_sha256": "9761e1e736062f89ae08ba1eeb63365d851d264a9c4b1b0ec1b64d5c48033de5",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P01\",\n  \"slot\": \"P01\",\n  \"owner\": \"/root/p01\",\n  \"title\": \"检出线之下\",\n  \"category\": \"F\",\n  \"purpose\": \"环境数据分析员\",\n  \"main_user_action\": \"改动多个报告限与浓度分布，复现实验并核对不可识别分位\",\n  \"core_mechanism\": \"对多阈值左删失观测反向构造乘积极限阶梯，与限值替代和已知真值配对比较\",\n  \"inputs_outputs\": \"浓度及检测限、情景与种子→分位数、不可识别率、误差表\",\n  \"distinct_from_related_projects\": [\n    \"stockout-lens研究库存右删失，本题研究环境报告限的下尾质量及替代偏差\"\n  ],\n  \"project_path\": \"limit-stair--55ca86--p01\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"9542c6e3e8c04796a7a263499492f150\",\n  \"claim_event_id\": \"55ca865826-intake-P01\",\n  \"claim_sequence\": 1320,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3_author_verified_pending_independent_retest\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"对冻结V3进行独立复验\",\n  \"version\": \"V3\",\n  \"run\": \"python3 src/analyze.py demo/atrazine-june.csv --out /tmp/limit-stair-june\",\n  \"demo\": \"demo/v3/paired_sample/report.json\",\n  \"review\": \"V1三份独立初验均指出风险集耗尽；V2/V3作者已复跑，独立复验待完成\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/V3.sha256",
+        "before_sha256": "13c9ce714aed65f226d43947f789016159f5d134e53bef326b90149181c8a3d4",
+        "after_sha256": "5eb8db048a3ce4d3bc23dc0486ee13af74dcac4f3d410d65350d716db02583b4",
+        "project_json_rows": [
+          {
+            "line": 69,
+            "before_sha256": "2ada924750163a3bce09af5007863344b9b769e98f8ece3130acee5e950bfbd8",
+            "after_sha256": "9761e1e736062f89ae08ba1eeb63365d851d264a9c4b1b0ec1b64d5c48033de5"
+          }
+        ]
+      }
+    },
+    "P02": {
+      "path": "consensus-offset--55ca86--p02",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "56df87bbfc6ffc0a3efe4a241b2b921fcd1e2e7f",
+          "tree": "bc2f8acc1c5fe49b6ba08994f7b6ec7d1153a44f"
+        },
+        "V2": {
+          "commit": "dbaeb52947a8fe370d294aa75f983454e510ec22",
+          "tree": "17f9bab07e7ff73646c370158fa9a9f7c6f6dbe0"
+        },
+        "V3": {
+          "commit": "0e45a1b62a48eaf8bc943ada9202ca82abf40308",
+          "tree": "21154aa18357116d841a20649974aa0e090fad40"
+        }
+      },
+      "reviewed_commit": "0e45a1b62a48eaf8bc943ada9202ca82abf40308",
+      "reviewed_project_tree": "21154aa18357116d841a20649974aa0e090fad40",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/0e45a1b62a48eaf8bc943ada9202ca82abf40308/consensus-offset--55ca86--p02",
+      "final_reviews": {
+        "literature": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P02/literature-final.md",
+          "sha256": "4225f033bf53e38892a7a8a69c589e176b44535ec926e2c6b517e4eef0bf959b"
+        },
+        "methods": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P02/methods-final.md",
+          "sha256": "7eb99f44785d28e2f979353c139af49ac1ac9cb15922b0c3241f96f0b67a3c09"
+        },
+        "reproduction": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P02/reproduction-final.md",
+          "sha256": "a3079fcf09cdfed50cfa312f9de363ba36bc702a2f46eb45b6fcbe71967e7382"
+        }
+      },
+      "project_json": {
+        "before_sha256": "260a773ac9d32e766238f68ad7be641f5508c35db6e9208f6bbf10e02a17d9b1",
+        "after_sha256": "a624ec62cc97925b8a9e54685e32102b32f508704d608980dfc592b6a829db59",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P02\",\n  \"slot\": \"P02\",\n  \"owner\": \"/root/p02\",\n  \"title\": \"谁参与了共识值\",\n  \"category\": \"F\",\n  \"purpose\": \"实验室间比对研究者\",\n  \"main_user_action\": \"改变参与实验室数量及共有偏差，复现评分遮蔽与误警\",\n  \"core_mechanism\": \"在固定外部考核尺度上，配对比较含自身共识与逐室留一均值/稳健中心，并用解析比例和模拟检验\",\n  \"inputs_outputs\": \"实验室读数、偏差组与种子→自含与留一分数、误警、漏警和共同漂移反例\",\n  \"distinct_from_related_projects\": [\n    \"与一般异常检测、先导分层抽样不同，专测被评值自身进入赋值基准引起的统计依赖\"\n  ],\n  \"project_path\": \"consensus-offset--55ca86--p02\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"7cdd3b27106e47d3a2566da060cf5494\",\n  \"claim_event_id\": \"55ca865826-intake-P02\",\n  \"claim_sequence\": 1321,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3-ready\",\n  \"last_material_progress_at\": \"2026-12-03\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"独立复验\",\n  \"run\": \"python3 consensus.py demo/five_labs.csv --scale 1 --reference 10\",\n  \"demo\": \"demo/heldout.png\",\n  \"review\": \"three independent V1 reviews addressed; V3 awaits independent revalidation\",\n  \"version\": \"V3\",\n  \"evidence\": \"evidence/v3/run.txt\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/fingerprint.sha256",
+        "before_sha256": "5beaa62e47469a88489706cf16e5110d2571433e2c5ef2c51046852ebff2a5d8",
+        "after_sha256": "5beaa62e47469a88489706cf16e5110d2571433e2c5ef2c51046852ebff2a5d8",
+        "project_json_rows": []
+      }
+    },
+    "P03": {
+      "path": "wilks-bench--55ca86--p03",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "0c9101cd3f3c4fce96ac5cd295466c696b4fa7f1",
+          "tree": "15f3909260f695776be5a08dfb9579ba902eac77"
+        },
+        "V2": {
+          "commit": "a6923b22ed22fca874ba3f8d248c624f88bd9a46",
+          "tree": "1d629bd295327ec886822391e31e7c8ef9be8fb1"
+        },
+        "V3": {
+          "commit": "14faafd61a93ba2150bf0ee3743f139ad8f0fb1f",
+          "tree": "9f84d34a32936c82b6677b84da1e67f74317a9ba"
+        }
+      },
+      "reviewed_commit": "14faafd61a93ba2150bf0ee3743f139ad8f0fb1f",
+      "reviewed_project_tree": "9f84d34a32936c82b6677b84da1e67f74317a9ba",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/14faafd61a93ba2150bf0ee3743f139ad8f0fb1f/wilks-bench--55ca86--p03",
+      "final_reviews": {
+        "literature": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P03/literature-final.md",
+          "sha256": "b214bb4e9d2576aa48fc5b9f5224a413a6192e5946fd4b604af4e76bf100c2e5"
+        },
+        "methods": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P03/methods-final.md",
+          "sha256": "e0ddff2235838cfd11225d845b3a29fdf046fbf537092b7d2eba6fc8be359ef5"
+        },
+        "reproduction": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P03/reproduction-final.md",
+          "sha256": "d85aac0363612f856bfe585d60a34a1859f5a624575d1a7fc922058ca596584b"
+        }
+      },
+      "project_json": {
+        "before_sha256": "d17f584d64a70e101eac75a09d122b37f98a834a652dc6be8722d227805545a1",
+        "after_sha256": "80748442ddfb75079681140844a9f91e98dfe1b2644018f6c0ebb4c021eb4ada",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P03\",\n  \"slot\": \"P03\",\n  \"owner\": \"/root/p03\",\n  \"title\": \"容许限能涵盖多少\",\n  \"category\": \"F\",\n  \"purpose\": \"质量统计研究者\",\n  \"main_user_action\": \"指定总体覆盖率和置信水平，重复独立、取整和批内相关的样本试验\",\n  \"core_mechanism\": \"按次序统计量二项尾选择单侧Wilks容许上限，与已知总体真分位和按独立批次校准做配对检验\",\n  \"inputs_outputs\": \"总体模型、批数与重复数→有限样本设计、覆盖置信实验及失败见证\",\n  \"distinct_from_related_projects\": [\n    \"区别于均值置信区间和先导分层抽样，输出随机容许限达到预设总体覆盖率的概率\"\n  ],\n  \"project_path\": \"wilks-bench--55ca86--p03\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"95d4cf29ef504579aae1151c000ea047\",\n  \"claim_event_id\": \"55ca865826-intake-P03\",\n  \"claim_sequence\": 1322,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3_ready_for_recheck\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"独立复验 V2/V3 及发布\",\n  \"run\": \"python3 wilks.py plan --batches 60\",\n  \"demo\": \"demo/v3/selection-calibration.png\",\n  \"review\": \"V1 三岗位初验已收取，V2 修复与 V3 深化已经作者复验，等待独立复验\",\n  \"version\": \"V3\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "versions/v3.sha256",
+        "before_sha256": "c9abd7dc6ce6de8da90918d6277f9e6fcad9770376b0aaf8d97d1a6990e90cba",
+        "after_sha256": "2f13ea7243cb4beded6a1babf00aaeaaa0b069ea5a002473693b4197ed07e5d3",
+        "project_json_rows": [
+          {
+            "line": 8,
+            "before_sha256": "d17f584d64a70e101eac75a09d122b37f98a834a652dc6be8722d227805545a1",
+            "after_sha256": "80748442ddfb75079681140844a9f91e98dfe1b2644018f6c0ebb4c021eb4ada"
+          }
+        ]
+      }
+    },
+    "P04": {
+      "path": "wedge-calendar--55ca86--p04",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "b493d91f8f82beacd459f7b87f018068587e6224",
+          "tree": "7d0442d0c7d192949e2272b43f2fb5551778a452"
+        },
+        "V2": {
+          "commit": "0a15f5807215929b2e53674f09a8def7b7b4a378",
+          "tree": "16f7fc747b7a42cca27ff9a7e5d404a29152dd54"
+        },
+        "V3": {
+          "commit": "8958bf95b104d84f6d58f5155a653c4cd8739f95",
+          "tree": "68c74bec0efb0556850e0c7725c9c7dac93f9102"
+        }
+      },
+      "reviewed_commit": "8958bf95b104d84f6d58f5155a653c4cd8739f95",
+      "reviewed_project_tree": "68c74bec0efb0556850e0c7725c9c7dac93f9102",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/8958bf95b104d84f6d58f5155a653c4cd8739f95/wedge-calendar--55ca86--p04",
+      "final_reviews": {
+        "literature": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P04/literature-final.md",
+          "sha256": "1e511e810c6d0c1532f536207a403e90216524b29f318df925c437402abc4fa2"
+        },
+        "methods": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P04/methods-final.md",
+          "sha256": "cfb72db349ad7e76af147a12ba3011deca1b889fb6c43363fddbc4f37dfe4523"
+        },
+        "reproduction": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P04/reproduction-final.md",
+          "sha256": "c9817d4647e8853f95004571a50cc1431a02a7f4036be63e2e0bcdc9934969b6"
+        }
+      },
+      "project_json": {
+        "before_sha256": "d2fa6ab337fa869c592f03568084853517b075ad3d600933f2b226feeeff500a",
+        "after_sha256": "0a7b1dbf6d1f2792936ea4fde670b1d5542a82e5297908db727b7d59dc0875ab",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P04\",\n  \"slot\": \"P04\",\n  \"owner\": \"/root/p04\",\n  \"title\": \"轮换日历\",\n  \"category\": \"F\",\n  \"purpose\": \"试验设计研究者\",\n  \"main_user_action\": \"安排分期切换并删除观测，检验干预能否与期间效应区分\",\n  \"core_mechanism\": \"阶梯楔形集群时序矩阵投影、残差信息与秩诊断，比较平衡与集中切换\",\n  \"inputs_outputs\": \"集群切换表、缺失与相关性→可识别诊断和效率、原始实验数据\",\n  \"distinct_from_related_projects\": [\n    \"异于通用调度，输出处理效应与期间混杂的量化结论\"\n  ],\n  \"project_path\": \"wedge-calendar--55ca86--p04\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"6e7aa797500a4b8a8f7253a78d6f5643\",\n  \"claim_event_id\": \"55ca865826-intake-P04\",\n  \"claim_sequence\": 1323,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3 frozen for independent retest\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"独立复验与批次交付\",\n  \"run\": \"python3 wedge.py inspect demo/service.json\",\n  \"demo\": \"sh reproduce.sh /tmp/wedge-study\",\n  \"review\": \"three V1 reviews addressed in V2; V3 expanded stress tests, independent retest pending\",\n  \"version\": \"V3\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/SHA256SUMS",
+        "before_sha256": "017e46f8c36f09fe959769944f8d55ab4fbeb450824ffc4bacf90a142e0e9b4c",
+        "after_sha256": "017e46f8c36f09fe959769944f8d55ab4fbeb450824ffc4bacf90a142e0e9b4c",
+        "project_json_rows": []
+      }
+    },
+    "P05": {
+      "path": "seamseed--55ca86--p05",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "48909a1decf4d1664edeee9b382e41688d61d59a",
+          "tree": "b13447b8da00d9694072c84cb95595241bca6498"
+        },
+        "V2": {
+          "commit": "603a7ddea450614e1ea3dd3f9004bc2751713275",
+          "tree": "715908a7ab1371aad4f655bcf664a529ed9c5621"
+        },
+        "V3": {
+          "commit": "a4f4d7b7491843bec53a8b609e6231e1d3fbe93a",
+          "tree": "1996cd7276824f57155ac461b439619fdf05c945"
+        }
+      },
+      "reviewed_commit": "a4f4d7b7491843bec53a8b609e6231e1d3fbe93a",
+      "reviewed_project_tree": "1996cd7276824f57155ac461b439619fdf05c945",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/a4f4d7b7491843bec53a8b609e6231e1d3fbe93a/seamseed--55ca86--p05",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P05/product-final.md",
+          "sha256": "110ddb0473fd09128ca2bc84f83a3dba0ba9a8900751c6f903dadbfde049e076"
+        }
+      },
+      "project_json": {
+        "before_sha256": "4e436b9bd37a5b98f1641c48cfe0e5ee562ba761b0ed288b9df8cee787b8769e",
+        "after_sha256": "ae82b17f779da35baf998e4b2740fd9c18b5af0306b7679b2dee43df08b3932a",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P05\",\n  \"slot\": \"P05\",\n  \"owner\": \"/root/p05\",\n  \"title\": \"台站接缝\",\n  \"category\": \"C\",\n  \"purpose\": \"地震台站资料管理员\",\n  \"main_user_action\": \"读实际miniSEED3波形记录，按源追查数据覆盖异常\",\n  \"core_mechanism\": \"从记录头、CRC和采样时基重建各通道时间区间，区分缺口重叠与速率变化\",\n  \"inputs_outputs\": \"miniSEED3记录→逐记录索引和区间异常凭据\",\n  \"distinct_from_related_projects\": [\n    \"区别于波形渲染与文件头清点，以时间连续性定位异常\"\n  ],\n  \"project_path\": \"seamseed--55ca86--p05\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"9b6c380f7d7443e4b29c833d80112416\",\n  \"claim_event_id\": \"55ca865826-intake-P05\",\n  \"claim_sequence\": 1324,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3_frozen_pending_external_retest\",\n  \"last_material_progress_at\": \"2026-12-03T10:38:26.406047+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"Frozen for external retest\",\n  \"run\": \"python3 seamseed.py data/ge-wlf.ms3\",\n  \"demo\": \"python3 demo/day_handoff.py /tmp/seamseed-handoff && sh demo/replay.sh\",\n  \"review\": {\n    \"v1\": \"Independent product review requested changes\",\n    \"v2\": \"Author regression complete, external retest pending\",\n    \"v3\": \"Author verified daily handoff, external retest pending\"\n  },\n  \"version\": \"V3\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/fingerprint.sha256",
+        "before_sha256": "00677909331deeb87dfffb19470107ae86495c3cc4ccec1caf6525338b74608c",
+        "after_sha256": "00677909331deeb87dfffb19470107ae86495c3cc4ccec1caf6525338b74608c",
+        "project_json_rows": []
+      }
+    },
+    "P06": {
+      "path": "gage-qualifier--55ca86--p06",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "dc7f2b3c4fb5931606cb56427c28a0c561d98a45",
+          "tree": "c156ca211224fb5e09d55ab1f167d7f1e5ba8d02"
+        },
+        "V2": {
+          "commit": "0d45fed3592596dc16f350e2be91f03f3d45c013",
+          "tree": "1bbd51029e36213199f9f41558e5f5d5c4bfeac8"
+        },
+        "V3": {
+          "commit": "045fb192bc4e219934c97d6018d4c886a4eb84e2",
+          "tree": "133cc356d9293c2b1c5cdbb0f137f2644f1e0bff"
+        }
+      },
+      "reviewed_commit": "045fb192bc4e219934c97d6018d4c886a4eb84e2",
+      "reviewed_project_tree": "133cc356d9293c2b1c5cdbb0f137f2644f1e0bff",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/045fb192bc4e219934c97d6018d4c886a4eb84e2/gage-qualifier--55ca86--p06",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P06/product-final.md",
+          "sha256": "92da3ac3924f6d2c9b8b66715664300b28213db94a868f35c1faf6d0d02968b1"
+        }
+      },
+      "project_json": {
+        "before_sha256": "bdbea64b84e95bcff98207defaaa16581daacb02752c7e3754e0e97d95458795",
+        "after_sha256": "e374add13d8f5ab8ad417825d053ddf1b9cca835c70abb4ad682f361b33f4f5e",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P06\",\n  \"slot\": \"P06\",\n  \"owner\": \"/root/p06\",\n  \"title\": \"测站资格簿\",\n  \"category\": \"C\",\n  \"purpose\": \"水文时序分析员\",\n  \"main_user_action\": \"读USGS连续值导出，审计日期边界、修订资格和缺测\",\n  \"core_mechanism\": \"对齐两次USGS连续观测快照的UTC瞬间，区分值修订、资格变更和真实缺测，以来源证据重算夏令时当地日覆盖\",\n  \"inputs_outputs\": \"USGS真实导出→可追溯观测与资格摘要\",\n  \"distinct_from_related_projects\": [\n    \"同批外Gage Columns重塑单份RDB列，本项比较两份连续时序快照的修订轨迹与23/25小时当地日覆盖；无需RDB列解析\"\n  ],\n  \"project_path\": \"gage-qualifier--55ca86--p06\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"82981ba95b8d49efb468209ae5777a99\",\n  \"claim_event_id\": \"55ca865826-intake-P06\",\n  \"claim_sequence\": 1325,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3 author verification passed; awaiting independent recheck\",\n  \"last_material_progress_at\": \"2026-12-03T10:43:00Z\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"V3 已冻结，待批次负责人安排独立复验\",\n  \"run\": \"python3 gage.py --help\",\n  \"demo\": \"python3 tools/verify_v3.py /tmp/gage-v3\",\n  \"review\": \"V1 independent product review reproduced; author V2 and V3 regressions recorded; independent recheck pending\",\n  \"version\": \"3.0.0\",\n  \"verification\": \"python3 tools/verify.py && python3 tools/check_scope.py && python3 tools/verify_v3.py\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/SHA256SUMS",
+        "before_sha256": "32d1b0148d070bc031dcd16c702a2b9ed690696324e90445e6929ca720a80665",
+        "after_sha256": "3bc4e30f89d46bcf0e9462920494e3e2d185f838d8e6946982338508fc0f7a4f",
+        "project_json_rows": [
+          {
+            "line": 55,
+            "before_sha256": "bdbea64b84e95bcff98207defaaa16581daacb02752c7e3754e0e97d95458795",
+            "after_sha256": "e374add13d8f5ab8ad417825d053ddf1b9cca835c70abb4ad682f361b33f4f5e"
+          }
+        ]
+      }
+    },
+    "P07": {
+      "path": "shoal-pair--55ca86--p07",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "1be16f40fd85721c732a137d49dc97fa97d8ba72",
+          "tree": "c1fff0dd1555a6f35abf7ecdeb2d43ac22aa6770"
+        },
+        "V2": {
+          "commit": "8b81341e4682127434c4c096cd1db5fb59bddaa2",
+          "tree": "04180de87083d4cc17cd03009662a5373842603e"
+        },
+        "V3": {
+          "commit": "1b2865b0aa66145646aec5e1095154774a710174",
+          "tree": "fc27e2cb521794fe329286615819f7ca88823024"
+        }
+      },
+      "reviewed_commit": "1b2865b0aa66145646aec5e1095154774a710174",
+      "reviewed_project_tree": "fc27e2cb521794fe329286615819f7ca88823024",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/1b2865b0aa66145646aec5e1095154774a710174/shoal-pair--55ca86--p07",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P07/product-final.md",
+          "sha256": "d78f3a2e3e0e5427e2a1e6edbbb3ad5c6016ff07710db5ed7cc64ccde08248bc"
+        }
+      },
+      "project_json": {
+        "before_sha256": "ded314fdae5cdbf6ada680635bb3c7b533828074abd9d6258cf43b7c6087fdab",
+        "after_sha256": "d99fc4931680e4b2c8f5747ecfc9c1a201ec73c79b3ef8776ba2c546601933a1",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P07\",\n  \"slot\": \"P07\",\n  \"owner\": \"/root/p07\",\n  \"title\": \"浅滩双栅\",\n  \"category\": \"C\",\n  \"purpose\": \"测深栅格发布人员\",\n  \"main_user_action\": \"检查BAG文件并定位有效水深与误差层不对应的区域\",\n  \"core_mechanism\": \"配对读取BAG高程与不确定度及填充值，按连通片输出缺值与异常证据\",\n  \"inputs_outputs\": \"OGC BAG文件→原始行列、覆盖计数及区域报告\",\n  \"distinct_from_related_projects\": [\n    \"区别于通用影像元数据清点，面向航测配对像元及区域证据\"\n  ],\n  \"project_path\": \"shoal-pair--55ca86--p07\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"5f2dc8d7a78b46168de05dc3b802d3d1\",\n  \"claim_event_id\": \"55ca865826-intake-P07\",\n  \"claim_sequence\": 1326,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3-frozen-awaiting-independent-recheck\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"等待独立复验及批次主写者发布\",\n  \"run\": \"python shoal.py samples/D00158_MB_VR_MLLW_7of11.bag --out run-vr --threshold 25\",\n  \"demo\": \"demo/v3/fixed-regions/; demo/v3/fixed-runs/; demo/v3/close-threshold/; demo/vr/; demo/one-gap/\",\n  \"review\": \"V1 independent review recorded; V2/V3 regressions replayed by author; awaiting independent recheck.\",\n  \"version\": \"V3\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3-code.sha256",
+        "before_sha256": "82f54188b849e2ab7689a0a772d71e758564064eda560d6e7990b742fd76a7bd",
+        "after_sha256": "82f54188b849e2ab7689a0a772d71e758564064eda560d6e7990b742fd76a7bd",
+        "project_json_rows": []
+      }
+    },
+    "P08": {
+      "path": "press-witness--55ca86--p08",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "45890227e8fbd89cf6d5b58901aeea274652ec3b",
+          "tree": "b1c62fcaf64ca827cd000cb556bb7a84c2cad38f"
+        },
+        "V2": {
+          "commit": "2210424ef098855a3f675850ab68a664a63fde9a",
+          "tree": "aaf7d4bf4deaf3e786e8bc4c1e64460581d9f970"
+        },
+        "V3": {
+          "commit": "e6dd28b8ba8b6131a5c2b1e07cd8d1cde20f5068",
+          "tree": "81ab474e53d675e9078f86640e9b1ce813219a63"
+        }
+      },
+      "reviewed_commit": "e6dd28b8ba8b6131a5c2b1e07cd8d1cde20f5068",
+      "reviewed_project_tree": "81ab474e53d675e9078f86640e9b1ce813219a63",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/e6dd28b8ba8b6131a5c2b1e07cd8d1cde20f5068/press-witness--55ca86--p08",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P08/product-final.md",
+          "sha256": "19df7e1b104bad2d97b76420e5e081787e3311d6a38e4490171373f963d36350"
+        }
+      },
+      "project_json": {
+        "before_sha256": "d2f6b2bd68b473b7ab932bfcf3dba9f69f83565d20cc4029f9a2c156004c13fa",
+        "after_sha256": "4fdaf997812d6ec815160a4d6e9b9532192a59f144051795c8ee7ed7ad2b11f1",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P08\",\n  \"slot\": \"P08\",\n  \"owner\": \"/root/p08\",\n  \"title\": \"交印凭单\",\n  \"category\": \"C\",\n  \"purpose\": \"印前文件经办人\",\n  \"main_user_action\": \"使用真实印刷PDF检查选定的交印条件并定位页与对象\",\n  \"core_mechanism\": \"依据明确的PDF/X子集查出页框、输出意图、字体嵌入与色版风险，报告未知项\",\n  \"inputs_outputs\": \"PDF文件→逐页对象证据、检查状态与交接清单\",\n  \"distinct_from_related_projects\": [\n    \"不同于字体覆盖/排版校样，检查已输出PDF的印刷交接属性\"\n  ],\n  \"project_path\": \"press-witness--55ca86--p08\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"1ec214c187394dee91d9d808604921de\",\n  \"claim_event_id\": \"55ca865826-intake-P08\",\n  \"claim_sequence\": 1327,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3_ready_for_review\",\n  \"last_material_progress_at\": \"2026-12-03T10:43:14.102953+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"主写者冻结与独立评审\",\n  \"version\": \"V3\",\n  \"review\": \"V1 independent review issues repaired in V2; V3 independent recheck pending\",\n  \"run\": \"python3 witness.py samples/control/two-inks.pdf samples/control/job.json --out receipt\",\n  \"demo\": \"demo/v3/image-pattern/handoff.txt\",\n  \"verify\": \"python3 tools/verify.py && python3 tools/verify_names.py && python3 tools/verify_paint.py\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/SHA256SUMS",
+        "before_sha256": "b16d3481229ca583b33dd3ab3a3bf1e2f4a2bb415d895889b62caf67dad206fd",
+        "after_sha256": "b16d3481229ca583b33dd3ab3a3bf1e2f4a2bb415d895889b62caf67dad206fd",
+        "project_json_rows": []
+      }
+    },
+    "P09": {
+      "path": "foldback-cloth--55ca86--p09",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "5ca2143d40b77ab0318d2a442846e7fd3f647452",
+          "tree": "531311e9b5318ef83eebeb6750f85e1c4f184b2d"
+        },
+        "V2": {
+          "commit": "ce67b77c2c81be39798efa3185b0cd9bb329c823",
+          "tree": "8bae531739a7c36ad037fe0aff099f7646d3dd29"
+        },
+        "V3": {
+          "commit": "eda311a38a3c7b617acf9e70fa5b4d6601f7546a",
+          "tree": "e212151648575f07bf307de1ebe9eb4db5a070f2"
+        }
+      },
+      "reviewed_commit": "eda311a38a3c7b617acf9e70fa5b4d6601f7546a",
+      "reviewed_project_tree": "e212151648575f07bf307de1ebe9eb4db5a070f2",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/eda311a38a3c7b617acf9e70fa5b4d6601f7546a/foldback-cloth--55ca86--p09",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P09/product-final.md",
+          "sha256": "89d6f2df83c22ab3b26aeece278081eb142411a2b0a2158b028039527eb7bc5f"
+        }
+      },
+      "project_json": {
+        "before_sha256": "525d4599d8d31a9b93634aefd5429a6914908940434a517941ad3b65b2f14bb6",
+        "after_sha256": "9ee5cf22a094da281730297d2a2a1f94eb95972780b306d5f137919b6f2c5ca3",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P09\",\n  \"slot\": \"P09\",\n  \"owner\": \"/root/p09\",\n  \"title\": \"双面家书\",\n  \"category\": \"D\",\n  \"purpose\": \"双层织物设计者\",\n  \"main_user_action\": \"把双面图案映射为换层织物并查看翻面和织造顺序\",\n  \"core_mechanism\": \"以两套经纬与换层约束求逐综提花和镜读反面，以交织回算检验织稿\",\n  \"inputs_outputs\": \"图案、纱色和重复单元→双面图、提综表与织稿\",\n  \"distinct_from_related_projects\": [\n    \"inverse-weave-lab反推单层，本项约束双层互补且可交叉换层\"\n  ],\n  \"project_path\": \"foldback-cloth--55ca86--p09\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"f4c4d18523ce4810aa54726e8ad4ed82\",\n  \"claim_event_id\": \"55ca865826-intake-P09\",\n  \"claim_sequence\": 1328,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3_candidate\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"独立复验。尚无实物试织或实机触屏验证。\",\n  \"run\": \"python3 -m http.server 8049 --bind 127.0.0.1\",\n  \"demo\": \"demo/v3/weaving-workbook.pdf\",\n  \"entry\": \"index.html\",\n  \"review\": \"V1 独立视觉与产品评审已完成；V3 作者复验完成，待独立复验\",\n  \"version\": \"3.0.0\",\n  \"evidence\": [\n    \"evidence/v0.json\",\n    \"evidence/model-check.json\",\n    \"evidence/browser.json\",\n    \"evidence/desktop.png\",\n    \"evidence/mobile.png\",\n    \"evidence/print-contact.png\",\n    \"evidence/v2/after/title-measures.json\",\n    \"evidence/v3/browser.json\",\n    \"evidence/v3/mobile-detail.png\",\n    \"evidence/v3/desktop-inspect.png\",\n    \"evidence/v3/print-contact.png\"\n  ]\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3.sha256",
+        "before_sha256": "6c5d2d1d5016ef3d6b8e5b81657a12b14e8e7295a689cffcb15e1f7c802e33b4",
+        "after_sha256": "6c5d2d1d5016ef3d6b8e5b81657a12b14e8e7295a689cffcb15e1f7c802e33b4",
+        "project_json_rows": []
+      }
+    },
+    "P10": {
+      "path": "packet-witness--55ca86--p10",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "94e5b65c6336e46c581006dffd5e340148707a13",
+          "tree": "8329676a1734f2ffda76bbec3a3993e9f7edcbf2"
+        },
+        "V2": {
+          "commit": "13de90f6f283710a739c93b7e2d6ed2eeb9d5658",
+          "tree": "7d87e04c695252ea33a36ea1593d4a4ff4ac379d"
+        },
+        "V3": {
+          "commit": "3c367113f9ece4aee7a1906ef415887fce2ab450",
+          "tree": "b9dffee3c95940257d49d843d6e163868755ac11"
+        }
+      },
+      "reviewed_commit": "3c367113f9ece4aee7a1906ef415887fce2ab450",
+      "reviewed_project_tree": "b9dffee3c95940257d49d843d6e163868755ac11",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/3c367113f9ece4aee7a1906ef415887fce2ab450/packet-witness--55ca86--p10",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P10/product-final.md",
+          "sha256": "e60eeabdd94f3806da8409882d4e38ab1702b2d68c3b41fca158caf6073c40eb"
+        }
+      },
+      "project_json": {
+        "before_sha256": "ac270253188079cb8a707f5aeace0b169d937ccedc25cf17a8c715df49306422",
+        "after_sha256": "d894db1e42ea9ee2b511170f6c4487e8d74b61f6fe2ff557600af82c3aa8ed28",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P10\",\n  \"slot\": \"P10\",\n  \"owner\": \"/root/p10\",\n  \"title\": \"折信侦探台\",\n  \"category\": \"B\",\n  \"purpose\": \"纸谜玩家\",\n  \"main_user_action\": \"依据折后可见的窗、戳与纸锁线索复原操作并验解\",\n  \"core_mechanism\": \"离散翻折跟踪纸片方向和层序，通过可见痕迹搜索等价折史\",\n  \"inputs_outputs\": \"有序折法、纸面线索→解证书、逐步打开及可印纸模\",\n  \"distinct_from_related_projects\": [\n    \"折纸展示之外，玩家需从外部痕迹推断折史\"\n  ],\n  \"project_path\": \"packet-witness--55ca86--p10\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"09d118aef93d4e0294691e0a01f74a1d\",\n  \"claim_event_id\": \"55ca865826-intake-P10\",\n  \"claim_sequence\": 1329,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3_ready_for_independent_recheck\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"独立复验并由主写者发布\",\n  \"version\": \"V3\",\n  \"run\": \"python3 -m http.server 8000 --bind 127.0.0.1\",\n  \"demo\": \"demo/V3/dossier.pdf\",\n  \"review\": \"V1 independently reviewed; V2/V3 owner regressions passed; external recheck pending\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/V3.sha256",
+        "before_sha256": "3d546742c3a4b7a36d9abfdccb5aa82183441c7172069fb4144a0903d89ea67a",
+        "after_sha256": "3d546742c3a4b7a36d9abfdccb5aa82183441c7172069fb4144a0903d89ea67a",
+        "project_json_rows": []
+      }
+    },
+    "P11": {
+      "path": "silent-change--55ca86--p11",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "80f12d3fc9b2e42a18ea454b8d1fb40475e4a8e5",
+          "tree": "cbda7daa691972b053deaae082322358d59f87d6"
+        },
+        "V2": {
+          "commit": "723012118d58ef4f16629e8a83166d0035749a1f",
+          "tree": "eca8e3db24ad4e15e256f1796e6bf113abd93fdc"
+        },
+        "V3": {
+          "commit": "f6bc61e9ef8a43c38ad450297701f717626522f5",
+          "tree": "d6efed272c347cd016fa1ecaa4d7c6e19282b543"
+        }
+      },
+      "reviewed_commit": "f6bc61e9ef8a43c38ad450297701f717626522f5",
+      "reviewed_project_tree": "d6efed272c347cd016fa1ecaa4d7c6e19282b543",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/f6bc61e9ef8a43c38ad450297701f717626522f5/silent-change--55ca86--p11",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P11/product-final.md",
+          "sha256": "5baf97c8819deac19e1991162117b63cd9db54285cf163d4f516de245d3ce152"
+        }
+      },
+      "project_json": {
+        "before_sha256": "f14db37eae9799ae9514f0278e816b79d88d0b06d47b15fef21c87ca4249f9a4",
+        "after_sha256": "d6c298b5b6752c0d02a51fcb09c293c52b6868295dd1cff5167077a6f90456ae",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P11\",\n  \"slot\": \"P11\",\n  \"owner\": \"/root/p11\",\n  \"title\": \"静场换景\",\n  \"category\": \"B\",\n  \"purpose\": \"舞台调度谜题玩家\",\n  \"main_user_action\": \"在幕间有限拍数调换双面布景并交出可验证的换景记录\",\n  \"core_mechanism\": \"用占位、翻面、通行冲突和同时操作限制求可行换场，产出重放与最短步证据\",\n  \"inputs_outputs\": \"场景目标与轨道状态→解谱、失败原因和可印关卡\",\n  \"distinct_from_related_projects\": [\n    \"区别于列车编组，双面布景翻转与演员/通行占位决定并行动作\"\n  ],\n  \"project_path\": \"silent-change--55ca86--p11\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"077b5c5ffb4e403f8028287026d89a96\",\n  \"claim_event_id\": \"55ca865826-intake-P11\",\n  \"claim_sequence\": 1330,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3 author verification; independent recheck pending\",\n  \"last_material_progress_at\": \"2026-12-03T10:50:51.656778+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"等待主写者发布冻结及独立终验\",\n  \"version\": \"V3\",\n  \"review\": \"V1 产品和视觉初审回执已修；V3 作者已复验，待外部终验\",\n  \"run\": \"打开 index.html 或 python3 -m http.server 8031 --bind 127.0.0.1\",\n  \"demo\": [\n    \"demo/lights-up.json\",\n    \"demo/lights-up-alternate.json\",\n    \"demo/lights-up-alternate-called.pdf\",\n    \"evidence/v3/strategy-desktop.png\",\n    \"evidence/v3/strategy-touch.png\"\n  ]\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/SHA256SUMS",
+        "before_sha256": "b36dbb0f7a1ecac6e6ce8526c60fc2b2b9a27a42848a3bd5458633def5afa60b",
+        "after_sha256": "a5b733384676dbd2db47c13cee589b362b896bfab9c56a58a5bb941a9ca3d360",
+        "project_json_rows": [
+          {
+            "line": 9,
+            "before_sha256": "f14db37eae9799ae9514f0278e816b79d88d0b06d47b15fef21c87ca4249f9a4",
+            "after_sha256": "d6c298b5b6752c0d02a51fcb09c293c52b6868295dd1cff5167077a6f90456ae"
+          }
+        ]
+      }
+    },
+    "P12": {
+      "path": "noon-transfer--55ca86--p12",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "2289f8f3b2889fd7aa374380362e3a298c909229",
+          "tree": "8885c263f5706cc03f174e630d4f44be08b5282d"
+        },
+        "V2": {
+          "commit": "beb46637bc7ada745d8fe39871b1af959d903f8d",
+          "tree": "b83a9b9558fc4f893b819176851a4404c430059a"
+        },
+        "V3": {
+          "commit": "3feee3972e46f5ca406cab64d2f11f36094daa96",
+          "tree": "6aeacfcc186fb34c135a59b98fab5882f7b0dda6"
+        }
+      },
+      "reviewed_commit": "3feee3972e46f5ca406cab64d2f11f36094daa96",
+      "reviewed_project_tree": "6aeacfcc186fb34c135a59b98fab5882f7b0dda6",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/3feee3972e46f5ca406cab64d2f11f36094daa96/noon-transfer--55ca86--p12",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P12/product-final.md",
+          "sha256": "a473f3c691fb88ad5c90b04043131a24614a6e67338da7981da1fe64b1f6087b"
+        }
+      },
+      "project_json": {
+        "before_sha256": "cddd7a82210b53aed9aece590007c2d0629427fa7ca3d5d761402253298440a9",
+        "after_sha256": "5b1a5f247888255183ea22b65ff351a85adb2214c688da6761e31cf6f3d4188e",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P12\",\n  \"slot\": \"P12\",\n  \"owner\": \"/root/p12\",\n  \"title\": \"正午还没到站\",\n  \"category\": \"B\",\n  \"purpose\": \"历史校时推理玩家\",\n  \"main_user_action\": \"用地方平太阳时、视太阳时及铁路钟线索还原可行时刻表\",\n  \"core_mechanism\": \"把经度偏移、均时差、民用日期与换乘不等式组合成可查验的时间证书\",\n  \"inputs_outputs\": \"站点、钟面线索、历日→时刻表、纸钟盘和解题回放\",\n  \"distinct_from_related_projects\": [\n    \"sunset-chaser计算追日，本项用多种钟制及日期约束解旅行谜题\"\n  ],\n  \"project_path\": \"noon-transfer--55ca86--p12\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"6af8d8e2998c46559cea3a9c72f40194\",\n  \"claim_event_id\": \"55ca865826-intake-P12\",\n  \"claim_sequence\": 1331,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3_ready_for_independent_recheck\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"等待独立终验；纸盘仅数字裁切与量测，实物装配未测\",\n  \"run\": \"python3 src/rail.py night N5 M23\",\n  \"demo\": \"demo/index.html\",\n  \"review\": \"V1 product and visual reviews addressed in V2; V3 author-tested and awaiting external verification\",\n  \"version\": \"V3\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/V3.sha256",
+        "before_sha256": "a5270b6389b489d7225779834155072b383d2b6b3881b2dca25e934a7be51368",
+        "after_sha256": "005d2747065708e6a3e860234ae5d1db89ff2155242acd846eb8a890608a20a0",
+        "project_json_rows": [
+          {
+            "line": 48,
+            "before_sha256": "cddd7a82210b53aed9aece590007c2d0629427fa7ca3d5d761402253298440a9",
+            "after_sha256": "5b1a5f247888255183ea22b65ff351a85adb2214c688da6761e31cf6f3d4188e"
+          }
+        ]
+      }
+    },
+    "P13": {
+      "path": "frame-duet--55ca86--p13",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "edb7def66a69c3c494aaa76c401423ae1ab47ce3",
+          "tree": "dc49055b13b49842e5b505c7828faa4b2454d9d9"
+        },
+        "V2": {
+          "commit": "318e8719b767906e4df3ba650898fee5d3fe9ae0",
+          "tree": "bbb4791f4d9f034ece8abe3a10959c358e369475"
+        },
+        "V3": {
+          "commit": "23cc970379122778bc1ab7fa1e594c5e3832a24e",
+          "tree": "a1bcf02c8ed77532cac7f2de64104afc88e19246"
+        }
+      },
+      "reviewed_commit": "23cc970379122778bc1ab7fa1e594c5e3832a24e",
+      "reviewed_project_tree": "a1bcf02c8ed77532cac7f2de64104afc88e19246",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/23cc970379122778bc1ab7fa1e594c5e3832a24e/frame-duet--55ca86--p13",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P13/product-final.md",
+          "sha256": "16de8112eab0d20463971dcd86729576a249491dbe4d10f622f6e732d9283c92"
+        }
+      },
+      "project_json": {
+        "before_sha256": "dbc170d4172c12930f872756f98afa01dba3b4eac5f6d85dcec2ac1202bc1c92",
+        "after_sha256": "838ceebbad26484eeccc7308fbfa460563730f89112a6060aef88be022c669af",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P13\",\n  \"slot\": \"P13\",\n  \"owner\": \"/root/p13\",\n  \"title\": \"双向帧谱\",\n  \"category\": \"G\",\n  \"purpose\": \"数据编解码器实现者\",\n  \"main_user_action\": \"用声明式小型协议描述生成对称读写，并重放分段数据\",\n  \"core_mechanism\": \"同一类型化字段序列控制增量解码与编码，对切分等价、长度依赖和不完整帧给出见证\",\n  \"inputs_outputs\": \"schema及帧流→解码事件、重编码和失败位置\",\n  \"distinct_from_related_projects\": [\n    \"transducer-desk针对词串机等价，本项针对有界二进制数据编解码与分块输入\"\n  ],\n  \"project_path\": \"frame-duet--55ca86--p13\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"71adda8b99914ca783737e77f6cd8178\",\n  \"claim_event_id\": \"55ca865826-intake-P13\",\n  \"claim_sequence\": 1332,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3 implemented and author-verified\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"等待独立复验 V2/V3 冻结版本\",\n  \"version\": \"3.0.0\",\n  \"run\": \"python3 duet.py --help\",\n  \"demo\": \"python3 tools/replay.py /tmp/duet-session\",\n  \"review\": \"V1 product review received; independent V2/V3 retest pending\",\n  \"verification\": \"python3 tools/verify.py && python3 tools/verify_witness.py && python3 tools/verify_stream.py\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/V3-SHA256SUMS",
+        "before_sha256": "ac9177f6edda8d0575d42bb598e21b67bfbde6a8b0afbdb58a35ca71491b923e",
+        "after_sha256": "ac9177f6edda8d0575d42bb598e21b67bfbde6a8b0afbdb58a35ca71491b923e",
+        "project_json_rows": []
+      }
+    },
+    "P14": {
+      "path": "unwind-ledger--55ca86--p14",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "b5190291fbf4116df4a12656322b6907ed09cc61",
+          "tree": "4b037772e43f20318be6a905449cee2929636b80"
+        },
+        "V2": {
+          "commit": "5a80ca02dfdbf92824868e8dc830c62948f5bc0a",
+          "tree": "8beda3225ff0cdcbfb6d2fda6bad3bac5e0a4802"
+        },
+        "V3": {
+          "commit": "14d1e2ad5123fe151d4db7d1f216871795b4cc99",
+          "tree": "38adc2d57b00970c13b4da9525e2780a4b18542e"
+        }
+      },
+      "reviewed_commit": "14d1e2ad5123fe151d4db7d1f216871795b4cc99",
+      "reviewed_project_tree": "38adc2d57b00970c13b4da9525e2780a4b18542e",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/14d1e2ad5123fe151d4db7d1f216871795b4cc99/unwind-ledger--55ca86--p14",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P14/product-final.md",
+          "sha256": "c4d05bfad3777b154b07d9c6557ae7cb240dab92817d19323f010dc465334ff1"
+        }
+      },
+      "project_json": {
+        "before_sha256": "5bb1fa97612347f942646d93092c6c8ac470e8413aac62e6f5ffc365893be0eb",
+        "after_sha256": "7eff7d2d3719e07ede8fe1c98c9c7a84141199cc8f83140076a3f36c9229a48d",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P14\",\n  \"slot\": \"P14\",\n  \"owner\": \"/root/p14\",\n  \"title\": \"展开账本\",\n  \"category\": \"G\",\n  \"purpose\": \"虚拟机语言设计者\",\n  \"main_user_action\": \"检查微型字节码的资源获取、异常清理和跨分支归属\",\n  \"core_mechanism\": \"正常与异常控制流和线性资源的抽象状态汇合，输出违反恰好释放约束的路径\",\n  \"inputs_outputs\": \"字节码、异常处理表→静态判定、路径及执行轨迹\",\n  \"distinct_from_related_projects\": [\n    \"stack-seal推断栈类型，本项验证异常边上的资源生命周期\"\n  ],\n  \"project_path\": \"unwind-ledger--55ca86--p14\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"89ec63e5d0d34a4a8cefc85cdf3298d4\",\n  \"claim_event_id\": \"55ca865826-intake-P14\",\n  \"claim_sequence\": 1333,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"v3-frozen-awaiting-independent-retest\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"主写者安排独立复验\",\n  \"version\": \"V3\",\n  \"run\": \"python3 ledger.py verify examples/track.asm\",\n  \"demo\": \"python3 demo/witnesses.py\",\n  \"review\": {\n    \"status\": \"V1 independent review received; V2 and V3 retest pending\",\n    \"finding\": \"missing fault coverage\",\n    \"author_regression\": \"evidence/v2/tests.txt\"\n  }\n}\n"
+      },
+      "v3_manifest": {
+        "path": "stages/v3.sha256",
+        "before_sha256": "8e122aa7dbe26ef02d28f80c792194c845fb06b206c6114b188678c94ef5ab32",
+        "after_sha256": "8e6b02ba28e81b2fd6cc370cbcec4de47434a815bd853a3d051b57bc22a58028",
+        "project_json_rows": [
+          {
+            "line": 44,
+            "before_sha256": "5bb1fa97612347f942646d93092c6c8ac470e8413aac62e6f5ffc365893be0eb",
+            "after_sha256": "7eff7d2d3719e07ede8fe1c98c9c7a84141199cc8f83140076a3f36c9229a48d"
+          }
+        ]
+      }
+    },
+    "P15": {
+      "path": "contingent-clock--55ca86--p15",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "72bdba2df7f7eb6e0b908d648ed46fb9a093f8eb",
+          "tree": "d585bae59528688b360c7c8036a45597cb0d19f1"
+        },
+        "V2": {
+          "commit": "b1cf8de7861ac08df71614849abe01432b23d484",
+          "tree": "a25168fcc62aa90897022315bbdbe8fefd6bf8dc"
+        },
+        "V3": {
+          "commit": "aed28b741ae543e539084fbab098b90f62bdf7f5",
+          "tree": "c4ca8c6e4a8209c802367805f18c2a1415e2a81e"
+        }
+      },
+      "reviewed_commit": "aed28b741ae543e539084fbab098b90f62bdf7f5",
+      "reviewed_project_tree": "c4ca8c6e4a8209c802367805f18c2a1415e2a81e",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/aed28b741ae543e539084fbab098b90f62bdf7f5/contingent-clock--55ca86--p15",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P15/product-final.md",
+          "sha256": "f2e904b7567705d8f221e72d72ed92ca027b13b3f738344aa10ba62dc8d9676d"
+        }
+      },
+      "project_json": {
+        "before_sha256": "fa50f83f03f4b3f02950ff72be09c59b33f8e8d747555c212906a6beb6a18ba3",
+        "after_sha256": "3475cb598da205fdfb02290a50d7e9739cb9135502012aded4d910859a017502",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P15\",\n  \"slot\": \"P15\",\n  \"owner\": \"/root/p15\",\n  \"title\": \"不确定时钟\",\n  \"category\": \"G\",\n  \"purpose\": \"时序策略研究者\",\n  \"main_user_action\": \"描述受控时刻与自然揭晓的时长，求可执行的反应式时间策略\",\n  \"core_mechanism\": \"在声明的有限离散时间/情景语义中对不可区分观察前缀求存在决策与全称环境的制胜策略\",\n  \"inputs_outputs\": \"有界时间网络→策略树或不可控决策见证、重放\",\n  \"distinct_from_related_projects\": [\n    \"与离线找一张时刻表不同，策略只能依赖届时可见的信息\"\n  ],\n  \"project_path\": \"contingent-clock--55ca86--p15\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"01f3f30eef0b4436b93b197cb1c73fd0\",\n  \"claim_event_id\": \"55ca865826-intake-P15\",\n  \"claim_sequence\": 1334,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3_frozen_awaiting_retest\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"外部复验\",\n  \"version\": \"V3\",\n  \"run\": \"python3 -B clock.py check examples/after.json\",\n  \"demo\": \"python3 -B clock.py dispatch examples/after.json demo/after.graph.json --observations demo/ready4.jsonl\",\n  \"review\": \"V1 independent review received; V2/V3 author tests recorded, external retest pending\",\n  \"evidence\": \"evidence/v3\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3/SHA256SUMS",
+        "before_sha256": "575b76de7dcce5c44ed689d2feaa84755a4f1403aa11f31abe4fe6c680cc6de6",
+        "after_sha256": "c17d39c3f170a7301961a8824c7b606d13640e5bf15fc72f36a8d64a683939a6",
+        "project_json_rows": [
+          {
+            "line": 48,
+            "before_sha256": "fa50f83f03f4b3f02950ff72be09c59b33f8e8d747555c212906a6beb6a18ba3",
+            "after_sha256": "3475cb598da205fdfb02290a50d7e9739cb9135502012aded4d910859a017502"
+          }
+        ]
+      }
+    },
+    "P16": {
+      "path": "delta-folio--55ca86--p16",
+      "stage": "V3",
+      "stages": {
+        "V1": {
+          "commit": "cfc81539f0a3dc85bf23e2215040d8941806b1be",
+          "tree": "0b2660fc75fccf4b9fc8e1304082fb4c1a5fcf95"
+        },
+        "V2": {
+          "commit": "33653ce0e2b5cc7a0b949fab992a36800eea5db4",
+          "tree": "4804abe8c5086346576b518f4a0c3e08cb764ec0"
+        },
+        "V3": {
+          "commit": "3704e3186d310b87ad4ded9c47b1e18d8e7af834",
+          "tree": "8540bceb696cfe76465bc59dcfd1d0fd3c547c1a"
+        }
+      },
+      "reviewed_commit": "3704e3186d310b87ad4ded9c47b1e18d8e7af834",
+      "reviewed_project_tree": "8540bceb696cfe76465bc59dcfd1d0fd3c547c1a",
+      "reviewed_source": "https://github.com/juglanshutao-sudo/codex-random/tree/3704e3186d310b87ad4ded9c47b1e18d8e7af834/delta-folio--55ca86--p16",
+      "final_reviews": {
+        "product": {
+          "path": "_lab/batches/20261202-55ca865826/reviews/P16/product-final.md",
+          "sha256": "a6ec26c8cb07a6946f18a1fb0b9233f1f162b06842e2758abe6e13d5c459ba98"
+        }
+      },
+      "project_json": {
+        "before_sha256": "b31d08b8fc6baa45723eb4aa3790466f9eb173ab036fd2cc87e7edbf69233a2e",
+        "after_sha256": "cfafbfca2db89c2c9d80371e1e0f7ff11b34eac0285a43f728d1541391e4f100",
+        "frozen_utf8": "{\n  \"schema_version\": \"1.0\",\n  \"batch_id\": \"20261202-55ca865826\",\n  \"project_id\": \"20261202-55ca865826-P16\",\n  \"slot\": \"P16\",\n  \"owner\": \"/root/p16\",\n  \"title\": \"撤回之后\",\n  \"category\": \"G\",\n  \"purpose\": \"递归查询引擎设计者\",\n  \"main_user_action\": \"输入有增删和乱序的事实并推进时间前沿，重放查询变化\",\n  \"core_mechanism\": \"用时间戳批次与递归支持维护避免循环自证，输出撤回传播并和全量固定点核对\",\n  \"inputs_outputs\": \"规则、更新、前沿→稳定关系的带符号差量和快照\",\n  \"distinct_from_related_projects\": [\n    \"clause-kiln从静态事实推导，本项必须维护删除、前沿与不同推导路径\"\n  ],\n  \"project_path\": \"delta-folio--55ca86--p16\",\n  \"work_branch\": \"batch/20261202-55ca865826\",\n  \"transaction_id\": \"55ca865826-intake\",\n  \"attempt_id\": \"e32084af9b0846e7b2df36140c4a05a6\",\n  \"claim_event_id\": \"55ca865826-intake-P16\",\n  \"claim_sequence\": 1335,\n  \"based_on_coordination_commit\": \"b1598fd69b46627fd515f08ef9d96d306fc3c70c\",\n  \"status\": \"V3 frozen; external retest pending\",\n  \"last_material_progress_at\": \"2026-12-02T18:40:43.892768+00:00\",\n  \"replaces_claim_event\": null,\n  \"blocker_or_next_action\": \"待外部复验V2问题及V3支撑证书\",\n  \"version\": \"V3\",\n  \"run\": \"python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --explain 2 depends '[\\\"app\\\",\\\"core\\\"]'\",\n  \"demo\": \"evidence/proofs-v3.jsonl\",\n  \"review\": \"../_lab/batches/20261202-55ca865826/reviews/P16/product.md\",\n  \"evidence\": \"evidence/adversarial-v3.jsonl\"\n}\n"
+      },
+      "v3_manifest": {
+        "path": "evidence/v3.sha256",
+        "before_sha256": "fc1320e6c3fd5825efe35c1b1e86b7fff9569c7c9b9f1cbb21029546973a3218",
+        "after_sha256": "11e1a8639894f8f09810ca1430f3dec2b1c4dbc40dd5dcd90a94686910d5a60a",
+        "project_json_rows": [
+          {
+            "line": 2,
+            "before_sha256": "b31d08b8fc6baa45723eb4aa3790466f9eb173ab036fd2cc87e7edbf69233a2e",
+            "after_sha256": "cfafbfca2db89c2c9d80371e1e0f7ff11b34eac0285a43f728d1541391e4f100"
+          }
+        ]
+      }
+    }
+  }
+}

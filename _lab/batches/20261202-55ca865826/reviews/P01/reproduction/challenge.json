@@ -1,0 +1,104 @@
+{
+  "cli_report": {
+    "n": 100,
+    "nondetects": 99,
+    "p": 0.1,
+    "floor": 0.0,
+    "rkm": {
+      "point": 0.37,
+      "point_status": "estimated",
+      "point_bounds": [
+        0.37,
+        0.37
+      ],
+      "tail_mass": 0.0,
+      "tail_cap": 0.37,
+      "ci95": [
+        0.37,
+        0.37
+      ],
+      "ci_sources": [
+        "band",
+        "band"
+      ],
+      "ci_type": "two_sided"
+    },
+    "sample_completion": {
+      "rank": 10,
+      "bounds": [
+        0.0,
+        2.0
+      ],
+      "upper_attained": false
+    }
+  },
+  "cli_steps": [
+    {
+      "x": "2.0",
+      "risk": "100",
+      "detected": "0",
+      "nondetect": "99",
+      "F_x": "1.0",
+      "F_x_minus": "1.0",
+      "lower95_x_minus": "1.0",
+      "upper95_x_minus": "1.0"
+    },
+    {
+      "x": "0.37",
+      "risk": "1",
+      "detected": "1",
+      "nondetect": "0",
+      "F_x": "1.0",
+      "F_x_minus": "0.0",
+      "lower95_x_minus": "0.0",
+      "upper95_x_minus": "0.0"
+    }
+  ],
+  "groups": {
+    "2": {
+      "total": 1156,
+      "cover": 205,
+      "singleton": 0
+    },
+    "1": {
+      "total": 2230,
+      "cover": 0,
+      "singleton": 2230
+    },
+    "3": {
+      "total": 366,
+      "cover": 96,
+      "singleton": 0
+    },
+    "0": {
+      "total": 2132,
+      "cover": 2132,
+      "singleton": 0
+    },
+    "4": {
+      "total": 96,
+      "cover": 34,
+      "singleton": 0
+    },
+    "5": {
+      "total": 17,
+      "cover": 7,
+      "singleton": 0
+    },
+    "6": {
+      "total": 3,
+      "cover": 2,
+      "singleton": 0
+    }
+  },
+  "report_limit_law": {
+    "L=0": 0.01,
+    "L=2": 0.99
+  },
+  "true_quantile": 0.1,
+  "prob_exactly_one": 0.36972963764972644,
+  "coverage_upper_bound": 0.6302703623502736,
+  "seed": 88031,
+  "replicates": 6000,
+  "sampled_coverage": 0.4126666666666667
+}

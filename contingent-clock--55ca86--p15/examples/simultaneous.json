@@ -1,0 +1,38 @@
+{
+  "name": "simultaneous",
+  "horizon": 3,
+  "controls": [
+    "A",
+    "B"
+  ],
+  "links": [
+    {
+      "event": "L",
+      "start": "Z",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "event": "R",
+      "start": "Z",
+      "min": 1,
+      "max": 2
+    }
+  ],
+  "rules": [
+    {
+      "id": "left",
+      "from": "L",
+      "to": "A",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "right",
+      "from": "R",
+      "to": "B",
+      "min": 0,
+      "max": 0
+    }
+  ]
+}

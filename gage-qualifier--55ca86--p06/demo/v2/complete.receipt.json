@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "source": "fall-window.geojson",
+  "sha256": "3115ac77be34b196c145f3781dfb251c33c581b4ddafd643a8a105131bd97f1f",
+  "zone": "America/New_York",
+  "start": "2024-11-03T04:00:00Z",
+  "end_exclusive": "2024-11-03T09:00:01Z",
+  "cadence_minutes": 15,
+  "phase_minutes": 0,
+  "report": "gaps",
+  "data_rows": 0,
+  "source_query": {
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-01646500&parameter_code=00065&time=2024-11-03T04%3A00%3A00Z%2F2024-11-03T09%3A00%3A00Z&limit=30",
+    "evidence": "GeoJSON self link",
+    "start": "2024-11-03T04:00:00+00:00",
+    "end_exclusive": "2024-11-03T09:00:00.000001+00:00",
+    "filters": {
+      "monitoring_location_id": [
+        "USGS-01646500"
+      ],
+      "parameter_code": [
+        "00065"
+      ]
+    }
+  },
+  "scope_basis": "source query intersected with declared window",
+  "csv_sha256": "1cf6e9af65e167af5a323aac6d213203ea8490d6f0318041d5c437cab40bf415"
+}

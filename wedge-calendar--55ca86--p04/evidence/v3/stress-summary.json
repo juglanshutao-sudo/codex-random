@@ -1,0 +1,100 @@
+{
+  "original_scenario_count": 4,
+  "new_scenario_count": 95,
+  "feasible_schedules": 36,
+  "frozen_switch": [
+    4,
+    3,
+    2,
+    5
+  ],
+  "original_worst_information": 25.28108143237798,
+  "unlisted_worst_information": 8.919867420549814,
+  "retention_fraction": 0.3528277634961439,
+  "H3_meets_90_percent": false,
+  "unlisted_worst_outage": "3@2 4@3",
+  "removed": [
+    [
+      "C",
+      2
+    ],
+    [
+      "C",
+      3
+    ],
+    [
+      "D",
+      3
+    ],
+    [
+      "D",
+      4
+    ]
+  ],
+  "unlisted_nonestimable": 0,
+  "unlisted_minimum_witnesses": 1,
+  "combined_minimax_information": 15.658254788689572,
+  "combined_minimax_tied_schedules": [
+    [
+      2,
+      2,
+      5,
+      5
+    ],
+    [
+      2,
+      5,
+      2,
+      5
+    ],
+    [
+      2,
+      5,
+      5,
+      2
+    ],
+    [
+      5,
+      2,
+      2,
+      5
+    ],
+    [
+      5,
+      2,
+      5,
+      2
+    ],
+    [
+      5,
+      5,
+      2,
+      2
+    ]
+  ],
+  "frozen_combined_minimum": 8.919867420549814,
+  "worst_remaining_people": 320,
+  "covariance_sensitivity": {
+    "performed": true,
+    "worst_grid_cell": {
+      "true_icc": 0.25,
+      "true_decay": 0.55,
+      "working_icc": 0.08,
+      "working_decay": 1.0,
+      "true_effect": 0.25,
+      "analytic_bias": 0,
+      "reported_se": 0.3348272533971605,
+      "actual_se": 0.6320490096587831,
+      "oracle_se": 0.6046814372457947,
+      "relative_efficiency": 0.9152753432022539,
+      "exact_coverage": 0.7008643417392655,
+      "replicates": 6000,
+      "covered": 4235,
+      "empirical_coverage": 0.7058333333333333,
+      "coverage_mcse": 0.005882638847899369,
+      "empirical_bias": -0.000339676232778617,
+      "empirical_se": 0.6245388032431975
+    },
+    "H4_all_above_90_percent": false
+  }
+}

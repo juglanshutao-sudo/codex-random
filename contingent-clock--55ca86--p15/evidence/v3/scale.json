@@ -1,0 +1,970 @@
+{
+  "sweep": [
+    {
+      "network": {
+        "name": "independent-signals-0",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "Z",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 8,
+      "synthesis_slots": 8,
+      "game_work": 18,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 9,
+      "graph_nodes_including_terminal": 9,
+      "tree_body_bytes": 458,
+      "graph_body_bytes": 495,
+      "runs": 1,
+      "trace_sha256": "61efd320889f496281214062d3c4bb9d25be20981d2a1010825ad0ac77700e27"
+    },
+    {
+      "network": {
+        "name": "independent-signals-1",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 16,
+      "synthesis_slots": 16,
+      "game_work": 33,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 16,
+      "graph_nodes_including_terminal": 11,
+      "tree_body_bytes": 846,
+      "graph_body_bytes": 656,
+      "runs": 2,
+      "trace_sha256": "a814e954acfeb64c23129198deae03152e67fdbcfc4e79a75ced14591a03a86b"
+    },
+    {
+      "network": {
+        "name": "independent-signals-2",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 32,
+      "synthesis_slots": 32,
+      "game_work": 63,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 30,
+      "graph_nodes_including_terminal": 13,
+      "tree_body_bytes": 1632,
+      "graph_body_bytes": 869,
+      "runs": 4,
+      "trace_sha256": "008447a37b9d3471347f53f4eb768e8d940bdc4f7f98363469ef794de617d219"
+    },
+    {
+      "network": {
+        "name": "independent-signals-3",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S2",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 64,
+      "synthesis_slots": 64,
+      "game_work": 123,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 58,
+      "graph_nodes_including_terminal": 17,
+      "tree_body_bytes": 3224,
+      "graph_body_bytes": 1315,
+      "runs": 8,
+      "trace_sha256": "6ac1d4aa7d547932031a8263c28d19cf405b8ae855adc7393c7428d5d5575541"
+    },
+    {
+      "network": {
+        "name": "independent-signals-4",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S2",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S3",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 128,
+      "synthesis_slots": 128,
+      "game_work": 243,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 114,
+      "graph_nodes_including_terminal": 25,
+      "tree_body_bytes": 6448,
+      "graph_body_bytes": 2247,
+      "runs": 16,
+      "trace_sha256": "0a2aecbc4d88e6637ca187a15fd59bbc3160a1152ed5efa26a426c6806033ace"
+    },
+    {
+      "network": {
+        "name": "independent-signals-5",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S2",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S3",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S4",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 256,
+      "synthesis_slots": 256,
+      "game_work": 483,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 226,
+      "graph_nodes_including_terminal": 41,
+      "tree_body_bytes": 12976,
+      "graph_body_bytes": 4191,
+      "runs": 32,
+      "trace_sha256": "8e08ecd9ff36ae82e1321c4ee3c53c519cd36a99a5725b7f7680e54115f0bc22"
+    },
+    {
+      "network": {
+        "name": "independent-signals-6",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S2",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S3",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S4",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S5",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 512,
+      "synthesis_slots": 512,
+      "game_work": 963,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 450,
+      "graph_nodes_including_terminal": 73,
+      "tree_body_bytes": 26192,
+      "graph_body_bytes": 8239,
+      "runs": 64,
+      "trace_sha256": "45451a1e019533fe6de1055cdccc0cb8ff5665b6e51c823422ba36c808b3cda0"
+    },
+    {
+      "network": {
+        "name": "independent-signals-7",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S2",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S3",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S4",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S5",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S6",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 1024,
+      "synthesis_slots": 1024,
+      "game_work": 1923,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 898,
+      "graph_nodes_including_terminal": 137,
+      "tree_body_bytes": 52944,
+      "graph_body_bytes": 16692,
+      "runs": 128,
+      "trace_sha256": "c940910e39ec922135a4b6a4c34f5aa30ea0a6dae46848f417078dbe39f2435b"
+    },
+    {
+      "network": {
+        "name": "independent-signals-8",
+        "horizon": 7,
+        "controls": [
+          "Cue"
+        ],
+        "links": [
+          {
+            "event": "S0",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S1",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S2",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S3",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S4",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S5",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S6",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "event": "S7",
+            "start": "Z",
+            "min": 1,
+            "max": 2
+          }
+        ],
+        "rules": [
+          {
+            "id": "cue_after",
+            "from": "S0",
+            "to": "Cue",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      "replay_steps": 2048,
+      "synthesis_slots": 2048,
+      "game_work": 3843,
+      "slots_one_short": "UNKNOWN",
+      "game_one_short": "UNKNOWN",
+      "both_exact": "CONTROLLABLE",
+      "tree_nodes_including_terminals": 1794,
+      "graph_nodes_including_terminal": 265,
+      "tree_body_bytes": 107088,
+      "graph_body_bytes": 34292,
+      "runs": 256,
+      "trace_sha256": "10e20e6de9235e25fd33a55f0b9c925f02883eb3c2ad0f6830daca4cdf12ed85"
+    }
+  ],
+  "positive_corpus": [
+    {
+      "case": "after",
+      "tree_nodes_including_terminals": 27,
+      "graph_nodes_including_terminal": 17,
+      "tree_body_bytes": 1483,
+      "graph_body_bytes": 1165,
+      "runs": 5,
+      "trace_sha256": "789b5b90c22c0006fa8089cac16c212a14f8fb027624b28b905cf07159351271"
+    },
+    {
+      "case": "origin",
+      "tree_nodes_including_terminals": 2,
+      "graph_nodes_including_terminal": 2,
+      "tree_body_bytes": 68,
+      "graph_body_bytes": 91,
+      "runs": 1,
+      "trace_sha256": "ecc5f91e2458cd6ea751233c8724d26d7829b9d3e05739dee898f7129d7eb999"
+    },
+    {
+      "case": "same_tick",
+      "tree_nodes_including_terminals": 27,
+      "graph_nodes_including_terminal": 13,
+      "tree_body_bytes": 1483,
+      "graph_body_bytes": 933,
+      "runs": 5,
+      "trace_sha256": "a631d586e334d7227c54179a9064194b58605e733607f220f343b760d3d0e581"
+    },
+    {
+      "case": "simultaneous",
+      "tree_nodes_including_terminals": 14,
+      "graph_nodes_including_terminal": 8,
+      "tree_body_bytes": 750,
+      "graph_body_bytes": 584,
+      "runs": 4,
+      "trace_sha256": "ddec00b583742bafda16f851009d093eb2f7d91c8aa108125dec77e9b32bf95a"
+    },
+    {
+      "case": "two_stage",
+      "tree_nodes_including_terminals": 61,
+      "graph_nodes_including_terminal": 21,
+      "tree_body_bytes": 3489,
+      "graph_body_bytes": 1657,
+      "runs": 12,
+      "trace_sha256": "f0c1ec29ebe6701925e9e59dad3379a90cc27905fe088eb1c9ee8e132bb3f3bf"
+    },
+    {
+      "case": "seed331107_case1",
+      "tree_nodes_including_terminals": 7,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 342,
+      "graph_body_bytes": 361,
+      "runs": 2,
+      "trace_sha256": "87eb55ea74a5f4e8642129fd6f82b2f7e75b3bef9598aeb067e30d22d32e59b2"
+    },
+    {
+      "case": "seed331107_case2",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 406,
+      "graph_body_bytes": 367,
+      "runs": 2,
+      "trace_sha256": "367452ff3a834cc02062cacbfa1fac7c9c274b5b1aad24ffeccd74ba5d649fe1"
+    },
+    {
+      "case": "seed331107_case5",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 296,
+      "graph_body_bytes": 313,
+      "runs": 2,
+      "trace_sha256": "883ee3bd838bbb9dc835193280b8a1f2a0eeaacd5ff870e6c4eaf63c253a1673"
+    },
+    {
+      "case": "seed331107_case7",
+      "tree_nodes_including_terminals": 7,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 348,
+      "graph_body_bytes": 367,
+      "runs": 2,
+      "trace_sha256": "30ce08a2c70bbb2643c5139cf1187b624a796cd86c42f598bbda5b701b27d062"
+    },
+    {
+      "case": "seed331107_case12",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 511,
+      "graph_body_bytes": 508,
+      "runs": 4,
+      "trace_sha256": "70f1a659d7436c8318bd1acad7d1bd7081e89d003c450e948686975c6d121ced"
+    },
+    {
+      "case": "seed331107_case18",
+      "tree_nodes_including_terminals": 18,
+      "graph_nodes_including_terminal": 9,
+      "tree_body_bytes": 956,
+      "graph_body_bytes": 627,
+      "runs": 4,
+      "trace_sha256": "28eb73f68e69cc1d656b1ae0b78860ed517882811bc71d237c9bd690bdff074a"
+    },
+    {
+      "case": "seed331107_case20",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 400,
+      "graph_body_bytes": 361,
+      "runs": 2,
+      "trace_sha256": "edada1d9d57b54e9f6b745e683608d581c8c26fb7e2df13bf112304dd4c615ee"
+    },
+    {
+      "case": "seed331107_case22",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 293,
+      "graph_body_bytes": 310,
+      "runs": 2,
+      "trace_sha256": "64ada326bed8c0426d57e92d1afd9e39469ac7f936250f0eedaeee0e514ca4fc"
+    },
+    {
+      "case": "seed331107_case23",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 510,
+      "graph_body_bytes": 421,
+      "runs": 2,
+      "trace_sha256": "7b1f688d8afc61f56214c2d77bf3ee0aea0a4145faebecec5a3b5fab2c970d98"
+    },
+    {
+      "case": "seed331107_case25",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 400,
+      "graph_body_bytes": 364,
+      "runs": 2,
+      "trace_sha256": "48cf7f7213072a2fd9e53eb3f567cea06caee040ee21b79e45a510ee0f6e4c80"
+    },
+    {
+      "case": "seed331107_case26",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 287,
+      "graph_body_bytes": 304,
+      "runs": 2,
+      "trace_sha256": "ace2524a3630397b3716c8219478b14ace3535078d53e9cdcc0ae1ac51e0dcf9"
+    },
+    {
+      "case": "seed331107_case28",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 516,
+      "graph_body_bytes": 424,
+      "runs": 2,
+      "trace_sha256": "d5fa8fc99ef4bba4274b85b9ed5eb476c5a77592d6c37e69b2d932d359c21e4d"
+    },
+    {
+      "case": "seed331107_case29",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 8,
+      "tree_body_bytes": 510,
+      "graph_body_bytes": 478,
+      "runs": 2,
+      "trace_sha256": "0e524e151903487271a6cc9aaa711222fb71fb7433e050e22a2bb921a957bd75"
+    },
+    {
+      "case": "seed331107_case31",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 293,
+      "graph_body_bytes": 310,
+      "runs": 2,
+      "trace_sha256": "64ada326bed8c0426d57e92d1afd9e39469ac7f936250f0eedaeee0e514ca4fc"
+    },
+    {
+      "case": "seed331107_case34",
+      "tree_nodes_including_terminals": 7,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 346,
+      "graph_body_bytes": 365,
+      "runs": 2,
+      "trace_sha256": "b1607ff551ddc5ff9a2c5d4ba1ca2555712ae7058d5ca8566c43262e51868114"
+    },
+    {
+      "case": "seed331107_case37",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 298,
+      "graph_body_bytes": 315,
+      "runs": 2,
+      "trace_sha256": "9578ed6a2e001d8e25fa8359befa5eb61f0b7f524cbf24035c7f3132669a4a7d"
+    },
+    {
+      "case": "seed331107_case44",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 287,
+      "graph_body_bytes": 304,
+      "runs": 2,
+      "trace_sha256": "ace2524a3630397b3716c8219478b14ace3535078d53e9cdcc0ae1ac51e0dcf9"
+    },
+    {
+      "case": "seed331107_case48",
+      "tree_nodes_including_terminals": 15,
+      "graph_nodes_including_terminal": 10,
+      "tree_body_bytes": 777,
+      "graph_body_bytes": 670,
+      "runs": 4,
+      "trace_sha256": "c8fdb3d901d87bc0e90a8ab1bbd359cfeb523f13e0ef7c7d56a9a0580ce03824"
+    },
+    {
+      "case": "seed331107_case53",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 287,
+      "graph_body_bytes": 304,
+      "runs": 2,
+      "trace_sha256": "ace2524a3630397b3716c8219478b14ace3535078d53e9cdcc0ae1ac51e0dcf9"
+    },
+    {
+      "case": "seed331107_case54",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 519,
+      "graph_body_bytes": 516,
+      "runs": 4,
+      "trace_sha256": "9fda33c81729676d649ea08f89f9492e840d62e6338de78490050cbd1ba7dd5c"
+    },
+    {
+      "case": "seed331107_case56",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 406,
+      "graph_body_bytes": 367,
+      "runs": 2,
+      "trace_sha256": "34c91b29a63a220672b037c9560385cca9bceab6d997be45e08f9f161aa51138"
+    },
+    {
+      "case": "seed331107_case58",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 297,
+      "graph_body_bytes": 314,
+      "runs": 2,
+      "trace_sha256": "82345cd55a4bb070f1c3bdc3b8ba437ff7b7f26c5504897c80d0d386b3f05a07"
+    },
+    {
+      "case": "seed331107_case59",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 400,
+      "graph_body_bytes": 364,
+      "runs": 2,
+      "trace_sha256": "48cf7f7213072a2fd9e53eb3f567cea06caee040ee21b79e45a510ee0f6e4c80"
+    },
+    {
+      "case": "seed331107_case62",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 403,
+      "graph_body_bytes": 364,
+      "runs": 2,
+      "trace_sha256": "1468c2ba8d0a7e9cfc33a36acdd6be23496e9db9197f43505f2ea3aeb64b1ccf"
+    },
+    {
+      "case": "seed331107_case64",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 293,
+      "graph_body_bytes": 310,
+      "runs": 2,
+      "trace_sha256": "e6f7c8cf971f6fb7a9dd7439f3a149c25b159e37b3347dcb7f5a27238958e51a"
+    },
+    {
+      "case": "seed331107_case66",
+      "tree_nodes_including_terminals": 15,
+      "graph_nodes_including_terminal": 10,
+      "tree_body_bytes": 780,
+      "graph_body_bytes": 673,
+      "runs": 4,
+      "trace_sha256": "97e9e00311dbea61e6ecc30b2045fa9f4a927f3456aa05ebb38a7f5d96c11a7d"
+    },
+    {
+      "case": "seed331107_case69",
+      "tree_nodes_including_terminals": 16,
+      "graph_nodes_including_terminal": 8,
+      "tree_body_bytes": 836,
+      "graph_body_bytes": 557,
+      "runs": 4,
+      "trace_sha256": "36dbc4951faacd17efd864e786cb249fbd68db7d3d2b48fb26f93c9b4213168f"
+    },
+    {
+      "case": "seed331107_case70",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 293,
+      "graph_body_bytes": 310,
+      "runs": 2,
+      "trace_sha256": "e6f7c8cf971f6fb7a9dd7439f3a149c25b159e37b3347dcb7f5a27238958e51a"
+    },
+    {
+      "case": "seed331107_case74",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 516,
+      "graph_body_bytes": 427,
+      "runs": 2,
+      "trace_sha256": "cf9418d1903c3dd98cdee2e3929b38d42de810112284e5e2340b8812edd4a559"
+    },
+    {
+      "case": "seed331107_case78",
+      "tree_nodes_including_terminals": 14,
+      "graph_nodes_including_terminal": 8,
+      "tree_body_bytes": 736,
+      "graph_body_bytes": 570,
+      "runs": 4,
+      "trace_sha256": "e11de847838c5f83712f9b778dbcd89a3c5a17cbcb9e46ca0c83f909128cc75a"
+    },
+    {
+      "case": "seed331107_case79",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 408,
+      "graph_body_bytes": 365,
+      "runs": 2,
+      "trace_sha256": "6164b90f46684a5ddb11a95c152f3938d5d86971bd6434b94646880ab1792e90"
+    },
+    {
+      "case": "seed331107_case82",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 516,
+      "graph_body_bytes": 424,
+      "runs": 2,
+      "trace_sha256": "f5b67148dae42b7ddfba8a49a7c4d89b930545a136f0443a8f805e6b2fd2f718"
+    },
+    {
+      "case": "seed331107_case92",
+      "tree_nodes_including_terminals": 6,
+      "graph_nodes_including_terminal": 5,
+      "tree_body_bytes": 293,
+      "graph_body_bytes": 310,
+      "runs": 2,
+      "trace_sha256": "e6f7c8cf971f6fb7a9dd7439f3a149c25b159e37b3347dcb7f5a27238958e51a"
+    },
+    {
+      "case": "seed331107_case97",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 400,
+      "graph_body_bytes": 364,
+      "runs": 2,
+      "trace_sha256": "48cf7f7213072a2fd9e53eb3f567cea06caee040ee21b79e45a510ee0f6e4c80"
+    },
+    {
+      "case": "seed331107_case100",
+      "tree_nodes_including_terminals": 10,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 510,
+      "graph_body_bytes": 421,
+      "runs": 2,
+      "trace_sha256": "755a22b710c0f01d6c20273167bf71e9ed21e8520b8741c5a9c05fac2c45d759"
+    },
+    {
+      "case": "seed331107_case108",
+      "tree_nodes_including_terminals": 18,
+      "graph_nodes_including_terminal": 9,
+      "tree_body_bytes": 959,
+      "graph_body_bytes": 621,
+      "runs": 4,
+      "trace_sha256": "9b6b8610fac9e684672882116175d40f1f0b173902a0f5e6c94c327c67f667af"
+    },
+    {
+      "case": "seed331107_case109",
+      "tree_nodes_including_terminals": 7,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 342,
+      "graph_body_bytes": 361,
+      "runs": 2,
+      "trace_sha256": "87eb55ea74a5f4e8642129fd6f82b2f7e75b3bef9598aeb067e30d22d32e59b2"
+    },
+    {
+      "case": "seed331107_case110",
+      "tree_nodes_including_terminals": 8,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 400,
+      "graph_body_bytes": 361,
+      "runs": 2,
+      "trace_sha256": "edada1d9d57b54e9f6b745e683608d581c8c26fb7e2df13bf112304dd4c615ee"
+    },
+    {
+      "case": "seed331107_case111",
+      "tree_nodes_including_terminals": 14,
+      "graph_nodes_including_terminal": 8,
+      "tree_body_bytes": 728,
+      "graph_body_bytes": 523,
+      "runs": 4,
+      "trace_sha256": "a51d542e7f14b9c62ff6c4655264745790733490a6f739ea4a61e8e33e495ece"
+    },
+    {
+      "case": "seed331107_case112",
+      "tree_nodes_including_terminals": 7,
+      "graph_nodes_including_terminal": 6,
+      "tree_body_bytes": 346,
+      "graph_body_bytes": 365,
+      "runs": 2,
+      "trace_sha256": "b1607ff551ddc5ff9a2c5d4ba1ca2555712ae7058d5ca8566c43262e51868114"
+    },
+    {
+      "case": "seed331107_case118",
+      "tree_nodes_including_terminals": 9,
+      "graph_nodes_including_terminal": 7,
+      "tree_body_bytes": 452,
+      "graph_body_bytes": 418,
+      "runs": 2,
+      "trace_sha256": "079e2985a91357cba7d73f0007917f9a0a1cd7aa654789f4de60a4fb9a1725eb"
+    }
+  ],
+  "negative_budget": {
+    "synthesis_slots": 40,
+    "game_work": 6,
+    "slots_one_short": "UNKNOWN",
+    "game_one_short": "UNKNOWN",
+    "both_exact": "UNCONTROLLABLE"
+  },
+  "adversaries": {
+    "network": {
+      "name": "before",
+      "horizon": 7,
+      "controls": [
+        "Curtain"
+      ],
+      "links": [
+        {
+          "event": "Ready",
+          "start": "Z",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "event": "Badge",
+          "start": "Z",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "rules": [
+        {
+          "id": "cue",
+          "from": "Ready",
+          "to": "Curtain",
+          "min": -1,
+          "max": -1
+        }
+      ]
+    },
+    "original_leaf": {
+      "Ready": 3,
+      "Badge": 2
+    },
+    "outside_history": "invalid counterstrategy: leaf witness outside observable history",
+    "genuine_positive_catalogue_forgery": "invalid counterstrategy: claimed impossible action has a completion",
+    "graph_cycle": "forward, cyclic or missing graph reference",
+    "graph_branch_removed": "unreachable graph record"
+  }
+}
