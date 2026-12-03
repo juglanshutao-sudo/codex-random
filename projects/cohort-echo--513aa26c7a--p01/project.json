@@ -1,0 +1,32 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P01",
+  "slot": "P01",
+  "title": "年龄尾数的两种来历",
+  "category": "F",
+  "owner": "/root/p01",
+  "purpose": "帮助人口统计教学者区分报龄偏好与真实出生队列波动。",
+  "main_user_action": "生成或导入两次人口年龄表，调整两个普查日的间距、特定出生队列规模及按五取整的比例，检查峰值是沿年龄还是出生年移动。",
+  "core_mechanism": "在固定年龄窗比较普查的 Whipple 指数，另按年龄/出生年两种坐标追踪相对于局部平滑基线的逐岁残差；模拟端逐人或按整数计数应用报龄转移，保留已知真实年龄结构。",
+  "inputs_outputs": "单岁计数、普查年、队列冲击与末位偏好→年龄和队列残差双表、Whipple 指数、歧义标志与相同单截面反例。",
+  "keywords": [
+    "人口普查",
+    "年龄堆积",
+    "Whipple"
+  ],
+  "project_path": "projects/cohort-echo--513aa26c7a--p01",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": true,
+  "run": "python3 -B echo.py simulate --gap 1 --rounding 0.4 --out run-reporting",
+  "demo": "examples/age/summary.json",
+  "review": "reviews/",
+  "checks": [
+    [
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P01.json"
+}

@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P13",
+  "slot": "P13",
+  "title": "续帧 · 一次性效应处理器",
+  "category": "G",
+  "owner": "/root/p13",
+  "purpose": "语言实现者用同一段程序分别替换外部取值或错误恢复策略，逐步观察中断与继续的位置。",
+  "main_user_action": "编辑包含 let、加法、perform、handle 与 resume 的小程序，执行两次连续效应，切换内外处理器并读回数值与捕获栈。",
+  "core_mechanism": "显式求值栈在最近匹配的处理器处切开，保留沿途未处理该操作的帧。resume 消耗唯一的续延句柄，重装被捕获的深层处理器，运行到返回子句后把值交回调用 resume 的子句。",
+  "inputs_outputs": "结构化程序及处理子句 → 整数或带节点位置的错误、带帧编号的 perform/resume/return 轨迹。",
+  "keywords": [
+    "代数效应",
+    "续延",
+    "解释器"
+  ],
+  "project_path": "projects/resume-frame--513aa26c7a--p13",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": false,
+  "run": "python3 resume_frame.py run examples/forward.json --trace",
+  "demo": "examples/forward.json",
+  "review": "reviews/",
+  "checks": [
+    [
+      "verify.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P13.json"
+}

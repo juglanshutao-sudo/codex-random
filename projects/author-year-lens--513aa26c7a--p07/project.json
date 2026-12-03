@@ -1,0 +1,35 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P07",
+  "slot": "P07",
+  "title": "同引辨名室",
+  "category": "C",
+  "owner": "/root/p07",
+  "purpose": "帮助文献编辑定位作者年份引用互相撞名的具体原因，并比较元数据修订的影响。",
+  "main_user_action": "导入 CSL-JSON、指定本次引用集合，选择声明的作者年份实验样式；观察改正姓名、补作者或补标题后哪些引文变样。",
+  "core_mechanism": "按固定且公开的样式为每条书目渲染短标签，按 by-cite 范围显式执行姓名展开、增加合作者、按书目顺序分配年份后缀，逐轮记录碰撞块的分裂与来源字段。",
+  "inputs_outputs": "CSL-JSON、引文 ID 列表、固定样式选项 → 每个引文的最初/最终标签、冲突分组、逐轮对照报告。",
+  "keywords": [
+    "CSL",
+    "作者消歧",
+    "citeproc"
+  ],
+  "project_path": "projects/author-year-lens--513aa26c7a--p07",
+  "status": "独立审查中",
+  "version": "V1",
+  "exploratory": false,
+  "run": "python -B lens.py analyze examples/library.json examples/cited.json",
+  "demo": "examples/impact.json",
+  "review": "reviews/",
+  "checks": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P07.json"
+}
