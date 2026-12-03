@@ -4,6 +4,17 @@
 
 [原稿试听 WAV](examples/performance/duet.wav) · [导入音乐软件的 MIDI](examples/performance/duet.mid) · [四个六音分界的证书](examples/performance/certificate.json)
 
+## 先听第一段的两种回答
+
+播放[低声部独奏对照](examples/ab-study/lower-ab.wav)。先听 A 稿 P8；半秒留白后，从 3.714 秒起听 B 稿 I9。A 的头两个音从 MIDI 56 升到 59，B 从 57 降到 54。再放[合奏对照](examples/ab-study/duet-ab.wav)，听 B 稿上声部的第一个音延长后，与同一处低声部的关系。两份试听共用时间轴；[逐音对读表](examples/ab-study/notes.tsv)给出各声部每个音的音级、MIDI 音高、段内起点与发声长度，以及在试听文件中的秒数。
+
+```sh
+python3 -B duet.py compare examples/bridge.json examples/answer.json 1 my-ab
+python3 -B duet.py compare examples/bridge.json examples/answer.json 2 upper-ab --voice upper
+```
+
+对读按相同序号选择两稿中的一段，要求原始十二音列与顺序相同。每稿仍采用自己的速度、节奏和音域。程序先为整曲分配八度，然后取指定段，因此从中途节选也保留该稿与前段的音高衔接。默认独听低声部，可以用 `--voice upper` 改听上声部。每个目录还保留 `A.json`、`B.json` 和两段试听的帧级位置。对读表的 `changed` 标注音级、实际音高、起点、发声时值或速度的变化。`=` 表示这几项相同。比较整段速度时，两稿仍以各自原速播放。
+
 ## 写一份乐稿
 
 需要 Python 3.9 或更新版本，只使用标准库。在本目录运行。以下输出名须为新路径，以便保留每次试写。

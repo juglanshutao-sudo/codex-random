@@ -6,6 +6,7 @@ import sys
 import tempfile
 from score import compile_score, demand, header, pairs, ScoreError
 from sound import midi, waveform
+from compare import listen
 
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -26,6 +27,12 @@ def parser():
             op.add_argument('lower', help='选择的下声部形态，例如 P8')
         if verb in ('lock', 'render'):
             op.add_argument('output', type=Path, help='新的文件或目录')
+    ab = sub.add_parser('compare', help='同一音列的两稿按段比较，导出独奏和合奏 A/B')
+    ab.add_argument('score', type=Path, help='A 稿')
+    ab.add_argument('alternate', type=Path, help='B 稿')
+    ab.add_argument('section', type=int, help='两稿中的乐段序号，从 1 开始')
+    ab.add_argument('output', type=Path, help='新的对照目录')
+    ab.add_argument('--voice', choices=['upper','lower'], default='lower', help='独听声部，默认 lower')
     return main
 
 def run(args):
@@ -50,11 +57,26 @@ def run(args):
             f.write('\n')
         print(f'{args.output} · 第 {args.section} 段 {upper} × {args.lower}')
         return
-    events, certificate = compile_score(score)
     demand(not args.output.exists(), f"输出目录已存在，请另取版本名 {args.output}")
     with tempfile.TemporaryDirectory(dir=args.output.parent) as staging:
         folder = Path(staging) / 'duet'
         folder.mkdir()
+        if args.command == 'compare':
+            other = load(args.alternate)
+            header(other)
+            report = listen(folder, [score, other], args.section, args.voice)
+            save(folder/'comparison.json', report)
+            save(folder/'A.json', score)
+            save(folder/'B.json', other)
+            folder.rename(args.output)
+            print(f"第 {args.section} 段 · A 从 0 秒开始，B 从 "
+                  f"{report['takes'][1]['clip_start_seconds']:.3f} 秒开始 · {args.output}")
+            print(f"变化音符 · 上声部 {report['changed_notes']['upper']}/12，"
+                  f"下声部 {report['changed_notes']['lower']}/12")
+            if any(t['preview_limits'] for t in report['takes']):
+                print("试听含不足一个基频周期的音，详见 comparison.json 中的 preview_limits")
+            return
+        events, certificate = compile_score(score)
         save(folder/'score.json', score)
         save(folder/'certificate.json', certificate)
         midi(folder/'duet.mid', events, score['bpm'])

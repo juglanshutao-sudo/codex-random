@@ -19,3 +19,9 @@ V1 的可审材料摘要在 [SHA-256 清单](evidence/v1/SHA256SUMS)。实际扬
 [首轮独立审查](reviews/independent-v1.md)指出 240 BPM、[0,11] 音域和 [1,32,32,32,32,32] 权重会让首音量化为数字零。修复前将该配置延伸至两段，四个半组起点的前 50 帧均为全零。短时槽现在按实际长度同比缩短攻释音包络；不足一个周期时调整起始相位以保留瞬态，同时输出逐音辨识限制。MIDI 和证书共用原事件表。
 
 运行 `python3 -B evidence/v2/extreme.py`，首槽峰值由 0 增至 9491（16 位整数）。在实际 WAV 中拆分声部，首槽上下声部分别达到 8415 和 7006；第一音只长 1.03125 ms，相当于 0.00843 个基频周期。四个分界的 MIDI 音序、起点和聚合均已复核。再次运行 `python3 -B verify.py`，常规样稿导出与 V1 四个文件逐字节一致；逐音 PCM 检验保留 0.003 音分的最大误差。[复现前](evidence/v2/before.txt) · [修复后](evidence/v2/after.txt) · [极端音例](evidence/v2/fixture/edge/duet.wav) · [回归](evidence/v2/regression.txt)
+
+## V3 · 段落 A/B 独奏及合奏
+
+课堂练习需要听出两套合法配法的实际差别。V1/V2 需要导出整曲后手找位置，形态枚举也无法描述实际音区和节奏的改变。新增 `compare`，将两稿指定乐段按 A、半秒留白、B 的顺序导出两条同步音轨，可选择先独听上声部或低声部，再听合奏。对读表列出每音在实际文件里的精确帧和秒数。命令及可直接播放的示例在 [README](README.md)。
+
+实际运行 `python3 -B duet.py compare examples/bridge.json examples/answer.json 1 examples/ab-study`。首段下声部 12 个音的音高改变，上声部 6 个音的节奏改变。B 从第 118857 帧开始，两轨各 221714 帧。运行 `python3 -B evidence/v3/test_ab.py`，重读两稿的全曲 MIDI 和 WAV，逐音核对表格；合奏节选与各自完整导出的片段逐样值一致。反解合奏声道混合与实际独奏最多相差 1.478 个 16 位量化单位。另测两稿速度与前段长度不等、指定第二段独听上声部，相同乐稿零变化，以及不同音列、段号越界、输出冲突。仍须在实际课堂测量学生能否更快找到差别，设备听感尚待实测。[A/B 回归](evidence/v3/ab-regression.txt) · [两轨虚拟声卡播放](evidence/v3/playback.txt) · [V2 反例复测](evidence/v3/extreme-regression.txt)
