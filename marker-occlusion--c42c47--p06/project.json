@@ -5,8 +5,14 @@
   "project_id": "20261202-c42c47b00d5e-P06",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V3",
-  "status": "awaiting_independent_reverification",
+  "status": "研发完成，独立复验通过",
   "run": "python repair.py samples/masked.c3d --list",
   "demo": "demo/v3-selected/review.png",
-  "review": "reviews/README.md"
+  "review": "reviews/acceptance.md",
+  "summary": "用可见标记重建被遮挡的轨迹，按缺口审阅左右两侧的证据，再导出选中的帧。",
+  "verified_code_commit": "0043af85006c16ee2449543a41aafcaed6d1c603",
+  "reviewers": [
+    "/root/practical_review"
+  ],
+  "review_count": 1
 }

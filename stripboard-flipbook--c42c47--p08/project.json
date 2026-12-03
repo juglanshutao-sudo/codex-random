@@ -5,8 +5,14 @@
   "project_id": "20261202-c42c47b00d5e-P08",
   "batch_id": "20261202-c42c47b00d5e",
   "version": "V3",
-  "status": "awaiting_independent_retest",
+  "status": "研发完成，独立复验通过",
   "run": "打开 index.html，或运行 python3 -m http.server 0 --bind 127.0.0.1",
   "demo": "evidence/v3/three-faults/workorder.pdf",
-  "review": "reviews/README.md"
+  "review": "reviews/acceptance.md",
+  "summary": "在条板正反面设计断铜、跳线与元件，用逐孔通路定位故障并生成双面施工单。",
+  "verified_code_commit": "0043af85006c16ee2449543a41aafcaed6d1c603",
+  "reviewers": [
+    "/root/practical_review"
+  ],
+  "review_count": 1
 }
