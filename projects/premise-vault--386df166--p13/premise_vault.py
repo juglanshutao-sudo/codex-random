@@ -27,34 +27,57 @@ def context_closure(premise: int, rows: list[int], universe: int) -> int:
     return intersection
 
 
-def canonical_basis(attribute_count: int, rows: list[int]) -> list[tuple[int, int]]:
-    """Every strict subset has a lower mask, so all smaller pseudo-intents are known."""
-    universe = (1 << attribute_count) - 1
-    rules = []
-    for candidate in range(universe):
-        if any(includes(candidate, p) and not includes(candidate, additions)
-               for p, additions in rules):
-            continue
-        closed = context_closure(candidate, rows, universe)
-        if closed != candidate:
-            rules.append((candidate, closed & ~candidate))
-    return rules
-
-
-def derive(initial: int, rules: list[tuple[int, int]]) -> tuple[int, list[tuple[int, int, int]]]:
-    """Compute the Horn closure and record productive firings as (rule index, before, after)."""
+def saturate(initial: int, rules: list[tuple[int, int]],
+             steps: list[tuple[int, int, int]] | None = None) -> int:
+    """Forward-chain, optionally recording each productive rule firing."""
     reached = initial
-    steps = []
     while True:
         start = reached
         for index, (premise, consequence) in enumerate(rules):
             if includes(reached, premise):
                 after = reached | consequence
                 if after != reached:
-                    steps.append((index, reached, after))
+                    if steps is not None:
+                        steps.append((index, reached, after))
                     reached = after
         if reached == start:
-            return reached, steps
+            return reached
+
+
+def derive(initial: int, rules: list[tuple[int, int]]) -> tuple[int, list[tuple[int, int, int]]]:
+    steps = []
+    return saturate(initial, rules, steps), steps
+
+
+def next_candidate(current: int, width: int, rules: list[tuple[int, int]]) -> int:
+    """Least larger mask closed under rules, including a rule just added for current."""
+    for position in range(width):
+        bit = 1 << position
+        if current & bit:
+            continue
+        # A larger successor first differs at this bit, with all higher bits fixed.
+        prefix = current >> (position + 1)
+        seed = (prefix << (position + 1)) | bit
+        closed = saturate(seed, rules)
+        if closed >> (position + 1) == prefix:
+            return closed
+    raise AssertionError("a non-full set always has a successor")
+
+
+def canonical_basis(attribute_count: int, rows: list[int]) -> list[tuple[int, int]]:
+    """Lectic enumeration of intents and pseudo-intents, with high bits compared first."""
+    universe = (1 << attribute_count) - 1
+    # Multiplicity affects support, but intersections depend only on distinct signatures.
+    signatures = list(dict.fromkeys(rows))
+    candidate = 0
+    rules = []
+    while candidate != universe:
+        closed = context_closure(candidate, signatures, universe)
+        if closed != candidate:
+            rules.append((candidate, closed & ~candidate))
+        # Compute the successor of candidate itself under the updated set of rules.
+        candidate = next_candidate(candidate, attribute_count, rules)
+    return rules
 
 
 @dataclass

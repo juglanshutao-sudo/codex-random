@@ -5,15 +5,19 @@ import math
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
 
-ZERO = -math.inf
+ZERO = Decimal("-Infinity")
+LOG_ONE = Decimal(0)
 
 
 def logadd(a, b):
     if a == ZERO or b == ZERO:
         return max(a, b)
-    return max(a, b) + math.log1p(math.exp(-abs(a - b)))
+    # Only the bounded correction is evaluated as a float. Adding it to
+    # a large-magnitude log and later subtracting log Z use wide precision.
+    correction = math.log1p(math.exp(-float(abs(a - b))))
+    return max(a, b) + Decimal.from_float(correction)
 
 
 def add(cell, key, weight):
@@ -26,7 +30,7 @@ class Rule:
     lhs: str
     rhs: tuple
     token: str | None
-    logp: float
+    logp: Decimal
 
 
 def nonempty(value):
@@ -63,7 +67,7 @@ def validate(spec):
                 raise ValueError(f"{loc}: rhs must contain two nonterminal names")
         elif not nonempty(token):
             raise ValueError(f"{loc}: token must be a nonempty string")
-        rules.append(Rule(rid, lhs, tuple(rhs), token, float(p.ln()) if p else ZERO))
+        rules.append(Rule(rid, lhs, tuple(rhs), token, p.ln() if p else ZERO))
         totals[lhs] += p
         ids.add(rid)
     if start not in totals or any(x not in totals for rule in rules for x in rule.rhs):
@@ -74,9 +78,22 @@ def validate(spec):
     return tokens, start, rules
 
 
-def analyze(spec):
-    tokens, start, rules = validate(spec)
+def analyze(spec, explain=None):
+    # A Decimal input exponent can contain up to 19 digits. The chart must
+    # retain unit-scale log corrections even after summing many such logs.
+    with localcontext() as ctx:
+        ctx.prec = 64
+        return inside_outside(*validate(spec), explain)
+
+
+def inside_outside(tokens, start, rules, explain):
     n = len(tokens)
+    if explain is not None:
+        i, j, label = explain
+        if not 0 <= i < j <= n:
+            raise ValueError(f"explanation requires 0 <= i < j <= {n}")
+        if label not in {r.lhs for r in rules}:
+            raise ValueError(f"unknown explanation label {label!r}")
     by_token, binary = defaultdict(list), []
     for rule in rules:
         if rule.logp != ZERO:
@@ -108,10 +125,15 @@ def analyze(spec):
 
     z = inside.get((0, n), {}).get(start, ZERO)
     if z == ZERO:
-        return {"status": "unparseable", "tokens": tokens, "partition": 0.0,
-                "log_partition": None, "spans": None, "rules": None}
+        result = {"status": "unparseable", "tokens": tokens, "partition": 0.0,
+                  "log_partition": None, "log_partition_decimal": None, "spans": None, "rules": None}
+        if explain is not None:
+            i, j, label = explain
+            result["explanation"] = {"i": i, "j": j, "label": label, "status": "unparseable",
+                                     "posterior": None, "log_posterior": None, "events": None}
+        return result
     outside = defaultdict(dict)
-    outside[0, n][start] = 0.0
+    outside[0, n][start] = LOG_ONE
     counts = {}
     for width in range(n, 1, -1):
         for i in range(n - width + 1):
@@ -135,21 +157,46 @@ def analyze(spec):
     for (i, j), cell in sorted(outside.items()):
         for lhs, out in sorted(cell.items()):
             inn = inside[i, j][lhs]
-            logpost = min(0.0, inn + out - z)
-            spans.append({"i": i, "j": j, "label": lhs, "log_inside": inn, "log_outside": out,
-                          "posterior": math.exp(logpost), "log_posterior": logpost})
+            logpost = min(LOG_ONE, inn + out - z)
+            spans.append({"i": i, "j": j, "label": lhs, "log_inside": float(inn), "log_outside": float(out),
+                          "posterior": math.exp(logpost), "log_posterior": float(logpost)})
     expected = []
     for rule in rules:
         value = counts.get(rule.id, ZERO)
         expected.append({"id": rule.id, "expected": math.exp(value),
-                         "log_expected": None if value == ZERO else value})
-    return {"status": "ok", "tokens": tokens, "partition": math.exp(z), "log_partition": z,
-            "spans": spans, "rules": expected}
+                         "log_expected": None if value == ZERO else float(value)})
+    result = {"status": "ok", "tokens": tokens, "partition": math.exp(z), "log_partition": float(z),
+              "log_partition_decimal": str(z), "spans": spans, "rules": expected}
+    if explain is not None:
+        i, j, label = explain
+        explanation = {"i": i, "j": j, "label": label, "status": "absent",
+                       "posterior": 0.0, "log_posterior": None, "events": None}
+        if label in outside.get((i, j), {}):
+            inn = inside[i, j][label]
+            logpost = min(LOG_ONE, inn + outside[i, j][label] - z)
+            if j == i + 1:
+                alternatives = ((r, None, r.logp) for r in by_token[tokens[i]])
+            else:
+                alternatives = ((r, k, r.logp + left + right) for k, r, left, right in edges(i, j))
+            events = []
+            for rule, split, mass in alternatives:
+                if rule.lhs == label:
+                    conditional = min(LOG_ONE, mass - inn)
+                    joint = logpost + conditional
+                    events.append({"id": rule.id, "split": split, "joint": math.exp(joint),
+                                   "log_joint": float(joint), "conditional": math.exp(conditional),
+                                   "log_conditional": float(conditional)})
+            explanation.update(status="present", posterior=math.exp(logpost),
+                               log_posterior=float(logpost), events=events)
+        result["explanation"] = explanation
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help="UTF-8 JSON request, or - for stdin")
+    parser.add_argument("--explain", nargs=3, metavar=("I", "J", "LABEL"),
+                        help="break down one labelled half-open span by rule and split")
     args = parser.parse_args()
     try:
         if args.input == "-":
@@ -157,7 +204,11 @@ def main():
         else:
             with open(args.input, encoding="utf-8") as source:
                 spec = json.load(source, parse_float=Decimal)
-        result = analyze(spec)
+        query = None
+        if args.explain:
+            i, j, label = args.explain
+            query = (int(i), int(j), label)
+        result = analyze(spec, query)
     except (ValueError, OSError, ArithmeticError) as exc:
         print(f"parse-mass: {exc}", file=sys.stderr)
         return 2

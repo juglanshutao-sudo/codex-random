@@ -40,6 +40,23 @@ class CliTest(unittest.TestCase):
             "object": "A-02", "csv_record": 3, "present": ["catalogued", "scan", "text"],
             "missing_from_target": ["public"]})
 
+    def test_clones_and_partial_refutations_keep_record_identity(self):
+        table = 'object,a,b,c\n"two\nlines",1,1,0\nclone,1,0,1\nsecond_clone,1,0,1\n'
+        args = ("check", "-", "--given", "a", "--want", "b", "--want", "c")
+        report = json.loads(cli(*args, csv_input=table).stdout)
+        self.assertEqual(report["support"], 3)
+        self.assertEqual(report["matching_objects"], ["two\nlines", "clone", "second_clone"])
+        self.assertEqual(report["unproved"], ["b", "c"])
+        self.assertEqual(report["counterexample"], {
+            "object": "two\nlines", "csv_record": 2, "present": ["a", "b"],
+            "missing_from_target": ["c"]})
+        second = json.loads(cli("check", "-", "--given", "c", "--want", "b",
+                                csv_input=table).stdout)
+        self.assertEqual(second["matching_objects"], ["clone", "second_clone"])
+        self.assertEqual(second["counterexample"]["csv_record"], 3)
+        basis = json.loads(cli("basis", "-", csv_input=table).stdout)
+        self.assertEqual(next(rule["support"] for rule in basis["rules"] if not rule["if"]), 3)
+
     def test_empty_extent_distinguishable_from_observed_truth(self):
         report = json.loads(cli("check", "-", "--given", "x", "--want", "y",
                                 csv_input="object,x,y\nonly,0,0\n").stdout)
