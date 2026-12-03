@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eae4d4"><title>夜班的两台打字机 · 对照试听</title><link rel="stylesheet" href="studio/desk.css"><script src="studio/desk.js" defer></script></head>
+<body><main>
+<header><div class="edition"><span class="mark" aria-hidden="true">≡</span> 单声道作品 <span class="sep">/</span> 对照试听</div><nav><a href="K17.html">匿名试听单 ↗</a><a href="recording/night-shift.mp3" download>全曲 MP3 ↓</a></nav></header>
+<section class="intro"><h1>夜班的两台打字机<span>。</span></h1><p>一张便笺，两行回信。<br>循着相同的击点，换一张桌子听。</p></section>
+<section class="work" aria-label="对照播放器">
+<div class="chart-head"><h2>双声部总谱</h2><div class="legend"><span><i></i>甲桌</span><span><i></i>乙桌</span></div></div>
+<div class="chart"><canvas id="roll" aria-label="双声部音高随时间展开。中段两个声部音区拉开，结尾回到同音。"></canvas></div>
+<div class="transport"><button id="play" disabled><b aria-hidden="true">▶</b> <span>播放</span></button><div class="scrub"><label for="seek">播放位置</label><input id="seek" type="range" min="0" max="78.142" step=".001" value="0" disabled></div><output id="clock" for="seek">0:00.0</output></div>
+</section>
+<div class="controls"><section class="pass"><h2>选一段重听</h2><div class="windows" aria-label="试听区间">
+<button data-cut="all" aria-pressed="true"><span>全曲</span><small>00:00—01:18</small></button>
+<button data-cut="window" aria-pressed="false"><span>留窗</span><small>00:09—00:17</small></button>
+<button data-cut="reply" aria-pressed="false"><span>回信</span><small>00:31—00:38</small></button>
+<button data-cut="sign" aria-pressed="false"><span>署名</span><small>01:09—01:17</small></button>
+</div></section><section class="parts"><h2>切换声部</h2><div class="voices" aria-label="试听声部"><button data-voice="mix" aria-pressed="true">合奏</button><button data-voice="A" aria-pressed="false">甲桌</button><button data-voice="B" aria-pressed="false">乙桌</button></div></section></div>
+<p id="cue">两行从相邻的音高开始，在回信时拉开，最后一起敲下署名。</p>
+<footer><label class="repeat"><input id="loop" type="checkbox">循环当前段</label><button id="save" disabled>导出所选声部 WAV ↓</button></footer><p id="notice" role="status">正在读取乐谱…</p>
+</main></body></html>

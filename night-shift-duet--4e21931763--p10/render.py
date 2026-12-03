@@ -104,6 +104,16 @@ def render(out):
     mp3(recording/'focus-mix.mp3',master[excerpt])
     for hand in ('A','B'):
         mp3(recording/f'focus-{hand}.mp3',pcm(tracks[hand][excerpt]*gain))
+    references = {}
+    for name, samples in [('mix', master), ('A', pcm(tracks['A']*gain)), ('B', pcm(tracks['B']*gain))]:
+        hi, lo = int(samples.argmax()), int(samples.argmin())
+        references[name] = [[hi, int(samples[hi])], [lo, int(samples[lo])]]
+    (score/'pcm-reference.json').write_text(json.dumps(references,indent=2)+'\n')
+    for hand in ('A','B'):
+        data = pcm(tracks[hand]*gain)
+        subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(RATE),
+                        '-ac','1','-i','pipe:0','-map_metadata','-1','-c:a','flac',
+                        str(recording/f'desk-{hand}.flac')],input=data.tobytes(),check=True)
     print(f'{len(events)} score events • {info["duration"]:.3f} s • mono {RATE} Hz • {out}')
 
 if __name__ == '__main__':

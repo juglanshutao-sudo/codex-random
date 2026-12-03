@@ -4,10 +4,17 @@
   "title": "夜班的两台打字机",
   "category": "A",
   "core_mechanism": "互补文字重音在同一单声道中交错，通过格长与音区距离展开两条音流，再以同拍同音署名。",
-  "status": "V1 完整实现，待独立审查",
-  "version": "V1",
-  "keywords": ["单声道", "听觉分组", "原创音乐", "打字机", "物理音色合成", "事件谱"],
-  "run": "python3 render.py --out /tmp/night-shift-edition && python3 verify.py --root /tmp/night-shift-edition",
-  "demo": "recording/night-shift.mp3",
+  "status": "V1 已通过独立技术验收；V2/V3 已完成作者实测，待独立复验及真人盲听",
+  "version": "V3",
+  "keywords": [
+    "单声道",
+    "听觉分组",
+    "原创音乐",
+    "打字机",
+    "物理音色合成",
+    "事件谱"
+  ],
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "index.html",
   "review": "REVIEW.md"
 }

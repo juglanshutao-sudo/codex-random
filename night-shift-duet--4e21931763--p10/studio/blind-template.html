@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>试听单 K17</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#e9e6db;color:#242e2a;font-family:"Noto Sans CJK SC",sans-serif;line-height:1.6}main{width:min(640px,calc(100% - 30px));margin:clamp(18px,7vh,80px) auto;background:#fffdf3;padding:clamp(22px,5vw,54px);border-top:8px solid #244e44}h1{margin:.15em 0;font:600 clamp(29px,5vw,43px)/1.25 "Noto Serif CJK SC",serif}h2{font-size:19px;margin:1.7em 0 .3em}p{margin:.6em 0 1.2em}audio{width:100%;margin-bottom:.6em}button,select,textarea,input{font:inherit;color:inherit}button,select{min-height:43px;background:white;border:1px solid #71877d;border-radius:3px;padding:6px 13px}button{cursor:pointer}button[type=submit]{background:#244e44;color:white}textarea,input{display:block;width:100%;padding:10px;margin:.4em 0 1em;border:1px solid #829389;border-radius:2px;background:white}label{display:block;margin:.75em 0 .25em;font-weight:600}ol{padding-left:1.5em}li{padding-bottom:.6em}li button{font-size:13px}li input{margin-bottom:.3em}small{color:#495b52;display:block}#status{min-height:1.6em}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b85026;outline-offset:2px}@media(max-width:420px){main{padding:20px}select{width:100%}}
+</style><main><h1>试听单 K17</h1><p>请先自行播放。听到值得记下的时刻，可以按下面的标记键。</p>
+<audio controls preload="metadata" aria-label="匿名音频 K17" src="data:audio/mpeg;base64,__AUDIO__"></audio>
+<form><button type="button" id="mark">标记此刻</button><ol id="marks"></ol><h2>听后记录</h2>
+<label for="experience">你听到了什么？有哪些变化或重复？</label><textarea id="experience" rows="4" required placeholder="按自己的听感写。若没有听出变化，也可如实填写。"></textarea>
+<label for="device">实际使用的播放设备</label><select id="device" required><option value="">请选择</option><option>扬声器</option><option>耳机</option><option>助听设备</option><option>其他设备</option><option>没有听到输出</option></select>
+<label for="prior">播放前看过作品介绍或乐谱吗？</label><select required id="prior"><option value="">请选择</option><option>没有</option><option>看过</option><option>不确定</option></select>
+<p><button type="submit">下载我的记录</button></p><small>记录只保存在你下载的 JSON 文件里；可自行决定是否交回。</small><p id="status" role="status"></p></form></main><script>
+const audio=document.querySelector('audio'), list=document.querySelector('#marks'), statusLine=document.querySelector('#status');
+const points=[]; let finished=0;
+audio.addEventListener('ended',()=>finished++);
+document.querySelector('#mark').onclick=()=>{
+ const second=Number(audio.currentTime.toFixed(3)),point={second,note:''};
+ const row=document.createElement('li'),label=document.createElement('label'),field=document.createElement('input'),del=document.createElement('button');
+ label.textContent=second.toFixed(1)+' 秒时听见了什么？';field.maxLength=500;field.oninput=()=>point.note=field.value;
+ label.append(field);del.type='button';del.textContent='移除此标记';del.onclick=()=>{points.splice(points.indexOf(point),1);row.remove()};
+ row.append(label,del);list.append(row);points.push(point);statusLine.textContent='已标记 '+second.toFixed(1)+' 秒。';
+};
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const body={schema:'listening-report/1',sample:'K17',audio_sha256:'__SHA__',device:document.querySelector('#device').value,
+ prior_knowledge:document.querySelector('#prior').value,description:document.querySelector('#experience').value,
+ marks:points,ended_events:finished,played_intervals:Array.from({length:audio.played.length},(_,i)=>[audio.played.start(i),audio.played.end(i)])};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)+'\n'],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='K17-listening.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),15000);statusLine.textContent='记录已生成。';
+};
+</script></html>
