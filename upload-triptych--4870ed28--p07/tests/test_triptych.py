@@ -18,7 +18,7 @@ PACKAGE = next(CLEAN.glob("*.deb")).name
 ORIGINAL = next(CLEAN.glob("*.changes")).read_text()
 
 
-class UploadTests(unittest.TestCase):
+class UploadFixture:
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -38,6 +38,8 @@ class UploadTests(unittest.TestCase):
             [sys.executable, str(BASE / "triptych.py"), "--json", str(path or self.path)],
             text=True, capture_output=True, timeout=5)
 
+
+class UploadTests(UploadFixture, unittest.TestCase):
     def test_dpkg_generated_sample(self):
         report = self.check()
         self.assertTrue(report["ok"])

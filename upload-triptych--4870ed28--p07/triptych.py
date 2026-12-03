@@ -9,6 +9,8 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
+import tempfile
 import sys
 
 FIELDS = {
@@ -22,7 +24,7 @@ FIELDS = {
 }
 REQUIRED = tuple(FIELDS)[:3]
 CANONICAL = {field.lower(): field for field in FIELDS}
-NAME = re.compile(r"[0-9a-zA-Z][-+:.,=0-9a-zA-Z_~]*")
+NAME = re.compile(r"[0-9a-zA-Z][-+:.,=0-9a-zA-Z_~]+")
 START = "-----BEGIN PGP SIGNED MESSAGE-----"
 SIGNATURE = "-----BEGIN PGP SIGNATURE-----"
 END = "-----END PGP SIGNATURE-----"
@@ -33,7 +35,7 @@ class ManifestError(ValueError):
     pass
 
 
-def load_manifest(path):
+def load_manifest(path, keyring=None):
     # Non-blocking open also lets us reject a FIFO supplied as the manifest.
     fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
     with os.fdopen(fd, "rb") as stream:
@@ -50,6 +52,8 @@ def load_manifest(path):
         raise ManifestError("control character in manifest")
     lines = list(enumerate(data.split("\n"), 1))
     if lines[0][1] != START:
+        if keyring is not None:
+            raise ManifestError("keyring verification requires a cleartext-signed manifest")
         return "unsigned", lines
 
     # The signature is opaque. Check only the envelope boundaries.
@@ -75,7 +79,30 @@ def load_manifest(path):
     end = remaining.index(END)
     if not any(remaining[:end]) or any(remaining[end + 1:]):
         raise ManifestError("empty signature block or trailing data")
-    return "cleartext-envelope-unverified", body
+    if keyring is None:
+        return "cleartext-envelope-unverified", body
+
+    # Use the exact snapshot read above. Parse only sqv's authenticated output.
+    # A private directory keeps the newly created output file inaccessible to
+    # other users; sqv will refuse to overwrite an existing path.
+    with tempfile.TemporaryDirectory() as folder:
+        verified = Path(folder) / "authenticated"
+        result = subprocess.run(
+            ["sqv", "--cleartext", "--keyring", str(keyring.resolve()),
+             "--output", str(verified), "/dev/stdin"],
+            input=raw, capture_output=True, check=False)
+        if result.returncode:
+            detail = result.stderr.decode("utf-8", errors="replace").strip()
+            raise ManifestError(f"signature verification failed: {detail}")
+        plaintext = verified.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    # Cleartext signatures ignore end-of-line blanks. Compare canonical lines
+    # before using their positions to map authenticated bytes to source lines.
+    canonical = plaintext.split("\n")
+    if canonical and canonical[-1] == "" and len(canonical) == len(body) + 1:
+        canonical.pop()
+    if [line.rstrip(" \t") for line in canonical] != [line.rstrip(" \t") for _, line in body]:
+        raise ManifestError("verified body does not match the cleartext envelope")
+    return "cleartext-signature-verified", [(number, value) for (number, _), value in zip(body, canonical)]
 
 
 def parse_lines(lines):
@@ -129,22 +156,26 @@ def read_rows(fields, issues):
         for number, text in values:
             parts = re.split(r"[ \t]+", text)
             if len(parts) != (5 if field == "Files" else 3):
-                issues.append(f"line {number}: wrong column count for {field}")
+                issues.append(f"line {number}: wrong column count for {field}: {text!r}")
                 continue
             digest, size, *metadata, name = parts
             if not NAME.fullmatch(name):
                 issues.append(f"line {number}: rejected filename {name!r}")
                 continue
-            if not re.fullmatch(rf"[0-9a-fA-F]{{{length}}}", digest):
-                issues.append(f"line {number}: invalid {algorithm} digest for {name}")
-                continue
+            row = dict(field=field, line=number, algorithm=algorithm, digest=None, size=None)
+            problems = []
+            if re.fullmatch(rf"[0-9a-f]{{{length}}}", digest):
+                row["digest"] = digest
+            else:
+                problems.append(f"invalid {algorithm} digest")
             # A Linux regular file offset fits in 63 bits. Bound int conversion.
             digits = size.lstrip("0") or "0"
-            if not re.fullmatch(r"[0-9]+", size) or len(digits) > 19 or int(digits) > 2**63 - 1:
-                issues.append(f"line {number}: invalid size for {name}")
-                continue
-            row = dict(field=field, line=number, algorithm=algorithm,
-                       digest=digest.lower(), size=int(digits))
+            if re.fullmatch(r"[0-9]+", size) and len(digits) <= 19 and int(digits) <= 2**63 - 1:
+                row["size"] = int(digits)
+            else:
+                problems.append("invalid size")
+            if problems:
+                row.update(raw=text, problems=problems)
             if metadata:
                 row.update(section=metadata[0], priority=metadata[1])
             artifacts[name].append(row)
@@ -183,18 +214,19 @@ def measure(directory, name, algorithms):
 
 
 def inspect_artifact(directory, name, rows, active):
-    issues = []
+    issues = [f'{r["field"]} line {r["line"]}: {problem}'
+              for r in rows for problem in r.get("problems", [])]
     for field in active:
         lines = [r["line"] for r in rows if r["field"] == field]
         if not lines:
             issues.append(f"missing entry in {field}")
         elif len(lines) > 1:
             issues.append(f"duplicate entries in {field} on lines {lines}")
-    if len({r["size"] for r in rows}) > 1:
+    if len({r["size"] for r in rows if r["size"] is not None}) > 1:
         issues.append("conflicting declared sizes")
     algorithms = {r["algorithm"] for r in rows}
     for algorithm in sorted(algorithms):
-        if len({r["digest"] for r in rows if r["algorithm"] == algorithm}) > 1:
+        if len({r["digest"] for r in rows if r["algorithm"] == algorithm and r["digest"] is not None}) > 1:
             issues.append(f"conflicting declared {algorithm} digests")
     actual = None
     try:
@@ -208,15 +240,15 @@ def inspect_artifact(directory, name, rows, active):
     if actual is not None:
         for row in rows:
             where = f'{row["field"]} line {row["line"]}'
-            if actual["size"] != row["size"]:
+            if row["size"] is not None and actual["size"] != row["size"]:
                 issues.append(f"{where}: size mismatch")
-            if actual["digests"][row["algorithm"]] != row["digest"]:
+            if row["digest"] is not None and actual["digests"][row["algorithm"]] != row["digest"]:
                 issues.append(f"{where}: digest mismatch")
     return dict(name=name, declarations=rows, actual=actual, issues=issues)
 
 
-def inspect(path, root):
-    signature, body = load_manifest(path)
+def inspect(path, root, keyring=None):
+    signature, body = load_manifest(path, keyring)
     fields, issues = parse_lines(body)
     active, grouped = read_rows(fields, issues)
     directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
@@ -235,6 +267,9 @@ def render(report):
     for item in report["artifacts"]:
         lines.append(f'\n{item["name"]}')
         for row in item["declarations"]:
+            if "raw" in row:
+                lines.append(f'  L{row["line"]} {row["field"]}  {row["raw"]}')
+                continue
             extra = f' {row["section"]} {row["priority"]}' if "section" in row else ""
             lines.append(f'  L{row["line"]} {row["field"]}  {row["size"]} B  {row["digest"]}{extra}')
         actual = item["actual"]
@@ -250,9 +285,10 @@ def main():
     parser.add_argument("manifest", type=Path, help="path to a Format 1.8 .changes")
     parser.add_argument("--root", type=Path, help="artifact directory (default: manifest directory)")
     parser.add_argument("--json", action="store_true", help="emit a structured report")
+    parser.add_argument("--keyring", type=Path, help="require a valid cleartext signature using this public keyring (requires sqv)")
     args = parser.parse_args()
     try:
-        report = inspect(args.manifest, args.root or args.manifest.parent)
+        report = inspect(args.manifest, args.root or args.manifest.parent, args.keyring)
     except (ManifestError, UnicodeError, OSError) as error:
         print(f"triptych: {error}", file=sys.stderr)
         return 2
