@@ -13,6 +13,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import tube
+sys.path.insert(0, str(ROOT/"evidence"))
+from memory import make
+from stem_check import compare
 
 
 def example(angle=45):
@@ -49,6 +52,58 @@ class Suite(unittest.TestCase):
         self.assertLess(np.max(abs(pcm)), 29205)
         self.assertTrue(np.any(pcm[-8*tube.RATE:]))
         self.assertFalse(np.any(pcm[-2*tube.RATE:]))
+
+    def test_edited_and_silent_score_sheets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            s = json.loads((ROOT/"tests/fixtures/two-scenes.json").read_text())
+            def perform(name, score):
+                src = tmp/(name + ".json")
+                src.write_text(json.dumps(score))
+                target = tmp/name
+                with contextlib.redirect_stdout(io.StringIO()):
+                    tube.main(["perform",str(src),str(target),"--format","wav"])
+                self.assertEqual(json.loads((target/"score.json").read_text()), score)
+                return (target/"listening-score.png").read_bytes()
+            first = perform("first", s)
+            retitled = perform("retitled", dict(s, title="雨 Rain"))
+            changed_row = dict(s, movements=[s["movements"][0], {"at": 1.44, "title":"Hold"}])
+            self.assertNotEqual(first, retitled)
+            self.assertNotEqual(first, perform("changed_row", changed_row))
+            silent = perform("flat", dict(s, gesture=[[0,0],[2,0]]))
+            self.assertNotEqual(silent, first)
+            self.assertEqual(tube.read_ledger(tmp/"flat/contacts.tsv")[1], [])
+            self.assertNotEqual(first, (ROOT/"demo/listening-score.png").read_bytes())
+
+    def test_stems_carry_contact_classes_and_sum_to_master(self):
+        self.assertEqual(compare(ROOT/"demo")["mismatching_samples"], 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for station, silent in [(0, "baffles"), (1, "caps")]:
+                take=root/str(station)
+                take.mkdir()
+                tube.write_ledger(take/"data.tsv",example(),[(0,0,station,1,18000)])
+                meta, hits=tube.read_ledger(take/"data.tsv")
+                mixed=tube.write_stems(take/"stems",meta,hits,"wav")
+                tube.write_audio(take/"suite.wav",mixed)
+                null=compare(take)
+                self.assertEqual(null["mismatching_samples"],0)
+                self.assertIsNone(null["stem_peaks_dbfs"][silent])
+                self.assertTrue(np.any(mixed))
+
+    def test_memory_pair(self):
+        rows, events = make()
+        meta, stored = tube.read_ledger(ROOT/"demo/memory/contacts.tsv")
+        self.assertEqual(events, stored)
+        for original, reset in [(rows[0], rows[1]), (rows[2], rows[3])]:
+            self.assertEqual([e for e in original["events"] if e[0] < .825],
+                             [e for e in reset["events"] if e[0] < .825])
+        self.assertEqual(rows[1]["first_station"], rows[3]["first_station"])
+        self.assertNotEqual(rows[0]["first_station"], rows[2]["first_station"])
+        self.assertTrue(all(r["first_direction"]==-1 for r in rows))
+        decoded=subprocess.check_output(["ffmpeg","-v","error","-i",
+                            str(ROOT/"demo/memory/memory.flac"),"-f","s16le","-"])
+        self.assertEqual(tube.stereo(meta,events).tobytes(),decoded)
 
     def test_invalid_ledger_reports_row(self):
         with tempfile.TemporaryDirectory() as tmp:

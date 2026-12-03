@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 import wave
 
+from listening import draw_score, validate_labels
+
 import numpy as np
 from scipy import signal
 
@@ -43,10 +45,11 @@ def check_score(s):
         prev = p[0]
     if gesture[0][0] != 0 or gesture[-1][0] != s["duration"]:
         raise ValueError("gesture must cover 0 through duration")
+    validate_labels(s)
     return s
 
 
-def simulate(s, start=None):
+def simulate(s, start=None, reset_at_tick=None):
     """Second-order lossy sliding, with static friction and finite contact dwell."""
     check_score(s)
     n = s["grains"]
@@ -60,6 +63,14 @@ def simulate(s, start=None):
     hits = []
     dt = 1 / TICK
     for tick in range(math.ceil(s["duration"] * TICK)):
+        if tick == reset_at_tick:
+            # Experimental counterfactual: keep particle identities and RNG
+            # stream, but discard their locations, velocities and dwell.
+            if start is None:
+                raise ValueError("the reset experiment needs an explicit starting position")
+            x.fill(start)
+            v.fill(0)
+            rest.fill(0)
         t = tick * dt
         tilt = math.sin(math.radians(np.interp(t + .5 * dt, times, angles)))
         rest -= dt
@@ -153,7 +164,7 @@ def impulse(station, variant, direction, seed):
     return attack * ((.75 if cap else .36)*ring + (.48 if cap else .98)*hiss)
 
 
-def stereo(meta, hits):
+def room_bus(meta, hits):
     frames = meta["frames"]
     mix = np.zeros((frames + 16000, 2))
     kernels = {}
@@ -176,14 +187,77 @@ def stereo(meta, hits):
         shift = round(delay*RATE)
         if shift < frames:
             master[shift:] += level*dry[:-shift, ::-1]
-    # Mild bus saturation and a fixed headroom target. Silence stays silent.
-    scale = np.max(np.abs(master))
-    if scale > 0:
-        master = np.tanh(2.05 * master / scale)
-        master *= .81 / np.max(np.abs(master))
-    fade = min(len(master), round(.035*RATE))
-    master[-fade:] *= np.linspace(1, 0, fade)[:, None]
-    return np.rint(master * 32767).astype("<i2")
+    return master
+
+
+def master_bus(bus, with_transfer=False):
+    """Return master PCM; optionally retain its per-sample shared stem gain."""
+    scale = np.max(np.abs(bus))
+    if scale:
+        pre_gain = 2.05 / scale
+        shaped = np.tanh(2.05 * bus / scale)
+        post_gain = .81 / np.max(np.abs(shaped))
+        shaped *= post_gain
+    else:
+        pre_gain = post_gain = 1.
+        shaped = np.zeros_like(bus)
+    fade = min(len(bus), round(.035*RATE))
+    envelope = np.linspace(1, 0, fade)[:, None]
+    if with_transfer:
+        # At exact cancellation use the derivative of tanh at zero.
+        gain = np.full_like(bus, pre_gain * post_gain)
+        np.divide(shaped, bus, out=gain, where=bus != 0)
+        gain[-fade:] *= envelope
+    shaped[-fade:] *= envelope
+    pcm = np.rint(shaped * 32767).astype("<i2")
+    return (pcm, gain) if with_transfer else pcm
+
+
+def stereo(meta, hits):
+    return master_bus(room_bus(meta, hits))
+
+
+def write_stems(path, meta, hits, ext):
+    """Split the mastered event mix into end plugs and interior baffles."""
+    path.mkdir()
+    bus = room_bus(meta, hits)
+    pcm, gain = master_bus(bus, with_transfer=True)
+    caps = room_bus(meta, [h for h in hits if h[2] in (0, LAST)])
+    cap_units = caps * gain * 32767
+    # Tie quantization to the released master when only caps are sounding.
+    cap_only = bus == caps
+    cap_units[cap_only] = pcm[cap_only]
+    del caps, gain, bus
+    max_units = max(1, np.max(np.abs(cap_units)), np.max(np.abs(pcm - cap_units)))
+    # 256 substeps per 16-bit LSB is unity 24-bit gain. Make both stems
+    # quieter together only if cancellation would overshoot 24-bit storage.
+    step = 256
+    while max_units * step >= 8388607:
+        step //= 2
+        if step == 0:
+            raise ValueError("stem dynamic range exceeds 24-bit PCM")
+    caps24 = np.rint(cap_units * step).astype(np.int32)
+    baffles24 = pcm.astype(np.int32)*step - caps24
+    for name, data in [("caps",caps24),("baffles",baffles24)]:
+        write_pcm24(path/(name+"."+ext), data)
+    info = dict(format="tilt-rain/stems-1", rate=RATE, frames=len(pcm),
+                stem_bits=24, master_bits=16, stem_codes_per_master_code=step,
+                sum_gain=256/step, domain="shared post-saturation gain, reflections and fade included",
+                reconstruct="(caps24 + baffles24) / stem_codes_per_master_code = master16")
+    (path/"mix.json").write_text(json.dumps(info, indent=2)+"\n", encoding="utf-8")
+    return pcm
+
+
+def write_pcm24(path, data):
+    # Convert signed ints to little-endian packed 24-bit PCM.
+    packed = data.astype("<i4",copy=False).view(np.uint8).reshape(-1,4)[:,:3].tobytes()
+    if path.suffix == ".wav":
+        with wave.open(str(path), "wb") as f:
+            f.setparams((2,3,RATE,0,"NONE","not compressed"))
+            f.writeframes(packed)
+    else:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s24le", "-ar", str(RATE),
+                        "-ac","2","-i","pipe:0","-f","flac",str(path)],input=packed,check=True)
 
 
 def write_audio(path, pcm):
@@ -209,6 +283,10 @@ def main(argv=None):
     r = sub.add_parser("replay", help="play a contact ledger into a FLAC or WAV file")
     r.add_argument("ledger", type=Path)
     r.add_argument("audio", type=Path)
+    r = sub.add_parser("stems", help="rebuild both aligned 24-bit stem files from a ledger")
+    r.add_argument("ledger", type=Path)
+    r.add_argument("output_dir", type=Path)
+    r.add_argument("--format", default="flac", choices=["flac", "wav"])
     a = cli.parse_args(argv)
     try:
         if a.action == "perform":
@@ -221,8 +299,22 @@ def main(argv=None):
                 take.mkdir()
                 ledger = take/"contacts.tsv"
                 write_ledger(ledger, s, hits)
-                write_audio(take/("suite." + a.format), stereo(*read_ledger(ledger)))
+                meta, contacts = read_ledger(ledger)
+                master = write_stems(take/"stems", meta, contacts, a.format)
+                write_audio(take/("suite." + a.format), master)
+                draw_score(s, hits, RATE, LAST, take/"listening-score.png")
+                (take/"score.json").write_text(json.dumps(s, ensure_ascii=False, indent=2)+"\n",
+                                              encoding="utf-8")
                 take.rename(a.output_dir)
+            print(f"{len(hits)} contacts → {a.output_dir}")
+        elif a.action == "stems":
+            if a.output_dir.exists():
+                raise ValueError("output directory already exists; choose a new directory")
+            meta, hits = read_ledger(a.ledger)
+            with tempfile.TemporaryDirectory(dir=a.output_dir.parent) as tmp:
+                part = Path(tmp)/"stems"
+                write_stems(part, meta, hits, a.format)
+                part.rename(a.output_dir)
             print(f"{len(hits)} contacts → {a.output_dir}")
         else:
             meta, hits = read_ledger(a.ledger)

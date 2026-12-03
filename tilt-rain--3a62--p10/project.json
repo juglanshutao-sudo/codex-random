@@ -7,7 +7,10 @@
   "core_mechanism": "以倾角驱动颗粒沿有挡片的筒体旅行和撞击，在接触时刻激发合成谐振，翻筒后原有颗粒位置延续",
   "main_user_action": "听并重演翻转雨声棒的三幕时间谱",
   "inputs_outputs": "倾转时间谱、种子→立体声组曲、碰撞事件/分轨和可编辑动作谱",
-  "title": "倒雨三章",
-  "status": "立项",
-  "version": "V0"
+  "title": "倒雨三章 · What the Hand Leaves",
+  "status": "V3 awaiting independent recheck",
+  "version": "V3",
+  "demo": "demo/suite.flac",
+  "review": "REVIEW.md",
+  "run": "python tube.py perform score.json my-take"
 }

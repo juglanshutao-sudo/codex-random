@@ -1,0 +1,11 @@
+{
+  "format": "tilt-rain/stems-1",
+  "rate": 44100,
+  "frames": 2513700,
+  "stem_bits": 24,
+  "master_bits": 16,
+  "stem_codes_per_master_code": 128,
+  "sum_gain": 2.0,
+  "domain": "shared post-saturation gain, reflections and fade included",
+  "reconstruct": "(caps24 + baffles24) / stem_codes_per_master_code = master16"
+}
