@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 TT = "{http://www.w3.org/ns/ttml}"
 PARAM = "{http://www.w3.org/ns/ttml#parameter}"
+STYLE = "{http://www.w3.org/ns/ttml#styling}"
 XML = "{http://www.w3.org/XML/1998/namespace}"
 TIMING = ("begin", "end", "dur", "timeContainer")
 LIMIT = 8 * 1024 * 1024
@@ -85,6 +86,10 @@ def validate_profile(tt):
             raise InputError("仅支持 xml:space=default")
         if el.tag in {TT + k for k in ("set", "animate", "animation", "audio", "image")}:
             raise InputError("当前文本导出不支持 " + el.tag.removeprefix(TT))
+        for property_name, default in (("display", "auto"), ("visibility", "visible"), ("opacity", "1")):
+            value = el.get(STYLE + property_name)
+            if value is not None and value.strip() != default:
+                raise InputError(f"纯文本导出不能保留可见性属性 tts:{property_name}={value!r}")
         for name in el.attrib:
             local = name.rsplit("}", 1)[-1]
             if local in {"condition", "repeatCount", "repeatDur"}:
