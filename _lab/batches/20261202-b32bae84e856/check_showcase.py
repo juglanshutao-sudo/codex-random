@@ -47,6 +47,12 @@ def main():
                 assert page.locator("#detail").is_hidden()
                 page.locator("#query").fill("")
                 page.locator("#category").select_option(value="")
+                page.locator("button[data-slot=P14]").click()
+                player = page.locator("audio")
+                player.evaluate("(a) => a.play()")
+                page.wait_for_function("document.querySelector('audio').currentTime > 0.25")
+                duration = player.evaluate("(a) => { a.pause(); return a.duration; }")
+                assert 36 < duration < 37, duration
                 page.locator("button[data-slot=P15]").click()
                 page.wait_for_function("document.querySelector('figure img')?.naturalWidth > 0")
                 assert page.locator("#slot").inner_text() == "P15"
@@ -55,7 +61,7 @@ def main():
                 link.click()
                 page.wait_for_selector("#object")
                 results.append(dict(viewport=name,width=width,height=height,
-                                    slots=16,query="P07",launched="P15",errors=list(problems)))
+                                    slots=16,query="P07",launched="P15",audio_seconds=duration,errors=list(problems)))
                 page.close()
             browser.close()
     finally:

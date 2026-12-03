@@ -16,6 +16,12 @@ def relative_file(directory, name):
 
 def preview(directory, demo):
     d = directory / demo if demo else directory
+    if d.suffix.lower() == ".wav" and d.is_file():
+        data = {"audio": relative_file(directory, demo)}
+        score = d.with_name("valves.svg")
+        if score.is_file():
+            data["image"] = relative_file(directory, str(score.relative_to(directory)))
+        return data
     if d.suffix.lower() in {".png", ".jpg", ".webp", ".svg"} and d.is_file():
         return {"image": relative_file(directory, demo)}
     pngs = sorted(p for p in directory.rglob("*.png")
