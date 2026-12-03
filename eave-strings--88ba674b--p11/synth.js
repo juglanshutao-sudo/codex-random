@@ -22,22 +22,46 @@ const Eave = (() => {
     }
     return {format:'eave-score/1',title:'穿堂风',seed:7319,wind,strings:NOTES.map((note,i)=>({angle:DEGREES[i],note}))};
   }
+  function portable(score){
+    const extended=score.solo!==undefined||score.turns?.some(Boolean);
+    return {...score,format:extended?'eave-score/2':'eave-score/1'};
+  }
   function validate(o){
     const number=(v,lo,hi)=>Number.isFinite(v)&&v>=lo&&v<=hi;
-    if(!o || o.format!=='eave-score/1')throw Error('需要 eave-score/1 格式的风谱。');
+    if(!o || !['eave-score/1','eave-score/2'].includes(o.format))throw Error('需要 eave-score/1 或 eave-score/2 格式的风谱。');
     if(typeof o.title!=='string'||!o.title.trim()||o.title.length>48)throw Error('曲名应为 1–48 个字符。');
     if(!Number.isInteger(o.seed)||!number(o.seed,0,4294967295))throw Error('阵风种子应为 0 至 4294967295 的整数。');
     if(!Array.isArray(o.wind)||o.wind.length!==CELLS||!o.wind.every(p=>Array.isArray(p)&&p.length===2&&number(p[0],0,1)&&number(p[1],0,360)))
       throw Error('风谱应含 97 个有效的风力与角度采样。');
     if(!Array.isArray(o.strings)||o.strings.length!==4||!o.strings.every(s=>s&&number(s.angle,0,360)&&Number.isInteger(s.note)&&number(s.note,36,72)))
       throw Error('四组弦均需要 0–360° 的迎风角与 C2–C5 范围的音高。');
-    return {format:o.format,title:o.title.trim(),seed:o.seed,wind:o.wind.map(p=>[...p]),strings:o.strings.map(s=>({angle:s.angle,note:s.note}))};
+    if(o.solo!==undefined&&(!Number.isInteger(o.solo)||o.solo<0||o.solo>3))throw Error('独听弦序号须为 0–3。');
+    if(o.turns!==undefined&&(!Array.isArray(o.turns)||o.turns.length!==CELLS-1||!o.turns.every(v=>Number.isInteger(v)&&Math.abs(v)<=1)))throw Error('转向补圈须含 96 个有效的区间。');
+    return {...(o.solo!==undefined?{solo:o.solo}:{}),...(o.turns?{turns:[...o.turns]}:{}),format:o.format,title:o.title.trim(),seed:o.seed,wind:o.wind.map(p=>[...p]),strings:o.strings.map(s=>({angle:s.angle,note:s.note}))};
   }
-  function sample(wind,t){
+  // Two fixed endpoints define a stroke independently of pointer event density.
+  function stroke(score,start,end,longWay){
+    const distance=end.i-start.i;
+    score.wind[start.i][1]=start.deg;score.wind[end.i][1]=end.deg;
+    let sweep=arc(start.deg,end.deg);
+    if(longWay)sweep+=sweep>0?-360:360;
+    const turns=score.turns||Array(CELLS-1).fill(0);
+    const first=Math.min(start.i,end.i),last=Math.max(start.i,end.i);
+    if(first>0)turns[first-1]=0;
+    if(last<CELLS-1)turns[last]=0;
+    for(let i=first+1;i<last;i++){
+      score.wind[i][1]=+wrap(start.deg+sweep*(i-start.i)/distance).toFixed(3);
+    }
+    for(let i=first;i<last;i++){
+      turns[i]=Math.round((sweep/distance-arc(score.wind[i][1],score.wind[i+1][1]))/360);
+    }
+    if(turns.some(Boolean))score.turns=turns;else delete score.turns;
+  }
+  function sample(wind,t,turns){
     if(t>DURATION)return [0,wind[CELLS-1][1]];
     const index=limit(t/DURATION*(CELLS-1),0,CELLS-1);
     const i=Math.floor(index), p=wind[i], q=wind[Math.min(CELLS-1,i+1)], f=index-i;
-    return [p[0]+(q[0]-p[0])*f,wrap(p[1]+arc(p[1],q[1])*f)];
+    return [p[0]+(q[0]-p[0])*f,wrap(p[1]+(arc(p[1],q[1])+360*(turns?.[i]||0))*f)];
   }
   function register(previous,speed){
     const edges=[.29,.51,.74];
@@ -58,14 +82,14 @@ const Eave = (() => {
     const pans=[-.75,.72,.42,-.48].map(p=>[Math.sqrt((1-p)/2),Math.sqrt((1+p)/2)]);
     function step(frames=80){
       for(let block=0;block<frames&&pos<n;block++){
-        const t=pos/RATE,[speed,dir]=sample(score.wind,t);
+        const t=pos/RATE,[speed,dir]=sample(score.wind,t,score.turns);
         state=(Math.imul(state,1664525)+1013904223)>>>0;
         gust=.976*gust+.024*(state/2147483648-1);
         const gains=[], goals=[], targetMix=[];
         for(let k=0;k<4;k++){
           const projection=Math.max(0,Math.cos(arc(score.strings[k].angle,dir)*Math.PI/180));
           const local=limit(speed*projection*(1+gust*.22),0,1);
-          const energy=local<.075?0:((local-.075)/.925)**1.3;
+          const energy=(score.solo!==undefined&&score.solo!==k)||local<.075?0:((local-.075)/.925)**1.3;
           active[k]=register(active[k],local);
           const a=energy>levels[k]?.035:.012;
           goals[k]=levels[k]+(energy-levels[k])*a;
@@ -109,6 +133,6 @@ const Eave = (() => {
     return bytes;
   }
   const noteName=n=>['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][n%12]+(Math.floor(n/12)-1);
-  return {RATE,STEP,DURATION,TAIL,CELLS,COLORS,NAMES,limit,wrap,arc,example,validate,sample,register,renderer,render,wav,noteName};
+  return {RATE,STEP,DURATION,TAIL,CELLS,COLORS,NAMES,limit,wrap,arc,stroke,example,portable,validate,sample,register,renderer,render,wav,noteName};
 })();
 if(typeof module!=='undefined')module.exports=Eave;
