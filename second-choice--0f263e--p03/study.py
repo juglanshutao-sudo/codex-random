@@ -9,6 +9,7 @@ import statistics
 from pathlib import Path
 
 from diagnostics import diagnose
+from service_cost import fee_value, order_at, order_lines
 from model import Shelf, check_probs, draw, fit, naive, optimal, pair, positive_int, replay, sale, validate_log
 
 ROOT = Path(__file__).resolve().parent
@@ -170,6 +171,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     fp = sub.add_parser("fit", help="infer from availability logs and solve order")
     fp.add_argument("log", type=Path)
+    fp.add_argument("--switch-cost",type=float,default=0.0,help="cost for each accepted substitution")
     fp.add_argument("--design", type=Path, default=DEFAULT)
     ep = sub.add_parser("experiment", help="generate replicate data and paired comparisons")
     ep.add_argument("--design", type=Path, default=DEFAULT)
@@ -178,12 +180,17 @@ def main():
     try:
         if args.command == "fit":
             shelf = Shelf.read(json.loads(args.design.read_text())["shelf"])
+            fee = fee_value(args.switch_cost)
             counts = read_csv(args.log)
             data = fit(counts)
             data["support"] = diagnose(counts, data)
             probs = (data["p_A"],data["p_B"],*data["switch"])
             if data["identified"]:
-                data["order"], data["predicted_daily_cost"] = optimal(probs,shelf)
+                lines = order_lines(probs,shelf)
+                stock = order_at(lines,fee)
+                base,swaps = lines[stock]
+                data.update(order=stock,predicted_daily_cost=base+fee*swaps,switch_cost=fee,
+                            expected_substitutions_per_day=swaps,zero_fee_order=order_at(lines,0))
             data["naive_order"], data["naive_predicted_daily_cost"] = optimal(naive(counts),shelf)
         else:
             data = run(args.design,args.out)

@@ -11,17 +11,15 @@ from experiment import BUDGETS, corpus, study
 from tuning import Chord, parse_score, solve
 
 
-def oracle(chords, budget, fixed):
+def oracle(chords, budget, fixed, anchor_index=0):
     # One independent correction variable per note occurrence plus the error bound.
     n = 3*len(chords)+1
     inequalities, rhs, equalities = [], [], []
     bounds = [(None, None)]*(n-1)+[(0., None)]
-    bounds[0] = (0., 0.)
     first, previous = {}, {}
     for t, chord in enumerate(chords):
         root = 3*t
-        if t:
-            bounds[root] = (-budget, budget)
+        bounds[root] = (0., 0.) if t == anchor_index else (-budget, budget)
         third = 3 if chord.minor else 4
         steps = [0, third, 7]
         ratios = [10, 12, 15] if chord.minor else [4, 5, 6]

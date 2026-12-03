@@ -57,7 +57,9 @@ class Edge:
     reason: str
 
 
-def constraint_graph(chords, budget, mode):
+def constraint_graph(chords, budget, mode, anchor_index=0):
+    if not 0 <= anchor_index < len(chords):
+        raise ValueError('anchor event must be within the score')
     if not math.isfinite(budget) or budget < 0:
         raise ValueError('root budget must be finite and nonnegative')
     if mode not in ('fixed', 'adaptive'):
@@ -85,7 +87,7 @@ def constraint_graph(chords, budget, mode):
     dense = {}
     ids = [dense.setdefault(find(i), len(dense)) for i in range(len(parent))]
     nodes = [ids[t:t+3] for t in range(0, len(ids), 3)]
-    anchor = nodes[0][0]
+    anchor = nodes[anchor_index][0]
     edges = []
     for t, (c, row) in enumerate(zip(chords, nodes)):
         edges.extend((Edge(anchor, row[0], budget, 0, f'{t+1}:{c.name} root upper'),
@@ -139,8 +141,8 @@ def measure(chords, offsets):
                 max_return_cents=max(abs(a-b) for a, b in zip(offsets[0], offsets[-1])))
 
 
-def solve(chords, budget, mode):
-    nodes, edges, size = constraint_graph(chords, budget, mode)
+def solve(chords, budget, mode, anchor_index=0):
+    nodes, edges, size = constraint_graph(chords, budget, mode, anchor_index)
     zero_solution, _ = feasibility(size, edges, 0.)
     if zero_solution is None:
         low, high = 0., 16.  # Equal temperament bounds all three deviations by 16 cents.
@@ -156,7 +158,7 @@ def solve(chords, budget, mode):
         lower = -sum(e.base for e in cycle) / sum(e.stretch for e in cycle)
     else:
         dist, lower, cycle = zero_solution, 0., []
-    origin = dist[nodes[0][0]]
+    origin = dist[nodes[anchor_index][0]]
     offsets = [[dist[i]-origin for i in row] for row in nodes]
     metrics = measure(chords, offsets)
     return dict(mode=mode, root_budget_cents=budget, metrics=metrics,
