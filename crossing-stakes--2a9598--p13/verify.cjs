@@ -25,13 +25,18 @@ const gate=['pick:1','roll','pick:0','roll','pick:0'];
 fixture('anchor-ridge',[...gate,'anchor:0','roll']);
 fixture('anchor-stream',[...gate,'anchor:1','roll']);
 fixture('camp-early',[...gate,'anchor:1','bank']);
-fixture('cascade',seek(s=>s.trace.length>=2 && s.trace[1].from>s.trace[1].to));
+const cascade=seek(s=>s.trace.length>=2 && s.trace[1].from>s.trace[1].to);
+fixture('cascade',cascade);
+const prevented=cascade.map(c=>c==='anchor:0'?'anchor:1':c);
+fixture('cascade-prevented',prevented);
+assert.deepEqual(G.replay('024',cascade).pos,[0,2]);
+assert.deepEqual(G.replay('024',prevented).pos,[2,3]);
 fixture('win',seek(s=>s.result==='win'));
 fixture('loss',seek(s=>s.result==='loss'));
-let cascade=0, boards=0;
+let linked=0, boards=0;
 for(let a=0;a<=9;a++)for(let b=0;b<=9;b++)for(let aa=0;aa<=a;aa++)for(let ab=0;ab<=b;ab++)for(let r=0;r<2;r++){
  const t=G.slide([a,b],[aa,ab],r);assert.ok(t.end[0]>=aa&&t.end[1]>=ab);
  assert.ok(t.end[0]<=a&&t.end[1]<=b&&t.trace.length<=3);
- if(t.trace.length>1)cascade++;boards++;
+ if(t.trace.length>1)linked++;boards++;
 }
-console.log('checked',boards,'slide states including',cascade,'linked slides');
+console.log('checked',boards,'slide states including',linked,'linked slides');

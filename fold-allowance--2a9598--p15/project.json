@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P15",
+  "slot": "P15",
+  "title": "Fold Allowance · 书芯进退尺",
+  "category": "D",
+  "owner": "/root/p15",
+  "project_path": "fold-allowance--2a9598--p15",
+  "purpose": "小册印制者补偿骑马订内外纸张的爬移",
+  "main_user_action": "导入原稿、编排阅读顺序、指定各手纸厚或折样尺寸，导出制版及校样",
+  "core_mechanism": "从外层封面起按每手层位生成单页镜像位移并裁入固定页框，将实物量尺与书页矢量写入实际尺寸 PDF",
+  "technology": "Python CLI / PyMuPDF / PDF / CSV / Poppler 独立反读",
+  "keywords": ["爬移补偿","骑马订","折手","印前","PDF","纸厚","标尺"],
+  "version": "V1",
+  "status": "V1 已冻结，待独立复核",
+  "entry": "README.md",
+  "demo": "example/output/proof.pdf",
+  "preview": "evidence/inner-proof.png",
+  "run": "python -B booklet.py example/fieldbook.json my-proof",
+  "evidence": ["evidence/v0.txt","evidence/v1.txt","evidence/press-coordinates.csv","evidence/inner-proof.png","example/output/press.pdf","example/output/sheets.csv"]
+}
