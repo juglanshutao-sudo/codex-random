@@ -8,11 +8,11 @@
   "title": "轮廓距离铸模 · Contour Field",
   "category": "G",
   "core_mechanism": "解析二次曲线驻点搜索、有效填充边界选择与半开绕数扫描，输出单通道纹理及多尺度重建误差。",
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python -B contour.py bake examples/keel.json cast --size 48 --range 6 --proof 18 48 144",
   "demo": "demo/proof-plate.png",
-  "review": null,
+  "review": "REVIEW.md",
   "keywords": [
     "二次贝塞尔",
     "有符号距离场",
@@ -37,5 +37,6 @@
     ]
   ],
   "v1_review": "../_lab/batches/20261202-b2cfc3913f/reviews/systems/P16.md",
-  "phase_demo": "demo/phase-plate.png"
+  "phase_demo": "demo/phase-plate.png",
+  "v1_commit": "63018d0b26d85b6a208b4904d9ee37bb0d54f3f7"
 }

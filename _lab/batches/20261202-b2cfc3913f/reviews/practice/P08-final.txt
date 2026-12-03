@@ -1,0 +1,53 @@
+snapshot 9452ab6f2acc76f0c1560cb19d84812bbe8bcf06 scent-stock-sheet--b2cf--p08 1e22a8a228f0dc9a920c909046b237a8c21fcc34
+python 3.12.14 x86_64 project scent-stock-sheet--b2cf--p08
+$ python -B -m unittest -v 
+exit 0 stderr test_output_recovery (test_plan.TransferTests.test_output_recovery) ... ok
+test_scale_resolution (test_plan.TransferTests.test_scale_resolution) ... ok
+test_stronger_and_weaker_stock (test_plan.TransferTests.test_stronger_and_weaker_stock) ... ok
+test_template_roundtrip (test_plan.TransferTests.test_template_roundtrip) ... ok
+test_exact_decimal_and_recurring (test_precision.PrecisionTests.test_exact_decimal_and_recurring) ... ok
+test_feasible_ties (test_precision.PrecisionTests.test_feasible_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.096s
+
+OK
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock.csv --format json --out TEMP/weigh.json --carrier DPG 
+exit 0 stderr 
+normal reopened JSON {'status': 'ready', 'original_total_g': '10', 'original_net_g': '8.65', 'balance_g': '0.5', 'scale_top_g': '0.5', 'scale_net_g': '8.65'}
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock.csv --format csv --out TEMP/weigh.csv 
+exit 0 stderr 
+reopened CSV [('stock', 'Ambroxan', '0.5'), ('top_up', '未注明', '0.5')]
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock-weak.csv --format json --out TEMP/weigh.json 
+exit 3 stderr 
+weak {'status': 'infeasible', 'min_batch_for_this_net_g': '11', 'balance_g': '-1', 'max_strength_pct': '865/11'}
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock.csv --format json --out TEMP/weigh.json --step 0 
+exit 2 stderr 输入或文件错误：--step 必须大于零
+bad step preserves previous report 2 True
+$ python -B stock_sheet.py TEMP/formula.csv --template --out TEMP/stock.csv 
+exit 0 stderr 
+template generated Material,Stock (%),Carrier
+A,99.99999999999999999,
+$ python -B stock_sheet.py TEMP/formula.csv --stock TEMP/stock.csv --format json --out TEMP/weigh.json --batch 1 
+exit 0 stderr 
+precise input roundtrip 0
+read back [{'material': 'A', 'weighed_g': '1', 'pct': '99.99999999999999999', 'net_g': '0.9999999999999999999', 'carrier': '未注明', 'carrier_g': '0.0000000000000000001'}] [{'material': 'A', 'share_pct': '100', 'stock_pct': '99.99999999999999999', 'net_g': '0.9999999999999999999', 'stock_g': '1', 'carrier': '未注明', 'carried_g': '0.0000000000000000001', 'scale_stock_g': '1', 'scale_net_g': '0.9999999999999999999', 'net_error_mg': '0', 'cumulative_g': '1', 'scale_share_pct': '100'}] {'status': 'ready', 'balance_g': '0'}
+$ python -B stock_sheet.py TEMP/formula.csv --template --out TEMP/stock.csv 
+exit 0 stderr 
+$ python -B stock_sheet.py TEMP/formula.csv --stock TEMP/stock.csv --format json --out TEMP/weigh.json --batch 1 --step 0.1 
+exit 0 stderr 
+nearest ties case 0 {'status': 'approximate', 'reasons': []}
+balanced plan A/B/C 0.1/0.2/0.7 total 1 max error 1/20
+round trip precise pct, stock, error 99.99999999999999999 99.99999999999999999 0 ready
+round trip precise pct, stock, error 0.000000000000000000000000000001 0.000000000000000000000000000001 0 ready
+round trip precise pct, stock, error 99.999999999999999999999999999999 99.999999999999999999999999999999 0 ready
+repeating JSON net (X/Y) and conservation 1/3 2/3 1
+centigrams (15, 15, 70) permitted integer ticks [(1, 1, 7), (1, 2, 7), (2, 1, 7)] returned (['0.1', '0.2', '0.7'], ['A'], 'approximate')
+centigrams (5, 15, 80) permitted integer ticks [(1, 1, 8)] returned (['0.1', '0.1', '0.8'], ['B'], 'approximate')
+centigrams (5, 5, 90) permitted integer ticks [] returned ([None, None, None], [], 'resolution_blocked')
+centigrams (16, 16, 68) permitted integer ticks [] returned ([None, None, None], [], 'resolution_blocked')
+centigrams (4, 16, 80) permitted integer ticks [] returned ([None, None, None], [], 'resolution_blocked')
+centigrams (15, 25, 60) permitted integer ticks [(1, 2, 6), (1, 3, 6), (2, 2, 6)] returned (['0.1', '0.3', '0.6'], ['A'], 'approximate')
+centigrams (15, 35, 50) permitted integer ticks [(1, 3, 5), (1, 4, 5), (2, 3, 5)] returned (['0.1', '0.4', '0.5'], ['A'], 'approximate')
+centigrams (30, 30, 40) permitted integer ticks [(3, 3, 4)] returned (['0.3', '0.3', '0.4'], [], 'ready')
+all 40 CLI plans agree with exhaustive oracle on nearest grid and positive dose, including infeasible cases

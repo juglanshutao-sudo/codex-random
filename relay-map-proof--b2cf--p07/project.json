@@ -8,11 +8,11 @@
   "owner": "/root/p07",
   "category": "C",
   "core_mechanism": "按阶段和路线族解析有序分图，保留有方向、可重复赛段的每次出现，按可比组汇总并对照基准，证书可从原始 IOF XML 重算。",
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python proof.py serve",
   "demo": "demo/pine-proof.html",
-  "review": null,
+  "review": "REVIEW.md",
   "keywords": [
     "定向运动",
     "IOF CourseData",
@@ -20,5 +20,7 @@
     "多重集",
     "赛前核对",
     "Purple Pen"
-  ]
+  ],
+  "exploratory": false,
+  "v1_commit": "846f8b79903ae97a44fd0d1b0573e30214fc9f8d"
 }

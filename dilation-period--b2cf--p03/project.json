@@ -13,16 +13,21 @@
     "格点",
     "互反定理"
   ],
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python -B study.py inspect --grid 6 --move Cx+",
   "demo": "REPORT.md",
-  "review": null,
+  "review": "REVIEW.md",
   "evidence": [
     "PROTOCOL.md",
     "evidence/cases.jsonl",
     "evidence/counts.csv",
     "evidence/v0.txt",
     "ITERATIONS.md"
-  ]
+  ],
+  "slot": "P03",
+  "owner": "/root/p03",
+  "path": "dilation-period--b2cf--p03",
+  "exploratory": true,
+  "v1_commit": "5dc2f90504ad1b0b5bd6fa81d31e20b5b7d4a05c"
 }

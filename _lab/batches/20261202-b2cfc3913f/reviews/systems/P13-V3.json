@@ -1,0 +1,40 @@
+{
+  "product_digits": 4401,
+  "verified_gap": "0",
+  "explicit_limit_certificate": [
+    2,
+    0
+  ],
+  "explicit_limit_details": [
+    2,
+    0
+  ],
+  "cancel_summary": "verified optimal | cost=0 dual=0 gap=0",
+  "ledgers_original_and_shifted": {
+    "harbor": [
+      {
+        "nodes": 35,
+        "arcs": 12,
+        "cost": 47
+      },
+      {
+        "nodes": 35,
+        "arcs": 12,
+        "cost": 47
+      }
+    ],
+    "rebate": [
+      {
+        "nodes": 2,
+        "arcs": 2,
+        "cost": 4
+      },
+      {
+        "nodes": 2,
+        "arcs": 2,
+        "cost": 4
+      }
+    ]
+  },
+  "demo": "  nodes 2 + arcs 2 = lower bound 4 | paid 4 | gap 0"
+}

@@ -8,11 +8,11 @@
   "path": "sundown-porters--b2cf--p12",
   "category": "B",
   "core_mechanism": "在八相逐拍旋转的院图上推动遮阳柱、等待和换影，按推后柱位检验落脚点是否连续两拍遮阴。",
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python -m http.server 8712 --bind 127.0.0.1",
   "demo": "demo.html",
-  "review": "../_lab/batches/20261202-b2cfc3913f/reviews/visual/P12.md",
+  "review": "REVIEW.md",
   "keywords": [
     "两拍遮阴",
     "推柱",
@@ -35,5 +35,7 @@
     "evidence/v3/trial-push-after.png",
     "evidence/v3/trial-committed-route.json",
     "evidence/v3/campaign/final-dispatch.json"
-  ]
+  ],
+  "exploratory": false,
+  "v1_commit": "fe7cd8c569c8bd2621ce87e596bde1723ccdb7ba"
 }

@@ -8,12 +8,12 @@
   "title": "一张纸的两岸",
   "category": "A",
   "core_mechanism": "原创渡口三联叙事。离散纤维阻力场中的手势约束最短路径生成共享断口，互补 RGBA 画片能合原，版谱可重演。",
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python -m http.server 8111 --bind 127.0.0.1",
   "demo": "evidence/v3/departure-bend.png",
   "entry": "index.html",
-  "review": "../_lab/batches/20261202-b2cfc3913f/reviews/visual/P11.md",
+  "review": "REVIEW.md",
   "keywords": [
     "互动艺术",
     "手势撕纸",
@@ -36,5 +36,7 @@
       "node",
       "check_fibers.js"
     ]
-  ]
+  ],
+  "exploratory": false,
+  "v1_commit": "e907e2a71723ea2d79edb47a1fc85f8be9f01ffc"
 }

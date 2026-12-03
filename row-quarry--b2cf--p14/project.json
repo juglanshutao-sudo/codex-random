@@ -12,11 +12,11 @@
   "main_user_action": "改变锁音与节拍，选择一个候选，将 P/I/R/RI 变形写入双声部。",
   "inputs_outputs": "JSON 音级与音程、编配 → 候选、可回查乐谱、分轨 MIDI、立体声 WAV",
   "version": "V3",
-  "status": "V2 审查修正及 V3 声部比较完成，待独立复验",
+  "status": "完成 · 独立复验通过",
   "run": "python3 -B quarry.py compare examples/faultline.json",
   "verify": "python3 -B -m unittest -v && python3 -B quarry.py verify examples/faultline",
   "demo": "examples/faultline/duet.wav",
-  "review": "evidence/review.md",
+  "review": "REVIEW.md",
   "research": false,
   "keywords": [
     "十二音",
@@ -26,5 +26,7 @@
     "双声部",
     "MIDI",
     "WAV"
-  ]
+  ],
+  "exploratory": false,
+  "v1_commit": "a46d977a8412cf80946144fe955af34e52ce6b8c"
 }

@@ -1,5 +1,7 @@
 # 接力分图公平性校样
 
+[V3 独立复验与冻结版本](REVIEW.md)
+
 定向赛印地图前，技术监督可以用路线设计软件导出的 IOF 3.0 CourseData，核对同组每队合计跑过哪些有向赛段、各跑几次，再把一张异常配图追到队号和棒次。
 
 [直接打开松岭林场校样单](demo/pine-proof.html) · [Purple Pen 真实两队分图单](demo/purple-proof.html) · [需求与样本许可](SOURCES.md)

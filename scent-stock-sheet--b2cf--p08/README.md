@@ -1,5 +1,7 @@
 # 调香母液换算称量单
 
+[V3 独立复验与冻结版本](REVIEW.md)
+
 同一张 10.00 g 原配方中，1.00 g、10% 的 Ambroxan 提供 0.10 g 净香料。换用 20% 母液后只需称 0.50 g，差出的 0.50 g 可以补加载体。换用 5% 母液时则超出目标批重 1 g。程序会列出造成超量的材料及可达到的最高净香料占比。
 
 从本目录运行 `python -B stock_sheet.py` 即可看七行配方的换算。只需 Python 3.9+ 标准库。[默认称量单](demo/weigh.txt) · [逐料 CSV](demo/weigh.csv) · [可复算 JSON](demo/weigh.json)

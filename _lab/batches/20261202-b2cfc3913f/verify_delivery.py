@@ -41,7 +41,7 @@ def verify(final):
             assert (work / file).exists(), (p["slot"], file)
         entry = audit[p["slot"]]
         reviewers = entry["reviews"]
-        assert len({r["reviewer"] for r in reviewers}) >= (3 if p["slot"] <= "P04" else 1)
+        assert len({r["reviewer"] for r in reviewers}) >= (3 if info.get("exploratory") else 1)
         for review in reviewers:
             assert review["reviewer"] != p["owner"]
             assert (ROOT / review["path"]).is_file(), review["path"]

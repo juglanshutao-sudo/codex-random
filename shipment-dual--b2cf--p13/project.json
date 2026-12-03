@@ -4,11 +4,11 @@
   "batch_id": "20261202-b2cfc3913f",
   "category": "G",
   "core_mechanism": "消去合同下界，辅助最大流找可行基线或阻割；全图残量负环消除，导出逐弧可独立验证的整数对偶势。",
-  "status": "V3 frozen; V1 independently reviewed, V2/V3 awaiting recheck",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python3 -B demo.py",
   "demo": "demo.py",
-  "review": "../_lab/batches/20261202-b2cfc3913f/reviews/systems/P13.md",
+  "review": "REVIEW.md",
   "keywords": [
     "最小费用流",
     "下界运输",
@@ -16,5 +16,10 @@
     "割证书",
     "独立验算",
     "negative cycle"
-  ]
+  ],
+  "slot": "P13",
+  "owner": "/root/p13",
+  "path": "shipment-dual--b2cf--p13",
+  "exploratory": false,
+  "v1_commit": "f319a9e845a490cb83d9433e3ff7623130eccdbb"
 }

@@ -4,16 +4,21 @@
   "batch_id": "20261202-b2cfc3913f",
   "category": "F",
   "core_mechanism": "固定清册顺序，折叠规模累计边界精确划分均匀起点，复原联合包含矩阵和 HT 设计方差",
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "version": "V3",
   "run": "python pps.py --all --start 0",
   "demo": "output/results.json",
-  "review": "",
+  "review": "REVIEW.md",
   "keywords": [
     "PPS",
     "系统抽样",
     "包含概率",
     "有限总体",
     "设计方差"
-  ]
+  ],
+  "slot": "P02",
+  "owner": "/root/p02",
+  "path": "pps-circuit--b2cf--p02",
+  "exploratory": true,
+  "v1_commit": "fbc925881c38343fea87f26d24682fca4a4f10ef"
 }

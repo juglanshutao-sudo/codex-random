@@ -1,0 +1,307 @@
+{
+  "ref": "19a362caa371043da8d859b8651359d1b7009b42",
+  "python": "3.12.14",
+  "node": "v24.22.3",
+  "projects": [
+    {
+      "slot": "P01",
+      "path": "bragg-breadth--b2cf--p01",
+      "tree": "0d3ac00a43fced55d38ac1aa05769ea6f776d0c1",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 17 tests in 0.016s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "path": "pps-circuit--b2cf--p02",
+      "tree": "449a56e1fa04625fc03d8b62f41ecca6e566167f",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 4 tests in 0.395s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "path": "dilation-period--b2cf--p03",
+      "tree": "ba13e9d52d5f17f49fc9315b1303a84aa62d8a5a",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 5 tests in 0.134s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "path": "agreement-margins--b2cf--p04",
+      "tree": "fe12f79564ca1c140d9218151ed137970d31d3e2",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 4 tests in 0.057s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "path": "earth-turn-sheet--b2cf--p05",
+      "tree": "b4113850f642a5de56a22d647b2f5ac9c73d2940",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 11 tests in 0.008s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "path": "stableford-return--b2cf--p06",
+      "tree": "3d95fef14db4ddca69711df0ec896078495ebee9",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 7 tests in 0.487s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "path": "relay-map-proof--b2cf--p07",
+      "tree": "18b5775c077ceab2dd146341ac8bda9ef4296c06",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 14 tests in 0.031s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "path": "scent-stock-sheet--b2cf--p08",
+      "tree": "1e22a8a228f0dc9a920c909046b237a8c21fcc34",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 6 tests in 0.096s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "path": "pennant-vector--b2cf--p09",
+      "tree": "d5d9b325359c26bfd0fff4aa76462ae6627120f3",
+      "runs": [
+        {
+          "command": [
+            "node",
+            "verify.js"
+          ],
+          "exit_code": 0,
+          "output": "larch 6 turns, BFS layers: 1,8,57,200,430,691\nsplit 6 turns, BFS layers: 1,8,55,206,403,715\nhook 14 turns, BFS layers: 1,8,39,114,195,280,362,542,556,641,787,1087,1396,1581\nsplit alternatives: X=7, Y=6 brake: {\"atTurn\":5,\"position\":[13,7],\"velocity\":[3,-1],\"brake\":[-1,0],\"brakeRemaining\":9,\"coastRemaining\":10,\"coastThen\":[[-1,1],[-1,0],[-1,0],[-1,-1],[0,-1],[-1,0],[-1,1],[-1,1],[-1,0]]}\nGeometry, flags, ordered crossings, terminal state, record validation: passed."
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "path": "veneer-pairs--b2cf--p10",
+      "tree": "07b473bceb057a0e3f46d8a7e90fb505cdb5b168",
+      "runs": [
+        {
+          "command": [
+            "node",
+            "tests/spike.cjs"
+          ],
+          "exit_code": 0,
+          "output": "circle 12 hole 12.14424636131007 insert 12.144243338897844 gap 0.000003022412224273907\ncircle 28 hole 28.14424636131007 insert 28.144243338897844 gap 0.000003022412224273907\nzero bevel; neutral angle; swapped unequal layers; winding; reflection; collapsed waist OK"
+        },
+        {
+          "command": [
+            "node",
+            "tests/review-fit.cjs"
+          ],
+          "exit_code": 0,
+          "output": "✔ nominal strip 0.20 mm at 0.40 mm kerf (6.559571ms)\n✔ nominal strip 0.40 mm at 0.40 mm kerf (2.344278ms)\n✔ nominal strip 2.00 mm at 0.40 mm kerf (1.169069ms)\n✔ separated at the entry face, fused on the lower base face (0.508575ms)\n✔ base reaches the board edge exactly at a 2 mm kerf (0.447774ms)\n✔ board breach on the lower face stays at the same physical point when viewed from behind (0.4715ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 19.877881"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "path": "two-torn-shores--b2cf--p11",
+      "tree": "cff1e205d7865d85126db162ee04a973ccb5be15",
+      "runs": [
+        {
+          "command": [
+            "node",
+            "check_tear.js"
+          ],
+          "exit_code": 0,
+          "output": "{\n  \"pixelChecks\": 3600000,\n  \"seedComparisons\": 6,\n  \"changedRows\": 3184,\n  \"invalidInputs\": 8\n}"
+        },
+        {
+          "command": [
+            "node",
+            "check_fibers.js"
+          ],
+          "exit_code": 0,
+          "output": "{\n  \"rows\": 599,\n  \"handChangesWithCutFixed\": 518,\n  \"seedChangesWithCutFixed\": 599,\n  \"angleDegrees\": [\n    -71.43185248029035,\n    54.15157380797675\n  ],\n  \"lengthPixels\": [\n    1.6503235359495507,\n    13.145582062082045\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "path": "sundown-porters--b2cf--p12",
+      "tree": "81392b9674a905da9b093bd7c0ac38cf7fa0ffe6",
+      "runs": [
+        {
+          "command": [
+            "node",
+            "tests/edges.mjs"
+          ],
+          "exit_code": 0,
+          "output": "OK: occlusion by posts and walls; push jam; fixed post; two-phase exposure; undo reconstruction; terminal guard; phase wrap."
+        },
+        {
+          "command": [
+            "node",
+            "tests/campaign.mjs"
+          ],
+          "exit_code": 0,
+          "output": "[\n  {\n    \"id\": 1,\n    \"name\": \"门廊初照\",\n    \"path\": \"RRRRU\",\n    \"turns\": 5,\n    \"pushes\": 0,\n    \"transfers\": 1,\n    \"visited\": 20,\n    \"noPush\": {\n      \"path\": \"RRRRU\",\n      \"visited\": 20\n    },\n    \"noWait\": {\n      \"path\": \"RRRRU\",\n      \"visited\": 12\n    },\n    \"actions\": [\n      {\n        \"beat\": 1,\n        \"action\": \"R\",\n        \"position\": 23,\n        \"phase\": 0,\n        \"nextPhase\": 1,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 2,\n        \"action\": \"R\",\n        \"position\": 24,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          0\n        ],\n        \"nextShade\": [\n          1\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 3,\n        \"action\": \"R\",\n        \"position\": 25,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 4,\n        \"action\": \"R\",\n        \"position\": 26,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 5,\n        \"action\": \"U\",\n        \"position\": 19,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"won\"\n      }\n    ]\n  },\n  {\n    \"id\": 2,\n    \"name\": \"钟楼候影\",\n    \"path\": \"RUWRRDRRR\",\n    \"turns\": 9,\n    \"pushes\": 0,\n    \"transfers\": 1,\n    \"visited\": 57,\n    \"noPush\": {\n      \"path\": \"RUWRRDRRR\",\n      \"visited\": 57\n    },\n    \"noWait\": {\n      \"path\": null,\n      \"visited\": 25\n    },\n    \"actions\": [\n      {\n        \"beat\": 1,\n        \"action\": \"R\",\n        \"position\": 22,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 2,\n        \"action\": \"U\",\n        \"position\": 15,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 3,\n        \"action\": \"W\",\n        \"position\": 15,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\",\n          3\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 4,\n        \"action\": \"R\",\n        \"position\": 16,\n        \"phase\": 0,\n        \"nextPhase\": 1,\n        \"nowShade\": [\n          3\n        ],\n        \"nextShade\": [\n          0\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 5,\n        \"action\": \"R\",\n        \"position\": 17,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 6,\n        \"action\": \"D\",\n        \"position\": 24,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 7,\n        \"action\": \"R\",\n        \"position\": 25,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 8,\n        \"action\": \"R\",\n        \"position\": 26,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 9,\n        \"action\": \"R\",\n        \"position\": 27,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"won\"\n      }\n    ]\n  },\n  {\n    \"id\": 3,\n    \"name\": \"轨柱转角\",\n    \"path\": \"RURDRR\",\n    \"turns\": 6,\n    \"pushes\": 2,\n    \"transfers\": 2,\n    \"visited\": 36,\n    \"noPush\": {\n      \"path\": null,\n      \"visited\": 8\n    },\n    \"noWait\": {\n      \"path\": \"RURDRR\",\n      \"visited\": 16\n    },\n    \"actions\": [\n      {\n        \"beat\": 1,\n        \"action\": \"R\",\n        \"position\": 9,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 2,\n        \"action\": \"U\",\n        \"position\": 2,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 3,\n        \"action\": \"R\",\n        \"position\": 3,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\",\n          3\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 4,\n        \"action\": \"D\",\n        \"position\": 10,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          0\n        ],\n        \"nextShade\": [\n          1\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 5,\n        \"action\": \"R\",\n        \"position\": 11,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          0\n        ],\n        \"nextShade\": [\n          1\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 6,\n        \"action\": \"R\",\n        \"position\": 12,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\",\n          0\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"won\"\n      }\n    ]\n  },\n  {\n    \"id\": 4,\n    \"name\": \"窄巷接影\",\n    \"path\": \"WDRRRURR\",\n    \"turns\": 8,\n    \"pushes\": 3,\n    \"transfers\": 4,\n    \"visited\": 23,\n    \"noPush\": {\n      \"path\": null,\n      \"visited\": 17\n    },\n    \"noWait\": {\n      \"path\": null,\n      \"visited\": 1\n    },\n    \"actions\": [\n      {\n        \"beat\": 1,\n        \"action\": \"W\",\n        \"position\": 15,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 2,\n        \"action\": \"D\",\n        \"position\": 22,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          0\n        ],\n        \"nextShade\": [\n          4\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 3,\n        \"action\": \"R\",\n        \"position\": 23,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          2\n        ],\n        \"nextShade\": [\n          4\n        ],\n        \"pushed\": 0,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 4,\n        \"action\": \"R\",\n        \"position\": 24,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          2\n        ],\n        \"nextShade\": [\n          4\n        ],\n        \"pushed\": 0,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 5,\n        \"action\": \"R\",\n        \"position\": 25,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\",\n          2\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": 0,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 6,\n        \"action\": \"U\",\n        \"position\": 18,\n        \"phase\": 0,\n        \"nextPhase\": 1,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 7,\n        \"action\": \"R\",\n        \"position\": 19,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          1\n        ],\n        \"nextShade\": [\n          3\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 8,\n        \"action\": \"R\",\n        \"position\": 20,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"won\"\n      }\n    ]\n  },\n  {\n    \"id\": 5,\n    \"name\": \"长轨暗房\",\n    \"path\": \"RWRRRUDDRD\",\n    \"turns\": 10,\n    \"pushes\": 3,\n    \"transfers\": 2,\n    \"visited\": 114,\n    \"noPush\": {\n      \"path\": null,\n      \"visited\": 49\n    },\n    \"noWait\": {\n      \"path\": null,\n      \"visited\": 25\n    },\n    \"actions\": [\n      {\n        \"beat\": 1,\n        \"action\": \"R\",\n        \"position\": 9,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 2,\n        \"action\": \"W\",\n        \"position\": 9,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 3,\n        \"action\": \"R\",\n        \"position\": 10,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          3\n        ],\n        \"nextShade\": [\n          1\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 4,\n        \"action\": \"R\",\n        \"position\": 11,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          \"roof\",\n          1\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 5,\n        \"action\": \"R\",\n        \"position\": 12,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 6,\n        \"action\": \"U\",\n        \"position\": 5,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 7,\n        \"action\": \"D\",\n        \"position\": 12,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 8,\n        \"action\": \"D\",\n        \"position\": 19,\n        \"phase\": 0,\n        \"nextPhase\": 1,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 9,\n        \"action\": \"R\",\n        \"position\": 20,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          3\n        ],\n        \"nextShade\": [\n          1\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 10,\n        \"action\": \"D\",\n        \"position\": 27,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\",\n          1\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"won\"\n      }\n    ]\n  },\n  {\n    \"id\": 6,\n    \"name\": \"闭院末班\",\n    \"path\": \"RUUDDRLRWRUUDUDUDUWRR\",\n    \"turns\": 21,\n    \"pushes\": 3,\n    \"transfers\": 5,\n    \"visited\": 182,\n    \"noPush\": {\n      \"path\": null,\n      \"visited\": 44\n    },\n    \"noWait\": {\n      \"path\": null,\n      \"visited\": 52\n    },\n    \"actions\": [\n      {\n        \"beat\": 1,\n        \"action\": \"R\",\n        \"position\": 23,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\",\n          4\n        ],\n        \"nextShade\": [\n          \"roof\",\n          1\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 2,\n        \"action\": \"U\",\n        \"position\": 16,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          4\n        ],\n        \"nextShade\": [\n          1\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 3,\n        \"action\": \"U\",\n        \"position\": 9,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          4\n        ],\n        \"nextShade\": [\n          5\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 4,\n        \"action\": \"D\",\n        \"position\": 16,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          5\n        ],\n        \"nextShade\": [\n          3\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 5,\n        \"action\": \"D\",\n        \"position\": 23,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 6,\n        \"action\": \"R\",\n        \"position\": 24,\n        \"phase\": 0,\n        \"nextPhase\": 1,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 7,\n        \"action\": \"L\",\n        \"position\": 23,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 8,\n        \"action\": \"R\",\n        \"position\": 24,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\",\n          4\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 9,\n        \"action\": \"W\",\n        \"position\": 24,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\",\n          1\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 10,\n        \"action\": \"R\",\n        \"position\": 25,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          1\n        ],\n        \"nextShade\": [\n          0\n        ],\n        \"pushed\": 1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 11,\n        \"action\": \"U\",\n        \"position\": 18,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          \"roof\",\n          1\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 12,\n        \"action\": \"U\",\n        \"position\": 11,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\",\n          4\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 13,\n        \"action\": \"D\",\n        \"position\": 18,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\",\n          5\n        ],\n        \"nextShade\": [\n          \"roof\",\n          4\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 14,\n        \"action\": \"U\",\n        \"position\": 11,\n        \"phase\": 0,\n        \"nextPhase\": 1,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 15,\n        \"action\": \"D\",\n        \"position\": 18,\n        \"phase\": 1,\n        \"nextPhase\": 2,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 16,\n        \"action\": \"U\",\n        \"position\": 11,\n        \"phase\": 2,\n        \"nextPhase\": 3,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 17,\n        \"action\": \"D\",\n        \"position\": 18,\n        \"phase\": 3,\n        \"nextPhase\": 4,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 18,\n        \"action\": \"U\",\n        \"position\": 11,\n        \"phase\": 4,\n        \"nextPhase\": 5,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 19,\n        \"action\": \"W\",\n        \"position\": 11,\n        \"phase\": 5,\n        \"nextPhase\": 6,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 20,\n        \"action\": \"R\",\n        \"position\": 12,\n        \"phase\": 6,\n        \"nextPhase\": 7,\n        \"nowShade\": [\n          1\n        ],\n        \"nextShade\": [\n          5\n        ],\n        \"pushed\": -1,\n        \"kind\": \"safe\"\n      },\n      {\n        \"beat\": 21,\n        \"action\": \"R\",\n        \"position\": 13,\n        \"phase\": 7,\n        \"nextPhase\": 0,\n        \"nowShade\": [\n          \"roof\"\n        ],\n        \"nextShade\": [\n          \"roof\"\n        ],\n        \"pushed\": -1,\n        \"kind\": \"won\"\n      }\n    ]\n  }\n]"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "path": "shipment-dual--b2cf--p13",
+      "tree": "ee0fdfa961454b9e13cdfb99a1abf59679e7b044",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 11 tests in 1.087s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "path": "row-quarry--b2cf--p14",
+      "tree": "68fa477c8fa4b06cdfbe57a815fe5568e720a74f",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 9 tests in 1.606s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "path": "witness-bough--b2cf--p15",
+      "tree": "ac2f2dcd39b9cfd8427fd6bf044406555d696cf3",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 16 tests in 0.969s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "path": "contour-field--b2cf--p16",
+      "tree": "4c4a5cf8ac1aa81256258afc970cabc27627f9be",
+      "runs": [
+        {
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-q"
+          ],
+          "exit_code": 0,
+          "output": "----------------------------------------------------------------------\nRan 12 tests in 0.880s\n\nOK"
+        }
+      ]
+    }
+  ]
+}

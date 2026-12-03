@@ -1,5 +1,7 @@
 # 抄本枝谱 · Witness Bough
 
+[V3 独立复验与冻结版本](REVIEW.md)
+
 校勘者手中有五份记述渡口的抄本。A、B 都写“埠”，A、C 却都写“客”。哪种分组可以用最少的异文变化来解释？把见证按列、异文按行录成 CSV，运行一次即可查看全部平分树、它们各自多花了一步的字词，以及删去一处后仍能保留的分支。
 
 从本目录运行，Python 3.10+，只用标准库。已在 Linux、CPython 3.12.14 实测。首份[演示报告](demo/river-ferry.txt)可以直接阅读。
@@ -65,4 +67,4 @@ python3 -B bough.py examples/river-ferry.csv -f newick | diff - demo/river-ferry
 
 V3 的四叶赋值穷举覆盖 768 个情形，五叶样本另有 105 个树与位点组合。[V2 验证](evidence/V2-tests.txt) · [V3 验证](evidence/V3-tests.txt) · [独立 V1 审查](../_lab/batches/20261202-b2cfc3913f/reviews/systems/P15.md)
 
-项目编号为 20261202-b2cfc3913f-P15，类别 F，目录 witness-bough--b2cf--p15，负责人 /root/p15。本版为 V3，待独立回验。
+项目编号为 20261202-b2cfc3913f-P15，类别 F，目录 witness-bough--b2cf--p15，负责人 /root/p15。本版为 V3，终审结果见页首链接。

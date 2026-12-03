@@ -6,8 +6,12 @@
   "batch_id": "20261202-b2cfc3913f",
   "core_mechanism": "按原浓度把称量克数分解成净香料和载体，经批量缩放后用新瓶浓度反解称量克数；比较内带载体与目标余量，若超量输出具体差额、材料贡献及当前库存下可达的最高净香料占比。",
   "version": "V3",
-  "status": "V3 已冻结，待独立复验",
+  "status": "完成 · 独立复验通过",
   "run": "python -B stock_sheet.py",
   "demo": "demo/weigh.txt",
-  "review": null
+  "review": "REVIEW.md",
+  "slot": "P08",
+  "path": "scent-stock-sheet--b2cf--p08",
+  "exploratory": false,
+  "v1_commit": "62bd78321dbbcfa186c97c974aebc6616cfb95c8"
 }
