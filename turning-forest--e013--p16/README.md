@@ -6,6 +6,9 @@
 
 ```sh
 python3 -B forest.py < samples/three.in
+python3 -B forest.py < samples/trace.in
+python3 -B decimal_check.py
+python3 -B large_check.py
 python3 -B verify.py
 python3 -B boundary.py
 ```
@@ -23,6 +26,7 @@ python3 -B boundary.py
 | `set u a b` | 替换该顶点的映射，返回 OK。 |
 | `connected u v` | 连通返回 YES，断开返回 NO。 |
 | `path u v x` | 从 u 到 v 依次执行函数，打印 AFFINE a b VALUE y。不可达返回 DISCONNECTED。 |
+| `trace u v x` | 按访问顺序打印 TRACE，随后每项为“顶点=经过该点后的值”。不可达返回 DISCONNECTED。 |
 
 拒绝建环或删边失败均可继续执行下一条指令，保持原图语义。语法错误或顶点越界会终止输入，在标准错误中给出物理行号，退出码 2，保留已成功处理的输出。
 
@@ -42,7 +46,7 @@ python3 -B boundary.py
 | V1 | 接入 link-cut tree、五条 CLI 指令、独立 BFS 和动态更新。每步记录预期值，并追加一次随机方向的查询，每 125 步枚举全部有序点对。 | `python3 -B verify.py`。17 行手算演示、8 份错误输入及 16 个种子的 38,646 行输出全部符合。独立模型沿 BFS 路径直接计算 x、0 和 1，通过 f(1)-f(0) 与 f(0) 复核两项系数。[逐种子结果](evidence/fuzz.txt) | 对拍覆盖至 19 个顶点；大规模脚本另用可手算的平移函数检查。 |
 | V1 边界 | 建链后首次全长查询，再做 512 次固定种子的混合方向查询，最后在链中点切断并以原两端重连。 | `python3 -B boundary.py`。四个规模 256、1,024、4,096、16,384 全部通过；最大链首查为 16,386 次旋转，随后 512 次共计 32,854 次旋转。同批路径若逐点求值共经过 2,806,933 个顶点。[原始计数与耗时](evidence/boundary.txt) | 此脚本的时间含建链、查询和断接。旋转数与逐点访问数计量内容不同，不能直接视为耗时比。 |
 
-节点数固定，存储空间 O(N)，伸展时暂用的祖先栈最坏 O(N)。在固定模数、已经读入并归一化系数时，每次森林操作由常数次标准动态树操作和每次旋转常数次聚合构成，均摊 O(log N)。单次操作可达到 O(N)，冷查询计数展示了此边界。输入极大整数的解析、取模及输出格式成本另计。公开命令面向单进程顺序处理，工作区脚本不需要联网。
+节点数固定，存储空间 O(N)，伸展时暂用的祖先栈最坏 O(N)。在固定模数、已经读入并归一化系数时，V1 的五类森林操作由常数次标准动态树操作和每次旋转常数次聚合构成，均摊 O(log N)。单次操作可达到 O(N)，冷查询计数展示了此边界。输入极大整数的解析、取模及输出格式成本另计。公开命令面向单进程顺序处理，工作区脚本不需要联网。
 
 ## 查阅与差距
 
@@ -60,9 +64,32 @@ python3 -B boundary.py
 
 ```sh
 python3 -B decimal_check.py
-sha256sum -c evidence/v2.sha256
+# 在冻结的 V2 工作树中可运行 sha256sum -c evidence/v2.sha256
 # 在本批 Git 工作树中复现 V1 的失败；这条对照应以 1 退出。
 git show cac5ac33d26f4b521df838e16cd75abb50d58a24:turning-forest--e013--p16/forest.py | python3 -B decimal_check.py --source-stdin
 ```
 
 输入由 [decimal_check.py](decimal_check.py) 生成，预期余数用独立模幂计算。V1 通过 9/12，V2 通过 12/12，初审例实际得到 AFFINE 402870894 595373459 VALUE 191522318。非法输入依然以 2 退出并保留已成功输出的前缀和物理行号。原有 38,646 条语义输出逐字复核通过；初审人的 2,048 点非交换链重跑得到 2,599 项输出、差异 0。大型路径覆盖的扩展将在下一阶段单独记录。[V1 实测](evidence/decimal-v1.txt) · [V2 实测](evidence/decimal-v2.txt) · [初审探针复验](evidence/probe-v2.txt)
+
+## V3 · 查看经过每个顶点的值
+
+MIT 6.851 介绍了用首选路径表示根到点的信息。V1/V2 的汇总值可以发现错误，定位具体的倒序顶点仍须自己重走路径。V3 增加 `trace u v x`。执行一次路径暴露后，以显式栈遍历辅助树；在进入每个儿子前下推翻转标记，打印从 u 到 v 的顶点及经过该点后的值。设路径有 k 个顶点，耗时均摊 O(log N + k)，额外空间 O(k)，包含输出。普通 path 查询继续直接读取聚合缓存。[MIT 6.851 第 19 讲](https://courses.csail.mit.edu/6.851/spring12/lectures/L19.html)
+
+```sh
+python3 -B forest.py < samples/trace.in | diff -u samples/trace.expected -
+python3 -B large_check.py
+python3 -B decimal_check.py
+python3 -B verify.py
+python3 -B boundary.py
+```
+
+同一份输入在 V2 处理前三条连边后，于第 10 行退出。V3 演示中从 1 走到 3，先看到 `1=3 2=11 3=15`，反向看到 `3=5 2=17 1=35`。经过常数支路、切断、重连和更新时也能核对每一步。冻结基线为 `3e736a42`，以下命令可在批次仓库中独立重放旧现象。[输入](samples/trace.in) · [V2 实测](evidence/trace-v2.txt) · [V3 实测](evidence/trace-v3.txt)
+
+```sh
+# Bash
+python3 -B <(git show 3e736a42:turning-forest--e013--p16/forest.py) < samples/trace.in
+```
+
+大规模对照沿邻接表 BFS 找出的真实路径逐顶点代入。4,096 点链经历 24 次断边和跨分量重新连边，最大度数达到 3。194 对双向路径中，有 193 对的截距不同。标量斜率是同一组斜率的乘积，翻转顺序后仍相等；截距和逐点中间值能揭示次序变化。100 条可达 TRACE 共核对 45,632 个“顶点=值”，最长一次覆盖全部 4,096 点。4,775 行实际输出均符合独立模型。[新增验证](large_check.py) · [原始结果](evidence/large-v3.txt)
+
+冷、热旋转计数仍由四档专用脚本在固定平移函数上测量。大型非交换测试承担语义校验，使用一个固定种子和有界重接次数。完整路径文本会随 k 增长，长路径只需最终结果时可直接调用 path。

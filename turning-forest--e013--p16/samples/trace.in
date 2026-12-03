@@ -1,0 +1,18 @@
+# 四号顶点是支路，初值为常数 -2
+4
+2 1
+3 2
+1 4
+0 -2
+link 1 2
+link 2 3
+link 2 4
+trace 1 3 1
+trace 3 1 1
+trace 4 3 1
+cut 2 3
+trace 4 3 1
+link 4 3
+set 4 1 0
+trace 1 3 1
+trace 3 3 -1

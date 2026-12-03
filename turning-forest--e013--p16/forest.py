@@ -154,7 +154,29 @@ class Forest:
         return self.nodes[v].forward
 
 
-ARG_COUNTS = {'link': 2, 'cut': 2, 'set': 3, 'connected': 2, 'path': 3}
+    def trace(self, u, v, x):
+        if self.path(u, v) is None:
+            return None
+        # In-order traversal of the exposed auxiliary tree visits u through v.
+        # Pushing pending flags changes representation only, preserving both products.
+        stack = []
+        current = v
+        steps = []
+        while current or stack:
+            while current:
+                self._push(current)
+                stack.append(current)
+                current = self.nodes[current].left
+            current = stack.pop()
+            node = self.nodes[current]
+            a, b = node.value
+            x = (a * x + b) % MOD
+            steps.append(f'{current}={x}')
+            current = node.right
+        return 'TRACE ' + ' '.join(steps)
+
+
+ARG_COUNTS = {'link': 2, 'cut': 2, 'set': 3, 'connected': 2, 'path': 3, 'trace': 3}
 
 
 def residue(token):
@@ -195,6 +217,8 @@ def execute(forest, words):
         return 'OK' if forest.cut(u, v) else 'NO_EDGE'
     if op == 'connected':
         return 'YES' if forest.connected(u, v) else 'NO'
+    if op == 'trace':
+        return forest.trace(u, v, values[0]) or 'DISCONNECTED'
     affine = forest.path(u, v)
     if affine is None:
         return 'DISCONNECTED'
