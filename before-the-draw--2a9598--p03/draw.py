@@ -3,7 +3,7 @@ import argparse
 import json
 from string import ascii_uppercase
 
-from mechanism import cycle_certificate, eating, envy, exchange, parse, random_priority, validate
+from mechanism import compare_assignments, cycle_certificate, eating, envy, exchange, parse, random_priority, validate
 
 
 def strings(matrix):
@@ -29,6 +29,8 @@ def analyze(rows):
                 "edges": [[i+1, seats[s], seats[t]] for i, s, t in cycle],
                 "after": strings(result), "cutoff_gains": strings(gains)}
         out[name] = item
+    relation, differences = compare_assignments(profile, ps, rsd)
+    out["comparison"] = {"relation": relation, "ps_minus_rsd_by_cutoff": strings(differences)}
     out["events"] = [{"from": str(start), "to": str(end), "choices": "".join(seats[x] for x in choices),
                       "exhausted": "".join(seats[x] for x in depleted)}
                      for start, end, choices, depleted in timeline]
@@ -40,9 +42,10 @@ def display(out):
     print("每行是一人的中签概率，每列对应一个席位。")
     for name in ("RSD", "PS"):
         info = out[name]
-        print(f"\n{name:>4}   " + "".join(f"{s:>8}" for s in out["seats"]))
+        widths = [max(len(value) for value in col) for col in zip(*info["matrix"])]
+        print(f"\n{name:>4}   " + "  ".join(s.rjust(w) for s, w in zip(out["seats"], widths)))
         for i, row in enumerate(info["matrix"], start=1):
-            print(f"{i:>4}   " + "".join(f"{x:>8}" for x in row))
+            print(f"{i:>4}   " + "  ".join(x.rjust(w) for x, w in zip(row, widths)))
         violations = info["violations"]
         if violations:
             v = violations[0]
@@ -60,6 +63,13 @@ def display(out):
                 print(f"  {i} 号  " + "  ".join(row))
         else:
             print("偏好交易图无环，此矩阵满足序数效率。")
+    comparison = out["comparison"]
+    labels = {"equal": "两种分配完全相同", "ps_dominates": "PS 严格随机支配 RSD",
+              "rsd_dominates": "RSD 严格随机支配 PS", "incomparable": "两种分配在全体阈值上不可比"}
+    print("\nPS 相对 RSD：" + labels[comparison["relation"]])
+    print("各人按自身志愿由前 1 至前 N 的累计概率差（PS 减 RSD）：")
+    for i, row in enumerate(comparison["ps_minus_rsd_by_cutoff"], start=1):
+        print(f"  {i} 号  " + "  ".join(row))
     print("\nPS 进食时间线（按人的顺序列出当前选择）")
     for event in out["events"]:
         print(f"  {event['from']:>4} → {event['to']:<4}  {event['choices']}   耗尽 {event['exhausted']}")

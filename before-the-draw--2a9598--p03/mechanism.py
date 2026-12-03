@@ -64,6 +64,23 @@ def prefix(values, ranking):
         yield total
 
 
+def compare_assignments(profile, ps, rsd):
+    """Compare a specific candidate (PS) to RSD at every own-ranking cutoff."""
+    differences = [[a-b for a, b in zip(prefix(p, rank), prefix(r, rank))]
+                   for rank, p, r in zip(profile, ps, rsd)]
+    positive = any(max(row) > 0 for row in differences)
+    negative = any(min(row) < 0 for row in differences)
+    if positive and negative:
+        relation = "incomparable"
+    elif positive:
+        relation = "ps_dominates"
+    elif negative:
+        relation = "rsd_dominates"
+    else:
+        relation = "equal"
+    return relation, differences
+
+
 def envy(profile, shares):
     """An earlier cutoff at which another row has higher probability disproves SD-no-envy."""
     violations = []

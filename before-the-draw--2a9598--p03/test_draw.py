@@ -2,8 +2,11 @@ import unittest
 from fractions import Fraction as F
 from itertools import permutations, product
 
-from draw import analyze
-from mechanism import cycle_certificate, eating, exchange, parse, random_priority, trade_graph, validate
+from contextlib import redirect_stdout
+from io import StringIO
+
+from draw import analyze, display
+from mechanism import compare_assignments, cycle_certificate, eating, exchange, parse, random_priority, trade_graph, validate
 
 
 class DrawTest(unittest.TestCase):
@@ -15,6 +18,36 @@ class DrawTest(unittest.TestCase):
                          [["1/12","0","0","0"], ["0"]*4, ["1/12","0","0","0"], ["0"]*4])
         self.assertEqual(result["events"][0]["exhausted"], "AB")
         self.assertFalse(result["PS"]["violations"])
+
+    def test_printed_rows_match_json_for_all_supported_sizes(self):
+        seven = "BGADECF GABCFED EFDACGB CDBEAGF ECFBDGA CGBDAEF DCEFGBA".split()
+        for n in range(2, 8):
+            letters = "ABCDEFG"[:n]
+            rows = ["".join(ch for ch in row if ch in letters) for row in seven[:n]]
+            result = analyze(rows)
+            with redirect_stdout(StringIO()) as stream:
+                display(result)
+            lines = stream.getvalue().splitlines()
+            for name in ("PS", "RSD"):
+                start = next(i for i, line in enumerate(lines) if line.split() == [name, *letters]) + 1
+                for i, expected in enumerate(result[name]["matrix"]):
+                    self.assertEqual(lines[start+i].split(), [str(i+1), *expected])
+
+    def test_cycle_does_not_mean_ps_dominates(self):
+        result = analyze("ABCD ABCD ACBD ACDB".split())
+        self.assertTrue(result["RSD"]["trade"])
+        comparison = result["comparison"]
+        self.assertEqual(comparison["relation"], "incomparable")
+        values = [F(x) for r in comparison["ps_minus_rsd_by_cutoff"] for x in r]
+        self.assertEqual(sum(x > 0 for x in values), 4)
+        self.assertEqual(sum(x < 0 for x in values), 2)
+
+    def test_full_cutoff_relations(self):
+        profile = parse(["AB","BA"])
+        good, bad = [[1,0],[0,1]], [[0,1],[1,0]]
+        self.assertEqual(compare_assignments(profile, good, good)[0], "equal")
+        self.assertEqual(compare_assignments(profile, good, bad), ("ps_dominates", [[1,0],[1,0]]))
+        self.assertEqual(compare_assignments(profile, bad, good), ("rsd_dominates", [[-1,0],[-1,0]]))
 
     def test_disjoint_top_pairs(self):
         result = analyze(["ABCD", "ABCD", "CDAB", "CDAB"])

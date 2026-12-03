@@ -11,11 +11,29 @@
   "main_user_action": "调换一人的低位志愿，重放精确概率和交易证书",
   "core_mechanism": "同时进食、全排列随机优先、正份额偏好交易环、分数守恒、等权分层穷举",
   "technology": "Python 3.9+ 标准库命令行实验册",
-  "keywords": ["随机分配","序数效率","PS","RSD","交易环","精确有理数"],
-  "version": "V1",
-  "status": "V1 已冻结，待独立复核",
+  "keywords": [
+    "随机分配",
+    "序数效率",
+    "PS",
+    "RSD",
+    "交易环",
+    "精确有理数"
+  ],
+  "version": "V3",
+  "status": "V3 已冻结，待独立复验",
   "entry": "README.md",
   "demo": "evidence/demo.txt",
-  "evidence": ["evidence/census4/summary.json","evidence/census4/profiles.csv","evidence/witness.json","evidence/tests-v1.txt"],
-  "run": "python3 -B draw.py"
+  "evidence": [
+    "evidence/census4/summary.json",
+    "evidence/census4/profiles.csv",
+    "evidence/witness.json",
+    "evidence/tests-v1.txt",
+    "evidence/census4/cross.json",
+    "evidence/census4/comparison.csv",
+    "evidence/v3/incomparable-with-cycle.json",
+    "evidence/v3/second-method.txt",
+    "evidence/v3/tests.txt"
+  ],
+  "run": "python3 -B draw.py",
+  "review_status": "pending_independent_reverification"
 }

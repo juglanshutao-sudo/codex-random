@@ -38,6 +38,22 @@ python3 draw.py ABCD ABCD BACD BCAD --json > my-lottery.json
 
 同样是 2+2，有环和无环都可能出现。四人第一志愿相同的 216 个代表里也有 102 个可交换，说明“大家都挤同一席”本身仍不能预测是否有环。如果连完整偏好都一样，RSD 和 PS 都给每人每个席位 1/4。所有 13,824 个 PS 矩阵均无环且满足无嫉妒条件。[完整志愿重合度与首选重合度的交叉统计](evidence/census4/summary.json) · [每个代表及其五个指标](evidence/census4/profiles.csv)
 
+## 有环时，直接改用 PS 会发生什么？
+
+交易环证明存在某种改善 RSD 的分配。要判断 **PS 本身**是否就是这样的分配，固定每个人的真实排名，分别计算 PS 与 RSD 的前 1、前 2、前 3、前 4 志愿累计概率之差。16 个差值都非负且至少一个严格为正，记为 PS 严格随机支配 RSD；全为零记为相同，同时有正有负记为不可比。反方向使用相同标准。
+
+| RSD 交易图 | PS 严格支配 RSD | RSD 严格支配 PS | 相同 | 不可比 | 总数 |
+|---|---:|---:|---:|---:|---:|
+| 有环 | 486 | 0 | 0 | 2,388 | 2,874 |
+| 无环 | 0 | 0 | 3,012 | 7,938 | 10,950 |
+| 总数 | 486 | 0 | 3,012 | 10,326 | 13,824 |
+
+2,874 个可改善 RSD 的代表中，PS 在 486 个上实现这种改善（16.91%）。在剩下的 2,388 个上，存在不会伤害任何人任何阈值的交换，但直接切换到 PS 会损失至少一处阈值。对照四席所有代表，PS 支配 RSD 的比例为 486 / 13,824（3.52%）。[完整交叉表](evidence/census4/cross.json) · [逐例有理数与分类](evidence/census4/comparison.csv)
+
+运行 `python3 draw.py ABCD ABCD ACBD ACDB` 可重放其中一个不可比例子。1 号用 C 换 B、3 号用 B 换 C，各增加 1/12 的前两志愿机会，所有人其他阈值保持相同。直接改用 PS，1 号的前两志愿机会增加 1/24，前三志愿机会却减少 1/24。终端与 JSON 都列出每个差值。[终端记录](evidence/v3/incomparable-with-cycle.txt) · [精确矩阵和交换凭据](evidence/v3/incomparable-with-cycle.json)
+
+`comparison.csv` 的每行给出志愿、RSD 有环标志、矩阵关系、正负阈值个数和 `ps_minus_rsd`。最后一列按人以竖线分隔，各人的数从前 1 排至前 N。可把任一行开头的志愿直接复制到 `draw.py` 后重放。
+
 ## 复现
 
 ```sh
@@ -46,6 +62,12 @@ python3 research/probe.py
 python3 -B census.py -n 4 --out my-census
 diff my-census/profiles.csv evidence/census4/profiles.csv
 diff my-census/summary.json evidence/census4/summary.json
+diff my-census/comparison.csv evidence/census4/comparison.csv
+diff my-census/cross.json evidence/census4/cross.json
+python3 -B research/check_cross.py my-census/comparison.csv
 ```
 
-`census.py` 支持 2 至 4 人，输出目录的同名结果会被替换。CSV 的五个 0/1 列依次表示 RSD 存在交易环、RSD 违反无嫉妒条件、两矩阵不同、PS 存在交易环、PS 违反无嫉妒条件。交易证书与累计概率的计算使用精确分数。固定单人每物一份、严格完整志愿、等速率、各人均可接受所有席位。现实中的搭档、保留名额、多席位医院、偏好并列及策略性改报会改变问题。[研究动机、参照与差距](research/sources.md) · [作者迭代记录](research/stages.md)
+`census.py` 支持 2 至 4 人，输出目录的同名结果会被替换。`profiles.csv` 的五个 0/1 列依次表示 RSD 存在交易环、RSD 违反无嫉妒条件、两矩阵不同、PS 存在交易环、PS 违反无嫉妒条件。交易证书与累计概率的计算使用精确分数。固定单人每物一份、严格完整志愿、等速率、各人均可接受所有席位。现实中的搭档、保留名额、多席位医院、偏好并列及策略性改报会改变问题。[研究动机、参照与差距](research/sources.md) · [作者迭代记录](research/stages.md)
+
+
+作者提供了第二条四席核算路径。对每一种完整席位分配，统计能导向它的合法排队顺序，加权得到 RSD。按整数时间刻度重新求各席耗尽时刻：一人进入前 k 志愿的累计分配，等于这 k 个席位中最后一个耗尽的时刻。最后通过统计交易图的拓扑排序检测环，并逐项比对 221,184 个有理数差值。核算器只读取逐例 CSV，不导入主程序。[核算源码](research/check_cross.py) · [核算记录](evidence/v3/second-method.txt)
