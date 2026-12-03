@@ -1,0 +1,12 @@
+{
+  "title": "六灯熄红前 · Triangle Curfew",
+  "summary": "轮流在六灯海图上接线，避开自己的单色三角。支持同屏对决、电脑应答、三道可达残局和逐手回放。",
+  "category": "B",
+  "status": "awaiting-independent-review",
+  "project_id": "20261202-bd335369-P12",
+  "batch_id": "20261202-bd335369",
+  "version": "V1",
+  "run": "python3 -m http.server 8012 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/v1.md"
+}
