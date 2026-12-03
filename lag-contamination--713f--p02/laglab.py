@@ -9,7 +9,7 @@ from pathlib import Path
 from random import Random
 from statistics import fmean, median
 
-from core import boundary_pairs, estimate, profile, shifted
+from core import boundary_pairs, estimate, estimate_differences, profile, shifted, shifted_pairs
 
 N, RHO, LAST_LAG = 256, .8, 12
 CASES = {
@@ -52,6 +52,20 @@ def save_table(path, fields, rows):
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(fields)
         writer.writerows(rows)
+
+
+def structure_score(curves, start, width, amplitude):
+    """Score the same estimates against E[mean((Z[j]-Z[i])**2)/2] by lag."""
+    targets = []
+    for h in LAGS:
+        crossings = len(boundary_pairs(N, h, start, width))
+        targets.append(1 - RHO**h + crossings * amplitude**2 / (2 * (N - h)))
+    scores = []
+    for estimates in zip(*curves):
+        deviations = [(abs(m - truth), abs(c - truth))
+                      for (m, c), truth in zip(estimates, targets)]
+        scores.append(tuple(fmean(series) for series in zip(*deviations)))
+    return targets, scores
 
 
 def run(args):
@@ -97,6 +111,18 @@ def run(args):
                              *[fmean(series) for series in zip(*estimates)]))
     save_table(target / "lags.csv", ["case", "lag", "pairs", "changed_pairs", "truth", "mean_m", "mean_ch"],
                lag_rows)
+    target_rows = []
+    target_curves = []
+    structure_rows = []
+    for name, params in CASES.items():
+        targets, alternative = structure_score(curves[name], *params)
+        target_rows.append((name, "clean_field", *summaries[name].values()))
+        target_rows.append((name, "structure_included", *summarize(alternative, args.bootstrap, seed).values()))
+        target_curves.extend((name, h, 1 - RHO**h, t) for h, t in zip(LAGS, targets))
+        structure_rows.extend((name, i, args.seed + i, *row) for i, row in enumerate(alternative))
+    save_table(target / "target_summary.csv", ["case", "target", *summaries["clean"]], target_rows)
+    save_table(target / "target_lags.csv", ["case", "lag", "clean_field", "structure_included"], target_curves)
+    save_table(target / "structure_profiles.csv", ["case", "rep", "seed", "mae_m", "mae_ch"], structure_rows)
     primary = summaries["mid15"]
     print(f"mid15: R={primary['reduction']:.6f}, "
           f"95% paired bootstrap [{primary['ci025']:.6f}, {primary['ci975']:.6f}]; "
@@ -126,18 +152,27 @@ def inspect(args):
         raise ValueError("污染区间必须在剖面内，宽度须为正整数，偏移须有限")
     if args.pairs_at is not None and not 1 <= args.pairs_at <= args.lag:
         raise ValueError("--pairs-at 需要介于 1 与最大滞后之间")
-    altered = shifted(values, start, args.width, args.shift)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     if args.pairs_at is not None:
-        writer.writerow(["i", "j", "clean_difference_j_minus_i", "altered_difference_j_minus_i"])
-        if args.shift:
-            for i, j in boundary_pairs(len(values), args.pairs_at, start, args.width):
-                writer.writerow([i, j, values[j] - values[i], altered[j] - altered[i]])
+        details = [(i, j, original, altered, int(original != altered))
+                   for i, j, boundary, original, altered in
+                   shifted_pairs(values, args.pairs_at, start, args.width, args.shift) if boundary]
+        writer.writerow(["i", "j", "clean_difference_j_minus_i", "altered_difference_j_minus_i",
+                         "changed_in_float"])
+        writer.writerows(details)
         return
-    writer.writerow(["lag", "pairs", "changed_pairs", "clean_m", "clean_ch", "altered_m", "altered_ch"])
+    table = []
     for h in range(1, args.lag + 1):
-        count = len(boundary_pairs(len(values), h, start, args.width)) if args.shift else 0
-        writer.writerow([h, len(values) - h, count, *estimate(values, h), *estimate(altered, h)])
+        pairs = list(shifted_pairs(values, h, start, args.width, args.shift))
+        before = [abs(original) for _, _, _, original, _ in pairs]
+        after = [abs(altered) for _, _, _, _, altered in pairs]
+        boundaries = sum(boundary for _, _, boundary, _, _ in pairs)
+        changed = sum(original != altered for _, _, _, original, altered in pairs)
+        table.append([h, len(pairs), boundaries, changed, *estimate_differences(before),
+                      *estimate_differences(after)])
+    writer.writerow(["lag", "pairs", "boundary_pairs", "changed_pairs", "clean_m", "clean_ch",
+                     "altered_m", "altered_ch"])
+    writer.writerows(table)
 
 
 def main():

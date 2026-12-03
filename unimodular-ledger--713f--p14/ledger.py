@@ -59,11 +59,15 @@ def summary(problem, cert):
     print(f"已核验 {len(cert['steps'])} 步换基。")
 
 
+def check_step(which, steps):
+    if which is not None and not 0 <= which <= len(steps):
+        raise ValueError(f"步骤应在 0 到 {len(steps)} 之间")
+
+
 def trace(problem, cert, which):
     n = cert["shape"][1]
     steps = cert["steps"]
-    if which is not None and not 0 <= which <= len(steps):
-        raise ValueError(f"步骤应在 0 到 {len(steps)} 之间")
+    check_step(which,steps)
     if which in (None,0):
         print(f"\n第 0 步  ·  原方程\n{matrix_text(problem['A'])}\n右端 {problem['b']}")
     for i,state in enumerate(replay(problem["A"],problem["b"],n,steps),1):
@@ -103,6 +107,7 @@ def main(argv=None):
         else:
             p = read_json(args.problem)
             cert = calculate(p)
+            check_step(args.step,cert["steps"])
             if args.json:
                 print(json.dumps(cert,ensure_ascii=False,indent=2))
             else:

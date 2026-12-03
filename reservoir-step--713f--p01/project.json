@@ -8,6 +8,44 @@
   "title": "退水步长",
   "summary": "水文建模者改变暴雨和时间步，对照流量和库容",
   "core_mechanism": "比较端点梯形与分段常值精确解的段均出流、体积残差、非物理振荡阈值",
-  "version": "立项",
-  "status": "已登记，待验收"
+  "version": "V3",
+  "status": "作者验证完成，待独立复验",
+  "schema_version": "1.0",
+  "name": "退水步长",
+  "purpose": "水文建模者改变暴雨和时间步，对照流量和库容",
+  "main_user_action": "水文建模者改变暴雨和时间步，对照流量和库容",
+  "inputs_outputs": "入流历线与时间步→解析对照、逐时轨迹、边界实验",
+  "exploratory": true,
+  "need_driven": false,
+  "demo": "evidence/default/hydrograph.svg",
+  "run": "python3 -B reservoir.py --out run",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P01/method.md",
+  "independent_reviews": [
+    {
+      "task": "/root/demand",
+      "role": "问题与文献",
+      "report": "../_lab/batches/20261202-713f199d/reviews/P01/literature.md"
+    },
+    {
+      "task": "/root/ledger",
+      "role": "方法与实现",
+      "report": "../_lab/batches/20261202-713f199d/reviews/P01/method.md"
+    },
+    {
+      "task": "/root/creative",
+      "role": "复现与反例",
+      "report": "../_lab/batches/20261202-713f199d/reviews/P01/reproduction.md"
+    }
+  ],
+  "validation_evidence": "evidence/v3-tests.txt",
+  "acceptance_commands": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ],
+  "v1_source_commit": "a349e083cb447a7aee410908182463374a3ed9fd"
 }

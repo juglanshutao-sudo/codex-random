@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from core import boundary_pairs, estimate, profile, shifted
-from laglab import pct, summarize
+from laglab import LAGS, pct, structure_score, summarize
 
 BASE = Path(__file__).resolve().parent
 
@@ -49,6 +49,36 @@ class Mechanics(unittest.TestCase):
         self.assertEqual((summary["ci025"], summary["ci975"]), (.75, .75))
         self.assertEqual(profile(10, .8, 2), profile(10, .8, 2))
         self.assertNotEqual(profile(10, .8, 2), profile(10, .8, 3))
+
+    def test_offset_roundoff(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "input.csv"
+            def query(values, *args):
+                path.write_text("value\n" + "".join(f"{v}\n" for v in values))
+                result = cli("inspect", path, "--start", "0", "--lag", "1", *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return list(csv.DictReader(io.StringIO(result.stdout)))
+            row = query([0, 1, 2, 3], "--width", "4", "--shift", "1e17")[0]
+            self.assertEqual(row["altered_m"], row["clean_m"])
+            self.assertEqual(row["altered_ch"], row["clean_ch"])
+            self.assertEqual(row["changed_pairs"], "0")
+            values = [10**16, 10**16 + 2, 10**16 + 4]
+            row = query(values, "--shift", "1", "--pairs-at", "1")[0]
+            self.assertEqual((row["altered_difference_j_minus_i"], row["changed_in_float"]), ("1.0", "1"))
+            row = query([0, 1e16], "--shift", "0.25")[0]
+            self.assertEqual((row["boundary_pairs"], row["changed_pairs"]), ("1", "0"))
+            row = query([0, 1e16], "--shift", "0.25", "--pairs-at", "1")[0]
+            self.assertEqual(row["changed_in_float"], "0")
+
+    def test_structure_target(self):
+        truth = [1 - .8**h + 225 / (256 - h) for h in LAGS]
+        curves = [[(t, t + 1)] for t in truth]
+        targets, scores = structure_score(curves, 128, 1, 15)
+        self.assertEqual(targets, truth)
+        self.assertAlmostEqual(scores[0][0], 0)
+        self.assertAlmostEqual(scores[0][1], 1)
+        clean, _ = structure_score(curves, 0, 256, 15)
+        self.assertEqual(clean, [1 - .8**h for h in LAGS])
 
     def test_cli(self):
         with tempfile.TemporaryDirectory() as temp:

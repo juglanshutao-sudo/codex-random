@@ -25,7 +25,18 @@ def identity(n):
 
 
 def product(a, b, cols):
-    return [[sum(v*b[k][c] for k,v in enumerate(row)) for c in range(cols)] for row in a]
+    # An elementary matrix has only n+1 nonzero entries at most. Work
+    # from the ordinary product definition and skip provably zero terms.
+    nonzero = [[(j, value) for j, value in enumerate(row) if value] for row in b]
+    out = []
+    for row in a:
+        result = [0] * cols
+        for k, x in enumerate(row):
+            if x:
+                for j, y in nonzero[k]:
+                    result[j] += x * y
+        out.append(result)
+    return out
 
 
 def dot(x, y):

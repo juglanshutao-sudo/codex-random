@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from fractions import Fraction as F
 from pathlib import Path
 
-from reservoir import advance, reference, route, summarize, volume
+from reservoir import advance, event_vertices, peak_metrics, reference, route, summarize, volume
 
 ROOT = Path(__file__).resolve().parent
 
@@ -49,13 +49,39 @@ class ReservoirStudy(unittest.TestCase):
         self.assertAlmostEqual(end, expected)
         self.assertAlmostEqual(mean, (3 - expected) / 2)
 
+    def test_exact_ratio_identity_survives_float_alias(self):
+        literals = ["1.99999999999999999", "2", "2.00000000000000001"]
+        identities = []
+        for literal in literals:
+            x = F(literal)
+            s = summarize(route("pulse", x, F(1), [(F(0), x, F(1))], 8 * x))
+            identities.append(s["ratio"])
+            self.assertEqual(F(s["ratio"]), x)
+            exact = 2 * x * (2 - x) / (2 + x) ** 2
+            self.assertTrue(math.isclose(s["first_dry_end"], float(exact), rel_tol=1e-14))
+        self.assertEqual(len(set(identities)), 3)
+
+    def test_off_grid_peak_and_zero_rain(self):
+        for rate in (F(0), F(1)):
+            rain = [(F(".1"), F(".2"), rate)]
+            vertices = event_vertices(rain, F(4), F(1))
+            result = peak_metrics(route("storm", F(4), F(1), rain, F(4)), vertices)
+            expected = float(rate) * -math.expm1(-.1)
+            self.assertAlmostEqual(result["event_peak_m3_h"], expected)
+            self.assertEqual(result["event_peak_time_h"], .2 if rate else 0)
+            self.assertAlmostEqual(result["sampled_peak_m3_h"], expected * math.exp(-3.8))
+            if rate:
+                self.assertAlmostEqual(result["peak_loss_fraction"], 1 - math.exp(-3.8))
+            else:
+                self.assertEqual(result["peak_loss_fraction"], "")
+
     def test_cli_regenerates_default_and_custom(self):
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "new"
             cmd = [sys.executable, str(ROOT / "reservoir.py"), "--out", str(target)]
             subprocess.run(cmd, env=env, check=True, capture_output=True)
-            for name in ("steps.csv", "summary.csv", "settings.json", "hydrograph.svg"):
+            for name in ("steps.csv", "summary.csv", "settings.json", "hydrograph.svg", "event_vertices.csv"):
                 self.assertEqual((target / name).read_bytes(), (ROOT / "evidence/default" / name).read_bytes())
             ET.parse(target / "hydrograph.svg")
             subprocess.run(cmd + ["--rain", "0.15:0.25:5", "--until", "3", "--storage", "2",

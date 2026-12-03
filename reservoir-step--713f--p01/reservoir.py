@@ -18,8 +18,10 @@ def advance(method, q, inflow, hours, storage):
     """Return end and time-average discharge for one constant-inflow segment."""
     x = hours / storage
     if method == "trapezoid":
-        end = ((2 - x) * q + 2 * x * inflow) / (2 + x)
+        # Subtract two from the exact requested ratio before binary64 rounding.
+        end = float((2 - x) / (2 + x)) * q + float(2 * x / (2 + x)) * inflow
         return end, (q + end) / 2
+    x = float(x)
     gain = -math.expm1(-x)
     # The mean weight on inflow loses precision as x approaches zero.
     mean_gain = (x * (0.5 + x * (-1 / 6 + x / 24)) if x < 1e-4
@@ -47,6 +49,11 @@ def reference(q, rain, start, end, storage):
     return q, math.fsum(volumes) / float(end - start)
 
 
+def ratio_label(value):
+    decimal = str(float(value))
+    return decimal if F(decimal) == value else str(value)
+
+
 def route(case, ratio, storage, rain, deadline):
     step = ratio * storage
     rows = []
@@ -64,12 +71,14 @@ def route(case, ratio, storage, rain, deadline):
             if method == "exact_event":
                 next_q, mean = reference(q, rain, start, end, float(storage))
             else:
-                next_q, mean = advance(method, q, inflow, time, float(storage))
+                next_q, mean = advance(method, q, inflow, end - start, storage)
             vout = time * mean
             total_in = float(volume(rain, F(0), end))
             total_out += vout
             end_store = float(storage) * next_q
-            rows.append(dict(case=case, ratio=float(ratio), method=method, step=index,
+            rows.append(dict(case=case, ratio=ratio_label(ratio), method=method, step=index,
+                             ratio_binary64=float(ratio),
+                             trap_recession_factor=float((2*storage-end+start)/(2*storage+end-start)),
                              start_h=float(start), end_h=float(end), inflow=inflow,
                              q_start=q, q_end=next_q, q_mean=mean, storage_m3=end_store,
                              in_m3=float(vin), out_m3=vout, cum_in_m3=total_in,
@@ -78,6 +87,32 @@ def route(case, ratio, storage, rain, deadline):
                              cum_residual_m3=total_in - total_out - end_store))
             q, start = next_q, end
     return rows
+
+
+def event_vertices(rain, deadline, storage):
+    # On each constant-inflow segment Q moves monotonically towards I, so its
+    # maximum on the interval is attained at one of these boundaries.
+    times = sorted({F(0), deadline, *(t for begin, end, _ in rain for t in (begin, end))})
+    vertices = [(times[0], 0.0)]
+    for lo, hi in zip(times, times[1:]):
+        inflow = float(volume(rain, lo, hi) / (hi - lo))
+        end, _ = advance("exact_event", vertices[-1][1], inflow, hi - lo, storage)
+        vertices.append((hi, end))
+    return vertices
+
+
+def peak_metrics(rows, vertices):
+    time, true_peak = max(vertices, key=lambda point: point[1])
+    sampled = [(0.0, 0.0)] + [(r["end_h"], r["q_end"]) for r in rows
+                               if r["method"] == "exact_event"]
+    sampled_time, sampled_peak = max(sampled, key=lambda point: point[1])
+    # Roundoff across differently partitioned exact recurrences can make the
+    # sampled value exceed the event solution by an ulp when peaks coincide.
+    loss = max(0.0, true_peak - sampled_peak)
+    return dict(event_peak_time_h=float(time), event_peak_m3_h=true_peak,
+                sampled_peak_time_h=sampled_time, sampled_peak_m3_h=sampled_peak,
+                peak_loss_m3_h=loss,
+                peak_loss_fraction=(loss / true_peak if true_peak else ""))
 
 
 def summarize(rows):
@@ -109,30 +144,36 @@ def write_csv(path, rows):
 
 
 def make_run(output, ratios, storage, rain, until):
-    rows, summaries = [], []
+    rows, summaries, boundaries = [], [], []
     for ratio in ratios:
         h = ratio * storage
         for case, events, deadline in (("pulse", [(F(0), h, F(1))], 8 * h),
                                        ("storm", rain, until)):
             one_case = route(case, ratio, storage, events, deadline)
             rows.extend(one_case)
-            summaries.append(summarize(one_case))
+            vertices = event_vertices(events, deadline, storage)
+            summary = summarize(one_case)
+            summary.update(peak_metrics(one_case, vertices))
+            summaries.append(summary)
+            boundaries.extend(dict(case=case, ratio=ratio_label(ratio), time_h=float(t),
+                                   time_exact=str(t), q_m3_h=q) for t, q in vertices)
     passed = all(
         s["max_step_residual_fraction"] <= 1e-12 and
         s["max_cum_residual_fraction"] <= 1e-12 and s["exact_min_endpoint"] >= 0 and
         (s["case"] != "pulse" or
-         ((s["first_dry_end"] > 0) == (s["ratio"] < 2) and
-          (s["first_dry_end"] < 0) == (s["ratio"] > 2)))
+         ((s["first_dry_end"] > 0) == (F(s["ratio"]) < 2) and
+          (s["first_dry_end"] < 0) == (F(s["ratio"]) > 2)))
         for s in summaries)
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "steps.csv", rows)
     write_csv(output / "summary.csv", summaries)
+    write_csv(output / "event_vertices.csv", boundaries)
     settings = dict(storage_hours=str(storage), ratios=[str(x) for x in ratios],
                     rain_start_stop_rate=[[str(v) for v in event] for event in rain],
                     horizon_hours=str(until), acceptance_passed=passed,
-                    row_count=len(rows), schema_version=1)
+                    row_count=len(rows), schema_version=3)
     (output / "settings.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-    draw(output / "hydrograph.svg", rows, float(max(ratios)))
+    draw(output / "hydrograph.svg", rows, ratio_label(max(ratios)), summaries)
     return passed, len(rows)
 
 
@@ -153,6 +194,8 @@ def main():
             raise ValueError("R 和观察终点需在 10⁻⁶ 到 10⁶ 小时之间")
         if not ratios or not all(F(1, 10000) <= r <= 1000 for r in ratios):
             raise ValueError("步长比需在 0.0001 到 1000 之间")
+        if any(r != 2 and float((2 - r) / (2 + r)) == 0 for r in ratios):
+            raise ValueError("临界退水系数小于浮点最小可表示量，请降低步长比的小数位数")
         if sum(math.ceil(until / (r * storage)) + 8 for r in ratios) > 50000:
             raise ValueError("本组实验超过 50000 个时间区间，请减少条件或缩短观察时长")
         if not all(len(event) == 3 and 0 <= event[0] < event[1] <= until and

@@ -1,12 +1,12 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>变格定弦谱台</title>
 <style>
-:root{--page:#f2eee3;--paper:#fbf8ee;--ink:#193e35;--mute:#566760;--rule:#bcb9a8;--rust:#984526}*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 "Noto Sans CJK SC",Arial,sans-serif}header{border-bottom:1px solid var(--rule);background:var(--paper)}.wrap{width:min(1220px,92%);margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.08em;font-weight:bold}.brand svg{width:36px;height:36px}.edition,small,.mono{font:12px/1.5 "DejaVu Sans Mono",monospace;letter-spacing:.05em}.edition{color:var(--mute)}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:31px 0 24px}.kicker{color:var(--rust);font:600 12px/1.5 Georgia,serif;letter-spacing:.14em}.intro h1{font:600 clamp(36px,5vw,68px)/1.17 "Noto Serif CJK SC",Georgia,serif;letter-spacing:.025em;margin:7px 0 0}.tempo{color:var(--mute);text-align:right}.tempo b{font:35px Georgia,serif;color:var(--ink)}.sectionline{display:flex;align-items:center;justify-content:space-between;gap:8px}.sectionline h2{margin:0;font:600 20px "Noto Serif CJK SC",Georgia,serif}.sectionline small{color:var(--mute)}.phrase{border:1px solid var(--rule);background:var(--paper);padding:18px 21px 14px}.strip{display:flex;gap:3px;overflow-x:auto;padding:9px 3px 5px;scrollbar-width:thin}.step{color:var(--mute);background:transparent;border:1px solid transparent;border-radius:3px;min-width:39px;flex:1;padding:0;cursor:pointer;text-align:center}.step:hover{background:#eee8d9}.step[aria-pressed=true]{color:var(--paper);background:var(--ink)}.step svg{width:100%;height:58px;display:block}.step span{font:12px monospace}.caption{color:var(--mute);font-size:13px;margin-top:4px}.focus{margin:26px 0 12px}.focus span{font-size:14px;color:var(--mute)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:19px 22px;min-width:0}.card:nth-child(even){border-top-color:var(--rust)}.card h3{margin:0;font:600 25px "Noto Serif CJK SC",Georgia,serif}.tuning{font:17px/1.4 Georgia,serif;letter-spacing:.08em}.stats{display:flex;flex-wrap:wrap;gap:4px 13px;color:var(--mute);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule)}.notes{margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr 1fr .85fr;gap:5px 7px;align-items:baseline}.notes b{font:600 23px/1.3 Georgia,serif}.notes .written{color:var(--rust)}.label{font-size:12px;color:var(--mute)}.route{margin:15px 0 9px;padding:9px 10px;background:#eeeade;font-size:13px}.route b{font-family:monospace}.routegraph{margin:4px 0 8px;display:block;width:100%;height:30px}.listen{width:100%;height:35px;display:block}.links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px}a{color:var(--ink);font-size:13px;text-underline-offset:3px}.foot{margin:20px 0 32px;display:flex;gap:12px;justify-content:space-between;color:var(--mute);font-size:13px}.error{margin:15px 0;color:var(--rust)}.step:focus-visible,a:focus-visible{outline:2px solid #a34d24;outline-offset:1px}button,a{touch-action:manipulation}
+:root{--page:#f2eee3;--paper:#fbf8ee;--ink:#193e35;--mute:#566760;--rule:#bcb9a8;--rust:#984526}*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 "Noto Sans CJK SC",Arial,sans-serif}header{border-bottom:1px solid var(--rule);background:var(--paper)}.wrap{width:min(1220px,92%);margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.08em;font-weight:bold}.brand svg{width:36px;height:36px}.edition,small,.mono{font:12px/1.5 "DejaVu Sans Mono",monospace;letter-spacing:.05em}.edition{color:var(--mute)}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:31px 0 24px}.kicker{color:var(--rust);font:600 12px/1.5 Georgia,serif;letter-spacing:.14em}.intro h1{font:600 clamp(36px,5vw,68px)/1.17 "Noto Serif CJK SC",Georgia,serif;letter-spacing:.025em;margin:7px 0 0}.tempo{color:var(--mute);text-align:right}.tempo b{font:35px Georgia,serif;color:var(--ink)}.sectionline{display:flex;align-items:center;justify-content:space-between;gap:8px}.sectionline h2{margin:0;font:600 20px "Noto Serif CJK SC",Georgia,serif}.sectionline small{color:var(--mute)}.phrase{border:1px solid var(--rule);background:var(--paper);padding:18px 21px 14px}.strip{display:flex;gap:3px;overflow-x:auto;padding:9px 3px 5px;scrollbar-width:thin}.step{color:var(--mute);background:transparent;border:1px solid transparent;border-radius:3px;min-width:39px;flex:1;padding:0;cursor:pointer;text-align:center}.step:hover{background:#eee8d9}.step[aria-pressed=true]{color:var(--paper);background:var(--ink)}.step svg{width:100%;height:58px;display:block}.step span{font:12px monospace}.caption{color:var(--mute);font-size:13px;margin-top:4px}.focus{margin:26px 0 12px}.focus span{font-size:14px;color:var(--mute)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:19px 22px;min-width:0}.card:nth-child(even){border-top-color:var(--rust)}.card h3{margin:0;font:600 25px "Noto Serif CJK SC",Georgia,serif}.tuning{font:17px/1.4 Georgia,serif;letter-spacing:.08em}.stats{display:flex;flex-wrap:wrap;gap:4px 13px;color:var(--mute);font-size:13px;padding:8px 0;border-bottom:1px solid var(--rule)}.decision{font-size:13px;color:var(--ink);margin:8px 0 0}.notes{margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr 1fr .85fr;gap:5px 7px;align-items:baseline}.notes b{font:600 23px/1.3 Georgia,serif}.notes .written{color:var(--rust)}.label{font-size:12px;color:var(--mute)}.route{margin:15px 0 9px;padding:9px 10px;background:#eeeade;font-size:13px}.route b{font-family:monospace}.routegraph{margin:4px 0 8px;display:block;width:100%;height:30px}.listen{width:100%;height:35px;display:block}.links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px}a{color:var(--ink);font-size:13px;text-underline-offset:3px}.foot{margin:20px 0 32px;display:flex;gap:12px;justify-content:space-between;color:var(--mute);font-size:13px}.error{margin:15px 0;color:var(--rust)}.step:focus-visible,a:focus-visible{outline:2px solid #a34d24;outline-offset:1px}button,a{touch-action:manipulation}
 @media(max-width:720px){.wrap{width:94%}.edition{display:none}.intro{margin:20px 0 15px}.cards{grid-template-columns:1fr}.card{padding:14px 16px}.phrase{padding:12px}.intro h1{font-size:37px}.step{min-width:41px}.sectionline{flex-wrap:wrap}.tempo b{font-size:23px}.foot{display:block}.focus{margin-top:18px}}
 @media print{.listen,.links,.foot a{display:none}body{background:white}.card,.phrase{break-inside:avoid}.wrap{width:100%}.cards{display:grid;grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="wrap mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="5" fill="#193e35"/><g stroke="#ede6d4" stroke-width="1.4"><path d="M8 5v26M14 5v26M22 5v26M28 5v26"/><path d="M4 21q14-12 28 0" fill="none" stroke="#db9a64" stroke-width="3"/></g></svg>变格定弦谱台</div><div class="edition">OPEN STRING ATLAS &nbsp; / &nbsp; VIOLIN</div></div></header>
 <main class="wrap"><div class="intro"><div><div class="kicker">SCORDATURA &nbsp; / &nbsp; 比较排练谱</div><h1 id="title"></h1></div><div class="tempo"><b id="tempo"></b><br><span id="length"></span></div></div>
-<section class="phrase"><div class="sectionline"><h2>实音乐句</h2><small>选一拍，比较弦与指法</small></div><div class="strip" id="strip" aria-label="选择事件"></div><div class="caption" id="phrase-caption"></div></section>
+<section class="phrase"><div class="sectionline"><h2>实音乐句</h2><small>选一个事件，比较弦与指法</small></div><div class="strip" id="strip" aria-label="选择事件"></div><div class="caption" id="phrase-caption"></div></section>
 <div class="sectionline focus"><h2 id="focus"></h2><span id="when"></span></div><div id="cards" class="cards"></div>
 <div class="foot"><span>弦号从低位 IV 至高位 I 按物理顺序编号。指号 0 表示空弦。</span><a href="routes.json" download>下载全句指法 JSON</a></div>
 </main><script type="application/json" id="data">{
@@ -26,94 +26,108 @@
         57,
         64
       ],
-      "beats": 1.5
+      "beats": 1.5,
+      "pins": null
     },
     {
       "sound": [
         69
       ],
-      "beats": 0.5
+      "beats": 0.5,
+      "pins": null
     },
     {
       "sound": [
         71,
         76
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
         69,
         69
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
         64,
         69
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
         66,
         71
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
         69,
         73
       ],
-      "beats": 1.5
+      "beats": 1.5,
+      "pins": null
     },
     {
       "sound": [],
-      "beats": 0.5
+      "beats": 0.5,
+      "pins": null
     },
     {
       "sound": [
         71,
         78
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
         78,
         85
       ],
-      "beats": 0.5
+      "beats": 0.5,
+      "pins": null
     },
     {
       "sound": [
         71,
         76
       ],
-      "beats": 0.5
+      "beats": 0.5,
+      "pins": null
     },
     {
       "sound": [
         69,
         69
       ],
-      "beats": 2
+      "beats": 2,
+      "pins": null
     },
     {
       "sound": [
         66,
         73
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
         64,
         71
       ],
-      "beats": 1
+      "beats": 1,
+      "pins": null
     },
     {
       "sound": [
@@ -121,7 +135,8 @@
         64,
         69
       ],
-      "beats": 2
+      "beats": 2,
+      "pins": null
     }
   ],
   "tunings": [
@@ -861,7 +876,7 @@ const all=score.events.flatMap(e=>e.sound);
 const lo=Math.min(...all), hi=Math.max(...all);
 $('title').textContent=score.title; document.title=score.title+' · 变格定弦谱台';
 $('tempo').textContent='♩ = '+score.tempo; $('length').textContent=total+' 拍 · '+score.events.length+' 个事件';
-$('phrase-caption').textContent='圆点标记各拍的实音高度，重合圆环表示同音双音。';
+$('phrase-caption').textContent='圆点标记各事件的实音高度，重合圆环表示同音双音。';
 function stepIcon(e){
  let items='<path d="M0 14h40M0 29h40M0 44h40" stroke="currentColor" opacity=".18" fill="none"/>';
  if(!e.sound.length)items+='<path d="M15 29h10" stroke="currentColor" stroke-width="2"/>';
@@ -873,16 +888,18 @@ score.events.forEach((e,i)=>{const b=document.createElement('button'); b.type='b
  b.setAttribute('aria-label','事件 '+(i+1)+' '+(e.sound.map(pitch).join('、')||'休止'));b.innerHTML=stepIcon(e)+'<span>'+String(i+1).padStart(2,'0')+'</span>';
  b.onclick=()=>choose(i); b.onkeydown=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
  event.preventDefault();let next=event.key==='Home'?0:event.key==='End'?score.events.length-1:Math.max(0,Math.min(score.events.length-1,i+(event.key==='ArrowLeft'?-1:1)));choose(next);$('strip').children[next].focus();};$('strip').append(b);});
+const reference=score.tunings.find(t=>t.possible);
+function delta(n){return n>0?'+'+n:String(n);}
 score.tunings.forEach((t,i)=>{const card=document.createElement('article');card.className='card';
  const head='<div class="sectionline"><h3>'+escapeHtml(t.name)+'</h3><span class="tuning">'+t.strings.map(pitch).join(' · ')+'</span></div>';
- if(!t.possible){card.innerHTML=head+'<div class="error">此定弦无法演完整句</div>'+t.errors.map(e=>'<p>事件 '+e.event+' · '+escapeHtml(e.reason)+'</p>').join('');}
- else{const pre='tuning-'+(i+1);card.innerHTML=head+'<div class="stats"><span>全句代价 <b>'+t.cost+'</b></span><span>换把距离 <b>'+t.shift_distance+'</b> 半音</span><span>空弦 <b>'+t.open_count+'</b> 音</span></div><div id="details'+i+'"></div><audio controls preload="metadata" class="listen" aria-label="'+escapeHtml(t.name)+'实音试听" src="'+pre+'.wav"></audio><div class="links"><a download href="'+pre+'-written.musicxml">指法记谱 ↧</a><a download href="'+pre+'-sound.musicxml">实音谱 ↧</a><a download href="'+pre+'.wav">试听 WAV ↧</a></div>';}
+ if(!t.possible){card.innerHTML=head+'<div class="error">此定弦无法演完整句</div>'+(t.playable_alternatives.length?'<p>可完整演奏的方案：'+t.playable_alternatives.map(escapeHtml).join('、')+'</p>':'')+t.errors.map(e=>'<p>事件 '+e.event+' · '+escapeHtml(e.reason)+'</p>'+(e.adjustments.length?'<p class="label">此事件单独重算可达：'+e.adjustments.map(escapeHtml).join('；')+'</p>':'<p class="label">测试的单项调整均未恢复此事件。</p>' )).join('');}
+ else{const pre='tuning-'+(i+1);card.innerHTML=head+'<div class="stats"><span>全句代价 <b>'+t.cost+'</b></span><span>换把距离 <b>'+t.shift_distance+'</b> 半音</span><span>空弦 <b>'+t.open_count+'</b> 音</span></div>'+(t!==reference?'<p class="decision">相对'+escapeHtml(reference.name)+'：代价 '+delta(t.cost-reference.cost)+'，换把距离 '+delta(t.shift_distance-reference.shift_distance)+'，空弦音数 '+delta(t.open_count-reference.open_count)+'</p>':'<p class="decision">作为本句的比较基准</p>')+'<div id="details'+i+'"></div><audio controls preload="metadata" class="listen" aria-label="'+escapeHtml(t.name)+'实音试听" src="'+pre+'.wav"></audio><div class="links"><a download href="'+pre+'-written.musicxml">指法记谱 ↧</a><a download href="'+pre+'-sound.musicxml">实音谱 ↧</a><a download href="'+pre+'.wav">试听 WAV ↧</a></div>';}
  $('cards').append(card);});
 function choose(i){active=i; const e=score.events[i];[...$('strip').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i))); const start=score.events.slice(0,i).reduce((v,x)=>v+x.beats,0);
  $('focus').textContent='事件 '+String(i+1).padStart(2,'0')+'　'+(e.sound.map(pitch).join(' + ')||'休止');
  $('when').textContent='起点 '+start+' 拍　/　时值 '+e.beats+' 拍';
  score.tunings.forEach((t,k)=>{if(!t.possible)return;
- const p=t.path[i];const cells=p.notes.map(n=>'<b>'+pitch(n.sound)+'</b><b class="written">'+pitch(n.written)+'</b><span>'+roman[n.string]+' 弦</span><span>'+n.finger+' 指</span>').join('');
+ const p=t.path[i];const cells=p.notes.map((n,j)=>'<b>'+pitch(n.sound)+'</b><b class="written">'+pitch(n.written)+'</b><span>'+roman[n.string]+' 弦'+(e.pins&&e.pins[j]?' · 指定':'')+'</span><span>'+n.finger+' 指</span>').join('');
  const tags='<div class="label">实音</div><div class="label">书写音</div><div class="label">用弦</div><div class="label">指号</div>';
  let x=(j)=>5+190*j/Math.max(1,t.path.length-1);const peak=Math.max(3,...t.path.map(ev=>ev.anchor));
  let y=(a)=>25-(a-1)*21/(peak-1);

@@ -67,6 +67,13 @@ def load_score(raw):
             notes = tuple(pitch(n) for n in e['notes'])
         except ValueError as err:
             raise ValueError(f'事件 {i}：{err}') from err
+        locks=e.get('strings')
+        if locks is not None:
+            if not isinstance(locks,list) or len(locks)!=len(notes):
+                raise ValueError(f'事件 {i} 的指定弦须与音符逐一对应')
+            for lock in locks:
+                if lock is not None:
+                    integer(lock,1,4,f'事件 {i} 的弦号')
         events.append((notes, beats))
     return title, tempo, standard, parsed, events, stop, span
 
@@ -80,20 +87,30 @@ class Shape:
     effort: int
 
 
-def shapes(notes, opens, limit, span):
+def shapes(notes, opens, limit, span, locks=None):
+    locks=locks or [None]*len(notes)
     if not notes:
         return [Shape((), (), (), a, 0) for a in range(1,limit+1)], None
     reachable = [tuple(i for i,o in enumerate(opens) if 0 <= p-o <= limit) for p in notes]
     if any(not r for r in reachable):
         names = [spell(p) for p,r in zip(notes,reachable) if not r]
         return [], f'超出空弦至 +{limit} 半音的范围：'+'、'.join(names)
+    forced = [k for k in locks if k is not None]
+    if len(set(forced))!=len(forced):
+        return [], '同一根弦被指定给多个同时发声的音'
+    for i,number in enumerate(locks):
+        if number is not None:
+            s=4-number
+            if s not in reachable[i]:
+                return [], f'{spell(notes[i])} 无法在指定的 {ROMAN[s]} 弦上按出'
+            reachable[i]=(s,)
     flags = [False]*3
     results = []
     for strings in permutations(range(4), len(notes)):
         if any(s not in r for s, r in zip(strings,reachable)):
             continue
         # Canonical order for duplicate pitches, without collapsing their voices.
-        if any(notes[i] == notes[j] and strings[i]>strings[j] for i in range(len(notes)) for j in range(i+1,len(notes))):
+        if any(notes[i] == notes[j] and locks[i]==locks[j] and strings[i]>strings[j] for i in range(len(notes)) for j in range(i+1,len(notes))):
             continue
         flags[0] = True
         if max(strings)-min(strings)+1 != len(strings):
@@ -125,13 +142,39 @@ def shapes(notes, opens, limit, span):
     return results, None if results else why
 
 
-def solve(events, opens, standard, limit, span):
+def adjustments(notes, opens, limit, span, locks):
+    # Every proposed edit is independently fed through the same feasibility
+    # test, at this chord only. Never present a remedy inferred from a label.
+    hints=[]
+    if locks and any(n is not None for n in locks) and shapes(notes,opens,limit,span)[0]:
+        hints.append('解除此事件指定弦')
+    for new_span in range(span+1,7):
+        if shapes(notes,opens,limit,new_span,locks)[0]:
+            hints.append(f'把指距放宽到 {new_span} 半音')
+            break
+    for new_limit in range(limit+1,25):
+        if shapes(notes,opens,new_limit,span,locks)[0]:
+            hints.append(f'把最高按音提高到 +{new_limit} 半音')
+            break
+    if not hints:
+        for amount in (1,2,3):
+            for index,op in enumerate(opens):
+                for change in (-amount, amount):
+                    alternative=list(opens)
+                    alternative[index]+=change
+                    if shapes(notes,alternative,limit,span,locks)[0]:
+                        return [f'将 {ROMAN[index]} 弦空弦由 {spell(op)} 改为 {spell(op+change)}']
+    return hints
+
+
+def solve(events, opens, standard, limit, span, pins=None):
     layers, errors = [], []
     for i,(notes,_) in enumerate(events,1):
-        states, why = shapes(notes,opens,limit,span)
+        locks=pins[i-1] if pins else None
+        states, why = shapes(notes,opens,limit,span,locks)
         layers.append(states)
         if why:
-            errors.append({'event':i,'reason':why})
+            errors.append({'event':i,'reason':why,'adjustments':adjustments(notes,opens,limit,span,locks)})
     if errors:
         return {'possible':False,'errors':errors}
     # Edges depend only on anchor, so all earlier shapes at the same anchor
@@ -172,6 +215,11 @@ def solve(events, opens, standard, limit, span):
 
 def arrange(raw):
     title, tempo, standard, presets, events, stop, span = load_score(raw)
+    pins=[e.get('strings') for e in raw['events']]
+    solutions=[{'name':name,'strings':opens,**solve(events,opens,standard,stop,span,pins)} for name,opens in presets]
+    for t in solutions:
+        if not t['possible']:
+            t['playable_alternatives']=[u['name'] for u in solutions if u['possible']]
     return {'title':title,'tempo':tempo,'standard':standard,'max_stop':stop,'max_span':span,
-            'events':[{'sound':p,'beats':b} for p,b in events],
-            'tunings':[{'name':name,'strings':opens,**solve(events,opens,standard,stop,span)} for name,opens in presets]}
+            'events':[{'sound':p,'beats':b,'pins':locks} for (p,b),locks in zip(events,pins)],
+            'tunings':solutions}

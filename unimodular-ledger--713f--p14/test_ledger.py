@@ -135,6 +135,14 @@ class IntegerLedger(unittest.TestCase):
         with self.assertRaises(ValueError):
             trace(p,c,99)
 
+    def test_invalid_step_leaves_output_empty(self):
+        work = Path(__file__).resolve().parent
+        p = subprocess.run([sys.executable,"ledger.py","solve","examples/family.json","--step","999"],
+                           cwd=work,capture_output=True,text=True)
+        self.assertEqual(p.returncode,2)
+        self.assertEqual(p.stdout,"")
+        self.assertIn("0 到 3",p.stderr)
+
     def test_standalone_cli_binding(self):
         work = Path(__file__).resolve().parent
         run = lambda args, **kw: subprocess.run([sys.executable,*args],cwd=work,capture_output=True,text=True,**kw)

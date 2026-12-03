@@ -17,7 +17,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
 
 每个 `--rain` 指定起始小时、终止小时与入流率 m³/h，重叠段的流率相加。它们只改变固定暴雨实验。每个步长比另有一场单位脉冲，在该步长的一整个时间区间内持续输入 1 m³/h，之后退水七步。默认 R=1 h。固定暴雨在 0.6–1.9 h 输入 4 m³/h，在 2.2–2.7 h 输入 2 m³/h，观察至 12 h。固定观察窗的末尾可以有一个短步。
 
-输出包含[逐步原始数据](evidence/default/steps.csv)、[按条件汇总](evidence/default/summary.csv)、[输入配置](evidence/default/settings.json)和步末流量图。完整流程测试会在独立目录重跑并与已保存的默认结果逐字节对照，随后复现一场自定义暴雨。复用输出目录会更新同名结果文件。
+输出包含[逐步原始数据](evidence/default/steps.csv)、[按条件汇总](evidence/default/summary.csv)、[输入配置](evidence/default/settings.json)、[事件边界和解析出流](evidence/default/event_vertices.csv)及步末流量图。完整流程测试会在独立目录重跑并与已保存的默认结果逐字节对照，随后复现一场自定义暴雨。复用输出目录会更新同名结果文件。
 
 ## 如何读实验
 
@@ -33,7 +33,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
 | exact_grid | 相同的区间平均入流 | 区间常值解析解 |
 | exact_event | 原始矩形暴雨，在每个真实起止时刻处分段 | 逐段解析解，输出到相同网格端点 |
 
-时间单位为 h，所有流率为 m³/h，库容、体积和残差为 m³。原始数据中的 q_end 为步末瞬时流量，q_mean 为本步时间平均。summary 中的 routing_max_error 和 binning_max_error 分别取前两条轨迹、后两条轨迹同一时刻端点差绝对值的最大值。total_max_error 直接比较首尾两条，两项最大值可能出现在不同时刻，也可能相消。图只连接采样端点，完整雨峰可能落在点间。
+时间单位为 h，所有流率为 m³/h，库容、体积和残差为 m³。原始数据中的 q_end 为步末瞬时流量，q_mean 为本步时间平均。summary 中的 routing_max_error 和 binning_max_error 分别取前两条轨迹、后两条轨迹同一时刻端点差绝对值的最大值。total_max_error 直接比较首尾两条，两项最大值可能出现在不同时刻，也可能相消。折线只连接采样端点，菱形标出事件峰。峰值列 event_peak_m3_h 与 sampled_peak_m3_h 分别表示观察窗内的连续解析峰与同一条解析轨迹在网格端点的采样峰，其最早发生时刻另列。peak_loss_fraction 为两者的差除以连续峰值，零入流的比例留空。
 
 ## 假设、反驳条件和实测
 
@@ -58,4 +58,15 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v
 
 V0 用有理数直接检查六个步长比，端点符号符合判据、两步累计残差均严格为零。该试验只涉及整步方波的前两步。[有理数运行结果](evidence/v0-rational.csv)
 
-V1 增加两种可配置入流、三条同步轨迹及体积账本。默认计算 390 行；五项测试覆盖手算常值解、零输入与定常解、界点、叠加暴雨原始时序、CLI 导出与错误输入。当前结果衡量端点误差，对雨峰在两个输出点之间的遗漏尚未量化。[测试记录](evidence/v1-tests.txt)
+V1 增加两种可配置入流、三条同步轨迹及体积账本。默认计算 390 行；五项测试覆盖手算常值解、零输入与定常解、界点、叠加暴雨原始时序、CLI 导出与错误输入。该版测量了端点误差，随后复审发现了临界比值舍入及网格外雨峰两项差距。[测试记录](evidence/v1-tests.txt)
+
+V2 修复三方独立指出的临界比值误判。三个不同的精确输入 1.99999999999999999、2、2.00000000000000001 曾同时得到零。现在以原始分数计算退水系数后转成浮点数，并按原始比值核对符号，得到 +2.5×10⁻¹⁸、0、−2.5×10⁻¹⁸。CSV 的 ratio 可无损读成分数，逐步表的 ratio_binary64 给出近似值，trap_recession_factor 给出本步使用的系数。若退水系数自身已小到双精度无法表示，入口将说明原因。[V2 临界实验](evidence/v2-threshold.csv) · [文献审查](../_lab/batches/20261202-713f199d/reviews/P01/literature.md) · [方法审查](../_lab/batches/20261202-713f199d/reviews/P01/method.md) · [独立复现实验](../_lab/batches/20261202-713f199d/reviews/P01/reproduction.md)
+
+V3 对照原始事件峰与端点采样峰。恒定入流段内流量单调趋向该段入流率，峰值必出现在段边界。默认暴雨在 1.9 h 达到 2.90987 m³/h，4 h 网格只记录到 0.57080 m³/h，漏掉 80.38%。独立评审的短脉冲从 0.1 h 延续至 0.2 h，解析峰 0.09516258 m³/h，而 4 h 端点为 0.00212886 m³/h，漏掉 97.76%。这一峰值对照适用于观察窗内的分段常值输入。原始波形连续变化时还需要相应的段内极值求解。[短脉冲数据](evidence/v3-offgrid.csv) · [短脉冲实图](evidence/v3-offgrid.svg) · [评审用例重跑](evidence/v3-review-fixture.txt) · [七项测试](evidence/v3-tests.txt)
+
+复验临界邻点及短脉冲可分别运行以下命令。
+
+```sh
+python3 -B reservoir.py --ratios 1.99999999999999999,2,2.00000000000000001 --until 1 --rain 0:1:1 --out adjacent
+python3 -B reservoir.py --ratios 4 --until 4 --rain 0.1:0.2:1 --out offgrid
+```

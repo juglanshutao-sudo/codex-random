@@ -8,11 +8,13 @@
   "title": "整数格换基账本",
   "summary": "代数学习者求整数方程是否可解，并检查每个等价变换",
   "core_mechanism": "整数行列幺模变换产生Smith标准形与左右变换证书，由证书提取整数解或整除障碍",
-  "version": "V1",
-  "status": "完整实现及独立数值对照通过，待独立审查",
+  "version": "V3",
+  "status": "V2 外审复验通过，V3 完整回归通过",
   "run": "python3 ledger.py demo",
   "demo": "evidence/demo.txt",
   "test": "python3 -B -m unittest -v",
   "research": "research.md",
-  "entry": "ledger.py"
+  "entry": "ledger.py",
+  "review": "review.md",
+  "benchmark": "python3 -B evidence/bench.py"
 }
