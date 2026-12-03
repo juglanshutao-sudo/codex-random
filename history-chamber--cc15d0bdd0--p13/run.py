@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from chamber import Chart, Machine, ModelError
+from contrast import compare, observation
 
 
 def read_json(path):
@@ -64,10 +65,38 @@ def main(argv=None):
     verify = commands.add_parser("replay", help="recompute a recording and compare each row")
     verify.add_argument("model", type=Path)
     verify.add_argument("trace")
+    contrast = commands.add_parser("compare", help="locate a first divergence or search for a shortest witness")
+    contrast.add_argument("model", type=Path, help="left SCXML file")
+    contrast.add_argument("right", type=Path, help="right SCXML file")
+    inputs = contrast.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--events", help="JSON event sequence, compared in order")
+    inputs.add_argument("--alphabet", help="JSON event list for breadth-first exploration")
+    contrast.add_argument("--observe", choices=["active", "actions"], default="active")
+    contrast.add_argument("--limit", type=int, default=10000, help="maximum reachable pairs in search")
+    contrast.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
         data = args.model.read_bytes()
-        if args.command == "replay":
+        if args.command == "compare":
+            inputs = read_json(args.alphabet or args.events)
+            result = compare(data, args.right.read_bytes(), inputs, args.alphabet is not None,
+                             args.observe, args.limit)
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(f'{result["status"]} ({result["observation"]})')
+                if result["status"] == "diverged":
+                    print(f'first difference at row {len(result["events"])}')
+                    print("events =", json.dumps(result["events"]))
+                    for side in ("left", "right"):
+                        row = result[side]
+                        print(f'{side}: {observation(row, args.observe)}')
+                        describe(row, len(result["events"]))
+                elif result["mode"] == "alphabet":
+                    print(f'checked all {result["visited_pairs"]} reachable pairs over {inputs}')
+                else:
+                    print(f'checked initial configuration and {len(inputs)} events')
+        elif args.command == "replay":
             replay(data, read_json(args.trace))
         else:
             result = record(data, read_json(args.events))

@@ -83,3 +83,30 @@ class ReplayChecks(unittest.TestCase):
         for invalid in (None, {}, 12, [""], [None], ["a..b"]):
             with self.subTest(invalid=invalid), self.assertRaises(ModelError):
                 record(EDITOR, invalid)
+
+
+class SameStepChecks(unittest.TestCase):
+    def test_ancestor_internal_reads_snapshot_from_same_step(self):
+        data = (E / "same-step.scxml").read_bytes()
+        row = record(data, ["check", "resume"])["rows"][-1]
+        self.assertEqual(row["steps"], [["remember", "H", "proof"], ["exit", "proof"], ["exit", "B"],
+                                        ["restore", "H", "proof"], ["enter", "B"], ["enter", "proof"]])
+
+    def test_ancestor_external_overwrites_stale_history(self):
+        data = (E / "same-step.scxml").read_bytes().replace(b'internal', b'external')
+        rows = record(data, ["resume", "check", "resume"])["rows"]
+        self.assertEqual(rows[1]["memory"], {"H": "draft"})
+        self.assertEqual(rows[-1]["domain"], "#scxml")
+        self.assertEqual(rows[-1]["active"], ["P", "B", "proof"])
+        self.assertIn(["restore", "H", "proof"], rows[-1]["steps"])
+
+    def test_shallow_snapshot_reenters_direct_child_through_initial(self):
+        data = tiny('<state id="P"><transition event="r" target="H" type="internal"/>'
+                    '<state id="B"><history id="H"><transition target="D"/></history>'
+                    '<state id="D"><transition event="go" target="proof"/></state>'
+                    '<state id="edit"><state id="draft"/><state id="proof"/></state>'
+                    '</state></state>')
+        row = record(data, ["go", "r"])["rows"][-1]
+        self.assertEqual(row["memory"], {"H": "edit"})
+        self.assertIn(["restore", "H", "edit"], row["steps"])
+        self.assertEqual(row["active"], ["P", "B", "edit", "draft"])

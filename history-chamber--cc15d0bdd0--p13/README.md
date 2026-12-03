@@ -53,3 +53,33 @@ python3 -m unittest discover -s tests -v
 3. **Qt QHistoryState**。其 defaultTransition 可在首次历史回退中执行动作，DeepHistory/ShallowHistory 支持不同的保存层级。V0 没有动作，V1 的 first.json 可观察首次默认日志和后续静默恢复。Qt 的多个活动后代和事件循环超出当前范围。[Qt QHistoryState](https://doc.qt.io/qt-6/qhistorystate.html)
 
 上述资料于 2026-12-02 UTC 查阅。W3C 规范归 W3C，受其文档使用规则约束；Qt 文档依其页面的 GNU Free Documentation License 1.3 条款，Stately 文档归原权利人。这里仅引用链接与行为事实，代码、测试夹具、模型、标签和运行结果均由本项目独立编写。
+
+## V2 · 一次转移里更新并读取历史
+
+独立评审 /root/p07 在提交 adb6f9b 的 V1 上给出能正常加载的最小反例。P 上的内部转移指向 B 的历史 H，退出集包含其后代 B。此时“计算退出域时的记忆”和“进入时的记忆”可能不同。
+
+```sh
+python3 run.py run examples/same-step.scxml examples/same-step.json
+```
+
+| 阶段 | 实际操作及结果 | 待办 |
+| --- | --- | --- |
+| V2 | 修复前运行 check、resume，历史先存 proof，随即执行 fallback 并进 draft，见 evidence/v2-before.txt。按附录 D 将两次解析分别置于域计算和进入阶段；同一输入现在存 proof 并恢复 proof，见 evidence/v2-after.txt。新增三项回归（深、浅、旧记忆覆盖），冷启动测试同时继续通过，共 11 项，见 evidence/v2-tests.txt。 | 用户能逐个运行模型，但对照不同版本还须手工定位。 |
+
+## V3 · 找出两个策略第一次分歧的输入
+
+校对台的两个修订版都接受同一个 resume，首次打开也都进入 editing/draft。要验收产品迁移，可指定一次真实操作记录，找出首次分歧；也可给出可用按键，让工具反推出最短的重现步骤。
+
+```sh
+python3 run.py compare examples/revision-shallow.scxml examples/revision-deep.scxml --alphabet examples/alphabet.json
+python3 run.py compare examples/revision-shallow.scxml examples/revision-deep.scxml --events evidence/witness-events.json
+python3 run.py replay examples/revision-shallow.scxml evidence/witness-shallow.trace.json
+python3 run.py replay examples/revision-deep.scxml evidence/witness-deep.trace.json
+```
+
+- 搜索得到 `resume → proofread → pause → resume`。两份模型只在 history 的 type 上相差一个属性。前三个事件后活动路径一致，第 4 步左侧从 H 取出 editing 并进入 draft，右侧取出 proof 并进入 proof。命令展示双方当步选中的转移域、恢复依据和完整动作，JSON 输出可加 `--json`。实际报告在 evidence/witness.txt 与 evidence/witness.json，两份原生回放各含 5 行。
+- 默认比较完整活动状态 ID 路径。加 `--observe actions` 则按每步消耗的动作类型、发出者及标签的顺序比较，适合查只有通知次序改变的迁移。比较两个模型时应使用对应的状态标识。比较观察值只涵盖所选口径。
+- contrast.py 按广度优先搜索成对运行配置。去重键含双方的活动路径和历史表。即便当前叶仍相同，两边暂停时写下的不同记忆也保留在搜索中。相同长度按字母表输入顺序选一个见证。队列耗尽后，相等结论仅适用于给定的完整事件名集合与观察口径；单次输入序列则只报告该记录上的结果。
+- 默认最多访问 10000 对配置，`--limit 1` 可重现预算耗尽时返回 2 的 inconclusive 诊断。成功得出差异或相等结论均返回 0。搜索只覆盖上述确定性子集，多个并行区域与数据守卫仍在范围外。
+
+V3 验收增加 4 项测试，共 15 项通过，记录于 evidence/v3-tests.txt。测试单独穷举长度 0–3 的全部 40 条输入，均未产生叶状态差异；返回的四步见证由两个独立 run 的记录复算。将深模型与自己比较，在 8 个可达配置对处封闭。与 W3C 按断言给定机器、用独立输入覆盖某条语义的[实施报告](https://www.w3.org/Voice/2013/scxml-irp/)相比，本版增加对用户给定模型自动找最短反例的能力；完整规范套件仍未执行。当前阶段等待独立复验。

@@ -1,0 +1,17 @@
+00  (start)  →  P/B/draft
+    enter · P
+    enter · B
+    enter · draft
+01  check  →  P/B/proof
+    selected draft → proof  |  domain B
+    exit · draft
+    enter · proof
+02  resume  →  P/B/draft
+    selected P → H  |  domain P
+    remember · H · proof
+    exit · proof
+    exit · B
+    default · H · draft
+    enter · B
+    default.log · H · fallback
+    enter · draft

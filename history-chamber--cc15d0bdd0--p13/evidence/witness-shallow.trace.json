@@ -1,0 +1,197 @@
+{
+  "format": "chamber-trace/1",
+  "model_sha256": "822b09a146a902afd3989feb632b2344af1e3ca9f16ed6233914287b88c2429c",
+  "events": [
+    "resume",
+    "proofread",
+    "pause",
+    "resume"
+  ],
+  "rows": [
+    {
+      "event": null,
+      "before": [],
+      "transition": null,
+      "domain": null,
+      "steps": [
+        [
+          "enter",
+          "away"
+        ]
+      ],
+      "active": [
+        "away"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "resume",
+      "before": [
+        "away"
+      ],
+      "transition": {
+        "source": "away",
+        "target": "H",
+        "type": "external",
+        "descriptors": [
+          "resume"
+        ]
+      },
+      "domain": "#scxml",
+      "steps": [
+        [
+          "exit",
+          "away"
+        ],
+        [
+          "default",
+          "H",
+          "editing"
+        ],
+        [
+          "enter",
+          "desk"
+        ],
+        [
+          "enter",
+          "editing"
+        ],
+        [
+          "enter",
+          "draft"
+        ]
+      ],
+      "active": [
+        "desk",
+        "editing",
+        "draft"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "proofread",
+      "before": [
+        "desk",
+        "editing",
+        "draft"
+      ],
+      "transition": {
+        "source": "draft",
+        "target": "proof",
+        "type": "external",
+        "descriptors": [
+          "proofread"
+        ]
+      },
+      "domain": "editing",
+      "steps": [
+        [
+          "exit",
+          "draft"
+        ],
+        [
+          "enter",
+          "proof"
+        ]
+      ],
+      "active": [
+        "desk",
+        "editing",
+        "proof"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "pause",
+      "before": [
+        "desk",
+        "editing",
+        "proof"
+      ],
+      "transition": {
+        "source": "desk",
+        "target": "away",
+        "type": "external",
+        "descriptors": [
+          "pause"
+        ]
+      },
+      "domain": "#scxml",
+      "steps": [
+        [
+          "remember",
+          "H",
+          "editing"
+        ],
+        [
+          "exit",
+          "proof"
+        ],
+        [
+          "exit",
+          "editing"
+        ],
+        [
+          "exit",
+          "desk"
+        ],
+        [
+          "enter",
+          "away"
+        ]
+      ],
+      "active": [
+        "away"
+      ],
+      "memory": {
+        "H": "editing"
+      }
+    },
+    {
+      "event": "resume",
+      "before": [
+        "away"
+      ],
+      "transition": {
+        "source": "away",
+        "target": "H",
+        "type": "external",
+        "descriptors": [
+          "resume"
+        ]
+      },
+      "domain": "#scxml",
+      "steps": [
+        [
+          "exit",
+          "away"
+        ],
+        [
+          "restore",
+          "H",
+          "editing"
+        ],
+        [
+          "enter",
+          "desk"
+        ],
+        [
+          "enter",
+          "editing"
+        ],
+        [
+          "enter",
+          "draft"
+        ]
+      ],
+      "active": [
+        "desk",
+        "editing",
+        "draft"
+      ],
+      "memory": {
+        "H": "editing"
+      }
+    }
+  ]
+}

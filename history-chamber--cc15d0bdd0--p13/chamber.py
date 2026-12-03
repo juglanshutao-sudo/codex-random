@@ -226,20 +226,10 @@ class Machine:
         if tr.target is None:
             return self.row(event, before, chosen, None, action)
 
-        target = tr.target
-        default_history = None
-        resolution = []
-        if target in self.chart.histories:
-            hist = self.chart.histories[target]
-            if target in self.memory:
-                target = self.memory[target]
-                resolution.append(["restore", tr.target, target])
-            else:
-                default_history = tr.target
-                target = hist.default
-                resolution.append(["default", tr.target, target])
-
-        ancestors = self.chart.path(target)[:-1]
+        # The exit domain is evaluated against history as it stood before exit.
+        history = self.chart.histories.get(tr.target)
+        domain_target = self.memory.get(tr.target, history.default) if history else tr.target
+        ancestors = self.chart.path(domain_target)[:-1]
         if tr.kind == "internal" and source in ancestors:
             domain = source
         else:
@@ -258,6 +248,17 @@ class Machine:
             steps.extend(["exit.log", name, msg] for msg in self.chart.states[name].exit)
         del self.path[boundary:]
         steps.extend(action)
-        steps.extend(resolution)
+        # An ancestor transition can exit the history owner in this very microstep.
+        # SCXML resolves the entry target after those snapshots have been taken.
+        target = tr.target
+        default_history = None
+        if history:
+            if tr.target in self.memory:
+                target = self.memory[tr.target]
+                steps.append(["restore", tr.target, target])
+            else:
+                target = history.default
+                default_history = tr.target
+                steps.append(["default", tr.target, target])
         steps.extend(self.enter(target, default_history))
         return self.row(event, before, chosen, domain, steps)

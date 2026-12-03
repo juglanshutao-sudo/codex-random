@@ -1,0 +1,11 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0">
+  <state id="away"><transition event="resume" target="H"/></state>
+  <state id="desk">
+    <history id="H" type="shallow"><transition target="editing"/></history>
+    <transition event="pause" target="away"/>
+    <state id="editing">
+      <state id="draft"><transition event="proofread" target="proof"/></state>
+      <state id="proof"/>
+    </state>
+  </state>
+</scxml>
