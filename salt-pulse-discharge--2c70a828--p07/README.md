@@ -21,6 +21,18 @@ python3 saltbook.py samples/raised-tail.csv samples/triangle.json --out tail-aud
 
 解析样本在 0、10、20 s 的额外浓度为 0、10、0 mg/L。先后两个梯形各 50 mg·s/L，1000 mg 对应 **10 L/s**。背景以 0.2 µS/cm/s 漂移。第二条命令预期退出 2，后窗高于前窗趋势 3 µS/cm，报告保留异常原因和所见面积，流量置空。
 
+## 对照现场假设
+
+```sh
+python3 saltbook.py samples/creek2010/SD_data.csv samples/creek2010/review.json --scenarios samples/creek2010/scenarios.json --out creek-audit.json
+```
+
+[现场复核表](evidence/v3/field-audit.md) 对比四种解释。采用原笔记注释里的 1 kg 会使流量降低 99%，采用引言表的标定条件会降低 9.884%。在已稳定的末段移动后窗仅改变约 0.022%，提前到仍在下降的区段会暂缓签发。
+
+场景文件是含 `name`、`reason`、`changes` 的 JSON 对象列表。各场景独立覆盖原配置，量纲及验证与主流程相同。改质量或标定斜率时一并填写相应来源。输出保存场景输入哈希、变化的假设、完整设置、各自的门槛、积分与流量。主记录和场景都通过才会给出相对变化；主记录的状态决定进程退出码。通过保存场景的 `settings` 并按普通命令重算，可得到该场景的逐点数据。
+
+导出的 `background_ledger` 保存两背景窗入选的所有原始读数，有足够数据时附加双侧拟合和独立前趋势的预测与有符号残差。原案例含 150 条前窗、111 条后窗读数。与 `ledger` 的 591 行相互核对，端点同时出现在背景账与积分账属同一条观测。终端打印精简摘要，逐点数据存放在 `--out` 指定的 JSON 文件。
+
 ## 复核自己的记录
 
 1. 准备有 `time_s,ect_uS_cm` 表头的 CSV。时间为递增的经过秒数，比电导为与标定口径相同的温补 µS/cm，任意正采样间隔均可。原始教学表头 `Time (s),ECT (uS/cm)` 也可直接读取。可保留其他元数据列。

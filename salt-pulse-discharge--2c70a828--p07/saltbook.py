@@ -96,7 +96,9 @@ def analyze(trace, cfg):
     flags = []
     result = dict(status="incomplete", flags=flags, discharge_L_s=None, settings=cfg,
                   input_points=len(trace), pre_points=len(left), post_points=len(right),
-                  diagnostics={}, ledger=[])
+                  diagnostics={}, ledger=[], background_ledger=[
+                      dict(phase=name, time_s=t, ect_uS_cm=ec)
+                      for name, window in [("pre", left), ("post", right)] for t, ec in window])
     coverage = {name: window_coverage(trace, bounds) for name, bounds in [
         ("requested", [pre[0], post[1]]), ("pre_background", pre),
         ("nominal_event", [pre[1], post[0]]), ("post_background", post)]}
@@ -125,6 +127,12 @@ def analyze(trace, cfg):
     spread = max(abs(ec - (le + drift * (t - lt))) for t, ec in left + right)
     if spread > tol + 1e-10:
         flags.append("background_residual_above_tolerance")
+    for row in result["background_ledger"]:
+        t, ec = row["time_s"], row["ect_uS_cm"]
+        fitted = le + drift * (t - lt)
+        pre_only = le + pre_fit.slope * (t - lt)
+        row.update(fitted_uS_cm=fitted, residual_uS_cm=ec-fitted,
+                   pretrend_uS_cm=pre_only, pretrend_residual_uS_cm=ec-pre_only)
     # Include the nearest measured flank on either side, never invent timestamps.
     first, last = left[-1][0], right[0][0]
     coverage["integrated_event"] = window_coverage(trace, [first, last])
@@ -159,6 +167,41 @@ def analyze(trace, cfg):
     return result
 
 
+def compare_scenarios(trace, base, raw):
+    """Re-run the same record for each documented alternative to the base review."""
+    cases = json.loads(raw)
+    if not isinstance(cases, list) or not cases:
+        raise ValueError("scenarios must be a non-empty JSON list")
+    compared = []
+    names = set()
+    for case in cases:
+        if not isinstance(case, dict) or set(case) != {"name", "reason", "changes"}:
+            raise ValueError("each scenario needs name, reason and changes")
+        name, reason, changes = case["name"], case["reason"], case["changes"]
+        if not isinstance(name, str) or not name.strip() or name in names:
+            raise ValueError("scenario names must be nonempty and unique")
+        if not isinstance(reason, str) or not reason.strip() or not isinstance(changes, dict) or not changes:
+            raise ValueError(f"{name}: supply a reason and at least one review change")
+        for field, source in [("mass_mg", "mass_source"), ("slope_mg_L_per_uS_cm", "calibration_source")]:
+            if field in changes and source not in changes:
+                raise ValueError(f"{name}: include {source} with changed {field}")
+        names.add(name)
+        cfg = settings(json.dumps({**base["settings"], **changes}))
+        trial = analyze(trace, cfg)
+        diag = trial["diagnostics"]
+        flow, base_flow = trial["discharge_L_s"], base["discharge_L_s"]
+        relative = None
+        if flow is not None and base_flow is not None and base_flow > 0:
+            relative = 100 * (flow / base_flow - 1)
+        compared.append(dict(name=name, reason=reason, changes=changes, settings=cfg,
+            status=trial["status"], flags=trial["flags"], discharge_L_s=flow,
+            change_from_base_percent=relative, signed_area_mg_s_L=diag.get("signed_area_mg_s_L"),
+            integrated_bounds_s=diag.get("integrated_bounds_s"), pre_points=trial["pre_points"],
+            post_points=trial["post_points"], post_pretrend_max_error_uS_cm=diag.get("post_pretrend_max_error_uS_cm"),
+            max_observed_gap_s=diag["max_observed_gap_s"]))
+    return compared
+
+
 def write_report(path, payload):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         temporary = Path(tmp.name)
@@ -174,18 +217,25 @@ def main():
     parser.add_argument("trace", type=Path, help="CSV containing time and compensated specific conductance")
     parser.add_argument("review", type=Path, help="JSON of windows, mass, calibration and QC limits")
     parser.add_argument("--out", type=Path, help="write detailed JSON report including interval ledger")
+    parser.add_argument("--scenarios", type=Path, help="JSON list of named alternative review settings")
     args = parser.parse_args()
     try:
-        if args.out and args.out.resolve() in (args.trace.resolve(), args.review.resolve()):
+        inputs = [p for p in (args.trace, args.review, args.scenarios) if p]
+        if args.out and args.out.resolve() in [p.resolve() for p in inputs]:
             raise ValueError("the report path overlaps an input")
         raw, meta = args.trace.read_bytes(), args.review.read_bytes()
-        report = analyze(read_trace(raw), settings(meta))
+        trace = read_trace(raw)
+        report = analyze(trace, settings(meta))
         report["sha256"] = dict(trace=hashlib.sha256(raw).hexdigest(), review=hashlib.sha256(meta).hexdigest())
-        report["schema_version"] = 1
+        if args.scenarios:
+            variants = args.scenarios.read_bytes()
+            report["scenarios"] = compare_scenarios(trace, report, variants)
+            report["sha256"]["scenarios"] = hashlib.sha256(variants).hexdigest()
+        report["schema_version"] = 2
         payload = (json.dumps(report, indent=2, allow_nan=False) + "\n").encode()
         if args.out:
             write_report(args.out, payload)
-        summary = {k: v for k, v in report.items() if k != "ledger"}
+        summary = {k: v for k, v in report.items() if k not in ("ledger", "background_ledger")}
         print(json.dumps(summary, indent=2, allow_nan=False))
         return 0 if report["status"] == "complete" else 2
     except (ValueError, OSError, csv.Error, OverflowError) as exc:

@@ -8,13 +8,13 @@ HERE = Path(__file__).resolve().parent
 SAMPLE = HERE / "samples/creek2010"
 
 
-def calibration():
+def calibration(stock_g_L=10., increment_scale=1.):
     with (SAMPLE / "SD_cal.csv").open() as stream:
         rows = [r for r in csv.DictReader(stream) if r["Conductivity (microSiemens/cm)"]]
     x = [float(r["Conductivity (microSiemens/cm)"]) for r in rows]
-    added_ml = [float(r["Calibration solution added (ml)"]) for r in rows]
+    added_ml = [float(r["Calibration solution added (ml)"]) * increment_scale for r in rows]
     # The raw spreadsheet and executed notebook code agree on 10 g/L and 500 mL.
-    y = [10 * volume / ((500 + volume) / 1000) for volume in added_ml]
+    y = [stock_g_L * volume / ((500 + volume) / 1000) for volume in added_ml]
     fit = linear_regression(x, y)
     residual = sum((obs - (fit.slope * ec + fit.intercept)) ** 2 for obs, ec in zip(y, x))
     return dict(points=len(x), slope=fit.slope, intercept=fit.intercept,
@@ -28,7 +28,8 @@ def replay():
     background = fmean(ec for t, ec in xy[:150])
     dose = sum((ec - background) * fit["slope"] * (t - prior[0])
                for prior, (t, ec) in zip(xy, xy[1:]) if 190 < t < 700)
-    return dict(calibration=fit, samples=len(xy), background_uS_cm=background,
+    return dict(calibration=fit, alternative_table_calibration=calibration(10.1, 1.1),
+                samples=len(xy), background_uS_cm=background,
                 notebook_area_mg_s_L=dose, notebook_Q_m3_s=100_000 / dose,
                 notebook_printed_m3_s=11.9)
 

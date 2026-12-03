@@ -1,0 +1,22 @@
+[
+  {
+    "name": "mass-comment",
+    "reason": "Counterfactual reading of the notebook's 1 kg code comment; footer, variable and given table say 100 kg.",
+    "changes": {"mass_mg": 1000000, "mass_source": "Notebook 1 mass-cell comment only, contradicts SD_cal.csv footer"}
+  },
+  {
+    "name": "calibration-table",
+    "reason": "Refit the seven original conductivity points with the introductory table's concentration and volume increments; see probe.py.",
+    "changes": {"slope_mg_L_per_uS_cm": 0.539857614930172, "calibration_source": "Notebook 1 introductory table (10.1 g/L, 1.1 mL increments), alternative to the raw worksheet"}
+  },
+  {
+    "name": "later-background",
+    "reason": "Shift the post-background window to the last stable minute with margins on this 868 s record.",
+    "changes": {"post_s": [790, 850]}
+  },
+  {
+    "name": "early-background",
+    "reason": "Deliberately move the post window into the descending tail to test withholding.",
+    "changes": {"post_s": [590, 650]}
+  }
+]
