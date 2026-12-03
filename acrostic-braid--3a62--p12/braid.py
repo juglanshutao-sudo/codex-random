@@ -1,6 +1,7 @@
 """The literary constraints and exact, least-change composition engine."""
 from collections import Counter
 from functools import lru_cache
+from itertools import islice
 import re
 import unicodedata
 
@@ -20,8 +21,16 @@ def letters(text):
 
 def short(value, label, limit, empty=False):
     if (not isinstance(value, str) or (not empty and not value.strip())
-            or len(value) > limit or any(unicodedata.category(c).startswith("C") for c in value)):
+            or len(value) > limit or any(unicodedata.category(c).startswith("C") or unicodedata.category(c) in ("Zl","Zp") for c in value)):
         raise DraftError(f"{label} 须为单行文字，最长 {limit} 字符")
+    return value
+
+
+def marker(value, label, limit):
+    short(value,label,limit)
+    canonical=unicodedata.normalize("NFKC",value).strip()
+    if value!=canonical:
+        raise DraftError(f"{label} 含边缘空白或非规范字符，请改用「{canonical}」并合并同名标记")
     return value
 
 
@@ -49,16 +58,16 @@ def validate(d):
         ids.add(rid)
         text=short(row.get("text"),f"{rid} 正文",96)
         require(bool(letters(text)), f"{rid} 正文没有可提取的字")
-        short(row.get("image"),f"{rid} 主物象",18)
+        marker(row.get("image"),f"{rid} 主物象",18)
         tags=row.get("tags")
         require(isinstance(tags,list) and len(tags)<=4, f"{rid} 意群应为至多四个标签")
         for tag in tags:
-            short(tag,f"{rid} 意群",16)
+            marker(tag,f"{rid} 意群",16)
         require(len(set(tags))==len(tags), f"{rid} 意群重复")
     caps=d.get("budgets")
     require(isinstance(caps,dict) and len(caps)<=24,"意群预算应为至多 24 项的对象")
     for tag,cap in caps.items():
-        short(tag,"预算意群",16)
+        marker(tag,"预算意群",16)
         require(type(cap) is int and 0<=cap<=16, "预算须为 0 至 16 的整数")
     locks=d.get("locks")
     require(isinstance(locks,dict),"锁行须为对象")
@@ -78,7 +87,8 @@ def domains(d):
             for i,(a,b) in enumerate(zip(d["head"],d["tail"]))]
 
 
-def compose(d, rows=None, *, best=True, node_limit=180000):
+def plans(d, rows=None, *, best=True, node_limit=180000, take=1):
+    """Enumerate up to take plans in the first feasible change budget."""
     choices=domains(d)
     rows=range(len(choices)) if rows is None else rows
     order=sorted(rows,key=lambda i:(len(choices[i]),i))
@@ -99,38 +109,49 @@ def compose(d, rows=None, *, best=True, node_limit=180000):
     costs={r["id"]:tuple(int(tag in r["tags"]) for tag in cap_tags) for r in d["bank"]}
     seen_nodes=0
 
+    def advances(step,used,counts,left):
+        i=order[step]
+        for r in choices[i]:
+            change=cost(i,r)
+            contested=keys(r)&recurring
+            if change>left or used&contested:
+                continue
+            totals=tuple(a+b for a,b in zip(counts,costs[r["id"]]))
+            if any(v>caps[tag] for tag,v in zip(cap_tags,totals)):
+                continue
+            yield r["id"],(step+1,used|contested,totals,left-change)
+
     @lru_cache(maxsize=24000)
-    def visit(step,used,counts,left):
+    def possible(step,used,counts,left):
         nonlocal seen_nodes
         seen_nodes+=1
         if seen_nodes>node_limit:
             raise SearchLimit("搜索达到本次上限，结论未定。请缩小词行库、减少同首尾备句或锁住部分行后重试。")
         if step==len(order):
-            return ()
-        i=order[step]
-        for r in choices[i]:
-            change=cost(i,r)
-            if change>left:
-                continue
-            contested=keys(r)&recurring
-            if used&contested:
-                continue
-            totals=tuple(a+b for a,b in zip(counts,costs[r["id"]]))
-            if any(v>caps[tag] for tag,v in zip(cap_tags,totals)):
-                continue
-            suffix=visit(step+1,used|contested,totals,left-change)
-            if suffix is not None:
-                return (r["id"],)+suffix
-        return None
+            return True
+        return any(possible(*state) for _,state in advances(step,used,counts,left))
 
-    # Iterative deepening gives a minimum number of replacements; ties use stable IDs.
+    def paths(step,used,counts,left):
+        if step==len(order):
+            yield ()
+            return
+        for rid,state in advances(step,used,counts,left):
+            if possible(*state):
+                for suffix in paths(*state):
+                    yield (rid,)+suffix
+
     low=sum(1 for i in order if chosen[i] and all(r["id"]!=chosen[i] for r in choices[i]))
     budgets=range(low,len(order)+1) if best else (len(order),)
     for limit in budgets:
-        result=visit(0,frozenset(),(0,)*len(cap_tags),limit)
-        if result is not None:
-            return dict(zip(order,result))
-    return None
+        start=(0,frozenset(),(0,)*len(cap_tags),limit)
+        if possible(*start):
+            for solution in islice(paths(*start),take):
+                yield dict(zip(order,solution))
+            return
+
+
+def compose(d, rows=None, *, best=True, node_limit=180000):
+    return next(plans(d,rows,best=best,node_limit=node_limit),None)
 
 
 def witness(d):

@@ -14,7 +14,7 @@ LINE=(.72,.72,.65)
 W,H=500,676
 
 
-def export(d,proof,destination,text_only=False):
+def export(d,proof,destination,text_only=False,comparison=None):
     if destination.exists():
         raise DraftError("导出目录已存在，请指定新目录")
     with TemporaryDirectory(dir=destination.parent) as tmp:
@@ -25,6 +25,10 @@ def export(d,proof,destination,text_only=False):
             (stage/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
         write("draft.json",draft)
         write("proof.json",proof)
+        if comparison is not None:
+            before,report=comparison
+            write("before.json",before)
+            write("rehearsal.json",report)
         poem="\n".join([d["title"],d["address"],""]+[r["text"] for r in proof["lines"]]+["",d["signature"],""])
         (stage/"letter.txt").write_text(poem,encoding="utf8")
         if not text_only:
@@ -32,7 +36,7 @@ def export(d,proof,destination,text_only=False):
                 import fitz
             except ImportError:
                 raise DraftError("印制 PDF 需要 PyMuPDF；可用 --text-only 导出文本与校样 JSON")
-            PrintShop(fitz).render(d,proof,stage)
+            PrintShop(fitz).render(d,proof,stage,comparison)
         stage.rename(destination)
 
 
@@ -162,9 +166,77 @@ class PrintShop:
             y+=17
         return doc
 
-    def render(self,d,proof,stage):
-        for name,method in (("letter",self.reader),("proof",self.proof)):
-            with method(d,proof) as doc:
+    def comparison(self,d,report):
+        doc=self.pdf.open()
+        y=self.header(doc,d,True)
+        by_id={r["id"]:r for r in d["bank"]}
+        option=report["choices"][report["selected"]-1]
+        k=len(report["choices"])
+        count=f"至少 {k+1}" if report["more_than_listed"] else str(k)
+        self.words(38,y,"改稿对读",16,RUST)
+        y+=24
+        self.words(38,y,f"试锁第 {report['requested']['row']} 行   /   至少换 {report['minimum_changes']} 行",12)
+        y+=19
+        self.words(38,y,f"同成本方案 {count} 种，本页采用第 {option['choice']} 种。",11,MUTED)
+        y+=37
+
+        def paragraph(text,size,color):
+            nonlocal y
+            for chunk in self.wrapped(text,size,410):
+                if y>601:
+                    self.new_page(doc,True)
+                    y=76
+                self.words(38,y,chunk,size,color)
+                y+=size+7
+
+        evidence={x["row"]:x for x in report["displacements"]}
+        if not option["changed"]:
+            paragraph("与底稿逐行相同，此次只确认了锁。",13,INK)
+        for i in option["changed"]:
+            if y>477:
+                self.new_page(doc,True)
+                y=80
+            self.rule(38,y-15,462,y-15)
+            paragraph(f"第 {i} 行    "+("作者指定" if i==report["requested"]["row"] else "连带改行"),11,RUST)
+            paragraph("原　"+by_id[report["previous"][i-1]]["text"],12,MUTED)
+            paragraph("改　"+by_id[option["ids"][i-1]]["text"],13,INK)
+            if i in evidence:
+                item=evidence[i]
+                if item["keeping"]=="impossible":
+                    core=item["certificate"]
+                    where="、".join(str(r["row"]) for r in core["rows"])
+                    note=f"若保留原句，第 {where} 行合用无解。"+"。".join(core["reason"])+"。"
+                else:
+                    price=len(item["changes_if_kept"])
+                    note=f"若保留原句，可另排一版，共换 {price} 行。"
+                paragraph(note,10,MUTED)
+            y+=17
+        others=[opt for opt in report["choices"] if opt["choice"]!=option["choice"]]
+        if others:
+            if y>520:
+                self.new_page(doc,True)
+                y=80
+            self.rule(38,y-12,462,y-12)
+            paragraph("同样少改，还可这样写",13,RUST)
+            for other in others:
+                if y>537:
+                    self.new_page(doc,True)
+                    y=80
+                paragraph(f"方案 {other['choice']}　与本页相异的句子",10,MUTED)
+                for i,(a,b) in enumerate(zip(option["ids"],other["ids"]),1):
+                    if a!=b:
+                        paragraph(f"第 {i} 行　"+by_id[b]["text"],12,INK)
+            if report["more_than_listed"]:
+                paragraph("以上列出前八种，尚有其他同成本方案。",10,MUTED)
+        return doc
+
+    def render(self,d,proof,stage,comparison=None):
+        pages=[("letter",self.reader,d,proof),("proof",self.proof,d,proof)]
+        if comparison is not None:
+            before,report=comparison
+            pages.append(("comparison",self.comparison,before,report))
+        for name,method,source,details in pages:
+            with method(source,details) as doc:
                 doc.set_metadata({"title":d["title"]+("／校样" if name=="proof" else ""),"creator":"双岸书简"})
                 doc.subset_fonts()
                 doc.save(stage/(name+".pdf"),garbage=4,deflate=True,no_new_id=True)

@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-from braid import DraftError, check, compose, domains, require, validate, witness
+from braid import DraftError, check, compose, domains, marker, require, validate, witness
 
 EXAMPLES=Path(__file__).parent/"examples"
 
@@ -29,7 +29,14 @@ def lock_directory(path):
 
 
 def read(path):
-    d=json.loads(path.read_text(encoding="utf-8"))
+    def unique_keys(pairs):
+        fields={}
+        for key,value in pairs:
+            if key in fields:
+                raise DraftError(f"JSON 键「{key}」重复，请只保留一个明确的值")
+            fields[key]=value
+        return fields
+    d=json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=unique_keys)
     validate(d)
     return d
 
@@ -83,6 +90,7 @@ def edit(d,args):
         index=next((i for i,x in enumerate(d["bank"]) if x["id"]==args.id),len(d["bank"]))
         d["bank"][index:index+1]=[record]
     elif act=="budget":
+        marker(args.tag,"预算意群",16)
         if args.cap=="off":
             d["budgets"].pop(args.tag,None)
         else:
@@ -136,6 +144,12 @@ def parser():
     c=command("meta","改写标题、收件说明或落款")
     for key in ("title","address","signature"):
         c.add_argument("--"+key)
+    c=command("rehearse","试锁一行，比较同样少改的方案，并解释连带改行")
+    c.add_argument("row",type=int)
+    c.add_argument("id")
+    c.add_argument("--pick",type=int,default=1,help="选用的同成本方案号，默认 1")
+    c.add_argument("--edition",type=Path,help="另存选定的修订稿、对读版和证明至新目录")
+    c.add_argument("--text-only",action="store_true")
     c=command("export","将当前可行稿导出到新的目录")
     c.add_argument("destination",type=Path)
     c.add_argument("--text-only",action="store_true",help="只导出纯文本、创作文件和校样 JSON")
@@ -161,6 +175,16 @@ def run(args):
         if edit(d,args):
             save(path,d)
             return "草稿已保存。使用 show 校读。"
+        if act=="rehearse":
+            from rehearsal import rehearse
+            report,trial=rehearse(d,args.row,args.id,args.pick)
+            if trial is None:
+                raise Infeasible(pretty(report).rstrip())
+            if args.edition is not None:
+                from edition import export
+                proof=check(trial,dict(enumerate(trial["chosen"])))
+                export(trial,proof,args.edition,args.text_only,comparison=(d,report))
+            return pretty(report).rstrip()
         if act=="options":
             out=[]
             for line in domains(d)[args.row-1]:

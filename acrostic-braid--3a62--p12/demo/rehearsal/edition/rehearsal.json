@@ -1,0 +1,129 @@
+{
+  "format": "shuang-an/rehearsal-1",
+  "title": "留一只空杯",
+  "head": "我在南岸",
+  "tail": "等你回家",
+  "requested": {
+    "row": 1,
+    "id": "r1b"
+  },
+  "previous": [
+    "r1a",
+    "r2a",
+    "r3a",
+    "r4b"
+  ],
+  "minimum_changes": 2,
+  "unique": false,
+  "more_than_listed": false,
+  "choices": [
+    {
+      "choice": 1,
+      "ids": [
+        "r1b",
+        "r2a",
+        "r3a",
+        "r4a"
+      ],
+      "changed": [
+        1,
+        4
+      ],
+      "readings": [
+        {
+          "row": 1,
+          "previous": "r1a",
+          "id": "r1b",
+          "text": "我剪短了灯芯，省一点夜，留着等。"
+        },
+        {
+          "row": 4,
+          "previous": "r4b",
+          "id": "r4a",
+          "text": "岸上的门牌刚刷过漆，你认准那枚旧钉就到家。"
+        }
+      ]
+    },
+    {
+      "choice": 2,
+      "ids": [
+        "r1b",
+        "r2a",
+        "r3a",
+        "r4c"
+      ],
+      "changed": [
+        1,
+        4
+      ],
+      "readings": [
+        {
+          "row": 1,
+          "previous": "r1a",
+          "id": "r1b",
+          "text": "我剪短了灯芯，省一点夜，留着等。"
+        },
+        {
+          "row": 4,
+          "previous": "r4b",
+          "id": "r4c",
+          "text": "岸边的狗听得出你的脚步，一路吠回家。"
+        }
+      ]
+    }
+  ],
+  "selected": 2,
+  "displacements": [
+    {
+      "row": 4,
+      "previous": "r4b",
+      "selected": "r4c",
+      "keeping": "impossible",
+      "certificate": {
+        "status": "无解",
+        "rows": [
+          {
+            "row": 1,
+            "head": "我",
+            "tail": "等",
+            "lock": "r1b",
+            "candidates": [
+              {
+                "id": "r1b",
+                "image": "灯芯",
+                "tags": [
+                  "灯火"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 4,
+            "head": "岸",
+            "tail": "家",
+            "lock": "r4b",
+            "candidates": [
+              {
+                "id": "r4b",
+                "image": "灯芯",
+                "tags": [
+                  "灯火"
+                ]
+              }
+            ]
+          }
+        ],
+        "budgets": {
+          "器皿": 2,
+          "灯火": 1,
+          "声响": 1
+        },
+        "reason": [
+          "物象「灯芯」被 2 行同时占用，上限 1",
+          "意群「灯火」至少占 2 行，预算 1"
+        ],
+        "minimality": "去掉其中任意一行，该组即可完成。"
+      }
+    }
+  ]
+}

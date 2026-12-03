@@ -64,3 +64,21 @@ python replay.py /tmp/my-new-letter-editions
 ```
 
 重放脚本从普通 CLI 完成三封原信及一封修订稿的导出，并记录被拒的锁行。完整输出可查 [改稿过程](demo/session.json)、[冲突见证](demo/conflict.json) 和 [修订后信笺](demo/revision/letter.pdf)。脚本输出目录须尚未存在。[创作依据与参照](REFERENCES.md) · [迭代记录](ITERATIONS.md)
+
+## 改一盏灯，结尾怎么办
+
+先把母亲那封信的结尾改为「剩下半寸灯芯守家」，作为这一轮底稿。再试着将起句换成「我剪短了灯芯，省一点夜，留着等。」两处都要用灯芯。作者可以看看还容得下几种结尾，再定稿。
+
+```sh
+python letters.py new wick.json
+python letters.py choose wick.json 4 r4b
+python letters.py rehearse wick.json 1 r1b
+python letters.py rehearse wick.json 1 r1b --pick 2 --edition chosen-wick
+python letters.py show chosen-wick/draft.json
+```
+
+实得两种最少改两行的方案。第一种以旧钉认门；第二种靠家中那条狗听出脚步。两种都保住茶梗与晾衣绳。试排单留原件，可以把改稿导出到另一个目录。打开 [改稿对读 PDF](demo/rehearsal/edition/comparison.pdf)，逐行读旧句、新句、换句缘由和另一个结尾。[底稿](demo/rehearsal/edition/before.json) · [选定的新信](demo/rehearsal/edition/letter.pdf) · [完整反事实校样](demo/rehearsal/edition/rehearsal.json)
+
+`rehearse` 以最近保存且当前仍合规的选行为基准。它试锁指定行，按更动 ID 的行数寻找全局最少改动，保留原锁。按稳定顺序显示至多八个同成本方案，另探第九种以判断截断与唯一性。可见备选均附新句全文。另存稿锁定指定行，记录本次选择的其他行。对每一条连带改行，再试一次强行保住旧句：不可能时输出最小冲突行组；可能时给出完整反例及成本，可辨同成本改法与需要多换几句的改法。若曾通过 write 或预算修改使底稿失去可行性，先 solve 保存一版可行稿。重放 `python replay_rehearsal.py /tmp/my-new-rehearsal` 可重印示例，按记录检查改前后原件哈希。
+
+所有单行字段均拒绝 Unicode 行、段分隔符。主物象、意群及预算键统一用 NFKC 规范形式并且首尾无空白；普通内部空格和诗行自身的首尾空格保留。手改文件里的重复 JSON 键会给出键名，需合并后再读。
