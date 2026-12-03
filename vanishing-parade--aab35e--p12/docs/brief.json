@@ -1,0 +1,45 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P12",
+  "slot": "P12",
+  "writer": "/root/p12",
+  "path": "vanishing-parade--aab35e--p12",
+  "category": "A",
+  "selection": {
+    "slug": "vanishing-parade",
+    "title": "《少一把伞》可追溯的消失游行",
+    "priority": "备选",
+    "audience": "数学魔术爱好者、纸上视觉解谜读者",
+    "experience": "把整幅游行剪成上下纸带，只能沿定位孔移到下一站。再数一次撑伞者，少了一位。翻出透明校样，追踪那把伞的骨架如何进入数位邻居的伞面，尝试为最后一站补画一段能维持错觉的笔画。",
+    "input": "两条循环纸带、固定周长和定位孔序列、作者绘制的伞骨及人物零件、给定两种相位的目标人数和接缝条件。",
+    "output": "两套原创可剪纸本、坐标校准尺、逐笔画去向图、一个缺段让读者补画的逆问题，以及能离线切换两状态的作品样张。",
+    "mechanism": "身份图以两带状态为边，纸段的长度和弧段首尾是跨状态的共享变量。求一组拼接对应同时满足两种人数；逐段标注守恒的长度和身份拆分，设计读者可手工完成的缺段题。",
+    "hard_parts": [
+      "两种相位都要形成可数的伞与持伞者，接缝不能出现一眼可见的漂浮残段。",
+      "须把消失错觉变成有可复核约束的补画谜题，避免仅把传统小人换成另一种图案。"
+    ],
+    "uncertainty": "即使几何守恒，是否同时把两种状态认作自然画面仍需观看验证。逆题若只能给出一个现成布局，则淘汰此备选。",
+    "validation": "核对两状态纸片集合、墨线长度和笔画来源，独立从组合后的图形对每个伞的人物归属作标记，检查端点接缝；穷举补画题允许的插片，给出符号条件下的唯一解或清楚的等价类。",
+    "conditions": "Python、NumPy、SVG、Inkscape 可离线制作。先限定为一处环移与两态，优先证明逆题有意义，再做整幅插画。",
+    "value": "观众获得可表演的纸魔术，同时能从守恒图自己推回图形设计的约束。",
+    "history": "slit-album 以狭缝读交错画面，myriorama-proof 连接风景卡边；本题在重排两种相位后改变可数人物数量，并要求按既定守恒变量补全遗失部件。",
+    "references": [
+      {
+        "name": "MacTutor《Get off the earth puzzle》",
+        "url": "https://mathshistory.st-andrews.ac.uk/Extras/Get_off_the_earth/",
+        "distinction": "保存 Sam Loyd 圆盘谜的图版，用转动让旁观者重新计数。新作限定两带平移并公开逐笔画出处。"
+      },
+      {
+        "name": "Cut-the-Knot《Disappearances à la Sam Loyd》",
+        "url": "https://www.cut-the-knot.org/Curriculum/Games/Leprechauns.shtml",
+        "distinction": "用可左右移动的上下半幅让脸出现或消失。新作将跨相位接缝逆题作为可玩的第二层。"
+      },
+      {
+        "name": "Wolfram MathWorld《Curry Triangle》",
+        "url": "https://mathworld.wolfram.com/CurryTriangle.html",
+        "distinction": "用具体尺寸拆穿面积变化的错觉。新作把守恒核对移到弧段长度，交代由分段重组造成身份变化。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": "slit-album 以狭缝读交错画面，myriorama-proof 连接风景卡边；本题在重排两种相位后改变可数人物数量，并要求按既定守恒变量补全遗失部件。"
+}

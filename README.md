@@ -85,6 +85,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[少一把伞、双读谱、资格调度台等 16 项作品的运行入口与独立复验](_lab/batches/20261202-aab35e60dc/report.md)
+
 [批次 20261202-b2cfc3913f 的 16 项作品、运行命令与独立评审](_lab/batches/20261202-b2cfc3913f/README.md)
 
 [批次 20261202-cfd2505b6a 的 16 项作品、运行入口和独立复验](_lab/batches/20261202-cfd2505b6a/report.md)

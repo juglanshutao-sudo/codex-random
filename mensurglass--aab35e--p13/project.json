@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P13",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P13",
+  "category": "D",
+  "name": "双读谱",
+  "title": "双读谱",
+  "path": "mensurglass--aab35e--p13",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "同一列原创音符按两套记谱规则展开为两个声部，改一个符形就能听到会合点移动。",
+  "run": "node cli.cjs shell",
+  "demo": "examples/reed/mix.wav",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "双声部",
+    "有量记谱",
+    "节奏会合",
+    "MIDI",
+    "WAV"
+  ],
+  "owner": "/root/p13",
+  "evidence": [
+    "examples/reed/mix.mid",
+    "docs/delivery.md"
+  ]
+}

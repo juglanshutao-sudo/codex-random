@@ -1,0 +1,108 @@
+{
+  "schema": "ssd-batchwater/1",
+  "case_id": "overlapping-readiness",
+  "mass_unit": "kg",
+  "moisture_basis": "total_water_over_oven_dry",
+  "absorption_basis": "absorbed_water_over_oven_dry",
+  "max_sample_age_minutes": 10,
+  "recipes": [
+    {
+      "id": "R1",
+      "effective_water": "3",
+      "bins": [
+        {
+          "bin": "sand",
+          "ssd_mass": "101",
+          "absorption_pct": "1"
+        },
+        {
+          "bin": "stone",
+          "ssd_mass": "202",
+          "absorption_pct": "1"
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "old-sand",
+      "bin": "sand",
+      "sampled_at": "2026-09-01T00:00:00Z",
+      "effective_at": "2026-09-01T00:00:00Z",
+      "released_at": "2026-09-01T00:00:00Z",
+      "total_moisture_pct": "1"
+    },
+    {
+      "id": "stone-a",
+      "bin": "stone",
+      "sampled_at": "2026-09-01T00:11:00Z",
+      "effective_at": "2026-09-01T00:11:00Z",
+      "released_at": "2026-09-01T00:11:00Z",
+      "total_moisture_pct": "2"
+    },
+    {
+      "id": "stone-b",
+      "bin": "stone",
+      "sampled_at": "2026-09-01T00:11:00Z",
+      "effective_at": "2026-09-01T00:11:00Z",
+      "released_at": "2026-09-01T00:11:00Z",
+      "total_moisture_pct": "3"
+    },
+    {
+      "id": "stone-c",
+      "bin": "stone",
+      "sampled_at": "2026-09-01T00:12:00Z",
+      "effective_at": "2026-09-01T00:12:00Z",
+      "released_at": "2026-09-01T00:12:00Z",
+      "total_moisture_pct": "5"
+    },
+    {
+      "id": "sand-2",
+      "bin": "sand",
+      "sampled_at": "2026-09-01T00:13:00Z",
+      "effective_at": "2026-09-01T00:13:00Z",
+      "released_at": "2026-09-01T00:13:00Z",
+      "total_moisture_pct": "2"
+    },
+    {
+      "id": "stone-d",
+      "bin": "stone",
+      "sampled_at": "2026-09-01T00:15:00Z",
+      "effective_at": "2026-09-01T00:15:00Z",
+      "released_at": "2026-09-01T00:15:00Z",
+      "total_moisture_pct": "1.5"
+    }
+  ],
+  "batches": [
+    {
+      "id": "minute-0",
+      "recipe": "R1",
+      "batched_at": "2026-09-01T00:00:00Z"
+    },
+    {
+      "id": "minute-10",
+      "recipe": "R1",
+      "batched_at": "2026-09-01T00:10:00Z"
+    },
+    {
+      "id": "minute-11",
+      "recipe": "R1",
+      "batched_at": "2026-09-01T00:11:00Z"
+    },
+    {
+      "id": "minute-12",
+      "recipe": "R1",
+      "batched_at": "2026-09-01T00:12:00Z"
+    },
+    {
+      "id": "minute-13",
+      "recipe": "R1",
+      "batched_at": "2026-09-01T00:13:00Z"
+    },
+    {
+      "id": "minute-15",
+      "recipe": "R1",
+      "batched_at": "2026-09-01T00:15:00Z"
+    }
+  ]
+}

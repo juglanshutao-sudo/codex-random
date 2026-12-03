@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P09",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P09",
+  "category": "A",
+  "name": "候潮杯",
+  "title": "候潮杯",
+  "path": "ambiguous-rim--aab35e--p09",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "将两岸不同的轮廓配成同一个三维口缘，展开侧壁和底舌，做出三件可以换岸观看的纸雕。",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "patterns/ebbing.pdf",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "双视纸雕",
+    "正交投影",
+    "可展开曲面",
+    "底舌"
+  ],
+  "owner": "/root/p09",
+  "evidence": [
+    "evidence/v3/ebbing-plinth.png",
+    "docs/delivery.md"
+  ]
+}

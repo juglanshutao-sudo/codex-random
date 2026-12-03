@@ -226,6 +226,27 @@
     "path": "amber-vault--b7f31--p09"
   },
   {
+    "title": "候潮杯",
+    "summary": "将两岸不同的轮廓配成同一个三维口缘，展开侧壁和底舌，做出三件可以换岸观看的纸雕。",
+    "category": "A",
+    "status": "V3 独立复验通过",
+    "source": "ambiguous-rim--aab35e--p09/project.json",
+    "source_sha256": "c3a2b78fa58f8d4af2d16867930bcf5122bf8d4d86880ff71bdbe98d91ab9fb1",
+    "project_id": "20261202-aab35e60dc-P09",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "patterns/ebbing.pdf",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "双视纸雕",
+      "正交投影",
+      "可展开曲面",
+      "底舌"
+    ],
+    "path": "ambiguous-rim--aab35e--p09"
+  },
+  {
     "title": "Ancestor Slots 家谱重复祖先审阅",
     "summary": "解析人物与家庭交叉引用，按代传播路径计数，检测环并保留两条证据路径。",
     "category": "C",
@@ -904,6 +925,27 @@
       "provenance"
     ],
     "path": "basepath-record--18dc73--p06"
+  },
+  {
+    "title": "BIM 两轮协调议程",
+    "summary": "对照两个 BCF 导出的议题、评论和附件变化，按议程行回查原包中的成员与哈希。",
+    "category": "C",
+    "status": "V3 独立复验通过",
+    "source": "bcf-rounds--aab35e--p05/project.json",
+    "source_sha256": "ff2d40b5ca252eaebf1a9dac749deaabe499fb3533c95ad16ced8f4cc1977dc7",
+    "project_id": "20261202-aab35e60dc-P05",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "examples/buildingSMART/SOURCES.md",
+    "run": "python3 -m bcf_rounds examples/buildingSMART/assignment-before.bcf examples/buildingSMART/assignment-after.bcf --out meeting",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "BCF-XML 3.0",
+      "BIM 协调",
+      "议题变更",
+      "归档回查"
+    ],
+    "path": "bcf-rounds--aab35e--p05"
   },
   {
     "title": "TeX 字偶账",
@@ -9879,6 +9921,27 @@
     "path": "ground-cut--28a1--p16"
   },
   {
+    "title": "同团到场与订位上限",
+    "summary": "把具有同样个体到场率和两两相关的两种团体模型放到同一张损失表，比较各自接多少人。",
+    "category": "F",
+    "status": "V3 独立复验通过",
+    "source": "group-overbook--aab35e--p01/project.json",
+    "source_sha256": "3be0ea75a24749639403718cd48e8d12ffa6a77df98e8b49855175d221079889",
+    "project_id": "20261202-aab35e60dc-P01",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/v3/same-moments.png",
+    "run": "python3 booking.py serve",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "订位上限",
+      "相关到场",
+      "期望损失",
+      "同矩模型"
+    ],
+    "path": "group-overbook--aab35e--p01"
+  },
+  {
     "title": "生长版画",
     "summary": "受自间斥力、边长重采样与边界约束驱动的封闭曲线",
     "category": "A",
@@ -10086,6 +10149,31 @@
     "run": "python3 -B heel_table.py examples/chine.json --out /tmp/heel-table-example",
     "batch_id": "20261201-003cd6c1",
     "path": "heel-table--003c--p16"
+  },
+  {
+    "title": "遗词渡口",
+    "summary": "十二件货物只能留六张名签。三代玩家按口信辨货，终局可以换寄一签并重算后代的误读。",
+    "category": "B",
+    "status": "V3 独立复验通过",
+    "source": "heirloom-lexicon--aab35e--p10/project.json",
+    "source_sha256": "f4e17aca565452a9527e0f68fa170ad539e9a4f1fe977918c0aeb70714ef03ee",
+    "project_id": "20261202-aab35e60dc-P10",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/browser/mist.pdf",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "迭代学习",
+      "纸上语言接力",
+      "合成词根",
+      "有限继承",
+      "可打印桌游",
+      "词汇传递",
+      "纸上接力",
+      "换签推演"
+    ],
+    "path": "heirloom-lexicon--aab35e--p10"
   },
   {
     "title": "气容测密账",
@@ -10482,6 +10570,27 @@
       "遮罩"
     ],
     "path": "ilbm-plate--a27f--p06"
+  },
+  {
+    "title": "虚部示踪仪",
+    "summary": "沿表达式传播微小虚部，找出实轴结果相同的程序从哪一步开始给出不同斜率。",
+    "category": "F",
+    "status": "V3 独立复验通过",
+    "source": "imaginary-step--aab35e--p02/project.json",
+    "source_sha256": "7f230effc439e16cceb2c5f279d73f9c7b8ac7d63aa4b3dd06caeb6514cdedd6",
+    "project_id": "20261202-aab35e60dc-P02",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/v3/nonzero-error.png",
+    "run": "node cli.js point --case tilted --x 2 --alpha 1 --k 20",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "复步导数",
+      "虚部传播",
+      "数值微分",
+      "下溢"
+    ],
+    "path": "imaginary-step--aab35e--p02"
   },
   {
     "title": "Impact Almanac",
@@ -12414,6 +12523,27 @@
     "path": "leaf-delta--c1d9afb7--p08"
   },
   {
+    "title": "补纸槽的浆量单",
+    "summary": "用试片换算各叶所需浆量，在同一坐标框内标记纸张轮廓和缺损掩模重叠的位置。",
+    "category": "C",
+    "status": "V3 独立复验通过",
+    "source": "leafcast-dose--aab35e--p07/project.json",
+    "source_sha256": "ece484ca491649530b4b5b9d06a5e6fbdbdd3708164f14e7451aa33d6c8e2f87",
+    "project_id": "20261202-aab35e60dc-P07",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/teaching-1to1.pdf",
+    "run": "node leafcast.cjs inspect examples/overlap.json --format json",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "补纸槽",
+      "浆量",
+      "缺损掩模",
+      "试片标定"
+    ],
+    "path": "leafcast-dose--aab35e--p07"
+  },
+  {
     "title": "牵绳格径",
     "summary": "比较离散 Fréchet 单调耦合的阈值可达、双行极小极大递推及局部贪心",
     "category": "F",
@@ -13399,6 +13529,27 @@
     "path": "match-folio--33bd978d--p12"
   },
   {
+    "title": "资格调度台",
+    "summary": "撤销一条员工与岗位之间的资格，显示最多能保住几岗及最少几人需要换岗。",
+    "category": "F",
+    "status": "V3 独立复验通过",
+    "source": "matching-sensitivity--aab35e--p03/project.json",
+    "source_sha256": "3cb1e6d3b66cf6efdfa7a3e0505d5bd209b010a69e8a3884c00b23afeedbbd15",
+    "project_id": "20261202-aab35e60dc-P03",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/v3/structure-1280.png",
+    "run": "python3 serve.py",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "二分匹配",
+      "改派人数",
+      "资格撤销",
+      "交替路径"
+    ],
+    "path": "matching-sensitivity--aab35e--p03"
+  },
+  {
     "title": "按巡检里程生成路线事件图层",
     "summary": "把带独立标定量距的河道与道路事件表裁成可复核的点线 GeoJSON，保留源顶点、方向与缺段。",
     "category": "C",
@@ -13454,6 +13605,28 @@
     "run": "python3 -B fieldbook.py --help（示例数据生成及导出见 README）",
     "batch_id": "20261202-bcb7c28963",
     "path": "memo-fieldbook--bcb7c28963--p08"
+  },
+  {
+    "title": "双读谱",
+    "summary": "同一列原创音符按两套记谱规则展开为两个声部，改一个符形就能听到会合点移动。",
+    "category": "D",
+    "status": "V3 独立复验通过",
+    "source": "mensurglass--aab35e--p13/project.json",
+    "source_sha256": "fb6e523d0d6fa2432a9c71b867c62933b8fcc5f45494f43edcb8bd11ef82b790",
+    "project_id": "20261202-aab35e60dc-P13",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "examples/reed/mix.wav",
+    "run": "node cli.cjs shell",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "双声部",
+      "有量记谱",
+      "节奏会合",
+      "MIDI",
+      "WAV"
+    ],
+    "path": "mensurglass--aab35e--p13"
   },
   {
     "title": "Merge Lexicon · 合并词典",
@@ -14923,6 +15096,28 @@
       "价格"
     ],
     "path": "onix-offer-audit--7f16ad890e--p06"
+  },
+  {
+    "title": "图书发行地域声明核对",
+    "summary": "逐国展开出版社权利声明，同时标出缺记录号、重复记录号及排他与非排他冲突。",
+    "category": "C",
+    "status": "V3 独立复验通过",
+    "source": "onix-rights--aab35e--p15/project.json",
+    "source_sha256": "7c15a9197a226cac102bbd8c51c801aca888c2039816e6c0849045311a35959b",
+    "project_id": "20261202-aab35e60dc-P15",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "docs/evidence/review-390.png",
+    "run": "python3 rights.py audit examples/03-conflict.xml examples/mixed/atlantic.xml examples/mixed/pacific.xml --countries CA,NZ --out mixed-report",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "ONIX",
+      "销售地域",
+      "排他权",
+      "出版元数据",
+      "RecordReference"
+    ],
+    "path": "onix-rights--aab35e--p15"
   },
   {
     "title": "音频里程表 · opus-milepost",
@@ -23711,6 +23906,27 @@
     "path": "sewing-stations--1b487f9b--p12"
   },
   {
+    "title": "SFZ 乐器交付包",
+    "summary": "从一个 SFZ 入口追踪映射和采样，校验收件卷上的路径，定位并恢复丢失的录音。",
+    "category": "C",
+    "status": "V3 独立复验通过",
+    "source": "sfz-portpack--aab35e--p06/project.json",
+    "source_sha256": "af071e73eb612dbb4c74c96fb6c8c022865ace8f3b254e00017f5d5a37617e9e",
+    "project_id": "20261202-aab35e60dc-P06",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "docs/progress.md",
+    "run": "python3 sfzpack.py pack examples/library Keys/Studio.sfz studio.zip",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "SFZ",
+      "采样引用",
+      "跨卷搬运",
+      "Unicode 路径"
+    ],
+    "path": "sfz-portpack--aab35e--p06"
+  },
+  {
     "title": "Shade Section · 有限檐口的窗日照",
     "summary": "太阳轨道与地平坐标、有限宽檐口对竖直窗的解析裁剪、按时段面积积分和带剖面的建筑图。",
     "category": "F",
@@ -24189,6 +24405,31 @@
     "source": "shuttle-score/README.md",
     "source_sha256": "1439d909fd006cb8929fea31c51c0c70dfa79f72278be57a0272a768591da1df",
     "path": "shuttle-score"
+  },
+  {
+    "title": "包络线何时偏离原调制波",
+    "summary": "并列计算 FFT 包络、带符号谱线和已知频率拟合，测量载波交界附近的有限窗误差。",
+    "category": "F",
+    "status": "V3 独立复验通过",
+    "source": "sideband-fold--aab35e--p04/project.json",
+    "source_sha256": "8d87ee76237480b11f4fe40e5d62a9ba2c1a354938dbff139cbe2a7a248cddfd",
+    "project_id": "20261202-aab35e60dc-P04",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/v3/boundary.svg",
+    "run": "node cli.js boundary --out near-dc",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "Hilbert transform",
+      "amplitude modulation",
+      "finite window",
+      "Bedrosian theorem",
+      "Hilbert 包络",
+      "侧带折叠",
+      "有限窗",
+      "调幅"
+    ],
+    "path": "sideband-fold--aab35e--p04"
   },
   {
     "title": "Sidelobe Ledger",
@@ -25256,6 +25497,27 @@
     "path": "spool-queue--891262b57f--p05"
   },
   {
+    "title": "磁带库的夜班",
+    "summary": "两台驱动器共用一只机械臂。改派一次即可逐读者比较两条班次，并带着分歧在终端和网页间接班。",
+    "category": "B",
+    "status": "V3 独立复验通过",
+    "source": "spoolshift--aab35e--p16/project.json",
+    "source_sha256": "57f74e14a4972f36e09131b533357a7b436430e4e8acd123b952bfa5663bd4bd",
+    "project_id": "20261202-aab35e60dc-P16",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "docs/comparison-390.webp",
+    "run": "node cli.js --replay examples/experiment.json",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "离散事件",
+      "磁带调度",
+      "反事实重放",
+      "双线存档"
+    ],
+    "path": "spoolshift--aab35e--p16"
+  },
+  {
     "title": "Spore Toll",
     "summary": "酶预算与邻接生长竞速及位集求解",
     "category": "B",
@@ -25368,6 +25630,31 @@
       "来源追溯"
     ],
     "path": "srec-mosaic--d389ba24--p07"
+  },
+  {
+    "title": "骨料仓的逐盘水量回算",
+    "summary": "按各仓检测的发布、生效和样龄还原投料时刻，再找出全盘第一次同时具备计量条件的时点。",
+    "category": "C",
+    "status": "V3 独立复验通过",
+    "source": "ssd-batchwater--aab35e--p08/project.json",
+    "source_sha256": "8733a6511d4374c2bfd1605d44fb4c4cf7a65ef1c42c0e15112423e02ca4a8a3",
+    "project_id": "20261202-aab35e60dc-P08",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/recovery.json",
+    "run": "node batchwater.cjs examples/overlap.json",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "SSD",
+      "骨料含水",
+      "批次水量",
+      "历史匹配",
+      "双守恒",
+      "逐盘回算",
+      "共同可用时间",
+      "守恒"
+    ],
+    "path": "ssd-batchwater--aab35e--p08"
   },
   {
     "title": "稳配证词",
@@ -26789,6 +27076,27 @@
       "跟谱"
     ],
     "path": "tablet-score--7ab368--p11"
+  },
+  {
+    "title": "交班",
+    "summary": "两人共用一支铅笔，按六段舞谱交接。静音舞台并排显示当前拍位与纸谱动作起拍。",
+    "category": "A",
+    "status": "V3 独立复验通过",
+    "source": "tabletop-pas--aab35e--p11/project.json",
+    "source_sha256": "36eaa8dcfcbd8baa8aed3324dcf4ec0b9cbfa2655a2410f6e9132b196a81f12f",
+    "project_id": "20261202-aab35e60dc-P11",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/v3/paper-practice.pdf",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "双人舞谱",
+      "静音跟拍",
+      "共握",
+      "桌面排练"
+    ],
+    "path": "tabletop-pas--aab35e--p11"
   },
   {
     "title": "风标对航",
@@ -29002,6 +29310,32 @@
     "path": "urn-coupling--c792--p03"
   },
   {
+    "title": "少一把伞",
+    "summary": "平移上纸带后，伞队由六变五或七变六。锁住一笔，可在两站查出它转到了哪位旅人。",
+    "category": "A",
+    "status": "V3 独立复验通过",
+    "source": "vanishing-parade--aab35e--p12/project.json",
+    "source_sha256": "a0a049fada05e59eb55b3ff57084e61fea710cc641a330ebd7574aa7f5320867",
+    "project_id": "20261202-aab35e60dc-P12",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "evidence/screens/desktop-quay-trace.png",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "纸魔术",
+      "环移",
+      "身份追踪",
+      "守恒",
+      "逆问题",
+      "SVG",
+      "逐笔追踪",
+      "纸带平移",
+      "补画逆题"
+    ],
+    "path": "vanishing-parade--aab35e--p12"
+  },
+  {
     "title": "Variant Folio · 见证读本与校勘表",
     "summary": "解释 TEI critical apparatus 的 lemma/reading/witness 列表，构建多见证并列文本",
     "category": "C",
@@ -29940,6 +30274,27 @@
       "删位敏感性"
     ],
     "path": "witness-bough--b2cf--p15"
+  },
+  {
+    "title": "会晃的夜宵",
+    "summary": "乐手只在休止时接盘。侍者要在另一只盘子将倾时作决定，再从同一拍接手重演。",
+    "category": "B",
+    "status": "V3 独立复验通过",
+    "source": "wobblewaiter--aab35e--p14/project.json",
+    "source_sha256": "3a18e308a4cc9e95ab46b873edda6675b3ab1566681fa0fd76bcd0d4f5502b94",
+    "project_id": "20261202-aab35e60dc-P14",
+    "version": "V3",
+    "review": "docs/delivery.md",
+    "demo": "artifacts/comparison.png",
+    "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "batch_id": "20261202-aab35e60dc",
+    "keywords": [
+      "回合游戏",
+      "转盘平衡",
+      "节拍窗口",
+      "分岔回演"
+    ],
+    "path": "wobblewaiter--aab35e--p14"
   },
   {
     "title": "Word Pair Atelier · 双语词对齐工作台",

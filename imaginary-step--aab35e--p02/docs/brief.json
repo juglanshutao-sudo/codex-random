@@ -1,0 +1,82 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P02",
+  "slot": "P02",
+  "writer": "/root/p02",
+  "path": "imaginary-step--aab35e--p02",
+  "category": "F",
+  "selection": {
+    "slug": "imaginary-step",
+    "title": "同一个实函数，两个复步导数",
+    "category": "数值分析",
+    "user": "核对自动优化梯度的数值计算读者",
+    "goal": "观察实轴完全等价的两段程序怎样在很小的步长下给出稳定却错误的导数。",
+    "operation": "选择一对实轴表达式，拖动步长，切换中心差分、复步和解析真值，查看首个丢失虚部的节点。",
+    "mechanism": "复步从 Im f(x+ih)/h 取一阶项；实轴上 z² 与 z·conj(z) 完全等价，其复延拓不同。对固定表达式树逐节点追踪传入与输出虚部，显示中心差分相消。",
+    "inputs": "预定义等价表达式对、实数x、步长序列、算术精度；主例z²与z·conj(z)，正半轴z与abs(z)。",
+    "outputs": "每步估值、绝对误差、实扰动实际分辨率、虚部节点轨迹、稳定但偏错区间及CSV。",
+    "hard_parts": [
+      "若真实导数为0，相对误差与虚部丢失都可能误导，须给绝对误差与非零导数对照。",
+      "不解析操作在特定点仍可偶然正确，区分公式性质与某一测试点的观察。"
+    ],
+    "uncertainty": "不同数学库、编译优化和非正规数冲刷策略会改变极小步长端点。",
+    "hypothesis": "对x=2与预设h=10^-20，复步在z²上保留真导数4，在z·conj(z)上稳定返回0；配合中等实步长可区分静默失效与正确梯度。",
+    "baseline": "中央差分、手推导数、解析配对；备用独立高精度实差分验证。",
+    "variables": "步长10^-2到10^-30，实轴等价实现，x=0/±2，增加高曲率解析函数以展示大步截断。",
+    "falsifier": "两个配对在实轴值一致且真导数非零，但主格中若两个复步实现均在1e-12内吻合，或解析实现出现>1e-12误差，主判据失败。",
+    "conditions": "二进制64、显式复数运算、指定节点语义；不可导点单列。",
+    "value": "给梯度检验者一个可诊断的反例，能解释为何多步长值一致仍可能是错的。",
+    "spike": "x=2，h=1e-20，z²和z·conj(z)的复步结果4与0；同两函数中央差分在h=1e-5均为4.000000000026205，在h=1e-20均为0。",
+    "neighbors": [
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/skew-stencil--7c41--p02/README.md",
+        "difference": "原作输入离散读数和不对称节点，分析权重与测量扰动。本项对可执行表达式做复数求值，交换实轴等价表达式，追踪非解析路径。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/flux-depth--d389ba24--p02/README.md",
+        "difference": "原题热流逆推已有完整实现，因此移至导数方法的可移植性。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/wall-inverse--bcb7c28963--p03/README.md",
+        "difference": "周期传递矩阵反演的参数映射与本项无关。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Squire & Trapp，Using Complex Variables to Estimate Derivatives of Real Functions",
+        "url": "https://researchrepository.wvu.edu/faculty_publications/426/",
+        "scope": "作者和机构论文记录、出版信息",
+        "capability": "复数自变量估算实函数导数的原始方法参照。",
+        "gap": "论文记录不是表达式等价反例的复算器。"
+      },
+      {
+        "title": "Martins、Sturdza、Alonso，The Complex-Step Derivative Approximation",
+        "url": "https://mdolab.engin.umich.edu/bibliography/Martins2003a.html",
+        "scope": "作者团队出版页及摘要",
+        "capability": "讨论复步的数值精度及在算法中实现该方法。",
+        "gap": "本项目补逐节点的虚部轨迹、同一实函数的失败对和原始步长数据。"
+      },
+      {
+        "title": "SciPy least_squares",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html",
+        "scope": "jac 参数及其对复数解析延拓的要求",
+        "capability": "提供可直接选择的cs和3-point梯度近似。",
+        "gap": "参数说明不会替读者检查特定表达式是否在实现中破坏复延拓。"
+      }
+    ]
+  },
+  "distinct_from_related_projects": [
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/skew-stencil--7c41--p02/README.md",
+      "difference": "原作输入离散读数和不对称节点，分析权重与测量扰动。本项对可执行表达式做复数求值，交换实轴等价表达式，追踪非解析路径。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/flux-depth--d389ba24--p02/README.md",
+      "difference": "原题热流逆推已有完整实现，因此移至导数方法的可移植性。"
+    },
+    {
+      "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/wall-inverse--bcb7c28963--p03/README.md",
+      "difference": "周期传递矩阵反演的参数映射与本项无关。"
+    }
+  ]
+}

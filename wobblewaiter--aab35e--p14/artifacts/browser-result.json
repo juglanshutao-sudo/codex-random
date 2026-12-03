@@ -1,0 +1,54 @@
+{
+  "browser": "156.0.8078.79",
+  "desktop": "1440x960",
+  "touch": "390x844",
+  "screenshots": [
+    "desktop.png",
+    "mobile.png",
+    "curtain.png",
+    "recovery.png",
+    "comparison.png",
+    "mobile-replay.png"
+  ],
+  "viewport_widths": [
+    320,
+    360,
+    390,
+    670,
+    700,
+    960,
+    1440
+  ],
+  "route_scores": {
+    "safe": [
+      65,
+      70,
+      70,
+      100
+    ],
+    "high": [
+      81,
+      86,
+      102,
+      132
+    ]
+  },
+  "unchanged_after_replay": true,
+  "user_fork": {
+    "chosen_after": 5,
+    "first_divergence": 7,
+    "scores": [
+      35,
+      65
+    ],
+    "missed_orders": [
+      1,
+      0
+    ]
+  },
+  "failed_window_recovery": {
+    "first_act": 35,
+    "second_act": 31
+  },
+  "page_errors": []
+}

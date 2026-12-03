@@ -1,0 +1,190 @@
+{
+  "label": "V3 integration and transport compatibility",
+  "tasks": [
+    {
+      "directory": "group-overbook--aab35e--p01",
+      "commands": [
+        [
+          "python3",
+          "verify.py",
+          "--reference"
+        ]
+      ]
+    },
+    {
+      "directory": "imaginary-step--aab35e--p02",
+      "commands": [
+        [
+          "node",
+          "test-v3.js"
+        ],
+        [
+          "python3",
+          "audit-endpoints.py"
+        ],
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "matching-sensitivity--aab35e--p03",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "sideband-fold--aab35e--p04",
+      "commands": [
+        [
+          "python3",
+          "verify.py",
+          "--scipy"
+        ]
+      ]
+    },
+    {
+      "directory": "bcf-rounds--aab35e--p05",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "sfz-portpack--aab35e--p06",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "leafcast-dose--aab35e--p07",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "ssd-batchwater--aab35e--p08",
+      "commands": [
+        [
+          "python3",
+          "verify.py"
+        ]
+      ]
+    },
+    {
+      "directory": "ambiguous-rim--aab35e--p09",
+      "commands": [
+        [
+          "node",
+          "scripts/verify.js"
+        ]
+      ]
+    },
+    {
+      "directory": "heirloom-lexicon--aab35e--p10",
+      "commands": [
+        [
+          "node",
+          "tests/selftest.cjs"
+        ],
+        [
+          "node",
+          "tests/materials.cjs"
+        ]
+      ]
+    },
+    {
+      "directory": "tabletop-pas--aab35e--p11",
+      "commands": [
+        [
+          "node",
+          "scripts/verify.cjs"
+        ],
+        [
+          "node",
+          "scripts/stage-regression.cjs"
+        ],
+        [
+          "node",
+          "scripts/browser-check.cjs",
+          "/tmp/pas-final"
+        ]
+      ]
+    },
+    {
+      "directory": "vanishing-parade--aab35e--p12",
+      "commands": [
+        [
+          "node",
+          "scripts/verify.js"
+        ],
+        [
+          "node",
+          "scripts/build.js",
+          "--check"
+        ],
+        [
+          "node",
+          "scripts/trace-mat.js"
+        ]
+      ]
+    },
+    {
+      "directory": "mensurglass--aab35e--p13",
+      "commands": [
+        [
+          "node",
+          "verify.cjs"
+        ],
+        [
+          "node",
+          "test-cli.cjs"
+        ]
+      ]
+    },
+    {
+      "directory": "wobblewaiter--aab35e--p14",
+      "commands": [
+        [
+          "node",
+          "tests/mechanics.cjs"
+        ]
+      ]
+    },
+    {
+      "directory": "onix-rights--aab35e--p15",
+      "commands": [
+        [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ]
+      ]
+    },
+    {
+      "directory": "spoolshift--aab35e--p16",
+      "commands": [
+        [
+          "node",
+          "test.js"
+        ]
+      ]
+    }
+  ]
+}

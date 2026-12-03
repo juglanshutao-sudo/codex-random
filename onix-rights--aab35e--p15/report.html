@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>销售地域审阅表</title>
+<style>
+:root{color-scheme:light;--ink:#212d2a;--muted:#52635c;--line:#c9cfc6;--paper:#fffefa;--accent:#245747}
+*{box-sizing:border-box}body{margin:0;background:#f2f2e9;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(1060px,100%);margin:auto;padding:38px clamp(16px,4vw,56px) 64px;background:var(--paper);min-height:100vh}
+header{padding-bottom:18px;border-bottom:3px double #556b5d}h1{font:600 clamp(28px,5vw,44px)/1.25 Georgia,"Songti SC",serif;letter-spacing:.04em;margin:0}
+p{margin:.45em 0 0;color:var(--muted)}form{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin:24px 0 8px}
+label{font-size:.86rem;color:var(--muted);display:grid;gap:4px}select,input{background:white;color:var(--ink);border:1px solid #97a79f;border-radius:3px;padding:.42rem .65rem;font:inherit;min-height:2.35rem;max-width:100%}
+input{width:15rem}details{margin-top:12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:3px}
+details.attention{border-left-color:#a14e28}summary{display:flex;align-items:center;gap:.8em;padding:10px 14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:'▸';color:var(--muted)}details[open]>summary::before{content:'▾'}
+.identity{color:#793b1c;font-size:.8rem}summary{flex-wrap:wrap}summary strong{min-width:0;flex:1 1 8rem}summary b{font-family:ui-monospace,monospace}summary .status{margin-left:auto}summary strong{overflow-wrap:anywhere}
+.status{font-size:.84rem;border:1px solid var(--line);border-radius:3px;padding:.10rem .45rem;white-space:nowrap}
+.attention .status{color:#793b1c;background:#fff2df;border-color:#d4b18c}
+.trace{border-top:1px solid var(--line);padding:12px 16px 16px;background:#f9faf5;overflow-wrap:anywhere}
+.trace ol{padding-left:1.5rem;margin:.7em 0}.trace li+li{margin-top:.65em}.trace code{font-size:.87em}.trace small{display:block;color:var(--muted)}
+:focus-visible{outline:3px solid #1b6a94;outline-offset:3px}#count{font-variant-numeric:tabular-nums}noscript{display:block;padding:1rem;color:#793b1c}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+nav span{font-size:.85rem;color:var(--muted)}button{font:inherit;cursor:pointer;color:var(--accent);border:1px solid var(--line);border-radius:3px;background:#fffefa;padding:.35rem .55rem}
+button:disabled{color:#6b736f;cursor:default;background:#eee}button.peer{text-align:left;overflow-wrap:anywhere;max-width:100%;font-size:.87rem}
+@media(max-width:540px){form{gap:.7rem}summary{gap:.45em;font-size:.9rem}.status{font-size:.75rem}}
+</style></head><body><main>
+<header><h1>销售地域审阅表</h1><p>按国家核对出版社声明。展开一行，可查看命中的声明、被排除的领地及 ROW 处理依据。</p></header>
+<form onsubmit="return false"><label>国家<select id="country"><option value="">全部国家</option></select></label>
+<label>处理范围<select id="actions"><option value="">全部记录</option><option value="needed">需处理</option><option value="missing_reference">缺 RecordReference</option><option value="duplicate_reference">RecordReference 重号</option><option value="rights_conflict">权利冲突</option></select></label>
+<label>权利结论<select id="status"><option value="">全部结论</option></select></label>
+<label>产品记录<input type="search" id="query" placeholder="标识、文件或 Product[n]"></label></form>
+<p id="count" role="status" aria-live="polite"></p><nav aria-label="待处理记录"><span id="queue-count"></span>
+<button type="button" id="prev" aria-keyshortcuts="Alt+ArrowUp">上一条待处理</button>
+<button type="button" id="next" aria-keyshortcuts="Alt+ArrowDown">下一条待处理</button></nav>
+<section id="results" aria-label="逐国核对结果"></section>
+<noscript>启用 JavaScript 以展开报告。命令行导出的 markets.csv 和 audit.json 也可直接查阅。</noscript>
+</main>
+<script type="application/json" id="audit-data">[{"file": "examples/03-conflict.xml", "product": 1, "record_reference": "CA-OVERLAP", "country": "CA", "status": "conflict", "issues": ["overlapping SalesRights"], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "01", "scope": "match", "reason": "WORLD in RegionsIncluded", "selectors": {"CountriesIncluded": [], "CountriesExcluded": [], "RegionsIncluded": ["WORLD"], "RegionsExcluded": []}, "restrictions": [], "type_label": "排他授权"}, {"path": "PublishingDetail/SalesRights[2]", "raw_type": "02", "scope": "match", "reason": "CA in CountriesIncluded", "selectors": {"CountriesIncluded": ["CA"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}], "needs_action": true, "action_reasons": ["rights_conflict"], "explanation": "同一国家同时命中互不相容的类别：01 排他授权、02 非排他授权。请核对各条声明的国家范围。", "restrictions": [], "reference_occurrences": []}, {"file": "examples/03-conflict.xml", "product": 1, "record_reference": "CA-OVERLAP", "country": "NZ", "status": "exclusive", "issues": [], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "01", "scope": "match", "reason": "WORLD in RegionsIncluded", "selectors": {"CountriesIncluded": [], "CountriesExcluded": [], "RegionsIncluded": ["WORLD"], "RegionsExcluded": []}, "restrictions": [], "type_label": "排他授权"}, {"path": "PublishingDetail/SalesRights[2]", "raw_type": "02", "scope": "outside", "reason": "NZ outside the included territory", "selectors": {"CountriesIncluded": ["CA"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}], "needs_action": false, "action_reasons": [], "explanation": "出版社声明：01 排他授权。", "restrictions": [], "reference_occurrences": []}, {"file": "examples/mixed/atlantic.xml", "product": 1, "record_reference": "SHARED-17", "country": "CA", "status": "non_exclusive", "issues": [], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "02", "scope": "match", "reason": "WORLD in RegionsIncluded", "selectors": {"CountriesIncluded": [], "CountriesExcluded": [], "RegionsIncluded": ["WORLD"], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}], "needs_action": true, "action_reasons": ["duplicate_reference"], "explanation": "出版社声明：02 非排他授权。", "restrictions": [], "reference_occurrences": [{"file": "examples/mixed/atlantic.xml", "product": 1}, {"file": "examples/mixed/pacific.xml", "product": 2}]}, {"file": "examples/mixed/atlantic.xml", "product": 1, "record_reference": "SHARED-17", "country": "NZ", "status": "non_exclusive", "issues": [], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "02", "scope": "match", "reason": "WORLD in RegionsIncluded", "selectors": {"CountriesIncluded": [], "CountriesExcluded": [], "RegionsIncluded": ["WORLD"], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}], "needs_action": true, "action_reasons": ["duplicate_reference"], "explanation": "出版社声明：02 非排他授权。", "restrictions": [], "reference_occurrences": [{"file": "examples/mixed/atlantic.xml", "product": 1}, {"file": "examples/mixed/pacific.xml", "product": 2}]}, {"file": "examples/mixed/atlantic.xml", "product": 2, "record_reference": "ATLANTIC-ROW", "country": "CA", "status": "exclusive", "issues": [], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "01", "scope": "match", "reason": "CA in CountriesIncluded", "selectors": {"CountriesIncluded": ["US", "CA", "BR"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "排他授权"}, {"path": "PublishingDetail/ROWSalesRightsType[1]", "raw_type": "03", "after_sales_rights": true, "scope": "unused", "reason": "fallback not applied", "type_label": "声明不可售（原因未说明）"}], "needs_action": false, "action_reasons": [], "explanation": "出版社声明：01 排他授权。", "restrictions": [], "reference_occurrences": []}, {"file": "examples/mixed/atlantic.xml", "product": 2, "record_reference": "ATLANTIC-ROW", "country": "NZ", "status": "not_for_sale", "issues": [], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "01", "scope": "outside", "reason": "NZ outside the included territory", "selectors": {"CountriesIncluded": ["US", "CA", "BR"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "排他授权"}, {"path": "PublishingDetail/ROWSalesRightsType[1]", "raw_type": "03", "after_sales_rights": true, "scope": "fallback", "reason": "remaining territory", "type_label": "声明不可售（原因未说明）"}], "needs_action": false, "action_reasons": [], "explanation": "出版社声明：03 声明不可售（原因未说明）。", "restrictions": [], "reference_occurrences": []}, {"file": "examples/mixed/pacific.xml", "product": 1, "record_reference": "", "country": "CA", "status": "not_for_sale", "issues": ["missing RecordReference"], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "02", "scope": "outside", "reason": "CA outside the included territory", "selectors": {"CountriesIncluded": ["NZ"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}, {"path": "PublishingDetail/ROWSalesRightsType[1]", "raw_type": "03", "after_sales_rights": true, "scope": "fallback", "reason": "remaining territory", "type_label": "声明不可售（原因未说明）"}], "needs_action": true, "action_reasons": ["missing_reference"], "explanation": "出版社声明：03 声明不可售（原因未说明）。", "restrictions": [], "reference_occurrences": []}, {"file": "examples/mixed/pacific.xml", "product": 1, "record_reference": "", "country": "NZ", "status": "non_exclusive", "issues": ["missing RecordReference"], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "02", "scope": "match", "reason": "NZ in CountriesIncluded", "selectors": {"CountriesIncluded": ["NZ"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}, {"path": "PublishingDetail/ROWSalesRightsType[1]", "raw_type": "03", "after_sales_rights": true, "scope": "unused", "reason": "fallback not applied", "type_label": "声明不可售（原因未说明）"}], "needs_action": true, "action_reasons": ["missing_reference"], "explanation": "出版社声明：02 非排他授权。", "restrictions": [], "reference_occurrences": []}, {"file": "examples/mixed/pacific.xml", "product": 2, "record_reference": "SHARED-17", "country": "CA", "status": "conflict", "issues": ["overlapping SalesRights"], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "01", "scope": "match", "reason": "WORLD in RegionsIncluded", "selectors": {"CountriesIncluded": [], "CountriesExcluded": [], "RegionsIncluded": ["WORLD"], "RegionsExcluded": []}, "restrictions": [], "type_label": "排他授权"}, {"path": "PublishingDetail/SalesRights[2]", "raw_type": "02", "scope": "match", "reason": "CA in CountriesIncluded", "selectors": {"CountriesIncluded": ["CA"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}], "needs_action": true, "action_reasons": ["duplicate_reference", "rights_conflict"], "explanation": "同一国家同时命中互不相容的类别：01 排他授权、02 非排他授权。请核对各条声明的国家范围。", "restrictions": [], "reference_occurrences": [{"file": "examples/mixed/atlantic.xml", "product": 1}, {"file": "examples/mixed/pacific.xml", "product": 2}]}, {"file": "examples/mixed/pacific.xml", "product": 2, "record_reference": "SHARED-17", "country": "NZ", "status": "exclusive", "issues": [], "statements": [{"path": "PublishingDetail/SalesRights[1]", "raw_type": "01", "scope": "match", "reason": "WORLD in RegionsIncluded", "selectors": {"CountriesIncluded": [], "CountriesExcluded": [], "RegionsIncluded": ["WORLD"], "RegionsExcluded": []}, "restrictions": [], "type_label": "排他授权"}, {"path": "PublishingDetail/SalesRights[2]", "raw_type": "02", "scope": "outside", "reason": "NZ outside the included territory", "selectors": {"CountriesIncluded": ["CA"], "CountriesExcluded": [], "RegionsIncluded": [], "RegionsExcluded": []}, "restrictions": [], "type_label": "非排他授权"}], "needs_action": true, "action_reasons": ["duplicate_reference"], "explanation": "出版社声明：01 排他授权。", "restrictions": [], "reference_occurrences": [{"file": "examples/mixed/atlantic.xml", "product": 1}, {"file": "examples/mixed/pacific.xml", "product": 2}]}]</script><!-- end audit-data -->
+<script>
+"use strict";
+const rows = JSON.parse(document.querySelector("#audit-data").textContent);
+const labels = {exclusive:"排他授权", non_exclusive:"非排他授权", not_for_sale:"声明不可售",
+                overlap:"声明重叠", conflict:"声明冲突", missing:"信息不全", review:"待人工核对"};
+const scope = {match:"命中", outside:"未覆盖", uncertain:"范围待核", fallback:"使用 ROW", unused:"ROW 未使用"};
+const reasons = {duplicate_reference:"RecordReference 重号", missing_reference:"缺 RecordReference", rights_conflict:"权利冲突", rights_overlap:"声明重叠",
+                 rights_missing:"权利信息不全", rights_review:"权利待核"};
+const id = key => document.getElementById(key);
+const make = (tag, value, cls) => {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (cls) element.className = cls;
+  return element;
+};
+for (const country of [...new Set(rows.map(r => r.country))].sort()) id("country").add(new Option(country, country));
+for (const [code, name] of Object.entries(labels)) {
+  if (rows.some(r => r.status === code)) id("status").add(new Option(name, code));
+}
+const rowIds = new Map(rows.map((row, index) => [row, "row-" + index]));
+let queue = [];
+let current = null;
+
+function openRow(row) {
+  const entry = id(rowIds.get(row));
+  if (!entry) return;
+  current = row;
+  entry.open = true;
+  entry.querySelector("summary").focus();
+}
+function step(direction) {
+  if (!queue.length) return;
+  const index = queue.indexOf(current);
+  const next = index < 0 ? (direction > 0 ? 0 : queue.length - 1)
+                         : (index + direction + queue.length) % queue.length;
+  openRow(queue[next]);
+}
+function showPeer(location, country) {
+  const peer = rows.find(r => r.file === location.file && r.product === location.product && r.country === country);
+  if (!peer) return;
+  id("actions").value = "duplicate_reference";
+  id("country").value = country;
+  id("status").value = "";
+  id("query").value = "";
+  render();
+  openRow(peer);
+}
+function evidence(row) {
+  const panel = make("div", undefined, "trace");
+  panel.append(make("code", row.file + " · Product[" + row.product + "]"));
+  panel.append(make("p", row.explanation));
+  if (row.action_reasons.length) panel.append(make("p", "需处理：" + row.action_reasons.map(r => reasons[r]).join("、")));
+  if (row.issues.length) panel.append(make("small", row.issues.join(" / ")));
+  if (row.reference_occurrences.length) {
+    panel.append(make("p", "同一标识在本批中出现于以下产品，请核对来源和版本。"));
+    const locations = make("ul");
+    for (const loc of row.reference_occurrences) {
+      const item = make("li");
+      const name = loc.file + " · Product[" + loc.product + "]";
+      if (loc.file === row.file && loc.product === row.product) item.append(make("code", name + "（本行）"));
+      else {
+        const link = make("button", "查看 " + name, "peer");
+        link.type = "button";
+        link.addEventListener("click", () => showPeer(loc, row.country));
+        item.append(link);
+      }
+      locations.append(item);
+    }
+    panel.append(locations);
+  }
+  const list = make("ol");
+  for (const s of row.statements) {
+    const item = make("li");
+    item.append(make("strong", (scope[s.scope] || s.scope) + " · "),
+                make("code", s.path + " = " + (s.raw_type || "∅") + " " + s.type_label), make("small", s.reason));
+    for (const [key, values] of Object.entries(s.selectors || {})) {
+      if (values.length) item.append(make("small", key + " = " + values.join(" ")));
+    }
+    for (const restriction of s.restrictions || []) item.append(make("small", restriction));
+    list.append(item);
+  }
+  panel.append(list);
+  for (const restriction of row.restrictions) panel.append(make("small", restriction));
+  return panel;
+}
+function render() {
+  const query = id("query").value.trim().toLowerCase();
+  const action = id("actions").value;
+  const found = rows.filter(r => (!action || (action === "needed" ? r.needs_action : r.action_reasons.includes(action)))
+                && (!id("country").value || id("country").value === r.country)
+                && (!id("status").value || id("status").value === r.status)
+                && [r.record_reference, r.file, "Product[" + r.product + "]"].join(" ").toLowerCase().includes(query));
+  queue = found.filter(r => r.needs_action);
+  current = null;
+  id("queue-count").textContent = "当前范围内 " + queue.length + " 条需处理";
+  id("prev").disabled = id("next").disabled = !queue.length;
+  id("count").textContent = "显示 " + found.length + " / " + rows.length + " 条逐国记录";
+  const result = document.createDocumentFragment();
+  for (const row of found) {
+    const d = make("details", undefined, row.needs_action ? "attention" : "");
+    d.id = rowIds.get(row);
+    const summary = make("summary");
+    summary.addEventListener("focus", () => { current = row; });
+    summary.append(make("b",row.country), make("strong",row.record_reference || row.file + " · Product[" + row.product + "]"),
+                   make("span",labels[row.status], "status"));
+    for (const key of ["missing_reference", "duplicate_reference"]) {
+      if (row.action_reasons.includes(key)) summary.append(make("span", reasons[key], "identity"));
+    }
+    d.append(summary);
+    d.addEventListener("toggle", () => { if (d.open && d.children.length === 1) d.append(evidence(row)); });
+    result.append(d);
+  }
+  id("results").replaceChildren(result);
+}
+id("prev").addEventListener("click", () => step(-1));
+id("next").addEventListener("click", () => step(1));
+document.addEventListener("keydown", event => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || !queue.length) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    step(event.key === "ArrowDown" ? 1 : -1);
+  }
+});
+id("actions").addEventListener("change", render);
+id("country").addEventListener("change", render);
+id("status").addEventListener("change", render);
+id("query").addEventListener("input", render);
+render();
+</script></body></html>

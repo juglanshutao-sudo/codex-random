@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160mm" height="145mm" viewBox="0 0 160 145">
+<title>教学槽 02 · 槽窗实尺样张</title>
+<defs><pattern id="measure-grid" patternUnits="userSpaceOnUse" width="10" height="10" x="10" y="16"><path d="M0,10 V0 H10" fill="none" stroke="#555" stroke-width=".25" stroke-dasharray=".4,1"/></pattern></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#20332d" font-size="3.2">
+<text x="10" y="8" font-size="4">教学槽 02 · 草稿 · 槽窗 1:1</text>
+<image x="10" y="16" width="40" height="40" preserveAspectRatio="none" image-rendering="pixelated" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAMAAACeL25MAAAAG1BMVEX///+oyMLr1qK70OPRvty906giMy/lcjGnIVnjMwxXAAAAEElEQVR4nGPgYGdgYGBHIQACjwA6cJOPowAAAABJRU5ErkJggg=="/>
+<rect id="vat-frame" x="10" y="16" width="40" height="40" fill="url(#measure-grid)" stroke="#20332d" stroke-width=".2"/>
+<g transform="translate(10 71)" fill="none" stroke="#20332d" stroke-width=".25">
+<path d="M0,-10 V0 H10 M-1,-10 H1 M10,-1 V1"/></g>
+<text x="24" y="70">X / Y 各 10 mm</text>
+<text x="10" y="79">槽窗 40 × 40 mm   ·   左上原点 (0,0)；X 向右、Y 向下。</text>
+<text x="10" y="84">彩色为各叶预定轮廓；深色为缺损，橙色为轮廓相交，紫红为缺损重复。</text>
+<text x="10" y="89">按实际尺寸 / 100% 输出，关闭适合纸张；用实尺沿横纵两向核对标尺。</text>
+<rect x="10" y="91.5" width="3" height="3" fill="#a8c8c2" stroke="#495650" stroke-width=".15"/>
+<text x="15" y="94">1. 叶 12r   dx 0 px，dy 0 px   ·   缺损 2 cm²   ·   8 mL</text>
+<rect x="10" y="96.5" width="3" height="3" fill="#ebd6a2" stroke="#495650" stroke-width=".15"/>
+<text x="15" y="99">2. 叶 13r   dx 0 px，dy 0 px   ·   缺损 3 cm²   ·   12 mL</text>
+<text x="10" y="104">footprint_overlap  叶 12r × 叶 13r  8 px，首格 (0,0)；纸叶轮廓重叠；调</text>
+<text x="10" y="109">整 placement 的 dx_px / dy_px 或拆槽。</text>
+<text x="10" y="114">loss_overlap  叶 12r × 叶 13r  1 px，首格 (0,0)；两叶缺损重复占用同一格</text>
+<text x="10" y="119">；核对掩模与平移。</text>
+<text x="10" y="124">网格实测面积 __________ cm²    整槽实称投干 __________ g</text>
+<text x="10" y="129">实测人 __________________   实测日期 __________________</text>
+<text x="10" y="134">预计投干 0.04 g    原浆 20 mL    签发 草稿</text>
+</g></svg>

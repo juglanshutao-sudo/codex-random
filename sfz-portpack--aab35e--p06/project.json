@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P06",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P06",
+  "category": "C",
+  "name": "SFZ 乐器交付包",
+  "title": "SFZ 乐器交付包",
+  "path": "sfz-portpack--aab35e--p06",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "从一个 SFZ 入口追踪映射和采样，校验收件卷上的路径，定位并恢复丢失的录音。",
+  "run": "python3 sfzpack.py pack examples/library Keys/Studio.sfz studio.zip",
+  "demo": "docs/progress.md",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "SFZ",
+    "采样引用",
+    "跨卷搬运",
+    "Unicode 路径"
+  ],
+  "owner": "/root/p06",
+  "evidence": [
+    "examples/library/Keys/Studio.sfz",
+    "docs/delivery.md"
+  ]
+}
