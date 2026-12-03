@@ -3,14 +3,14 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse
-import hashlib
 import json
 import subprocess as sp
 import wave
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 import artwork as art
 from raster import frame
+from comparison import make_comparison
 
 ROOT=Path(__file__).resolve().parents[1]
 FPS=16
@@ -75,15 +75,17 @@ def sound(shots,path):
         if draw=='establish':
             impact(start+dur*.34,.9,635,.12);impact(start+dur*.34,.68,974,.04)
         if draw=='crate_detail':
-            for f in (.20,.63):impact(start+dur*f,.13,180,.10,.6)
+            for f in (.23,.42,.57):impact(start+dur*f,.13,180,.10,.6)
         if draw=='freight_pass':
-            for f in (.22,.33,.42,.56,.65,.77):impact(start+dur*f,.16,76,.08,.63)
+            for f in (.17,.27,.35,.42,.48,.53):impact(start+dur*f,.16,76,.08,.63)
         if draw=='flower_detail':
             impact(start+dur*.45,.5,120,.018,2)
         if draw=='chair_detail':
             impact(start+dur*.74,.30,110,.12,.8)
         if draw=='reverse':
-            for f in (.16,.26,.36,.46,.56):impact(start+dur*f,.14,360,.082,.65)
+            impact(start+dur*.19,.29,78,.17,.4)
+            impact(start+dur*.39,.25,111,.065,.35)
+            for f in (.28,.38,.48,.58,.67):impact(start+dur*f,.14,360,.082,.65)
             impact(start+dur*.86,.32,108,.095,.5)
         if draw=='close':impact(start+dur*.76,.42,64,.15,.37)
         cursor+=shot['frames']
@@ -97,7 +99,7 @@ def sound(shots,path):
 
 def make(out,edit):
     shots=read_edit(edit)
-    for name in ('film','art','evidence/v1'): (out/name).mkdir(exist_ok=True,parents=True)
+    for name in ('film','art'): (out/name).mkdir(exist_ok=True,parents=True)
     faces=[i for i,s in enumerate(shots) if s['drawing']=='portrait']
     def draw(i,k):
         s=shots[i]
@@ -123,21 +125,7 @@ def make(out,edit):
         snd=tmp/'room.wav';sound(shots,snd)
         sp.run(FF+['-f','concat','-safe','0','-i',str(concat),'-i',str(snd),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','64k','-movflags','+faststart',str(out/'film/three-nods.mp4')],check=True)
     (out/'film/cut-list.md').write_text('# 剪接表\n\n16 fps，时间写作 分:秒+帧。第一帧为 00:00+00。\n\n'+'\n'.join(cues)+'\n')
-    # Columns always share the nod phase. Every panel shows the actual adjacent cut.
-    def panel(i,k):
-        if k<24:
-            j,local=i-1,max(0,shots[i-1]['frames']-24+k)
-        elif k<56:j,local=i,k-24
-        else:j,local=i+1,min(k-56,shots[i+1]['frames']-1)
-        return frame(draw(j,local)).resize((320,180),Image.Resampling.LANCZOS)
-    def comparison(k):
-        im=Image.new('RGB',(976,196),art.INK)
-        for col,i in enumerate(faces):im.paste(panel(i,k),(4+col*326,8))
-        return im
-    encode(out/'film/three-cuts.mp4',(976,196),(comparison(k) for k in range(80)))
-    sheet=Image.new('RGB',(976,602),art.INK)
-    for row,k in enumerate((18,42,76)):sheet.paste(comparison(k),(0,row*198))
-    sheet.save(out/'film/comparison.jpg',quality=90)
+    make_comparison(out,shots,starts,faces,encode,tc)
     # Source gallery uses characteristic frames of every setup, including a late reveal.
     sheet=Image.new('RGB',(960,540),art.INK)
     order=['establish','crate_detail','portrait','freight_pass','flower_detail','bouquet_pass','chair_detail','reverse','close']

@@ -4,10 +4,16 @@
   "core_mechanism": "复用同一段32帧的中性点头，让物件手势与最后的走廊反打逐次改写人物意图。",
   "project_id": "20261202-48b7b984-P10",
   "batch_id": "20261202-48b7b984",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "awaiting_independent_retest",
   "run": "/usr/bin/python3 src/render.py --out ./rebuilt",
   "demo": "film/three-nods.mp4",
-  "review": "evidence/v1/release-frame-hashes.json",
-  "keywords": ["剪辑","库里肖夫效应","原创动画","点头帧序","无对白短片"]
+  "review": "reviews/visual-v1.md",
+  "keywords": [
+    "剪辑",
+    "库里肖夫效应",
+    "原创动画",
+    "点头帧序",
+    "无对白短片"
+  ]
 }

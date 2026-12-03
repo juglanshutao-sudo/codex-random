@@ -198,10 +198,23 @@ def crate_detail(t):
     for x,y in ((360,298),(386,272),(421,292),(471,253)):a+=oval(x,y,4,4,RUST)
     for x,h in ((493,3),(500,2),(506,5),(514,2),(520,2),(526,4),(535,3),(542,6),(551,1)): a+=box(x,278,h,25,INK)
     s+=group(a,0,3*(1-ease(t*4)))
-    dy=-20*(sin(pi*max(0,min(1,t*3-.1)))**2+sin(pi*max(0,min(1,t*3-1.45)))**2)
+    # A pocket watch is tied to the uniform, on top of the dispatch form.
+    # Three tightening taps are followed by a held beat long enough to read the dial.
+    s+=line('M464 176q68 -72 145 -40 45 14 82 -23',INK,6)+line('M464 176q68 -72 145 -40 45 14 82 -23',BRASS,3)
+    s+=oval(460,179,13,15,'none',BRASS,5)+box(451,185,18,12,BRASS)
+    s+=oval(451,247,65,64,INK)+oval(451,244,61,61,BRASS)+oval(451,244,53,53,PAPER,INK,2)
+    for i in range(12):
+        a=i*pi/6-pi/2
+        s+=line(f'M{451+42*cos(a)} {244+42*sin(a)}L{451+49*cos(a)} {244+49*sin(a)}',INK,3)
+    s+=line('M431 229l20 15 2 -38',INK,4)
+    sec=(-.35+.42*t)*pi
+    s+=line(f'M451 244l{43*sin(sec)} {-43*cos(sec)}',RUST,2.5)+oval(451,244,4,4,INK)
+    def lift(begin,end):
+        return sin(pi*max(0,min(1,(t-begin)/(end-begin))))**2
+    dy=-33*(lift(.04,.23)+lift(.25,.42)+lift(.44,.57))
     palm=path('M790 54l-79 52 -67 14 -63 38 -70 25q-15 6 -12 14 4 8 18 5l76 -19 42 -16 -47 33q-9 7 -4 13 4 5 14 -1l58 -28q30 -7 53 -32l88 -29z',PEACH,INK,3)+line('M589 181l50 -30m-50 52 44 -26',CLAY,2)
-    palm+=path('M719 83l81 -55v110l-54 25 -44 -62z',NIGHT)+line('M712 104l32 45',BRASS,4)
-    return s+group(palm,0,dy)
+    palm+=path('M719 83l180 -122 45 145 -198 57 -44 -62z',NIGHT)+line('M712 104l32 45',BRASS,4)
+    return s+group(palm,-44+39*ease((t-.72)/.2),35+dy)
 
 
 def flower_detail(t):
@@ -263,13 +276,16 @@ def bouquet_pass(t):
 
 def freight_pass(t):
     s=lobby()+needle(1)+group(attendant(),305,363,.91)+doorway(1)
-    x=790-1290*ease(t)
+    # The load waits in the doorway until the reaction cut. The porter leans into a quick restart.
+    release=ease((t-.12)/.73)
+    x=124-695*release
     s+=group(wheelbarrow(0),x,54,.96)
     porter=path('M473 114q7 -19 23 -15 14 3 11 21l-9 11 -18 -4z',CLAY,INK,2)
     porter+=path('M468 111l3 -12 27 -8 13 9 -3 9 -46 9z',INK)
     porter+=path('M479 127l20 1 26 52 -7 56 -64 6 -9 -51z',SEA,INK,3)+path('M456 231l65 -4 -1 69 28 42 -16 6 -44 -49 -8 -39 -9 44 -26 42 -16 -5 23 -57z',NIGHT,INK,3)
     porter+=path('M473 150l-16 32 -45 14 1 12 61 -9 24 -39z',SEA,INK,3)+path('M414 194l-13 3 -6 8 5 4 17 -5z',PEACH)
-    return s+group(porter,x,55,.96)
+    lean=5*sin(pi*ease((t-.1)/.6))
+    return s+group(f'<g transform="rotate({-lean} 452 338)">{porter}</g>',x,55,.96)
 
 
 def elder_legs(step,seat):
@@ -299,19 +315,45 @@ def elder(step,seat):
     return s
 
 
+def nearer(s):
+    # A stationary, closer corridor angle, held across the door's closure.
+    return group(s,-155,-97,1.40)
+
+
 def reverse(t):
-    # Static camera. The seat, waiting guard, held door and arrival coexist in one plan.
-    s=lobby()+needle(1)
-    scale=.76
-    s+=group(chair(),427,336,.61)+group(attendant(),315,363,.99)
-    s+=path('M308 243q-9 4 -17 17l-27 -1 -6 5 38 5 21 -18z',NIGHT,INK,2)+path('M264 257l-12 -1 -4 5 13 3z',PEACH,INK,1)+line('M266 256l-2 8',BRASS,2)
-    move=ease((t-.08)/.57)
-    seat=ease((t-.67)/.22)
-    x=661-236*move
-    base=377-12*move+18*seat
+    # Door starts closing, strikes the outstretched hand, yields, and stays held until she sits.
+    close_in=ease(t/.19)
+    push=ease((t-.23)/.19)
+    released=ease((t-.85)/.12)
+    opening=1-.39*close_in+.36*push
+    door_edge=400-146*opening
+    shoulder_x=336+5*close_in-10*push+7*released
+    s=lobby()+needle(1)+group(chair(),428,336,.67)
+    s+=group(attendant(),shoulder_x,363,.99)
+    # A planted rear foot and a bent rather than vertical elbow give the push a direction.
+    stance=(1-released)*ease(t/.16)
+    s+=path(f'M{shoulder_x+4} 313l14 -3 {10+14*stance} 46 -12 5 -18 -35z',NIGHT,INK,2)
+    s+=path(f'M{shoulder_x+13+14*stance} 357l15 -2 8 7 -26 3z',INK)
+    s+=doorway(opening)
+    # Hand floats free only after the person is seated. Before impact it reaches to meet the edge.
+    contact=312-6*ease(t/.16)
+    grip=(1-ease((t-.15)/.06))*contact+ease((t-.15)/.06)*door_edge
+    grip+=(shoulder_x-4-grip)*released
+    palm_y=258+51*released
+    elbow_y=277+14*close_in-16*push+17*released
+    elbow_x=shoulder_x-19-9*push
+    s+=path(f'M{shoulder_x-8} 238 Q{shoulder_x-17} 237 {elbow_x-5} {elbow_y-9} L{grip+9} {palm_y-6}l-5 13 L{elbow_x+2} {elbow_y+1}q6 1 10 -8l12 -28z',NIGHT,INK,2)
+    s+=line(f'M{grip+12} {palm_y-6}l-4 12m8 -10 -4 12',GOLD,2)
+    # Splayed fingers cross the moving brass edge, adding a light silhouette against the dark door.
+    palm=path('M12 -5l-6 -4 -5 -13q-2 -4 -4 -1l3 14 -7 -13q-3 -3 -4 1l6 15 -10 -9q-4 -2 -3 2l9 13 -7 -3q-4 0 -2 3l12 7 13 1z',PEACH,INK,1.4)
+    s+=group(palm,grip,palm_y,1-.30*released,rotate=-37*released)
+    move=ease((t-.21)/.48)
+    seat=ease((t-.68)/.14)
+    x=650-222*move
+    base=378-13*move+18*seat
     step=move*7*pi
-    s+=group(elder(step,seat),x,base+1.3*sin(step*2)*(1-seat),scale)
-    return s+doorway(1)
+    s+=group(elder(step,seat),x,base+1.3*sin(step*2)*(1-seat),.83)
+    return nearer(s)
 
 
 def establish(t):
@@ -320,7 +362,7 @@ def establish(t):
 
 def close(t):
     # Final view on the original axis. The woman and the chair are visible until the seam closes.
-    return lobby()+needle(1)+group(chair(),427,336,.61)+group(attendant(),315,363,.99)+group(elder(7*pi,1),425,383,.76)+doorway(1-ease((t-.15)/.63))
+    return nearer(lobby()+needle(1)+group(chair(),428,336,.67)+group(attendant(),338,363,.99)+group(elder(7*pi,1),428,383,.83)+doorway(.97*(1-ease((t-.12)/.67))))
 
 
 def svg(body):
