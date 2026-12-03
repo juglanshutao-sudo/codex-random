@@ -8,8 +8,6 @@ dot = (11., -7.)
 # A face-to-face artwork transferred to body coordinates across the horizontal axis.
 mounted = (dot[0], -dot[1])
 half_turn = (mounted[0], mounted[1] * math.cos(math.pi))
-wrong_mount = (-dot[0], -dot[1])
-wrong_view = (-wrong_mount[0], wrong_mount[1])  # diagnostic below uses explicit rotation
 # A book-style turn reverses x instead of y on the mounting table.
 book_mount = (-dot[0], dot[1])
 book_view = (book_mount[0], -book_mount[1])

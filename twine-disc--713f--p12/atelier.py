@@ -31,7 +31,10 @@ def artwork(scene, side, art_dir):
     doc = ET.parse(path).getroot()
     if doc.get("viewBox") != "0 0 320 320":
         raise ValueError(f"{path}: artwork requires viewBox 0 0 320 320")
-    return "".join(ET.tostring(child, encoding="unicode") for child in doc)
+    # Keep root styles, defs, and inherited paint when embedding an editable face.
+    doc.set("width", "320")
+    doc.set("height", "320")
+    return ET.tostring(doc, encoding="unicode")
 
 
 def txt(x, y, value, size=3, color=DARK, font=MM, anchor="start", bold=False):
@@ -54,6 +57,8 @@ def sheet(scene, art_dir):
         c.extend([txt(cx, 40, f"{suffix} 面   /   {part}", 3.7, anchor="middle", bold=True),
                   f'<circle cx="{cx}" cy="92" r="47" fill="{PAPER}" stroke="{DARK}" stroke-width=".28"/>',
                   f'<g transform="translate({cx-47} 45) scale({94/320})">{drawing}</g>'])
+        # The upright triangle stays on the cut part and can be read after a half turn.
+        c.append(f'<path d="M{cx-1.1} 52.4 l1.1 -1.8 1.1 1.8Z" fill="{RED}"/>')
         for sign in (-1, 1):
             x = cx + sign*41
             c.append(f'<circle cx="{x}" cy="92" r="1.25" stroke="{DARK}" fill="white" stroke-width=".3"/>')
@@ -62,6 +67,16 @@ def sheet(scene, art_dir):
         c.extend([txt(cx-41, 145, "单点", 2.65, anchor="middle"),
                   txt(cx+41, 145, "双点", 2.65, anchor="middle"),
                   txt(cx, 145, "横轴   ·   两孔中心距 82 mm", 3, anchor="middle")])
+    # A half turn is depicted in profile between the two full-sized cutting circles.
+    c.extend([txt(148.5,62,"粘前试翻",3.6,RED,anchor="middle",bold=True),
+              '<g fill="none" stroke="#173d46" stroke-width=".45"><ellipse cx="148.5" cy="77" rx="8" ry="7"/>'
+              '<ellipse cx="148.5" cy="92" rx="8" ry="1"/><ellipse cx="148.5" cy="107" rx="8" ry="7"/>'
+              '<path d="M137 77h3m17 0h3m-23 15h23m-23 15h3m17 0h3"/>'
+              '<path d="M160 80q8 5 2 11l.4 -2.5m-.4 2.5l2.5 -1" stroke="#b6482f"/></g>',
+              txt(148.5,79.7,"A",3,anchor="middle"),txt(148.5,109.7,"B",3,anchor="middle"),
+              '<path d="M147.3 74.2l1.2 -1.7 1.2 1.7z M147.3 104.2l1.2 -1.7 1.2 1.7z" fill="#b6482f"/>',
+              txt(148.5,121,"沿横轴翻半圈",3,anchor="middle"),
+              txt(148.5,127,"两面三角都朝上",3,anchor="middle")])
     c.extend(['<path d="M12 151H285" stroke="#173d46" stroke-width=".35"/>',
               txt(12, 161, scene["line"], 5.1, font=SERIF, bold=True)])
     steps = [
@@ -103,6 +118,19 @@ def disc(art, size):
     draw = ImageDraw.Draw(image)
     draw.ellipse((1, 1, size-2, size-2), fill=PAPER, outline="#e1d8b9", width=2)
     image.alpha_composite(art.resize((size, size), Image.Resampling.LANCZOS))
+    # Fiducials are retained on the cut paper. The two pin holes admit the backdrop.
+    mm = size / 94
+    for sign in (-1,1):
+        x, y = size/2 + sign*41*mm, size/2
+        r = 1.25*mm
+        draw.ellipse((x-r,y-r,x+r,y+r), fill=(0,0,0,0), outline=DARK,
+                     width=max(1,round(.3*mm)))
+        for i in range(1 if sign == -1 else 2):
+            px = x-sign*(3.2+1.05*i)*mm
+            rdot = .32*mm
+            draw.ellipse((px-rdot,y-rdot,px+rdot,y+rdot),fill=RED)
+    x = size/2
+    draw.polygon([(x-1.1*mm,7.4*mm),(x,5.6*mm),(x+1.1*mm,7.4*mm)],fill=RED)
     return image
 
 
@@ -155,37 +183,48 @@ def film_base(scene, layers, rotation_hz, ms):
     # The hero is a registration proof. Both optical windows are independently rendered.
     frame = Image.new("RGB", (1104,640), PALE)
     d = ImageDraw.Draw(frame)
-    d.rectangle((0,0,595,640), fill=DARK)
-    label(d,34,31,"THE TIDE POST",20,GOLD,"italic")
-    label(d,34,64,"潮汐来信",42,PAPER,"serif")
-    label(d,433,48,scene["time"]+"   潮时",15,PAPER)
-    d.line((34,124,559,124), fill=TEAL,width=1)
+    d.rectangle((0,0,322,640), fill=DARK)
+    label(d,25,31,"THE TIDE POST",20,GOLD,"italic")
+    label(d,25,64,"潮汐来信",42,PAPER,"serif")
+    d.line((25,125,297,125), fill=TEAL,width=1)
+    label(d,26,147,"静态套合参考",20,PAPER,"bold")
     art = layers[0].copy()
     art.alpha_composite(layers[1])
-    plate = disc(art,316)
-    d.line((46,307,550,307),fill=GOLD,width=2)
-    for x in (57,529):
-        d.ellipse((x-9,303,x+9,311),outline=GOLD,width=1)
-    frame.paste(plate,(140,149),plate)
-    label(d,36,490,scene["id"],24,GOLD,"italic")
-    label(d,94,478,scene["name"],42,PAPER,"serif")
-    label(d,205,495,scene["english"],21,GOLD,"italic")
-    label(d,36,552,scene["line"],20,PAPER)
-    label(d,36,604,"套合绘稿   /   两面图案对位示意",14,"#b5cbbf")
-    label(d,622,35,"旋转观察",29,DARK,"serif")
-    label(d,622,80,f"{rotation_hz:g} 转 / 秒    ·    画面逐相位慢放",16,DARK)
-    d.line((621,111,1077,111),fill=TEAL,width=1)
-    for y,title,one,two in [
-        (125,"瞬时投影","单个相位","正反面交替转向眼前"),
-        (356,"有限曝光",f"窗口  {ms:g} ms","积累窗口内的每次投影")]:
-        label(d,630,y+69,title,23,DARK,"bold")
-        label(d,631,y+109,one,16,RED)
-        label(d,631,y+143,two,13,DARK)
-        d.line((815,y+109,1073,y+109),fill=TEAL,width=1)
-    d.line((622,348,1076,348),fill=TEAL,width=1)
-    d.line((622,592,1076,592),fill=TEAL,width=1)
-    label(d,624,604,"线轴幻盘  /  光学纸玩具",14,DARK)
+    plate = disc(art,235)
+    d.line((15,300,307,300),fill=GOLD,width=2)
+    frame.paste(plate,(44,182),plate)
+    label(d,26,445,scene["id"],24,GOLD,"italic")
+    label(d,78,432,scene["name"],40,PAPER,"serif")
+    label(d,25,496,scene["english"],23,GOLD,"italic")
+    first, second = scene["line"].split("，")
+    label(d,26,542,first+"，",19,PAPER)
+    label(d,26,573,second,19,PAPER)
+    label(d,343,27,"旋转观察",32,DARK,"serif")
+    label(d,570,43,f"{rotation_hz:g} 转 / 秒   ·   展示 0.5 转 / 秒",17,DARK)
+    label(d,948,45,scene["time"]+"  潮时",17,RED)
+    d.line((345,91,1080,91),fill=TEAL,width=1)
+    label(d,355,111,"瞬时投影",23,DARK,"bold")
+    label(d,682,111,"有限曝光原图",23,DARK,"bold")
+    label(d,684,414,f"曝光窗口  {ms:g} ms",17,RED)
+    label(d,356,394,"纸盘的当前相位",17,DARK)
+    d.line((345,436,1080,436),fill=TEAL,width=1)
+    label(d,355,463,"墨迹局部",23,DARK,"serif")
+    label(d,355,502,"从曝光原图中心裁出",17,DARK)
+    label(d,355,536,"显示放大 1.7 倍",16,RED)
+    label(d,355,566,"墨色增强 3 倍",16,RED)
+    d.line((345,608,1080,608),fill=TEAL,width=1)
+    label(d,350,619,"线轴幻盘   /   连续光 · 横轴投影",13,DARK)
     return frame
+
+
+def ink_detail(image, scene_id):
+    # Expand ink contrast relative to blank paper in sRGB for the labelled aid.
+    # The raw panel uses 'image' verbatim. Crop around each drawing's working area.
+    cx, cy = {"01":(143,149),"02":(150,149),"03":(155,147)}[scene_id]
+    crop = np.asarray(image.crop((cx-107,cy-46,cx+107,cy+46)),np.float32)
+    substrate = np.array([255,248,223],np.float32)
+    boosted = np.clip(substrate + 3*(crop-substrate),0,255).astype("uint8")
+    return Image.fromarray(boosted).resize((364,156),Image.Resampling.LANCZOS)
 
 
 def make_film(out, tmp, art_dir, hz, ms, samples):
@@ -198,20 +237,22 @@ def make_film(out, tmp, art_dir, hz, ms, samples):
         for scene in SCENES:
             layers = [raster(art_dir/f"{scene['id']}-{s}.svg",tmp/f"art-{s}.png",640) for s in "ab"]
             base = film_base(scene,layers,hz,ms)
-            faces = [disc(layer,190) for layer in layers]
+            faces = [disc(layer,278) for layer in layers]
             cache = []
             for j in range(phase_steps):
                 p = math.tau*j/phase_steps
                 instant = project(faces,p,PALE)
                 integrated = exposure(faces,p,hz,ms,samples,PALE)
-                cache.append((instant,integrated))
+                cache.append((instant.resize((220,220),Image.Resampling.LANCZOS),integrated,ink_detail(integrated,scene["id"])))
             for i in range(nper):
                 f = base.copy()
-                instant, integrated = cache[i % phase_steps]
-                f.paste(instant,(850,135)); f.paste(integrated,(850,366))
+                instant, integrated, detail = cache[i % phase_steps]
+                f.paste(instant,(390,158))
+                f.paste(integrated,(722,136))
+                f.paste(detail,(641,445))
                 d = ImageDraw.Draw(f)
-                label(d,933,607,f"相位   {(i%phase_steps)*360/phase_steps:05.1f}°",14,DARK)
-                d.rectangle((621,634,621+455*i/(nper-1),638),fill=RED)
+                label(d,926,617,f"相位   {(i%phase_steps)*360/phase_steps:05.1f}°",14,DARK)
+                d.rectangle((345,637,345+735*i/(nper-1),639),fill=RED)
                 if i == 4:
                     f.save(out/f"still-{scene['id']}.jpg",quality=90)
                 proc.stdin.write(f.tobytes())
