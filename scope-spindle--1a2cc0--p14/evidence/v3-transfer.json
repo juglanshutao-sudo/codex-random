@@ -1,0 +1,238 @@
+{
+  "position": "3:47",
+  "status": "different",
+  "modes": [
+    {
+      "mode": "hygienic",
+      "rows": [
+        {
+          "kind": "substitute",
+          "name": "a",
+          "at": "3:47",
+          "calls": [
+            {
+              "id": "e1",
+              "name": "mix",
+              "at": "6:15",
+              "definition_at": "3:13"
+            },
+            {
+              "id": "e2",
+              "name": "twice",
+              "at": "3:41",
+              "definition_at": "2:11"
+            }
+          ],
+          "via": [
+            "e2.x"
+          ],
+          "target": {
+            "id": "t2",
+            "at": "6:19",
+            "origin": "source"
+          },
+          "target_calls": [],
+          "route_steps": [
+            {
+              "id": "t1",
+              "call": "e2",
+              "parameter": "x",
+              "formal_at": "2:17",
+              "use_at": "2:23",
+              "actual_at": "3:47"
+            },
+            {
+              "id": "t2",
+              "call": "e1",
+              "parameter": "a",
+              "formal_at": "3:17",
+              "use_at": "3:47",
+              "actual_at": "6:19"
+            }
+          ],
+          "target_route": [],
+          "reads": [
+            {
+              "name": "stamp",
+              "at": "6:19",
+              "binding": "v2",
+              "binding_at": "5:16"
+            }
+          ]
+        },
+        {
+          "kind": "substitute",
+          "name": "a",
+          "at": "3:47",
+          "calls": [
+            {
+              "id": "e3",
+              "name": "mix",
+              "at": "6:27",
+              "definition_at": "3:13"
+            },
+            {
+              "id": "e4",
+              "name": "twice",
+              "at": "3:41",
+              "definition_at": "2:11"
+            }
+          ],
+          "via": [
+            "e4.x"
+          ],
+          "target": {
+            "id": "t4",
+            "at": "6:31",
+            "origin": "source"
+          },
+          "target_calls": [],
+          "route_steps": [
+            {
+              "id": "t3",
+              "call": "e4",
+              "parameter": "x",
+              "formal_at": "2:17",
+              "use_at": "2:23",
+              "actual_at": "3:47"
+            },
+            {
+              "id": "t4",
+              "call": "e3",
+              "parameter": "a",
+              "formal_at": "3:17",
+              "use_at": "3:47",
+              "actual_at": "6:31"
+            }
+          ],
+          "target_route": [],
+          "reads": [
+            {
+              "name": "stamp",
+              "at": "6:34",
+              "binding": "v2",
+              "binding_at": "5:16"
+            }
+          ]
+        }
+      ],
+      "value": 25
+    },
+    {
+      "mode": "naive",
+      "rows": [
+        {
+          "kind": "substitute",
+          "name": "a",
+          "at": "3:47",
+          "calls": [
+            {
+              "id": "e1",
+              "name": "mix",
+              "at": "6:15",
+              "definition_at": "3:13"
+            },
+            {
+              "id": "e2",
+              "name": "twice",
+              "at": "3:41",
+              "definition_at": "4:15"
+            }
+          ],
+          "via": [
+            "e2.x"
+          ],
+          "target": {
+            "id": "t2",
+            "at": "6:19",
+            "origin": "source"
+          },
+          "target_calls": [],
+          "route_steps": [
+            {
+              "id": "t1",
+              "call": "e2",
+              "parameter": "x",
+              "formal_at": "4:21",
+              "use_at": "4:27",
+              "actual_at": "3:47"
+            },
+            {
+              "id": "t2",
+              "call": "e1",
+              "parameter": "a",
+              "formal_at": "3:17",
+              "use_at": "3:47",
+              "actual_at": "6:19"
+            }
+          ],
+          "target_route": [],
+          "reads": [
+            {
+              "name": "stamp",
+              "at": "6:19",
+              "binding": "v3",
+              "binding_at": "3:27"
+            }
+          ]
+        },
+        {
+          "kind": "substitute",
+          "name": "a",
+          "at": "3:47",
+          "calls": [
+            {
+              "id": "e3",
+              "name": "mix",
+              "at": "6:27",
+              "definition_at": "3:13"
+            },
+            {
+              "id": "e4",
+              "name": "twice",
+              "at": "3:41",
+              "definition_at": "4:15"
+            }
+          ],
+          "via": [
+            "e4.x"
+          ],
+          "target": {
+            "id": "t4",
+            "at": "6:31",
+            "origin": "source"
+          },
+          "target_calls": [],
+          "route_steps": [
+            {
+              "id": "t3",
+              "call": "e4",
+              "parameter": "x",
+              "formal_at": "4:21",
+              "use_at": "4:27",
+              "actual_at": "3:47"
+            },
+            {
+              "id": "t4",
+              "call": "e3",
+              "parameter": "a",
+              "formal_at": "3:17",
+              "use_at": "3:47",
+              "actual_at": "6:31"
+            }
+          ],
+          "target_route": [],
+          "reads": [
+            {
+              "name": "stamp",
+              "at": "6:34",
+              "binding": "v4",
+              "binding_at": "3:27"
+            }
+          ]
+        }
+      ],
+      "value": 76
+    }
+  ]
+}

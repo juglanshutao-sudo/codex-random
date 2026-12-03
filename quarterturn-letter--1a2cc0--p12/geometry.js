@@ -31,9 +31,15 @@ const Quarterturn = (() => {
     return d.holes.map(n => orbit(n)[step]).sort((a,b) => a-b);
   }
   function problem(t) {
-    const count = units(t).length;
+    const glyphs = units(t);
+    const count = glyphs.length;
     if (!count) return '待写';
     if (/\s|[\p{Cc}\p{Zl}\p{Zp}]/u.test(t)) return '含空白或控制符';
+    if (/[\p{Cs}\p{Bidi_Control}]/u.test(t)) return '含不可排印的控制符';
+    // A connector or variation selector is legitimate inside an ink-bearing cluster.
+    const nonprinting = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{M}\u2800]/u;
+    const empty = glyphs.findIndex(glyph => Array.from(glyph).every(ch => nonprinting.test(ch)));
+    if (empty !== -1) return '第 ' + (empty + 1) + ' 格缺少可见字符';
     if (count > 9) return '超出 ' + (count - 9) + ' 格';
     return '';
   }

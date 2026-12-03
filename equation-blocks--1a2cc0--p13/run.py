@@ -1,9 +1,9 @@
 import argparse
 import json
 from pathlib import Path
-import sys
 
 from blocks import analyze
+from market import load_market
 
 
 def displayed(value):
@@ -12,6 +12,10 @@ def displayed(value):
 
 def summary(model, report):
     rows, cols = report['row_order'], report['column_order']
+    if 'matrix_market' in report:
+        meta = report['matrix_market']
+        print(f"Matrix Market · {meta['field']} {meta['symmetry']} · {meta['policy']} | "
+              f"存储记录 {meta['records']} → 展开关联 {meta['expanded_incidence']}")
     rank = report['structural_rank']
     print(f"方程分块  |  {len(rows)} 条方程 × {len(cols)} 个未知量  |  结构秩 {rank}")
     print(f"过定区多 {report['hall_surplus_equations']} 条方程，欠定区多 {report['hall_surplus_unknowns']} 个未知量。")
@@ -51,13 +55,22 @@ def unique_fields(pairs):
 
 def main():
     ap = argparse.ArgumentParser(description='按 Dulmage–Mendelsohn 分解命名方程结构，O 过定、B 良定、U 欠定。')
-    ap.add_argument('model', type=Path, help='UTF-8 关联表 JSON')
+    ap.add_argument('model', type=Path, help='UTF-8 关联表 JSON 或 .mtx / .mtx.gz 稀疏矩阵')
     ap.add_argument('--json', action='store_true', help='打印完整机器可读证书')
+    ap.add_argument('--incidence', choices=('nonzero', 'stored'), help='Matrix Market 的有效非零或存储位置（默认 nonzero）')
     args = ap.parse_args()
     try:
-        model = json.loads(args.model.read_text(encoding='utf-8'), object_pairs_hook=unique_fields)
+        metadata = None
+        if args.model.name.lower().endswith(('.mtx', '.mtx.gz')):
+            model, metadata = load_market(args.model, args.incidence or 'nonzero')
+        else:
+            if args.incidence:
+                raise ValueError('--incidence requires an .mtx or .mtx.gz file')
+            model = json.loads(args.model.read_text(encoding='utf-8'), object_pairs_hook=unique_fields)
         result = analyze(model)
-    except (ValueError, OSError) as e:
+        if metadata is not None:
+            result['matrix_market'] = metadata
+    except (ValueError, OSError, EOFError) as e:
         ap.exit(2, f'输入错误：{e}\n')
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

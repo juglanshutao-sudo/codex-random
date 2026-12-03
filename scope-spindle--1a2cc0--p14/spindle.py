@@ -20,7 +20,7 @@ class Context:
 class Actual:
     syntax: object
     context: Context
-    parameter: str
+    formal_at: str
     call: str
 
 
@@ -41,18 +41,19 @@ class Expander:
         self.definitions = {}
         self.calls = []
         self.references = []
+        self.transfers = {}
         self.location = {}
 
-    def expand(self, form, ctx, calls=(), via=(), depth=0):
+    def expand(self, form, ctx, calls=(), via=(), depth=0, route=()):
         self.steps += 1
-        self.location = {"calls": list(calls), "via": list(via)}
+        self.location = {"calls": list(calls), "via": list(via), "route": list(route)}
         if self.steps > self.budget:
             raise Problem("budget", form.at, f"expansion exceeded {self.budget} visits")
         if depth > 160:
             raise Problem("depth", form.at, "expanded expression depth exceeds 160")
 
         def descend(expr, context=ctx):
-            return self.expand(expr, context, calls, via, depth + 1)
+            return self.expand(expr, context, calls, via, depth + 1, route)
 
         atom = form.atom
         if atom is not None:
@@ -63,17 +64,25 @@ class Expander:
                 saved = actual.context
                 if self.mode == "naive":
                     saved = replace(saved, scope=ctx.scope)
-                return self.expand(actual.syntax, saved, calls, via + (f"{actual.call}.{atom}",), depth + 1)
+                transfer = f"t{len(self.transfers)+1}"
+                self.transfers[transfer] = dict(
+                    id=transfer, call=actual.call, parameter=atom, formal_at=actual.formal_at,
+                    use_at=form.at, actual_at=actual.syntax.at, actual_origin=actual.context.origin,
+                    calls=list(calls), via=list(via), route=list(route))
+                return self.expand(actual.syntax, saved, calls, via + (f"{actual.call}.{atom}",),
+                                   depth + 1, route + (transfer,))
             target = ctx.scope.variables.get(atom)
             if target is None:
+                self.location["name"] = atom
                 raise Problem("unbound", form.at, f"unbound variable '{atom}'")
             self.references.append(dict(name=atom, at=form.at, binding=target, origin=ctx.origin,
-                                        calls=list(calls), via=list(via)))
+                                        calls=list(calls), via=list(via), route=list(route)))
             return {"type": "ref", "binding": target, "at": form.at}
         head, *args = form.parts
         op = head.atom
         if op in OPS:
-            return dict(type=op, args=[descend(arg) for arg in args], at=head.at)
+            return dict(type=op, args=[descend(arg) for arg in args], at=head.at,
+                        calls=list(calls), via=list(via), route=list(route))
         if op == "let":
             entries = []
             variables = ctx.scope.variables.copy()
@@ -83,28 +92,33 @@ class Expander:
                 key = f"v{len(self.bindings)+1}"
                 variables[binder.atom] = key
                 self.bindings[key] = dict(name=binder.atom, at=binder.at, origin=ctx.origin,
-                                          calls=list(calls), via=list(via))
+                                          calls=list(calls), via=list(via), route=list(route))
                 entries.append({"binding": key, "init": value})
             body_ctx = replace(ctx, scope=replace(ctx.scope, variables=variables))
             return dict(type="let", bindings=entries, body=descend(args[1], body_ctx), at=head.at)
         if op == "macro":
             keyword, *params = args[0].parts
             key = f"m{len(self.definitions)+1}"
-            self.definitions[key] = dict(name=keyword.atom, at=keyword.at, parameters=[p.atom for p in params])
+            self.definitions[key] = dict(name=keyword.atom, at=keyword.at, parameters=[p.atom for p in params],
+                                         parameter_sites={p.atom: p.at for p in params}, origin=ctx.origin,
+                                         calls=list(calls), via=list(via), route=list(route))
             macro = Macro(key, tuple(p.atom for p in params), args[1], ctx.scope)
             scope = replace(ctx.scope, macros=ctx.scope.macros | {keyword.atom: macro})
             return descend(args[2], replace(ctx, scope=scope))
         macro = ctx.scope.macros.get(op)
         if macro is None:
+            self.location["name"] = op
             raise Problem("unbound-macro", head.at, f"unknown macro '{op}'")
         if len(args) != len(macro.params):
+            self.location["name"] = op
             raise Problem("arity", head.at, f"'{op}' expects {len(macro.params)} arguments, received {len(args)}")
         call = f"e{len(self.calls)+1}"
         self.calls.append(dict(id=call, macro=macro.key, name=op, at=head.at, origin=ctx.origin,
-                               parent=calls[-1] if calls else None, via=list(via)))
-        slots = {p: Actual(a, ctx, p, call) for p, a in zip(macro.params, args)}
+                               parent=calls[-1] if calls else None, via=list(via), route=list(route)))
+        sites = self.definitions[macro.key]["parameter_sites"]
+        slots = {p: Actual(a, ctx, sites[p], call) for p, a in zip(macro.params, args)}
         base = macro.scope if self.mode == "hygienic" else ctx.scope
-        return self.expand(macro.template, Context(base, slots, call), calls + (call,), via, depth + 1)
+        return self.expand(macro.template, Context(base, slots, call), calls + (call,), via, depth + 1, route)
 
 
 def evaluate(node, store):
@@ -124,7 +138,9 @@ def evaluate(node, store):
     else:
         value = left * right
     if value.bit_length() > 512:
-        raise Problem("integer-limit", node["at"], "calculation exceeded 512 bits")
+        problem = Problem("integer-limit", node["at"], "calculation exceeded 512 bits")
+        problem.detail.update({k: node[k] for k in ("calls", "via", "route")})
+        raise problem
     return value
 
 
@@ -133,7 +149,7 @@ def run(source, mode="hygienic", budget=4096):
         raise ValueError("invalid mode or budget")
     exp = Expander(mode, budget)
     result = dict(mode=mode, definitions=exp.definitions, calls=exp.calls, bindings=exp.bindings,
-                  references=exp.references)
+                  references=exp.references, transfers=exp.transfers)
     try:
         root = read(source)
         result["core"] = exp.expand(root, Context())

@@ -1,0 +1,11 @@
+3:50 | same
+hygienic | value 25
+  read stamp at 3:50 -> v3 at 3:27 [e1]
+    calls  e1 mix@6:15 (defined 3:13)
+  read stamp at 3:50 -> v4 at 3:27 [e3]
+    calls  e3 mix@6:27 (defined 3:13)
+naive | value 76
+  read stamp at 3:50 -> v3 at 3:27 [e1]
+    calls  e1 mix@6:15 (defined 3:13)
+  read stamp at 3:50 -> v4 at 3:27 [e3]
+    calls  e3 mix@6:27 (defined 3:13)

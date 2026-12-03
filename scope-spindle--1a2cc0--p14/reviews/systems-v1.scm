@@ -1,0 +1,6 @@
+(let ((stamp 2))
+  (macro (twice x) (+ x stamp)
+    (macro (mix a) (let ((stamp 3)) (+ (twice a) stamp))
+      (macro (twice x) (* x 10)
+        (let ((stamp 7))
+          (+ (mix stamp) (mix (+ stamp 1))))))))

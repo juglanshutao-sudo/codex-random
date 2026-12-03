@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 
+from binding_view import explain, position, print_query
 from reader import MAX_CHARS
 from spindle import run
 
@@ -33,6 +34,7 @@ def main(argv=None):
     parser.add_argument("--mode", choices=["hygienic", "naive", "compare"], default="compare")
     parser.add_argument("--json", action="store_true", help="include the executable core tree and lexical tables")
     parser.add_argument("--budget", type=int, default=4096, help="maximum expanded expression visits per mode")
+    parser.add_argument("--explain", type=position, metavar="LINE:COLUMN", help="show only the observations at this source position")
     args = parser.parse_args(argv)
     if not 1 <= args.budget <= 20000:
         parser.error("budget must be within 1..20000")
@@ -46,7 +48,15 @@ def main(argv=None):
         parser.exit(2, f"scope-spindle: {err}\n")
     modes = ("hygienic", "naive") if args.mode == "compare" else (args.mode,)
     results = [run(source, m, args.budget) for m in modes]
-    if args.json:
+    if args.explain:
+        query = explain(results, args.explain)
+        if args.json:
+            print(json.dumps(query, indent=2, ensure_ascii=False))
+        else:
+            print_query(query)
+        if query["status"] == "no-match" and "error" not in results[0]:
+            return 1
+    elif args.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     else:
         for result in results:

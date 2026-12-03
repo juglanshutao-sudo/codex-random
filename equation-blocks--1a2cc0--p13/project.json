@@ -3,9 +3,9 @@
   "project_id": "20261202-1a2cc08d37-P13",
   "batch_id": "20261202-1a2cc08d37",
   "category": "G",
-  "core_mechanism": "矩形关联表最大匹配、双侧交替可达粗分区、匹配边收缩与良定区 SCC；输出命名依赖、Hall 缺陷和匹配上界证书。",
-  "version": "V2",
-  "status": "局部缺陷诊断已修正，待独立复验和深化",
+  "core_mechanism": "命名关联表或 Matrix Market 稀疏矩阵精确装配、交替图 Dulmage–Mendelsohn 粗细分解、局部 Hall 缺陷与命名块依赖证书。",
+  "version": "V3",
+  "status": "Matrix Market 入口与公开稀疏基准已核验，待独立终审",
   "run": "python -B run.py examples/cooling-loop.json",
   "demo": "evidence/demo.txt",
   "review": "reviews/p07-v1.md"
