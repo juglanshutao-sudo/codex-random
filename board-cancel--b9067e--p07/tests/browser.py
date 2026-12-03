@@ -85,6 +85,35 @@ def scenario(browser, width, url):
     page.screenshot(path=str(ROOT/"demo/screens"/("desktop.png" if width>800 else "phone.png")), full_page=True)
     assert page.locator('.pick').first.bounding_box()["height"]>=44
 
+    # Independent review counterexample. Read the preview and reopened decision.
+    action("record").last.click()
+    action("edit").click()
+    assert action("review").is_disabled()
+    page.locator('.slot[data-team="A"][data-i="0"]').click()
+    page.locator('[data-action=replace][data-value=zero]').click()
+    page.reload()
+    action("review").click()
+    modal = page.locator("#modal-body")
+    assert "洞内 → 无分" in modal.inner_text()
+    assert all("开投 A 队 → B 队" in modal.locator(".impact").nth(i).inner_text() for i in (1,2))
+    assert "9 ∶ 6" in modal.inner_text()
+    page.screenshot(path=str(ROOT/"demo/screens"/f"v2-preview-{width}.png"))
+    action("commit").click()
+    action("manage").click()
+    with page.expect_download() as got:
+        action("export").click()
+    amended=json.loads(Path(got.value.path()).read_text())
+    assert amended["game"]["audit"][0]["before"]["A"][0]=="hole"
+    assert amended["game"]["audit"][0]["after"]["A"][0]=="zero"
+    action("close").click()
+    load(amended)
+    page.reload()
+    action("record").last.click()
+    modal.locator("summary").first.click()
+    assert all("开投 A 队 → B 队" in modal.locator(".impact").nth(i).inner_text() for i in (1,2))
+    action("close").click()
+    print(f"{width}px V2: two downstream openers, exact old/new bag and match score in preview and restored receipt; JSON export confirmed.")
+
     data["game"]["rounds"] = [
         {"A":["hole"]*4,"B":["zero"]*4},
         {"A":["hole","hole","board","board"],"B":["zero"]*4},
@@ -115,6 +144,60 @@ def scenario(browser, width, url):
     assert page.locator("#total-a").inner_text()=="19"
     assert "进行中" in page.locator("#match-status").inner_text()
     assert page.locator("#phase").inner_text()=="FRAME 04"
+    # Chronological court record in stable team identifiers, including parked play.
+    action("manage").click()
+    action("timeline").click()
+    summaries=modal.locator(".revision-list > details > summary")
+    assert summaries.count()==3
+    assert "第 1 笔 · 第 2 回合" in summaries.nth(0).inner_text()
+    assert "第 2 笔 · 第 2 回合" in summaries.nth(1).inner_text()
+    summaries.nth(1).click()
+    assert "暂停 → 终局" in modal.inner_text()
+    page.screenshot(path=str(ROOT/"demo/screens"/f"v3-reinstated-{width}.png"))
+    with page.expect_download() as got:
+        action("report").click()
+    report=Path(got.value.path()).read_text()
+    assert "终局 → 暂停" in report and "暂停 → 终局" in report
+    assert "第 2 笔 · 改判第 2 回合" in report and "原始封存袋位" in report
+    assert "当前赛况　19 ∶ 0" in report
+    if width==1280:
+        (ROOT/"demo/decisions.txt").write_text(report)
+    action("close").click()
+    if width==1280:
+        action("manage").click()
+        with page.expect_download() as got:
+            action("export").click()
+        got.value.save_as(ROOT/"demo/decisions.json")
+        action("close").click()
+
+    # The old V1 format stored only an edit count. Receipt #1 must start at
+    # the available evidence, while an uncommitted edit survives page reload.
+    legacy=json.loads((ROOT/"demo/match.json").read_text())
+    legacy["game"]["rounds"][0]["A"][0]="zero"
+    legacy["game"]["rounds"][0]["edits"]=1
+    load(legacy)
+    action("record").last.click()
+    assert "旧版记录有 1 次改判" in modal.inner_text()
+    action("edit").click()
+    page.locator('.slot[data-team="A"][data-i="0"]').click()
+    page.locator('[data-action=replace][data-value=board]').click()
+    page.reload()
+    assert "改判第 1 回合" in page.locator("#editor-heading").inner_text()
+    action("review").click()
+    assert "无分 → 板上" in modal.inner_text()
+    action("commit").click()
+    page.reload()
+    action("manage").click()
+    action("timeline").click()
+    assert "另有 1 次改判缺少过程" in modal.inner_text()
+    with page.expect_download() as got:
+        action("report").click()
+    report=Path(got.value.path()).read_text()
+    assert "最早可还原袋位　A [无分、洞内、板上、无分]" in report
+    assert "现判袋位　A [板上、洞内、板上、无分]" in report
+    assert "尚有未封存草稿" in report
+    action("close").click()
+    print(f"{width}px V3: chronological second amendment, final/parked/restored history, downloadable text, legacy edit provenance and resumed edit draft passed.")
     page.keyboard.press("Tab")
     assert page.evaluate("document.activeElement.matches(':focus-visible')")
     assert not errors, errors

@@ -22,14 +22,23 @@ python3 -m http.server 8000
 
 [桌面实测](demo/screens/desktop.png) · [手机实测](demo/screens/phone.png)
 
+## 改判时可核对哪些事实
+
+在「核对改判」先看变更的队别、袋号和终态，再核对受影响回合的开投权、原始分、实得分、累计和终局。展开「对照全部八袋」可逐袋比对。选择「返回袋位」可继续修改，只有「确认改判并重算」会进入修订记录。随后打开对应回合，展开「改判凭据」即可重看当时的判定。即使更改首投队或补录更多回合，这些凭据仍保留该笔改判发生时的开投队和封存范围。
+
+在「比赛管理 → 改判流水与导出」按裁决次序查看整场，选择「导出文字判分簿」可供双方和裁判离线传阅。文字包含原始封存顺序、已知最早袋位、现判、每笔修订前后比分及其造成的暂停或恢复。若导入旧版备份，遇到只有修订次数的回合，会标明缺失的原判和次数，并从导入的八袋继续记录。
+
+[三次连续改判的比赛备份](demo/decisions.json) · [同场导出的文字判分簿](demo/decisions.txt) · [手机上的改判预览](demo/screens/v2-preview-390.png) · [重新计入第三回合的凭据](demo/screens/v3-reinstated-390.png)
+
 ## 凭据格式与命令行
 
-备份含双方 `names`、`game`、新回合草稿 `draft` 和可空的改判草稿 `edit`。`game.format` 为 `board-cancel/1`，`first` 是 A 或 B。每条 `rounds` 保存 A 和 B 各四个终态，顺序对应记录时的袋签编号。`hole` 值 3，`board` 值 1，`zero` 值 0。实际比赛判定由现场记分员确定。导入支持最大 4 MiB、最多 10,000 个回合。Node.js 18+ 可直接读取 JSON 并重算。运行命令均以本项目目录为起点。
+备份含双方 `names`、`game`、新回合草稿 `draft` 和可空的改判草稿 `edit`。`game.format` 为 `board-cancel/1`，`first` 是 A 或 B。每条 `rounds` 保存 A 和 B 各四个终态，顺序对应记录时的袋签编号。`hole` 值 3，`board` 值 1，`zero` 值 0。可选的 `game.audit` 按裁决顺序保存每笔修订的回合、当时的首投队和封存长度、改前改后八袋、赛况和受影响回合。读入备份时按逆序还原并逐笔核验。实际比赛判定由现场记分员确定。导入支持最大 4 MiB、最多 10,000 个回合。Node.js 18+ 可直接读取 JSON 并重算。运行命令均以本项目目录为起点。
 
 ```sh
 node -e 'const r=require("./scoring.js").replay(require("./demo/match.json").game);console.log(JSON.stringify(r,null,2))'
 node tests/v0.cjs
 node tests/score.cjs
+node tests/audit.cjs
 python3 fixtures/round_truth.py | diff fixtures/rounds.csv -
 node demo/make-example.cjs
 ```
