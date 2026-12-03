@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P06",
+  "slot": "P06",
+  "name": "烘焙对火 · Batch Flame",
+  "category": "C",
+  "owner": "/root/p06",
+  "claim_event_id": "20261202-e4635f3d/P06/1",
+  "transaction_id": "898c736f-9ed3-4367-ab9e-0e4da5bf20dd",
+  "attempt_id": "898c736f-9ed3-4367-ab9e-0e4da5bf20dd",
+  "claim_sequence": 1840,
+  "based_on_coordination_commit": "1b061050ba3d7d96f256e9dc2a85c20db7fa8bb0",
+  "purpose": "供咖啡烘焙师在两次成品表现不一致时，找出调火、温升与一爆时刻的可复核差异，修订下一锅的手工参考卡。",
+  "main_user_action": "导入两锅记录并查验豆温单位、采样间隙和一爆标记；以入豆或一爆锁定叠图，同时查看各自原始钟表时间；修正误记事件后保存版本，输出对照与下一锅参考卡。",
+  "core_mechanism": "把不规则采样的温度换成统一单位，按真实时间局部回归估计每分钟温升。选择事件只平移时间轴。对有界连续区间按秒比较温度与温升，分阶段统计偏差，回链到上一笔火力或风门记录。",
+  "inputs_outputs": "Artisan ALOG 或字段明确的日志 CSV、物理单位、参考锅及事件更正 → 逐秒差异 CSV、原始/对齐曲线、阶段表、可重开的人工修订与打印参考卡。",
+  "distinct_from_related_projects": [
+    "采样曲线有具体工艺事件和未采样区段。发酵比重记录簿计算比重换算，不关联入豆、一爆、下豆前后的控制事件。两个不同批次的例子只验证读取，不用于评价风味或建议火力量。"
+  ],
+  "project_path": "batch-flame--e4635f3d--p06",
+  "work_branch": "batch/20261202-e4635f3d",
+  "status": "superseded",
+  "last_material_progress_at": "2026-12-02T18:58:30.604431+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "Await remote readback, then verify V0",
+  "superseded_by": "20261202-e4635f3d/P06/2",
+  "superseded_reason": "Earlier accepted claim 1441, 20261202-cfd2505b6a/P08. Independent selection review recorded on delivery branch."
+}
