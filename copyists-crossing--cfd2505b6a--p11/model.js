@@ -17,6 +17,13 @@ function hypotheses() {
   }
   return all;
 }
+// Which physical exemplar the final copyist used for a particular leaf.
+function sourceForLeaf(h, leaf) {
+  return h.leaf === leaf ? h.donor : h.dp;
+}
+function filterByReceipt(models, leaf, source) {
+  return models.filter(h => sourceForLeaf(h, leaf) === source);
+}
 function predict(c,h) {
   const cText = c.rows[h.cp].split('');
   cText[c.hand] = c.rows.C[c.hand];
@@ -43,4 +50,4 @@ function solutions(c) { return hypotheses().filter(h => clashes(c,h).length === 
 function signature(h) {
   return '丙承'+W[h.cp]+'，丁承'+W[h.dp]+'，'+(h.leaf<0?'全卷直抄':LEAVES[h.leaf]+'借'+W[h.donor]);
 }
-if (typeof module !== 'undefined') module.exports = {readings,donors,hypotheses,predict,clashes,solutions,signature};
+if (typeof module !== 'undefined') module.exports = {readings,donors,hypotheses,sourceForLeaf,filterByReceipt,predict,clashes,solutions,signature};

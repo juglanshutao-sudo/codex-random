@@ -9,13 +9,21 @@
 <nav class="mobile-nav" aria-label="工作台导航"><a href="#collation">对读案台 ↓</a><a href="#proposal">写下假说 ↓</a></nav>
 <div class="desk"><section id="collation"><div class="section-line"><div class="over">COLLATION</div><span class="folio" id="evidence-count"></span></div><h2>五本对读</h2><p class="hint">点一个字词，查看它在这一册中的原句。赭色字词与祖本有异。</p>
 <table id="table"><caption class="sr">三叶六处异文，按祖本、甲乙丙丁四见证对齐</caption></table>
-<div class="reader" id="reader"></div><details class="transcript"><summary>展读整册原文</summary><div id="full-text"></div></details></section>
+<div class="reader" id="reader"></div><button id="back-to-sign" class="verdict-link" hidden>返回刚才的调签 ↘</button><details class="transcript"><summary>展读整册原文</summary><div id="full-text"></div></details></section>
 <section class="proposal" id="proposal"><div class="section-line"><div class="over">HYPOTHESIS</div><span class="pen">校勘笺</span></div><h2>你的谱系</h2>
 <p class="hint">甲、乙各自抄自祖本。请补上后两代。</p><div id="tree" aria-label="假说谱系预览"></div>
 <div class="parents"><label>丙的父本<select id="cp"><option value="">待定</option><option value="A">甲本</option><option value="B">乙本</option></select></label><label>丁的父本<select id="dp"><option value="">待定</option><option value="A">甲本</option><option value="B">乙本</option><option value="C">丙本</option></select></label></div>
 <label class="borrow-label" for="leaf">丁本借抄哪一叶？</label><div class="loan"><select id="leaf"><option value="-1">全卷直抄</option><option value="0">上叶　01–02</option><option value="1">中叶　03–04</option><option value="2">下叶　05–06</option></select><label id="source-label">取自 <select id="donor" aria-label="借抄来源"></select></label></div>
 <div class="hand" id="hand"></div><button id="submit" class="primary">提交案卷 <span>→</span></button><div aria-live="polite" id="pending"></div>
 <div id="verdict" tabindex="-1" aria-live="polite"></div></section></div>
+<section id="inquiry" hidden aria-labelledby="inquiry-title">
+<div class="section-line"><div class="over">SUPPLEMENT · 附勘</div><span class="folio">灰库 / 调签单</span></div>
+<h2 id="inquiry-title" tabindex="-1">只准调一张签</h2>
+<p class="inquiry-intro">丁本三叶各有一张交接签，抄工当日按叶登记直接底本。签都已佚。若能找回一张，你要哪一叶，才能把两份相容的案卷分开？</p>
+<div class="comparison"><div><span class="over">归档的假说</span><p id="your-model"></p></div><div><label class="over" for="rival">与哪一案比较</label><select id="rival"></select></div></div>
+<p id="difference"></p>
+<div class="leaf-test"><strong>申请调签</strong><div id="probe-leaves"></div></div>
+<div id="probe-result" aria-live="polite"></div></section>
 <footer><span>柳津抄本馆　·　四卷值夜录</span><span id="progress"></span></footer></main>
 <dialog id="rules"><div class="section-line"><div class="over">READER’S GUIDE</div><button id="close" class="plain">关闭 ×</button></div><h2>如何校勘</h2><ol>
 <li><b>先看年代。</b>祖本最早，甲、乙分别在两署独立誊录；随后是丙，最后是丁。丙跟随甲或乙，丁跟随甲、乙或丙。</li>

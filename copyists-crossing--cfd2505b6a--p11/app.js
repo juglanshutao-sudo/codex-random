@@ -28,7 +28,7 @@ function showProgress() {
   $('case').value=activeCase;
 }
 function openCase(i) {
-  activeCase=i;current=CASES[i];draft={cp:'',dp:'',leaf:-1,donor:''};
+  $('back-to-sign').hidden=true;$('inquiry').hidden=true;activeCase=i;current=CASES[i];draft={cp:'',dp:'',leaf:-1,donor:''};
   pins=new Set();locus=0;witness='C';
   $('title').textContent=current.title;
   $('story').textContent=current.story;
@@ -92,7 +92,7 @@ function refreshForm(){
   diagram();
 }
 for(const id of ['cp','dp','leaf','donor']) $(id).onchange=e=>{
-  draft[id]=id==='leaf'?Number(e.target.value):e.target.value;
+  $('back-to-sign').hidden=true;$('inquiry').hidden=true;draft[id]=id==='leaf'?Number(e.target.value):e.target.value;
   $('pending').textContent='';$('verdict').innerHTML='';refreshForm();
 };
 function submit(){
@@ -112,9 +112,10 @@ function submit(){
     const valid=solutions(current), other=valid.map(signature).filter(s=>s!==signature(draft));
     const remaining=CASES.findIndex(c=>!solved.has(c.id));
     $('verdict').innerHTML='<h3>准予归档 · '+(other.length?'四解并存':'谱系相合')+'</h3><b>'+signature(draft)+'</b><p>'+current.ending+'</p>'+
-      (other.length?'<details><summary>另有 '+other.length+' 份同样相容的假说</summary><ul>'+other.map(s=>'<li>'+s+'</li>').join('')+'</ul></details>':'<p>六处异文与题记共同排除了其余 29 个候选。</p>')+
+      (other.length?'<details><summary>另有 '+other.length+' 份同样相容的假说</summary><ul>'+other.map(s=>'<li>'+s+'</li>').join('')+'</ul></details><button id="investigate" class="verdict-link">附勘：用哪张签分辨两案？ ↗</button>':'<p>六处异文与题记共同排除了其余 29 个候选。</p>')+
       (remaining<0?'<p><b>四卷归架</b>　天色已白。最后一卷的几种来路并排留在目录里，柳津抄本馆开门了。</p>':'')+
       '<button class="verdict-link" id="retry">重审此卷 ↺</button>'+(remaining>=0?'<button class="verdict-link" id="next">翻到未结案卷 →</button>':'');
+    if($('investigate')) $('investigate').onclick=()=>openInquiry(valid,draft);
     $('retry').onclick=()=>{openCase(activeCase);window.scrollTo(0,0);};
     if($('next'))$('next').onclick=()=>{openCase(remaining);window.scrollTo(0,0);};
   }
@@ -123,3 +124,56 @@ function submit(){
 $('submit').onclick=submit;$('case').onchange=e=>{openCase(Number(e.target.value));window.scrollTo(0,0);};
 $('rules-button').onclick=()=>$('rules').showModal();$('close').onclick=()=>$('rules').close();
 openCase(0);
+
+function openInquiry(valid, filed) {
+  const rivals = valid.filter(h => signature(h) !== signature(filed));
+  $('back-to-sign').onclick=()=>{const selected=$('probe-leaves').querySelector('[aria-pressed=true]');(selected||$('inquiry-title')).focus();};
+  $('inquiry').hidden=false;
+  $('your-model').textContent=signature(filed);
+  $('rival').innerHTML=rivals.map((h,i)=>'<option value="'+i+'">'+signature(h)+'</option>').join('');
+
+  function comparePair() {
+    const alternative=rivals[Number($('rival').value)];
+    const differences=[];
+    if(filed.dp!==alternative.dp) differences.push('丁本的主抄底本');
+    if(filed.leaf!==alternative.leaf) differences.push('借叶位置');
+    if(filed.donor!==alternative.donor) differences.push('借抄来源');
+    $('difference').textContent='两案都符合六处现存文字。分歧在'+differences.join('、')+'。';
+    $('probe-result').replaceChildren();
+    $('probe-leaves').innerHTML=LEAVES.map((leaf,i)=>'<button type="button" aria-pressed="false" data-leaf="'+i+'">'+leaf+' <small>'+numbers(i*2)+'–'+numbers(i*2+1)+'</small></button>').join('');
+    const buttons=[...$('probe-leaves').querySelectorAll('button')];
+    buttons.forEach((button,leaf)=>button.onclick=()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      const sources=[sourceForLeaf(filed,leaf),sourceForLeaf(alternative,leaf)];
+      const distinct=sources[0]!==sources[1];
+      const words=readings(current,'D').slice(leaf*2,leaf*2+2).join(' / ');
+      $('probe-result').innerHTML='<h3>'+LEAVES[leaf]+'签 · '+(distinct?'可以分辨这两案':'两案预测相同')+'</h3><p>丁本实见「'+words+'」。点来源中的字词回看相同的原句。</p><div id="predictions"></div><label for="receipt">假如新签记载来源为</label> <select id="receipt"><option value="">请选择</option>'+['A','B','C'].map(w=>'<option value="'+w+'">'+W[w]+'本</option>').join('')+'</select><p id="filtered" aria-live="polite"></p>';
+      const predictions=$('predictions');
+      for(const [i,w] of sources.entries()) {
+        const group=document.createElement('div');
+        const title=document.createElement('b');
+        title.textContent=(i===0?'归档案':'对照案')+'推定 '+W[w]+'本';
+        group.append(title);
+        for(const site of [leaf*2,leaf*2+1]){
+          const link=document.createElement('button');
+          link.className='verdict-link';
+          link.textContent=numbers(site)+' '+readings(current,w)[site]+' ↗';
+          link.setAttribute('aria-label','回读'+W[w]+'本'+numbers(site)+' '+readings(current,w)[site]);
+          link.onclick=()=>{focusEvidence(w,site,true);$('back-to-sign').hidden=false;};
+          group.append(link);
+        }
+        predictions.append(group);
+      }
+      $('receipt').onchange=()=>{
+        const w=$('receipt').value;
+        const survivors=filterByReceipt(valid,leaf,w);
+        $('filtered').textContent=w?'若'+LEAVES[leaf]+'签作「'+W[w]+'本」，四案中仍成立 '+survivors.length+' 案。'+
+          (survivors.length?survivors.map(signature).join('；')+'。':'这会推翻全部四案，须重查交接记录与案规。'):'';
+      };
+    });
+  }
+  $('rival').onchange=comparePair;
+  comparePair();
+  $('inquiry-title').focus();
+  $('inquiry').scrollIntoView({block:'start'});
+}

@@ -15,3 +15,12 @@
 ## V2 · 两个书桌同时归档
 
 独立评审在两个浏览器标签分别结案后，只找回一卷。每个案卷现使用自己的存档键，旧版已结案数组仍可读取。另一标签收到变动后更新卷单，保留读者正在查看的页。独立复现脚本得到 2/4；tools/progress-upgrade.py 实测旧数据中的重复项、未知项与新案同时存在，另一页结案时仍停在《两灯同字》。完整四卷、全部替代假说和两种窄屏操作重新通过。原始记录见 evidence/v2-two-tabs.json 和 evidence/v2-upgrade.json。该阶段由主智能体作为开发协作者修正。
+
+## V3 · 找哪一张签，才能区分两份案卷
+
+从 Open Stemmata 对借抄边的表示和 Stemmaweb 逐位核对假说的做法出发，第四卷增加结案后可玩的附勘。先从三个对照案中选一份，再提议找回上、中、下叶之一的已佚交接签。玩家能核对两案各预期的直接底本，沿对应的字词回读该见证的原句，再假设签上写着某一来源，查看全体四案怎样缩小或全部被推翻。入口只在归档后出现。实际正文与尚未取得的交接签分别标明。
+
+- 从项目根执行 `python -B tools/check_models.py` 仍得 1、1、1、4 解。执行 `python -B tools/check_receipts.py`，独立重建逐叶交接记录；四模型的六种配对各有可辨叶，下叶对六种配对一概无辨识力。以中叶调查甲、乙、丙签，分别剩 1、2、1 案。见 `evidence/v3-receipts.json`。
+- `python -B tools/playthrough.py --output /tmp/p11-v3-recheck` 在 1340、390、320 像素的 Chromium 中操作四卷直至全馆终局。实测先选一个无辨识力的叶，再选中叶，点乙本 03 回读并返回；跨不同来源核对 2、1、0 个剩余案，切换对照案清空旧推演，重审收起附勘。见 `evidence/v3-play.json`。
+- 实际打开桌面附勘案台与 390 像素手机视口截图，核对控件、双列出处、字词回读和末尾分组判词。截图保存在 `evidence/v3-desktop-inquiry.webp` 和 `evidence/v3-mobile-inquiry.webp`。回归旧存档与双标签的命令为 `python -B tools/progress-upgrade.py` 和 `python -B reviews/works-progress-v1.py .`。
+- 调签以另存借阅记录可信为明示假设，考察哪一项新观察能够区分已有解释；馆中没有保存这些签，也没有设定一个应被唯一接受的隐藏真相。真人读者研究仍待后续进行。

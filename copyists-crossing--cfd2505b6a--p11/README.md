@@ -27,15 +27,24 @@ python -m http.server 8011 --bind 127.0.0.1
 | 两灯同字 | 甲乙同时写出“午”字，哪一处才能辨别来源？ |
 | 灰里的空白 | 无辨识力的共享读法，使哪些父本、借叶方向仍然说得通？ |
 
+## 附勘 · 只准调一张签
+
+《灰里的空白》结案后，打开判词中的「附勘」，选另一份仍能解释六处异文的谱系。丁本抄工逐叶登记过直接底本，三张交接签均已佚。先选你想找回的一叶，再看两案各预测签上会写什么。点预测中的词可回读候选来源的对应原句；点「返回刚才的调签」继续比较。
+
+试给签填一个假设的来源，四份案卷会按预测重新分组。有的叶对两案全无辨识力，有的假设会同时推翻四案。调签是假设性调查，不更改已经按现存原文归档的结果。这个环节从 Stemmaweb 逐处检查谱系相容性的工作方式延伸一步，让玩家也能提出一个尚未得到、且有机会区分谱系的观察。[Stemmaweb 工具说明](https://stemmaweb.net/stemmaweb/about)
+
+[桌面附勘实操](evidence/v3-desktop-inquiry.webp) · [手机附勘实操](evidence/v3-mobile-inquiry.webp)
+
 ## 复核
 
 ```sh
 python tools/v0.py
 python tools/check_models.py
+python tools/check_receipts.py
 python tools/playthrough.py --output /tmp/p11-play
 ```
 
-第一条只需 Python 标准库。第二条同时需要 Node，逐案核对独立 Python 前向生成器与浏览器判词。第三条使用 Python Playwright、系统 Chromium（本机路径为 `/usr/bin/chromium`）和本机回环 HTTP 服务，实际操作两种屏宽和键盘，保留截图。只重新绘制插图时需 Pillow，运行 `python tools/engrave.py`。核对用的原始输出见 [V0 枚举](evidence/v0-first.json)、[V1 全模型核验](evidence/v1-models.json)、[V1 浏览器操作](evidence/v1-play.json)。
+第一条只需 Python 标准库。第二条同时需要 Node，逐案核对独立 Python 前向生成器与浏览器判词。第三条用 Python 另造交接签逐叶序列，核对全部六对谱系和三个可能来源的筛选计数。第四条使用 Python Playwright、系统 Chromium（本机路径为 `/usr/bin/chromium`）和本机回环 HTTP 服务，实际操作两种屏宽和键盘，保留截图。只重新绘制插图时需 Pillow，运行 `python tools/engrave.py`。核对用的原始输出见 [V0 枚举](evidence/v0-first.json)、[V1 全模型核验](evidence/v1-models.json)、[V1 浏览器操作](evidence/v1-play.json)、[V3 调签枚举](evidence/v3-receipts.json) 与 [V3 桌面及触屏通关](evidence/v3-play.json)。
 
 ## 设计取舍
 

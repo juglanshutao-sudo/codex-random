@@ -3,7 +3,7 @@
   "project_id": "20261202-cfd2505b6a-P11",
   "title": "错字家谱",
   "category": "B",
-  "core_mechanism": "玩家对齐五份夜班手稿的六处读法，针对两代父本和跨支整叶建立可反证、可并列的传抄假说。",
+  "core_mechanism": "逐位对勘五份手稿，反证父本与跨支借叶；比较等价谱系对逐叶交接签的不同预测。",
   "keywords": [
     "手稿家谱",
     "共同讹误",
@@ -12,8 +12,8 @@
     "校勘",
     "有向图"
   ],
-  "status": "按独立意见修订，待深化与复验",
-  "version": "V2",
+  "status": "review_ready",
+  "version": "V3",
   "run": "python -m http.server 8011 --bind 127.0.0.1",
   "demo": "index.html",
   "license": "MIT"

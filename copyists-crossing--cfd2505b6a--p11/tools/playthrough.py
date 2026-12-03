@@ -24,6 +24,32 @@ def choose(p,cp,dp,leaf,donor=''):
     p.locator('#leaf').select_option(str(leaf))
     if leaf>=0:p.locator('#donor').select_option(donor)
     p.locator('#submit').click()
+def inquire(page, device):
+    page.locator('#investigate').click()
+    assert page.locator('#probe-result').inner_text()==''
+    # Filed A + borrow B lower vs B + borrow A upper: upper agrees, middle splits.
+    page.locator('[data-leaf="0"]').click()
+    assert '两案预测相同' in page.locator('#probe-result').inner_text()
+    page.locator('[data-leaf="1"]').click()
+    assert '可以分辨这两案' in page.locator('#probe-result').inner_text()
+    page.locator('#receipt').select_option('B')
+    assert '仍成立 2 案' in page.locator('#filtered').inner_text()
+    page.get_by_role('button',name='回读乙本03 渡簿').click()
+    assert page.locator('.word[data-w="B"][data-i="2"]').get_attribute('aria-pressed')=='true'
+    page.locator('#back-to-sign').click()
+    assert page.locator('[data-leaf="1"]').evaluate('(x)=>x===document.activeElement')
+    page.locator('#receipt').select_option('C')
+    assert '仍成立 1 案' in page.locator('#filtered').inner_text()
+    page.locator('#receipt').select_option('B')
+    page.locator('#inquiry').evaluate('(e)=>e.scrollIntoView({block:"start"})')
+    if device:
+        surface=page.locator('#inquiry') if device=='desktop' else page
+        surface.screenshot(path=args.output/('v3-'+device+'-inquiry.webp'),type='webp',quality=91)
+    page.locator('#rival').select_option('2')
+    assert page.locator('#probe-result').inner_text()==''
+    page.locator('[data-leaf="2"]').click()
+    page.locator('#receipt').select_option('C')
+    assert '推翻全部四案' in page.locator('#filtered').inner_text()
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage'])
     p=b.new_page(viewport={'width':1340,'height':960},device_scale_factor=1)
@@ -55,7 +81,10 @@ with sync_playwright() as pw:
         assert '四解并存' in p.locator('#verdict').inner_text()
         p.locator('#verdict summary').click();assert p.locator('#verdict li').count()==3
         assert '四卷归架' in p.locator('#verdict').inner_text()
+        if dp=='A':
+            inquire(p,'desktop')
         p.locator('#retry').click()
+        assert p.locator('#inquiry').is_hidden()
     p.reload();assert '4 / 4' in p.locator('#progress').inner_text()
     log.append('第四卷四种相容方案逐一交卷，三条替代假说、全馆终局及刷新保留 4/4 均通过。')
     for width in [390,320]:
@@ -70,8 +99,17 @@ with sync_playwright() as pw:
         if width==390:
             mobile.locator('#proposal').scroll_into_view_if_needed()
             mobile.screenshot(path=args.output/'mobile-verdict.webp',type='webp',quality=88)
+        mobile.locator('#case').select_option('0');choose(mobile,'A','C',1,'B')
+        mobile.locator('#next').click();choose(mobile,'B','C',-1)
+        mobile.locator('#next').click()
+        assert mobile.locator('#investigate').count()==0
+        choose(mobile,'A','A',2,'B')
+        assert '四卷归架' in mobile.locator('#verdict').inner_text()
+        inquire(mobile,'mobile' if width==390 else None)
+        assert mobile.evaluate('document.documentElement.scrollWidth<=innerWidth')
         mobile.close()
     assert not errors,errors
     log.append('390 和 320 像素宽触屏点读、圈记、跳转、交卷成功，页面无横向溢出。')
+    log.append('桌面、390 和 320 像素均已四卷归架；同预测、不同预测、来源回读与返回、改对照案清空、2/1/0 案反事实分组均通过。')
     b.close()
 print(json.dumps({'actions':log,'browser_errors':errors},ensure_ascii=False,indent=2))
