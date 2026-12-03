@@ -14,6 +14,20 @@ python -B stitches.py examples/lights.tmx --rules examples/fr-rules.json -o ligh
 
 每个 TU 从 `tu.srclang` 或 `header.srclang` 取得源语，`--source` 优先。若头部声明 `*all*`，需明确指定源语。目标语默认取各 TU 实有的其余语种，重复传入 `--target fr --target de` 可指名检查并发现缺段。依据 `tuv` 上的 `xml:lang` 忽略大小写匹配，保留地区代码。缺少或重复的语言变体会保留诊断行。退出码 0 表示报告成功生成，包括发现问题的情况，2 表示输入、规则或输出失败。输出到文件时，全部读完后才替换目标。读取 stdout 的程序应同时检查退出码，解析在文件尾失败时可能已产生前面的行。
 
+## 定位提示文本被移到正文的错误
+
+运行下列命令可用编辑器核对原始 TMX。第一条仅看法语，第二条导出所有目标语，第三条在干净目录复算已保存的对照、位置和异常输出。
+
+```sh
+python -B stitches.py examples/tooltip.tmx --target fr --locations
+python -B stitches.py examples/tooltip.tmx --locations --format csv -o tooltip.csv
+python -B experiments/review.py
+```
+
+例中英文 `tooltip` 的 x=2 在 x=1 的提示文本子流内，法语将它放入了正文。报告给出 `subflow-change`。打开 [原件](examples/tooltip.tmx)，源侧代码从第 6 行第 52 列开始，目标侧从第 7 行第 52 列开始，对应原始字节偏移 282 和 376。同一 TU 的德语仅把整个提示挪到句首，结果通过。另一个 TU 将 x=9 从标签文字移入图标的子流，也会列入差异。父代码缺少 x 或有多个无法区分的同级 sub 时，按 `subflow-unresolved` 交给人工核对。[逐行前后对照](evidence/review/replay.json) · [带位置的 JSONL](evidence/review/v3-locations.jsonl) · [带位置的 CSV](evidence/review/v3-locations.csv)
+
+启用 `--locations` 后，每行的 `unit_location`、`source_location`、`target_location` 对应 TU、原语 seg 和目标语 seg 的开始处；缺失语段的位置为空。代码清单和有路径的发现同时携带起点。行和列从 1 起算，列按 Unicode 码点计数，字节从 0 起算，包含文件头的 BOM。含标记的内部实体引用会额外标为 `entity_reference: true`，位置指向原件的实体引用。换行、编码或正文修改后应重新生成。编辑后可用相同命令复查。
+
 ## 如何据此回查
 
 `unit` 是从 1 起算的 TU 序号，和可选的 `tuid` 一起定位原件。每个 TU 与目标语组合占一行。JSONL 原生保存列表，CSV 将列表放在 JSON 格式的单元格中。字段 `source_xml`、`target_xml` 保存了解析后重新序列化的 seg。两侧的 `*_codes` 给出原始属性、相对 seg 的路径，以及可唯一配对时的 `mate` 路径。
@@ -31,6 +45,7 @@ python -B stitches.py examples/lights.tmx --rules examples/fr-rules.json -o ligh
 ## 检查原理与边界
 
 - 按 TU 流式读取和释放 XML。每段按 i 验证 bpt/ept 的数量、先后关系和作用域。sub 与 hi 内的配对独立回查，整个 seg 的 bpt 号应唯一。合法交叉范围可按 i 正常闭合。
+- 对唯一锚点的代码逐层比较 sub 的嵌套深度、所属代码和外部 x；在 ept 内嵌的 sub 由已闭合的 bpt 提供所属 x。兄弟代码及带标记的整个子流可随译序移动。纯文本子流缺少可追踪的内联代码时，正文语义与文本迁移仍需在编辑器中核对。
 - 对已配对的 bpt 以及 ph、it、hi，比较标签、it 方向和 x 的多重集。重编 i、调整词序都允许。两侧代码均有明确 type 且相同身份计数一致时，另核对 type。十进制标识比较时忽略前导零，原始属性保留在报告中。
 - 单个残缺的 bpt 优先报告其实际段内问题。同类无 x 代码可以解释对侧的已知锚点差异时，标记为待核。多个键共享同类无锚候选时，报告逐键列出可能性，未计算所有键共同可达的最小改动数。重复 x 本身列为待核，实际增减的数量独立报告。
 - 输出适用于标记配对与数量交付检查。相同 x 不能证明原生代码内容或排版语义相同。未知内联元素列入待核。使用其他 TMX 版本、全 DTD 校验或自动写回原文时须另用相应工具。
@@ -52,6 +67,8 @@ python -B stitches.py examples/lights.tmx --rules examples/fr-rules.json -o ligh
 python -B experiments/upstream.py export
 python -B experiments/upstream.py import
 ```
+
+25 项当前测试的逐项结果见 [V3 测试](evidence/review/v3-tests.txt)。[V1 原始反例输出](evidence/review/v1-before.jsonl) 和 [V2 结构对照](evidence/review/v2-after.jsonl) 可独立核对。原独立评审的报告及 V1 原始演示保留作为历史基线。
 
 ## 依据与参照
 

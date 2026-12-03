@@ -1,6 +1,7 @@
 """Sweep half-open endpoints; all public dates are inclusive."""
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import cached_property
 from itertools import groupby
 
 from ghcn_gap import span
@@ -12,6 +13,14 @@ class Atom:
     b: int
     covered: tuple
     missing: tuple  # (station, gap_id) pairs
+
+    @cached_property
+    def missing_stations(self):
+        return frozenset(station for station, _ in self.missing)
+
+    @cached_property
+    def covered_stations(self):
+        return frozenset(self.covered)
 
 
 def atoms_for(window, coverage, gaps):
@@ -34,16 +43,59 @@ def atoms_for(window, coverage, gaps):
         yield Atom(a,stop-1,tuple(sorted(active["covered"])),tuple(sorted(active["missing"].items())))
 
 
-def bound_reason(neighbor, station_count, quorum):
+def bound_reason(neighbor, station_count, quorum, removed=None):
     if neighbor is None:
         return "window_edge"
     possible = len(neighbor.missing) + station_count - len(neighbor.covered)
+    if removed is not None and (removed in neighbor.missing_stations or removed not in neighbor.covered_stations):
+        possible -= 1
     if possible >= quorum:
         return "unknown_coverage"
     return "observed_break"
 
 
-def overlap(element, window, coverage, gaps, quorum, min_days):
+def removal_result(atoms, first, last, station, station_count, quorum, min_days):
+    """Remove one roster member while holding the window and both thresholds fixed."""
+    def still_meets(index):
+        atom = atoms[index]
+        return len(atom.missing) - (station in atom.missing_stations) >= quorum
+
+    fragments = []
+    for meets, indices in groupby(range(first, last + 1), key=still_meets):
+        if not meets:
+            continue
+        qualifying = list(indices)
+        begin, end = qualifying[0], qualifying[-1]
+        interval = span(atoms[begin].a, atoms[end].b)
+        left = bound_reason(atoms[begin - 1] if begin else None, station_count, quorum, station)
+        right = bound_reason(atoms[end + 1] if end + 1 < len(atoms) else None, station_count, quorum, station)
+        fragments.append({
+            **interval,
+            "reportable": interval["days"] >= min_days,
+            "left_boundary": left,
+            "right_boundary": right,
+            "duration_kind": "exact" if left == right == "observed_break" else "lower_bound",
+        })
+    reported = [fragment for fragment in fragments if fragment["reportable"]]
+    retained_days = sum(fragment["days"] for fragment in reported)
+    if not reported:
+        outcome = "disappeared"
+    elif len(reported) > 1:
+        outcome = "split"
+    elif retained_days == atoms[last].b - atoms[first].a + 1:
+        outcome = "unchanged"
+    else:
+        outcome = "shortened"
+    return {
+        "removed": station,
+        "outcome": outcome,
+        "quorum_days": sum(fragment["days"] for fragment in fragments),
+        "reported_days": retained_days,
+        "fragments": fragments,
+    }
+
+
+def overlap(element, window, coverage, gaps, quorum, min_days, *, sensitivity=None):
     atoms = list(atoms_for(window, coverage, gaps))
     events, shortages = [], []
     for covered, grouped in groupby(atoms, key=lambda atom: atom.covered):
@@ -70,4 +122,13 @@ def overlap(element, window, coverage, gaps, quorum, min_days):
         events.append({"element":element, **span(start.a,end.b),
                        "duration_kind":"lower_bound" if left != "observed_break" or right != "observed_break" else "exact",
                        "left_boundary":left, "right_boundary":right, "segments":segments})
+        if sensitivity is not None:
+            sensitivity.append({
+                "element": element, **span(start.a, end.b),
+                "min_stations": quorum, "min_days": min_days,
+                "station_removals": [
+                    removal_result(atoms, first, last, station, len(coverage), quorum, min_days)
+                    for station in sorted(coverage)
+                ],
+            })
     return events,shortages

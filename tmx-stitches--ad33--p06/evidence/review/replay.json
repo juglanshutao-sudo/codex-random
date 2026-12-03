@@ -1,0 +1,52 @@
+{
+  "input_sha256": "61a520cf565ffb536f33c806eb0b5bf3482b0f55d9333a62868736acf4b47f6a",
+  "rows": [
+    {
+      "tuid": "tooltip",
+      "target": "fr",
+      "before": "pass",
+      "after": "difference",
+      "findings": [
+        "subflow-change"
+      ]
+    },
+    {
+      "tuid": "tooltip",
+      "target": "de",
+      "before": "pass",
+      "after": "pass",
+      "findings": []
+    },
+    {
+      "tuid": "label",
+      "target": "fr",
+      "before": "pass",
+      "after": "pass",
+      "findings": []
+    },
+    {
+      "tuid": "label",
+      "target": "de",
+      "before": "pass",
+      "after": "difference",
+      "findings": [
+        "subflow-change"
+      ]
+    },
+    {
+      "tuid": "unclear",
+      "target": "fr",
+      "before": "review",
+      "after": "review",
+      "findings": [
+        "unanchored",
+        "unanchored",
+        "subflow-unresolved"
+      ]
+    }
+  ],
+  "located_code_occurrences": 24,
+  "identical_exports": 3,
+  "truncated_exit": 2,
+  "prior_output_preserved": true
+}

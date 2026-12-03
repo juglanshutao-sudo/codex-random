@@ -55,6 +55,7 @@ def produce(args, target):
     if not stations:
         raise ValueError("无可识别站点，可通过 --station 指定预期站号")
     summaries, unknowns, all_gaps, details, all_events, insufficient = [],[],[],[],[],[]
+    sensitivity = [] if args.leave_one_out else None
     for element in elements:
         gaps, coverage = [],{}
         for station in stations:
@@ -68,7 +69,7 @@ def produce(args, target):
             summaries.append(summary)
             gaps.extend(rows)
             details.extend({**p["detail"],**span(p["a"],p["b"])} for p in pieces)
-        events,shortages = overlap(element,window,coverage,gaps,args.min_stations,args.min_days)
+        events,shortages = overlap(element,window,coverage,gaps,args.min_stations,args.min_days, sensitivity=sensitivity)
         all_events.extend(events)
         insufficient.extend(shortages)
         all_gaps.extend(gap_result(g) for g in gaps)
@@ -84,6 +85,9 @@ def produce(args, target):
                 "coverage_source":coverage_source, "data_sources":sources, "station_gap_count":len(all_gaps),
                 "event_count":len(all_events), "unknown_station_intervals":len(unknowns),
                 "insufficient_intervals":len(insufficient)}
+    if sensitivity is not None:
+        json_lines(target / "station_sensitivity.jsonl", sensitivity)
+        manifest["station_sensitivity"] = "station_sensitivity.jsonl"
     (target/"analysis.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return manifest
 
@@ -101,6 +105,7 @@ def parser():
     command.add_argument("--quality",choices=["reject","keep"], default="reject",help="非空 QFLAG 判为缺口 (reject) 或接受 (keep)")
     command.add_argument("--min-stations",type=int,default=2,help="事件所需同时缺测站数，默认 2")
     command.add_argument("--min-days",type=int,default=1,help="连续达到阈值的最短天数，默认 1")
+    command.add_argument("--leave-one-out", action="store_true", help="每个共同事件逐一剔除组内测站，复算区间及边界")
     command.add_argument("--out",type=Path,required=True,help="新建报告目录")
     return command
 

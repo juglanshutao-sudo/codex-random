@@ -1,14 +1,16 @@
 """Audit TMX 1.4 inline codes, one translation unit at a time."""
 import argparse
+import codecs
 import csv
 import json
 import os
 import sys
 import tempfile
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from contextlib import contextmanager
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from xml.parsers import expat
 
 LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 ANCHORS = {"bpt", "ph", "it", "hi"}
@@ -28,17 +30,18 @@ def number(value):
     return None
 
 
-def walk(node, path="seg", scope="seg"):
+def walk(node, path="seg", scope="seg", flow=()):
     occurrences = Counter()
     for child in node:
         tag = child.tag
         occurrences[tag] += 1
         address = f"{path}/{tag}[{occurrences[tag]}]"
-        yield child, address, scope
-        yield from walk(child, address, address if tag in {"hi", "sub"} else scope)
+        child_flow = (*flow, address) if tag == "sub" else flow
+        yield child, address, scope, child_flow
+        yield from walk(child, address, address if tag in {"hi", "sub"} else scope, child_flow)
 
 
-def inspect_segment(seg, side):
+def inspect_segment(seg, side, positions=None):
     codes = []
     issues = []
     pairs = defaultdict(lambda: {"bpt": [], "ept": []})
@@ -51,11 +54,18 @@ def inspect_segment(seg, side):
     def local(code, level, message, paths, **details):
         issues.append(issue(code, level, message, side=side, paths=paths, **details))
 
-    for node, path, scope in walk(seg):
+    flow_paths = {}
+    sibling_counts = Counter()
+    for node, path, scope, flow in walk(seg):
         tag = node.tag
         if tag == "sub":
+            sibling_counts[path.rsplit("/", 1)[0]] += 1
             continue
+        if flow:
+            flow_paths[path] = flow
         record = dict(tag=tag, path=path)
+        if positions is not None:
+            record["location"] = positions[node]
         record.update({key: node.get(key) for key in ("i", "x", "pos", "type") if key in node.attrib})
         codes.append(record)
         if tag not in ANCHORS | {"ept"}:
@@ -116,7 +126,26 @@ def inspect_segment(seg, side):
     for x, paths in seen.items():
         if len(paths) > 1:
             local("reused-x", "review", "同一 x 出现多次，请确认它是否仍能唯一定位。", paths, x=x)
+    by_path = {rec["path"]: rec for rec in codes}
+    contexts = {}
+    for path, ancestors in flow_paths.items():
+        chain = []
+        for sub_path in ancestors:
+            owner_path = sub_path.rsplit("/", 1)[0]
+            owner = by_path.get(owner_path, {})
+            owner_tag = owner.get("tag")
+            identity = by_path.get(owner.get("mate"), {}) if owner_tag == "ept" else owner
+            x = number(identity.get("x"))
+            identifiable = (x is not None and len(seen[x]) == 1 and
+                            (identity.get("tag") != "bpt" or identity.get("path") in complete))
+            chain.append(dict(sub_path=sub_path, owner_tag=owner_tag, owner_x=x,
+                              owner_pos=owner.get("pos"), unique_owner=identifiable,
+                              sibling_subs=sibling_counts[owner_path]))
+        contexts[path] = chain
+        by_path[path]["subflow"] = chain
     return dict(xml=ET.tostring(seg, encoding="unicode").strip(), codes=codes, issues=issues,
+                location=positions[seg] if positions is not None else None,
+                contexts=contexts, unique_x={x for x, paths in seen.items() if len(paths) == 1},
                 anchors=anchored, types=types, unknown=uncertain, broken=broken)
 
 
@@ -152,6 +181,39 @@ def explicit_types(side, key):
     return None
 
 
+def flow_finding(left, right, key):
+    """Compare semantic owners, never sibling XML ordinals across languages."""
+    tag, pos, x = key
+    if x not in left["unique_x"] or x not in right["unique_x"]:
+        return None
+    a, = left["anchors"][key]
+    b, = right["anchors"][key]
+    source = left["contexts"].get(a, [])
+    target = right["contexts"].get(b, [])
+    if not source and not target:
+        return None
+    changed = len(source) != len(target)
+    ambiguous = False
+    for first, second in zip(source, target):
+        if (first["owner_tag"], first["owner_pos"]) != (second["owner_tag"], second["owner_pos"]):
+            changed = True
+        if first["unique_owner"] and second["unique_owner"]:
+            if first["owner_x"] != second["owner_x"]:
+                changed = True
+        else:
+            ambiguous = True
+        if first["sibling_subs"] > 1 or second["sibling_subs"] > 1:
+            ambiguous = True
+    details = dict(tag=tag, x=x, source_paths=[a], target_paths=[b], source_flow=source, target_flow=target)
+    if pos:
+        details["pos"] = pos
+    if changed:
+        return issue("subflow-change", "difference", "对照两侧 sub 层级和所属代码，确认占位符应显示在正文还是嵌入文本。", **details)
+    if ambiguous:
+        return issue("subflow-unresolved", "review", "所属代码缺少唯一锚点或含多个 sub，请核对对应的嵌入文本。", **details)
+    return None
+
+
 def compare(left, right, target, rules):
     results = []
     counts = [Counter({k: len(paths) for k, paths in side["anchors"].items()})
@@ -160,6 +222,9 @@ def compare(left, right, target, rules):
         diff = counts[1][key] - counts[0][key]
         tag, pos, x = key
         if not diff:
+            movement = flow_finding(left, right, key)
+            if movement:
+                results.append(movement)
             left_types = explicit_types(left, key)
             right_types = explicit_types(right, key)
             if left_types is not None and right_types is not None and left_types != right_types:
@@ -193,7 +258,7 @@ def compare(left, right, target, rules):
     return results
 
 
-def variant(variants, language, side):
+def variant(variants, language, side, positions):
     matching = variants.get(language.casefold(), [])
     if len(matching) != 1:
         return None, [issue("missing-tuv" if not matching else "duplicate-tuv", "defect",
@@ -201,11 +266,30 @@ def variant(variants, language, side):
     segs = matching[0].findall("seg")
     if len(segs) != 1:
         return None, [issue("seg-count", "defect", "为该语种确认唯一的 seg。", side=side, count=len(segs))]
-    report = inspect_segment(segs[0], side)
+    report = inspect_segment(segs[0], side, positions)
     return report, report["issues"]
 
 
-def rows(tu, index, source, targets, rules):
+def annotate_locations(findings, left, right):
+    indices = {name: {r["path"]: r["location"] for r in segment["codes"]} if segment else {}
+               for name, segment in (("source", left), ("target", right))}
+    located = []
+    for finding in findings:
+        result = dict(finding)
+        for name in ("source", "target"):
+            paths = list(finding.get(name + "_paths", []))
+            if finding.get("side") == name:
+                paths.extend(finding.get("paths", []))
+            if paths:
+                result[name + "_locations"] = [indices[name][p] for p in paths]
+        if "candidate_paths" in finding:
+            name = "target" if finding["code"] == "possible-missing" else "source"
+            result["candidate_locations"] = [indices[name][p] for p in finding["candidate_paths"]]
+        located.append(result)
+    return located
+
+
+def rows(tu, index, source, targets, rules, positions):
     variants = defaultdict(list)
     labels = {}
     blank = 0
@@ -218,12 +302,12 @@ def rows(tu, index, source, targets, rules):
             labels.setdefault(language.casefold(), language)
     src = labels.get(source.casefold(), source)
     choices = targets or [label for key, label in labels.items() if key != source.casefold()] or [""]
-    left, source_issues = variant(variants, src, "source")
+    left, source_issues = variant(variants, src, "source", positions)
     for chosen in choices:
         dst = labels.get(chosen.casefold(), chosen)
         if dst.casefold() == src.casefold():
             raise ValueError("源语和目标语相同。")
-        right, target_issues = variant(variants, dst, "target")
+        right, target_issues = variant(variants, dst, "target", positions)
         findings = source_issues + target_issues
         if blank:
             findings.append(issue("missing-lang", "defect", "为缺少 xml:lang 的 tuv 确认语种。", count=blank))
@@ -235,17 +319,65 @@ def rows(tu, index, source, targets, rules):
         for name, segment in (("source", left), ("target", right)):
             row[name + "_xml"] = segment["xml"] if segment else None
             row[name + "_codes"] = segment["codes"] if segment else []
+        if positions is not None:
+            row["unit_location"] = positions[tu]
+            row["source_location"] = left["location"] if left else None
+            row["target_location"] = right["location"] if right else None
+            row["findings"] = annotate_locations(findings, left, right)
         yield row
 
 
-def audit(stream, source=None, targets=(), rules=None):
+class LocatedStream:
+    """Index starts from the same byte chunks consumed by ElementTree."""
+    def __init__(self, stream):
+        self.stream = stream
+        self.parser = expat.ParserCreate()
+        self.starts = deque()
+        self.prefix = b""
+        self.has_internal_subset = False
+        self.parser.StartDoctypeDeclHandler = self.on_doctype
+        self.parser.StartElementHandler = self.on_start
+
+    def on_doctype(self, name, system_id, public_id, internal_subset):
+        self.has_internal_subset = bool(internal_subset)
+
+    def on_start(self, name, attrs):
+        line = self.parser.CurrentLineNumber
+        column = self.parser.CurrentColumnNumber + 1
+        if line == 1 and self.prefix.startswith((codecs.BOM_UTF8, codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+            column -= 1
+        point = dict(byte=self.parser.CurrentByteIndex, line=line, column=column)
+        if self.has_internal_subset:
+            context = self.parser.GetInputContext() or b""
+            if context.startswith((b"&", b"\x00&")):
+                point["entity_reference"] = True
+        self.starts.append(point)
+
+    def read(self, size):
+        data = self.stream.read(size)
+        if len(self.prefix) < 3:
+            self.prefix += data[:3 - len(self.prefix)]
+        try:
+            self.parser.Parse(data, not data)
+        except expat.ExpatError as exc:
+            raise ValueError(str(exc)) from exc
+        return data
+
+
+def audit(stream, source=None, targets=(), rules=None, *, locations=False):
+    reader = LocatedStream(stream) if locations else stream
+    positions = {} if locations else None
     stack = []
     header_seen = body_seen = False
     header_source = None
     index = 0
-    for event, node in ET.iterparse(stream, events=("start", "end")):
+    for event, node in ET.iterparse(reader, events=("start", "end")):
         if event == "start":
             stack.append(node)
+            if locations:
+                point = reader.starts.popleft()
+                if len(stack) >= 3 and stack[1].tag == "body" and stack[2].tag == "tu":
+                    positions[node] = point
             if len(stack) == 1 and (node.tag != "tmx" or node.get("version") not in {"1.4", "1.4b"}):
                 raise ValueError("输入必须是 TMX 1.4/1.4b。")
             if len(stack) == 2 and node.tag not in {"header", "body"}:
@@ -269,7 +401,9 @@ def audit(stream, source=None, targets=(), rules=None):
             chosen_source = source or node.get("srclang") or header_source
             if not chosen_source or chosen_source == "*all*":
                 raise ValueError(f"TU {index} 无明确源语，请指定 --source。")
-            yield from rows(node, index, chosen_source, targets, rules or {})
+            yield from rows(node, index, chosen_source, targets, rules or {}, positions)
+            if positions is not None:
+                positions.clear()
             stack[1].remove(node)
         stack.pop()
     if not body_seen:
@@ -300,6 +434,7 @@ def main():
     parser.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
     parser.add_argument("-o", "--output", type=Path, help="输出路径，默认 stdout")
     parser.add_argument("--rules", type=Path, help="供应商约定 JSON")
+    parser.add_argument("--locations", action="store_true", help="附原始 TU、seg、代码的行、列和字节偏移")
     args = parser.parse_args()
     try:
         if args.output and any(p and (p.resolve() == args.output.resolve() or
@@ -312,11 +447,12 @@ def main():
         with args.input.open("rb") as stream, output_file(args.output) as out:
             writer = None
             if args.format == "csv":
-                writer = csv.DictWriter(out, fieldnames=FIELDS)
+                fields = FIELDS + (["unit_location", "source_location", "target_location"] if args.locations else [])
+                writer = csv.DictWriter(out, fieldnames=fields)
                 writer.writeheader()
-            for row in audit(stream, args.source, targets, rules):
+            for row in audit(stream, args.source, targets, rules, locations=args.locations):
                 if writer:
-                    writer.writerow({k: json.dumps(v, ensure_ascii=False) if isinstance(v, list) else v
+                    writer.writerow({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
                                      for k, v in row.items()})
                 else:
                     print(json.dumps(row, ensure_ascii=False), file=out)
