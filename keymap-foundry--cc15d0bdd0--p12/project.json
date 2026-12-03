@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "非八度键盘铸谱",
+  "category": "D",
+  "project_path": "keymap-foundry--cc15d0bdd0--p12",
+  "purpose": "微分音作曲者设计不等分或非八度键盘并交付调律消息",
+  "main_user_action": "导入Scala SCL/KBM，选择参考键及循环，产出MIDI Tuning Standard单音SysEx及反解表",
+  "core_mechanism": "把带跳键的键盘周期映到任意音阶周期，用绝对音高14位小数编码并反解量化误差",
+  "distinct_from_related_projects": "相对平均律音高查看，本作交付可回解的逐键调律，含非八度循环与不映射键",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P12/",
+  "run": "python3 -B foundry.py build examples/lantern.scl examples/lantern.kbm result --chunk 8",
+  "demo": "demo/lantern.wav"
+}
