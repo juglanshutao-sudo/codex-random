@@ -45,17 +45,26 @@ const Paper = (() => {
       }
     } return s;
   }
-  const size = n => Math.min(35,.94*2*R*Math.tan(Math.PI/n)/(1+Math.tan(Math.PI/n)));
+  const guideRadius = 73.7, guideStroke = .25, slotInner = 74, slotStroke = .22;
+  function size(n) {
+    // At half-width h, the outer corner has radius hypot(R+h,h).
+    // Keep the whole square inside the nearest ink edge, including a print margin.
+    const limit = Math.min(guideRadius-guideStroke/2, slotInner-slotStroke/2)-.5;
+    const radialSide = Math.sqrt(2*limit*limit-R*R)-R;
+    const tangent = Math.tan(Math.PI/n);
+    const sectorSide = .94*2*R*tangent/(1+tangent);
+    return Math.min(radialSide,sectorSide);
+  }
   const art = frame => frame.map((s,i)=>'<polygon data-layer="'+i+'" fill="'+inks[s.ink]+'" points="'+s.points.map(p=>p.join(',')).join(' ')+'"/>').join('');
   function buildPlate(s,id='plate') {
     const n=s.frames.length, side=size(n);
     const cell = (f,i) => '<g transform="rotate('+round(i*360/n)+')">'+
-      '<rect x="-0.75" y="-84" width="1.5" height="10" fill="white" stroke="#242c2a" stroke-width=".22"/>'+
+      '<rect x="-0.75" y="-84" width="1.5" height="10" fill="white" stroke="#242c2a" stroke-width="'+slotStroke+'"/>'+
       '<g transform="translate(0 -60) scale('+(-side/100)+' '+(side/100)+') translate(-50 -50)">'+art(f)+'</g>'+
       '<text x="0" y="-38" fill="'+green+'" font-size="2.5" text-anchor="middle" font-family="monospace">'+String(i+1).padStart(2,'0')+'</text></g>';
     return '<g id="'+id+'"><circle r="87" fill="'+paper+'" stroke="#223e39" stroke-width=".36"/>'+
       '<circle r="85.3" fill="none" stroke="'+green+'" stroke-width=".6"/>'+
-      '<circle r="72.6" fill="none" stroke="#b9b899" stroke-width=".25"/>'+
+      '<circle r="'+guideRadius+'" fill="none" stroke="#b9b899" stroke-width="'+guideStroke+'"/>'+
       '<circle r="35.7" fill="none" stroke="#9caa8b" stroke-width=".35" stroke-dasharray=".65 1.1"/>'+
       s.frames.map(cell).join('')+
       '<circle r="28" fill="'+green+'"/><circle r="26.6" fill="none" stroke="#d0b76b" stroke-width=".32"/>'+

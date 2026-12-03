@@ -55,3 +55,7 @@ python tests/browser.py
 [需求、参照与四种设计取舍](DESIGN.md) · [V0 输出](evidence/v0.txt) · [V1 几何与印刷输出](evidence/v1.txt) · [浏览器输出](evidence/browser.txt) · [桌面](evidence/desktop.png) · [手机](evidence/mobile.png) · [改色后的镜中帧](evidence/edited-mirror.png)
 
 角色、色块和版面均为本项目原创。前端无外部图片、音频或第三方包依赖。
+
+### V2 印刷净空
+
+6 至 16 格的姿势框均预留至少 0.5 mm 径向净空，包含纸框角点、界环线宽及槽边线宽。运行 `python tests/clearance.py` 可逐盘比较浏览器画面和实际 PDF/GIF 的空白及贴边色块。[逐盘数据](evidence/v2.txt)
