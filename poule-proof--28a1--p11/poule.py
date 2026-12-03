@@ -6,11 +6,12 @@ import os
 import re
 import sys
 import tempfile
-from collections import Counter, defaultdict
+from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations, groupby
 from pathlib import Path
+from typing import NamedTuple
 
 ROSTER = "pool seat id name".split()
 BOUTS = "pool left right left_score right_score winner state".split()
@@ -40,6 +41,22 @@ class Cell:
     column: str
 
 
+class Seed(NamedTuple):
+    start: int
+    end: int
+    status: str
+    pool: str
+    seat: int
+    id: str
+    name: str
+    victories: int
+    bouts: int
+    ratio: str
+    ts: int
+    tr: int
+    indicator: int
+
+
 class Audit:
     def __init__(self):
         self.fencers = {}
@@ -50,6 +67,7 @@ class Audit:
         self.issues = []
         self.pairs = {}
         self.seeds = []
+        self.differences = set()
 
     def issue(self, code, source, detail):
         self.issues.append((code, source, detail))
@@ -150,6 +168,7 @@ class Audit:
             if not re.fullmatch(r"[VD][0-5]", mark):
                 self.issue("PAPER_MARK", line, f"无法识别纸表成绩 {mark!r}")
             elif cell and mark != cell.mark:
+                self.differences.add(frozenset((a.id, b.id)))
                 self.issue("MISMATCH", line, f"{pool}[{row},{col}] {a.id} 对 {b.id}：纸表 {mark}，"
                            f"逐场重建 {cell.mark}（{cell.line}/{cell.column}）")
         for (a, b), cell in self.cells.items():
@@ -157,19 +176,19 @@ class Audit:
                 x, y = self.fencers[a], self.fencers[b]
                 self.issue("MISSING_CELL", cell.line, f"补查纸表 {x.pool}[{x.seat},{y.seat}] {a} 对 {b}")
 
-    def stats(self, fid):
-        cells = [cell for (a, b), cell in self.cells.items() if a == fid]
+    def stats(self, fid, ledger=None):
+        ledger = self.cells if ledger is None else ledger
+        cells = [cell for (a, b), cell in ledger.items() if a == fid]
         v = sum(c.winner == fid for c in cells)
         ts = sum(c.own for c in cells)
         tr = sum(c.against for c in cells)
         return v, len(cells), ts, tr, ts - tr
 
-    def rank(self):
-        if self.issues:
-            return
+    def standings(self, ledger):
+        results = []
         scored = []
         for f in self.fencers.values():
-            v, m, ts, tr, ind = self.stats(f.id)
+            v, m, ts, tr, ind = self.stats(f.id, ledger)
             scored.append(((Fraction(v, m), ind, ts), f, (v,m,ts,tr,ind)))
         scored.sort(key=lambda row: row[0], reverse=True)
         pos = 1
@@ -177,9 +196,44 @@ class Audit:
             block = list(same)
             end = pos + len(block) - 1
             for _, f, (v,m,ts,tr,ind) in block:
-                self.seeds.append([pos, end, "待抽签" if pos != end else "已定", f.pool,
-                                   f.seat, f.id, f.name, v, m, f"{v}/{m}", ts, tr, ind])
+                results.append(Seed(pos, end, "待抽签" if pos != end else "已定", f.pool,
+                                   f.seat, f.id, f.name, v, m, f"{v}/{m}", ts, tr, ind))
             pos = end + 1
+        return results
+
+    def conflict_impact(self):
+        """Compare two internally valid, complete ledgers differing in exactly one bout."""
+        if not self.issues:
+            return [], ""
+        if any(code != "MISMATCH" for code, _, _ in self.issues):
+            return [], "有缺项、重复或异常记录。"
+        if len(self.differences) != 1:
+            return [], f"分歧涉及 {len(self.differences)} 场，无法单独归因。"
+        a, b = sorted(next(iter(self.differences)))
+        pa, pb = self.paper[a, b], self.paper[b, a]
+        ma, mb = pa[1], pb[1]
+        if ma[0] == mb[0]:
+            return [], "纸格的两侧没有给出唯一胜者。"
+        winner = a if ma.startswith("V") else b
+        sa, sb = int(ma[1:]), int(mb[1:])
+        if (sa == sb == 5 or (sa != sb and winner != (a if sa > sb else b))):
+            return [], "纸格的胜者标记与双方比分冲突。"
+        paper_ledger = dict(self.cells)
+        state = "PRIORITY" if sa == sb else "FENCED"
+        paper_ledger[a,b] = Cell(ma,sa,sb,winner,state,pa[0],"mark")
+        paper_ledger[b,a] = Cell(mb,sb,sa,winner,state,pb[0],"mark")
+        by_paper = {row.id: row for row in self.standings(paper_ledger)}
+        rows = []
+        for bout in self.standings(self.cells):
+            paper = by_paper[bout.id]
+            if bout.id not in (a, b) and (bout.start,bout.end) == (paper.start,paper.end):
+                continue
+            rows.append([self.fencers[a].pool, a, b, self.cells[a,b].line, pa[0], pb[0],
+                         f"{self.cells[a,b].mark}/{self.cells[b,a].mark}", f"{ma}/{mb}",
+                         bout.id, "当事人" if bout.id in (a,b) else "区间受波及",
+                         bout.ratio, paper.ratio, bout.ts, paper.ts, bout.tr, paper.tr,
+                         bout.indicator, paper.indicator, bout.start, bout.end, paper.start, paper.end])
+        return rows, ""
 
 
 def write_csv(path, columns, rows):
@@ -191,7 +245,14 @@ def write_csv(path, columns, rows):
 
 def export(audit, dest, inputs):
     write_csv(dest/"issues.csv", ["code","source","detail"], audit.issues)
-    write_csv(dest/"seeds.csv", "rank_from rank_to status pool seat id name V M V/M TS TR IND".split(), audit.seeds)
+    scope = "逐场与独立纸格相符" if "paper" in inputs else "仅据逐场输入"
+    write_csv(dest/"seeds.csv", "rank_from rank_to status pool seat id name V M V/M TS TR IND evidence".split(),
+              [list(row) + [scope] for row in audit.seeds])
+    impact, impact_limit = audit.conflict_impact() if "paper" in inputs else ([], "")
+    comparison_cols = ("conflict_pool a b bout_source paper_a_source paper_b_source bout_marks paper_marks "
+                       "affected_id reason bout_V/M paper_V/M bout_TS paper_TS bout_TR paper_TR "
+                       "bout_IND paper_IND bout_rank_from bout_rank_to paper_rank_from paper_rank_to").split()
+    write_csv(dest/"comparison.csv", comparison_cols, impact)
     cells = []
     for (a,b), c in audit.cells.items():
         p, q = audit.fencers[a], audit.fencers[b]
@@ -221,6 +282,11 @@ def export(audit, dest, inputs):
     if audit.issues:
         summary += ["", "封存排位 · 完成更正后，重新对全体小组计算。"]
         summary += [f"  {code}  {src}  {detail}" for code,src,detail in audit.issues]
+        if impact:
+            summary += ["", f"待查一场 · 两种记录涉及 {len(impact)} 名选手，查证依据见 comparison.csv。",
+                        "两边按各自记录演算；决定赛果需核对裁判签表。"]
+        elif impact_limit:
+            summary.append("未生成单场影响对照：" + impact_limit)
     else:
         summary += ["", "跨组种子依据", "名次区间   ID   姓名   V/M   TS/TR   分差   裁定"]
         for start,end,state,pool,seat,fid,name,v,m,ratio,ts,tr,ind in audit.seeds:
@@ -240,7 +306,8 @@ def run(roster, bouts, paper, out):
     if paper:
         audit.compare(paper)
         inputs["paper"] = paper
-    audit.rank()
+    if not audit.issues:
+        audit.seeds = audit.standings(audit.cells)
     if out.exists():
         raise ValueError(f"输出目录已存在，请为本次复核指定新目录：{out}")
     out.parent.mkdir(parents=True, exist_ok=True)

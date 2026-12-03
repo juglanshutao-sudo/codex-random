@@ -19,3 +19,9 @@
 - `examples/alberta/` 只保存已转写的比分事实，ID 和显示名以原表座号重新编定；原图、签名和版式留在来源站点。
 - `examples/mixed/` 与 `examples/ties/` 均为自行构造的测试赛果。前者按 ID 造出有相同胜场的两个不同大小小组。后者让两个三人组各自循环相克，每人一胜一负，组间只在得分总数上有别。
 - `examples/errors/` 出自 Alberta 转写的有意改坏副本。reversed.csv 把首场的得分和胜者同时对调，missing.csv 删去首场，withdrawn.csv 把它替换为一条 DNF。原始参照与异常变体并列保存。
+
+## 公开赛果对照
+
+2025-03-28/29 男子佩剑世界杯 Gerevich–Kovács–Kárpáti，匈牙利击剑协会所发成绩文件第 12 页，第 13 小组。以座号替代姓名，保留矩阵的 42 个有效成绩格与七行官方汇总。比对每人 V/M（原件显示三位小数）、HS、ind.、组内名次。逐场 CSV 由已转写的矩阵生成，两者共用一个赛事来源。组合编号顺序不代表比赛发生的先后。[赛事结果原件](https://hunfencing.hu/sub/versenyinfo/pdf/2025/8867.pdf#page=12) · [比分与原件汇总的数值转写](examples/budapest-2025/published.csv) · [转写程序](examples/budapest-2025/transcribe.py)
+
+公开赛果用来验证真实数据上的汇总与完全相等，Alberta 纸表用来检验时间结束与优先权，混合组用来单独控制胜率分母。三者都可离线重放。评审反例 one_touch.csv 只改首场败方 4 剑为 1 剑；two_bouts_paper.csv 则有意更动纸格中的两场比赛。后两份都是测试输入。

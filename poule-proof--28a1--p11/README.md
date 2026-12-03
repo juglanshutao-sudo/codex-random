@@ -22,7 +22,7 @@ python3 poule.py audit --roster examples/alberta/roster.csv \
   --bouts examples/errors/reversed.csv --paper examples/alberta/paper.csv --out "$RUN/待查"
 ```
 
-预期返回 2。查看 `issues.csv` 中的 C[1,2] 和 C[2,1]，两格都指回逐场表第 2 行，并列明左、右得分栏。拿原签表核实，保留有误抄本，换用已更正的输入重新出表：
+预期返回 2。查看 `issues.csv` 中的 C[1,2] 和 C[2,1]，两格都指回逐场表第 2 行，并列明左、右得分栏。打开同目录的 comparison.csv，C2 在逐场抄本里排第 4、按纸格重算排第 5；第三人 C4 的区间也受到影响。两套推算共同留作查证，正式种子表仍然封存。拿原签表核实，保留有误抄本，换用已更正的输入重新出表：
 
 ```sh
 python3 poule.py audit --roster examples/alberta/roster.csv \
@@ -50,7 +50,8 @@ python3 poule.py audit --roster examples/alberta/roster.csv \
 | report.txt | 查核每组有效场次、应赛场次、总得失分、阻塞原因及排名区间。 |
 | pool-01.csv 等 | 一组一表。行是得分方，列是对手座号，× 为自己，? 为缺少可用成绩。报告给出文件和组号的对应。 |
 | cells.csv | 用组、行座号、列座号或选手 ID 找到来源逐场行、得分栏、显式胜者与纸格行。 |
-| seeds.csv | 按精确胜率 V/M、TS−TR、TS 依次降序。若三项全同，rank_from 和 rank_to 给出共同区间，status 为待抽签。 |
+| seeds.csv | 按精确胜率 V/M、TS−TR、TS 依次降序。若三项全同，rank_from 和 rank_to 给出共同区间，status 为待抽签。evidence 另列仅据逐场输入或逐场与独立纸格相符；单独分发此表也能看到核对范围。 |
+| comparison.csv | 当全场资料完整、仅一场不一致且双方记录各自成立时，列出当事人与区间受波及者。以 bout_ 和 paper_ 开头的栏分别是两种原记录的演算，附上各自来源行。在多场差异、漏场或纸格自身矛盾等情况下只保留表头。 |
 | issues.csv | 每个问题的代码、来源文件行或组号，加上回查说明。 |
 
 只要有录入异常、缺场或独立纸格不全，全场种子表只保留表头。交叉表含已通过逐场验证的部分，供更正时检查。正常返回 0，数据待复核返回 2，写入失败或目标已存在返回 3。工具提供排位依据，抽签、出线截止及裁判裁定由赛事人员办理。
@@ -66,5 +67,17 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
 在混合组里 A2 和 B3 各胜四场，分别是 4/5、4/6。另一份样本的六人都是 1/2、分差 0，得 9 剑的三人共享 1–3 名，得 7 剑的三人共享 4–6 名。
+
+## 用公开赛果交叉检验
+
+布达佩斯男子佩剑世界杯第 13 小组有 7 名选手、21 场。可对照公开结果中的比分格和汇总列：
+
+```sh
+RUN=$(mktemp -d)
+python3 poule.py audit --roster examples/budapest-2025/roster.csv \
+  --bouts examples/budapest-2025/bouts.csv --out "$RUN/世界杯第13组"
+```
+
+1 号与 2 号都为 3/6、分差 +2、得 24 剑。原表都列第 2，工具给出共同区间 2–3。这里只载入第 13 小组，排名适用范围是这七人。该例由公开分格转写，独立复算对照的是原表另列的汇总数字。[赛事公开成绩 PDF，第 12 页](https://hunfencing.hu/sub/versenyinfo/pdf/2025/8867.pdf#page=12) · [最终复算输出](evidence/v3/world-cup/report.txt)
 
 [输入来源与参照](SOURCES.md) · [阶段记录](STAGES.md) · [完整示例输出](evidence/v1/alberta/report.txt) · [错误定位示例](evidence/v1/reversed/issues.csv) · [评审状态](REVIEW.md)
