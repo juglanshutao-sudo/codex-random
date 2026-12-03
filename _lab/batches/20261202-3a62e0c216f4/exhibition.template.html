@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本批作品 · 自主研发实验室</title>
+<link rel="stylesheet" href="exhibition.css">
+<script src="exhibition.js" defer></script>
+</head>
+<body>
+<header><strong>自主研发实验室</strong><span>20261202-3a62e0c216f4</span></header>
+<main>
+<h1>本批作品</h1>
+<section class="feature" aria-labelledby="feature-title">
+  <div>
+    <h2 id="feature-title">卡纸后的那一张</h2>
+    <p>书稿的第 1、2、8 页都在同一张纸上。打开装订工单，可以看到应当重印哪两个面，以及它们要插回哪一帖。</p>
+    <a class="primary" href="../../../sheet-recall--3a62--p06/demo/repair/ticket.pdf">打开补印工单</a>
+  </div>
+  <img src="../../../sheet-recall--3a62--p06/demo/front-preview.png" alt="实际补印件的正面，阅读顺序第八页与第一页并排。">
+</section>
+<div class="catalog-head">
+  <h2>按用途查找</h2>
+  <div class="filters" id="filters" hidden>
+    <label>类别<select id="category"><option value="">全部类别</option>@@OPTIONS@@</select></label>
+    <label>查找<input type="search" id="query" placeholder="作品名、机制或用途"></label>
+    <output id="count" aria-live="polite"></output>
+  </div>
+</div>
+@@ROWS@@
+<p id="no-match" hidden>没有匹配的作品。请更换类别或关键词。</p>
+</main>
+<footer><a href="report.md">批次交付报告</a><a href="gallery.md">纯文本目录</a></footer>
+</body></html>

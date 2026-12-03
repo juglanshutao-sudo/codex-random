@@ -96,5 +96,133 @@
       "--out",
       "{scratch}/faces"
     ]
+  ],
+  "P07": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
+      "fallout.py",
+      "demo/hello/2.10",
+      "demo/hello/2.12.1",
+      "--gate",
+      "report"
+    ]
+  ],
+  "P08": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
+      "ripple.py",
+      "demo/before/wordlist.json",
+      "demo/after/wordlist.json",
+      "-o",
+      "{scratch}/audit.json"
+    ]
+  ],
+  "P09": [
+    [
+      "node",
+      "tests/rules.js"
+    ],
+    [
+      "{python}",
+      "-B",
+      "tests/browser.py"
+    ]
+  ],
+  "P10": [
+    [
+      "{python}",
+      "-B",
+      "tests/check.py"
+    ]
+  ],
+  "P11": [
+    [
+      "{python}",
+      "-B",
+      "foley.py",
+      "scores/night.json",
+      "--out",
+      "{scratch}/rehearsal"
+    ]
+  ],
+  "P13": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
+      "demo.py"
+    ]
+  ],
+  "P14": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
+      "grove.py",
+      "replay",
+      "examples/assignment.json",
+      "examples/assignment-report.json"
+    ]
+  ],
+  "P15": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    [
+      "{python}",
+      "-B",
+      "demo.py"
+    ]
+  ],
+  "P16": [
+    [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_ledger"
+    ],
+    [
+      "{python}",
+      "-B",
+      "ledger.py",
+      "replay",
+      "examples/crossing.json",
+      "--step",
+      "5"
+    ]
   ]
 }
