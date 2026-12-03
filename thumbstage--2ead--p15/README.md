@@ -7,8 +7,16 @@
 用现代浏览器打开 [index.html](index.html)。也可在项目目录运行 `python -m http.server 8015`，访问 `http://localhost:8015`。页面、字体回退、24 张原画和数据均可离线使用。
 
 1. 点书口「上」，按「松页表演」。管口放开水线，它在第六幕卷成浪，在第八幕消失于排水口。
-2. 点书口「中」或「下」换握法。每场都由第一幕开始。播放中可暂停，最后一幕可重放。点缩略图或前后箭头可逐幕看；键盘可用 Tab 移至控件，Enter 或空格操作。
+2. 点书口「中」或「下」换握法。点图页下沿的「放大本幕」可看当幕动作，特别适合在手机上看朱鹭的步态。每场都由第一幕开始。播放中可暂停，最后一幕可重放。点缩略图或前后箭头可逐幕看；键盘可用 Tab 移至控件，Enter 或空格操作。
 3. 点「叶序」查看 00–24 的真实露页关系。用 [A4 纸样](print.html) 打印，或使用同版[四页矢量 PDF](thumbstage-a4.pdf)。单面、A4、100% 原大、关闭页眉页脚。前 3 张各放 8 幅画，第 4 张放前导叶和装订说明。请先用尺核对纸样底部的 50 mm 标线。
+
+## 先试一张纸
+
+打开[试握书口](practice.html)。上档第一轮尝试选 00，看见刚抬起的叶与右侧露出的 01 有何区别。第二轮带起 01、02、03 后会看见 04。换中档或下档重新从前导叶开始；选择「全册」可把每场八个开口逐个查完。
+
+准备实际装订时，先单面打印[一张原大七叶试片](thumbstage-sample-a4.pdf)，也可打开[浏览器试片纸样](sample.html)。只印这张 A4；相同尺寸的 00–06 使用单色线稿，末叶 06 没有凸台。按右下说明裁切，先临时夹住左侧。把三档各翻两次，应见上档 01 / 04、中档 02 / 05、下档 03 / 06。印前实测的 50 mm 标线是 49.9992 mm，纸面请自己用尺再量一次。
+
+如上档第一次出现 02，可在[试握练习](practice.html?mode=swapped)重现 01 与 02 倒序的情形，并同时检查另外两档。沿实物顺序核对，再点「重新排成 00 至 06」对照正确叠序。仅凭一次翻错不能确定原因，若号码顺序正确，再检查书脊朝向、档位高度及多余纸边。数字模型能验证相交位置与叶序，摩擦和纸张回弹仍需在手上判断。
 
 ## 装订和手感
 
@@ -31,4 +39,6 @@
 - `src/illustrate.py` 画建筑、朱鹭姿势、八条水形和八个月位，`src/binding.py` 定义装订、`src/build.py` 导出 24 张独立 SVG 及同图可打印纸样。重新生成只需 Python 3 标准库，通过 `python src/build.py` 完成。无外部插图、字体文件或 CDN。
 - `python proofs/v0/prototype.py` 重做编号实体模型。浏览器验证使用 Python Playwright、系统 Chromium 与回环 HTTP，运行 `python tests/browser.py` 可生成截图、自动操作记录及真实的四页 PDF；可用 `--chromium PATH` 指定浏览器。
 - `python tests/printproof.py` 使用 PyMuPDF 解析导出的 PDF 中的裁线、版心、右侧图号及尺标。结果和实际印张缩图保存在 `evidence/`。
-- [设计与四个原型方向](DESIGN.md)、[阶段记录](STAGES.md)。使用 Codex Designer 原生版和其设计方法、wish-toolkit 及纸面布局示例，读取于 2026-12-03；实际验证用本机 Playwright 和 Chromium。源码及图形均随本项目提供。
+- `python tests/practice.py` 操作进阶试握、错装及复位，在两种屏幕输出每轮记录和实图。运行 `python tests/browser.py` 后，再用 `python tests/sampleproof.py` 校验一页 PDF 的七张裁形、标尺、灰阶、正确及错装露页。两项浏览器测试都仅需本地回环端口。
+- [独立评审](reviews/independent.md)、[试片印张](evidence/sample-sheet.png)、[小屏动作放大](evidence/bird-detail-mobile.png)、[错装排查实屏](evidence/wrong-binding-mobile.png)。
+- [设计与四个原型方向](DESIGN.md)、[阶段记录](STAGES.md)。使用 Codex Designer 原生版和其设计方法、wish-toolkit 及纸面布局示例，读取于 2026-12-03；实际验证用本机 Playwright 和 Chromium。源码及图形均随本项目提供，未引入有第三方再分发条款的素材。

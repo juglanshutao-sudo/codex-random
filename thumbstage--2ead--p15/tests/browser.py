@@ -52,7 +52,16 @@ def main():
             click(page.locator('[data-grip]').nth(1 if mobile else 0))
             click(page.locator('#strip button').nth(5))
             page.locator('#plate').evaluate('(el) => el.decode()')
-            page.evaluate('window.scrollTo(0,0)');page.screenshot(path=EV/f'{name}.png')
+            page.evaluate('window.scrollTo(0,0)');page.wait_for_timeout(300);page.screenshot(path=EV/f'{name}.png')
+            click(page.locator('#loupe'));expect(page.locator('#detail')).to_be_visible()
+            expect(page.locator('#detailTitle')).to_contain_text('第 6 幕')
+            expect(page.locator('#cropImage')).to_have_attribute('href','plates/17.svg' if mobile else 'plates/16.svg')
+            if mobile:
+                page.wait_for_timeout(280);page.screenshot(path=EV/'bird-detail-mobile.png')
+                click(page.locator('#closeDetail'))
+            else:
+                page.keyboard.press('Escape');expect(page.locator('#loupe')).to_be_focused()
+            expect(page.locator('#detail')).not_to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert page.locator('#strip img').evaluate_all('(els)=>els.every(e=>e.complete&&e.naturalWidth>0)')
             click(page.locator('nav a').first);expect(page.locator('#binding')).to_have_attribute('open','')
@@ -60,6 +69,12 @@ def main():
             click(page.locator('.printLink'));expect(page.locator('.sheet')).to_have_count(4)
             if not mobile:
                 page.pdf(path=ROOT/'thumbstage-a4.pdf',prefer_css_page_size=True,print_background=True,display_header_footer=False)
+            click(page.get_by_role('link',name='先印一张七叶试片'));expect(page.locator('.sheet')).to_have_count(1)
+            if not mobile:
+                page.pdf(path=ROOT/'thumbstage-sample-a4.pdf',prefer_css_page_size=True,print_background=True,display_header_footer=False)
+            click(page.get_by_role('link',name='在屏幕上核对试片'))
+            expect(page.locator('#mode')).to_have_value('sample')
+            expect(page.locator('#round')).to_have_text('第 1 / 2 轮')
             assert not errors, errors
             results[name]={'viewport':[w,h],'tracks':tracks,'paused_at':at,'errors':errors,'overflow':False}
             ctx.close()

@@ -6,7 +6,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parents[1]
-out=root/'evidence'
+out=Path(os.environ.get('ARC_SCREEN_DIR',root/'evidence'/'current'))
+out.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*_): pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(root)))
@@ -33,7 +34,8 @@ def attach(pg):
     pg.on('requestfailed',lambda r:errors.append(r.url))
     pg.on('response',lambda r:errors.append(f'{r.status} {r.url}') if r.status>=400 else None)
 url=f'http://127.0.0.1:{server.server_port}/'
-try:
+if __name__=='__main__':
+ try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--disable-dev-shm-usage'])
         ctxt=browser.new_context(viewport={'width':1280,'height':800})
@@ -92,5 +94,5 @@ try:
         browser.close()
     assert not errors,errors
     print(json.dumps({'browser':'Chromium','desktop':[1280,800],'mobile':[390,844],'checks':checks,'pageErrors':errors},ensure_ascii=False,indent=2))
-finally:
+ finally:
     server.shutdown()

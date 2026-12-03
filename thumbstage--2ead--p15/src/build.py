@@ -4,6 +4,7 @@ import json
 from html import escape
 from binding import face, outline, point_string, TRACKS
 from illustrate import image
+from sampler import sampler, face_drawing
 
 ROOT=Path(__file__).resolve().parent.parent
 DESCRIPTIONS={
@@ -61,6 +62,12 @@ def sheet(index, numbers):
 
 
 def main():
+    (ROOT/'plates').mkdir(exist_ok=True)
+    sample_dir=ROOT/'sample-faces'
+    sample_dir.mkdir(exist_ok=True)
+    for n in range(1,7):
+        graphic=face_drawing(n,label)
+        (sample_dir/f'{n:02}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 60" fill="#252525" font-family="sans-serif">{graphic}</svg>')
     leaves=[]
     for n in range(25):
         track,frame=face(n)
@@ -78,5 +85,9 @@ def main():
     .die{stroke:#8c3850;stroke-width:.32;fill:none;stroke-linejoin:round}.bind{fill:none;stroke:#81958b;stroke-dasharray:1.2 1.4;stroke-width:.28}
     @page{size:A4 portrait;margin:0}@media print{html,body{margin:0;background:white}header{display:none}.sheet{width:210mm;height:297mm;max-width:none;margin:0;break-after:page;} .sheet:last-child{break-after:auto}}
     </style><header><a href="index.html">← 回到舞台</a><span>三张画叶，一张前导叶与装订说明</span><button onclick="print()">打印四张 A4</button></header>'''
-    (ROOT/'print.html').write_text(html+''.join(sheet(i,s) for i,s in enumerate(SHEETS))+'</html>')
+    print_header=html.replace('<span>三张画叶','<a href="sample.html">先印一张七叶试片</a><span>三张画叶')
+    (ROOT/'print.html').write_text(print_header+''.join(sheet(i,s) for i,s in enumerate(SHEETS))+'</html>')
+    sample_header=html.replace(' · 裁切纸样</title>',' · 七叶试片</title>').replace('三张画叶，一张前导叶与装订说明','七叶单色原大试片').replace('打印四张 A4','打印一张 A4').replace('</header>','<a href="practice.html?mode=sample">在屏幕上核对试片</a></header>')
+    sample_header=sample_header.replace('</style>','.sample{fill:#252525}.sample .die{stroke:#343434}.sample .bind{stroke:#888}</style>')
+    (ROOT/'sample.html').write_text(sample_header+sampler(label)+'</html>')
 if __name__=='__main__': main()

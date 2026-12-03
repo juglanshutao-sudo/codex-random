@@ -19,20 +19,15 @@ function fresh(opening='sample', mode='local', human=0) {
 function restore(){
   try {
     const raw=localStorage.getItem(key);
-    if(!raw) return fresh();
-    const s=JSON.parse(raw);
-    if(!Object.hasOwn(titles,s.opening)||!['local','cpu'].includes(s.mode)||![0,1].includes(s.human)||![1,2].includes(s.round)) throw Error();
-    s.history=G.replay(s.history); s.prefix=G.replay(s.prefix);
-    if (s.prefix.length>3 || !s.prefix.every((p,i)=>s.history[i] && fmt(s.history[i])===fmt(p))) throw Error();
-    if(s.round===2 && (!Number.isInteger(s.previous)||Math.abs(s.previous)>6)) throw Error();
-    return s;
-  }catch{savedWarning='无法读取上局，已打开两针示范。';return fresh();}
+    return raw ? ArcBook.read(JSON.parse(raw)) : ArcBook.start(fresh());
+  }catch{savedWarning='无法读取上局，已打开两针示范。';return ArcBook.start(fresh());}
 }
-let game=restore(), selected=[],cursor=null,forecast=null,timer=0, epoch=0;
+let book=restore(), game=book.lines[book.active].state;
+let selected=[],cursor=null,forecast=null,timer=0,epoch=0;
 const visible=()=>cursor===null?game.history:game.history.slice(0,cursor);
 const isCPU=()=>game.mode==='cpu'&&game.history.length<4&&game.history.length%2!==game.human;
 function persist(){
-  try{localStorage.setItem(key,JSON.stringify(game));savedWarning='';}
+  try{localStorage.setItem(key,JSON.stringify(book));savedWarning='';}
   catch{savedWarning='本机无法保存，此页仍可打完本局。';}
 }
 function occupant(index) {
@@ -133,6 +128,7 @@ function render(){
   get('prev').disabled=n===0;get('next').disabled=n===game.history.length;get('branch').disabled=n===4;
   get('auditTitle').textContent='针对明细 · '+pairs.length+' 对';
   get('pairs').innerHTML=pairs.map(r=>'<li><b>'+letter(r.i)+' '+fmt(hist[r.i])+' × '+letter(r.j)+' '+fmt(hist[r.j])+'</b>'+types[r.kind]+' · '+reward[r.kind]+'</li>').join('')||'<li>两针落下后显示首个针对。</li>';
+  renderLines();
   get('saveNote').textContent=savedWarning;
 }
 function review(i){epoch++;clearTimeout(timer);cursor=i;selected=[];render();}
@@ -142,7 +138,10 @@ get('next').onclick=()=>review(Math.min(game.history.length,cursor+1));
 get('return').onclick=()=>{resetView();render();queueCPU();};
 get('branch').onclick=()=>{
   const prefix=visible();resetView();
-  game={...fresh('blank',game.mode,game.human),opening:'branch',prefix,history:prefix};
+  const parent=book.active;
+  // A variation keeps the actual seating and series balance of its source.
+  game={...game,opening:'branch',prefix,history:prefix};
+  ArcBook.add(book,game,parent,prefix.length);
   get('audit').open=false;saveRender();
 };
 get('clear').onclick=()=>{selected=[];render();};
@@ -153,12 +152,61 @@ get('commit').onclick=()=>{
     resetView();
     if(game.round===1)game={...game,round:2,human:1-game.human,previous,history:G.replay(game.prefix)};
     else game=fresh('blank',game.mode,game.human===0?1:0);
+    if(book.lines.length>1)ArcBook.add(book,game);else book=ArcBook.start(game);
+    game=book.lines[book.active].state;
     get('audit').open=false;saveRender();return;
   }
   if(selected.length!==2||isCPU())return;
   game.history=G.stitch(game.history,selected);selected=[];
   if(game.history.length===4)get('audit').open=true;
   saveRender();
+};
+function lineName(i) {
+  const entry=book.lines[i];
+  if(entry.parent!==null) return '变体 '+i;
+  return i===0?'原谱':'实局 '+(i+1);
+}
+function lineDescription(i){
+  const state=book.lines[i].state, {score}=G.ledger(state.history);
+  return lineName(i)+' · '+state.history.length+' 针 · '+score.cross+' ∶ '+score.nest;
+}
+function childrenOf(i){return book.lines.map((line,k)=>line.parent===i?k:-1).filter(k=>k>=0);}
+function renderLines(){
+  get('linesPanel').hidden=book.lines.length<2;
+  const choices=get('lineSelect');
+  choices.replaceChildren(...book.lines.map((_,i)=>new Option(lineDescription(i),String(i))));
+  choices.value=String(book.active);
+  const {parent,depth}=book.lines[book.active];
+  const children=childrenOf(book.active);
+  get('sourceLine').hidden=parent===null;
+  get('childLine').hidden=!children.length;
+  if(parent!==null)get('sourceLine').textContent='返回'+lineName(parent);
+  if(children.length)get('childLine').textContent='切回'+lineName(children.at(-1));
+  get('lineStatus').textContent=parent===null?'当前查看实局。线路菜单可打开已保留的变体。':
+    '从'+lineName(parent)+'的第 '+depth+' 针后分出；双方的棋谱和比分分别保留。';
+}
+function switchLine(i){
+  resetView();book.active=i;game=book.lines[i].state;
+  get('audit').open=game.history.length===4;saveRender();
+}
+get('lineSelect').onchange=e=>switchLine(Number(e.target.value));
+get('sourceLine').onclick=()=>switchLine(book.lines[book.active].parent);
+get('childLine').onclick=()=>switchLine(childrenOf(book.active).at(-1));
+get('exportBook').onclick=()=>{
+  const body=JSON.stringify(book,null,2)+'\n';
+  const url=URL.createObjectURL(new Blob([body],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='arc-rivals.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  get('fileStatus').textContent='已导出 '+book.lines.length+' 条线路。';
+};
+get('importBook').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const incoming=ArcBook.read(JSON.parse(await file.text()));
+    book=incoming;switchLine(incoming.active);
+    get('fileStatus').textContent='已载入 '+book.lines.length+' 条线路。';
+  }catch{get('fileStatus').textContent='载入失败，当前绣谱已保留。请检查文件格式、孔号与分支来源。';}
+  e.target.value='';
 };
 function openDialog(id){clearTimeout(timer);get(id).showModal();}
 get('rulesOpen').onclick=()=>openDialog('rules');
@@ -169,7 +217,8 @@ function modeChanged(){get('seatSelect').hidden=newForm.elements.mode.value!=='c
 newForm.onchange=modeChanged;
 newForm.onsubmit=e=>{
   e.preventDefault();resetView();game=fresh(newForm.elements.opening.value,newForm.elements.mode.value,Number(get('side').value));
-  get('setup').close();get('audit').open=false;saveRender();
+  book=ArcBook.start(game);game=book.lines[book.active].state;
+  get('setup').close();get('audit').open=false;get('fileStatus').textContent='';saveRender();
 };
 get('analysis').onclick=()=>{
   const base=visible(), hasChoice=selected.length===2;
@@ -188,5 +237,84 @@ function updateForecast(){
 }
 get('fprev').onclick=()=>{forecast.step--;updateForecast();};
 get('fnext').onclick=()=>{forecast.step++;updateForecast();};
+// The two moves must always be valued against the same board and the same seat.
+let comparison=null;
+function setComparison(){
+  const active=book.lines[book.active],children=childrenOf(book.active);
+  const fork=cursor!==null?null:active.parent!==null?active:children.length?book.lines[children.at(-1)]:null;
+  const depth=fork?fork.depth:Math.min(visible().length,2);
+  const base=game.history.slice(0,depth), choices=G.moves(base);
+  let first,second;
+  if(fork) {
+    first=book.lines[fork.parent].state.history[depth];
+    second=fork.state.history[depth];
+  }else{
+    first=selected.length===2&&cursor===null&&depth===game.history.length?G.stitch(base,selected).at(-1):game.history[depth];
+  }
+  const gift=depth===1&&fmt(base[0])==='1–3';
+  first=first||(gift?[2,8]:G.solve(base).line[0]);
+  if(!second&&gift&&fmt(first)!=='4–5')second=[4,5];
+  second=second||choices.find(p=>fmt(p)!==fmt(first))||first;
+  comparison={base,choices};
+  for(let i=0;i<2;i++){
+    const select=get('candidate'+i);
+    select.replaceChildren(...choices.map(pair=>new Option(fmt(pair),fmt(pair))));
+    select.value=fmt(i===0?first:second);
+  }
+  updateComparison();openDialog('compare');
+}
+function displayedCandidate(i){
+  return comparison.choices.find(p=>fmt(p)===get('candidate'+i).value);
+}
+function tacticalResult(base,move) {
+  const next=G.stitch(base,move), sol=G.solve(next);
+  const before=G.ledger(base).score,now=G.ledger(next).score, end=G.ledger([...next,...sol.line]).score;
+  const seat=base.length%2, ownMargin=seat===0?sol.margin:-sol.margin;
+  return {cross:now.cross-before.cross,nest:now.nest-before.nest,end,reply:sol.line,ownMargin,seat};
+}
+function updateComparison(){
+  const {base,choices}=comparison,depth=base.length;
+  const seat=depth%2;
+  get('sharedPrefix').textContent='共同起点 · '+(depth?base.map((p,i)=>letter(i)+' '+fmt(p)).join('，'):'空白绣条')+'。轮到'+names[seat]+'下 '+letter(depth)+' 针。';
+  const values=[];
+  for(let i=0;i<2;i++){
+    const move=displayedCandidate(i), result=tacticalResult(base,move);
+    values.push(result.ownMargin);
+    const replies=result.reply.map((p,k)=>letter(depth+k+1)+' '+fmt(p)).join(' → ');
+    const nextScore=result.end.cross+' ∶ '+result.end.nest;
+    const played=book.lines.flatMap((entry,k)=>{
+      const history=entry.state.history;
+      if(history.length!==4||!base.every((p,j)=>fmt(p)===fmt(history[j]))||fmt(history[depth])!==fmt(move))return [];
+      const score=G.ledger(history).score;
+      return [lineName(k)+' · 实战 '+score.cross+' ∶ '+score.nest];
+    });
+    get('plan'+i).innerHTML='<div class="planScore"><small>'+names[seat]+'可保证净分</small><b>'+sign(result.ownMargin)+'</b></div>'+
+      '<dl><dt>本针即时得分</dt><dd>过线 +'+result.cross+' · 套线 +'+result.nest+'</dd>'+
+      '<dt>双方最优的一条续局</dt><dd>'+(replies||'四针已完局')+'</dd>'+
+      '<dt>终局 · 过线 ∶ 套线</dt><dd>'+nextScore+'</dd></dl>'+
+      (played.length?'<p class="played">'+played.join('；')+'</p>':'');
+  }
+  let verdict;
+  if(choices.length===1)verdict='余下只有这一针，两栏都会到达同一终局。';
+  else if(fmt(displayedCandidate(0))===fmt(displayedCandidate(1)))verdict='两栏选择了同一针，换一个孔对即可比较。';
+  else if(values[0]===values[1])verdict='双方最优时，两针为'+names[seat]+'保住的终局净分相同。';
+  else {
+    const k=values[0]>values[1]?0:1;
+    verdict='选 '+fmt(displayedCandidate(k))+'，'+names[seat]+'能比另一针多保住 '+Math.abs(values[0]-values[1])+' 分。';
+  }
+  get('verdict').textContent=verdict;
+}
+function tryCandidate(i){
+  const base=comparison.base, next=G.stitch(base,displayedCandidate(i));
+  const parent=book.active;
+  resetView();game={...game,opening:'branch',prefix:base,history:next};
+  ArcBook.add(book,game,parent,base.length);
+  get('compare').close();get('audit').open=next.length===4;saveRender();
+}
+get('compareOpen').onclick=setComparison;
+for(let i=0;i<2;i++){
+  get('candidate'+i).onchange=updateComparison;
+  get('try'+i).onclick=()=>tryCandidate(i);
+}
 if(game.history.length===4)get('audit').open=true;
 render();queueCPU();

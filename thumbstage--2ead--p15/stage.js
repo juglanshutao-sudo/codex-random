@@ -6,20 +6,7 @@ const tracks = [
   {grip: "中握点", name: "队列", act: "ACT II", synopsis: "三只朱鹭横穿干涸的泳道。领头的停步时，队尾终于赶上。"},
   {grip: "下握点", name: "月光", act: "ACT III", synopsis: "月亮沿扶梯沉进泳池，悄悄把自己放进排水口。"}
 ];
-const heightAtGrip = [11, 30, 49];
-function touchesGrip(points, y) {
-  // Intersect the fore-edge outline at thumb height, in physical millimetres.
-  const crossings = [];
-  points.forEach(([x1, y1], i) => {
-    const [x2, y2] = points[(i + 1) % points.length];
-    if (y >= Math.min(y1, y2) && y < Math.max(y1, y2)) {
-      crossings.push(x1 + (x2 - x1) * (y - y1) / (y2 - y1));
-    }
-  });
-  return crossings.some(x => x > 90);
-}
-const openings = heightAtGrip.map(y => leaves.flatMap((leaf, i) =>
-  touchesGrip(leaf.polygon, y) && i + 1 < leaves.length ? [leaves[i + 1]] : []));
+const openings = heightAtGrip.map((_, i) => readOpenings(leaves,i).map(opening=>opening.exposed));
 let grip = 0, step = 0, timer = null;
 const buttons = [...document.querySelectorAll("[data-grip]")];
 function update() {
@@ -79,3 +66,23 @@ openings.forEach((frames,i) => {
   [tracks[i].grip,frames.map(f=>pad(f.number-1)).join(" "),frames.map(f=>pad(f.number)).join(" ")].forEach(value => {row.insertCell().textContent = value;});
 });
 selectGrip(0);
+
+// Centers follow the drawn subject so a phone reader can inspect the original vector strokes.
+const centers=[
+  [[122,227],[122,236],[133,251],[174,254],[191,252],[242,249],[299,274],[384,297]],
+  [[65,282],[85,286],[124,278],[175,268],[220,265],[258,260],[287,255],[320,256]],
+  [[538,59],[538,77],[539,109],[545,142],[548,173],[514,220],[451,263],[383,295]]
+];
+byId("loupe").onclick=()=>{
+  stop(); update();
+  const frame=openings[grip][step], [cx,cy]=centers[grip][step];
+  const w=grip===1?225:245, h=w*7/12;
+  const x=Math.max(0,Math.min(720-w,cx-w/2)), y=Math.max(0,Math.min(420-h,cy-h/2));
+  byId("crop").setAttribute("viewBox",[x,y,w,h].join(" "));
+  byId("crop").setAttribute("aria-label",frame.description);
+  byId("cropImage").setAttribute("href","plates/"+pad(frame.number)+".svg");
+  byId("detailTitle").textContent=tracks[grip].name+" · 第 "+(step+1)+" 幕";
+  byId("detailAlt").textContent=frame.description;
+  byId("detail").showModal();
+};
+byId("closeDetail").onclick=()=>byId("detail").close();

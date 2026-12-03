@@ -88,3 +88,121 @@ print(dict(counts),dict(sorted(hist.items())))
 ```text
 {'fixed': 360, 'free': 24} {0: 30, 1: 40, 2: 65, 3: 60, 4: 63, 5: 41, 6: 30, 7: 19, 8: 7, 9: 4, 10: 1}
 ```
+
+## V3 终审补记 · 可组合的下界与一步邻居
+
+2026-12-03，`/root/research_method` 独立复验。结论为在声明范围内获得支持。一个偶数人组的每一名成员都须先列出其他全部组员，并且组内偏好本身不存在稳定完美配对。若没有动这个组的任何一行，向外配出的人数必为偶数。只要有两人外配，他们就互为阻挡；全员内配时仍有内部阻挡。它给出“至少改该组一行”的证据。不相交组的这些要求必须分别付费。原八人例中，八人全集也是一个不稳定的封闭组，但它与两个四人组都重叠，不能把下界从 2 加为 3。算法以已占用的成员集合为状态求最大的互斥组族。
+
+**下界可以低于实际最优。** 将八人样例仅 A 行的第三、第四名 D 与 E 对调，成为 B、C、E、D、F、G、H。计算得下界 1。独立列出该档案和全部 48 个一步邻居，对每份档案枚举 105 种配对；它们全都欠缺稳定解。再独立重放求解器的两步轨迹，按双方次序逐对检查，无阻挡。因此真实最优值仍为 2。原八人例的 48 个一步邻居中有 20 个的界降到 1，余下 28 个保持 2。任一编辑只动一行，只可能触及一个已选互斥组，所以从界为 k 的档案出发，经过一步后的界至少是 k−1；反向交换也成立。本次反例区分“界改变一单位”和“最优值改变一单位”。
+
+**十人、外部偏好不对称。** 在原两组外另添 I、J。原组员依然首先排列三名组内人，其后的所有人以固定种子 92017 随机排序。两名新增者都把原八人排在对方之前。下界工具仍给出 A–D 与 E–H 两个不相交组。原档案和 80 个一步邻居各用全部 945 个配对检查，均无稳定解；求解器给出的两步轨迹在独立交换和阻挡检查中成立，精确费用为 2。一般档案仅凭组数可得下界，达到它需要另给同费用的可行证书。因全集也可入选，在本项目严格、完整且偶数人的定义下，零下界恰对应已经具有稳定配对的输入。
+
+```sh
+python -B bounds.py examples/two-cycles.json
+python -B repair.py solve examples/two-cycles.json > /tmp/p04-methods-upper.json
+python -B repair.py verify examples/two-cycles.json /tmp/p04-methods-upper.json --optimal
+```
+
+本次受审版本的 SHA-256 如下。
+
+```text
+c28d3e57ea82a9c0c22b133341e43f15be8c3bb3c9b73f1d6bd3873c562e7824  bounds.py
+96f07ae2e72b9dd22595e8eb90cd4c80f60dccb2a06cebe4d75907dbe4eff8bc  repair.py
+1b64c4eb49d9f04a9a936037c93e75c33339795f905601dcb78ad11d6bf90a93  examples/two-cycles.json
+0f7123d0118460955ef5570860658c6e48438c3099196839c96f7a4742339153  evidence/two-cycles-bound.json
+05d88f7e5f866d059787016f6ce3805da37c15cf3a676068fed73ebb73397af3  README.md
+```
+
+<details><summary>独立探针与原始输出</summary>
+
+将下段保存为临时文件，在项目目录执行 `PYTHONPATH=. python -B /path/to/probe.py`。
+
+```python
+import json
+from itertools import combinations
+from collections import Counter
+from random import Random
+from bounds import lower_bound
+from repair import solve
+
+def pairings(names):
+    if not names:
+        yield ()
+        return
+    last = names[-1]
+    for i in range(len(names)-1):
+        for rest in pairings(names[:i]+names[i+1:-1]):
+            yield rest + ((last, names[i]),)
+
+def stable(p, match):
+    mate = {k:v for a,b in match for k,v in ((a,b),(b,a))}
+    return not any(b != mate[a] and p[a].index(b)<p[a].index(mate[a]) and p[b].index(a)<p[b].index(mate[b]) for a,b in combinations(p,2))
+
+def is_stable(p, ms):
+    edges = tuple(combinations(p,2))
+    rankings = {x: {y:i for i,y in enumerate(p[x])} for x in p}
+    for mate in ms:
+        if not any(b!=mate[a] and rankings[a][b]<rankings[a][mate[a]] and rankings[b][a]<rankings[b][mate[b]] for a,b in edges):
+            return True
+    return False
+
+def neighbors(p):
+    for name,row in p.items():
+        for i in range(len(row)-1):
+            q={k:list(v) for k,v in p.items()}
+            q[name][i],q[name][i+1]=q[name][i+1],q[name][i]
+            yield q
+
+def check_two(p):
+    ms = [{k:v for a,b in pairs for k,v in ((a,b),(b,a))} for pairs in pairings(tuple(p))]
+    assert not is_stable(p,ms)
+    ns=list(neighbors(p))
+    assert not any(is_stable(q,ms) for q in ns)
+    cert=solve(p)
+    q={k:list(v) for k,v in p.items()}
+    for step in cert['swaps']:
+        row=q[step['person']]; i=row.index(step['left'])
+        assert row[i+1] == step['right']
+        row[i],row[i+1]=row[i+1],row[i]
+    assert len(cert['swaps'])==2 and stable(q,cert['matching'])
+    return len(ns),len(ms)
+
+p=json.load(open('examples/two-cycles.json'))
+whole=tuple(p)
+assert not any(stable(p,m) for m in pairings(whole))
+blocks=lower_bound(p)
+assert len(blocks)==2 and set(blocks[0]).isdisjoint(blocks[1])
+counts=Counter(len(lower_bound(q)) for q in neighbors(p))
+print('original neighboring bounds',dict(sorted(counts.items())))
+for name in p:
+    q={k:list(v) for k,v in p.items()}
+    q[name][2],q[name][3]=q[name][3],q[name][2]
+    if len(lower_bound(q)) != 1: continue
+    try: shape=check_two(q)
+    except AssertionError: continue
+    print('loose after swap',name,q[name], 'bound 1, true 2',shape)
+    break
+else:
+    raise AssertionError('expected loose case')
+rng=Random(92017)
+external=('I','J')
+ten={}
+for name,row in p.items():
+    others=row[3:]+list(external)
+    rng.shuffle(others)
+    ten[name]=row[:3]+others
+for e in external:
+    others=list(p);rng.shuffle(others)
+    ten[e]=others+[x for x in external if x!=e]
+blocks=lower_bound(ten)
+assert len(blocks)==2 and set(blocks[0]).isdisjoint(blocks[1])
+print('ten participants',blocks,'bound 2, true 2',check_two(ten))
+```
+
+```text
+original neighboring bounds {1: 20, 2: 28}
+loose after swap A ['B', 'C', 'E', 'D', 'F', 'G', 'H'] bound 1, true 2 (48, 105)
+ten participants [('A', 'B', 'C', 'D'), ('E', 'F', 'G', 'H')] bound 2, true 2 (80, 945)
+```
+
+</details>

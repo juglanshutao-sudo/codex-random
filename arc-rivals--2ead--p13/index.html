@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#272e29"><title>过线与套线 · Arc Rivals</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="book.js"></script><script defer src="app.js"></script></head>
 <body>
 <header class="mast"><div class="mastinner">
   <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 36Q12 1 28 36M15 36Q28 7 43 36" fill="none" stroke="currentColor" stroke-width="3.8"/><path d="M4 40H44" stroke="currentColor" stroke-width="2"/></svg><div><span class="wordmark">ARC RIVALS</span><h1>过线与套线</h1></div></div>
@@ -23,14 +23,16 @@
       <div id="effect" aria-live="polite"></div>
     </section>
     <aside class="scorecard"><span class="eyebrow">SCORE SHEET</span><h3>针对记分</h3><div class="score"><div><span class="swatch cross"></span><small>过线手</small><b id="crossScore">0</b></div><em>∶</em><div><span class="swatch nest"></span><small>套线手</small><b id="nestScore">0</b></div></div><div id="result"></div>
-      <div class="rule" id="ruleKey"></div>
+      <div class="rule" id="ruleKey"></div><button id="compareOpen">比较两种走法 ↗</button>
     </aside>
   </div>
   <section class="record"><div class="recordtop"><div><span class="eyebrow">STITCH RECORD</span><h3>落针棋谱</h3></div><button id="replayBack">从头复盘 <span aria-hidden="true">↶</span></button></div>
     <div id="timeline"></div>
     <div id="replayPanel" hidden><p id="replayInfo"></p><div class="actions"><button id="prev">上一针</button><button id="next">下一针</button><button id="branch">从此换针</button><button id="return">回到实局</button></div></div>
+    <div id="linesPanel" hidden><label for="lineSelect">当前线路</label><select id="lineSelect"></select><button id="sourceLine">返回来源</button><button id="childLine">切回变体</button><p id="lineStatus"></p></div>
     <details id="audit"><summary id="auditTitle">针对明细</summary><ol id="pairs"></ol></details>
   </section>
+  <div class="fileactions"><button id="exportBook">导出绣谱册</button><label class="fileload" for="importBook">载入绣谱册<input id="importBook" type="file" accept="application/json,.json"></label><span id="fileStatus" role="status"></span></div>
   <p id="saveNote" role="status"></p>
 </main>
 <dialog id="setup"><form method="dialog" class="dialogtop"><strong>换局</strong><button aria-label="关闭换局">×</button></form><form id="newForm"><fieldset><legend>挑一块绣样</legend>
@@ -38,7 +40,11 @@
   <label><input type="radio" name="opening" value="ending"><span>四孔残局<small>A 1–2、B 3–4 后，第三针能赢、和或输。</small></span></label>
   <label><input type="radio" name="opening" value="gift"><span>送分保和<small>A 1–3 后，套线手要不要主动送分？</small></span></label>
   <label><input type="radio" name="opening" value="sample"><span>两针示范<small>A 1–3、B 2–8 后，从第三针接手。</small></span></label>
-  </fieldset><fieldset class="players"><legend>对手</legend><label><input type="radio" name="mode" value="local" checked>同机双人</label><label><input type="radio" name="mode" value="cpu">电脑</label></fieldset><div id="seatSelect" hidden><label for="side">我的角色</label><select id="side"><option value="0">过线手</option><option value="1">套线手</option></select></div><p class="muted">开局会替换当前棋谱。</p><button class="primary">开局</button></form></dialog>
+  </fieldset><fieldset class="players"><legend>对手</legend><label><input type="radio" name="mode" value="local" checked>同机双人</label><label><input type="radio" name="mode" value="cpu">电脑</label></fieldset><div id="seatSelect" hidden><label for="side">我的角色</label><select id="side"><option value="0">过线手</option><option value="1">套线手</option></select></div><p class="muted">开局会替换本机绣谱册。要保留旧局，可先导出文件。</p><button class="primary">开局</button></form></dialog>
 <dialog id="rules"><form method="dialog" class="dialogtop"><strong>如何落针</strong><button aria-label="关闭玩法">×</button></form><p>过线手先行。两人轮流点两个空孔，预览后按「落针」。一孔只用一次。第 4 针落下后比较双方得分。</p><div id="ruleExamples"></div><p>把新针和每一根旧针分别比较。两针无论是谁落下，交错统一给过线手，包套统一给套线手。一针可以同时给两席加分。</p></dialog>
 <dialog id="forecast"><form method="dialog" class="dialogtop"><strong>最佳应答推演</strong><button aria-label="关闭推演">×</button></form><p id="forecastText"></p><div id="forecastBoard"></div><ol id="forecastLine"></ol><div class="actions"><button id="fprev">上一步</button><button id="fnext">下一步</button></div></dialog>
+<dialog id="compare"><form method="dialog" class="dialogtop"><strong>两针并排推演</strong><button aria-label="关闭对照">×</button></form><p id="sharedPrefix"></p><div class="compareGrid">
+<section class="plan"><label for="candidate0">走法一</label><select id="candidate0"></select><div id="plan0"></div><button id="try0">按此针另开变体</button></section>
+<section class="plan"><label for="candidate1">走法二</label><select id="candidate1"></select><div id="plan1"></div><button id="try1">按此针另开变体</button></section>
+</div><p id="verdict" aria-live="polite"></p></dialog>
 </body></html>

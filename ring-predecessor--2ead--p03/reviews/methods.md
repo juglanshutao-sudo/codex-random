@@ -80,3 +80,82 @@ print(dict(stats))
 ```text
 {'queries': 384, 'replayed': 316}
 ```
+
+## V3 终审补记 · 逐序号选择闭环前像
+
+2026-12-03，`/root/research_method` 独立复验。结论为在声明范围内获得支持。CLI 的方向是给定观测和零起算序号取回前像。若把长度 n 的前像记作 x，按闭合路径的起始相邻格对、再按后继格对排序，等价于按 x 的最后一位、第一位、第二位直至倒数第二位比较。每个格点有固定编号，周期较短的前像按其实际位串占一个位置。验证序号需要比较有序列表，原有 `check_index.py` 的集合相等只足以验证覆盖及互异。
+
+我独立正向演化所有四格初态与全部 256 个规则，另在九格上选择规则 2、7、8、13、156、172、188、201。按目标分组后，以位串的最后一位移到最前作为排序键，逐序号对照。每份目标都以其最短图样和重复数提交。4,112 个非空组的 8,192 次选择全部吻合，其中 2,063 次有图样压缩。恒零规则还有解析参照：把序号写成固定 n 位二进制串，将首位移到末尾就得到前像。在 1、2、17、255、4,096 格各检验首项、末项、最高位分界及伪随机序号，20 次全对。九格对照仅抽八种规则，四格实现了全覆盖。
+
+**边界和成本。** 规则 170 对 `0011` 的三次重复只有一个前像，索引 0 得到 `100110011001`，索引 1 退出 2。规则 255 的零目标索引 0、负索引和长度 4,097 的索引 0 均退出 2。可选分支取决于后缀的精确完成数。表有 O(n) 行，每个数最坏需要 O(n) 位，因此显式索引的最坏位存储量为 O(n²)。普通证人的布尔可达表和这里只接受至多 4,096 格的索引模式，资源成本有别。此版本提供按序号取回，文档未提供由任意给定前像返回其名次的 CLI。
+
+从本项目目录执行的入口命令如下。原实验另打印 `2540 labelled preimages recovered without repetition across ten rules and n=1..7.`。
+
+```sh
+python -B check_index.py
+python -B ring.py count 170 0011 --repeat 3 --index 0
+python -B ring.py count 170 0011 --repeat 3 --index 1
+python -B ring.py count 255 0 --index 0
+python -B ring.py count 0 0 --index -1
+python -B ring.py count 0 0 --repeat 4097 --index 0
+```
+
+本次受审版本的 SHA-256 如下。
+
+```text
+a2924312fb584b8f5ccc4ae6147e1fee7459ecb0a1eecafd2ec9eaef9236e1bc  ring.py
+97330e92618700abd9c904b939f4285d953524c82ee0503ce5c2ba7fa1535499  transfer.py
+583c6b49e2afa9f6747032aa0e1fe57f630b220eb4d3731bc3fe894b462d8705  check_index.py
+68ad7f04ed9cee902467664851a72f0ff86e3b415ef679f6ad197e32ba97d6c5  evidence/index-check.txt
+4811733460b8ab3c4da1a927053e23fef6eb660f9b783484799ae9908eb5b321  README.md
+```
+
+<details><summary>独立探针与原始输出</summary>
+
+将下段保存为临时文件，在项目目录执行 `PYTHONPATH=. python -B /path/to/probe.py`。
+
+```python
+from collections import defaultdict
+from itertools import product
+from random import Random
+from ring import query
+
+def evolve(rule, word):
+    n = len(word)
+    return ''.join(str((rule >> int(word[i-1] + word[i] + word[(i+1) % n], 2)) & 1) for i in range(n))
+
+cases = 0
+indexed = 0
+repeated = 0
+for n, rules in ((4, range(256)), (9, (2, 7, 8, 13, 156, 172, 188, 201))):
+    for rule in rules:
+        groups = defaultdict(list)
+        for bits in product("01", repeat=n):
+            word = ''.join(bits)
+            groups[evolve(rule, word)].append(word)
+        for target, words in groups.items():
+            words.sort(key=lambda s: s[-1] + s[:-1])
+            period = next(i for i in range(1,n+1) if n % i == 0 and target[:i] * (n//i) == target)
+            cases += 1
+            for rank, wanted in enumerate(words):
+                report = query(rule,target[:period],n//period,index=rank)
+                assert (report['witness'], report['replay'], report['index']) == (wanted,target,rank)
+                assert int(report['closed']) == len(words)
+                indexed += 1
+                repeated += int(period < n)
+rng=Random(307)
+big=0
+for n in (1,2,17,255,4096):
+    for k in (0, (1<<n)-1, 1<<(n-1), rng.getrandbits(n)):
+        key=f'{k:0{n}b}'
+        expected=key[1:] + key[0]
+        assert query(0, '0', n, index=k)['witness'] == expected
+        big+=1
+print('target groups',cases,'ordered selections',indexed,'compressed-target selections',repeated,'analytic selections',big)
+```
+
+```text
+target groups 4112 ordered selections 8192 compressed-target selections 2063 analytic selections 20
+```
+
+</details>

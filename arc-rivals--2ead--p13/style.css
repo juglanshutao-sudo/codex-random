@@ -739,3 +739,139 @@ dialog p {
     font-size:26px;
   }
 }
+#linesPanel,.fileactions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:12px 0;
+}
+#linesPanel {
+  padding:12px;
+  background:#e4e8da;
+  border-left:3px solid #657560;
+}
+#linesPanel label {
+  font-weight:700;
+}
+#linesPanel select,#linesPanel button,.fileactions button,.fileload {
+  padding:6px 9px;
+  font-size:13px;
+}
+#lineStatus {
+  flex-basis:100%;
+  margin:0;
+  font-size:13px;
+}
+.fileactions {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+.fileload {
+  position:relative;
+  border:1px solid #a8b0a1;
+  border-radius:4px;
+  cursor:pointer;
+  font-weight:600;
+}
+.fileload input {
+  width:1px;
+  height:1px;
+  position:absolute;
+  opacity:0;
+}
+.fileload:focus-within {
+  outline:3px solid #e4863c;
+}
+#fileStatus {
+  color:var(--muted);
+  font-size:13px;
+}
+#compareOpen {
+  -webkit-tap-highlight-color:transparent;
+  width:100%;
+  margin-top:12px;
+  padding:8px;
+  border-color:#909d86;
+  color:#344b3e;
+}
+#compare {
+  width:min(680px,calc(100% - 24px));
+}
+.compareGrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.plan {
+  min-width:0;
+  padding:12px;
+  border:1px solid #afb7a4;
+  background:#f9f7ef;
+}
+.plan label,.planScore small,.plan dt {
+  display:block;
+  color:#53604f;
+  font-size:12px;
+}
+.plan select {
+  width:100%;
+  padding:5px 3px;
+  margin-top:5px;
+  background:#f7f5e9;
+  border:1px solid #858e7c;
+  font-weight:700;
+}
+.planScore {
+  border-bottom:1px dashed #a8b096;
+  margin-top:12px;
+  padding-bottom:5px;
+}
+.planScore b {
+  font:36px/1.2 Georgia,serif;
+  color:var(--rust);
+}
+.plan dl {
+  margin:7px 0;
+}
+.plan dd {
+  margin:1px 0 8px;
+  font-size:14px;
+  font-weight:600;
+}
+.plan .played {
+  color:#40544a;
+  font-size:12px;
+}
+.plan button {
+  padding:6px 8px;
+  font-size:12px;
+}
+#verdict {
+  margin-bottom:0;
+  border-left:3px solid var(--rust);
+  padding:5px 10px;
+  font-weight:600;
+}
+@media(max-width:620px) {
+  #compareOpen {
+    grid-column:1 / -1;
+    margin-top:8px;
+    justify-self:start;
+    width:auto;
+    padding:5px 10px;
+    font-size:12px;
+  }
+  #compare {
+    padding:15px;
+  }
+  .compareGrid {
+    gap:6px;
+  }
+  .plan {
+    padding:8px;
+  }
+  .plan dd {
+    font-size:12px;
+  }
+}

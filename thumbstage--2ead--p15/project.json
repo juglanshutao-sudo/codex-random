@@ -4,16 +4,49 @@
   "slug": "thumbstage",
   "directory": "thumbstage--2ead--p15",
   "category": "A",
-  "version": "V1",
-  "status": "reviewable",
+  "version": "V3",
+  "status": "completed with digital verification",
   "purpose": "可以在屏幕或八开裁切纸上演出的原创三轨无字书。",
   "user_action": "选择书口上中下握点并松页，逐幕核对或打印装订。",
   "mechanism": "一枚凸台对应下一叶正面；三条交错八幕轨道由几何截取恢复。",
-  "technology": ["HTML", "CSS", "JavaScript", "SVG", "Python"],
-  "keywords": ["blow book", "纸艺", "无字戏", "裁切纸样", "装订"],
+  "technology": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG",
+    "Python"
+  ],
+  "keywords": [
+    "blow book",
+    "纸艺",
+    "无字戏",
+    "裁切纸样",
+    "装订"
+  ],
   "entry": "index.html",
   "print": "thumbstage-a4.pdf",
-  "versions": {"V0": "proofs/v0/SHA256SUMS", "V1": "evidence/V1-SHA256SUMS"},
-  "evidence": ["evidence/desktop.png","evidence/mobile.png","evidence/browser.json","evidence/print.json","evidence/imposition.png"],
-  "remaining": ["实体装订与纸张摩擦未验证", "等待独立评审"]
+  "versions": {
+    "V0": "proofs/v0/SHA256SUMS",
+    "V1": "evidence/V1-SHA256SUMS",
+    "V2": "proofs/v2/SHA256SUMS",
+    "V3": "proofs/v3/SHA256SUMS"
+  },
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/browser.json",
+    "evidence/print.json",
+    "evidence/imposition.png",
+    "reviews/independent.md",
+    "evidence/practice.json",
+    "evidence/wrong-binding-mobile.png",
+    "evidence/sample-print.json",
+    "evidence/sample-sheet.png",
+    "evidence/bird-detail-mobile.png"
+  ],
+  "remaining": [
+    "尚未实体裁制；纸张摩擦、回弹和实际连翻稳定性待测"
+  ],
+  "practice": "practice.html",
+  "sample": "thumbstage-sample-a4.pdf"
 }
