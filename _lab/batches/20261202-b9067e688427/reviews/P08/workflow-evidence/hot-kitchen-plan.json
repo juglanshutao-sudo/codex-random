@@ -1,0 +1,65 @@
+{
+  "profile": {
+    "id": "summer-baguettes",
+    "load": "该锅面量未注明",
+    "mixer": "该锅型号未注明",
+    "mode": "preferment",
+    "origin": "reported-bake",
+    "recipe": "夏季法棍 · poolish",
+    "schedule": "该锅速度与时长未注明"
+  },
+  "unit": "F",
+  "conditions": {
+    "room": 90.0,
+    "flour": 90.0,
+    "preferment": 90.0,
+    "target": 77.0
+  },
+  "sample_count": 1,
+  "factors": [
+    {
+      "id": "reported-summer-baguettes",
+      "delta": 23.0
+    }
+  ],
+  "factor_median_delta": 23.0,
+  "factor_range_delta": [
+    23.0,
+    23.0
+  ],
+  "water": 15.0,
+  "water_range": [
+    15.0,
+    15.0
+  ],
+  "observed": {
+    "room": [
+      73.0,
+      73.0
+    ],
+    "flour": [
+      73.0,
+      73.0
+    ],
+    "preferment": [
+      76.0,
+      76.0
+    ],
+    "actual": [
+      78.0,
+      78.0
+    ],
+    "water": [
+      67.0,
+      67.0
+    ]
+  },
+  "extrapolated": [
+    "room",
+    "flour",
+    "preferment",
+    "actual",
+    "water"
+  ],
+  "availability": null
+}
