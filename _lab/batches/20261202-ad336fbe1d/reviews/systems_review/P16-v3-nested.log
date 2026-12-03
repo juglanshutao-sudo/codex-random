@@ -1,0 +1,41 @@
+mode complete outer_rc 0 before=51 at_barrier=empty after=51 outer_stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 1, "counts": {"ok": 1}, "exit": 0} inner_stdout/stderr {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "task", "line": 2, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 2, "counts": {"ok": 2}, "exit": 0}
+outer events {"event": "acquire", "time_ns": 2221358042900, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2221358440348, "line": 1, "slot": "implicit", "pid": 22328}
+{"event": "release", "time_ns": 2222288661680, "line": 1, "slot": "implicit"}
+inner events {"event": "acquire", "time_ns": 2221408648407, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2221409543111, "line": 1, "slot": "implicit", "pid": 22329}
+{"event": "acquire", "time_ns": 2221409682107, "line": 2, "slot": "pipe", "hex": "51"}
+{"event": "start", "time_ns": 2221410553021, "line": 2, "slot": "pipe", "pid": 22330, "hex": "51"}
+{"event": "release", "time_ns": 2222268719230, "line": 1, "slot": "implicit"}
+{"event": "release", "time_ns": 2222268977232, "line": 2, "slot": "pipe", "hex": "51"}
+mode TERM outer_rc 143 before=51 at_barrier=empty after= outer_stdout {"type": "task", "line": 1, "status": "failed", "returncode": -9}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 143} inner_stdout/stderr 
+outer events {"event": "acquire", "time_ns": 2222333489875, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2222334052418, "line": 1, "slot": "implicit", "pid": 22370}
+{"event": "release", "time_ns": 2222665661736, "line": 1, "slot": "implicit"}
+inner events {"event": "acquire", "time_ns": 2222376544777, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2222377003265, "line": 1, "slot": "implicit", "pid": 22371}
+{"event": "acquire", "time_ns": 2222377085337, "line": 2, "slot": "pipe", "hex": "51"}
+{"event": "start", "time_ns": 2222377364981, "line": 2, "slot": "pipe", "pid": 22372, "hex": "51"}
+mode TERM outer_rc 143 before=51 at_barrier=empty after= outer_stdout {"type": "task", "line": 1, "status": "failed", "returncode": -9}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 143} inner_stdout/stderr 
+outer events {"event": "acquire", "time_ns": 2222859549346, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2222859999001, "line": 1, "slot": "implicit", "pid": 22374}
+{"event": "release", "time_ns": 2223186383682, "line": 1, "slot": "implicit"}
+inner events {"event": "acquire", "time_ns": 2222891437270, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2222891777804, "line": 1, "slot": "implicit", "pid": 22375}
+{"event": "acquire", "time_ns": 2222891851553, "line": 2, "slot": "pipe", "hex": "51"}
+{"event": "start", "time_ns": 2222892193189, "line": 2, "slot": "pipe", "pid": 22376, "hex": "51"}
+mode TERM outer_rc 143 before=51 at_barrier=empty after= outer_stdout {"type": "task", "line": 1, "status": "failed", "returncode": -9}
+{"type": "summary", "total": 1, "counts": {"failed": 1}, "exit": 143} inner_stdout/stderr 
+outer events {"event": "acquire", "time_ns": 2223375980891, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2223376435124, "line": 1, "slot": "implicit", "pid": 22378}
+{"event": "release", "time_ns": 2223702864395, "line": 1, "slot": "implicit"}
+inner events {"event": "acquire", "time_ns": 2223411135515, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 2223411560775, "line": 1, "slot": "implicit", "pid": 22379}
+{"event": "acquire", "time_ns": 2223411650778, "line": 2, "slot": "pipe", "hex": "51"}
+{"event": "start", "time_ns": 2223411922390, "line": 2, "slot": "pipe", "pid": 22380, "hex": "51"}
+RESULTS [(0, '51'), (143, ''), (143, ''), (143, '')] expected [(0, '51'), (143, '51'), (143, '51'), (143, '51')]
