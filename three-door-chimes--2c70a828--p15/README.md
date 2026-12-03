@@ -41,3 +41,5 @@ python probe.py
 - Pyroomacoustics 为每个麦克风与声源组合生成脉冲响应，还能对每对通道测 RT60。本作保留两耳独立的响应，用单位脉冲检查早反射；墙面节奏手写，扩散衰减实测，无法据此反推实体空间的尺寸。[项目 Room Simulation 文档](https://pyroomacoustics.readthedocs.io/en/stable/pyroomacoustics.room.html)
 
 相邻作品以重录键声或节拍声部的叠加形成曲式。本作的重心是让听者在原声退去后凭「迟到」继续识别同一动机。最大未知是空屋的回响是否淹没双木击。分段与同击对照供听者复核，相关技术边界见[阶段记录](STAGES.md)、[开跑前方案](evidence/protocol.md)与[母带读回数据](evidence/edition.json)。
+
+渲染器按每版母带的最高峰统一定标；改一个乐句可能改变全曲的绝对电平。比较改谱时应先对齐听音电平。章节文件名在整套输出中须唯一。遇到重名、目标被目录占用或一般写入错误时，修订乐谱或目标后可重新运行；已成功导出的旧版 WAV 在失败时保留。
