@@ -215,6 +215,10 @@ def mime(lines, flowed, terminated):
     if not body.isascii() or any(len(line.encode()) > 998 for line in lines):
         transport = "base64"
         body = base64.encodebytes(body).replace(b"\n", b"\r\n")
+    elif any(line.endswith((" ", "\t")) for line in lines):
+        # Protect semantic trailing whitespace against transfer-layer padding removal.
+        transport = "quoted-printable"
+        body = quopri.encodestring(body, quotetabs=True)
     params = "format=flowed; DelSp=yes" if flowed else "format=fixed"
     header = f"MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8; {params}\r\n"
     return (header + f"Content-Transfer-Encoding: {transport}\r\n\r\n").encode("ascii") + body

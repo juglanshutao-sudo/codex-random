@@ -4,10 +4,17 @@
   "core_mechanism": "在 MIME 解码后的物理行上依次判引用层、填塞、签名、DelSp 与硬边界，输出逐段来源及可重读正文。",
   "project_id": "20261202-48b7b984-P05",
   "batch_id": "20261202-48b7b984",
-  "version": "V1",
-  "status": "awaiting_independent_review",
+  "version": "V3",
+  "status": "待独立复验",
   "run": "python flowed.py proof examples/handover.eml proof-24 --width 24",
   "demo": "demo/width24/proof.txt",
-  "review": "evidence/stages.md",
-  "keywords": ["RFC 3676", "format=flowed", "DelSp", "MIME", "电子邮件归档", "纯文本校样"]
+  "review": "reviews/alpha-v1.md",
+  "keywords": [
+    "RFC 3676",
+    "format=flowed",
+    "DelSp",
+    "MIME",
+    "电子邮件归档",
+    "纯文本校样"
+  ]
 }
