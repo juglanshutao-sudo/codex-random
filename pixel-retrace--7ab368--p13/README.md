@@ -68,3 +68,17 @@ python3 retrace.py render my-ribbons.loom
 ```
 
 结果从 aaaaaa 变为 baaaca，两步分别只改变一个像素。[记录实例](evidence/v2/two-ends.json)
+
+### 自动寻找两端改色的路径
+
+```sh
+python3 search.py examples/ribbons.loom --want 0,0=b --want 4,0=c --pin 2,0 --depth 2 --keep 8
+python3 search.py examples/ribbons.loom --want 0,0=b --want 4,0=c --pin 2,0 --pick 7 --out branch7.json
+python3 paths.py replay examples/ribbons.loom branch7.json --write branch7.loom
+```
+
+搜索依次尝试**每个**未满足的目标作为当前锚点，生成真正能在这一步满足该目标的源码修订。维持全部钉子和尚已满足的目标，直到所有目标成立或耗尽深度。原始的单步 `retrace.py solve` 仍可单独使用。这里的“穷尽”只指维护这些不变量的路径，移动纹块、暂时破坏目标、绕道去改无关点不在域内。
+
+本例两个编辑次序均可行。在 6 次锚点展开中共试 54 个编辑提案，得到 8 条达到目标的源路径。修改 2 行的两条会带动 2 个邻格；修改 5 行的四条带动 1 个邻格；修改 8 行的两条均无连带变化。两次序即使画面相同，也可能留下不同的源码和哈希。排名按沿途改行总数、终图连带格数、步骤数、步骤内容排序。每个输出含检查点可重放，候选较多时只保存排名最前的 `--keep` 条，完整路径计数另列。[完整解](evidence/v3/search.json) · [零连带变化](evidence/v3/zero-collateral.svg)
+
+`--depth` 范围 1..4，`--budget` 范围 1..256。每一预算单位是一次“从一个状态展开一个未满足的目标”；另列实试单步提案总数。预算仅 1 时，第一次展开找到两个下一步，尚未走到终点，`stop=budget`。若深度 1、预算充足则确实走遍单步域，`stop=domain_complete_within_depth` 且无解。最多 10 个目标、64 个钉子、32 条返回路径。[耗尽预算的原始结果](evidence/v3/partial.json)

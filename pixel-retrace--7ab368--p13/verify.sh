@@ -32,3 +32,4 @@ cmp "$scratch/replay.txt" evidence/v2/replay.txt
 test "$(python3 -B retrace.py render "$scratch/two-ends.loom")" = "baaaca"
 if python3 -B paths.py replay examples/seal.loom "$scratch/path.json" --write "$scratch/invalid" 2>/dev/null; then exit 1; fi
 test ! -e "$scratch/invalid"
+python3 -B experiments/paths_check.py

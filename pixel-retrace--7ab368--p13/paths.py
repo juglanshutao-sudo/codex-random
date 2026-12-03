@@ -21,12 +21,13 @@ def target(p, text):
 
 def load_source(path):
     require(path.stat().st_size <= 262144, 'source exceeds byte budget')
-    return path.read_text(encoding='utf8')
+    with path.open(encoding='utf8',newline='') as stream:
+        return stream.read()
 
 
 def materialize(source, pins, choices):
     """Each accepted step must keep every pin and every earlier target."""
-    require(isinstance(choices,list) and 1 <= len(choices) <= 12, 'expected 1..12 steps')
+    require(isinstance(choices,list) and len(choices) <= 12, 'expected 0..12 steps')
     require(isinstance(pins,list) and len(pins)<=64 and all(isinstance(v,str) for v in pins),
             'expected up to 64 pins')
     original=parse(source)

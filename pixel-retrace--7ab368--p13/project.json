@@ -9,10 +9,13 @@
   "inputs_outputs": "源程序和像素要求→补丁、差分与重算纹样",
   "nearest_difference": "织谱反推和纹理等价类均无源程序回写和编辑代价证据",
   "owner": "/root/p13",
-  "status": "多步路径已实测，待独立复验",
-  "version": "V2",
+  "status": "候选版本，待独立复验",
+  "version": "V3",
   "entry": "retrace.py",
-  "demo": "examples/lanterns.loom",
-  "evidence": "evidence",
-  "verify": "sh verify.sh"
+  "demo": "README.md",
+  "evidence": "evidence/v3/search.json",
+  "verify": "sh verify.sh",
+  "run": "python3 search.py examples/ribbons.loom --want 0,0=b --want 4,0=c --pin 2,0",
+  "exhibit_image": "evidence/before.svg",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P13/"
 }
