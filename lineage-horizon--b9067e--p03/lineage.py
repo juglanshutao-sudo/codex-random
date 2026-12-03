@@ -164,6 +164,15 @@ def exact_distribution(p, founders, generation):
     return dict(sorted(current.items()))
 
 
+def fraction_text(value):
+    """Encode exact bounded PMF fractions, including integers over 4300 digits."""
+    # Constructing Decimal from an integer is exact at every context precision.
+    numerator = format(D(value.numerator), "f")
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + format(D(value.denominator), "f")
+
+
 def number(x):
     return "0" if not x else format(x, ".18g")
 
@@ -183,7 +192,7 @@ def main():
     try:
         laws = read_laws(args.input)
         if args.command == "distribution":
-            result = {name: {k: str(v) for k, v in
+            result = {name: {k: fraction_text(v) for k, v in
                              exact_distribution(p, args.founders, args.generation).items()}
                       for name, p in laws.items()}
             print(json.dumps(dict(founders=args.founders, generation=args.generation,
