@@ -99,6 +99,18 @@ class Item:
         return score, raw
 
 
+def choice_text(node):
+    """Flatten mixed content in reading order, including inline image alternatives."""
+    parts = [node.text or ""]
+    for child in node:
+        if child.tag.rsplit("}", 1)[-1] == "img":
+            parts.append(child.attrib.get("alt", "〔图片缺少替代文字〕"))
+        else:
+            parts.append(choice_text(child))
+        parts.append(child.tail or "")
+    return "".join(parts)
+
+
 def read_item(data):
     if len(data) > MAX_BYTES:
         raise ItemError("XML 超过 512 KiB 限制")
@@ -142,7 +154,7 @@ def read_item(data):
         ident = el.get("identifier", "")
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]{0,127}", ident) or ident in labels:
             raise ItemError(f"重复或超出本工具 ASCII 范围的选项标识 {ident!r}")
-        labels[ident] = " ".join("".join(el.itertext()).split())
+        labels[ident] = " ".join(choice_text(el).split()) or "〔无可读标签〕"
     if not 1 <= len(labels) <= MAX_CHOICES:
         raise ItemError(f"选项数应在 1 至 {MAX_CHOICES} 之间")
     lo, maximum = integer(interaction, "minChoices"), integer(interaction, "maxChoices")
