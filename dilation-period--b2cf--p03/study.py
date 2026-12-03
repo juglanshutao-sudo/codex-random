@@ -43,6 +43,24 @@ def survey(dest):
     print(json.dumps(dict(sorted(totals.items()))))
 
 
+def reject_constant(value):
+    raise ValueError(f"non-finite coordinate {value}")
+
+
+def affine_certificate(grid, scale):
+    source = [tuple(scale*z for z in pt) for pt in family(grid)]
+    target = [tuple(scale*z for z in pt) for pt in move(family(grid),"Cx-",grid)]
+    def transform(pt):
+        x,y = pt
+        return scale*grid - x - (grid-1)*y, y
+    mapped = [transform(pt) for pt in source]
+    assert sorted(mapped) == sorted(target) and all(transform(transform(p)) == p for p in source)
+    encode = lambda pts: [[str(x),str(y)] for x,y in pts]
+    return dict(grid=grid, scale=scale, matrix=[[-1,1-grid],[0,1]],
+                translation=[scale*grid,0], determinant=-1, involution=True,
+                source=encode(source), image=encode(mapped), target=encode(target))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command",required=True)
@@ -54,7 +72,16 @@ def main():
     inp.add_argument("--file",type=Path,help='JSON array of 3 pairs; fractions may be strings')
     check.add_argument("--move",choices=MOVES)
     check.add_argument("--control",action="store_true")
+    check.add_argument("--budget", type=int, default=2_000_000, help="maximum estimated scan visits")
+    proof = subs.add_parser("proof", help="certify the Cx- integral affine equivalence")
+    proof.add_argument("--grid", type=int, required=True)
+    proof.add_argument("--scale", type=int, default=1)
     args = parser.parse_args()
+    if args.command == "proof":
+        if args.grid < 2 or args.scale < 1:
+            parser.error("proof requires grid >= 2 and scale >= 1")
+        print(json.dumps(affine_certificate(args.grid, args.scale), indent=2))
+        return
     if args.command=="survey":
         survey(args.output)
         return
@@ -62,7 +89,7 @@ def main():
         parser.error("--move and --control require --grid")
     try:
         if args.file:
-            data=json.loads(args.file.read_text(encoding='utf8'),parse_float=F)
+            data=json.loads(args.file.read_text(encoding='utf8'),parse_float=F, parse_constant=reject_constant)
             if not isinstance(data,list) or any(not isinstance(pair,list) for pair in data):
                 raise ValueError("expected an array of vertex pairs")
             if any(isinstance(z,bool) for pair in data for z in pair):
@@ -72,7 +99,7 @@ def main():
             pts=family(args.grid,args.control)
             if args.move:
                 pts=move(pts,args.move,args.grid)
-        res=analyze(pts)
+        res=analyze(pts, args.budget)
         if 'closed' in res:
             res['boundary']=[None]+[n-i for n,i in zip(res['closed'][1:],res['interior'][1:])]
         print(json.dumps(res,indent=2))

@@ -76,7 +76,7 @@ def mismatch(values, p):
                  if values[r] != values[(r+p)%len(values)]), None)
 
 
-def analyze(points):
+def analyze(points, budget=2_000_000):
     if len(points) != 3 or any(len(pt) != 2 for pt in points):
         raise ValueError("expected three vertices of two coordinates each")
     d = lcm(*(z.denominator for point in points for z in point))
@@ -85,6 +85,17 @@ def analyze(points):
     result = {"points":[[str(z) for z in pt] for pt in points], "denominator":d}
     if not signed:
         return dict(result, label="degenerate")
+    # Bound the row sweeps at all dilations and the three rectangular oracle scans.
+    # Translation does not affect these upper bounds.
+    width = max(x for x, y in points) - min(x for x, y in points)
+    height = max(y for x, y in points) - min(y for x, y in points)
+    last = 5*d-1
+    row_visits = 2*((last+1) + ceil_div(height.numerator*last*(last+1), 2*height.denominator))
+    oracle_visits = sum((2 + int(t*width))*(2 + int(t*height)) for t in (1,2,3))
+    estimate = row_visits + oracle_visits
+    if estimate > budget:
+        raise ValueError(f"denominator {d}: estimated {estimate} scan visits exceed budget {budget}; "
+                         "use fractional coordinates or explicitly raise --budget")
     if signed < 0:
         vertices.reverse()
     area = F(abs(signed),2*d*d)

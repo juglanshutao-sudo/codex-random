@@ -29,3 +29,5 @@ denominator 是六个最简坐标分母的最小公倍数 d，period 是最小�
 二维有理 Ehrhart 定理保证 d 为一个周期，且每个余类上次数为二。若三个间隔 d 的闭点数为 u、v、w，则 a=(w−2v+u)/(2d²)，b=(v−u)/d−a(2r+d)，c=u−ar²−br。在同一个自变量 t 下逐系数比对，排除的因子无需对更多 t 作猜测。额外留点、负伸缩互反、面积和逐点枚举用来查找实现错误。[预登记与来源](PROTOCOL.md)
 
 程序以实际分母 d 为单位分配 5d 个伸缩试验，逐次扫描整数 y 行，小倍数再扫描整数包围盒，时间随分母、纵高和小倍数的包围盒面积增长。适合小分母三角形。共线和重复顶点输出 degenerate，无二维拟周期结论。数据由标准库按公式确定性生成，可从源码重建。[阶段记录](ITERATIONS.md)
+
+`python -B study.py inspect --file examples/partial-period.json` 可检查真正的部分塌缩。输入有限十进制会保留精确分母；默认预先估计扫描行与小规模格点预言机访问量，超过 2,000,000 时报告输入错误。可使用精确分数字符串，或按资源条件显式传入 `--budget`。坐标中不接受 Infinity 或 NaN。用 `python -B study.py proof --grid 19 --scale 31` 查看整个 Cx− 族的整点双射。
