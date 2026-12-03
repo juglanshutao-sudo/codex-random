@@ -5,10 +5,17 @@
   "project_id": "20261202-1b487f9b-P03",
   "batch_id": "20261202-1b487f9b",
   "owner": "/root/p03",
-  "keywords": ["占域模型", "重复访问", "似然剖面", "可辨识性", "野外调查设计"],
-  "status": "awaiting_final_verification",
+  "keywords": [
+    "占域模型",
+    "重复访问",
+    "似然剖面",
+    "可辨识性",
+    "野外调查设计"
+  ],
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python3 quadrats.py examples/low_detect.csv --drop 1",
   "demo": "results/likelihood.png",
-  "review": "reviews/"
+  "review": "reviews/README.md",
+  "validated_source_commit": "c6bbcacfca75ffc8be4e7c2b2b6b8dac5f541f21"
 }

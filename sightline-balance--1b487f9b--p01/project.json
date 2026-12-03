@@ -1,14 +1,22 @@
 {
-  "title":"双桩视距台",
-  "category":"F",
-  "core_mechanism":"前后视距差传播视准轴误差，利用独立双桩原始读数估计斜率，对照局部平衡、全程平衡与恒偏布站",
-  "project_id":"20261202-1b487f9b-P01",
-  "batch_id":"20261202-1b487f9b",
-  "owner":"/root/p01",
-  "keywords":["测量学","水准仪","双桩法","视距平衡","热漂移","配对模拟"],
-  "status":"V3 待独立终验",
-  "version":"V3",
-  "run":"python3 -B sightline.py && python3 -B study.py",
-  "demo":"results/study/calibration.svg",
-  "review":"reviews/"
+  "title": "双桩视距台",
+  "category": "F",
+  "core_mechanism": "前后视距差传播视准轴误差，利用独立双桩原始读数估计斜率，对照局部平衡、全程平衡与恒偏布站",
+  "project_id": "20261202-1b487f9b-P01",
+  "batch_id": "20261202-1b487f9b",
+  "owner": "/root/p01",
+  "keywords": [
+    "测量学",
+    "水准仪",
+    "双桩法",
+    "视距平衡",
+    "热漂移",
+    "配对模拟"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python3 -B sightline.py && python3 -B study.py",
+  "demo": "results/study/calibration.svg",
+  "review": "reviews/README.md",
+  "validated_source_commit": "c6bbcacfca75ffc8be4e7c2b2b6b8dac5f541f21"
 }
