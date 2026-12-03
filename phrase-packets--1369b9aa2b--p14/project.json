@@ -1,14 +1,21 @@
 {
-  "title":"短语分包台 · Phrase Packets",
-  "category":"G",
-  "batch_id":"20261202-1369b9aa2b",
-  "project_id":"20261202-1369b9aa2b-P14",
-  "slot":"P14",
-  "owner":"/root/p14",
-  "core_mechanism":"精确有理权重的 Tunstall 满前缀树，用定宽短语编号与真实符号数帧头回收末短语并逐项计费",
-  "keywords":["Tunstall","变长到定长","有限帧","前缀树","编码回放"],
-  "status":"V1 已冻结待独立复验",
-  "version":"V1",
-  "run":"python3 -B packets.py replay examples/relay-model.json examples/relay-window.pp",
-  "demo":"evidence/relay-replay.json"
+  "title": "短语分包台 · Phrase Packets",
+  "category": "G",
+  "batch_id": "20261202-1369b9aa2b",
+  "project_id": "20261202-1369b9aa2b-P14",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "core_mechanism": "精确有理权重的 Tunstall 满前缀树，用定宽短语编号与真实符号数帧头回收末短语并逐项计费，可选绑定有序模型摘要",
+  "keywords": [
+    "Tunstall",
+    "变长到定长",
+    "有限帧",
+    "前缀树",
+    "编码回放"
+  ],
+  "status": "V3 已冻结待最终独立复核",
+  "version": "V3",
+  "run": "python3 -B packets.py replay --bound examples/relay-model.json examples/relay-window.bound.pp",
+  "demo": "evidence/relay-bound-replay.json",
+  "review": "../_lab/batches/20261202-1369b9aa2b/reviews/P14/root-v1.md"
 }

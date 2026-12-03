@@ -11,6 +11,15 @@ TIE_TOL = 64 * np.finfo(float).eps
 WEAK_GAP = 1e-6
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"重复 JSON 字段 {key!r}")
+        result[key] = value
+    return result
+
+
 def number(x, field):
     if isinstance(x, bool) or not isinstance(x, (int, float)):
         raise ValueError(f"{field} 需要有限数字")
@@ -73,15 +82,24 @@ def basis_member(projector):
     return q if q[index] >= 0 else -q
 
 
-def spectrum(cross_moment):
-    b = cross_moment
-    tr = np.trace(b)
-    z = [b[2,1]-b[1,2], b[0,2]-b[2,0], b[1,0]-b[0,1]]
-    k = np.zeros((4,4))
-    k[:3,:3] = b + b.T - tr * np.eye(3)
-    k[:3,3] = k[3,:3] = z
-    k[3,3] = tr
+def spectrum(b):
+    # Accept either one moment or a batch of independent 3×3 moments.
+    trace = np.trace(b, axis1=-2, axis2=-1)
+    z = np.stack([b[...,2,1]-b[...,1,2], b[...,0,2]-b[...,2,0],
+                  b[...,1,0]-b[...,0,1]], axis=-1)
+    k = np.empty((*b.shape[:-2], 4, 4))
+    k[...,:3,:3] = b + b.swapaxes(-1,-2) - trace[...,None,None] * np.eye(3)
+    k[...,:3,3] = k[...,3,:3] = z
+    k[...,3,3] = trace
     return np.linalg.eigh(k)
+
+
+def classify(eigen):
+    if eigen[-2] >= eigen[-1] - TIE_TOL:
+        return "numerically_tied"
+    if eigen[-1] - eigen[-2] < WEAK_GAP:
+        return "weakly_constrained"
+    return "resolved"
 
 
 def separation(q, p):
@@ -90,12 +108,22 @@ def separation(q, p):
     return math.degrees(4 * math.asin(min(1., chord / 2)))
 
 
-def fit(refs, measured, weights):
+def normalized_weights(weights):
     scaled = weights / weights.max()
     fractions = scaled / np.sum(scaled)
     if not np.all(fractions > 0):
         raise ValueError("权重动态范围超过可表达的相对精度")
-    eigen, vectors = spectrum((measured.T * fractions) @ refs)
+    return fractions
+
+
+def cross_moment(refs, measured, fractions):
+    # Pairwise reduction on the contiguous, observation axis limits accumulation error.
+    return np.array([[np.sum(fractions * m * r) for r in refs.T] for m in measured.T])
+
+
+def fit(refs, measured, weights):
+    fractions = normalized_weights(weights)
+    eigen, vectors = spectrum(cross_moment(refs, measured, fractions))
     gap = float(eigen[-1] - eigen[-2])
     active = vectors[:, eigen >= eigen[-1] - TIE_TOL]
     projector = active @ active.T
@@ -106,22 +134,58 @@ def fit(refs, measured, weights):
     sines = np.linalg.norm(np.cross(predicted, measured), axis=1)
     cosines = np.sum(predicted * measured, axis=1)
     angles = np.degrees(np.arctan2(sines, cosines))
-    status = "resolved"
+    status = classify(eigen)
     alt = None
     if active.shape[1] > 1:
-        status = "numerically_tied"
         other = basis_member(projector - np.outer(q,q))
         alt_matrix = rotation(other)
         alt_losses = 0.5 * np.sum((refs @ alt_matrix.T - measured)**2, axis=1)
         alt = {"quaternion_xyzw":other.tolist(), "rotation_matrix":alt_matrix.tolist(),
                "mean_loss": float(fractions @ alt_losses), "separation_deg":separation(q, other)}
-    elif gap < WEAK_GAP:
-        status = "weakly_constrained"
     result = {"status":status, "rotation_matrix":matrix.tolist(), "quaternion_xyzw":q.tolist(),
               "mean_loss":float(fractions @ errors), "spectral_minimum":float(1 - eigen[-1]),
               "eigenvalues":eigen.tolist(), "normalized_gap":gap,
               "resolved_top_dimension":active.shape[1], "alternate":alt}
     return result, fractions, angles, predicted, errors
+
+
+def omission_results(names, refs, measured, weights, fractions, full):
+    if len(names) == 1:
+        return []
+    total = cross_moment(refs, measured, fractions)
+    dominant = int(np.argmax(fractions))
+    # Removing a dominant row can erase *all* other rows in floating-point subtraction.
+    # Recompute its complement once, scaling to the largest remaining original weight.
+    special = None
+    if fractions[dominant] > 0.5:
+        keep = np.arange(len(names)) != dominant
+        special = cross_moment(refs[keep], measured[keep], normalized_weights(weights[keep]))
+    q_full = np.asarray(full["quaternion_xyzw"])
+    changes = []
+    for start in range(0, len(names), 256):
+        block = slice(start, start + 256)
+        f = fractions[block, None, None]
+        moments = total - f * measured[block,:,None] * refs[block,None,:]
+        remainder = 1 - f
+        if special is not None and start <= dominant < start + len(moments):
+            i = dominant - start
+            moments[i] = special
+            remainder[i] = 1
+        eigenvalues, vectors = spectrum(moments / remainder)
+        for j, eigen in enumerate(eigenvalues):
+            i = start + j
+            status = classify(eigen)
+            angle = shift = None
+            if status != "numerically_tied":
+                q = vectors[j,:,-1]
+                predicted = rotation(q) @ refs[i]
+                angle = math.degrees(math.atan2(np.linalg.norm(np.cross(predicted, measured[i])),
+                                                predicted @ measured[i]))
+                if full["status"] != "numerically_tied":
+                    shift = separation(q_full, q)
+            changes.append({"removed":names[i], "status":status, "gap":float(eigen[-1] - eigen[-2]),
+                            "rotation_shift_deg":shift, "held_out_angle_deg":angle})
+    return changes
 
 
 def solve(document, leave_out=False):
@@ -133,16 +197,9 @@ def solve(document, leave_out=False):
          "weighted_loss":float(w*e)}
         for n,w,a,p,e in zip(names, fractions, angles, predictions, errors)]
     if leave_out:
-        changes = []
-        if len(names) > 1:
-            for index, name in enumerate(names):
-                keep = np.arange(len(names)) != index
-                reduced, *_ = fit(refs[keep], measured[keep], weights[keep])
-                comparable = "numerically_tied" not in [result["status"], reduced["status"]]
-                shift = separation(np.array(result["quaternion_xyzw"]), np.array(reduced["quaternion_xyzw"]))
-                changes.append({"removed":name, "status":reduced["status"], "gap":reduced["normalized_gap"],
-                                "rotation_shift_deg":shift if comparable else None})
+        changes = omission_results(names, refs, measured, weights, fractions, result)
         result["leave_one_out"] = changes
+        result["leave_one_out_status"] = "complete" if changes else "no_remaining_observations"
     return result
 
 
@@ -160,11 +217,15 @@ def summary(report):
     if alt:
         print(f"备选旋转相距 {alt['separation_deg']:.5f}°；它的加权平均损失为 {alt['mean_loss']:.8g}")
     if "leave_one_out" in report:
-        print("逐条剔除后的方向变化")
+        print("逐条剔除后的方向变化与留出预测误差")
+        if report["leave_one_out_status"] == "no_remaining_observations":
+            print("  只有一条观测，剔除后没有剩余观测可供拟合。")
         for item in report["leave_one_out"]:
             shift = item["rotation_shift_deg"]
             value = "多解，无法唯一比较" if shift is None else f"{shift:.5f}°"
-            print(f"  {item['removed']:20s} {value}")
+            angle = item["held_out_angle_deg"]
+            predicted = "多解" if angle is None else f"{angle:.5f}°"
+            print(f"  {item['removed']:20s} 姿态位移 {value}   留出误差 {predicted}")
 
 
 def main():
@@ -175,10 +236,10 @@ def main():
     args = parser.parse_args()
     try:
         if args.input == "-":
-            doc = json.load(sys.stdin)
+            doc = json.load(sys.stdin, object_pairs_hook=unique_fields)
         else:
             with open(args.input, encoding="utf-8") as source:
-                doc = json.load(source)
+                doc = json.load(source, object_pairs_hook=unique_fields)
         report = solve(doc, args.leave_one_out)
         if args.json:
             print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))

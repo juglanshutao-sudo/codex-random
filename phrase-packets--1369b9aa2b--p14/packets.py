@@ -1,10 +1,20 @@
 """Finite Tunstall phrase coding with a shared ordered source model."""
 import argparse
 import heapq
+import hashlib
 import json
+import os
+import stat
+import tempfile
 import sys
 from fractions import Fraction
+from math import gcd
 from pathlib import Path
+
+
+BOUND_VERSION = 0xB1
+TAG_BYTES = 8
+BOUND_PREFIX_BYTES = 1 + TAG_BYTES
 
 
 class PacketError(ValueError):
@@ -35,6 +45,8 @@ class Codebook:
             weights.append(weight)
         self.width = width
         self.ranks = {s: i for i, s in enumerate(self.symbols)}
+        divisor = gcd(*weights)
+        self.relative_weights = [weight // divisor for weight in weights]
         total = sum(weights)
         marginal = [Fraction(w, total) for w in weights]
         heap = [(-Fraction(1), ())]
@@ -50,6 +62,20 @@ class Codebook:
         self.ids = {word: code for code, word in enumerate(self.words)}
         self.probabilities = [p for _, p in ordered]
         self.mean = sum(len(word) * p for word, p in ordered)
+
+    def model_tag(self):
+        """Hash a length-delimited, versioned description of the shared model."""
+        digest = hashlib.sha256(b"PhrasePackets/model/1\0")
+        digest.update(bytes([self.width, len(self.symbols)]))
+        for symbol, weight in zip(self.symbols, self.relative_weights):
+            try:
+                token = symbol.encode("utf-8")
+            except UnicodeEncodeError as exc:
+                raise PacketError("bound models require Unicode scalar values in symbols") from exc
+            digest.update(len(token).to_bytes(4, "big"))
+            digest.update(token)
+            digest.update(weight.to_bytes(2, "big"))
+        return digest.digest()[:TAG_BYTES]
 
     def names(self, word):
         return [self.symbols[rank] for rank in word]
@@ -68,10 +94,14 @@ class Codebook:
                 "iid_payload_bits_per_symbol": str(self.width / self.mean)}
 
 
-def encode(book, source):
+def encode(book, source, *, bound=False):
     if not isinstance(source, list) or len(source) > 0xffffffff:
         raise PacketError("source must be a JSON array with at most 2**32-1 symbols")
-    data = bytearray(len(source).to_bytes(4, "big"))
+    data = bytearray()
+    if bound:
+        data.append(BOUND_VERSION)
+        data.extend(book.model_tag())
+    data.extend(len(source).to_bytes(4, "big"))
     word = ()
     buffer = 0
     size = 0
@@ -95,11 +125,24 @@ def encode(book, source):
     return bytes(data)
 
 
-def decode(book, data, trace=False):
-    if len(data) < 4:
-        raise PacketError("truncated 32-bit symbol count")
-    n = int.from_bytes(data[:4], "big")
-    pos = 32
+def decode(book, data, trace=False, *, bound=False):
+    offset = 0
+    if bound:
+        if not data:
+            raise PacketError("truncated bound format marker")
+        if data[0] != BOUND_VERSION:
+            raise PacketError(f"unsupported bound format marker 0x{data[0]:02x}; expected 0xb1")
+        if len(data) < BOUND_PREFIX_BYTES:
+            raise PacketError("truncated 64-bit model tag")
+        received = data[1:BOUND_PREFIX_BYTES]
+        expected = book.model_tag()
+        if received != expected:
+            raise PacketError(f"model tag mismatch: frame {received.hex()}, local {expected.hex()}")
+        offset = BOUND_PREFIX_BYTES
+    if len(data) < offset + 4:
+        raise PacketError(f"truncated 32-bit symbol count at frame bit {offset * 8}")
+    n = int.from_bytes(data[offset:offset + 4], "big")
+    pos = (offset + 4) * 8
     source = []
     rows = []
     while len(source) < n:
@@ -129,21 +172,55 @@ def decode(book, data, trace=False):
     return source, rows
 
 
-def cost(n, payload):
+def cost(n, payload, bound=False):
     align = -payload % 8
-    total = 32 + payload + align
-    return {"source_symbols": n, "header_bits": 32, "payload_bits": payload,
+    metadata = {"format_bits": 8, "model_tag_bits": 8 * TAG_BYTES} if bound else {}
+    total = 32 + payload + align + sum(metadata.values())
+    return {"source_symbols": n, "header_bits": 32, **metadata, "payload_bits": payload,
             "alignment_bits": align, "frame_bits": total, "frame_bytes": total // 8,
             "frame_bits_per_symbol": str(Fraction(total, n)) if n else None}
 
 
-def replay(book, data):
-    source, rows = decode(book, data, trace=True)
+def replay(book, data, *, bound=False):
+    source, rows = decode(book, data, trace=True, bound=bound)
+    identity = {"format": "bound-v1", "verified_model_tag": data[1:BOUND_PREFIX_BYTES].hex()} if bound else {}
     symbol_width = (len(book.symbols) - 1).bit_length()
-    return {"frame_hex": data.hex(" "), "iid_payload_bits_per_symbol": str(book.width / book.mean),
-            "tunstall": cost(len(source), book.width * len(rows)),
-            "fixed_symbol_baseline": cost(len(source), symbol_width * len(source)),
+    return {**identity, "frame_hex": data.hex(" "), "iid_payload_bits_per_symbol": str(book.width / book.mean),
+            "tunstall": cost(len(source), book.width * len(rows), bound),
+            "fixed_symbol_baseline": cost(len(source), symbol_width * len(source), bound),
             "baseline_symbol_width": symbol_width, "phrases": rows}
+
+
+def write_frame(output, packet, inputs):
+    """Publish a fully written frame in one rename, after protecting source aliases."""
+    try:
+        target = Path(output).resolve()
+    except RuntimeError as exc:
+        raise PacketError(f"cannot resolve output path {output}: {exc}") from exc
+    try:
+        current = target.stat()
+    except FileNotFoundError:
+        current = None
+    if current is not None:
+        for source in inputs:
+            if os.path.samestat(current, Path(source).stat()):
+                raise PacketError(f"output {output} aliases input {source}")
+        if not stat.S_ISREG(current.st_mode):
+            raise PacketError(f"output is not a regular file: {output}")
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".phrase-packet-",
+                                         delete=False) as stream:
+            temp_path = Path(stream.name)
+            stream.write(packet)
+            stream.flush()
+            if current is not None:
+                os.chmod(temp_path, current.st_mode & 0o777)
+            os.fsync(stream.fileno())
+        os.replace(temp_path, target)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
 
 
 def read_json(path):
@@ -158,6 +235,8 @@ def cli():
                           ("decode", "recover source tokens from a frame"),
                           ("replay", "inspect phrase intervals and measured costs")):
         command = sub.add_parser(op, help=help_text)
+        command.add_argument("--bound", action="store_true",
+                             help="use bound-v1 framing with a verified 64-bit shared-model tag")
         command.add_argument("model", help="JSON model with ordered alphabet and bits")
         if op == "encode":
             command.add_argument("message", help="JSON array of token strings")
@@ -169,16 +248,18 @@ def cli():
         book = Codebook(read_json(args.model))
         if args.operation == "book":
             result = book.describe()
+            if args.bound:
+                result["model_tag"] = book.model_tag().hex()
         elif args.operation == "encode":
-            packet = encode(book, read_json(args.message))
-            Path(args.output).write_bytes(packet)
+            packet = encode(book, read_json(args.message), bound=args.bound)
+            write_frame(args.output, packet, (args.model, args.message))
             result = {"frame_bytes": len(packet), "output": args.output}
         else:
             data = Path(args.frame).read_bytes()
             if args.operation == "decode":
-                result, _ = decode(book, data)
+                result, _ = decode(book, data, bound=args.bound)
             else:
-                result = replay(book, data)
+                result = replay(book, data, bound=args.bound)
         print(json.dumps(result, indent=2))
     except (OSError, ValueError) as exc:
         print(f"phrase-packets: {exc}", file=sys.stderr)

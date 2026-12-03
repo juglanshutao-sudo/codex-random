@@ -1,0 +1,22 @@
+test_acts_reference_to_measured (__main__.RotorChecks.test_acts_reference_to_measured) ... ok
+test_bad_direction (__main__.RotorChecks.test_bad_direction) ... ok
+test_duplicate_field_stdin_and_file (__main__.RotorChecks.test_duplicate_field_stdin_and_file) ... ok
+test_omission_predicts_heldout_and_recovers_from_dominant_weight (__main__.RotorChecks.test_omission_predicts_heldout_and_recovers_from_dominant_weight) ... ERROR
+test_single_axis_witness (__main__.RotorChecks.test_single_axis_witness) ... ok
+test_single_leaveout_explains_empty_remainder (__main__.RotorChecks.test_single_leaveout_explains_empty_remainder) ... ok
+test_weak_geometry (__main__.RotorChecks.test_weak_geometry) ... ok
+test_weighted_reflection_and_svd (__main__.RotorChecks.test_weighted_reflection_and_svd) ... ok
+
+======================================================================
+ERROR: test_omission_predicts_heldout_and_recovers_from_dominant_weight (__main__.RotorChecks.test_omission_predicts_heldout_and_recovers_from_dominant_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_rotor.py", line 91, in test_omission_predicts_heldout_and_recovers_from_dominant_weight
+    self.assertAlmostEqual(after[0]["held_out_angle_deg"], 90)
+                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'held_out_angle_deg'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.863s
+
+FAILED (errors=1)

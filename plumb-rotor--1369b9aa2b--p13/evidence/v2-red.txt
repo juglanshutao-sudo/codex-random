@@ -1,0 +1,29 @@
+test_acts_reference_to_measured (__main__.RotorChecks.test_acts_reference_to_measured) ... ok
+test_bad_direction (__main__.RotorChecks.test_bad_direction) ... ok
+test_duplicate_field_stdin_and_file (__main__.RotorChecks.test_duplicate_field_stdin_and_file) ... FAIL
+test_single_axis_witness (__main__.RotorChecks.test_single_axis_witness) ... ok
+test_single_leaveout_explains_empty_remainder (__main__.RotorChecks.test_single_leaveout_explains_empty_remainder) ... ERROR
+test_weak_geometry (__main__.RotorChecks.test_weak_geometry) ... ok
+test_weighted_reflection_and_svd (__main__.RotorChecks.test_weighted_reflection_and_svd) ... ok
+
+======================================================================
+ERROR: test_single_leaveout_explains_empty_remainder (__main__.RotorChecks.test_single_leaveout_explains_empty_remainder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_rotor.py", line 79, in test_single_leaveout_explains_empty_remainder
+    self.assertEqual(report["leave_one_out_status"], "no_remaining_observations")
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'leave_one_out_status'
+
+======================================================================
+FAIL: test_duplicate_field_stdin_and_file (__main__.RotorChecks.test_duplicate_field_stdin_and_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_rotor.py", line 70, in test_duplicate_field_stdin_and_file
+    self.assertEqual(result.returncode, 2, source)
+AssertionError: 0 != 2 : -
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.642s
+
+FAILED (failures=1, errors=1)

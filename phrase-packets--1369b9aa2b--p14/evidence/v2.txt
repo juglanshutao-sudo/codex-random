@@ -1,0 +1,20 @@
+Root review: ../_lab/batches/20261202-1369b9aa2b/reviews/P14/root-v1.md
+V1 repro on a disposable copy: ["hold"] used as both message and output; return code 0, source became 0000000100.
+V2: compare resolved destination inode/device with both source files; write, flush, fsync and close a sibling temporary file, then os.replace. Existing unrelated output symlink continues to point to its updated target; existing mode bits 0777 are retained. New files inherit private temporary-file mode.
+Fault injection: KeyboardInterrupt during fsync and OSError at rename; previous bytes and directory contents preserved in both cases.
+Reproduce from this directory: python3 -B -m unittest -v test_output test_packets
+test_interruption_never_replaces_previous_output (test_output.OutputTests.test_interruption_never_replaces_previous_output) ... ok
+test_paths_and_aliases (test_output.OutputTests.test_paths_and_aliases) ... ok
+test_all_sources (test_packets.TestPackets.test_all_sources) ... ok
+test_bad_model_or_source (test_packets.TestPackets.test_bad_model_or_source) ... ok
+test_handbook (test_packets.TestPackets.test_handbook) ... ok
+test_malformed_frames (test_packets.TestPackets.test_malformed_frames) ... ok
+test_optimum_by_enumeration (test_packets.TestPackets.test_optimum_by_enumeration) ... ok
+test_tie_order (test_packets.TestPackets.test_tie_order) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.293s
+
+OK
+d904770f32e6ee6ac3f697b288071bb2f7e66137c199ea197af48fa78ff3e60e  test_output.py
+c6abfd0c63bfea382d2c975e755179b084e7604815f21bf786fc26274b97798f  packets.py
