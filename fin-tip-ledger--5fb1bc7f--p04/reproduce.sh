@@ -27,3 +27,9 @@ python3 ledger.py replay "$out/insulated"
 python3 ledger.py sweep --out "$out/sweep"
 python3 ledger.py replay "$out/sweep"
 python3 test_ledger.py
+python3 ledger.py bounds examples/cold.json --out "$out/cold-bounds"
+python3 ledger.py replay "$out/cold-bounds"
+python3 ledger.py band examples/cold.json --tolerance 0.01 --out "$out/cold-band"
+python3 ledger.py replay "$out/cold-band"
+python3 -m unittest -v test_boundary test_band
+python3 evidence/v3/validation.py "$out/interval-check.csv"

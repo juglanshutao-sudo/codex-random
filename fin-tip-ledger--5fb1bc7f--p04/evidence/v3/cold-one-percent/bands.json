@@ -1,0 +1,24 @@
+{
+  "mL": 0.3,
+  "Bi_side": 0.03499999999999998,
+  "rho_equal_flux": 0.9884943851366762,
+  "rho_equal_accuracy": 0.4812832159882413,
+  "input_rho": 0.9,
+  "corrected_bias": "magnitude_high",
+  "lower_absolute_error": "corrected",
+  "tolerance": 0.01,
+  "intervals": {
+    "adiabatic": {
+      "lower": 0.0,
+      "upper": 0.01720326842723228,
+      "input_within": false
+    },
+    "corrected": {
+      "lower": 0.9595126890453016,
+      "upper": 1.0181513647446065,
+      "input_within": false
+    }
+  },
+  "upper_null_means": "unbounded",
+  "endpoints": "inclusive"
+}

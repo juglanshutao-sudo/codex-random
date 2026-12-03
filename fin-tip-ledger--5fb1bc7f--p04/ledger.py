@@ -12,6 +12,8 @@ from itertools import product
 from pathlib import Path
 
 from fin_model import Case, compute
+from tip_boundary import TipBoundary, boundary_witnesses
+from tip_band import evaluate_band
 
 
 ROOT = Path(__file__).resolve().parent
@@ -38,6 +40,24 @@ def case_bundle(out, c):
     write_json(out/"summary.json", row)
     write_rows(out/"profile.csv", series)
     return f"Robin {row['q_robin_W']:.9g} W，有限体积 {row['q_fvm_W']:.9g} W，收支差 {row['balance_W']:.3g} W"
+
+
+def bounds_bundle(out, c):
+    model = TipBoundary.from_case(c)
+    write_json(out/"boundary_case.json", c.input_record())
+    write_json(out/"boundaries.json", model.report(c))
+    write_rows(out/"witnesses.csv", boundary_witnesses(c, model))
+    return f"等绝对误差比 {model.rho_equal_accuracy:.10g}，修正长度零偏差比 {model.rho_equal_flux:.10g}"
+
+
+def band_bundle(out, c, tolerance):
+    report, witnesses = evaluate_band(c,tolerance)
+    write_json(out/"band_request.json", {"case":c.input_record(),"tolerance":tolerance})
+    write_json(out/"bands.json",report)
+    write_rows(out/"witnesses.csv",witnesses)
+    band = report["intervals"]["corrected"]
+    high = "∞)" if band["upper"] is None else f"{band['upper']:.10g}]"
+    return f"修正长度法 |相对误差| ≤ {tolerance:.6g} 的系数比区间 [{band['lower']:.10g}, {high}"
 
 
 def scan_case(fixture, length_group, bi, ratio, n):
@@ -118,12 +138,19 @@ def replay(target):
     root = Path(target)
     with tempfile.TemporaryDirectory() as temp:
         expected = Path(temp)
-        if (root/"case.json").is_file():
+        if (root/"band_request.json").is_file():
+            request = read_json(root/"band_request.json")
+            if not isinstance(request,dict) or request.keys()!={"case","tolerance"}:
+                raise ValueError("band_request.json 缺少有效算例或容限")
+            band_bundle(expected,Case.parse(request["case"]),request["tolerance"])
+        elif (root/"boundary_case.json").is_file():
+            bounds_bundle(expected, Case.parse(read_json(root/"boundary_case.json")))
+        elif (root/"case.json").is_file():
             case_bundle(expected, Case.parse(read_json(root/"case.json")))
         elif (root/"protocol.json").is_file():
             scan_bundle(expected)
         else:
-            raise ValueError("目录缺少 case.json 或 protocol.json")
+            raise ValueError("目录缺少可重算的输入 JSON")
         names = sorted(p.name for p in expected.iterdir())
         failed = [n for n in names if not (root/n).is_file() or (root/n).read_bytes()!=(expected/n).read_bytes()]
         if failed:
@@ -137,6 +164,13 @@ def main(argv=None):
     solve = subs.add_parser("solve",help="计算一个 JSON 算例，导出温度剖面与收支")
     solve.add_argument("case",type=Path)
     solve.add_argument("--out",required=True,type=Path,help="新输出目录")
+    bounds = subs.add_parser("bounds",help="求连续尖端系数比上的偏差零点与选法交点")
+    bounds.add_argument("case",type=Path)
+    bounds.add_argument("--out",required=True,type=Path,help="新输出目录")
+    band = subs.add_parser("band",help="求两种近似满足绝对相对误差容限的完整系数比区间")
+    band.add_argument("case",type=Path)
+    band.add_argument("--tolerance",type=float,default=.01,help="非负相对误差，例如 0.01 表示 1%%（默认值）")
+    band.add_argument("--out",required=True,type=Path,help="新输出目录")
     sweep = subs.add_parser("sweep",help="执行完整预注册扫描并列出超过 1% 的参数")
     sweep.add_argument("--out",required=True,type=Path,help="新输出目录")
     check = subs.add_parser("replay",help="重新读取一个导出包并逐文件重算核验")
@@ -146,6 +180,12 @@ def main(argv=None):
         if args.cmd == "solve":
             c = Case.parse(read_json(args.case))
             export(args.out,lambda out:case_bundle(out,c))
+        elif args.cmd == "bounds":
+            c = Case.parse(read_json(args.case))
+            export(args.out,lambda out:bounds_bundle(out,c))
+        elif args.cmd == "band":
+            c = Case.parse(read_json(args.case))
+            export(args.out,lambda out:band_bundle(out,c,args.tolerance))
         elif args.cmd == "sweep":
             export(args.out,scan_bundle)
         else:

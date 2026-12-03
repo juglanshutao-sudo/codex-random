@@ -1,0 +1,67 @@
++ python3 --version
+Python 3.12.14
++ python3 v0_probe.py
+h_tip=200 Robin=0.945246682760 FVM32=0.945215330183 adiabatic=0.812998965154 corrected=0.944826945605 W
+h_tip=0 Robin=0.812998965154 FVM32=0.812967118613 adiabatic=0.812998965154 corrected=0.944826945605 W
++ python3 ledger.py solve examples/pin.json --out /tmp/lab41-p04-refine/final-verified/pin
+Robin 0.945246683 W，有限体积 0.94521533 W，收支差 -6.66e-16 W
+/tmp/lab41-p04-refine/final-verified/pin
++ python3 ledger.py replay /tmp/lab41-p04-refine/final-verified/pin
+重新打开并从输入重算一致：case.json、profile.csv、summary.json
++ python3 ledger.py solve examples/plate.json --out /tmp/lab41-p04-refine/final-verified/plate
+Robin -1.53070241 W，有限体积 -1.53065155 W，收支差 -1.67e-15 W
+/tmp/lab41-p04-refine/final-verified/plate
++ python3 ledger.py replay /tmp/lab41-p04-refine/final-verified/plate
+重新打开并从输入重算一致：case.json、profile.csv、summary.json
++ python3 - /tmp/lab41-p04-refine/final-verified/pin/case.json /tmp/lab41-p04-refine/final-verified/insulated.json
++ python3 ledger.py solve /tmp/lab41-p04-refine/final-verified/insulated.json --out /tmp/lab41-p04-refine/final-verified/insulated
+Robin 0.812998965 W，有限体积 0.812967119 W，收支差 -3.33e-16 W
+/tmp/lab41-p04-refine/final-verified/insulated
++ python3 ledger.py replay /tmp/lab41-p04-refine/final-verified/insulated
+重新打开并从输入重算一致：case.json、profile.csv、summary.json
++ python3 ledger.py sweep --out /tmp/lab41-p04-refine/final-verified/sweep
+60 个物理条件，240 次网格求解，修正长度法在 30 个条件的误差超过 1%
+/tmp/lab41-p04-refine/final-verified/sweep
++ python3 ledger.py replay /tmp/lab41-p04-refine/final-verified/sweep
+重新打开并从输入重算一致：grids.csv、models.csv、protocol.json、results.json、threshold.csv
++ python3 test_ledger.py
+test_direct_single_cell (__main__.Physics.test_direct_single_cell) ... ok
+test_incompatible_geometry_field_and_types (__main__.Physics.test_incompatible_geometry_field_and_types) ... ok
+test_long_fin_avoids_hyperbolic_overflow (__main__.Physics.test_long_fin_avoids_hyperbolic_overflow) ... ok
+test_reference_closed_form_and_robin_tip (__main__.Physics.test_reference_closed_form_and_robin_tip) ... ok
+test_uncooled_side_heating_and_zero_reference (__main__.Physics.test_uncooled_side_heating_and_zero_reference) ... ok
+test_export_reopen_change_and_reject (__main__.Workflow.test_export_reopen_change_and_reject) ... ok
+test_preregistered_convergence_and_counterexamples (__main__.Workflow.test_preregistered_convergence_and_counterexamples) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.386s
+
+OK
++ python3 ledger.py bounds examples/cold.json --out /tmp/lab41-p04-refine/final-verified/cold-bounds
+等绝对误差比 0.481283216，修正长度零偏差比 0.9884943851
+/tmp/lab41-p04-refine/final-verified/cold-bounds
++ python3 ledger.py replay /tmp/lab41-p04-refine/final-verified/cold-bounds
+重新打开并从输入重算一致：boundaries.json、boundary_case.json、witnesses.csv
++ python3 ledger.py band examples/cold.json --tolerance 0.01 --out /tmp/lab41-p04-refine/final-verified/cold-band
+修正长度法 |相对误差| ≤ 0.01 的系数比区间 [0.959512689, 1.018151365]
+/tmp/lab41-p04-refine/final-verified/cold-band
++ python3 ledger.py replay /tmp/lab41-p04-refine/final-verified/cold-band
+重新打开并从输入重算一致：band_request.json、bands.json、witnesses.csv
++ python3 -m unittest -v test_boundary test_band
+test_cold_base_grid_exterior (test_boundary.ContinuousTip.test_cold_base_grid_exterior) ... ok
+test_degenerate_inputs (test_boundary.ContinuousTip.test_degenerate_inputs) ... ok
+test_registered_pairs_both_roots_with_dimensional_solver (test_boundary.ContinuousTip.test_registered_pairs_both_roots_with_dimensional_solver) ... ok
+test_all_registered_pairs_thresholds_against_dimensional_bisection (test_band.AccuracyBands.test_all_registered_pairs_thresholds_against_dimensional_bisection) ... ok
+test_cold_tolerance_both_sides (test_band.AccuracyBands.test_cold_tolerance_both_sides) ... ok
+test_reopen_and_reject_invalid_requests (test_band.AccuracyBands.test_reopen_and_reject_invalid_requests) ... ok
+test_very_long_fin_sub_roundoff_tolerance (test_band.AccuracyBands.test_very_long_fin_sub_roundoff_tolerance) ... ok
+test_zero_unbounded_and_invalid_tolerance (test_band.AccuracyBands.test_zero_unbounded_and_invalid_tolerance) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.275s
+
+OK
++ python3 evidence/v3/validation.py /tmp/lab41-p04-refine/final-verified/interval-check.csv
+intervals 30 finite endpoints 54 unbounded upper endpoints 6
+maximum absolute endpoint difference 4.70734562441e-14
+point classifications agreed 270 / 270
