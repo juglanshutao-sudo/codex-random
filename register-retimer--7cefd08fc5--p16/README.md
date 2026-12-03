@@ -2,6 +2,27 @@
 
 一个纯离线的单时钟电路重定时 CLI。给每个运算填写延时，给每条连接填写已有寄存器数，然后输入希望达到的周期。可行时，输出逐边修改及前后的关键路径。不可行时，输出一组首尾相接的约束，沿环相加即可复核矛盾。
 
+## 求最优周期并复核导出的文件
+
+在本目录运行，依赖 Python 3.9+ 标准库。以下三条命令分别求最优解、独立重开证书、运行穷举与篡改回归。
+
+```sh
+python3 -B retimer.py examples/parallel.json --optimal > /tmp/retiming-optimum.json
+python3 -B check.py examples/parallel.json /tmp/retiming-optimum.json
+python3 -B verify.py --optimal --raw /tmp/retiming-optimal-oracle.jsonl
+```
+
+示例包含 A→B 的两条平行边和一个断开的自反馈单元。原关键路径为 4.25。最优报告的 `minimum_period` 为 2.25，`attainment` 给出线权 [1,2,1,0,1] 和 C→A 的关键路径。`lower` 是周期 2.249999 的负环，所引用的三条线依次为 ca、bc、ab0，界之和为 −1。每个可达到的周期都是百万分之一时间单位的整数倍，所以这个上下界组合证明了最优性。检查通过时输出 `{"status":"verified","checked":"optimal"}`，退出码为 0。[完整最优性证书](evidence/v3/optimal.json)
+
+任意可行或不可行报告都可单独检查。若原运行覆盖了文件的周期，检查时传回同一覆盖值。下面两条命令应该分别返回 verified/0、rejected/2。第二份报告把原始证据中的 ab0 改成了同端点、额外带一个寄存器的 ab1。
+
+```sh
+python3 -B check.py examples/parallel.json evidence/v2/infeasible.json --target 2.249999
+python3 -B check.py examples/parallel.json evidence/v2/tampered-path.json --target 2.249999
+```
+
+`--optimal` 在有序、去重的 D(u,v) 路径延时集合上做二分。数据模型仍须提供一个有效的 target 字段；此模式求全局最小值并忽略原目标。与 `--target` 互斥。二分只计算一次 W/D 路径表；若有 k 个候选，增加 O(log k) 轮约束判定和两份证据的生成。检查器自行从原图复算关键路径；遇到时序约束时使用单源最少寄存器距离，在满足距离等式的边上再算最长延时。核验时间随证据涉及的不同起点数增加，且无需搜索最优目标。
+
 ## 从四个运算开始
 
 在本目录运行，使用 Python 3.9+ 标准库，无安装步骤。
@@ -51,13 +72,13 @@ Bellman–Ford 在约束图中为每个顶点计算整数势；所有顶点均�
 
 独立验证器遍历含 1–5 个节点的小型强连通图的全部合法整数势，并直接枚举简单路径计算关键延时。固定种子 7321 的 72 张图中有 4,124 种合法分配。328 个目标中，193 个可行、135 个不可行，均与求解器吻合；每个返回的证据也通过逐线复算。逐图输入、枚举量与各目标结论见 [JSONL 记录](evidence/oracle.jsonl)。这些有限样本仅用作实现回归；算法依据见下方原论文。
 
-此模型适合教学规模的闭合、单时钟、整数寄存器网络。在无反馈的分支可以自由移动边界；如需固定 I/O 延迟、初始值和复位映射、跨时钟域、互连与寄存器开销或实际单元库时序，需要额外模型。输入节点数为 n、边数为 m 时，路径表为 O(n³) 时间，约束求解上界 O(n(m+n²))，总工作存储 O(n²+m)，另计输出的证据。V1 解答指定目标，尚需用户尝试多个目标才能找到最佳值。
+此模型适合教学规模的闭合、单时钟、整数寄存器网络。在无反馈的分支可以自由移动边界；如需固定 I/O 延迟、初始值和复位映射、跨时钟域、互连与寄存器开销或实际单元库时序，需要额外模型。输入节点数为 n、边数为 m 时，路径表为 O(n³) 时间，约束求解上界 O(n(m+n²))，总工作存储 O(n²+m)，另计输出的证据。V1 只解答指定目标；V3 增加最优周期与可移交的文件证书。
 
 ## 参照与来源
 
 以下材料于 2026-12-02 阅读。代码和合成图均为本项目独立编写，未复制外部实现、论文图或数据。
 
 - Leiserson 与 Saxe 的《Retiming Synchronous Circuitry》式 (2)、推论 2 和定理 7 给出路径上的势差、环守恒及目标周期约束。本文将定理转换为可回到原线的 JSON 见证；论文也给出进一步求最小时钟周期的算法。 [论文全文](https://www.cs.columbia.edu/~cs6861/handouts/leiserson-algorithmica-88.pdf)
-- Felicioni 的 Python 实现 README 介绍 OPT1/OPT2，并从预知最优周期的例子出发，重新分配寄存器生成测试。这里采用另一条验证路线，从合法势的完备界出发穷举最优值。该参照有完整最优周期接口，V1 尚只求指定周期。 [实现与测试说明](https://github.com/nicolo-felicioni/retiming)
+- Felicioni 的 Python 实现 README 介绍 OPT1/OPT2，并从预知最优周期的例子出发，重新分配寄存器生成测试。这里采用另一条验证路线，从合法势的完备界出发穷举最优值。V3 补上最优周期接口，并同时提供可独立核验的下界矛盾。 [实现与测试说明](https://github.com/nicolo-felicioni/retiming)
 - NetworkX 的 find_negative_cycle 说明如何从 Bellman–Ford 恢复有序节点环，多重图中要回查相关边权。这里保存具体约束边及原因，从而区分相同端点的物理线和时序约束。通用负环接口仍需调用方解释原电路。 [NetworkX 文档](https://networkx.org/documentation/networkx-2.7/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.find_negative_cycle.html)
 - Yosys 的 abc 文档说明 -D 如何将延时目标传给 ABC，-dff/-clk 如何按时钟域处理单元。这里采用显式单时钟抽象，省去了网表与单元库准备步骤，代价是无法代替综合、物理时序和初始化等价检查。 [Yosys 0.47 文档](https://yosyshq.readthedocs.io/projects/yosys/en/0.47/cmd/abc.html)

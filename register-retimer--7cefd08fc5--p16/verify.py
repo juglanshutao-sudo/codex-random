@@ -9,6 +9,7 @@ from random import Random
 import subprocess
 import sys
 
+from check import Checker
 from retimer import solve
 
 HERE = Path(__file__).resolve().parent
@@ -156,10 +157,47 @@ def interfaces():
     assert rc == 0 and failure["witness"]["cycle"][0]["reason"]["D"] == "0.300001"
 
 
+def final_interfaces():
+    from tempfile import TemporaryDirectory
+
+    def run(script, *args):
+        p = subprocess.run([sys.executable, "-B", str(HERE / script), *map(str, args)],
+                           text=True, capture_output=True)
+        assert not p.stderr, p.stderr
+        return p.returncode, json.loads(p.stdout)
+
+    model = HERE / "examples/parallel.json"
+    evidence = HERE / "evidence"
+    for name, args, code in [
+        ("v2/feasible.json", [], 0), ("v2/infeasible.json", ["--target", "2.249999"], 0),
+        ("v2/tampered-count.json", [], 2), ("v2/tampered-path.json", ["--target", "2.249999"], 2),
+        ("v3/optimal.json", [], 0), ("v3/tampered-gap.json", [], 2),
+        ("v2/infeasible.json", [], 2)]:
+        rc, verdict = run("check.py", model, evidence / name, *args)
+        assert rc == code and verdict["status"] == ("verified" if code == 0 else "rejected")
+    rc, answer = run("retimer.py", model, "--optimal")
+    assert rc == 0 and answer["minimum_period"] == "2.25"
+    assert answer == json.loads((evidence / "v3/optimal.json").read_text())
+    edges = [{"id":"a", "from":"u", "to":"v", "registers":0},
+             {"id":"b", "from":"v", "to":"u", "registers":1}]
+    with TemporaryDirectory() as temp:
+        model, report = Path(temp) / "input.json", Path(temp) / "result.json"
+        for sample, best, lower in [
+                ({"vertices":{"x":"0.000001"}, "edges":[], "target":1}, "0.000001", 0),
+                ({"vertices":{"u":10**12, "v":10**12}, "edges":edges, "target":1},
+                 2*10**12, "1999999999999.999999")]:
+            model.write_text(json.dumps(sample))
+            rc, result = run("retimer.py", model, "--optimal")
+            assert rc == 0 and result["minimum_period"] == best and result["lower"]["target"] == lower
+            report.write_text(json.dumps(result))
+            assert run("check.py", model, report)[0] == 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seed", type=int, default=7321)
     ap.add_argument("--graphs", type=int, default=72)
+    ap.add_argument("--optimal", action="store_true", help="also compare optimal certificates and file checks")
     ap.add_argument("--raw", type=Path, help="write per-case results to this JSONL file")
     args = ap.parse_args()
     assert args.graphs >= 1
@@ -179,11 +217,24 @@ def main():
             certificate(model, result, data, cycles)
             counts[result["status"]] += 1
             row["targets"][t] = result["status"]
+        if args.optimal:
+            report = solve(model, optimal=True)
+            assert Fraction(report["minimum_period"]) == best
+            Checker(model).check(report)
+            for name in ("attainment", "lower"):
+                half = report[name]
+                certificate(dict(model, target=half["target"]), half, data, cycles)
+            row["certified_minimum"] = report["minimum_period"]
+            row["excluded_target"] = report["lower"]["target"]
+            row["negative_sum"] = report["lower"]["witness"]["sum"]
         cases.append(row)
     interfaces()
+    if args.optimal:
+        final_interfaces()
     if args.raw:
         args.raw.write_text("".join(json.dumps(row) + "\n" for row in cases))
-    print(json.dumps({"seed": args.seed, "graphs": len(cases), "targets": counts,
+    extra = {"optimal_reports_checked": len(cases), "file_and_tamper_checks": "passed"} if args.optimal else {}
+    print(json.dumps({**extra, "seed": args.seed, "graphs": len(cases), "targets": counts,
                       "legal_assignments": sum(r["legal_assignments"] for r in cases),
                       "certificate_and_cli_checks": "passed"}))
 

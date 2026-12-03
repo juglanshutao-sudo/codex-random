@@ -204,10 +204,7 @@ def describe(b, first):
     return {"from": b.src, "to": b.dst, "bound": b.limit, "reason": reason}
 
 
-def solve(model):
-    delays, edges, target = parse(model)
-    before = critical(delays, edges)
-    cost, first = path_tables(delays, edges)
+def target_report(delays, edges, target, before, cost, first):
     bounds = all_bounds(delays, edges, target, cost)
     r, cycle = potentials(delays, bounds)
     result = {"target": amount(target), "before": before}
@@ -220,10 +217,38 @@ def solve(model):
                        for e, f in zip(edges, retimed)])
 
 
+def solve(model, optimal=False):
+    delays, edges, target = parse(model)
+    before = critical(delays, edges)
+    cost, first = path_tables(delays, edges)
+    if not optimal:
+        return target_report(delays, edges, target, before, cost, first)
+
+    # Every attainable critical period is a D entry. Feasibility is monotone.
+    candidates = sorted({delays[u] - negative for (u, _), (_, negative) in cost.items()})
+    lo, hi = 0, len(candidates) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        bounds = all_bounds(delays, edges, candidates[mid], cost)
+        _, cycle = potentials(delays, bounds)
+        if cycle:
+            lo = mid + 1
+        else:
+            hi = mid
+    best = candidates[lo]
+    # All path weights are integer ticks, so excluding best-1 excludes every
+    # smaller attainable period. This also covers a one-tick single vertex.
+    return {"status": "optimal", "minimum_period": amount(best),
+            "attainment": target_report(delays, edges, best, before, cost, first),
+            "lower": target_report(delays, edges, best - 1, before, cost, first)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", help="JSON circuit file, or - for stdin")
-    parser.add_argument("--target", help="override the requested clock period")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--optimal", action="store_true", help="find and certify the minimum period")
+    mode.add_argument("--target", help="override the requested clock period")
     args = parser.parse_args()
     try:
         raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf8")
@@ -232,7 +257,7 @@ def main():
             if not isinstance(model, dict):
                 raise InputError("model must be an object")
             model["target"] = args.target
-        result = solve(model)
+        result = solve(model, optimal=args.optimal)
     except (ValueError, OSError, RecursionError) as exc:
         print(json.dumps({"status": "invalid", "message": str(exc), **getattr(exc, "details", {})}))
         return 2
