@@ -1,0 +1,309 @@
+[
+  {
+    "slot": "P01",
+    "project_id": "20261202-5fb1bc7f-P01",
+    "project": "torsion-table--5fb1bc7f--p01",
+    "reviewed_code": "8f565fb5fa9028ab486bea2c2fe9b12326919980",
+    "reviewer_tasks": [
+      "science_a",
+      "science_b",
+      "science_c"
+    ],
+    "normal_entry": [
+      "python",
+      "cli.py",
+      "solve",
+      "examples/rectangle.json",
+      "--out",
+      "demo"
+    ],
+    "clean_run": "verification/P01-cli.json",
+    "demo": "results/v3/reopened/selection.json",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P02",
+    "project_id": "20261202-5fb1bc7f-P02",
+    "project": "abel-rim--5fb1bc7f--p02",
+    "reviewed_code": "65b2d1e79a074bc9c7a95bbf8e51911f43ba3830",
+    "reviewer_tasks": [
+      "science_a",
+      "science_b",
+      "science_c"
+    ],
+    "normal_entry": [
+      "python",
+      "rim.py",
+      "invert",
+      "examples/double.csv",
+      "profile.csv",
+      "--lambda",
+      "0.06"
+    ],
+    "clean_run": "verification/P02-cli.json",
+    "demo": "evidence/v3/seed1-diagnosis.json",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P03",
+    "project_id": "20261202-5fb1bc7f-P03",
+    "project": "duct-quarter--5fb1bc7f--p03",
+    "reviewed_code": "19479f602d45c85667343874fd589178c9951ff3",
+    "reviewer_tasks": [
+      "science_a",
+      "science_b",
+      "science_c"
+    ],
+    "normal_entry": [
+      "python",
+      "duct.py",
+      "analyze",
+      "examples/nominal.json",
+      "demo"
+    ],
+    "clean_run": "verification/P03-cli.json",
+    "demo": "evidence/v3/off-design.png",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P04",
+    "project_id": "20261202-5fb1bc7f-P04",
+    "project": "fin-tip-ledger--5fb1bc7f--p04",
+    "reviewed_code": "49f707c9e3828c4d473888c24d01df0ab17a34b1",
+    "reviewer_tasks": [
+      "science_a",
+      "science_b",
+      "science_c"
+    ],
+    "normal_entry": [
+      "python",
+      "ledger.py",
+      "solve",
+      "examples/pin.json",
+      "--out",
+      "demo"
+    ],
+    "clean_run": "verification/P04-cli.json",
+    "demo": "evidence/v3/cold-band.png",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P05",
+    "project_id": "20261202-5fb1bc7f-P05",
+    "project": "datum-pier--5fb1bc7f--p05",
+    "reviewed_code": "019f78620a0d8d7696fce1b8f2b4777e4de341ce",
+    "reviewer_tasks": [
+      "field_review"
+    ],
+    "normal_entry": [
+      "python",
+      "pier.py",
+      "audit",
+      "examples/observed.json"
+    ],
+    "clean_run": "verification/P05-cli.json",
+    "demo": "evidence/v3/observed-report.json",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P06",
+    "project_id": "20261202-5fb1bc7f-P06",
+    "project": "dogleg-meridian--5fb1bc7f--p06",
+    "reviewed_code": "2b633ebae10bc5cb061c13555fd0299ed9f33388",
+    "reviewer_tasks": [
+      "field_review"
+    ],
+    "normal_entry": [
+      "python",
+      "dogleg.py",
+      "query",
+      "examples/volve-f1.csv",
+      "3505",
+      "3580.5",
+      "3632",
+      "--frame",
+      "examples/volve-frame.json"
+    ],
+    "clean_run": "verification/P06-cli.json",
+    "demo": "evidence/v3/control-report.csv",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P07",
+    "project_id": "20261202-5fb1bc7f-P07",
+    "project": "rating-reach--5fb1bc7f--p07",
+    "reviewed_code": "019f78620a0d8d7696fce1b8f2b4777e4de341ce",
+    "reviewer_tasks": [
+      "field_review"
+    ],
+    "normal_entry": [
+      "sh",
+      "reproduce.sh"
+    ],
+    "clean_run": "verification/P07-cli.json",
+    "demo": "evidence/v3/logan.csv",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P08",
+    "project_id": "20261202-5fb1bc7f-P08",
+    "project": "boundary-twins--5fb1bc7f--p08",
+    "reviewed_code": "a2f94abe5b8d6652dcb77d33f44f7c2c88d006ad",
+    "reviewer_tasks": [
+      "field_review"
+    ],
+    "normal_entry": [
+      "sh",
+      "demo.sh"
+    ],
+    "clean_run": "verification/P08-cli.json",
+    "demo": "evidence/v3/comparison.txt",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P09",
+    "project_id": "20261202-5fb1bc7f-P09",
+    "project": "lift-orchard--5fb1bc7f--p09",
+    "reviewed_code": "257dedd56d2ef4c0491b2745a7012a29cd655478",
+    "reviewer_tasks": [
+      "play_review"
+    ],
+    "normal_entry": [
+      "./run",
+      "solve",
+      "examples/conrad.json",
+      "-o",
+      "cert.json"
+    ],
+    "clean_run": "verification/P09-cli.json",
+    "demo": "evidence/v3/comparison.json",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P10",
+    "project_id": "20261202-5fb1bc7f-P10",
+    "project": "overlap-forge--5fb1bc7f--p10",
+    "reviewed_code": "5dec21702753ba8e3b154ef67fa0fd2f8da33aea",
+    "reviewer_tasks": [
+      "play_review"
+    ],
+    "normal_entry": [
+      "python",
+      "forge.py",
+      "verify",
+      "evidence/chain-report.json",
+      "--against",
+      "examples/chain.json"
+    ],
+    "clean_run": "verification/P10-cli.json",
+    "demo": "evidence/v3/README.md",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P11",
+    "project_id": "20261202-5fb1bc7f-P11",
+    "project": "codicil-cabinet--5fb1bc7f--p11",
+    "reviewed_code": "ed65fcb497f2939728ea01f6a8cf53993d4796c7",
+    "reviewer_tasks": [
+      "play_review"
+    ],
+    "normal_entry": [
+      "python",
+      "check.py"
+    ],
+    "clean_run": "verification/P11-cli.json",
+    "demo": "evidence/v3/T58-judgment.png",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P12",
+    "project_id": "20261202-5fb1bc7f-P12",
+    "project": "sink-bell--5fb1bc7f--p12",
+    "reviewed_code": "53306f01041162f02f420ed9c78e8cbc558f988c",
+    "reviewer_tasks": [
+      "play_review"
+    ],
+    "normal_entry": [
+      "python",
+      "score.py",
+      "counter",
+      "CBDDA",
+      "--hint"
+    ],
+    "clean_run": "verification/P12-cli.json",
+    "demo": "evidence/v3/gate-loss-desktop.png",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P13",
+    "project_id": "20261202-5fb1bc7f-P13",
+    "project": "turnleaf-folio--5fb1bc7f--p13",
+    "reviewed_code": "168380bb0f17a76778a3d6e9a305dba84650c58e",
+    "reviewer_tasks": [
+      "craft_review"
+    ],
+    "normal_entry": [
+      "node",
+      "tools/build.cjs",
+      "examples/tidebook.json",
+      "fresh-press"
+    ],
+    "clean_run": "verification/P13-cli.json",
+    "demo": "exports/duplex.pdf",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P14",
+    "project_id": "20261202-5fb1bc7f-P14",
+    "project": "curl-allowance--5fb1bc7f--p14",
+    "reviewed_code": "3a867c63237adf099148c46036b3753c6b4b7932",
+    "reviewer_tasks": [
+      "craft_review"
+    ],
+    "normal_entry": [
+      "python",
+      "curl.py",
+      "export",
+      "examples/tidal-garden.json",
+      "fresh-kit"
+    ],
+    "clean_run": "verification/P14-cli.json",
+    "demo": "demo/kit.pdf",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P15",
+    "project_id": "20261202-5fb1bc7f-P15",
+    "project": "sestina-relay--5fb1bc7f--p15",
+    "reviewed_code": "e9b76ccbec84f821a96fa9d09bf93b0ccaf14188",
+    "reviewer_tasks": [
+      "craft_review"
+    ],
+    "normal_entry": [
+      "python",
+      "examples/rehearse.py",
+      "fresh-reading"
+    ],
+    "clean_run": "verification/P15-cli.json",
+    "demo": "evidence/v2/long/reading.pdf",
+    "review": "reviews/README.md"
+  },
+  {
+    "slot": "P16",
+    "project_id": "20261202-5fb1bc7f-P16",
+    "project": "picot-ledger--5fb1bc7f--p16",
+    "reviewed_code": "436c377317ed4019482544ec819b96ebbf4f92cf",
+    "reviewer_tasks": [
+      "craft_review"
+    ],
+    "normal_entry": [
+      "node",
+      "export.cjs",
+      "examples/tideflower.picot",
+      "test.svg"
+    ],
+    "clean_run": "verification/P16-cli.json",
+    "demo": "evidence/v3/two-joins.png",
+    "review": "reviews/README.md"
+  }
+]
