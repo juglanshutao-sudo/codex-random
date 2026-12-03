@@ -14,11 +14,16 @@ def radius(y):
     raise ValueError(y)
 result=[]
 with fitz.open(base/'samples/moss-spindle-A4.pdf') as doc:
-    assert len(doc)==4
+    assert len(doc)==5
     for i,page in enumerate(doc):
         drawings=page.get_drawings()
         ruler=next(a['rect'] for a in drawings if a['type']=='s' and a['rect'].y0*mm>270)
         assert abs(ruler.width*mm-10)<.02
+        if i==4:
+            square=next(a['rect'] for a in drawings if a['type']=='s' and 49.98<a['rect'].width*mm<50.02)
+            assert abs(square.height*mm-50)<.02
+            result.append({'page':5,'ruler_mm':round(ruler.width*mm,4),'square_mm':[round(square.width*mm,4),round(square.height*mm,4)]})
+            continue
         profile=next(a['rect'] for a in drawings if a['type']=='s' and a['rect'].height*mm>100)
         assert abs(profile.height*mm-design['height'])<.04
         row_count=0

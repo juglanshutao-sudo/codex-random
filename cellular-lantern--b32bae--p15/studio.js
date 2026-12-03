@@ -17,6 +17,30 @@ function profileView(){
   for(let i=0;i<=2;i++)lines.push('<text x="6" y="'+(top+i*80+3)+'" font-family="monospace" font-size="8" fill="#71695e">'+(h*i/2).toFixed(h%2&&i===1?1:0)+'</text>');
   $('editor').innerHTML=lines.join('')+'<polygon points="'+axis+','+top+' '+mirror+' '+axis+',174" fill="#dfd6c5" fill-opacity=".7"/><polygon points="'+axis+','+top+' '+coords+' '+axis+',174" fill="#dba38d" fill-opacity=".55" stroke="#9b4636" stroke-width="1.3"/><path d="M150 7V182" fill="none" stroke="#666658" stroke-dasharray="3 2"/>'+pts.map(([x,y],i)=>'<circle role="button" tabindex="0" aria-label="Point '+(i+1)+'" data-index="'+i+'" cx="'+x+'" cy="'+y+'" r="'+(i===selected?4.4:3)+'" fill="'+(i===selected?'#9b4636':'#fffaf0')+'" stroke="#944d3d" stroke-width="1.3"/>').join('');
 }
+let joinIndex=0;
+function updateCalibration(){
+  const x=$('gaugeX'), y=$('gaugeY'), result=$('calibration');
+  if(x.validity.badInput||y.validity.badInput){result.textContent='Use positive measurements in millimetres.';return}
+  if(!x.value||!y.value){result.textContent='Enter both measurements from the same printed sheet.';return}
+  const scaleX=x.valueAsNumber/50, scaleY=y.valueAsNumber/50;
+  if(!Number.isFinite(scaleX)||!Number.isFinite(scaleY)||scaleX<=0||scaleY<=0){result.textContent='Use positive measurements in millimetres.';return}
+  const width=Math.max(...design.profile.map(p=>p[1]));
+  result.textContent='Estimated cut width '+(width*scaleX).toFixed(2)+' mm × height '+(design.height*scaleY).toFixed(2)+' mm. X '+(scaleX*100).toFixed(1)+'%, Y '+(scaleY*100).toFixed(1)+'% of actual size.';
+}
+function updateAssembly(){
+  joinIndex=Math.min(joinIndex,design.layers-1);
+  const joins=Plica.bonds(design),join=joins[joinIndex],select=$('join');
+  if(select.options.length!==design.layers)select.replaceChildren(...joins.map((b,i)=>new Option('Join '+b.from+' of '+design.layers,i)));
+  select.value=joinIndex;$('prevJoin').disabled=joinIndex===0;$('nextJoin').disabled=joinIndex===design.layers-1;
+  $('joinPhase').textContent='GUIDE '+join.phase+'  /  SHEET '+(join.phase==='A'?2:3);
+  $('joinTitle').textContent='Leaf '+join.from+' to leaf '+join.to;
+  const bands=Plica.rows(design).filter(r=>r.phase===join.phase).length;
+  $('joinTip').textContent=join.to===1?'Closing seam. After the spine dries, fan the stack open and use the '+bands+' B rows to close the ring.':'Align top and spine. Apply '+bands+' glue rows on leaf '+join.from+' and place leaf '+join.to+' (color '+(join.to%2?1:2)+') on top.';
+  updateCalibration();
+}
+$('join').onchange=e=>{joinIndex=+e.target.value;updateAssembly()};
+$('prevJoin').onclick=()=>{joinIndex--;updateAssembly()};$('nextJoin').onclick=()=>{joinIndex++;updateAssembly()};
+$('gaugeX').oninput=updateCalibration;$('gaugeY').oninput=updateCalibration;
 function update(){
   selected=Math.max(0,Math.min(selected,design.profile.length-1));
   const R=Math.max(...design.profile.map(p=>p[1]));
@@ -25,14 +49,18 @@ function update(){
   $('angleVal').value=design.angle+'°';$('stageName').textContent=design.name;$('stagePalette').textContent=design.palette.toUpperCase()+'  /  TISSUE PAPER';
   $('stageSpec').textContent=design.layers+' leaves  ·  '+design.pitch+' mm pitch';
   $('specH').textContent=design.height+' mm';$('specD').textContent=+(R*2).toFixed(1)+' mm';$('specN').textContent=design.layers;
-  $('pointNo').textContent='Point '+(selected+1)+' / '+design.profile.length;
+  const pointSelect=$('pointSelect');
+  if(pointSelect.options.length!==design.profile.length){
+    pointSelect.replaceChildren(...design.profile.map((_,i)=>new Option('Point '+(i+1)+' / '+design.profile.length,i)));
+  }
+  pointSelect.value=selected;
   $('remove').disabled=selected===0||selected===design.profile.length-1||design.profile.length<=3;
   const interval=selected===design.profile.length-1?selected-1:selected;
   $('add').disabled=design.profile.length>=32||design.profile[interval+1][0]-design.profile[interval][0]<.04;
   document.querySelectorAll('.shapes button').forEach(el=>el.setAttribute('aria-pressed',String(JSON.stringify(design.profile)===JSON.stringify(Plica.profiles[el.textContent]))));
   document.querySelectorAll('#swatches button').forEach(el=>el.setAttribute('aria-pressed',String(design.palette===el.textContent)));
   const rows=Plica.rows(design);$('phase').textContent='Guide A · '+rows.filter(r=>r.phase==='A').length+' rows   /   Guide B · '+rows.filter(r=>r.phase==='B').length+' rows. Last join '+design.layers+' → 1 uses guide B.';
-  profileView();draw();
+  updateAssembly();profileView();draw();
 }
 for(const [name,points] of Object.entries(Plica.profiles)){
   const b=document.createElement('button'),coords=points.map(([t,r])=>[20+r*.21,2+t*26].join(','));
@@ -43,7 +71,7 @@ for(const [name,points] of Object.entries(Plica.profiles)){
 for(const [name,colors] of Object.entries(Plica.palettes)){
   const b=document.createElement('button');b.innerHTML='<i style="background:linear-gradient(110deg,'+colors[0]+' 50%,'+colors[1]+' 50%)"></i>'+name;b.onclick=()=>change({palette:name});$('swatches').append(b)
 }
-for(const page of ['profile','paper'])$(page+'Tab').onclick=()=>{for(const id of ['profile','paper']){$(id+'Tab').setAttribute('aria-pressed',String(id===page));$(id+'Pane').hidden=id!==page}if(page==='profile')profileView()};
+for(const page of ['profile','paper','assembly'])$(page+'Tab').onclick=()=>{for(const id of ['profile','paper','assembly']){$(id+'Tab').setAttribute('aria-pressed',String(id===page));$(id+'Pane').hidden=id!==page}if(page==='profile')profileView()};
 for(const key of ['height','layers','pitch'])$(key).onchange=()=>change({[key]:Number($(key).value)});
 $('name').onchange=()=>change({name:$('name').value.trim()});$('angle').oninput=e=>change({angle:+e.target.value});
 function setPoint(t,r){const profile=design.profile.map(p=>p.slice());profile[selected]=[t,r];return change({profile})}
@@ -53,6 +81,7 @@ $('add').onclick=()=>{
   selected=i+1;profile.splice(selected,0,[(a+b)/2,(r+s)/2]);change({profile});
 };
 $('remove').onclick=()=>{const profile=design.profile.map(p=>p.slice());profile.splice(selected,1);selected--;change({profile})};
+$('pointSelect').onchange=e=>{selected=Number(e.target.value);update()};
 const editor=$('editor');let dragPoint=false;
 editor.onpointerdown=e=>{const node=e.target.closest('[data-index]');if(!node)return;selected=+node.dataset.index;dragPoint=true;editor.setPointerCapture(e.pointerId);update();};
 editor.onpointermove=e=>{if(!dragPoint)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(editor.getScreenCTM().inverse());

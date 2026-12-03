@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 base=Path(__file__).resolve().parents[1]
-evidence=base/'evidence'
+evidence=base/'evidence/v3'
 samples=base/'samples'
 class SilentFiles(SimpleHTTPRequestHandler):
     def log_message(self,*_): pass
@@ -53,14 +53,14 @@ with sync_playwright() as pw:
     assert page.locator('#stageSpec').inner_text()=='40 leaves · 16 mm pitch'
     page.locator('#packet').click()
     meta=[]
-    for i in range(4):
+    for i in range(5):
         with page.expect_download() as info: page.locator('#pages button').nth(i).click()
         dest=samples/('sheet-'+str(i+1)+'.svg');info.value.save_as(dest);svg=ET.parse(dest).getroot()
         assert svg.get('width')=='210mm' and svg.get('height')=='297mm'
         meta.append({'sheet':i+1,'title':svg.find('{*}title').text,'bytes':dest.stat().st_size})
     page.evaluate("window.print = () => window.printInvoked = true")
     page.locator('#print').click()
-    assert page.evaluate("window.printInvoked && document.querySelectorAll('.printpage').length === 4")
+    assert page.evaluate("window.printInvoked && document.querySelectorAll('.printpage').length === 5")
     page.pdf(path=samples/'moss-spindle-A4.pdf',print_background=True,prefer_css_page_size=True)
     phone=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
     phone.goto(url)
@@ -69,6 +69,30 @@ with sync_playwright() as pw:
     phone.screenshot(path=evidence/'mobile.png',full_page=True)
     phone.locator('#paperTab').tap();phone.get_by_role('button',name='Ochre',exact=True).tap()
     assert phone.locator('#stagePalette').inner_text().startswith('OCHRE')
+    phone.locator('#profileTab').tap()
+    phone.locator('#pointSelect').select_option('2')
+    assert phone.locator('#radius').input_value()=='43'
+    phone.locator('#assemblyTab').tap()
+    assert phone.locator('#prevJoin').is_disabled()
+    phone.locator('#nextJoin').tap()
+    assert phone.locator('#joinTitle').inner_text()=='Leaf 2 to leaf 3'
+    phone.locator('#join').select_option('31')
+    assert phone.locator('#nextJoin').is_disabled() and 'Closing seam' in phone.locator('#joinTip').inner_text()
+    phone.locator('#gaugeX').fill('49.5')
+    phone.locator('#gaugeY').fill('50.2')
+    calibration=phone.locator('#calibration').inner_text()
+    assert '68.31 mm × height 164.66 mm' in calibration and '99.0%' in calibration
+    phone.locator('#gaugeY').blur()
+    phone.locator('#assemblyPane').scroll_into_view_if_needed()
+    phone.screenshot(path=evidence/'mobile-assembly.png')
+    phone.locator('#gaugeY').fill('-1')
+    assert 'positive' in phone.locator('#calibration').inner_text()
+    phone.locator('#gaugeY').fill('')
+    assert 'Enter both' in phone.locator('#calibration').inner_text()
+    phone.locator('#paperTab').tap()
+    phone.locator('#layers').fill('12');phone.locator('#layers').press('Tab')
+    phone.locator('#assemblyTab').tap()
+    assert phone.locator('#joinTitle').inner_text()=='Leaf 12 to leaf 1'
     browser.close()
 assert not errors,errors
-print(json.dumps({'desktop':[1360,940],'mobile':[390,844],'restoredName':d['name'],'layers':d['layers'],'phaseChecks':'odd rejected; load parse failure recovered','exports':meta,'pageErrors':errors},indent=2))
+print(json.dumps({'desktop':[1360,940],'mobile':[390,844],'restoredName':d['name'],'layers':d['layers'],'phaseChecks':'odd rejected; load parse failure recovered','exports':meta,'mobileJoin':'32 to 1, then clamped to 12 to 1','calibrationExample':calibration,'pageErrors':errors},indent=2))
