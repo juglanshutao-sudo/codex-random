@@ -1,0 +1,32 @@
+test_empty_dataset_or_derivative_root_rejected (__main__.PreviewTest.test_empty_dataset_or_derivative_root_rejected) ... ok
+test_example_export_and_reopen (__main__.PreviewTest.test_example_export_and_reopen) ... ok
+test_export_existing_or_raw_refused (__main__.PreviewTest.test_export_existing_or_raw_refused) ... ok
+test_invalid_inputs_never_publish (__main__.PreviewTest.test_invalid_inputs_never_publish) ... ok
+test_missing_null_false_numeric_and_noop (__main__.PreviewTest.test_missing_null_false_numeric_and_noop) ... ok
+test_same_directory_even_disjoint_keys_is_ambiguous (__main__.PreviewTest.test_same_directory_even_disjoint_keys_is_ambiguous) ... ok
+test_sibling_session_participant_task_and_derivatives (__main__.PreviewTest.test_sibling_session_participant_task_and_derivatives) ... ok
+test_source_only_fallback_and_top_level_replacement (__main__.PreviewTest.test_source_only_fallback_and_top_level_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.601s
+
+OK
+initial exit 0
+sub-01/ses-A/func/sub-01_ses-A_task-memory_run-01_bold.nii.gz value_changed [('Flag', 'value_changed'), ('Nested', 'value_changed'), ('Nullable', 'unchanged'), ('RepetitionTime', 'value_changed')]
+sub-02/ses-A/func/sub-02_ses-A_task-memory_run-01_bold.nii.gz value_changed [('Flag', 'value_changed'), ('Nested', 'protected'), ('Nullable', 'unchanged'), ('RepetitionTime', 'protected')]
+sub-02/ses-A/func/sub-02_ses-A_task-rest_run-01_bold.nii.gz out_of_scope []
+local exit 0
+sub-01/ses-A/func/sub-01_ses-A_task-memory_run-01_bold.nii.gz out_of_scope [('Nullable', 'out_of_scope')]
+sub-02/ses-A/func/sub-02_ses-A_task-memory_run-01_bold.nii.gz source_only [('Nullable', 'source_only')]
+sub-02/ses-A/func/sub-02_ses-A_task-rest_run-01_bold.nii.gz out_of_scope [('Nullable', 'out_of_scope')]
+tie exit 1
+sub-01/ses-A/func/sub-01_ses-A_task-memory_run-01_bold.nii.gz value_changed [('Flag', 'value_changed'), ('Nested', 'value_changed'), ('Nullable', 'unchanged'), ('RepetitionTime', 'unchanged')]
+sub-02/ses-A/func/sub-02_ses-A_task-memory_run-01_bold.nii.gz ambiguous []
+sub-02/ses-A/func/sub-02_ses-A_task-rest_run-01_bold.nii.gz out_of_scope [('EchoTime', 'out_of_scope')]
+duplicate exit 2
+input/output error: <tmp>/proposal.json: duplicate key 'RepetitionTime'
+padding exit 0
+sub-01/ses-A/func/sub-01_ses-A_task-memory_run-01_bold.nii.gz out_of_scope [('Flag', 'out_of_scope'), ('Nested', 'out_of_scope'), ('Nullable', 'out_of_scope'), ('RepetitionTime', 'out_of_scope')]
+sub-02/ses-A/func/sub-02_ses-A_task-memory_run-01_bold.nii.gz out_of_scope [('Flag', 'out_of_scope'), ('Nested', 'out_of_scope'), ('Nullable', 'out_of_scope'), ('RepetitionTime', 'out_of_scope')]
+sub-02/ses-A/func/sub-02_ses-A_task-rest_run-01_bold.nii.gz out_of_scope []
+mixed index spellings {'out_of_scope': 3}

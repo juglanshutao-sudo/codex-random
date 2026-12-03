@@ -1,0 +1,30 @@
+{
+  "player": "ffplay -nodisp -autoexit",
+  "driver": "SDL disk s16le stereo, 48000 Hz",
+  "frames_recorded": 5378048,
+  "file_duration_s": 112.04266666666666,
+  "preroll_frames": 2048,
+  "compared_stereo_frames": 5376000,
+  "max_abs_lsb_difference": 0,
+  "aligned_player_pcm_sha256": "f257c5813d792b69b2b21cfe8159c03c2cfbdc41de103bb11b7ffe49bb418014",
+  "chapters": [
+    {
+      "title": "I · 测深 Lead Line",
+      "probe_score_s": 2.75,
+      "probe_driver_s": 2.792666666666667,
+      "rms_s16": 1336.2490778606111
+    },
+    {
+      "title": "II · 折流 Crosscurrent",
+      "probe_score_s": 38.75,
+      "probe_driver_s": 38.79266666666667,
+      "rms_s16": 1412.4613815517223
+    },
+    {
+      "title": "III · 余盐 Salt on Rope",
+      "probe_score_s": 74.75,
+      "probe_driver_s": 74.79266666666666,
+      "rms_s16": 1266.3839506478014
+    }
+  ]
+}

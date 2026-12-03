@@ -1,0 +1,9 @@
+field {'engine': 'Pandoc citeproc', 'version': 'pandoc 3.1.11.1', 'trace': 'field-projection', 'style_sha256': 'e153c0bb6606d849dda0d21d6a9d002d684c79c85cdc87f41a093d52ece4a886'} operations ['add-author', 'given-initials', 'given-full', 'add-author'] replayed {'a': 'Lee, Jim Roy, Meer 2020', 'b': 'Lee, John Roy, et al. 2020', 'c': 'Lee, Jim Roy, Meer, et al. 2020'}
+style {'engine': 'Pandoc citeproc', 'version': 'pandoc 3.1.11.1', 'trace': 'style-replay', 'style_sha256': 'e153c0bb6606d849dda0d21d6a9d002d684c79c85cdc87f41a093d52ece4a886'} operations ['csl-replay-given'] replayed {'a': '陳Jane 2024', 'b': '陳John 2024', 'c': '陳M. 2024'}
+offline default 2 lens: Pandoc with --citeproc is required. Install Pandoc, or use --engine local for an unverified offline estimate. existing report preserved
+offline local analyze [{'engine': 'local', 'trace': 'unverified-estimate'}] 本地近似计算 · 未经 citeproc 核对
+offline local compare [{'engine': 'local', 'trace': 'unverified-estimate'}, {'engine': 'local', 'trace': 'unverified-estimate'}] 本地近似计算 · 未经 citeproc 核对
+exact compare [('c', ['author'])] offline reopen pandoc 3.1.11.1 citeproc · 修订前后均已渲染
+legacy /tmp/practical513v4/projects/author-year-lens--513aa26c7a--p07/examples/report.json reopened 同引辨名室 · editor no provenance attributed
+legacy /tmp/practical513v4/projects/author-year-lens--513aa26c7a--p07/examples/impact.json reopened 修订影响 · editor no provenance attributed
+V4 wrong-label archive reopened as saved ['同引辨名室 · editor', 'a  Lee et al. 2020 → Lee, Jim Roy, Jan van Meer 2020']

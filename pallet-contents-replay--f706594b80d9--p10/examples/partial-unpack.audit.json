@@ -1,0 +1,153 @@
+{
+  "root": "urn:epc:id:sscc:0614141.1234567890",
+  "cutoff": "2024-01-02T11:00:00.000000000Z",
+  "status": "replayed",
+  "coverage": {
+    "input_records": 5,
+    "after_cutoff": 1,
+    "duplicate_copies": 0,
+    "unique_through_cutoff": 4,
+    "first": "2024-01-02T08:00:00.000000000Z",
+    "last": "2024-01-02T11:00:00.000000000Z"
+  },
+  "tree": [
+    {
+      "id": "urn:epc:id:sscc:0614141.1234567890",
+      "parent": null,
+      "depth": 0,
+      "packing_event": null,
+      "kind": "container"
+    },
+    {
+      "id": "urn:epc:id:sgtin:0614141.107346.103",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "depth": 1,
+      "packing_event": "https://warehouse.example/events/8",
+      "kind": "serialized leaf"
+    },
+    {
+      "id": "urn:epc:id:sgtin:0614141.107346.104",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "depth": 1,
+      "packing_event": "https://warehouse.example/events/8",
+      "kind": "serialized leaf"
+    },
+    {
+      "id": "urn:epc:id:sgtin:0614141.107346.105",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "depth": 1,
+      "packing_event": "https://warehouse.example/events/8",
+      "kind": "serialized leaf"
+    }
+  ],
+  "manifest": [
+    {
+      "serial": "urn:epc:id:sgtin:0614141.107346.103",
+      "path": [
+        "urn:epc:id:sscc:0614141.1234567890",
+        "urn:epc:id:sgtin:0614141.107346.103"
+      ],
+      "packing_events": [
+        "https://warehouse.example/events/8"
+      ]
+    },
+    {
+      "serial": "urn:epc:id:sgtin:0614141.107346.104",
+      "path": [
+        "urn:epc:id:sscc:0614141.1234567890",
+        "urn:epc:id:sgtin:0614141.107346.104"
+      ],
+      "packing_events": [
+        "https://warehouse.example/events/8"
+      ]
+    },
+    {
+      "serial": "urn:epc:id:sgtin:0614141.107346.105",
+      "path": [
+        "urn:epc:id:sscc:0614141.1234567890",
+        "urn:epc:id:sgtin:0614141.107346.105"
+      ],
+      "packing_events": [
+        "https://warehouse.example/events/8"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "journal": [
+    {
+      "event": "https://warehouse.example/events/8",
+      "time": "2024-01-02T08:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/five-steps.jsonld#/epcisBody/eventList/0"
+      ],
+      "biz_step": "packing",
+      "action": "ADD",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "urn:epc:id:sgtin:0614141.107346.101",
+        "urn:epc:id:sgtin:0614141.107346.102",
+        "urn:epc:id:sgtin:0614141.107346.103",
+        "urn:epc:id:sgtin:0614141.107346.104",
+        "urn:epc:id:sgtin:0614141.107346.105"
+      ],
+      "effect": "added",
+      "changed": [
+        "urn:epc:id:sgtin:0614141.107346.101",
+        "urn:epc:id:sgtin:0614141.107346.102",
+        "urn:epc:id:sgtin:0614141.107346.103",
+        "urn:epc:id:sgtin:0614141.107346.104",
+        "urn:epc:id:sgtin:0614141.107346.105"
+      ]
+    },
+    {
+      "event": "https://warehouse.example/events/9",
+      "time": "2024-01-02T09:00:00.000000000Z",
+      "type": "ObjectEvent",
+      "sources": [
+        "examples/five-steps.jsonld#/epcisBody/eventList/1"
+      ],
+      "biz_step": "shipping",
+      "effect": "outside aggregation replay"
+    },
+    {
+      "event": "https://warehouse.example/events/10",
+      "time": "2024-01-02T10:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/five-steps.jsonld#/epcisBody/eventList/2"
+      ],
+      "biz_step": "receiving",
+      "action": "OBSERVE",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "urn:epc:id:sgtin:0614141.107346.101",
+        "urn:epc:id:sgtin:0614141.107346.102",
+        "urn:epc:id:sgtin:0614141.107346.103",
+        "urn:epc:id:sgtin:0614141.107346.104",
+        "urn:epc:id:sgtin:0614141.107346.105"
+      ],
+      "effect": "observed"
+    },
+    {
+      "event": "https://warehouse.example/events/11",
+      "time": "2024-01-02T11:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/five-steps.jsonld#/epcisBody/eventList/3"
+      ],
+      "biz_step": "unpacking",
+      "action": "DELETE",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "urn:epc:id:sgtin:0614141.107346.101",
+        "urn:epc:id:sgtin:0614141.107346.102"
+      ],
+      "effect": "removed",
+      "changed": [
+        "urn:epc:id:sgtin:0614141.107346.101",
+        "urn:epc:id:sgtin:0614141.107346.102"
+      ]
+    }
+  ]
+}

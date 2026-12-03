@@ -1,0 +1,153 @@
+{
+  "viewport": {
+    "width": 1366,
+    "height": 920
+  },
+  "simulated_touch": false,
+  "branch_forecast": "锚脊线\n脊 0 / 溪 2\n锚溪线\n脊 0 / 溪 3",
+  "branches": [
+    {
+      "commands": {
+        "seed": "024",
+        "commands": [
+          "pick:1",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:0",
+          "roll",
+          "next",
+          "pick:1",
+          "anchor:0",
+          "roll",
+          "pick:0",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:1",
+          "roll"
+        ]
+      },
+      "positions": [
+        "脊线 A\n0 / 9　锚 0",
+        "溪线 B\n2 / 9　锚 2"
+      ],
+      "reason": "失手经过\n溪线 5 → 2，跌过 3 号交点，牵动脊线退 2 格。 脊线 2 → 0。"
+    },
+    {
+      "commands": {
+        "seed": "024",
+        "commands": [
+          "pick:1",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:0",
+          "roll",
+          "next",
+          "pick:1",
+          "anchor:1",
+          "roll",
+          "pick:0",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:1",
+          "roll"
+        ]
+      },
+      "positions": [
+        "脊线 A\n2 / 9　锚 2",
+        "溪线 B\n3 / 9　锚 3"
+      ],
+      "reason": "失手经过\n溪线 5 → 3（3 格锚截停）。"
+    }
+  ],
+  "archived_branch": {
+    "summary": "继续掷骰　骰面 6 / 6 / 6 / 6\n失手。溪线 5 → 2，脊线 2 → 0。",
+    "steps": "步骤 16 / 16　·　第 2 日"
+  },
+  "active_branch": {
+    "summary": "继续掷骰　骰面 6 / 6 / 6 / 6\n失手。溪线 5 → 3。",
+    "steps": "步骤 16 / 16　·　第 2 日"
+  },
+  "actual_games": {
+    "first": {
+      "record": {
+        "seed": "024",
+        "commands": [
+          "pick:0",
+          "roll",
+          "pick:0",
+          "anchor:0",
+          "roll",
+          "pick:0",
+          "anchor:0",
+          "roll",
+          "next",
+          "pick:0",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:1",
+          "anchor:1",
+          "roll",
+          "next",
+          "pick:0",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:1",
+          "roll",
+          "pick:1",
+          "anchor:0",
+          "roll",
+          "pick:1",
+          "bank",
+          "next",
+          "next",
+          "pick:1",
+          "bank"
+        ]
+      },
+      "positions": [
+        "脊线 A\n9 / 9　锚 9",
+        "溪线 B\n9 / 9　锚 9"
+      ],
+      "title": "双峰会师 · 胜利"
+    },
+    "second": {
+      "record": {
+        "seed": "mountain-review",
+        "commands": [
+          "pick:0",
+          "bank",
+          "next",
+          "pick:2",
+          "bank",
+          "next",
+          "pick:1",
+          "anchor:1",
+          "bank",
+          "next",
+          "pick:0",
+          "anchor:1",
+          "bank",
+          "next",
+          "pick:0",
+          "anchor:1",
+          "bank"
+        ]
+      },
+      "positions": [
+        "脊线 A\n3 / 9　锚 3",
+        "溪线 B\n6 / 9　锚 6"
+      ],
+      "title": "行程结束 · 未能会师"
+    }
+  },
+  "first_game_replayed": "双轨路线地图，脊线 9 格，溪线 9 格",
+  "errors": []
+}

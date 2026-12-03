@@ -1,0 +1,26 @@
+test_explicit_full_limit_and_schema_defaults_are_equivalent (test_cardinality.InteractionLimits.test_explicit_full_limit_and_schema_defaults_are_equivalent) ... ok
+test_restricted_or_infeasible_does_not_publish_report (test_cardinality.InteractionLimits.test_restricted_or_infeasible_does_not_publish_report) ... ok
+test_scoring_refuses_illegal_responses (test_cardinality.InteractionLimits.test_scoring_refuses_illegal_responses) ... ok
+test_atomic_failure_and_repair (test_press.PressTests.test_atomic_failure_and_repair) ... ok
+test_comment_inside_multiline_question (test_press.PressTests.test_comment_inside_multiline_question) ... ok
+test_demo_reproducible (test_press.PressTests.test_demo_reproducible) ... ok
+test_escapes_multiline_xml_and_duplicate_titles (test_press.PressTests.test_escapes_multiline_xml_and_duplicate_titles) ... ok
+test_feedback_visibility (test_press.PressTests.test_feedback_visibility) ... ok
+test_plain_html_character_data (test_press.PressTests.test_plain_html_character_data) ... ok
+test_source_oracle_all_scores (test_press.PressTests.test_source_oracle_all_scores) ... ok
+test_syntax_locations (test_press.PressTests.test_syntax_locations) ... ok
+test_tampered_score_does_not_publish_review (test_press.PressTests.test_tampered_score_does_not_publish_review) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.563s
+
+OK
+
+P08-1 reproduction from reviews/product.md
+Only change in a copy of examples/field-notes.zip: add min-choices="2"
+to the second item's qti-choice-interaction, keeping max-choices="0".
+V1 normal CLI: exit 0; 4 items, 27 responses; CSV equal to evidence/responses.csv.
+V2 normal CLI: exit 2; ITEM_0002: package allows 2..4 selections; source allows 0..4.
+tests/test_cardinality.py exercises this edit, other bounds, and existing-output
+preservation. On V1, the three added regression tests recorded 12 failed subcases.
+V2 results are above. Command: python -m unittest discover -s tests -v

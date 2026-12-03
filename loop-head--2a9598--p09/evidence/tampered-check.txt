@@ -1,0 +1,9 @@
+通过  pipe         RA  +0 m
+通过  pipe         AT  +0 m
+通过  pipe         RB  +0 m
+失败  pipe         TB  -11 m
+通过  fixed_head   R  +0 m
+失败  mass         B  +0.5 L/s
+通过  mass         A  +0 L/s
+失败  mass         T  -0.5 L/s
+失败  cycle        +RA +AT +TB -RB  +11 m

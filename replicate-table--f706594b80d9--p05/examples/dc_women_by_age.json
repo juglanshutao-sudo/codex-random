@@ -1,0 +1,11 @@
+{
+  "title": "District of Columbia · Female share of residents 18 and over by age, 2023 ACS 1-year PUMS",
+  "universe": "AGEP >= 18",
+  "target": "SEX == 2",
+  "groups": {
+    "18–24 years": "18 <= AGEP <= 24",
+    "25–44 years": "25 <= AGEP <= 44",
+    "45–64 years": "45 <= AGEP <= 64",
+    "65+ years": "AGEP >= 65"
+  }
+}

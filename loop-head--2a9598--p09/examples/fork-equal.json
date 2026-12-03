@@ -1,0 +1,15 @@
+{
+  "title": "四节点分流实验 · 等阻支路",
+  "nodes": [
+    {"id":"R","head":100},
+    {"id":"A","demand":0},
+    {"id":"B","demand":0},
+    {"id":"T","demand":9}
+  ],
+  "edges": [
+    {"id":"RA","from":"R","to":"A","r":1},
+    {"id":"AT","from":"A","to":"T","r":1},
+    {"id":"RB","from":"R","to":"B","r":1},
+    {"id":"TB","from":"T","to":"B","r":1}
+  ]
+}

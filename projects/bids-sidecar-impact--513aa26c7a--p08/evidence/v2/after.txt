@@ -1,0 +1,6 @@
+local preflight counts: {'out_of_scope': 3}
+local diagnostic: {"ancestor_scans": 3, "exact_matches": 0, "index_variants": [{"differences": [{"entity": "run", "scan": "01", "target": "1"}], "scan": "sub-01/func/sub-01_task-memory_run-01_bold.nii.gz"}], "mismatch_counts": {"run": 3, "sub": 1, "task": 1}, "outside_directory": 0}
+PyBIDS 0.22.0 BIDSLayout(validate=False).get_metadata
+sub-01/func/sub-01_task-memory_run-01_bold.nii.gz {"RepetitionTime": 1}
+sub-01/func/sub-01_task-rest_run-01_bold.nii.gz {}
+sub-1/func/sub-1_task-memory_run-01_bold.nii.gz {}

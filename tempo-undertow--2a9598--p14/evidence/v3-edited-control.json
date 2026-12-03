@@ -1,0 +1,57 @@
+{
+  "source_chapter": "II · 折流 Crosscurrent",
+  "source_start_s": 26.25,
+  "source_end_s": 33.75,
+  "source_seam_s": 30.0,
+  "duration": 24.0,
+  "chapters": [
+    [
+      0.0,
+      "A · 恒速单层"
+    ],
+    [
+      8.25,
+      "B · 加速单层"
+    ],
+    [
+      16.5,
+      "C · 全部声部"
+    ]
+  ],
+  "released_mix_correlations": [
+    0.9976112072425061,
+    0.9984157495826792
+  ],
+  "seam_positions_s": [
+    3.75,
+    12.0,
+    20.25
+  ],
+  "decoded_rms": [
+    0.06013106206886908,
+    0.05991321749198951,
+    0.060024034139385014
+  ],
+  "max_rms_difference_db": 0.031524634693452416,
+  "decoded_peak": 0.7611758708953857,
+  "peak_dbfs": -2.37029974409232,
+  "seam_intervals_s": {
+    "A_steady": [
+      0.234375,
+      0.234375
+    ],
+    "B_layer0_resets": [
+      0.17040057000000175,
+      0.33295590000000175
+    ],
+    "C_layer_minus1_to_0": [
+      0.3435276700000003,
+      0.33295590000000175
+    ]
+  },
+  "pitch_source": "all clips use the compiled root; last buoy independently measured from actual master",
+  "root_hz": 146.83238396,
+  "coda_fft_hz": 146.8,
+  "shared_edge_fade_ms": 25,
+  "spacing_s": 0.75
+}

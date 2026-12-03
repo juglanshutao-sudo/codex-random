@@ -1,0 +1,40 @@
+{
+  "valid_geometries": 432,
+  "covered": [
+    "continuous 3D path",
+    "one run per adjacent hole pair per face",
+    "six outward strokes per face",
+    "identical start and finish",
+    "face mirrors",
+    "invalid sizes rejected"
+  ],
+  "a6": {
+    "pitch_mm": 40,
+    "holes_front": [
+      {
+        "x": 95,
+        "y": 14
+      },
+      {
+        "x": 95,
+        "y": 54
+      },
+      {
+        "x": 95,
+        "y": 94
+      },
+      {
+        "x": 95,
+        "y": 134
+      }
+    ],
+    "buckets_mm": {
+      "run": 240,
+      "wrap": 136,
+      "edge": 24,
+      "bore": 48
+    },
+    "path_mm": 448,
+    "cut_cm": 57
+  }
+}

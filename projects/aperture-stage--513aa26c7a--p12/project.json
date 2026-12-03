@@ -1,0 +1,40 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P12",
+  "slot": "P12",
+  "title": "纸窗深处",
+  "category": "D",
+  "owner": "/root/p12",
+  "purpose": "让书艺创作者把平行的前景窗、剪影和后景排成能撑开的隧道书，先预览读者看得到的内容。",
+  "main_user_action": "编辑毫米尺寸的分层图案及间隔，移动视点看遮挡；更改前窗后导出切线、折线和装配页。",
+  "core_mechanism": "每层使用统一的细胞网格或有限轮廓，按针孔视点将窗口投影到后层求交；求每层保留纸材与外框的连通性，标记会掉落的孤岛；按目标层距出两条相配的折边。",
+  "inputs_outputs": "分层轮廓、孔径、层距和视点 → 可重开场景、正视/侧视图、分层毫米纸样、纸桥和遮挡报告。",
+  "keywords": [
+    "隧道书",
+    "投影",
+    "裁片"
+  ],
+  "project_path": "projects/aperture-stage--513aa26c7a--p12",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python stage.py render examples/harbour.json harbour-first",
+  "demo": "evidence/v3/limited.png",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "verify.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P12.json",
+  "source_commits": {
+    "V1": "7b4e242cfc9e5536e2556962fcf087a26ab1bb46",
+    "V2": "ed3a3d74631b8713a340ad0eee6f2afcb67270de",
+    "V3": "01e33427b9c1a3a925f22a83cfb4b7cdd197c657"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "按纸片和层距绘制折边及安全开度。15 mm 宽、60 mm 跨距的示例可算出首次接触位置 58.095 mm。",
+  "counts_toward_demand_quota": true
+}

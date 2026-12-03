@@ -1,0 +1,55 @@
+[
+  {
+    "id": "a",
+    "type": "book",
+    "title": "a",
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Li"
+      },
+      {
+        "family": "Meer",
+        "given": "Jane"
+      },
+      {
+        "family": "Singh",
+        "given": "Raj"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    }
+  },
+  {
+    "id": "b",
+    "type": "book",
+    "title": "b",
+    "author": [
+      {
+        "family": "Wu",
+        "given": "Li"
+      },
+      {
+        "family": "Meer",
+        "given": "Jan",
+        "non-dropping-particle": "van"
+      },
+      {
+        "family": "Singh",
+        "given": "Raj"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    }
+  }
+]

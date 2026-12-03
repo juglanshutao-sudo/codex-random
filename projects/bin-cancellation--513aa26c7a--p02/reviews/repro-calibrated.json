@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "edges": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "9/10",
+    "1"
+  ],
+  "scores": {
+    "fine": "0",
+    "coarse": "0",
+    "cancelled": "0",
+    "brier": "13/96",
+    "n": 24,
+    "events": 10
+  },
+  "binning": {
+    "width": null,
+    "edges": "0,1/4,1/2,3/4,9/10,1",
+    "quantiles": null
+  },
+  "null_reps": 19,
+  "seed": 713,
+  "calibrated_null": {
+    "fine": {
+      "mean": "5/57",
+      "p05": "0",
+      "p95": "5/24"
+    },
+    "coarse": {
+      "mean": "5/57",
+      "p05": "0",
+      "p95": "5/24"
+    },
+    "cancelled": {
+      "mean": "0",
+      "p05": "0",
+      "p95": "0"
+    }
+  }
+}

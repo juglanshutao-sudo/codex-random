@@ -1,0 +1,77 @@
+{
+  "spec": {
+    "treble": 664.0,
+    "bass": 621.0,
+    "nut_spread": 41.0,
+    "bridge_spread": 64.0,
+    "strings": 9,
+    "frets": 30,
+    "neutral": 13,
+    "nut_margin": 3.0,
+    "end_extra": 6.0
+  },
+  "geometry": {
+    "strings": 9,
+    "frets": 30,
+    "rows": 279,
+    "full_pdf_vectors": 45,
+    "pdf_pages": 3,
+    "svg_csv_max_error_mm": 1.3019402871350394e-06,
+    "pdf_svg_max_error_mm": 0.00018490858529067572,
+    "remaining_mm": {
+      "S1/F12": 332.0,
+      "S1/F24": 165.999999,
+      "S9/F12": 310.5,
+      "S9/F24": 155.25
+    }
+  },
+  "printed_checkpoints": {
+    "checkpoints": 16,
+    "max_error_mm": 0.00017686387150206428,
+    "measured_from_pdf_mm": {
+      "P1-X": 100.000001,
+      "P1-Y": 99.999979,
+      "P2-X": 100.000001,
+      "P2-Y": 99.999979,
+      "J1-L": 50.000027,
+      "J1-R": 50.000027,
+      "P3-X": 100.000001,
+      "P3-Y": 99.999979,
+      "J2-L": 50.000027,
+      "J2-R": 50.000027,
+      "S1-F12": 332.000001,
+      "S1-F24": 498.000054,
+      "S1-B": 664.000177,
+      "S9-F12": 310.500028,
+      "S9-F24": 465.750021,
+      "S9-B": 621.000031
+    }
+  },
+  "page_usage": {
+    "pages": 3,
+    "joins": 2,
+    "sheets": [
+      {
+        "page": 1,
+        "window_mm": 240.333,
+        "covered_span_mm": 233.333,
+        "trailing_blank_mm": 0.0,
+        "overlap_previous_mm": null
+      },
+      {
+        "page": 2,
+        "window_mm": 240.333,
+        "covered_span_mm": 240.333,
+        "trailing_blank_mm": 0.0,
+        "overlap_previous_mm": 20.0
+      },
+      {
+        "page": 3,
+        "window_mm": 240.333,
+        "covered_span_mm": 231.895,
+        "trailing_blank_mm": 8.438,
+        "overlap_previous_mm": 20.0
+      }
+    ]
+  }
+}

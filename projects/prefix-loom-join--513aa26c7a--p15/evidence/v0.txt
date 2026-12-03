@@ -1,0 +1,8 @@
+engine_sha256 38b9d2be6e80295eee258b13374c46906355d64cba1167ec5cf0752eed7c2064
+input_sha256 2e2596bed8c4beea7723d2c59f818a4c537526e8e4397504cea94a84a7184204
+a,b,c actual [(1, 0, 1), (2, 0, 2)] sql [(1, 0, 1), (2, 0, 2)] seeks [1, 0, 2]
+a,c,b actual [(1, 1, 0), (2, 2, 0)] sql [(1, 1, 0), (2, 2, 0)] seeks [1, 2, 0]
+b,a,c actual [(0, 1, 1), (0, 2, 2)] sql [(0, 1, 1), (0, 2, 2)] seeks [0, 1, 2]
+b,c,a actual [(0, 1, 1), (0, 2, 2)] sql [(0, 1, 1), (0, 2, 2)] seeks [0, 1, 2]
+c,a,b actual [(1, 1, 0), (2, 2, 0)] sql [(1, 1, 0), (2, 2, 0)] seeks [1, 2, 0]
+c,b,a actual [(1, 0, 1), (2, 0, 2)] sql [(1, 0, 1), (2, 0, 2)] seeks [1, 0, 2]

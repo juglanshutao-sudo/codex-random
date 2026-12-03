@@ -1,0 +1,42 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P16",
+  "slot": "P16",
+  "title": "分支应答 · 强互模拟检查器",
+  "category": "G",
+  "owner": "/root/p16",
+  "purpose": "有限过程模型作者检查两个容许分支的协议模型能否逐动作相互模拟，读回对方每种应答为何成功或失败。",
+  "main_user_action": "比较两个带初态的标号迁移系统，在通过时复查初态对所属的闭合关系，在失败时逐层选择对手应答，走到无同标号迁移的状态。",
+  "core_mechanism": "从状态对全集开始同步剔除违背双向匹配义务的状态对，记录剔除轮次、发起侧、动作和全部可应答后继。成功输出不动点关系，失败时沿严格递减轮次构造有向无环的失败策略。",
+  "inputs_outputs": "两份有限有向标号图、各自初态 → 强互模拟结论、闭合关系或含全部防守分支的失败证书。",
+  "keywords": [
+    "标号转移",
+    "强互模拟",
+    "应答证书"
+  ],
+  "project_path": "projects/branch-reply--513aa26c7a--p16",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python3 -B branch_reply.py compare examples/late.json examples/early.json -o /tmp/p16-fork.json",
+  "demo": "examples/protocol/send-property.json",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "-m",
+      "unittest",
+      "-v"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P16.json",
+  "source_commits": {
+    "V1": "03dae2a41efbe0e28103436cc9344cc739b46113",
+    "V2": "bd42e2bed5d326f82fe8292dbf127cdf52fc31cb",
+    "V3": "7c5a5ccc927dca571029e424c8762ef8f95d97b6"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "可将失败策略导出为跨版本复用的区分公式。部分补边通过旧性质后，完整比较仍能定位另一个缺失应答。",
+  "counts_toward_demand_quota": false
+}

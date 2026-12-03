@@ -1,0 +1,13 @@
+test_clause_runs_outside_its_delimiter (__main__.Checks.test_clause_runs_outside_its_delimiter) ... ok
+test_cli_roundtrip (__main__.Checks.test_cli_roundtrip) ... ok
+test_escaped_path_and_limit (__main__.Checks.test_escaped_path_and_limit) ... ok
+test_forward_capture (__main__.Checks.test_forward_capture) ... ok
+test_hand_worked (__main__.Checks.test_hand_worked) ... ok
+test_lexical_scope_and_nearest_handler (__main__.Checks.test_lexical_scope_and_nearest_handler) ... ok
+test_reuse_and_no_handler (__main__.Checks.test_reuse_and_no_handler) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.324s
+
+OK
+{"programs": 2028, "outcomes": {"integer": 1111, "unhandled-effect": 716, "used-handle": 201}, "disagreements": 0}

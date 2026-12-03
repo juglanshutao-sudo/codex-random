@@ -1,0 +1,50 @@
+{
+  "profile": "kin-parcel/2",
+  "source_sha256": "0c9cca70c9f519c5bfcc1fe9464df78e83d92d6989037f86b07186b752f0af5d",
+  "parcel_sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d",
+  "seed": [
+    "@LANTERN@"
+  ],
+  "direction": "descendants",
+  "generations": 3,
+  "explicit_private": [
+    "@POCKET@"
+  ],
+  "record_restrictions": {
+    "people": [
+      "@SEALED@"
+    ],
+    "families": []
+  },
+  "included": [
+    {
+      "original": "@LANTERN@",
+      "shared": "@I1@",
+      "generation": 0
+    },
+    {
+      "original": "@DRIFT@",
+      "shared": "@I2@",
+      "generation": 1
+    },
+    {
+      "original": "@LEAF@",
+      "shared": "@I3@",
+      "generation": 2
+    }
+  ],
+  "family_map": {
+    "@QUAY@": "@F1@",
+    "@REED@": "@F2@"
+  },
+  "source_counts": {
+    "people": 8,
+    "families": 3
+  },
+  "omitted": {
+    "other_records": 1
+  },
+  "mask_names": [
+    "@DRIFT@"
+  ]
+}

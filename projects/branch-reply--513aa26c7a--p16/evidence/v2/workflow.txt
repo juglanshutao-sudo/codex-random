@@ -1,0 +1,86 @@
+$ python3 -B branch_reply.py compare examples/protocol/spec.json examples/protocol/before.json -o examples/protocol/before-proof.json
+强互模拟失败。证书已写入 examples/protocol/before-proof.json
+
+exit 0
+
+$ python3 -B branch_reply.py check examples/protocol/spec.json examples/protocol/before.json examples/protocol/before-proof.json
+证书有效。强互模拟失败。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/protocol/spec.json examples/protocol/before.json examples/protocol/before-proof.json --choose 1
+结点 0 · 第 2 轮 · ("ready", "idle")
+  左方 #0 "send" → "pending"
+  [1] 应答 #0 → "timer-armed"；结点 1，第 1 轮
+  [2] 应答 #1 → "cancel-armed"；结点 2，第 1 轮
+结点 1 · 第 1 轮 · ("pending", "timer-armed")
+  左方 #2 "cancel" → "closed"
+  对方没有同标号出边。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/protocol/spec.json examples/protocol/before.json examples/protocol/before-proof.json --choose 2
+结点 0 · 第 2 轮 · ("ready", "idle")
+  左方 #0 "send" → "pending"
+  [1] 应答 #0 → "timer-armed"；结点 1，第 1 轮
+  [2] 应答 #1 → "cancel-armed"；结点 2，第 1 轮
+结点 2 · 第 1 轮 · ("pending", "cancel-armed")
+  左方 #1 "retry" → "ready"
+  对方没有同标号出边。
+
+exit 0
+
+$ python3 -B branch_reply.py compare examples/protocol/spec.json examples/protocol/after.json -o examples/protocol/after-proof.json
+强互模拟成立。证书已写入 examples/protocol/after-proof.json
+
+exit 0
+
+$ python3 -B branch_reply.py check examples/protocol/spec.json examples/protocol/after.json examples/protocol/after-proof.json
+证书有效。强互模拟成立。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/protocol/spec.json examples/protocol/after.json examples/protocol/after-proof.json --pair 1 1
+强互模拟成立。最大关系中共有 4 对状态。
+当前状态对 ("pending", "timer-armed")
+  左方 #1 "retry" → "ready"；可闭合至 ("ready", "idle")
+  左方 #2 "cancel" → "closed"；可闭合至 ("closed", "closed")
+  右方 #2 "retry" → "idle"；可闭合至 ("ready", "idle")
+  右方 #4 "cancel" → "closed"；可闭合至 ("closed", "closed")
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/protocol/spec.json examples/protocol/after.json examples/protocol/after-proof.json --pair 1 2
+强互模拟成立。最大关系中共有 4 对状态。
+当前状态对 ("pending", "cancel-armed")
+  左方 #1 "retry" → "ready"；可闭合至 ("ready", "idle")
+  左方 #2 "cancel" → "closed"；可闭合至 ("closed", "closed")
+  右方 #3 "cancel" → "closed"；可闭合至 ("closed", "closed")
+  右方 #5 "retry" → "idle"；可闭合至 ("ready", "idle")
+
+exit 0
+
+$ python3 -B test_protocol.py
+{"implementation": "before.json", "finite_traces_equal": true, "reachable_subset_pairs": [[["ready"], ["idle"]], [[], []], [["pending"], ["cancel-armed", "timer-armed"]], [["closed"], ["closed"]]]}
+{"implementation": "after.json", "finite_traces_equal": true, "reachable_subset_pairs": [[["ready"], ["idle"]], [[], []], [["pending"], ["cancel-armed", "timer-armed"]], [["closed"], ["closed"]]]}
+
+exit 0
+
+$ python3 -B -m unittest -v
+
+test_all_one_label_two_state_graphs (test_branch_reply.BranchTests.test_all_one_label_two_state_graphs) ... ok
+test_cli_export_reopen_and_errors (test_branch_reply.BranchTests.test_cli_export_reopen_and_errors) ... ok
+test_closed_but_incomplete_positive (test_branch_reply.BranchTests.test_closed_but_incomplete_positive) ... ok
+test_labels_and_states (test_branch_reply.BranchTests.test_labels_and_states) ... ok
+test_random_partitions (test_branch_reply.BranchTests.test_random_partitions) ... ok
+test_shared_dag_cycle_and_reverse_attack (test_branch_reply.BranchTests.test_shared_dag_cycle_and_reverse_attack) ... ok
+test_swap_clone_rename_unreachable (test_branch_reply.BranchTests.test_swap_clone_rename_unreachable) ... ok
+test_traces_fork_and_mutations (test_branch_reply.BranchTests.test_traces_fork_and_mutations) ... ok
+test_cyclic_trace_agreement_before_and_after (test_protocol.ProtocolTests.test_cyclic_trace_agreement_before_and_after) ... ok
+test_repaired_responses_close (test_protocol.ProtocolTests.test_repaired_responses_close) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.866s
+
+OK
+exit 0

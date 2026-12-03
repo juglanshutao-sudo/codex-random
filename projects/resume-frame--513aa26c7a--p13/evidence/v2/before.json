@@ -1,0 +1,25 @@
+{
+  "same-name": {
+    "code": 2,
+    "source_intact": true
+  },
+  "hard-link": {
+    "code": 0,
+    "source_intact": false
+  },
+  "symbolic-link": {
+    "code": 2,
+    "source_intact": true
+  },
+  "distinct": {
+    "code": 0,
+    "source_intact": true,
+    "replay_code": 0
+  },
+  "short-write": {
+    "code": 2,
+    "archive_intact": false,
+    "replay_code": 2,
+    "temporary_files_left": 0
+  }
+}

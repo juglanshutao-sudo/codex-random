@@ -1,0 +1,14 @@
+NumPy 2.3.5 / seed 383 / 300 integer cases: equal values and shapes
+chain ['einsum_path', (1, 2), (0, 1)]
+  Complete contraction:  ab,bc,cd->ad
+         Naive scaling:  4
+     Optimized scaling:  3
+      Naive FLOP count:  1.080e+03
+  Optimized FLOP count:  1.090e+02
+   Theoretical speedup:  9.908
+  Largest intermediate:  1.200e+01 elements
+--------------------------------------------------------------------------
+scaling                  current                                remaining
+--------------------------------------------------------------------------
+   3                   cd,bc->db                                ab,db->ad
+   3                   db,ab->ad                                   ad->ad

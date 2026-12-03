@@ -1,0 +1,902 @@
+[
+  {
+    "scenario": "base",
+    "window": "all",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "0",
+      "1"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "1",
+      "new_mix": "0",
+      "crude_difference": "-34/55"
+    },
+    "maximum": {
+      "old_mix": "0",
+      "new_mix": "1",
+      "crude_difference": "71/90"
+    },
+    "direction_share": {
+      "lower": "5202/13475",
+      "tie": "0",
+      "higher": "8273/13475"
+    },
+    "opposite_to_conditional_share": "5202/13475"
+  },
+  {
+    "scenario": "base",
+    "window": "near_matched",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "9/20",
+      "11/20"
+    ],
+    "new_range": [
+      "9/20",
+      "11/20"
+    ],
+    "minimum": {
+      "old_mix": "11/20",
+      "new_mix": "9/20",
+      "crude_difference": "3/200"
+    },
+    "maximum": {
+      "old_mix": "9/20",
+      "new_mix": "11/20",
+      "crude_difference": "3083/19800"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "base",
+    "window": "unequal",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "7/10",
+      "4/5"
+    ],
+    "new_range": [
+      "1/5",
+      "3/10"
+    ],
+    "minimum": {
+      "old_mix": "4/5",
+      "new_mix": "1/5",
+      "crude_difference": "-1667/4950"
+    },
+    "maximum": {
+      "old_mix": "7/10",
+      "new_mix": "3/10",
+      "crude_difference": "-647/3300"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": "1"
+  },
+  {
+    "scenario": "base",
+    "window": "fixed_old",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "0",
+      "crude_difference": "-39/88"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1",
+      "crude_difference": "19/72"
+    },
+    "direction_share": {
+      "lower": "351/560",
+      "tie": "0",
+      "higher": "209/560"
+    },
+    "opposite_to_conditional_share": "351/560"
+  },
+  {
+    "scenario": "base",
+    "window": "point",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "1/4",
+      "1/4"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "-211/792"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "-211/792"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": "1"
+  },
+  {
+    "scenario": "event_complement",
+    "window": "all",
+    "input": {
+      "light": "9/10",
+      "heavy": "1/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "0",
+      "1"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "0",
+      "new_mix": "1",
+      "crude_difference": "-71/90"
+    },
+    "maximum": {
+      "old_mix": "1",
+      "new_mix": "0",
+      "crude_difference": "34/55"
+    },
+    "direction_share": {
+      "lower": "8273/13475",
+      "tie": "0",
+      "higher": "5202/13475"
+    },
+    "opposite_to_conditional_share": "5202/13475"
+  },
+  {
+    "scenario": "event_complement",
+    "window": "near_matched",
+    "input": {
+      "light": "9/10",
+      "heavy": "1/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "9/20",
+      "11/20"
+    ],
+    "new_range": [
+      "9/20",
+      "11/20"
+    ],
+    "minimum": {
+      "old_mix": "9/20",
+      "new_mix": "11/20",
+      "crude_difference": "-3083/19800"
+    },
+    "maximum": {
+      "old_mix": "11/20",
+      "new_mix": "9/20",
+      "crude_difference": "-3/200"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "event_complement",
+    "window": "unequal",
+    "input": {
+      "light": "9/10",
+      "heavy": "1/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "7/10",
+      "4/5"
+    ],
+    "new_range": [
+      "1/5",
+      "3/10"
+    ],
+    "minimum": {
+      "old_mix": "7/10",
+      "new_mix": "3/10",
+      "crude_difference": "647/3300"
+    },
+    "maximum": {
+      "old_mix": "4/5",
+      "new_mix": "1/5",
+      "crude_difference": "1667/4950"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "1"
+  },
+  {
+    "scenario": "event_complement",
+    "window": "fixed_old",
+    "input": {
+      "light": "9/10",
+      "heavy": "1/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "1",
+      "crude_difference": "-19/72"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "0",
+      "crude_difference": "39/88"
+    },
+    "direction_share": {
+      "lower": "209/560",
+      "tie": "0",
+      "higher": "351/560"
+    },
+    "opposite_to_conditional_share": "351/560"
+  },
+  {
+    "scenario": "event_complement",
+    "window": "point",
+    "input": {
+      "light": "9/10",
+      "heavy": "1/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "1/4",
+      "1/4"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "211/792"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "211/792"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "1"
+  },
+  {
+    "scenario": "protection",
+    "window": "all",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "0",
+      "1"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "1",
+      "new_mix": "0",
+      "crude_difference": "-71/95"
+    },
+    "maximum": {
+      "old_mix": "0",
+      "new_mix": "1",
+      "crude_difference": "17/30"
+    },
+    "direction_share": {
+      "lower": "9209/14700",
+      "tie": "0",
+      "higher": "5491/14700"
+    },
+    "opposite_to_conditional_share": "5491/14700"
+  },
+  {
+    "scenario": "protection",
+    "window": "near_matched",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "9/20",
+      "11/20"
+    ],
+    "new_range": [
+      "9/20",
+      "11/20"
+    ],
+    "minimum": {
+      "old_mix": "11/20",
+      "new_mix": "9/20",
+      "crude_difference": "-593/3800"
+    },
+    "maximum": {
+      "old_mix": "9/20",
+      "new_mix": "11/20",
+      "crude_difference": "-281/11400"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "protection",
+    "window": "unequal",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "7/10",
+      "4/5"
+    ],
+    "new_range": [
+      "1/5",
+      "3/10"
+    ],
+    "minimum": {
+      "old_mix": "4/5",
+      "new_mix": "1/5",
+      "crude_difference": "-1381/2850"
+    },
+    "maximum": {
+      "old_mix": "7/10",
+      "new_mix": "3/10",
+      "crude_difference": "-671/1900"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "protection",
+    "window": "fixed_old",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "0",
+      "crude_difference": "-87/152"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1",
+      "crude_difference": "1/24"
+    },
+    "direction_share": {
+      "lower": "261/280",
+      "tie": "0",
+      "higher": "19/280"
+    },
+    "opposite_to_conditional_share": "19/280"
+  },
+  {
+    "scenario": "protection",
+    "window": "point",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1/2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "1/4",
+      "1/4"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "-191/456"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "-191/456"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "flat_load",
+    "window": "all",
+    "input": {
+      "light": "1/10",
+      "heavy": "1/10",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "0",
+      "1"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "0",
+      "new_mix": "0",
+      "crude_difference": "9/110"
+    },
+    "maximum": {
+      "old_mix": "0",
+      "new_mix": "0",
+      "crude_difference": "9/110"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "flat_load",
+    "window": "near_matched",
+    "input": {
+      "light": "1/10",
+      "heavy": "1/10",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "9/20",
+      "11/20"
+    ],
+    "new_range": [
+      "9/20",
+      "11/20"
+    ],
+    "minimum": {
+      "old_mix": "9/20",
+      "new_mix": "9/20",
+      "crude_difference": "9/110"
+    },
+    "maximum": {
+      "old_mix": "9/20",
+      "new_mix": "9/20",
+      "crude_difference": "9/110"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "flat_load",
+    "window": "unequal",
+    "input": {
+      "light": "1/10",
+      "heavy": "1/10",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "7/10",
+      "4/5"
+    ],
+    "new_range": [
+      "1/5",
+      "3/10"
+    ],
+    "minimum": {
+      "old_mix": "7/10",
+      "new_mix": "1/5",
+      "crude_difference": "9/110"
+    },
+    "maximum": {
+      "old_mix": "7/10",
+      "new_mix": "1/5",
+      "crude_difference": "9/110"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "flat_load",
+    "window": "fixed_old",
+    "input": {
+      "light": "1/10",
+      "heavy": "1/10",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "0",
+      "crude_difference": "9/110"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "0",
+      "crude_difference": "9/110"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "flat_load",
+    "window": "point",
+    "input": {
+      "light": "1/10",
+      "heavy": "1/10",
+      "odds_ratio": "2",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "1/4",
+      "1/4"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "9/110"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "9/110"
+    },
+    "direction_share": {
+      "lower": "0",
+      "tie": "0",
+      "higher": "1"
+    },
+    "opposite_to_conditional_share": "0"
+  },
+  {
+    "scenario": "null_effect",
+    "window": "all",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "0",
+      "1"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "1",
+      "new_mix": "0",
+      "crude_difference": "-7/10"
+    },
+    "maximum": {
+      "old_mix": "0",
+      "new_mix": "1",
+      "crude_difference": "7/10"
+    },
+    "direction_share": {
+      "lower": "1/2",
+      "tie": "0",
+      "higher": "1/2"
+    },
+    "opposite_to_conditional_share": null
+  },
+  {
+    "scenario": "null_effect",
+    "window": "near_matched",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "9/20",
+      "11/20"
+    ],
+    "new_range": [
+      "9/20",
+      "11/20"
+    ],
+    "minimum": {
+      "old_mix": "11/20",
+      "new_mix": "9/20",
+      "crude_difference": "-7/100"
+    },
+    "maximum": {
+      "old_mix": "9/20",
+      "new_mix": "11/20",
+      "crude_difference": "7/100"
+    },
+    "direction_share": {
+      "lower": "1/2",
+      "tie": "0",
+      "higher": "1/2"
+    },
+    "opposite_to_conditional_share": null
+  },
+  {
+    "scenario": "null_effect",
+    "window": "unequal",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "7/10",
+      "4/5"
+    ],
+    "new_range": [
+      "1/5",
+      "3/10"
+    ],
+    "minimum": {
+      "old_mix": "4/5",
+      "new_mix": "1/5",
+      "crude_difference": "-21/50"
+    },
+    "maximum": {
+      "old_mix": "7/10",
+      "new_mix": "3/10",
+      "crude_difference": "-7/25"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": null
+  },
+  {
+    "scenario": "null_effect",
+    "window": "fixed_old",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "0",
+      "1"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "0",
+      "crude_difference": "-21/40"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1",
+      "crude_difference": "7/40"
+    },
+    "direction_share": {
+      "lower": "3/4",
+      "tie": "0",
+      "higher": "1/4"
+    },
+    "opposite_to_conditional_share": null
+  },
+  {
+    "scenario": "null_effect",
+    "window": "point",
+    "input": {
+      "light": "1/10",
+      "heavy": "4/5",
+      "odds_ratio": "1",
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "target_mix": "1/2"
+    },
+    "old_range": [
+      "3/4",
+      "3/4"
+    ],
+    "new_range": [
+      "1/4",
+      "1/4"
+    ],
+    "minimum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "-7/20"
+    },
+    "maximum": {
+      "old_mix": "3/4",
+      "new_mix": "1/4",
+      "crude_difference": "-7/20"
+    },
+    "direction_share": {
+      "lower": "1",
+      "tie": "0",
+      "higher": "0"
+    },
+    "opposite_to_conditional_share": null
+  }
+]

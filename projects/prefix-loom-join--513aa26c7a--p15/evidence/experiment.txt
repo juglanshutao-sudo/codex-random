@@ -1,0 +1,14 @@
+skew binary [32, 1024, 32]
+abc 32 {'opens': 130, 'seeks': 63, 'nexts': 96, 'hits': 96}
+acb 32 {'opens': 130, 'seeks': 63, 'nexts': 96, 'hits': 96}
+bac 32 {'opens': 68, 'seeks': 63, 'nexts': 65, 'hits': 65}
+bca 32 {'opens': 68, 'seeks': 63, 'nexts': 65, 'hits': 65}
+cab 32 {'opens': 130, 'seeks': 63, 'nexts': 96, 'hits': 96}
+cba 32 {'opens': 130, 'seeks': 63, 'nexts': 96, 'hits': 96}
+sparse binary [91, 282, 20]
+abc 20 {'opens': 246, 'seeks': 374, 'nexts': 142, 'hits': 142}
+acb 20 {'opens': 232, 'seeks': 322, 'nexts': 135, 'hits': 135}
+bac 20 {'opens': 244, 'seeks': 373, 'nexts': 141, 'hits': 141}
+bca 20 {'opens': 208, 'seeks': 343, 'nexts': 123, 'hits': 123}
+cab 20 {'opens': 224, 'seeks': 315, 'nexts': 131, 'hits': 131}
+cba 20 {'opens': 202, 'seeks': 327, 'nexts': 120, 'hits': 120}

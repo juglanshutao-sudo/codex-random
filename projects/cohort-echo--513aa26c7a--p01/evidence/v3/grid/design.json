@@ -1,0 +1,39 @@
+{
+  "design": "held-out parameter combinations, no threshold fitting",
+  "year": 2013,
+  "base": 73,
+  "extra_per_shock": 219,
+  "gaps": [
+    2,
+    3,
+    5,
+    9
+  ],
+  "reporting_fractions": [
+    "0.05",
+    "0.175",
+    "0.375"
+  ],
+  "first_shock_ages": [
+    24,
+    41,
+    60
+  ],
+  "sampling_probabilities": [
+    "1",
+    "0.65",
+    "0.30"
+  ],
+  "sample_seeds": [
+    127,
+    257,
+    389,
+    521,
+    653
+  ],
+  "raw_age_interval": [
+    21,
+    64
+  ],
+  "replication": "one full census per setting; five paired seeds at each lower probability"
+}

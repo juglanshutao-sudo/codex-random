@@ -1,0 +1,30 @@
+{
+  "period_s": 12,
+  "single_clock_reset_hz": [
+    3.6967849629863747,
+    1.8483924814931874
+  ],
+  "replacement_layers": [
+    {
+      "outgoing": -2,
+      "entering": -1,
+      "end_hz": 0.9241962407465937,
+      "next_hz": 0.9241962407465937,
+      "seam_gain": 0.5000000000000001
+    },
+    {
+      "outgoing": -1,
+      "entering": 0,
+      "end_hz": 1.8483924814931874,
+      "next_hz": 1.8483924814931874,
+      "seam_gain": 1.0
+    },
+    {
+      "outgoing": 0,
+      "entering": 1,
+      "end_hz": 3.6967849629863747,
+      "next_hz": 3.6967849629863747,
+      "seam_gain": 0.5000000000000001
+    }
+  ]
+}

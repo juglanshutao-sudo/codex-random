@@ -1,0 +1,111 @@
+{
+  "grid_bits": 6,
+  "q": 4,
+  "p": 3,
+  "x": "73/64",
+  "tick": 73,
+  "binary": "1.001001",
+  "direct": {
+    "input": "73/64",
+    "precision": 3,
+    "mode": "nearest",
+    "lower": {
+      "value": "1",
+      "binary": "1.00"
+    },
+    "upper": {
+      "value": "5/4",
+      "binary": "1.01"
+    },
+    "midpoint": "9/8",
+    "exact": false,
+    "result": {
+      "value": "5/4",
+      "binary": "1.01"
+    }
+  },
+  "chains": {
+    "nearest": {
+      "first": {
+        "input": "73/64",
+        "precision": 4,
+        "mode": "nearest",
+        "lower": {
+          "value": "9/8",
+          "binary": "1.001"
+        },
+        "upper": {
+          "value": "5/4",
+          "binary": "1.010"
+        },
+        "midpoint": "19/16",
+        "exact": false,
+        "result": {
+          "value": "9/8",
+          "binary": "1.001"
+        }
+      },
+      "second": {
+        "input": "9/8",
+        "precision": 3,
+        "mode": "nearest",
+        "lower": {
+          "value": "1",
+          "binary": "1.00"
+        },
+        "upper": {
+          "value": "5/4",
+          "binary": "1.01"
+        },
+        "midpoint": "9/8",
+        "exact": false,
+        "result": {
+          "value": "1",
+          "binary": "1.00"
+        }
+      },
+      "signed_ulp": -1
+    },
+    "odd": {
+      "first": {
+        "input": "73/64",
+        "precision": 4,
+        "mode": "odd",
+        "lower": {
+          "value": "9/8",
+          "binary": "1.001"
+        },
+        "upper": {
+          "value": "5/4",
+          "binary": "1.010"
+        },
+        "midpoint": "19/16",
+        "exact": false,
+        "result": {
+          "value": "9/8",
+          "binary": "1.001"
+        }
+      },
+      "second": {
+        "input": "9/8",
+        "precision": 3,
+        "mode": "nearest",
+        "lower": {
+          "value": "1",
+          "binary": "1.00"
+        },
+        "upper": {
+          "value": "5/4",
+          "binary": "1.01"
+        },
+        "midpoint": "9/8",
+        "exact": false,
+        "result": {
+          "value": "1",
+          "binary": "1.00"
+        }
+      },
+      "signed_ulp": -1
+    }
+  }
+}

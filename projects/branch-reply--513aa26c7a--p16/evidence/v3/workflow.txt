@@ -1,0 +1,89 @@
+$ python3 -B branch_reply.py formula examples/protocol/spec.json examples/protocol/before.json examples/protocol/before-proof.json -o examples/protocol/send-property.json
+已核实公式在左初态为真、右初态为假。公式已写入 examples/protocol/send-property.json
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/spec.json examples/protocol/send-property.json --states
+{"subformula": 4, "initial": "ready", "holds": true, "satisfying_states": ["ready"]}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/spec.json examples/protocol/send-property.json --states --subformula 3
+{"subformula": 3, "initial": "ready", "holds": false, "satisfying_states": ["pending"]}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/before.json examples/protocol/send-property.json --states
+{"subformula": 4, "initial": "idle", "holds": false, "satisfying_states": []}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/before.json examples/protocol/send-property.json --states --subformula 3
+{"subformula": 3, "initial": "idle", "holds": false, "satisfying_states": []}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/partial.json examples/protocol/send-property.json --states
+{"subformula": 4, "initial": "idle", "holds": true, "satisfying_states": ["idle"]}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/partial.json examples/protocol/send-property.json --states --subformula 3
+{"subformula": 3, "initial": "idle", "holds": false, "satisfying_states": ["timer-armed"]}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/after.json examples/protocol/send-property.json --states
+{"subformula": 4, "initial": "idle", "holds": true, "satisfying_states": ["idle"]}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/after.json examples/protocol/send-property.json --states --subformula 3
+{"subformula": 3, "initial": "idle", "holds": false, "satisfying_states": ["timer-armed", "cancel-armed"]}
+
+exit 0
+
+$ python3 -B branch_reply.py compare examples/protocol/spec.json examples/protocol/partial.json -o /tmp/p16-v3-i92nnw6b/partial-proof.json
+强互模拟失败。证书已写入 /tmp/p16-v3-i92nnw6b/partial-proof.json
+
+exit 0
+
+$ python3 -B branch_reply.py check examples/protocol/spec.json examples/protocol/partial.json /tmp/p16-v3-i92nnw6b/partial-proof.json
+证书有效。强互模拟失败。
+
+exit 0
+
+$ python3 -B branch_reply.py walk examples/protocol/spec.json examples/protocol/partial.json /tmp/p16-v3-i92nnw6b/partial-proof.json --choose 1
+结点 0 · 第 2 轮 · ("ready", "idle")
+  右方 #1 "send" → "cancel-armed"
+  [1] 应答 #0 → "pending"；结点 1，第 1 轮
+结点 1 · 第 1 轮 · ("pending", "cancel-armed")
+  左方 #1 "retry" → "ready"
+  对方没有同标号出边。
+
+exit 0
+
+$ python3 -B branch_reply.py formula examples/protocol/spec.json examples/protocol/partial.json /tmp/p16-v3-i92nnw6b/partial-proof.json -o /tmp/p16-v3-i92nnw6b/partial-formula.json
+已核实公式在左初态为真、右初态为假。公式已写入 /tmp/p16-v3-i92nnw6b/partial-formula.json
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/partial.json /tmp/p16-v3-i92nnw6b/partial-formula.json
+{"subformula": 2, "initial": "idle", "holds": false}
+
+exit 0
+
+$ python3 -B branch_reply.py holds examples/protocol/after.json /tmp/p16-v3-i92nnw6b/partial-formula.json
+{"subformula": 2, "initial": "idle", "holds": true}
+
+exit 0
+
+$ python3 -B branch_reply.py formula examples/protocol/spec.json examples/protocol/after.json examples/protocol/after-proof.json -o /tmp/p16-v3-i92nnw6b/partial-formula.json
+
+错误：等价模型之间没有区分公式
+exit 2
+
+$ python3 -B branch_reply.py holds examples/protocol/after.json examples/protocol/send-property.json --subformula 9
+
+错误：子公式索引无效
+exit 2

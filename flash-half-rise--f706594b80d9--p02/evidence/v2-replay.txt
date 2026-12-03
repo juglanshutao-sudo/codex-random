@@ -1,0 +1,53 @@
+{
+  "thickness_mm": 1.0,
+  "truth_mm2_s": 10.0,
+  "pulse_s": 0.0,
+  "sample_s": 0.001388,
+  "clock_offset_s": -0.01388,
+  "noise_sd": 0.055,
+  "seed": 9,
+  "estimates": {
+    "onset": {
+      "alpha_mm2_s": null,
+      "error_pct": null,
+      "reason": "nonpositive_first_half_time"
+    },
+    "centroid": {
+      "alpha_mm2_s": null,
+      "error_pct": null,
+      "reason": "nonpositive_first_half_time"
+    },
+    "box_fit": {
+      "alpha_mm2_s": 62.4539948168869,
+      "error_pct": 524.5399481688689
+    }
+  }
+}
+{
+  "thickness_mm": 1,
+  "truth_mm2_s": 10,
+  "pulse_s": 0.00694,
+  "sample_s": 0.000694,
+  "clock_offset_s": 0,
+  "noise_sd": 0.002,
+  "seed": 19,
+  "estimates": {
+    "onset": {
+      "alpha_mm2_s": 7.916545681301265,
+      "error_pct": -20.834543186987343
+    },
+    "centroid": {
+      "alpha_mm2_s": 9.869941811954307,
+      "error_pct": -1.3005818804569302
+    },
+    "box_fit": {
+      "alpha_mm2_s": 10.00776170551632,
+      "error_pct": 0.07761705516320383
+    }
+  }
+}
+96 groups, 3072 finite estimates
+2cd38c9f5afb7e0946174f5bdc98d8165821ce0535919807e2a2bd85ea17e40f  /tmp/20261202-f706594b80d9-P02/v2/groups.csv
+2cd38c9f5afb7e0946174f5bdc98d8165821ce0535919807e2a2bd85ea17e40f  evidence/groups.csv
+2005e98d98203f7c0f84496addf421665935143a51208e2e3736f266a8f00334  /tmp/20261202-f706594b80d9-P02/v2/trials.csv
+2005e98d98203f7c0f84496addf421665935143a51208e2e3736f266a8f00334  evidence/trials.csv

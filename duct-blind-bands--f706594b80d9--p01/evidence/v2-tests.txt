@@ -1,0 +1,23 @@
+test_corrupted_primary_statistics_rejected (test_revisions.ReviewRegressions.test_corrupted_primary_statistics_rejected) ... ok
+test_invalid_denominator_through_csv (test_revisions.ReviewRegressions.test_invalid_denominator_through_csv) ... ok
+test_rank_and_frequency_mask_are_consistent (test_revisions.ReviewRegressions.test_rank_and_frequency_mask_are_consistent) ... ok
+test_analytic_reflections (test_study.DecompositionTests.test_analytic_reflections) ... ok
+test_cramer_formula (test_study.DecompositionTests.test_cramer_formula) ... ok
+test_equal_common_gain_cancels (test_study.DecompositionTests.test_equal_common_gain_cancels) ... ok
+test_grid_rejections (test_study.DecompositionTests.test_grid_rejections) ... ok
+test_half_wavelength (test_study.DecompositionTests.test_half_wavelength) ... ok
+test_miniature_e2e (test_study.DecompositionTests.test_miniature_e2e) ... ok
+test_pressure_node_is_solvable (test_study.DecompositionTests.test_pressure_node_is_solvable) ... ok
+test_ratio_undefined_without_incident (test_study.DecompositionTests.test_ratio_undefined_without_incident) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.058s
+
+OK
+1 frequencies × 1 seeds. Wrote tables to /tmp/tmpjwp08t_6
+Wrote 12 estimates to /tmp/tmp9pr5pkfy/estimates.csv
+1 frequencies × 1 seeds. Wrote tables to /tmp/tmplp7wh4qh
+Verified 9 per-seed records, 9 frequency summaries, 9 coverage groups including near-null and singular metrics.
+1 frequencies × 1 seeds. Wrote tables to /tmp/tmplp7wh4qh
+Verified 9 per-seed records, 9 frequency summaries, 9 coverage groups including near-null and singular metrics.
+1 frequencies × 2 seeds. Wrote tables to /tmp/tmp272zs9gz

@@ -1,0 +1,16 @@
+[2010, 2020] ambiguous (weak_first_wave_signal), n=30
+[2010, 2020] ambiguous (weak_first_wave_signal), n=30
+[2010, 2011] age_locked (lower_residual_distance), n=39
+[2010, 2011] cohort_locked (lower_residual_distance), n=39
+[2010, 2012] age_locked (lower_residual_distance), n=38
+[2010, 2012] cohort_locked (lower_residual_distance), n=38
+[2010, 2015] ambiguous (similar_distances), n=35
+[2010, 2015] ambiguous (similar_distances), n=35
+second_only 23 ambiguous {'age_distance': 0.49795500165523937, 'birth_distance': 0.0, 'signal': 0.287494454249973} anchors 30
+second_only 62 ambiguous {'age_distance': 0.0, 'birth_distance': 0.49795500165523937, 'signal': 0.287494454249973} anchors 30
+1 [] 200.0 age_locked
+1 ['--matched'] 200.0 cohort_locked
+2 [] 200.0 age_locked
+2 ['--matched'] 200.0 cohort_locked
+5 [] 200.0 ambiguous
+5 ['--matched'] 200.0 ambiguous
