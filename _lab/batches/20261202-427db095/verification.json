@@ -1,0 +1,303 @@
+{
+  "revision": "46a96c784edf4654e691f8911cd9fce6d61c7ec9",
+  "projects": [
+    {
+      "slot": "P01",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_budget_selection (test_budget.BudgetTests.test_budget_selection) ... ok\ntest_closed_ball_and_tail_envelopes (test_budget.BudgetTests.test_closed_ball_and_tail_envelopes) ... ok\ntest_cli (test_ewald.EwaldTests.test_cli) ... ok\ntest_closed_spheres_and_extinctions (test_ewald.EwaldTests.test_closed_spheres_and_extinctions) ... ok\ntest_energy_scale (test_ewald.EwaldTests.test_energy_scale) ... ok\ntest_oracle_components (test_ewald.EwaldTests.test_oracle_components) ... ok\ntest_reference_and_saturation (test_ewald.EwaldTests.test_reference_and_saturation) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.607s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P02",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_adjacent_diagonal_decisions (test_edge.EdgeTests.test_adjacent_diagonal_decisions) ... ok\ntest_ineligible_concave_and_nonsimple (test_edge.EdgeTests.test_ineligible_concave_and_nonsimple) ... ok\ntest_degenerate_and_repeated (test_incircle.CircleTests.test_degenerate_and_repeated) ... ok\ntest_io_and_measurement (test_incircle.CircleTests.test_io_and_measurement) ... ok\ntest_nearly_collinear_orientation (test_incircle.CircleTests.test_nearly_collinear_orientation) ... ok\ntest_one_ulp_witness_and_permutations (test_incircle.CircleTests.test_one_ulp_witness_and_permutations) ... ok\ntest_quantization (test_incircle.CircleTests.test_quantization) ... ok\ntest_range_safeguard (test_incircle.CircleTests.test_range_safeguard) ... ok\ntest_real_sample (test_incircle.CircleTests.test_real_sample) ... ok\ntest_seeded_mixed_exponents_and_on_boundary (test_incircle.CircleTests.test_seeded_mixed_exponents_and_on_boundary) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.424s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P03",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_difference_in_differences (test_diagnostics.Diagnostics.test_difference_in_differences) ... ok\ntest_empty_age_buckets (test_diagnostics.Diagnostics.test_empty_age_buckets) ... ok\ntest_no_refresh_uses_only_tie_bit (test_diagnostics.Diagnostics.test_no_refresh_uses_only_tie_bit) ... ok\ntest_shorter_wait_and_age_buckets (test_diagnostics.Diagnostics.test_shorter_wait_and_age_buckets) ... ok\ntest_release_publish_dispatch (test_model.Core.test_release_publish_dispatch) ... ok\ntest_sparse (test_model.Core.test_sparse) ... ok\ntest_three_arrivals_herd (test_model.Core.test_three_arrivals_herd) ... ok\ntest_zero_period (test_model.Core.test_zero_period) ... ok\ntest_decimal_context_and_grid (test_precision.Precision.test_decimal_context_and_grid) ... ok\ntest_trace_roundtrip (test_precision.Precision.test_trace_roundtrip) ... ok\ntest_cli_replay_generated_sample (test_workflow.Recheck.test_cli_replay_generated_sample) ... ok\ntest_malformed_csv (test_workflow.Recheck.test_malformed_csv) ... ok\ntest_states_from_all_prior_intervals (test_workflow.Recheck.test_states_from_all_prior_intervals) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.249s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P04",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_cli_and_permutation (test_thermostat.EquilibriumTests.test_cli_and_permutation) ... ok\ntest_closed_form_and_friction (test_thermostat.EquilibriumTests.test_closed_form_and_friction) ... ok\ntest_exact_stability_neighbors (test_thermostat.EquilibriumTests.test_exact_stability_neighbors) ... ok\ntest_extreme_mass_invariance_and_export_range (test_thermostat.EquilibriumTests.test_extreme_mass_invariance_and_export_range) ... ok\ntest_finite_gaussian_sampling_budget (test_thermostat.EquilibriumTests.test_finite_gaussian_sampling_budget) ... ok\ntest_invalid (test_thermostat.EquilibriumTests.test_invalid) ... ok\ntest_one_step_and_noise_in_physical_units (test_thermostat.EquilibriumTests.test_one_step_and_noise_in_physical_units) ... ok\ntest_small_step_limit_and_boundaries (test_thermostat.EquilibriumTests.test_small_step_limit_and_boundaries) ... ok\ntest_thermalization_and_independent_chains (test_thermostat.EquilibriumTests.test_thermalization_and_independent_chains) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.073s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P05",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_absolute_and_relative (test_spool.SpoolTests.test_absolute_and_relative) ... ok\ntest_cli_trace_and_failed_write_are_atomic (test_spool.SpoolTests.test_cli_trace_and_failed_write_are_atomic) ... ok\ntest_first_strict_crossing_keeps_decimal_precision (test_spool.SpoolTests.test_first_strict_crossing_keeps_decimal_precision) ... ok\ntest_full_public_cura_file_with_independent_frontier_oracle (test_spool.SpoolTests.test_full_public_cura_file_with_independent_frontier_oracle) ... ok\ntest_no_valid_moves (test_spool.SpoolTests.test_no_valid_moves) ... ok\ntest_override_clearing_and_logical_position (test_spool.SpoolTests.test_override_clearing_and_logical_position) ... ok\ntest_scale_cli_propagates_each_reading (test_spool.SpoolTests.test_scale_cli_propagates_each_reading) ... ok\ntest_travel_parameters_and_actual_tool_selectors (test_spool.SpoolTests.test_travel_parameters_and_actual_tool_selectors) ... ok\ntest_uncertainty_extremes_and_equality (test_spool.SpoolTests.test_uncertainty_extremes_and_equality) ... ok\ntest_unsupported_fails_with_line_number (test_spool.SpoolTests.test_unsupported_fails_with_line_number) ... ok\ntest_zero_and_layer_attribution (test_spool.SpoolTests.test_zero_and_layer_attribution) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.941s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P06",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify.py"
+          ],
+          "exit": 0,
+          "output": "test_bad_markers_located (__main__.ProofTests.test_bad_markers_located) ... ok\ntest_batch_failure_and_existing_output (__main__.ProofTests.test_batch_failure_and_existing_output) ... ok\ntest_color_gold (__main__.ProofTests.test_color_gold) ... ok\ntest_compiled_chunk (__main__.ProofTests.test_compiled_chunk) ... ok\ntest_minimum_and_default_padding (__main__.ProofTests.test_minimum_and_default_padding) ... ok\ntest_missing_or_short_compiled_chunk (__main__.ProofTests.test_missing_or_short_compiled_chunk) ... ok\ntest_platform_region_limit (__main__.ProofTests.test_platform_region_limit) ... ok\ntest_real_asset (__main__.ProofTests.test_real_asset) ... ok\ntest_unavailable_compiler_does_not_publish (__main__.ProofTests.test_unavailable_compiler_does_not_publish) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.308s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P07",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "tests/test_cli.py"
+          ],
+          "exit": 0,
+          "output": "test_annotated_all_escapes_and_source_slices (__main__.SurfaceSpanTests.test_annotated_all_escapes_and_source_slices) ... ok\ntest_annotated_surface_owns_boundaries_and_member_attributes (__main__.SurfaceSpanTests.test_annotated_surface_owns_boundaries_and_member_attributes) ... ok\ntest_bhojpuri_release_sample (__main__.SurfaceSpanTests.test_bhojpuri_release_sample) ... ok\ntest_byte_export_waits_for_unique_sentence (__main__.SurfaceSpanTests.test_byte_export_waits_for_unique_sentence) ... ok\ntest_empty_combining_and_final_space (__main__.SurfaceSpanTests.test_empty_combining_and_final_space) ... ok\ntest_empty_tenth_and_mwt_internal (__main__.SurfaceSpanTests.test_empty_tenth_and_mwt_internal) ... ok\ntest_end_to_end_batch_failure_continues (__main__.SurfaceSpanTests.test_end_to_end_batch_failure_continues) ... ok\ntest_extensions_reported_crlf_accepted (__main__.SurfaceSpanTests.test_extensions_reported_crlf_accepted) ... ok\ntest_invalid_annotated_attributes_only_affect_explicit_mode (__main__.SurfaceSpanTests.test_invalid_annotated_attributes_only_affect_explicit_mode) ... ok\ntest_invalid_ranges_and_gaps (__main__.SurfaceSpanTests.test_invalid_ranges_and_gaps) ... ok\ntest_malformed_column_empty_input_and_bad_utf8 (__main__.SurfaceSpanTests.test_malformed_column_empty_input_and_bad_utf8) ... ok\ntest_mismatch_localized_and_no_normalization (__main__.SurfaceSpanTests.test_mismatch_localized_and_no_normalization) ... ok\ntest_missing_id_query_duplicate_and_missing_reference (__main__.SurfaceSpanTests.test_missing_id_query_duplicate_and_missing_reference) ... ok\ntest_missing_separator_and_actual_form_change (__main__.SurfaceSpanTests.test_missing_separator_and_actual_form_change) ... ok\ntest_prefix_eof_on_either_side (__main__.SurfaceSpanTests.test_prefix_eof_on_either_side) ... ok\ntest_real_contraction_and_slices (__main__.SurfaceSpanTests.test_real_contraction_and_slices) ... ok\ntest_spacing_on_range_prevails (__main__.SurfaceSpanTests.test_spacing_on_range_prevails) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 1.890s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P08",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_ascii_only_and_mime (test_rehearse.Routes.test_ascii_only_and_mime) ... ok\ntest_cli_real_files_and_atomic_error (test_rehearse.Routes.test_cli_real_files_and_atomic_error) ... ok\ntest_comments_keywords_escapes_else (test_rehearse.Routes.test_comments_keywords_escapes_else) ... ok\ntest_compile_fails_before_running (test_rehearse.Routes.test_compile_fails_before_running) ... ok\ntest_empty_and_missing (test_rehearse.Routes.test_empty_and_missing) ... ok\ntest_encoded_and_plain_edges_share_routes (test_rehearse.Routes.test_encoded_and_plain_edges_share_routes) ... ok\ntest_encoded_inner_whitespace_is_significant (test_rehearse.Routes.test_encoded_inner_whitespace_is_significant) ... ok\ntest_explain_rejects_unknown_file (test_rehearse.Routes.test_explain_rejects_unknown_file) ... ok\ntest_explain_repeated_header_and_ignore_untested_fields (test_rehearse.Routes.test_explain_repeated_header_and_ignore_untested_fields) ... ok\ntest_explain_source_spans_on_open_corpus (test_rehearse.Routes.test_explain_source_spans_on_open_corpus) ... ok\ntest_fixture_oracle (test_rehearse.Routes.test_fixture_oracle) ... ok\ntest_fold_keeps_tab_and_strip_outer_wsp (test_rehearse.Routes.test_fold_keeps_tab_and_strip_outer_wsp) ... ok\ntest_folder_case_sensitive_elsewhere (test_rehearse.Routes.test_folder_case_sensitive_elsewhere) ... ok\ntest_header_errors (test_rehearse.Routes.test_header_errors) ... ok\ntest_invalid_test_name_is_no_match (test_rehearse.Routes.test_invalid_test_name_is_no_match) ... ok\ntest_multiple_actions_and_same_folder (test_rehearse.Routes.test_multiple_actions_and_same_folder) ... ok\ntest_stop_propagates_to_outer_script (test_rehearse.Routes.test_stop_propagates_to_outer_script) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.101s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P09",
+      "checks": [
+        {
+          "command": [
+            "node",
+            "tests/geometry.js"
+          ],
+          "exit": 0,
+          "output": "{\n  \"readings\": [\n    [\n      0,\n      2\n    ],\n    [\n      3.999,\n      2\n    ],\n    [\n      4,\n      2\n    ],\n    [\n      4.001,\n      1\n    ],\n    [\n      4.999,\n      1\n    ],\n    [\n      5.001,\n      0\n    ]\n  ],\n  \"maxError\": 2.8212774648516952e-14,\n  \"halfPitchShift\": 16.999251573251556\n}"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "tests/mixed_proofs.py"
+          ],
+          "exit": 0,
+          "output": "[\n  {\n    \"case\": \"single-comb\",\n    \"labels\": [\n      0,\n      2,\n      4,\n      6\n    ],\n    \"expected\": [\n      0,\n      2,\n      4,\n      6\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  },\n  {\n    \"case\": \"interleaved-combs\",\n    \"labels\": [\n      1,\n      2,\n      4,\n      6\n    ],\n    \"expected\": [\n      1,\n      2,\n      4,\n      6\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  },\n  {\n    \"case\": \"first-step-comb\",\n    \"labels\": [\n      0,\n      1,\n      3,\n      4\n    ],\n    \"expected\": [\n      0,\n      1,\n      3,\n      4\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  },\n  {\n    \"case\": \"last-step-second-comb\",\n    \"labels\": [\n      0,\n      1,\n      3,\n      4\n    ],\n    \"expected\": [\n      0,\n      1,\n      3,\n      4\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  },\n  {\n    \"case\": \"short-one-drop\",\n    \"labels\": [\n      0,\n      0,\n      1,\n      1\n    ],\n    \"expected\": [\n      0,\n      0,\n      1,\n      1\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  },\n  {\n    \"case\": \"original-front\",\n    \"labels\": [\n      33,\n      34,\n      35,\n      37\n    ],\n    \"expected\": [\n      33,\n      34,\n      35,\n      37\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  },\n  {\n    \"case\": \"original-back\",\n    \"labels\": [\n      27,\n      28,\n      29,\n      31\n    ],\n    \"expected\": [\n      27,\n      28,\n      29,\n      31\n    ],\n    \"tile_pixels_match\": true,\n    \"pass\": true\n  }\n]"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "tests/browser.py",
+            "--output",
+            "runner-output"
+          ],
+          "exit": 0,
+          "output": "{\n  \"chromium\": \"156.0.8078.79\",\n  \"geometry\": \"200 × 120 mm\",\n  \"prints\": {\n    \"I\": {\n      \"size\": [\n        2400,\n        1440\n      ],\n      \"dpi\": [\n        304.8,\n        304.8\n      ],\n      \"sha256\": \"586134979d4b5340507f3b59bf219d09353f5da0e28c02041f3dae0f2c76559d\"\n    },\n    \"II\": {\n      \"size\": [\n        2400,\n        1440\n      ],\n      \"dpi\": [\n        304.8,\n        304.8\n      ],\n      \"sha256\": \"48e8190a9e046da63c74ae6e1f1dd94391be15bf7d99ce36d7e6eb06096434d2\"\n    }\n  },\n  \"press_original\": {\n    \"pages\": 2,\n    \"media_mm\": [\n      297,\n      210\n    ],\n    \"trim_mm\": [\n      200,\n      120\n    ],\n    \"bleed_mm\": 3,\n    \"embedded_rasters\": [\n      {\n        \"trim_rgb_sha256\": \"dc84718ffb9c3003de22127589131cd38e5373fc3f4cee5e64628596e13cfd3c\",\n        \"matches_png\": true,\n        \"non_extruded_pixels_left_right_top_bottom\": [\n          28980,\n          17821,\n          44704,\n          33800\n        ]\n      },\n      {\n        \"trim_rgb_sha256\": \"f26dd58e93f150d1ec10f1821f37f04a0095fbf1d3f472255531af02e2960705\",\n        \"matches_png\": true,\n        \"non_extruded_pixels_left_right_top_bottom\": [\n          21480,\n          22908,\n          24351,\n          23873\n        ]\n      }\n    ],\n    \"file_bytes\": 651147\n  },\n  \"press_reloaded_edit\": {\n    \"pages\": 2,\n    \"media_mm\": [\n      297,\n      210\n    ],\n    \"trim_mm\": [\n      200,\n      120\n    ],\n    \"bleed_mm\": 3,\n    \"embedded_rasters\": [\n      {\n        \"trim_rgb_sha256\": \"1aa85ef6f7440f6dba8f9d47f1c03bea0e8a722a85b1e95bbab0c7094614ca61\",\n        \"matches_png\": true,\n        \"non_extruded_pixels_left_right_top_bottom\": [\n          28980,\n          17821,\n          44525,\n          33800\n        ]\n      },\n      {\n        \"trim_rgb_sha256\": \"f26dd58e93f150d1ec10f1821f37f04a0095fbf1d3f472255531af02e2960705\",\n        \"matches_png\": true,\n        \"non_extruded_pixels_left_right_top_bottom\": [\n          21480,\n          22908,\n          24351,\n          23873\n        ]\n      }\n    ],\n    \"file_bytes\": 647494\n  },\n  \"draft\": \"e62ccebe51efdf9c259b45eb332a356f678ca8404544e616f6dd9d0ffda14079\",\n  \"reopened\": \"e62ccebe51efdf9c259b45eb332a356f678ca8404544e616f6dd9d0ffda14079\",\n  \"page_errors\": [],\n  \"mobile_overflow\": false,\n  \"invalid_recipe\": \"rejected; prior pixels retained\"\n}"
+        }
+      ]
+    },
+    {
+      "slot": "P10",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "test_demand.py"
+          ],
+          "exit": 0,
+          "output": "test_empty_declared_window_and_ties (__main__.Workflow.test_empty_declared_window_and_ties) ... ok\ntest_external_export_and_offset_equivalence (__main__.Workflow.test_external_export_and_offset_equivalence) ... ok\ntest_failures (__main__.Workflow.test_failures) ... ok\ntest_missing_overlap_and_boundaries (__main__.Workflow.test_missing_overlap_and_boundaries) ... ok\ntest_review_ambiguous_period_and_malformed_integer (__main__.Workflow.test_review_ambiguous_period_and_malformed_integer) ... ok\ntest_selection_order_multiplier_and_hand_baseline (__main__.Workflow.test_selection_order_multiplier_and_hand_baseline) ... ok\ntest_statement_coverage_and_claim (__main__.Workflow.test_statement_coverage_and_claim) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.397s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P11",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify.py",
+            "--replay"
+          ],
+          "exit": 0,
+          "output": "Inverse locator matched independently mirrored raster pixels: 47104\n[\n  {\n    \"shape\": [\n      1,\n      1\n    ],\n    \"board\": \"drift\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.303091,\n      0.473134,\n      0.612069\n    ]\n  },\n  {\n    \"shape\": [\n      1,\n      1\n    ],\n    \"board\": \"sill\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.36128,\n      0.537727,\n      0.660957\n    ]\n  },\n  {\n    \"shape\": [\n      1,\n      1\n    ],\n    \"board\": \"open\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.634333,\n      0.886116,\n      0.97732\n    ]\n  },\n  {\n    \"shape\": [\n      1,\n      1\n    ],\n    \"board\": \"sealed\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      2\n    ],\n    \"board\": \"drift\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.25554,\n      0.450096,\n      0.596423\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      2\n    ],\n    \"board\": \"sill\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.314987,\n      0.512338,\n      0.644043\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      2\n    ],\n    \"board\": \"open\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.520988,\n      0.850726,\n      0.970238\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      2\n    ],\n    \"board\": \"sealed\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      3\n    ],\n    \"board\": \"drift\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.210605,\n      0.42352,\n      0.58284\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      3\n    ],\n    \"board\": \"sill\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.285663,\n      0.490642,\n      0.626096\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      3\n    ],\n    \"board\": \"open\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.405251,\n      0.797381,\n      0.959552\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      3\n    ],\n    \"board\": \"sealed\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      3\n    ],\n    \"board\": \"drift\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.225064,\n      0.435207,\n      0.589419\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      3\n    ],\n    \"board\": \"sill\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.294566,\n      0.498489,\n      0.633407\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      3\n    ],\n    \"board\": \"open\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.442949,\n      0.822235,\n      0.964534\n    ]\n  },\n  {\n    \"shape\": [\n      4,\n      3\n    ],\n    \"board\": \"sealed\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      2\n    ],\n    \"board\": \"drift\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.238976,\n      0.443331,\n      0.593156\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      2\n    ],\n    \"board\": \"sill\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.303368,\n      0.505065,\n      0.638831\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      2\n    ],\n    \"board\": \"open\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.479047,\n      0.836998,\n      0.96749\n    ]\n  },\n  {\n    \"shape\": [\n      5,\n      2\n    ],\n    \"board\": \"sealed\",\n    \"zero_max\": 0.0,\n    \"seam\": 0.0,\n    \"avg\": [\n      0.0,\n      0.0,\n      0.0\n    ]\n  }\n]\nCLI rejected: [['--pitch', 'nan'], ['--rows', '0'], ['--doses', '0.9', '0.8', '1.1'], ['--trace', '-1', '10'], ['--trace', '2', '3', '--dose', 'nan'], ['--unfold', '0', '0', '0'], ['--unfold', '16', '0', '0'], ['--unfold', '2', '192', '10'], ['--unfold', '2', '0', '-1'], ['--unfold', '1', '0', '0', '--trace', '0', '0']]\nFull default edition, identical bytes: {\n  \"boards.pdf\": \"f6917e1d1cb54aedd0632d95d0d961985e83f9ac8e61d8c64b5b788548f133c9\",\n  \"drift-1.png\": \"da413150af88ca9b3da2bf51f0c57cf9f2dd0731e84df5658f18fd44260171bf\",\n  \"sill-2.png\": \"93705684844d92ac45117b2938430b99b79f1c705f556ca32dd7e23a54c131a0\",\n  \"foldmap.csv\": \"e94d94cf27e2bad9d9a34030abf0cde954420e007f7e536cbb5f2b58f6293b7c\",\n  \"sill-1.png\": \"5bc31b36da7374d7de22edca9bb774346e4dcb7e2c81f43b66e74870030e8557\",\n  \"drift-2.png\": \"f64eaf085d61101891ab0a645b060608c7a36fa0c5f453ccd840c9f4e50c37d9\",\n  \"folio.pdf\": \"1991c36575c0d68008802a5a38d0a5c9ef63e4d6670816e8536a406c6cbf74a1\",\n  \"drift-3.png\": \"b643e744cb2b130f3cc74f5a0e0430fb58b3823b1c7cb6a1ac293f22e84353fb\",\n  \"open-3.png\": \"1bb3fa72274b148cdb57372572b54e60f527b386be9e6d1824b3f74c880e04e6\",\n  \"open-2.png\": \"57bdd8a78c82bc1de8002d564eaf26c8c8533d22c1977bc161142aa3bb28a6b7\",\n  \"open-1.png\": \"72410c8c07f1eefbfb126a0aa9d2b930f06ddd5bb329dbd4852e0679e3d0bcfc\",\n  \"register.json\": \"53e8cbdb33a67721b9ada1589fc4e4c6e6eeff0c3be4c47e2b539a8e4d9cd1a9\",\n  \"sill-3.png\": \"18ce61ee71d99a5cbc22225f1ea1c52950a9fcd884f5ce0eeb6bc6412dc354af\"\n}\nAll nine PNGs decoded at 960 x 576."
+        }
+      ]
+    },
+    {
+      "slot": "P12",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify.py"
+          ],
+          "exit": 0,
+          "output": "17 switches | 0 contact pairs | 1 x 1 A4 sheets\n2 switches | 1 contact pairs | 1 x 1 A4 sheets [{'a': 'K001', 'b': 'K002', 'source_a': '$[0][0]', 'source_b': '$[0][2]', 'relation': 'overlap'}]\n22 switches | 0 contact pairs | 3 x 1 A4 sheets\n90-degree invariance (all pairs), rectangle dimensions, row reset, rejects, deterministic re-export: OK"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify_publish.py"
+          ],
+          "exit": 0,
+          "output": "obstacle=coordinates.csv rc=2 changed=[]\nobstacle=plate.svg rc=2 changed=[]\nobstacle=proof.pdf rc=2 changed=[]\nobstacle=report.json rc=2 changed=[]\nconcurrent writer lock: refused second commit; original suite unchanged\nfailed third replace with missing file=False: original set restored; retry matches reference\nfailed third replace with missing file=True: original set restored; retry matches reference"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify_seams.py"
+          ],
+          "exit": 0,
+          "output": "3 switches | 0 contact pairs | 2 x 2 A4 sheets\n14 x 16 mm / 30 deg / four-sheet boundary: 242 perimeter samples verified\nInk hits per sheet at 0.1 mm/pixel: [108, 117, 117, 108]; expected visible samples [108, 117, 117, 108]\nNegative control: offset page 4 by 1 mm in x: 1/108 hits"
+        }
+      ]
+    },
+    {
+      "slot": "P13",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_complete_transfer (test_audit.AuditTests.test_complete_transfer) ... ok\ntest_equivalent_shadowed_row (test_audit.AuditTests.test_equivalent_shadowed_row) ... ok\ntest_intermediate_only_fault (test_audit.AuditTests.test_intermediate_only_fault) ... ok\ntest_threshold_verdict_against_small_exhaustion (test_audit.AuditTests.test_threshold_verdict_against_small_exhaustion) ... ok\ntest_unreachable_high_threshold_vs_replay (test_audit.AuditTests.test_unreachable_high_threshold_vs_replay) ... ok\ntest_external_raw_addition (test_courier.Integration.test_external_raw_addition) ... ok\ntest_halt_with_empty_table_and_inc_self (test_courier.Integration.test_halt_with_empty_table_and_inc_self) ... ok\ntest_limits (test_courier.Integration.test_limits) ... ok\ntest_mutation (test_courier.Integration.test_mutation) ... ok\ntest_rejects_invalid_inputs (test_courier.Integration.test_rejects_invalid_inputs) ... ok\ntest_self_loop_replay (test_courier.Integration.test_self_loop_replay) ... ok\ntest_serialized_build (test_courier.Integration.test_serialized_build) ... ok\ntest_transfer_grid (test_courier.Integration.test_transfer_grid) ... ok\ntest_unexecuted_rule_at_source_halt (test_courier.Integration.test_unexecuted_rule_at_source_halt) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.107s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P14",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify.py"
+          ],
+          "exit": 0,
+          "output": "test_all_stalk_pairs (__main__.Checks.test_all_stalk_pairs) ... ok\ntest_inverse_balance_long (__main__.Checks.test_inverse_balance_long) ... ok\ntest_rejections (__main__.Checks.test_rejections) ... ok\ntest_sessions (__main__.Checks.test_sessions) ... ok\ntest_shared_support_and_loops (__main__.Checks.test_shared_support_and_loops) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.160s\n\nOK\n961 ordered stalk pairs; 1922 starting-side comparisons\n64 colorings of two-path canopy with a loop; 128 starting-side comparisons"
+        },
+        {
+          "command": [
+            "python",
+            "-B",
+            "verify_puzzle.py"
+          ],
+          "exit": 0,
+          "output": "test_ambiguous_ids_and_discovery (__main__.PuzzleChecks.test_ambiguous_ids_and_discovery) ... ok\ntest_cli_forge_solve_seal_play (__main__.PuzzleChecks.test_cli_forge_solve_seal_play) ... ok\ntest_material (__main__.PuzzleChecks.test_material) ... ok\ntest_zero_needs_a_real_graft (__main__.PuzzleChecks.test_zero_needs_a_real_graft) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.216s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P15",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_absent_archive_on_failure_and_matching_pair_on_retry (test_export.Export.test_absent_archive_on_failure_and_matching_pair_on_retry) ... ok\ntest_review_missing_dot_parent_keeps_original (test_export.Export.test_review_missing_dot_parent_keeps_original) ... ok\ntest_second_replace_rolls_back_old_or_absent_first (test_export.Export.test_second_replace_rolls_back_old_or_absent_first) ... ok\ntest_all_allocation_boundaries (test_press.Cosets.test_all_allocation_boundaries) ... ok\ntest_archive_tampering (test_press.Cosets.test_archive_tampering) ... ok\ntest_cascade_replay (test_press.Cosets.test_cascade_replay) ... ok\ntest_cli_round_trip_errors (test_press.Cosets.test_cli_round_trip_errors) ... ok\ntest_closed_walk (test_press.Cosets.test_closed_walk) ... ok\ntest_explicit_permutations (test_press.Cosets.test_explicit_permutations) ... ok\ntest_generator_order (test_press.Cosets.test_generator_order) ... ok\ntest_partial_index_unknown (test_press.Cosets.test_partial_index_unknown) ... ok\ntest_partial_word (test_press.Cosets.test_partial_word) ... ok\ntest_cli_first_partial_and_bad_step (test_provenance.Provenance.test_cli_first_partial_and_bad_step) ... ok\ntest_every_merge_witness_against_raw_events (test_provenance.Provenance.test_every_merge_witness_against_raw_events) ... ok\ntest_triangle_inverse_evidence (test_provenance.Provenance.test_triangle_inverse_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.808s\n\nOK"
+        }
+      ]
+    },
+    {
+      "slot": "P16",
+      "checks": [
+        {
+          "command": [
+            "python",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-v"
+          ],
+          "exit": 0,
+          "output": "test_arbitration_certificate (test_audit.ArchiveTests.test_arbitration_certificate) ... ok\ntest_archival_mutations (test_audit.ArchiveTests.test_archival_mutations) ... ok\ntest_frozen_and_lineage (test_audit.ArchiveTests.test_frozen_and_lineage) ... ok\ntest_seeded_and_zero (test_audit.ArchiveTests.test_seeded_and_zero) ... ok\ntest_cli_cycle_bounds (test_replay.SchedulerTests.test_cli_cycle_bounds) ... ok\ntest_cli_zero_cycle (test_replay.SchedulerTests.test_cli_zero_cycle) ... ok\ntest_empty_single_station_int32 (test_replay.SchedulerTests.test_empty_single_station_int32) ... ok\ntest_invalid_inputs (test_replay.SchedulerTests.test_invalid_inputs) ... ok\ntest_replaced_writer_and_distinct_consumers (test_replay.SchedulerTests.test_replaced_writer_and_distinct_consumers) ... ok\ntest_same_cycle_completion (test_replay.SchedulerTests.test_same_cycle_completion) ... ok\ntest_seeded_programs (test_replay.SchedulerTests.test_seeded_programs) ... ok\ntest_war_and_double_source (test_replay.SchedulerTests.test_war_and_double_source) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.515s\n\nOK"
+        }
+      ]
+    }
+  ]
+}

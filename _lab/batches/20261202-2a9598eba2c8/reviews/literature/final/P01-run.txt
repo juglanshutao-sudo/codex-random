@@ -1,0 +1,31 @@
+test_independent_polygon_and_extrema (test_envelope.MixEnvelope.test_independent_polygon_and_extrema) ... ok
+test_input (test_envelope.MixEnvelope.test_input) ... ok
+test_attenuation_and_decomposition (test_loadmix.LoadMix.test_attenuation_and_decomposition) ... ok
+test_boundary_classes (test_loadmix.LoadMix.test_boundary_classes) ... ok
+test_certificate (test_loadmix.LoadMix.test_certificate) ... ok
+test_sampling_by_enumerating_individual_outcomes (test_loadmix.LoadMix.test_sampling_by_enumerating_individual_outcomes) ... ok
+test_support (test_loadmix.LoadMix.test_support) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.032s
+
+OK
+crude lower=0.958708342 tie=0.026126072 higher=0.015165586
+standardized lower=0.206972022 tie=0.089920707 higher=0.703107271
+Count quadruples: 4225
+25 rectangles with exact extrema, witnesses and direction fractions
+matched envelopes.csv
+matched envelopes.json
+Python 3.12.14; input digit cap 4300
+method: n=256 bytes=95308 sha256=b999c2a983b07e11bd180fe2b40cf2f3b03cc878e53b220bec2f4704149a69df
+  crude: three valid probabilities; exact sum 1
+  standardized: three valid probabilities; exact sum 1
+replay: n=256 bytes=55834 sha256=db20a80ad848a81efefe600b0e0be87ef6278dc32a6dbe684212202d86d42a3e
+  crude: three valid probabilities; exact sum 1
+  standardized: three valid probabilities; exact sum 1
+over-limit input: exit=2, no stdout
+441 phase cells, 54 exact probabilities, 162 seeded counts
+matched exact.csv
+matched phase.csv
+matched simulation.csv
+matched study.json

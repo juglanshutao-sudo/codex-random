@@ -1,0 +1,65 @@
+{
+  "baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "events": [
+    {
+      "event": "A edits first actor and sees saved",
+      "status": "定点已更新 · 已存本机",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\nA排练定稿：铃响后守灯人先走。",
+        "B\n旅客\n船还没有走。"
+      ]
+    },
+    {
+      "event": "B edits second actor and sees saved",
+      "status": "定点已更新 · 已存本机",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\n把灯交给我。",
+        "B\n旅客\nB排练定稿：旅客听到第二声再移步。"
+      ]
+    },
+    {
+      "event": "A still open after B wrote",
+      "status": "定点已更新 · 已存本机",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\nA排练定稿：铃响后守灯人先走。",
+        "B\n旅客\n船还没有走。"
+      ]
+    },
+    {
+      "event": "Close both edited tabs and reopen from original URL",
+      "status": "已恢复本机草稿。",
+      "cues": [
+        "A\n守灯人\n钟声刚响。",
+        "B\n旅客\n把行李放下。",
+        "C\n报时员\n第三声汽笛。",
+        "A\n守灯人\n把灯交给我。",
+        "B\n旅客\nB排练定稿：旅客听到第二声再移步。"
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "two_tab_result": {
+    "A_survived": false,
+    "B_survived": true
+  },
+  "r7": "dot-v4-70-228c491e5f",
+  "original_baseline": "dc7b5d3aa60ad5e4c31f105674fb32fa4ceb7ad2",
+  "actual_main_tested": "0904a8a1f1e1209d7e20f055bf627da239355e48",
+  "project_tree": "27fe4ed7cfd754ca189ed63529bd913c47eb308d",
+  "source_case": "reviews/dot-r1/initial/audit.py, desktop A/B and archived A round-trip only",
+  "sha256": {
+    "A-local.json": "74d72e6760a2b1e2445b5d6eb0d8317270a1f3fb0e0507a560d9a7e39c72eede",
+    "B-local.json": "3c5c3253e74f29f5c736349244be6d22c2adad616231d91b8d775e42f410f06b",
+    "recovered.json": "3c5c3253e74f29f5c736349244be6d22c2adad616231d91b8d775e42f410f06b",
+    "A-roundtrip.json": "74d72e6760a2b1e2445b5d6eb0d8317270a1f3fb0e0507a560d9a7e39c72eede"
+  }
+}

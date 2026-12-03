@@ -1,0 +1,160 @@
+{
+  "cwd": "/tmp/reproduction-v3-g1ujgiv7/P04/wedge-calendar--55ca86--p04",
+  "work": "/tmp/reproduction-v3-g1ujgiv7/out-P04",
+  "log": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/lab-batch/_lab/batches/20261202-55ca865826/reviews/P04/reproduction/challenge.py",
+        "/tmp/reproduction-v3-g1ujgiv7/P04/wedge-calendar--55ca86--p04"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"trends\": [\n    {\n      \"cluster\": \"A\",\n      \"drift_per_period\": 0.24,\n      \"bias\": -1.4675082454699617e-16,\n      \"se\": 0.2172541978951557,\n      \"analytic_coverage\": 0.95,\n      \"observed_hits\": 3797,\n      \"repetitions\": 4000\n    },\n    {\n      \"cluster\": \"B\",\n      \"drift_per_period\": 0.24,\n      \"bias\": 0.13288343558282195,\n      \"se\": 0.2172541978951557,\n      \"analytic_coverage\": 0.906160071192254,\n      \"observed_hits\": 3634,\n      \"repetitions\": 4000\n    },\n    {\n      \"cluster\": \"C\",\n      \"drift_per_period\": 0.24,\n      \"bias\": 0.08208588957055193,\n      \"se\": 0.2172541978951557,\n      \"analytic_coverage\": 0.9334912389759199,\n      \"observed_hits\": 3726,\n      \"repetitions\": 4000\n    },\n    {\n      \"cluster\": \"D\",\n      \"drift_per_period\": 0.24,\n      \"bias\": -0.21496932515337447,\n      \"se\": 0.2172541978951557,\n      \"analytic_coverage\": 0.8325048963055885,\n      \"observed_hits\": 3352,\n      \"repetitions\": 4000\n    }\n  ],\n  \"covariance_cases\": [\n    {\n      \"icc\": 0.08,\n      \"size\": 20,\n      \"exit_code\": 0,\n      \"stderr\": \"\",\n      \"reference_information\": 21.186716059010852,\n      \"reported_information\": 21.186716059010855,\n      \"relative_error\": 2.2204460492",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sh",
+        "reproduce.sh",
+        "/tmp/reproduction-v3-g1ujgiv7/out-P04/v3"
+      ],
+      "rc": 0,
+      "stdout": "6 published checkpoints within 0.03 percentage points; 4000 paired replicates written.\nPASS: alias coefficients, absent period, independent GLS weights/variance, all 512 masks and minimal witnesses, 24 permutations, 36 exact schedules, 20 published-example steps.\nPASS: six exact rational comparisons including the 28.674% regression; eight private trend scenarios.\nPASS: 95 unlisted masks, 3420 direct-GLS checks (largest absolute error 3.42e-14), 320 observations per plan, 6000 saved errors × 9 coverage counts, both failure witnesses.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "wedge.py",
+        "inspect",
+        "demo/unlisted-outage.json",
+        "--mask",
+        "unlisted witness"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"observed_cells\": 16,\n  \"observed_people\": 320,\n  \"time_rank\": 5,\n  \"augmented_rank\": 6,\n  \"mixed_periods\": [\n    3\n  ],\n  \"estimable\": true,\n  \"information\": 8.919867420549814,\n  \"se\": 0.3348272533971605,\n  \"numerical_backend\": \"binary64-cholesky\",\n  \"residual_energy_fraction\": 0.09610215053763438,\n  \"weak_numerical_contrast\": false,\n  \"mask\": \"unlisted witness\",\n  \"time_model\": \"period\",\n  \"switch\": {\n    \"A\": 4,\n    \"B\": 3,\n    \"C\": 2,\n    \"D\": 5\n  },\n  \"minimum_extra_deletions_to_alias\": [\n    [\n      \"B\",\n      3\n    ]\n  ],\n  \"cell_weights\": [\n    {\n      \"cluster\": \"A\",\n      \"period\": 1,\n      \"weight\": 0.21857923497267823\n    },\n    {\n      \"cluster\": \"A\",\n      \"period\": 2,\n      \"weight\": 0.21857923497267653\n    },\n    {\n      \"cluster\": \"A\",\n      \"period\": 3,\n      \"weight\": -0.9999999999999993\n    },\n    {\n      \"cluster\": \"A\",\n      \"period\": 4,\n      \"weight\": 0.21857923497267792\n    },\n    {\n      \"cluster\": \"A\",\n      \"period\": 5,\n      \"weight\": 0.2185792349726773\n    },\n    {\n      \"cluster\": \"B\",\n      \"period\": 1,\n      \"weight\": -0.21857923497267737\n    },\n    {\n      \"cluster\": \"B\",\n      \"period\": 2,\n      \"weight\": -0.21857923497267864\n    },\n    {\n    ",
+      "stderr": ""
+    }
+  ],
+  "comparisons": [
+    {
+      "frozen": "evidence/v1/simulation.csv",
+      "rerun": "v3/simulation.csv",
+      "frozen_sha256": "12ceafcffe77ef75d13ff9ac8896f4a9a2b20ccf5cf4b6962ad81b8381019684",
+      "rerun_sha256": "12ceafcffe77ef75d13ff9ac8896f4a9a2b20ccf5cf4b6962ad81b8381019684",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/alias.json",
+      "rerun": "v3/alias.json",
+      "frozen_sha256": "6f090051fe6eb060b54097f46584b48dad9437a02ab480f2fc08f9127e2b9612",
+      "rerun_sha256": "6f090051fe6eb060b54097f46584b48dad9437a02ab480f2fc08f9127e2b9612",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/verification.txt",
+      "rerun": "v3/verification.txt",
+      "frozen_sha256": "b0502f1219716055cd5367777f4d21b31b85dac3424de09ad706f023802213b0",
+      "rerun_sha256": "b0502f1219716055cd5367777f4d21b31b85dac3424de09ad706f023802213b0",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/draws.csv.gz",
+      "rerun": "v3/draws.csv.gz",
+      "frozen_sha256": "e1aa9a1d5222ae9ce68221ebdf88b3f6827ad98c08827cde5479d32766b6a550",
+      "rerun_sha256": "e1aa9a1d5222ae9ce68221ebdf88b3f6827ad98c08827cde5479d32766b6a550",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/paper.csv",
+      "rerun": "v3/paper.csv",
+      "frozen_sha256": "fb37a40c149462d4189891fae58d490b1f44bb9a8544218086e29107d689d937",
+      "rerun_sha256": "fb37a40c149462d4189891fae58d490b1f44bb9a8544218086e29107d689d937",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/schedules.csv",
+      "rerun": "v3/schedules.csv",
+      "frozen_sha256": "0422225efd16168f34825a92776e9d64478eabd8075b316513565ca5cc42c432",
+      "rerun_sha256": "0422225efd16168f34825a92776e9d64478eabd8075b316513565ca5cc42c432",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/ranking.json",
+      "rerun": "v3/ranking.json",
+      "frozen_sha256": "46ad14b5e1ed04829a4aee7c46247358e51ee2b9fab3ad5fea2ffd72f3a75325",
+      "rerun_sha256": "46ad14b5e1ed04829a4aee7c46247358e51ee2b9fab3ad5fea2ffd72f3a75325",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v1/absent-period.json",
+      "rerun": "v3/absent-period.json",
+      "frozen_sha256": "1d82dcb540ece98a836c14466cd30f27efb3e7b1e305e845f893113646ca70e0",
+      "rerun_sha256": "6c9c0f42c9a0b64cd2955c5430ad4adb2a80d868b52dae83417f9d5a83139b7e",
+      "match": false
+    },
+    {
+      "frozen": "evidence/v2/precision.csv",
+      "rerun": "v3/precision.csv",
+      "frozen_sha256": "9f05ad98da6d378fe5d27c62882668c73305d5d4b479725cbbf4d8979e1836bf",
+      "rerun_sha256": "9f05ad98da6d378fe5d27c62882668c73305d5d4b479725cbbf4d8979e1836bf",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v2/verification.txt",
+      "rerun": "v3/verification.txt",
+      "frozen_sha256": "74d02a1b1b024c30828f6c7c857bd1c771d1ca62506ec11c691869b7c6f1e585",
+      "rerun_sha256": "b0502f1219716055cd5367777f4d21b31b85dac3424de09ad706f023802213b0",
+      "match": false
+    },
+    {
+      "frozen": "evidence/v2/private-trends.csv",
+      "rerun": "v3/private-trends.csv",
+      "frozen_sha256": "e811ce64b5108b8a7a8f2e2065664b639882aa8d3b7268e396482b589db4a2d1",
+      "rerun_sha256": "e811ce64b5108b8a7a8f2e2065664b639882aa8d3b7268e396482b589db4a2d1",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/outage-masks.json",
+      "rerun": "v3/outage-masks.json",
+      "frozen_sha256": "258ba466c00f5c52a3b047f1c3bbb65a3c48c1af7b9dc01f0903b9bba4616792",
+      "rerun_sha256": "258ba466c00f5c52a3b047f1c3bbb65a3c48c1af7b9dc01f0903b9bba4616792",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/verification.txt",
+      "rerun": "v3/verification.txt",
+      "frozen_sha256": "b1b07e17b7a9247df10364fc41190ba96eb6369acde566cfee1e5758e82d73e2",
+      "rerun_sha256": "b0502f1219716055cd5367777f4d21b31b85dac3424de09ad706f023802213b0",
+      "match": false
+    },
+    {
+      "frozen": "evidence/v3/stress-summary.json",
+      "rerun": "v3/stress-summary.json",
+      "frozen_sha256": "eee45dd02942fb0f35814e5785af5e506826b4bb07ca3b6f5da226faec885ea5",
+      "rerun_sha256": "eee45dd02942fb0f35814e5785af5e506826b4bb07ca3b6f5da226faec885ea5",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/covariance-draws.csv.gz",
+      "rerun": "v3/covariance-draws.csv.gz",
+      "frozen_sha256": "f5c09dbf160a3c5e827edb7f51e9eaa05b54aceae4730d6ae3290c7d5280e290",
+      "rerun_sha256": "f5c09dbf160a3c5e827edb7f51e9eaa05b54aceae4730d6ae3290c7d5280e290",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/outage-information.csv",
+      "rerun": "v3/outage-information.csv",
+      "frozen_sha256": "80099fc5565cb819a1f9883c9f611e9ddb5837cef89f0bb6742116ea6c8a0bab",
+      "rerun_sha256": "80099fc5565cb819a1f9883c9f611e9ddb5837cef89f0bb6742116ea6c8a0bab",
+      "match": true
+    },
+    {
+      "frozen": "evidence/v3/covariance-grid.csv",
+      "rerun": "v3/covariance-grid.csv",
+      "frozen_sha256": "c58e8257b2c00536504be10b6a5d7759f63065969ed4e18454ec652cfa5ca755",
+      "rerun_sha256": "c58e8257b2c00536504be10b6a5d7759f63065969ed4e18454ec652cfa5ca755",
+      "match": true
+    }
+  ]
+}

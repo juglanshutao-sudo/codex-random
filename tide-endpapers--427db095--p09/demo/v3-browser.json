@@ -1,0 +1,103 @@
+{
+  "chromium": "156.0.8078.79",
+  "geometry": "200 × 120 mm",
+  "prints": {
+    "I": {
+      "size": [
+        2400,
+        1440
+      ],
+      "dpi": [
+        304.8,
+        304.8
+      ],
+      "sha256": "586134979d4b5340507f3b59bf219d09353f5da0e28c02041f3dae0f2c76559d"
+    },
+    "II": {
+      "size": [
+        2400,
+        1440
+      ],
+      "dpi": [
+        304.8,
+        304.8
+      ],
+      "sha256": "48e8190a9e046da63c74ae6e1f1dd94391be15bf7d99ce36d7e6eb06096434d2"
+    }
+  },
+  "press_original": {
+    "pages": 2,
+    "media_mm": [
+      297,
+      210
+    ],
+    "trim_mm": [
+      200,
+      120
+    ],
+    "bleed_mm": 3,
+    "embedded_rasters": [
+      {
+        "trim_rgb_sha256": "dc84718ffb9c3003de22127589131cd38e5373fc3f4cee5e64628596e13cfd3c",
+        "matches_png": true,
+        "non_extruded_pixels_left_right_top_bottom": [
+          28980,
+          17821,
+          44704,
+          33800
+        ]
+      },
+      {
+        "trim_rgb_sha256": "f26dd58e93f150d1ec10f1821f37f04a0095fbf1d3f472255531af02e2960705",
+        "matches_png": true,
+        "non_extruded_pixels_left_right_top_bottom": [
+          21480,
+          22908,
+          24351,
+          23873
+        ]
+      }
+    ],
+    "file_bytes": 651147
+  },
+  "press_reloaded_edit": {
+    "pages": 2,
+    "media_mm": [
+      297,
+      210
+    ],
+    "trim_mm": [
+      200,
+      120
+    ],
+    "bleed_mm": 3,
+    "embedded_rasters": [
+      {
+        "trim_rgb_sha256": "1aa85ef6f7440f6dba8f9d47f1c03bea0e8a722a85b1e95bbab0c7094614ca61",
+        "matches_png": true,
+        "non_extruded_pixels_left_right_top_bottom": [
+          28980,
+          17821,
+          44525,
+          33800
+        ]
+      },
+      {
+        "trim_rgb_sha256": "f26dd58e93f150d1ec10f1821f37f04a0095fbf1d3f472255531af02e2960705",
+        "matches_png": true,
+        "non_extruded_pixels_left_right_top_bottom": [
+          21480,
+          22908,
+          24351,
+          23873
+        ]
+      }
+    ],
+    "file_bytes": 647494
+  },
+  "draft": "e62ccebe51efdf9c259b45eb332a356f678ca8404544e616f6dd9d0ffda14079",
+  "reopened": "e62ccebe51efdf9c259b45eb332a356f678ca8404544e616f6dd9d0ffda14079",
+  "page_errors": [],
+  "mobile_overflow": false,
+  "invalid_recipe": "rejected; prior pixels retained"
+}

@@ -1,0 +1,71 @@
+{
+  "operation": "compose",
+  "first_unknown_degree": 7,
+  "common_prefix": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "1/2",
+    "0",
+    "0"
+  ],
+  "extensions": [
+    {
+      "case": {
+        "operation": "compose",
+        "precision": 8,
+        "f": {
+          "precision": 5,
+          "coefficients": [
+            "1",
+            "0",
+            "1/2",
+            "0",
+            "0"
+          ]
+        },
+        "g": {
+          "precision": 6,
+          "coefficients": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "next_coefficient": "0"
+    },
+    {
+      "case": {
+        "operation": "compose",
+        "precision": 8,
+        "f": {
+          "precision": 5,
+          "coefficients": [
+            "1",
+            "0",
+            "1/2",
+            "0",
+            "0"
+          ]
+        },
+        "g": {
+          "precision": 6,
+          "coefficients": [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      },
+      "next_coefficient": "1"
+    }
+  ]
+}

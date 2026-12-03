@@ -1,0 +1,31 @@
+{
+  "native_input_sha256": "3876e945ad5abc62d6c3bb1b3e171df06f3c2eb9e3f029725995f624084c47fb",
+  "unbound_preview": {
+    "counts": {
+      "ambiguous": 2,
+      "matched": 1,
+      "external": 1,
+      "unsupported_source": 1
+    },
+    "unresolved": 2
+  },
+  "confirmed": {
+    "bound": 2,
+    "mapped": 1,
+    "external": 1,
+    "unsupported_source": 1
+  },
+  "all_json_differences": [
+    "/sources/0/settings/file",
+    "/sources/1/settings/local_file",
+    "/sources/4/settings/file"
+  ],
+  "second_pass": {
+    "changed": 0,
+    "byte_identical": true
+  },
+  "added_episode_with_second_root": {
+    "changed": 1,
+    "status": "matched"
+  }
+}

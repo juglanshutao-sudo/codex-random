@@ -1,0 +1,34 @@
+{
+  "slot": "P06",
+  "title": "纸条断点 · Strip Break",
+  "category": "C",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P06",
+  "owner": "/root/p06",
+  "claim_event": "20261202-e4635f3d/P06/2",
+  "claim_sequence": 1870,
+  "path": "strip-break--e4635f3d--p06",
+  "core_mechanism": "在保留测量基线的前提下求峰值力，以给定宽度归一；按位移对力梯形积分至最大力，再按试条初始有效面积归一得到 TEA。以初始夹距换算伸长率，按纸张纵横向分组并保留每个剔除原因。",
+  "purpose": "供纸品测试员对一批纸条的纵向、横向恒速拉伸试验复算抗张强度、最大力处伸长及抗张能量吸收，标记应重做的试条。",
+  "main_user_action": "导入每根试条的力–伸长记录、方向、夹距、宽度、定量及试验员标记，确认预载和最大力区间；检视夹口断裂或打滑的人工记录，沿曲线复核积分面积，导出分方向的批次报告及重测清单。",
+  "inputs_outputs": "力/伸长 CSV、方向、夹距、宽度、定量、异常描述 → 逐条强度和积分、MD/CD 批次统计、带峰值及面积的曲线与复测清单。",
+  "research": false,
+  "demand_driven": true,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "ad929225ccf95530e5fcae984234409918e73001",
+  "run": "python tools/demo.py new-demo",
+  "demo": "evidence/mixed-desktop.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P06-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/secondbench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P06-practical-final.md",
+      "code": "ad929225ccf95530e5fcae984234409918e73001"
+    }
+  ],
+  "scope": "保留每条纸张拉伸曲线，区分峰值与断裂，逐条登记复位、零力、重测及方向统计。",
+  "limits": "公开纸板数据来自论文图线读数，原始夹距、峰力与断裂应变不能据此恢复。"
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3e9"><title>逗音潮 · Comma Tide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3e9;color:#12362f;font:16px/1.6 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(20px,6vw,75px) clamp(16px,5vw,54px)}header{border-bottom:2px solid #12362f;display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:18px}h1{font-family:serif;font-size:clamp(48px,9vw,104px);line-height:1.1;margin:0;letter-spacing:.08em}header p{font-family:Georgia,serif;font-size:clamp(18px,3vw,32px);margin:0}.lede{font-family:serif;font-size:clamp(18px,3vw,25px);max-width:640px;margin:24px 0}.panel{background:#133c34;color:#fff6dd;padding:clamp(18px,3vw,30px);border-radius:3px}.panel h2,.panel p{margin:0}.readout{display:flex;justify-content:space-between;gap:1em;align-items:baseline}.readout h2{font-size:21px}.mono{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}.chart{display:block;width:100%;height:142px;margin-top:10px}.transport{display:flex;gap:.8em;align-items:center}.transport input{flex:1;min-width:25px;accent-color:#ffc786}button{font:inherit;padding:8px 12px;cursor:pointer;border:1px solid #899d8a;background:transparent;color:inherit;border-radius:2px}.panel button{border-color:#78988a}.panel button[aria-pressed=true],.panel #play{background:#f2e8ca;color:#193d32;border-color:#f2e8ca}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #db842f;outline-offset:3px}.tracks{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.tracks button{font-size:14px}.legend{color:#daebd7;font-size:13px;margin:0}.section-title{font-size:21px;margin:27px 0 6px}.cues{padding:0;margin:0;list-style:none}.cues li{border-top:1px solid #a8b4a4;display:flex;align-items:center;gap:12px;padding:10px 0}.cues button{min-width:92px;color:#12362f}.cues span{font-size:15px}footer{margin:25px 0;font-size:14px}a{color:inherit}footer a{margin-right:12px}#error{color:#ffcc97}noscript audio{width:100%}@media(max-width:475px){.readout{flex-wrap:wrap;gap:0}.readout h2{width:100%}.cues li{align-items:flex-start}.tracks button{padding:6px 8px}header p{font-size:16px}.transport{gap:.4em}}
+
+footer{display:flex;flex-wrap:wrap;gap:0 12px}footer a{margin:0;min-height:44px;display:inline-flex;align-items:center}.panel button,.cues button{min-height:44px}.cues button{flex:0 0 112px;white-space:nowrap}.chart{height:160px}.transport{margin-top:8px}.transport #clock{white-space:nowrap;font-size:14px}.legend{margin-bottom:4px}#error:not(:empty){margin-top:10px}
+</style>
+<main>
+<header><h1>逗音潮</h1><p>Comma Tide</p></header>
+<p class="lede">两支簧管沿同一条航线绕行三次。一支记住上次的落点，一支始终认得岸。</p>
+<section class="panel" aria-label="乐谱与播放">
+<div class="readout"><h2 id="cue">序 · 标桩</h2><span class="mono" id="offset">C　+0.0 ¢</span></div>
+<canvas class="chart" id="chart" aria-label="落点 11.28、20.80、31.76 秒，三圈的音高差上升到 21.5、43.0、64.5 音分。尾段滑回零。">各圈回到 C 时两根簧管依次相差约 22、43、65 音分。</canvas>
+<p class="legend">橙线为两支簧管的音高差，单位为音分。</p>
+<div class="transport"><button id="play">播放</button><input type="range" id="seek" aria-label="播放位置" min="0" step=".01" value="0"><span id="clock" class="mono">0:00</span></div>
+<div class="tracks" aria-label="独听声轨">
+<button data-track="comma-tide" aria-pressed="true">合奏</button><button data-track="drift" aria-pressed="false">漂移簧管</button><button data-track="mooring" aria-pressed="false">回归簧管</button><button data-track="weft" aria-pressed="false">弦与敲壳</button>
+</div><p role="status" id="error"></p></section>
+<h2 class="section-title">从落点听起</h2><ul class="cues" id="jumps"></ul>
+<noscript><p>直接播放录音</p><audio controls src="audio/comma-tide.flac"></audio></noscript>
+<footer><a href="audio/comma-tide.flac">直接听 FLAC</a><a href="score.json">编辑用乐谱</a><a href="cents.csv">音分账 CSV</a><a href="README.md">演奏说明</a></footer>
+</main><script src="cues.js"></script><script src="player.js"></script></html>

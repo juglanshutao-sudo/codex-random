@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自主研发实验室 · 批次作品</title>
+<style>:root{color-scheme:light;--ink:#202520;--paper:#f8f6ef;--line:#d5d3c6;--muted:#52594e;--accent:#1d634b;--bg:#e9e6db;font-family:"Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,64px)}header{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-top:32px;padding-bottom:22px;border-bottom:1px solid var(--line)}h1,h2{font-family:"Noto Serif CJK SC","Source Han Serif SC",serif;margin:0;line-height:1.24}h1{font-size:clamp(26px,3vw,48px)}header small,.meta,footer{color:var(--muted);font-size:13px}main{display:grid;grid-template-columns:minmax(245px,32%) minmax(0,1fr);gap:clamp(24px,4vw,66px);padding-top:24px;padding-bottom:40px}aside{min-width:0}label{display:block;font-size:13px;margin:0 0 6px;color:var(--muted)}input,select{font:inherit;color:var(--ink);background:white;border:1px solid #9a9c8e;border-radius:3px;padding:9px;min-width:0;width:100%}.filter{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}#count{margin:13px 0 7px}nav{border-top:1px solid var(--line);max-height:65vh;overflow:auto;overscroll-behavior:contain}.row{border:0;border-bottom:1px solid var(--line);background:transparent;width:100%;display:grid;grid-template-columns:36px 1fr;gap:6px;align-items:baseline;text-align:left;padding:12px 8px;color:var(--ink);cursor:pointer;font:inherit}.row span{font:12px ui-monospace,monospace;color:var(--muted)}.row[aria-current=true]{background:#e0e9dd;box-shadow:inset 3px 0 var(--accent)}.row:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #966d23;outline-offset:-2px}article{min-width:0}.meta{display:flex;gap:14px;flex-wrap:wrap}h2{font-size:clamp(24px,3.5vw,43px);margin:10px 0}#mechanism{max-width:64em;line-height:1.65;margin:8px 0 14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions a{font-weight:600;text-decoration:none;color:var(--accent);border:1px solid #9caf9d;border-radius:3px;padding:7px 13px}.actions a:first-child{background:var(--accent);color:white;border-color:var(--accent)}figure{margin:20px 0 14px;background:var(--bg);padding:10px;min-height:0}figure:empty{display:none}figure audio{display:block;width:100%;margin-top:8px}figure img{width:100%;max-height:46vh;object-fit:contain;display:block}figure pre{margin:0;background:#21312b;color:#eaf1dd;padding:18px;overflow:auto;line-height:1.55;max-height:350px}.command{border-top:1px solid var(--line);padding-top:12px}.command strong{font-size:14px}.command pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eeeee4;padding:12px;line-height:1.55}footer{border-top:1px solid var(--line);padding-top:16px;padding-bottom:20px}footer a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){header{align-items:start;flex-direction:column;gap:6px;padding-top:20px}main{grid-template-columns:1fr;gap:22px}nav{max-height:175px}.row{padding:9px 8px}figure img{max-height:54vh}.filter{grid-template-columns:1.4fr 1fr}}</style>
+<header><h1>自主研发实验室</h1><small>批次 20261202-b32bae84e856</small></header>
+<main><aside>
+<div class="filter"><div><label for="query">搜索名称或机制</label><input id="query" type="search" autocomplete="off"></div><div><label for="category">类别</label><select id="category"><option value="">全部类别</option></select></div></div>
+<p id="count" class="meta" aria-live="polite"></p><nav id="list" aria-label="项目列表"></nav></aside>
+<article id="detail" aria-labelledby="title"><div class="meta"><span id="slot"></span><span id="group"></span><span id="stage"></span></div>
+<h2 id="title"></h2><p id="mechanism"></p><div class="actions" id="actions"></div><figure id="preview"></figure>
+<div class="command" id="launch"><strong>在仓库根目录运行</strong><pre id="command"></pre></div></article></main>
+<footer><a href="gallery.md">表格索引</a> · <a href="README.md">批次报告</a> · <a href="../../../_lab/catalog/README.md">全仓索引</a></footer>
+<script type="application/json" id="dataset">{{PROJECTS}}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("dataset").textContent);
+const get=id=>document.getElementById(id);
+const filter=get("category"), query=get("query");
+for(const category of [...new Set(data.map(p=>p.category))]){
+  const option=document.createElement("option"); option.value=category; option.textContent=category; filter.append(option);
+}
+let chosen=location.hash.slice(1) || "P01";
+function addLink(label,path){
+  if(!path)return;
+  const a=document.createElement("a"); a.textContent=label; a.href=path; get("actions").append(a);
+}
+function detail(p){
+  get("detail").hidden=!p;
+  if(!p)return;
+  for(const [id,val] of Object.entries({slot:p.slot,group:p.category,stage:p.stage,title:p.title,mechanism:p.mechanism})){get(id).textContent=val;}
+  get("actions").replaceChildren();
+  addLink("打开演示",p.demo); addLink(p.sample_label,p.sample); addLink("源码与说明",p.readme); addLink("独立评审",p.review);
+  const preview=get("preview"); preview.replaceChildren();
+  if(p.image){const img=document.createElement("img"); img.src=p.image;img.alt=p.title+"的运行画面或实验输出";preview.append(img);}
+  else if(p.excerpt){const pre=document.createElement("pre");pre.textContent=p.excerpt;preview.append(pre);}
+  if (p.audio) {
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.src = p.audio;
+    audio.setAttribute("aria-label", p.title);
+    preview.append(audio);
+  }
+  get("launch").hidden=!p.run;
+  get("command").textContent="cd "+p.path+"\n"+p.run;
+}
+function refresh(){
+  const term=query.value.trim().toLocaleLowerCase();
+  const rows=data.filter(p=>(!filter.value||p.category===filter.value)&&[p.title,p.mechanism,p.slot].join(" ").toLocaleLowerCase().includes(term));
+  if(!rows.some(p=>p.slot===chosen))chosen=rows[0]?.slot||"";
+  get("count").textContent=rows.length?rows.length+" 个项目":"没有匹配项目";
+  const nav=get("list");nav.replaceChildren();
+  for(const p of rows){
+    const b=document.createElement("button"),slot=document.createElement("span"),name=document.createElement("strong");
+    b.className="row";b.dataset.slot=p.slot; b.setAttribute("aria-current",String(p.slot===chosen));slot.textContent=p.slot;name.textContent=p.title;
+    b.append(slot,name);nav.append(b);
+  }
+  const selected = nav.querySelector("[aria-current=true]");
+  if (selected) {
+    const listBox = nav.getBoundingClientRect();
+    const itemBox = selected.getBoundingClientRect();
+    if (itemBox.top < listBox.top) nav.scrollTop += itemBox.top - listBox.top;
+    if (itemBox.bottom > listBox.bottom) nav.scrollTop += itemBox.bottom - listBox.bottom;
+  }
+  detail(rows.find(p=>p.slot===chosen));
+}
+get("list").addEventListener("click",event=>{
+  const b=event.target.closest("button[data-slot]");if(!b)return;
+  chosen=b.dataset.slot; history.replaceState(null,"","#"+chosen);refresh();
+  get("list").querySelector("[aria-current=true]").focus({preventScroll:true});
+});
+window.addEventListener("hashchange",()=>{chosen=location.hash.slice(1);query.value="";filter.value="";refresh()});
+query.addEventListener("input",refresh);filter.addEventListener("change",refresh);refresh();
+</script></html>

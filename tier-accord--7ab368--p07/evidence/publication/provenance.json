@@ -1,0 +1,126 @@
+{
+  "B_id_map": {
+    "ann/a3": "ann/a3_B",
+    "ann/a4": "ann/a4_B",
+    "ann/a5": "ann/a5_B",
+    "slot/ts3": "slot/ts3_B",
+    "slot/ts4": "slot/ts4_B"
+  },
+  "choices": {
+    "ann/a1/value": "A"
+  },
+  "conflicts": [],
+  "inputs": {
+    "A": "8cdd1a696403210646137671cdc3542075d0aebcf4edb3b20dc3224f7819dde3",
+    "B": "de8b77c8551ff158f3502da49c14372c174c61035386f3d49f273abf6922c81f",
+    "base": "22a0c9361f692254b7b9dbb58951bcdf91a21966747df84e8cb65f42f1a62563"
+  },
+  "output_sha256": "4ccb5213a684a7fae01d9853d4a05542d62df420603d4f35c981dfed91783410",
+  "provenance": [
+    {
+      "action": "field",
+      "path": "ann/a1/TIME_SLOT_REF1",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a1/TIME_SLOT_REF2",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a1/kind",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a1/tier",
+      "source": "A+B"
+    },
+    {
+      "action": "decision",
+      "path": "ann/a1/value",
+      "source": "A"
+    },
+    {
+      "action": "field",
+      "path": "ann/a2/ANNOTATION_REF",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a2/kind",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a2/tier",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "ann/a2/value",
+      "source": "B"
+    },
+    {
+      "action": "entity",
+      "path": "ann/a3/@entity",
+      "source": "A"
+    },
+    {
+      "action": "entity",
+      "path": "ann/a3_B/@entity",
+      "source": "B"
+    },
+    {
+      "action": "entity",
+      "path": "ann/a4/@entity",
+      "source": "A"
+    },
+    {
+      "action": "entity",
+      "path": "ann/a4_B/@entity",
+      "source": "B"
+    },
+    {
+      "action": "entity",
+      "path": "ann/a5/@entity",
+      "source": "A"
+    },
+    {
+      "action": "entity",
+      "path": "ann/a5_B/@entity",
+      "source": "B"
+    },
+    {
+      "action": "field",
+      "path": "slot/ts1/ms",
+      "source": "A+B"
+    },
+    {
+      "action": "field",
+      "path": "slot/ts2/ms",
+      "source": "B"
+    },
+    {
+      "action": "entity",
+      "path": "slot/ts3/@entity",
+      "source": "A"
+    },
+    {
+      "action": "entity",
+      "path": "slot/ts3_B/@entity",
+      "source": "B"
+    },
+    {
+      "action": "entity",
+      "path": "slot/ts4/@entity",
+      "source": "A"
+    },
+    {
+      "action": "entity",
+      "path": "slot/ts4_B/@entity",
+      "source": "B"
+    }
+  ]
+}

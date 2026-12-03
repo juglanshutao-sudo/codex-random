@@ -1,0 +1,31 @@
+--- v1/app.js
++++ v2/app.js
+@@ -23,6 +23,7 @@
+   } else if (C.goals(state,k).length) {
+     source=k;candidate=null;witness=null;note="";
+   } else {
++    candidate=null; witness=null;
+     note=!stack ? k+" 是空格。" : k+" · "+stack.map(id=>names[id[0]]).join(" / ")+"（底至顶）。此堆不能作为当前起点。";
+   }
+   render();
+@@ -87,10 +88,10 @@
+   if (preview) {
+     const keys=Object.keys(preview.lost).sort(), lost=countLost(preview), routes=Object.keys(preview.paths).sort();
+     $("preview").innerHTML='<div class="preview-info"><strong>'+(lost?"将移除 "+lost+" 子":"无棋子消失")+'</strong>'+ (lost?'　'+keys.join(" · "):'')+
+-      '<div class="witness"><label for="witness">通锚路径</label><select id="witness">'+routes.map(k=>'<option '+(k===witness?'selected':'')+'>'+k+'</option>').join("")+'</select><span>'+preview.paths[witness].join(" → ")+'</span></div></div>';
++      '<div class="witness"><label for="witness">查看幸存堆</label><select id="witness">'+routes.map(k=>'<option '+(k===witness?'selected':'')+'>'+k+'</option>').join("")+'</select><span>'+preview.paths[witness].join(" → ")+'</span></div></div>';
+     $("witness").onchange=e=>{witness=e.target.value;render();$("witness").focus();};
+   } else $("preview").replaceChildren();
+-  $("play").disabled=end || (!pass&&!candidate);$("play").textContent=pass?"停手换方":"确认落子";
++  $("play").disabled=end || (!pass&&!candidate);$("play").textContent=pass?"停手换方":candidate?"确认 "+candidate.join(" → "):"确认落子";
+   $("pin").disabled=!candidate;$("undo").disabled=!moves.length;$("clear").disabled=!source;
+   $("sw").textContent=actual.W;$("sb").textContent=actual.B;
+   $("history").textContent=moves.length?moves.map((m,i)=>(i+1)+". "+(m?m.join(" → "):"停手")).join("　 /　 "):"尚未落子";
+--- v1/style.css
++++ v2/style.css
+@@ -3,3 +3,5 @@
+ @media(max-width:780px){.mast{padding:13px 20px}main{padding:19px 20px 32px}.layout{grid-template-columns:minmax(0,1.35fr) minmax(235px,1fr);gap:17px}.choose{flex-direction:column;align-items:flex-end;gap:1px}.legend{column-gap:9px}.boardbar{padding:9px 12px}h1 em{display:block;margin:3px 0 0}.intro{margin-bottom:15px}}
+ @media(max-width:620px){.mast{padding:11px 15px}.brand{font-size:24px}.mast-actions button{padding:4px 9px}main{padding:14px 15px 28px}.layout{display:flex;flex-direction:column;gap:14px}.atlas,aside{width:100%}#board{height:auto;max-height:335px}.legend{padding:6px;font-size:11px}.choose{font-size:11px}.choose select{padding:5px}.objective{display:flex;align-items:baseline;gap:12px;padding-bottom:9px}.objective .kicker{white-space:nowrap}.objective>p:last-child{font-size:14px}.decision,.score{padding:10px 0}.actions button,.destinations button{min-height:36px}.intro{margin-bottom:12px}.branch{padding:8px;font-size:12px}#branches{gap:6px}.boardbar strong{font-size:13px}.boardbar{padding:7px 12px}}
+ .cell[data-key]:focus-visible>polygon{stroke:#9b5a28;stroke-width:3px}.cell[data-key]:hover>polygon{fill:#677f5712}
++.cell .coord{font-size:11px}
++@media(max-width:620px){.cell .coord{font-size:16px;font-weight:600}.decision .actions{flex-wrap:wrap}}

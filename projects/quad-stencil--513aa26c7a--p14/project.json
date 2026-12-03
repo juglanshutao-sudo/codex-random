@@ -1,0 +1,40 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P14",
+  "slot": "P14",
+  "title": "控制笼细分台",
+  "category": "G",
+  "owner": "/root/p14",
+  "purpose": "几何工具作者查看低面数控制笼在开边、角点和非常规顶点附近怎样收圆，导出细分后的可编辑网格。",
+  "main_user_action": "加载多边形 OBJ，指定有限细分层数及边界角点策略，导出四边面网格，查询选中顶点由哪些原始控制顶点贡献。",
+  "core_mechanism": "按面点、共享边点和顶点一环计算 Catmull–Clark 模板，每条原有面角生成一个四边形。逐层累计稀疏仿射权重，可用同一组权重重放修改过的控制坐标。",
+  "inputs_outputs": "有一致绕序的流形多边形 OBJ、细分层数、边界策略 → 可重读 OBJ、原控制点权重表及控制笼与细分面的并列预览。",
+  "keywords": [
+    "细分曲面",
+    "Catmull-Clark",
+    "OBJ"
+  ],
+  "project_path": "projects/quad-stencil--513aa26c7a--p14",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python3 -B quad_stencil.py build fixtures/cube.obj --levels 2 --boundary smooth --out study",
+  "demo": "evidence/v3-crease.png",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "test_workflow.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P14.json",
+  "source_commits": {
+    "V1": "03dae2a41efbe0e28103436cc9344cc739b46113",
+    "V2": "448cef82674885c76f6bfefcf846042d10230e50",
+    "V3": "d735721d8fd8771d434708978279a7c7d9d3deb5"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "折痕持续 0、1、2 级时，立方体同一点高度分别为 0.509259、0.777778、1；全部 98 点可用原权重重放。",
+  "counts_toward_demand_quota": false
+}

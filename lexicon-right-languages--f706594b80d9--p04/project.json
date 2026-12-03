@@ -1,0 +1,30 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P04",
+  "title": "词尾共享能省下多少状态",
+  "category": "G",
+  "core_mechanism": "有序 UTF-8 字节流增量构造最小无环接受器，以同格式 trie 和独立前缀余串 oracle 进行配对字节实验",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 lexicon.py demo",
+  "demo": "evidence/cmudict/files.csv",
+  "review": "reviews/README.md",
+  "validated_source_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+  "independent_review": {
+    "frozen_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      {
+        "reviewer": "/root/literature_review",
+        "report": "reviews/final-literature.md"
+      },
+      {
+        "reviewer": "/root/method_review",
+        "report": "reviews/final-method.md"
+      },
+      {
+        "reviewer": "/root/repro_review",
+        "report": "reviews/final-reproduction.md"
+      }
+    ]
+  }
+}

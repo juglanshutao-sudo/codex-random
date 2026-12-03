@@ -1,0 +1,37 @@
+python 3.12.14 x86_64 project scent-stock-sheet--b2cf--p08
+$ python -B -m unittest -v 
+exit 0 stderr test_output_recovery (test_plan.TransferTests.test_output_recovery) ... ok
+test_scale_resolution (test_plan.TransferTests.test_scale_resolution) ... ok
+test_stronger_and_weaker_stock (test_plan.TransferTests.test_stronger_and_weaker_stock) ... ok
+test_template_roundtrip (test_plan.TransferTests.test_template_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.285s
+
+OK
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock.csv --format json --out TEMP/weigh.json --carrier DPG 
+exit 0 stderr 
+normal reopened JSON {'status': 'ready', 'original_total_g': '10', 'original_net_g': '8.65', 'balance_g': '0.5', 'scale_top_g': '0.5', 'scale_net_g': '8.65'}
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock.csv --format csv --out TEMP/weigh.csv 
+exit 0 stderr 
+reopened CSV [('stock', 'Ambroxan', '0.5'), ('top_up', '未注明', '0.5')]
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock-weak.csv --format json --out TEMP/weigh.json 
+exit 3 stderr 
+weak {'status': 'infeasible', 'min_batch_for_this_net_g': '11', 'balance_g': '-1', 'max_strength_pct': '78.63636363636364'}
+$ python -B stock_sheet.py examples/perfumate.csv --stock examples/stock.csv --format json --out TEMP/weigh.json --step 0 
+exit 2 stderr 输入或文件错误：--step 必须大于零
+bad step preserves previous report 2 True
+$ python -B stock_sheet.py TEMP/formula.csv --template --out TEMP/stock.csv 
+exit 0 stderr 
+template generated Material,Stock (%),Carrier
+A,100,
+$ python -B stock_sheet.py TEMP/formula.csv --stock TEMP/stock.csv --format json --out TEMP/weigh.json --batch 1 
+exit 0 stderr 
+precise input roundtrip 0
+read back [{'material': 'A', 'weighed_g': '1', 'pct': '100', 'net_g': '1', 'carrier': '未注明', 'carrier_g': '0.0000000000000000001'}] [{'material': 'A', 'share_pct': '100', 'stock_pct': '100', 'net_g': '1', 'stock_g': '1', 'carrier': '', 'carried_g': '0', 'scale_stock_g': '1', 'scale_net_g': '1', 'net_error_mg': '0.0000000000000001', 'cumulative_g': '1', 'scale_share_pct': '100'}] {'status': 'approximate', 'balance_g': '0.0000000000000000001'}
+$ python -B stock_sheet.py TEMP/formula.csv --template --out TEMP/stock.csv 
+exit 0 stderr 
+$ python -B stock_sheet.py TEMP/formula.csv --stock TEMP/stock.csv --format json --out TEMP/weigh.json --batch 1 --step 0.1 
+exit 3 stderr 
+nearest ties case 3 {'status': 'resolution_blocked', 'reasons': ['逐瓶就近取整后总量超重，无法补足。']}
+balanced plan A/B/C 0.1/0.2/0.7 total 1 max error 1/20

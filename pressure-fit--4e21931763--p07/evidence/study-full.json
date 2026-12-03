@@ -1,0 +1,284 @@
+{
+  "format": "pressure-fit-sensitivity/1",
+  "run": {
+    "name": "蓝屋 · 密封试验 B",
+    "building": "Qajasat 19, Sisimiut",
+    "preparation": "Method B / sealed",
+    "source": "DTU SR 10-07, Appendix F, PDF p.60, 2011-08-08 15:27–15:45",
+    "stage": "original",
+    "direction": "negative",
+    "volumeM3": 453.9,
+    "pressureMode": "raw",
+    "baselinePrePa": -0.13,
+    "baselinePostPa": 0.91,
+    "flowKind": "envelope",
+    "flowUnit": "L/s",
+    "readings": [
+      {
+        "pressure": -10.9,
+        "flow": 118.9
+      },
+      {
+        "pressure": -13.8,
+        "flow": 140.7
+      },
+      {
+        "pressure": -18.6,
+        "flow": 176.4
+      },
+      {
+        "pressure": -23.2,
+        "flow": 208.8
+      },
+      {
+        "pressure": -28.2,
+        "flow": 255.2
+      },
+      {
+        "pressure": -31.3,
+        "flow": 281.9
+      },
+      {
+        "pressure": -36.6,
+        "flow": 315.5
+      },
+      {
+        "pressure": -41.2,
+        "flow": 353.5
+      },
+      {
+        "pressure": -45.4,
+        "flow": 376.8
+      },
+      {
+        "pressure": -49.4,
+        "flow": 395.3
+      },
+      {
+        "pressure": -53.9,
+        "flow": 425.2
+      },
+      {
+        "pressure": -58,
+        "flow": 440.1
+      }
+    ]
+  },
+  "analysis": {
+    "referencePa": 50,
+    "minNetPa": 0,
+    "pressureStepPa": 0.1,
+    "flowStep": 0.1,
+    "flowUnit": "L/s",
+    "pointIds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "low": 11.290000000000001,
+    "high": 58.39,
+    "n": 0.823294425342211,
+    "extrapolated": false,
+    "fullQ": 399.7127948569765,
+    "qRef": 399.71279485697505,
+    "relativeToFullPct": 0,
+    "fixedPressureFlowBand": [
+      399.63266962623027,
+      399.79293339978864
+    ],
+    "singlePointPressureResults": [
+      399.6058026490732,
+      399.8184619684199
+    ],
+    "combinedScenarioResults": [
+      399.5256662728016,
+      399.8985886749547
+    ],
+    "trials": [
+      {
+        "point": null,
+        "netShiftPa": 0,
+        "qRef": 399.71279485697505,
+        "flowLower": 399.63266962623027,
+        "flowUpper": 399.79293339978864
+      },
+      {
+        "point": 1,
+        "netShiftPa": -0.05,
+        "qRef": 399.6058026490732,
+        "flowLower": 399.5256662728016,
+        "flowUpper": 399.685952344526
+      },
+      {
+        "point": 1,
+        "netShiftPa": 0.05,
+        "qRef": 399.8184619684199,
+        "flowLower": 399.73834856648773,
+        "flowUpper": 399.8985886749547
+      },
+      {
+        "point": 2,
+        "netShiftPa": -0.05,
+        "qRef": 399.67268809620543,
+        "flowLower": 399.59253363731386,
+        "flowUpper": 399.7528558770048
+      },
+      {
+        "point": 2,
+        "netShiftPa": 0.05,
+        "qRef": 399.7519217457559,
+        "flowLower": 399.671826189968,
+        "flowUpper": 399.83203060353895
+      },
+      {
+        "point": 3,
+        "netShiftPa": -0.05,
+        "qRef": 399.72387806669786,
+        "flowLower": 399.6438018129527,
+        "flowUpper": 399.80396761074536
+      },
+      {
+        "point": 3,
+        "netShiftPa": 0.05,
+        "qRef": 399.7011428405149,
+        "flowLower": 399.6209690324457,
+        "flowUpper": 399.78132998222986
+      },
+      {
+        "point": 4,
+        "netShiftPa": -0.05,
+        "qRef": 399.7462900817939,
+        "flowLower": 399.6661791269313,
+        "flowUpper": 399.82641434231215
+      },
+      {
+        "point": 4,
+        "netShiftPa": 0.05,
+        "qRef": 399.67895748585374,
+        "flowLower": 399.59881822590387,
+        "flowUpper": 399.7591100641605
+      },
+      {
+        "point": 5,
+        "netShiftPa": -0.05,
+        "qRef": 399.7528976181392,
+        "flowLower": 399.67276638476847,
+        "flowUpper": 399.8330421665803
+      },
+      {
+        "point": 5,
+        "netShiftPa": 0.05,
+        "qRef": 399.67247986465554,
+        "flowLower": 399.59236077866296,
+        "flowUpper": 399.752612259639
+      },
+      {
+        "point": 6,
+        "netShiftPa": -0.05,
+        "qRef": 399.7557670203176,
+        "flowLower": 399.6756280899129,
+        "flowUpper": 399.8359192696607
+      },
+      {
+        "point": 6,
+        "netShiftPa": 0.05,
+        "qRef": 399.66966461846914,
+        "flowLower": 399.5895531867849,
+        "flowUpper": 399.7497893553001
+      },
+      {
+        "point": 7,
+        "netShiftPa": -0.05,
+        "qRef": 399.7614112773167,
+        "flowLower": 399.6812637812842,
+        "flowUpper": 399.8415720967971
+      },
+      {
+        "point": 7,
+        "netShiftPa": 0.05,
+        "qRef": 399.6640899782118,
+        "flowLower": 399.58398706247704,
+        "flowUpper": 399.7442061946089
+      },
+      {
+        "point": 8,
+        "netShiftPa": -0.05,
+        "qRef": 399.76189287560504,
+        "flowLower": 399.681740964975,
+        "flowUpper": 399.84205811211757
+      },
+      {
+        "point": 8,
+        "netShiftPa": 0.05,
+        "qRef": 399.66364217613284,
+        "flowLower": 399.58354364785083,
+        "flowUpper": 399.74375400265956
+      },
+      {
+        "point": 9,
+        "netShiftPa": -0.05,
+        "qRef": 399.76373555668926,
+        "flowLower": 399.6835809211664,
+        "flowUpper": 399.84390351962463
+      },
+      {
+        "point": 9,
+        "netShiftPa": 0.05,
+        "qRef": 399.6618253002067,
+        "flowLower": 399.58172947948975,
+        "flowUpper": 399.74193441764714
+      },
+      {
+        "point": 10,
+        "netShiftPa": -0.05,
+        "qRef": 399.7651939236225,
+        "flowLower": 399.68503750233765,
+        "flowUpper": 399.8453636733369
+      },
+      {
+        "point": 10,
+        "netShiftPa": 0.05,
+        "qRef": 399.66038568163344,
+        "flowLower": 399.5802916348116,
+        "flowUpper": 399.74049302416785
+      },
+      {
+        "point": 11,
+        "netShiftPa": -0.05,
+        "qRef": 399.76478639316883,
+        "flowLower": 399.68462875235565,
+        "flowUpper": 399.8449573631707
+      },
+      {
+        "point": 11,
+        "netShiftPa": 0.05,
+        "qRef": 399.6608055632409,
+        "flowLower": 399.58071272685106,
+        "flowUpper": 399.74091169459086
+      },
+      {
+        "point": 12,
+        "netShiftPa": -0.05,
+        "qRef": 399.7656294703893,
+        "flowLower": 399.68547102938726,
+        "flowUpper": 399.84580124105366
+      },
+      {
+        "point": 12,
+        "netShiftPa": 0.05,
+        "qRef": 399.65997355621505,
+        "flowLower": 399.5798815137887,
+        "flowUpper": 399.74007889313054
+      }
+    ]
+  }
+}

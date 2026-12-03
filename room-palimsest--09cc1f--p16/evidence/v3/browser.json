@@ -1,0 +1,73 @@
+{
+  "browser": "156.0.8078.79",
+  "desktop": "1280 × 900",
+  "mobile": "375 × 812",
+  "samePositionComparison": {
+    "beforeLiveChangeSeconds": 1.01,
+    "newBufferStartSeconds": 1.0507029478458052,
+    "pausedAcrossGenerations": 1.09,
+    "comparedFromSeconds": 1.98,
+    "windowFrames": 12800,
+    "gapFrames": 2880,
+    "outputPeaks": [
+      0.25772881507873535,
+      0.12297282367944717
+    ],
+    "dryWetMaxPcmLsbErrors": [
+      0.8333333333333286,
+      0.8333333333333144
+    ],
+    "tailAnchorSeconds": 5.55,
+    "originalTailIsZero": true,
+    "crossingShorterEnd": "stopped at 4.55 s without replay"
+  },
+  "playbackInChromium": {
+    "0": {
+      "frames": 72800,
+      "rate": 16000,
+      "offsetSeconds": 0,
+      "hash": "3e2f64b8149c001221654e6595b5b11738ae7f163e4e6fad4712d135ccc71621",
+      "observedOutputPeak": 0.4548168182373047,
+      "audioContext": "running"
+    },
+    "1": {
+      "frames": 83679,
+      "rate": 16000,
+      "offsetSeconds": 0.16253968253968254,
+      "hash": "3bc716052e98a9a4529c867b16f3a7e40a39123bba18981d1d758528779be838",
+      "observedOutputPeak": 0.14056074619293213,
+      "audioContext": "running"
+    },
+    "4": {
+      "frames": 104800,
+      "rate": 16000,
+      "offsetSeconds": 0.21188208616780047,
+      "hash": "9f7a294d524277e0cb65725a885e67a6a14c89f88ec9fcef9ac2b6f472902596",
+      "observedOutputPeak": 0.19245247542858124,
+      "audioContext": "running"
+    },
+    "8": {
+      "frames": 104800,
+      "rate": 16000,
+      "offsetSeconds": 0.2612244897959184,
+      "hash": "2fedaef316467d1294cf5e411be937e8c7d3767236c8ba4d2b50ed0d64dc9779",
+      "observedOutputPeak": 0.019515682011842728,
+      "audioContext": "running"
+    }
+  },
+  "programmeFrames": 382879,
+  "pcmComparison": "SHA-256 of every decoded PCM section matches the quantized samples started by the actual browser source node; gaps are zero",
+  "workflow": [
+    "keyboard play",
+    "live generation changes",
+    "pause and resume",
+    "download and parse",
+    "different room",
+    "stereo 22.05 kHz import, downmix and resample",
+    "natural end",
+    "invalid WAV preserves active source",
+    "restore original",
+    "narrow viewport and reduced-motion playback"
+  ],
+  "pageErrors": []
+}

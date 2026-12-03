@@ -1,0 +1,8 @@
+depth 2 edges 801 reads/writes 145 145 full pointer wraps R/W 36 36 simultaneous 10 conservative R/W 239 235
+depth 8 edges 1201 reads/writes 658 662 full pointer wraps R/W 41 41 simultaneous 317 conservative R/W 112 96
+depth 32 edges 1601 reads/writes 1021 1047 full pointer wraps R/W 15 16 simultaneous 597 conservative R/W 14 2
+depth 65536 edges 17 reads/writes 7 12 full pointer wraps R/W 0 0 simultaneous 5 conservative R/W 4 0
+nonpower exit 2 ferry: depth must be a power of two from 2 through 65536
+duplicate-time exit 2 ferry: events[1].t must be a strictly increasing nonnegative integer
+wrong-domain exit 2 ferry: events[0].put requires W and an integer from 0 through 65535
+word-65536 exit 2 ferry: events[0].put requires W and an integer from 0 through 65535

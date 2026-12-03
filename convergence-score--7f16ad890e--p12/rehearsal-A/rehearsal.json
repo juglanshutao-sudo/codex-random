@@ -1,0 +1,43 @@
+{
+  "title": "渡口 / Crossing",
+  "sample_rate": 32000,
+  "first_frame": 84000,
+  "stop_frame_exclusive": 172000,
+  "frames": 88000,
+  "meetings": [
+    {
+      "anchor": 1,
+      "label": "A · First crossing",
+      "theme_beat": 4,
+      "midi_tick": 7440,
+      "clip_frame": 40000
+    }
+  ],
+  "ensemble": "ensemble.wav",
+  "parts": [
+    {
+      "voice": "Glass",
+      "channel": 1,
+      "file": "part-01-Glass.wav"
+    },
+    {
+      "voice": "Wire",
+      "channel": 2,
+      "file": "part-02-Wire.wav"
+    },
+    {
+      "voice": "Reed",
+      "channel": 3,
+      "file": "part-03-Reed.wav"
+    }
+  ],
+  "approach": "approach.tsv",
+  "source_midi_sha256": "bc6dbb7cd5f1a7a22d588bc9fb2d67cdc4e0be0373c80ae0eb35ccdf998cfd4e",
+  "sha256": {
+    "approach.tsv": "df2a9cd5898f7a443a8352e162b46f8c33f2f1e10d4d678efbcb26dbcb6578a5",
+    "ensemble.wav": "9d0ff869083af65ccd76af2cfae6d40e2fb75405f7d972e6a8fe810f2f948eec",
+    "part-01-Glass.wav": "8af040d909fab0f762256f938a5cbd253933b52c8ec8a6398ebc252cc12097a2",
+    "part-02-Wire.wav": "4bcd10c293913c11636f8a78a4dcb30fa9e3f7b5f92543f2caae58a7ad5ce2b7",
+    "part-03-Reed.wav": "dbffa74aa8b004a0db63cfd9925dd54e64a98056fa20db925df3f069d07e3c4d"
+  }
+}

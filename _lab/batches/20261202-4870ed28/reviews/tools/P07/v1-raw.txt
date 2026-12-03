@@ -1,0 +1,111 @@
+$ dpkg-genchanges --version
+Debian dpkg-genchanges version 1.22.22.
+
+This is free software; see the GNU General Public License version 2 or
+later for copying conditions. There is NO warranty.
+  exit 0
+$ dpkg-genchanges -b -u/tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean
+Format: 1.8
+Date: Sat, 01 Jan 2000 12:00:00 +0000
+Source: paper-folio
+Binary: paper-folio
+Architecture: all
+Version: 1.0-1
+Distribution: unstable
+Urgency: medium
+Maintainer: Example Maintainer <maintainer@example.invalid>
+Changed-By: Example Maintainer <maintainer@example.invalid>
+Description:
+ paper-folio - deterministic fixture for upload manifest verification
+Changes:
+ paper-folio (1.0-1) unstable; urgency=medium
+ .
+   * Build a small fixture for verifying an upload set.
+Checksums-Sha1:
+ 2b4d0de25031ce10476e71072f470b23ffb1443f 836 paper-folio_1.0-1_all.deb
+Checksums-Sha256:
+ 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d 836 paper-folio_1.0-1_all.deb
+Files:
+ 32c645667becafdede8a1dcdc6a9c642 836 misc optional paper-folio_1.0-1_all.deb
+ dpkg-genchanges: info: binary-only upload (no source code included)
+ exit 0
+$ md5sum /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.deb
+32c645667becafdede8a1dcdc6a9c642  /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.deb
+  exit 0
+$ sha1sum /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.deb
+2b4d0de25031ce10476e71072f470b23ffb1443f  /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.deb
+  exit 0
+$ sha256sum /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.deb
+7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d  /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.deb
+  exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/triptych.py /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.changes
+PASS  envelope=unsigned
+
+paper-folio_1.0-1_all.deb
+  L22 Files  836 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L18 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L20 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  836 B
+    md5 32c645667becafdede8a1dcdc6a9c642
+    sha1 2b4d0de25031ce10476e71072f470b23ffb1443f
+    sha256 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  exit 0
+$ perl -MDpkg::Control -MDpkg::Checksums -e my $c=Dpkg::Control->new(); $c->load($ARGV[0]); my $s=Dpkg::Checksums->new(); $s->add_from_string('sha256',$c->{'Checksums-Sha256'}); print qq{accepted\n}; /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/examples/clean/paper-folio_1.0-1_all.changes
+accepted
+  exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/triptych.py /tmp/tmpw87qm5zu/paper-folio_1.0-1_all.changes
+FAIL  envelope=unsigned
+
+paper-folio_1.0-1_all.deb
+  L22 Files  836 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L18 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L20 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  ! artifact missing or disappeared
+  exit 1
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/triptych.py /tmp/tmpw87qm5zu/paper-folio_1.0-1_all.changes
+FAIL  envelope=unsigned
+
+paper-folio_1.0-1_all.deb
+  L22 Files  835 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L18 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L20 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  836 B
+    md5 32c645667becafdede8a1dcdc6a9c642
+    sha1 2b4d0de25031ce10476e71072f470b23ffb1443f
+    sha256 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  ! conflicting declared sizes
+  ! Files line 22: size mismatch
+  exit 1
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/triptych.py /tmp/tmpw87qm5zu/paper-folio_1.0-1_all.changes
+ triptych: line 24: expected a single stanza
+ exit 2
+single-character artifact
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/triptych.py /tmp/tmpw87qm5zu/paper-folio_1.0-1_all.changes
+PASS  envelope=unsigned
+
+a
+  L22 Files  836 B  32c645667becafdede8a1dcdc6a9c642 byhand -
+  L18 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L20 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  836 B
+    md5 32c645667becafdede8a1dcdc6a9c642
+    sha1 2b4d0de25031ce10476e71072f470b23ffb1443f
+    sha256 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  exit 0
+$ perl -MDpkg::Control -MDpkg::Checksums -e my $c=Dpkg::Control->new(); $c->load($ARGV[0]); my $s=Dpkg::Checksums->new(); $s->add_from_string('sha256',$c->{'Checksums-Sha256'}); print qq{accepted\n}; /tmp/tmpw87qm5zu/paper-folio_1.0-1_all.changes
+ -e: error: invalid line in sha256 checksums string: 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d 836 a
+ exit 25
+only malformed row cites a second existing file
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/upload-triptych--4870ed28--p07/triptych.py /tmp/tmpw87qm5zu/paper-folio_1.0-1_all.changes
+FAIL  envelope=unsigned
+! line 20: invalid sha256 digest for ticket.txt
+
+paper-folio_1.0-1_all.deb
+  L23 Files  836 B  32c645667becafdede8a1dcdc6a9c642 misc optional
+  L18 Checksums-Sha1  836 B  2b4d0de25031ce10476e71072f470b23ffb1443f
+  L21 Checksums-Sha256  836 B  7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  disk  836 B
+    md5 32c645667becafdede8a1dcdc6a9c642
+    sha1 2b4d0de25031ce10476e71072f470b23ffb1443f
+    sha256 7998727518125a3c8d877a2e4fd119cf825d73c1b0f559867b5b0374e33b938d
+  exit 1

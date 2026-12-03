@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P08",
+  "batch_id": "20261202-386df166",
+  "slot": "P08",
+  "title": "Duration Yearbook · 水文年流量历时簿",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "使用站点逐日径流记录的水文学者",
+  "main_user_action": "按日期复核完整水文年，选择超越概率，比较整段与典型年历时曲线",
+  "core_mechanism": "按10月至次年9月隔离完整水文年，以历时排序分别计算合并日流量与逐年同概率流量中位数，报告闰日、零流量与缺年原因",
+  "inputs_outputs": "站点逐日流量及日期→覆盖审计、概率曲线与两种聚合差异",
+  "project_path": "projects/duration-yearbook--386df166--p08",
+  "distinct_from_related_projects": [
+    "前一题从一次横断面算总流量，新题从多年已测逐日流量的排序估计持续时长；历史缺测工具不比较这两种历时曲线。"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "12aad9fa",
+  "run": "python yearbook.py examples/usgs-01491000.csv --percent 0,10,50,90,100 --threshold 0,50,100",
+  "demo": "examples/yearbook.json",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p07"
+  ],
+  "research": false,
+  "demand_evidence": "REFERENCES.md",
+  "references": "REFERENCES.md",
+  "verified_scope": "USGS 单站四个完整水文年、缺年诊断及逐日阈值计数。",
+  "source_baseline": "12aad9fa"
+}

@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P07",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "双人语料合稿台",
+  "category": "C",
+  "core_mechanism": "按注释引用、时槽和父子约束做三方合并，处理删除对修改、ID 碰撞并验证外键",
+  "purpose": "田野语言记录员合并同一祖本的 ELAN 双人标注",
+  "main_user_action": "输入三份 EAF，解决每字段冲突，重开合稿",
+  "inputs_outputs": "祖本及两分支→裁决文件、合并 EAF 与来源",
+  "nearest_difference": "tier-splice 改时间轴，tier-relay 追祖先；本题合并并发编辑和解决冲突",
+  "owner": "/root/p07",
+  "status": "已完成",
+  "version": "V3",
+  "entry": "accord.py",
+  "demo": "evidence/v3-publication/merged.eaf",
+  "evidence": "ITERATIONS.md",
+  "verify": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -v",
+  "run": "python accord.py trace evidence/v3-publication/case.json slot/ts4_B",
+  "revision_owner": "/root/exp12",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P07/",
+  "technical_form": "Python ELAN EAF 三方合并与审计",
+  "keywords": [
+    "EAF",
+    "ELAN",
+    "三方合并",
+    "注释"
+  ],
+  "directory": "tier-accord--7ab368--p07",
+  "reviewed_commit": "ff071a504c7b6ffa58c3826bc5a71b5d14a71208",
+  "reviewed_project_tree": "64369aa5e0ccdfb2f9d2cae5445a2195db5a50e2",
+  "verified_result": "实际导出 4 层、8 条注释、6 个时槽的 EAF，用 MPI XSD 与 pympi 重开，独立追溯 14 个实体。",
+  "verified_evidence": "evidence/v3-publication"
+}

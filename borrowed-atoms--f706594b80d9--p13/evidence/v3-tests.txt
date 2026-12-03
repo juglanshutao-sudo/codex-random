@@ -1,0 +1,28 @@
+test_empty_and_comments (test_atoms.Command.test_empty_and_comments) ... ok
+test_replay_solved_and_failed (test_atoms.Command.test_replay_solved_and_failed) ... ok
+test_witness_rejection_and_parse_error (test_atoms.Command.test_witness_rejection_and_parse_error) ... ok
+test_all_cases_symbolically_checked (test_atoms.Rules.test_all_cases_symbolically_checked) ... ok
+test_all_permutations_roundtrip (test_atoms.Rules.test_all_permutations_roundtrip) ... ok
+test_application_is_idempotent (test_atoms.Rules.test_application_is_idempotent) ... ok
+test_capture_convention (test_atoms.Rules.test_capture_convention) ... ok
+test_indirect_occurs (test_atoms.Rules.test_indirect_occurs) ... ok
+test_input_invalid (test_atoms.Rules.test_input_invalid) ... ok
+test_open_semantic_checker_distinguishes_contexts (test_atoms.Rules.test_open_semantic_checker_distinguishes_contexts) ... ok
+test_shadowing (test_atoms.Rules.test_shadowing) ... ok
+test_source_freshness_wakes (test_atoms.Rules.test_source_freshness_wakes) ... ok
+test_three_cycle_direction (test_atoms.Rules.test_three_cycle_direction) ... ok
+test_duplicate_at_top_and_in_object_inside_array (test_certificate.CertificateReader.test_duplicate_at_top_and_in_object_inside_array) ... ok
+test_giant_number_is_an_input_error (test_certificate.CertificateReader.test_giant_number_is_an_input_error) ... ok
+test_reordered_distinct_keys_and_ordinary_mismatch (test_certificate.CertificateReader.test_reordered_distinct_keys_and_ordinary_mismatch) ... ok
+test_alternative_ground_witness (test_cores.CoreEvidence.test_alternative_ground_witness) ... ok
+test_cli_roundtrip_and_legacy_bytes (test_cores.CoreEvidence.test_cli_roundtrip_and_legacy_bytes) ... ok
+test_exact_source_lines_with_comments_and_whitespace (test_cores.CoreEvidence.test_exact_source_lines_with_comments_and_whitespace) ... ok
+test_exhaustive_subset_comparison (test_cores.CoreEvidence.test_exhaustive_subset_comparison) ... ok
+test_ground_singleton_and_variable_disappears (test_cores.CoreEvidence.test_ground_singleton_and_variable_disappears) ... ok
+test_refutation_witness_members_source_and_types_are_checked (test_cores.CoreEvidence.test_refutation_witness_members_source_and_types_are_checked) ... ok
+test_satisfiable_witness_checked (test_cores.CoreEvidence.test_satisfiable_witness_checked) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.908s
+
+OK

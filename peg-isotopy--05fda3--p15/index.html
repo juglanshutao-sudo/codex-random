@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>绳图修复师 · 局部移形谜题</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 25 17 6q2-3 4 0l10 17q3 5-3 5H9q-6 0-3-5l7-12m1 14 7-12"/></svg><span>结绳图档</span></div><button id="helpBtn" class="flat">玩法说明 <span aria-hidden="true">?</span></button></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>绳图修复师</h1><p>拨动局部绳段，让金绳吻合白色摹线。</p></div><nav id="tabs" aria-label="修复图样"></nav></section>
+<div class="desk">
+<section class="station">
+<div class="boardLabel"><h2><span class="microicon" aria-hidden="true">⌗</span> 修复钉板</h2><span id="edgeCount"></span></div>
+<div class="frame"><svg id="board" viewBox="0 0 600 408" tabindex="0" role="group" aria-label="修复钉板，方向键选择合法拨位，回车拨动"></svg></div>
+<div id="player" hidden><div class="playtitle" id="replayLabel"></div><div class="playbuttons"><button id="back" aria-label="上一帧">◀</button><button id="forward" aria-label="下一帧">▶</button><button id="endReplay">返回修复</button></div></div>
+<div class="workfoot"><div class="status"><i></i><span id="feedback" role="status" aria-live="polite"></span></div><div class="controls"><button id="undo" class="light">↶ 撤一步</button><button id="hint" class="accent">指一步 <span aria-hidden="true">↗</span></button></div></div>
+<div id="details" class="details" hidden><svg id="closeup" viewBox="0 0 100 78" aria-label="三角片局部放大" role="img"></svg><div><strong id="detailTitle"></strong><p id="detailText"></p></div><button id="applyMove" class="accent">拨动此片</button></div>
+<div class="legend"><span><i class="thread"></i>当前绳段</span><span><i class="trace"></i>目标摹线</span><span><i class="ring"></i>可拨位</span><span><i class="pin"></i>障碍钉</span></div>
+</section>
+<aside><section class="specimen"><div class="sidehead"><span>原图摹本</span><small id="plateNo"></small></div><div class="print"><svg id="reference" viewBox="0 0 260 132" role="img"></svg></div><div class="desc"><h2 id="levelName"></h2><p id="levelText"></p></div><div class="specmeta"><div><small>参考步数</small><strong id="par"></strong></div><div><small>当前步数</small><strong id="steps"></strong></div><div><small>固定穿越</small><strong id="cross"></strong></div></div></section>
+<section class="record"><h2>动作记录</h2><div id="ledger" class="ledger"></div><div class="recordbuttons"><button id="replay" class="light">▷ 我的回放</button><button id="download" class="flat">导出证书 ↓</button></div></section>
+</aside></div>
+<div class="lower"><button id="ghost" class="flat" aria-pressed="true">✓ 显示摹线</button><button id="preview" class="flat" aria-pressed="false">预览拨位</button><button id="inspect" class="flat">查找阻碍</button><button id="demo" class="flat">查看标准回放</button><button id="reset" class="flat">重新开局</button></div>
+</main>
+<dialog id="help"><h2>怎样拨绳</h2><ol><li>金绳是当前图形，虚线是目标。点击绳旁空心圈，把该三角形上的一边拨成两边，或把两边收成一边。</li><li>铜钉固定绳上的位置。片内有障碍钉、第三角已被占用、或拨动会改变上下股时，这一步会被拒绝。</li><li>“预览拨位”可试选任意三角，看到金色旧段和蓝色新段后按“拨动此片”。“查找阻碍”可轮看本局当前可见的不同阻碍。用“指一步”查看可行下一步，用“撤一步”收回操作；“我的回放”可逐帧检查并导出动作证书。</li></ol><p>键盘聚焦钉板后，用方向键选拨位，按回车或空格拨动。</p><button id="closeHelp" class="accent">回到钉板</button></dialog>
+<script src="engine.js"></script><script src="levels.js"></script><script src="app.js"></script>
+</body></html>

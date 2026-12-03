@@ -1,0 +1,258 @@
+{
+  "status": "ok",
+  "station": "USGS-01491000",
+  "unit": "ft^3/s",
+  "method": "Weibull descending rank/(N+1), linear flow interpolation, endpoint clamp",
+  "accepted_qualifiers_all_valid_rows": {},
+  "eligible_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "flow_domain": "nonnegative",
+  "pooled_days": 1461,
+  "ledger": [
+    {
+      "water_year": 2020,
+      "expected_days": 366,
+      "valid_days": 2,
+      "negative_days": 0,
+      "zero_days": 0,
+      "leap_day": "absent",
+      "eligible": false,
+      "gaps": [
+        {
+          "from": "2019-10-01",
+          "through": "2020-09-28",
+          "days": 364,
+          "reason": "absent"
+        }
+      ]
+    },
+    {
+      "water_year": 2021,
+      "expected_days": 365,
+      "valid_days": 365,
+      "negative_days": 0,
+      "zero_days": 0,
+      "leap_day": null,
+      "eligible": true,
+      "gaps": []
+    },
+    {
+      "water_year": 2022,
+      "expected_days": 365,
+      "valid_days": 365,
+      "negative_days": 0,
+      "zero_days": 0,
+      "leap_day": null,
+      "eligible": true,
+      "gaps": []
+    },
+    {
+      "water_year": 2023,
+      "expected_days": 365,
+      "valid_days": 365,
+      "negative_days": 0,
+      "zero_days": 0,
+      "leap_day": null,
+      "eligible": true,
+      "gaps": []
+    },
+    {
+      "water_year": 2024,
+      "expected_days": 366,
+      "valid_days": 366,
+      "negative_days": 0,
+      "zero_days": 0,
+      "leap_day": "valid",
+      "eligible": true,
+      "gaps": []
+    },
+    {
+      "water_year": 2025,
+      "expected_days": 365,
+      "valid_days": 2,
+      "negative_days": 0,
+      "zero_days": 0,
+      "leap_day": null,
+      "eligible": false,
+      "gaps": [
+        {
+          "from": "2024-10-03",
+          "through": "2025-09-30",
+          "days": 363,
+          "reason": "absent"
+        }
+      ]
+    }
+  ],
+  "curves": [
+    {
+      "exceedance_percent": "0",
+      "period": "2470",
+      "typical": "2110",
+      "annual": {
+        "2021": "2240",
+        "2022": "1700",
+        "2023": "1980",
+        "2024": "2470"
+      }
+    },
+    {
+      "exceedance_percent": "10",
+      "period": "376.4",
+      "typical": "332.2",
+      "annual": {
+        "2021": "578.4",
+        "2022": "196.8",
+        "2023": "195.0",
+        "2024": "467.6"
+      }
+    },
+    {
+      "exceedance_percent": "50",
+      "period": "90.6",
+      "typical": "74.70",
+      "annual": {
+        "2021": "179",
+        "2022": "58.6",
+        "2023": "77.2",
+        "2024": "72.20"
+      }
+    },
+    {
+      "exceedance_percent": "90",
+      "period": "22.20",
+      "typical": "24.03",
+      "annual": {
+        "2021": "42.92",
+        "2022": "19.34",
+        "2023": "28.72",
+        "2024": "13.40"
+      }
+    },
+    {
+      "exceedance_percent": "100",
+      "period": "4.53",
+      "typical": "8.335",
+      "annual": {
+        "2021": "9.10",
+        "2022": "7.57",
+        "2023": "9.15",
+        "2024": "4.53"
+      }
+    }
+  ],
+  "threshold_exceedance": [
+    {
+      "threshold": "0",
+      "period": {
+        "at_least_days": 1461,
+        "equal_days": 0,
+        "valid_days": 1461,
+        "percent": "100.000000"
+      },
+      "typical_percent": "100.000000",
+      "annual": {
+        "2021": {
+          "at_least_days": 365,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "100.000000"
+        },
+        "2022": {
+          "at_least_days": 365,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "100.000000"
+        },
+        "2023": {
+          "at_least_days": 365,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "100.000000"
+        },
+        "2024": {
+          "at_least_days": 366,
+          "equal_days": 0,
+          "valid_days": 366,
+          "percent": "100.000000"
+        }
+      }
+    },
+    {
+      "threshold": "50",
+      "period": {
+        "at_least_days": 995,
+        "equal_days": 1,
+        "valid_days": 1461,
+        "percent": "68.104038"
+      },
+      "typical_percent": "64.383562",
+      "annual": {
+        "2021": {
+          "at_least_days": 318,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "87.123288"
+        },
+        "2022": {
+          "at_least_days": 223,
+          "equal_days": 1,
+          "valid_days": 365,
+          "percent": "61.095890"
+        },
+        "2023": {
+          "at_least_days": 247,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "67.671233"
+        },
+        "2024": {
+          "at_least_days": 207,
+          "equal_days": 0,
+          "valid_days": 366,
+          "percent": "56.557377"
+        }
+      }
+    },
+    {
+      "threshold": "100",
+      "period": {
+        "at_least_days": 689,
+        "equal_days": 2,
+        "valid_days": 1461,
+        "percent": "47.159480"
+      },
+      "typical_percent": "40.080470",
+      "annual": {
+        "2021": {
+          "at_least_days": 261,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "71.506849"
+        },
+        "2022": {
+          "at_least_days": 135,
+          "equal_days": 2,
+          "valid_days": 365,
+          "percent": "36.986301"
+        },
+        "2023": {
+          "at_least_days": 142,
+          "equal_days": 0,
+          "valid_days": 365,
+          "percent": "38.904110"
+        },
+        "2024": {
+          "at_least_days": 151,
+          "equal_days": 0,
+          "valid_days": 366,
+          "percent": "41.256831"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>实验项目目录 · Codex Random</title>
+<style>
+:root{--paper:#f7f5ed;--ink:#242920;--muted:#565e52;--line:#c9ccbf;--accent:#933d28;--serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;--sans:"Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);text-rendering:optimizeLegibility}
+a{color:inherit;text-underline-offset:.27em}a:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #a44830;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{max-width:1480px;margin:auto;padding-inline:clamp(20px,5vw,76px)}
+.mast{height:67px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.wordmark{display:inline-flex;align-items:center;gap:11px;font:600 23px/1 Georgia,serif;text-decoration:none;letter-spacing:-.055em}
+.mark{display:inline-flex;gap:3px;height:22px;align-items:center}.mark i{display:block;background:var(--accent);width:4px;height:17px}.mark i:nth-child(2){height:22px}.mark i:last-child{height:13px;align-self:end}
+.source{font-size:13px}.hero{display:flex;align-items:end;justify-content:space-between;gap:22px;padding:clamp(30px,4.2vw,65px) 0 clamp(26px,3vw,44px)}
+h1,h2,h3,p{margin:0}h1{font:700 clamp(40px,5.1vw,78px)/1.2 var(--serif);letter-spacing:-.065em}
+#overview{margin-top:12px;color:var(--muted);font-size:15px}
+.stamp{text-align:right;color:var(--muted);font-size:13px;line-height:1.8}.stamp time{font:500 clamp(19px,2vw,28px)/1.6 var(--mono);letter-spacing:-.06em;color:var(--ink)}.stamp code{font:12px var(--mono)}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:5px;border-block:1px solid var(--line);padding:9px 0}
+.filters button{background:transparent;color:var(--muted);border:none;border-radius:2px;font:500 14px/1.3 var(--sans);cursor:pointer;padding:9px 14px;min-height:39px;white-space:nowrap}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.filters button:hover:not([aria-pressed="true"]){background:#e7e7dc;color:var(--ink)}
+.filters small{font:11px var(--mono);margin-left:6px}.section{margin-top:32px}
+.section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+h2{font:700 25px/1.4 var(--serif);letter-spacing:-.04em}.amount{font:13px var(--mono);color:var(--accent)}.section-hint{margin-left:auto;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.7vw,24px)}
+.card{min-width:0}
+.open-project{display:block;text-decoration:none}.visual{margin:0;aspect-ratio:3/2;overflow:hidden;border:1px solid #22291e28;background:#e9e7db}
+.visual img{height:100%;width:100%;display:block;object-fit:cover}
+.card .meta{margin-top:12px}.meta{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}
+.slot{font:12px/1 var(--mono);color:var(--accent);letter-spacing:.03em}.title-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+h3{font:700 23px/1.52 var(--serif);letter-spacing:-.04em}.arrow{font:22px/1 var(--sans);color:var(--accent)}
+.card-copy,.description{color:var(--muted);font-size:14px;line-height:1.65;overflow-wrap:anywhere}.card-copy{margin-top:5px}
+.card details{margin-top:11px}.assets{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 17px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line)}
+.row .slot{grid-column:1}.row-content{grid-column:2}.row-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 11px}
+.row h3{font-size:20px}.kind{color:var(--muted);font-size:12px}.actions{grid-column:3;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 18px}
+.actions a,summary,.details-body a{font-size:13px}.actions a{font-weight:600}
+details{min-width:0}.row details{grid-column:2 / -1}summary{cursor:pointer;color:var(--muted);width:fit-content;padding:3px 0}
+.details-body{margin:6px 0 0;padding:9px 13px;background:#efefe4;border-left:2px solid #b5b8aa;overflow-wrap:anywhere}
+.details-body p{font-size:13px;margin:.3em 0}.details-body .links{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 13px}
+.cmd{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 var(--mono);margin:4px 0 9px}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:42px;padding:17px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer a{margin-right:12px}#message{padding:22px 0}.skip{position:absolute;left:6px;top:-120px;padding:8px 12px;background:var(--ink);color:white;z-index:1}.skip:focus{top:3px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.section{margin-top:26px}}
+@media(max-width:640px){.mast{height:53px}.wordmark{font-size:20px}.hero{align-items:start;flex-direction:column;gap:10px;padding:26px 0 20px}.stamp{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;font-size:11px}.stamp time{font-size:14px;letter-spacing:0}.stamp code{font-size:11px}#overview{margin-top:8px;font-size:14px}.filters{gap:1px}.filters button{font-size:13px;padding:8px 9px;min-height:42px}.filters small{margin-left:4px}.section-head{margin-bottom:12px}h2{font-size:22px}.cards{gap:20px 12px}.card h3{font-size:19px}.arrow{font-size:18px}.meta{gap:5px;font-size:11px}.slot{font-size:11px}.card-copy,.description{font-size:13px}.row{grid-template-columns:30px 1fr;gap:4px 8px;padding:14px 0}.actions,.row details{grid-column:2}.actions a,summary{padding:7px 0}.row h3{font-size:18px}.card details{margin-top:4px}.source{font-size:12px}.card .meta{margin-top:8px}}
+@media(max-width:360px){.wrap{padding-inline:14px}.card h3{font-size:17px}.arrow{font-size:15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#directory">跳至项目目录</a>
+<div class="wrap">
+<header class="mast">
+<a class="wordmark" href="https://github.com/juglanshutao-sudo/codex-random" lang="en"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Codex Random</a>
+<a class="source" href="README.md">批次说明</a>
+</header>
+<main id="directory">
+<div class="hero">
+<div><h1>实验项目目录</h1><p id="overview" aria-live="polite">正在读取批次清单…</p></div>
+<div class="stamp"><time datetime="2026-12-02">2026.12.02</time><div>批次 <code>f76466f912</code></div></div>
+</div>
+<nav class="filters" id="filters" aria-label="按项目类别筛选" hidden></nav>
+<p id="message" role="status" hidden></p>
+<noscript><p>请启用 JavaScript，或查看<a href="README.md">批次说明与项目清单</a>。</p></noscript>
+<section class="section" id="interactive" aria-labelledby="interactive-title" hidden>
+<div class="section-head"><h2 id="interactive-title">浏览器作品</h2><span class="amount" id="card-count"></span><span class="section-hint">点选封面打开作品</span></div>
+<div class="cards" id="cards"></div></section>
+<section class="section" id="archive" aria-labelledby="archive-title" hidden>
+<div class="section-head"><h2 id="archive-title">实验与工具</h2><span class="amount" id="row-count"></span></div>
+<div class="assets" id="rows"></div></section>
+</main>
+<footer><div><a href="selection.json">登记清单</a><a id="release-link" href="release.json" hidden>发布清单</a></div><a href="#directory">返回目录顶部 ↑</a></footer>
+</div>
+<script type="module">
+const repo = 'https://github.com/juglanshutao-sudo/codex-random';
+const names = { B:'游戏', C:'实用工具', D:'创作工具', F:'研究实验', G:'算法与验证' };
+const imageInfo = {
+  P09:['p09','回环棋盘上用箭头标出的绕弧吃子路线'],
+  P10:['p10','试听区的绿色声纹与五个声音位置'],
+  P11:['p11','电影分镜中的人物与窗格背景'],
+  P12:['p12','沿手绘弯道逐块铺设的彩色马赛克']
+};
+const $ = id => document.getElementById(id);
+function node(tag, className, value) {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (value != null) item.textContent = value;
+  return item;
+}
+function link(label, href, cls) {
+  const el=node('a',cls,label);
+  el.href=href;
+  return el;
+}
+const encoded = path => path.split('/').map(encodeURIComponent).join('/');
+const projectUrl = (p,file) => '../../../' + encoded(p.path) + '/' + encoded(file);
+const stageLabel = p => p.stage || '已登记';
+let projects=[], published=false;
+function details(p) {
+  const box=node('details');
+  box.append(node('summary',null,published?'运行与审查':'项目资料'));
+  const body=node('div','details-body');
+  if (p.run) {
+    body.append(node('p',null,'在项目目录运行'), node('code','cmd',p.run));
+  }
+  if (p.limits) body.append(node('p',null,'适用范围　' + p.limits));
+  const links=node('p','links');
+  const revision = p.reviewed_revision || 'lab/20261202-f76466f912';
+  links.append(link('项目说明',projectUrl(p,'README.md')),link('GitHub 源码 ↗',repo+'/tree/'+revision+'/'+encoded(p.path)));
+  body.append(links);
+  if (p.reviews?.length) {
+    const reports=node('p','links');
+    reports.append(node('span',null,'审查记录'));
+    const roles={literature:'资料审查',methods:'方法审查',external:'独立复核',reproduction:'复现实验',field:'应用复核',studio:'专项审查',forecast:'预测复核'};
+    for (const review of p.reviews) {
+      const role=review.report.split('/').at(-2);
+      const report=link(roles[role] || review.reviewer,encoded(review.report));
+      report.title=review.reviewer;
+      reports.append(report);
+    }
+    body.append(reports);
+  }
+  box.append(body);
+  return box;
+}
+function card(p) {
+  const article=node('article','card');
+  const start=link('',projectUrl(p,'index.html'),'open-project');
+  start.setAttribute('aria-label','进入作品：'+p.title);
+  const media=node('figure','visual'), img=node('img');
+  const [file,alt]=imageInfo[p.slot];
+  img.src='gallery-evidence/'+file+'.webp'; img.alt=alt; img.width=600; img.height=400;
+  media.append(img);
+  const meta=node('div','meta');
+  meta.append(node('span','slot',p.slot),node('span',null,(names[p.category] || p.category)+' · '+stageLabel(p)));
+  const title=node('div','title-line'), arrow=node('span','arrow','→'); arrow.setAttribute('aria-hidden','true');
+  title.append(node('h3',null,p.title),arrow);
+  start.append(media,meta,title);
+  article.append(start,node('p','card-copy',p.summary || p.action),details(p));
+  return article;
+}
+function row(p) {
+  const article=node('article','row');
+  const copy=node('div','row-content'), title=node('div','row-title');
+  title.append(node('h3',null,p.title),node('span','kind',(names[p.category] || p.category)+' · '+stageLabel(p)));
+  copy.append(title,node('p','description',p.summary || p.action));
+  const actions=node('div','actions');
+  if (p.demo) actions.append(link('原始演示文件 ↗',projectUrl(p,p.demo)));
+  article.append(node('span','slot',p.slot),copy,actions,details(p));
+  return article;
+}
+function render(filter) {
+  for (const button of $('filters').children) button.setAttribute('aria-pressed',String(button.value===filter));
+  const selected=projects.filter(p=>filter==='*' || p.category===filter);
+  const ui=selected.filter(p=>Object.hasOwn(imageInfo,p.slot)), cli=selected.filter(p=>!Object.hasOwn(imageInfo,p.slot));
+  $('cards').replaceChildren(...ui.map(card)); $('rows').replaceChildren(...cli.map(row));
+  $('interactive').hidden=!ui.length; $('archive').hidden=!cli.length;
+  $('card-count').textContent=String(ui.length).padStart(2,'0'); $('row-count').textContent=String(cli.length).padStart(2,'0');
+  $('overview').textContent=filter==='*'
+    ? (published?'':'已登记 · ')+projects.length+' 个项目，'+ui.length+' 个可直接在浏览器体验。'
+    : (names[filter]||filter)+' · '+selected.length+' 个项目';
+}
+function filters() {
+  const categories=[...new Set(projects.map(p=>p.category))].sort();
+  for (const key of ['*',...categories]) {
+    const count=key==='*'?projects.length:projects.filter(p=>p.category===key).length;
+    const b=node('button',null,key==='*'?'全部':(names[key]||key)); b.type='button'; b.value=key;
+    b.append(node('small',null,count)); b.addEventListener('click',()=>render(key)); $('filters').append(b);
+  }
+  $('filters').hidden=false;
+}
+async function load() {
+  if (location.protocol==='file:') throw Error('请在仓库根目录运行 python3 -m http.server 8000，再从 localhost:8000 打开本批次目录。');
+  const release=await fetch('release.json',{cache:'no-cache'});
+  if (release.ok) {
+    const data=await release.json(); projects=data.projects; published=true;
+  } else if (release.status===404) {
+    const registration=await fetch('selection.json',{cache:'no-cache'});
+    if (!registration.ok) throw Error('登记清单读取失败，请检查 selection.json。');
+    projects=await registration.json();
+  } else throw Error('发布清单读取失败，请刷新重试。');
+  if (!Array.isArray(projects) || !projects.length) throw Error('批次清单缺少项目。');
+  $('release-link').hidden=!published;
+  filters(); render('*');
+}
+load().catch(error=>{
+  $('overview').textContent='未能读取项目目录。'; $('message').textContent=error.message;
+  $('message').hidden=false;
+});
+</script>
+</body>
+</html>

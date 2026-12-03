@@ -1,0 +1,89 @@
+{
+  "rise_span": 0.025,
+  "fold_x": 0.42289000986276704,
+  "fold_p": 0.38394019565809123,
+  "paths": [
+    {
+      "ds": 0.025,
+      "status": "converged",
+      "end_x": 2.2051402659842907,
+      "brackets": [
+        [
+          24,
+          25
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "max_residual": 5.3665301369409946e-12,
+      "max_plane": 9.515229316275908e-17
+    },
+    {
+      "ds": 0.07,
+      "status": "converged",
+      "end_x": 2.2126069764815135,
+      "brackets": [
+        [
+          8,
+          9
+        ],
+        [
+          28,
+          29
+        ]
+      ],
+      "max_residual": 9.674205880827458e-12,
+      "max_plane": 9.6710833785707e-17
+    },
+    {
+      "ds": 0.14,
+      "status": "converged",
+      "end_x": 2.218836116510045,
+      "brackets": [
+        [
+          4,
+          5
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "max_residual": 1.0461354005286694e-12,
+      "max_plane": 9.367506770274758e-17
+    }
+  ],
+  "loading": [
+    {
+      "increment": 0.05,
+      "attempts": 21,
+      "terminal_factor": 1.05,
+      "status": "zero_tangent",
+      "jumps": []
+    },
+    {
+      "increment": 0.12,
+      "attempts": 9,
+      "terminal_factor": 1.08,
+      "status": "converged",
+      "jumps": [
+        9
+      ]
+    },
+    {
+      "increment": 0.27,
+      "attempts": 4,
+      "terminal_factor": 1.08,
+      "status": "iteration_limit",
+      "jumps": []
+    }
+  ],
+  "roots_per_level": [
+    3,
+    2,
+    1
+  ],
+  "energy_factor": 0.75
+}

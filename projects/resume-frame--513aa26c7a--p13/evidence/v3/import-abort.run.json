@@ -1,0 +1,158 @@
+{
+  "format": "resume-frame/1",
+  "program": {
+    "handle": {
+      "body": {
+        "handle": {
+          "body": {
+            "add": [
+              {
+                "int": 10
+              },
+              {
+                "add": [
+                  {
+                    "perform": [
+                      "malformed-field",
+                      {
+                        "int": 17
+                      }
+                    ]
+                  },
+                  {
+                    "perform": [
+                      "range-error",
+                      {
+                        "int": 81
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "return": [
+            "total",
+            {
+              "add": [
+                {
+                  "var": "total"
+                },
+                {
+                  "int": 1
+                }
+              ]
+            }
+          ],
+          "ops": {
+            "malformed-field": [
+              "column",
+              "repair",
+              {
+                "resume": [
+                  "repair",
+                  {
+                    "int": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "return": [
+        "v",
+        {
+          "var": "v"
+        }
+      ],
+      "ops": {
+        "range-error": [
+          "column",
+          "policy",
+          {
+            "int": 422
+          }
+        ]
+      }
+    }
+  },
+  "limit": 100000,
+  "result": {
+    "value": 422,
+    "trace": [
+      {
+        "event": "perform",
+        "op": "malformed-field",
+        "path": "/handle/body/handle/body/add/1/add/0",
+        "arg": 17,
+        "handler": 2,
+        "handle": 1,
+        "captured": [
+          {
+            "id": 2,
+            "kind": "handler",
+            "path": "/handle/body"
+          },
+          {
+            "id": 4,
+            "kind": "add-right",
+            "path": "/handle/body/handle/body"
+          },
+          {
+            "id": 5,
+            "kind": "add-left",
+            "path": "/handle/body/handle/body/add/1"
+          }
+        ]
+      },
+      {
+        "event": "resume",
+        "path": "/handle/body/handle/ops/malformed-field/2",
+        "value": 0,
+        "handle": 1,
+        "restored": [
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "event": "perform",
+        "op": "range-error",
+        "path": "/handle/body/handle/body/add/1/add/1",
+        "arg": 81,
+        "handler": 1,
+        "handle": 2,
+        "captured": [
+          {
+            "id": 1,
+            "kind": "handler",
+            "path": ""
+          },
+          {
+            "id": 8,
+            "kind": "resume-result",
+            "path": "/handle/body/handle/ops/malformed-field/2"
+          },
+          {
+            "id": 2,
+            "kind": "handler",
+            "path": "/handle/body"
+          },
+          {
+            "id": 4,
+            "kind": "add-right",
+            "path": "/handle/body/handle/body"
+          },
+          {
+            "id": 9,
+            "kind": "add-right",
+            "path": "/handle/body/handle/body/add/1"
+          }
+        ]
+      }
+    ],
+    "steps": 18
+  }
+}

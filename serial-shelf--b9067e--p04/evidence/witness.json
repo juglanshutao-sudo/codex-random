@@ -1,0 +1,66 @@
+{
+  "observed": [
+    3,
+    14,
+    15
+  ],
+  "k": 3,
+  "maximum": 15,
+  "corrected": "19",
+  "worlds": [
+    {
+      "name": "sample_only",
+      "printed_labels": [
+        3,
+        14,
+        15
+      ],
+      "printed_count": 3,
+      "eligible_labels": [
+        3,
+        14,
+        15
+      ],
+      "eligible_count": 3,
+      "eligible_endpoint": 15,
+      "sample_probability": "1"
+    },
+    {
+      "name": "extra_eligible",
+      "printed_labels": [
+        1,
+        3,
+        14,
+        15
+      ],
+      "printed_count": 4,
+      "eligible_labels": [
+        1,
+        3,
+        14,
+        15
+      ],
+      "eligible_count": 4,
+      "eligible_endpoint": 15,
+      "sample_probability": "1/4"
+    },
+    {
+      "name": "extra_lost",
+      "printed_labels": [
+        1,
+        3,
+        14,
+        15
+      ],
+      "printed_count": 4,
+      "eligible_labels": [
+        3,
+        14,
+        15
+      ],
+      "eligible_count": 3,
+      "eligible_endpoint": 15,
+      "sample_probability": "1"
+    }
+  ]
+}

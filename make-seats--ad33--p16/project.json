@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-ad336fbe1d-P16",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P16",
+  "title": "构建作业席",
+  "category": "G",
+  "core_mechanism": "接入 GNU Make jobserver 的隐式席位及共享令牌，按任务结束归还实际令牌",
+  "owner": "/root/p16",
+  "path": "make-seats--ad33--p16",
+  "version": "V4",
+  "status": "独立复验通过",
+  "run": "make --no-print-directory --jobserver-style=pipe -j3 -f examples/pipe.mk",
+  "demo": "evidence/v4/trees.jsonl",
+  "source_revision": "e8e5595e40d65d9eca2842bcbdb72a7d1a076204",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P16.md",
+  "reviewers": [
+    "systems_review"
+  ],
+  "evidence": "evidence/v4/trees.jsonl",
+  "open_validation": [],
+  "summary": "在 GNU Make 的 FIFO 和匿名管道中原样归还令牌。六层合作执行器遭中断时，两种传输均收回六个不同字节并回收七个叶进程。"
+}

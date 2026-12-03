@@ -1,0 +1,6 @@
+{"title":"Pintos multiple2 的锁顺序及优先级差","jobs":[
+ {"id":"main","arrival":0,"priority":31,"script":[["lock","A"],["lock","B"],["cpu",4],["unlock","A"],["cpu",1],["unlock","B"]]},
+ {"id":"a","arrival":1,"priority":34,"script":[["lock","A"],["cpu",1],["unlock","A"]]},
+ {"id":"c","arrival":2,"priority":32,"script":[["cpu",1]]},
+ {"id":"b","arrival":3,"priority":36,"script":[["lock","B"],["cpu",1],["unlock","B"]]}
+]}

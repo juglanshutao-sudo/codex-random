@@ -1,0 +1,73 @@
+{
+  "format": "strata-tableau/1",
+  "sha256": "2ae0f8c140bb553c80fba28bc42bc117a8f2080728dc6fab3d3ea82e0c3a47b8",
+  "source_tsv": "input\tcandidate\twinner\tNoCoda\tParse\tFill\n/pat/\t[pa]\t1\t0\t1\t0\n/pat/\t[pat]\t0\t1\t0\t0\n/pat/\t[pa.tə]\t0\t0\t0\t1\n\n/pa/\t[pa]\t1\t0\t0\t0\n/pa/\t[p]\t0\t1\t1\t0\n/pa/\t[pa.ə]\t0\t0\t0\t1\n",
+  "analysis": {
+    "status":"conflict", "status": "ranked",
+    "constraints": [
+      "NoCoda",
+      "Parse",
+      "Fill"
+    ],
+    "layers": [
+      [
+        "NoCoda",
+        "Fill"
+      ],
+      [
+        "Parse"
+      ]
+    ],
+    "comparisons": [
+      {
+        "input": "/pat/",
+        "winner": "[pa]",
+        "winner_line": 2,
+        "rival": "[pat]",
+        "rival_line": 3,
+        "signs": "WL=",
+        "level": 1,
+        "deciding": [
+          "NoCoda"
+        ]
+      },
+      {
+        "input": "/pat/",
+        "winner": "[pa]",
+        "winner_line": 2,
+        "rival": "[pa.tə]",
+        "rival_line": 4,
+        "signs": "=LW",
+        "level": 1,
+        "deciding": [
+          "Fill"
+        ]
+      },
+      {
+        "input": "/pa/",
+        "winner": "[pa]",
+        "winner_line": 6,
+        "rival": "[p]",
+        "rival_line": 7,
+        "signs": "WW=",
+        "level": 1,
+        "deciding": [
+          "NoCoda"
+        ]
+      },
+      {
+        "input": "/pa/",
+        "winner": "[pa]",
+        "winner_line": 6,
+        "rival": "[pa.ə]",
+        "rival_line": 8,
+        "signs": "==W",
+        "level": 1,
+        "deciding": [
+          "Fill"
+        ]
+      }
+    ],
+    "core": []
+  }
+}

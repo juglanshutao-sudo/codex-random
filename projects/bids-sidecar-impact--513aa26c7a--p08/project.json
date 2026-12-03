@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P08",
+  "slot": "P08",
+  "title": "侧车溯源簿",
+  "category": "C",
+  "owner": "/root/p08",
+  "purpose": "帮助研究数据管理员核对修改 BIDS 共享 JSON 元数据会覆盖哪些采集文件。",
+  "main_user_action": "选择原始 BIDS 树和一个计划修改的 JSON，按键查看生效来源及受影响扫描，导出变更传播清单。",
+  "core_mechanism": "按祖先目录、同 suffix 和实体键值子集确定候选，对每一顶层键保留由上至下的覆盖链，比较指定 sidecar 改动前后有效值。存在同层两份候选时留下歧义证据。",
+  "inputs_outputs": "BIDS raw 路径与 JSON、拟替换的 sidecar → 各扫描有变化/有覆盖保护/存在歧义、键值来源和两版证据 CSV/JSON。",
+  "keywords": [
+    "BIDS",
+    "继承",
+    "元数据"
+  ],
+  "project_path": "projects/bids-sidecar-impact--513aa26c7a--p08",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python3 -B impact.py examples/raw task-rest_bold.json examples/proposal.json --key RepetitionTime --out /tmp/bids-preview-first",
+  "demo": "evidence/v3/pybids-move.txt",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "verify.py"
+    ],
+    [
+      "verify_move.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P08.json",
+  "source_commits": {
+    "V1": "e3c2b921a13983b162c9ffc96d5c9795fac20404",
+    "V2": "ee30d10885dac961449c498fef125e526987a09a",
+    "V3": "681795f9e58c2b7cd44c601f3e2ea45cee82dbf9"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "保持 JSON 内容相同，仅移动侧车即可让默认采集的 TR 从 1 秒变为 3 秒。四组前后结果与 PyBIDS 交叉核对。",
+  "counts_toward_demand_quota": true
+}

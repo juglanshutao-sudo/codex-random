@@ -1,0 +1,47 @@
+{
+  "alphabet": "0001",
+  "max_bytes": 2,
+  "budget": 50000,
+  "tested": 5,
+  "status": "witness",
+  "hex": "0001",
+  "old": {
+    "ok": true,
+    "frame": {
+      "start": 0,
+      "end": 2,
+      "value": {
+        "first": 0,
+        "second": 1
+      },
+      "spans": [
+        {
+          "path": "$.first",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "path": "$.second",
+          "start": 1,
+          "end": 2
+        }
+      ]
+    }
+  },
+  "new": {
+    "ok": false,
+    "error": {
+      "code": "unknown-tag",
+      "path": "$.body",
+      "offset": 2,
+      "detail": "kind=1",
+      "spans": [
+        {
+          "path": "$.kind",
+          "start": 1,
+          "end": 2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "catalog_commit": "d198cdaaeecc26872201b60284545ada29199960",
+  "coordination_commit": "8d1b0189808ff611d8c3513a3f074df1495be1c1",
+  "catalog_entries": 1311,
+  "registry_files": 2263,
+  "searches": [
+    {
+      "slug": "causal-contour",
+      "query": "causal-contour|反拉普拉斯|拉普拉斯反演|逆拉普拉斯|Talbot|de.?Hoog|Stehfest|inverse Laplace",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P01.json",
+        "20261202-2c70a828/P01.json"
+      ],
+      "comparison": "已有热传导求解器比较时域离散，本实验测量不同复平面反演路径在延迟边界附近的误差。评价包含前沿前精确零和前沿后小振幅区域。 同期 2c70a828/P01 研究实轴 Stehfest 的权重消去与算术精度。本项用带时移的闭式真值分离复轮廓在到达前的指数增长与轮廓适用域。"
+    },
+    {
+      "slug": "cluster-cost",
+      "query": "cluster-cost|Wolff|伊辛|Ising|单簇|单点热浴|spin.window|临界慢化",
+      "catalog": [
+        "spin-window--60acf055--p01"
+      ],
+      "registry": [
+        "20261202-e4635f3d/P02.json",
+        "20261201-60acf055/P01.json",
+        "20261202-48b7b984/P15.json",
+        "20261202-48b7b984/events/20261202-48b7b984-af9b30e6c-P15.json"
+      ],
+      "comparison": "Spin Window 枚举一维周期环单点转移后整个分布与平衡的瞬态距离。本实验比较二维集体更新的平衡样本相关性与实际边检查成本。"
+    },
+    {
+      "slug": "split-ring",
+      "query": "split-ring|Fourier ring correlation|傅里叶环相关|光子分割|固定图案噪声|光学截止|单帧光子",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P03.json"
+      ],
+      "comparison": "常规图像滤波比较清晰度；本题使用已知带限标靶的零频带及等剂量独立曝光，检验探测器固有图案造成的虚假相关。"
+    },
+    {
+      "slug": "antipode-bearing",
+      "query": "antipode-bearing|近对跖|对跖线|Vincenty|reduced length|椭球.{0,6}测地线|大地反解|geodesic inverse",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P04.json",
+        "20261201-7ef6eccb27/P03.json"
+      ],
+      "comparison": "Trail Stations 根据球面弧长插值GPX。此处比较椭球最短测地线的微分传播与跨切割轨迹分支，输出端点误差造成的方位失真及路径多解。 Compass Resultant 聚合圆周样本，此处以椭球两端点编码出多条等长最短线。"
+    },
+    {
+      "slug": "roll-base",
+      "query": "negadoctor|film negative|roll.base|片基|底片扫描|负片反转|胶卷反转|彩负",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P05.json",
+        "20261202-39ef7443/P08.json"
+      ],
+      "comparison": "目录中的太阳轨迹底片模拟新影像的曝光，套印工房把颜色分解为油墨。本项校准已经扫描的负片，用同卷片基生成可重开的正片及挑片结果。"
+    },
+    {
+      "slug": "strip-break",
+      "query": "纸张强度|纸条拉伸|纸张拉伸|抗张能量|纸张抗张|纸张纵横|paper tensile|tensile.*paper|ISO 1924|TAPPI T494|纸条断点",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P06.json"
+      ],
+      "comparison": "使用软性纸料试条的真实曲线进行方向分组与面积归一，与从尺寸反推折弯中性层及用周期计数估算疲劳均不同。"
+    },
+    {
+      "slug": "pulse-fold",
+      "query": "脉冲星|消色散|色散量|射电脉冲|pulsar|dedispers|filterbank.{0,12}fold|SIGPROC|PulsarX|脉冲归相",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P07.json"
+      ],
+      "comparison": "与音频周期估计不同，本项以通道频率倒数平方校正星际传播，在已知自转周期上相干积累强度相位箱，并以分频和分时证据检验同一脉冲。"
+    },
+    {
+      "slug": "coupon-fold",
+      "query": "钣金|折弯试片|折弯扣除|bend allowance|bend deduction|sheet.metal|k.factor",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P08.json"
+      ],
+      "comparison": "编轮备料单从轮圈和法兰尺寸求辐条长度。此项把真实成形前后尺寸反推中性层位置，再按截面中的每个折弯折算平料和折线位置。"
+    },
+    {
+      "slug": "pinlight-ferry",
+      "query": "pinscreen|pin[- ]screen|针幕|针屏|针板动画|侧光针",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P09.json"
+      ],
+      "comparison": "Carbon Rubbing Atlas 从坡度与笔压累积石墨；Burr Field 改齿高再试印。这里同一针床保持原状，运动灯直接改变跨针阴影及叙事。"
+    },
+    {
+      "slug": "last-punch-office",
+      "query": "Bongard|Zendo|Eleusis|单孔反例|打孔.*规[程则]|规则归纳|假设消除|秘密规则",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P10.json"
+      ],
+      "comparison": "烛影小剧场猜固定色码并计数；本作猜能推广到新票的谓词。每次实验只准改变一个孔，预算按可区分的规程类设计。 同期 2a9598eba2c8/P12 依赖已接纳主线的历史。此处成对实验只准改变一孔，比较两次判断并以无历史布尔函数的等价类完成末班外推。"
+    },
+    {
+      "slug": "ferry-siren",
+      "query": "Seebeck|siren dis[ck]|double siren|气鸣孔盘|孔盘发声|孔圈声诗|共轴孔盘|声笛盘",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P11.json"
+      ],
+      "comparison": "纸带音乐盒按行触发预定音高，Slit Orchestra 积分直线胶片透光面积。这里音高由同轴角速度和每圈孔数共同产生，单个缺孔改变一整周的声纹。"
+    },
+    {
+      "slug": "folding-wharf",
+      "query": "kamishibai|纸芝居|紙芝居|抽片纸剧|半抽画面|抽卡停点",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P12.json"
+      ],
+      "comparison": "Hours in the Gutter 通过倒装书跨页会合；Tunnel Folio 以静态多层留框。这里演员持续改变可见窗口，每个关键动作依赖上一张的位移、下一张的固定位置与停顿时机。"
+    },
+    {
+      "slug": "depth-seams",
+      "query": "deep composit|deep[_ -]merge|ZBack|深图像|深样本|深度合成|体样本",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P13.json",
+        "20261201-8e47ad13/P11.json"
+      ],
+      "comparison": "历史 Mirror Chamber 追踪几何镜面反射，Pullproof 分解平面油墨子集，本项接收已渲染的逐像素深样本，通过区间分割合成跨层遮挡。与同期声象引擎的扬声器方向分解也无共享核心。"
+    },
+    {
+      "slug": "bidi-run-sheet",
+      "query": "UAX ?#?9|Unicode.*双向|bidirectional algorithm|隔离运行序列|双向文本重排",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P14.json"
+      ],
+      "comparison": "既有 Line Foundry 或字幕时间映射侧重换行和时间分配；本题以逻辑序、视觉序、段落隔离与给定断行的两阶段语义为核心。"
+    },
+    {
+      "slug": "relation-walks",
+      "query": "regular path quer|property paths?|正则路径查询|属性路径|关系路径表达式|图节点.{0,9}自动机状态",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P15.json"
+      ],
+      "comparison": "历史 Tally Transducer 在给定字符串上找最低代价转录；Relation Walks 让图的出入边决定可读输入，在环形实体图中返回端点集合与真实边 ID。与历史地标绕行的单一旅行代价也不同。"
+    },
+    {
+      "slug": "speaker-sectors",
+      "query": "\\bVBAP\\b|vector base amplitude|扬声器对|扬声器方向基|矢量基幅度|矢量基振幅|非等距扬声器",
+      "catalog": [],
+      "registry": [
+        "20261202-e4635f3d/P16.json"
+      ],
+      "comparison": "既有声场换序台转换 FuMa/ACN 通道约定，工作在微分声场编码。此题从单源与箱位算扬声器驱动信号，同一音源可以在非对称阵列中改变轨迹和配置。"
+    },
+    {
+      "slug": "pair-census",
+      "query": "pair-census|二聚体|细致平衡.{0,8}粒子|dimeriz|二聚反应|pair census",
+      "catalog": [],
+      "registry": [
+        "20261202-f3af00c7/P02.json",
+        "20261202-f3af00c7/events/20261202-f3af00c7-fa214c7f-P02.json"
+      ],
+      "comparison": "Doorway Chain 研究 Metropolis 瓶颈，Queue Lens 研究到达时抽样；这里检验低粒子数时自配对扣除与二阶矩闭合各自的定量误差。"
+    },
+    {
+      "slug": "crosswise-yard",
+      "query": "Domineering|横竖棋|横竖铺砖|方向骨牌|partizan domino",
+      "catalog": [],
+      "registry": [
+        "20261202-3a62e0c216f4/P09.json"
+      ],
+      "comparison": "Twist Domino 和 Domino Scorebook 匹配牌端点数，本作在共享平面排他占格，行动方向取决于身份，胜负由剩余合法落点决定。"
+    },
+    {
+      "slug": "shuffle-parade",
+      "query": "Faro|完美洗牌|内洗|外洗|交错洗牌|perfect shuffle",
+      "catalog": [],
+      "registry": [
+        "20261202-f3af00c7/P03.json",
+        "20261202-f3af00c7/events/20261202-f3af00c7-fa214c7f-P03.json"
+      ],
+      "comparison": "Block Tide 在空间块的局部变换中演化图像，Flexagon Atelier 翻折纸带。本作只允许两种全局置换，目标受共同轨道约束，手势谱可由桌上实体卡逐步执行。"
+    },
+    {
+      "slug": "solid-angle-slice",
+      "query": "generalized winding|有向立体角|广义绕数|广义环绕数|固体角|立体角累加",
+      "catalog": [],
+      "registry": [],
+      "comparison": "历史 Winding Fill Census 按二维多边形扫描带计算覆盖面积，Hemisphere Topology 核查半边关联和亏格；此题在三维开口三角面上查询连续实体内外场。"
+    },
+    {
+      "slug": "share-crossings",
+      "query": "Lorenz dominance|Lorenz curve|洛伦[兹茨]曲线|不平等曲线|基尼系数",
+      "catalog": [
+        "gini-lens--6e0609a3--p02"
+      ],
+      "registry": [],
+      "comparison": "gini-lens 研究小样本估计偏差；这里给完全人口的分配曲线出具偏序或不可比证明。"
+    },
+    {
+      "slug": "ghost-chirp",
+      "query": "Wigner.Ville|维格纳|魏格纳|假脊",
+      "catalog": [],
+      "registry": [],
+      "comparison": "与检索到的单帧环相关及窗函数指标不同，真值直接来自线性叠加前可分离的两个已知分量。"
+    }
+  ]
+}

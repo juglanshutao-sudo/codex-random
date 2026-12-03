@@ -1,0 +1,190 @@
+{
+  "config": {
+    "input_units": "mm",
+    "bottom_negate_x": true,
+    "origin_mm": [
+      0.0,
+      0.0
+    ],
+    "position_view": "top",
+    "angle_view": "component",
+    "package_offsets_deg": {
+      "D_Index": 90.0
+    },
+    "reference_offsets_deg": {}
+  },
+  "steps": [
+    "Scale native coordinates to mm and undo declared bottom X negation.",
+    "Subtract target origin in board-top axes, then reflect X for bottom component-view positions if selected.",
+    "Resolve native board-top angle into component-face vector (bottom reverses angle handedness).",
+    "Apply reference or package CCW offset in component-face axes.",
+    "Express corrected vector in requested angle view and normalize CCW degrees."
+  ],
+  "placements": [
+    {
+      "reference": "D3",
+      "package": "D_Index",
+      "side": "bottom",
+      "raw_x_y_rot": [
+        -6.0,
+        11.0,
+        37.5
+      ],
+      "board_top_mm": [
+        6.0,
+        11.0
+      ],
+      "component_vector": [
+        0.7933533402912352,
+        -0.6087614290087207
+      ],
+      "rule_type": "package",
+      "rule_key": "D_Index",
+      "offset_deg": 90.0,
+      "corrected_component_vector": [
+        0.6087614290087207,
+        0.7933533402912352
+      ],
+      "cpl": {
+        "Designator": "D3",
+        "Mid X": "6.000000",
+        "Mid Y": "11.000000",
+        "Layer": "Bottom",
+        "Rotation": "52.500000"
+      }
+    },
+    {
+      "reference": "R2",
+      "package": "R_Test",
+      "side": "bottom",
+      "raw_x_y_rot": [
+        -7.0,
+        5.0,
+        10.0
+      ],
+      "board_top_mm": [
+        7.0,
+        5.0
+      ],
+      "component_vector": [
+        0.984807753012208,
+        -0.17364817766693033
+      ],
+      "rule_type": "none",
+      "rule_key": null,
+      "offset_deg": 0,
+      "corrected_component_vector": [
+        0.984807753012208,
+        -0.17364817766693033
+      ],
+      "cpl": {
+        "Designator": "R2",
+        "Mid X": "7.000000",
+        "Mid Y": "5.000000",
+        "Layer": "Bottom",
+        "Rotation": "350.000000"
+      }
+    },
+    {
+      "reference": "R1",
+      "package": "R_Test",
+      "side": "top",
+      "raw_x_y_rot": [
+        3.0,
+        5.0,
+        10.0
+      ],
+      "board_top_mm": [
+        3.0,
+        5.0
+      ],
+      "component_vector": [
+        0.984807753012208,
+        0.17364817766693033
+      ],
+      "rule_type": "none",
+      "rule_key": null,
+      "offset_deg": 0,
+      "corrected_component_vector": [
+        0.984807753012208,
+        0.17364817766693033
+      ],
+      "cpl": {
+        "Designator": "R1",
+        "Mid X": "3.000000",
+        "Mid Y": "5.000000",
+        "Layer": "Top",
+        "Rotation": "10.000000"
+      }
+    }
+  ],
+  "unmatched_reference_rules": [],
+  "unmatched_package_rules": [],
+  "verification": {
+    "source": "Hand calculations from triangle.kicad_pcb design coordinates and the sample D_Index +90° component-face convention (README, 三点人工复核).",
+    "position_tolerance_mm": 3e-05,
+    "angle_tolerance_deg": 1e-05,
+    "checks": [
+      {
+        "expected": {
+          "ref": "R1",
+          "x_mm": 3,
+          "y_mm": 5,
+          "layer": "Top",
+          "angle_deg": 10
+        },
+        "actual": {
+          "Designator": "R1",
+          "Mid X": "3.000000",
+          "Mid Y": "5.000000",
+          "Layer": "Top",
+          "Rotation": "10.000000"
+        },
+        "delta_x_mm": 0.0,
+        "delta_y_mm": 0.0,
+        "distance_mm": 0.0,
+        "signed_angle_delta_deg": 0.0
+      },
+      {
+        "expected": {
+          "ref": "R2",
+          "x_mm": 7,
+          "y_mm": 5,
+          "layer": "Bottom",
+          "angle_deg": -10
+        },
+        "actual": {
+          "Designator": "R2",
+          "Mid X": "7.000000",
+          "Mid Y": "5.000000",
+          "Layer": "Bottom",
+          "Rotation": "350.000000"
+        },
+        "delta_x_mm": 0.0,
+        "delta_y_mm": 0.0,
+        "distance_mm": 0.0,
+        "signed_angle_delta_deg": 0.0
+      },
+      {
+        "expected": {
+          "ref": "D3",
+          "x_mm": 6,
+          "y_mm": 11,
+          "layer": "Bottom",
+          "angle_deg": 52.5
+        },
+        "actual": {
+          "Designator": "D3",
+          "Mid X": "6.000000",
+          "Mid Y": "11.000000",
+          "Layer": "Bottom",
+          "Rotation": "52.500000"
+        },
+        "delta_x_mm": 0.0,
+        "delta_y_mm": 0.0,
+        "distance_mm": 0.0,
+        "signed_angle_delta_deg": 0.0
+      }
+    ]
+  }
+}

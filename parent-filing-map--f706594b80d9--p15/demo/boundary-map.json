@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "snapshot_day_utc": "2024-06-30",
+  "source_skew_seconds": 0.0,
+  "sources": {
+    "rr": {
+      "file": "rr.xml",
+      "content_date": "2024-06-30T12:00:00Z",
+      "file_content": "GLEIF_FULL_PUBLISHED",
+      "originator": "",
+      "records": 5,
+      "sha256": "88a3e4cd2a01350fa82c847c4a53d6aee2cc9605734c8206e7e0402c55e061a6"
+    },
+    "repex": {
+      "file": "repex.xml",
+      "content_date": "2024-06-30T12:00:00Z",
+      "file_content": "GLEIF_FULL_PUBLISHED",
+      "originator": "",
+      "records": 2,
+      "sha256": "468c77ae796e3d6de68d1b1a07edbb59ba76343bb12ac411d6baf9ab8e434116"
+    }
+  },
+  "ignored_non_parent_records_for_watchlist": {},
+  "summary": {
+    "entities": 2,
+    "role_slots": 4,
+    "covered_slots": 1,
+    "covered_pct": 25.0,
+    "by_role": {
+      "direct": {
+        "CONFLICT": 1,
+        "EXCEPTION": 1
+      },
+      "ultimate": {
+        "LAPSED": 1,
+        "NOT_CURRENT": 1
+      }
+    }
+  },
+  "names": {},
+  "rows": [
+    {
+      "child_lei": "TEST0000000000000172",
+      "role": "direct",
+      "status": "CONFLICT",
+      "parent_ids": [
+        "TEST0000000000000366",
+        "TEST0000000000000463"
+      ],
+      "exception_reasons": [
+        "NON_PUBLIC"
+      ],
+      "evidence": [
+        {
+          "ref": "rr:RelationshipRecord[1]",
+          "disposition": "reported",
+          "parent": "TEST0000000000000366",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "PUBLISHED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2024-06-30T12:00:00Z",
+              "end": ""
+            }
+          ],
+          "initial_registration": "2020-02-01T12:00:00Z",
+          "last_update": "2024-06-01T12:00:00Z",
+          "next_renewal": "2025-06-01T12:00:00Z",
+          "flags": [],
+          "validation_sources": "ENTITY_SUPPLIED_ONLY",
+          "validation_documents": [
+            "OTHER_OFFICIAL_DOCUMENTS"
+          ],
+          "validation_references": [],
+          "accounting_standards": []
+        },
+        {
+          "ref": "rr:RelationshipRecord[2]",
+          "disposition": "reported",
+          "parent": "TEST0000000000000366",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "PUBLISHED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2024-06-30T12:00:00Z",
+              "end": ""
+            }
+          ],
+          "initial_registration": "2020-02-01T12:00:00Z",
+          "last_update": "2024-06-01T12:00:00Z",
+          "next_renewal": "2025-06-01T12:00:00Z",
+          "flags": [],
+          "validation_sources": "ENTITY_SUPPLIED_ONLY",
+          "validation_documents": [
+            "OTHER_OFFICIAL_DOCUMENTS"
+          ],
+          "validation_references": [],
+          "accounting_standards": []
+        },
+        {
+          "ref": "rr:RelationshipRecord[3]",
+          "disposition": "reported",
+          "parent": "TEST0000000000000463",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "PUBLISHED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2024-01-01T00:00:00Z",
+              "end": "2024-06-30T12:00:00Z"
+            }
+          ],
+          "initial_registration": "2020-02-01T12:00:00Z",
+          "last_update": "2024-06-01T12:00:00Z",
+          "next_renewal": "2025-06-01T12:00:00Z",
+          "flags": [],
+          "validation_sources": "ENTITY_SUPPLIED_ONLY",
+          "validation_documents": [
+            "OTHER_OFFICIAL_DOCUMENTS"
+          ],
+          "validation_references": [],
+          "accounting_standards": []
+        },
+        {
+          "ref": "repex:Exception[1]",
+          "disposition": "exception",
+          "reasons": [
+            "NON_PUBLIC"
+          ],
+          "references": [
+            "Synthetic example for a filing review"
+          ]
+        }
+      ]
+    },
+    {
+      "child_lei": "TEST0000000000000172",
+      "role": "ultimate",
+      "status": "LAPSED",
+      "parent_ids": [
+        "TEST0000000000000560"
+      ],
+      "exception_reasons": [],
+      "evidence": [
+        {
+          "ref": "rr:RelationshipRecord[4]",
+          "disposition": "lapsed",
+          "parent": "TEST0000000000000560",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "LAPSED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2020-01-01T00:00:00Z",
+              "end": ""
+            }
+          ],
+          "initial_registration": "2020-02-01T12:00:00Z",
+          "last_update": "2024-06-01T12:00:00Z",
+          "next_renewal": "2024-06-15T12:00:00Z",
+          "flags": [
+            "RENEWAL_DUE_PASSED"
+          ],
+          "validation_sources": "ENTITY_SUPPLIED_ONLY",
+          "validation_documents": [
+            "OTHER_OFFICIAL_DOCUMENTS"
+          ],
+          "validation_references": [],
+          "accounting_standards": []
+        }
+      ]
+    },
+    {
+      "child_lei": "TEST0000000000000269",
+      "role": "direct",
+      "status": "EXCEPTION",
+      "parent_ids": [],
+      "exception_reasons": [
+        "NON_PUBLIC",
+        "NO_LEI"
+      ],
+      "evidence": [
+        {
+          "ref": "repex:Exception[2]",
+          "disposition": "exception",
+          "reasons": [
+            "NO_LEI",
+            "NON_PUBLIC"
+          ],
+          "references": [
+            "Synthetic example for a filing review"
+          ]
+        }
+      ]
+    },
+    {
+      "child_lei": "TEST0000000000000269",
+      "role": "ultimate",
+      "status": "NOT_CURRENT",
+      "parent_ids": [],
+      "exception_reasons": [],
+      "evidence": [
+        {
+          "ref": "rr:RelationshipRecord[5]",
+          "disposition": "outside_period",
+          "parent": "TEST0000000000000560",
+          "id_type": "LEI",
+          "relationship_status": "ACTIVE",
+          "registration_status": "PUBLISHED",
+          "periods": [
+            {
+              "type": "RELATIONSHIP_PERIOD",
+              "start": "2020-01-01T00:00:00Z",
+              "end": "2024-06-30T13:59:59+02:00"
+            }
+          ],
+          "initial_registration": "2020-02-01T12:00:00Z",
+          "last_update": "2024-06-01T12:00:00Z",
+          "next_renewal": "2025-06-01T12:00:00Z",
+          "flags": [],
+          "validation_sources": "ENTITY_SUPPLIED_ONLY",
+          "validation_documents": [
+            "OTHER_OFFICIAL_DOCUMENTS"
+          ],
+          "validation_references": [],
+          "accounting_standards": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-b2cfc3913f-P03",
+  "batch_id": "20261202-b2cfc3913f",
+  "title": "三角形分母与消失的拟周期",
+  "category": "F",
+  "core_mechanism": "逐行精确数点，按分母余类恢复 Ehrhart 二次式，以系数见证求最小拟周期，穷举一格顶点扰动",
+  "purpose": "检验有理三角形拟周期塌缩对单坐标变动的稳定性",
+  "main_user_action": "移动一个顶点或输入三个坐标，比较各余类计数与周期证书",
+  "keywords": [
+    "Ehrhart",
+    "拟周期塌缩",
+    "有理三角形",
+    "格点",
+    "互反定理"
+  ],
+  "status": "完成 · 独立复验通过",
+  "version": "V3",
+  "run": "python -B study.py inspect --grid 6 --move Cx+",
+  "demo": "REPORT.md",
+  "review": "REVIEW.md",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/cases.jsonl",
+    "evidence/counts.csv",
+    "evidence/v0.txt",
+    "ITERATIONS.md"
+  ],
+  "slot": "P03",
+  "owner": "/root/p03",
+  "path": "dilation-period--b2cf--p03",
+  "exploratory": true,
+  "v1_commit": "5dc2f90504ad1b0b5bd6fa81d31e20b5b7d4a05c"
+}

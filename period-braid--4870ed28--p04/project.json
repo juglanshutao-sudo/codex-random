@@ -1,0 +1,26 @@
+{
+  "project_id": "20261202-4870ed28-P04",
+  "batch_id": "20261202-4870ed28",
+  "title": "周期交织 · Period Braid",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "exploratory": true,
+  "demand_driven": false,
+  "keywords": [
+    "交叉试验",
+    "Williams 设计",
+    "拉丁方",
+    "残留效应",
+    "脱落",
+    "可估性"
+  ],
+  "core_mechanism": "逐项计数有向前序，在等人数的奇偶交叉设计上投影处理对比，测量遗漏前序时的偏差与退出后的可估性",
+  "version": "V3",
+  "status": "V3 完成，独立终验通过",
+  "run": "python -B run.py schedule --treatments 5 --design williams",
+  "demo": "evidence/study/summary.csv",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P04.md",
+  "project_path": "period-braid--4870ed28--p04",
+  "reviewed_commit": "3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364"
+}

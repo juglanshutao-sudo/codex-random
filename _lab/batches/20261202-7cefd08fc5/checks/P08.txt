@@ -1,0 +1,73 @@
+$ python3 verify.py
+{
+  "full_job": {
+    "sheets": 4,
+    "paper_mm": [
+      297.0,
+      210.0
+    ],
+    "orientation": "landscape",
+    "pixels_checked": 733543,
+    "uncovered": 0,
+    "seams": 4,
+    "printed_registration_crosses": 16,
+    "mean_abs_rgb_error": 1.1637,
+    "overlap_pair_mae": [
+      0.0148,
+      0.3147,
+      0.1824,
+      0.0345
+    ],
+    "coverage_histogram": {
+      "1": 689083,
+      "2": 43784,
+      "4": 676
+    }
+  },
+  "cases": [
+    "exact",
+    "slight oversize",
+    "one row zero overlap",
+    "auto landscape"
+  ],
+  "bad_requests_rejected": 3,
+  "overwrite_rejected": true
+}
+$ python3 verify_reprint.py
+{
+  "full_pages": 9,
+  "requested_order": [
+    "R3C3",
+    "R1C2"
+  ],
+  "full_job": "2/9 sheets (R3C3, R1C2); matched manifest SHA-256",
+  "render_checks": [
+    {
+      "tile": "R3C3",
+      "source_page": 9,
+      "replacement_page": 1,
+      "raster_px": [
+        859,
+        1170
+      ],
+      "pixel_differences": 0,
+      "raster_sha256": "433d649fe3cbf66bb2b2a9c3dd8706db8fd992864dcda7c0d2d6c5fd873436d3"
+    },
+    {
+      "tile": "R1C2",
+      "source_page": 2,
+      "replacement_page": 2,
+      "raster_px": [
+        859,
+        1170
+      ],
+      "pixel_differences": 0,
+      "raster_sha256": "621c757c7587a5b210e91eb98ffe735855b920fb17261d43fbc41c427f3288ad"
+    }
+  ],
+  "byte_identical_rerun": true,
+  "no_source_image_at_reprint": true,
+  "wrong_manifest_rejected": true,
+  "duplicate_unknown_and_overwrite_rejected": true,
+  "legacy_manifest_verified_structurally": true
+}

@@ -1,0 +1,66 @@
+{
+  "project": "shipment-dual--b2cf--p13",
+  "python": "3.12.14",
+  "unittest": "Ran 7 tests",
+  "checks": {
+    "harbor": {
+      "feasible_plans": 16,
+      "enumerated_minimum": 47,
+      "checked": "optimal",
+      "gap": 0,
+      "cut_deficit": null
+    },
+    "rebate": {
+      "feasible_plans": 5,
+      "enumerated_minimum": 4,
+      "checked": "optimal",
+      "gap": 0,
+      "cut_deficit": null
+    },
+    "blocked": {
+      "feasible_plans": 0,
+      "enumerated_minimum": null,
+      "checked": "infeasible",
+      "gap": null,
+      "cut_deficit": 2
+    },
+    "expensive": {
+      "exit": 1,
+      "stdout_bytes": 0,
+      "traceback": false,
+      "detail": [
+        "certificate rejected: contract: negative reverse residual reduced cost -4"
+      ]
+    },
+    "duplicate": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "traceback": false,
+      "detail": [
+        "invalid input: duplicate JSON key 'A'"
+      ]
+    },
+    "isolated": {
+      "status": "optimal",
+      "flow": {},
+      "cost": 0,
+      "potential": {
+        "孤港": 0
+      }
+    },
+    "imbalance": {
+      "status": "infeasible",
+      "reason": "imbalance",
+      "sum_supply": -1
+    },
+    "large_fixed_contract": {
+      "exit": 1,
+      "stdout_bytes": 2267,
+      "traceback": true,
+      "detail": [
+        "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+      ],
+      "parseable": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+reference: 0.22.0 BIDSLayout(validate=False) before
+reference: 0.22.0 BIDSLayout(validate=False) after
+broaden sub-01/func/sub-01_task-rest_acq-default_bold.nii.gz {'EchoTime': 0.04, 'RepetitionTime': 1.0} -> {'EchoTime': 0.04, 'RepetitionTime': 3.0} value_changed
+broaden sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz {'EchoTime': 0.04, 'RepetitionTime': 3.0} -> {'EchoTime': 0.04, 'RepetitionTime': 3.0} source_only
+introduced sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz ['sub-01/func/sub-01_task-rest_acq-longtr_bold.json', 'sub-01/func/sub-01_task-rest_bold.json']
+resolved sub-01/func/sub-01_task-rest_acq-longtr_bold.nii.gz {'EchoTime': [{'source': 'task-rest_bold.json', 'value': 0.04}], 'RepetitionTime': [{'source': 'task-rest_bold.json', 'value': 2.0}, {'source': 'sub-01/func/sub-01_task-rest_acq-longtr_bold.json', 'value': 3.0}]}
+rejected 4 invalid destinations; raw byte digests unchanged
+index rename [('sub-01/func/sub-01_task-memory_run-01_bold.nii', 'value_changed'), ('sub-1/func/sub-1_task-memory_run-01_bold.nii', 'out_of_scope')] ; unrelated conflict persistent

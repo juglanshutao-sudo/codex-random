@@ -1,0 +1,70 @@
+$ python --version
+Python 3.12.14
+$ python -B verify.py
+PASS: sign for unstable open poles, closure and physical evaluations, DC and unsampled axis crossings, boundary guards, paired costs, 3 replay fixtures, 1152 study rows.
+$ python -B run.py examples/lesson.json --out independent-demo
+fixed    K=0.042 status=stable            Z_raw=0 Z_ref=0 calls=48
+adaptive K=0.042 status=stable            Z_raw=0 Z_ref=0 calls=48
+fixed    K=0.05 status=stable            Z_raw=0 Z_ref=2 calls=48
+adaptive K=0.05 status=unstable          Z_raw=2 Z_ref=2 calls=48
+$ python -B run.py examples/boundary.json --out independent-boundary
+fixed    K=7.999 status=budget_unresolved Z_raw=0 Z_ref=0 calls=64
+adaptive K=7.999 status=stable            Z_raw=0 Z_ref=0 calls=64
+fixed    K=8 status=critical_point    Z_raw=0 Z_ref=None calls=64
+adaptive K=8 status=critical_point    Z_raw=0 Z_ref=None calls=64
+fixed    K=8.001 status=budget_unresolved Z_raw=0 Z_ref=2 calls=64
+adaptive K=8.001 status=unstable          Z_raw=2 Z_ref=2 calls=64
+$ python -B run.py examples/adaptive-miss.json --out independent-miss
+fixed    K=0.00500205 status=stable            Z_raw=0 Z_ref=2 calls=16
+adaptive K=0.00500205 status=stable            Z_raw=0 Z_ref=2 calls=16
+$ python -B experiment.py --out independent-rerun
+{
+  "seed": 27411,
+  "rows": 1152,
+  "pairs": 576,
+  "primary": {
+    "24_fixed": {
+      "wrong": 64
+    },
+    "24_adaptive": {
+      "correct": 60,
+      "undecided": 4
+    },
+    "48_fixed": {
+      "wrong": 63,
+      "undecided": 1
+    },
+    "48_adaptive": {
+      "correct": 64
+    },
+    "96_fixed": {
+      "wrong": 62,
+      "undecided": 2
+    },
+    "96_adaptive": {
+      "correct": 64
+    }
+  },
+  "paired_delta": 1.0,
+  "threshold": 0.1,
+  "threshold_met": true,
+  "block_net_correct": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "two_sided_block_sign_p": 3.0517578125e-05
+}

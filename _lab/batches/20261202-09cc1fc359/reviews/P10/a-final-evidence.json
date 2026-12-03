@@ -1,0 +1,60 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "earlier_independent_oracle": "eight diamond sites; signed-permutation-plus-translation symmetries: 192\n(2, 0, 0) symmetry_forced_zero True phase_quarters [0, 2] witness_or_none [(2, (0, 1, 2), (1, -1, 1), (1, 1, 1))]\n(2, 2, 2) symmetry_forced_zero False phase_quarters [0] witness_or_none []\n(1, 1, 1) symmetry_forced_zero False phase_quarters [0] witness_or_none []\n",
+  "ledger_200": "F   hkl=[2, 0, 0]   S=8   threshold=1/1000000\n\ncentering  xyz (cell units)      weight     phase     term (Re,Im)\n 1         0,0,0                1          1         (1,0)\n 2         0,1/2,1/2            1          1         (1,0)\n 3         1/2,0,1/2            1          1         (1,0)\n 4         1/2,1/2,0            1          1         (1,0)\n\nbasis      xyz (cell units)      weight     phase     term (Re,Im)\n 1         0,0,0                1          1         (1,0)\n 2         1/4,1/4,1/4          1          -1        (-1,0)\nlattice_re              4\nlattice_im              0\nbasis_re                0\nbasis_im                0\nF_re                    0\nF_im                    0\nintensity               0\nrelative                0\ncategory                basis-zero\ndirect_re_over_S        0.0\ndirect_im_over_S        6.123233995736765e-17\ndirect_relative         3.7493994566546427e-33\nthreshold               1/1000000\nexact_threshold_zero    1\nfloat_threshold_zero    1\n\nEqual-site diamond symmetry (ideal scalar density, single scattering)\nconventional-cell operations 192; fix hkl 32\nsymmetry-forced zero: signed axes (1, 2, -3), shift (2, 2, 2)/8, phase exp(2πi·4/8)\nbond-midpoint orbit F: (0, 0, 0, 0), coefficients of (1,z,z²,z³), z=exp(iπ/4)\n",
+  "ledger_222": "F   hkl=[2, 2, 2]   S=8   threshold=1/1000000\n\ncentering  xyz (cell units)      weight     phase     term (Re,Im)\n 1         0,0,0                1          1         (1,0)\n 2         0,1/2,1/2            1          1         (1,0)\n 3         1/2,0,1/2            1          1         (1,0)\n 4         1/2,1/2,0            1          1         (1,0)\n\nbasis      xyz (cell units)      weight     phase     term (Re,Im)\n 1         0,0,0                1          1         (1,0)\n 2         1/4,1/4,1/4          1          -1        (-1,0)\nlattice_re              4\nlattice_im              0\nbasis_re                0\nbasis_im                0\nF_re                    0\nF_im                    0\nintensity               0\nrelative                0\ncategory                basis-zero\ndirect_re_over_S        0.0\ndirect_im_over_S        1.8369701987210297e-16\ndirect_relative         3.374459510989179e-32\nthreshold               1/1000000\nexact_threshold_zero    1\nfloat_threshold_zero    1\n\nEqual-site diamond symmetry (ideal scalar density, single scattering)\nconventional-cell operations 192; fix hkl 24\nno systematic zero from the hkl stabilizer\nbond-midpoint orbit F: (0, 0, -16, 0), coefficients of (1,z,z²,z³), z=exp(iπ/4)\n",
+  "boundary_study": {
+    "symmetry": [
+      {
+        "hkl": "(2, 0, 0)",
+        "point_F": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fixing": 32,
+        "nontrivial_phase": 16,
+        "bond_F": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "hkl": "(2, 2, 2)",
+        "point_F": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fixing": 24,
+        "nontrivial_phase": 0,
+        "bond_F": [
+          0,
+          0,
+          -16,
+          0
+        ]
+      }
+    ],
+    "ultra": {
+      "raw_rows": 3990,
+      "threshold_groups": 81,
+      "I100_relative": "0",
+      "I100_direct_relative": 3.749399456654644e-33
+    }
+  },
+  "compared_payloads": {
+    "bond-phases.csv": "4cee8e07d2c265c6a1515ac00acdb3a1d4fcaf1a09ccf8a7ec3a572b4b16c798",
+    "boundary.json": "feb3145af7c04d4ec527915971cccc6e8efdca8f7ad07d4f02faf4db843a22ef",
+    "symmetry-operations.csv": "cf93775b3d3b30042bb22fd41417df7501c070454e6adbb7fc7bce72eed9b4a5",
+    "ultra-raw.csv.gz": "d75d3e0e2249be7be786552ff7f1b04c9a7e461b39647051f9f9326863cff7b4",
+    "ultra-thresholds.csv": "47ea328ea83278bafadbde47411d34b3c5062dc9fa0e347c4ead09fcd90e8b93"
+  },
+  "tests": "test_centers_and_basis_can_both_vanish (test_bragg.ModelTests.test_centers_and_basis_can_both_vanish) ... ok\ntest_cli_errors (test_bragg.ModelTests.test_cli_errors) ... ok\ntest_cli_override_and_scan (test_bragg.ModelTests.test_cli_override_and_scan) ... ok\ntest_handles_negative_and_wrapped_coordinates (test_bragg.ModelTests.test_handles_negative_and_wrapped_coordinates) ... ok\ntest_invalid_models (test_bragg.ModelTests.test_invalid_models) ... ok\ntest_nonzero_extreme_weights (test_bragg.ModelTests.test_nonzero_extreme_weights) ... ok\ntest_zero_forward_scattering_with_signed_sites (test_bragg.ModelTests.test_zero_forward_scattering_with_signed_sites) ... ok\ntest_cli_scope (test_boundaries.CertificateTests.test_cli_scope) ... ok\ntest_explicit_glide (test_boundaries.CertificateTests.test_explicit_glide) ... ok\ntest_friedel_pair (test_boundaries.CertificateTests.test_friedel_pair) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.067s\n\nOK\n"
+}

@@ -1,0 +1,119 @@
+{
+  "format_version": 1,
+  "relation": "Lenses UCI, rows 1-8",
+  "rows": {
+    "total": 8,
+    "dense": 0,
+    "sparse": 8
+  },
+  "missing_csv": "?",
+  "attributes": [
+    {
+      "index": 0,
+      "name": "id",
+      "type": "integer",
+      "levels": [],
+      "sparse_default": "0",
+      "counts": {
+        "explicit_other": 8,
+        "explicit_zero": 0,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 0
+      }
+    },
+    {
+      "index": 1,
+      "name": "age",
+      "type": "nominal",
+      "levels": [
+        "young",
+        "pre-presbyopic",
+        "presbyopic"
+      ],
+      "sparse_default": "young",
+      "counts": {
+        "explicit_other": 0,
+        "explicit_zero": 0,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 8
+      }
+    },
+    {
+      "index": 2,
+      "name": "prescription",
+      "type": "nominal",
+      "levels": [
+        "myope",
+        "hypermetrope"
+      ],
+      "sparse_default": "myope",
+      "counts": {
+        "explicit_other": 4,
+        "explicit_zero": 0,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 4
+      }
+    },
+    {
+      "index": 3,
+      "name": "astigmatic",
+      "type": "nominal",
+      "levels": [
+        "no",
+        "yes"
+      ],
+      "sparse_default": "no",
+      "counts": {
+        "explicit_other": 4,
+        "explicit_zero": 0,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 4
+      }
+    },
+    {
+      "index": 4,
+      "name": "tear_rate",
+      "type": "nominal",
+      "levels": [
+        "reduced",
+        "normal"
+      ],
+      "sparse_default": "reduced",
+      "counts": {
+        "explicit_other": 4,
+        "explicit_zero": 0,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 4
+      }
+    },
+    {
+      "index": 5,
+      "name": "fit",
+      "type": "nominal",
+      "levels": [
+        "none",
+        "soft",
+        "hard"
+      ],
+      "sparse_default": "none",
+      "counts": {
+        "explicit_other": 4,
+        "explicit_zero": 0,
+        "explicit_first": 0,
+        "explicit_missing": 0,
+        "implicit_zero": 0,
+        "implicit_first": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cf-ragged-repack"
+version = "0.3.0"
+description = "Round-trip NetCDF-3 CF timeSeries station layouts with record provenance"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.11"]
+
+[project.scripts]
+cf-ragged-repack = "ragged:main"
+
+[tool.setuptools]
+py-modules = ["ragged"]

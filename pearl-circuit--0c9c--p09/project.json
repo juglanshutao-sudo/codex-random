@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-0c9c263bc407-P09",
+  "slot": "P09",
+  "batch_id": "20261202-0c9c263bc407",
+  "owner": "/root/p09",
+  "title": "Pearl Circuit",
+  "project_path": "pearl-circuit--0c9c--p09",
+  "category": "B",
+  "version": "V3",
+  "status": "研发及独立复验通过",
+  "purpose": "单人谜题玩家",
+  "main_user_action": "用黑白珍珠约束画单一闭环",
+  "core_mechanism": "同时验证相邻转弯和单环连通，提供可复玩的题组、撤销与解题反馈",
+  "keywords": [
+    "Masyu",
+    "单环",
+    "逻辑谜题",
+    "撤销",
+    "唯一解"
+  ],
+  "demo": "index.html",
+  "entry": "README.md",
+  "run": "python -m http.server 3000 --bind 127.0.0.1",
+  "review": "reviews/acceptance.md",
+  "evidence": [
+    "evidence/uniqueness.json",
+    "evidence/final-flow.jsonl",
+    "evidence/final-desktop.png",
+    "evidence/final-mobile.png",
+    "docs/stages.md"
+  ],
+  "technology": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "independent_reviewers": [
+    "/root/p12"
+  ],
+  "exploratory": false,
+  "demand_driven": false,
+  "verified_code_commit": "80910a11ace8c65ddeb62f86717ef55c442cc9c2"
+}

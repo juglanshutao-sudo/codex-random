@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4e9"><title>毬记 · 手鞠菊绣球面工坊</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span class="seal" aria-hidden="true">毬</span><div><strong>毬记</strong><small>TEMARI STUDIO</small></div></div><div class="headlabel">手鞠菊绣球面工坊</div><nav><button id="open">打开工程</button><button id="save" class="dark">保存工程</button><input id="file" type="file" accept=".json,application/json" hidden></nav></header>
+<main><section class="titleline"><div><div class="overline">图样手帖 <span>／</span> SIMPLE 8</div><div class="nameline"><h1 id="nameDisplay"></h1><button id="rename" class="small">改名</button></div></div><button id="pdf" class="print">↓ 导出针路卡 <b>PDF</b></button></section>
+<div class="bench"><section class="viewer"><div class="stagehead"><div><span class="dot"></span>球面预览</div><div class="seg"><button id="rotate">转球</button><button id="edit">拖针位</button></div></div><div id="stage"><canvas id="globe" tabindex="0" aria-label="可交互手鞠球。方向键旋转，按左右按钮或下方滑轨逐针查看。"></canvas></div><div class="stagefoot"><span id="hint">拖动旋转 · 方向键微调</span><button id="pole">俯视</button><button id="side">侧视</button><button id="grid">地割线</button></div></section>
+<aside><div class="asidehead"><span class="overline">PATTERN SETTINGS</span><h2>针位设定</h2></div><div class="metrics">
+<label>球周长 <span><input id="circ" type="number" min="120" max="480" step=".1"> mm</span></label><label>绣线直径 <span><input id="thread" type="number" min=".25" max="2" step=".05"> mm</span></label></div>
+<div class="groups"><button id="a">A 组花瓣</button><button id="b">B 组花瓣</button></div>
+<label class="sliderlabel" for="near"><span>内折点 · 距北极</span><output id="nearOut"></output></label><input id="near" type="range" min="3" max="35" step=".1">
+<label class="sliderlabel" for="far"><span>外尖点 · 距赤道</span><output id="farOut"></output></label><input id="far" type="range" min="10" max="58" step=".1">
+<label class="start">A 组起针经线<select id="start" aria-label="A 组起针经线"></select></label><p class="notice" id="crowd"></p></aside></div>
+<section class="sequence"><div class="sectionhead"><div><div class="overline">STITCH SEQUENCE</div><h2>逐针谱</h2></div><div class="undobar"><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></div></div>
+<div class="playback"><button id="prev" aria-label="上一针">‹</button><button id="play">播放</button><button id="next" aria-label="下一针">›</button><input id="step" aria-label="已完成针数" type="range" min="0" max="128" step="1"><strong id="stepOut"></strong></div>
+<p id="stepText"></p><div id="rows" aria-label="选择绣圈"></div><div class="rowtools"><strong id="rowLabel"></strong><label class="swatch">更改线色 <input id="color" type="color"></label><label id="gapLabel">圈距 <input id="gap" aria-label="相对上一圈的毫米间距" type="number" step=".05"> mm</label><button id="up">提前</button><button id="down">延后</button><button id="add">加一圈</button><button id="remove">移除</button><span id="length"></span></div></section>
+<footer><p>北极单面 · 上挂千鸟针 · 理想球面模型</p><p id="status" aria-live="polite">自动保存在此浏览器</p></footer></main>
+<dialog id="naming"><form method="dialog"><label for="newName">图样名称</label><input id="newName" maxlength="50" required><div><button value="cancel" formnovalidate>取消</button><button value="ok" class="dark">保存名称</button></div></form></dialog>
+<script type="module" src="app.mjs"></script></body></html>

@@ -1,0 +1,18 @@
+{
+  "family": "alternating",
+  "amplitude": 0.5,
+  "weight": 0.5,
+  "through_mode": 8,
+  "max_elements": 96,
+  "tolerance_pct": 1.0,
+  "status": "pass",
+  "first_passing_elements": 28,
+  "last_failing_candidate": {
+    "elements": 26,
+    "worst_mode": 8,
+    "max_abs_error_pct": 1.1922141818332066,
+    "numerical_margin_pct": 6.075667683351278e-11,
+    "verdict": "fail"
+  },
+  "tested_count": 10
+}

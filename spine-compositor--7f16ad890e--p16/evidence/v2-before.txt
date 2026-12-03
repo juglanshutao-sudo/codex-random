@@ -1,0 +1,11 @@
+NFC 'caf\xe9' / F: no solution
+NFC 'na\xefve' / V: no solution
+NFC 'caf\xe9-au' / U: no solution
+NFC 'l\u2019\xe9t\xe9' / L: no solution
+NFC valid compounds at source offsets [18, 24]; checksum + CRLF line/column pass
+NFD 'cafe\u0301' / F: caFe
+NFD 'nai\u0308ve' / V: Ve
+NFD 'cafe\u0301-au' / U: aU
+NFD 'l\u2019e\u0301te\u0301' / L: L’e
+NFD valid compounds at source offsets [20, 26]; checksum + CRLF line/column pass
+FAIL 4 truncated-word matches

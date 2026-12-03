@@ -1,0 +1,26 @@
+{
+  "title": "观测时刻地球定向表",
+  "project_id": "20261202-b2cfc3913f-P05",
+  "batch_id": "20261202-b2cfc3913f",
+  "slot": "P05",
+  "category": "C",
+  "owner": "/root/p05",
+  "core_mechanism": "按 IERS 定长表逐参数选择 B/I/P 来源，将 UT1−UTC 通过 TAI−UTC 转为连续量并作日间插值，给每一曝光保留原始行、等级和快照摘要。",
+  "status": "完成 · 独立复验通过",
+  "version": "V3",
+  "entry": "sheet.py",
+  "run": "python sheet.py samples/finals2000A.daily samples/leap-seconds.list samples/exposures.csv --policy observed",
+  "demo": "evidence/handoff.csv",
+  "review": "REVIEW.md",
+  "keywords": [
+    "IERS",
+    "地球定向",
+    "UT1−UTC",
+    "极移",
+    "闰秒",
+    "天文归档"
+  ],
+  "path": "earth-turn-sheet--b2cf--p05",
+  "exploratory": false,
+  "v1_commit": "32190464aa5f6fb39ea40ae58ab0dcf94f147acb"
+}

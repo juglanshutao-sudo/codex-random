@@ -1,0 +1,150 @@
+{
+  "chapters": [
+    {
+      "chapter": "switchback",
+      "route": [
+        "F2",
+        "F5",
+        "I5"
+      ],
+      "removed": [
+        [
+          "E3"
+        ],
+        [
+          "F3",
+          "F4"
+        ],
+        [
+          "G5",
+          "H5"
+        ]
+      ],
+      "result": "east"
+    },
+    {
+      "chapter": "retreat",
+      "route": [
+        "C2",
+        "E2",
+        "G2",
+        "I4"
+      ],
+      "removed": [
+        [
+          "D3"
+        ],
+        [
+          "D2"
+        ],
+        [
+          "F2"
+        ],
+        [
+          "H3"
+        ]
+      ],
+      "result": "east"
+    },
+    {
+      "chapter": "reverse",
+      "route": [
+        "H1",
+        "E1",
+        "C1",
+        "A1"
+      ],
+      "removed": [
+        [
+          "G2"
+        ],
+        [
+          "G1",
+          "F1"
+        ],
+        [
+          "D1"
+        ],
+        [
+          "B1"
+        ]
+      ],
+      "result": "west"
+    },
+    {
+      "chapter": "night",
+      "route": [
+        "B2",
+        "E2",
+        "E4",
+        "G4",
+        "I2"
+      ],
+      "removed": [
+        [
+          "C3"
+        ],
+        [
+          "C2",
+          "D2"
+        ],
+        [
+          "E3"
+        ],
+        [
+          "F4"
+        ],
+        [
+          "H3"
+        ]
+      ],
+      "result": "east"
+    }
+  ],
+  "duel": [
+    [
+      1,
+      "east",
+      "E4",
+      null
+    ],
+    [
+      2,
+      "west",
+      "E4",
+      null
+    ],
+    [
+      3,
+      "east",
+      "E4",
+      null
+    ],
+    [
+      3,
+      "east",
+      "G4",
+      null
+    ],
+    [
+      4,
+      "west",
+      "G4",
+      null
+    ],
+    [
+      5,
+      "east",
+      "G4",
+      null
+    ],
+    [
+      5,
+      "east",
+      "I4",
+      "east"
+    ]
+  ],
+  "turnLimit": "draw",
+  "checks": "passed"
+}

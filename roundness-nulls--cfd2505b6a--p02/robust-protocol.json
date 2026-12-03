@@ -1,0 +1,18 @@
+{
+  "band": [2,3,4,5,6,7,8,9,10,11,12],
+  "design_B_deg": [50,150,5],
+  "design_C_deg": [200,310,5],
+  "design_delta_B_deg": [-2,-1,0,1,2],
+  "design_delta_C_deg": [-2,-1,0,1,2],
+  "holdout_seed_first": 85200,
+  "holdout_seed_last": 85247,
+  "holdout_jitter_bounds_deg": [0,0.3,2,4],
+  "holdout_sigma_um": [0.06,0.20],
+  "paired_tie_tolerance": 1e-12,
+  "primary": {"jitter_bound_deg": 2, "sigma_um": 0.06, "gain_target":"larger actual-layout weakest gain", "error_target":"lower common-band RMS error"},
+  "comparators": ["nominal maximin gain", "25-perturbation maximin gain"],
+  "inversion": ["nominal angles without recalibration", "actual angles supplied by oracle"],
+  "coverage_rule": "report retained counts separately and compare errors only on the intersection",
+  "stress": "bound 4 degrees is outside the design set",
+  "scope": "One synchronous turn, simulated independent channel noise and independent B/C installation errors. Bounds describe draws, not guarantees on continuous optimization."
+}

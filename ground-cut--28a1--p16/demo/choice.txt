@@ -1,0 +1,24 @@
+开局值 1　初始未接地边 ∅
+现存 blue-foot、red-foot、crossbar　局值 1　下一手 B
+蓝方最佳选项 0　红方最佳选项 2
+蓝先胜者 B　红先胜者 B
+  B 剪 blue-foot　随落 ∅　余值 -1/2
+  R 剪 red-foot　随落 ∅　余值 2 ★
+  B 剪 crossbar　随落 ∅　余值 0 ★
+★ 为该色最优余值　已访问 7 个局面，限额 32768
+开局值 1　初始未接地边 ∅
+  B 剪 blue-foot　随落 ∅　余局 -1/2
+现存 red-foot、crossbar　局值 -1/2　下一手 R
+蓝方最佳选项 -1　红方最佳选项 0
+蓝先胜者 R　红先胜者 R
+  R 剪 red-foot　随落 crossbar　余值 0 ★
+  B 剪 crossbar　随落 ∅　余值 -1 ★
+★ 为该色最优余值　已访问 7 个局面，限额 32768
+开局值 1　初始未接地边 ∅
+  B 剪 crossbar　随落 ∅　余局 0
+现存 blue-foot、red-foot　局值 0　下一手 R
+蓝方最佳选项 -1　红方最佳选项 1
+蓝先胜者 R　红先胜者 B
+  B 剪 blue-foot　随落 ∅　余值 -1 ★
+  R 剪 red-foot　随落 ∅　余值 1 ★
+★ 为该色最优余值　已访问 7 个局面，限额 32768

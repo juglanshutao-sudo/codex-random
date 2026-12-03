@@ -1,0 +1,43 @@
+{
+  "schema": "bobbin-backtrack/1",
+  "title": "三针长样",
+  "colors": [
+    "松绿",
+    "赭红",
+    "金棕",
+    "靛蓝"
+  ],
+  "pins": [
+    {
+      "name": "三针长样1",
+      "start": 1,
+      "ops": "CTCTCTCTCTCTCTCTCTCTCTCT"
+    },
+    {
+      "name": "三针长样2",
+      "start": 1,
+      "ops": "CTCTCTCTCTCTCTCTCTCTCTCT"
+    },
+    {
+      "name": "三针长样3",
+      "start": 1,
+      "ops": "CTCTCTCTCTCTCTCT"
+    }
+  ],
+  "checks": [
+    {
+      "step": 1,
+      "slot": 2,
+      "mode": "id"
+    }
+  ],
+  "confirmed": 0,
+  "observations": [
+    {
+      "step": 1,
+      "slot": 2,
+      "mode": "id",
+      "value": "B"
+    }
+  ]
+}

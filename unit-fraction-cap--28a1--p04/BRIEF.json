@@ -1,0 +1,64 @@
+{
+  "slug": "unit-fraction-cap",
+  "mechanism": "从同一组有限候选分母中按项数做完整搜索，用剩余值和可选倒数总和剪枝；与每步取最大可行单位分数的贪心法进行配对。",
+  "action": "数学教师设置可用分母上限，输入一个真分数或扫描约分分数表，找出贪心失败但短式存在的最小反例。",
+  "io": "约分分数 a/b、分母上限 D、最大项数 K → 两种展开过程、可行性、最短证明的逐层搜索量和边界翻转表。",
+  "difference": "rational-lantern--fadabdc2--p14 在实数区间选单个最简有理数；本研究精确覆盖指定有理数，比较多个不同单位分数的可行性。两库无 Egyptian fraction / 埃及分数同题。",
+  "risks": [
+    "搜索受项数上限限制，不能把超过 K 时的未知误标为对任意项数都无解。",
+    "剪枝上下界、同一分母不得复用、贪心剩余恰为零的端点须分开检查。"
+  ],
+  "unknown": "当 D 单独增加时贪心与有限最优法的成功率差距多大，哪些分数第一次改变结论。",
+  "verify": "小 D 用 itertools.combinations 独立穷举各个长度；任何输出用 Fraction 逐项复算；5/12 在 D=6 的 1/4+1/6 是贪心 1/3+1/12 超限的见证。",
+  "value": "可生成课堂反例及带明确上下限的最短展开证书。",
+  "refs": [
+    {
+      "source": "Eppstein, Algorithms for Egyptian Fractions",
+      "url": "https://ics.uci.edu/~eppstein/numth/egypt/approx.html",
+      "capability": "给出贪心余数更新及与已选分母相关的约束。"
+    },
+    {
+      "source": "Martin & Shi, An algorithm for Egyptian fraction representations with restricted denominators",
+      "url": "https://personal.math.ubc.ca/~gerg/papers/downloads/AEFRRD.pdf",
+      "capability": "可在给定有限分母集中枚举全部表示，空输出可以证明该集合无解。"
+    },
+    {
+      "source": "Ronald Graham, Paul Erdős and Egyptian Fractions",
+      "url": "https://mathweb.ucsd.edu/~ronspubs/13_03_Egyptian.pdf",
+      "capability": "区分贪心终止、最短展开和最小最大分母，三者的优化目标不同。"
+    }
+  ],
+  "terms": [
+    "Egyptian fraction",
+    "unit fraction",
+    "Sylvester greedy",
+    "restricted denominators",
+    "shortest decomposition",
+    "denominator bound"
+  ],
+  "hypothesis": "D=6、K=2 时即有贪心判失败而精确搜索成功的真分数；逐层放宽 D 时，最短项数只会不变或下降。",
+  "baseline": "每次选不超过剩余的最大单位分数，第一次超 D 或超 K 立即标注受限失败。",
+  "failure": "若没有还原 5/12 见证，或出现扩大 D 后最优项数上升，则检查实现；批量比较报告全表分母范围，不从一个反例外推频率。",
+  "conditions": "正真分数；互异分母且 2≤d≤D；K≤4；b≤24；以 D=6,12,24,40 比较。",
+  "schema_version": "1.0",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_id": "20261203-28a1b902efaa-P04",
+  "slot": "P04",
+  "name": "unit-fraction-cap",
+  "title": "分母封顶的单位分数",
+  "category": "F",
+  "owner": "/root/p04",
+  "claim_event_id": "20261203-28a1b902efaa/P04/1",
+  "transaction_id": "e7f472d7-4c76-4229-bdf2-95aaa984cb6f",
+  "claim_sequence": 1787,
+  "based_on_coordination_commit": "ecc654a6750401c1a4eda2b5a0fa6fda4cd3c372",
+  "purpose": "可生成课堂反例及带明确上下限的最短展开证书。",
+  "main_user_action": "数学教师设置可用分母上限，输入一个真分数或扫描约分分数表，找出贪心失败但短式存在的最小反例。",
+  "core_mechanism": "从同一组有限候选分母中按项数做完整搜索，用剩余值和可选倒数总和剪枝；与每步取最大可行单位分数的贪心法进行配对。",
+  "inputs_outputs": "约分分数 a/b、分母上限 D、最大项数 K → 两种展开过程、可行性、最短证明的逐层搜索量和边界翻转表。",
+  "distinct_from_related_projects": "rational-lantern--fadabdc2--p14 在实数区间选单个最简有理数；本研究精确覆盖指定有理数，比较多个不同单位分数的可行性。两库无 Egyptian fraction / 埃及分数同题。",
+  "project_path": "unit-fraction-cap--28a1--p04",
+  "work_branch": "batch/20261203-28a1b902efaa",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-02T18:52:48.097947+00:00"
+}

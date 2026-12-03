@@ -1,0 +1,33 @@
+{
+  "name": "Centering jig repeatability",
+  "unit": "mm",
+  "panel": {
+    "species": "white_fir",
+    "grain": "tangential"
+  },
+  "moisture": {
+    "dry": 6,
+    "shop": 10,
+    "wet": 14
+  },
+  "frame": {
+    "opening": 400,
+    "left": 12,
+    "right": 11
+  },
+  "fit": {
+    "engagement": 3,
+    "clearance": 2
+  },
+  "tolerance": {
+    "opening": 0.25,
+    "groove": 0.15,
+    "cut": 0.2
+  },
+  "increment": 0.5,
+  "trial": 412,
+  "centering": {
+    "offset": 0,
+    "error": 0.5
+  }
+}

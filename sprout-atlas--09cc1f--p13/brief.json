@@ -1,0 +1,49 @@
+{
+  "slug": "sprout-atlas",
+  "title": "芽线棋桌",
+  "category": "B",
+  "user": "喜欢纸笔对弈的两人、独自练习残局的玩家",
+  "action": "从种点拖出不交叉的曲线再种下新点，封住对手最后一条路；可本地换手、重试残局和逐手重放。",
+  "mechanism": "保存带半边旋转顺序的平面嵌入、边界环及孤点所属面。普通连线各消耗两端一个自由度，自连消耗同点两个；新点有一度可用。用同一面内可消费的端点判终。",
+  "io": "种点布局、折线和新点位置 → 合法性提示、胜负、可复放的图形棋谱。",
+  "delta": "既有 terrace-herd 在固定图上跳吃棋子；这里玩家画出的线每一手都改变可走区域，局面由面与点的自由度决定。",
+  "difficulties": [
+    "精确区分靠近旧线、在端点接触、相切与穿越",
+    "处理同一点自环、嵌套封闭区域、孤点以及一个顶点属于多个面的情形"
+  ],
+  "unknown": "屏幕狭窄时，曲线采样和吸附能否让玩家画出仍然合法的狭窄通道？",
+  "validation": "用独立手标棋谱核对自环、交叉、洞中孤点、隔面连线和最后一步。完整走通单人残局及双人局，验证每手自由度净减一、n个种点不超过3n−1手。",
+  "conditions": "支持鼠标与触控，提供操作教学和手绘残局；后续在真实浏览器操作，从开局画到终局，保存操作中、拒绝非法线和结算截图。",
+  "value": "每次围住哪些种点都能改变后续策略，玩家可用自己刚画的棋谱复盘。",
+  "query": [
+    "sprouts",
+    "Brussels sprouts",
+    "芽线",
+    "种点",
+    "豆芽棋",
+    "平面区域分裂",
+    "平面嵌入",
+    "自由度",
+    "线条避交"
+  ],
+  "refs": [
+    {
+      "name": "MathWorld · Sprouts",
+      "url": "https://mathworld.wolfram.com/Sprouts.html",
+      "observation": "规则用每点至多三条线和剩余生命来刻画有限对局。"
+    },
+    {
+      "name": "Lemoine、Viennot · Computer analysis of Sprouts with nimbers",
+      "url": "https://arxiv.org/abs/1008.2320",
+      "observation": "论文把局面分成面和边界；孤立种点也可构成一条边界，是判终的关键反例。"
+    },
+    {
+      "name": "The Computer Version of Game of Sprouts",
+      "url": "https://game-of-sprouts.sourceforge.net/",
+      "observation": "作者把图形化纸笔输入与电脑对手结合，提供 Linux、Windows 等版本入口。"
+    }
+  ],
+  "slot": "P13",
+  "code_directory": "sprout-atlas--09cc1f--p13",
+  "owner": "/root/p13"
+}

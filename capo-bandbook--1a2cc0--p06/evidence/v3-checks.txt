@@ -1,0 +1,11 @@
+PASS Unicode, extensions, slash bass, annotations and lyric anchors with original capo 2
+PASS both exported files re-import to byte-identical parts
+PASS negative semitones and independent target capo
+PASS duplicate destination, invalid inputs, line diagnostics and atomic failure
+PASS published sample reproduced byte-for-byte
+Matched 10 chord roots and 2 slash basses; lyrics, chord positions, cues and sections agree.
+PASS official introductory ChordPro example; supplied missing written key D
+17 lines; UTF-8 SHA256 c4db4353cb471b750c9ad031c5ae47db36d606d914aa69dc9f4b7458c3631b3b
+Generated concert F; guitar D, capo 3; preserved chorus and comment
+39744 pitch/capo/shift combinations agree
+C/E + original capo II + 1 semitone = Eb/G; capo III plays C/E

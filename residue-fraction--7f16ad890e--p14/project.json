@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P14",
+  "slot": "P14",
+  "title": "余数还原簿",
+  "category": "G",
+  "core_mechanism": "CRT逐步累积残数与模积，以有界扩展欧几里得恢复有理数，独立互素/一致性/唯一性证书与保留模数检验",
+  "user_action": "计算代数使用者从良素数模像恢复精确有理数",
+  "inputs_outputs": "逐个模数、残数和界限 → 可核验分数或无法认证的状态",
+  "directory": "residue-fraction--7f16ad890e--p14",
+  "owner": "/root/p14",
+  "keywords": [
+    "数论",
+    "模像",
+    "有理重构"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "0bdca4f165b479186272a1829cd3ec78635e2512",
+  "run": "python residue.py omit-one examples/suspect-row.json",
+  "demo": "evidence/overlap-growth.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P14-final.md"
+}

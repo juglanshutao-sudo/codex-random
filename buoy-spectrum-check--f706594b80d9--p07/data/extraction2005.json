@@ -1,0 +1,22 @@
+{
+  "station": "46042",
+  "name": "MONTEREY - 27NM West of Monterey Bay, CA.",
+  "location_as_archived": "36.75 N 122.42 W",
+  "raw_files_sha256": {
+    "https://dods.ndbc.noaa.gov/thredds/fileServer/data/swden/46042/46042w2005.nc": "11ef742fa5ccd18a5588dd94952139baec48d1a55a3f913f8f1eae8dd968640b",
+    "https://dods.ndbc.noaa.gov/thredds/fileServer/data/stdmet/46042/46042h2005.nc": "bd279f31d4780dee043ddbdd91deb575b8ae4df0c3c97133504951b2070cc073"
+  },
+  "rule": "All exact UTC matches on days 1 and 15, 00:00 and 12:00 in 2005. Exclude flagged/negative spectra or missing WVHT/DPD/APD.",
+  "potential_grid_stamps": 48,
+  "exact_matches_at_grid_times": 47,
+  "retained_observations": 45,
+  "first_utc": "2005-01-01T00:00:00Z",
+  "last_utc": "2005-12-01T12:00:00Z",
+  "Hm0_excluding_0.02_vs_WVHT_mae_m": 0.002568915964231561,
+  "Hm0_excluding_0.02_vs_WVHT_max_abs_diff_m": 0.007030895936039672,
+  "peak_bin_period_vs_DPD_max_abs_diff_s": 0.004814814814812607,
+  "sqrt_m0_over_m2_vs_APD_max_abs_diff_s": 0.26344562966064444,
+  "spectrum_units": "m^2/Hz",
+  "frequency_units": "Hz",
+  "standard_product": "published separately, derives from buoy wave processing and is not independent instrumentation"
+}

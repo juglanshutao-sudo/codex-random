@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-88ba674b-P05",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P05",
+  "title": "期刊移动墙对账",
+  "category": "C",
+  "path": "serial-wall--88ba674b--p05",
+  "owner": "/root/p05",
+  "core_mechanism": "按显式包内 title_id 或唯一规范 ISSN 对应题名，将分行覆盖、开终点、P/R 日历粒度移动墙与指定分析窗相交，按 coverage_depth 分组做区间并、差，同时保留来源。",
+  "summary": "把两个 KBART 包的访问覆盖差异追到指定日期、期刊和源行。",
+  "user_action": "以同一结算日比较两份 KBART 馆藏清单，逐刊找出新增、失去及无法确认的可访问日期段，并定位原始行。",
+  "inputs_outputs": "两份 KBART TSV、结算日和分析窗 → 各刊 gained/lost/unchanged 区间、人工复核 TSV、逐行来源。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "aad07fd063312588e66f6b239ae683b7da660c65",
+  "run": "python -B explain.py samples/scenario-report id:archive fulltext 2024-02-01",
+  "demo": "samples/scenario-report/intervals.tsv",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P05-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P05-product.md"
+  ],
+  "research": false,
+  "demand_evidence": {
+    "url": "https://abes.fr/documentation-electronique/bacon-signalement-ressources-electroniques/",
+    "observation": "ABES 把不同题名访问方式的比较列为图书馆复用场景，并记录 CERCLES-BACON 的编辑纠错报告。",
+    "inference": "批量差额表可用于馆员在包更新时优先检查账号仍会推送哪些某年某月的失效链接。"
+  },
+  "keywords": [
+    "KBART",
+    "馆藏",
+    "移动墙"
+  ]
+}

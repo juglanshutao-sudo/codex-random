@@ -1,0 +1,60 @@
+{
+  "project_id": "20261202-09cc1fc359-P07",
+  "batch_id": "20261202-09cc1fc359",
+  "slot": "P07",
+  "owner": "/root/p07",
+  "title": "OBS 素材迁移台",
+  "category": "C",
+  "directory": "obs-media-rehome--09cc1f--p07",
+  "purpose": "迁移磁盘、重装系统或跨机交换 OBS 场景集合的直播制作者。",
+  "user_action": "提供原导出、本地媒体根和旧新目录映射，核对候选与歧义，把确定的本地媒体写入可重新导入的场景副本。",
+  "core_mechanism": "按原生源 UUID 和字段验证旧路径，将同名候选批量固化为可跨导出复用的规则，输出已验证的本地路径及逐源审计。",
+  "inputs_outputs": "OBS 场景 JSON、目录映射、媒体树、可选人工绑定 → 修复副本、逐来源状态、尚缺或同名候选清单。",
+  "technical_form": "Python 3.9+ 标准库 CLI",
+  "keywords": [
+    "OBS",
+    "场景集合",
+    "迁移素材",
+    "媒体重连",
+    "路径修复",
+    "media relink",
+    "ffmpeg_source",
+    "image_source"
+  ],
+  "status": "已完成（V3 已独立复验）",
+  "version": "V3",
+  "run": "python3 -B demo.py",
+  "demo": "evidence/uuid/obs/reopen.json",
+  "stages": "STAGES.md",
+  "evidence": {
+    "V0": [
+      "tests/v0.py",
+      "evidence/v0.txt"
+    ],
+    "V1": [
+      "samples/original.json",
+      "evidence/demo.json",
+      "evidence/native-apply.json",
+      "evidence/v1-tests.txt"
+    ],
+    "V2": [
+      "bindings.py",
+      "tests/uuid_replay.py",
+      "evidence/v2-v3-result.json"
+    ],
+    "V3": [
+      "review.py",
+      "evidence/uuid/frozen.json",
+      "evidence/uuid/obs/reopen.json",
+      "evidence/v3-tests.txt"
+    ]
+  },
+  "demand_evidence": "brief.json",
+  "project_path": "obs-media-rehome--09cc1f--p07",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root"
+  ],
+  "verified_source_commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+  "verified_source_tree": "38c9b5394c27e8f934b4e6993b3dda1806c79094"
+}

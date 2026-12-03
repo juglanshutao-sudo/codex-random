@@ -1,0 +1,91 @@
+{
+  "meter": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/11/UsagePoint/01/MeterReading/01",
+  "reading_type": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/ReadingType/07",
+  "multiplier": 0,
+  "origin": "1970-01-01T00:00:00Z",
+  "minutes": 30,
+  "period_start": "2012-01-01T00:00:00Z",
+  "period_end": "2012-02-01T00:00:00Z",
+  "stated_kw": "6100",
+  "verdict": "insufficient_coverage",
+  "expected_blocks": 1488,
+  "complete_blocks": 1487,
+  "excluded": [
+    {
+      "start": "2012-01-01T00:00:00Z",
+      "end": "2012-01-01T00:30:00Z",
+      "records": [
+        "B1#1",
+        "B1#2",
+        "B1#3",
+        "B1#4"
+      ],
+      "issues": [
+        {
+          "reason": "gap",
+          "start": "2012-01-01T00:00:00Z",
+          "end": "2012-01-01T00:10:00Z"
+        }
+      ]
+    }
+  ],
+  "observed_max_kw": "4590.04",
+  "observed_minus_stated_kw": "-1509.96",
+  "peaks": [
+    {
+      "start": "2012-01-23T14:00:00Z",
+      "end": "2012-01-23T14:30:00Z",
+      "records": [
+        "B1#6503",
+        "B1#6504",
+        "B1#6505",
+        "B1#6506",
+        "B1#6507",
+        "B1#6508"
+      ],
+      "wh": "2295020",
+      "kw": "4590.04",
+      "contributors": [
+        {
+          "id": "B1#6503",
+          "start": "2012-01-23T14:00:00Z",
+          "end": "2012-01-23T14:05:00Z",
+          "raw": 387929
+        },
+        {
+          "id": "B1#6504",
+          "start": "2012-01-23T14:05:00Z",
+          "end": "2012-01-23T14:10:00Z",
+          "raw": 392932
+        },
+        {
+          "id": "B1#6505",
+          "start": "2012-01-23T14:10:00Z",
+          "end": "2012-01-23T14:15:00Z",
+          "raw": 385217
+        },
+        {
+          "id": "B1#6506",
+          "start": "2012-01-23T14:15:00Z",
+          "end": "2012-01-23T14:20:00Z",
+          "raw": 375730
+        },
+        {
+          "id": "B1#6507",
+          "start": "2012-01-23T14:20:00Z",
+          "end": "2012-01-23T14:25:00Z",
+          "raw": 381401
+        },
+        {
+          "id": "B1#6508",
+          "start": "2012-01-23T14:25:00Z",
+          "end": "2012-01-23T14:30:00Z",
+          "raw": 371811
+        }
+      ]
+    }
+  ],
+  "source_blocks": {
+    "B1": "https://services.greenbuttondata.org/DataCustodian/espi/1_1/resource/RetailCustomer/11/UsagePoint/01/MeterReading/01/IntervalBlock/0173"
+  }
+}

@@ -1,0 +1,18 @@
+observed [(1, 'E'), (1, 'E'), (2, 'C'), (3, 'E')] estimate 2 true lower C 1
+observed [(1, 'E'), (1, 'E'), (2, 'C'), (3, 'E')] estimate 2 true lower C 9
+data [(0, 'C'), (100, 'C')] midpoint/corrected/flipped 50.0 0 0 last G 0
+data [(1, 'E'), (1, 'E'), (1, 'C'), (2, 'E')] midpoint/corrected/flipped 1.0 1 None last G 1/2
+data [(1, 'E'), (1, 'E')] midpoint/corrected/flipped 1.0 None None last G 1
+data [(1, 'C'), (1, 'C')] midpoint/corrected/flipped 1.0 1 1 last G 0
+test_all_six_type_cohorts_to_size_six (test_mirror.MirrorTest.test_all_six_type_cohorts_to_size_six) ... ok
+test_degenerate_and_no_mixed_ties (test_mirror.MirrorTest.test_degenerate_and_no_mixed_ties) ... ok
+test_exact_recovery_with_support_and_margins (test_mirror.MirrorTest.test_exact_recovery_with_support_and_margins) ... ok
+test_inputs (test_mirror.MirrorTest.test_inputs) ... ok
+test_study_replay (test_mirror.MirrorTest.test_study_replay) ... ok
+test_witness (test_mirror.MirrorTest.test_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+OK
+SciPy 1.17.0 ecdf: 2 fixtures + 100 seeded cohorts, both curves agree within 1e-12.

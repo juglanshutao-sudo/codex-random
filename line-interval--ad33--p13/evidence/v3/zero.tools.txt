@@ -1,0 +1,67 @@
+
+Elf file type is EXEC (Executable file)
+Entry point 0x0
+There are 2 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  LOAD           0x001000 0x0000000000000000 0x0000000000000000 0x000020 0x000020 R E 0x1000
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .text 
+   01     
+
+0000000000000000 T _start
+0000000000000004 N unit_body
+000000000000000c N header_body
+0000000000000033 N header_end
+0000000000000065 N unit_end
+0000000000001000 T __bss_start
+0000000000001000 T _edata
+0000000000001000 T _end
+
+zero:	file format elf64-x86-64
+
+.debug_line contents:
+debug_line[0x00000000]
+Line table prologue:
+    total_length: 0x00000061
+          format: DWARF32
+         version: 5
+    address_size: 8
+ seg_select_size: 0
+ prologue_length: 0x00000027
+ min_inst_length: 1
+max_ops_per_inst: 1
+ default_is_stmt: 1
+       line_base: -5
+      line_range: 14
+     opcode_base: 13
+standard_opcode_lengths[DW_LNS_copy] = 0
+standard_opcode_lengths[DW_LNS_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_advance_line] = 1
+standard_opcode_lengths[DW_LNS_set_file] = 1
+standard_opcode_lengths[DW_LNS_set_column] = 1
+standard_opcode_lengths[DW_LNS_negate_stmt] = 0
+standard_opcode_lengths[DW_LNS_set_basic_block] = 0
+standard_opcode_lengths[DW_LNS_const_add_pc] = 0
+standard_opcode_lengths[DW_LNS_fixed_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_set_prologue_end] = 0
+standard_opcode_lengths[DW_LNS_set_epilogue_begin] = 0
+standard_opcode_lengths[DW_LNS_set_isa] = 1
+include_directories[  0] = "."
+file_names[  0]:
+           name: "edges.c"
+      dir_index: 0
+
+Address            Line   Column File   ISA Discriminator OpIndex Flags
+------------------ ------ ------ ------ --- ------------- ------- -------------
+0x0000000000000000     10      2      0   0             0       0  is_stmt
+0x0000000000000000     11      4      0   0             0       0  is_stmt
+0x0000000000000002     14      4      0   0             0       0  is_stmt
+0x0000000000000004     14      4      0   0             0       0  is_stmt end_sequence
+0x0000000000000008     20      0      0   0             0       0  is_stmt
+0x000000000000000b     20      0      0   0             0       0  is_stmt end_sequence
+

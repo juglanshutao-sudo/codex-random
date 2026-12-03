@@ -1,0 +1,68 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P10",
+    "slot": "P10",
+    "owner": "/root/p10",
+    "name": "巷口最后一张年画",
+    "category": "A",
+    "claim_event_id": "ad33-claim-de2e23798-P10",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1278,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "巷口最后一张年画 · 一块版连续四次不可逆刻除，每次分别印取当前单版与累积套印，将原创灯市逐层刻成闭市景象",
+    "main_user_action": "灯市轮廓、刻除集合、四色墨，运行并检查阶段印、递进套印与最终年画",
+    "core_mechanism": "一块版连续四次不可逆刻除，每次分别印取当前单版与累积套印，将原创灯市逐层刻成闭市景象",
+    "inputs_outputs": "灯市轮廓、刻除集合、四色墨→阶段印、递进套印与最终年画",
+    "distinct_from_related_projects": [
+      "ink-subsets 和 overprint-studio 可切换独立墨版，本作的四个版态必须严格逐次嵌套"
+    ],
+    "project_path": "last-market-print--ad33--p10",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.001810+00:00"
+  },
+  "research": {
+    "title": "巷口最后一张年画",
+    "slug": "one-block-at-dusk",
+    "medium": "原创四色减版套印画，离线可渲染",
+    "experience": "同一条巷子，初印时摊贩还在灯下招手，最后一层深靛压下，收摊的人影进入夜色。观众把四张留样放在一起，能找出每次收起了什么、哪盏灯的亮色被留下。",
+    "mechanism": "全篇只用一块数字凸版。每次从上次尚凸起的区域中再剔除一层，被刻掉的部位从此不能着墨。四个版态各在空白样纸印一次，同时用黄、朱、赭、靛依次叠印在正式印纸上。前一次被刻除的区域因此保留在纸上已经得到的颜色。",
+    "input": "原创灯市稿、初版轮廓、四种油墨与顺序、每次只许继续削减的刻痕、套印定位点。",
+    "output": "四张单色版态样、四张阶段叠印图（含最终四色年画）、三次新增刻痕的对照以及可离线复印的高清 PDF。",
+    "challenges": [
+      "四态凸面严格包含于前态，人物闭市、收幌与灯色的动作必须从一张原稿预先组织。",
+      "深墨和纸纹要让末张保有亮窗与人脸，同时早期留样仍有独立构图，套版位置可以复核。"
+    ],
+    "unknown": "缺少题签时，观众能否从阶段叠印中读出灯市由繁至静的变化，同时愿意单独观看成品。",
+    "test": "一小时先刻180×120像素的三态街角草稿。自动核验每个晚态凸面都是早态的严格子集，用同一坐标取样确认被削区域保留旧色。请4人乱序排列阶段叠印，至少3人排对并指出一处收摊动作，再制作四态正稿。若失败，缩减为一位摊主与一个灯棚重画。",
+    "tech": "可用本地矢量布尔或栅格掩模做减版，固定印纸网格与墨序，以本地 PNG / PDF 输出。实体二次制作可用一块软版和四墨，数字作品自身可完整观看。",
+    "value": "每一刀使凸版失去一种重印可能，却把曾经亮着的一角留在纸上，收摊的过程藏在最终画面的颜色里。",
+    "nearest_note": "ink-subsets 及 overprint-studio 依赖可独立开关的墨版或蒙版，tide-press 用参数重新生成图像。本案只有一块不可逆递减的版和逐次留存的试印，已削形态只有当时印下的纸还能呈现。",
+    "refs": [
+      {
+        "title": "克利夫兰艺术博物馆 · Pablo Picasso《Still Life Under a Lamp》",
+        "url": "https://www.clevelandart.org/art/1984.61",
+        "read": "馆方说明艺术家在同一块油毡版上继续刻除，每一轮重印一种颜色，失误会影响整版印数。",
+        "borrow": "把先印后刻、刻掉不能补印写进版态约束。",
+        "gap": "以四种灯市时间组织原创构图，阶段样张也分别成画。"
+      },
+      {
+        "title": "克利夫兰艺术博物馆 · Gustave Baumann《Colorful Cuts》",
+        "url": "https://www.clevelandart.org/articles/colorful-cuts",
+        "read": "展览以《Summer Clouds》的木版、分色样和渐进套印样展示创作过程；Baumann 通常用不同木版承载各色。",
+        "borrow": "留出单色版态样与同尺度渐进叠印样，便于一眼比较。",
+        "gap": "把多版可重新组合的工艺改为单块版单向刻除。"
+      },
+      {
+        "title": "Wallraf-Richartz-Museum · Edvard Munch《The Lonely Ones》",
+        "url": "https://www.wallraf.museum/en/collections/prints-drawings/masterpieces/edvard-munch-the-lonely-ones/",
+        "read": "蒙克把人物与岸线轮廓锯成拼合部件分别上色，主动利用木纹成为图像。",
+        "borrow": "为门帘、灯棚、湿地分别安排有方向的刀纹。",
+        "gap": "所有区域共用同一递减版，每步上单色，材料痕迹跟着闭市进程变化。"
+      }
+    ],
+    "slot": "P10"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "retry": {
+    "attempts": 3,
+    "media_http": 206,
+    "ui": "播放中",
+    "seconds": "0.2",
+    "no_page_reload": true
+  },
+  "original_switch_back": {
+    "attempts": 5,
+    "seconds": "42.05",
+    "mode": "左轨 · 独听",
+    "state": "播放中"
+  },
+  "ab": {
+    "requests": [
+      "06/one.flac",
+      "06/two.flac",
+      "06/dry.flac"
+    ],
+    "answer": "A · 靠岸铃两响，船停\n\nB · 两只碗轻碰，饭上桌\n\n共同手势 · 一高一低，尾音相接。原声在 4.0 秒 进入。",
+    "expanded_before": false,
+    "before_reveal": {
+      "A": "代理验表/揭晓前记录",
+      "B": "",
+      "common": ""
+    },
+    "after_reveal": "代理验表/揭晓后记录",
+    "actual_plays": [
+      {
+        "track": "A",
+        "after_reveal": false,
+        "after_any_reveal": false,
+        "status": "played",
+        "heard_seconds": 0.2
+      },
+      {
+        "track": "B",
+        "after_reveal": false,
+        "after_any_reveal": false,
+        "status": "played",
+        "heard_seconds": 0.21
+      },
+      {
+        "track": "Dry",
+        "after_reveal": true,
+        "after_any_reveal": true,
+        "status": "played"
+      }
+    ],
+    "first_reveal": {
+      "cue": 6,
+      "at": "2026-12-03T11:40:31.781Z"
+    }
+  },
+  "ba": {
+    "requests": [
+      "06/two.flac",
+      "06/one.flac",
+      "06/dry.flac"
+    ],
+    "answer": "A · 两只碗轻碰，饭上桌\n\nB · 靠岸铃两响，船停\n\n共同手势 · 一高一低，尾音相接。原声在 4.0 秒 进入。",
+    "expanded_before": false,
+    "before_reveal": {
+      "A": "代理验表/揭晓前记录",
+      "B": "",
+      "common": ""
+    },
+    "after_reveal": "代理验表/揭晓后记录",
+    "actual_plays": [
+      {
+        "track": "A",
+        "after_reveal": false,
+        "after_any_reveal": false,
+        "status": "played",
+        "heard_seconds": 0.22
+      },
+      {
+        "track": "B",
+        "after_reveal": false,
+        "after_any_reveal": false,
+        "status": "played",
+        "heard_seconds": 0.22
+      },
+      {
+        "track": "Dry",
+        "after_reveal": true,
+        "after_any_reveal": true,
+        "status": "played"
+      }
+    ],
+    "first_reveal": {
+      "cue": 6,
+      "at": "2026-12-03T11:40:32.931Z"
+    }
+  }
+}

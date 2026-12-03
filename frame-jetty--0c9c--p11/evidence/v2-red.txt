@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_chunk_range (test_cli.CaptureCLI.test_chunk_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-create/frame-jetty--0c9c--p11/test_cli.py", line 16, in test_chunk_range
+    self.assertEqual(result.returncode, 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.092s
+
+FAILED (failures=1)

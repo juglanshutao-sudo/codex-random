@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "status": "limit",
+  "macros": [
+    {
+      "index": 0,
+      "external": null,
+      "before": [],
+      "steps": [
+        {
+          "kind": "initial",
+          "event": null,
+          "before": [],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "enter",
+              "state": "retry"
+            }
+          ],
+          "after": [
+            "retry"
+          ],
+          "queue_after": []
+        },
+        {
+          "kind": "eventless",
+          "event": null,
+          "before": [
+            "retry"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "retry"
+            },
+            {
+              "op": "take",
+              "transition": "retry/t1"
+            },
+            {
+              "op": "enter",
+              "state": "retry"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "retry/t1",
+              "source": "retry",
+              "target": "retry",
+              "line": 2,
+              "selected_by": [
+                "retry"
+              ],
+              "exit_set": [
+                "retry"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "retry/t1"
+          ],
+          "after": [
+            "retry"
+          ],
+          "queue_after": []
+        },
+        {
+          "kind": "eventless",
+          "event": null,
+          "before": [
+            "retry"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "retry"
+            },
+            {
+              "op": "take",
+              "transition": "retry/t1"
+            },
+            {
+              "op": "enter",
+              "state": "retry"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "retry/t1",
+              "source": "retry",
+              "target": "retry",
+              "line": 2,
+              "selected_by": [
+                "retry"
+              ],
+              "exit_set": [
+                "retry"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "retry/t1"
+          ],
+          "after": [
+            "retry"
+          ],
+          "queue_after": []
+        },
+        {
+          "kind": "eventless",
+          "event": null,
+          "before": [
+            "retry"
+          ],
+          "queue_before": [],
+          "ops": [
+            {
+              "op": "exit",
+              "state": "retry"
+            },
+            {
+              "op": "take",
+              "transition": "retry/t1"
+            },
+            {
+              "op": "enter",
+              "state": "retry"
+            }
+          ],
+          "candidates": [
+            {
+              "transition": "retry/t1",
+              "source": "retry",
+              "target": "retry",
+              "line": 2,
+              "selected_by": [
+                "retry"
+              ],
+              "exit_set": [
+                "retry"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "retry/t1"
+          ],
+          "after": [
+            "retry"
+          ],
+          "queue_after": []
+        },
+        {
+          "kind": "eventless",
+          "event": null,
+          "before": [
+            "retry"
+          ],
+          "queue_before": [],
+          "ops": [],
+          "candidates": [
+            {
+              "transition": "retry/t1",
+              "source": "retry",
+              "target": "retry",
+              "line": 2,
+              "selected_by": [
+                "retry"
+              ],
+              "exit_set": [
+                "retry"
+              ]
+            }
+          ],
+          "conflicts": [],
+          "selected": [
+            "retry/t1"
+          ],
+          "blocked": true,
+          "after": [
+            "retry"
+          ],
+          "queue_after": []
+        }
+      ],
+      "after": [
+        "retry"
+      ]
+    }
+  ],
+  "unconsumed": [],
+  "error": "macro 0: microstep budget 3 exhausted before eventless",
+  "leaves": [
+    "retry"
+  ],
+  "pending_internal": []
+}

@@ -1,0 +1,21 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/f764-field-external/P07.py /tmp/f764-field-external/seam-teardown--f76466f912--p07
+run template field.json exit 0
+run inspect field.json complete.csv --export complete.zip exit 0
+run inspect plan.json original.csv --export complete-reopen.zip exit 0
+ties and inclusive spec 0.4760 0.254 60° BH line 2 [sensor-60] + CH line 3 [sensor-60] + plate foil77 - W line 4 [sensor-60] | 180° BH line 7 [sensor-180] + CH line 8 [sensor-180] + plate foil77 - W line 9 [sensor-180] 45° optical reading line 18 [sensor-45] | 225° optical reading line 22 [sensor-225]
+run inspect field.json partial.csv --export partial.zip exit 1
+run inspect plan.json original.csv --export partial-reopen.zip exit 1
+run inspect field.json duplicates.csv --export duplicates.zip exit 1
+run inspect plan.json original.csv --export duplicates-reopen.zip exit 1
+zero, missing, duplicates, wrong can and ZIP re-open verified
+run inspect field.json negative.csv --export negative.zip exit 1
+run inspect plan.json original.csv --export negative-reopen.zip exit 1
+derived negative mm, JSON '-0.794' CSV "'-0.794"
+point CSV negative mm "'-0.794"
+Traceback (most recent call last):
+  File "/tmp/f764-field-external/P07.py", line 52, in <module>
+    assert D(point['calculated_mm'])==D('-0.794') and D(m[0]['calculated_min_mm'])==D(j['sample_minima'][0]['calculated_min_mm'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+exit 1

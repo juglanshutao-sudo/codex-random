@@ -1,0 +1,201 @@
+
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 3/4  /  gap -3/4
+Edges used 0 of 5
+    stem     value   edges
+  A RB        -1/2     2
+  B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+take LETTER / drop LETTER / hint
+reset / quit
+graft> Try take C. An exact finish fits.
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 5/4  /  gap -5/4
+Edges used 2 of 5
+    stem     value   edges
+  A RB        -1/2     2
+  B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
++ E BR         1/2     2
+take LETTER / drop LETTER / hint
+reset / quit
+graft> No finish from these grafts. Try drop E.
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 3/4  /  gap -3/4
+Edges used 0 of 5
+    stem     value   edges
+  A RB        -1/2     2
+  B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+take LETTER / drop LETTER / hint
+reset / quit
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 1/4  /  gap -1/4
+Edges used 2 of 5
+    stem     value   edges
++ A RB        -1/2     2
+  B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+take LETTER / drop LETTER / hint
+reset / quit
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 0  /  gap 0
+Edges used 5 of 5
+    stem     value   edges
++ A RB        -1/2     2
++ B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+Exact!  Used 5. Best possible: 4.
+seal FILE / play B|R / drop LETTER
+reset / quit
+graft> Sealed examples/switchback-solved.grove  /  verified 0
+graft> Use cut ID.  hint / auto / undo
+save FILE / replay / workshop / help
+
+DYADIC GROVE   /   move 0
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ B  c1e3                 │ B  c3e3
+  │ R  c1e2    │ B  c2e2    │ B  c3e2
+  │ B  c1e1    │ R  c2e1    │ R  c3e1
+  ┴─ 3/4       ┴─ -1/2      ┴─ -1/4
+RED to move
+  cut c1e2  |  cut c2e1  |  cut c3e1
+grove> 01  RED cut c1e2  /  0 -> 1/4
+    Fell: c1e3
+
+DYADIC GROVE   /   move 1
+Value 1/4  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+                            │ B  c3e3
+               │ B  c2e2    │ B  c3e2
+  │ B  c1e1    │ R  c2e1    │ R  c3e1
+  ┴─ 1         ┴─ -1/2      ┴─ -1/4
+BLUE to move
+  cut c1e1  |  cut c2e2  |  cut c3e2  |  cut c3e3
+grove> 02  BLUE cut c3e3  /  1/4 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 2
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+               │ B  c2e2    │ B  c3e2
+  │ B  c1e1    │ R  c2e1    │ R  c3e1
+  ┴─ 1         ┴─ -1/2      ┴─ -1/2
+RED to move
+  cut c2e1  |  cut c3e1
+grove> 03  RED cut c2e1  /  0 -> 1/2
+    Fell: c2e2
+
+DYADIC GROVE   /   move 3
+Value 1/2  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+               │ B  c3e2
+  │ B  c1e1    │ R  c3e1
+  ┴─ 1         ┴─ -1/2
+BLUE to move
+  cut c1e1  |  cut c3e2
+grove> 04  BLUE cut c3e2  /  1/2 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 4
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  │ B  c1e1    │ R  c3e1
+  ┴─ 1         ┴─ -1
+RED to move
+  cut c3e1
+grove> 05  RED cut c3e1  /  0 -> 1
+    Fell: none
+
+DYADIC GROVE   /   move 5
+Value 1  |  Blue advantage
+─────────────────────────────────────────────────────────────────────────────
+  │ B  c1e1
+  ┴─ 1
+BLUE to move
+  cut c1e1
+grove> 06  BLUE cut c1e1  /  1 -> 0
+    Fell: none
+
+DYADIC GROVE   /   move 6
+Value 0  |  side to move loses
+─────────────────────────────────────────────────────────────────────────────
+  ┴─ bare ground
+RED has no cut. BLUE wins.
+grove> Could not apply: game over; this player has no move
+grove> Could not apply: game over; this player has no move
+grove> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 0  /  gap 0
+Edges used 5 of 5
+    stem     value   edges
++ A RB        -1/2     2
++ B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+Exact!  Used 5. Best possible: 4.
+seal FILE / play B|R / drop LETTER
+reset / quit
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 3/4  /  gap -3/4
+Edges used 0 of 5
+    stem     value   edges
+  A RB        -1/2     2
+  B RBB       -1/4     3
+  C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+take LETTER / drop LETTER / hint
+reset / quit
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now -1/4  /  gap 1/4
+Edges used 1 of 5
+    stem     value   edges
+  A RB        -1/2     2
+  B RBB       -1/4     3
++ C R           -1     1
+  D BRR        1/4     3
+  E BR         1/2     2
+take LETTER / drop LETTER / hint
+reset / quit
+graft> 
+GRAFT BENCH   /   target 0
+Base BRB = 3/4
+Now 0  /  gap 0
+Edges used 4 of 5
+    stem     value   edges
+  A RB        -1/2     2
+  B RBB       -1/4     3
++ C R           -1     1
++ D BRR        1/4     3
+  E BR         1/2     2
+Exact!  Used 4. Best possible: 4.
+seal FILE / play B|R / drop LETTER
+reset / quit
+graft> Sealed examples/switchback-lean.grove  /  verified 0
+graft> 

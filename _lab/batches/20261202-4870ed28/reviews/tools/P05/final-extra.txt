@@ -1,0 +1,16 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/evidence/history_bench.py create /tmp/tmp5gkc7fzu/bench --size 40000 rc 0
+{
+  "commits": 40000,
+  "head": "36739ab357934bb9ca0dec094289d46636661539"
+}
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/evidence/history_bench.py measure /tmp/tmp5gkc7fzu/bench --program /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/run.py rc 0
+{"changed": 40000, "commits": 40000, "elapsed_seconds": 0.734, "git": "git version 2.56.1", "head": "36739ab357934bb9ca0dec094289d46636661539", "identities": [12, 3], "outcome_sha256": "d87bc03494eb0e30d524b9ae5e290840b434080555b761d98d1add13077bbc8f", "program_sha256": "e60cae67193b3c5eda6aca9a7bd79f86c4fb9b18278f1c0001803fe7b92ccf69", "python": "3.12.14", "python_peak_bytes": 10411198}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/evidence/history_bench.py measure /tmp/tmp5gkc7fzu/bench --program /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/run.py rc 0
+{"changed": 40000, "commits": 40000, "elapsed_seconds": 0.542, "git": "git version 2.56.1", "head": "36739ab357934bb9ca0dec094289d46636661539", "identities": [12, 3], "outcome_sha256": "d87bc03494eb0e30d524b9ae5e290840b434080555b761d98d1add13077bbc8f", "program_sha256": "dbe41a4970d634f409c64d9d984f45ec4885bbb63bd4ffb8d646c446c6a51463", "python": "3.12.14", "python_peak_bytes": 99319}
+$ git -C /tmp/tmp5gkc7fzu/bench -c user.name=Audit -c user.email=audit@example.invalid tag -a old -m sample tag HEAD~123 rc 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/run.py --repo /tmp/tmp5gkc7fzu/bench --before /tmp/tmp5gkc7fzu/bench/before.mailmap --after /tmp/tmp5gkc7fzu/bench/after.mailmap --json --rev old..HEAD rc 0
+$ git -C /tmp/tmp5gkc7fzu/bench rev-list old..HEAD rc 0
+native revision count 123 walk 3120161dde29887ea5908f814176ed39241c556b56f08c5a5d236e272b69d63b pinned ['36739ab357934bb9ca0dec094289d46636661539', '^09d7cbc365c71afd54ae82eff44b78595d9228e1']
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/run.py --repo /tmp/tmp5gkc7fzu/bench --before /tmp/tmp5gkc7fzu/bench/before.mailmap --after /tmp/tmp5gkc7fzu/bench/after.mailmap --json --rev old..HEAD^{tree} rc 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/byline-roll--4870ed28--p05/run.py --repo /tmp/tmp5gkc7fzu/bench --before /tmp/tmp5gkc7fzu/bench/before.mailmap --after /tmp/tmp5gkc7fzu/bench/after.mailmap --json --rev old^{tree}..HEAD rc 2

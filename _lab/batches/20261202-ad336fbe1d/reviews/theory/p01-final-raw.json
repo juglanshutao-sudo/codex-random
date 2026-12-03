@@ -1,0 +1,82 @@
+{
+  "slot": "p01",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "giant_integer": "all three exact numeric fields and mean matched",
+    "original": {
+      "cost": 16,
+      "mean": "16/13",
+      "candidates": {
+        "knuth": 9,
+        "full": 10
+      }
+    },
+    "integer_oracle_points": 41,
+    "envelope": "byte-exact",
+    "segments": [
+      {
+        "after": "0",
+        "before": "4",
+        "base": 172,
+        "depth": 4,
+        "path": [
+          2,
+          5,
+          4,
+          3
+        ],
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          4,
+          3,
+          6
+        ]
+      },
+      {
+        "after": "4",
+        "before": "17",
+        "base": 176,
+        "depth": 3,
+        "path": [
+          2,
+          5,
+          3
+        ],
+        "preorder": [
+          2,
+          1,
+          0,
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "after": "17",
+        "before": null,
+        "base": 193,
+        "depth": 2,
+        "path": [
+          2,
+          3
+        ],
+        "preorder": [
+          2,
+          1,
+          0,
+          3,
+          5,
+          4,
+          6
+        ]
+      }
+    ],
+    "mirrored_samples": 129,
+    "extra_at_127": 599999880
+  }
+}

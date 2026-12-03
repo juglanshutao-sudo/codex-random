@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4eb"><title>四孔经纬 · 卡织工作台</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="mast"><div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M4 12 20 3l16 9v16l-16 9L4 28z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5 12 15 9 15-9M5 20l15 9 15-9M12 8l16 9v15M20 4l15 9M5 28l15-9V4" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>四孔经纬</b><span>卡织工作台</span></div><nav><button id="open">打开工程</button><button id="save">保存工程</button><button class="primary" id="export">导出操作谱 <b>↗</b></button></nav><input type="file" id="file" accept=".json,application/json" hidden></header>
+<main>
+<div class="titleline"><div><div class="folio">TABLET WEAVING <i></i> PATTERN STUDIO</div><h1><span id="name"></span><button id="settings" title="编辑工程设置" aria-label="编辑工程设置">✎</button></h1><p id="meta"></p></div><div class="thread-key" id="key"></div></div>
+<div class="desk">
+<section class="specimen"><div class="sectionhead"><h2>织样预览</h2><span class="code">FRONT / 正面</span></div><div class="board" id="board"><div class="rule"></div><div class="board-label"><i></i> 连续织样</div><div class="scale"><span>02</span><span>01</span></div><div id="loom" class="loom"></div><div aria-hidden="true" id="rowguide"></div><div class="selmark" id="selmark"></div><div class="weaver">近端 · 织者 ↑</div></div><div class="caption"><span>两轮连续织造</span><span id="size"></span></div></section>
+<section class="editor"><div class="tabs" role="group" aria-label="编辑项目"><button data-tab="thread" class="active">穿卡</button><button data-tab="turn">转序</button><button data-tab="twist">捻转</button></div><div id="inspector"></div></section>
+</div>
+<section class="score"><div class="sectionhead"><div><div class="folio">TURNING SCORE</div><h2>逐梭工作单</h2></div><div class="modebuttons"><button id="weave" class="primary">织机跟谱</button><button id="show-sheet">查看完整操作谱 ↗</button></div></div><div id="picknav"></div><div class="readout" id="readout"></div></section>
+<p class="status" role="status" id="status" aria-live="polite"></p>
+</main>
+<dialog id="dialog"><div class="dialoghead"><h2 id="dialog-title"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialog-content"></div></dialog>
+<script src="engine.js"></script><script src="draft.js"></script><script src="render.js"></script><script src="app.js"></script></body></html>

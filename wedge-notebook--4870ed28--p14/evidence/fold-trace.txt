@@ -1,0 +1,7 @@
+同一读数上的两次抵消
+sensor [ambient] = 3/7 + dx∧dy + 2 dx∧dz − dy∧dz
+  term[0]  ·  dx∧dy  ·  逆序数 0  ·  dx∧dy [0 + (1) = 1]
+  term[1]  ·  2 dx∧dz  ·  逆序数 0  ·  dx∧dz [0 + (2) = 2]
+  term[2]  ·  −dy∧dz  ·  逆序数 0  ·  dy∧dz [0 + (-1) = -1]
+  term[3]  ·  0 dy  ·  逆序数 0  ·  dy [0 + (0) = 0]
+  term[4]  ·  3/7  ·  逆序数 0  ·  1 [0 + (3/7) = 3/7]

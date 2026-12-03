@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const g = require('./geometry');
+const e = g.editions[0];
+const forward = Array.from({length:72},(_,k)=>g.sample(e,0,k,1));
+const reverse = Array.from({length:72},(_,k)=>g.sample(e,0,k,-1));
+assert.equal(e.intervals[0][0].join(','),'3,6');
+assert.equal(reverse[0], false);
+assert.equal(reverse[71], true);
+assert.equal(reverse[3], true);
+assert.equal(reverse[6], false);
+assert.equal(reverse.filter(Boolean).length,39);
+assert.deepEqual(reverse, [forward[0], ...forward.slice(1).reverse()]);
+console.log('Opening ring 1, CCW at 71/0/3/6:',[71,0,3,6].map(k=>+reverse[k]).join(' '));
+console.log('One full cycle: 39/72 ink; clockwise read mirrors all 72 anchored cells.');

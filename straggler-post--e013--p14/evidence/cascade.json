@@ -1,0 +1,428 @@
+{
+  "match": true,
+  "optimistic": {
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    },
+    "events": [
+      {
+        "t": 2,
+        "id": "opening",
+        "lp": "desk",
+        "kind": "opening",
+        "value": 8,
+        "before": 0,
+        "after": 8
+      },
+      {
+        "t": 3,
+        "id": "correction",
+        "lp": "desk",
+        "kind": "adjust",
+        "value": 7,
+        "before": 8,
+        "after": 15
+      },
+      {
+        "t": 5,
+        "id": "quote",
+        "lp": "desk",
+        "kind": "quote",
+        "value": 2,
+        "before": 15,
+        "after": 17
+      },
+      {
+        "t": 6,
+        "id": "quote/0",
+        "lp": "clearing",
+        "kind": "settle",
+        "value": 17,
+        "before": 0,
+        "after": 17
+      },
+      {
+        "t": 7,
+        "id": "quote/0/0",
+        "lp": "ledger",
+        "kind": "book",
+        "value": 17,
+        "before": 0,
+        "after": 17
+      }
+    ]
+  },
+  "serial": {
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    },
+    "events": [
+      {
+        "t": 2,
+        "id": "opening",
+        "lp": "desk",
+        "kind": "opening",
+        "value": 8,
+        "before": 0,
+        "after": 8
+      },
+      {
+        "t": 3,
+        "id": "correction",
+        "lp": "desk",
+        "kind": "adjust",
+        "value": 7,
+        "before": 8,
+        "after": 15
+      },
+      {
+        "t": 5,
+        "id": "quote",
+        "lp": "desk",
+        "kind": "quote",
+        "value": 2,
+        "before": 15,
+        "after": 17
+      },
+      {
+        "t": 6,
+        "id": "quote/0",
+        "lp": "clearing",
+        "kind": "settle",
+        "value": 17,
+        "before": 0,
+        "after": 17
+      },
+      {
+        "t": 7,
+        "id": "quote/0/0",
+        "lp": "ledger",
+        "kind": "book",
+        "value": 17,
+        "before": 0,
+        "after": 17
+      }
+    ]
+  },
+  "trace": [
+    {
+      "step": 0,
+      "action": "send+",
+      "value": 8,
+      "t": 2,
+      "id": "opening",
+      "lp": "desk",
+      "token": 1
+    },
+    {
+      "step": 0,
+      "action": "send+",
+      "value": 2,
+      "t": 5,
+      "id": "quote",
+      "lp": "desk",
+      "token": 2
+    },
+    {
+      "step": 0,
+      "action": "send+",
+      "value": 7,
+      "t": 3,
+      "id": "correction",
+      "lp": "desk",
+      "token": 3
+    },
+    {
+      "step": 1,
+      "action": "deliver+",
+      "t": 2,
+      "id": "opening",
+      "lp": "desk",
+      "token": 1
+    },
+    {
+      "step": 2,
+      "action": "execute",
+      "before": 0,
+      "after": 8,
+      "value": 8,
+      "t": 2,
+      "id": "opening",
+      "lp": "desk",
+      "token": 1
+    },
+    {
+      "step": 3,
+      "action": "deliver+",
+      "t": 5,
+      "id": "quote",
+      "lp": "desk",
+      "token": 2
+    },
+    {
+      "step": 4,
+      "action": "execute",
+      "before": 8,
+      "after": 10,
+      "value": 2,
+      "t": 5,
+      "id": "quote",
+      "lp": "desk",
+      "token": 2
+    },
+    {
+      "step": 4,
+      "action": "send+",
+      "value": 10,
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 4
+    },
+    {
+      "step": 5,
+      "action": "deliver+",
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 4
+    },
+    {
+      "step": 6,
+      "action": "execute",
+      "before": 0,
+      "after": 10,
+      "value": 10,
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 4
+    },
+    {
+      "step": 6,
+      "action": "send+",
+      "value": 10,
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 5
+    },
+    {
+      "step": 7,
+      "action": "deliver+",
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 5
+    },
+    {
+      "step": 8,
+      "action": "execute",
+      "before": 0,
+      "after": 10,
+      "value": 10,
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 5
+    },
+    {
+      "step": 9,
+      "action": "gvt",
+      "frontier": {
+        "wire": 3,
+        "ready": null,
+        "anti_wait": null
+      },
+      "bound": 3,
+      "committed": [
+        "opening"
+      ],
+      "history_left": 3
+    },
+    {
+      "step": 10,
+      "action": "deliver+",
+      "t": 3,
+      "id": "correction",
+      "lp": "desk",
+      "token": 3
+    },
+    {
+      "step": 11,
+      "action": "undo",
+      "restored": 8,
+      "canceled": false,
+      "t": 5,
+      "id": "quote",
+      "lp": "desk",
+      "token": 2
+    },
+    {
+      "step": 11,
+      "action": "send-",
+      "cause_token": 2,
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 4
+    },
+    {
+      "step": 11,
+      "action": "execute",
+      "before": 8,
+      "after": 15,
+      "value": 7,
+      "t": 3,
+      "id": "correction",
+      "lp": "desk",
+      "token": 3
+    },
+    {
+      "step": 12,
+      "action": "execute",
+      "before": 15,
+      "after": 17,
+      "value": 2,
+      "t": 5,
+      "id": "quote",
+      "lp": "desk",
+      "token": 2
+    },
+    {
+      "step": 12,
+      "action": "send+",
+      "value": 17,
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 6
+    },
+    {
+      "step": 13,
+      "action": "deliver-",
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 4
+    },
+    {
+      "step": 13,
+      "action": "undo",
+      "restored": 0,
+      "canceled": true,
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 4
+    },
+    {
+      "step": 13,
+      "action": "send-",
+      "cause_token": 4,
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 5
+    },
+    {
+      "step": 14,
+      "action": "deliver-",
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 5
+    },
+    {
+      "step": 14,
+      "action": "undo",
+      "restored": 0,
+      "canceled": true,
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 5
+    },
+    {
+      "step": 15,
+      "action": "gvt",
+      "frontier": {
+        "wire": 6,
+        "ready": null,
+        "anti_wait": null
+      },
+      "bound": 6,
+      "committed": [
+        "correction",
+        "quote"
+      ],
+      "history_left": 0
+    },
+    {
+      "step": 16,
+      "action": "deliver+",
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 6
+    },
+    {
+      "step": 17,
+      "action": "execute",
+      "before": 0,
+      "after": 17,
+      "value": 17,
+      "t": 6,
+      "id": "quote/0",
+      "lp": "clearing",
+      "token": 6
+    },
+    {
+      "step": 17,
+      "action": "send+",
+      "value": 17,
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 7
+    },
+    {
+      "step": 18,
+      "action": "deliver+",
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 7
+    },
+    {
+      "step": 19,
+      "action": "execute",
+      "before": 0,
+      "after": 17,
+      "value": 17,
+      "t": 7,
+      "id": "quote/0/0",
+      "lp": "ledger",
+      "token": 7
+    },
+    {
+      "step": 19,
+      "action": "gvt",
+      "frontier": {
+        "wire": null,
+        "ready": null,
+        "anti_wait": null
+      },
+      "bound": null,
+      "committed": [
+        "quote/0",
+        "quote/0/0"
+      ],
+      "history_left": 0
+    }
+  ]
+}

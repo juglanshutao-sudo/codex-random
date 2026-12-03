@@ -1,0 +1,10 @@
+identical study bundle evidence/v2/study 15 4239736b069751ce
+identical study bundle evidence/v1/study 9 4239736b069751ce
+recomputed first greedy win counterexample short 0 0 9 1 0
+recomputed first greedy win perturbed-counterexample short 0.18 0 14 10 2
+Compiègne anchored exhaustive check (0, 12, {'pair': ['S-BO', 'S-EM'], 'a_before_b': 6, 'b_before_a': 6, 'worst_remaining': 6})
+all-zero independent counterexample [] (0, 120, {'pair': ['A', 'B'], 'a_before_b': 60, 'b_before_a': 60, 'worst_remaining': 60})
+all-zero independent counterexample [('A', 'E')] (0, 60, {'pair': ['B', 'C'], 'a_before_b': 30, 'b_before_a': 30, 'worst_remaining': 30})
+all-zero independent counterexample [('A', 'E'), ('E', 'B')] (0, 20, {'pair': ['C', 'D'], 'a_before_b': 10, 'b_before_a': 10, 'worst_remaining': 10})
+all-zero independent counterexample [('A', 'B'), ('B', 'A')] (0, 0, None)
+full exhaustive small-matrix comparisons 52 direct permutations per case 120

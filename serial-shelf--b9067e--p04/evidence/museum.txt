@@ -1,0 +1,6 @@
+Observed [73] | M=73 | U=145
+world            printed   eligible   endpoint   P(this unordered sample)
+sample_only            1          1         73   1
+extra_eligible         2          2         73   1/2
+extra_lost             2          1         73   1
+sample_only and extra_lost have the same entire sampling law.

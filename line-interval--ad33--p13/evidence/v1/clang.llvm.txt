@@ -1,0 +1,96 @@
+clang:	file format elf64-x86-64
+
+.debug_line contents:
+debug_line[0x00000000]
+Line table prologue:
+    total_length: 0x00000077
+          format: DWARF32
+         version: 5
+    address_size: 8
+ seg_select_size: 0
+ prologue_length: 0x00000037
+ min_inst_length: 1
+max_ops_per_inst: 1
+ default_is_stmt: 1
+       line_base: -5
+      line_range: 14
+     opcode_base: 13
+standard_opcode_lengths[DW_LNS_copy] = 0
+standard_opcode_lengths[DW_LNS_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_advance_line] = 1
+standard_opcode_lengths[DW_LNS_set_file] = 1
+standard_opcode_lengths[DW_LNS_set_column] = 1
+standard_opcode_lengths[DW_LNS_negate_stmt] = 0
+standard_opcode_lengths[DW_LNS_set_basic_block] = 0
+standard_opcode_lengths[DW_LNS_const_add_pc] = 0
+standard_opcode_lengths[DW_LNS_fixed_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_set_prologue_end] = 0
+standard_opcode_lengths[DW_LNS_set_epilogue_begin] = 0
+standard_opcode_lengths[DW_LNS_set_isa] = 1
+include_directories[  0] = "."
+file_names[  0]:
+           name: "samples/main.c"
+      dir_index: 0
+   md5_checksum: ebd8cea5ed0b66e0fad895a7cd660396
+
+Address            Line   Column File   ISA Discriminator OpIndex Flags
+------------------ ------ ------ ------ --- ------------- ------- -------------
+0x0000000000401110      4      0      0   0             0       0  is_stmt
+0x000000000040111f      5     13      0   0             0       0  is_stmt prologue_end
+0x0000000000401129      5      9      0   0             0       0 
+0x000000000040112c      6     13      0   0             0       0  is_stmt
+0x0000000000401136      6      9      0   0             0       0 
+0x0000000000401139      7     12      0   0             0       0  is_stmt
+0x000000000040113c      7     14      0   0             0       0 
+0x000000000040113f      7     12      0   0             0       0 
+0x0000000000401146      7     18      0   0             0       0 
+0x0000000000401149      7     12      0   0             0       0 
+0x000000000040114c      7      5      0   0             0       0  epilogue_begin
+0x0000000000401152      7      5      0   0             0       0  end_sequence
+
+debug_line[0x0000007b]
+Line table prologue:
+    total_length: 0x00000074
+          format: DWARF32
+         version: 5
+    address_size: 8
+ seg_select_size: 0
+ prologue_length: 0x00000037
+ min_inst_length: 1
+max_ops_per_inst: 1
+ default_is_stmt: 1
+       line_base: -5
+      line_range: 14
+     opcode_base: 13
+standard_opcode_lengths[DW_LNS_copy] = 0
+standard_opcode_lengths[DW_LNS_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_advance_line] = 1
+standard_opcode_lengths[DW_LNS_set_file] = 1
+standard_opcode_lengths[DW_LNS_set_column] = 1
+standard_opcode_lengths[DW_LNS_negate_stmt] = 0
+standard_opcode_lengths[DW_LNS_set_basic_block] = 0
+standard_opcode_lengths[DW_LNS_const_add_pc] = 0
+standard_opcode_lengths[DW_LNS_fixed_advance_pc] = 1
+standard_opcode_lengths[DW_LNS_set_prologue_end] = 0
+standard_opcode_lengths[DW_LNS_set_epilogue_begin] = 0
+standard_opcode_lengths[DW_LNS_set_isa] = 1
+include_directories[  0] = "."
+file_names[  0]:
+           name: "samples/score.c"
+      dir_index: 0
+   md5_checksum: fa1c356abc5f8c3159f0a0196af50795
+
+Address            Line   Column File   ISA Discriminator OpIndex Flags
+------------------ ------ ------ ------ --- ------------- ------- -------------
+0x0000000000401160      4      0      0   0             0       0  is_stmt
+0x0000000000401167      5     15      0   0             0       0  is_stmt prologue_end
+0x000000000040116b      5      9      0   0             0       0 
+0x000000000040116d      6     16      0   0             0       0  is_stmt
+0x0000000000401170      6     22      0   0             0       0 
+0x0000000000401172      6      9      0   0             0       0 
+0x0000000000401177      7     14      0   0             0       0  is_stmt
+0x000000000040117f      7      5      0   0             0       0 
+0x0000000000401182      8      1      0   0             0       0  is_stmt
+0x0000000000401185      8      1      0   0             0       0  epilogue_begin
+0x0000000000401187      8      1      0   0             0       0  end_sequence
+

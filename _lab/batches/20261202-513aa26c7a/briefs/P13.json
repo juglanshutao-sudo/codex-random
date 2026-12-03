@@ -1,0 +1,41 @@
+{
+  "name": "续帧 · 一次性效应处理器",
+  "slug": "resume-frame",
+  "category": "G",
+  "purpose": "语言实现者用同一段程序分别替换外部取值或错误恢复策略，逐步观察中断与继续的位置。",
+  "action": "编辑包含 let、加法、perform、handle 与 resume 的小程序，执行两次连续效应，切换内外处理器并读回数值与捕获栈。",
+  "mechanism": "显式求值栈在最近匹配的处理器处切开，保留沿途未处理该操作的帧。resume 消耗唯一的续延句柄，重装被捕获的深层处理器，运行到返回子句后把值交回调用 resume 的子句。",
+  "io": "结构化程序及处理子句 → 整数或带节点位置的错误、带帧编号的 perform/resume/return 轨迹。",
+  "diff": "历史 unspool-vm--33f78d6c--p13 用日志逆执行字节码，stack-seal--d389ba24--p14 推导栈型。本候选执行程序自身的控制转移，存储截取的上下文，处理器的选择可改变最终值。同期登记中检索了深层处理器、delimited continuation、effect handler 及续延。",
+  "hard": [
+    "嵌套处理期间未匹配的操作必须交给外层，恢复后还需正确重建内层句柄作用域。",
+    "区分处理子句自身的返回与被恢复代码的返回，并在第二次使用同一续延时准确报错。"
+  ],
+  "uncertainty": "深层处理器在嵌套转发后最容易多装或漏装一层，最先以外层处理 ask、内层处理 tick 的手算轨迹检验。",
+  "verify": "手算连续两次 ask 各返回 4 得 8，检查内层遮蔽与外层转发、未处理操作、重复 resume。用不共享求值栈代码的直接风格参考语义，对有界程序逐个比较最终值或错误类。",
+  "requirements": "Python 3 标准库、可读 JSON 语法树、固定小程序和独立参考语义。",
+  "value": "研究，语言控制语义可逐步执行并定位错误。",
+  "demand": "研究型。OCaml 以同一段解析代码演示多种错误恢复，还在并发教程中把挂起的计算交给调度器。这两种用法提供可复现的语义样本。",
+  "refs": [
+    {
+      "title": "OCaml 5.2 手册，Effect handlers",
+      "url": "https://ocaml.org/manual/5.2/effects.html",
+      "note": "Xchg 示例连续执行同一操作，外层转发与深层重装分别见 12.24.1、12.24.6。单次使用限制提供重复恢复反例。"
+    },
+    {
+      "title": "Matija Pretnar，An Introduction to Algebraic Effects and Handlers",
+      "url": "https://www.eff-lang.org/handlers-tutorial.pdf",
+      "note": "第 3 节及图 4 把值返回、已处理操作和外送操作分开给出小步规则，适合作为独立语义比较的依据。"
+    },
+    {
+      "title": "OCaml Multicore，Concurrent Programming with Effect Handlers",
+      "url": "https://github.com/ocaml-multicore/ocaml-effects-tutorial",
+      "note": "Conversion_failure 示例由子句决定用 0 恢复还是中止，演示把策略从程序中移出的实际效果。"
+    }
+  ],
+  "slot": "P13",
+  "project_path": "projects/resume-frame--513aa26c7a--p13",
+  "owner": "/root/p13",
+  "batch_id": "20261202-513aa26c7a",
+  "exploratory": false
+}

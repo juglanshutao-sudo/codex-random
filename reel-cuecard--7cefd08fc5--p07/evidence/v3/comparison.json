@@ -1,0 +1,371 @@
+{
+  "previous": {
+    "title": "After the Last Train",
+    "cpl_id": "urn:uuid:06000000-0000-4000-8000-000000000001",
+    "duration_seconds": "20",
+    "duration_time": "00:00:20",
+    "diagnostics": [
+      {
+        "reel": 2,
+        "code": "picture-derived",
+        "message": "Picture Duration absent. Using IntrinsicDuration minus EntryPoint (ST 429-7 fallback)."
+      }
+    ]
+  },
+  "revised": {
+    "title": "After the Last Train · Revised",
+    "cpl_id": "urn:uuid:06000000-0000-4000-8000-000000000003",
+    "duration_seconds": "21",
+    "duration_time": "00:00:21",
+    "diagnostics": [
+      {
+        "reel": 2,
+        "code": "picture-derived",
+        "message": "Picture Duration absent. Using IntrinsicDuration minus EntryPoint (ST 429-7 fallback)."
+      },
+      {
+        "reel": null,
+        "code": "duplicate-label",
+        "message": "FFMC (http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers) occurs 2 times; all occurrences retained."
+      }
+    ]
+  },
+  "show_start": "23:59:53",
+  "counts": {
+    "moved": 2,
+    "ambiguous": 1,
+    "unchanged": 1,
+    "added": 1,
+    "removed": 1
+  },
+  "entries": [
+    {
+      "status": "unchanged",
+      "reason": "unique scoped label",
+      "before": [
+        {
+          "ordinal": 1,
+          "label": "FFOC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000001",
+          "marker_offset": 0,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "0",
+          "picture_unit": "36",
+          "composition_seconds": "0",
+          "composition_time": "00:00:00",
+          "wall": {
+            "time": "23:59:53",
+            "day": 0,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000001",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000001",
+          "reel_index": 1,
+          "picture_rate": "24"
+        }
+      ],
+      "after": [
+        {
+          "ordinal": 1,
+          "label": "FFOC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000001",
+          "marker_offset": 0,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "0",
+          "picture_unit": "36",
+          "composition_seconds": "0",
+          "composition_time": "00:00:00",
+          "wall": {
+            "time": "23:59:53",
+            "day": 0,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000001",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000001",
+          "reel_index": 1,
+          "picture_rate": "24"
+        }
+      ],
+      "delta_seconds": "0",
+      "changes": [],
+      "label": "FFOC",
+      "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers"
+    },
+    {
+      "status": "removed",
+      "reason": "scoped label occurrences on one side only",
+      "before": [
+        {
+          "ordinal": 2,
+          "label": "LIGHTS",
+          "scope": "urn:booth:house",
+          "annotation": "House lights to half",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000002",
+          "marker_offset": 72,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "3",
+          "picture_unit": "192",
+          "composition_seconds": "13",
+          "composition_time": "00:00:13",
+          "wall": {
+            "time": "00:00:06",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "after": [],
+      "delta_seconds": null,
+      "changes": [],
+      "label": "LIGHTS",
+      "scope": "urn:booth:house"
+    },
+    {
+      "status": "moved",
+      "reason": "unique scoped label",
+      "before": [
+        {
+          "ordinal": 1,
+          "label": "FFEC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000002",
+          "marker_offset": 48,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "2",
+          "picture_unit": "168",
+          "composition_seconds": "12",
+          "composition_time": "00:00:12",
+          "wall": {
+            "time": "00:00:05",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "after": [
+        {
+          "ordinal": 1,
+          "label": "FFEC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000003",
+          "marker_offset": 72,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "3",
+          "picture_unit": "192",
+          "composition_seconds": "14",
+          "composition_time": "00:00:14",
+          "wall": {
+            "time": "00:00:07",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "delta_seconds": "2",
+      "changes": [
+        "time",
+        "source"
+      ],
+      "label": "FFEC",
+      "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers"
+    },
+    {
+      "status": "ambiguous",
+      "reason": "repeated label without a unique source match",
+      "before": [
+        {
+          "ordinal": 3,
+          "label": "FFMC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000002",
+          "marker_offset": 84,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "7/2",
+          "picture_unit": "204",
+          "composition_seconds": "27/2",
+          "composition_time": "00:00:13.500",
+          "wall": {
+            "time": "00:00:06.500",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "after": [
+        {
+          "ordinal": 3,
+          "label": "FFMC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000003",
+          "marker_offset": 96,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "4",
+          "picture_unit": "216",
+          "composition_seconds": "15",
+          "composition_time": "00:00:15",
+          "wall": {
+            "time": "00:00:08",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        },
+        {
+          "ordinal": 4,
+          "label": "FFMC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000003",
+          "marker_offset": 108,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "9/2",
+          "picture_unit": "228",
+          "composition_seconds": "31/2",
+          "composition_time": "00:00:15.500",
+          "wall": {
+            "time": "00:00:08.500",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "delta_seconds": null,
+      "changes": [],
+      "label": "FFMC",
+      "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers"
+    },
+    {
+      "status": "added",
+      "reason": "scoped label occurrences on one side only",
+      "before": [],
+      "after": [
+        {
+          "ordinal": 2,
+          "label": "DOORS",
+          "scope": "urn:booth:house",
+          "annotation": "Release exit doors",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000003",
+          "marker_offset": 120,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "5",
+          "picture_unit": "240",
+          "composition_seconds": "16",
+          "composition_time": "00:00:16",
+          "wall": {
+            "time": "00:00:09",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "delta_seconds": null,
+      "changes": [],
+      "label": "DOORS",
+      "scope": "urn:booth:house"
+    },
+    {
+      "status": "moved",
+      "reason": "unique scoped label",
+      "before": [
+        {
+          "ordinal": 4,
+          "label": "LFOC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000002",
+          "marker_offset": 239,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "239/24",
+          "picture_unit": "359",
+          "composition_seconds": "479/24",
+          "composition_time": "00:00:19.958",
+          "wall": {
+            "time": "00:00:12.958",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "after": [
+        {
+          "ordinal": 5,
+          "label": "LFOC",
+          "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers",
+          "annotation": "",
+          "marker_id": "urn:uuid:08000000-0000-4000-8000-000000000003",
+          "marker_offset": 239,
+          "marker_entry": 0,
+          "marker_rate": "24",
+          "reel_seconds": "239/24",
+          "picture_unit": "359",
+          "composition_seconds": "503/24",
+          "composition_time": "00:00:20.958",
+          "wall": {
+            "time": "00:00:13.958",
+            "day": 1,
+            "date": null
+          },
+          "reel_id": "urn:uuid:07000000-0000-4000-8000-000000000002",
+          "picture_id": "urn:uuid:09000000-0000-4000-8000-000000000002",
+          "reel_index": 2,
+          "picture_rate": "24"
+        }
+      ],
+      "delta_seconds": "1",
+      "changes": [
+        "time"
+      ],
+      "label": "LFOC",
+      "scope": "http://www.smpte-ra.org/schemas/429-7/2006/CPL#standard-markers"
+    }
+  ]
+}

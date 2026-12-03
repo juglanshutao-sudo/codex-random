@@ -1,0 +1,7 @@
+青芦湾 {"route":[0,3,0,0,0],"actual":8,"alternative":0,"changes":[{"turn":2,"from":3,"to":0}],"checkpoints":[{"at":5,"min":7,"max":10,"landed":8,"above":[],"below":[]}]}
+青芦湾 {"route":[0,0,0,0,0],"actual":0,"alternative":8,"changes":[{"turn":2,"from":0,"to":3}],"checkpoints":[{"at":5,"min":7,"max":10,"landed":0,"above":[4,4,4,4,2,3,3,1],"below":[]}]}
+红砖水塔 {"route":[0,0,0,0,2,3],"actual":8,"alternative":0,"changes":[{"turn":6,"from":3,"to":1}],"checkpoints":[{"at":3,"min":1,"max":3,"landed":0,"above":[],"below":[2,3,3,4,4,5,6,6]},{"at":6,"min":7,"max":9,"landed":8,"above":[],"below":[]}]}
+红砖水塔 {"route":[0,0,0,0,0,0],"actual":3,"alternative":7,"changes":[{"turn":6,"from":0,"to":3}],"checkpoints":[{"at":3,"min":1,"max":3,"landed":0,"above":[],"below":[2,3,3,4,4,5,6,6]},{"at":6,"min":7,"max":9,"landed":3,"above":[2,1,2,1,1],"below":[]}]}
+灯船外港 {"route":[0,0,0,0,0,2,1],"actual":9,"alternative":0,"changes":[{"turn":7,"from":1,"to":3}],"checkpoints":[{"at":4,"min":8,"max":10,"landed":0,"above":[3,2,3,2,2,2,2,1,1],"below":[]},{"at":7,"min":3,"max":5,"landed":9,"above":[],"below":[]}]}
+灯船外港 {"route":[0,0,0,0,0,0,0],"actual":7,"alternative":8,"changes":[{"turn":6,"from":0,"to":1}],"checkpoints":[{"at":4,"min":8,"max":10,"landed":0,"above":[3,2,3,2,2,2,2,1,1],"below":[]},{"at":7,"min":3,"max":5,"landed":7,"above":[],"below":[1,1]}]}
+Two-edit regression: no legal one-edit improvement; jointly replacing moves 4 and 5 takes 0 to 8.

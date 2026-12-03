@@ -1,0 +1,27 @@
+{
+  "node": 7,
+  "path": [
+    "turn#1",
+    "take#1",
+    "turn#1",
+    "take#1"
+  ],
+  "source_params": [
+    "x",
+    "y"
+  ],
+  "target_params": [
+    "x",
+    "y"
+  ],
+  "matrix": {
+    "source": "turn",
+    "target": "turn",
+    "rows": [
+      "<.",
+      ".<"
+    ],
+    "prefix": 5,
+    "edge": "take#1"
+  }
+}

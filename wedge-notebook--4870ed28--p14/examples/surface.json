@@ -1,0 +1,19 @@
+{
+  "title": "一块面积在投影下还剩多少？",
+  "spaces": {"ambient": ["dx", "dy", "dz"], "sheet": ["du", "dv"], "line": ["dt"]},
+  "maps": {
+    "patch": {"from": "sheet", "to": "ambient", "matrix": [[1,1],[2,-1],[0,"1/2"]]},
+    "crease": {"from": "line", "to": "sheet", "matrix": [[1],[2]]}
+  },
+  "cells": [
+    {"id": "alpha", "op": "form", "space": "ambient", "terms": [["1/2",["dx"]],[1,["dy"]]]},
+    {"id": "beta", "op": "form", "space": "ambient", "terms": [[1,["dx"]],[2,["dy"]],[1,["dz"]]]},
+    {"id": "area", "op": "wedge", "left": "alpha", "right": "beta"},
+    {"id": "bias", "op": "form", "space": "ambient", "terms": [["2/3",[]]]},
+    {"id": "reading", "op": "add", "left": "area", "right": "bias"},
+    {"id": "on_sheet", "op": "pullback", "map": "patch", "input": "reading"},
+    {"id": "surface_area", "op": "grade", "degree": 2, "input": "on_sheet"},
+    {"id": "on_line", "op": "pullback", "map": "crease", "input": "on_sheet"},
+    {"id": "baseline", "op": "grade", "degree": 0, "input": "on_line"}
+  ]
+}

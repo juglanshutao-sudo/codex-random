@@ -1,0 +1,14 @@
+reopened 2 9 2 {'10.0': 8, '350.0': 4}
+reopened 7 9 2 {'10.0': 8, '350.0': 4}
+PCM oracle [(732, 0), (-1745, -195), (-397, -374), (1014, 2188), (2197, 1953), (1648, -549), (-275, 4791), (3571, -397), (0, 0)] max errors [0, 0]
+external decoder pcm_s16le,8000,2,9
+existing destination 2 bytes preserved True
+conflicting keys 2 published False stderr scene error: scene.json: repeated JSON field 'deg'
+rate mismatch 2 published False scene error: ir0.wav: sample rate 16000 differs from source 8000
+FFmpeg headphone static overlap 2048 frames; first 3 [(8192, 0), (0, 4096), (1024, -2048)] [(8192, 0), (0, 4096), (1024, -2048)] max PCM error 0 renderer tail 1023
+replay 0 {   "verified": true,   "input_files": 13,   "frames": 132347,   "sha256": "330c39d9deae50e2bae80fcac9dbb9be6b52fdd065dbc9785a3157c717aea277" }
+replay 2 replay error: saved stereo.wav differs from replay
+replay 2 replay error: saved report differs from replay: output_frames
+replay 2 replay error: saved report differs from replay: input_sha256
+extra null report field:
+replay 2 replay error: saved report differs from replay: unrecorded

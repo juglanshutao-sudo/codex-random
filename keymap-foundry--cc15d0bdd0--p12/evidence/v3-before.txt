@@ -1,0 +1,15 @@
+======================================================================
+ERROR: test_declared_map_pads_trailing_holes (test_foundry.Interchange.test_declared_map_pads_trailing_holes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/test_foundry.py", line 139, in test_declared_map_pads_trailing_holes
+    k = read_keyboard(p)
+        ^^^^^^^^^^^^^^^^
+  File "/workspace/batch-cc15d0bdd0/keymap-foundry--cc15d0bdd0--p12/scala_map.py", line 100, in read_keyboard
+    raise ValueError(f"{path}: expected {size} mapping entries, got {len(rows)-7}")
+ValueError: /tmp/tmp_lklslsy/partial.kbm: expected 4 mapping entries, got 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (errors=1)

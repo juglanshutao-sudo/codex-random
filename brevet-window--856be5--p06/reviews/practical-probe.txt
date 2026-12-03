@@ -1,0 +1,83 @@
+/tmp/practical-repeat-06-7h1n54bu
+> main.py /tmp/practical-repeat-06-7h1n54bu/event.json /tmp/practical-repeat-06-7h1n54bu/route.csv --print rider => 0 
+BREVET WINDOW  /  RIDER CONTROL CARD
+July 600 / Training worksheet | ACP 200 km | route 240 km
+Official start   2026-07-06 05:00-04:00 (America/New_York)
+Card 1 of 2   Rider ____________________   RUSA # __________
+Visit controls in order. Intermediate times guide pacing. Follow the listed proof
+             instructions.
+
+S   Start   |   Timed start
+0 km cumulative | Road
+Local zone   America/New_York
+Opens        2026-07-06 05:00-04:00   (+00:00)
+Closes       2026-07-06 06:00-04:00   (+01:00)
+Proof        Stamp
+Support      No staffed service listed.
+Passage date/time ____________________  Stamp / initials ____________________
+
+B   Early   |   Advisory pacing
+50 km cumulative | Road
+Local zone   America/New_York
+Opens        2026-07-06 06:28-04:00   (+01:28)
+Closes       2026-07-06 08:30-04:00   (+03:30)
+Proof        Stamp
+Support      No staffed service listed.
+Passage date/time ____________________  Stamp / initials ____________________
+
+BREVET WINDOW  /  RIDER CONTROL CARD
+July 600 / Training worksheet | ACP 200 km | route 240 km
+Official start   2026-07-06 05:00-04:00 (America/New_York)
+Card 2 of 2   Rider ____________________   RUSA # __________
+Visit controls in order. Intermediate times guide pacing. Follow the listed proof
+             instructions.
+
+C   Late   |   Advisory pacing
+230 km cumulative | Road
+Local zone   America/New_York
+Opens        2026-07-06 11:49-04:00   (+06:49)
+Closes       2026-07-06 20:20-04:00   (+15:20)
+Proof        Stamp
+Advisory closing extends past the official event finish: 2026-07-06 18:30-04:00
+Support      No staffed service listed.
+Passage date/time ____________________  Stamp / initials ____________________
+
+F   End   |   Timed finish
+240 km cumulative | Road
+Local zone   America/New_York
+Opens        2026-07-06 10:53-04:00   (+05:53)
+Closes       2026-07-06 18:30-04:00   (+13:30)
+Proof        Stamp
+Support      No staffed service listed.
+Passage date/time ____________________  Stamp / initials ____________________
+
+Rider signature at finish ____________________________________
+
+> main.py /tmp/practical-repeat-06-7h1n54bu/event.json /tmp/practical-repeat-06-7h1n54bu/route.csv --out /tmp/practical-repeat-06-7h1n54bu/works.zip => 0 
+None event,nominal_km,actual_total_km,station,name,timezone,role,timing,raw_distance,unit,actual_km,timing_km,address,proof,opens,closes,opens_elapsed_min,closes_elapsed_min,rules,official_finish,pacing_past_finish
+July 600 / Training worksheet,200,240,S,Start,America/New_York,start,Timed start,0,km,0,0,Road,Stamp,2026-07-06 05:00-04:00,2026-07-06 06:00-04:00,0,60,START CARD SUPPORT,2026-07-06 18:30-04:00,False
+July 600 / Training worksheet,200,240,B,Early,America/New_York,control,Advisory pacing,50,km,50,50,Road,Stamp,2026-07-06 06:28-04:00,2026-07-06 08:30-04:00,88,210,PACE KM BANDS SUPPORT EARLY,2026-07-06 18:30-04:00,False
+July 600 / Training worksheet,200,240,C,Late,America/New_York,control,Advisory pacing,230,km,230,230,Road,Stamp,2026-07-06 11:49-04:00,2026-07-06 20:20-04:00,409,920,PACE KM BANDS SUPPORT,2026-07-06 18:30-04:00,True
+July 600 / Training worksheet,200,240,F,End,America/New_York,finish,Timed finish,240,km,240,200,Road,Stamp,2026-07-06 10:53-04:00,2026-07-06 18:30-04:00,353,810,FINISH BANDS CARD SUPPORT,2026-07-06 18:30-04:00,False
+
+> main.py /tmp/practical-repeat-06-7h1n54bu/mistake.json /tmp/practical-repeat-06-7h1n54bu/route.csv --out /tmp/practical-repeat-06-7h1n54bu/works.zip => 2 brevet-window: /tmp/practical-repeat-06-7h1n54bu/mistake.json: use YYYY-MM-DDTHH:MM with an optional numeric UTC offset
+> main.py /tmp/practical-repeat-06-7h1n54bu/event.json /tmp/practical-repeat-06-7h1n54bu/route.csv --shifts /tmp/practical-repeat-06-7h1n54bu/badshift.csv --out /tmp/practical-repeat-06-7h1n54bu/works.zip => 2 brevet-window: /tmp/practical-repeat-06-7h1n54bu/badshift.csv:2: use YYYY-MM-DDTHH:MM with an optional numeric UTC offset
+preserved True
+> main.py examples/fold-event.json examples/fold-route.csv --shifts examples/fold-shifts.csv --print stations => 0 
+WINDOW COVERAGE  /  60 min staffed, 0 min uncovered
+WINDOW COVERAGE  /  0 min staffed, 199 min uncovered
+WINDOW COVERAGE  /  457 min staffed, 0 min uncovered
+g.test_route_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.460s
+
+OK
+
+
+V3 independent checks
+Conflict {'lead': 'Sam', 'station_a': 'LAKE', 'station_b': 'MILL', 'start_utc': '2026-07-06T11:30:00+00:00', 'end_utc': '2026-07-06T12:30:00+00:00', 'overlap_minutes': '60'}
+Conflict {'lead': 'Sam', 'station_a': 'MILL', 'station_b': 'RIDGE', 'start_utc': '2026-07-06T12:30:00+00:00', 'end_utc': '2026-07-06T13:00:00+00:00', 'overlap_minutes': '30'}
+Expected unique-minute totals {('Sam', 'LAKE', 'MILL'): 60, ('Sam', 'MILL', 'RIDGE'): 30} ; actual {('Sam', 'LAKE', 'MILL'): 60, ('Sam', 'MILL', 'RIDGE'): 30}
+Duty rows preserved 6
+Cross-timezone overlap, duplicate services, third station, boundary handoff and distinct lead passed.

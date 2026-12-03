@@ -1,0 +1,16 @@
+test_closed_certificate (test_freshword.FreshTests.test_closed_certificate) ... ok
+test_empty_and_nonminimal (test_freshword.FreshTests.test_empty_and_nonminimal) ... ok
+test_seeded_differential (test_freshword.FreshTests.test_seeded_differential) ... ok
+test_third_atom (test_freshword.FreshTests.test_third_atom) ... ok
+test_witness_tamper (test_freshword.FreshTests.test_witness_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
+{"verified": "different", "shortest_length": 3}
+{"verified": "equivalent", "closed_orbits": 5}
+replay status 0
+replay verdicts False False
+check: unknown certificate format
+check status 2

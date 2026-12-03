@@ -1,0 +1,11 @@
+bison /tmp/tmpsk0zybp6/review.y: warning: 1 reduce/reduce conflict [-Wconflicts-rr]
+/tmp/tmpsk0zybp6/review.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+/tmp/tmpsk0zybp6/review.y:11.4-7: warning: rule useless in parser due to conflicts [-Wother]
+   11 | B: atom ;
+      |    ^~~~
+
+canonical symbols ['L', 'atom'] context {'status': 'verified', 'source': 7, 'prefix': ['op', 'cl', 'atom'], 'lookahead': '$', 'position': 3, 'stack': [0, 1, 7], 'steps': [{'state': 0, 'position': 0, 'lookahead': 'op', 'kind': 'shift', 'value': 4}, {'state': 4, 'position': 1, 'lookahead': 'cl', 'kind': 'shift', 'value': 9}, {'state': 9, 'position': 2, 'lookahead': 'atom', 'kind': 'reduce', 'value': 5}, {'state': 2, 'position': 2, 'lookahead': 'atom', 'kind': 'reduce', 'value': 3}, {'state': 1, 'position': 2, 'lookahead': 'atom', 'kind': 'shift', 'value': 7}], 'endpoint_actions': [{'kind': 'reduce', 'value': 6}, {'kind': 'reduce', 'value': 7}]}
+lalr symbols ['L', 'atom'] context {'status': 'verified', 'source': 7, 'prefix': ['op', 'cl', 'atom'], 'lookahead': '$', 'position': 3, 'stack': [0, 1, 7], 'steps': [{'state': 0, 'position': 0, 'lookahead': 'op', 'kind': 'shift', 'value': 4}, {'state': 4, 'position': 1, 'lookahead': 'cl', 'kind': 'shift', 'value': 9}, {'state': 9, 'position': 2, 'lookahead': 'atom', 'kind': 'reduce', 'value': 5}, {'state': 2, 'position': 2, 'lookahead': 'atom', 'kind': 'reduce', 'value': 3}, {'state': 1, 'position': 2, 'lookahead': 'atom', 'kind': 'shift', 'value': 7}], 'endpoint_actions': [{'kind': 'reduce', 'value': 6}, {'kind': 'reduce', 'value': 7}]}
+PASS Bison prefix ['op', 'cl', 'atom'] steps [('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('reduce', 3), ('shift', 'atom')] endpoint rules [6, 7]
+PASS Bison prefix ['op', 'cl', 'op', 'cl', 'op', 'cl', 'atom'] steps [('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('reduce', 3), ('reduce', 4), ('reduce', 4), ('shift', 'atom')] endpoint rules [6, 7]
+PASS budget and rejected candidate no_action

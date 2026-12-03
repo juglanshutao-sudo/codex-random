@@ -1,0 +1,107 @@
+{
+  "schema": "relation-walks/2",
+  "graph_sha256": "96b8c1b3bff3cddea61a1d6aeaf477a1a4ba3c4747ae9ce7713043ea56eba3cd",
+  "start": "xml98",
+  "expression": "(^priorEdition)*/editor",
+  "hits": [
+    {
+      "node": "bray",
+      "name": "Tim Bray",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-bray",
+          "direction": "+",
+          "from": "xml98",
+          "to": "bray",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
+        }
+      ]
+    },
+    {
+      "node": "maler",
+      "name": "Eve Maler",
+      "length": 2,
+      "steps": [
+        {
+          "edge": "xml00-prior",
+          "direction": "-",
+          "from": "xml98",
+          "to": "xml00",
+          "label": "priorEdition",
+          "source": "本地旧卡 XML-2000（尚缺原文定位）"
+        },
+        {
+          "edge": "xml00-maler",
+          "direction": "+",
+          "from": "xml00",
+          "to": "maler",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/2000/REC-xml-20001006"
+        }
+      ]
+    },
+    {
+      "node": "paoli",
+      "name": "Jean Paoli",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-paoli",
+          "direction": "+",
+          "from": "xml98",
+          "to": "paoli",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
+        }
+      ]
+    },
+    {
+      "node": "sperberg",
+      "name": "C. M. Sperberg-McQueen",
+      "length": 1,
+      "steps": [
+        {
+          "edge": "xml98-sperberg",
+          "direction": "+",
+          "from": "xml98",
+          "to": "sperberg",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/1998/REC-xml-19980210"
+        }
+      ]
+    },
+    {
+      "node": "yergeau",
+      "name": "François Yergeau",
+      "length": 3,
+      "steps": [
+        {
+          "edge": "xml00-prior",
+          "direction": "-",
+          "from": "xml98",
+          "to": "xml00",
+          "label": "priorEdition",
+          "source": "本地旧卡 XML-2000（尚缺原文定位）"
+        },
+        {
+          "edge": "xml04-prior",
+          "direction": "-",
+          "from": "xml00",
+          "to": "xml04",
+          "label": "priorEdition",
+          "source": "https://www.w3.org/TR/2004/REC-xml-20040204/"
+        },
+        {
+          "edge": "xml04-yergeau",
+          "direction": "+",
+          "from": "xml04",
+          "to": "yergeau",
+          "label": "editor",
+          "source": "https://www.w3.org/TR/2004/REC-xml-20040204/"
+        }
+      ]
+    }
+  ]
+}

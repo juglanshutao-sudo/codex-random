@@ -1,0 +1,333 @@
+{
+  "python": "3.12.14",
+  "system": "Linux",
+  "seed": 733,
+  "full_witness_comparisons": 1760,
+  "sha256": "e5e998d4d4d789b104769d3a4f3021102a4d0792ae68900f53f2b72aff532074",
+  "repeats": 3,
+  "unit": "milliseconds",
+  "scaling": [
+    {
+      "groups": 64,
+      "width": 63,
+      "scanner_atom_reads_profiled": 2080,
+      "scanner_ms": [
+        0.7545,
+        0.8292,
+        0.7136
+      ],
+      "indexed_render_ms": [
+        0.0745,
+        0.0703,
+        0.0991
+      ],
+      "build_and_render_ms": [
+        0.1011,
+        0.0962,
+        0.1588
+      ]
+    },
+    {
+      "groups": 64,
+      "width": 64,
+      "scanner_atom_reads_profiled": 2080,
+      "scanner_ms": [
+        0.7027,
+        0.7221,
+        0.7308
+      ],
+      "indexed_render_ms": [
+        0.0588,
+        0.0564,
+        0.0558
+      ],
+      "build_and_render_ms": [
+        0.1002,
+        0.0853,
+        0.153
+      ]
+    },
+    {
+      "groups": 128,
+      "width": 127,
+      "scanner_atom_reads_profiled": 8256,
+      "scanner_ms": [
+        3.1524,
+        3.1643,
+        3.358
+      ],
+      "indexed_render_ms": [
+        0.153,
+        0.1389,
+        0.1378
+      ],
+      "build_and_render_ms": [
+        0.3649,
+        0.1889,
+        0.2072
+      ]
+    },
+    {
+      "groups": 128,
+      "width": 128,
+      "scanner_atom_reads_profiled": 8256,
+      "scanner_ms": [
+        2.8443,
+        4.9725,
+        4.8692
+      ],
+      "indexed_render_ms": [
+        0.1503,
+        0.1126,
+        0.1135
+      ],
+      "build_and_render_ms": [
+        2.244,
+        0.1709,
+        0.2469
+      ]
+    },
+    {
+      "groups": 256,
+      "width": 255,
+      "scanner_atom_reads_profiled": null,
+      "scanner_ms": [
+        19.0479,
+        12.9678,
+        12.6462
+      ],
+      "indexed_render_ms": [
+        0.4327,
+        0.5181,
+        0.4082
+      ],
+      "build_and_render_ms": [
+        0.3938,
+        0.4106,
+        0.3784
+      ]
+    },
+    {
+      "groups": 256,
+      "width": 256,
+      "scanner_atom_reads_profiled": null,
+      "scanner_ms": [
+        10.5612,
+        10.6797,
+        11.1647
+      ],
+      "indexed_render_ms": [
+        0.3305,
+        0.2351,
+        0.5018
+      ],
+      "build_and_render_ms": [
+        0.5089,
+        0.5952,
+        0.337
+      ]
+    },
+    {
+      "groups": 512,
+      "width": 511,
+      "scanner_atom_reads_profiled": null,
+      "scanner_ms": [
+        45.4932,
+        46.9724,
+        60.5509
+      ],
+      "indexed_render_ms": [
+        1.0876,
+        0.8381,
+        0.6584
+      ],
+      "build_and_render_ms": [
+        1.0434,
+        0.9442,
+        0.9066
+      ]
+    },
+    {
+      "groups": 512,
+      "width": 512,
+      "scanner_atom_reads_profiled": null,
+      "scanner_ms": [
+        45.4813,
+        46.6605,
+        52.6226
+      ],
+      "indexed_render_ms": [
+        0.8813,
+        2.0701,
+        0.556
+      ],
+      "build_and_render_ms": [
+        0.7964,
+        4.9042,
+        0.8047
+      ]
+    },
+    {
+      "groups": 1024,
+      "width": 1023,
+      "scanner_atom_reads_profiled": null,
+      "scanner_ms": [
+        187.6663,
+        182.0892,
+        185.5159
+      ],
+      "indexed_render_ms": [
+        1.5629,
+        1.378,
+        1.3905
+      ],
+      "build_and_render_ms": [
+        1.8794,
+        1.809,
+        1.9462
+      ]
+    },
+    {
+      "groups": 1024,
+      "width": 1024,
+      "scanner_atom_reads_profiled": null,
+      "scanner_ms": [
+        180.5785,
+        253.3893,
+        191.0722
+      ],
+      "indexed_render_ms": [
+        2.5431,
+        1.2643,
+        1.0976
+      ],
+      "build_and_render_ms": [
+        2.5562,
+        1.7435,
+        3.079
+      ]
+    }
+  ],
+  "tiny_input": {
+    "renders_per_trial": 500,
+    "scanner_ms": [
+      2.6991,
+      2.4877,
+      2.5082
+    ],
+    "cold_index_ms": [
+      14.8054,
+      3.6041,
+      3.7754
+    ]
+  },
+  "real_call_legal_choices": 3,
+  "cost_order": [
+    "sum_excess_columns",
+    "line_count"
+  ],
+  "real_call": [
+    {
+      "width": 25,
+      "greedy": [
+        0,
+        7
+      ],
+      "best": [
+        0,
+        7
+      ],
+      "other": [
+        29,
+        1
+      ],
+      "best_text": "print(\n  json.dumps(\n    report,\n    indent=2,\n    ensure_ascii=True\n  )\n)",
+      "other_text": "print(json.dumps(report, indent=2, ensure_ascii=True))"
+    },
+    {
+      "width": 48,
+      "greedy": [
+        0,
+        7
+      ],
+      "best": [
+        0,
+        7
+      ],
+      "other": [
+        6,
+        1
+      ],
+      "best_text": "print(\n  json.dumps(\n    report,\n    indent=2,\n    ensure_ascii=True\n  )\n)",
+      "other_text": "print(json.dumps(report, indent=2, ensure_ascii=True))"
+    },
+    {
+      "width": 49,
+      "greedy": [
+        0,
+        3
+      ],
+      "best": [
+        0,
+        3
+      ],
+      "other": [
+        5,
+        1
+      ],
+      "best_text": "print(\n  json.dumps(report, indent=2, ensure_ascii=True)\n)",
+      "other_text": "print(json.dumps(report, indent=2, ensure_ascii=True))"
+    },
+    {
+      "width": 53,
+      "greedy": [
+        0,
+        3
+      ],
+      "best": [
+        0,
+        3
+      ],
+      "other": [
+        1,
+        1
+      ],
+      "best_text": "print(\n  json.dumps(report, indent=2, ensure_ascii=True)\n)",
+      "other_text": "print(json.dumps(report, indent=2, ensure_ascii=True))"
+    },
+    {
+      "width": 54,
+      "greedy": [
+        0,
+        1
+      ],
+      "best": [
+        0,
+        1
+      ],
+      "other": [
+        0,
+        7
+      ],
+      "best_text": "print(json.dumps(report, indent=2, ensure_ascii=True))",
+      "other_text": "print(\n  json.dumps(\n    report,\n    indent=2,\n    ensure_ascii=True\n  )\n)"
+    },
+    {
+      "width": 60,
+      "greedy": [
+        0,
+        1
+      ],
+      "best": [
+        0,
+        1
+      ],
+      "other": [
+        0,
+        7
+      ],
+      "best_text": "print(json.dumps(report, indent=2, ensure_ascii=True))",
+      "other_text": "print(\n  json.dumps(\n    report,\n    indent=2,\n    ensure_ascii=True\n  )\n)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "batch_id": "20261202-f76466f912",
+  "project_id": "20261202-f76466f912-P06",
+  "title": "Gran 滴定簿",
+  "category": "C",
+  "core_mechanism": "稀释修正 Gran F1 酸端回归与选窗敏感度",
+  "keywords": [
+    "水化学",
+    "滴定",
+    "Gran",
+    "碱度",
+    "ANC",
+    "实验室",
+    "CLI"
+  ],
+  "status": "已完成研发与独立终验",
+  "version": "V3",
+  "run": "python3 -B gran.py examples/hansen.json examples/hansen.csv --out result-hansen",
+  "demo": "evidence/hansen-v3/report.txt",
+  "review": "../_lab/batches/20261202-f76466f912/reviews/P06/README.md",
+  "audience": "水样分析者复核滴定数据窗口",
+  "main_user_action": "输入逐次加酸体积及 pH，检查 Gran 线性区间敏感性",
+  "inputs_outputs": "滴定 CSV → 当量体积、碱度、逐窗诊断与可重算表",
+  "path": "gran-intercept--f76466f912--p06",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "delivery_summary": "以公开实测 26 点复算酸端 Gran 截距，并分开量化换窗和单点对端点的影响。",
+  "limits": "仅酸端 F1；输入酸浓度和窗口假设会影响结果。",
+  "reviewed_tree": "1df9437ea6e945e7005feee666519a59fbd628f3",
+  "review_reports": [
+    {
+      "reviewer": "/root/qa_field",
+      "report": "reviews/P06/external/final.md"
+    },
+    {
+      "reviewer": "/root",
+      "report": "reviews/P06/field/final.md"
+    }
+  ],
+  "verified_code_commit": "8f4cdf022c08d1c6cc772f8436a31d6d161f040a"
+}

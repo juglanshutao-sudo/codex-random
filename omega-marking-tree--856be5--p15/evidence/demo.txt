@@ -1,0 +1,155 @@
+
+ring
+PLACES idle | busy
+TREE complete • 5 nodes
+  #0    root  [2, 0]
+  #1    #0 --start--> #1  [1, 1]
+  #2    #1 --start--> #2  [0, 2]
+  #3    #1 --finish--> #3  [2, 0]
+        closes on #0
+  #4    #2 --finish--> #4  [1, 1]
+        closes on #1
+TARGETS
+  [0, 2]  covered at #2
+    concrete ['start', 'start'] → [0, 2]
+  [1, 2]  uncoverable
+  [1, 1]  covered at #1
+    concrete ['start'] → [1, 1]
+BOUNDS
+  idle  bounded (max 2)
+  busy  bounded (max 2)
+{
+  "verified": true,
+  "complete": true,
+  "nodes_checked": 5,
+  "edges_checked": 4,
+  "accelerations_checked": 0,
+  "traces_replayed": 2,
+  "open_edges": 0
+}
+
+pipeline
+PLACES raw | finished
+TREE complete • 6 nodes
+  #0    root  [0, 0]
+  #1    #0 --supply--> #1  ['ω', 0]
+        after firing [2, 0]
+        compare ancestor #0 → ω in raw
+  #2    #1 --supply--> #2  ['ω', 0]
+        closes on #1
+  #3    #1 --assemble--> #3  ['ω', 'ω']
+        after firing ['ω', 1]
+        compare ancestor #1 → ω in finished
+  #4    #3 --supply--> #4  ['ω', 'ω']
+        closes on #3
+  #5    #3 --assemble--> #5  ['ω', 'ω']
+        closes on #3
+TARGETS
+  [0, 3]  covered at #3
+    concrete ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble', 'assemble'] → [1, 3]
+  [4, 2]  covered at #3
+    concrete ['supply', 'supply', 'supply', 'supply', 'supply', 'assemble', 'assemble'] → [4, 2]
+BOUNDS
+  raw  unbounded (first ω at #1)
+  finished  unbounded (first ω at #3)
+{
+  "verified": true,
+  "complete": true,
+  "nodes_checked": 6,
+  "edges_checked": 5,
+  "accelerations_checked": 2,
+  "traces_replayed": 2,
+  "open_edges": 0
+}
+
+exclusive
+PLACES idle | mode_a | mode_b | stock_a | stock_b
+TREE complete • 7 nodes
+  #0    root  [1, 0, 0, 0, 0]
+  #1    #0 --choose_a--> #1  [0, 1, 0, 0, 0]
+  #2    #0 --choose_b--> #2  [0, 0, 1, 0, 0]
+  #3    #1 --make_a--> #3  [0, 1, 0, 'ω', 0]
+        after firing [0, 1, 0, 1, 0]
+        compare ancestor #1 → ω in stock_a
+  #4    #2 --make_b--> #4  [0, 0, 1, 0, 'ω']
+        after firing [0, 0, 1, 0, 1]
+        compare ancestor #2 → ω in stock_b
+  #5    #3 --make_a--> #5  [0, 1, 0, 'ω', 0]
+        closes on #3
+  #6    #4 --make_b--> #6  [0, 0, 1, 0, 'ω']
+        closes on #4
+TARGETS
+  [0, 0, 0, 3, 0]  covered at #3
+    concrete ['choose_a', 'make_a', 'make_a', 'make_a'] → [0, 1, 0, 3, 0]
+  [0, 0, 0, 0, 4]  covered at #4
+    concrete ['choose_b', 'make_b', 'make_b', 'make_b', 'make_b'] → [0, 0, 1, 0, 4]
+  [0, 0, 0, 1, 1]  uncoverable
+BOUNDS
+  idle  bounded (max 1)
+  mode_a  bounded (max 1)
+  mode_b  bounded (max 1)
+  stock_a  unbounded (first ω at #3)
+  stock_b  unbounded (first ω at #4)
+{
+  "verified": true,
+  "complete": true,
+  "nodes_checked": 7,
+  "edges_checked": 6,
+  "accelerations_checked": 2,
+  "traces_replayed": 2,
+  "open_edges": 0
+}
+
+producer
+PLACES buffer
+TREE complete • 3 nodes
+  #0    root  [1]
+  #1    #0 --duplicate--> #1  ['ω']
+        after firing [2]
+        compare ancestor #0 → ω in buffer
+  #2    #1 --duplicate--> #2  ['ω']
+        closes on #1
+TARGETS
+  [5]  covered at #1
+    concrete ['duplicate', 'duplicate', 'duplicate', 'duplicate'] → [5]
+  [1000000]  covered at #1
+    symbolic proof only (no sampled trace)
+BOUNDS
+  buffer  unbounded (first ω at #1)
+{
+  "verified": true,
+  "complete": true,
+  "nodes_checked": 3,
+  "edges_checked": 2,
+  "accelerations_checked": 1,
+  "traces_replayed": 1,
+  "open_edges": 0
+}
+
+node budget = 2
+PLACES raw | finished
+TREE partial (node budget) • 2 nodes
+  #0    root  [0, 0]
+  #1    #0 --supply--> #1  ['ω', 0]
+        after firing [2, 0]
+        compare ancestor #0 → ω in raw
+        open transitions: supply, assemble
+TARGETS
+  [0, 3]  unknown
+  [4, 2]  unknown
+BOUNDS
+  raw  unbounded (first ω at #1)
+  finished  unknown
+{
+  "verified": true,
+  "complete": false,
+  "nodes_checked": 2,
+  "edges_checked": 1,
+  "accelerations_checked": 1,
+  "traces_replayed": 0,
+  "open_edges": 2
+}
+
+unsupported reset arc
+invalid: transitions[0]: unsupported ['reset'] / missing [] keys
+diagnosed, exit 2

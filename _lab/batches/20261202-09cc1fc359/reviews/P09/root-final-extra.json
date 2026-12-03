@@ -1,0 +1,82 @@
+{
+  "reviewer": "/root",
+  "commit": "daee5f4b9368bcd9c00681c6fdbb0b0e58f8219f",
+  "tree": "d1f09fb8914d1b99edd18a065f164ac27cf0b1eb",
+  "passed": true,
+  "result": "原始快照重放通过，注入相互矛盾的根字段和另一个嵌套重复键均以 2 拒绝。另造四约束问题：遍历全部 24 个排序，其中 12 个与训练集相容；逐一核对每个候选的判定及每一条胜者排序。",
+  "observations": [
+    {
+      "args": [
+        "-m",
+        "unittest",
+        "discover"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.204s\n\nOK\n"
+    },
+    {
+      "args": [
+        "strata.py",
+        "solve",
+        "examples/lesson.tsv",
+        "--save",
+        "$TMP/snapshot.json"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "RANKED · strict winners explained\nLevel 1   NoCoda | Fill\nLevel 2   Parse\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tNoCoda\tParse\tFill\tdecision\n/pat/\t[pa]@2\t[pat]@3\tW\tL\t=\tlevel 1 · NoCoda\n/pat/\t[pa]@2\t[pa.tə]@4\t=\tL\tW\tlevel 1 · Fill\n/pa/\t[pa]@6\t[p]@7\tW\tW\t=\tlevel 1 · NoCoda\n/pa/\t[pa]@6\t[pa.ə]@8\t=\t=\tW\tlevel 1 · Fill\n"
+    },
+    {
+      "args": [
+        "strata.py",
+        "replay",
+        "$TMP/snapshot.json"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "Replay verified · source and analysis agree\nRANKED · strict winners explained\nLevel 1   NoCoda | Fill\nLevel 2   Parse\n\nW = winner has fewer violations   L = more   = = equal\ninput\twinner@line\trival@line\tNoCoda\tParse\tFill\tdecision\n/pat/\t[pa]@2\t[pat]@3\tW\tL\t=\tlevel 1 · NoCoda\n/pat/\t[pa]@2\t[pa.tə]@4\t=\tL\tW\tlevel 1 · Fill\n/pa/\t[pa]@6\t[p]@7\tW\tW\t=\tlevel 1 · NoCoda\n/pa/\t[pa]@6\t[pa.ə]@8\t=\t=\tW\tlevel 1 · Fill\n"
+    },
+    {
+      "args": [
+        "strata.py",
+        "replay",
+        "$TMP/snapshot.json"
+      ],
+      "expected": 2,
+      "status": 2,
+      "output": "error: snapshot contains duplicate JSON key 'format'\n"
+    },
+    {
+      "args": [
+        "strata.py",
+        "replay",
+        "evidence/revision/duplicate-nested.json"
+      ],
+      "expected": 2,
+      "status": 2,
+      "output": "error: snapshot contains duplicate JSON key 'status'\n"
+    },
+    {
+      "args": [
+        "strata.py",
+        "predict",
+        "$TMP/tr.tsv",
+        "$TMP/q.tsv",
+        "--check",
+        "--json"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "     }\n        ]\n      },\n      {\n        \"candidate\": \"3\",\n        \"line\": 5,\n        \"possible\": false,\n        \"blocking_core\": [\n          {\n            \"source\": \"query\",\n            \"input\": \"z\",\n            \"winner_line\": 5,\n            \"rival_line\": 4,\n            \"signs\": \"L=LL\"\n          }\n        ]\n      }\n    ]\n  },\n  \"oracle\": {\n    \"admissible_orders\": 12,\n    \"unique_winner_orders\": {\n      \"z\": {\n        \"0\": 6,\n        \"1\": 6,\n        \"2\": 0,\n        \"3\": 0\n      }\n    },\n    \"tied_orders\": {\n      \"z\": 0\n    }\n  }\n}\n"
+    },
+    {
+      "args": [
+        "check_prediction.py"
+      ],
+      "expected": 0,
+      "status": 0,
+      "output": "{\n  \"seed\": 903,\n  \"exhaustive_tables\": 729,\n  \"seeded_tables\": 112,\n  \"infeasible_training_tables\": 257,\n  \"feasible_candidate_witnesses_checked\": 897,\n  \"candidate_decisions_checked\": 1425,\n  \"compatible_total_orders_scored\": 38546\n}\n"
+    }
+  ]
+}

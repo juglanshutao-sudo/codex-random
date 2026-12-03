@@ -1,0 +1,48 @@
+prior
+Independent A/B/I/h matches against holed rectangles and 4 integral transforms: 96
+Three-measurement impossible case (199/2,3,0): 2  input error: 100 separate rings need at least 300 boundary points
+Minimum boundary for 99 disjoint holes and one outer ring: 300
+
+additional
+(None, 24, None) matches 135 by h {1: 14, 0: 120, 2: 1}
+(20, None, None) matches 44 by h {0: 29, 1: 15}
+(None, None, 12) matches 72 by h {0: 43, 1: 27, 2: 2}
+(32, 32, None) matches 5 by h {1: 5}
+(32, 32, 16) matches 5 by h {1: 5}
+(None, 32, 16) matches 7 by h {1: 5, 2: 2}
+(1000, None, None) matches 0 by h {}
+(13, 24, 0) matches 1 by h {2: 1}
+unit-cell shapes independently tallied: 1313
+
+log
+h=0 rows=12 inference_hits=12 baseline_hits=12
+h=1 rows=12 inference_hits=12 baseline_hits=0
+h=2 rows=4 inference_hits=4 baseline_hits=0
+excluded two_components: expected one outer boundary, found 2
+excluded point_touch: rings 0 and 1: boundaries touch or cross
+excluded touching_holes: rings 1 and 2: boundaries touch or cross
+excluded edge_touch: rings 0 and 1: boundaries touch or cross
+excluded crossing_rings: rings 0 and 1: boundaries touch or cross
+excluded island: nested holes or islands exceed depth one
+excluded bow_tie: ring 0: self-intersection or self-touch
+excluded backtrack: ring 0: adjacent edges overlap
+
+tests
+test_cli_count_error_and_success (test_census.GeometricStudy.test_cli_count_error_and_success) ... ok
+test_collinear_vertices_and_closure (test_census.GeometricStudy.test_collinear_vertices_and_closure) ... ok
+test_component_counterexample (test_census.GeometricStudy.test_component_counterexample) ... ok
+test_concave_vertices_and_horizontal_shelf (test_census.GeometricStudy.test_concave_vertices_and_horizontal_shelf) ... ok
+test_half_open_rays (test_census.GeometricStudy.test_half_open_rays) ... ok
+test_invalid_topologies (test_census.GeometricStudy.test_invalid_topologies) ... ok
+test_labels_and_invariance (test_census.GeometricStudy.test_labels_and_invariance) ... ok
+test_large_translation_exact_arithmetic (test_census.GeometricStudy.test_large_translation_exact_arithmetic) ... ok
+test_measurement_twins_and_area_ambiguity (test_census.GeometricStudy.test_measurement_twins_and_area_ambiguity) ... ok
+test_reject_ill_formed_input (test_census.GeometricStudy.test_reject_ill_formed_input) ... ok
+test_boundary_impossible (test_witnesses.Witnesses.test_boundary_impossible) ... ok
+test_family_geometry (test_witnesses.Witnesses.test_family_geometry) ... ok
+test_missing_measurement (test_witnesses.Witnesses.test_missing_measurement) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.274s
+
+OK

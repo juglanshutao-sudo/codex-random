@@ -1,0 +1,40 @@
+[
+  {
+    "laptop1280x720": "confirmation visible without scrolling"
+  },
+  {
+    "localKeyboardAndMouse": "TC1/AC-EF-BC-CE-AD-DF-BD-AE-AB",
+    "multiTriangleCertificate": "败局证书\n\n点一条边，回看它接通的那一手。\n\nABC\nAB · 9\nBC · 3\nAC · 1\nABD\nAB · 9\nBD · 7\nAD · 5",
+    "illegalImportsRejected": 3,
+    "replayedPlies": 9
+  },
+  {
+    "computerResponse": "1 AB\n2 CE"
+  },
+  {
+    "challenges": [
+      {
+        "puzzle": 1,
+        "hint": "精确提示 · 可保胜\n\n建议 BD。双方各自求最快胜、最迟败，2 手后封盘。\n\nBD → AD\n比较所有首手 →",
+        "result": "败局证书\n\n点一条边，回看它接通的那一手。\n\nADE\nAD · 12\nDE · 10\nAE · 6\n残局目标达成"
+      },
+      {
+        "puzzle": 2,
+        "hint": "精确提示 · 可保胜\n\n建议 EF。双方各自求最快胜、最迟败，4 手后封盘。\n\nEF → AF → AB → AC\n比较所有首手 →",
+        "result": "败局证书\n\n点一条边，回看它接通的那一手。\n\nACE\nAC · 13\nCE · 3\nAE · 9\n残局目标达成"
+      },
+      {
+        "puzzle": 3,
+        "hint": "精确提示 · 延迟败局\n\n建议 AC。双方各自求最快胜、最迟败，5 手后封盘。\n\nAC → AE → CD → BF → AD\n比较所有首手 →",
+        "result": "败局证书\n\n点一条边，回看它接通的那一手。\n\nABD\nAB · 3\nBD · 1\nAD · 15\nACD\nAC · 11\nCD · 13\nAD · 15\n残局目标达成"
+      }
+    ]
+  },
+  {
+    "touch390": "败局证书\n\n点一条边，回看它接通的那一手。\n\nADE\nAD · 12\nDE · 10\nAE · 6\n残局目标达成",
+    "lampWidth": 44,
+    "horizontalOverflow": false,
+    "browser": "156.0.8078.79",
+    "errors": []
+  }
+]

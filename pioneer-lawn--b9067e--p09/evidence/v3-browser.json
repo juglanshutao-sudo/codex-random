@@ -1,0 +1,29 @@
+{
+  "chromium": "156.0.8078.79",
+  "runs": [
+    {
+      "viewport": "desktop",
+      "openingAccessibility": "- region \"四球球位\":\n  - list:\n    - listitem: B 蓝球 A6 主球\n    - listitem: R 红球 B6 活球 · 可碰\n    - listitem: Y 黄球 D5 活球\n    - listitem: K 黑球 H3 活球",
+      "afterFirstGate": "第 2 门 F4 → F3。蓝球在 E5，两步内可借黄球 F5。",
+      "winNote": "蓝球停在 F3，以 6 杆连过全部 2 门。球谱保留了每次分送的落点。",
+      "lostActual": "实战 · 红球 C6\n\n过门后断连，两步内没有可借活球。\n\n从蓝球 E5 量距\nR\n红球 C6\n3 步\n活\nY\n黄球 H2\n6 步\n活\nK\n黑球 I6\n5 步\n活",
+      "alternate": "试算 · 红球 F5\n\n过门后可借红球 F5。\n\n从蓝球 E5 量距\nR\n红球 F5\n1 步\n可借\nY\n黄球 H2\n6 步\n活\nK\n黑球 I6\n5 步\n活",
+      "studyAccessibility": "- dialog \"复盘接应球\":\n  - heading \"复盘接应球\" [level=2]\n  - button \"关闭接应球复盘\": ×\n  - paragraph: 保留蓝球落点，重打已经过门的一杆。比较同一门后的接应距离。\n  - text: 门前的贴球杆\n  - combobox \"门前的贴球杆\":\n    - option \"第 1 门 · 第 2 杆 · 蓝球 D5\" [selected]\n  - article:\n    - heading \"实战 · 红球 C6\" [level=3]\n    - paragraph: 过门后断连，两步内没有可借活球。\n    - text: 从蓝球 E5 量距\n    - list:\n      - listitem: R 红球 C6 3 步 活\n      - listitem: Y 黄球 H2 6 步 活\n      - listitem: K 黑球 I6 5 步 活\n  - text: 试另一处落点\n  - combobox \"试另一处落点\":\n    - option \"选择红球落点\"\n    - option \"C4\"\n    - option \"B5\"\n    - option \"C2\"\n    - option \"F5\" [selected]\n  - article:\n    - heading \"试算 · 红球 F5\" [level=3]\n    - paragraph: 过门后可借红球 F5。\n    - text: 从蓝球 E5 量距\n    - list:\n      - listitem: R 红球 F5 1 步 可借\n      - listitem: Y 黄球 H2 6 步 活\n      - listitem: K 黑球 I6 5 步 活",
+      "savedJournalUnchanged": true,
+      "studyAfterUndo": "hidden",
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "openingAccessibility": "- region \"四球球位\":\n  - list:\n    - listitem: B 蓝球 A6 主球\n    - listitem: R 红球 B6 活球 · 可碰\n    - listitem: Y 黄球 D5 活球\n    - listitem: K 黑球 H3 活球",
+      "afterFirstGate": "第 2 门 F4 → F3。蓝球在 E5，两步内可借黄球 F5。",
+      "winNote": "蓝球停在 F3，以 6 杆连过全部 2 门。球谱保留了每次分送的落点。",
+      "lostActual": "实战 · 红球 C6\n\n过门后断连，两步内没有可借活球。\n\n从蓝球 E5 量距\nR\n红球 C6\n3 步\n活\nY\n黄球 H2\n6 步\n活\nK\n黑球 I6\n5 步\n活",
+      "alternate": "试算 · 红球 F5\n\n过门后可借红球 F5。\n\n从蓝球 E5 量距\nR\n红球 F5\n1 步\n可借\nY\n黄球 H2\n6 步\n活\nK\n黑球 I6\n5 步\n活",
+      "studyAccessibility": "- dialog \"复盘接应球\":\n  - heading \"复盘接应球\" [level=2]\n  - button \"关闭接应球复盘\": ×\n  - paragraph: 保留蓝球落点，重打已经过门的一杆。比较同一门后的接应距离。\n  - text: 门前的贴球杆\n  - combobox \"门前的贴球杆\":\n    - option \"第 1 门 · 第 2 杆 · 蓝球 D5\" [selected]\n  - article:\n    - heading \"实战 · 红球 C6\" [level=3]\n    - paragraph: 过门后断连，两步内没有可借活球。\n    - text: 从蓝球 E5 量距\n    - list:\n      - listitem: R 红球 C6 3 步 活\n      - listitem: Y 黄球 H2 6 步 活\n      - listitem: K 黑球 I6 5 步 活\n  - text: 试另一处落点\n  - combobox \"试另一处落点\":\n    - option \"选择红球落点\"\n    - option \"C4\"\n    - option \"B5\"\n    - option \"C2\"\n    - option \"F5\" [selected]\n  - article:\n    - heading \"试算 · 红球 F5\" [level=3]\n    - paragraph: 过门后可借红球 F5。\n    - text: 从蓝球 E5 量距\n    - list:\n      - listitem: R 红球 F5 1 步 可借\n      - listitem: Y 黄球 H2 6 步 活\n      - listitem: K 黑球 I6 5 步 活",
+      "savedJournalUnchanged": true,
+      "studyAfterUndo": "hidden",
+      "pageErrors": []
+    }
+  ]
+}

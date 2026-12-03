@@ -1,0 +1,18 @@
+$ python -B -m unittest -v
+test_certificate_import_and_raw_inputs (test_entrypoints.ReplayTests.test_certificate_import_and_raw_inputs) ... ok
+test_closed_certificate (test_freshword.FreshTests.test_closed_certificate) ... ok
+test_empty_and_nonminimal (test_freshword.FreshTests.test_empty_and_nonminimal) ... ok
+test_seeded_differential (test_freshword.FreshTests.test_seeded_differential) ... ok
+test_third_atom (test_freshword.FreshTests.test_third_atom) ... ok
+test_witness_tamper (test_freshword.FreshTests.test_witness_tamper) ... ok
+test_closure_deletion_and_budget_mismatch (test_profiles.BudgetTests.test_closure_deletion_and_budget_mismatch) ... ok
+test_fewest_and_fastest_differ (test_profiles.BudgetTests.test_fewest_and_fastest_differ) ... ok
+test_fixed_domain_differential (test_profiles.BudgetTests.test_fixed_domain_differential) ... ok
+test_zero_names_and_all_equal (test_profiles.BudgetTests.test_zero_names_and_all_equal) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.265s
+
+OK
+
+Exit: 0

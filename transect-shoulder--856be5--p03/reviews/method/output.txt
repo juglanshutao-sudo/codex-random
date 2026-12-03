@@ -1,0 +1,33 @@
+[0, 1, 2, 3] {'n': 4, 'status': 'interior', 'sigma_m': 1.8708286933869704, 'esw_m': 2.3447360499173753, 'strip_per_km2': 20.0, 'corrected_per_km2': 852.9744744916925}
+[8, 23, 51, 66] {'n': 4, 'status': 'interior', 'sigma_m': 48.87481042428906, 'esw_m': 58.75920297998648, 'strip_per_km2': 20.0, 'corrected_per_km2': 34.03722138098443}
+[60, 65, 80] {'n': 3, 'status': 'flat', 'sigma_m': None, 'esw_m': 100, 'strip_per_km2': 15.0, 'corrected_per_km2': 15.0}
+[0] {'n': 1, 'status': 'all_center', 'sigma_m': None, 'esw_m': None, 'strip_per_km2': 5.0, 'corrected_per_km2': None}
+[0.01] {'n': 1, 'status': 'interior', 'sigma_m': 0.01, 'esw_m': 0.012533141373155001, 'strip_per_km2': 5.0, 'corrected_per_km2': 39894.22804014327}
+[] {'n': 0, 'status': 'empty', 'sigma_m': None, 'esw_m': None, 'strip_per_km2': 0.0, 'corrected_per_km2': 0.0}
+CLI ['distance_m,distance_m', '1,99'] 0 {
+  "n": 1,
+  "status": "flat",
+  "sigma_m": null,
+  "esw_m": 100.0,
+  "strip_per_km2": 5.0,
+  "corrected_per_km2": 5.0
+} 
+CLI ['distance_m,distance_m', '99,1'] 0 {
+  "n": 1,
+  "status": "interior",
+  "sigma_m": 1.0,
+  "esw_m": 1.2533141373155001,
+  "strip_per_km2": 5.0,
+  "corrected_per_km2": 398.94228040143275
+} 
+CLI ['distance_m', '5e-324'] 1  Traceback (most recent call last):
+  File "/workspace/recon-856be5fa6d/frozen-v1/transect-shoulder--856be5--p03/transect.py", line 62, in <module>
+    main()
+  File "/workspace/recon-856be5fa6d/frozen-v1/transect-shoulder--856be5--p03/transect.py", line 52, in main
+    output = fit(distances,a.length_km,a.width_m)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/recon-856be5fa6d/frozen-v1/transect-shoulder--856be5--p03/model.py", line 86, in fit
+    esw_m=esw, corrected_per_km2=n/(2*length*(esw/1000)))
+                                 ~^^~~~~~~~~~~~~~~~~~~~~
+ZeroDivisionError: float division by zero
+primary n, paired MAE gain and interval 400 10.332592285381558 [10.16573415 10.49945042]

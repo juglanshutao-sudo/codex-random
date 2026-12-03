@@ -1,0 +1,249 @@
+{
+  "bounded": {
+    "depth": 2,
+    "requested_horizon": 8,
+    "actions": 11,
+    "newly_reached_by_distance": [
+      1,
+      2,
+      10,
+      14,
+      18,
+      18,
+      26,
+      30,
+      32
+    ],
+    "states": 151,
+    "expanded_transitions": 1309,
+    "reached_fixed_point": false
+  },
+  "schedules": {
+    "harbor": {
+      "depth": 2,
+      "events": 16,
+      "writes": 3,
+      "reads": 3,
+      "collisions": 5,
+      "simultaneous_transfers": 0,
+      "write_wraps": 0,
+      "read_wraps": 0,
+      "blocked_full": 6,
+      "blocked_empty": 8,
+      "conservative_writes": 4,
+      "conservative_reads": 6,
+      "peak_occupancy": 2
+    },
+    "fast_writer": {
+      "depth": 4,
+      "events": 2400,
+      "writes": 185,
+      "reads": 181,
+      "collisions": 185,
+      "simultaneous_transfers": 0,
+      "write_wraps": 23,
+      "read_wraps": 22,
+      "blocked_full": 2215,
+      "blocked_empty": 4,
+      "conservative_writes": 543,
+      "conservative_reads": 3,
+      "peak_occupancy": 4
+    },
+    "fast_reader": {
+      "depth": 4,
+      "events": 2400,
+      "writes": 185,
+      "reads": 185,
+      "collisions": 185,
+      "simultaneous_transfers": 0,
+      "write_wraps": 23,
+      "read_wraps": 23,
+      "blocked_full": 0,
+      "blocked_empty": 2215,
+      "conservative_writes": 0,
+      "conservative_reads": 555,
+      "peak_occupancy": 1
+    },
+    "same_edges": {
+      "depth": 8,
+      "events": 800,
+      "writes": 800,
+      "reads": 796,
+      "collisions": 800,
+      "simultaneous_transfers": 796,
+      "write_wraps": 50,
+      "read_wraps": 49,
+      "blocked_full": 0,
+      "blocked_empty": 4,
+      "conservative_writes": 0,
+      "conservative_reads": 3,
+      "peak_occupancy": 4
+    },
+    "offset": {
+      "depth": 8,
+      "events": 1000,
+      "writes": 403,
+      "reads": 397,
+      "collisions": 0,
+      "simultaneous_transfers": 0,
+      "write_wraps": 25,
+      "read_wraps": 24,
+      "blocked_full": 197,
+      "blocked_empty": 3,
+      "conservative_writes": 197,
+      "conservative_reads": 3,
+      "peak_occupancy": 6
+    },
+    "coprime": {
+      "depth": 16,
+      "events": 755,
+      "writes": 353,
+      "reads": 340,
+      "collisions": 68,
+      "simultaneous_transfers": 5,
+      "write_wraps": 11,
+      "read_wraps": 10,
+      "blocked_full": 127,
+      "blocked_empty": 3,
+      "conservative_writes": 127,
+      "conservative_reads": 3,
+      "peak_occupancy": 14
+    },
+    "jitter": {
+      "depth": 4,
+      "events": 4000,
+      "writes": 1082,
+      "reads": 1078,
+      "collisions": 1349,
+      "simultaneous_transfers": 164,
+      "write_wraps": 135,
+      "read_wraps": 134,
+      "blocked_full": 908,
+      "blocked_empty": 980,
+      "conservative_writes": 700,
+      "conservative_reads": 752,
+      "peak_occupancy": 4
+    }
+  },
+  "mutants": [
+    {
+      "mutation": "one_top_bit",
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "W",
+          "put": 0
+        },
+        {
+          "t": 1,
+          "edges": "W",
+          "put": 1
+        },
+        {
+          "t": 2,
+          "edges": "W",
+          "put": 2
+        }
+      ],
+      "first_difference": {
+        "t": 1,
+        "register": "full",
+        "correct": true,
+        "mutant": false
+      },
+      "queue_violation": "t=2: accepted write on full queue",
+      "correct_read_times": [],
+      "mutant_read_times": []
+    },
+    {
+      "mutation": "coincident_new_pointer",
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "WR",
+          "put": 19,
+          "take": true
+        },
+        {
+          "t": 1,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 2,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 3,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 4,
+          "edges": "R",
+          "take": true
+        }
+      ],
+      "first_difference": {
+        "t": 0,
+        "register": "w_to_r1",
+        "correct": 0,
+        "mutant": 1
+      },
+      "queue_violation": null,
+      "correct_read_times": [
+        4
+      ],
+      "mutant_read_times": [
+        3
+      ]
+    },
+    {
+      "mutation": "bypass_stage",
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "W",
+          "put": 23
+        },
+        {
+          "t": 1,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 2,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 3,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 4,
+          "edges": "R",
+          "take": true
+        }
+      ],
+      "first_difference": {
+        "t": 1,
+        "register": "w_to_r2",
+        "correct": 0,
+        "mutant": 1
+      },
+      "queue_violation": null,
+      "correct_read_times": [
+        4
+      ],
+      "mutant_read_times": [
+        3
+      ]
+    }
+  ]
+}

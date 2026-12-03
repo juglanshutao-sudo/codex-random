@@ -1,0 +1,76 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "actual_pressure_report": {
+    "track": 1,
+    "channel": 10,
+    "ppqn": 96,
+    "keys": [
+      {
+        "source": 24,
+        "target": 36,
+        "on": 1,
+        "off": 1,
+        "zero_velocity_on": 0,
+        "poly_pressure": 1,
+        "pairs": 1,
+        "first_tick": 0,
+        "source_name": "Vendor low kick (demo)",
+        "target_name": "Bass Drum 1"
+      }
+    ],
+    "status": "ready",
+    "issues": [],
+    "format": 0
+  },
+  "byte_edits": [
+    [
+      24,
+      24,
+      36
+    ],
+    [
+      28,
+      24,
+      36
+    ],
+    [
+      32,
+      24,
+      36
+    ]
+  ],
+  "independent_decoder": "Java Sound readback: 1 tracks, 4 events, 3 selected keyed messages (1 pressure), 3 keys changed, all matched.\n",
+  "workflow": "$ java checks/Readback.java samples/pressure.mid evidence/pressure/v1.mid samples/separate.csv 1 10\nexit 1\nException in thread \"main\" java.lang.AssertionError: event mismatch track 0 event 1\n\tat Readback.main(Readback.java:39)\n$ python3 -B drum_map.py convert samples/pressure.mid --track 1 --channel 10 --map samples/separate.csv --output OUT/pressure.mid\nexit 0\nready: 1 note pairs, 1 pressure messages.\n$ java checks/Readback.java samples/pressure.mid OUT/pressure.mid samples/separate.csv 1 10\nexit 0\nJava Sound readback: 1 tracks, 4 events, 3 selected keyed messages (1 pressure), 3 keys changed, all matched.\n$ python3 -B drum_map.py prepare samples/session.mid --track 2 --channel 10 --source-kit samples/session-kit.csv --target-kit samples/pedal-kit.csv --output OUT/draft.csv\nexit 0\nRows: 4; unresolved: 1; decisions: [(24, 'unique-name'), (26, 'unique-name'), (42, 'unique-name'), (44, 'unmatched')]\n$ python3 -B drum_map.py convert samples/session.mid --track 2 --channel 10 --map OUT/draft.csv --output OUT/unresolved.mid\nexit 1\ndrum-map: draft.csv line 5: source 44 needs a target; edit the draft CSV\nEdited exactly one target in confirmed.csv: 44 Tight Foot → 44 Pedal Hi-Hat.\n$ python3 -B drum_map.py convert samples/session.mid --track 2 --channel 10 --map OUT/confirmed.csv --output OUT/session.mid\nexit 0\nready: 25 note pairs, 2 pressure messages.\n$ java checks/Readback.java samples/session.mid OUT/session.mid OUT/confirmed.csv 2 10\nexit 0\nJava Sound readback: 2 tracks, 80 events, 52 selected keyed messages (2 pressure), 20 keys changed, all matched.\n$ python3 -B drum_map.py prepare samples/adjacent.mid --track 2 --channel 10 --source-kit samples/session-kit.csv --target-kit samples/pedal-kit.csv --reuse OUT/confirmed.csv --output OUT/reused.csv\nexit 0\nRows: 4; unresolved: 0; decisions: [(24, 'reused'), (26, 'reused'), (42, 'reused'), (44, 'reused')]\n$ python3 -B drum_map.py convert samples/adjacent.mid --track 2 --channel 10 --map OUT/reused.csv --output OUT/next-song.mid\nexit 0\nready: 25 note pairs, 0 pressure messages.\n$ java checks/Readback.java samples/adjacent.mid OUT/next-song.mid OUT/reused.csv 2 10\nexit 0\nJava Sound readback: 2 tracks, 75 events, 50 selected keyed messages (0 pressure), 18 keys changed, all matched.\n",
+  "mapping_rows": [
+    {
+      "source": "24",
+      "target": "36",
+      "source_name": "Bass Drum 1",
+      "target_name": "Bass Drum 1"
+    },
+    {
+      "source": "26",
+      "target": "38",
+      "source_name": "Acoustic Snare",
+      "target_name": "Acoustic Snare"
+    },
+    {
+      "source": "42",
+      "target": "42",
+      "source_name": "Closed Hi-Hat",
+      "target_name": "Closed Hi-Hat"
+    },
+    {
+      "source": "44",
+      "target": "44",
+      "source_name": "Tight Foot",
+      "target_name": "Pedal Hi-Hat"
+    }
+  ],
+  "test_suites": [
+    "test_adjacent_vs_overlap (__main__.VoiceTests.test_adjacent_vs_overlap) ... ok\ntest_csv_and_selection_validation (__main__.VoiceTests.test_csv_and_selection_validation) ... ok\ntest_foreign_track_same_channel (__main__.VoiceTests.test_foreign_track_same_channel) ... ok\ntest_malformed_pairs_and_missing_map (__main__.VoiceTests.test_malformed_pairs_and_missing_map) ... ok\ntest_meter_and_sysex (__main__.VoiceTests.test_meter_and_sysex) ... ok\ntest_new_port_other_channel (__main__.VoiceTests.test_new_port_other_channel) ... ok\ntest_no_hits_and_repeated_source (__main__.VoiceTests.test_no_hits_and_repeated_source) ... ok\ntest_outputs_and_recovery (__main__.VoiceTests.test_outputs_and_recovery) ... ok\ntest_poly_pressure_follows_key_without_changing_other_messages (__main__.VoiceTests.test_poly_pressure_follows_key_without_changing_other_messages) ... ok\ntest_pressure_only_and_unsafe_merge (__main__.VoiceTests.test_pressure_only_and_unsafe_merge) ... ok\ntest_reject_truncated_bad_lengths_and_smpte (__main__.VoiceTests.test_reject_truncated_bad_lengths_and_smpte) ... ok\ntest_running_status_after_sysex_invalid (__main__.VoiceTests.test_running_status_after_sysex_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.046s\n\nOK\n",
+    "test_matching_and_reuse (__main__.PrepareTests.test_matching_and_reuse) ... ok\ntest_prepare_edit_convert_reuse_cli (__main__.PrepareTests.test_prepare_edit_convert_reuse_cli) ... ok\ntest_sparse_draft_kit_validation_and_scope (__main__.PrepareTests.test_sparse_draft_kit_validation_and_scope) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.016s\n\nOK\n"
+  ]
+}

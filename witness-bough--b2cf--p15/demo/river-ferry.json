@@ -1,0 +1,653 @@
+{
+  "model": "unrooted, unordered, symmetric unit changes; equal site weights",
+  "witnesses": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "sites": [
+    {
+      "id": "01 渡口",
+      "cells": [
+        "埠",
+        "埠",
+        "津",
+        "津",
+        "津"
+      ],
+      "alphabet": [
+        "埠",
+        "津"
+      ]
+    },
+    {
+      "id": "02 行人",
+      "cells": [
+        "客",
+        "人",
+        "客",
+        "人",
+        "人"
+      ],
+      "alphabet": [
+        "人",
+        "客"
+      ]
+    },
+    {
+      "id": "03 灯色",
+      "cells": [
+        "青",
+        "青",
+        "青",
+        "白",
+        "白"
+      ],
+      "alphabet": [
+        "白",
+        "青"
+      ]
+    },
+    {
+      "id": "04 器物",
+      "cells": [
+        "舟",
+        "舟",
+        "舟",
+        "筏",
+        "筏"
+      ],
+      "alphabet": [
+        "筏",
+        "舟"
+      ]
+    },
+    {
+      "id": "05 更次",
+      "cells": [
+        "初",
+        "?",
+        "初|再",
+        "初",
+        "三"
+      ],
+      "alphabet": [
+        "三",
+        "再",
+        "初"
+      ]
+    },
+    {
+      "id": "06 边注",
+      "cells": [
+        "题",
+        "题",
+        "题",
+        "∅",
+        "?"
+      ],
+      "alphabet": [
+        "∅",
+        "题"
+      ]
+    },
+    {
+      "id": "07 残尾",
+      "cells": [
+        "?",
+        "?",
+        "?",
+        "?",
+        "?"
+      ],
+      "alphabet": []
+    }
+  ],
+  "tree_count": 15,
+  "best_score": 7,
+  "optimal": [
+    "T003",
+    "T006"
+  ],
+  "strict": [
+    "S10"
+  ],
+  "splits": [
+    {
+      "id": "S01",
+      "left": [
+        "A",
+        "B"
+      ],
+      "right": [
+        "C",
+        "D",
+        "E"
+      ],
+      "optimum_count": 1,
+      "site_margins": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "S02",
+      "left": [
+        "A",
+        "C"
+      ],
+      "right": [
+        "B",
+        "D",
+        "E"
+      ],
+      "optimum_count": 1,
+      "site_margins": [
+        -1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "S03",
+      "left": [
+        "A",
+        "D"
+      ],
+      "right": [
+        "B",
+        "C",
+        "E"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S04",
+      "left": [
+        "A",
+        "E"
+      ],
+      "right": [
+        "B",
+        "C",
+        "D"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S05",
+      "left": [
+        "B",
+        "C"
+      ],
+      "right": [
+        "A",
+        "D",
+        "E"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S06",
+      "left": [
+        "B",
+        "D"
+      ],
+      "right": [
+        "A",
+        "C",
+        "E"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S07",
+      "left": [
+        "B",
+        "E"
+      ],
+      "right": [
+        "A",
+        "C",
+        "D"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S08",
+      "left": [
+        "C",
+        "D"
+      ],
+      "right": [
+        "A",
+        "B",
+        "E"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S09",
+      "left": [
+        "C",
+        "E"
+      ],
+      "right": [
+        "A",
+        "B",
+        "D"
+      ],
+      "optimum_count": 0,
+      "site_margins": null
+    },
+    {
+      "id": "S10",
+      "left": [
+        "D",
+        "E"
+      ],
+      "right": [
+        "A",
+        "B",
+        "C"
+      ],
+      "optimum_count": 2,
+      "site_margins": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "leave_one_out": [
+    {
+      "omitted": "01 渡口",
+      "score": 5,
+      "trees": [
+        "T006"
+      ],
+      "strict": [
+        "S02",
+        "S10"
+      ],
+      "lost": [],
+      "gained": [
+        "S02"
+      ]
+    },
+    {
+      "omitted": "02 行人",
+      "score": 5,
+      "trees": [
+        "T003"
+      ],
+      "strict": [
+        "S01",
+        "S10"
+      ],
+      "lost": [],
+      "gained": [
+        "S01"
+      ]
+    },
+    {
+      "omitted": "03 灯色",
+      "score": 6,
+      "trees": [
+        "T003",
+        "T006"
+      ],
+      "strict": [
+        "S10"
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "omitted": "04 器物",
+      "score": 6,
+      "trees": [
+        "T003",
+        "T006"
+      ],
+      "strict": [
+        "S10"
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "omitted": "05 更次",
+      "score": 6,
+      "trees": [
+        "T003",
+        "T006"
+      ],
+      "strict": [
+        "S10"
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "omitted": "06 边注",
+      "score": 6,
+      "trees": [
+        "T003",
+        "T006"
+      ],
+      "strict": [
+        "S10"
+      ],
+      "lost": [],
+      "gained": []
+    },
+    {
+      "omitted": "07 残尾",
+      "score": 7,
+      "trees": [
+        "T003",
+        "T006"
+      ],
+      "strict": [
+        "S10"
+      ],
+      "lost": [],
+      "gained": []
+    }
+  ],
+  "trees": [
+    {
+      "id": "T001",
+      "newick": "('A','B',(('C','D'),'E'));",
+      "score": 9,
+      "site_costs": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S01",
+        "S08"
+      ]
+    },
+    {
+      "id": "T002",
+      "newick": "('A','B',(('C','E'),'D'));",
+      "score": 9,
+      "site_costs": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S01",
+        "S09"
+      ]
+    },
+    {
+      "id": "T003",
+      "newick": "('A','B',('C',('D','E')));",
+      "score": 7,
+      "site_costs": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S01",
+        "S10"
+      ]
+    },
+    {
+      "id": "T004",
+      "newick": "('A',(('B','D'),'E'),'C');",
+      "score": 9,
+      "site_costs": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S02",
+        "S06"
+      ]
+    },
+    {
+      "id": "T005",
+      "newick": "('A',(('B','E'),'D'),'C');",
+      "score": 9,
+      "site_costs": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "id": "T006",
+      "newick": "('A',('B',('D','E')),'C');",
+      "score": 7,
+      "site_costs": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S02",
+        "S10"
+      ]
+    },
+    {
+      "id": "T007",
+      "newick": "('A',(('B','C'),'E'),'D');",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S03",
+        "S05"
+      ]
+    },
+    {
+      "id": "T008",
+      "newick": "('A',(('B','E'),'C'),'D');",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "T009",
+      "newick": "('A',('B',('C','E')),'D');",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S03",
+        "S09"
+      ]
+    },
+    {
+      "id": "T010",
+      "newick": "('A',(('B','C'),'D'),'E');",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "T011",
+      "newick": "('A',(('B','D'),'C'),'E');",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S04",
+        "S06"
+      ]
+    },
+    {
+      "id": "T012",
+      "newick": "('A',('B',('C','D')),'E');",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S04",
+        "S08"
+      ]
+    },
+    {
+      "id": "T013",
+      "newick": "('A',('B','C'),('D','E'));",
+      "score": 8,
+      "site_costs": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S05",
+        "S10"
+      ]
+    },
+    {
+      "id": "T014",
+      "newick": "('A',('B','D'),('C','E'));",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S06",
+        "S09"
+      ]
+    },
+    {
+      "id": "T015",
+      "newick": "('A',('B','E'),('C','D'));",
+      "score": 10,
+      "site_costs": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "splits": [
+        "S07",
+        "S08"
+      ]
+    }
+  ],
+  "input_sha256": "52d5de81d5090a9db304d031cc4fd71e7f8712eff9c5a82b32e85f1e9b658853"
+}

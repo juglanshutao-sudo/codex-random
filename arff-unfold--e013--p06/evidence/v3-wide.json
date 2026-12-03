@@ -1,0 +1,98 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "width": 1024,
+  "rows": 512,
+  "explicit_per_row": 1,
+  "source_bytes": 30261,
+  "source_sha256": "4314643bc33f7ad9df377bbd512055c74886cf3f46bbdc94cb03e2977dfad40b",
+  "repeat": 3,
+  "runs": {
+    "plain": [
+      {
+        "export_seconds": 0.248289,
+        "verify_seconds": 0.288224,
+        "export_peak_rss_kib": 17792,
+        "files_bytes": {
+          "data.csv": 1251598,
+          "dictionary.json": 343285,
+          "origins.csv": 7411563
+        },
+        "bundle_bytes": 9006446
+      },
+      {
+        "export_seconds": 0.277983,
+        "verify_seconds": 0.245711,
+        "export_peak_rss_kib": 17792,
+        "files_bytes": {
+          "data.csv": 1251598,
+          "dictionary.json": 343285,
+          "origins.csv": 7411563
+        },
+        "bundle_bytes": 9006446
+      },
+      {
+        "export_seconds": 0.28434,
+        "verify_seconds": 0.257078,
+        "export_peak_rss_kib": 17792,
+        "files_bytes": {
+          "data.csv": 1251598,
+          "dictionary.json": 343285,
+          "origins.csv": 7411563
+        },
+        "bundle_bytes": 9006446
+      }
+    ],
+    "gzip": [
+      {
+        "export_seconds": 0.245752,
+        "verify_seconds": 0.243913,
+        "export_peak_rss_kib": 17792,
+        "files_bytes": {
+          "data.csv.gz": 16505,
+          "dictionary.json": 343285,
+          "origins.csv.gz": 75437
+        },
+        "bundle_bytes": 435227
+      },
+      {
+        "export_seconds": 0.242341,
+        "verify_seconds": 0.25195,
+        "export_peak_rss_kib": 17792,
+        "files_bytes": {
+          "data.csv.gz": 16505,
+          "dictionary.json": 343285,
+          "origins.csv.gz": 75437
+        },
+        "bundle_bytes": 435227
+      },
+      {
+        "export_seconds": 0.247594,
+        "verify_seconds": 0.253793,
+        "export_peak_rss_kib": 17792,
+        "files_bytes": {
+          "data.csv.gz": 16505,
+          "dictionary.json": 343285,
+          "origins.csv.gz": 75437
+        },
+        "bundle_bytes": 435227
+      }
+    ]
+  },
+  "median": {
+    "plain": {
+      "export_seconds": 0.277983,
+      "verify_seconds": 0.257078,
+      "export_peak_rss_kib": 17792,
+      "bundle_bytes": 9006446,
+      "expansion_vs_input": 297.626
+    },
+    "gzip": {
+      "export_seconds": 0.245752,
+      "verify_seconds": 0.25195,
+      "export_peak_rss_kib": 17792,
+      "bundle_bytes": 435227,
+      "expansion_vs_input": 14.382
+    }
+  }
+}

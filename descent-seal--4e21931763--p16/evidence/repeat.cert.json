@@ -1,0 +1,34 @@
+{
+  "schema": "descent-seal/2",
+  "source_sha256": "980bb48dccb53962ff1106225e1b14866bea4e205ada8e6d0ff2be1c126bf930",
+  "status": "unproved",
+  "nodes": [
+    {
+      "from": "swap",
+      "to": "swap",
+      "matrix": [
+        ".=",
+        "=."
+      ],
+      "prefix": null,
+      "site": "swap.p"
+    },
+    {
+      "from": "swap",
+      "to": "swap",
+      "matrix": [
+        "=.",
+        ".="
+      ],
+      "prefix": 0,
+      "site": "swap.p"
+    }
+  ],
+  "loops": [
+    {
+      "node": 1,
+      "strict": []
+    }
+  ],
+  "witness": 1
+}

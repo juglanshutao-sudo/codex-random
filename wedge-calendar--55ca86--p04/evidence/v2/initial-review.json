@@ -1,0 +1,78 @@
+{
+  "trends": [
+    {
+      "cluster": "A",
+      "drift_per_period": 0.24,
+      "bias": -1.4675082454699617e-16,
+      "se": 0.2172541978951557,
+      "analytic_coverage": 0.95,
+      "observed_hits": 3797,
+      "repetitions": 4000
+    },
+    {
+      "cluster": "B",
+      "drift_per_period": 0.24,
+      "bias": 0.13288343558282195,
+      "se": 0.2172541978951557,
+      "analytic_coverage": 0.906160071192254,
+      "observed_hits": 3634,
+      "repetitions": 4000
+    },
+    {
+      "cluster": "C",
+      "drift_per_period": 0.24,
+      "bias": 0.08208588957055193,
+      "se": 0.2172541978951557,
+      "analytic_coverage": 0.9334912389759199,
+      "observed_hits": 3726,
+      "repetitions": 4000
+    },
+    {
+      "cluster": "D",
+      "drift_per_period": 0.24,
+      "bias": -0.21496932515337447,
+      "se": 0.2172541978951557,
+      "analytic_coverage": 0.8325048963055885,
+      "observed_hits": 3352,
+      "repetitions": 4000
+    }
+  ],
+  "covariance_cases": [
+    {
+      "icc": 0.08,
+      "size": 20,
+      "exit_code": 0,
+      "stderr": "",
+      "reference_information": 21.186716059010852,
+      "reported_information": 21.186716059010855,
+      "relative_error": 2.220446049250313e-16
+    },
+    {
+      "icc": 0.99999,
+      "size": 1000000000,
+      "exit_code": 0,
+      "stderr": "",
+      "reference_information": 93333333333333.4,
+      "reported_information": 93740315694834.36,
+      "relative_error": 0.004360525301795981
+    },
+    {
+      "icc": 0.9999999,
+      "size": 1000000000,
+      "exit_code": 0,
+      "stderr": "",
+      "reference_information": 9333333333333334.0,
+      "reported_information": 1.200959900632132e+16,
+      "relative_error": 0.28674275067728416
+    },
+    {
+      "icc": 0.99999999,
+      "size": 1000000000,
+      "exit_code": 2,
+      "stderr": "calendar: Matrix is not positive definite\n",
+      "reference_information": 9.333333333333333e+16,
+      "reported_information": null,
+      "relative_error": null
+    }
+  ]
+}

@@ -1,0 +1,919 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "name": "D6902766_001.nc",
+      "sha256": "f9b5bda9cb477cbfca419c1b00755075c5a8b21327b0a8934dfb9de6e2714715"
+    },
+    {
+      "name": "D6902766_002.nc",
+      "sha256": "30c894795fd4f1383b0bafea6c938c4d8b3a5d9dfe58d033f9ecaede94c8011a"
+    }
+  ],
+  "self_control": false,
+  "policy": {
+    "qc": "1",
+    "max_gap_dbar": 20,
+    "parameters": [
+      "TEMP",
+      "PSAL"
+    ],
+    "levels_dbar": [
+      1.0,
+      10.0,
+      100.0,
+      500.0,
+      2000.0
+    ]
+  },
+  "profiles": [
+    [
+      {
+        "index": 0,
+        "platform": "6902766",
+        "cycle": 1,
+        "direction": "A",
+        "scheme": "Primary sampling: averaged [10 sec sampling, 10 dbar average from 2000 dbar to 500 dbar; 10 sec sampling, 5 dbar average from 500 dbar to 250 dbar; 10 sec sampling, 1 dbar average from 250 dbar to 2.6 dbar]",
+        "mode": "D",
+        "columns": {
+          "TEMP": {
+            "pressure": "PRES_ADJUSTED",
+            "parameter": "TEMP_ADJUSTED",
+            "pressure_qc": "PRES_ADJUSTED_QC",
+            "parameter_qc": "TEMP_ADJUSTED_QC",
+            "pressure_unit": "decibar",
+            "unit": "degree_Celsius"
+          },
+          "PSAL": {
+            "pressure": "PRES_ADJUSTED",
+            "parameter": "PSAL_ADJUSTED",
+            "pressure_qc": "PRES_ADJUSTED_QC",
+            "parameter_qc": "PSAL_ADJUSTED_QC",
+            "pressure_unit": "decibar",
+            "unit": "psu"
+          }
+        },
+        "counts": {
+          "TEMP": {
+            "ok": 441
+          },
+          "PSAL": {
+            "ok": 441
+          }
+        }
+      },
+      {
+        "index": 1,
+        "platform": "6902766",
+        "cycle": 1,
+        "direction": "A",
+        "scheme": "Near-surface sampling: averaged, unpumped [10 sec sampling, 1 dbar average from 2.6 dbar to surface]",
+        "mode": "R",
+        "columns": {
+          "TEMP": {
+            "pressure": "PRES",
+            "parameter": "TEMP",
+            "pressure_qc": "PRES_QC",
+            "parameter_qc": "TEMP_QC",
+            "pressure_unit": "decibar",
+            "unit": "degree_Celsius"
+          },
+          "PSAL": {
+            "pressure": "PRES",
+            "parameter": "PSAL",
+            "pressure_qc": "PRES_QC",
+            "parameter_qc": "PSAL_QC",
+            "pressure_unit": "decibar",
+            "unit": "psu"
+          }
+        },
+        "counts": {
+          "TEMP": {
+            "qc_rejected": 2,
+            "ok": 2,
+            "missing_pressure": 437
+          },
+          "PSAL": {
+            "qc_rejected": 4,
+            "missing_pressure": 437
+          }
+        }
+      }
+    ],
+    [
+      {
+        "index": 0,
+        "platform": "6902766",
+        "cycle": 2,
+        "direction": "A",
+        "scheme": "Primary sampling: averaged [10 sec sampling, 10 dbar average from 2000 dbar to 500 dbar; 10 sec sampling, 5 dbar average from 500 dbar to 250 dbar; 10 sec sampling, 1 dbar average from 250 dbar to 2.2 dbar]",
+        "mode": "D",
+        "columns": {
+          "TEMP": {
+            "pressure": "PRES_ADJUSTED",
+            "parameter": "TEMP_ADJUSTED",
+            "pressure_qc": "PRES_ADJUSTED_QC",
+            "parameter_qc": "TEMP_ADJUSTED_QC",
+            "pressure_unit": "decibar",
+            "unit": "degree_Celsius"
+          },
+          "PSAL": {
+            "pressure": "PRES_ADJUSTED",
+            "parameter": "PSAL_ADJUSTED",
+            "pressure_qc": "PRES_ADJUSTED_QC",
+            "parameter_qc": "PSAL_ADJUSTED_QC",
+            "pressure_unit": "decibar",
+            "unit": "psu"
+          }
+        },
+        "counts": {
+          "TEMP": {
+            "ok": 438
+          },
+          "PSAL": {
+            "ok": 438
+          }
+        }
+      },
+      {
+        "index": 1,
+        "platform": "6902766",
+        "cycle": 2,
+        "direction": "A",
+        "scheme": "Near-surface sampling: averaged, unpumped [10 sec sampling, 1 dbar average from 2.2 dbar to surface]",
+        "mode": "R",
+        "columns": {
+          "TEMP": {
+            "pressure": "PRES",
+            "parameter": "TEMP",
+            "pressure_qc": "PRES_QC",
+            "parameter_qc": "TEMP_QC",
+            "pressure_unit": "decibar",
+            "unit": "degree_Celsius"
+          },
+          "PSAL": {
+            "pressure": "PRES",
+            "parameter": "PSAL",
+            "pressure_qc": "PRES_QC",
+            "parameter_qc": "PSAL_QC",
+            "pressure_unit": "decibar",
+            "unit": "psu"
+          }
+        },
+        "counts": {
+          "TEMP": {
+            "qc_rejected": 2,
+            "ok": 1,
+            "missing_pressure": 435
+          },
+          "PSAL": {
+            "qc_rejected": 3,
+            "missing_pressure": 435
+          }
+        }
+      }
+    ]
+  ],
+  "pairs": [
+    {
+      "before": 0,
+      "after": 0,
+      "rows": [
+        {
+          "parameter": "TEMP",
+          "pressure": 1.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 10.0,
+          "before": {
+            "status": "linear",
+            "value": 24.572600557708938,
+            "nodes": [
+              [
+                {
+                  "level": 5,
+                  "p": 9.399999618530273,
+                  "v": 24.569000244140625,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 6,
+                  "p": 10.399999618530273,
+                  "v": 24.575000762939453,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              5,
+              6
+            ],
+            "upper_weight": 0.6000003814697266
+          },
+          "after": {
+            "status": "exact",
+            "value": 24.9060001373291,
+            "nodes": [
+              [
+                {
+                  "level": 7,
+                  "p": 10.0,
+                  "v": 24.9060001373291,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              7
+            ]
+          },
+          "delta": 0.3333995796201634
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 100.0,
+          "before": {
+            "status": "linear",
+            "value": 23.81760001220391,
+            "nodes": [
+              [
+                {
+                  "level": 95,
+                  "p": 99.80000305175781,
+                  "v": 23.82699966430664,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 96,
+                  "p": 100.80000305175781,
+                  "v": 23.780000686645508,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              95,
+              96
+            ],
+            "upper_weight": 0.1999969482421875
+          },
+          "after": {
+            "status": "linear",
+            "value": 24.016455044076118,
+            "nodes": [
+              [
+                {
+                  "level": 95,
+                  "p": 99.4000015258789,
+                  "v": 24.017000198364258,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 96,
+                  "p": 100.5,
+                  "v": 24.016000747680664,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              95,
+              96
+            ],
+            "upper_weight": 0.5454539149251971
+          },
+          "delta": 0.1988550318722062
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 500.0,
+          "before": {
+            "status": "linear",
+            "value": 12.363527062515585,
+            "nodes": [
+              [
+                {
+                  "level": 290,
+                  "p": 497.8999938964844,
+                  "v": 12.39900016784668,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 291,
+                  "p": 505.29998779296875,
+                  "v": 12.27400016784668,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              290,
+              291
+            ],
+            "upper_weight": 0.283784842648763
+          },
+          "after": {
+            "status": "linear",
+            "value": 12.789698526171728,
+            "nodes": [
+              [
+                {
+                  "level": 284,
+                  "p": 497.8999938964844,
+                  "v": 12.812999725341797,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 285,
+                  "p": 505.20001220703125,
+                  "v": 12.732000350952148,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              284,
+              285
+            ],
+            "upper_weight": 0.28767134741040185
+          },
+          "delta": 0.4261714636561429
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 2000.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "linear",
+            "value": 3.7203920917024322,
+            "nodes": [
+              [
+                {
+                  "level": 434,
+                  "p": 1995.300048828125,
+                  "v": 3.7249999046325684,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 435,
+                  "p": 2005.5,
+                  "v": 3.7149999141693115,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              434,
+              435
+            ],
+            "upper_weight": 0.46078173244931664
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 1.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 10.0,
+          "before": {
+            "status": "linear",
+            "value": 37.36780013961834,
+            "nodes": [
+              [
+                {
+                  "level": 5,
+                  "p": 9.399999618530273,
+                  "v": 37.36899948120117,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 6,
+                  "p": 10.399999618530273,
+                  "v": 37.367000579833984,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              5,
+              6
+            ],
+            "upper_weight": 0.6000003814697266
+          },
+          "after": {
+            "status": "exact",
+            "value": 37.354000091552734,
+            "nodes": [
+              [
+                {
+                  "level": 7,
+                  "p": 10.0,
+                  "v": 37.354000091552734,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              7
+            ]
+          },
+          "delta": -0.013800048065604642
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 100.0,
+          "before": {
+            "status": "linear",
+            "value": 37.352999893191736,
+            "nodes": [
+              [
+                {
+                  "level": 95,
+                  "p": 99.80000305175781,
+                  "v": 37.354000091552734,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 96,
+                  "p": 100.80000305175781,
+                  "v": 37.3489990234375,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              95,
+              96
+            ],
+            "upper_weight": 0.1999969482421875
+          },
+          "after": {
+            "status": "linear",
+            "value": 37.479000091552734,
+            "nodes": [
+              [
+                {
+                  "level": 95,
+                  "p": 99.4000015258789,
+                  "v": 37.479000091552734,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 96,
+                  "p": 100.5,
+                  "v": 37.479000091552734,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              95,
+              96
+            ],
+            "upper_weight": 0.5454539149251971
+          },
+          "delta": 0.12600019836099818
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 500.0,
+          "before": {
+            "status": "linear",
+            "value": 35.66245958850834,
+            "nodes": [
+              [
+                {
+                  "level": 290,
+                  "p": 497.8999938964844,
+                  "v": 35.66699981689453,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 291,
+                  "p": 505.29998779296875,
+                  "v": 35.6510009765625,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              290,
+              291
+            ],
+            "upper_weight": 0.283784842648763
+          },
+          "after": {
+            "status": "linear",
+            "value": 35.71854776741427,
+            "nodes": [
+              [
+                {
+                  "level": 284,
+                  "p": 497.8999938964844,
+                  "v": 35.72200012207031,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 285,
+                  "p": 505.20001220703125,
+                  "v": 35.709999084472656,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              284,
+              285
+            ],
+            "upper_weight": 0.28767134741040185
+          },
+          "delta": 0.056088178905930874
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 2000.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "linear",
+            "value": 34.98753843378486,
+            "nodes": [
+              [
+                {
+                  "level": 434,
+                  "p": 1995.300048828125,
+                  "v": 34.987998962402344,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ],
+              [
+                {
+                  "level": 435,
+                  "p": 2005.5,
+                  "v": 34.98699951171875,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ],
+            "selected_levels": [
+              434,
+              435
+            ],
+            "upper_weight": 0.46078173244931664
+          },
+          "delta": null
+        }
+      ]
+    },
+    {
+      "before": 1,
+      "after": 1,
+      "rows": [
+        {
+          "parameter": "TEMP",
+          "pressure": 1.0,
+          "before": {
+            "status": "qc_rejected",
+            "value": null,
+            "nodes": [
+              [
+                {
+                  "level": 1,
+                  "p": 0.800000011920929,
+                  "v": 24.570999145507812,
+                  "pq": "1",
+                  "vq": "3",
+                  "status": "qc_rejected"
+                }
+              ],
+              [
+                {
+                  "level": 2,
+                  "p": 1.7999999523162842,
+                  "v": 24.57200050354004,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ]
+          },
+          "after": {
+            "status": "qc_rejected",
+            "value": null,
+            "nodes": [
+              [
+                {
+                  "level": 1,
+                  "p": 0.8999999761581421,
+                  "v": 24.902000427246094,
+                  "pq": "1",
+                  "vq": "3",
+                  "status": "qc_rejected"
+                }
+              ],
+              [
+                {
+                  "level": 2,
+                  "p": 1.899999976158142,
+                  "v": 24.902999877929688,
+                  "pq": "1",
+                  "vq": "1",
+                  "status": "ok"
+                }
+              ]
+            ]
+          },
+          "delta": null
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 10.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 100.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 500.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "TEMP",
+          "pressure": 2000.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 1.0,
+          "before": {
+            "status": "qc_rejected",
+            "value": null,
+            "nodes": [
+              [
+                {
+                  "level": 1,
+                  "p": 0.800000011920929,
+                  "v": 37.36899948120117,
+                  "pq": "1",
+                  "vq": "3",
+                  "status": "qc_rejected"
+                }
+              ],
+              [
+                {
+                  "level": 2,
+                  "p": 1.7999999523162842,
+                  "v": 37.37099838256836,
+                  "pq": "1",
+                  "vq": "3",
+                  "status": "qc_rejected"
+                }
+              ]
+            ]
+          },
+          "after": {
+            "status": "qc_rejected",
+            "value": null,
+            "nodes": [
+              [
+                {
+                  "level": 1,
+                  "p": 0.8999999761581421,
+                  "v": 37.354000091552734,
+                  "pq": "1",
+                  "vq": "3",
+                  "status": "qc_rejected"
+                }
+              ],
+              [
+                {
+                  "level": 2,
+                  "p": 1.899999976158142,
+                  "v": 37.35300064086914,
+                  "pq": "1",
+                  "vq": "3",
+                  "status": "qc_rejected"
+                }
+              ]
+            ]
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 10.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 100.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 500.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        },
+        {
+          "parameter": "PSAL",
+          "pressure": 2000.0,
+          "before": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "after": {
+            "status": "outside_range",
+            "value": null,
+            "nodes": []
+          },
+          "delta": null
+        }
+      ]
+    }
+  ],
+  "unpaired": [
+    [],
+    []
+  ]
+}

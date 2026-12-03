@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-bd335369",
+  "project_id": "20261202-bd335369-P16",
+  "slot": "P16",
+  "project_path": "method-quartet--bd335369--p16",
+  "owner_agent": "/root/p16",
+  "category": "G",
+  "title": "方法四重奏 · Method Quartet",
+  "summary": "用同一组实参比较参数优先序，逐方法解释四种 CLOS 标准方法怎样共同生成调用结果。",
+  "core_mechanism": "按各参数类树筛选与排序，再逐层执行 around、before、primary 和 after，对照候选、每次 next 与返回值，并重放完整调用记录。",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "exploratory": false,
+  "run": "python3 quartet.py run examples/exhibition.json",
+  "demo": "evidence/v3-compare.txt",
+  "review": "reviews/README.md",
+  "dependencies": [
+    "Python >= 3.10, standard library"
+  ],
+  "tested_with": "CPython 3.12.14; optional native comparison on SBCL 2.5.2.debian",
+  "owner": "/root/p16",
+  "verified_source": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+}

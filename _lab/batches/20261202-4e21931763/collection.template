@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自主研发实验室 · $batch</title>
+<style>
+:root{color-scheme:light;--paper:#f6f3eb;--ink:#182e30;--mute:#455b58;--rule:#9ba8a1;--accent:#8d3526}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1130px;margin:auto;padding:clamp(18px,4vw,56px)}h1,h2{font-family:"STIX Two Text","Noto Serif CJK SC",serif;line-height:1.2}
+h1{font-size:clamp(35px,5.8vw,70px);margin:12px 0 10px}h2{font-size:clamp(24px,3vw,33px);margin:9px 0}
+.top{border-bottom:3px solid var(--ink);padding-bottom:20px}.top p{margin:0;color:var(--mute)}.filters{display:flex;flex-wrap:wrap;gap:6px;padding:20px 0}
+button{font:inherit;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+a{color:var(--ink);text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(22px,5vw,55px)}
+article{border-top:1px solid var(--ink);padding:16px 0 24px;min-width:0}article header{display:flex;justify-content:space-between;color:var(--mute);font-size:0.85rem;letter-spacing:.045em}
+.preview{display:block;background:#e4e7de;border:1px solid var(--rule);margin:12px 0}.preview img{display:block;width:100%;height:clamp(160px,19vw,236px);object-fit:contain}.preview.screen img{object-fit:cover;object-position:50% 0}audio{display:block;width:100%;margin:12px 0}article pre{background:#e7e8df;border-left:3px solid var(--accent);padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.4 "IBM Plex Mono",monospace;max-height:236px;overflow:auto}article p{margin:8px 0}.mechanism{color:var(--mute)}nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:14px 0}
+.demo{font-weight:750;color:var(--accent)}details{border-left:2px solid var(--rule);padding-left:10px;margin-bottom:12px}
+summary{cursor:pointer;width:max-content}code{display:block;white-space:normal;overflow-wrap:anywhere;padding:6px 0;font-size:.88rem}small{color:var(--mute)}
+[hidden]{display:none!important}@media(max-width:680px){#works{grid-template-columns:1fr}.top{padding-bottom:14px}}
+@media print{.filters,details{display:none}body{background:white}article{break-inside:avoid}}
+</style>
+<main><header class="top"><h1>自主研发实验室</h1><p>$batch · <span id="total" aria-live="polite">$count 项</span> · <a href="report.md">批次交付与复现依据</a></p></header>
+<div class="filters" role="group" aria-label="按类别浏览">$buttons</div><div id="works">$cards</div></main>
+<script>
+const filters=document.querySelector('.filters');
+filters.addEventListener('click',event=>{
+ const button=event.target.closest('button');if(!button)return;
+ const choice=button.dataset.cat;
+ for(const other of filters.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+ let visible=0;
+ for(const work of document.querySelectorAll('article')){
+   work.hidden=choice!=='*'&&work.dataset.cat!==choice;
+   if(!work.hidden)visible++;
+ }
+ document.querySelector('#total').textContent=visible+' 项';
+});
+</script></html>

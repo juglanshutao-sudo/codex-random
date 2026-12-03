@@ -1,0 +1,53 @@
+{
+  "label": "Synthetic worksheet: one common scale factor for d, D and L",
+  "lambda": 0.16666666666666666,
+  "speed_m_s": 0.0015,
+  "F_faxen5": 0.6588083011831276,
+  "stokes_Pa_s": 1.6707625925925924,
+  "faxen_Pa_s": 1.1007122653062438,
+  "Re_using_faxen": 0.003406884903709747,
+  "dln_mu_dln_D": 0.4892757976310398,
+  "dln_mu_dln_d": 1.5107242023689602,
+  "D_perturb_mu_change_pct": {
+    "minus_1pct": -0.4937862478448962,
+    "plus_1pct": 0.48484376827144793
+  },
+  "input_box_bounds": {
+    "lambda": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "stokes_Pa_s": [
+      1.6540549666666664,
+      1.6874702185185184
+    ],
+    "faxen_Pa_s": [
+      1.0897051426531814,
+      1.1117193879593061
+    ]
+  },
+  "conditions": {
+    "temperature_C": 21.5,
+    "eccentricity_mm": 0,
+    "nearest_end_clearance_mm": 70,
+    "timing": "checked_terminal"
+  },
+  "warnings": [],
+  "length_scale_comparison": {
+    "independent_same_marginals": {
+      "stokes_Pa_s": [
+        1.621301402970297,
+        1.7215605259633373
+      ],
+      "faxen_Pa_s": [
+        1.0681268229966825,
+        1.1341783654938378
+      ],
+      "lambda": [
+        0.16336633663366334,
+        0.17003367003367004
+      ]
+    },
+    "common_length_scale_halfwidth": 0.01
+  }
+}

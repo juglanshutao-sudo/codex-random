@@ -1,0 +1,52 @@
+{
+  "slug": "doc-layout",
+  "title": "折在哪里 · Doc Layout",
+  "category": "G",
+  "purpose": "语言工具作者在设计嵌套调用和列表的打印规则时，需要知道为什么某个 group 在给定列宽恰好折行，以及宽一点时哪些组会改变选择。",
+  "action": "编写带标签的文档组合子，把同一份文档按多个宽度渲染，对某个 group 查看布局选择时的当前列、剩余空间和首个溢出标记。",
+  "mechanism": "实现 text、concat、line、hardline、nest 和 group 组成的文档代数；group 优先试平铺，fits 扫描当前候选及后续待输出片段直到换行或溢出，不能忽略同一行的组外后缀。平铺模式传播至子组；断行模式让子组重新选择。",
+  "io": "带源标签的文档 DSL 或 JSON 树、列宽列表 → 逐宽度文本、嵌套缩进、每组的模式与首个不适配位置、宽度切换表。",
+  "related": [
+    "20261201-d389ba24-P04 breakwater-type--d389ba24--p04 对编辑后段落词宽求全局代价和断点稳定折中；本项是程序生成器的嵌套分组与强制/软换行语义。",
+    "20261201-891262b57f-P16 line-foundry--891262b57f--p16 分配段落行断；此处用户编写保留原始分组结构的组合子，并逐个查看平铺决策是否偷漏外部后缀。"
+  ],
+  "difficulties": [
+    "外部后缀能使内部原本放得下的 group 必须换行；直接把 group 自身长度与剩余列数比较会出错。",
+    "定宽 ASCII 子集下也要区分强制换行、嵌套展开、不可拆长词的固有溢出与失败平铺。"
+  ],
+  "unknown": "对一段嵌套 formatter 文档，宽度加一的临界点在哪里，哪个同一行后缀促成了那个决策？",
+  "validation": [
+    "独立的慢速参考枚举小树的合法 group 布局，用定义中的优先顺序与首行适配规则核对解释器。",
+    "覆盖恰好放下、差一列、组外闭括号挤掉平铺、group 内的 hardline、兄弟组、长不可拆原子及空文档；逐项比较文本列号。",
+    "这一版本限定可打印 ASCII，回归断言以字节比对换行和缩进；生成宽度 1–60 的转折表并独立复读。"
+  ],
+  "requirements": [
+    "可自行定义和标记 group，支持同一输入从命令行按多宽度输出。",
+    "每次平铺尝试应有稳定源标记、候选列信息及适配与否，精确标出不可避免的长词溢出。",
+    "附带分组调用和嵌套列表的组合子实例；输出文本及调试轨迹可供调用方消费。"
+  ],
+  "value": "使格式器作者可以追溯一个括号或后缀造成的整段折行，并覆盖临界宽度回归。",
+  "refs": [
+    {
+      "title": "Philip Wadler, A prettier printer",
+      "url": "https://homepages.inf.ed.ac.uk/wadler/papers/prettier/prettier.pdf",
+      "use": "组合子代数、布局选择、fits 的基础。"
+    },
+    {
+      "title": "SML/NJ, The PRETTYPRINT signature",
+      "url": "https://smlnj.cs.uchicago.edu/doc/Compiler/pages/prettyprint.html",
+      "use": "对照实际格式器向用户提供的盒子、缩进和分隔符。"
+    },
+    {
+      "title": "Porncharoenwase et al., A Pretty Expressive Printer",
+      "url": "https://sorawee.github.io/pretty-expressive-oopsla23-artifact/full-paper.pdf",
+      "use": "比较局部选择与代价型文档语言的能力，限定本题布局保证。"
+    }
+  ],
+  "backup": false,
+  "pool": "systems",
+  "slot": "P14",
+  "project_id": "20261202-c42c47b00d5e-P14",
+  "project_path": "doc-layout--c42c47--p14",
+  "owner": "/root/p14"
+}

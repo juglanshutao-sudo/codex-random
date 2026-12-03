@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_runtime_forecast_audit (test_weigh.WeighTests.test_runtime_forecast_audit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-20261202-f76466f912/context-weigh--f76466f912--p16/test_weigh.py", line 43, in test_runtime_forecast_audit
+    self.assertEqual(report["checks"][key]["enumerated"], expected)
+                     ~~~~~~^^^^^^^^^^
+KeyError: 'checks'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

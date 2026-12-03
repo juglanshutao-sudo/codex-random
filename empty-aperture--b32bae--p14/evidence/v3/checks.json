@@ -1,0 +1,59 @@
+{
+  "takes": {
+    "A": {
+      "peak_hz": 560,
+      "rms_dbfs": -18.000579217462622
+    },
+    "B": {
+      "peak_hz": 560,
+      "rms_dbfs": -18.000579217462622
+    }
+  },
+  "frames": 384000,
+  "changed_code_interval_in_turn": [
+    4525,
+    4575
+  ],
+  "peak_frames_in_turn": [
+    4547,
+    4553
+  ],
+  "changed_codes_in_turn": 44,
+  "pair_reopen_sha256": {
+    "after.json": "5ee8033d84f48ca77b10ceed8bc8f593af944d7d9e169fd230af2746dfe7531b",
+    "aperture.svg": "15e33bce7f03b37a233cc1aea69676d070aeef726e2bf95faffef5b3d9013cee",
+    "before.json": "f035eea1de48fbd5dc0cce9b431a710e9a8913f382ae6842f0129a9178acd5f8",
+    "comparison.json": "67c837db76108ab807dd60214c256c1d6c983b8359ab7abb5eb36d3a5ba82702",
+    "pair.wav": "cbdadf2d2c85b9331d24ef2cadda426ed3f0b6d6b15d5f49ead5b151da23e7e0"
+  },
+  "tested_moves": [
+    "682 to 683",
+    "683 to 682",
+    "0 to 719"
+  ],
+  "rejected_moves": {
+    "no shift": 2,
+    "invalid hole": 2,
+    "overlapping holes": 2
+  },
+  "after_score_album_sha256": "17c2afe142ee68441f5bf3ff2dc52c617c4c75bc1702fac2d6b6b788e29ab3a5",
+  "seeds_with_identical_eight_file_reopen_and_matching_audio": {
+    "7": [
+      "slip",
+      "fifth",
+      "home",
+      "fold"
+    ],
+    "19": [
+      "fifth",
+      "slip",
+      "fold",
+      "home"
+    ]
+  },
+  "FFplay_SDL_dummy_exit": {
+    "pair": 0,
+    "reopened movement": 0,
+    "reopened blind": 0
+  }
+}

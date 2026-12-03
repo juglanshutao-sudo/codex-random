@@ -1,0 +1,8 @@
+Pintos 双锁嵌套，另设可抢占的 X t = 4
+PI off | base {'L': 1, 'M': 5, 'H': 9, 'X': 7}
+  cpu {'job': 'X', 'end': 5} | ready ['L', 'X'] | owner {'A': 'L', 'B': 'M'} | wait {'M': 'A', 'H': 'B'} | actual {'L': 1, 'M': 5, 'H': 9, 'X': 7}
+PI on | base {'L': 1, 'M': 5, 'H': 9, 'X': 7}
+  unlock {'job': 'L', 'lock': 'A', 'handoff': 'M'} | ready ['L', 'M', 'X'] | owner {'A': 'M', 'B': 'M'} | wait {'H': 'B'} | actual {'L': 1, 'M': 9, 'H': 9, 'X': 7}
+    donor paths {'H': [['H', 'B', 'M']]}
+  finish {'job': 'L'} | ready ['M', 'X'] | owner {'A': 'M', 'B': 'M'} | wait {'H': 'B'} | actual {'L': 1, 'M': 9, 'H': 9, 'X': 7}
+  cpu {'job': 'M', 'end': 5} | ready ['M', 'X'] | owner {'A': 'M', 'B': 'M'} | wait {'H': 'B'} | actual {'L': 1, 'M': 9, 'H': 9, 'X': 7}

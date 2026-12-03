@@ -1,0 +1,37 @@
+SYMBOL FLOOR  /  符号依赖下限校样
+
+L  arm64  ·  arm64  ·  A.symbols  ·  arm.refs.json
+R  amd64  ·  amd64  ·  B.symbols  ·  x86.refs.json
+
+实景结果  /  Observed inputs
+
+[L] complete
+  libfloor2 (>= 1:1.0-1)  ·  来源 symbols  ·  符号 1:1.0-1  ·  构建 —
+    usr/bin/consumer → libfloor.so.2 base@LIB_1  common.symbols:1
+
+[R] complete
+  libfloor2 (>= 2:0.1-1)  ·  来源 build  ·  符号 1:2.0-1  ·  构建 2:0.1-1
+    usr/bin/consumer → libfloor.so.2 fast@LIB_2  revised.symbols:2
+    usr/bin/consumer → libfloor.so.2 twin@LIB_2  revised.symbols:3
+    libfloor-tools >= 2:0.1-1  B.symbols:2
+
+交叉回放  /  固定架构与构建输入，各换一个因素
+环境 / 快照 / 清单     已知包级下限     完整性
+L/L/L                libfloor2 (>= 1:1.0-1)               complete
+L/L/R                libfloor2 (>= 1:2.0-1)               partial
+L/R/L                libfloor2 (>= 1:1.4-1)               complete
+L/R/R                libfloor2 (>= 1:2.0-1)               partial
+R/L/L                libfloor2 (>= 2:0.1-1)               complete
+R/L/R                libfloor2 (>= 2:0.1-1)               complete
+R/R/L                libfloor2 (>= 2:0.1-1)               complete
+R/R/R                libfloor2 (>= 2:0.1-1)               complete
+
+逐因素变化  /  保持其余输入固定
+  snapshot  L/L/L → L/R/L  libfloor2  symbol_floor 1:1.0-1 → 1:1.4-1, known_floor 1:1.0-1 → 1:1.4-1
+  manifest  L/L/L → L/L/R  libfloor2  symbol_floor 1:1.0-1 → 1:2.0-1, known_floor 1:1.0-1 → 1:2.0-1  [有未决项]
+  manifest  L/R/L → L/R/R  libfloor2  symbol_floor 1:1.4-1 → 1:2.0-1, known_floor 1:1.4-1 → 1:2.0-1  [有未决项]
+  snapshot  R/L/L → R/R/L  libfloor2  symbol_floor 1:1.0-1 → 1:1.4-1
+  manifest  R/L/L → R/L/R  libfloor2  symbol_floor 1:1.0-1 → 1:2.0-1
+  manifest  R/R/L → R/R/R  libfloor2  symbol_floor 1:1.4-1 → 1:2.0-1
+
+partial 表示尚有未决项，已知下限仅供核查。完整见证、包含链及各格错误可在 JSON 中查看。

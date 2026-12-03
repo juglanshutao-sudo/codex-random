@@ -1,0 +1,289 @@
+{
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "pyroaring": "1.2.0",
+  "croaring": "v5.2.2",
+  "repetitions": 5,
+  "operations_per_sample": 20,
+  "cases": [
+    {
+      "distribution": "sparse",
+      "op": "and",
+      "buckets": 6,
+      "left_kind": "array",
+      "right_kind": "array",
+      "result_kind": "array",
+      "cardinality": 6,
+      "bytes": 68,
+      "sha256": "02ec6121ab69110b9aa12828487637f0df21ad9681d9a202c19f48c6d8a2dbab",
+      "local": {
+        "samples_us": [
+          70.681,
+          57.126,
+          41.372,
+          40.569,
+          41.778
+        ],
+        "median_us": 41.778
+      },
+      "croaring": {
+        "samples_us": [
+          0.967,
+          0.66,
+          0.661,
+          0.653,
+          0.646
+        ],
+        "median_us": 0.66
+      }
+    },
+    {
+      "distribution": "sparse",
+      "op": "or",
+      "buckets": 6,
+      "left_kind": "array",
+      "right_kind": "array",
+      "result_kind": "array",
+      "cardinality": 948,
+      "bytes": 1952,
+      "sha256": "c41a37172ac978eb751ca4b3b85811a90b9544aa8821045de40eb128ced1067d",
+      "local": {
+        "samples_us": [
+          3634.04,
+          3672.579,
+          3628.021,
+          3674.246,
+          3646.795
+        ],
+        "median_us": 3646.795
+      },
+      "croaring": {
+        "samples_us": [
+          2.148,
+          1.639,
+          1.632,
+          1.604,
+          1.602
+        ],
+        "median_us": 1.632
+      }
+    },
+    {
+      "distribution": "sparse",
+      "op": "diff",
+      "buckets": 6,
+      "left_kind": "array",
+      "right_kind": "array",
+      "result_kind": "array",
+      "cardinality": 390,
+      "bytes": 836,
+      "sha256": "fcc1e9c02a2d2bf7aaa4594d4ad846969573ceb2f22eecc602d7932dc7d4e561",
+      "local": {
+        "samples_us": [
+          2130.816,
+          1738.145,
+          1593.789,
+          1644.981,
+          1587.48
+        ],
+        "median_us": 1644.981
+      },
+      "croaring": {
+        "samples_us": [
+          1.301,
+          0.761,
+          0.744,
+          0.739,
+          0.736
+        ],
+        "median_us": 0.744
+      }
+    },
+    {
+      "distribution": "continuous",
+      "op": "and",
+      "buckets": 6,
+      "left_kind": "run",
+      "right_kind": "run",
+      "result_kind": "run",
+      "cardinality": 156000,
+      "bytes": 89,
+      "sha256": "b1535f1e99aec81dded8e49564b77a4450418b7f4ed9844ee7ad32678bcca5a6",
+      "local": {
+        "samples_us": [
+          143.138,
+          136.463,
+          136.492,
+          135.833,
+          135.014
+        ],
+        "median_us": 136.463
+      },
+      "croaring": {
+        "samples_us": [
+          0.948,
+          0.566,
+          0.555,
+          0.547,
+          0.547
+        ],
+        "median_us": 0.555
+      }
+    },
+    {
+      "distribution": "continuous",
+      "op": "or",
+      "buckets": 6,
+      "left_kind": "run",
+      "right_kind": "run",
+      "result_kind": "run",
+      "cardinality": 360000,
+      "bytes": 89,
+      "sha256": "1dba7eb8f3063746581686740ca21f8765c904c6adf721532292d9d8d1ae2948",
+      "local": {
+        "samples_us": [
+          151.59,
+          140.377,
+          135.954,
+          151.938,
+          136.899
+        ],
+        "median_us": 140.377
+      },
+      "croaring": {
+        "samples_us": [
+          0.806,
+          0.585,
+          0.587,
+          0.569,
+          0.568
+        ],
+        "median_us": 0.585
+      }
+    },
+    {
+      "distribution": "continuous",
+      "op": "diff",
+      "buckets": 6,
+      "left_kind": "run",
+      "right_kind": "run",
+      "result_kind": "run",
+      "cardinality": 150000,
+      "bytes": 89,
+      "sha256": "f8e61451bfa79f04486f2a589d5a50dc37b2b9dae86b25e72317ff2046b9586f",
+      "local": {
+        "samples_us": [
+          116.627,
+          108.735,
+          107.368,
+          111.509,
+          108.85
+        ],
+        "median_us": 108.85
+      },
+      "croaring": {
+        "samples_us": [
+          0.909,
+          0.582,
+          0.573,
+          0.567,
+          0.571
+        ],
+        "median_us": 0.573
+      }
+    },
+    {
+      "distribution": "dense",
+      "op": "and",
+      "buckets": 6,
+      "left_kind": "bitmap",
+      "right_kind": "bitmap",
+      "result_kind": "bitmap",
+      "cardinality": 65538,
+      "bytes": 49208,
+      "sha256": "9d729e4e1ca82eb2857cbaa8504822a5554b46087c911b537acf6223fba26569",
+      "local": {
+        "samples_us": [
+          68.658,
+          66.845,
+          66.036,
+          72.474,
+          72.065
+        ],
+        "median_us": 68.658
+      },
+      "croaring": {
+        "samples_us": [
+          3.023,
+          2.715,
+          2.702,
+          2.695,
+          2.716
+        ],
+        "median_us": 2.715
+      }
+    },
+    {
+      "distribution": "dense",
+      "op": "or",
+      "buckets": 6,
+      "left_kind": "bitmap",
+      "right_kind": "bitmap",
+      "result_kind": "bitmap",
+      "cardinality": 262146,
+      "bytes": 49208,
+      "sha256": "05a72585fbd950251a7e9683c88e123c45ae6197db1e25efe5a9a24e4b4a7571",
+      "local": {
+        "samples_us": [
+          66.326,
+          66.686,
+          64.734,
+          68.233,
+          67.804
+        ],
+        "median_us": 66.686
+      },
+      "croaring": {
+        "samples_us": [
+          2.568,
+          2.187,
+          2.174,
+          2.16,
+          3.02
+        ],
+        "median_us": 2.187
+      }
+    },
+    {
+      "distribution": "dense",
+      "op": "diff",
+      "buckets": 6,
+      "left_kind": "bitmap",
+      "right_kind": "bitmap",
+      "result_kind": "bitmap",
+      "cardinality": 131070,
+      "bytes": 49208,
+      "sha256": "0113ebf447bb0dae4f8e21710604072290103cb1bebb6623954d822ee35f4007",
+      "local": {
+        "samples_us": [
+          88.486,
+          81.426,
+          81.804,
+          81.296,
+          86.643
+        ],
+        "median_us": 81.804
+      },
+      "croaring": {
+        "samples_us": [
+          2.444,
+          2.114,
+          2.12,
+          2.106,
+          2.105
+        ],
+        "median_us": 2.114
+      }
+    }
+  ]
+}

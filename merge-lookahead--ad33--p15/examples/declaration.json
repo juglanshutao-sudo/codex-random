@@ -1,0 +1,15 @@
+{
+  "start": "def",
+  "tokens": ["id", "colon", "comma"],
+  "rules": [
+    ["def", ["param_spec", "return_spec", "comma"]],
+    ["param_spec", ["type"]],
+    ["param_spec", ["name_list", "colon", "type"]],
+    ["return_spec", ["type"]],
+    ["return_spec", ["name", "colon", "type"]],
+    ["type", ["id"]],
+    ["name", ["id"]],
+    ["name_list", ["name"]],
+    ["name_list", ["name", "comma", "name_list"]]
+  ]
+}

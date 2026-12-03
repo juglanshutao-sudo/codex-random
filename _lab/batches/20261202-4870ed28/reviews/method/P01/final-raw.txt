@@ -1,0 +1,6 @@
+frozen 3ed95dd6ff5fbd7c046d0afeb12586e3b54c3364 P01 tree 2991e40f47c31607a8b5b2fe6df8957b2afae551
+CPython 3.12.14 NumPy 2.3.5 SciPy 1.17.0
+extreme input r=L=3, p=1e-310 CLI mean_trials = '3E+310' type = str
+same expected cost witness 12195/2048 mix {5: Fraction(93, 2048), 6: Fraction(1955, 2048)} MSE 0.04204508463541667
+54 matched schemes and 1194 state weights checked: 54 1194 max abs errors {'cover_fixed_cp': np.float64(7.771561172376096e-15), 'cover_wald': 7.105427357601002e-15, 'prob_high': 4.884981308350689e-15, 'target_cost': 3.8546943414985435e-13, 'mse_proportion': 6.38378239159465e-16}
+PASS

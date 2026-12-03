@@ -1,0 +1,38 @@
+P03 | source 1365eab24d3d32966e9dfce4c48ca516eeae61ca | project count-canopy--4870ed28--p03
+CPython 3.12.14 | x86_64
+$ git ls-tree -rz 1365eab24d3d32966e9dfce4c48ca516eeae61ca -- count-canopy--4870ed28--p03 | tree listing sha256 f0d6196c6e49309d0f2c324db8e98182d3f4aff7f231cca28507832abcac6b40
+All 25 frozen blobs materialized by git cat-file and independently checked against their Git blob IDs.
+$ python3 -B -m unittest discover -s tests -v
+test_every_tiny_table (test_core.ExpectationTests.test_every_tiny_table) ... ok
+test_expected_miniatures (test_core.ExpectationTests.test_expected_miniatures) ... ok
+test_reject_bad_input (test_core.ExpectationTests.test_reject_bad_input) ... ok
+test_all_counts_and_curve_bounds (test_core.RegisteredTablesTests.test_all_counts_and_curve_bounds) ... ok
+test_bad_depth_no_partial_output (test_workflow.CliTests.test_bad_depth_no_partial_output) ... ok
+test_demo_and_scan (test_workflow.CliTests.test_demo_and_scan) ... ok
+test_reject_duplicate_and_blank_cells (test_workflow.CliTests.test_reject_duplicate_and_blank_cells) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.634s
+
+OK
+exit 0
+$ python3 -B run.py demo
+group_a,group_b,total_a,total_b,raw_a,raw_b,depth,expected_a,expected_b,delta_a_b,relation
+A,B,600,360,30,18,36,8.783571762,15.941075605,-7.157503843,reversed
+A,B,600,360,30,18,240,21.369616027,17.999999998,3.369616028,same
+exit 0
+$ python3 -B run.py experiment --output reproduced
+reproduced
+exit 0
+evidence/registered/checks.json: generated_sha256=ed0dd5123b6dcea0c1596558d9f6181a84ac3e012e03c4b0cbfd72ad03949839 baseline_sha256=ed0dd5123b6dcea0c1596558d9f6181a84ac3e012e03c4b0cbfd72ad03949839 bytes=997
+evidence/registered/curves.csv: generated_sha256=93cd24f9e8febfbf930216d2cfecb292d88875b47b5ef62da8907f4719c4c04c baseline_sha256=93cd24f9e8febfbf930216d2cfecb292d88875b47b5ef62da8907f4719c4c04c bytes=135686
+evidence/registered/draws.csv: generated_sha256=d5ee5e78259d109cabcadbd19cabf160b81d65d04e396d0974f9bbba9088e8fd baseline_sha256=d5ee5e78259d109cabcadbd19cabf160b81d65d04e396d0974f9bbba9088e8fd bytes=219473
+evidence/registered/intervals.csv: generated_sha256=3fd14d63eb5b0b68c3d783c4aa7f2c63251124deeb060df0b6bca7f39806c6f9 baseline_sha256=3fd14d63eb5b0b68c3d783c4aa7f2c63251124deeb060df0b6bca7f39806c6f9 bytes=552
+evidence/registered/summary.csv: generated_sha256=08e5d99e2ce062f999840355004950196105d15b93c35845ffdd53a4ea539bdd baseline_sha256=08e5d99e2ce062f999840355004950196105d15b93c35845ffdd53a4ea539bdd bytes=3403
+$ python3 -B <review>/P03_oracle.py
+Enumerated all 65,536 labelled subsets per group; 17 depths. A=(2, 2, 2, 2, 8, 0) B=(1, 1, 1, 1, 5, 7, 0).
+Two-crossing intervals: [('0', '1', '0'), ('2', '3', '-1'), ('4', '10', '1'), ('11', '16', '-1')]
+Depth 17 rejection on N=16: 错误：共同深度必须介于 0 和 16 之间
+Empty A population plus explicit zero, positive B: common depth 0 correctly tied; CSV comma and Unicode labels preserved.
+Aggregated 12800 raw replicates in 32 cells, exact sign counts and rounded mean/SE all consistent.
+exit 0

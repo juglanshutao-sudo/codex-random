@@ -1,0 +1,33 @@
+{
+  "two_digit_interval_checks": 548864,
+  "deep_tie_cases": 2,
+  "prefix_sample_replay": true,
+  "empty_case": true,
+  "diagnostics": [
+    {
+      "method": "whole",
+      "k": 0,
+      "chi_square_df10": 2.5088
+    },
+    {
+      "method": "window",
+      "k": 0,
+      "chi_square_df10": 2.5088
+    },
+    {
+      "method": "window",
+      "k": 2,
+      "chi_square_df10": 12.4352
+    },
+    {
+      "method": "window",
+      "k": 6,
+      "chi_square_df10": 6.5127999999999995
+    },
+    {
+      "method": "dp",
+      "k": 6,
+      "chi_square_df10": 12.2944
+    }
+  ]
+}

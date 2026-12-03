@@ -1,0 +1,48 @@
+{
+  "name": "13 TPI · 假设挂架的轴位与中心距",
+  "leadscrew": {
+    "unit": "tpi",
+    "value": "16"
+  },
+  "target": {
+    "unit": "tpi",
+    "value": "13"
+  },
+  "length_mm": "50.8",
+  "gears": [
+    {
+      "teeth": 30,
+      "count": 1
+    },
+    {
+      "teeth": 40,
+      "count": 1
+    },
+    {
+      "teeth": 60,
+      "count": 1
+    },
+    {
+      "teeth": 65,
+      "count": 1
+    }
+  ],
+  "machine": {
+    "slots": {
+      "A": [
+        60
+      ]
+    },
+    "module_mm": "1",
+    "centers_mm": {
+      "AB": [
+        "45",
+        "45"
+      ],
+      "CD": [
+        "52.5",
+        "52.5"
+      ]
+    }
+  }
+}

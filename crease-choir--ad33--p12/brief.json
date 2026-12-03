@@ -1,0 +1,68 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P12",
+    "slot": "P12",
+    "owner": "/root/p12",
+    "name": "河名折三次",
+    "category": "A",
+    "claim_event_id": "ad33-claim-de2e23798-P12",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1280,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "河名折三次 · 三扇独立可翻纸门各改变同一张地图上地名、地物或动作，让三对证词组合成八种路线",
+    "main_user_action": "地图及三对证词，运行并检查双面可打印机关书、离线折页与八种读法",
+    "core_mechanism": "三扇独立可翻纸门各改变同一张地图上地名、地物或动作，让三对证词组合成八种路线",
+    "inputs_outputs": "地图及三对证词→双面可打印机关书、离线折页与八种读法",
+    "distinct_from_related_projects": [
+      "hours-in-the-gutter 用倒装双端会合，本作以三扇可独立翻动的纸门重新组合证词"
+    ],
+    "project_path": "crease-choir--ad33--p12",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.002334+00:00"
+  },
+  "research": {
+    "title": "河名折三次",
+    "slug": "river-names-in-three-folds",
+    "medium": "可双面打印的机关艺术家书与本地折读版",
+    "experience": "摊开一张旧河道，按渔人的说法翻过第一扇纸门，本叫“六码头”的地方露出“回声湾”。再选择保留或翻过桥、埠两个地名，末页成为一条可连读的返家路线。",
+    "mechanism": "三扇沿独立铰线开合的纸门各控制一处河段的名字、地物和一行证词，同一初态可任意翻动，形成八种状态。比如翻开中门后原来通行的板桥变为渡口，句片由“沿桥过河”改为“在柳树下等船”。上下游、称谓和时态经过逐组校订。",
+    "input": "虚构河道、一份地方口述与一份勘测员记录、三对地点及路线句片、折切与套印尺寸。",
+    "output": "A4 双面印样 PDF、折切与关键对位标记、一张离线屏幕摊页及八种阅读状态的对照表。",
+    "challenges": [
+      "正反面镜像、家用打印偏移和纸门翻折会共同影响句子与地图对齐。",
+      "三扇门的八个组合都要维持连续动线与清晰语气，地方名称改变还须引出实际通行方式的差别。"
+    ],
+    "unknown": "没有逐步说明时，读者能否自己发现三个独立折门，并将改变后的地名和路线读成一个故事。",
+    "test": "先在50分钟内做一张两门的纸样，打印或用纸背手绘，检查全部4态；邀请3人从初态各折出两条不同路线，至少2人无需提示指出桥与渡的差异。再增加第三门，验齐8态；若两位均被工艺卡住，先扩大纸门与文字安全区。",
+    "tech": "本地矢量排版与 PDF 双面翻边校样，屏幕用三个位元记录开合状态，镜像折线只影响对应铰边。基础印制可用普通纸、直尺和剪刀。",
+    "value": "地名中的说话者决定一个人怎么过河，读者每翻一扇纸门，都在两份不完全一致的地方记忆之间作出选择。",
+    "nearest_note": "hours-in-the-gutter 的首尾双向阅读、two-mouths-at-closing 的固定双声会合、flexagon-atelier 的屈折几何提供相近外形。本案用三处独立遮露改变地图通行方式，实体与屏幕共享八个可验证状态。",
+    "refs": [
+      {
+        "title": "法国国家图书馆 · Cent mille milliards de poèmes",
+        "url": "https://data.bnf.fr/fr/ark%3A/12148/cb12457215f.pdf#page=1",
+        "read": "书将十首十四行诗的每一页裁成可分别翻动的十四条。",
+        "borrow": "在写作之初规定句片接口，并逐组校验读法。",
+        "gap": "每片还要改变一处能用于走路的地物，八条有限路线均能校完。"
+      },
+      {
+        "title": "伊利诺伊大学珍本图书馆 · Warja Lavater《小红帽》",
+        "url": "https://exhibits.library.illinois.edu/s/rbml/page/little-red-riding-hood",
+        "read": "手风琴书用彩色圆点代表角色和森林，疏密与大小推动情节。",
+        "borrow": "为渡口、树和桥采用稳定的图例，使读者能沿图复述。",
+        "gap": "每个可动区域还会改变地名、动作句和通行方式。"
+      },
+      {
+        "title": "托莱多艺术博物馆 · Bruno Munari《Libro Illeggibile N.Y. 1》",
+        "url": "https://emuseum.toledomuseum.org/objects/44737/libro-illeggibile-ny-1",
+        "read": "馆藏记录列有模切页、圆片以及穿过部分书页的红线。",
+        "borrow": "让纸层的物理关系承担一部分阅读信息。",
+        "gap": "改为可用家用打印机重制的独立翻门，给窗口和句片设可检验的对位公差。"
+      }
+    ],
+    "slot": "P12"
+  }
+}

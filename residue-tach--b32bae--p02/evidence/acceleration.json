@@ -1,0 +1,64 @@
+{
+  "window": [
+    0.025,
+    0.125
+  ],
+  "alias_period": 1.0,
+  "units": "turns, ticks, turns/tick",
+  "inference_model": "constant angular velocity",
+  "dynamics_identified_by_three_readings": false,
+  "status": "unique_peak",
+  "best_speeds": [
+    0.07278025083142156
+  ],
+  "gap_log_likelihood": null,
+  "peaks": [
+    {
+      "speed": 0.07278025083142156,
+      "kind": "interior",
+      "phase_at_first": 0.09457363315045363,
+      "wraps": [
+        0,
+        0
+      ],
+      "predictions": [
+        0.09457363315045363,
+        0.3129143856447183,
+        0.6768156398018261
+      ],
+      "residuals": [
+        0.03042636684954636,
+        -0.04916438564471831,
+        0.01818436019817382
+      ],
+      "rms_turns": 0.03499319729748762,
+      "resultant": 2.927927496005201,
+      "relative_log_likelihood": 351.3512995206241,
+      "log_gap_from_supremum": 0.0
+    }
+  ],
+  "upper_limit": null,
+  "tie_witness": null,
+  "within_rms_limit": false,
+  "equal_score_certificates": [],
+  "upper_limit_shares_attained_optimum": null,
+  "input": {
+    "times": [
+      0,
+      3,
+      8
+    ],
+    "angles": [
+      0.125,
+      0.26375,
+      0.695
+    ],
+    "window": [
+      0.025,
+      0.125
+    ],
+    "kappa": 120,
+    "rms_limit": 0.01
+  },
+  "nearest_arc_speed": 0.07278061224489796
+}

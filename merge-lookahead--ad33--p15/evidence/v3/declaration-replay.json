@@ -1,0 +1,51 @@
+{
+  "status": "verified",
+  "source": 9,
+  "prefix": [
+    "id",
+    "id"
+  ],
+  "lookahead": "comma",
+  "position": 2,
+  "stack": [
+    0,
+    5,
+    9
+  ],
+  "steps": [
+    {
+      "state": 0,
+      "position": 0,
+      "lookahead": "id",
+      "kind": "shift",
+      "value": 2
+    },
+    {
+      "state": 2,
+      "position": 1,
+      "lookahead": "id",
+      "kind": "reduce",
+      "value": 6
+    },
+    {
+      "state": 6,
+      "position": 1,
+      "lookahead": "id",
+      "kind": "reduce",
+      "value": 2
+    },
+    {
+      "state": 5,
+      "position": 1,
+      "lookahead": "id",
+      "kind": "shift",
+      "value": 9
+    }
+  ],
+  "endpoint_actions": [
+    {
+      "kind": "reduce",
+      "value": 6
+    }
+  ]
+}

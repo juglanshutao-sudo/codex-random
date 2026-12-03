@@ -1,0 +1,47 @@
+{
+  "accepted": false,
+  "diagnostic": {
+    "code": "exception-leak",
+    "detail": "uncaught IO exits with ['track']",
+    "pc": 4,
+    "line": 8,
+    "instruction": [
+      "read",
+      "track"
+    ],
+    "incoming": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "path": [
+      {
+        "pc": 0,
+        "line": 2,
+        "via": "entry"
+      },
+      {
+        "pc": 1,
+        "line": 3,
+        "via": "next"
+      },
+      {
+        "pc": 2,
+        "line": 5,
+        "via": "next"
+      },
+      {
+        "pc": 3,
+        "line": 6,
+        "via": "next"
+      },
+      {
+        "pc": 4,
+        "line": 8,
+        "via": "next"
+      }
+    ],
+    "exception": "IO"
+  }
+}

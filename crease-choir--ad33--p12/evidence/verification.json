@@ -1,0 +1,552 @@
+{
+  "pdf": {
+    "paper_mm": [
+      210,
+      297
+    ],
+    "duplex": "long-edge",
+    "hinge_mm": 223,
+    "printed_rows": [
+      {
+        "state": "000",
+        "slots": [
+          {
+            "place": "六码头",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "榆板桥",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "白垩埠",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          }
+        ],
+        "pixel_hash": "2a97a776a787e6501d597628ede9ab11c9a0c568830662c8fabaa3c4e6d65bcd"
+      },
+      {
+        "state": "001",
+        "slots": [
+          {
+            "place": "六码头",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "榆板桥",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "晾网埠",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          }
+        ],
+        "pixel_hash": "b00dbb3fea371a88c47217450e041bdc6b52e82748151244be7eb82252976065"
+      },
+      {
+        "state": "010",
+        "slots": [
+          {
+            "place": "六码头",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "柳影渡",
+            "min_clearance_mm": 4.257,
+            "clearance_after_offset_mm": 1.257
+          },
+          {
+            "place": "白垩埠",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          }
+        ],
+        "pixel_hash": "460e9f879cc95f034129d472bf1c6c00ac4a742aa2c7267bdc6fa91063975c61"
+      },
+      {
+        "state": "011",
+        "slots": [
+          {
+            "place": "六码头",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "柳影渡",
+            "min_clearance_mm": 4.257,
+            "clearance_after_offset_mm": 1.257
+          },
+          {
+            "place": "晾网埠",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          }
+        ],
+        "pixel_hash": "2e00c5b34fa5d1bd0ca17ba84fad1355bb48be65d7d8b242ec65dbd585fa319a"
+      },
+      {
+        "state": "100",
+        "slots": [
+          {
+            "place": "回声湾",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          },
+          {
+            "place": "榆板桥",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "白垩埠",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          }
+        ],
+        "pixel_hash": "f91d926cd91dfd3070421df61d39203c994beca7dd21b2289cfbfe574119c28c"
+      },
+      {
+        "state": "101",
+        "slots": [
+          {
+            "place": "回声湾",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          },
+          {
+            "place": "榆板桥",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          },
+          {
+            "place": "晾网埠",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          }
+        ],
+        "pixel_hash": "e099670ce29faa4228680accb26a2cd76900c199ada5ce65272bc3d3ddc7c4a6"
+      },
+      {
+        "state": "110",
+        "slots": [
+          {
+            "place": "回声湾",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          },
+          {
+            "place": "柳影渡",
+            "min_clearance_mm": 4.257,
+            "clearance_after_offset_mm": 1.257
+          },
+          {
+            "place": "白垩埠",
+            "min_clearance_mm": 4.489,
+            "clearance_after_offset_mm": 1.489
+          }
+        ],
+        "pixel_hash": "d87cd7d40db9a1327f333101c2d50d226b0595c3b1a7d647dce5ac686b3aa97a"
+      },
+      {
+        "state": "111",
+        "slots": [
+          {
+            "place": "回声湾",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          },
+          {
+            "place": "柳影渡",
+            "min_clearance_mm": 4.257,
+            "clearance_after_offset_mm": 1.257
+          },
+          {
+            "place": "晾网埠",
+            "min_clearance_mm": 4.508,
+            "clearance_after_offset_mm": 1.508
+          }
+        ],
+        "pixel_hash": "12be1531709a2728e896282ac01c69c84dce4f01a53147964fb7d4bce9dfff71"
+      }
+    ],
+    "physical_prints": 0,
+    "human_participants": 0
+  },
+  "screen": {
+    "transitions": [
+      [
+        "000",
+        1,
+        "100",
+        [
+          "回声湾",
+          "榆板桥",
+          "白垩埠"
+        ]
+      ],
+      [
+        "000",
+        2,
+        "010",
+        [
+          "六码头",
+          "柳影渡",
+          "白垩埠"
+        ]
+      ],
+      [
+        "000",
+        3,
+        "001",
+        [
+          "六码头",
+          "榆板桥",
+          "晾网埠"
+        ]
+      ],
+      [
+        "001",
+        1,
+        "101",
+        [
+          "回声湾",
+          "榆板桥",
+          "晾网埠"
+        ]
+      ],
+      [
+        "001",
+        2,
+        "011",
+        [
+          "六码头",
+          "柳影渡",
+          "晾网埠"
+        ]
+      ],
+      [
+        "001",
+        3,
+        "000",
+        [
+          "六码头",
+          "榆板桥",
+          "白垩埠"
+        ]
+      ],
+      [
+        "010",
+        1,
+        "110",
+        [
+          "回声湾",
+          "柳影渡",
+          "白垩埠"
+        ]
+      ],
+      [
+        "010",
+        2,
+        "000",
+        [
+          "六码头",
+          "榆板桥",
+          "白垩埠"
+        ]
+      ],
+      [
+        "010",
+        3,
+        "011",
+        [
+          "六码头",
+          "柳影渡",
+          "晾网埠"
+        ]
+      ],
+      [
+        "011",
+        1,
+        "111",
+        [
+          "回声湾",
+          "柳影渡",
+          "晾网埠"
+        ]
+      ],
+      [
+        "011",
+        2,
+        "001",
+        [
+          "六码头",
+          "榆板桥",
+          "晾网埠"
+        ]
+      ],
+      [
+        "011",
+        3,
+        "010",
+        [
+          "六码头",
+          "柳影渡",
+          "白垩埠"
+        ]
+      ],
+      [
+        "100",
+        1,
+        "000",
+        [
+          "六码头",
+          "榆板桥",
+          "白垩埠"
+        ]
+      ],
+      [
+        "100",
+        2,
+        "110",
+        [
+          "回声湾",
+          "柳影渡",
+          "白垩埠"
+        ]
+      ],
+      [
+        "100",
+        3,
+        "101",
+        [
+          "回声湾",
+          "榆板桥",
+          "晾网埠"
+        ]
+      ],
+      [
+        "101",
+        1,
+        "001",
+        [
+          "六码头",
+          "榆板桥",
+          "晾网埠"
+        ]
+      ],
+      [
+        "101",
+        2,
+        "111",
+        [
+          "回声湾",
+          "柳影渡",
+          "晾网埠"
+        ]
+      ],
+      [
+        "101",
+        3,
+        "100",
+        [
+          "回声湾",
+          "榆板桥",
+          "白垩埠"
+        ]
+      ],
+      [
+        "110",
+        1,
+        "010",
+        [
+          "六码头",
+          "柳影渡",
+          "白垩埠"
+        ]
+      ],
+      [
+        "110",
+        2,
+        "100",
+        [
+          "回声湾",
+          "榆板桥",
+          "白垩埠"
+        ]
+      ],
+      [
+        "110",
+        3,
+        "111",
+        [
+          "回声湾",
+          "柳影渡",
+          "晾网埠"
+        ]
+      ],
+      [
+        "111",
+        1,
+        "011",
+        [
+          "六码头",
+          "柳影渡",
+          "晾网埠"
+        ]
+      ],
+      [
+        "111",
+        2,
+        "101",
+        [
+          "回声湾",
+          "榆板桥",
+          "晾网埠"
+        ]
+      ],
+      [
+        "111",
+        3,
+        "110",
+        [
+          "回声湾",
+          "柳影渡",
+          "白垩埠"
+        ]
+      ]
+    ],
+    "geographic_samples": [
+      {
+        "reach": 1,
+        "bit": 0,
+        "samples": 241,
+        "bank_order": [
+          "south"
+        ],
+        "from": [
+          0,
+          166
+        ],
+        "to": [
+          300,
+          153
+        ]
+      },
+      {
+        "reach": 1,
+        "bit": 1,
+        "samples": 241,
+        "bank_order": [
+          "south"
+        ],
+        "from": [
+          0,
+          166
+        ],
+        "to": [
+          300,
+          153
+        ]
+      },
+      {
+        "reach": 2,
+        "bit": 0,
+        "samples": 241,
+        "bank_order": [
+          "south",
+          "water",
+          "north"
+        ],
+        "from": [
+          300,
+          153
+        ],
+        "to": [
+          600,
+          52
+        ]
+      },
+      {
+        "reach": 2,
+        "bit": 1,
+        "samples": 241,
+        "bank_order": [
+          "south",
+          "water",
+          "north"
+        ],
+        "from": [
+          300,
+          153
+        ],
+        "to": [
+          600,
+          52
+        ]
+      },
+      {
+        "reach": 3,
+        "bit": 0,
+        "samples": 241,
+        "bank_order": [
+          "north"
+        ],
+        "from": [
+          600,
+          52
+        ],
+        "to": [
+          830,
+          43
+        ]
+      },
+      {
+        "reach": 3,
+        "bit": 1,
+        "samples": 241,
+        "bank_order": [
+          "north"
+        ],
+        "from": [
+          600,
+          52
+        ],
+        "to": [
+          830,
+          43
+        ]
+      }
+    ],
+    "browser_errors": [],
+    "served_local_files": [
+      "index.html",
+      "readings.html"
+    ],
+    "transport": "offline Playwright route fulfilling files in memory",
+    "also_exercised": [
+      "Space",
+      "reload",
+      "invalid hash",
+      "eight-reading catalogue",
+      "PDF download",
+      "390px reduced motion"
+    ]
+  },
+  "seams": {
+    "trials": 272,
+    "connected": 272,
+    "min_shared_edge_mm": 2.417
+  },
+  "gauges": {
+    "trials": 272,
+    "max_error_mm": 0.01,
+    "px_per_mm": 12
+  }
+}

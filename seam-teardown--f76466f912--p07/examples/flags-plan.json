@@ -1,0 +1,64 @@
+{
+  "batch": "TRAIN-017",
+  "product": "Teaching sample / round two-piece can",
+  "end_code": "END-X47",
+  "spec_id": "FICTIONAL-X47-R2 · training only",
+  "end_plate": {
+    "value": "0.010",
+    "unit": "in",
+    "source": "Training end-coil certificate C-9"
+  },
+  "limits": {
+    "body_hook": {
+      "min": "0.070",
+      "max": "0.085",
+      "unit": "in"
+    },
+    "thickness": {
+      "min": "1.0",
+      "max": "1.4",
+      "unit": "mm"
+    },
+    "calculated_overlap": {
+      "min": "1.0",
+      "unit": "mm"
+    },
+    "optical_overlap": {
+      "min": "1.0",
+      "unit": "mm"
+    },
+    "tightness": {
+      "min": "80",
+      "unit": "%"
+    }
+  },
+  "samples": [
+    {
+      "head": "H1",
+      "can": "A01",
+      "method": "micrometer",
+      "angles": [
+        60,
+        180,
+        300
+      ],
+      "time": "2026-12-02T07:30:00+08:00",
+      "operator": "Training-Q1",
+      "visual": "No visible irregularity around circumference",
+      "action": "Worksheet filed"
+    },
+    {
+      "head": "H2",
+      "can": "B01",
+      "method": "optical",
+      "angles": [
+        45,
+        225
+      ],
+      "time": "2026-12-02T07:32:00+08:00",
+      "operator": "Training-Q2",
+      "visual": "",
+      "action": "Inspection incomplete. Return sheet to Training-Q2 for a new observation."
+    }
+  ]
+}

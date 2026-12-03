@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "source": "night-desk.org",
+  "timezone": "America/New_York",
+  "fold": "reject",
+  "unit": "minutes",
+  "totals": {
+    "worked": 270,
+    "logged": 310,
+    "exclusive": 240,
+    "contested": 30,
+    "excess": 40
+  },
+  "days": [
+    {
+      "day": "2024-11-02",
+      "worked": 30,
+      "logged": 30,
+      "exclusive": 30,
+      "contested": 0,
+      "excess": 0
+    },
+    {
+      "day": "2024-11-03",
+      "worked": 240,
+      "logged": 280,
+      "exclusive": 210,
+      "contested": 30,
+      "excess": 40
+    }
+  ],
+  "entries": [
+    {
+      "line": 5,
+      "path": [
+        "Newsroom",
+        "Night desk"
+      ],
+      "exclusive": 210,
+      "contested": 30,
+      "start": "2024-11-02T23:30:00-04:00",
+      "end": "2024-11-03T02:30:00-05:00",
+      "seconds": 14400
+    },
+    {
+      "line": 8,
+      "path": [
+        "Newsroom",
+        "Layout"
+      ],
+      "exclusive": 0,
+      "contested": 30,
+      "start": "2024-11-03T00:15:00-04:00",
+      "end": "2024-11-03T00:45:00-04:00",
+      "seconds": 1800
+    },
+    {
+      "line": 10,
+      "path": [
+        "Newsroom",
+        "Proof"
+      ],
+      "exclusive": 0,
+      "contested": 10,
+      "start": "2024-11-03T00:25:00-04:00",
+      "end": "2024-11-03T00:35:00-04:00",
+      "seconds": 600
+    },
+    {
+      "line": 13,
+      "path": [
+        "Distribution",
+        "Handover"
+      ],
+      "exclusive": 30,
+      "contested": 0,
+      "start": "2024-11-03T02:30:00-05:00",
+      "end": "2024-11-03T03:00:00-05:00",
+      "seconds": 1800
+    }
+  ],
+  "segments": [
+    {
+      "day": "2024-11-02",
+      "lines": [
+        5
+      ],
+      "start": "2024-11-02T23:30:00-04:00",
+      "end": "2024-11-03T00:00:00-04:00",
+      "seconds": 1800
+    },
+    {
+      "day": "2024-11-03",
+      "lines": [
+        5
+      ],
+      "start": "2024-11-03T00:00:00-04:00",
+      "end": "2024-11-03T00:15:00-04:00",
+      "seconds": 900
+    },
+    {
+      "day": "2024-11-03",
+      "lines": [
+        5,
+        8
+      ],
+      "start": "2024-11-03T00:15:00-04:00",
+      "end": "2024-11-03T00:25:00-04:00",
+      "seconds": 600
+    },
+    {
+      "day": "2024-11-03",
+      "lines": [
+        5,
+        8,
+        10
+      ],
+      "start": "2024-11-03T00:25:00-04:00",
+      "end": "2024-11-03T00:35:00-04:00",
+      "seconds": 600
+    },
+    {
+      "day": "2024-11-03",
+      "lines": [
+        5,
+        8
+      ],
+      "start": "2024-11-03T00:35:00-04:00",
+      "end": "2024-11-03T00:45:00-04:00",
+      "seconds": 600
+    },
+    {
+      "day": "2024-11-03",
+      "lines": [
+        5
+      ],
+      "start": "2024-11-03T00:45:00-04:00",
+      "end": "2024-11-03T02:30:00-05:00",
+      "seconds": 9900
+    },
+    {
+      "day": "2024-11-03",
+      "lines": [
+        13
+      ],
+      "start": "2024-11-03T02:30:00-05:00",
+      "end": "2024-11-03T03:00:00-05:00",
+      "seconds": 1800
+    }
+  ],
+  "diagnostics": [
+    {
+      "line": 15,
+      "path": [
+        "Distribution",
+        "Unfinished email"
+      ],
+      "code": "open",
+      "message": "Clock has no end. Close it in Org to include it."
+    },
+    {
+      "line": 17,
+      "path": [
+        "Distribution",
+        "Migrated record"
+      ],
+      "code": "ambiguous",
+      "message": "Repeated start, end. Verify with --format choices."
+    }
+  ]
+}

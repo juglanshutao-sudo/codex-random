@@ -1,0 +1,48 @@
+{
+  "slug": "cycle-plates",
+  "title": "流色印版",
+  "category": "D",
+  "user": "制作循环环境像素画的作者",
+  "action": "在索引画布上画图，标记独立色带，设置正反方向、步长和相位，播放并导出普通播放器可读的逐帧精灵表。",
+  "mechanism": "像素仅记录稳定索引；每条色带以整数时间步计算循环置换，按周期最小公倍数计算完整环。频率或带长使周期超预算时提供显式片段导出。",
+  "io": "索引画布、调色板、互斥色带和时间参数 → 可复开工程、PNG 精灵表、帧时长和完整/片段循环清单。",
+  "delta": "1,249 个共享登记按中英文轮换词无同题；产物以同一张不变的索引图制作多个独立时序，而非逐张绘制像素帧。",
+  "difficulties": [
+    "画笔、重定色、撤销和重新载入时保持索引身份，支持同色异索引。",
+    "相位、逆转与组合周期的计算须与导出的每帧逐像素一致，限制超长组合周期。"
+  ],
+  "unknown": "不同速度的长周期色带在小画布上是否仍便于作者掌控；需用实际操作和两个原创场景验证。",
+  "validation": "从空白画出一个三带场景，保存重开，调单带速度，导出；独立解码精灵表与逐帧预览比较；测试静止色、反向、相位、溢长提示和相同 RGB 的不同索引。",
+  "conditions": "可选离线 Canvas 编辑器与浏览器截图/输入测试；示例画面原创，导出读回需 PNG 解码器。",
+  "value": "需求与创作。用户输入一张画并控制多处不同速度的运动，可发布无需专用播放器的图像序列。",
+  "refs": [
+    {
+      "url": "https://grafx2.gitlab.io/grafX2/htmldoc/grafx2_37.html",
+      "observation": "GrafX2 提供每条色带独立的速度与实时预览，并指出其扩展 PNG/GIF 的查看器支持有限。"
+    },
+    {
+      "url": "https://experiments.withgoogle.com/canvas-cycle",
+      "observation": "Joseph Huckaby 的创作者陈述展示如何在 Canvas 输出按索引轮换的 8 位色环境图，作为视觉完成度参照。"
+    },
+    {
+      "url": "https://d1yx3ys82bpsa0.cloudfront.net/atchm/documents/DeluxePaint_II_manual.pdf",
+      "observation": "Deluxe Paint II 作者手册演示最多四组独立色域、速率和方向，并用静态索引图产生不同相位运动。"
+    }
+  ],
+  "demand": {
+    "url": "https://community.aseprite.org/t/another-cool-palette-feature/21507",
+    "date": "2024-02-19，核对于 2026-12-02",
+    "observation": "使用者明确希望选择调色板一段、以给定速率循环，并把动画写入一张图。普通 PNG 精灵表作为互通格式，是本项目的设计推断。"
+  },
+  "query": [
+    "色彩循环",
+    "调色板循环",
+    "颜色循环",
+    "palette cycling",
+    "color cycling",
+    "色板轮转"
+  ],
+  "slot": "P12",
+  "code_directory": "cycle-plates--09cc1f--p12",
+  "owner": "/root/p12"
+}

@@ -1,0 +1,319 @@
+[
+  {
+    "case": "nonuniform",
+    "length": "8.0",
+    "interval": [
+      "8",
+      "8"
+    ],
+    "leaves": 15,
+    "stations": [
+      {
+        "s": -1,
+        "status": "out_of_range"
+      },
+      {
+        "s": 0,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.0",
+        "reference_point": [
+          "0.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 1,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.5",
+        "reference_point": [
+          "1.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 4,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.7937005259840997373759",
+        "reference_point": [
+          "4.0",
+          "0.0"
+        ],
+        "actual_residual": "0.000912959012567",
+        "residual_upper": "501904525/549755813888"
+      },
+      {
+        "s": 8,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "1.0",
+        "reference_point": [
+          "8.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 9,
+        "status": "out_of_range"
+      }
+    ]
+  },
+  {
+    "case": "backtrack",
+    "length": "1.5",
+    "interval": [
+      "3/2",
+      "3/2"
+    ],
+    "leaves": 12,
+    "stations": [
+      {
+        "s": 0,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.0",
+        "reference_point": [
+          "0.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": "3/4",
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.5",
+        "reference_point": [
+          "0.75",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 1,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.7886751345948128822546",
+        "reference_point": [
+          "0.5",
+          "0.0"
+        ],
+        "actual_residual": "0.000174760818481",
+        "residual_upper": "733/4194304"
+      },
+      {
+        "s": "3/2",
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "1.0",
+        "reference_point": [
+          "0.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      }
+    ]
+  },
+  {
+    "case": "cusp",
+    "length": "6.3606797749978969640917367",
+    "interval": [
+      "6513277032361614683/1024000000000000000",
+      "26053589108978067943/4096000000000000000"
+    ],
+    "leaves": 78,
+    "stations": [
+      {
+        "s": 1,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.08249949829383466793777",
+        "reference_point": [
+          "2.09168002709879713618",
+          "-0.5821849738150088678377"
+        ],
+        "actual_residual": "0.000445236395802",
+        "residual_upper": "14805629058771/32768000000000000"
+      },
+      {
+        "s": 3,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.377638160802756486341",
+        "reference_point": [
+          "0.1796690363007849499581",
+          "-0.01465642248570690375739"
+        ],
+        "actual_residual": "0.000582590408477",
+        "residual_upper": "2479746876780881/4096000000000000000"
+      },
+      {
+        "s": 4,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.7592079415955334351578",
+        "reference_point": [
+          "0.8062650838343216688297",
+          "0.1393268751740298132884"
+        ],
+        "actual_residual": "0.000338439772078",
+        "residual_upper": "1550363400315113/4096000000000000000"
+      }
+    ]
+  },
+  {
+    "case": "compound plateau",
+    "length": "11.0",
+    "interval": [
+      "11",
+      "11"
+    ],
+    "leaves": 30,
+    "stations": [
+      {
+        "s": 7,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.9564655913861945505996",
+        "reference_point": [
+          "7.0",
+          "0.0"
+        ],
+        "actual_residual": "0.000311227474185",
+        "residual_upper": "1368792907/4398046511104"
+      },
+      {
+        "s": 8,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "1.0",
+        "reference_point": [
+          "8.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 9,
+        "status": "certified",
+        "reference_segment": 3,
+        "reference_t": "0.3333333333333333333333",
+        "reference_point": [
+          "8.0",
+          "1.0"
+        ],
+        "actual_residual": "0.000244140625",
+        "residual_upper": "1/4096"
+      },
+      {
+        "s": 11,
+        "status": "certified",
+        "reference_segment": 3,
+        "reference_t": "1.0",
+        "reference_point": [
+          "8.0",
+          "3.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 12,
+        "status": "out_of_range"
+      }
+    ]
+  },
+  {
+    "case": "fully flat",
+    "length": "0.0",
+    "interval": [
+      "0",
+      "0"
+    ],
+    "leaves": 2,
+    "stations": [
+      {
+        "s": 0,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.0",
+        "reference_point": [
+          "8.0",
+          "0.0"
+        ],
+        "actual_residual": "0.0",
+        "residual_upper": "0"
+      },
+      {
+        "s": 1,
+        "status": "out_of_range"
+      }
+    ]
+  },
+  {
+    "case": "large shallow",
+    "length": "100.04999547934884114529231",
+    "interval": [
+      "204902263542739662831/2048000000000000000",
+      "409805036521100264801/4096000000000000000"
+    ],
+    "leaves": 102,
+    "stations": [
+      {
+        "s": 50,
+        "status": "certified",
+        "reference_segment": 1,
+        "reference_t": "0.4998316650464672222323",
+        "reference_point": [
+          "1000000000049.97500226",
+          "1000000000000.749999915"
+        ],
+        "actual_residual": "0.000493973821983",
+        "residual_upper": "2147042435181087/4096000000000000000"
+      }
+    ]
+  },
+  {
+    "case": "budget 1",
+    "length": "6.3606797749978969640917367",
+    "interval": [
+      "2",
+      "273606797749979/25000000000000"
+    ],
+    "leaves": 1,
+    "stations": [
+      {
+        "s": 1,
+        "status": "coarse",
+        "reference_segment": 1,
+        "reference_t": "0.08249949829383466793777",
+        "reference_point": [
+          "2.09168002709879713618",
+          "-0.5821849738150088678377"
+        ],
+        "actual_residual": "1.0",
+        "residual_upper": "1"
+      },
+      {
+        "s": 7,
+        "status": "existence_unresolved"
+      },
+      {
+        "s": 12,
+        "status": "out_of_range"
+      }
+    ]
+  }
+]

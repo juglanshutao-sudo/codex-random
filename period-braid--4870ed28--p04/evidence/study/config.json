@@ -1,0 +1,19 @@
+{
+  "repeats": 128,
+  "risks": [
+    0.0,
+    0.2
+  ],
+  "seed": 1949,
+  "k": [
+    4,
+    5
+  ],
+  "subjects": "2*k",
+  "true_last_minus_first": 1.5,
+  "noise_sd": 1.0,
+  "carry": {
+    "zero": "all zero",
+    "spike": "last label +1, others 0"
+  }
+}

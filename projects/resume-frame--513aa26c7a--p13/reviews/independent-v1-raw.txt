@@ -1,0 +1,34 @@
+forward/bump/post-return => 43 | replay OK | 8 events | 48 steps
+{"arg": 2, "captured": [{"id": 1, "kind": "handler", "path": ""}, {"id": 2, "kind": "handler", "path": "/handle/body"}, {"id": 3, "kind": "add-left", "path": "/handle/body/handle/body"}], "event": "perform", "handle": 1, "handler": 1, "op": "ask", "path": "/handle/body/handle/body/add/0"}
+{"event": "resume", "handle": 1, "path": "/handle/ops/ask/2/add/0", "restored": [1, 2, 3], "value": 3}
+{"arg": 3, "captured": [{"id": 2, "kind": "handler", "path": "/handle/body"}, {"id": 10, "kind": "add-right", "path": "/handle/body/handle/body"}], "event": "perform", "handle": 2, "handler": 2, "op": "bump", "path": "/handle/body/handle/body/add/1"}
+{"event": "resume", "handle": 2, "path": "/handle/body/handle/ops/bump/2/add/0", "restored": [2, 10], "value": 4}
+{"event": "return", "handler": 2, "path": "/handle/body", "value": 7}
+{"event": "resume-return", "handle": 2, "path": "/handle/body/handle/ops/bump/2/add/0", "value": 12}
+{"event": "return", "handler": 1, "path": "", "value": 19}
+{"event": "resume-return", "handle": 1, "path": "/handle/ops/ask/2/add/0", "value": 30}
+outer handle across inner clause (inner aborts) => 11 | replay OK | 5 events | 23 steps
+two reads offset=-2 return=0 => 20 | replay OK | 7 events | 36 steps
+two reads offset=-2 return=1 => 21 | replay OK | 7 events | 36 steps
+two reads offset=-2 return=2 => 22 | replay OK | 7 events | 36 steps
+two reads offset=-2 return=3 => 23 | replay OK | 7 events | 36 steps
+two reads offset=-1 return=0 => 22 | replay OK | 7 events | 36 steps
+two reads offset=-1 return=1 => 23 | replay OK | 7 events | 36 steps
+two reads offset=-1 return=2 => 24 | replay OK | 7 events | 36 steps
+two reads offset=-1 return=3 => 25 | replay OK | 7 events | 36 steps
+two reads offset=0 return=0 => 24 | replay OK | 7 events | 36 steps
+two reads offset=0 return=1 => 25 | replay OK | 7 events | 36 steps
+two reads offset=0 return=2 => 26 | replay OK | 7 events | 36 steps
+two reads offset=0 return=3 => 27 | replay OK | 7 events | 36 steps
+two reads offset=1 return=0 => 26 | replay OK | 7 events | 36 steps
+two reads offset=1 return=1 => 27 | replay OK | 7 events | 36 steps
+two reads offset=1 return=2 => 28 | replay OK | 7 events | 36 steps
+two reads offset=1 return=3 => 29 | replay OK | 7 events | 36 steps
+two reads offset=2 return=0 => 28 | replay OK | 7 events | 36 steps
+two reads offset=2 return=1 => 29 | replay OK | 7 events | 36 steps
+two reads offset=2 return=2 => 30 | replay OK | 7 events | 36 steps
+two reads offset=2 return=3 => 31 | replay OK | 7 events | 36 steps
+duplicate after resumed normal return => ('used-handle', '/handle/ops/a~0~1b/2/add/1') | replay OK | 4 events | 15 steps
+caller return clause cannot handle its own operation => ('unhandled-effect', '/handle/return/1') | replay OK | 2 events | 6 steps
+modified trace 2 {"error": {"kind": "input", "detail": "replay differs from saved result"}}
+hard-link export {'exit': 0, 'source_preserved': False, 'source_keys': ['format', 'program', 'limit', 'result'], 'stderr': ''}

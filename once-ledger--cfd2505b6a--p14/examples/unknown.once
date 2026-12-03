@@ -1,0 +1,4 @@
+# V1 曾返回 UNKNOWN：每个相关的单原子权重都被规则改变。V3 可取 Ink=Mark=1。
+linear paper : Paper;
+rule transform : (Paper * Ink) -o Mark;
+goal Mark;

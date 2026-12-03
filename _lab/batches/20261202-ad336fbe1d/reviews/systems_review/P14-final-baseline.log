@@ -1,0 +1,632 @@
+test_all_pairings (test_rowset.Portable.test_all_pairings) ... ok
+test_cli_and_errors (test_rowset.Portable.test_cli_and_errors) ... ok
+test_handwritten (test_rowset.Portable.test_handwritten) ... ok
+test_invalid_run_cannot_replace_published_output (test_rowset.Portable.test_invalid_run_cannot_replace_published_output) ... ok
+test_malformed (test_rowset.Portable.test_malformed) ... ok
+test_random_partition_queries (test_rowset.Portable.test_random_partition_queries) ... ok
+test_run_sweep (test_rowset.Portable.test_run_sweep) ... ok
+test_threshold (test_rowset.Portable.test_threshold) ... ok
+test_total_cardinality (test_rowset.Portable.test_total_cardinality) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.405s
+
+OK
+{
+  "pyroaring": "1.2.0",
+  "croaring": "v5.2.2",
+  "cases": [
+    {
+      "case": "empty",
+      "members": 0,
+      "bytes_local": 8,
+      "bytes_native": 8,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "0f483b868cd831d0846064a2fdd9b83c5c4946d4873ffb5b8c9a37224705b162",
+      "sha_native": "0f483b868cd831d0846064a2fdd9b83c5c4946d4873ffb5b8c9a37224705b162"
+    },
+    {
+      "case": "singleton",
+      "members": 1,
+      "bytes_local": 18,
+      "bytes_native": 18,
+      "local_containers": {
+        "array": 1,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "c21ba84cf2b61775e9839c1751d058b44359087255d8af0cee0ef24c5719e6ed",
+      "sha_native": "c21ba84cf2b61775e9839c1751d058b44359087255d8af0cee0ef24c5719e6ed"
+    },
+    {
+      "case": "boundary4095",
+      "members": 4095,
+      "bytes_local": 8206,
+      "bytes_native": 8206,
+      "local_containers": {
+        "array": 1,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "9b356824ef4740f9cdf7ab512b26889d2ccdf3d33374e2aaba4a6c25135e304d",
+      "sha_native": "9b356824ef4740f9cdf7ab512b26889d2ccdf3d33374e2aaba4a6c25135e304d"
+    },
+    {
+      "case": "boundary4096",
+      "members": 4096,
+      "bytes_local": 8208,
+      "bytes_native": 8208,
+      "local_containers": {
+        "array": 1,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "94ffe61b4714334a0ec6ec81d2c7923cc9fdfb3362f1a91c3397d730f789d4bc",
+      "sha_native": "94ffe61b4714334a0ec6ec81d2c7923cc9fdfb3362f1a91c3397d730f789d4bc"
+    },
+    {
+      "case": "boundary4097",
+      "members": 4097,
+      "bytes_local": 8208,
+      "bytes_native": 8208,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 1,
+        "run": 0
+      },
+      "sha_local": "e9985b0e78c9b1e945def79394b0dd2e16049bb0db7070f44b8f023d91ee18df",
+      "sha_native": "e9985b0e78c9b1e945def79394b0dd2e16049bb0db7070f44b8f023d91ee18df"
+    },
+    {
+      "case": "continuous",
+      "members": 20000,
+      "bytes_local": 25,
+      "bytes_native": 25,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 0,
+        "run": 2
+      },
+      "sha_local": "fa4b982ee49d96a14befbfb78ff9509aa87b60b7c7b13e41acae92cf75036bdb",
+      "sha_native": "fa4b982ee49d96a14befbfb78ff9509aa87b60b7c7b13e41acae92cf75036bdb"
+    },
+    {
+      "case": "sparse",
+      "members": 20000,
+      "bytes_local": 199968,
+      "bytes_native": 199968,
+      "local_containers": {
+        "array": 19995,
+        "bitmap": 0,
+        "run": 0
+      },
+      "sha_local": "9b20e237fe07546fd03940e68121c3e8ae5e7dfaac2057a271cc32f4a979c62c",
+      "sha_native": "9b20e237fe07546fd03940e68121c3e8ae5e7dfaac2057a271cc32f4a979c62c"
+    },
+    {
+      "case": "dense",
+      "members": 20000,
+      "bytes_local": 8208,
+      "bytes_native": 8208,
+      "local_containers": {
+        "array": 0,
+        "bitmap": 1,
+        "run": 0
+      },
+      "sha_local": "108e92df24f12c96874c4c96721da7309a8784726c28046edc76eff67733b09e",
+      "sha_native": "108e92df24f12c96874c4c96721da7309a8784726c28046edc76eff67733b09e"
+    },
+    {
+      "case": "mixed",
+      "members": 10032,
+      "bytes_local": 8239,
+      "bytes_native": 8239,
+      "local_containers": {
+        "array": 2,
+        "bitmap": 1,
+        "run": 1
+      },
+      "sha_local": "bc13292c3f84c1433524a0286036d46eb358edeb7ea3fcdf24ec5a0593a883fb",
+      "sha_native": "bc13292c3f84c1433524a0286036d46eb358edeb7ea3fcdf24ec5a0593a883fb"
+    }
+  ],
+  "cli_cycle": {
+    "members": 15002,
+    "text_bytes": 83908,
+    "released_sha": "e1c5912ab7d3acab59f5f29d0482d62241f834d84571ac231f51dd647541ee3f",
+    "reencoded_sha": "3d86590b2f33b821fb99832e0c74beb1d6424aa2da372b3ddc752957ecd3ba2e"
+  }
+}
+{
+  "pyroaring": "1.2.0",
+  "croaring": "v5.2.2",
+  "operations": [
+    {
+      "op": "and",
+      "cardinality": 9,
+      "file_bytes": 23,
+      "members": [
+        108,
+        109,
+        65536,
+        65537,
+        65538,
+        65539,
+        65540,
+        65541,
+        65542
+      ],
+      "sha256": "c8a401fb61ce3cbf243395e56fd5310198f54dcd47262e7218ee48ef4225dc6f"
+    },
+    {
+      "op": "or",
+      "cardinality": 92,
+      "file_bytes": 65,
+      "members": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        65532,
+        65533,
+        65534,
+        65535,
+        65536,
+        65537,
+        65538,
+        65539,
+        65540,
+        65541,
+        65542,
+        65543,
+        65544,
+        65545,
+        196608,
+        196609,
+        196610,
+        196611,
+        196612,
+        196613,
+        196614,
+        196615,
+        196616,
+        196617,
+        196618,
+        196619,
+        196620,
+        196621,
+        196622,
+        196623,
+        196624,
+        196625,
+        196626,
+        196627,
+        196628,
+        196629,
+        196630,
+        196631,
+        196632,
+        196633,
+        196634,
+        196635,
+        196636,
+        196637,
+        196638,
+        196639,
+        196640,
+        196641,
+        196642,
+        196643,
+        196644,
+        196645,
+        196646,
+        196647,
+        196648,
+        196649,
+        196650,
+        196651,
+        196652,
+        196653,
+        196654,
+        196655,
+        196656,
+        196657,
+        196658,
+        196659,
+        196660,
+        196661,
+        196662,
+        196663,
+        196664,
+        196665,
+        196666,
+        196667,
+        4294967293,
+        4294967294,
+        4294967295
+      ],
+      "sha256": "225face0275ccaf7035d5eabf51ef3e7eaa9790083b3c1466134ef766fced4a9"
+    },
+    {
+      "op": "diff",
+      "cardinality": 69,
+      "file_bytes": 33,
+      "members": [
+        100,
+        101,
+        102,
+        106,
+        107,
+        65532,
+        65533,
+        65534,
+        65535,
+        196608,
+        196609,
+        196610,
+        196611,
+        196612,
+        196613,
+        196614,
+        196615,
+        196616,
+        196617,
+        196618,
+        196619,
+        196620,
+        196621,
+        196622,
+        196623,
+        196624,
+        196625,
+        196626,
+        196627,
+        196628,
+        196629,
+        196630,
+        196631,
+        196632,
+        196633,
+        196634,
+        196635,
+        196636,
+        196637,
+        196638,
+        196639,
+        196640,
+        196641,
+        196642,
+        196643,
+        196644,
+        196645,
+        196646,
+        196647,
+        196648,
+        196649,
+        196650,
+        196651,
+        196652,
+        196653,
+        196654,
+        196655,
+        196656,
+        196657,
+        196658,
+        196659,
+        196660,
+        196661,
+        196662,
+        196663,
+        196664,
+        196665,
+        196666,
+        196667
+      ],
+      "sha256": "98d1e19c0059fced29ea10c522c915c342ac572129842f6d8bb7affe71627513"
+    }
+  ]
+}
+{
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "pyroaring": "1.2.0",
+  "croaring": "v5.2.2",
+  "repetitions": 5,
+  "operations_per_sample": 20,
+  "cases": [
+    {
+      "distribution": "sparse",
+      "op": "and",
+      "buckets": 6,
+      "left_kind": "array",
+      "right_kind": "array",
+      "result_kind": "array",
+      "cardinality": 6,
+      "bytes": 68,
+      "sha256": "02ec6121ab69110b9aa12828487637f0df21ad9681d9a202c19f48c6d8a2dbab",
+      "local": {
+        "samples_us": [
+          49.519,
+          45.138,
+          41.099,
+          40.473,
+          52.716
+        ],
+        "median_us": 45.138
+      },
+      "croaring": {
+        "samples_us": [
+          0.82,
+          0.658,
+          0.656,
+          0.646,
+          0.649
+        ],
+        "median_us": 0.656
+      }
+    },
+    {
+      "distribution": "sparse",
+      "op": "or",
+      "buckets": 6,
+      "left_kind": "array",
+      "right_kind": "array",
+      "result_kind": "array",
+      "cardinality": 948,
+      "bytes": 1952,
+      "sha256": "c41a37172ac978eb751ca4b3b85811a90b9544aa8821045de40eb128ced1067d",
+      "local": {
+        "samples_us": [
+          3974.05,
+          3976.18,
+          5094.317,
+          3873.476,
+          3679.611
+        ],
+        "median_us": 3974.05
+      },
+      "croaring": {
+        "samples_us": [
+          1.836,
+          1.598,
+          1.595,
+          1.581,
+          1.579
+        ],
+        "median_us": 1.595
+      }
+    },
+    {
+      "distribution": "sparse",
+      "op": "diff",
+      "buckets": 6,
+      "left_kind": "array",
+      "right_kind": "array",
+      "result_kind": "array",
+      "cardinality": 390,
+      "bytes": 836,
+      "sha256": "fcc1e9c02a2d2bf7aaa4594d4ad846969573ceb2f22eecc602d7932dc7d4e561",
+      "local": {
+        "samples_us": [
+          1612.801,
+          1592.263,
+          1559.397,
+          1638.117,
+          1602.479
+        ],
+        "median_us": 1602.479
+      },
+      "croaring": {
+        "samples_us": [
+          1.166,
+          0.743,
+          0.73,
+          0.718,
+          1.239
+        ],
+        "median_us": 0.743
+      }
+    },
+    {
+      "distribution": "continuous",
+      "op": "and",
+      "buckets": 6,
+      "left_kind": "run",
+      "right_kind": "run",
+      "result_kind": "run",
+      "cardinality": 156000,
+      "bytes": 89,
+      "sha256": "b1535f1e99aec81dded8e49564b77a4450418b7f4ed9844ee7ad32678bcca5a6",
+      "local": {
+        "samples_us": [
+          17.536,
+          15.084,
+          13.868,
+          13.802,
+          14.378
+        ],
+        "median_us": 14.378
+      },
+      "croaring": {
+        "samples_us": [
+          0.754,
+          0.561,
+          0.56,
+          0.552,
+          0.55
+        ],
+        "median_us": 0.56
+      }
+    },
+    {
+      "distribution": "continuous",
+      "op": "or",
+      "buckets": 6,
+      "left_kind": "run",
+      "right_kind": "run",
+      "result_kind": "run",
+      "cardinality": 360000,
+      "bytes": 89,
+      "sha256": "1dba7eb8f3063746581686740ca21f8765c904c6adf721532292d9d8d1ae2948",
+      "local": {
+        "samples_us": [
+          14.573,
+          14.67,
+          14.028,
+          14.018,
+          17.615
+        ],
+        "median_us": 14.573
+      },
+      "croaring": {
+        "samples_us": [
+          0.853,
+          0.587,
+          0.577,
+          0.575,
+          0.572
+        ],
+        "median_us": 0.577
+      }
+    },
+    {
+      "distribution": "continuous",
+      "op": "diff",
+      "buckets": 6,
+      "left_kind": "run",
+      "right_kind": "run",
+      "result_kind": "run",
+      "cardinality": 150000,
+      "bytes": 89,
+      "sha256": "f8e61451bfa79f04486f2a589d5a50dc37b2b9dae86b25e72317ff2046b9586f",
+      "local": {
+        "samples_us": [
+          16.154,
+          13.324,
+          19.62,
+          15.03,
+          13.305
+        ],
+        "median_us": 15.03
+      },
+      "croaring": {
+        "samples_us": [
+          0.872,
+          0.576,
+          0.57,
+          0.569,
+          0.557
+        ],
+        "median_us": 0.57
+      }
+    },
+    {
+      "distribution": "dense",
+      "op": "and",
+      "buckets": 6,
+      "left_kind": "bitmap",
+      "right_kind": "bitmap",
+      "result_kind": "bitmap",
+      "cardinality": 65538,
+      "bytes": 49208,
+      "sha256": "9d729e4e1ca82eb2857cbaa8504822a5554b46087c911b537acf6223fba26569",
+      "local": {
+        "samples_us": [
+          78.212,
+          75.51,
+          71.203,
+          70.362,
+          66.315
+        ],
+        "median_us": 71.203
+      },
+      "croaring": {
+        "samples_us": [
+          3.009,
+          2.744,
+          2.735,
+          2.727,
+          2.727
+        ],
+        "median_us": 2.735
+      }
+    },
+    {
+      "distribution": "dense",
+      "op": "or",
+      "buckets": 6,
+      "left_kind": "bitmap",
+      "right_kind": "bitmap",
+      "result_kind": "bitmap",
+      "cardinality": 262146,
+      "bytes": 49208,
+      "sha256": "05a72585fbd950251a7e9683c88e123c45ae6197db1e25efe5a9a24e4b4a7571",
+      "local": {
+        "samples_us": [
+          71.103,
+          63.135,
+          63.134,
+          66.812,
+          64.976
+        ],
+        "median_us": 64.976
+      },
+      "croaring": {
+        "samples_us": [
+          2.376,
+          2.118,
+          2.11,
+          2.097,
+          2.099
+        ],
+        "median_us": 2.11
+      }
+    },
+    {
+      "distribution": "dense",
+      "op": "diff",
+      "buckets": 6,
+      "left_kind": "bitmap",
+      "right_kind": "bitmap",
+      "result_kind": "bitmap",
+      "cardinality": 131070,
+      "bytes": 49208,
+      "sha256": "0113ebf447bb0dae4f8e21710604072290103cb1bebb6623954d822ee35f4007",
+      "local": {
+        "samples_us": [
+          85.419,
+          82.989,
+          81.738,
+          83.005,
+          80.532
+        ],
+        "median_us": 82.989
+      },
+      "croaring": {
+        "samples_us": [
+          2.464,
+          2.155,
+          2.158,
+          2.143,
+          2.138
+        ],
+        "median_us": 2.155
+      }
+    }
+  ]
+}

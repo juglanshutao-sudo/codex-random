@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P06",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "有声书补录单",
+  "category": "C",
+  "core_mechanism": "结合文字、上下文和确定锚点做单调对齐，重复语句与改词产生不同裁决",
+  "purpose": "有声 EPUB 编辑在文本改版后保留可复用的人声",
+  "main_user_action": "核对旧 SMIL 片段及新版有序文本锚点，审阅动作",
+  "inputs_outputs": "两版书与旧时段→可复用关联、歧义、新录清单",
+  "nearest_difference": "SMIL Clock 和 Chapterbook 计算时轴，本工具迁移实际文本修订后旧录音资产的使用依据",
+  "owner": "/root/p06",
+  "status": "已完成",
+  "version": "V3",
+  "entry": "retake.py",
+  "demo": "evidence/v3-demo/draft.epub",
+  "evidence": "ITERATIONS.md",
+  "verify": "PYTHONDONTWRITEBYTECODE=1 python tests/verify.py",
+  "run": "python retake.py examples/narrated.epub examples/revised.epub finished --decisions examples/editor/decisions.json",
+  "revision_owner": "/root/exp12",
+  "review": "../_lab/batches/20261202-7ab3684e07cb/reviews/P06/",
+  "technical_form": "Python EPUB 3/SMIL 制作与审计",
+  "keywords": [
+    "EPUB",
+    "SMIL",
+    "有声书",
+    "补录"
+  ],
+  "directory": "overlay-retake--7ab368--p06",
+  "reviewed_commit": "ec79ac55b33cae85eb73e842bd9c5a323564b0cf",
+  "reviewed_project_tree": "aee1d725c8526bb67fa257309308dd6a50ddaa70",
+  "verified_result": "成书覆盖 14 个文本段，其中 10 段复用、4 段补录，共 17.150 秒；验证者逐段解码，EPUBCheck 零错误零警告。",
+  "verified_evidence": "evidence/v3-demo"
+}

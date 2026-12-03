@@ -1,0 +1,63 @@
+{
+  "project_id": "20261202-09cc1fc359-P08",
+  "batch_id": "20261202-09cc1fc359",
+  "slot": "P08",
+  "owner": "/root/p08",
+  "title": "双面贴片坐标转换台",
+  "category": "C",
+  "directory": "placement-turntable--09cc1f--p08",
+  "purpose": "需要将 KiCad 设计交给贴片装配商的 PCB 设计者。",
+  "user_action": "导入贴片位置文件，声明单位、参考视角及零点，叠加指定封装或位号修正，审核每个贴片的目标坐标和方向，导出 CPL。",
+  "core_mechanism": "将位置和方向视为平面点与单位向量，各自执行单位换算、坐标系和原点变换；在规定的器件面坐标系应用零向偏差，再将方向还原为角度；输出中显式记录顺序和规则命中。",
+  "inputs_outputs": "KiCad 双面 position CSV、导出配置、已知的封装修正规则 → 装配 CPL CSV、逐位号变换轨迹。",
+  "technical_form": "Python 3.8+ 标准库 CLI，原生 KiCad 9.0.2 验证",
+  "keywords": [
+    "KiCad",
+    "CPL",
+    "pick and place",
+    "装配坐标",
+    "贴片坐标",
+    "底面角度",
+    "元件旋转",
+    "drill-register"
+  ],
+  "status": "已完成（V3 已独立复验）",
+  "version": "V3",
+  "run": "python3 -B turntable.py examples/mm.csv examples/profile.json --checkpoints examples/triangle-checkpoints.json --out triangle-checked",
+  "demo": "evidence/v3/verified/cpl.csv",
+  "stages": "STAGES.md",
+  "evidence": {
+    "V0": [
+      "examples/v0_probe.py",
+      "evidence/v0.txt",
+      "examples/triangle.kicad_pcb"
+    ],
+    "V1": [
+      "turntable.py",
+      "evidence/demo/cpl.csv",
+      "evidence/demo/trace.json",
+      "evidence/tests.txt"
+    ],
+    "V2": [
+      "evidence/v2/before.txt",
+      "evidence/v2/after.txt",
+      "evidence/v2/tests.txt"
+    ],
+    "V3": [
+      "examples/verify_native.py",
+      "examples/triangle-checkpoints.json",
+      "evidence/v3/native-recovery.txt",
+      "evidence/v3/verified/cpl.csv",
+      "evidence/v3/verified/trace.json",
+      "evidence/v3/tests.txt"
+    ]
+  },
+  "demand_evidence": "brief.json",
+  "project_path": "placement-turntable--09cc1f--p08",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root"
+  ],
+  "verified_source_commit": "b7ec6ff9fc861468ec63f07be0997373332fcc08",
+  "verified_source_tree": "4e8f4c2c00fe0a15a55afe0dd40ea1744b4fb51d"
+}

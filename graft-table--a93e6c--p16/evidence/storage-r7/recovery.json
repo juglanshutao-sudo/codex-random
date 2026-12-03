@@ -1,0 +1,25 @@
+{
+  "browser": "156.0.8078.79",
+  "interruption": {
+    "aborted_recovery_reopened_with_original_mirror": true,
+    "aborted_sixth_move_reopened_at": 5,
+    "retried_sixth_move_persisted": true
+  },
+  "same_journal_recovery": {
+    "original_turns": 4,
+    "original_mirror_sha256": "126fa30714cc8f349380c314dc815402a1aaa87a6813b2f0d7c73caa790ac1e1",
+    "mirror_sha256_after_rest_attempt": "126fa30714cc8f349380c314dc815402a1aaa87a6813b2f0d7c73caa790ac1e1",
+    "cancel_preserved": true,
+    "reopened_score": 3,
+    "continued_turns": 5,
+    "raw_bundle_roundtrip": true,
+    "source_reread_without_notification": true,
+    "aborted_transaction_rolled_back": true
+  },
+  "concurrent_choices": {
+    "submissions": 2,
+    "new_archives": 1,
+    "winner": "legacy",
+    "stale_new_game_blocked": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format": "cycle-tempo/budget-1",
+  "baseline": {
+    "format": "cycle-tempo/1",
+    "graph_sha256": "bb2ca7f207914487031ea86d2c5ccdfc5a4b05d78eb7f5d0b381c005a630d6ab",
+    "mean": {
+      "numerator": 13,
+      "denominator": 2
+    },
+    "cycle": [
+      "acquire",
+      "camera-ready"
+    ],
+    "potential": {
+      "feed": 0,
+      "camera": 5,
+      "press": 3,
+      "release": 0
+    }
+  },
+  "edge": "stroke",
+  "headroom": "5/2",
+  "weight_limit": "21/2",
+  "max_safe_integer": 10,
+  "first_breaching_integer": 11,
+  "first_breach_witness_mean": "20/3",
+  "return_path": [
+    "unload",
+    "interlock"
+  ],
+  "distances": {
+    "feed": 5,
+    "camera": 5,
+    "press": 0,
+    "release": 0
+  }
+}

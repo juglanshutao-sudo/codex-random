@@ -1,0 +1,5 @@
+{"handle":{
+  "body":{"let":["score",{"int":10},{"add":[{"var":"score"},{"perform":["read-error",{"int":404}]}]}]},
+  "return":["x",{"var":"x"}],
+  "ops":{"read-error":["code","k",{"var":"code"}]}
+}}

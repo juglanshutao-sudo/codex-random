@@ -1,0 +1,95 @@
+original independent reviewer /root/review_systems; frozen 7075e4e1a63580c107a7b04fc90189214947ee5a tree 7424092e030998fa3a35b233b205d9221f3cfa42 P14 3.12.14
+P14 reviewer=/root/review_systems batch=20261202-4870ed28 python=3.12.14
+source=7075e4e1a63580c107a7b04fc90189214947ee5a tree=7424092e030998fa3a35b233b205d9221f3cfa42
+$ python -B run.py run mybook.json --json → 0
+book {"title": "裁纸折面", "spaces": {"ambient": ["w", "x", "y", "z"], "patch": ["u", "v", "t"], "point": []}, "maps": {"incl": {"from": "patch", "to": "ambient", "matrix": [[1, -2, 0], [0, 3, 1], ["1/2", 1, 2], [-1, 0, 4]]}, "pointmap": {"from": "point", "to": "patch", "matrix": [[], [], []]}}, "cells": [{"id": "a", "op": "form", "space": "ambient", "terms": [[2, ["w"]], ["-1/3", ["x"]], [0, ["y"]], [1, ["z"]], [7, ["x", "w", "x"]]]}, {"id": "b", "op": "form", "space": "ambient", "terms": [[1, ["w"]], [0, ["x"]], [-2, ["y"]], [2, ["z"]]]}, {"id": "c", "op": "form", "space": "ambient", "terms": [[0, ["w"]], [1, ["x"]], [1, ["y"]], [-1, ["z"]]]}, {"id": "ab", "op": "wedge", "left": "a", "right": "b"}, {"id": "vol", "op": "wedge", "left": "ab", "right": "c"}, {"id": "ab_p", "op": "pullback", "input": "ab", "map": "incl"}, {"id": "vol_p", "op": "pullback", "input": "vol", "map": "incl"}, {"id": "bias", "op": "form", "space": "patch", "terms": [["5/6", []]]}, {"id": "reading", "op": "add", "left": "vol_p", "right": "bias"}, {"id": "triple", "op": "grade", "input": "reading", "degree": 3}, {"id": "end", "op": "pullback", "input": "reading", "map": "pointmap"}]}
+sympy 1.14.0
+ab sympy minors {('w', 'x'): '1/3', ('w', 'y'): '-4', ('w', 'z'): '3', ('x', 'y'): '2/3', ('x', 'z'): '-2/3', ('y', 'z'): '2'} CLI {('w', 'x'): '1/3', ('w', 'y'): '-4', ('w', 'z'): '3', ('x', 'y'): '2/3', ('x', 'z'): '-2/3', ('y', 'z'): '2'}
+vol sympy minors {('w', 'x', 'y'): '13/3', ('w', 'x', 'z'): '-10/3', ('w', 'y', 'z'): '1', ('x', 'y', 'z'): '2'} CLI {('w', 'x', 'y'): '13/3', ('w', 'x', 'z'): '-10/3', ('w', 'y', 'z'): '1', ('x', 'y', 'z'): '2'}
+ab_p sympy minors {('u', 'v'): '-14', ('u', 't'): '34/3', ('v', 't'): '-16/3'} CLI {('u', 'v'): '-14', ('u', 't'): '34/3', ('v', 't'): '-16/3'}
+vol_p sympy minors {('u', 'v', 't'): '-118/3'} CLI {('u', 'v', 't'): '-118/3'}
+$ python -B run.py verify mybook.json certificate.json → 0
+通过 · 11 个单元独立对拍，167 条轨迹与证书逐条一致
+mutated inversions
+$ python -B run.py verify mybook.json certificate.json → 2
+算本错误 · 已有证书与算本重放不一致
+mutated coefficient
+$ python -B run.py verify mybook.json certificate.json → 2
+算本错误 · 已有证书与算本重放不一致
+mutated before
+$ python -B run.py verify mybook.json certificate.json → 2
+算本错误 · 已有证书与算本重放不一致
+$ python -B run.py run mybook.json --trace a → 0
+integer literal trace 0 裁纸折面
+a [ambient] = 2 w − 1/3 x + z
+  term[0]  ·  2 w  ·  逆序数 0  ·  w [0 + (2) = 2]
+  term[1]  ·  −1/3 x  ·  逆序数 0  ·  x [0 + (-1/3) = -1/3]
+  term[2]  ·  0 y  ·  逆序数 0  ·  y [0 + (0) = 0]
+  term[3]  ·  z  ·  逆序数 0  ·  z [0 + (1) = 1]
+  term[4]  ·  7 x∧w∧x  ·  重复 x → 0
+$ python -B run.py run mybook.json --trace vol_p → 0
+valid pullback trace 0 lines 61
+$ python -B run.py run mybook.json → 2
+算本错误 · incl 需要 4×3 矩阵
+initial independent input corpus replayed
+$ python -B run.py run book.json --trace a → 0
+裁纸折面
+a [ambient] = 2 w − 2/3 x − z
+  term[0]  ·  2 w  ·  逆序数 0  ·  w [0 + (2) = 2]
+  term[1]  ·  −1/3 x  ·  逆序数 0  ·  x [0 + (-1/3) = -1/3]
+  term[2]  ·  0 y  ·  逆序数 0  ·  y [0 + (0) = 0]
+  term[3]  ·  z  ·  逆序数 0  ·  z [0 + (1) = 1]
+  term[4]  ·  7 x∧w∧x  ·  重复 x → 0
+  term[5]  ·  −2 z  ·  逆序数 0  ·  z [1 + (-2) = -1]
+  term[6]  ·  −1/3 x  ·  逆序数 0  ·  x [-1/3 + (-1/3) = -2/3]
+
+$ python -B run.py run book.json --json → 0
+$ python -B run.py verify book.json coord.json → 0
+$ python -B run.py verify book.json coord.json → 2
+算本错误 · 已有证书与算本重放不一致
+$ python -B run.py explain book.json ab_p u v --json → 0
+SymPy check ab_p ['u', 'v'] origins 6 coefficient -24
+$ python -B run.py verify book.json coord.json → 0
+$ python -B run.py verify book.json coord.json → 2
+算本错误 · 已有证书与算本重放不一致
+$ python -B run.py explain book.json ab_p u t --json → 0
+SymPy check ab_p ['u', 't'] origins 6 coefficient 8/3
+$ python -B run.py verify book.json coord.json → 0
+$ python -B run.py verify book.json coord.json → 2
+算本错误 · 已有证书与算本重放不一致
+$ python -B run.py explain book.json ab_p v t --json → 0
+SymPy check ab_p ['v', 't'] origins 6 coefficient -128/3
+$ python -B run.py verify book.json coord.json → 0
+$ python -B run.py verify book.json coord.json → 2
+算本错误 · 已有证书与算本重放不一致
+$ python -B run.py explain book.json vol_p u v t --json → 0
+SymPy check vol_p ['u', 'v', 't'] origins 4 coefficient -152/3
+$ python -B run.py verify book.json coord.json → 0
+$ python -B run.py verify book.json coord.json → 2
+算本错误 · 已有证书与算本重放不一致
+$ python -B run.py explain book.json end --json → 0
+empty minor {'format': 'wedge-coordinate/1', 'cell': 'end', 'op': 'pullback', 'space': 'point', 'blade': [], 'contributions': [{'origin': [], 'weight': '5/6', 'matrix': [], 'minor': '1', 'products': [], 'delta': '5/6', 'trace_delta': '5/6', 'subtotal': '5/6'}], 'coefficient': '5/6'}
+$ python -B run.py explain book.json ab_p u --json → 0
+no sources {'format': 'wedge-coordinate/1', 'cell': 'ab_p', 'op': 'pullback', 'space': 'patch', 'blade': ['u'], 'contributions': [], 'coefficient': '0'}
+$ python -B run.py explain book.json ab w z --json → 0
+wedge coordinate {'format': 'wedge-coordinate/1', 'cell': 'ab', 'op': 'wedge', 'space': 'ambient', 'blade': ['w', 'z'], 'contributions': [{'left': ['2', ['w']], 'right': ['2', ['z']], 'swaps': 0, 'delta': '4', 'trace_delta': '4', 'subtotal': '4'}, {'left': ['-1', ['z']], 'right': ['1', ['w']], 'swaps': 1, 'delta': '1', 'trace_delta': '1', 'subtotal': '5'}], 'coefficient': '5'}
+$ python -B -m unittest discover -s tests -v → 0
+test_audit_positive_and_cancelled_coordinates (test_explain.ExplanationCLI.test_audit_positive_and_cancelled_coordinates) ... ok
+test_degenerate_and_empty_minors (test_explain.ExplanationCLI.test_degenerate_and_empty_minors) ... ok
+test_fold_and_sparse_zero (test_explain.ExplanationCLI.test_fold_and_sparse_zero) ... ok
+test_literal_types_and_trace (test_explain.ExplanationCLI.test_literal_types_and_trace) ... ok
+test_targeted_certificate_and_errors (test_explain.ExplanationCLI.test_targeted_certificate_and_errors) ... ok
+test_algebra_laws (test_notebook.NotebookTests.test_algebra_laws) ... ok
+test_all_minors (test_notebook.NotebookTests.test_all_minors) ... ok
+test_bad_inputs (test_notebook.NotebookTests.test_bad_inputs) ... ok
+test_cli_tampered_certificate (test_notebook.NotebookTests.test_cli_tampered_certificate) ... ok
+test_composition_and_naturality (test_notebook.NotebookTests.test_composition_and_naturality) ... ok
+test_hand_calculation (test_notebook.NotebookTests.test_hand_calculation) ... ok
+test_reorder_zero_contributions_and_high_degrees (test_notebook.NotebookTests.test_reorder_zero_contributions_and_high_degrees) ... ok
+test_sage_example_and_rank_one (test_notebook.NotebookTests.test_sage_example_and_rank_one) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.348s
+
+OK
+PASS final P14

@@ -1,0 +1,12 @@
+  2  execute    t=2   desk     opening#1  0 → 8
+  4  execute    t=5   desk     quote#2  8 → 10
+  6  undo       t=5   desk     quote#2  恢复 8
+  6  direct-cancel t=6   clearing quote/0#4  wire
+  6  execute    t=3   desk     correction#3  8 → 15
+  7  execute    t=5   desk     quote#2  15 → 17
+  9  execute    t=6   clearing quote/0#5  0 → 17
+ 10  GVT 7  本轮提交 ['opening', 'correction', 'quote', 'quote/0']  待回收历史 0
+ 11  execute    t=7   ledger   quote/0/0#6  0 → 17
+ 11  GVT ∞  本轮提交 ['quote/0/0']  待回收历史 0
+终态 {'desk': 17, 'clearing': 17, 'ledger': 17}，提交 5，撤回执行 1，发出反信 0
+串行终态与提交日志逐项一致

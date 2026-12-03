@@ -1,0 +1,44 @@
+{
+  "format": "fork-normal/1",
+  "rules_sha256": "3887257ac60e5b5d8f1f7da0a4f167958ebe180eec7e641c2c5cc518e5cac46b",
+  "bounds": {
+    "depth": 2,
+    "states": 3
+  },
+  "forks": [
+    {
+      "overlap": {
+        "outer": "whole",
+        "inner": "inner",
+        "position": [
+          1
+        ],
+        "mgu": {
+          "?A_v": "?B_x"
+        },
+        "peak": "packet(mark(?B_x))",
+        "left": "end(?B_x)",
+        "right": "packet(tag(?B_x))"
+      },
+      "result": {
+        "status": "joined",
+        "paths": [
+          [],
+          [
+            {
+              "rule": "step",
+              "position": [],
+              "result": "mid(?B_x)"
+            },
+            {
+              "rule": "finish",
+              "position": [],
+              "result": "end(?B_x)"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "verdict":"nonconfluent","verdict": "locally-confluent"
+}

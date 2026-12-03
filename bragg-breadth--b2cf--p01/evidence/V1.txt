@@ -1,0 +1,22 @@
+CPython 3.12.14
+test_intercept_and_strain_failures (test_bragg.MechanismTests.test_intercept_and_strain_failures) ... ok
+test_repeated_angles (test_bragg.MechanismTests.test_repeated_angles) ... ok
+test_single_peak (test_bragg.MechanismTests.test_single_peak) ... ok
+test_two_peaks_in_radians (test_bragg.MechanismTests.test_two_peaks_in_radians) ... ok
+test_zero_corrected_width (test_bragg.MechanismTests.test_zero_corrected_width) ... ok
+test_config_rejects_negative_noise_and_nonfinite_input (test_study.StudyTests.test_config_rejects_negative_noise_and_nonfinite_input) ... ok
+test_decision_boundaries (test_study.StudyTests.test_decision_boundaries) ... ok
+test_noiseless_limits (test_study.StudyTests.test_noiseless_limits) ... ok
+test_raw_width_pairing_and_standard_bias (test_study.StudyTests.test_raw_width_pairing_and_standard_bias) ... ok
+test_streaming_study_can_be_replayed (test_study.StudyTests.test_streaming_study_can_be_replayed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.020s
+
+OK
+byte comparison OK  config.json  sha256 6394277b422377450ad0c252dff2e87413b3ec3c3088f0121c9d06d8fe1cb8d1
+byte comparison OK  decisions.csv  sha256 fdd35d11d00e717595a848ff2f20b0c2cdbf8a46b778b1fa3ec8d8f30df79f1a
+byte comparison OK  draws.csv  sha256 e88096670ecce072da7cd5259c530457fe412498c414b30e0f0ef7c58cfcc7bd
+byte comparison OK  first_failure_peaks.csv  sha256 72ab1b7e970de8d385c122fe8d9ec4e700a7cc8f2ba9dea334e49435b1541fe6
+byte comparison OK  summary.csv  sha256 020b230579748a148c3d0ef771a3a8ddbceab85d55f59163cf85593cefb571f2
+byte comparison OK  trials.csv.gz  sha256 dff844d8d657272a9ef8dca1e746ba0346b7b4a53f77e5a82af99883992b225c

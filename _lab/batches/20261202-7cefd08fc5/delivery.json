@@ -1,0 +1,134 @@
+{
+  "batch_id": "20261202-7cefd08fc5",
+  "mode": "create_batch",
+  "completed": 16,
+  "exploration_reviewed": 4,
+  "demand_evidence_quota_verified": 4,
+  "independent_review_assignments": 24,
+  "registry_initial_commit": "5575c47d66cf4774b8aad6b4a7868ba11846cab4",
+  "registry_final_commit": "11baf1910eb052d85dbd4bec37c9f998bc98bd04",
+  "source_branch": "batch/20261202-7cefd08fc5",
+  "release_source_commit": "e7a1adf63b890869e448f8f9ed828e257a072457",
+  "delivery_branch": "main",
+  "integrated_content_commit": "b306fa6a6921c4c1c561fa9656fe27e5b71fe76c",
+  "integration_catalog": {
+    "before": 1407,
+    "after": 1423,
+    "previous_paths_missing": 0
+  },
+  "remote_verification": "After normal pushes, fetched main and lab/coordination; verified ancestor and all 16 trees, frozen code versions and final registry records. Rechecked all 16 launchers and per-project checks in the integrated working tree.",
+  "projects": {
+    "P01": {
+      "path": "facet-envelope--7cefd08fc5--p01",
+      "reviewed_code": "f25c9c4e4e7e7ecdca615496d95afb60f51ca5f2",
+      "remote_project_tree": "8950db237e5cf9a1b6428ef3a5e0f4f15bbf11f5",
+      "registry_sequence": 1144,
+      "independent_reports": 3
+    },
+    "P02": {
+      "path": "rater-budget--7cefd08fc5--p02",
+      "reviewed_code": "a4618eaeea7754200f2913e68e65b2219c65b0e8",
+      "remote_project_tree": "3c58b644e68f11badc8e06a68b9bf2cb9b8a8288",
+      "registry_sequence": 1145,
+      "independent_reports": 3
+    },
+    "P03": {
+      "path": "zone-plate-focus--7cefd08fc5--p03",
+      "reviewed_code": "d4704e459e22af030bedf1e0cd8d03d79b7fa35e",
+      "remote_project_tree": "a4c2bb28a85c83c3a9569823d04d0fb5f7fd9ee6",
+      "registry_sequence": 1146,
+      "independent_reports": 3
+    },
+    "P04": {
+      "path": "depletion-passes--7cefd08fc5--p04",
+      "reviewed_code": "8ecddcb22acf82dcbeaa283244295947a914f875",
+      "remote_project_tree": "5d0da95b5b3802b43bfd116e774c7966e8277283",
+      "registry_sequence": 1147,
+      "independent_reports": 3
+    },
+    "P05": {
+      "path": "slot-season--7cefd08fc5--p05",
+      "reviewed_code": "ba5e5d6e07535c62f2c44b01591fd6b9ca822262",
+      "remote_project_tree": "ce1e0f2014b1b118cb1fe0b13f3c62c65c024e08",
+      "registry_sequence": 1148,
+      "independent_reports": 1
+    },
+    "P06": {
+      "path": "yardstick-finish--7cefd08fc5--p06",
+      "reviewed_code": "e17db210d9c76eea9543e100776f279797442829",
+      "remote_project_tree": "1189d636cd1170505c02e63645f6b2f580f086ac",
+      "registry_sequence": 1149,
+      "independent_reports": 1
+    },
+    "P07": {
+      "path": "reel-cuecard--7cefd08fc5--p07",
+      "reviewed_code": "2cd71d8b7855ec67f69fe18b30f305e92317b512",
+      "remote_project_tree": "393e3fc8cda4e78277eaacfc2aa9a155bf5ee21a",
+      "registry_sequence": 1150,
+      "independent_reports": 1
+    },
+    "P08": {
+      "path": "poster-seams--7cefd08fc5--p08",
+      "reviewed_code": "a40e7556bc445c917b8fc0b7179a6bfe6b7acaa6",
+      "remote_project_tree": "636e2984d60f314f0e91c605e430eac2d91c4b09",
+      "registry_sequence": 1151,
+      "independent_reports": 1
+    },
+    "P09": {
+      "path": "cairn-drift--7cefd08fc5--p09",
+      "reviewed_code": "e0ed9c49fd936de46b413b5d2883c6b9b9f50c23",
+      "remote_project_tree": "4b6dac9d58abb8a0c308edda81848d532cc259ed",
+      "registry_sequence": 1152,
+      "independent_reports": 1
+    },
+    "P10": {
+      "path": "dusk-pins--7cefd08fc5--p10",
+      "reviewed_code": "018b859ff8e30d83783d5d63845f7c7cb8c76aae",
+      "remote_project_tree": "fce4c78a264b72a8ce000356d60e918b54254aac",
+      "registry_sequence": 1153,
+      "independent_reports": 1
+    },
+    "P11": {
+      "path": "pillow-pricking--7cefd08fc5--p11",
+      "reviewed_code": "67badea96f49687b0d229c40084ee3a31ef825cf",
+      "remote_project_tree": "9d3e422ad07e117eb3a1bea8bf3de75bae2d2790",
+      "registry_sequence": 1154,
+      "independent_reports": 1
+    },
+    "P12": {
+      "path": "custos-desk--7cefd08fc5--p12",
+      "reviewed_code": "ef2d0af8bb60227fbb3581555b8fc6fd3663cc5e",
+      "remote_project_tree": "22965f761976fad6964e2615721180ca81d23c6f",
+      "registry_sequence": 1155,
+      "independent_reports": 1
+    },
+    "P13": {
+      "path": "resumption-room--7cefd08fc5--p13",
+      "reviewed_code": "bc814f99bbfaf81266cd5eda6352a98aacd48424",
+      "remote_project_tree": "1dadd53415fdec14844c68efc5961165c7b9fe4c",
+      "registry_sequence": 1156,
+      "independent_reports": 1
+    },
+    "P14": {
+      "path": "zone-reclaimer--7cefd08fc5--p14",
+      "reviewed_code": "67badea96f49687b0d229c40084ee3a31ef825cf",
+      "remote_project_tree": "a7af72a48d73b4d004d30d2ba512e025e2f5e3be",
+      "registry_sequence": 1157,
+      "independent_reports": 1
+    },
+    "P15": {
+      "path": "annulus-witness--7cefd08fc5--p15",
+      "reviewed_code": "2dd784b82919b0eda8afcf708a8dcb6a10ac045f",
+      "remote_project_tree": "b658f5c3a6039b7d878b7c992e325e7a930a5bee",
+      "registry_sequence": 1158,
+      "independent_reports": 1
+    },
+    "P16": {
+      "path": "register-retimer--7cefd08fc5--p16",
+      "reviewed_code": "d96e8befb14c9ea0d5481ea5296f8efeb34bcf2a",
+      "remote_project_tree": "74009815aef4c51d707a30da367e58b335051ecc",
+      "registry_sequence": 1159,
+      "independent_reports": 1
+    }
+  }
+}

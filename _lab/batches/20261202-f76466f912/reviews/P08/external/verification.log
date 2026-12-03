@@ -1,0 +1,51 @@
+task /root/qa_field; batch 20261202-f76466f912; independent external reviewer
+
+python 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]; Linux-6.18.64-x86_64-with-glibc2.41
+
+git commit d36d2de4412cabd9d62d503f4bd5bdbe1d840184
+
+26 frozen project blobs verified with git ls-tree and SHA1(blob envelope).
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B -m unittest discover -s tests -v
+test_cli (test_sheet.SheetTests.test_cli) ... ok
+test_coated_alfalfa_and_credit (test_sheet.SheetTests.test_coated_alfalfa_and_credit) ... ok
+test_combined_shortage_and_fixed_eligibility (test_sheet.SheetTests.test_combined_shortage_and_fixed_eligibility) ... ok
+test_complete_job_conserves_lots_and_species (test_sheet.SheetTests.test_complete_job_conserves_lots_and_species) ... ok
+test_invalid_inputs (test_sheet.SheetTests.test_invalid_inputs) ... ok
+test_policy_comparison_cli (test_sheet.SheetTests.test_policy_comparison_cli) ... ok
+test_public_colorado (test_sheet.SheetTests.test_public_colorado) ... ok
+test_public_radish (test_sheet.SheetTests.test_public_radish) ... ok
+test_review_scale_only (test_sheet.SheetTests.test_review_scale_only) ... ok
+test_zero_and_short (test_sheet.SheetTests.test_zero_and_short) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.390s
+
+OK
+
+exit 0
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /workspace/batch-20261202-f76466f912/_lab/batches/20261202-f76466f912/reviews/P08/external/reproduce.py.log /tmp/f764-field-external/seed-blend-sheet--f76466f912--p08
+run original-work-order.json --compare-policies --json exit 3
+credit False False X supply 999/800 X short total/scale/stock 201/800 637/4000 23/250 Y supply 12/25 draws {'blend': '3/2', 'bin-X': '2', 'bin-X2': '1/4'}
+run contract-0.json --json exit 3
+credit True False X supply 1203/800 X short total/scale/stock 0 0 0 Y supply 27/50 draws {'blend': '3/2', 'bin-X': '7/4', 'bin-X2': '0'}
+run contract-1.json --json exit 0
+credit False True X supply 319/200 X short total/scale/stock 0 0 0 Y supply 12/25 draws {'blend': '3/2', 'bin-X': '2', 'bin-X2': '0'}
+run contract-2.json --json exit 0
+credit True True X supply 249/160 X short total/scale/stock 0 0 0 Y supply 27/50 draws {'blend': '3/2', 'bin-X': '5/4', 'bin-X2': '0'}
+run contract-3.json --json exit 0
+run job.json --compare-policies --json exit 3
+run original-work-order.json --compare-policies exit 3
+run original-work-order.json --compare-policies exit 3
+run unit.json --json exit 2
+run offgrid.json exit 2
+run badlabel.json exit 2
+run paddock.json --json exit 0
+paddock covered [{'species': 'Radish', 'requested': True, 'target_pls': '8', 'supplied_pls': '8.052', 'short_pls': '0', 'scale_short_pls': '0', 'stock_short_pls': '0', 'extra_pls': '0.052'}, {'species': 'Alfalfa', 'requested': True, 'target_pls': '2.4', 'supplied_pls': '2.7', 'short_pls': '0', 'scale_short_pls': '0', 'stock_short_pls': '0', 'extra_pls': '0.3'}]
+run short.json --json exit 3
+short short [{'species': 'Radish', 'requested': True, 'target_pls': '2', 'supplied_pls': '0.75', 'short_pls': '1.25', 'scale_short_pls': '0.09', 'stock_short_pls': '1.16', 'extra_pls': '0'}]
+run policy-trial.json --json exit 0
+policy-trial covered [{'species': 'Alfalfa', 'requested': True, 'target_pls': '7', 'supplied_pls': '7.02537', 'short_pls': '0', 'scale_short_pls': '0', 'stock_short_pls': '0', 'extra_pls': '0.02537'}, {'species': 'Radish', 'requested': True, 'target_pls': '1.3', 'supplied_pls': '1.308', 'short_pls': '0', 'scale_short_pls': '0', 'stock_short_pls': '0', 'extra_pls': '0.008'}]
+
+exit 0

@@ -1,0 +1,152 @@
+{
+  "hit": {
+    "selectors": [
+      {
+        "name": "read",
+        "attempt": 2,
+        "requested": "*",
+        "observed_attempts": 2,
+        "outcome": "hit",
+        "pc": 6,
+        "line": 9,
+        "exception": "IO"
+      }
+    ],
+    "status": "returned",
+    "releases": {
+      "1": 1
+    }
+  },
+  "miss": {
+    "selectors": [
+      {
+        "name": "read",
+        "attempt": 3,
+        "requested": "*",
+        "observed_attempts": 2,
+        "outcome": "not-reached"
+      }
+    ],
+    "status": "returned",
+    "releases": {
+      "1": 1
+    }
+  },
+  "mixed": {
+    "selectors": [
+      {
+        "name": "read",
+        "attempt": 2,
+        "requested": "*",
+        "observed_attempts": 2,
+        "outcome": "hit",
+        "pc": 6,
+        "line": 9,
+        "exception": "IO"
+      },
+      {
+        "name": "read",
+        "attempt": 3,
+        "requested": "*",
+        "observed_attempts": 2,
+        "outcome": "not-reached"
+      }
+    ],
+    "status": "returned",
+    "releases": {
+      "1": 1
+    }
+  },
+  "early": {
+    "selectors": [
+      {
+        "name": "read",
+        "attempt": 1,
+        "requested": "*",
+        "observed_attempts": 0,
+        "outcome": "budget-unobserved"
+      }
+    ],
+    "status": "step-limit",
+    "releases": {}
+  },
+  "own_reopened_program": {
+    "outcome": "replayed",
+    "selectors": [
+      {
+        "name": "prep",
+        "attempt": 1,
+        "requested": "Retry",
+        "observed_attempts": 2,
+        "outcome": "hit",
+        "pc": 2,
+        "line": 5,
+        "exception": "Retry"
+      },
+      {
+        "name": "prep",
+        "attempt": 2,
+        "requested": "Retry",
+        "observed_attempts": 2,
+        "outcome": "hit",
+        "pc": 6,
+        "line": 11,
+        "exception": "Retry"
+      }
+    ],
+    "live": {
+      "ch": 1
+    },
+    "releases": {
+      "1": 0
+    },
+    "endpoint": 6,
+    "reason": "exception-leak"
+  },
+  "join": [
+    {
+      "outcome": "replayed",
+      "observed_frame": {
+        "stack": [],
+        "owned": [
+          "bus"
+        ]
+      }
+    },
+    {
+      "outcome": "replayed",
+      "observed_frame": {
+        "stack": [],
+        "owned": [
+          "track"
+        ]
+      }
+    }
+  ],
+  "conservative": [
+    {
+      "outcome": "replayed",
+      "observed_frame": {
+        "stack": [],
+        "owned": [
+          "track"
+        ]
+      }
+    },
+    {
+      "outcome": "infeasible-path",
+      "branch_conflict": {
+        "pc": 4,
+        "line": 6,
+        "required": false,
+        "computed": true
+      }
+    }
+  ],
+  "retry-leak": [
+    {
+      "outcome": "budget-unobserved",
+      "step_budget": 1
+    }
+  ]
+}

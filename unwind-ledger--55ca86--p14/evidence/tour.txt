@@ -1,0 +1,44 @@
+handled second read: returned | None | releases={'1': 1}
+   0  slot archive         {}
+   1  scope mix            {}
+   2  slot track           {}
+   3  open track           {}
+   4  read track           {'track': 1}
+   5  drop                 {'track': 1}
+   6  read track           {'track': 1}  raised IO → 10
+  10  drop                 {'track': 1}
+  11  close track          {'track': 1}
+  12  jump 16              {}
+  16  ret                  {}
+unprotected second read: fault | exception-leak | releases={'1': 0}
+   0  slot track           {}
+   1  open track           {}
+   2  read track           {'track': 1}
+   3  drop                 {'track': 1}
+   4  read track           {'track': 1}  raised IO → exit
+conflicting owners {"code": "join", "detail": "incompatible frames at pc 7", "pc": 5, "line": 6, "instruction": ["jump", 7], "incoming": {"stack": [], "owned": ["track"]}, "path": [{"pc": 0, "line": 1, "via": "entry"}, {"pc": 1, "line": 2, "via": "next"}, {"pc": 2, "line": 3, "via": "next"}, {"pc": 3, "line": 4, "via": "next"}, {"pc": 4, "line": 5, "via": "next"}, {"pc": 5, "line": 6, "via": "next"}], "target": 7, "first": {"stack": [], "owned": ["bus"]}, "first_path": [{"pc": 0, "line": 1, "via": "entry"}, {"pc": 1, "line": 2, "via": "next"}, {"pc": 2, "line": 3, "via": "next"}, {"pc": 3, "line": 4, "via": "next"}, {"pc": 4, "line": 5, "via": "next"}, {"pc": 6, "line": 8, "via": "taken"}, {"pc": 7, "line": 10, "via": "next"}], "second": {"stack": [], "owned": ["track"]}, "second_path": [{"pc": 0, "line": 1, "via": "entry"}, {"pc": 1, "line": 2, "via": "next"}, {"pc": 2, "line": 3, "via": "next"}, {"pc": 3, "line": 4, "via": "next"}, {"pc": 4, "line": 5, "via": "next"}, {"pc": 5, "line": 6, "via": "next"}, {"pc": 7, "line": 10, "via": "taken"}]}
+nested consume failure: returned | None | releases={'1': 1}
+   0  slot track           {}
+   1  open track           {}
+   2  push 17              {'track': 1}
+   3  call archive track   {'track': 1}  raised Full → 6
+   6  drop                 {'track': 1}
+   7  throw Offline        {'track': 1}  raised Offline → 9
+   9  drop                 {'track': 1}
+  10  close track          {'track': 1}
+  11  ret                  {}
+two back edges: returned | None | releases={'1': 1, '2': 1, '3': 1}
+   0  slot track           {}
+   1  open track           {}
+   2  close track          {'track': 1}
+   3  coin                 {}
+   4  branch 1             {}
+   1  open track           {}
+   2  close track          {'track': 2}
+   3  coin                 {}
+   4  branch 1             {}
+   1  open track           {}
+   2  close track          {'track': 3}
+   3  coin                 {}
+   4  branch 1             {}
+   5  ret                  {}

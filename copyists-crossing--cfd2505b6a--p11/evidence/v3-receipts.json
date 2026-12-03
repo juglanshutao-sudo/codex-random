@@ -1,0 +1,89 @@
+{
+  "labels": "models in solver order, leaves 1–3, counts by A/B/C",
+  "leaf_sources": [
+    [
+      "A",
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "B"
+    ],
+    [
+      "C",
+      "B",
+      "B"
+    ],
+    [
+      "C",
+      "C",
+      "B"
+    ]
+  ],
+  "counts": [
+    [
+      2,
+      0,
+      2
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      0,
+      4,
+      0
+    ]
+  ],
+  "pairs": [
+    {
+      "a": 1,
+      "b": 2,
+      "separating_leaves": [
+        2
+      ]
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "separating_leaves": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "separating_leaves": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "separating_leaves": [
+        1
+      ]
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "separating_leaves": [
+        1,
+        2
+      ]
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "separating_leaves": [
+        2
+      ]
+    }
+  ]
+}

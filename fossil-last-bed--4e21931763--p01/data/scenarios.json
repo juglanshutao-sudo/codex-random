@@ -1,0 +1,10 @@
+{
+  "base_m": 0, "split_m": 40, "truth_m": 80, "top_m": 120, "seed": 241102,
+  "counts": [3,8,20], "repeats": 12000, "alpha": 0.05,
+  "scenarios": [
+    {"name":"uniform","effort":[1,1],"preservation":[1,1]},
+    {"name":"thin","effort":[1,0.12],"preservation":[1,1]},
+    {"name":"near_zero","effort":[1,0.01],"preservation":[1,1]},
+    {"name":"hidden_loss","effort":[1,1],"preservation":[1,0.08]}
+  ]
+}

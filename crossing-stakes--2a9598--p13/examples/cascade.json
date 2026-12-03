@@ -1,0 +1,482 @@
+{
+  "seed": "024",
+  "commands": [
+    "pick:1",
+    "roll",
+    "pick:1",
+    "roll",
+    "pick:0",
+    "roll",
+    "next",
+    "pick:1",
+    "anchor:0",
+    "roll",
+    "pick:0",
+    "roll",
+    "pick:1",
+    "roll",
+    "pick:1",
+    "roll"
+  ],
+  "steps": [
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 0,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "last": -1,
+      "phase": "pick",
+      "gate": 0,
+      "message": "第一掷已就位，选择一组骰子出发。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 0,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        1
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "last": 1,
+      "phase": "press",
+      "gate": 0,
+      "message": "溪线从 0 前进到 1。现在可以扎营或继续掷骰。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 1,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        1
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "last": 1,
+      "phase": "pick",
+      "gate": 0,
+      "message": "查看配对，决定由哪条路线推进。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 1,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "last": 1,
+      "phase": "press",
+      "gate": 0,
+      "message": "溪线从 1 前进到 2。现在可以扎营或继续掷骰。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 2,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "last": 1,
+      "phase": "pick",
+      "gate": 0,
+      "message": "查看配对，决定由哪条路线推进。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 2,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        2,
+        2
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "last": 0,
+      "phase": "press",
+      "gate": 0,
+      "message": "脊线从 0 前进到 2。现在可以扎营或继续掷骰。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 1,
+      "i": 3,
+      "dice": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 0,
+      "phase": "camp",
+      "gate": 0,
+      "message": "失手。脊线 2 → 0。",
+      "trace": [
+        {
+          "r": 0,
+          "from": 2,
+          "to": 0
+        }
+      ],
+      "result": null,
+      "settled": true
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 4,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": -1,
+      "phase": "pick",
+      "gate": 0,
+      "message": "查看配对，决定由哪条路线推进。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 4,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        3
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "gate",
+      "gate": 3,
+      "message": "溪线从 2 前进到 3。抵达交点，选一队设锚。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 4,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        3
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "press",
+      "gate": 3,
+      "message": "脊线在 0 格设锚，本日滑落到此为止。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 5,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        0,
+        3
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "pick",
+      "gate": 3,
+      "message": "查看配对，决定由哪条路线推进。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 5,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 0,
+      "phase": "press",
+      "gate": 0,
+      "message": "脊线从 0 前进到 2。现在可以扎营或继续掷骰。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 6,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 0,
+      "phase": "pick",
+      "gate": 0,
+      "message": "查看配对，决定由哪条路线推进。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 6,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        2,
+        4
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "press",
+      "gate": 0,
+      "message": "溪线从 3 前进到 4。现在可以扎营或继续掷骰。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 7,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        2,
+        4
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "pick",
+      "gate": 0,
+      "message": "查看配对，决定由哪条路线推进。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 7,
+      "dice": [
+        1,
+        3,
+        5,
+        4
+      ],
+      "pos": [
+        2,
+        5
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "press",
+      "gate": 0,
+      "message": "溪线从 4 前进到 5。现在可以扎营或继续掷骰。",
+      "trace": [],
+      "result": null,
+      "settled": false
+    },
+    {
+      "seed": "024",
+      "day": 2,
+      "i": 8,
+      "dice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "anchor": [
+        0,
+        2
+      ],
+      "last": 1,
+      "phase": "camp",
+      "gate": 0,
+      "message": "失手。溪线 5 → 2，脊线 2 → 0。",
+      "trace": [
+        {
+          "r": 1,
+          "from": 5,
+          "to": 2
+        },
+        {
+          "r": 0,
+          "from": 2,
+          "to": 0
+        }
+      ],
+      "result": null,
+      "settled": true
+    }
+  ]
+}

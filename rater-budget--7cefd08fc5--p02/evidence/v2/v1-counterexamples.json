@@ -1,0 +1,146 @@
+{
+  "repeated7": {
+    "raw": {
+      "subject": 1.4979455123011833e-34,
+      "rater": 0.009999999999999998,
+      "residual": 2.2469182684517753e-34
+    },
+    "single": {
+      "k": 1,
+      "relError": 2.2469182684517753e-34,
+      "absError": 0.009999999999999998,
+      "relative": 0.39999999999999997,
+      "absolute": 1.4979455123011836e-32
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 6
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  },
+  "repeated3": {
+    "raw": {
+      "subject": 0,
+      "rater": 0.005000000000000002,
+      "residual": 1.4444474582904269e-34
+    },
+    "single": {
+      "k": 1,
+      "relError": 1.4444474582904269e-34,
+      "absError": 0.005000000000000002,
+      "relative": 0,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "unreachable",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "repeated15": {
+    "raw": {
+      "subject": 3.5217004697366605e-32,
+      "rater": 4.333333333333333,
+      "residual": 5.28255070460499e-32
+    },
+    "single": {
+      "k": 1,
+      "relError": 5.28255070460499e-32,
+      "absError": 4.333333333333333,
+      "relative": 0.4,
+      "absolute": 8.127001084007679e-33
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 6
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  },
+  "columns": {
+    "raw": {
+      "subject": 0.009999999999999998,
+      "rater": 7.115241183430622e-34,
+      "residual": 5.617295671129438e-34
+    },
+    "single": {
+      "k": 1,
+      "relError": 5.617295671129438e-34,
+      "absError": 1.2732536854560058e-33,
+      "relative": 1,
+      "absolute": 1
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "reached",
+        "k": 1
+      }
+    }
+  },
+  "tiny": {
+    "raw": {
+      "subject": 3.2311742677852644e-27,
+      "rater": 1,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 1,
+      "relative": 1,
+      "absolute": 3.2311742677852644e-27
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  },
+  "scaledTiny": {
+    "raw": {
+      "subject": 1.512731216738015e-123,
+      "rater": 4.6816763546921983e-97,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 4.6816763546921983e-97,
+      "relative": 1,
+      "absolute": 3.2311742677852644e-27
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "project_id": "20261202-c42c47b00d5e-P05",
+  "title": "粉晶对峰台",
+  "category": "C",
+  "purpose": "粉末衍射实验员将已拾取的实测峰与几种已知候选相逐峰核对，决定哪些反射仍需复测。",
+  "owner": "/root/p05",
+  "slot": "P05",
+  "project_path": "powder-witness--c42c47--p05",
+  "batch_id": "20261202-c42c47b00d5e",
+  "core_mechanism": "按倒易晶格、占位及结构因子生成粉末反射，合并同角等价族；对有序峰列作一对一容差匹配，保留同一实测峰兼容的不同相及单相拟合的剩余证据。",
+  "main_user_action": "导入候选结构和实测峰表，指定波长、角度范围与仪器容差，比较候选，保存有残差和未分配峰的对照单。",
+  "inputs_outputs": "CIF、含 2θ／强度的 CSV、波长 Å → 候选峰叠图、逐峰 hkl/残差/歧义与未配列表、可重跑配置。",
+  "version": "V4",
+  "status": "研发完成，独立复验通过",
+  "run": "python powder.py examples/review.json my-result",
+  "demo": "review-demo/overlay.png",
+  "review": "reviews/acceptance.md",
+  "readme": "README.md",
+  "evidence": [
+    "evidence/v0.json",
+    "evidence/v1.txt",
+    "demo/peaks.csv",
+    "evidence/v2.txt",
+    "evidence/v3.txt",
+    "review-demo/sensitivity.md",
+    "review-demo/sensitivity-pairs.csv"
+  ],
+  "revision_maintainer": "/root",
+  "summary": "把实测衍射峰和候选晶体逐峰对账，查看改动容差或零偏后哪些配对会改变。",
+  "verified_code_commit": "bb0d7a4d73be3aba12641b80bc4885b12d94c127",
+  "reviewers": [
+    "/root/practical_review"
+  ],
+  "review_count": 1
+}

@@ -1,0 +1,22 @@
+{
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P16",
+  "title": "回弹车站",
+  "category": "B",
+  "core_mechanism": "共用双面站牌提供本段旧面步长，一手可沿不重复无向边接力多次，落定后借力牌同时翻面，同起终点可得不同的反击局面。",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python3 -B play.py",
+  "demo": "evidence/classroom-win.png",
+  "review": "reviews/README.md",
+  "validated_source_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36",
+  "independent_review": {
+    "frozen_commit": "1c25e690dcd3bb9af844376977a81c1394f97f36",
+    "reviewers": [
+      {
+        "reviewer": "/root/design",
+        "report": "reviews/final-product.md"
+      }
+    ]
+  }
+}

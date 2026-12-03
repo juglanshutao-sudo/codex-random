@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1c3932"><title>借步过街 · 街区棋局</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<header><div class="top"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path fill="currentColor" d="M2 5h17v6H9v9H2zm22 0h16v15h-7v-9h-9zM2 25h7v8h10v6H2zm31 0h7v14H24v-6h9zM14 18h14v7H14z"/></svg><div>借步过街<small>BORROWED STRIDE</small></div></div><nav><button id="rules">玩法</button><button id="setup">换局 ↗</button></nav></div></header>
+<main><section class="map-section"><div class="sectionhead"><div><div class="eyebrow" id="mapIndex"></div><h1 id="mapName"></h1></div><div id="modeLabel" class="mode"></div></div>
+<div class="mapcase"><div id="board"></div><div class="rail"><span><i class="sample"></i> 自走</span><span><i class="sample dashed"></i> 借步</span><span><b>⚑</b> 同色终点</span></div></div>
+<div class="scorebar" id="scores"></div></section>
+<section class="desk"><div class="sectionhead deskhead"><div><div class="eyebrow"><i class="light"></i><span id="phase"></span></div><h2 id="deskTitle"></h2></div><span id="turn" class="turn"></span></div><div id="playpanel"></div></section></main>
+<footer><div class="foot"><span id="save"></span><div><button id="undo">↶ 撤步</button><button id="review">棋谱 ↗</button></div></div></footer>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+<script src="engine.js"></script><script src="board.js"></script><script src="app.js"></script></html>

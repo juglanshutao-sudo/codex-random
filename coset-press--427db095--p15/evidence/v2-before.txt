@@ -1,0 +1,26 @@
+test_absent_archive_on_failure_and_matching_pair_on_retry (test_export.Export.test_absent_archive_on_failure_and_matching_pair_on_retry) ... FAIL
+test_review_missing_dot_parent_keeps_original (test_export.Export.test_review_missing_dot_parent_keeps_original) ... FAIL
+
+======================================================================
+FAIL: test_absent_archive_on_failure_and_matching_pair_on_retry (test_export.Export.test_absent_archive_on_failure_and_matching_pair_on_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_export.py", line 46, in test_absent_archive_on_failure_and_matching_pair_on_retry
+    self.assertFalse(archive.exists())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_review_missing_dot_parent_keeps_original (test_export.Export.test_review_missing_dot_parent_keeps_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_export.py", line 37, in test_review_missing_dot_parent_keeps_original
+    self.assertEqual(sha(archive), old)
+AssertionError: 'a3a25855ed19caa5fc08dc6e077b8b55380704cb5bc1d4412cc790b7f0073838' != '7e1af0895948d0a6d37560f564a167aa823b0d8053404e8ead77ff5c4105ed78'
+- a3a25855ed19caa5fc08dc6e077b8b55380704cb5bc1d4412cc790b7f0073838
++ 7e1af0895948d0a6d37560f564a167aa823b0d8053404e8ead77ff5c4105ed78
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.106s
+
+FAILED (failures=2)

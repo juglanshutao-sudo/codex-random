@@ -1,0 +1,36 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P05",
+  "title": "第九个字模",
+  "category": "D",
+  "core_mechanism": "在八个 CGRAM 槽中安排动态字形寿命并识别显示单元别名",
+  "keywords": [
+    "HD44780",
+    "CGRAM",
+    "DDRAM",
+    "5×8",
+    "字符液晶",
+    "槽分配",
+    "独立重放"
+  ],
+  "status": "已通过独立复验",
+  "version": "V3",
+  "run": "python glyph.py compile examples/ferry.json -o ferry.ops.json",
+  "demo": "examples/ferry.gif",
+  "artifact": "examples/ferry.gif",
+  "validation": "python validate.py",
+  "license": "MIT",
+  "demo_command": "python glyph.py replay examples/ferry.ops.json --frame 7",
+  "arduino_demo": "examples/HarborPanel/HarborPanel.ino",
+  "arduino_validation": "python validate_arduino.py",
+  "review": "reviews/README.md",
+  "verified_code_commit": "dd867f71ffc3af3e94a671e3a5136d9ae755ddec",
+  "showcase": {
+    "outcome": "20×4 的轮换字模编译成 Uno 固件。两遍重放每遍 273 个事件，逐个核对四位引脚与屏幕内容。",
+    "evidence": "evidence/v3-validation.txt",
+    "preview": "examples/ferry.gif",
+    "limit": "完成 Uno 交叉编译和驱动重放，尚未接线测量闪烁。",
+    "exploratory": false,
+    "demand_supported": true
+  }
+}

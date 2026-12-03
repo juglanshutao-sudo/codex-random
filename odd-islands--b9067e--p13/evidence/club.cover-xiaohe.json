@@ -1,0 +1,77 @@
+{
+  "format": "odd-islands/cover/1",
+  "person": "小禾",
+  "outcome": "isolated",
+  "certificate": {
+    "format": "odd-islands/1",
+    "matching": [
+      [
+        "南风",
+        "木木"
+      ],
+      [
+        "安安",
+        "橘子"
+      ],
+      [
+        "小林",
+        "小舟"
+      ],
+      [
+        "小满",
+        "山月"
+      ],
+      [
+        "阿岚",
+        "阿星"
+      ]
+    ],
+    "unmatched": [
+      "小禾",
+      "阿洛",
+      "阿青"
+    ],
+    "barrier": [
+      "小林"
+    ],
+    "components": [
+      {
+        "vertices": [
+          "南风",
+          "木木",
+          "阿青"
+        ],
+        "parity": "odd"
+      },
+      {
+        "vertices": [
+          "安安",
+          "橘子",
+          "阿洛"
+        ],
+        "parity": "odd"
+      },
+      {
+        "vertices": [
+          "小满",
+          "小舟",
+          "山月"
+        ],
+        "parity": "odd"
+      },
+      {
+        "vertices": [
+          "小禾"
+        ],
+        "parity": "odd"
+      },
+      {
+        "vertices": [
+          "阿岚",
+          "阿星"
+        ],
+        "parity": "even"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+09 restored 4 Probe window · A1 Map 3 new cells inside the outlined window. True
+09 blind oracle None vertical 3 690 [(0, -1), (1, 0)] 0–1 possible fractures Best case/0 fractured · 1 lifted/Worst case/1 fractured · 0 lifted
+09 blind oracle None horizontal 12 690 [(0, -1), (1, -2), (1, 0), (2, -1)] 0–2 possible fractures Best case/0 fractured · 1 lifted/Worst case/2 fractured · 1 lifted
+09 blind oracle ('probe', 19) vertical 3 40 [(0, -1), (1, 0)] 0–1 possible fractures Best case/0 fractured · 1 lifted/Worst case/1 fractured · 0 lifted
+09 blind oracle ('probe', 19) horizontal 12 40 [(0, -1)] 0 possible fractures One possible layout/0 fractured · 1 lifted
+09 blind oracle ('probe', 9) vertical 3 2 [(0, -1)] 0 possible fractures One possible layout/0 fractured · 1 lifted
+09 blind oracle ('probe', 9) horizontal 12 2 [(0, -1)] 0 possible fractures One possible layout/0 fractured · 1 lifted
+09 budget 5
+09 cut outcome Cut 3 / 4 · lifted Ammonite.
+10 confirmed record Card B · 0 exchanges
+Card E · 2 exchanges
+
+Departure · Blue 04 · letter / Red 07 · parcel
+
+t = 3/16
+Exchange at 05 → 06 (1/2 of the way)
+Blue · letter / Red · parcel → Blue · parcel / Red · letter
+t = 15/16
+Exchange at 11 → 00 (1/2 of the way)
+Blue · parcel / Red · letter → Blue · letter / Red · parcel
+t = 1
+Arrive at 00 / 11
+Parcel stamped at 11 by red
+
+After arrival · Blue · letter / Red · parcel
+10 BE [('EVENT 1 / 5', 'Departure', '↻ Blue · Letter', '↺ Red · Parcel'), ('EVENT 2 / 5\u3000·\u3000CARD B\u3000·\u3000t = 1', 'Arrive at 04 / 07', '↻ Blue · Letter', '↺ Red · Parcel'), ('EVENT 3 / 5\u3000·\u3000CARD E\u3000·\u3000t = 3/16', 'Exchange at 05 → 06 (1/2 of the way)', '↻ Blue · Parcel', '↺ Red · Letter'), ('EVENT 4 / 5\u3000·\u3000CARD E\u3000·\u3000t = 15/16', 'Exchange at 11 → 00 (1/2 of the way)', '↻ Blue · Letter', '↺ Red · Parcel'), ('EVENT 5 / 5\u3000·\u3000CARD E\u3000·\u3000t = 1', 'Arrive at 00 / 11', '↻ Blue · Letter', '↺ Red · Parcel')]
+10 new branch D › E › G D › F EVENT 3 / 4　·　CARD F　·　t = 1/7 Exchange at 04 → 05 (3/7 of the way)
+10 D F final Card D · 0 exchanges
+Card F · 1 exchange
+
+Departure · Blue 04 · letter / Red 05 · parcel
+
+t = 1/7
+Exchange at 04 → 05 (3/7 of the way)
+Blue · letter / Red · parcel → Blue · parcel / Red · letter
+t = 1
+Arrive at 07 / 01
+Parcel stamped at 07 by blue
+
+After arrival · Blue · parcel / Red · letter
+web errors []

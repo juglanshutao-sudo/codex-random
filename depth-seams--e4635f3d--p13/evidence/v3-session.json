@@ -1,0 +1,45 @@
+{
+  "front_to_back": {
+    "rgba": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "png": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "holdout_depth": 2.0,
+    "visible_steps": 0,
+    "direct_max_error": 0.0
+  },
+  "back_to_front": {
+    "rgba": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "png": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "holdout_depth": 2.0,
+    "visible_steps": 1,
+    "direct_max_error": 0.0
+  },
+  "probe_export_match": true,
+  "inserted_rgba": [
+    0.0,
+    0.25,
+    0.0,
+    0.5
+  ],
+  "damaged_source_rejected": true,
+  "legacy_export_guard": true
+}

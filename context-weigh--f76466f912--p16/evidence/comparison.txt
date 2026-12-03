@@ -1,0 +1,19 @@
+observations=384 seed=616, common prehistory=101001 (take suffix for depth)
+source          depth       loss bits       bits/obs       root split
+alternating         0       388.61917        1.01203                0
+alternating         2        10.23834        0.02666                1
+alternating         6        10.56136        0.02750                1
+noisy_lag6          0       362.03484        0.94280                0
+noisy_lag6          2       346.27068        0.90175      0.999991016
+noisy_lag6          6       180.69982        0.47057                1
+segment_change      0       316.15018        0.82331                0
+segment_change      2        31.01801        0.08078                1
+segment_change      6        28.76764        0.07492                1
+{
+  "stress_observations": 40000,
+  "depth": 8,
+  "log2_joint": -40007.689072580986,
+  "finite_loss": true,
+  "linear_joint_float": 0.0,
+  "next_p_sum": 1.0000000000018046
+}

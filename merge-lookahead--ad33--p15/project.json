@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-ad336fbe1d-P15",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P15",
+  "title": "展望符合并镜",
+  "category": "G",
+  "core_mechanism": "在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+  "owner": "/root/p15",
+  "path": "merge-lookahead--ad33--p15",
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python3 -B mirror.py examples/declaration.json",
+  "demo": "evidence/v3/declaration.txt",
+  "source_revision": "2ab76a99f55c2d6568f8d1decfec4bde7dd6ddba",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P15.md",
+  "reviewers": [
+    "systems_review"
+  ],
+  "evidence": "evidence/v3/declaration.txt",
+  "open_validation": [],
+  "summary": "对照规范 LR(1) 与 LALR 表，追出一对竞争规约原本属于哪两个状态，把到达相同冲突的两个令牌前缀分别重放，对照 Bison 的 10 张表。"
+}

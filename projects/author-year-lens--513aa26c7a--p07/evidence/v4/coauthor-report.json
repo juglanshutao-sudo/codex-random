@@ -1,0 +1,177 @@
+{
+  "schema": "author-year-lens/1",
+  "kind": "analysis",
+  "style": "editor",
+  "rows": [
+    {
+      "id": "a",
+      "initial": "Wu et al. 2020",
+      "final": "Wu, Jane Meer, et al. 2020",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Wu",
+            "given": "Li"
+          },
+          {
+            "family": "Meer",
+            "given": "Jane"
+          },
+          {
+            "family": "Singh",
+            "given": "Raj"
+          }
+        ],
+        "year": 2020,
+        "title": "a"
+      }
+    },
+    {
+      "id": "b",
+      "initial": "Wu et al. 2020",
+      "final": "Wu, Jan van Meer, et al. 2020",
+      "warnings": [],
+      "source": {
+        "author": [
+          {
+            "family": "Wu",
+            "given": "Li"
+          },
+          {
+            "family": "Meer",
+            "given": "Jan",
+            "non-dropping-particle": "van"
+          },
+          {
+            "family": "Singh",
+            "given": "Raj"
+          }
+        ],
+        "year": 2020,
+        "title": "b"
+      }
+    }
+  ],
+  "collisions": [
+    {
+      "label": "Wu et al. 2020",
+      "ids": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "operation": "add-author",
+      "fields": [
+        "author[1]"
+      ],
+      "before": [
+        {
+          "label": "Wu et al. 2020",
+          "ids": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Wu, Meer, et al. 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Wu, van Meer, et al. 2020",
+          "ids": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "operation": "given-initials",
+      "fields": [
+        "author[1].given",
+        "author[1].family",
+        "author[1].literal",
+        "author[1].non-dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "Wu, Meer, et al. 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Wu, van Meer, et al. 2020",
+          "ids": [
+            "b"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Wu, J. Meer, et al. 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Wu, J. van Meer, et al. 2020",
+          "ids": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "operation": "given-full",
+      "fields": [
+        "author[1].given",
+        "author[1].family",
+        "author[1].literal",
+        "author[1].non-dropping-particle"
+      ],
+      "before": [
+        {
+          "label": "Wu, J. Meer, et al. 2020",
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "label": "Wu, J. van Meer, et al. 2020",
+          "ids": [
+            "b"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "label": "Wu, Jan van Meer, et al. 2020",
+          "ids": [
+            "b"
+          ]
+        },
+        {
+          "label": "Wu, Jane Meer, et al. 2020",
+          "ids": [
+            "a"
+          ]
+        }
+      ]
+    }
+  ],
+  "bibliography_order": [
+    "a",
+    "b"
+  ]
+}

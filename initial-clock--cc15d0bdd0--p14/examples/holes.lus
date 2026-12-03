@@ -1,0 +1,6 @@
+node holes(x: int) returns (one, two, guarded: int);
+let
+  one = pre x;
+  two = pre one;
+  guarded = 90 -> (91 -> two);
+tel

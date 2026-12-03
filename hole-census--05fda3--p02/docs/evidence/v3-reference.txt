@@ -1,0 +1,11 @@
+h=0 rows=12 inference_hits=12 baseline_hits=12
+h=1 rows=12 inference_hits=12 baseline_hits=0
+h=2 rows=4 inference_hits=4 baseline_hits=0
+excluded two_components: expected one outer boundary, found 2
+excluded point_touch: rings 0 and 1: boundaries touch or cross
+excluded touching_holes: rings 1 and 2: boundaries touch or cross
+excluded edge_touch: rings 0 and 1: boundaries touch or cross
+excluded crossing_rings: rings 0 and 1: boundaries touch or cross
+excluded island: nested holes or islands exceed depth one
+excluded bow_tie: ring 0: self-intersection or self-touch
+excluded backtrack: ring 0: adjacent edges overlap

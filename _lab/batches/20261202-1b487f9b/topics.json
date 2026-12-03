@@ -1,0 +1,226 @@
+[
+  {
+    "slot": "P01",
+    "slug": "sightline-balance",
+    "title": "双桩视距台",
+    "category": "F",
+    "purpose": "水准仪校核学习者",
+    "main_user_action": "设定测站距差、热漂和校准布局，重复实验",
+    "core_mechanism": "前后视距差传播视准轴误差；双桩估计与平衡布站对照",
+    "inputs_outputs": "模拟观测→误差及校正残差",
+    "distinct_from_related_projects": [
+      "水准闭合平差处理路线整体闭合差；这里考查逐站布设条件和视准轴漂移"
+    ],
+    "project_path": "sightline-balance--1b487f9b--p01"
+  },
+  {
+    "slot": "P02",
+    "slug": "conjugate-pivots",
+    "title": "等周期的两个陷阱",
+    "category": "F",
+    "purpose": "力学实验者",
+    "main_user_action": "改变悬点和计时精度，识别等周期假根",
+    "core_mechanism": "共轭摆点与对称等距伪解的判别及重力反演病态性",
+    "inputs_outputs": "杆参数与测时→真/伪分支、g误差",
+    "distinct_from_related_projects": [
+      "非线性单摆积分关注摆幅和能量，本题辨认可逆复摆等周期支点的不可辨识分支"
+    ],
+    "project_path": "conjugate-pivots--1b487f9b--p02"
+  },
+  {
+    "slot": "P03",
+    "slug": "silent-quadrats",
+    "title": "听不见的样方",
+    "category": "F",
+    "purpose": "野外调查设计学习者",
+    "main_user_action": "比较重复访问和简单检出比例，在低检出边界查看似然",
+    "core_mechanism": "单季占域率与条件检出率的重复访问历史似然和可识别性",
+    "inputs_outputs": "检测历史/重复数→估计、偏差与等似然剖面",
+    "distinct_from_related_projects": [
+      "区分从未占域与已占域未检出；并非种群计数或一般时间采样"
+    ],
+    "project_path": "silent-quadrats--1b487f9b--p03"
+  },
+  {
+    "slot": "P04",
+    "slug": "limb-shadow",
+    "title": "星缘与半径",
+    "category": "F",
+    "purpose": "测光方法学习者",
+    "main_user_action": "扫过冲击参数、恒星亮度和行星半径，检验均匀盘假设",
+    "core_mechanism": "环带交叠通量对照朴素深度开方，量化边缘昏暗半径偏差",
+    "inputs_outputs": "合成几何与亮度→光变/推断偏差及反例",
+    "distinct_from_related_projects": [
+      "Kepler-18分析真实行星时序，这里控制亮度分布、测量半径推断模型偏差"
+    ],
+    "project_path": "limb-shadow--1b487f9b--p04"
+  },
+  {
+    "slot": "P05",
+    "slug": "affine-crosscheck",
+    "title": "双坐标体素尺",
+    "category": "C",
+    "purpose": "神经影像归档与转换维护者",
+    "main_user_action": "打开 NIfTI-1 文件，检查两套有效坐标变换所指向的同一体素位置",
+    "core_mechanism": "从四元数、体素尺度与 qfac 重建 qform，对比 sform 的基向量、手性和八角点距离，区分未知坐标系",
+    "inputs_outputs": "NIfTI-1 头→成对空间映射、位移与代码解释",
+    "distinct_from_related_projects": [
+      "近期 DCP 登记促使改选。历史影像检查关注曝光/像素网格，本工具对照同一 NIfTI 文件中两套物理空间声明"
+    ],
+    "project_path": "affine-crosscheck--1b487f9b--p05"
+  },
+  {
+    "slot": "P06",
+    "slug": "palette-cast",
+    "title": "字形取色清单",
+    "category": "C",
+    "purpose": "彩色字体设计与质检者",
+    "main_user_action": "选取字体字形和色板，审计每层实际取色及空闲槽",
+    "core_mechanism": "连接 COLR v0 glyph→layer→CPAL index，辨认前景继承与色板替换",
+    "inputs_outputs": "字体→层追踪、引用色槽与异常清单",
+    "distinct_from_related_projects": [
+      "历史字体工具重覆盖率或轮廓，并无彩色层到色板槽使用关系"
+    ],
+    "project_path": "palette-cast--1b487f9b--p06"
+  },
+  {
+    "slot": "P07",
+    "slug": "passband-library",
+    "title": "光谱过带台",
+    "category": "C",
+    "purpose": "遥感光谱资料使用者",
+    "main_user_action": "用目标中心与半高宽对实测谱库重采样并检查覆盖",
+    "core_mechanism": "源带区间与目标高斯响应积分重叠权重，单位归一并追踪贡献",
+    "inputs_outputs": "ENVI谱库HDR/二进制与传感器带→重采样谱和空支撑标记",
+    "distinct_from_related_projects": [
+      "不同于影像色彩和时序重采样，本题追踪实测谱库对有宽度传感器通带的贡献"
+    ],
+    "project_path": "passband-library--1b487f9b--p07"
+  },
+  {
+    "slot": "P08",
+    "slug": "disturbance-clock",
+    "title": "录波分段时标簿",
+    "category": "C",
+    "purpose": "录波档案维护者",
+    "main_user_action": "读 CFG+ASCII DAT，对照端点、时钟倍率与记录时间",
+    "core_mechanism": "按分段采样率积分样本时刻，和显式时间戳对账并定位缺号",
+    "inputs_outputs": "CFG/DAT→逐段时标残差和证据",
+    "distinct_from_related_projects": [
+      "既有连续音频采样时钟未处理 COMTRADE 配置与DAT分段结束样号"
+    ],
+    "project_path": "disturbance-clock--1b487f9b--p08"
+  },
+  {
+    "slot": "P09",
+    "slug": "falling-boughs",
+    "title": "潮线最后一枝",
+    "category": "B",
+    "purpose": "双人或单人解谜玩家",
+    "main_user_action": "剪己色枝观察与地面失联的枝落下，赢下残局",
+    "core_mechanism": "红蓝无偏向地面连通剪枝、非树环路及终局策略",
+    "inputs_outputs": "关卡与行动→坠落图、胜负、重放",
+    "distinct_from_related_projects": [
+      "与移石取堆不同，颜色限制行动且可导致异色分支从地面断连"
+    ],
+    "project_path": "falling-boughs--1b487f9b--p09"
+  },
+  {
+    "slot": "P10",
+    "slug": "six-berths",
+    "title": "六码头换班",
+    "category": "A",
+    "purpose": "打击乐与换序音乐听众",
+    "main_user_action": "聆听三段原创音舌乐章，按左右手谱核对敲、压音与释放",
+    "core_mechanism": "左右手敲击、压制兄弟音舌与释放在时间上独立，保留共鸣器状态改变跨拍余音，形成三段换班声景",
+    "inputs_outputs": "逐手敲击/压音事件谱→立体声作品、分手谱及带压音和无压音对照",
+    "distinct_from_related_projects": [
+      "tower-lines 检验换序真实性，Bell Orbit按和弦派生声部；此作的听感由跨拍延音、互相压音与释放位置决定"
+    ],
+    "project_path": "six-berths--1b487f9b--p10"
+  },
+  {
+    "slot": "P11",
+    "slug": "street-in-thirds",
+    "title": "打烊后，街还开着",
+    "category": "A",
+    "purpose": "纸上组合叙事读者",
+    "main_user_action": "独立翻动六页的上中下段，印制裁切组合街景",
+    "core_mechanism": "三带对位跨页拼合，不同图文构成216种可装订微景",
+    "inputs_outputs": "原创城市图文与三带选页→组合图与可印书页",
+    "distinct_from_related_projects": [
+      "与交替透视动画和单页故事不同，三道独立纸叶可重组图文"
+    ],
+    "project_path": "street-in-thirds--1b487f9b--p11"
+  },
+  {
+    "slot": "P12",
+    "slug": "sewing-stations",
+    "title": "一针一站",
+    "category": "D",
+    "purpose": "手工装订者",
+    "main_user_action": "设定书脊尺寸、带宽和针站，校准打印模板",
+    "core_mechanism": "对称成对针站、支承带边界和校准尺的实尺制版",
+    "inputs_outputs": "书帖/带宽/避让→针孔坐标及可复用打印样",
+    "distinct_from_related_projects": [
+      "既有书帖拼版安排纸页次序，不涉及装订针站几何"
+    ],
+    "project_path": "sewing-stations--1b487f9b--p12"
+  },
+  {
+    "slot": "P13",
+    "slug": "receipt-timer",
+    "title": "回执时钟",
+    "category": "G",
+    "purpose": "协议学习与模拟器开发者",
+    "main_user_action": "输入离线的发送与确认事件，解释每次计时器更新时间",
+    "core_mechanism": "离散事件驱动的RTO估计、重传样本歧义排除、指数退避",
+    "inputs_outputs": "本地抽象事件→状态轨迹和超时解释",
+    "distinct_from_related_projects": [
+      "历史队列和确认窗口并无在途计时器、Karn采样及退避的组合语义"
+    ],
+    "project_path": "receipt-timer--1b487f9b--p13"
+  },
+  {
+    "slot": "P14",
+    "slug": "borrow-the-slope",
+    "title": "借坡学车",
+    "category": "E",
+    "purpose": "强化学习学习者",
+    "main_user_action": "训练坡谷小车、察看动作值与真实回合回放，改变初始位置检验",
+    "core_mechanism": "连续位置与速度上的错位瓦片特征和半梯度 SARSA，状态反馈训练与规则基线",
+    "inputs_outputs": "种子、起点和训练回合→可保存策略、分区动作与逐步轨迹",
+    "distinct_from_related_projects": [
+      "历史学习器处理文本或表格，任务为连续动力学中的回合内时序差分控制"
+    ],
+    "project_path": "borrow-the-slope--1b487f9b--p14"
+  },
+  {
+    "slot": "P15",
+    "slug": "planet-fit",
+    "title": "行星合齿",
+    "category": "F",
+    "purpose": "机械教学与齿轮系设计者",
+    "main_user_action": "输入齿数及行星位置，查几何间距、啮合相位与装配布局",
+    "core_mechanism": "直齿简单行星排的齿数几何与离散装配相位同余联合检验",
+    "inputs_outputs": "齿数/孔位→装配约束证据、位置图及不可行反例",
+    "distinct_from_related_projects": [
+      "通用齿轮比和凸轮不检验多行星逐孔位啮合相位"
+    ],
+    "project_path": "planet-fit--1b487f9b--p15"
+  },
+  {
+    "slot": "P16",
+    "slug": "muster-lines",
+    "title": "潮标合队棋",
+    "category": "B",
+    "purpose": "双人策略棋与残局学习者",
+    "main_user_action": "沿线跳跃精确枚数、试合己方连通块，以残局和完整对局重玩",
+    "core_mechanism": "整行棋子总数定步长，可跨己不可越敌，以八邻域连通裁决；每人可一次将计数用中立潮标移入腾空原格",
+    "inputs_outputs": "局面和走法→合法移动、合队判决与可复核棋谱",
+    "distinct_from_related_projects": [
+      "定距来自当前整线占量，棋子可越友但终点合队决定胜负，区别固定跳子和连线得分"
+    ],
+    "project_path": "muster-lines--1b487f9b--p16"
+  }
+]

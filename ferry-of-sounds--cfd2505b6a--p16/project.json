@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P16",
+  "title": "改口的渡船",
+  "category": "B",
+  "core_mechanism": "从三地见证词选择并排序两条有环境的音变，用能推翻假说的询词和独立封存词检验馈入、阻断及等价排列。对调所选规则，对同一候询词并排重放中间式，区分推演与实录。",
+  "keywords": [
+    "方言",
+    "历史音系",
+    "规则次序",
+    "独立留词",
+    "推理游戏"
+  ],
+  "status": "已通过独立复验",
+  "version": "V4",
+  "run": "python -m http.server 8160 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "verified_code_commit": "8b9a5472f849d6a20ce8708629878b57bfa9cde3",
+  "showcase": {
+    "outcome": "三册音变调查的相容排列为 1、1、2。末册可以在同一词上比较两种历史的不同中间音。",
+    "evidence": "evidence/v3-probe-audit.json",
+    "preview": "evidence/desktop-probe-3.png",
+    "limit": "三册为独立的虚构教学语料，尚无真人教学效果数据。",
+    "exploratory": false,
+    "demand_supported": false
+  }
+}

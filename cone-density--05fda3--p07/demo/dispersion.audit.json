@@ -1,0 +1,493 @@
+{
+  "schema": "sandcone-archive/2",
+  "input_sha256": "275a20ff2eccf43588960f4ed6e5dd8c14a6f53f99ced37f02fe0fa6ba186a53",
+  "input": {
+    "schema": "sandcone/1",
+    "description": "审查反例。三次砂密度 200、1600、3000 kg/m³。示例实验室指定 2% 复核限。第二孔使用更大的采坑和独立称量。",
+    "calibrations": [
+      {
+        "id": "SC-06/R3",
+        "cone_id": "SC-06",
+        "plate_id": "BP-12",
+        "sand_lot": "QZ-24",
+        "mode": "weighed",
+        "from": "2025-03-01",
+        "to": "2025-03-31",
+        "vessel_setup": "cone_only",
+        "mass_unit": "kg",
+        "volume_unit": "L",
+        "vessel_volume": 1,
+        "cone_plate": [
+          {
+            "before": "5",
+            "after": "4.71"
+          },
+          {
+            "before": "5",
+            "after": "4.70"
+          },
+          {
+            "before": "5",
+            "after": "4.69"
+          }
+        ],
+        "cone_only": [
+          {
+            "before": "5",
+            "after": "4.81"
+          },
+          {
+            "before": "5",
+            "after": "4.80"
+          },
+          {
+            "before": "5",
+            "after": "4.79"
+          }
+        ],
+        "vessel": [
+          {
+            "before": 5,
+            "after": "4.60"
+          },
+          {
+            "before": 5,
+            "after": "3.20"
+          },
+          {
+            "before": 5,
+            "after": "1.80"
+          }
+        ],
+        "sand_cv_limit_pct": "2"
+      }
+    ],
+    "holes": [
+      {
+        "id": "K12-A",
+        "cone_id": "SC-06",
+        "plate_id": "BP-12",
+        "sand_lot": "QZ-24",
+        "date": "2025-03-12",
+        "calibration_id": "SC-06/R3",
+        "conditions": "recorded_suitable",
+        "material": "fill-A",
+        "mass_unit": "kg",
+        "sand": {
+          "before": 5,
+          "after": 3.1
+        },
+        "observed_hole_sand": {
+          "net": "1.60",
+          "tolerance": "0.005"
+        },
+        "soil": {
+          "gross": "2.48",
+          "tare": "0.5"
+        },
+        "moisture": {
+          "mode": "weighed",
+          "hole_id": "K12-A",
+          "mass_unit": "g",
+          "wet_gross": 120,
+          "dry_gross": 110,
+          "tare": 10
+        },
+        "reference": {
+          "id": "Proctor-17",
+          "material": "fill-A",
+          "density": 1900,
+          "unit": "kg/m3"
+        }
+      },
+      {
+        "id": "K12-deep",
+        "cone_id": "SC-06",
+        "plate_id": "BP-12",
+        "sand_lot": "QZ-24",
+        "date": "2025-03-12",
+        "calibration_id": "SC-06/R3",
+        "conditions": "recorded_suitable",
+        "material": "fill-A",
+        "mass_unit": "kg",
+        "sand": {
+          "before": 6,
+          "after": 2.5
+        },
+        "observed_hole_sand": {
+          "net": "3.2",
+          "tolerance": "0.005"
+        },
+        "soil": {
+          "net": "3.52"
+        },
+        "moisture": {
+          "mode": "weighed",
+          "hole_id": "K12-deep",
+          "mass_unit": "g",
+          "wet_gross": 120,
+          "dry_gross": 110,
+          "tare": 10
+        },
+        "reference": {
+          "id": "Proctor-17",
+          "material": "fill-A",
+          "density": 1900,
+          "unit": "kg/m3"
+        }
+      }
+    ]
+  },
+  "report": {
+    "calibrations": [
+      {
+        "id": "SC-06/R3",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "sand_cv_exceeded"
+        ],
+        "sha256": "450e7eaf65e4d711e887ff62422804e2bbd2b5241cf1b3a9a57347ae3d769046",
+        "summary": {
+          "cone_plate_kg": {
+            "values": [
+              "0.29",
+              "0.3",
+              "0.31"
+            ],
+            "mean": "0.3",
+            "min": "0.29",
+            "max": "0.31",
+            "sample_sd": "0.01",
+            "cv_pct": "3.333333333333333333333333333"
+          },
+          "cone_only_kg": {
+            "values": [
+              "0.19",
+              "0.2",
+              "0.21"
+            ],
+            "mean": "0.2",
+            "min": "0.19",
+            "max": "0.21",
+            "sample_sd": "0.01",
+            "cv_pct": "5"
+          },
+          "vessel_drop_kg": [
+            "0.4",
+            "1.8",
+            "3.2"
+          ],
+          "vessel_net_kg": [
+            "0.2",
+            "1.6",
+            "3"
+          ],
+          "sand_kg_m3": {
+            "values": [
+              "200",
+              "1600",
+              "3000"
+            ],
+            "mean": "1600",
+            "min": "200",
+            "max": "3000",
+            "sample_sd": "1400",
+            "cv_pct": "87.5"
+          }
+        },
+        "correction_kg": "0.3",
+        "density_kg_m3": "1600",
+        "dispersion": {
+          "cv_pct": "87.5",
+          "limit_pct": "2",
+          "decision": "exceeded"
+        },
+        "omissions": [
+          {
+            "source": "cone_plate[1]",
+            "correction_kg": "0.305",
+            "sand_density_kg_m3": "1600"
+          },
+          {
+            "source": "cone_plate[2]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "1600"
+          },
+          {
+            "source": "cone_plate[3]",
+            "correction_kg": "0.295",
+            "sand_density_kg_m3": "1600"
+          },
+          {
+            "source": "vessel[1]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "2300"
+          },
+          {
+            "source": "vessel[2]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "1600"
+          },
+          {
+            "source": "vessel[3]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "900"
+          },
+          {
+            "source": "cone_only[1]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "1595"
+          },
+          {
+            "source": "cone_only[2]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "1600"
+          },
+          {
+            "source": "cone_only[3]",
+            "correction_kg": "0.3",
+            "sand_density_kg_m3": "1605"
+          }
+        ],
+        "singleton_groups": []
+      }
+    ],
+    "holes": [
+      {
+        "id": "K12-A",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "sand_cv_exceeded"
+        ],
+        "quantities": {
+          "sand_released_kg": "1.9",
+          "cone_plate_kg": "0.3",
+          "sand_density_kg_m3": "1600",
+          "hole_sand_kg": "1.6",
+          "observed_hole_sand_kg": "1.6",
+          "closure_residual_kg": "0",
+          "closure_tolerance_kg": "0.005",
+          "volume_m3": "0.001",
+          "soil_wet_kg": "1.98",
+          "wet_kg_m3": "1980",
+          "water_kg": "0.01",
+          "sample_dry_kg": "0.1",
+          "moisture_dry_pct": "10",
+          "dry_kg_m3": "1800",
+          "reference_kg_m3": "1900",
+          "compaction_pct": "94.73684210526315789473684211"
+        },
+        "calibration_id": "SC-06/R3",
+        "calibration_sha256": "450e7eaf65e4d711e887ff62422804e2bbd2b5241cf1b3a9a57347ae3d769046",
+        "reference_id": "Proctor-17",
+        "dot41": {
+          "volume_ft3": "0.0353",
+          "moisture_pct": "10.0",
+          "wet_pcf": "123.7",
+          "dry_pcf": "112.5",
+          "compaction_pct": "95"
+        },
+        "status": "review",
+        "dispersion": {
+          "cv_pct": "87.5",
+          "limit_pct": "2",
+          "decision": "exceeded"
+        },
+        "influence": {
+          "state": "complete",
+          "baseline_dry_kg_m3": "1800",
+          "singleton_groups": [],
+          "trials": [
+            {
+              "source": "cone_plate[1]",
+              "dry_kg_m3": "1805.64263322884012539184953",
+              "delta_kg_m3": "5.64263322884012539184953",
+              "closure_residual_kg": "-0.005",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_plate[2]",
+              "dry_kg_m3": "1800",
+              "delta_kg_m3": "0",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_plate[3]",
+              "dry_kg_m3": "1794.392523364485981308411215",
+              "delta_kg_m3": "-5.607476635514018691588785",
+              "closure_residual_kg": "0.005",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "vessel[1]",
+              "dry_kg_m3": "2587.5",
+              "delta_kg_m3": "787.5",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "vessel[2]",
+              "dry_kg_m3": "1800",
+              "delta_kg_m3": "0",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "vessel[3]",
+              "dry_kg_m3": "1012.5",
+              "delta_kg_m3": "-787.5",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_only[1]",
+              "dry_kg_m3": "1794.375",
+              "delta_kg_m3": "-5.625",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_only[2]",
+              "dry_kg_m3": "1800",
+              "delta_kg_m3": "0",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_only[3]",
+              "dry_kg_m3": "1805.625",
+              "delta_kg_m3": "5.625",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            }
+          ],
+          "max_abs_delta_kg_m3": "787.5",
+          "max_sources": [
+            "vessel[1]",
+            "vessel[3]"
+          ]
+        }
+      },
+      {
+        "id": "K12-deep",
+        "errors": [],
+        "details": [],
+        "notes": [
+          "sand_cv_exceeded"
+        ],
+        "quantities": {
+          "sand_released_kg": "3.5",
+          "cone_plate_kg": "0.3",
+          "sand_density_kg_m3": "1600",
+          "hole_sand_kg": "3.2",
+          "observed_hole_sand_kg": "3.2",
+          "closure_residual_kg": "0",
+          "closure_tolerance_kg": "0.005",
+          "volume_m3": "0.002",
+          "soil_wet_kg": "3.52",
+          "wet_kg_m3": "1760",
+          "water_kg": "0.01",
+          "sample_dry_kg": "0.1",
+          "moisture_dry_pct": "10",
+          "dry_kg_m3": "1600",
+          "reference_kg_m3": "1900",
+          "compaction_pct": "84.21052631578947368421052632"
+        },
+        "calibration_id": "SC-06/R3",
+        "calibration_sha256": "450e7eaf65e4d711e887ff62422804e2bbd2b5241cf1b3a9a57347ae3d769046",
+        "reference_id": "Proctor-17",
+        "dot41": {
+          "volume_ft3": "0.0706",
+          "moisture_pct": "10.0",
+          "wet_pcf": "109.9",
+          "dry_pcf": "99.9",
+          "compaction_pct": "84"
+        },
+        "status": "review",
+        "dispersion": {
+          "cv_pct": "87.5",
+          "limit_pct": "2",
+          "decision": "exceeded"
+        },
+        "influence": {
+          "state": "complete",
+          "baseline_dry_kg_m3": "1600",
+          "singleton_groups": [],
+          "trials": [
+            {
+              "source": "cone_plate[1]",
+              "dry_kg_m3": "1602.503912363067292644757434",
+              "delta_kg_m3": "2.503912363067292644757434",
+              "closure_residual_kg": "-0.005",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_plate[2]",
+              "dry_kg_m3": "1600",
+              "delta_kg_m3": "0",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_plate[3]",
+              "dry_kg_m3": "1597.503900156006240249609984",
+              "delta_kg_m3": "-2.496099843993759750390016",
+              "closure_residual_kg": "0.005",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "vessel[1]",
+              "dry_kg_m3": "2300",
+              "delta_kg_m3": "700",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "vessel[2]",
+              "dry_kg_m3": "1600",
+              "delta_kg_m3": "0",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "vessel[3]",
+              "dry_kg_m3": "900",
+              "delta_kg_m3": "-700",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_only[1]",
+              "dry_kg_m3": "1595",
+              "delta_kg_m3": "-5",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_only[2]",
+              "dry_kg_m3": "1600",
+              "delta_kg_m3": "0",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            },
+            {
+              "source": "cone_only[3]",
+              "dry_kg_m3": "1605",
+              "delta_kg_m3": "5",
+              "closure_residual_kg": "0",
+              "closure_within_tolerance": true
+            }
+          ],
+          "max_abs_delta_kg_m3": "700",
+          "max_sources": [
+            "vessel[1]",
+            "vessel[3]"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "left": "red",
+    "right": "red",
+    "type_only": true,
+    "disjoint": false,
+    "covered": false,
+    "certified": false
+  },
+  {
+    "left": "red",
+    "right": "blue",
+    "type_only": true,
+    "disjoint": true,
+    "covered": true,
+    "certified": true
+  },
+  {
+    "left": "blue",
+    "right": "red",
+    "type_only": true,
+    "disjoint": true,
+    "covered": true,
+    "certified": true
+  },
+  {
+    "left": "blue",
+    "right": "blue",
+    "type_only": true,
+    "disjoint": false,
+    "covered": false,
+    "certified": false
+  }
+]

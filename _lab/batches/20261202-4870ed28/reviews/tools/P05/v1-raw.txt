@@ -1,0 +1,176 @@
+$ git --version
+git version 2.56.1
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/make_repo.py /tmp/tmpdsranx3y/fixture
+c2812f118b49d7c1374ec781b6f41e5b62273f95
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/run.py --repo /tmp/tmpdsranx3y/fixture --rev r1..r2 --before /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap --after /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap --json
+{
+  "schema": 1,
+  "revision": "r1..r2",
+  "maps_sha256": {
+    "before": "54e306d57271785a1cd844ea45ad4f7d773a5a5fc74ace8321dd83c30bf501d3",
+    "after": "5632b8cac2ad7f4f6a8c9ab2b611473b1e3d52024ce8ece38d9fafe7e057eb9b"
+  },
+  "commits": 4,
+  "raw_authors": 4,
+  "before_authors": 3,
+  "after_authors": 4,
+  "moved_commits": 3,
+  "splits": {
+    "Field Team <team@example.org>": [
+      "Mira <mira@example.org>",
+      "Sol <sol@example.org>"
+    ]
+  },
+  "merges": {},
+  "counts": [
+    {
+      "identity": "Casey <casey@example.org>",
+      "before": 1,
+      "after": 1,
+      "net": 0
+    },
+    {
+      "identity": "Field Team <team@example.org>",
+      "before": 2,
+      "after": 0,
+      "net": -2
+    },
+    {
+      "identity": "Mira <mira@example.org>",
+      "before": 0,
+      "after": 1,
+      "net": 1
+    },
+    {
+      "identity": "Rin (work) <rin@office.invalid>",
+      "before": 1,
+      "after": 0,
+      "net": -1
+    },
+    {
+      "identity": "Rin <rin@example.org>",
+      "before": 0,
+      "after": 1,
+      "net": 1
+    },
+    {
+      "identity": "Sol <sol@example.org>",
+      "before": 0,
+      "after": 1,
+      "net": 1
+    }
+  ],
+  "flows": [
+    {
+      "before": "Casey <casey@example.org>",
+      "after": "Casey <casey@example.org>",
+      "commits": 1,
+      "witness": "8398cc6e6dad35cadfad60fe1683364f55e68773"
+    },
+    {
+      "before": "Field Team <team@example.org>",
+      "after": "Mira <mira@example.org>",
+      "commits": 1,
+      "witness": "c2812f118b49d7c1374ec781b6f41e5b62273f95"
+    },
+    {
+      "before": "Field Team <team@example.org>",
+      "after": "Sol <sol@example.org>",
+      "commits": 1,
+      "witness": "531bea4756e48994169664b037c6de32ca36fd09"
+    },
+    {
+      "before": "Rin (work) <rin@office.invalid>",
+      "after": "Rin <rin@example.org>",
+      "commits": 1,
+      "witness": "fa178301719a1ba5545eea20703a551694b3439d"
+    }
+  ]
+}
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap shortlog -sne r1..r2
+     2	Field Team <team@example.org>
+     1	Casey <casey@example.org>
+     1	Rin (work) <rin@office.invalid>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap show -s --format=%aN <%aE> 8398cc6e6dad35cadfad60fe1683364f55e68773
+Casey <casey@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap show -s --format=%aN <%aE> c2812f118b49d7c1374ec781b6f41e5b62273f95
+Field Team <team@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap show -s --format=%aN <%aE> 531bea4756e48994169664b037c6de32ca36fd09
+Field Team <team@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap show -s --format=%aN <%aE> fa178301719a1ba5545eea20703a551694b3439d
+Rin (work) <rin@office.invalid>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap shortlog -sne r1..r2
+     1	Casey <casey@example.org>
+     1	Mira <mira@example.org>
+     1	Rin <rin@example.org>
+     1	Sol <sol@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap show -s --format=%aN <%aE> 8398cc6e6dad35cadfad60fe1683364f55e68773
+Casey <casey@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap show -s --format=%aN <%aE> c2812f118b49d7c1374ec781b6f41e5b62273f95
+Mira <mira@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap show -s --format=%aN <%aE> 531bea4756e48994169664b037c6de32ca36fd09
+Sol <sol@example.org>
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture -c mailmap.file=/tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap show -s --format=%aN <%aE> fa178301719a1ba5545eea20703a551694b3439d
+Rin <rin@example.org>
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/run.py --repo /tmp/tmpdsranx3y/fixture --rev r1..r1 --before /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap --after /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap --json
+{
+  "schema": 1,
+  "revision": "r1..r1",
+  "maps_sha256": {
+    "before": "54e306d57271785a1cd844ea45ad4f7d773a5a5fc74ace8321dd83c30bf501d3",
+    "after": "5632b8cac2ad7f4f6a8c9ab2b611473b1e3d52024ce8ece38d9fafe7e057eb9b"
+  },
+  "commits": 0,
+  "raw_authors": 0,
+  "before_authors": 0,
+  "after_authors": 0,
+  "moved_commits": 0,
+  "splits": {},
+  "merges": {},
+  "counts": [],
+  "flows": []
+}
+exit 0
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/run.py --repo /tmp/tmpdsranx3y/fixture --rev no-such-tag --before /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap --after /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap --json
+byline-roll: fatal: bad revision 'no-such-tag'
+exit 2
+$ git -C /tmp/tmpdsranx3y/fixture cat-file -t r2^{tree}
+tree
+exit 0
+$ git -C /tmp/tmpdsranx3y/fixture rev-parse --verify r2^{tree}^{commit}
+error: r2^{tree}^{commit}: expected commit type, but the object dereferences to tree type
+fatal: Needed a single revision
+exit 128
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/run.py --repo /tmp/tmpdsranx3y/fixture --rev r2^{tree} --before /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/before.mailmap --after /tmp/tool-review-4870/snap/byline-roll--4870ed28--p05/examples/after.mailmap --json
+{
+  "schema": 1,
+  "revision": "r2^{tree}",
+  "maps_sha256": {
+    "before": "54e306d57271785a1cd844ea45ad4f7d773a5a5fc74ace8321dd83c30bf501d3",
+    "after": "5632b8cac2ad7f4f6a8c9ab2b611473b1e3d52024ce8ece38d9fafe7e057eb9b"
+  },
+  "commits": 0,
+  "raw_authors": 0,
+  "before_authors": 0,
+  "after_authors": 0,
+  "moved_commits": 0,
+  "splits": {},
+  "merges": {},
+  "counts": [],
+  "flows": []
+}
+exit 0
+noncommit return code 0

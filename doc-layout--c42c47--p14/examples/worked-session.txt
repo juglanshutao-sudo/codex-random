@@ -1,0 +1,62 @@
+$ python3 doclayout.py examples/closing-suffix.json -w 6,7
+WIDTH 6
+  1 |(aa
+  2 |bb)
+  args  break  L1:C2  free=5  overflow / suffix / close @ column 7 (offset 0)
+
+WIDTH 7
+  1 |(aa bb)
+  args  flat  L1:C2  free=6  end @ column 8
+
+WIDTH   GROUP   FROM -> TO   FIRST-LINE EVIDENCE
+    6   args   . -> break   overflow / suffix / close @ column 7 (offset 0)
+    7   args   break -> flat   end @ column 8
+
+$ python3 doclayout.py examples/report-call.json -w 48,49,53,54
+WIDTH 48
+  1 |print(
+  2 |  json.dumps(
+  3 |    report,
+  4 |    indent=2,
+  5 |    ensure_ascii=True
+  6 |  )
+  7 |)
+  print-call  break  L1:C6  free=43  overflow / group / arg3 @ column 49 (offset 13)
+  json-args  break  L2:C13  free=36  overflow / group / json-args/close @ column 49 (offset 0)
+
+WIDTH 49
+  1 |print(
+  2 |  json.dumps(report, indent=2, ensure_ascii=True)
+  3 |)
+  print-call  break  L1:C6  free=44  overflow / group / arg3 @ column 50 (offset 14)
+  json-args  flat  L2:C13  free=37  newline / suffix / print-call/before-close @ column 50
+
+WIDTH 53
+  1 |print(
+  2 |  json.dumps(report, indent=2, ensure_ascii=True)
+  3 |)
+  print-call  break  L1:C6  free=48  overflow / group / print-call/close @ column 54 (offset 0)
+  json-args  flat  L2:C13  free=41  newline / suffix / print-call/before-close @ column 50
+
+WIDTH 54
+  1 |print(json.dumps(report, indent=2, ensure_ascii=True))
+  print-call  flat  L1:C6  free=49  end @ column 55
+  json-args  flat*  L1:C17  free=38  inherited from flat parent
+
+WIDTH   GROUP   FROM -> TO   FIRST-LINE EVIDENCE
+   48   print-call   . -> break   overflow / group / arg3 @ column 49 (offset 13)
+   48   json-args   . -> break   overflow / group / json-args/close @ column 49 (offset 0)
+   49   json-args   break -> flat   newline / suffix / print-call/before-close @ column 50
+   54   print-call   break -> flat   end @ column 55
+   54   json-args   flat -> flat*   inherited from flat parent
+
+$ python3 doclayout.py examples/nested-list.json -w 1..60 -f table
+WIDTH   GROUP   FROM -> TO   FIRST-LINE EVIDENCE
+    1   rows   . -> break   overflow / group / first/open @ column 2 (offset 0)
+    1   first   . -> break   already_overfull / prefix @ column 3
+    1   second   . -> break   already_overfull / prefix @ column 3
+   12   first   break -> flat   newline / suffix / rows/gap1 @ column 13
+   13   second   break -> flat   newline / suffix / rows/before-close @ column 14
+   24   rows   break -> flat   end @ column 25
+   24   first   flat -> flat*   inherited from flat parent
+   24   second   flat -> flat*   inherited from flat parent

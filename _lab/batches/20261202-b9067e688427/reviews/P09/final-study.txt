@@ -1,0 +1,122 @@
+keyboard open - region "四球球位":
+  - list:
+    - listitem: B 蓝球 B5 主球
+    - listitem: R 红球 C5 活球 · 可碰
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+keyboard contact - region "四球球位":
+  - list:
+    - listitem: B 蓝球 C5 主球 · 贴球中
+    - listitem: R 红球 C5 活球 · 待贴
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+keyboard split - region "四球球位":
+  - list:
+    - listitem: B 蓝球 D5 主球
+    - listitem: R 红球 F5 死球 · 已借
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+keyboard gate - region "四球球位":
+  - list:
+    - listitem: B 蓝球 E5 主球
+    - listitem: R 红球 F5 活球 · 可碰
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+keyboard study - dialog "复盘接应球":
+  - heading "复盘接应球" [level=2]
+  - button "关闭接应球复盘": ×
+  - paragraph: 保留蓝球落点，重打已经过门的一杆。比较同一门后的接应距离。
+  - text: 门前的贴球杆
+  - combobox "门前的贴球杆":
+    - option "第 1 门 · 第 2 杆 · 蓝球 D5" [selected]
+  - article:
+    - heading "实战 · 红球 F5" [level=3]
+    - paragraph: 过门后可借红球 F5。
+    - text: 从蓝球 E5 量距
+    - list:
+      - listitem: R 红球 F5 1 步 可借
+      - listitem: Y 黄球 H2 6 步 活
+      - listitem: K 黑球 I6 5 步 活
+  - text: 试另一处落点
+  - combobox "试另一处落点":
+    - option "选择红球落点"
+    - option "C4"
+    - option "C6"
+    - option "B5" [selected]
+    - option "C2"
+  - article:
+    - heading "试算 · 红球 B5" [level=3]
+    - paragraph: 过门后断连，两步内没有可借活球。
+    - text: 从蓝球 E5 量距
+    - list:
+      - listitem: R 红球 B5 3 步 活
+      - listitem: Y 黄球 H2 6 步 活
+      - listitem: K 黑球 I6 5 步 活
+keyboard tested trial as real shot - region "四球球位":
+  - list:
+    - listitem: B 蓝球 E5 主球
+    - listitem: R 红球 B5 活球
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+keyboard confirmed loss 回合停在 E5，已过 1 门。E5 两步内没有可借活球，未到入口 F4。
+touch open - region "四球球位":
+  - list:
+    - listitem: B 蓝球 B5 主球
+    - listitem: R 红球 C5 活球 · 可碰
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+touch contact - region "四球球位":
+  - list:
+    - listitem: B 蓝球 C5 主球 · 贴球中
+    - listitem: R 红球 C5 活球 · 待贴
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+touch split - region "四球球位":
+  - list:
+    - listitem: B 蓝球 D5 主球
+    - listitem: R 红球 F5 死球 · 已借
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+touch gate - region "四球球位":
+  - list:
+    - listitem: B 蓝球 E5 主球
+    - listitem: R 红球 F5 活球 · 可碰
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+touch study - dialog "复盘接应球":
+  - heading "复盘接应球" [level=2]
+  - button "关闭接应球复盘": ×
+  - paragraph: 保留蓝球落点，重打已经过门的一杆。比较同一门后的接应距离。
+  - text: 门前的贴球杆
+  - combobox "门前的贴球杆":
+    - option "第 1 门 · 第 2 杆 · 蓝球 D5" [selected]
+  - article:
+    - heading "实战 · 红球 F5" [level=3]
+    - paragraph: 过门后可借红球 F5。
+    - text: 从蓝球 E5 量距
+    - list:
+      - listitem: R 红球 F5 1 步 可借
+      - listitem: Y 黄球 H2 6 步 活
+      - listitem: K 黑球 I6 5 步 活
+  - text: 试另一处落点
+  - combobox "试另一处落点":
+    - option "选择红球落点"
+    - option "C4"
+    - option "C6"
+    - option "B5" [selected]
+    - option "C2"
+  - article:
+    - heading "试算 · 红球 B5" [level=3]
+    - paragraph: 过门后断连，两步内没有可借活球。
+    - text: 从蓝球 E5 量距
+    - list:
+      - listitem: R 红球 B5 3 步 活
+      - listitem: Y 黄球 H2 6 步 活
+      - listitem: K 黑球 I6 5 步 活
+touch tested trial as real shot - region "四球球位":
+  - list:
+    - listitem: B 蓝球 E5 主球
+    - listitem: R 红球 B5 活球
+    - listitem: Y 黄球 H2 活球
+    - listitem: K 黑球 I6 活球
+touch confirmed loss 回合停在 E5，已过 1 门。E5 两步内没有可借活球，未到入口 F4。

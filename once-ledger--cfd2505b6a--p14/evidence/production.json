@@ -1,0 +1,109 @@
+{
+  "format": "once-ledger/1",
+  "statement": "f304bc232a7fa117bd9c261e3c0e8f31c1899595d609dd7b2bf1da11d63b69f1",
+  "kind": "proof",
+  "term": "(bind (app cut bar) v_103 (split v_103 v_104 v_105 (pair (app rivet v_104) v_105)))",
+  "tree": {
+    "rule": "cut",
+    "type": "(Hook * Clip)",
+    "linear": [
+      "bar"
+    ],
+    "children": [
+      {
+        "rule": "-o-E",
+        "type": "(Pin * Clip)",
+        "linear": [
+          "bar"
+        ],
+        "children": [
+          {
+            "rule": "keep",
+            "type": "(Bar -o (Pin * Clip))",
+            "linear": [],
+            "children": [],
+            "name": "cut"
+          },
+          {
+            "rule": "id",
+            "type": "Bar",
+            "linear": [
+              "bar"
+            ],
+            "children": [],
+            "name": "bar"
+          }
+        ]
+      },
+      {
+        "rule": "*-E",
+        "type": "(Hook * Clip)",
+        "linear": [
+          "v_103@root"
+        ],
+        "children": [
+          {
+            "rule": "id",
+            "type": "(Pin * Clip)",
+            "linear": [
+              "v_103@root"
+            ],
+            "children": [],
+            "name": "v_103"
+          },
+          {
+            "rule": "*-I",
+            "type": "(Hook * Clip)",
+            "linear": [
+              "v_104@root.1",
+              "v_105@root.1"
+            ],
+            "children": [
+              {
+                "rule": "-o-E",
+                "type": "Hook",
+                "linear": [
+                  "v_104@root.1"
+                ],
+                "children": [
+                  {
+                    "rule": "keep",
+                    "type": "(Pin -o Hook)",
+                    "linear": [],
+                    "children": [],
+                    "name": "rivet"
+                  },
+                  {
+                    "rule": "id",
+                    "type": "Pin",
+                    "linear": [
+                      "v_104@root.1"
+                    ],
+                    "children": [],
+                    "name": "v_104"
+                  }
+                ]
+              },
+              {
+                "rule": "id",
+                "type": "Clip",
+                "linear": [
+                  "v_105@root.1"
+                ],
+                "children": [],
+                "name": "v_105"
+              }
+            ]
+          }
+        ],
+        "bind": [
+          "v_104@root.1",
+          "v_105@root.1"
+        ]
+      }
+    ],
+    "bind": [
+      "v_103@root"
+    ]
+  }
+}

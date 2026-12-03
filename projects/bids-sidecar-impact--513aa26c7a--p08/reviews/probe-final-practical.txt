@@ -1,0 +1,9 @@
+preview sub-02/sub-02_task-rest_bold.json exit 0
+PyBIDS 0.22.0 sub-01/func/sub-01_task-rest_bold.nii.gz value_changed [{'EchoTime': 0.03, 'FlipAngle': 45, 'RepetitionTime': 3.0}, {'EchoTime': 0.03, 'RepetitionTime': 1.5}]
+PyBIDS 0.22.0 sub-02/func/sub-02_task-movie_bold.nii.gz out_of_scope [{'EchoTime': 0.03, 'RepetitionTime': 1.5}, {'EchoTime': 0.03, 'RepetitionTime': 1.5}]
+PyBIDS 0.22.0 sub-02/func/sub-02_task-rest_bold.nii.gz value_changed [{'EchoTime': 0.03, 'RepetitionTime': 1.5}, {'EchoTime': 0.03, 'FlipAngle': 55, 'RepetitionTime': 2.2}]
+PyBIDS 0.22.0 sub-03/func/sub-03_task-rest_bold.nii.gz out_of_scope [{'EchoTime': 0.03, 'RepetitionTime': 1.5}, {'EchoTime': 0.03, 'RepetitionTime': 1.5}]
+preview bold.json exit 2
+input/output error: destination already exists: bold.json
+preview task-rest_bold.json exit 1
+introduced conflicts 3 original source retained True

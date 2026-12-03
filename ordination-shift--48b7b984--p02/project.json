@@ -1,0 +1,21 @@
+{
+  "title": "非欧距离的二维失真",
+  "category": "F",
+  "core_mechanism": "以双中心谱比较保留正轴与 Lingoes 修正，分别测量几何修正、定维截断对距离和并列最近邻集合的影响",
+  "project_id": "20261202-48b7b984-P02",
+  "batch_id": "20261202-48b7b984",
+  "version": "V3",
+  "status": "研发通过独立复验",
+  "run": "python ordination.py data/witness.csv -k 2",
+  "demo": "demo/witness.json",
+  "review": "reviews/DELIVERY.md",
+  "keywords": [
+    "PCoA",
+    "Lingoes",
+    "非欧距离",
+    "谱截断",
+    "最近邻",
+    "可复现实验"
+  ],
+  "verified_commit": "ccacc671f5731359336af8be32df3bf8213440b1"
+}

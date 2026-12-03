@@ -1,0 +1,41 @@
+{
+  "name": "poule-proof",
+  "title": "击剑小组赛签表复核 · Poule Proof",
+  "category": "C",
+  "core_mechanism": "读取裁判的循环小组赛对阵与逐场双方得分，用显式胜者字段处理优先权同分判胜。验证同组每对仅一场并生成双方镜像记分格，跨组按胜率、得失分差和总得分排名；完全相等保留待抽签状态。",
+  "owner": "/root/p11",
+  "project_id": "20261203-28a1b902efaa-P11",
+  "slot": "P11",
+  "batch_id": "20261203-28a1b902efaa",
+  "project_path": "poule-proof--28a1--p11",
+  "keywords": [
+    "击剑",
+    "小组赛",
+    "纸表复核",
+    "pool scoresheet",
+    "优先权",
+    "种子排名"
+  ],
+  "version": "3.0",
+  "status": "已通过独立终审",
+  "run": "python3 poule.py demo",
+  "demo": "evidence/v3/world-cup/report.txt",
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "poule-proof--28a1--p11",
+  "validated_commit": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root",
+        "verdict": "passed",
+        "commit": "6a6e89f235d0c7ad3c47b12b8291a6d91cd6c853"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "USA Fencing 2025-03-03 的全国赛指南描述家长实际在每轮结束时逐格与裁判记分表比对，说明小组人数不同时相同胜场对应不同胜率。",
+    "sources": "BRIEF.json"
+  }
+}

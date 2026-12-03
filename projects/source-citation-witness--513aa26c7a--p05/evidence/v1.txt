@@ -1,0 +1,12 @@
+published | match found match valid
+append | mismatch found mismatch valid
+chmod | mismatch found match valid
+move | mismatch missing unavailable unavailable
+line 12 | match found match out_of_bounds
+opaque bytes | mismatch found mismatch non_utf8
+NUL | mismatch found mismatch binary_nul
+via link | mismatch symlink_component unavailable unavailable
+syntax / unsupported profiles OK
+Git mixed-mode fixture | match found match valid
+link leaf | match found match valid
+Git mixed-mode oracle dir e8996a0fc7e20c20006681674c60a7be86ec26d7

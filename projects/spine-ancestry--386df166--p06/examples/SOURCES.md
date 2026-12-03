@@ -1,0 +1,5 @@
+# Example sources
+
+- The three note records and opening barline in `mozart.krn` come from Mozart, K.280, movement I, measure 1, in the Verovio Reference Book. The opening and closing records were edited for this standalone excerpt. Digital edition © 2004–2018 Craig Stuart Sapp, based on the 1878 Alte Mozart-Ausgabe, volume 20. The score excerpt and its data exports are distributed under CC BY-NC-SA 4.0. [Verovio example](https://book.verovio.org/toolkit-reference/input-formats.html#humdrum) · [Digital edition](https://github.com/craigsapp/mozart-piano-sonatas) · [Edition copyright](https://github.com/craigsapp/mozart-piano-sonatas/blob/main/LICENSE.txt) · [License](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- `guide.hum` is the first complex path redefinition in David Huron’s Humdrum Toolkit User’s Guide, chapter 5, with same-type declarations and a final terminator row added. [Humdrum syntax](https://www.humdrum.org/guide/ch05/)
+- `concurrent.krn` is an original hand-built exercise. Its notes and lyrics serve as coordinate markers for simultaneous operators.

@@ -1,0 +1,18 @@
+一把锁与一个无关的中优先级作业
+PI off: complete at 9; finish={'M': 5, 'L': 8, 'H': 9}
+  H waits for A [1,8)
+  t=1 H-[A]->L  actual={'L': 1, 'M': 5, 'H': 9}
+PI on: complete at 9; finish={'L': 4, 'H': 5, 'M': 9}
+  H waits for A [1,4)
+  t=1 H-[A]->L  actual={'L': 9, 'M': 5, 'H': 9}
+base {'L': 1, 'M': 5, 'H': 9}
+tick    off      on
+   0    L        L
+   1    M        L
+   2    M        L
+   3    M        L
+   4    M        H
+   5    L        M
+   6    L        M
+   7    L        M
+   8    H        M

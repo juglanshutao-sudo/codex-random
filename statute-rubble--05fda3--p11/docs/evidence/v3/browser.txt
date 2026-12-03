@@ -1,0 +1,11 @@
+chromium 156.0.8078.79
+viewport 1280 900 actual [1280, 900, 1280]
+pass 1280 1 8 undo/replay/certificate
+pass 1280 2 16 undo/replay/certificate
+pass 1280 3 22 undo/replay/certificate
+trial UU S0 dead 68; URR S1 open E1, cover F3, remaining 18; live snapshot unchanged; replay step 4 selects S1; close restores S0
+viewport 390 844 actual [390, 844, 390]
+pass 390 1 8 undo/replay/certificate
+pass 390 2 16 undo/replay/certificate
+pass 390 3 22 undo/replay/certificate
+trial UU S0 dead 68; URR S1 open E1, cover F3, remaining 18; live snapshot unchanged; replay step 4 selects S1; close restores S0

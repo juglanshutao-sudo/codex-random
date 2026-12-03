@@ -1,0 +1,35 @@
+{
+  "alphabet": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "exhaustive": {
+    "pairs": 1521,
+    "enumerated_couplings": 12375,
+    "threshold_checks": 4470,
+    "greedy_suboptimal": 42,
+    "symmetry_checks": 1521,
+    "repeat_insertions": 7956,
+    "unpruned_threshold_checks": 4470
+  },
+  "seed": 33603,
+  "random": {
+    "pairs": 400,
+    "enumerated_couplings": 9798,
+    "threshold_checks": 1200,
+    "greedy_suboptimal": 51,
+    "symmetry_checks": 400,
+    "repeat_insertions": 2305,
+    "unpruned_threshold_checks": 1200
+  }
+}

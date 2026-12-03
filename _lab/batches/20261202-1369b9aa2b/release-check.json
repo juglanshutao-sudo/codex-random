@@ -1,0 +1,190 @@
+{
+  "archived_commit": "256564027bd391f16f289ebbbd5d1090dd32fb62",
+  "scope": "Isolated git archive of the 16 project directories. CLI entry points and web loads from project subpaths. Core interactions and independent experiments are recorded separately under reviews.",
+  "results": {
+    "P01": {
+      "command": [
+        "python3",
+        "-B",
+        "run.py",
+        "examples/bench.json"
+      ],
+      "return_code": 0,
+      "stdout_length": 1267,
+      "stdout_sha256": "817c373c650af8baffd3d5807809a3909abe793a0005f20eae5b704e4f0e4f0c",
+      "stdout_excerpt": "A 钟的配对平方损失差（帽 − 基线），负值表示帽估计误差较小。\n情景            n    样本差       95% 模拟区间         解析差     帽负值率\nindependent     24    -10.1877 [    -11.632,    -8.74346]    -9.34708       2.5%\nindependent     96    -8.79501 [   -9.37335,    -8.21667]    -8.59299       0.0%\nindependent    384    -8.32005 [   -8.55474,    -8.08536]    -8.41185       0.0%\nshared_AC       24     61.8258 [    55.7125,     67.9391]     59.1625      14.4%\nshared_AC       96     67.0505 [    63.7091,      70.392]      69.383       1.2%\nshared_AC      384     71.8571 [    70.5514,     73.1627]     71.8381       0.0%\nnegative_A      24    "
+    },
+    "P02": {
+      "command": [
+        "python3",
+        "-B",
+        "rank_measure.py",
+        "examples/abalone_weight.json"
+      ],
+      "return_code": 0,
+      "stdout_length": 2313,
+      "stdout_sha256": "9c8b2b38ae789b8a7ba24daa4d8d5c1aabe2efeeb03dfae8c0637175113db382",
+      "stdout_excerpt": "{\n  \"config\": {\n    \"population\": {\n      \"kind\": \"paired_csv\",\n      \"csv\": \"abalone_pairs.csv\",\n      \"target\": \"viscera_weight\",\n      \"proxy\": \"whole_weight\"\n    },\n    \"k\": 5,\n    \"shuffle_probability\": 0,\n    \"budget\": \"156.25\",\n    \"assay_cost\": 5,\n    \"screen_cost\": \"0.25\",\n    \"repeats\": 12000,\n    \"seed\": 136910\n  },\n  \"origin_fraction\": \"1/2000\",\n  \"centered_truth_mean\": 0.18009360785252573,\n  \"truth_mean\": 0.18059360785252573,\n  \"truth_variance\": 0.012012407325671454,\n  \"counts\": {\n    \"cycles\": 5,\n    \"rss_measured\": 25,\n    \"rss_screened\": 125,\n    \"rss_spend\": 156.25,\n    \"srs_e"
+    },
+    "P03": {
+      "command": [
+        "python3",
+        "-B",
+        "tandem.py",
+        "examples/print-shop.json"
+      ],
+      "return_code": 0,
+      "stdout_length": 7605,
+      "stdout_sha256": "41ef47e66f232562dc030e1616d1d9690aa09f8324eab6869d65ec27324f9a5c",
+      "stdout_excerpt": "{\n  \"scale\": 1,\n  \"budget\": 24,\n  \"move_seed\": 47,\n  \"exact\": {\n    \"makespan\": 44,\n    \"witness\": [\n      \"柚皮-110\",\n      \"柚皮-075\",\n      \"海盐-180\",\n      \"海盐-060\",\n      \"岩茶-050\",\n      \"岩茶-120\"\n    ],\n    \"ties\": 2,\n    \"calls\": 720\n  },\n  \"runs\": {\n    \"johnson\": {\n      \"start\": [\n        \"岩茶-050\",\n        \"海盐-180\",\n        \"柚皮-110\",\n        \"岩茶-120\",\n        \"柚皮-075\",\n        \"海盐-060\"\n      ],\n      \"start_makespan\": 52,\n      \"end\": [\n        \"柚皮-110\",\n        \"岩茶-120\",\n        \"岩茶-050\",\n        \"柚皮-075\",\n        \"海盐-180\",\n        \"海盐-060\"\n      ],\n      \"end_makespan\": 47,\n      \"calls\""
+    },
+    "P04": {
+      "command": [
+        "python3",
+        "-B",
+        "orbit.py",
+        "examples/trace.json"
+      ],
+      "return_code": 0,
+      "stdout_length": 7604,
+      "stdout_sha256": "e7170372d456f24f0e8511d7bdf8e4924d7a7edbdeac7b17483510a776bc0dca",
+      "stdout_excerpt": "{\n  \"policy\": \"shared\",\n  \"count\": 6,\n  \"agreements\": 6,\n  \"first_query\": {\n    \"raw\": 30,\n    \"walk\": 24,\n    \"order\": 31\n  },\n  \"total\": {\n    \"raw\": 117,\n    \"walk\": 83,\n    \"order\": 107\n  },\n  \"total_by_event\": {\n    \"raw\": {\n      \"gcd_mod\": 14,\n      \"divide\": 12,\n      \"initial_mod\": 6,\n      \"table_read\": 31,\n      \"table_write\": 27,\n      \"modmul\": 27\n    },\n    \"walk\": {\n      \"gcd_mod\": 43,\n      \"divide\": 18,\n      \"cache_read\": 4,\n      \"modmul\": 15,\n      \"cache_write\": 3\n    },\n    \"order\": {\n      \"gcd_mod\": 43,\n      \"divide\": 31,\n      \"cache_read\": 4,\n      \"trial_mod\": 9,\n "
+    },
+    "P05": {
+      "command": [
+        "python3",
+        "-B",
+        "gears.py",
+        "plan",
+        "examples/shaft-window.json",
+        "--mode",
+        "compound"
+      ],
+      "return_code": 0,
+      "stdout_length": 826,
+      "stdout_sha256": "32c4164fa773aaaff07127d529d6ea6c5fe1cf5801d08a05dec89f1327149d26",
+      "stdout_excerpt": "13 TPI · 假设挂架的轴位与中心距\n丝杠 127/80 mm/r  ·  目标 127/65 mm/r  ·  检验长度 254/5 mm\n轴位 A 可用齿数  60\nAB 中心距窗口  45–45 mm  ·  模数 1 mm\nCD 中心距窗口  105/2–105/2 mm  ·  模数 1 mm\n序号  传动（主动→从动）          实际 mm/r        误差 ppm        累积偏差 mm\n*  1  60→30 × 40→65              1.9538462          0.000         0.000000\n      1.1  60→30 × 40→65  ← 选定装法\n   2  60→30 × 65→40              5.1593750    1640625.000        83.343750\n      2.1  60→30 × 65→40\n选定 1  ·  精确匹配  ·  比值 16/13  ·  13 TPI\n选定装法 AB 标准中心距 45 mm\n选定装法 CD 标准中心距 105/2 mm\n按单线螺纹、主轴前置比 1 计算。请依据机床规格核对齿轮模数、挂架行程及惰轮。\n"
+    },
+    "P06": {
+      "command": [
+        "python3",
+        "-B",
+        "ruler.py",
+        "examples/bench.csv"
+      ],
+      "return_code": 0,
+      "stdout_length": 1273,
+      "stdout_sha256": "019453b4bc69e5d171ecde63ee05ecef395954109354097434df1092e75f8dd7",
+      "stdout_excerpt": "reel_id,gauge,unit,pack_lo,pack_hi,core_lo,core_hi,pitch_lo_um,pitch_hi_um,fps,basis,scenario_fps,frames_per_ft,m_lo,m_hi,ft_lo,ft_hi,sec_lo,sec_hi,condition\r\nUK-7-DEMO,16mm,in,6.25,6.40,1.98,2.02,145,155,24,手册第47页7英寸标称满盘约400ft；片包与芯读数为演示假设；层厚围绕Movette的7242数据149.86µm设界,24,40,114.35,129.44,375.1,424.7,625,708,估算\r\nSHOW-15,35mm-4perf,in,15,15,2,2,134.62,134.62,24,Sprocket School容量示例的满至盘缘假设；15英寸分体盘2英寸芯及0.0053英寸层厚；该行用于复算公开容量,24,16,831.84,831.85,2729.1,2729.2,1819,1820,估算\r\nBOX-12,super8,mm,72,74,31,32,130,155,18|24,虚拟交接单12；尺读两次并扩界；有效层厚为操作员假定；盒面只写彩色,18,72,21.07,27.28,69.1,89.5,276,358,估算\r\nBOX-12,super"
+    },
+    "P07": {
+      "command": [
+        "python3",
+        "-B",
+        "crossing.py",
+        "examples/published.csv",
+        "--center-bound-arcmin",
+        "5"
+      ],
+      "return_code": 0,
+      "stdout_length": 1354,
+      "stdout_sha256": "d16afe12153731f6e3abba7dd9e9c8965fb902823d9d46cdbeecc37b1da6f8f3",
+      "stdout_excerpt": "目镜漂移标定簿\n输入 SHA-256  4d7dd3a3f6c2773e764bd98996bd8300753a11d1ebfaff8c9fe3c78648a1ec73\n\n900 mm 折射镜 / ES 62° 26 mm / 帖子提及 Meade 棱镜天顶镜\n采纳 1 / 1 次\n真视场直径  104.98′  (1.750°)\n仅一次计时，重复性待测。\n  es62  Altair  δ=9°  424 s  104.982′  [采纳] 公开自报单次测量；作者采用近似赤纬 9 度且未记录中心偏差\n    假设穿过中心：球面直径 104.981584′，小角公式减球面值 +0.001535″\n    允许偏心的直径范围约 104.98151–105.46878′\n中点偏心假设 ≤ 5′（绝对赤纬差）\n采纳各次可共用的直径范围约 104.98151–105.46878′\n\n900 mm 折射镜 / Meade HD-60 25 mm / 帖子提及 Meade 棱镜天顶镜\n采纳 1 / 1 次\n真视场直径  94.58′  (1.576°)\n仅一次计时，重复性待测。\n  hd60  Altair  δ=9°  382 s  94.582′  [采纳] 公开自报单次测量；作者采用近似赤纬 9 度且未记录中心偏差\n    假设穿过中心：球面直径 94.582469′，小角公式减球面值 "
+    },
+    "P08": {
+      "route": "bias-tube-studio--1369b9aa2b--p08/",
+      "http_status": 200,
+      "title": "Bias Tube Studio · 斜裁包边制图台",
+      "interactive_buttons": 7,
+      "page_errors": [],
+      "browser_version": "156.0.8078.79"
+    },
+    "P09": {
+      "route": "murmuration-desk--1369b9aa2b--p09/",
+      "http_status": 200,
+      "title": "暮鸟领航 · 飞行手记",
+      "interactive_buttons": 16,
+      "page_errors": [],
+      "browser_version": "156.0.8078.79"
+    },
+    "P10": {
+      "route": "the-last-drawer--1369b9aa2b--p10/",
+      "http_status": 200,
+      "title": "最后一只抽屉 · 青浦巷缝纫铺",
+      "interactive_buttons": 5,
+      "page_errors": [],
+      "browser_version": "156.0.8078.79"
+    },
+    "P11": {
+      "route": "the-absent-bass--1369b9aa2b--p11/",
+      "http_status": 200,
+      "title": "没有低音手的三重奏 · The Absent Bass",
+      "interactive_buttons": 20,
+      "page_errors": [],
+      "browser_version": "156.0.8078.79"
+    },
+    "P12": {
+      "route": "promptbook-for-a-missing-chair--1369b9aa2b--p12/",
+      "http_status": 200,
+      "title": "缺席者的提词本 · 堤脚广播站",
+      "interactive_buttons": 2,
+      "page_errors": [],
+      "browser_version": "156.0.8078.79"
+    },
+    "P13": {
+      "command": [
+        "python3",
+        "-B",
+        "rotor.py",
+        "examples/fixture.json",
+        "--leave-one-out"
+      ],
+      "return_code": 0,
+      "stdout_length": 1067,
+      "stdout_sha256": "92a82771590fde03515dc639710685dc64ec403fb4a24d7b891dacb57bb228b9",
+      "stdout_excerpt": "校准转台  ·  reference → measured\n方向可分辨   谱间隙 1.1389903   加权平均损失 0.00067559296\n右手旋转矩阵（左乘参考方向列向量）\n  0.0105939  -0.9998627   0.0127394\n  0.9999237   0.0106737   0.0062118\n -0.0063469   0.0126726   0.9998996\n观测残差\n  基座刻线                   0.58209°   权重份额 0.3077\n  横向定位销                  0.66354°   权重份额 0.3077\n  铅垂标线                   0.85500°   权重份额 0.1538\n  斜面准直杆                  1.29959°   权重份额 0.1538\n  偏置光条                   7.05483°   权重份额 0.0769\n逐条剔除后的方向变化与留出预测误差\n  基座刻线                 姿态位移 0.42476°   留出误差 1.00353°\n  横向定位销                姿态位移 0.46949°   留出误差 1.12927°\n  铅垂标线                 姿态位移 0."
+    },
+    "P14": {
+      "command": [
+        "python3",
+        "-B",
+        "packets.py",
+        "replay",
+        "--bound",
+        "examples/relay-model.json",
+        "examples/relay-window.bound.pp"
+      ],
+      "return_code": 0,
+      "stdout_length": 6581,
+      "stdout_sha256": "2026b3bfb9234955568dc15b957d44d43a6c553c48f287a17556af3dc7d5ba3b",
+      "stdout_excerpt": "{\n  \"format\": \"bound-v1\",\n  \"verified_model_tag\": \"632f998dccd9207c\",\n  \"frame_hex\": \"b1 63 2f 99 8d cc d9 20 7c 00 00 00 40 21 30 03 00 00 28 00 00 00\",\n  \"iid_payload_bits_per_symbol\": \"48/37\",\n  \"tunstall\": {\n    \"source_symbols\": 64,\n    \"header_bits\": 32,\n    \"format_bits\": 8,\n    \"model_tag_bits\": 64,\n    \"payload_bits\": 69,\n    \"alignment_bits\": 3,\n    \"frame_bits\": 176,\n    \"frame_bytes\": 22,\n    \"frame_bits_per_symbol\": \"11/4\"\n  },\n  \"fixed_symbol_baseline\": {\n    \"source_symbols\": 64,\n    \"header_bits\": 32,\n    \"format_bits\": 8,\n    \"model_tag_bits\": 64,\n    \"payload_bits\": 128,\n    "
+    },
+    "P15": {
+      "command": [
+        "python3",
+        "-B",
+        "verify.py",
+        "66990992482109972239851690247",
+        "examples/chain-proof.json"
+      ],
+      "return_code": 0,
+      "stdout_length": 45,
+      "stdout_sha256": "72fb7ff9e29c8a340f6f91f0fa510814972a3cb293357f97014e21a066419eea",
+      "stdout_excerpt": "Verified prime 66990992482109972239851690247\n"
+    },
+    "P16": {
+      "command": [
+        "python3",
+        "-B",
+        "audit.py",
+        "examples/hem.json",
+        "examples/hem.receipt.json",
+        "examples/hem.proof.json"
+      ],
+      "return_code": 0,
+      "stdout_length": 49,
+      "stdout_sha256": "511805f04f69edad8be52db697efc6bcd470da4079b33cb06b23991b5c3f1964",
+      "stdout_excerpt": "{\"verified\": true, \"leaves\": 378, \"stations\": 9}\n"
+    }
+  }
+}

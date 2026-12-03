@@ -1,0 +1,159 @@
+{
+  "rate_hz": 32000,
+  "frames": 1152000,
+  "removed_frames": 96960,
+  "mix_peak_dbfs": -7.65,
+  "residual_outside_edits": 0,
+  "events": [
+    {
+      "id": "1.1",
+      "start_frame": 67840,
+      "stop_frame": 73600,
+      "frames": 5760,
+      "dry_nonzero": 5760,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 8.26
+    },
+    {
+      "id": "1.2",
+      "start_frame": 87360,
+      "stop_frame": 93760,
+      "frames": 6400,
+      "dry_nonzero": 6399,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.67
+    },
+    {
+      "id": "1.3",
+      "start_frame": 146560,
+      "stop_frame": 153920,
+      "frames": 7360,
+      "dry_nonzero": 7359,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 8.01
+    },
+    {
+      "id": "1.4",
+      "start_frame": 244160,
+      "stop_frame": 252480,
+      "frames": 8320,
+      "dry_nonzero": 8319,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.75
+    },
+    {
+      "id": "2.1",
+      "start_frame": 433280,
+      "stop_frame": 439360,
+      "frames": 6080,
+      "dry_nonzero": 6080,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.73
+    },
+    {
+      "id": "2.2",
+      "start_frame": 504960,
+      "stop_frame": 513280,
+      "frames": 8320,
+      "dry_nonzero": 8320,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 8.11
+    },
+    {
+      "id": "2.3",
+      "start_frame": 624640,
+      "stop_frame": 632320,
+      "frames": 7680,
+      "dry_nonzero": 7680,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.92
+    },
+    {
+      "id": "2.4",
+      "start_frame": 698240,
+      "stop_frame": 707520,
+      "frames": 9280,
+      "dry_nonzero": 9280,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.99
+    },
+    {
+      "id": "3.1",
+      "start_frame": 828160,
+      "stop_frame": 835200,
+      "frames": 7040,
+      "dry_nonzero": 7039,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.8
+    },
+    {
+      "id": "3.2",
+      "start_frame": 845120,
+      "stop_frame": 855360,
+      "frames": 10240,
+      "dry_nonzero": 10239,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.91
+    },
+    {
+      "id": "3.3",
+      "start_frame": 909760,
+      "stop_frame": 920640,
+      "frames": 10880,
+      "dry_nonzero": 10878,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 8.04
+    },
+    {
+      "id": "3.4",
+      "start_frame": 985600,
+      "stop_frame": 995200,
+      "frames": 9600,
+      "dry_nonzero": 9599,
+      "actual_target_nonzero": 0,
+      "mix_minus_mask_max": 0,
+      "mask_over_dry_db": 7.85
+    }
+  ],
+  "movie": [
+    {
+      "codec_type": "video",
+      "avg_frame_rate": "25/1",
+      "duration": "36.000000",
+      "nb_frames": "900"
+    },
+    {
+      "codec_type": "audio",
+      "avg_frame_rate": "0/0",
+      "duration": "36.000000",
+      "nb_frames": "1126"
+    }
+  ],
+  "soundtrack": {
+    "zero_lag_cosine": 0.9999929,
+    "worst_cut_cosine": 0.9999912,
+    "relative_rms_error": 0.0038226,
+    "decoder_tail_frames": 0
+  },
+  "comparisons": {
+    "takes": 9,
+    "frames": 525120
+  },
+  "reverse_side": {
+    "reel_frames": 519680,
+    "conditions": 4,
+    "rms_difference_db": -1.4e-05,
+    "target_band_difference_db": -86.62
+  }
+}

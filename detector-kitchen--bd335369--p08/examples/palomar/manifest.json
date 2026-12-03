@@ -1,0 +1,51 @@
+{
+  "saturation_adu": 50000,
+  "bias": [
+    {
+      "path": "bias-001.fits",
+      "exposure_s": 0.0
+    },
+    {
+      "path": "bias-002.fits",
+      "exposure_s": 0.0
+    },
+    {
+      "path": "bias-003.fits",
+      "exposure_s": 0.0
+    }
+  ],
+  "dark": [
+    {
+      "path": "dark-013.fits",
+      "exposure_s": 300.0
+    },
+    {
+      "path": "dark-014.fits",
+      "exposure_s": 300.0
+    },
+    {
+      "path": "dark-015.fits",
+      "exposure_s": 300.0
+    }
+  ],
+  "flat": [
+    {
+      "path": "flat-014.fits",
+      "exposure_s": 70.001
+    },
+    {
+      "path": "flat-015.fits",
+      "exposure_s": 70.011
+    },
+    {
+      "path": "flat-016.fits",
+      "exposure_s": 70.001
+    }
+  ],
+  "science": [
+    {
+      "path": "science-037.fits",
+      "exposure_s": 300.062
+    }
+  ]
+}

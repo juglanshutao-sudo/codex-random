@@ -1,0 +1,39 @@
+{
+  "slug": "batch-flame",
+  "title": "烘焙对火 · Batch Flame",
+  "category": "C",
+  "purpose": "供咖啡烘焙师在两次成品表现不一致时，找出调火、温升与一爆时刻的可复核差异，修订下一锅的手工参考卡。",
+  "action": "导入两锅记录并查验豆温单位、采样间隙和一爆标记；以入豆或一爆锁定叠图，同时查看各自原始钟表时间；修正误记事件后保存版本，输出对照与下一锅参考卡。",
+  "mechanism": "把不规则采样的温度换成统一单位，按真实时间局部回归估计每分钟温升。选择事件只平移时间轴。对有界连续区间按秒比较温度与温升，分阶段统计偏差，回链到上一笔火力或风门记录。",
+  "io": "Artisan ALOG 或字段明确的日志 CSV、物理单位、参考锅及事件更正 → 逐秒差异 CSV、原始/对齐曲线、阶段表、可重开的人工修订与打印参考卡。",
+  "difference": "采样曲线有具体工艺事件和未采样区段。发酵比重记录簿计算比重换算，不关联入豆、一爆、下豆前后的控制事件。两个不同批次的例子只验证读取，不用于评价风味或建议火力量。",
+  "hard": [
+    "非均匀采样、华氏温差、无效温标和探针掉线均会扭曲导数，必须显示支持点数和断段。",
+    "迟记的一爆会移动叠图原点和发展时间，但不能改写原始时间、设备记录或把重合的热曲线解释为相同风味。"
+  ],
+  "risk": "探针位置、机器和投豆量影响曲线可比性。工况不匹配时明确写入对照表，限定成品是工艺复盘；不依据曲线推定杯测结果。",
+  "validation": "已读取公开 Haiti_Baptiste 与 ZambiaKasama ALOG，实际分别 507、440 点且均为华氏；以原始一爆/下豆时间相减得发展段 125 s 与 108 s。验收复核全部原始事件及两个差值；再用同曲线时间平移、华氏转摄氏、断采和一爆后移 5 s 四例检验不变量，重新打开修订卡重算。",
+  "conditions": "本地 Python 或浏览器；可测 ALOG 样本 https://github.com/jacciz/coffee_roasting_profiles/tree/HEAD/data-raw ，文件仅作出处引用，发布可用授权明确样例或自制夹具。只读取文件格式字段，禁止执行日志文本。",
+  "value": "烘焙师可在调火与一爆之间来回核查，区分原始钟表差、相位差及采样缺口，并把手工复盘带回下一锅。",
+  "refs": [
+    {
+      "name": "Artisan Roast Comparator",
+      "url": "https://artisan.tools/blog/2020-05-26-roast-comparator/",
+      "comparison": "实读按不同事件对齐、隐藏不具对齐事件的曲线和 RoR 图层。本项保留无法对齐锅的原始轴并注明原因。"
+    },
+    {
+      "name": "Cropster Roast Compare",
+      "url": "https://help.cropster.com/3290522",
+      "comparison": "实读曲线、批次数据、注释与杯测的同屏比较。对标逐阶段的数值明细，杯测只作可选外部判断。"
+    },
+    {
+      "name": "Rostoc Batch Details",
+      "url": "https://rostoc.co/docs/using-rostoc/batch-details/",
+      "comparison": "实读图上更正手填燃气/风门和保护机器记录；本项目以修订前后两张参考卡检查同一语义。"
+    }
+  ],
+  "query": "咖啡烘焙|烘豆|烘焙曲线|豆温|一爆|roast profil|roast curve|first crack|coffee roast|烘焙对火",
+  "demand": "2022-10-24 一位烘焙者发现事后填写的一爆时间未生效，2023-11-05 另一位继续询问如何更正；原帖记录了实际用户的事件修正困难。2021 年两份公开 ALOG 可复核阶段计时。让改动与每锅发展段变化同屏属于推断。https://community.roast.world/t/i-cant-seem-to-back-edit-my-roast-details-first-crack/9346",
+  "slot": "P06",
+  "path": "batch-flame--e4635f3d--p06"
+}

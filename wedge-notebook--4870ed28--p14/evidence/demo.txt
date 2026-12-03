@@ -1,0 +1,10 @@
+一块面积在投影下还剩多少？
+alpha [ambient] = 1/2 dx + dy
+beta [ambient] = dx + 2 dy + dz
+area [ambient] = 1/2 dx∧dz + dy∧dz
+bias [ambient] = 2/3
+reading [ambient] = 2/3 + 1/2 dx∧dz + dy∧dz
+on_sheet [sheet] = 2/3 + 5/4 du∧dv
+surface_area [sheet] = 5/4 du∧dv
+on_line [line] = 2/3
+baseline [line] = 2/3

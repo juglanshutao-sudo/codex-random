@@ -1,0 +1,34 @@
+{
+  "slot": "P15",
+  "title": "档案连径 · Relation Walks",
+  "category": "G",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P15",
+  "owner": "/root/p15",
+  "claim_event": "20261202-e4635f3d/P15/1",
+  "claim_sequence": 1658,
+  "path": "relation-walks--e4635f3d--p15",
+  "core_mechanism": "将关系路径表达式编译为含 ε 转移的 Thompson 自动机；在带正反邻接表的图节点与自动机状态的乘积空间遍历，由最少实际边数的前驱链重建有方向的边见证。",
+  "purpose": "让档案维护者在带边类型的来源图中查找衍生版本的贡献者，并解释某个名字所循的关系。",
+  "main_user_action": "导入作品、版本、贡献者与明确的边 ID；从指定版本写一条含逆向和重复的查询，检查每个命中端点的最短边序列；更改一条馆藏关系、重新查询并复播差异。",
+  "inputs_outputs": "节点及带 ID 的有向有标号边、起点及表达式（标签、逆向、串接、并、星号等）→ 去重的可达端点与最短见证边序列、独立可重放的查询结果。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "run": "python walks.py replay examples/catalogue.json evidence/after-result.json --audit --sources",
+  "demo": "evidence/source-correction.txt",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P15-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/mediaengine",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P15-practical-final.md",
+      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+    }
+  ],
+  "scope": "对来源图运行双向正则路径查询。即使端点名单不变，两版证书也能指出哪些最短见证引用了改正过出处的边。",
+  "limits": "有限内存图演示；最短按边数计，同长见证由已记录的排序规则决定。"
+}

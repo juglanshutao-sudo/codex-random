@@ -1,0 +1,9 @@
+# Courier is told the selected branch by Desk, after Client decides.
+roles Client Desk Courier
+start order
+order: Client -> Desk { pack: parcel, cancel: notice }
+parcel: Desk -> Courier { deliver: report }
+notice: Desk -> Courier { stop: end }
+report: Courier -> Client { receipt: again }
+again: Client -> Desk { retry: parcel, finish: done }
+done: Desk -> Courier { close: end }

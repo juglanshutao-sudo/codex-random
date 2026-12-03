@@ -1,0 +1,12 @@
+before.sieve → after.sieve   1/1 changed
+
+CHANGED '02-repeated.eml'
+  old  if@3 hit | fileinto@4 'Weekly'
+    rule@3  header :contains i;ascii-casemap ['Subject'] ['weekly digest']
+      'Subject' #1  mail@5  match 'weekly digest'
+  new  if@3 hit | fileinto@4 'Print'
+    rule@3  header :is i;ascii-casemap ['X-Team', 'X-Desk'] ['print']
+      'X-Team' #1  mail@6  no match
+      'X-Team' #2  mail@7  match 'print'
+
+Changed files: '02-repeated.eml'

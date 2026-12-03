@@ -1,0 +1,19 @@
+euclidean 2 positive raw/corrected stress 0.041796449 0.041796449 set counts 150 54 54
+euclidean 2 lingoes raw/corrected stress 0.041796449 0.041796449 set counts 150 54 54
+euclidean 149 positive raw/corrected stress 4.2895641e-16 4.2895641e-16 set counts 150 150 150
+euclidean 149 lingoes raw/corrected stress 4.2895641e-16 4.2895641e-16 set counts 150 150 150
+bray_curtis 2 positive raw/corrected stress 0.055581376 0.62008304 set counts 150 37 37
+bray_curtis 2 lingoes raw/corrected stress 0.060234273 0.60976957 set counts 150 37 37
+bray_curtis 149 positive raw/corrected stress 0.10184324 0.56864128 set counts 150 75 75
+bray_curtis 149 lingoes raw/corrected stress 1.2736441 2.7432635e-16 set counts 150 150 150
+loss seed 18 ring weight 0.5 raw->map positive/lingoes 8 7
+label raw/positive/lingoes
+A H H H
+B C C C
+C B B B
+D E E E
+E F F F
+F G G E
+G H H H
+H G G G
+reverse labels and triple all distances: both maps and neighbor sets verified

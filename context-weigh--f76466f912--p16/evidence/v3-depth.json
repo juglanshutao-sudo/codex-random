@@ -1,0 +1,311 @@
+{
+  "mode": "audit",
+  "depth": 2,
+  "initial_history": "01",
+  "observations": 3,
+  "final_history": "01",
+  "evidence_scale": "probability",
+  "loss_bits": 3.678071905112638,
+  "bits_per_observation": 1.2260239683708793,
+  "next_p0": "7/10",
+  "next_p1": "3/10",
+  "root": {
+    "suffix": "",
+    "zero": 2,
+    "one": 1,
+    "kt": "1/16",
+    "weighted": "5/64",
+    "stop_joint": "1/32",
+    "split_joint": "3/64",
+    "stop_posterior": "2/5",
+    "split_posterior": "3/5"
+  },
+  "visited_nodes": 6,
+  "next_by_depth": [
+    {
+      "depth": 0,
+      "suffix": "",
+      "mass": "2/5",
+      "p0_contribution": "1/4",
+      "p1_contribution": "3/20"
+    },
+    {
+      "depth": 1,
+      "suffix": "1",
+      "mass": "3/10",
+      "p0_contribution": "9/40",
+      "p1_contribution": "3/40"
+    },
+    {
+      "depth": 2,
+      "suffix": "01",
+      "mass": "3/10",
+      "p0_contribution": "9/40",
+      "p1_contribution": "3/40"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "observed": "0",
+      "p0_before": "1/2",
+      "p1_before": "1/2",
+      "loss_bits": 1.0,
+      "stop_after": "1/2",
+      "split_after": "1/2",
+      "depth_before": [
+        {
+          "depth": 0,
+          "suffix": "",
+          "mass": "1/2",
+          "p0_contribution": "1/4",
+          "p1_contribution": "1/4"
+        },
+        {
+          "depth": 1,
+          "suffix": "1",
+          "mass": "1/4",
+          "p0_contribution": "1/8",
+          "p1_contribution": "1/8"
+        },
+        {
+          "depth": 2,
+          "suffix": "01",
+          "mass": "1/4",
+          "p0_contribution": "1/8",
+          "p1_contribution": "1/8"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "observed": "0",
+      "p0_before": "5/8",
+      "p1_before": "3/8",
+      "loss_bits": 0.6780719051126377,
+      "stop_after": "3/5",
+      "split_after": "2/5",
+      "depth_before": [
+        {
+          "depth": 0,
+          "suffix": "",
+          "mass": "1/2",
+          "p0_contribution": "3/8",
+          "p1_contribution": "1/8"
+        },
+        {
+          "depth": 1,
+          "suffix": "0",
+          "mass": "1/4",
+          "p0_contribution": "1/8",
+          "p1_contribution": "1/8"
+        },
+        {
+          "depth": 2,
+          "suffix": "10",
+          "mass": "1/4",
+          "p0_contribution": "1/8",
+          "p1_contribution": "1/8"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "observed": "1",
+      "p0_before": "3/4",
+      "p1_before": "1/4",
+      "loss_bits": 2.0,
+      "stop_after": "2/5",
+      "split_after": "3/5",
+      "depth_before": [
+        {
+          "depth": 0,
+          "suffix": "",
+          "mass": "3/5",
+          "p0_contribution": "1/2",
+          "p1_contribution": "1/10"
+        },
+        {
+          "depth": 1,
+          "suffix": "0",
+          "mass": "1/5",
+          "p0_contribution": "3/20",
+          "p1_contribution": "1/20"
+        },
+        {
+          "depth": 2,
+          "suffix": "00",
+          "mass": "1/5",
+          "p0_contribution": "1/10",
+          "p1_contribution": "1/10"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "model_count": 5,
+    "marginal": "5/64",
+    "prior_sum": "1",
+    "matches": true,
+    "checks": {
+      "prior_sum": {
+        "expected": "1",
+        "enumerated": "1",
+        "matches": true
+      },
+      "marginal": {
+        "expected": "5/64",
+        "enumerated": "5/64",
+        "matches": true
+      },
+      "next_p0": {
+        "expected": "7/10",
+        "enumerated": "7/10",
+        "matches": true
+      },
+      "next_p1": {
+        "expected": "3/10",
+        "enumerated": "3/10",
+        "matches": true
+      },
+      "depth[0].suffix": {
+        "expected": "",
+        "enumerated": "",
+        "matches": true
+      },
+      "depth[0].mass": {
+        "expected": "2/5",
+        "enumerated": "2/5",
+        "matches": true
+      },
+      "depth[0].p0_contribution": {
+        "expected": "1/4",
+        "enumerated": "1/4",
+        "matches": true
+      },
+      "depth[0].p1_contribution": {
+        "expected": "3/20",
+        "enumerated": "3/20",
+        "matches": true
+      },
+      "depth[1].suffix": {
+        "expected": "1",
+        "enumerated": "1",
+        "matches": true
+      },
+      "depth[1].mass": {
+        "expected": "3/10",
+        "enumerated": "3/10",
+        "matches": true
+      },
+      "depth[1].p0_contribution": {
+        "expected": "9/40",
+        "enumerated": "9/40",
+        "matches": true
+      },
+      "depth[1].p1_contribution": {
+        "expected": "3/40",
+        "enumerated": "3/40",
+        "matches": true
+      },
+      "depth[2].suffix": {
+        "expected": "01",
+        "enumerated": "01",
+        "matches": true
+      },
+      "depth[2].mass": {
+        "expected": "3/10",
+        "enumerated": "3/10",
+        "matches": true
+      },
+      "depth[2].p0_contribution": {
+        "expected": "9/40",
+        "enumerated": "9/40",
+        "matches": true
+      },
+      "depth[2].p1_contribution": {
+        "expected": "3/40",
+        "enumerated": "3/40",
+        "matches": true
+      }
+    },
+    "enumerated_by_depth": [
+      {
+        "depth": 0,
+        "suffix": "",
+        "mass": "2/5",
+        "p0_contribution": "1/4",
+        "p1_contribution": "3/20"
+      },
+      {
+        "depth": 1,
+        "suffix": "1",
+        "mass": "3/10",
+        "p0_contribution": "9/40",
+        "p1_contribution": "3/40"
+      },
+      {
+        "depth": 2,
+        "suffix": "01",
+        "mass": "3/10",
+        "p0_contribution": "9/40",
+        "p1_contribution": "3/40"
+      }
+    ],
+    "models": [
+      {
+        "leaves": [
+          ""
+        ],
+        "prior": "1/2",
+        "marginal": "1/16",
+        "joint": "1/32",
+        "posterior": "2/5"
+      },
+      {
+        "leaves": [
+          "0",
+          "1"
+        ],
+        "prior": "1/8",
+        "marginal": "1/16",
+        "joint": "1/128",
+        "posterior": "1/10"
+      },
+      {
+        "leaves": [
+          "0",
+          "01",
+          "11"
+        ],
+        "prior": "1/8",
+        "marginal": "1/16",
+        "joint": "1/128",
+        "posterior": "1/10"
+      },
+      {
+        "leaves": [
+          "00",
+          "10",
+          "1"
+        ],
+        "prior": "1/8",
+        "marginal": "1/8",
+        "joint": "1/64",
+        "posterior": "1/5"
+      },
+      {
+        "leaves": [
+          "00",
+          "10",
+          "01",
+          "11"
+        ],
+        "prior": "1/8",
+        "marginal": "1/8",
+        "joint": "1/64",
+        "posterior": "1/5"
+      }
+    ]
+  }
+}

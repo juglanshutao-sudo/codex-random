@@ -1,0 +1,415 @@
+{
+  "frozen_tree": "58bd405ff9b3f7b655d19f0d53cbdef8c596cf1d",
+  "runtime": {
+    "python": "3.12.14",
+    "node": "v24.22.3",
+    "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "Pillow": "13.0.0",
+    "playwright": "1.62.0"
+  },
+  "commands": {
+    "P01": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "tests.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 0.173,
+        "output": "test_column_rank_by_exhaustive_kernel (__main__.Tests.test_column_rank_by_exhaustive_kernel) ... ok\ntest_digest (__main__.Tests.test_digest) ... ok\ntest_distribution (__main__.Tests.test_distribution) ... ok\ntest_full_rank_stall (__main__.Tests.test_full_rank_stall) ... ok\ntest_hybrid_with_multiple_rhs_bytes (__main__.Tests.test_hybrid_with_multiple_rhs_bytes) ... ok\ntest_inconsistent_duplicate (__main__.Tests.test_inconsistent_duplicate) ... ok\ntest_payloads (__main__.Tests.test_payloads) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.034s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "cli_tests.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 0.745,
+        "output": "test_sparse_and_out_of_order_channel (__main__.CliTests.test_sparse_and_out_of_order_channel) ... ok\ntest_split_channel (__main__.CliTests.test_split_channel) ... ok\ntest_unpeelable_contradiction (__main__.CliTests.test_unpeelable_contradiction) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.618s\n\nOK\n"
+      }
+    ],
+    "P02": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.586,
+        "output": "Shared-observation alias scoring and rank-deficient fit checks passed.\nOffset impulse max error 1.17e-15; residual identity 3.14e-16; alias difference 5.28e-15.\nConjugate pair count, unit peak, CLEAN flux, source association, missed flux, alias checks passed.\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "experiment.py",
+          "case",
+          "--single",
+          "--alias",
+          "--origin",
+          "9",
+          "10",
+          "--seed",
+          "17",
+          "--out",
+          "{temp}/alias"
+        ],
+        "exit_code": 0,
+        "seconds": 5.57,
+        "output": "Fontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\n{temp}/alias/catalog-scores.csv\n"
+      }
+    ],
+    "P03": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.576,
+        "output": "96 traces passed: conservation, service exclusion, walk time, transfer cap.\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "evidence/check_pool.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.101,
+        "output": "729 pooled FIFO starts matched the independent availability recurrence.\n"
+      }
+    ],
+    "P04": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "reviews/reproduce_p02.py",
+          "."
+        ],
+        "exit_code": 0,
+        "seconds": 0.328,
+        "output": "Feasible constraint sets: 81 infeasible: 0\nCounterexample: ({'labels': ['A', 'B', 'C'], 'actual': [1, 1, 2], 'predicted': [1, 1, 2], 'cells': [{'actual': 'A', 'predicted': 'C', 'max': 0}]}, {'actual': 'C', 'predicted': 'C', 'worst_width': 2, 'possible_count_at_worst': 2, 'feasible_counts': [1, 2]}, [{'actual': 'B', 'predicted': 'B', 'worst_width': 1, 'possible_count_at_worst': 0, 'feasible_counts': [0, 1]}], [(1, 0, 0, 0, 1, 0, 0, 0, 2), (1, 0, 0, 0, 0, 1, 0, 1, 1), (0, 1, 0, 1, 0, 0, 0, 0, 2), (0, 1, 0, 0, 0, 1, 1, 0, 1)])\nHall obstruction correctly rejected: cell capacities leave 1 required matches unrouted\nDegenerate agreement correctly returned with null kappa.\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "run.py",
+          "examples/large.json",
+          "--audit"
+        ],
+        "exit_code": 0,
+        "seconds": 0.161,
+        "output": "{\n  \"labels\": [\n    \"A\",\n    \"B\",\n    \"C\"\n  ],\n  \"total\": 400000000,\n  \"chance_agreement\": \"3/8\",\n  \"minimum\": {\n    \"correct\": 100000000,\n    \"accuracy\": \"1/4\",\n    \"kappa\": \"-1/5\",\n    \"table\": [\n      [\n        0,\n        100000000,\n        0\n      ],\n      [\n        0,\n        0,\n        100000000\n      ],\n      [\n        100000000,\n        0,\n        100000000\n      ]\n    ]\n  },\n  \"maximum\": {\n    \"correct\": 400000000,\n    \"accuracy\": \"1\",\n    \"kappa\": \"1\",\n    \"table\": [\n      [\n        100000000,\n        0,\n        0\n      ],\n      [\n        0,\n        100000000,\n        0\n      ],\n      [\n        0,\n        0,\n        200000000\n      ]\n    ]\n  },\n  \"audit\": {\n    \"action\": \"query\",\n    \"initial_width\": 300000000,\n    \"guaranteed_reduction\": 200000000,\n    \"recommended_cells\": [\n      {\n        \"actual\": \"B\",\n        \"predicted\": \"B\",\n        \"worst_width\": 100000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      }\n    ],\n    \"best_cells\": [\n      {\n        \"actual\": \"B\",\n        \"predicted\": \"B\",\n        \"worst_width\": 100000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      }\n    ],\n    \"max_diagonal_baseline\": {\n      \"actual\": \"C\",\n      \"predicted\": \"C\",\n      \"worst_width\": 200000000,\n      \"possible_count_at_worst\": 200000000,\n      \"feasible_counts\": [\n        100000000,\n        200000000\n      ]\n    },\n    \"max_feasible_diagonal_span\": {\n      \"actual\": \"A\",\n      \"predicted\": \"A\",\n      \"worst_width\": 200000000,\n      \"possible_count_at_worst\": 100000000,\n      \"feasible_counts\": [\n        0,\n        100000000\n      ]\n    },\n    \"all_candidates\": [\n      {\n        \"actual\": \"A\",\n        \"predicted\": \"A\",\n        \"worst_width\": 200000000,\n        \"possible_count_at_worst\": 100000000,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"A\",\n        \"predicted\": \"B\",\n        \"worst_width\": 200000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"A\",\n        \"predicted\": \"C\",\n        \"worst_width\": 300000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          0\n        ]\n      },\n      {\n        \"actual\": \"B\",\n        \"predicted\": \"A\",\n        \"worst_width\": 300000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"B\",\n        \"predicted\": \"B\",\n        \"worst_width\": 100000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"B\",\n        \"predicted\": \"C\",\n        \"worst_width\": 200000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"C\",\n        \"predicted\": \"A\",\n        \"worst_width\": 200000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"C\",\n        \"predicted\": \"B\",\n        \"worst_width\": 300000000,\n        \"possible_count_at_worst\": 0,\n        \"feasible_counts\": [\n          0,\n          100000000\n        ]\n      },\n      {\n        \"actual\": \"C\",\n        \"predicted\": \"C\",\n        \"worst_width\": 200000000,\n        \"possible_count_at_worst\": 200000000,\n        \"feasible_counts\": [\n          100000000,\n          200000000\n        ]\n      }\n    ]\n  }\n}\n"
+      }
+    ],
+    "P05": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.611,
+        "output": "to-london: 36000 samples matched at 12000 Hz\nto-accra: 36000 samples matched at 12000 Hz\nFractional gain, patch digest, routing faults, partial-frame rejection, eight calibration cells and four swapped cells matched.\n"
+      }
+    ],
+    "P06": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 0.892,
+        "output": "test_full_window_and_shared_rest (test_turnrest.Rehearsal.test_full_window_and_shared_rest) ... ok\ntest_mxl_instrumental_part (test_turnrest.Rehearsal.test_mxl_instrumental_part) ... ok\ntest_offset_uses_sound_attribute (test_turnrest.Rehearsal.test_offset_uses_sound_attribute) ... ok\ntest_optimizer_against_every_partition (test_turnrest.Rehearsal.test_optimizer_against_every_partition) ... ok\ntest_polyphony_ties_and_clock (test_turnrest.Rehearsal.test_polyphony_ties_and_clock) ... ok\ntest_recover_bad_input_then_preserve_existing_plan (test_turnrest.Rehearsal.test_recover_bad_input_then_preserve_existing_plan) ... ok\ntest_rehearsal_speed_and_unmatched_tie (test_turnrest.Rehearsal.test_rehearsal_speed_and_unmatched_tie) ... ok\ntest_short_score (test_turnrest.Rehearsal.test_short_score) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.689s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "turnrest.py",
+          "examples/schumann.mxl",
+          "--capacity",
+          "8",
+          "--seconds",
+          "1.5",
+          "--layout",
+          "book",
+          "--out",
+          "{temp}/schumann"
+        ],
+        "exit_code": 0,
+        "seconds": 0.144,
+        "output": "Rêverie (Träumerei), op. 15 n° 7 · 4 页 / 2 次翻页 / 2 处需处理\n{temp}/schumann/turn-sheet.html\n"
+      }
+    ],
+    "P07": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 0.277,
+        "output": "test_dst_needs_unambiguous_wall_boundary (test_calendar.Calendar.test_dst_needs_unambiguous_wall_boundary) ... ok\ntest_holiday_closure_and_evening_exception (test_calendar.Calendar.test_holiday_closure_and_evening_exception) ... ok\ntest_weekly_equivalent_to_explicit_split_day (test_calendar.Calendar.test_weekly_equivalent_to_explicit_split_day) ... ok\ntest_clipped_ramp_and_nonconstant_inverse (test_lux.Workflow.test_clipped_ramp_and_nonconstant_inverse) ... ok\ntest_dst_fold_and_gap_actual_elapsed (test_lux.Workflow.test_dst_fold_and_gap_actual_elapsed) ... ok\ntest_exact_cutoff_with_six_ten_minute_intervals (test_lux.Workflow.test_exact_cutoff_with_six_ten_minute_intervals) ... ok\ntest_overlap_negative_lux_and_naive_clock (test_lux.Workflow.test_overlap_negative_lux_and_naive_clock) ... ok\ntest_post_cutoff_never_brackets_history (test_lux.Workflow.test_post_cutoff_never_brackets_history) ... ok\ntest_public_measurement_and_export (test_lux.Workflow.test_public_measurement_and_export) ... ok\ntest_reordered_duplicate_instants (test_lux.Workflow.test_reordered_duplicate_instants) ... ok\ntest_two_case_reconciliation_and_crossing (test_lux.Workflow.test_two_case_reconciliation_and_crossing) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.147s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "lux.py",
+          "examples/office-plan.json",
+          "examples/office-real.csv"
+        ],
+        "exit_code": 0,
+        "seconds": 0.14,
+        "output": "Lux Rotation  |  Europe/Brussels  |  through 2015-02-04T17:55:59+01:00\nProjection horizon 2015-02-04T17:55:59+01:00\n\nOffice sensor replay   below   budget 50 lx·h\n  Historical + prior      35.383 .. 35.383 lx·h\n  After-hours historical  35.383 .. 35.383 lx·h\n  At plan end             35.383 .. 35.383 lx·h\n  Coverage                0.083 h interpolated, 0.000 h missing\n  earliest crossing       not reached within plan\n  latest crossing         not reached within plan\n"
+      }
+    ],
+    "P08": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.412,
+        "output": "test_cli_saved_json_exit_status_and_error (__main__.ReviewTests.test_cli_saved_json_exit_status_and_error) ... ok\ntest_conflict_can_be_positional_or_joint (__main__.ReviewTests.test_conflict_can_be_positional_or_joint) ... ok\ntest_exhaustive_pairs_with_independent_reference (__main__.ReviewTests.test_exhaustive_pairs_with_independent_reference) ... ok\ntest_huge_domain_exact_count (__main__.ReviewTests.test_huge_domain_exact_count) ... ok\ntest_intersection_beyond_preview (__main__.ReviewTests.test_intersection_beyond_preview) ... ok\ntest_limited_witnesses_keep_complete_support (__main__.ReviewTests.test_limited_witnesses_keep_complete_support) ... ok\ntest_ocr_witness_records_evidence (__main__.ReviewTests.test_ocr_witness_records_evidence) ... ok\ntest_owner_letter_category_serial_and_fold (__main__.ReviewTests.test_owner_letter_category_serial_and_fold) ... ok\ntest_public_api_permissions_and_limit (__main__.ReviewTests.test_public_api_permissions_and_limit) ... ok\ntest_published_negative_is_only_a_diagnostic (__main__.ReviewTests.test_published_negative_is_only_a_diagnostic) ... ok\ntest_saved_examples (__main__.ReviewTests.test_saved_examples) ... ok\ntest_seeded_bruteforce_and_support (__main__.ReviewTests.test_seeded_bruteforce_and_support) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.262s\n\nOK\n"
+      }
+    ],
+    "P09": [
+      {
+        "command": [
+          "node",
+          "scripts/verify.cjs"
+        ],
+        "exit_code": 0,
+        "seconds": 0.141,
+        "output": "{\n  \"checks\": \"single loop, two loops, open path, branch, black extension, white turn and neighbors, solution multiplicity sentinels\",\n  \"levels\": [\n    {\n      \"title\": \"Estuary\",\n      \"grid\": 5,\n      \"pearls\": 6,\n      \"solutions\": 1,\n      \"branches\": 3,\n      \"segments\": 16\n    },\n    {\n      \"title\": \"Salt meadow\",\n      \"grid\": 5,\n      \"pearls\": 5,\n      \"solutions\": 1,\n      \"branches\": 0,\n      \"segments\": 18\n    },\n    {\n      \"title\": \"Ebb tide\",\n      \"grid\": 6,\n      \"pearls\": 10,\n      \"solutions\": 1,\n      \"branches\": 2,\n      \"segments\": 30\n    },\n    {\n      \"title\": \"Moon pool\",\n      \"grid\": 6,\n      \"pearls\": 8,\n      \"solutions\": 1,\n      \"branches\": 4,\n      \"segments\": 32\n    },\n    {\n      \"title\": \"Breakwater\",\n      \"grid\": 7,\n      \"pearls\": 11,\n      \"solutions\": 1,\n      \"branches\": 134,\n      \"segments\": 44\n    },\n    {\n      \"title\": \"Soundings\",\n      \"grid\": 7,\n      \"pearls\": 12,\n      \"solutions\": 1,\n      \"branches\": 24,\n      \"segments\": 44\n    }\n  ]\n}\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "scripts/play.py",
+          "--prefix",
+          "smoke"
+        ],
+        "exit_code": 0,
+        "seconds": 9.136,
+        "output": "{\"viewport\": {\"width\": 1300, \"height\": 900}, \"touch\": false, \"drawn_to_completion\": 16, \"page_errors\": [], \"checks\": [\"mark\", \"undo\", \"redo\", \"reload\", \"level switching\", \"reset\", \"win\", \"no horizontal overflow\"]}\n{\"viewport\": {\"width\": 390, \"height\": 844}, \"touch\": true, \"drawn_to_completion\": 16, \"page_errors\": [], \"checks\": [\"mark\", \"undo\", \"redo\", \"reload\", \"level switching\", \"reset\", \"win\", \"no horizontal overflow\"]}\n"
+      }
+    ],
+    "P10": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.757,
+        "output": "{\n  \"rate_hz\": 32000,\n  \"frames\": 1152000,\n  \"removed_frames\": 96960,\n  \"mix_peak_dbfs\": -7.65,\n  \"residual_outside_edits\": 0,\n  \"events\": [\n    {\n      \"id\": \"1.1\",\n      \"start_frame\": 67840,\n      \"stop_frame\": 73600,\n      \"frames\": 5760,\n      \"dry_nonzero\": 5760,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 8.26\n    },\n    {\n      \"id\": \"1.2\",\n      \"start_frame\": 87360,\n      \"stop_frame\": 93760,\n      \"frames\": 6400,\n      \"dry_nonzero\": 6399,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.67\n    },\n    {\n      \"id\": \"1.3\",\n      \"start_frame\": 146560,\n      \"stop_frame\": 153920,\n      \"frames\": 7360,\n      \"dry_nonzero\": 7359,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 8.01\n    },\n    {\n      \"id\": \"1.4\",\n      \"start_frame\": 244160,\n      \"stop_frame\": 252480,\n      \"frames\": 8320,\n      \"dry_nonzero\": 8319,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.75\n    },\n    {\n      \"id\": \"2.1\",\n      \"start_frame\": 433280,\n      \"stop_frame\": 439360,\n      \"frames\": 6080,\n      \"dry_nonzero\": 6080,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.73\n    },\n    {\n      \"id\": \"2.2\",\n      \"start_frame\": 504960,\n      \"stop_frame\": 513280,\n      \"frames\": 8320,\n      \"dry_nonzero\": 8320,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 8.11\n    },\n    {\n      \"id\": \"2.3\",\n      \"start_frame\": 624640,\n      \"stop_frame\": 632320,\n      \"frames\": 7680,\n      \"dry_nonzero\": 7680,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.92\n    },\n    {\n      \"id\": \"2.4\",\n      \"start_frame\": 698240,\n      \"stop_frame\": 707520,\n      \"frames\": 9280,\n      \"dry_nonzero\": 9280,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.99\n    },\n    {\n      \"id\": \"3.1\",\n      \"start_frame\": 828160,\n      \"stop_frame\": 835200,\n      \"frames\": 7040,\n      \"dry_nonzero\": 7039,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.8\n    },\n    {\n      \"id\": \"3.2\",\n      \"start_frame\": 845120,\n      \"stop_frame\": 855360,\n      \"frames\": 10240,\n      \"dry_nonzero\": 10239,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.91\n    },\n    {\n      \"id\": \"3.3\",\n      \"start_frame\": 909760,\n      \"stop_frame\": 920640,\n      \"frames\": 10880,\n      \"dry_nonzero\": 10878,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 8.04\n    },\n    {\n      \"id\": \"3.4\",\n      \"start_frame\": 985600,\n      \"stop_frame\": 995200,\n      \"frames\": 9600,\n      \"dry_nonzero\": 9599,\n      \"actual_target_nonzero\": 0,\n      \"mix_minus_mask_max\": 0,\n      \"mask_over_dry_db\": 7.85\n    }\n  ],\n  \"movie\": [\n    {\n      \"codec_type\": \"video\",\n      \"avg_frame_rate\": \"25/1\",\n      \"duration\": \"36.000000\",\n      \"nb_frames\": \"900\"\n    },\n    {\n      \"codec_type\": \"audio\",\n      \"avg_frame_rate\": \"0/0\",\n      \"duration\": \"36.000000\",\n      \"nb_frames\": \"1126\"\n    }\n  ],\n  \"soundtrack\": {\n    \"zero_lag_cosine\": 0.9999929,\n    \"worst_cut_cosine\": 0.9999912,\n    \"relative_rms_error\": 0.0038226,\n    \"decoder_tail_frames\": 0\n  },\n  \"comparisons\": {\n    \"takes\": 9,\n    \"frames\": 525120\n  },\n  \"reverse_side\": {\n    \"reel_frames\": 519680,\n    \"conditions\": 4,\n    \"rms_difference_db\": -1.4e-05,\n    \"target_band_difference_db\": -86.62\n  }\n}\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "process/check-wrong-sound.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.115,
+        "output": "Same 36 s video + silent AAC correctly rejected: Movie soundtrack differs from WAV master\n"
+      }
+    ],
+    "P11": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 1.213,
+        "output": "test_chunk_range (test_cli.CaptureCLI.test_chunk_range) ... ok\ntest_record_errors_preserve_completed_prefix (test_cli.CaptureCLI.test_record_errors_preserve_completed_prefix) ... ok\ntest_records_preserve_empty_and_multiple_payloads (test_cli.CaptureCLI.test_records_preserve_empty_and_multiple_payloads) ... ok\ntest_recovery_to_archive (test_cli.CaptureCLI.test_recovery_to_archive) ... ok\ntest_archive_short_reads (test_framejetty.WireTests.test_archive_short_reads) ... ok\ntest_exact_boundary (test_framejetty.WireTests.test_exact_boundary) ... ok\ntest_golden (test_framejetty.WireTests.test_golden) ... ok\ntest_offsets_every_partition (test_framejetty.WireTests.test_offsets_every_partition) ... ok\ntest_oversize_and_eof (test_framejetty.WireTests.test_oversize_and_eof) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.103s\n\nOK\n"
+      }
+    ],
+    "P12": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 0.282,
+        "output": "test_empty_or_halt_at_budget (test_certificates.Verdicts.test_empty_or_halt_at_budget) ... ok\ntest_growth_and_priority (test_certificates.Verdicts.test_growth_and_priority) ... ok\ntest_invalid_inputs (test_certificates.Verdicts.test_invalid_inputs) ... ok\ntest_nonempty_exact_state (test_certificates.Verdicts.test_nonempty_exact_state) ... ok\ntest_witness_rejects_tampering (test_certificates.Verdicts.test_witness_rejects_tampering) ... ok\ntest_walking_back_and_to_boundary (test_cli.LabSession.test_walking_back_and_to_boundary) ... ok\ntest_window (test_cli.LabSession.test_window) ... ok\ntest_last_rows_explain_each_outcome (test_navigation.BoundaryLabels.test_last_rows_explain_each_outcome) ... ok\ntest_long_words_distinguishable (test_navigation.ReverseWalk.test_long_words_distinguishable) ... ok\ntest_undo_redo_across_byte_boundaries_and_mixed_rules (test_navigation.ReverseWalk.test_undo_redo_across_byte_boundaries_and_mixed_rules) ... ok\ntest_distinct_phase_even_with_same_word (test_orbit.Transition.test_distinct_phase_even_with_same_word) ... ok\ntest_halt_has_no_successor (test_orbit.Transition.test_halt_has_no_successor) ... ok\ntest_woods_neary (test_orbit.Transition.test_woods_neary) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.158s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "check.py",
+          "examples/repeat.cert.json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.069,
+        "output": "Verified repeat at step 6.\n"
+      }
+    ],
+    "P13": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit_code": 0,
+        "seconds": 0.546,
+        "output": "test_asymmetric_power (test_binding.BindingTests.test_asymmetric_power) ... ok\ntest_duplicate_spec (test_binding.BindingTests.test_duplicate_spec) ... ok\ntest_illegal_inputs (test_binding.BindingTests.test_illegal_inputs) ... ok\ntest_large_right_spine (test_binding.BindingTests.test_large_right_spine) ... ok\ntest_mixed_direction (test_binding.BindingTests.test_mixed_direction) ... ok\ntest_nonlocal_prefix (test_binding.BindingTests.test_nonlocal_prefix) ... ok\ntest_optimal_grouping_tie (test_binding.BindingTests.test_optimal_grouping_tie) ... ok\ntest_source_type_cli (test_binding.BindingTests.test_source_type_cli) ... ok\ntest_witnesses (test_binding.BindingTests.test_witnesses) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.383s\n\nOK\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.78,
+        "output": "{\n  \"seed\": 11841,\n  \"random_tables\": 120,\n  \"exact_comparisons\": 960,\n  \"pair_deletion_checks\": 1423,\n  \"cpython_cases\": 9,\n  \"scaling\": [\n    {\n      \"operators\": 8,\n      \"minimum_pairs\": 7,\n      \"dp_states\": 17,\n      \"dp_seconds\": 3e-05,\n      \"enumerated_candidates\": 128,\n      \"enumeration_seconds\": 0.006332\n    },\n    {\n      \"operators\": 11,\n      \"minimum_pairs\": 10,\n      \"dp_states\": 23,\n      \"dp_seconds\": 6.3e-05,\n      \"enumerated_candidates\": 1024,\n      \"enumeration_seconds\": 0.094655\n    },\n    {\n      \"operators\": 14,\n      \"minimum_pairs\": 13,\n      \"dp_states\": 29,\n      \"dp_seconds\": 8.3e-05,\n      \"enumerated_candidates\": 8192,\n      \"enumeration_seconds\": 0.551088\n    },\n    {\n      \"operators\": 32,\n      \"minimum_pairs\": 31,\n      \"dp_states\": 65,\n      \"dp_seconds\": 0.000175\n    },\n    {\n      \"operators\": 64,\n      \"minimum_pairs\": 63,\n      \"dp_states\": 129,\n      \"dp_seconds\": 0.000523\n    },\n    {\n      \"operators\": 120,\n      \"minimum_pairs\": 119,\n      \"dp_states\": 241,\n      \"dp_seconds\": 0.000943\n    }\n  ]\n}\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "binding.py",
+          "examples/mixed.json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.059,
+        "output": "{\n  \"expression\": \"(a @ ~ b) + (- c + d ** e)\",\n  \"minimum_pairs\": 2,\n  \"ast\": [\n    \"+\",\n    [\n      \"@\",\n      \"a\",\n      [\n        \"~\",\n        \"b\"\n      ]\n    ],\n    [\n      \"+\",\n      [\n        \"-\",\n        \"c\"\n      ],\n      [\n        \"**\",\n        \"d\",\n        \"e\"\n      ]\n    ]\n  ],\n  \"reparsed\": [\n    \"+\",\n    [\n      \"@\",\n      \"a\",\n      [\n        \"~\",\n        \"b\"\n      ]\n    ],\n    [\n      \"+\",\n      [\n        \"-\",\n        \"c\"\n      ],\n      [\n        \"**\",\n        \"d\",\n        \"e\"\n      ]\n    ]\n  ],\n  \"round_trip\": true,\n  \"witnesses\": [\n    {\n      \"offsets\": [\n        0,\n        8\n      ],\n      \"without_pair\": \"a @ ~ b + (- c + d ** e)\",\n      \"changed_ast\": [\n        \"@\",\n        \"a\",\n        [\n          \"~\",\n          [\n            \"+\",\n            \"b\",\n            [\n              \"+\",\n              [\n                \"-\",\n                \"c\"\n              ],\n              [\n                \"**\",\n                \"d\",\n                \"e\"\n              ]\n            ]\n          ]\n        ]\n      ]\n    },\n    {\n      \"offsets\": [\n        12,\n        25\n      ],\n      \"without_pair\": \"(a @ ~ b) + - c + d ** e\",\n      \"changed_ast\": [\n        \"+\",\n        [\n          \"+\",\n          [\n            \"@\",\n            \"a\",\n            [\n              \"~\",\n              \"b\"\n            ]\n          ],\n          [\n            \"-\",\n            \"c\"\n          ]\n        ],\n        [\n          \"**\",\n          \"d\",\n          \"e\"\n        ]\n      ]\n    }\n  ],\n  \"optimization_states\": 18\n}\n"
+      }
+    ],
+    "P14": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify_core.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.112,
+        "output": "{'squares': 576, 'switches': 3456, 'whole_rejected': 1728}\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 4.587,
+        "output": "MIDI 1, 6 parts + conductor; decoded 72 note-on/off pairs across the two takes\nPCM 32 kHz, 16-bit; A/B changed only beats 1,2,6; one silent beat between takes\nA/B diagnostic: masked pair, unchanged selection, same revision, and audible solo distinguished\nExact inverse, multi-revision branch, whole-cycle exclusion, no clobber, and forged trace checked\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify_contour.py"
+        ],
+        "exit_code": 0,
+        "seconds": 1.309,
+        "output": "All 168 ranked options match minimal valid column subsets and independent pitch-interval sums.\nBase and edited scores × open and looped phrases × smooth and angular ordering; whole-cycle case checked.\n"
+      }
+    ],
+    "P15": [
+      {
+        "command": [
+          "node",
+          "tests/engine.cjs"
+        ],
+        "exit_code": 0,
+        "seconds": 0.146,
+        "output": "Handout and greedy margins [\n  [ 'E1–E2', 0, 2 ],\n  [ 'D1–D2', 1, -2 ],\n  [ 'A2–A3', 0, -6 ],\n  [ 'B2–B3', 0, -6 ],\n  [ 'C2–C3', 0, -6 ],\n  [ 'D2–D3', 0, -6 ],\n  [ 'E2–E3', 0, -6 ]\n]\nLine 15,16,17,18,19,20,21 score [ 4, 4 ]\nLine 16,15,17,18,19,20,21 score [ 6, 2 ]\nSmall empty-board value 2\n"
+      },
+      {
+        "command": [
+          "node",
+          "tests/oracle.cjs"
+        ],
+        "exit_code": 0,
+        "seconds": 0.318,
+        "output": "PASS 4096 drawn-edge subsets × every legal first move: 24576 net margins agree.\nEmpty 2x2 first player secures 3 of four boxes.\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "tests/browser.py"
+        ],
+        "exit_code": 0,
+        "seconds": 8.499,
+        "output": "PASS detached line comparison: 6-2, 4-4 and 2-6; complete playback without changing game\nPASS both exact endings switch 4-4 / 6-2 after a fork and reload\nPASS desktop 1280x850: exact handout 6-2, settled reload, undo, replay, branch, local keyboard move, rules Escape\nPASS touch 390x844: analysis, tapped handout, CPU double closure; no horizontal overflow\n"
+      }
+    ],
+    "P16": [
+      {
+        "command": [
+          "python",
+          "-B",
+          "verify_all.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.202,
+        "output": "5140 labelled requests over all shapes 0..3 by 0..3; 484 realizable\nForgery, input boundary, stable ties and alternative valid graph checks passed\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "check_paths.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.731,
+        "output": "DW-1: all three path pairs × hard/symbolic links rejected; every byte preserved.\nUnavailable sheet destination: existing certificate preserved.\n"
+      },
+      {
+        "command": [
+          "python",
+          "-B",
+          "check_variations.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.32,
+        "output": "All 1435 uniquely realizable and 905 multiply realizable labelled requests matched enumeration.\nEach alternative differs by exactly one 2-switch. Five forged uniqueness chains rejected.\n"
+      }
+    ]
+  }
+}

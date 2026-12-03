@@ -1,0 +1,14 @@
+{ cases: 14400, doubles: 1440, endpoints: 1200, oracle: 'PASS' }
+First crossing {"states":15,"par":2,"shortest":1,"winningPrograms":1,"example":"BA","orderMatters":true}
+Overnight express {"states":311,"par":3,"shortest":3,"winningPrograms":6,"example":"ACB","orderMatters":true}
+Return to sender {"states":1897,"par":4,"shortest":2,"winningPrograms":54,"example":"CEFB","orderMatters":true}
+The double shift {"states":13692,"par":5,"shortest":2,"winningPrograms":10,"example":"BEFCA","orderMatters":true}
+Last collection {"states":13694,"par":6,"shortest":6,"winningPrograms":6,"example":"BGCEDA","orderMatters":true}
+invalid/reused cards, exact endpoint exchange before simultaneous delivery: PASS
+BE times, seam addresses, both intermediate owners, CE exchange-before-stamp, no meeting, empty loads: PASS
+desktop: real keyboard, instructions, failed dispatch, undo, restored draft, stop/edit, delivery, deterministic replay, independently saved best: PASS
+all five routes solved through the visible browser controls: PASS
+malformed JSON, invalid deck indexes, forged completion, denied storage: PASS
+390×844 touch: queue, normal-motion pause/resume, complete delivery, advance, no horizontal overflow: PASS
+normal motion 1280px: BE 3/16 & 15/16 owners + seam, CE t=1 exchange then stamp, keyboard disclosure: PASS
+reduced motion 390px: BE 3/16 & 15/16 owners + seam, CE t=1 exchange then stamp, keyboard disclosure: PASS

@@ -1,0 +1,23 @@
+{
+  "exit": 3,
+  "report": {
+    "pages": [
+      {
+        "canvas": "http://127.0.0.1:8765/canvas/fragment-first",
+        "status": "pending",
+        "reason": "unsupported painting target"
+      },
+      {
+        "canvas": "http://127.0.0.1:8765/canvas/fragment-second",
+        "status": "pending",
+        "reason": "unsupported painting target"
+      }
+    ],
+    "totals": {
+      "written": 0,
+      "omitted": 0,
+      "pending_lines": 0,
+      "pending_pages": 2
+    }
+  }
+}

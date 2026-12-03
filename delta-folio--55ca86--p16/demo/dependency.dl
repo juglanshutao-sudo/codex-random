@@ -1,0 +1,5 @@
+# Build artefacts and their direct or transitive dependencies
+input dep/2
+output depends
+depends(A,B) :- dep(A,B).
+depends(A,C) :- depends(A,B), dep(B,C).

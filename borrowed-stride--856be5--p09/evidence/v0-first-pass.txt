@@ -1,0 +1,74 @@
+{
+  "map": "花砖巷",
+  "greedyReversals": 12,
+  "example": {
+    "path": [],
+    "acting": 0,
+    "options": [
+      {
+        "k": 0,
+        "own": "B4",
+        "rem": 4,
+        "forced": "C2",
+        "result": -1,
+        "without": 1
+      },
+      {
+        "k": 1,
+        "own": "C4",
+        "rem": 5,
+        "forced": "D1",
+        "result": 0,
+        "without": 1
+      }
+    ]
+  },
+  "winningTranscript": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0
+  ]
+}
+{
+  "map": "钟楼街",
+  "greedyReversals": 9,
+  "example": {
+    "path": [
+      0
+    ],
+    "acting": 1,
+    "options": [
+      {
+        "k": 0,
+        "own": "A2",
+        "rem": 6,
+        "forced": "B4",
+        "result": 0,
+        "without": 1
+      },
+      {
+        "k": 1,
+        "own": "C1",
+        "rem": 7,
+        "forced": "D3",
+        "result": 1,
+        "without": 1
+      }
+    ]
+  },
+  "winningTranscript": null
+}
+{
+  "map": "码头里",
+  "greedyReversals": 0,
+  "example": null,
+  "winningTranscript": null
+}

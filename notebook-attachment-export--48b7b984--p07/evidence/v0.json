@@ -1,0 +1,33 @@
+{
+  "source_sha256": "51ae8d8de92a030cda35422316dd7882dde395f7a329867b43fcc9dcf731568d",
+  "nbconvert": "7.17.2",
+  "nbformat": "5.11.1",
+  "html_embedded": [
+    {
+      "mime": "image/png",
+      "bytes": 2180,
+      "sha256": "5c9063b436cedf0567480fe487ece0d1479ea9545f310cba93fa184ccbab290d"
+    },
+    {
+      "mime": "image/svg+xml",
+      "bytes": 11002,
+      "sha256": "fec84a811b702cea424fe63b10cdf85583f04a0bf3d738f2d184344acd2e1c02"
+    }
+  ],
+  "extract_attachments_output": {
+    "assets/image.png": "fec84a811b702cea424fe63b10cdf85583f04a0bf3d738f2d184344acd2e1c02"
+  },
+  "pandoc_probe": [
+    [
+      "Image",
+      [
+        "attachment:ok",
+        ""
+      ]
+    ],
+    [
+      "Code",
+      "![fake](attachment:no)"
+    ]
+  ]
+}

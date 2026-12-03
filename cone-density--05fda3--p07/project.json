@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-05fda3b412-P07",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P07",
+  "category": "C",
+  "purpose": "现场土工实验室技术员",
+  "core_mechanism": "按设备标定批次扣除锥体底盘砂耗、从容器标定砂密度求试坑体积，用同测点独立含水样换算干密度并校验条件",
+  "main_user_action": "从标定量器到现场试坑逐次跟踪标定砂与开挖湿土",
+  "inputs_outputs": "标定容积与砂耗、现场前后砂重、挖土及含水称量→测点干湿密度、可追踪中间量与限制",
+  "project_path": "cone-density--05fda3--p07",
+  "title": "砂锥测点复核",
+  "version": "V4",
+  "status": "已通过独立复验",
+  "owner": "/root/p07",
+  "demo": "demo/dispersion.txt",
+  "run": "python cone.py reopen demo/dispersion.audit.json",
+  "verified_code_commit": "0e1328df2b08f89eee522e19e1f7a72bc3626388",
+  "claim_event": "20261202-05fda3b412/P07/1",
+  "review": "reviews/README.md"
+}

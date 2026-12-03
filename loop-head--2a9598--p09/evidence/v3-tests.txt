@@ -1,0 +1,23 @@
+test_exact_compatibility (test_decimal.DecimalInput.test_exact_compatibility) ... ok
+test_exact_resistance_lower_bound (test_decimal.DecimalInput.test_exact_resistance_lower_bound) ... ok
+test_invalid_exponents_and_special_values (test_decimal.DecimalInput.test_invalid_exponents_and_special_values) ... ok
+test_audit_recomputes_laws (test_hydraulics.HydraulicChecks.test_audit_recomputes_laws) ... ok
+test_cli_and_output (test_hydraulics.HydraulicChecks.test_cli_and_output) ... ok
+test_disconnected_status_and_floating_gauge (test_hydraulics.HydraulicChecks.test_disconnected_status_and_floating_gauge) ... ok
+test_independent_manufactured_heads (test_hydraulics.HydraulicChecks.test_independent_manufactured_heads) ... ok
+test_input_errors (test_hydraulics.HydraulicChecks.test_input_errors) ... ok
+test_parallel_edges (test_hydraulics.HydraulicChecks.test_parallel_edges) ... ok
+test_parallel_path_oracle_and_edit (test_hydraulics.HydraulicChecks.test_parallel_path_oracle_and_edit) ... ok
+test_two_reservoirs_with_zero_bridge (test_hydraulics.HydraulicChecks.test_two_reservoirs_with_zero_bridge) ... ok
+test_files_and_four_named_failures (test_reopen.ReopenTests.test_files_and_four_named_failures) ... ok
+test_large_head_cancellation_not_certified (test_reopen.ReopenTests.test_large_head_cancellation_not_certified) ... ok
+test_missing_data_and_fake_tolerance (test_reopen.ReopenTests.test_missing_data_and_fake_tolerance) ... ok
+test_relative_and_infeasible (test_reopen.ReopenTests.test_relative_and_infeasible) ... ok
+test_small_head_powers_real_flow (test_reopen.ReopenTests.test_small_head_powers_real_flow) ... ok
+test_tiny_parallel_flow (test_reopen.ReopenTests.test_tiny_parallel_flow) ... ok
+test_two_edits (test_reopen.ReopenTests.test_two_edits) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.035s
+
+OK

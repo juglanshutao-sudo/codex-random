@@ -1,0 +1,20 @@
+V1 receipt SHA256 c07ee161769235fbcbd0fb8fa832b298eb18f09ad06e9f040afac4fa6ebfb901
+output-path exit=2 输入或输出错误
+input-hardlink exit=2 输入或输出错误
+output-symlink exit=2 输入或输出错误
+missing-third-parent exit=2 输入或输出错误
+partial commit: old SVG restored, newly installed JSON removed, old proof intact; exit=2
+historical + new proof: {"verified": true, "leaves": 378, "stations": 9} proof bytes 1608
+tamper parameter exit=2 核验失败：receipt.stations[1].parameters[0].t[1] 数值不符
+tamper total exit=2 核验失败：receipt.total[0] 数值不符
+tamper status exit=2 核验失败：receipt.stations[8].status 不符
+tamper partition exit=2 核验失败：非对齐二进制子区间
+tamper source exit=2 核验失败：源文件 SHA-256 不符
+PH curve scale 1/10000000000000000000000000000 budget 3 leaves 3 statuses ['certified', 'coarse', 'coarse', 'coarse', 'coarse', 'existence_unresolved', 'out_of_range', 'out_of_range']
+PH curve scale 1/10000000000000000000000000000 budget 4096 leaves 72 statuses ['certified', 'certified', 'certified', 'certified', 'certified', 'existence_unresolved', 'out_of_range', 'out_of_range']
+PH curve scale 1 budget 3 leaves 3 statuses ['certified', 'coarse', 'coarse', 'coarse', 'coarse', 'existence_unresolved', 'out_of_range', 'out_of_range']
+PH curve scale 1 budget 4096 leaves 72 statuses ['certified', 'certified', 'certified', 'certified', 'certified', 'existence_unresolved', 'out_of_range', 'out_of_range']
+PH curve scale 10000000000000000000000000000 budget 3 leaves 3 statuses ['certified', 'coarse', 'coarse', 'coarse', 'coarse', 'existence_unresolved', 'out_of_range', 'out_of_range']
+PH curve scale 10000000000000000000000000000 budget 4096 leaves 72 statuses ['certified', 'certified', 'certified', 'certified', 'certified', 'existence_unresolved', 'out_of_range', 'out_of_range']
+horizontal x=8kt³, k 1 t for s=k exactly 1/2; SVG path M35.00000000,60.00000000 C35.00000000,60.00000000 35.00000000,60.00000000 655.00000000,60.00000000 marker x ['35.0', '112.5', '655.0']
+horizontal x=8kt³, k 1/10000000000000000000000000000 t for s=k exactly 1/2; SVG path M35.00000000,60.00000000 C35.00000000,60.00000000 35.00000000,60.00000000 35.00000000,60.00000000 marker x ['35.0', '35.0', '35.0']

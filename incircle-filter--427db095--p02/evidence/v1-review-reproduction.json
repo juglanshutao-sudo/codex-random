@@ -1,0 +1,398 @@
+[
+  {
+    "case": "literature_2^53",
+    "args": [
+      "--offset",
+      "9007199254740992",
+      "--count",
+      "48",
+      "--reps",
+      "1"
+    ],
+    "groups": {
+      "ordinary": {
+        "n": 48,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "inside": 22,
+          "outside": 26
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "ring": {
+        "n": 48,
+        "exact_cases": 4,
+        "exact_fraction": 0.08333333333333333,
+        "exact_stages": {
+          "orientation": 3,
+          "incircle": 1
+        },
+        "truth_labels": {
+          "outside": 28,
+          "inside": 16,
+          "degenerate": 3,
+          "on": 1
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "lower-x": {
+        "n": 48,
+        "exact_cases": 6,
+        "exact_fraction": 0.125,
+        "exact_stages": {
+          "orientation": 3,
+          "incircle": 3
+        },
+        "truth_labels": {
+          "outside": 20,
+          "inside": 22,
+          "degenerate": 3,
+          "on": 3
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "higher-x": {
+        "n": 48,
+        "exact_cases": 3,
+        "exact_fraction": 0.0625,
+        "exact_stages": {
+          "orientation": 3
+        },
+        "truth_labels": {
+          "outside": 32,
+          "inside": 13,
+          "degenerate": 3
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "local-before-offset": {
+        "n": 48,
+        "exact_cases": 4,
+        "exact_fraction": 0.08333333333333333,
+        "exact_stages": {
+          "orientation": 3,
+          "incircle": 1
+        },
+        "truth_labels": {
+          "outside": 35,
+          "inside": 9,
+          "degenerate": 3,
+          "on": 1
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0,
+        "rounded_back_to_unperturbed": 34
+      },
+      "line": {
+        "n": 48,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "inside": 48
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      }
+    }
+  },
+  {
+    "case": "method_zero",
+    "args": [
+      "--steps",
+      "0",
+      "--offset",
+      "0",
+      "--count",
+      "6",
+      "--reps",
+      "1"
+    ],
+    "groups": {
+      "ordinary": {
+        "n": 6,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "inside": 2,
+          "outside": 4
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "ring": {
+        "n": 6,
+        "exact_cases": 6,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "incircle": 6
+        },
+        "truth_labels": {
+          "on": 6
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "lower-x": {
+        "n": 6,
+        "exact_cases": 6,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "incircle": 6
+        },
+        "truth_labels": {
+          "on": 6
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "higher-x": {
+        "n": 6,
+        "exact_cases": 6,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "incircle": 6
+        },
+        "truth_labels": {
+          "on": 6
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "local-before-offset": {
+        "n": 6,
+        "exact_cases": 6,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "incircle": 6
+        },
+        "truth_labels": {
+          "on": 6
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0,
+        "rounded_back_to_unperturbed": 6
+      },
+      "line": {
+        "n": 6,
+        "exact_cases": 6,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "orientation": 6
+        },
+        "truth_labels": {
+          "degenerate": 6
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      }
+    }
+  },
+  {
+    "case": "method_positive",
+    "args": [
+      "--count",
+      "40",
+      "--reps",
+      "3",
+      "--scale",
+      "7",
+      "--steps",
+      "2",
+      "--offset",
+      "137438953472",
+      "--seed",
+      "3819"
+    ],
+    "groups": {
+      "ordinary": {
+        "n": 40,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "outside": 26,
+          "inside": 14
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "ring": {
+        "n": 40,
+        "exact_cases": 40,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "incircle": 40
+        },
+        "truth_labels": {
+          "on": 40
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "lower-x": {
+        "n": 40,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "outside": 17,
+          "inside": 23
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "higher-x": {
+        "n": 40,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "inside": 17,
+          "outside": 23
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "local-before-offset": {
+        "n": 40,
+        "exact_cases": 40,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "incircle": 40
+        },
+        "truth_labels": {
+          "on": 40
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0,
+        "rounded_back_to_unperturbed": 40
+      },
+      "line": {
+        "n": 40,
+        "exact_cases": 40,
+        "exact_fraction": 1.0,
+        "exact_stages": {
+          "orientation": 40
+        },
+        "truth_labels": {
+          "degenerate": 40
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      }
+    }
+  },
+  {
+    "case": "repro_2^53",
+    "args": [
+      "--offset",
+      "9007199254740992",
+      "--count",
+      "24",
+      "--seed",
+      "7",
+      "--reps",
+      "1"
+    ],
+    "groups": {
+      "ordinary": {
+        "n": 24,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "inside": 10,
+          "outside": 14
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "ring": {
+        "n": 24,
+        "exact_cases": 3,
+        "exact_fraction": 0.125,
+        "exact_stages": {
+          "incircle": 1,
+          "orientation": 2
+        },
+        "truth_labels": {
+          "inside": 10,
+          "on": 1,
+          "outside": 11,
+          "degenerate": 2
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "lower-x": {
+        "n": 24,
+        "exact_cases": 3,
+        "exact_fraction": 0.125,
+        "exact_stages": {
+          "incircle": 1,
+          "orientation": 2
+        },
+        "truth_labels": {
+          "inside": 11,
+          "outside": 10,
+          "on": 1,
+          "degenerate": 2
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "higher-x": {
+        "n": 24,
+        "exact_cases": 2,
+        "exact_fraction": 0.08333333333333333,
+        "exact_stages": {
+          "orientation": 2
+        },
+        "truth_labels": {
+          "outside": 13,
+          "inside": 9,
+          "degenerate": 2
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      },
+      "local-before-offset": {
+        "n": 24,
+        "exact_cases": 3,
+        "exact_fraction": 0.125,
+        "exact_stages": {
+          "incircle": 1,
+          "orientation": 2
+        },
+        "truth_labels": {
+          "outside": 14,
+          "inside": 7,
+          "on": 1,
+          "degenerate": 2
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0,
+        "rounded_back_to_unperturbed": 20
+      },
+      "line": {
+        "n": 24,
+        "exact_cases": 0,
+        "exact_fraction": 0.0,
+        "exact_stages": {},
+        "truth_labels": {
+          "inside": 24
+        },
+        "baseline_errors": 0,
+        "filtered_errors": 0
+      }
+    }
+  }
+]

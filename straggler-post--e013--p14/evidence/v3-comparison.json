@@ -1,0 +1,128 @@
+[
+  {
+    "position": "wire",
+    "policy": "messages",
+    "deliveries": 7,
+    "anti_sent": 1,
+    "direct": [],
+    "undo": 1,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "wire",
+    "policy": "direct",
+    "deliveries": 5,
+    "anti_sent": 0,
+    "direct": [
+      "wire"
+    ],
+    "undo": 1,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "ready",
+    "policy": "messages",
+    "deliveries": 7,
+    "anti_sent": 1,
+    "direct": [],
+    "undo": 1,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "ready",
+    "policy": "direct",
+    "deliveries": 6,
+    "anti_sent": 0,
+    "direct": [
+      "ready"
+    ],
+    "undo": 1,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "processed/child-in-flight",
+    "policy": "messages",
+    "deliveries": 9,
+    "anti_sent": 2,
+    "direct": [],
+    "undo": 2,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "processed/child-in-flight",
+    "policy": "direct",
+    "deliveries": 7,
+    "anti_sent": 1,
+    "direct": [
+      "wire"
+    ],
+    "undo": 2,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "processed/both",
+    "policy": "messages",
+    "deliveries": 9,
+    "anti_sent": 2,
+    "direct": [],
+    "undo": 3,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  },
+  {
+    "position": "processed/both",
+    "policy": "direct",
+    "deliveries": 9,
+    "anti_sent": 2,
+    "direct": [],
+    "undo": 3,
+    "commits": 5,
+    "match": true,
+    "state": {
+      "desk": 17,
+      "clearing": 17,
+      "ledger": 17
+    }
+  }
+]

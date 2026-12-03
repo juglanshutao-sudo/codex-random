@@ -1,0 +1,17 @@
+Correctly registered sealed picture from physical stamps (3,1,2,0 quarter-turns):
+.........
+......##.
+......#..
+.#######.
+.#..#..#.
+.#..#..#.
+.#..#..#.
+#########
+#...#.#.#
+Populations, union, common core: [32, 32, 32, 32, 32] 33 28
+Symmetric difference, pairwise: [[0, 2, 2, 2, 2], [2, 0, 2, 2, 2], [2, 2, 0, 2, 2], [2, 2, 2, 0, 2], [2, 2, 2, 2, 0]]
+Without stamp 1 possible approaches: ['A2→A1', 'C2→D2']
+Without stamp 2 possible approaches: ['C2→D2', 'E4→E3']
+Without stamp 3 possible approaches: ['C2→D2', 'E6→E5']
+Without stamp 4 possible approaches: ['C2→D2', 'A6→B6']
+All 256 orientation sets, every plate; exact matches: [((3, 1, 2, 0), 'C2→D2')]

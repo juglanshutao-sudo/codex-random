@@ -1,0 +1,7 @@
+{
+  "name": "满轨与长执行",
+  "slots": 8,
+  "instructions": {"A":0,"B":1,"C":7,"D":8,"E":0,"F":2,"G":3,"H":0},
+  "paths":{"odd":["A","C","E","G","H","A"], "even":["A","B","D","F","H","A"]},
+  "profiles":{"train":{"odd":6,"even":4},"holdout":{"odd":4,"even":6}}
+}

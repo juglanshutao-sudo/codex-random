@@ -1,0 +1,36 @@
+highest inherited fd 3 exit 0 initial token=51 final tokens=51
+stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "task", "line": 2, "status": "ok", "returncode": 0}
+{"type": "task", "line": 3, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 3, "counts": {"ok": 3}, "exit": 0}
+ stderr 
+events {"event": "acquire", "time_ns": 807205917689, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 807206307416, "line": 1, "slot": "implicit", "pid": 5977}
+{"event": "acquire", "time_ns": 807206343709, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "start", "time_ns": 807206577145, "line": 2, "slot": "fifo", "pid": 5978, "hex": "51"}
+{"event": "release", "time_ns": 807536673660, "line": 1, "slot": "implicit"}
+{"event": "release", "time_ns": 807536800728, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "acquire", "time_ns": 807536832606, "line": 3, "slot": "implicit"}
+{"event": "start", "time_ns": 807537223594, "line": 3, "slot": "implicit", "pid": 5979}
+{"event": "release", "time_ns": 807863901921, "line": 3, "slot": "implicit"}
+
+highest inherited fd 1026 exit 2 initial token=51 final tokens=51
+stdout {"type": "task", "line": 1, "status": "failed", "returncode": -15}
+{"type": "task", "line": 2, "status": "failed", "returncode": -15}
+ stderr seats: filedescriptor out of range in select()
+
+events {"event": "acquire", "time_ns": 807903134510, "line": 1, "slot": "implicit"}
+{"event": "start", "time_ns": 807905595272, "line": 1, "slot": "implicit", "pid": 5981}
+{"event": "acquire", "time_ns": 807905627900, "line": 2, "slot": "fifo", "hex": "51"}
+{"event": "start", "time_ns": 807907349998, "line": 2, "slot": "fifo", "pid": 5982, "hex": "51"}
+{"event": "release", "time_ns": 808158010971, "line": 1, "slot": "implicit"}
+{"event": "release", "time_ns": 808158551140, "line": 2, "slot": "fifo", "hex": "51"}
+
+argv case '\U0001f4da' exit 0 earlier-task-ran True
+stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+{"type": "task", "line": 2, "status": "ok", "returncode": 0}
+{"type": "summary", "total": 2, "counts": {"ok": 2}, "exit": 0}
+ stderr '📚\n'
+argv case '\ud800' exit 2 earlier-task-ran True
+stdout {"type": "task", "line": 1, "status": "ok", "returncode": 0}
+ stderr "seats: 'utf-8' codec can't encode character '\\ud800' in position 0: surrogates not allowed\n"

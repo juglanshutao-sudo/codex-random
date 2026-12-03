@@ -1,0 +1,5 @@
+all Gram entries zero | exit 1 | Audit failed: ('binary', 4, 'binary64', 0, 'CGS'): wrong Gram entry (1,1)
+worst tied entry | exit 1 | Audit failed: ('binary', 8, 'binary64', 26, 'CGS'): wrong Gram entry (2,3)
+duplicate coordinate | exit 1 | Audit failed: ('binary', 4, 'binary64', 0, 'CGS'): duplicate Gram coordinate (1,1)
+witness detached from row | exit 1 | Audit failed: witness-n8.json/CGS: mismatched witness field k
+wrong projection count | exit 1 | Audit failed: ('binary', 4, 'binary64', 0, 'CGS'): incorrect projection count

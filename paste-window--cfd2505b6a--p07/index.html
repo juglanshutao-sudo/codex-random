@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钢网孔尺 · 焊膏开口检查</title><link rel="stylesheet" href="style.css">
+</head><body><main>
+<header><div class="brand"><span aria-hidden="true" class="logomark"></span><div><h1>钢网孔尺</h1><p>焊膏层开口检查</p></div></div><div class="actions"><button id="demo">载入示例</button><button id="open" class="primary">打开 Gerber</button><input id="file" type="file" hidden></div></header>
+<section class="fileline"><div><span class="dot"></span><b id="filename"></b><span id="meta"></span></div><button id="settings">检查参数</button></section>
+<div id="alert" role="alert" hidden></div>
+<div id="results">
+<section class="workspace">
+<div class="drawing"><div class="drawinghead"><h2>开口分布</h2><span id="units"></span></div>
+<svg id="plot" role="img" aria-label="焊膏层等比例坐标图，横轴 X，纵轴 Y。通过下方明细表也可选择开口。"></svg>
+<div class="legend"><span><i class="ok"></i>符合门槛</span><span><i class="risk"></i>待复核</span><span><i class="picked"></i>当前开口</span></div></div>
+<aside><h2>钢网厚度</h2><div id="scenarios" class="thickness" aria-label="候选钢网厚度"></div>
+<div class="summary"><div><span id="count" class="big"></span><small id="total"></small></div><b>待复核开口</b></div>
+<div class="detailhead"><h2 id="selected" tabindex="-1"></h2><div class="navigate"><button id="prev" aria-label="上一个开口">←</button><button id="next" aria-label="下一个开口">→</button></div></div>
+<div id="detail"></div></aside>
+</section>
+<section class="inverse" aria-labelledby="inverse-title">
+<div><h2 id="inverse-title">全层厚度反算</h2><p id="bound" class="bound"></p><p id="candidate"></p><button id="use-candidate">查看该候选厚度</button></div>
+<div><label id="limit-label" for="limits"></label><div class="limit-controls"><select id="limits"></select><button id="locate">定位开口</button></div><p id="fixed"></p>
+<details id="web-details"><summary>查看固定间隙与源行</summary><ul id="fixed-pairs"></ul></details></div>
+</section>
+<section class="log"><div class="loghead"><div><h2>坐标明细</h2><p id="description"></p></div><div class="actions"><label><input id="only" type="checkbox" checked>只看待复核</label><button id="download">导出 CSV</button></div></div>
+<div class="scroll" tabindex="0" aria-label="开口明细表，可横向滚动"><table><thead><tr><th>开口 / 位号</th><th>坐标 X, Y（mm）</th><th>孔径</th><th>面积比</th><th>宽厚比</th><th>判据</th><th>源行</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+<dialog id="options"><form id="form"><h2>检查参数</h2><p>厚度与薄桥门槛以毫米计。比值等于门槛时通过。</p>
+<label>候选钢网厚度（用逗号分隔）<input name="thicknesses" required></label>
+<label>最小面积比 A / (P × t)<input name="area" type="number" min="0" max="10000" step="any" required></label>
+<label>最小宽厚比 w / t<input name="aspect" type="number" min="0" max="10000" step="any" required></label>
+<label>最小桥宽（mm）<input name="web" type="number" min="0" max="10000" step="any" required></label>
+<p id="paramerror" role="alert"></p><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">应用并重算</button></div></form></dialog>
+</main><script src="geometry.js"></script><script src="examples/demo.js"></script><script src="ui.js"></script></body></html>

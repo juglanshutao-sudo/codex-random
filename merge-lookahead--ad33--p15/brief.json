@@ -1,0 +1,60 @@
+{
+  "registration": {
+    "schema_version": "1.0",
+    "batch_id": "20261202-ad336fbe1d",
+    "project_id": "20261202-ad336fbe1d-P15",
+    "slot": "P15",
+    "owner": "/root/p15",
+    "name": "展望符合并镜",
+    "category": "G",
+    "claim_event_id": "ad33-claim-de2e23798-P15",
+    "transaction_id": "ad33-claim-de2e23798",
+    "claim_sequence": 1283,
+    "based_on_coordination_commit": "de2e237985f0d53bd8785093b64390fe184a9532",
+    "purpose": "展望符合并镜 · 在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+    "main_user_action": "小文法与 token 流，运行并检查冲突归因、规约轨迹",
+    "core_mechanism": "在规范 LR(1) 与按核心合并的 LALR 表之间追踪冲突动作的原始状态来源",
+    "inputs_outputs": "小文法与 token 流→冲突归因、规约轨迹",
+    "distinct_from_related_projects": [
+      "区别于表达式解析器，本作解释合并前后表项归属"
+    ],
+    "project_path": "merge-lookahead--ad33--p15",
+    "work_branch": "lab/20261202-ad336fbe1d",
+    "status": "claimed",
+    "last_material_progress_at": "2026-12-02T18:39:30.003158+00:00"
+  },
+  "research": {
+    "slug": "lalr-merge-diagnosis",
+    "title": "定位 LALR 状态合并引入的语法冲突",
+    "status": "拟选",
+    "purpose": "语言工具作者希望知道新文法的冲突原本就在 LR(1) 项目集中，还是由于多个 LR(1) 状态被合并而出现，从而定位应当调整的产生式。",
+    "mechanism": "从增广文法求 nullable、FIRST 及规范 LR(1) 闭包与转移，再按相同 LR(0) 核合并展望符。为 ACTION 项保留贡献它的原始状态和产生式，输出合并前后的冲突差异。",
+    "io": "输入无优先级覆盖的终结符声明、产生式和可选 token 流。输出稳定编号的冲突报告、核项目、展望符及其原始状态；无冲突的表可运行 token 流，输出接受结果与规约序列。",
+    "difficulties": [
+      "可空后缀会把外层展望符传入闭包；需迭代到不动点，否则会漏报。",
+      "合并后的动作要做去重并保留来源，才能区分规范 LR(1) 已有冲突和合并新增的 reduce/reduce 冲突。"
+    ],
+    "risk": "大型文法的规范 LR(1) 状态数会膨胀。首版面向小文法，显式设置状态和项目预算，超出时报告最后完成的状态和未完成分析。",
+    "validation_conditions": "固定 GNU Bison 版本，同一文法分别选 canonical-lr 和 lalr，关闭优先级覆盖。覆盖无冲突四则文法、经典 LR(1) 非 LALR(1) 文法、含可空后缀的文法及悬挂 else。",
+    "validation_method": "以 S→aAd|bAe|aBe|bBd、A→c、B→c 为例，核查规范表无冲突而合并后在 d、e 上各有一对竞争规约。与 Bison 报告按项目和展望符核对，忽略实现自定状态编号；对无冲突小文法穷举短 token 串比较接受结果。",
+    "value": "直接解释为什么合法的 LR(1) 文法会在常用解析器生成器里得到冲突，并能将一个报告还原为具体的原始状态对。",
+    "demand": "GNU Bison 手册收录了 LALR 合并造成的冲突案例；SQLite 真实使用 Lemon 生成 SQL 的 LALR(1) 解析器。",
+    "references": [
+      [
+        "GNU Bison 手册源稿",
+        "https://raw.githubusercontent.com/akimd/bison/master/doc/bison.texi",
+        "采用 Mysterious Conflicts 中的分层诊断思路，以及 canonical-lr 与 lalr 的对照开关。"
+      ],
+      [
+        "SQLite Lemon",
+        "https://www.sqlite.org/lemon.html",
+        "参照 SQLite 从文法生成 LALR 表的使用场景，限定输入为产生式和 token 流。"
+      ],
+      [
+        "PLY 解析器文档",
+        "https://ply.readthedocs.io/en/latest/ply.html",
+        "借鉴 parser.out 同时列项目、有效和被丢弃动作的可检查输出。"
+      ]
+    ]
+  }
+}

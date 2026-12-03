@@ -1,0 +1,99 @@
+[
+  {
+    "record": 1,
+    "id": "leap-day",
+    "identifiers": [
+      "leap-day"
+    ],
+    "raw008": [
+      "261203e19uu0229                         "
+    ],
+    "dates": [
+      {
+        "type": "e",
+        "date1": "19uu",
+        "date2": "0229"
+      }
+    ],
+    "verdict": "possible",
+    "problems": []
+  },
+  {
+    "record": 2,
+    "id": "partial-mask",
+    "identifiers": [
+      "partial-mask"
+    ],
+    "raw008": [
+      "261203s19u5                             "
+    ],
+    "dates": [
+      {
+        "type": "s",
+        "date1": "19u5",
+        "date2": "    "
+      }
+    ],
+    "verdict": "miss",
+    "problems": []
+  },
+  {
+    "record": 3,
+    "id": "one-event",
+    "identifiers": [
+      "one-event"
+    ],
+    "raw008": [
+      "261203q19631980                         "
+    ],
+    "dates": [
+      {
+        "type": "q",
+        "date1": "1963",
+        "date2": "1980"
+      }
+    ],
+    "verdict": "possible",
+    "problems": []
+  },
+  {
+    "record": 4,
+    "id": "partial-span",
+    "identifiers": [
+      "partial-span"
+    ],
+    "raw008": [
+      "261203d197u1978                         "
+    ],
+    "dates": [
+      {
+        "type": "d",
+        "date1": "197u",
+        "date2": "1978"
+      }
+    ],
+    "verdict": "possible",
+    "problems": []
+  },
+  {
+    "record": 5,
+    "id": "non-leap",
+    "identifiers": [
+      "non-leap"
+    ],
+    "raw008": [
+      "261203e19710229                         "
+    ],
+    "dates": [
+      {
+        "type": "e",
+        "date1": "1971",
+        "date2": "0229"
+      }
+    ],
+    "verdict": "unknown",
+    "problems": [
+      "impossible month/day '0229'"
+    ]
+  }
+]

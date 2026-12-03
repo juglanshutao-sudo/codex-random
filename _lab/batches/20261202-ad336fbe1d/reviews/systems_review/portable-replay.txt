@@ -1,0 +1,27 @@
+sh replay-final.sh P13 | exit 0
+Ran 8 tests in 0.002s
+PASS gcc 18 addresses 3 overlaps
+PASS clang 18 addresses 4 overlaps
+
+sh replay-final.sh P14 | exit 0
+Ran 9 tests in 1.208s
+PASS 4096 operand pairs, 12288 CRoaring result comparisons, highest bucket including uint32 max
+alternating 4097 [('and', 'bitmap', 4097), ('or', 'run', 8194), ('diff', 'bitmap', 4097)]
+
+sh replay-final.sh P15 | exit 0
+Ran 15 tests in 0.938s
+Ran 15 tests in 1.058s
+PASS Bison prefix ['op', 'cl', 'atom'] steps [('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('reduce', 3), ('shift', 'atom')] endpoint rules [6, 7]
+PASS Bison prefix ['op', 'cl', 'op', 'cl', 'op', 'cl', 'atom'] steps [('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('shift', 'op'), ('shift', 'cl'), ('reduce', 5), ('reduce', 3), ('reduce', 4), ('reduce', 4), ('shift', 'atom')] endpoint rules [6, 7]
+PASS budget and rejected candidate no_action
+
+sh replay-final.sh P16 | exit 0
+highest inherited fd 3 exit 0 initial token=51 final tokens=51
+highest inherited fd 1026 exit 0 initial token=51 final tokens=51
+RESULTS [(0, '51'), (143, '51'), (143, '51'), (143, '51')] expected [(0, '51'), (143, '51'), (143, '51'), (143, '51')]
+PASS fifo 12 leaves peak 3
+PASS pipe 12 leaves peak 3
+PASS nested cancellation and token multiset
+GNU make pipe exit 0 stdout --jobserver-auth=3,4 before 2b2b during=empty after 2b2b exit 129
+GNU make fifo exit 0 stdout --jobserver-auth=fifo:/tmp/GMfifo27045 before 2b2b during=empty after 2b2b exit 129
+PASS real pipe and FIFO token conservation under SIGHUP

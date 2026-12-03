@@ -1,0 +1,29 @@
+{
+  "chromium": "156.0.8078.79",
+  "regression_retap_paused": {
+    "chapter": 0,
+    "position": 0.06497732426303857,
+    "cues": [
+      {
+        "t": 0,
+        "mask": 1
+      }
+    ],
+    "mask": 1
+  },
+  "retap_while_playing": true,
+  "cross_chapter_restored": {
+    "chapter": 1,
+    "position": 0,
+    "cues": [
+      {
+        "t": 0,
+        "mask": 2
+      }
+    ],
+    "mask": 2
+  },
+  "saved_audition_return_preserves_draft": true,
+  "accept_cancel_overwrite_and_reset": true,
+  "late_decode_did_not_start_other_chapter": true
+}

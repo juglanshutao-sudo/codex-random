@@ -1,0 +1,43 @@
+{
+  "batch_id": "20261202-513aa26c7a",
+  "project_id": "20261202-513aa26c7a-P06",
+  "slot": "P06",
+  "title": "源卷抽条簿",
+  "category": "C",
+  "owner": "/root/p06",
+  "purpose": "为剪辑助理将线上套底前的 CMX3600 事件变成按源卷排列的素材拉片清单。",
+  "main_user_action": "导入视频直切单和卷库存，设前后余量，核对拉片段、回剪覆盖和源卷边缘不足。",
+  "core_mechanism": "将 EDL 的每个源卷半开源区间按余帧扩张并裁至实际卷边界，按卷并集生成最省帧数的拉片段；为每条剪辑反建相对于拉片段起点的帧位。",
+  "inputs_outputs": "CMX3600 直切 EDL、源卷起止 CSV、帧率与余量 → 带帧时码的 pull CSV、回剪映射、超边界诊断和源量统计。",
+  "keywords": [
+    "剪辑",
+    "EDL",
+    "源卷回剪"
+  ],
+  "project_path": "projects/source-reel-pulls--513aa26c7a--p06",
+  "status": "研发及独立复验通过",
+  "version": "V3",
+  "exploratory": false,
+  "run": "python3 -B pull.py samples/cut.edl samples/reels.csv --rate 25 --before 5 --after 4 --out demo-pulls",
+  "demo": "evidence/v3-replay.txt",
+  "review": "reviews/independent-final.md",
+  "checks": [
+    [
+      "verify.py"
+    ],
+    [
+      "evidence/replay_handoff.py"
+    ]
+  ],
+  "brief": "../../_lab/batches/20261202-513aa26c7a/briefs/P06.json",
+  "source_commits": {
+    "V1": "e3c2b921a13983b162c9ffc96d5c9795fac20404",
+    "V2": "029aec4ebc9dcc1bbe3da2d00fd5e8e555cf4183",
+    "V3": "5231dce12963c0f84f320ad8738f01f59d49a41f"
+  },
+  "review_reports": [
+    "reviews/independent-final.md"
+  ],
+  "result": "冻结帧与单轨重叠有逐事件诊断。仅用三段抽条与回剪表重建五镜头的 42 帧，逐帧一致。",
+  "counts_toward_demand_quota": true
+}

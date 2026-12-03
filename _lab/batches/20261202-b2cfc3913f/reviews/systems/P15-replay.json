@@ -1,0 +1,72 @@
+{
+  "project": "witness-bough--b2cf--p15",
+  "python": "3.12.14",
+  "unittest": "Ran 16 tests",
+  "checks": {
+    "rows_by_trees_checked": 105,
+    "best": 7,
+    "newick": [
+      "('A','B',('C',('D','E')));",
+      "('A',('B',('D','E')),'C');"
+    ],
+    "newick_labels_roundtrip": [
+      "A B",
+      "A''B",
+      "A_B",
+      "木"
+    ],
+    "winners": [
+      "T003",
+      "T006"
+    ],
+    "omitted_winners": [
+      [
+        "T006"
+      ],
+      [
+        "T003"
+      ],
+      [
+        "T003",
+        "T006"
+      ],
+      [
+        "T003",
+        "T006"
+      ],
+      [
+        "T003",
+        "T006"
+      ],
+      [
+        "T003",
+        "T006"
+      ],
+      [
+        "T003",
+        "T006"
+      ]
+    ],
+    "matrix_hash_matches": true,
+    "has_variant_words": {
+      "埠": true,
+      "津": true,
+      "客": true,
+      "人": true
+    },
+    "all_missing_seven": [
+      945,
+      945,
+      0,
+      0
+    ],
+    "invalid_cell": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "traceback": false,
+      "detail": [
+        "无法分析：位点 a，见证 B 的读法无效。缺文填 ?，歧义用 | 分隔"
+      ]
+    }
+  }
+}

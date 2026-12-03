@@ -1,0 +1,19 @@
+test_bad_input_fails_cleanly_then_valid_retry (test_cli.CliTest.test_bad_input_fails_cleanly_then_valid_retry) ... ok
+test_coarse_year_coverage_is_rejected (test_cli.CliTest.test_coarse_year_coverage_is_rejected) ... ok
+test_hand_threshold_event_and_evidence (test_cli.CliTest.test_hand_threshold_event_and_evidence) ... ok
+test_inclusive_window_edges_and_known_absent_station (test_cli.CliTest.test_inclusive_window_edges_and_known_absent_station) ... ok
+test_keep_flag_merges_member_segments (test_cli.CliTest.test_keep_flag_merges_member_segments) ... ok
+test_leap_month_row_missing_and_padding_ignored (test_cli.CliTest.test_leap_month_row_missing_and_padding_ignored) ... ok
+test_minimum_days_filters_events_only (test_cli.CliTest.test_minimum_days_filters_events_only) ... ok
+test_no_coverage_never_infers_missing_from_raw_rows (test_cli.CliTest.test_no_coverage_never_infers_missing_from_raw_rows) ... ok
+test_real_three_stations_agree_with_independent_oracle (test_cli.CliTest.test_real_three_stations_agree_with_independent_oracle) ... ok
+test_split_coverage_separates_gaps_and_bounds (test_cli.CliTest.test_split_coverage_separates_gaps_and_bounds) ... ok
+test_endpoint_sweep_matches_240_daily_ledgers (test_cli.SweepComparison.test_endpoint_sweep_matches_240_daily_ledgers) ... ok
+test_daily_full_roster_removals (test_sensitivity.ExtensionTest.test_daily_full_roster_removals) ... ok
+test_real_masked_copies_and_ordinary_station_filter (test_sensitivity.ExtensionTest.test_real_masked_copies_and_ordinary_station_filter) ... ok
+test_selection_scope_and_recovery (test_sensitivity.ExtensionTest.test_selection_scope_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.026s
+
+OK

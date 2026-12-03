@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {standard, moves, legal, solve} from '../engine.mjs';
+const board = standard();
+const count = moves(board,'W').length;
+assert.equal(count,2176);
+assert(legal(board,'W',[93,83,93]));
+assert(legal(board,'W',[60,61,60]));
+assert(!legal('W.#......','W',[0,2,0]));
+const trial = ['W.##','..##','#..#','##.B'].join('');
+const start = performance.now(), cache = new Map();
+const solution = solve(trial,'W',cache);
+const ms = Math.round(performance.now()-start);
+assert(ms < 2000);
+console.log(JSON.stringify({openingMoves:count,originShot:true,blockedLandingRejected:true,trial,free:trial.split('.').length-1,solution,states:cache.size,ms},null,2));

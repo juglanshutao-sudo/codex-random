@@ -1,0 +1,10 @@
+prefixed choice: root rank 7 DAG nodes 9
+choice 1 ['结点 6 · 第 1 轮 · (6, 6)', '  左方 #7 "y" → 8', '  对方没有同标号出边。']
+choice 2 ['结点 7 · 第 1 轮 · (6, 7)', '  左方 #6 "x" → 8', '  对方没有同标号出边。']
+choice 3 ['结点 8 · 第 1 轮 · (6, 8)', '  左方 #6 "x" → 8', '  对方没有同标号出边。']
+missing middle reply 2 错误：缺少合法的同标号防守边
+false root rank 2 错误：报告的剔除轮次有误
+cyclic positive incl unreachable [[0, 0], [1, 1], [1, 2], [2, 3]] walk ['  左方 #0 {"x": [2, false], "q": " τ "} → 1；可闭合至 (1, "b")、(1, "c")', '  右方 #0 {"q": " τ ", "x": [2.0, false]} → "b"；可闭合至 (1, "b")', '  右方 #1 {"q": " τ ", "x": [2, false]} → "c"；可闭合至 (1, "c")']
+missing unreachable but equivalent pair 2 错误：relation 未列出整个最大不动点
+space-preserving action perturbation -> False root rank 1
+3x3-state seed 69163: 42 pairs, false/true [32, 10] CLI/complete relation search mismatches 0

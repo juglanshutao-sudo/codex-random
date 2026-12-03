@@ -1,0 +1,170 @@
+{
+  "project": "cycle-wage--ad33--p04",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "tests": {
+      "cmd": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "test_adversarial_witnesses (test_cycles.Cycles.test_adversarial_witnesses) ... ok\ntest_certified_dag_empty_and_deep (test_cycles.Cycles.test_certified_dag_empty_and_deep) ... ok\ntest_clean_cli_and_isolated_verifier (test_cycles.Cycles.test_clean_cli_and_isolated_verifier) ... ok\ntest_graph_validation (test_cycles.Cycles.test_graph_validation) ... ok\ntest_one_vertex_parallel_loops (test_cycles.Cycles.test_one_vertex_parallel_loops) ... ok\ntest_sparse_periodic_exact_lengths (test_cycles.Cycles.test_sparse_periodic_exact_lengths) ... ok\ntest_tied_witnesses_and_potential_invariance (test_cycles.Cycles.test_tied_witnesses_and_potential_invariance) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.188s\n\nOK\n"
+    },
+    "demo": {
+      "cycle": [
+        "out-cheap",
+        "return"
+      ],
+      "mean": [
+        -3,
+        2
+      ]
+    },
+    "invalid": {
+      "cmd": [
+        "solve.py",
+        "examples/invalid.json"
+      ],
+      "code": 2,
+      "stdout": "",
+      "stderr": "输入错误：边 ID 必须是唯一的非空字符串\n"
+    },
+    "fixed_v_ratio_record": {
+      "graph": "examples/backpointer.json",
+      "target": 7,
+      "exact_k_costs": {
+        "3": 4,
+        "6": 7,
+        "7": 10,
+        "8": 9
+      },
+      "ratios": {
+        "3": "1",
+        "6": "1",
+        "7": "-1"
+      },
+      "minimizing_k": 6,
+      "suggested_length": 2,
+      "has_length_two_cycle": false,
+      "certified_cycle": [
+        "s-a",
+        "a-b",
+        "b-s"
+      ],
+      "certificate_mean": [
+        1,
+        1
+      ]
+    },
+    "order_effect": [
+      {
+        "n": 8,
+        "edges": 8,
+        "order": "forward",
+        "mean": [
+          0,
+          1
+        ],
+        "cycle": [
+          "stay"
+        ],
+        "bf_scans": 16,
+        "dp_scans": 1,
+        "verified": true
+      },
+      {
+        "n": 8,
+        "edges": 8,
+        "order": "reverse",
+        "mean": [
+          0,
+          1
+        ],
+        "cycle": [
+          "stay"
+        ],
+        "bf_scans": 56,
+        "dp_scans": 1,
+        "verified": true
+      },
+      {
+        "n": 32,
+        "edges": 32,
+        "order": "forward",
+        "mean": [
+          0,
+          1
+        ],
+        "cycle": [
+          "stay"
+        ],
+        "bf_scans": 64,
+        "dp_scans": 1,
+        "verified": true
+      },
+      {
+        "n": 32,
+        "edges": 32,
+        "order": "reverse",
+        "mean": [
+          0,
+          1
+        ],
+        "cycle": [
+          "stay"
+        ],
+        "bf_scans": 992,
+        "dp_scans": 1,
+        "verified": true
+      },
+      {
+        "n": 128,
+        "edges": 128,
+        "order": "forward",
+        "mean": [
+          0,
+          1
+        ],
+        "cycle": [
+          "stay"
+        ],
+        "bf_scans": 256,
+        "dp_scans": 1,
+        "verified": true
+      },
+      {
+        "n": 128,
+        "edges": 128,
+        "order": "reverse",
+        "mean": [
+          0,
+          1
+        ],
+        "cycle": [
+          "stay"
+        ],
+        "bf_scans": 16256,
+        "dp_scans": 1,
+        "verified": true
+      }
+    ],
+    "bounded_inputs_growing_output": {
+      "cmd": [
+        "solve.py",
+        "/tmp/tmpv8arcdo4"
+      ],
+      "code": 1,
+      "stdout_chars": 0,
+      "traceback": true,
+      "last_stderr": [
+        "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+      ]
+    }
+  }
+}

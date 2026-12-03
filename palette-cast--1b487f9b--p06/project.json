@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-1b487f9b-P06",
+  "batch_id": "20261202-1b487f9b",
+  "title": "字形取色清单",
+  "category": "C",
+  "core_mechanism": "连接 COLR v0 glyph→layer→CPAL index，辨认前景继承与色板替换",
+  "owner": "/root/p06",
+  "keywords": [
+    "彩色字体",
+    "COLR",
+    "CPAL",
+    "槽位反查",
+    "图层"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "run": "python palette_cast.py samples/soundings.ttf",
+  "demo": "evidence/v3-record.txt",
+  "review": "reviews/README.md",
+  "gallery_preview": "evidence/foreground-proof.png",
+  "validated_source_commit": "3e79f1e1d7ab0c2bde9e0b11beed3809ee5e77d1"
+}

@@ -1,0 +1,611 @@
+{
+    "meta": {
+        "format": 3,
+        "version": "7.12.0",
+        "timestamp": "2026-12-02T18:47:33.974861",
+        "branch_coverage": true,
+        "show_contexts": true
+    },
+    "files": {
+        "tariff.py": {
+            "executed_lines": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                9,
+                11,
+                14,
+                18,
+                19
+            ],
+            "summary": {
+                "covered_lines": 10,
+                "num_statements": 13,
+                "percent_covered": 71.42857142857143,
+                "percent_covered_display": "71",
+                "missing_lines": 3,
+                "excluded_lines": 2,
+                "percent_statements_covered": 76.92307692307692,
+                "percent_statements_covered_display": "77",
+                "num_branches": 8,
+                "num_partial_branches": 3,
+                "covered_branches": 5,
+                "missing_branches": 3,
+                "percent_branches_covered": 62.5,
+                "percent_branches_covered_display": "62"
+            },
+            "missing_lines": [
+                8,
+                10,
+                15
+            ],
+            "excluded_lines": [
+                18,
+                19
+            ],
+            "contexts": {
+                "1": [
+                    ""
+                ],
+                "14": [
+                    ""
+                ],
+                "18": [
+                    ""
+                ],
+                "19": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "2": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "3": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "4": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "5": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "7": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "9": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "11": [
+                    "test_tariff.py::test_rate[night]|run",
+                    "test_tariff.py::test_rate[storm]|run"
+                ],
+                "6": [
+                    "test_tariff.py::test_rate[storm]|run"
+                ]
+            },
+            "executed_branches": [
+                [
+                    3,
+                    4
+                ],
+                [
+                    5,
+                    6
+                ],
+                [
+                    5,
+                    7
+                ],
+                [
+                    7,
+                    9
+                ],
+                [
+                    9,
+                    11
+                ]
+            ],
+            "missing_branches": [
+                [
+                    3,
+                    5
+                ],
+                [
+                    7,
+                    8
+                ],
+                [
+                    9,
+                    10
+                ]
+            ],
+            "functions": {
+                "charge": {
+                    "executed_lines": [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        9,
+                        11
+                    ],
+                    "summary": {
+                        "covered_lines": 8,
+                        "num_statements": 10,
+                        "percent_covered": 72.22222222222223,
+                        "percent_covered_display": "72",
+                        "missing_lines": 2,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 80.0,
+                        "percent_statements_covered_display": "80",
+                        "num_branches": 8,
+                        "num_partial_branches": 3,
+                        "covered_branches": 5,
+                        "missing_branches": 3,
+                        "percent_branches_covered": 62.5,
+                        "percent_branches_covered_display": "62"
+                    },
+                    "missing_lines": [
+                        8,
+                        10
+                    ],
+                    "excluded_lines": [],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "4": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "6": [
+                            "test_tariff.py::test_rate[storm]|run"
+                        ]
+                    },
+                    "executed_branches": [
+                        [
+                            3,
+                            4
+                        ],
+                        [
+                            5,
+                            6
+                        ],
+                        [
+                            5,
+                            7
+                        ],
+                        [
+                            7,
+                            9
+                        ],
+                        [
+                            9,
+                            11
+                        ]
+                    ],
+                    "missing_branches": [
+                        [
+                            3,
+                            5
+                        ],
+                        [
+                            7,
+                            8
+                        ],
+                        [
+                            9,
+                            10
+                        ]
+                    ]
+                },
+                "dormant": {
+                    "executed_lines": [],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 1,
+                        "percent_covered": 0.0,
+                        "percent_covered_display": "0",
+                        "missing_lines": 1,
+                        "excluded_lines": 0,
+                        "percent_statements_covered": 0.0,
+                        "percent_statements_covered_display": "0",
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0,
+                        "percent_branches_covered": 100.0,
+                        "percent_branches_covered_display": "100"
+                    },
+                    "missing_lines": [
+                        15
+                    ],
+                    "excluded_lines": [],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "4": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "6": [
+                            "test_tariff.py::test_rate[storm]|run"
+                        ]
+                    },
+                    "executed_branches": [],
+                    "missing_branches": []
+                },
+                "trace_note": {
+                    "executed_lines": [
+                        19
+                    ],
+                    "summary": {
+                        "covered_lines": 0,
+                        "num_statements": 0,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 1,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100",
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0,
+                        "percent_branches_covered": 100.0,
+                        "percent_branches_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [
+                        19
+                    ],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "4": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "6": [
+                            "test_tariff.py::test_rate[storm]|run"
+                        ]
+                    },
+                    "executed_branches": [],
+                    "missing_branches": []
+                },
+                "": {
+                    "executed_lines": [
+                        1,
+                        14,
+                        18
+                    ],
+                    "summary": {
+                        "covered_lines": 2,
+                        "num_statements": 2,
+                        "percent_covered": 100.0,
+                        "percent_covered_display": "100",
+                        "missing_lines": 0,
+                        "excluded_lines": 1,
+                        "percent_statements_covered": 100.0,
+                        "percent_statements_covered_display": "100",
+                        "num_branches": 0,
+                        "num_partial_branches": 0,
+                        "covered_branches": 0,
+                        "missing_branches": 0,
+                        "percent_branches_covered": 100.0,
+                        "percent_branches_covered_display": "100"
+                    },
+                    "missing_lines": [],
+                    "excluded_lines": [
+                        18
+                    ],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "4": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "6": [
+                            "test_tariff.py::test_rate[storm]|run"
+                        ]
+                    },
+                    "executed_branches": [],
+                    "missing_branches": []
+                }
+            },
+            "classes": {
+                "": {
+                    "executed_lines": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        9,
+                        11,
+                        14,
+                        18,
+                        19
+                    ],
+                    "summary": {
+                        "covered_lines": 10,
+                        "num_statements": 13,
+                        "percent_covered": 71.42857142857143,
+                        "percent_covered_display": "71",
+                        "missing_lines": 3,
+                        "excluded_lines": 2,
+                        "percent_statements_covered": 76.92307692307692,
+                        "percent_statements_covered_display": "77",
+                        "num_branches": 8,
+                        "num_partial_branches": 3,
+                        "covered_branches": 5,
+                        "missing_branches": 3,
+                        "percent_branches_covered": 62.5,
+                        "percent_branches_covered_display": "62"
+                    },
+                    "missing_lines": [
+                        8,
+                        10,
+                        15
+                    ],
+                    "excluded_lines": [
+                        18,
+                        19
+                    ],
+                    "contexts": {
+                        "1": [
+                            ""
+                        ],
+                        "14": [
+                            ""
+                        ],
+                        "18": [
+                            ""
+                        ],
+                        "19": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "2": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "3": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "4": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "5": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "7": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "9": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "11": [
+                            "test_tariff.py::test_rate[night]|run",
+                            "test_tariff.py::test_rate[storm]|run"
+                        ],
+                        "6": [
+                            "test_tariff.py::test_rate[storm]|run"
+                        ]
+                    },
+                    "executed_branches": [
+                        [
+                            3,
+                            4
+                        ],
+                        [
+                            5,
+                            6
+                        ],
+                        [
+                            5,
+                            7
+                        ],
+                        [
+                            7,
+                            9
+                        ],
+                        [
+                            9,
+                            11
+                        ]
+                    ],
+                    "missing_branches": [
+                        [
+                            3,
+                            5
+                        ],
+                        [
+                            7,
+                            8
+                        ],
+                        [
+                            9,
+                            10
+                        ]
+                    ]
+                }
+            }
+        }
+    },
+    "totals": {
+        "covered_lines": 10,
+        "num_statements": 13,
+        "percent_covered": 71.42857142857143,
+        "percent_covered_display": "71",
+        "missing_lines": 3,
+        "excluded_lines": 2,
+        "percent_statements_covered": 76.92307692307692,
+        "percent_statements_covered_display": "77",
+        "num_branches": 8,
+        "num_partial_branches": 3,
+        "covered_branches": 5,
+        "missing_branches": 3,
+        "percent_branches_covered": 62.5,
+        "percent_branches_covered_display": "62"
+    }
+}

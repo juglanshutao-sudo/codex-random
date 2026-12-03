@@ -1,0 +1,54 @@
+{
+  "slug": "obs-media-rehome",
+  "title": "OBS 素材迁移台",
+  "category": "C",
+  "user": "迁移磁盘、重装系统或跨机交换 OBS 场景集合的直播制作者。",
+  "action": "提供原导出、本地媒体根和旧新目录映射，核对候选与歧义，把确定的本地媒体写入可重新导入的场景副本。",
+  "mechanism": "按原生来源 ID 与 schema 找到 image_source.file 和 ffmpeg_source 的本地文件；解析 Windows/Unix 路径，优先验证显式目录映射；按完整路径后缀缩小候选，同名冲突保留给人工显式绑定，输出逐处可审计差异。",
+  "io": "OBS 场景 JSON、目录映射、媒体树、可选人工绑定 → 修复副本、逐来源状态、尚缺或同名候选清单。",
+  "delta": "登记库与作品索引未检得 OBS 场景迁移。findingaid-pulls 重建馆藏容器链，bib-portage 产生引用子集；这里验证本地实际文件并修改场景内特定源属性、支持二次导入。",
+  "difficulties": [
+    "异系统路径、反斜杠、驱动器和大小写需要分别按原路径/目标文件系统语义处理。",
+    "多个源可指向同一对象，重名素材或非本地流不能被静默替换；须二次运行幂等并保持其余 JSON 值。"
+  ],
+  "unknown": "插件来源字段与 OBS 版本变化；首版仅承诺内建图片及本地 FFmpeg 媒体源。",
+  "validation": "取得 OBS 原生导出，安排两套同名图片、一个视频及一个网络源；移动文件树后运行，核实歧义留待绑定、网络 URL 完整；重导入 OBS 检查源图像和本地视频，再次执行应零改动。",
+  "conditions": "Python 标准库可实现，OBS 或其真实导出可独立核对。在没有 OBS 二进制时明确记录未做 GUI 原生导入。",
+  "value": "需求。迁盘用户可以批量修复已解释的链接，也能在重复文件名处决定正确版本。",
+  "refs": [
+    {
+      "url": "https://obsproject.com/kb/scene-collections",
+      "observation": "已读 OBS 官方场景集合文档，集合保存场景和源，并支持导入来自其他系统的集合。"
+    },
+    {
+      "url": "https://obsproject.com/kb/Media-Sources",
+      "observation": "已读原生媒体源属性表，其中 Local File 是文件模式；远端输入不能当本地素材扫描。"
+    },
+    {
+      "url": "https://obsproject.com/kb/Image-Sources",
+      "observation": "已读图片源 Image File 指向本机文件的属性定义。"
+    },
+    {
+      "url": "https://obsproject.com/forum/threads/search-directory-button-in-missing-files-dialogue-box-not-able-to-link-missing-files.154422/",
+      "observation": "已读原生搜索目录和逐源重连讨论，管理员解释两种操作，另有用户记录复制场景后的失败现象。"
+    }
+  ],
+  "demand": {
+    "url": "https://obsproject.com/forum/threads/migrating-obs-to-a-different-drive.182290/",
+    "date": "2024-11-29 发帖；2026-12-02 查阅",
+    "observation": "用户从机械盘迁移到 SSD，已复制文件但找不到批量修改 D 到 E 路径的方式；后续按 local_file 和 file 手工替换。项目推断是预检实际文件可防止同名误链。"
+  },
+  "query": [
+    "OBS",
+    "场景集合",
+    "迁移素材",
+    "媒体重连",
+    "路径修复",
+    "media relink",
+    "ffmpeg_source",
+    "image_source"
+  ],
+  "slot": "P07",
+  "code_directory": "obs-media-rehome--09cc1f--p07",
+  "owner": "/root/p07"
+}

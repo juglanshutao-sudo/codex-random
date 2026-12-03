@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P07",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P07",
+  "title": "磷光检片",
+  "category": "C",
+  "owner": "/root/p07",
+  "core_mechanism": "解释 CD+G 调色表、异或字块与滚屏控制，在目标时间重建索引画面",
+  "purpose": "卡拉 OK 资料归档者按时间提取图形轨并检查绘图指令",
+  "inputs_outputs": "CDG 包、时间 → 展示帧和指令时间表",
+  "summary": "按真实包时钟还原调色、异或字块和滚屏字幕。",
+  "path": "phosphor-cue--e013--p07",
+  "keywords": [
+    "phosphor-cue",
+    "C"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B phosphor.py batch examples/night-line.cdg --at 4.5 6.9 7.1 12.5 15.3 -o night-cues.zip",
+  "demo": "evidence/v3/contacts.png",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P07/README.md",
+  "verified_revision": "c1236a31ba9fa2a3a7f4d299941ceff9aa234340",
+  "research": false,
+  "documented_demand": true
+}

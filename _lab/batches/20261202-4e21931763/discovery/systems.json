@@ -1,0 +1,236 @@
+[
+  {
+    "role": "primary",
+    "slug": "port-duet",
+    "title": "端口二重奏",
+    "category": "G",
+    "purpose": "让程序语言学习者亲手接一张网，执行它，读出各输出端的自然数，并观察两个互不相交的活动对如何互换归约顺序。",
+    "action": "定义节点元数和规则、装入接线网，在可选活动对间逐步归约，或选择不同调度运行到正常形并核对输出。",
+    "mechanism": "每个节点一个主端口、若干有序辅助端口。只在主端口相连时匹配节点种类。用线性接口把规则右侧替换进旧网，保留自由边界和独立的闭合线圈。随附零/后继、加法、复制与擦除规则的可执行算例。",
+    "io": "符号声明、局部替换规则、具名输出端、初始接线、步数上限 → 各步变化的节点/边、部件数、活动表、输出网与结果。",
+    "difference": "目录及登记中 overlap-court 在字符串重叠处寻找公共后代，Thunk Ledger 用词法闭包与堆更新运行惰性表达式。此处规则的基本对象是保持端口线性的开放图，局部归约本身就是执行模型；检索 interaction net、主端口、图归约、active pair 无同机制。",
+    "hurdles": [
+      "把旧节点内部直连的接口连回新图，妥善表示不再连任何节点的闭合边，防止释放后引用。",
+      "拒绝重复无序左部、非线性和元数错误。不同调度分配内部编号的顺序可变，要按输出结构或带端口顺序的图同构比对。"
+    ],
+    "unknown": "调度若只展示步数，读者可能看不出哪里并行得起来；需要一张至少有两对独立归约并在后段汇合的实算例。",
+    "check": "在小自然数范围比较整数加法，另验复制/擦除和闭合线圈。对选定小网穷举终止调度，用独立端点表审计每步线性及接口，复核相邻两个独立归约的交换方块。燃料耗尽单报。",
+    "conditions": "Python 3 标准库可以实现 CLI 和 DOT/SVG 导出；所有算例离线。具名端口固定，节点元数有界，个别网允许不终止。无需 GPU。",
+    "value": "可探索的计算语义；未占需求或探索配额。",
+    "refs": [
+      {
+        "name": "Yves Lafont，Interaction Combinators",
+        "url": "https://chorasimilarity.wordpress.com/wp-content/uploads/2024/01/ic-lafont-1.pdf",
+        "viewed": "阅读原论文端口配对、活动对与闭合线圈段落",
+        "borrow": "以保留规则接口为审计标准，专测完全无节点的闭环。"
+      },
+      {
+        "name": "Inpla，Gentle Introduction",
+        "url": "https://github.com/inpla/inpla/blob/main/Gentle_introduction_Inpla.md",
+        "viewed": "阅读规则语法、名字恰出现两次的限制、流式列表例子",
+        "borrow": "给用户可编辑的可执行输入，错误精确到端口，提供可读的输出接口。"
+      },
+      {
+        "name": "HVM2，A Parallel Evaluator for Interaction Combinators",
+        "url": "https://github.com/HigherOrderCO/HVM2/blob/main/paper/HVM2.typst",
+        "viewed": "阅读 Syntax、主端口活动对示例与局部归约说明",
+        "borrow": "用分开的活动对展示调度自由，保留每次局部交换的轨迹，性能不对标 CUDA。"
+      }
+    ]
+  },
+  {
+    "role": "primary",
+    "slug": "triangle-toll",
+    "title": "倾角税",
+    "category": "B",
+    "purpose": "一款两人共用三色的桌游。提议落点的人要把选颜色的权利交给对手，只有一次机会可以独断。",
+    "action": "每手提案方选任意空内点和两种颜色，答方从中择一。提案方也能花掉自己整局仅有的一枚封印，直接指定此次颜色。每个刚完成的三色单位三角形给提案方一分，随后双方交换角色。",
+    "mechanism": "固定 Sperner 边界：三角顶点各异，边上的点只用端点两色，角边邻点取近端色，初始无全彩面。内点填满后按总分取胜，奇数个全彩面保证无平局。提供本地双人、内置对手、开局教程、结算与棋谱重放。",
+    "io": "棋盘和合法边界、点位、双色提案或封印、答方选色 → 逐格得分面、剩余封印、行动方与终局赢家。",
+    "difference": "Atropos 限制上手邻接位置且先造三色即输；本作任意内点落子、双色提案与对手答色、累计得分及封印形成另一套决策。盐议会的同时布子/浮动区域多数也与双方先后控制同一手的获益来源不同。检索 Sperner/斯佩纳/Atropos/三色三角无同机制。",
+    "hurdles": [
+      "双阶段搜索要考虑对手如何选色和封印是否值得在本手消耗。",
+      "最后一个顶点可一次完成多个面，归属应只计首次完成的面；生成初始边界须杜绝预置三色面。"
+    ],
+    "unknown": "经常提案却得不到分可能削弱中盘选择。要验证不同开局和至少两个必须前瞻的局面，观察贪心得分是否总能替代封印时机。",
+    "check": "穷举边长 4、5 的全部内点终局配色，用独立枚举器验奇数全彩面和分数守恒；对小局逆推全树验证最佳应答，给出一个提案两色导致不同预测终分的复盘和一个封印改变胜负的残局。大盘电脑用有限深度。",
+    "conditions": "离线浏览器或本地终端；可打印棋盘与两枚标记。同一设备热座；边长 4–7，小盘精确求解有显式上限。",
+    "value": "有限且可重玩的数学桌游；未占需求或探索配额。",
+    "refs": [
+      {
+        "name": "Burke、Teng，Atropos",
+        "url": "https://www.internetmathematicsjournal.com/article/1473.pdf",
+        "viewed": "阅读作者论文摘要及游戏规则段落",
+        "borrow": "用其最后落点限制与立即判负作既有规则对照，保留 Sperner 边界。"
+      },
+      {
+        "name": "MIT 6.7980，Brouwer and Sperner",
+        "url": "https://www.mit.edu/~6.7980/brouwer.html",
+        "viewed": "阅读边界条件、三色小三角奇数性和有向图奇偶论证",
+        "borrow": "将定理转为满盘分数不相等的验收条件，独立枚举面数。"
+      },
+      {
+        "name": "Elwyn Berlekamp，Dots-and-Boxes",
+        "url": "https://math.berkeley.edu/~berlek/cgt/dots.html",
+        "viewed": "阅读作者对封盒得分、连走及以总分为目标的说明",
+        "borrow": "借鉴局部完成即归属的可读性；本作每手固定交换角色，界面同时显示双面或三面归属。"
+      }
+    ]
+  },
+  {
+    "role": "primary",
+    "slug": "descent-seal",
+    "title": "递降印契",
+    "category": "G",
+    "purpose": "对一个小型自然数互递归程序给出可独立复查的终止证明，或定位目前抽象丢失下降信息的调用环。",
+    "action": "写带零分支与正数分支的函数，检查每次调用的参数来源，选择一个闭包矩阵，查看它通过哪些调用边合成，再由独立验证器重放。",
+    "mechanism": "参数只允许复制、排列、常量和在对应正数分支取前驱。保守地提取严格/弱/未知三个等级的跨调用弧；对带函数源目标的关系图按路径复合并饱和。每个幂等自环都须有严格下降对角元。仅对良基自然数语义发证明。",
+    "io": "一阶有限程序与资源上限 → 调用点矩阵、复合来源、全部幂等自环及下降位，或未获证明的环路和上限状态；可对具体自然数输入求值。",
+    "difference": "uncovered-case 的矩阵按构造子专门化查模式穷尽，stack-contours 的 Sethi–Ullman 算法规划求值栈，本题用互递归调用的关系复合证明不存在无限下降链。查 size-change termination/终止证明/幂等矩阵无同项。",
+    "hurdles": [
+      "从控制流证明 pred(x) 只能在 x>0 时被视作严格下降；合并路径时区分未知、弱、严格关系。",
+      "闭包增长可能过快；证书既要重放矩阵来源，又要验证闭包完整性。只列几个成功自环不足以证明程序。"
+    ],
+    "unknown": "多个函数交换参数后才出现下降时，最短原始调用链和抽象环路是否可被直观辨别。",
+    "check": "比较逐调用寻找固定下降位的朴素基线；提交可判的换参互递归、原样自调用、抽象信息不足和预算耗尽四类输入。独立程序从源重新提取图，核查包含全部生成元、闭包完整、各幂等自环确有严格对角；篡改/删边拒收，有限实跑仅作为样例。",
+    "conditions": "纯 Python 标准库；限定函数和参数数目，使用闭包项数上限；不把未证明等同于真实发散。",
+    "value": "可执行的静态语义和证书；未占需求或探索配额。",
+    "refs": [
+      {
+        "name": "Ben-Amram、Lee，Ranking Functions for Size-Change Termination II",
+        "url": "https://lmcs.episciences.org/1000/pdf",
+        "viewed": "阅读定义 2.9 及定理 2.11 的关系复合、幂等条件",
+        "borrow": "用严格边优先组合，核查幂等自环及严格对角。"
+      },
+      {
+        "name": "Agda.Termination.Termination",
+        "url": "https://agda.github.io/agda/Agda-Termination-Termination.html",
+        "viewed": "阅读接口文档对 completed call graph 和 self matrix 的条件",
+        "borrow": "区分程序抽象、闭包、判定三个环节；多函数交换参数作为样例。"
+      },
+      {
+        "name": "Arend termination checker",
+        "url": "https://arend-lang.github.io/documentation/language-reference/term-checker.html",
+        "viewed": "阅读调用矩阵可视化、SCC 和参数置换导致闭包规模增长的实例",
+        "borrow": "展示合成前后与调用来源；显示预算用尽并保留阶段统计。"
+      }
+    ]
+  },
+  {
+    "role": "primary",
+    "slug": "inkphase-discs",
+    "title": "黑白转色谱",
+    "category": "A",
+    "purpose": "一套可剪下旋转的三张黑白圆盘作品《开》《回》《错拍》。纸上的暗弧在观察线上排成不同节奏，观众可以揭开每一道环看到的明暗次序。",
+    "action": "选择一张图版、定位采样半径，手动推进或反走相位，比较相邻环节奏，导出原尺寸黑白圆盘、栓孔与整套折页。",
+    "mechanism": "同心带共用一个暗半圆，其余半圆布置各带原创的弧组。由实际矢量弧与定点观测线相交，求每圈遮黑区间、占空和逆转时间顺序。对应纸张上可旋转的 Benham 型图样。",
+    "io": "图版、半径、转向与相位 → 同一几何生成的纸盘 SVG、静止分相图、暗脉冲时间谱、A4 收藏折页。",
+    "difference": "volvelle-desk 借转角选择遮罩窗口文字，sidereal-wheel 借地平遮罩显示星星。这组只以黑白墨和暗弧的时间顺序构成作品。目录与登记检索 Benham/Fechner/贝纳姆/主观色/黑白转盘，无同机制。",
+    "hurdles": [
+      "把原型半周遮挡和原创节奏整合成三张可辨的构图，同时保证每条分带在图谱中找到相应时序。",
+      "过角度零点的弧与相位反转必须连续，印张裁切、孔位和手持尺寸可复核。"
+    ],
+    "unknown": "相同黑白图样在不同光照、转速和观者上可能形成不同色感。作品以黑白印张和实测几何时序可交付，主观体验若无实物观看记录则只列为待观察。",
+    "check": "对导出的成品 SVG 独立栅格化，按 360 或更多相位采样多个固定半径，与理论黑白区间比较；验白黑灰阶无色墨、各圈反向脉冲为正向倒序。审看三张纸样、手动读谱器和线段/边界放大图。",
+    "conditions": "SVG 与离线浏览器即可体验逐步读谱，实物可选纸张、打印机、转轴。默认静止手动转格，计算每圈客观时序；物理转盘、观察人和主观颜色单独记状态。",
+    "value": "印刷视觉艺术与感知体验；未占需求或探索配额。",
+    "refs": [
+      {
+        "name": "名古屋市科学馆，Illusional Disks",
+        "url": "https://www.ncsm.city.nagoya.jp/cgi-bin/en/exhibition_guide/exhibit.cgi?id=S215&key=B&keyword=Benham%27s+Top",
+        "viewed": "查看展品与说明，核对转速、光照和观察者影响",
+        "borrow": "图版把方向、半径、观察位置作为显式变量，保留个人色感的差别。"
+      },
+      {
+        "name": "Exploratorium，Benham’s Disk Post-Redesign Evaluation",
+        "url": "https://www.exploratorium.edu/sites/default/files/pdfs/PostRefurbReport_benhamsdisk_04.pdf",
+        "viewed": "阅读展件结构与观察评估目标",
+        "borrow": "沿用整块暗半盘与另一边断弧的构成；设计可单独观察并与另一环比较的交互。"
+      },
+      {
+        "name": "Tanabe 等，Neural correlates of subjective colors during Benham's top illusion",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20413448/",
+        "viewed": "阅读原研究摘要关于主观色与物理色对照，以及实验速度和样本量",
+        "borrow": "观众可自行记下看到的颜色，只用明暗相位作为软件可检测的真值。"
+      }
+    ]
+  },
+  {
+    "role": "reserve",
+    "slug": "nursery-truce",
+    "title": "堆上的停战线",
+    "category": "G",
+    "purpose": "用一段可编辑的引用搬移过程，逐拍看到一次增量标记中发生的漏标，并检查正确写屏障如何保住仍能从根访问的对象。",
+    "action": "编辑根和强边，交替执行用户写边与单步标记，选择插入写屏障或无屏障，检视 sweep 前后的精确可达对象并导出步序。",
+    "mechanism": "模拟单线程交错的白灰黑对象和有预算的扫描。根写入一律执行同等屏障，灰对象逐个原子扫描。黑对象指向白对象时，插入屏障将目标染灰。只有现有可达对象可被写入引用；标记期新对象采用已标记分配，扫除期限定无写入。",
+    "io": "根集合、有向对象引用图、合法 mutator/collector 步表和每步预算 → 标色前沿、写屏障动作、强不变量、可达性差异及第一处漏标位置。",
+    "difference": "weak-key-heap 在静态图上求 ephemeron 的最小不动点，此处只含强引用，重点是两类操作交错时黑白边如何破坏安全性。查 incremental GC/三色标记/写屏障仅见弱键堆等邻项。",
+    "hurdles": [
+      "重写根和新对象分配也会改变不变量，保持接口约束，杜绝模拟器凭对象 ID 复活垃圾。",
+      "暂时不可达的浮动垃圾可以留到下一周期。应以不误回收为安全断言，下一完整静止周期再查清理完整性。"
+    ],
+    "unknown": "一套小步模型能否把一次合法指针搬移造成的错误缩短到读者容易逐步检查的脚本。",
+    "check": "基于根做独立 BFS，当次 sweep 不能移除任何可达项。枚举两至四对象的短交错，保留关闭屏障时的可回放反例及打开时的对应轨迹；第二次静止收集清空浮动垃圾。",
+    "conditions": "单线程确定性抽象机器、有限对象和强边、离线 Python；无运行时接入及吞吐承诺。",
+    "value": "运行时内存管理的实验性教学系统；未占需求或探索配额。",
+    "refs": [
+      {
+        "name": "Dijkstra 等，On-the-fly garbage collection",
+        "url": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD630.html",
+        "viewed": "阅读原论文的交错进程、共同变动的数据区与周期边界",
+        "borrow": "把根、扫描以及修改引用分别放入同一条时间线，区分漏回收与误回收。"
+      },
+      {
+        "name": "Clements、Hudson，Eliminate STW stack re-scanning",
+        "url": "https://go.googlesource.com/proposal/+/master/design/17503-eliminate-rescan.md",
+        "viewed": "阅读项目设计文档中的插入、删除与混合写屏障伪代码及强弱不变量",
+        "borrow": "只实现带强不变量的插入屏障；解释每次指针写入触发的染色。"
+      },
+      {
+        "name": "Lua 5.4 Manual §2.5.1",
+        "url": "https://www.lua.org/manual/5.4/manual.html#2.5.1",
+        "viewed": "阅读小步标记扫描、步长和暂停说明",
+        "borrow": "提供不同扫描预算下同一脚本的对照，按处理对象数展示每步工作量。"
+      }
+    ]
+  },
+  {
+    "role": "reserve",
+    "slug": "commutation-quarry",
+    "title": "可交换的工序",
+    "category": "G",
+    "purpose": "给操作者两份工序记录，判断能否只交换相邻的互不干涉动作而彼此转换，并得到一条可执行的重排过程。",
+    "action": "输入字母表、相互独立的事件对和两串发生记录，查看可并行层及最终规范序，逐步重放交换见证，或定位无法交换先后的相依字母投影。",
+    "mechanism": "给相同标签的每次出现编号，按相依关系立有向边，拓扑分层计算 Cartier–Foata 形，按最小可用事件生成字典序正常形。等价时有界地给出相邻独立项交换串；不等价时报告不同计数或某个相依字母对的投影差异。",
+    "io": "字母表、无自环对称独立关系与两个词 → 并行层、可重放转换或投影反例，附有资源上限的交换清单。",
+    "difference": "history-witness 对并发对象真实时间序列验证可线性化，本题分析给定静态交换公理下两个词是否表示同一元素。Cartier/Foata/Mazurkiewicz/trace monoid/部分可交换/迹幺半群在登记与索引中均无同机制。",
+    "hurdles": [
+      "重复字母的序号不可与标签混淆，两个比较记录的相依投影必须包括单字母次数差。",
+      "并行层按依赖最长链计算，规范词则按逐步最小拓扑选择生成，简单把层内排序相连不一定字典序最小。"
+    ],
+    "unknown": "最坏情形转换见证有二次长度；需要既能在小例展开所有交换，又能在有界输出下保留可验证的结论。",
+    "check": "穷举小字母表和短词，用相邻独立交换 BFS 建等价类；核对正常形、投影反例与见证重放。逐层验证独立性及每个后层事件受上层某事件约束，并与 DAG 最长路径核对层数。",
+    "conditions": "纯 Python 标准库；文档给出有限词长和可展开交换次数，工作层高度假定单一单位时长及无限并行度。",
+    "value": "部分可交换代数与并发语义；未占需求或探索配额。",
+    "refs": [
+      {
+        "name": "SageMath，Trace monoids",
+        "url": "https://doc.sagemath.org/html/en/reference/monoids/sage/monoids/trace_monoid.html",
+        "viewed": "阅读独立关系、dependence graph、Foata 与 lex 正常形的文档例子",
+        "borrow": "对照文档给出的公开输入与规范形，在本项目额外提供正反证据。"
+      },
+      {
+        "name": "Xavier Viennot，Commutations and Heaps of Pieces",
+        "url": "https://viennot.org/abjc2-ch1.html",
+        "viewed": "查看课程分章表与堆的高度层、Foata 规范分解章节",
+        "borrow": "把对应发生编号放入可读的偏序层次，核查直接支撑关系。"
+      },
+      {
+        "name": "Computing the average parallelism in trace monoids",
+        "url": "https://arxiv.org/abs/cs/0112012",
+        "viewed": "阅读论文关于字长、堆高度、Cartier–Foata 层数和并行耗时假设的说明",
+        "borrow": "仅在单位持续时间且无限并行的模型解释层数，核对自由交换和完全相依两端。"
+      }
+    ]
+  }
+]

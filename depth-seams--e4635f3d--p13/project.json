@@ -1,0 +1,34 @@
+{
+  "slot": "P13",
+  "title": "雾中插景 · Depth Seams",
+  "category": "G",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P13",
+  "owner": "/root/p13",
+  "claim_event": "20261202-e4635f3d/P13/1",
+  "claim_sequence": 1656,
+  "path": "depth-seams--e4635f3d--p13",
+  "core_mechanism": "逐像素按 Z、ZBack 与表面深度切开均匀介质区间，按消光系数合并共占区间，用预乘色从前向后合成表面及体样本。",
+  "purpose": "让合成人员把实心招牌插进已有的雾层，移动其深度并逐像素解释前后遮挡。",
+  "main_user_action": "载入雾、灯牌和栅栏的样本图，合并两层体积，在雾中间插入或移动牌面，用不透明前景挖去后景，展开一个像素的贡献并导出新深图及平面图。",
+  "inputs_outputs": "带格式版本的逐像素深样本 JSON（面样本和有限均匀体）与层操作 → 分段深样本 JSON、线性 RGBA、可视 PNG、像素贡献轨迹。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V3",
+  "verified_code": "26a2456f76a60113415d645fff4a5237a22bb2b0",
+  "run": "python depth_seams.py trace examples/one-ray.deep.json 0 0",
+  "demo": "evidence/fence-crossing.png",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P13-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/bench",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P13-practical-final.md",
+      "code": "26a2456f76a60113415d645fff4a5237a22bb2b0"
+    }
+  ],
+  "scope": "在深像素的体积区间中插层、移动与遮挡，可追踪像素的贡献并重开合成。",
+  "limits": "本项目的版本化交换格式与实心前景遮罩经过验证，完整 OpenEXR 互操作不在范围内。"
+}

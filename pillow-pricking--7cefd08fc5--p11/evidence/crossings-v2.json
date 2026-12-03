@@ -1,0 +1,92 @@
+[
+  {
+    "case": "all / Indigo over Copper",
+    "xy": [
+      8.98,
+      13.2
+    ],
+    "rgb": [
+      68,
+      94,
+      141
+    ],
+    "expected": [
+      68,
+      94,
+      141
+    ],
+    "match": true
+  },
+  {
+    "case": "Copper below Indigo",
+    "xy": [
+      8.98,
+      13.2
+    ],
+    "rgb": [
+      169,
+      173,
+      156
+    ],
+    "expected": [
+      169,
+      173,
+      156
+    ],
+    "match": true
+  },
+  {
+    "case": "Copper above Sage",
+    "xy": [
+      10,
+      14.1333
+    ],
+    "rgb": [
+      171,
+      72,
+      45
+    ],
+    "expected": [
+      171,
+      72,
+      45
+    ],
+    "match": true
+  },
+  {
+    "case": "Indigo above Copper",
+    "xy": [
+      8.98,
+      13.2
+    ],
+    "rgb": [
+      68,
+      94,
+      141
+    ],
+    "expected": [
+      68,
+      94,
+      141
+    ],
+    "match": true
+  },
+  {
+    "case": "Plum outside site 1 on its incoming route",
+    "xy": [
+      38.76,
+      9.25
+    ],
+    "rgb": [
+      134,
+      76,
+      112
+    ],
+    "expected": [
+      134,
+      76,
+      112
+    ],
+    "match": true
+  }
+]

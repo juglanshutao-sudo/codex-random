@@ -1,0 +1,5 @@
+V1 f491df993a66eefaccb07e18b9bcd5dd1abbe24e / independent reviewer A / Python 3.12.14
+('independently reopened and compared with source listxml', {'boot.u2': (2628, '69f8a30a', '040a0557a65b796a0342713e50f74b4e98e8cf21'), 'tiles-j.u4': (1332, 'da6a7443', '06ed6411d33fd6f52cc8afe57d1c6d4a7ea38ddc'), 'pattern.u8': (1645, 'a0db23cc', '72bddd846c3a184e496bf9a43f1fc62ad13f4a44')})
+('archive SHA-256', '5326e6364c10ee750d3e65dcdfafd0fc527d28deb3f61bc2389b4b47be4d3d19')
+('mixed', 'exit', 1, 'blockers', ['Unsupported CHD dependency: clockj'], 'members', [], 'outputs', ['audit.json'])
+('missing only', 'exit', 1, 'blockers', ['Missing required ROM: tiles-j.u4', 'Missing required ROM: pattern.u8'], 'members', [('boot.u2', True, 0), ('tiles-j.u4', False, 0), ('pattern.u8', False, 1)], 'outputs', ['audit.json'])

@@ -1,0 +1,14 @@
+models=2 positive=2 allowed=1
+omit Center: 1
+omit North: 2
+omit South: 1
+{
+  "total": 2,
+  "fixed_station_compatible": 2,
+  "original_allowed": 1,
+  "possible": 1,
+  "all_offsets": 1
+}
+f	g	a	b	angle_deg	status	station evidence
+0.0	-3.0	5.0	5.0	0.0	allowed	
+0.0	3.0	5.0	5.0	0.0	negative	North: live frame 1 [2.500000,3.000000] overlap=0.500000s

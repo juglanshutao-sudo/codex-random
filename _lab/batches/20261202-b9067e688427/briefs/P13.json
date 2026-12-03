@@ -1,0 +1,47 @@
+{
+  "slug": "odd-islands",
+  "title": "奇数孤岛 · 一般图配对证书",
+  "category": "G",
+  "goal": "社团活动组织者输入哪些人愿意搭档，找到最多的一对一组合，并能向落单者说明为什么无法再多配一对。",
+  "action": "导入无向兼容边，求最大配对，然后打开证书检查拆除哪些顶点会暴露多个奇数分量。",
+  "mechanism": "Edmonds 交替森林处理非二分图中的奇圈，收缩花并提升增广路。用暴露顶点集合的 Gallai–Edmonds 分解构造障碍集 X，可用删点再求匹配识别可能暴露的点。独立检查器只检查边合法、端点互斥和 2|M|=|V|+|X|−odd(G−X)。",
+  "io": "带孤立点的无向简单图 JSON → 配对边、未配对姓名、障碍点、删除后各分量及奇偶、可离线复验的 JSON。",
+  "novelty": "20261201-68f0cdf3-P03 以二分匹配估计结构秩，20261201-6e0609a3-P13 回答偏好序里的稳定伴侣。这里输入是单侧人群的无偏好兼容图，结论是一般图的最大基数及不能超越的分量上界。",
+  "risks": [
+    "嵌套花展开时容易打乱交替奇偶或保留过期父指针。",
+    "森林局部标签若被误当障碍集，会让完美匹配或非连通实例产生错误上界。"
+  ],
+  "unknown": "障碍集用暴露点重复求解时，在面向人的中等图上代价多大？",
+  "check": "含花茎、嵌套奇圈、孤立点和多分量的固定样例，再穷举全部至 6 点的简单图，用不相交边集合的独立递归真值核对解数，并注入删证书点、改端点等错误。",
+  "conditions": "仅无权无向简单图，明确定义重复边、环和不存在顶点的输入诊断。验收至少有一例非空障碍集、一个真正触发收缩的例子，以及一例有完美匹配。",
+  "value": "Boost 和 JGraphT 均提供一般图最大基数匹配及验证接口。这里把同一个可核验上界翻译成具体参与者和奇数组，方便排组复查。",
+  "refs": [
+    {
+      "title": "Boost Graph checked maximum matching",
+      "url": "https://www.boost.org/latest/libs/graph/doc/html/graph/algorithms/network_flow/maximum_matching.html",
+      "note": "文档给出经检查的 API，描述从奇分量与 Tutte–Berge 等式独立核验。"
+    },
+    {
+      "title": "JGraphT DenseEdmondsMaximumCardinalityMatching",
+      "url": "https://jgrapht.org/javadoc/org.jgrapht.core/org/jgrapht/alg/matching/DenseEdmondsMaximumCardinalityMatching.html",
+      "note": "Java API 对一般图实现 Edmonds 算法，给出最优性上界公式。"
+    },
+    {
+      "title": "ETH Zürich Matching Problems, theorem 3.25",
+      "url": "https://ethz.ch/content/dam/ethz/special-interest/math/operations-research/ifor-dam/documents/Zenklusen/script_netIntOpt/script_netIntOpt.pdf",
+      "note": "讲义推导删点集造成奇分量的上界，给出证书为何足够的证明。"
+    }
+  ],
+  "query": "blossom|Tutte.?Berge|Gallai.?Edmonds|odd.?set.?cover|一般图匹配|奇圈收缩|奇数分量|带花树|奇集覆盖",
+  "group": "systems",
+  "selected": true,
+  "slot": "P13",
+  "directory": "odd-islands--b9067e--p13",
+  "history_lookup": {
+    "query": "blossom|Tutte.?Berge|Gallai.?Edmonds|odd.?set.?cover|一般图匹配|奇圈收缩|奇数分量|带花树|奇集覆盖",
+    "catalog_baseline": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
+    "registry_baseline": "e720bcf50aed1d46da2ad8a3c9e327b8cb175ad3",
+    "catalog_hits": [],
+    "registry_hits": []
+  }
+}

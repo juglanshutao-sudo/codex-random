@@ -1,0 +1,47 @@
+{
+  "slug": "swallow-stitch-card",
+  "title": "一线两面 · 燕归",
+  "category": "B",
+  "purpose": "为喜欢纸笔推理和针线的人设计双面穿线题。穿完时，正面出现燕翼，翻面后另一组针脚补完巢枝。",
+  "action": "在给定起孔起针，从一张双面路线卡选择下一孔，每穿一次翻面，覆盖两面的必走线且每条线只走一次；可在纸上穿线或在屏上点孔、翻卡与撤销。",
+  "mechanism": "每个孔共用一个物理位置而正、反面可走线集不同。每个有向操作是穿过一个孔并切换正反，状态保存当前孔、针尖所在面、必走边和可选边的占用。存在分岔时可依背面结构排除死路。",
+  "io": "输入为牌面、起孔、逐针孔号；输出为正背面线迹、用线顺序、未覆盖线索和可打印的孔样卡与分开存放的答案。",
+  "related": "核对 registry 20261201-2cf221aeab/P10 Threadletter 和 20261201-003cd6c1/P10 绳结版画。前者增广奇点后自动生成单面连笔，后者对平面交点赋予上下关系。此游戏由玩家在两张镜像孔图之间逐针换面，胜利取决于两面的各自必走边，翻牌会改变下一步。 新头 20261202-7cefd08fc5/P11 是四梭花边的交叉、扭转及固定针位，20261202-3eeb2655/P12 是把单面线图转成低跳针的机绣路线。二者没有翻面后的玩家分岔与双图目标。",
+  "difficulties": "限制可选边并设计会遇到正面可走、反面无解的分岔；背面点号与纸张翻转镜像必须一致，终图又要可辨。",
+  "unknown": "可玩的分岔是否仍让终图保留燕与巢的轮廓；要逐卡查看完整线迹并记录解数和替代路线。",
+  "validation": "为教学、双岔、燕归终局各枚举全部解；独立按孔号重放正反边，拒绝同面连走、重复边和漏线；实测屏上翻两次复位及双页打印的镜像孔位，导出编号解图核查图案。",
+  "requirements": "三张递进的原创正反图卡、点选与撤针、清楚的面别和镜像孔号、独立验解、分开的答案页；每题至少一组合法针序并说明为单解或多解。",
+  "value": "同一段线在两面留下不同的一半信息。玩家一边解题一边得到两幅互相呼应的线画，纸本无需计分员。",
+  "refs": [
+    {
+      "name": "Toronto Public Library · Froebel Collection Fonds，Box 9 Sewing",
+      "title": "Toronto Public Library · Froebel Collection Fonds，Box 9 Sewing",
+      "url": "https://tpl.ca/wp-content/uploads/sites/164/2025/09/frobel-collection-updated-may-2014.pdf#page=5",
+      "finding": "馆藏方卡先打孔，再以彩丝缝出渐趋复杂的图案。",
+      "application": "用预打孔卡和渐进三关，将一整张谜面交给动手者。",
+      "takeaway": "馆藏方卡先打孔，再以彩丝缝出渐趋复杂的图案。 用预打孔卡和渐进三关，将一整张谜面交给动手者。"
+    },
+    {
+      "name": "Royal School of Needlework · Running stitch",
+      "title": "Royal School of Needlework · Running stitch",
+      "url": "https://rsnstitchbank.org/stitch/running-stitch",
+      "finding": "图解展示起落针及跳过一段距离的基本走针，正、反面会轮流出现线段。",
+      "application": "单次点孔就是一次透过纸面的动作；翻面后标明针从哪个孔出来。",
+      "takeaway": "图解展示起落针及跳过一段距离的基本走针，正、反面会轮流出现线段。 单次点孔就是一次透过纸面的动作；翻面后标明针从哪个孔出来。"
+    },
+    {
+      "name": "Euler Archive · Solutio problematis ad geometriam situs pertinentis",
+      "title": "Euler Archive · Solutio problematis ad geometriam situs pertinentis",
+      "url": "https://scholarlycommons.pacific.edu/euler-works/53/",
+      "finding": "欧拉将每桥恰好经过一次的路线问题化为顶点度数，判断该桥图无解。",
+      "application": "把必走针段建成边，先作度数和连通性筛查，保留正反交替约束做完整枚举。",
+      "takeaway": "欧拉将每桥恰好经过一次的路线问题化为顶点度数，判断该桥图无解。 把必走针段建成边，先作度数和连通性筛查，保留正反交替约束做完整枚举。"
+    }
+  ],
+  "backup": false,
+  "pool": "art",
+  "slot": "P10",
+  "project_id": "20261202-c42c47b00d5e-P10",
+  "project_path": "swallow-stitch-card--c42c47--p10",
+  "owner": "/root/p10"
+}

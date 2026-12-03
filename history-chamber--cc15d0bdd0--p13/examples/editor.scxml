@@ -1,0 +1,20 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="shelf">
+  <state id="shelf">
+    <transition event="open" target="desk"/>
+    <transition event="resume.shallow" target="recentSection"/>
+    <transition event="resume.deep" target="recentPage"/>
+  </state>
+  <state id="desk" initial="inbox">
+    <onentry><log label="unlock desk"/></onentry>
+    <onexit><log label="lock desk"/></onexit>
+    <history id="recentSection"><transition target="inbox"><log label="first section"/></transition></history>
+    <history id="recentPage" type="deep"><transition target="proof"><log label="first proof"/></transition></history>
+    <transition event="close" target="shelf"><log label="archive cursor"/></transition>
+    <state id="inbox"><transition event="edit" target="editing"/></state>
+    <state id="editing" initial="draft">
+      <onentry><log label="mount copy"/></onentry>
+      <state id="draft"><transition event="check" target="proof"/></state>
+      <state id="proof"><onentry><log label="show marks"/></onentry></state>
+    </state>
+  </state>
+</scxml>

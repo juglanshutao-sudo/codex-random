@@ -1,0 +1,5 @@
+node phases() returns (a, b: int);
+let
+  a = b -> 7;
+  b = 3 -> a;
+tel

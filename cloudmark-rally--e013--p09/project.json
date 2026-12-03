@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P09",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P09",
+  "title": "云底折返",
+  "category": "B",
+  "owner": "/root/p09",
+  "core_mechanism": "有预测的移动热泡改变高度预算，按次序绕标记点，自主选取盘升和滑翔路线",
+  "purpose": "玩家在热气流退散之前完成滑翔打卡并返场",
+  "inputs_outputs": "关卡种子、飞行决策 → 完整航迹和抵达或迫降结局",
+  "summary": "选择热泡，规划高度与绕标次序，在日落前返航。",
+  "path": "cloudmark-rally--e013--p09",
+  "keywords": [
+    "cloudmark-rally",
+    "B"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -m http.server 41109",
+  "demo": "index.html",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P09/README.md",
+  "verified_revision": "525d92f213278a96cc99d483ea445397670035bf",
+  "research": false,
+  "documented_demand": false
+}

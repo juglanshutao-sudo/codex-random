@@ -1,0 +1,521 @@
+{
+  "format": "sundown-route-v1",
+  "yard": 6,
+  "name": "闭院末班",
+  "actions": "RUUDDRLRWRUUDUDUDUWRR",
+  "ending": "won",
+  "frames": [
+    {
+      "kind": "safe",
+      "after": {
+        "p": 23,
+        "phase": 4,
+        "posts": [
+          33,
+          24,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof",
+        4
+      ],
+      "nextShade": [
+        "roof",
+        1
+      ],
+      "pushed": 1,
+      "phase": 3,
+      "action": "R"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 16,
+        "phase": 5,
+        "posts": [
+          33,
+          24,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        4
+      ],
+      "nextShade": [
+        1
+      ],
+      "pushed": -1,
+      "phase": 4,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 9,
+        "phase": 6,
+        "posts": [
+          33,
+          24,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        4
+      ],
+      "nextShade": [
+        5
+      ],
+      "pushed": -1,
+      "phase": 5,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 16,
+        "phase": 7,
+        "posts": [
+          33,
+          24,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        5
+      ],
+      "nextShade": [
+        3
+      ],
+      "pushed": -1,
+      "phase": 6,
+      "action": "D"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 23,
+        "phase": 0,
+        "posts": [
+          33,
+          24,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 7,
+      "action": "D"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 24,
+        "phase": 1,
+        "posts": [
+          33,
+          25,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": 1,
+      "phase": 0,
+      "action": "R"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 23,
+        "phase": 2,
+        "posts": [
+          33,
+          25,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 1,
+      "action": "L"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 24,
+        "phase": 3,
+        "posts": [
+          33,
+          25,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof",
+        4
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 2,
+      "action": "R"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 24,
+        "phase": 4,
+        "posts": [
+          33,
+          25,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof",
+        1
+      ],
+      "pushed": -1,
+      "phase": 3,
+      "action": "W"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 25,
+        "phase": 5,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        1
+      ],
+      "nextShade": [
+        0
+      ],
+      "pushed": 1,
+      "phase": 4,
+      "action": "R"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 18,
+        "phase": 6,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof",
+        1
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 5,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 11,
+        "phase": 7,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof",
+        4
+      ],
+      "pushed": -1,
+      "phase": 6,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 18,
+        "phase": 0,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof",
+        5
+      ],
+      "nextShade": [
+        "roof",
+        4
+      ],
+      "pushed": -1,
+      "phase": 7,
+      "action": "D"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 11,
+        "phase": 1,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 0,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 18,
+        "phase": 2,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 1,
+      "action": "D"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 11,
+        "phase": 3,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 2,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 18,
+        "phase": 4,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 3,
+      "action": "D"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 11,
+        "phase": 5,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 4,
+      "action": "U"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 11,
+        "phase": 6,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 5,
+      "action": "W"
+    },
+    {
+      "kind": "safe",
+      "after": {
+        "p": 12,
+        "phase": 7,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        1
+      ],
+      "nextShade": [
+        5
+      ],
+      "pushed": -1,
+      "phase": 6,
+      "action": "R"
+    },
+    {
+      "kind": "won",
+      "after": {
+        "p": 13,
+        "phase": 0,
+        "posts": [
+          33,
+          26,
+          2,
+          28,
+          17,
+          30
+        ]
+      },
+      "nowShade": [
+        "roof"
+      ],
+      "nextShade": [
+        "roof"
+      ],
+      "pushed": -1,
+      "phase": 7,
+      "action": "R"
+    }
+  ]
+}

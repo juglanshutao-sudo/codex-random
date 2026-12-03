@@ -1,0 +1,58 @@
+{
+  "phases": 64,
+  "center_window_open": [
+    13,
+    40
+  ],
+  "tip_range": [
+    0.4512195121951237,
+    3.8694444444441984
+  ],
+  "max_disagreement": [
+    1.2656542480726785e-14,
+    0.0,
+    4.689582056016661e-13
+  ],
+  "replays": {
+    "0,0": {
+      "whole_texture_equal": true,
+      "mismatches": [],
+      "center_open": false,
+      "window_open": true
+    },
+    "0,3": {
+      "whole_texture_equal": true,
+      "mismatches": [],
+      "center_open": true,
+      "window_open": true
+    },
+    "4,3": {
+      "whole_texture_equal": true,
+      "mismatches": [],
+      "center_open": false,
+      "window_open": false
+    },
+    "1,6": {
+      "whole_texture_equal": true,
+      "mismatches": [],
+      "center_open": false,
+      "window_open": true
+    },
+    "4,7": {
+      "whole_texture_equal": false,
+      "mismatches": [
+        {
+          "row": 21,
+          "col": 8,
+          "actual": 53,
+          "chord_reference": 54,
+          "fine_chords_4096": 53,
+          "unrounded_fine_code": 53.49811152716056
+        }
+      ],
+      "center_open": false,
+      "window_open": false
+    }
+  },
+  "invalid_phase_exit": 2
+}

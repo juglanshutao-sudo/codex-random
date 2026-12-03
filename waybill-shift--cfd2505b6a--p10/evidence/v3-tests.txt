@@ -1,0 +1,15 @@
+test_actual_length_after_missed_drop (test_ledger.Cases.test_actual_length_after_missed_drop) ... ok
+test_concurrent_receipts (test_ledger.Cases.test_concurrent_receipts) ... ok
+test_empty_roster_and_invalid_face (test_ledger.Cases.test_empty_roster_and_invalid_face) ... ok
+test_initial_track_overfull_is_rejected (test_ledger.Cases.test_initial_track_overfull_is_rejected) ... ok
+test_missed_setout_can_be_delivered_at_next_shift_origin (test_ledger.Cases.test_missed_setout_can_be_delivered_at_next_shift_origin) ... ok
+test_no_pick_blocks_delivery_and_state_survives (test_ledger.Cases.test_no_pick_blocks_delivery_and_state_survives) ... ok
+test_two_shifts_process_restart_and_fourth_face (test_ledger.Cases.test_two_shifts_process_restart_and_fourth_face) ... ok
+test_concurrent_close_one_receipt_then_stale_rejected (test_handoff.ReceiptTests.test_concurrent_close_one_receipt_then_stale_rejected) ... ok
+test_reprint_after_delivery_and_restart (test_handoff.ReceiptTests.test_reprint_after_delivery_and_restart) ... ok
+test_upgrade_v2_and_continue (test_handoff.ReceiptTests.test_upgrade_v2_and_continue) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.103s
+
+OK

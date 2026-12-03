@@ -1,0 +1,918 @@
+[
+  {
+    "slug": "rook-embargo",
+    "title": "禁格如何挤掉排班",
+    "category": "F",
+    "goal": "研究禁配数量相同的任务表，判断冲突的行列位置怎样改变完整排列的个数。",
+    "action": "移动同数目的禁格，使其集中或散开，比较仍可行的排班比例并查看一个最小反例。",
+    "mechanism": "在禁格上计数每阶非攻击车数 r_k，交错求和 Σ(-1)^k r_k(n-k)!；按允许格逐行做位集 DP，穷举小排列给独立真值。",
+    "io": "输入方形禁止矩阵及重排族，输出车数、容斥各项、精确可排总数、占 n! 比例和等密度反例。",
+    "novelty": "核对 20261201-8c7d55fa-P15 的指派与对偶证书、20261201-68f0cdf3-P03 的结构秩上界。两者回答是否存在或秩的上界，本研究测量整个排班集合在禁格移动后缩减几何。",
+    "risks": [
+      "容斥大数抵消必须用任意精度整数。",
+      "把受限棋盘和允许棋盘弄反会使两种算法表面上给出截然不同的计数。"
+    ],
+    "unknown": "相同禁格数的矩阵中，哪些移动会增加或减少可排比例，哪组边际信息足以预测？",
+    "check": "4×4 两格禁用，同一行有 12 种可排，分属不同行列有 14 种。逐个比较 n≤7 的小表与枚举排列；行列重标号结果保持。",
+    "conditions": "空禁格、禁整行、对角禁格、同密度聚集与分散；对小表按行列度序列分组并寻找同组反例。",
+    "value": "排班设计者可分辨约束的数量与相互重叠程度，知道哪次换位保留更多可行方案。",
+    "refs": [
+      {
+        "title": "Holzmann, Permutations with Restricted Positions",
+        "url": "https://www.cs.uleth.ca/~holzmann/notes/rook.pdf",
+        "observation": "给出把禁格中非攻击车的放置数乘剩余阶乘，再容斥计数的公式。"
+      },
+      {
+        "title": "NIST DLMF §26.15",
+        "url": "https://dlmf.nist.gov/26.15",
+        "observation": "用排列矩阵解释禁位置问题，主对角线禁用提供错排控制组。"
+      },
+      {
+        "title": "MathWorld, Rook Polynomial",
+        "url": "https://mathworld.wolfram.com/RookPolynomial.html",
+        "observation": "完整矩形棋盘的系数是两项二项式与 k! 的乘积，可单独验证系数计算。"
+      }
+    ],
+    "query": "rook polynomial|rook-embargo|forbidden position|restricted permutation|车多项式|禁格|禁配排列|禁位|错排|二分指派",
+    "group": "science",
+    "selected": true,
+    "slot": "P01",
+    "directory": "rook-embargo--b9067e--p01"
+  },
+  {
+    "slug": "discordant-pairs",
+    "title": "相同净变化的两张配对表",
+    "category": "F",
+    "goal": "找到配对开关实验里，净变化相同却得到不同检验决定的最小表格。",
+    "action": "固定前后通过率或净改变量，改变同一对象的翻转次数，再观察 p 值和拒绝阈值。",
+    "mechanism": "对不一致对数 d=b+c 条件化，零假设下 b 服从 Bin(d,1/2)，比较精确双侧与双侧 mid-p；扫 d、备择方向概率并求实际拒绝率。",
+    "io": "输入配对 2×2 表、显著性水平与扫参范围，输出接受区域、条件大小与功效、同边际的分歧表。",
+    "novelty": "核对 20261201-heliograph-4e0021-P01 的单组二项区间覆盖和 20261201-88bbedb1-P02 的投票直方图枚举。此处未知信息是前后结果在同一对象上的配对方式，输出配对一致性改变检验决定的见证。",
+    "risks": [
+      "d=0 时需单列无方向信息；双侧中心格和同等极端概率容易重复计数。",
+      "把条件大小写成无条件大小会掩盖少见翻转数下 mid-p 的超额拒绝。"
+    ],
+    "unknown": "给定相同的边际通过数，在哪些不一致对数下，两种检验决定翻转？条件化后的超额拒绝界在哪里？",
+    "check": "d=5，b=5 时双侧精确 p=1/16，mid-p=1/32；在 α=.05 时该 d 的 mid-p 条件大小是 1/16。小 d 枚举全部 2^d 方向序列，并检查交换前后结果的对称性。",
+    "conditions": "无翻转、全同向、正反平衡、零假设与偏向备择；固定配对表边际比较不同交叉数。",
+    "value": "让配对评测人员判断同一净提升背后的翻转方向强度以及统计方法会否改变结论。",
+    "refs": [
+      {
+        "title": "Fagerland 等，配对数据 McNemar 检验",
+        "url": "https://link.springer.com/article/10.1186/1471-2288-13-91",
+        "observation": "原研究以完全枚举评估 mid-p、精确和渐近法的大小与功效，指出 mid-p 一般不保证显著性水平。"
+      },
+      {
+        "title": "statsmodels mcnemar",
+        "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+        "observation": "精确选项用二项分布，返回两种不一致计数中较小的数；近似法使用卡方。"
+      },
+      {
+        "title": "SciPy binomtest",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
+        "observation": "规定对给定次数、成功数和零假设成功率实施双侧检验，可用作 d>0 的外部对照。"
+      }
+    ],
+    "query": "McNemar|discordant.pair|mid.p|不一致对|配对二元|配对检验|二项区间|配对表",
+    "group": "science",
+    "selected": true,
+    "slot": "P02",
+    "directory": "discordant-pairs--b9067e--p02"
+  },
+  {
+    "slug": "lineage-horizon",
+    "title": "同均值的家谱会在哪一代消失",
+    "category": "F",
+    "goal": "用同均值的后代分布揭示期望家谱规模、截至某代消失、最终消失三者的差异。",
+    "action": "选择或编辑有限后代概率表与观察代数，将两组同均值家谱并排对照。",
+    "mechanism": "从 q0=0 迭代概率生成函数 q(t+1)=G(qt)，求 [0,1] 上最小不动点；独立卷积计算短期完整代规模分布。",
+    "io": "输入后代概率、有几条独立起始支系和期限，输出逐代消失质量、最终消失概率、尚待发生的消失质量与期望规模。",
+    "novelty": "核对 20261201-fadabdc2-P01 的越垒链首达及 20261201-a93e6c-P10 的空间分枝表现。这里状态是独立家谱的世代数量，问题是相同期望成长率下死亡质量与期限的关系。",
+    "risks": [
+      "临界过程收敛很慢，以迭代次数当充分精度会把期限值误报为最终值。",
+      "恒生一子的 G(s)=s 有整段不动点，普通数值求根会任意选根。"
+    ],
+    "unknown": "远期高期望能否伴随高消失概率，观察代数多长时，有限期限结论还与最终结论明显不同？",
+    "check": "均值均为 1.2：P(0,2)=(.4,.6) 的最终概率为 2/3，而 P(1,2)=(.8,.2) 的最终概率为 0。小代数完整卷积验证 G 的迭代；两初祖最终取 q²。",
+    "conditions": "亚临界、临界含零后代、临界恒一、超临界含或不含零；按代数与初祖数扫参。",
+    "value": "说明为什么平均增速无法单独推出家谱存续概率，并把有限跟踪产生的漏计量化。",
+    "refs": [
+      {
+        "title": "Lalley, Branching Processes",
+        "url": "https://galton.uchicago.edu/~lalley/Courses/312/Branching.pdf",
+        "observation": "从独立同分布后代和推导世代生成函数，在均值小于一时给出最终灭绝结论。"
+      },
+      {
+        "title": "Singh, The Galton–Watson Branching Process",
+        "url": "https://math.uchicago.edu/~may/REU2024/REUPapers/Singh.pdf",
+        "observation": "从一名始祖出发，并给出零或两个后代的二点模型，适合校验二次生成函数。"
+      },
+      {
+        "title": "Siegrist, Discrete-Time Branching Chains",
+        "url": "https://www.randomservices.org/random/markov/Branching.html",
+        "observation": "从多个初祖出发等价于独立过程之和，各代转移概率是后代分布的卷积幂。"
+      }
+    ],
+    "query": "Galton.Watson|branching.process|extinction|lineage.horizon|分枝过程|分支过程|灭绝概率|消失概率|首达",
+    "group": "science",
+    "selected": true,
+    "slot": "P03",
+    "directory": "lineage-horizon--b9067e--p03"
+  },
+  {
+    "slug": "serial-shelf",
+    "title": "看了几张书签能推断印量",
+    "category": "F",
+    "goal": "比较连续编号与留有空号的限量书签，查清抽样最大号用来估印量时的系统偏差。",
+    "action": "设置印量、抽取数和编号空档，在等概率不放回取样上比较最大号与修正估计量。",
+    "mechanism": "连续号时用组合数给出最大值的分布，在任意有序号码列表上按秩加权；以独立枚举样本子集核对每个估计量的偏差和平方误差。",
+    "io": "输入实际号码列表及抽样数，输出最大号概率律、估印量偏差与风险、样本无法区分的两种发行清单。",
+    "novelty": "核对 20261201-atlas-6e2fc8-P01 的批验截尾决策与 20261201-789b5e3a-P03 的捕获重捕。此处一次抽样通过号码极值推算总体，考查编号空档与实际件数的分离。",
+    "risks": [
+      "连续号的端点和有空号的件数是两个量，输出必须并列。",
+      "带偏号清单若仍按最大标签而非秩计算概率，会遗漏空档。"
+    ],
+    "unknown": "同样的空号数量在编号头部、中部或尾部时，修正估印量的误差何时超过直接用最大号？",
+    "check": "对连续 1..N，用 P(M=m)=C(m-1,k-1)/C(N,k) 及 E[(1+1/k)M−1]=N。把所有标签平移 h 后两种估计量分别增加 h 与 (1+1/k)h。",
+    "conditions": "k=1、k=N、稀疏及密集抽样、连续或带空号印签；构造同份观察可从不同印量产生的见证。",
+    "value": "让收藏档案人员评估连续编号这个约定对印量推断的实际影响。",
+    "refs": [
+      {
+        "title": "O'Neill, The Distribution of Order Statistics Under Sampling Without Replacement",
+        "url": "https://link.springer.com/article/10.1007/s44199-025-00125-y",
+        "observation": "推导有限总体秩统计量分布，并扩展到任意有限总体。"
+      },
+      {
+        "title": "Simon，离散端点估计的贝叶斯处理",
+        "url": "https://link.springer.com/article/10.1007/s00283-023-10274-6",
+        "observation": "讨论从连续序号的随机样本推断未知总体大小，明确推断依赖序号安排。"
+      },
+      {
+        "title": "MathWorld, German Tank Problem",
+        "url": "https://mathworld.wolfram.com/GermanTankProblem.html",
+        "observation": "给出最大序号的分布、最大似然估计及无偏修正，限定等概率无放回子集。"
+      }
+    ],
+    "query": "serial.endpoint|maximum.serial|German.tank|serial.shelf|序号推断|最大序号|总体端点|无放回|超几何",
+    "group": "science",
+    "selected": true,
+    "slot": "P04",
+    "directory": "serial-shelf--b9067e--p04"
+  },
+  {
+    "slug": "mantissa-window",
+    "title": "换单位后领先数字去了哪里",
+    "category": "F",
+    "goal": "找出有限量程内测量值的首位数字随单位变动的条件和严格不变的边界。",
+    "action": "在同一组正数上改变单位倍数及观察区间宽度，查看各数位质量从哪个十进位区间流入或流出。",
+    "mechanism": "分别为均匀对数和均匀线性分布按半开数位区间积分，计算理论频率与 Benford 基准的总变差；用确定性分位点抽样验证。",
+    "io": "输入分布、正数端点、换算因子，输出 1–9 的质量与来源区间、转换前后总变差、相位与宽度扫描图表。",
+    "novelty": "核对 20261201-8e47ad13-P03 的分布距离排名及 20261201-7ef6eccb27-P02 的浮点矩舍入。此处用分段区间长度解释单位换算引起的首位数迁移。",
+    "risks": [
+      "在精确十次幂和数字边界附近二进制舍入会错分；用十进制构造边界并定义半开区间。",
+      "有限抽样误差可能把完整对数周期的解析不变性误报为实质漂移。"
+    ],
+    "unknown": "随单位相位移动，不完整对数周期的哪个区间偏移最大？跨越很多十进位却保持线性均匀，能否仍大幅偏离？",
+    "check": "对数均匀跨整数个十进位时任意换算保持 log10(1+1/d)；任何正分布乘 10^k 不改数位；线性均匀 [1,10) 的各位概率恰为 1/9。",
+    "conditions": "完整与残缺十进位、对数与线性均匀、倍数 1 与 10^k 及非整倍数；用确定性分位点加密校验。",
+    "value": "让测量分析者知道单位换算敏感性如何取决于量程，并具体定位偏离发生的数位。",
+    "refs": [
+      {
+        "title": "Berger 与 Hill，Feller 推导检验",
+        "url": "https://arxiv.org/abs/1005.2598",
+        "observation": "作者以反例说明普通尺度或对数尺度的跨度大都不足以推出首位数字服从 Benford。"
+      },
+      {
+        "title": "Lesperance 等，首位数拟合",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0151235",
+        "observation": "论文按九类建立首位数分布，并说明均匀随机数表等资料可明显偏离。"
+      },
+      {
+        "title": "MathWorld, Benford's Law",
+        "url": "https://mathworld.wolfram.com/BenfordsLaw.html",
+        "observation": "给出每个十进制首位数的对数概率，并区分有效数字尺度不变与整个密度的尺度不变。"
+      }
+    ],
+    "query": "Benford|first.digit|leading.digit|mantissa.window|本福特|首位数|领先数字|数位分布",
+    "decision": "本次最新登记 20261202-88ba674b-P04 也研究首位数字的对数区间旋转；其目标是邻项联合频率，但为拉开两批探索的距离，本槽选择编号空档下的极值推断。",
+    "group": "science",
+    "selected": false
+  },
+  {
+    "slug": "stick-choices",
+    "title": "第二刀切哪一段",
+    "category": "F",
+    "goal": "量化两刀断棒实验中，仅改变第二刀的选段规则如何改变组成三角形的概率。",
+    "action": "在一组相同的随机数上切换按长度选段、固定选长段、等概率选段，并扫描随段长的选择倾向。",
+    "mechanism": "条件于第一次切点 u，比较第二刀落在可形成三角形区间的相对长度；一维积分对照二维网格计数，连续族取选段权重 L^a。",
+    "io": "输入选段策略、参数 a 和网格精度，输出三角形成功概率、按首刀位置拆解的贡献及误差。",
+    "novelty": "核对 20261201-003cd6c1-P03 的环面空间采样和 20261201-68f0cdf3-P02 的拉丁超立方积分。这里改变第二刀规则，得到不同的棒段联合分布与几何成功概率。",
+    "risks": [
+      "随机选点与等概率选段会产生不同条件密度。",
+      "离散网格恰落在半长边界时，应将退化三角形单列，并展示加密误差。"
+    ],
+    "unknown": "选段偏向的强度如何控制三角形概率，哪类第一刀对两种规则的差异贡献最大？",
+    "check": "按长选择对应两个全棒均匀点，成功率 1/4；固定长段是 2ln2−1；等概率选段是 ln2−1/2。二维网格加密验证三项。",
+    "conditions": "扫 a=0、1、趋向正无穷及偏向短段的负值；首刀接近端点、接近中点分别分层。",
+    "value": "让读者从切点分布看到一句“随机再切一刀”可对应多种相差显著的抽样机制。",
+    "refs": [
+      {
+        "title": "Holst, On the lengths of the pieces of a stick broken at random",
+        "url": "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/on-the-lengths-of-the-pieces-of-a-stick-broken-at-random/BC89D44B136BFD278717A2AE3D268E48",
+        "observation": "从均匀间距的次序统计量研究长短片段，可用最长片段判断是否能成三角形。"
+      },
+      {
+        "title": "Verreault, On the probability of forming polygons from a broken stick",
+        "url": "https://arxiv.org/abs/2107.09604",
+        "observation": "对 n−1 个随机点断棒的模型给出片段形成多边形的概率公式。"
+      },
+      {
+        "title": "Jandhyala, Second break on the longer piece",
+        "url": "https://vamshij.com/books/geometric_probability/read/7/",
+        "observation": "算出给定首次短段长度 x 时成功率 x/(1−x)，对比长段优先和全棒均匀两种规则的解析概率。"
+      }
+    ],
+    "query": "broken.stick|stick.break|random.spacings|stick.choices|断棒|折棒|折棍|三角形概率|几何采样",
+    "group": "science",
+    "selected": false
+  },
+  {
+    "slug": "role-proof",
+    "title": "作者贡献回签簿",
+    "category": "C",
+    "goal": "通讯作者在投稿前逐人确认贡献角色，并交付与确认记录一致的作者贡献声明。",
+    "action": "给每位贡献者勾选 CRediT 角色，记录确认，再修改一项分配以查看哪些人需要重新核对。",
+    "mechanism": "维护以本地稳定身份为键的贡献者–角色多对多表，对每个人的角色集合保存确认快照。比较当前分配与快照，生成新增、移除角色差异及可交付声明。",
+    "io": "本地名单、14 角色分配和确认事件 → 逐人复核单、待确认名单、按人或按角色组织的投稿文本。",
+    "novelty": [
+      "目录及登记中的 orcid-roll 从 Crossref 推断同一人并核对标识。本选题使用研究团队给出的身份和角色分配，解决投稿前变更及回签问题。"
+    ],
+    "risks": [
+      "同名或同缩写人员可能被错误合并。",
+      "角色变更后沿用旧确认会生成过期声明。"
+    ],
+    "unknown": "通讯作者能否从按人输入的分配准确交付按角色组织的期刊声明，并定位失效的确认。",
+    "check": "两位同名作者使用不同短标识且共享一个角色，均确认后只给第一人新增 Writing – review & editing，检查只有第一人需要重签和导出声明的角色逆索引。",
+    "conditions": [
+      "处理同名、多人同角色、一人多角色与空角色",
+      "修改分配后只使受影响人的确认过期",
+      "交付版本标明未确认人员或拒绝标记为已确认"
+    ],
+    "value": "减少投稿团队在多轮修订中逐行对比贡献说明的时间，并保留谁确认了哪一版的依据。",
+    "refs": [
+      {
+        "title": "NISO · How to implement CRediT",
+        "url": "https://credit.niso.org/implementing-credit/",
+        "observation": "多位贡献者能够兼任或共享角色，对角色分配应提供复核机会；贡献程度为可选项。"
+      },
+      {
+        "title": "PLOS One · Authorship",
+        "url": "https://journals.plos.org/plosone/s/authorship",
+        "observation": "通讯作者负责让全体作者查阅终稿并同意作者名单与贡献。"
+      },
+      {
+        "title": "Taylor & Francis · Author Contributions and CRediT",
+        "url": "https://jats.taylorandfrancis.com/jats-guide/topics/author-contributions-credit/",
+        "observation": "出版商示例将受控角色词与具体贡献者关联，展示了适合生成按人投递结果的结构。"
+      }
+    ],
+    "query": "contributorship|ORCID|CRediT[ .-](role|taxonomy)|作者贡献|贡献声明|贡献归属|作者角色|贡献者角色",
+    "group": "demand",
+    "selected": true,
+    "slot": "P05",
+    "directory": "role-proof--b9067e--p05"
+  },
+  {
+    "slug": "motif-shaping",
+    "title": "花样保留加减针单",
+    "category": "D",
+    "goal": "针织者在一行内均匀加减针，同时保持已有的麻花花样列及两端边针完整。",
+    "action": "标出不能移动或消耗的针位，指定操作类型和目标针数，得到可逐步跟织的本行说明。",
+    "mechanism": "在原行针位上枚举操作锚点，按加针方法区分插入间隙或消耗一针，减针占用相邻两针；约束避免花样和边针，用最小偏离均匀锚点的解生成逐段说明和新旧针位映射。",
+    "io": "本行活针数、目标针数、保留区间、M1/kfb/k2tog → 一行针法说明、各操作原针位、耗针与成针验算或无解条件。",
+    "novelty": [
+      "gauge-shaper 跨多行在衣片边缘按密度塑形，stitch-grammar 校核已有针谱；本题从本行目标和行内保留花样位置生成合法的新针法。"
+    ],
+    "risks": [
+      "把 kfb 和 M1 都视作无耗针操作。",
+      "两针并一针跨越保留区间或与邻近减针重复消耗同一针。"
+    ],
+    "unknown": "有多个不可改动花样岛时，能否在用户要求的单行中分散操作并验证耗针数。",
+    "check": "对有两个受保护花样区的 24 针行分别生成 3 个 kfb 或 3 个 k2tog，验证消耗恰为 24、输出 27 或 21，且保护针不受操作；为空间不足的行给出无解解释。",
+    "conditions": [
+      "保护边针和花样原针位",
+      "比较 M1、kfb、k2tog 的不同旧针消耗",
+      "小规模穷举真值对照可行性与偏差最小解"
+    ],
+    "value": "帮助改版针织者保留原有花样并在开织前发现无法在同一行完成的扩缩针要求。",
+    "refs": [
+      {
+        "title": "Thously · Knitting increase and decrease evenly",
+        "url": "https://thously.com/en/knitting-increase-decrease/",
+        "observation": "示例通过耗针与成针验算说明 M1、kfb 和 k2tog 的差异，并提示处理受保护的边针。"
+      },
+      {
+        "title": "Rowloft · Increase and decrease evenly",
+        "url": "https://rowloft.com/increase-decrease-calculator",
+        "observation": "已有工具把一次加减针换算成可读的重复段；平织边缘留半段间距。"
+      },
+      {
+        "title": "Utah State University Extension · Knitting handbook",
+        "url": "https://extension.usu.edu/utah4h/files/knitting-handbook.pdf#page=17",
+        "observation": "4-H 手册用前后针法示范如何利用同一旧针织出两针。"
+      }
+    ],
+    "query": "knit.*increas|stitch.grammar|gauge.shaper|编织.*加针|均匀加针|收针|放针|针织|保护花样",
+    "group": "demand",
+    "selected": true,
+    "slot": "P06",
+    "directory": "motif-shaping--b9067e--p06"
+  },
+  {
+    "slug": "board-cancel",
+    "title": "投袋赛回合判分簿",
+    "category": "C",
+    "goal": "社区投袋赛记分员在清板前核对双方四袋的最终落位，解决分数或下一回合开投权争议。",
+    "action": "每局末录入双方袋子最终落点，封存回合；有异议时修正指定回合并查看重算后的净分和开投队。",
+    "mechanism": "按终局袋位计算双方原始分，抵消相同分量，仅给单方加净分。平局传递已有开投权，首个到达或超过 21 的完整回合截断后续回合。",
+    "io": "先投队、逐回合每队四袋的洞内／板上／无分记录及修订 → 原始分、抵消值、累计赛分、开投权和胜方。",
+    "novelty": [
+      "历史 tenth-frame 追踪保龄球后续投球奖金。投袋赛以双方同回合最终袋位相抵并传递开投权，修订可能改变比赛结束回合。"
+    ],
+    "risks": [
+      "早期落点被后投袋撞移，若按投出时累加会误判。",
+      "修订早期回合造成先前结束点变化而保留无效后续结果。"
+    ],
+    "unknown": "无网络裁判席能否从回合见证重算比分，并在平局或改判后还原开投队。",
+    "check": "四袋终态形成 7 对 4，只给 A 加 3；下一回合 4 对 4 应由 A 继续开投。另设 A 已有 20 分，净得 3 时以 23 分完赛。",
+    "conditions": [
+      "每队每回合恰有四个有效终态",
+      "平回合双方不加分并保留开投权",
+      "达到或超过 21 时仅完整回合结算；修订后重新判定终局"
+    ],
+    "value": "每轮清板前提供双方可核对的分数凭据，修正一轮后无需人工重算整场。",
+    "refs": [
+      {
+        "title": "American Cornhole Organization · Official Rules",
+        "url": "https://americancornhole.com/rules/",
+        "observation": "第 3.5 节要求每回合结尾更新计分，允许分歧时请裁判，并要求判定分数前保留袋位。"
+      },
+      {
+        "title": "American Cornhole Association · Official Rules and Gameplay",
+        "url": "https://www.playcornhole.org/pages/rules",
+        "observation": "每队四袋，入洞得三分、在板得一分，回合仅获较大方与较小方之差；达到或超过 21 分获胜。"
+      },
+      {
+        "title": "American Cornhole Association · Complete Official Rules",
+        "url": "https://www.playcornhole.org/blogs/play-cornhole/how-to-play-cornhole-the-official-rules-of-cornhole-american-cornhole-association",
+        "observation": "没有净得分的回合由原先先投的队伍继续先投。"
+      }
+    ],
+    "query": "cornhole|beanbag|bean.bag|沙包|投包|玉米洞|掷袋|投掷袋|抵消计分|cancellation.scor|tenpin|保龄球",
+    "group": "demand",
+    "selected": true,
+    "slot": "P07",
+    "directory": "board-cancel--b9067e--p07"
+  },
+  {
+    "slug": "mixwater-log",
+    "title": "面团水温校准簿",
+    "category": "C",
+    "goal": "面包师从同一搅拌工艺的历史实测批次推算摩擦因子，确定下一锅的用水温度。",
+    "action": "记录上一批环境、面粉、水、预发酵种及出缸面温，按搅拌工艺选择样本，再指定目标出缸温度。",
+    "mechanism": "用三因素或四因素经验式反演每个历史批次的摩擦因子；按同一工艺分组，汇总样本范围与中位数，回代计算下一锅的目标水温和样本范围对应的水温区间。",
+    "io": "同工艺历史温度、测量单位、直揉/含预发酵种、目标面温 → 每次反算结果、目标水温及基于历史变化的区间。",
+    "novelty": [
+      "mix-ticket 由烘焙百分比计算配方重量，oven-tide 是烘烤排程游戏；本项目用实测出缸温度校准搅拌设备与工艺。"
+    ],
+    "risks": [
+      "摄氏与华氏混用时把温差换算成绝对温度。",
+      "手揉与机器搅拌或不同时间、速度合并导致错误外推。"
+    ],
+    "unknown": "一个已有混合日志是否能按相同工艺回推下次用水，并识别没有匹配样本的情形。",
+    "check": "参考实例中直揉面团 76°F、粉 72°F、室 74°F、摩擦因子 24°F 得水温 58°F；带预发酵种实例为 67°F。将样本温度整体换成摄氏再反算，应与最终水温的绝对换算一致。",
+    "conditions": [
+      "三因素与四因素样本分别计算",
+      "温差推导正确且不能跨工艺静默借用样本",
+      "所需温度超出用户可用水温区间时明确指出"
+    ],
+    "value": "让已有配方能适应不同季节与搅拌设备，保留每次温度建议所依据的批次记录。",
+    "refs": [
+      {
+        "title": "King Arthur Baking · Dough Temperature",
+        "url": "https://www.kingarthurbaking.com/pro/reference/dough-temperature",
+        "observation": "专业指南分别给出直揉与预发酵种配方的因素数、输入温度及 58°F、67°F 的已算示例。"
+      },
+      {
+        "title": "King Arthur Baking · Determining the friction factor",
+        "url": "https://www.kingarthurbaking.com/blog/2018/08/27/determining-the-friction-factor-in-baking",
+        "observation": "实际试拌记录说明设备、转速、揉面时长及面量可显著影响摩擦因子，并说明如何从实测温度反算。"
+      },
+      {
+        "title": "Gisslen · Professional Baking, 7th edition",
+        "url": "https://resources.escoffier.edu/textbooks/gisslen/professional_baking7th.pdf#page=151",
+        "observation": "职业烘焙教材的用水温度段落按搅拌机、面量、面团类型讨论摩擦因子与目标面温。"
+      }
+    ],
+    "query": "desired.dough|dough.temp|面团温度|面温|friction.factor|揉面|烘焙|mix.ticket|oven.tide",
+    "group": "demand",
+    "selected": true,
+    "slot": "P08",
+    "directory": "mixwater-log--b9067e--p08"
+  },
+  {
+    "slug": "light-rotation",
+    "title": "展柜轮换照度账",
+    "category": "C",
+    "goal": "藏品管理员在借展前用馆方规定的曝光额度安排多件展品的轮换日期。",
+    "action": "输入每件展品的已用及获批额度，设定每日开馆时数与照度，比较两份轮换表并定位首次超额的日期。",
+    "mechanism": "把时间表按日展开，以展品为单位逐段累计照度乘时长，联立现有额度与上架天数，求首次超额日和可覆盖的最后一个完整展日。",
+    "io": "展品、既往曝光、策展人指定额度、逐日光照与上架区间 → 每日剂量账、剩余额度、首个超额日与替换表差异。",
+    "novelty": [
+      "相关登记 museum-of-loans 是借期与展品相邻组合游戏。此处核对专业人员给定的物理剂量和历史使用记录。"
+    ],
+    "risks": [
+      "暗库存放误作负曝光而抵消历史剂量。",
+      "闭馆日或特别开放日错误套用默认时长。"
+    ],
+    "unknown": "在关馆日与延时开放同时存在时，是否能回答哪件作品必须先撤下、哪一天撤。",
+    "check": "展品 A 剩余 700 lux·h，照度 50 lux，按 8、0、6、2 小时开放；应前三天未超额且恰好用完，第 4 天超过 100 lux·h。",
+    "conditions": [
+      "同一展品多段曝光累加且保留既往用量",
+      "零照度和闭馆只产生零增量",
+      "等于额度与超过额度分别报告；不推断材料安全阈值"
+    ],
+    "value": "让策展人和借方在会签前看到延时开放或更换展品会怎样改变每件藏品的可展天数。",
+    "refs": [
+      {
+        "title": "National Gallery · Lux Allowance Calculator instructions",
+        "url": "https://national-gallery.github.io/Lux-Allowance-Calculator/instructions.html",
+        "observation": "其馆方实例说明开馆时数、展出区间及暗库存放安排会影响展期规划，并记录了重复输入设置的实际负担。"
+      },
+      {
+        "title": "Canadian Conservation Institute · Light, ultraviolet and infrared",
+        "url": "https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html",
+        "observation": "文献讨论按敏感度控制照射水平和展期以及藏品细节的可见性。"
+      },
+      {
+        "title": "Canadian Conservation Institute · Caring for paper objects",
+        "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/paper-objects.html",
+        "observation": "针对纸本藏品提出限时陈列、到期轮换，并讨论间歇照明。"
+      }
+    ],
+    "query": "lux.hour|exposure.budget|light.budget|lux.allowance|光照剂量|展陈|展品|照度时|勒克斯|累计曝光|馆藏照明",
+    "decision": "最新受理的 20261202-0c9c263bc407-P07 同属博物馆展期照度计量。立项前改选局部花样下的加减针排程，保留独立需求与参照。",
+    "group": "demand",
+    "selected": false
+  },
+  {
+    "slug": "pioneer-lawn",
+    "title": "下一门的引球",
+    "category": "B",
+    "goal": "槌球策略玩家在有限球场上打出一杆连续过门的四球局，并为下一门留下接应球。",
+    "action": "选定碰哪颗活球、把两球分送到哪格，以及何时过门或结束本回合；在逐关减弱的初始球位优势下挑战通关。",
+    "mechanism": "把协会槌球化为离散场地的残局：同门期间每个目标只能借球一次，贴球击球同时改变两球站位，过正确方向的门刷新活球资格，续击机会不可累积。",
+    "io": "四球坐标、门向和一连串击球选择 → 场地图、活死球标记、过门记录、续击回放和关卡结果。",
+    "novelty": [
+      "冰壶末局 button-ice 让玩家瞄准并靠离圆心的距离得分。本作不模拟碰撞积分，而以同一次击球给两球安排下一门的接应位，续击资格随过门更新。"
+    ],
+    "risks": [
+      "活死球或过门方向错误可能给出假通关。",
+      "若每关都能先打最近球，预置接应球的决策将失去价值。"
+    ],
+    "unknown": "需要跨两门提前布置的关卡能否在小格场上清楚表达？",
+    "check": "在同一四球局面对照两条线路：先把借球送向后续球门可连过两门，只求当前过门的线路须交棒。逐步核算活球表、续击与站位。",
+    "conditions": [
+      "三关由独立解谱重新通关",
+      "同门二次借同球、逆向过门、累积续击等反例可核对",
+      "每步可撤销，关底给出首个断连原因"
+    ],
+    "value": "玩家通过自己布置并实际用到接应球，体会协会槌球连续得分的空间策略。",
+    "refs": [
+      {
+        "title": "World Croquet Federation · How to Play Association Croquet",
+        "url": "https://worldcroquet.org/croquet-information/association-croquet/how-to-play-association-croquet/",
+        "observation": "碰到活球后把本球放在该球旁击两球，规则区分贴球击球和续击。"
+      },
+      {
+        "title": "World Croquet Federation · Laws of Association Croquet, 7th edition",
+        "url": "https://worldcroquet.org/wp-content/uploads/2021/02/Laws-7th-Edition-master-new.pdf",
+        "observation": "第18、19条列出死活变化、出界终止及续击不能累加的组合情形。"
+      },
+      {
+        "title": "Croquet England · Practice Routines for AC Beginners",
+        "url": "https://www.croquet.org.uk/?p=games/coaching/resources/practice&pup=y",
+        "observation": "四球连续过门练习要求将一球送向下下门成为接应球，本球则移向中间枢纽球。"
+      }
+    ],
+    "query": "association.?croquet|croquet.?break|roquet|four.ball.break|pioneer.lawn|槌球|门球|活球资格|贴球击球|引球|button.ice|冰壶末局",
+    "group": "art",
+    "selected": true,
+    "slot": "P09",
+    "directory": "pioneer-lawn--b9067e--p09"
+  },
+  {
+    "slug": "waymark-impressions",
+    "title": "桥脚下的第五枚章",
+    "category": "B",
+    "goal": "在一份虚构的废盐场地图中循线索找出四个藏章点，拼出未公开的第五个藏点。",
+    "action": "从步道线索辨认同形地标、沿来向解读左右并在现场盖章，最后将四枚章按套准角叠印后实地回查。",
+    "mechanism": "步道图包含方向相反的同名桥和只从一侧可见的标记。玩家需用地标和行进方向消歧，四个藏点给出互补的印纹遮片，合印后出现第五处位置的辨认图。",
+    "io": "虚构步道图、双向地标描述、玩家行进及印章朝向 → 走访记录、四色印谱、可验证的终点和完整答案册。",
+    "novelty": [
+      "ForkLeg 与 control-splits 已覆盖定向赛的打卡次序、计时与分段。本作以可逆读的地标线索逐站推理，最后叠印所得图像指认隐藏目标。"
+    ],
+    "risks": [
+      "文字线索若能指向多处却没有后续证据，关卡不公平。",
+      "颜色消失或叠错层后图样可能仍误像正确地点。"
+    ],
+    "unknown": "首次玩家能否借同一座桥的两侧特征和盖章套准点排除假终点？",
+    "check": "用地图穷举满足每条文字提示的路线，验证单条有多个候选而连续提示只留一处；对旋错一章的印谱和正确套印做辨认复核。",
+    "conditions": [
+      "可从起点只靠公开线索找到四章并完成最终定位",
+      "每个干扰地标有可指出的冲突，失误可回走重判",
+      "灰阶区分四章，独立答案册复核最终印纹"
+    ],
+    "value": "让读者在桌上玩一次完整的寻章活动，亲手用路况文字和印章图形分别解决两个层次的谜题。",
+    "refs": [
+      {
+        "title": "Letterboxing North America · Start Finding Letterboxes",
+        "url": "https://www.letterboxing.org/GettingStarted/getstart_finding.htm",
+        "observation": "参与者按线索寻盒，把盒内章印在自己册中，也在现场册留自己的章。"
+      },
+      {
+        "title": "Connecticut DEEP · Letterboxing in Connecticut's State Forests",
+        "url": "https://portal.ct.gov/DEEP/Forestry/Letterboxing/Letterboxing-in-Connecticuts-State-Forests",
+        "observation": "各林区提供独立可打印线索，访客的章册和现场章册共同记录走访。"
+      },
+      {
+        "title": "Atlas Quest · Letterboxing Glossary, B",
+        "url": "https://www.atlasquest.com/about/glossary/b/",
+        "observation": "bearing 用于导航，bonus box 的线索可以留在另一个盒内，为末站的隐藏线索提供玩法依据。"
+      }
+    ],
+    "query": "letterbox|bonus.box|waymark.impressions|stamp.hunt|寻宝印章|寻章|藏章|信箱寻宝|定向赛|control.splits|forkleg",
+    "group": "art",
+    "selected": true,
+    "slot": "P10",
+    "directory": "waymark-impressions--b9067e--p10"
+  },
+  {
+    "slug": "roomful-of-grit",
+    "title": "空床上的一捧沙",
+    "category": "A",
+    "goal": "观看一部原创短片，见证一名旅店夜班员整理已经空置的床铺，把最后的门牌交还黎明。",
+    "action": "按正常速度观看整片，在三个过渡处逐帧看同一批沙粒从床单皱褶变成钥匙齿、楼梯和清晨一线亮光。",
+    "mechanism": "作者为镜头编写推、梳、刮、停的手势谱，固定沙粒随手势搬移形成透光剪影，前一幅的余痕成为下一幅的构图。重复的布刷声在门响后停止。",
+    "io": "原创分镜、连续手势、固定颗粒初态及声音谱 → 一部带原创声音的可播放短片、分镜接触印样和可复现帧。",
+    "novelty": [
+      "鸣砂实验台 chladni-sand-lab 用振动节点汇聚砂，umbra-film 用多层景片和雨遮剪辑。本片以持续搬动同一批颗粒完成无切换的造型变形，并用粒痕承接夜班叙事。"
+    ],
+    "risks": [
+      "噪声纹理可能让空床和钥匙齿在正常播放速度下难以辨认。",
+      "若镜间重新采样，擦抹动作与先前颗粒的位置将失去连续性。"
+    ],
+    "unknown": "在保留足够痕迹的同时，三次无剪切变形能否让观众从正常速度识别新物体？",
+    "check": "挑选每个变形前、中、后各一帧，核对粒子身份数量、画面轮廓以及新物体从上一镜的哪部分长出；再以正常速度无字幕观看整片。",
+    "conditions": [
+      "至少三次可识别的原位变形且无全画面切黑",
+      "人物行动有开始、交还门牌的转折与结束镜头",
+      "离线播放音画正常，同一手势谱可复现抽查帧"
+    ],
+    "value": "提供一部可独立观看的短片，粒痕承担人离开后留下的物理细节。",
+    "refs": [
+      {
+        "title": "Animation World Network · Animating Under the Camera",
+        "url": "https://www.awn.com/animationworld/animating-under-camera",
+        "observation": "Caroline Leaf 描述用底光让玻璃上的沙变成暗剪影，多位作者说明每幅画在制作下帧时会被改动。"
+      },
+      {
+        "title": "National Film Institute Hungary · Ab ovo",
+        "url": "https://nfi.hu/en/core-films-1/films-3/animations-1/ab-ovo.html",
+        "observation": "片目记录顶拍底光沙面，以及创作者用手重新塑成图像的过程。"
+      },
+      {
+        "title": "Harvard Film Archive · Caroline Leaf Collection, item 2627",
+        "url": "https://hollisarchives.lib.harvard.edu/download_collection_pdf/hfa00031.pdf",
+        "observation": "1968年学生作品的馆藏条目记载白玻璃底光与细沙逐帧搬移，可作为材料连续性的参照。"
+      }
+    ],
+    "query": "sand.animat|sand.film|underlit|roomful.of.grit|沙动画|沙画|沙粒|沙影|砂粒|鸣砂|umbra.film|chladni.sand",
+    "group": "art",
+    "selected": true,
+    "slot": "P11",
+    "directory": "roomful-of-grit--b9067e--p11"
+  },
+  {
+    "slug": "postmark-lots",
+    "title": "退信签书",
+    "category": "A",
+    "goal": "读一组来自已停业投递站的原创诗信，循一次翻检读出寄件人、收件人和退信员对同一封信的三种记忆。",
+    "action": "任选三个印在扉页上的问题之一，掷骰沿街区、门牌和邮戳索引翻页，读到诗信后用信尾回邮戳再走一次反向索引。",
+    "mechanism": "原创签书将骰值映射到不同的巡投次序；每条去程让读者先得到一个叙述者的短诗，回邮戳则引到另一位的异文和同一物件的矛盾线索，末页合成一封空白退件的成因。",
+    "io": "问题、骰值与回邮戳 → 可手翻的编号诗信书、两张互相回应的原创诗页以及读径。",
+    "novelty": [
+      "镜句小谱 mirror-verse 靠回文词序和镜像对读。本作采用可在纸面逐项沿查的签书索引，去程与回邮戳串起不同人写的信，回程文本承接首次抽中的具体物件。"
+    ],
+    "risks": [
+      "不同读径若只换编号，会让回邮重读失去意义。",
+      "循环索引或用错邮戳可能使纸面读者卡在中途。"
+    ],
+    "unknown": "随机去程和可查的回程能否同时保持诗的完整性和叙事矛盾的具体出处？",
+    "check": "对三问六骰的18条入口沿页码回放到终点，抽读两条起于同问而去向不同的路线，核对共有意象、说话者身份和矛盾如何收束。",
+    "conditions": [
+      "18条入口均能在有限次引页内抵达去程与回信",
+      "三位叙述者各有可辨识措辞，至少三组有具体矛盾的对应诗",
+      "纸本无设备可玩，页面保留读径与重读提示"
+    ],
+    "value": "把陌生人对一封未投递信件的分歧写成可反复手翻的诗册，每次重读可以追查另一人的证词。",
+    "refs": [
+      {
+        "title": "Cambridge University Libraries · Magdalene College, Pepys MS 911",
+        "url": "https://medieval.lib.cam.ac.uk/catalogue/Magdalene/MS-MAGDALENE-COLLEGE-PEPYS-00911",
+        "observation": "馆藏说明概述以问题、随机数和编号答表组成的读法。"
+      },
+      {
+        "title": "The Metropolitan Museum of Art · Triompho di Fortuna",
+        "url": "https://www.metmuseum.org/art/collection/search/349560",
+        "observation": "掷骰或时间引导读者由人物到房屋、轮盘、天球和回答页，展示跨页指引。"
+      },
+      {
+        "title": "ZfdG · Sortes Dictae Sunt",
+        "url": "https://zfdg.de/2024_005",
+        "observation": "文章从文献结构讨论签书的表格和索引如何决定阅读顺序及其数字呈现。"
+      }
+    ],
+    "query": "bibliomancy|sortes|lot.book|book.of.fortune|postmark.lots|签诗|签书|书占|占书|回邮戳|退信|mirror.verse|镜句小谱",
+    "group": "art",
+    "selected": true,
+    "slot": "P12",
+    "directory": "postmark-lots--b9067e--p12"
+  },
+  {
+    "slug": "folded-procession",
+    "title": "只见上一截",
+    "category": "A",
+    "goal": "三名读者合绘一队从窗台上经过的奇异角色。",
+    "action": "隐藏本段内容，只把两个轮廓接点交给下一人，展开后依相连处重新讲述角色的职业。",
+    "mechanism": "折叠遮住同伴画面并继承固定接点；每位读者配给一种行李或步态，展开后用三段原创目击记述对照。",
+    "io": "三人绘制、接点和证词 → 可展开的队列海报和并置短文。",
+    "novelty": [
+      "折票类 crease-parliament 以翻面分数下棋；本选题以信息遮蔽进行多人图像接写。"
+    ],
+    "risks": [
+      "线上轮换可能过早泄露上段。",
+      "接边错位会让展开后人物无法连成整体。"
+    ],
+    "unknown": "保留多少接线才既能衔接又带来意外？",
+    "check": "测试只留端点和留一小截线两版，让三人完成同一队列。",
+    "conditions": [
+      "轮换时遮住已经完成的段落",
+      "三段在接缝相连",
+      "展开后输出整体"
+    ],
+    "value": "让小组拥有一张可交换讲述的合绘人物队列。",
+    "refs": [
+      {
+        "title": "MoMA · Exquisite corpse",
+        "url": "https://www.moma.org/collection/terms/exquisite-corpse",
+        "observation": "折叠后只让下一位继续画或写，最终展开作品。"
+      }
+    ],
+    "query": "exquisite.corpse|folded.procession|折纸接龙|折叠接龙|精致尸体|藏头接画|crease.parliament",
+    "group": "art",
+    "selected": false
+  },
+  {
+    "slug": "sitter-without-a-line",
+    "title": "手还在看的地方",
+    "category": "A",
+    "goal": "双人轮流仔细观察对方的姿态，读一册记录凝视时间的线描肖像。",
+    "action": "观察坐者、不看画线，沿轮廓连画；换人后把两张画像按停笔前的停顿对读。",
+    "mechanism": "绘图时隐藏落笔结果，按手势实时时间保留笔迹；揭示两张画像时让双方在各自观察停顿处配一句现场笔记。",
+    "io": "两段连续手势和停顿注记 → 双人盲描肖像册与同步显影。",
+    "novelty": [
+      "Flip Register 逐帧绘动画并导出图集；这里两人按观察时间进行盲描并用停顿互作注释。"
+    ],
+    "risks": [
+      "绘图反馈泄露会破坏盲描约束。",
+      "颤动记录过密会淹没有意停顿。"
+    ],
+    "unknown": "互换画像时，观察停顿能否辨认成共同关心的手或眉眼？",
+    "check": "用先停顿后慢画与匀速画两条轨迹检查时间标记，完成双人一轮。",
+    "conditions": [
+      "画时隐藏线条、交稿才显影",
+      "留存原手势时间",
+      "成品可离线回看"
+    ],
+    "value": "使双人观察练习在画像中留下对方实际花时间注视的地方。",
+    "refs": [
+      {
+        "title": "Whitney Museum · Make a contour drawing of a partner",
+        "url": "https://whitney.org/education/schools-educators/k-12/teaching-materials/activities/107",
+        "observation": "双人轮换观察，保持连续落笔并专注于坐者。"
+      }
+    ],
+    "query": "blind.contour|sitter.without.a.line|盲描|盲画轮廓|轮廓盲绘|flip.register",
+    "group": "art",
+    "selected": false
+  },
+  {
+    "slug": "odd-islands",
+    "title": "奇数孤岛 · 一般图配对证书",
+    "category": "G",
+    "goal": "社团活动组织者输入哪些人愿意搭档，找到最多的一对一组合，并能向落单者说明为什么无法再多配一对。",
+    "action": "导入无向兼容边，求最大配对，然后打开证书检查拆除哪些顶点会暴露多个奇数分量。",
+    "mechanism": "Edmonds 交替森林处理非二分图中的奇圈，收缩花并提升增广路。用暴露顶点集合的 Gallai–Edmonds 分解构造障碍集 X，可用删点再求匹配识别可能暴露的点。独立检查器只检查边合法、端点互斥和 2|M|=|V|+|X|−odd(G−X)。",
+    "io": "带孤立点的无向简单图 JSON → 配对边、未配对姓名、障碍点、删除后各分量及奇偶、可离线复验的 JSON。",
+    "novelty": "20261201-68f0cdf3-P03 以二分匹配估计结构秩，20261201-6e0609a3-P13 回答偏好序里的稳定伴侣。这里输入是单侧人群的无偏好兼容图，结论是一般图的最大基数及不能超越的分量上界。",
+    "risks": [
+      "嵌套花展开时容易打乱交替奇偶或保留过期父指针。",
+      "森林局部标签若被误当障碍集，会让完美匹配或非连通实例产生错误上界。"
+    ],
+    "unknown": "障碍集用暴露点重复求解时，在面向人的中等图上代价多大？",
+    "check": "含花茎、嵌套奇圈、孤立点和多分量的固定样例，再穷举全部至 6 点的简单图，用不相交边集合的独立递归真值核对解数，并注入删证书点、改端点等错误。",
+    "conditions": "仅无权无向简单图，明确定义重复边、环和不存在顶点的输入诊断。验收至少有一例非空障碍集、一个真正触发收缩的例子，以及一例有完美匹配。",
+    "value": "Boost 和 JGraphT 均提供一般图最大基数匹配及验证接口。这里把同一个可核验上界翻译成具体参与者和奇数组，方便排组复查。",
+    "refs": [
+      {
+        "title": "Boost Graph checked maximum matching",
+        "url": "https://www.boost.org/latest/libs/graph/doc/html/graph/algorithms/network_flow/maximum_matching.html",
+        "note": "文档给出经检查的 API，描述从奇分量与 Tutte–Berge 等式独立核验。"
+      },
+      {
+        "title": "JGraphT DenseEdmondsMaximumCardinalityMatching",
+        "url": "https://jgrapht.org/javadoc/org.jgrapht.core/org/jgrapht/alg/matching/DenseEdmondsMaximumCardinalityMatching.html",
+        "note": "Java API 对一般图实现 Edmonds 算法，给出最优性上界公式。"
+      },
+      {
+        "title": "ETH Zürich Matching Problems, theorem 3.25",
+        "url": "https://ethz.ch/content/dam/ethz/special-interest/math/operations-research/ifor-dam/documents/Zenklusen/script_netIntOpt/script_netIntOpt.pdf",
+        "note": "讲义推导删点集造成奇分量的上界，给出证书为何足够的证明。"
+      }
+    ],
+    "query": "blossom|Tutte.?Berge|Gallai.?Edmonds|odd.?set.?cover|一般图匹配|奇圈收缩|奇数分量|带花树|奇集覆盖",
+    "group": "systems",
+    "selected": true,
+    "slot": "P13",
+    "directory": "odd-islands--b9067e--p13"
+  },
+  {
+    "slug": "reduct-room",
+    "title": "假设审理室 · 稳定模型解释器",
+    "category": "G",
+    "goal": "规则作者解释一个缺省条件为什么允许两个互斥结论，或为什么整个规则集没有任何自洽答案。",
+    "action": "输入带规则编号的有限命题程序，列出所有答案，再点选候选原子集查看哪些规则被取消、哪些原子有层次推导。",
+    "mechanism": "解析事实、正体、默认否定和无头约束。对候选集计算 Gelfond–Lifschitz 归约，对保留下的正向有头规则按轮求最小不动点，然后检验约束与候选相等性。各答案保留规则来源，失败候选列出违反约束或具体差异原子。",
+    "io": "带 not 的地面规则文本及可选候选集 → 稳定模型、全模型必然/可能原子、指定候选的归约和见证；另列无模型状态。",
+    "novelty": "20261201-c345d13252-P12 的正 Datalog 求单一最小不动点。此项目处理非单调语义，正环的自我支撑候选会被排除，负环可产生复数或零个答案。",
+    "risks": [
+      "正环可形成经典模型而不构成稳定模型，解析和检查两层须分明。",
+      "在空模型集合上机械取交集会展示误导性的必然标签。"
+    ],
+    "unknown": "归约后少一个或多一个原子的两种失败原因，能否在互相引用的规则中追溯到人能核对的规则行？",
+    "check": "以 clingo 为外部参照固定一组独立模型列表；小词表另以穷举候选及归约模型的真子集极小性作独立核验，并用无头约束、互斥默认、纯正自环、奇负环和空程序回归。",
+    "conditions": "有限、已命题化的单头规则，交互全枚举设原子上限并告知上限状态。所有输出模型都能重放归约；零模型和唯一空模型必须可区分。",
+    "value": "Potassco 同时发布可运行的 clingo、交互 Guide 和示例。课程单列归约定义与地面化，说明学习者确有手算一组候选语义的任务。",
+    "refs": [
+      {
+        "title": "TU Dresden, ASP Syntax and Semantics",
+        "url": "https://iccl.inf.tu-dresden.de/w/images/6/60/FLP2025-10.pdf",
+        "note": "第 22 页明确给出归约和正程序闭包，后页列出带负例的模型。"
+      },
+      {
+        "title": "Potassco clingo",
+        "url": "https://github.com/potassco/clingo",
+        "note": "官方求解器合并地面化和稳定模型求解，适合作独立输出参照。"
+      },
+      {
+        "title": "The Potassco Guide",
+        "url": "https://potassco.org/guide/",
+        "note": "官方交互指南提供练习、建模示例和输入语法，体现教学使用。"
+      }
+    ],
+    "query": "stable.?model|answer.?set|Gelfond.?Lifschitz|unfounded.?set|稳定模型|答案集|默认否定|非单调逻辑",
+    "group": "systems",
+    "selected": true,
+    "slot": "P14",
+    "directory": "reduct-room--b9067e--p14"
+  },
+  {
+    "slug": "move-sieve",
+    "title": "步法筛 · 置换群成员分解",
+    "category": "G",
+    "goal": "换位谜题设计者给出允许的动作，判断目标排列能否得到，并得到以原始动作表达的过程。",
+    "action": "载入命名置换和目标，对可达目标回放动作表达式，对不可达目标检查首个失败的基点及相应轨道。",
+    "mechanism": "确定性建立基点稳定子链，每层 BFS 构造轨道及代表，用 Schreier 引理导出下一层生成元，随链保留指向原输入生成元的直线程序。目标依次筛除其基点位移；轨道长度乘积给群阶。",
+    "io": "有限点集、生成元排列及目标 → 群阶、分层筛查、可重放的原始生成元与逆元表达式，或经认证的失败轨道。",
+    "novelty": "20261201-7e91ac-P14 对预定的环面平移和二面体作用枚举彩砖轨道；20261202-3eeb2655-P16 用自同构比较辫词。本题接受用户任意有限置换生成元，查询这些动作生成的子群和构造性成员证明。",
+    "risks": [
+      "左右作用约定混用会让分解词倒置，部分交换群测试无法发现。",
+      "冗余 Schreier 生成元和原始动作长词会膨胀，必须去重并以带来源的 DAG 存词。"
+    ],
+    "unknown": "多大程度的无冗余化足以让非平凡的小型换位谜题完成链构造？",
+    "check": "用非交换 S4 的手写实例核验复合方向，枚举小度数群的闭包和所有候选比对成员、群阶。篡改轨道代表、删除下一层必需生成元或改词节点后须被独立链校验拒绝。",
+    "conditions": "明确固定点、空生成集、逆动作语义、点集和搜索预算。拒绝结论需要已核的完整链（各层轨道闭合、Schreier 余子降级归零和最终稳定子平凡），有解时直接重放目标。",
+    "value": "SymPy 暴露余类分解和 Schreier–Sims 接口，GAP 手册专门区分已验证的链，Sage 教程用魔方群展示用动作生成有限置换群的实际教学场景。",
+    "refs": [
+      {
+        "title": "SymPy Permutation Groups",
+        "url": "https://docs.sympy.org/latest/modules/combinatorics/perm_groups.html",
+        "note": "解释剩余置换筛查成功/失败、稳定子链和强生成元。"
+      },
+      {
+        "title": "GAP Reference, Permutation Groups",
+        "url": "https://gap-system.github.io/gap/doc/ref/chap43.html",
+        "note": "说明错误的链可产生假阴性，并区分构造和验证过程。"
+      },
+      {
+        "title": "Sage Constructions, Groups",
+        "url": "https://www.sagemath.org/doc/constructions/groups.html",
+        "note": "以固定面块编号的魔方群展示 Sage/GAP 的生成元建模。"
+      }
+    ],
+    "query": "Schreier|stabilizer.?chain|permutation.?group|置换群|稳定子链|强生成元|筛除基点",
+    "group": "systems",
+    "selected": true,
+    "slot": "P15",
+    "directory": "move-sieve--b9067e--p15"
+  },
+  {
+    "slug": "far-coefficient",
+    "title": "远项读数 · 递推序列随机访问",
+    "category": "G",
+    "goal": "离散数学或算法课程使用者由初项与常系数递推直接查询极远项，逐位核对为什么跳过中间项。",
+    "action": "输入递推及模数，查询例如第 10^18 项，展开索引二进制各位对应的多项式演算，并让另一算法复查结果。",
+    "mechanism": "用初始段与 Q(x)=1−c₁x−…−c_dxᵈ 得到生成函数分子。每轮用 Q(−x) 同乘，按当前索引最低位选取分子奇偶项并取分母偶项取半，索引减半。独立验证计算 xᴺ 在特征多项式模下的余式再与初项作内积。",
+    "io": "初项、整数系数、模数≥2、非负任意精度索引 → 精确模值、每轮奇偶选择和 P/Q、分母奇次项消失的核验、验证状态。",
+    "novelty": "20261201-fen-781d-P04 逐项递推特定的碰撞生存概率，20261201-8e47ad13-P12 处理多元理想成员。这里解决任意输入递推的远距随机访问，代数核心是生成函数奇偶抽取与降半。",
+    "risks": [
+      "递推系数顺序与特征多项式顺序易弄反，Fibonacci 例子无法独自发现。",
+      "复合模数有零因子，若借助域上的除法会排除原本有效的递推。"
+    ],
+    "unknown": "对称、稀疏或尾系数为零的递推，是否每一轮都保留可核对的次数与规范化？",
+    "check": "小索引直接递推，极大索引用独立多项式模幂余式核算；覆盖非对称四阶、常值、模 2、模 8、N=0、N<d、尾零和 100 位索引。源算法以普通乘法实现时按 O(d² log N) 报告。",
+    "conditions": "规定 c₁ 对应前一项，模运算以非负剩余类输出。生成函数始终采用单位常数分母，原始输入检查长度。返回与索引二进制位数成比例的执行记录。",
+    "value": "AtCoder 的公开题解把真实比赛问题化为远指数的有理函数系数；现有竞赛库带 Library Checker 验证入口，能提供可重复校验的样例。",
+    "refs": [
+      {
+        "title": "Bostan and Mori, N-th Term of a Linearly Recurrent Sequence",
+        "url": "https://arxiv.org/abs/2008.08822",
+        "note": "原论文给出从递推到有理生成函数的关系及按索引最低位递减的算法。"
+      },
+      {
+        "title": "AtCoder ABC300 editorial",
+        "url": "https://atcoder.jp/contests/ABC300/editorial/6286/print",
+        "note": "公开赛题解显式推导奇偶子序列及远指数读数的计算。"
+      },
+      {
+        "title": "cp-library Bostan-Mori Algorithm",
+        "url": "https://rniya.github.io/cp-library/src/polynomial/BostanMori.hpp.html",
+        "note": "发布了从初项/系数到生成函数的接口与 Library Checker 测试链接。"
+      }
+    ],
+    "query": "Bostan|Kitamasa|Fiduccia|linear.{0,8}recurr|线性递推|常系数递推|远项|生成函数|形式幂级数",
+    "group": "systems",
+    "selected": true,
+    "slot": "P16",
+    "directory": "far-coefficient--b9067e--p16"
+  },
+  {
+    "slug": "shadow-fiber",
+    "title": "消元以后 · 有理多面体投影",
+    "category": "G",
+    "goal": "约束建模者从含隐藏参数的线性不等式导出可见参数范围，并为范围内的选点恢复一个原系统解。",
+    "action": "选定保留坐标并运行投影，输入一个可见点，取得原变量赋值或拒绝它的投影不等式及来源行。",
+    "mechanism": "精确有理 Fourier–Motzkin 将正负系数不等式成对消元，保留零系数行与归一化的非负来源乘子。按逆消元序从已定点重建各变量的上下界并取可行值；空系统输出可验证的矛盾组合。",
+    "io": "带行 ID 的有理半空间、消去变量次序及可选查询点 → 投影 H 表示、来源证书、原空间原像或不可行见证。",
+    "novelty": "20261201-13021313-P16 与 20261201-d389ba24-P13 使用差分约束图或时钟差界，不能描述一般线性半空间的投影。这里支持任意有理系数、从半空间得到投影并提升点。",
+    "risks": [
+      "消去顺序失当会触发中间约束数指数增长。",
+      "只验证投影行的非负组合只能证明包含关系的一侧，缺少逆向可提升性会漏掉错误输出。"
+    ],
+    "unknown": "按上下界行数乘积择序时，中间约束峰值能比固定次序减少多少？",
+    "check": "在少量精确二维、三维多面体与空、无界、单向约束、低维子空间上复算来源乘子，比较另一消元顺序的查询结果并验证每个可行查询点的原像。",
+    "conditions": "闭半空间、有理数语义；整数投影和严格不等式单独诊断。计数上限触发时报告不完整，不输出空集结论。保留一组需要两步逆序提升的演示。",
+    "value": "Polyhedra.jl 提供投影和消元操作，SICStus CLP(Q,R) 用实际消去隐藏查询变量的实例说明冗余行及规模问题。",
+    "refs": [
+      {
+        "title": "IJCAI, Projection, Inference, and Consistency",
+        "url": "https://ijcai.org/proceedings/2016/625",
+        "note": "论文解释正负约束组合、保留坐标的精确推论含义。"
+      },
+      {
+        "title": "Polyhedra.jl Projection/Elimination",
+        "url": "https://juliapolyhedra.github.io/Polyhedra.jl/dev/projection/",
+        "note": "官方 API 说明多种投影策略和变量数对选择的影响。"
+      },
+      {
+        "title": "SICStus CLPQR Projecting Inequalities",
+        "url": "https://sicstus.sics.se/sicstus/docs/4.6.0/html/sicstus/CLPQR-Projecting-Inequalities.html",
+        "note": "文档给出一个含冗余行的约束例子及投影前后差别。"
+      }
+    ],
+    "query": "Fourier.?Motzkin|Farkas|polyhedr.{0,4}project|傅里叶.{0,2}莫茨金|多面体投影|消去不等式|不等式投影",
+    "group": "systems",
+    "selected": false
+  }
+]

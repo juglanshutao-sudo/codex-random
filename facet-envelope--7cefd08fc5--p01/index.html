@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facet Envelope · Crystal morphology lab</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M10 2h12l8 9v10l-8 9H10l-8-9V11z M10 2l-2 14 2 14m12-28 2 14-2 14M2 11l6 5h16l6-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Morphology lab</div><span>2D Wulff construction</span></header>
+<main>
+<h1>Facet envelope</h1>
+<p class="intro">Change a crystal edge energy and follow the facets that survive.</p>
+<div class="experiment">
+<section class="board"><div class="sectionhead"><h2>Equilibrium shape</h2><span>λ = 1</span></div>
+<svg id="crystal" viewBox="-180 -122 360 244" aria-label="Polygon and supporting lines with origin marker" role="img"></svg>
+<div class="legend"><span><i class="copper"></i>Selected family</span><span><i></i>Other edges</span><span><i class="dash"></i>Support lines</span></div></section>
+<section class="panel"><h2>Energy controls</h2><label for="family">Family to vary</label><select id="family"></select><div class="valrow"><label for="slider">Energy multiplier</label><output id="out"></output></div>
+<input type="range" min=".5" max="1.7" step=".005" value="1" id="slider">
+<div class="ends"><span>0.50×</span><span>1.70×</span></div>
+<div class="numbers" aria-live="polite"><div><b id="count"></b><small>active edges</small></div><div><b id="area"></b><small>area (u²)</small></div></div><p id="shortest"></p></section></div>
+<section class="trace"><div class="sectionhead"><h2>Facet survival</h2><span>Selected share of perimeter</span></div><svg id="trace" viewBox="0 0 620 92" role="img" aria-label="Perimeter fraction across the energy multiplier sweep"></svg><div id="events"></div><div class="phase-controls"><label for="phase">Inspect phase</label><select id="phase"><option value="">Choose an energy interval</option></select><button id="split">Load split diagonal energies</button></div></section>
+<details><summary>Edit directed edges</summary><label for="editor">One direction per line · angle in degrees, energy, family</label><textarea id="editor" rows="8" spellcheck="false"></textarea><button id="apply">Apply directions</button><p role="alert" id="error"></p></details>
+<details><summary>Inspect edge measurements</summary><table><thead><tr><th>Normal</th><th>Family</th><th>Energy</th><th>Length (u)</th></tr></thead><tbody id="table"></tbody></table></details>
+</main><script type="module" src="app.mjs"></script></html>

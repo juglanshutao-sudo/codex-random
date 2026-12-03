@@ -1,0 +1,188 @@
+[
+  {
+    "slug": "shell-after-tide",
+    "title": "退潮换壳局",
+    "category": "网页策略游戏",
+    "purpose": "在退潮前用有限的换队机会，使六只体形各异的寄居蟹都取得合身的壳。",
+    "action": "每潮先看两处潮池将到的空壳，调换相邻两只候选蟹或把队首引到另一池，再放潮查看整个交换链。",
+    "mechanism": "队首只在新壳比旧壳更接近理想尺寸时搬入，腾出的旧壳马上交给下一位考察；一次不合身便中断。各潮事先公开，靠规划队列与保留调位获得长期效益。",
+    "io": "队列、体形及理想壳宽、现有壳与未来潮卡 → 逐蟹交接动画、适配分、结局及可分享短棋谱。",
+    "difference": "seed-circuit 将棋子逐粒分给多个槽并以末粒触发，本作让一个不断改变尺寸的空缺沿队传递；lotline 统计等候，本作每只蟹的旧资产改变下一只的选择。",
+    "hurdles": "避免仅按体形排序即通吃，需设计冲突的两池、潮次与有限调位；界面须显露链断在谁手里。",
+    "unknown": "最佳策略是否总为贪心处理当潮？至少制造两关有实质延期收益。",
+    "check": "对小关枚举全部合法策略，与手工标注最优分核对；每步验证壳编号总集合、无人持双壳；收录一步贪心落败及重播终局。",
+    "conditions": "浏览器离线、鼠标/触屏/键盘；三组手制开局；尺寸为游戏量纲。",
+    "refs": [
+      {
+        "title": "Rotjan 等，Social context of shell acquisition",
+        "url": "https://academic.oup.com/beheco/article-abstract/21/3/639/220022",
+        "lesson": "同步换壳队列中腾出来的前一只蟹的壳才是下一件资源；论文还记录小蟹在竞争队列间移动。"
+      },
+      {
+        "title": "Into the Breach，Subset Games",
+        "url": "https://store.steampowered.com/app/590380/Into_The_Breach/",
+        "lesson": "先给未来动作，再让玩家用有限调位作答；用于决定下一潮空壳的可见性。"
+      },
+      {
+        "title": "Rush Hour，ThinkFun",
+        "url": "https://www.ravensburger.us/en-US/pdp/76582",
+        "lesson": "逐阶手制挑战卡与固定可见开局，使失败后的第二次尝试能保留所学。"
+      }
+    ]
+  },
+  {
+    "slug": "night-shift-duet",
+    "title": "夜班的两台打字机",
+    "category": "原创声音作品",
+    "purpose": "让听者在同一串敲击中，经历一个人在打字、两个人隔桌回信、两封信终于合拍的夜班。",
+    "action": "听完整三幕，在分流段先跟低声部，再回到同一时间跟高声部；可对照两条分谱重听。",
+    "mechanism": "把两个互补文字重音型按事件交错，在同一单声道声像内逐步分开音区、改变事件间距，再收回到相近音域和较疏击点；重复组、停顿长度及共用结尾塑造署名、等待和回信。",
+    "io": "自行创作的双角色节奏谱与三幕音色/音高轨迹 → 可独立播放的完整音频、分段试听、同一时间轴两条听法与文字节目单。",
+    "difference": "after-backspace 将起首录音当作后半段再录素材，本作无录音回送，以音高接近和速率改变听觉分组；endless-stair-score 用八度包络制造无限升降，本作有两个可追踪的节奏声部。",
+    "hurdles": "速度与音区的变化需支持叙事，避免成为往返扫频演示；需在手机扬声器上听清两声部。",
+    "unknown": "不同听者的分流时刻可能不同；普通单声道设备能否让人分别跟唱两条节奏，需试听。",
+    "check": "解析交付 WAV 对齐各段 onset、峰值、静音、单声道与谱表；让独立听者在盲听后分别指出重现的节奏并记录其真实反馈，缺听评则注明。",
+    "conditions": "完整可下载单声道曲、三幕有头尾、无需耳机；合成全部声部，不复用研究演示录音。",
+    "refs": [
+      {
+        "title": "Bregman，Auditory Scene Analysis demonstrations",
+        "url": "https://themusiclab.github.io/bregman-archive/downloadsintro.htm",
+        "lesson": "用同一混合信号示范声源分组；导听分离后的声部，再回放同一混合物。"
+      },
+      {
+        "title": "Objective and Subjective Psychophysical Measures of Auditory Stream Integration and Segregation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2975891/",
+        "lesson": "重复音序列可以被听作一个节奏或被拆成多个音流，主观与任务测量不同，不能由事件计数声称所有人都听到了。"
+      },
+      {
+        "title": "Diana Deutsch，Scale Illusion",
+        "url": "https://deutsch.ucsd.edu/psychology/pages.php?i=203",
+        "lesson": "并排呈现写出的音型和听者常跟随的音型。本作借用双对照谱展示方式，另行创作单声道素材。"
+      }
+    ]
+  },
+  {
+    "slug": "dart-apex-studio",
+    "title": "省道搬家",
+    "category": "真实创作工具",
+    "purpose": "给服装打版学习者和独立制版者将已有胸省从一段衣片边转到另一段，可打印后合拢检查。",
+    "action": "选闭合轮廓、两条旧省腿和胸点；点击新省位置，观察关旧省时哪一片旋转并张开，导出带单位版样。",
+    "mechanism": "从真实胸点沿新切线把衣片分段，刚体旋转一段使原两腿的方向重合，旋转后的同一切口两侧形成新开角；胸点与实际缝止点分别定义。",
+    "io": "毫米单位有序轮廓、胸点、旧省腿位置和新切口/退点量 → 转省前后叠图、带省中线与缝止点的实尺寸 SVG/PDF 和变换数据。",
+    "difference": "gauge-shaper 计算针织袖片增减针序列，本作改变梭织衣片平面片段及缝合标记；Umbra Dial 投影标线，本作保留指定片段的刚体长度。",
+    "hurdles": "曲线边界切分、方向绕过正负π、胸点与退省尖混用、打印缩放和非法切线必须处理。",
+    "unknown": "只支持可验证的一省一片简单轮廓；凹片或新射线有多个交点时用户能否看懂拒绝原因？",
+    "check": "用纸板教学例手算旧腿角与目标宽；独立回折新省检查原片边界对齐及控制点距离，核对打印 50 mm 刻度。覆盖跨角、相同切线、退点越界及两个交点。",
+    "conditions": "先保存轮廓闭合且省尖几何自洽的毫米数据；输出净样、明确缝份及退点模型；不推断穿着合体度。",
+    "refs": [
+      {
+        "title": "Seamly 用户的具体制版任务",
+        "url": "https://forum.seamly.io/t/how-do-i-create-a-new-dart-and-pivot-it-to-another-location/17069",
+        "lesson": "用户袖窿长出两英寸，在 Illustrator 从袖窿建省后转到侧缝，询问在参数化工具中如何保持此工作流；可核对的需求证据。"
+      },
+      {
+        "title": "CBSE Fashion Studies XII，§2.7.2",
+        "url": "https://www.cbse.gov.in/cbsenew/ebooks/3_XII_Text_Book.pdf#page=116",
+        "lesson": "教材分别图示支点转省及剪开张开法，可据肩省转腰省图设计人工对折验证。"
+      },
+      {
+        "title": "Eve Tokens，Slash and Spread Method",
+        "url": "https://www.thecreativecurator.com/slash-and-spread-method-dart-manipulation/",
+        "lesson": "实作示范从胸点切开、关闭旧省并重新描版，供独立复核操作顺序。"
+      }
+    ]
+  },
+  {
+    "slug": "last-train-peepshow",
+    "title": "末班车从书里开过",
+    "category": "原创纸本艺术与交互",
+    "purpose": "透过同一本手工隧道书的不同车窗，看见送站人、车内乘客与站台尽头的三场分别。",
+    "action": "按层剪下站檐、柱列、候车人和车窗，沿侧边风琴折固定深度；从三个带形状标记的窥孔看进同一场景，交换眼位重读。",
+    "mechanism": "侧褶限定景片间距，多个偏置眼位通过前景开口分别揭示不同深层人物和结尾短句。共享实物剪影，视线穿过的开孔和遮挡决定故事。",
+    "io": "原创六层插图、深度、三眼位与三段微型叙事 → 可剪装的 PDF、由相同几何产生的浏览器观景版及装配说明。",
+    "difference": "umbra-film 以摄像机运动播放一部多平面短片，foldroom 成品为翻页小志；本作做出可展开的多通道实物，以观者站位读取不同隐藏视线。",
+    "hurdles": "图与承重桥须连通、易剪；左右视窗应各藏一段独有信息，侧褶装反及缩放会改变视线。",
+    "unknown": "家庭打印与手折精度变化对隐藏字句可见性有多大？以允许的位移区间而非单点验算。",
+    "check": "独立对三条主视线重投影，由层图核对显隐表；归档三个视孔及展开侧视，测切片最窄连桥和纸面边界；没有真实装配时明示数字装配验证。",
+    "conditions": "普通 A4 纸和基础裁贴，使用原创图文；每个窗口有独立段落；浏览器可直接切换眼位与侧切视图。",
+    "refs": [
+      {
+        "title": "Laura Davidson，Venice: Piazza San Marco，哥伦比亚大学馆藏",
+        "url": "https://online-exhibitions.library.columbia.edu/exhibits/show/novelties/item/6658",
+        "lesson": "五层镂空图与侧风琴折使广场从一个面上获得纵深；参考其展开侧视为装配记录。"
+      },
+      {
+        "title": "V&A，Make your own: paper peepshow",
+        "url": "https://www.vam.ac.uk/articles/make-your-own-paper-peepshow",
+        "lesson": "采用可打印、剪、折与装的说明顺序，供首次装配者核对景片放置。"
+      },
+      {
+        "title": "Carol Barton，Tunnel Map，犹他大学 Marriott Library",
+        "url": "https://lib.utah.edu/collections/rarebooks/exhibits/past/TunnelVision.php",
+        "lesson": "相继开孔的九个圆盘让眼睛从一个景观进入下一个，以实物层次引出叙事。"
+      }
+    ]
+  },
+  {
+    "slug": "rhyme-before-line",
+    "title": "先写好的韵脚",
+    "category": "备选·双人纸上诗戏",
+    "purpose": "两个人从同组不可更换的韵脚出发，写出彼此完全不同的告别与回信。",
+    "action": "各选给对方的终字并定顺序，交换卡；双方独立写满四行，翻开读给对方听，再将对方一行移作回信的起点。",
+    "mechanism": "两种信封角色分持许诺/失物等叙事词，事前锁定句末、事后交换一行进行回写；词尾卡与回声卡同时限定下轮视角，结束时留下两张能通读的明信片。",
+    "io": "原创现代汉语韵脚卡组、情境、双方手写句 → 两封原作与可重玩的空白印件；提供三组原创示范。",
+    "difference": "footfall-press 由有限语法采样合格诗句；two-mouths-at-closing 让表演者合演已写好的两轨。本作由人即时作句，未揭角色的立场和交换回写形成作品。",
+    "hurdles": "保证终字在现代汉语里读音明确、常用而有多义；交换的一句不能让新手无从接写。",
+    "unknown": "语义差异及共同结尾是否足以让初玩的两人愿意重读？用完全跑通的一局呈现。",
+    "check": "核对两套示例四句终字序列与交换回写；验证每个角色和韵组组合都有至少一则可行开局，测试可剪的打印卡。",
+    "conditions": "双人、笔、打印纸；以普通话韵组为谱面约定，既保留空白纸版也提供免打印玩法。",
+    "refs": [
+      {
+        "title": "Bouts-rimés，Britannica 历史条目",
+        "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Bouts-Rim%C3%A9s",
+        "lesson": "预先由他人交付有顺序的韵词，作者补齐整诗；固定的是每句终点。"
+      },
+      {
+        "title": "Queneau，Cent mille milliards de poèmes，Princeton CDH",
+        "url": "https://cdh.princeton.edu/blog/2015/11/16/algorithmic-literature-oulipo/",
+        "lesson": "同一位置的诗行可相互交换，将之转成两位作者交换一行并回写。"
+      },
+      {
+        "title": "Oulipo，Jacques Bens 的 Sonnet irrationnel",
+        "url": "https://oulipo.net/fr/contraintes/sonnet-irrationnel",
+        "lesson": "把段落形式作为写作条件；用版面区分定韵的主信和仅承接对方一句的尾声。"
+      }
+    ]
+  },
+  {
+    "slug": "last-cargo-line",
+    "title": "最后一根缆绳",
+    "category": "备选·双人纸上策略游戏",
+    "purpose": "在同一张架空缆绳货栈图上拆线，使落下的货牌计入自己的仓并避免高额破损罚分。",
+    "action": "每回合划掉一段己色绳，圈出因此失去所有地面路径的货签，按签面分值收入；有合法绳必拆，无绳时让行，两人连续让行终局。",
+    "mechanism": "双色接地网络支持多条冗余路径；断边后做根可达性判定并一次性落货，负分货及混色支路改变拆除时机。",
+    "io": "双色线网、挂货点及分数 → 纸面删线轨迹、仓单、结算和完整残局题解。",
+    "difference": "Kayles Stage 去掉相邻钉后拆出独立线段并作 Grundy 异或。此处循环支架仍可承重，着色产生双方不同合法着，分值按脱地事件结算。",
+    "hurdles": "约定同一货物绝不重复计分、彩色图仍可黑白游玩、图上交叉线与真正接点易混淆。",
+    "unknown": "是否存在牺牲一件负分货以控制后续大货的局面？需给出可复盘的反直觉残局。",
+    "check": "分别用手算、独立全状态极小极大核对六个原创小图；检查平局、单方让行、断环仍连通及一断多货；印刷样张检验线型区分。",
+    "conditions": "A4 打印或在屏幕抄画，两色兼实/虚线；设计示例含双锚、环路、负货与短残局。",
+    "refs": [
+      {
+        "title": "Hearn 和 Demaine，Playing Games with Algorithms",
+        "url": "https://academic.timwylie.com/19CSCI4341F/pgwa.pdf#page=13",
+        "lesson": "分别读出双方边权和断开地面后脱落的两个规则，将终局改为给货签计分。"
+      },
+      {
+        "title": "IPSC，Got Root? 竞赛题解",
+        "url": "https://ipsc.ksp.sk/2003/real/solutions/g.html",
+        "lesson": "星形多杆可拆成简单子问题，提示用树枝和环路两种构形分层教学、分别校验。"
+      },
+      {
+        "title": "More Games of No Chance 中的 Dots-and-Boxes 残局研究",
+        "url": "https://www.cambridge.org/core/books/abs/more-games-of-no-chance/forcing-your-opponent-to-stay-in-control-of-a-loony-dotandboxes-endgame/6F742A5D2DA2F31911507143E71186A0",
+        "lesson": "链式得分局面中，对下一次控制权的选择会改变单次收获价值。用有诱惑的小货与后续大货设计残局。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+{"title":"一把锁与一个无关的中优先级作业","jobs":[
+ {"id":"L","arrival":0,"priority":1,"script":[["lock","A"],["cpu",4],["unlock","A"]]},
+ {"id":"M","arrival":1,"priority":5,"script":[["cpu",4]]},
+ {"id":"H","arrival":1,"priority":9,"script":[["lock","A"],["cpu",1],["unlock","A"]]}
+]}

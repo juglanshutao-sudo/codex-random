@@ -1,0 +1,95 @@
+{
+  "witnesses": {
+    "": "00000000",
+    "A": "0000000100",
+    "AA": "0000000200",
+    "AAA": "0000000300",
+    "AB": "0000000280"
+  },
+  "rows": [
+    {
+      "length": 0,
+      "distinct_encodings": 1,
+      "canonical_one_byte_payloads": 0,
+      "rejected": {
+        "trailing data": 256
+      }
+    },
+    {
+      "length": 1,
+      "distinct_encodings": 2,
+      "canonical_one_byte_payloads": 2,
+      "rejected": {
+        "trailing data": 126,
+        "noncanonical suffix": 128
+      }
+    },
+    {
+      "length": 2,
+      "distinct_encodings": 4,
+      "canonical_one_byte_payloads": 4,
+      "rejected": {
+        "trailing data": 156,
+        "noncanonical suffix": 96
+      }
+    },
+    {
+      "length": 3,
+      "distinct_encodings": 8,
+      "canonical_one_byte_payloads": 8,
+      "rejected": {
+        "trailing data": 192,
+        "noncanonical suffix": 56
+      }
+    },
+    {
+      "length": 4,
+      "distinct_encodings": 16,
+      "canonical_one_byte_payloads": 16,
+      "rejected": {
+        "trailing data": 138,
+        "noncanonical suffix": 102
+      }
+    },
+    {
+      "length": 5,
+      "distinct_encodings": 32,
+      "canonical_one_byte_payloads": 30,
+      "rejected": {
+        "trailing data": 138,
+        "noncanonical suffix": 87,
+        "truncated": 1
+      }
+    },
+    {
+      "length": 6,
+      "distinct_encodings": 64,
+      "canonical_one_byte_payloads": 52,
+      "rejected": {
+        "trailing data": 126,
+        "noncanonical suffix": 73,
+        "truncated": 5
+      }
+    },
+    {
+      "length": 7,
+      "distinct_encodings": 128,
+      "canonical_one_byte_payloads": 76,
+      "rejected": {
+        "trailing data": 78,
+        "noncanonical suffix": 83,
+        "truncated": 19
+      }
+    },
+    {
+      "length": 8,
+      "distinct_encodings": 256,
+      "canonical_one_byte_payloads": 96,
+      "rejected": {
+        "trailing data": 48,
+        "noncanonical suffix": 65,
+        "truncated": 47
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>末班车从书里开过 · 剪刻隧道书</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebe3cf;color:#173234;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main,header,footer{max-width:1150px;margin:auto;padding:0 32px}header{padding-top:21px;padding-bottom:16px;display:flex;justify-content:space-between;border-bottom:1px solid #a89e88;font-size:12px;letter-spacing:.12em}
+h1,h2,p{margin:0}h1,h2,.story{font-family:"Noto Serif CJK SC","Songti SC",serif}.top{display:flex;align-items:end;justify-content:space-between;margin:23px 0 24px;gap:16px}.top h1{font-size:clamp(31px,4.4vw,64px);letter-spacing:-.035em;line-height:1.3}.top span,.folio{font:12px/1.5 monospace;letter-spacing:.13em}.spread{display:grid;grid-template-columns:1.24fr .86fr;gap:clamp(28px,4vw,64px);align-items:center}.stage{background:#173234;color:#efd8b1;margin:0;border:1px solid #11292c;position:relative}.stage svg{width:100%;aspect-ratio:1.21;display:block}.stage figcaption{display:flex;justify-content:space-between;padding:11px 16px;border-top:1px solid #748779;font:12px monospace;letter-spacing:.07em}.label{font-size:13px;letter-spacing:.18em;color:#78412e}.story{font-size:clamp(17px,1.55vw,23px);line-height:1.85;min-height:3.8em}.side h2{font-size:clamp(27px,3.2vw,43px);font-weight:600;margin:4px 0 10px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 20px}button,a{font:inherit}button{cursor:pointer;color:inherit;background:transparent;border:1px solid #958f7a;padding:10px 12px;min-height:44px;font-size:14px}button[aria-pressed=true]{background:#173234;color:#fce7bc;border-color:#173234}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #af452f;outline-offset:3px}.rail{border-top:1px solid #a99d86;padding-top:15px}label{display:flex;justify-content:space-between;align-items:center;font-size:14px}.range{width:100%;margin:12px 0;accent-color:#90503e}.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:13px}.tools a{color:#723f2e;font-size:15px;text-underline-offset:4px}.sideHint{font-size:14px;line-height:1.8}.footer{margin:28px auto;border-top:1px solid #aba18e;padding-top:14px;font-size:13px;line-height:1.9}.cal{margin-top:18px;font-size:14px}.cal summary{cursor:pointer;min-height:44px;line-height:44px;color:#703d2c}.cal p{margin:5px 0 12px;line-height:1.7}.cal .range{margin:8px 0 12px}.hidden{display:none}
+@media(max-width:760px){header,main,footer{padding-left:18px;padding-right:18px}.top{margin:17px 0}.top span{display:none}.spread{grid-template-columns:1fr;gap:20px}.stage svg{max-height:53vh}.side h2{margin:2px 0 5px}.story{min-height:0}.buttons{margin:14px 0}.footer{margin-top:23px}}
+</style>
+<header><span>纸上剧场　／　隧道书</span><span>LAST SERVICE</span></header>
+<main><div class="top"><h1>末班车从书里开过</h1><span>23:57 &nbsp; / &nbsp; NIGHT EDITION</span></div>
+<div class="spread"><figure class="stage"><svg id="view" aria-label="由六张剪刻景片投影而成的观景图" role="img" xmlns="http://www.w3.org/2000/svg"><defs>PLATES</defs><g id="draw"></g></svg>
+<figcaption><span id="caption"></span><span id="scale"></span></figcaption></figure>
+<section class="side"><div class="label" id="kicker"></div><div aria-live="polite"><h2 id="title"></h2><p class="story" id="story"></p></div><div class="buttons" aria-label="选择窥孔" id="ports"></div>
+<div class="rail"><div id="shift"><label for="eye">沿窗沿移动眼位 <output id="offset">0 mm</output></label><input id="eye" class="range" type="range" min="-3" max="3" step=".25" value="0"></div>
+<p id="sideHint" class="sideHint hidden">标准装配的前窗在左，远墙在右。每两张景片之间有一对折面，拉开至 8 毫米时，六景总深 40 毫米。</p>
+<div class="tools"><button id="mode" aria-pressed="false">看侧面装配</button><a href="print-at-100.pdf" download>下载 A4 剪装册 ↓</a></div><details id="cal" class="cal"><summary>试装校准</summary><p>模拟上胶前的干装。改变景片间距，或横移第 4 张人形景片，再从当前窗看字牌。第 7 页纸卡可对应试装守灯窗。</p>
+<label for="gap">相邻景片间距 <output id="gapRead"></output></label><input id="gap" class="range" type="range" min="6" max="10" step=".5" value="8">
+<label for="drift">人形层横移 <output id="driftRead"></output></label><input id="drift" class="range" type="range" min="-8" max="12" step=".5" value="0">
+<p id="reading" role="status"></p><button id="resetCal">恢复标准装配</button></details></div></section></div></main>
+<footer class="footer">单面印刷 · 六景三孔　｜　按原大打印。展开纸书，遮住另外两个窗口，让眼睛离选定窗面约 42 毫米。</footer>
+<script>
+const data=DATA; const $=id=>document.getElementById(id);
+let selected=0,side=false;
+const use=(i,t)=>'<use href="#plate'+i+'" transform="'+t+'"/>';
+function inside(x,y,poly){
+ let hit=false;
+ for(let a=0,b=poly.length-1;a<poly.length;b=a++){
+   const [x1,y1]=poly[a],[x2,y2]=poly[b];
+   if((y1>y)!=(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)hit=!hit;
+ }
+ return hit;
+}
+// Test all samples through the chosen front opening and any aperture of the next four sheets.
+function sampleCount(eye,step,dx,target){
+ let clear=0;
+ for(let u=1;u<=17;u++)for(let v=52;v<=56;v++){
+   let seen=true;
+   for(let i=0;i<5&&seen;i++){
+     const k=(42+i*step)/(42+5*step);
+     const px=eye+(target+u-eye)*k-(i===3?dx:0),py=43+(v-43)*k;
+     const holes=i===0?[data.holes[0][selected]]:data.holes[i];
+     seen=holes.some(poly=>inside(px,py,poly));
+   }
+   if(seen)clear++;
+ }
+ return clear;
+}
+function paint(){
+ const x=data.centres[selected],e=x+Number($('eye').value),cy=43,D=42;let pieces=[];
+ const test=$('cal').open&&!side;const step=test?Number($('gap').value):8,dx=test?Number($('drift').value):0;
+ if(!side){
+   $('view').setAttribute('viewBox',[x-24,21,48,43].join(' '));
+   for(let i=5;i>=0;i--){let k=D/(D+step*i);pieces.push(use(i,'translate('+(e*(1-k)+(i===3?dx*k:0))+' '+cy*(1-k)+') scale('+k+')'))}
+ }else{
+   $('view').setAttribute('viewBox','-5 -46 166 132');
+   function point(a,b,z){return [a*.46+z*1.8,b*.82-a*.09-z*.55].join(',')}
+   for(let i=5;i>=0;i--){
+     let z=data.depths[i];pieces.push(use(i,'matrix(.46 -.09 0 .82 '+(z*1.8)+' '+(-z*.55)+')'));
+     if(i>0){for(const edge of [0,180]){const inside=edge===0?3:177;
+       for(const [a,b,za,zb,c] of [[edge,inside,z,z-4,'#886f55'],[inside,edge,z-4,z-8,'#c1a57b']]){
+        pieces.push('<polygon points="'+[point(a,4,za),point(b,4,zb),point(b,84,zb),point(a,84,za)].join(' ')+'" fill="'+c+'" stroke="#514e42" stroke-width=".22"/>')
+       }
+     }}
+   }
+ }
+ $('cal').classList.toggle('hidden',side);
+ $('gapRead').textContent=step+' mm';$('driftRead').textContent=dx+' mm';
+ if(test){
+   const counts=data.centres.map(c=>sampleCount(e,step,dx,c));
+   const own=counts[selected],other=counts.reduce((a,b)=>a+b,0)-own;
+   $('reading').textContent='字带通光样点　'+own+'/85　·　邻窗 '+other+'/170。共 '+(step*5)+' mm 深。';
+ }
+ $('view').setAttribute('aria-label',side?'六张景片和左右手风琴折的展开侧视':data.titles[selected]+'。远墙原文：'+data.endings[selected]+(test?'。'+$('reading').textContent:''));
+ $('draw').innerHTML=pieces.join('');$('offset').textContent=Number($('eye').value)+' mm';
+ $('title').textContent=side?'一本书的纵深':data.titles[selected];
+ $('kicker').textContent=side?'装配侧视　／　六层':('窗 '+['一','二','三'][selected]+'　／　'+data.marks[selected]);
+ $('story').textContent=side?'一根侧褶有十个折面。把两个书脊对齐，站台、拱门与乘客便各就各位。':data.stories[selected];
+ $('caption').textContent=side?'展开侧视  /  SIDE ELEVATION':'窗内纸层投影  /  APERTURE '+(selected+1);
+ $('scale').textContent=side?'40 MM':'23:57';$('mode').textContent=side?'回到窥孔':'看侧面装配';
+ $('mode').setAttribute('aria-pressed',side);$('shift').classList.toggle('hidden',side);$('sideHint').classList.toggle('hidden',!side);
+ [...$('ports').children].forEach((b,i)=>b.setAttribute('aria-pressed',!side&&i===selected));
+}
+data.titles.forEach((t,i)=>{let b=document.createElement('button');b.textContent=data.marks[i]+' '+t;b.onclick=()=>{selected=i;side=false;$('eye').value=0;paint()};$('ports').append(b)});
+$('mode').onclick=()=>{side=!side;paint()};$('eye').oninput=paint;
+$('cal').ontoggle=paint;$('gap').oninput=paint;$('drift').oninput=paint;
+$('resetCal').onclick=()=>{$('gap').value=8;$('drift').value=0;$('eye').value=0;paint()};paint();
+</script></html>

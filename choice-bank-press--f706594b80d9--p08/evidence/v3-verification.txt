@@ -1,0 +1,24 @@
+test_explicit_full_limit_and_schema_defaults_are_equivalent (test_cardinality.InteractionLimits.test_explicit_full_limit_and_schema_defaults_are_equivalent) ... ok
+test_restricted_or_infeasible_does_not_publish_report (test_cardinality.InteractionLimits.test_restricted_or_infeasible_does_not_publish_report) ... ok
+test_scoring_refuses_illegal_responses (test_cardinality.InteractionLimits.test_scoring_refuses_illegal_responses) ... ok
+test_single_declaration_cannot_back_select_many_interaction (test_cardinality.InteractionLimits.test_single_declaration_cannot_back_select_many_interaction) ... ok
+test_atomic_failure_and_repair (test_press.PressTests.test_atomic_failure_and_repair) ... ok
+test_comment_inside_multiline_question (test_press.PressTests.test_comment_inside_multiline_question) ... ok
+test_demo_reproducible (test_press.PressTests.test_demo_reproducible) ... ok
+test_escapes_multiline_xml_and_duplicate_titles (test_press.PressTests.test_escapes_multiline_xml_and_duplicate_titles) ... ok
+test_feedback_visibility (test_press.PressTests.test_feedback_visibility) ... ok
+test_plain_html_character_data (test_press.PressTests.test_plain_html_character_data) ... ok
+test_source_oracle_all_scores (test_press.PressTests.test_source_oracle_all_scores) ... ok
+test_syntax_locations (test_press.PressTests.test_syntax_locations) ... ok
+test_tampered_score_does_not_publish_review (test_press.PressTests.test_tampered_score_does_not_publish_review) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.654s
+
+OK
+Compiled 10 SHA-256-verified official schema documents
+VALID items/ITEM_0001.xml c2ecee95234b5effdda9354b5724ea249dcca7c36b2b61c77d9df5985e7f9a1b
+VALID items/ITEM_0002.xml 999cd174ddc2f7e91f0ef612a93d77f3b6d9c863d59da5b5ebd2cbd350e547c1
+VALID items/ITEM_0003.xml bd72414056601edc55f739b382ec1d80ab579c801937f8f01771d8f67faa69e4
+VALID items/ITEM_0004.xml f31ce708d0298db48339f3077b33bbf6f8ce7c358754fa32a99558120c7e876a
+REJECTED negative control (missing required item identifier)

@@ -1,0 +1,125 @@
+{
+  "status": "optimal",
+  "minimum_period": "2.25",
+  "attainment": {
+    "target": "2.25",
+    "before": {
+      "delay": "4.25",
+      "from": "A",
+      "to": "C",
+      "edges": [
+        "ab0",
+        "bc"
+      ]
+    },
+    "status": "feasible",
+    "potentials": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "Z": 2
+    },
+    "after": {
+      "delay": "2.25",
+      "from": "C",
+      "to": "A",
+      "edges": [
+        "ca"
+      ]
+    },
+    "edges": [
+      {
+        "id": "ab0",
+        "from": "A",
+        "to": "B",
+        "before": 0,
+        "after": 1
+      },
+      {
+        "id": "ab1",
+        "from": "A",
+        "to": "B",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "id": "bc",
+        "from": "B",
+        "to": "C",
+        "before": 0,
+        "after": 1
+      },
+      {
+        "id": "ca",
+        "from": "C",
+        "to": "A",
+        "before": 2,
+        "after": 0
+      },
+      {
+        "id": "zz",
+        "from": "Z",
+        "to": "Z",
+        "before": 1,
+        "after": 1
+      }
+    ]
+  },
+  "lower": {
+    "target": "2.249998",
+    "before": {
+      "delay": "4.25",
+      "from": "A",
+      "to": "C",
+      "edges": [
+        "ab0",
+        "bc"
+      ]
+    },
+    "status": "infeasible",
+    "witness": {
+      "sum": -1,
+      "cycle": [
+        {
+          "from": "A",
+          "to": "C",
+          "bound": 1,
+          "reason": {
+            "kind": "timing",
+            "W": 2,
+            "D": "2.25",
+            "path": [
+              "ca"
+            ]
+          }
+        },
+        {
+          "from": "C",
+          "to": "B",
+          "bound": -1,
+          "reason": {
+            "kind": "timing",
+            "W": 0,
+            "D": 3,
+            "path": [
+              "bc"
+            ]
+          }
+        },
+        {
+          "from": "B",
+          "to": "A",
+          "bound": -1,
+          "reason": {
+            "kind": "timing",
+            "W": 0,
+            "D": "3.25",
+            "path": [
+              "ab0"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

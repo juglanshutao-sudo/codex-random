@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ONIXMessage release="3.0" xmlns="http://ns.editeur.org/onix/3.0/reference">
+  <Header>
+    <Sender>
+      <SenderName>Audit desk example</SenderName>
+    </Sender>
+    <SentDateTime>20151101</SentDateTime>
+  </Header>
+  <Product>
+    <RecordReference>partner-audit</RecordReference>
+    <NotificationType>04</NotificationType>
+    <ProductIdentifier>
+      <ProductIDType>01</ProductIDType>
+      <IDTypeName>Audit desk reference</IDTypeName>
+      <IDValue>partner-audit</IDValue>
+    </ProductIdentifier>
+    <ProductSupply>
+      <Market>
+        <Territory>
+          <RegionsIncluded>WORLD</RegionsIncluded>
+        </Territory>
+      </Market>
+      <SupplyDetail>
+        <Supplier>
+          <SupplierRole>03</SupplierRole>
+          <SupplierIdentifier>
+            <SupplierIDType>06</SupplierIDType>
+            <IDValue>5012345678900</IDValue>
+          </SupplierIdentifier>
+          <SupplierName>Harbour Books</SupplierName>
+        </Supplier>
+        <ProductAvailability>20</ProductAvailability>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>9.99</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+        </Price>
+      </SupplyDetail>
+      <SupplyDetail>
+        <Supplier>
+          <SupplierRole>03</SupplierRole>
+          <SupplierIdentifier>
+            <SupplierIDType>06</SupplierIDType>
+            <IDValue>5012345678900</IDValue>
+          </SupplierIdentifier>
+          <SupplierIdentifier>
+            <SupplierIDType>01</SupplierIDType>
+            <IDTypeName>warehouse</IDTypeName>
+            <IDValue>A-16</IDValue>
+          </SupplierIdentifier>
+          <SupplierName>Harbour Books</SupplierName>
+        </Supplier>
+        <ProductAvailability>20</ProductAvailability>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceAmount>13.50</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <MinimumOrderQuantity>50</MinimumOrderQuantity>
+          <PriceAmount>7.95</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceCondition>
+            <PriceConditionType>01</PriceConditionType>
+          </PriceCondition>
+          <PriceAmount>6.50</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+        </Price>
+        <Price>
+          <PriceType>02</PriceType>
+          <PriceStatus>01</PriceStatus>
+          <PriceAmount>12.00</PriceAmount>
+          <CurrencyCode>USD</CurrencyCode>
+        </Price>
+      </SupplyDetail>
+    </ProductSupply>
+  </Product>
+  <Product>
+    <RecordReference>withdrawn-demo</RecordReference>
+    <NotificationType>05</NotificationType>
+    <ProductIdentifier>
+      <ProductIDType>01</ProductIDType>
+      <IDTypeName>Audit desk reference</IDTypeName>
+      <IDValue>withdrawn-demo</IDValue>
+    </ProductIdentifier>
+  </Product>
+</ONIXMessage>

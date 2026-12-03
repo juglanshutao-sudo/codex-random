@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "measurement": {
+    "site": "Deer Creek near Delphi, Indiana",
+    "measurement": "03329700 / 625",
+    "date": "2009-08-18",
+    "units": "us",
+    "start_bank": "left",
+    "velocity_positive": "downstream"
+  },
+  "units": {
+    "length": "ft",
+    "area": "ft²",
+    "velocity": "ft/s",
+    "flow": "ft³/s"
+  },
+  "inputs": {
+    "section_sha256": "009ade2c65b88488475fc0b2d6ffeb653777eb0c6d11d4e6a35fdacb98c86e3b",
+    "observations_sha256": "b171270d26f6b4e0c98a7846953b63aede6c37f41ae633cb190161d204a1236f"
+  },
+  "summary": {
+    "net_flow": 59.761145,
+    "gross_flow": 59.761145,
+    "area": 51.550000000000004,
+    "width": 63.0,
+    "mean_velocity": 1.1592850630455867,
+    "mean_depth": 0.8182539682539683,
+    "stations": 30,
+    "flagged_stations": 4,
+    "notices": []
+  },
+  "share_basis": "100 * abs(station flow) / sum(abs(station flow)); undefined for still water"
+}

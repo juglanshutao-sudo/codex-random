@@ -1,0 +1,116 @@
+original independent reviewer /root/review_systems; frozen 7075e4e1a63580c107a7b04fc90189214947ee5a tree d810d341b7e4c08814881930837ba00189c1e75a P16 3.12.14
+P16 reviewer=/root/review_systems batch=20261202-4870ed28 python=3.12.14
+source=7075e4e1a63580c107a7b04fc90189214947ee5a tree=d810d341b7e4c08814881930837ba00189c1e75a
+reviewer binary generated: seed=6416; last four bytes ff02ff02
+$ python -B run.py pack sample.bin frame.rns --bits 3 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 3 frame 210 model [(0, 2), (1, 2), (2, 1), (126, 1), (254, 1), (255, 1)] side 164 ideal model bits 1315.0 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py pack sample.bin frame.rns --bits 5 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 5 frame 177 model [(0, 14), (1, 8), (2, 1), (126, 6), (254, 2), (255, 1)] side 131 ideal model bits 1052.1046 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py pack sample.bin frame.rns --bits 9 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 9 frame 172 model [(0, 257), (1, 137), (2, 3), (126, 86), (254, 26), (255, 3)] side 126 ideal model bits 1011.4521 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py pack sample.bin frame.rns --bits 15 → 0
+$ python -B run.py trace frame.rns --start 133 --steps 56 → 0
+bits 15 frame 172 model [(0, 16576), (1, 8815), (2, 112), (126, 5544), (254, 1609), (255, 112)] side 126 ideal model bits 1010.3538 independent encoder byte-identical, 56 reference transitions exact
+$ python -B run.py unpack frame.rns restored.bin → 0
+foreign frame 524e53310f0004002f0000004c0000000080d8000001000b01002f1300ffeb7f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001440000000031b8000800be5f7000008d83b00000a40e80000002a6d77e04733101e raw 0000000000000000000000000000000000000000000000000000002fff0b002fff0b002fff0b002fff0b002fff0b00 2-byte refills 34
+$ python -B run.py trace frame.rns --start 48 --steps 1 → 0
+past EOF: return 0 raw count 47 transitions [] metadata fields ['format', 'frame_bytes', 'decoded_bytes', 'bits', 'initial_state', 'terminal_state', 'side_bytes', 'raw_crc32', 'model', 'window', 'cost', 'transitions']
+model-order
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: model symbols must ascend and frequencies must be positive
+raw-crc
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: decoded content CRC32 mismatch
+truncated
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: declared lengths disagree with frame extent
+added
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: declared lengths disagree with frame extent
+seed
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: initial decoder state outside normalized interval
+side-byte
+$ python -B run.py unpack frame.rns restored.bin → 2
+RNS1: unused side bytes at end of stream
+all six corrupted streams preserved existing output
+initial independent input corpus replayed
+compiler cc (Debian 14.2.0-19) 14.2.0
+C peer emit in 47 out 116 sha256 df14bc109f505f89b566e8da38038187862797c4f580cfb455aace5bb3d77ec4
+$ python -B run.py unpack test.rns decoded.bin → 0
+C frame odd counts {0: 32, 47: 5, 255: 5, 11: 5} two-byte refills 34
+$ python -B run.py trace test.rns --start 0 --steps 0 → 0
+window {'requested_start': 0, 'requested_steps': 0, 'start': 0, 'stop': 0, 'returned': 0, 'status': 'summary', 'direction': 'decode'}
+$ python -B run.py trace test.rns --start 46 --steps 5 → 0
+window {'requested_start': 46, 'requested_steps': 5, 'start': 46, 'stop': 47, 'returned': 1, 'status': 'clipped', 'direction': 'decode'}
+$ python -B run.py trace test.rns --start 47 --steps 4 → 0
+window {'requested_start': 47, 'requested_steps': 4, 'start': 47, 'stop': 47, 'returned': 0, 'status': 'at_end', 'direction': 'decode'}
+$ python -B run.py trace test.rns --start 48 --steps 1 → 0
+window {'requested_start': 48, 'requested_steps': 1, 'start': 47, 'stop': 47, 'returned': 0, 'status': 'past_end', 'direction': 'decode'}
+$ python -B run.py trace test.rns --start 10 --steps 13 → 0
+window {'requested_start': 10, 'requested_steps': 13, 'start': 10, 'stop': 23, 'returned': 13, 'status': 'full', 'direction': 'decode'}
+$ python -B run.py trace test.rns --direction encode --steps 47 → 0
+reverse replay restored initial state 14188544 and side bytes 76
+$ python -B run.py pack original.bin test.rns --bits 12 → 0
+C peer read in 4919 out 7052 sha256 189f4e5af596c0327703f225d9ef4339fee69e0b6067756d4f3d26fbea4492b6
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+actual CLI source bytes 7052 p 12 wire 4919 ideal 35631.42922680979 entropy 35569.53565548621 state growth 7.423912968929081
+$ python -B run.py pack original.bin test.rns --bits 9 → 0
+C peer read in 600 out 516 sha256 c4f3e4c2b861df104ab6c844b0b77c2c03bbc9b299fb96a32ba35c1c57c1f368
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+actual UTF-8 record bytes 516 p 9 wire 600 ideal 2877.961192113237 entropy 2865.7138731166865 state growth 5.961459365414264
+$ python -B run.py pack original.bin test.rns --bits 1 → 0
+C peer read in 28 out 0 sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+empty bytes 0 p 1 wire 28 ideal 0 entropy 0 state growth 0.0
+$ python -B run.py pack original.bin test.rns --bits 3 → 0
+C peer read in 31 out 17 sha256 592eba5578ca03e2e9a176f12ddd5d379d9ec8bc7a25e6ac99e3a371866eab8e
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+singleton bytes 17 p 3 wire 31 ideal 0.0 entropy 0.0 state growth 0.0
+$ python -B run.py pack original.bin test.rns --bits 3 → 0
+C peer read in 210 out 591 sha256 bf1ffe43c59314bcb518eb68acb9dc1f10fdfb0c607e04d2824acdf74fa58402
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+V1 reviewer case bytes 591 p 3 wire 210 ideal 1315.0 entropy 1010.3535049133037 state growth 3.0000001719826415
+$ python -B run.py pack original.bin test.rns --bits 5 → 0
+C peer read in 177 out 591 sha256 bf1ffe43c59314bcb518eb68acb9dc1f10fdfb0c607e04d2824acdf74fa58402
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+V1 reviewer case bytes 591 p 5 wire 177 ideal 1052.1046282326608 entropy 1010.3535049133037 state growth 4.104595364518069
+$ python -B run.py pack original.bin test.rns --bits 9 → 0
+C peer read in 172 out 591 sha256 bf1ffe43c59314bcb518eb68acb9dc1f10fdfb0c607e04d2824acdf74fa58402
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+V1 reviewer case bytes 591 p 9 wire 172 ideal 1011.4520813011204 entropy 1010.3535049133037 state growth 3.452131245905772
+$ python -B run.py pack original.bin test.rns --bits 15 → 0
+C peer read in 172 out 591 sha256 bf1ffe43c59314bcb518eb68acb9dc1f10fdfb0c607e04d2824acdf74fa58402
+$ python -B run.py cost test.rns → 0
+$ python -B run.py trace test.rns --steps 0 → 0
+V1 reviewer case bytes 591 p 15 wire 172 ideal 1010.3538065497889 entropy 1010.3535049133037 state growth 2.3764993928361626
+$ python -B -m unittest discover -s tests -p *.py -v → 0
+test_cli_atomic_rejection_and_real_file (check.CodecTests.test_cli_atomic_rejection_and_real_file) ... ok
+test_every_truncation_and_single_bit_corruption (check.CodecTests.test_every_truncation_and_single_bit_corruption) ... ok
+test_exhaustive_and_quantization (check.CodecTests.test_exhaustive_and_quantization) ... ok
+test_files_and_distributions (check.CodecTests.test_files_and_distributions) ... ok
+test_reference_vector_with_nonpalindromic_side_stream (check.CodecTests.test_reference_vector_with_nonpalindromic_side_stream) ... ok
+test_semantic_errors_even_with_refreshed_frame_checksum (check.CodecTests.test_semantic_errors_even_with_refreshed_frame_checksum) ... ok
+test_two_byte_refill_one_step (check.CodecTests.test_two_byte_refill_one_step) ... ok
+test_exact_and_skewed_information (cost_native.Costs.test_exact_and_skewed_information) ... ok
+test_independent_review_measurements (cost_native.Costs.test_independent_review_measurements) ... ok
+test_state_has_fractional_information (cost_native.Costs.test_state_has_fractional_information) ... ok
+test_both_directions_and_clean_failure (cost_native.NativePeer.test_both_directions_and_clean_failure) ... ok
+test_boundaries (windows.WindowTests.test_boundaries) ... ok
+test_encode_order_and_arithmetic (windows.WindowTests.test_encode_order_and_arithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.711s
+
+OK
+PASS final P16

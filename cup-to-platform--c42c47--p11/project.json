@@ -1,0 +1,20 @@
+{
+  "title": "一杯到站",
+  "category": "B",
+  "core_mechanism": "逐拍编排加速度，固定步长推进液面阻尼振荡、越沿扣量与停车观察窗，按桌位、车速、余茶及连续停稳时间交付。",
+  "project_id": "20261202-c42c47b00d5e-P11",
+  "batch_id": "20261202-c42c47b00d5e",
+  "version": "V4",
+  "status": "研发完成，独立复验通过",
+  "run": "python3 -m http.server 8111 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/acceptance.md",
+  "verify": "node checks/physics.cjs && node checks/meters.cjs && node checks/events.cjs && python3 checks/meters.py && python3 checks/browser.py",
+  "revision_maintainer": "/root",
+  "summary": "用逐拍加减速车谱把水送到桌边，比较同一停车点下水面平稳与洒出的两种结果。",
+  "verified_code_commit": "a8fadd076109341de13703990d6236a0c2eb3636",
+  "reviewers": [
+    "/root/media_review"
+  ],
+  "review_count": 1
+}

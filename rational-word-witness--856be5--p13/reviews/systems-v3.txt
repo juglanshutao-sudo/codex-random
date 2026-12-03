@@ -1,0 +1,10 @@
+ordered witness ['月', '月'] ['月', '月'] -1/3 0 (0, {'status': 'verified', 'claim': 'different', 'model_sha256': 'e19a86053ab2489eae7770a4b1f612c0691b8c6ac057a1e7f074c84f78110a2e'})
+exact path-sum comparison 15 words
+later valid difference rejected (2, {'status': 'invalid_proof', 'reason': 'an earlier distinguishing word of the same length exists'})
+closure reopened (0, {'status': 'verified', 'claim': 'equivalent', 'model_sha256': '2ffd27ca7fa4d65ac3872e21ee652d4536677dd2a9ebbe3dafb1bccd82f0f2b1'}) work=1 (3, {'status': 'inconclusive', 'reason': 'scalar work budget exceeded'})
+tampered closure (2, {'status': 'invalid_proof', 'reason': "closure mismatch for '月'"})
+unreachable scale 0 ['t', 't', 't', 't', 't', 't', 't'] 1 verify (0, {'status': 'verified', 'claim': 'different', 'model_sha256': '5dceee5f96a409c71b1399f677b53a3227935944fa37cf852b6796555a82b0b5'})
+source partitions {'left': {'kept': [0, 2], 'unreachable': [3], 'reachable_without_final': [1]}, 'right': {'kept': [], 'unreachable': [0], 'reachable_without_final': []}} verified (0, {'status': 'verified', 'claim': 'structural_projection', 'source_sha256': '113ffff2920984f2c2fbc233a7d1d1f97576315a163058e7bb83f049adde204d', 'projected_sha256': '85381f28bf9033dd1c334c53a77980129ff34c32cb1e6b0f0f5f2db7aa2d56f9'})
+model-only evaluation invariant 7 words; ['pay']
+bad map (2, {'status': 'invalid_proof', 'reason': 'left kept mismatch'})
+modified rational coefficient (2, {'status': 'invalid_proof', 'reason': 'projected model digest mismatch'})

@@ -1,0 +1,117 @@
+{
+  "manifest_sha256": "63e8d969311128a9d2482ce6a4b9f32c5fe567cf47f757b9099baf846bebac62",
+  "saturation_adu": 50000,
+  "frames": [
+    {
+      "group": "bias",
+      "path": "bias-001.fits",
+      "sha256": "005f1e49c8930a5877df28d339e95574df5d8a4babb58265106c4992f06e8d29",
+      "exposure_s": 0.0,
+      "unusable_raw": 0
+    },
+    {
+      "group": "bias",
+      "path": "bias-002.fits",
+      "sha256": "a1cdf130ab9dfbabd290e4172ecbd682d98d086507b91f39a16614b777397fc8",
+      "exposure_s": 0.0,
+      "unusable_raw": 0
+    },
+    {
+      "group": "bias",
+      "path": "bias-003.fits",
+      "sha256": "d151afde43a25b4a6cb2720b340ca38853229a2520f770d3059b48b7dae8d8ac",
+      "exposure_s": 0.0,
+      "unusable_raw": 0
+    },
+    {
+      "group": "dark",
+      "path": "dark-013.fits",
+      "sha256": "7cddfbee8d29444f6ab4281f4d05ee47390a6e38e087330d73acd6ce2d26e218",
+      "exposure_s": 300.0,
+      "unusable_raw": 0
+    },
+    {
+      "group": "dark",
+      "path": "dark-014.fits",
+      "sha256": "3cc9503ff1a2f63bc187ab199a7250a2b8dcb0b04f08dbf1f29934f1394fe1a7",
+      "exposure_s": 300.0,
+      "unusable_raw": 0
+    },
+    {
+      "group": "dark",
+      "path": "dark-015.fits",
+      "sha256": "ea255060514356fd34f2e86117880c9aaebfc82051183419c387bd9501addc16",
+      "exposure_s": 300.0,
+      "unusable_raw": 0
+    },
+    {
+      "group": "flat",
+      "path": "flat-014.fits",
+      "sha256": "42b9c7464cbe635a58ad9fda0689dd63085a8d21b21936e746a6fc355d273d21",
+      "exposure_s": 70.001,
+      "unusable_raw": 0,
+      "normalization_adu": 20338.749774999997,
+      "usable_for_normalization": 4096
+    },
+    {
+      "group": "flat",
+      "path": "flat-015.fits",
+      "sha256": "9398c728f32bc46deabd5d8e78f6a9300c23b148edbb7a9558957bfca6dda0ed",
+      "exposure_s": 70.011,
+      "unusable_raw": 0,
+      "normalization_adu": 20336.29769,
+      "usable_for_normalization": 4096
+    },
+    {
+      "group": "flat",
+      "path": "flat-016.fits",
+      "sha256": "b3475e379c713f761d4f81106e5972b47c6e8cdbdea841d36821a219d36eda0f",
+      "exposure_s": 70.001,
+      "unusable_raw": 0,
+      "normalization_adu": 20330.283101666668,
+      "usable_for_normalization": 4096
+    },
+    {
+      "group": "science",
+      "path": "science-037.fits",
+      "sha256": "a0ddae64fe04e8189160745489006f9c65078718580f8d4a18e18fbce6c30353",
+      "exposure_s": 300.062,
+      "unusable_raw": 74,
+      "raw_probe_adu": 3256.0
+    }
+  ],
+  "products": [
+    {
+      "source": "science-037.fits",
+      "prefix": "science-001",
+      "valid": 4022,
+      "invalid": 74,
+      "probe": {
+        "bias_adu": 1129.0,
+        "dark_adu": 67.01384666666667,
+        "flat": 1.0106685407908427,
+        "calibrated_adu": 2038.2410950690175,
+        "raw_adu": 3256.0
+      },
+      "probe_mask": 0
+    }
+  ],
+  "mask_bits": {
+    "1": "static mask",
+    "2": "no bias",
+    "4": "no dark rate",
+    "8": "no usable flat",
+    "16": "invalid or saturated science pixel",
+    "32": "nonfinite calculation"
+  },
+  "min_relative_flat": 0.01,
+  "shape_yx": [
+    64,
+    64
+  ],
+  "probe_xy": [
+    33,
+    32
+  ],
+  "final_flat_median": 1.000106529819055
+}

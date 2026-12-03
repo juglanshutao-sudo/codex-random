@@ -1,0 +1,11 @@
+{
+  "supplies": {"Port": 8, "Hub": 0, "City": -5, "River": -3},
+  "arcs": [
+    {"id": "city-contract", "from": "Port", "to": "City", "lower": 2, "upper": 6, "cost": 8},
+    {"id": "hub-trunk", "from": "Port", "to": "Hub", "lower": 0, "upper": 9, "cost": 2},
+    {"id": "city-feeder", "from": "Hub", "to": "City", "lower": 0, "upper": 4, "cost": 2},
+    {"id": "river-feeder", "from": "Hub", "to": "River", "lower": 0, "upper": 5, "cost": 3},
+    {"id": "return-credit", "from": "River", "to": "Port", "lower": 1, "upper": 1, "cost": -1},
+    {"id": "river-direct", "from": "Port", "to": "River", "lower": 0, "upper": 3, "cost": 7}
+  ]
+}

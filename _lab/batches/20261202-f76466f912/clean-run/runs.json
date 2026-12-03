@@ -1,0 +1,247 @@
+{
+  "P01": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P01-1.txt"
+      },
+      {
+        "command": "python -B aftershock.py frontier examples/bridge.json --pair A D",
+        "status": 0,
+        "log": "P01-2.txt"
+      }
+    ]
+  },
+  "P02": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P02-1.txt"
+      },
+      {
+        "command": "python -B lab.py swap left 0 1",
+        "status": 0,
+        "log": "P02-2.txt"
+      }
+    ]
+  },
+  "P03": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P03-1.txt"
+      },
+      {
+        "command": "python -B run.py --n 12 --interval -1 1 --reps 256",
+        "status": 0,
+        "log": "P03-2.txt"
+      }
+    ]
+  },
+  "P04": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P04-1.txt"
+      },
+      {
+        "command": "python -B mirror.py analyze examples/mixed.csv",
+        "status": 0,
+        "log": "P04-2.txt"
+      }
+    ]
+  },
+  "P05": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -v",
+        "status": 0,
+        "log": "P05-1.txt"
+      },
+      {
+        "command": "python -B station.py examples/missouri.json inverse 185+40",
+        "status": 0,
+        "log": "P05-2.txt"
+      }
+    ]
+  },
+  "P06": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P06-1.txt"
+      },
+      {
+        "command": "python -B gran.py examples/hansen.json examples/hansen.csv --out smoke-export",
+        "status": 0,
+        "log": "P06-2.txt"
+      }
+    ]
+  },
+  "P07": {
+    "exported_revision": "7e2c175b503f543301a13ff6847d08ce1a2245ab",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P07-1.txt"
+      },
+      {
+        "command": "python -B seam.py inspect examples/plan.json examples/complete.csv --export smoke-result.zip",
+        "status": 0,
+        "log": "P07-2.txt"
+      }
+    ]
+  },
+  "P08": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -v",
+        "status": 0,
+        "log": "P08-1.txt"
+      },
+      {
+        "command": "python -B seed_sheet.py examples/paddock.json",
+        "status": 0,
+        "log": "P08-2.txt"
+      }
+    ]
+  },
+  "P09": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "node tests/rules.mjs",
+        "status": 0,
+        "log": "P09-1.txt"
+      },
+      {
+        "command": "node tests/transfer.mjs",
+        "status": 0,
+        "log": "P09-2.txt"
+      },
+      {
+        "command": "python -B tests/browser.py",
+        "status": 0,
+        "log": "P09-3.txt"
+      }
+    ]
+  },
+  "P10": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "node scripts/check.mjs",
+        "status": 0,
+        "log": "P10-1.txt"
+      },
+      {
+        "command": "python -B scripts/browser_check.py --out smoke-out",
+        "status": 0,
+        "log": "P10-2.txt"
+      }
+    ]
+  },
+  "P11": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "node tests/model.mjs",
+        "status": 0,
+        "log": "P11-1.txt"
+      },
+      {
+        "command": "python -B tests/browser.py",
+        "status": 0,
+        "log": "P11-2.txt"
+      }
+    ]
+  },
+  "P12": {
+    "exported_revision": "7e2c175b503f543301a13ff6847d08ce1a2245ab",
+    "commands": [
+      {
+        "command": "node tests/geometry.mjs",
+        "status": 0,
+        "log": "P12-1.txt"
+      },
+      {
+        "command": "python -B tests/browser.py",
+        "status": 0,
+        "log": "P12-2.txt"
+      }
+    ]
+  },
+  "P13": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P13-1.txt"
+      },
+      {
+        "command": "python -B freshword.py compare examples/left.json examples/right.json",
+        "status": 0,
+        "log": "P13-2.txt"
+      }
+    ]
+  },
+  "P14": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B test_dominion.py",
+        "status": 0,
+        "log": "P14-1.txt"
+      },
+      {
+        "command": "python -B demo.py",
+        "status": 0,
+        "log": "P14-2.txt"
+      }
+    ]
+  },
+  "P15": {
+    "exported_revision": "ce712fdabc84a1003487e0d43b89294797d950c3",
+    "commands": [
+      {
+        "command": "python -B -m unittest discover -s tests -v",
+        "status": 0,
+        "log": "P15-1.txt"
+      },
+      {
+        "command": "python -B tempo.py compare examples/inspection-cell.json acquire 5",
+        "status": 0,
+        "log": "P15-2.txt"
+      }
+    ]
+  },
+  "P16": {
+    "exported_revision": "1ba18394a07ca83719fade0d86beb96417904069",
+    "commands": [
+      {
+        "command": "python -B -m unittest -v",
+        "status": 0,
+        "log": "P16-1.txt"
+      },
+      {
+        "command": "python -B weigh.py audit --history 1 --bits 010010 --nodes",
+        "status": 0,
+        "log": "P16-2.txt"
+      }
+    ]
+  }
+}

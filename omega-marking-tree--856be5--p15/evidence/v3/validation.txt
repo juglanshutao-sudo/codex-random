@@ -1,0 +1,20 @@
+gold ring: 5 nodes, [True, False, True], 2 traces replayed
+gold producer: 3 nodes, [True, True], 1 traces replayed
+gold pipeline: 6 nodes, [True, True], 2 traces replayed
+gold exclusive: 7 nodes, [True, True, False], 2 traces replayed
+multi-pass acceleration: node 10, raw [1,3,2], ancestors #4, #0, #1, three omega coordinates
+complete BFS: 64 conservative nets, 4800 targets, all maxima agree
+backward antichain: 48 weighted nets (26 with unbounded places), 768 targets agree
+reject sibling ancestor: nodes[3]: acceleration outside ancestor chain
+reject missing enabled edge: nodes[4]: enabled branches mismatch
+reject unjustified omega: nodes[1].mark: expected [0, 1, 0, 0, 0], received [0, 1, 0, 0, 'ω']
+reject wrong raw firing: nodes[3].raw: expected [0, 1, 0, 1, 0], received [0, 1, 0, 9, 0]
+reject wrong growth coordinate: nodes[3]: accelerated coordinates: expected [3], received [4]
+reject merged exclusive targets: queries[2].node: expected None, received 3
+reject invalid concrete trace: queries[0]: disabled witness transition
+reject invented closure: nodes[1].repeat: expected None, received 0
+reject premature partial: nodes[4]: open branch before budget
+reject boolean index: nodes[3]: acceleration outside ancestor chain
+reject changed model digest: input digest: expected 'a76d62096670100c3ac818d7d15124c1497567d7dbaf45fb55a6d261545aca42', received 'bad'
+boundaries: partial budgets 1/2, exact budget completion, deadlock, empty trace, self-loop, large integers, unsupported arcs and non-natural counts
+PASS

@@ -1,0 +1,50 @@
+test_adversarial_witnesses (test_cycles.Cycles.test_adversarial_witnesses) ... ok
+test_certified_dag_empty_and_deep (test_cycles.Cycles.test_certified_dag_empty_and_deep) ... ok
+test_clean_cli_and_isolated_verifier (test_cycles.Cycles.test_clean_cli_and_isolated_verifier) ... ok
+test_graph_validation (test_cycles.Cycles.test_graph_validation) ... ok
+test_one_vertex_parallel_loops (test_cycles.Cycles.test_one_vertex_parallel_loops) ... ok
+test_sparse_periodic_exact_lengths (test_cycles.Cycles.test_sparse_periodic_exact_lengths) ... ok
+test_tied_witnesses_and_potential_invariance (test_cycles.Cycles.test_tied_witnesses_and_potential_invariance) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.247s
+
+OK
+{"valid": true, "status": "optimal", "mean": [-3, 2], "length": 2, "weight": -3, "edges_checked": 9, "verify_ns": 36834}
+{
+  "cases_by_family_and_status": {
+    "named": 5,
+    "acyclic": 239,
+    "optimal": 20149,
+    "ternary": 19683,
+    "random": 700
+  },
+  "median_ns": {
+    "named": {
+      "value_ns": 37455,
+      "certificate_ns": 8443,
+      "verify_ns": 8743,
+      "baseline_ns": 5969
+    },
+    "ternary": {
+      "value_ns": 11777,
+      "certificate_ns": 3976,
+      "verify_ns": 4086,
+      "baseline_ns": 5308
+    },
+    "random": {
+      "value_ns": 11216.5,
+      "certificate_ns": 5743.5,
+      "verify_ns": 5223.0,
+      "baseline_ns": 5814.0
+    }
+  },
+  "python": "3.12.14",
+  "seed": 12022026,
+  "transformations": [
+    "w'=w+13",
+    "w'=3w-7"
+  ],
+  "mismatches": 0,
+  "verified_scale_trials": 12
+}

@@ -1,0 +1,56 @@
+{
+  "batch_id": "20261202-2a9598eba2c8",
+  "project_id": "20261202-2a9598eba2c8-P04",
+  "slot": "P04",
+  "owner": "/root/p04",
+  "category": "F",
+  "title": "相位折返线 · Fringe Ledger",
+  "purpose": "检查二维包裹相位在噪声、遮挡与真实台阶下的重建偏差",
+  "main_user_action": "调节噪声与遮挡，选取像素追踪两种方法的积分路径和首错边",
+  "core_mechanism": "同一四邻接图上的扫描与观测质量生成森林，闭环残差与整数周锚定误差",
+  "technical_form": "离线 HTML Canvas、JavaScript、Node 配对实验",
+  "keywords": [
+    "相位解包裹",
+    "生成森林",
+    "质量引导",
+    "不可辨识性",
+    "配对实验"
+  ],
+  "project_path": "fringe-ledger--2a9598--p04",
+  "version": "V3",
+  "status": "V3 已通过独立复验",
+  "entry": "index.html",
+  "sources": [
+    "phase.js",
+    "experiment.js",
+    "app.js",
+    "column-experiment.js"
+  ],
+  "evidence": [
+    "evidence/seeds.csv",
+    "evidence/summary.json",
+    "test.js",
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/capture.py",
+    "docs/protocol.md",
+    "evidence/column-seeds.csv",
+    "evidence/column-summary.json",
+    "evidence/check_touch.py",
+    "evidence/touch-320.png",
+    "evidence/touch-390.png",
+    "evidence/v1/desktop.png",
+    "evidence/v1/mobile.png",
+    "evidence/reproduction.txt"
+  ],
+  "demo": "index.html",
+  "run": "python -m http.server 4424",
+  "research_run": [
+    "node test.js",
+    "node experiment.js /tmp/fringe-check",
+    "node column-experiment.js /tmp/fringe-check"
+  ],
+  "review": "../_lab/batches/20261202-2a9598eba2c8/acceptance/P04.md",
+  "verified_source": "44e09bf54b64356fb7cbf45fe6a309ec8c31ae79",
+  "exploratory": true
+}

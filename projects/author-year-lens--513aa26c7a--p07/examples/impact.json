@@ -1,0 +1,806 @@
+{
+  "schema": "author-year-lens/1",
+  "kind": "comparison",
+  "style": "editor",
+  "changes": [
+    {
+      "id": "cole-red",
+      "edited": [],
+      "before": "Julia Cole 2020",
+      "after": "J. Cole 2020b",
+      "label_changed": true
+    },
+    {
+      "id": "cole-ash",
+      "edited": [
+        "author"
+      ],
+      "before": "June Cole 2020",
+      "after": "J. Cole 2020a",
+      "label_changed": true
+    },
+    {
+      "id": "patel-fern",
+      "edited": [],
+      "before": "Patel, Ng, Reed 2020",
+      "after": "Patel, Ng, et al. 2020",
+      "label_changed": true
+    },
+    {
+      "id": "patel-dune",
+      "edited": [
+        "author"
+      ],
+      "before": "Patel, Ng, Poe 2020",
+      "after": "Patel, Day, et al. 2020",
+      "label_changed": true
+    },
+    {
+      "id": "circle-a",
+      "edited": [
+        "title"
+      ],
+      "before": "Index Circle 2020a",
+      "after": "Index Circle 2020b",
+      "label_changed": true
+    },
+    {
+      "id": "circle-b",
+      "edited": [],
+      "before": "Index Circle 2020b",
+      "after": "Index Circle 2020a",
+      "label_changed": true
+    }
+  ],
+  "before": {
+    "schema": "author-year-lens/1",
+    "kind": "analysis",
+    "style": "editor",
+    "rows": [
+      {
+        "id": "cole-red",
+        "initial": "Cole 2020",
+        "final": "Julia Cole 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Cole",
+              "given": "Julia"
+            }
+          ],
+          "year": 2020,
+          "title": "Red archive"
+        }
+      },
+      {
+        "id": "cole-ash",
+        "initial": "Cole 2020",
+        "final": "June Cole 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Cole",
+              "given": "June"
+            }
+          ],
+          "year": 2020,
+          "title": "Ash archive"
+        }
+      },
+      {
+        "id": "cole-tide",
+        "initial": "Cole 2020",
+        "final": "M. Cole 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Cole",
+              "given": "Mira"
+            }
+          ],
+          "year": 2020,
+          "title": "Tide archive"
+        }
+      },
+      {
+        "id": "patel-fern",
+        "initial": "Patel et al. 2020",
+        "final": "Patel, Ng, Reed 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Patel",
+              "given": "Reva"
+            },
+            {
+              "family": "Ng",
+              "given": "Kai"
+            },
+            {
+              "family": "Reed",
+              "given": "Fay"
+            }
+          ],
+          "year": 2020,
+          "title": "Fern"
+        }
+      },
+      {
+        "id": "patel-dune",
+        "initial": "Patel et al. 2020",
+        "final": "Patel, Ng, Poe 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Patel",
+              "given": "Reva"
+            },
+            {
+              "family": "Ng",
+              "given": "Kai"
+            },
+            {
+              "family": "Poe",
+              "given": "Ira"
+            }
+          ],
+          "year": 2020,
+          "title": "Dune"
+        }
+      },
+      {
+        "id": "patel-old",
+        "initial": "Patel et al. 2020",
+        "final": "Patel, Wu, et al. 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Patel",
+              "given": "Reva"
+            },
+            {
+              "family": "Wu",
+              "given": "Lee"
+            },
+            {
+              "family": "Reed",
+              "given": "Fay"
+            }
+          ],
+          "year": 2020,
+          "title": "Earlier"
+        }
+      },
+      {
+        "id": "circle-a",
+        "initial": "Index Circle 2020",
+        "final": "Index Circle 2020a",
+        "warnings": [
+          "title missing"
+        ],
+        "source": {
+          "author": [
+            {
+              "literal": "Index Circle"
+            }
+          ],
+          "year": 2020,
+          "title": ""
+        }
+      },
+      {
+        "id": "circle-b",
+        "initial": "Index Circle 2020",
+        "final": "Index Circle 2020b",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "literal": "Index Circle"
+            }
+          ],
+          "year": 2020,
+          "title": "Ledger"
+        }
+      },
+      {
+        "id": "roe",
+        "initial": "Roe 2020",
+        "final": "Roe 2020",
+        "warnings": [
+          "author[0].given missing"
+        ],
+        "source": {
+          "author": [
+            {
+              "family": "Roe"
+            }
+          ],
+          "year": 2020,
+          "title": "Solitary"
+        }
+      }
+    ],
+    "collisions": [
+      {
+        "label": "Cole 2020",
+        "ids": [
+          "cole-ash",
+          "cole-red",
+          "cole-tide"
+        ]
+      },
+      {
+        "label": "Index Circle 2020",
+        "ids": [
+          "circle-a",
+          "circle-b"
+        ]
+      },
+      {
+        "label": "Patel et al. 2020",
+        "ids": [
+          "patel-dune",
+          "patel-fern",
+          "patel-old"
+        ]
+      }
+    ],
+    "remaining_collisions": [],
+    "rounds": [
+      {
+        "round": 1,
+        "operation": "given-initials",
+        "fields": [
+          "author[0].given",
+          "author[0].family",
+          "author[0].literal"
+        ],
+        "before": [
+          {
+            "label": "Cole 2020",
+            "ids": [
+              "cole-ash",
+              "cole-red",
+              "cole-tide"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "J. Cole 2020",
+            "ids": [
+              "cole-ash",
+              "cole-red"
+            ]
+          },
+          {
+            "label": "M. Cole 2020",
+            "ids": [
+              "cole-tide"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "operation": "given-full",
+        "fields": [
+          "author[0].given",
+          "author[0].family",
+          "author[0].literal"
+        ],
+        "before": [
+          {
+            "label": "J. Cole 2020",
+            "ids": [
+              "cole-ash",
+              "cole-red"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "Julia Cole 2020",
+            "ids": [
+              "cole-red"
+            ]
+          },
+          {
+            "label": "June Cole 2020",
+            "ids": [
+              "cole-ash"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "operation": "add-author",
+        "fields": [
+          "author[1]"
+        ],
+        "before": [
+          {
+            "label": "Patel et al. 2020",
+            "ids": [
+              "patel-dune",
+              "patel-fern",
+              "patel-old"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "Patel, Ng, et al. 2020",
+            "ids": [
+              "patel-dune",
+              "patel-fern"
+            ]
+          },
+          {
+            "label": "Patel, Wu, et al. 2020",
+            "ids": [
+              "patel-old"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "operation": "add-author",
+        "fields": [
+          "author[2]"
+        ],
+        "before": [
+          {
+            "label": "Patel, Ng, et al. 2020",
+            "ids": [
+              "patel-dune",
+              "patel-fern"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "Patel, Ng, Poe 2020",
+            "ids": [
+              "patel-dune"
+            ]
+          },
+          {
+            "label": "Patel, Ng, Reed 2020",
+            "ids": [
+              "patel-fern"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "operation": "year-suffix",
+        "fields": [
+          "issued.date-parts[0][0]",
+          "title",
+          "id"
+        ],
+        "before": [
+          {
+            "label": "Index Circle 2020",
+            "ids": [
+              "circle-a",
+              "circle-b"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "Index Circle 2020a",
+            "ids": [
+              "circle-a"
+            ]
+          },
+          {
+            "label": "Index Circle 2020b",
+            "ids": [
+              "circle-b"
+            ]
+          }
+        ],
+        "bibliography_order": [
+          "circle-a",
+          "circle-b"
+        ]
+      }
+    ],
+    "bibliography_order": [
+      "circle-a",
+      "cole-ash",
+      "patel-dune",
+      "patel-old",
+      "patel-fern",
+      "circle-b",
+      "cole-red",
+      "roe",
+      "cole-tide"
+    ],
+    "processor": {
+      "engine": "Pandoc citeproc",
+      "version": "pandoc 3.1.11.1",
+      "trace": "field-projection",
+      "style_sha256": "e153c0bb6606d849dda0d21d6a9d002d684c79c85cdc87f41a093d52ece4a886"
+    }
+  },
+  "after": {
+    "schema": "author-year-lens/1",
+    "kind": "analysis",
+    "style": "editor",
+    "rows": [
+      {
+        "id": "cole-red",
+        "initial": "Cole 2020",
+        "final": "J. Cole 2020b",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Cole",
+              "given": "Julia"
+            }
+          ],
+          "year": 2020,
+          "title": "Red archive"
+        }
+      },
+      {
+        "id": "cole-ash",
+        "initial": "Cole 2020",
+        "final": "J. Cole 2020a",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Cole",
+              "given": "Julia"
+            }
+          ],
+          "year": 2020,
+          "title": "Ash archive"
+        }
+      },
+      {
+        "id": "cole-tide",
+        "initial": "Cole 2020",
+        "final": "M. Cole 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Cole",
+              "given": "Mira"
+            }
+          ],
+          "year": 2020,
+          "title": "Tide archive"
+        }
+      },
+      {
+        "id": "patel-fern",
+        "initial": "Patel et al. 2020",
+        "final": "Patel, Ng, et al. 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Patel",
+              "given": "Reva"
+            },
+            {
+              "family": "Ng",
+              "given": "Kai"
+            },
+            {
+              "family": "Reed",
+              "given": "Fay"
+            }
+          ],
+          "year": 2020,
+          "title": "Fern"
+        }
+      },
+      {
+        "id": "patel-dune",
+        "initial": "Patel et al. 2020",
+        "final": "Patel, Day, et al. 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Patel",
+              "given": "Reva"
+            },
+            {
+              "family": "Day",
+              "given": "Tara"
+            },
+            {
+              "family": "Ng",
+              "given": "Kai"
+            },
+            {
+              "family": "Poe",
+              "given": "Ira"
+            }
+          ],
+          "year": 2020,
+          "title": "Dune"
+        }
+      },
+      {
+        "id": "patel-old",
+        "initial": "Patel et al. 2020",
+        "final": "Patel, Wu, et al. 2020",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "family": "Patel",
+              "given": "Reva"
+            },
+            {
+              "family": "Wu",
+              "given": "Lee"
+            },
+            {
+              "family": "Reed",
+              "given": "Fay"
+            }
+          ],
+          "year": 2020,
+          "title": "Earlier"
+        }
+      },
+      {
+        "id": "circle-a",
+        "initial": "Index Circle 2020",
+        "final": "Index Circle 2020b",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "literal": "Index Circle"
+            }
+          ],
+          "year": 2020,
+          "title": "Winter ledger"
+        }
+      },
+      {
+        "id": "circle-b",
+        "initial": "Index Circle 2020",
+        "final": "Index Circle 2020a",
+        "warnings": [],
+        "source": {
+          "author": [
+            {
+              "literal": "Index Circle"
+            }
+          ],
+          "year": 2020,
+          "title": "Ledger"
+        }
+      },
+      {
+        "id": "roe",
+        "initial": "Roe 2020",
+        "final": "Roe 2020",
+        "warnings": [
+          "author[0].given missing"
+        ],
+        "source": {
+          "author": [
+            {
+              "family": "Roe"
+            }
+          ],
+          "year": 2020,
+          "title": "Solitary"
+        }
+      }
+    ],
+    "collisions": [
+      {
+        "label": "Cole 2020",
+        "ids": [
+          "cole-ash",
+          "cole-red",
+          "cole-tide"
+        ]
+      },
+      {
+        "label": "Index Circle 2020",
+        "ids": [
+          "circle-a",
+          "circle-b"
+        ]
+      },
+      {
+        "label": "Patel et al. 2020",
+        "ids": [
+          "patel-dune",
+          "patel-fern",
+          "patel-old"
+        ]
+      }
+    ],
+    "remaining_collisions": [],
+    "rounds": [
+      {
+        "round": 1,
+        "operation": "given-initials",
+        "fields": [
+          "author[0].given",
+          "author[0].family",
+          "author[0].literal"
+        ],
+        "before": [
+          {
+            "label": "Cole 2020",
+            "ids": [
+              "cole-ash",
+              "cole-red",
+              "cole-tide"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "J. Cole 2020",
+            "ids": [
+              "cole-ash",
+              "cole-red"
+            ]
+          },
+          {
+            "label": "M. Cole 2020",
+            "ids": [
+              "cole-tide"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "operation": "add-author",
+        "fields": [
+          "author[1]"
+        ],
+        "before": [
+          {
+            "label": "Patel et al. 2020",
+            "ids": [
+              "patel-dune",
+              "patel-fern",
+              "patel-old"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "Patel, Day, et al. 2020",
+            "ids": [
+              "patel-dune"
+            ]
+          },
+          {
+            "label": "Patel, Ng, et al. 2020",
+            "ids": [
+              "patel-fern"
+            ]
+          },
+          {
+            "label": "Patel, Wu, et al. 2020",
+            "ids": [
+              "patel-old"
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "operation": "year-suffix",
+        "fields": [
+          "issued.date-parts[0][0]",
+          "title",
+          "id"
+        ],
+        "before": [
+          {
+            "label": "Index Circle 2020",
+            "ids": [
+              "circle-a",
+              "circle-b"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "Index Circle 2020a",
+            "ids": [
+              "circle-b"
+            ]
+          },
+          {
+            "label": "Index Circle 2020b",
+            "ids": [
+              "circle-a"
+            ]
+          }
+        ],
+        "bibliography_order": [
+          "circle-b",
+          "circle-a"
+        ]
+      },
+      {
+        "round": 4,
+        "operation": "year-suffix",
+        "fields": [
+          "issued.date-parts[0][0]",
+          "title",
+          "id"
+        ],
+        "before": [
+          {
+            "label": "J. Cole 2020",
+            "ids": [
+              "cole-ash",
+              "cole-red"
+            ]
+          }
+        ],
+        "after": [
+          {
+            "label": "J. Cole 2020a",
+            "ids": [
+              "cole-ash"
+            ]
+          },
+          {
+            "label": "J. Cole 2020b",
+            "ids": [
+              "cole-red"
+            ]
+          }
+        ],
+        "bibliography_order": [
+          "cole-ash",
+          "cole-red"
+        ]
+      }
+    ],
+    "bibliography_order": [
+      "cole-ash",
+      "patel-dune",
+      "patel-old",
+      "patel-fern",
+      "circle-b",
+      "cole-red",
+      "roe",
+      "cole-tide",
+      "circle-a"
+    ],
+    "processor": {
+      "engine": "Pandoc citeproc",
+      "version": "pandoc 3.1.11.1",
+      "trace": "field-projection",
+      "style_sha256": "e153c0bb6606d849dda0d21d6a9d002d684c79c85cdc87f41a093d52ece4a886"
+    }
+  }
+}

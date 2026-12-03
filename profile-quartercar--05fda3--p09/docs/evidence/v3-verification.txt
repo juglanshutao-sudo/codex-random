@@ -1,0 +1,28 @@
+oracle sha256 1792ff8e34fcbcf747f93b3944da9423661c98965b13ff86f17c817232fb9a3d
+profile sha256 9be4a24c494109a6f00a3f8c245f7c6124208f0ef127bf648ccf2287f441080d
+Box filter:  False
+========================================
+IRI computation
+----------------------------------------
+Regular sampling: 0.25 m
+Segment length: 20.0 m
+Starting position: 478.0 m
+Method: 0
+Number of segments: 27
+left: 27 segments; max_abs_error=1.85691462207e-11 m/km
+first three reference: [3.67078795 3.94292964 4.37140394] ours: [3.67078795 3.94292964 4.37140394]
+Box filter:  False
+========================================
+IRI computation
+----------------------------------------
+Regular sampling: 0.25 m
+Segment length: 20.0 m
+Starting position: 478.0 m
+Method: 0
+Number of segments: 27
+right_mirrored: 27 segments; max_abs_error=1.85691462207e-11 m/km
+first three reference: [3.67078795 3.94292964 4.37140394] ours: [3.67078795 3.94292964 4.37140394]
+H2 opposite tracks: left=2.476222596, right=2.476222596, paired=2.476222596, elevation-first=0.000000000 m/km
+examples/report.json byte-identical True
+examples/intervals.csv byte-identical True
+examples/reference/events.json byte-identical True

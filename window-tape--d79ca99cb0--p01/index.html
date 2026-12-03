@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#152521"><title>WindowTape · 检查点重放实验台</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><div class="brand"><span class="brandmark" aria-hidden="true">≋</span> WindowTape</div><span class="mast-tag">逆向自动微分 / AD</span></header>
+  <section class="intro"><div><h1>检查点重放实验台</h1><p>在同一条 64 级链上安排快照，观察逆传为找回中间值需要重算多少次正弦。</p></div><a href="README.md">实验说明 ↗</a></section>
+  <section class="controls" aria-label="实验条件">
+    <label>阶段负载<select id="profile"><option value="cluster">连续热区</option><option value="spikes">周期尖峰</option><option value="uniform">均匀成本</option><option value="terminal">仅末级昂贵</option></select></label>
+    <label>固定快照 K<select id="k"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option><option>12</option><option>16</option></select></label>
+    <label>窗口槽 W<select id="w"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+    <label>预测偏移 / 级<select id="shift"><option value="0">0 · 准确</option><option>1</option><option>4</option><option>8</option><option>16</option><option>32</option></select></label>
+  </section>
+  <div class="layout">
+    <section class="tape">
+      <div class="tape-head"><h2>逆向重放带</h2><span id="active-policy"></span></div>
+      <div class="metric-line"><div><span class="metric" id="terms"></span> <span>全程重算正弦项</span></div><span id="advantage"></span></div>
+      <p id="minimum" aria-live="polite"></p>
+      <div class="chart" role="img" aria-label="各阶段真实成本、快照位置与本窗口重放范围" id="plot">
+        <div class="track-title">各阶段正弦项数 <small id="cost-scale"></small></div><div id="cost-bars" class="bands cost"></div>
+        <div class="track-title">固定快照起点</div><div id="cut-bars" class="bands cut"></div>
+        <div class="track-title">本窗重算阶段 · 向前 →</div><div id="replay-bars" class="bands window"></div>
+        <div class="track-title">本窗求导阶段 · 向后 ←</div><div id="window-bars" class="bands window"></div>
+        <div class="ticks"><span>0</span><span>16</span><span>32</span><span>48</span><span>63</span></div>
+      </div>
+
+      <div class="scrub"><strong id="step-count"></strong><div><button id="prev" aria-label="上一个逆传窗口">←</button><button id="next" aria-label="下一个逆传窗口">→</button></div></div>
+      <input type="range" min="1" step="1" value="1" id="step" aria-label="逆传窗口">
+      <p id="step-note" aria-live="polite"></p>
+    </section>
+    <aside><h2>调度比较</h2><p>选择一行查看其重放带。</p><div id="comparison"></div>
+      <div class="verification"><h2>梯度校验</h2><dl><div><dt>逆向梯度</dt><dd id="grad"></dd></div><div><dt>全带绝对误差</dt><dd id="err"></dd></div><div><dt>峰值激活槽</dt><dd id="slots"></dd></div></dl></div>
+    </aside>
+  </div>
+  <section class="budget-panel">
+    <div class="budget-title"><div><h2>固定总槽位，比较分配</h2><p>每行以预测成本选择切点，再在当前真实链上执行。点击第一列可加载该分配。</p></div>
+    <label>总槽位 B<select id="budget"><option>4</option><option>6</option><option selected>8</option><option>12</option></select></label></div>
+    <div class="budget-table"><table><thead><tr><th>快照 + 窗口</th><th>预测重算</th><th>实测重算</th><th>实占槽位</th></tr></thead><tbody id="allocations"></tbody></table></div>
+    <p id="budget-summary" aria-live="polite"></p>
+  </section>
+  <footer><span>阶段按 0–63 编号。预算含初始快照，另有一个活动标量与伴随标量。</span><span>计量单位 / 函数调用</span></footer>
+</main><script src="engine.js"></script><script src="app.js"></script></html>

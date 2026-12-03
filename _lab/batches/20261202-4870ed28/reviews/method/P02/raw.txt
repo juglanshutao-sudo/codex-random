@@ -1,0 +1,15 @@
+reviewer=/root/review_method batch=20261202-4870ed28 project=P02
+version=1ae77ec11fdd5bccfa2f42ee9997c055d67d6d40 python=3.12.14
+case binary_opposite at_alpha=.05 1/64 1/8
+case binary_similar at_alpha=.05 0 0
+case ramp_opposite at_alpha=.05 3/64 9/64
+case ramp_similar at_alpha=.05 1/64 0
+case ties at_alpha=.05 0 0
+independent full labelled enumeration: 117 score rows; 20 risk rows
+unattainable paired scores with exported p=0: 48 first= ('binary_similar', 3)
+discordant_pairs= 1 labelled_pairings= 11025 conditional_pooled_size= 0
+discordant_pairs= 3 labelled_pairings= 66150 conditional_pooled_size= 0
+discordant_pairs= 5 labelled_pairings= 52920 conditional_pooled_size= 1/16
+discordant_pairs= 7 labelled_pairings= 5040 conditional_pooled_size= 1/8
+uniformly random pair formation, pooled size= 25/858 matching_count= 135135
+all tied at CLI-accepted alpha=1: {'paired_risk': '1', 'balanced_risk': '1'}

@@ -1,0 +1,47 @@
+{
+  "commit": "aeb6fe2c8ce1e7aa002700dc55ae4e4c285282ea",
+  "reviewer": "/root",
+  "result": "英寸、非零原点、底面67度加17度封装补偿独立算得 (30.75,-14.7,310)，实际相符。有限 1e308 英寸输入经乘法溢出：退出 2，输出含 Infinity/inf = False。",
+  "commands": [
+    [
+      [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      0,
+      "",
+      "........\n----------------------------------------------------------------------\nRan 8 tests in 1.980s\n\nOK\n"
+    ],
+    [
+      [
+        "python",
+        "-B",
+        "turntable.py",
+        "/tmp/tmp4bcnrwo5/sample.csv",
+        "/tmp/tmp4bcnrwo5/config.json",
+        "--out",
+        "/tmp/tmp4bcnrwo5/bundle"
+      ],
+      0,
+      "1 placements written to /tmp/tmp4bcnrwo5/bundle\n",
+      ""
+    ],
+    [
+      [
+        "python",
+        "-B",
+        "turntable.py",
+        "/tmp/tmp4bcnrwo5/sample.csv",
+        "/tmp/tmp4bcnrwo5/config.json"
+      ],
+      2,
+      "",
+      "placement error: R9 transformed coordinate: expected a finite number\n"
+    ]
+  ]
+}

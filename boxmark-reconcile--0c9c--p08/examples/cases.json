@@ -1,0 +1,78 @@
+[
+  {
+    "name": "harbour_photo",
+    "a": "mscu 972196-1",
+    "status": "literal_match",
+    "count": 1,
+    "code": "MSCU9721961"
+  },
+  {
+    "name": "published_conflict",
+    "a": "MSCU 456181 0",
+    "status": "rejected",
+    "count": 0
+  },
+  {
+    "name": "folded_zero",
+    "a": "MSCU8781170",
+    "status": "literal_match",
+    "count": 1,
+    "code": "MSCU8781170"
+  },
+  {
+    "name": "ocr_without_permission",
+    "a": "MSCU972I961",
+    "status": "rejected",
+    "count": 0
+  },
+  {
+    "name": "ocr_with_permission",
+    "a": "MSCU972I961",
+    "allow_a": [
+      8
+    ],
+    "status": "unique_review",
+    "count": 1,
+    "code": "MSCU9721961"
+  },
+  {
+    "name": "collision",
+    "a": "MSCU9721[09][56]1",
+    "status": "ambiguous",
+    "count": 2
+  },
+  {
+    "name": "pair_resolution",
+    "a": "MSCU9721[09][56]1",
+    "b": "MSCU9721961",
+    "status": "unique_review",
+    "count": 1,
+    "code": "MSCU9721961"
+  },
+  {
+    "name": "valid_but_disjoint",
+    "a": "MSCU9721961",
+    "b": "MSCU9721051",
+    "status": "conflict",
+    "count": 0
+  },
+  {
+    "name": "no_tail",
+    "a": "MSCU972196",
+    "status": "input_error",
+    "count": null
+  },
+  {
+    "name": "unicode",
+    "a": "ＭSCU9721961",
+    "status": "input_error",
+    "count": null
+  },
+  {
+    "name": "slot_domains_overlap_but_checksum_conflicts",
+    "a": "MSCU9721[09]51",
+    "b": "MSCU97219[56]1",
+    "status": "conflict",
+    "count": 0
+  }
+]

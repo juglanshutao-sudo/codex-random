@@ -1,0 +1,12 @@
+时刻ms  事件     段   判读                         样本ms   SRTT      RTTVAR    RTO  期限    代   在途段       采样段    本次确认中的重传段
+     0  send      1  new-data                        —          —        —   1000   1000   1   1..1       —       —
+   600  ack       1  sample                        600        600      300   1800      —   2   —          1       —
+   750  send      2  new-data                        —        600      300   1800   2550   3   2..2       —       —
+   800  send      3  new-data                        —        600      300   1800   2550   3   2..3       —       —
+   900  ack       1  duplicate                       —        600      300   1800   2550   3   2..3       —       —
+  2550  ack       2  sample                       1800        750      525   2850   5400   4   3..3       2       —
+  3000  send      4  new-data                        —        750      525   2850   5400   4   3..4       —       —
+  4900  ack       3  sample                       4100     4675/4   4925/4   6094  10994   5   4..4       3       —
+ 10994  timeout   4  oldest-unacked                  —     4675/4   4925/4  12188  23182   6   4..4       —       —
+ 12800  ack       4  karn-ambiguous                  —     4675/4   4925/4  12188      —   7   —          —       4
+{"policy": "rfc6298", "end_ms": 13500, "sent": 4, "acked": 4, "pending": 0, "retransmissions": 1, "retransmitted_after_received": null, "outstanding_ms": 12650, "last_progress_ms": 12800}

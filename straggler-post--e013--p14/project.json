@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-e013739f2ac3-P14",
+  "batch_id": "20261202-e013739f2ac3",
+  "slot": "P14",
+  "title": "逆邮时钟",
+  "category": "G",
+  "owner": "/root/p14",
+  "core_mechanism": "迟到事件在多个逻辑进程触发回滚和反消息，以包含在途消息的全局虚时安全提交",
+  "purpose": "离散事件研究者控制投递顺序并复验乐观执行回滚的终局",
+  "inputs_outputs": "有界模型和投递场景 → 回滚/撤销轨迹及与串行参考核对",
+  "summary": "改变模拟送达顺序，观看三级撤回与已提交历史的边界。",
+  "path": "straggler-post--e013--p14",
+  "keywords": [
+    "straggler-post",
+    "G"
+  ],
+  "version": "V3",
+  "status": "已通过独立终验",
+  "run": "python3 -B simulate.py examples/settlement.json --schedule examples/queued.json --cancellation direct",
+  "demo": "evidence/v3-direct.txt",
+  "review": "../_lab/batches/20261202-e013739f2ac3/reviews/P14/README.md",
+  "verified_revision": "c2e635808e7428897bf20c251a6d410488b40de7",
+  "research": false,
+  "documented_demand": false
+}

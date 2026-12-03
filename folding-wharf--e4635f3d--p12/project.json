@@ -1,0 +1,34 @@
+{
+  "slot": "P12",
+  "title": "半张月台 · 抽片纸芝居",
+  "category": "A",
+  "batch_id": "20261202-e4635f3d",
+  "project_id": "20261202-e4635f3d-P12",
+  "owner": "/root/p12",
+  "claim_event": "20261202-e4635f3d/P12/1",
+  "claim_sequence": 1655,
+  "path": "folding-wharf--e4635f3d--p12",
+  "core_mechanism": "固定窗内，上一张图整体侧移露出下一张。原创图分开构图，指定距离时两图对接为第三幅构图；第 k 幅的台词错位印于堆尾可读的前一张背面，闭环安排始末。",
+  "purpose": "为一名表演者和几位围坐观众写一个四分钟的故事：站务员熄灯前找寻一把失物伞，抽到半张时才发现还有一名旅客。",
+  "main_user_action": "打印剪好六张绘卡，按背面提示从纸框侧面抽卡；在刻痕处停下，让旧图中的伞柄和新图中的手合成同一个动作，再继续抽。",
+  "inputs_outputs": "原创六图、排演台词、毫米停点、纸框尺寸 → 可单面印后粘合的 PDF、背面提示、四个半抽画面校样和一份排演计时表。",
+  "research": false,
+  "demand_driven": false,
+  "status": "已通过独立复验",
+  "references": "charter.json",
+  "version": "V4",
+  "verified_code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe",
+  "run": "python src/rehearse.py",
+  "demo": "edition/half-platform.pdf",
+  "review": "../_lab/batches/20261202-e4635f3d/reviews/P12-acceptance.md",
+  "acceptances": [
+    {
+      "reviewer": "/root/mediaengine",
+      "role": "独立操作与终验",
+      "file": "../_lab/batches/20261202-e4635f3d/reviews/P12-practical-final.md",
+      "code": "9d281ebc04becc0e208c4d00dd7486e4f9d640fe"
+    }
+  ],
+  "scope": "一套可按顺序抽演的 A4 纸芝居。半抽停点依次显露线索，表演者循背稿演完六幕，再将卡堆复位。",
+  "limits": "数字排演校验装台、抽距与错序恢复。复看者认出失物柜、取伞与共伞，具体交接过程仍需推断。实体试印和真人计时未验证。"
+}

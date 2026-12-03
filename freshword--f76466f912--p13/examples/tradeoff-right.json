@@ -1,0 +1,188 @@
+{
+  "tags": [
+    "scan",
+    "reserve"
+  ],
+  "start": "first",
+  "accept": [
+    "yes"
+  ],
+  "states": {
+    "first": {
+      "scan": {
+        "same": [
+          "pair",
+          "store"
+        ],
+        "other": [
+          "pair",
+          "store"
+        ]
+      },
+      "reserve": {
+        "same": [
+          "r1",
+          "clear"
+        ],
+        "other": [
+          "r1",
+          "clear"
+        ]
+      }
+    },
+    "pair": {
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "third",
+          "store"
+        ]
+      },
+      "reserve": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "third": {
+      "scan": {
+        "same": [
+          "yes",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      },
+      "reserve": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "yes": {
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      },
+      "reserve": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "dead": {
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      },
+      "reserve": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "r1": {
+      "reserve": {
+        "same": [
+          "r2",
+          "clear"
+        ],
+        "other": [
+          "r2",
+          "clear"
+        ]
+      },
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "r2": {
+      "reserve": {
+        "same": [
+          "r3",
+          "clear"
+        ],
+        "other": [
+          "r3",
+          "clear"
+        ]
+      },
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    },
+    "r3": {
+      "reserve": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      },
+      "scan": {
+        "same": [
+          "dead",
+          "clear"
+        ],
+        "other": [
+          "dead",
+          "clear"
+        ]
+      }
+    }
+  }
+}

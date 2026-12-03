@@ -1,0 +1,84 @@
+{
+  "format": "route-spool/1",
+  "start": "Depot",
+  "odd": [
+    "Crane",
+    "Depot",
+    "Lock",
+    "Pier"
+  ],
+  "pairs": [
+    {
+      "from": "Crane",
+      "to": "Pier",
+      "edges": [
+        "east"
+      ],
+      "cost": 2
+    },
+    {
+      "from": "Depot",
+      "to": "Lock",
+      "edges": [
+        "west"
+      ],
+      "cost": 2
+    }
+  ],
+  "cost": {
+    "base": 11,
+    "extra": 4,
+    "total": 15
+  },
+  "walk": [
+    {
+      "from": "Depot",
+      "to": "Lock",
+      "edge": "west",
+      "weight": 2,
+      "repeat": false
+    },
+    {
+      "from": "Lock",
+      "to": "Crane",
+      "edge": "catwalk",
+      "weight": 6,
+      "repeat": false
+    },
+    {
+      "from": "Crane",
+      "to": "Pier",
+      "edge": "east",
+      "weight": 2,
+      "repeat": false
+    },
+    {
+      "from": "Pier",
+      "to": "Crane",
+      "edge": "east",
+      "weight": 2,
+      "repeat": true
+    },
+    {
+      "from": "Crane",
+      "to": "Crane",
+      "edge": "platform",
+      "weight": 0,
+      "repeat": false
+    },
+    {
+      "from": "Crane",
+      "to": "Lock",
+      "edge": "towpath",
+      "weight": 1,
+      "repeat": false
+    },
+    {
+      "from": "Lock",
+      "to": "Depot",
+      "edge": "west",
+      "weight": 2,
+      "repeat": true
+    }
+  ]
+}

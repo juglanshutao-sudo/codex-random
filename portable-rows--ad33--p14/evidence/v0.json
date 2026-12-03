@@ -1,0 +1,30 @@
+{
+  "pyroaring": "1.2.0",
+  "croaring": "v5.2.2",
+  "fixtures": [
+    {
+      "name": "array",
+      "size": 20,
+      "header": "3a300000010000000000010010000000",
+      "cardinality": 2,
+      "first": 1,
+      "last": 65535
+    },
+    {
+      "name": "bitmap",
+      "size": 8208,
+      "header": "3a300000010000000000ff1f10000000",
+      "cardinality": 8192,
+      "first": 0,
+      "last": 16382
+    },
+    {
+      "name": "run",
+      "size": 15,
+      "header": "3b30000001000005000100faff0500",
+      "cardinality": 6,
+      "first": 65530,
+      "last": 65535
+    }
+  ]
+}

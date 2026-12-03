@@ -1,0 +1,949 @@
+{
+  "format": "symbol-floor/1",
+  "scenarios": {
+    "L": {
+      "name": "old",
+      "architecture": "amd64",
+      "snapshot": "tables.symbols",
+      "manifest": "old.refs.json",
+      "build_floors": {}
+    },
+    "R": {
+      "name": "next",
+      "architecture": "amd64",
+      "snapshot": "tables.symbols",
+      "manifest": "next.refs.json",
+      "build_floors": {}
+    }
+  },
+  "cells": {
+    "L/L/L": {
+      "context": "L",
+      "snapshot": "L",
+      "manifest": "L",
+      "status": "complete",
+      "packages": {
+        "liblzma5": {
+          "symbol_floor": "5.1.1alpha+20110809",
+          "symbol_witnesses": [
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/info.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/info.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "5.1.1alpha+20110809",
+          "depends": "liblzma5 (>= 5.1.1alpha+20110809)",
+          "driver": "symbols"
+        },
+        "zlib1g": {
+          "symbol_floor": "1:1.2.0",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:1.2.0",
+          "depends": "zlib1g (>= 1:1.2.0)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "L/L/R": {
+      "context": "L",
+      "snapshot": "L",
+      "manifest": "R",
+      "status": "complete",
+      "packages": {
+        "liblzma5": {
+          "symbol_floor": "5.4.0",
+          "symbol_witnesses": [
+            {
+              "version": "5.4.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 51,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_filters_free",
+                "abi": "XZ_5.4",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/info.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.4.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 51,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_filters_free",
+                "abi": "XZ_5.4",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "3",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "5.4.0",
+          "depends": "liblzma5 (>= 5.4.0)",
+          "driver": "symbols"
+        },
+        "zlib1g": {
+          "symbol_floor": "1:1.2.0",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:1.2.0",
+          "depends": "zlib1g (>= 1:1.2.0)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "L/R/L": {
+      "context": "L",
+      "snapshot": "R",
+      "manifest": "L",
+      "status": "complete",
+      "packages": {
+        "liblzma5": {
+          "symbol_floor": "5.1.1alpha+20110809",
+          "symbol_witnesses": [
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/info.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/info.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "5.1.1alpha+20110809",
+          "depends": "liblzma5 (>= 5.1.1alpha+20110809)",
+          "driver": "symbols"
+        },
+        "zlib1g": {
+          "symbol_floor": "1:1.2.0",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:1.2.0",
+          "depends": "zlib1g (>= 1:1.2.0)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    },
+    "L/R/R": {
+      "context": "L",
+      "snapshot": "R",
+      "manifest": "R",
+      "status": "complete",
+      "packages": {
+        "liblzma5": {
+          "symbol_floor": "5.4.0",
+          "symbol_witnesses": [
+            {
+              "version": "5.4.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 51,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_filters_free",
+                "abi": "XZ_5.4",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/info.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.4.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 51,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_filters_free",
+                "abi": "XZ_5.4",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "2",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            },
+            {
+              "version": "5.1.1alpha+20110809",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "xz.symbols",
+                "line": 127,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/archive/plugin.so",
+                "symbol": "lzma_version_string",
+                "abi": "XZ_5.0",
+                "binding": "strong",
+                "soname": "liblzma.so.5",
+                "version_index": "3",
+                "providers": [
+                  "liblzma.so.5"
+                ]
+              },
+              "template_source": {
+                "file": "xz.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:1"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "5.4.0",
+          "depends": "liblzma5 (>= 5.4.0)",
+          "driver": "symbols"
+        },
+        "zlib1g": {
+          "symbol_floor": "1:1.2.0",
+          "symbol_witnesses": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "matched_symbols": [
+            {
+              "version": "1:1.2.0",
+              "template": 0,
+              "optional": false,
+              "tags": null,
+              "source": {
+                "file": "zlib.symbols",
+                "line": 22,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              },
+              "reference": {
+                "binary": "usr/lib/codec/plugin.so",
+                "symbol": "compressBound",
+                "abi": "ZLIB_1.2.0",
+                "binding": "strong",
+                "soname": "libz.so.1",
+                "version_index": "2",
+                "providers": [
+                  "libz.so.1"
+                ]
+              },
+              "template_source": {
+                "file": "zlib.symbols",
+                "line": 1,
+                "includes": [
+                  "tables.symbols:2"
+                ]
+              }
+            }
+          ],
+          "build_floor": null,
+          "build_witnesses": [],
+          "selected_build": [],
+          "known_floor": "1:1.2.0",
+          "depends": "zlib1g (>= 1:1.2.0)",
+          "driver": "symbols"
+        }
+      },
+      "unresolved": [],
+      "unresolved_weak": []
+    }
+  },
+  "actual": {
+    "L": "L/L/L",
+    "R": "L/R/R"
+  },
+  "effects": [
+    {
+      "factor": "manifest",
+      "from": "L/L/L",
+      "to": "L/L/R",
+      "package": "liblzma5",
+      "changes": {
+        "symbol_floor": [
+          "5.1.1alpha+20110809",
+          "5.4.0"
+        ],
+        "known_floor": [
+          "5.1.1alpha+20110809",
+          "5.4.0"
+        ]
+      },
+      "partial": false
+    },
+    {
+      "factor": "manifest",
+      "from": "L/R/L",
+      "to": "L/R/R",
+      "package": "liblzma5",
+      "changes": {
+        "symbol_floor": [
+          "5.1.1alpha+20110809",
+          "5.4.0"
+        ],
+        "known_floor": [
+          "5.1.1alpha+20110809",
+          "5.4.0"
+        ]
+      },
+      "partial": false
+    }
+  ]
+}

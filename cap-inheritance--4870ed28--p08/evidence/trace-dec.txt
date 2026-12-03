@@ -1,0 +1,28 @@
+比较 2 个终端名，其中 1 个受到影响（包含别名）。
+
+ci-desk  生效值改变  [ci-station → ci-station]
+  dch1         缺失 → 「\E[P」
+  before dch1 · 父链中未见声明 · 编译值 缺失
+  after dch1 · 父链声明 · 编译值 「\E[P」
+    ci-station ─use=vt102→ vt102  dch1=\E[P
+
+ci-locked  生效值一致  [ci-locked → ci-locked]
+  dch1         缺失 → 缺失
+  before dch1 · 本条目取消 · 编译值 缺失
+    ci-locked  dch1@
+  after dch1 · 本条目取消 · 编译值 缺失
+    ci-locked  dch1@
+    ci-locked ─use=ci-station→ ci-station ─use=vt102→ vt102  dch1=\E[P（该路线先遇 ci-locked 的本地声明）
+
+每项能力受影响的终端名
+  dch1         ci-desk
+
+源内声明与继承（每侧均从选定终端向上追溯）
+before
+  ci-locked        use=ci-station (ci-station)  dch1@
+  ci-station       use=vt100 (vt100)
+  vt100            —
+after
+  ci-locked        use=ci-station (ci-station)  dch1@
+  ci-station       use=vt102 (vt102)
+  vt102            dch1=\E[P

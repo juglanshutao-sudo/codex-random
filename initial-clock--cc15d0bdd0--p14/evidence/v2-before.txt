@@ -1,0 +1,39 @@
+FF
+======================================================================
+FAIL: test_table_orders_values_by_stream_declaration (test_clock.ClockTests.test_table_orders_values_by_stream_declaration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/initial-clock--cc15d0bdd0--p14/test_clock.py", line 86, in test_table_orders_values_by_stream_declaration
+    self.assertEqual(by_name, [{"tick": row["tick"], **row["inputs"], **row["outputs"]} for row in rows])
+AssertionError: Lists differ: [{'tick': 0, 'left': 2, 'right': 9, 'delta': 7}, {'tick[38 chars] 11}] != [{'tick': 0, 'right': 2, 'left': 9, 'delta': 7}, {'tick[38 chars] 11}]
+
+First differing element 0:
+{'tick': 0, 'left': 2, 'right': 9, 'delta': 7}
+{'tick': 0, 'right': 2, 'left': 9, 'delta': 7}
+
+- [{'delta': 7, 'left': 2, 'right': 9, 'tick': 0},
+?                       ^           ^
+
++ [{'delta': 7, 'left': 9, 'right': 2, 'tick': 0},
+?                       ^           ^
+
+   {'delta': 11, 'left': 14, 'right': 3, 'tick': 1}]
+
+======================================================================
+FAIL: test_input_buffer_reuse (test_clock.ClockTests.test_input_buffer_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/batch-cc15d0bdd0/initial-clock--cc15d0bdd0--p14/test_clock.py", line 94, in test_input_buffer_reuse
+    self.assertEqual(first["inputs"], {"x": 5})
+AssertionError: {'x': 99} != {'x': 5}
+- {'x': 99}
+?       ^^
+
++ {'x': 5}
+?       ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.111s
+
+FAILED (failures=2)

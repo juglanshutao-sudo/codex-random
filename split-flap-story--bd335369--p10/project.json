@@ -1,0 +1,16 @@
+{
+  "title": "末班车改站",
+  "summary": "一张改站牌在六只单向字轮上拼出三行留言。逐拍读四十二张翻页卡，或推迟任一轮的启动，查出留言会在哪一拍消失。",
+  "core_mechanism": "每列限制在原站到新站的最短正向弧内，求可共同停留的有序词列，再从六个字环的真实齿位逐拍取字。",
+  "category": "A",
+  "status": "研发与独立终验通过",
+  "project_id": "20261202-bd335369-P10",
+  "batch_id": "20261202-bd335369",
+  "version": "V3",
+  "run": "python3 -m http.server 8010 --bind 127.0.0.1",
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "verified_source": "df4eb0b1e97f36a690200cf718214eeff7e6406b"
+}

@@ -1,0 +1,50 @@
+{
+  "project_id": "20261202-09cc1fc359-P11",
+  "batch_id": "20261202-09cc1fc359",
+  "slot": "P11",
+  "name": "临界点环绕簿 · Nyquist Witness",
+  "category": "F",
+  "purpose": "量化近共振反馈环路中频率采样造成的环绕误判",
+  "user": "反馈控制学习者与课程设计者",
+  "mechanism": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
+  "form": "离线 Python 命令行与配对数值实验",
+  "keywords": [
+    "Nyquist",
+    "winding number",
+    "feedback stability",
+    "adaptive sampling"
+  ],
+  "directory": "nyquist-witness--09cc1f--p11",
+  "run": "python3 -B run.py examples/lesson.json --methods fixed anchored_static unanchored_adaptive adaptive --out replay-four",
+  "verify": "python -B verify.py",
+  "demo": "evidence/v3/lesson-four/summary.csv",
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "evidence": [
+    "PROTOCOL.md",
+    "evidence/v0/stdout.txt",
+    "evidence/v1/trials.csv",
+    "evidence/v1/summary.json",
+    "evidence/v1/outcomes.svg",
+    "evidence/v2/NOTES.md",
+    "evidence/v2/before.txt",
+    "evidence/v2/verification.txt",
+    "evidence/v3/PROTOCOL.md",
+    "evidence/v3/matrix.csv",
+    "evidence/v3/effects.csv",
+    "evidence/v3/trials.csv.gz",
+    "evidence/v3/reference-recheck/NOTES.md"
+  ],
+  "title": "临界点环绕簿",
+  "project_path": "nyquist-witness--09cc1f--p11",
+  "core_mechanism": "有限右半平面顺时针轮廓上的辐角累积，固定求值预算的局部细分，闭环根数独立评分",
+  "owner": "/root/p11",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a",
+    "/root/review_b",
+    "/root"
+  ],
+  "verified_source_commit": "a7d35bfbdd80f15d4af748db21d4a83b61c6a15f",
+  "verified_source_tree": "e21deb0be28cb182cc4874f87e172a131491814f"
+}

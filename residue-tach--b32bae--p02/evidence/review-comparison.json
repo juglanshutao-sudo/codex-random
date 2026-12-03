@@ -1,0 +1,107 @@
+{
+  "valley_left": {
+    "status": "unique_peak",
+    "best_speeds": [
+      0.08333333333332332
+    ],
+    "gap_log_likelihood": null,
+    "reference_endpoint_scores": [
+      "0.00000000000043589226321279890086562367366728780214669207620224",
+      "1.4510394913873743155671893655425535332463913267694e-16"
+    ],
+    "reference_slope_signs": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "expected_status": "unique_peak"
+  },
+  "valley_right": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "gap_log_likelihood": null,
+    "reference_endpoint_scores": [
+      "0.000000000000043386080792482177260875929948574413797446424244174",
+      "0.00000000000087047859088315954202757897561204873002955958488495"
+    ],
+    "reference_slope_signs": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "expected_status": "unattained_upper_limit"
+  },
+  "valley_reflected": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.08333333333335333
+    ],
+    "gap_log_likelihood": null,
+    "reference_endpoint_scores": [
+      "0.00000000000087047859088315954202757897561204873002955958488495",
+      "0.000000000000043386080792482177260875929948574413797446424244174"
+    ],
+    "reference_slope_signs": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "expected_status": "unique_peak"
+  },
+  "peak_excluded": {
+    "status": "unattained_upper_limit",
+    "best_speeds": [],
+    "gap_log_likelihood": null,
+    "reference_endpoint_scores": [
+      "2.4474083015810016589972580873797576951108766252589",
+      "2.9999999999999999999999999838796461448873809225703"
+    ],
+    "reference_slope_signs": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "expected_status": "unattained_upper_limit"
+  },
+  "independent_peaks": {
+    "status": "unique_peak",
+    "best_speeds": [
+      -0.12245384852314689
+    ],
+    "gap_log_likelihood": 1.2454902737036657,
+    "reference_peaks": [
+      "-0.1224538485231468891851596070261450908364561055601183097",
+      "0.1224538485231388060950807711441896367852537772842119902"
+    ],
+    "reference_log_gap": "1.245490273703665806108428656776365738884014667348148535"
+  },
+  "exact_reflection": {
+    "status": "tied_peaks",
+    "best_speeds": [
+      -0.12245384852314278,
+      0.12245384852314284
+    ],
+    "gap_log_likelihood": 0.0,
+    "reference_peaks": [
+      "-0.1224538485231428476401201889503697955657849926002396829",
+      "0.1224538485231428476401201889503697955657849926002396829"
+    ],
+    "reference_log_gap": "0.0"
+  }
+}

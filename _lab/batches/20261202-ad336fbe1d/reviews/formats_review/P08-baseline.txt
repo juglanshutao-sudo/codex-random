@@ -1,0 +1,75 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ] station-silence--ad33--p08
+ghcn_gap.py 880c0190ab883d6a1fcf715fc74a9689544a8fd0dbffa29dc5cd7379c7a05223
+overlap.py 81c388dd78318937b94017354d0add27e690ef3f9f086b37e6359a4e5307f91f
+station_silence.py 36857b23514b4718b2f1afa274332c9f8d00059844303748249f7a298a4d8d4c
+$ python -B -m unittest discover -s tests -v
+exit 0 test_bad_input_fails_cleanly_then_valid_retry (test_cli.CliTest.test_bad_input_fails_cleanly_then_valid_retry) ... ok
+test_coarse_year_coverage_is_rejected (test_cli.CliTest.test_coarse_year_coverage_is_rejected) ... ok
+test_hand_threshold_event_and_evidence (test_cli.CliTest.test_hand_threshold_event_and_evidence) ... ok
+test_inclusive_window_edges_and_known_absent_station (test_cli.CliTest.test_inclusive_window_edges_and_known_absent_station) ... ok
+test_keep_flag_merges_member_segments (test_cli.CliTest.test_keep_flag_merges_member_segments) ... ok
+test_leap_month_row_missing_and_padding_ignored (test_cli.CliTest.test_leap_month_row_missing_and_padding_ignored) ... ok
+test_minimum_days_filters_events_only (test_cli.CliTest.test_minimum_days_filters_events_only) ... ok
+test_no_coverage_never_infers_missing_from_raw_rows (test_cli.CliTest.test_no_coverage_never_infers_missing_from_raw_rows) ... ok
+test_real_three_stations_agree_with_independent_oracle (test_cli.CliTest.test_real_three_stations_agree_with_independent_oracle) ... ok
+test_split_coverage_separates_gaps_and_bounds (test_cli.CliTest.test_split_coverage_separates_gaps_and_bounds) ... ok
+test_endpoint_sweep_matches_240_daily_ledgers (test_cli.SweepComparison.test_endpoint_sweep_matches_240_daily_ledgers) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.794s
+
+OK
+$ python -B station_silence.py /tmp/formats-ad33-base/station-silence--ad33--p08/examples/noaa/USW00014732.dly /tmp/formats-ad33-base/station-silence--ad33--p08/examples/noaa/USW00094728.dly /tmp/formats-ad33-base/station-silence--ad33--p08/examples/noaa/USW00094789.dly --element PRCP --element TMAX --start 2023-12-01 --end 2024-02-29 --coverage /tmp/formats-ad33-base/station-silence--ad33--p08/examples/noaa/coverage.csv --out /tmp/tmp5ti6r6p3/noaa
+exit 0 
+3 站 · 2 个要素 · 0 个站点缺口 · 0 起共同事件 → /tmp/tmp5ti6r6p3/noaa
+
+station,element,covered_days,unknown_days,valid_days,valid_zero_days,flagged_value_days,gap_days,sentinel_days,quality_flag_days,missing_row_days
+USW00014732,PRCP,91,0,91,57,0,0,0,0,0
+USW00094728,PRCP,91,0,91,57,0,0,0,0,0
+USW00094789,PRCP,91,0,91,59,0,0,0,0,0
+USW00014732,TMAX,91,0,91,2,0,0,0,0,0
+USW00094728,TMAX,91,0,91,2,0,0,0,0,0
+USW00094789,TMAX,91,0,91,2,0,0,0,0,0
+  element,start,end,days,covered_count,covered_stations
+
+$ python -B station_silence.py /tmp/formats-ad33-base/station-silence--ad33--p08/examples/hand/TEST000000A.dly /tmp/formats-ad33-base/station-silence--ad33--p08/examples/hand/TEST000000B.dly /tmp/formats-ad33-base/station-silence--ad33--p08/examples/hand/TEST000000C.dly --element PRCP --start 2023-12-29 --end 2024-01-03 --coverage /tmp/formats-ad33-base/station-silence--ad33--p08/examples/hand/coverage.csv --out /tmp/tmp5ti6r6p3/hand
+exit 0 
+3 站 · 1 个要素 · 3 个站点缺口 · 1 起共同事件 → /tmp/tmp5ti6r6p3/hand
+
+station,element,covered_days,unknown_days,valid_days,valid_zero_days,flagged_value_days,gap_days,sentinel_days,quality_flag_days,missing_row_days
+TEST000000A,PRCP,6,0,1,1,0,5,5,0,0
+TEST000000B,PRCP,6,0,2,2,0,4,4,0,0
+TEST000000C,PRCP,6,0,5,5,1,1,0,1,0
+ {"element": "PRCP", "start": "2023-12-31", "end": "2024-01-02", "days": 3, "duration_kind": "exact", "left_boundary": "observed_break", "right_boundary": "observed_break", "segments": [{"start": "2023-12-31", "end": "2023-12-31", "days": 1, "count": 2, "members": ["TEST000000A", "TEST000000B"], "gap_ids": ["TEST000000A.PRCP.2023-12-29", "TEST000000B.PRCP.2023-12-31"]}, {"start": "2024-01-01", "end": "2024-01-01", "days": 1, "count": 3, "members": ["TEST000000A", "TEST000000B", "TEST000000C"], "gap_ids": ["TEST000000A.PRCP.2023-12-29", "TEST000000B.PRCP.2023-12-31", "TEST000000C.PRCP.2024-01-01"]}, {"start": "2024-01-02", "end": "2024-01-02", "days": 1, "count": 2, "members": ["TEST000000A", "TEST000000B"], "gap_ids": ["TEST000000A.PRCP.2023-12-29", "TEST000000B.PRCP.2023-12-31"]}]}
+ element,start,end,days,covered_count,covered_stations
+
+$ python -B station_silence.py /tmp/tmp5ti6r6p3/weather.dly --element PRCP --start 2024-02-28 --end 2024-03-01 --coverage /tmp/tmp5ti6r6p3/coverage.csv --station REVIEW0000A --station REVIEW0000B --station REVIEW0000C --out /tmp/tmp5ti6r6p3/leap
+exit 0 
+3 站 · 1 个要素 · 2 个站点缺口 · 1 起共同事件 → /tmp/tmp5ti6r6p3/leap
+
+station,element,covered_days,unknown_days,valid_days,valid_zero_days,flagged_value_days,gap_days,sentinel_days,quality_flag_days,missing_row_days
+REVIEW0000A,PRCP,3,0,1,1,0,2,2,0,0
+REVIEW0000B,PRCP,2,1,1,1,0,1,1,0,0
+REVIEW0000C,PRCP,0,3,0,0,0,0,0,0,0
+ {"element": "PRCP", "start": "2024-02-29", "end": "2024-02-29", "days": 1, "duration_kind": "lower_bound", "left_boundary": "unknown_coverage", "right_boundary": "observed_break", "segments": [{"start": "2024-02-29", "end": "2024-02-29", "days": 1, "count": 2, "members": ["REVIEW0000A", "REVIEW0000B"], "gap_ids": ["REVIEW0000A.PRCP.2024-02-28", "REVIEW0000B.PRCP.2024-02-29"]}]}
+ element,start,end,days,covered_count,covered_stations
+PRCP,2024-02-28,2024-02-28,1,1,REVIEW0000A
+
+{"gap_id": "REVIEW0000A.PRCP.2024-02-28", "station": "REVIEW0000A", "element": "PRCP", "reason": "sentinel", "qflag": "", "row_month": "2024-02", "source": "D1", "line": 1, "start": "2024-02-28", "end": "2024-02-29", "days": 2}
+{"gap_id": "REVIEW0000B.PRCP.2024-02-29", "station": "REVIEW0000B", "element": "PRCP", "reason": "sentinel", "qflag": "", "row_month": "2024-02", "source": "D1", "line": 2, "start": "2024-02-29", "end": "2024-02-29", "days": 1}
+
+$ python -B station_silence.py /tmp/tmp5ti6r6p3/weather.dly --element PRCP --start 2024-02-28 --end 2024-03-01 --coverage /tmp/tmp5ti6r6p3/coverage.csv --station REVIEW0000A --station REVIEW0000B --station REVIEW0000C --out /tmp/tmp5ti6r6p3/duplicate
+exit 2 输入或输出错误：/tmp/tmp5ti6r6p3/weather.dly 第 5 行 重复站点、年月和要素 ('REVIEW0000A', 'PRCP', 2024, 2)
+
+$ python -B station_silence.py /tmp/tmp5ti6r6p3/weather.dly --element PRCP --start 2024-02-28 --end 2024-03-01 --coverage /tmp/tmp5ti6r6p3/coverage.csv --station REVIEW0000A --station REVIEW0000B --station REVIEW0000C --out /tmp/tmp5ti6r6p3/other-duplicate
+exit 0 
+3 站 · 1 个要素 · 2 个站点缺口 · 1 起共同事件 → /tmp/tmp5ti6r6p3/other-duplicate
+
+station,element,covered_days,unknown_days,valid_days,valid_zero_days,flagged_value_days,gap_days,sentinel_days,quality_flag_days,missing_row_days
+REVIEW0000A,PRCP,3,0,1,1,0,2,2,0,0
+REVIEW0000B,PRCP,2,1,1,1,0,1,1,0,0
+REVIEW0000C,PRCP,0,3,0,0,0,0,0,0,0
+ {"element": "PRCP", "start": "2024-02-29", "end": "2024-02-29", "days": 1, "duration_kind": "lower_bound", "left_boundary": "unknown_coverage", "right_boundary": "observed_break", "segments": [{"start": "2024-02-29", "end": "2024-02-29", "days": 1, "count": 2, "members": ["REVIEW0000A", "REVIEW0000B"], "gap_ids": ["REVIEW0000A.PRCP.2024-02-28", "REVIEW0000B.PRCP.2024-02-29"]}]}
+ element,start,end,days,covered_count,covered_stations
+PRCP,2024-02-28,2024-02-28,1,1,REVIEW0000A
+

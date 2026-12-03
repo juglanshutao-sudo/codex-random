@@ -1,0 +1,47 @@
+{
+  "slug": "folded-night-moths",
+  "title": "对折以后，夜蛾醒了",
+  "category": "A",
+  "purpose": "给读者一本六幅原创的夜蛾小志。在灯下翻到每一页，都能看到湿墨对折后留下的一对相似却有缺口的翅膀，以及一句属于这只虚构夜蛾的观察手记。",
+  "action": "按页次看六种夜蛾，揭开纸面看原墨和转印的差异；可在空白试样滴三滴墨，按压并揭纸，印出一张属于自己的夜蛾见闻卡。",
+  "mechanism": "折轴把局部沉积的湿墨与另一半纸面配对。压力和纸纹核分配每对位置间的墨量；揭纸后保留转印空隙，再以少量原创画线添加触须、鳞纹和观察手记。固定的六套构图构成主册。",
+  "io": "输入为翻页、显示原墨、试样墨滴位置和压力；输出为六幅完成图、逐次转印前后图、可打印整册与带参数的试样卡。",
+  "related": "d0028e90 下以 inkblot、Klecksograph、折墨、墨斑、墨渍、对印等核对相近身份；catalog 的《浮墨 · Float Ink》模拟水面浮墨，20261201-a9e47c31-P13《套印工房》将目标色分解为多套印版。新作以折轴配对的接触转印和揭纸留白为图像依据，核心成品是配有原创手记的六页成套版画。被替换的透景书与新登记《末班车从书里开过》有实质重合，已撤出。",
+  "difficulties": "让六幅作品的翅形、留白和阅读节奏各异；把墨量分配与纸纹空隙算成能复现的结果，确保反面有物理差异而整体仍呼应。",
+  "unknown": "手机图幅缩小时，触须、细线和墨边谁应当优先保留；小尺寸样张能否让读者分辨六种虚构夜蛾。",
+  "validation": "重读六页，核对图幅与手记对应；对一滴墨的零压、递增压力、倾斜折轴及同种子重放逐像素比较，核对转印前后总墨量和留白、导出纸张尺寸与六张不重复的图像摘要。",
+  "requirements": "六幅经作者取舍的完整母版及六段原创文字，至少一张读者可操作的试样，成册打印或高清图片输出，同一试样可恢复。",
+  "value": "对折动作能产生亲缘感，留下哪一小块断翅却决定这一页像何种夜行生物。读者首先得到一本完整的小志，也能亲手做出第七张。",
+  "refs": [
+    {
+      "name": "Justinus Kerner · Klecksographien，自述与诗集",
+      "title": "Justinus Kerner · Klecksographien，自述与诗集",
+      "url": "https://projekt-gutenberg.org/authors/justinus-kerner/books/justinus-kerner-klecksographien/",
+      "finding": "Kerner 记述未干墨滴在对折纸上形成对称动物与人物，并曾以自写诗句为这些图像作注。",
+      "application": "每张虚构夜蛾配一行独立创作的观察手记，使翻页形成完整阅读经历。",
+      "takeaway": "Kerner 记述未干墨滴在对折纸上形成对称动物与人物，并曾以自写诗句为这些图像作注。 每张虚构夜蛾配一行独立创作的观察手记，使翻页形成完整阅读经历。"
+    },
+    {
+      "name": "MoMA · Andy Warhol, Rorschach (1984)",
+      "title": "MoMA · Andy Warhol, Rorschach (1984)",
+      "url": "https://www.moma.org/collection/works/79749",
+      "finding": "馆方说明作品在画布一侧着色，再垂直对折拓印另一半，从而产生他自创的墨斑。",
+      "application": "将原墨和受印面合并为构图主体，为读者保留揭开的步骤。",
+      "takeaway": "馆方说明作品在画布一侧着色，再垂直对折拓印另一半，从而产生他自创的墨斑。 将原墨和受印面合并为构图主体，为读者保留揭开的步骤。"
+    },
+    {
+      "name": "Fundación MAPFRE · Óscar Domínguez, Lion bondissant",
+      "title": "Fundación MAPFRE · Óscar Domínguez, Lion bondissant",
+      "url": "https://www.fundacionmapfre.org/en/art-and-culture/collections/oscar-dominguez/lion-bondissant/",
+      "finding": "馆藏说明以纸覆盖湿颜料、压合后揭起；这件作品还利用事先限定的动物形状。",
+      "application": "由可辨的翅形控制大形，在边缘与内部用压力和纸纹保留变化。",
+      "takeaway": "馆藏说明以纸覆盖湿颜料、压合后揭起；这件作品还利用事先限定的动物形状。 由可辨的翅形控制大形，在边缘与内部用压力和纸纹保留变化。"
+    }
+  ],
+  "backup": false,
+  "pool": "art",
+  "slot": "P09",
+  "project_id": "20261202-c42c47b00d5e-P09",
+  "project_path": "folded-night-moths--c42c47--p09",
+  "owner": "/root/p09"
+}

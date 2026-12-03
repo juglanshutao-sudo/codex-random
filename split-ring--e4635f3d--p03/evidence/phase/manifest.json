@@ -1,0 +1,48 @@
+{
+  "config": {
+    "sizes": [
+      128,
+      256
+    ],
+    "doses": [
+      8,
+      30,
+      90
+    ],
+    "amplitudes": [
+      0,
+      0.03,
+      0.12
+    ],
+    "cutoff_fraction": 0.2,
+    "stripe_frequency": 0.375,
+    "shifts": [
+      2,
+      8
+    ],
+    "trials": 100,
+    "seed": 41871,
+    "primary": [
+      128,
+      30,
+      0.12
+    ],
+    "flat_control": true
+  },
+  "shifts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "ring": 48,
+  "cutoff": 25,
+  "numpy": "2.3.5",
+  "seed_domain": 8447,
+  "bootstrap_replicates": 2000
+}

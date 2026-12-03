@@ -1,0 +1,37 @@
+{
+  "status": "verified",
+  "source": 9,
+  "prefix": [
+    "b",
+    "c"
+  ],
+  "lookahead": "d",
+  "position": 2,
+  "stack": [
+    0,
+    3,
+    9
+  ],
+  "steps": [
+    {
+      "state": 0,
+      "position": 0,
+      "lookahead": "b",
+      "kind": "shift",
+      "value": 3
+    },
+    {
+      "state": 3,
+      "position": 1,
+      "lookahead": "c",
+      "kind": "shift",
+      "value": 9
+    }
+  ],
+  "endpoint_actions": [
+    {
+      "kind": "reduce",
+      "value": 6
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": "depth-seams-session/1",
+  "inputs": [
+    {
+      "name": "plate.deep.json.gz",
+      "sha256": "747b8d0f0f18128962f99964adf38ebab2401146b1500066fb569a1d09cf1c32",
+      "encoding": "json.gz"
+    },
+    {
+      "name": "mist.deep.json.gz",
+      "sha256": "ee5c51e49ff8ee0fe943471eb4e21575b088ab5666f06ae72165166e6fc4db6f",
+      "encoding": "json.gz"
+    },
+    {
+      "name": "plume.deep.json.gz",
+      "sha256": "a013def38ffa43ec59f75e6ec1525092847f7b46da6d2fb460a9e8c08bc65556",
+      "encoding": "json.gz"
+    },
+    {
+      "name": "sign.deep.json.gz",
+      "sha256": "71176ceb20b7d98765f1c5549109afc7ef2d39aa5627bc03e801ced127bfc287",
+      "encoding": "json.gz"
+    }
+  ],
+  "holdouts": [
+    {
+      "name": "fence.deep.json.gz",
+      "sha256": "3dc403b450d1f302b08328d3b648ccb2c48edb1ba6ee6df4f4989cc567b295b9",
+      "encoding": "json.gz"
+    }
+  ],
+  "moves": {}
+}

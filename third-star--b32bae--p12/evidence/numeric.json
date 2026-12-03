@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "name": "symmetric",
+      "kind": "two",
+      "margin": 0.5000000000000002,
+      "sep": 90,
+      "points": [
+        {
+          "lat": 45.000000000000014,
+          "lon": 45
+        },
+        {
+          "lat": -45.000000000000014,
+          "lon": 45
+        }
+      ]
+    },
+    {
+      "name": "tangent",
+      "kind": "one",
+      "margin": 2.220446049250313e-16,
+      "sep": 90,
+      "points": [
+        {
+          "lat": 0,
+          "lon": 45
+        }
+      ]
+    },
+    {
+      "name": "impossible",
+      "kind": "none",
+      "margin": -0.4999999999999998,
+      "sep": 90,
+      "points": []
+    },
+    {
+      "name": "same",
+      "kind": "coincident",
+      "margin": null,
+      "sep": 0,
+      "points": []
+    },
+    {
+      "name": "parallel distinct",
+      "kind": "parallel",
+      "margin": null,
+      "sep": 0,
+      "points": []
+    },
+    {
+      "name": "antipodal",
+      "kind": "coincident",
+      "margin": null,
+      "sep": 180,
+      "points": []
+    },
+    {
+      "name": "antipodal mismatch",
+      "kind": "parallel",
+      "margin": null,
+      "sep": 180,
+      "points": []
+    },
+    {
+      "name": "both at zenith",
+      "kind": "one",
+      "margin": null,
+      "sep": 0,
+      "points": [
+        {
+          "lat": 14.000000000000002,
+          "lon": 19.999999999999996
+        }
+      ]
+    },
+    {
+      "name": "zenith foot",
+      "kind": "one",
+      "margin": 0,
+      "sep": 90,
+      "points": [
+        {
+          "lat": 0,
+          "lon": -3.508354649267438e-15
+        }
+      ]
+    },
+    {
+      "name": "poles longitude irrelevant",
+      "kind": "coincident",
+      "margin": null,
+      "sep": 0,
+      "points": []
+    },
+    {
+      "name": "near same",
+      "kind": "uncertain",
+      "margin": null,
+      "sep": 0.000001,
+      "points": []
+    },
+    {
+      "name": "near opposite",
+      "kind": "uncertain",
+      "margin": null,
+      "sep": 179.999999,
+      "points": []
+    },
+    {
+      "name": "near same impossible",
+      "kind": "none",
+      "margin": null,
+      "sep": 0.000001,
+      "points": []
+    },
+    {
+      "name": "tiny contradiction",
+      "kind": "none",
+      "margin": null,
+      "sep": 90,
+      "points": []
+    },
+    {
+      "name": "generic near tangency",
+      "kind": "uncertain",
+      "margin": null,
+      "sep": 90,
+      "points": []
+    },
+    {
+      "name": "across dateline",
+      "kind": "two",
+      "margin": 0.5000000000000001,
+      "sep": 90,
+      "points": [
+        {
+          "lat": 45.00000000000001,
+          "lon": -180
+        },
+        {
+          "lat": -45.00000000000001,
+          "lon": -180
+        }
+      ]
+    }
+  ],
+  "symmetricThirdPredictions": [
+    74.99999999999999,
+    14.999999999999995
+  ],
+  "generated": {
+    "seed": 289,
+    "cases": 1000,
+    "maxUnitChordError": 2.3236282459884153e-13
+  }
+}

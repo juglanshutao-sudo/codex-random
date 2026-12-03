@@ -1,0 +1,9 @@
+同引辨名室 · editor
+pandoc 3.1.11.1 citeproc · 姓名字段重建
+a  Lee et al. 2020 → Lee, Jim Roy, Meer 2020
+b  Lee et al. 2020 → Lee, John Roy, et al. 2020
+c  Lee et al. 2020 → Lee, Jim Roy, Meer, et al. 2020
+#1 add-author  Lee et al. 2020 → Lee, Roy, et al. 2020 (a, b, c)  [author[1]]
+#2 given-initials  Lee, Roy, et al. 2020 → Lee, J. Roy, et al. 2020 (a, b, c)  [author[1].given, author[1].family, author[1].literal]
+#3 given-full  Lee, J. Roy, et al. 2020 → Lee, Jim Roy, et al. 2020 (a, c) | Lee, John Roy, et al. 2020 (b)  [author[1].given, author[1].family, author[1].literal]
+#4 add-author  Lee, Jim Roy, et al. 2020 → Lee, Jim Roy, Meer 2020 (a) | Lee, Jim Roy, Meer, et al. 2020 (c)  [author[2]]

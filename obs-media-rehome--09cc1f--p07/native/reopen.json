@@ -1,0 +1,46 @@
+{
+  "obs_version": "30.2.3",
+  "opened_collection": "Rehome Studio 2",
+  "repaired_collection_sha256": "27324e750f12152985eedb304f24185f20b0cd55248da2b39ca0c4f96a985938",
+  "sources": [
+    {
+      "name": "Amber card",
+      "kind": "image_source",
+      "property": "file",
+      "path": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/amber/title.png",
+      "frame_dimensions": [
+        192,
+        108
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "name": "Teal card",
+      "kind": "image_source",
+      "property": "file",
+      "path": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/teal/title.png",
+      "frame_dimensions": [
+        192,
+        108
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "name": "Intro clip",
+      "kind": "ffmpeg_source",
+      "property": "local_file",
+      "path": "/workspace/lab-09cc1fc359/obs-media-rehome--09cc1f--p07/samples/media/clips/intro.mp4",
+      "frame_dimensions": [
+        192,
+        108
+      ],
+      "distinct_decoded_frames": 6,
+      "media_state": "OBS_MEDIA_STATE_PLAYING"
+    }
+  ],
+  "network": {
+    "close_when_inactive": true,
+    "input": "http://127.0.0.1:9/unavailable.webm?profile=remote",
+    "is_local_file": false
+  }
+}

@@ -1,0 +1,31 @@
+Field 22 • compare label credit  |  FOUR LABEL-CREDIT SCENARIOS
+Independent runs of the same stocks at scale step 0.05 lb.
+Input SHA-256 15865e189c5d2c45b19559b3851d8fc15a75bc09b9cf5ab1ca35750783d061f6
+
+Hard=False  dormant=False  SHORT
+  Mix-22: weigh 2 lb bulk, left 3 lb
+  Vernal-22: weigh 12 lb bulk, left 0 lb
+  Radish-22: weigh 1.25 lb bulk, left 0.75 lb
+  Alfalfa (lb PLS): target 7  supplied 6.8168  short 0.1832  extra 0
+  Radish (lb PLS): target 1.3  supplied 1.308  short 0  extra 0.008
+
+Hard=True  dormant=False  COVERED [selected contract]
+  Mix-22: weigh 2 lb bulk, left 3 lb
+  Vernal-22: weigh 10.85 lb bulk, left 1.15 lb
+  Radish-22: weigh 1.25 lb bulk, left 0.75 lb
+  Alfalfa (lb PLS): target 7  supplied 7.02537  short 0  extra 0.02537
+  Radish (lb PLS): target 1.3  supplied 1.308  short 0  extra 0.008
+
+Hard=False  dormant=True  COVERED
+  Mix-22: weigh 2 lb bulk, left 3 lb
+  Vernal-22: weigh 12 lb bulk, left 0 lb
+  Radish-22: weigh 1.25 lb bulk, left 0.75 lb
+  Alfalfa (lb PLS): target 7  supplied 7.0168  short 0  extra 0.0168
+  Radish (lb PLS): target 1.3  supplied 1.308  short 0  extra 0.008
+
+Hard=True  dormant=True  COVERED
+  Mix-22: weigh 2 lb bulk, left 3 lb
+  Vernal-22: weigh 10.5 lb bulk, left 1.5 lb
+  Radish-22: weigh 1.25 lb bulk, left 0.75 lb
+  Alfalfa (lb PLS): target 7  supplied 7.0181  short 0  extra 0.0181
+  Radish (lb PLS): target 1.3  supplied 1.308  short 0  extra 0.008

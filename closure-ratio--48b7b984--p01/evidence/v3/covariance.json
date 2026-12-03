@@ -1,0 +1,73 @@
+[
+  {
+    "keep": [
+      "food",
+      "transport",
+      "utilities",
+      "rent"
+    ],
+    "groups": [
+      {
+        "rent": 2,
+        "n": 3,
+        "mean_food": 0.25,
+        "mean_transport": 0.2777777777777778,
+        "group_covariance": -0.006944444444444444,
+        "within_contribution": -0.003472222222222222,
+        "between_contribution": 0.007498317954632834
+      },
+      {
+        "rent": 160,
+        "n": 3,
+        "mean_food": 0.01764705882352941,
+        "mean_transport": 0.0196078431372549,
+        "group_covariance": -3.460207612456748e-05,
+        "within_contribution": -1.730103806228374e-05,
+        "between_contribution": 0.007498317954632834
+      }
+    ],
+    "within": -0.0034895232602845058,
+    "between": 0.014996635909265667,
+    "total": 0.01150711264898116,
+    "exact_identity": [
+      "-7261/2080800",
+      "6241/416160",
+      "2993/260100"
+    ]
+  },
+  {
+    "keep": [
+      "food",
+      "transport",
+      "utilities"
+    ],
+    "groups": [
+      {
+        "rent": 2,
+        "n": 3,
+        "mean_food": 0.3,
+        "mean_transport": 0.3333333333333333,
+        "group_covariance": -0.01,
+        "within_contribution": -0.005,
+        "between_contribution": 0.0
+      },
+      {
+        "rent": 160,
+        "n": 3,
+        "mean_food": 0.3,
+        "mean_transport": 0.3333333333333333,
+        "group_covariance": -0.01,
+        "within_contribution": -0.005,
+        "between_contribution": 0.0
+      }
+    ],
+    "within": -0.01,
+    "between": 0.0,
+    "total": -0.01,
+    "exact_identity": [
+      "-1/100",
+      "0",
+      "-1/100"
+    ]
+  }
+]

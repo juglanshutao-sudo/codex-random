@@ -1,0 +1,331 @@
+{
+  "batch_id": "20261202-b9067e688427",
+  "mode": "create_batch",
+  "spec_blob": "dcbebc77acdb76aee25c3ddecd55c4c16fb619ad",
+  "claims_commit": "b5b2071adad9bfbc6fd010d2ea0dbfc61d5f7dde",
+  "role_limit": 7,
+  "projects": {
+    "P01": {
+      "project_id": "20261202-b9067e688427-P01",
+      "title": "禁格如何挤掉排班",
+      "directory": "rook-embargo--b9067e--p01",
+      "category": "F",
+      "owner": "/root/p01",
+      "research": true,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_literature",
+        "/root/review_methods",
+        "/root/review_reproduce"
+      ],
+      "reviewed_commit": "5b1e8d23844f4a801f2f0af7ba7e41426b1a03f2",
+      "reviewed_tree": "a483c14c5a5d08b8d1003dc7cf2b727f3186dab5",
+      "review_path": "reviews/P01/README.md",
+      "run": "python3 rook.py --move --hits examples/move-before.board examples/move-after.board",
+      "demo": "evidence/comparison.png",
+      "verified": "同一移动使非攻击车对数由 9 增至 10，而可行排班由 4 减至 3；逐阶车数有独立真值。",
+      "status_zh": "已通过独立复验",
+      "research_result": "在声明范围内获得支持",
+      "research_scope": "禁格的车数按阶枚举至四阶，五阶的具体移动以独立计数核实；结论涉及给出的排班模型。"
+    },
+    "P02": {
+      "project_id": "20261202-b9067e688427-P02",
+      "title": "相同净变化的两张配对表",
+      "directory": "discordant-pairs--b9067e--p02",
+      "category": "F",
+      "owner": "/root/p02",
+      "research": true,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_literature",
+        "/root/review_methods",
+        "/root/review_reproduce"
+      ],
+      "reviewed_commit": "5b1e8d23844f4a801f2f0af7ba7e41426b1a03f2",
+      "reviewed_tree": "6a3c2d58aad07be262dad60819de4785c0453397",
+      "review_path": "reviews/P02/README.md",
+      "run": "python3 mcnemar.py witness",
+      "demo": "demo/mixture.png",
+      "verified": "枚举 915 个条件网格；在固定 16 对的重复抽样模型中，mid-p 的零假设拒绝率随不一致概率跨过 5%。",
+      "status_zh": "已通过独立复验",
+      "research_result": "在声明范围内获得支持",
+      "research_scope": "固定不一致数的 915 个网格和独立同分布的 16 对样本混合模型；拒绝率取决于给定概率和决策规则。"
+    },
+    "P03": {
+      "project_id": "20261202-b9067e688427-P03",
+      "title": "同均值的家谱会在哪一代消失",
+      "directory": "lineage-horizon--b9067e--p03",
+      "category": "F",
+      "owner": "/root/p03",
+      "research": true,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_literature",
+        "/root/review_methods",
+        "/root/review_reproduce"
+      ],
+      "reviewed_commit": "5b1e8d23844f4a801f2f0af7ba7e41426b1a03f2",
+      "reviewed_tree": "731d9fd7046e28bd93fb4e68a9a99771b332436c",
+      "review_path": "reviews/P03/README.md",
+      "run": "python3 lineage.py compare examples/equal-mean.json --founders 1 --generations 5",
+      "demo": "demo/horizon.png",
+      "verified": "同均值的两组家谱在第 4 代反转消失率排序。64 祖八代的完整分布可导出含 6145 位分母的概率。",
+      "status_zh": "已通过独立复验",
+      "research_result": "在声明范围内获得支持",
+      "research_scope": "指定子代分布、独立繁殖与有限视界，结论为构造家谱的消失率反转。"
+    },
+    "P04": {
+      "project_id": "20261202-b9067e688427-P04",
+      "title": "看了几张书签能推断印量",
+      "directory": "serial-shelf--b9067e--p04",
+      "category": "F",
+      "owner": "/root/p04",
+      "research": true,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_literature",
+        "/root/review_methods",
+        "/root/review_reproduce"
+      ],
+      "reviewed_commit": "5b1e8d23844f4a801f2f0af7ba7e41426b1a03f2",
+      "reviewed_tree": "d6528eab2cd500398a0429c496ec42d5b1961a2f",
+      "review_path": "reviews/P04/README.md",
+      "run": "python3 shelf.py analyze examples/sparse.json",
+      "demo": "evidence/risk.png",
+      "verified": "精确枚举复验编号留空的位置效应；N=12、抽三张时，内部留空的风险差在第六张之后最高。",
+      "status_zh": "已通过独立复验",
+      "research_result": "在声明范围内获得支持",
+      "research_scope": "序号总体简单无放回抽样、一个连续留空区间；风险排名取决于估计目标和损失函数。"
+    },
+    "P05": {
+      "project_id": "20261202-b9067e688427-P05",
+      "title": "作者贡献回签簿",
+      "directory": "role-proof--b9067e--p05",
+      "category": "C",
+      "owner": "/root/p05",
+      "research": false,
+      "demand_evidence": true,
+      "reviewers": [
+        "/root/review_workflows"
+      ],
+      "reviewed_commit": "cedc4a9d0b387adb4daa9f178be81a4c8c0ce69c",
+      "reviewed_tree": "49862d23f617ca5f8b9529a233f02ff02d5fb949",
+      "review_path": "reviews/P05/README.md",
+      "run": "python -m http.server 8000 --bind 127.0.0.1",
+      "demo": "demo/desktop.png",
+      "verified": "同名作者的回签分别保存，跨标签页的角色变更会阻止旧声明直接作为终稿下载。",
+      "status_zh": "已通过独立复验"
+    },
+    "P06": {
+      "project_id": "20261202-b9067e688427-P06",
+      "title": "花样保留加减针单",
+      "directory": "motif-shaping--b9067e--p06",
+      "category": "D",
+      "owner": "/root/p06",
+      "research": false,
+      "demand_evidence": true,
+      "reviewers": [
+        "/root/review_workflows"
+      ],
+      "reviewed_commit": "cedc4a9d0b387adb4daa9f178be81a4c8c0ce69c",
+      "reviewed_tree": "f63802651d50cca2e0eb89a087d7a2f74473329b",
+      "review_path": "reviews/P06/README.md",
+      "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+      "demo": "demo/row.pdf",
+      "verified": "保护针列与边针，按具体针法生成一行；用最优解穷举检查，加减针、进度保存与重开均可复验。",
+      "status_zh": "已通过独立复验"
+    },
+    "P07": {
+      "project_id": "20261202-b9067e688427-P07",
+      "title": "投袋赛回合判分簿",
+      "directory": "board-cancel--b9067e--p07",
+      "category": "C",
+      "owner": "/root/p07",
+      "research": false,
+      "demand_evidence": true,
+      "reviewers": [
+        "/root/review_workflows"
+      ],
+      "reviewed_commit": "cedc4a9d0b387adb4daa9f178be81a4c8c0ce69c",
+      "reviewed_tree": "5c9ff35a955db2a2f06e5d6c8dfede408de7581c",
+      "review_path": "reviews/P07/README.md",
+      "run": "index.html",
+      "demo": "demo/match.json",
+      "verified": "早期回合的改判可追查原袋、改后袋、下轮开投队与重新启用的回合，整场变更能导出回读。",
+      "status_zh": "已通过独立复验"
+    },
+    "P08": {
+      "project_id": "20261202-b9067e688427-P08",
+      "title": "面团水温校准簿",
+      "directory": "mixwater-log--b9067e--p08",
+      "category": "C",
+      "owner": "/root/p08",
+      "research": false,
+      "demand_evidence": true,
+      "reviewers": [
+        "/root/review_workflows"
+      ],
+      "reviewed_commit": "cedc4a9d0b387adb4daa9f178be81a4c8c0ce69c",
+      "reviewed_tree": "bb2be9193c408c4ff60157eef36d6c7a0d7cc503",
+      "review_path": "reviews/P08/README.md",
+      "run": "python3 mixwater.py demo",
+      "demo": "evidence/summer-ticket.txt",
+      "verified": "实际报道的一锅法棍反推出 23 Δ°F 摩擦因子；工单区分理论值、液态可行性及给定供水下可达目标。",
+      "status_zh": "已通过独立复验"
+    },
+    "P09": {
+      "project_id": "20261202-b9067e688427-P09",
+      "title": "下一门的引球",
+      "directory": "pioneer-lawn--b9067e--p09",
+      "category": "B",
+      "owner": "/root/p09",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_games"
+      ],
+      "reviewed_commit": "35f5174c0f2c9c523715fd944e3a533f2cb9ee76",
+      "reviewed_tree": "dc1ebbee32219c88318335a826948dfd9aa1967e",
+      "review_path": "reviews/P09/README.md",
+      "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+      "demo": "demo/README.md",
+      "verified": "三个残局分别以 6、6、16 杆通过。复盘可替换一杆接应球落点，核对下一门能否续击。",
+      "status_zh": "已通过独立复验"
+    },
+    "P10": {
+      "project_id": "20261202-b9067e688427-P10",
+      "title": "桥脚下的第五枚章",
+      "directory": "waymark-impressions--b9067e--p10",
+      "category": "B",
+      "owner": "/root/p10",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_games"
+      ],
+      "reviewed_commit": "35f5174c0f2c9c523715fd944e3a533f2cb9ee76",
+      "reviewed_tree": "ef4ea3109c53db2235d54d88f402158b9e3ec863",
+      "review_path": "reviews/P10/README.md",
+      "run": "python3 play.py",
+      "demo": "demo/field-folio.jpg",
+      "verified": "四张印纹消歧后，仍需沿最终桥面找到远端刻记，再在另一张登记表中确定藏章袋。",
+      "status_zh": "已通过独立复验"
+    },
+    "P11": {
+      "project_id": "20261202-b9067e688427-P11",
+      "title": "空床上的一捧沙",
+      "directory": "roomful-of-grit--b9067e--p11",
+      "category": "A",
+      "owner": "/root/p11",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_media"
+      ],
+      "reviewed_commit": "da45d9591c53372666e3eb1a98d60f69aa96b177",
+      "reviewed_tree": "06393dde85b078bb181f7f7815bf0aaf92a32771",
+      "review_path": "reviews/P11/README.md",
+      "run": "python3 render.py movie",
+      "demo": "film/room-seven.mp4",
+      "verified": "30 秒、540 帧中保持 128,500 颗沙，门牌下放、入钩、松手可逐帧检查。",
+      "status_zh": "已通过独立复验"
+    },
+    "P12": {
+      "project_id": "20261202-b9067e688427-P12",
+      "title": "退信签书",
+      "directory": "postmark-lots--b9067e--p12",
+      "category": "A",
+      "owner": "/root/p12",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_media"
+      ],
+      "reviewed_commit": "da45d9591c53372666e3eb1a98d60f69aa96b177",
+      "reviewed_tree": "8083a482acc04ed03c61112e3f75fdfa4fb4f10c",
+      "review_path": "reviews/P12/README.md",
+      "run": "python src/routes.py 甲 1",
+      "demo": "edition/postmark-lots.pdf",
+      "verified": "18 条去回读径通向三种声音；24 页屏读本、A4 折订和独立存根可从源码重制。",
+      "status_zh": "已通过独立复验"
+    },
+    "P13": {
+      "project_id": "20261202-b9067e688427-P13",
+      "title": "奇数孤岛 · 一般图配对证书",
+      "directory": "odd-islands--b9067e--p13",
+      "category": "G",
+      "owner": "/root/p13",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_systems"
+      ],
+      "reviewed_commit": "23f7e05525db2329aa516aa441a0bbfab2e1ddeb",
+      "reviewed_tree": "c0bf5f5272288e8bd9535334de3869278d10b209",
+      "review_path": "reviews/P13/README.md",
+      "run": "python3 odd_islands.py solve examples/club.json",
+      "demo": "evidence/club.txt",
+      "verified": "为最大配对提供可独立核查的证书；可查询特定成员有无替代配对，或核实其孤立证据。",
+      "status_zh": "已通过独立复验"
+    },
+    "P14": {
+      "project_id": "20261202-b9067e688427-P14",
+      "title": "假设审理室 · 稳定模型解释器",
+      "directory": "reduct-room--b9067e--p14",
+      "category": "G",
+      "owner": "/root/p14",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_systems"
+      ],
+      "reviewed_commit": "23f7e05525db2329aa516aa441a0bbfab2e1ddeb",
+      "reviewed_tree": "74602d161b6515be76be4fff5473f68eafccb4c9",
+      "review_path": "reviews/P14/README.md",
+      "run": "node cli.js solve examples/dispatch.lp",
+      "demo": "index.html",
+      "verified": "保留用户所选候选集，能解释闭包缺项或真子模型；独立程序在 9,600 个候选上核对语义。",
+      "status_zh": "已通过独立复验"
+    },
+    "P15": {
+      "project_id": "20261202-b9067e688427-P15",
+      "title": "步法筛 · 置换群成员分解",
+      "directory": "move-sieve--b9067e--p15",
+      "category": "G",
+      "owner": "/root/p15",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_systems"
+      ],
+      "reviewed_commit": "23f7e05525db2329aa516aa441a0bbfab2e1ddeb",
+      "reviewed_tree": "77ccdce6c26543031253b2cac0aa00769774caba",
+      "review_path": "reviews/P15/README.md",
+      "run": "python3 sieve.py solve examples/square.json",
+      "demo": "DEMO.md",
+      "verified": "可达性证书与显示预算分离，能在极长的原动作证明词中直接定位并跨页接续。",
+      "status_zh": "已通过独立复验"
+    },
+    "P16": {
+      "project_id": "20261202-b9067e688427-P16",
+      "title": "远项读数 · 递推序列随机访问",
+      "directory": "far-coefficient--b9067e--p16",
+      "category": "G",
+      "owner": "/root/p16",
+      "research": false,
+      "demand_evidence": false,
+      "reviewers": [
+        "/root/review_systems"
+      ],
+      "reviewed_commit": "23f7e05525db2329aa516aa441a0bbfab2e1ddeb",
+      "reviewed_tree": "8255510e00c7d2f6ab388539764fc6d306977baf",
+      "review_path": "reviews/P16/README.md",
+      "run": "python3 far.py examples/coin-ways.json",
+      "demo": "demo/five.txt",
+      "verified": "远项结果可无损传入 JavaScript；独立回放器能在最终数值不变时定位被改动的中间轮。",
+      "status_zh": "已通过独立复验"
+    }
+  },
+  "counts_prose": "16 项均通过独立研发复验。其中 P01–P04 是可证伪的探索研究，P05–P08 分别依据投稿规范、针织操作、赛事规则与公开烘焙记录研发。每项的三个参照、观察方式和差距见项目说明与立项档案。四个探索项目各有三名独立评审，其余十二项各有一名，共 24 项独立评审职责。",
+  "limitations": "针织、寻章印张及签书做了数字校样和操作复验，未实织或实体试印。投袋赛未在真实赛事现场试用。短片音画按解码波形、时间和实际播放器核验，未做扬声器听感评审。烘焙外推限于同类工艺，研究结论限于各项目明示的模型与样本。其余适用边界逐项见复验报告。"
+}

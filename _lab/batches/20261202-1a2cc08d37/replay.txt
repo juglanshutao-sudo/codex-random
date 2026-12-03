@@ -1,0 +1,1381 @@
+[P01] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+PASS: sweep cardinality, H1/H2/H3, walls and mirror symmetry, dry equilibrium, flat-bed equivalence, analytic cell means, Ritter refinement, invalid case
+[P01] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify_wave.py
+PASS: wet-interface continuity/energy, analytic integrals vs 2000-point quadrature, zero-time/physical validity limits, odd-grid geometry, exposed sill, fresh nonlinear and linear refinements
+[P02] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+62 branch, fold and ramp checks passed across 5 geometries.
+723 direct force projections, max error 1.583e-13
+723 central tangent differences, max error 5.361e-10
+9 path runs, max independent balance 9.689e-12, max plane residual 1.266e-16
+9 load paths beyond first peak: 3 remote roots, 6 stopped
+3,2,1 distinct roots at each of 3 geometries, independently substituted
+81 equilibria, derivative sign sampled on both sides; max independent force residual 1.357e-13
+42 finite positive barriers integrated from rod forces; max absolute work/energy discrepancy 3.408e-14
+33 reflected configurations; 6 near-fold barriers compared with cubic expansion, max relative discrepancy 2.787e-10
+[P02] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check_folds.py
+62 branch, fold and ramp checks passed across 5 geometries.
+[P02] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check_energy.py
+81 equilibria, derivative sign sampled on both sides; max independent force residual 1.357e-13
+42 finite positive barriers integrated from rod forces; max absolute work/energy discrepancy 3.408e-14
+33 reflected configurations; 6 near-fold barriers compared with cubic expansion, max relative discrepancy 2.787e-10
+[P03] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+test_cli_tables_and_bad_inputs (__main__.ReceiverChecks.test_cli_tables_and_bad_inputs) ... ok
+test_full_prefix_and_small_fft (__main__.ReceiverChecks.test_full_prefix_and_small_fft) ... ok
+test_independent_transform (__main__.ReceiverChecks.test_independent_transform) ... ok
+test_true_and_near_nulls (__main__.ReceiverChecks.test_true_and_near_nulls) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.036s
+
+OK
+[P03] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify_noise.py
+test_extreme_tap_variance (__main__.NoiseChecks.test_extreme_tap_variance) ... ok
+test_flat_known_variance_and_bias (__main__.NoiseChecks.test_flat_known_variance_and_bias) ... ok
+test_noise_input_validation_and_replay (__main__.NoiseChecks.test_noise_input_validation_and_replay) ... ok
+test_received_window_and_erasure_scores (__main__.NoiseChecks.test_received_window_and_erasure_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.032s
+
+OK
+[P04] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+{
+  "priced_rows": 1008,
+  "unavailable_configurations": 2,
+  "max_dv01_difference_per_liability_pv": 7.181458936075067e-19,
+  "max_zero_surplus_per_liability_pv": 1.351017286701945e-15,
+  "max_replica_surplus_per_liability_pv": 1.7303091648331457e-16,
+  "parallel_order_minus_plus": {
+    "covered/funding": [
+      1.0131638553631472,
+      0.9868312930415954
+    ],
+    "covered/duration": [
+      2.0086491463711034,
+      1.9913817418746995
+    ],
+    "covered/key_rates": [
+      3.0123455940819333,
+      2.98766625148233
+    ],
+    "outside_keys/funding": [
+      1.0162981726167317,
+      0.9836742415323911
+    ],
+    "outside_keys/duration": [
+      2.0098990970643267,
+      1.990146614775399
+    ],
+    "outside_keys/key_rates": [
+      2.013524255705283,
+      1.9865092701766394
+    ]
+  },
+  "held_out_absolute_reversals": [
+    [
+      "flat",
+      "covered",
+      -1
+    ],
+    [
+      "flat",
+      "covered",
+      1
+    ],
+    [
+      "flat",
+      "covered",
+      -25
+    ],
+    [
+      "flat",
+      "covered",
+      25
+    ],
+    [
+      "flat",
+      "covered",
+      -100
+    ],
+    [
+      "flat",
+      "covered",
+      100
+    ],
+    [
+      "flat",
+      "covered",
+      -250
+    ],
+    [
+      "flat",
+      "covered",
+      250
+    ],
+    [
+      "flat",
+      "short_tail",
+      -1
+    ],
+    [
+      "flat",
+      "short_tail",
+      1
+    ],
+    [
+      "flat",
+      "short_tail",
+      -25
+    ],
+    [
+      "flat",
+      "short_tail",
+      25
+    ],
+    [
+      "flat",
+      "short_tail",
+      -100
+    ],
+    [
+      "flat",
+      "short_tail",
+      100
+    ],
+    [
+      "flat",
+      "short_tail",
+      -250
+    ],
+    [
+      "flat",
+      "short_tail",
+      250
+    ],
+    [
+      "flat",
+      "outside_keys",
+      -1
+    ],
+    [
+      "flat",
+      "outside_keys",
+      1
+    ],
+    [
+      "flat",
+      "outside_keys",
+      -25
+    ],
+    [
+      "flat",
+      "outside_keys",
+      25
+    ],
+    [
+      "flat",
+      "outside_keys",
+      -100
+    ],
+    [
+      "flat",
+      "outside_keys",
+      100
+    ],
+    [
+      "flat",
+      "outside_keys",
+      -250
+    ],
+    [
+      "flat",
+      "outside_keys",
+      250
+    ],
+    [
+      "rising",
+      "covered",
+      -1
+    ],
+    [
+      "rising",
+      "covered",
+      1
+    ],
+    [
+      "rising",
+      "covered",
+      -25
+    ],
+    [
+      "rising",
+      "covered",
+      25
+    ],
+    [
+      "rising",
+      "covered",
+      -100
+    ],
+    [
+      "rising",
+      "covered",
+      100
+    ],
+    [
+      "rising",
+      "covered",
+      -250
+    ],
+    [
+      "rising",
+      "covered",
+      250
+    ],
+    [
+      "rising",
+      "short_tail",
+      -1
+    ],
+    [
+      "rising",
+      "short_tail",
+      1
+    ],
+    [
+      "rising",
+      "short_tail",
+      -25
+    ],
+    [
+      "rising",
+      "short_tail",
+      25
+    ],
+    [
+      "rising",
+      "short_tail",
+      -100
+    ],
+    [
+      "rising",
+      "short_tail",
+      100
+    ],
+    [
+      "rising",
+      "short_tail",
+      -250
+    ],
+    [
+      "rising",
+      "short_tail",
+      250
+    ],
+    [
+      "rising",
+      "outside_keys",
+      -1
+    ],
+    [
+      "rising",
+      "outside_keys",
+      1
+    ],
+    [
+      "rising",
+      "outside_keys",
+      -25
+    ],
+    [
+      "rising",
+      "outside_keys",
+      25
+    ],
+    [
+      "rising",
+      "outside_keys",
+      -100
+    ],
+    [
+      "rising",
+      "outside_keys",
+      100
+    ],
+    [
+      "rising",
+      "outside_keys",
+      -250
+    ],
+    [
+      "rising",
+      "outside_keys",
+      250
+    ]
+  ],
+  "ill_conditioned_case": {
+    "status": "ill_conditioned",
+    "rank": 4,
+    "constraints": 4,
+    "retained_condition": 833783007.2457232,
+    "scaled_residual": 1.4901161193847656e-08
+  },
+  "two_date_weights": [
+    0.625,
+    0.3749999999999999
+  ]
+}
+[P04] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check_envelope.py
+[
+  {
+    "curve": "flat",
+    "menu": "covered",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 166.05553387294663,
+    "median_certificate_pvbp": 166.05553387294663,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 4.263256414560601e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "covered",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 166.28883202865111,
+    "median_certificate_pvbp": 166.28883202865114,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 9.094947017729282e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "covered",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 169.9101797263879,
+    "median_certificate_pvbp": 169.9101797263879,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.3073986337985843e-12
+  },
+  {
+    "curve": "flat",
+    "menu": "short_tail",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 180.49172793248803,
+    "median_certificate_pvbp": 180.49172793248803,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 5.968558980384842e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "short_tail",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 184.2983851190512,
+    "median_certificate_pvbp": 184.29838511905118,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 7.389644451905042e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "short_tail",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 238.34299336551445,
+    "median_certificate_pvbp": 238.34299336551447,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.810729923425242e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "outside_keys",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 166.05553387294663,
+    "median_certificate_pvbp": 166.05553387294663,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.810729923425242e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "outside_keys",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 166.6722882573951,
+    "median_certificate_pvbp": 166.67228825739514,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.0800249583553523e-12
+  },
+  {
+    "curve": "flat",
+    "menu": "outside_keys",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 168.42189340366014,
+    "median_certificate_pvbp": 168.42189340366014,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.810729923425242e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "replica",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 43.99328931212112,
+    "median_certificate_pvbp": 43.99328931212112,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.384404281969182e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "replica",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 20.161883370809836,
+    "median_certificate_pvbp": 20.16188337080982,
+    "duality_gap_pvbp": 1.4210854715202004e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.1439738045737613e-12
+  },
+  {
+    "curve": "flat",
+    "menu": "replica",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 6.77154123434707e-14,
+    "median_certificate_pvbp": 7.854827899222983e-14,
+    "duality_gap_pvbp": 1.0832866648759124e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 6.383737650617844e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "rank_limited",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 230.02417767861925,
+    "median_certificate_pvbp": 230.02417767861928,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 9.663381206337363e-13
+  },
+  {
+    "curve": "flat",
+    "menu": "rank_limited",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 488.9233123067188,
+    "median_certificate_pvbp": 488.92331230671886,
+    "duality_gap_pvbp": 5.684341886080802e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.5916157281026244e-12
+  },
+  {
+    "curve": "flat",
+    "menu": "rank_limited",
+    "strategy": "key_rates",
+    "status": "unmatched"
+  },
+  {
+    "curve": "rising",
+    "menu": "covered",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 161.3379223638961,
+    "median_certificate_pvbp": 161.3379223638961,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.242295734817162e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "covered",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 161.64053914764182,
+    "median_certificate_pvbp": 161.64053914764182,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 5.115907697472721e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "covered",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 164.80633116858525,
+    "median_certificate_pvbp": 164.80633116858525,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 3.979039320256561e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "short_tail",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 176.52805939116416,
+    "median_certificate_pvbp": 176.5280593911642,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.6768808563938364e-12
+  },
+  {
+    "curve": "rising",
+    "menu": "short_tail",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 174.885932599663,
+    "median_certificate_pvbp": 174.88593259966302,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 2.0747847884194925e-12
+  },
+  {
+    "curve": "rising",
+    "menu": "short_tail",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 221.62164845164793,
+    "median_certificate_pvbp": 221.6216484516479,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.000000000000007,
+    "reprice_discrepancy_pvbp": 9.947598300641403e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "outside_keys",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 161.3379223638961,
+    "median_certificate_pvbp": 161.3379223638961,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.526512829121202e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "outside_keys",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 162.0777017008142,
+    "median_certificate_pvbp": 162.0777017008142,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.4210854715202004e-12
+  },
+  {
+    "curve": "rising",
+    "menu": "outside_keys",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 163.22558045818937,
+    "median_certificate_pvbp": 163.22558045818934,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.2789769243681803e-12
+  },
+  {
+    "curve": "rising",
+    "menu": "replica",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 54.17006461859465,
+    "median_certificate_pvbp": 54.17006461859465,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 8.739675649849232e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "replica",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 21.646812550896907,
+    "median_certificate_pvbp": 21.64681255089691,
+    "duality_gap_pvbp": 3.552713678800501e-15,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 1.580957587066223e-12
+  },
+  {
+    "curve": "rising",
+    "menu": "replica",
+    "strategy": "key_rates",
+    "status": "matched",
+    "lp_pvbp": 5.20887459982891e-13,
+    "median_certificate_pvbp": 5.187517082561044e-13,
+    "duality_gap_pvbp": 2.135751726786582e-15,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 3.7479240328156426e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "rank_limited",
+    "strategy": "funding",
+    "status": "matched",
+    "lp_pvbp": 222.3161952885582,
+    "median_certificate_pvbp": 222.31619528855816,
+    "duality_gap_pvbp": 2.842170943040401e-14,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 6.252776074688882e-13
+  },
+  {
+    "curve": "rising",
+    "menu": "rank_limited",
+    "strategy": "duration",
+    "status": "matched",
+    "lp_pvbp": 464.5937024730937,
+    "median_certificate_pvbp": 464.5937024730937,
+    "duality_gap_pvbp": 0.0,
+    "max_abs_slope_bp_year": 25.0,
+    "reprice_discrepancy_pvbp": 2.6147972675971687e-12
+  },
+  {
+    "curve": "rising",
+    "menu": "rank_limited",
+    "strategy": "key_rates",
+    "status": "unmatched"
+  }
+]
+[P05] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+真实站年 365 日；37 转折、348 有支撑日、7 限幅日；与独立 V0 的 BFI 差 < 1e-12。
+12 个月发布总量与日值 API 总量相差 < 0.5%，月极值绝对偏差 ≤ 0.5 ft³/s。
+手算两支点夹五日，逐日 2/2.5/3/3.5/4；平手最小值取早日。
+孤立支点、已配对支点和洪峰日期可在图与表中逐项追溯。
+实站 5 种起点已逐日与各相位单跑核对；344 个共有日期，BFI 范围 0.465777–0.475763。
+手算两相位共有期 BFI 为 10/31 与 85/217，缺段重置、缺支撑留空及相位越界均通过。
+缺日独立切段、空值、无支撑、零流量、截取、重复/负流拒绝、失败不落盘均通过。
+[P06] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/check_cli.py
+PASS Unicode, extensions, slash bass, annotations and lyric anchors with original capo 2
+PASS both exported files re-import to byte-identical parts
+PASS negative semitones and independent target capo
+PASS duplicate destination, invalid inputs, line diagnostics and atomic failure
+PASS published sample reproduced byte-for-byte
+[P06] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/check_spelling.py
+key [Db/F] [F#/A#] [G7(b9)/B] ; both file round-trips agree
+sharps [C#/F] [F#/A#] [G7(b9)/B] ; both file round-trips agree
+flats [Db/F] [Gb/Bb] [G7(b9)/B] ; both file round-trips agree
+explicit sharp spelling: concert D#, guitar C#, capo 2
+check_pair: concert line 5, guitar line 5, chord 1: root differs ([Db/F] / [B/D])
+check_pair: concert line 5, guitar line 5, chord 1: bass differs ([Db/F] / [Bb/E])
+check_pair: concert line 5, guitar line 5, chord 3: quality differs ([G7(b9)/B] / [Em7(b9)/G#])
+check_pair: concert line 5, guitar line 5: different lyrics, cue text or chord anchors
+check_pair: concert line 5, guitar line 5, chord 4: annotation differs ([*breathe] / [*hold])
+check_pair: concert line 4, guitar line 4: different metadata, section or source note
+Enharmonic edit accepted: Matched 3 chord roots and 3 slash basses; lyrics, chord positions, cues and sections agree.
+[P06] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/check_print.py
+sample mobile: 4 measures at 1 row positions; chord/bar tops agree within 1 px
+sample PDF reopened; common baseline: D/F♯ | G6/9 | D/A A7 | D |
+sample A4 PDF reopened: concert 1 page, guitar 1 page, both 2 pages
+long mobile: 32 measures at 8 row positions; chord/bar tops agree within 1 px
+long A4 PDF reopened: concert 1 page, guitar 1 page, both 2 pages
+[P07] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+CLI: three station/band profiles; 7 worked, 3 with per-grid evidence; 2-site and 2-band separation checked.
+Paper re-import: first contact retained; four-grid claim reduced to two checked grids; changed input rejected.
+LoTW-format report: three supported grids, one record with missing geography; typed/lengthless end markers supported.
+Boundaries: 24 dateline corner permutations; invalid geometry, ADI damage, 11 QSO exclusions, frequency inference checked.
+[P07] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B research/station_check.py
+8 LoTW records across source precedence, case, conflict, air at either end, maritime and unconfirmed ground.
+3 own /AM and 1 remote /AM excluded; 2 contradicting station pairs quarantined; /MM retains one grid.
+[P07] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B research/crosscheck.py
+Two-file CLI: 7 worked, 6 supported (3 with checked cards alone); source-record references and both hashes verified.
+Local #3 four grids vs. report #2 two grids: EM98 and FM08 added; FN42 kept its independent paper + LoTW evidence.
+Wrong location, partial overlap, duplicated report key, report-only, unconfirmed and conflicting identity traced in audit.
+11 negative cross-file cases received zero credit; all six archived report outputs reproduced byte-for-byte.
+[P08] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+Madison: 25 annual rows, 9132 daily rows, 20/25 clear; longer window 6/25. All five exports reproduce.
+Evidence CSV round-trip preserves station, absent dates, missing values and quality-flagged observations.
+Hand seasons: all-warm leap year 366; equality freezes; irrelevant gap before last freeze; gap after it; frozen window despite missing day; absent year and flagged cold input stay unknown.
+Feb 29: 2 applicable leap years; 3 common years excluded. Empty denominator emits a blank fraction.
+Fixed width: 0.1°C value scaling, quality slot and -9999 parsed; non-calendar padding ignored.
+Duplicate station-day, non-finite threshold, invalid dates, reversed window and existing output are rejected.
+[P08] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify_compare.py
+All 3888 partial-temperature / window / threshold pairs matched complete enumeration.
+Madison: all 75 scenario-years match separate runs; 14 lost vs 3 gained / 7 lost for the two alternatives.
+Shared missing leap day: identical plans give [0,0], lower threshold gives [0,+1]. Common year N/A excluded; measured ratio blank.
+Duplicate scenario rejected without publication; existing comparison is preserved.
+[P09] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+90 seeded positions, 180 sides, 5178 legal actions and all component partitions agree with independent coordinate oracle.
+Three tactical outcomes, replay after terminal, legal/illegal pass, same-side threefold repetition: PASS.
+[P09] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B study_verify.py
+28 candidates; 855 legal second plies individually reconciled; 25 candidates allow one or more red wins.
+Defenses: d5-a2, d5-g8, e6-f5 . e1-f2 permits only a5-d5 to win immediately.
+Existing standard-game replay still ends at 32 plies, coral wins.
+Injected prior occurrences produce a draw at the correct first or second simulated ply.
+[P09] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B study_browser.py
+1280×920: preview winning reply, compare defense, inspect original frame, preserve journal, replay exact two-ply game, analyze from history, restore terminal result. PASS
+375×667: preview winning reply, compare defense, inspect original frame, preserve journal, replay exact two-ply game, analyze from history, restore terminal result. PASS
+[P10] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B optical_proof.py
+Duplicate opaque layers: ray masks agree at all five independently chosen points. [{'x': 370, 'blocked': [0, 0, 1], 'rgb': [236, 215, 110]}, {'x': 425, 'blocked': [0, 1, 0], 'rgb': [229, 112, 214]}, {'x': 450, 'blocked': [0, 1, 0], 'rgb': [229, 112, 214]}, {'x': 490, 'blocked': [1, 0, 0], 'rgb': [108, 219, 221]}, {'x': 10, 'blocked': [0, 0, 0], 'rgb': [241, 228, 227]}]
+Wide opaque double layer: clear, one, two and all three blocked match six calibrated sRGB values.
+[P10] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B album_check.py
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET /scenery.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET /optics.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET /theatre.css HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET /screen.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET /theatre.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:51:39] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 10:51:39] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 10:51:43] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [03/Dec/2026 10:51:48] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [03/Dec/2026 10:51:48] "GET / HTTP/1.1" 304 -
+PASS: V1 imported once, 2 stale tabs saved distinct scenes, live delete, 24 contending clicks preserved the 12-shot cap on reload.
+[P10] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B browser_check.py --out checked-screens
+Touch probe: 红灯 被挡 | 绿灯 可见 | 蓝灯 可见 | sRGB 108 / 219 / 221
+PASS  Three scenes; lamp limits and reset; desk and stage keyboard; mouse and touch scene dragging; pixel probe; saved album reopened after reload; identical restored pixels; downloaded 880×556 PNG; empty and unavailable storage; six additional widths; no page errors.
+[P10] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B hinge_check.py --out checked-hinge
+Legacy V1 contact sheet restored the original cut, all 378400 pixels identical.
+Three door poses 0°, 60°, 72° have distinct projected frames. Angle 60° persisted through scene changes and album reload. All 378400 restored and exported stage pixels matched. Reset 54°. Real 375×667 touch input changed opening to 18°.
+[P11] node tests/v0.cjs
+forward frames 16 max error 0
+reverse frames 16 max error 0
+half speed frames 16 max error 0
+reverse impulse frames 16 max error 0
+half speed impulse frames 16 max error 0
+stop frames 16 max error 0
+closed steps frames 16 max error 0
+fractional tempo frames 56058 invalid positions rejected
+[P11] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B tests/audio.py
+reverse against source max error 2.991e-05 reverse-only fader interior RMS 0.23055 cut 0.0
+velvet-relay frames 80000 peak 0.6965 RMS 0.1608 silent sixteenths [4, 7, 8, 11, 12, 13] sha256 ffa919d83ce6b4c84555e76a44db660bafd629ceb0a4b84213f395f8d765d19a
+open-pendulum frames 80000 peak 0.6824 RMS 0.2302 silent sixteenths [] sha256 046b870d3735de02b320a67c286e404339761a64476945928593833a1df3e386
+copper-stencil frames 80000 peak 0.6707 RMS 0.1617 silent sixteenths [3, 4, 7, 8, 11, 12, 15, 16] sha256 ff3b3d4c59408734a193cd411f0b0243ec9699aa8a6b5cb9519cdf0422e31aec
+four beats × three frequency bands × three phrases agree with NumPy FFT within 2e-5
+[P11] node tests/timing.cjs
+frame 10000 straight 0.76000 late 0.53333
+frame 15000 straight 0.42000 late 0.76000
+frame 20000 straight 0.08000 late 0.08000
+same four-beat length 80000 retimed closed/hold exact zeros, legacy WAV × 3 unchanged; retimed SVG x 182.375
+afterbeat hinge WAV sha256 6687f630c5ec6018dba5d9a034b8698b7b7d604106fea681e6164b3d94a7e60d
+[P12] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py --out checked-print
+127.0.0.1 - - [03/Dec/2026 10:52:01] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:01] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:01] "GET /geometry.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:01] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:01] "GET /proof.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:02] "GET /index.html HTTP/1.1" 304 -
+{
+  "browser": "156.0.8078.79",
+  "original": {
+    "pages": 2,
+    "side_mm": 139.999,
+    "hole_mm": 16.0,
+    "ruler_mm": 49.971,
+    "readings": [
+      "潮退时你把船寄给我",
+      "信封里还夹着一粒盐",
+      "我把盐放回蓝色海图",
+      "明早的潮会替我回信"
+    ],
+    "visited": 36
+  },
+  "edited": {
+    "pages": 2,
+    "side_mm": 139.999,
+    "hole_mm": 16.0,
+    "ruler_mm": 49.971,
+    "readings": [
+      "潮退时你把船寄给我",
+      "信封里还夹着一粒盐",
+      "海图上，盐已融化。",
+      "明早的潮会替我回信"
+    ],
+    "visited": 36
+  },
+  "bad_import": "rejected; prior text intact",
+  "flow": "edit, move, reverse, save, reopen, import, print, restore, keyboard rotation",
+  "desktop": [
+    1320,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "page_errors": []
+}
+[P12] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B character_check.py --out checked-chars
+127.0.0.1 - - [03/Dec/2026 10:52:05] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:05] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:05] "GET /proof.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:05] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:05] "GET /geometry.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:06] "GET /index.html HTTP/1.1" 304 -
+{"cases": [["zero width space", ["U+4E00", "U+200B", "U+4E8C"], "3 / 9 · 第 2 格缺少可见字符", false], ["word joiner", ["U+4E00", "U+2060", "U+4E8C"], "3 / 9 · 第 2 格缺少可见字符", false], ["invisible operator", ["U+4E00", "U+2062", "U+4E8C"], "3 / 9 · 第 2 格缺少可见字符", false], ["lone variation selector", ["U+FE0F"], "1 / 9 · 第 1 格缺少可见字符", false], ["lone combining mark", ["U+0301"], "1 / 9 · 第 1 格缺少可见字符", false], ["blank braille", ["U+2800"], "1 / 9 · 第 1 格缺少可见字符", false], ["bidi isolate", ["U+4E00", "U+2066", "U+4E8C"], "3 / 9 · 含不可排印的控制符", false], ["nonbreaking space", ["U+4E00", "U+00A0", "U+4E8C"], "3 / 9 · 含空白或控制符", false], ["emoji connector", ["U+1F469", "U+200D", "U+1F680"], "1 / 9", true], ["accented letter", ["U+0065", "U+0301"], "1 / 9", true], ["CJK variation sequence", ["U+845B", "U+E0100"], "1 / 9", true], ["punctuation", ["U+3002"], "1 / 9", true]], "repaired_first_direction": "一艺二", "actual_dark_pixels_by_window": [24, 104, 25, 0, 0, 0, 0, 0, 0], "draft_round_trip": "raw U+200B retained", "blocked_print": "one explanation page, zero cut vectors"}
+[P12] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B proof_check.py --out checked-proof
+127.0.0.1 - - [03/Dec/2026 10:52:08] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:08] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:08] "GET /geometry.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:08] "GET /proof.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 10:52:08] "GET /style.css HTTP/1.1" 200 -
+{"pages": 1, "distinct_positions": 36, "readings": ["潮退。", "信封里还夹着一粒盐", "我把盐放回蓝色海图", "明早的潮会替我回信"], "printed_coordinate_rows": ["A1 A3 B1 B2 C3 D5 E1 E4 F3", "B4 C5 D1 D3 D6 E2 F1 F2 F5", "A4 B3 B6 C2 D4 E5 E6 F4 F6", "A2 A5 A6 B5 C1 C4 C6 D2 E3"], "matching_production": {"pages": 2, "side_mm": 139.999, "hole_mm": 16.0, "ruler_mm": 49.971, "readings": ["潮退。", "信封里还夹着一粒盐", "我把盐放回蓝色海图", "明早的潮会替我回信"], "visited": 36}, "v2_vs_v3": {"simultaneous_orientations": [1, 4], "individually_numbered_openings": [0, 36], "printed_row_column_addresses": [0, 36], "matching_draft": true}}
+[P13] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+Three distinct equation deficiencies and one unknown deficiency, reorder invariance, and unambiguous names passed.
+all 689 incidence patterns of dimensions 0..3 × 0..3; 1344 maximum matchings
+cooling loop: one feedback incidence merges 2 scalar blocks; both input reorderings identical
+7 invalid inputs rejected by the public CLI without partial reports
+both machine-readable CLI reports passed
+[P13] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check_market.py
+assembly, nonzero: 8 records → 4 incidences, structural rank 2
+assembly, stored: 8 records → 6 incidences, structural rank 4
+8 exact-support fixtures: four fields, four symmetry modes, empty dimensions and exact cancellation
+13 invalid Matrix Market streams and truncated/corrupt gzip rejected; gzip round trip passed
+[P14] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B check_all.py
+capture      manual=19 hygienic=19 naive= 14
+definition   manual=15 hygienic=15 naive= 52
+invoice      manual=22 hygienic=22 naive= 54
+nested       manual=23 hygienic=23 naive=230
+dropped      manual= 6 hygienic= 6 naive=  6
+64 caller/private alpha renamings: invariant=64 naive captures=8
+PASS: two fresh identities, definition-site macro lookup, nested parameter trail,
+      independent control error, parallel let, 15 diagnostics, expansion budget.
+PASS 3:50 -> e1/e3 and two identities at 3:27; 6:19 -> 5:16 / 3:27
+PASS interior columns; binder query; no-match exit 1; unbound vs read exit 2
+PASS common final binding reached through distinct shadowed macro definitions
+PASS duty stamp 6:19: formal declaration / substitution use / actual expression for both hops
+PASS macro call 3:43: definition site 2:11 or 4:15; macro declaration reverse usages 2 vs 0
+PASS formal declaration and placeholder: both applications, resulting binding and compound actual positions
+PASS interior unbound source column; evaluation overflow retains report > amplify stack
+hand evaluation: hygienic (7+2+3)+(8+2+3)=25; naive (3*10+3)+(4*10+3)=76
+bindings ['v2', 'v1', 'v3', 'v2', 'v1', 'v4'] source at ['6:19', '2:25', '3:50', '6:34', '2:25', '3:50']
+arity 1:26
+unbound 1:12
+unbound 1:16
+integer-limit 1:1
+caller rename: 25/156; split namespaces: 7/7; discarded unresolved call: 9/9; 128/129 digits checked
+PASS: V1, V2, V3 and independent review controls
+[P15] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+test_cli (__main__.Checks.test_cli) ... ok
+test_entire_dictionary_and_all_training_vectors (__main__.Checks.test_entire_dictionary_and_all_training_vectors) ... ok
+test_first_zero_and_inclusive_order (__main__.Checks.test_first_zero_and_inclusive_order) ... ok
+test_held_data_separation (__main__.Checks.test_held_data_separation) ... ok
+test_sage_reference_and_smallest_field (__main__.Checks.test_sage_reference_and_smallest_field) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.364s
+
+OK
+  GF(5): 113 distinct model signatures recovered; 512 impossible signatures rejected.
+[P15] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B evidence/v2/check.py
+GF(2) repeated geometric input; one fresh coordinate [[0, None]]
+exhausted, exit 1, empty stdout; plan unavailable: requested 2 fresh holdout points, only 1 available in GF(2)
+conflict inconsistent_training different input coordinates 1 remaining field points 1 conflicting rows [0, 1]
+trained training_only different input coordinates 1 remaining field points 1 conflicting rows None
+held_failure holdout_mismatch different input coordinates 1 remaining field points 0 conflicting rows None
+all_checked checked different input coordinates 1 remaining field points 0 conflicting rows None
+[P15] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B evidence/v3/check.py
+legacy V1 certificate {'status': 'valid_certificate', 'candidate_status': 'checked', 'verified_terms': 3, 'verified_training': 6, 'verified_holdout': 3, 'failed_holdout_rows': []}
+tampered ('terms', 0, 'coefficient') => train[0] at x=1: candidate predicts 25, observed 26
+tampered ('terms', 2, 'root') => terms[2].root: expected 13, got 5
+tampered ('holdout_check', 1, 'residual') => holdout_check[1].residual: expected 0, got 1
+tampered ('characteristic_desc', 2) => characteristic_desc[2]: expected 7, got 0
+tampered ('train_check', 1, 'predicted') => train_check[1].predicted: expected 16, got 0
+tampered ('terms', 0, 'coefficient') => terms[0].coefficient: expected a nonzero field element
+tampered ('status',) => status: expected 'checked', got 'training_only'
+independently built 127 GF(7) candidates, valid with held data and training only: 254
+honest failing holdout {'status': 'valid_certificate', 'candidate_status': 'holdout_mismatch', 'verified_terms': 3, 'verified_training': 6, 'verified_holdout': 3, 'failed_holdout_rows': [2]}
+CLI checks: valid=0, wrong original observations=1, both stdin=2; diagnostic receipt unsupported
+[P16] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify.py
+{
+  "bounded": {
+    "depth": 2,
+    "requested_horizon": 8,
+    "actions": 11,
+    "newly_reached_by_distance": [
+      1,
+      2,
+      10,
+      14,
+      18,
+      18,
+      26,
+      30,
+      32
+    ],
+    "states": 151,
+    "expanded_transitions": 1309,
+    "reached_fixed_point": false
+  },
+  "schedules": {
+    "harbor": {
+      "depth": 2,
+      "events": 16,
+      "writes": 3,
+      "reads": 3,
+      "collisions": 5,
+      "simultaneous_transfers": 0,
+      "write_wraps": 0,
+      "read_wraps": 0,
+      "blocked_full": 6,
+      "blocked_empty": 8,
+      "conservative_writes": 4,
+      "conservative_reads": 6,
+      "peak_occupancy": 2
+    },
+    "fast_writer": {
+      "depth": 4,
+      "events": 2400,
+      "writes": 185,
+      "reads": 181,
+      "collisions": 185,
+      "simultaneous_transfers": 0,
+      "write_wraps": 23,
+      "read_wraps": 22,
+      "blocked_full": 2215,
+      "blocked_empty": 4,
+      "conservative_writes": 543,
+      "conservative_reads": 3,
+      "peak_occupancy": 4
+    },
+    "fast_reader": {
+      "depth": 4,
+      "events": 2400,
+      "writes": 185,
+      "reads": 185,
+      "collisions": 185,
+      "simultaneous_transfers": 0,
+      "write_wraps": 23,
+      "read_wraps": 23,
+      "blocked_full": 0,
+      "blocked_empty": 2215,
+      "conservative_writes": 0,
+      "conservative_reads": 555,
+      "peak_occupancy": 1
+    },
+    "same_edges": {
+      "depth": 8,
+      "events": 800,
+      "writes": 800,
+      "reads": 796,
+      "collisions": 800,
+      "simultaneous_transfers": 796,
+      "write_wraps": 50,
+      "read_wraps": 49,
+      "blocked_full": 0,
+      "blocked_empty": 4,
+      "conservative_writes": 0,
+      "conservative_reads": 3,
+      "peak_occupancy": 4
+    },
+    "offset": {
+      "depth": 8,
+      "events": 1000,
+      "writes": 403,
+      "reads": 397,
+      "collisions": 0,
+      "simultaneous_transfers": 0,
+      "write_wraps": 25,
+      "read_wraps": 24,
+      "blocked_full": 197,
+      "blocked_empty": 3,
+      "conservative_writes": 197,
+      "conservative_reads": 3,
+      "peak_occupancy": 6
+    },
+    "coprime": {
+      "depth": 16,
+      "events": 755,
+      "writes": 353,
+      "reads": 340,
+      "collisions": 68,
+      "simultaneous_transfers": 5,
+      "write_wraps": 11,
+      "read_wraps": 10,
+      "blocked_full": 127,
+      "blocked_empty": 3,
+      "conservative_writes": 127,
+      "conservative_reads": 3,
+      "peak_occupancy": 14
+    },
+    "jitter": {
+      "depth": 4,
+      "events": 4000,
+      "writes": 1082,
+      "reads": 1078,
+      "collisions": 1349,
+      "simultaneous_transfers": 164,
+      "write_wraps": 135,
+      "read_wraps": 134,
+      "blocked_full": 908,
+      "blocked_empty": 980,
+      "conservative_writes": 700,
+      "conservative_reads": 752,
+      "peak_occupancy": 4
+    }
+  },
+  "mutants": [
+    {
+      "mutation": "one_top_bit",
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "W",
+          "put": 0
+        },
+        {
+          "t": 1,
+          "edges": "W",
+          "put": 1
+        },
+        {
+          "t": 2,
+          "edges": "W",
+          "put": 2
+        }
+      ],
+      "first_difference": {
+        "t": 1,
+        "register": "full",
+        "correct": true,
+        "mutant": false
+      },
+      "queue_violation": "t=2: accepted write on full queue",
+      "correct_read_times": [],
+      "mutant_read_times": []
+    },
+    {
+      "mutation": "coincident_new_pointer",
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "WR",
+          "put": 19,
+          "take": true
+        },
+        {
+          "t": 1,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 2,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 3,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 4,
+          "edges": "R",
+          "take": true
+        }
+      ],
+      "first_difference": {
+        "t": 0,
+        "register": "w_to_r1",
+        "correct": 0,
+        "mutant": 1
+      },
+      "queue_violation": null,
+      "correct_read_times": [
+        4
+      ],
+      "mutant_read_times": [
+        3
+      ]
+    },
+    {
+      "mutation": "bypass_stage",
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "W",
+          "put": 23
+        },
+        {
+          "t": 1,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 2,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 3,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 4,
+          "edges": "R",
+          "take": true
+        }
+      ],
+      "first_difference": {
+        "t": 1,
+        "register": "w_to_r2",
+        "correct": 0,
+        "mutant": 1
+      },
+      "queue_violation": null,
+      "correct_read_times": [
+        4
+      ],
+      "mutant_read_times": [
+        3
+      ]
+    }
+  ]
+}
+[P16] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B verify_waves.py
+{
+  "collision": {
+    "events": 8,
+    "snapshots": 25,
+    "simultaneous": 1,
+    "conservative_reads": 3,
+    "conservative_writes": 1
+  },
+  "harbor": {
+    "events": 16,
+    "snapshots": 49,
+    "simultaneous": 0,
+    "conservative_reads": 6,
+    "conservative_writes": 4
+  },
+  "fast_writer": {
+    "events": 2400,
+    "snapshots": 7201,
+    "simultaneous": 0,
+    "conservative_reads": 3,
+    "conservative_writes": 543
+  },
+  "fast_reader": {
+    "events": 2400,
+    "snapshots": 7201,
+    "simultaneous": 0,
+    "conservative_reads": 555,
+    "conservative_writes": 0
+  },
+  "same_edges": {
+    "events": 800,
+    "snapshots": 2401,
+    "simultaneous": 796,
+    "conservative_reads": 3,
+    "conservative_writes": 0
+  },
+  "offset": {
+    "events": 1000,
+    "snapshots": 3001,
+    "simultaneous": 0,
+    "conservative_reads": 3,
+    "conservative_writes": 197
+  },
+  "coprime": {
+    "events": 755,
+    "snapshots": 2266,
+    "simultaneous": 5,
+    "conservative_reads": 3,
+    "conservative_writes": 127
+  },
+  "jitter": {
+    "events": 4000,
+    "snapshots": 12001,
+    "simultaneous": 164,
+    "conservative_reads": 752,
+    "conservative_writes": 700
+  }
+}
+[P16] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B marker_proof.py
+{
+  "certificate": [
+    {
+      "depth": 2,
+      "states": 559,
+      "transitions": 4580,
+      "marked_write_transitions": 108,
+      "marked_read_transitions": 87
+    },
+    {
+      "depth": 4,
+      "states": 11868,
+      "transitions": 97074,
+      "marked_write_transitions": 2130,
+      "marked_read_transitions": 1884
+    }
+  ],
+  "wrong_read_address_after_wrap": {
+    "failing_step": 12,
+    "reason": "expected 1, read 0",
+    "witness": {
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "W",
+          "put": 0
+        },
+        {
+          "t": 1,
+          "edges": "R"
+        },
+        {
+          "t": 2,
+          "edges": "R"
+        },
+        {
+          "t": 3,
+          "edges": "R"
+        },
+        {
+          "t": 4,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 5,
+          "edges": "W"
+        },
+        {
+          "t": 6,
+          "edges": "W"
+        },
+        {
+          "t": 7,
+          "edges": "W",
+          "put": 0
+        },
+        {
+          "t": 8,
+          "edges": "WR",
+          "put": 1
+        },
+        {
+          "t": 9,
+          "edges": "R"
+        },
+        {
+          "t": 10,
+          "edges": "R"
+        },
+        {
+          "t": 11,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 12,
+          "edges": "R",
+          "take": true
+        }
+      ]
+    }
+  }
+}
+[P16] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B rtl_check.py
+{
+  "simulator": "Icarus Verilog",
+  "compared_columns": [
+    "index",
+    "wrote",
+    "read",
+    "data_out",
+    "wb",
+    "rb",
+    "wg",
+    "rg",
+    "r_to_w1",
+    "r_to_w2",
+    "w_to_r1",
+    "w_to_r2",
+    "full",
+    "empty",
+    "reset_n"
+  ],
+  "cases": {
+    "harbor": {
+      "depth": 2,
+      "events": 16,
+      "reads": 3,
+      "writes": 3
+    },
+    "fast_writer": {
+      "depth": 4,
+      "events": 2400,
+      "reads": 181,
+      "writes": 185
+    },
+    "fast_reader": {
+      "depth": 4,
+      "events": 2400,
+      "reads": 185,
+      "writes": 185
+    },
+    "same_edges": {
+      "depth": 8,
+      "events": 800,
+      "reads": 796,
+      "writes": 800
+    },
+    "offset": {
+      "depth": 8,
+      "events": 1000,
+      "reads": 397,
+      "writes": 403
+    },
+    "coprime": {
+      "depth": 16,
+      "events": 755,
+      "reads": 340,
+      "writes": 353
+    },
+    "jitter": {
+      "depth": 4,
+      "events": 4000,
+      "reads": 1078,
+      "writes": 1082
+    }
+  },
+  "total_events": 11371
+}
+[P16] /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B rtl_check.py examples/marker-order.json
+{
+  "simulator": "Icarus Verilog",
+  "compared_columns": [
+    "index",
+    "wrote",
+    "read",
+    "data_out",
+    "wb",
+    "rb",
+    "wg",
+    "rg",
+    "r_to_w1",
+    "r_to_w2",
+    "w_to_r1",
+    "w_to_r2",
+    "full",
+    "empty",
+    "reset_n"
+  ],
+  "cases": {
+    "marker-order": {
+      "depth": 2,
+      "events": 13,
+      "reads": 3,
+      "writes": 3
+    }
+  },
+  "total_events": 13
+}
+Passed 16 project replay(s).

@@ -1,0 +1,7 @@
+# Synthetic demonstration. Local clocks repeat across a DST transition.
+agency_cd	site_no	datetime	tz_cd	01_00060	01_00060_cd	04_00060	04_00060_cd
+5s	15s	20d	6s	14n	10s	14n	10s
+EX	00010001	2020-11-01 01:30	EDT	1.00	P	9	A
+EX	00010001	2020-11-01 01:30	EST	1.40	P	11	A
+EX	00010002	2020-11-01 01:30	EST	2.00	A		
+EX	00010001	2020-11-01 02:00	EST	1.50	P	12	A

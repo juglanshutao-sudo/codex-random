@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {example, compile, surfaceLength} from '../model.mjs';
+const d = example();
+const rows = compile(d);
+const length = surfaceLength(rows, d.circumference);
+const q = surfaceLength([{a:{p:[1,0,0]},b:{p:[0,1,0]}}], 240);
+assert.equal(q,60);
+assert.ok(Math.abs(surfaceLength(rows,480)/length-2)<1e-12);
+let sum=0;
+for(let i=0;i<rows.length;i+=8) sum+=surfaceLength(rows.slice(i,i+8),240);
+assert.ok(Math.abs(length-sum)<1e-9);
+console.log(JSON.stringify({quarterArcMM:q,totalSurfaceMM:length,sumOfRoundMM:sum}));

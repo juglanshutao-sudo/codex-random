@@ -1,0 +1,22 @@
+{
+  "project_id": "20261202-4870ed28-P10",
+  "batch_id": "20261202-4870ed28",
+  "slot": "P10",
+  "owner": "/root/p10",
+  "category": "A",
+  "title": "逗音潮 · Comma Tide",
+  "name": "逗音潮",
+  "summary": "43.96 秒原创纯律室内乐。两支簧管在同一和声闭环中分别漂移与归位，三个落点以拍动接管节奏。",
+  "run": "python -B verify.py",
+  "demo": "audio/comma-tide.flac",
+  "recording": "audio/comma-tide.flac",
+  "score": "score.json",
+  "version": "V3",
+  "status": "V3 完成，独立终验通过",
+  "browser_check": "python -B evidence/check_player.py",
+  "serve": "python -m http.server 8000 --bind 127.0.0.1",
+  "project_path": "comma-tide--4870ed28--p10",
+  "review": "../_lab/batches/20261202-4870ed28/reviews/P10.md",
+  "reviewed_commit": "1ebadce16c30a42eeca2342f8bbb02a706778b1b",
+  "core_mechanism": "原创循环在五限纯律音程格闭合音名但累计 syntonic comma，用参考声部和分段回归编排对听"
+}

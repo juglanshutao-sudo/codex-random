@@ -1,0 +1,37 @@
++ python3 -V
+Python 3.12.14
++ uname -srm
+Linux 6.18.64 x86_64
++ python3 -B -m unittest -v
+test_common_mode_invisible (test_bench.BenchTests.test_common_mode_invisible) ... ok
+test_covariance_oracle (test_bench.BenchTests.test_covariance_oracle) ... ok
+test_null_and_invalid (test_bench.BenchTests.test_null_and_invalid) ... ok
+test_signed_measurement (test_bench.BenchTests.test_signed_measurement) ... ok
+test_small_signal_with_large_common_loading (test_bench.BenchTests.test_small_signal_with_large_common_loading) ... ok
+test_tiny_pivot_theory_and_exact_sample (test_bench.BenchTests.test_tiny_pivot_theory_and_exact_sample) ... ok
+test_witness (test_bench.BenchTests.test_witness) ... ok
+test_both_references_against_published_review (test_sensitivity.ReferenceSensitivityTests.test_both_references_against_published_review) ... ok
+test_crossings_switch_sign (test_sensitivity.ReferenceSensitivityTests.test_crossings_switch_sign) ... ok
+test_invalid_grid (test_sensitivity.ReferenceSensitivityTests.test_invalid_grid) ... ok
+test_same_records_and_period (test_sensitivity.ReferenceSensitivityTests.test_same_records_and_period) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK
++ python3 -B run.py examples/bench.json --json --raw replay.csv
++ cmp evidence/report.json replay.json
++ cmp evidence/trials.csv replay.csv
++ python3 -B sensitivity.py examples/reference.json --json --raw replayref.csv
++ cmp evidence/reference.json replayref.json
++ cmp evidence/reference-trials.csv replayref.csv
++ python3 -B /workspace/1369b9aa2b-work/_lab/batches/20261202-1369b9aa2b/reviews/P01/replicate-oracle.py
+independent empirical -8.795010959723873 analytic -8.592990526315788 alternate 20000 trials mean/se -8.576940026853196 0.023797365177551696
+shared_AC empirical 67.05050544558381 analytic 69.3830094736842 alternate 20000 trials mean/se 69.40359033062671 0.121808908598811
+negative_A empirical 11.570562631974402 analytic 11.372088421052627 alternate 20000 trials mean/se 11.345016905386363 0.041550657645946766
+common_all empirical 14.666018450457603 analytic 14.52700947368421 alternate 20000 trials mean/se 14.546067386014068 0.013685871181882366
+All 24 pair readings identical; exact variances 8/7 and 40/7.
+Scale stress: {'truth': 1e-06, 'hat_expectation': 1e-06, 'base_expectation': 1000000000000.0, 'hat_mse': 10526.315789473685, 'base_mse': 1.0210526315789473e+24} independent expected covariance 1e-06
+independent 16 cells; crossings {'B': [0.2645158338957959], 'C': [5.039550889784895]}
+shared_AC 16 cells; crossings {'B': [2.9334128350353934], 'C': []}
+Every comparison matched exact rational matrix theory and a fresh paired-loss aggregate.

@@ -1,0 +1,33 @@
+{
+  "fullBinaryColourings": 32768,
+  "triples": 20,
+  "monoCountRange": [
+    2,
+    20
+  ],
+  "incrementChecks": 245760,
+  "doubleClosure": {
+    "masks": [
+      103,
+      25608
+    ],
+    "moves": [
+      "AC",
+      "EF",
+      "BC",
+      "CE",
+      "AD",
+      "DF",
+      "BD",
+      "AE",
+      "AB"
+    ],
+    "lost": 0,
+    "triangles": [
+      "ABC",
+      "ABD"
+    ]
+  },
+  "postTerminalRejected": true,
+  "codeRoundtrip": true
+}

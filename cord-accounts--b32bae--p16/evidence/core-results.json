@@ -1,0 +1,147 @@
+{
+  "partial": {
+    "status": "multiple",
+    "count": 9,
+    "witnesses": [
+      {
+        "P1": 101,
+        "P2": 29,
+        "P1s1": 12,
+        "T1": 130
+      },
+      {
+        "P1": 102,
+        "P2": 28,
+        "P1s1": 12,
+        "T1": 130
+      }
+    ],
+    "conflict": [],
+    "unresolved": []
+  },
+  "whole": {
+    "status": "unique",
+    "count": 1,
+    "witnesses": [
+      {
+        "P1": 101,
+        "P2": 29,
+        "P1s1": 12,
+        "T1": 130
+      }
+    ],
+    "conflict": [],
+    "unresolved": []
+  },
+  "layered": {
+    "status": "unique",
+    "count": 1,
+    "witnesses": [
+      {
+        "P1": 17,
+        "P2": 29,
+        "P1s1": 12,
+        "T1": 58
+      }
+    ],
+    "conflict": [],
+    "unresolved": []
+  },
+  "conflict": {
+    "status": "conflict",
+    "count": 0,
+    "witnesses": [],
+    "conflict": [
+      {
+        "total": "T1",
+        "parts": [
+          "P1",
+          "P2"
+        ]
+      }
+    ],
+    "unresolved": []
+  },
+  "raw": {
+    "status": "uninterpreted",
+    "count": null,
+    "witnesses": [],
+    "conflict": [],
+    "unresolved": [
+      {
+        "id": "P1",
+        "i": 2
+      }
+    ]
+  },
+  "allUnknown": {
+    "unconstrained": 1000000000000,
+    "threeSummands": 167167000,
+    "witnesses": [
+      {
+        "P1": 0,
+        "P2": 0,
+        "P1s1": 0,
+        "T1": 0
+      },
+      {
+        "P1": 0,
+        "P2": 0,
+        "P1s1": 100,
+        "T1": 100
+      }
+    ]
+  },
+  "jointConflict": {
+    "status": "conflict",
+    "count": 0,
+    "witnesses": [],
+    "domains": {
+      "P1": [
+        101
+      ],
+      "P2": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "P1s1": [
+        102
+      ],
+      "T1": [
+        130
+      ]
+    },
+    "conflict": [
+      {
+        "total": "P2",
+        "parts": [
+          "P1"
+        ]
+      },
+      {
+        "total": "P2",
+        "parts": [
+          "P1s1"
+        ]
+      }
+    ]
+  },
+  "differential": {
+    "cases": 85,
+    "outcomes": {
+      "unique": 3,
+      "multiple": 61,
+      "conflict": 21
+    },
+    "seed": 2403
+  },
+  "rejectedRecords": 5
+}

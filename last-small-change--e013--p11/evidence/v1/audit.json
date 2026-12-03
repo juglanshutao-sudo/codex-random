@@ -1,0 +1,61 @@
+{
+  "rate": 44100,
+  "duration_s": 47.8,
+  "frames": 2107980,
+  "channels": 2,
+  "mix_peak_dbfs": -1.366,
+  "active_p95_minus_p05_rms_db": 30.39,
+  "active_window_ms": 50,
+  "window_threshold_dbfs": -60,
+  "observed_attack_count": 124,
+  "max_detection_error_frames": 2,
+  "stem_sum_error_lsb": 0,
+  "verified_silent_windows": [
+    [
+      11.7,
+      13.8
+    ],
+    [
+      26.4,
+      28.8
+    ],
+    [
+      42.8,
+      45.15
+    ],
+    [
+      47.0,
+      47.8
+    ]
+  ],
+  "pcm_sha256": "7c205ad656113747d744c3a02ef345fdc3f150c0fd5e1799c3b8d2ab5784ba58",
+  "scenes": [
+    {
+      "scene": 1,
+      "rim_count": 32,
+      "observed_seat_s": 10.850023,
+      "first_gap_ms": 567.438,
+      "last_gap_ms": 4.989,
+      "left_minus_right_rms_db": 6.244,
+      "first_ring_dominant_hz": 183.0
+    },
+    {
+      "scene": 2,
+      "rim_count": 37,
+      "observed_seat_s": 25.600023,
+      "first_gap_ms": 666.485,
+      "last_gap_ms": 3.175,
+      "left_minus_right_rms_db": -7.2,
+      "first_ring_dominant_hz": 1884.2
+    },
+    {
+      "scene": 3,
+      "rim_count": 44,
+      "observed_seat_s": 41.950023,
+      "first_gap_ms": 602.132,
+      "last_gap_ms": 3.968,
+      "left_minus_right_rms_db": 1.746,
+      "first_ring_dominant_hz": 107.7
+    }
+  ]
+}

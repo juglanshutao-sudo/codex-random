@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#192f29"><title>投袋赛回合判分簿</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="bar"><div class="brand"><i class="logo" aria-hidden="true"></i><b>投袋判分簿</b></div><nav><button data-action="rules">计分规则</button><button data-action="manage">比赛管理</button></nav></div></header>
+<main><div class="title"><h1>赛场计分台</h1><span id="save-state" role="status">本机记录</span></div>
+<section class="scoreboard" aria-label="场上比分">
+<div class="score-side"><span class="score-label"><i class="flag a"></i><b id="name-a"></b></span><strong id="total-a">0</strong></div>
+<div class="court-art" aria-hidden="true"><div class="board"><i></i><b></b><b></b></div></div>
+<div class="score-side right"><span class="score-label"><b id="name-b"></b><i class="flag b"></i></span><strong id="total-b">0</strong></div>
+<div class="strip"><span id="match-status"></span><span>胜分 <b>21</b></span></div>
+</section>
+<div class="desk">
+<section class="panel editor" aria-labelledby="editor-heading"><div class="section-head"><div><p class="eyebrow" id="phase"></p><h2 id="editor-heading" tabindex="-1"></h2></div><span class="pill" id="opening"></span></div>
+<div id="entry"></div></section>
+<section class="panel records" aria-labelledby="history-heading"><div class="section-head"><div><p class="eyebrow">SCORESHEET</p><h2 id="history-heading">封存记录</h2></div><span class="count" id="round-count">0</span></div><div id="history"></div></section>
+</div></main>
+<dialog aria-labelledby="modal-title" id="modal"><div class="dialog-head"><h2 id="modal-title"></h2><button class="close" data-action="close" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<div id="feedback" role="status" aria-live="polite"></div>
+<script src="scoring.js"></script><script src="audit.js"></script><script src="app.js"></script></body></html>

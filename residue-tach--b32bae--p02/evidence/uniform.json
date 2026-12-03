@@ -1,0 +1,37 @@
+{
+  "window": [
+    -0.5,
+    0.5
+  ],
+  "alias_period": 1.0,
+  "units": "turns, ticks, turns/tick",
+  "inference_model": "constant angular velocity",
+  "dynamics_identified_by_three_readings": false,
+  "status": "uniform_likelihood",
+  "best_speeds": [],
+  "peaks": [],
+  "continuum": [
+    -0.5,
+    0.5
+  ],
+  "gap_log_likelihood": 0.0,
+  "upper_limit": null,
+  "input": {
+    "times": [
+      0,
+      3,
+      8
+    ],
+    "angles": [
+      0.332,
+      0.056,
+      0.587
+    ],
+    "window": [
+      -0.5,
+      0.5
+    ],
+    "kappa": 0
+  },
+  "nearest_arc_speed": -0.0931938775510204
+}

@@ -1,0 +1,197 @@
+{
+  "accepted": false,
+  "diagnostic": {
+    "code": "join",
+    "detail": "incompatible frames at pc 6",
+    "pc": 5,
+    "line": 7,
+    "instruction": [
+      "close",
+      "track"
+    ],
+    "incoming": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "path": [
+      {
+        "pc": 0,
+        "line": 2,
+        "via": "entry"
+      },
+      {
+        "pc": 1,
+        "line": 3,
+        "via": "next"
+      },
+      {
+        "pc": 2,
+        "line": 4,
+        "via": "next"
+      },
+      {
+        "pc": 3,
+        "line": 5,
+        "via": "next"
+      },
+      {
+        "pc": 4,
+        "line": 6,
+        "via": "next"
+      },
+      {
+        "pc": 5,
+        "line": 7,
+        "via": "next"
+      }
+    ],
+    "target": 6,
+    "first": {
+      "stack": [],
+      "owned": [
+        "track"
+      ]
+    },
+    "first_path": [
+      {
+        "pc": 0,
+        "line": 2,
+        "via": "entry"
+      },
+      {
+        "pc": 1,
+        "line": 3,
+        "via": "next"
+      },
+      {
+        "pc": 2,
+        "line": 4,
+        "via": "next"
+      },
+      {
+        "pc": 3,
+        "line": 5,
+        "via": "next"
+      },
+      {
+        "pc": 4,
+        "line": 6,
+        "via": "next"
+      },
+      {
+        "pc": 6,
+        "line": 9,
+        "via": "taken"
+      }
+    ],
+    "second": {
+      "stack": [],
+      "owned": []
+    },
+    "second_path": [
+      {
+        "pc": 0,
+        "line": 2,
+        "via": "entry"
+      },
+      {
+        "pc": 1,
+        "line": 3,
+        "via": "next"
+      },
+      {
+        "pc": 2,
+        "line": 4,
+        "via": "next"
+      },
+      {
+        "pc": 3,
+        "line": 5,
+        "via": "next"
+      },
+      {
+        "pc": 4,
+        "line": 6,
+        "via": "next"
+      },
+      {
+        "pc": 5,
+        "line": 7,
+        "via": "next"
+      },
+      {
+        "pc": 6,
+        "line": 9,
+        "via": "next"
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "role": "first-incoming-frame",
+      "endpoint": 6,
+      "path_length": 6,
+      "outcome": "replayed",
+      "replay": [
+        "python3",
+        "ledger.py",
+        "run",
+        "examples/conservative.asm",
+        "--steps",
+        "1000"
+      ],
+      "observed_prefix": [
+        [
+          0,
+          "entry"
+        ],
+        [
+          1,
+          "next"
+        ],
+        [
+          2,
+          "next"
+        ],
+        [
+          3,
+          "next"
+        ],
+        [
+          4,
+          "next"
+        ],
+        [
+          6,
+          "taken"
+        ]
+      ],
+      "observed_frame": {
+        "stack": [],
+        "owned": [
+          "track"
+        ]
+      },
+      "run_status": "returned",
+      "run_reason": null,
+      "releases": {
+        "1": 1
+      },
+      "selectors": []
+    },
+    {
+      "role": "second-incoming-frame",
+      "endpoint": 6,
+      "path_length": 7,
+      "outcome": "infeasible-path",
+      "branch_conflict": {
+        "pc": 4,
+        "line": 6,
+        "required": false,
+        "computed": true
+      }
+    }
+  ]
+}

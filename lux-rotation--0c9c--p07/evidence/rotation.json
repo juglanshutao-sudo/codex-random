@@ -1,0 +1,262 @@
+{
+  "format_version": 1,
+  "timezone": "Europe/Paris",
+  "as_of": "2026-12-01T12:00:00+01:00",
+  "forecast_until": "2026-12-01T16:00:00+01:00",
+  "objects": [
+    {
+      "id": "Print 041",
+      "budget_lxh": 190.0,
+      "prior_lxh": 40.0,
+      "status_at_cutoff": "below",
+      "historical_lxh": [
+        110.0,
+        180.0
+      ],
+      "historical_closed_lxh": [
+        10.0,
+        10.0
+      ],
+      "interpolated_hours": 3.0,
+      "missing_hours": 1.0,
+      "end_of_plan_lxh": [
+        190.0,
+        320.0
+      ],
+      "earliest_crossing": {
+        "time": "2026-12-01T13:00:00+01:00",
+        "method": "forecast"
+      },
+      "latest_crossing": {
+        "time": "2026-12-01T16:00:00+01:00",
+        "method": "forecast"
+      },
+      "ledger": [
+        {
+          "case": "north",
+          "start": "2026-12-01T08:00:00+01:00",
+          "end": "2026-12-01T09:00:00+01:00",
+          "gallery": "closed",
+          "method": "interpolated",
+          "source_start": "2026-12-01T08:00:00+01:00",
+          "source_end": "2026-12-01T09:00:00+01:00",
+          "lux_lower_endpoints": [
+            10.0,
+            10.0
+          ],
+          "lux_upper_endpoints": [
+            10.0,
+            10.0
+          ],
+          "dose_lxh": [
+            10.0,
+            10.0
+          ],
+          "cumulative_lxh": [
+            50.0,
+            50.0
+          ]
+        },
+        {
+          "case": "north",
+          "start": "2026-12-01T09:00:00+01:00",
+          "end": "2026-12-01T10:00:00+01:00",
+          "gallery": "open",
+          "method": "interpolated",
+          "source_start": "2026-12-01T09:00:00+01:00",
+          "source_end": "2026-12-01T10:00:00+01:00",
+          "lux_lower_endpoints": [
+            10.0,
+            50.0
+          ],
+          "lux_upper_endpoints": [
+            10.0,
+            50.0
+          ],
+          "dose_lxh": [
+            30.0,
+            30.0
+          ],
+          "cumulative_lxh": [
+            80.0,
+            80.0
+          ]
+        },
+        {
+          "case": "north",
+          "start": "2026-12-01T10:00:00+01:00",
+          "end": "2026-12-01T11:00:00+01:00",
+          "gallery": "open",
+          "method": "long_gap",
+          "source_start": "2026-12-01T10:00:00+01:00",
+          "source_end": "2026-12-01T12:00:00+01:00",
+          "lux_lower_endpoints": [
+            10.0,
+            10.0
+          ],
+          "lux_upper_endpoints": [
+            80.0,
+            80.0
+          ],
+          "dose_lxh": [
+            10.0,
+            80.0
+          ],
+          "cumulative_lxh": [
+            90.0,
+            160.0
+          ]
+        },
+        {
+          "case": "east",
+          "start": "2026-12-01T11:00:00+01:00",
+          "end": "2026-12-01T12:00:00+01:00",
+          "gallery": "open",
+          "method": "interpolated",
+          "source_start": "2026-12-01T11:00:00+01:00",
+          "source_end": "2026-12-01T12:00:00+01:00",
+          "lux_lower_endpoints": [
+            20.0,
+            20.0
+          ],
+          "lux_upper_endpoints": [
+            20.0,
+            20.0
+          ],
+          "dose_lxh": [
+            20.0,
+            20.0
+          ],
+          "cumulative_lxh": [
+            110.0,
+            180.0
+          ]
+        },
+        {
+          "case": "east",
+          "start": "2026-12-01T12:00:00+01:00",
+          "end": "2026-12-01T14:00:00+01:00",
+          "gallery": "closed",
+          "method": "forecast",
+          "source_start": null,
+          "source_end": null,
+          "lux_lower_endpoints": [
+            0.0,
+            0.0
+          ],
+          "lux_upper_endpoints": [
+            10.0,
+            10.0
+          ],
+          "dose_lxh": [
+            0.0,
+            20.0
+          ],
+          "cumulative_lxh": [
+            110.0,
+            200.0
+          ]
+        },
+        {
+          "case": "east",
+          "start": "2026-12-01T14:00:00+01:00",
+          "end": "2026-12-01T16:00:00+01:00",
+          "gallery": "open",
+          "method": "forecast",
+          "source_start": null,
+          "source_end": null,
+          "lux_lower_endpoints": [
+            40.0,
+            40.0
+          ],
+          "lux_upper_endpoints": [
+            60.0,
+            60.0
+          ],
+          "dose_lxh": [
+            80.0,
+            120.0
+          ],
+          "cumulative_lxh": [
+            190.0,
+            320.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sampler 132",
+      "budget_lxh": 500.0,
+      "prior_lxh": 0.0,
+      "status_at_cutoff": "below",
+      "historical_lxh": [
+        10.0,
+        10.0
+      ],
+      "historical_closed_lxh": [
+        0.0,
+        0.0
+      ],
+      "interpolated_hours": 0.5,
+      "missing_hours": 0.0,
+      "end_of_plan_lxh": [
+        10.0,
+        30.0
+      ],
+      "earliest_crossing": null,
+      "latest_crossing": null,
+      "ledger": [
+        {
+          "case": "east",
+          "start": "2026-12-01T11:30:00+01:00",
+          "end": "2026-12-01T12:00:00+01:00",
+          "gallery": "open",
+          "method": "interpolated",
+          "source_start": "2026-12-01T11:00:00+01:00",
+          "source_end": "2026-12-01T12:00:00+01:00",
+          "lux_lower_endpoints": [
+            20.0,
+            20.0
+          ],
+          "lux_upper_endpoints": [
+            20.0,
+            20.0
+          ],
+          "dose_lxh": [
+            10.0,
+            10.0
+          ],
+          "cumulative_lxh": [
+            10.0,
+            10.0
+          ]
+        },
+        {
+          "case": "east",
+          "start": "2026-12-01T12:00:00+01:00",
+          "end": "2026-12-01T14:00:00+01:00",
+          "gallery": "closed",
+          "method": "forecast",
+          "source_start": null,
+          "source_end": null,
+          "lux_lower_endpoints": [
+            0.0,
+            0.0
+          ],
+          "lux_upper_endpoints": [
+            10.0,
+            10.0
+          ],
+          "dose_lxh": [
+            0.0,
+            20.0
+          ],
+          "cumulative_lxh": [
+            10.0,
+            30.0
+          ]
+        }
+      ]
+    }
+  ]
+}

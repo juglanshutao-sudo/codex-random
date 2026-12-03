@@ -1,0 +1,91 @@
+{
+  "format": "eviction-atlas/1",
+  "input_sha256": "642cf878bb00ed3cbe7402f1b804957b5fe83312448c77d5057c94de46fb909d",
+  "steps": [
+    {
+      "key": "A",
+      "moves": [],
+      "to": 0
+    },
+    {
+      "key": "B",
+      "moves": [],
+      "to": 1
+    },
+    {
+      "key": "C",
+      "moves": [],
+      "to": 2
+    },
+    {
+      "key": "bolt",
+      "moves": [
+        {
+          "key": "C",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "key": "B",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "key": "A",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "to": 0
+    },
+    {
+      "key": "remote",
+      "moves": [],
+      "to": 5
+    }
+  ],
+  "failure": {
+    "key": "overflow",
+    "component": {
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "keys": [
+        "A",
+        "B",
+        "C",
+        "bolt",
+        "overflow"
+      ],
+      "deficit": 1
+    }
+  },
+  "table": [
+    {
+      "slot": 0,
+      "key": "bolt"
+    },
+    {
+      "slot": 1,
+      "key": "A"
+    },
+    {
+      "slot": 2,
+      "key": "B"
+    },
+    {
+      "slot": 3,
+      "key": "C"
+    },
+    {
+      "slot": 5,
+      "key": "remote"
+    }
+  ],
+  "unattempted": [
+    "later"
+  ]
+}

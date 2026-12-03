@@ -1,0 +1,5 @@
+# Both rules apply to select(true). Later their targets become distinct values.
+old: select(true) -> branchA
+new: select(true) -> branchB
+a: branchA -> accept
+b: branchB -> reject

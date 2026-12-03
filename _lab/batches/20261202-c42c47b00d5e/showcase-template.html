@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验室作品目录 · C42C47</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#183c32;--line:#c6cabc;--paper:#f8f7f0;--accent:#9c381e;color:var(--ink);background:var(--paper);font:15px/1.6 "Noto Sans CJK SC","Microsoft YaHei",sans-serif} body{margin:0} main{max-width:1180px;margin:auto;padding:28px clamp(18px,5vw,66px) 64px} a{color:var(--ink);text-underline-offset:.22em} a:hover{color:var(--accent)} .top{border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;gap:1em;align-items:baseline;padding-bottom:10px}.top strong{letter-spacing:.08em}.top small,.number,code{font:13px/1.5 ui-monospace,monospace}.intro{padding:34px 0 24px}.intro h1{font:600 clamp(35px,6vw,67px)/1.18 "Noto Serif CJK SC",serif;margin:0 0 12px;letter-spacing:-.04em}.intro p{margin:0;color:#4a6055}.tools{display:flex;gap:.8em;border-block:1px solid var(--line);padding:14px 0;align-items:center;flex-wrap:wrap}.tools label{display:flex;gap:.45em;align-items:center}input,select{font:inherit;color:var(--ink);border:1px solid #9ca99b;background:#fffefa;border-radius:3px;padding:6px 9px;max-width:100%}input{width:15em}output{margin-left:auto;color:#42554c}.item{display:grid;grid-template-columns:3.3em 1fr 168px;gap:16px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}.number{color:var(--accent);padding-top:6px}.category{color:#506459;font-size:13px}.item h2{font:600 25px/1.35 "Noto Serif CJK SC",serif;margin:.12em 0}.item p{margin:.3em 0 .6em;max-width:63ch}.links{display:flex;gap:1em;flex-wrap:wrap}.links a:first-child{font-weight:650}.thumb{width:100%;height:98px;object-fit:contain;background:#ebece1}.command{margin:.6em 0 0;font-size:.92em}summary{cursor:pointer;width:fit-content}code{display:block;overflow-wrap:anywhere;background:#eceee3;padding:6px 9px;margin:6px 0;width:fit-content}footer{padding-top:22px;display:flex;gap:1.5em;flex-wrap:wrap}:focus-visible{outline:3px solid #ad4427;outline-offset:2px}@media(max-width:680px){.item{grid-template-columns:2.6em 1fr;gap:8px}.thumb{grid-column:2;max-width:240px;justify-self:start}.tools{align-items:flex-start}.tools label{flex-wrap:wrap}input{width:11em}output{margin-left:0}.top{align-items:center}.top small{max-width:15ch;overflow-wrap:anywhere}.intro{padding:22px 0}.item h2{font-size:22px}}
+</style>
+<main><header class="top"><strong>自主研发实验室</strong><small>20261202-c42c47b00d5e</small></header>
+<div class="intro"><h1>实验室作品目录</h1><p>按用途或机制查找作品，从体验入口打开游戏、工具、印样或实验结果。</p></div>
+<div class="tools"><label>筛选 <select id="category"><option value="">所有类别</option></select></label><label>搜索 <input type="search" placeholder="名称、关键词或机制" id="query"></label><output id="count" aria-live="polite"></output></div>
+<section id="items" aria-label="作品"></section><footer><a href="report.md">批次报告</a><a href="registration.json">登记回执</a><a href="https://github.com/juglanshutao-sudo/codex-random/blob/main/_lab/catalog/README.md">全仓索引</a></footer></main>
+<script id="data" type="application/json"><!--DATA--></script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent), cat=document.getElementById('category'), query=document.getElementById('query'), list=document.getElementById('items');
+function element(tag,text,className){const n=document.createElement(tag); if(text!=null)n.textContent=text;if(className)n.className=className;return n}
+function anchor(label,url){const a=element('a',label);a.href=url;return a}
+for(const [id,label] of new Map(data.map(d=>[d.category,d.categoryName]))){cat.add(new Option(label,id))}
+function draw(){list.replaceChildren();const term=query.value.trim().toLowerCase();const filtered=data.filter(d=>(!cat.value||d.category===cat.value)&&[d.title,d.slot,d.mechanism,d.categoryName].join(' ').toLowerCase().includes(term));document.getElementById('count').value=filtered.length+' 项';for(const d of filtered){
+ const article=element('article',null,'item');article.append(element('span',d.slot,'number'));const body=element('div');article.append(body);body.append(element('span',[d.categoryName,d.version,d.status].filter(Boolean).join(' · '),'category'),element('h2',d.title),element('p',d.mechanism));
+ const links=element('div',null,'links');for (const [label,url] of [['体验',d.demo],[d.edition_label,d.edition],['使用说明',d.readme],['独立评审',d.review],['源码',d.source]])if(url)links.append(anchor(label,url));body.append(links);
+ if(d.run){const details=element('details',null,'command');details.append(element('summary','运行命令'),element('code',d.run));body.append(details)}
+ if(d.thumbnail){const im=element('img',null,'thumb');im.src=d.thumbnail;im.loading='lazy';im.alt=d.title+'运行结果';article.append(im)}list.append(article)}
+ if(!filtered.length)list.append(element('p','没有匹配的作品。'))}
+cat.addEventListener('change',draw);query.addEventListener('input',draw);draw();
+</script></html>

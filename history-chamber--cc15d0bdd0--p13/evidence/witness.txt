@@ -1,0 +1,19 @@
+diverged (active)
+first difference at row 4
+events = ["resume", "proofread", "pause", "resume"]
+left: ['desk', 'editing', 'draft']
+04  resume  →  desk/editing/draft
+    selected away → H  |  domain #scxml
+    exit · away
+    restore · H · editing
+    enter · desk
+    enter · editing
+    enter · draft
+right: ['desk', 'editing', 'proof']
+04  resume  →  desk/editing/proof
+    selected away → H  |  domain #scxml
+    exit · away
+    restore · H · proof
+    enter · desk
+    enter · editing
+    enter · proof

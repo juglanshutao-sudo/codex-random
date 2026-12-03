@@ -1,0 +1,54 @@
+test_ambiguous_tax_and_restriction_sources (test_review.CommercialTerms.test_ambiguous_tax_and_restriction_sources) ... FAIL
+test_nested_price_condition_located_value_and_attributes (test_review.CommercialTerms.test_nested_price_condition_located_value_and_attributes) ... ERROR
+test_price_status_and_simple_tax_comparability (test_review.CommercialTerms.test_price_status_and_simple_tax_comparability) ... FAIL
+test_quantities_and_separate_tiers (test_review.CommercialTerms.test_quantities_and_separate_tiers) ... ERROR
+test_common_gln_with_extra_local_identifier (test_review.ReviewedInputs.test_common_gln_with_extra_local_identifier) ... ok
+test_contradictory_connected_ids (test_review.ReviewedInputs.test_contradictory_connected_ids) ... ok
+test_deletion_with_and_without_residual_prices (test_review.ReviewedInputs.test_deletion_with_and_without_residual_prices) ... ok
+test_different_gln_same_name_and_different_types_or_namespaces (test_review.ReviewedInputs.test_different_gln_same_name_and_different_types_or_namespaces) ... ok
+test_invalid_gln_and_contradiction_inside_one_supplier (test_review.ReviewedInputs.test_invalid_gln_and_contradiction_inside_one_supplier) ... ok
+
+======================================================================
+ERROR: test_nested_price_condition_located_value_and_attributes (test_review.CommercialTerms.test_nested_price_condition_located_value_and_attributes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 98, in test_nested_price_condition_located_value_and_attributes
+    evidence = next(c for c in r['offers'][0]['checks'] if c['rule']=='unsupported term')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+======================================================================
+ERROR: test_quantities_and_separate_tiers (test_review.CommercialTerms.test_quantities_and_separate_tiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 89, in test_quantities_and_separate_tiers
+    result = evaluate(data, 'US', self.day, quantity=qty)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: evaluate() got an unexpected keyword argument 'quantity'
+
+======================================================================
+FAIL: test_ambiguous_tax_and_restriction_sources (test_review.CommercialTerms.test_ambiguous_tax_and_restriction_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 118, in test_ambiguous_tax_and_restriction_sources
+    self.assertEqual(mixed['offers'][0]['state'],'review')
+AssertionError: 'included' != 'review'
+- included
++ review
+
+
+======================================================================
+FAIL: test_price_status_and_simple_tax_comparability (test_review.CommercialTerms.test_price_status_and_simple_tax_comparability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/onix-offer-audit--7f16ad890e--p06/tests/test_review.py", line 105, in test_price_status_and_simple_tax_comparability
+    self.assertEqual(provisional['offers'][0]['state'],'review')
+AssertionError: 'included' != 'review'
+- included
++ review
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+FAILED (failures=2, errors=2)

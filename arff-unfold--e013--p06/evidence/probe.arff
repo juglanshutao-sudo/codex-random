@@ -1,0 +1,8 @@
+@relation defaults
+@attribute amount numeric
+@attribute station {west,east}
+@attribute count integer
+@data
+{0 0,1 west}
+{0 ?,1 east,2 3}
+{}

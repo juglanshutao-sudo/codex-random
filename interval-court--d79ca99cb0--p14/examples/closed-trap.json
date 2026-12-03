@@ -1,0 +1,11 @@
+{
+  "intervals": ["A", "B", "C", "D"],
+  "constraints": [
+    {"id":"AB", "left":"A", "right":"B", "allow":["d"]},
+    {"id":"AC", "left":"A", "right":"C", "allow":["p","pi"]},
+    {"id":"AD", "left":"A", "right":"D", "allow":["m","f"]},
+    {"id":"BC", "left":"B", "right":"C", "allow":["di"]},
+    {"id":"BD", "left":"B", "right":"D", "allow":["fi","oi"]},
+    {"id":"CD", "left":"C", "right":"D", "allow":["s","f"]}
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slot": "p04",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "results": {
+    "large": "verified separately; exact -D and 2D",
+    "maximizers": [
+      3,
+      6
+    ],
+    "edge_order": {
+      "rows": 216,
+      "matched_columns": [
+        "family",
+        "n",
+        "m",
+        "order",
+        "trial",
+        "first",
+        "graph_sha256",
+        "certificate_sha256",
+        "edges_checked",
+        "scc_count",
+        "cyclic_scc_count",
+        "dp_scans",
+        "dp_updates",
+        "bf_scans",
+        "bf_updates",
+        "scc_cross_scans",
+        "potential_method"
+      ]
+    },
+    "small_graphs": {
+      "rows": 20388,
+      "matched_columns": [
+        "family",
+        "case",
+        "n",
+        "m",
+        "arcs",
+        "optimum",
+        "baseline",
+        "cycles",
+        "witness",
+        "translated",
+        "affine",
+        "dp_scans",
+        "dp_updates",
+        "bf_scans",
+        "bf_updates"
+      ]
+    },
+    "known_potentials": [
+      {
+        "n": 11,
+        "edges": 25,
+        "scc": 3,
+        "scc_scans": 48,
+        "global_scans": 200
+      },
+      {
+        "n": 19,
+        "edges": 48,
+        "scc": 5,
+        "scc_scans": 101,
+        "global_scans": 528
+      },
+      {
+        "n": 43,
+        "edges": 147,
+        "scc": 11,
+        "scc_scans": 244,
+        "global_scans": 1617
+      }
+    ],
+    "id_exchange": [
+      {
+        "codepoint": "0xd800",
+        "solve_exit": 0,
+        "utf8": true,
+        "retained_id": true,
+        "verify_exit": 0,
+        "stderr": []
+      },
+      {
+        "codepoint": "0xdcff",
+        "solve_exit": 0,
+        "utf8": true,
+        "retained_id": true,
+        "verify_exit": 0,
+        "stderr": []
+      },
+      {
+        "codepoint": "0x1f642",
+        "solve_exit": 0,
+        "utf8": true,
+        "retained_id": true,
+        "verify_exit": 0,
+        "stderr": []
+      }
+    ]
+  }
+}

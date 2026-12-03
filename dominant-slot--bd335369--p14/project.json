@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-bd335369-P14",
+  "batch_id": "20261202-bd335369",
+  "slot": "P14",
+  "owner": "/root/p14",
+  "path": "dominant-slot--bd335369--p14",
+  "title": "显性位仲裁台 · Dominant Slot",
+  "category": "G",
+  "version": "V3",
+  "status": "研发与独立终验通过",
+  "summary": "逐位重放经典 CAN 基本帧的正常仲裁，校验单份导出日志，比较尾段占用变化对等待和获权次序的影响。",
+  "core_mechanism": "虚拟时钟维护各站 FIFO，逐拍合并显性位，独立记录填充与逻辑字段。",
+  "run": "python3 dominant_slot.py examples/classroom.json",
+  "demo": "evidence/classroom.txt",
+  "review": "reviews/README.md",
+  "evidence": [
+    "evidence/stages.md",
+    "evidence/v0.txt",
+    "evidence/tests-v1.txt",
+    "evidence/replay.json",
+    "evidence/tie.txt",
+    "evidence/tests-v2.txt",
+    "evidence/v2-before.txt",
+    "evidence/v2-after.txt",
+    "evidence/tests-v3.txt",
+    "evidence/tail-comparison.txt",
+    "evidence/tail-comparison.json"
+  ],
+  "dependencies": [
+    "CPython 3.10+ standard library (tested 3.12.14)"
+  ],
+  "verified_source": "0466d197d9367e1cf9f3448a8fadcba36fda568f"
+}

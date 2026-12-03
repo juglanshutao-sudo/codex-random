@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P03",
+  "slot": "P03",
+  "owner": "/root/p03",
+  "title": "重项逆流",
+  "category": "F",
+  "project_path": "counter-current--cc15d0bdd0--p03",
+  "purpose": "流算法学习者重排同一批键检查近似重频结果",
+  "main_user_action": "给定频数、次序与计数器预算，导出真值对比、误报漏报和可重放排列",
+  "core_mechanism": "固定多重集改变到达顺序，用SpaceSaving、Misra–Gries和精确计数进行等预算对照",
+  "distinct_from_related_projects": "collision-counter 比较Count-Min更新，未检验最小槽替换与顺序反例",
+  "exploration": true,
+  "demand_driven": false,
+  "version": "V3",
+  "status": "已通过独立复验",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P03/",
+  "run": "python counter_current.py replay evidence/tiny-replay.json",
+  "demo": "evidence/order-effects.png",
+  "reviewed_commit": "047f208f7512a6f8e12353e60b09d14645e847db",
+  "reviewers": [
+    "p06",
+    "p07",
+    "p08"
+  ],
+  "result": "同一组 2,000 个键事件先后到达可把重项召回从 1/4 改为 4/4。另在 12,600 个小排列中，1,080 个会仅因改名改变误报或漏报数。"
+}

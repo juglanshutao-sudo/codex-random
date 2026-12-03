@@ -1,0 +1,192 @@
+{
+  "reviewer": "/root/review_a",
+  "reviewed_commit": "daa5aa8fdc8b0341beca992f322ea8d5959667c0",
+  "python": "3.12.14",
+  "paper": {
+    "paper_example": {
+      "n": 10,
+      "k": 3,
+      "large": [
+        4
+      ],
+      "residual": 6,
+      "completions": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "paper_rank_27_one_based": [
+        1,
+        1,
+        3,
+        5
+      ],
+      "published_x": 0.6665914979119437,
+      "w_0": 1.0,
+      "positive_only_max_w": 0.8886884501769777,
+      "published_positive_only_gate_r6": 0.6910462662932139,
+      "full_support_gate_r6": 0.6141248353927032,
+      "positive_only_gate_r0": 1.1252537374609237,
+      "r0_possible_large_parts": [
+        10
+      ],
+      "exact_gate_r6_at_q_2_3": "448/729"
+    },
+    "rejected_corruptions": {
+      "q": "line 2: q/seed/position differs from design schedule",
+      "position": "line 2: q/seed/position differs from design schedule",
+      "seed": "line 2: q/seed/position differs from design schedule",
+      "theory_p": "line 2: theoretical rate differs from design",
+      "k": "line 2: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 257)",
+      "sample_ns": "line 2: invalid cost or negative counter",
+      "attempts": "line 2: inconsistent attempt accounting",
+      "missing": "missing 1 planned measurements",
+      "duplicate": "line 902: unexpected/duplicate design cell (32, 'cold', 1, 0, 'window', 1)",
+      "wrong_legal_position": "line 2: q/seed/position differs from design schedule"
+    }
+  },
+  "independent_enumeration_equal": true,
+  "actual_exact_prefix": {
+    "attempts": 83,
+    "accepted": 32,
+    "requested_bits": 42039,
+    "theoretical_acceptance": 0.316735983719033
+  },
+  "full_B512_summary": {
+    "raw_rows": 432,
+    "comparisons": 48,
+    "double_baseline_wins": 0,
+    "win_counts_by_batch": {
+      "1": 0,
+      "32": 0,
+      "512": 0
+    },
+    "study": "post-hoc B=512 full grid"
+  },
+  "prefix_checks": {
+    "two_digit_interval_checks": 548864,
+    "deep_tie_cases": 2,
+    "prefix_sample_replay": true,
+    "empty_case": true,
+    "diagnostics": [
+      {
+        "method": "whole",
+        "k": 0,
+        "chi_square_df10": 2.5088
+      },
+      {
+        "method": "window",
+        "k": 0,
+        "chi_square_df10": 2.5088
+      },
+      {
+        "method": "window",
+        "k": 2,
+        "chi_square_df10": 12.4352
+      },
+      {
+        "method": "window",
+        "k": 6,
+        "chi_square_df10": 6.5127999999999995
+      },
+      {
+        "method": "dp",
+        "k": 6,
+        "chi_square_df10": 12.2944
+      }
+    ]
+  },
+  "sample_replay": {
+    "rows": 120,
+    "paired_comparisons": 8,
+    "verified_sample_batches": 120
+  },
+  "bit_ratios_median": [
+    [
+      32,
+      0,
+      32,
+      45.5955056218793
+    ],
+    [
+      32,
+      2,
+      32,
+      58.748662146979484
+    ],
+    [
+      128,
+      0,
+      1,
+      415.434896446845
+    ],
+    [
+      128,
+      4,
+      1,
+      219.20917407670981
+    ],
+    [
+      128,
+      0,
+      32,
+      157.91974835554743
+    ],
+    [
+      128,
+      4,
+      32,
+      210.77426667062898
+    ],
+    [
+      256,
+      0,
+      32,
+      349.40846720657066
+    ],
+    [
+      256,
+      8,
+      32,
+      465.69932524391857
+    ]
+  ]
+}

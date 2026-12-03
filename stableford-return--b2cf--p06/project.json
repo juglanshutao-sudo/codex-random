@@ -1,0 +1,25 @@
+{
+  "title": "差点逐洞计分复核",
+  "project_id": "20261202-b2cfc3913f-P06",
+  "batch_id": "20261202-b2cfc3913f",
+  "category": "C",
+  "core_mechanism": "18洞正反向循环分配比赛差点，依据卡面状态复算积分并保留逐洞来源行",
+  "status": "完成 · 独立复验通过",
+  "version": "V3",
+  "run": "python3 stableford.py show demo/return.zip",
+  "demo": "demo/session.txt",
+  "review": "REVIEW.md",
+  "keywords": [
+    "高尔夫",
+    "Stableford",
+    "比赛差点",
+    "逐洞积分",
+    "委员会复核",
+    "CSV"
+  ],
+  "slot": "P06",
+  "owner": "/root/p06",
+  "path": "stableford-return--b2cf--p06",
+  "exploratory": false,
+  "v1_commit": "debb29859aa348b2013e9dc0eb3dfcdd0ebc85f6"
+}

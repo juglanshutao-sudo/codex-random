@@ -1,0 +1,33 @@
+INFO: Open of `demo/events.geojson'
+      using driver `GeoJSON' successful.
+
+Layer name: events
+Geometry: Unknown (any)
+Feature Count: 4
+Extent: (-80.838679, 40.439708) - (-80.080664, 41.260253)
+Layer SRS WKT:
+GEOGCRS["WGS 84",
+    DATUM["World Geodetic System 1984",
+        ELLIPSOID["WGS 84",6378137,298.257223563,
+            LENGTHUNIT["metre",1]]],
+    PRIMEM["Greenwich",0,
+        ANGLEUNIT["degree",0.0174532925199433]],
+    CS[ellipsoidal,2],
+        AXIS["geodetic latitude (Lat)",north,
+            ORDER[1],
+            ANGLEUNIT["degree",0.0174532925199433]],
+        AXIS["geodetic longitude (Lon)",east,
+            ORDER[2],
+            ANGLEUNIT["degree",0.0174532925199433]],
+    ID["EPSG",4326]]
+Data axis to CRS axis mapping: 2,1
+id: String (0.0)
+route: String (0.0)
+part_hint: String (0.0)
+event_type: String (0.0)
+from_m: String (0.0)
+to_m: String (0.0)
+status: String (0.0)
+source_spans: String(JSON) (0.0)
+missing_m: String(JSON) (0.0)
+attributes: String(JSON) (0.0)

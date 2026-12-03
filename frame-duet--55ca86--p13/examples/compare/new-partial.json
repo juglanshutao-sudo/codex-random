@@ -1,0 +1,1 @@
+{"name":"heartbeat or sample","fields":[{"name":"kind","type":"u8"},{"name":"body","type":"switch","on":"kind","cases":{"0":[],"1":[{"name":"sample","type":"u16le"}]}}]}

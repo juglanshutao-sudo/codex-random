@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-f706594b80d9",
+  "project_id": "20261202-f706594b80d9-P01",
+  "slot": "P01",
+  "title": "声管双探针的盲频",
+  "category": "F",
+  "core_mechanism": "同步复声压的平面行波分解、按行列式择优的探头对和三点复数最小二乘的配对扫频比较",
+  "version": "V3",
+  "status": "已通过独立复验",
+  "run": "python study.py invert examples/pressures.csv --output run/inverted.csv",
+  "verify": "python -m unittest -v && python audit.py results",
+  "demo": "results/placement/offset-errors.png",
+  "review": "reviews/README.md",
+  "reviews": [
+    "reviews/final-literature.md",
+    "reviews/final-method.md",
+    "reviews/final-reproduction.md"
+  ],
+  "validated_source_commit": "00b604b449b630812706c07705481243e7927123",
+  "independent_review": {
+    "frozen_commit": "83fd7230ddd92b5ac7470ef77487344db61853bf",
+    "reviewers": [
+      {
+        "reviewer": "/root/literature_review",
+        "report": "reviews/final-literature.md"
+      },
+      {
+        "reviewer": "/root/method_review",
+        "report": "reviews/final-method.md"
+      },
+      {
+        "reviewer": "/root/repro_review",
+        "report": "reviews/final-reproduction.md"
+      }
+    ]
+  }
+}

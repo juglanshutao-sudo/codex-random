@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "limit": 12,
+  "checked": 16,
+  "models": [
+    [
+      "hold",
+      "logged"
+    ],
+    [
+      "dispatch",
+      "logged",
+      "release"
+    ]
+  ],
+  "necessary": [
+    "logged"
+  ],
+  "possible": [
+    "dispatch",
+    "hold",
+    "logged",
+    "release"
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "fits": {
+    "perfect": {
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0
+      ],
+      "rank": 3,
+      "singular_values": [
+        1.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "condition_number": 1.4142135623730951,
+      "design_status": "full_rank",
+      "covariance_stokes": [
+        [
+          1.0,
+          1.3549033136802876e-17,
+          5.551115123125783e-17
+        ],
+        [
+          1.3549033136802876e-17,
+          1.9999999999999996,
+          1.1775693440128317e-16
+        ],
+        [
+          5.551115123125783e-17,
+          1.1775693440128317e-16,
+          1.9999999999999987
+        ]
+      ],
+      "sigma": 1.0,
+      "intensities": [
+        40.0,
+        25.0,
+        10.0,
+        25.0
+      ],
+      "stokes": [
+        50.0,
+        29.999999999999996,
+        4.101487057282903e-15
+      ],
+      "degree_linear": 0.6,
+      "axis_deg": 3.9166316351640346e-15,
+      "axis_status": "resolved",
+      "model_fit": {
+        "residual_df": 1,
+        "sse": 0.0,
+        "chi_square": 0.0,
+        "p_value": 1.0,
+        "status": "compatible"
+      },
+      "residuals": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "polarization_ellipse": {
+        "confidence": 0.95,
+        "mahalanobis_sq": 450.00000000000006,
+        "zero_test": "zero_excluded",
+        "axis_interval": {
+          "start_deg": 176.68700071327953,
+          "end_deg": 3.312999286720473,
+          "width_deg": 6.625998573440938,
+          "wraps_zero": true
+        }
+      }
+    },
+    "40sigma_residual": {
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0
+      ],
+      "rank": 3,
+      "singular_values": [
+        1.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "condition_number": 1.4142135623730951,
+      "design_status": "full_rank",
+      "covariance_stokes": [
+        [
+          1.0,
+          1.3549033136802876e-17,
+          5.551115123125783e-17
+        ],
+        [
+          1.3549033136802876e-17,
+          1.9999999999999996,
+          1.1775693440128317e-16
+        ],
+        [
+          5.551115123125783e-17,
+          1.1775693440128317e-16,
+          1.9999999999999987
+        ]
+      ],
+      "sigma": 1.0,
+      "intensities": [
+        60.0,
+        5.0,
+        30.0,
+        5.0
+      ],
+      "stokes": [
+        50.0,
+        30.000000000000007,
+        1.1476299692434604e-14
+      ],
+      "degree_linear": 0.6000000000000001,
+      "axis_deg": 1.095905894672979e-14,
+      "axis_status": "resolved",
+      "model_fit": {
+        "residual_df": 1,
+        "sse": 1600.0,
+        "chi_square": 1600.0,
+        "p_value": 0.0,
+        "status": "lack_of_fit"
+      },
+      "residuals": [
+        20.0,
+        -20.0,
+        20.0,
+        -20.0
+      ],
+      "polarization_ellipse": {
+        "confidence": 0.95,
+        "mahalanobis_sq": 450.00000000000034,
+        "zero_test": "zero_excluded",
+        "axis_interval": {
+          "start_deg": 176.68700071327953,
+          "end_deg": 3.312999286720466,
+          "width_deg": 6.625998573440924,
+          "wraps_zero": true
+        }
+      }
+    },
+    "narrow_short_axis": {
+      "angles_deg": [
+        0.0,
+        5.0,
+        10.0,
+        15.0
+      ],
+      "rank": 3,
+      "singular_values": [
+        1.4009252587784946,
+        0.19311061804271232,
+        0.010803171551446472
+      ],
+      "condition_number": 129.67722044466842,
+      "design_status": "ill_conditioned",
+      "covariance_stokes": [
+        [
+          4203.027528924215,
+          -4137.204481102287,
+          -1108.5605996337797
+        ],
+        [
+          -4137.204481102287,
+          4075.1777385897485,
+          1084.755362830852
+        ],
+        [
+          -1108.5605996337797,
+          1084.755362830852,
+          317.4749341780524
+        ]
+      ],
+      "sigma": 1.0,
+      "intensities": [
+        52.68052629861374,
+        50.902650963795075,
+        49.09734903620492,
+        47.31947370138625
+      ],
+      "stokes": [
+        100.00000000000091,
+        5.361052597226262,
+        -20.007720674902373
+      ],
+      "degree_linear": 0.20713516639024251,
+      "axis_deg": null,
+      "axis_status": "low_signal",
+      "model_fit": {
+        "residual_df": 1,
+        "sse": 5.048709793414476e-29,
+        "chi_square": 5.048709793414476e-29,
+        "p_value": 0.9999999999999943,
+        "status": "compatible"
+      },
+      "residuals": [
+        -1.6034302131286078e-15,
+        4.7615712237347424e-15,
+        -4.7615712237347345e-15,
+        1.6034302131286005e-15
+      ],
+      "polarization_ellipse": {
+        "confidence": 0.95,
+        "mahalanobis_sq": 16.000000000000135,
+        "zero_test": "zero_excluded",
+        "axis_interval": {
+          "start_deg": 100.39196298814034,
+          "end_deg": 4.6080370118595795,
+          "width_deg": 84.21607402371924,
+          "wraps_zero": true
+        }
+      }
+    },
+    "true_unpolarized": {
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0
+      ],
+      "rank": 3,
+      "singular_values": [
+        1.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "condition_number": 1.4142135623730951,
+      "design_status": "full_rank",
+      "covariance_stokes": [
+        [
+          1.0,
+          1.3549033136802876e-17,
+          5.551115123125783e-17
+        ],
+        [
+          1.3549033136802876e-17,
+          1.9999999999999996,
+          1.1775693440128317e-16
+        ],
+        [
+          5.551115123125783e-17,
+          1.1775693440128317e-16,
+          1.9999999999999987
+        ]
+      ],
+      "sigma": 1.0,
+      "intensities": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "stokes": [
+        50.0,
+        2.909215548155507e-15,
+        2.3351330412636558e-15
+      ],
+      "degree_linear": 7.460933299803985e-17,
+      "axis_deg": null,
+      "axis_status": "low_signal",
+      "model_fit": {
+        "residual_df": 1,
+        "sse": 0.0,
+        "chi_square": 0.0,
+        "p_value": 1.0,
+        "status": "compatible"
+      },
+      "residuals": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "polarization_ellipse": {
+        "confidence": 0.95,
+        "mahalanobis_sq": 6.958190713015501e-30,
+        "zero_test": "zero_in_ellipse",
+        "axis_interval": {
+          "start_deg": null,
+          "end_deg": null,
+          "width_deg": 180.0,
+          "wraps_zero": null
+        }
+      }
+    },
+    "exact_zero": {
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0
+      ],
+      "rank": 3,
+      "singular_values": [
+        1.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "condition_number": 1.4142135623730951,
+      "design_status": "full_rank",
+      "covariance_stokes": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sigma": 0.0,
+      "intensities": [
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "stokes": [
+        50.0,
+        2.909215548155507e-15,
+        2.3351330412636558e-15
+      ],
+      "degree_linear": 7.460933299803985e-17,
+      "axis_deg": null,
+      "axis_status": "low_signal",
+      "model_fit": {
+        "residual_df": 1,
+        "sse": 0.0,
+        "chi_square": null,
+        "p_value": null,
+        "status": "exact_consistent"
+      },
+      "residuals": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "polarization_ellipse": {
+        "confidence": null,
+        "mahalanobis_sq": null,
+        "zero_test": "exact_zero_within_roundoff",
+        "axis_interval": {
+          "start_deg": null,
+          "end_deg": null,
+          "width_deg": 180.0,
+          "wraps_zero": null
+        }
+      }
+    },
+    "exact_inconsistent": {
+      "angles_deg": [
+        0.0,
+        45.0,
+        90.0,
+        135.0
+      ],
+      "rank": 3,
+      "singular_values": [
+        1.0,
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      "condition_number": 1.4142135623730951,
+      "design_status": "full_rank",
+      "covariance_stokes": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "sigma": 0.0,
+      "intensities": [
+        60.0,
+        5.0,
+        30.0,
+        5.0
+      ],
+      "stokes": [
+        50.0,
+        30.000000000000007,
+        1.1476299692434604e-14
+      ],
+      "degree_linear": 0.6000000000000001,
+      "axis_deg": 1.095905894672979e-14,
+      "axis_status": "resolved",
+      "model_fit": {
+        "residual_df": 1,
+        "sse": 1600.0,
+        "chi_square": null,
+        "p_value": null,
+        "status": "exact_inconsistent"
+      },
+      "residuals": [
+        20.0,
+        -20.0,
+        20.0,
+        -20.0
+      ],
+      "polarization_ellipse": {
+        "confidence": null,
+        "mahalanobis_sq": null,
+        "zero_test": "exact_model_inconsistent",
+        "axis_interval": null
+      }
+    },
+    "rank_one": {
+      "angles_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rank": 1,
+      "singular_values": [
+        1.4142135623730951,
+        3.3993498887762956e-17,
+        0.0
+      ],
+      "condition_number": null,
+      "design_status": "rank_deficient",
+      "covariance_stokes": null,
+      "sigma": 1.0,
+      "intensities": [
+        20.0,
+        20.0,
+        20.0,
+        28.0
+      ],
+      "stokes": null,
+      "degree_linear": null,
+      "axis_deg": null,
+      "axis_status": "rank_deficient",
+      "model_fit": {
+        "residual_df": 3,
+        "sse": 48.0,
+        "chi_square": 48.0,
+        "p_value": 2.12948095360334e-10,
+        "status": "lack_of_fit"
+      },
+      "residuals": [
+        -1.9999999999999984,
+        -2.0000000000000013,
+        -2.0,
+        6.0
+      ],
+      "polarization_ellipse": null
+    }
+  },
+  "null_study": {
+    "A": {
+      "ellipse_nonzero_count": 600,
+      "ellipse_nonzero_fraction": 0.05,
+      "axis_resolved_count": 600,
+      "axis_resolved_fraction": 0.05,
+      "axis_mae_resolved_deg": null
+    },
+    "B": {
+      "ellipse_nonzero_count": 587,
+      "ellipse_nonzero_fraction": 0.048916666666666664,
+      "axis_resolved_count": 153,
+      "axis_resolved_fraction": 0.01275,
+      "axis_mae_resolved_deg": null
+    }
+  }
+}

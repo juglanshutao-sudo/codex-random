@@ -1,0 +1,110 @@
+{
+  "id": "20261202-09cc1fc359/P14",
+  "slug": "corner-king",
+  "title": "四角归王",
+  "category": "B",
+  "directory": "corner-king--09cc1f--p14",
+  "user": "独自练习残局或与朋友换边的非对称棋玩家",
+  "action": "选局、执攻或执守、直线落子、查看胜负依据、导出与重放",
+  "mechanism": "Fetlar 11×11 主动夹击、王座敌性、边缘孤王、同一闭环围城、无步与重复终局",
+  "technology": [
+    "JavaScript ES modules",
+    "HTML/CSS",
+    "Web Worker",
+    "localStorage"
+  ],
+  "keywords": [
+    "Fetlar",
+    "Hnefatafl",
+    "非对称棋",
+    "围城",
+    "王座",
+    "棋谱"
+  ],
+  "version": "V3",
+  "status": "已完成（V3 已独立复验）",
+  "entry": "index.html",
+  "versions": {
+    "V0": {
+      "code": [
+        "engine.mjs",
+        "tests/rules.mjs"
+      ],
+      "evidence": [
+        "evidence/v0-rules.txt"
+      ]
+    },
+    "V1": {
+      "code": [
+        "index.html",
+        "app.mjs",
+        "style.css",
+        "engine.mjs",
+        "opponent.mjs",
+        "ai.mjs",
+        "tests/browser.py",
+        "tests/diagrams.mjs"
+      ],
+      "evidence": [
+        "evidence/v1-browser.txt",
+        "evidence/v1-diagrams.txt",
+        "evidence/desktop-opening.png",
+        "evidence/desktop-ring.png",
+        "evidence/mobile-choice.png",
+        "evidence/mobile-escape.png",
+        "evidence/ring-game.json"
+      ]
+    },
+    "V2": {
+      "code": [
+        "engine.mjs",
+        "app.mjs",
+        "tests/agreement.mjs",
+        "tests/review_browser.py"
+      ],
+      "evidence": [
+        "evidence/v1-review-baseline.txt",
+        "evidence/v2-browser.txt",
+        "evidence/v2-rules.txt",
+        "evidence/before-agreement.png",
+        "evidence/v2-agreement.png"
+      ]
+    },
+    "V3": {
+      "code": [
+        "witnesses.mjs",
+        "app.mjs",
+        "index.html",
+        "style.css",
+        "tests/witnesses.mjs",
+        "tests/review_browser.py"
+      ],
+      "evidence": [
+        "evidence/v3-witnesses.txt",
+        "evidence/v3-browser.txt",
+        "evidence/v3-full-regression.txt",
+        "evidence/before-gap.png",
+        "evidence/before-edge.png",
+        "evidence/v3-gap.png",
+        "evidence/v3-closed.png",
+        "evidence/v3-edge.png",
+        "evidence/v3-escape.png",
+        "evidence/v3-choice.png"
+      ]
+    }
+  },
+  "batch_id": "20261202-09cc1fc359",
+  "project_id": "20261202-09cc1fc359-P14",
+  "slot": "P14",
+  "project_path": "corner-king--09cc1f--p14",
+  "core_mechanism": "Fetlar 11×11 主动夹击、王座敌性、边缘孤王、同一闭环围城、无步与重复终局",
+  "owner": "/root/p14",
+  "run": "python3 -m http.server 8924 --bind 127.0.0.1",
+  "demo": "evidence/v3-gap.png",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_ui"
+  ],
+  "verified_source_commit": "04cef619e336320e0049dfc049eb9871c70c0011",
+  "verified_source_tree": "83d498c337f6f8c2b88335cb1a932885c8bc7eba"
+}

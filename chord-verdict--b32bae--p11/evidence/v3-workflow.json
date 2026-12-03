@@ -1,0 +1,175 @@
+{
+  "browser": "156.0.8078.79",
+  "baseline": {
+    "term": 80,
+    "mode": "default",
+    "rules": [
+      {
+        "keys": [
+          "J",
+          "K"
+        ],
+        "action": "Esc"
+      },
+      {
+        "keys": [
+          "J",
+          "K",
+          "L"
+        ],
+        "action": "Tab"
+      }
+    ],
+    "events": [
+      {
+        "t": 4,
+        "key": "J",
+        "edge": "down"
+      },
+      {
+        "t": 5,
+        "key": "K",
+        "edge": "down"
+      },
+      {
+        "t": 7,
+        "key": "L",
+        "edge": "down"
+      },
+      {
+        "t": 215,
+        "key": "J",
+        "edge": "up"
+      },
+      {
+        "t": 217,
+        "key": "K",
+        "edge": "up"
+      },
+      {
+        "t": 218,
+        "key": "L",
+        "edge": "up"
+      }
+    ]
+  },
+  "current": {
+    "mode": "default",
+    "term": 80,
+    "rules": [
+      {
+        "keys": [
+          "J",
+          "K"
+        ],
+        "action": "Esc"
+      },
+      {
+        "keys": [
+          "J",
+          "K",
+          "L"
+        ],
+        "action": "Enter"
+      }
+    ],
+    "events": [
+      {
+        "t": 4,
+        "key": "J",
+        "edge": "down"
+      },
+      {
+        "t": 5,
+        "key": "K",
+        "edge": "down"
+      },
+      {
+        "t": 86,
+        "key": "L",
+        "edge": "down"
+      },
+      {
+        "t": 215,
+        "key": "J",
+        "edge": "up"
+      },
+      {
+        "t": 217,
+        "key": "K",
+        "edge": "up"
+      },
+      {
+        "t": 218,
+        "key": "L",
+        "edge": "up"
+      }
+    ]
+  },
+  "qmk_streams": [
+    [
+      {
+        "t": 88,
+        "key": "Tab",
+        "edge": "down",
+        "kind": "combo"
+      },
+      {
+        "t": 218,
+        "key": "Tab",
+        "edge": "up",
+        "kind": "combo"
+      }
+    ],
+    [
+      {
+        "t": 88,
+        "key": "Enter",
+        "edge": "down",
+        "kind": "combo"
+      },
+      {
+        "t": 218,
+        "key": "Enter",
+        "edge": "up",
+        "kind": "combo"
+      }
+    ],
+    [
+      {
+        "t": 86,
+        "key": "Esc",
+        "edge": "down",
+        "kind": "combo"
+      },
+      {
+        "t": 167,
+        "key": "L",
+        "edge": "down",
+        "kind": "key"
+      },
+      {
+        "t": 217,
+        "key": "Esc",
+        "edge": "up",
+        "kind": "combo"
+      },
+      {
+        "t": 218,
+        "key": "L",
+        "edge": "up",
+        "kind": "key"
+      }
+    ]
+  ],
+  "boundary_c_ms": [
+    85,
+    86
+  ],
+  "ui_notes": "只改规则第 1 项动作改变，+84 ms 组合 Tab ↓ → +84 ms 组合 Enter ↓\n\n只换输入第 1 项动作改变，+84 ms 组合 Enter ↓ → +82 ms 组合 Esc ↓\n\n输入边沿第 3 项，+3 ms L ↓ → +82 ms L ↓",
+  "reopen_identical": true,
+  "narrow_same_ms_edge_selection": true,
+  "second_take_preserved_reference": true,
+  "other_file_preserved_reference": true,
+  "page_errors": []
+}

@@ -1,0 +1,39 @@
+{
+  "method": "post-equivalence Gran F1, unweighted OLS",
+  "sample": {
+    "sample_id": "CD062712A / Hansen Cave / 2012-06-27",
+    "sample_type": "filtered",
+    "sample_ml": 100,
+    "acid_eq_per_l": 1.6,
+    "acid_factor": 1.01,
+    "counts_per_ml": 800
+  },
+  "quantity": "alkalinity",
+  "input_volume": "acid_counts",
+  "units_per_ml": 800.0,
+  "input_sha256": "80cd1823cfcbfd4e7db0da8ed735b3c43fad74166a1c8cddcce0de1dede865a7",
+  "selected": {
+    "first_line": 20,
+    "last_line": 27,
+    "n": 8,
+    "slope": 2.2328280706660992,
+    "intercept": -0.5533132467728786,
+    "endpoint_ml": 0.24780826344941723,
+    "meq_l": 4.004581537342583,
+    "mg_l_as_caco3": 200.40327616400356,
+    "r2": 0.9975415862110664,
+    "rmse_f1": 0.002387841565036395
+  },
+  "selection": {
+    "mode": "acidic suffix",
+    "ph_ceiling": 3.8,
+    "reason": null
+  },
+  "window_meq_l_range": [
+    3.974477870396378,
+    4.048684430383095
+  ],
+  "valid_windows": 15,
+  "windows_examined": 15,
+  "warnings": []
+}

@@ -1,0 +1,30 @@
+test_chunk_split_long_start_tag (test_locations.LocationTests.test_chunk_split_long_start_tag) ... ok
+test_cli_csv_matches_json (test_locations.LocationTests.test_cli_csv_matches_json) ... ok
+test_missing_target_and_default_schema (test_locations.LocationTests.test_missing_target_and_default_schema) ... ok
+test_single_line_bom_and_entity_spelling (test_locations.LocationTests.test_single_line_bom_and_entity_spelling) ... ok
+test_source_spelling_and_bytes (test_locations.LocationTests.test_source_spelling_and_bytes) ... ok
+test_atomic_output_and_input_preservation (test_stitches.CliTests.test_atomic_output_and_input_preservation) ... ok
+test_csv_json_and_clean_directory (test_stitches.CliTests.test_csv_json_and_clean_directory) ... ok
+test_invalid_rules (test_stitches.CliTests.test_invalid_rules) ... ok
+test_allowed_overlapping_ranges (test_stitches.InlineTests.test_allowed_overlapping_ranges) ... ok
+test_counts_and_type_direction (test_stitches.InlineTests.test_counts_and_type_direction) ... ok
+test_explicit_type_change (test_stitches.InlineTests.test_explicit_type_change) ... ok
+test_invalid_structure (test_stitches.InlineTests.test_invalid_structure) ... ok
+test_lang_selection_and_all (test_stitches.InlineTests.test_lang_selection_and_all) ... ok
+test_local_defects (test_stitches.InlineTests.test_local_defects) ... ok
+test_missing_and_duplicate_variants (test_stitches.InlineTests.test_missing_and_duplicate_variants) ... ok
+test_nested_subflow_and_scope (test_stitches.InlineTests.test_nested_subflow_and_scope) ... ok
+test_numeric_identity_and_hi (test_stitches.InlineTests.test_numeric_identity_and_hi) ... ok
+test_parcel_acceptance (test_stitches.InlineTests.test_parcel_acceptance) ... ok
+test_target_rule_does_not_relax_local_checks (test_stitches.InlineTests.test_target_rule_does_not_relax_local_checks) ... ok
+test_uncertainty_is_scoped (test_stitches.InlineTests.test_uncertainty_is_scoped) ... ok
+test_ambiguous_owner_or_sibling_subs (test_subflow.SubflowTests.test_ambiguous_owner_or_sibling_subs) ... ok
+test_changed_owner_and_depth (test_subflow.SubflowTests.test_changed_owner_and_depth) ... ok
+test_ept_owner_uses_bpt_x (test_subflow.SubflowTests.test_ept_owner_uses_bpt_x) ... ok
+test_move_out_of_tooltip (test_subflow.SubflowTests.test_move_out_of_tooltip) ... ok
+test_sibling_code_order_is_free (test_subflow.SubflowTests.test_sibling_code_order_is_free) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.277s
+
+OK

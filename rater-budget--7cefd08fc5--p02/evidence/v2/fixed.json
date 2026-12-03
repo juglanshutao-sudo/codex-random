@@ -1,0 +1,146 @@
+{
+  "repeated7": {
+    "raw": {
+      "subject": 0,
+      "rater": 0.01,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 0.01,
+      "relative": null,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "undefined",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "repeated3": {
+    "raw": {
+      "subject": 0,
+      "rater": 0.005000000000000001,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 0.005000000000000001,
+      "relative": null,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "undefined",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "repeated15": {
+    "raw": {
+      "subject": 0,
+      "rater": 4.333333333333333,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 4.333333333333333,
+      "relative": null,
+      "absolute": 0
+    },
+    "crossings": {
+      "relative": {
+        "status": "undefined",
+        "k": null
+      },
+      "absolute": {
+        "status": "unreachable",
+        "k": null
+      }
+    }
+  },
+  "columns": {
+    "raw": {
+      "subject": 0.01,
+      "rater": 0,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 0,
+      "relative": 1,
+      "absolute": 1
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "reached",
+        "k": 1
+      }
+    }
+  },
+  "tiny": {
+    "raw": {
+      "subject": 3.2311742677852644e-27,
+      "rater": 1,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 1,
+      "relative": 1,
+      "absolute": 3.2311742677852644e-27
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  },
+  "scaledTiny": {
+    "raw": {
+      "subject": 1.512731216738015e-123,
+      "rater": 4.6816763546921983e-97,
+      "residual": 0
+    },
+    "single": {
+      "k": 1,
+      "relError": 0,
+      "absError": 4.6816763546921983e-97,
+      "relative": 1,
+      "absolute": 3.2311742677852644e-27
+    },
+    "crossings": {
+      "relative": {
+        "status": "reached",
+        "k": 1
+      },
+      "absolute": {
+        "status": "above budget",
+        "k": null
+      }
+    }
+  }
+}

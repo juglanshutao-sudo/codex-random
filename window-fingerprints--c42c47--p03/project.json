@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-c42c47b00d5e",
+  "project_id": "20261202-c42c47b00d5e-P03",
+  "slot": "P03",
+  "title": "摘句留印",
+  "category": "G",
+  "exploratory": true,
+  "demand_evidence": false,
+  "owner": "/root/p03",
+  "path": "window-fingerprints--c42c47--p03",
+  "core_mechanism": "最右最小值选局部文本指纹，按注入段相对位置验证长度保证，分计重复出现与哈希碰撞的代价。",
+  "version": "V3",
+  "status": "研发完成，独立复验通过",
+  "entry": "README.md",
+  "run": "python ledger.py examples/left.txt examples/right.txt --passage examples/passage.txt --at 3 6 --take 7",
+  "demo": "DEMO.md",
+  "review": "reviews/acceptance.md",
+  "evidence": [
+    "evidence/probe.json",
+    "evidence/injection.json",
+    "evidence/study/replicates.csv",
+    "evidence/study/means.csv",
+    "evidence/repetition.png",
+    "evidence/replay-v3.json",
+    "evidence/controls/widths-raw.csv",
+    "evidence/controls/names-raw.csv",
+    "evidence/controls/injection-raw.csv",
+    "evidence/controls/witnesses.json",
+    "evidence/order-controls.png"
+  ],
+  "summary": "在两段文字中定位相同片段，实测稀疏指纹的长度保证、碰撞与平局代价。",
+  "verified_code_commit": "6ab0998ce5c49115db50f317101864754b18dbaf",
+  "reviewers": [
+    "/root/research_literature",
+    "/root/research_methods",
+    "/root/research_replication"
+  ],
+  "review_count": 3
+}

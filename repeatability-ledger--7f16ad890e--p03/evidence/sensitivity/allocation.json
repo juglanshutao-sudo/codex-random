@@ -1,0 +1,45 @@
+{
+  "seeds": [
+    811,
+    1291
+  ],
+  "trials_per_seed": 400,
+  "bootstrap_draws": 399,
+  "design_order": [
+    "8x1",
+    "8x12",
+    "16x6",
+    "32x3",
+    "96x1",
+    "8xsign"
+  ],
+  "method_order": [
+    "iid_rows",
+    "cluster_rows",
+    "cluster_parts",
+    "normal_exact"
+  ],
+  "endpoint_order": [
+    "lower",
+    "upper"
+  ],
+  "last_dimension": [
+    "point",
+    "ci_low",
+    "ci_high"
+  ],
+  "truth_um": [
+    -1.5599639845400537,
+    2.3599639845400535
+  ],
+  "copy_invariance_max_absolute_error_um": {
+    "cluster_parts": {
+      "8x12": 0.0,
+      "8xsign": 0.0
+    },
+    "normal_exact": {
+      "8x12": 0.0,
+      "8xsign": 0.0
+    }
+  }
+}

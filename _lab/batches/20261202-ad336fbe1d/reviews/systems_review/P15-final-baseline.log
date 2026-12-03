@@ -1,0 +1,126 @@
+test_reference_paths_and_actions (test_contexts.BisonReplayTests.test_reference_paths_and_actions) ... ok
+test_budgets (test_contexts.ContextTests.test_budgets) ... ok
+test_earlier_conflict (test_contexts.ContextTests.test_earlier_conflict) ... ok
+test_nullable_prefix (test_contexts.ContextTests.test_nullable_prefix) ... ok
+test_replay_cli (test_contexts.ContextTests.test_replay_cli) ... ok
+test_unproductive_path (test_contexts.ContextTests.test_unproductive_path) ... ok
+test_arithmetic (test_mirror.TableTests.test_arithmetic) ... ok
+test_budgets (test_mirror.TableTests.test_budgets) ... ok
+test_cli (test_mirror.TableTests.test_cli) ... ok
+test_empty_start (test_mirror.TableTests.test_empty_start) ... ok
+test_inherited_shift_reduce (test_mirror.TableTests.test_inherited_shift_reduce) ... ok
+test_invalid (test_mirror.TableTests.test_invalid) ... ok
+test_merge_pair_provenance (test_mirror.TableTests.test_merge_pair_provenance) ... ok
+test_mixed_cell (test_mirror.TableTests.test_mixed_cell) ... ok
+test_nullable_propagation (test_mirror.TableTests.test_nullable_propagation) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.074s
+
+OK
+test_reference_paths_and_actions (test_contexts.BisonReplayTests.test_reference_paths_and_actions) ... ok
+test_budgets (test_contexts.ContextTests.test_budgets) ... ok
+test_earlier_conflict (test_contexts.ContextTests.test_earlier_conflict) ... ok
+test_nullable_prefix (test_contexts.ContextTests.test_nullable_prefix) ... ok
+test_replay_cli (test_contexts.ContextTests.test_replay_cli) ... ok
+test_unproductive_path (test_contexts.ContextTests.test_unproductive_path) ... ok
+test_arithmetic (test_mirror.TableTests.test_arithmetic) ... ok
+test_budgets (test_mirror.TableTests.test_budgets) ... ok
+test_cli (test_mirror.TableTests.test_cli) ... ok
+test_empty_start (test_mirror.TableTests.test_empty_start) ... ok
+test_inherited_shift_reduce (test_mirror.TableTests.test_inherited_shift_reduce) ... ok
+test_invalid (test_mirror.TableTests.test_invalid) ... ok
+test_merge_pair_provenance (test_mirror.TableTests.test_merge_pair_provenance) ... ok
+test_mixed_cell (test_mirror.TableTests.test_mixed_cell) ... ok
+test_nullable_propagation (test_mirror.TableTests.test_nullable_propagation) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.011s
+
+OK
+{
+  "bison": "bison (GNU Bison) 3.8.2",
+  "max_tokens": 4,
+  "runs": [
+    {
+      "grammar": "arithmetic",
+      "mode": "canonical-lr",
+      "normalized_states": 30,
+      "conflicts": 0,
+      "tested": 2801,
+      "accepted": 6
+    },
+    {
+      "grammar": "arithmetic",
+      "mode": "lalr",
+      "normalized_states": 16,
+      "conflicts": 0,
+      "tested": 2801,
+      "accepted": 6
+    },
+    {
+      "grammar": "classic",
+      "mode": "canonical-lr",
+      "normalized_states": 14,
+      "conflicts": 0,
+      "tested": 781,
+      "accepted": 4
+    },
+    {
+      "grammar": "classic",
+      "mode": "lalr",
+      "normalized_states": 13,
+      "conflicts": 2,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "dangling",
+      "mode": "canonical-lr",
+      "normalized_states": 16,
+      "conflicts": 1,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "dangling",
+      "mode": "lalr",
+      "normalized_states": 9,
+      "conflicts": 1,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "declaration",
+      "mode": "canonical-lr",
+      "normalized_states": 21,
+      "conflicts": 0,
+      "tested": 121,
+      "accepted": 1
+    },
+    {
+      "grammar": "declaration",
+      "mode": "lalr",
+      "normalized_states": 19,
+      "conflicts": 1,
+      "tested": 0,
+      "accepted": 0
+    },
+    {
+      "grammar": "nullable",
+      "mode": "canonical-lr",
+      "normalized_states": 9,
+      "conflicts": 0,
+      "tested": 121,
+      "accepted": 4
+    },
+    {
+      "grammar": "nullable",
+      "mode": "lalr",
+      "normalized_states": 9,
+      "conflicts": 0,
+      "tested": 121,
+      "accepted": 4
+    }
+  ]
+}

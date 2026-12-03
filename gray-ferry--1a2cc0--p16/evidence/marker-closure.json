@@ -1,0 +1,85 @@
+{
+  "certificate": [
+    {
+      "depth": 2,
+      "states": 559,
+      "transitions": 4580,
+      "marked_write_transitions": 108,
+      "marked_read_transitions": 87
+    },
+    {
+      "depth": 4,
+      "states": 11868,
+      "transitions": 97074,
+      "marked_write_transitions": 2130,
+      "marked_read_transitions": 1884
+    }
+  ],
+  "wrong_read_address_after_wrap": {
+    "failing_step": 12,
+    "reason": "expected 1, read 0",
+    "witness": {
+      "depth": 2,
+      "events": [
+        {
+          "t": 0,
+          "edges": "W",
+          "put": 0
+        },
+        {
+          "t": 1,
+          "edges": "R"
+        },
+        {
+          "t": 2,
+          "edges": "R"
+        },
+        {
+          "t": 3,
+          "edges": "R"
+        },
+        {
+          "t": 4,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 5,
+          "edges": "W"
+        },
+        {
+          "t": 6,
+          "edges": "W"
+        },
+        {
+          "t": 7,
+          "edges": "W",
+          "put": 0
+        },
+        {
+          "t": 8,
+          "edges": "WR",
+          "put": 1
+        },
+        {
+          "t": 9,
+          "edges": "R"
+        },
+        {
+          "t": 10,
+          "edges": "R"
+        },
+        {
+          "t": 11,
+          "edges": "R",
+          "take": true
+        },
+        {
+          "t": 12,
+          "edges": "R",
+          "take": true
+        }
+      ]
+    }
+  }
+}

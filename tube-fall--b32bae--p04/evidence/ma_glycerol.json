@@ -1,0 +1,33 @@
+{
+  "label": "Ma et al. (2008), pure glycerol reference, sec. II A/B and III A",
+  "lambda": 0.6,
+  "speed_m_s": 0.00013164556962025318,
+  "F_faxen5": 0.11478373120000014,
+  "stokes_Pa_s": 14.016569409230764,
+  "faxen_Pa_s": 1.6088741354152887,
+  "Re_using_faxen": 0.0004960537830138075,
+  "dln_mu_dln_D": 2.4199769522738768,
+  "dln_mu_dln_d": -0.41997695227387677,
+  "D_perturb_mu_change_pct": {
+    "minus_1pct": -2.389902754507478,
+    "plus_1pct": 2.448886279834106
+  },
+  "input_box_bounds": null,
+  "conditions": {
+    "temperature_C": null,
+    "eccentricity_mm": null,
+    "nearest_end_clearance_mm": 0,
+    "timing": "full_travel"
+  },
+  "warnings": [
+    "超出本实测小直径比组；五次式为截断近似。",
+    "终端速度未由相邻计时段核实。",
+    "最近端部距离未知或小于一管径；此估计未包含端部效应。",
+    "球的居中条件待核实，或存在偏心。",
+    "温度未记录；跨实验对照需补充温度。",
+    "缺少完整输入半宽，黏度区间未定。"
+  ],
+  "calibration_speed_factor": 0.0787,
+  "calibration_implied_Pa_s": 1.1031040125064613,
+  "faxen_vs_calibration_error_pct": 45.849721982211086
+}

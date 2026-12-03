@@ -1,0 +1,5 @@
+whole-leg swap: True
+control-set baseline: True
+replacement missing: [(('B', 'F'), 1), (('C', 'A'), 1)]
+replacement extra: [(('B', 'A'), 1), (('C', 'F'), 1)]
+double traverse A→B: 2

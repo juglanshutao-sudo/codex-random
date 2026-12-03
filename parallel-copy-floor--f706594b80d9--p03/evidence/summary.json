@@ -1,0 +1,104 @@
+[
+  {
+    "n": 1,
+    "totals": {
+      "cases": 1,
+      "snapshot": 0,
+      "greedy": 0,
+      "optimum": 0,
+      "reachable_without_scratch": 1
+    },
+    "gaps": {
+      "0": 1
+    },
+    "kind_gaps": {
+      "permutation": {
+        "0": 1
+      },
+      "fanout": {}
+    },
+    "reachable_machine_states": {
+      "one_slot": 3,
+      "zero_slot": 1
+    }
+  },
+  {
+    "n": 2,
+    "totals": {
+      "cases": 4,
+      "snapshot": 8,
+      "greedy": 5,
+      "optimum": 5,
+      "reachable_without_scratch": 3
+    },
+    "gaps": {
+      "0": 4
+    },
+    "kind_gaps": {
+      "permutation": {
+        "0": 2
+      },
+      "fanout": {
+        "0": 2
+      }
+    },
+    "reachable_machine_states": {
+      "one_slot": 22,
+      "zero_slot": 3
+    }
+  },
+  {
+    "n": 3,
+    "totals": {
+      "cases": 27,
+      "snapshot": 99,
+      "greedy": 65,
+      "optimum": 59,
+      "reachable_without_scratch": 22
+    },
+    "gaps": {
+      "0": 21,
+      "1": 6
+    },
+    "kind_gaps": {
+      "permutation": {
+        "0": 6
+      },
+      "fanout": {
+        "0": 15,
+        "1": 6
+      }
+    },
+    "reachable_machine_states": {
+      "one_slot": 233,
+      "zero_slot": 22
+    }
+  },
+  {
+    "n": 4,
+    "totals": {
+      "cases": 256,
+      "snapshot": 1360,
+      "greedy": 902,
+      "optimum": 806,
+      "reachable_without_scratch": 233
+    },
+    "gaps": {
+      "0": 160,
+      "1": 96
+    },
+    "kind_gaps": {
+      "permutation": {
+        "0": 24
+      },
+      "fanout": {
+        "0": 136,
+        "1": 96
+      }
+    },
+    "reachable_machine_states": {
+      "one_slot": 3006,
+      "zero_slot": 233
+    }
+  }
+]

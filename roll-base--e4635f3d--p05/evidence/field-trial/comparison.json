@@ -1,0 +1,71 @@
+{
+  "frame": "01",
+  "crop": [
+    25,
+    28,
+    702,
+    472
+  ],
+  "pixels": 331344,
+  "method": "99.95% per-channel OD upper bound",
+  "before": {
+    "span_OD": 1.15,
+    "counts": {
+      "sensor_dark": [
+        0,
+        0,
+        0
+      ],
+      "sensor_light": [
+        0,
+        0,
+        0
+      ],
+      "above_base": [
+        0,
+        0,
+        0
+      ],
+      "output_white": [
+        1157,
+        1824,
+        2801
+      ],
+      "output_black": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "after": {
+    "span_OD": 1.308,
+    "counts": {
+      "sensor_dark": [
+        0,
+        0,
+        0
+      ],
+      "sensor_light": [
+        0,
+        0,
+        0
+      ],
+      "above_base": [
+        0,
+        0,
+        0
+      ],
+      "output_white": [
+        0,
+        0,
+        164
+      ],
+      "output_black": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

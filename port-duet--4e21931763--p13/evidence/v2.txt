@@ -1,0 +1,6 @@
+CLI rejects 4 output/output aliases and 6 input/output collisions, bytes intact
+dangling link, missing parent, directory and invalid execution leave earlier output intact
+injected second-publication failure rolls back changed and newly created first output
+valid two-file save/reopen/replay: sum 3, original inputs intact
+8 concurrent Linux CLI writers shared two destinations; final trace matches final net
+PASS

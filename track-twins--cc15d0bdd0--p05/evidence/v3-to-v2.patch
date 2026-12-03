@@ -1,0 +1,18 @@
+--- track_twins.py
++++ track_twins-v2.py
+@@ -222,13 +222,11 @@
+         raise ValueError("output directory already exists; choose a new directory")
+     root, lines = load_kml(source)
+     doc, report = convert(root, lines, source.name)
+-    del root, lines
+     with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
+         bundle = Path(staging) / "result"
+         bundle.mkdir()
+-        with (bundle / "audit.json").open("w", encoding="utf-8") as stream:
+-            json.dump(report, stream, ensure_ascii=False, indent=2)
+-            stream.write("\n")
++        (bundle / "audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
++                                          encoding="utf-8")
+         if len(doc):
+             ET.indent(doc)
+             ET.ElementTree(doc).write(bundle / "track.gpx", encoding="utf-8", xml_declaration=True)

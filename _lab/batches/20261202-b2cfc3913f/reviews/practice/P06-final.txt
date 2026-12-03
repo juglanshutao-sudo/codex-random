@@ -1,0 +1,79 @@
+snapshot 9452ab6f2acc76f0c1560cb19d84812bbe8bcf06 stableford-return--b2cf--p06 3d95fef14db4ddca69711df0ec896078495ebee9
+python 3.12.14 x86_64 project stableford-return--b2cf--p06
+$ python -B -m unittest -v 
+exit 0 stderr test_alternative_target_and_table_range (test_stableford.Scoring.test_alternative_target_and_table_range) ... ok
+test_bad_inputs_do_not_collapse_to_zero (test_stableford.Scoring.test_bad_inputs_do_not_collapse_to_zero) ... ok
+test_cards_and_course_can_be_unordered (test_stableford.Scoring.test_cards_and_course_can_be_unordered) ... ok
+test_cyclic_distribution_against_stroke_by_stroke (test_stableford.Scoring.test_cyclic_distribution_against_stroke_by_stroke) ... ok
+test_open_and_returned_holes (test_stableford.Scoring.test_open_and_returned_holes) ... ok
+test_published_card_every_column (test_stableford.Scoring.test_published_card_every_column) ... ok
+test_zip_roundtrip_and_tamper_detection (test_stableford.Scoring.test_zip_roundtrip_and_tamper_detection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.342s
+
+OK
+$ python -B stableford.py build samples/course.csv samples/cards.csv TEMP/round.zip 
+exit 0 stderr 
+$ python -B stableford.py show TEMP/round.zip 
+exit 0 stderr 
+player,handicap,phase,scored_holes,known_out,known_in,known_points,unresolved,differences,return_points,out_scored_holes,in_scored_holes
+Club-27,27,open,15,23,12,35,3,0,,9,6
+Club-Plus,+2,returned,18,17,15,32,0,1,32,9,9
+Table1,9,returned,18,17,18,35,0,0,35,9,9
+
+$ python -B stableford.py export TEMP/round.zip holes.csv TEMP/holes.csv 
+exit 0 stderr 
+paper 18 points and received shots matched 18 True
+plus (expected SI 17/18) [('17', '-1'), ('18', '-1')]
+$ python -B stableford.py build samples/course.csv TEMP/custom.csv TEMP/new.zip 
+exit 0 stderr 
+$ python -B stableford.py show TEMP/new.zip 
+exit 0 stderr 
+one empty vs pickup reopened player,handicap,phase,scored_holes,known_out,known_in,known_points,unresolved,differences,return_points,out_scored_holes,in_scored_holes
+Blank,0,open,0,0,0,0,18,0,,0,0
+Zero,0,open,1,0,0,0,17,0,,1,0
+
+$ python -B stableford.py export TEMP/new.zip summary.csv TEMP/summary.csv 
+exit 0 stderr 
+exported and parsed [{'player': 'Blank', 'handicap': '0', 'phase': 'open', 'scored_holes': '0', 'known_out': '0', 'known_in': '0', 'known_points': '0', 'unresolved': '18', 'differences': '0', 'return_points': '', 'out_scored_holes': '0', 'in_scored_holes': '0'}, {'player': 'Zero', 'handicap': '0', 'phase': 'open', 'scored_holes': '1', 'known_out': '0', 'known_in': '0', 'known_points': '0', 'unresolved': '17', 'differences': '0', 'return_points': '', 'out_scored_holes': '1', 'in_scored_holes': '0'}]
+$ python -B stableford.py build samples/course.csv TEMP/custom.csv TEMP/bad.zip 
+exit 1 stderr Error: cards.csv line 3: duplicate entry for Blank hole 1
+duplicate rejected output absent 1 True
+$ python -B stableford.py show TEMP/bad.zip 
+exit 1 stderr Error: packet failed recomputation: summary.csv
+$ python -B stableford.py --help 
+exit 0 stderr 
+two official returns cannot compare in V1 usage: stableford.py [-h] {build,show,export,compare} ...
+
+Reconcile one 18-hole individual Stableford round, using its agreed playing
+handicaps.
+
+positional arguments:
+  {build,show,export,compare}
+    build               import CSVs and write one review packet
+    show                recompute the packet and inspect a table
+    export              verify and copy one packet member
+    compare             recompute two packets and identify revisions
+
+options:
+  -h, --help            show this help message and exit
+
+$ stableford.py show /tmp/b2cf-frozen-945/stableford-return--b2cf--p06/demo/return.zip exit 0 
+legacy archive show (player,out count,in count,return) [('Club-27', '9', '6', ''), ('Club-Plus', '9', '9', '32'), ('Table1', '9', '9', '35')]
+$ stableford.py export /tmp/b2cf-frozen-945/stableford-return--b2cf--p06/demo/return.zip summary.csv TEMP/summary.csv exit 0 
+legacy export exact old bytes 215 version stableford-return/1
+$ stableford.py build samples/course.csv TEMP/cards.csv TEMP/new.zip exit 0 
+$ stableford.py show TEMP/new.zip exit 0 
+custom front/back counts {'NoneYet': (0, 0), 'Front': (1, 0), 'Back': (0, 1), 'Both': (1, 1), 'Returned': (1, 0)} known points zero and final unfilled for all
+$ stableford.py build samples/course.csv TEMP/cards.csv TEMP/revised.zip exit 0 
+new packet stableford-return/2
+$ stableford.py compare /tmp/b2cf-frozen-945/stableford-return--b2cf--p06/demo/return.zip TEMP/revised.zip exit 0 
+legacy vs new {'sources': {'course.csv': {'before': 'b05ffe21ae2159953a85c5a94b1ede1e34401cf482c976f09cd5666480a2e8d1', 'after': 'b05ffe21ae2159953a85c5a94b1ede1e34401cf482c976f09cd5666480a2e8d1', 'changed': False}, 'cards.csv': {'before': 'e4f2d49b824484ae74e7f8ccc170ec7a70c91e51a6b1887e10817daf11ac33ef', 'after': 'c5e2611a7249807c57aea76fa506d16a0f0f9520c9a9313e1897f72ef136fe2b', 'changed': True}}, 'holes': [{'player': 'Table1', 'hole': 10, 'changes': {'delta': {'before': 0, 'after': 1}, 'flag': {'before': '', 'after': 'points-differ'}, 'gross': {'before': 6, 'after': 5}, 'net': {'before': 5, 'after': 4}, 'points': {'before': 1, 'after': 2}, 'raw': {'before': '6', 'after': '5'}}}], 'summary': [{'player': 'Table1', 'changes': {'differences': {'before': 0, 'after': 1}, 'known_in': {'before': 18, 'after': 19}, 'known_points': {'before': 35, 'after': 36}, 'return_points': {'before': 35, 'after': 36}}}]}
+$ stableford.py build samples/course.csv TEMP/cards.csv TEMP/reorder.zip exit 0 
+$ stableford.py compare TEMP/revised.zip TEMP/reorder.zip exit 0 
+reordering changed 52 source line locations; zero changed standings
+$ stableford.py build samples/course.csv TEMP/cards.csv TEMP/roster.zip exit 0 
+$ stableford.py compare TEMP/reorder.zip TEMP/roster.zip exit 0 
+added/removed [('Added', {'before': None, 'after': 0}), ('Table1', {'before': 18, 'after': None})]
+$ stableford.py compare /tmp/b2cf-frozen-945/stableford-return--b2cf--p06/demo/return.zip TEMP/invalid.zip exit 1 Error: packet failed recomputation: holes.csv

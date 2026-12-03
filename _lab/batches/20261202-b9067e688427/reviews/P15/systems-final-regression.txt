@@ -1,0 +1,15 @@
+closure oracle: 27 presentations, 1039 targets, all orders, decisions and positive replays match
+mutation representative rejected: representative has wrong image or prefix
+mutation stabilizer deletion rejected: wrong stabilizer generators at layer 1
+mutation changed move node rejected: redundant generator
+mutation orbit deletion rejected: orbit not closed
+mutation cyclic word node rejected: bad DAG reference
+mutation truncated chain rejected: incomplete base
+CLI: factor direction, saved chain round trip, bounded playback, empty group, deep failure, malformed/duplicate input and exhausted budget passed
+proof budget 103: 0/32 steps both reachable; display cap 2 yields one step + usable saved chain
+pre-proof exhaustion: unknown, existing export intact; export I/O failure: certified stdout + exit 2
+12-piece noncommuting reversal: midpage, inverse, empty page, tail, exact/past end, invalid cursors passed
+compact inverse word 2^14500 (4365 decimal digits): direct midpoint and tail states, end clamp, tampered root passed
+26 physical puzzle CLI solve/save/check round trips agree with SymPy: {'reachable': 16, 'unreachable': 10}
+changed forward/self DAG ref: 2 {"status": "error", "reason": "bad DAG reference"}
+12-point reverse: visible 32 complete False program ids [18, 107, 103, 98, 92, 85, 77, 68, 55, 14, 12] default report fields ['chain_verified', 'next_offset', 'order', 'page_start', 'playback_complete', 'playback_stop', 'program', 'start_images', 'status', 'steps', 'trace', 'word_length']

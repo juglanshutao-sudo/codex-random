@@ -1,0 +1,21 @@
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /score.js HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /audio/harbor.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /audio/galley.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /audio/mono.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /audio/duet.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] code 404, message File not found
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [03/Dec/2026 11:34:18] "GET /audio/duet.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:19] "GET /audio/duet.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:19] "GET /audio/galley.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /audio/mono.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /audio/harbor.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /audio/harbor.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /audio/harbor.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /audio/harbor.wav HTTP/1.1" 206 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /index.html?missing HTTP/1.1" 200 -
+127.0.0.1 - - [03/Dec/2026 11:34:20] "GET /score.js HTTP/1.1" 200 -
+{'engine': '156.0.8078.79', 'origin': 'local HTTP', 'first_play_advanced': True, 'before_switch_s': 68.25, 'after_switch_s': 68.7, 'pause_stable_s': 68.75, 'keyboard_seek_s': 0.05, 'score_rows': 6, 'mobile_width': 375, 'mobile_overflow': False, 'missing_audio_status': '当前声部未能载入，请检查 audio 文件夹', 'uncaught_errors': []}

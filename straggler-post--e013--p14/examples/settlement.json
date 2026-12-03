@@ -1,0 +1,16 @@
+{
+  "horizon": 8,
+  "initial": {"desk": 0, "clearing": 0, "ledger": 0},
+  "rules": {
+    "opening": {"op": "set"},
+    "adjust": {"op": "add"},
+    "quote": {"op": "add", "send": {"to": "clearing", "kind": "settle", "delay": 1, "value": "state"}},
+    "settle": {"op": "add", "send": {"to": "ledger", "kind": "book", "delay": 1, "value": "state"}},
+    "book": {"op": "add"}
+  },
+  "roots": [
+    {"id": "opening", "t": 2, "to": "desk", "kind": "opening", "value": 8},
+    {"id": "quote", "t": 5, "to": "desk", "kind": "quote", "value": 2},
+    {"id": "correction", "t": 3, "to": "desk", "kind": "adjust", "value": 7}
+  ]
+}

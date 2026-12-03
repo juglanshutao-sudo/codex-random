@@ -1,0 +1,736 @@
+[
+  {
+    "slot": "P01",
+    "slug": "sill-balance",
+    "title": "岸槛上的静水",
+    "category": "F",
+    "purpose": "水动力学学习者量化非平底网格上的伪波与真波。",
+    "action": "更改底形、水深和扰动幅值，重放两种通量更新的岸线和误差。",
+    "mechanism": "一维 Saint-Venant 有限体积、Rusanov 通量、界面静水重构与两侧压力补偿，对照中心底坡源项。",
+    "io": "河床剖面、自由液面、时间、网格 → 水深/流量轨迹、湿区守恒、伪流强度及可检出的扰动幅值。",
+    "distinct": [
+      "flux-depth--d389ba24--p02 为热流反演；volume-ledger--7e91ac--p02 为静态网格间投影；stillwater-moorings 为离散泊船游戏。"
+    ],
+    "risks": [
+      "干点除零、开边界排水、以截零掩盖质量丢失；优先反射壁并记录负深及质量余额。",
+      "静水均衡和真实小扰动的可辨性须用同网格、同时间且独立的参照量比较。"
+    ],
+    "unknown": "底阶高度、岸线和网格尺度如何改变未平衡源项的伪信号门槛？",
+    "verify": "分段水平自由面、平底 Ritter 或 Stoker 初值在边界影响前的解析对照；网格加密、反射与初值扰动匹配。",
+    "conditions": [
+      "网格32/64/128",
+      "光滑丘/台阶/露顶滩",
+      "零扰动与多数量级扰动",
+      "全湿/局部干",
+      "平底独立参照"
+    ],
+    "value": "揭示何时网格细化仍无法在给定时间窗识别微小水波。",
+    "refs": [
+      "Audusse et al. 2004, A Fast and Stable Well-Balanced Scheme with Hydrostatic Reconstruction for Shallow Water Flows, DOI 10.1137/S1064827503431090；取重构与分侧压力公式，补可重放阶槛参数扫描。",
+      "Delestre et al. 2013, SWASHES, DOI 10.1002/fld.3741；借解析真值，补成对误差与波高门槛。",
+      "Clawpack Riemann Book, The shallow water equations, https://www.clawpack.org/riemann_book/html/Shallow_water.html ；参照平底解与波速，补非平底相同初值比较。"
+    ]
+  },
+  {
+    "slot": "REJECTED-P02",
+    "slug": "retarder-rank",
+    "title": "转动波片的测量盲区",
+    "category": "F",
+    "purpose": "光学学习者辨别偏振测量中无法辨识的 Stokes 分量。",
+    "action": "设波片延迟与采样角，从强度表重建偏振态并检查退化。",
+    "mechanism": "Mueller 波片和分析器、四分量强度调制矩阵、最小二乘与秩/奇异值。",
+    "io": "角度、延迟、偏振态 → 光强、秩、条件数与误差。",
+    "distinct": [
+      "polar-room 是多层薄膜彩色拼贴，fringe-wash 是相干带宽变化；本题求测量可辨识性。",
+      "同期 fringe-detune 估计多帧干涉相位步长，本课题是转动延迟器的 Stokes 观测矩阵、秩与噪声放大。"
+    ],
+    "risks": [
+      "固定 Stokes 旋向约定；区分噪声、模型失配及退化。",
+      "角度零位及旋向的约定会混淆偏振分量的符号，须用独立 Jones 正向模型校核。"
+    ],
+    "unknown": "采角数相同，哪些角组或实际延迟会使某一分量完全丢失？",
+    "verify": "无偏/线偏/圆偏解析信号与显式零空间见证。",
+    "conditions": [
+      "均匀/聚簇/对称角",
+      "四分之一/二分之一/偏离标称",
+      "标定正确/错误",
+      "有无噪声"
+    ],
+    "value": "提供可复现的测量几何退化案例。",
+    "refs": [
+      "Dennis H. Goldstein, Polarized Light, 3rd ed.；借Mueller测量式，补盲区见证。",
+      "Collett, Field Guide to Polarization, SPIE；借Stokes几何，补角组扫描。",
+      "NIST SCATMECH Mueller Matrix library, https://pages.nist.gov/SCATMECH/ ；借通用矩阵接口，补四参数重建比较。"
+    ]
+  },
+  {
+    "slot": "P03",
+    "slug": "prefix-window",
+    "title": "前缀之外的载波",
+    "category": "F",
+    "purpose": "数字通信学习者判断多径中接收窗口在何种偏移下保留正交。",
+    "action": "改前缀长度、FFT 窗起点与载波频偏，在连续符号流中测等化后 EVM。",
+    "mechanism": "确定性 QPSK 多符号串的 IFFT/CP、跨符号线性卷积、时窗 DFT 与单抽头均衡，对比无 ISI 的循环卷积理想。",
+    "io": "多径抽头、前缀、偏移、频偏 → 分载波误差、相位校正前后 EVM 及理论许可窗口。",
+    "distinct": [
+      "lost-bit--d389ba24--p16 用 VT 纠单个删码，本题测连续波形的跨符号串扰。"
+    ],
+    "risks": [
+      "零保护导致错误测试通过；使用不同相邻符号；排除频响零点并单列，分清残余相位和串扰。",
+      "FFT 窗相移与 ICI 有不同的 EVM 测量口径；显式区分已知信道和噪声。"
+    ],
+    "unknown": "多余前缀可供移动的确切窗口多宽？窗口边界的误差如何依抽头功率、数据与载波频偏而变？",
+    "verify": "纯延迟精确相位斜率、整符号平坦信道、随机种子重放；独立时域非循环卷积对照对角化预测。",
+    "conditions": [
+      "早/准/晚窗口",
+      "CP 0/短/恰够/有余量",
+      "单径/双径/深凹",
+      "频偏0/0.05/0.25载波",
+      "多种相邻QPSK数据"
+    ],
+    "value": "直接区别可逆时移相位和破坏正交的干扰。",
+    "refs": [
+      "Tse & Viswanath, Fundamentals of Wireless Communication, ch.3, https://web.stanford.edu/~dntse/wireless_book.html ；取循环卷积模型，补窗口扫描。",
+      "van de Beek et al. 1997, ML estimation of time and frequency offset in OFDM systems, DOI 10.1109/78.599949；参照时间/频率误差分类，补已知参数隔离实验。",
+      "GNU Radio, OFDM Cyclic Prefixer, https://wiki.gnuradio.org/index.php/OFDM_Cyclic_Prefixer ；参照发射块工作流，补跨符号接收误差归因。"
+    ]
+  },
+  {
+    "slot": "P04",
+    "slug": "curve-hedge",
+    "title": "曲线移动后的久期",
+    "category": "F",
+    "purpose": "固定收益课程学习者测量久期匹配在曲线扭转下保留的现值误差。",
+    "action": "输入零息现金流期限和合成即期曲线，扫描平移、扭转与凸起，比较资金匹配、久期匹配、关键期限对冲。",
+    "mechanism": "贴现现金流解析梯度、分段线性关键期限基函数与线性敞口匹配，对大幅变动独立重新定价。",
+    "io": "资产现金流、负债现金流和曲线 → 配置、基点价值、全价盈余误差与冲击曲线。",
+    "distinct": [
+      "目录及登记未找到久期、现金流折现、固定收益或关键期限相关项目。"
+    ],
+    "risks": [
+      "明确连续复利、曲线插值、权重可空、仅作合成现金流比较；病态或不可行单列。",
+      "零现值负债两侧的相对误差缺少稳定分母；多因子匹配有病态权重。"
+    ],
+    "unknown": "加期限约束是否总会降低非线性重定价误差，何种期限错配和冲击使排序颠倒？",
+    "verify": "零冲击现值、精确同现金流复制、中心差分梯度以及正负冲击对称性阶次；留出非基函数形状。",
+    "conditions": [
+      "平移/扭转/蝶形/局部凸起",
+      "1/25/100/250bp",
+      "资产跨度覆盖/不覆盖负债",
+      "平坦与倾斜曲线",
+      "同现金流精确复制"
+    ],
+    "value": "可重现地划清一阶保护的适用区间。",
+    "refs": [
+      "Redington 1952, Review of the Principles of Life-Office Valuations, DOI 10.1017/S0020268100052811；取现值与久期匹配条件，补非平移冲击。",
+      "Thomas S. Y. Ho 1992, Key Rate Durations: Measures of Interest Rate Risks, DOI 10.3905/jfi.1992.408049；取分节点敏感度，补独立曲线冲击误差。",
+      "QuantLib, https://www.quantlib.org/ ；参照收益曲线与现金流定价范式，补小模型可手算重定价证据。"
+    ]
+  },
+  {
+    "slot": "ALT1",
+    "slug": "shade-race",
+    "title": "写屏障照明试验",
+    "category": "G",
+    "purpose": "运行时开发者定位增量标记中发生变异时的可达对象回收风险。",
+    "action": "输入小堆的指针迁移与标记步骤，求最短漏标轨迹并重放。",
+    "mechanism": "显式状态广搜比较无屏障、Dijkstra 插入屏障与 Yuasa 删除屏障，逐写入保留/转移指针的局部根显式建模并按真实可达图校验。",
+    "io": "有向堆、根及合法变异动作 → 最短漏标反例、保留不可达对象数、扫描和着色代价。",
+    "distinct": [
+      "history-witness--d5305138--p12 测并发对象的线性化；本题检验堆对象生存与不同屏障的代价。"
+    ],
+    "risks": [
+      "局部根若隐式消失，会造假反例；须声明根更新屏障/固定根和合法来源。",
+      "必须用独立于实现的样例区分表面成功与错误的结果。"
+    ],
+    "unknown": "插入与删除屏障在哪些交错都保持安全，但在浮动垃圾和工作量上产生可构造的分离？",
+    "verify": "独立重放器用 DFS 检查终态活性；穷举界内模态与可手算堆；保存最短轨迹和探索界。",
+    "conditions": [
+      "链/菱形/环",
+      "迁移/仅删除/复制后删除",
+      "扫描交错深度",
+      "2至5节点及工作量上限",
+      "无变异基线"
+    ],
+    "value": "让教学者逐步复现漏标、理解安全和保留代价可分离的原因。",
+    "refs": [
+      "Dijkstra et al. 1978, On-the-fly garbage collection: An exercise in cooperation, DOI 10.1145/359642.359655；借不变量，补可见反例搜索。",
+      "Yuasa 1990, Real-time garbage collection on general-purpose machines, DOI 10.1016/0164-1212(90)90084-Y；取删除屏障思路，量化浮动垃圾。",
+      "The Garbage Collection Handbook, https://gchandbook.org/ ；借并发标记术语与工程取舍，补有限小堆的穷举范围声明。"
+    ]
+  },
+  {
+    "slot": "P02",
+    "slug": "arch-turn",
+    "title": "浅拱的折返平衡线",
+    "category": "F",
+    "purpose": "结构力学学习者找到荷载控制无法追踪的浅拱失稳段。",
+    "action": "调矢高跨比和步长，逐点追踪双杆桁架平衡曲线。",
+    "mechanism": "两根弹性铰接杆的几何非线性力平衡，比较定荷载 Newton 与位移参数化；用切线零点找极限点。",
+    "io": "几何和加载步序 → 载荷位移曲线、跳枝记录、收敛残差与极限点。",
+    "distinct": [
+      "鞍点等高线为双线性标量格的等值线拼接，此题是退化刚度附近结构分支追踪。"
+    ],
+    "risks": [
+      "限静态理想对称模型；区分数值跳枝与动力跳跃。",
+      "必须保留可识别的失败条件并在数据边界验证。"
+    ],
+    "unknown": "近极限点的哪类初值和步长会导致载荷控制退回原枝、停滞或选错平衡？",
+    "verify": "显式载荷位移曲线、切线解析式与有限差分、多解根计数。",
+    "conditions": [
+      "三种矢跨比",
+      "极限点前后与精确极值",
+      "多种荷载步长与迭代初值",
+      "位移控制/荷载控制"
+    ],
+    "value": "让读者判断收敛残差和分支正确性之间的差异。",
+    "refs": [
+      "M. A. Crisfield 1981, A fast incremental/iterative solution procedure that handles snap-through, DOI 10.1016/0045-7949(81)90108-5；参照极限点难题，补显式二杆真值。",
+      "Riks 1979, An incremental approach to the solution of snapping and buckling problems, DOI 10.1016/0020-7683(79)90081-7；借路径跟踪动机，补逐步跳枝证据。",
+      "OpenSees Displacement Control, https://opensees.github.io/OpenSeesDocumentation/user/manual/analysis/integrator/DisplacementControl.html ；参照控制自由度，补载荷控制同一模型的参数扫描。"
+    ]
+  },
+  {
+    "slot": "P05",
+    "slug": "baseflow-turns",
+    "title": "河流基流分割台",
+    "category": "C",
+    "purpose": "水文分析员将测站逐日实测流量拆成估计基流与快流，逐日检查转折点和可估范围。",
+    "action": "导入 USGS 测站日均流量，选定连续分析时段与分块参数，导出基流、快流、转折证据和水文过程图。",
+    "mechanism": "按连续观测段划定不重叠 N 日块，取块内最低日，与左右邻块作因子判据，按转折日间隔插值并用实测流量封顶；仅对可估支撑区间积分得 BFI。",
+    "io": "USGS 日均流量 CSV → 日分割 CSV、逐块依据、基流/快流水文过程 SVG 与累计 BFI。",
+    "distinct": "duration-yearbook 计算概率历时曲线、salt-pulse-discharge 用示踪物反推总流量；本项顺时间分解基流与快流，缺日切段并显式给出支撑区间。",
+    "risks": "窗口起点和边界外插影响结果；重复或遗漏日期、负值、零流量、平手极小值均需明确处理。",
+    "unknown": "真实 365 日记录是否有充足连续支点，并和公布月流量匹配。",
+    "verify": "Difficult Run 2002 水年日均数据对原表月总与极值；手算转折、限幅、守恒、缺日断开和覆盖；开源 lfstat 方法或独立算法对照。",
+    "conditions": "单站单单位日均数，未有足够支点的日子不报基流；估算为经验过程分解。",
+    "value": "为批量复核与复现提供每个分量与转折点，而非仅一项年度总数。",
+    "refs": [
+      {
+        "name": "USGS Groundwater Toolbox",
+        "url": "https://pubs.usgs.gov/tm/03/b10/pdf/tm3-b10.pdf",
+        "gap": "工具说明给出分段5天、因子0.9和日分量CSV；本工具补全天候离线逐块判据。"
+      },
+      {
+        "name": "lfstat baseflow",
+        "url": "https://rdrr.io/cran/lfstat/man/baseflow.html",
+        "gap": "参照程序使用极小值转折和线性插值；比对无法估计的首末范围及总量。"
+      },
+      {
+        "name": "USGS 工程应用",
+        "url": "https://pubs.usgs.gov/publication/sir20245093/full",
+        "gap": "应用报告给出径流/基流分解的真实目标和0.9阈值；本工具输出缺日边界和参与计算的区间。"
+      },
+      {
+        "name": "真实站数据",
+        "url": "https://pubs.usgs.gov/wdr/WDR-VA-02-1/pdf/section_4.pdf#page=90",
+        "gap": "第132页 Difficult Run 全年实测日值与月合计可对照。"
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "slug": "capo-bandbook",
+    "title": "乐队变调双谱夹",
+    "category": "C",
+    "purpose": "排练前给吉他和无变调夹乐手生成同一首歌的按法谱、实音谱。",
+    "action": "打开 ChordPro 歌谱，指定升降半音和演奏变调夹，导出对应两份可打印/可再编辑的谱。",
+    "mechanism": "保留歌词和节标，分解和弦根、性质与 slash bass；结合原 capo、转调、目标 capo 做两个十二音级转移并重写元数据。",
+    "io": "原版 .cho/.chopro → 双份 .cho 与可打印排练页。",
+    "distinct": "既有 reed-map 做采样、和声翻页簿做声部路径，本项按歌词位置同时生成两个合奏声部的谱面。",
+    "risks": [
+      "把和弦扩展的斜线误判为低音；非音符注释、作者和歌词损坏；源文件内多次改调。",
+      "行内和弦和斜杠低音一起转调后，歌词对齐及合奏声部的实际音高都要成立。"
+    ],
+    "unknown": "需圈定官方 directives 子集，明确未支持的移调/定义指令。",
+    "verify": "导入官方入门歌曲；以 slash chord、元数据、Unicode 和负数变调验证双谱所有根音/低音的实音相等。",
+    "conditions": "支持原 capo 和目标 capo；未知和弦明确诊断，不生成错误的部分双谱。",
+    "value": "用同一首排练歌为吉他与贝斯交付同步的和弦及歌词。",
+    "refs": [
+      {
+        "name": "ChordPro decapo 操作",
+        "url": "https://www.chordpro.org/chordpro/using-chordpro/",
+        "gap": "官方明确举出贝斯配合变调夹示例；项目一次交付两位乐手的文件。"
+      },
+      {
+        "name": "ChordPro Preview Tasks",
+        "url": "https://chordpro.org/chordpro/chordpro-gui-tasks/",
+        "gap": "现有预览支持升降与记谱策略，项目加实音等价验证。"
+      },
+      {
+        "name": "ChordPro 指令与例谱",
+        "url": "https://www.chordpro.org/chordpro/chordpro-introduction/",
+        "gap": "以可再编辑文本和公开示例对齐输入、保留歌词锚点。"
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "slug": "grid-confirmed",
+    "title": "电台通联方格成绩单",
+    "category": "C",
+    "purpose": "VHF 操作者从自己的日志提取每一波段首次联络和已确认的 Maidenhead 方格，准备材料。",
+    "action": "导入 ADIF，选择本台地点及波段，检查每个方格的代表 QSO、确认来源和待补记录，导出方格表。",
+    "mechanism": "按 ADI 长度解析，规范四位定位格，按地点/波段/格区折叠、保留证据 QSO；对 VUCC_GRIDS 的二/四相邻关系和确认信息显式校验。",
+    "io": "ADI 日志 → 方格 CSV、证据清单或打印页。",
+    "distinct": "qso-stitch/reciprocal-log 做两个日志的一对一匹配；本项对单台日志地理方格归并并输出追踪表。",
+    "risks": [
+      "纸卡与 LoTW 记录证明范围不同，卫星与地面规则不同，未确认为已收证的误报。",
+      "多次通信确认状态可能不一致，一格被多呼号激活时输出应追溯确认记录。"
+    ],
+    "unknown": "本地标识地点字段是否可用；本工具只报告输入日志自述确认，非 ARRL 审批。",
+    "verify": "导入 ADIF 官方公开测试文件；另外核对四角格、同格复联、双波段、已联络但未确认。",
+    "conditions": "示例可离线运行；资料不足归入待补，唯一本台活动地点/地面通讯范围明确。",
+    "value": "从成百上千记录快速生成有证据的方格进度表。",
+    "refs": [
+      {
+        "name": "ARRL VUCC 工作流及记录单",
+        "url": "https://www.arrl.org/vucc/",
+        "gap": "官方要求按波段和格区审查；本地表补上可追溯代表记录。"
+      },
+      {
+        "name": "LoTW 确认与方格规则",
+        "url": "https://lotw.arrl.org/lotw-help/frequently-asked-questions/?lang=en",
+        "gap": "官方重视确认者签名地点；工具区分日志标记与正式认可。"
+      },
+      {
+        "name": "ADIF 规范示例档",
+        "url": "https://www.adif.org/316/ADIF_316_Resources.htm",
+        "gap": "官方提供机器测试 ADI；项目从字段构造可交付的格区工作表。"
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "slug": "freeze-window",
+    "title": "测站无冻期年历",
+    "category": "C",
+    "purpose": "种植者、推广员用本地测站多年逐日最低气温，复盘不同阈值下的末次春冻、首次秋冻与连续无冻天数。",
+    "action": "导入实测站 GHCN 日最低温，指定冻结阈值和试种起止月日，导出年历并计算历史上整个试种窗口无冻结的年份比例。",
+    "mechanism": "按北半球春/秋窗口追踪阈值交叉日，通过缺日与质量标记界定可判和未知区间；对每个试种日期范围做全窗口包含判定及三态经验计数。",
+    "io": "GHCN-D .dly 或标准化 CSV、可配置阈值和栽植区间 → 各年初终冻结日、无冻季长、窗口命中/未命中/未知及统计 CSV。",
+    "distinct": "degree-slice 对温度曲线积分算积温，本项围绕离散冻日和逐年栽植区间的完整覆盖。全登记已查无冻期、终霜、first/last freeze 均无相同项目。",
+    "risks": "把气象站气温冻结误写地表霜，把缺测/无冻混同；闰日和相等温度处理，未观测日不得作无冻结日。",
+    "unknown": "长期测站资料中完整样本比例，按年份带出缺日。",
+    "verify": "锁定 GHCN 原始开放站文件与许可证、节选若干完整年；用公开 COOP 站冻期范围对照，并用缺温、已观察冻日、闰年、无冻年的手算复核。",
+    "conditions": "北半球，春期1月1日—7月31日、秋期8月1日起；以气温低于或等于阈值作为事件，完整年份不足时公布分类分母。",
+    "value": "能回答某一具体播种至收获窗口在该测站多少年遭遇冻结，并给出可查的日温证据。",
+    "refs": [
+      {
+        "name": "NWS Spring Freeze Decision Support",
+        "url": "https://www.weather.gov/abr/SpringFrostFreezeDSSPage",
+        "gap": "官方公开多个阈值及站点概率，工具补逐年试种窗口命中证据。"
+      },
+      {
+        "name": "NOAA 先冻日农业用途",
+        "url": "https://www.ncei.noaa.gov/news/when-expect-first-fall-freeze",
+        "gap": "官方面向农业的秋冻日期说明；本项让用户选整段日期并得到实测回放。"
+      },
+      {
+        "name": "GHCN-D 原始站点文件",
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/",
+        "gap": "真实可重算日温资料和质量旗；逐年对照及明确缺测。"
+      }
+    ]
+  },
+  {
+    "slot": "ALT1",
+    "slug": "softbreak-press",
+    "title": "软连字符排字台",
+    "category": "C",
+    "purpose": "电子书编辑将可复原的断词标记应用到指定语言正文。",
+    "action": "加载明文、公开 TeX 断词表和例外字，检查断点并导出。",
+    "mechanism": "Liang 多模式位置最大值叠加，应用奇偶判定及左右最短片段。",
+    "io": "UTF-8 文本与 hyph 表 → 带 U+00AD 文本和逐字断点。",
+    "distinct": "hyphen-lab 用感知器学习断点，本项根据明确的语言发行表排正文并保留人工例外。",
+    "risks": [
+      "特定表许可及编码；大小写扩张。",
+      "必须用独立于实现的样例区分表面成功与错误的结果。"
+    ],
+    "unknown": "选定一种 UTF-8 表并确认可再分发。",
+    "verify": "与官方断词例外及成熟排版器核对，删除插入软连字符应恢复原文。",
+    "conditions": "单语言英文，IR 支持的模式和字符集公开。",
+    "value": "能直接交付排版字符文件和编辑字典。",
+    "refs": [
+      {
+        "name": "CTAN hyph-utf8",
+        "url": "https://www.ctan.org/pkg/hyph-utf8",
+        "gap": "获取语言规则。"
+      },
+      {
+        "name": "TeX hyphenation source",
+        "url": "https://github.com/hyphenation/tex-hyphen",
+        "gap": "选取可授权的实际模式/例外文件。"
+      },
+      {
+        "name": "W3C soft hyphen",
+        "url": "https://www.w3.org/TR/html4/struct/text.html",
+        "gap": "输出可在排版中选择的 U+00AD。"
+      }
+    ]
+  },
+  {
+    "slot": "ALT2",
+    "slug": "corn-heatlog",
+    "title": "玉米积温季历",
+    "category": "C",
+    "purpose": "农技人员从实测日温重算播后累计有效积温和首次阈值日。",
+    "action": "导入 NOAA 日最高/最低气温，选播期、阈值，导出日积温及里程碑。",
+    "mechanism": "按 NOAA 玉米 50/86 °F 限幅，日步长累积；缺日后明确标识下界或中断，不伪造达标日期。",
+    "io": "GHCN-D 日值 → 度日曲线、阈值时间 CSV。",
+    "distinct": "近邻是气象质量/流量，项目围绕播期起算与可证阈值日期。",
+    "risks": [
+      "摄华氏换算、缺日、错误质量旗与多年跨年。",
+      "必须保留可识别的失败条件并在数据边界验证。"
+    ],
+    "unknown": "选择 GHCN 文件形态和温度单位并锁定版本。",
+    "verify": "与 NOAA 定义逐日手算及真实站点序列复验，测试跨年和缺日。",
+    "conditions": "种植者给出阈值；严格拒绝不明单位。",
+    "value": "无需联网保留任何农田位置即可由本地气象记录重算。",
+    "refs": [
+      {
+        "name": "NOAA CPC 玉米积温说明",
+        "url": "https://cpc.ncep.noaa.gov/products/analysis_monitoring/cdus/degree_days/gdd.shtml",
+        "gap": "定义阈值。"
+      },
+      {
+        "name": "GHCN-D 日值下载",
+        "url": "https://www.ncei.noaa.gov/access/search/datasets/daily-summaries/",
+        "gap": "提供真实站点数据。"
+      },
+      {
+        "name": "NOAA GHCN 原始文件",
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/",
+        "gap": "参照输入说明及质量旗，项目支持选季输出。"
+      }
+    ]
+  },
+  {
+    "slot": "REJECTED-P05",
+    "slug": "reach-duration",
+    "title": "河站流量历时台",
+    "category": "C",
+    "purpose": "流域分析员为测站的指定年月制作观测期流量历时表，比较低流量区间和季节差异。",
+    "action": "导入 USGS 日均流量，选站、日期或月份，导出超越概率逐秩表和曲线。",
+    "mechanism": "限定 00060/00003 和单站单单位，按日选取有效观测降序排列，使用 Weibull i/(n+1) 绘图位置；输出缺日、并列区间和不外推的概率内插。",
+    "io": "USGS 日值 CSV 或 OGC GeoJSON → 排名 CSV、SVG、质量信息。",
+    "distinct": [
+      "water-level/correction 近邻 wellhead-compass 由压力估水位，bottle-flags 解瓶样标识，本项计算日流量的经验频率。",
+      "同期 wading-section 和 salt-pulse-discharge 从现场观测反推一次流量；本品用已发表的测站日均值对季节和超越概率制表。"
+    ],
+    "risks": [
+      "单位、负流、缺日、重复与统计量混杂；季节覆盖不均。",
+      "季节截取与 USGS 水文年要跨日历年，重复观测、相同流量和漏测不得混作零流量。"
+    ],
+    "unknown": "实测文件版本的日期/批准标记字段；同日多序列选择。",
+    "verify": "真实 USGS 测站时间切片加独立小数组手算，验证极值、并列、筛选、缺口及出界。",
+    "conditions": "接受闭区间年月筛选并记录覆盖率，分析量明列单位和日期，不把样本曲线当预测。",
+    "value": "把公开日值生成可重算的枯丰分布图并带走每个落点。",
+    "refs": [
+      {
+        "name": "USGS 日均数据 API 和 CSV 字段",
+        "url": "https://water.code-pages.usgs.gov/dataRetrieval/reference/read_waterdata_daily.html",
+        "gap": "提供真实数据和字段，项目串起筛选、计算与交付。"
+      },
+      {
+        "name": "USGS 流量历时计算方法",
+        "url": "https://pubs.usgs.gov/publication/sir20255027/full",
+        "gap": "采用明示的 Weibull 排位，项目提供日期和覆盖证据。"
+      },
+      {
+        "name": "USGS SWToolbox",
+        "url": "https://pubs.usgs.gov/tm/04/a11/tm4a11.pdf",
+        "gap": "桌面水文统计套件；项目集中本地文件和透明逐秩导出。"
+      }
+    ]
+  },
+  {
+    "slot": "REJECTED-P08",
+    "slug": "regatta-discard",
+    "title": "帆船系列赛弃分台",
+    "category": "C",
+    "purpose": "帆船俱乐部记录员从各轮已裁定的分数重算系列榜，并说明同分名次怎样产生。",
+    "action": "导入每船每轮分数、弃分额度及不可弃标记，导出附各轮计入状态和同分理由的比赛成绩。",
+    "mechanism": "精确十进制分值，按 A2 弃最坏可弃分（同分弃较早轮），按 A8.1 计入分排序，再按 A8.2 从末轮回看全部分。",
+    "io": "sailwave 公开成绩抄录的 race-points CSV → 排名 CSV、打印结果单、同分证据。",
+    "distinct": "Berger Desk / score-tie 以棋类对手和累计对局破同分，本项用帆船弃分与反向逐轮计分。",
+    "risks": [
+      "DNE 不可弃；红ress、未赛和罚分不可猜；非标准 regatta 定制规则。",
+      "多轮弃分与 DNC、DNS 以及 A8.1/A8.2 的适用顺序影响同分船队名次。"
+    ],
+    "unknown": "需核对真实比赛为单级同一队列，记录赛会公布的弃分数与裁定分。",
+    "verify": "Sailwave 已发布分项重算 Nett/Rank，另测 A8.1、A8.2 用弃分轮解同分及真并列。",
+    "conditions": "同批输入限定一支船队和标准 A8；由用户明示弃分数，保存所有裁定分。",
+    "value": "现场拿到可发布名次，还能回答为何两船同分却分先后。",
+    "refs": [
+      {
+        "name": "World Sailing 2025–2028 附录 A",
+        "url": "https://d7qh6ksdplczd.cloudfront.net/sailing/wp-content/uploads/2024/07/05091216/RRS-2025-2028-Final.pdf",
+        "gap": "提供裁定规则，项目暴露逐船逐轮推导。"
+      },
+      {
+        "name": "Sailwave 计分配置",
+        "url": "https://www.sailwave.com/download/sailwave/Sailwave_User_Guide-2025%20V16.pdf",
+        "gap": "完整赛事软件需要配置；项目聚焦裁定后分数重算与证明。"
+      },
+      {
+        "name": "Sailwave 公开赛事文件",
+        "url": "https://sailwave.com/results/",
+        "gap": "作为实赛公开排名和分数采集入口，复核最终名次。"
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "slug": "gather-lines",
+    "title": "合队之线 · Gather Lines",
+    "category": "B",
+    "purpose": "让双人棋玩家体验 Lines of Action 中一着改变全线步幅与连通性的策略",
+    "action": "选择行外围棋子，读出整条直线的棋子总数，按该距离跃过己子或吃掉敌子，以八邻连通全军取胜。可从定式、原创残局或常规开局挑战电脑与同机朋友。",
+    "mechanism": "八向走直线，移动距离等于移动前该整线双方棋子数；能越己子、不能越敌子、落点可吃敌。每步重新计算两军八邻连通块，采用同时成团时行棋方胜的规则。",
+    "io": "八路棋盘与走法 → 计线/封路说明、连通分区图、赛果与可重放棋谱",
+    "distinct": "Relay Hex 通过放置新子完成跨边连接，山坡围虎用局部跳吃；此项目以全线的动态子数决定既有棋子的步幅，获胜取决于整军归为一团。当前目录与更新后 registry 检索 Lines of Action、行动棋、合群棋、数子走、全线棋子均无同机制。",
+    "risks": "对角线须计两端，目的地敌子可吃而途经的不可越；连通含对角线；选定同时连通与循环局面的本地赛制。",
+    "unknown": "局面中取走一枚敌子会不会反让对方连通，能否提前显示这种风险并用独立算法证实。",
+    "verify": "独立坐标枚举对照各方向的全线计数、合法着与连通分组；手工残局验证吃子致对手胜、同时连通和连通终局。浏览器实际完成一局、回放和手机版操作。",
+    "conditions": "本地离线浏览器，原生 HTML/CSS/JS，无图片或账号依赖。",
+    "value": "玩家可在同一盘上学会预读全线拥挤程度与队形，无须懂坐标即可从残局开始。",
+    "refs": [
+      "Boardspace, Lines of Action rules：核对完整走法、目标与棋盘，加入投影计数和教学残局。",
+      "Claude Soucie, Lines of Action 收录于 Sid Sackson, A Gamut of Games：参照原作交互并明确采用的同时连接规则。",
+      "Ludii, Lines of Action：交叉检查开局、移动限制与邻接连接，加入可观察的连通分区。"
+    ]
+  },
+  {
+    "slot": "REJECTED-P09",
+    "slug": "basalt-run",
+    "title": "玄武岩直道 · Basalt Run",
+    "category": "B",
+    "purpose": "双人棋爱好者体验夏威夷 Kōnane 的逼停策略",
+    "action": "从原创残局或六路整盘入局，选本方棋子、直线连跳的落点，与同机朋友或电脑决胜并逐步回放",
+    "mechanism": "黑白交错布盘，开局黑取允许的角或中心黑子、白取其正交相邻白子。之后必须直线跨敌子落空格，每次移去被越过的敌子，可在同方向任一合法跳后停步。无步者负。",
+    "io": "棋位和走法 → 新局面、吃子轨迹、终局、可复演棋谱",
+    "distinct": "山坡围虎为非对称布子与对角围堵，Marble Parish 为单人留一子。此处双人交替削弱对方行动力，连跳惯性方向直接决定胜负。",
+    "risks": [
+      "开局与通行规则版本需明确，连跳中不能转弯或跳友子。",
+      "连跳允许提前停止但不可中途转向，合法开局与重开存档都应复核。"
+    ],
+    "unknown": "小盘末段最优停点能否用穷举证明并在人机玩法中体现",
+    "verify": "固定示例覆盖开局取子限制、两种停点、不能转弯，无步负。独立穷举对照残局胜负并通过正常入口打一局、回放校验整盘。",
+    "conditions": "本地 Python 或离线网页，无帐号、素材及服务依赖。",
+    "value": "有文化来源的完整棋局，复盘能实际看懂多吃一步的代价。",
+    "refs": [
+      "GamesCrafters, Kōnane：核对开局与直线连跳，补原创残局教学。",
+      "BoardGameGeek, Kōnane：参考可读棋盘与基本规则，加入分步回放。",
+      "Elwyn Berlekamp 等，Winning Ways for Your Mathematical Plays：借鉴终局分析，补可复验的小盘最优步。"
+    ],
+    "eliminated": "20261202-713f199d/P10 已登记同机制"
+  },
+  {
+    "slot": "P10",
+    "slug": "borrowed-shadows",
+    "title": "灯下少一色 · Borrowed Shadows",
+    "category": "A",
+    "purpose": "以三章剪影剧讲述夜班售票亭从开门到收灯，让观众亲手调灯改变叙事重音",
+    "action": "选剧章，平移三盏分色灯，拖动前后两层原创剪影，留下一张与场景绑定的彩影剧照",
+    "mechanism": "各光源独立按灯位、物距和幕距中心投影。幕面每像素累加可见灯的线性 RGB 辐照，遮去红灯处出现青影，多层遮挡求并集。",
+    "io": "剧章、灯位和剪影层 → 舞台彩影、三路可见性诊断、留存画幅",
+    "distinct": [
+      "Shadow Foundry 由三张轮廓重建体积。本作从原创布景向平幕正向投影，颜色与影距共同改变情绪。",
+      "同期 roomful-of-grit 以沙粒搬移留下透光余痕，dusk-pins 由针高图投邻域阴影；本品以三个独立的点光源、景片和固定舞台为观众提供可控彩影叙事。"
+    ],
+    "risks": [
+      "三色阴影重合可能看不清轮廓。",
+      "多层道具同时挡住一盏灯时不能重复扣光，真实窄屏上仍要辨认剧情动作。"
+    ],
+    "unknown": "不经说明能否分辨开门、递票与熄灯三幕",
+    "verify": "独立计算校准点的投影位置和无遮挡、单灯被挡、全遮色值，固定镜头复演验图，检查每幕能独立辨认。",
+    "conditions": "离线 SVG/Canvas 或 Python 光栅，原创场景。",
+    "value": "光学结果就是观众操纵的构图材料；三幕分别留有可读的剧情动作。",
+    "refs": [
+      "Exploratorium Science Snacks, Colored Shadows：以三灯投色实验证明互补影，加入剪影调度。",
+      "Josef Albers, Interaction of Color：借鉴颜色的邻接阅读，加入空间遮挡。",
+      "Lotte Reiniger, The Adventures of Prince Achmed：借鉴轮廓分节与叙事姿态，原创售票亭三幕。"
+    ]
+  },
+  {
+    "slot": "P11",
+    "slug": "needle-phrases",
+    "title": "针尖断句 · Needle Phrases",
+    "category": "D",
+    "purpose": "让节拍制作者在纸面或键盘上编排可精确重演的短句搓盘",
+    "action": "为原创采样安排前推、回拉、停盘并写推子开合，试听、导出 WAV 和逐拍读头图",
+    "mechanism": "将手势关键帧插值为带有方向和停顿的采样读头位置，按分数索引重采样，由独立推子包络切分声音。",
+    "io": "采样与手势/推子轨 → 声音短句、读头位置与幅度谱表",
+    "distinct": "Pinch Recorder 测实体唱片沟槽间距，Wavecue 搜索循环边界，此处声音来自读头速度、方向和推子的实时组合。",
+    "risks": [
+      "跳相位产生爆音，导轨越界必须明示，禁止依赖版权采样。",
+      "推子关闭时的静音、倒放时的越界和导出采样时钟必须可分别验算。"
+    ],
+    "unknown": "回拉和切断能否与同源正放片段清楚区分",
+    "verify": "用斜坡和脉冲核对正向、倒向、半速与关闸的逐帧结果，验证时长和无越界，导出三种有明确听感差异的原创节奏。",
+    "conditions": "标准库 WAV 合成或浏览器 Web Audio，无麦克风及外网。",
+    "value": "同一来源可形成能带入其他作品的不同节奏，手势书写可重演。",
+    "refs": [
+      "Turntablist Transcription Methodology (TTM)：借鉴唱片位移的图谱，加入可演算回放。",
+      "Mixxx Manual, Vinyl Control：借鉴唱盘方向与变速体验，提供免硬件关键帧。",
+      "Audacity Manual, Sliding Stretch：参考速度编辑与试听，允许局部反向和独立推子切分。"
+    ]
+  },
+  {
+    "slot": "P12",
+    "slug": "quarterturn-letter",
+    "title": "四次开窗的信 · Quarterturn Letter",
+    "category": "D",
+    "purpose": "为文字游戏作者排一张能在四次转窗中读出四段不同话语的纸上书信",
+    "action": "为网格每个四元轨道选开孔，轮转纸窗试读，分别写入四封短消息并打印对位复核",
+    "mechanism": "利用偶数方阵在九十度旋转下分成长度四的轨道，每轨仅一孔；按每次转向的行优先孔序印字，检测重复与漏读格。",
+    "io": "四段文字、方向与孔位 → 混排字页、开孔模板、依次展开的校样",
+    "distinct": [
+      "转盘密窗把键值排在圆形扇区，本项目在方阵上编译四个全覆盖、互不重叠的阅读顺序。",
+      "同期 turntype 编辑180度旋转双读字形，本品将四个文字序列通过一张可裁切转窗纸逐向读出。"
+    ],
+    "risks": [
+      "中文字符计数和标点会影响纸上对位，打印比例需一比一。",
+      "屏幕预览与纸张翻转后的行优先顺序、对准标和实际尺寸应保持一致。"
+    ],
+    "unknown": "转动顺序与版面标记能否防止背翻和方向错读",
+    "verify": "独立转动模板四次，核对每字恰读一次、还原四段原文。验证错孔、超长行、逆时针，以及 SVG 模板配准。",
+    "conditions": "离线可印，示例用可计数的汉字字符，边界明确。",
+    "value": "文字作品必须实际转纸才依次显现，有可剪可读的成品。",
+    "refs": [
+      "Fleissner, Handbuch der Kryptographie：核对旋格几何与读序，改用于公开诗文。",
+      "Raymond Queneau, Cent mille milliards de poèmes：借鉴纸上阅读机构，提供四段原创书信。",
+      "Oulipo, Atlas de littérature potentielle：借鉴约束写作，给作者每次转读的落字校样。"
+    ]
+  },
+  {
+    "slot": "ALT",
+    "slug": "missing-corner",
+    "title": "缺角楼梯 · Missing Corner",
+    "category": "A",
+    "purpose": "以可旋转的舞台模型揭开一座视觉上无尽的阶梯",
+    "action": "从唯一合缝视点看见闭环，转开视角或切换三段舞台表演，观察真实的高低落差",
+    "mechanism": "将错开深度的端点放在同一观察射线上以构造强迫透视；三维踏面经相机投影和遮挡排序，离开观察点时接缝分裂。",
+    "io": "舞台、镜头角度 → 悖论阶梯图、暴露断口的侧视与可保存剧照",
+    "distinct": "Fivefold Press 是彭罗斯菱形拼贴，此处处理不同深度端点在特定视角的重合。",
+    "risks": [
+      "纯二维伪造在旋转时会破相，必须使用实际三维几何。",
+      "遮挡排序与透视投影需分别验证。"
+    ],
+    "unknown": "怎样选观察轨迹让观众看懂断口所在",
+    "verify": "计算初始端点投影距离与转开后的间隙，并以两个不同视角核对踏面遮挡次序。",
+    "conditions": "离线浏览器或 Python 绘三维投影，原创布景。",
+    "value": "视点是叙事动作，观众能从平面错觉回到可检验的空间。",
+    "refs": [
+      "Penrose & Penrose, Impossible Objects: A Special Type of Visual Illusion：对照错觉结构，提供可旋转的实景模型。",
+      "M. C. Escher, Ascending and Descending：借鉴无尽循环的读图，另作原创舞台。",
+      "Kokichi Sugihara, impossible motion sculptures：参照固定视点揭秘，提供可测量的投影误差。"
+    ]
+  },
+  {
+    "slot": "P13",
+    "slug": "equation-blocks",
+    "title": "方程分块 · Equation Blocks",
+    "category": "G",
+    "purpose": "建模者给定未知量与方程的依赖关系，寻找过定、欠定子系统，并找出可依次处理的方块。",
+    "action": "输入行列名和非零位置，按置换查看三个区域、良定区中的强连通方块和块间依赖。",
+    "mechanism": "Dulmage–Mendelsohn 粗细分解。最大二分匹配定向交替图，从两侧未匹配顶点分别求可达区，收缩良定区匹配边并求 SCC、拓扑块序。",
+    "io": "带行名列名的矩形布尔矩阵 → 匹配、行列置换、过定/欠定/良定区、良定区块三角矩阵与可复核见证。",
+    "distinct": "68f0cdf3/P03 用结构秩比较具体填值的秩，8c7d55fa/P15 做带权最优指派。本作品的主要输出是矩形系统的可解区域和良定区中与匹配选择无关的规范方块。",
+    "risks": "交替方向颠倒会互换过定与欠定。匹配不唯一时，单个行列的配对不能冒充规范块。",
+    "unknown": "改变行列顺序或最大匹配选择是否仍返回相同区域与方块成员？",
+    "verify": "穷举小型零型所有最大匹配，以所有匹配中可未匹配的行列建立独立判据；对良定区按全部完美匹配所属允许边的连通分量比对 SCC；验证置换后的块三角零区。",
+    "conditions": "支持矩形、有孤立行/列、方形可约与不可约、无边及非唯一最大匹配；数值满秩仍取决于具体系数。",
+    "value": "可重复演示含冗余约束和自由变量的命名设备方程；改动一项耦合后可检查哪些块合并，保留变更前后输出。",
+    "refs": [
+      "SuiteSparse CSparse cs_dmperm（https://github.com/DrTimothyAldenDavis/SuiteSparse）可作为矩形分块参照；本作拟增加按方程名显示的依赖与小例独立证书。",
+      "MATLAB dmperm（https://www.mathworks.com/help/matlab/ref/dmperm.html）定义粗细划分；本作拟保存每个块在原输入中的行列名字。",
+      "Pothen & Fan, Computing the Block Triangular Form of a Sparse Matrix（ACM TOMS, 1990）提供算法参照；本作另外设置全最大匹配的小例对照。"
+    ]
+  },
+  {
+    "slot": "P14",
+    "slug": "scope-spindle",
+    "title": "宏的出生地 · Scope Spindle",
+    "category": "G",
+    "purpose": "语言开发者检查扩展引入的临时变量、自由名字和使用点表达式如何绑定。",
+    "action": "提交带一阶词法宏、let 和引用的 S 表达式，求值并逐个查看展开标识符的绑定来历。",
+    "mechanism": "限制为固定元数、无省略号的一阶模板宏。模板引入的绑定每次分配新身份，模板自由名携带定义环境，参数替换保留使用点上下文；展开后基于身份求值。",
+    "io": "程序源文 → 带词法身份和来源的核心树、正常结果或定位诊断、对照用朴素替换结果。",
+    "distinct": "60acf055/P13 Binder Trace 处理 λ 演算代换，任务输入没有用户宏的定义点与调用点。此处直接解释嵌套调用和宏模板内的词法定义环境。",
+    "risks": "只做 gensym 的版本会在定义点自由名被使用点遮蔽时出错；参数恰好与模板临时名相同也会捕获。",
+    "unknown": "对调用方变量或宏私有变量一致改名后观察结果是否保持？",
+    "verify": "用独立手写去糖程序复核临时名捕获、定义点遮蔽、嵌套扩展；生成调用者改名族；故意以文本替换重现至少一个不同结果。",
+    "conditions": "明确文法、模板参数和作用域界限，设展开深度或步骤预算，拒绝重复参数、未绑定名及错误元数。",
+    "value": "同一段失败宏能在命令行重放，逐名字定位遮蔽和捕获，给出可运行的最小程序。",
+    "refs": [
+      "R7RS small §4.3（https://standards.scheme.org/corrected-r7rs/r7rs.html）规定卫生与引用透明；本项目仅承担明确的一阶子集。",
+      "Racket Guide, Pattern-Based Macros（https://docs.racket-lang.org/guide/pattern-macros.html）用 swap 等示例解释绑定；本作拟为每个标识符导出来源记录。",
+      "Flatt, Binding as Sets of Scopes（POPL 2016）提供正式身份参照；本作拟用小核心和独立去糖样例检查。"
+    ]
+  },
+  {
+    "slot": "P15",
+    "slug": "probe-polynomial",
+    "title": "采样还原式 · Probe Polynomial",
+    "category": "G",
+    "purpose": "代数系统开发者从有限域上的少量黑盒采样恢复给定稀疏度上界的单变量多项式，并检查恢复能否解释额外样本。",
+    "action": "指定素域、采样元、指数范围与非零项上限，导入几何级数采样和值，重建并检验保留采样。",
+    "mechanism": "Ben-Or–Tiwari 路线，从几何采样的矩序列求最短线性递推，定位允许指数范围中的特征根，用有限域 Vandermonde 方程求系数，重采样核对。",
+    "io": "p、g、次幂范围、t、训练与保留样本 → 递推多项式、根到指数的映射、非零系数、每个复查残差或歧义诊断。",
+    "distinct": "训练与核查针对稀疏多项式的指数和系数恢复；既有多项式数值求值、纠错综合征和线性反馈寄存器不承担同一输入输出。",
+    "risks": "假定 g 阶足够大会造成指数混叠；受损或项数超过预算的样本可能恰好拟合训练数据。",
+    "unknown": "在显式指数界和独立保留样本下，怎样区分唯一恢复、采样元混叠以及不一致？",
+    "verify": "在小素域穷举限项多项式作为独立字典；覆盖 0 项、常数、订单边界、损坏的保留值及碰撞采样元，以例证标注仅凭现有样本不能推出的事实。",
+    "conditions": "严格限制为素域，校验指数映射无冲突和采样数；不具充分条件时输出限制原因。",
+    "value": "随附可重跑有限域探针数据和一次保留值变更，样本数、稀疏项数、残差可独立核查。",
+    "refs": [
+      "Ben-Or & Tiwari, A deterministic algorithm for sparse multivariate polynomial interpolation（STOC 1988）为稀疏插值依据；本作限定一元和显式指数范围。",
+      "Massey, Shift-register synthesis and BCH decoding（IEEE Transactions on Information Theory, 1969）给出最短递推；本作把递推进一步映射为待恢复多项式。",
+      "von zur Gathen & Gerhard, Modern Computer Algebra（Cambridge University Press）提供有限域及插值基准；本作拟显示训练和保留样本的分离验证。"
+    ]
+  },
+  {
+    "slot": "P16",
+    "slug": "gray-ferry",
+    "title": "双时钟渡口 · Gray Ferry",
+    "category": "G",
+    "purpose": "硬件验证学员观察异步 FIFO 在两个时钟采样延迟下怎样反压、保持顺序及处理指针绕回。",
+    "action": "给定深度、两个时钟边沿以及写入/读取请求，逐边沿观察接收状态、同步器级值、指针和弹出数据。",
+    "mechanism": "2 的幂深度、额外绕回位的本地二进制指针、Gray 编码、跨域两级采样及本地 full/empty 状态；同刻边沿从同一个前状态同时更新。",
+    "io": "时钟/操作轨迹 → 每边沿接受/拒绝、同步器与本地标志、读出次序和独立队列不变量报告。",
+    "distinct": "现有同步队列、时区边界与有序传输控制在同一观察域进行；该作品建模两个域各自看到的延后指针与本地标志。",
+    "risks": "同步器第二级误取同刻新值、同时读写错误顺序或 full 绕回比较错误会造成假成功。",
+    "unknown": "两域频率极不相等、相撞边沿和多轮回绕时，是否会接受溢出写或读空？",
+    "verify": "穷举短深度边沿交错与操作，独立有界队列只按实际接受动作维护顺序、占用与数据守恒；长轨迹覆盖满空回退和多轮绕回，报告保守拒绝。",
+    "conditions": "深度至少 2 的二次幂，统一初始复位；数字离散模型将采样定义为读边沿前状态，模拟范围不含模拟亚稳态。",
+    "value": "可重放硬件教材的快写慢读和快读慢写情境，查看同一时刻的真实占用与本域估计产生差异的证据。",
+    "refs": [
+      "Cummings, Simulation and Synthesis Techniques for Asynchronous FIFO Design（SNUG 2002）为 Gray 指针和标志比较基线；本作拟补可追溯的同时边沿。",
+      "ZipCPU asynchronous FIFO（https://zipcpu.com/blog/2018/07/06/afifo.html）使用形式约束；本作拟以具体采样轨迹逐项复核队列不变量。",
+      "VerilogPro, Asynchronous FIFO Design（https://www.verilogpro.com/asynchronous-fifo-design/）解释跨时钟设计；本作拟暴露每个同步级并给出边沿重放。"
+    ]
+  },
+  {
+    "slot": "backup",
+    "slug": "reverse-shelf",
+    "title": "逆程备份架 · Reverse Shelf",
+    "category": "G",
+    "purpose": "自动微分开发者在链式计算的检查点预算内安排正向重算，核算获取每一步反向输入的额外成本。",
+    "action": "输入链长与可用槽位，回放保存、释放、恢复、前进和反向动作。",
+    "mechanism": "离线链式检查点调度的区间动态规划，回溯动作序列并以独立状态机计算实际重算次数。",
+    "io": "链长、预算 → 可执行调度、槽位峰值、逐步开销和小例最优性证据。",
+    "distinct": "deda2bae/P14 跟踪伴随磁带的求导，这里优化有限检查点的可执行重计算序列。",
+    "risks": "对正在使用的工作状态是否占槽的不同约定会造成偏一或虚假的最优性。",
+    "unknown": "在固定公开的内存模型下，递推是否与枚举所有合法动作得到的最优成本一致？",
+    "verify": "对短链用状态图最短路独立求解，核查零槽、多槽和首步免恢复边界，长链对照保存全部与全部重算。",
+    "conditions": "均匀成本、单链、离线、初态可恢复，说明反向步骤所需输入。",
+    "value": "导出完整动作可复演，用户可核算多一个检查点能节省多少次正向计算。",
+    "refs": [
+      "Griewank & Walther, Algorithm 799: Revolve（ACM TOMS, 2000）提供经典离线调度参照。",
+      "pyRevolve（https://github.com/devitocodes/pyrevolve）提供应用参照；本作定位小规模可复核证书。",
+      "MITgcm adjoint documentation（https://mitgcm.readthedocs.io/）说明多级检查点的工程意义；本作限定均匀单层内存。"
+    ]
+  }
+]

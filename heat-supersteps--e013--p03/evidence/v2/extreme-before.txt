@@ -1,0 +1,15 @@
+/workspace/lab-dec02/heat-supersteps--e013--p03/heat.py:36: RuntimeWarning: overflow encountered in multiply
+  return np.fft.irfft(np.fft.rfft(u)*np.exp(-t*rates(n)), n=n)
+/workspace/lab-dec02/heat-supersteps--e013--p03/heat.py:70: RuntimeWarning: overflow encountered in scalar divide
+  counts = {math.ceil(r*total/base.sum()) for r in REFINEMENTS}
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/heat-supersteps--e013--p03/study.py", line 54, in <module>
+    main()
+  File "/workspace/lab-dec02/heat-supersteps--e013--p03/study.py", line 31, in main
+    rows = case(args.n, "custom", args.time)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/lab-dec02/heat-supersteps--e013--p03/heat.py", line 70, in case
+    counts = {math.ceil(r*total/base.sum()) for r in REFINEMENTS}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: cannot convert float infinity to integer
+Observed exit code 1

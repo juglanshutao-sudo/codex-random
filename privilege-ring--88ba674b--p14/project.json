@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-88ba674b-P14",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P14",
+  "title": "令牌在哪里长回来",
+  "category": "G",
+  "path": "privilege-ring--88ba674b--p14",
+  "owner": "/root/p14",
+  "core_mechanism": "Dijkstra K 状态有向环。0 号见左邻与自身相同才加一取模，其他节点在不同时复制左邻；每次只执行一个已使能节点。枚举非法态诱导图，找有向环，若无环则计算到合法集的最长路，并单独检查合法集的封闭性。",
+  "summary": "为同一令牌环初态找到最快恢复、有限的最慢调度或能永久拖延的闭环。",
+  "user_action": "拨乱环上几个节点的计数器，从所有能行动的节点中挑一个走一步；切到穷举模式，看最拖延的合法调度怎样归于一个令牌，或逐步重走永远不能恢复的环。",
+  "inputs_outputs": "环长 n、模数 K、初态或自选节点序列 → 可逐步回放的节点时序带、合法性标志、坏环证书或最长恢复轨迹，以及有限状态覆盖数。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "23b7024692ffef381039f469ae9d9ce039c21a85",
+  "run": "python -B lab.py analyze --n 4 --k 2 --from-state 0,0,1,0",
+  "demo": "evidence/one-start.txt",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P14-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P14-product.md"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "keywords": [
+    "自稳定",
+    "调度",
+    "有限状态图"
+  ]
+}

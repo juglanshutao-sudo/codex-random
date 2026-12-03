@@ -1,0 +1,37 @@
+[
+  {
+    "tick": 0,
+    "show": false,
+    "input": 8,
+    "gated": -1,
+    "clocked": -1
+  },
+  {
+    "tick": 1,
+    "show": false,
+    "input": 13,
+    "gated": -1,
+    "clocked": -1
+  },
+  {
+    "tick": 2,
+    "show": true,
+    "input": 21,
+    "gated": null,
+    "clocked": 13
+  },
+  {
+    "tick": 3,
+    "show": false,
+    "input": 34,
+    "gated": -1,
+    "clocked": -1
+  },
+  {
+    "tick": 4,
+    "show": true,
+    "input": 55,
+    "gated": 21,
+    "clocked": 34
+  }
+]

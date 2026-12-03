@@ -1,0 +1,25 @@
+{
+  "project_id": "20261202-ad336fbe1d-P06",
+  "batch_id": "20261202-ad336fbe1d",
+  "slot": "P06",
+  "title": "译段标签对针",
+  "category": "C",
+  "core_mechanism": "逐语言段匹配 TMX 成对内联标记，分开诊断局部嵌套、跨译段丢失和合法重排",
+  "owner": "/root/p06",
+  "path": "tmx-stitches--ad33--p06",
+  "version": "V3",
+  "status": "独立复验通过",
+  "run": "python3 -B stitches.py examples/parcel.tmx",
+  "demo": "evidence/parcel.jsonl",
+  "source_revision": "d0397ec44e40ea918d620895a61d9ff74f5c4ed7",
+  "reproducibility": "ITERATIONS.md",
+  "research_brief": "brief.json",
+  "accepted": true,
+  "review": "../_lab/batches/20261202-ad336fbe1d/acceptance/P06.md",
+  "reviewers": [
+    "formats_review"
+  ],
+  "evidence": "evidence/review/v3-locations.jsonl",
+  "open_validation": [],
+  "summary": "能辨别合法换序与占位符从提示子流移到正文，给出原件行、列、字节偏移及待核原因。覆盖两份公开 TMX 的 349 个翻译单元。"
+}

@@ -1,0 +1,57 @@
+{
+  "project_id": "20261202-09cc1fc359-P06",
+  "batch_id": "20261202-09cc1fc359",
+  "slot": "P06",
+  "owner": "/root/p06",
+  "title": "街机分卷归档台",
+  "category": "C",
+  "directory": "clonezip-forge--09cc1f--p06",
+  "purpose": "从自己持有的 MAME split 套件选取少数游戏供离线使用的收藏者。",
+  "user_action": "指定目标 machine、同版本清单与本地父/子 ZIP，检查所需芯片的实际来源，生成单机可审核的 ROM ZIP。",
+  "core_mechanism": "按 listxml 的 ROM 名称、merge、大小和散列列出目标需求，再按父/子与明确声明的可支持来源寻找成员；流式复核真实字节并按目标名重装 ZIP。记录有名称无匹配摘要及改名同内容两类证据。",
+  "inputs_outputs": "MAME listxml、本地 ZIP、目标 machine → 单目标 ZIP 与逐成员来源/摘要单，无法满足的依赖阻止产生成功包。",
+  "technical_form": "Python 3.9+ 标准库 CLI",
+  "keywords": [
+    "MAME",
+    "romset",
+    "cloneof",
+    "romof",
+    "父集",
+    "分卷",
+    "街机ROM"
+  ],
+  "status": "已完成（V3 已独立复验）",
+  "version": "V3",
+  "run": "python3 -B clonezip.py --xml examples/input/list.xml --machine clockj --source clockj=examples/input/clockj.zip --source clock=examples/input/clock.zip --out my-clockj",
+  "demo": "evidence/rebuilt/audit.json",
+  "stages": "STAGES.md",
+  "evidence": {
+    "V0": [
+      "examples/v0_probe.py",
+      "evidence/v0.json"
+    ],
+    "V1": [
+      "clonezip.py",
+      "evidence/rebuilt/clockj.zip",
+      "evidence/native.json",
+      "evidence/tests.txt"
+    ],
+    "V2": [
+      "evidence/v2-tests.txt"
+    ],
+    "V3": [
+      "evidence/v3-tests.txt",
+      "evidence/v2-scan.json",
+      "evidence/v3-scan.json",
+      "evidence/v3-native.json"
+    ]
+  },
+  "demand_evidence": "brief.json",
+  "project_path": "clonezip-forge--09cc1f--p06",
+  "review": "REVIEW.md",
+  "reviewers": [
+    "/root/review_a"
+  ],
+  "verified_source_commit": "364ff4903b81ca27dbc7038a746118e7ed228d04",
+  "verified_source_tree": "86442bbed66ff47462d6ef885246349d3d5bbb04"
+}

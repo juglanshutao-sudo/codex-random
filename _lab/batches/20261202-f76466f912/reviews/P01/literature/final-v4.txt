@@ -1,0 +1,16 @@
+genuine selected-only exit 0 Verified 1 treatment pair(s): disconnecting cuts and block-disjoint paths.
+genuine all-pairs exit 0 Verified 15 treatment pair(s): disconnecting cuts and block-disjoint paths.
+partial all_pair_certificates exit 1 verification failed: incomplete global report; missing design_breakdown_number, most_vulnerable_pairs
+partial design_breakdown_number exit 1 verification failed: incomplete global report; missing all_pair_certificates, most_vulnerable_pairs
+partial most_vulnerable_pairs exit 1 verification failed: incomplete global report; missing all_pair_certificates, design_breakdown_number
+partial all_pair_certificates,design_breakdown_number exit 1 verification failed: incomplete global report; missing most_vulnerable_pairs
+partial all_pair_certificates,most_vulnerable_pairs exit 1 verification failed: incomplete global report; missing design_breakdown_number
+partial design_breakdown_number,most_vulnerable_pairs exit 1 verification failed: incomplete global report; missing all_pair_certificates
+original forged global claim exit 1 verification failed: incomplete global report; missing all_pair_certificates
+all fields present, corrupted design_breakdown_number exit 1 verification failed: overall breakdown
+all fields present, corrupted most_vulnerable_pairs exit 1 verification failed: weakest pairs
+all fields present, corrupted all_pair_certificates exit 1 verification failed: pair coverage
+----------------------------------------------------------------------
+Ran 10 tests in 0.496s
+
+OK

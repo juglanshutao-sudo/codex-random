@@ -1,0 +1,65 @@
+{
+  "simulator": "Icarus Verilog",
+  "compared_columns": [
+    "index",
+    "wrote",
+    "read",
+    "data_out",
+    "wb",
+    "rb",
+    "wg",
+    "rg",
+    "r_to_w1",
+    "r_to_w2",
+    "w_to_r1",
+    "w_to_r2",
+    "full",
+    "empty",
+    "reset_n"
+  ],
+  "cases": {
+    "harbor": {
+      "depth": 2,
+      "events": 16,
+      "reads": 3,
+      "writes": 3
+    },
+    "fast_writer": {
+      "depth": 4,
+      "events": 2400,
+      "reads": 181,
+      "writes": 185
+    },
+    "fast_reader": {
+      "depth": 4,
+      "events": 2400,
+      "reads": 185,
+      "writes": 185
+    },
+    "same_edges": {
+      "depth": 8,
+      "events": 800,
+      "reads": 796,
+      "writes": 800
+    },
+    "offset": {
+      "depth": 8,
+      "events": 1000,
+      "reads": 397,
+      "writes": 403
+    },
+    "coprime": {
+      "depth": 16,
+      "events": 755,
+      "reads": 340,
+      "writes": 353
+    },
+    "jitter": {
+      "depth": 4,
+      "events": 4000,
+      "reads": 1078,
+      "writes": 1082
+    }
+  },
+  "total_events": 11371
+}

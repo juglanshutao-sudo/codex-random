@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict");
+const {compile,practiceRange,practiceRows,mirror,frac}=require("../engine");
+const phrase=require("../repertoire")[0];
+const score={...phrase,rehearsal:{from:"7/2",to:"13/3"}};
+const compiled=compile(score), range=practiceRange(score), rows=practiceRows(compiled,range);
+assert.deepEqual(range,{a:336,b:416});
+assert.deepEqual(rows.map(r=>frac(r.t)),["7/2","4","13/3"]);
+assert.deepEqual(rows.map(r=>frac(r.t-range.a)),["0","1/2","5/6"]);
+assert.deepEqual(rows.map(r=>r.active),[["s3"],["s4"],["s4"]]);
+assert.equal(rows[0].support,"transfer");assert.equal(rows.at(-1).support,"L");
+const reflections=practiceRows(compile(mirror(score)),range);
+assert.equal(reflections.at(-1).support,"R");
+for(const rehearsal of [{from:"2",to:"2"},{from:"2",to:"1"},{from:"1/7",to:"3"},{from:"1",to:"17"},{from:[],to:3},{}])assert.throws(()=>compile({...score,rehearsal}));
+assert.equal(practiceRange(phrase),null);
+console.log(JSON.stringify(rows.map(r=>({absolute:frac(r.t),local:frac(r.t-range.a),phase:r.phase,support:r.support,ids:r.active})),null,2));

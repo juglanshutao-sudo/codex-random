@@ -1,0 +1,4 @@
+single [(10, 90), (90, 10)] crossings: [('1/2', [(0, 1)])] open-slab orders: [[0, 1], [1, 0]]
+triple [(10, 90), (50, 50), (90, 10)] crossings: [('1/2', [(0, 1), (0, 2), (1, 2)])] open-slab orders: [[0, 1, 2], [2, 1, 0]]
+disjoint_at_same_x [(0, 20), (20, 0), (60, 90), (90, 60)] crossings: [('1/2', [(0, 1), (2, 3)])] open-slab orders: [[0, 1, 2, 3], [1, 0, 3, 2]]
+parallel [(0, 30), (20, 50)] crossings: [] open-slab orders: [[0, 1]]

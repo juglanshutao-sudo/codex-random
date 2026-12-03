@@ -1,0 +1,33 @@
+{
+  "project_id": "20261202-88ba674b-P08",
+  "batch_id": "20261202-88ba674b",
+  "slot": "P08",
+  "title": "浮标等压剖面对照",
+  "category": "C",
+  "path": "float-isobars--88ba674b--p08",
+  "owner": "/root/p08",
+  "core_mechanism": "按核心剖面 DATA_MODE 和参数 QC 选择 raw/adjusted，分别处理各个 N_PROF；有效压力相邻配对后只在所设最大层距内做无外推线性插值，再按方向与周期键配对相减。",
+  "summary": "对同一 Argo 浮标两期等压温盐值做差，追查原始层号，并比较质控门槛的后果。",
+  "user_action": "选定共同压力面，比较相邻周期温度、盐度变化并查看每一项所取的原始/校正数值及插值两端。",
+  "inputs_outputs": "两份 Core Argo NetCDF、指定参数、压力面和许可旗标 → 共同压力面的前后值、差值、括点序号和缺口原因。",
+  "status": "研发与独立复验通过",
+  "version": "V3",
+  "source_commit": "363878f895e70eb5d4eecab67c9de5123063f874",
+  "run": "python -B isobars.py compare samples/D6902766_001.nc samples/D6902766_002.nc --levels 100 500",
+  "demo": "evidence/gap-policy.tsv",
+  "review": "../_lab/batches/20261202-88ba674b/reviews/P08-product.md",
+  "reviews": [
+    "../_lab/batches/20261202-88ba674b/reviews/P08-product.md"
+  ],
+  "research": false,
+  "demand_evidence": {
+    "url": "https://argopy.readthedocs.io/en/latest/user-guide/working-with-argo-data/data_manipulation.html",
+    "observation": "argopy 的官方工作示例明确要求为多次剖面指定共同压力层。",
+    "inference": "将每个插值的两个来源深度与相邻周期差同时带出，可评估某一温盐跳变是否跨越资料空白。"
+  },
+  "keywords": [
+    "Argo",
+    "质控",
+    "等压面"
+  ]
+}

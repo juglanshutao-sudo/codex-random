@@ -1,0 +1,2 @@
+{"states":["ready","running"],"initial":"ready",
+ "transitions":[["ready","open","running"],["running","tick","running"]]}

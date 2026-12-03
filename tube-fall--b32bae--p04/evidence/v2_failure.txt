@@ -1,0 +1,21 @@
+FF
+======================================================================
+FAIL: test_faxen_zero_width_and_adjacent_floats (test_physics.Physics.test_faxen_zero_width_and_adjacent_floats)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_physics.py", line 43, in test_faxen_zero_width_and_adjacent_floats
+    self.assertEqual(p["faxen_box_contains_one"], k == golden)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_faxen_rectangle_and_closed_endpoints (test_physics.Physics.test_faxen_rectangle_and_closed_endpoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_physics.py", line 59, in test_faxen_rectangle_and_closed_endpoints
+    self.assertTrue(p["faxen_box_contains_one"])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)

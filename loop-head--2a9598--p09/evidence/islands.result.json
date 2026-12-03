@@ -1,0 +1,115 @@
+{
+  "format": "loop-head/1",
+  "disconnected": true,
+  "absolute_solution": false,
+  "mass_tolerance_L_s": 1e-09,
+  "head_tolerance_m": 1e-08,
+  "components": [
+    {
+      "members": [
+        "R",
+        "J"
+      ],
+      "anchors": [
+        "R"
+      ],
+      "total_demand_L_s": 2.0,
+      "status": "solved",
+      "sweeps": 0,
+      "iteration_converged": true,
+      "reference": "R",
+      "head_basis": "absolute",
+      "nodes": [
+        {
+          "id": "R",
+          "head_m": 30.0,
+          "net_in_L_s": -2.0,
+          "demand_L_s": null,
+          "mass_error_L_s": null,
+          "reservoir_supply_L_s": 2.0,
+          "fixed_head_error_m": 0.0
+        },
+        {
+          "id": "J",
+          "head_m": 26.0,
+          "net_in_L_s": 2.0,
+          "demand_L_s": 2.0,
+          "mass_error_L_s": 0.0,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "RJ",
+          "from": "R",
+          "to": "J",
+          "flow_L_s": 2.0,
+          "loss_m": 4.0,
+          "law_error_m": 0.0
+        }
+      ],
+      "loops": [],
+      "max_mass_error_L_s": 0,
+      "max_energy_error_m": 0.0,
+      "passed": true
+    },
+    {
+      "members": [
+        "U",
+        "V"
+      ],
+      "anchors": [],
+      "total_demand_L_s": 0.0,
+      "status": "relative",
+      "sweeps": 0,
+      "iteration_converged": true,
+      "reference": "U",
+      "head_basis": "relative",
+      "nodes": [
+        {
+          "id": "U",
+          "head_m": 0.0,
+          "net_in_L_s": -3.0,
+          "demand_L_s": -3.0,
+          "mass_error_L_s": 0.0,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        },
+        {
+          "id": "V",
+          "head_m": -18.0,
+          "net_in_L_s": 3.0,
+          "demand_L_s": 3.0,
+          "mass_error_L_s": 0.0,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "UV",
+          "from": "V",
+          "to": "U",
+          "flow_L_s": -3.0,
+          "loss_m": -18.0,
+          "law_error_m": 0.0
+        }
+      ],
+      "loops": [],
+      "max_mass_error_L_s": 0,
+      "max_energy_error_m": 0.0,
+      "passed": true
+    },
+    {
+      "members": [
+        "X"
+      ],
+      "anchors": [],
+      "total_demand_L_s": 1.0,
+      "status": "infeasible",
+      "reason": "无定水头源且子网总需求非零",
+      "total_demand_exact_L_s": "1"
+    }
+  ]
+}

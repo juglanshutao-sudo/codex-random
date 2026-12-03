@@ -1,0 +1,11 @@
+key [Db/F] [F#/A#] [G7(b9)/B] ; both file round-trips agree
+sharps [C#/F] [F#/A#] [G7(b9)/B] ; both file round-trips agree
+flats [Db/F] [Gb/Bb] [G7(b9)/B] ; both file round-trips agree
+explicit sharp spelling: concert D#, guitar C#, capo 2
+check_pair: concert line 5, guitar line 5, chord 1: root differs ([Db/F] / [B/D])
+check_pair: concert line 5, guitar line 5, chord 1: bass differs ([Db/F] / [Bb/E])
+check_pair: concert line 5, guitar line 5, chord 3: quality differs ([G7(b9)/B] / [Em7(b9)/G#])
+check_pair: concert line 5, guitar line 5: different lyrics, cue text or chord anchors
+check_pair: concert line 5, guitar line 5, chord 4: annotation differs ([*breathe] / [*hold])
+check_pair: concert line 4, guitar line 4: different metadata, section or source note
+Enharmonic edit accepted: Matched 3 chord roots and 3 slash basses; lyrics, chord positions, cues and sections agree.

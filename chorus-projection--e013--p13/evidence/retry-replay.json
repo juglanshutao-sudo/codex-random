@@ -1,0 +1,123 @@
+{
+  "status": "complete",
+  "steps": [
+    {
+      "line": 1,
+      "event": "Client ! Desk pack",
+      "from": 0,
+      "to": 2,
+      "channel_depth": 1
+    },
+    {
+      "line": 2,
+      "event": "Desk ? Client pack",
+      "from": 0,
+      "to": 2,
+      "channel_depth": 0
+    },
+    {
+      "line": 3,
+      "event": "Desk ! Courier deliver",
+      "from": 2,
+      "to": 4,
+      "channel_depth": 1
+    },
+    {
+      "line": 4,
+      "event": "Courier ? Desk deliver",
+      "from": 0,
+      "to": 1,
+      "channel_depth": 0
+    },
+    {
+      "line": 5,
+      "event": "Courier ! Client receipt",
+      "from": 1,
+      "to": 3,
+      "channel_depth": 1
+    },
+    {
+      "line": 6,
+      "event": "Client ? Courier receipt",
+      "from": 2,
+      "to": 3,
+      "channel_depth": 0
+    },
+    {
+      "line": 7,
+      "event": "Client ! Desk retry",
+      "from": 3,
+      "to": 2,
+      "channel_depth": 1
+    },
+    {
+      "line": 8,
+      "event": "Desk ? Client retry",
+      "from": 4,
+      "to": 2,
+      "channel_depth": 0
+    },
+    {
+      "line": 9,
+      "event": "Desk ! Courier deliver",
+      "from": 2,
+      "to": 4,
+      "channel_depth": 1
+    },
+    {
+      "line": 10,
+      "event": "Courier ? Desk deliver",
+      "from": 3,
+      "to": 1,
+      "channel_depth": 0
+    },
+    {
+      "line": 11,
+      "event": "Courier ! Client receipt",
+      "from": 1,
+      "to": 3,
+      "channel_depth": 1
+    },
+    {
+      "line": 12,
+      "event": "Client ? Courier receipt",
+      "from": 2,
+      "to": 3,
+      "channel_depth": 0
+    },
+    {
+      "line": 13,
+      "event": "Client ! Desk finish",
+      "from": 3,
+      "to": 1,
+      "channel_depth": 1
+    },
+    {
+      "line": 14,
+      "event": "Desk ? Client finish",
+      "from": 4,
+      "to": 5,
+      "channel_depth": 0
+    },
+    {
+      "line": 15,
+      "event": "Desk ! Courier close",
+      "from": 5,
+      "to": 3,
+      "channel_depth": 1
+    },
+    {
+      "line": 16,
+      "event": "Courier ? Desk close",
+      "from": 3,
+      "to": 2,
+      "channel_depth": 0
+    }
+  ],
+  "cursors": {
+    "Client": 1,
+    "Desk": 3,
+    "Courier": 2
+  },
+  "queues": {}
+}
