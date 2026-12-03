@@ -87,6 +87,31 @@ def open_pdf(data):
     return doc
 
 
+def bake_printable_annotations(doc):
+    # MuPDF's bake() flattens screen-only annotations too. Filter the *page*
+    # array first; it contains widgets and links in addition to markup.
+    for page in doc:
+        entries = page.annot_xrefs()
+        if not entries:
+            continue
+        keep = []
+        for xref, subtype, _ in entries:
+            kind, value = doc.xref_get_key(xref, "F")
+            flags = int(value) if kind == "int" else 0
+            if not flags & fitz.PDF_ANNOT_IS_PRINT or flags & fitz.PDF_ANNOT_IS_HIDDEN:
+                continue
+            if (subtype in {fitz.PDF_ANNOT_LINK, fitz.PDF_ANNOT_POPUP, fitz.PDF_ANNOT_UNKNOWN}
+                    or doc.xref_get_key(xref, "OC")[0] != "null"):
+                raise ValueError(f"unsupported printable annotation on PDF position {page.number + 1}; "
+                                 "flatten in the authoring application using its print settings first")
+            # NoView applies to screen, and Invisible is relevant to unrecognized
+            # annotation types. Recognized, printable appearances must survive bake.
+            doc.xref_set_key(xref, "F", str(flags & ~(fitz.PDF_ANNOT_IS_NO_VIEW | fitz.PDF_ANNOT_IS_INVISIBLE)))
+            keep.append(f"{xref} 0 R")
+        doc.xref_set_key(page.xref, "Annots", "[" + " ".join(keep) + "]")
+    doc.bake()
+
+
 def freeze(source, out, capacity=16, ending="compact", job="RUN"):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,31}", job):
         raise ValueError("job ID must be 1-32 ASCII letters, numbers, spaces, dots, dashes or underscores")
@@ -99,7 +124,7 @@ def freeze(source, out, capacity=16, ending="compact", job="RUN"):
         for page in source_doc:
             if abs(page.rect.width - width) > 0.01 or abs(page.rect.height - height) > 0.01:
                 raise ValueError(f"PDF position {page.number + 1} has a different visible size")
-        source_doc.bake()
+        bake_printable_annotations(source_doc)
         rotations = [page.rotation for page in source_doc]
         for page in source_doc:
             if page.rotation:
@@ -187,16 +212,22 @@ def ticket(path, receipt):
     paper.save()
 
 
+def extract_faces(press_bytes, total_sheets, sheets):
+    faces = [n - 1 for sheet in sheets for n in sheet["press_faces"]]
+    with open_pdf(press_bytes) as press:
+        if len(press) != 2 * total_sheets:
+            raise ValueError("frozen press face count differs from recipe")
+        if faces == list(range(len(press))):
+            return press_bytes
+        press.select(faces)
+        return press.tobytes(garbage=4, deflate=True, no_new_id=True)
+
+
 def recall(run, selector, out, source=None):
     recipe, press_bytes = load_run(run, source)
     requested = pages_requested(selector, recipe["source_pages"])
     sheets = select_sheets(recipe["sheets"], requested)
-    faces = [n - 1 for s in sheets for n in s["press_faces"]]
-    with open_pdf(press_bytes) as press:
-        if len(press) != 2 * len(recipe["sheets"]):
-            raise ValueError("frozen press face count differs from recipe")
-        press.select(faces)
-        repaired = press.tobytes(garbage=4, deflate=True, no_new_id=True)
+    repaired = extract_faces(press_bytes, len(recipe["sheets"]), sheets)
     receipt = dict(job=recipe["job"], source_sha256=recipe["source_sha256"], press_sha256=recipe["press_sha256"],
                    repair_sha256=digest(repaired), sheet_points=recipe["sheet_points"], requested=sorted(requested),
                    total_run_sheets=len(recipe["sheets"]), sheets=sheets)
@@ -221,11 +252,22 @@ def main():
     recall_p.add_argument("--pages", required=True, help="1-based PDF positions, e.g. 1,3-5,16")
     recall_p.add_argument("--out", type=Path, required=True)
     recall_p.add_argument("--source", type=Path, help="also check this logical PDF against the frozen edition")
+    edition_p = sub.add_parser("edition", help="compare printed faces of two frozen editions and build a replacement ticket")
+    edition_p.add_argument("old_run", type=Path)
+    edition_p.add_argument("new_run", type=Path)
+    edition_p.add_argument("--out", type=Path, required=True)
+    edition_p.add_argument("--dpi", choices=[150, 300, 600], type=int, default=300,
+                           help="resolution of both RGB paper proofs (default 300 dpi)")
     args = parser.parse_args()
     try:
         if args.command == "freeze":
             result = freeze(args.source, args.out, args.signature_pages, args.last, args.job)
             print(f'{len(result["sheets"])} physical sheets frozen in {args.out}')
+        elif args.command == "edition":
+            from edition import compare_editions
+            result = compare_editions(args.old_run, args.new_run, args.out, args.dpi)
+            print(f'{result["mode"]}: print {result["print_sheets"]} sheet(s); '
+                  f'withdraw {result["withdraw_sheets"]} old sheet(s); see {args.out}/ticket.pdf')
         else:
             result = recall(args.run, args.pages, args.out, args.source)
             print(f'{len(result["sheets"])} of {result["total_run_sheets"]} sheets -> {args.out}/repair.pdf')

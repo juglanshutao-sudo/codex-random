@@ -14,3 +14,5 @@
 ## 代码与样本
 
 试样文字、示意曲线、工单设计、实现和测试均为本项目原创。运行依赖 PyMuPDF（AGPL／商业双许可）与 ReportLab（BSD）；测试和演示使用 Pillow（MIT-CMU）。依赖未随项目分发。测试中的 448 页规模来自论坛，示例图纸、PDF 原件与数据均在本地创建。
+
+2026-12-03 查阅 [Ghostscript 命令行文档](https://ghostscript.readthedocs.io/en/latest/Use.html#switches-for-pdf-files)。其 `-dPrinted` 选用打印时的批注和图像选项。本机实际调用 Ghostscript 10.05.1 独立渲染原稿、冻结印件与补印件，换版比较也使用该打印模式。程序从系统调用 `gs`，仓库不附带 Ghostscript。
