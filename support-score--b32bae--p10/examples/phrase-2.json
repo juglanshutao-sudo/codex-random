@@ -1,0 +1,76 @@
+{
+  "format": "support-score/1",
+  "title": "三拍潮汐",
+  "meter": 3,
+  "bpm": 66,
+  "initial": "L",
+  "bars": 4,
+  "stride": 1,
+  "instructions": "从左脚承重开始。右脚向右滑入三拍，再用左腿向前画出一拍姿态，沿原路回来。",
+  "events": [
+    {
+      "id": "s1",
+      "lane": "RS",
+      "at": "0",
+      "dur": "3",
+      "dir": "R",
+      "kind": "move"
+    },
+    {
+      "id": "s2",
+      "lane": "LG",
+      "at": "3",
+      "dur": "1",
+      "dir": "F",
+      "kind": "move"
+    },
+    {
+      "id": "s3",
+      "lane": "LS",
+      "at": "4",
+      "dur": "2",
+      "dir": "L",
+      "kind": "move"
+    },
+    {
+      "id": "s4",
+      "lane": "RG",
+      "at": "6",
+      "dur": "1",
+      "dir": "B",
+      "kind": "move"
+    },
+    {
+      "id": "s5",
+      "lane": "RS",
+      "at": "7",
+      "dur": "2",
+      "dir": "FR",
+      "kind": "move"
+    },
+    {
+      "id": "s6",
+      "lane": "LS",
+      "at": "9",
+      "dur": "2",
+      "dir": "BL",
+      "kind": "move"
+    },
+    {
+      "id": "s7",
+      "lane": "RS",
+      "at": "11",
+      "dur": "1",
+      "dir": "C",
+      "kind": "move"
+    },
+    {
+      "id": "s8",
+      "lane": "LS",
+      "at": "11",
+      "dur": "1",
+      "dir": "C",
+      "kind": "hold"
+    }
+  ]
+}
