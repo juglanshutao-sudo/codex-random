@@ -1,0 +1,81 @@
+五个院落的环形通道；每条商边连接两组中的全部顶点。子节点从 0 编号。
+prime  商边 0–1 0–4 1–2 2–3 3–4
+  series  商边 0–1 0–2 1–2
+    北一
+    北二
+    北三
+  parallel  商边 ∅
+    桥甲
+    桥乙
+  东
+  南
+  西
+三座北楼
+{
+  "members": [
+    "北一",
+    "北二",
+    "北三"
+  ],
+  "outside_all": [
+    "桥甲",
+    "桥乙",
+    "西"
+  ],
+  "outside_none": [
+    "东",
+    "南"
+  ],
+  "status": "strong"
+}
+只选前两座北楼
+{
+  "members": [
+    "北一",
+    "北二"
+  ],
+  "outside_all": [
+    "北三",
+    "桥甲",
+    "桥乙",
+    "西"
+  ],
+  "outside_none": [
+    "东",
+    "南"
+  ],
+  "status": "weak",
+  "overlapping_module": [
+    "北一",
+    "北三"
+  ]
+}
+跨院选北一和桥甲
+{
+  "members": [
+    "北一",
+    "桥甲"
+  ],
+  "status": "nonmodule",
+  "splitter": "桥乙",
+  "adjacent": "北一",
+  "nonadjacent": "桥甲"
+}
+从证书恢复 16 条带标签边。
+对照原图
+{
+  "matches": true,
+  "vertices_checked": 8,
+  "pairs_checked": 28
+}
+调换商图的两个端点后，第一处边差异
+{
+  "matches": false,
+  "edge": [
+    "北一",
+    "东"
+  ],
+  "in_graph": false,
+  "in_expansion": true
+}
+canopy: edges[1]: loop or duplicate undirected edge ['2', '1']

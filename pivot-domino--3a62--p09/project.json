@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P09",
+  "slot": "P09",
+  "category": "B",
+  "owner": "/root/p09",
+  "core_mechanism": "不可回复的转轴额度改变经典 Domineering 的通行区；可对弈机器、复盘残局和比较用轴时机",
+  "main_user_action": "轮流横放或竖放骨牌，每方仅一次以自身已放骨牌端点为轴转向，逼对方停着",
+  "inputs_outputs": "开局、行动→终局、可重放棋谱、残局提示",
+  "title": "留一枚转轴",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "index.html",
+  "review": "ACCEPTANCE.md",
+  "run": "python -m http.server 3109 --bind 127.0.0.1",
+  "evidence": [
+    "evidence/desktop.png",
+    "evidence/mobile.png",
+    "evidence/rules.txt",
+    "evidence/mobile-opening.png",
+    "evidence/comparison.png",
+    "evidence/browser.txt"
+  ],
+  "references": "references.md",
+  "tested_commit": "a4a82fe9162ec2e00004251ba4ee75d3150a97ea",
+  "exhibit": "index.html",
+  "exhibit_label": "进入棋局"
+}

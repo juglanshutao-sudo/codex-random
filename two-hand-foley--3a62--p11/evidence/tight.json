@@ -1,0 +1,58 @@
+{
+  "status": "feasible",
+  "tick_ms": 250,
+  "schedule": [
+    {
+      "id": "09",
+      "prop": "paper",
+      "hand": "LR",
+      "take": 26250,
+      "hit": 27000,
+      "stop": 29250,
+      "free": 29750
+    },
+    {
+      "id": "10",
+      "prop": "mug",
+      "hand": "R",
+      "take": 29750,
+      "hit": 30250,
+      "stop": 31500,
+      "free": 32000
+    }
+  ],
+  "visited": 2,
+  "rehearsal": {
+    "reach_ms_per_cell": 0,
+    "transitions": [
+      {
+        "hand": "R",
+        "previous": "09",
+        "cue": "10",
+        "origin": "D",
+        "destination": "E",
+        "freed": 29750,
+        "take": 29750,
+        "hit": 30250,
+        "cells": 2,
+        "setup": 500,
+        "gap": 0,
+        "required": 0,
+        "spare": 0
+      }
+    ],
+    "fixed_neighbour_windows": {
+      "10": {
+        "window": [
+          29750,
+          30500
+        ],
+        "target": 29750,
+        "playable": [
+          30250,
+          30500
+        ]
+      }
+    }
+  }
+}

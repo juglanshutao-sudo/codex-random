@@ -1,0 +1,32 @@
+{
+  "equivalent": true,
+  "metric": "unfolded-nodes",
+  "transition_work": 2,
+  "settled_pairs": 3,
+  "double_trap_reachable": true,
+  "ground_universe_empty": false,
+  "unreachable_states": {
+    "left": [],
+    "right": [
+      "ghost"
+    ]
+  },
+  "closure": [
+    {
+      "pair": [
+        "A",
+        "X"
+      ],
+      "symbol": "a",
+      "children": []
+    },
+    {
+      "pair": [
+        "B",
+        "Y"
+      ],
+      "symbol": "b",
+      "children": []
+    }
+  ]
+}

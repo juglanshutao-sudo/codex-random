@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P11",
+  "slot": "P11",
+  "category": "A",
+  "owner": "/root/p11",
+  "core_mechanism": "带时间窗的拿取、放下、敲擦摇奏事件由约束搜索排到左右手；不可能的排演给出冲突证据，同一谱生成可试听排练带与道具位置表",
+  "main_user_action": "阅读并修改一段原创拟音动作谱，排练单人双手能演出的声音短剧",
+  "inputs_outputs": "道具、手部占用、事件窗口→可执行排练谱、合成声剧、反例",
+  "title": "双手拟音剧场 · 死信窗口",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "demo/rehearsal.wav",
+  "review": "ACCEPTANCE.md",
+  "run": "python foley.py scores/seated.json --out my-first-take",
+  "tested_commit": "a4a82fe9162ec2e00004251ba4ee75d3150a97ea",
+  "exhibit": "demo/rehearsal.wav",
+  "exhibit_label": "试听拟音剧"
+}

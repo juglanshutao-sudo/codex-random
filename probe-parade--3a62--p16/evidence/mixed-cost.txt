@@ -1,0 +1,7 @@
+write cost = 2 reads | warmup excluded | pairs are robin / linear
+profile           ops   reads/op       writes/op      exact cost/op       lower cost   tie at write cost
+hot-heavy         100   2.20/1.60      0.00/0.00      11/5 / 8/5          linear       none
+miss-heavy        100   2.80/3.40      0.00/0.00      14/5 / 17/5         robin        none
+empty-home        100   1.20/1.00      0.00/0.00      6/5 / 1             linear       none
+repair-mix        120   3.00/3.33      0.67/0.33      13/3 / 4            linear       1
+same-home         100   3.60/3.60      0.00/0.00      18/5 / 18/5         tie          all

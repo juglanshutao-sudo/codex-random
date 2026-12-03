@@ -1,0 +1,104 @@
+{
+  "invalid": {
+    "error": "sha256 mismatch: 'data/register.csv'"
+  },
+  "pre_settlement_receipts": [
+    {
+      "id": 1,
+      "decision": "accepted",
+      "ordinal": 2,
+      "fingerprint": "a711eb3ba6014f5b63f97ddff18bdec5d7fa413a1fb5b96a1b8ecf3ed3fce894"
+    },
+    {
+      "id": 2,
+      "decision": "accepted",
+      "ordinal": 1,
+      "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e"
+    },
+    {
+      "id": 3,
+      "decision": "conflict",
+      "ordinal": 1,
+      "fingerprint": "2690c169e832d753bc0dd8934d5fea5aa3b9f9260d988274d858741774006eb0"
+    },
+    {
+      "id": 4,
+      "decision": "retransmission",
+      "ordinal": 1,
+      "fingerprint": "f173ab4b8184ec21666c1191186b4fd612e9011f33ccd68c9f75b013b7c0944e"
+    }
+  ],
+  "export_while_held": {
+    "error": "closing export requires a complete group, current state needs_review"
+  },
+  "settlement": {
+    "id": 1,
+    "conflict_receipt": 3,
+    "utc": "2026-12-03T18:20:59.047Z",
+    "operator": "reading-room-desk",
+    "reason": "Case FN-141. Depositor verified original register; repackage was sent in error.",
+    "decision": "keep_original"
+  },
+  "retry": "already_settled",
+  "preserved_receipts": 4,
+  "unresolved_after": [],
+  "settled_after": [
+    3
+  ],
+  "inventory": {
+    "sender": "field-office",
+    "state_filter": null,
+    "counts": {
+      "complete": 1,
+      "incomplete": 1,
+      "unknown_total": 0,
+      "needs_review": 0
+    },
+    "groups": [
+      {
+        "group": "COAST-85",
+        "state": "incomplete",
+        "total": 2,
+        "unknown_tail": false,
+        "missing_ranges": [
+          [
+            2,
+            2
+          ]
+        ],
+        "unresolved_conflict_receipts": [],
+        "settled_conflict_receipts": [],
+        "receipt_count": 1,
+        "last_receipt": 5,
+        "last_settlement": null,
+        "received_count": 1
+      },
+      {
+        "group": "FIELD-84",
+        "state": "complete",
+        "total": 2,
+        "unknown_tail": false,
+        "missing_ranges": [],
+        "unresolved_conflict_receipts": [],
+        "settled_conflict_receipts": [
+          3
+        ],
+        "receipt_count": 4,
+        "last_receipt": 4,
+        "last_settlement": 1,
+        "received_count": 2
+      }
+    ]
+  },
+  "exported": {
+    "sender": "field-office",
+    "group": "FIELD-84",
+    "output": "FIELD-84-closing.json",
+    "sha256": "0fe82b83b757fcaca3264a598d89e7ef710c99fff34603a8668d9485690ff2ac",
+    "last_receipt": 4,
+    "last_settlement": 1,
+    "parts": 2,
+    "receipt_count": 4
+  },
+  "second_export_refused": "output already exists: 'FIELD-84-closing.json'"
+}

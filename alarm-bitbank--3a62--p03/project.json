@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P03",
+  "slot": "P03",
+  "category": "F",
+  "owner": "/root/p03",
+  "core_mechanism": "八步相同预算下近阈按状态分配1/3位，对照定额2位与交替分配；用精确状态分布计算首次穿越误差",
+  "main_user_action": "追踪有限随机位在首次越阈时刻上的影响",
+  "inputs_outputs": "脉冲、定点位宽、门限→预算账、首次到达分布和最差轨迹",
+  "title": "门限之前的随机位",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "results/first-passage.png",
+  "review": "ACCEPTANCE.md",
+  "run": "python -B bitbank.py examples/pulses.json",
+  "tested_commit": "e5dda5984972f77639af7fb376831ac363a4bec9",
+  "exhibit": "results/first-passage.png",
+  "exhibit_label": "首次越阈分布",
+  "example": "examples/pulses.json"
+}

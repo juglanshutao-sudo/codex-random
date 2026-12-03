@@ -1,0 +1,584 @@
+{
+  "format": "ribbon-surgery-journal/1",
+  "journal_sha256": "ea403f8cee8d59fbb9beed3cc0e159a5c4a49c035d2a28813dad0a14405cbac0",
+  "plan_sha256": "0656af01f99bc65f7365d64706f22e191037c0f3fa97ba867c840270cf6a1c49",
+  "provenance": {
+    "darts": {
+      "A": {
+        "edge": "meridian",
+        "last_vertex": "hub",
+        "removed_at": 1,
+        "source_vertex": "hub"
+      },
+      "B": {
+        "edge": "longitude",
+        "last_vertex": "hub/split",
+        "removed_at": 2,
+        "source_vertex": "hub"
+      },
+      "a": {
+        "edge": "meridian",
+        "last_vertex": "hub",
+        "removed_at": 1,
+        "source_vertex": "hub"
+      },
+      "b": {
+        "edge": "longitude",
+        "last_vertex": "hub",
+        "removed_at": 2,
+        "source_vertex": "hub"
+      },
+      "p": {
+        "final_vertex": "face/p",
+        "source_vertex": "west"
+      },
+      "q": {
+        "final_vertex": "face/p",
+        "source_vertex": "east"
+      }
+    },
+    "final_discs": {
+      "atoll": {
+        "isolated": true,
+        "original_vertices": [
+          "atoll"
+        ]
+      },
+      "face/p": {
+        "isolated": false,
+        "original_vertices": [
+          "east",
+          "west"
+        ]
+      },
+      "hub": {
+        "isolated": true,
+        "original_vertices": [
+          "hub"
+        ]
+      },
+      "hub/split": {
+        "isolated": true,
+        "original_vertices": [
+          "hub"
+        ]
+      }
+    }
+  },
+  "result_sha256": "d1c9f1fa388b609a0b0a4dd75369fceb298dbc4dd2b0fe3eb895ff6b26fe9bbd",
+  "source": {
+    "edges": {
+      "bridge": [
+        "p",
+        "q"
+      ],
+      "longitude": [
+        "b",
+        "B"
+      ],
+      "meridian": [
+        "a",
+        "A"
+      ]
+    },
+    "vertices": {
+      "atoll": [],
+      "east": [
+        "q"
+      ],
+      "hub": [
+        "A",
+        "B",
+        "a",
+        "b"
+      ],
+      "west": [
+        "p"
+      ]
+    }
+  },
+  "source_sha256": "e63ee3dfe2f772dee1634ae94b70d0adb421ea3c547d71d52518542dbab36bf3",
+  "steps": [
+    {
+      "components": [
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "atoll"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "atoll"
+          ]
+        },
+        {
+          "E": 1,
+          "F": 1,
+          "V": 2,
+          "boundaries": [
+            {
+              "darts": [
+                "p",
+                "q"
+              ]
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [
+            "bridge"
+          ],
+          "genus": 0,
+          "vertices": [
+            "east",
+            "west"
+          ]
+        },
+        {
+          "E": 1,
+          "F": 1,
+          "V": 2,
+          "boundaries": [
+            {
+              "darts": [
+                "B",
+                "b"
+              ]
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [
+            "longitude"
+          ],
+          "genus": 0,
+          "vertices": [
+            "hub",
+            "hub/split"
+          ]
+        }
+      ],
+      "delta": {
+        "C": 0,
+        "E": -1,
+        "F": 0,
+        "V": 1,
+        "chi_capped": 2,
+        "chi_ribbon": 2,
+        "genus_sum": -1
+      },
+      "discs": {
+        "atoll": {
+          "kind": "carry",
+          "parents": [
+            "atoll"
+          ]
+        },
+        "east": {
+          "kind": "carry",
+          "parents": [
+            "east"
+          ]
+        },
+        "hub": {
+          "from": "a",
+          "interior": [
+            "b"
+          ],
+          "kind": "split-interval",
+          "parents": [
+            "hub"
+          ],
+          "to": "A"
+        },
+        "hub/split": {
+          "from": "A",
+          "interior": [
+            "B"
+          ],
+          "kind": "split-interval",
+          "parents": [
+            "hub"
+          ],
+          "to": "a"
+        },
+        "west": {
+          "kind": "carry",
+          "parents": [
+            "west"
+          ]
+        }
+      },
+      "euler": {
+        "C": 3,
+        "E": 2,
+        "F": 3,
+        "V": 5,
+        "chi_capped": 6,
+        "chi_ribbon": 3,
+        "genus_sum": 0
+      },
+      "input_sha256": "e63ee3dfe2f772dee1634ae94b70d0adb421ea3c547d71d52518542dbab36bf3",
+      "number": 1,
+      "operation": {
+        "edge": "meridian",
+        "op": "contract"
+      },
+      "output": {
+        "edges": {
+          "bridge": [
+            "p",
+            "q"
+          ],
+          "longitude": [
+            "b",
+            "B"
+          ]
+        },
+        "vertices": {
+          "atoll": [],
+          "east": [
+            "q"
+          ],
+          "hub": [
+            "b"
+          ],
+          "hub/split": [
+            "B"
+          ],
+          "west": [
+            "p"
+          ]
+        }
+      },
+      "output_sha256": "7435f9e5aeb146f30741afbb276fd5fbb7ccf69abb82fb61155c3faad77c6240"
+    },
+    {
+      "components": [
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "atoll"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "atoll"
+          ]
+        },
+        {
+          "E": 1,
+          "F": 1,
+          "V": 2,
+          "boundaries": [
+            {
+              "darts": [
+                "p",
+                "q"
+              ]
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [
+            "bridge"
+          ],
+          "genus": 0,
+          "vertices": [
+            "east",
+            "west"
+          ]
+        },
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "hub"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "hub"
+          ]
+        },
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "hub/split"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "hub/split"
+          ]
+        }
+      ],
+      "delta": {
+        "C": 1,
+        "E": -1,
+        "F": 1,
+        "V": 0,
+        "chi_capped": 2,
+        "chi_ribbon": 1,
+        "genus_sum": 0
+      },
+      "discs": {
+        "atoll": {
+          "kind": "carry",
+          "parents": [
+            "atoll"
+          ]
+        },
+        "east": {
+          "kind": "carry",
+          "parents": [
+            "east"
+          ]
+        },
+        "hub": {
+          "attachments": [
+            "b"
+          ],
+          "kind": "detach",
+          "parents": [
+            "hub"
+          ]
+        },
+        "hub/split": {
+          "attachments": [
+            "B"
+          ],
+          "kind": "detach",
+          "parents": [
+            "hub/split"
+          ]
+        },
+        "west": {
+          "kind": "carry",
+          "parents": [
+            "west"
+          ]
+        }
+      },
+      "euler": {
+        "C": 4,
+        "E": 1,
+        "F": 4,
+        "V": 5,
+        "chi_capped": 8,
+        "chi_ribbon": 4,
+        "genus_sum": 0
+      },
+      "input_sha256": "7435f9e5aeb146f30741afbb276fd5fbb7ccf69abb82fb61155c3faad77c6240",
+      "number": 2,
+      "operation": {
+        "edge": "longitude",
+        "op": "delete"
+      },
+      "output": {
+        "edges": {
+          "bridge": [
+            "p",
+            "q"
+          ]
+        },
+        "vertices": {
+          "atoll": [],
+          "east": [
+            "q"
+          ],
+          "hub": [],
+          "hub/split": [],
+          "west": [
+            "p"
+          ]
+        }
+      },
+      "output_sha256": "22b4a08113f557ea77e35282db8f68174212c4882d348ff860e10d22bdbb752c"
+    },
+    {
+      "components": [
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "atoll"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "atoll"
+          ]
+        },
+        {
+          "E": 1,
+          "F": 2,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [
+                "p"
+              ]
+            },
+            {
+              "darts": [
+                "q"
+              ]
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 0,
+          "edges": [
+            "bridge"
+          ],
+          "genus": 0,
+          "vertices": [
+            "face/p"
+          ]
+        },
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "hub"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "hub"
+          ]
+        },
+        {
+          "E": 0,
+          "F": 1,
+          "V": 1,
+          "boundaries": [
+            {
+              "darts": [],
+              "isolated_vertex": "hub/split"
+            }
+          ],
+          "chi_capped": 2,
+          "chi_ribbon": 1,
+          "edges": [],
+          "genus": 0,
+          "vertices": [
+            "hub/split"
+          ]
+        }
+      ],
+      "delta": {
+        "C": 0,
+        "E": 0,
+        "F": 1,
+        "V": -1,
+        "chi_capped": 0,
+        "chi_ribbon": -1,
+        "genus_sum": 0
+      },
+      "discs": {
+        "atoll": {
+          "kind": "isolated-boundary",
+          "parents": [
+            "atoll"
+          ]
+        },
+        "face/p": {
+          "kind": "boundary",
+          "parents": [
+            "east",
+            "west"
+          ],
+          "walk": [
+            "p",
+            "q"
+          ]
+        },
+        "hub": {
+          "kind": "isolated-boundary",
+          "parents": [
+            "hub"
+          ]
+        },
+        "hub/split": {
+          "kind": "isolated-boundary",
+          "parents": [
+            "hub/split"
+          ]
+        }
+      },
+      "euler": {
+        "C": 4,
+        "E": 1,
+        "F": 5,
+        "V": 4,
+        "chi_capped": 8,
+        "chi_ribbon": 3,
+        "genus_sum": 0
+      },
+      "input_sha256": "22b4a08113f557ea77e35282db8f68174212c4882d348ff860e10d22bdbb752c",
+      "number": 3,
+      "operation": {
+        "op": "dual"
+      },
+      "output": {
+        "edges": {
+          "bridge": [
+            "p",
+            "q"
+          ]
+        },
+        "vertices": {
+          "atoll": [],
+          "face/p": [
+            "p",
+            "q"
+          ],
+          "hub": [],
+          "hub/split": []
+        }
+      },
+      "output_sha256": "d1c9f1fa388b609a0b0a4dd75369fceb298dbc4dd2b0fe3eb895ff6b26fe9bbd"
+    }
+  ]
+}

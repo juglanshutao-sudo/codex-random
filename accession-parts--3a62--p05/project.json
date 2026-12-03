@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P05",
+  "slot": "P05",
+  "category": "C",
+  "owner": "/root/p05",
+  "core_mechanism": "验证受支持负载清单，持久保存组标识和外部标识的序号总数；区分同内容重传、冲突、未知总数",
+  "main_user_action": "跨次入库追踪同组包的到件、重传、冲突和缺号",
+  "inputs_outputs": "BagIt 目录、持久台账→分组收据与待核缺件",
+  "title": "分袋到件簿",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "evidence/FIELD-84-closing.json",
+  "review": "ACCEPTANCE.md",
+  "run": "python -B operations_demo.py",
+  "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
+  "exhibit": "evidence/FIELD-84-closing.json",
+  "exhibit_label": "结案收据",
+  "example": "operations_demo.py"
+}

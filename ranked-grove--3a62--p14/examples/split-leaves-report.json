@@ -1,0 +1,61 @@
+{
+  "equivalent": false,
+  "metric": "unfolded-nodes",
+  "settled_pairs": 2,
+  "transition_work": 4,
+  "witness": {
+    "node_count": 3,
+    "edge_height": 1,
+    "accepted_by": "left",
+    "nodes": [
+      {
+        "symbol": "a",
+        "children": [],
+        "left": {
+          "state": "q",
+          "rule_index": 0,
+          "reason": "rule"
+        },
+        "right": {
+          "state": null,
+          "rule_index": null,
+          "reason": "missing-rule"
+        },
+        "occurrences": 1
+      },
+      {
+        "symbol": "a",
+        "children": [],
+        "left": {
+          "state": "q",
+          "rule_index": 0,
+          "reason": "rule"
+        },
+        "right": {
+          "state": null,
+          "rule_index": null,
+          "reason": "missing-rule"
+        },
+        "occurrences": 1
+      },
+      {
+        "symbol": "f",
+        "children": [
+          0,
+          1
+        ],
+        "left": {
+          "state": "ok",
+          "rule_index": 1,
+          "reason": "rule"
+        },
+        "right": {
+          "state": null,
+          "rule_index": null,
+          "reason": "trap-child"
+        },
+        "occurrences": 1
+      }
+    ]
+  }
+}

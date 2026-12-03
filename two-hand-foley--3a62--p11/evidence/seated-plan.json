@@ -1,0 +1,498 @@
+{
+  "status": "feasible",
+  "tick_ms": 250,
+  "schedule": [
+    {
+      "id": "01",
+      "prop": "rice",
+      "hand": "L",
+      "take": 500,
+      "hit": 1000,
+      "stop": 5500,
+      "free": 6000
+    },
+    {
+      "id": "02",
+      "prop": "comb",
+      "hand": "R",
+      "take": 3000,
+      "hit": 3500,
+      "stop": 5500,
+      "free": 5750
+    },
+    {
+      "id": "03",
+      "prop": "cloth",
+      "hand": "R",
+      "take": 6250,
+      "hit": 6750,
+      "stop": 7750,
+      "free": 8000
+    },
+    {
+      "id": "04",
+      "prop": "book",
+      "hand": "L",
+      "take": 8250,
+      "hit": 8500,
+      "stop": 10000,
+      "free": 10250
+    },
+    {
+      "id": "05",
+      "prop": "comb",
+      "hand": "L",
+      "take": 11500,
+      "hit": 12000,
+      "stop": 13250,
+      "free": 13500
+    },
+    {
+      "id": "06",
+      "prop": "cloth",
+      "hand": "R",
+      "take": 15250,
+      "hit": 15750,
+      "stop": 17750,
+      "free": 18000
+    },
+    {
+      "id": "07",
+      "prop": "book",
+      "hand": "L",
+      "take": 18000,
+      "hit": 18250,
+      "stop": 19750,
+      "free": 20000
+    },
+    {
+      "id": "08",
+      "prop": "paper",
+      "hand": "LR",
+      "take": 21250,
+      "hit": 22000,
+      "stop": 24500,
+      "free": 25000
+    },
+    {
+      "id": "09",
+      "prop": "paper",
+      "hand": "LR",
+      "take": 26250,
+      "hit": 27000,
+      "stop": 29250,
+      "free": 29750
+    },
+    {
+      "id": "10",
+      "prop": "mug",
+      "hand": "R",
+      "take": 30250,
+      "hit": 30750,
+      "stop": 32000,
+      "free": 32500
+    },
+    {
+      "id": "11",
+      "prop": "cloth",
+      "hand": "L",
+      "take": 32000,
+      "hit": 32500,
+      "stop": 34250,
+      "free": 34500
+    },
+    {
+      "id": "12",
+      "prop": "paper",
+      "hand": "LR",
+      "take": 35000,
+      "hit": 35750,
+      "stop": 38250,
+      "free": 38750
+    },
+    {
+      "id": "13",
+      "prop": "cloth",
+      "hand": "R",
+      "take": 39000,
+      "hit": 39500,
+      "stop": 41250,
+      "free": 41500
+    },
+    {
+      "id": "14",
+      "prop": "comb",
+      "hand": "L",
+      "take": 41250,
+      "hit": 41750,
+      "stop": 42500,
+      "free": 42750
+    },
+    {
+      "id": "15",
+      "prop": "mug",
+      "hand": "R",
+      "take": 46250,
+      "hit": 46750,
+      "stop": 48750,
+      "free": 49250
+    },
+    {
+      "id": "16",
+      "prop": "rice",
+      "hand": "L",
+      "take": 48750,
+      "hit": 49250,
+      "stop": 53500,
+      "free": 54000
+    },
+    {
+      "id": "17",
+      "prop": "comb",
+      "hand": "R",
+      "take": 51750,
+      "hit": 52250,
+      "stop": 54000,
+      "free": 54250
+    },
+    {
+      "id": "18",
+      "prop": "book",
+      "hand": "L",
+      "take": 56000,
+      "hit": 56250,
+      "stop": 57500,
+      "free": 57750
+    }
+  ],
+  "visited": 18,
+  "rehearsal": {
+    "reach_ms_per_cell": 250,
+    "transitions": [
+      {
+        "hand": "L",
+        "previous": "01",
+        "cue": "04",
+        "origin": "A",
+        "destination": "B",
+        "freed": 6000,
+        "take": 8250,
+        "hit": 8500,
+        "cells": 1,
+        "setup": 250,
+        "gap": 2250,
+        "required": 250,
+        "spare": 2000
+      },
+      {
+        "hand": "L",
+        "previous": "04",
+        "cue": "05",
+        "origin": "B",
+        "destination": "C",
+        "freed": 10250,
+        "take": 11500,
+        "hit": 12000,
+        "cells": 2,
+        "setup": 500,
+        "gap": 1250,
+        "required": 500,
+        "spare": 750
+      },
+      {
+        "hand": "L",
+        "previous": "05",
+        "cue": "07",
+        "origin": "C",
+        "destination": "B",
+        "freed": 13500,
+        "take": 18000,
+        "hit": 18250,
+        "cells": 2,
+        "setup": 250,
+        "gap": 4500,
+        "required": 500,
+        "spare": 4000
+      },
+      {
+        "hand": "L",
+        "previous": "07",
+        "cue": "08",
+        "origin": "B",
+        "destination": "D",
+        "freed": 20000,
+        "take": 21250,
+        "hit": 22000,
+        "cells": 1,
+        "setup": 750,
+        "gap": 1250,
+        "required": 250,
+        "spare": 1000
+      },
+      {
+        "hand": "L",
+        "previous": "08",
+        "cue": "09",
+        "origin": "D",
+        "destination": "D",
+        "freed": 25000,
+        "take": 26250,
+        "hit": 27000,
+        "cells": 0,
+        "setup": 750,
+        "gap": 1250,
+        "required": 0,
+        "spare": 1250
+      },
+      {
+        "hand": "L",
+        "previous": "09",
+        "cue": "11",
+        "origin": "D",
+        "destination": "F",
+        "freed": 29750,
+        "take": 32000,
+        "hit": 32500,
+        "cells": 1,
+        "setup": 500,
+        "gap": 2250,
+        "required": 250,
+        "spare": 2000
+      },
+      {
+        "hand": "L",
+        "previous": "11",
+        "cue": "12",
+        "origin": "F",
+        "destination": "D",
+        "freed": 34500,
+        "take": 35000,
+        "hit": 35750,
+        "cells": 1,
+        "setup": 750,
+        "gap": 500,
+        "required": 250,
+        "spare": 250
+      },
+      {
+        "hand": "L",
+        "previous": "12",
+        "cue": "14",
+        "origin": "D",
+        "destination": "C",
+        "freed": 38750,
+        "take": 41250,
+        "hit": 41750,
+        "cells": 1,
+        "setup": 500,
+        "gap": 2500,
+        "required": 250,
+        "spare": 2250
+      },
+      {
+        "hand": "L",
+        "previous": "14",
+        "cue": "16",
+        "origin": "C",
+        "destination": "A",
+        "freed": 42750,
+        "take": 48750,
+        "hit": 49250,
+        "cells": 1,
+        "setup": 500,
+        "gap": 6000,
+        "required": 250,
+        "spare": 5750
+      },
+      {
+        "hand": "L",
+        "previous": "16",
+        "cue": "18",
+        "origin": "A",
+        "destination": "B",
+        "freed": 54000,
+        "take": 56000,
+        "hit": 56250,
+        "cells": 1,
+        "setup": 250,
+        "gap": 2000,
+        "required": 250,
+        "spare": 1750
+      },
+      {
+        "hand": "R",
+        "previous": "02",
+        "cue": "03",
+        "origin": "C",
+        "destination": "F",
+        "freed": 5750,
+        "take": 6250,
+        "hit": 6750,
+        "cells": 2,
+        "setup": 500,
+        "gap": 500,
+        "required": 500,
+        "spare": 0
+      },
+      {
+        "hand": "R",
+        "previous": "03",
+        "cue": "06",
+        "origin": "F",
+        "destination": "F",
+        "freed": 8000,
+        "take": 15250,
+        "hit": 15750,
+        "cells": 0,
+        "setup": 500,
+        "gap": 7250,
+        "required": 0,
+        "spare": 7250
+      },
+      {
+        "hand": "R",
+        "previous": "06",
+        "cue": "08",
+        "origin": "F",
+        "destination": "D",
+        "freed": 18000,
+        "take": 21250,
+        "hit": 22000,
+        "cells": 1,
+        "setup": 750,
+        "gap": 3250,
+        "required": 250,
+        "spare": 3000
+      },
+      {
+        "hand": "R",
+        "previous": "08",
+        "cue": "09",
+        "origin": "D",
+        "destination": "D",
+        "freed": 25000,
+        "take": 26250,
+        "hit": 27000,
+        "cells": 0,
+        "setup": 750,
+        "gap": 1250,
+        "required": 0,
+        "spare": 1250
+      },
+      {
+        "hand": "R",
+        "previous": "09",
+        "cue": "10",
+        "origin": "D",
+        "destination": "E",
+        "freed": 29750,
+        "take": 30250,
+        "hit": 30750,
+        "cells": 2,
+        "setup": 500,
+        "gap": 500,
+        "required": 500,
+        "spare": 0
+      },
+      {
+        "hand": "R",
+        "previous": "10",
+        "cue": "12",
+        "origin": "E",
+        "destination": "D",
+        "freed": 32500,
+        "take": 35000,
+        "hit": 35750,
+        "cells": 2,
+        "setup": 750,
+        "gap": 2500,
+        "required": 500,
+        "spare": 2000
+      },
+      {
+        "hand": "R",
+        "previous": "12",
+        "cue": "13",
+        "origin": "D",
+        "destination": "F",
+        "freed": 38750,
+        "take": 39000,
+        "hit": 39500,
+        "cells": 1,
+        "setup": 500,
+        "gap": 250,
+        "required": 250,
+        "spare": 0
+      },
+      {
+        "hand": "R",
+        "previous": "13",
+        "cue": "15",
+        "origin": "F",
+        "destination": "E",
+        "freed": 41500,
+        "take": 46250,
+        "hit": 46750,
+        "cells": 1,
+        "setup": 500,
+        "gap": 4750,
+        "required": 250,
+        "spare": 4500
+      },
+      {
+        "hand": "R",
+        "previous": "15",
+        "cue": "17",
+        "origin": "E",
+        "destination": "C",
+        "freed": 49250,
+        "take": 51750,
+        "hit": 52250,
+        "cells": 1,
+        "setup": 500,
+        "gap": 2500,
+        "required": 250,
+        "spare": 2250
+      }
+    ],
+    "fixed_neighbour_windows": {
+      "03": {
+        "window": [
+          6250,
+          7000
+        ],
+        "target": 6250,
+        "playable": [
+          6750,
+          7000
+        ]
+      },
+      "10": {
+        "window": [
+          29750,
+          31500
+        ],
+        "target": 29750,
+        "playable": [
+          30750,
+          31000,
+          31250,
+          31500
+        ]
+      },
+      "13": {
+        "window": [
+          39250,
+          40250
+        ],
+        "target": 39250,
+        "playable": [
+          39500,
+          39750,
+          40000,
+          40250
+        ]
+      }
+    }
+  }
+}

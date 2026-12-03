@@ -1,0 +1,2223 @@
+{
+  "format": "lexicon-ripple/1",
+  "before": {
+    "metadata": "wordlist.json",
+    "metadata_sha256": "e43a5fbf7f6f3ca9a2d313507aefe0eeefd6e48738c2c8f7728fd7a5649ffb28",
+    "title": "Authored demonstration of mapping maintenance",
+    "license": null,
+    "derived_from": [],
+    "tables": {
+      "FormTable": {
+        "resource": "records.tsv",
+        "sha256": "3d0fd85fd6747c1184f9419261bf8aa33654e6be30c467e044365a2cff63caf1",
+        "rows": 12
+      },
+      "LanguageTable": {
+        "resource": "places.tsv",
+        "sha256": "afff00fee85df7e7e062bb49b24de36249dde6bafc670fb44cc6b6c45e660a51",
+        "rows": 3
+      },
+      "ParameterTable": {
+        "resource": "prompts.tsv",
+        "sha256": "4f0d17a702130e39a156d5afaa721dd666962bdf17b8e604e678fad6d2309cf2",
+        "rows": 8
+      }
+    }
+  },
+  "after": {
+    "metadata": "wordlist.json",
+    "metadata_sha256": "fcdb666ba31231dff20d3d4fe962d4dc7f0107472cf2282efed9e2195576aed5",
+    "title": "Authored demonstration of mapping maintenance",
+    "license": null,
+    "derived_from": [],
+    "tables": {
+      "FormTable": {
+        "resource": "tokens.tsv",
+        "sha256": "79199c3073cd0226fdd89fde3c2ab5904637a5f0463eec00e65ac50315668987",
+        "rows": 12
+      },
+      "LanguageTable": {
+        "resource": "places.tsv",
+        "sha256": "453501fee13f2eb970db8a45a4489db2677a02f8ab8b404ce0b4d8b9a3e5ff16",
+        "rows": 3
+      },
+      "ParameterTable": {
+        "resource": "prompts.tsv",
+        "sha256": "b31f6800f557cf144663ce4390f398fbf7d9b815054a074256b42072689537a9",
+        "rows": 8
+      }
+    }
+  },
+  "summary": {
+    "mapping_changes": 7,
+    "affected_form_ids": 11,
+    "changed_cells": 10,
+    "review_items": 8
+  },
+  "mappings": [
+    {
+      "axis": "language",
+      "id": "C",
+      "change": "remapped",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "test1234"
+        ],
+        "resource": "places.tsv",
+        "line": 4
+      },
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "test1235"
+        ],
+        "resource": "places.tsv",
+        "line": 4
+      }
+    },
+    {
+      "axis": "concept",
+      "id": "D",
+      "change": "entity_removed",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "8"
+        ],
+        "resource": "prompts.tsv",
+        "line": 9
+      },
+      "after": null
+    },
+    {
+      "axis": "concept",
+      "id": "N",
+      "change": "entity_added",
+      "before": null,
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "7"
+        ],
+        "resource": "prompts.tsv",
+        "line": 9
+      }
+    },
+    {
+      "axis": "concept",
+      "id": "P",
+      "change": "remapped",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "1"
+        ],
+        "resource": "prompts.tsv",
+        "line": 2
+      },
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "2"
+        ],
+        "resource": "prompts.tsv",
+        "line": 2
+      }
+    },
+    {
+      "axis": "concept",
+      "id": "T",
+      "change": "ambiguity_changed",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "5"
+        ],
+        "resource": "prompts.tsv",
+        "line": 6
+      },
+      "after": {
+        "state": "ambiguous",
+        "ids": [
+          "5",
+          "6"
+        ],
+        "resource": "prompts.tsv",
+        "line": 6
+      }
+    },
+    {
+      "axis": "concept",
+      "id": "U",
+      "change": "mapping_gained",
+      "before": {
+        "state": "unmapped",
+        "ids": [],
+        "resource": "prompts.tsv",
+        "line": 4
+      },
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "3"
+        ],
+        "resource": "prompts.tsv",
+        "line": 4
+      }
+    },
+    {
+      "axis": "concept",
+      "id": "V",
+      "change": "mapping_lost",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "4"
+        ],
+        "resource": "prompts.tsv",
+        "line": 5
+      },
+      "after": {
+        "state": "unmapped",
+        "ids": [],
+        "resource": "prompts.tsv",
+        "line": 5
+      }
+    }
+  ],
+  "forms": [
+    {
+      "id": "F0",
+      "disposition": "form_removed",
+      "causes": [
+        "form_removed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "D": [
+              "8"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "8"
+        ],
+        "resource": "records.tsv",
+        "line": 13,
+        "form": "la",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "71"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "D",
+              "state": "mapped",
+              "ids": [
+                "8"
+              ],
+              "resource": "prompts.tsv",
+              "line": 9,
+              "join_key": {
+                "code": "71"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": null
+    },
+    {
+      "id": "F1",
+      "disposition": "moved_external_cell",
+      "causes": [
+        "concept.mapping_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "P": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "1"
+        ],
+        "resource": "records.tsv",
+        "line": 2,
+        "form": "li",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "10"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "P",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "10"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "P": [
+              "2"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "2"
+        ],
+        "resource": "tokens.tsv",
+        "line": 13,
+        "form": "li",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "10"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "P",
+              "state": "mapped",
+              "ids": [
+                "2"
+              ],
+              "resource": "prompts.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "10"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F10",
+      "disposition": "form_added",
+      "causes": [
+        "form_added"
+      ],
+      "before": null,
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "N": [
+              "7"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "7"
+        ],
+        "resource": "tokens.tsv",
+        "line": 2,
+        "form": "la",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "70"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "N",
+              "state": "mapped",
+              "ids": [
+                "7"
+              ],
+              "resource": "prompts.tsv",
+              "line": 9,
+              "join_key": {
+                "code": "70"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F11",
+      "disposition": "moved_external_cell",
+      "causes": [
+        "concept.references_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "Q": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "1"
+        ],
+        "resource": "records.tsv",
+        "line": 11,
+        "form": "ka",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "20"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Q",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "20"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "R": [
+              "9"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "9"
+        ],
+        "resource": "tokens.tsv",
+        "line": 4,
+        "form": "ka",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "80"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "R",
+              "state": "mapped",
+              "ids": [
+                "9"
+              ],
+              "resource": "prompts.tsv",
+              "line": 8,
+              "join_key": {
+                "code": "80"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F12",
+      "disposition": "moved_external_cell",
+      "causes": [
+        "concept.references_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "R": [
+              "9"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "9"
+        ],
+        "resource": "records.tsv",
+        "line": 12,
+        "form": "sa",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "80"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "R",
+              "state": "mapped",
+              "ids": [
+                "9"
+              ],
+              "resource": "prompts.tsv",
+              "line": 8,
+              "join_key": {
+                "code": "80"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "Q": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "1"
+        ],
+        "resource": "tokens.tsv",
+        "line": 3,
+        "form": "sa",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "20"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Q",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "20"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "disposition": "became_resolved",
+      "causes": [
+        "language.mapping_changed",
+        "concept.mapping_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "C": [
+              "test1234"
+            ]
+          },
+          "concept": {
+            "U": []
+          }
+        },
+        "unresolved": [
+          "concept.unmapped"
+        ],
+        "cell": null,
+        "resource": "records.tsv",
+        "line": 4,
+        "form": "ta",
+        "foreign_keys": {
+          "language": {
+            "place": "03"
+          },
+          "concept": {
+            "link": "30"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "C",
+              "state": "mapped",
+              "ids": [
+                "test1234"
+              ],
+              "resource": "places.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "03"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "U",
+              "state": "unmapped",
+              "ids": [],
+              "resource": "prompts.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "30"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "C": [
+              "test1235"
+            ]
+          },
+          "concept": {
+            "U": [
+              "3"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "test1235",
+          "3"
+        ],
+        "resource": "tokens.tsv",
+        "line": 11,
+        "form": "ta",
+        "foreign_keys": {
+          "language": {
+            "place": "03"
+          },
+          "concept": {
+            "elicit": "30"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "C",
+              "state": "mapped",
+              "ids": [
+                "test1235"
+              ],
+              "resource": "places.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "03"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "U",
+              "state": "mapped",
+              "ids": [
+                "3"
+              ],
+              "resource": "prompts.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "30"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F4",
+      "disposition": "became_unresolved",
+      "causes": [
+        "concept.mapping_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "V": [
+              "4"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "4"
+        ],
+        "resource": "records.tsv",
+        "line": 5,
+        "form": "mu",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "40"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "V",
+              "state": "mapped",
+              "ids": [
+                "4"
+              ],
+              "resource": "prompts.tsv",
+              "line": 5,
+              "join_key": {
+                "code": "40"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "V": []
+          }
+        },
+        "unresolved": [
+          "concept.unmapped"
+        ],
+        "cell": null,
+        "resource": "tokens.tsv",
+        "line": 10,
+        "form": "mu",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "40"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "V",
+              "state": "unmapped",
+              "ids": [],
+              "resource": "prompts.tsv",
+              "line": 5,
+              "join_key": {
+                "code": "40"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F5",
+      "disposition": "became_unresolved",
+      "causes": [
+        "concept.mapping_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "T": [
+              "5"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "5"
+        ],
+        "resource": "records.tsv",
+        "line": 6,
+        "form": "se",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "50"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "T",
+              "state": "mapped",
+              "ids": [
+                "5"
+              ],
+              "resource": "prompts.tsv",
+              "line": 6,
+              "join_key": {
+                "code": "50"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "T": [
+              "5",
+              "6"
+            ]
+          }
+        },
+        "unresolved": [
+          "concept.ambiguous"
+        ],
+        "cell": null,
+        "resource": "tokens.tsv",
+        "line": 9,
+        "form": "se",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "50"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "T",
+              "state": "ambiguous",
+              "ids": [
+                "5",
+                "6"
+              ],
+              "resource": "prompts.tsv",
+              "line": 6,
+              "join_key": {
+                "code": "50"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F7",
+      "disposition": "moved_external_cell",
+      "causes": [
+        "concept.references_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "Q": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "1"
+        ],
+        "resource": "records.tsv",
+        "line": 8,
+        "form": "ku",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "20"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Q",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "20"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "P": [
+              "2"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "2"
+        ],
+        "resource": "tokens.tsv",
+        "line": 7,
+        "form": "ku",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "10"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "P",
+              "state": "mapped",
+              "ids": [
+                "2"
+              ],
+              "resource": "prompts.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "10"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F8",
+      "disposition": "same_external_cell",
+      "causes": [
+        "concept.references_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "B": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "P": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "1"
+        ],
+        "resource": "records.tsv",
+        "line": 9,
+        "form": "go",
+        "foreign_keys": {
+          "language": {
+            "place": "02"
+          },
+          "concept": {
+            "link": "10"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "B",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "02"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "P",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "10"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "B": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "Q": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "1"
+        ],
+        "resource": "tokens.tsv",
+        "line": 6,
+        "form": "go",
+        "foreign_keys": {
+          "language": {
+            "place": "02"
+          },
+          "concept": {
+            "elicit": "20"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "B",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "02"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Q",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "20"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "F9",
+      "disposition": "moved_external_cell",
+      "causes": [
+        "language.mapping_changed"
+      ],
+      "before": {
+        "references": {
+          "language": {
+            "C": [
+              "test1234"
+            ]
+          },
+          "concept": {
+            "Q": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "test1234",
+          "1"
+        ],
+        "resource": "records.tsv",
+        "line": 10,
+        "form": "an",
+        "foreign_keys": {
+          "language": {
+            "place": "03"
+          },
+          "concept": {
+            "link": "20"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "C",
+              "state": "mapped",
+              "ids": [
+                "test1234"
+              ],
+              "resource": "places.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "03"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Q",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "20"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "C": [
+              "test1235"
+            ]
+          },
+          "concept": {
+            "Q": [
+              "1"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "test1235",
+          "1"
+        ],
+        "resource": "tokens.tsv",
+        "line": 5,
+        "form": "an",
+        "foreign_keys": {
+          "language": {
+            "place": "03"
+          },
+          "concept": {
+            "elicit": "20"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "C",
+              "state": "mapped",
+              "ids": [
+                "test1235"
+              ],
+              "resource": "places.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "03"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Q",
+              "state": "mapped",
+              "ids": [
+                "1"
+              ],
+              "resource": "prompts.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "20"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "cells": [
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "1",
+      "before_count": 5,
+      "after_count": 3,
+      "removed": [
+        "F1",
+        "F11",
+        "F7"
+      ],
+      "added": [
+        "F12"
+      ]
+    },
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "2",
+      "before_count": 0,
+      "after_count": 2,
+      "removed": [],
+      "added": [
+        "F1",
+        "F7"
+      ]
+    },
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "4",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "F4"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "5",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "F5"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "7",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "F10"
+      ]
+    },
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "8",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "F0"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "9",
+      "before_count": 1,
+      "after_count": 1,
+      "removed": [
+        "F12"
+      ],
+      "added": [
+        "F11"
+      ]
+    },
+    {
+      "glottocode": "test1234",
+      "concepticon_id": "1",
+      "before_count": 1,
+      "after_count": 0,
+      "removed": [
+        "F9"
+      ],
+      "added": []
+    },
+    {
+      "glottocode": "test1235",
+      "concepticon_id": "1",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "F9"
+      ]
+    },
+    {
+      "glottocode": "test1235",
+      "concepticon_id": "3",
+      "before_count": 0,
+      "after_count": 1,
+      "removed": [],
+      "added": [
+        "F3"
+      ]
+    }
+  ],
+  "review": [
+    {
+      "kind": "mapping",
+      "axis": "concept",
+      "id": "T",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "5"
+        ],
+        "resource": "prompts.tsv",
+        "line": 6
+      },
+      "after": {
+        "state": "ambiguous",
+        "ids": [
+          "5",
+          "6"
+        ],
+        "resource": "prompts.tsv",
+        "line": 6
+      }
+    },
+    {
+      "kind": "mapping",
+      "axis": "concept",
+      "id": "U",
+      "before": {
+        "state": "unmapped",
+        "ids": [],
+        "resource": "prompts.tsv",
+        "line": 4
+      },
+      "after": {
+        "state": "mapped",
+        "ids": [
+          "3"
+        ],
+        "resource": "prompts.tsv",
+        "line": 4
+      }
+    },
+    {
+      "kind": "mapping",
+      "axis": "concept",
+      "id": "V",
+      "before": {
+        "state": "mapped",
+        "ids": [
+          "4"
+        ],
+        "resource": "prompts.tsv",
+        "line": 5
+      },
+      "after": {
+        "state": "unmapped",
+        "ids": [],
+        "resource": "prompts.tsv",
+        "line": 5
+      }
+    },
+    {
+      "kind": "mapping",
+      "axis": "concept",
+      "id": "Z",
+      "before": {
+        "state": "unmapped",
+        "ids": [],
+        "resource": "prompts.tsv",
+        "line": 7
+      },
+      "after": {
+        "state": "unmapped",
+        "ids": [],
+        "resource": "prompts.tsv",
+        "line": 7
+      }
+    },
+    {
+      "kind": "form",
+      "id": "F3",
+      "before": {
+        "references": {
+          "language": {
+            "C": [
+              "test1234"
+            ]
+          },
+          "concept": {
+            "U": []
+          }
+        },
+        "unresolved": [
+          "concept.unmapped"
+        ],
+        "cell": null,
+        "resource": "records.tsv",
+        "line": 4,
+        "form": "ta",
+        "foreign_keys": {
+          "language": {
+            "place": "03"
+          },
+          "concept": {
+            "link": "30"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "C",
+              "state": "mapped",
+              "ids": [
+                "test1234"
+              ],
+              "resource": "places.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "03"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "U",
+              "state": "unmapped",
+              "ids": [],
+              "resource": "prompts.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "30"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "C": [
+              "test1235"
+            ]
+          },
+          "concept": {
+            "U": [
+              "3"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "test1235",
+          "3"
+        ],
+        "resource": "tokens.tsv",
+        "line": 11,
+        "form": "ta",
+        "foreign_keys": {
+          "language": {
+            "place": "03"
+          },
+          "concept": {
+            "elicit": "30"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "C",
+              "state": "mapped",
+              "ids": [
+                "test1235"
+              ],
+              "resource": "places.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "03"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "U",
+              "state": "mapped",
+              "ids": [
+                "3"
+              ],
+              "resource": "prompts.tsv",
+              "line": 4,
+              "join_key": {
+                "code": "30"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "form",
+      "id": "F4",
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "V": [
+              "4"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "4"
+        ],
+        "resource": "records.tsv",
+        "line": 5,
+        "form": "mu",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "40"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "V",
+              "state": "mapped",
+              "ids": [
+                "4"
+              ],
+              "resource": "prompts.tsv",
+              "line": 5,
+              "join_key": {
+                "code": "40"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "V": []
+          }
+        },
+        "unresolved": [
+          "concept.unmapped"
+        ],
+        "cell": null,
+        "resource": "tokens.tsv",
+        "line": 10,
+        "form": "mu",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "40"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "V",
+              "state": "unmapped",
+              "ids": [],
+              "resource": "prompts.tsv",
+              "line": 5,
+              "join_key": {
+                "code": "40"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "form",
+      "id": "F5",
+      "before": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "T": [
+              "5"
+            ]
+          }
+        },
+        "unresolved": [],
+        "cell": [
+          "demo1234",
+          "5"
+        ],
+        "resource": "records.tsv",
+        "line": 6,
+        "form": "se",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "link": "50"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "T",
+              "state": "mapped",
+              "ids": [
+                "5"
+              ],
+              "resource": "prompts.tsv",
+              "line": 6,
+              "join_key": {
+                "code": "50"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "A": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "T": [
+              "5",
+              "6"
+            ]
+          }
+        },
+        "unresolved": [
+          "concept.ambiguous"
+        ],
+        "cell": null,
+        "resource": "tokens.tsv",
+        "line": 9,
+        "form": "se",
+        "foreign_keys": {
+          "language": {
+            "place": "01"
+          },
+          "concept": {
+            "elicit": "50"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "A",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 2,
+              "join_key": {
+                "code": "01"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "T",
+              "state": "ambiguous",
+              "ids": [
+                "5",
+                "6"
+              ],
+              "resource": "prompts.tsv",
+              "line": 6,
+              "join_key": {
+                "code": "50"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "form",
+      "id": "F6",
+      "before": {
+        "references": {
+          "language": {
+            "B": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "Z": []
+          }
+        },
+        "unresolved": [
+          "concept.unmapped"
+        ],
+        "cell": null,
+        "resource": "records.tsv",
+        "line": 7,
+        "form": "ŋa",
+        "foreign_keys": {
+          "language": {
+            "place": "02"
+          },
+          "concept": {
+            "link": "60"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "B",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "02"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Z",
+              "state": "unmapped",
+              "ids": [],
+              "resource": "prompts.tsv",
+              "line": 7,
+              "join_key": {
+                "code": "60"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      },
+      "after": {
+        "references": {
+          "language": {
+            "B": [
+              "demo1234"
+            ]
+          },
+          "concept": {
+            "Z": []
+          }
+        },
+        "unresolved": [
+          "concept.unmapped"
+        ],
+        "cell": null,
+        "resource": "tokens.tsv",
+        "line": 8,
+        "form": "ŋa",
+        "foreign_keys": {
+          "language": {
+            "place": "02"
+          },
+          "concept": {
+            "elicit": "60"
+          }
+        },
+        "parent_rows": {
+          "language": [
+            {
+              "id": "B",
+              "state": "mapped",
+              "ids": [
+                "demo1234"
+              ],
+              "resource": "places.tsv",
+              "line": 3,
+              "join_key": {
+                "code": "02"
+              },
+              "mapping_column": "gl"
+            }
+          ],
+          "concept": [
+            {
+              "id": "Z",
+              "state": "unmapped",
+              "ids": [],
+              "resource": "prompts.tsv",
+              "line": 7,
+              "join_key": {
+                "code": "60"
+              },
+              "mapping_column": "registry"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "merged_cells": [
+    {
+      "glottocode": "demo1234",
+      "concepticon_id": "1",
+      "before": [
+        {
+          "language_id": "A",
+          "parameter_id": "P",
+          "forms": 1
+        },
+        {
+          "language_id": "A",
+          "parameter_id": "Q",
+          "forms": 2
+        },
+        {
+          "language_id": "B",
+          "parameter_id": "P",
+          "forms": 1
+        },
+        {
+          "language_id": "B",
+          "parameter_id": "Q",
+          "forms": 1
+        }
+      ],
+      "after": [
+        {
+          "language_id": "A",
+          "parameter_id": "Q",
+          "forms": 1
+        },
+        {
+          "language_id": "B",
+          "parameter_id": "Q",
+          "forms": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "policies": [
+    {
+      "score": "pinned",
+      "reach_ms_per_cell": 0,
+      "result": "infeasible",
+      "cues": [
+        "09",
+        "10"
+      ],
+      "interval": [
+        29250,
+        29500
+      ],
+      "pair_failures": {
+        "occupied": 1,
+        "travel": 0
+      }
+    },
+    {
+      "score": "tight",
+      "reach_ms_per_cell": 0,
+      "result": "feasible",
+      "bell_hit": 30250,
+      "moving_zero_spares": [
+        [
+          "09",
+          "10",
+          "R"
+        ]
+      ],
+      "alternatives_fixed_neighbours": {
+        "10": {
+          "window": [
+            29750,
+            30500
+          ],
+          "target": 29750,
+          "playable": [
+            30250,
+            30500
+          ]
+        }
+      }
+    },
+    {
+      "score": "tight",
+      "reach_ms_per_cell": 250,
+      "result": "infeasible",
+      "cues": [
+        "09",
+        "10"
+      ],
+      "closest_travel_pair": {
+        "previous": "09",
+        "cue": "10",
+        "freed": 29750,
+        "take": 30000,
+        "cells": 2,
+        "gap": 250,
+        "required": 500,
+        "short_by": 250
+      },
+      "pair_failures": {
+        "occupied": 2,
+        "travel": 2
+      }
+    },
+    {
+      "score": "night",
+      "reach_ms_per_cell": 0,
+      "result": "feasible",
+      "bell_hit": 30250,
+      "moving_zero_spares": [
+        [
+          "02",
+          "03",
+          "R"
+        ],
+        [
+          "09",
+          "10",
+          "R"
+        ],
+        [
+          "10",
+          "11",
+          "R"
+        ],
+        [
+          "12",
+          "13",
+          "R"
+        ]
+      ],
+      "alternatives_fixed_neighbours": {
+        "10": {
+          "window": [
+            29750,
+            30500
+          ],
+          "target": 29750,
+          "playable": [
+            30250
+          ]
+        }
+      }
+    },
+    {
+      "score": "night",
+      "reach_ms_per_cell": 250,
+      "result": "infeasible",
+      "cues": [
+        "12",
+        "13"
+      ],
+      "closest_travel_pair": {
+        "previous": "12",
+        "cue": "13",
+        "freed": 38750,
+        "take": 38750,
+        "cells": 1,
+        "gap": 0,
+        "required": 250,
+        "short_by": 250
+      },
+      "pair_failures": {
+        "occupied": 0,
+        "travel": 2
+      }
+    },
+    {
+      "score": "seated",
+      "reach_ms_per_cell": 250,
+      "result": "feasible",
+      "bell_hit": 30750,
+      "moving_zero_spares": [
+        [
+          "02",
+          "03",
+          "R"
+        ],
+        [
+          "09",
+          "10",
+          "R"
+        ],
+        [
+          "12",
+          "13",
+          "R"
+        ]
+      ],
+      "alternatives_fixed_neighbours": {
+        "03": {
+          "window": [
+            6250,
+            7000
+          ],
+          "target": 6250,
+          "playable": [
+            6750,
+            7000
+          ]
+        },
+        "10": {
+          "window": [
+            29750,
+            31500
+          ],
+          "target": 29750,
+          "playable": [
+            30750,
+            31000,
+            31250,
+            31500
+          ]
+        },
+        "13": {
+          "window": [
+            39250,
+            40250
+          ],
+          "target": 39250,
+          "playable": [
+            39500,
+            39750,
+            40000,
+            40250
+          ]
+        }
+      }
+    },
+    {
+      "score": "seated",
+      "reach_ms_per_cell": 500,
+      "result": "infeasible",
+      "cues": [
+        "01",
+        "02",
+        "03"
+      ]
+    }
+  ],
+  "audio": {
+    "sha256": "04caa7ed1aa931210b64574a37e076ffea4c647cf7bab2950228290eb7c3f847",
+    "rate": 22050,
+    "channels": 2,
+    "duration_s": 60.0,
+    "peak_pcm": 25163,
+    "rms_dbfs": -25.85,
+    "blackout_nonzero_samples": 0,
+    "motif": [
+      {
+        "onset_s": 8.5,
+        "first_strike_peak_bin_hz": 95.45
+      },
+      {
+        "onset_s": 18.25,
+        "first_strike_peak_bin_hz": 95.45
+      },
+      {
+        "onset_s": 46.75,
+        "first_strike_peak_bin_hz": 713.64
+      }
+    ]
+  }
+}

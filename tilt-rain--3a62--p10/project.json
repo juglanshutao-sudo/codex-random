@@ -1,0 +1,19 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P10",
+  "slot": "P10",
+  "category": "A",
+  "owner": "/root/p10",
+  "core_mechanism": "以倾角驱动颗粒沿有挡片的筒体旅行和撞击，在接触时刻激发合成谐振，翻筒后原有颗粒位置延续",
+  "main_user_action": "听并重演翻转雨声棒的三幕时间谱",
+  "inputs_outputs": "倾转时间谱、种子→立体声组曲、碰撞事件/分轨和可编辑动作谱",
+  "title": "倒雨三章 · What the Hand Leaves",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "demo/suite.flac",
+  "review": "ACCEPTANCE.md",
+  "run": "python tube.py perform score.json my-take",
+  "tested_commit": "a4a82fe9162ec2e00004251ba4ee75d3150a97ea",
+  "exhibit": "demo/suite.flac",
+  "exhibit_label": "试听三章"
+}

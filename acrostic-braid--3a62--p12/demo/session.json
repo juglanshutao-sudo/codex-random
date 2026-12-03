@@ -1,0 +1,128 @@
+[
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "new",
+      "working.json"
+    ],
+    "exit": 0,
+    "output": "/tmp/p12-3a62-v1edition/working.json"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "pin",
+      "working.json",
+      "1",
+      "r1b"
+    ],
+    "exit": 0,
+    "output": "留一只空杯\n阿苇，拆迁队来之前收。\n\n我剪短了灯芯，省一点夜，留着等。\n在缺了一角的碟心，茶梗还指着你。\n南风把晾衣绳吹过墙头，又轻轻牵回。\n岸上的门牌刚刷过漆，你认准那枚旧钉就到家。\n\n母亲　写于停航第一晚\n\n首岸 ↓ 我在南岸    尾岸 ↓ 等你回家"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "pin",
+      "working.json",
+      "4",
+      "r4b"
+    ],
+    "exit": 3,
+    "output": "{\n  \"status\": \"无解\",\n  \"rows\": [\n    {\n      \"row\": 1,\n      \"head\": \"我\",\n      \"tail\": \"等\",\n      \"lock\": \"r1b\",\n      \"candidates\": [\n        {\n          \"id\": \"r1b\",\n          \"image\": \"灯芯\",\n          \"tags\": [\n            \"灯火\"\n          ]\n        }\n      ]\n    },\n    {\n      \"row\": 4,\n      \"head\": \"岸\",\n      \"tail\": \"家\",\n      \"lock\": \"r4b\",\n      \"candidates\": [\n        {\n          \"id\": \"r4b\",\n          \"image\": \"灯芯\",\n          \"tags\": [\n            \"灯火\"\n          ]\n        }\n      ]\n    }\n  ],\n  \"budgets\": {\n    \"器皿\": 2,\n    \"灯火\": 1,\n    \"声响\": 1\n  },\n  \"reason\": [\n    \"物象「灯芯」被 2 行同时占用，上限 1\",\n    \"意群「灯火」至少占 2 行，预算 1\"\n  ],\n  \"minimality\": \"去掉其中任意一行，该组即可完成。\"\n}"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "write",
+      "working.json",
+      "r4d",
+      "岸边那排旧钉拔下来，一枚也能带回家。",
+      "钉孔",
+      "门牌"
+    ],
+    "exit": 0,
+    "output": "草稿已保存。使用 show 校读。"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "choose",
+      "working.json",
+      "4",
+      "r4d"
+    ],
+    "exit": 0,
+    "output": "留一只空杯\n阿苇，拆迁队来之前收。\n\n我剪短了灯芯，省一点夜，留着等。\n在缺了一角的碟心，茶梗还指着你。\n南风把晾衣绳吹过墙头，又轻轻牵回。\n岸边那排旧钉拔下来，一枚也能带回家。\n\n母亲　写于停航第一晚\n\n首岸 ↓ 我在南岸    尾岸 ↓ 等你回家"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "budget",
+      "working.json",
+      "器皿",
+      "1"
+    ],
+    "exit": 0,
+    "output": "草稿已保存。使用 show 校读。"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "show",
+      "working.json"
+    ],
+    "exit": 0,
+    "output": "留一只空杯\n阿苇，拆迁队来之前收。\n\n我剪短了灯芯，省一点夜，留着等。\n在缺了一角的碟心，茶梗还指着你。\n南风把晾衣绳吹过墙头，又轻轻牵回。\n岸边那排旧钉拔下来，一枚也能带回家。\n\n母亲　写于停航第一晚\n\n首岸 ↓ 我在南岸    尾岸 ↓ 等你回家"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "export",
+      "working.json",
+      "revision"
+    ],
+    "exit": 0,
+    "output": "/tmp/p12-3a62-v1edition/revision"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "export",
+      "examples/south-bank.json",
+      "south-bank"
+    ],
+    "exit": 0,
+    "output": "/tmp/p12-3a62-v1edition/south-bank"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "export",
+      "examples/crossing.json",
+      "crossing"
+    ],
+    "exit": 0,
+    "output": "/tmp/p12-3a62-v1edition/crossing"
+  },
+  {
+    "command": [
+      "python",
+      "letters.py",
+      "export",
+      "examples/after-water.json",
+      "after-water"
+    ],
+    "exit": 0,
+    "output": "/tmp/p12-3a62-v1edition/after-water"
+  }
+]

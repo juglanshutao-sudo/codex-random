@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P08",
+  "slot": "P08",
+  "category": "C",
+  "owner": "/root/p08",
+  "core_mechanism": "经 CSVW 列描述和关联键从概念及语言映射追至 FormTable 和语言×概念单元，分离新增、删除、漂移及未决",
+  "main_user_action": "比较两次 CLDF 词表中的外部概念和语言映射，并追溯受影响的具体词形",
+  "inputs_outputs": "两个离线 CLDF Wordlist→变更证据、影响词条和待核表",
+  "title": "词表映射变更清单",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "evidence/allenbai-traces.csv",
+  "review": "ACCEPTANCE.md",
+  "run": "python -B ripple.py demo/before/wordlist.json demo/after/wordlist.json -o /tmp/ripple-audit.json",
+  "tested_commit": "f78444324e16b6061b82201aaef2bf7028cdfc42",
+  "exhibit": "evidence/allenbai-traces.csv",
+  "exhibit_label": "18 条词形的出处",
+  "example": "demo/audit.json"
+}

@@ -1,0 +1,20 @@
+{
+  "batch_id": "20261202-3a62e0c216f4",
+  "project_id": "20261202-3a62e0c216f4-P14",
+  "slot": "P14",
+  "category": "G",
+  "owner": "/root/p14",
+  "core_mechanism": "按显式规则反查同步积，以最少展开节点生成区别树；重放两侧有序子树运行，或检查覆盖双陷阱的等价闭包证书",
+  "main_user_action": "输入两台定阶自底向上树自动机，找出被恰好一方接受的最小见证树",
+  "inputs_outputs": "定阶字母表、两台自动机→等价判定或可验证最小树、状态运行",
+  "title": "树语言分界线 · Ranked Grove",
+  "status": "已完成 · 独立复验通过",
+  "version": "V3",
+  "demo": "examples/assignment-report.json",
+  "review": "ACCEPTANCE.md",
+  "run": "python3 grove.py compare examples/assignment.json",
+  "tested_commit": "ae7e4d24a6727c27def379f513f34bf95a9edd58",
+  "exhibit": "examples/assignment-report.json",
+  "exhibit_label": "最小分歧树",
+  "example": "examples/assignment.json"
+}

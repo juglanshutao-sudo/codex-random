@@ -1,0 +1,96 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#Wordlist",
+  "dc:title": "Authored demonstration of mapping maintenance",
+  "dialect": {
+    "delimiter": "\t"
+  },
+  "tables": [
+    {
+      "url": "places.tsv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#LanguageTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "site",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+          },
+          {
+            "name": "code"
+          },
+          {
+            "name": "gl",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#glottocode"
+          }
+        ],
+        "primaryKey": "site"
+      }
+    },
+    {
+      "url": "prompts.tsv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#ParameterTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "prompt",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+          },
+          {
+            "name": "code"
+          },
+          {
+            "name": "registry",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#concepticonReference",
+            "null": [
+              "NA",
+              ""
+            ],
+            "separator": "|"
+          }
+        ],
+        "primaryKey": "prompt"
+      }
+    },
+    {
+      "url": "tokens.tsv",
+      "dc:conformsTo": "http://cldf.clld.org/v1.0/terms.rdf#FormTable",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "token",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#id"
+          },
+          {
+            "name": "place",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#languageReference"
+          },
+          {
+            "name": "elicit",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#parameterReference"
+          },
+          {
+            "name": "surface",
+            "propertyUrl": "http://cldf.clld.org/v1.0/terms.rdf#form"
+          }
+        ],
+        "primaryKey": "token",
+        "foreignKeys": [
+          {
+            "columnReference": "place",
+            "reference": {
+              "resource": "places.tsv",
+              "columnReference": "code"
+            }
+          },
+          {
+            "columnReference": "elicit",
+            "reference": {
+              "resource": "prompts.tsv",
+              "columnReference": "code"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

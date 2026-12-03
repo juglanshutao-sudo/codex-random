@@ -1,0 +1,78 @@
+{
+  "equivalent": false,
+  "metric": "unfolded-nodes",
+  "settled_pairs": 6,
+  "transition_work": 41,
+  "witness": {
+    "node_count": 4,
+    "edge_height": 2,
+    "accepted_by": "right",
+    "nodes": [
+      {
+        "symbol": "number",
+        "children": [],
+        "left": {
+          "state": "value",
+          "rule_index": 0,
+          "reason": "rule"
+        },
+        "right": {
+          "state": "int",
+          "rule_index": 0,
+          "reason": "rule"
+        },
+        "occurrences": 1
+      },
+      {
+        "symbol": "variable",
+        "children": [],
+        "left": {
+          "state": "name",
+          "rule_index": 1,
+          "reason": "rule"
+        },
+        "right": {
+          "state": "id",
+          "rule_index": 1,
+          "reason": "rule"
+        },
+        "occurrences": 1
+      },
+      {
+        "symbol": "assign",
+        "children": [
+          0,
+          1
+        ],
+        "left": {
+          "state": null,
+          "rule_index": null,
+          "reason": "missing-rule"
+        },
+        "right": {
+          "state": "statement",
+          "rule_index": 4,
+          "reason": "rule"
+        },
+        "occurrences": 1
+      },
+      {
+        "symbol": "program",
+        "children": [
+          2
+        ],
+        "left": {
+          "state": null,
+          "rule_index": null,
+          "reason": "trap-child"
+        },
+        "right": {
+          "state": "unit",
+          "rule_index": 3,
+          "reason": "rule"
+        },
+        "occurrences": 1
+      }
+    ]
+  }
+}

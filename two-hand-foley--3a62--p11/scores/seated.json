@@ -1,0 +1,440 @@
+{
+  "title": "The Dead Letter Window",
+  "subtitle": "A sixty-second night shift / room-to-reach edition",
+  "length": 60000,
+  "story": "The last train has gone. Someone knocks at the shutter of the dead-letter office. A blank envelope slips underneath. The clerk answers it.",
+  "props": {
+    "rice": {
+      "name": "Rice in a capped jar",
+      "short": "Rice jar",
+      "station": "A",
+      "x": 0,
+      "y": 1,
+      "setup": 500,
+      "release": 500,
+      "preferred": "L",
+      "voice": "rice",
+      "note": "Cap one spoonful of dry rice in a small jar. Tilt and catch the grains."
+    },
+    "book": {
+      "name": "Closed hardback book",
+      "short": "Hardback",
+      "station": "B",
+      "x": 0,
+      "y": 0,
+      "setup": 250,
+      "release": 250,
+      "preferred": "L",
+      "voice": "knock",
+      "note": "Lay the closed book flat. Knock the cover with one knuckle."
+    },
+    "comb": {
+      "name": "Taped comb",
+      "short": "Comb",
+      "station": "C",
+      "x": 1,
+      "y": 1,
+      "setup": 500,
+      "release": 250,
+      "preferred": "L",
+      "voice": "comb",
+      "note": "Tape both ends to the table. Drag a thumbnail along the free teeth."
+    },
+    "paper": {
+      "name": "Open paper envelope",
+      "short": "Envelope",
+      "station": "D",
+      "x": 1,
+      "y": 0,
+      "setup": 750,
+      "release": 500,
+      "preferred": "L",
+      "voice": "paper",
+      "note": "Leave the flap loose. Take an edge in each hand to buckle the paper."
+    },
+    "mug": {
+      "name": "Metal mug and teaspoon",
+      "short": "Mug + spoon",
+      "station": "E",
+      "x": 2,
+      "y": 1,
+      "setup": 500,
+      "release": 500,
+      "preferred": "R",
+      "voice": "bell",
+      "note": "Set the mug on a folded cloth. Lift the spoon, strike the side, then park it."
+    },
+    "cloth": {
+      "name": "Cotton handkerchief",
+      "short": "Cotton",
+      "station": "F",
+      "x": 2,
+      "y": 0,
+      "setup": 500,
+      "release": 250,
+      "preferred": "R",
+      "voice": "cloth",
+      "note": "Bunch the cotton loosely. Brush the bare tabletop with one fold."
+    }
+  },
+  "sections": [
+    {
+      "start": 0,
+      "name": "Platform",
+      "direction": "Let the rails recede before the first knock."
+    },
+    {
+      "start": 15000,
+      "name": "Night window",
+      "direction": "Hear the uneven knock for the second time."
+    },
+    {
+      "start": 27000,
+      "name": "Dead letter",
+      "direction": "Let the first bell cut through the paper."
+    },
+    {
+      "start": 45000,
+      "name": "Reply",
+      "direction": "Send the opening knock back in metal."
+    }
+  ],
+  "cues": [
+    {
+      "id": "01",
+      "name": "Brake dust",
+      "prop": "rice",
+      "hand": "either",
+      "target": 1000,
+      "window": [
+        1000,
+        1000
+      ],
+      "duration": 4500,
+      "strokes": [
+        0,
+        900,
+        2050,
+        3300
+      ],
+      "gain": 0.44,
+      "action": "Tip four waves, each smaller."
+    },
+    {
+      "id": "02",
+      "name": "Rail joints",
+      "prop": "comb",
+      "hand": "either",
+      "target": 3500,
+      "window": [
+        3500,
+        3500
+      ],
+      "duration": 2000,
+      "strokes": [
+        0,
+        650,
+        1400
+      ],
+      "gain": 0.38,
+      "action": "Three short passes; taper."
+    },
+    {
+      "id": "03",
+      "name": "Last footfall",
+      "prop": "cloth",
+      "hand": "either",
+      "target": 6250,
+      "window": [
+        6250,
+        7000
+      ],
+      "duration": 1000,
+      "strokes": [
+        0,
+        560
+      ],
+      "gain": 0.41,
+      "action": "Two soft scuffs on the desk."
+    },
+    {
+      "id": "04",
+      "name": "Visitor",
+      "prop": "book",
+      "hand": "either",
+      "target": 8500,
+      "window": [
+        8500,
+        8500
+      ],
+      "duration": 1500,
+      "strokes": [
+        0,
+        260,
+        1020
+      ],
+      "gain": 0.59,
+      "action": "Knock: short, short ... late."
+    },
+    {
+      "id": "05",
+      "name": "Answering latch",
+      "prop": "comb",
+      "hand": "either",
+      "target": 12000,
+      "window": [
+        12000,
+        12000
+      ],
+      "duration": 1250,
+      "strokes": [
+        0,
+        760
+      ],
+      "gain": 0.49,
+      "action": "Rake back, then stop."
+    },
+    {
+      "id": "06",
+      "name": "Sleeve",
+      "prop": "cloth",
+      "hand": "either",
+      "target": 15750,
+      "window": [
+        15750,
+        15750
+      ],
+      "duration": 2000,
+      "strokes": [
+        0,
+        1000
+      ],
+      "gain": 0.32,
+      "action": "Wipe a narrow slit clear."
+    },
+    {
+      "id": "07",
+      "name": "Visitor again",
+      "prop": "book",
+      "hand": "either",
+      "target": 18250,
+      "window": [
+        18250,
+        18250
+      ],
+      "duration": 1500,
+      "strokes": [
+        0,
+        260,
+        1020
+      ],
+      "gain": 0.68,
+      "action": "Repeat the visitor, louder."
+    },
+    {
+      "id": "08",
+      "name": "Paper at the sill",
+      "prop": "paper",
+      "hand": "both",
+      "target": 22000,
+      "window": [
+        22000,
+        22000
+      ],
+      "duration": 2500,
+      "strokes": [
+        0,
+        900,
+        1750
+      ],
+      "gain": 0.4,
+      "action": "Buckle three small creases."
+    },
+    {
+      "id": "09",
+      "name": "Shutter yields",
+      "prop": "paper",
+      "hand": "both",
+      "target": 27000,
+      "window": [
+        27000,
+        27000
+      ],
+      "duration": 2250,
+      "strokes": [
+        0,
+        500,
+        1020,
+        1660
+      ],
+      "gain": 0.71,
+      "action": "Pull both edges; buckle hard."
+    },
+    {
+      "id": "10",
+      "name": "Slot bell",
+      "prop": "mug",
+      "hand": "R",
+      "target": 29750,
+      "window": [
+        29750,
+        31500
+      ],
+      "duration": 1250,
+      "strokes": [
+        0
+      ],
+      "gain": 0.67,
+      "action": "Ring once; let the spoon hover."
+    },
+    {
+      "id": "11",
+      "name": "Blank address",
+      "prop": "cloth",
+      "hand": "either",
+      "target": 32500,
+      "window": [
+        32500,
+        32500
+      ],
+      "duration": 1750,
+      "strokes": [
+        0,
+        640,
+        1200
+      ],
+      "gain": 0.34,
+      "action": "Brush three times as if reading."
+    },
+    {
+      "id": "12",
+      "name": "Seal the reply",
+      "prop": "paper",
+      "hand": "both",
+      "target": 35750,
+      "window": [
+        35750,
+        35750
+      ],
+      "duration": 2500,
+      "strokes": [
+        0,
+        1100,
+        1800
+      ],
+      "gain": 0.5,
+      "action": "Crease, turn, press the flap."
+    },
+    {
+      "id": "13",
+      "name": "Slide it under",
+      "prop": "cloth",
+      "hand": "either",
+      "target": 39250,
+      "window": [
+        39250,
+        40250
+      ],
+      "duration": 1750,
+      "strokes": [
+        0,
+        650,
+        1150
+      ],
+      "gain": 0.45,
+      "action": "Push the fold away in one line."
+    },
+    {
+      "id": "14",
+      "name": "No footsteps",
+      "prop": "comb",
+      "hand": "either",
+      "target": 41750,
+      "window": [
+        41750,
+        41750
+      ],
+      "duration": 750,
+      "strokes": [
+        0
+      ],
+      "gain": 0.28,
+      "action": "One faint tooth-rake; lift."
+    },
+    {
+      "id": "15",
+      "name": "Clerk replies",
+      "prop": "mug",
+      "hand": "R",
+      "target": 46750,
+      "window": [
+        46750,
+        46750
+      ],
+      "duration": 2000,
+      "strokes": [
+        0,
+        260,
+        1020
+      ],
+      "gain": 0.68,
+      "action": "Play the visitor rhythm in metal."
+    },
+    {
+      "id": "16",
+      "name": "Train beyond",
+      "prop": "rice",
+      "hand": "either",
+      "target": 49250,
+      "window": [
+        49250,
+        49250
+      ],
+      "duration": 4250,
+      "strokes": [
+        0,
+        1050,
+        2200,
+        3300
+      ],
+      "gain": 0.29,
+      "action": "Tilt four times in the distance."
+    },
+    {
+      "id": "17",
+      "name": "Empty slot",
+      "prop": "comb",
+      "hand": "either",
+      "target": 52250,
+      "window": [
+        52250,
+        52250
+      ],
+      "duration": 1750,
+      "strokes": [
+        0,
+        850
+      ],
+      "gain": 0.35,
+      "action": "Slide shut in two slow strokes."
+    },
+    {
+      "id": "18",
+      "name": "One last knock",
+      "prop": "book",
+      "hand": "either",
+      "target": 56250,
+      "window": [
+        56250,
+        56250
+      ],
+      "duration": 1250,
+      "strokes": [
+        0
+      ],
+      "gain": 0.44,
+      "action": "Touch the book once and wait."
+    }
+  ],
+  "reach_ms_per_cell": 250
+}
