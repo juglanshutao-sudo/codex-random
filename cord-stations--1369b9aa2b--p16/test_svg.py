@@ -21,12 +21,12 @@ def line(axis, scale):
                 stations=["0",str(scale),endpoint,str(9*scale)],tolerance=str(scale/256))
 
 
-def export(source):
+def export(source,budget=4096):
     with TemporaryDirectory() as folder:
         root = Path(folder)
         src,svg,receipt,proof = [root/name for name in ["in.json","out.svg","receipt.json","proof.json"]]
         src.write_text(json.dumps(source))
-        subprocess.run([sys.executable,"-B","cord.py",src,"--svg",svg,"--json",receipt,"--proof",proof],
+        subprocess.run([sys.executable,"-B","cord.py",src,"--svg",svg,"--json",receipt,"--proof",proof,"--budget",str(budget)],
                        check=True,capture_output=True)
         report = decode(receipt.read_bytes())
         audit(src.read_bytes(),report,decode(proof.read_bytes()))
@@ -34,7 +34,10 @@ def export(source):
         commands = dom.find("{*}path").get("d")
         coords = list(map(float,re.findall(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?",commands)))
         marks = [[float(z.get(k)) for k in ("cx","cy")] for z in dom.findall("{*}circle")]
-        return dict(path=commands,coords=coords,marks=marks,
+        boxes = [[float(z.get(k)) for k in ("x","y","width","height")] for z in dom.findall("{*}rect")]
+        numbered = [[float(z.get(k)) for k in ("x","y")]+[int(z.text)]
+                    for z in dom.findall("{*}text") if z.get("font-size")=="12"]
+        return dict(path=commands,coords=coords,marks=marks,boxes=boxes,numbered=numbered,
                     status=[s["status"] for s in report["stations"]])
 
 

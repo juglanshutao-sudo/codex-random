@@ -216,8 +216,8 @@ def solve(data, budget=4096, *, proof=None):
                 leaves=len(leaves),budget_reached=len(leaves)==budget,stations=stations)
 
 
-def drawing(data, report):
-    curves,_,_,unit = parse(data)
+def viewport_mapping(curves):
+    """Compute the fixed transform before rendering any station or box."""
     points = [p for curve in curves for p in curve]
     xs,ys = zip(*points)
     xmin,ymin = min(xs),min(ys)
@@ -226,14 +226,20 @@ def drawing(data, report):
     limits = [F(available)/span for available,span in ((620,width),(410,height)) if span]
     if limits:
         scale = min(limits)
-        x0,y0 = 35,60
+        origin_x,origin_y = 35,60
     else:
         scale = F(0)
-        x0,y0 = 345,265  # center of the drawing area, independent of source coordinates
+        origin_x,origin_y = 345,265  # center of the drawing area, independent of source coordinates
 
     def mapped(p):
         # Subtract and scale as rationals; convert only bounded screen coordinates.
-        return float(x0+(p[0]-xmin)*scale),float(y0+(p[1]-ymin)*scale)
+        return float(origin_x+(p[0]-xmin)*scale),float(origin_y+(p[1]-ymin)*scale)
+    return mapped
+
+
+def drawing(data, report):
+    curves,_,_,unit = parse(data)
+    mapped = viewport_mapping(curves)
     root = ET.Element('svg', xmlns="http://www.w3.org/2000/svg",
                       viewBox=f"0 0 780 {535+24*len(report['stations'])}",
                       width="190mm",role="img")
@@ -251,9 +257,9 @@ def drawing(data, report):
         if 'witness' in st:
             x,y = mapped(st['witness']['point'])
             if st["status"] != "certified":
-                x0,y0 = mapped(st["bbox"][:2])
-                x1,y1 = mapped(st["bbox"][2:])
-                tag("rect",x=x0,y=y0,width=x1-x0,height=y1-y0,fill="#edb664",opacity=".35")
+                left,top = mapped(st["bbox"][:2])
+                right,bottom = mapped(st["bbox"][2:])
+                tag("rect",x=left,y=top,width=right-left,height=bottom-top,fill="#edb664",opacity=".35")
             tag("circle",cx=x,cy=y,r=4,fill="#962d17")
             tag("text",x=x+5,y=y-6,**{"font-size":12}).text = str(i)
         tag("text",x=24,y=495+24*i,**{"font-size":16}).text = f"{i:02}    {st['distance']} {unit}    {labels[st['status']]}"
