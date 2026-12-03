@@ -176,7 +176,9 @@ def render(params, period, dest):
     loop = loop_audio(params,period,voices)
     scale = .81/max(float(np.max(abs(signal))),float(np.max(abs(loop))))
     timestamps = [(3*j*period,c["title"]) for j,c in enumerate(params["chapters"])]
-    encode(dest/"undertow.opus",pcm(signal,scale),params["title"],timestamps)
+    master_pcm = pcm(signal,scale)
+    encode(dest/"undertow-master.flac",master_pcm,params["title"])
+    encode(dest/"undertow.opus",master_pcm,params["title"],timestamps)
     encode(dest/"crosscurrent-loop.flac",pcm(loop,scale),"折流 / 一圈")
     with (dest/"events.csv").open("w",newline="") as f:
         rows = csv.DictWriter(f,fieldnames=list(asdict(hits[0])))

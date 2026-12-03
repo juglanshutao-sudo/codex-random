@@ -34,6 +34,11 @@ def audit(folder, config):
     rate = ut.RATE
     song = decode(folder/"undertow.opus")
     assert len(song) == round(dur*rate)
+    master = decode(folder/"undertow-master.flac","s16le")
+    assert len(master) == len(song)
+    master_rms = rms(master)/32768
+    delivery_error_rms = rms(master.astype(np.float32)/32768-song)
+    assert delivery_error_rms < .05*master_rms
     assert .10 < np.max(abs(song)) < .99
     chapters = json.loads(subprocess.check_output(["ffprobe","-v","error","-of","json","-show_chapters",str(folder/"undertow.opus")]))["chapters"]
     for c,(time,title) in zip(chapters,meta["chapters"],strict=True):
@@ -116,7 +121,8 @@ def audit(folder, config):
     domain = (freqs>root*.8)&(freqs<root*1.2)
     root_peak = freqs[domain][np.argmax(power[domain])]
     assert abs(root_peak-root)<.3
-    return dict(seconds=dur,frames=len(song),decoded_peak=float(np.max(abs(song))),
+    return dict(seconds=dur,frames=len(song),master_pcm_sha256=hashlib.sha256(master.tobytes()).hexdigest(),
+        opus_vs_master_error_rms=delivery_error_rms,decoded_peak=float(np.max(abs(song))),
         peak_dbfs=20*math.log10(float(np.max(abs(song)))),all_clock_events_checked=len([e for e in events if e["layer"]!=""]),
         max_phase_error_beats=max_phase_error,root_hz=root,buoy_fft_hz=root_peak,intervals=rows,
         octave_exchanges=exchanges,chapter_rms=energy,seams=seams,loop_frames=len(loop),loop_wrap_step=float(
