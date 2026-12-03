@@ -1,6 +1,6 @@
 # 20261202-88ba674b · 作品与交付记录
 
-本批有 16 个独立项目。当前 16/16 项的最终源码已由独立评审通过。研究项目 P01–P04 各设文献、方法、复现三项独立责任。P05–P08 的需求依据来自馆藏知识库、气象探空与行星和海洋数据处理流程；P12 的依据来自漫画出版社和职业字师的交稿要求。[逐项立项、需求出处与三个参照](briefs.json) · [主索引](../../catalog/README.md)
+本批有 16 个独立项目。16/16 项已完成 V0 至 V3，独立终验通过，已合入主分支并逐项回读。研究项目 P01–P04 各设文献、方法、复现三项独立责任。P05–P08 的需求依据来自馆藏知识库、气象探空与行星和海洋数据处理流程；P12 的依据来自漫画出版社和职业字师的交稿要求。[逐项立项、需求出处与三个参照](briefs.json) · [主索引](../../catalog/README.md)
 
 ## 先体验哪一项
 
@@ -40,3 +40,25 @@ P09–P12 在各自项目目录运行 `python -m http.server 8000 --bind 127.0.0
 - 本批最初共同登记事务为 ca8c01d、dfb3d83、c734732，状态更新包含 2cb989a3。开发分支为 `lab/20261202-88ba674b`，主分支为 `main`。[共同登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-88ba674b)
 - 源头说明书为 v4.1，文件 blob 为 `dcbebc77acdb76aee25c3ddecd55c4c16fb619ad`。环境与设计参照见[启动记录](START.md)，复核工具见[远端对应关系检测脚本](verify_delivery.py)。
 - 研究边界包括固定刻度和校准表、指定格距与几何、有限字长及指定进制；详见对应研究协议。P06 观测存在缺层，P07 样品来自公开格式测试档，P08 附一台浮标的两期记录。声音项目未进行实体耳机听感评测，教学项目缺真人课堂试验。各项目分别说明这些边界对其结论的影响。
+
+
+## 已核实的远端交付
+
+16 份规范元数据均为 V3。研究组 4 项各有 3 份独立报告，另外 12 项各有 1 份，共 24 份。P05–P08 与 P12 共 5 项有可定位的真实工作流需求出处。选择先试玩 P09、先试听 P11、先复算 P03 的理由见页首。
+
+| 核对点 | GitHub 版本或结果 |
+|---|---|
+| 冻结的批次源码与终审 | [`42abb09a7712`](https://github.com/juglanshutao-sudo/codex-random/commit/42abb09a7712e896e5f4a82123bfd5facd38f3fa) |
+| 正式整合前的主分支 | [`376db8ca8432`](https://github.com/juglanshutao-sudo/codex-random/commit/376db8ca8432457f87bcbf10026c2342e86f2e89) |
+| 已回读的主分支整合 | [`aaf65853e201`](https://github.com/juglanshutao-sudo/codex-random/commit/aaf65853e2017a06c74f98e3f6e32c0d32cd5d14) |
+| 已回读的共同登记交付 | [`c9ac572a6485`](https://github.com/juglanshutao-sudo/codex-random/commit/c9ac572a6485d989aa8862c416cfffb8942737c3) |
+| 统一索引 | 1,375 → 1,391。保留原有 1,375 项的全部字段，新增本批 16 项。 |
+
+各项目在整合提交中的目录树与批次分支的交付版本逐项一致。经 GitHub 接口读回的项目元数据、README 与共同登记记录，再与本地预期的 Git 对象逐一比对。源码版本、展示文件及其 blob 可从[逐项回执](receipt.json)复核。工作区内可重跑：
+
+```sh
+git fetch origin main lab/coordination lab/20261202-88ba674b
+python -B _lab/batches/20261202-88ba674b/verify_delivery.py --source MAIN --coordination REG --catalog
+```
+
+将 `MAIN` 和 `REG` 分别替换为表中的主分支整合提交和共同登记交付提交。核验原始批次时使用表中固定提交，即使仓库后续有新成果也可复查。
