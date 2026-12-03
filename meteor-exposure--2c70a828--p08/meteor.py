@@ -153,7 +153,7 @@ def render(report, fmt):
         lines.append(f"{g['observer']} / {g['shower']} / {g['period']}   {g['count']}   "
                      f"{g['live_h']:.4f}   {g['exposure_h']:.6g}    "
                      f"{g['zhr']:.5g} [{g['ci_low']:.5g}, {g['ci_high']:.5g}]")
-    for note in g["model_notes"]:
+        for note in g["model_notes"]:
             lines.append(f"  Model note: {note}")
     lines.append("\nCSV line   observer / shower / period   N   live h × visible × sin(h) × LM factor = equivalent h   within-group exposure share   flags")
     for s in report["segments"]:

@@ -1,11 +1,18 @@
 {
-  "title":"流星有效天时",
-  "category":"C",
-  "core_mechanism":"按分段遮挡、间歇、极限星等与辐射点高度换算等效曝光，按观测者、流星群和时段计算经典 ZHR 与 Garwood 计数区间。",
-  "project_id":"20261202-2c70a828-P08",
-  "batch_id":"20261202-2c70a828",
-  "version":"V1",
-  "status":"frozen_for_review",
-  "run":"python -B meteor.py --help",
-  "demo":"python -B meteor.py examples/leonids-1999.csv"
+  "title": "流星有效天时",
+  "category": "C",
+  "core_mechanism": "按分段遮挡、间歇、极限星等与辐射点高度换算等效曝光，按观测者、流星群和时段计算经典 ZHR 与 Garwood 计数区间。",
+  "project_id": "20261202-2c70a828-P08",
+  "batch_id": "20261202-2c70a828",
+  "version": "V2",
+  "status": "冻结，待独立复验",
+  "run": "python -B meteor.py examples/leonids-1999.csv",
+  "demo": "evidence/v2/leonids-handover.txt",
+  "keywords": [
+    "目视流星",
+    "ZHR",
+    "有效曝光",
+    "Garwood 区间",
+    "狮子座流星雨"
+  ]
 }

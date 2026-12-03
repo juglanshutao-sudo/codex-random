@@ -53,3 +53,9 @@ IMO 手册 §7.3.6 的五颗教学例，T=0.5 h、lm=6、h=30°、r=2 时，本�
 | 小样本、交错分组、非法输入、导出 | 双尾概率可复算，坏输入保留旧报告，JSON/CSV 能重读 |
 
 [参照与数据](SOURCES.md) · [阶段记录](STAGES.md) · [实测输出](evidence/leonids.txt) · [练习的逐段审计](evidence/midnight.json)。负责人为 P08。采用 Python 的 csv、datetime、unittest 和 SciPy 的逆不完全 Gamma 函数。外部依赖 SciPy 为 BSD-3-Clause，NumPy 为 BSD-3-Clause，其捆绑库许可见各自发行包。本项目未复制出版物原页。
+
+### 科学备注与交班表
+
+可选 CSV 列 `model_note` 接受单行文字。用它记录该段实际已知的模型局限，例如实测星等分布出现暗流星缺失。逐段导出原样保留，分组摘要汇集组内各条非空备注并去重。备注供接班人判断，不改变点估计与区间。默认表按原 CSV 行序显示观测者、群、时段和组内曝光占比。高置信水平的百分数保留可区分输入的位数。
+
+[附带原发表偏差说明的四组交班表](evidence/v2/leonids-handover.txt) · [交错分组的 99.99% 报告](evidence/v2/after.txt)
