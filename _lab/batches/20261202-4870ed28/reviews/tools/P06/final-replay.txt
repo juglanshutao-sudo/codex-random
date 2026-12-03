@@ -1,0 +1,98 @@
+source '# Rates used by the shipping calculator.\n\ndef rate(code):\n    if code == "local":\n        return 1\n    return 2\n'
+coverage 7.12.0 all {"classes": {"": {"contexts": {"3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [3, 4, 5, 6], "missing_lines": [], "summary": {"covered_lines": 4, "excluded_lines": 0, "missing_lines": 0, "num_statements": 4, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}}, "contexts": {"3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [3, 4, 5, 6], "functions": {"": {"contexts": {"3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [3], "missing_lines": [], "summary": {"covered_lines": 1, "excluded_lines": 0, "missing_lines": 0, "num_statements": 1, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}, "rate": {"contexts": {"3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [4, 5, 6], "missing_lines": [], "summary": {"covered_lines": 3, "excluded_lines": 0, "missing_lines": 0, "num_statements": 3, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}}, "missing_lines": [], "summary": {"covered_lines": 4, "excluded_lines": 0, "missing_lines": 0, "num_statements": 4, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}
+coverage 7.12.0 kept {"classes": {"": {"contexts": {"3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [3, 4, 5], "missing_lines": [6], "summary": {"covered_lines": 3, "excluded_lines": 0, "missing_lines": 1, "num_statements": 4, "percent_covered": 75.0, "percent_covered_display": "75", "percent_statements_covered": 75.0, "percent_statements_covered_display": "75"}}}, "contexts": {"3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [3, 4, 5], "functions": {"": {"contexts": {"3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [3], "missing_lines": [], "summary": {"covered_lines": 1, "excluded_lines": 0, "missing_lines": 0, "num_statements": 1, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}, "rate": {"contexts": {"3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [4, 5], "missing_lines": [6], "summary": {"covered_lines": 2, "excluded_lines": 0, "missing_lines": 1, "num_statements": 3, "percent_covered": 66.66666666666667, "percent_covered_display": "67", "percent_statements_covered": 66.66666666666667, "percent_statements_covered_display": "67"}}}, "missing_lines": [6], "summary": {"covered_lines": 3, "excluded_lines": 0, "missing_lines": 1, "num_statements": 4, "percent_covered": 75.0, "percent_covered_display": "75", "percent_statements_covered": 75.0, "percent_statements_covered_display": "75"}}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/context-remnant--4870ed28--p06/run.py impact all.json --drop drop --json
+{
+  "schema": "context-remnant/1",
+  "reports": [
+    {
+      "id": "R1",
+      "path": "all.json",
+      "version": "7.12.0",
+      "sha256": "068b8fb973a87c011d94578e1b9ddd8db7b796d9d3904bedfe41a5a3fc27af5b"
+    }
+  ],
+  "removed_contexts": [
+    "drop"
+  ],
+  "totals": {
+    "lost": 1,
+    "surviving": 3,
+    "never": 0
+  },
+  "files": {
+    "rates.py": {
+      "measured_in": [
+        "R1"
+      ],
+      "absent_from": [],
+      "excluded": [],
+      "counts": {
+        "lost": 1,
+        "surviving": 3,
+        "never": 0
+      },
+      "lines": [
+        {
+          "line": 3,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "": [
+              "R1"
+            ]
+          }
+        },
+        {
+          "line": 4,
+          "state": "surviving",
+          "removed": {
+            "drop": [
+              "R1"
+            ]
+          },
+          "remaining": {
+            "keep": [
+              "R1"
+            ]
+          }
+        },
+        {
+          "line": 5,
+          "state": "surviving",
+          "removed": {},
+          "remaining": {
+            "keep": [
+              "R1"
+            ]
+          }
+        },
+        {
+          "line": 6,
+          "state": "lost",
+          "removed": {
+            "drop": [
+              "R1"
+            ]
+          },
+          "remaining": {}
+        }
+      ]
+    }
+  }
+}
+  exit 0
+native lost [6] analyzer rc 0
+source '"""Shipping rates."""\n\ndef rate(code):\n    if code == "local":\n        return 1\n    return 2\n'
+coverage 7.12.0 all {"classes": {"": {"contexts": {"1": [""], "3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [1, 3, 4, 5, 6], "missing_lines": [], "summary": {"covered_lines": 4, "excluded_lines": 0, "missing_lines": 0, "num_statements": 4, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}}, "contexts": {"1": [""], "3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [1, 3, 4, 5, 6], "functions": {"": {"contexts": {"1": [""], "3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [1, 3], "missing_lines": [], "summary": {"covered_lines": 1, "excluded_lines": 0, "missing_lines": 0, "num_statements": 1, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}, "rate": {"contexts": {"1": [""], "3": [""], "4": ["drop", "keep"], "5": ["keep"], "6": ["drop"]}, "excluded_lines": [], "executed_lines": [4, 5, 6], "missing_lines": [], "summary": {"covered_lines": 3, "excluded_lines": 0, "missing_lines": 0, "num_statements": 3, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}}, "missing_lines": [], "summary": {"covered_lines": 4, "excluded_lines": 0, "missing_lines": 0, "num_statements": 4, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}
+coverage 7.12.0 kept {"classes": {"": {"contexts": {"1": [""], "3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [1, 3, 4, 5], "missing_lines": [6], "summary": {"covered_lines": 3, "excluded_lines": 0, "missing_lines": 1, "num_statements": 4, "percent_covered": 75.0, "percent_covered_display": "75", "percent_statements_covered": 75.0, "percent_statements_covered_display": "75"}}}, "contexts": {"1": [""], "3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [1, 3, 4, 5], "functions": {"": {"contexts": {"1": [""], "3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [1, 3], "missing_lines": [], "summary": {"covered_lines": 1, "excluded_lines": 0, "missing_lines": 0, "num_statements": 1, "percent_covered": 100.0, "percent_covered_display": "100", "percent_statements_covered": 100.0, "percent_statements_covered_display": "100"}}, "rate": {"contexts": {"1": [""], "3": [""], "4": ["keep"], "5": ["keep"]}, "excluded_lines": [], "executed_lines": [4, 5], "missing_lines": [6], "summary": {"covered_lines": 2, "excluded_lines": 0, "missing_lines": 1, "num_statements": 3, "percent_covered": 66.66666666666667, "percent_covered_display": "67", "percent_statements_covered": 66.66666666666667, "percent_statements_covered_display": "67"}}}, "missing_lines": [6], "summary": {"covered_lines": 3, "excluded_lines": 0, "missing_lines": 1, "num_statements": 4, "percent_covered": 75.0, "percent_covered_display": "75", "percent_statements_covered": 75.0, "percent_statements_covered_display": "75"}}
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/context-remnant--4870ed28--p06/run.py impact all.json --drop drop --json
+ context-remnant: 'all.json': 'rates.py': physical context lines differ from reportable statements; supply --source-root and its capture-time source lock
+ exit 2
+native lost [6] analyzer rc 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/context-remnant--4870ed28--p06/run.py impact /tmp/tool-review-4870/final/context-remnant--4870ed28--p06/examples/reports/full.json --drop unknown-test
+ context-remnant: unknown context 'unknown-test'; run 'list' to inspect exact labels
+ exit 2
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B /tmp/tool-review-4870/final/context-remnant--4870ed28--p06/run.py impact bad.json
+ context-remnant: 'bad.json': Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ exit 2
