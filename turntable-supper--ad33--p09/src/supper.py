@@ -76,6 +76,15 @@ def start(recipe):
     return State(0,0,recipe.initial,(0,)*6,0)
 
 
+def last_lights(recipe):
+    """Last one-based turn for each seat, or None for a custom menu with no light."""
+    turns = [None] * len(NAMES)
+    for turn, pair in enumerate(recipe.lights, 1):
+        for seat in pair:
+            turns[seat] = turn
+    return tuple(turns)
+
+
 def load_choices(state):
     return (1,2,3) if None in state.platter else (0,)
 

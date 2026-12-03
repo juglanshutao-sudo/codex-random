@@ -37,6 +37,29 @@ python3 -B table.py solve ferry --after replays/ferry-fourth-turn.json
 
 自定义菜单可复制 [挑战菜单 JSON](recipes/ferry.json)。`initial` 按 A–F 填六项，空格为 `null`，菜碟为 `["豆", 2]`，份数支持 1–3。`wishes` 按 1–6 席填入六种菜简称中的任一项。`lights` 是九对不同的 1–6 席号，`offers` 每行三碟、共九行。终端入口接受自定义菜单路径。纸本的姓名与心愿、两套菜单是固定的。
 
+## 回看自己的失败局
+
+一桌没有吃齐，收席时输入 `r`。也可以读回已保存的局谱，或者照纸上圈选的菜号与带正负号的转格逐行录入：
+
+```sh
+python3 -B table.py review ferry my-table.json --save-win rescued.json
+python3 -B table.py review ferry --paper
+```
+
+复盘保留尽可能多的原动作，找到再晚一步就无法全桌达标的地方。你会看到换手前的六席盘面、原手与可救的一手，以及从那里完整走到胜局的菜号和转格。原局未达标者还会显示末次亮席、原碗和替代局的碗。换一手后可能也需要调整后续动作。
+
+以独立盲审玩家的《赶末班渡船》为例，直接运行下面三条命令。前两条查出第四回上豆仍有胜路，核对完整九回的替代局。第三条把原来的前三回摆好，让你亲自决定第四回。
+
+```sh
+python3 -B table.py review ferry evidence/revision/blind-supper.json --save-win rescued.json
+python3 -B table.py replay ferry rescued.json
+python3 -B table.py play ferry --after evidence/revision/blind-supper.json --through 3
+```
+
+纸上保留原菜单的圈和记号，按初盘图摆回去，重走前三回，在另一张菜单上记改走的路线。每人的记录格印有“末亮”，表示这位客人最后可以夹菜的回合。本桌阿桥在第六回末亮，第四回起毛豆已经无法补给他。[原局输入](evidence/revision/blind-supper.json) · [原手与替代一手](evidence/revision/v3-after.txt) · [完整替代局](evidence/revision/blind-rescued.json)
+
+复盘也接受只走了一半的 JSON 局谱。它能分别识别仍有胜路、已经失去胜机、原局已胜，以及自定义菜单开席就无解。默认总预算为 120000 个搜索节点，`--nodes` 可调整。预算耗尽返回 3，同时保留“未知”的结论和已有文件；指定的替代文件仅在取得九回胜局时写入。目标是六人同时达标，同一份菜单中不同玩家可能在不同回合失去胜机。[另一桌的第五回](evidence/revision/other-table.txt)
+
 ## 第四回的那碟豆
 
 挑战胜局的前两次亮席让阿桥吃了笋和芋，肚子已经吃够，心愿还空着。第四回的 A 格选毛豆，保留两回。第六回阿桥从 A 夹豆，下一回他就离席。只把第四回换成第一道藕，两桌实得份数仍完全相同，阿桥的三筷却变成“笋、芋、藕”。从换菜后的第四回盘面穷尽可能的后续，均不能补救。第七回虽然还能上豆，阿桥已经没有筷次。[胜局逐筷记录](evidence/ferry-ledger.txt) · [对照局谱](replays/ferry-missed-beans.json) · [分支检验](evidence/study.json)
@@ -51,7 +74,7 @@ python3 -B table.py solve ferry --after replays/ferry-fourth-turn.json
 ## 核验与重制
 
 ```sh
-python3 -B test_game.py
+python3 -B -m unittest -v test_game test_review
 python3 -B v0/table4.py /tmp/supper-four
 python3 -B inspect_game.py /tmp/supper-study
 /usr/bin/python3 -B src/press.py /tmp/supper-a4.pdf
@@ -62,6 +85,7 @@ python3 -B check_print.py /tmp/supper-proof
 
 - [四席原型](v0/four-seat-template.pdf) 每格三份、六回合、每次转动上限一格。729 条完整转法中有 43 胜。首回不动让北、南都错过心愿，接下来仍有补救。[原始枚举](v0/four-seats.csv) · [证据摘要](v0/four-seats.json)
 - [七组规则测试](test_game.py) 覆盖满盘、空盘、末份移碟、字母补位、非法动作、局谱混用、截断输入、求解预算、胜局及不可能补救的反例。另用“按固定席位搬动六个碟子”的独立模型交叉检查 1,000 桌与每回合的份数守恒。[实跑结果](evidence/tests.txt)
+- [六组复盘测试](test_review.py) 验证首回、末回、未知预算、初盘无解、另存保护和真实子进程里的纸面录入、原局倒回与胜局重放。与原有测试合计 13 组。[干净目录运行结果](evidence/revision/tests.txt) · [纸局输入回执](evidence/revision/paper-session.txt)
 - 生成 PDF 和回放图需 Pycairo、Noto Sans/Serif CJK SC 与 DejaVu Sans Mono。Ubuntu/Debian 可用系统的 `python3-cairo`、`fonts-noto-cjk`、`fonts-dejavu-core`。已生成的 PDF 嵌入字体子集；普通 PDF 阅读器可直接打印。[五页实渲染](evidence/sheets-overview.png) · [黑白页](evidence/ferry-monochrome.png)
 - `check_print.py` 使用 PyMuPDF 和 Pillow 读取项目中交付的 PDF，检查页数、A4 纸幅、校准线、字体嵌入、文字边界，并重新生成每页预览。两项工具只用于验印。[尺寸与字体结果](evidence/paper-check.json) · [各阶段过程记录](ITERATIONS.md)
 

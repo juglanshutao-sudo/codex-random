@@ -5,7 +5,7 @@ import math
 import sys
 from pathlib import Path
 import cairo
-from supper import DISHES, NAMES, WELLS, read_recipe, replay
+from supper import DISHES, NAMES, WELLS, last_lights, read_recipe, replay
 
 ROOT = Path(__file__).resolve().parents[1]
 INK='#242e2a'
@@ -182,13 +182,22 @@ def rules(c):
 
 def recipe_page(c,recipe,num):
     head(c,num,'基础菜单' if num==4 else '挑战菜单',recipe.title,recipe.intro)
-    txt(c,51,215,'初盘',25,INK,SERIF,True)
-    txt(c,145,225,'从 A 起按字母摆盘，数字表示份数。',16,GREY)
-    for i,item in enumerate(recipe.initial):
-        x=52+i*123
-        rect(c,x,272,123,64,PALE if i%2==0 else '#ffffff',MOSS,.8)
-        txt(c,x+10,280,WELLS[i],17,MOSS,MONO,True)
-        txt(c,x+72,280,f'{item[0]}×{item[1]}' if item else '空',23,INK,SERIF,True,'center')
+    # Top-down arrangement matches the fixed tabletop; A is printed at the top.
+    center=(187,275)
+    coords=((187,210),(278,243),(278,306),(187,337),(96,306),(96,243))
+    circ(c,*center,51,None,MOSS,1)
+    for i,((x,y),item) in enumerate(zip(coords,recipe.initial)):
+        line(c,*center,x,y,MOSS,1)
+        rect(c,x-44,y-16,88,32,'#ffffff',MOSS,1)
+        value=f'{item[0]}×{item[1]}' if item else '空'
+        txt(c,x,y-12,f'{WELLS[i]} {value}',18,INK,bold=True,align='center')
+    circ(c,*center,18,PALE,MOSS,1)
+    txt(c,center[0],center[1]-9,'心',15,MOSS,align='center')
+    txt(c,358,203,'照图摆初盘',24,INK,SERIF,True)
+    txt(c,358,248,'A 向上对外婆，D 向下对舅舅。',18,INK)
+    a,b=recipe.lights[0]
+    txt(c,358,281,f'首回亮席为{NAMES[a]}、{NAMES[b]}。',18,INK)
+    txt(c,358,314,'先上菜，再转盘，最后才各夹一份。',17,GREY)
     txt(c,51,358,'九回菜序',27,INK,SERIF,True)
     txt(c,233,372,'圈选一菜，记录转格、A 指席号；满盘时三个菜号都划去。',16,GREY)
     cells=(75,185,337,428,519,637,742)
@@ -208,9 +217,10 @@ def recipe_page(c,recipe,num):
     for i,name in enumerate(NAMES):
         x=52+(i%3)*246; y=923+(i//3)*79
         rect(c,x,y,246,79,None,GREY,.8)
-        txt(c,x+12,y+6,f'{i+1} {name}　愿{recipe.wishes[i]}',16,MOSS,bold=True)
+        txt(c,x+10,y+6,f'{i+1} {name}　愿{recipe.wishes[i]}　末亮 {last_lights(recipe)[i]:02d}',15,MOSS,bold=True)
         for j in range(3):
             line(c,x+17+j*72,y+62,x+62+j*72,y+62,INK,.8)
+    txt(c,52,1088,'想试另一手？留好圈选菜号与正负转格，照前几回重摆，再换一道菜或一个转向。',15,GREY)
     foot(c,'核账：三筷中至少两份实菜，而且至少有一个圈。六席全部达标即胜。')
 
 
