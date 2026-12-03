@@ -5,7 +5,7 @@
   "category": "C",
   "project_id": "20261202-f3af00c7-P08",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "COMTRADE",
     "录波",
@@ -15,5 +15,7 @@
   "demo": "examples/window/waveform.csv",
   "run": "python demo.py",
   "version": "V3",
-  "review": "V1 由批次负责人独立复核，TF-01、TF-02 已修正，V3 待独立复验"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "9448c180cf43e0c5ca57b33d68673c627cea8084"
 }

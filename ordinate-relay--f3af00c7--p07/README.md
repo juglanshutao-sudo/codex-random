@@ -1,5 +1,7 @@
 # 谱线接点 · Ordinate Relay
 
+本项目 V3 已通过独立复验。[审查报告与受审版本](REVIEW.md)
+
 将单份 JCAMP-DX 4.24 红外谱转为有单位的坐标表。维护光谱档案时，可同时核对源文件指纹、每一行对应的点位，以及差分压缩的跨行检查值。可直接查看[例谱导出结果](examples/export/spectrum.csv)及[逐行报告](examples/export/checks.json)。
 
 ## 运行

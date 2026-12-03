@@ -5,7 +5,7 @@
   "category": "B",
   "project_id": "20261202-f3af00c7-P09",
   "batch_id": "20261202-f3af00c7",
-  "status": "V3 待独立复验",
+  "status": "已通过独立复验",
   "keywords": [
     "惯性竞速",
     "方格纸",
@@ -16,5 +16,7 @@
   "demo": "index.html",
   "run": "python3 -m http.server 43109 --bind 127.0.0.1",
   "version": "V3",
-  "review": "P09/root-v1.md · SP-01 / SP-02 已实施，候选版本待独立复验"
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "9448c180cf43e0c5ca57b33d68673c627cea8084"
 }
