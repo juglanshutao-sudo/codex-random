@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>船台留声 · 翻条诗册</title><link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header class="mast"><div class="imprint"><span class="device" aria-hidden="true">≋</span> 翻条诗册</div><a href="samples/cut-leaves.pdf" download>下载可剪纸本 <span aria-hidden="true">↓</span></a></header>
+<main>
+<section class="cover" aria-labelledby="title">
+<div class="titleblock"><div class="english" lang="en">Slipway Verses</div><h1 id="title">船台留声</h1>
+<p class="intro">这是船台开工以来，最后一个夜班。<br>四首诗，六条书页。你想怎样说再见？</p></div>
+<figure><img src="assets/empty-slipway.png" width="800" height="540" alt="双色版画中，空出的两条滑轨穿过枕木伸向河口，起重机停在落日下。"><figcaption><span>空船台</span><i></i><span lang="en">The empty ways</span></figcaption></figure>
+</section>
+<section class="work" aria-label="翻读诗册">
+<div class="book">
+<div class="bookhead"><div><p class="label">当夜选本</p><strong id="folio"></strong></div><div class="folio-index"><span id="ordinal"></span><small> / 4096</small></div></div>
+<p class="tip">点书口箭头，每次只翻一行。</p>
+<div id="strips"></div>
+<div class="source"><span>整首翻到</span><div id="mothers"></div></div>
+</div>
+<div class="readback"><form id="restore" novalidate><label for="address">按页码重读</label><div><input id="address" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="六位页码" aria-describedby="message"><button type="submit">翻到</button></div></form><button type="button" id="plate" class="plate">印藏书票 <span aria-hidden="true">↗</span></button></div>
+<p id="message" role="status" aria-live="polite"></p>
+<details id="notes"><summary>编选者的三页折角</summary><div id="choices"></div></details>
+</section>
+</main>
+<section id="printplate" aria-hidden="true">
+<div class="ptag">船台留声　·　藏书票</div><h2>空船台的<br>最后一夜</h2><div id="printlines"></div><div class="pc">选本页码 <strong id="printcode"></strong></div><div class="psign">藏者 ___________________</div>
+</section>
+<script src="corpus.js"></script><script src="engine.js"></script><script src="reader.js"></script>
+</body></html>
