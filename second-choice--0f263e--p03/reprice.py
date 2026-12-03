@@ -3,6 +3,7 @@ import argparse
 import csv
 import random
 import statistics
+import tempfile
 from pathlib import Path
 
 from audit import trial
@@ -15,7 +16,6 @@ DEFAULT_FEES = "0,0.1,0.25,0.5,1,2,4"
 
 def reprice(path, out, fees):
     design,shelf = read_design(path)
-    out.mkdir(parents=True,exist_ok=True)
     paired,aggregate,crossings,envelope = [],[],[],[]
     for reg in design["regimes"]:
         name = reg["name"]
@@ -73,10 +73,47 @@ def reprice(path, out, fees):
                 values = [r[key] for r in rows if r[key] is not None]
                 entry[key] = statistics.fmean(values) if values else None
             aggregate.append(entry)
-    write_csv(out/"repriced-replicates.csv",paired)
-    write_csv(out/"repriced-summary.csv",aggregate)
-    write_csv(out/"frozen-crossings.csv",crossings)
-    write_csv(out/"oracle-frontier.csv",envelope)
+    reports = {"repriced-replicates.csv": paired, "repriced-summary.csv": aggregate,
+               "frozen-crossings.csv": crossings, "oracle-frontier.csv": envelope}
+    publish_reports(out, reports)
+
+
+def publish_reports(out, reports):
+    """Prepare every table before replacing a previous result set."""
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out, prefix=".reprice-") as temp:
+        stage = Path(temp)
+        for name, rows in reports.items():
+            if not rows:
+                raise ValueError(f"cannot publish empty table {name}")
+            write_csv(stage / name, rows)
+
+        # Serialize publishers so two concurrent runs cannot leave a mixed set.
+        lock = out / ".reprice-publishing"
+        lock.mkdir()
+        backups = {}
+        published = []
+        try:
+            for name in reports:
+                target = out / name
+                if target.is_symlink() or (target.exists() and not target.is_file()):
+                    raise ValueError(f"output is not a regular file: {target}")
+            for name in reports:
+                target = out / name
+                if target.exists():
+                    backup = stage / (name + ".previous")
+                    target.replace(backup)
+                    backups[target] = backup
+                (stage / name).replace(target)
+                published.append(target)
+        except BaseException:
+            for target in reversed(published):
+                target.unlink()
+            for target, backup in backups.items():
+                backup.replace(target)
+            raise
+        finally:
+            lock.rmdir()
 
 
 if __name__ == "__main__":

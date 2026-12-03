@@ -59,7 +59,7 @@ def frontier(lines, maximum):
             if lo > hi:
                 break
         # Isolated ties have no positive-width interval. Tie points are shared endpoints.
-        if hi-lo > 1e-12:
+        if hi > lo:
             segments.append((lo,hi,stock,base,swaps))
     return sorted(segments)
 
