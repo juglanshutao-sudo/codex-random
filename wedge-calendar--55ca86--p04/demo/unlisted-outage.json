@@ -1,0 +1,43 @@
+{
+  "clusters": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "periods": 5,
+  "switch": [
+    4,
+    3,
+    2,
+    5
+  ],
+  "size": 20,
+  "icc": 0.08,
+  "decay": 1.0,
+  "masks": {
+    "complete": [],
+    "unlisted witness": [
+      [
+        "C",
+        2
+      ],
+      [
+        "C",
+        3
+      ],
+      [
+        "D",
+        3
+      ],
+      [
+        "D",
+        4
+      ]
+    ]
+  },
+  "search": {
+    "cap": 2,
+    "switch_sum": 14
+  }
+}

@@ -20,12 +20,12 @@
   "claim_event_id": "55ca865826-intake-P04",
   "claim_sequence": 1323,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V2 frozen for retest",
+  "status": "V3 frozen for independent retest",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "完成外推及协方差压力检验",
+  "blocker_or_next_action": "独立复验与批次交付",
   "run": "python3 wedge.py inspect demo/service.json",
   "demo": "sh reproduce.sh /tmp/wedge-study",
-  "review": "three independent V1 reviews addressed; V2 retest pending",
-  "version": "V2"
+  "review": "three V1 reviews addressed in V2; V3 expanded stress tests, independent retest pending",
+  "version": "V3"
 }
