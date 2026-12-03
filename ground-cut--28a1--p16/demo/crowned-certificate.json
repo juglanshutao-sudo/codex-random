@@ -1,0 +1,395 @@
+{
+  "format": "ground-cut/1",
+  "graph": {
+    "ground": [
+      "g"
+    ],
+    "edges": [
+      {
+        "id": "foot",
+        "u": "g",
+        "v": "a",
+        "color": "R"
+      },
+      {
+        "id": "west",
+        "u": "a",
+        "v": "b",
+        "color": "B"
+      },
+      {
+        "id": "east",
+        "u": "a",
+        "v": "c",
+        "color": "B"
+      },
+      {
+        "id": "roof",
+        "u": "b",
+        "v": "c",
+        "color": "R"
+      }
+    ]
+  },
+  "first": "B",
+  "play": [
+    "west",
+    "foot"
+  ],
+  "report": {
+    "initial": 15,
+    "initially_fallen": [],
+    "initial_value": "-1/2",
+    "history": [
+      {
+        "before": 15,
+        "cut": "west",
+        "color": "B",
+        "fallen": [],
+        "next": 13,
+        "value": "-3/4",
+        "optimal": true
+      },
+      {
+        "before": 13,
+        "cut": "foot",
+        "color": "R",
+        "fallen": [
+          "east",
+          "roof"
+        ],
+        "next": 0,
+        "value": "0",
+        "optimal": false
+      }
+    ],
+    "turn": "B",
+    "position": {
+      "mask": 0,
+      "live": [],
+      "value": "0",
+      "bounds": {
+        "B": null,
+        "R": null
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "B"
+      },
+      "moves": []
+    },
+    "visited": 8,
+    "budget": 32768
+  },
+  "states": [
+    {
+      "mask": 0,
+      "live": [],
+      "value": "0",
+      "bounds": {
+        "B": null,
+        "R": null
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "B"
+      },
+      "moves": []
+    },
+    {
+      "mask": 1,
+      "live": [
+        "foot"
+      ],
+      "value": "-1",
+      "bounds": {
+        "B": null,
+        "R": "0"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [],
+          "next": 0,
+          "value": "0",
+          "optimal": true
+        }
+      ]
+    },
+    {
+      "mask": 3,
+      "live": [
+        "foot",
+        "west"
+      ],
+      "value": "-1/2",
+      "bounds": {
+        "B": "-1",
+        "R": "0"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [
+            "west"
+          ],
+          "next": 0,
+          "value": "0",
+          "optimal": true
+        },
+        {
+          "cut": "west",
+          "color": "B",
+          "fallen": [],
+          "next": 1,
+          "value": "-1",
+          "optimal": true
+        }
+      ]
+    },
+    {
+      "mask": 5,
+      "live": [
+        "foot",
+        "east"
+      ],
+      "value": "-1/2",
+      "bounds": {
+        "B": "-1",
+        "R": "0"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [
+            "east"
+          ],
+          "next": 0,
+          "value": "0",
+          "optimal": true
+        },
+        {
+          "cut": "east",
+          "color": "B",
+          "fallen": [],
+          "next": 1,
+          "value": "-1",
+          "optimal": true
+        }
+      ]
+    },
+    {
+      "mask": 7,
+      "live": [
+        "foot",
+        "west",
+        "east"
+      ],
+      "value": "-1/4",
+      "bounds": {
+        "B": "-1/2",
+        "R": "0"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [
+            "west",
+            "east"
+          ],
+          "next": 0,
+          "value": "0",
+          "optimal": true
+        },
+        {
+          "cut": "west",
+          "color": "B",
+          "fallen": [],
+          "next": 5,
+          "value": "-1/2",
+          "optimal": true
+        },
+        {
+          "cut": "east",
+          "color": "B",
+          "fallen": [],
+          "next": 3,
+          "value": "-1/2",
+          "optimal": true
+        }
+      ]
+    },
+    {
+      "mask": 11,
+      "live": [
+        "foot",
+        "west",
+        "roof"
+      ],
+      "value": "-3/4",
+      "bounds": {
+        "B": "-1",
+        "R": "-1/2"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [
+            "west",
+            "roof"
+          ],
+          "next": 0,
+          "value": "0",
+          "optimal": false
+        },
+        {
+          "cut": "west",
+          "color": "B",
+          "fallen": [
+            "roof"
+          ],
+          "next": 1,
+          "value": "-1",
+          "optimal": true
+        },
+        {
+          "cut": "roof",
+          "color": "R",
+          "fallen": [],
+          "next": 3,
+          "value": "-1/2",
+          "optimal": true
+        }
+      ]
+    },
+    {
+      "mask": 13,
+      "live": [
+        "foot",
+        "east",
+        "roof"
+      ],
+      "value": "-3/4",
+      "bounds": {
+        "B": "-1",
+        "R": "-1/2"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [
+            "east",
+            "roof"
+          ],
+          "next": 0,
+          "value": "0",
+          "optimal": false
+        },
+        {
+          "cut": "east",
+          "color": "B",
+          "fallen": [
+            "roof"
+          ],
+          "next": 1,
+          "value": "-1",
+          "optimal": true
+        },
+        {
+          "cut": "roof",
+          "color": "R",
+          "fallen": [],
+          "next": 5,
+          "value": "-1/2",
+          "optimal": true
+        }
+      ]
+    },
+    {
+      "mask": 15,
+      "live": [
+        "foot",
+        "west",
+        "east",
+        "roof"
+      ],
+      "value": "-1/2",
+      "bounds": {
+        "B": "-3/4",
+        "R": "-1/4"
+      },
+      "winner": {
+        "B_first": "R",
+        "R_first": "R"
+      },
+      "moves": [
+        {
+          "cut": "foot",
+          "color": "R",
+          "fallen": [
+            "west",
+            "east",
+            "roof"
+          ],
+          "next": 0,
+          "value": "0",
+          "optimal": false
+        },
+        {
+          "cut": "west",
+          "color": "B",
+          "fallen": [],
+          "next": 13,
+          "value": "-3/4",
+          "optimal": true
+        },
+        {
+          "cut": "east",
+          "color": "B",
+          "fallen": [],
+          "next": 11,
+          "value": "-3/4",
+          "optimal": true
+        },
+        {
+          "cut": "roof",
+          "color": "R",
+          "fallen": [],
+          "next": 7,
+          "value": "-1/4",
+          "optimal": true
+        }
+      ]
+    }
+  ]
+}
