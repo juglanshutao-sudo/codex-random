@@ -1,6 +1,7 @@
 """Render the optional scientific figure from the archived experiment table."""
 import argparse
 import csv
+import json
 import math
 from pathlib import Path
 
@@ -60,9 +61,37 @@ def draw(source, dest):
     plt.close(fig)
 
 
+def phase_plot(source, dest):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    results = json.loads(source.read_text(encoding="utf-8"))
+    centers = [case["center"] for case in results["cases"]]
+    fig, ax = plt.subplots(figsize=(8.8,4.6), layout="constrained")
+    for layout, color, marker, label in (("whole","#b64b26","o","Whole interval"),
+                                         ("split","#067b79","s","Split at known center")):
+        errors = [case[layout]["last_error"] for case in results["cases"]]
+        ax.scatter(centers, errors, s=52, marker=marker, color=color, label=label, zorder=3)
+    ax.axhline(results["tol"], color="#74777a", ls="--", label="Absolute tolerance")
+    ax.set(yscale="log", xlabel="Peak center in the first coarse cell to the right of 0.5",
+           ylabel="Final absolute error")
+    ax.set_title(f'Known-center subdivision under a {results["budget_per_layout"]:,}-call cap',
+                 fontsize=17, weight="bold", loc="left")
+    ax.spines[["top","right"]].set_visible(False)
+    ax.grid(axis="y", alpha=.22)
+    ax.legend(frameon=False, loc="center",bbox_to_anchor=(.5,.83))
+    fig.savefig(dest,dpi=145)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="由逐层原始表输出三幅对照图，需要 matplotlib")
     p.add_argument("--source", type=Path, default=Path("evidence/layers.csv"))
     p.add_argument("--out", type=Path, default=Path("evidence/comparison.png"))
+    p.add_argument("--phase-source",type=Path,help="由峰位扫描摘要绘制分段对照图")
     args = p.parse_args()
-    draw(args.source, args.out)
+    if args.phase_source:
+        phase_plot(args.phase_source, args.out)
+    else:
+        draw(args.source, args.out)

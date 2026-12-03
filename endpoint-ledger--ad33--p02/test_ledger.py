@@ -7,6 +7,10 @@ import subprocess
 import sys
 import unittest
 
+from fractions import Fraction
+
+from peak_phase import series, sweep
+from reference import Reference
 from ledger import Case, Grid, experiment, midpoint, node, sample_grid
 
 ENTRY = Path(__file__).resolve().with_name("ledger.py")
@@ -70,8 +74,10 @@ class QuadratureTests(unittest.TestCase):
                 self.calls += 1
                 return x*x
 
-            def reference(self):
-                return 1/3
+            def reference_bounds(self):
+                from fractions import Fraction
+                from reference import Reference
+                return Reference(Fraction(1,3), Fraction(1,3))
 
             def tail_mass(self, d):
                 return d-d*d+2*d**3/3
@@ -97,6 +103,73 @@ class QuadratureTests(unittest.TestCase):
             case = Case(side, alpha=math.nextafter(1, 0))
             res = experiment(case, Grid(cutoff=6, levels=1))
             self.assertTrue(all(math.isfinite(r["estimate"]) for r in res["rows"]))
+
+    def test_exact_rational_errors_at_tolerance_boundaries(self):
+        case = Case("polynomial")
+        grid = Grid(levels=5, tol=1e-20)
+        for method in ("rounded","distance"):
+            row = sample_grid(case, grid, method, {})[0][-1]
+            error = Fraction(1, 108086391056891904)
+            self.assertLessEqual(Fraction(row["error_lower"]), error)
+            self.assertGreaterEqual(Fraction(row["error_upper"]), error)
+            self.assertEqual(row["abs_error"], float(error))
+            self.assertFalse(row["target"])
+            self.assertTrue(row["false_stop"])
+            for tol in (math.nextafter(float(error),0), float(error), math.nextafter(float(error),1)):
+                self.assertEqual(case.reference_bounds().error(row["estimate"],tol)["target"], error <= tol)
+        a = 0.1
+        power = Case(alpha=a).reference_bounds()
+        self.assertEqual(power.lower, 1/(1-Fraction(a)))
+        self.assertTrue(Case().reference_bounds().error(2.0, 1e-300)["target"])
+
+    def test_arctangent_enclosure_and_undecided_boundary(self):
+        reference = Case("peak",center=.5,width=.5).reference_bounds()
+        # Both atan arguments are 1. Enclose pi/2 between two known decimal rationals.
+        pi_floor = Fraction("3.141592653589793238462643383279502884197169399375105820974944592307816406286")
+        self.assertLessEqual(reference.lower, pi_floor/2)
+        self.assertGreaterEqual(reference.upper,(pi_floor+Fraction(1,10**75))/2)
+        self.assertLess(reference.upper-reference.lower, Fraction(1,10**53))
+        self.assertIsNone(Reference(Fraction(1), Fraction(3)).error(4,2.0)["target"])
+
+    def test_peak_offsets_survive_rounding_and_reflection(self):
+        for units in (1,8,64):
+            for width in (1e-15,1e-14):
+                grid = Grid(initial=8192, levels=1, budget=16385)
+                distance = units*2**-53
+                rows = [sample_grid(Case("peak", center=c, width=width),grid,"distance",{})[0][0]
+                        for c in (distance,1-distance)]
+                self.assertEqual(rows[0]["estimate"],rows[1]["estimate"])
+                self.assertEqual(rows[0]["calls"],rows[1]["calls"])
+                self.assertLess(rows[1]["error_upper"], 3e-14)
+        case = Case("peak", center=math.nextafter(.5,0),width=1e-15)
+        self.assertEqual(case.value(.5,side=0,d=.5),case.value(.5))
+
+    def test_cli_sub_ulp_status_is_consistent(self):
+        command = [sys.executable,"-B",str(ENTRY),"--family","polynomial","--tol","1e-20","--levels","5"]
+        result=json.loads(subprocess.check_output(command+["--format","json"]))
+        row=result["rows"][-1]
+        self.assertEqual((row["target"], row["false_stop"]),(False,True))
+        self.assertEqual(result["status"]["distance"]["false_at_first_stop"],True)
+        self.assertIsNone(result["status"]["distance"]["first_target"])
+        csvrow=list(csv.DictReader(io.StringIO(subprocess.check_output(command+["--format","csv"],text=True))))[-1]
+        self.assertEqual((csvrow["target"],csvrow["false_stop"]),("False","True"))
+        self.assertIn("no      FALSE",subprocess.check_output(command,text=True))
+
+    def test_split_and_whole_budget_and_holdout(self):
+        grid=Grid(levels=11, budget=4098, tol=1e-8)
+        for c in (.5,.626371):
+            case=Case("peak",center=c)
+            whole, split=[series(case,grid,s) for s in (False,True)]
+            self.assertTrue(all(r["calls"] <= grid.budget for r in whole+split))
+            self.assertEqual(split[-1]["calls_left"],split[-1]["calls_right"])
+            self.assertEqual(split[-1]["calls_left"]+split[-1]["calls_right"],4098)
+            self.assertTrue(split[-1]["target"])
+            self.assertFalse(whole[-1]["target"])
+            self.assertLess(split[-1]["abs_error"], 2e-14)
+            self.assertTrue(all(a["calls"]+1 == b["calls"] for a,b in zip(whole,split)))
+            direct=sample_grid(case,Grid(initial=grid.initial*2,levels=2),"distance",{})[0]
+            self.assertEqual([r["estimate"] for r in whole[:2]],[r["estimate"] for r in direct])
+        self.assertFalse(sweep(Grid(budget=1),1e-12,[.5])["rows"])
 
     def test_cli_formats_and_empty_budget(self):
         def cli(*options):

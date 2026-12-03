@@ -6,6 +6,8 @@ import json
 import math
 import sys
 
+from reference import analytic_reference
+
 
 FAMILIES = ("right-power", "left-power", "right-log", "left-log", "constant",
             "polynomial", "peak")
@@ -34,7 +36,14 @@ class Case:
                 return 1.0
             if self.family == "polynomial":
                 return x * (1-x)
-            return self.width / ((x-self.center)**2 + self.width**2)
+            offset = x-self.center
+            if d is not None:
+                if side < 0:
+                    offset = d-self.center
+                else:
+                    # fsum also keeps the rounding residual of 1-c when c < 1/2.
+                    offset = math.fsum((1.0, -self.center, -d))
+            return self.width / (offset**2 + self.width**2)
         right = self.family.startswith("right")
         if d is None:
             arg = 1-x if right else x
@@ -47,15 +56,11 @@ class Case:
             return -math.log1p(-d)
         return -math.log(arg)
 
+    def reference_bounds(self):
+        return analytic_reference(self.family, self.alpha, self.center, self.width)
+
     def reference(self):
-        if self.family.endswith("power"):
-            return 1 / (1-self.alpha)
-        if self.family == "polynomial":
-            return 1 / 6
-        if self.family == "peak":
-            return (math.atan((1-self.center)/self.width)
-                    + math.atan(self.center/self.width))
-        return 1.0
+        return self.reference_bounds().value()
 
     def tail_mass(self, d):
         """Closed-form mass in [0,d] and [1-d,1]; all functions nonnegative."""
@@ -108,7 +113,8 @@ def sample_grid(case, grid, method, mid_cache):
     """Reuse every even-index sample; charge only actual integrand calls."""
     previous = []
     rows = []
-    reference = case.reference()
+    oracle = case.reference_bounds()
+    reference = oracle.value()
     tail = case.tail_mass(node(grid.cutoff)[1])
     for level in range(grid.levels):
         m = grid.initial << level
@@ -135,18 +141,21 @@ def sample_grid(case, grid, method, mid_cache):
             values.append(value)
         estimate = step*math.fsum([values[0]/2, *values[1:-1], values[-1]/2])
         delta = abs(estimate-rows[-1]["estimate"]) if rows else None
-        error = abs(estimate-reference)
+        errors = oracle.error(estimate, grid.tol)
+        delta_stop = delta is not None and delta <= grid.tol
+        false_stop = False
+        if delta_stop:
+            false_stop = None if errors["target"] is None else not errors["target"]
         if calls not in mid_cache:
             mid_cache[calls] = midpoint(case, calls)
         mid = mid_cache[calls]
         rows.append(dict(method=method, level=level, half_intervals=m, step=step,
                          nodes=len(nodes), rounded=saturated, skipped=skipped,
                          new_calls=calls-(rows[-1]["calls"] if rows else 0), calls=calls,
-                         estimate=estimate, reference=reference, abs_error=error,
+                         estimate=estimate, reference=reference, **errors,
                          delta=delta, tail_mass=tail, midpoint=mid,
-                         midpoint_error=abs(mid-reference), target=error <= grid.tol,
-                         delta_stop=delta is not None and delta <= grid.tol,
-                         false_stop=delta is not None and delta <= grid.tol and error > grid.tol))
+                         midpoint_error=oracle.error(mid, grid.tol)["abs_error"],
+                         delta_stop=delta_stop, false_stop=false_stop))
         previous = values
     return rows, "levels"
 
@@ -160,9 +169,11 @@ def experiment(case, grid):
         first_stop = next((r for r in records if r["delta_stop"]), None)
         status[method] = dict(ended=ended, levels_completed=len(records),
                               first_target=first_target,
+                              unresolved_levels=[r["level"] for r in records if r["target"] is None],
                               first_delta_stop=first_stop["level"] if first_stop else None,
                               false_at_first_stop=first_stop["false_stop"] if first_stop else None)
     return dict(case=asdict(case), grid=asdict(grid), reference=case.reference(),
+                reference_kind="atan_interval" if case.family=="peak" else "exact_rational",
                 status=status, rows=rows)
 
 
@@ -171,17 +182,20 @@ def write_table(result):
     print(f'{result["case"]["family"]}   reference={result["reference"]:.17g}   '
           f'L={grid["cutoff"]}   tol={grid["tol"]:.2g}   budget={grid["budget"]}')
     print(f'analytic omitted tail={Case(**result["case"]).tail_mass(node(grid["cutoff"])[1]):.6e}')
-    print("method    lvl  calls round skip  estimate               abs.error    delta        midpoint.err  stop")
+    print("method    lvl  calls round skip  estimate               abs.error    delta        midpoint.err  target  stop")
     for r in result["rows"]:
         delta = "   —    " if r["delta"] is None else f'{r["delta"]:.2e}'
         stop = "FALSE" if r["false_stop"] else ("yes" if r["delta_stop"] else "·")
+        if r["false_stop"] is None:
+            stop = "unknown"
+        target = {True:"yes", False:"no", None:"unknown"}[r["target"]]
         print(f'{r["method"]:8} {r["level"]:3} {r["calls"]:6} {r["rounded"]:4} {r["skipped"]:4}'
               f'  {r["estimate"]:21.15g}  {r["abs_error"]:.3e}  {delta:>8}  '
-              f'{r["midpoint_error"]:.3e}     {stop}')
+              f'{r["midpoint_error"]:.3e}  {target:7} {stop}')
     for method, status in result["status"].items():
         print(f'{method}: ended={status["ended"]}, first_target={status["first_target"]}, '
               f'first_delta_stop={status["first_delta_stop"]}, '
-              f'false_at_first_stop={status["false_at_first_stop"]}')
+              f'false_at_first_stop={status["false_at_first_stop"]}, unresolved_levels={status["unresolved_levels"]}')
 
 
 def main():
@@ -208,11 +222,13 @@ def main():
     elif args.format == "csv":
         # Explicit schema also makes an empty (budget-exhausted) CSV readable.
         fields = ("method level half_intervals step nodes rounded skipped new_calls calls "
-                  "estimate reference abs_error delta tail_mass midpoint midpoint_error "
+                  "estimate reference abs_error error_lower error_upper delta tail_mass midpoint midpoint_error "
                   "target delta_stop false_stop").split()
         writer = csv.DictWriter(sys.stdout, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(result["rows"])
+        for row in result["rows"]:
+            writer.writerow({k: ("unknown" if v is None and k in ("target","false_stop") else v)
+                             for k,v in row.items()})
     else:
         write_table(result)
 
