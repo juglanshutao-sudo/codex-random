@@ -20,12 +20,12 @@
   "claim_event_id": "55ca865826-intake-P03",
   "claim_sequence": 1322,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "v1_ready_for_review",
+  "status": "v2_ready_for_recheck",
   "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
   "replaces_claim_event": null,
   "blocker_or_next_action": "负责人按立项范围执行核心验证与V1；源码与审查分别保存",
   "run": "python3 wilks.py plan --batches 60",
   "demo": "demo/attainment.png",
-  "review": "独立审查待执行",
-  "version": "V1"
+  "review": "V1 三岗位独立初审已收取，V2 作者回归已通过，外部复验待执行",
+  "version": "V2"
 }

@@ -5,42 +5,79 @@ import json
 import math
 from collections import Counter
 from decimal import Decimal, InvalidOperation, localcontext
+from fractions import Fraction
 from pathlib import Path
 
 from scipy.stats import binom
 
 
 def probability(value):
-    number = float(value)
-    if not 0 < number < 1:
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation as error:
+        raise ValueError(f"invalid probability {value!r}") from error
+    if not number.is_finite() or not 0 < number < 1:
         raise ValueError("content and confidence must lie strictly between 0 and 1")
     return number
 
 
+def order_probability(n, r, p):
+    """Exact P{Bin(n,p) < r}. Sum the shorter tail using integer masses."""
+    if r == 0:
+        return Fraction(0)
+    a, denominator = p.as_integer_ratio()
+    b = denominator - a
+    scale = denominator**n
+    if r <= n-r+1:
+        term = total = b**n
+        for k in range(1, r):
+            term = term * (n-k+1) * a // (k*b)
+            total += term
+    else:
+        term = upper = a**n
+        for k in range(n, r, -1):
+            term = term * k * b // ((n-k+1)*a)
+            upper += term
+        total = scale - upper
+    return Fraction(total, scale)
+
+
 def plan(n, content=0.95, confidence=0.95):
-    """Ranks are 1-based; a missing rank means no qualifying order statistic."""
+    """Ranks are 1-based. Exact comparisons govern the minimum qualifying rank."""
     p, gamma = probability(content), probability(confidence)
     if not isinstance(n, int) or n < 0:
         raise ValueError("batch count must be a nonnegative integer")
     with localcontext() as ctx:
-        ctx.prec = 65
-        dp, miss = Decimal(str(p)), 1 - Decimal(str(gamma))
-        minimum = max(1, math.ceil(miss.ln() / dp.ln()))
-        # Exact endpoint equality matters, e.g. p=.5, gamma=.75, n=2.
-        if dp ** (minimum - 1) <= miss:
+        ctx.prec = max(65, -p.as_tuple().exponent, -gamma.as_tuple().exponent) + 12
+        miss = 1 - gamma
+        minimum = max(1, math.ceil(miss.ln() / p.ln()))
+        if p ** (minimum - 1) <= miss:
             minimum -= 1
-        if dp ** minimum > miss:
+        if p ** minimum > miss:
             minimum += 1
-    max_conf = -math.expm1(n * math.log(p))
+        max_conf = float(1 - p**n)
     rank, achieved = None, None
     if n >= minimum:
-        rank = min(n, int(binom.ppf(gamma, n, p)) + 1)
-        achieved = float(binom.cdf(rank - 1, n, p))
-    return dict(independent_batches=n, content=p, requested_confidence=gamma,
+        # Float quantiles only locate a candidate. Decimal inputs retain both
+        # sides of a threshold even when they round to the same binary float.
+        rank = max(1, min(n, int(binom.ppf(float(gamma), n, float(p))) + 1))
+        target = Fraction(gamma)
+        actual = order_probability(n, rank, p)
+        while actual < target and rank < n:
+            rank += 1
+            actual = order_probability(n, rank, p)
+        while rank > 1:
+            previous = order_probability(n, rank-1, p)
+            if previous < target:
+                break
+            rank, actual = rank-1, previous
+        if actual < target:
+            raise ArithmeticError("could not certify requested rank")
+        achieved = float(actual)
+    return dict(independent_batches=n, content=float(p), requested_confidence=float(gamma),
+                content_decimal=str(p), requested_confidence_decimal=str(gamma),
                 minimum_batches=minimum, additional_batches=max(0, minimum - n),
-                maximum_order_confidence=max_conf, rank=rank,
-                confidence_floor=achieved)
-
+                maximum_order_confidence=max_conf, rank=rank, confidence_floor=achieved)
 
 def decimal_number(text):
     try:
@@ -108,8 +145,8 @@ def main():
     analysis.add_argument("--rounding", choices=["none", "floor", "ceil", "nearest"], required=True)
     analysis.add_argument("--step", default="0", help="zero-origin decimal grid width")
     for sub in [design, analysis]:
-        sub.add_argument("--content", type=float, default=.95)
-        sub.add_argument("--confidence", type=float, default=.95)
+        sub.add_argument("--content", default=".95")
+        sub.add_argument("--confidence", default=".95")
     args = parser.parse_args()
     try:
         if args.command == "plan":

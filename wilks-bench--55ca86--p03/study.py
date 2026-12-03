@@ -110,6 +110,8 @@ def evaluate(suff, margin, row_rank, batch_rank, tags):
 
 
 def run(out, trials, seed, designs, rhos):
+    if len(set(designs)) != len(designs) or len(set(rhos)) != len(rhos):
+        raise ValueError("each design and rho must be unique")
     out.mkdir(parents=True, exist_ok=True)
     summaries, pairs, raw, traces = [], [], {}, []
     for batches, repeats in designs:
@@ -118,7 +120,9 @@ def run(out, trials, seed, designs, rhos):
             rho_bits = np.array([rho], dtype="<f8").view("<u4").tolist()
             state = [seed, batches, repeats, *rho_bits]
             suff, trace, rr, br = sample(batches, repeats, rho, trials, state)
-            tag = f"b{batches}_m{repeats}_rho{rho:g}"
+            # Float repr round-trips; preserve the published keys for 0 and 1.
+            rho_text = repr(float(rho)).removesuffix(".0")
+            tag = f"b{batches}_m{repeats}_rho{rho_text}"
             raw[tag] = suff
             for i, row in enumerate(trace):
                 for j, latent in enumerate(row):
@@ -160,5 +164,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.seed < 0 or args.trials < 1 or any(not 0 <= r <= 1 for r in args.rho):
         parser.error("nonnegative seed, positive trials, and 0 ≤ rho ≤ 1 required")
-    data = run(args.out, args.trials, args.seed, args.design, args.rho)
+    try:
+        data = run(args.out, args.trials, args.seed, args.design, args.rho)
+    except ValueError as error:
+        parser.error(str(error))
     print(f"{len(data)} attainment estimates written to {args.out}")

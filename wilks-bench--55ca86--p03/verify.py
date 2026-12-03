@@ -8,6 +8,8 @@ from fractions import Fraction
 from pathlib import Path
 from statistics import NormalDist
 
+import numpy as np
+
 from wilks import audit, plan
 
 
@@ -33,17 +35,6 @@ def binomial_tail(n, r, t):
 def analytic(row):
     b, m, rho = int(row["batches"]), int(row["repeats"]), float(row["rho"])
     name, margin, h = row["method"], row["margin"], float(row["grid"])
-    if name.startswith("pooled"):
-        r = int(row["pooled_rank"])
-        if rho == 0 or m == 1:
-            n = b*m
-        elif rho == 1:
-            n, r = b, math.ceil(r/m)
-        else:
-            return None
-    else:
-        n = b
-        r = int(row["batch_rank"]) if row["batch_rank"] else b
     q = {"uniform": .95, "lognormal": math.exp(.8*NormalDist().inv_cdf(.95)),
          "bimodal": 3 - math.sqrt(.125)}[margin]
     threshold = q
@@ -51,7 +42,25 @@ def analytic(row):
         threshold = math.ceil(q/h)*h
     elif name.endswith(("_upper","_reported")):
         threshold = (math.ceil(q/h)-1)*h
-    return binomial_tail(n, r, cdf(threshold, margin))
+    t = cdf(threshold, margin)
+    if not name.startswith("pooled"):
+        return binomial_tail(b, int(row["batch_rank"] or b), t)
+    r = int(row["pooled_rank"])
+    if rho == 0 or m == 1:
+        return binomial_tail(b*m, r, t)
+    if rho == 1:
+        return binomial_tail(b, math.ceil(r/m), t)
+    # G(z) = (1-rho)*(1-t+t*z)^m + rho*(1-t+t*z^m).
+    # B independent batches contribute G(z)^B. All terms are nonnegative.
+    block = np.array([(1-rho)*math.comb(m, k)*t**k*(1-t)**(m-k) for k in range(m+1)])
+    block[0] += rho*(1-t)
+    block[m] += rho*t
+    distribution = np.ones(1)
+    for _ in range(b):
+        distribution = np.convolve(distribution, block)
+    if not math.isclose(math.fsum(distribution), 1., abs_tol=1e-12):
+        raise ArithmeticError("batch-count polynomial lost probability mass")
+    return min(1., math.fsum(distribution[:r]))
 
 
 def check_ranks():
@@ -97,8 +106,6 @@ def verify(out):
     discrepancies = []
     for row in rates:
         truth = analytic(row)
-        if truth is None:
-            continue
         n, estimate = int(row["trials"]), float(row["rate"])
         se = math.sqrt(truth*(1-truth)/n)
         err = abs(estimate-truth)

@@ -55,10 +55,22 @@ python3 study.py --out /tmp/wilks-custom --design 40x2 80x3 --rho 0 .25 .75 1 --
 
 ## 实验判据与参照
 
-[运行前协议](evidence/protocol.md)记录了要推翻的假设和判据。V0 用标准库计算四个极端情形。V1 用定义不同的有限二项和与闭式 CDF 回算端点情形，用精确分数穷验 99 组秩选择。165 格可解算例的最大偏差为 1.99 个蒙特卡洛标准误，低于预定的 5 倍阈值。其余 24 格为中间相关性的全部行估计。按批保证依赖批间独立的抽样机制，不能从一份 CSV 的重复次数推断。[V0 计数](evidence/v0.json) · [V1 逐格检查](evidence/v1-verification.json) · [版本记录](versions/iterations.md)
+[运行前协议](evidence/protocol.md)记录了要推翻的假设和判据。V0 用标准库计算四个极端情形。V1 用定义不同的有限二项和与闭式 CDF 回算端点情形，用精确分数穷验 99 组秩选择。V1 中 165 格解析算例的最大偏差为 1.99 个蒙特卡洛标准误，低于预定的 5 倍阈值。V2 通过批计数的概率生成函数核验了另 24 个中间相关性全部行估计，最大偏差为 1.565 个标准误。按批保证依赖批间独立的抽样机制，不能从一份 CSV 的重复次数推断。[V0 计数](evidence/v0.json) · [V1 逐格检查](evidence/v1-verification.json) · [版本记录](versions/iterations.md)
 
 - JMP 的 Nonparametric Intervals 段给出上秩和实际置信度的二项 CDF。这提供了单侧排序和最低样本数的规格。该手册还支持多个参数分布与双侧区间，本项目专注单侧与测量记录审计。[JMP 19.2 统计细节](https://www.jmp.com/support/help/en/19.2/jmp/statistical-details-for-tolerance-intervals.shtml)
 - R 的 np.order 用上尾次序和目标置信度反求样本数，明确区分含量与置信参数。本项目从给定独立批数反求最紧合格次序；最低批数只对应最大次序。[tolerance 的 np.order 手册](https://search.r-project.org/CRAN/refmans/tolerance/html/nporder.html)
 - Assaad 和 Choudhary 以批间独立、批内可交换的重复测量建立渐近容许区间，讨论了等批权和等行权的区别及实际测量应用。这里的应用需求来自类似量具复测场景。预定位次法给出有限样本下界，舍弃了额外复测中可能用于提高效率的信息。[原文，第 1、5 节](https://ecs.utdallas.edu/~pkc022000/assaad_choudhary_JNPS_2013.pdf)
 
 源码和本项目生成的数据、图使用 [MIT 许可证](LICENSE)。依赖为 Python、NumPy、SciPy 与 Matplotlib，核验过程中没有导入第三方原始测量资料。
+
+
+## V2 审查回归
+
+同样的三批读数 1、2、100，要求 p=.2、γ=.896 时，第二秩的精确置信度是 112/125，输出上限为 2。把 γ 增至 .89600000000000000000001 后需要第三秩。CLI 保留请求的十进制原文，通过整数二项概率比较候选秩及其相邻秩。计算成本随批数及十进制精度上升。
+
+```sh
+python3 -B regression.py
+python3 -B wilks.py audit demo/rank-boundary.csv --position A --target latent --rounding none --content .2 --confidence .896
+```
+
+对给定阈值，记单行低于阈值的概率为 t。共享硬币模型中，每批 m 行阈下计数的概率生成函数为 G(z)=ρ[(1−t)+tzᵐ]+(1−ρ)(1−t+tz)ᵐ。独立 B 批的总计数分布是 G(z)ᴮ，累加次数小于 r 的系数即为真实达成率。三种边际和每种候选方法分别取相应的阈值。这个解析公式只适用于所设共享机制；按独立批取一个预定代表的保证允许任意批内依赖。[189 格验证](evidence/v2/verification.json) · [默认重跑指纹](evidence/v2/default-replay.json) · [回归输入输出](evidence/v2/after.json)
