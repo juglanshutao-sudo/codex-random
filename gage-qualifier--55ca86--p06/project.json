@@ -20,13 +20,13 @@
   "claim_event_id": "55ca865826-intake-P06",
   "claim_sequence": 1325,
   "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
-  "status": "V2 author regressions passed; awaiting independent recheck",
-  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "status": "V3 author verification passed; awaiting independent recheck",
+  "last_material_progress_at": "2026-12-03T10:43:00Z",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "负责人按立项范围执行核心验证与V1；源码与审查分别保存",
+  "blocker_or_next_action": "V3 已冻结，待批次负责人安排独立复验",
   "run": "python3 gage.py --help",
-  "demo": "sh tools/replay.sh",
-  "review": "V1 independent product review received; V2 fixes replayed by author",
-  "version": "2.0.0",
-  "verification": "python3 tools/verify.py"
+  "demo": "python3 tools/verify_v3.py /tmp/gage-v3",
+  "review": "V1 independent product review reproduced; author V2 and V3 regressions recorded; independent recheck pending",
+  "version": "3.0.0",
+  "verification": "python3 tools/verify.py && python3 tools/check_scope.py && python3 tools/verify_v3.py"
 }

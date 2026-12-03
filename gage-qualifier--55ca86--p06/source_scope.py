@@ -1,5 +1,4 @@
 """OGC delivery completeness and bounded USGS source-query evidence."""
-import hashlib
 import json
 import re
 from dataclasses import dataclass

@@ -135,6 +135,8 @@ def load_snapshot(path, manifest):
         except ValueError as exc:
             raise ValueError(f"{path.name}:{idx}: {exc}") from exc
     scope = resolve_scope(doc, digest, manifest, instant)
+    if scope and any(not scope.start <= t < scope.stop for _, t in result):
+        raise ValueError("observation outside its declared source query window")
     return Snapshot(result, path.name, digest, scope)
 
 
@@ -210,8 +212,19 @@ def coverage(snapshot, args, zone):
     """Grid slots are absolute instants stepped from each local day's start."""
     step = timedelta(minutes=args.minutes)
     phase = timedelta(minutes=args.phase_minutes)
-    by_series = {}
+    expected_ids = {tuple(ids) for ids in args.expect_series}
+    if any(not all(s.strip() for s in key) for key in expected_ids):
+        raise ValueError("expected series requires four nonempty identifiers")
+    if snapshot.scope:
+        for field, values in snapshot.scope.filters:
+            if expected_ids and (field not in IDS or len(values) != 1):
+                raise ValueError("expected-series audit requires simple identity filters in the source query")
+            if expected_ids and any(key[IDS.index(field)] != values[0] for key in expected_ids):
+                raise ValueError(f"expected series excluded by source query filter {field}")
+    by_series = {key: {} for key in expected_ids}
     for obs in snapshot.rows.values():
+        if expected_ids and obs.series not in expected_ids:
+            continue
         days = by_series.setdefault(obs.series, {})
         if args.start <= obs.utc < args.end:
             days.setdefault(obs.utc.astimezone(zone).date(), {})[obs.utc] = obs
@@ -219,7 +232,12 @@ def coverage(snapshot, args, zone):
     last = (args.end - timedelta(microseconds=1)).astimezone(zone).date()
     if (last-first).days > 3660:
         raise ValueError("single coverage run supports at most 3661 local dates")
-    summaries, gaps, off_grid = [], [], []
+    summaries, gaps, off_grid, details = [], [], [], []
+    required_tags = set(args.qualifier)
+
+    def qualifies(row):
+        return (args.approval is None or row.approval == args.approval) and required_tags <= set(row.tags)
+
     scope = snapshot.scope
     def queried(t):
         return scope is None or scope.start <= t < scope.stop
@@ -229,7 +247,7 @@ def coverage(snapshot, args, zone):
             start = day_start(day, zone)
             stop = day_start(day + timedelta(days=1), zone)
             slots = []
-            cursor = start + phase
+            cursor = start + phase if args.anchor is None else start + (args.anchor - start) % step
             while cursor < stop:
                 slots.append(cursor)
                 cursor += step
@@ -241,9 +259,19 @@ def coverage(snapshot, args, zone):
             nulls = sum(t in current and current[t].value is None for t in expected)
             units = sorted({obs.unit for obs in current.values()})
             base = dict(zip(IDS, series), date=day.isoformat(), zone=zone.key)
-            for t in extra:
-                off_grid.append(current[t].ledger(zone))
-            for t in missing:
+            if args.report == "off-grid":
+                off_grid.extend(current[t].ledger(zone) for t in extra)
+            if args.report == "slots":
+                for t in expected:
+                    row = current.get(t)
+                    local = t.astimezone(zone)
+                    details.append(dict(base, utc=zulu(t), local=local.isoformat(), fold=local.fold,
+                                        state="present" if row else "missing",
+                                        qualifies=int(qualifies(row)) if row else "",
+                                        value=row.value if row else "", unit=row.unit if row else "",
+                                        approval=row.approval if row else "", qualifier=compact(row.tags) if row else "",
+                                        source_row=row.row if row else "", source=snapshot.name, sha256=snapshot.digest))
+            for t in (missing if args.report == "gaps" else ()):
                 if gaps and gaps[-1]["_series"] == series and gaps[-1]["date"] == base["date"] and gaps[-1]["_last"] + step == t:
                     gaps[-1]["last_missing_utc"] = zulu(t)
                     gaps[-1]["slots"] += 1
@@ -251,7 +279,8 @@ def coverage(snapshot, args, zone):
                 else:
                     gaps.append(dict(base, first_missing_utc=zulu(t), last_missing_utc=zulu(t), slots=1, _series=series, _last=t))
             observed_slots = len(expected) - len(missing)
-            summaries.append(dict(base, day_hours=(stop-start).total_seconds()/3600, day_slots=len(slots),
+            qualified = sum(qualifies(current[t]) for t in expected if t in current)
+            summaries.append(dict(base, qualifying=qualified, excluded_by_filter=observed_slots-qualified, day_hours=(stop-start).total_seconds()/3600, day_slots=len(slots),
                                   window_slots=len(expected), outside_window=len(slots)-len(requested),
                                   outside_query=len(requested)-len(expected),
                                   present=observed_slots, missing=len(missing), null_values=nulls,
@@ -264,8 +293,11 @@ def coverage(snapshot, args, zone):
         return (*IDS, "date", "zone", "first_missing_utc", "last_missing_utc", "slots"), gaps
     if args.report == "off-grid":
         return LEDGER, off_grid
+    if args.report == "slots":
+        return (*IDS, "date", "zone", "utc", "local", "fold", "state", "qualifies", "value", "unit",
+                "approval", "qualifier", "source_row", "source", "sha256"), details
     return (*IDS, "date", "zone", "day_hours", "day_slots", "window_slots", "outside_window",
-            "outside_query", "present", "missing", "null_values", "off_grid", "units", "present_pct"), summaries
+            "outside_query", "present", "missing", "qualifying", "excluded_by_filter", "null_values", "off_grid", "units", "present_pct"), summaries
 
 
 def deliver_coverage(snapshot, args, zone):
@@ -275,9 +307,11 @@ def deliver_coverage(snapshot, args, zone):
     text = io.StringIO()
     table(columns, rows, text)
     output = text.getvalue().encode("utf-8")
-    receipt = dict(version=2, source=snapshot.name, sha256=snapshot.digest, zone=zone.key,
+    receipt = dict(version=3, source=snapshot.name, sha256=snapshot.digest, zone=zone.key,
                    start=zulu(args.start), end_exclusive=zulu(args.end), cadence_minutes=args.minutes,
-                   phase_minutes=args.phase_minutes, report=args.report, data_rows=len(rows),
+                   phase_minutes=args.phase_minutes, anchor_utc=zulu(args.anchor) if args.anchor else None,
+                   expected_series=args.expect_series, approval=args.approval, qualifiers=args.qualifier,
+                   schedule_evidence=args.schedule_evidence, report=args.report, data_rows=len(rows),
                    source_query=snapshot.scope.record() if snapshot.scope else None,
                    scope_basis="source query intersected with declared window" if snapshot.scope else "operator-declared window",
                    csv_sha256=hashlib.sha256(output).hexdigest())
@@ -305,7 +339,13 @@ def cli():
     cv = sub.add_parser("coverage", help="audit declared cadence over an explicit [start,end) window")
     cv.add_argument("--minutes", type=int, required=True)
     cv.add_argument("--phase-minutes", type=int, default=0, help="offset of first daily slot from local midnight")
-    cv.add_argument("--report", choices=("days", "gaps", "off-grid"), default="days")
+    cv.add_argument("--report", choices=("days", "gaps", "off-grid", "slots"), default="days")
+    cv.add_argument("--expect-series", nargs=4, action="append", default=[], metavar=IDS,
+                    help="select and expect site, series, parameter, statistic even in an empty delivery; repeat to add")
+    cv.add_argument("--anchor", type=instant, help="known absolute schedule tick; continue that cadence across midnights")
+    cv.add_argument("--schedule-evidence", help="origin of the declared sampling schedule; retained in the receipt")
+    cv.add_argument("--approval", help="count present slots with this approval as qualifying")
+    cv.add_argument("--qualifier", action="append", default=[], help="require each named tag for qualifying coverage")
     cv.add_argument("--receipt", type=Path, help="write reproducibility JSON here (default: stderr)")
     for p in (obs, df, cv):
         p.add_argument("--sources", type=Path, default=Path(__file__).resolve().parent / "data" / "SOURCES.json",
@@ -332,8 +372,10 @@ def cli():
         else:
             if not (0 < args.minutes <= 1440 and 0 <= args.phase_minutes < args.minutes):
                 raise ValueError("require 1 <= cadence minutes <= 1440 and 0 <= phase < cadence")
-            if not data.rows:
-                raise ValueError("empty snapshot; cannot infer a series identity for coverage")
+            if args.anchor is not None and args.phase_minutes:
+                raise ValueError("choose an absolute anchor or a local midnight phase")
+            if not data.rows and not args.expect_series:
+                raise ValueError("empty snapshot; supply --expect-series with the four source identifiers")
             deliver_coverage(data, args, zone)
     except (OSError, ValueError, ZoneInfoNotFoundError, csv.Error, OverflowError) as err:
         parser.exit(2, f"gage: {err}\n")

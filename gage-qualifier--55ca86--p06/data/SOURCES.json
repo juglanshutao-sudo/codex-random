@@ -76,5 +76,57 @@
       "name": "US Government work in the public domain",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
+  },
+  {
+    "file": "data/salmon-20240119.geojson",
+    "agency": "U.S. Geological Survey, Water Data for the Nation",
+    "downloaded_utc_date": "2026-12-03",
+    "response_timestamp": "2026-12-03T10:39:56.684622Z",
+    "source": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-13306370&parameter_code=00060&time=2024-01-19T07%3A00%3A00Z%2F2024-01-20T06%3A59%3A59Z&limit=150",
+    "sha256": "3dd3b923dbbc9c7def85e093de719ecbe0fc33cee9c46d81d674b5968beb0989",
+    "size": 4490,
+    "license": {
+      "name": "US Government work in the public domain",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "file": "data/salmon-20240120.geojson",
+    "agency": "U.S. Geological Survey, Water Data for the Nation",
+    "downloaded_utc_date": "2026-12-03",
+    "response_timestamp": "2026-12-03T10:39:27.756986Z",
+    "source": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&monitoring_location_id=USGS-13306370&parameter_code=00060&time=2024-01-20T07%3A00%3A00Z%2F2024-01-21T06%3A59%3A59Z&limit=150",
+    "sha256": "79691a49c22765c37d1af3366cc83bfb7032c5ad199c546f3f0668bacb4893ad",
+    "size": 4490,
+    "license": {
+      "name": "US Government work in the public domain",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "file": "evidence/v3/potomac-series-metadata.geojson",
+    "agency": "U.S. Geological Survey, Water Data for the Nation",
+    "downloaded_utc_date": "2026-12-03",
+    "response_timestamp": null,
+    "source": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items/8a83eb3a3cbc4087b0c201cf07c0c76d?f=json",
+    "sha256": "2320b17507030ad2f0d0674b517ace993b16812e4764b3f305cc54c8e8fc15db",
+    "size": 3872,
+    "license": {
+      "name": "US Government work in the public domain",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "file": "evidence/v3/salmon-series-metadata.geojson",
+    "agency": "U.S. Geological Survey, Water Data for the Nation",
+    "downloaded_utc_date": "2026-12-03",
+    "response_timestamp": null,
+    "source": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items/001a62db639c455cacfdff8202e1e88f?f=json",
+    "sha256": "255f89956f6c33bb7827795d56f9f2d2425cf3b4c88f4bc12387f5f2511d569b",
+    "size": 1884,
+    "license": {
+      "name": "US Government work in the public domain",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   }
 ]

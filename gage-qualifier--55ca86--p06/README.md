@@ -10,9 +10,11 @@ Python 3.10 或更高版本，系统提供 IANA 时区数据库；若系统缺�
 python3 gage.py --help
 sh tools/replay.sh /tmp/gage-demo
 python3 tools/verify.py
+python3 tools/check_scope.py
+python3 tools/verify_v3.py
 ```
 
-`demo/` 是已用此脚本实际生成的 CSV。复跑时把可选输出目录写为绝对路径；无参数会更新 demo。命令的标准输出为 UTF-8 CSV；有损输入（例如重复 UTC 键、无偏移时间、可见的下一页链接）以退出码 2 给出错误。
+`demo/v3/replay/` 是当前版本运行该脚本生成的 CSV 及回执。demo 根目录保留 V1 导出。复跑时把可选输出目录写为绝对路径；无参数会写入 demo/v3/replay。命令的标准输出为 UTF-8 CSV；有损输入（例如重复 UTC 键、无偏移时间、可见的下一页链接）以退出码 2 给出错误。
 
 ## 从两次交付追到一条读数
 
@@ -23,7 +25,7 @@ python3 gage.py ledger data/ice.csv --zone America/Boise \
   --approval Approved --qualifier ICE --qualifier ESTIMATED
 ```
 
-第一命令使用真实交付作为 before，以及明确标记为合成的 after。05:00Z 的 2.83 → 2.84 指向原 Feature 5 和新 Feature 16；05:15Z 的 2.83 → 2.830 是文本精度变化。06:00Z 同为当地 01:00，但偏移量为 −05:00，仅刷新记录。第二命令只留下 34.9 ft³/s 的流量记录，同时保留 Approved 和两个标记。[完整差异](demo/synthetic-diff.csv) · [冰况原行](demo/ice-ledger.csv)
+第一命令使用真实交付作为 before，以及明确标记为合成的 after。05:00Z 的 2.83 → 2.84 指向原 Feature 5 和新 Feature 16；05:15Z 的 2.83 → 2.830 是文本精度变化。06:00Z 同为当地 01:00，但偏移量为 −05:00，仅刷新记录。第二命令只留下 34.9 ft³/s 的流量记录，同时保留 Approved 和两个标记。[完整差异](demo/v3/replay/synthetic-diff.csv) · [冰况原行](demo/v3/replay/ice-ledger.csv)
 
 - 对齐键依次为测站、time_series_id、参数、统计量、UTC。每一边留有源文件名、SHA-256、原始时间字符串、原始值、单位和审核字段。GeoJSON 的序号从 1 起，CSV 序号是含表头文件的物理行终点。Feature ID 仅在来源提供时填入。不同序列各自独立。
 - 差异字段可并存。数值用 Decimal 比较，等数值的不同拼写标为 precision_text，非数值文本改动标为 value。单位、方法类别、审核状态、资格集合和刷新时刻分别比较。资格顺序不构成修订，账簿保留原有顺序。输出中的 added/removed 只表示在给定两份文件中的成员变化。可用 `--start/--end` 把比较限制在已确认两边都请求过的区间。
@@ -46,7 +48,28 @@ python3 gage.py coverage data/fall-window.geojson --zone America/New_York \
 | 秋季官方五小时窗口，含两端 | 25h | 100 | 21 | 21 | 79 | 0 |
 | 同窗口，人工删两条并加一条偏格观测 | 25h | 100 | 21 | 19 | 79 | 2 |
 
-两条缺槽连成 07:00Z、07:15Z 一段；07:05Z 的偏格记录单列，未填补这段缺口。将 `--report gaps` 或 `--report off-grid` 加在 coverage 命令末尾可定位。null_values 是有记录且值为空的槽；present_pct 是请求内有记录的比例。混合单位会原样出现在该日 units 列中。[每日实测](demo/fall-day.csv) · [缺段](demo/synthetic-gaps.csv) · [偏格来源](demo/synthetic-off-grid.csv)
+两条缺槽连成 07:00Z、07:15Z 一段；07:05Z 的偏格记录单列，未填补这段缺口。将 `--report gaps` 或 `--report off-grid` 加在 coverage 命令末尾可定位。null_values 是有记录且值为空的槽；present_pct 是请求内有记录的比例。混合单位会原样出现在该日 units 列中。[每日实测](demo/v3/replay/fall-day.csv) · [缺段](demo/v3/replay/synthetic-gaps.csv) · [偏格来源](demo/v3/replay/synthetic-off-grid.csv)
+
+## 从前日实样核查指定序列
+
+爱达荷州测站 USGS-13306370 在 2024-01-19 发布六次瞬时流量，首条 08:15Z，此后间隔均为 240 分钟。固定这个前日节律，再复核另一次查询取得的次日文件。次日 6/6 个预期时刻都出现，而且全部为 Approved 并同时带 ESTIMATED、ICE。相同文件按 Provisional 筛选时，present=6、qualifying=0、excluded_by_filter=6、missing=0。[前日记录](data/salmon-20240119.geojson) · [次日记录](data/salmon-20240120.geojson) · [筛选结果](demo/v3/salmon-qualified.csv)
+
+```sh
+python3 gage.py coverage data/salmon-20240120.geojson --zone America/Boise \
+  --start 2024-01-20T07:00:00Z --end 2024-01-21T07:00:00Z \
+  --expect-series USGS-13306370 001a62db639c455cacfdff8202e1e88f 00060 00011 \
+  --minutes 240 --anchor 2024-01-19T08:15:00Z \
+  --schedule-evidence "Six published readings on 2024-01-19" \
+  --approval Approved --qualifier ICE --qualifier ESTIMATED \
+  --receipt /tmp/salmon.receipt.json > /tmp/salmon.csv
+python3 tools/replay_receipt.py /tmp/salmon.receipt.json data/salmon-20240120.geojson > /tmp/salmon-reopened.csv
+cmp /tmp/salmon.csv /tmp/salmon-reopened.csv
+```
+
+- `--expect-series` 可重复，依次填写测站、序列、参数、统计量。只有被选中的身份进入预期日程。使用上面的节律检查明示为空的合成文件，得到 0 条实见、6 个缺槽；一份有真实记录的文件中额外声明的同站测试序列也独立显示六个缺槽。来源查询排除该测站时会拒绝为它计算缺测。[空交付逐槽表](demo/v3/empty-slots.csv) · [两序列对照](demo/v3/synthetic-second-identity.csv)
+- `--report slots` 导出每个预期瞬间的 UTC、本地偏移、fold、是否有读数、资格命中、单位与来源行。美国东部的回拨窗口保留八条当地 01 时段观测，四条 −04:00、四条 −05:00。另用 IANA 的 Lord Howe 半小时回拨日验证 98 个 15 分钟槽；用跨午夜的 7 分钟绝对节律验证 23:59、00:06、00:13。[真实逐槽导出](demo/v3/potomac-fall-slots.csv) · [边界试验](evidence/v3/schedule-checks.txt)
+- 每次调用对一个时区和一个固定节律计算。时区、频率或节律有效期不同的序列应分别指定。经核对两站官方序列元数据，波托马克的 data_gap_interval 为 PT1H15M，爱达荷为 PT1H12M。该元数据字段与样本中的采样节律不同。本文的爱达荷 4 小时预期仅有这两个当地日的观测支持。[波托马克元数据](evidence/v3/potomac-series-metadata.geojson) · [爱达荷元数据](evidence/v3/salmon-series-metadata.geojson)
+- 重建全部 V3 示例可运行 `python3 tools/verify_v3.py /tmp/gage-v3`。逐份关闭并从回执重放时会同时核验源与 CSV 的 SHA-256；源文件改名后可定位，字节被改动会拒绝。完整性判断以收到的查询与来源清单为据。缺省所有分页线索且来源范围未经证明时，工具无法侦测任意手工截断。
 
 ## 三处实现参照与取舍
 
@@ -56,11 +79,11 @@ python3 gage.py coverage data/fall-window.geojson --zone America/New_York \
 
 ## 数据、复核和适用边界
 
-真实样本有四个独立的 GeoJSON 回应和两个官方 CSV 回应，均含 USGS 原始数据；其查询 URL、下载日期和字节摘要逐件列于 [样本来源](data/SOURCES.json)。服务 OpenAPI 的 info.license 为 US Government work in the public domain，链接指向 CC0 1.0。data/SYNTHETIC-after.geojson 仅供检验数据处理行为，可用 `python3 tools/make_variant.py` 从官方基准重建。项目代码为 MIT。[服务许可原文摘录](evidence/usgs-api-license.json) · [代码许可](LICENSE)
+真实连续观测样本有六个独立的 GeoJSON 回应和两个官方 CSV 回应，另附两份官方序列元数据，均含 USGS 原始数据；其查询 URL、下载日期和字节摘要逐件列于 [样本来源](data/SOURCES.json)。服务 OpenAPI 的 info.license 为 US Government work in the public domain，链接指向 CC0 1.0。data/SYNTHETIC-after.geojson 仅供检验数据处理行为，可用 `python3 tools/make_variant.py` 从官方基准重建。项目代码为 MIT。[服务许可原文摘录](evidence/usgs-api-license.json) · [代码许可](LICENSE)
 
 V0 的可证伪试验及原始结果位于 [实验计划](versions/v0/PLAN.md) 和 [原始计数](evidence/v0-probe.json)。V1 的七组黑盒复验覆盖字段修订、复合资格、真实 CSV、换时日、部分窗口、空值、缺段、偏格、重复及分页异常。运行 `python3 versions/v0/probe.py` 和 `python3 tools/verify.py` 可分别重放。[迭代记录](ITERATIONS.md) · [V1 复验输出](evidence/v1-tests.txt)
 
-当前采样网格按当地午夜重置。使用时需掌握预期节律。完全空档且无测站身份的文件尚无法独立判断整站缺测。
+默认采样相位从当地午夜起算。提供绝对采样锚点可跨日延续节律。完全空的文件必须结合预期序列身份和采样窗口才能复核。
 
 ## V2 独立评审修复
 
