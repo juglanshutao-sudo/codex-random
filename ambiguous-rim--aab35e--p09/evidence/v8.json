@@ -1,0 +1,26 @@
+{
+  "runtime": "V8; no browser DOM",
+  "v0": {
+    "branch": "V0 / opposite-branch 25-node asymmetric trial",
+    "nodes": 25,
+    "maxErrorMm": 3.552713678800501e-15,
+    "endDepths": [
+      0,
+      0
+    ]
+  },
+  "eventChecks": [
+    "mounted model",
+    "selected rising",
+    "selected full",
+    "selected ebbing",
+    "B-side pose",
+    "finite projection",
+    "projection angle input",
+    "hinged mesh",
+    "reset",
+    "drag",
+    "eye offset plot"
+  ],
+  "printVectorAssertions": "Passed for all three SVG/PDF pairs. Includes path bounds, estimated label overlap, physical extent, calibration rule and PDF xref offsets."
+}

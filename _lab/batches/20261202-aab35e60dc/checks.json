@@ -1,48 +1,25 @@
 {
-  "label": "Verify paper casting and concrete batches; preserve nine more browser captures",
+  "label": "Freeze dual-view paper sculptures and record independent V1 observations",
   "tasks": [
     {
-      "directory": "leafcast-dose--aab35e--p07",
+      "directory": "ambiguous-rim--aab35e--p09",
       "commands": [
         [
-          "python3",
-          "verify.py"
-        ],
-        [
           "node",
-          "leafcast.cjs",
-          "inspect",
-          "examples/two-leaf.json"
+          "scripts/verify.js"
         ],
-        [
-          "node",
-          "leafcast.cjs",
-          "inspect",
-          "examples/futernick.json"
-        ]
-      ]
-    },
-    {
-      "directory": "ssd-batchwater--aab35e--p08",
-      "commands": [
         [
           "python3",
-          "verify.py"
-        ],
-        [
-          "node",
-          "batchwater.cjs",
-          "examples/shift.json",
-          "--format",
-          "csv",
-          "--places",
-          "2"
-        ],
-        [
-          "node",
-          "batchwater.cjs",
-          "examples/aci.json"
+          "scripts/browser_check.py",
+          "--out",
+          "evidence/screens"
         ]
+      ],
+      "capture": [
+        "evidence/screens/desktop.png",
+        "evidence/screens/mobile.png",
+        "evidence/screens/projection.png",
+        "evidence/screens/print-sheet.png"
       ]
     }
   ]
