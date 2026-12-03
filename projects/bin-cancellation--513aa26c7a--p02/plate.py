@@ -19,7 +19,7 @@ def svg_plate(strata, bins, scores):
     def coords(p, rate):
         return x0+float(p)*side, y0-float(rate)*side
 
-    txt(27, 41, "When one bin hides two errors", 27, 'font-weight="bold"')
+    txt(27, 41, "Reliability by forecast probability", 27, 'font-weight="bold"')
     txt(27, 66, f"Observed frequencies  /  {scores['n']} forecasts  /  {len(strata)} distinct probabilities", 14, 'class="muted"')
     for i in range(6):
         t = i/5
@@ -35,7 +35,7 @@ def svg_plate(strata, bins, scores):
         x, y = coords(r["p"], r["events"]/r["n"])
         _, diag = coords(r["p"], r["p"])
         line(x, y, x, diag, 'stroke="#b46334" stroke-width="1.4" opacity=".65"')
-        out.append(f'<circle cx="{x}" cy="{y}" r="4.6" fill="#fbfaf6" stroke="#a44b19" stroke-width="2"><title>p={r["p"]}, events={r["events"]}/{r["n"]}</title></circle>')
+        out.append(f'<circle cx="{x}" cy="{y}" r="7" fill="#fbfaf6" stroke="#a44b19" stroke-width="2"><title>p={r["p"]}, events={r["events"]}/{r["n"]}</title></circle>')
     for b in bins:
         if not b["n"]:
             continue
@@ -48,6 +48,9 @@ def svg_plate(strata, bins, scores):
     for y, key, label in [(205,"fine","Distinct-probability ECE"),(269,"coarse","Binned ECE"),(333,"cancelled","Cancelled inside bins"),(397,"brier","Original Brier score")]:
         txt(461, y, label, 14, 'class="muted"')
         txt(461, y+31, f'{float(scores[key]):.4f}', 26, 'font-weight="bold"')
-    txt(461, 475, f'{sum(b["n"] > 0 for b in bins)} occupied / {len(bins)} bins', 14, 'class="muted"')
+    occupied = sum(b["n"] > 0 for b in bins)
+    affected = sum(b["cancelled"] > 0 for b in bins)
+    txt(461, 465, f"Bins with cancellation   {affected} / {occupied} occupied", 14)
+    txt(461, 488, f"Total bins   {len(bins)}", 14, 'class="muted"')
     out.append('</svg>')
     return '\n'.join(out)

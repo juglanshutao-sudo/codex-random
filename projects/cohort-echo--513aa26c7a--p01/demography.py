@@ -81,21 +81,26 @@ def compare(tables):
     r1, r2 = profiles
     # Both distances use exactly the same first-wave cells, including at the edges.
     support = [i for i in AGES if i in r1 and i in r2 and i + gap in r2]
+    first = [r1[i][1] for i in support]
+    age = [r2[i][1] for i in support]
+    birth = [r2[i + gap][1] for i in support]
+    signals = {key: rms(vector) if vector else None for key, vector in
+               [("first", first), ("second_at_same_age", age), ("second_at_same_cohort", birth)]}
     scores = {"age_distance": None, "birth_distance": None, "signal": None}
     label, reason = "ambiguous", "insufficient_pairs"
     if len(support) >= MIN_SCORE_PAIRS:
-        first = [r1[i][1] for i in support]
-        age = [r2[i][1] for i in support]
-        birth = [r2[i + gap][1] for i in support]
         da = rms([x - y for x, y in zip(first, age)])
         db = rms([x - y for x, y in zip(first, birth)])
-        signal = rms(first + age + birth)
-        scores = {"age_distance": da, "birth_distance": db, "signal": signal}
-        if signal < 0.02:
-            reason = "weak_signal"
+        scores = {"age_distance": da, "birth_distance": db, "signal": rms(first + age + birth)}
+        winner = age if da < db else birth
+        # A strong feature visible only in the losing slice cannot establish a match.
+        if signals["first"] < 0.02:
+            reason = "weak_first_wave_signal"
         elif abs(da - db) <= max(0.03, 0.25 * max(da, db)):
             reason = "similar_distances"
-        elif min(da, db) > 0.7 * signal:
+        elif rms(winner) < 0.02:
+            reason = "weak_matching_second_signal"
+        elif min(da, db) > 0.7 * rms(first + winner):
             reason = "poor_fit"
         else:
             label = "age_locked" if da < db else "cohort_locked"
@@ -126,6 +131,6 @@ def compare(tables):
     summary = {"years": [y1, y2], "gap": gap, "window": [23, 62],
                "whipple": {str(y): whipple(tables[y]) for y in [y1, y2]},
                "diagnosis": label, "reason": reason, "scores": scores,
-               "score_first_ages": support, "edges": edges,
+               "signal_rms": signals, "score_first_ages": support, "edges": edges,
                "five_year_phase_overlap": gap % 5 == 0}
     return summary, age_rows, birth_rows

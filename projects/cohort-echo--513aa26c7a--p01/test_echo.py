@@ -48,6 +48,18 @@ class PopulationTest(unittest.TestCase):
         peak = next(row for row in cohorts if row[0] == 1965)
         self.assertEqual((peak[2], peak[3], peak[4], peak[7]), (45, 50, 1000, 1000))
 
+    def test_only_second_wave_edge_feature(self):
+        for spike_age in (23, 62):
+            data = {y: {a: 100 + 900 * (y == 2020 and a == spike_age)
+                        for a in range(21, 65)} for y in (2010, 2020)}
+            s = compare(data)[0]
+            self.assertEqual((s["diagnosis"], s["reason"]), ("ambiguous", "weak_first_wave_signal"))
+            self.assertEqual(s["signal_rms"]["first"], 0)
+            second = [s["signal_rms"]["second_at_same_age"], s["signal_rms"]["second_at_same_cohort"]]
+            self.assertEqual(min(second), 0)
+            self.assertGreater(max(second), 0.49)
+            self.assertEqual(s["edges"]["entering_population_second"], 1900 if spike_age == 23 else 1000)
+
     def test_short_support_and_missing_neighbors(self):
         sparse = {year: {a: 10 for a in AGES} for year in [2010, 2050]}
         s = compare(sparse)[0]

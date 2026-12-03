@@ -35,7 +35,11 @@ class Name:
             return self.family
         words = self.given.split()
         initials = " ".join("-".join(part[0] + "." for part in word.split("-")) for word in words)
-        return (initials if level == 1 else self.given) + " " + self.family
+        # Bare one-letter components and dotted initials print the same in
+        # this style, even when their source forms trigger expansion.
+        full = " ".join("-".join(part + "." if len(part) == 1 else part
+                                 for part in word.split("-")) for word in words)
+        return (initials if level == 1 else full) + " " + self.family
 
 
 def read_name(obj, where):
@@ -57,17 +61,13 @@ def read_name(obj, where):
     given = normalized(obj.get("given", ""), where + ".given")
     # Support Latin multiword and hyphenated names, canonicalizing single initials.
     # Reject other conventions instead of silently producing incorrect initials.
-    words = []
     for word in given.split():
-        parts = []
         for part in word.split("-"):
             if len(part) == 2 and part.endswith("."):
                 part = part[0]
             if not part or not part[0].isupper() or not all("LATIN" in unicodedata.name(c, "") and c.isalpha() for c in part):
                 raise ValueError(f"{where}: unsupported given-name component {part!r}")
-            parts.append(part + "." if len(part) == 1 else part)
-        words.append("-".join(parts))
-    return Name(family, " ".join(words))
+    return Name(family, given)
 
 
 @dataclass(frozen=True)
@@ -131,9 +131,11 @@ class Rendering:
         self.levels = [0] * len(item.names)
         self.suffix = ""
 
+    def author_vector(self):
+        return tuple(n.form(self.levels[i]) for i, n in enumerate(self.item.names[:self.count]))
+
     def label(self):
-        names = [n.form(self.levels[i]) for i, n in enumerate(self.item.names[:self.count])]
-        author = ", ".join(names)
+        author = ", ".join(self.author_vector())
         if self.count < len(self.item.names):
             author += (", " if self.count > 1 else " ") + "et al."
         return (author + " " if author else "") + str(self.item.year) + self.suffix
@@ -160,7 +162,13 @@ def analyze(library, selection, style):
         after = blocks(states, ids)
         trace.append(dict(round=len(trace) + 1, operation=operation, fields=fields,
                           before=before, after=after))
-        return [b["ids"] for b in after if len(b["ids"]) > 1]
+        # “et al.” is a formatting marker, not a distinguishing author.
+        # If one list terminates at a shared prefix, expose the first actual
+        # extra author in its peer even though the visible marker differs.
+        continuations = defaultdict(list)
+        for k in sorted(ids):
+            continuations[states[k].author_vector()].append(k)
+        return [group for group in continuations.values() if len(group) > 1]
 
     if style == "editor":
         # Work inside the surviving citation block. At each author position the
@@ -173,7 +181,7 @@ def analyze(library, selection, style):
                 # Citeproc advances the name-list depth for the unresolved
                 # siblings of this original collision together. If none can
                 # split even at full detail, keep the last useful depth.
-                if not any(len({tuple(n.form(2) for n in items[k].names) for k in ids}) > 1
+                if not any(len({tuple((n.family, n.given) for n in items[k].names) for k in ids}) > 1
                            for ids in pending):
                     break
                 for ids in pending:
@@ -186,8 +194,9 @@ def analyze(library, selection, style):
                         if any(pos >= len(items[k].names) for k in group):
                             next_blocks.append(group)
                             continue
-                        full = {items[k].names[pos].form(2) for k in group}
-                        if len(full) == 1:
+                        source_forms = {(items[k].names[pos].family, items[k].names[pos].given)
+                                        for k in group}
+                        if len(source_forms) == 1:
                             next_blocks.append(group)
                             continue
                         field = [f"author[{pos}].given", f"author[{pos}].family", f"author[{pos}].literal"]
@@ -258,7 +267,8 @@ def render_text(report):
         lines.append(f"{row['id']}  {row['initial']} → {row['final']}{warnings}")
     for step in report["rounds"]:
         groups = " | ".join(g["label"] + " (" + ", ".join(g["ids"]) + ")" for g in step["after"])
-        lines.append(f"#{step['round']} {step['operation']}  {step['before'][0]['label']} → {groups}  [{', '.join(step['fields'])}]")
+        prior = " | ".join(g["label"] for g in step["before"])
+        lines.append(f"#{step['round']} {step['operation']}  {prior} → {groups}  [{', '.join(step['fields'])}]")
     return "\n".join(lines)
 
 

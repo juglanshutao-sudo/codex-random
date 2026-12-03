@@ -88,6 +88,26 @@ class CalibrationTests(unittest.TestCase):
             for key in ("fine","coarse","cancelled"):
                 self.assertEqual(d[key],scores[key])
 
+    def test_plot_title_and_cancellation_counts(self):
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        cases = [("calibrated.csv", "0,1", 0, 1), ("cancellation.csv", "0,1", 1, 1),
+                 ("multiple-cancellations.csv", "0,1/2,1", 2, 2)]
+        with TemporaryDirectory() as temp:
+            for name, edges, affected, occupied in cases:
+                dest = Path(temp)/name
+                subprocess.run([sys.executable, "-B", str(ROOT/"run.py"), str(ROOT/"examples"/name),
+                                "--edges", edges, "--out", str(dest)], check=True, capture_output=True)
+                doc = ET.parse(dest/"reliability.svg")
+                labels = [element.text for element in doc.findall("svg:text", ns)]
+                with (dest/"bins.csv").open() as f:
+                    bins = list(csv.DictReader(f))
+                self.assertEqual(labels[0], "Reliability by forecast probability")
+                self.assertEqual(sum(F(b["cancelled"]) > 0 for b in bins), affected)
+                self.assertEqual(sum(int(b["n"]) > 0 for b in bins), occupied)
+                self.assertIn(f"Bins with cancellation   {affected} / {occupied} occupied", labels)
+                self.assertIn("Distinct probability", labels)
+                self.assertIn("Pooled bin", labels)
+
     def test_cli_export_and_failures(self):
         def cli(*args):
             return subprocess.run([sys.executable,"-B",str(ROOT/"run.py"),*map(str,args)],capture_output=True,text=True)

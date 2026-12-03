@@ -38,7 +38,7 @@ python -B lens.py show examples/report.json
 
 ## 输入边界与报告
 
-个人姓名支持 Unicode 姓氏，以及大写字母开头的拉丁给名、空格分词、连字符和单字母缩写。单字母统一加点。机构用 `{"literal":"Index Circle"}`。缺失作者列表时仅显示年，缺标题仍可用 ID 破同序。含粒子、代际后缀、混合姓名表示或其他给名体系会在选中时报告不支持。年份采用单个 `issued.date-parts` 的四位公历年；月份、日期不参与排序或标签。输入为纯文本元数据。本实验限定这两个配置，不处理其他 CSL 样式、引文位置、前后缀、作者替代、语言转写或多引文折叠。
+个人姓名支持 Unicode 姓氏，以及大写字母开头的拉丁给名、空格分词、连字符和单字母缩写。原始给名保留 J 与 J. 的区别。渲染长名时单字母统一加点。机构用 `{"literal":"Index Circle"}`。缺失作者列表时仅显示年，缺标题仍可用 ID 破同序。含粒子、代际后缀、混合姓名表示或其他给名体系会在选中时报告不支持。年份采用单个 `issued.date-parts` 的四位公历年；月份、日期不参与排序或标签。输入为纯文本元数据。本实验限定这两个配置，不处理其他 CSL 样式、引文位置、前后缀、作者替代、语言转写或多引文折叠。
 
 JSON 中 `rows` 保存每项的初始与最终标签、归一化来源字段和缺项；`collisions` 保存原始冲突组；`rounds` 按实际处理顺序给出动作、字段路径及动作前后的 ID 分组；年份后缀另列组内书目顺序。`compare` 导出两份完整报告及 `changes`。其中 `edited` 记录涉及的原始 author、issued、title 字段，空数组表示同组其他记录变更。无关的未选记录不参加分组或分配后缀。
 
@@ -49,10 +49,12 @@ python -B -m unittest discover -s tests -v
 python -B tests/oracle.py examples/library.json examples/cited.json
 python -B tests/oracle.py examples/series.json examples/series-cited.json
 (cd evidence/v0 && sha256sum -c SHA256SUMS)
-sha256sum -c evidence/v1/SHA256SUMS
+sha256sum -c evidence/v2/SHA256SUMS
 ```
 
-单测覆盖分裂次序、缺给名、机构同形、相同作者、28 作、输入置换、未选书目、异常输入以及 CLI 导出重开。独立对照需要带内置 citeproc 的 Pandoc；无 Pandoc 时两个测试会显示跳过。V1 实测使用 Pandoc 3.1.11.1，两种样式都在原书目、修订书目及 28 作序列逐项比对，另检验多位作者同首字母时的显示深度。原始结果见 `evidence/v1/`，阶段记录见 `STAGES.md`。
+单测覆盖分裂次序、缺给名、机构同形、相同作者、28 作、输入置换、未选书目、异常输入以及 CLI 导出重开。独立对照需要带内置 citeproc 的 Pandoc；无 Pandoc 时两个测试会显示跳过。V1 实测使用 Pandoc 3.1.11.1，两种样式都在原书目、修订书目及 28 作序列逐项比对，另检验多位作者同首字母时的显示深度。原始结果见 `evidence/v1/`，阶段记录见 `STAGES.md`。V1 清单只能在冻结提交 `3f215186` 的项目树上复核。
+
+V2 修正两种常见录入情形。相同作者前缀的长书目须显示首位真正多出的作者；`J` 和 `J.` 输出相同首字母，但原录入差异会触发展开。逐项修复前后与外部处理器的输出在 `evidence/v2/before.txt`、`after.txt`。
 
 ## 参照、需求与许可
 
