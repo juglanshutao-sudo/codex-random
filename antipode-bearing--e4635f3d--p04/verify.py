@@ -1,14 +1,50 @@
 #!/usr/bin/env python3
 """Run the offline reference table and distinct geometric/regression checks."""
 import csv
+import json
 import math
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 import bearing
-from geodesy import Geodesic, angle, SPHERE_R
+from geodesy import Geodesic, angle, SPHERE_R, WGS_A, WGS_F
 
 here = Path(__file__).resolve().parent
+
+
+def verify_cli_boundary(folder):
+    """Check the user-facing command as well as JSON/CSV missing-value semantics."""
+    trials = [
+        ("nanometre", ["45","0"], ["45",".00000000000005"], "1", 4, "unestimable", 0),
+        ("through-start", ["10","0"], ["10.00001","0"], "2", 32, "fail", 1),
+        ("coincident", ["10","0"], ["10","0"], "1", 32, "outside_selection", 0),
+        ("double", ["10","0"], ["-10","179.99"], "1", 32, "outside_selection", 0),
+    ]
+    for name, start, end, radius, n, status, failed in trials:
+        out=folder/name
+        proc=subprocess.run([sys.executable,str(here/"bearing.py"),"point","--start",*start,
+                             "--end",*end,"--radii",radius,"--directions",str(n),"--out",str(out)],
+                            check=True,capture_output=True,text=True)
+        result=json.loads((out/"result.json").read_text())
+        with (out/"summary.csv").open() as f:
+            cell=next(csv.DictReader(f))
+        with (out/"directions.csv").open() as f:
+            directions=list(csv.DictReader(f))
+        assert cell["h1_status"]==status and result["h1_fail"]==failed, (name,cell)
+        if status=="unestimable":
+            assert result["h1_unestimable"]==1 and result["h1_tested"]==0
+            assert result["h1_max_ratio"] is None and cell["h1_pass"]==""
+            assert all(r["change_deg"] and not r["linear_deg"] for r in directions)
+            assert "不可估 1" in proc.stdout and "低于报告精度" in proc.stdout
+        if name=="through-start":
+            passes=[r for r in directions if r["origin_transit"]=="True"]
+            assert len(passes)==1 and abs(float(passes[0]["change_deg"]))==180
+            assert passes[0]["relation"]=="same" and result["h2_witness"] is None
+        if status=="outside_selection":
+            assert all(not r["change_deg"] for r in directions)
+        print(name, "CLI exit 0", status, cell["linear_status"])
 
 
 def main():
@@ -30,6 +66,12 @@ def main():
                     if row["case"].startswith("table"):
                         maxima[field]=max(maxima[field],err)
             print(row["case"]," ".join(f"{k}={v:.4g}" for k,v in diffs.items()))
+    # Analytic equatorial Jacobi solution on the ellipsoid.
+    b=WGS_A*(1-WGS_F)
+    equator=earth.inverse((0,0),(0,60))
+    assert abs(equator.m-b*math.sin(WGS_A*math.pi/(3*b)))<5e-8
+    transverse=bearing.records(earth,"equator",(0,0),(0,60),10,4)
+    assert sorted(round(r["change_deg"],9) for r in transverse)==[-.000103867,0,0,.000103867]
     p,q=(10,0),(-10,179.99)
     path=earth.inverse(p,q)
     closure=[earth.inverse(earth.direct(p,az,path.s)[0],q).s for az in (path.a1,path.a2)]
@@ -53,7 +95,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         out=Path(folder)
         result=bearing.run(SimpleNamespace(command="study",out=out,radii=[.1,1,10],directions=32))
-        assert result["rows"]==960 and result["h1_eligible"]>=6
+        assert result["rows"]==960 and result["h1_eligible"]==7
         assert result["h1_pass"]==result["h1_eligible"] and result["h2_witness"]
         with (out/"directions.csv").open() as f:
             rows=list(csv.DictReader(f))
@@ -63,6 +105,7 @@ def main():
         assert len(ambiguous)==96 and all(not r["change_deg"] and r["alt_base_azi1_deg"] for r in ambiguous)
         errors=[float(r["sphere_error_deg"]) for r in rows if r["model"]=="sphere"]
         assert max(errors)<1e-11,errors
+        verify_cli_boundary(out)
     print("All reference, metric, ambiguity, branch, wrap and sphere checks passed.")
 
 

@@ -9,6 +9,8 @@ from geodesy import Geodesic, angle, cut_crossings, sphere_bearing
 
 WGS = None
 SPHERE = None
+MIN_REDUCED_LENGTH = 1e-8  # metres; conservative reporting floor for the linear prediction
+POSTHOC_MAX_SCALE = .05
 
 
 def records(earth, label, start, center, radius, number, phase=0):
@@ -25,11 +27,15 @@ def records(earth, label, start, center, radius, number, phase=0):
         cross = radius * math.sin(math.radians(heading - base.a2))
         unique = base_kind == end_kind == "unique"
         observed = angle(route.a1 - base.a1) if unique else None
-        predicted = math.degrees(cross / base.m) if unique and abs(base.m) > 1e-8 else None
+        predicted = math.degrees(cross / base.m) if unique and abs(base.m) > MIN_REDUCED_LENGTH else None
         sphere = angle(sphere1 - sphere0) if None not in (sphere0, sphere1) else None
         crossings = cut_crossings(earth, start, center, end, heading, arrival, radius) if unique else None
         relation = ("base_" + base_kind if base_kind != "unique" else "end_" + end_kind
                     if end_kind != "unique" else "flip" if crossings % 2 else "same")
+        # Center-to-start azimuth is the reverse of the incoming geodesic direction.
+        # Count transit through the interior, separately from an endpoint at the start.
+        origin_transit = (unique and 0 < base.s < radius
+                          and abs(angle(heading - base.a2 - 180)) <= 1e-9)
         out.append(dict(case=label, model="sphere" if earth.sphere else "WGS84",
                         start_lat=start[0], start_lon=start[1], center_lat=center[0], center_lon=center[1],
                         radius_m=radius, direction_deg=heading, east_m=radius*math.sin(math.radians(heading)),
@@ -42,7 +48,7 @@ def records(earth, label, start, center, radius, number, phase=0):
                         base_solutions=base_kind, end_solutions=end_kind,
                         alt_base_azi1_deg=base.a2 if base_kind == "double" else None,
                         alt_end_azi1_deg=route.a2 if end_kind == "double" else None,
-                        crossings=crossings, relation=relation))
+                        crossings=crossings, relation=relation, origin_transit=origin_transit))
     return out
 
 
@@ -68,6 +74,25 @@ def group(rows, side_m):
     # Geometrically selected cells, before examining the observed residuals.
     h1 = (first["model"] == "WGS84" and first["radius_m"] * 100 <= abs(side_m)+1e-8
           and len(same) == len(rows))
+    if not h1:
+        status = "outside_selection"
+    elif ratio is None:
+        status = "unestimable"
+    else:
+        status = "pass" if ratio < .05 else "fail"
+    scale = (first["radius_m"]/abs(first["m12_m"])
+             if first["base_solutions"] == "unique" and first["m12_m"] else None)
+    posthoc = h1 and scale is not None and scale <= POSTHOC_MAX_SCALE
+    if first["base_solutions"] != "unique":
+        linear_status = "ambiguous_base"
+    elif abs(first["m12_m"]) <= MIN_REDUCED_LENGTH:
+        linear_status = "below_reduced_length_floor"
+    elif not same:
+        linear_status = "no_same_branch_directions"
+    elif not amp:
+        linear_status = "no_resolvable_amplitude"
+    else:
+        linear_status = "available"
     def circular_center(items):
         if not items:
             return None
@@ -83,7 +108,11 @@ def group(rows, side_m):
                 max_abs_change_deg=max((abs(r["change_deg"]) for r in valid),default=None),
                 same_q90_change_deg=amp, same_q90_lin_error_deg=err, same_error_ratio=ratio,
                 all_q90_lin_error_deg=quant("lin_error_deg",valid),all_q90_sphere_error_deg=quant("sphere_error_deg",valid),
-                h1_eligible=h1,h1_pass=(ratio is not None and ratio<.05) if h1 else None)
+                base_s_m=first["base_s_m"], m12_m=first["m12_m"], radius_over_m12=scale,
+                origin_transits=sum(r["origin_transit"] for r in rows), linear_status=linear_status,
+                h1_eligible=h1,h1_status=status,h1_pass=ratio<.05 if h1 and ratio is not None else None,
+                posthoc_scale_eligible=posthoc,
+                posthoc_pass=ratio<.05 if posthoc and ratio is not None else None)
 
 
 def write_csv(path, rows):
@@ -139,19 +168,31 @@ def run(args):
                and abs(r["distance_change_m"])<20]
     witness=max(witnesses,key=lambda r:abs(r["change_deg"]),default=None)
     result=dict(backend=WGS.backend,rows=len(raw),cells=len(summary),h1_eligible=len(h1),
-                h1_pass=sum(r["h1_pass"] for r in h1),h1_max_ratio=max(
+                h1_tested=sum(r["h1_pass"] is not None for r in h1),
+                h1_unestimable=sum(r["h1_status"]=="unestimable" for r in h1),
+                h1_pass=sum(r["h1_status"]=="pass" for r in h1),
+                h1_fail=sum(r["h1_status"]=="fail" for r in h1),h1_max_ratio=max(
                     (r["same_error_ratio"] for r in h1 if r["same_error_ratio"] is not None),default=None),
                 h2_witness=witness)
     (args.out/"result.json").write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
     print(f"{len(raw)} 次逆解扰动 · {len(summary)} 个条件 · {WGS.backend}")
     if h1:
-        print(f"H1 通过 {result['h1_pass']}/{len(h1)}，最大分位数比 {result['h1_max_ratio']:.3g}")
+        print(f"H1 几何入选 {len(h1)}，可检验 {result['h1_tested']}，通过 {result['h1_pass']}，"
+              f"失败 {result['h1_fail']}，不可估 {result['h1_unestimable']}")
+        if result["h1_max_ratio"] is not None:
+            print(f"最大分位数比 {result['h1_max_ratio']:.3g}")
     if witness:
         print(f"H2 反例 {witness['case']}，方位差 {witness['change_deg']:+.7f}°，距离差 {witness['distance_change_m']:+.8f} m")
-    print("条件                 半径 m    另支/可比     最大方位差")
+    print("条件                 半径 m    另支/可比     最大方位差   经过起点   r/|m12|    H1 / 一阶指标")
+    status_names = {"available":"可估", "ambiguous_base":"基准多解",
+                    "no_same_branch_directions":"无同支方向", "no_resolvable_amplitude":"零可辨幅度",
+                    "below_reduced_length_floor":"约化长度低于报告精度"}
+    decisions = {"outside_selection":"未入选", "unestimable":"不可估", "pass":"通过", "fail":"失败"}
     for r in summary:
         most = "多解" if r["max_abs_change_deg"] is None else f"{r['max_abs_change_deg']:.7g}°"
-        print(f"{r['case']:19} {r['radius_m']:6g}    {r['flips']:3}/{r['comparable']:<3}      {most}")
+        scale = "—" if r["radius_over_m12"] is None else f"{r['radius_over_m12']:.3g}"
+        print(f"{r['case']:19} {r['radius_m']:6g}    {r['flips']:3}/{r['comparable']:<3}      "
+              f"{most:>10}   {r['origin_transits']:3}   {scale:>9}    {decisions[r['h1_status']]} / {status_names[r['linear_status']]}")
     return result
 
 
