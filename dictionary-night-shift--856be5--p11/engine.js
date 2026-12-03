@@ -42,7 +42,7 @@ const Night = (() => {
   function bounded(x,lo,hi){return Number.isInteger(x)&&x>=lo&&x<=hi;}
   function apply(s,e){
     if(!Array.isArray(e)) throw Error("操作格式有误");
-    const [op,a,b]=e, p=s.pages[s.station], lines=poems[s.station].lines;
+    const [op,a,b,chosenBook,step]=e, p=s.pages[s.station], lines=poems[s.station].lines;
     if(op==="station"&&e.length===2&&bounded(a,0,2)) s.station=a;
     else if(op==="book"&&e.length===2&&bounded(a,0,2)) p.book=a;
     else if(op==="whole"&&e.length===2&&bounded(a,-99,99)) p.shift=a;
@@ -51,14 +51,18 @@ const Night = (() => {
       const id=key(a,b);
       if(p.pins[id]) delete p.pins[id];
       else {const {book,step}=trace(s,a,b); p.pins[id]={book,step};}
+    } else if(op==="take"&&e.length===5&&bounded(a,0,lines.length-1)&&bounded(b,0,lines[a].length-1)&&
+      Number.isInteger(lines[a][b])&&bounded(chosenBook,0,books.length-1)&&bounded(step,-198,198)){
+      p.pins[key(a,b)]={book:chosenBook,step};
     } else throw Error("不支持的操作或词位");
     return s;
   }
   function read(score){
-    if(!score||score.format!=="night-dictionary/1"||!Array.isArray(score.events)||score.events.length>limit) throw Error("谱件格式、版本或长度有误");
+    if(!score||!["night-dictionary/1","night-dictionary/2"].includes(score.format)||!Array.isArray(score.events)||score.events.length>limit) throw Error("谱件格式、版本或长度有误");
+    if(score.format==="night-dictionary/1" && score.events.some(e=>Array.isArray(e)&&e[0]==="take")) throw Error("取词需要第二版诗谱");
     return score.events.reduce(apply,fresh());
   }
-  const make=(events=[])=>({format:"night-dictionary/1",events});
+  const make=(events=[])=>({format:events.some(e=>Array.isArray(e)&&e[0]==="take")?"night-dictionary/2":"night-dictionary/1",events});
   const presets=[
     {name:"雨停在掌心",events:[["pin",3,1],["book",1],["whole",2]]},
     {name:"江声倒着走",events:[["station",1],["book",2],["whole",-2],["line",2,1]]},

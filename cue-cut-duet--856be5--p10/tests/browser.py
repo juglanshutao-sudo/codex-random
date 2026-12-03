@@ -40,6 +40,26 @@ with sync_playwright() as playwright:
     p.on('pageerror',lambda err:errors.append(str(err)))
     p.goto(url); p.locator('#beats button').first.wait_for(); p.evaluate('document.fonts.ready')
     p.screenshot(path=str(OUT/'desktop.png'),full_page=True)
+    p.locator('#disc').focus()
+    p.keyboard.down('ArrowRight')
+    levels.append(['free-default-closed', level(p, 270)])
+    p.keyboard.down('g')
+    levels.append(['free-held-open', level(p, 285)])
+    p.keyboard.up('g')
+    p.wait_for_timeout(170)
+    levels.append(['free-released-closed', level(p, 200)])
+    p.keyboard.up('ArrowRight')
+    p.keyboard.down('ArrowLeft'); p.keyboard.down('g')
+    assert level(p, 200) > .01
+    p.evaluate("window.dispatchEvent(new Event('blur'))")
+    p.wait_for_timeout(190)
+    stopped = p.locator('#readout').inner_text()
+    levels.append(['free-window-blur', level(p, 220)])
+    assert stopped == p.locator('#readout').inner_text()
+    assert p.locator('#gate').get_attribute('aria-pressed') == 'false'
+    p.keyboard.up('g'); p.keyboard.up('ArrowLeft')
+    assert all(dict(levels)[k] == 0 for k in ['free-default-closed','free-released-closed','free-window-blur']), levels
+    assert dict(levels)['free-held-open'] > .02, levels
     p.locator('#play').click(); p.wait_for_function("document.querySelector('#play').textContent.includes('停止')")
     levels.append(['phrase',level(p)]); assert levels[-1][1]>.02,levels
     p.locator('#loop').click(); p.wait_for_timeout(5300)
@@ -81,6 +101,27 @@ with sync_playwright() as playwright:
     p.locator('#file').set_input_files(str(ROOT/'demo/tide-dialogue.json')); p.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
     p.locator('#beats button').nth(3).click(); p.locator('#editGate').click()
     p.screenshot(path=str(OUT/'edited.png'),full_page=True)
+    p.locator('#file').set_input_files(str(ROOT/'demo/tide-dialogue.json'))
+    p.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
+    p.locator('#beats button').nth(7).click(); p.locator('#editGate').click()
+    p.locator('#compare').click()
+    assert p.locator('#versionDiff').get_attribute('open') is not None
+    assert p.locator('#diffTitle').inner_text().endswith('8')
+    assert '73%–100% 关→开' in p.locator('#diffTimes').inner_text()
+    p.locator('#play').click(); p.locator('#undo').click()
+    original = saved(p)
+    p.locator('#beats button').nth(3).click()
+    p.locator('#cutLength').select_option('2'); p.locator('#cutTrack').select_option('disc')
+    p.locator('#cutListen').click()
+    p.wait_for_function("document.querySelector('#status').textContent.includes('正在预听剪辑')")
+    assert saved(p) == original
+    assert level(p,220) > .02
+    p.locator('#cutApply').click()
+    assert saved(p)['disc'] != original['disc'] and saved(p)['gate'] == original['gate']
+    p.locator('#undo').click(); assert saved(p) == original
+    p.locator('#cutTrack').select_option('both'); p.locator('#cutApply').click()
+    download(p,'json',OUT/'reverse-duet.json'); download(p,'wav',OUT/'reverse-duet.wav')
+    p.screenshot(path=str(OUT/'cut-desktop.png'),full_page=True)
     mobile=browser.new_context(viewport={'width':390,'height':844},locale='zh-CN',has_touch=True,is_mobile=True,device_scale_factor=1,reduced_motion='reduce')
     m=mobile.new_page(); m.on('pageerror',lambda err:errors.append(str(err))); m.goto(url); m.locator('#beats button').first.wait_for(); m.evaluate('document.fonts.ready')
     m.locator('#recDisc').tap(); m.wait_for_function("document.querySelector('#recDisc').textContent.includes('完成')")
@@ -100,12 +141,19 @@ with sync_playwright() as playwright:
     m.locator('#file').set_input_files(str(ROOT/'demo/tide-dialogue.json')); m.wait_for_function("document.querySelector('#status').textContent.includes('已打开')")
     m.evaluate('window.scrollTo(0,0)');m.wait_for_timeout(500);m.screenshot(path=str(OUT/'mobile.png'),full_page=True)
     assert m.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    m.locator('#beats button').nth(4).tap(); m.locator('#cutLength').select_option('2')
+    m.locator('#cutTrack').select_option('gate'); m.locator('#cutMode').select_option('copy')
+    m.locator('#cutSource').select_option('1'); m.locator('#cutApply').tap()
+    assert saved(m)['disc']==original['disc'] and saved(m)['gate']!=original['gate']
+    m.locator('#versionDiff summary').tap()
+    m.screenshot(path=str(OUT/'cut-mobile.png'),full_page=True)
+    m.locator('#undo').tap(); assert saved(m)==original
     for w in (320,650,700,900):
         p.set_viewport_size({'width':w,'height':850})
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
     browser_version=browser.version; browser.close()
 assert not errors,errors
 server.shutdown()
-metrics={'browser':browser_version,'desktop':[1280,900],'touch':[390,844],'monitorPeak':dict(levels),'discPoints':len(recorded['disc']),'gatePoints':gated['gate'],'desktopKeyboard':True,'touchDiscAndGate':True,'loopPastFiveSeconds':True,'invalidImportKeepsScore':True,'reloadRestoresScore':True,'cancelRestoresTake':True,'reducedMotionTested':True,'pageErrors':errors}
+metrics={'browser':browser_version,'desktop':[1280,900],'touch':[390,844],'monitorPeak':dict(levels),'discPoints':len(recorded['disc']),'gatePoints':gated['gate'],'desktopKeyboard':True,'touchDiscAndGate':True,'loopPastFiveSeconds':True,'invalidImportKeepsScore':True,'reloadRestoresScore':True,'cancelRestoresTake':True,'reducedMotionTested':True,'cutPreviewNonDestructive':True,'reverseThenUndo':True,'touchGateCopy':True,'eighthBeatDiffIntervals':True,'pageErrors':errors}
 (OUT/'browser.json').write_text(json.dumps(metrics,indent=2,ensure_ascii=False)+'\n')
 print(json.dumps(metrics,ensure_ascii=False))

@@ -9,11 +9,15 @@
     844
   ],
   "monitorPeak": {
+    "free-default-closed": 0,
+    "free-held-open": 0.8298577666282654,
+    "free-released-closed": 0,
+    "free-window-blur": 0,
     "phrase": 0.8273453712463379,
-    "record-disc": 0.8297263979911804,
-    "record-gate": 0.644687294960022
+    "record-disc": 0.8242878913879395,
+    "record-gate": 0.5388855338096619
   },
-  "discPoints": 59,
+  "discPoints": 56,
   "gatePoints": [
     [
       0,
@@ -24,15 +28,15 @@
       1
     ],
     [
-      0.4318911564625864,
+      0.4458231292517013,
       0
     ],
     [
-      0.7198185941043107,
+      0.7337505668934255,
       1
     ],
     [
-      1.0727619047619072,
+      1.1192018140589568,
       0
     ]
   ],
@@ -43,5 +47,9 @@
   "reloadRestoresScore": true,
   "cancelRestoresTake": true,
   "reducedMotionTested": true,
+  "cutPreviewNonDestructive": true,
+  "reverseThenUndo": true,
+  "touchGateCopy": true,
+  "eighthBeatDiffIntervals": true,
   "pageErrors": []
 }

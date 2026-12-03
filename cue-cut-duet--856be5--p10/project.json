@@ -3,10 +3,17 @@
   "project_id": "20261202-856be5fa6d-P10",
   "title": "倒针二重奏 · Cue Cut Duet",
   "category": "A",
-  "core_mechanism": "用一条带时间戳的盘位曲线寻址原创干音，独立的音门时序决定笔触；分轨录下的八拍手势可逐拍改写、试听和导出。",
-  "keywords": ["搓碟", "读头轨迹", "音门", "手势录制", "原创声音", "Web Audio"],
-  "version": "V1",
-  "status": "待独立评审",
+  "core_mechanism": "盘位和音门双轨决定八拍干音的读头与切音。分轨录制后可选区倒转、从另一拍复制、预听再写入，按拍追查开闭差异，导出可重演的动作谱与 WAV。",
+  "keywords": [
+    "搓碟",
+    "读头轨迹",
+    "音门",
+    "手势录制",
+    "原创声音",
+    "Web Audio"
+  ],
+  "version": "V3",
+  "status": "V3-awaiting-independent-review",
   "run": "python3 -m http.server 16510 --bind 127.0.0.1",
   "demo": "index.html",
   "review": null

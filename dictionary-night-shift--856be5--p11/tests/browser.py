@@ -88,6 +88,16 @@ def main():
             page.locator("#file").set_input_files(str(file))
             page.wait_for_selector("#loader", state="hidden")
             assert page.locator(".word").all_text_contents() == expected
+        page.get_by_role("button", name="载入作者谱「捎给旧地址」").click()
+        page.get_by_role("button", name="载入作者谱「江声倒着走」").click()
+        page.reload()
+        page.locator("#returnscore").click()
+        assert page.locator("#title").inner_text() == "末站没有雨"
+        page.reload()
+        page.locator("#returnscore").click()
+        assert page.locator(".word").all_text_contents() == expected
+        assert page.locator("#paper code").inner_text() == "NS1.W-1.P4,2.B2.L2,1.S2.W1.S1"
+        print("Saved reader score → two author scores → reload → return twice across reloads; full history restored")
         print("Desktop 1280×900 keyboard, focus, per-line change, pin, comparison, station navigation, JSON download/reopen and bad input retention passed")
         paper_code = page.locator("#paper code").text_content()
         assert paper_code == "NS1.W-1.P4,2.B2.L2,1.S2.W1.S1"
@@ -111,6 +121,43 @@ def main():
         page.locator("#undo").click()
         assert page.locator("#shift").inner_text() == "0"
         print("A5 single page: DOM→PDF→extracted paper score→reader; all 7 events retained, final station and last shift individually reversible")
+        page.get_by_role("button", name="逐步展读《江声倒着走》").click()
+        assert page.locator("#walkCount").inner_text() == "0 / 4 步"
+        assert page.locator("#stepText p").first.inner_text() == "雨跟着最后一个人上车。"
+        for _ in range(4): page.locator("#stepNext").click()
+        assert "邮戳" in page.locator("#stepText").inner_text() and page.locator("#stepNext").is_disabled()
+        assert page.locator("#title").inner_text() == "江心换座"
+        page.locator("#clip").click()
+        frozen = page.locator("#pairCodes code").first.text_content()
+        page.locator("#pairChoice").select_option("author-1")
+        page.get_by_role("button", name="取第2行的「口信」入本稿").click()
+        assert page.locator(".word").first.inner_text() == "口信" and page.locator(".word").first.get_attribute("aria-pressed")=="true"
+        assert "NS2." in page.locator("#paper code").text_content()
+        assert page.locator("#pairLines").locator("p").count()==10
+        page.locator("#steps summary").click()
+        page.screenshot(path=str(OUTPUT/"pair-desktop.png"), full_page=True, animations="disabled")
+        page.locator("#printPair").click()
+        double_pdf = OUTPUT / "parallel-poem.pdf"
+        page.pdf(path=str(double_pdf), prefer_css_page_size=True, print_background=True, display_header_footer=False)
+        parallel = subprocess.check_output(["pdftotext","-layout",str(double_pdf),"-"], text=True)
+        assert parallel.count("\f")==1 and parallel.count("江走它的，车走它的。")==2, parallel
+        for word in ["口信","邮戳","旧址","桥墩","栏杆"]: assert word in parallel, parallel
+        printed = re.findall(r"NS[12][.A-Z0-9,-]*", parallel)
+        assert printed == page.locator("#pairCodes code").all_text_contents(), (printed,parallel)
+        subprocess.run(["pdftoppm","-f","1","-l","1","-r","110","-png","-singlefile",str(double_pdf),str(OUTPUT/"parallel-print")],check=True)
+        with page.expect_download() as saved_pair:
+            page.locator("#save").click()
+        saved_pair.value.save_as(str(OUTPUT/"adopted-reading.json"))
+        page.reload(); page.locator("#spreadToggle").click()
+        assert page.locator("#pairChoice").input_value()=="author-1"
+        page.locator("#pairChoice").select_option("clip")
+        assert page.locator("#pairCodes code").first.text_content()==frozen
+        page.locator("#undo").click()
+        assert page.locator(".word").first.inner_text()=="铆钉"
+        for code, first in zip(printed, ["口信", "口信"]):
+            page.locator("#open").click(); page.locator("#code").fill(code); page.locator("#restore").click()
+            assert page.locator(".word").first.inner_text()==first
+        print("Read-only four-step author replay; occurrence-level adoption, independent return codes, frozen draft after reload, undo and A5 landscape parallel PDF roundtrip passed.")
         touch = browser.new_context(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True, device_scale_factor=1, reduced_motion="reduce")
         mobile = touch.new_page()
         mobile.on("pageerror", lambda e: errors.append(str(e)))
@@ -128,6 +175,14 @@ def main():
         mobile.locator("#detail summary").tap()
         mobile.get_by_role("button", name="第3行减一格").tap()
         assert "行距 0" in mobile.locator(".insrow").nth(1).inner_text()
+        mobile.get_by_role("button",name="逐步展读《江声倒着走》").tap()
+        mobile.locator("#stepNext").tap()
+        mobile.locator("#pairChoice").select_option("original")
+        mobile.get_by_role("button",name="取第2行的「铆钉」入本稿").tap()
+        assert mobile.locator(".word").first.inner_text()=="铆钉"
+        mobile.locator("#steps summary").tap()
+        assert mobile.evaluate("document.documentElement.scrollWidth===innerWidth")
+        mobile.locator("#pair").screenshot(path=str(OUTPUT/"pair-mobile.png"))
         print("Touch 390×844 / 320×700 width, reduced motion, pinned cross-bank word and line step passed")
         assert not errors and not remote, (errors, remote)
         print("Page errors: 0; external requests: 0")

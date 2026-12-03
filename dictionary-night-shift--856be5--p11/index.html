@@ -8,8 +8,13 @@
 <aside><div class="sectionhead"><h2>词典拨盘</h2><span class="small">全篇位移</span></div><div id="books" role="group" aria-label="选择词册"></div><div class="dial"><button id="back" aria-label="整篇后退一格">−</button><output id="shift"></output><button id="next" aria-label="整篇前进一格">＋</button></div>
 <p id="bookdesc"></p><div id="chain"></div><details id="detail"><summary>逐行调谱与词源</summary><div id="inspector"></div></details>
 </aside></div>
-<section class="scores"><h2>作者留谱</h2><div id="presets"></div></section>
+<section id="pair" aria-labelledby="pairTitle"><div class="sectionhead"><h2 id="pairTitle">对页校诗</h2><button id="spreadToggle" aria-controls="folio" aria-expanded="false">展开双稿</button></div>
+<p class="hint">把两份谱翻到同一站。点对页中带线的异词，即可将它取入本稿并钉住。</p>
+<div id="folio" hidden><div class="pairtools"><label for="pairChoice">对页读法</label><select id="pairChoice"></select><button id="clip">夹存本稿作对页</button><button id="printPair">打印双稿诗笺</button></div>
+<div class="pairleaf"><p class="pairmeta" id="pairMeta"></p><h3 id="pairPoem"></h3><div class="pairheads"><strong id="leftTitle"></strong><strong>本稿</strong></div><div id="pairLines"></div>
+<p class="pairnote" id="pairNote"></p><div class="paircodes" id="pairCodes"></div></div><p id="pairStatus" role="status"></p><details id="steps"><summary>逐步展读对页的演奏顺序</summary><div class="walknav"><button id="stepPrev">上一步</button><output id="walkCount"></output><button id="stepNext">下一步</button></div><p id="stepAction" aria-live="polite"></p><div id="stepText"></div></details></div></section>
+<section class="scores"><h2>作者留谱</h2><div id="presets"></div><div class="returntrip" id="returntrip" hidden><p id="returninfo"></p><button id="returnscore">撤回换谱</button></div></section>
 <footer>夜班词典　/　武汉过江三章 <span>原创诗与词序 · 虚构班次</span></footer></main>
 <dialog id="loader" aria-labelledby="loadtitle"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><h2 id="loadtitle">打开一份诗谱</h2><p>选取保存的 JSON 谱件，或抄入纸诗底部的还原码。打开后将载入其中的三站读法。</p><button id="choose">选择 JSON 文件…</button><label for="code">纸面还原码</label><textarea id="code" rows="3" spellcheck="false" placeholder="NS1.…"></textarea><button id="restore">按码还原</button><p id="loaderror" role="alert"></p></dialog>
 <section id="paper" aria-label="可打印诗笺"></section>
-<script src="engine.js"></script><script src="score-code.js"></script><script src="scene.js"></script><script src="app.js"></script></body></html>
+<script src="engine.js"></script><script src="score-code.js"></script><script src="scene.js"></script><script src="pair.js"></script><script src="app.js"></script></body></html>

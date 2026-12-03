@@ -62,4 +62,28 @@ ok("4096 steps fit file and paper limits, preserving operation order", () => {
   assert.deepEqual(code.decode(code.encode(events)), score);
   assert.equal(e.read(score).pages[0].lines[2], 99);
 });
+ok("occurrence adoption preserves source and independently replays both score generations", () => {
+  const base = [["station",1],["book",0],["whole",1]];
+  const events = [...base, ["take",1,1,2,-2],["book",1],["line",1,-99]];
+  assert.equal(e.make(base).format,"night-dictionary/1");
+  const adopted = e.make(events), trace = e.trace(e.read(adopted),1,1);
+  assert.equal(adopted.format,"night-dictionary/2");
+  assert.equal(trace.word,"口信"); assert.equal(trace.book,2); assert.equal(trace.step,-2);
+  assert.equal(trace.pinned,true);
+  assert.deepEqual(code.decode(code.encode(events)),adopted);
+  const old = {format:"night-dictionary/1",events}; assert.throws(()=>e.read(old));
+  for (const step of [-198,198]) {
+    const long = Array.from({length:4096},()=>["take",1,1,2,step]);
+    const score=e.make(long);
+    assert.equal(e.trace(e.read(score),1,1).step,step);
+    assert.ok(Buffer.byteLength(JSON.stringify(score,null,2))<350000);
+    assert.deepEqual(code.decode(code.encode(long)),score);
+  }
+  for (const event of [["take",0,0,1,2],["take",1,1,3,-19],["take",1,1,2,-199],["take",1,1,1,0,true]]) {
+    assert.throws(()=>e.read(e.make([event])));
+  }
+  for (const text of ["NS1.T2,2,3,-2","NS2.T1,1,4,0","NS2.T2,2,3,199"]) {
+    assert.throws(()=>code.decode(text));
+  }
+});
 console.log(count, "test groups passed");

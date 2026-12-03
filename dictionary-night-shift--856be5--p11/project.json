@@ -3,10 +3,17 @@
   "project_id": "20261202-856be5fa6d-P11",
   "title": "夜班词典",
   "category": "A",
-  "core_mechanism": "以三册不同长度的原创中文名词序列替换固定词位，可跨册钉词、逐行加减、沿三站末班车保存与重演完整操作谱。",
-  "keywords": ["组合文学", "S+7", "中文诗", "武汉", "循环词典", "可还原纸谱"],
-  "version": "V1",
-  "status": "awaiting-independent-review",
+  "core_mechanism": "用三册词序改写末班车三首诗。跨册钉词、逐行调距，可只读重演作者每步决定；同站双稿逐词取舍、撤回换谱、凭两枚纸码分别重建。",
+  "keywords": [
+    "组合文学",
+    "S+7",
+    "中文诗",
+    "武汉",
+    "循环词典",
+    "可还原纸谱"
+  ],
+  "version": "V3",
+  "status": "V3-awaiting-independent-review",
   "run": "python3 -m http.server 8011 --bind 127.0.0.1",
   "demo": "index.html",
   "review": null

@@ -6,3 +6,8 @@
 .arm{right:10%;top:2%}.label small,.label strong,.label em{position:absolute}.label small{top:8%;font-size:8px}.label strong{top:20%;line-height:1.05;padding:0;transform:none;font-size:clamp(16px,1.6vw,22px)}.label em{bottom:17%;font-size:8px}
 @media(max-width:650px){.arm{right:8%;top:2%}.label strong{font-size:17px}}
 .liveTake:not([hidden]){display:flex;align-items:center;gap:10px;padding-top:9px;font-size:13px}.liveTake strong{color:#a73325}.liveTake span{font-family:monospace}.liveTake button{margin-left:auto;min-height:36px}
+
+.cutroom{padding:15px 0 18px;border-bottom:1px solid #93988b}.cuthead,.cuttools,.cutactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cuthead h2{font-size:20px;margin:0}.cuthead output{font-size:13px;color:#2946ad}.cuttools{margin-top:12px;align-items:flex-end}.cuttools label:not([hidden]){display:grid;gap:4px;font-size:12px}.cutactions{margin-left:auto}#cutApply{background:#294294;color:white;border-color:#294294}
+@media(max-width:650px){.cuttools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cutactions{grid-column:1/-1;margin:0}.cuttools select{width:100%}.cutactions button{flex:1}}
+
+#versionDiff{margin-top:8px;font-size:13px;color:#3b4b72}#versionDiff summary{cursor:pointer;padding:5px 0}#diffTimes{margin:2px 0;line-height:1.6}
