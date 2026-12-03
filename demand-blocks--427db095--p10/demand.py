@@ -1,6 +1,7 @@
 """Audit fixed UTC demand blocks in a local Green Button XML export."""
 import argparse
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -30,9 +31,12 @@ def instant(text):
 
 def number(element, key):
     nodes = element.findall(E + key)
-    if len(nodes) != 1 or nodes[0].text is None:
+    if len(nodes) != 1:
         raise ValueError(f'缺少或重复字段 {key}')
-    return int(nodes[0].text)
+    raw = (nodes[0].text or '').strip(' \r\n\t')
+    if len(nodes[0]) or not re.fullmatch(r'[+-]?[0-9]+', raw):
+        raise ValueError(f'{key} 必须是 XML 十进制整数')
+    return int(raw)
 
 
 @dataclass
@@ -72,9 +76,10 @@ def resources(filename):
 
 
 def period(el, name):
-    node = el.find(E + name)
-    if node is None:
-        raise ValueError(f'缺少 {name}')
+    nodes = el.findall(E + name)
+    if len(nodes) != 1:
+        raise ValueError(f'缺少或重复字段 {name}')
+    node = nodes[0]
     start = number(node, 'start')
     end = start + number(node, 'duration')
     if end <= start:
@@ -140,7 +145,7 @@ def decimal_string(value):
     return format(Decimal(value.numerator) / Decimal(value.denominator), 'f')
 
 
-def audit(db, meter, minutes, origin):
+def audit(db, meter, minutes, origin, window=None):
     width = minutes * 60
     if width <= 0:
         raise ValueError('块长须为正整分钟')
@@ -149,21 +154,29 @@ def audit(db, meter, minutes, origin):
     report = dict(meter=meter.href, reading_type=typ, multiplier=exponent,
                   minutes=minutes, origin=utc(origin), source_blocks=sources,
                   reading_count=len(reads), ranking=[], excluded=[], peak_starts=[])
-    if not extents:
+    if window is None and not extents:
         report['diagnostic'] = '无已关联且可定位的源区间'
         return report
 
     def index(t):
         return (t - origin) // width
 
-    first = index(min(a for a, b in extents))
-    last = index(max(b for a, b in extents) - 1)
+    if window is None:
+        begin, end = min(a for a, b in extents), max(b for a, b in extents)
+    else:
+        begin, end = window
+        if begin >= end or (begin - origin) % width or (end - origin) % width:
+            raise ValueError('账期两端须递增且与固定块界对齐')
+    first, last = index(begin), index(end - 1)
     if last - first + 1 > MAX_BLOCKS:
         raise ValueError(f'需输出区块超过 {MAX_BLOCKS}')
     groups = defaultdict(list)
     touches = 0
+    if window is not None:
+        reads = [r for r in reads if r.start < end and r.end > begin]
+        report['reading_count'] = len(reads)
     for r in sorted(reads, key=lambda x: (x.start, x.end, x.source)):
-        left, right = index(r.start), index(r.end - 1)
+        left, right = max(first, index(r.start)), min(last, index(r.end - 1))
         touches += right - left + 1
         if touches > 2000000:
             raise ValueError('读数与窗口交集超过 2000000')
@@ -206,15 +219,58 @@ def audit(db, meter, minutes, origin):
     return report
 
 
+def statement(report, begin, end, billed_kw):
+    """Compare a reported line item with peak evidence in the same billing span."""
+    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', billed_kw):
+        raise ValueError('--billed-kw 须为非负十进制 kW')
+    claimed = Fraction(billed_kw)
+    peaks = []
+    peak_starts = set(report['peak_starts'])
+    for block in report['ranking']:
+        if block['start'] not in peak_starts:
+            break
+        records = [dict(id=row, **report['readings'][row]) for row in block['records']]
+        peaks.append(dict(**block, contributors=records))
+    observed = None
+    delta = None
+    if peaks:
+        raw = sum(row['raw'] for row in peaks[0]['contributors'])
+        observed = raw * Fraction(10) ** report['multiplier'] * Fraction(60, report['minutes'] * 1000)
+        delta = observed - claimed
+    if delta is None:
+        verdict = 'no_complete_blocks'
+    elif delta > 0:
+        verdict = 'observed_above_statement'
+    elif report['excluded']:
+        verdict = 'insufficient_coverage'
+    elif delta == 0:
+        verdict = 'exact_match'
+    else:
+        verdict = 'observed_below_statement'
+    return dict(meter=report['meter'], reading_type=report['reading_type'],
+                multiplier=report['multiplier'], origin=report['origin'], minutes=report['minutes'],
+                period_start=utc(begin), period_end=utc(end), stated_kw=billed_kw,
+                verdict=verdict, expected_blocks=(end - begin) // (60 * report['minutes']),
+                complete_blocks=len(report['ranking']), excluded=report['excluded'],
+                observed_max_kw=None if observed is None else decimal_string(observed),
+                observed_minus_stated_kw=None if delta is None else decimal_string(delta),
+                peaks=peaks, source_blocks=report['source_blocks'])
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('xml', type=Path)
     commands = p.add_subparsers(dest='command', required=True)
     commands.add_parser('meters', help='列出 MeterReading 资源地址')
     run = commands.add_parser('audit', help='固定块复算，JSON 输出到 stdout')
-    run.add_argument('--meter', help='完整 self 链接；只有一表时可省略')
-    run.add_argument('--minutes', required=True, type=int)
-    run.add_argument('--origin', required=True, help='一个固定块边界，例如 2024-01-01T00:00:00Z')
+    claim = commands.add_parser('statement', help='按完整账期核对一项已列明的固定块峰值 kW')
+    for command in (run, claim):
+        command.add_argument('--meter', help='完整 self 链接；只有一表时可省略')
+        command.add_argument('--minutes', required=True, type=int)
+        command.add_argument('--origin', required=True, help='一个固定块边界，例如 2024-01-01T00:00:00Z')
+    claim.add_argument('--from', dest='begin', required=True, help='账期起点（含，显式时区）')
+    claim.add_argument('--until', required=True, help='账期终点（不含，显式时区）')
+    claim.add_argument('--billed-kw', required=True, help='账单上的本期实测需量 kW')
     args = p.parse_args(argv)
     try:
         db = resources(args.xml)
@@ -225,9 +281,15 @@ def main(argv=None):
         meter = args.meter if args.meter is not None else next(iter(meters)) if len(meters) == 1 else None
         if meter not in meters:
             raise ValueError('先用 meters 查询，指定唯一电表 self 链接')
-        result = audit(db, meters[meter], args.minutes, instant(args.origin))
+        period_bounds = None
+        if args.command == 'statement':
+            period_bounds = (instant(args.begin), instant(args.until))
+        result = audit(db, meters[meter], args.minutes, instant(args.origin), period_bounds)
+        code = 0 if result['ranking'] else 3
+        if period_bounds is not None:
+            result = statement(result, *period_bounds, args.billed_kw)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0 if result['ranking'] else 3
+        return code
     except (ValueError, ET.ParseError, OSError, OverflowError) as err:
         print(f'输入错误：{err}', file=sys.stderr)
         return 2

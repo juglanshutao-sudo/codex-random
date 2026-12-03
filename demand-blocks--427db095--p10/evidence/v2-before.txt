@@ -1,0 +1,27 @@
+FF
+======================================================================
+FAIL: test_review_ambiguous_period_and_malformed_integer (test_demand.Workflow.test_review_ambiguous_period_and_malformed_integer) (change='period')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_demand.py", line 110, in test_review_ambiguous_period_and_malformed_integer
+    error = cli(self.path, *args, status=2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_demand.py", line 48, in cli
+    raise AssertionError((p.returncode, p.stderr))
+AssertionError: (0, '')
+
+======================================================================
+FAIL: test_review_ambiguous_period_and_malformed_integer (test_demand.Workflow.test_review_ambiguous_period_and_malformed_integer) (change='underscore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_demand.py", line 110, in test_review_ambiguous_period_and_malformed_integer
+    error = cli(self.path, *args, status=2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "test_demand.py", line 48, in cli
+    raise AssertionError((p.returncode, p.stderr))
+AssertionError: (0, '')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.156s
+
+FAILED (failures=2)

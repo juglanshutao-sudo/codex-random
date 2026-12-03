@@ -4,9 +4,9 @@
   "title": "需量时段复算",
   "category": "C",
   "core_mechanism": "跟随 Atom 资源关联复核增量 Wh，经倍率换算后严格检验固定 UTC 需量块的完整覆盖并追溯峰值来源",
-  "status": "V1待独立评审",
-  "version": "V1",
-  "run": "python3 -B demand.py examples/green-button-nine-days.xml audit --minutes 120 --origin 2014-01-01T05:00:00Z",
-  "demo": "evidence/commercial-year.json",
-  "review": "review.md"
+  "status": "V3待独立终审",
+  "version": "V3",
+  "run": "python3 -B demand.py examples/green-button-nine-days.xml statement --origin 2014-01-01T05:00:00Z --minutes 120 --from 2014-01-01T09:00:00Z --until 2014-01-01T13:00:00Z --billed-kw 1.37",
+  "demo": "evidence/v3-offline.json",
+  "review": "reviews/"
 }

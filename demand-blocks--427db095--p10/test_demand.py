@@ -1,3 +1,4 @@
+from copy import deepcopy
 import json
 import subprocess
 import sys
@@ -43,6 +44,8 @@ def fixture(path, rows, *, exp=0, unit=72, direction=1, accumulation=4, duration
 def cli(path, *args, status):
     p = subprocess.run([sys.executable, '-B', str(PUBLIC.parents[1] / 'demand.py'), str(path), *args],
                        capture_output=True, text=True)
+    if status == 2 and p.returncode == 2 and p.stdout:
+        raise AssertionError('输入无效时不得产生排名')
     if p.returncode != status:
         raise AssertionError((p.returncode, p.stderr))
     return json.loads(p.stdout) if p.stdout else p.stderr
@@ -88,6 +91,48 @@ class Workflow(unittest.TestCase):
         for flags in [dict(unit=38), dict(direction=19), dict(accumulation=3)]:
             self.assertIn('ReadingType', self.audit(self.rows, status=2, **flags))
         self.assertIn('duration', self.audit([(0, 0, 10)], status=2))
+
+    def test_review_ambiguous_period_and_malformed_integer(self):
+        args = ('audit', '--minutes', '120', '--origin', '2014-01-01T05:00:00Z')
+        for change in ('period', 'underscore', 'valid_whitespace'):
+            with self.subTest(change=change):
+                tree = ET.parse(PUBLIC)
+                first = tree.find('.//' + E + 'IntervalReading')
+                if change == 'period':
+                    replica = deepcopy(first.find(E + 'timePeriod'))
+                    stamp = replica.find(E + 'start')
+                    stamp.text = str(int(stamp.text) + 86400)
+                    first.append(replica)
+                else:
+                    first.find(E + 'value').text = '9_999_999' if change == 'underscore' else '  +00273\n'
+                tree.write(self.path, encoding='utf-8')
+                if change == 'valid_whitespace':
+                    self.assertEqual(cli(self.path, *args, status=0)['ranking'][0]['kw'], '1.365')
+                else:
+                    error = cli(self.path, *args, status=2)
+                    self.assertIn('timePeriod' if change == 'period' else 'value', error)
+
+    def test_statement_coverage_and_claim(self):
+        fixture(self.path, self.rows)
+        def check(begin, end, claim, status=0):
+            return cli(self.path, 'statement', '--meter', '/shop', '--minutes', '30',
+                       '--origin', '1970-01-01T00:00:00Z', '--from', begin, '--until', end,
+                       '--billed-kw', claim, status=status)
+        start = '1970-01-01T00:00:00Z'
+        end = '1970-01-01T01:00:00Z'
+        early = '1969-12-31T23:30:00Z'
+        result = check(start, end, '1.60')
+        self.assertEqual(result['verdict'], 'exact_match')
+        self.assertEqual([r['raw'] for r in result['peaks'][0]['contributors']], [450, 350])
+        self.assertEqual(check(start, end, '2')['verdict'], 'observed_below_statement')
+        self.assertEqual(check(early, end, '1')['verdict'], 'observed_above_statement')
+        gap = check(early, end, '1.6')
+        self.assertEqual((gap['expected_blocks'], gap['complete_blocks'], gap['verdict']),
+                         (3, 2, 'insufficient_coverage'))
+        empty = check(early, start, '0', status=3)
+        self.assertEqual((empty['verdict'], empty['observed_max_kw']), ('no_complete_blocks', None))
+        self.assertIn('块界', check('1970-01-01T00:01:00Z', end, '1', 2))
+        self.assertIn('billed-kw', check(start, end, 'nan', 2))
 
     def test_external_export_and_offset_equivalence(self):
         def report(origin):
