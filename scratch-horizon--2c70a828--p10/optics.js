@@ -8,6 +8,16 @@
     const a = radians(clamp(degrees,-LIMIT,LIMIT));
     return [point[0] + r*Math.sin(a), point[1] + r*(1-Math.cos(a))];
   }
+  // Nearest point on the *visible* circular segment. Monotone x and symmetric
+  // y growth give three constraints on the angular interval after plate clipping.
+  function arcDistance(x,y,point,r){
+    const [px,py]=point;
+    const vertical=Math.acos(clamp(1-(HEIGHT-py)/r,-1,1));
+    const lo=Math.max(-radians(LIMIT),-vertical,Math.asin(clamp(-px/r,-1,1)));
+    const hi=Math.min(radians(LIMIT),vertical,Math.asin(clamp((WIDTH-px)/r,-1,1)));
+    const a=clamp(Math.atan2(x-px,py+r-y),lo,hi);
+    return Math.hypot(x-px-r*Math.sin(a),y-py-r*(1-Math.cos(a)));
+  }
   function arcPath(point, radius) {
     const left = glint(point,radius,-LIMIT), right = glint(point,radius,LIMIT);
     return 'M '+left.map(v=>v.toFixed(4)).join(' ')+' A '+radius+' '+radius+' 0 0 1 '+right.map(v=>v.toFixed(4)).join(' ');
@@ -32,7 +42,7 @@
     });
     return {format:s.format,title:s.title,layers,angle:s.angle,view:s.view,sequence:s.sequence.slice()};
   }
-  const api={WIDTH,HEIGHT,LIMIT,DEPTHS,radians,clamp,glint,arcPath,engrave,validate};
+  const api={WIDTH,HEIGHT,LIMIT,DEPTHS,radians,clamp,glint,arcDistance,arcPath,engrave,validate};
   if(typeof module==='object' && module.exports) module.exports=api;
   else root.Optics=api;
 })(globalThis);

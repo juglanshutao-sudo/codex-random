@@ -4,8 +4,14 @@
   "core_mechanism": "三层点画按景深生成圆弧，沿切向匹配的亮点随扫光相位产生差动视差",
   "project_id": "20261202-2c70a828-P10",
   "batch_id": "20261202-2c70a828",
-  "version": "V1",
+  "version": "V2",
   "status": "frozen_for_review",
   "run": "python run.py --port 0",
-  "demo": "examples/lighthouse.json"
+  "demo": "examples/lighthouse.json",
+  "keywords": [
+    "弧刻版画",
+    "运动视差",
+    "点画",
+    "光位重演"
+  ]
 }

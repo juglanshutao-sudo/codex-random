@@ -4,6 +4,11 @@ const layerNames=['远景','中景','近景'],swatches=['#abd6bc','#f8d089','#d5
 const hints={sweep:'在刻片上左右拖动，或用方向键扫光。',draw:'点击或拖动，在当前图层留下亮点。方向键定位，回车落笔。',erase:'在当前图层的亮点上点击或拖动擦除。方向键定位，回车擦除。'};
 const viewNames={combined:'复合观察',light:'高光观察',grooves:'刻痕观察'};
 const key='scratch-horizon:document:1';
+const narrow=matchMedia('(max-width:760px)');
+function placeWorkbench(){
+  $(narrow.matches?'mobileWorkbench':'desktopWorkbench').append($('workbench'));
+}
+placeWorkbench();narrow.addEventListener('change',placeWorkbench);
 let scene=Scenes.lighthouse(),selected=1,tool='sweep',undoStack=[],redoStack=[],playing=false;
 let raf=0,drag=null,cursor=null,depthBefore=null;
 try{const saved=localStorage.getItem(key);if(saved)scene=Optics.validate(JSON.parse(saved))}catch{$('status').textContent='本地副本读取失败，已打开灯塔底稿。'}
@@ -31,7 +36,10 @@ function refresh(invalidate=true){
   $('depth').min=range[0];$('depth').max=range[1];$('depth').value=layer.radius;$('depthLabel').textContent=layer.radius+' u';
   for(const b of $('views').children)b.setAttribute('aria-pressed',String(scene.view===b.dataset.view));
   for(const b of $('tools').children)b.setAttribute('aria-pressed',String(tool===b.dataset.tool));
-  $('plateMode').textContent=viewNames[scene.view];$('hint').textContent=hints[tool];
+  $('quickLayer').value=String(selected);
+  $('plateMode').textContent=viewNames[scene.view]+(tool==='sweep'?'':' · '+layerNames[selected]);
+  const grooveHints={draw:'在触点居中添加圆弧。方向键定位，回车落笔。',erase:'沿可见刻痕擦除，单击移除当前层中最近的一道弧。'};
+  $('hint').textContent=scene.view==='grooves'&&tool!=='sweep'?grooveHints[tool]:hints[tool];
   canvas.style.cursor=tool==='sweep'?'ew-resize':'crosshair';
   $('sequence').replaceChildren(...scene.sequence.map((v,i)=>{
     const cell=document.createElement('span');cell.className='keyframe';
@@ -68,6 +76,7 @@ function history(from,to){
 function update(fn){stop();const before=copy(scene);fn();remember(before);refresh();persist();}
 function setTool(t){stop();tool=t;cursor=null;refresh(false);}
 $('play').onclick=play;$('angle').oninput=e=>{stop();setAngle(+e.target.value);persist();};
+$('quickLayer').onchange=e=>{selected=Number(e.target.value);refresh(false);};
 $('layers').onclick=e=>{const b=e.target.closest('[data-layer]');if(b){selected=+b.dataset.layer;refresh(false);$('layers').children[selected].focus();}};
 $('views').onclick=e=>{const v=e.target.dataset.view;if(v&&v!==scene.view)update(()=>scene.view=v);};
 $('tools').onclick=e=>{const t=e.target.closest('[data-tool]');if(t)setTool(t.dataset.tool);};
@@ -84,10 +93,24 @@ $('preset').onchange=e=>{
 };
 function coords(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/r.width*Optics.WIDTH,(e.clientY-r.top)/r.height*Optics.HEIGHT];}
 function edit(x,y){
-  const layer=scene.layers[selected],shift=Optics.glint([0,0],layer.radius,scene.angle);
+  const layer=scene.layers[selected],grooves=scene.view==='grooves';
+  const shift=grooves?[0,0]:Optics.glint([0,0],layer.radius,scene.angle);
   const u=x-shift[0],v=y-shift[1];
   if(tool==='erase'){
-    const prev=layer.points.length;layer.points=layer.points.filter(p=>Math.hypot(p[0]-u,p[1]-v)>12);
+    if(grooves){
+      let nearest=-1,limit=Math.max(7,Math.min(18,5*Optics.WIDTH/canvas.clientWidth));
+      layer.points.forEach((p,i)=>{
+        const distance=Optics.arcDistance(x,y,p,layer.radius);
+        if(distance<=limit){nearest=i;limit=distance;}
+      });
+      if(nearest<0)return false;
+      layer.points.splice(nearest,1);return true;
+    }
+    const prev=layer.points.length;
+    layer.points=layer.points.filter(p=>{
+      const X=p[0]+shift[0],Y=p[1]+shift[1];
+      return X<0||Y<0||X>Optics.WIDTH||Y>Optics.HEIGHT||Math.hypot(p[0]-u,p[1]-v)>12;
+    });
     return prev!==layer.points.length;
   }
   if(u<0||u>Optics.WIDTH||v<0||v>Optics.HEIGHT){say('此相位的刻点落在板外，请向内移动或返回 0°。');return false;}
@@ -115,9 +138,10 @@ function endDrag(e){
 canvas.onpointerup=endDrag;canvas.onpointercancel=endDrag;canvas.onlostpointercapture=endDrag;
 canvas.onkeydown=e=>{
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;
-  e.preventDefault();stop();
+  e.preventDefault();
+  if(tool==='sweep'&&(e.key===' '||e.key==='Enter')){if(!e.repeat)play();return;}
+  stop();
   if(tool==='sweep'){
-    if(e.key===' '||e.key==='Enter'){play();return;}
     setAngle(scene.angle+(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1)*(e.shiftKey?5:1));persist();return;
   }
   if(!cursor)cursor=[500,295];

@@ -11,9 +11,10 @@
   <div class="intro"><div><div class="kicker"><i></i> 弧刻版画工作室</div><h1 id="title">灯塔夜航</h1></div><div class="intro-info"><div>左右拖动刻片，观察三层光景的视差。</div><div class="readout"><span id="total"></span> 道刻痕 <b>·</b> 250 × 147.5 mm</div></div></div>
   <div class="workspace">
     <section class="gallery" aria-label="刻片与扫光控制">
-      <div class="plate"><canvas id="canvas" width="1500" height="885" tabindex="0" aria-label="弧刻画板。扫光模式下方向键调整角度；编辑时方向键定位，回车落笔。"></canvas>
+      <div class="plate"><canvas id="canvas" width="1500" height="885" tabindex="0" aria-label="弧刻画板。扫光模式下方向键调整角度，空格或回车切换播放暂停；编辑时方向键定位，回车落笔。"></canvas>
         <div class="plate-meta"><span class="live-dot"></span><span id="plateMode">复合观察</span></div>
         <div class="plate-degree" id="plateAngle">−06°</div></div>
+      <div id="mobileWorkbench"></div>
       <div class="sweep"><button id="play" class="play" aria-label="播放角度序列"><span aria-hidden="true">▶</span></button><div class="sweep-range"><label for="angle">扫光相位 <output id="angleText">−6°</output></label><input id="angle" type="range" min="-38" max="38" step=".1" value="-6"><div class="scale"><span>−38°</span><span>0°</span><span>+38°</span></div></div></div>
       <div class="strip"><h2>观察模式</h2><div class="group" id="views"><button data-view="combined" aria-pressed="true">刻痕与光</button><button data-view="light" aria-pressed="false">仅高光</button><button data-view="grooves" aria-pressed="false">仅刻痕</button></div></div>
       <div class="strip seq"><h2>重演序列</h2><div id="sequence"></div><button id="append">加入当前角度</button></div>
@@ -21,11 +22,11 @@
     </section>
     <aside>
       <div class="aside-head"><h2>制版台</h2><span>PLATE EDITOR</span></div>
-      <div class="section-title"><h3>景深图层</h3><span>半径 / u</span></div>
+      <div class="section-title"><h3>景深图层</h3><span>半径（1 u = 0.25 mm）</span></div>
       <div id="layers"></div>
       <div class="radius"><label for="depth">当前层弧半径 <output id="depthLabel"></output></label><input id="depth" type="range" min="62" max="102" value="82"></div>
-      <div class="block"><h3>画板工具</h3><div class="tool-group" id="tools"><button data-tool="sweep" aria-pressed="true"><span aria-hidden="true">↔</span>扫光</button><button data-tool="draw" aria-pressed="false"><span aria-hidden="true">＋</span>添加刻点</button><button data-tool="erase" aria-pressed="false"><span aria-hidden="true">−</span>擦除</button></div>
-        <p id="hint">在刻片上左右拖动，或用方向键扫光。</p><div class="undo"><button id="undo" disabled>↶ 撤销</button><button id="redo" disabled>↷ 重做</button></div></div>
+      <div id="desktopWorkbench"><div class="block" id="workbench"><div class="bench-row"><h3>画板工具</h3><select id="quickLayer" aria-label="当前编辑图层"><option value="0">远景</option><option value="1">中景</option><option value="2">近景</option></select><div class="tool-group" id="tools"><button data-tool="sweep" aria-pressed="true"><span aria-hidden="true">↔</span>扫光</button><button data-tool="draw" aria-pressed="false"><span aria-hidden="true">＋</span>添加刻点</button><button data-tool="erase" aria-pressed="false"><span aria-hidden="true">−</span>擦除</button></div></div>
+        <p id="hint">在刻片上左右拖动，或用方向键扫光。</p><div class="undo"><button id="undo" disabled>↶ 撤销</button><button id="redo" disabled>↷ 重做</button></div></div></div>
       <div class="block output"><h3>输出刻片</h3><button id="svg">圆弧刻稿 <span>SVG ↓</span></button><button id="png">当前光景 <span>PNG ↓</span></button></div>
       <div class="block presets"><label for="preset">开始另一幅</label><select id="preset"><option value="">选择底稿…</option><option value="lighthouse">灯塔夜航</option><option value="blank">空白刻片</option></select></div>
     </aside>
