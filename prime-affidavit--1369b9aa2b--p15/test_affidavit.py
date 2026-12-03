@@ -55,12 +55,30 @@ class ProofTests(unittest.TestCase):
         self.assertEqual(build(97,bases=1)["reason"], "witness-limit")
         self.assertEqual(build(23,nodes=1)["reason"], "node-limit")
         self.assertEqual(build(97,hints=[6])["status"], "prime")
-        self.assertEqual(build(47,trial=2,hints=[23])["reason"], "insufficient-factorization")
+        self.assertEqual(build(47,trial=2,hints=[23])["reason"], "child-inconclusive")
         self.assertEqual(verify(build(211,trial=3,hints=[7]), 211), "prime")
         for n, args in [(1,{}), (2**128,{}), (True,{}), (97,{"trial":-1}),
                         (97,{"hints":[7]})]:
             with self.assertRaises(ValueError):
                 build(n, **args)
+
+    def test_recursive_receipt(self):
+        doc = build(47, trial=10, bases=0, hints=[23])
+        self.assertEqual(doc["status"], "inconclusive")
+        self.assertEqual(doc["reason"], "child-inconclusive")
+        branch = doc
+        for child_n in [23, 11, 5]:
+            branch = next(x for x in branch["attempted_factors"] if x["q"] == child_n)
+        self.assertEqual((branch["reason"], branch["q_without_witness"], branch["bases_tried"]),
+                         ("witness-limit", 2, 0))
+        self.assertTrue(any("--bases" in step for step in doc["retry"]))
+        self.assertEqual(verify(build(47, trial=10, bases=4, hints=[23]), 47), "prime")
+        low_nodes = build(23, nodes=2, hints=[11])
+        self.assertEqual(low_nodes["reason"], "node-limit")
+        self.assertTrue(any(x["q"] == 11 and x["reason"] == "node-limit"
+                            for x in low_nodes["attempted_factors"]))
+        with self.assertRaises(Invalid):
+            verify(doc, 47)
 
     def test_corruption(self):
         original = build(97)
@@ -113,6 +131,38 @@ class ProofTests(unittest.TestCase):
                                     cwd=tmp,text=True,capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertEqual(result.stdout.strip(),"Verified prime 998244353")
+
+    def test_recursive_hints(self):
+        rows = json.loads((ROOT/"examples"/"chain-hints.json").read_text())
+        n = rows[0][0]
+        self.assertEqual(build(n, trial=2, factor_hints=rows[:1])["status"], "inconclusive")
+        self.assertEqual(build(n, trial=2, nodes=7, factor_hints=rows)["status"], "inconclusive")
+        self.assertEqual(verify(build(n, trial=2, nodes=8, factor_hints=rows), n), "prime")
+        # The same parent/factor pair can be proposed more than once without duplicating edges.
+        self.assertEqual(build(n, trial=2, factor_hints=rows+[rows[0]]),
+                         build(n, trial=2, factor_hints=rows))
+        for invalid in [None, {}, [3], [[65537, False]], [[65537, 3]], [[n+1, 2]], rows*22]:
+            with self.assertRaises(ValueError):
+                build(n, factor_hints=invalid)
+        rows[-1][1] *= 2
+        failed = build(n, trial=2, factor_hints=rows)
+        self.assertEqual(failed["status"], "inconclusive")
+        branch = failed
+        for _, q in rows:
+            branch = next(x for x in branch["attempted_factors"] if x["q"] == q)
+        self.assertEqual(branch["witness"], {"factor":2})
+
+    def test_hints_cli(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory)/"hints.json"
+            for data, message in [(b"[[23,5]]", "does not divide"), (b"{", "Expecting"),
+                                  (b" "*32769, "32 KiB")]:
+                file.write_bytes(data)
+                res = subprocess.run([sys.executable, str(ROOT/"build.py"), "47", "--hints", str(file)],
+                                     text=True, capture_output=True)
+                self.assertEqual(res.returncode, 2)
+                self.assertIn(message, res.stderr)
+                self.assertEqual(res.stdout, "")
 
     def test_parser(self):
         for data in [b'{"n":2,"n":3}', b'X'*(MAX_BYTES+1), b'\xff']:

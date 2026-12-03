@@ -13,6 +13,9 @@
   ],
   "minimum_F": 15,
   "additional_F_needed": 13,
+  "retry": [
+    "Raise --trial up to 100000 or add a divisor of 211-1 to --hints."
+  ],
   "budget": {
     "trial_limit": 2,
     "bases_per_q": 64,

@@ -13,7 +13,11 @@
   ],
   "minimum_F": 10,
   "additional_F_needed": 0,
+  "retry": [
+    "Raise --bases up to 256 or choose a different sufficient factorization."
+  ],
   "q_without_witness": 2,
+  "bases_tried": 2,
   "budget": {
     "trial_limit": 2,
     "bases_per_q": 2,

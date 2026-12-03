@@ -1,0 +1,87 @@
+{
+  "format": "prime-affidavit/1",
+  "n": 47,
+  "status": "inconclusive",
+  "reason": "child-inconclusive",
+  "F": 2,
+  "R": 23,
+  "factors": [
+    {
+      "q": 2,
+      "e": 1
+    }
+  ],
+  "minimum_F": 7,
+  "additional_F_needed": 5,
+  "retry": [
+    "Raise --bases up to 256 or choose a different sufficient factorization."
+  ],
+  "attempted_factors": [
+    {
+      "q": 23,
+      "status": "inconclusive",
+      "reason": "child-inconclusive",
+      "F": 2,
+      "R": 11,
+      "factors": [
+        {
+          "q": 2,
+          "e": 1
+        }
+      ],
+      "minimum_F": 5,
+      "additional_F_needed": 3,
+      "retry": [
+        "Raise --bases up to 256 or choose a different sufficient factorization."
+      ],
+      "attempted_factors": [
+        {
+          "q": 11,
+          "status": "inconclusive",
+          "reason": "child-inconclusive",
+          "F": 2,
+          "R": 5,
+          "factors": [
+            {
+              "q": 2,
+              "e": 1
+            }
+          ],
+          "minimum_F": 4,
+          "additional_F_needed": 2,
+          "retry": [
+            "Raise --bases up to 256 or choose a different sufficient factorization."
+          ],
+          "attempted_factors": [
+            {
+              "q": 5,
+              "status": "inconclusive",
+              "reason": "witness-limit",
+              "F": 4,
+              "R": 1,
+              "factors": [
+                {
+                  "q": 2,
+                  "e": 2
+                }
+              ],
+              "minimum_F": 3,
+              "additional_F_needed": 0,
+              "retry": [
+                "Raise --bases up to 256 or choose a different sufficient factorization."
+              ],
+              "q_without_witness": 2,
+              "bases_tried": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "trial_limit": 10,
+    "bases_per_q": 0,
+    "nodes": 512,
+    "visited": 8
+  }
+}
