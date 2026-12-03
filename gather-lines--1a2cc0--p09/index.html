@@ -14,12 +14,18 @@
 <div class="settings"><label>局面<select id="setup"></select></label><label>对手<select id="mode"><option value="ai">电脑 · 朱砂</option><option value="local">同机双人</option></select></label></div>
 <section class="turn" aria-live="polite"><div class="eyebrow" id="turnCounter"></div><h2 id="turnHeading"></h2><p id="status"></p></section>
 <section class="tool"><h3 id="lensHeading">读线</h3><p id="lensText"></p><div id="rays"></div></section>
-<section class="history"><div class="historyTop"><h3>棋谱</h3><span id="cursor"></span></div><div id="records"></div><div class="nav"><button id="prev">← 上一手</button><button id="next">下一手 →</button><button id="live">回到当前</button></div></section>
+<section class="history"><div class="historyTop"><h3>棋谱</h3><button id="studyOpen" type="button">两手推演 ↗</button><span id="cursor"></span></div><div id="records"></div><div class="nav"><button id="prev">← 上一手</button><button id="next">下一手 →</button><button id="live">回到当前</button></div></section>
 <div class="storage"><button id="save">导出棋谱 ↓</button><button id="load">读入棋谱 ↑</button><input type="file" id="file" accept=".json,application/json" hidden><button id="restart">重开本局</button></div>
 </aside>
 </div>
 </main>
+<dialog id="study" aria-labelledby="studyTitle"><div class="studyHead"><h2 id="studyTitle">两手推演</h2><button type="button" id="studyClose">返回棋桌</button></div>
+<p id="studySummary"></p><div class="studyLayout"><figure><div id="studyBoard" role="img"></div><figcaption id="studyCaption" aria-live="polite"></figcaption></figure><div class="studyControls">
+<label>候选着<select id="candidate"></select></label><p id="verdict" aria-live="polite"></p>
+<label id="replyLabel">对方应手<select id="reply"></select></label>
+<div class="studySteps" aria-label="推演帧"><button data-frame="0">原局</button><button data-frame="1">走后</button><button data-frame="2">应手后</button></div>
+<p class="scope">枚举至对方应手为止。未见一步胜着的变化仍可在以后失利。</p></div></div></dialog>
 <dialog id="rules"><form method="dialog"><h2>玩法说明</h2><p>玄青先行。选一枚本方棋子，再点带标记的格子。空位是圆点，可吃的敌子加外框。</p><p>任选横、竖或斜线。数这条整线上双方的所有棋子，包括出发子和身后的子。沿线恰走同样的格数。可越过己子，不能越过敌子或落在己子上。</p><p>横、竖或斜向相邻都算连通。全队连成一块的一方胜，剩一枚也算。若双方同时连通，本桌判行棋方胜。无着自动跳过，同局面同行棋方第三次出现判和。</p><p>方向键在盘上移动，回车选子或落子。点方向按钮可先查看全线和封路原因，再在棋盘确认落点。分组标记中的数字只在同色内编号。</p><button>返回棋桌</button></form></dialog>
 <p id="notice" role="alert"></p>
-<script src="engine.js"></script><script src="table.js"></script>
+<script src="engine.js"></script><script src="table.js"></script><script src="study.js"></script>
 </body></html>

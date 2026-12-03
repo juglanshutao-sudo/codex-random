@@ -1,4 +1,4 @@
-"""Check the 375×667 reading workflow and keyboard entry on all four boards."""
+"""Check the 375×667 reading workflow and keyboard entry on all five boards."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,13 +24,13 @@ with sync_playwright() as p:
         assert 0 <= box['y'] and box['y']+box['height'] <= 667
     if os.environ.get('GATHER_MOBILE_PROOF'):
         page.screenshot(path=os.environ['GATHER_MOBILE_PROOF'])
-    for setup in ['classic','bridge','gift','double']:
+    for setup in ['classic','bridge','gift','double','defense']:
         page.locator('#setup').select_option(setup)
         cell=page.locator('#board [tabindex="0"]')
         assert '玄青棋' in cell.get_attribute('aria-label')
         cell.focus()
         page.keyboard.press('Enter')
         assert page.locator('#rays button').count()==8
-    print('Four starting boards have a keyboard-selectable active piece.')
+    print('Five starting boards have a keyboard-selectable active piece.')
     browser.close()
 srv.shutdown()

@@ -7,6 +7,7 @@ const Loa = (() => {
   const square = id => "abcdefgh"[id%8] + (1 + Math.floor(id/8));
   const parse = text => /^[a-h][1-8]$/.test(text) ? text.charCodeAt(0)-97 + (Number(text[1])-1)*8 : -1;
   const setups = {
+    defense: ["三着解围","玄青有 28 种走法。哪三着能挡住朱砂的下一手成队？点「两手推演」比较。","e1 f1 g1 e2 c4 d5 e6 e7 e8","a3 c3 d3 e3 a4 e4 a5 b5 a6 c6 d6"],
     classic: ["标准开局","玄青先行。把散在棋盘两端的棋子连成一队。","b1 c1 d1 e1 f1 g1 b8 c8 d8 e8 f8 g8","a2 a3 a4 a5 a6 a7 h2 h3 h4 h5 h6 h7"],
     bridge: ["隔岸相连","玄青三子分成两队。找一步将两队接上。","b2 b3 e3","a8 g7 h7"],
     gift: ["孤子陷阱","朱砂只剩一枚孤子。试着吃它，看看谁先成队。","e4 a1 h1","c4 g7 g8"],
@@ -134,6 +135,25 @@ const Loa = (() => {
     }
     return result;
   }
-  return {dirs,sign,square,parse,setups,start,rays,moves,groups,key,step,replay,notation,computer};
+  // Each action has either an adjudicated terminal state or a complete table of
+  // legal replies, including compulsory passes. History keys include the mover.
+  function replyTable(state, history) {
+    if (state.winner!==null) return [];
+    const notes=s=>{
+      const actions=moves(s.board,s.side).map(notation);
+      return actions.length ? actions : ["pass"];
+    };
+    return notes(state).map(move=>{
+      const first=step(state,move,history);
+      const nextHistory=[...history,key(first)];
+      const replies=first.winner===null ? notes(first).map(note=>{
+        const end=step(first,note,nextHistory);
+        return {note,end};
+      }) : [];
+      const threats=replies.filter(reply=>reply.end.winner===first.side);
+      return {move,first,replies,threats};
+    });
+  }
+  return {dirs,sign,square,parse,setups,start,rays,moves,groups,key,step,replay,notation,computer,replyTable};
 })();
 if (typeof module!=="undefined") module.exports=Loa;

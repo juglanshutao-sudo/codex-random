@@ -137,6 +137,7 @@ function render() {
     btn.className=i+1===idx?"current":"";btn.onclick=()=>visit(i+1);
     $("records").append(btn);
   });
+  $("studyOpen").disabled=s.winner!==null || isAuto(s);
   $("cursor").textContent=idx+" / "+journal.length;
   $("prev").disabled=idx===0; $("next").disabled=isLive(); $("live").disabled=isLive();
 }
