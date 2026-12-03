@@ -66,7 +66,7 @@ class InspectionTests(unittest.TestCase):
         self.assertEqual(labels(lens.analyze(self.books, ["cole-red"], "editor")), {"cole-red": "Cole 2020"})
 
     def test_missing_given_and_literal(self):
-        books = [make("org", {"literal": "Brown"}), make("person", person("Brown")),
+        books = [make("org", {"literal": "Brown"}), make("person", {"family": "Brown"}),
                  make("amy", person("Brown", "Amy")), make("anon")]
         report = lens.analyze(books, [b["id"] for b in books], "editor")
         self.assertEqual(labels(report), {"org": "Brown 2021a", "person": "Brown 2021b", "amy": "A. Brown 2021", "anon":"2021"})
@@ -102,7 +102,12 @@ class InspectionTests(unittest.TestCase):
             result = run(*args, "--format","json","-o",str(out))
             self.assertEqual(result.returncode, 0, result.stderr)
             snapshot = out.read_bytes()
-            self.assertEqual(json.loads(snapshot), read("impact"))
+            exported = json.loads(snapshot)
+            fixture = read("impact")
+            for edition in (exported, fixture):
+                for state in ("before", "after"):
+                    self.assertTrue(edition[state]["processor"].pop("version").startswith("pandoc "))
+            self.assertEqual(exported, fixture)
             self.assertEqual(run("show",str(out)).stdout, run(*args).stdout)
             bad = Path(d, "bad.json")
             bad.write_text('["unknown"]')

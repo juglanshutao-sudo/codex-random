@@ -4,10 +4,13 @@ from collections import defaultdict
 from dataclasses import dataclass
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
 import unicodedata
+
+from citeproc_render import Manuscript
 
 
 def normalized(value, where):
@@ -39,7 +42,8 @@ class Name:
     given: str = ""
     literal: bool = False
     non_dropping: str | None = None
-    dropping: str = ""
+    dropping: str | None = None
+    given_supplied: bool = True
 
     def initials(self):
         return " ".join("-".join(part[0] + "." for part in word.split("-"))
@@ -50,7 +54,7 @@ class Name:
         short = attach_particle(self.non_dropping or "", printed_family)
         if self.literal or level == 0:
             return short
-        surname = attach_particle(self.dropping, short)
+        surname = attach_particle(self.dropping or "", short)
         # Bare and dotted single initials have distinct source evidence but
         # print identically. Other full given-name components keep their text.
         if level == 1:
@@ -81,15 +85,17 @@ class Name:
     def evidence_key(self):
         # Explicit non-dropping particles and the same text embedded in the
         # surname share a short form. Dropping particles appear only in long forms.
-        return self.form(0), self.given, self.dropping.replace("'", "’")
+        return self.form(0), self.given, (self.dropping or "").replace("'", "’")
 
     def source(self):
         if self.literal:
             return {"literal": self.family}
-        result = {"family": self.family, "given": self.given}
+        result = {"family": self.family}
+        if self.given_supplied:
+            result["given"] = self.given
         if self.non_dropping is not None:
             result["non-dropping-particle"] = self.non_dropping
-        if self.dropping:
+        if self.dropping is not None:
             result["dropping-particle"] = self.dropping
         return result
 
@@ -128,7 +134,7 @@ def read_name(obj, where):
         if field in obj:
             particles[field] = text
     return Name(family, given, non_dropping=particles.get("non-dropping-particle"),
-                dropping=particles.get("dropping-particle", ""))
+                dropping=particles.get("dropping-particle"), given_supplied="given" in obj)
 
 
 @dataclass(frozen=True)
@@ -215,7 +221,7 @@ def blocks(states, keys):
     return [{"label": label, "ids": ids} for label, ids in sorted(grouped.items())]
 
 
-def analyze(library, selection, style):
+def estimate(library, selection, style):
     items = import_items(library, selection)
     states = {k: Rendering(item) for k, item in items.items()}
     initial = {k: s.label() for k, s in states.items()}
@@ -314,6 +320,13 @@ def analyze(library, selection, style):
                lambda s: setattr(s, "suffix", suffix(ranks[s.item.id])))
         trace[-1]["bibliography_order"] = ranked
 
+    final = {k: state.label() for k, state in states.items()}
+    return dict(schema="author-year-lens/1", kind="analysis", style=style, rows=report_rows(items, initial, final),
+                collisions=initial_blocks, rounds=trace,
+                bibliography_order=sorted(items, key=lambda k: sort_key(items[k])))
+
+
+def report_rows(items, initial, final):
     rows = []
     for k, item in items.items():
         warnings = [f"author[{i}].given missing" for i, n in enumerate(item.names) if not n.literal and not n.given]
@@ -322,16 +335,156 @@ def analyze(library, selection, style):
         if not item.title:
             warnings.append("title missing")
         source_names = [n.source() for n in item.names]
-        rows.append(dict(id=k, initial=initial[k], final=states[k].label(), warnings=warnings,
+        rows.append(dict(id=k, initial=initial[k], final=final[k], warnings=warnings,
                          source=dict(author=source_names, year=item.year, title=item.title)))
-    return dict(schema="author-year-lens/1", kind="analysis", style=style, rows=rows,
-                collisions=initial_blocks, rounds=trace,
-                bibliography_order=sorted(items, key=lambda k: sort_key(items[k])))
+    return rows
 
 
-def compare(old, new, selection, style):
-    before = analyze(old, selection, style)
-    after = analyze(new, selection, style)
+def decode_rendering(item, printed):
+    """Match the actual label against the recorded name forms in source order.
+
+    Punctuation can occur inside a literal or surname. Match whole candidate
+    strings instead of splitting at commas. Ambiguous matches require a replay
+    of actual CSL option changes, so they never produce an invented name trace.
+    """
+    ending = re.fullmatch(r"(.*?)(?<!\S)" + str(item.year) + r"([a-z]*)", printed)
+    if ending is None:
+        return None
+    author = ending[1].rstrip()
+    matches = []
+    if not item.names and not author:
+        matches.append(())
+    paths = {0: ()}
+    for pos, name in enumerate(item.names):
+        # Prefer the least detailed level that produces each identical form.
+        forms = {}
+        for level in (0, 1, 2):
+            forms.setdefault(name.form(level), level)
+        next_paths = {}
+        for offset, levels in paths.items():
+            for form, level in forms.items():
+                token = (", " if pos else "") + form
+                if not author.startswith(token, offset):
+                    continue
+                end = offset + len(token)
+                path = levels + (level,) if levels is not None else None
+                if end in next_paths:
+                    path = None
+                next_paths[end] = path
+        paths = next_paths
+        if not paths:
+            break
+        remainder = ""
+        if pos + 1 < len(item.names):
+            remainder = (", " if pos else " ") + "et al."
+        for offset, path in paths.items():
+            if author[offset:] == remainder:
+                matches.append(path)
+    if len(matches) != 1 or matches[0] is None:
+        return None
+    return matches[0], ending[2]
+
+
+def label_groups(values, keys):
+    groups = defaultdict(list)
+    for key in sorted(keys):
+        groups[values[key]].append(key)
+    return [{"label": label, "ids": ids} for label, ids in sorted(groups.items())]
+
+
+def project_rounds(items, initial, final, bibliography):
+    states = {k: Rendering(item) for k, item in items.items()}
+    targets = {k: decode_rendering(item, final[k]) for k, item in items.items()}
+    for k, state in states.items():
+        if targets[k] is None or len(targets[k][0]) < state.count or initial[k] != state.label():
+            return None
+    trace = []
+
+    def transition(keys, operation, fields, apply):
+        before = blocks(states, keys)
+        for k in keys:
+            apply(k, states[k])
+        trace.append(dict(round=len(trace) + 1, operation=operation, fields=fields,
+                          before=before, after=blocks(states, keys)))
+
+    for block in label_groups(initial, items):
+        keys = block["ids"]
+        if len(keys) < 2:
+            continue
+        last = max(len(targets[k][0]) for k in keys)
+        for pos in range(last):
+            shown = [k for k in keys if len(targets[k][0]) > pos]
+            additional = [k for k in shown if states[k].count <= pos]
+            if additional:
+                def reveal(k, state):
+                    state.count = pos + 1
+                transition(additional, "add-author", [f"author[{pos}]"], reveal)
+            for level, action in ((1, "given-initials"), (2, "given-full")):
+                expanded = [k for k in shown if targets[k][0][pos] >= level]
+                if not expanded:
+                    continue
+                fields = [f"author[{pos}].given", f"author[{pos}].family", f"author[{pos}].literal"]
+                for particle in ("dropping-particle", "non-dropping-particle"):
+                    if any(particle in items[k].names[pos].source() for k in expanded):
+                        fields.append(f"author[{pos}].{particle}")
+                def expand(k, state):
+                    state.levels[pos] = level
+                transition(expanded, action, fields, expand)
+    for block in blocks(states, items):
+        keys = [k for k in block["ids"] if targets[k][1]]
+        if keys:
+            def attach(k, state):
+                state.suffix = targets[k][1]
+            transition(keys, "year-suffix", ["issued.date-parts[0][0]", "title", "id"], attach)
+            members = set(keys)
+            trace[-1]["bibliography_order"] = [k for k in bibliography if k in members]
+    if any(states[k].label() != final[k] for k in items):
+        return None
+    return trace
+
+
+def processor_rounds(manuscript, initial, final):
+    """If visible text has no unique field-level decomposition, rerender styles."""
+    previous = initial
+    rounds = []
+    for stage, fields in [("names", ["author"]), ("given", ["author"]),
+                          ("final", ["issued.date-parts[0][0]", "title", "id"])]:
+        current = final if stage == "final" else manuscript.render(stage)
+        changed = [k for k in previous if previous[k] != current[k]]
+        if changed:
+            rounds.append(dict(round=len(rounds) + 1, operation="csl-replay-" + stage, fields=fields,
+                               before=label_groups(previous, changed), after=label_groups(current, changed)))
+        previous = current
+    return rounds
+
+
+def analyze(library, selection, style, engine="citeproc"):
+    if engine == "local":
+        report = estimate(library, selection, style)
+        report["processor"] = {"engine": "local", "trace": "unverified-estimate"}
+        return report
+    if engine != "citeproc":
+        raise ValueError("unknown rendering engine")
+    items = import_items(library, selection)
+    order = sorted(items, key=lambda k: sort_key(items[k]))
+    manuscript = Manuscript(items, order, style)
+    initial = manuscript.render("initial")
+    final = manuscript.render("final")
+    rounds = project_rounds(items, initial, final, order)
+    mode = "field-projection"
+    if rounds is None:
+        rounds = processor_rounds(manuscript, initial, final)
+        mode = "style-replay"
+    return dict(schema="author-year-lens/1", kind="analysis", style=style,
+                rows=report_rows(items, initial, final),
+                collisions=[g for g in label_groups(initial, items) if len(g["ids"]) > 1],
+                remaining_collisions=[g for g in label_groups(final, items) if len(g["ids"]) > 1],
+                rounds=rounds, bibliography_order=order, processor=manuscript.provenance(mode))
+
+
+def compare(old, new, selection, style, engine="citeproc"):
+    before = analyze(old, selection, style, engine)
+    after = analyze(new, selection, style, engine)
     old_rows = {checked_id(r["id"]): r for r in old}
     new_rows = {checked_id(r["id"]): r for r in new}
     changes = []
@@ -348,14 +501,27 @@ def compare(old, new, selection, style):
 def render_text(report):
     if report["kind"] == "comparison":
         lines = ["修订影响 · " + report["style"]]
+        processor = report["before"].get("processor", {})
+        if processor.get("engine") == "local":
+            lines.append("本地近似计算 · 未经 citeproc 核对")
+        elif processor:
+            lines.append(f"{processor['version']} citeproc · 修订前后均已渲染")
         for r in report["changes"]:
             reason = ", ".join(r["edited"]) or "同组条目修订"
             lines.append(f"{r['id']}  {r['before']} → {r['after']}  [{reason}]")
         return "\n".join(lines + ([] if report["changes"] else ["无相关修订或标签变化"]))
     lines = ["同引辨名室 · " + report["style"]]
+    processor = report.get("processor", {})
+    if processor.get("engine") == "local":
+        lines.append("本地近似计算 · 未经 citeproc 核对")
+    elif processor:
+        explanation = "姓名字段重建" if processor["trace"] == "field-projection" else "样式开关实测"
+        lines.append(f"{processor['version']} citeproc · {explanation}")
     for row in report["rows"]:
         warnings = "  [" + ", ".join(row["warnings"]) + "]" if row["warnings"] else ""
         lines.append(f"{row['id']}  {row['initial']} → {row['final']}{warnings}")
+    for group in report.get("remaining_collisions", []):
+        lines.append("样式渲染后仍同形 · " + group["label"] + " (" + ", ".join(group["ids"]) + ")")
     for step in report["rounds"]:
         groups = " | ".join(g["label"] + " (" + ", ".join(g["ids"]) + ")" for g in step["after"])
         prior = " | ".join(g["label"] for g in step["before"])
@@ -394,6 +560,8 @@ def main():
             command.add_argument("revision")
         command.add_argument("selection", help="JSON array of citation IDs")
         command.add_argument("--style", choices=("editor", "suffix"), default="editor")
+        command.add_argument("--engine", choices=("citeproc", "local"), default="citeproc",
+                             help="citeproc for verified labels (default), local for an unverified offline estimate")
         command.add_argument("--format", choices=("json", "text"), default="text")
         command.add_argument("-o", "--output")
     show = commands.add_parser("show", help="read an exported report")
@@ -410,9 +578,9 @@ def main():
         library, selection = map(load, inputs)
         if args.cmd == "compare":
             inputs.append(args.revision)
-            report = compare(library, load(args.revision), selection, args.style)
+            report = compare(library, load(args.revision), selection, args.style, args.engine)
         else:
-            report = analyze(library, selection, args.style)
+            report = analyze(library, selection, args.style, args.engine)
         output = json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else render_text(report)
         write(output, args.output, inputs)
     except (ValueError, OSError, KeyError, TypeError, IndexError) as e:

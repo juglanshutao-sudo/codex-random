@@ -165,8 +165,7 @@
       "source": {
         "author": [
           {
-            "family": "Roe",
-            "given": ""
+            "family": "Roe"
           }
         ],
         "year": 2020,
@@ -199,6 +198,7 @@
       ]
     }
   ],
+  "remaining_collisions": [],
   "rounds": [
     {
       "round": 1,
@@ -375,5 +375,11 @@
     "cole-red",
     "roe",
     "cole-tide"
-  ]
+  ],
+  "processor": {
+    "engine": "Pandoc citeproc",
+    "version": "pandoc 3.1.11.1",
+    "trace": "field-projection",
+    "style_sha256": "e153c0bb6606d849dda0d21d6a9d002d684c79c85cdc87f41a093d52ece4a886"
+  }
 }

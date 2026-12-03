@@ -1,0 +1,8 @@
+同引辨名室 · editor
+pandoc 3.1.11.1 citeproc · 姓名字段重建
+a  Lee et al. 2020 → Lee, Roy, Jan van Meer 2020
+c  Lee et al. 2020 → Lee, Roy, Judy Meer, et al. 2020
+#1 add-author  Lee et al. 2020 → Lee, Roy, et al. 2020 (a, c)  [author[1]]
+#2 add-author  Lee, Roy, et al. 2020 → Lee, Roy, Meer 2020 (a) | Lee, Roy, Meer, et al. 2020 (c)  [author[2]]
+#3 given-initials  Lee, Roy, Meer 2020 | Lee, Roy, Meer, et al. 2020 → Lee, Roy, J. Meer, et al. 2020 (c) | Lee, Roy, J. van Meer 2020 (a)  [author[2].given, author[2].family, author[2].literal, author[2].dropping-particle]
+#4 given-full  Lee, Roy, J. Meer, et al. 2020 | Lee, Roy, J. van Meer 2020 → Lee, Roy, Jan van Meer 2020 (a) | Lee, Roy, Judy Meer, et al. 2020 (c)  [author[2].given, author[2].family, author[2].literal, author[2].dropping-particle]
