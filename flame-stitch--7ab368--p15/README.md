@@ -1,0 +1,33 @@
+# 焰针图纸
+
+在布孔上编排一行垂直长针。选择一张样谱，设置逐列升降的阶差、跨距和色带，读出每一针的起落孔及每种色线的正面跨格。适合在动针前试不同的布边与配色。网页可在离线电脑的本地服务器运行。
+
+```sh
+python -m http.server 8000
+```
+
+浏览器打开 `http://localhost:8000/`。选择「蓝湾层潮」，将布幅改为 24、布高改为 19，点「更新针谱」。切到「符号」，按针号或点击图中一针，核对起落孔。可把当前模式导出为独立 SVG 施工图、按列编排的针位 CSV，或保存工程 JSON 稍后继续。[试开工程](examples/valley.json) · [余烬山谷符号图](examples/valley.svg) · [逐针表](examples/valley.csv)
+
+## 图纸约定
+
+左侧第一列为 0，顶部孔为 0，纵向向下增加。每段从较小孔到较大孔。母行开始于所填孔位；一列完成后根据对应阶差向上或下移动，阶差列表循环。每个颜色带隔一个针长平移，超出布边时裁短。色带序号可为负，按余数回绕到色表。各列可构成非闭合阶差，下一周期将承接之前的位置。支持 4–96 列、4–96 格、跨 2–12 格；工程文件支持 2–12 个色带。界面可改现有色带的颜色。
+
+CSV 的 thread 从 1 对应 T1；column、start_hole 和 end_hole 从 0 开始。edge=1 表示布边短针。front_span 为正面跨格数，实际线耗另含背线、张力、收尾与股数。换算正面长度时，将总跨格数除以每单位长度的布目。图纸给出整数孔位，尚无实物刺绣打样或纸张打印标定记录。
+
+## 验证与研究
+
+```sh
+node tests/v0.mjs
+node tests/verify.mjs
+python tests/browser.py
+```
+
+最后一条使用 Playwright Python、系统 Chromium 和本地回环地址。可附加 `--save 截图目录`。[阶段记录](ITERATIONS.md) · [逐格覆盖验证](evidence/v1-check.json) · [桌面和小屏文件往返](evidence/v1-browser.json)
+
+RSN Florentine stitch 的操作教程展示跨数根布线、分步升降的工作顺序，本作对应长针与阶差两个独立参数。[RSN Stitch Bank](https://rsnstitchbank.org/stitch/florentine-stitch)
+
+V&A 的刺绣分类和 Florentine/Bargello 作品描述提供计数绣与垂直色带的历史语境。SVG、CSV 和施工符号把同一张原创谱分别呈现给看色和数孔的读者。[V&A](https://www.vam.ac.uk/articles/embroidery-styles-an-illustrated-guide)
+
+莱顿纺织研究中心列出四线单元和变体。此处把默认跨四做成可改变的长度，并在布边逐针记下实际跨距。[TRC Leiden](https://trc-leiden.org/trc-needles/regional-traditions/europe-and-north-america/embroideries/florentine-work)
+
+图样、配色、针线绘制、代码和实测截图均在项目内制作，按 [MIT](LICENSE) 许可。参考资料仅作研究。

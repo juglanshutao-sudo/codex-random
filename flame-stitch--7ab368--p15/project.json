@@ -1,0 +1,20 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P15",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "焰针图纸",
+  "category": "D",
+  "core_mechanism": "用逐列有向长针段与垂直带移位编译图样，按布孔裁切、统计针长和冲突",
+  "purpose": "长直针刺绣作者将起伏基元变成有格号的可制作火焰纹",
+  "main_user_action": "编辑阶差与色带、调整布边、回读导出图与用线表",
+  "inputs_outputs": "阶差与布目→可复建纹样、逐色针位和施工图",
+  "nearest_difference": "走针格谱用横纵跑针奇偶划分连通区域；本作是长直针端点和带级阶移",
+  "owner": "/root/p15",
+  "status": "待独立评审",
+  "version": "V1",
+  "implementation_owner": "/root/lateb",
+  "entry": "index.html",
+  "demo": "index.html",
+  "exhibit_image": "evidence/v1/desktop.png",
+  "run": "python -m http.server 8000",
+  "verify": "node tests/verify.mjs && python tests/browser.py"
+}
