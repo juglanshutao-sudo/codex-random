@@ -6,4 +6,4 @@
 2. UNESCO，*Ebru, Turkish art of marbling*，项目 00644。文化遗产条目直接访问触发验证码，实际核对 UNESCO 已索引项目摘要及 2014 年委员会决议摘录中的撒、刷、转移到纸张工序。本项目将浴面和通页分开呈现，撷取工艺中的顺序性；没有复原工艺传承、配方材料与实际制纸流程，也未使用申报照片或影片。[条目](https://ich.unesco.org/en/RL/traditional-turkish-art-of-ebru-00644) · [决议](https://ich.unesco.org/en/decisions/9.COM/10.44)
 3. Aubrey G. Jaffer，*Pigment Transport in Paint Marbling*。阅读 PDF 第 1 页摘要、目录、引言和第 2 页 transfer mapping 起始段落。作者区分保面积浴面与移动纸张引起的转移/明暗变形。本作选择静止接触、平面颜料与干净印样，预览中的书脊阴影属于装帧查看层。没有实现西班牙波纹的接纸模型和颜料厚度。[论文 PDF](https://people.csail.mit.edu/jaffer/Marbling/transfer.pdf)
 
-引用的文字、数学与工艺背景各归原作者。本目录不分发参考页面或 PDF。输出为 sRGB 通页，不包含印厂 CMYK 配置、出血或纸种色差校正。
+引用的文字、数学与工艺背景各归原作者。本目录不分发参考页面或 PDF。输出为 sRGB 通页，PDF 包含 3 mm 真实出血，无印厂 CMYK 配置和纸种色差校正。PDF 使用阅读器内置 Helvetica、Times-Italic 标准字体完成页外工艺标记。

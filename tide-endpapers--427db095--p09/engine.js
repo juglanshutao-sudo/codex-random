@@ -35,18 +35,18 @@ function makeMarblingEngine() {
     }
     return base;
   }
-  function raster({sheet, width, height, count, samples = 1}) {
+  function raster({sheet, width, height, count, samples = 1, bleedPixels = 0}) {
     const ops = compile(sheet.ops.slice(0, count));
     const palette = sheet.palette.map(hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)));
     const bytes = new Uint8ClampedArray(width * height * 4);
-    const n = samples * samples, scaleX = 200 / width, scaleY = 120 / height;
+    const n = samples * samples, scaleX = 200 / (width - 2 * bleedPixels), scaleY = 120 / (height - 2 * bleedPixels);
     let offset = 0;
     for (let j = 0; j < height; ++j) {
       for (let i = 0; i < width; ++i) {
         let red = 0, green = 0, blue = 0;
         for (let sy = 0; sy < samples; ++sy) {
           for (let sx = 0; sx < samples; ++sx) {
-            const ink = pigment((i + (sx+.5)/samples) * scaleX, (j+(sy+.5)/samples) * scaleY, ops, sheet.base);
+            const ink = pigment((i - bleedPixels + (sx+.5)/samples) * scaleX, (j - bleedPixels + (sy+.5)/samples) * scaleY, ops, sheet.base);
             const rgb = palette[ink];
             red += rgb[0]; green += rgb[1]; blue += rgb[2];
           }

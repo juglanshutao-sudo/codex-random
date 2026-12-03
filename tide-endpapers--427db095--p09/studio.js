@@ -28,13 +28,13 @@ function note(s) { $('status').textContent=s; }
 function persist(){try{localStorage.setItem(key,JSON.stringify(book));note('已暂存本次改样。');}catch{note('请保存双版配方以保留改样。');}}
 const workerText = 'const e=('+makeMarblingEngine.toString()+')();onmessage=({data})=>{const bytes=e.raster(data);postMessage(bytes,[bytes.buffer])};';
 const workerUrl=URL.createObjectURL(new Blob([workerText],{type:'text/javascript'}));
-function generate(sheet,width,height,count,samples,preview=false){
+function generate(sheet,width,height,count,samples,preview=false,bleedPixels=0){
   const worker=new Worker(workerUrl);
   if(preview) lastWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();resolve(new ImageData(data,width,height));};
     worker.onerror=()=>{worker.terminate();reject(Error('绘制失败，请减小配方复杂度后重试。'));};
-    worker.postMessage({sheet,width,height,count,samples});
+    worker.postMessage({sheet,width,height,count,samples,bleedPixels});
   });
 }
 function redraw() {
@@ -111,8 +111,12 @@ $('load').onchange=async ev=>{
 };
 function canvasFor(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 async function makeProof(s) {
-  const n=s.ops.length, firstComb=s.ops.findIndex(o=>o.kind==='comb');
-  const stages=firstComb>0 && n-firstComb>=3?[firstComb,firstComb+1,firstComb+2,n]:[0,Math.round(n/3),Math.round(n*2/3),n];
+  const n=s.ops.length;
+  const combSteps=s.ops.flatMap((op,i)=>op.kind==='comb'?[i+1]:[]);
+  // The last tile already depicts the final step. Fall back if it would repeat.
+  const stages=combSteps.length>=2 && combSteps[1]<n
+    ? [combSteps[0]-1,combSteps[0],combSteps[1],n]
+    : [0,Math.round(n/3),Math.round(n*2/3),n];
   const c=canvasFor(1260,910),ctx=c.getContext('2d');ctx.fillStyle='#f6f3e8';ctx.fillRect(0,0,c.width,c.height);
   ctx.fillStyle='#152f30';ctx.font='38px Georgia';ctx.fillText(s.english,32,55);
   ctx.font='16px sans-serif';ctx.fillText('工序小样  /  '+s.title,32,84);
@@ -133,15 +137,30 @@ function physicalPng(bytes){
   for(let i=8;i<bytes.length;){const end=i+12+view.getUint32(i),name=String.fromCharCode(...bytes.slice(i+4,i+8));if(name!=='pHYs')out.push(bytes.slice(i,end));if(name==='IHDR')out.push(p);i=end;}
   return new Blob(out,{type:'image/png'});
 }
+function lockPrint(locked) {
+  for (const id of ['print','proof','press']) $(id).disabled=locked;
+}
+$('press').onclick=async ()=>{
+  const edition=clone(book);
+  lockPrint(true);
+  try {
+    const pdf=await buildPressPdf(edition.sheets,async (s,i)=>{
+      note('正在排印 '+(i===0?'前衬':'后衬')+'与四边出血…');
+      return generate(s,2472,1512,s.ops.length,2,false,36);
+    });
+    download(pdf,'after-the-ebb-A4.pdf');
+    note('双版 PDF 已导出。请用 A4 横向、实际大小打印。');
+  } catch(e) {note(e.message);} finally {lockPrint(false);}
+};
 async function output(isProof){
   const s=clone(sheet()),id=active?'II':'I';
-  $('proof').disabled=$('print').disabled=true;note(isProof?'正在拉取四道工序小样…':'正在生成 2400 × 1440 px 通页…');
+  lockPrint(true);note(isProof?'正在拉取四道工序小样…':'正在生成 2400 × 1440 px 通页…');
   try{
     let c;if(isProof)c=await makeProof(s);else{c=canvasFor(2400,1440);c.getContext('2d').putImageData(await generate(s,2400,1440,s.ops.length,2),0,0);}
     let blob=await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('PNG 编码失败。'))));
     if(!isProof)blob=physicalPng(new Uint8Array(await blob.arrayBuffer()));
     download(blob,'tide-'+id+(isProof?'-proof':'')+'.png');note((isProof?'工序小样':'通页')+'已导出 · '+s.title);
-  }catch(e){note(e.message);}finally{$('proof').disabled=$('print').disabled=false;}
+  }catch(e){note(e.message);}finally{lockPrint(false);}
 }
 $('print').onclick=()=>output(false);$('proof').onclick=()=>output(true);
 mount(0);

@@ -17,3 +17,10 @@ for (let x=-16;x<=16;x+=2) for (let y=-6;y<=6;y++) {
 assert.ok(maxError<1e-10);
 assert.ok(halfPitchShift>12);
 console.log(JSON.stringify({readings, maxError, halfPitchShift}, null, 2));
+// The new physical output samples ink that falls entirely beyond the trim.
+const rim={base:0,palette:['#ffffff','#ed6819'],ops:[{kind:'drop',x:-1.5,y:59.5,r:.6,ink:1}]};
+const plain=e.raster({sheet:rim,width:200,height:120});
+const extended=e.raster({sheet:rim,width:206,height:126,bleedPixels:3});
+assert.ok(plain.every(v=>v===255));
+const q=((59+3)*206+1)*4;
+assert.deepEqual([...extended.slice(q,q+4)],[237,104,25,255]);

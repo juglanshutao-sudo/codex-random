@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from press_check import check_pdf
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -47,6 +48,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietServer,directory=root)) as
         prints[slug]=result(out/f'plate-{slug}.png')
         assert prints[slug]['size']==(2400,1440) and abs(prints[slug]['dpi'][0]-304.8)<.1
         assert result(out/f'proof-{slug}.png')['size']==(1260,910)
+    pdf=out/'press-pair.pdf'
+    save(page,'press',pdf)
+    press_original=check_pdf(pdf,[out/'plate-I.png',out/'plate-II.png'])
     page.locator('#front').click();first=fingerprint(page)
     page.get_by_role('button',name='使用贝白').click();changed=fingerprint(page);assert changed!=first
     last=page.locator('#gesture option').count()-1
@@ -58,6 +62,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietServer,directory=root)) as
     save(page,'save',Path(tmp)/'replay.json');page.reload();assert fingerprint(page)==changed
     fresh=browser.new_context(viewport={'width':1320,'height':940});r=fresh.new_page();r.goto(url);assert fingerprint(r)==first
     r.locator('#load').set_input_files(Path(tmp)/'replay.json');r.wait_for_function("document.querySelector('#status').textContent.includes('已载入')");assert fingerprint(r)==changed
+    save(r,'press',Path(tmp)/'updated.pdf')
+    save(r,'print',Path(tmp)/'updated-front.png')
+    press_reload=check_pdf(Path(tmp)/'updated.pdf',[Path(tmp)/'updated-front.png',out/'plate-II.png'])
+    assert press_original['embedded_rasters'][0]['trim_rgb_sha256']!=press_reload['embedded_rasters'][0]['trim_rgb_sha256']
     bad=json.loads((Path(tmp)/'replay.json').read_text());bad['sheets'][0]['ops'][0]['r']=-1
     r.locator('#load').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':json.dumps(bad).encode()});r.wait_for_function("document.querySelector('#status').textContent.includes('无效配方')");assert fingerprint(r)==changed
     phone=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
@@ -65,6 +73,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(QuietServer,directory=root)) as
     m.screenshot(path=out/'mobile.jpg',type='jpeg',quality=88, full_page=True)
     assert m.evaluate('document.body.scrollWidth<=innerWidth')
     m.locator('#gesture').select_option(str(m.locator('#gesture option').count()-1));before=fingerprint(m);m.get_by_role('button',name='翻转这遍梳划').tap();assert fingerprint(m)!=before
-    print(json.dumps({'chromium':browser.version,'geometry':'200 × 120 mm','prints':prints,'draft':changed,'reopened':fingerprint(r),'page_errors':errors,'mobile_overflow':False,'invalid_recipe':'rejected; prior pixels retained'},ensure_ascii=False,indent=2))
+    print(json.dumps({'chromium':browser.version,'geometry':'200 × 120 mm','prints':prints,'press_original':press_original,'press_reloaded_edit':press_reload,'draft':changed,'reopened':fingerprint(r),'page_errors':errors,'mobile_overflow':False,'invalid_recipe':'rejected; prior pixels retained'},ensure_ascii=False,indent=2))
     assert not errors
     browser.close()
