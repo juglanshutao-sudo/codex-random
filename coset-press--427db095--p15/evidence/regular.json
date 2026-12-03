@@ -1,0 +1,255 @@
+{
+  "format": "coset-press/1",
+  "presentation": {
+    "generators": "st",
+    "relators": [
+      "ss",
+      "ttt",
+      "stst"
+    ],
+    "subgroup": []
+  },
+  "limit": 256,
+  "status": "closed",
+  "index": 6,
+  "columns": "sStT",
+  "live_ids": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    10
+  ],
+  "table": [
+    [
+      2,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      1,
+      5,
+      6
+    ],
+    [
+      6,
+      6,
+      4,
+      1
+    ],
+    [
+      5,
+      5,
+      1,
+      3
+    ],
+    [
+      4,
+      4,
+      6,
+      2
+    ],
+    [
+      3,
+      3,
+      2,
+      5
+    ]
+  ],
+  "first_unknown": null,
+  "trace": [
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "s",
+      "new": 2
+    },
+    {
+      "op": "define",
+      "source": 2,
+      "letter": "s",
+      "new": 3
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 3,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 1
+      }
+    },
+    {
+      "op": "define",
+      "source": 1,
+      "letter": "t",
+      "new": 4
+    },
+    {
+      "op": "define",
+      "source": 4,
+      "letter": "t",
+      "new": 5
+    },
+    {
+      "op": "define",
+      "source": 5,
+      "letter": "t",
+      "new": 6
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 6,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 1
+      }
+    },
+    {
+      "op": "define",
+      "source": 2,
+      "letter": "t",
+      "new": 7
+    },
+    {
+      "op": "define",
+      "source": 7,
+      "letter": "s",
+      "new": 8
+    },
+    {
+      "op": "define",
+      "source": 8,
+      "letter": "t",
+      "new": 9
+    },
+    {
+      "op": "merge",
+      "keep": 1,
+      "drop": 9,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 1
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 5,
+      "drop": 8,
+      "reason": {
+        "kind": "column",
+        "source": 1,
+        "letter": "T"
+      }
+    },
+    {
+      "op": "define",
+      "source": 7,
+      "letter": "t",
+      "new": 10
+    },
+    {
+      "op": "define",
+      "source": 10,
+      "letter": "t",
+      "new": 11
+    },
+    {
+      "op": "merge",
+      "keep": 2,
+      "drop": 11,
+      "reason": {
+        "kind": "relators",
+        "number": 1,
+        "start": 2
+      }
+    },
+    {
+      "op": "define",
+      "source": 4,
+      "letter": "s",
+      "new": 12
+    },
+    {
+      "op": "define",
+      "source": 12,
+      "letter": "t",
+      "new": 13
+    },
+    {
+      "op": "merge",
+      "keep": 2,
+      "drop": 13,
+      "reason": {
+        "kind": "relators",
+        "number": 2,
+        "start": 2
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 10,
+      "drop": 12,
+      "reason": {
+        "kind": "column",
+        "source": 2,
+        "letter": "T"
+      }
+    },
+    {
+      "op": "define",
+      "source": 10,
+      "letter": "s",
+      "new": 14
+    },
+    {
+      "op": "merge",
+      "keep": 4,
+      "drop": 14,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 4
+      }
+    },
+    {
+      "op": "define",
+      "source": 5,
+      "letter": "s",
+      "new": 15
+    },
+    {
+      "op": "define",
+      "source": 15,
+      "letter": "s",
+      "new": 16
+    },
+    {
+      "op": "merge",
+      "keep": 5,
+      "drop": 16,
+      "reason": {
+        "kind": "relators",
+        "number": 0,
+        "start": 5
+      }
+    },
+    {
+      "op": "merge",
+      "keep": 7,
+      "drop": 15,
+      "reason": {
+        "kind": "column",
+        "source": 5,
+        "letter": "S"
+      }
+    }
+  ]
+}
