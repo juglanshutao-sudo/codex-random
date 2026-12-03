@@ -92,6 +92,37 @@ def main():
         job.write_text('{"ends": 1,"ends": 2}')
         cli(job, expected=2)
     print("PASS width quantization, explicit selection, output round trip, invalid jobs and capacity failure")
+    review = subprocess.check_output([sys.executable, "verify_v2.py"], cwd=ROOT, text=True)
+    assert review == (ROOT / "evidence/review-v2.txt").read_text()
+    print("PASS V1 reviewer challenges: no-solution recovery, display units, rounded near-tie")
+    for name, targets, golden, fmt in [
+        ("studio-16", ["8", "12", "16", "20"], "substitution-chart.txt", "text"),
+        ("metric-studio", ["7.5", "8", "8.5"], "metric-chart.csv", "csv"),
+    ]:
+        job = "examples/" + name + ".json"
+        assert cli(job, "--chart", *targets, "--format", fmt) == (ROOT / "evidence" / golden).read_text()
+        rows = json.loads(cli(job, "--chart", *targets, "--format", "json"))["chart"]
+        for t in targets:
+            group = [r for r in rows if Fraction(r["target"]) == Fraction(t)]
+            output = json.loads(cli(job, "--target", t, "--format", "json"))
+            assert [r["reed"] for r in group if r["status"] != "unavailable"] == [p["reed"] for p in output["ranked"]]
+            assert [r["reed"] for r in group if r["status"] == "unavailable"] == [p["reed"] for p in output["rejected"]]
+            for row in group:
+                if row["status"] == "unavailable":
+                    continue
+                sheet = json.loads(cli(job, "--target", t, "--reed", row["reed"], "--format", "json"))["sheet"]
+                loads = [r["load"] for r in sheet]
+                length = row["repeat_dents"]
+                assert loads[:min(12, length)] == row["sley_first_12"]
+                assert loads[:length] * row["repeat_count"] == loads
+                width = Fraction(row["width"])
+                assert sum(loads) / width == Fraction(row["achieved"])
+    cli("examples/studio-16.json", "--chart", "8", "8.0", expected=2)
+    cli("examples/studio-16.json", "--chart", "0", expected=2)
+    cli("examples/studio-16.json", "--chart", "8", "--reed", "ten", expected=2)
+    assert all(r["status"] == "unavailable" for r in json.loads(
+        cli("examples/impossible.json", "--chart", "8", "--format", "json", expected=3))["chart"])
+    print("PASS 7 chart targets × inventory matched independent single-target sheets, exact widths, repeat patterns and rejection diagnostics")
 
 
 if __name__ == "__main__":

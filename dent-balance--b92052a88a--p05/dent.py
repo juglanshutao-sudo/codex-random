@@ -9,6 +9,8 @@ import tempfile
 from dataclasses import dataclass
 from decimal import Decimal
 from fractions import Fraction
+from functools import partial
+from itertools import islice
 from pathlib import Path
 
 CM_PER_IN = Fraction(254, 100)
@@ -100,7 +102,7 @@ def read_job(path):
         else:
             usable = count(item["usable_dents"], where + " usable_dents")
         reeds.append(Reed(name, dpi, usable, count(item["max_per_dent"], where + " max_per_dent")))
-    return ends, epi, reeds
+    return ends, epi, target["unit"], reeds
 
 
 @dataclass(frozen=True)
@@ -150,7 +152,16 @@ def instructions(ends, plan):
         prior = now
 
 
-def render(stream, fmt, ends, target, plans, rejected, selected):
+def display(value):
+    """Nearest 0.0001 for a printed sheet; keep an explicit approximation mark."""
+    scale = 10000
+    rounded = (2 * value.numerator * scale + value.denominator) // (2 * value.denominator)
+    whole, digits = divmod(rounded, scale)
+    label = f"{whole}.{digits:04d}".rstrip("0").rstrip(".")
+    return label if value * scale == rounded else "≈" + label
+
+
+def render(stream, fmt, ends, target, target_unit, plans, rejected, selected):
     if fmt == "json":
         json.dump({"ends": ends, "target_epi": str(target), "ranked": [p.record() for p in plans],
                    "rejected": rejected, "selected": selected.reed.name if selected else None,
@@ -164,11 +175,14 @@ def render(stream, fmt, ends, target, plans, rejected, selected):
         if selected:
             writer.writerows(instructions(ends, selected))
         return
-    print(f"Warp: {ends} ends   Target: {target} ends/in", file=stream)
+    density_factor = SETT_UNITS[target_unit]
+    width_unit = "cm" if target_unit == "ends/cm" else "in"
+    print(f"Warp: {ends} ends   Target: {display(target / density_factor)} {target_unit}", file=stream)
     for rank, p in enumerate(plans, 1):
-        rec = p.record()
-        print(f"{rank}. {p.reed.name}   {p.epi} EPI   error {p.error} EPI   "
-              f"{rec['width_in']} in   {p.dents} dents   repeat {p.repeat}", file=stream)
+        width = p.dents / p.reed.dpi / WIDTH_UNITS[width_unit]
+        print(f"{rank}. {p.reed.name}   {display(p.epi / density_factor)} {target_unit}   "
+              f"error {display(p.error / density_factor)} {target_unit}   "
+              f"{display(width)} {width_unit}   {p.dents} dents   repeat {p.repeat}", file=stream)
     for reason in rejected:
         print(f"Unavailable: {reason['reed']}   capacity {reason['capacity_ends']} ends", file=stream)
     if selected:
@@ -183,42 +197,126 @@ def render(stream, fmt, ends, target, plans, rejected, selected):
             print(f"{row['dent']:>4}     {span:<16}  {row['load']:>4}    {row['ends_done']:>5}", file=stream)
 
 
+def compare(ends, target, reeds):
+    plans, rejected = [], []
+    for reed in reeds:
+        plan = plan_reed(ends, target, reed)
+        if plan is None:
+            rejected.append({"reed": reed.name, "capacity_ends": reed.usable * reed.capacity})
+        else:
+            plans.append(plan)
+    return sorted(plans, key=Plan.rank), rejected
+
+
+CHART_FIELDS = ("target", "unit", "rank", "reed", "status", "achieved", "error",
+                "width", "width_unit", "repeat_dents", "repeat_count", "sley_first_12",
+                "capacity_ends")
+
+
+def chart_rows(ends, targets, unit, reeds):
+    factor = SETT_UNITS[unit]
+    width_unit = "cm" if unit == "ends/cm" else "in"
+    for target in targets:
+        plans, rejected = compare(ends, target, reeds)
+        common = {"target": str(target / factor), "unit": unit, "width_unit": width_unit}
+        for index, p in enumerate(plans, 1):
+            prefix = islice(instructions(ends, p), min(12, p.repeat))
+            yield dict(common, rank=index, reed=p.reed.name,
+                       status="exact" if p.error == 0 else "nearest",
+                       achieved=str(p.epi / factor), error=str(p.error / factor),
+                       width=str(p.dents / p.reed.dpi / WIDTH_UNITS[width_unit]),
+                       repeat_dents=p.repeat, repeat_count=p.dents // p.repeat,
+                       sley_first_12=[r["load"] for r in prefix],
+                       capacity_ends=p.reed.usable * p.reed.capacity)
+        for reason in rejected:
+            yield dict(common, status="unavailable", **reason)
+
+
+def render_chart(stream, fmt, ends, targets, unit, reeds):
+    rows = chart_rows(ends, targets, unit, reeds)
+    if fmt == "json":
+        json.dump({"ends": ends, "chart": list(rows)}, stream, indent=2, ensure_ascii=False)
+        stream.write("\n")
+        return
+    if fmt == "csv":
+        writer = csv.DictWriter(stream, fieldnames=CHART_FIELDS, lineterminator="\n")
+        writer.writeheader()
+        for row in rows:
+            if "sley_first_12" in row:
+                row["sley_first_12"] = "-".join(map(str, row["sley_first_12"]))
+            writer.writerow(row)
+        return
+    print(f"Reed substitution chart | {ends} ends | density in {unit}", file=stream)
+    last = None
+    for r in rows:
+        if r["target"] != last:
+            last = r["target"]
+            print(f"\nTarget {display(Fraction(last))} {unit}", file=stream)
+        if r["status"] == "unavailable":
+            print(f"   {r['reed']}   unavailable: holds {r['capacity_ends']} ends", file=stream)
+            continue
+        pattern = "-".join(map(str, r["sley_first_12"]))
+        if r["repeat_dents"] > 12:
+            pattern += "-…"
+        print(f"{r['rank']}. {r['reed']}   {r['status']} {display(Fraction(r['achieved']))}   "
+              f"{display(Fraction(r['width']))} {r['width_unit']}   "
+              f"sley {pattern}   ({r['repeat_dents']} dents × {r['repeat_count']})", file=stream)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", type=Path, help="UTF-8 JSON warp specification")
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--chart", nargs="+", metavar="SETT",
+                      help="compare these target densities in the job's target unit")
+    view.add_argument("--target", metavar="SETT", help="use this density in the job's target unit")
     parser.add_argument("--reed", help="print this reed's plan (default: best ranked)")
     parser.add_argument("--format", choices=("text", "csv", "json"), default="text")
     parser.add_argument("-o", "--output", type=Path, help="save the result to a file")
+    parser.add_argument("--save-diagnostic", action="store_true",
+                        help="allow a no-solution JSON report to be written to --output")
     args = parser.parse_args(argv)
+    if args.save_diagnostic and (args.format != "json" or args.output is None):
+        parser.error("--save-diagnostic requires --format json and --output")
+    if args.chart and args.reed is not None:
+        parser.error("--chart compares all reeds; use --target and --reed for a worksheet")
     tmp = None
     try:
-        ends, target, reeds = read_job(args.job)
-        plans = []
-        rejected = []
-        for reed in reeds:
-            p = plan_reed(ends, target, reed)
-            if p is None:
-                rejected.append({"reed": reed.name, "capacity_ends": reed.usable * reed.capacity})
-            else:
-                plans.append(p)
-        plans.sort(key=Plan.rank)
-        selected = plans[0] if plans else None
-        if args.reed is not None:
-            selected = next((p for p in plans if p.reed.name == args.reed), None)
-            if selected is None:
-                raise ValueError(f"requested reed unavailable or unknown: {args.reed}")
+        ends, target, target_unit, reeds = read_job(args.job)
+        if args.chart:
+            targets = [rational(value, "chart target") * SETT_UNITS[target_unit] for value in args.chart]
+            if len(targets) != len(set(targets)):
+                raise ValueError("chart targets must be distinct")
+            output = partial(render_chart, fmt=args.format, ends=ends, targets=targets,
+                             unit=target_unit, reeds=reeds)
+            feasible = any(r.usable * r.capacity >= ends for r in reeds)
+        else:
+            if args.target is not None:
+                target = rational(args.target, "target") * SETT_UNITS[target_unit]
+            plans, rejected = compare(ends, target, reeds)
+            selected = plans[0] if plans else None
+            if args.reed is not None:
+                selected = next((p for p in plans if p.reed.name == args.reed), None)
+                if selected is None:
+                    raise ValueError(f"requested reed unavailable or unknown: {args.reed}")
+            output = partial(render, fmt=args.format, ends=ends, target=target,
+                             target_unit=target_unit, plans=plans, rejected=rejected, selected=selected)
+            feasible = bool(plans)
+        if not feasible:
+            print("No reed can hold this warp within its per-dent limit.", file=sys.stderr)
+            if (args.output and not args.save_diagnostic) or args.format == "csv":
+                return 3
         if args.output:
             if args.output.resolve() == args.job.resolve():
                 raise ValueError("output path must differ from the input job")
             with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="", delete=False,
                                              dir=args.output.parent) as fp:
                 tmp = Path(fp.name)
-                render(fp, args.format, ends, target, plans, rejected, selected)
+                output(fp)
             os.replace(tmp, args.output)
         else:
-            render(sys.stdout, args.format, ends, target, plans, rejected, selected)
-        if not plans:
-            print("No reed can hold this warp within its per-dent limit.", file=sys.stderr)
+            output(sys.stdout)
+        if not feasible:
             return 3
     except (OSError, ValueError) as exc:
         print(f"dent: {exc}", file=sys.stderr)

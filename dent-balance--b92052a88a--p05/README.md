@@ -38,7 +38,21 @@ python verify.py
 
 建议先核对排名，再用 `--reed` 点选实际上机的筘。表中 `dent` 从可用范围的左端起以 1 编号；`from_left` 从配线区左端起编号。按 `first_end` 到 `last_end` 取经线，`load` 是该齿根数，`ends_done` 是穿完这齿时的累计根数。空齿在终端显示 SKIP，CSV 的首末线号留空。离开织机时记下最后完成的齿号和累计数；回来后从下一行继续。奇数个剩余空位时，右端多留一格。居中与宽度均指计划使用的齿位范围，低密度时这个范围的边缘也可能为空齿。
 
-人读表与 JSON 把密度统一列为 ends/in、上筘宽度为英寸。精确分数有助于比较相近规格，乘 2.54 可把宽度换回厘米。CSV 只含选定筘的逐齿施工单。JSON 还含每把可行筘的排名、排除原因、所选筘、完整施工单。错误码 2 表示输入或输出错误，3 表示没有筘能容纳经线。使用 `-o` 会替换同名输出文件。
+人读表沿用工作单的目标密度单位，公制工作单同时列出厘米幅宽。最多显示四位小数，≈ 标记经过取整的结果。单份施工单 JSON 的 actual_epi、error_epi 与 width_in 始终保留精确英制分数，排名直接比较精确值。CSV 只含选定筘的逐齿施工单。JSON 还含每把可行筘的排名、排除原因、所选筘、完整施工单。错误码 2 表示输入或输出错误，3 表示没有筘能容纳经线。成功计划使用 `-o` 会替换同名输出文件。若所有筘都放不下，之前保存的施工单保持原样，新路径不会产生空文件。可以用 `python dent.py examples/impossible.json --format json` 查看每把筘容量。若需特意保存该诊断，运行 `python dent.py examples/impossible.json --format json --save-diagnostic -o no-plan.json`，该命令会替换指定的诊断文件，并且仍返回 3。
+
+## 制作现有筘的替代查表
+
+手头有几种目标密度可以接受时，以同一段真实经线和同一组筘制一张查表。
+
+```sh
+python dent.py examples/studio-16.json --chart 8 12 16 20
+python dent.py examples/studio-16.json --target 20 --reed ten --format csv -o weave-20.csv
+python dent.py examples/metric-studio.json --chart 7.5 8 8.5 --format csv -o my-chart.csv
+```
+
+密度按工作单中的单位解释。每个目标单独计算，读对应组内的排名、实际经密、幅宽及循环穿法。16 EPI 时 12 齿筘每三齿穿 1、2、1 根；同一段经线改为 20 EPI 时，10 齿筘每齿两根恰好达到目标。查表中 `0` 表示留空该齿。`exact` 表示精确达到目标，`nearest` 是该把筘可行的最接近密度。预览从第一齿起列出循环的前 12 齿；更长循环以省略号标记，使用 `--target` 和 `--reed` 可展开完整逐齿单。[四种目标的英制查表](evidence/substitution-chart.txt) 与 [三种目标的公制 CSV](evidence/metric-chart.csv) 提供可复核的样例。
+
+查表 CSV 和 JSON 的 achieved、error、width 都是对应 unit 和 width_unit 下的精确值。repeat_dents 是整轮齿数，repeat_count 是轮数，sley_first_12 记录从首齿开始的循环前缀。放不下经线的筘单独标为 unavailable，capacity_ends 给出原因。
 
 ## 两项实现难点
 
@@ -50,7 +64,7 @@ python verify.py
 | 直接查阅的参照 | 本项目追赶的能力 | 仍有的差距 |
 | --- | --- | --- |
 | [Handwoven 读者问答](https://handwovenmagazine.com/sleying-reed-specific-setts/) 有织者具体问 10/12 齿筘如何达到 16 EPI，作者说明均匀分摊并讨论布面条纹。 | 复算两组规格，打印每齿线号和周期，帮助比较可行穿法。 | 文章包含布面效果的经验判断。算法只量化上筘几何和分配。 |
-| [NY Handweavers Sley and Sett Charts](https://www.nyhandweavers.org/sley-sett-charts) 指导读者按筘号、目标经密查穿线次序。 | 将同一查询应用到给定总经线数和可用宽度，输出可执行次序。 | 传统图表便于快速浏览大量经密组合；当前一次计算一个目标。 |
+| [NY Handweavers Sley and Sett Charts](https://www.nyhandweavers.org/sley-sett-charts) 指导读者按筘号、目标经密查穿线次序。 | 将同一查询应用到给定总经线数和可用宽度，输出可执行次序。 | V3 支持一次浏览多个目标和现有筘，查表只覆盖本次输入的数值及固定经线总数。 |
 | [LoftyFiber Sett Charts](https://learning.loftyfiber.com/weaving-how-to/understanding-sett-sleying-reeds-and-raddles/english-imperial-sett-charts) 解释跳齿符号，并以 12 齿筘、8 EPI 示范。 | 打印可定位空齿和累计根数，复核案例中的空齿比例。 | 跳齿相位取决于现场起始选择，算法给出一种固定选择。 |
 
 上述资料直接显示查找替代筘与确定穿法的需求。对多把真实筘同时排名、按工作位置打印有限齿单，是本作品对需求的延伸。目前缺少织者实机试织反馈。计算假设经线区单一均匀经密、每个可用齿等宽且容许相同根数。筘齿物理厚度、额外边纱、织缩和纱线手感需由使用者考虑。
@@ -60,4 +74,6 @@ python verify.py
 [采录的原始数值](examples/source-facts.csv) 记录上述 Handwoven 和 LoftyFiber 各自公开的筘号及目标经密。仅重述数字事实；施工顺序由本软件独立计算。两份示范工作单自行设定经线总数为一英寸的用量，筘容量和可用宽度均为示范假设。[公制工作单](examples/metric-studio.json) 是原创合成边界例，包含放不下 119 根经线的小样筘。项目原创示例数据和计算结果按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。运行使用 Python 3 标准库，实测 CPython 3.12.14，依赖遵循 [PSF License](https://docs.python.org/3/license.html)。
 
 - **V0** 用一英寸、16 根线复算两种筘，保留两组完整序列和前缀偏差。运行 `python v0/probe.py` 可重现 [原始输出](evidence/v0.txt)。覆盖一英寸理论案例，尚未纳入有限幅宽和施工单。
-- **V1** 加入容量边界、精确公英制换算、多筘排名、按实物齿号居中输出、CSV 与 JSON 保存。运行 `python verify.py` 会重放 [10 齿施工单](evidence/ten.csv)、[跳齿](evidence/skip-8.json) 和 [公制案例](evidence/metric.json)，核对采录数字，与逐一枚举所有可用齿数的参考算法比对 2,448 个小案例。覆盖无解、重复字段、非法选择与输入文件保护。尚待独立审查及实机验证。
+- **V1** 加入容量边界、精确公英制换算、多筘排名、按实物齿号居中输出、CSV 与 JSON 保存。运行 `python verify.py` 会重放 [10 齿施工单](evidence/ten.csv)、[跳齿](evidence/skip-8.json) 和 [公制案例](evidence/metric.json)，核对采录数字，与逐一枚举所有可用齿数的参考算法比对 2,448 个小案例。覆盖无解、重复字段、非法选择与输入文件保护。当时未保护无解时的输出文件，且公制工作单显示英制分数。
+- **V2** 复现冻结版本 8afa9e08 的两条审查意见。21 根线和两个容量各为 4 根的筘，在返回 3 后把以前的 CSV 替换为表头。当前先判断可行性，再进入原子写文件操作；使用明确选项才会把无解 JSON 存为诊断。另一意见涉及公制输出，现从 target.unit 决定人读单位，排序保持精确。原来排名首位的 `2159/100 EPI、700/127 in` 显示为 `8.5 ends/cm、14 cm`。运行 `python verify_v2.py` 可重放两个问题、无既存文件、明确保存诊断和精确排序反例。见 [V2 实测原始结果](evidence/review-v2.txt)。
+- **V3** 依据 NY Handweavers 的多种经密查表惯例，加入多目标的有限幅宽替代查表、带重复次数的穿法预览和选定目标的施工单导出。V2 只列单一目标的候选次序与周期长度。V3 的七组目标在两份样例上逐项对照单目标施工单，穿法循环、实际宽度、容量排除和精确密度全部核验。见 [总验收输出](evidence/verification.txt)。仍待独立复验和实机反馈。
