@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-b2cfc3913f-P16",
+  "batch_id": "20261202-b2cfc3913f",
+  "slot": "P16",
+  "owner": "/root/p16",
+  "path": "contour-field--b2cf--p16",
+  "title": "轮廓距离铸模 · Contour Field",
+  "category": "G",
+  "core_mechanism": "解析二次曲线驻点搜索、有效填充边界选择与半开绕数扫描，输出单通道纹理及多尺度重建误差。",
+  "status": "V1 已冻结，待独立评审",
+  "version": "V1",
+  "run": "python -B contour.py bake examples/keel.json cast --size 48 --range 6 --proof 18 48 144",
+  "demo": "demo/proof-plate.png",
+  "review": null,
+  "keywords": ["二次贝塞尔","有符号距离场","轮廓填充","纹理重建","矢量字形"],
+  "exploratory": true,
+  "reference_comparison": "evidence/references.md",
+  "verification_commands": [
+    ["{python}", "-B", "-m", "unittest", "-v"],
+    ["{python}", "-B", "evidence/v0_trial.py"]
+  ]
+}
