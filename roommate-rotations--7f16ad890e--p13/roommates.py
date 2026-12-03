@@ -6,7 +6,9 @@ from pathlib import Path
 import sys
 import tempfile
 
-from irving import solve, validate
+from audit import audit
+from irving import solve
+from profiles import validate
 from oracle import blocking_pairs, enumerate_stable
 
 
@@ -81,6 +83,10 @@ def main(argv=None):
     trace = sub.add_parser("replay", help="核对保存的确定性轨迹并还原指定步后的短表")
     trace.add_argument("trace", type=Path)
     trace.add_argument("--step", type=int, help="0 表示初始表")
+    proof = sub.add_parser("audit", help="从外部原表逐条检查证书规则，解释某人的候选如何删去")
+    proof.add_argument("profile", type=Path)
+    proof.add_argument("trace", type=Path)
+    proof.add_argument("--person", help="显示该成员每条删边的原始名次原因")
     for command, description in [("check", "扫描原始排名给出全部阻塞对"), ("enumerate", "穷举至多十人的所有完美配对")]:
         cmd = sub.add_parser(command, help=description)
         cmd.add_argument("profile", type=Path)
@@ -98,6 +104,10 @@ def main(argv=None):
             render(saved, args.step)
             return 0
         profile = validate(load(args.profile))
+        if args.cmd == "audit":
+            summary = audit(profile, load(args.trace), args.person)
+            print(json.dumps(summary, ensure_ascii=False, indent=2))
+            return 0
         if args.cmd == "solve":
             report = solve(profile)
             if args.save:

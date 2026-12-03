@@ -5,17 +5,35 @@ from itertools import chain
 from oracle import blocking_pairs
 
 
-def validate(profile):
-    if not isinstance(profile, dict) or len(profile) < 2 or len(profile) % 2:
-        raise ValueError("偏好须为对象且人数为大于零的偶数")
-    names = set(profile)
-    if any(not isinstance(p, str) or not p.strip() or not p.isprintable() for p in names):
-        raise ValueError("成员名须为非空可打印字符串")
-    for p, row in profile.items():
-        if (not isinstance(row, list) or len(row) != len(names) - 1
-                or any(not isinstance(q, str) for q in row) or set(row) != names - {p}):
-            raise ValueError(f"{p} 的一行须把其他所有人各列一次，顺序表示严格偏好")
-    return {p: list(profile[p]) for p in sorted(profile)}
+from profiles import validate
+
+
+class Shortlist:
+    """Keep both directions of every live row link, including its endpoints."""
+    def __init__(self, row):
+        self.first, self.last = row[0], row[-1]
+        self.after = dict(zip(row, row[1:] + [None]))
+        self.before = dict(zip(row, [None] + row[:-1]))
+
+    def __len__(self):
+        return len(self.after)
+
+    def successors(self, name):
+        name = self.after[name]
+        while name is not None:
+            yield name
+            name = self.after[name]
+
+    def remove(self, name):
+        left, right = self.before.pop(name), self.after.pop(name)
+        if left is None:
+            self.first = right
+        else:
+            self.after[left] = right
+        if right is None:
+            self.last = left
+        else:
+            self.before[right] = left
 
 
 def prune(table, offers):
@@ -23,7 +41,7 @@ def prune(table, offers):
     deleted = {}
     for sender, receiver in offers:
         row = table[receiver]
-        for worse in row[row.index(sender) + 1:]:
+        for worse in row.successors(sender):
             pair = tuple(sorted([receiver, worse]))
             deleted[pair] = None
     for a, b in deleted:
@@ -38,15 +56,15 @@ def find_rotation(table, start):
     while p not in visits:
         visits[p] = len(path)
         path.append(p)
-        second = table[p][1]
-        p = table[second][-1]
+        second = table[p].after[table[p].first]
+        p = table[second].last
     cycle = path[visits[p]:]
-    return path[:visits[p]], [[x, table[x][0], table[x][1]] for x in cycle]
+    return path[:visits[p]], [[x, table[x].first, table[x].after[table[x].first]] for x in cycle]
 
 
 def solve(profile):
     profile = validate(profile)
-    table = {p: row.copy() for p, row in profile.items()}
+    table = {p: Shortlist(row) for p, row in profile.items()}
     events = []
     report = {"format": "roommates-1", "profile": profile, "events": events}
     queue, held = deque(profile), {}
@@ -59,7 +77,7 @@ def solve(profile):
 
     while queue:
         sender = queue.popleft()
-        receiver = table[sender][0]
+        receiver = table[sender].first
         displaced = held.get(receiver)
         if displaced is not None:
             queue.append(displaced)
@@ -74,7 +92,7 @@ def solve(profile):
     while True:
         start = next((p for p, row in table.items() if len(row) > 1), None)
         if start is None:
-            pairs = [[p, row[0]] for p, row in table.items() if p < row[0]]
+            pairs = [[p, row.first] for p, row in table.items() if p < row.first]
             if blocking_pairs(profile, pairs):
                 raise RuntimeError("内部验证发现阻塞对")
             report["result"] = {"status": "stable", "pairs": pairs}

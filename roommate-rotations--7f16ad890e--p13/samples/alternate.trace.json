@@ -1,0 +1,107 @@
+{
+  "format": "roommates-1",
+  "profile": {
+    "A": [
+      "B",
+      "D",
+      "C"
+    ],
+    "B": [
+      "C",
+      "A",
+      "D"
+    ],
+    "C": [
+      "D",
+      "B",
+      "A"
+    ],
+    "D": [
+      "A",
+      "C",
+      "B"
+    ]
+  },
+  "events": [
+    {
+      "kind": "offer",
+      "sender": "A",
+      "receiver": "B",
+      "displaced": null,
+      "deleted": [
+        [
+          "B",
+          "D"
+        ]
+      ]
+    },
+    {
+      "kind": "offer",
+      "sender": "B",
+      "receiver": "C",
+      "displaced": null,
+      "deleted": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    {
+      "kind": "offer",
+      "sender": "C",
+      "receiver": "D",
+      "displaced": null,
+      "deleted": []
+    },
+    {
+      "kind": "offer",
+      "sender": "D",
+      "receiver": "A",
+      "displaced": null,
+      "deleted": []
+    },
+    {
+      "kind": "phase1-complete"
+    },
+    {
+      "kind": "rotation",
+      "tail": [],
+      "cycle": [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "D",
+          "A",
+          "C"
+        ]
+      ],
+      "deleted": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "D",
+          "A"
+        ]
+      ]
+    }
+  ],
+  "result": {
+    "status": "stable",
+    "pairs": [
+      [
+        "D",
+        "C"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ]
+  }
+}
