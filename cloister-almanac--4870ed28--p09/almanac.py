@@ -77,16 +77,16 @@ def legend(p,year):
     txt(p,35,419,"02    TEN DIGIT PATTERNS",10,"cobo",TIDE)
     for n in range(10):
         x=55+n*53
-        glyph(p,x,466,n,4.7)
+        glyph(p,x,466,n,6.3)
         txt(p,x-3,501,str(n),12,"cobo")
     chinese(p,35,532,"图中只看右上角。向左翻得十位，向下翻得百位，两次翻得千位。",12)
-    chinese(p,35,554,"0 表示这一角空白。左侧第一根裸干仅示意空角。",12)
+    chinese(p,35,554,"0 为空角。4 只有上挑斜笔，5 另有顶横封口。",13)
     lines(p,[[(35,584),(560,584)]],TIDE,.6)
     diamond(p,43,615,5)
     txt(p,56,619,"03    THE SEALED LETTER",10,"cobo",RUST)
     chinese(p,35,650,"每月找一枚菱印，读出日期的上两角，再把日数换成字母。",13)
     chinese(p,35,676,"A = 1，B = 2，依次至 Z = 26。十二页合读，按 4 / 3 / 5 断词。",12)
-    chinese(p,35,720,"闰年二月的最后一天用双短线标出。插画中尺上的红线为本月水面。",11)
+    chinese(p,35,720,"闰年二月的最后一天用双短线标出。室外插画中尺上的红线标记水面。",11)
     footer(p,"READ IN MONTH ORDER  /  JANUARY TO DECEMBER","KEY  /  00")
 
 
@@ -123,11 +123,12 @@ def month_page(p,year,m,weekstart):
     reading=f"GAUGE  {level:02} / 12" if m < 11 else ("STAVE IN STORAGE" if m==11 else "STAVE AT HOME")
     txt(p,403,356,reading,11,"cobo",TIDE)
     chinese(p,35,389,story,12)
-    grid(p,year,m,weekstart,35,435,525,49,4.4)
-    diamond(p,40,765,3)
-    chinese(p,50,769,"当月信印",9,RUST)
+    grid(p,year,m,weekstart,35,435,525,49,5.65)
+    diamond(p,40,765,4)
+    chinese(p,51,770,"当月信印",12,INK)
+    chinese(p,342,770,"读印法见书册第 2 页 →",15,INK)
     if m==2 and calendar.isleap(year):
-        chinese(p,140,769,"双短线为闰日",9,RUST)
+        chinese(p,135,770,"双短线为闰日",12,INK)
     footer(p,"THE FERRY KEEPER'S ALMANAC",f"PLATE  /  {m:02}")
 
 
@@ -145,12 +146,12 @@ def broadside(p,year,weekstart):
         lines(p,[[(x,y),(x+349,y)]],INK,.9)
         txt(p,x,y+34,calendar.month_name[m],31,"tiro")
         chinese(p,x+296,y+31,han,17,RUST)
-        grid(p,year,m,weekstart,x,y+56,349,28.5,2.95,True)
+        grid(p,year,m,weekstart,x,y+56,349,28.5,3.4,True)
     lines(p,[[(48,1440),(1141,1440)]],INK,1.3)
     txt(p,48,1484,"A key to the watermarks",34,"tiit")
     for n in range(10):
         x=62+n*45
-        glyph(p,x,1531,n,4)
+        glyph(p,x,1531,n,5.5)
         txt(p,x-3,1566,str(n),11,"cobo")
     chinese(p,48,1602,"依右上角字形翻向其余三角。0 为空角。",16)
     glyph(p,584,1515,1231,10)
@@ -160,6 +161,46 @@ def broadside(p,year,weekstart):
     chinese(p,654,1581,"依月份读菱印日期，按 A = 1 至 Z = 26 换字母。",17)
     chinese(p,632,1616,"十二字母按 4 / 3 / 5 分词，可读出守尺人的信。",17)
     txt(p,48,1649,"WALL PLATE   /   CISTERCIAN DATE STAVES",12,"cobo",TIDE)
+
+
+def field_card(p):
+    """One-sided A4 insert. Fold the unprinted faces together for an A5 two-face key."""
+    txt(p,35,35,"FERRY ARCHIVE   /   FIELD KEY",10,"cobo",TIDE)
+    txt(p,475,35,"SIDE  A",10,"cobo",TIDE)
+    lines(p,[[(35,45),(560,45)]],INK,.7)
+    chinese(p,35,86,"四角译码尺",31)
+    chinese(p,35,110,"选中所在角，横向比笔形，到栏顶读数。四行已经翻好方向。",13)
+    positions=[("日个位","右上",1),("日十位","左上",10),
+               ("月个位","右下",100),("月十位","左下",1000)]
+    for n in range(10):
+        x=128+45.3*n
+        txt(p,x-4,142,str(n),15,"cobo",RUST)
+    for i,(label,corner,place) in enumerate(positions):
+        y=177+i*57
+        lines(p,[[(35,y-23),(560,y-23)]],TIDE,.55)
+        chinese(p,35,y,label,14)
+        chinese(p,35,y+16,corner,10,TIDE)
+        for n in range(10):
+            glyph(p,128+45.3*n,y,n*place,6.5)
+    chinese(p,35,392,"0 为空角。4 有一条斜笔，5 的斜笔和顶横围成三角。",13)
+    fold=[[(a,421),(min(560,a+7),421)] for a in range(35,560,13)]
+    lines(p,fold,RUST,.8)
+    chinese(p,35,443,"单面印刷，沿虚线向背面折。",10,TIDE)
+    txt(p,475,443,"SIDE  B",10,"cobo",TIDE)
+    chinese(p,35,491,"守尺人的收信簿",30)
+    chinese(p,35,519,"每月抄下菱印的日数，再依 A=1 至 Z=26 换成字母。",14)
+    txt(p,35,544,"A=1     E=5     J=10     O=15     T=20     Z=26",13,"cobo",TIDE)
+    month=1
+    for row,count in enumerate((4,3,5)):
+        y=576+row*83
+        chinese(p,35,y+22,"日数",11)
+        chinese(p,35,y+44,"字母",11)
+        for col in range(count):
+            x=98+col*94
+            chinese(p,x,y,f"{month:02} 月",12,RUST)
+            lines(p,[[(x,y+23),(x+64,y+23)],[(x,y+45),(x+64,y+45)]],TIDE,.7)
+            month+=1
+    chinese(p,35,819,"顺次读三行，便是木尺留给下一位读者的话。",13)
 
 
 def save_doc(doc,path,title):
@@ -179,11 +220,17 @@ def publish(year,week_start,out):
     legend(leaf(doc),year)
     for m in range(1,13):
         month_page(leaf(doc),year,m,weekstart)
+    for page_number in range(2,14):
+        doc[page_number].insert_link({"kind":fitz.LINK_GOTO,"page":1,
+            "from":fitz.Rect(335,746,559,785),"to":fitz.Point(0,45)})
     book=out/"book.pdf"
     save_doc(doc,book,f"{year} · The Ferry Keeper's Almanac")
     doc=fitz.open()
     broadside(leaf(doc,1190,1684),year,weekstart)
     save_doc(doc,out/"wall.pdf",f"{year} · Wall almanac")
+    doc=fitz.open()
+    field_card(leaf(doc))
+    save_doc(doc,out/"field-key.pdf","四角译码尺 · Field key")
     with fitz.open(book) as doc:
         for i,name in [(0,"cover"),(3,"february")]:
             doc[i].get_pixmap(matrix=fitz.Matrix(1.45,1.45)).save(out/(name+".png"))

@@ -41,6 +41,8 @@ def proofs():
         glyph(p,454+(j+1)%7*50,457+(j+1)//7*19,201+j,1.65,RUST if j==4 else INK)
     p.get_pixmap(matrix=fitz.Matrix(1.1,1.1)).save(out/'design-studies.png')
     doc.close()
+    with fitz.open(ROOT/'edition/field-key.pdf') as doc:
+        doc[0].get_pixmap(matrix=fitz.Matrix(1.1,1.1)).save(out/'field-key.png')
     with fitz.open(ROOT/'edition/wall.pdf') as doc:
         doc[0].get_pixmap(matrix=fitz.Matrix(.7,.7)).save(out/'wall-proof.png')
     with fitz.open(ROOT/'edition/book.pdf') as book,fitz.open() as comp:
@@ -56,6 +58,9 @@ def proofs():
             txt(page,x+26,y+114,LEAVES[m-1][0],14,'tiit')
         page.get_pixmap().save(out/'twelve-plates.png')
         book[1].get_pixmap(matrix=fitz.Matrix(1,1)).save(out/'key-proof.png')
+        # Feb 4 and 5 on the 2028 Monday-first reference plate, at 357 px/page.
+        book[3].get_pixmap(matrix=fitz.Matrix(.6,.6),clip=fitz.Rect(360,440,502,495),
+                           colorspace=fitz.csGRAY).save(out/'reduction-after.png')
 
 if __name__=='__main__':
     proofs()

@@ -47,12 +47,35 @@ class PressTest(unittest.TestCase):
                 with fitz.open(Path(target)/'book.pdf') as doc:
                     self.assertEqual(len(doc),14)
                     for month in range(1,13):
-                        self.verify_grid(doc[month+1],year,month,offset,35,435,525,49,4.4)
+                        page=doc[month+1]
+                        self.assertIn("读印法见书册第",page.get_text())
+                        self.assertEqual([(link['kind'],link['page']) for link in page.get_links()],
+                                         [(fitz.LINK_GOTO,1)])
+                        self.verify_grid(doc[month+1],year,month,offset,35,435,525,49,5.65)
+                with fitz.open(Path(target)/'field-key.pdf') as card:
+                    self.verify_card(card[0])
                 with fitz.open(Path(target)/'wall.pdf') as doc:
                     for m in range(1,13):
                         x=48+((m-1)%3)*372
                         y=510+((m-1)//3)*245
-                        self.verify_grid(doc[0],year,m,offset,x,y,349,28.5,2.95)
+                        self.verify_grid(doc[0],year,m,offset,x,y,349,28.5,3.4)
+
+    def verify_card(self,page):
+        symbols=[p for p in page.get_drawings()
+                 if abs((p['width'] or 0)-.43*6.5)<.001 and p['type']=='s']
+        self.assertEqual(len(symbols),40)
+        for idx,symbol in enumerate(symbols):
+            row,col=divmod(idx,10)
+            cx,cy=128+45.3*col,177+57*row
+            seg=[]
+            for kind,a,b in symbol['items']:
+                self.assertEqual(kind,'l')
+                seg.append(tuple(round(v/6.5) for v in (a.x-cx,a.y-cy,b.x-cx,b.y-cy)))
+            if col:
+                self.assertEqual(decode(seg),col*10**row)
+            else:
+                self.assertEqual(seg,[(0,-3,0,3)])
+        self.assertIn("收信簿",page.get_text())
 
     def verify_grid(self,page,year,month,offset,x,y,w,rh,scale):
         # Read actual PDF path operators in each expected cell, including blank positions.

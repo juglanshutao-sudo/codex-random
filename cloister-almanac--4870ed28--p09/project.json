@@ -3,13 +3,20 @@
   "title": "四向书历 · The Ferry Keeper's Almanac",
   "category": "A",
   "owner": "/root/p09",
-  "version": "V1",
-  "status": "V1 已出版，待独立审查",
+  "version": "V3",
+  "status": "V3 已出版并由作者重读，交独立复验",
   "core_mechanism": "以共用主干四象限笔画编写月日，可逆解读闰年与平年。按月份寻找菱印，从日期解出守尺人的信。",
-  "keywords": ["艺术家书", "生成版画", "熙笃数字", "日期密码"],
+  "keywords": [
+    "艺术家书",
+    "生成版画",
+    "熙笃数字",
+    "日期密码"
+  ],
   "run": "python almanac.py publish",
   "demo": "edition/book.pdf",
   "poster": "edition/wall.pdf",
   "evidence": "evidence/process.md",
-  "test": "python test_almanac.py"
+  "test": "python test_almanac.py",
+  "field_key": "edition/field-key.pdf",
+  "revision": "evidence/revision.md"
 }
