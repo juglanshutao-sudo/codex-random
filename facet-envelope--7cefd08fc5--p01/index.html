@@ -12,8 +12,8 @@
 <section class="panel"><h2>Energy controls</h2><label for="family">Family to vary</label><select id="family"></select><div class="valrow"><label for="slider">Energy multiplier</label><output id="out"></output></div>
 <input type="range" min=".5" max="1.7" step=".005" value="1" id="slider">
 <div class="ends"><span>0.50×</span><span>1.70×</span></div>
-<div class="numbers" aria-live="polite"><div><b id="count"></b><small>active edges</small></div><div><b id="area"></b><small>area (u²)</small></div></div></section></div>
-<section class="trace"><div class="sectionhead"><h2>Facet survival</h2><span>Selected share of perimeter</span></div><svg id="trace" viewBox="0 0 620 92" role="img" aria-label="Perimeter fraction across the energy multiplier sweep"></svg><div id="events"></div></section>
+<div class="numbers" aria-live="polite"><div><b id="count"></b><small>active edges</small></div><div><b id="area"></b><small>area (u²)</small></div></div><p id="shortest"></p></section></div>
+<section class="trace"><div class="sectionhead"><h2>Facet survival</h2><span>Selected share of perimeter</span></div><svg id="trace" viewBox="0 0 620 92" role="img" aria-label="Perimeter fraction across the energy multiplier sweep"></svg><div id="events"></div><div class="phase-controls"><label for="phase">Inspect phase</label><select id="phase"><option value="">Choose an energy interval</option></select><button id="split">Load split diagonal energies</button></div></section>
 <details><summary>Edit directed edges</summary><label for="editor">One direction per line · angle in degrees, energy, family</label><textarea id="editor" rows="8" spellcheck="false"></textarea><button id="apply">Apply directions</button><p role="alert" id="error"></p></details>
 <details><summary>Inspect edge measurements</summary><table><thead><tr><th>Normal</th><th>Family</th><th>Energy</th><th>Length (u)</th></tr></thead><tbody id="table"></tbody></table></details>
 </main><script type="module" src="app.mjs"></script></html>

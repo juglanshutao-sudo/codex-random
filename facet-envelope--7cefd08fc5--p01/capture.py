@@ -32,7 +32,17 @@ with sync_playwright() as p:
         assert page.locator('#out').inner_text() == '1.005×'
         slider.fill(multiplier)
         assert page.locator('#count').inner_text()==str(count)
-        page.screenshot(path=out/(name+'.png'))
+        page.get_by_text('Load split diagonal energies').click()
+        options=page.locator('#phase option')
+        options.nth(8).wait_for(state='attached')
+        assert options.count()==9,options.count()
+        page.locator('#phase').select_option(index=2)
+        assert page.locator('#count').inner_text()=='5'
+        assert page.locator('#out').inner_text()=='0.705696×'
+        page.locator('h1').scroll_into_view_if_needed()
+        page.evaluate('window.scrollTo(0,0)')
+        page.screenshot(path=out/(name+'.png'),full_page=True)
+        count=5
         page.get_by_text('Edit directed edges',exact=True).click()
         editor=page.locator('#editor')
         original=editor.input_value()
@@ -46,7 +56,7 @@ with sync_playwright() as p:
         assert page.locator('#count').inner_text()=='8' and not page.locator('#error').inner_text()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors, errors
-        print(name,width,height,'slider, invalid recovery, imported family, layout passed')
+        print(name,width,height,'slider, invalid recovery, seven events, narrow five-edge phase, imported family, layout passed')
         page.close()
     browser.close()
 server.shutdown()

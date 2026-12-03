@@ -8,7 +8,7 @@ function mark(root,type,attrs,label) {
   root.append(el);
   return el;
 }
-let rows = await (await fetch('./examples/square.json')).json(), trace;
+let rows = await (await fetch('./examples/square.json')).json(), trace, phaseFactor=null, profile=[];
 function drawShape(s,family) {
   const svg=$('crystal');
   svg.replaceChildren();
@@ -30,7 +30,7 @@ function drawShape(s,family) {
       {stroke:r.family===family?'#98451d':'#216356','stroke-width':3.2,'stroke-linecap':'round'});
   }
   line(-4,0,4,0,{stroke:'#243c33'}); line(0,-4,0,4,{stroke:'#243c33'});
-  mark(svg,'text',{x:-170,y:115,fill:'#47594f','font-size':9},'Scale bar');
+  mark(svg,'text',{x:-170,y:115,fill:'#47594f','font-size':9},'Scale');
   line(-122,111,-82,111,{stroke:'#47594f','stroke-width':1.3});
   mark(svg,'text',{x:-77,y:115,fill:'#47594f','font-size':9},(40/zoom).toPrecision(2)+' u');
 }
@@ -48,20 +48,40 @@ function drawTrace(factor) {
   for(const value of [.5,.8,1.1,1.4,1.7])
     mark(svg,'text',{x:x(value),y:86,'text-anchor':'middle',fill:'#47594f','font-size':11},value.toFixed(2));
   for(const e of trace.brackets) line(x(e.low),12,x(e.low),68,{'stroke-dasharray':'3 3',stroke:'#778475'});
-  mark(svg,'polyline',{fill:'none',stroke:'#98451d','stroke-width':2.4,points:trace.points.map(p=>[x(p.x),y(p.selectedLength/p.perimeter)].join(',')).join(' ')});
+  mark(svg,'polyline',{fill:'none',stroke:'#98451d','stroke-width':2.4,points:profile.map(p=>[x(p.x),y(p.selectedLength/p.perimeter)].join(',')).join(' ')});
   line(x(factor),11,x(factor),70,{stroke:'#243c33','stroke-width':1.2});
   const s=at(rows,$('family').value,factor);
   const share=s.faces.filter(r=>r.family===$('family').value).reduce((v,r)=>v+r.length,0)/s.perimeter;
   mark(svg,'circle',{cx:x(factor),cy:y(share),r:3.4,fill:'#98451d',stroke:'white'});
 }
 
+function phases(family) {
+  const cuts=[.5,...trace.brackets.map(b=>b.value),1.7];
+  const select=$('phase');
+  select.replaceChildren(new Option('Choose an energy interval',''));
+  const extra=[];
+  for(let i=1;i<cuts.length;i++){
+    const mid=(cuts[i-1]+cuts[i])/2;
+    const s=at(rows,family,mid);
+    select.add(new Option(cuts[i-1].toFixed(6)+' – '+cuts[i].toFixed(6)+'× · '+s.active.length+' edges',String(mid)));
+    for(const x of [cuts[i-1],mid,cuts[i]]) {
+      const p=at(rows,family,x);
+      extra.push({x,perimeter:p.perimeter,selectedLength:p.faces.filter(r=>r.family===family)
+        .reduce((sum,r)=>sum+r.length,0)});
+    }
+  }
+  profile=[...trace.points,...extra].sort((a,b)=>a.x-b.x);
+}
+
 function render(recompute=false) {
-  const family=$('family').value, factor=Number($('slider').value);
-  if(recompute) trace=sweep(rows,family);
+  const family=$('family').value, factor=phaseFactor??Number($('slider').value);
+  if(recompute){trace=sweep(rows,family); phases(family); }
   const s=at(rows,family,factor);
-  $('out').value=factor.toFixed(3)+'×'; $('count').textContent=s.active.length; $('area').textContent=s.area.toPrecision(4);
+  $('out').value=factor.toFixed(phaseFactor===null?3:6)+'×'; $('count').textContent=s.active.length; $('area').textContent=s.area.toPrecision(4);
+  const shortest=s.faces.filter(r=>r.length>0).reduce((a,b)=>a.length<=b.length?a:b);
+  $('shortest').textContent='Shortest edge · '+shortest.angle+'° normal · '+shortest.length.toPrecision(3)+' u';
   drawShape(s,family); drawTrace(factor);
-  $('events').textContent=trace.brackets.length?'Detected transitions at '+trace.brackets.map(e=>((e.low+e.high)/2).toFixed(6)+'×').join(' and '):'No transitions detected on this grid.';
+  $('events').textContent=trace.brackets.length?'Detected transitions at '+trace.brackets.map(e=>e.value.toFixed(6)+'×').join(', '):'No internal transitions found.';
   $('table').replaceChildren(...s.faces.map(r=>{
     const row=document.createElement('tr');
     for (const value of [r.angle+'°',r.family,r.energy.toPrecision(4),r.length.toPrecision(4)]) {
@@ -76,15 +96,15 @@ function setRows(input) {
   const family=names.includes('Diagonal')?'Diagonal':names[0];
   for (const name of names) { at(input,name,.5); at(input,name,1.7); }
   sweep(input,family); // Validate before replacing the last working experiment.
-  rows=input;
+  rows=input; phaseFactor=null;
   $('family').replaceChildren(...names.map(name=>new Option(name,name)));
   $('family').value=family; $('slider').value=1;
   render(true);
 }
 $('editor').value=rows.map(r=>[r.angle,r.energy,r.family].join(', ')).join('\n');
 setRows(rows);
-$('family').addEventListener('change',()=>render(true));
-$('slider').addEventListener('input',()=>render());
+$('family').addEventListener('change',()=>{phaseFactor=null;render(true);});
+$('slider').addEventListener('input',()=>{phaseFactor=null;$('phase').value='';render();});
 $('apply').addEventListener('click',()=>{
   try {
     const input=$('editor').value.trim().split(/\n/).map((s,i)=>{
@@ -97,3 +117,19 @@ $('apply').addEventListener('click',()=>{
 });
 
 window.matchMedia('(max-width:630px)').addEventListener('change',()=>render());
+
+$('phase').addEventListener('change',()=>{
+  phaseFactor=$('phase').value ? Number($('phase').value) : null;
+  if(phaseFactor!==null) $('slider').value=String(phaseFactor);
+  render();
+});
+$('split').addEventListener('click',async()=>{
+  try{
+    const response=await fetch('./examples/split.json');
+    if(!response.ok) throw Error('Could not load the split-energy example.');
+    const input=await response.json();
+    setRows(input);
+    $('editor').value=input.map(r=>[r.angle,r.energy,r.family].join(', ')).join('\n');
+    $('error').textContent='';
+  } catch(e) {$('error').textContent=e.message;}
+});
