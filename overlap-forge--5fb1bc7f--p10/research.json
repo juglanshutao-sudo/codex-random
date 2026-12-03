@@ -1,0 +1,36 @@
+{
+  "name": "Overlap Forge",
+  "slug": "overlap-forge",
+  "category": "G",
+  "user": "学习或调试代数表示的程序员",
+  "goal": "输入字符串等式，解释一个词为何能得到两个不同归约，尝试消除歧义",
+  "mechanism": "按短字典序定向等式，枚举临界词的真重叠、包含及自重叠；归约两个分支并将不相同正规词以有来由的新规则加入，重查闭包。",
+  "input": "有序有限字母表、原始等式、计算预算、待归约词",
+  "output": "派生规则及原始峰谷证书、实际 normal form、closed/budget 状态与未解峰",
+  "hard": "自重叠及嵌入包含去重；新增规则使旧峰的归约和闭包判定需要刷新",
+  "unknown": "某些输入无有限补全，规则数或中间长度会迅速上升",
+  "accept": "给非汇合系统展示不同分支、修复规则与最终闭包；故意压缩预算应返回未证；所有规则 shortlex 严格下降，独立核对证书记载的每步替换",
+  "difference": "overlap-court 侧重展示局部歧义。本题须产生并验证新规则、处理等长取向、预算中断及新峰重枚举。",
+  "conditions": "本地通用 Python 3；有限离线样本、原创算例或剧本；无远端服务依赖。",
+  "value": "基础系统语义与可解释验证",
+  "refs": [
+    {
+      "name": "KBMAG 2",
+      "url": "https://gap-packages.github.io/kbmag/doc/chap2.html",
+      "observation": "区分 confluence、ordering 和 maxeqns 等控制参数；据此要求输出停止原因。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    },
+    {
+      "name": "libsemigroups KB helpers",
+      "url": "https://libsemigroups.github.io/libsemigroups/group__knuth__bendix__helpers__group.html",
+      "observation": "给出规则含子词等判据，要求覆盖嵌入式重叠。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    },
+    {
+      "name": "Fighting for Equality",
+      "url": "https://theory.stanford.edu/~blynn/compiler/eq.html",
+      "observation": "用可执行示例连接临界对与 completion，适合对照推导透明度。",
+      "inspected": "2026-12-02 UTC 查阅文档、论文、规则书或源程序；未声称运行所引他项。"
+    }
+  ]
+}

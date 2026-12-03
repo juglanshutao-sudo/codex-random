@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "written_before": "V0 and V1 execution",
+  "quantity": "Saint-Venant torsion of solid isotropic free-warping rectangular prismatic bars",
+  "grid": {
+    "aspect_ratio": [
+      1,
+      1.25,
+      1.5,
+      2,
+      3,
+      4,
+      8,
+      10,
+      12,
+      16,
+      20,
+      32
+    ],
+    "short_side_intervals": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "long_side_intervals": "nearest integer to aspect_ratio * short_side_intervals",
+    "short_mm": 10,
+    "length_mm": 1000,
+    "shear_gpa": 26,
+    "torque_nm": 1
+  },
+  "reference": {
+    "type": "one-dimensional odd tanh series",
+    "terms": 128,
+    "error_bound": "sum_{k>N, k odd} k^-5 <= integral_M^infinity x^-5 dx = 1/(4 M^4), M=2*terms-1; multiply by short^4 * 64/pi^5 for J absolute bound"
+  },
+  "field_model": {
+    "equation": "-laplacian u=2 on a/b by 1, homogeneous Dirichlet boundary; scale u by b^2",
+    "integration": "J=2*sum(interior field)*dx*dy, an area trapezoid with zero boundaries",
+    "discretization": "5-point finite difference with separate dx and dy; diagonalized using the DST-I eigenpairs of the discrete operator"
+  },
+  "baselines": [
+    "thin-strip J=a*b^3/3",
+    "centroidal polar area moment Ip=a*b*(a^2+b^2)/12"
+  ],
+  "metric": "signed relative difference (candidate-reference)/reference. Independent outcomes for J and twist; compute twist using T*L/(G*J). Error thresholds below are on J.",
+  "decisions": [
+    {
+      "id": "H1",
+      "claim": "Measured thin-strip J relative error strictly decreases along the fixed ratio grid, exceeds 0.05 at ratio 10 and is below 0.05 at 20.",
+      "fail": "List each violated condition and the affected ratio(s)."
+    },
+    {
+      "id": "H2",
+      "claim": "Polar moment substitution overestimates J by at least 15% in every preregistered shape.",
+      "fail": "List every shape with delta<0.15."
+    },
+    {
+      "id": "Q1",
+      "claim": "Each 64-interval short-side grid agrees with the continuum series within 0.2% in absolute relative J.",
+      "fail": "List any failed shape; keep geometry approximation tests independent."
+    }
+  ],
+  "crossing": "Find first 5% downward crossing of thin-strip relative J error within the preregistered measured bracket by bisection (absolute ratio tolerance 1e-7); flag if no bracket or multiple crossings.",
+  "checks": [
+    "Square dimensionless J/(a*b^3)=0.1406 \u00b10.00005 and ratio 2=0.2287 \u00b10.00005 (source rounded tables)",
+    "Using side lengths scaled by s, J scales by s^4; interchange long/short leaves J unchanged",
+    "Compare discrete stencil residual with forcing; probe a one-interior-node grid with pencil-and-paper solution"
+  ],
+  "scope": "Numerical experiment; no fitted or measured material data. Free warping away from load introduction. Quantities explicitly converted between mm, GPa, N*m, mm^4, rad."
+}
