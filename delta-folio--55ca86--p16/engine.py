@@ -120,7 +120,11 @@ class Stream:
         self.frontier = 0
         self.pending = defaultdict(Counter)
         self.counts = Counter()
-        self.history = []
+        self._history = []
+
+    @property
+    def history(self):
+        return tuple(self._history)
 
     def update(self, time, name, values, count):
         if type(time) is not int or time < self.frontier:
@@ -161,7 +165,7 @@ class Stream:
             plus, minus, stats = self.engine.apply(removed, inserted)
             plus = sorted(f for f in plus if f[0] in self.program.outputs)
             minus = sorted(f for f in minus if f[0] in self.program.outputs)
-            self.history.append((t, plus, minus))
+            self._history.append((t, tuple(plus), tuple(minus)))
             record = {"time": t, "added": plus, "removed": minus, "maintenance": stats}
             if self.check:
                 from oracle import fixed_point
@@ -178,7 +182,7 @@ class Stream:
         if type(t) is not int or not 0 <= t < self.frontier:
             raise ValueError(f"snapshot {t!r} outside closed interval [0, {self.frontier})")
         rows = set()
-        for time, plus, minus in self.history:
+        for time, plus, minus in self._history:
             if time > t:
                 break
             rows.difference_update(minus)

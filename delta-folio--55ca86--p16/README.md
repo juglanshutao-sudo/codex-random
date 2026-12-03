@@ -11,7 +11,7 @@ python3 folio.py demo/dependency.dl demo/stream.jsonl --verify --at 2 --at 3
 python3 folio.py demo/dependency.dl demo/stdlib.jsonl --verify
 python3 experiment.py
 python3 v0/probe.py
-sha256sum -c evidence/v1.sha256
+sha256sum -c evidence/v2.sha256
 ~~~
 
 第一条命令中，输入的第一行实际属于时间 3。前沿推进到 1 时，程序只公布时间 0 的结果。读完后 `--at` 可查看任意已封闭历史整数时刻的全部输出。传入 `-` 可以读取标准输入，规则文件与事件流构成可重新打开的历史记录。[示例规则](demo/dependency.dl) · [乱序记录](demo/stream.jsonl) · [运行输出](evidence/demo-v1.jsonl)
@@ -69,3 +69,7 @@ V0 的支撑计数探针撤掉唯一外部种子后，把两个环成员错误�
 - Soufflé 教程的传递闭包示例用基础边和递归连接两条规则描述路径，还展示了带环样例。我们使用相同的最小固定点解释作静态语义参照，并额外验证撤回历史。语言支持范围与教程的代码生成优化均有差距。[Soufflé Tutorial](https://souffle-lang.github.io/tutorial)
 
 已验证的入口为 CLI 和 Python 的单线程内存接口。服务持久化、崩溃恢复和并发写入未实现。独立审查由项目外的评审执行。
+
+### V2 · 封闭历史归属与事件完整性
+
+独立评审在 V1 中修改订阅记录后，历史快照跟随变化。相反方向的两个同名 `signed_count` 还会随顺序改变解释。V2 在内部历史保存不可变差量，公开记录使用独立列表，公开历史访问器只返回不可变元组。JSONL 解码在提取时间和数量前拒绝所有重复字段，并报告物理行号。运行 `python3 regressions.py` 可重现新增、撤回、篡改、继续前进、多次历史查询与四个重复属性用例。正常演示与 V1 的逻辑结果一致。[原版复现](evidence/review-before.jsonl) · [修复后记录](evidence/review-v2.jsonl)

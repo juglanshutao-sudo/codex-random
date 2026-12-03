@@ -8,12 +8,21 @@ from engine import Stream
 from rules import Program
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f"duplicate field {key}")
+        fields[key] = value
+    return fields
+
+
 def replay(stream, lines):
     for line_num, s in enumerate(lines, 1):
         if not s.strip():
             continue
         try:
-            event = json.loads(s)
+            event = json.loads(s, object_pairs_hook=unique_fields)
             if not isinstance(event, dict):
                 raise ValueError("event must be a JSON object")
             if event.keys() == {"frontier"}:
