@@ -144,43 +144,43 @@
       "path": "roll-base--e4635f3d--p05"
     },
     {
-      "slug": "batch-flame",
-      "title": "烘焙对火 · Batch Flame",
+      "slug": "strip-break",
+      "title": "纸条断点 · Strip Break",
       "category": "C",
-      "purpose": "供咖啡烘焙师在两次成品表现不一致时，找出调火、温升与一爆时刻的可复核差异，修订下一锅的手工参考卡。",
-      "action": "导入两锅记录并查验豆温单位、采样间隙和一爆标记；以入豆或一爆锁定叠图，同时查看各自原始钟表时间；修正误记事件后保存版本，输出对照与下一锅参考卡。",
-      "mechanism": "把不规则采样的温度换成统一单位，按真实时间局部回归估计每分钟温升。选择事件只平移时间轴。对有界连续区间按秒比较温度与温升，分阶段统计偏差，回链到上一笔火力或风门记录。",
-      "io": "Artisan ALOG 或字段明确的日志 CSV、物理单位、参考锅及事件更正 → 逐秒差异 CSV、原始/对齐曲线、阶段表、可重开的人工修订与打印参考卡。",
-      "difference": "采样曲线有具体工艺事件和未采样区段。发酵比重记录簿计算比重换算，不关联入豆、一爆、下豆前后的控制事件。两个不同批次的例子只验证读取，不用于评价风味或建议火力量。",
+      "purpose": "供纸品测试员对一批纸条的纵向、横向恒速拉伸试验复算抗张强度、最大力处伸长及抗张能量吸收，标记应重做的试条。",
+      "action": "导入每根试条的力–伸长记录、方向、夹距、宽度、定量及试验员标记，确认预载和最大力区间；检视夹口断裂或打滑的人工记录，沿曲线复核积分面积，导出分方向的批次报告及重测清单。",
+      "mechanism": "在保留测量基线的前提下求峰值力，以给定宽度归一；按位移对力梯形积分至最大力，再按试条初始有效面积归一得到 TEA。以初始夹距换算伸长率，按纸张纵横向分组并保留每个剔除原因。",
+      "io": "力/伸长 CSV、方向、夹距、宽度、定量、异常描述 → 逐条强度和积分、MD/CD 批次统计、带峰值及面积的曲线与复测清单。",
+      "difference": "使用软性纸料试条的真实曲线进行方向分组与面积归一，与从尺寸反推折弯中性层及用周期计数估算疲劳均不同。",
       "hard": [
-        "非均匀采样、华氏温差、无效温标和探针掉线均会扭曲导数，必须显示支持点数和断段。",
-        "迟记的一爆会移动叠图原点和发展时间，但不能改写原始时间、设备记录或把重合的热曲线解释为相同风味。"
+        "不规则位移点及卸载尾部必须保留区分，ISO 1924-2 的 TEA 截止最大力，不能把峰后拉断尾部一并积分。",
+        "夹口破坏与打滑不能仅由力图自动确定，以实验员观察及曲线提示共同裁决，保存剔除前后组均值。"
       ],
-      "risk": "探针位置、机器和投豆量影响曲线可比性。工况不匹配时明确写入对照表，限定成品是工艺复盘；不依据曲线推定杯测结果。",
-      "validation": "已读取公开 Haiti_Baptiste 与 ZambiaKasama ALOG，实际分别 507、440 点且均为华氏；以原始一爆/下豆时间相减得发展段 125 s 与 108 s。验收复核全部原始事件及两个差值；再用同曲线时间平移、华氏转摄氏、断采和一爆后移 5 s 四例检验不变量，重新打开修订卡重算。",
-      "conditions": "本地 Python 或浏览器；可测 ALOG 样本 https://github.com/jacciz/coffee_roasting_profiles/tree/HEAD/data-raw ，文件仅作出处引用，发布可用授权明确样例或自制夹具。只读取文件格式字段，禁止执行日志文本。",
-      "value": "烘焙师可在调火与一爆之间来回核查，区分原始钟表差、相位差及采样缺口，并把手工复盘带回下一锅。",
+      "risk": "试验速度、湿度、参考长度及试条方向失录会影响可比性；跨方法不混报。明确是离线结果复核，硬件试验条件须由实验室记录。",
+      "validation": "用 15 mm 宽、180 mm 夹距，在 3 mm 位移内从 0 线性升至 30 N 的夹具，解析抗张强度 2.000 kN/m、伸长 1.6667%、最大力前功 0.045 J、TEA 16.6667 J/m²；任意改变峰后尾部不改变上述输出。测试非均匀点、不同单位、两组方向、拒收试条及重测归属。",
+      "conditions": "有载荷传感器和位移数据且单位已知的纸条试验；实际批次文件尚未取得，后续先用授权匿名样本验证物理外推，合成夹具只验证数值。",
+      "value": "除了每批均值，测试员能在具体曲线上复核峰值和积分边界，查明是方向差异还是异常试条影响结果。",
       "refs": [
         {
-          "name": "Artisan Roast Comparator",
-          "url": "https://artisan.tools/blog/2020-05-26-roast-comparator/",
-          "comparison": "实读按不同事件对齐、隐藏不具对齐事件的曲线和 RoR 图层。本项保留无法对齐锅的原始轴并注明原因。"
+          "name": "ZwickRoell testXpert",
+          "url": "https://www.zwickroell.com/industries/paper-cardboard-tissues/paper/dry-tensile-test/",
+          "comparison": "实读纸张试验适用范围、TEA、统计与重测能力，以逐根可复核结果为标尺。"
         },
         {
-          "name": "Cropster Roast Compare",
-          "url": "https://help.cropster.com/3290522",
-          "comparison": "实读曲线、批次数据、注释与杯测的同屏比较。对标逐阶段的数值明细，杯测只作可选外部判断。"
+          "name": "Smithers Paper Testing",
+          "url": "https://www.smithers.com/en-gb/industries/packaging/manufacturers-and-users/packaging-materials-testing/paper-testing-physical-properties/tensile-properties",
+          "comparison": "实读纸品试验室对峰值、延伸及曲线面积的交付说明，用同一套物理单位对照实验报告。"
         },
         {
-          "name": "Rostoc Batch Details",
-          "url": "https://rostoc.co/docs/using-rostoc/batch-details/",
-          "comparison": "实读图上更正手填燃气/风门和保护机器记录；本项目以修订前后两张参考卡检查同一语义。"
+          "name": "TestResources TAPPI T494 guide",
+          "url": "https://www.testresources.net/applications/standards/tappi/tappi-t-494-tensile-testing-of-paper",
+          "comparison": "实读纵横向抗张及吸能可有不同排序。本项并列展示方向和样本数，避免仅按峰力排优劣。"
         }
       ],
-      "query": "咖啡烘焙|烘豆|烘焙曲线|豆温|一爆|roast profil|roast curve|first crack|coffee roast|烘焙对火",
-      "demand": "2022-10-24 一位烘焙者发现事后填写的一爆时间未生效，2023-11-05 另一位继续询问如何更正；原帖记录了实际用户的事件修正困难。2021 年两份公开 ALOG 可复核阶段计时。让改动与每锅发展段变化同屏属于推断。https://community.roast.world/t/i-cant-seem-to-back-edit-my-roast-details-first-crack/9346",
+      "query": "纸张强度|纸条拉伸|纸张拉伸|抗张能量|纸张抗张|纸张纵横|paper tensile|tensile.*paper|ISO 1924|TAPPI T494|纸条断点",
+      "demand": "ISO 1924-2:2008 的公开范围要求恒速下测纸和纸板的抗张强度、断裂应变、吸收能及派生指数；Smithers 检测服务公开说明实际以载荷–伸长曲线面积给出 J/m²。人工复核积分和试条剔除的时间节省仍需实测。https://www.iso.org/standard/41397.html",
       "slot": "P06",
-      "path": "batch-flame--e4635f3d--p06"
+      "path": "strip-break--e4635f3d--p06"
     },
     {
       "slug": "pulse-fold",
@@ -699,41 +699,52 @@
       "query": "generalized winding|有向立体角|广义绕数|广义环绕数|固体角|立体角累加"
     },
     {
-      "slug": "strip-break",
-      "title": "纸条断点 · Strip Break",
-      "category": "C",
-      "purpose": "供纸品测试员对一批纸条的纵向、横向恒速拉伸试验复算抗张强度、最大力处伸长及抗张能量吸收，标记应重做的试条。",
-      "action": "导入每根试条的力–伸长记录、方向、夹距、宽度、定量及试验员标记，确认预载和最大力区间；检视夹口断裂或打滑的人工记录，沿曲线复核积分面积，导出分方向的批次报告及重测清单。",
-      "mechanism": "在保留测量基线的前提下求峰值力，以给定宽度归一；按位移对力梯形积分至最大力，再按试条初始有效面积归一得到 TEA。以初始夹距换算伸长率，按纸张纵横向分组并保留每个剔除原因。",
-      "io": "力/伸长 CSV、方向、夹距、宽度、定量、异常描述 → 逐条强度和积分、MD/CD 批次统计、带峰值及面积的曲线与复测清单。",
-      "difference": "使用软性纸料试条的真实曲线进行方向分组与面积归一，与从尺寸反推折弯中性层及用周期计数估算疲劳均不同。",
+      "slug": "share-crossings",
+      "title": "同一系数下的分配交点",
+      "category": "F",
+      "purpose": "研究有相同整体不平等指标的有限人口是否有相反的局部排序。",
+      "action": "指定两组带频数的人口收入，逐段找出交叉并显示相反见证。",
+      "mechanism": "在全体经验洛伦兹折点的并集上做精确有理数比较，枚举给定收入总额及 Gini 的人口向量并寻找非支配对。",
+      "io": "频数及非负收入→占优偏序、反向区间与分数交点",
+      "difference": "gini-lens 研究小样本估计偏差；这里给完全人口的分配曲线出具偏序或不可比证明。",
       "hard": [
-        "不规则位移点及卸载尾部必须保留区分，ISO 1924-2 的 TEA 截止最大力，不能把峰后拉断尾部一并积分。",
-        "夹口破坏与打滑不能仅由力图自动确定，以实验员观察及曲线提示共同裁决，保存剔除前后组均值。"
+        "不共享折点时的精确符号转换",
+        "等Gini与全区间支配的独立基线"
       ],
-      "risk": "试验速度、湿度、参考长度及试条方向失录会影响可比性；跨方法不混报。明确是离线结果复核，硬件试验条件须由实验室记录。",
-      "validation": "用 15 mm 宽、180 mm 夹距，在 3 mm 位移内从 0 线性升至 30 N 的夹具，解析抗张强度 2.000 kN/m、伸长 1.6667%、最大力前功 0.045 J、TEA 16.6667 J/m²；任意改变峰后尾部不改变上述输出。测试非均匀点、不同单位、两组方向、拒收试条及重测归属。",
-      "conditions": "有载荷传感器和位移数据且单位已知的纸条试验；实际批次文件尚未取得，后续先用授权匿名样本验证物理外推，合成夹具只验证数值。",
-      "value": "除了每批均值，测试员能在具体曲线上复核峰值和积分边界，查明是方向差异还是异常试条影响结果。",
+      "risk": "较小人口范围可能没有严格交叉的等指标对，需保留完整枚举。",
+      "validation": "小规模整数枚举以重复展开的逐个体排序为预言机；验证转移原则、相同、相切及交叉。",
+      "conditions": "Python Fraction；人工构造小人口及穷举。",
+      "value": "研究：明确总量系数不能决定分位数福利关系时的最小证据。",
       "refs": [
-        {
-          "name": "ZwickRoell testXpert",
-          "url": "https://www.zwickroell.com/industries/paper-cardboard-tissues/paper/dry-tensile-test/",
-          "comparison": "实读纸张试验适用范围、TEA、统计与重测能力，以逐根可复核结果为标尺。"
-        },
-        {
-          "name": "Smithers Paper Testing",
-          "url": "https://www.smithers.com/en-gb/industries/packaging/manufacturers-and-users/packaging-materials-testing/paper-testing-physical-properties/tensile-properties",
-          "comparison": "实读纸品试验室对峰值、延伸及曲线面积的交付说明，用同一套物理单位对照实验报告。"
-        },
-        {
-          "name": "TestResources TAPPI T494 guide",
-          "url": "https://www.testresources.net/applications/standards/tappi/tappi-t-494-tensile-testing-of-paper",
-          "comparison": "实读纵横向抗张及吸能可有不同排序。本项并列展示方向和样本数，避免仅按峰力排优劣。"
-        }
+        "R ineq Lc 说明频数、普通与广义折线 https://rdrr.io/cran/ineq/man/Lc.html",
+        "世界银行 DataBank 解释面积指标与累计份额 https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SI.POV.GINI",
+        "世界银行统一测量手册将 Lorenz 支配作为备选排序准则 https://documents1.worldbank.org/curated/en/281001468323965733/pdf/A-unified-approach-to-measuring-poverty-and-inequality-theory-and-practice.pdf"
       ],
-      "query": "纸张强度|纸条拉伸|纸张拉伸|抗张能量|纸张抗张|纸张纵横|paper tensile|tensile.*paper|ISO 1924|TAPPI T494|纸条断点",
-      "demand": "ISO 1924-2:2008 的公开范围要求恒速下测纸和纸板的抗张强度、断裂应变、吸收能及派生指数；Smithers 检测服务公开说明实际以载荷–伸长曲线面积给出 J/m²。人工复核积分和试条剔除的时间节省仍需实测。https://www.iso.org/standard/41397.html"
+      "query": "Lorenz dominance|Lorenz curve|洛伦[兹茨]曲线|不平等曲线|基尼系数"
+    },
+    {
+      "slug": "ghost-chirp",
+      "title": "双音之间的假脊",
+      "category": "F",
+      "purpose": "量化双分量瞬态的时频图何时会显示根本未发出的第三条脊。",
+      "action": "扫两个解析啁啾的交角和脉冲间距，改变时频平滑宽度并查看局部假脊能量。",
+      "mechanism": "用双线性分布的和与单分量自项之差提取交叉项，以独立 STFT 作基线，同时量化压制与真实脊线展宽。",
+      "io": "瞬态参数、分析窗→自项与交叉项、展宽曲线与权衡区间",
+      "difference": "与检索到的单帧环相关及窗函数指标不同，真值直接来自线性叠加前可分离的两个已知分量。",
+      "hard": [
+        "解析信号离散时滞的混叠",
+        "抑制假项与真实分量分辨率损失的公平计量"
+      ],
+      "risk": "平滑可同时压低两类能量；须固定自项归一化并报告总能量。",
+      "validation": "单分量零交叉项、双分量代数恒等式、不同窗宽及不可区分的交叉极限。",
+      "conditions": "NumPy/Scipy，自生成解析波形。",
+      "value": "研究：显示何时从平滑时频图读出额外声部会出错。",
+      "refs": [
+        "Time-Frequency Toolbox 参考手册的 tfrspwv 接口及核函数 https://tftb.nongnu.org/refguide.pdf",
+        "Scilab 时频教程给出谱图平滑与干扰分辨率权衡 https://atoms.scilab.org/toolboxes/stftb/1.1.1/files/tutorial.pdf",
+        "MATLAB wvd 文档用啁啾对比平滑前后的交叉项 https://www.mathworks.com/help/signal/ref/wvd.html"
+      ],
+      "query": "Wigner.Ville|维格纳|魏格纳|假脊"
     }
   ],
   "superseded_at_screening": [
@@ -893,6 +904,46 @@
       "query": "book index|书后索引|索引编排|索引换页|index locator|back.of.book|索引定位符",
       "demand": "UCL Press《Indexing Guidelines》2024-04 规定作者需交付有效页码，出版社无法逐条代查；出版社作者指南提示正文重新流动会妨碍索引制作，导致延迟和额外成本。用两版原文缩小人工复核范围是项目假设。https://uclpress.co.uk/wp-content/uploads/2024/04/UCL-Press-Indexing-Guidelines-Updated-April-2024.pdf https://uclpress.co.uk/wp-content/uploads/2024/10/UCL-AUTHOR-GUIDELINES.pdf",
       "rejection": "Earlier accepted registry 20261202-f3af00c7/P06 locators in corrected book index"
+    },
+    {
+      "slug": "batch-flame",
+      "title": "烘焙对火 · Batch Flame",
+      "category": "C",
+      "purpose": "供咖啡烘焙师在两次成品表现不一致时，找出调火、温升与一爆时刻的可复核差异，修订下一锅的手工参考卡。",
+      "action": "导入两锅记录并查验豆温单位、采样间隙和一爆标记；以入豆或一爆锁定叠图，同时查看各自原始钟表时间；修正误记事件后保存版本，输出对照与下一锅参考卡。",
+      "mechanism": "把不规则采样的温度换成统一单位，按真实时间局部回归估计每分钟温升。选择事件只平移时间轴。对有界连续区间按秒比较温度与温升，分阶段统计偏差，回链到上一笔火力或风门记录。",
+      "io": "Artisan ALOG 或字段明确的日志 CSV、物理单位、参考锅及事件更正 → 逐秒差异 CSV、原始/对齐曲线、阶段表、可重开的人工修订与打印参考卡。",
+      "difference": "采样曲线有具体工艺事件和未采样区段。发酵比重记录簿计算比重换算，不关联入豆、一爆、下豆前后的控制事件。两个不同批次的例子只验证读取，不用于评价风味或建议火力量。",
+      "hard": [
+        "非均匀采样、华氏温差、无效温标和探针掉线均会扭曲导数，必须显示支持点数和断段。",
+        "迟记的一爆会移动叠图原点和发展时间，但不能改写原始时间、设备记录或把重合的热曲线解释为相同风味。"
+      ],
+      "risk": "探针位置、机器和投豆量影响曲线可比性。工况不匹配时明确写入对照表，限定成品是工艺复盘；不依据曲线推定杯测结果。",
+      "validation": "已读取公开 Haiti_Baptiste 与 ZambiaKasama ALOG，实际分别 507、440 点且均为华氏；以原始一爆/下豆时间相减得发展段 125 s 与 108 s。验收复核全部原始事件及两个差值；再用同曲线时间平移、华氏转摄氏、断采和一爆后移 5 s 四例检验不变量，重新打开修订卡重算。",
+      "conditions": "本地 Python 或浏览器；可测 ALOG 样本 https://github.com/jacciz/coffee_roasting_profiles/tree/HEAD/data-raw ，文件仅作出处引用，发布可用授权明确样例或自制夹具。只读取文件格式字段，禁止执行日志文本。",
+      "value": "烘焙师可在调火与一爆之间来回核查，区分原始钟表差、相位差及采样缺口，并把手工复盘带回下一锅。",
+      "refs": [
+        {
+          "name": "Artisan Roast Comparator",
+          "url": "https://artisan.tools/blog/2020-05-26-roast-comparator/",
+          "comparison": "实读按不同事件对齐、隐藏不具对齐事件的曲线和 RoR 图层。本项保留无法对齐锅的原始轴并注明原因。"
+        },
+        {
+          "name": "Cropster Roast Compare",
+          "url": "https://help.cropster.com/3290522",
+          "comparison": "实读曲线、批次数据、注释与杯测的同屏比较。对标逐阶段的数值明细，杯测只作可选外部判断。"
+        },
+        {
+          "name": "Rostoc Batch Details",
+          "url": "https://rostoc.co/docs/using-rostoc/batch-details/",
+          "comparison": "实读图上更正手填燃气/风门和保护机器记录；本项目以修订前后两张参考卡检查同一语义。"
+        }
+      ],
+      "query": "咖啡烘焙|烘豆|烘焙曲线|豆温|一爆|roast profil|roast curve|first crack|coffee roast|烘焙对火",
+      "demand": "2022-10-24 一位烘焙者发现事后填写的一爆时间未生效，2023-11-05 另一位继续询问如何更正；原帖记录了实际用户的事件修正困难。2021 年两份公开 ALOG 可复核阶段计时。让改动与每锅发展段变化同屏属于推断。https://community.roast.world/t/i-cant-seem-to-back-edit-my-roast-details-first-crack/9346",
+      "slot": "P06",
+      "path": "batch-flame--e4635f3d--p06",
+      "rejection": "Registered event 1840 superseded by event 1870 after independent review of earlier claim 1441."
     }
   ]
 }

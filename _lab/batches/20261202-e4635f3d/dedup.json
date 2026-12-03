@@ -1,8 +1,8 @@
 {
-  "catalog_commit": "24a96d4986a82d022abe003f65e5114b10cd2bd8",
-  "coordination_commit": "1b061050ba3d7d96f256e9dc2a85c20db7fa8bb0",
-  "catalog_entries": 1183,
-  "registry_files": 2198,
+  "catalog_commit": "d198cdaaeecc26872201b60284545ada29199960",
+  "coordination_commit": "8d1b0189808ff611d8c3513a3f074df1495be1c1",
+  "catalog_entries": 1311,
+  "registry_files": 2263,
   "searches": [
     {
       "slug": "causal-contour",
@@ -58,20 +58,21 @@
       "comparison": "目录中的太阳轨迹底片模拟新影像的曝光，套印工房把颜色分解为油墨。本项校准已经扫描的负片，用同卷片基生成可重开的正片及挑片结果。"
     },
     {
-      "slug": "batch-flame",
-      "query": "咖啡烘焙|烘豆|烘焙曲线|豆温|一爆|roast profil|roast curve|first crack|coffee roast|烘焙对火",
+      "slug": "strip-break",
+      "query": "纸张强度|纸条拉伸|纸张拉伸|抗张能量|纸张抗张|纸张纵横|paper tensile|tensile.*paper|ISO 1924|TAPPI T494|纸条断点",
       "catalog": [],
       "registry": [
-        "20261202-cfd2505b6a/P08.json",
-        "20261202-cfd2505b6a/events/20261202-cfd2505b6a-claims-1-16-P08.json"
+        "20261202-e4635f3d/P06.json"
       ],
-      "comparison": "采样曲线有具体工艺事件和未采样区段。发酵比重记录簿计算比重换算，不关联入豆、一爆、下豆前后的控制事件。两个不同批次的例子只验证读取，不用于评价风味或建议火力量。"
+      "comparison": "使用软性纸料试条的真实曲线进行方向分组与面积归一，与从尺寸反推折弯中性层及用周期计数估算疲劳均不同。"
     },
     {
       "slug": "pulse-fold",
       "query": "脉冲星|消色散|色散量|射电脉冲|pulsar|dedispers|filterbank.{0,12}fold|SIGPROC|PulsarX|脉冲归相",
       "catalog": [],
-      "registry": [],
+      "registry": [
+        "20261202-e4635f3d/P07.json"
+      ],
       "comparison": "与音频周期估计不同，本项以通道频率倒数平方校正星际传播，在已知自转周期上相干积累强度相位箱，并以分频和分时证据检验同一脉冲。"
     },
     {
@@ -193,11 +194,20 @@
       "comparison": "历史 Winding Fill Census 按二维多边形扫描带计算覆盖面积，Hemisphere Topology 核查半边关联和亏格；此题在三维开口三角面上查询连续实体内外场。"
     },
     {
-      "slug": "strip-break",
-      "query": "纸张强度|纸条拉伸|纸张拉伸|抗张能量|纸张抗张|纸张纵横|paper tensile|tensile.*paper|ISO 1924|TAPPI T494|纸条断点",
+      "slug": "share-crossings",
+      "query": "Lorenz dominance|Lorenz curve|洛伦[兹茨]曲线|不平等曲线|基尼系数",
+      "catalog": [
+        "gini-lens--6e0609a3--p02"
+      ],
+      "registry": [],
+      "comparison": "gini-lens 研究小样本估计偏差；这里给完全人口的分配曲线出具偏序或不可比证明。"
+    },
+    {
+      "slug": "ghost-chirp",
+      "query": "Wigner.Ville|维格纳|魏格纳|假脊",
       "catalog": [],
       "registry": [],
-      "comparison": "使用软性纸料试条的真实曲线进行方向分组与面积归一，与从尺寸反推折弯中性层及用周期计数估算疲劳均不同。"
+      "comparison": "与检索到的单帧环相关及窗函数指标不同，真值直接来自线性叠加前可分离的两个已知分量。"
     }
   ]
 }
