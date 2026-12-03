@@ -12,9 +12,11 @@
     "主导份额",
     "可复现研究"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python frontier.py --case bend --floor 7/24",
   "demo": "evidence/v3/frontier.png",
-  "license": "MIT"
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "84f6383747454cd458a292d1b4158e2b5140a06b"
 }
