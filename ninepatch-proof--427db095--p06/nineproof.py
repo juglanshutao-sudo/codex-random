@@ -10,11 +10,13 @@ import tempfile
 from PIL import Image, ImageDraw
 
 from allocation import place_runs
+from aapt_compare import compare
 
 BLACK = (0, 0, 0, 255)
 WHITE = (255, 255, 255, 255)
 MAX_SIDE = 4096
 MAX_PIXELS = 8_000_000
+MAX_REGIONS = 127
 
 
 def load_source(path):
@@ -81,9 +83,20 @@ def parse_border(image):
             return 0, 0, "full axis"
         return intervals[0][0], length - intervals[-1][1], "marked" if content else "stretch envelope"
 
+    # A fixed-only axis occupies one row or column of the output grid.
+    def segments(stretch, length):
+        if not stretch:
+            return 1
+        return 2 * len(stretch) - 1 + (stretch[0][0] > 0) + (stretch[-1][1] < length)
+
+    columns, rows = segments(x, w-2), segments(y, h-2)
+    if columns * rows > MAX_REGIONS:
+        raise ValueError(f"source grid {columns} x {rows} = {columns*rows} regions exceeds "
+                         f"9-patch handoff limit {MAX_REGIONS}; combine adjacent stretch sections")
     l, r, hx = padding(content_x, x, w-2)
     t, b, hy = padding(content_y, y, h-2)
     return {"size": [w-2, h-2], "stretch_x": x, "stretch_y": y,
+            "region_grid_xy": [columns, rows], "region_count": columns * rows,
             "frame": "transparent" if transparent else "white",
             "padding_ltrb": [l, t, r, b], "padding_from_xy": [hx, hy]}
 
@@ -132,7 +145,7 @@ def render(body, info, size):
     return pixels, entry
 
 
-def export(source, sizes, destination):
+def export(source, sizes, destination, aapt2=None):
     if destination.exists():
         raise ValueError(f"output already exists: {destination}. Choose a new directory")
     image = load_source(source)
@@ -142,6 +155,8 @@ def export(source, sizes, destination):
                 "coordinates": "half-open, origin top-left, source border excluded",
                 "plan_columns": ["kind", "source_start", "source_end", "dest_start", "dest_end"],
                 "source_geometry": info, "proofs": []}
+    if aapt2 is not None:
+        manifest["compiler_check"] = compare(aapt2, source, info)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".nineproof-") as stage:
         folder = Path(stage) / "batch"
@@ -178,12 +193,16 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("sizes", nargs="+", type=size_arg, metavar="WIDTHxHEIGHT")
     parser.add_argument("--out", required=True, type=Path, help="new directory for the entire proof batch")
+    parser.add_argument("--aapt2", metavar="EXECUTABLE",
+                        help="compile at mdpi and cross-check the npTc stretch cuts, padding, and cell count")
     args = parser.parse_args()
     sizes = list(dict.fromkeys(args.sizes))
     try:
-        result = export(args.source, sizes, args.out)
+        result = export(args.source, sizes, args.out, args.aapt2)
     except (ValueError, OSError, SyntaxError, Image.DecompressionBombError) as exc:
         parser.exit(2, f"nineproof: {exc}\n")
+    if "compiler_check" in result:
+        print(f'{result["compiler_check"]["version"]}: compiled mdpi geometry matches')
     for item in result["proofs"]:
         print(f'{item["image"]}  content {item["content_ltrb"] or "empty"}')
     print(f'{args.out}/proof.json')

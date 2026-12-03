@@ -1,6 +1,5 @@
 """Verify output against hand-labeled pixels and a production framework asset."""
 import io
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +9,8 @@ import zlib
 
 from PIL import Image
 
+from aapt_compare import read_compiled_geometry
+from compiler_probe import boundary_image
 from nineproof import BLACK, WHITE, export, load_source, parse_border, render
 
 ROOT = Path(__file__).resolve().parent
@@ -84,6 +85,40 @@ class ProofTests(unittest.TestCase):
             out.mkdir()
             with self.assertRaisesRegex(ValueError, "already exists"):
                 export(AOSP, [(24,48)], out)
+
+    def test_platform_region_limit(self):
+        # Alternate fixed/stretch source pixels. Every pixel forms one segment.
+        for w, h, accepted in [(13, 13, False), (127, 1, True), (128, 1, False)]:
+            with self.subTest(w=w, h=h), tempfile.TemporaryDirectory() as temp:
+                img = boundary_image(w, h)
+                source = Path(temp)/"grid.9.png"
+                out = Path(temp)/"proof"
+                img.save(source)
+                run = subprocess.run([sys.executable, "-B", str(ROOT/"nineproof.py"), str(source),
+                                      f"{w}x{h}", "--out", str(out)], capture_output=True, text=True)
+                if accepted:
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertTrue((out/"proof.json").exists())
+                else:
+                    self.assertEqual(run.returncode, 2)
+                    self.assertIn(f"{w} x {h} = {w*h}", run.stderr)
+                    self.assertIn("127", run.stderr)
+                    self.assertFalse(out.exists())
+
+    def test_unavailable_compiler_does_not_publish(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp)/"proof"
+            with self.assertRaisesRegex(ValueError, "AAPT2 executable not found"):
+                export(AOSP, [(24,48)], dest, Path(temp)/"no-tool")
+            self.assertFalse(dest.exists())
+
+    def test_missing_or_short_compiled_chunk(self):
+        with self.assertRaisesRegex(ValueError, "no embedded PNG"):
+            read_compiled_geometry(b"hello")
+        with self.assertRaisesRegex(ValueError, "missing its npTc"):
+            read_compiled_geometry(AOSP.read_bytes())
+        with self.assertRaisesRegex(ValueError, "truncated"):
+            read_compiled_geometry(AOSP.read_bytes()[:30])
 
     def test_compiled_chunk(self):
         with tempfile.TemporaryDirectory() as temp:

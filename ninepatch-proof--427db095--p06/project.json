@@ -1,12 +1,12 @@
 {
   "batch_id": "20261202-427db095",
-  "project_id": "P06",
+  "project_id": "20261202-427db095-P06",
   "title": "拉伸边线校样",
   "category": "C",
   "core_mechanism": "按源图四边像素解析独立伸缩段与固定内边距，将目标像素按最大余数分配给伸缩区，导出两轴分段、实际 PNG 和可用内容框。",
-  "status": "awaiting_independent_review",
-  "version": "V1",
+  "status": "awaiting_final_review",
+  "version": "V3",
   "run": "python -B nineproof.py samples/btn_default_normal.9.png 24x48 120x56 --out my-proofs",
-  "demo": "evidence/plate.png",
-  "review": "review.md"
+  "demo": "evidence/compiler-plate.png",
+  "review": "reviews/"
 }
