@@ -1,0 +1,19 @@
+{
+  "project_id": "P08",
+  "batch_id": "20261202-2ead8e54c8",
+  "owner": "/root/p08",
+  "directory": "kitchen-yield-sheet--2ead--p08",
+  "title": "净料采购单",
+  "category": "C",
+  "version": "V1",
+  "status": "V1 已冻结，待独立审查",
+  "purpose": "学校食堂按多道菜净料需求订购供应品",
+  "actions": "勾选固定配方、设定份数、匹配采购形态和出成来源、选择包装、导出及恢复方案",
+  "core_mechanism": "有向的食品专属出成记录与有理数分餐换算，跨菜按料号合并后一次进位并反算采购余量",
+  "technology": "离线静态 Web、BigInt 分数、localStorage、CSV 与 JSON",
+  "keywords": ["食堂备餐", "净料率", "供货形态", "采购单", "有理数", "USDA Food Buying Guide"],
+  "demo": "index.html",
+  "run": "python3 -m http.server 8028 --bind 127.0.0.1",
+  "evidence": ["evidence/v0-oracle.txt", "evidence/v1-source.sha256", "evidence/v1-tests.txt", "evidence/v1-browser.json", "evidence/v1-desktop.png", "evidence/v1-mobile.png"],
+  "stages": "STAGES.md"
+}

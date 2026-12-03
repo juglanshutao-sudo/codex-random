@@ -1,0 +1,49 @@
+{
+  "verdict": "nonempty",
+  "reachable_states": 3,
+  "reachable_edges": 3,
+  "components": [
+    {
+      "states": [
+        [
+          "start",
+          "start"
+        ]
+      ],
+      "cyclic": false,
+      "left_marks": [],
+      "right_marks": [],
+      "excluded_by": [
+        "no cycle",
+        "no left acceptance",
+        "no right acceptance"
+      ]
+    },
+    {
+      "states": [
+        [
+          "seen-a",
+          "wait"
+        ],
+        [
+          "wait",
+          "seen-b"
+        ]
+      ],
+      "cyclic": true,
+      "left_marks": [
+        [
+          "seen-a",
+          "wait"
+        ]
+      ],
+      "right_marks": [
+        [
+          "wait",
+          "seen-b"
+        ]
+      ],
+      "excluded_by": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173e34"><link rel="icon" href="data:,">
+<title>净料采购单 · 膳务</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>膳务<span class="brand-sub">食堂备餐工作台</span></div><div class="mast-actions"><button id="load">导入方案</button><button id="backup">备份方案</button><input id="file" type="file" accept=".json,application/json" hidden></div></div></header>
+<main class="wrap">
+<section class="intro"><div><h1>净料采购单</h1><p>按菜品安排份数，合并同一料号后按包装进位。</p></div><div class="plan-name"><label for="name">方案名称</label><input id="name" type="text" maxlength="60" required><small id="save" role="status"></small></div></section>
+<p id="message" role="alert" hidden></p>
+<nav class="phone-jump" aria-label="工作单导航"><a href="#menu">调整菜单 ↓</a><a href="#audit">逐行复核 ↓</a></nav>
+<div class="workspace">
+<aside class="menu" id="menu"><div class="menu-heading"><h2>配餐菜单</h2><span id="menu-count"></span></div><div class="menu-labels"><span>菜品 / 原配方</span><span>计划份数</span></div><div id="recipes"></div><div class="menu-foot"><button id="record" class="quiet">＋ 登记本地出成率</button></div></aside>
+<div class="sheets">
+<section id="order" class="order"><div class="sheet-head"><div><span class="eyebrow">供应品合并</span><h2>采购汇总</h2></div><button id="export" class="export">导出采购单 <span>↓</span></button></div><div id="totals"></div></section>
+<section class="audit" id="audit"><div class="audit-head"><h2>逐菜换算</h2><span id="line-count"></span></div><div id="details"></div></section>
+</div></div>
+</main>
+<dialog id="dialog"><form id="local-form"><h2>登记本地出成率</h2><p>按采购规格记录产出。保存后，在对应的配方行选用此记录。</p><label>采购规格与净料形态<select id="basis"></select></label><label id="yield-label" for="yield"></label><input id="yield" inputmode="decimal" required><label>记录出处<input id="source" maxlength="100" placeholder="例如：厨房称量表 2026-09，批次 04" required></label><p id="local-error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存出成记录</button></div></form></dialog>
+<script type="module" src="app.mjs"></script></body></html>

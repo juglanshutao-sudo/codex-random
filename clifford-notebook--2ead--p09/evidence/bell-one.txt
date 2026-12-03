@@ -1,0 +1,11 @@
+Qubits 2 | Pauli strings read q0 first
+initial  +ZI +IZ
+L  3  H 0         joint 1  +XI +IZ
+L  4  CNOT 0 1    joint 1  +XX +ZZ
+L  5  M 1         P(0)=1/2, P(1)=1/2
+      outcome 1   joint 1/2  -IZ +ZZ
+L  6  M 1         P(1)=1
+      outcome 1   joint 1/2  -IZ +ZZ
+L  7  M 0         P(1)=1
+      outcome 1   joint 1/2  -IZ +ZZ
+complete | path 1 | joint 1/2

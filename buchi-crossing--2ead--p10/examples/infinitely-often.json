@@ -1,0 +1,74 @@
+{
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "left": {
+    "states": [
+      "waiting",
+      "hit-a"
+    ],
+    "initial": [
+      "waiting"
+    ],
+    "accepting": [
+      "hit-a"
+    ],
+    "transitions": [
+      [
+        "waiting",
+        "a",
+        "hit-a"
+      ],
+      [
+        "waiting",
+        "b",
+        "waiting"
+      ],
+      [
+        "hit-a",
+        "a",
+        "hit-a"
+      ],
+      [
+        "hit-a",
+        "b",
+        "waiting"
+      ]
+    ]
+  },
+  "right": {
+    "states": [
+      "waiting",
+      "hit-b"
+    ],
+    "initial": [
+      "waiting"
+    ],
+    "accepting": [
+      "hit-b"
+    ],
+    "transitions": [
+      [
+        "waiting",
+        "a",
+        "waiting"
+      ],
+      [
+        "waiting",
+        "b",
+        "hit-b"
+      ],
+      [
+        "hit-b",
+        "a",
+        "waiting"
+      ],
+      [
+        "hit-b",
+        "b",
+        "hit-b"
+      ]
+    ]
+  }
+}

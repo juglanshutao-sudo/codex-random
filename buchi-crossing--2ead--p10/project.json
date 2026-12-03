@@ -1,0 +1,14 @@
+{
+  "slot": "P10",
+  "batch": "20261202-2ead8e54c8",
+  "slug": "buchi-crossing",
+  "title": "双机循环词见证",
+  "category": "G",
+  "stage": "V1",
+  "entry": "python3 crossing.py solve examples/infinitely-often.json --text",
+  "test": "python3 -B -m unittest -v",
+  "dependencies": ["Python >= 3.8 (standard library only)"],
+  "purpose": "生成两台状态 Büchi 自动机接受的公共无限词，逐字核验左右投影并解释空交集",
+  "artifacts": ["README.md", "STAGES.md", "examples", "evidence"],
+  "review": "awaiting independent review"
+}

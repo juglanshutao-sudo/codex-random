@@ -1,0 +1,71 @@
+"""Browser acceptance. Set CHROMIUM to use another local Chromium binary."""
+import csv
+import functools
+import http.server
+import json
+import os
+from pathlib import Path
+import tempfile
+import threading
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "evidence"
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+def run():
+    handler=functools.partial(Quiet,directory=str(ROOT))
+    with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server, tempfile.TemporaryDirectory() as scratch:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        url=f"http://127.0.0.1:{server.server_port}/index.html"
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),args=["--disable-dev-shm-usage"])
+            for mobile in (False,True):
+                width,height=(390,844) if mobile else (1280,800)
+                ctx=browser.new_context(viewport={"width":width,"height":height},is_mobile=mobile,has_touch=mobile,reduced_motion="reduce")
+                p=ctx.new_page()
+                errors=[]
+                p.on("pageerror",lambda error:errors.append(str(error)))
+                p.goto(url);p.evaluate("document.fonts.ready")
+                assert p.locator("#kgf").inner_text()=="108.75"
+                assert p.locator("#delta").inner_text()=="+33.75"
+                assert p.locator("#rows tr").count()==16
+                assert p.evaluate("document.documentElement.scrollWidth")<=width
+                snap="v1-mobile.png" if mobile else "v1-desktop.png"
+                p.screenshot(path=EVIDENCE/snap)
+                if mobile:
+                    p.locator('[data-pos="7"]').tap()
+                    assert "07" in p.locator("#selected").inner_text()
+                else:
+                    p.locator("#next").focus();p.keyboard.press("Enter")
+                    assert "05" in p.locator("#selected").inner_text()
+                p.locator("#add").click();p.locator("#nameField").fill("回弹检查");p.locator("#confirm").click()
+                assert "本轮缺读" in p.locator("#compareNote").inner_text()
+                p.locator("#paste").click();p.locator("#csvText").fill("pos,raw\n1,17\n2,24.5\n4,24\n4,26\n6,42")
+                p.locator("#confirm").click()
+                rows=p.locator("#rows tr")
+                assert "本轮重号" in rows.nth(3).inner_text() and "本轮超量程" in rows.nth(5).inner_text()
+                rows.nth(3).get_by_role("button").click();p.locator("#raw").fill("24")
+                p.locator("#reading button").click();assert p.locator("#kgf").inner_text()=="110"
+                p.reload();assert "04" in p.locator("#selected").inner_text() and p.locator("#kgf").inner_text()=="110"
+                p.locator("#config").click();p.locator("#rightTarget").fill("100");p.locator("#confirm").click()
+                with p.expect_download() as data:p.locator("#export").click()
+                dest=Path(scratch)/"readings.csv";data.value.save_as(dest)
+                report=list(csv.DictReader(dest.open(encoding="utf-8-sig")))
+                assert len(report)==16 and report[3]["偏离目标%"]=="10" and report[3]["变化kgf"]=="1.25"
+                with p.expect_download() as work:p.locator("#save").click()
+                dest=Path(scratch)/"saved.json";work.value.save_as(dest)
+                saved=json.loads(dest.read_text());assert len(saved["passes"])==3
+                p.locator("#new").click();p.locator("#wn").fill("备用轮");p.locator("#confirm").click()
+                assert p.locator("#rows tr").count()==32
+                p.locator("#file").set_input_files(str(dest));p.wait_for_function("document.querySelector('#rows').children.length===16")
+                assert p.locator("#after option:checked").inner_text()=="回弹检查"
+                assert not errors,errors
+                print(f"{width}x{height}: sample → new round → CSV → resolve duplicate → persist → targets → export → new wheel → reopen: PASS; page errors={errors}; {snap}")
+                ctx.close()
+            browser.close()
+        server.shutdown()
+if __name__=="__main__": run()
