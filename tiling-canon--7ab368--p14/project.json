@@ -1,0 +1,23 @@
+{
+  "project_id": "20261202-7ab3684e07cb-P14",
+  "batch_id": "20261202-7ab3684e07cb",
+  "title": "无撞击卡农",
+  "category": "D",
+  "core_mechanism": "以循环群的直和分解和精确覆盖查找不重不漏的声部移位，区分转调等价与缺拍",
+  "purpose": "节奏创作者把同一打击动机平移成可演奏的互补声部",
+  "main_user_action": "输入周期与击点，选入场相位，试听/导出",
+  "inputs_outputs": "拍点动机→入场谱、覆盖证书与多音色音频",
+  "nearest_difference": "节奏相位展示不要求所有声部对一个周期的唯一覆盖",
+  "owner": "/root/p14",
+  "status": "V1 待独立评审",
+  "version": "V1",
+  "entry": "index.html",
+  "run": "python3 -m http.server 8000",
+  "demo": "examples/beech/mix.wav",
+  "exhibit_image": "evidence/desktop.png",
+  "verify": "node tests/verify.cjs",
+  "evidence": [
+    "evidence/",
+    "ITERATIONS.md"
+  ]
+}
