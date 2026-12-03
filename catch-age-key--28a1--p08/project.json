@@ -24,8 +24,25 @@
     "alkAgeDist"
   ],
   "version": "V3",
-  "status": "awaiting_independent_recheck",
+  "status": "已通过独立终审",
   "run": "d=$(mktemp -d) && python3 catch_age.py examples/spot/lengths.csv examples/spot/ages.csv \"$d/result\" && cat \"$d/result/ages.csv\"",
   "demo": "evidence/v3/spot-audit/age_errors.csv",
-  "review": "REVIEW.md"
+  "review": "REVIEW.md",
+  "research": false,
+  "path": "catch-age-key--28a1--p08",
+  "validated_commit": "366c02388968d747db0f9d2b188e2ebea8c6f545",
+  "current_review": {
+    "reports": [
+      {
+        "report": "reviews/practical-final.md",
+        "reviewer": "/root/fieldreview",
+        "verdict": "passed",
+        "commit": "366c02388968d747db0f9d2b188e2ebea8c6f545"
+      }
+    ]
+  },
+  "demand_evidence": {
+    "rationale": "加拿大渔业与海洋部 2019-01-17 更新的工作说明以少量读龄鱼外推大规模体长样本，给出固定或按比例分层取样的实际情境。",
+    "sources": "BRIEF.json"
+  }
 }

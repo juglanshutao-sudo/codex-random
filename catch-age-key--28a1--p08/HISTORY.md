@@ -55,4 +55,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v test_catch_age > evidence/v3
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -v
 ```
 
-本轮实测平台为 Linux，macOS 和 Windows 路径尚无实机测试记录。已送原终审人复验。
+本轮实测平台为 Linux，macOS 和 Windows 路径尚无实机测试记录。原终审人已在独立副本复验 16,000 个档的竞争时序，并通过三个入口及清理检查。[独立复验结论](reviews/practical-final.md)
