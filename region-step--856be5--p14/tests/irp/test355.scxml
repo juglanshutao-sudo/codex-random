@@ -1,0 +1,5 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" datamodel="null">
+  <state id="s0"><transition target="pass"/></state>
+  <state id="s1"><transition target="fail"/></state>
+  <final id="pass"/><final id="fail"/>
+</scxml>

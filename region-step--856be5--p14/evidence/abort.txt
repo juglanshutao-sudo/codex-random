@@ -1,0 +1,16 @@
+#0 (startup)
+  initial · | enter desk → enter picture → enter p_wait → enter caption → enter c_wait
+  leaves = p_wait, c_wait
+#1 go
+  external go | exit c_wait → +audit.caption.left@c_wait/onexit → exit p_wait → +audit.picture.left@p_wait/onexit → take p_wait/t1 → +audit.picture.go@p_wait/t1/transition → take c_wait/t1 → +audit.caption.go@c_wait/t1/transition → enter p_stage → +picture.loaded@p_stage/onentry → enter c_load
+  eventless · | exit p_stage → take p_stage/t1 → enter p_check
+  internal audit.caption.left | (ignored)
+  internal audit.picture.left | (ignored)
+  internal audit.picture.go | (ignored)
+  internal audit.caption.go | (ignored)
+  internal picture.loaded | exit c_load → take c_load/t1 → enter c_check
+  leaves = p_check, c_check
+#2 abort
+  external abort | exit c_check → exit caption → exit p_check → exit picture → exit desk → take desk/t1 → enter withdrawn
+  leaves = withdrawn
+completed | withdrawn
