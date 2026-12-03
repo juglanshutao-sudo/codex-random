@@ -2,9 +2,9 @@
 
 雾湾报馆正在等一盒铅字。你有两张各走本镇时间的凭据、六班使用铁路时的列车，以及一张能剪下来转动的纸钟。先还原日班的交付，再决定隔天清晨能否按检点员的口供发车。适合喜欢档案推理、纸艺和天文计时的玩家。一个人可以独立验票，两个人可以分别担任报务员与站长。
 
-**开始体验**　离线打开 [验票台](demo/index.html)，或单面原大打印 [四页 A4 校时工作簿](demo/workbook.pdf)。工作簿第 1、2 页是两案，第 3 页是可以对折的行车簿，第 4 页是剪下、用双脚纸扣铆在一起的两圈分针盘。先选日班，在纸上把铺钟减去经度项，填出换乘车次与到达枫埠的铁路日期及时分，在验票台提交。夜递案另须读日晷，记录的三个整分钟都可能发生。
+**开始体验**　离线打开 [验票台](demo/index.html)，或单面原大打印 [四页 A4 校时工作簿](demo/workbook.pdf)。工作簿第 1、2 页是两案，第 3 页是可以对折的行车簿，第 4 页是剪下、用双脚纸扣铆在一起的两圈分针盘。先选日班，在「把票据校到铁路时」辨认铺钟、输入带符号的分钟偏移，观察转盘并填写对应铁路时，点「核对这张原票」。再提交两段车次和抵达枫埠的铁路日时。夜递案须另核日晷口供的最早、最晚铁路时。签票后可下载带日期、校时依据与余量的回执，或点「重开本案」。
 
-![校时工作簿四页](evidence/sheets.png)
+![校时工作簿四页](evidence/v3/sheets.png)
 
 ## 为什么会有三种时间
 
@@ -33,7 +33,7 @@ python3 src/rail.py night
 python3 src/build.py
 ```
 
-最后一个验算命令枚举 9 种车次对。原始输出见 [日班证书](evidence/day.json) 与 [夜递证书](evidence/night.json)。要改车次、始发时刻、行程和证词，编辑 [数据文件](data/line.json)。反算与车次枚举也可直接导入 [求解器](src/rail.py)。界面和印刷文案按这两案定制；大改日期、站名或输入类型应同时校对版面。验票台只接受双位月日时分，例如 `09/23 12:32`。查无车次或缺校钟基准时，命令行返回非零状态并说明原因。
+最后一个验算命令枚举 9 种车次对。原始输出见 [日班证书](evidence/v3/day.json) 与 [夜递证书](evidence/v3/night.json)。要改车次、始发时刻、行程和证词，编辑 [数据文件](data/line.json)。反算与车次枚举也可直接导入 [求解器](src/rail.py)。界面和印刷文案按这两案定制；大改日期、站名或输入类型应同时校对版面。验票台只接受双位月日时分，例如 `09/23 12:32`。查无车次或缺校钟基准时，命令行返回非零状态并说明原因。
 
 <details><summary>验题示例与答案</summary>
 
@@ -45,9 +45,9 @@ python3 src/build.py
 
 ## 重新印制 PDF 与操作演示
 
-安装 [渲染依赖](requirements-render.txt)，并备有 Chromium 与中文字体（本次使用 Noto CJK）。本机 Chromium 可用环境变量 `CHROMIUM` 指定；也可运行 `python3 -m playwright install chromium` 安装 Playwright 对应的浏览器。运行 `python3 src/render.py` 重新产出 PDF、三张操作截图、纸页联系表及 [回放结果](evidence/playthrough.json)。脚本把已生成 HTML 的完整内容载入 Chromium，在本地完成点击、输入与输出断言。PDF 浏览器或纸张打印时关闭“适应页面”，用第 4 页的 50 mm 线核对 100% 原大。
+安装 [渲染依赖](requirements-render.txt)，并备有 Chromium 与中文字体（本次使用 Noto CJK）。本机 Chromium 可用环境变量 `CHROMIUM` 指定；也可运行 `python3 -m playwright install chromium` 安装 Playwright 对应的浏览器。运行 `python3 src/render.py` 重新产出 PDF、操作截图、纸页联系表、[下载回执](evidence/v3/night-ticket.txt) 及 [回放结果](evidence/v3/playthrough.json)。脚本在回环地址打开交付 HTML，执行点击、输入、下载、复玩与断言。PDF 浏览器或纸张打印时关闭“适应页面”，用第 4 页的 50 mm 线核对 100% 原大。
 
-[桌面视图](evidence/desktop.png) · [390 像素触屏提交结果](evidence/touch.png) · [两个允许读数可行的票面](evidence/conditional.png) · [印刷钟盘原页](evidence/clock.png)
+[桌面视图](evidence/v3/desktop.png) · [390 像素触屏提交结果](evidence/v3/touch.png) · [两个允许读数可行的票面](evidence/v3/conditional.png) · [印刷钟盘原页](evidence/v3/clock.png)
 
 ## 迭代记录
 
@@ -57,10 +57,28 @@ V1 增加两种委托、三站两日证物、18 组车次穷举、可开合校�
 
 ## 工具与许可
 
-原创源码、谜题、数据文件、图形与输出适用 [MIT 许可](LICENSE)。参照资料保留原权利，项目仅提供出处与原创概述。验算只需 Python；PDF 由 Chromium 排版，回放使用 Playwright，缩略图使用 PyMuPDF 和 Pillow。浏览器渲染的字形来自本机 Noto CJK（SIL Open Font License 1.1）；PDF 中包含 Noto CJK 与 DejaVu Sans Mono 的子集。随附 [Noto 字体许可](licenses/Noto-CJK.txt) 与 [DejaVu 字体许可](licenses/DejaVu.txt)。
+原创源码、谜题、数据文件、图形与输出适用 [MIT 许可](LICENSE)。参照资料保留原权利，项目仅提供出处与原创概述。验算只需 Python；PDF 由 Chromium 排版，回放使用 Playwright，实测 PDF 刻线和预览图使用 PyMuPDF 与 Pillow。浏览器渲染的字形来自本机 Noto CJK（SIL Open Font License 1.1）；PDF 中包含 Noto CJK 与 DejaVu Sans Mono 的子集。随附 [Noto 字体许可](licenses/Noto-CJK.txt) 与 [DejaVu 字体许可](licenses/DejaVu.txt)。
 
 ### V2 独立评审后的修订
 
 V1 审查员复现了签票后改车仍显示原判词，以及改用铁路怀表时解释仍扣经度差。V2 将草稿输入和选单变化立即作废当前判词；铁路时物证的证书记零偏移，文字说明照录原票。用同一输入把来车、接车、抵达日各改一次，三项旧状态从全部保留改为全部清除；改题后 11:48 直接对应铁路 11:48。每张夜票把 23 日封件原票、铁路校正时刻、步行时间和 24 日首个可登车分钟连在一起。工作簿第 4 页增加纸扣穿过两层的侧视，实渲 4 页并在手机宽度重新验票。无实物装订测量。
 
 复现命令为 `python3 src/regress.py` 与 `python3 src/render.py`。见 [修前记录](evidence/v2/before.json)、[修后记录](evidence/v2/after.json)、[夜递跨日票](evidence/v2/touch.png) 与 [装配侧视](evidence/v2/clock.png)。
+
+### V3 玩家提交的原票证据
+
+日班签票要先校铅桥原票。夜递则要求从检点员的原话辨认日晷，填写「地方读数减铁路时」以及误差两端的铁路日期、时分。资格由玩家填写的钟制、偏移、起止时刻共同决定。面板上的转盘与印刷件使用同一组刻线，偏移量控制内圈转动；玩家仍需据原票决定时、日进退。填成前一日均时差或写错日期时，页面指出应回查的证据。改动核准记录后，两份旧判词及下载按钮同时撤销。验票前后可切案比较，重开只清除当前案。纸本工作单标明须核的物证，网页和折页上的历表均取自同一数据文件。
+
+[实际校时工作台](evidence/v3/evidence-bench.png) · [失效和正确输入回放](evidence/v3/playthrough.json) · [回执原件](evidence/v3/night-ticket.txt)
+
+由导出的 PDF 第四页读取两组圆周和 120 根短刻线，按轮廓数字裁切后实际旋转及叠合。左盘偏移 −8，地方 48 对铁路 56；右盘偏移 +10，地方 20 对铁路 10。两次对齐从 PDF 线段量回的角误差分别为 0.0011°、0.0001°，50 mm 标线量得 49.999 mm。数值仅表述文件几何。纸上尺寸由打印缩放、纸扣孔径与裁切决定，未做纸质实物装配。[实际导出原页的拼装图](evidence/v3/assembled.png)
+
+```sh
+python3 src/build.py
+python3 src/check.py
+python3 src/regress.py
+python3 src/render.py
+python3 src/assemble.py
+```
+
+浏览器实测含错误钟源、偏移符号、错误历日、最迟口供、签后改票、两案分别保留判词、重开本案、改签另一班、整页重新打开、链接下载四页 PDF 和读取文本回执。16 个算术验收项含 24,840 次顺反算成员关系测试。V1、V2 图片和原始数据保留原路径。V3 证据独立保存在 `evidence/v3/`，等待外部复验。

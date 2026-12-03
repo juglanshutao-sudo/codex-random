@@ -47,8 +47,12 @@ def stations():
     return "".join(f'<span><b>{k}</b> {s["name"]} <code>{s["lon"]:+g}°</code></span>' for k,s in LINE["stations"].items())
 
 
+def almanac():
+    return "，".join(f'{stamp(day)} 取 {minutes:+d} 分' for day,minutes in sorted(LINE["equation"].items()))
+
+
 def clues(case):
-    return "".join(f'<article class="slip"><div class="cluehead"><strong>{escape(clue["title"])}</strong><code>{stamp(clue["stamp"])}{" ±1 分" if clue["error"] else ""}</code></div><p>{escape(clue["quote"])}</p></article>' for clue in case["clues"].values())
+    return "".join(f'<article class="slip"><div class="cluehead"><strong>{escape(clue["title"])}</strong><code>{stamp(clue["stamp"])}{(" ±" + str(clue["error"]) + " 分") if clue["error"] else ""}</code></div><p>{escape(clue["quote"])}</p></article>' for clue in case["clues"].values())
 
 
 def table(case, leg):
@@ -77,7 +81,7 @@ def print_case(i, case):
     return f'''<section class="sheet">{pagehead(i,edition(case))}<h1>{case["title"]}</h1><p class="lead">{case["story"]}</p>
     <div class="call">{rules(case)}</div><p>先辨认每张票据的钟源，取第 3 页车表查两段车次。第 4 页钟盘可将分针换回铁路时。</p>
     {clues(case)}<h3>校时记录</h3><table class="fill"><thead><tr><th>物证</th><th>钟源</th><th>总偏移 / 分</th><th>铁路日期、时分</th></tr></thead>{lines}</table>
-    <h3>补写枫埠换乘记录</h3><p class="blank">来车 __________　到达 __________　接车 __________　发车 __________</p>
+    <p>验票须核的原票：{"枫埠晨光日志（填写最早及最晚铁路时）" if "gate" in case["clues"] else "铅桥封匣收据（填写铁路时）"}。</p><h3>补写枫埠换乘记录</h3><p class="blank">来车 __________　到达 __________　接车 __________　发车 __________</p>
     <p class="blank">余量 __________ 分　　交付日与时分 ______________________</p>
     <h3>铁路时间条</h3><p>沿虚线裁开，填上铁路日期与时分，按先后摆放；同分钟可叠放。</p><div class="chips">{chips}</div>
     <footer>正午还没到站　/　{case["edition"]}案卷　　　　　数字验票台见 index.html</footer></section>'''
@@ -91,7 +95,7 @@ def print_book():
     cards += f'''<section class="sheet">{pagehead(3,"POCKET TIMETABLE")}<h1>枫埠接车簿</h1><p>1897 年 9 月，此线与车班均为原创。票据日期写的是其钟面日期，行车簿日期一律为铁路日期。沿中线对折，把本案车次放在手边。</p><div class="twocol">{"".join(halves)}</div>
     <div class="call">{LINE["anchor"]}</div><div class="stations">{stations()}</div>
     <h3>两次校正</h3><p>东经为正，西经为负。地方平时 = 铁路时 + 4 ×（本站经度 − 基准经度）分钟。地方视时 = 地方平时 + 均时差。反推铁路时依次减去相应项。</p>
-    <p>教学用历表（均时差 = 视时减平时）：地方平时日期 09/23 取 +7 分，09/24 取 +8 分。每个历日在题中使用固定整数值。口供 ±1 分包含两端。所有时刻按整分钟比较。</p>
+    <p>教学用历表（均时差 = 视时减平时）：地方平时日期 {almanac()}。每个历日在题中使用固定整数值。口供 ±1 分包含两端。所有时刻按整分钟比较。</p>
     <footer>核验所有允许读数都可交付，方可签发稳妥接力票。</footer></section>'''
     cards += f'''<section class="sheet">{pagehead(4,"CALIBRATION INSTRUMENT")}<h1>两圈分针换算盘</h1><p>单面 A4，按原大 100% 打印。量准 50 mm 标线后再剪。外圈是铁路分钟，内圈是本地读数。备剪刀与一枚双脚纸扣。</p>{dial()}
     <h3>把两种分针对到同一瞬间</h3><p>① 算出地方钟相对铁路的总偏移。店钟只取经度差，日晷还需加当日均时差。</p>
@@ -106,19 +110,40 @@ def select(name, prompt, options):
     return f'<label>{prompt}<select name="{name}" required><option value="">请选择</option>{choices}</select></label>'
 
 
+def audit_form(case):
+    role = "gate" if "gate" in case["clues"] else "ready"
+    clue = case["clues"][role]
+    clock = select("clock","原票用哪种钟",list(CLOCKS.items()))
+    late = ('<label>最晚铁路时<input name="last" placeholder="月/日 时:分" maxlength="11" required></label>'
+            if clue["error"] else "")
+    early = "最早铁路时" if clue["error"] else "铁路时"
+    reading = int(clue["stamp"][-2:])
+    dial_svg = (f'<svg viewBox="0 0 110 110" class="live-wheel" role="img" aria-label="外圈铁路分钟，内圈地方分钟，细线穿过票面分钟">'
+        f'<g color="#183c35">{rings(55,55,51,False)}</g><g class="local-ring" color="#994124">'
+        f'<circle cx="55" cy="55" r="38" fill="#f8f6ef"/>{rings(55,55,38,True)}</g>'
+        '<g class="reading-ray" stroke="#70351d" stroke-width=".7"><path d="M55 4.5v4 M55 15v7"/>'
+        '<path d="M53.8 6.7 L55 4.5 L56.2 6.7" fill="none"/></g></svg>')
+    return f'''<section class="audit"><h3>把票据校到铁路时</h3><p>验票前先核对「{clue["title"]}」。用纸盘或下方同刻度的转盘对照原票分钟，再自行判断小时与日期。</p>
+        <form class="audit-form" data-id="{case["id"]}" data-role="{role}" data-minute="{reading}">
+        <div class="bench"><div>{dial_svg}<p class="wheel-note">外圈铁路 · 内圈地方<br>细线对准票面 {reading:02} 分</p></div>
+        <div>{clock}<label>地方读数减铁路时 / 分<input name="offset" type="number" step="1" min="-720" max="720" placeholder="输入偏移，转动内圈" required></label></div></div>
+        <div class="pair"><label>{early}<input name="firstTime" maxlength="11" placeholder="月/日 时:分" autocomplete="off" required></label>{late}</div>
+        <button type="submit">核对这张原票</button><output aria-live="polite"></output></form></section>'''
+
+
 def report_form(case):
     first=select("first","铅桥的来车",[(r[0],r[0]) for r in case["first"]])
     second=select("second","枫埠的接车",[(r[0],r[0]) for r in case["second"]])
-    return f'''<form data-id="{case["id"]}"><h3>签发行车票</h3><p>填入两段车次与来车抵达枫埠的铁路日时。</p><div class="pair">{first}{second}</div>
+    return f'''<form class="route-form" data-id="{case["id"]}"><h3>签发行车票</h3><p>填入两段车次与来车抵达枫埠的铁路日时。</p><div class="pair">{first}{second}</div>
     <label>枫埠到达 · 月/日 时:分<input name="arrival" placeholder="例　09/23 10:05" autocomplete="off" maxlength="11" required></label>
-    <button type="submit">检验这份接力票　→</button><output aria-live="polite"></output></form>'''
+    <button type="submit">检验这份接力票　→</button><output aria-live="polite"></output><button type="button" class="save-ticket" hidden>保存验票回执</button> <button type="button" class="reset-case">重开本案</button></form>'''
 
 
 def web_page():
     panels=[]
     for i,case in enumerate(CASES):
         panels.append(f'''<section class="panel" id="{case["id"]}" {("hidden" if i else "")}><div class="main"><div class="kicker">{edition(case)}　/　{case["edition"]}</div><h2>{case["title"]}</h2><p class="story">{case["story"]}</p>
-        <div class="source">{LINE["anchor"]}</div><div class="stations">{stations()}</div><h3>旅客手里的票据</h3>{clues(case)}<details><summary>查阅校时法与当日历表</summary><p>东为正。地方平时比铁路多 4 ×（本站经度 − 基准经度）分钟，视时再加均时差。反算请减去总偏移。票据写其钟面日期，均时差按地方平时日期选行。09/23 为 +7 分，09/24 为 +8 分。均为教学给定整分。当日无法匹配时应保留日期疑问。</p></details></div>
+        <div class="source">{LINE["anchor"]}</div><div class="stations">{stations()}</div><h3>旅客手里的票据</h3>{clues(case)}<details><summary>查阅校时法与当日历表</summary><p>东为正。地方平时比铁路多 4 ×（本站经度 − 基准经度）分钟，视时再加均时差。反算请减去总偏移。票据写其钟面日期，均时差按地方平时日期选行。{almanac()}。均为教学给定整分。当日无法匹配时应保留日期疑问。</p></details>{audit_form(case)}</div>
         <aside><div class="kicker">STATION REGISTER</div><h2>行车簿</h2><p>{rules(case)}</p>{table(case,"first")}{table(case,"second")}{report_form(case)}</aside></section>''')
     page=f'''<header><div>雾湾铁路 <em>／</em> 校时室</div><a href="workbook.pdf">下载 A4 工作簿 ↗</a></header><main><div class="hero"><div class="kicker">MERIDIAN LINE　·　1897</div><h1>正午还没到站</h1><p>三种钟，一条铁路。一盒铅字和次日的晨报纸型，等你签发接力票。</p></div><nav aria-label="选择案卷"><button data-case="day" aria-pressed="true">日班 · 铅字盒</button><button data-case="night" aria-pressed="false">夜递 · 晨报纸型</button></nav>{"".join(panels)}<footer>站名、车班、案件和整数历表为原创教学材料。历史参照与模型范围见 README。</footer></main>'''
     proofs = {c["id"]:solve(LINE,c) for c in CASES}
