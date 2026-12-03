@@ -17,6 +17,7 @@ def validate(s):
     if not isinstance(s,dict) or s.get('format')!='paper-stage/1':
         raise ValueError('unknown scene format')
     number(s.get('cell_mm'),1,15)
+    number(s.get('opening_fraction',.5),0,1)
     layers=s.get('layers')
     if not isinstance(layers,list) or not 2<=len(layers)<=8:
         raise ValueError('2..8 layers required')

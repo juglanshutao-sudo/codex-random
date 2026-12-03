@@ -33,3 +33,31 @@ def description(span):
     if span['status'] == 'touch_at_flat':
         return f'{lead} | TOUCH at flat closure. Zero clearance.'
     return f'{lead} | {span["flat_clearance_mm"]:g} mm clearance when flat.'
+
+
+def fold_study(scene):
+    """All spans move with the same separation fraction until the first contact."""
+    spans = span_checks(scene)
+    floor_fraction = max((s['first_contact_separation_mm'] or 0)/s['gap_mm'] for s in spans)
+    requested = scene.get('opening_fraction', .5)
+    cases = []
+    for name, target in [('selected', requested), ('closure_limit', 0)]:
+        fraction = max(floor_fraction, target)
+        bays = []
+        for span in spans:
+            width, gap = span['width_mm'], span['gap_mm']
+            separation = fraction*gap
+            # A rigid half-strip runs from a plate root to the crease at mid-depth.
+            reach = math.sqrt(max(0, (gap-separation)*(gap+separation)))/2
+            clearance = width-2*reach
+            if abs(clearance) < 1e-9:
+                clearance = 0.
+            bays.append(dict(from_layer=span['from_layer'], to_layer=span['to_layer'],
+                             separation_mm=separation, left_tip_x_mm=reach,
+                             right_tip_x_mm=width-reach, tip_depth_mm=separation/2,
+                             clearance_mm=clearance))
+        cases.append(dict(name=name, requested_fraction=target, achieved_fraction=fraction,
+                          contact_limited=target<floor_fraction, total_depth_mm=sum(b['separation_mm'] for b in bays),
+                          minimum_clearance_mm=min(b['clearance_mm'] for b in bays), spans=bays))
+    return dict(sheet_width_mm=spans[0]['width_mm'],first_contact_fraction=floor_fraction,
+                cases=cases)

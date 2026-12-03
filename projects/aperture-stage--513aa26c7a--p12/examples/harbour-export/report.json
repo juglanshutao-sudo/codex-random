@@ -7079,5 +7079,103 @@
       "flat_clearance_mm": 114,
       "first_contact_separation_mm": null
     }
-  ]
+  ],
+  "fold_study": {
+    "sheet_width_mm": 128,
+    "first_contact_fraction": 0.0,
+    "cases": [
+      {
+        "name": "selected",
+        "requested_fraction": 0.5,
+        "achieved_fraction": 0.5,
+        "contact_limited": false,
+        "total_depth_mm": 36.0,
+        "minimum_clearance_mm": 107.21539030917347,
+        "spans": [
+          {
+            "from_layer": 1,
+            "to_layer": 2,
+            "separation_mm": 9.0,
+            "left_tip_x_mm": 7.794228634059948,
+            "right_tip_x_mm": 120.20577136594005,
+            "tip_depth_mm": 4.5,
+            "clearance_mm": 112.4115427318801
+          },
+          {
+            "from_layer": 2,
+            "to_layer": 3,
+            "separation_mm": 12.0,
+            "left_tip_x_mm": 10.392304845413264,
+            "right_tip_x_mm": 117.60769515458674,
+            "tip_depth_mm": 6.0,
+            "clearance_mm": 107.21539030917347
+          },
+          {
+            "from_layer": 3,
+            "to_layer": 4,
+            "separation_mm": 8.0,
+            "left_tip_x_mm": 6.928203230275509,
+            "right_tip_x_mm": 121.07179676972449,
+            "tip_depth_mm": 4.0,
+            "clearance_mm": 114.14359353944899
+          },
+          {
+            "from_layer": 4,
+            "to_layer": 5,
+            "separation_mm": 7.0,
+            "left_tip_x_mm": 6.06217782649107,
+            "right_tip_x_mm": 121.93782217350893,
+            "tip_depth_mm": 3.5,
+            "clearance_mm": 115.87564434701785
+          }
+        ]
+      },
+      {
+        "name": "closure_limit",
+        "requested_fraction": 0,
+        "achieved_fraction": 0.0,
+        "contact_limited": false,
+        "total_depth_mm": 0.0,
+        "minimum_clearance_mm": 104.0,
+        "spans": [
+          {
+            "from_layer": 1,
+            "to_layer": 2,
+            "separation_mm": 0.0,
+            "left_tip_x_mm": 9.0,
+            "right_tip_x_mm": 119.0,
+            "tip_depth_mm": 0.0,
+            "clearance_mm": 110.0
+          },
+          {
+            "from_layer": 2,
+            "to_layer": 3,
+            "separation_mm": 0.0,
+            "left_tip_x_mm": 12.0,
+            "right_tip_x_mm": 116.0,
+            "tip_depth_mm": 0.0,
+            "clearance_mm": 104.0
+          },
+          {
+            "from_layer": 3,
+            "to_layer": 4,
+            "separation_mm": 0.0,
+            "left_tip_x_mm": 8.0,
+            "right_tip_x_mm": 120.0,
+            "tip_depth_mm": 0.0,
+            "clearance_mm": 112.0
+          },
+          {
+            "from_layer": 4,
+            "to_layer": 5,
+            "separation_mm": 0.0,
+            "left_tip_x_mm": 7.0,
+            "right_tip_x_mm": 121.0,
+            "tip_depth_mm": 0.0,
+            "clearance_mm": 114.0
+          }
+        ]
+      }
+    ]
+  }
 }

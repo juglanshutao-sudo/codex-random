@@ -44,3 +44,15 @@ Dallas Arboretum 的四片模板和双折边说明指出重排裁片与胶接位
 ## 折边相撞检查
 
 运行 `python stage.py render examples/fold-limit.json small-check` 可重现独立审查中的 15 mm 宽、60 mm 层距小书。导出仍可供查图；终端、装配说明和报告给出 L01–L02 在板间距 58.095 mm 处首次碰撞。编辑 `--gap 2 9` 后闭合余量为 6 mm；层距改到 15 mm 时恰在完全压平时接触，真实纸张需另留余量。每段均按两条等长半跨、平行板、对称内收的零厚度构造独立计算。“闭合余量”是平面极限中两中折线间的有符号距离，负数表示数学延拓的穿越量。
+
+## 看半合、闭合和首个接触点
+
+每次导出都会生成 [fold-study.svg](examples/harbour-export/fold-study.svg)。俯视图每行一跨，左列为要求的开度，右列为全书可达的闭合极限。灰线是层边，绿色是左右胶耳，蓝点是由外侧看向内凹的谷折，红圈定位两中折线接触。L01 胶耳贴背面，其余贴前面。胶耳区域需与实际纸板接触；左右折边镜像干配后再上胶。对照 [港湾渲染](evidence/v3/harbour.png) 与 [碰撞小书渲染](evidence/v3/limited.png)。
+
+```sh
+python stage.py edit examples/harbour.json quarter.json --opening 0.25
+python stage.py render quarter.json quarter-study
+python stage.py render examples/fold-limit.json limited-study
+```
+
+`--opening` 取 0 至 1，保存在重开场景；未设置时左列取半合。设每段都按同一比例缩短，工具在最早接触处停止整本书。临界小书只能收至原间距的 96.825%，无法达到半开。港湾在半合时全书深 36 mm，L02–L03 的两侧中折线间隔最窄，为 107.215 mm；理想闭合后该跨仍有 104 mm 横向余量。详细参数在 report.json 的 fold_study，包含每个中折线的横坐标和深度。该图供诊断，用裁切页制作；逐层非同步收拢、纸厚和胶耳变形需另行试装。

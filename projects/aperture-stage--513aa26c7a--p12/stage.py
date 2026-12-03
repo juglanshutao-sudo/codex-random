@@ -8,7 +8,8 @@ from pathlib import Path
 
 sys.dont_write_bytecode=True
 from scene import read, validate, analyse, edit_rect
-from folding import span_checks, description
+from fold_drawing import drawing
+from folding import span_checks, description, fold_study
 from plates import plate, strip, preview, assembly, sideview
 
 
@@ -22,12 +23,14 @@ def render(s,dest):
     report,tiles=analyse(s)
     checks=span_checks(s)
     report["fold_spans"]=checks
+    study=fold_study(s)
+    report["fold_study"]=study
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as scratch:
         folder=Path(scratch)/'stage'
         folder.mkdir()
         files={'scene.json':json_text(s),'front.svg':preview(s,tiles),'side.svg':sideview(s),
-               'assembly.svg':assembly(s),'bellows-left.svg':strip(s,'LEFT'),
+               'assembly.svg':assembly(s),'fold-study.svg':drawing(s,study),'bellows-left.svg':strip(s,'LEFT'),
                'bellows-right.svg':strip(s,'RIGHT'),'report.json':json_text(report)}
         names=['Layer | Depth (mm) | Visible material (%) | First-hit area on front (mm2) | Loose parts',
                '--- | ---: | ---: | ---: | ---:']
@@ -57,13 +60,16 @@ def main():
     ops.add_argument('--eye',type=float,nargs=3,metavar=('X','Y','DISTANCE'))
     ops.add_argument('--gap',type=float,nargs=2,metavar=('LAYER','GAP_MM'))
     ops.add_argument('--rect',nargs=6,metavar=('LAYER','X','Y','WIDTH','HEIGHT','keep|hole'))
+    ops.add_argument('--opening',type=float,metavar='FRACTION',help='fold-study depth fraction from 0 to 1')
     args=parser.parse_args()
     try:
         s=read(args.scene)
         if args.action=='render':
             render(s,args.output)
             return
-        if args.eye:
+        if args.opening is not None:
+            s['opening_fraction']=args.opening
+        elif args.eye:
             s['eye']=dict(zip(('x_mm','y_mm','distance_mm'),args.eye))
         elif args.gap:
             layer,gap=args.gap

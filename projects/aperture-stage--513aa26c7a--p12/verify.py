@@ -1,5 +1,4 @@
 """Run from the project directory. Only writes under the system temp directory."""
-import copy
 import math
 import subprocess
 import sys
@@ -95,6 +94,46 @@ class StageTest(unittest.TestCase):
                 self.assertIn('L01-L02 | width 15 mm, span 60 mm | COLLISION at 58.095 mm',body)
             self.assertNotIn('fold span middles inward',(dest/'assembly.svg').read_text())
         self.assertEqual([x['flat_clearance_mm'] for x in span_checks(read(EXAMPLE))],[110,104,112,114])
+
+    def test_operating_fold_study(self):
+        import json
+        from folding import fold_study
+        s=read(EXAMPLE)
+        study=fold_study(s)
+        half,flat=study['cases']
+        for case,clearance,depth in [(half,128-24*math.sin(math.pi/3),36),(flat,104,0)]:
+            self.assertAlmostEqual(case['minimum_clearance_mm'],clearance)
+            self.assertEqual(case['total_depth_mm'],depth)
+            for j,bay in enumerate(case['spans'],1):
+                arm=math.hypot(bay['left_tip_x_mm'],bay['tip_depth_mm'])
+                self.assertAlmostEqual(arm,s['layers'][j]['gap_before_mm']/2)
+
+        with tempfile.TemporaryDirectory() as root:
+            root=Path(root)
+            for number in (0,.25,1):
+                name=root/f'f{number}.json'
+                self.assertEqual(call('edit',EXAMPLE,name,'--opening',number).returncode,0)
+                dest=root/f'd{number}'
+                self.assertEqual(call('render',name,dest).returncode,0)
+                case=json.loads((dest/'report.json').read_text())['fold_study']['cases'][0]
+                self.assertEqual(case['total_depth_mm'],72*number)
+                self.assertEqual(read(dest/'scene.json')['opening_fraction'],number)
+            self.assertEqual(call('edit',EXAMPLE,root/'bad','--opening',1.1).returncode,2)
+            dest=root/'limit'
+            self.assertEqual(call('render','examples/fold-limit.json',dest).returncode,0)
+            report=json.loads((dest/'report.json').read_text())
+            case=report['fold_study']['cases'][0]
+            self.assertTrue(case['contact_limited'])
+            self.assertAlmostEqual(case['total_depth_mm'],60*math.cos(math.asin(15/60)))
+            self.assertEqual(case['minimum_clearance_mm'],0)
+            svg=ET.parse(dest/'fold-study.svg')
+            groups=svg.findall('.//{*}g[@data-from-layer="1"]')
+            self.assertEqual(len(groups),2)
+            for group in groups:
+                left,right,ring=group.findall('{*}circle')
+                for key in ['cx','cy']:
+                    self.assertEqual(left.get(key),right.get(key))
+                    self.assertEqual(left.get(key),ring.get(key))
 
     def test_cli_files(self):
         with tempfile.TemporaryDirectory() as root:
