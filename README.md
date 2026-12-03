@@ -83,6 +83,8 @@
 
 [按用途与机制浏览实验室作品索引](_lab/catalog/README.md)
 
+[散场后搬琴、夜班的圆、方格航线与同批 16 项作品 · 运行与独立终验](_lab/batches/20261202-9b6d7c/README.md)
+
 [本批 16 项作品、演示与独立复验 · 20261202-7f16ad890e](_lab/batches/20261202-7f16ad890e/report.md)
 
 [船台留声、双手叠杯及同批 16 项作品的运行与独立验证](_lab/batches/20261203-28a1b902efaa/report.md)
