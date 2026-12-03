@@ -1,0 +1,26 @@
+# Last Words
+
+一首诗有两条读法。顺着诗行读，是作者写的新诗；从上到下取每行的末词，则能重建借用的引句。在写作桌上，左边可以改，右边的酒红色词来自原句。点击末词可以查看原句行号和词序。
+
+在此目录运行 `python -m http.server 8016 --bind 127.0.0.1`，用现代浏览器打开 <http://127.0.0.1:8016>。页面完全在本地运行。下载目录里的 JSON 可以带到另一台设备继续写作。
+
+1. 点 **New draft**，填标题、引句和出处。英语默认按空白切词。中文选 **I place | between units**，试填 `灯影|落在`，空一行，再填 `河|心。`。分隔符在作品中会消失；显式模式也容许一个单位含多个英文词。
+2. 在每行左侧输入正文，按 Enter 跳到下一行。点击末词或聚焦正文，旁边的 **Line** 面板显示它对应的引句行号和词序。手机上的面板位于正文和引句下方，点末词直接定位。
+3. 勾选 **Start a stanza here** 分节。**Swap openings** 把当前正文与相邻正文对调，保留对应位置的末词和分节。**Final punctuation** 可将新诗句末的“。”换成“！”，原句里的“。”仍在。**Space before end word** 单独控制正文与末词之间的空格。
+4. **Reading proof** 同屏显示两首诗。**Download both readings** 导出 UTF-8 文本，**Print / PDF** 调用浏览器打印。**Save file** 保存可编辑 JSON，**Open file** 重开。当前来源的浏览器存储每次编辑时更新；禁用存储、切换浏览器或改端口时，请用 JSON 文件恢复。页面侦测到另一个标签已写入后，会提示另存文件。
+5. **Edit source** 允许改引句。旧正文按行号保留；缩短引句会删去新版本的多余行。**Restore previous draft** 可以换回上一个完整版本。新建、改引句和打开文件均保留最近一次替换前的版本。
+
+## 作品
+
+- [After the last ferry · PDF](examples/after-the-last-ferry.pdf) · [可编辑母稿](examples/after-the-last-ferry.lastwords.json)
+- [雨中过桥 · PDF](examples/crossing.pdf) · [母稿](examples/crossing.lastwords.json) · [双读文本](examples/crossing.txt)
+
+两首新诗和两段引句都是为本项目原创的示例。没有收录参考作品的诗句或图像。可自由使用和修改这些示例诗稿（CC0 1.0）。工具使用系统字体，无字体或图片下载。
+
+## 结构、约定与验收
+
+`core.js` 在 JavaScript 字符串上记录引句的行号、词序和起止位置。逐一验证锁定的原文单位，使用原间隔重排为第二读法。段落、句末标点和间隔是表层诗稿的独立字段。Windows 换行规范化为 LF。分词保留组合字符，显式边界切开 Unicode 字素簇、纯标点词、空分隔单位或超过 160 个单位时，给出具体错误。建议使用支持 Intl.Segmenter 的现代浏览器。界面文字为英语，此处提供中文操作说明。
+
+`node checks/spike.cjs` 重跑 V0。安装 Python Playwright、Chromium 和 pdftotext 后运行 `python checks/browser.py /tmp/last-words-check`；脚本启动仅监听回环地址的临时静态服务器，生成测试作品与截图。
+
+[来源、真实写作任务与四个方向](DESIGN.md) · [轮次与实测记录](ROUNDS.md)

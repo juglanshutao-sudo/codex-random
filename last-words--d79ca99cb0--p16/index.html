@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Last Words · Golden Shovel writing desk</title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="mast"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Last Words</span></div><nav aria-label="Draft files"><button id="new">New draft</button><button id="open">Open file</button><button class="ink" id="save">Save file ↓</button><input type="file" id="file" hidden accept=".json,application/json"></nav></header>
+<main>
+<div class="deskbar"><div class="tabs" aria-label="Manuscript view"><button id="write" aria-pressed="true">Writing desk</button><button id="read" aria-pressed="false">Reading proof</button></div><span id="saved"></span></div>
+<section id="workspace">
+<div class="manuscript"><div class="page-label"><span>Golden Shovel</span><span id="linecount"></span></div>
+<div class="title-row"><h1 id="heading"></h1><button class="text" id="rename">Edit title</button></div>
+<p class="lede">Write each opening into its fixed end word.</p>
+<div class="cols"><span>Line opening</span><span>End word ↓</span></div>
+<div id="lines"></div>
+<div class="endrule"><span id="draftcount"></span><button class="text" id="read2">Read both poems →</button></div></div>
+<aside><section class="sourcecard"><div class="small">Source passage</div><blockquote id="quote"></blockquote><p id="credit"></p><button id="source">Edit source</button></section>
+<section class="tools"><div class="toolhead"><h2 id="linetitle">Line 01</h2><span id="location"></span></div><p class="inspect">Selected ending <strong id="activeword"></strong></p>
+<label class="field">Final punctuation <input id="tail" maxlength="24" placeholder="none" autocomplete="off"></label>
+<label class="check"><input type="checkbox" id="gap"> Space before end word</label>
+<label class="check"><input type="checkbox" id="stanza"> Start a stanza here</label>
+<div class="swap"><span>Swap openings</span><button id="up" aria-label="Swap opening with previous line">↑ Up</button><button id="down" aria-label="Swap opening with next line">↓ Down</button></div></section>
+</aside></section>
+<section id="proof" hidden><article id="printwork"><div class="page-label">Golden Shovel · a dual reading</div><h1 id="proof-title"></h1><div id="verse"></div><div class="extraction"><div class="small">Read down the endings</div><blockquote id="extracted"></blockquote><p id="proofcredit"></p></div></article><div class="proofactions"><button class="ink" id="print">Print / PDF</button><button id="export">Download both readings</button><button id="back">Back to writing</button></div></section>
+<div id="notice" role="status"></div><button id="undo" hidden>Restore previous draft</button>
+</main>
+<dialog id="setup"><form id="editorform"><h2 id="dialogtitle">New draft</h2><label>Poem title<input id="namefield" maxlength="300" required></label><label>Source passage<textarea id="inputsource" rows="4" maxlength="24000" required></textarea></label>
+<label>Word boundaries<select id="mode"><option value="words">Spaces separate words</option><option value="marks">I place | between units</option></select></label>
+<p class="hint">For Chinese, choose | and write 灯影|落在|水面。 Each new line starts a new unit. Empty lines preserve the source stanzas.</p>
+<label>Source credit<input id="creditfield" maxlength="300" placeholder="Poet, title or original passage"></label>
+<p class="hint" id="formhint"></p><p id="formerror" role="alert"></p><div class="dialogbuttons"><button type="button" id="cancel">Cancel</button><button class="ink" id="apply">Create draft</button></div></form></dialog>
+<footer><span>Last Words</span><span>Golden Shovel writing desk</span></footer>
+</body></html>
