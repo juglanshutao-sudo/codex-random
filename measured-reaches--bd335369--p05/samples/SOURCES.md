@@ -15,3 +15,8 @@ curl -Gs "$base/1/query" -d objectIds=1 \
 ```
 
 `python samples/prepare.py` 从已收录的点、线快照重建两个 CSV。真实 NWIS 事件的原始 XY 只用于对照。定位时只读路线编号和 M。两组坐标来自同一机构的关联数据，吻合度描述算法复现程度，实地定位精度应查 NHD 的制图尺度和元数据。
+
+
+## 第二条真实河段
+
+2026-12-03 在同一 USGS 服务按 reachcode='05030101000073' 查询高分辨率线图层 6。记录 Chartiers Creek 八个源要素、132 个带 M 顶点，截取原始响应的 geometry、attributes、hasM 和 spatialReference 到 chartiers-flowlines.json。点事件图层 1 以 objectIds=2 查询，在上面的 outFields 中增加 SOURCE_FEATUREID。其水文站编号 03085550，点事件 M=78.34392，原始坐标及属性见 chartiers-event.json。使用同样的 outSR=4326、returnM=true 和 returnZ=false。两河的投影及数据授权相同。公开点坐标参与结果校验，CLI 输入仅含路线编号和点事件量距。[在线点记录](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/1/2) · [源线图层](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6)

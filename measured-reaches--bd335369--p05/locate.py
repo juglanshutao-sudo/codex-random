@@ -9,7 +9,7 @@ import tempfile
 from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import MAX_EMAX, MIN_EMIN, Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
 
@@ -18,7 +18,7 @@ def measure(value):
         result = Decimal(value.strip())
     except InvalidOperation as error:
         raise ValueError(f'invalid M {value!r}') from error
-    if not result.is_finite() or abs(result) > Decimal('1e15'):
+    if not result.is_finite() or result.copy_abs() > Decimal('1e15'):
         raise ValueError(f'M must be finite and within ±1e15: {value!r}')
     return result
 
@@ -67,7 +67,9 @@ class Run:
         if right.m == m:
             return right.xy, (right.seq, right.seq)
         left = self.vertices[i - 1]
-        fraction = float((m - left.m) / (right.m - left.m))
+        with localcontext() as context:
+            context.Emin, context.Emax = MIN_EMIN, MAX_EMAX
+            fraction = float((m - left.m) / (right.m - left.m))
         xy = tuple(a + fraction * (b-a) for a, b in zip(left.xy, right.xy))
         return xy, (left.seq, right.seq)
 
@@ -113,6 +115,11 @@ def read_routes(path):
     return routes
 
 
+def same_location(a, b):
+    # Accommodate binary rounding in two evaluations of one decimal location.
+    return all(math.isclose(x, y, abs_tol=1e-12, rel_tol=0) for x, y in zip(a, b))
+
+
 def result(code, message='', geometry=None, traces=None, gaps=None):
     return dict(status=code, detail=message, geometry=geometry,
                 traces=traces or [], gaps=gaps or [])
@@ -140,7 +147,7 @@ def locate(runs, kind, a, b):
             if s2 > e:
                 break
             end = min(e, e2)
-            if s2 != end or run.at(s2)[0] != other.at(s2)[0]:
+            if s2 != end or not same_location(run.at(s2)[0], other.at(s2)[0]):
                 return result('ambiguous_parts', f'{run.part} and {other.part}: M {s2}..{end}')
     if kind == 'point':
         xy = spans[0][2].at(a)[0]
@@ -173,6 +180,27 @@ def locate(runs, kind, a, b):
     return result('partial' if gaps else 'located', geometry=geom, traces=traces, gaps=gaps)
 
 
+def part_layer(routes):
+    features = []
+    for route, runs in routes.items():
+        for run in runs:
+            vertices = sorted(run.vertices, key=lambda v: v.seq)
+            coords = [v.xy for v in vertices]
+            geometry = ({'type': 'Point', 'coordinates': coords[0]} if len(coords) == 1
+                        else {'type': 'LineString', 'coordinates': coords})
+            props = dict(route=route, part=run.part, min_m=str(run.ms[0]),
+                         max_m=str(run.ms[-1]), first_seq=vertices[0].seq,
+                         last_seq=vertices[-1].seq, vertices=len(vertices))
+            features.append(dict(type='Feature', properties=props, geometry=geometry))
+    return features
+
+
+def write_geojson(path, features):
+    collection = dict(type='FeatureCollection', features=features)
+    path.write_text(json.dumps(collection, ensure_ascii=False, indent=2, allow_nan=False)+'\n',
+                    encoding='utf-8')
+
+
 def process(routes_path, events_path, out):
     routes = read_routes(routes_path)
     fields = ['id','route','type','from_m','to_m']
@@ -189,6 +217,10 @@ def process(routes_path, events_path, out):
                 raise ValueError(f'{events_path}:{n}: empty or duplicate event ID')
             seen.add(event_id)
             kind = row['type'].strip()
+            route = row['route'].strip()
+            hint = row.get('part_hint', '').strip()
+            runs = routes.get(route, [])
+            candidates = []
             try:
                 a = measure(row['from_m'])
                 if kind == 'point' and not row['to_m'].strip():
@@ -197,23 +229,31 @@ def process(routes_path, events_path, out):
                     pass
                 else:
                     raise ValueError('point needs blank to_m; line needs two distinct measures')
-                r = locate(routes.get(row['route'].strip()), kind, a, b)
+                low, high = sorted((a, b))
+                candidates = sorted({run.part for run in runs
+                                     if low <= run.ms[-1] and run.ms[0] <= high})
+                selected = [run for run in runs if run.part == hint] if hint else runs
+                if runs and hint and not selected:
+                    r = result('unknown_part', f'No part {hint!r} on route {route!r}')
+                else:
+                    r = locate(selected, kind, a, b)
             except ValueError as error:
                 r = result('invalid_event', str(error))
             if r['geometry']:
-                props = dict(route=row['route'], event_type=kind, from_m=row['from_m'],
+                props = dict(route=route, part_hint=hint, event_type=kind, from_m=row['from_m'],
                              to_m=row['to_m'], status=r['status'], source_spans=r['traces'],
-                             missing_m=r['gaps'], attributes={k:v for k,v in row.items() if k not in fields})
+                             missing_m=r['gaps'], attributes={k:v for k,v in row.items() if k not in fields and k != 'part_hint'})
                 features.append(dict(type='Feature', id=event_id, properties=props, geometry=r['geometry']))
             if r['status'] != 'located':
                 issues.append([n,event_id,row['route'],row['from_m'],row['to_m'],
-                               r['status'],r['detail'],json.dumps(r['gaps'])])
-        (bundle/'events.geojson').write_text(json.dumps(dict(type='FeatureCollection', features=features),
-                                                         ensure_ascii=False, indent=2, allow_nan=False)+'\n',
-                                             encoding='utf-8')
+                               r['status'],r['detail'],json.dumps(r['gaps']),hint,
+                               json.dumps(candidates, ensure_ascii=False)])
+        write_geojson(bundle/'events.geojson', features)
+        write_geojson(bundle/'route-parts.geojson', part_layer(routes))
         with (bundle/'issues.csv').open('w', encoding='utf-8', newline='') as stream:
             writer = csv.writer(stream, lineterminator='\n')
-            writer.writerow(['csv_line','event_id','route','from_m','to_m','status','detail','missing_m'])
+            writer.writerow(['csv_line','event_id','route','from_m','to_m','status','detail','missing_m',
+                             'part_hint','candidate_parts'])
             writer.writerows(issues)
         os.rename(bundle,out)
     return f'{len(seen)} events, {len(features)} features, {len(issues)} rows to review'

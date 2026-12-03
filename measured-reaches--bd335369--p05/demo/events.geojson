@@ -6,6 +6,7 @@
       "id": "NWIS-1",
       "properties": {
         "route": "05030103000067",
+        "part_hint": "",
         "event_type": "point",
         "from_m": "60.351189999999995",
         "to_m": "",
@@ -38,6 +39,7 @@
       "id": "field-1",
       "properties": {
         "route": "05030103000067",
+        "part_hint": "",
         "event_type": "line",
         "from_m": "85",
         "to_m": "59",
@@ -177,6 +179,7 @@
       "id": "field-2",
       "properties": {
         "route": "05030103000067",
+        "part_hint": "",
         "event_type": "line",
         "from_m": "90",
         "to_m": "110",
@@ -237,6 +240,39 @@
             -80.83867855961581,
             41.26025275503949
           ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NWIS-2",
+      "properties": {
+        "route": "05030101000073",
+        "part_hint": "",
+        "event_type": "point",
+        "from_m": "78.34392",
+        "to_m": "",
+        "status": "located",
+        "source_spans": [
+          {
+            "part": "99686946.1",
+            "m": "78.34392",
+            "seq": [
+              27,
+              26
+            ]
+          }
+        ],
+        "missing_m": [],
+        "attributes": {
+          "note": "USGS NHD point event OBJECTID 2, NWIS site 03085550"
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.08066385289926,
+          40.43970843134234
         ]
       }
     }
