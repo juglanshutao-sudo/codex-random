@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P09",
+  "slot": "P09",
+  "name": "clifford-notebook",
+  "category": "G",
+  "owner": "/root/p09",
+  "claim_event_id": "20261202-2ead8e54c8/P09/1",
+  "transaction_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "attempt_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "claim_sequence": 1876,
+  "based_on_coordination_commit": "091898832adfbb4297dd02e853f9b409486a2c69",
+  "purpose": "量子计算学习者逐步核对 Clifford 线路的测量何时确定，何时产生等概率分支。",
+  "main_user_action": "编写 H、S、CNOT、Z 测量指令，展开某次测量的任一可能结果，重放该分支并察看测量后有符号稳定子生成元。",
+  "core_mechanism": "用二元辛表示和相位维护 Pauli 生成元，按反对易性确定测量是否分支，更新所选分支的稳定子；记录局部测量条件概率和累计精确概率。",
+  "inputs_outputs": "Clifford 门和 Z 测量序列、分支选择 → 生成元演化、测量概率、条件分支与回放记录。",
+  "distinct_from_related_projects": [
+    "20261201-7e91ac-P14 Tile Quotient 的稳定子来自拼贴群作用，本题的稳定子是量子态的带符号 Pauli 算符群。",
+    "20261201-c7149f02-P10 Proof Loom 提供命题证明树，测量分支与物理态更新使用不同数学语义。"
+  ],
+  "project_path": "clifford-notebook--2ead--p09",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:53:17.157841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

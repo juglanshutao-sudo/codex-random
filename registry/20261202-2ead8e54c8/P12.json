@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P12",
+  "slot": "P12",
+  "name": "elimination-bags",
+  "category": "G",
+  "owner": "/root/p12",
+  "claim_event_id": "20261202-2ead8e54c8/P12/1",
+  "transaction_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "attempt_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "claim_sequence": 1879,
+  "based_on_coordination_commit": "091898832adfbb4297dd02e853f9b409486a2c69",
+  "purpose": "图算法学习者找出一张小图的最小树宽，比较一个自选消元顺序造成的填边，并检查树分解证书。",
+  "main_user_action": "输入小图或 PACE .gr，试排消元序，显示每步新增边、袋集合与当前宽度，再求精确最优顺序并导出可校验的 .td。",
+  "core_mechanism": "消去顶点会在邻居间补齐团；精确模式按已消除顶点集合做子集动态规划，恢复最优顺序，再构造每个顶点消去时的袋和父袋。独立证书检查器验证图覆盖和 running intersection。",
+  "inputs_outputs": "无向小图与可选顶点顺序 → 填边回放、给定顺序上界、精确树宽、最优次序和 PACE 树分解。",
+  "distinct_from_related_projects": [
+    "20261201-a91b87-P13 Live Range 的图上目标是分配寄存器着色，本题用填充消元及树分解最小化袋宽。",
+    "20261201-891262b57f-P14 Forest Witness 的树是语法推导森林，本题输出原图顶点的袋树并验证连通出现性质。"
+  ],
+  "project_path": "elimination-bags--2ead--p12",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:53:17.157841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

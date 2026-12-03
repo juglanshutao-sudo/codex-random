@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P15",
+  "slot": "P15",
+  "name": "thumbstage",
+  "category": "A",
+  "owner": "/root/p15",
+  "claim_event_id": "20261202-2ead8e54c8/P15/1",
+  "transaction_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "attempt_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "claim_sequence": 1881,
+  "based_on_coordination_commit": "091898832adfbb4297dd02e853f9b409486a2c69",
+  "purpose": "给读者一部可以现场表演、也能拿在手上翻的原创无字小剧：空游泳池里的水、队列与月光各自经过同一个夜晚。",
+  "main_user_action": "把拇指置于书口上、中、下三处之一，按相同方向松页。换握点后同一册显出另一组原创连续画；可重放、看叶序、印出裁切模板。",
+  "core_mechanism": "二十四张原画分为三轨、每轨八幕。将每轨的场序交错配帖，在书口为所属握点保留凸台，另两段切短。独立模拟捏住某一高度再释放会打开的叶序，并生成单面八开裁切、贴序、装订清单。",
+  "inputs_outputs": "拇指握点、翻页进度 → 无字戏的三种观看次序、带叶号的原大纸样、按几何截取回读的对应表。",
+  "distinct_from_related_projects": [
+    "crease-choir--ad33--p12 的读者逐扇翻三块地图门并组合证词；本作沿同一书口的高度抓取交错叶，给观众表演三条连续动画。",
+    "sliceform-theatre--18dc73--p10 交叉插接正交截片以获得静态立体，本作输入握点，输出随触感检索的连续画序。"
+  ],
+  "project_path": "thumbstage--2ead--p15",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:53:17.157841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

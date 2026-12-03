@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P14",
+  "slot": "P14",
+  "name": "glacier-sestina",
+  "category": "A",
+  "owner": "/root/p14",
+  "claim_event_id": "20261202-2ead8e54c8/P14/1",
+  "transaction_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "attempt_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "claim_sequence": 1880,
+  "based_on_coordination_commit": "091898832adfbb4297dd02e853f9b409486a2c69",
+  "purpose": "让短篇文学读者替一条正在退去的冰川选择它将教给河流的词，读到这些词后来在下游做成了什么。",
+  "main_user_action": "读完第 1、3、5 节，分别从一对尚未释放的词中选一个让它融入河水。被选词再次出现时换由河流叙述，留下的词仍由冰川叙述。回读时可改第一笔选择，逐行比较两条水路。",
+  "core_mechanism": "原创中文六节六行与三行尾声。每节终词按 6、1、5、2、4、3 的次序取前一节终词。三对词分别连到取水、认路与纪念三个具体困境，落选的词也有后续事件。每次选择之后的同词行用成套写好的承接句，八条路各有一个独立写作的三行尾声，各用到六个词。",
+  "inputs_outputs": "三处二选一的决定 → 一首可从头表演和保存的 39 行诗、三项下游决定、一份可以逐词对照的重读文本。",
+  "distinct_from_related_projects": [
+    "returning-words--386df166--p11 管理诗人自填的六节终词槽位，refrain-press--a27f--p10 管理潘顿体重复句的修订；这里每个字均由作者写好，读者决定重复词后来讲述的下游事件。",
+    "the-last-drawer--1369b9aa2b--p10 把缝纫铺遗物分给来客，以物主生成收据；本作让意义随同一个词的轮转而转变，读者的决定只有到该词在后续诗节归来时才显形。",
+    "verse-wheel--b7f31--p10 按感官站点与种子生成行旅，promptbook-for-a-missing-chair--1369b9aa2b--p12 让三人通过口头尾词交接舞台提示；本作是单人阅读的冰川寓言。"
+  ],
+  "project_path": "glacier-sestina--2ead--p14",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:53:17.157841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

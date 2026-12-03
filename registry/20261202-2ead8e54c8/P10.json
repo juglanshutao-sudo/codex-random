@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P10",
+  "slot": "P10",
+  "name": "buchi-crossing",
+  "category": "G",
+  "owner": "/root/p10",
+  "claim_event_id": "20261202-2ead8e54c8/P10/1",
+  "transaction_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "attempt_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "claim_sequence": 1877,
+  "based_on_coordination_commit": "091898832adfbb4297dd02e853f9b409486a2c69",
+  "purpose": "形式语言学习者判定两台 Büchi 自动机是否接受某个共同无限词，并核对两边的运行。",
+  "main_user_action": "编写两台带有限显式字母表的非确定自动机，构造交集并逐字回放公共前缀和重复周期，或检查所有可达强连通分量被排除的原因。",
+  "core_mechanism": "按相同字母同步生成可达乘积，对含非空回路且分别访问两侧接受集的强连通分量构造前缀与闭合游走，输出两条投影路径。",
+  "inputs_outputs": "双自动机 JSON → 两侧共享的 u·v^ω 见证与状态轨迹，或分量划分、循环性和缺失接受集。",
+  "distinct_from_related_projects": [
+    "20261201-55f5acddbf-P13 Trace Lantern 计算给定有限轨迹的 LTL 子式真值。本题从两个自动机直接合成无限词，产生双侧状态路径。",
+    "20261202-8fd9f3ac07-P13 Token Reach 的目标是有限可达标识或死锁，无限反复访问两类接受状态改变了判定条件。"
+  ],
+  "project_path": "buchi-crossing--2ead--p10",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:53:17.157841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}

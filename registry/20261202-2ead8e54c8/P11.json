@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-2ead8e54c8",
+  "project_id": "20261202-2ead8e54c8-P11",
+  "slot": "P11",
+  "name": "crystal-extinctions",
+  "category": "G",
+  "owner": "/root/p11",
+  "claim_event_id": "20261202-2ead8e54c8/P11/1",
+  "transaction_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "attempt_id": "ea1c726fd2b54743a40ff95df185c66f",
+  "claim_sequence": 1878,
+  "based_on_coordination_commit": "091898832adfbb4297dd02e853f9b409486a2c69",
+  "purpose": "晶体学学习者解释某条理想反射因何消失，或在编辑晶胞基元后重新出现。",
+  "main_user_action": "选择 P、I 或 F 常规晶胞，编辑四分之一网格原子位置及有理散射权重，输入有正负号的 Miller 指数，逐项查看基元和中心化贡献。",
+  "core_mechanism": "分别计算平移中心化因子与基元结构因子。四分之一网格使相位落在 1、i、−1、−i，上述和及其积用有理复数精确求值，区分中心化消光与给定基元相消并导出有限倒易截面。",
+  "inputs_outputs": "中心化方式、分数坐标、有理散射权重与 hkl → 复振幅分解、相对强度 |F|²、消光来源、可查表倒易截面。",
+  "distinct_from_related_projects": [
+    "20261201-c1d9afb7-P01 Fringe Wash 研究薄膜反射的带宽平均；本题使用晶胞三维平移和结构因子，判定具体 hkl 的消光来源。",
+    "20261201-b19e74a3-P10 Ripple Plate 把点源在连续平面的叠加作艺术版画；本题输出精确有理证书与倒易晶格截面。"
+  ],
+  "project_path": "crystal-extinctions--2ead--p11",
+  "work_branch": "lab/batch-20261202-2ead8e54c8",
+  "status": "registered",
+  "last_material_progress_at": "2026-12-03T13:53:17.157841+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "V0 technical validation"
+}
