@@ -1,0 +1,12 @@
+{
+  "title": "锁主借位 · Inherited Rank",
+  "summary": "逐拍对照单核作业开启与关闭互斥锁优先级继承时的 CPU 归属，重放带锁名的捐赠链、撤销和等待环。",
+  "category": "G",
+  "status": "awaiting-independent-review",
+  "project_id": "20261202-bd335369-P13",
+  "batch_id": "20261202-bd335369",
+  "version": "V1",
+  "run": "python3 rank.py compare examples/classic.json",
+  "demo": "evidence/pintos-nest.txt",
+  "review": "reviews/README.md"
+}
