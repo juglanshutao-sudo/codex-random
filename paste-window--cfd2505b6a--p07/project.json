@@ -12,8 +12,10 @@
     "薄桥",
     "KiCad"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python -m http.server 8077 --bind 127.0.0.1",
-  "demo": "index.html"
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "verified_code_commit": "23245de498c6034aee07f4b95e3fb3f0984fd0e4"
 }

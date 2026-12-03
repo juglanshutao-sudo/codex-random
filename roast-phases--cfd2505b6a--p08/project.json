@@ -13,8 +13,10 @@
     "温差积分",
     "事件时刻敏感性"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python -B roast.py examples/A.csv examples/B.csv --candidates examples/markings.json",
-  "demo": "sample-report/sheet.svg"
+  "demo": "sample-report/sheet.svg",
+  "review": "reviews/README.md",
+  "verified_code_commit": "4cf1d7ff10aed628205fb8b37f4f74ccdbe4a174"
 }
