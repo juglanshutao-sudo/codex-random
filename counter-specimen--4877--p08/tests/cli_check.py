@@ -33,6 +33,13 @@ class Cli(unittest.TestCase):
                 r=cli('1',file=f.name)
                 self.assertEqual((r.returncode,r.stdout),(2,''))
 
+    def test_station_audit_keeps_each_original_row(self):
+        report=json.loads(cli('1,5,5,9','--audit',style='cs-station').stdout)
+        self.assertEqual(report['collisions'][0]['values'],[1,5,9])
+        self.assertEqual(report['repeatedRequests'],[{'value':5,'positions':[2,3]}])
+        original=json.loads(cli('1,5,5,9','--json',style='cs-station').stdout)
+        self.assertEqual(report['rows'],original)
+
     def test_public_circled_example(self):
         ok=cli('25..28','--json',file=ROOT/'examples/circled-alpha.json',style='cs-circled-alpha')
         self.assertEqual([r['marker'] for r in json.loads(ok.stdout)],['Ⓨ ','Ⓩ ','27 ','28 '])

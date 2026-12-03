@@ -20,6 +20,39 @@ def run(file, style, selection, fmt):
     return subprocess.check_output(['node', ROOT / 'counter.mjs', file, style, selection, fmt], text=True)
 
 
+def joined(values):
+    return ', '.join(map(str, values))
+
+
+def proof_section(style, result):
+    rows = result['rows']
+    labels = {i: [] for i in range(1,len(rows)+1)}
+    notes = []
+    for group in result['collisions']:
+        for pos in group['positions']:
+            labels[pos].append(group['id'])
+        notes.append(f"<b>{group['id']}</b> Identical marker for values {joined(group['values'])}.")
+    for group in result['canonicalGroups']:
+        detail = []
+        for variant in group['variants']:
+            for pos in variant['positions']:
+                labels[pos].append(group['id'])
+            codepoints = ' '.join(variant['codepoints'])
+            detail.append(f"Values {joined(variant['values'])}: <code>{codepoints}</code>")
+        notes.append(f"<b>{group['id']}</b> Same NFC, different source sequences.<br>"+'<br>'.join(detail))
+    for group in result['repeatedRequests']:
+        for sequence, pos in enumerate(group['positions'], 1):
+            labels[pos].append(f"request {sequence}/{len(group['positions'])}")
+    items = []
+    for pos, row in enumerate(rows, 1):
+        tag = ' · '.join(labels[pos])
+        badge = f' <small>{html.escape(tag)}</small>' if tag else ''
+        items.append(f'<li value="{row["value"]}"><span>value {row["value"]}</span>{badge}</li>')
+    foot = ''.join(f'<p>{line}</p>' for line in notes)
+    style = html.escape(style)
+    return f'<section><h2>{style}</h2><ol style="list-style-type:{style}">{"".join(items)}</ol><aside>{foot}</aside></section>'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('family', nargs='?', type=Path)
@@ -35,10 +68,9 @@ def main():
     css = run(file, style, selection, '--css')
     expected, blocks = [], []
     for style, selection in cases.items():
-        rows = json.loads(run(file, style, selection, '--json'))
-        expected.extend(rows)
-        items = ''.join(f'<li value="{r["value"]}"><span>value {r["value"]}</span></li>' for r in rows)
-        blocks.append(f'<section><h2>{html.escape(style)}</h2><ol style="list-style-type:{html.escape(style)}">{items}</ol></section>')
+        result = json.loads(run(file, style, selection, '--audit'))
+        expected.extend(result['rows'])
+        blocks.append(proof_section(style, result))
     layout = """
       @page {size:A4; margin:18mm} * {box-sizing:border-box}
       body {font-family:'DejaVu Sans',sans-serif;color:#21312e;margin:0}
@@ -50,8 +82,12 @@ def main():
       ol {padding:0; margin:2mm 0;list-style-position:inside}
       li {font:14pt 'DejaVu Sans','Noto Sans CJK SC',sans-serif;line-height:1.55;overflow-wrap:anywhere}
       li span {font:9pt monospace;color:#64746c}
+      main:has(> section:only-child) {grid-template-columns:1fr}
+      small {font:8pt monospace;background:#e1ede5;color:#204536;padding:1pt 3pt}
+      aside p {font:9pt/1.45 sans-serif;border-inline-start:2px solid #62846c;padding-inline-start:5pt}
     """
-    page_html = ('<!doctype html><html lang=en><meta charset=utf-8><style>'+layout+css+'</style>'
+    title = html.escape('Counter specimen — '+file.name+(' — '+opts.style if opts.style else ''))
+    page_html = ('<!doctype html><html lang=en><meta charset=utf-8><title>'+title+'</title><style>'+layout+css+'</style>'
                  '<header><h1>Counter specimen</h1><p>Native list markers &nbsp; / &nbsp; '+html.escape(file.name)+'</p></header>'
                  '<main>'+''.join(blocks)+'</main></html>')
     with sync_playwright() as p:

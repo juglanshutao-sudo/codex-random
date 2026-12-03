@@ -8,10 +8,22 @@ def norm(z):
     return z[0]**2 + z[1]**2
 
 
-def canonical(z):
+def multiply(z, w):
     a, b = z
-    return next((x, y) for x, y in ((a, b), (-b, a), (-a, -b), (b, -a))
-                if x > 0 and y >= 0)
+    c, d = w
+    return a*c-b*d, a*d+b*c
+
+
+def rotation(z):
+    for unit in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        rotated = multiply(unit, z)
+        if rotated[0] > 0 and rotated[1] >= 0:
+            return unit, rotated
+    raise ValueError("零没有规范伴随元。")
+
+
+def canonical(z):
+    return rotation(z)[1]
 
 
 def rational_factors(n):

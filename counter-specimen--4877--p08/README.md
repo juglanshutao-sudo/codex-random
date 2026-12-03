@@ -12,6 +12,23 @@ node counter.mjs examples/press.json cs-plate -2,0..5
 
 上述样例取第 1–4 张图版为圈号。第 5 张回退到四位页码，结果是 `"〔0005〕 "`。方括号形标点与最后的 U+0020 来自图版样式；四个数字来自页码样式。编号 −2 输出 `"〔(02)〕 "`，两侧圆括号占用两个补位位置。引号标示字符串边界。
 
+## 哪些编号在成品上会相撞？
+
+在候选编号中运行一次校对：
+
+```sh
+node counter.mjs examples/press.json cs-station 1,5,5,9 --audit
+```
+
+报告开头的 `collisions` 给出 **E1 → 1、5、9**。这三个不同原值都形成完整的 `"N · "`。重复请求的 5 另列于 `repeatedRequests`，位置为第 2、3 行；单独输入 `5,5` 时碰撞表为空。原始行、顺序、码位及轨迹保存在 `rows`。打印版在涉及的行旁标 E1，在组后列出原值。[四行打印样张](evidence/v2/stations.pdf)
+
+```sh
+node counter.mjs examples/accents.json cs-accent 1,2,3,2,4..7 --audit
+python3 tests/browser_check.py --pdf accents.pdf examples/accents.json cs-accent 1,2,3,2,4..7
+```
+
+第二组样例中，编号 1、3 的开头是 U+00E9，编号 2 的开头是 U+0065 U+0301。三者规范化为相同 NFC 字符串，`canonicalGroups` 将两种原始序列列于 N1；原标记、后缀、码位和 CSS 导出均保留。拉丁 A 和希腊 Α、圈号 ① 和数字 1 在此样例中各自独立。字体造成的外观近似仍需看排版。每份报告仅覆盖选定样式与编号，E/N 组号在各样式中从 1 开始。[带码位的打印样张](evidence/v3/accents.pdf) · [逐项数据](evidence/v3/accents.json) · [Unicode NFC 定义](https://www.unicode.org/reports/tr15/#Norm_Forms)
+
 ## 输入与导出
 
 UTF-8 JSON 的顶层是名称到样式描述的对象。自定义名以 `cs-` 及一个小写字母开头，其后可用至多 47 个小写字母、数字或连字符。内置回退为 `decimal`。编号可组合逗号与闭区间，支持降序和重复项。JSON 的重复键由解析器取最后一项。

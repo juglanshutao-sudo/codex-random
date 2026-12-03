@@ -1,7 +1,9 @@
 import {openSync,readSync,closeSync} from 'node:fs';
 import {family,integer,specimen} from './engine.mjs';
 
-const help = '用法：node counter.mjs 样式族.json cs-名称 整数[,整数或起..止] [--json|--css]\n例：node counter.mjs examples/press.json cs-plate -2,0..5\n默认输出带码位与回退原因的 TSV，--css 输出整族可粘贴的 @counter-style。';
+import {audit} from './audit.mjs';
+
+const help = '用法：node counter.mjs 样式族.json cs-名称 整数[,整数或起..止] [--json|--css|--audit]\n例：node counter.mjs examples/press.json cs-plate -2,0..5\n默认输出带码位与回退原因的 TSV，--css 输出整族可粘贴的 @counter-style。';
 function readFamily(path) {
   const fd=openSync(path,'r');
   const buf=Buffer.alloc(131073);
@@ -52,14 +54,15 @@ try {
   if (args.length===1 && ['-h','--help'].includes(args[0])) console.log(help);
   else {
     const [file,style,selection,format]=args;
-    if (args.length<3 || args.length>4 || (format && !['--css','--json'].includes(format))) throw new Error(help);
+    if (args.length<3 || args.length>4 || (format && !['--css','--json','--audit'].includes(format))) throw new Error(help);
     const f=readFamily(file);
     if (!f.has(style)) throw new Error('未知的起始样式 '+style);
     const selected=values(selection);
     if (format==='--css') console.log(css(f));
     else {
       const rows=selected.map(n=>specimen(f,style,n));
-      if (format==='--json') console.log(JSON.stringify(rows,null,2));
+      if (format==='--audit') console.log(JSON.stringify(audit(rows),null,2));
+      else if (format==='--json') console.log(JSON.stringify(rows,null,2));
       else {
         console.log('编号\tmarker（JSON 引号）\t完整码位\t样式轨迹');
         for (const r of rows) console.log([r.value,JSON.stringify(r.marker),r.codepoints.join(' '),r.trace.map(t=>t.style+'('+t.reason+')').join(' → ')].join('\t'));

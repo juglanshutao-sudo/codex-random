@@ -49,3 +49,21 @@ test('reject malformed descriptors rather than silently defaulting them',()=>{
       {system:'fixed',symbols:['x'],negatve:['x']},{system:'additive',additiveSymbols:[[1,'x'],[1,'y']]}])
     assert.throws(()=>one(d,1));
 });
+import {audit} from '../audit.mjs';
+test('separate exact collisions, repeated requests and canonical equivalents',()=>{
+  const styles=data('accents');
+  const proof=audit([1,2,3,2,4,5,6,7].map(v=>specimen(styles,'cs-accent',v)));
+  assert.deepEqual(proof.collisions.map(g=>g.values),[[1,3]]);
+  assert.deepEqual(proof.repeatedRequests,[{value:2,positions:[2,4]}]);
+  assert.equal(proof.canonicalGroups.length,1);
+  assert.deepEqual(proof.canonicalGroups[0].variants.map(g=>g.values),[[1,3],[2]]);
+  assert.deepEqual(proof.canonicalGroups[0].variants[1].codepoints,['U+0065','U+0301','U+0029','U+0020']);
+  assert.equal(proof.rows[1].marker,'e\u0301) ');
+});
+test('the same value requested twice cannot alone trigger either ambiguity check',()=>{
+  const styles=data('press');
+  const proof=audit([5,5].map(v=>specimen(styles,'cs-station',v)));
+  assert.deepEqual(proof.collisions,[]);
+  assert.deepEqual(proof.canonicalGroups,[]);
+  assert.deepEqual(proof.repeatedRequests,[{value:5,positions:[1,2]}]);
+});
