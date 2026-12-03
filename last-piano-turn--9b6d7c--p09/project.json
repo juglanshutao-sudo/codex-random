@@ -18,7 +18,7 @@
     "步法复盘"
   ],
   "run": "python3 -m http.server 7409 --bind 127.0.0.1",
-  "demo": "demo/study-detour.json",
+  "demo": "index.html",
   "review": "reviews/arts-final.md",
   "entry": "index.html",
   "code_evidence": [
@@ -52,5 +52,6 @@
       "check": "tests/browser.py",
       "evidence": "evidence/browser.txt"
     }
-  ]
+  ],
+  "sample_replay": "demo/study-detour.json"
 }
