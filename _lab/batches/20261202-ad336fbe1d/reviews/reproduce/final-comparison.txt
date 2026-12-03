@@ -1,0 +1,24 @@
+p01 evidence/v0.json replay-v0.json rows 2 match True
+p01 evidence/demo.json replay-demo.json content  match True
+p01 evidence/sensitivity.json replay-sensitivity.json content  match True
+p01 evidence/exhaustive.csv replay/exhaustive.csv rows 682 match True
+p01 evidence/timings.csv replay/timings.csv rows 448 match True
+p02 evidence/v0.json replay-v0.json content  match True
+p02 evidence/demo.txt replay-demo.txt content  match True
+p02 evidence/boundary-after.json replay-boundary.json content  match True
+p02 evidence/layers.csv replay/layers.csv rows 649 match True
+p02 evidence/phase-layers.csv replay/phase-layers.csv rows 126 match True
+p02 evidence/study.json replay/study.json content  match True
+p02 evidence/phase-summary.json replay/phase-summary.json content  match True
+p03 evidence/v0.json replay-v0.json rows 4 match True
+p03 evidence/trap.json replay-demo.json content  match True
+p03 evidence/v3-validation.json replay-validation.json content  match True
+p03 evidence/timings.csv replay-timings.csv rows 420 match True
+p03 evidence/v3-pruning.csv replay-pruning.csv rows 288 match True
+p03 evidence/v3-unique-trap.json replay-greedy.json content  match True
+p04 evidence/v0.json replay-v0.json content  match True
+p04 examples/multigraph.cert.json replay-cert.json content  match True
+p04 evidence/study/raw.csv.gz replay/raw.csv.gz rows 20388 match True
+p04 evidence/study/scale.csv replay/scale.csv rows 12 match True
+p04 evidence/edge-order/graphs.jsonl replay-order/graphs.jsonl content  match True
+p04 evidence/edge-order/trials.csv replay-order/trials.csv rows 216 match True
