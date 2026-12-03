@@ -112,7 +112,47 @@
     return "point,input_pressure_pa,net_signed_pa,abs_net_pa,measured_Ls,fitted_Ls,residual_Ls,residual_pct_of_fit,drop_point_change_qref_pct\n"+
       f.rows.map(r=>keys.map(k=>r[k]??"").join(",")).join("\n")+"\n";
   }
-  const api={fit,compare,validate,readCsv,writeCsv,residualCsv,factors};
+  function sensitivity(run, referencePa, options) {
+    const full=fit(run,referencePa);
+    const {minNetPa,pressureStepPa,flowStep}=options;
+    for (const [value,label] of [[minNetPa,"最低净压"],[pressureStepPa,"压力舍入步长"],[flowStep,"风量舍入步长"]]) {
+      if (finite(value,label)<0) fail(label+"应为非负数");
+    }
+    const points=full.rows.filter(row=>row.p>=minNetPa);
+    if (points.length<2) fail("所选区间至少需要两个不同压力级的测点");
+    const halfQ=flowStep*factors[run.flowUnit]/2, halfP=pressureStepPa/2;
+    if (points.some(row=>row.q<=halfQ || row.p<=halfP)) fail("舍入边界触及零，请减小步长或提高最低净压");
+    const xRef=Math.log(referencePa);
+    function trial(point,shift) {
+      const coords=points.map(row=>Math.log(row.p+(row.id===point?shift:0)));
+      const center=coords.reduce((s,v)=>s+v,0)/coords.length;
+      const span=coords.reduce((s,v)=>s+(v-center)**2,0);
+      if (span<=Number.EPSILON**2*Math.max(1,center**2)*coords.length) fail("舍入情景内压力级重合，拟合无定义");
+      let mid=0, lower=0, upper=0;
+      // OLS fitted log-flow is a linear combination of the observed log-flows.
+      for (let i=0;i<points.length;i++) {
+        const w=1/points.length+(xRef-center)*(coords[i]-center)/span;
+        const q=points[i].q;
+        mid+=w*Math.log(q);
+        lower+=w*Math.log(w>=0?q-halfQ:q+halfQ);
+        upper+=w*Math.log(w>=0?q+halfQ:q-halfQ);
+      }
+      return {point,netShiftPa:shift,qRef:positive(Math.exp(mid),"情景风量"),
+        flowLower:positive(Math.exp(lower),"低端风量"),flowUpper:positive(Math.exp(upper),"高端风量")};
+    }
+    const model=regression(points), base=trial(null,0), trials=[base];
+    if (halfP>0) for (const row of points) {
+      trials.push(trial(row.id,-halfP),trial(row.id,halfP));
+    }
+    const low=Math.min(...points.map(row=>row.p)),high=Math.max(...points.map(row=>row.p));
+    return {referencePa,minNetPa,pressureStepPa,flowStep,flowUnit:run.flowUnit,
+      pointIds:points.map(row=>row.id),low,high,n:model.n,extrapolated:referencePa<low||referencePa>high,
+      fullQ:full.qRef,qRef:base.qRef,relativeToFullPct:points.length===full.rows.length ? 0 : finite(100*(base.qRef/full.qRef-1),"相对全场差值"),
+      fixedPressureFlowBand:[base.flowLower,base.flowUpper],
+      singlePointPressureResults:[Math.min(...trials.map(t=>t.qRef)),Math.max(...trials.map(t=>t.qRef))],
+      combinedScenarioResults:[Math.min(...trials.map(t=>t.flowLower)),Math.max(...trials.map(t=>t.flowUpper))],trials};
+  }
+  const api={fit,compare,validate,readCsv,writeCsv,residualCsv,factors,sensitivity};
   if (typeof module==="object" && module.exports) module.exports=api;
   else root.PressureFit=api;
 })(globalThis);

@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const api = globalThis.PressureFit;
 let book = structuredClone(globalThis.sampleWorkspace);
-let active = 0, result, creating = false;
+let active = 0, result, study, creating = false;
 const fmt=(v,n=2)=>Number(v).toLocaleString("en-US",{maximumFractionDigits:n, minimumFractionDigits:n, useGrouping:false});
 const concise=v=>Number(v.toPrecision(5)).toString();
 const signed=v=>(v>0?"+":"")+fmt(v);
@@ -61,6 +61,33 @@ function drawPlot(){
     title.textContent="点 "+row.id+" · "+fmt(row.p)+" Pa · "+fmt(row.q)+" L/s"; circle.append(title);
   }
 }
+function showStudy(){
+  const run=book.runs[active], panel=$("studyResult");
+  set("flowStepLabel","风量步长 ("+run.flowUnit+")");
+  const opts={minNetPa:$("minNet").valueAsNumber,pressureStepPa:$("pressureStep").valueAsNumber,flowStep:$("flowStep").valueAsNumber};
+  panel.replaceChildren();
+  try {
+    const analysis=api.sensitivity(run,book.referencePa,opts);
+    study={format:"pressure-fit-sensitivity/1",run,analysis};
+    const a=analysis, summary=document.createElement("p");
+    summary.textContent=a.pointIds.length+" 点 · "+concise(a.low)+"–"+concise(a.high)+" Pa · n = "+fmt(a.n,4)+" · "+(a.extrapolated?"外推":"区间内归算")+"，Q"+concise(a.referencePa)+" = "+fmt(a.qRef)+" L/s（较全场 "+signed(a.relativeToFullPct)+"%）。";
+    panel.append(summary);
+    const dl=document.createElement("dl");
+    for(const [name,band] of [["只扰动风量",a.fixedPressureFlowBand],["逐点压力端值",a.singlePointPressureResults],["各压力情景叠加风量舍入",a.combinedScenarioResults]]){
+      const dt=document.createElement("dt"),dd=document.createElement("dd");
+      dt.textContent=name;dd.textContent=fmt(band[0],3)+" – "+fmt(band[1],3)+" L/s";dl.append(dt,dd);
+    }
+    panel.append(dl);
+    const detail=document.createElement("small");
+    detail.textContent="基线固定。压力每次只变动一个点至 ± 半步；每个固定压力情景中，求所有风量同时取舍入端值的精确范围。结果仅覆盖列举情景。";
+    if(a.n<0.5 || a.n>1) detail.textContent+=" 子集指数超出 0.5–1。";
+    if(a.pointIds.length===2) detail.textContent+=" 当前仅两点，残差无法独立检验。";
+    panel.append(detail);$("saveStudy").disabled=false;
+  } catch(e) {study=null;panel.textContent=e.message;$("saveStudy").disabled=true;}
+}
+$("studyForm").onsubmit=e=>{e.preventDefault();showStudy();};
+$("studyForm").oninput=()=>{study=null;set("studyResult","参数已修改，计算后可导出。");$("saveStudy").disabled=true;};
+$("saveStudy").onclick=()=>{if(study)download("sensitivity-"+(active+1)+".json",JSON.stringify(study,null,2)+"\n","application/json");};
 function render(){
   const run=book.runs[active];
   result=api.fit(run,book.referencePa);
@@ -94,6 +121,7 @@ function render(){
   const comp=api.compare(book.runs,book.referencePa);
   set("comparison",comp.note||comp.before+" → "+comp.after+"："+pressure+" Pa 风量变化 "+signed(comp.differenceLS)+" L/s ("+signed(comp.percent)+"%)，换气次数变化 "+signed(comp.differenceACH)+" h⁻¹。");
   set("source","场次来源 · "+run.source);
+  showStudy();
 }
 function editorLock(locked){
   for(const id of ["switch","reference","save","open","print","exportCsv","edit","newRun"]) $(id).disabled=locked;

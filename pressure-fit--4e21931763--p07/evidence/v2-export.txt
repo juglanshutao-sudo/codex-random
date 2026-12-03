@@ -1,0 +1,2 @@
+2→1 clears stale CSV; unrelated note preserved; repeat byte-identical; invalid and blocked outputs keep previous generation; retry restores 2.
+Injected mid-write exception rolled back. Killed writer recovered on next export. Six concurrent writers left one complete generation.

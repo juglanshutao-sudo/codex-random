@@ -57,6 +57,35 @@ node cli.js open data/retrofit-demo.json /tmp/p07-retrofit
 
 - **V0** 验证最难的输入口径。用 Python 标准库独立比较扣基线与直接取表列压力，对照公布的 Cenv、n。成功条件为指数差 <0.001 且系数差 <0.05，只在扣均值基线时满足。命令 `python pilot.py`。[原始输出](evidence/v0.txt)
 - **V1** 实现从 CSV / JSON、多场管理、读数编辑、物理校验、曲线及影响表到打印与场册重开。运行 `node verify.js` 复核已知参数、单位和方向、逐点剔除、边界、CLI 导出重开文件逐字节相同。运行 `python check_browser.py` 实际操作 Chromium，并校验浏览器下载、重开、打印 PDF 和窄屏布局。环境为 Linux、Node 24.22.3、Python 3.12、Chromium 156.0.8078.79，浏览器验收脚本另需 Python Playwright 和 /usr/bin/chromium。[计算验收](evidence/verification.txt) · [浏览器运行记录](evidence/browser.txt) · [桌面截图](evidence/desktop.png) · [窄屏截图](evidence/mobile.png)
-- [设计取舍与作者看图检查](notes/design.md) · [独立评审状态](notes/review.md)。V1 阶段的已知差距包括工作表的舍入与高压窄区间外推影响，后续可用有界扰动与分段保留的重拟合检验。
+- [设计取舍与作者看图检查](notes/design.md) · [独立评审状态](notes/review.md)。V1 阶段记录的舍入与窄区间外推问题已在 V3 的真实情景复算中检查。
 
 源码、原创版面、合成数据采用 MIT 许可。DTU 数据文件仅录入用于研究复核的事实数值，原报告、图像与手册版权归其权利人，未附原 PDF。示例数据由 `python make_sample.py` 从转录生成。
+
+## V2 · 同目录重复导出
+
+独立评审在同一输出目录先导出两场、后导出一场，观察到第二场的残差 CSV 留在目录。V2 先验证输入，再在本地 POSIX 文件系统上锁住输出目录，暂存本代文件并为上一代留撤销记录。新一代提交时移去多余的 residuals-N.csv。遇到写入错误恢复上一代，进程在提交中退出时下一次有效导出会先恢复再重试。目录中的 workspace.json、summary.json、residuals-N.csv 属于归算工具，其他普通文件保留。命令行导出依赖 Node.js、python3 和支持文件锁与硬链接的本地 POSIX 文件系统。浏览器版仍可独立运行。并发读取多个独立输出文件的程序应在导出命令结束后读取。断电恢复未实测。
+
+复验命令 `python check_export.py`。实际验证两场缩一场、无关笔记保留、同输入逐字节相同、无效输入与路径冲突保留原结果、中途异常回滚、强制进程退出后的重试和六个并发写入者。[V2 原始输出](evidence/v2-export.txt)
+
+## V3 · 区分失去压力覆盖和读数舍入
+
+页面的「压力范围与舍入敏感度」可重拟合当前场次中净压达到下限的测点。输入压力和风量各自的舍入步长，选择「计算情景」。风量步长使用场次原单位。页面的 0.1 是可改的演算假设；对 DTU 表格，它对应压力与 Venv 列印到一位小数的显示步长。每次保留所选子集的成员与基线，先计算完整压力向量，再逐次仅将一个净压力移至 ± 半步端值。每一压力向量都同时允许所有风量在各自半步内独立变化。
+
+在固定压力下，令 x = ln p，目标的预测对数风量为 Σ wᵢ ln Qᵢ，其中 wᵢ = 1/N + (ln p_ref − x̄)(xᵢ − x̄)/Σ(xⱼ − x̄)²。负权点取相反的风量端值，由此得到风量舍入的精确最小和最大值。压力只列举单点端值，未扫描所有压力同时变化或内部极值。这个范围也未纳入仪器校准、风况、基线误差和模型失配。情景 JSON 包含原场次、参数、所选点号及每个压力情景的结果。命令按场册、场次序号、参考 Pa、最低净压 Pa、压力步长 Pa、风量步长给参。
+
+```sh
+node study.js evidence/dtu/workspace.json 1 50 0 0.1 0.1
+node study.js evidence/dtu/workspace.json 1 50 52 0.1 0.1
+node study.js evidence/dtu/workspace.json 1 25 36 0.1 0.1
+python check_study.py
+```
+
+| DTU 子集 | 参考压力与覆盖 | 子集 Q (L/s) | 相对全场 | 叠加舍入情景 (L/s) |
+|---|---|---:|---:|---:|
+| 全部 12 点 | 50 Pa，区间内 | 399.713 | 0% | 399.526–399.899 |
+| 净压 ≥52 Pa，2 点 | 50 Pa，外推 | 408.960 | +2.31% | 408.418–409.488 |
+| 净压 ≥36 Pa，6 点 | 25 Pa，外推 | 241.508 | +6.91% | 241.118–241.898 |
+
+全场 Q50 的舍入情景从中心偏移最多约 0.187 L/s，移去第 12 点使 Q50 上升约 2.912 L/s；这里只能识别该点的影响，实际风况对该点的因果贡献无法从这一场数据分离。仅保留最高两个点时，n 降至 0.4731，且剩余点不足以独立检验残差。对三套情景分别做 102,400、20、832 次独立 Python 标准库回归枚举，所得端点与解析实现相符。[全场](evidence/study-full.json) · [最高两点](evidence/study-high.json) · [25 Pa 外推](evidence/study-outside.json) · [枚举日志](evidence/v3-enumeration.txt)
+
+实操浏览器验证了选点、越界提示、空区间错误恢复、情景下载及浏览器/CLI 数值一致。桌面及窄屏均按实际运行重新截图，窄屏把拟合诊断移至曲线正下方，首屏可见最大残差。原 V1 格式的场册仍能重开。[窄屏诊断](evidence/mobile.png) · [情景操作](evidence/mobile-study.png) · [浏览器记录](evidence/browser-v3.txt) · [V1 计算回归](evidence/verification-v3.txt)

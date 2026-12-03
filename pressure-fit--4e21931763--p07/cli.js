@@ -13,10 +13,12 @@ try {
   else throw new Error("node cli.js import META.json READINGS.csv OUT_DIR [Pa] | open WORKSPACE.json OUT_DIR");
   validate(work);
   const reports=work.runs.map(r=>fit(r,work.referencePa));
-  fs.mkdirSync(out,{recursive:true});
-  fs.writeFileSync(path.join(out,"workspace.json"),JSON.stringify(work,null,2)+"\n");
-  reports.forEach((f,i)=>fs.writeFileSync(path.join(out,"residuals-"+(i+1)+".csv"),residualCsv(f)));
   const summary={referencePa:work.referencePa,runs:reports.map(({rows,...s},i)=>({name:work.runs[i].name,...s})),comparison:compare(work.runs,work.referencePa)};
-  fs.writeFileSync(path.join(out,"summary.json"),JSON.stringify(summary,null,2)+"\n");
+  const outputs={"workspace.json":JSON.stringify(work,null,2)+"\n","summary.json":JSON.stringify(summary,null,2)+"\n"};
+  reports.forEach((report,i)=>{outputs["residuals-"+(i+1)+".csv"]=residualCsv(report);});
+  const publish=require("node:child_process").spawnSync("python3",[path.join(__dirname,"export_files.py"),out],
+    {input:JSON.stringify(outputs),encoding:"utf8"});
+  if (publish.error) throw publish.error;
+  if (publish.status!==0) throw new Error(publish.stderr.trim() || "导出中断，可重试");
   process.stdout.write(JSON.stringify(summary,null,2)+"\n");
 } catch(e) { console.error("pressure-fit: "+e.message); process.exitCode=1; }

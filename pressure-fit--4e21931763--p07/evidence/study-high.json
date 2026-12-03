@@ -1,0 +1,134 @@
+{
+  "format": "pressure-fit-sensitivity/1",
+  "run": {
+    "name": "蓝屋 · 密封试验 B",
+    "building": "Qajasat 19, Sisimiut",
+    "preparation": "Method B / sealed",
+    "source": "DTU SR 10-07, Appendix F, PDF p.60, 2011-08-08 15:27–15:45",
+    "stage": "original",
+    "direction": "negative",
+    "volumeM3": 453.9,
+    "pressureMode": "raw",
+    "baselinePrePa": -0.13,
+    "baselinePostPa": 0.91,
+    "flowKind": "envelope",
+    "flowUnit": "L/s",
+    "readings": [
+      {
+        "pressure": -10.9,
+        "flow": 118.9
+      },
+      {
+        "pressure": -13.8,
+        "flow": 140.7
+      },
+      {
+        "pressure": -18.6,
+        "flow": 176.4
+      },
+      {
+        "pressure": -23.2,
+        "flow": 208.8
+      },
+      {
+        "pressure": -28.2,
+        "flow": 255.2
+      },
+      {
+        "pressure": -31.3,
+        "flow": 281.9
+      },
+      {
+        "pressure": -36.6,
+        "flow": 315.5
+      },
+      {
+        "pressure": -41.2,
+        "flow": 353.5
+      },
+      {
+        "pressure": -45.4,
+        "flow": 376.8
+      },
+      {
+        "pressure": -49.4,
+        "flow": 395.3
+      },
+      {
+        "pressure": -53.9,
+        "flow": 425.2
+      },
+      {
+        "pressure": -58,
+        "flow": 440.1
+      }
+    ]
+  },
+  "analysis": {
+    "referencePa": 50,
+    "minNetPa": 52,
+    "pressureStepPa": 0.1,
+    "flowStep": 0.1,
+    "flowUnit": "L/s",
+    "pointIds": [
+      11,
+      12
+    ],
+    "low": 54.29,
+    "high": 58.39,
+    "n": 0.47307903633647286,
+    "extrapolated": true,
+    "fullQ": 399.7127948569765,
+    "qRef": 408.9599294887301,
+    "relativeToFullPct": 2.3134447410076975,
+    "fixedPressureFlowBand": [
+      408.80495908855846,
+      409.1149525523747
+    ],
+    "singlePointPressureResults": [
+      408.57577972498177,
+      409.3351750578224
+    ],
+    "combinedScenarioResults": [
+      408.4183783887978,
+      409.48781934215856
+    ],
+    "trials": [
+      {
+        "point": null,
+        "netShiftPa": 0,
+        "qRef": 408.9599294887301,
+        "flowLower": 408.80495908855846,
+        "flowUpper": 409.1149525523747
+      },
+      {
+        "point": 11,
+        "netShiftPa": -0.05,
+        "qRef": 409.3351750578224,
+        "flowLower": 409.18258160059634,
+        "flowUpper": 409.48781934215856
+      },
+      {
+        "point": 11,
+        "netShiftPa": 0.05,
+        "qRef": 408.57577972498177,
+        "flowLower": 408.4183783887978,
+        "flowUpper": 408.7332356349147
+      },
+      {
+        "point": 12,
+        "netShiftPa": -0.05,
+        "qRef": 408.77034497694285,
+        "flowLower": 408.614174563272,
+        "flowUpper": 408.9265689930038
+      },
+      {
+        "point": 12,
+        "netShiftPa": 0.05,
+        "qRef": 409.1450323973371,
+        "flowLower": 408.9912342162668,
+        "flowUpper": 409.29888233237
+      }
+    ]
+  }
+}
