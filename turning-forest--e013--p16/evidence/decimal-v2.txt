@@ -1,0 +1,13 @@
+review-5000: exit=0 match=True stdout='AFFINE 402870894 595373459 VALUE 191522318' stderr=''
+set-and-negative-query-12001: exit=0 match=True stdout='OK\nAFFINE 478214298 402870894 VALUE 348547044' stderr=''
+query-only-12001: exit=0 match=True stdout='AFFINE 998244348 2 VALUE 603661571' stderr=''
+existing-decimal-syntax: exit=0 match=True stdout='AFFINE 12 998244350 VALUE 998244110' stderr=''
+bad-initial-digit: exit=2 match=True stdout='' stderr='第 3 行：系数与实参应为有符号十进制整数'
+invalid-1: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：系数与实参应为有符号十进制整数'
+invalid-2: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：系数与实参应为有符号十进制整数'
+invalid-3: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：系数与实参应为有符号十进制整数'
+invalid-4: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：系数与实参应为有符号十进制整数'
+invalid-5: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：系数与实参应为有符号十进制整数'
+invalid-6: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：系数与实参应为有符号十进制整数'
+invalid-7: exit=2 match=True stdout='AFFINE 1 1 VALUE 3' stderr='第 6 行：顶点不在 1..N'
+passed=12/12

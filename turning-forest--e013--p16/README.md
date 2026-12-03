@@ -53,3 +53,16 @@ python3 -B boundary.py
 - OI Wiki 的 makeRoot、Split 与 Cut 段落说明区间翻转、端点暴露和非保证合法的删边。本作把失败情况纳入可复验的操作流，仍限于固定顶点和点改值，未涵盖该页其他区间更新应用。[Link Cut Tree](https://oi-wiki.org/ds/lct/)
 
 [LICENSE](LICENSE) 适用于本目录原创代码、样例及说明。引用页面由各自权利人发布。
+
+## V2 · 十进制大数输入
+
+独立评审的输入把 5,000 个 9 组成的数 d 放进初始映射 dx−d，再求 f(d)。V1 在第 2 行退出。单独在 set 与 path 中输入 12,001 位整数也会使 V1 在第 3 行退出。V2 对映射系数、截距和 path 实参逐位取模，支持正负号、前导零和数字之间的单下划线。词长为 D 时执行 O(D) 次小整数运算。现有行式读取仍须容纳整行。顶点编号及 N 是实际索引，沿用 Python 整数解析规则。
+
+```sh
+python3 -B decimal_check.py
+sha256sum -c evidence/v2.sha256
+# 在本批 Git 工作树中复现 V1 的失败；这条对照应以 1 退出。
+git show cac5ac33d26f4b521df838e16cd75abb50d58a24:turning-forest--e013--p16/forest.py | python3 -B decimal_check.py --source-stdin
+```
+
+输入由 [decimal_check.py](decimal_check.py) 生成，预期余数用独立模幂计算。V1 通过 9/12，V2 通过 12/12，初审例实际得到 AFFINE 402870894 595373459 VALUE 191522318。非法输入依然以 2 退出并保留已成功输出的前缀和物理行号。原有 38,646 条语义输出逐字复核通过；初审人的 2,048 点非交换链重跑得到 2,599 项输出、差异 0。大型路径覆盖的扩展将在下一阶段单独记录。[V1 实测](evidence/decimal-v1.txt) · [V2 实测](evidence/decimal-v2.txt) · [初审探针复验](evidence/probe-v2.txt)

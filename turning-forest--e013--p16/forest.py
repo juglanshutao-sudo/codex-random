@@ -157,29 +157,49 @@ class Forest:
 ARG_COUNTS = {'link': 2, 'cut': 2, 'set': 3, 'connected': 2, 'path': 3}
 
 
+def residue(token):
+    """Reduce a signed decimal as it is read, keeping the accumulator bounded."""
+    start = int(token.startswith(('+', '-')))
+    value = 0
+    after_digit = False
+    for i in range(start, len(token)):
+        char = token[i]
+        if char.isdecimal():
+            value = (value * 10 + int(char)) % MOD
+            after_digit = True
+        elif char == '_' and after_digit:
+            after_digit = False
+        else:
+            raise ValueError('系数与实参应为有符号十进制整数')
+    if not after_digit:
+        raise ValueError('系数与实参应为有符号十进制整数')
+    return -value % MOD if token.startswith('-') else value
+
+
 def execute(forest, words):
     op = words[0]
     if op not in ARG_COUNTS or len(words) - 1 != ARG_COUNTS[op]:
         raise ValueError('未知操作或参数个数不符')
-    args = list(map(int, words[1:]))
-    vertices = args[:1] if op == 'set' else args[:2]
+    vertex_end = 2 if op == 'set' else 3
+    vertices = list(map(int, words[1:vertex_end]))
     if any(i < 1 or i >= len(forest.nodes) for i in vertices):
         raise ValueError('顶点不在 1..N')
-    u, v = args[:2]
+    values = list(map(residue, words[vertex_end:]))
+    if op == 'set':
+        forest.update(vertices[0], *values)
+        return 'OK'
+    u, v = vertices
     if op == 'link':
         return 'OK' if forest.link(u, v) else 'CYCLE'
     if op == 'cut':
         return 'OK' if forest.cut(u, v) else 'NO_EDGE'
-    if op == 'set':
-        forest.update(*args)
-        return 'OK'
     if op == 'connected':
         return 'YES' if forest.connected(u, v) else 'NO'
     affine = forest.path(u, v)
     if affine is None:
         return 'DISCONNECTED'
     a, b = affine
-    return f'AFFINE {a} {b} VALUE {(a * (args[2] % MOD) + b) % MOD}'
+    return f'AFFINE {a} {b} VALUE {(a * values[0] + b) % MOD}'
 
 
 def run(stream, output):
@@ -195,7 +215,7 @@ def run(stream, output):
             line, pair = next(rows)
             if len(pair) != 2:
                 raise ValueError('顶点函数应为两个整数')
-            functions.append(tuple(map(int, pair)))
+            functions.append(tuple(map(residue, pair)))
         forest = Forest(functions)
         for line, words in rows:
             print(execute(forest, words), file=output)
