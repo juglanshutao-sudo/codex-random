@@ -57,6 +57,22 @@ def exercise(work):
     call(['run','closed-window.json','--report','changed.json'], 1, ['FAIL  window / open',
          'FAIL  window / closed', 't=1/2 (4,4)', '2 条失败'])
     call(['replay','changed.json','--query','window','--policy','closed'], 0, ['t=1/2 (4,4)'])
+    # Same geometry, current event and first contact. Only expectations change.
+    accepted = copy.deepcopy(changed)
+    next(q for q in accepted['queries'] if q['id'] == 'window')['expect'] = dict(open=False, closed=False)
+    save('accepted-window.json', accepted)
+    call(['run','accepted-window.json','--report','accepted.json'], 0, ['0 条失败'])
+    for report_name, expected, status in [('changed','可见','失败'), ('accepted','受阻','通过')]:
+        wanted = ['目标受阻', f'设计预期 {expected}', f'断言{status}', '原因 进入墙格', '本刻挡墙 —', '全段首挡 t=1/2 (4,4)']
+        call(['replay',report_name+'.json','--query','window','--policy','open','--step','0',
+              '--svg',report_name+'.svg'], 0, wanted)
+        image = ET.parse(work / (report_name+'.svg')).getroot()
+        desc = image.find('{http://www.w3.org/2000/svg}desc').text
+        for frag in ['目标受阻', f'设计预期 {expected}', f'断言{status}', '本刻挡墙 —', '全段首挡 t = 1/2', '(4, 4)', '进入墙格']:
+            assert frag in desc, (frag, desc)
+        visible_text = ' '.join(e.text or '' for e in image.iter('{http://www.w3.org/2000/svg}text'))
+        assert f'{expected}  /  {status}' in visible_text and '目标受阻' in visible_text
+    assert (work / 'changed.svg').read_bytes() != (work / 'accepted.svg').read_bytes()
     for name, key, value, fragments in [
         ('outside','from',[-1,0],['queries[0].from','越界']),
         ('wall','to',[3,0],['queries[0].to','位于墙格']),

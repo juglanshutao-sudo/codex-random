@@ -3,7 +3,8 @@ from fractions import Fraction
 from html import escape
 from unicodedata import east_asian_width
 
-from geometry import first_hit, walk
+from field import compare
+from verdict import describe
 
 
 def short_lines(value, columns):
@@ -21,8 +22,8 @@ def short_lines(value, columns):
 
 
 def render(grid, query, result, policy, step):
-    walls = {(x, y) for y, row in enumerate(grid) for x, c in enumerate(row) if c == '#'}
     start, end = tuple(query['from']), tuple(query['to'])
+    layers = compare(grid, start)['rows']
     n, m = len(grid[0]), len(grid)
     tile = max(29, min(58, 472 // n, 365 // m))
     gx, gy = 64, 164
@@ -32,11 +33,13 @@ def render(grid, query, result, policy, step):
     e = result['events'][step]
     first = result['outcomes'][policy]['first']
     coords = lambda ps: '   '.join(f'({p[0]}, {p[1]})' for p in ps) or '—'
-    fields = [('断言', query['id']), ('观察格 → 目标格', coords([start]) + '  →  ' + coords([end])),
+    actual, expected, status, why = describe(result, policy)
+    first_text = (f"t = {first['t']}   " + coords(first['cells'])) if first else '无'
+    fields = [('设计预期 / 断言', f'{expected}  /  {status}'), ('判定原因', why), ('断言名称', query['id']), ('观察格 → 目标格', coords([start]) + '  →  ' + coords([end])),
               (f'事件 {step} / {len(result["events"]) - 1}', 't = ' + e['t'] + '     P = ' + coords([e['point']])),
               ('本刻进入', coords([e['entered']])), ('仅触顶点', coords(e['grazed'])),
               ('本刻挡墙', coords(e['blockers'][policy])),
-              ('全段首挡', (f"t = {first['t']}   " + coords(first['cells'])) if first else '无')]
+              ('全段首挡', first_text)]
     line_sets = [(label, list(short_lines(value, 32))) for label, value in fields]
     rail_bottom = 194 + sum(49 + 22 * (len(lines) - 1) for _, lines in line_sets)
     legend_y = max(gy + m * tile + 42, rail_bottom + 2)
@@ -46,7 +49,7 @@ def render(grid, query, result, policy, step):
     orange, sea = '#b3401e', '#08665a'
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
            '<title id="title">墙角那一格 · 视线见证</title>',
-           f'<desc id="desc">{escape(query["id"])}，{policy}，事件 {step}，t={e["t"]}，本刻挡墙 {coords(e["blockers"][policy])}</desc>',
+           f'<desc id="desc">{escape(query["id"])}，{policy}，{actual}，设计预期 {expected}，断言{status}，原因 {why}。事件 {step}，t={e["t"]}，本刻挡墙 {coords(e["blockers"][policy])}，全段首挡 {first_text}</desc>',
            '<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#993d26"/><path d="M-2,2 l4,-4 M0,8 l8,-8 M6,10 l4,-4" stroke="#f9bc8c" stroke-width="2"/></pattern></defs>']
 
     def rect(x, y, w, h, fill, extra=''):
@@ -84,7 +87,8 @@ def render(grid, query, result, policy, step):
             elif c == '#':
                 fill = wall
             else:
-                fill = mint if first_hit(walk(start, p), walls, policy) is None else base
+                visible = layers[y][x] == '+' or (policy == 'open' and layers[y][x] == '!')
+                fill = mint if visible else base
             rect(gx + x * tile, gy + y * tile, tile, tile, fill, 'stroke="#fbfaf1" stroke-width="1"')
     x1, y1 = center(start)
     x2, y2 = center(end)
@@ -104,7 +108,7 @@ def render(grid, query, result, policy, step):
         circle(x1, y1, 7, sea, paper, 2)
         rect(x2 - 5, y2 - 5, 10, 10, paper, f'stroke="{ink}" stroke-width="2"')
     line(split, 146, split, rail_bottom - 6, '#bdc9bf')
-    text(rail, 169, '全段遮挡' if first else '全段可见', 25,
+    text(rail, 169, actual, 25,
          orange if first else sea, 'font-weight="bold"')
     top = 197
     for label, values in line_sets:

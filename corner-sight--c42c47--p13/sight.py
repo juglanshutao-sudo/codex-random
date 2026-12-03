@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from geometry import first_hit, impact, walk
+from verdict import describe
 
 POLICIES = ('open', 'closed')
 SCHEMA = 'corner-sight/witness-1'
@@ -28,7 +29,7 @@ def write_new(path, data):
         f.write(data)
 
 
-def validate(scene):
+def validate_grid(scene):
     if not isinstance(scene, dict):
         raise InputError('场景须为 JSON 对象')
     grid = scene.get('grid')
@@ -42,6 +43,11 @@ def validate(scene):
         for x, tile in enumerate(row):
             if tile not in '.#':
                 raise InputError(f'grid[{y}][{x}] 含未知格 {tile!r}，应为 . 或 #')
+    return grid
+
+
+def validate(scene):
+    grid = validate_grid(scene)
     queries = scene.get('queries')
     if not isinstance(queries, list) or not queries:
         raise InputError('queries 须含至少一条断言')
@@ -149,6 +155,8 @@ def replay(args):
         raise InputError(f'--step {step} 越界，可用 0…{len(events)-1}')
     e = events[step]
     print(f"{q['id']} / {args.policy}  事件 {step}/{len(events)-1}  t={e['t']}  点 {coord(e['point'])}")
+    actual, expected, status, why = describe(result, args.policy)
+    print(f"{actual}  设计预期 {expected}  断言{status}  原因 {why}")
     print(f"进入 {coord(e['entered'])}  擦角 {coords(e['grazed'])}  本刻挡墙 {coords(e['blockers'][args.policy])}")
     print('全段首挡 ' + (f"t={first['t']} {coords(first['cells'])}" if first else '无'))
     if args.svg:
@@ -169,8 +177,36 @@ def main():
     rep.add_argument('--policy', choices=POLICIES, required=True)
     rep.add_argument('--step', type=int, help='从 0 起。默认首挡或末次入格')
     rep.add_argument('--svg', metavar='NEW.svg', help='新建此事件的视野图')
+    field = sub.add_parser('compare', help='比较同一观察点两种策略下的全部目标格')
+    field.add_argument('scene', help='含 grid 的地图或现有场景')
+    field.add_argument('--from', dest='origin', nargs=2, type=int, required=True, metavar=('X','Y'))
+    output = field.add_mutually_exclusive_group()
+    output.add_argument('--json', metavar='NEW.json', help='每格分类、全部变化目标与首挡')
+    output.add_argument('--svg', metavar='NEW.svg', help='带计数和逐格标记的差异图')
     args = parser.parse_args()
     try:
+        if args.cmd == 'compare':
+            from field import compare
+            grid = validate_grid(read_json(args.scene))
+            x, y = args.origin
+            if not (0 <= y < len(grid) and 0 <= x < len(grid[0])):
+                raise InputError(f'--from {args.origin} 越界')
+            if grid[y][x] == '#':
+                raise InputError(f'--from {args.origin} 位于墙格')
+            field = compare(grid, (x, y))
+            counts = field['counts']
+            print(f"观察格 {coord(args.origin)}  均可见 {counts['both_visible']}  "
+                  f"仅开方格可见 {counts['open_only']}  均受阻 {counts['both_blocked']}  墙 {counts['walls']}")
+            if args.json:
+                write_new(args.json, json.dumps(field, indent=2, ensure_ascii=False) + '\n')
+            elif args.svg:
+                from field_plate import render
+                write_new(args.svg, render(field))
+            else:
+                for item in field['differences']:
+                    first = item['closed_first']
+                    print(f"{coord(item['target'])}  闭方格首挡 t={first['t']} {coords(first['cells'])}")
+            return 0
         if args.cmd == 'replay':
             return replay(args)
         report = make_report(validate(read_json(args.scene)))
