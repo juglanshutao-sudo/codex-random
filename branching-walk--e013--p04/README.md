@@ -14,6 +14,10 @@ python3 -m unittest -v
 python3 experiment.py --lengths 8 14 --seed 31 --blocks 4 --attempts-per-block 500 --out run/explore
 ```
 
+## 按查询次数选择算法
+
+如果预算按尝试次数计算，14、24 步都支持 Rosenbluth 生长；按已访问集合查询数计算，四邻居生长的预计方差系数分别比盲采高出 67.29%、74.30%。运行 `python3 -B cost.py --out run/cost` 与 `python3 -B cost_audit.py run/cost` 可重做三种实现的预算对照。[V3 方法与结论](V3.md) · [数据表](evidence/v3/cost-report.md) · [图](evidence/v3/efficiency.png)
+
 ## 立项与判据
 
 长链很难用盲采走完。把方向限制为尚未访问的邻居，可以提高完成率，同时会使不同路径具有不同的抽中概率。学习者在本实验中可以逐个查看失败样本，核对权重是否补偿了这种偏好，并用精确计数衡量相同预算到底省下多少方差。这个问题值得实测，因为完成率、单次计数误差与重复实验的方差衡量不同的事情。

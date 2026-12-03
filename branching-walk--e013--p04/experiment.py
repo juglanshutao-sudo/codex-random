@@ -27,9 +27,9 @@ class Attempt(NamedTuple):
     outcome: str
 
 
-def blind(n, rng):
+def blind(n, rng, visited_factory=set):
     position = 0
-    visited = {position}
+    visited = visited_factory((position,))
     choices = DIRECTIONS
     for step in range(n):
         direction = rng.choice(choices)
@@ -41,17 +41,21 @@ def blind(n, rng):
     return Attempt(4 * 3 ** (n-1) if n else 1, n, "success")
 
 
-def growth(n, rng):
+def growth(n, rng, visited_factory=set, skip_back=False):
     position = 0
-    visited = {position}
+    visited = visited_factory((position,))
+    directions = DIRECTIONS
     weight = 1
     for step in range(n):
-        choices = [d for d in DIRECTIONS if position+d not in visited]
+        choices = [d for d in directions if position+d not in visited]
         if not choices:
             return Attempt(0, step, "trap")
         weight *= len(choices)
-        position += rng.choice(choices)
+        direction = rng.choice(choices)
+        position += direction
         visited.add(position)
+        if skip_back:
+            directions = FORWARD[direction]
     return Attempt(weight, n, "success")
 
 
