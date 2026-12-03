@@ -39,6 +39,8 @@ def validate(score):
         raise ValueError("seed must be an unsigned 32-bit integer")
     if score.get("material") not in list(MATERIALS):
         raise ValueError(f"choose material from {', '.join(MATERIALS)}")
+    if score.get("fan", "forward") not in ("forward", "reversed"):
+        raise ValueError("fan must be forward or reversed")
     strokes = score.get("strokes")
     if not isinstance(strokes, list) or len(strokes) > 512:
         raise ValueError("strokes must be a list of up to 512 strokes")
@@ -87,16 +89,33 @@ def field(coordinate, density, table):
     return (1 - f) * table[i % len(table)] + f * table[(i + 1) % len(table)]
 
 
-def voice(stroke, score, t):
-    pts = np.asarray(stroke["points"])
-    knot = pts[:, 0] * 60 / score["bpm"]
-    curve = PchipInterpolator(knot, pts[:, 1:], axis=0)
-    x, y, pressure = curve(t).T
-    dx, dy, _ = curve.derivative()(t).T
-    pressure = np.clip(pressure, 0, 1)
+def movement(curve, times, fan):
+    x, y, pressure = curve(times).T
+    dx, dy, _ = curve.derivative()(times).T
     speed = np.hypot(dx, dy)
-    # Lay points toward the upper right. Against the lay bends more wires.
     direction = np.divide(0.92 * dx + 0.39 * dy, speed, out=np.zeros_like(speed), where=speed > 1e-9)
+    if fan == "reversed":
+        direction = -direction
+    return x, y, np.clip(pressure, 0, 1), dx, dy, speed, direction
+
+
+def write_trace(writer, stroke, curve, knots, origin, regular, fan):
+    # A shared picosecond key merges coincident grid/score times. A score knot wins.
+    times = {round(float(t), 12): (t, None) for t in regular}
+    for point_index, t in enumerate(knots):
+        times[round(float(t), 12)] = (t, point_index)
+    ordered = [times[key] for key in sorted(times)]
+    values = np.column_stack(movement(curve, [t for t, _ in ordered], fan))
+    for (t, index), row in zip(ordered, values):
+        if index is not None:
+            # Preserve the literal score values, including zero pressure at a lift endpoint.
+            row[:3] = stroke["points"][index][1:]
+        writer.writerow([stroke["id"], stroke["hand"], f"{origin+t:.12f}",
+                         *(f"{v:.12g}" for v in row), "" if index is None else index])
+
+
+def voice(stroke, score, t, curve, duration):
+    x, y, pressure, _, _, speed, direction = movement(curve, t, score.get("fan", "forward"))
     bite = (1 + direction) / 2
     matte_band, fine_band, body_band, grain, density = MATERIALS[score["material"]]
     surf = np.random.default_rng(score["seed"])
@@ -113,13 +132,12 @@ def voice(stroke, score, t):
     mix = (matte * (0.86 + 0.22 * pressure) + fine * grain * (0.13 + 1.15 * bite)
            * (0.21 + 1.12 * pressure) + 0.27 * ridge + body * (0.7 + pressure))
     motion = np.tanh(speed / 1.8) ** 0.68
-    edge = np.clip(np.minimum(t, knot[-1] - t) / 0.005, 0, 1)
+    edge = np.clip(np.minimum(t, duration - t) / 0.005, 0, 1)
     amp = pressure ** 0.80 * motion * (0.5 - 0.5 * np.cos(np.pi * edge))
     mono = 1.03 * amp * texture * mix
     pan = 0.48 + 0.22 * x + (0.07 if stroke["hand"] == "R" else -0.07)
     sound = np.column_stack((mono * np.cos(np.pi/2 * pan), mono * np.sin(np.pi/2 * pan)))
-    trace = np.column_stack((x, y, pressure, dx, dy, speed, direction))
-    return sound, trace
+    return sound
 
 
 def read_score(path):
@@ -140,17 +158,17 @@ def render(score, destination):
         stage.mkdir()
         with (stage / "trajectory.csv").open("w", newline="", encoding="utf-8") as out:
             writer = csv.writer(out)
-            writer.writerow(("stroke", "hand", "seconds", "x", "y", "pressure", "dx_s", "dy_s", "speed_s", "along_lay"))
+            writer.writerow(("stroke", "hand", "seconds", "x", "y", "pressure", "dx_s", "dy_s", "speed_s", "along_lay", "score_point"))
             for stroke in score["strokes"]:
                 start = stroke["at"] * scale
                 span = stroke["points"][-1][0] * scale
                 first, stop = math.ceil(start), min(frames, math.ceil(start + span))
                 times = (np.arange(first, stop) - start) / RATE
-                sound, trace = voice(stroke, score, times)
-                mix[first:stop] += sound
-                for j in range(0, len(times), RATE // 100):
-                    writer.writerow([stroke["id"], stroke["hand"], f"{(first+j)/RATE:.6f}",
-                                     *(f"{v:.6f}" for v in trace[j])])
+                points = np.asarray(stroke["points"])
+                knots = points[:, 0] * 60 / score["bpm"]
+                curve = PchipInterpolator(knots, points[:, 1:], axis=0)
+                mix[first:stop] += voice(stroke, score, times, curve, knots[-1])
+                write_trace(writer, stroke, curve, knots, start / RATE, times[::RATE // 100], score.get("fan", "forward"))
         # Fixed gain keeps differences between performances; bounded waveshaper avoids clipping.
         pcm = np.rint(np.tanh(mix) * 31128).astype(np.int16)
         wavfile.write(stage / "performance.wav", RATE, pcm)
@@ -166,12 +184,13 @@ def main():
     parser.add_argument("--seed", type=int)
     parser.add_argument("--material", choices=MATERIALS)
     parser.add_argument("--bpm", type=float)
+    parser.add_argument("--fan", choices=("forward", "reversed"), help="orientation of the bristle fan")
     args = parser.parse_args()
     try:
         score = read_score(args.score)
         if not isinstance(score, dict):
             raise ValueError("score must be a JSON object")
-        for key in ("seed", "material", "bpm"):
+        for key in ("seed", "material", "bpm", "fan"):
             if getattr(args, key) is not None:
                 score[key] = getattr(args, key)
         frames = render(score, args.out)

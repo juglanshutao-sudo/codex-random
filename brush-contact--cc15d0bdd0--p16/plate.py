@@ -20,6 +20,16 @@ PAPER, INK, LIGHT = "#FAF5E9", "#262B28", "#DDD6C6"
 COLORS = {"L":"#215E63", "R":"#B45336"}
 
 
+def window_trace(data, low, high):
+    """Clip crossing segments at the panel edges, including the final endpoint."""
+    times = data[:, 0]
+    begin, end = max(low, times[0]), min(high, times[-1])
+    if end <= begin:
+        return np.empty((0, 4))
+    visible = np.r_[begin, times[(times > begin) & (times < end)], end]
+    return np.column_stack([visible] + [np.interp(visible, times, column) for column in data[:, 1:].T])
+
+
 def plate(folder, output):
     score = read_score(folder)
     rate, pcm = wavfile.read(folder / "performance.wav")
@@ -44,15 +54,21 @@ def plate(folder, output):
         ax.add_patch(Circle((0,0),1,facecolor="none",edgecolor=LIGHT,lw=1))
         low, high = np.array([part,part+1]) * seconds / 4
         for (_,hand), rows in strokes.items():
-            d = np.asarray(rows)
-            d = d[(d[:,0] >= low) & (d[:,0] < high)]
+            whole = np.asarray(rows)
+            d = window_trace(whole, low, high)
             if len(d)<2:
                 continue
             xy = d[:,1:3]
             seg = np.stack((xy[:-1],xy[1:]), axis=1)
-            active = (d[:-1,3] + d[1:,3]) > 0.002
-            ax.add_collection(LineCollection(seg[active],linewidths=.5+2.9*d[:-1,3][active],color=COLORS[hand],alpha=.78))
+            pressure = (d[:-1,3] + d[1:,3]) / 2
+            active = pressure > 0
+            ax.add_collection(LineCollection(seg[active],linewidths=.5+2.9*pressure[active],color=COLORS[hand],alpha=.78))
             ax.add_collection(LineCollection(seg[~active],linewidths=.9,color=LIGHT))
+            peak = whole[np.argmax(whole[:,3])]
+            peak_visible = low <= peak[0] < high or peak[0] == high == whole[-1,0]
+            if peak[3] > 0 and peak_visible:
+                ax.scatter(peak[1],peak[2],s=15,marker="D",facecolors=PAPER,
+                           edgecolors=COLORS[hand],linewidths=1.05,zorder=4)
             j = len(d)//3
             k = min(j+max(1,len(d)//18),len(d)-1)
             if np.linalg.norm(xy[k]-xy[j])>.02 and d[j,3]>.03:

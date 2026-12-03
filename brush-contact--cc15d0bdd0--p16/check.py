@@ -1,5 +1,6 @@
 """Measured tests of motion, tonal balance and file round-trip. Run from this directory."""
 import copy
+import csv
 import hashlib
 import json
 import subprocess
@@ -12,6 +13,7 @@ from scipy.io import wavfile
 from scipy.signal import welch
 
 from brush import RATE, read_score, render, validate
+from compare import SOURCE, make_pairs
 
 
 def spectrum(x):
@@ -25,10 +27,88 @@ def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
+def short_motion_tests(tmp):
+    report = {}
+    for fixture in ("flick", "hidden-lift"):
+        score = read_score(Path("experiments") / (fixture + ".json"))
+        bundle = tmp / fixture
+        render(score, bundle)
+        with (bundle / "trajectory.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        times = [float(r["seconds"]) for r in rows]
+        assert times == sorted(set(times))
+        knots = [r for r in rows if r["score_point"]]
+        stroke = score["strokes"][0]
+        assert len(knots) == len(stroke["points"])
+        for i, (row, pt) in enumerate(zip(knots, stroke["points"])):
+            assert int(row["score_point"]) == i
+            assert abs(float(row["seconds"]) - (stroke["at"] + pt[0])) < 1e-10
+            assert [float(row[k]) for k in ("x", "y", "pressure")] == pt[1:]
+        _, signal = wavfile.read(bundle / "performance.wav")
+        report[fixture] = {"trace_rows":len(rows), "knot_seconds":[r["seconds"] for r in knots],
+                           "knot_pressures":[float(r["pressure"]) for r in knots],
+                           "peak_pcm":int(np.max(abs(signal))), "nonzero_frames":int(np.any(signal,axis=1).sum())}
+        if fixture == "flick":
+            assert report[fixture]["peak_pcm"] == 26153
+            assert report[fixture]["nonzero_frames"] == 188
+            assert len(rows) == 3 and all(float(r["dx_s"]) > 0 for r in rows)
+        else:
+            air = signal[round(.242*RATE):round(.247*RATE)+1]
+            assert not np.any(air)
+            report[fixture]["air_zero_frames"] = len(air)
+    return report
+
+
+def listening_tests(tmp):
+    destination = tmp / "listening"
+    frames = make_pairs(destination)
+    for name in ("pairs.wav", "index.csv", "key.csv"):
+        assert digest(destination / name) == digest(Path("listening") / name)
+    rate, reel = wavfile.read(destination / "pairs.wav")
+    assert rate == RATE and len(reel) == frames
+    with (destination / "index.csv").open() as stream:
+        cues = list(csv.DictReader(stream))
+    with (destination / "key.csv").open() as stream:
+        answers = list(csv.DictReader(stream))
+    assert len(cues) == len(answers) == 6
+    takes = {}
+    last = 0
+    for cue, answer in zip(cues, answers):
+        left, right = [round(float(cue[k]) * RATE) for k in ("start_s", "end_s")]
+        assert not np.any(reel[last:left])
+        last = right
+        clip = reel[left:right]
+        assert hashlib.sha256(clip.tobytes()).hexdigest() == answer["pcm_sha256"]
+        assert not np.any(clip[round(.80*RATE):round(1.04*RATE)+1])
+        assert np.any(clip[round(1.06*RATE):round(1.5*RATE)])
+        name = answer["take"]
+        # Re-render the documented one-change score. Compare the recorded montage slice directly.
+        if name not in takes:
+            score = read_score(SOURCE)
+            if name == "reversed":
+                score["fan"] = "reversed"
+            elif name == "light":
+                for pt in score["strokes"][0]["points"]:
+                    pt[3] /= 2
+            elif name == "vellum":
+                score["material"] = "vellum"
+            bundle = tmp / ("compare-" + name)
+            render(score,bundle)
+            takes[name] = wavfile.read(bundle / "performance.wav")[1]
+        assert np.array_equal(clip, takes[name])
+    assert last == frames
+    observations = {}
+    for name, samples in takes.items():
+        observations[name] = {"outward":spectrum(samples[2400:7680]), "first_return":spectrum(samples[9400:11300])}
+    assert observations["original"]["outward"]["centroid_hz"] > observations["reversed"]["outward"]["centroid_hz"]
+    assert observations["original"]["first_return"]["centroid_hz"] < observations["reversed"]["first_return"]["centroid_hz"]
+    return {"frames":frames, "bit_exact_slices":len(cues), "air_nonzero":0, "takes":observations}
+
+
 def tests(tmp):
     base = {"format":"brush-contact/1", "title":"Probe", "bpm":60, "beats":1,
             "seed":831, "material":"chalk", "strokes":[]}
-    results = {}
+    results = {"short_motion":short_motion_tests(tmp), "listening":listening_tests(tmp)}
 
     def probe(label, points, material="chalk"):
         score = dict(base, material=material, strokes=[{"id":"test", "hand":"L", "at":0, "points":points}])
