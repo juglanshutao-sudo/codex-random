@@ -1,7 +1,7 @@
 """Turn KML GX parallel arrays into time-stamped, discontinuous GPX tracks."""
 import argparse
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -53,17 +53,24 @@ def utc_text(raw):
         raise ValueError("when-invalid")
     wall, fraction, zone = match.groups()
     try:
+        end_of_day = wall[11:13] == "24"
+        if end_of_day:
+            if wall[11:] != "24:00:00" or any(c != "0" for c in (fraction or "")[1:]):
+                raise ValueError
+            wall = wall[:11] + "00:00:00"
         local = datetime.fromisoformat(wall)
         offset = timedelta()
         if zone != "Z":
             hours, minutes = map(int, zone[1:].split(":"))
-            if minutes >= 60 or hours > 14 or (hours == 14 and minutes) or zone == "-00:00":
+            if minutes >= 60 or hours > 14 or (hours == 14 and minutes):
                 raise ValueError
             offset = timedelta(hours=hours, minutes=minutes)
             if zone[0] == "-":
                 offset = -offset
-        instant = local.replace(tzinfo=timezone(offset)).astimezone(timezone.utc)
-        return instant.replace(tzinfo=None).isoformat() + (fraction or "") + "Z"
+        # Apply rollover and offset together, since the intermediate local day
+        # can exceed year 9999 even when the resulting UTC instant is in range.
+        instant = local + (timedelta(days=int(end_of_day)) - offset)
+        return instant.isoformat() + (fraction or "") + "Z"
     except (OverflowError, ValueError):
         raise ValueError("when-invalid") from None
 
@@ -215,11 +222,13 @@ def export(source, destination):
         raise ValueError("output directory already exists; choose a new directory")
     root, lines = load_kml(source)
     doc, report = convert(root, lines, source.name)
+    del root, lines
     with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
         bundle = Path(staging) / "result"
         bundle.mkdir()
-        (bundle / "audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-                                          encoding="utf-8")
+        with (bundle / "audit.json").open("w", encoding="utf-8") as stream:
+            json.dump(report, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
         if len(doc):
             ET.indent(doc)
             ET.ElementTree(doc).write(bundle / "track.gpx", encoding="utf-8", xml_declaration=True)

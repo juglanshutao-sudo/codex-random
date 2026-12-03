@@ -72,6 +72,34 @@ class TrackTests(unittest.TestCase):
         rows = json.loads((target / "audit.json").read_text())["tracks"][0]["rows"]
         self.assertEqual([r["issues"] for r in rows], [[issue] for _, _, issue in bad])
 
+    def test_xsd_midnight_and_zero_offset_preserve_slots(self):
+        cases = [
+            ("2024-12-31T24:00:00Z", "2025-01-01T00:00:00Z"),
+            ("2025-01-01T00:00:00-00:00", "2025-01-01T00:00:00Z"),
+            ("2025-01-01T00:01:00Z", "2025-01-01T00:01:00Z"),
+            ("2024-02-29T24:00:00.000+14:00", "2024-02-29T10:00:00.000Z"),
+            ("9999-12-31T24:00:00+14:00", "9999-12-31T10:00:00Z"),
+            ("0001-01-01T00:00:00-00:00", "0001-01-01T00:00:00Z"),
+            ("2024-12-31T24:00:01Z", None),
+            ("2024-12-31T24:00:00.0001Z", None),
+            ("9999-12-31T24:00:00Z", None),
+            ("0001-01-01T00:00:00+00:01", None),
+        ]
+        data = "".join(f"<when>{raw}</when><t:coord>{i} 1</t:coord>" for i,(raw,_) in enumerate(cases))
+        dest = self.run_cli(self.make_kml("<t:Track>" + data + "</t:Track>"), 2)
+        rows = json.loads((dest / "audit.json").read_text())["tracks"][0]["rows"]
+        points = ET.parse(dest / "track.gpx").findall(".//g:trkpt", NS)
+        self.assertEqual(len(points), 6)
+        for i, (row, (raw, expected)) in enumerate(zip(rows, cases, strict=True)):
+            self.assertEqual(row["when"]["raw"], raw)
+            if expected is None:
+                self.assertIsNone(row["output"])
+                self.assertEqual(row["issues"], ["when-invalid"])
+            else:
+                self.assertEqual(row["output"], [1, 1, i+1])
+                self.assertEqual(points[i].get("lon"), str(i))
+                self.assertEqual(points[i].findtext("g:time", namespaces=NS), expected)
+
     def test_decimal_boundary_and_antimeridian(self):
         when = "<when>2024-01-01T00:00:00Z</when>"
         values = ["180 90", "180.00000000000000000000000000001 0", "1e999999999999999999999 1"]
