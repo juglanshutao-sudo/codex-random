@@ -2,7 +2,7 @@
 
 一根闭合金绳，两枚固定钉，一张褪色摹本。点击钉板上绳旁的空心圈，可以在一个三角片内把一边拨成两边，也可以把两边收成一边。修好梭鱼的交叉尾根，再试帆舟与双齿钥匙。
 
-![梭鱼修复中，右侧摹本保留完整轮廓](docs/evidence/desktop.jpg)
+![梭鱼零步开局，棋盘黄框同局部放大图显示首个可尝试的动作](docs/evidence/v3-zero-desktop.jpg)
 
 ## 开始修复
 
@@ -12,8 +12,9 @@
 python -m http.server 8015 --bind 127.0.0.1
 ```
 
-- 金绳旁的空心圈标出合法拨位。点一下亮框或空心圈所在的三角片，即可拨动。点受阻的片会显示阻碍原因。棋盘接收键盘焦点时，方向键选择拨位，回车或空格落步。
+- 金绳旁的空心圈标出合法拨位。点一下带位置签的黄边三角或空心圈所在的三角片，即可拨动。也可在板下核对放大图，然后按“拨动此片”。点受阻的片会显示障碍圆圈、相关绳段与原因。棋盘接收键盘焦点时，方向键选择拨位，回车或空格落步。
 - 白色虚线描出目标。固定钉钉在绳上；散布于片内的实心障碍钉阻挡整片。梭鱼尾根连续显示的一股在上，带间断的一股从下方经过。
+- 开启“预览拨位”，选任意三角片可先看局部旧绳和新段，再确认是否拨动。“查找阻碍”逐类跳到当前棋盘中的真实例子。空片可直接点选。
 - “指一步”只标出可通往终点的下一片。偏离标准解时，提示可指向撤回绕路的一片。参考步数按每次拨一个三角片计算。
 - “撤一步”逐次撤销。各关进度保存在当前浏览器。“我的回放”和“标准回放”可逐帧前进、后退，再返回原来的修复进度。
 - “导出证书”保存自己的当前路线，包括尚未完成的路线。各步记录片号及有序的移除、加入顶点。标准证书也随项目提供。
@@ -32,6 +33,7 @@ node verify.js examples/sail.json
 node verify.js examples/key.json
 python tests/spike.py
 node tests/check.js
+node tests/obstacles.js
 python tests/browser.py
 ```
 
@@ -44,8 +46,8 @@ python tests/browser.py
 ## 项目材料
 
 - [设计、参照与风险假设](DESIGN.md)
-- [V0 与 V1 证据](docs/evidence/README.md)
-- [窄屏实操截图](docs/evidence/mobile.jpg)
+- [V0 至 V3 验收记录](docs/evidence/README.md)
+- [零步窄屏](docs/evidence/v3-zero-mobile.jpg) · [受阻操作](docs/evidence/v3-obstacle-mobile.jpg) · [完工窄屏](docs/evidence/v3-finish-mobile.jpg)
 - [共享规则引擎](engine.js)、[关卡图形及扰动](levels.js)、[网页入口](index.html)
 
-V1 的移动词汇是固定穿越绳图上的三角片移形。三维绳动力学、改变交叉数的 Reidemeister 模板、真人辨形和棉绳实物复演均未作验证。
+本作的移动词汇是固定穿越绳图上的三角片移形。三维绳动力学、改变交叉数的 Reidemeister 模板、真人辨形和棉绳实物复演均未作验证。

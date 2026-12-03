@@ -42,36 +42,41 @@
     const interior=path.slice(0,-1);
     const cross=new Set(level.crossings.map(c=>c.node));
     for(const v of new Set(interior)) {
-      if(interior.filter(w=>v===w).length!==(cross.has(v)?2:1)) throw Error('绳股接触或相交');
+      if(interior.filter(w=>v===w).length!==(cross.has(v)?2:1)) throw Object.assign(new Error('绳股接触或相交'),{kind:cross.has(v)?'crossing':'occupied',node:v});
     }
     if (!same(path.filter(v=>level.locked.includes(v)), level.target.filter(v=>level.locked.includes(v)))) throw Error('固定钉次序变化');
     if (!same(over,level.crossings.map(c=>c.over))) throw Error('交叉上下股已改变');
     for(const c of level.crossings) {
       const visits=path.flatMap((v,i)=>v===c.node ? [[path[i-1],path[i+1]]] : []);
-      if(!same(visits,c.ports)) throw Error('交叉处的进出方向改变');
+      if(!same(visits,c.ports)) throw Object.assign(new Error('交叉处的进出方向改变'),{kind:'crossing',node:c.node});
     }
     return true;
   }
   function move(level,state,id) {
-    const no=reason=>({ok:false,reason});
-    if (!Number.isInteger(id) || !level.mesh[id]) return no('没有这个三角片');
+    const no=(kind,reason,node=null,strands=[])=>({ok:false,reason,obstacle:{kind,face:id,node,strands}});
+    if (!Number.isInteger(id) || !level.mesh[id]) return no('outside','没有这个三角片');
     const f=level.mesh[id], path=state.path, hits=[];
     for(let i=0;i<path.length-1;i++) if(f.edges.includes(edge(path[i],path[i+1]))) hits.push(i);
-    if (!hits.length) return no('这片没有贴着绳段');
-    if (level.pegs.includes(id)) return no('片内有障碍钉，绳段无法扫过');
-    let pos=hits[0], old, fresh;
+    const touching=node=>path.slice(1).flatMap((b,i)=>b===node||path[i]===node?[[path[i],b]]:[]);
+    if (!hits.length) return no('empty','这片没有贴着绳段');
+    const arcs=hits.map(i=>path.slice(i,i+2));
+    if (level.pegs.includes(id)) return no('peg','片内有障碍钉，绳段无法扫过',null,arcs);
+    const pos=hits[0];
+    let old, fresh;
     if(hits.length===1) {
       old=path.slice(pos,pos+2);
       const via=f.corners.find(v=>!old.includes(v));
-      if (path.includes(via)) return no('第三个角已有绳股，拨动会碰绳');
+      if (path.includes(via)) return no('occupied','第三个角已有绳股，拨动会碰绳',via,touching(via));
       fresh=[old[0],via,old[1]];
     } else if(hits.length===2 && hits[1]===pos+1) {
       old=path.slice(pos,pos+3);
-      if(level.locked.includes(old[1])) return no('这段已被固定钉压住');
+      if(level.locked.includes(old[1])) return no('anchor','这段已被固定钉压住',old[1],arcs);
       fresh=[old[0],old[2]];
-    } else return no('片内绳段并非可替换的一段连续弧');
+    } else if(hits.length===2 && pos===0 && hits[1]===path.length-2) {
+      return no('seam','首尾相接的缝合钉必须留在原处',path[0],arcs);
+    } else return no('separate','片内绳段并非可替换的一段连续弧',null,arcs);
     const next={path:[...path.slice(0,pos),...fresh,...path.slice(pos+old.length)],over:state.over.slice()};
-    try { validate(level,next); } catch(e) { return no(e.message); }
+    try { validate(level,next); } catch(e) { return no(e.kind||'invariant',e.message,e.node??null,e.node===undefined?arcs:touching(e.node)); }
     return {ok:true,state:next,witness:{face:id,removed:old,added:fresh}};
   }
   function start(level) {
