@@ -10,6 +10,7 @@ import random
 import tempfile
 
 from demography import AGES, compare, simulate
+from grid import run_grid
 
 
 def csv_write(path, header, rows):
@@ -131,12 +132,15 @@ def main():
     inp = subs.add_parser("analyze", help="分析自己的两期逐岁汇总 CSV")
     inp.add_argument("csv", type=Path)
     exp = subs.add_parser("experiment", help="生成配对反例、采样实验和基线错判统计")
-    for sub in (gen, inp, exp):
+    grid = subs.add_parser("grid", help="对独立参数格点运行覆盖率、条件误判率与混合机制检验")
+    for sub in (gen, inp, exp, grid):
         sub.add_argument("--out", required=True, type=Path, help="新的输出目录")
     args = parser.parse_args()
     try:
         with output_dir(args.out) as dest:
-            if args.cmd == "experiment":
+            if args.cmd == "grid":
+                print(json.dumps(run_grid(dest), indent=2))
+            elif args.cmd == "experiment":
                 result = experiment(dest)
                 print(json.dumps(result["outcome_counts"], indent=2))
             else:

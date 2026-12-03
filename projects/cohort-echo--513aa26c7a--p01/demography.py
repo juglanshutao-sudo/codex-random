@@ -57,6 +57,15 @@ def whipple(counts):
             "index": 500 * preferred / total if total else None}
 
 
+def digit_profile(counts):
+    # Every last digit occurs at four ages in 23..62, so equal single-age counts
+    # give ten equal shares here. This is a descriptive histogram, without blending.
+    total = sum(counts[a] for a in AGES)
+    digits = [sum(counts[a] for a in AGES if a % 10 == d) for d in range(10)]
+    return [{"digit": d, "count": n, "share": n / total if total else None}
+            for d, n in enumerate(digits)]
+
+
 def local_profile(counts):
     result = {}
     for age in AGES:
@@ -130,6 +139,7 @@ def compare(tables):
                            *cell(b, r2, j), int(i in support)])
     summary = {"years": [y1, y2], "gap": gap, "window": [23, 62],
                "whipple": {str(y): whipple(tables[y]) for y in [y1, y2]},
+               "digit_profile": {str(y): digit_profile(tables[y]) for y in [y1, y2]},
                "diagnosis": label, "reason": reason, "scores": scores,
                "signal_rms": signals, "score_first_ages": support, "edges": edges,
                "five_year_phase_overlap": gap % 5 == 0}

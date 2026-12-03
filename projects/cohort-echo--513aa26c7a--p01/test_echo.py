@@ -1,5 +1,7 @@
 import csv
 from fractions import Fraction
+import gzip
+from itertools import groupby
 import json
 from pathlib import Path
 import subprocess
@@ -9,6 +11,7 @@ import unittest
 
 from demography import AGES, compare, reported, simulate, whipple
 from echo import read_table
+from grid import outcome_rows
 
 HERE = Path(__file__).resolve().parent
 
@@ -85,6 +88,47 @@ class PopulationTest(unittest.TestCase):
             self.assertEqual(bad.returncode, 2)
             self.assertIn("重复", bad.stderr)
             self.assertFalse((root / "bad").exists())
+
+    def test_tail_digit_evidence_separate_from_alignment(self):
+        table = read_table(HERE / "evidence/v3/non05.csv")
+        s = compare(table)[0]
+        self.assertEqual(s["diagnosis"], "age_locked")
+        self.assertEqual(s["whipple"]["2000"]["index"], 100)
+        digits = s["digit_profile"]["2000"]
+        self.assertEqual([digits[k]["count"] for k in [0, 2, 3, 5]], [412, 572, 252, 412])
+        self.assertAlmostEqual(sum(r["share"] for r in digits), 1)
+
+    def test_grid_raw_and_conditional_denominators(self):
+        dest = HERE / "evidence/v3/grid"
+        with (dest / "cases.csv").open() as f:
+            cases = {r["case"]: r for r in csv.DictReader(f)}
+        recomputed = set()
+        with gzip.open(dest / "raw.csv.gz", "rt") as f:
+            for case, rows in groupby(csv.DictReader(f), key=lambda r: r["case"]):
+                tables = {}
+                for row in rows:
+                    tables.setdefault(int(row["year"]), {})[int(row["age"])] = int(row["observed_count"])
+                result = compare(tables)[0]
+                self.assertEqual(result["diagnosis"], cases[case]["residual"])
+                recomputed.add(case)
+        self.assertEqual(recomputed, set(cases))
+        self.assertEqual(len(cases), 792)
+        with (dest / "rates.csv").open() as f:
+            summary = [r for r in csv.DictReader(f) if r["dimension"] == "all" and r["method"] == "residual"]
+        for row in summary:
+            unique = row["truth_scope"] == "unique"
+            group = [c for c in cases.values() if bool(c["truth"]) == unique]
+            called = [c for c in group if c["residual"] != "ambiguous"]
+            self.assertAlmostEqual(float(row["coverage"]), len(called) / len(group))
+            if unique:
+                wrong = sum(c["residual"] != c["truth"] for c in called)
+                self.assertAlmostEqual(float(row["error_given_classified"]), wrong / len(called))
+            else:
+                self.assertEqual(row["error_given_classified"], "")
+        abstain = dict(next(iter(cases.values())), truth="age_locked", residual="ambiguous")
+        rate = next(r for r in outcome_rows([abstain]) if r["method"] == "residual")
+        self.assertEqual(rate["coverage"], 0)
+        self.assertIsNone(rate["error_given_classified"])
 
     def test_saved_experiments_recompute(self):
         folder = HERE / "evidence/v1/experiment"
