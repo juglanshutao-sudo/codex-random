@@ -15,12 +15,19 @@
   ],
   "project_path": "pearl-circuit--0c9c--p09",
   "work_branch": "lab/20261202-0c9c263bc407",
-  "status": "independent_review",
-  "last_material_progress_at": "2026-12-02T18:55:32.195168+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T10:38:38.523504+00:00",
   "claim_event_id": "20261202-0c9c263bc407/P09/1",
   "transaction_id": "b963ab70-f536-4a46-952f-864eb80b371e",
   "attempt_id": "b963ab70-f536-4a46-952f-864eb80b371e",
   "based_on_coordination_commit": "5575c47d66cf4774b8aad6b4a7868ba11846cab4",
   "claim_sequence": 1168,
-  "progress_evidence": "V1 1f49337; desktop and narrow screenshots captured; independent keyboard traversal found unreachable edges"
+  "progress_evidence": "Merged and read back on main. Project directory tree matches its integration tree. See project.json for run, demo and independent review evidence. Batch replay passed all 33 commands.",
+  "verified_code_commit": "80910a11ace8c65ddeb62f86717ef55c442cc9c2",
+  "independent_reviewers": [
+    "/root/p12"
+  ],
+  "delivery_commit": "144b114d27ca65f14b915b15d7d53282a6851f62",
+  "delivery_pr": 24,
+  "blocker_or_next_action": "交付范围内独立复验与远端核对完成。适用限制见项目说明。"
 }

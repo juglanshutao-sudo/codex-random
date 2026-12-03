@@ -15,13 +15,20 @@
   ],
   "project_path": "bead-counterpoint--0c9c--p14",
   "work_branch": "lab/20261202-0c9c263bc407",
-  "status": "in_development",
-  "last_material_progress_at": "2026-12-02T18:55:32.195168+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T10:38:38.523504+00:00",
   "claim_event_id": "20261202-0c9c263bc407/P14/2",
   "transaction_id": "c08d03ff-33c6-4662-a0e8-c8a0224d9de5",
   "attempt_id": "c08d03ff-33c6-4662-a0e8-c8a0224d9de5",
   "based_on_coordination_commit": "3daadb50793375923ba18468810ed366cc81ff08",
   "claim_sequence": 1360,
   "replaces_claim_event": "20261202-0c9c263bc407/P14/1",
-  "progress_evidence": "Enumerated 576 order-four Latin scores and 3456 proper local trades; all conserved both marginals and were reversible"
+  "progress_evidence": "Merged and read back on main. Project directory tree matches its integration tree. See project.json for run, demo and independent review evidence. Batch replay passed all 33 commands.",
+  "verified_code_commit": "27012d4fc7b3c73eb5651d169b2da538e4eb3d60",
+  "independent_reviewers": [
+    "/root/p16"
+  ],
+  "delivery_commit": "144b114d27ca65f14b915b15d7d53282a6851f62",
+  "delivery_pr": 24,
+  "blocker_or_next_action": "交付范围内独立复验与远端核对完成。适用限制见项目说明。"
 }
