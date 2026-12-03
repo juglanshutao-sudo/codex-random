@@ -1,0 +1,49 @@
+{
+  "split": {
+    "hex": "0000",
+    "tested": 3,
+    "new_frames": 2,
+    "error": {
+      "code": "frame-count",
+      "count": 2,
+      "path": "$",
+      "offset": 1
+    }
+  },
+  "prefix-invalid": {
+    "hex": "0001",
+    "tested": 5,
+    "new_frames": 1,
+    "error": {
+      "code": "unknown-tag",
+      "path": "$.body",
+      "offset": 2,
+      "detail": "kind=1",
+      "spans": [
+        {
+          "path": "$.kind",
+          "start": 1,
+          "end": 2
+        }
+      ]
+    }
+  },
+  "prefix-truncated": {
+    "hex": "0001",
+    "tested": 5,
+    "new_frames": 1,
+    "error": {
+      "code": "truncated",
+      "path": "$.body.sample",
+      "offset": 2,
+      "detail": "missing 2 field byte(s)",
+      "spans": [
+        {
+          "path": "$.kind",
+          "start": 1,
+          "end": 2
+        }
+      ]
+    }
+  }
+}

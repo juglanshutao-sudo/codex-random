@@ -83,7 +83,7 @@ python3 duet.py compare examples/score-v1.json examples/score-v2.json --alphabet
 python3 duet.py inspect examples/sf2-phdr.json data/presets.phdr --chunk 3 --values
 python3 versions/v0/probe.py
 python3 tools/verify.py
-sha256sum -c evidence/V1-SHA256SUMS
+python3 tools/verify_witness.py
 ```
 
 TimGM6mb 样本来自真实的 38 字节 SoundFont 预置头。八条记录的小端字段通过 Python struct 的独立布局逐项核对，原始的名称缓冲区和保留参数全部往返一致。源码与自制示例采用 [MIT](LICENSE)，第三方数据附 [来源、许可和提取方法](data/README.md)。[预置记录解码结果](demo/real-presets.json)
@@ -95,3 +95,14 @@ TimGM6mb 样本来自真实的 38 字节 SoundFont 预置头。八条记录的�
 - Kaitai 的序列化指南说明了用户对编辑既有文件与从零生成文件的需求，讨论修改后的一致性校验。这里将计数归给唯一负载，直接支持这两种工作流。Kaitai 覆盖位字段、实例与偏移定位；双向帧谱针对有界顺序记录。[Kaitai Serialization Guide](https://doc.kaitai.io/serialization.html)
 - Construct 的入门页以格式组合器对同一套定义做 parse 和 build，示例展示字段值如何映射为容器。本项目沿用一次定义、两向操作的接口思路，并把暂停读取和可读性反例暴露给调用者。Construct 的适配器与通用组合子覆盖面更宽。[Construct Introduction](https://construct.readthedocs.io/en/latest/intro.html)
 - EverParse 将解析与序列化的逆关系和字节表示唯一性分别处理，并通过 F* 验证生成实现。这里据此分开测试对象解析、保留字节和原样重编，只提供可复现实验和有界枚举覆盖。类型和内存安全的形式证明超出本项目范围。[EverParse 论文及摘要](https://www.microsoft.com/en-us/research/publication/everparse/)
+
+### 复核帧分界差异
+
+运行下列命令会生成一份可重开的 JSON 报告。old.frames 与 new.frames 各列出该侧完成的全部帧、对象和字段字节区间。若完成前缀之后出错，error 给出损坏记录中的已读字段、失败路径及全流偏移。成功单帧另可通过原有的 frame 键读取。
+
+```sh
+python3 duet.py compare examples/compare/old-wide.json examples/compare/new-narrow.json --alphabet 00 --max-bytes 2 > /tmp/duet-boundaries.json
+python3 tools/verify_witness.py
+```
+
+00 00 在旧版是一条 16 位采样，新版则是两条 8 位采样。三组修订前、修订后导出物保存在 [见证证据](evidence/v2)。

@@ -11,15 +11,17 @@ from wire_runtime import Decoder, WireError, encode_record
 
 def exactly_one(ir, raw):
     stream = Decoder(ir)
+    frames = []
     try:
-        frames = stream.feed(raw)
+        frames.extend(stream.feed(raw))
         stream.finish()
     except WireError as e:
-        return {"ok": False, "error": e.diagnostic}
+        frames.extend(e.completed)
+        return {"ok": False, "frames": frames, "error": e.diagnostic}
     if len(frames) != 1:
-        return {"ok": False, "error": {"code": "frame-count", "count": len(frames),
+        return {"ok": False, "frames": frames, "error": {"code": "frame-count", "count": len(frames),
                                        "path": "$", "offset": frames[0]["end"] if frames else 0}}
-    return {"ok": True, "frame": frames[0]}
+    return {"ok": True, "frames": frames, "frame": frames[0]}
 
 
 def compare(old, new, alphabet, limit, budget):
