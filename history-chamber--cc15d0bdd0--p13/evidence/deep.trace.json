@@ -1,0 +1,271 @@
+{
+  "format": "chamber-trace/1",
+  "model_sha256": "2289d14bf3a93556b08ec7bef7899a18ac57a8b07e9500859a6917ad58a4e67a",
+  "events": [
+    "open",
+    "edit",
+    "check",
+    "close",
+    "resume.deep"
+  ],
+  "rows": [
+    {
+      "event": null,
+      "before": [],
+      "transition": null,
+      "domain": null,
+      "steps": [
+        [
+          "enter",
+          "shelf"
+        ]
+      ],
+      "active": [
+        "shelf"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "open",
+      "before": [
+        "shelf"
+      ],
+      "transition": {
+        "source": "shelf",
+        "target": "desk",
+        "type": "external",
+        "descriptors": [
+          "open"
+        ]
+      },
+      "domain": "#scxml",
+      "steps": [
+        [
+          "exit",
+          "shelf"
+        ],
+        [
+          "enter",
+          "desk"
+        ],
+        [
+          "entry.log",
+          "desk",
+          "unlock desk"
+        ],
+        [
+          "enter",
+          "inbox"
+        ]
+      ],
+      "active": [
+        "desk",
+        "inbox"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "edit",
+      "before": [
+        "desk",
+        "inbox"
+      ],
+      "transition": {
+        "source": "inbox",
+        "target": "editing",
+        "type": "external",
+        "descriptors": [
+          "edit"
+        ]
+      },
+      "domain": "desk",
+      "steps": [
+        [
+          "exit",
+          "inbox"
+        ],
+        [
+          "enter",
+          "editing"
+        ],
+        [
+          "entry.log",
+          "editing",
+          "mount copy"
+        ],
+        [
+          "enter",
+          "draft"
+        ]
+      ],
+      "active": [
+        "desk",
+        "editing",
+        "draft"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "check",
+      "before": [
+        "desk",
+        "editing",
+        "draft"
+      ],
+      "transition": {
+        "source": "draft",
+        "target": "proof",
+        "type": "external",
+        "descriptors": [
+          "check"
+        ]
+      },
+      "domain": "editing",
+      "steps": [
+        [
+          "exit",
+          "draft"
+        ],
+        [
+          "enter",
+          "proof"
+        ],
+        [
+          "entry.log",
+          "proof",
+          "show marks"
+        ]
+      ],
+      "active": [
+        "desk",
+        "editing",
+        "proof"
+      ],
+      "memory": {}
+    },
+    {
+      "event": "close",
+      "before": [
+        "desk",
+        "editing",
+        "proof"
+      ],
+      "transition": {
+        "source": "desk",
+        "target": "shelf",
+        "type": "external",
+        "descriptors": [
+          "close"
+        ]
+      },
+      "domain": "#scxml",
+      "steps": [
+        [
+          "remember",
+          "recentSection",
+          "editing"
+        ],
+        [
+          "remember",
+          "recentPage",
+          "proof"
+        ],
+        [
+          "exit",
+          "proof"
+        ],
+        [
+          "exit",
+          "editing"
+        ],
+        [
+          "exit",
+          "desk"
+        ],
+        [
+          "exit.log",
+          "desk",
+          "lock desk"
+        ],
+        [
+          "transition.log",
+          "desk",
+          "archive cursor"
+        ],
+        [
+          "enter",
+          "shelf"
+        ]
+      ],
+      "active": [
+        "shelf"
+      ],
+      "memory": {
+        "recentSection": "editing",
+        "recentPage": "proof"
+      }
+    },
+    {
+      "event": "resume.deep",
+      "before": [
+        "shelf"
+      ],
+      "transition": {
+        "source": "shelf",
+        "target": "recentPage",
+        "type": "external",
+        "descriptors": [
+          "resume.deep"
+        ]
+      },
+      "domain": "#scxml",
+      "steps": [
+        [
+          "exit",
+          "shelf"
+        ],
+        [
+          "restore",
+          "recentPage",
+          "proof"
+        ],
+        [
+          "enter",
+          "desk"
+        ],
+        [
+          "entry.log",
+          "desk",
+          "unlock desk"
+        ],
+        [
+          "enter",
+          "editing"
+        ],
+        [
+          "entry.log",
+          "editing",
+          "mount copy"
+        ],
+        [
+          "enter",
+          "proof"
+        ],
+        [
+          "entry.log",
+          "proof",
+          "show marks"
+        ]
+      ],
+      "active": [
+        "desk",
+        "editing",
+        "proof"
+      ],
+      "memory": {
+        "recentSection": "editing",
+        "recentPage": "proof"
+      }
+    }
+  ]
+}

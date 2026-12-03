@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P13",
+  "slot": "P13",
+  "owner": "/root/p13",
+  "title": "状态回廊",
+  "category": "G",
+  "project_path": "history-chamber--cc15d0bdd0--p13",
+  "purpose": "状态机作者逐事件比较嵌套模式恢复后的实际叶状态",
+  "main_user_action": "输入受限SCXML和事件序列，输出初始、浅/深历史和entry/exit动作轨迹",
+  "core_mechanism": "记录历史伪状态在复合状态离开时的直接子状态或叶配置，重放返回与首次缺省转移",
+  "distinct_from_related_projects": "pin-register描述硬件边沿，rate-rehearsal描述actor速率，均无层级历史机制",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P13/",
+  "run": "python3 run.py run examples/editor.scxml examples/deep.json",
+  "demo": "evidence/deep.trace.json"
+}
