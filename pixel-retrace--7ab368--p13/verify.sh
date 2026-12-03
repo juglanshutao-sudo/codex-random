@@ -25,3 +25,10 @@ if python3 retrace.py solve examples/seal.loom --want 99,0=n > /dev/null 2>&1; t
 if python3 retrace.py render examples/seal.loom --svg "$scratch/new.loom" > /dev/null 2>&1; then exit 1; fi
 cmp evidence/lanterns-new.loom "$scratch/new.loom"
 cat "$scratch/oracle"
+python3 -B paths.py record examples/ribbons.loom --pin 2,0 --step 0,0=b fork/b --step 4,0=c fork/c --out "$scratch/path.json" > "$scratch/create.txt"
+cmp "$scratch/path.json" evidence/v2/two-ends.json
+python3 -B paths.py replay examples/ribbons.loom "$scratch/path.json" --write "$scratch/two-ends.loom" > "$scratch/replay.txt"
+cmp "$scratch/replay.txt" evidence/v2/replay.txt
+test "$(python3 -B retrace.py render "$scratch/two-ends.loom")" = "baaaca"
+if python3 -B paths.py replay examples/seal.loom "$scratch/path.json" --write "$scratch/invalid" 2>/dev/null; then exit 1; fi
+test ! -e "$scratch/invalid"

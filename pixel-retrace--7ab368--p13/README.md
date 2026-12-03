@@ -56,3 +56,15 @@ shade 调用名 实例序号 输入墨色 输出墨色
 - Context Free 用有名规则和变换生成图案。这里用有限重复和非递归纹块保留图章复用，并增加可见来源、遮挡记录与逆向重放。[解释器源码](https://github.com/MtnViewJohn/context-free)
 
 [迭代与验证记录](ITERATIONS.md) 包含可重放的手算反例、随机交叉验证、样本覆盖和边界。本项目面向学习与纹样实验；尚未进行创作者用户研究。实现、样本纹样、说明及生成的 SVG 均为本项目原创，采用 [MIT](LICENSE)。
+
+### 记录与重放连续编辑
+
+`paths.py record` 把每一步目标和单步候选写成可验证的路径。钉子全程保持，已经完成的目标也从下一步开始锁定。输入和每次改动都带源码 SHA-256、分格颜色与差分，重放从原始源码重新求解并核对全部检查点。输出必须使用新路径。
+
+```sh
+python3 paths.py record examples/ribbons.loom --pin 2,0 --step 0,0=b fork/b --step 4,0=c fork/c --out my-path.json
+python3 paths.py replay examples/ribbons.loom my-path.json --write my-ribbons.loom
+python3 retrace.py render my-ribbons.loom
+```
+
+结果从 aaaaaa 变为 baaaca，两步分别只改变一个像素。[记录实例](evidence/v2/two-ends.json)
