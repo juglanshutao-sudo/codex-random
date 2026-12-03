@@ -9,12 +9,13 @@ function checkState(level, s) {
 }
 E.levels.forEach((l,i)=>{
   let leaves=0, low=Infinity, high=-Infinity, crossFree=0;
-  const first=new Map();
+  const first=new Map(), outcomes=[];
   function visit(s,history) {
     checkState(l,s);
     if (s.t===l.tides.length) {
       leaves++;
       const value=E.score(l,s);
+      outcomes.push({history,value});
       high=Math.max(high,value); low=Math.min(low,value);
       if(!history.some(a=>a.includes(">")))crossFree=Math.max(crossFree,value);
       const record=first.get(history[0]);
@@ -34,6 +35,18 @@ E.levels.forEach((l,i)=>{
     }
   }
   const init=E.initial(l); visit(init,[]);
+  const prefixes=new Set(outcomes.flatMap(o=>[0,1,2].map(t=>JSON.stringify(o.history.slice(0,t)))));
+  for(const key of prefixes){
+    const prefix=JSON.parse(key), state=E.replay(l,prefix);
+    const options=E.alternatives(l,state);
+    assert.deepEqual(options.map(o=>o.action),E.actions(state));
+    for(const o of options){
+      const expected=outcomes.filter(x=>[...prefix,o.action].every((a,k)=>x.history[k]===a));
+      assert.equal(o.ceiling,Math.max(...expected.map(x=>x.value)));
+      assert.equal(o.immediate,E.score(l,E.run(l,state,o.action).state));
+      assert.equal(E.score(l,E.replay(l,[...prefix,...o.path])),o.ceiling);
+    }
+  }
   const f=[...first.values()], g=Math.max(...f.map(x=>x.now));
   const greedy=Math.max(...f.filter(x=>x.now===g).map(x=>x.final));
   assert.equal(E.score(l,E.replay(l,annotated[i])),60); assert.equal(high,60);

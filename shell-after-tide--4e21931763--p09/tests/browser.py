@@ -61,21 +61,60 @@ with sync_playwright() as pw:
     p.screenshot(path=out/'result.png')
     shared=p.locator('#share').input_value()
     assert urlsplit(shared).fragment=='T1-3-ax.0.b3'
-    other=browser.new_context(reduced_motion='reduce')
+    other=browser.new_context(reduced_motion='reduce',viewport={'width':1280,'height':880})
     fresh=other.new_page();fresh.goto(shared);assert fresh.locator('.score-big').inner_text()=='60'
     fresh.locator('#playagain').click();fresh.locator('#playagain').wait_for()
     assert fresh.locator('#log details').count()==3
-    fresh.goto(url+'#T1-3-b9.0.0');fresh.reload();assert '读取失败' in fresh.locator('#plantext').inner_text()
+    fresh.goto(url+'#T1-3-b9.0.0');assert '读取失败' in fresh.locator('#plantext').inner_text()
     print('Habitat 2 poor and perfect outcomes, habitat 3 transfer and perfect, share, replay and invalid input')
     m=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True,reduced_motion='reduce')
     phone=m.new_page();phone.goto(url);phone.evaluate('document.fonts.ready')
     check_width(phone);phone.screenshot(path=out/'mobile.png',full_page=True)
+    swap=phone.locator('[data-action="A1"]').bounding_box()
+    phone.touchscreen.tap(swap['x']+swap['width']/2,swap['y']-5)
+    assert phone.locator('#undo').is_visible()
+    phone.locator('#undo').tap()
+    assert phone.locator('[data-action="A>"]').bounding_box()['height']>=44
     phone.locator('#level').select_option('2')
     phone.locator('[data-action="A>"]').tap();phone.locator('#release').tap()
     phone.locator('#release').tap();phone.locator('[data-action="B3"]').tap();phone.locator('#release').tap()
     assert phone.locator('.score-big').inner_text()=='60'
     close(phone);check_width(phone)
     phone.set_viewport_size({'width':320,'height':640});check_width(phone)
+    poor=url+'#T1-3-bx.0.0'
+    fresh.goto(poor)
+    fresh.locator('#study').click()
+    assert fresh.locator('[aria-pressed="true"]').inner_text()=='第 1 潮'
+    assert fresh.locator('#variant').input_value()=='A>'
+    assert fresh.locator('.outcomes tbody tr').all_inner_texts()==['原走法\t54\t56','试算\t49\t60']
+    fresh.locator('#continuation summary').click()
+    assert len(fresh.locator('#continuation li').all_inner_texts())==2
+    fresh.screenshot(path=out/'debrief.png')
+    fresh.locator('[data-turn="1"]').click()
+    assert '第 2 潮'==fresh.locator('[aria-pressed="true"]').inner_text()
+    fresh.locator('[data-turn="0"]').click()
+    fresh.locator('#variant').select_option('.')
+    assert fresh.locator('.outcomes tbody tr').last.inner_text()=='试算\t52\t59'
+    fresh.locator('#variant').select_option('A>')
+    fresh.locator('#practice').click()
+    assert fresh.locator('#undo').is_visible() and fresh.locator('#level').input_value()=='2'
+    fresh.reload()
+    for a in (None,None,'B3'):
+        if a: fresh.locator(f'[data-action="{a}"]').click()
+        release(fresh)
+    assert fresh.locator('.score-big').inner_text()=='60'
+    fresh.go_back()
+    assert fresh.locator('#share').input_value().endswith('T1-3-bx.0.0')
+    assert int(fresh.locator('.score-big').inner_text())<60
+    phone.goto(poor);phone.locator('#study').tap()
+    phone.locator('#variant').select_option('A>')
+    phone.locator('#continuation summary').tap()
+    check_width(phone)
+    assert phone.locator('#modal').evaluate('e=>e.scrollWidth<=e.clientWidth')
+    phone.set_viewport_size({'width':390,'height':844})
+    phone.wait_for_timeout(400)
+    phone.screenshot(path=out/'debrief-mobile.png')
+    print('Counterfactual: first tide 54 vs 49, ceilings 56 vs 60. Branch practice, reload, 60-point finish, original link on Back, mobile debrief: PASS')
     assert not errors,errors
     print('Touch finished habitat 3, 390 px and 320 px layouts, no desktop runtime errors.')
     browser.close()

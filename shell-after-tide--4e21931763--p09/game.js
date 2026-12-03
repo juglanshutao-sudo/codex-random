@@ -2,8 +2,8 @@
 const E=window.Tide, A=window.Art, el=id=>document.getElementById(id);
 const crabNames=["小栗","海松","豆豆","绯绯","苔青","月砂"], pools=["东池","西池"];
 const key="shell-after-tide-v1";
-let levelId=0, history=[], pending=".", busy=false, replaying=false, note="", flash=null;
-let frame=null, logs=[];
+let levelId=0, history=[], pending=".", busy=false, generation=0, note="", flash=null;
+let frame=null, logs=[], loadedAddress="";
 const level=()=>E.levels[levelId];
 const base=()=>E.replay(level(),history);
 const reduced=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,7 +23,12 @@ function decode(text) {
   const id=Number(m[1])-1, h=m[2].split(".").map(v=>v==="0"?".":v.toUpperCase().replace("X",">"));
   valid(id,h);return {id,h};
 }
-function save(){try{localStorage.setItem(key,JSON.stringify({id:levelId,h:history,p:pending}))}catch{}}
+function save(){
+  if(location.hash)return;
+  const snapshot={id:levelId,h:history.slice(),p:pending};
+  try{localStorage.setItem(key,JSON.stringify(snapshot))}catch{}
+  try{window.history.replaceState({tide:snapshot},"",location.href)}catch{}
+}
 function reset(id,h=[],plan="."){
   valid(id,h); levelId=id;history=h.slice();pending=".";frame=null;flash=null;note="";logs=[];
   let s=E.initial(level());
@@ -33,7 +38,8 @@ function reset(id,h=[],plan="."){
   render();
 }
 function removeHash(){
-  if(location.hash) try{window.history.replaceState(null,"",location.pathname+location.search)}catch{}
+  if(location.hash) window.history.pushState(null,"",location.pathname+location.search);
+  loadedAddress=location.href;
 }
 function describe(s,a){
   if(a===".") return "沿用当前队列";
@@ -50,7 +56,7 @@ function render(){
   const q=frame?frame.q:E.reorder(s,pending);
   const end=s.t===3, shown=Math.min(s.t,2);
   const locked=busy||end||pending!=="."||s.left===0;
-  el("level").disabled=busy; el("restart").disabled=busy;
+  el("guide").disabled=busy; el("level").disabled=busy; el("restart").disabled=busy;
   const fit=current.held.filter((v,i)=>sz[v]===l.ideal[i]).length;
   el("score").innerHTML='<span>合身 <strong>'+fit+'</strong> / 6</span><span aria-hidden="true">·</span><span>适配 <strong>'+E.score(l,current)+'</strong> / 60</span>';
   el("board").innerHTML=q.map((queue,p)=>{
@@ -92,6 +98,7 @@ el("board").addEventListener("click",ev=>{
 });
 async function release(isReplay){
   if((busy&&!isReplay)||base().t===3)return;
+  const ticket=generation;
   busy=true;const s=base(),a=pending, res=E.run(level(),s,a), t=s.t;
   const speed=reduced()?0:isReplay?115:330;
   frame={...s,q:res.state.q,held:s.held.slice(),offers:[6+2*t,7+2*t]};
@@ -100,6 +107,7 @@ async function release(isReplay){
     if(e.accepts){frame.held[e.crab]=e.offered;frame.offers[e.pool]=e.old}
     note=pools[e.pool]+" · "+eventText(e);
     render();if(speed)await wait(speed);
+    if(ticket!==generation)return;
   }
   logs.push({a,s,trace:res.trace});history.push(a);pending=".";flash=null;frame=null;
   busy=isReplay; note=history.length===3?"":("上一潮共换壳 "+res.trace.filter(e=>e.accepts).length+" 次。可为本潮调位或直接放潮。");
@@ -116,16 +124,21 @@ function resultDialog(){
   const n=s.held.filter((id,i)=>sz[id]===l.ideal[i]).length;
   const record=code(levelId,history);
   const u=new URL(location.href);u.hash=record;
-  dialog('<div class="modal-art">'+A.crab(1,2)+'</div><div class="label">LOW TIDE</div><h2>'+ (n===6?"全员安居":"退潮时分")+'</h2><p><span class="score-big">'+E.score(l,s)+'</span> / 60 分<br>'+l.title+'有 '+n+' / 6 只寄居蟹穿上理想尺寸。</p><label for="share">棋谱链接</label><code class="replay-code">'+record+'</code><input id="share" class="linkinput" readonly><p class="control-row"><button class="secondary" id="playagain">重播棋谱</button><button class="primary" id="next">'+(levelId<2?"进入下一关 →":"重玩本关 ↺")+'</button></p>');
+  dialog('<div class="modal-art">'+A.crab(1,2)+'</div><div class="label">LOW TIDE</div><h2>'+ (n===6?"全员安居":"退潮时分")+'</h2><p><span class="score-big">'+E.score(l,s)+'</span> / 60 分<br>'+l.title+'有 '+n+' / 6 只寄居蟹穿上理想尺寸。</p><button class="study-button" id="study">打开策略复盘 <span>↗</span></button><label for="share">棋谱链接</label><code class="replay-code">'+record+'</code><input id="share" class="linkinput" readonly><p class="control-row"><button class="secondary" id="playagain">重播棋谱</button><button class="primary" id="next">'+(levelId<2?"进入下一关 →":"重玩本关 ↺")+'</button></p>');
+  el("study").onclick=()=>openDebrief();
   el("share").value=u.href;el("share").addEventListener("focus",ev=>ev.target.select());
   el("playagain").onclick=()=>playReplay(levelId,history.slice());
   el("next").onclick=()=>{el("modal").close();removeHash();reset(levelId<2?levelId+1:levelId);save()};
 }
 async function playReplay(id,h){
   if(busy)return;
-  el("modal").close();busy=true;replaying=true;reset(id); 
-  for(const a of h){pending=a;await release(true)}
-  busy=false;replaying=false;render();resultDialog();
+  const ticket=++generation;
+  el("modal").close();busy=true;reset(id);
+  for(const a of h){
+    pending=a;await release(true);
+    if(ticket!==generation)return;
+  }
+  busy=false;render();resultDialog();
 }
 el("close").onclick=()=>el("modal").close();
 el("guide").onclick=()=>dialog('<div class="label">FIELD MANUAL</div><h2>怎样换壳？</h2><ul><li>三潮后尽量让六只蟹的现壳宽等于理想值，每差 1 便从 60 分扣 1 分。</li><li>两池分别从左侧空壳开始。新壳严格更接近理想值，蟹便搬入，旧壳传给下一只。一样合适也会拒绝，此池本潮就此停传。</li><li>全关共两次调位，每潮最多用一次。点 ⇄ 交换相邻两只，或把一池队首移到另一池队尾。队列持续到下一潮。</li><li>潮表预告全部空壳。放潮前可以撤销，放潮后可在换壳记录查看每次停传。</li><li>页面会在本机保存进度；终局棋谱链接可分享、重播。</li></ul>');
@@ -134,7 +147,31 @@ el("restart").addEventListener("click",()=>{el("confirmrestart").onclick=()=>{el
 el("level").innerHTML=E.levels.map((l,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,"0")+' · '+l.title+' / '+l.grade+'</option>').join("");
 el("level").onchange=ev=>{removeHash();reset(Number(ev.target.value));save()};
 el("brand").innerHTML=A.wave+"<span>潮间手记</span>";document.querySelector(".specimen").innerHTML=A.crab(0);
-try{
- if(location.hash){const {id,h}=decode(location.hash.slice(1));reset(id,h);resultDialog()}
- else{const data=JSON.parse(localStorage.getItem(key)||"null");if(data)reset(data.id,data.h,data.p);else reset(0)}
-}catch{reset(0); if(location.hash){el("plantext").textContent="棋谱读取失败。已打开白沙湾，可直接开始。"}}
+function loadAddress(){
+  generation++;
+  busy=false;
+  if(el("modal").open)el("modal").close();
+  let invalid=false;
+  if(location.hash){
+    try{
+      const record=decode(location.hash.slice(1));
+      loadedAddress=location.href;
+      reset(record.id,record.h);
+      resultDialog();
+      return;
+    }catch{
+      invalid=true;
+      window.history.replaceState(null,"",location.pathname+location.search);
+    }
+  }
+  loadedAddress=location.href;
+  try{
+    const data=window.history.state?.tide || JSON.parse(localStorage.getItem(key)||"null");
+    if(data)reset(data.id,data.h,data.p);else reset(0);
+  }catch{reset(0)}
+  if(invalid){note="棋谱读取失败。已恢复本机棋局，可继续放潮。";render()}
+  save();
+}
+window.addEventListener("popstate",loadAddress);
+window.addEventListener("hashchange",()=>{if(loadedAddress!==location.href)loadAddress()});
+loadAddress();

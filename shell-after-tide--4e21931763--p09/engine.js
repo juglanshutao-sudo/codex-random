@@ -166,5 +166,19 @@
   function replay(level, history) {
     return history.reduce((state,action)=>run(level,state,action).state,initial(level));
   }
-  return {levels,initial,widths,score,actions,reorder,run,replay};
+  // Enumerate all remaining legal paths. Keep the least costly path on a score tie.
+  function alternatives(level,state) {
+    if(state.t===level.tides.length) return [];
+    return actions(state).map(action=>{
+      const step=run(level,state,action);
+      const immediate=score(level,step.state);
+      const next=alternatives(level,step.state);
+      next.sort((a,b)=>b.ceiling-a.ceiling || a.moves-b.moves);
+      const best=next[0];
+      return {action,immediate,ceiling:best?best.ceiling:immediate,
+        moves:(action==="."?0:1)+(best?best.moves:0),
+        path:[action,...(best?best.path:[])], trace:step.trace};
+    });
+  }
+  return {levels,initial,widths,score,actions,reorder,run,replay,alternatives};
 });
