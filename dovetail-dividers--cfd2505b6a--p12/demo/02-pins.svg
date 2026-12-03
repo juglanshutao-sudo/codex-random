@@ -6,8 +6,8 @@
 <text x="63" y="31" font-size="6" font-family="Georgia, serif" fill="#9b472b" text-anchor="start" font-weight="bold" font-style="italic">Pins</text>
 <text x="15" y="41" font-size="3.5" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="start">以同一实物基准边 A 对齐纸样右侧，核对实切尾板后再划线。</text>
 <text x="282" y="41" font-size="3" font-family="monospace" fill="#536661" text-anchor="end">120 mm   /   4 TAILS</text>
-<text x="88.5" y="81.9" font-size="3.4" font-family="monospace" fill="#9b472b" text-anchor="end">B</text>
-<text x="208.5" y="81.9" font-size="3.4" font-family="monospace" fill="#9b472b" text-anchor="start">A</text>
+<text x="88.5" y="131.4" font-size="3.4" font-family="monospace" fill="#9b472b" text-anchor="end">B</text>
+<text x="208.5" y="131.4" font-size="3.4" font-family="monospace" fill="#9b472b" text-anchor="start">A</text>
 <polygon fill="#e5e9e3" points="97.5,85.0 118.04545454545453,85.0 118.04545454545453,97.0 97.5,97.0"/>
 <line x1="106.62272727272726" y1="89.85" x2="108.92272727272727" y2="92.15" stroke="#536661" stroke-width="0.16"/>
 <line x1="106.62272727272726" y1="92.15" x2="108.92272727272727" y2="89.85" stroke="#536661" stroke-width="0.16"/>
@@ -77,12 +77,23 @@
 <line x1="198.5" y1="115.0" x2="198.5" y2="127.0" stroke="#182c28" stroke-width="0.24"/>
 <line x1="208.5" y1="115.0" x2="208.5" y2="127.0" stroke="#182c28" stroke-width="0.24"/>
 <text x="86.5" y="121.7" font-size="2.9" font-family="Noto Serif CJK SC, serif" fill="#536661" text-anchor="end">内面</text>
-<line x1="88.5" y1="85.0" x2="208.5" y2="85.0" stroke="#182c28" stroke-width="0.22"/>
+<line x1="144.5" y1="85.0" x2="144.5" y2="83.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="144.5" y1="83.0" x2="114.5" y2="83.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="114.5" y1="83.0" x2="114.5" y2="75.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="114.5" y1="75.0" x2="182.5" y2="75.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="182.5" y1="75.0" x2="182.5" y2="83.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="182.5" y1="83.0" x2="152.5" y2="83.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="152.5" y1="83.0" x2="152.5" y2="85.0" stroke="#182c28" stroke-width="0.24"/>
+<text x="148.5" y="78.4" font-size="2.9" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="middle">AD6CF1EA   针板   A 在右</text>
+<text x="148.5" y="81.8" font-size="2.6" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="middle">自纸耳向下：外面 → 端面 → 内面</text>
+<line x1="88.5" y1="85.0" x2="208.5" y2="85.0" stroke="#536661" stroke-width="0.12" stroke-dasharray="0.65 0.65"/>
+<line x1="88.5" y1="85.0" x2="144.5" y2="85.0" stroke="#182c28" stroke-width="0.24"/>
+<line x1="152.5" y1="85.0" x2="208.5" y2="85.0" stroke="#182c28" stroke-width="0.24"/>
 <line x1="88.5" y1="97.0" x2="208.5" y2="97.0" stroke="#9b472b" stroke-width="0.22" stroke-dasharray="1.25 0.8"/>
 <line x1="88.5" y1="115.0" x2="208.5" y2="115.0" stroke="#9b472b" stroke-width="0.22" stroke-dasharray="1.25 0.8"/>
 <line x1="88.5" y1="127.0" x2="208.5" y2="127.0" stroke="#182c28" stroke-width="0.22"/>
 <text x="15" y="163" font-size="3.2" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="start">两肩线距端面各 12 mm  /  端面厚 18 mm</text>
-<text x="282" y="163" font-size="3.2" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="end">灰底 × 挖除     白底保留     虚线折角     外框裁纸</text>
+<text x="282" y="163" font-size="3.2" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="end">灰底 × 挖除     白底保留     虚线折角     沿外轮廓连纸耳裁下</text>
 <line x1="15" y1="175" x2="282" y2="175" stroke="#182c28" stroke-width="0.3"/>
 <text x="15" y="183" font-size="4.4" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="start">打印校验</text>
 <text x="15" y="191" font-size="3.2" font-family="Noto Serif CJK SC, serif" fill="#182c28" text-anchor="start">A4 横向  ·  单面  ·  实际大小 100%</text>

@@ -105,8 +105,8 @@ def board(page,job,is_tail):
     h = 2*face+end
     y = 106-h/2
     ys = [y,y+face,y+face+end,y+h]
-    page.text(x,y-3.1,sides[0],3.4,RUST,"Courier","end")
-    page.text(x+w,y-3.1,sides[1],3.4,RUST,"Courier")
+    page.text(x,y+h+4.4,sides[0],3.4,RUST,"Courier","end")
+    page.text(x+w,y+h+4.4,sides[1],3.4,RUST,"Courier")
     for j,(up,down) in enumerate(zip(sections,sections[1:])):
         y0,y1=ys[j:j+2]
         for i in range(len(up)-1):
@@ -119,11 +119,30 @@ def board(page,job,is_tail):
         for a,b in zip(up,down):
             page.line(x+a,y0,x+b,y1)
         page.text(x-2,(y0+y1)/2+.7,['外面','端面','内面'][j],2.9,MUTE,anchor='end')
+    # The removable handle stays attached while both boards are cut and paired.
+    middle = x + w / 2
+    neck = min(8., w / 2)
+    left, right = middle - neck / 2, middle + neck / 2
+    xl, xr = middle - 34., middle + 34.
+    top, base = y - 10., y - 2.
+    outline = [(left, y), (left, base), (xl, base), (xl, top),
+               (xr, top), (xr, base), (right, base), (right, y)]
+    for (xa, ya), (xb, yb) in zip(outline, outline[1:]):
+        page.line(xa, ya, xb, yb)
+    identity = '尾板' if is_tail else '针板'
+    datum = 'A 在左' if is_tail else 'A 在右'
+    page.text(middle,top+3.4,f"{job['id']}   {identity}   {datum}",2.9,INK,anchor="middle")
+    page.text(middle,top+6.8,"自纸耳向下：外面 → 端面 → 内面",2.6,INK,anchor="middle")
     for j,yp in enumerate(ys):
         fold = j in (1,2)
-        page.line(x,yp,x+w,yp,RUST if fold else INK,.22,(1.25,.8) if fold else None)
+        if j == 0:
+            page.line(x,yp,x+w,yp,MUTE,.12,(.65,.65))
+            page.line(x,yp,left,yp)
+            page.line(right,yp,x+w,yp)
+        else:
+            page.line(x,yp,x+w,yp,RUST if fold else INK,.22,(1.25,.8) if fold else None)
     page.text(15,163,f"两肩线距端面各 {face:g} mm  /  端面厚 {end:g} mm",3.2)
-    page.text(282,163,"灰底 × 挖除     白底保留     虚线折角     外框裁纸",3.2,anchor="end")
+    page.text(282,163,"灰底 × 挖除     白底保留     虚线折角     沿外轮廓连纸耳裁下",3.2,anchor="end")
     foot(page,job)
 
 
