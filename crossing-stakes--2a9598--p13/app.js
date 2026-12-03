@@ -48,7 +48,8 @@ function panel(s){
   h='<h3>选择配对</h3><p class="hint">每行是四骰的一种分法。选一组行进，余组和 ≥ 7 可多走一格。</p>';
   rs.forEach((row,i)=>{h+='<div class="pair"><b class="pairtag">'+['Ⅰ','Ⅱ','Ⅲ'][i]+'</b>'+row.map((o,j)=>{
     const nums=o.ids.map(k=>s.dice[k]).join('+');
-    return '<button class="option r'+o.r+'" data-c="pick:'+(i*2+j)+'" '+(!o.legal?'disabled':'')+' aria-label="'+nums+'='+o.sum+'，'+(o.legal?G.ROUTES[o.r]+'前进'+o.steps+'格':'不可选')+'">'+nums+' <span> '+(o.legal?G.ROUTES[o.r]+' +'+Math.min(o.steps,9-s.pos[o.r]):o.r<0?'无路':'已登顶')+'</span></button>';
+    const distance = o.legal ? Math.min(o.steps, 9 - s.pos[o.r]) : 0;
+    return '<button class="option r'+o.r+'" data-c="pick:'+(i*2+j)+'" '+(!o.legal?'disabled':'')+' aria-label="'+nums+'='+o.sum+'，'+(o.legal?G.ROUTES[o.r]+'前进'+distance+'格':'不可选')+'">'+nums+' <span> '+(o.legal?G.ROUTES[o.r]+' +'+distance:o.r<0?'无路':'已登顶')+'</span></button>';
   }).join('')+'</div>';});
  } else if(s.phase==='gate'){
   h='<h3>交点 '+s.gate+' · 为一队设锚</h3><p class="hint">锚点能拦住本队的滑落。另一队仍可能被交点牵动。</p><div class="actions">'+[0,1].map(r=>action('anchor:'+r,G.ROUTES[r]+'锚至 '+s.pos[r],r?'secondary':'primary')).join('')+'</div>';
