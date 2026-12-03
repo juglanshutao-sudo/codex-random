@@ -40,3 +40,42 @@ python -B bitbank.py examples/invalid-length.json
 ## 文件与来源
 
 [设计预设](PROTOCOL.md) · [论文与授权](REFERENCES.md) · [迭代记录](ITERATIONS.md) · [短轨迹验算](results/short-oracle.txt)。研究图由 `python -B figure.py` 从随附 JSON 重建。
+
+## 逐时钟诊断与理想参考
+
+理想参考可以用多长的实际随机字实现？本例的预舍入值是格点整数与 7/8 的积加上以 1/16 格点为单位的脉冲，每一步余数的分母都整除 16。对六条输入，逐时钟遍历理想核可达状态后，每一时钟所需的最大固定字宽均为 **4 位**。核验器用整数统计每个状态转移所对应的随机字个数，合并前缀，覆盖每条输入的全部 2³² 种 32 位带并复现理想 PMF。这个理想参考的每路径开销为 32 位。主比较的三个有限策略每路径均为 16 位。其他输入若含可达的非二进制有理余数，工具报告首个相应时钟、源状态和概率。[各轨迹参考字宽](results/full-reference.csv)
+
+```sh
+python -B audit.py examples/pulses.json reference
+python -B audit.py examples/pulses.json clocks --trace steady
+python -B audit.py examples/pulses.json costs
+python -B verify_words.py examples/boundaries.json
+```
+
+`clocks` 输出逐时钟的首次到达概率（PMF）、累计到达概率（CDF），以及有限策略减理想参考的有符号差。未达行只给 PMF。稳态输入的自适应方案在第六时钟分配 3 位，累计已花 10 位；本时钟的 PMF 差约为 −1.26 个百分点，累计 CDF 差却已达 −61.59 个百分点。延迟大部分发生在前五时钟。[逐时钟差值与账本](results/clock-diagnostics.csv)
+
+`costs` 将每条输入的预算按首达时刻分开。到达当步的位数归入“截至首达”，尚未到达的路径将八步开销全归入该列。稳态自适应的整条路径始终花 16 位，其中截至首达平均花 3853/256 位，之后平均花 243/256 位。此诊断可用于研究早停节约空间，主实验始终执行八步。[六条输入的分项开销](results/trace-costs.csv)
+
+七条补充输入使用相同模型并跑齐三种有限策略。将首脉冲从 15/16、16/16 改到 17/16，后七脉冲固定，自适应第一步依次花 1、3、3 位，半径端点包含在内。首脉冲为 31/16 时，理想首步到达概率为 15/16，自适应为 7/8；换成 32/16 或 33/16，两者首步均必达。反复上下饱和的交替输入始终记录第二步首次到达。逐条解码这些算例的 1,376,256 条有限带，逐项核对 PMF、每步计费与截至首达的每步计费。[输入](examples/boundaries.json) · [逐步结果](results/boundary-clocks.csv) · [位带复核记录](results/boundary-bit-tapes.txt)
+
+## 探索性结果 · 改变门限会怎样
+
+初始提交之后，固定输入字典和主核，扫描整个 4 位有符号门限域，另加从 3 位起步的反相交替方案。下表每个值都是六条输入最大 CDF 误差的平均值，越低表示越接近理想首达分布。[追加实验设计](EXPLORATORY.md)
+
+| 门限 | 定额 2 位 | 交替 1/3 | 自适应 | 反相 3/1 |
+|---|---:|---:|---:|---:|
+| −8 至 0（初始已达） | 0 | 0 | 0 | 0 |
+| 1 | **0.088048** | 0.133328 | 0.097648 | 0.109125 |
+| 2（主实验） | **0.281428** | 0.367228 | 0.297151 | 0.315875 |
+| 3 | 0.358772 | 0.351415 | **0.330899** | 0.335034 |
+| 4 | 0.053309 | 0.055445 | 0.053919 | **0.051239** |
+| 5 | 0.000633 | 0.000633 | 0.000633 | 0.000633 |
+| 6 至 7（八步未达） | 0 | 0 | 0 | 0 |
+
+门限从 2 提到 3，定额与自适应的平均误差排序反转。门限 4 则是反相交替最低。门限 5 处四个有限方案的平均最大误差完全相等，仍略高于零。在门限 2 逐一剔除输入时，剔除 steady、back-loaded 或 alternating 会使自适应在余下五例中同时优于两个主对照。以六例为界，排序依赖门限和字典构成。[全部 16 个门限和逐轨迹分数](results/threshold-sweep.csv) · [六个留一结果](results/leave-one-out.csv)
+
+```sh
+python -B audit.py examples/pulses.json sweep -8 7
+python -B audit.py examples/pulses.json omit-one
+python -B verify_words.py examples/pulses.json
+```

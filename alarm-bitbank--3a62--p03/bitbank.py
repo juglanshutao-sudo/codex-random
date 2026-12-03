@@ -66,6 +66,10 @@ def allocation(policy, t, n, used, y, threshold):
         return 2
     if policy == "alternating":
         return 1 if t % 2 == 1 else 3
+    if policy == "reverse":
+        return 3 if t % 2 == 1 else 1
+    if policy != "adaptive":
+        raise ValueError(f"unknown allocation policy {policy!r}")
     high_used = (used - (t - 1)) // 2
     high_left = n // 2 - high_used
     if high_left == 0:
@@ -84,7 +88,7 @@ def kernel(target, bits):
     return ((lower, 1 - upper_prob), (lower + 1, upper_prob))
 
 
-def propagate(model, pulses, policy):
+def propagate(model, pulses, policy, *, diagnose=False):
     """Aggregate identical (grid, spent, first-hit) states after every clock."""
     n = len(pulses)
     first = 0 if model.initial >= model.threshold else None
@@ -93,10 +97,13 @@ def propagate(model, pulses, policy):
     for t, pulse in enumerate(pulses, 1):
         after = defaultdict(F)
         bit_mass = defaultdict(F)
+        bits_before_hit = F(0)
         for (x, used, hit), mass in states.items():
             y = model.target(x, pulse)
             bits = allocation(policy, t, n, used, y, model.threshold)
             bit_mass[bits] += mass
+            if diagnose and hit is None:
+                bits_before_hit += bits * mass
             for new_x, chance in kernel(y, bits):
                 if not chance:
                     continue
@@ -109,6 +116,10 @@ def propagate(model, pulses, policy):
             spent = [s[1] for s in states]
             ledger.append({"clock": t, "bits_probability": dict(sorted(bit_mass.items())),
                            "cumulative_min": min(spent), "cumulative_max": max(spent)})
+            if diagnose:
+                ledger[-1]["expected_bits"] = sum(b * m for b, m in bit_mass.items())
+                ledger[-1]["expected_before_or_at_hit"] = bits_before_hit
+                ledger[-1]["expected_spent"] = sum(k[1] * m for k, m in states.items())
     if policy != "ideal" and {s[1] for s in states} != {2 * n}:
         raise RuntimeError("pathwise budget mismatch")
     pmf = [F(0)] * (n + 2)
