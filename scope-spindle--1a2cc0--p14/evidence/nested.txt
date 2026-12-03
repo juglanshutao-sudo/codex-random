@@ -1,0 +1,16 @@
+hygienic | value 23
+  e1  wrap at 7:13 -> m2 at 3:11
+  e2  post at 4:22 -> m1 at 2:9
+  e3  wrap at 7:25 -> m2 at 3:11
+  e4  post at 4:22 -> m1 at 2:9
+  temp at 7:18 [source, e2.x > e1.item] -> v1 temp at 6:14 [source]
+  temp at 4:35 [e1, e2.x] -> v2 temp at 4:12 [e1]
+  temp at 4:35 [e3, e4.x] -> v3 temp at 4:12 [e3]
+naive | value 230
+  e1  wrap at 7:13 -> m2 at 3:11
+  e2  post at 4:22 -> m3 at 5:13
+  e3  wrap at 7:25 -> m2 at 3:11
+  e4  post at 4:22 -> m3 at 5:13
+  temp at 7:18 [source, e2.x > e1.item] -> v2 temp at 4:12 [e1]
+  temp at 4:35 [e1, e2.x] -> v2 temp at 4:12 [e1]
+  temp at 4:35 [e3, e4.x] -> v3 temp at 4:12 [e3]

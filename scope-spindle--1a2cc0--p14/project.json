@@ -1,0 +1,16 @@
+{
+  "title": "宏的出生地 · Scope Spindle",
+  "project_id": "20261202-1a2cc08d37-P14",
+  "batch_id": "20261202-1a2cc08d37",
+  "slot": "P14",
+  "category": "G",
+  "purpose": "让语言开发者按源位置解释宏捕获、定义点遮蔽与嵌套转发。",
+  "main_user_action": "运行带绑定冲突的宏，比较两条核心树，沿引用查回定义。",
+  "core_mechanism": "固定元数词法模板宏、携带使用点环境的实参、定义点自由名、每次实例化的新绑定身份，以及朴素替换对照与按身份求值。",
+  "version": "V1",
+  "status": "V1 冻结，待独立评审",
+  "run": "python -B cli.py examples/invoice.scm",
+  "verify": "python -B verify.py",
+  "demo": "evidence/invoice.json",
+  "review": "versions.md"
+}

@@ -1,0 +1,8 @@
+capture      manual=19 hygienic=19 naive= 14
+definition   manual=15 hygienic=15 naive= 52
+invoice      manual=22 hygienic=22 naive= 54
+nested       manual=23 hygienic=23 naive=230
+dropped      manual= 6 hygienic= 6 naive=  6
+64 caller/private alpha renamings: invariant=64 naive captures=8
+PASS: two fresh identities, definition-site macro lookup, nested parameter trail,
+      independent control error, parallel let, 15 diagnostics, expansion budget.
