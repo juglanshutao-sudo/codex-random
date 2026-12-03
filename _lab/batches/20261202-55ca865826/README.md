@@ -61,6 +61,8 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - **P15 不确定时钟**　时间为有界整数，枚举成本可指数增长；最小单情景样例改用图表示多出 37 字节。
 - **P16 撤回之后**　每个成立结论返回一条有效证明，长度没有最短保证；缺席核验需要从头计算。
 
+P15 的 CSTNU 大学资料库另有可直接打开的[项目首页](https://profs.scienze.univr.it/~posenato/software/cstnu/index.html)。
+
 ## 保存依据
 
 初次登记以第 3.3 节的非强制事务发布，序号 1320—1335。后续状态写入同一批次归属。初次登记和审查修订均可从 Git 历史核实。公开发布范围是本批源码与展示材料。运行证据以各项目目录内的版本记录为准。[登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/3b2a237578e827be9e31b7fb3df0bcaa524da7e4) · [当前共享登记](https://github.com/juglanshutao-sudo/codex-random/tree/lab/coordination/registry/20261202-55ca865826) · [逐项最终提交与结论](release.json)
