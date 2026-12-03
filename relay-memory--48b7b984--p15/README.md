@@ -16,10 +16,12 @@
 python -B relay.py inputs/two.json out/two
 python -B relay.py inputs/nested.json out/demo
 python -B study.py out/grid
+python -B observe.py inputs/observability.json out/observability
+python -B calibrate.py inputs/nested.json out/calibration
 python -B verify.py
 ```
 
-第一条生成两只开关的反例图与逐事件 CSV。第二条重放五元件嵌套实验。第三条从头生成预登记的格点研究。第四条在临时目录经实际命令行运行示范、穷举和失败路径，同随附记录比对。
+第一条生成两只开关的反例图与逐事件 CSV。第二条重放五元件嵌套实验。第三条从头生成预登记的格点研究。第四条产生同场同磁化的成对前史、所有有限可达状态及后续探针结果。第五条在两套单位下逐事件重测。最后一条在临时目录经实际命令行重建所有实验，并以独立的逐元件规则核对碰撞和最短前史。
 
 复制 [五元件输入](inputs/nested.json) 即可改实验。`relays` 的数组顺序就是位序，每个 id 唯一。每行给出下阈 beta、上阈 alpha、严格正的 weight。驱动 drive 的第 0 项严格低于所有 beta，其余项之间作单调连接。可用整数、带引号的分数或十进制字符串（例如 `"1.25"`）。`loops` 的每对零基索引选出要量面积的一段，两端须同场。移除 loops 也能运行。输出目录同名生成文件会被替换。
 
@@ -57,9 +59,26 @@ python -B verify.py
 
 在预处理好的 L→U→L 循环中，完整经过两阈值的元件贡献绝对面积 2w(α−β)。例如只有 (0,2)、权重 1 时，窗 0→1→0 有行程却无面积。扩大到 0→2→0，积分绝对值变成 4。同场异态、可恢复的反转点和零面积窗在同一个离散模型内并存。网格结果仅涉及独立、固定阈值、无热噪声的标量模拟；没有测量真实材料，也没有检验耦合或速率依赖。
 
+## 同场、同磁化时，下一次读数可以不同吗？
+
+两等权元件的阈值分别为 (0,4)、(1,3)。左侧前史为 −1→3→2，右侧为 −1→4→1/2→2。在 H=2 两表读数均为 M=0，单值基线误差亦同时为零。每个探针都重新从这两段前史的末尾出发，故可把小幅探测、显露差异与完全擦除作并列实验。[输入及探针顺序](inputs/observability.json) · [成对原始读数](evidence/observability/paired_probes.csv)
+
+| 独立施加的探针 | 左、右位串 | 左、右磁化 | 观测 |
+| --- | --- | --- | --- |
+| 起点 H=2 | 01，10 | 0，0 | 两位不同，初始读数相同 |
+| H=5/2 | 01，10 | 0，0 | 窄探针仍读不出差异 |
+| H=3 | 01，11 | 0，2 | 相同探针首次在登记顺序中区分读数 |
+| H=5 | 11，11 | 2，2 | 饱和后状态也合一 |
+
+非等权情形下，把 (1,3)、(3/2,4)、(0,5) 赋权为 1、2、3。前史 −1→4→2 与 −1→5→1→2 在 H=2 分别得到 110 与 001。因 1+2=3，双方磁化均为 0。探针 3 给出 0 和 2；如果探针取 1，磁化差扩大到 6。只将第三个权重调到 4，原来两段历史的磁化在 H=2 已为 −1 与 +1。
+
+针对输入文件的九个场值，逐步扩展所有可达的 (外场，位串)，直到无新组合。单看 H=2，等权表的 4 个构型给出 3 个磁化值；1、2、3 权重表的 6 个构型给出 5 个值；1、2、4 对照的 6 个构型给出 6 个值。每个构型有一条同一字母表上最短的前史；该字母表以外的驱动没有计入最短性。最后一组的全部子集权重和唯一，因而在精确读数条件下，换权重已足以消除这种歧义。实验不含仪器噪声或有限读数精度。[可达构型与最短前史](evidence/observability/reachable_at_field.csv) · [每个碰撞对的探针](evidence/observability/collisions.csv)
+
+用 H′=3H/2−1/3、w′=5w/2 换单位后，五元件示范的 13 个端点、35 条事件记录的位串全部保持；磁化乘 5/2，累计积分乘 15/4。三个闭合路径的有向积分从 −6、−21、−39 变为 −45/2、−315/4、−585/4。全过程保留精确分数。[扩展实验登记](OBSERVABILITY.md) · [逐事件定标](evidence/calibration/events.csv) · [闭环积分定标](evidence/calibration/loop_integrals.csv)
+
 ## 可核对的资料
 
-- [试验前登记](PROTOCOL.md) · [三份参照原文的比较](REFERENCES.md) · [V0 与 V1 记录](STAGES.md)
+- [试验前登记](PROTOCOL.md) · [三份参照原文的比较](REFERENCES.md) · [V0 至 V3 记录](STAGES.md)
 - [V0 原始数据](evidence/v0/pilot.csv) · [全格摘要及阈值对编号](evidence/grid/summary.json) · [所有历史 CSV，gzip 压缩](evidence/grid/histories.csv.gz)
 - [嵌套回返逐项记录](evidence/grid/returns.csv) · [每个反转窗的实测和预测面积](evidence/grid/windows.csv) · [作者复跑记录](evidence/verification.txt) · [独立评审入口](reviews/README.md)
 

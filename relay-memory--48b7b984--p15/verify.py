@@ -62,6 +62,13 @@ def verify():
                     assert a.read()==b.read()
             else:
                 assert artifact.read_bytes()==(work/"grid"/artifact.name).read_bytes()
+        from check_hidden import audit
+        for script, design, folder in [("observe.py","observability","observability"),
+                                       ("calibrate.py","nested","calibration")]:
+            run(script, ROOT/"inputs"/(design+".json"), work/folder)
+            for artifact in (ROOT/"evidence"/folder).iterdir():
+                assert artifact.read_bytes() == (work/folder/artifact.name).read_bytes()
+        audit(ROOT/"inputs/observability.json",work/"observability")
         result = json.loads((work/"grid/summary.json").read_text())
         assert result["histories"]==8750 and result["returns_checked"]==210
         print(f"Matched pilot, 2 demo bundles and 4 grid artifacts. Rejected {len(failure_inputs)} invalid inputs.")

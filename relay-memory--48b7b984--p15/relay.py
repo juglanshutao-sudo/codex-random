@@ -22,7 +22,10 @@ def rational(value):
 
 
 def read_case(path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return parse_case(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
+def parse_case(data):
     if not isinstance(data, dict) or not isinstance(data.get("relays"), list) or not data["relays"]:
         raise ValueError("expected a nonempty relays array")
     relays = []

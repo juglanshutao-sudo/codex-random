@@ -7,3 +7,11 @@
 ## V1 · 全流程与有限格点
 
 补上按阈值积分、三种嵌套回返、所有单步探针、主回线中点基线、两种权重、错误输入和静态示范。原始历史保存全部 8,750 行；4,000 个前缀有非零基线误差，210 次嵌套回返的状态差均为零，140 个窗中 52 个面积为零。复跑命令见 README；作者通过 `python -B verify.py` 从临时目录重建输出，报告见 evidence/verification.txt。有限字母表、静态标量元件、人工合成权重仍是适用边界。待独立评审。
+
+## V2 · 按独立评审补出同场同磁化的未来分叉
+
+三份初审指出同场异磁化的例子无法检验“知道当前 H、M 后能否预测未来”。采用 Alpha 的两元件成对前史，将方法评审提出的磁化差、位差、主回线基线误差一起写入输出。从两段前史分别施加相同探针，每次重新建态。运行 `python -B observe.py inputs/observability.json out/observability`。equal 的 7 条记录中，H=2 位差为 2、磁化差为 0，两边基线误差均为 0；探针 5/2 继续隐藏差异，探针 3 使磁化差变为 2，探针 5 使位差和磁化差同为 0。[原始前史](evidence/observability/prepared_histories.csv) · [探针输出](evidence/observability/paired_probes.csv)
+
+## V3 · 非等权、可达性与换单位
+
+落实复现评审的非等权目标。对同阈值表的 1、2、3 与 1、2、4 权重比较，并以 BFS 至闭包枚举 H=2 的全部可达构型，附上最短驱动。重新运行上述 observe 命令。两个非等权条件分别有 1 与 0 对同磁化异态，分别对应 6 个可达构型、5 和 6 个可见磁化。增加 `python -B calibrate.py inputs/nested.json out/calibration`，换算后 35 条事件记录、13 个端点和三段闭环积分通过精确核对。运行 `python -B verify.py` 从临时目录重建所有制品，逐元件终点规则与独立的最短距离迭代也复核了所有碰撞对、探针、可达性和最短前史。此处的可达性统计固定九个字母，测量为无噪声的精确分数；独立复验待主写者安排。[原始输出](evidence/verification.txt) · [实验条件](OBSERVABILITY.md)

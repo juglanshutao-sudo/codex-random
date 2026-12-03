@@ -1,0 +1,11 @@
+new histories 625 prefixes 3125 subsequent probes 3125 histories with erasure 235 disagreements 0
+nested 3 5 1111 1111
+nested 2 6 1001 1001
+25 two-step futures after wiping original maxima 4 all coherent
+two-relay same-field (-1, Fraction(3, 2)) bits, M, baseline, integral ('00', -2, Fraction(0, 1), Fraction(-5, 1))
+two-relay same-field (-1, 4, Fraction(3, 2)) bits, M, baseline, integral ('11', 2, Fraction(0, 1), Fraction(-9, 1))
+single-relay window (0, 1, 0) absolute area 0
+single-relay window (0, 2, 0) absolute area 4
+CLI identical two endpoints.csv events.csv loop.svg loops.json
+CLI identical nested endpoints.csv events.csv loop.svg loops.json
+grid replay identical {'seed': None, 'fields': (-1, 0, 1, 2, 3), 'pair_id_mapping': {0: (0, 1), 1: (0, 2), 2: (1, 2)}, 'histories': 8750, 'prefix_comparisons': 43750, 'prefix_mismatches': 0, 'probe_comparisons': 43750, 'probe_mismatches': 0, 'paths_erasing_extrema': 3290, 'baseline_nonzero_prefix_errors': 4000, 'returns_checked': 210, 'returns_failed': 0, 'windows': 140, 'windows_zero_area': 52, 'windows_failed': 0, 'max_absolute_baseline_prefix_error': '2'}
