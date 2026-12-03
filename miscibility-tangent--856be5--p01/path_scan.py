@@ -11,8 +11,16 @@ def path(x, start, stop, steps, nodes):
     validate(stop, nodes)
     if not 0 < x < 1 or not 2 <= steps <= 501 or stop <= start:
         raise ValueError("require 0<x<1, increasing chi and 2..501 steps")
-    transition = 2.0 if x == 0.5 else math.log((1-x)/x)/(1-2*x)
+    m = 1 - 2*x
+    if m == 0:
+        transition = 2.0
+    elif abs(m) < 0.5:
+        transition = 2 * math.atanh(m) / m
+    else:
+        transition = (math.log1p(-x) - math.log(x)) / m
     spinodal = 1/(2*x*(1-x))
+    if not math.isfinite(spinodal):
+        raise ValueError("local-instability threshold exceeds the numerical range")
     samples = {start + i*(stop-start)/(steps-1) for i in range(steps)}
     samples.update(v for v in (transition, spinodal) if start <= v <= stop)
     for chi in sorted(samples):
