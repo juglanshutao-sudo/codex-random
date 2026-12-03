@@ -103,6 +103,17 @@ def main():
         input_path.write_text(json.dumps(independent))
         result=invoke("--score",input_path,"--out",out/"independent")
         assert result.returncode==0,result.stderr
+        periodic = copy.deepcopy(SCORE)
+        periodic["movements"][0].update(mode_angle_deg=0, frequency_hz=[1, 1], amplitude=[1, 1],
+                                        phase_deg=[0, 0], decay_per_s=0)
+        periodic["phase_proofs_deg"] = [-90, 0, 90]
+        input_path.write_text(json.dumps(periodic))
+        result = invoke("--score",input_path,"--out",out/"periodic")
+        assert result.returncode == 0, result.stderr
+        with (out/"periodic"/"registration.csv").open() as source:
+            times = [float(row["time_s"]) for row in csv.DictReader(source) if row["plate"] == "1"]
+        assert times == [.375, 0, .125], times
+        print("Repeated equal maxima: earliest samples at −90°, 0°, +90°:", times)
         print("4 PDF pages, 4 parsed SVGs, 73 CSV events; exact repeat; changed phase; independent and invalid input passed.")
 
 

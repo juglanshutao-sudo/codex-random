@@ -154,7 +154,20 @@ def register(spec,phase,token):
             path_on(s,base,c,scale,"#94988c",.40)
             path_on(s,run,c,scale,COLORS[1],.25)
             s.dot(x+run[0][0]*scale,c[1]-run[0][1]*scale,.72,INK)
-            peak_index = max(range(len(run)),key=lambda k: math.dist(base[k],run[k]))
+            # Rotation preserves distance. The changing displacement is entirely
+            # along mode B. The constant amplitude/phase factor cancels when
+            # ranking samples, even when the two traces are nearly coincident.
+            peak_index = 0
+            if delta:
+                omega = math.tau*m["frequency_hz"][1]
+                midpoint_phase = math.radians(m["phase_deg"][1]+phase+delta/2)
+                samples = (k/spec["sample_hz"] for k in range(len(run)))
+                envelope = [math.exp(-m["decay_per_s"]*t)*abs(math.sin(omega*t+midpoint_phase))
+                            for t in samples]
+                peak = max(envelope)
+                # Trigonometric roundoff can separate mathematically equal peaks.
+                floor = peak-64*math.ulp(peak)
+                peak_index = next(k for k, gap in enumerate(envelope) if gap >= floor)
             ref_pt, shifted_pt = base[peak_index], run[peak_index]
             separation = math.dist(ref_pt,shifted_pt)*scale
             peak_time = peak_index/spec["sample_hz"]
