@@ -7,6 +7,7 @@ sys.dont_write_bytecode = True
 
 from language import Diagnostic, compile_node
 from machine import Machine
+from causal import explain
 
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
@@ -49,6 +50,16 @@ def trace(node, frames, registers, as_json):
     return any(isinstance(v, dict) for row in rows for v in row["outputs"].values())
 
 
+def show_explanation(report):
+    for fact in report["facts"]:
+        key = f"#{fact['id']} {fact['label']}@{fact['tick']}"
+        site = " at " + fact["at"] if "at" in fact else ""
+        origin = "; " + fact["origin"] if "origin" in fact else ""
+        print(f"{key} = {render(fact['value'])}  [{fact['operation']}{site}{origin}]")
+        for edge in fact["dependencies"]:
+            print(f"    {edge['role']} → #{edge['fact']}")
+
+
 def describe(node):
     print(f"{node.name} | schedules (prerequisites first)")
     for phase, order in node.order.items():
@@ -74,21 +85,28 @@ def demo():
         print(exc)
     print("\n04 / 未初始化值从哪里来，又会走到哪一拍？\n")
     trace(load(EXAMPLES / "holes.lus"), json.loads((EXAMPLES / "holes.json").read_text()), False, False)
+    print("\n05 / 指定 y@1，逆向找出缺失读数的来源。\n")
+    show_explanation(explain(load(EXAMPLES / "chain.lus"),
+                             json.loads((EXAMPLES / "chain.json").read_text()), "y", 1))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
-    subs.add_parser("demo", help="replay four tutorial experiments")
+    subs.add_parser("demo", help="replay five tutorial experiments")
     check = subs.add_parser("check", help="type-check and explain schedules and delay cells")
     check.add_argument("source")
     run = subs.add_parser("run", help="simulate a file of tick objects or an autonomous node")
-    run.add_argument("source")
-    group = run.add_mutually_exclusive_group(required=True)
-    group.add_argument("--inputs", metavar="TRACE.json")
-    group.add_argument("--ticks", type=int, help="number of ticks for a node without inputs")
+    why = subs.add_parser("why", help="explain one stream at one tick, including previous samples")
+    why.add_argument("--stream", required=True, help="name of an input, output or local")
+    why.add_argument("--at", type=int, required=True, help="zero-based tick")
+    for cmd in (run, why):
+        cmd.add_argument("source")
+        cmd.add_argument("--json", action="store_true")
+        group = cmd.add_mutually_exclusive_group(required=True)
+        group.add_argument("--inputs", metavar="TRACE.json")
+        group.add_argument("--ticks", type=int, help="number of ticks for a node without inputs")
     run.add_argument("--registers", action="store_true", help="show each pre cell before and after the tick")
-    run.add_argument("--json", action="store_true")
     run.add_argument("--strict", action="store_true", help="exit 1 when a public output is undefined")
     args = parser.parse_args()
     if args.action == "demo":
@@ -106,6 +124,13 @@ def main():
         if args.ticks < 0 or node.inputs:
             raise Diagnostic("--ticks needs a nonnegative count and a node without inputs")
         frames = ({} for _ in range(args.ticks))
+    if args.action == "why":
+        report = explain(node, frames, args.stream, args.at)
+        if args.json:
+            print(json.dumps(report, ensure_ascii=False, indent=2))
+        else:
+            show_explanation(report)
+        return 0
     undefined = trace(node, frames, args.registers, args.json)
     return int(args.strict and undefined)
 

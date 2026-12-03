@@ -9,6 +9,7 @@ python3 clock.py demo
 python3 clock.py check examples/pickup.lus
 python3 clock.py run examples/pickup.lus --inputs examples/run.json --registers
 python3 clock.py run examples/duet.lus --ticks 8 --json
+python3 clock.py why examples/chain.lus --inputs examples/chain.json --stream y --at 1
 python3 -B test_clock.py
 python3 experiment.py
 ```
@@ -71,7 +72,7 @@ V0 先用五拍手算读数做风险实验。预期全时钟采样在两次开�
 
 V1 实现源码到带位置的表达式、类型检查、首拍与后继拍的独立排序、双阶段寄存器更新和来源跟踪，提供正确与故障程序。先固定两组可反驳预测，再枚举 16 个四拍布尔窗口和 6 个方程排列。解释器分别有 16/16 与 6/6 符合手工下标公式；按开窗采样基线有 11/16 组偏差，就地写回基线有 6/6 组偏差。该结论仅覆盖协议所列程序。11 项回归检验覆盖类型、三节点环、嵌套延迟、输出协议等。可运行上面的 demo、测试和 experiment 复验。[预定协议](evidence/protocol.md) · [逐例原始结果](evidence/v1-experiment.json) · [验收输出](evidence/v1-tests.txt) · [完整演示](evidence/v1-demo.txt)
 
-当前难点是“选中的值”与“每拍运行的寄存器”具有不同更新规则。可复现的边界是嵌套箭头和条件内部的延迟。后续可深化的差距是从观测到的单个输出逐步回走中间的流和拍号。当前未定义诊断列出源位置，尚无中间路径。
+当前难点是“选中的值”与“每拍运行的寄存器”具有不同更新规则。可复现的边界是嵌套箭头和条件内部的延迟。V1 的未定义诊断列出源位置。当时若要回走中间的流和拍号，需要人工对照寄存器表。V3 加入了下述逐拍查询。
 
 ## 参照、差距与来源
 
@@ -89,9 +90,25 @@ V1 实现源码到带位置的表达式、类型检查、首拍与后继拍的�
 
 ## V2 · 读数列与单步记录
 
-独立审查人 P11 在冻结的 V1 上复现了两处数据错位。我们先加入同样的反例，两项测试均失败。V2 按声明名为表格取值，并在完成输入校验后保存独立的标量字典。下面的轨迹每拍采用不同 JSON 键序，第一拍按 left、right、delta 显示 9、2、7，第二拍为 14、3、11。单步调用者可复用输入字典，首次输入 5 的记录在下次填入 99 后仍为 5。13 项测试通过。待办为从指定流和拍号反向导航来源。[修复前双失败](evidence/v2-before.txt) · [修复后表格](evidence/v2-ordered.txt) · [回归结果](evidence/v2-tests.txt)
+独立审查人 P11 在冻结的 V1 上复现了两处数据错位。我们先加入同样的反例，两项测试均失败。V2 按声明名为表格取值，并在完成输入校验后保存独立的标量字典。下面的轨迹每拍采用不同 JSON 键序，第一拍按 left、right、delta 显示 9、2、7，第二拍为 14、3、11。单步调用者可复用输入字典，首次输入 5 的记录在下次填入 99 后仍为 5。13 项测试通过。V2 留给下一阶段的问题是如何从指定流和拍号反向导航来源。[修复前双失败](evidence/v2-before.txt) · [修复后表格](evidence/v2-ordered.txt) · [回归结果](evidence/v2-tests.txt)
 
 ```bash
 python3 clock.py run examples/ordered.lus --inputs examples/ordered.json
 python3 -B test_clock.py
 ```
+
+## V3 · 为什么这一拍取到了这个值？
+
+`why` 接受任意已声明输入、输出或局部流的名字和从零开始的拍号。它执行到目标拍，沿实际读取的分支展开一个依赖图。跟随编号可以回到门信号、常数、源输入或尚无前拍的寄存器。同一个事实只列一次。操作旁的 `at 行:列` 定位对应表达式。
+
+```bash
+python3 clock.py why examples/chain.lus --inputs examples/chain.json --stream y --at 1
+python3 clock.py why examples/chain.lus --inputs examples/chain.json --stream y --at 2 --json
+python3 clock.py why examples/duet.lus --ticks 8 --stream alto --at 5
+```
+
+第一条复用独立评审人的两级延迟反例。观察 y@1 为 ⊥。gate@1 为真，所以 y@1 取 b@1。b 的 `pre` 定位在 5:7，它实际读了 a@0；a 的 `pre` 位于 4:7，首拍前还没有可以读取的 x。第二条查询中，从 y@2 依次可达 b@2、a@1 和输入 x@0=4。把目标改为 y@0，可见关窗时输出 -9，解释只出现条件和 else 分支。[未定义值查询](evidence/v3-undefined.txt) · [已定义值查询的 JSON](evidence/v3-defined.json)
+
+JSON 的根事实编号在 `root`，`facts` 按编号列出名称、拍号、值、运算、源位置（输入除外）和带角色的依赖编号。对 `if` 检查条件和实际选中的分支，对未知条件只跟踪该条件。对 `pre` 回到上一拍求其完整子表达式，t=0 标记空寄存器。`->` 仅展开该拍所选侧。严格运算保留全部操作数，多次读取同一流都指向同一编号。程序已按节点原有静态约束通过编译，解释只描述这次运行。基础时钟中的因果图记录表达式实际取值所需的读取，并不对条件作反事实干预或计算最小原因集。
+
+`causal.py` 按查询回放并暂存到目标拍，然后用队列展开可达事实，普通单步 API 保持有限寄存状态。对大拍号，回放前缀会消耗相应内存。回归测试覆盖未知条件、跨拍复合表达式、共享输入和 t=1100 的反馈路径。18 项测试通过，16 个窗口及 6 个方程重排的完整输出与 V1 记录逐字节一致。[测试输出](evidence/v3-tests.txt) · [五段完整演示](evidence/v3-demo.txt)

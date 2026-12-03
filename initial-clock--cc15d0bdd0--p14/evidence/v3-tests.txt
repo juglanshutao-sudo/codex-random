@@ -1,0 +1,23 @@
+test_bad_input_does_not_advance_clock (__main__.ClockTests.test_bad_input_does_not_advance_clock) ... ok
+test_composition_precedence_and_types (__main__.ClockTests.test_composition_precedence_and_types) ... ok
+test_conditional_definedness (__main__.ClockTests.test_conditional_definedness) ... ok
+test_cycle_location (__main__.ClockTests.test_cycle_location) ... ok
+test_initializers_always_use_global_tick (__main__.ClockTests.test_initializers_always_use_global_tick) ... ok
+test_input_buffer_reuse (__main__.ClockTests.test_input_buffer_reuse) ... ok
+test_nested_pre_captures (__main__.ClockTests.test_nested_pre_captures) ... ok
+test_public_cli (__main__.ClockTests.test_public_cli) ... ok
+test_reject_malformed_programs (__main__.ClockTests.test_reject_malformed_programs) ... ok
+test_table_orders_values_by_stream_declaration (__main__.ClockTests.test_table_orders_values_by_stream_declaration) ... ok
+test_three_stream_cycle (__main__.ClockTests.test_three_stream_cycle) ... ok
+test_two_phase_schedule (__main__.ClockTests.test_two_phase_schedule) ... ok
+test_two_undefined_sources_survive_arithmetic (__main__.ClockTests.test_two_undefined_sources_survive_arithmetic) ... ok
+test_why_compound_delay_uses_prior_condition (__main__.ClockTests.test_why_compound_delay_uses_prior_condition) ... ok
+test_why_crosses_a_delay_to_its_true_origin (__main__.ClockTests.test_why_crosses_a_delay_to_its_true_origin) ... ok
+test_why_excludes_both_branches_of_unknown_condition (__main__.ClockTests.test_why_excludes_both_branches_of_unknown_condition) ... ok
+test_why_public_cli_and_errors (__main__.ClockTests.test_why_public_cli_and_errors) ... ok
+test_why_shared_facts_and_long_feedback (__main__.ClockTests.test_why_shared_facts_and_long_feedback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.400s
+
+OK
