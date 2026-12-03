@@ -24,28 +24,62 @@ def checked_id(value):
     return str(value)
 
 
+def attach_particle(particle, family):
+    """Apostrophe- and hyphen-ending particles attach directly to the surname."""
+    particle = particle.replace("'", "’")
+    if not particle:
+        return family
+    separator = "" if particle.endswith(("’", "-")) else " "
+    return particle + separator + family
+
+
 @dataclass(frozen=True)
 class Name:
     family: str
     given: str = ""
     literal: bool = False
+    non_dropping: str = ""
+    dropping: str = ""
+
+    def initials(self):
+        return " ".join("-".join(part[0] + "." for part in word.split("-"))
+                        for word in self.given.split())
 
     def form(self, level):
-        if self.literal or level == 0 or not self.given:
-            return self.family
-        words = self.given.split()
-        initials = " ".join("-".join(part[0] + "." for part in word.split("-")) for word in words)
-        # Bare one-letter components and dotted initials print the same in
-        # this style, even when their source forms trigger expansion.
-        full = " ".join("-".join(part + "." if len(part) == 1 else part
-                                 for part in word.split("-")) for word in words)
-        return (initials if level == 1 else full) + " " + self.family
+        printed_family = self.family.replace("'", "’")
+        short = attach_particle(self.non_dropping, printed_family)
+        if self.literal or level == 0:
+            return short
+        surname = attach_particle(self.dropping, short)
+        # Bare and dotted single initials have distinct source evidence but
+        # print identically. Other full given-name components keep their text.
+        if level == 1:
+            prefix = self.initials()
+        else:
+            prefix = " ".join("-".join(part + "." if len(part) == 1 else part
+                                      for part in word.split("-")) for word in self.given.split())
+        return " ".join(part for part in (prefix, surname) if part)
+
+    def evidence_key(self):
+        # Explicit non-dropping particles and the same text embedded in the
+        # surname share a short form. Dropping particles appear only in long forms.
+        return self.form(0), self.given, self.dropping.replace("'", "’")
+
+    def source(self):
+        if self.literal:
+            return {"literal": self.family}
+        result = {"family": self.family, "given": self.given}
+        if self.non_dropping:
+            result["non-dropping-particle"] = self.non_dropping
+        if self.dropping:
+            result["dropping-particle"] = self.dropping
+        return result
 
 
 def read_name(obj, where):
     if not isinstance(obj, dict):
         raise ValueError(f"{where} must be a name object")
-    extra = set(obj) - {"literal", "family", "given"}
+    extra = set(obj) - {"literal", "family", "given", "non-dropping-particle", "dropping-particle"}
     if extra:
         raise ValueError(f"{where}: unsupported name fields {sorted(extra)}")
     if "literal" in obj:
@@ -59,7 +93,7 @@ def read_name(obj, where):
     if not family:
         raise ValueError(f"{where}: family is required")
     given = normalized(obj.get("given", ""), where + ".given")
-    # Support Latin multiword and hyphenated names, canonicalizing single initials.
+    # Validate Latin multiword and hyphenated names while preserving source initials.
     # Reject other conventions instead of silently producing incorrect initials.
     for word in given.split():
         for part in word.split("-"):
@@ -67,7 +101,15 @@ def read_name(obj, where):
                 part = part[0]
             if not part or not part[0].isupper() or not all("LATIN" in unicodedata.name(c, "") and c.isalpha() for c in part):
                 raise ValueError(f"{where}: unsupported given-name component {part!r}")
-    return Name(family, given)
+    particles = {}
+    for field in ("non-dropping-particle", "dropping-particle"):
+        text = normalized(obj.get(field, ""), where + "." + field)
+        if text and (not any(ch.isalpha() for ch in text) or
+                     any(not ch.isalpha() and ch not in " ’'-" for ch in text)):
+            raise ValueError(f"{where}.{field}: expected words, hyphens or apostrophes")
+        particles[field] = text
+    return Name(family, given, non_dropping=particles["non-dropping-particle"],
+                dropping=particles["dropping-particle"])
 
 
 @dataclass(frozen=True)
@@ -134,6 +176,12 @@ class Rendering:
     def author_vector(self):
         return tuple(n.form(self.levels[i]) for i, n in enumerate(self.item.names[:self.count]))
 
+    def comparison_vector(self):
+        # Literal and personal names can print identically. Citeproc compares
+        # like representations when deciding whether to expand a personal name.
+        return tuple((n.literal, n.form(self.levels[i]))
+                     for i, n in enumerate(self.item.names[:self.count]))
+
     def label(self):
         author = ", ".join(self.author_vector())
         if self.count < len(self.item.names):
@@ -155,7 +203,7 @@ def analyze(library, selection, style):
     initial_blocks = [g for g in blocks(states, items) if len(g["ids"]) > 1]
     trace = []
 
-    def change(ids, operation, fields, apply):
+    def change(ids, operation, fields, apply, comparison=None):
         before = blocks(states, ids)
         for k in ids:
             apply(states[k])
@@ -167,21 +215,28 @@ def analyze(library, selection, style):
         # extra author in its peer even though the visible marker differs.
         continuations = defaultdict(list)
         for k in sorted(ids):
-            continuations[states[k].author_vector()].append(k)
+            comparison_key = states[k].comparison_vector() if comparison is None else comparison(states[k])
+            continuations[comparison_key].append(k)
         return [group for group in continuations.values() if len(group) > 1]
 
     if style == "editor":
         # Work inside the surviving citation block. At each author position the
         # by-cite rule tries short, initialized and full forms before moving on.
+        candidates = []
         for original in initial_blocks:
-            pending = [original["ids"]]
-            last = max(len(items[k].names) for k in original["ids"])
+            kinds = defaultdict(list)
+            for k in original["ids"]:
+                kinds[states[k].comparison_vector()].append(k)
+            candidates.extend(group for group in kinds.values() if len(group) > 1)
+        for original_ids in candidates:
+            pending = [original_ids]
+            last = max(len(items[k].names) for k in original_ids)
             for pos in range(last):
                 next_blocks = []
                 # Citeproc advances the name-list depth for the unresolved
                 # siblings of this original collision together. If none can
                 # split even at full detail, keep the last useful depth.
-                if not any(len({tuple((n.family, n.given) for n in items[k].names) for k in ids}) > 1
+                if not any(len({tuple(n.evidence_key() for n in items[k].names) for k in ids}) > 1
                            for ids in pending):
                     break
                 for ids in pending:
@@ -194,15 +249,22 @@ def analyze(library, selection, style):
                         if any(pos >= len(items[k].names) for k in group):
                             next_blocks.append(group)
                             continue
-                        source_forms = {(items[k].names[pos].family, items[k].names[pos].given)
-                                        for k in group}
+                        source_forms = {items[k].names[pos].evidence_key() for k in group}
                         if len(source_forms) == 1:
                             next_blocks.append(group)
                             continue
                         field = [f"author[{pos}].given", f"author[{pos}].family", f"author[{pos}].literal"]
+                        for part in ("dropping-particle", "non-dropping-particle"):
+                            if any(part in items[k].names[pos].source() for k in group):
+                                field.append(f"author[{pos}].{part}")
                         def set_initials(s):
                             s.levels[pos] = 1
-                        for remainder in change(group, "given-initials", field, set_initials):
+                        # By-cite compares given-name initials at this step.
+                        # Differing particles may already be printed, while equal
+                        # initials still call for the full given name in both rows.
+                        def initial_key(s):
+                            return s.item.names[pos].initials()
+                        for remainder in change(group, "given-initials", field, set_initials, initial_key):
                             if len({items[k].names[pos].form(2) for k in remainder}) > 1:
                                 def set_full(s):
                                     s.levels[pos] = 2
@@ -229,8 +291,7 @@ def analyze(library, selection, style):
             warnings.append("author missing")
         if not item.title:
             warnings.append("title missing")
-        source_names = [{"literal": n.family} if n.literal else {"family": n.family, "given": n.given}
-                        for n in item.names]
+        source_names = [n.source() for n in item.names]
         rows.append(dict(id=k, initial=initial[k], final=states[k].label(), warnings=warnings,
                          source=dict(author=source_names, year=item.year, title=item.title)))
     return dict(schema="author-year-lens/1", kind="analysis", style=style, rows=rows,

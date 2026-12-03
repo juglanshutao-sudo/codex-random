@@ -13,3 +13,9 @@
 ## V2 · 独立反例修复
 
 首轮独立审查发现严格前缀作者表与 J/J. 的输出不同于所附 CSL。修订前、后分别运行 `python -B reviews/probe-practical.py`，原始结果为 `evidence/v2/before.txt` 和 `after.txt`。修订前两处 editor 有差异，修订后同一探针六组样式对照全部一致。内部比较将真实可见作者与 et al. 标记分开，按实录给名决定是否初始化，输出时才统一单字母的点号。`J` 与 `J.` 的报告保留各自原形。三人/六人的新增回归只展开到第四位；统一姓名点号后的未编辑引文一并缩回。11 项测试全部运行成功，含对两版输入分别与 Pandoc citeproc 比对、CLI 导出、show 重开、轮次与受波及行断言。V2 文件摘要见 `evidence/v2/SHA256SUMS`。结构化姓氏粒子仍是该版本的已知限制。
+
+## V3 · 结构化姓氏粒子
+
+V2 对带 `non-dropping-particle` 或 `dropping-particle` 的 CSL 数据会中断，复现见 `evidence/v3/v2-particles.txt`。V3 将两类粒子纳入短名、长名和内部姓名比较，区分给名首字母是否相同与整段排印结果是否相同，在来源与操作轮次中列出实际使用的粒子。直撇号与弯撇号按 en-US 统一排印，来源保留原录入。测试还发现，机构名与个人姓氏字面相同不能独自触发个人给名展开；这一场景纳入类型分组及相应回归。
+
+使用 `python -B lens.py analyze examples/particles.json examples/particles-cited.json` 检查七项记录。比较 `particles-revised.json` 时，仅修订一个粒子会改变同组两条标签。实测报告、JSON 导出及重开效果见 `evidence/v3/particle-*`。反例验证包括空给名、同形机构、已嵌入姓氏的同一粒子、原始撇号差异、非法粒子与 literal 混用。执行 `python -B tests/particle_matrix.py`，16 种表示组成 136 对，每对两项，每项分别用两种样式渲染，544 条与 Pandoc 3.1.11.1 均一致；逐项见 `pairwise.tsv`。执行 `python -B -m unittest discover -s tests -v`，16 项均运行成功。当前交付仍限两个实验样式、显式结构化粒子和声明的给名范围，代际后缀及语言相关姓名解析保留为边界。V3 清单为 `evidence/v3/SHA256SUMS`。
