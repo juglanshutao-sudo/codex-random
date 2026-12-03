@@ -11,7 +11,7 @@ python3 -B nameless.py compare examples/six-cycle.nt examples/two-triangles.nt
 python3 -B nameless.py canon examples/two-triangles.nt --budget 24
 ```
 
-第一条使用 W3C 已批准的 diamond 测试输入与其预期输出。四条关系在一个搜索分区内完成比较，报告 `equivalent`。其中原节点 `_:e0` 对应右图的 `_:c14n2`。右图规范文本第三行来自原文件第四行。第二条可直接生成 UTF-8、LF 结尾的规范三元组文件。第三条返回 `different`，尽管两个图中每个点的入度和出度都是一。第四条已经找到部分候选，但还差一个分区，返回 `undecided`。完整输出见 [W3C 比对记录](evidence/w3c-comparison.json)。
+第一条使用 W3C 已批准的 diamond 测试输入与其预期输出。四条关系在一个搜索分区内完成比较，报告 `equivalent`。其中原节点 `_:e0` 对应右图的 `_:c14n2`。右图规范文本第三行来自原文件第四行。第二条可直接生成 UTF-8、LF 结尾的规范三元组文件。第三条返回 `different`，尽管两个图中每个点的入度和出度都是一。第四条已经找到部分候选，但还差一个分区，返回 `undecided`。完整输出见 [W3C 比对记录](evidence/v2/w3c-comparison.json)。
 
 | 返回码 | 含义 |
 | --- | --- |
@@ -33,7 +33,7 @@ python3 -B nameless.py canon examples/two-triangles.nt --budget 24
 
 ## 搜索如何给出决定
 
-记录每个空白节点的入边、出边、谓词，以及另一端的常量、颜色或自环身份；在各个有序颜色类里按这些完整签名继续拆分，直到分区稳定。选一个最小的未决颜色类，轮流固定其中每个成员并继续细化。在所有叶子的对应标号中取字典序最小的排序三元组文本。这里的最小范围是该搜索树产生的叶子。实现不依赖哈希无碰撞假设。
+记录每个空白节点的入边、出边、谓词，以及另一端的常量、颜色或自环身份；在各个有序颜色类里按这些完整签名继续拆分，直到分区稳定。选一个最小的未决颜色类，在其中逐个固定代表节点并继续细化。若两个候选节点的对换保持整张图，且其余节点固定，这两个分支能逐层对应，可跳过其中一个。检查仅需重放与这两点相接的全部三元组。在所有叶子的对应标号中取字典序最小的排序三元组文本。这里的最小范围是该搜索树产生的叶子。实现不依赖哈希无碰撞假设。
 
 同构重命名保持初始分区、拆分顺序和每个候选分支的对应关系，所以完整搜索有相同的叶子文本集合。反过来，每个叶子只是原图的双射改名，两张图产生相同文本就有可重放的同构见证。预算以访问分区数为单位，根也计一个；它不代表秒数或内存。高度对称时搜索可达阶乘规模，未完成的树不能决定两份输入有差异。
 
@@ -43,9 +43,21 @@ python3 -B nameless.py canon examples/two-triangles.nt --budget 24
 
 ```sh
 python3 -B -m unittest -v
+python3 -B symmetry_probe.py | cmp - evidence/v2/symmetry.json
 python3 -B probe.py
 python3 -B probe.py | cmp - evidence/v0-probe.json
-python3 -B nameless.py compare examples/w3c-diamond.nt examples/w3c-diamond-relabeled.nt | cmp - evidence/w3c-comparison.json
+python3 -B nameless.py compare examples/w3c-diamond.nt examples/w3c-diamond-relabeled.nt | cmp - evidence/v2/w3c-comparison.json
 ```
 
 [预登记实验与反驳条件](STUDY.md) · [实测记录](evidence/v0-probe.json) · [参照与数据许可](SOURCES.md) · [阶段记录](STAGES.md)
+
+## 审查后的对称图复核
+
+独立评审中的 K₃,₃ 与三棱柱各有 18 条有向关系，每个点的入度、出度均为三。运行以下命令比较两图，或用 `--exhaustive` 复核每个分支。
+
+```sh
+python3 -B nameless.py compare examples/prism.nt examples/k33.nt --budget 19
+python3 -B nameless.py canon examples/k33.nt --exhaustive --budget 127
+```
+
+K₃,₃ 的访问分区由 127 降至 9，叶子由 72 降至 2。三棱柱依然访问 19 个分区、12 个叶子；旋转等对称性需要同时移动更多节点。报告的 `symmetry` 包含实际对换检查数、跳过的直接分支数及至多 16 组可重放的标签对。分区预算不包括对换检查，不保证运行时间缩短。

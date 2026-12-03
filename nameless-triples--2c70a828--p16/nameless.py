@@ -12,13 +12,13 @@ from nt_subset import parse
 PROFILE = "nameless-nt/1"
 
 
-def analyze(path, budget):
+def analyze(path, budget, prune=True):
     try:
         with Path(path).open(encoding="utf-8") as stream:
             rows = parse(stream)
     except (ValueError, OSError) as exc:
         raise ValueError(f"{path}: {exc}") from exc
-    result = canonicalize(rows, budget)
+    result = canonicalize(rows, budget, prune)
     result.update(profile=PROFILE, triples=len(rows), statements=sum(map(len, rows.values())))
     if result["status"] == "complete":
         lines = result.pop("lines")
@@ -68,6 +68,7 @@ def main(argv=None):
     pair.add_argument("left")
     pair.add_argument("right")
     for cmd in (canon, pair):
+        cmd.add_argument("--exhaustive", action="store_true", help="visit all symmetry-equivalent branches")
         cmd.add_argument("--budget", type=int, default=10000,
                          help="maximum search partitions per input, including the root")
         cmd.add_argument("-o", "--output", help="atomically replace this file with the result")
@@ -81,9 +82,10 @@ def main(argv=None):
             if any(Path(p).resolve() == dest for p in paths):
                 raise ValueError("output must be separate from input")
         if args.command == "canon":
-            result = analyze(args.input, args.budget)
+            result = analyze(args.input, args.budget, not args.exhaustive)
         else:
-            result = compare(analyze(args.left, args.budget), analyze(args.right, args.budget))
+            result = compare(analyze(args.left, args.budget, not args.exhaustive),
+                             analyze(args.right, args.budget, not args.exhaustive))
         if getattr(args, "format", None) == "nt":
             if result["status"] == "undecided":
                 print("undecided: budget exhausted; no canonical text available", file=sys.stderr)

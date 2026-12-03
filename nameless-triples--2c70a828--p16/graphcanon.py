@@ -41,29 +41,55 @@ def refine(partition, incident):
         partition = refined
 
 
-def children(partition, index):
+def children(partition, index, graph, touching, stats, prune):
+    # Two members of this cell may be swapped without altering any ancestor
+    # partition. Test the permutation on every triple it can possibly change.
     cell = partition[index]
+    representatives = []
     for node in cell:
+        redundant = False
+        if prune:
+            for previous in representatives:
+                swap = {node: previous, previous: node}
+                stats["swap_checks"] += 1
+                if all(mapped_triple(t, swap) in graph
+                       for moved in (node, previous) for t in touching[moved]):
+                    stats["branches_skipped"] += 1
+                    if len(stats["swap_examples"]) < 16:
+                        stats["swap_examples"].append([previous, node])
+                    redundant = True
+                    break
+        if redundant:
+            continue
+        representatives.append(node)
         rest = [other for other in cell if other != node]
         yield partition[:index] + [[node], rest] + partition[index + 1:]
 
 
-def canonicalize(graph, budget=10000):
+def canonicalize(graph, budget=10000, prune=True):
     """Count visited partitions. A partial minimum is never a certificate."""
     if budget < 0:
         raise ValueError("budget must be nonnegative")
+    graph = set(graph)
     nodes = blank_nodes(graph)
     incident = {node: [] for node in nodes}
+    touching = {node: [] for node in nodes}
     for s, p, o in graph:
         if s in incident:
             incident[s].append(("out", p, o))
+            touching[s].append((s, p, o))
         if o in incident:
             incident[o].append(("in", p, s))
+            if o != s:
+                touching[o].append((s, p, o))
 
     root = [nodes] if nodes else []
     stack = [iter([root])]
     best_lines = best_mapping = None
     stats = {"budget": budget, "expanded": 0, "leaves": 0, "blank_nodes": len(nodes)}
+    symmetry = {"mode": "exact-swaps" if prune else "exhaustive", "swap_checks": 0,
+                "branches_skipped": 0, "swap_examples": []}
+    stats["symmetry"] = symmetry
     while stack:
         partition = next(stack[-1], None)
         if partition is None:
@@ -76,7 +102,7 @@ def canonicalize(graph, budget=10000):
         ambiguous = [(len(cell), i) for i, cell in enumerate(partition) if len(cell) > 1]
         if ambiguous:
             _, index = min(ambiguous)
-            stack.append(children(partition, index))
+            stack.append(children(partition, index, graph, touching, symmetry, prune))
             continue
         stats["leaves"] += 1
         mapping = {cell[0]: f"_:c{i}" for i, cell in enumerate(partition)}
