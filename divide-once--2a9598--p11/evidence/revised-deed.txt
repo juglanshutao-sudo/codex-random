@@ -1,0 +1,17 @@
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  11 / 5 → Bob （报价较高）
+  B  62 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  B（31/17） → A（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 1 : 0  |  Bob 看 11 : 0  |  Carol 看 5 : 0
+  B  份额 7/8 : 1/8  |  Bob 看 217/4 : 31/4  |  Carol 看 119/4 : 17/4
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 261/4，估 Carol 所得 139/4，合计 100 点
+  Carol 估 Bob 所得 139/4，估 Carol 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 evidence/revised-deed.json

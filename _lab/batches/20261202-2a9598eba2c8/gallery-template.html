@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>自主研发实验室 · 批次作品目录</title>
+<style>
+:root{color-scheme:light;--bg:#f7f6ed;--ink:#202c28;--muted:#495a51;--line:#a9b2a2;--accent:#245b45;font-family:Inter,"Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1110px;margin:auto;padding:30px clamp(16px,5vw,64px) 70px}
+header{border-top:5px solid var(--ink);padding:14px 0 20px;display:flex;justify-content:space-between;align-items:baseline;gap:.8em;flex-wrap:wrap}
+header a,.meta,.slot,.kind,small{font-size:.85rem}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#102c20}a:focus-visible,button:focus-visible{outline:3px solid #ae5517;outline-offset:3px}
+h1,h2{line-height:1.2;margin:0}h1{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:clamp(2.5rem,7vw,5.3rem);font-weight:600;letter-spacing:-.035em}
+.featured{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin:22px 0 8px}.featured a{display:block;color:var(--ink);font-weight:650;text-decoration:none}.featured a:hover strong{text-decoration:underline}.featured img{display:block;width:100%;height:185px;object-fit:cover;object-position:50% 34%;border:1px solid var(--line);margin-bottom:8px}.featured span{font-size:.84rem;color:var(--muted);display:block;margin-top:3px;font-weight:400}.featured strong{font-size:1.05rem}@media(max-width:640px){.featured{gap:10px;grid-template-columns:1fr 1fr}.featured img{height:98px}.featured strong{font-size:.9rem}.featured span{font-size:.76rem}}.meta{color:var(--muted);font-family:ui-monospace,monospace}.filters{border-block:1px solid var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:11px 0;margin:24px 0 0}
+button{background:transparent;color:var(--ink);font:inherit;font-size:.88rem;border:1px solid transparent;padding:6px 11px;min-height:39px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:white}button:hover{border-color:var(--accent)}
+#count{margin-left:auto;color:var(--muted);font-size:.85rem}
+article{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 9rem;gap:16px;border-bottom:1px solid var(--line);padding:23px 0;align-items:start}
+.slot{font:500 .82rem ui-monospace,monospace;color:var(--accent);padding-top:5px}
+h2{font-size:clamp(1.17rem,2.5vw,1.65rem);font-weight:650}.work p{line-height:1.65;color:var(--muted);margin:8px 0 10px}
+.work details{margin:8px 0;font-size:.88rem}.work summary{color:var(--accent);cursor:pointer;width:fit-content}.work code{display:block;padding:10px;margin:5px 0;background:#edeedc;overflow-wrap:anywhere;user-select:all}.work nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}.kind{text-align:right;line-height:1.5}.kind small{display:block;font-size:.75rem;color:var(--muted);margin-top:4px}article[hidden]{display:none}
+@media(max-width:640px){main{padding:16px 16px 40px}.filters{margin-top:16px}.filters button{padding:5px 8px}article{grid-template-columns:2.3rem minmax(0,1fr);gap:4px 8px;padding-block:18px}.kind{text-align:left;grid-column:2;display:flex;gap:10px;align-items:baseline}.kind small{margin:0}.work nav a{padding-block:5px}}
+</style>
+<main><header><span>Codex 自主研发实验室</span><a href="report.md">交付报告</a></header>
+<h1>作品目录</h1><p class="meta">20261202-2a9598eba2c8</p>
+<div class="featured">
+<a href="../../../fringe-ledger--2a9598--p04/index.html"><img src="../../../fringe-ledger--2a9598--p04/evidence/desktop.png" alt=""><strong>相位折返线</strong><span>点选噪声图上的一格，比较两条重建路径。</span></a>
+<a href="../../../crossing-stakes--2a9598--p13/index.html"><img src="../../../crossing-stakes--2a9598--p13/evidence/desktop-play.png" alt=""><strong>交点押步</strong><span>挑一组骰子，为两条山路决定是否设锚。</span></a>
+</div>
+<div class="filters" aria-label="按类型筛选">{{filters}}<span id="count" role="status">{{count}} 项</span></div>
+<section id="works" aria-label="本批项目">{{entries}}</section>
+</main><script>
+const buttons=Array.from(document.querySelectorAll('[data-cat]'));
+const works=Array.from(document.querySelectorAll('article'));
+for (const button of buttons) button.addEventListener('click',()=>{
+  const chosen=button.dataset.cat;
+  for(const control of buttons) control.setAttribute('aria-pressed',String(control===button));
+  let visible=0;
+  for(const work of works){work.hidden=Boolean(chosen&&work.dataset.category!==chosen);if(!work.hidden)visible++;}
+  document.getElementById('count').textContent=visible+' 项';
+});
+</script></html>

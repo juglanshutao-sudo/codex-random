@@ -1,0 +1,25 @@
+v24.22.3
+✔ canonical half turn and converse when traversing an edge backwards (1.260008ms)
+✔ elementary charge and masked loop (1.242431ms)
+✔ strict Itoh condition on rectangular planes including negatives, high slopes and masks (98.795016ms)
+✔ disconnected anchors, 1-cell, empty mask and integer-period free offset (0.488676ms)
+✔ one-turn jump is invisible, jointly anchored/independently anchored outcomes differ (169.666333ms)
+✔ quality loses on fixed 4x4 counterexample (0.853856ms)
+✔ unwrapper sees only observations, emits congruent values; path localizes first error (22.807903ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.069894
+┌─────────┬───────────┬──────┬──────┬────────┬───────────┬───────────────┬────────┬────────────────┬───────────────┬──────────────────┐
+│ (index) │ amplitude │ wins │ ties │ losses │ rowErrors │ qualityErrors │ count  │ rowRate        │ qualityRate   │ pairedDifference │
+├─────────┼───────────┼──────┼──────┼────────┼───────────┼───────────────┼────────┼────────────────┼───────────────┼──────────────────┤
+│ 0       │ 0         │ 0    │ 32   │ 0      │ 0         │ 0             │ 102400 │ 0              │ 0             │ 0                │
+│ 1       │ 40        │ 0    │ 32   │ 0      │ 0         │ 0             │ 102400 │ 0              │ 0             │ 0                │
+│ 2       │ 80        │ 32   │ 0    │ 0      │ 19327     │ 1954          │ 102400 │ 0.188740234375 │ 0.01908203125 │ 0.169658203125   │
+│ 3       │ 120       │ 32   │ 0    │ 0      │ 30821     │ 7314          │ 102400 │ 0.300986328125 │ 0.07142578125 │ 0.229560546875   │
+└─────────┴───────────┴──────┴──────┴────────┴───────────┴───────────────┴────────┴────────────────┴───────────────┴──────────────────┘
+Both tables identical

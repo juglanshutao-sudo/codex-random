@@ -1,0 +1,24 @@
+C0003  Cue & response
+29/8s → 5s  已导出
+/tt/body[1] [par] begin=2s
+  原点 media:0 @ 0s (00:00:00.000) → 开始 2s (00:00:02.000)
+  终点 5s (00:00:05.000) ← children
+/tt/body[1]/div[1] [seq] dur=3s timeContainer=seq
+  原点 /tt/body[1]:begin @ 2s (00:00:02.000) → 开始 2s (00:00:02.000)
+  终点 5s (00:00:05.000) ← /tt/body[1]/div[1] (dur→5s (00:00:05.000))
+/tt/body[1]/div[1]/p[1] [par] begin=125ms dur=3s
+  原点 /tt/body[1]/div[1]/div[1]:end @ 7/2s (00:00:03.500) → 开始 29/8s (00:00:03.625)
+  终点 5s (00:00:05.000) ← /tt/body[1]/div[1] (dur→53/8s (00:00:06.625))
+顺序前驱 · /tt/body[1]/div[1]/div[1] [par] 无显式时间
+  原点 /tt/body[1]/div[1]:begin @ 2s (00:00:02.000) → 开始 2s (00:00:02.000)
+  终点 7/2s (00:00:03.500) ← children
+决定组终点的子项 · /tt/body[1]/div[1]/div[1]/p[2] [par] begin=50t dur=1s
+  原点 /tt/body[1]/div[1]/div[1]:begin @ 2s (00:00:02.000) → 开始 5/2s (00:00:02.500)
+  终点 7/2s (00:00:03.500) ← /tt/body[1]/div[1]/div[1]/p[2] (dur→7/2s (00:00:03.500))
+
+FFprobe
+2.250000,0.500000,
+2.500000,1.000000,
+3.625000,1.375000,
+
+错误 · /tt/body[1]/div[1]/p[1]/span[1] 纯文本导出不能保留可见性属性 tts:display='none'

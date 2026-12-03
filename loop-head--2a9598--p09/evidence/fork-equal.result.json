@@ -1,0 +1,128 @@
+{
+  "format": "loop-head/1",
+  "disconnected": false,
+  "absolute_solution": true,
+  "mass_tolerance_L_s": 1e-09,
+  "head_tolerance_m": 1e-08,
+  "components": [
+    {
+      "members": [
+        "R",
+        "A",
+        "B",
+        "T"
+      ],
+      "anchors": [
+        "R"
+      ],
+      "total_demand_L_s": 9.0,
+      "status": "solved",
+      "sweeps": 1,
+      "iteration_converged": true,
+      "reference": "R",
+      "head_basis": "absolute",
+      "nodes": [
+        {
+          "id": "R",
+          "head_m": 100.0,
+          "net_in_L_s": -9.0,
+          "demand_L_s": null,
+          "mass_error_L_s": null,
+          "reservoir_supply_L_s": 9.0,
+          "fixed_head_error_m": 0.0
+        },
+        {
+          "id": "A",
+          "head_m": 79.75,
+          "net_in_L_s": 0.0,
+          "demand_L_s": 0.0,
+          "mass_error_L_s": 0.0,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        },
+        {
+          "id": "B",
+          "head_m": 79.75,
+          "net_in_L_s": 0.0,
+          "demand_L_s": 0.0,
+          "mass_error_L_s": 0.0,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        },
+        {
+          "id": "T",
+          "head_m": 59.5,
+          "net_in_L_s": 9.0,
+          "demand_L_s": 9.0,
+          "mass_error_L_s": 0.0,
+          "reservoir_supply_L_s": null,
+          "fixed_head_error_m": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "RA",
+          "from": "R",
+          "to": "A",
+          "flow_L_s": 4.5,
+          "loss_m": 20.25,
+          "law_error_m": 0.0
+        },
+        {
+          "id": "AT",
+          "from": "A",
+          "to": "T",
+          "flow_L_s": 4.5,
+          "loss_m": 20.25,
+          "law_error_m": 0.0
+        },
+        {
+          "id": "RB",
+          "from": "R",
+          "to": "B",
+          "flow_L_s": 4.5,
+          "loss_m": 20.25,
+          "law_error_m": 0.0
+        },
+        {
+          "id": "TB",
+          "from": "T",
+          "to": "B",
+          "flow_L_s": -4.5,
+          "loss_m": -20.25,
+          "law_error_m": 0.0
+        }
+      ],
+      "loops": [
+        {
+          "steps": [
+            {
+              "edge": "TB",
+              "sign": 1,
+              "drop_m": -20.25
+            },
+            {
+              "edge": "RB",
+              "sign": -1,
+              "drop_m": -20.25
+            },
+            {
+              "edge": "RA",
+              "sign": 1,
+              "drop_m": 20.25
+            },
+            {
+              "edge": "AT",
+              "sign": 1,
+              "drop_m": 20.25
+            }
+          ],
+          "closure_m": 0.0
+        }
+      ],
+      "max_mass_error_L_s": 0,
+      "max_energy_error_m": 0.0,
+      "passed": true
+    }
+  ]
+}

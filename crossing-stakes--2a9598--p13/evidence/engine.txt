@@ -1,0 +1,8 @@
+anchor-ridge 7 camp null 1 [ 4, 1 ] [ { r: 0, from: 4, to: 4 } ]
+anchor-stream 7 camp null 1 [ 1, 1 ] [ { r: 0, from: 4, to: 1 }, { r: 1, from: 1, to: 1 } ]
+camp-early 7 camp null 1 [ 4, 1 ] []
+cascade 16 camp null 2 [ 0, 2 ] [ { r: 1, from: 5, to: 2 }, { r: 0, from: 2, to: 0 } ]
+cascade-prevented 16 camp null 2 [ 2, 3 ] [ { r: 1, from: 5, to: 3 } ]
+win 34 end win 5 [ 9, 9 ] []
+loss 13 end loss 5 [ 4, 2 ] []
+checked 6050 slide states including 2970 linked slides

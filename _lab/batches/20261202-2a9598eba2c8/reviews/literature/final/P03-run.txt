@@ -1,0 +1,46 @@
+test_cycle_does_not_mean_ps_dominates (test_draw.DrawTest.test_cycle_does_not_mean_ps_dominates) ... ok
+test_disjoint_top_pairs (test_draw.DrawTest.test_disjoint_top_pairs) ... ok
+test_full_cutoff_relations (test_draw.DrawTest.test_full_cutoff_relations) ... ok
+test_invalid_rankings_and_certificate (test_draw.DrawTest.test_invalid_rankings_and_certificate) ... ok
+test_named_example (test_draw.DrawTest.test_named_example) ... ok
+test_printed_rows_match_json_for_all_supported_sizes (test_draw.DrawTest.test_printed_rows_match_json_for_all_supported_sizes) ... ok
+test_renaming_equivariance (test_draw.DrawTest.test_renaming_equivariance) ... ok
+test_symmetry_and_simultaneous_exits (test_draw.DrawTest.test_symmetry_and_simultaneous_exits) ... ok
+test_three_agent_profiles_have_no_rsd_trade (test_draw.DrawTest.test_three_agent_profiles_have_no_rsd_trade) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.095s
+
+OK
+RSD-cycle False equal 3012
+RSD-cycle False neither 7938
+RSD-cycle True PS-dominates 486
+RSD-cycle True neither 2388
+{
+  "profiles": 13824,
+  "rsd_cycle": 2874,
+  "rsd_envy_failure": 9924,
+  "different_matrices": 10812,
+  "ps_cycle": 0,
+  "ps_envy_failure": 0
+}
+matched profiles.csv
+matched summary.json
+matched comparison.csv
+matched cross.json
+Matched 13824 profiles, including 221184 own-ranking cutoffs.
+{
+  "(0, 'equal')": 3012,
+  "(0, 'incomparable')": 7938,
+  "(1, 'incomparable')": 2388,
+  "(1, 'ps_dominates')": 486
+}
+抽签之前   /   ABCD  ABCD  BADC  BADC
+每行是一人的中签概率，每列对应一个席位。
+
+ RSD      A     B     C     D
+   1   5/12  1/12  5/12  1/12
+   2   5/12  1/12  5/12  1/12
+   3   1/12  5/12  1/12  5/12
+   4   1/12  5/12  1/12  5/12
+所有人按自己的每一个志愿阈值比较，均达到无嫉妒条件。

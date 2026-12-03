@@ -1,0 +1,583 @@
+[
+  {
+    "slot": "P01",
+    "title": "Loadmix Odds · 负载构成与故障比",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "7c5855e7efd7c23beeea259651939db0b8e933e65b87a13c244664ac13c29f49",
+        "seconds": 0.111,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 7 tests in 0.027s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "verify_precision.py"
+        ],
+        "exit": 0,
+        "log_sha256": "edf8a138ca9063121d4e7e743ab8d5452d764cff3c487749f77ac451f97cf303",
+        "seconds": 1.797,
+        "tail": [
+          "  standardized: three valid probabilities; exact sum 1",
+          "replay: n=256 bytes=55834 sha256=db20a80ad848a81efefe600b0e0be87ef6278dc32a6dbe684212202d86d42a3e",
+          "  crude: three valid probabilities; exact sum 1",
+          "  standardized: three valid probabilities; exact sum 1",
+          "over-limit input: exit=2, no stdout"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P02",
+    "title": "轴向条纹 · Axis Stripe",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "verify.py"
+        ],
+        "exit": 0,
+        "log_sha256": "9dfbbca8d0a9bf6c3e3567c6f96b7cb21cbd231c1c14fbd6c75d565ffc2dad58",
+        "seconds": 0.524,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 8 tests in 0.130s",
+          "",
+          "OK"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P03",
+    "title": "抽签之前 · Before the Draw",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "f413443431ca83004065b4c910ced6cf69f6a0228d3a49f8591f6c7ff69a7e90",
+        "seconds": 0.104,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 9 tests in 0.042s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "research/check_cross.py",
+          "evidence/census4/comparison.csv"
+        ],
+        "exit": 0,
+        "log_sha256": "ff997fb2f927decc3f7b27f82e1c7d10fde8364c7d0e1112b3b4c8726843e2d2",
+        "seconds": 1.239,
+        "tail": [
+          "  \"(0, 'equal')\": 3012,",
+          "  \"(0, 'incomparable')\": 7938,",
+          "  \"(1, 'incomparable')\": 2388,",
+          "  \"(1, 'ps_dominates')\": 486",
+          "}"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P04",
+    "title": "相位折返线 · Fringe Ledger",
+    "commands": [
+      {
+        "command": [
+          "node",
+          "test.js"
+        ],
+        "exit": 0,
+        "log_sha256": "37e727edb7c299fca1d2dce9dc59e68d5983a9be944f4e1e5ac99d0411e72941",
+        "seconds": 0.172,
+        "tail": [
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 126.243967"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P05",
+    "title": "Kin Parcel · 家谱分送本",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "7d8d18416f1e4bc1d9a99629fc9c83bfa7462ae04bed045ae522439008d42167",
+        "seconds": 1.135,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 18 tests in 1.008s",
+          "",
+          "OK"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P06",
+    "title": "Fluent Ripples · 翻译变更回声",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-IS",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "b06b5554e6ae31dac2f0f724848676679ddaf41232ce7794a0fdeba8907fa550",
+        "seconds": 0.89,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 18 tests in 0.790s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-IS",
+          "evidence/firefox_probe.py"
+        ],
+        "exit": 0,
+        "log_sha256": "e3a13a078af0de815b0cbcf4b451cc239c739191950639f01b5f35df05270349",
+        "seconds": 0.072,
+        "tail": [
+          "      #2 popup-warning-message --[value/s1[other] @ browser.ftl:8:19]--> -brand-short-name",
+          "    redirect-warning-with-popup-message @ browser.ftl:11:1 | 3 shortest site path(s) | showing 3",
+          "      #1 redirect-warning-with-popup-message --[value/s1[0] @ browser.ftl:13:15]--> -brand-short-name",
+          "      #2 redirect-warning-with-popup-message --[value/s1[1] @ browser.ftl:14:15]--> -brand-short-name",
+          "      #3 redirect-warning-with-popup-message --[value/s1[other] @ browser.ftl:15:19]--> -brand-short-name"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P07",
+    "title": "Envelope Spool · 信封卷宗",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "test_spool.py",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "e845365d76a4345046ca214811bd3b36debfc01edb7a037c4a0a53a212c7ea47",
+        "seconds": 2.794,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 19 tests in 2.715s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "examples/recovery_demo.py"
+        ],
+        "exit": 0,
+        "log_sha256": "b39d6c9aa264e379096a25faab2386a78c3a68230e79eae0179eea07c73a9d12",
+        "seconds": 0.445,
+        "tail": [
+          "--offset 1589435 -> 000192.eml | offset=1581156 | bytes=8239 | SHA-256 b00593623e11ce02e76bc59a16bbe903f88b34ecc2e3a2a501458bc299f6e9ba",
+          "--offset 1589436 -> 000193.eml | offset=1589436 | bytes=8239 | SHA-256 dc49a165393f2ee3ede7e0899a252ec46228fa2600a7751fbba4bf10efc911f4",
+          "--message 193 -> 000193.eml | offset=1589436 | bytes=8239 | SHA-256 dc49a165393f2ee3ede7e0899a252ec46228fa2600a7751fbba4bf10efc911f4",
+          "--offset 2119353 -> 000256.eml | offset=2111076 | bytes=8237 | SHA-256 a83d15d3105935ed41c459646453b14de2fd08e3c4d51c83c5fe52df864d2bca",
+          "wrong original rejected; existing output preserved; source, manifest and damaged files untouched"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P08",
+    "title": "扇品尺 · Fan Datum",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "a9188c2e1fa440c5eae4dbf5fc39ea4557f4b4d736227130e596b859bc9e94ba",
+        "seconds": 0.917,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 13 tests in 0.741s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "audit_artifacts.py",
+          "demo/six-string"
+        ],
+        "exit": 0,
+        "log_sha256": "ec29de867a2369c71917cd8c6c636867ade6cde76fc6f7aa524470a4bd938bde",
+        "seconds": 0.127,
+        "tail": [
+          "    \"S1/F24\": 158.75,",
+          "    \"S6/F12\": 336.55,",
+          "    \"S6/F24\": 168.275001",
+          "  }",
+          "}"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "audit_bench.py",
+          "demo/six-string"
+        ],
+        "exit": 0,
+        "log_sha256": "9bc443311deb0da7466dbfdf59c8c0f393fc64696ccc9ba9ac536af743f1fc76",
+        "seconds": 0.12,
+        "tail": [
+          "    \"S6-F12\": 336.549995,",
+          "    \"S6-F24\": 504.824976,",
+          "    \"S6-B\": 673.100166",
+          "  }",
+          "}"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P09",
+    "title": "Loop Head · 闭环水头",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "a04492013b9142159ca1e907daafdf4c1fbbed51b7cdabe87611abe7161a4565",
+        "seconds": 0.111,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 18 tests in 0.036s",
+          "",
+          "OK"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P10",
+    "title": "Cue Ancestry · 字幕时间谱",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "3e6f9fb95039f866b89710e3e82c8c1dfe101df3c1c59e74c8ccc3eda5a88aa2",
+        "seconds": 0.413,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 15 tests in 0.335s",
+          "",
+          "OK"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P11",
+    "title": "Divide Once · 分物之后",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "4ff54dd99ef9a1c2108cdbbd6e3ada5c59b123b8a3b7682c41a4e5f966adc105",
+        "seconds": 0.516,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 18 tests in 0.433s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "evidence/decision-demo.py"
+        ],
+        "exit": 0,
+        "log_sha256": "4617a254285ad7431207348c15ef5a7e69da9287e184cba414db537b967c650e",
+        "seconds": 0.342,
+        "tail": [
+          "  C 的份额  0 : 1",
+          "  Bob 估两方所得  517/8 : 283/8 点",
+          "  Carol 估两方所得  139/4 : 261/4 点",
+          "已从记录中的报价重新核对全部份额和价值。",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P12",
+    "title": "Induction Line · 试牌者",
+    "commands": [
+      {
+        "command": [
+          "node",
+          "tests/engine.test.js"
+        ],
+        "exit": 0,
+        "log_sha256": "7cb659ec80a3cf76533f8d8c955f56768c4ad6beacf6a4dade22ad865bf67b10",
+        "seconds": 0.16,
+        "tail": [
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 117.172737"
+        ]
+      },
+      {
+        "command": [
+          "node",
+          "tests/planner.test.js"
+        ],
+        "exit": 0,
+        "log_sha256": "7847daf221350f6abe03d1f452b8776d1d6861ebba8cf1f45a0638ffb909742e",
+        "seconds": 0.107,
+        "tail": [
+          "ℹ fail 0",
+          "ℹ cancelled 0",
+          "ℹ skipped 0",
+          "ℹ todo 0",
+          "ℹ duration_ms 52.951396"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P13",
+    "title": "Crossing Stakes · 交点押步",
+    "commands": [
+      {
+        "command": [
+          "node",
+          "verify.cjs"
+        ],
+        "exit": 0,
+        "log_sha256": "2576589914c06f612f260295fe5cbbb99d86eb999521938a0df6afff92923cfe",
+        "seconds": 0.62,
+        "tail": [
+          "cascade 16 camp null 2 [ 0, 2 ] [ { r: 1, from: 5, to: 2 }, { r: 0, from: 2, to: 0 } ]",
+          "cascade-prevented 16 camp null 2 [ 2, 3 ] [ { r: 1, from: 5, to: 3 } ]",
+          "win 34 end win 5 [ 9, 9 ] []",
+          "loss 13 end loss 5 [ 4, 2 ] []",
+          "checked 6050 slide states including 2970 linked slides"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P14",
+    "title": "Tempo Undertow · 永动的潮拍",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "588340920b5526b8e144659f95cf5b5526f7469bf1de77c2a5fc4f324ffea7c2",
+        "seconds": 2.252,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 5 tests in 0.127s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "verify.py",
+          "media"
+        ],
+        "exit": 0,
+        "log_sha256": "c5b6ece79b3640598bdf1cfdf554491d866d743caf88234e82db6138b44a63c1",
+        "seconds": 2.102,
+        "tail": [
+          "  ],",
+          "  \"loop_frames\": 576000,",
+          "  \"loop_wrap_step\": 0.000213623046875,",
+          "  \"max_circular_reconstruction_error_lsb\": 1",
+          "}"
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "title": "Fold Allowance · 书芯进退尺",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "scripts/verify.py"
+        ],
+        "exit": 0,
+        "log_sha256": "512686998e5883f8ed04d4bcadd32ed52cc1a341b6c7518fa2b4335647ab7f9d",
+        "seconds": 6.106,
+        "tail": [
+          "Nonzero user-space origin (17,-13) pt: both exported PDFs, all source x/y anchors agree.",
+          "Nonzero user-space origin (-12,8) pt: both exported PDFs, all source x/y anchors agree.",
+          "Repeated observations, single-sheet second signature and five invalid measurement profiles checked.",
+          "Single sheet: high-caliper stock gives 0 pt on both faces.",
+          "Two signatures: measured edge 0.85 mm, second cover resets; stock 0.16 -> 0.31 mm."
+        ]
+      }
+    ]
+  },
+  {
+    "slot": "P16",
+    "title": "Contraction Ledger · 张量收缩账本",
+    "commands": [
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "-m",
+          "unittest",
+          "-v"
+        ],
+        "exit": 0,
+        "log_sha256": "e5ec3e1410de634d446bc379a359091c8844516567e5bc229338f70503a013ae",
+        "seconds": 0.874,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 21 tests in 0.798s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "evidence/numpy_check.py"
+        ],
+        "exit": 0,
+        "log_sha256": "e16b1de75234ae121100966ecaeeaeed3d4e01695dfceb9e3f63a96fc03e240a",
+        "seconds": 0.12,
+        "tail": [
+          "--------------------------------------------------------------------------",
+          "scaling                  current                                remaining",
+          "--------------------------------------------------------------------------",
+          "   3                   cd,bc->db                                ab,db->ad",
+          "   3                   db,ab->ad                                   ad->ad"
+        ]
+      },
+      {
+        "command": [
+          "{python}",
+          "-B",
+          "evidence/path_oracle.py"
+        ],
+        "exit": 0,
+        "log_sha256": "98180133654fdbd2698c10295a8505e33233d45723d64e4e045ce4b6d751840c",
+        "seconds": 4.715,
+        "tail": [
+          "4×2 · 2×4 · 4×10, first pair (0,1), (0,2), (1,2): [(328, 16), (920, 320), (260, 20)]",
+          "seed 328260 / 48 expressions / 1832 complete schedules / 96 budget checks: PASS"
+        ]
+      }
+    ]
+  }
+]

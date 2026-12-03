@@ -1,0 +1,167 @@
+{
+  "schema": "contraction-ledger/2",
+  "expression": "ab,bc,cd->ad",
+  "input_sha256": "58ed8917dc3001e60dd0ac51e21674468d9590e42dfe6c6d73b50eca18c03fb7",
+  "dimensions": {
+    "a": 4,
+    "b": 2,
+    "c": 4,
+    "d": 10
+  },
+  "paths": {
+    "optimal": {
+      "steps": [
+        {
+          "inputs": [
+            {
+              "id": "A0",
+              "axes": "ab",
+              "shape": [
+                4,
+                2
+              ]
+            },
+            {
+              "id": "A1",
+              "axes": "bc",
+              "shape": [
+                2,
+                4
+              ]
+            }
+          ],
+          "keep": "ac",
+          "reduce": "b",
+          "remaining_users": {
+            "c": [
+              "A2"
+            ]
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "elements": 16,
+          "terms_per_element": 2,
+          "multiply": 32,
+          "add": 16,
+          "live_elements": 72,
+          "id": "T0"
+        },
+        {
+          "inputs": [
+            {
+              "id": "T0",
+              "axes": "ac",
+              "shape": [
+                4,
+                4
+              ]
+            },
+            {
+              "id": "A2",
+              "axes": "cd",
+              "shape": [
+                4,
+                10
+              ]
+            }
+          ],
+          "keep": "ad",
+          "reduce": "c",
+          "remaining_users": {},
+          "shape": [
+            4,
+            10
+          ],
+          "elements": 40,
+          "terms_per_element": 4,
+          "multiply": 160,
+          "add": 120,
+          "live_elements": 96,
+          "id": "T1"
+        }
+      ],
+      "totals": {
+        "multiply": 192,
+        "add": 136,
+        "peak_intermediate": 16,
+        "largest_result": 40,
+        "peak_live": 96
+      }
+    }
+  },
+  "result": {
+    "axes": "ad",
+    "shape": [
+      4,
+      10
+    ],
+    "values": [
+      -36,
+      -3,
+      9,
+      21,
+      19,
+      -11,
+      1,
+      -36,
+      -3,
+      9,
+      -6,
+      -7,
+      -1,
+      5,
+      -3,
+      3,
+      9,
+      -6,
+      -7,
+      -1,
+      24,
+      -11,
+      -11,
+      -11,
+      -25,
+      17,
+      17,
+      24,
+      -11,
+      -11,
+      -9,
+      48,
+      21,
+      -6,
+      51,
+      -39,
+      -66,
+      -9,
+      48,
+      21
+    ]
+  },
+  "oracle": {
+    "method": "global-index-sum",
+    "assignments": 320,
+    "exact_match": true
+  },
+  "optimizer": {
+    "method": "binary-subset-dp",
+    "objective": [
+      "multiply+add",
+      "peak_intermediate"
+    ],
+    "max_intermediate": 16,
+    "tree": [
+      [
+        0,
+        1
+      ],
+      2
+    ],
+    "operations": 328,
+    "peak_intermediate": 16,
+    "reachable_subsets": 5,
+    "candidate_splits": 2
+  }
+}

@@ -1,0 +1,124 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p11-external.json --out /tmp/tmpn09hbgqx/deed.json
+共同器材分配  ·  北 / 南
+初分  |  报价按 北 / 南 排列
+  电池  0 / 0 → 北 （双方零估值，固定归第一方）
+  画纸  30 / 15 → 北 （报价较高）
+  胶带  30 / 15 → 北 （报价较高）
+  灯架  40 / 70 → 南 （报价较高）
+第 0 步  各自所得 60 / 70
+候选顺序  南 → 北  |  灯架（7/4）
+第 1 步  移交 灯架 的1/11  |  各自所得 700/11 / 700/11
+
+终账  |  份额和价值各列均按 北 / 南 排列
+  电池  份额 1 : 0  |  北 看 0 : 0  |  南 看 0 : 0
+  画纸  份额 1 : 0  |  北 看 30 : 0  |  南 看 15 : 0
+  胶带  份额 1 : 0  |  北 看 30 : 0  |  南 看 15 : 0
+  灯架  份额 1/11 : 10/11  |  北 看 40/11 : 400/11  |  南 看 70/11 : 700/11
+  北 估 北 所得 700/11，估 南 所得 400/11，合计 100 点
+  南 估 北 所得 400/11，估 南 所得 700/11，合计 100 点
+合计份额 4 件 / 共 4 件；拆分项 灯架
+已导出分割契据 /tmp/tmpn09hbgqx/deed.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py replay /tmp/tmpn09hbgqx/deed.json --against /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p11-external.json --step 1
+共同器材分配  ·  北 / 南
+初分  |  报价按 北 / 南 排列
+  电池  0 / 0 → 北 （双方零估值，固定归第一方）
+  画纸  30 / 15 → 北 （报价较高）
+  胶带  30 / 15 → 北 （报价较高）
+  灯架  40 / 70 → 南 （报价较高）
+第 0 步  各自所得 60 / 70
+候选顺序  南 → 北  |  灯架（7/4）
+第 1 步  移交 灯架 的1/11  |  各自所得 700/11 / 700/11
+
+终账  |  份额和价值各列均按 北 / 南 排列
+  电池  份额 1 : 0  |  北 看 0 : 0  |  南 看 0 : 0
+  画纸  份额 1 : 0  |  北 看 30 : 0  |  南 看 15 : 0
+  胶带  份额 1 : 0  |  北 看 30 : 0  |  南 看 15 : 0
+  灯架  份额 1/11 : 10/11  |  北 看 40/11 : 400/11  |  南 看 70/11 : 700/11
+  北 估 北 所得 700/11，估 南 所得 400/11，合计 100 点
+  南 估 北 所得 400/11，估 南 所得 700/11，合计 100 点
+合计份额 4 件 / 共 4 件；拆分项 灯架
+已通过整份契据重算及原始报价对照。
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py replay /tmp/tmpn09hbgqx/wrong.json --against /workspace/lab-dec02/_lab/batches/20261202-2a9598eba2c8/reviews/product15/p11-external.json
+无法完成操作。重算不符，检查契据字段 final
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py sample /tmp/tmpn09hbgqx/nyu.json
+已保存可编辑报价 /tmp/tmpn09hbgqx/nyu.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py shift /tmp/tmpn09hbgqx/nyu.json Bob B A 5 --out /tmp/tmpn09hbgqx/edited.json
+已保存报价 /tmp/tmpn09hbgqx/edited.json，Bob 从 B 移 5 点至 A
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /tmp/tmpn09hbgqx/edited.json --out /tmp/tmpn09hbgqx/edited-deed.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  11 / 5 → Bob （报价较高）
+  B  62 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  B（31/17） → A（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 1 : 0  |  Bob 看 11 : 0  |  Carol 看 5 : 0
+  B  份额 7/8 : 1/8  |  Bob 看 217/4 : 31/4  |  Carol 看 119/4 : 17/4
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 261/4，估 Carol 所得 139/4，合计 100 点
+  Carol 估 Bob 所得 139/4，估 Carol 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已导出分割契据 /tmp/tmpn09hbgqx/edited-deed.json
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py replay /tmp/tmpn09hbgqx/edited-deed.json --against /tmp/tmpn09hbgqx/nyu.json
+无法完成操作。契据中的报价与所给原始报价不同
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py replay /tmp/tmpn09hbgqx/edited-deed.json --against /tmp/tmpn09hbgqx/edited.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  11 / 5 → Bob （报价较高）
+  B  62 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  B（31/17） → A（11/5）
+第 1 步  移交 B 的1/8  |  各自所得 261/4 / 261/4
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 1 : 0  |  Bob 看 11 : 0  |  Carol 看 5 : 0
+  B  份额 7/8 : 1/8  |  Bob 看 217/4 : 31/4  |  Carol 看 119/4 : 17/4
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 261/4，估 Carol 所得 139/4，合计 100 点
+  Carol 估 Bob 所得 139/4，估 Carol 所得 261/4，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+已通过整份契据重算及原始报价对照。
+Edited allocation: Bob reported value = 261/4, same allocation scored using original bids = 517/8
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /tmp/product15-v1/divide-once--2a9598--p11/examples/nyu.json
+NYU 三件物品  ·  Bob / Carol
+初分  |  报价按 Bob / Carol 排列
+  A  6 / 5 → Bob （报价较高）
+  B  67 / 34 → Bob （报价较高）
+  C  27 / 61 → Carol （报价较高）
+第 0 步  各自所得 73 / 61
+候选顺序  Bob → Carol  |  A（6/5） → B（67/34）
+第 1 步  移交 A 的整件  |  各自所得 67 / 66
+第 2 步  移交 B 的1/101  |  各自所得 6700/101 / 6700/101
+
+终账  |  份额和价值各列均按 Bob / Carol 排列
+  A  份额 0 : 1  |  Bob 看 0 : 6  |  Carol 看 0 : 5
+  B  份额 100/101 : 1/101  |  Bob 看 6700/101 : 67/101  |  Carol 看 3400/101 : 34/101
+  C  份额 0 : 1  |  Bob 看 0 : 27  |  Carol 看 0 : 61
+  Bob 估 Bob 所得 6700/101，估 Carol 所得 3400/101，合计 100 点
+  Carol 估 Bob 所得 3400/101，估 Carol 所得 6700/101，合计 100 点
+合计份额 3 件 / 共 3 件；拆分项 B
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -B divide.py solve /tmp/product15-v1/divide-once--2a9598--p11/examples/retirement.json
+NYU 五项资产  ·  Carol / Bob
+初分  |  报价按 Carol / Bob 排列
+  退休账户  50 / 40 → Carol （报价较高）
+  主要住所  20 / 30 → Bob （报价较高）
+  度假屋  15 / 10 → Carol （报价较高）
+  投资账户  10 / 10 → Bob （同价，初分时优先给当前分低方；再平给第一方）
+  其他资产  5 / 10 → Bob （报价较高）
+第 0 步  各自所得 65 / 50
+候选顺序  Carol → Bob  |  退休账户（5/4） → 度假屋（3/2）
+第 1 步  移交 退休账户 的1/6  |  各自所得 170/3 / 170/3
+
+终账  |  份额和价值各列均按 Carol / Bob 排列
+  退休账户  份额 5/6 : 1/6  |  Carol 看 125/3 : 25/3  |  Bob 看 100/3 : 20/3
+  主要住所  份额 0 : 1  |  Carol 看 0 : 20  |  Bob 看 0 : 30
+  度假屋  份额 1 : 0  |  Carol 看 15 : 0  |  Bob 看 10 : 0
+  投资账户  份额 0 : 1  |  Carol 看 0 : 10  |  Bob 看 0 : 10
+  其他资产  份额 0 : 1  |  Carol 看 0 : 5  |  Bob 看 0 : 10
+  Carol 估 Carol 所得 170/3，估 Bob 所得 130/3，合计 100 点
+  Bob 估 Carol 所得 130/3，估 Bob 所得 170/3，合计 100 点
+合计份额 5 件 / 共 5 件；拆分项 退休账户
