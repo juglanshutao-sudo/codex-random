@@ -1,0 +1,29 @@
+{
+  "project_id": "20261202-386df166-P10",
+  "batch_id": "20261202-386df166",
+  "slot": "P10",
+  "title": "Paper Recourse · 撤回的证词",
+  "category": "B",
+  "owner": "/root/p10",
+  "purpose": "短篇交互小说读者",
+  "main_user_action": "保留一个先前段落为书签，回到书签时永久携走已学证词",
+  "core_mechanism": "同一场景因可转移的记忆与不可恢复的撤回次数而改变选择与结局",
+  "inputs_outputs": "读者选择及书签→重述、证词链和原创结局",
+  "project_path": "projects/paper-recourse--386df166--p10",
+  "distinct_from_related_projects": [
+    "常规分支对话和历史撤销不同于以跨回退信息作为推进资源"
+  ],
+  "status": "研发与独立复验通过",
+  "version": "830eec7c",
+  "run": "打开 index.html",
+  "demo": "index.html",
+  "review": "reviews/README.md",
+  "reviewers": [
+    "/root/p09"
+  ],
+  "research": false,
+  "demand_evidence": null,
+  "references": "docs/design.md",
+  "verified_scope": "中文互动小说五种结局、撤回证词、关页重开、双标签陈旧写入与小屏均经实玩。",
+  "source_baseline": "830eec7c"
+}
