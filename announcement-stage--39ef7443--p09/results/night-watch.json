@@ -1,0 +1,314 @@
+{
+  "title": "第三更的灯",
+  "actual": "111",
+  "initial": {
+    "worlds": [
+      "000",
+      "001",
+      "010",
+      "011",
+      "100",
+      "101",
+      "110",
+      "111"
+    ],
+    "cards": {
+      "青": {
+        "observation": "·11",
+        "possible": [
+          "011",
+          "111"
+        ]
+      },
+      "白": {
+        "observation": "1·1",
+        "possible": [
+          "101",
+          "111"
+        ]
+      },
+      "赤": {
+        "observation": "11·",
+        "possible": [
+          "110",
+          "111"
+        ]
+      }
+    },
+    "goal": {
+      "at": "111",
+      "formula": [
+        "K",
+        "赤",
+        "赤灯亮"
+      ],
+      "value": false,
+      "observation": "11·",
+      "accessible": [
+        "110",
+        "111"
+      ],
+      "witness": {
+        "at": "110",
+        "formula": "赤灯亮",
+        "value": false
+      }
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "name": "领班查灯",
+      "lines": [
+        {
+          "id": "bell",
+          "text": "领班说：至少一盏灯亮着。",
+          "honest": true,
+          "permits": [
+            "001",
+            "010",
+            "011",
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "removed": [
+        "000"
+      ],
+      "after": {
+        "worlds": [
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "cards": {
+          "青": {
+            "observation": "·11",
+            "possible": [
+              "011",
+              "111"
+            ]
+          },
+          "白": {
+            "observation": "1·1",
+            "possible": [
+              "101",
+              "111"
+            ]
+          },
+          "赤": {
+            "observation": "11·",
+            "possible": [
+              "110",
+              "111"
+            ]
+          }
+        },
+        "goal": {
+          "at": "111",
+          "formula": [
+            "K",
+            "赤",
+            "赤灯亮"
+          ],
+          "value": false,
+          "observation": "11·",
+          "accessible": [
+            "110",
+            "111"
+          ],
+          "witness": {
+            "at": "110",
+            "formula": "赤灯亮",
+            "value": false
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "name": "第一更，同声回答",
+      "lines": [
+        {
+          "id": "s1-1",
+          "text": "青说：我还不能确定自己的灯是否亮着。",
+          "honest": true,
+          "permits": [
+            "001",
+            "010",
+            "011",
+            "101",
+            "110",
+            "111"
+          ]
+        },
+        {
+          "id": "s1-2",
+          "text": "白说：我还不能确定自己的灯是否亮着。",
+          "honest": true,
+          "permits": [
+            "001",
+            "011",
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        },
+        {
+          "id": "s1-3",
+          "text": "赤说：我还不能确定自己的灯是否亮着。",
+          "honest": true,
+          "permits": [
+            "010",
+            "011",
+            "100",
+            "101",
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "removed": [
+        "001",
+        "010",
+        "100"
+      ],
+      "after": {
+        "worlds": [
+          "011",
+          "101",
+          "110",
+          "111"
+        ],
+        "cards": {
+          "青": {
+            "observation": "·11",
+            "possible": [
+              "011",
+              "111"
+            ]
+          },
+          "白": {
+            "observation": "1·1",
+            "possible": [
+              "101",
+              "111"
+            ]
+          },
+          "赤": {
+            "observation": "11·",
+            "possible": [
+              "110",
+              "111"
+            ]
+          }
+        },
+        "goal": {
+          "at": "111",
+          "formula": [
+            "K",
+            "赤",
+            "赤灯亮"
+          ],
+          "value": false,
+          "observation": "11·",
+          "accessible": [
+            "110",
+            "111"
+          ],
+          "witness": {
+            "at": "110",
+            "formula": "赤灯亮",
+            "value": false
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "name": "第二更，同声回答",
+      "lines": [
+        {
+          "id": "s2-1",
+          "text": "青说：我还不能确定自己的灯是否亮着。",
+          "honest": true,
+          "permits": [
+            "011",
+            "111"
+          ]
+        },
+        {
+          "id": "s2-2",
+          "text": "白说：我还不能确定自己的灯是否亮着。",
+          "honest": true,
+          "permits": [
+            "101",
+            "111"
+          ]
+        },
+        {
+          "id": "s2-3",
+          "text": "赤说：我还不能确定自己的灯是否亮着。",
+          "honest": true,
+          "permits": [
+            "110",
+            "111"
+          ]
+        }
+      ],
+      "removed": [
+        "011",
+        "101",
+        "110"
+      ],
+      "after": {
+        "worlds": [
+          "111"
+        ],
+        "cards": {
+          "青": {
+            "observation": "·11",
+            "possible": [
+              "111"
+            ]
+          },
+          "白": {
+            "observation": "1·1",
+            "possible": [
+              "111"
+            ]
+          },
+          "赤": {
+            "observation": "11·",
+            "possible": [
+              "111"
+            ]
+          }
+        },
+        "goal": {
+          "at": "111",
+          "formula": [
+            "K",
+            "赤",
+            "赤灯亮"
+          ],
+          "value": true,
+          "observation": "11·",
+          "accessible": [
+            "111"
+          ]
+        }
+      }
+    }
+  ],
+  "status": "complete",
+  "first_reveal": 3
+}

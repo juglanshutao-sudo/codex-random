@@ -1,0 +1,501 @@
+{
+  "python": "3.12.14",
+  "cases": [
+    {
+      "case": "night-watch",
+      "brute_force_subsequences": 128,
+      "oracle_minimum": [
+        "bell",
+        "s1-1",
+        "s2-2"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "bell",
+          "s1-1",
+          "s2-2"
+        ],
+        "worlds": [
+          "001",
+          "011",
+          "101",
+          "111"
+        ],
+        "explored": 18,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 0,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 1,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 2,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 3,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 3
+      }
+    },
+    {
+      "case": 4,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-1"
+        ],
+        "worlds": [
+          "0",
+          "2",
+          "3"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 5,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 6,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 10
+      }
+    },
+    {
+      "case": 7,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "2-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "2-1"
+        ],
+        "worlds": [
+          "0",
+          "3"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 8,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 12
+      }
+    },
+    {
+      "case": 9,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-0"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-0"
+        ],
+        "worlds": [
+          "0"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 10,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 11,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 11
+      }
+    },
+    {
+      "case": 12,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 13,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 14,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 5
+      }
+    },
+    {
+      "case": 15,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 4
+      }
+    },
+    {
+      "case": 16,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 17,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-0"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-0"
+        ],
+        "worlds": [
+          "0",
+          "3"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 18,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 6
+      }
+    },
+    {
+      "case": 19,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 20,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 10
+      }
+    },
+    {
+      "case": 21,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 22,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 23,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 24,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 7
+      }
+    },
+    {
+      "case": 25,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 8
+      }
+    },
+    {
+      "case": 26,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 27,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "0-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "0-1"
+        ],
+        "worlds": [
+          "0",
+          "2"
+        ],
+        "explored": 2,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 28,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 3
+      }
+    },
+    {
+      "case": 29,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": null,
+      "solver": {
+        "status": "impossible",
+        "budget": 10000,
+        "explored": 3
+      }
+    },
+    {
+      "case": 30,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [],
+      "solver": {
+        "status": "shortest",
+        "lines": [],
+        "worlds": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "explored": 1,
+        "budget": 10000
+      }
+    },
+    {
+      "case": 31,
+      "brute_force_subsequences": 256,
+      "oracle_minimum": [
+        "3-1"
+      ],
+      "solver": {
+        "status": "shortest",
+        "lines": [
+          "3-1"
+        ],
+        "worlds": [
+          "0"
+        ],
+        "explored": 6,
+        "budget": 10000
+      }
+    }
+  ]
+}
