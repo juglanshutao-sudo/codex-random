@@ -1,0 +1,22 @@
+Independent verifier accepted the other exposed cycle, a different stable pairing and a different free sender order.
+Rejected: 第 6 步：删边与旧表截点不符，缺少 [('A', 'D')]，多出 []
+Rejected: 第 6 步：删边与旧表截点不符，缺少 []，多出 [('A', 'B')]
+Rejected: 第 6 步：同一步有重复删边
+Rejected: 第 6 步：B 的表头或次选不符合旧表
+Rejected: 第 6 步：A 的次选 D 的表尾应为 C
+Rejected: 第 6 步：尾段或环中出现重复提议人
+Rejected: 第 1 步：被替代者与暂留记录不同
+Rejected: 第 2 步：第一阶段尚未完成或已结束
+Rejected: 轨迹在配对确定前终止
+Rejected: 最终配对与单元素表不符
+Rejected: 外部原表与轨迹内嵌偏好不同
+Rejected: 结论中的空表、阶段与实际终态不符
+Rejected: 第 9 步：空表出现后仍有动作
+All six participants' candidate histories partition their original rows; ranks verified.
+All 1296 four-person profiles verified against enumeration, 48 impossible.
+n=12 stable, rotations=3, deleted=60
+n=64 stable, rotations=5, deleted=1984
+n=128 impossible, rotations=12, deleted=8063
+n=256 stable, rotations=24, deleted=32512
+n=512 impossible, rotations=41, deleted=130577
+Actual CLI accepted an alternate proof and rejected a certificate for a different input.

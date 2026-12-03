@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P06",
+  "slot": "P06",
+  "title": "书价属地审计",
+  "category": "C",
+  "core_mechanism": "沿ONIX市场/供应商/价格解析时间和属地，输出证据、潜在冲突与未知",
+  "user_action": "发行员核对特定日期地区的图书供应报价",
+  "inputs_outputs": "ONIX XML+ 查询 → 逐条报价决策",
+  "directory": "onix-offer-audit--7f16ad890e--p06",
+  "owner": "/root/p06",
+  "keywords": [
+    "ONIX",
+    "出版",
+    "价格"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "14d5dca6e602234dc8b6dd326043e36bde652d31",
+  "run": "python onix_audit.py examples/winter-offers.xml --country US --date 2016-01-02",
+  "demo": "evidence/winter.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P06-final.md"
+}

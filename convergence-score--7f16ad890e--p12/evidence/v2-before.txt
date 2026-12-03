@@ -1,0 +1,8 @@
+Glass 0 1 0 8
+Glass 1000 1000 7680 8832
+Glass 1000 1000 9600 11136
+Traceback (most recent call last):
+  File "/workspace/lab-dec02/convergence-score--7f16ad890e--p12/evidence/v2_precision.py", line 29, in <module>
+    assert float(row["beat"]) == note["beat"], row
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'voice': 'Glass', 'beat': '1000', 'release_beat': '1000', 'note': 'F5', 'midi_pitch': '77', 'velocity': '90', 'quarter_bpm': '0.060', 'target_on_s': '4.0000000', 'midi_on_s': '4.0000000', 'midi_off_s': '4.6000000', 'on_tick': '7680', 'off_tick': '8832', 'marker': 'Late meeting'}

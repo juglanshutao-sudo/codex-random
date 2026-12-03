@@ -1,0 +1,34 @@
+$ python3 onix_audit.py examples/partner-audit.xml --country US --date 2016-01-02 --supplier A-16 --format json
+source sha256 8427e1bc15628f689ac9c433c4877d57f90b546b7e897f7301c94ba817fc9f98
+9.99 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]
+13.50 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]
+7.95 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[2]
+  quantity minimum 50, queried None /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[2]/MinimumOrderQuantity[1] []
+6.50 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]
+  unsupported term PriceCondition /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]/PriceCondition[1] [{'source': '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]/PriceCondition[1]/PriceConditionType[1]', 'value': '01', 'attributes': {}}]
+12.00 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]
+  price status provisional or unknown status 01 /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]/PriceStatus[1] [{'source': '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]/PriceStatus[1]', 'value': '01', 'attributes': {}}]
+overlap ['9.99', '13.50'] ['/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]', '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]']
+notice {'record': 'withdrawn-demo', 'product_path': '/ONIXMessage/Product[2]', 'source': '/ONIXMessage/Product[2]/NotificationType[1]', 'notification': '05', 'ignored_prices': 0, 'detail': 'record deleted; residual prices disregarded'}
+$ python3 onix_audit.py examples/partner-audit.xml --country US --date 2016-01-02 --supplier A-16 --format json --quantity 49
+source sha256 8427e1bc15628f689ac9c433c4877d57f90b546b7e897f7301c94ba817fc9f98
+9.99 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]
+13.50 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]
+7.95 excluded /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[2]
+6.50 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]
+  unsupported term PriceCondition /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]/PriceCondition[1] [{'source': '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]/PriceCondition[1]/PriceConditionType[1]', 'value': '01', 'attributes': {}}]
+12.00 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]
+  price status provisional or unknown status 01 /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]/PriceStatus[1] [{'source': '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]/PriceStatus[1]', 'value': '01', 'attributes': {}}]
+overlap ['9.99', '13.50'] ['/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]', '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]']
+notice {'record': 'withdrawn-demo', 'product_path': '/ONIXMessage/Product[2]', 'source': '/ONIXMessage/Product[2]/NotificationType[1]', 'notification': '05', 'ignored_prices': 0, 'detail': 'record deleted; residual prices disregarded'}
+$ python3 onix_audit.py examples/partner-audit.xml --country US --date 2016-01-02 --supplier A-16 --format json --quantity 50
+source sha256 8427e1bc15628f689ac9c433c4877d57f90b546b7e897f7301c94ba817fc9f98
+9.99 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]
+13.50 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]
+7.95 included /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[2]
+6.50 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]
+  unsupported term PriceCondition /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]/PriceCondition[1] [{'source': '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[3]/PriceCondition[1]/PriceConditionType[1]', 'value': '01', 'attributes': {}}]
+12.00 review /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]
+  price status provisional or unknown status 01 /ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]/PriceStatus[1] [{'source': '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[4]/PriceStatus[1]', 'value': '01', 'attributes': {}}]
+overlap ['9.99', '13.50'] ['/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[1]/Price[1]', '/ONIXMessage/Product[1]/ProductSupply[1]/SupplyDetail[2]/Price[1]']
+notice {'record': 'withdrawn-demo', 'product_path': '/ONIXMessage/Product[2]', 'source': '/ONIXMessage/Product[2]/NotificationType[1]', 'notification': '05', 'ignored_prices': 0, 'detail': 'record deleted; residual prices disregarded'}

@@ -1,0 +1,13 @@
+legacy NFD fragment read: spine: line 1: word boundary, anchor or source order mismatch
+legacy NFD fragment verify: spine: line 1: word boundary, anchor or source order mismatch
+NFC 'caf\xe9' / F: no solution
+NFC 'na\xefve' / V: no solution
+NFC 'caf\xe9-au' / U: no solution
+NFC 'l\u2019\xe9t\xe9' / L: no solution
+NFC valid compounds at source offsets [18, 24]; checksum + CRLF line/column pass
+NFD 'cafe\u0301' / F: no solution
+NFD 'nai\u0308ve' / V: no solution
+NFD 'cafe\u0301-au' / U: no solution
+NFD 'l\u2019e\u0301te\u0301' / L: no solution
+NFD valid compounds at source offsets [20, 26]; checksum + CRLF line/column pass
+PASS: whole-word boundaries in both normalization forms; original bytes and code-point offsets preserved.

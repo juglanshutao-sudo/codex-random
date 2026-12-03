@@ -235,6 +235,26 @@
     "path": "anchor-retime--fd6--p07"
   },
   {
+    "title": "余温窑室",
+    "summary": "相邻工位热传递、有限隔板、分阶段冷却与每块玻璃的应力阈值构成回合玩法",
+    "category": "B",
+    "status": "已通过独立复验",
+    "source": "annealing-room--7f16ad890e--p09/project.json",
+    "source_sha256": "c348f5152ad4b0c79898a7f445fda4851c43e0c41d30e21813ceecebfdb3f581",
+    "project_id": "20261202-7f16ad890e-P09",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P09-final.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3709 --bind 127.0.0.1",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "解谜",
+      "热传递",
+      "回放"
+    ],
+    "path": "annealing-room--7f16ad890e--p09"
+  },
+  {
     "title": "Aperture Card",
     "summary": "对FITS图像进行亚像元面积加权孔径积分、圆环稳健背景估计，单列截边和缺测面积并输出每源测量账单",
     "category": "C",
@@ -2137,6 +2157,26 @@
     "path": "carbon-rubbing--f33702--p13"
   },
   {
+    "title": "连字光标尺",
+    "summary": "读真实OpenType GDEF LigCaretList和GSUB连字来源；定位缺失/歧义并给出字形级证据",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "caret-folio--7f16ad890e--p08/project.json",
+    "source_sha256": "ee8e31020b84dac51868c29538b28d3f7e4846b9cf5f7fb20683c5db58842920",
+    "project_id": "20261202-7f16ad890e-P08",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P08-final.md",
+    "demo": "evidence/axis-650.json",
+    "run": "python caret_folio.py samples/AxisProof.ttf --glyph fi --harfbuzz ltr --axis wght=650",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "OpenType",
+      "连字",
+      "光标"
+    ],
+    "path": "caret-folio--7f16ad890e--p08"
+  },
+  {
     "title": "滑架信号",
     "summary": "周期错位、有限动作和可证最短解的货物交接",
     "category": "B",
@@ -2439,6 +2479,26 @@
       "lens"
     ],
     "path": "cf-lens--a93e6c--p08"
+  },
+  {
+    "title": "站序往返",
+    "summary": "CF contiguous/indexed ragged转换，保留逆置换与布局元数据，校验后恢复",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "cf-ragged-repack--7f16ad890e--p05/project.json",
+    "source_sha256": "6d5ae501903e75dd8cb82374df78e2e22f63cebf40ac6debdd8cab20c2799cae",
+    "project_id": "20261202-7f16ad890e-P05",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P05-final.md",
+    "demo": "evidence/v3-ncas-gzip.jsonl",
+    "run": "python examples/demo.py --output demo-results",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "NetCDF",
+      "时序归档",
+      "站点"
+    ],
+    "path": "cf-ragged-repack--7f16ad890e--p05"
   },
   {
     "title": "时间拼缝",
@@ -3005,6 +3065,26 @@
     "path": "common-testimony--891262b57f--p10"
   },
   {
+    "title": "可交换词堆",
+    "summary": "以字母的对称独立关系建依赖堆并计算Cartier–Foata分层正规形，等价时构造相邻合法交换见证，不等价时返回冲突投影",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "commutation-heap--7f16ad890e--p11/project.json",
+    "source_sha256": "9a3045c54da3a63b70fb2c812e934fea293d8f8e6ffc7557253aa22a6426ac0c",
+    "project_id": "20261202-7f16ad890e-P11",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P11-final.md",
+    "demo": "evidence/v3-user-steps.txt",
+    "run": "python trace.py replay examples/equivalent.json examples/detour.steps.json",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "并发语义",
+      "正规形",
+      "交换"
+    ],
+    "path": "commutation-heap--7f16ad890e--p11"
+  },
+  {
     "title": "比较器修理间",
     "summary": "位并行零一穷举产生反例，按层约束搜索修补并将证据重放到任意数值输入",
     "category": "G",
@@ -3241,6 +3321,26 @@
     "run": "python3 splits.py examples/pine-hollow.xml --duel C1/P3/R1 C1/P1/R1",
     "batch_id": "20261201-c79237b0b4",
     "path": "control-splits--c792--p07"
+  },
+  {
+    "title": "汇合点卡农",
+    "summary": "按各声部速度曲线对乐拍积分、反演时间，在指定乐句锚点对齐，输出带证据的事件表和真实演奏文件",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "convergence-score--7f16ad890e--p12/project.json",
+    "source_sha256": "66f32131d71c38483101c64871f9abe0afe13c80bbef63e08517ac012b95bff1",
+    "project_id": "20261202-7f16ad890e-P12",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P12-final.md",
+    "demo": "rehearsal-A/ensemble.wav",
+    "run": "python canon.py verify demo",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "作曲",
+      "卡农",
+      "MIDI"
+    ],
+    "path": "convergence-score--7f16ad890e--p12"
   },
   {
     "title": "Cord Exchange",
@@ -4306,6 +4406,26 @@
     "demo": "demo/update.vlm",
     "batch_id": "20261201-c7149f02",
     "path": "delta-vellum--c714--p16"
+  },
+  {
+    "title": "版权段落地图",
+    "summary": "解释DEP5 Files模式的顺序覆盖、遗漏和遮蔽，模拟修改的版权归属差异",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "dep5-atlas--7f16ad890e--p07/project.json",
+    "source_sha256": "6aa5ef63dc3f576b6d8a9cd6baa2fa80b417bdcb4b4bfd342e64316d33da9cfd",
+    "project_id": "20261202-7f16ad890e-P07",
+    "version": "V4",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P07-final.md",
+    "demo": "demo/reroll.txt",
+    "run": "python dep5atlas.py diff demo/source demo/before.dep5 demo/after.dep5",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "Debian",
+      "版权",
+      "覆盖"
+    ],
+    "path": "dep5-atlas--7f16ad890e--p07"
   },
   {
     "title": "关系分解台",
@@ -7191,6 +7311,26 @@
     "path": "ink-archipelago--d87c50--p10"
   },
   {
+    "title": "浮墨水盘",
+    "summary": "用逆映射回溯墨滴与梳齿变形，保存可编辑操作和可复现图像",
+    "category": "A",
+    "status": "已通过独立复验",
+    "source": "ink-basin--7f16ad890e--p10/project.json",
+    "source_sha256": "decea9d50c6650ce2284db931849cda0ae12d8cbe8ed6de60fdaf7a53e6de611",
+    "project_id": "20261202-7f16ad890e-P10",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P10-final.md",
+    "demo": "index.html",
+    "run": "python -m http.server 3710 --bind 127.0.0.1",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "数字版画",
+      "墨滴",
+      "编辑"
+    ],
+    "path": "ink-basin--7f16ad890e--p10"
+  },
+  {
     "title": "墨点预算 · Ink Budget",
     "summary": "Bayer 与误差扩散策略的密度、边缘与方向指标",
     "category": "F",
@@ -10027,6 +10167,26 @@
     "path": "night-switchyard"
   },
   {
+    "title": "夜窗寻周期",
+    "summary": "限制逐频搜索预算，比较浮动均值与插值周期图的真频回收和日混叠",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "night-window--7f16ad890e--p04/project.json",
+    "source_sha256": "b60802744facd061bdb6dc2150b95a094f469c5fc0dd6ec0284bd7b2e76367d2",
+    "project_id": "20261202-7f16ad890e-P04",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P04-final.md",
+    "demo": "results/recovery.png",
+    "run": "python experiment.py --out reproduced",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "天文",
+      "周期图",
+      "采样窗"
+    ],
+    "path": "night-window--7f16ad890e--p04"
+  },
+  {
     "title": "编组夜班 · Night Yard",
     "summary": "一款可以离线玩的铁路调车谜题。你值守一座只有三条股道的小站。今晚松灯站的运单要求把 **05、01、02** 排到发车线左端。第一班最快两步就能发车。",
     "category": "历史",
@@ -10268,6 +10428,26 @@
     "run": "python3 ogg_stitch.py inspect examples/interleaved.ogg",
     "batch_id": "20261201-6e0609a3",
     "path": "ogg-stitch--6e0609a3--p07"
+  },
+  {
+    "title": "书价属地审计",
+    "summary": "沿ONIX市场/供应商/价格解析时间和属地，输出证据、潜在冲突与未知",
+    "category": "C",
+    "status": "已通过独立复验",
+    "source": "onix-offer-audit--7f16ad890e--p06/project.json",
+    "source_sha256": "19cbac2ac5e980b3cce83675068cd5ec739234c9c3d9eb332254f9cd90ab1e3b",
+    "project_id": "20261202-7f16ad890e-P06",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P06-final.md",
+    "demo": "evidence/winter.txt",
+    "run": "python onix_audit.py examples/winter-offers.xml --country US --date 2016-01-02",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "ONIX",
+      "出版",
+      "价格"
+    ],
+    "path": "onix-offer-audit--7f16ad890e--p06"
   },
   {
     "title": "音频里程表 · opus-milepost",
@@ -14572,6 +14752,26 @@
     "path": "quiet-stripes--deda--p05"
   },
   {
+    "title": "静音刻线 QuietRail",
+    "summary": "对同一安静波形开关TPDF、误差反馈；分频带、闲置线与削顶配对对照",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "quietrail--7f16ad890e--p01/project.json",
+    "source_sha256": "a8e5e399be2ab07cdfb276593e3676ce70db86598b45e67fdfa31a1947c36ed4",
+    "project_id": "20261202-7f16ad890e-P01",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P01-final.md",
+    "demo": "results/spectra.png",
+    "run": "python quietrail.py run --out reproduced",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "音频量化",
+      "频谱",
+      "误差反馈"
+    ],
+    "path": "quietrail--7f16ad890e--p01"
+  },
+  {
     "title": "Quill Sort",
     "summary": "限内存生成游程并按多路归并计量 I/O",
     "category": "G",
@@ -15347,6 +15547,26 @@
     "path": "rental-horizon--423832--p03"
   },
   {
+    "title": "Repeatability Ledger · 重复测量的一致性界限",
+    "summary": "模拟双仪表差值，对照行与簇抽样，区分信息性重复和等权目标",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "repeatability-ledger--7f16ad890e--p03/project.json",
+    "source_sha256": "cfc1510bdd08564249fd6d6a7fbe4f2ad357fd98e04a6b034afdf25d5e93f396",
+    "project_id": "20261202-7f16ad890e-P03",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P03-final.md",
+    "demo": "evidence/revised/coverage.png",
+    "run": "python study.py analyze evidence/revised/sample.csv --seed 2026 --draws 999",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "计量",
+      "工件重测",
+      "覆盖率"
+    ],
+    "path": "repeatability-ledger--7f16ad890e--p03"
+  },
+  {
     "title": "回算预算 · Replay Budget",
     "summary": "按已知微步成本分段并嵌套重放，与固定间隔及小规模最短路径比较",
     "category": "F",
@@ -15384,6 +15604,26 @@
     "path": "replica-folio--f032a235--p16"
   },
   {
+    "title": "双发队列",
+    "summary": "两台FCFS并行取先完成即取消，共享潜在服务样本和到达，扫描相关性",
+    "category": "F",
+    "status": "已通过独立复验",
+    "source": "replica-queue-lab--7f16ad890e--p02/project.json",
+    "source_sha256": "0f487a07c548ba59c9c8cdab60856e40b3fcb2ce5da01229afa33034dd9efeb9",
+    "project_id": "20261202-7f16ad890e-P02",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P02-final.md",
+    "demo": "evidence/latency-grid.svg",
+    "run": "python demo.py",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "服务台",
+      "复制",
+      "排队"
+    ],
+    "path": "replica-queue-lab--7f16ad890e--p02"
+  },
+  {
     "title": "Replygrove",
     "summary": "用 Message-ID、References 和 In-Reply-To 构造显式缺失节点的会话森林并处理环和重复",
     "category": "C",
@@ -15418,6 +15658,26 @@
     "run": "OPENBLAS_NUM_THREADS=1 python -B experiment.py --out results",
     "batch_id": "20261201-891262b57f",
     "path": "residual-ledger--891262b57f--p04"
+  },
+  {
+    "title": "余数还原簿",
+    "summary": "CRT逐步累积残数与模积，以有界扩展欧几里得恢复有理数，独立互素/一致性/唯一性证书与保留模数检验",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "residue-fraction--7f16ad890e--p14/project.json",
+    "source_sha256": "9e9cd7a59f363e45b8c65c17e98d8b768f0b2eb31ea0c3c78b8c385de52b6ade",
+    "project_id": "20261202-7f16ad890e-P14",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P14-final.md",
+    "demo": "evidence/overlap-growth.txt",
+    "run": "python residue.py omit-one examples/suspect-row.json",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "数论",
+      "模像",
+      "有理重构"
+    ],
+    "path": "residue-fraction--7f16ad890e--p14"
   },
   {
     "title": "余数铸局",
@@ -15782,6 +16042,26 @@
     "path": "room-inventory--6e2fc8--p12"
   },
   {
+    "title": "同伴轮换证明簿",
+    "summary": "Irving两阶段删表与显式轮换跟踪，独立穷举/阻塞对检验",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "roommate-rotations--7f16ad890e--p13/project.json",
+    "source_sha256": "35fb15262af74090008c7f761c0769987d487719d183061a39c0e80dd46fe1f9",
+    "project_id": "20261202-7f16ad890e-P13",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P13-final.md",
+    "demo": "evidence/demo.txt",
+    "run": "python demo.py",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "稳定室友",
+      "配对",
+      "轮换"
+    ],
+    "path": "roommate-rotations--7f16ad890e--p13"
+  },
+  {
     "title": "RoomRotor 稳定搭档配对与反证",
     "summary": "实现 Irving 两阶段算法，双向删边并消除暴露的 rotation，独立验证最终匹配或逐步核对导致表空的轨迹。",
     "category": "G",
@@ -15943,6 +16223,26 @@
     "run": "python -B study.py replay examples/bridge.json",
     "batch_id": "20261202-52f415bb",
     "path": "route-repair--52f415bb--p03"
+  },
+  {
+    "title": "巡边卷轴",
+    "summary": "奇点最短路精确配对增广并构造保留边ID的欧拉巡回，给出成本分解",
+    "category": "G",
+    "status": "已通过独立复验",
+    "source": "route-spool--7f16ad890e--p15/project.json",
+    "source_sha256": "7efdce237e64b6d3dbd5aa94a5f06ec7404cb63b31f579ea7c3b93b9e0fa26d6",
+    "project_id": "20261202-7f16ad890e-P15",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P15-final.md",
+    "demo": "evidence/v1/quay.plan.json",
+    "run": "python spool.py verify examples/quay.json evidence/v1/quay.plan.json",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "图论",
+      "巡边",
+      "邮路"
+    ],
+    "path": "route-spool--7f16ad890e--p15"
   },
   {
     "title": "行预测编码实验",
@@ -17915,6 +18215,26 @@
     "source": "spindle-atlas/README.md",
     "source_sha256": "62af1f59cfe425b09cae3a17db618f353d01b7a5e08fa71b90d9a798e643aad7",
     "path": "spindle-atlas"
+  },
+  {
+    "title": "藏脊诗排字台",
+    "summary": "动态规划选取递增原句词位，支持50/100% mesostic 禁字约束并保留每个字的出处",
+    "category": "D",
+    "status": "已通过独立复验",
+    "source": "spine-compositor--7f16ad890e--p16/project.json",
+    "source_sha256": "1959db84ec4971621035e89fc2a23f22db4eeaceb9f2237472bfb09e71fcb557",
+    "project_id": "20261202-7f16ad890e-P16",
+    "version": "V3",
+    "review": "../_lab/batches/20261202-7f16ad890e/reviews/P16-final.md",
+    "demo": "examples/wing-proof.txt",
+    "run": "python spine.py read examples/wing-score.json",
+    "batch_id": "20261202-7f16ad890e",
+    "keywords": [
+      "约束诗",
+      "藏脊",
+      "出处"
+    ],
+    "path": "spine-compositor--7f16ad890e--p16"
   },
   {
     "title": "字脊诗摺",

@@ -1,0 +1,23 @@
+{
+  "batch_id": "20261202-7f16ad890e",
+  "project_id": "20261202-7f16ad890e-P11",
+  "slot": "P11",
+  "title": "可交换词堆",
+  "category": "G",
+  "core_mechanism": "以字母的对称独立关系建依赖堆并计算Cartier–Foata分层正规形，等价时构造相邻合法交换见证，不等价时返回冲突投影",
+  "user_action": "并发语义学习者验证两个串行日志是否只差独立交换",
+  "inputs_outputs": "字母独立对和词 → 层、等价证明或不可交换反例",
+  "directory": "commutation-heap--7f16ad890e--p11",
+  "owner": "/root/p11",
+  "keywords": [
+    "并发语义",
+    "正规形",
+    "交换"
+  ],
+  "version": "V3",
+  "status": "已通过独立复验",
+  "verified_code": "95737e4140ec2d97a4e898fb6306d310e7522bbc",
+  "run": "python trace.py replay examples/equivalent.json examples/detour.steps.json",
+  "demo": "evidence/v3-user-steps.txt",
+  "review": "../_lab/batches/20261202-7f16ad890e/reviews/P11-final.md"
+}

@@ -1,0 +1,43 @@
+{
+  "quoted_unicode_bom_crlf_leading_zeros": {
+    "valid": true,
+    "closed_at": "车间, \"甲\"",
+    "edges_covered": 1,
+    "steps": 2,
+    "cost": {
+      "base": 7,
+      "extra": 7,
+      "total": 14
+    }
+  },
+  "protected_output_failures": {
+    "unsupported_field": "route-spool: CSV header must contain exactly these columns: ['id', 'u', 'v', 'weight']",
+    "duplicate_header": "route-spool: CSV header must contain exactly these columns: ['id', 'u', 'v', 'weight']",
+    "truncated_row": "route-spool: CSV line 2: expected 4 fields",
+    "fractional_weight": "route-spool: CSV line 2: weight must be a nonnegative decimal integer",
+    "duplicate_id": "route-spool: duplicate edge id: '001'",
+    "unclosed_quote": "route-spool: CSV line 2: unexpected end of data",
+    "disconnected": "route-spool: graph disconnected from start"
+  },
+  "parallel_cycle": {
+    "vertices": 5000,
+    "csv_bytes": 193355,
+    "plan_bytes": 1193503,
+    "reopened": {
+      "valid": true,
+      "closed_at": "0",
+      "edges_covered": 10000,
+      "steps": 10000,
+      "cost": {
+        "base": 15000,
+        "extra": 0,
+        "total": 15000
+      }
+    },
+    "wall_seconds_including_process_start": {
+      "import_csv": 0.1311,
+      "solve": 0.1562,
+      "verify": 0.1156
+    }
+  }
+}
