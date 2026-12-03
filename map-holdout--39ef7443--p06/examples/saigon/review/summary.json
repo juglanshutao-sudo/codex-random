@@ -1,0 +1,41 @@
+{
+  "annotation": "https://annotations.allmaps.org/maps/1bfb1eb4198e7240",
+  "image": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b530297676/f1",
+  "selector": {
+    "type": "SvgSelector",
+    "value": "<svg width=\"16267\" height=\"14859\"><polygon points=\"681,647 687,14255 13688,14181 13980,14304 14484,14304 15323,14183 15647,14183 15639,787 8166,765\" /></svg>"
+  },
+  "source_transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "model": "first-order affine",
+  "projection": {
+    "method": "WGS84 local topocentric East/North",
+    "origin": [
+      106.7,
+      10.78
+    ],
+    "height_m": 0,
+    "max_chord_m": 100000
+  },
+  "controls": 6,
+  "full_rank": 3,
+  "full_singular_ratio": 0.29646346915974403,
+  "rank_cutoff": 1e-08,
+  "valid_holdouts": 6,
+  "fit_rmse_m": 5.210524353967361,
+  "held_rmse_m": 31.397178190225688,
+  "same_subset_fit_rmse_m": 5.210524353967361,
+  "geojson_vectors": 6,
+  "neighborhood": {
+    "radius_px": 2800.0,
+    "valid_anchors": 6,
+    "total_anchors": 6,
+    "anchor_rmse_m": 31.354054353449033,
+    "geojson_vectors": 6
+  },
+  "input_sha256": "1eec16190252af9205887f497a46bd8554a3300f513ce77658ed273b9d6c665a"
+}

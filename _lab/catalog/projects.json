@@ -14470,6 +14470,25 @@
     "path": "make-seats--ad33--p16"
   },
   {
+    "title": "旧图复测簿",
+    "summary": "以局部米制坐标、仿射可辨识性和凸包外推标识，区分拟合残差与独立控制点误差",
+    "category": "C",
+    "status": "已通过独立终审",
+    "source": "map-holdout--39ef7443--p06/project.json",
+    "source_sha256": "cec53c1b379a8f98415c1df06b6873004aab88509e89cae36ade9ada3a4eae0e",
+    "project_id": "20261202-39ef7443-P06",
+    "version": "V3",
+    "review": "docs/reviews/practical-final.md",
+    "demo": "examples/boston/review/neighborhood.csv",
+    "run": "python map_holdout.py examples/boston/annotation.json --origin -71.06 42.36 --neighbor-radius-px 150",
+    "batch_id": "20261202-39ef7443",
+    "keywords": [
+      "map-holdout",
+      "旧图复测簿"
+    ],
+    "path": "map-holdout--39ef7443--p06"
+  },
+  {
     "title": "Marble Parish",
     "summary": "掩码记录珠位、每次跨跳减一，线性位置类不变量可快速反驳错误终点，并搜索可行残局并打印",
     "category": "B",

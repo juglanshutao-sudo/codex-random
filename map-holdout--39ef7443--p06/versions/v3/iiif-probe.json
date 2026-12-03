@@ -1,0 +1,42 @@
+[
+  {
+    "case": "boston-points",
+    "point": "7",
+    "request": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9s161b03w/1295,556,301,301/full/0/default.jpg",
+    "status": 200,
+    "content_type": "image/jpeg",
+    "final_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9s161b03w/1295,556,301,301/full/0/default.jpg",
+    "image_dimensions": [
+      301,
+      301
+    ]
+  },
+  {
+    "case": "boston-neighborhood",
+    "point": "1",
+    "request": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9s161b03w/685,1517,301,301/full/0/default.jpg",
+    "status": 200,
+    "content_type": "image/jpeg",
+    "final_url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9s161b03w/685,1517,301,301/full/0/default.jpg",
+    "image_dimensions": [
+      301,
+      301
+    ]
+  },
+  {
+    "case": "saigon-points",
+    "point": "3",
+    "request": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b530297676/f1/10052,2593,301,301/max/0/default.jpg",
+    "status": 403,
+    "response_excerpt": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US",
+    "proxy_reason": null
+  },
+  {
+    "case": "saigon-info",
+    "point": null,
+    "request": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b530297676/f1/info.json",
+    "status": 403,
+    "response_excerpt": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US",
+    "proxy_reason": null
+  }
+]

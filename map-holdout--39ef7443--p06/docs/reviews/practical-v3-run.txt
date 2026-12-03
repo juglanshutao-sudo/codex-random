@@ -1,0 +1,31 @@
+boston 8 neighborhood memberships and two crop tables OK top 1 1 2 8 14.544 https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9s161b03w/685,1517,301,301/full/0/default.jpg
+single point 1 2.2668421343005263
+saigon 6 neighborhood memberships and two crop tables OK top 3 3 72.534 https://gallica.bnf.fr/iiif/ark:/12148/btv1b530297676/f1/10052,2593,301,301/max/0/default.jpg
+neighborhood.geojson direction -1 seams [-180.0, 0.000999999999925375] [180.0, 0.000999999999925375] m 222.639
+vectors.geojson direction -1 seams [-180.0, 0.000999999999925375] [180.0, 0.000999999999925375] m 222.639
+neighborhood.geojson direction 1 seams [180.0, 0.000999999999925375] [-180.0, 0.000999999999925375] m 222.639
+vectors.geojson direction 1 seams [180.0, 0.000999999999925375] [-180.0, 0.000999999999925375] m 222.639
+saigon https://annotations.allmaps.org/maps/1bfb1eb4198e7240 holdouts 6/6 top 3 outside 1.879 72.534 m
+boston 9e8b16102ca3f159 holdouts 8/8 top 7 outside 13.918 20.835 m
+dateline MultiLineString part(s) 2 metric length 222.639 m; largest segment longitude change 0.001 deg [[[179.999, 0.001], [180.0, 0.000999999999925375]], [[-180.0, 0.000999999999925375], [-179.9990000000008, 0.0009999999998507503]]]
+RFC 7946 antimeridian rendering: PASS
+test_antimeridian_endpoint_metric_and_direction (test_map_holdout.AuditTests.test_antimeridian_endpoint_metric_and_direction) ... ok
+test_antimeridian_interpolation_and_cut_endpoints (test_map_holdout.AuditTests.test_antimeridian_interpolation_and_cut_endpoints) ... ok
+test_cli_selection_and_exports (test_map_holdout.AuditTests.test_cli_selection_and_exports) ... ok
+test_crop_fallbacks_and_clipping (test_map_holdout.AuditTests.test_crop_fallbacks_and_clipping) ... ok
+test_degenerate_subsets (test_map_holdout.AuditTests.test_degenerate_subsets) ... ok
+test_group_cli_artifacts (test_map_holdout.AuditTests.test_group_cli_artifacts) ... ok
+test_group_invalid_and_rank_deficient (test_map_holdout.AuditTests.test_group_invalid_and_rank_deficient) ... ok
+test_group_removes_adjacent_biased_marks (test_map_holdout.AuditTests.test_group_removes_adjacent_biased_marks) ... ok
+test_inner_error_boundary (test_map_holdout.AuditTests.test_inner_error_boundary) ... ok
+test_modern_real_annotation_and_press_oracle (test_map_holdout.AuditTests.test_modern_real_annotation_and_press_oracle) ... ok
+test_plant_and_clean_grid (test_map_holdout.AuditTests.test_plant_and_clean_grid) ... ok
+test_projection (test_map_holdout.AuditTests.test_projection) ... ok
+test_real_iiif_crop_addresses_and_geometry (test_map_holdout.AuditTests.test_real_iiif_crop_addresses_and_geometry) ... ok
+test_real_legacy_page (test_map_holdout.AuditTests.test_real_legacy_page) ... ok
+test_reject_bad_controls (test_map_holdout.AuditTests.test_reject_bad_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.636s
+
+OK
