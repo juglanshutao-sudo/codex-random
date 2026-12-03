@@ -4,7 +4,7 @@
 
 | 项目 | 类别 | 体验与核心机制 | 状态 | 入口 |
 |---|---|---|---|---|
-| P01 换一个系数域会少见几条环？ | 工程与科研 | 整边界矩阵的行列式因子、模素数独立消元与环系数商群计数，并在固定阶模型中搜索观测相同的异构群。 | 研发与独立终验通过 | [运行与源码](../../../coefficient-shadow--9b6d7c--p01/README.md) · [体验](../../../coefficient-shadow--9b6d7c--p01/README.md) · [方法](../../../coefficient-shadow--9b6d7c--p01/reviews/method-final.md) · [文献](../../../coefficient-shadow--9b6d7c--p01/reviews/theory-final.md) · [复现](../../../coefficient-shadow--9b6d7c--p01/reviews/reproduce-final.md) |
+| P01 换一个系数域会少见几条环？ | 工程与科研 | 整边界矩阵的行列式因子、模素数独立消元与环系数商群计数，并在固定阶模型中搜索观测相同的异构群。 | 研发与独立终验通过 | [运行与源码](../../../coefficient-shadow--9b6d7c--p01/README.md) · [体验](../../../coefficient-shadow--9b6d7c--p01/evidence/observations.png) · [方法](../../../coefficient-shadow--9b6d7c--p01/reviews/method-final.md) · [文献](../../../coefficient-shadow--9b6d7c--p01/reviews/theory-final.md) · [复现](../../../coefficient-shadow--9b6d7c--p01/reviews/reproduce-final.md) |
 | P02 曝光期间的布朗步长 | 工程与科研 | 矩形曝光中联合生成布朗帧内积分和末端位移，以成对蒙特卡洛、有限长二次型风险及高斯增量 Fisher 信息比较扩散系数估计。 | 研发与独立终验通过 | [运行与源码](../../../shutter-walk--9b6d7c--p02/README.md) · [体验](../../../shutter-walk--9b6d7c--p02/evidence/v1/precision.png) · [方法](../../../shutter-walk--9b6d7c--p02/reviews/method-final.md) · [文献](../../../shutter-walk--9b6d7c--p02/reviews/theory-final.md) · [复现](../../../shutter-walk--9b6d7c--p02/reviews/reproduce-final.md) |
 | P03 洗牌时最后一张没碰过的牌 | 工程与科研 | 枚举置换移顶链及独立触牌出生链，用首次命中联合计数与容斥复核停时、总变差和分离距离。 | 研发与独立终验通过 | [运行与源码](../../../last-untouched-card--9b6d7c--p03/README.md) · [体验](../../../last-untouched-card--9b6d7c--p03/STOPPING.md) · [方法](../../../last-untouched-card--9b6d7c--p03/reviews/method-final.md) · [文献](../../../last-untouched-card--9b6d7c--p03/reviews/theory-final.md) · [复现](../../../last-untouched-card--9b6d7c--p03/reviews/reproduce-final.md) |
 | P04 洪峰演算中先出现的负流量 | 工程与科研 | 固定参数 Muskingum 梯形递推、精确分数脉冲判据、分段线性解析参考与 HEC-1 多子河段观测窗复算 | 研发与独立终验通过 | [运行与源码](../../../reach-pulse--9b6d7c--p04/README.md) · [体验](../../../reach-pulse--9b6d7c--p04/evidence/pulse.png) · [方法](../../../reach-pulse--9b6d7c--p04/reviews/method-final.md) · [文献](../../../reach-pulse--9b6d7c--p04/reviews/theory-final.md) · [复现](../../../reach-pulse--9b6d7c--p04/reviews/reproduce-final.md) |
@@ -18,7 +18,7 @@
 | P12 夜班的圆 | 艺术 | 原创二维城市劳动短片用三个硬切同时延续圆心轨迹、半径和非对称标记的角速度，结尾连续拉远使四位劳动者同框；从编码后原帧再制竖屏剪辑观察册。 | 待终验 | [运行与源码](../../../the-round-shift--9b6d7c--p12/README.md) · [体验](../../../the-round-shift--9b6d7c--p12/output/the-round-shift-v2.mp4) |
 | P13 剪枝的归属 | 基础系统 | 源码顺序深度优先 SLD、按调用刷新变量、带 occurs-check 的有限树合一、调用边界剪枝与分支证明恢复 | 待终验 | [运行与源码](../../../cut-scope--9b6d7c--p13/README.md) · [体验](../../../cut-scope--9b6d7c--p13/evidence/proofs.txt) |
 | P14 闭圈乘法 | 基础系统 | 上下粘合两张平面配对图，用具名边追踪外端通路和纯内圈；每圈贡献形式因子 δ。按基图归并稀疏整数多项式得到和式乘积及相消。 | 待终验 | [运行与源码](../../../loop-product--9b6d7c--p14/README.md) · [体验](../../../loop-product--9b6d7c--p14/examples/first.svg) |
-| P15 开行时钟 | F | 体系结构课程使用者给单个内存银行的只读请求安排到达时刻，观察同一组访问在队首先服务和打开行命中优先两种规则下的逐项等待。 | 在研 | [立项](briefs/P15.json) |
+| P15 开行时钟 | 工程与科研 | 初始关闭的单个只读银行串行执行 PRE、ACT、RD。依据队首与开行命中优先两种规则，重放相同到达流，逐拍核对命令、排队与忙闲差，再改变一个到达时刻寻找完工次序的翻转点。 | 待终验 | [运行与源码](../../../open-row-clock--9b6d7c--p15/README.md) · [体验](../../../open-row-clock--9b6d7c--p15/evidence/late-demo.txt) |
 | P16 方格航线 | 工程与科研 | 有理时刻合并格线相交，计算单回合穿边词在方格上的置换轨道；同刻触及两边时从角点等价类取得首触证书。 | 待终验 | [运行与源码](../../../square-voyages--9b6d7c--p16/README.md) · [体验](../../../square-voyages--9b6d7c--p16/static/order-study.html) |
 
 ## 从源码运行
@@ -121,6 +121,13 @@ python3 cut_scope.py examples/proofs.pl 'out(X,Y)' --trace --proofs --next
 ```sh
 cd loop-product--9b6d7c--p14
 python -B loop.py --input examples/first.json
+```
+
+**P15 开行时钟**
+
+```sh
+cd open-row-clock--9b6d7c--p15
+python3 -B clock.py examples/late.json --budget --focus A3
 ```
 
 **P16 方格航线**
