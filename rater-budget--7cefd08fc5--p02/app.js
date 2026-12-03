@@ -5,7 +5,7 @@ const presets = {
   additive:"0,2\n2,4\n4,6",
   checker:"0,2\n2,0"
 };
-let lastResult, lastMatrix, lastSensitivity;
+let lastResult, lastMatrix, lastSensitivity, lastTargetInput;
 const pretty = x => x === null ? "Undefined" : (x !== 0 && Math.abs(x)<.0001 ? x.toExponential(3) : x.toLocaleString("en-US",{maximumFractionDigits:4}));
 function chart(result) {
   const w = window.innerWidth <= 700 ? 360 : 650;
@@ -36,7 +36,7 @@ function chart(result) {
   el("chart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Reliability curves for the stated panel range. Dotted line marks the target. Values are listed in Panel estimates." fill="#435449" font-family="Arial, sans-serif" font-size="12">'+parts.join("")+'</svg>';
 }
 function render(result) {
-  el("meta").textContent="Target "+result.target+" · up to "+result.maxPanel+" raters";
+  el("meta").textContent="Target "+result.targetDecimal+" · up to "+result.maxPanel+" raters";
   for(const [key,id] of [["relative","rel"],["absolute","abs"]]) {
     const cross=result.crossings[key];
     el(id).textContent=cross.status==="reached"?cross.k:"—";
@@ -54,13 +54,13 @@ function render(result) {
 function showSensitivity() {
   if (!el("sensitivity").open || !lastResult) return;
   try {
-    lastSensitivity=RaterBudget.sensitivity(lastMatrix,lastResult.maxPanel,lastResult.target);
+    lastSensitivity=RaterBudget.sensitivity(lastMatrix,lastResult.maxPanel,lastTargetInput);
     const all=lastSensitivity.rows;
     const visible=all.length<=15 ? all : [...all.slice(0,13),...all.slice(-2)];
     const statuses={undefined:"Undefined",unreachable:"Unreachable","above budget":"Above budget","too few levels":"Too few levels","outside numeric range":"Outside numeric range"};
     const text=c=>c.k===null?statuses[c.status]:c.k;
     el("sensitivityRows").innerHTML=visible.map(r=>"<tr><td>"+r.scenario+(r.reason?"<small>"+r.reason+"</small>":"")+"</td><td>"+text(r.relative)+"</td><td>"+text(r.absolute)+"</td></tr>").join("");
-    el("sensInfo").textContent="Target "+lastResult.target+" · limit "+lastResult.maxPanel+" · showing "+visible.length+" of "+all.length+" scenarios.";
+    el("sensInfo").textContent="Target "+lastResult.targetDecimal+" · limit "+lastResult.maxPanel+" · showing "+visible.length+" of "+all.length+" scenarios.";
     el("download").disabled=false;
   } catch(error) {
     lastSensitivity=null;
@@ -80,7 +80,8 @@ function run() {
   try {
     lastSensitivity=null;
     lastMatrix=RaterBudget.parseMatrix(el("scores").value);
-    lastResult=RaterBudget.study(lastMatrix,Number(el("limit").value),Number(el("target").value));
+    lastResult=RaterBudget.study(lastMatrix,Number(el("limit").value),el("target").value);
+    lastTargetInput=el("target").value;
     el("results").hidden=false;
     render(lastResult);
     showSensitivity();

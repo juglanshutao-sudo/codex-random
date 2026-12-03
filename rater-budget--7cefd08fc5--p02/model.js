@@ -145,16 +145,23 @@
   function checkDesign(maxPanel,target) {
     if (!Number.isInteger(maxPanel) || maxPanel<1 || maxPanel>200)
       throw Error("Panel limit must be a whole number between 1 and 200.");
-    if (!Number.isFinite(target) || target <= 0 || target >= 1) throw Error("Choose a target strictly between 0 and 1.");
+    const text=String(target).trim();
+    if (text.length>256) throw Error("Use a decimal target of at most 256 characters.");
+    const match=/^\+?(\d*\.?\d+|\d+\.)(?:e([+-]?\d+))?$/i.exec(text);
+    if (!match) throw Error("Choose a decimal target strictly between 0 and 1.");
+    const exponent=Number(match[2] || 0);
+    if (Math.abs(exponent)>400) throw Error("Use a target exponent between -400 and 400.");
+    const [integer,fraction=""]=match[1].split(".");
+    const digits=(integer+fraction).replace(/^0+/,"");
+    const places=fraction.length-exponent;
+    if (!digits || places<digits.length) throw Error("Choose a target strictly between 0 and 1.");
+    const canonical="0."+digits.padStart(places,"0").replace(/0+$/,"");
+    return {text:canonical,approx:Number(canonical),a:BigInt(digits),b:10n**BigInt(places)};
   }
 
   function crossings(parts, limit, target) {
     const [p,r,e]=parts[exactParts];
-    // Target is the decimal the operator specifies (e.g., 0.8 = 4/5).
-    const [decimal,exponent="0"]=String(target).split("e");
-    const places=(decimal.split(".")[1] || "").length-Number(exponent);
-    const a=BigInt(decimal.replace(".","")) * 10n**BigInt(Math.max(0,-places));
-    const b=10n**BigInt(Math.max(0,places));
+    const {a,b}=target;
     function first(error) {
       if (p===0n) return {status:error===0n ? "undefined" : "unreachable",k:null};
       const numerator=a*error, denominator=(b-a)*p;
@@ -165,18 +172,18 @@
   }
 
   function study(matrix, maxPanel=20, target=0.8) {
-    checkDesign(maxPanel,target);
+    const decimal=checkDesign(maxPanel,target);
     const fit = estimate(matrix);
     const curve = Array.from({length:maxPanel},(_,i) => project(fit.bounded,i+1));
-    return {...fit,maxPanel,target,curve,crossings:crossings(fit.bounded,maxPanel,target)};
+    return {...fit,maxPanel,target:decimal.approx,targetDecimal:decimal.text,curve,crossings:crossings(fit.bounded,maxPanel,decimal)};
   }
 
   function sensitivity(matrix,maxPanel=20,target=0.8) {
-    checkDesign(maxPanel,target);
+    const decimal=checkDesign(maxPanel,target);
     const s = summarize(matrix,true);
     function describe(scenario,subjects,raters,fit,status="too few levels",reason) {
       const unavailable = {status,k:null};
-      const decisions = fit ? crossings(fit.bounded,maxPanel,target) : {relative:unavailable,absolute:unavailable};
+      const decisions = fit ? crossings(fit.bounded,maxPanel,decimal) : {relative:unavailable,absolute:unavailable};
       return {scenario,subjects,raters,...decisions,raw:fit?.raw || null,...(reason ? {reason} : {})};
     }
     const rows=[describe("Full sample",s.n,s.r,fitSummary(s))];
@@ -209,14 +216,14 @@
       rows.push(subsetScenario(parity===0 ? "Odd subject rows" : "Even subject rows",
         subset.length,s.r,()=>estimate(subset)));
     }
-    return {maxPanel,target,rows};
+    return {maxPanel,target:decimal.approx,targetDecimal:decimal.text,rows};
   }
 
   function sensitivityCSV(result) {
     const lines=[["scenario","subjects","observed_raters","panel_limit","target","G_status","G_min_panel",
       "Phi_status","Phi_min_panel","raw_subject","raw_rater","raw_residual"]];
     for (const row of result.rows)
-      lines.push([row.scenario,row.subjects,row.raters,result.maxPanel,result.target,row.relative.status,row.relative.k,
+      lines.push([row.scenario,row.subjects,row.raters,result.maxPanel,result.targetDecimal,row.relative.status,row.relative.k,
         row.absolute.status,row.absolute.k,row.raw?.subject,row.raw?.rater,row.raw?.residual]);
     if (result.rows.some(row => row.reason)) {
       lines[0].push("reason");

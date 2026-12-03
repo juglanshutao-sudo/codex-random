@@ -71,6 +71,22 @@ with sync_playwright() as p:
         assert (out/(name+'-mixed-scale.csv')).read_bytes() == (root/'evidence/v4/mixed-scale.csv').read_bytes()
         page.locator('#sensitivity summary').evaluate("el=>el.scrollIntoView({block:'start'})")
         page.screenshot(path=str(out/(name+'-mixed-scale.png')))
+        page.locator('#preset').select_option('additive')
+        for target,expected in [('0.8','2'),('0.80000000000000001','3')]:
+            page.locator('#target').fill(target)
+            page.locator('#form button').click()
+            assert page.locator('#abs').inner_text()==expected
+            assert f'Target {target} ·' in page.locator('#meta').inner_text()
+            assert page.locator('#sensitivityRows tr').first.inner_text().split()[-1]==expected
+            with page.expect_download() as d:
+                page.locator('#download').click()
+            d.value.save_as(out/(name+'-target-'+expected+'.csv'))
+            from csv import DictReader
+            with (out/(name+'-target-'+expected+'.csv')).open() as stream:
+                baseline=next(DictReader(stream))
+                assert baseline['target']==target and baseline['Phi_min_panel']==expected
+        page.locator('#abs').evaluate("el=>el.scrollIntoView({block:'center'})")
+        page.screenshot(path=str(out/(name+'-target.png')))
         assert not errors, errors
         print(name, width, height, 'target=.9 => 4 and 23; negative, missing, recovery pass')
         page.close()

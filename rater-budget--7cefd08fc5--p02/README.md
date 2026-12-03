@@ -2,7 +2,7 @@
 
 同一批评分者给所有对象打分时，按分数排序和使用分数绝对值会给出不同的人数需求。把一个对象 × 评分者矩阵粘入输入框，设置目标系数和人数上限，比较达到目标的最小整数人数。默认是 Shrout 与 Fleiss 的六对象、四评分者算例。目标 0.80 时，模型估计排序需要 2 人，绝对分需要 10 人。
 
-## V4 运行、演示与复验
+## V5 运行、演示与复验
 
 在本项目目录执行。浏览器展开 **Sample sensitivity**，可逐一查看去掉某个已观察评分者、保留奇数或偶数对象行后的最小未来人数，并下载所有方案为 CSV。默认样例建议把人数上限改为 200、目标设为 0.8，以显示下表所有阈值。
 
@@ -14,10 +14,13 @@ node sensitivity.js examples/published.csv 200 .8
 node sensitivity.js examples/mixed-scale.csv 200 .8
 python3 tests/sensitivity.py /tmp/rater-budget-v3-independent
 node tests/degeneracy.js
+python3 tests/target_literals.py
 python3 tests/reproduce.py /tmp/rater-budget-main-independent
 node tests/boundaries.js
 python3 tests/browser.py /tmp/rater-budget-final-views
 ```
+
+目标按输入的十进制数值与精确方差比比较。对于 [additive.csv](examples/additive.csv)，两人时 Φ 恰为 4/5。目标 `0.8` 需要 2 人，目标 `0.80000000000000001` 则需要 3 人。CLI 与网页接受小数和科学记数形式，目标范围为开区间 (0, 1)，最多 256 个字符，十进制指数绝对值至多 400。JSON 的 `targetDecimal` 和 CSV 的 `target` 保存用于判定的精确十进制值。JSON 数值字段 `target` 供图形位置与已有程序近似读取。调用 JavaScript API 时需传入字符串才能保留超出 Number 精度的目标。[实测记录](evidence/v5/precise-targets.json)
 
 输入 [mixed-scale.csv](examples/mixed-scale.csv) 可观察部分子样本超出量级限制时的结果。完整研究及其余四项诊断仍可计算；奇数对象行的跨度只有 2e-101，该行以 Outside numeric range 标记，CSV 的 reason 列给出具体限制。对于原始输入本身无效的情况，仍会提示修正数据。[导出样例](evidence/v4/mixed-scale.csv)
 

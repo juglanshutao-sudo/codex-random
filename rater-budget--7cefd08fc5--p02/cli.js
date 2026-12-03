@@ -4,7 +4,7 @@ const {parseMatrix, study} = require("./model");
 try {
   const [file, limit="20", target="0.8"] = process.argv.slice(2);
   if (!file) throw Error("Usage: node cli.js scores.csv [panel-limit] [target]");
-  const result = study(parseMatrix(fs.readFileSync(file,"utf8")), Number(limit), Number(target));
+  const result = study(parseMatrix(fs.readFileSync(file,"utf8")), Number(limit), target);
   console.log(JSON.stringify(result,null,2));
 } catch (error) {
   console.error(error.message);

@@ -42,3 +42,8 @@ assert.deepEqual(columnReport.rows[1].absolute,study(columnCase.map(row=>row.sli
 assert.ok(sensitivityCSV(diagnostic).includes(",reason\n"));
 assert.ok(!sensitivityCSV(sensitivity(sample)).includes(",reason\n"));
 console.log("Partial row-split and omitted-column failures isolated; unaffected scenarios match full refits.");
+for(const text of ["1","1.000000000000000001","0e-8","1e-401","0."+"1".repeat(255)])
+  assert.throws(()=>study(sample,4,text));
+for(const text of [".99999999999999999999","1e-400","0.8","8e-1"])
+  assert.ok(study(sample,4,text).targetDecimal.startsWith("0."));
+console.log("Exact decimal domain, length and exponent bounds passed.");
