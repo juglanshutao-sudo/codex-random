@@ -19,7 +19,7 @@ with sync_playwright() as p:
             def local(route):
                 from urllib.parse import urlparse
                 path=urlparse(route.request.url).path.lstrip('/') or 'index.html'
-                if path not in {'index.html','app.mjs','geometry.mjs','style.css','favicon.ico'} or not (root/path).is_file():
+                if path not in {'index.html','app.mjs','geometry.mjs','seams.mjs','style.css','favicon.ico'} or not (root/path).is_file():
                     route.fulfill(status=404,body='');return
                 mime='text/javascript' if path.endswith('.mjs') else ('text/css' if path.endswith('.css') else 'text/html')
                 route.fulfill(body=(root/path).read_bytes(),content_type=mime+'; charset=utf-8')
@@ -75,6 +75,24 @@ with sync_playwright() as p:
         if not mobile:
             import json
             (root/'examples'/'edited-river.json').write_text(json.dumps(recovered,ensure_ascii=False,indent=2)+'\n')
+        assert abs(float(value('#clearance'))-0.174)<0.001
+        act('#locate')
+        assert '最窄缝' in value('#detailTitle')
+        act('#repair')
+        assert float(value('#clearance'))>=2.1 and '均达到目标' in value('#seamInfo')
+        act('#locate')
+        page.screenshot(path=root/'evidence'/f'{name}-repair.png',full_page=True)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        with page.expect_download() as repaired_file:
+            act('#export')
+        repaired=repaired_file.value.path()
+        real_count=len(ET.parse(repaired).getroot().findall('.//{http://www.w3.org/2000/svg}polygon'))
+        assert real_count==int(value('#total'))
+        if not mobile:repaired_file.value.save_as(root/'examples'/'repaired-river.svg')
+        page.reload();page.wait_for_selector('[data-node="0"]')
+        assert float(value('#clearance'))>=2.1 and '取消修边'==value('#repair')
+        act('#repair');assert float(value('#clearance'))<1
+        act('#undo');assert float(value('#clearance'))>=2.1
         act('[data-tool="draw"]')
         gesture([xy(x,y) for x,y in [(90,260),(170,223),(235,188),(365,165),(510,200),(645,256),(735,250)]])
         assert '重新铺石' in value('#status')
@@ -85,6 +103,6 @@ with sync_playwright() as p:
         page.locator('#canvas').focus()
         page.keyboard.press(']');page.keyboard.press('ArrowRight')
         assert not errors,errors
-        print(f'{name} {w}x{h}: drag, aligned layout, select, recolor, split, native SVG download and exact XML match {len(polys)} pieces; reload, redraw, undo, keyboard, fold warning and horizontal fit passed')
+        print(f'{name} {w}x{h}: drag, aligned layout, select, recolor, split, native SVG download and exact XML match {len(polys)} pieces; reload, redraw, undo, keyboard, fold warning, measured seam 0.174 to 2.100, repair restore/undo, lens, native repaired SVG download and horizontal fit passed')
         ctx.close()
     browser.close()

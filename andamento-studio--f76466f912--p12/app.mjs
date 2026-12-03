@@ -1,5 +1,6 @@
 import {W,H,COLORS,colorNames,presets,fresh,validate,layout,split,paint,svgText,pts} from './geometry.mjs';
 const $=id=>document.getElementById(id), canvas=$('canvas'), key='andamento-studio-v1';
+let inspecting=false;
 let state=fresh(), model,mode='nodes',node=0,target=null,drag=null,trail=[],history=[],initialNote='';
 try{
   const saved=localStorage.getItem(key);
@@ -35,6 +36,14 @@ function render(){
   const reasons={};
   model.holes.forEach(h=>reasons[h.reason]=(reasons[h.reason]||0)+1);
   $('warning').textContent=model.short?'路径过短，请重画或拉开控制点。':model.holes.length?'留空 '+model.holes.length+' 处 · '+Object.entries(reasons).map(([r,n])=>r+' '+n).join(' / ')+'。可缩小行宽或拉平曲线。':'';
+  const {min,narrow}=model.seams;
+  $('clearance').textContent=min?min.distance.toFixed(3):'—';
+  $('seamInfo').textContent=min?(narrow.length?'有 '+narrow.length+' 对石缘低于目标 '+state.gap.toFixed(1)+' u。':'石缘净距均达到目标。'):'需要至少两片石。';
+  $('locate').disabled=!min;
+  $('repair').disabled=!state.repair&&(!min||!narrow.length);
+  $('repair').setAttribute('aria-pressed',Boolean(state.repair));
+  $('repair').textContent=state.repair?'取消修边':'修整窄缝';
+  if(state.repair&&min)$('seamInfo').textContent+=' 已修整 '+(model.changed||0)+' 片。';
   controls();
 }
 function controls(){
@@ -45,16 +54,39 @@ function controls(){
   if(model.table.length)line.push(model.table.at(-1).xy);
   $('guides').innerHTML=mode==='nodes'?'<polyline fill="none" stroke="#fdf9e6" stroke-width="1.6" stroke-dasharray="5 6" points="'+pts(line)+'"/>'+state.points.map((p,i)=>'<g><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===node?7:5.3)+'" fill="'+(i===node?'#ffca78':'#fff5d3')+'" stroke="#392e24" stroke-width="2"/><circle data-node="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="19" fill="transparent"/></g>').join(''):'';
   $('marks').innerHTML=(mode!=='view'?model.holes.map(h=>'<path d="M-3 -3l6 6m-6 0 6-6" stroke="#ffab76" stroke-width="2" transform="translate('+h.center.join(' ')+')"><title>'+h.reason+'</title></path>').join(''):'')+(mode==='stone'&&st?'<polygon fill="none" stroke="#ffe998" stroke-width="3" pointer-events="none" points="'+pts(st.poly)+'"/>':'');
+  $('detail').hidden=true;
+  function lens(point,ids,title,description){
+    const [x,y]=point,r=26;
+    $('lens').setAttribute('viewBox',[x-r,y-r,2*r,2*r].join(' '));
+    const visible=model.stones.filter(st=>st.box[0]<x+r&&st.box[2]>x-r&&st.box[1]<y+r&&st.box[3]>y-r);
+    $('lens').innerHTML=visible.map(st=>'<polygon points="'+pts(st.poly)+'" fill="'+st.fill+'" '+(ids.includes(st.id)?'stroke="#ffe293" stroke-width="1.6"':'')+'/>').join('');
+    $('detailTitle').textContent=title;$('detailText').textContent=description;$('detail').hidden=false;
+  }
+  if(mode==='stone'&&st){
+    const [x,y]=[(st.box[0]+st.box[2])/2,(st.box[1]+st.box[3])/2];
+    const order=model.stones.filter(s=>s.row===st.row).indexOf(st)+1;
+    lens([x,y],[st.id],'所选石片 · 第 '+(st.row+1)+' 行 / 第 '+order+' 片',colorNames[st.color]+' · 亮边标出当前可着色或拆分的轮廓。');
+    $('marks').insertAdjacentHTML('beforeend','<g pointer-events="none" fill="none"><circle cx="'+x+'" cy="'+y+'" r="20" stroke="#251d18" stroke-width="5"/><circle cx="'+x+'" cy="'+y+'" r="20" stroke="#ffe39a" stroke-width="2.5"/></g>');
+  }
+  if(inspecting&&model.seams.min){
+    const seam=model.seams.min;
+    const [a,b]=[seam.a,seam.b].map(id=>model.stones.find(st=>st.id===id));
+    const x=(seam.first[0]+seam.second[0])/2,y=(seam.first[1]+seam.second[1])/2;
+    lens([x,y],[a.id,b.id],'最窄缝 · '+seam.distance.toFixed(3)+' u',(a.row===b.row?'同在第 '+(a.row+1)+' 行。':'分属第 '+(a.row+1)+'、'+(b.row+1)+' 行。')+'亮边标出参与量测的两片。');
+    $('marks').insertAdjacentHTML('beforeend',[a,b].map(st=>'<polygon pointer-events="none" fill="none" stroke="#ffcd71" stroke-width="2.2" points="'+pts(st.poly)+'"/>').join('')+'<circle pointer-events="none" cx="'+x+'" cy="'+y+'" r="20" fill="none" stroke="#ffcd71" stroke-width="3" stroke-dasharray="5 3"/>');
+  }
   $('help').textContent={nodes:'拖动圆点改变石带。键盘用 [ ] 选点，方向键微调。',stone:'点选一片石，再换色或拆分。键盘用 [ ] 逐片选取。',draw:'在画板上连续划出新线，松手铺石。原有修片按相对位置保留。',view:'成品预览。导出的 SVG 只包含已铺石片和砂浆底色。'}[mode];
   $('split').disabled=mode!=='stone'||!st;
   $('stoneLabel').textContent=mode==='stone'&&st?'第 '+(st.row+1)+' 行 · '+colorNames[st.color]+' · '+((st.hi-st.lo)*model.length).toFixed(1)+' u':'选取石片后可换色或拆分。';
   document.querySelectorAll('[data-color]').forEach(b=>{b.disabled=mode!=='stone'||!st;b.setAttribute('aria-pressed',Boolean(mode==='stone'&&st&&st.color===Number(b.dataset.color)));});
 }
 $('swatches').innerHTML=COLORS.map((c,i)=>'<button style="background:'+c+'" data-color="'+i+'" aria-label="换为'+colorNames[i]+'" title="'+colorNames[i]+'"></button>').join('');
-const moveMode=m=>{mode=m;say('');controls();};
+$('locate').onclick=()=>{const seam=model.seams.min;if(!seam)return;mode='stone';inspecting=true;target=null;controls();say('环内两片的最近石缘相距 '+seam.distance.toFixed(3)+' u。');};
+const moveMode=m=>{mode=m;inspecting=false;say('');controls();};
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>moveMode(b.dataset.tool));
 function edit(fn){const before=clone();fn();remember(before);render();}
 $('preset').onchange=e=>edit(()=>{state=fresh(Number(e.target.value));node=0;target=null;mode='nodes';say('已切换起稿，可撤销。');});
+$('repair').onclick=()=>edit(()=>{state.repair=!state.repair;inspecting=false;say(state.repair?'已按最近石缘修整窄缝。':'已恢复修边前轮廓。');});
 $('stagger').onclick=()=>edit(()=>{state.stagger=true;});
 $('align').onclick=()=>edit(()=>{state.stagger=false;});
 for(const k of ['pitch','gap']){
@@ -84,6 +116,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0||drag)return;
   canvas.focus({preventScroll:true});
   if(mode==='stone'){
+    inspecting=false;
     const el=e.target.closest('[data-stone]');selectStone(el&&model.stones.find(s=>s.id===el.dataset.stone));
     controls();return;
   }

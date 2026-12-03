@@ -18,3 +18,11 @@
 [桌面](evidence/desktop.png) · [触屏](evidence/mobile.png) · [实际导出的河湾 SVG](examples/edited-river.svg) · [产生这份成品的草稿数据](examples/edited-river.json) · [立项、参照和版本记录](docs/design.md)
 
 三个起稿、图标、色列、SVG 几何、程序均为本项目原创。参照材料仅查阅，未分发其图像或正文。运行不使用第三方库，字体由设备提供。测试依赖 Python Playwright（Apache-2.0）与 Chromium（BSD 风格、多组件许可），均未随作品分发。
+
+## 窄缝测量与修整
+
+**目标缝宽**是输入，**实测最窄**是当前导出轮廓之间的最近欧氏距离。「定位最窄缝」在主图圈出两片，并放大局部。点击「修整窄缝」后，程序根据最近点裁去相对的石缘，在两边之间留出目标间距，再量一遍最终轮廓。遇上高曲率使石片翻面、自己相交或太小时会留空。修边可取消或撤销，会随草稿恢复。选中单片时也有放大图，可看清拆开的半片。
+
+[同一草稿修缝前](examples/edited-river.svg) · [修缝后](examples/repaired-river.svg) · [桌面实测画面](evidence/desktop-repair.png) · [手机实测画面](evidence/mobile-repair.png)。两份下载各有 271 片。实际最窄从 0.17404597 u 增至 2.10001843 u。
+
+本机安装 GEOS C 库（Linux 包通常为 libgeos-c1t64 或 libgeos-dev）后，运行 `python tests/clearance.py`。此独立计算实现直接读取 SVG 顶点，检查每个多边形有效性和全部石片组合的实体距离。输出包含三份起稿、交叉路径、五个宽度/弯曲组合及浏览器下载样例。[完整数值](evidence/geos-v3.txt)

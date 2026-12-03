@@ -1,3 +1,4 @@
+import {measure,fitClearances} from './seams.mjs';
 export const W=840, H=480;
 export const COLORS=['#e9daba','#bd9256','#bd684e','#944932','#797a5b','#515e5b','#393d36'];
 export const colorNames=['石灰白','黄赭','熟陶红','铁锈','橄榄石','青板岩','玄青'];
@@ -8,7 +9,7 @@ export const presets=[
 ];
 export function fresh(id=0){
   const p=presets[id];
-  return {schema:1,preset:id,points:p.points.map(p=>[...p]),pitch:14,gap:2.1,stagger:true,cuts:[],paint:[]};
+  return {schema:1,preset:id,points:p.points.map(p=>[...p]),pitch:14,gap:2.1,stagger:true,repair:false,cuts:[],paint:[]};
 }
 export function validate(s){
   const finite=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b;
@@ -16,7 +17,7 @@ export function validate(s){
   const p=presets[s.preset];
   const pos=(v)=>finite(v,0,1);
   const entry=(v)=>v&&Number.isInteger(v.row)&&v.row>=0&&v.row<p.rows.length;
-  return Array.isArray(s.points)&&s.points.length===p.points.length&&s.points.every(v=>Array.isArray(v)&&v.length===2&&finite(v[0],0,W)&&finite(v[1],0,H))&&finite(s.pitch,8,22)&&finite(s.gap,1,4)&&typeof s.stagger==='boolean'&&Array.isArray(s.cuts)&&s.cuts.length<=1500&&s.cuts.every(v=>entry(v)&&pos(v.at))&&Array.isArray(s.paint)&&s.paint.length<=3000&&s.paint.every(v=>entry(v)&&pos(v.lo)&&pos(v.hi)&&v.lo<v.hi&&Number.isInteger(v.color)&&v.color>=0&&v.color<COLORS.length);
+  return Array.isArray(s.points)&&s.points.length===p.points.length&&s.points.every(v=>Array.isArray(v)&&v.length===2&&finite(v[0],0,W)&&finite(v[1],0,H))&&finite(s.pitch,8,22)&&finite(s.gap,1,4)&&typeof s.stagger==='boolean'&&(s.repair===undefined||typeof s.repair==='boolean')&&Array.isArray(s.cuts)&&s.cuts.length<=1500&&s.cuts.every(v=>entry(v)&&pos(v.at))&&Array.isArray(s.paint)&&s.paint.length<=3000&&s.paint.every(v=>entry(v)&&pos(v.lo)&&pos(v.hi)&&v.lo<v.hi&&Number.isInteger(v.color)&&v.color>=0&&v.color<COLORS.length);
 }
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -55,6 +56,17 @@ export const area=(p)=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0
 function intersects(a,b,c,d){
   return cross(a,b,c)*cross(a,b,d)<-1e-9&&cross(c,d,a)*cross(c,d,b)<-1e-9;
 }
+function simple(poly){
+  function onEdge(a,b,p){
+    return Math.abs(cross(a,b,p))<1e-9&&p[0]>=Math.min(a[0],b[0])-1e-9&&p[0]<=Math.max(a[0],b[0])+1e-9&&p[1]>=Math.min(a[1],b[1])-1e-9&&p[1]<=Math.max(a[1],b[1])+1e-9;
+  }
+  for(let i=0;i<poly.length;i++)for(let j=i+2;j<poly.length;j++){
+    if(!i&&j===poly.length-1)continue;
+    const a=poly[i],b=poly[(i+1)%poly.length],c=poly[j],d=poly[(j+1)%poly.length];
+    if(intersects(a,b,c,d)||onEdge(a,b,c)||onEdge(a,b,d)||onEdge(c,d,a)||onEdge(c,d,b))return false;
+  }
+  return true;
+}
 function contains(p,a){
   let inside=false;
   for(let i=0,j=p.length-1;i<p.length;j=i++){
@@ -91,7 +103,7 @@ function shade(hex,n){
 }
 export function layout(s){
   const spec=presets[s.preset], table=pathTable(s.points), length=table.at(-1)?.s??0, stones=[], holes=[];
-  if(length<8)return {stones,holes,table,length,short:true};
+  if(length<8)return {stones,holes,table,length,short:true,seams:measure(stones,s.gap)};
   for(let row=0;row<spec.rows.length;row++){
     const d=(row-(spec.rows.length-1)/2)*s.pitch, h=(s.pitch-s.gap)/2;
     const phase=s.stagger&&row%2?0.5:0;
@@ -115,7 +127,20 @@ export function layout(s){
       stones.push({...form,row,lo,hi,center,color,fill:shade(COLORS[color],variation),id:row+'-'+lo.toFixed(7)});
     }
   }
-  return {stones,holes,table,length,short:false};
+  let seams=measure(stones,s.gap),changed=0;
+  if(s.repair&&seams.narrow.length){
+    const {changed:shaped,lost}=fitClearances(stones,s.gap,seams.narrow);
+    changed=shaped.size;
+    for(let i=stones.length-1;i>=0;i--){
+      const st=stones[i];
+      if(lost.has(st.id)||!simple(st.poly)){
+        holes.push({row:st.row,lo:st.lo,hi:st.hi,center:st.center,reason:lost.has(st.id)?'修边后过小':'修边后轮廓退化'});
+        stones.splice(i,1);
+      }
+    }
+    seams=measure(stones,s.gap);
+  }
+  return {stones,holes,table,length,short:false,seams,changed};
 }
 export function split(s,stone,length){
   if((stone.hi-stone.lo)*length/2<s.gap+1.5||s.cuts.length>=1500)return false;
