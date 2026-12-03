@@ -141,7 +141,7 @@ def read_edge(mask, box, side, dpi):
     return result
 
 
-def measure(image, dpi):
+def measure(image, dpi, source_note=None):
     if not math.isfinite(dpi) or not 100 <= dpi <= 2400:
         raise ScanError("dpi must be between 100 and 2400")
     if image.width*image.height > 16_000_000:
@@ -158,8 +158,13 @@ def measure(image, dpi):
         elif abs(values[0]-values[1]) > .35:
             axes[axis] = {"status": "opposing_edges_disagree"}
         else:
-            axes[axis] = {"status":"confirmed", "gauge":round(sum(values)/2,3)}
-    return {"dpi":dpi, "size_px":list(image.size), "box_xyxy_exclusive":box,
+            axes[axis] = {"status":"opposing_edges_agree", "gauge":round(sum(values)/2,3)}
+    calibration = {"method":"supplied_dpi", "source":source_note or "user-supplied resolution",
+                   "dpi_x":dpi, "dpi_y":dpi, "assumptions":["square pixels", "no resampling after acquisition"],
+                   "embedded_dpi": list(image.info["dpi"]) if "dpi" in image.info else None,
+                   "jfif_density_unit":image.info.get("jfif_unit"),
+                   "scale_verification":"no physical reference measured"}
+    return {"dpi":dpi, "calibration":calibration, "size_px":list(image.size), "box_xyxy_exclusive":box,
             "background_rgb":background, "background_threshold":round(cutoff,2),
             "edges":edges, "axes":axes}
 
@@ -182,15 +187,17 @@ def plate(image, report):
             draw.ellipse((x-radius,y-radius,x+radius,y+radius),outline="#13eed1",width=1)
     scale = min(1.5, 1000/max(frame.size))
     paper = frame.resize((round(frame.width*scale), round(frame.height*scale)), Image.Resampling.LANCZOS)
-    w,h = max(440,paper.width+32),paper.height+130
+    w,h = max(540,paper.width+32),paper.height+154
     out = Image.new("RGB",(w,h),"#f3f0e8")
-    out.paste(paper,((w-paper.width)//2,50))
+    out.paste(paper,((w-paper.width)//2,74))
     pen=ImageDraw.Draw(out)
     pen.text((16,10),"PERFORATION MEASUREMENT",fill="#17413d",font_size=20)
     pen.text((16,33),f"Notch: cyan ring    Tooth tip: violet dot    Excluded: amber x    {report['dpi']:g} dpi",fill="#283c38",font_size=12)
+    pen.text((16,51),"Supplied dpi; physical scale unverified. Opposite-edge agreement compares geometry only.",
+             fill="#6e4f36", font_size=12)
     for offset,side in enumerate(report['edges']):
         e=report['edges'][side]
-        reading=f"{e['gauge']:.2f} / 20 mm   ({len(e['used'])} notches)" if e['status']=='measured' else "insufficient evidence"
+        reading=f"{e['gauge']:.2f} / 20 mm   {e['pitch_px']:.2f} px/pitch" if e['status']=='measured' else "insufficient evidence"
         pen.text((16+(offset//2)*(w//2),h-67+(offset%2)*23),f"{side.title()}   {reading}",fill="#17413d",font_size=13)
     return out
 
@@ -199,11 +206,12 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("scan",type=Path)
     cli.add_argument("--dpi",required=True,type=float,help="original optical scan resolution, square pixels")
+    cli.add_argument("--scale-note",help="origin of the resolution, recorded in the receipt")
     cli.add_argument("--out",required=True,type=Path,help="directory for report.json and proof.png")
     args=cli.parse_args()
     try:
         with Image.open(args.scan) as im:
-            report=measure(im,args.dpi)
+            report=measure(im,args.dpi,args.scale_note)
             report["source_sha256"]=hashlib.sha256(args.scan.read_bytes()).hexdigest()
             proof=plate(im,report)
         args.out.mkdir(parents=True,exist_ok=True)
@@ -212,7 +220,10 @@ def main():
     except (OSError,ValueError,Image.DecompressionBombError) as err:
         cli.exit(2,f"measurement failed: {err}\n")
     for side,edge in report["edges"].items():
-        print(side, edge.get("gauge",edge["status"]))
+        if edge["status"] == "measured":
+            print(f"{side} {edge['gauge']:.4f} / 20 mm   {edge['pitch_px']:.4f} px/pitch")
+        else:
+            print(side, edge["status"])
     for axis,result in report["axes"].items():
         print(axis, result["status"], result.get("gauge",""))
 

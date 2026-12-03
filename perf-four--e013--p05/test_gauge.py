@@ -35,7 +35,7 @@ class TestCalibration(unittest.TestCase):
     def test_disagreeing_edges(self):
         axes=measure(specimen(opposite=12),300)['axes']
         self.assertEqual(axes['horizontal'],{'status':'opposing_edges_disagree'})
-        self.assertEqual(axes['vertical']['status'],'confirmed')
+        self.assertEqual(axes['vertical']['status'],'opposing_edges_agree')
 
     def test_straight_edges(self):
         report=measure(specimen(horizontal=None,vertical=None),300)
@@ -60,6 +60,11 @@ class TestCalibration(unittest.TestCase):
                            check=True,capture_output=True)
             report=json.loads((Path(target)/'report.json').read_text())
             self.assertEqual(report['axes']['horizontal']['status'],'insufficient')
+            self.assertEqual(report['axes']['vertical']['status'],'opposing_edges_agree')
+            self.assertEqual(report['calibration']['jfif_density_unit'],0)
+            self.assertIsNone(report['calibration']['embedded_dpi'])
+            self.assertEqual(report['calibration']['scale_verification'],'no physical reference measured')
+            self.assertAlmostEqual(report['edges']['left']['pitch_px'],48.41,delta=.03)
             self.assertAlmostEqual(report['axes']['vertical']['gauge'],9.781,delta=.055)
             self.assertAlmostEqual(report['axes']['vertical']['gauge'],10,delta=.30)
             with Image.open(Path(target)/'proof.png') as im:
