@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>末班车改站 · 潮线铁路</title>
+<link rel="stylesheet" href="screen.css">
+<header class="mast"><div class="brand"><span class="railmark" aria-hidden="true"><i></i><i></i><i></i></span><span>潮线铁路<small>TIDELINE RAILWAY</small></span></div><a class="printlink" href="print.html">翻页册 <span aria-hidden="true">↗</span></a></header>
+<main>
+<section class="heading"><div><div class="overline"><i></i> 沿河支线　/　夜班行车通告</div><h1>末班车改站<span>。</span></h1></div><p>雨夜，桥头站暂停停靠。<br>售票员抬头，听见字轮开始响。</p></section>
+<section class="layout">
+<article class="machine"><div class="face"><div class="facehead"><span><b class="lamp"></b> 目的地 <small>DESTINATION</small></span><strong>21:40</strong></div>
+<div id="board" class="board" aria-label="六列分瓣字板"></div>
+<div class="machineline"><span>潮线机务段 · 六联字轮</span><span>TYPE F–6</span></div></div>
+<div class="controls"><div class="bar"><button type="button" class="play" id="play">▶ 播放改站</button><button type="button" id="next">下一帧 →</button><span class="counter"><b id="num">01</b> / <span id="total">42</span></span></div>
+<label for="scrub">回看帧记录</label><input id="scrub" type="range" min="0" value="0" step="1"><div class="meter"><span>桥头发报</span><span>高地抵达 · 字轮复位</span></div></div>
+</article>
+<aside class="paper"><div class="paperhead"><span>行车附图</span><span>沿河支线</span></div>
+<img src="route.svg" alt="沿河支线示意图。桥头旧站位于河岸，临时停靠站位于右侧高地。">
+<div class="paperfoot"><small id="cuekind"></small><h2 id="gloss"></h2><p id="note"></p></div></aside>
+</section>
+<section class="inspection"><div><div class="overline"><i></i> 检修台　/　CASSETTE</div><h2>手拨一只字轮</h2><p>选一列，向前拨一齿。空格记作「␣」。<br>检修台独立于上方的播放记录。</p></div>
+<div class="bench"><div class="benchbar"><label for="wheel">检查列</label><select id="wheel" aria-label="检查哪一列"></select><button id="jog">向前拨一齿 ↻</button></div><div id="strip" class="strip"></div><p id="benchread" aria-live="polite"></p></div></section>
+<p id="announce" class="sr" aria-live="polite" aria-atomic="true"></p>
+</main><footer>潮线铁路　/　河岸区间 <span>虚构车站 · 分瓣字轮短篇</span></footer>
+<script src="story.js"></script><script src="mechanism.js"></script><script src="screen.js"></script></html>
