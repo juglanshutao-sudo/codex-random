@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""POSIX GNU make FIFO client. Task input and machine output use JSON Lines."""
+"""POSIX GNU make jobserver client. Task input and machine output use JSON Lines."""
 import argparse
 from collections import Counter
+import ctypes
+import errno
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -21,12 +24,30 @@ def auth_from(flags):
         word = re.sub(r"\\(.)", r"\1", match.group())
         if word == "--":
             break
-        if word.startswith("--jobserver-auth="):
+        if word.startswith(("--jobserver-auth=", "--jobserver-fds=")):
             auth = word.partition("=")[2]
     return auth
 
 
-class Fifo:
+class Jobserver:
+    pass_fds = ()
+
+    def watch(self):
+        self.readable = select.poll()
+        self.readable.register(self.read_fd, select.POLLIN)
+
+    def give(self, token):
+        if os.write(self.write_fd, token) != 1:
+            raise OSError("short write returning jobserver token")
+
+    def close(self):
+        os.close(self.write_fd)
+        os.close(self.read_fd)
+
+
+class Fifo(Jobserver):
+    kind = "fifo"
+
     def __init__(self, auth):
         if not auth.startswith("fifo:") or not auth[5:]:
             raise ValueError("expected GNU Make 4.4+ --jobserver-style=fifo")
@@ -40,8 +61,7 @@ class Fifo:
             if not os.path.samestat(info, os.fstat(self.write_fd)):
                 os.close(self.write_fd)
                 raise ValueError("jobserver path changed during open")
-            self.readable = select.poll()
-            self.readable.register(self.read_fd, select.POLLIN)
+            self.watch()
         except BaseException:
             os.close(self.read_fd)
             raise
@@ -55,13 +75,64 @@ class Fifo:
             raise OSError("jobserver FIFO closed")
         return token
 
-    def give(self, token):
-        if os.write(self.write_fd, token) != 1:
-            raise OSError("short write returning jobserver token")
 
-    def close(self):
-        os.close(self.write_fd)
-        os.close(self.read_fd)
+class InheritedPipe(Jobserver):
+    kind = "pipe"
+
+    def __init__(self, read_fd, write_fd):
+        if not (2 < read_fd <= 2**31 - 1 and 2 < write_fd <= 2**31 - 1):
+            raise ValueError("invalid inherited jobserver descriptors")
+        rinfo, winfo = os.fstat(read_fd), os.fstat(write_fd)
+        if not (stat.S_ISFIFO(rinfo.st_mode) and stat.S_ISFIFO(winfo.st_mode)):
+            raise ValueError("jobserver descriptors must be pipe endpoints")
+        # Linux exposes the same inode for both ends. POSIX need not expose it.
+        if sys.platform.startswith("linux") and not os.path.samestat(rinfo, winfo):
+            raise ValueError("jobserver descriptors must identify the same pipe")
+        rmode = fcntl.fcntl(read_fd, fcntl.F_GETFL) & os.O_ACCMODE
+        wmode = fcntl.fcntl(write_fd, fcntl.F_GETFL) & os.O_ACCMODE
+        if rmode != os.O_RDONLY or wmode != os.O_WRONLY:
+            raise ValueError("jobserver expects a read end followed by a write end")
+        self.read_fd, self.write_fd = read_fd, write_fd
+        self.pass_fds = (read_fd, write_fd)
+        self.watch()
+        self.byte = ctypes.create_string_buffer(1)
+        self.read = ctypes.CDLL(None, use_errno=True).read
+        self.read.argtypes = (ctypes.c_int, ctypes.c_void_p, ctypes.c_size_t)
+        self.read.restype = ctypes.c_ssize_t
+        signal.signal(signal.SIGALRM, lambda *_: None)
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGALRM})
+
+    def take(self):
+        if not self.readable.poll(0):
+            return None
+        # A competing reader can drain the pipe after poll. A periodic timer
+        # interrupts read even if its first tick landed just before the syscall.
+        # libc exposes EINTR; Python os.read would automatically restart here.
+        # The handler never raises: once read succeeds, the byte belongs to us.
+        signal.setitimer(signal.ITIMER_REAL, 0.025, 0.025)
+        try:
+            n = self.read(self.read_fd, self.byte, 1)
+            error = ctypes.get_errno()
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        if n == 1:
+            return self.byte.raw
+        if n == 0:
+            raise OSError("jobserver pipe closed")
+        if error in (errno.EINTR, errno.EAGAIN, errno.EWOULDBLOCK):
+            return None
+        raise OSError(error, os.strerror(error))
+
+
+def connect(auth):
+    if auth.startswith("fifo:"):
+        return Fifo(auth)
+    if not re.fullmatch(r"-?[0-9]+,-?[0-9]+", auth):
+        raise ValueError("expected GNU make FIFO or read_fd,write_fd jobserver")
+    read_fd, write_fd = map(int, auth.split(","))
+    if min(read_fd, write_fd) < 0:  # Make explicitly disabled this recipe's pipe.
+        return None
+    return InheritedPipe(read_fd, write_fd)
 
 
 def read_tasks(stream):
@@ -86,9 +157,9 @@ def read_tasks(stream):
 
 
 class Runner:
-    def __init__(self, tasks, fifo, jobs, events):
+    def __init__(self, tasks, server, jobs, events):
         self.tasks = tasks
-        self.fifo = fifo
+        self.server = server
         self.jobs = jobs
         self.events = events
         self.index = 0
@@ -109,7 +180,7 @@ class Runner:
 
     def release(self, line, slot, token):
         if token is not None:
-            self.fifo.give(token)
+            self.server.give(token)
         if slot == "implicit":
             self.implicit_busy = False
         self.event("release", line, slot, token)
@@ -121,12 +192,12 @@ class Runner:
     def launch(self):
         line, argv = self.tasks[self.index]
         token = None
-        if self.fifo and self.implicit_busy:
-            token = self.fifo.take()
+        if self.server and self.implicit_busy:
+            token = self.server.take()
             if token is None:
                 return False
-            slot = "fifo"
-        elif self.fifo:
+            slot = self.server.kind
+        elif self.server:
             slot = "implicit"
             self.implicit_busy = True
         else:
@@ -139,7 +210,8 @@ class Runner:
                 self.report(line, "skipped")
                 return True
             proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=sys.stderr,
-                                    start_new_session=True)
+                                    start_new_session=True,
+                                    pass_fds=self.server.pass_fds if self.server else ())
             self.active[proc] = (line, slot, token)
             self.event("start", line, slot, token, pid=proc.pid)
         except OSError as exc:
@@ -187,12 +259,12 @@ class Runner:
                 pending = self.index < len(self.tasks)
                 if not pending and not self.active:
                     break
-                if pending and (self.fifo or len(self.active) < self.jobs):
+                if pending and (self.server or len(self.active) < self.jobs):
                     if self.launch():
                         continue
-                # No blocking read: a released implicit seat must also wake progress.
-                if self.fifo and pending:
-                    self.fifo.readable.poll(25)
+                # Bounded waits: a released implicit seat must also wake progress.
+                if self.server and pending:
+                    self.server.readable.poll(25)
                 else:
                     time.sleep(0.025)
         finally:
@@ -213,11 +285,16 @@ def main():
     parser.add_argument("--jobs", type=int, help="standalone parallelism (default 1)")
     parser.add_argument("--events", type=Path, help="write slot events as JSONL")
     args = parser.parse_args()
-    auth = auth_from(os.environ.get("MAKEFLAGS", ""))
+    flags = os.environ.get("MAKEFLAGS", "")
+    compact = flags.partition(" ")[0]
+    # A + recipe is invoked even under make -n, -q or -t.
+    if compact.isalpha() and any(flag in compact for flag in "nqt"):
+        return int("q" in compact)
+    auth = auth_from(flags)
     if args.jobs is not None:
         if args.jobs < 1 or auth is not None or os.environ.get("MAKELEVEL", "0") not in ("", "0"):
             parser.error("--jobs requires standalone mode and a positive count")
-    fifo = None
+    server = None
     events = None
     try:
         if args.manifest == "-":
@@ -226,10 +303,10 @@ def main():
             with open(args.manifest, encoding="utf-8") as stream:
                 tasks = read_tasks(stream)
         if auth is not None:
-            fifo = Fifo(auth)
+            server = connect(auth)
         if args.events:
             events = args.events.open("x", encoding="utf-8")
-        runner = Runner(tasks, fifo, args.jobs or 1, events)
+        runner = Runner(tasks, server, args.jobs or 1, events)
         for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
             signal.signal(sig, runner.interrupt)
         return runner.run()
@@ -237,8 +314,8 @@ def main():
         print(f"seats: {exc}", file=sys.stderr)
         return 2
     finally:
-        if fifo:
-            fifo.close()
+        if server:
+            server.close()
         if events:
             events.close()
 

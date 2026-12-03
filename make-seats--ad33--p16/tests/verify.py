@@ -1,9 +1,11 @@
 """Run with Python 3 from any directory. Emit one JSON evidence record per case."""
 from collections import Counter
+import fcntl
 import json
 import os
 from pathlib import Path
 import platform
+import select
 import signal
 import subprocess
 import sys
@@ -55,10 +57,10 @@ def verify_events(events):
     assert not held
 
 
-def siblings(work):
+def siblings(work, style="fifo"):
     for name in ("alpha", "beta"):
         write_manifest(work / (name + ".jsonl"), [LEAF + [name]] * 8)
-    args = ["make", "--no-print-directory", "--jobserver-style=fifo", "-j3",
+    args = ["make", "--no-print-directory", f"--jobserver-style={style}", "-j3",
             "-f", "../tests/Makefile", "both"]
     run = call(args, cwd=work, env=clean_env(work))
     assert run.returncode == 0 and not run.stderr, (run.returncode, run.stderr)
@@ -72,28 +74,42 @@ def siblings(work):
         assert results[-1]["counts"] == {"ok": 8}
         eventsets[name] = rows((work / (name + ".events")).read_text())
         verify_events(eventsets[name])
-    emit("siblings", command=args, observed_peak=3, independently_measured=trace, events=eventsets)
+    assert any(e["slot"] == style for events in eventsets.values() for e in events)
+    emit("siblings", style=style, command=args, observed_peak=3, independently_measured=trace, events=eventsets)
 
 
 def available(fd):
+    poller = select.poll()
+    poller.register(fd, select.POLLIN)
+    if not poller.poll(0):
+        return b""
     try:
         return os.read(fd, 4096)
     except BlockingIOError:
         return b""
 
 
-def private(work, interrupt=False, empty=False):
+def private(work, interrupt=False, empty=False, style="fifo"):
     initial = b"" if empty else bytes.fromhex("00ff37")
     pipe = work / "token pool"
-    os.mkfifo(pipe)
-    # The harness holds both ends as the make process would.
-    read_fd = os.open(pipe, os.O_RDONLY | os.O_NONBLOCK)
-    write_fd = os.open(pipe, os.O_WRONLY | os.O_NONBLOCK)
+    inherited = ()
+    if style == "fifo":
+        os.mkfifo(pipe)
+        read_fd = os.open(pipe, os.O_RDONLY | os.O_NONBLOCK)
+        write_fd = os.open(pipe, os.O_WRONLY | os.O_NONBLOCK)
+        auth = r"fifo:token\ pool"
+    else:
+        read_fd, write_fd = os.pipe()
+        inherited = (read_fd, write_fd)
+        auth = f"{read_fd},{write_fd}"
+    def flags():
+        return [fcntl.fcntl(fd, fcntl.F_GETFL) for fd in (read_fd, write_fd)]
+    before_flags = flags()
     os.write(write_fd, initial)
     os.mkfifo(work / "control.pipe")
     gate = os.open(work / "control.pipe", os.O_RDWR | os.O_NONBLOCK)
     env = clean_env(work)
-    env["MAKEFLAGS"] = r"-j4 --jobserver-auth=fifo:obsolete --jobserver-auth=fifo:token\ pool -- VAR=--jobserver-auth=no"
+    env["MAKEFLAGS"] = f"-j4 --jobserver-auth=fifo:obsolete --jobserver-auth={auth} -- VAR=--jobserver-auth=no"
     control = LEAF + ["control"]
     missing = ["./absent-test-program"]
     bad = [sys.executable, "-c", "raise SystemExit(23)"]
@@ -103,7 +119,7 @@ def private(work, interrupt=False, empty=False):
         tasks.append(control)
     write_manifest(work / "tasks", tasks)
     p = subprocess.Popen(SEATS + ["--events", "events", "tasks"], cwd=work, env=env,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, pass_fds=inherited)
     try:
         mid = b""
         if not empty:
@@ -112,6 +128,7 @@ def private(work, interrupt=False, empty=False):
                 if time.monotonic() > deadline or p.poll() is not None:
                     raise RuntimeError("four-leaf control barrier timed out")
                 time.sleep(0.01)
+            assert flags() == before_flags
             mid = available(read_fd)
             assert not mid
             if interrupt:
@@ -136,9 +153,10 @@ def private(work, interrupt=False, empty=False):
         if empty:
             assert all(row["slot"] == "implicit" for row in events)
         else:
-            assert next(row for row in events if row["line"] == 2)["slot"] == "fifo"
+            assert next(row for row in events if row["line"] == 2)["slot"] == style
         case = "empty_pool" if empty else ("term" if interrupt else "launch_failure")
-        emit(case, before_hex=initial.hex(), at_barrier_hex=mid.hex() if not empty else None,
+        assert flags() == before_flags
+        emit(case, style=style, initial_fd_flags=before_flags, final_fd_flags=flags(), before_hex=initial.hex(), at_barrier_hex=mid.hex() if not empty else None,
              after_hex=final.hex(), results=results, events=events)
     finally:
         if p.poll() is None:
@@ -160,7 +178,7 @@ def cli(work):
     for label, flags, data, options in (
         ("invalid_late_row", "", json.dumps(cmd) + "\n{", []),
         ("invalid_argv", "", '[""]', []),
-        ("pipe_format", "--jobserver-auth=3,4", json.dumps(cmd), []),
+        ("closed_pipe_descriptors", "--jobserver-auth=3,4", json.dumps(cmd), []),
         ("unavailable_fifo", "--jobserver-auth=fifo:missing", "", []),
         ("regular_file", "--jobserver-auth=fifo:tasks", "", []),
         ("conflicting_jobs", "--jobserver-auth=fifo:none", "", ["--jobs", "2"]),
