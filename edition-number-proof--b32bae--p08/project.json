@@ -6,7 +6,7 @@
   "title": "封底书号校样 · Edition Number Proof",
   "category": "C",
   "core_mechanism": "ISBN 范围 XML 两层闭区间分段，登记、封底与 EAN 的跨 SKU 错配定位，以及同快照下按 SKU 联结初稿和改稿的逐项交接。",
-  "status": "V3_pending_independent_retest",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 48108 --bind 127.0.0.1",
@@ -40,5 +40,7 @@
     "https://www.loc.gov/marc/bibliographic/bd020.html",
     "https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry",
     "https://isbnlib.readthedocs.io/en/latest/info.html"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P08/README.md",
+  "tested_commit": "f4e3be4ed45194333d8e3f784055934c7aece41a"
 }

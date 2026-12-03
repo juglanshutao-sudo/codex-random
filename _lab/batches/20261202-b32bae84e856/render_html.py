@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from urllib.parse import quote
-from gallery import HERE, ROOT, REGISTRATION, CATEGORIES
+from gallery import HERE, ROOT, REGISTRATION, CATEGORIES, HIGHLIGHTS
 
 
 def relative_file(directory, name):
@@ -53,6 +53,8 @@ def collect():
                            accepted=accepted.get("accepted") is True,
                            mechanism=meta.get("core_mechanism",""), run=meta.get("run",""),
                            demo=relative_file(directory,meta.get("demo")),
+                           sample=relative_file(directory,HIGHLIGHTS[slot]["path"]),
+                           sample_label=HIGHLIGHTS[slot]["label"],
                            readme=relative_file(directory,"README.md") or "briefs/"+slot+".md",
                            path=item["path"], review=accepted.get("review",""),
                            **preview(directory, meta.get("demo",""))))

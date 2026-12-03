@@ -6,6 +6,7 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 REGISTRATION = json.loads((HERE / "registration.json").read_text())
+HIGHLIGHTS = json.loads((HERE / "highlights.json").read_text())
 CATEGORIES = dict(A="视觉与交互", B="游戏", C="实用软件", D="创作工具",
                   E="AI 工作流", F="工程与科研", G="基础系统")
 
@@ -40,6 +41,10 @@ def gallery():
         demo = data.get("demo")
         if isinstance(demo, str) and (project / demo).is_file():
             links.append(f"[体验]({rel}{quote(demo)})")
+        sample = HIGHLIGHTS[slot]
+        if not (project / sample["path"]).is_file():
+            raise FileNotFoundError(sample["path"])
+        links.append(f"[{sample['label']}]({rel}{quote(sample['path'])})")
         state = reviews.get(slot, {})
         for key, label in (("review", "评审"), ("sample", "样例")):
             value = state.get(key)

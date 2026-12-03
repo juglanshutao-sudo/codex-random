@@ -29,7 +29,7 @@ function detail(p){
   if(!p)return;
   for(const [id,val] of Object.entries({slot:p.slot,group:p.category,stage:p.stage,title:p.title,mechanism:p.mechanism})){get(id).textContent=val;}
   get("actions").replaceChildren();
-  addLink("打开演示",p.demo); addLink("源码与说明",p.readme); addLink("独立评审",p.review);
+  addLink("打开演示",p.demo); addLink(p.sample_label,p.sample); addLink("源码与说明",p.readme); addLink("独立评审",p.review);
   const preview=get("preview"); preview.replaceChildren();
   if(p.image){const img=document.createElement("img"); img.src=p.image;img.alt=p.title+"的运行画面或实验输出";preview.append(img);}
   else if(p.excerpt){const pre=document.createElement("pre");pre.textContent=p.excerpt;preview.append(pre);}

@@ -134,6 +134,108 @@
     "tested_tree": "6a35d86663b5217ce84f9902fb0e99aca1663d99",
     "conclusion": "论文完整附件得到 12 个结构和一块出版元数据。独立数值基准验证了可行相关区间，演示中的 0.10 Å³ 与一段连续相关系数相容。"
   },
+  "P08": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "briefs/P08.md",
+    "owner": "/root/p08",
+    "reviewers": [
+      "/root/review_ui_a"
+    ],
+    "reports": [
+      "reviews/P08/product-final.md"
+    ],
+    "review": "reviews/P08/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "f4e3be4ed45194333d8e3f784055934c7aece41a",
+    "tested_tree": "dac82cce93307596cb6c6342b9849ebe3d994a5e",
+    "conclusion": "初校与改稿按 SKU 核对，保留书号原串的空白和文件散列。七个样本中两项消除、三项待核、两项持续相符，漏交与修改登记基准分别标注。"
+  },
+  "P09": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p09",
+    "reviewers": [
+      "/root/review_ui_a"
+    ],
+    "reports": [
+      "reviews/P09/product-final.md"
+    ],
+    "review": "reviews/P09/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "f4e3be4ed45194333d8e3f784055934c7aece41a",
+    "tested_tree": "179eceaa5d19c7e824af43ae4e3817df1bb1ff89",
+    "conclusion": "64 步反向针谱在八张 A4 上连续且无空白页。矛盾样本保留两种只需复核一处的方案，重新观测与导出重开后可区分具体漏步。"
+  },
+  "P10": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p10",
+    "reviewers": [
+      "/root/review_ui_b"
+    ],
+    "reports": [
+      "reviews/P10/product-final.md"
+    ],
+    "review": "reviews/P10/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "321a1f93a7759a59a7974384f42eb1a3559f9639",
+    "tested_tree": "0329c7ddd14f9988bed7cecb8d046160624bc2ef",
+    "conclusion": "单脚承重时不能无依据地移动该脚或释放另一脚。跨小节 A/B 循环、分数拍端点与导出的原动作编号在重开后保持一致。"
+  },
+  "P11": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p11",
+    "reviewers": [
+      "/root/review_ui_b"
+    ],
+    "reports": [
+      "reviews/P11/product-final.md"
+    ],
+    "review": "reviews/P11/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "321a1f93a7759a59a7974384f42eb1a3559f9639",
+    "tested_tree": "12f01fc9acfc72624b09381f9b3ea24f6f980eae",
+    "conclusion": "修饰键交错不再丢失已录按键的释放。两次独立核对覆盖 361 组事件流和 38 次边界搜索，能分别解释改映射与移动边沿产生的主机输出。"
+  },
+  "P12": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p12",
+    "reviewers": [
+      "/root/review_ui_b"
+    ],
+    "reports": [
+      "reviews/P12/product-final.md"
+    ],
+    "review": "reviews/P12/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "321a1f93a7759a59a7974384f42eb1a3559f9639",
+    "tested_tree": "35e4dc60ad1a3b9c547f1da7786d557673010c9f",
+    "conclusion": "交换两颗星的输入仍导出北纬 89.86°、东经 23° 的唯一切点。第三星误差区间可分离、相接或重叠，试用共同读数会保留两处候选。"
+  },
+  "P13": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p13",
+    "reviewers": [
+      "/root/review_ui_a"
+    ],
+    "reports": [
+      "reviews/P13/product-final.md"
+    ],
+    "review": "reviews/P13/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "f4e3be4ed45194333d8e3f784055934c7aece41a",
+    "tested_tree": "1c8b9b9549613b67c175c46b127186e28e851711",
+    "conclusion": "重选当前章保留进度。精确最短提示与独立广度优先搜索的 143 个可还起局一致；有 18 个提款布局的最优走法短于原参考路线。"
+  },
   "P14": {
     "accepted": true,
     "exploration": false,
@@ -150,5 +252,39 @@
     "tested_commit": "98f21f729f6291d87e55a71e3f2f9cdcced14be6",
     "tested_tree": "ee0341e50f4bf07cae15bee93cbcc6312cf6744c",
     "conclusion": "独立重开自选种子的全部八个文件一致；一孔移动半度后重复时间从 12.5 ms 变为 100 ms，两段 PCM 的最强峰同为 560 Hz。"
+  },
+  "P15": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p15",
+    "reviewers": [
+      "/root/review_ui_a"
+    ],
+    "reports": [
+      "reviews/P15/product-final.md"
+    ],
+    "review": "reviews/P15/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "f4e3be4ed45194333d8e3f784055934c7aece41a",
+    "tested_tree": "dd5dab9b7343970e248d1fe05b1d8ac3278cb3cd",
+    "conclusion": "五张 A4 纸样均保留完整的 60 字符题名。独立核对闭合接缝与交替胶线，PDF 的双轴 50 mm 方尺实测为 49.9992 × 49.9991 mm。"
+  },
+  "P16": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p16",
+    "reviewers": [
+      "/root/review_ui_b"
+    ],
+    "reports": [
+      "reviews/P16/product-final.md"
+    ],
+    "review": "reviews/P16/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "321a1f93a7759a59a7974384f42eb1a3559f9639",
+    "tested_tree": "2f6c7d58f2d0a66f003974a2cf28948354bae559",
+    "conclusion": "未解释的支绳保留原状，其余独立的账目仍能判出 101＋29≠131。分组候选、矛盾和原记录在手机导出、桌面重开后保留。"
   }
 }

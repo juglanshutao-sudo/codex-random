@@ -73,3 +73,7 @@ python tests/print_pages.py
 - [四色纸带操作单](examples/paper-strip-sheet.html) 可打印剪裁。已逐行读图并核对 CTC 的上层线与尾序。本次未做实体纸带试织。
 
 作者为 20261202-b32bae84e856 / P09。
+
+## 独立验收
+
+64 步反向针谱在八张 A4 上连续且无空白页。矛盾样本保留两种只需复核一处的方案，重新观测与导出重开后可区分具体漏步。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P09/README.md)

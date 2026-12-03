@@ -6,7 +6,7 @@
   "title": "支撑谱 · 单人舞谱的支撑与姿态",
   "category": "D",
   "core_mechanism": "用有理数拍位及四个谱栏编译足部接触、承接、释放、持重与空中姿态，联动谱页、足印和拍位表",
-  "status": "V3 待独立复验",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 48110 --bind 127.0.0.1",
@@ -18,5 +18,7 @@
     "分数拍",
     "离线编辑",
     "跨小节片段排练"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P10/README.md",
+  "tested_commit": "321a1f93a7759a59a7974384f42eb1a3559f9639"
 }

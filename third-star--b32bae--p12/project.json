@@ -6,7 +6,7 @@
   "title": "第三颗星 · 等高度圈球面实验台",
   "category": "F",
   "core_mechanism": "双测高平面求球面交点，精确角距退化分类，第三星有界读数区间择测与角残差检验",
-  "status": "V3 待独立复验",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 48112 --bind 127.0.0.1",
@@ -19,5 +19,7 @@
     "教学模拟",
     "读数区间",
     "可保证区分"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P12/README.md",
+  "tested_commit": "321a1f93a7759a59a7974384f42eb1a3559f9639"
 }

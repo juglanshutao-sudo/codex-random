@@ -52,3 +52,7 @@ python tests/flow.py
 python tests/paper.py
 python tests/packet_audit.py evidence/v3/limit
 ```
+
+## 独立验收
+
+五张 A4 纸样均保留完整的 60 字符题名。独立核对闭合接缝与交替胶线，PDF 的双轴 50 mm 方尺实测为 49.9992 × 49.9991 mm。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P15/README.md)

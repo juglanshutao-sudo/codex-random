@@ -73,7 +73,7 @@ PYTHONDONTWRITEBYTECODE=1 python tests/browser.py
 
 [实际导出的双输入记录](examples/recording-rule-comparison.json) 收录了一段 Chromium 键区录入和一次单边沿编辑。打开后，原始 JKL→Tab 命中。只将该规则换为 JKL→Enter，完全相同的输入会发 Enter。随后把 L 的按下移到 K 的 80 ms 窗口外一毫秒，输入变化使主机收到 Esc 和普通 L。对照分别指出首个分歧的动作、时刻及第几个输入边沿发生改变。[工作流原始输出](evidence/v3-workflow.json) 保存此次实际输入、C 参考流、邻接边界和重开结果。[桌面页面](evidence/v3-comparison-desktop.png) 和[窄屏页面](evidence/v3-comparison-narrow.png) 均为该实验的 Chromium 实拍。
 
-本轮还逐毫秒遍历 38 组搜索，以原始 QMK C 文件独立确定候选变化，比较搜索是否有解、最近边界的两边及完整输出。[差分计数](evidence/v3-boundary-oracle.json) 包含实际运行过的有效 C 轨迹数。已有 361 组整流验证也可重跑。仍未验证真实键盘扫描和 USB 延迟。V3 待独立复验。
+本轮还逐毫秒遍历 38 组搜索，以原始 QMK C 文件独立确定候选变化，比较搜索是否有解、最近边界的两边及完整输出。[差分计数](evidence/v3-boundary-oracle.json) 包含实际运行过的有效 C 轨迹数。已有 361 组整流验证也可重跑。仍未验证真实键盘扫描和 USB 延迟。V3 已通过独立复验。
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python tests/recording.py
@@ -82,3 +82,7 @@ PYTHONDONTWRITEBYTECODE=1 python tests/boundary-oracle.py
 ```
 
 前两项使用同一 48111 端口，请按顺序运行。工作流脚本用每次真实录到的时间刷新双输入示例和 V3 截图，时刻可随机器调度变化；毫秒边界由该次 K 的按下时刻和 80 ms 窗口重新计算。
+
+## 独立验收
+
+修饰键交错不再丢失已录按键的释放。两次独立核对覆盖 361 组事件流和 38 次边界搜索，能分别解释改映射与移动边沿产生的主机输出。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P11/README.md)

@@ -5,7 +5,7 @@
   "title": "借还街区",
   "category": "B",
   "core_mechanism": "在连通无向街区图上安放拨款并承诺额度，对手可重复选点提款，玩家通过可逆的整数拉普拉斯借贷清债。",
-  "status": "v3_ready_for_independent_review",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "index.html",
   "run": "python -m http.server 48113 --bind 127.0.0.1",
@@ -36,5 +36,7 @@
     "evidence/v3/strategy-desktop.png",
     "evidence/v3/strategy-mobile.png",
     "evidence/v3/bankrupt-mobile.png"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P13/README.md",
+  "tested_commit": "f4e3be4ed45194333d8e3f784055934c7aece41a"
 }

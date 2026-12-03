@@ -74,3 +74,7 @@ python tests/tangent_oracle.py
 node tests/planning.cjs
 python tests/browser.py
 ```
+
+## 独立验收
+
+交换两颗星的输入仍导出北纬 89.86°、东经 23° 的唯一切点。第三星误差区间可分离、相接或重叠，试用共同读数会保留两处候选。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P12/README.md)
