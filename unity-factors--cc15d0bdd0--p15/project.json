@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-cc15d0bdd0",
+  "project_id": "20261202-cc15d0bdd0-P15",
+  "slot": "P15",
+  "owner": "/root/p15",
+  "title": "单位根拆账",
+  "category": "G",
+  "project_path": "unity-factors--cc15d0bdd0--p15",
+  "purpose": "代数学生从整数多项式读出单位根阶数与重数",
+  "main_user_action": "输入整数系数及调查阶范围，输出圆分因子重数、精确余因子、可独立核验的乘积证书",
+  "core_mechanism": "用 x^n−1 的整除递推构造圆分因子、反复整除原式并核验乘积与余因子；限定搜索范围",
+  "distinct_from_related_projects": "root-census是实根隔离和平方自由分解，本作确定单位根的阶与重数",
+  "exploration": false,
+  "demand_driven": false,
+  "version": "V1",
+  "status": "V1 已实现，独立审查中",
+  "review": "../_lab/batches/20261202-cc15d0bdd0/reviews/P15/",
+  "run": "python3 -B unity.py examples/mixed.json | python3 -B verify.py --explain examples/mixed.json -",
+  "demo": "examples/mixed.certificate.json"
+}
