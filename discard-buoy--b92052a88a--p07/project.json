@@ -1,0 +1,24 @@
+{
+  "title": "帆船联赛弃分复核簿",
+  "category": "C",
+  "core_mechanism": "Exact Appendix A exclusion and A8 tie decisions, keyed decision diffs across corrections, and prefix replay with declared allowance schedules.",
+  "keywords": [
+    "regatta scoring",
+    "series ties",
+    "discard",
+    "A8.1",
+    "A8.2",
+    "帆船系列赛"
+  ],
+  "project_id": "20261202-b92052a88a-P07",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python buoy.py rank examples/club.json examples/club.csv",
+  "demo": "evidence/club-history.txt",
+  "review": "REVIEW.md",
+  "reviewed_commit": "a67f962d794f010b7002bead28863917905f959e",
+  "independent_reviewers": [
+    "/root"
+  ]
+}

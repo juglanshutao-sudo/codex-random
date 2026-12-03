@@ -1,0 +1,51 @@
+{
+  "settings": 60,
+  "rows": 1740,
+  "matching_real_endpoints": 1740,
+  "max_binary64_abs_error_against_formula": 8.881784197001252e-16,
+  "max_binary32_abs_error_against_formula": 2.384185791015625e-7,
+  "main": {
+    "x": 2,
+    "alpha": 1,
+    "h": 1e-20,
+    "truth": 4,
+    "cs_b": 5,
+    "imaginaries": [
+      1e-20,
+      4e-20,
+      -1e-20,
+      2e-20,
+      1e-20,
+      1e-20,
+      5e-20
+    ]
+  },
+  "invisible_directions": [
+    {
+      "y": 0,
+      "delta": 0.0009765625,
+      "dx": [
+        4,
+        0
+      ],
+      "di": [
+        4,
+        0
+      ],
+      "gap": 0
+    },
+    {
+      "y": 0.125,
+      "delta": 0.0009765625,
+      "dx": [
+        4,
+        0.25
+      ],
+      "di": [
+        4,
+        1.25
+      ],
+      "gap": 1
+    }
+  ]
+}

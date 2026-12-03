@@ -1,0 +1,34 @@
+{
+  "name": "Cancellation study",
+  "units": "mm",
+  "totalEase": 0,
+  "outOfRange": 2,
+  "sections": [
+    {
+      "from": "Front",
+      "to": "Shoulder",
+      "capLength": 58,
+      "armLength": 50,
+      "ease": 8,
+      "range": [
+        0,
+        0
+      ],
+      "miss": 8,
+      "status": "over"
+    },
+    {
+      "from": "Shoulder",
+      "to": "Back",
+      "capLength": 42,
+      "armLength": 50,
+      "ease": -8,
+      "range": [
+        0,
+        0
+      ],
+      "miss": -8,
+      "status": "short"
+    }
+  ]
+}

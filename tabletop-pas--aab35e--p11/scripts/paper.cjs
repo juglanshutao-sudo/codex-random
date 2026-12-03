@@ -1,0 +1,34 @@
+'use strict';
+function paperScore(S,part) {
+  const full=part==='both', label=full?'合谱':S.labels[part]+'手分谱';
+  const css='*{box-sizing:border-box}html{color:#24281f;background:#eae6d8;font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif}body{margin:0}.sheet{max-width:1080px;margin:24px auto;background:#fffef7;padding:34px 40px;border-top:5px solid #313829}header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid;padding-bottom:8px}h1{font-family:serif;font-size:34px;margin:0}h2{font-size:24px;margin:14px 0 5px}p{line-height:1.5;margin:8px 0}table{border-collapse:collapse;width:100%;text-align:left;margin:16px 0}th,td{border-bottom:1px solid #aaa895;padding:7px 9px;vertical-align:top}th{font-size:.85em}td:first-child,td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}small{font-size:.84em}.tools{max-width:1080px;margin:16px auto;color:#24281f}a,button{color:inherit;padding:7px}.pose{font-size:.88em}.line{border-top:1px solid;padding-top:8px}@page{size:A4 landscape;margin:12mm}@media print{html,body{background:white;font-size:10pt}.sheet{border:0;margin:0;padding:0;max-width:none;break-after:page}.sheet:last-child{break-after:auto}.tools{display:none}h1{font-size:23pt}h2{font-size:16pt}td,th{padding:2mm}table{margin:3mm 0}p{margin:2mm 0}}@media screen and (max-width:600px){.sheet{padding:15px 10px}table{font-size:13px;line-height:1.45}td,th{padding:5px 3px}header{align-items:flex-start;flex-direction:column;gap:2px}h1{font-size:27px}}';
+  const pose=s=>'笔心 ('+s.x.toFixed(1)+'，'+s.y.toFixed(1)+') cm · 笔角 '+Math.round(s.a)+'° · '+S.contact(s);
+  const sheets=S.sections.map((sec,i)=>{
+    const es=S.events.filter(e=>e.section===i), clock=t=>Math.floor(t/60)+'′'+String(Math.round(t%60)).padStart(2,'0')+'″';
+    const rows=es.map(e=>'<tr><td>'+S.count(e)+'</td><td>'+e.beats+'</td><td>'+S.move(e)+'</td>'+(full||part==='L'?'<td>'+S.cue(e,'L')+'</td>':'')+(full||part==='R'?'<td>'+S.cue(e,'R')+'</td>':'')+'<td>'+S.contact(e.to)+'</td></tr>').join('');
+    return '<section class="sheet"><header><h1>交班　／　'+label+'</h1><span>铅笔双手桌舞　·　'+(i+1)+' / 6</span></header><h2>'+['一','二','三','四','五','六'][i]+'　'+sec.name+'</h2><p>'+sec.direction+'</p><p><b>本段 16 拍</b>　演出 48 BPM，从 '+clock(S.seconds(sec.start,'stage'))+' 起　／　慢练 36 BPM，从 '+clock(S.seconds(sec.start,'study'))+' 起</p><p class="pose">入段　'+pose(es[0].from)+'</p><table><thead><tr><th>落在第几拍</th><th>时值</th><th>动作</th>'+(full||part==='L'?'<th>甲 · 左席右手</th>':'')+(full||part==='R'?'<th>乙 · 右席左手</th>':'')+'<th>拍尾接触</th></tr></thead><tbody>'+rows+'</tbody></table><p class="pose">出段　'+pose(es[es.length-1].to)+'</p><p class="line"><b>读法</b>　从 1 数到 16。「4 后半」从第 4 拍的后半拍开始。接手在该动作末端落指，让手在该动作开端松指。保持原来握点，直到写明让手。</p><small>两人并排，桌垫的座位边朝向自己。笔侧朝桌面，笔尖向右，水平为 0°。坐标从桌垫左上向右、向下量。两握点各离笔心 4.5 cm。</small></section>';
+  }).join('');
+  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交班 / '+label+'</title><style>'+css+'</style><body><nav class="tools"><a href="../index.html">返回排练</a> <button type="button" onclick="window.print()">打印'+label+'</button></nav>'+sheets+'</body></html>';
+}
+function paperMat(S){return "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>交班 / 桌垫</title><style>*{box-sizing:border-box}body{margin:18px;font:16px/1.6 system-ui,\"Microsoft YaHei\",sans-serif;color:#28382e}nav{margin-bottom:18px}a,button{color:inherit;padding:5px 9px}svg{width:min(240mm,100%);height:auto;display:block}p{max-width:240mm}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}nav{display:none}svg{width:240mm;height:150mm}p{font-size:10pt;margin:2mm 0}}</style><body><nav><a href=\"../index.html\">返回排练</a><button type=\"button\" onclick=\"window.print()\">打印桌垫</button></nav>"+S.matSVG()+"<p>以 100%／实际尺寸打印到 A4 横向纸。用尺测左下方校准线，应为 5 cm。把笔心放在「西」十字，笔尖向右。甲坐左席，乙坐右席。缩放时需同比例调整笔长、握点间距和各站距离。</p></body></html>";}
+function practiceCard(S) {
+  const clock=beat=>{const r=S.reading(beat);return '第 '+r.number+' 拍 · '+r.half;};
+  const actor={L:'甲',R:'乙'};
+  function diagram(beat) {
+    const f=S.at(beat), edge=[S.point(f.s,-7.5),S.point(f.s,7.5)];
+    const xy=point=>point.map(v=>(v*10).toFixed(2));
+    const [a,b]=edge.map(xy);
+    let shapes='<path d="M'+a.join(' ')+' L'+b.join(' ')+'" stroke="#ad7527" stroke-width="5" stroke-linecap="round"/>';
+    for(const h of ['L','R']){
+      const [x,y]=xy(f.hands[h]), color=h==='L'?'#355548':'#92482f';
+      shapes+='<circle cx="'+x+'" cy="'+y+'" r="4.5" stroke="'+color+'" fill="'+(f.s[h]?color:'#fffcf0')+'" stroke-width="2"/><text x="'+x+'" y="'+(+y+16)+'" text-anchor="middle" fill="'+color+'" font-size="12">'+actor[h]+'</text>';
+    }
+    return '<svg viewBox="0 32 240 118" role="img" aria-label="'+S.contact(f.s)+'"><path d="M0 80h240" stroke="#c1b99e" stroke-dasharray="4 4"/>'+shapes+'</svg>';
+  }
+  const blocks=S.lessons.map(l=>{
+    const frames=[[l.begin,'摆位'],[(l.touch+l.release)/2,'双方留指'],[l.release+.125,'原手让开'],[l.end,'接稳']];
+    return '<section><h2>'+l.title+'　／　共握 '+(l.release-l.touch)+' 拍</h2><p>'+l.setup+'</p><div class="strip">'+frames.map(([t,label],i)=>'<figure>'+diagram(t)+'<figcaption><b>'+label+'</b>　'+(i===3?'片段结束':clock(t))+'<br>'+S.contact(S.at(t).s)+'</figcaption></figure>').join('')+'</div></section>';
+  });
+  return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交班 / 两次交班练习卡</title><style>*{box-sizing:border-box}body{background:#faf7e9;color:#29372d;max-width:1020px;margin:20px auto;padding:0 16px;font:15px/1.6 system-ui,sans-serif}a,button{color:inherit;padding:5px 9px}h1,h2{font-family:serif;margin:8px 0}h1{font-size:36px}h2{font-size:23px}p{margin:4px 0}section{border-top:1px solid #646d59;margin:13px 0 0;padding:7px 0}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}figure{padding:4px 6px;margin:0;background:#eee9d8}figure svg{display:block;width:100%;height:auto}figcaption{font-size:13px}footer{margin:10px 0}@media(max-width:580px){.strip{grid-template-columns:repeat(2,1fr)}}@page{size:A4 landscape;margin:12mm}@media print{nav{display:none}body{margin:0;padding:0;font-size:10pt;max-width:none;background:white}.strip{grid-template-columns:repeat(4,1fr)}figure svg{height:28mm}h1{font-size:21pt}h2{font-size:15pt}section{break-inside:avoid;margin:2mm 0}figcaption{font-size:9pt}}</style><body><nav><a href="../index.html">返回排练</a> <button onclick="window.print()">打印练习卡</button></nav><h1>两次交班</h1><p>一人一指。先看四格，再把眼睛移到桌垫，两人静默共数。实心是接触，空心是离开。格下数字是截图时的当前拍。</p>'+blocks.join('')+'<footer>互换角色再做一次：接手人感到旧手离开时，说出刚才共同握住的是半拍还是两拍。慢谱 36 BPM。</footer></body></html>';
+}
+if(typeof module!=='undefined' && module.exports) module.exports={paperScore,paperMat,practiceCard};

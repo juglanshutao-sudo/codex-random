@@ -1,0 +1,27 @@
+{
+  "input": {
+    "capacity": 1,
+    "low": 1,
+    "high": 2,
+    "p": "1e-162",
+    "rho": 0,
+    "group": 1,
+    "empty": 0,
+    "excess": "1e12"
+  },
+  "method": "V8 BigInt exact-rational enumeration; two independent Bernoulli trials",
+  "probability_two_exponent": -324,
+  "cost_two_exponent": -312,
+  "best": [
+    1
+  ],
+  "v1_ieee_cost": 0,
+  "mobile_column_order": [
+    "订位人数",
+    "期望损失",
+    "空席概率",
+    "超额概率",
+    "期望空席",
+    "期望超额"
+  ]
+}

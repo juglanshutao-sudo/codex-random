@@ -1,0 +1,23 @@
+{
+  "title": "穿筘配线单",
+  "category": "C",
+  "core_mechanism": "按经线总数、目标密度和筘容量求可行整数齿数，按精确有理数密度误差与穿线周期排序，以平衡累计取整生成居中的逐齿经线号施工单。 支持多经密替代查表，逐筘列实际幅宽、循环穿法与次数，并导出所选目标的完整工作单。",
+  "keywords": [
+    "穿筘",
+    "sleying",
+    "reed substitution",
+    "sett",
+    "经线分配"
+  ],
+  "project_id": "20261202-b92052a88a-P05",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python dent.py examples/studio-16.json",
+  "demo": "evidence/studio-sheet.txt",
+  "review": "REVIEW.md",
+  "reviewed_commit": "36566f916cb09cff4b7cc9256a936306e324eac0",
+  "independent_reviewers": [
+    "/root"
+  ]
+}

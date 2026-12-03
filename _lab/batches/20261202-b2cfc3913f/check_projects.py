@@ -24,7 +24,7 @@ SPECIAL = {
 def check(project, source, temporary):
     slot, path = project["slot"], project["path"]
     tree = subprocess.check_output(["git", "rev-parse", f"{source}:{path}"], text=True, cwd=ROOT).strip()
-    archive = subprocess.check_output(["git", "archive", source, "--", path], cwd=ROOT)
+    archive = subprocess.check_output(["git", "archive", "--prefix=" + path + "/", tree], cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
         bundle.extractall(temporary, filter="data")
     commands = SPECIAL.get(slot, [[sys.executable, "-B", "-m", "unittest", "-q"]])

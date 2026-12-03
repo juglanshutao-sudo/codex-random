@@ -1,0 +1,86 @@
+{
+  "title": "Relay calibration ramp",
+  "version": "4.24",
+  "points": 12,
+  "x_unit": "1/CM",
+  "y_unit": "ABSORBANCE",
+  "x_factor": "2",
+  "y_factor": "0.025",
+  "bundle_schema": "ordinate-relay/1",
+  "factor_sources": {
+    "XFACTOR": {
+      "text": "2",
+      "line": 8
+    },
+    "YFACTOR": {
+      "text": "0.025",
+      "line": 9
+    }
+  },
+  "first_x": "4000",
+  "last_x": "3978",
+  "delta_x": "-2",
+  "missing": 0,
+  "y_checks": 3,
+  "records": [
+    {
+      "line": 16,
+      "point": 1,
+      "encoded_x": "2000",
+      "actual_x": "4000",
+      "expected_x": "4000",
+      "x_error": "0",
+      "raw_y_check": null,
+      "added": 5,
+      "tokens": {
+        "SQZ": 1,
+        "DIF": 1,
+        "DUP": 1
+      }
+    },
+    {
+      "line": 17,
+      "point": 5,
+      "encoded_x": "1996",
+      "actual_x": "3992",
+      "expected_x": "3992",
+      "x_error": "0",
+      "raw_y_check": "4",
+      "added": 5,
+      "tokens": {
+        "SQZ": 1,
+        "DIF": 2,
+        "DUP": 2
+      }
+    },
+    {
+      "line": 18,
+      "point": 10,
+      "encoded_x": "1991",
+      "actual_x": "3982",
+      "expected_x": "3982",
+      "x_error": "0",
+      "raw_y_check": "-2",
+      "added": 2,
+      "tokens": {
+        "SQZ": 1,
+        "DIF": 1,
+        "DUP": 1
+      }
+    },
+    {
+      "line": 19,
+      "point": 12,
+      "encoded_x": "1989",
+      "actual_x": "3978",
+      "expected_x": "3978",
+      "x_error": "0",
+      "raw_y_check": "18",
+      "added": 0,
+      "tokens": {
+        "SQZ": 1
+      }
+    }
+  ],
+  "input_sha256": "bb01c427fcb08a24de59c8b0ddc97e7affa581a448f2a6a74a7d7cd6afeb9cc5"
+}

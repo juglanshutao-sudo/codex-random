@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203f38"><title>候潮杯 · Tidal Rim</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="geometry.js"></script><script defer src="art.js"></script><script defer src="app.js"></script>
+</head>
+<body><header><div class="mast"><a class="brand" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 17 Q8 7 15 16 T28 13 M2 22 Q8 12 15 21 T28 18 M7 11 Q13 2 20 10" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> 潮间纸艺室</a><nav aria-label="页内导航"><a href="#observer">观测</a><a href="#pattern">纸样</a></nav></div></header>
+<main id="top">
+<section class="title-block"><div><h1>候潮杯 <em>Tidal Rim</em></h1><p>从一侧看见潮池，绕到对岸，杯口折成一艘叶舟。</p></div><div class="edition">纸雕三联作<span>潮间带观察手册</span></div></section>
+<section id="observer" aria-label="纸雕观测器" class="workbench"><div class="instrument"><div class="screen">
+<div class="scope-head"><div><span class="dot"></span><strong id="scene-title"></strong></div><span id="mode-label"></span></div>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-label="三维纸雕预览，可用下方方位控制旋转"><title>候潮杯</title></svg>
+<div class="scope-foot"><span id="view-status"></span><span id="coordinates"></span></div></div>
+<div class="toolbar"><div class="modes" role="group" aria-label="显示模式"><button data-mode="model" aria-pressed="true">立体</button><button data-mode="projection" aria-pressed="false">投影</button><button data-mode="fold" aria-pressed="false">展开</button></div><button class="reset" id="reset">复位 ↺</button></div>
+<div class="sliders"><label id="az-field">方位<input id="azimuth" type="range" min="-180" max="180" value="32" step="1"><output for="azimuth" id="az-value">32°</output></label><label id="el-field">仰角<input id="elevation" type="range" min="16" max="54" value="32"><output for="elevation" id="el-value">32°</output></label><label id="fold-field" hidden>成形<input id="fold" type="range" min="0" max="100" value="0"><output for="fold" id="fold-value">0%</output></label></div>
+</div>
+<aside class="record"><div class="folio">FIELD RECORD <span id="page-no"></span></div><h2 id="specimen-title"></h2><p id="specimen-text"></p><div class="view-pair" aria-label="定位到观测位"><button data-view="A"><svg viewBox="-43 -16 86 32" aria-hidden="true"></svg><b>A 岸 · 潮池</b></button><button data-view="B"><svg viewBox="-43 -16 86 32" aria-hidden="true"></svg><b>B 岸 · 叶舟</b></button></div><dl class="spec"><div><dt>口缘宽度</dt><dd id="width"></dd></div><div><dt>纸带展开</dt><dd id="length"></dd></div><div><dt>标定视线</dt><dd>32° / 650 mm</dd></div></dl><a class="pdf" id="get-pdf" download>下载本景纸样 <span>PDF ↓</span></a></aside>
+</section>
+<section class="collection" aria-label="选择潮景"><div class="section-head"><h2>三时潮景</h2><span>选择一件观测</span></div><div id="scene-list"></div></section>
+<section class="technical" id="pattern"><div class="instructions"><div class="section-head"><h2>在桌面候潮</h2></div><ol><li><b>校准纸张</b><p>横向 A4 按实际大小打印。用直尺量底座旁的 50 mm 标尺，再裁切约 0.16 mm 厚的纸。</p></li><li><b>沿编号合拢</b><p>实线剪切，虚线轻压。从右端 1 号起卷，印字朝外。左端舌片印色面粘到 1 号背面，长短底舌内折、印色面朝下压在浅色定位块。把带上的 1、8、15 等编号依次对齐底座。</p></li><li><b>从两岸观测</b><p>以底座中心为起点，朝 A 或 B 边的中点方向向外量 551 mm。单眼离桌面 367 mm，对准中心上方 23 mm 处。</p></li></ol><div class="links"><a id="get-svg" download>下载矢量纸样 SVG ↓</a><a id="get-obj" download>下载折面网格 OBJ ↓</a><a id="open-pdf" target="_blank" rel="noopener">打开打印页 PDF ↗</a></div></div>
+<div class="error-panel"><div class="section-head"><h2>眼位偏差</h2><span>有限距离 · 650 mm</span></div><p>移动眼位时，口缘偏离理想轮廓多少？横轴为视线角偏移，纵轴为最大点位误差。</p><div class="chart-tools"><label>观测岸<select id="scan-side"><option value="A">A · 潮池</option><option value="B">B · 叶舟</option></select></label><label>偏移方向<select id="scan-axis"><option value="azimuth">左右</option><option value="elevation">上下</option></select></label></div><svg id="chart" role="img" aria-label="偏角与误差曲线" viewBox="0 0 320 116"></svg><p class="tolerance" id="tolerance"></p><small>2 mm 为本纸样的几何阈值。纸张回弹、粘缝、湿度及双眼辨形尚待实物测试。</small></div></section>
+</main><footer><span>潮间纸艺室</span><span>候潮杯 · 可打印数学纸雕</span></footer></body></html>

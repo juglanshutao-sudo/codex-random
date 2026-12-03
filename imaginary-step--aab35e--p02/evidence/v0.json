@@ -1,0 +1,38 @@
+[
+  {
+    "expression": "square",
+    "h": 0.00001,
+    "real": 4,
+    "cs": 4,
+    "central": 4.000000000026205,
+    "plus_dx": 0.000010000000000065512,
+    "minus_dx": 0.000010000000000065512
+  },
+  {
+    "expression": "square",
+    "h": 1e-20,
+    "real": 4,
+    "cs": 4,
+    "central": 0,
+    "plus_dx": 0,
+    "minus_dx": 0
+  },
+  {
+    "expression": "conjugate",
+    "h": 0.00001,
+    "real": 4,
+    "cs": 0,
+    "central": 4.000000000026205,
+    "plus_dx": 0.000010000000000065512,
+    "minus_dx": 0.000010000000000065512
+  },
+  {
+    "expression": "conjugate",
+    "h": 1e-20,
+    "real": 4,
+    "cs": 0,
+    "central": 0,
+    "plus_dx": 0,
+    "minus_dx": 0
+  }
+]

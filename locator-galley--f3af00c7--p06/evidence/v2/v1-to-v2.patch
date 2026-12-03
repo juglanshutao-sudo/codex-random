@@ -1,0 +1,59 @@
+--- a/galley.py
++++ b/galley.py
+@@ -190,34 +190,35 @@
+     return token
+ 
+ 
++def framed_items(output, tok):
++    """Native output may wrap between fields. Preserve literal TeX commands."""
++    for part in output.replace(chr(10), "").split(tok["G"])[1:]:
++        depth, rest = part.split(tok["1"], 1)
++        title, delim, body = rest.partition(tok["D"])
++        leaves = []
++        if delim:
++            for data in body.split(tok["N"]):
++                style = ""
++                if data.startswith(tok["E"]):
++                    style, data = data[len(tok["E"]):].split(tok["V"], 1)
++                    data = data.removesuffix(tok["X"])
++                start, _, end = data.partition(tok["R"])
++                leaves.append((style, start, end or start))
++        yield int(depth), title, leaves
++
++
+ def decode(output, tok):
+-    groups = {}
+-    for part in output.replace("\n", "").split(tok["G"])[1:]:
+-        _, part = part.split(tok["1"], 1)
+-        gid, body = part.split(tok["D"], 1)
+-        leaves = []
+-        for data in body.split(tok["N"]):
+-            style = ""
+-            if data.startswith(tok["E"]):
+-                style, data = data[len(tok["E"]):].split(tok["V"], 1)
+-                data = data.removesuffix(tok["X"])
+-            start, _, end = data.partition(tok["R"])
+-            leaves.append((style, start, end or start))
+-        groups[gid] = leaves
+-    return groups
++    return {title: leaves for _, title, leaves in framed_items(output, tok)}
+ 
+ 
+ def native_groups(output, tok):
+     """Read actual hierarchy, including parents with no locators of their own."""
+     paths = defaultdict(list)
+     stack = []
+-    for part in output.replace("\\n", "").split(tok["G"])[1:]:
+-        depth, rest = part.split(tok["1"], 1)
+-        title, delim, body = rest.partition(tok["D"])
+-        stack[int(depth):] = [title]
+-        if delim:
+-            leaf = tok["G"] + "0" + tok["1"] + "leaf" + tok["D"] + body
+-            paths[tuple(stack)].append(decode(leaf, tok)["leaf"])
++    for depth, title, leaves in framed_items(output, tok):
++        stack[depth:] = [title]
++        if leaves:
++            paths[tuple(stack)].append(leaves)
+     return paths
+ 
+ 

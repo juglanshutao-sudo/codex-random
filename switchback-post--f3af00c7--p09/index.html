@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>折线邮车 · Switchback Post</title>
+<link rel="stylesheet" href="style.css"><body><main>
+<header><div class="brand"><i aria-hidden="true">↗</i><b>折线邮车</b><span>SWITCHBACK POST</span></div><a href="print.html">打印路书 ↗</a></header>
+<section class="top"><div><div class="eyebrow" id="region"></div><h1 id="name"></h1><p id="note"></p></div><label class="select">选择邮路<select id="course"></select></label></section>
+<div class="work"><section class="sheet"><div class="maphead"><b>邮路格图</b><span id="position"></span></div><div id="board"></div>
+<div class="legend"><span><i class="startKey"></i> 起点</span><span><i class="gateKey">⇢</i> 定向邮门</span><span><i class="trailKey"></i> 行车线</span><span>右 +x · 下 +y</span></div></section>
+<aside><div class="metrics"><div><small>行车笔数</small><strong id="count">0</strong></div><div><small>已过邮门</small><strong id="progress"></strong></div><div><small>当前速度</small><strong id="velocity"></strong></div></div>
+<div id="message" role="status"></div>
+<div class="practice" id="practice" hidden><strong id="practiceName"></strong><p id="referencePoint"></p><button id="retry">从分岔点重试</button><button id="leave">返回原回放</button></div>
+<div class="drive"><div class="padbox"><b>点按加速度</b><div class="pad" id="pad" aria-label="加速度指令"></div></div><div class="guide"><p>每轴可调一格。居中保持速度。</p><p>下一落点 ＝ 当前格点 ＋ 新速度。</p><small>键盘 QWE / ASD / ZXC</small><small>触屏先预览，再确认落笔。</small></div></div>
+<div class="forecast" id="forecast" hidden><strong id="forecastText" role="status"></strong><div><button id="confirm">确认落笔</button><button id="cancel">取消预览</button></div></div>
+<div class="actions"><button id="reset">重新发车</button><button id="show">复盘最短路线</button></div>
+<div class="scrub" hidden><button id="prev" aria-label="上一笔">←</button><span id="scrubmark"></span><button id="next" aria-label="下一笔">→</button><button id="fork">从此笔练习</button><button id="return">返回驾驶</button></div></aside></div>
+<section class="ledger"><div><h2>行车簿</h2><p id="record"></p></div><div class="ledgerBtns"><button id="own">复盘我的路线</button><button id="copy">导出坐标</button></div></section>
+<details id="paper"><summary>录入纸上路线</summary><label>依次输入起点、各笔落点，每行一组 x,y。验证通过后载入本线路。</label><textarea id="points" spellcheck="false" rows="5"></textarea><button id="load">校验并载入</button><p id="inputMsg" role="status"></p></details>
+<details><summary>行车与裁判规则</summary><ol><li>从方形起点静止出发；每笔选择两轴加速度 −1、0 或 1，各轴互不干涉。可以停在原地，也计一笔。</li><li>从原点到新落点的整条线必须在道路闭区域内。贴边、擦角合法；任何一段穿出边界，即使这笔先过终点，也算撞墙。</li><li>邮门线位于半格处，箭头给出盖戳方向。端点有效。按穿越先后处理，逆向或跳号不盖戳。最后按箭头穿过 F 即投递完成。</li><li>以完赛笔数为成绩。重开会清空本次行程，浏览器分别保存每条邮路的当前行程与个人最佳成绩。</li></ol></details>
+<footer>折线邮车 · 三条原创邮路 <a href="print.html">纸上地图与答案 ↗</a></footer>
+</main><script src="courses.js"></script><script src="engine.js"></script><script src="answers.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>

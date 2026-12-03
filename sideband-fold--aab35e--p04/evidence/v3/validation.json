@@ -1,0 +1,25 @@
+{
+  "rows": 58,
+  "sample_rows": 2048,
+  "reference": [
+    {
+      "fm": 19.99,
+      "direct_dft_vs_fft": 4.495199128837922e-14,
+      "direct_dft_vs_truth": 0.21620249674004152
+    },
+    {
+      "fm": 20.01,
+      "direct_dft_vs_fft": 4.482620749862579e-14,
+      "direct_dft_vs_truth": 0.21620593396787605
+    }
+  ],
+  "short_fft_rmse_difference": 0.000003437227834413026,
+  "short_line_rmse_difference": 0.43630819283019917,
+  "long_max_fft_vs_line_rmse": 5.246085536934535e-13,
+  "criteria": {
+    "short_fft_difference_below": 0.0001,
+    "short_line_difference_above": 0.4,
+    "long_fft_vs_line_below": 1e-9
+  },
+  "status": "在声明范围内获得支持"
+}

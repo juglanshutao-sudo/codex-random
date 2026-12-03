@@ -38,3 +38,7 @@ Git 保留了假设及早期协议；部分详细门槛和首次结果同一提�
 P10 的切缝与试片使用几何模型和模拟量测，尚无真实木工试切。P14 的 WAV/MIDI 经解码、频率核对和虚拟设备回放，未进行实体音响的主观听评。P08 未做实物配制或嗅评。小屏检查使用 Chromium 的触控模拟。各项目 README 另列精度、计算预算、输入格式或艺术成品的适用范围。
 
 共享登记的初始事件为 b5dcd839 与 50f0ba15，代码工作分支为 batch/20261202-b2cfc3913f。[启动记录](START.md) · [统一索引](../../catalog/README.md)
+
+## 远端保存回执
+
+本批源码、作品与评审归档在 [c3d12084](https://github.com/juglanshutao-sudo/codex-random/commit/c3d120842ee1e5afe466e5e9aafe2a8df3d951d2)。集成时对照当时最新主分支 54e3b2b6，原索引 1,695 项均保持，新增本批 16 项后共 1,711 项。主分支正常快进推送后，重新读取远端 main 的 16 棵项目树、各 README、演示、评审文件及批次证据树，均与本批交付相符。随后重新获取共同登记，16 条记录均为 completed，并分别保存了受审提交、目录树及独立评审人。[主分支交付 dc7e9a96](https://github.com/juglanshutao-sudo/codex-random/commit/dc7e9a964f6f2c989fa8a3b3fab3149f2a4b0e5a) · [登记回执 6c2bbbc4](https://github.com/juglanshutao-sudo/codex-random/commit/6c2bbbc4b2e912da9868b9851514b7b081f7763a) · [逐目录的远端树标识](remote-receipt.json)

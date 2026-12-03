@@ -1,0 +1,122 @@
+{
+  "engine": "V8 isolate / JavaScript shared model",
+  "rows": 522,
+  "failed": [],
+  "primary": {
+    "case": "square",
+    "precision": "binary64",
+    "x_requested": 2,
+    "x": 2,
+    "k": 20,
+    "h": 1e-20,
+    "truth": 4,
+    "x_left": 2,
+    "x_right": 2,
+    "dx_minus": 0,
+    "dx_plus": 0,
+    "fminus_a": 4,
+    "fplus_a": 4,
+    "cs_a": 4,
+    "central_a": 0,
+    "cs_error_a": 0,
+    "central_error_a": 4,
+    "fminus_b": 4,
+    "fplus_b": 4,
+    "cs_b": 0,
+    "central_b": 0,
+    "cs_error_b": 4,
+    "central_error_b": 4,
+    "traces": {
+      "a": [
+        {
+          "label": "z",
+          "op": "input",
+          "parents": [],
+          "re": 2,
+          "im": 1e-20,
+          "lost": false,
+          "note": "输入虚部为 h。"
+        },
+        {
+          "label": "z × z",
+          "op": "mul",
+          "parents": [
+            0,
+            0
+          ],
+          "re": 4,
+          "im": 4e-20,
+          "lost": false,
+          "note": "虚部等于 aᵣ bᵢ + aᵢ bᵣ。"
+        }
+      ],
+      "b": [
+        {
+          "label": "z",
+          "op": "input",
+          "parents": [],
+          "re": 2,
+          "im": 1e-20,
+          "lost": false,
+          "note": "输入虚部为 h。"
+        },
+        {
+          "label": "conj(z)",
+          "op": "conj",
+          "parents": [
+            0
+          ],
+          "re": 2,
+          "im": -1e-20,
+          "lost": false,
+          "note": "共轭翻转虚部的符号。"
+        },
+        {
+          "label": "z × conj(z)",
+          "op": "mul",
+          "parents": [
+            0,
+            1
+          ],
+          "re": 4,
+          "im": 0,
+          "lost": true,
+          "note": "虚部等于 aᵣ bᵢ + aᵢ bᵣ。"
+        }
+      ]
+    }
+  },
+  "ranges": {
+    "a": [],
+    "b": [
+      [
+        2,
+        30
+      ]
+    ]
+  },
+  "first_both_endpoints_collapsed": {
+    "binary64": 16,
+    "binary32": 8
+  },
+  "curvature": [
+    [
+      2,
+      11923.831948166913,
+      3.179434154119008,
+      3.1799429041693656
+    ],
+    [
+      5,
+      11923.831948166913,
+      0.0000031796880648471415,
+      0.0000032455518521601334
+    ],
+    [
+      20,
+      11923.831948166913,
+      0,
+      11923.831948166913
+    ]
+  ]
+}

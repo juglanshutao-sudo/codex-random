@@ -1,0 +1,1252 @@
+{
+  "format_version": 3,
+  "status": "ok",
+  "weighting": "observations",
+  "range": [
+    "1976-01",
+    "1979-12"
+  ],
+  "rules": {
+    "max_missing_days": 0,
+    "allow_interpolated": false,
+    "allow_attention": false,
+    "allow_mtl": false
+  },
+  "basis": "longest",
+  "candidate_coverage": {
+    "all": {
+      "sample_counts": {
+        "01": 2,
+        "02": 2,
+        "03": 3,
+        "04": 2,
+        "05": 2,
+        "06": 4,
+        "07": 3,
+        "08": 3,
+        "09": 3,
+        "10": 4,
+        "11": 2,
+        "12": 3
+      },
+      "missing_calendar_months": [],
+      "status": "unequal_counts"
+    },
+    "longest": {
+      "sample_counts": {
+        "01": 1,
+        "02": 1,
+        "03": 1,
+        "04": 1,
+        "05": 1,
+        "06": 1,
+        "07": 1,
+        "08": 1,
+        "09": 1,
+        "10": 1,
+        "11": 1,
+        "12": 0
+      },
+      "missing_calendar_months": [
+        "12"
+      ],
+      "status": "missing_calendar_months"
+    }
+  },
+  "baseline_months": 11,
+  "common_months": 33,
+  "common_runs": [
+    {
+      "start": "1976-01",
+      "end": "1976-11",
+      "months": 11
+    },
+    {
+      "start": "1977-06",
+      "end": "1977-06",
+      "months": 1
+    },
+    {
+      "start": "1977-10",
+      "end": "1977-10",
+      "months": 1
+    },
+    {
+      "start": "1977-12",
+      "end": "1977-12",
+      "months": 1
+    },
+    {
+      "start": "1978-03",
+      "end": "1978-10",
+      "months": 8
+    },
+    {
+      "start": "1978-12",
+      "end": "1979-03",
+      "months": 4
+    },
+    {
+      "start": "1979-06",
+      "end": "1979-12",
+      "months": 7
+    }
+  ],
+  "longest": {
+    "start": "1976-01",
+    "end": "1976-11",
+    "months": 11
+  },
+  "stations": {
+    "10": {
+      "file": "10.rlrdata",
+      "sha256": "972dbe68440c30ef1502452f2c1c02982122f60540e0b2d38e912c78da0bab4d",
+      "coverage": [
+        "1976-01",
+        "1979-12"
+      ],
+      "excluded_months": 7,
+      "reasons": {
+        "absent": 0,
+        "missing_value": 0,
+        "missing_days": 0,
+        "interpolated": 7,
+        "attention": 0,
+        "mtl": 0,
+        "unknown_flag": 0
+      },
+      "baseline_sum_mm": 77265,
+      "baseline_mean_mm": 7024.090909,
+      "seasonal_comparison": {
+        "calendar_month_sum_mm": {
+          "01": 6979,
+          "02": 7019,
+          "03": 6921,
+          "04": 6949,
+          "05": 6955,
+          "06": 6973,
+          "07": 7107,
+          "08": 7098,
+          "09": 7113,
+          "10": 7080,
+          "11": 7071,
+          "12": 0
+        },
+        "calendar_month_mean_mm": {
+          "01": 6979.0,
+          "02": 7019.0,
+          "03": 6921.0,
+          "04": 6949.0,
+          "05": 6955.0,
+          "06": 6973.0,
+          "07": 7107.0,
+          "08": 7098.0,
+          "09": 7113.0,
+          "10": 7080.0,
+          "11": 7071.0,
+          "12": null
+        },
+        "observation_mean_mm": 7024.090909,
+        "equal_calendar_month_mean_mm": null,
+        "equal_minus_observation_mm": null
+      }
+    },
+    "12": {
+      "file": "12.rlrdata",
+      "sha256": "bd9bc192418c5bb5842d040ceafe7710690c81a2983b1c4d40dbb3381e86361c",
+      "coverage": [
+        "1976-01",
+        "1979-12"
+      ],
+      "excluded_months": 10,
+      "reasons": {
+        "absent": 0,
+        "missing_value": 0,
+        "missing_days": 0,
+        "interpolated": 10,
+        "attention": 0,
+        "mtl": 0,
+        "unknown_flag": 0
+      },
+      "baseline_sum_mm": 76703,
+      "baseline_mean_mm": 6973.0,
+      "seasonal_comparison": {
+        "calendar_month_sum_mm": {
+          "01": 6907,
+          "02": 6858,
+          "03": 6962,
+          "04": 6965,
+          "05": 6958,
+          "06": 7013,
+          "07": 7065,
+          "08": 7053,
+          "09": 7041,
+          "10": 7032,
+          "11": 6849,
+          "12": 0
+        },
+        "calendar_month_mean_mm": {
+          "01": 6907.0,
+          "02": 6858.0,
+          "03": 6962.0,
+          "04": 6965.0,
+          "05": 6958.0,
+          "06": 7013.0,
+          "07": 7065.0,
+          "08": 7053.0,
+          "09": 7041.0,
+          "10": 7032.0,
+          "11": 6849.0,
+          "12": null
+        },
+        "observation_mean_mm": 6973.0,
+        "equal_calendar_month_mean_mm": null,
+        "equal_minus_observation_mm": null
+      }
+    }
+  },
+  "calendar": [
+    {
+      "month": "1976-01",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6979,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -45.090909
+        },
+        "12": {
+          "level_mm": 6907,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -66.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-02",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7019,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -5.090909
+        },
+        "12": {
+          "level_mm": 6858,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -115.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-03",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6921,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -103.090909
+        },
+        "12": {
+          "level_mm": 6962,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -11.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-04",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6949,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -75.090909
+        },
+        "12": {
+          "level_mm": 6965,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -8.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-05",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6955,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -69.090909
+        },
+        "12": {
+          "level_mm": 6958,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -15.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-06",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6973,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -51.090909
+        },
+        "12": {
+          "level_mm": 7013,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 40.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-07",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7107,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 82.909091
+        },
+        "12": {
+          "level_mm": 7065,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 92.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-08",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7098,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 73.909091
+        },
+        "12": {
+          "level_mm": 7053,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 80.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-09",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7113,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 88.909091
+        },
+        "12": {
+          "level_mm": 7041,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 68.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-10",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7080,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 55.909091
+        },
+        "12": {
+          "level_mm": 7032,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 59.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-11",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7071,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 46.909091
+        },
+        "12": {
+          "level_mm": 6849,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -124.0
+        }
+      },
+      "baseline": true
+    },
+    {
+      "month": "1976-12",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7092,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 67.909091
+        },
+        "12": {
+          "level_mm": 6763,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-01",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7052,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 6757,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-02",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6952,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -72.090909
+        },
+        "12": {
+          "level_mm": 6782,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-03",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6854,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -170.090909
+        },
+        "12": {
+          "level_mm": 6873,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-04",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6851,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -173.090909
+        },
+        "12": {
+          "level_mm": 6879,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-05",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6897,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -127.090909
+        },
+        "12": {
+          "level_mm": 6971,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-06",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6964,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -60.090909
+        },
+        "12": {
+          "level_mm": 7038,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 65.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-07",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6979,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -45.090909
+        },
+        "12": {
+          "level_mm": 7023,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-08",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7040,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 7047,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 74.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-09",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7077,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 7151,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 178.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-10",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7034,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 9.909091
+        },
+        "12": {
+          "level_mm": 7114,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 141.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-11",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7013,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -11.090909
+        },
+        "12": {
+          "level_mm": 7102,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1977-12",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7064,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 39.909091
+        },
+        "12": {
+          "level_mm": 7053,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 80.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-01",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7192,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 6937,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -36.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-02",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7122,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 7111,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-03",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7131,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 106.909091
+        },
+        "12": {
+          "level_mm": 6995,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 22.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-04",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7058,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 33.909091
+        },
+        "12": {
+          "level_mm": 7065,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 92.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-05",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6988,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -36.090909
+        },
+        "12": {
+          "level_mm": 7096,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 123.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-06",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6930,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -94.090909
+        },
+        "12": {
+          "level_mm": 7044,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 71.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-07",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7000,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -24.090909
+        },
+        "12": {
+          "level_mm": 7083,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 110.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-08",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7049,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 24.909091
+        },
+        "12": {
+          "level_mm": 7102,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 129.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-09",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7046,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 21.909091
+        },
+        "12": {
+          "level_mm": 7141,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 168.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-10",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7064,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 39.909091
+        },
+        "12": {
+          "level_mm": 7068,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 95.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-11",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 7043,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 18.909091
+        },
+        "12": {
+          "level_mm": 7090,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1978-12",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6988,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -36.090909
+        },
+        "12": {
+          "level_mm": 6907,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -66.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-01",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7107,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 82.909091
+        },
+        "12": {
+          "level_mm": 6998,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 25.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-02",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7058,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 33.909091
+        },
+        "12": {
+          "level_mm": 6922,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -51.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-03",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7043,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 18.909091
+        },
+        "12": {
+          "level_mm": 6962,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -11.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-04",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6939,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 7035,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 62.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-05",
+      "common": false,
+      "stations": {
+        "10": {
+          "level_mm": 6979,
+          "days_code": 99,
+          "flag_octal": "000",
+          "excluded_by": [
+            "interpolated"
+          ],
+          "anomaly_mm": null
+        },
+        "12": {
+          "level_mm": 7038,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 65.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-06",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 6970,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -54.090909
+        },
+        "12": {
+          "level_mm": 7035,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 62.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-07",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7003,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -21.090909
+        },
+        "12": {
+          "level_mm": 7041,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 68.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-08",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7031,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 6.909091
+        },
+        "12": {
+          "level_mm": 7077,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 104.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-09",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7055,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 30.909091
+        },
+        "12": {
+          "level_mm": 7062,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 89.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-10",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7055,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 30.909091
+        },
+        "12": {
+          "level_mm": 7019,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 46.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-11",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7007,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -17.090909
+        },
+        "12": {
+          "level_mm": 6968,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -5.0
+        }
+      },
+      "baseline": false
+    },
+    {
+      "month": "1979-12",
+      "common": true,
+      "stations": {
+        "10": {
+          "level_mm": 7064,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": 39.909091
+        },
+        "12": {
+          "level_mm": 6885,
+          "days_code": 0,
+          "flag_octal": "000",
+          "excluded_by": [],
+          "anomaly_mm": -88.0
+        }
+      },
+      "baseline": false
+    }
+  ]
+}

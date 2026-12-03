@@ -1,0 +1,23 @@
+FIELD 29  /  RECEIPTS AFTER 13 TURNS
+Read each pair from its lower strip row to its upper. Row 0 is the base.
+B1  Turn  2  Blue   Well A  S  |  specimen +1
+    specimen total 1; running Blue total 1
+A1  Turn  3  Amber  Well B  SR  |  specimen +1
+    rows 0 → 1    SR  +3
+    specimen total 4; running Amber total 4
+A2  Turn  5  Amber  Well E  C  |  specimen +1
+    specimen total 1; running Amber total 5
+B2  Turn 12  Blue   Well B  CRSS  |  specimen +1
+    rows 4 → 5    CR  +2
+    rows 5 → 6    RS  +3
+    rows 6 → 7    SS  +0
+    specimen total 6; running Blue total 7
+A3  Turn 13  Amber  Well C  RCCCSRR  |  specimen +1
+    rows 0 → 1    RC  +2
+    rows 1 → 2    CC  +0
+    rows 2 → 3    CC  +0
+    rows 3 → 4    CS  +2
+    rows 4 → 6    SR  +3
+    rows 6 → 7    RR  +0
+    specimen total 8; running Amber total 13
+Archive totals   Amber 13   Blue 7

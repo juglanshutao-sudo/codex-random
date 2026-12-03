@@ -1,0 +1,121 @@
+[
+  {
+    "case": "examples/coincidence.json",
+    "pe": [
+      1,
+      0
+    ],
+    "edges": 7,
+    "first": {
+      "ns": 5,
+      "clk": 1,
+      "tick": 0,
+      "a_valid": 0,
+      "a_row": null,
+      "a_k": null,
+      "a_value": null,
+      "b_valid": 0,
+      "b_k": null,
+      "b_col": null,
+      "b_value": null,
+      "ideal_valid": 0,
+      "ideal_k": null,
+      "cross_k": 0,
+      "mac_en": 0,
+      "acc": 0
+    },
+    "finalAccumulator": 12,
+    "crossTicks": [
+      2,
+      3
+    ]
+  },
+  {
+    "case": "examples/negative-wave.json",
+    "pe": [
+      0,
+      0
+    ],
+    "edges": 7,
+    "first": {
+      "ns": 5,
+      "clk": 1,
+      "tick": -2,
+      "a_valid": 1,
+      "a_row": 0,
+      "a_k": 0,
+      "a_value": 0,
+      "b_valid": 1,
+      "b_k": 0,
+      "b_col": 0,
+      "b_value": 2,
+      "ideal_valid": 0,
+      "ideal_k": null,
+      "cross_k": 0,
+      "mac_en": 1,
+      "acc": 0
+    },
+    "finalAccumulator": -4,
+    "crossTicks": []
+  },
+  {
+    "case": "examples/negative-wave.json",
+    "pe": [
+      1,
+      1
+    ],
+    "edges": 7,
+    "first": {
+      "ns": 5,
+      "clk": 1,
+      "tick": -2,
+      "a_valid": 0,
+      "a_row": null,
+      "a_k": null,
+      "a_value": null,
+      "b_valid": 0,
+      "b_k": null,
+      "b_col": null,
+      "b_value": null,
+      "ideal_valid": 0,
+      "ideal_k": null,
+      "cross_k": 0,
+      "mac_en": 0,
+      "acc": 0
+    },
+    "finalAccumulator": 0,
+    "crossTicks": []
+  },
+  {
+    "case": "examples/iris.json",
+    "pe": [
+      1,
+      0
+    ],
+    "edges": 7,
+    "first": {
+      "ns": 5,
+      "clk": 1,
+      "tick": 0,
+      "a_valid": 0,
+      "a_row": null,
+      "a_k": null,
+      "a_value": null,
+      "b_valid": 0,
+      "b_k": null,
+      "b_col": null,
+      "b_value": null,
+      "ideal_valid": 0,
+      "ideal_k": null,
+      "cross_k": 0,
+      "mac_en": 0,
+      "acc": 0
+    },
+    "finalAccumulator": -30,
+    "crossTicks": [
+      2,
+      3,
+      4
+    ]
+  }
+]

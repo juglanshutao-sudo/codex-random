@@ -1,0 +1,57 @@
+{
+  "title": "Four strikes on one string",
+  "tempo": 90,
+  "a4": 432,
+  "states": [
+    {
+      "beat": 0,
+      "cue": "Open",
+      "placements": []
+    },
+    {
+      "beat": 2,
+      "cue": "Half length felt",
+      "placements": [
+        {
+          "low": "D4",
+          "high": "D4",
+          "material": "felt",
+          "x": 0.5,
+          "strength": 0.95
+        }
+      ]
+    },
+    {
+      "beat": 4,
+      "cue": "Quarter length felt",
+      "placements": [
+        {
+          "low": "D4",
+          "high": "D4",
+          "material": "felt",
+          "x": 0.25,
+          "strength": 0.95
+        }
+      ]
+    },
+    {
+      "beat": 6,
+      "cue": "Metal",
+      "placements": [
+        {
+          "low": "D4",
+          "high": "D4",
+          "material": "metal",
+          "x": 0.32,
+          "strength": 0.8
+        }
+      ]
+    }
+  ],
+  "notes": [
+    [0, "D4", 1.8, 0.72],
+    [2, "D4", 1.8, 0.72],
+    [4, "D4", 1.8, 0.72],
+    [6, "D4", 1.8, 0.72]
+  ]
+}

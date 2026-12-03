@@ -1,0 +1,244 @@
+{
+  "experiments": 2592,
+  "receipts": 20736,
+  "improved": 198,
+  "lost": 239,
+  "equal": 4747,
+  "changedNames": 5716,
+  "demo": {
+    "port": 1,
+    "mode": "drift",
+    "seed": 73,
+    "selection": {
+      "g": 0,
+      "q": 1,
+      "target": 0,
+      "chosen": 6,
+      "own": false,
+      "event": 1,
+      "cut": 1,
+      "add": 0,
+      "inside": [
+        1,
+        3,
+        4,
+        7,
+        8,
+        11
+      ],
+      "outside": [
+        0,
+        2,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    "history": [
+      {
+        "generation": 1,
+        "inherited": [
+          0,
+          3,
+          4,
+          7,
+          8,
+          11
+        ],
+        "receipts": [
+          {
+            "id": 3,
+            "originalWord": "nil",
+            "replayWord": "nil",
+            "originalGuess": 3,
+            "replayGuess": 3,
+            "originalSeen": true,
+            "replaySeen": true
+          },
+          {
+            "id": 0,
+            "originalWord": "fev",
+            "replayWord": "fev",
+            "originalGuess": 6,
+            "replayGuess": 0,
+            "originalSeen": false,
+            "replaySeen": true
+          },
+          {
+            "id": 4,
+            "originalWord": "siz",
+            "replayWord": "siz",
+            "originalGuess": 4,
+            "replayGuess": 4,
+            "originalSeen": true,
+            "replaySeen": true
+          },
+          {
+            "id": 6,
+            "originalWord": "bav",
+            "replayWord": "bav",
+            "originalGuess": 9,
+            "replayGuess": 9,
+            "originalSeen": false,
+            "replaySeen": false
+          }
+        ],
+        "names": [
+          "fev",
+          "lur",
+          "nim",
+          "nil",
+          "siz",
+          "ran",
+          "bar",
+          "dal",
+          "man",
+          "ras",
+          "ral",
+          "daz"
+        ],
+        "originalHits": 2,
+        "replayHits": 3,
+        "renamed": [
+          0,
+          1
+        ]
+      },
+      {
+        "generation": 2,
+        "inherited": [
+          0,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "receipts": [
+          {
+            "id": 5,
+            "originalWord": "ran",
+            "replayWord": "ran",
+            "originalGuess": 2,
+            "replayGuess": 2,
+            "originalSeen": false,
+            "replaySeen": false
+          },
+          {
+            "id": 8,
+            "originalWord": "man",
+            "replayWord": "man",
+            "originalGuess": 8,
+            "replayGuess": 8,
+            "originalSeen": true,
+            "replaySeen": true
+          },
+          {
+            "id": 7,
+            "originalWord": "dal",
+            "replayWord": "dal",
+            "originalGuess": 7,
+            "replayGuess": 7,
+            "originalSeen": false,
+            "replaySeen": false
+          },
+          {
+            "id": 9,
+            "originalWord": "ras",
+            "replayWord": "ras",
+            "originalGuess": 9,
+            "replayGuess": 9,
+            "originalSeen": true,
+            "replaySeen": true
+          }
+        ],
+        "names": [
+          "fev",
+          "pom",
+          "niz",
+          "sis",
+          "bav",
+          "sir",
+          "bar",
+          "luz",
+          "man",
+          "ras",
+          "ral",
+          "daz"
+        ],
+        "originalHits": 3,
+        "replayHits": 3,
+        "renamed": [
+          0
+        ]
+      },
+      {
+        "generation": 3,
+        "inherited": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "receipts": [
+          {
+            "id": 11,
+            "originalWord": "daz",
+            "replayWord": "daz",
+            "originalGuess": 6,
+            "replayGuess": 6,
+            "originalSeen": false,
+            "replaySeen": false
+          },
+          {
+            "id": 4,
+            "originalWord": "bav",
+            "replayWord": "bav",
+            "originalGuess": 4,
+            "replayGuess": 4,
+            "originalSeen": true,
+            "replaySeen": true
+          },
+          {
+            "id": 0,
+            "originalWord": "lur",
+            "replayWord": "fev",
+            "originalGuess": 6,
+            "replayGuess": 6,
+            "originalSeen": false,
+            "replaySeen": false
+          },
+          {
+            "id": 3,
+            "originalWord": "sis",
+            "replayWord": "sis",
+            "originalGuess": 3,
+            "replayGuess": 3,
+            "originalSeen": true,
+            "replaySeen": true
+          }
+        ],
+        "names": [
+          "bal",
+          "pom",
+          "niz",
+          "sis",
+          "bav",
+          "sir",
+          "pov",
+          "luz",
+          "ban",
+          "pos",
+          "dam",
+          "giv"
+        ],
+        "originalHits": 2,
+        "replayHits": 2,
+        "renamed": []
+      }
+    ]
+  }
+}

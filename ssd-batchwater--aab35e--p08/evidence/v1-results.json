@@ -1,0 +1,347 @@
+{
+  "environment": "V8 in functions.exec; executed source lib/batchwater.cjs and parser/CSV formatter from batchwater.cjs",
+  "assertions": 17,
+  "results": {
+    "shift": [
+      {
+        "batch": "A1000",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "S-0800"
+          ],
+          [
+            "G-0745"
+          ]
+        ],
+        "wet": [
+          "520",
+          "1005"
+        ],
+        "free": [
+          "15",
+          "-15"
+        ],
+        "required_water": "180",
+        "meter_water": "180",
+        "aggregate_plus_added": "1705",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      },
+      {
+        "batch": "A1030",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "S-1030"
+          ],
+          [
+            "G-0745"
+          ]
+        ],
+        "wet": [
+          "530",
+          "1005"
+        ],
+        "free": [
+          "25",
+          "-15"
+        ],
+        "required_water": "170",
+        "meter_water": "170",
+        "aggregate_plus_added": "1705",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      },
+      {
+        "batch": "A1100",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "S-1030"
+          ],
+          [
+            "G-1100"
+          ]
+        ],
+        "wet": [
+          "530",
+          "1030"
+        ],
+        "free": [
+          "25",
+          "10"
+        ],
+        "required_water": "145",
+        "meter_water": "145",
+        "aggregate_plus_added": "1705",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      }
+    ],
+    "aci": [
+      {
+        "batch": "ACI-1yd3",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "ACI-sand"
+          ],
+          [
+            "ACI-stone"
+          ]
+        ],
+        "wet": [
+          "1378",
+          "1957"
+        ],
+        "free": [
+          "65",
+          "19"
+        ],
+        "required_water": "236",
+        "meter_water": "236",
+        "aggregate_plus_added": "3571",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      }
+    ],
+    "edge": [
+      {
+        "batch": "no-history",
+        "status": "HOLD",
+        "matched_ids": [
+          []
+        ],
+        "wet": [
+          null
+        ],
+        "free": [
+          null
+        ],
+        "required_water": null,
+        "meter_water": null,
+        "aggregate_plus_added": null,
+        "dry_residual": null,
+        "effective_water_residual": null,
+        "diagnostics": [
+          {
+            "code": "UNCOVERED",
+            "bin": "sand",
+            "sample_ids": [],
+            "next_available_at": "2026-06-12T00:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "batch": "at-age-limit",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "initial"
+          ]
+        ],
+        "wet": [
+          "101"
+        ],
+        "free": [
+          "0"
+        ],
+        "required_water": "3",
+        "meter_water": "3",
+        "aggregate_plus_added": "104",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      },
+      {
+        "batch": "stale-before-release",
+        "status": "HOLD",
+        "matched_ids": [
+          [
+            "initial"
+          ]
+        ],
+        "wet": [
+          null
+        ],
+        "free": [
+          null
+        ],
+        "required_water": null,
+        "meter_water": null,
+        "aggregate_plus_added": null,
+        "dry_residual": null,
+        "effective_water_residual": null,
+        "diagnostics": [
+          {
+            "code": "STALE",
+            "bin": "sand",
+            "sample_ids": [
+              "initial"
+            ]
+          }
+        ]
+      },
+      {
+        "batch": "late-arrives",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "late"
+          ]
+        ],
+        "wet": [
+          "102"
+        ],
+        "free": [
+          "1"
+        ],
+        "required_water": "2",
+        "meter_water": "2",
+        "aggregate_plus_added": "104",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      },
+      {
+        "batch": "duplicate-agrees",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "late",
+            "late-copy"
+          ]
+        ],
+        "wet": [
+          "102"
+        ],
+        "free": [
+          "1"
+        ],
+        "required_water": "2",
+        "meter_water": "2",
+        "aggregate_plus_added": "104",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      },
+      {
+        "batch": "conflict-arrives",
+        "status": "HOLD",
+        "matched_ids": [
+          [
+            "late",
+            "late-copy",
+            "late-disputed"
+          ]
+        ],
+        "wet": [
+          null
+        ],
+        "free": [
+          null
+        ],
+        "required_water": null,
+        "meter_water": null,
+        "aggregate_plus_added": null,
+        "dry_residual": null,
+        "effective_water_residual": null,
+        "diagnostics": [
+          {
+            "code": "CONFLICT",
+            "bin": "sand",
+            "sample_ids": [
+              "late",
+              "late-copy",
+              "late-disputed"
+            ]
+          }
+        ]
+      },
+      {
+        "batch": "negative",
+        "status": "HOLD",
+        "matched_ids": [
+          [
+            "soaked"
+          ]
+        ],
+        "wet": [
+          "106"
+        ],
+        "free": [
+          "5"
+        ],
+        "required_water": "-2",
+        "meter_water": null,
+        "aggregate_plus_added": null,
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": [
+          {
+            "code": "NEGATIVE_WATER",
+            "excess": {
+              "exact": "2",
+              "display": "2.000"
+            }
+          }
+        ]
+      },
+      {
+        "batch": "expired",
+        "status": "HOLD",
+        "matched_ids": [
+          [
+            "soaked"
+          ]
+        ],
+        "wet": [
+          null
+        ],
+        "free": [
+          null
+        ],
+        "required_water": null,
+        "meter_water": null,
+        "aggregate_plus_added": null,
+        "dry_residual": null,
+        "effective_water_residual": null,
+        "diagnostics": [
+          {
+            "code": "EXPIRED",
+            "bin": "sand",
+            "sample_ids": [
+              "soaked"
+            ]
+          }
+        ]
+      },
+      {
+        "batch": "recovered-half",
+        "status": "READY",
+        "matched_ids": [
+          [
+            "drying"
+          ]
+        ],
+        "wet": [
+          "50"
+        ],
+        "free": [
+          "-1/2"
+        ],
+        "required_water": "2",
+        "meter_water": "2",
+        "aggregate_plus_added": "52",
+        "dry_residual": "0",
+        "effective_water_residual": "0",
+        "diagnostics": []
+      }
+    ]
+  }
+}

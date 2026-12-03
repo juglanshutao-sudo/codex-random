@@ -1,0 +1,8 @@
+# Pre-implementation protocol
+
+Scope: finite positive propositional Horn rules, with distinct rule IDs and a nonempty conjunction per rule. Inputs are set-valued direct assertions. Externally grounded cycles are allowed. A direct fact may also be derived.
+
+1. V0 counterexample. Seed a two-vertex cycle once, remove its only seed, compare retention by supported-edge counting to least closure from remaining roots. Prediction: counting retains both cycle members.
+2. Every single operation in the regression experiment must match a fresh saturation from the current roots with the current enabled rules. On at least 30 fixed seeds, generate 12 symbols, 20 rules of arity 1–3 and 60 mixed root/rule changes per seed. Include repeated edits and self-reference. Check rooted witnesses against the active rules.
+3. Measure rule inspections for a root withdrawal in 32 independent length-8 chains, then in a single fan-out where all leaves depend on that root. Compare local invalidation and rederivation with a from-scratch indexed forward evaluator on the same final inputs and indexes, counting each examined rule, including unsuccessful ones. Report the separate cost of the ordinary fixed-point oracle. No wall-time or general speedup claim. Predict localized edits save work on the chains. The fan-out can favor the full evaluator because a missing root never activates its outgoing edges.
+4. Model a real frozen dependency slice from two BSD-licensed Python distribution manifests. Record selected unconditional requirement fields and versions, reproduce the projection offline, and test a root removal with a surviving alternative.

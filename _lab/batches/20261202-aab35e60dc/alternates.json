@@ -1,0 +1,399 @@
+[
+  {
+    "slug": "quantile-sketch",
+    "title": "长尾分片合并后的分位值误差",
+    "category": "流式数值摘要（备选）",
+    "user": "需要合并多个服务时延分片的观测人员",
+    "goal": "找出固定对数桶容量下，折叠小值或大值分别从哪个秩起破坏分位数值的相对误差。",
+    "operation": "给定正整数延迟分片、相对误差α、连续桶数和折叠端，切换分片归并顺序，查询由哪个桶与多少折叠计数支撑p50/p99。",
+    "mechanism": "以γ=(1+α)/(1−α)按ceil(logγ x)分桶，保留连续K个索引；算术溢界端的计数并到最近保留端。本实验固定单端折叠策略，在合并计数时重求保留索引窗口，比较无界桶与精确排序。",
+    "inputs": "严格正有界数值、分片列表、α、K、归并形状与分位q。",
+    "outputs": "数值相对误差、含重复项的可行秩区间误差、代表桶、折叠质量、逐合并存储与逐查询证据。",
+    "hard_parts": [
+      "相对数值误差和秩误差在双峰长尾中可完全不同，重复值时必须用闭秩区间作真值。",
+      "桶边界浮点误分与合并端点会伪造违规，要用幂边界夹逼和独立逐项排序核验。"
+    ],
+    "uncertainty": "等索引窗、相同折叠方向时归并顺序可能根本不改变结果；把这种顺序不变作为待校验不变量。",
+    "hypothesis": "单端折小桶时，所有落在最大K索引窗且严格在折叠端以上的真分位值满足α相对误差；若99%质量落在折叠下端且最高值极远，p99也能突破该误差。",
+    "baseline": "保留全部桶、完整排序精确分位，固定K对比折大/折小；采用离散经验定义x[floor(q(n−1))]。",
+    "variables": "尾跨度和质量，α、K、分片不平衡、树形、重复率和q。",
+    "falsifier": "远离浮点桶边界、未折叠桶上任一相对误差超出α+1e−12，或同方向同配置归并出现不一致，推翻对应不变量。",
+    "conditions": "仅正时延、所有分片同映射。整数桶数说明逻辑槽预算；实际内存另测，不当作等价字节保证。",
+    "value": "能向读者说明同一份聚合中不同分位何时仍可信及何时因存储折叠失真。",
+    "spike": "α=.05，数据60×1、30×10、10×1000，对数桶索引0/24/70；K=8折小仅保留63..70，能定点构造中位数大误差及p99保留的对照。",
+    "neighbors": [
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/quantile-weft--a9f31e--p12/README.md",
+        "difference": "原作是固定序列区间内精确wavelet-matrix查询；本项为不可回看流的分位值误差与跨分片合并。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/rank-ribbon--5abd1a--p02/README.md",
+        "difference": "原作最近间距合并与蓄水池测试固定点数下的序列抵达顺序和秩；本项固定对数桶与一端折叠，对照分位值、折叠权重及归并。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Masson 等，DDSketch",
+        "url": "https://arxiv.org/abs/1908.10693",
+        "scope": "作者摘要，数值相对误差和可合并性",
+        "capability": "给出流式分位摘要的值误差语义及分布式合并目标。",
+        "gap": "本项考察固定连续桶数导致的折叠边际，构造对照以显示排名与数值误差的区别。"
+      },
+      {
+        "title": "Datadog sketches-py",
+        "url": "https://github.com/DataDog/sketches-py",
+        "scope": "README 实现及折大/折小端的条件",
+        "capability": "提供两种单端折叠、插入与合并的官方Python实现。",
+        "gap": "本项目补逐查询折叠质量及独立分位真值。"
+      },
+      {
+        "title": "Apache DataSketches，Classic Quantiles Sketch",
+        "url": "https://datasketches.apache.org/docs/Quantiles/ClassicQuantilesSketch.html",
+        "scope": "absolute vs relative rank error 与序列化容量表",
+        "capability": "说明秩域误差和存储代价如何解读。",
+        "gap": "秩界不能直接转换为长尾分布中的值域误差界。"
+      }
+    ]
+  },
+  {
+    "slug": "walk-cutoff",
+    "title": "采样直方图还看得到混合终点吗",
+    "category": "应用概率（备选）",
+    "user": "用有限次重复轨迹判定随机模拟收敛的学生与研究者",
+    "goal": "在已知精确混合曲线的高维超立方体上，量化经验总变差的采样底噪以及由此造成的假性未混合判定。",
+    "operation": "选择维数、轨迹数和警戒线，拖动时间看到精确壳层分布、样本直方图及从平衡分布直接抽样的基准带。",
+    "mechanism": "从全零态出发，每步以1/2停留，否则均匀翻一位。按汉明重量k压缩为d+1态，向上/下概率为(d−k)/(2d)、k/(2d)。因同层等概率，壳层精确总变差等于全链总变差。与二项(d,.5)平衡分布及离散轨迹直方图配对。",
+    "inputs": "d、步数、独立轨迹数M、均匀随机种子、判定阈值ε。",
+    "outputs": "精确总变差曲线、经验曲线与误判率、平衡抽样噪声区间、相对窗口宽度与逐种子记录。",
+    "hard_parts": [
+      "只凭一个边际通常无法验证全链混合，须通过置换对称性及小维全图枚举证实起点/核满足可压缩条件。",
+      "同一轨迹跨时间相关；误判区间按种子分组，而非把时间点当独立样本。"
+    ],
+    "uncertainty": "给定M的经验底噪依赖维数、阈值和分箱；长时间阈值未过可能是底噪，也可能是尚未达到平稳。",
+    "hypothesis": "d=64、t=1200、ε=.05时，M=256的经验总变差中位数大于ε而M=4096中位数小于ε；精确值小于1e−6。",
+    "baseline": "精确壳层递推、d≤8全2^d态分布、直接从平衡分布取M个样本；全状态蒙特卡洛仅作为小维诊断。",
+    "variables": "d=8/32/64/128，M=256/1024/4096，t从零跨越混合区，改阈值与判定持续时长。",
+    "falsifier": "主条件任一预定中位的方向相反，或全枚举和按壳归并的总变差差异>1e−12，即推翻该项。",
+    "conditions": "离散时间、翻一位/停留对半、全零定点起步、独立重复，不把不同懒惰率文献中的时间常数直接套用。",
+    "value": "给出观测预算不足造成假性未收敛的可复核实例，提高对有限轨迹混合诊断的解释力。",
+    "spike": "d=64，1200步、96组seed=119的多项式直方图试算，解析递推TV≈1.9724e−8，M=256/4096 的经验TV中位分别.10528/.02763。",
+    "neighbors": [
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/doorway-chain--f9ea--p01/README.md",
+        "difference": "原作在双团瓶颈上比较两种提案的占用率。本项固定一种链，精确压缩汉明壳，改变样本数并测TV假底噪。"
+      },
+      {
+        "url": "https://github.com/juglanshutao-sudo/codex-random/blob/main/spin-window--60acf055--p01/README.md",
+        "difference": "原作穷举有限Ising环，比较物理观测量与TV的入带时间。本项以交换对称性把64维以上链压缩，将精确TV与经验直方图区分。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Levin & Peres，Markov Chains and Mixing Times, 2nd ed.",
+        "url": "https://pages.uoregon.edu/dlevin/MARKOV/mcmt2e.pdf",
+        "scope": "作者主页PDF、混合时间与cutoff章节",
+        "capability": "定义总变差、混合时间及懒惰随机游走的理论参照。",
+        "gap": "本实验加入有限样本直方图噪声的误判率。"
+      },
+      {
+        "title": "Diaconis、Graham、Morrison，Asymptotic Analysis of a Random Walk on a Hypercube",
+        "url": "https://fanchung.ucsd.edu/ron/papers/90_02_hypercube_random_walk.pdf",
+        "scope": "摘要及第1节，跳转/停留分布及变差过渡窗",
+        "capability": "给出超立方体随维数增长的变差过渡窗。",
+        "gap": "原文的停留概率是1/(n+1)，与本项1/2不同，时间常数不可照用。"
+      },
+      {
+        "title": "Voit，Asymptotic distributions for the Ehrenfest urn and related random walks",
+        "url": "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/asymptotic-distributions-for-the-ehrenfest-urn-and-related-random-walks/7A65ED19058DFFE6FE31E23281A2A3D7",
+        "scope": "出版社摘要，离散时间、出生死亡链和二项近似",
+        "capability": "研究超立方体的离散时间偏差与有关的一维出生死亡游走。",
+        "gap": "本项在指定链上直接算有限维真值并分离经验直方图底噪。"
+      }
+    ]
+  },
+  {
+    "slug": "stream-counterpoint",
+    "title": "《两班渡船》听觉对位三章",
+    "priority": "首选",
+    "audience": "耳机听众、作曲入门者",
+    "experience": "首听一段单声道交错音列，跟拍听到的整句。先听声部甲的短引子，再回到完全相同的录音，跟拍可能浮出的另一条线。三章里各有一段靠岸、等候、错船的原创旋律，最后让两条熟悉的线索在同一音列中交错。",
+    "input": "两条有乐句、重音、休止的原创动机，音色包络、交错节拍及诱导前奏；可以按纸谱选听次序。",
+    "output": "有首尾的约三分钟 PCM WAV 作品、音量匹配的对照段及单声部引子、印有曲例和首听空白栏的双页听谱、声明音符编号和段落起止的事件表。",
+    "mechanism": "按音区距离、时距和音色组织听觉流。诱导前奏改变注意对象，后续测试段复用同一段 PCM。对照版分开记录改变音区或速度后的声音，使听者能比较哪些条件有帮助。",
+    "hard_parts": [
+      "交错后仍有可记忆的整体节拍，拆开后两个声部仍能独立成句。",
+      "支持小音箱和耳机，匹配对照段响度；防止音量、声像或剪辑替听觉分组泄题。"
+    ],
+    "uncertainty": "听者的报听会随注意力、经验和播放设备改变。能凭样本确认声学条件，知觉结果须另行记录。",
+    "validation": "盲顺序复听，记录每一遍跟随的节拍；核对两种前奏后目标段逐样本相同；独立 FFT 核对音区和节奏、检测零削波，打印听谱与时间戳对照。",
+    "spike": "本次在内存中以 24kHz 合成 2 秒交错短句，48000 个采样，峰幅 0.50；首个标定音 294Hz 的周期图峰值 293.3Hz。尚未进行听者实验。",
+    "conditions": "Python、NumPy、SciPy、wave 或 FFmpeg 可离线生成。无真人试听时，交付将声学验证和知觉假说分别陈述。",
+    "value": "听众可从同一段音乐中主动寻找不同的句子；作曲者得到能够核对声学变量的真实曲例。",
+    "history": "endless-stair-score 用八度叠置和音域包络造成持续上行；本题以重复同一段单声道音序和声部诱导改变分流。spectral-still 处理频域冻结，与交错作曲不同。",
+    "references": [
+      {
+        "name": "Bregman《Auditory Scene Analysis》作者演示提纲",
+        "url": "https://themusiclab.github.io/bregman-archive/asaoutline.htm",
+        "distinction": "用高低高加休止的重复型解释融合与分流。新作把可分组音高写成有终止式和角色的双声部。"
+      },
+      {
+        "name": "Diana Deutsch《Scale Illusion》",
+        "url": "https://deutsch.ucsd.edu/psychology/pages.php?i=203",
+        "distinction": "把音阶的音交替送到左右耳，可比照物理通道与听到的旋律。新作采用单通道，也能在单个扬声器上比较。"
+      },
+      {
+        "name": "IRCAM 对 James Tenney《For Ann (rising)》的作品分析",
+        "url": "https://brahms.ircam.fr/en/composer/james-tenney/workcourse",
+        "distinction": "让持续的上升感贯穿整首带式作品。新作从重组同一乐句取得三章的发展。"
+      }
+    ]
+  },
+  {
+    "slug": "erasure-tide",
+    "title": "《退潮值班簿》四次退去的诗",
+    "priority": "首选",
+    "audience": "实验文学读者、独立出版和写作工坊",
+    "experience": "先读虚构渡口的停航记录，再从两张署名不同的交接单选一张覆在原页。留下的字组成值班人或等船人的证词，再叠一层留出共有的短诗。揭开遮片时能逐字找到每一种读法的来历。",
+    "input": "原创中文记录、两支互相有分歧的证词及它们共同的结语；按字位置记录的保留集合、标点和换行约束。",
+    "output": "至少两份完整原创母稿，每份包括原页、两种证词、共读末页、可裁叠的窗式遮片、无剪刀逐层对读本，以及每字来源表。",
+    "mechanism": "先为每个分支寻找保持原序的字位，再联合求两条分支都指向同一批结语字位的路径；版面按物理窗口给字分留纸桥。读者的选择先分叉后汇合。",
+    "hard_parts": [
+      "双分支都能自然阅读，有不同叙述立场，公共结语还要使用同一批原字位置。",
+      "重复字与标点可能有多组来源，要联合优化窗孔间距、纸桥强度和换行，保证可打印遮片与电子读本逐字相同。"
+    ],
+    "uncertainty": "索引和层间关系可以程序证明，诗意与歧义须靠完整作品审读。离线数字校样不能说明所有读者都能顺利手裁。",
+    "validation": "每层逐字回查原稿位置，核对严格递增、嵌套、两分支结语同位、版面越界和最小纸桥；用独立渲染器叠加遮片并比对开放窗口，用中文字体抽查字形与叠印对位。",
+    "spike": "已经用原创母句得到 63→45→20→9 字的一条完整可读路径，各次逐字子序列均通过。例“水退。人收网，留下空椅。若有人等，留灯。”→“水。空椅。有人等。”第二条叙述和联合窗口仍是研发难点。",
+    "conditions": "本机有 Noto CJK、Chromium 和 pdftoppm；Python 可求字位、生成自包含排印文件。实际手裁是可选的另一读法。",
+    "value": "每次删去的字真正改变说话者和事件理解，读者能沿着同一原稿逆向校对两份记忆。",
+    "history": "spine-poem 选择脊字并重组翼词，refrain-press 在诗节之间传递整行；本题固定母稿和字坐标，双证词叠除到同位结语。",
+    "references": [
+      {
+        "name": "Tom Phillips《A Humument》",
+        "url": "https://www.tomphillips.co.uk/works/books/artists-books/9086-a-humument",
+        "distinction": "用绘画、拼贴和裁切从维多利亚小说逐页创作新书。新作写自己的原始母稿，公开两条相交证词的字位。"
+      },
+      {
+        "name": "Borsuk、Juul、Montfort《The Deletionist》",
+        "url": "https://thedeletionist.com/about.html",
+        "distinction": "从当前网页抽取有规律的删减诗。新作约束两条手写的完整叙事，交付真实可重叠的纸页。"
+      },
+      {
+        "name": "Montfort、Strickland《Sea and Spar Between》",
+        "url": "https://nickm.com/collab/montfort_strickland/sea_and_spar_between/reading.html",
+        "distinction": "用二维坐标导航并重访生成诗节。新作用原文坐标保证任何新读法能精确折回一个现场。"
+      }
+    ]
+  },
+  {
+    "slug": "soundwitness",
+    "title": "词证人",
+    "type": "主动取证语言推理游戏",
+    "goal": "玩家在两份都符合已知词表的音变史之间，花有限的访词机会找到能区分它们的词，并预测未见形式。",
+    "operation": "游戏给出同一批虚构祖词和两村的部分反射形式。玩家把候选音变卡排成分支，在草稿台比较各方案的预测，从田野手册点选一个词、一处村落揭示实际形式，最后用一个判别例和一项盲测作答。",
+    "mechanism": "每一阶段在阶段输入音串上同时改写，阶段之间顺序执行；前一步可创造或抹去后一步所需的语音环境。对有限候选史及可查询词计算预测签名；若现有证据及剩余可访词都无法区分两案，关卡明确接受等价类或提交不可辨证明。",
+    "input": "内置虚构祖词表、有限音段、两支音变卡及环境、被遮住的词表格、访词预算与玩家假说。",
+    "output": "逐词音变轨迹、证据表、被排除的假说及其反例、未见词答案与关卡成绩。",
+    "difficulties": [
+      "禁止同一阶段内递归重写，处理词界和环境被前序规则改变。",
+      "生成或手编可在预算内判别的关卡，合并只是表面写法不同的候选规则序列。"
+    ],
+    "uncertainty": "若所有问词的信息量都相同，玩家只能暴力点选。首关应有一个强判别词、一个浪费预算的词，并有对照关示范证据不足。",
+    "verification": "用穷举求解器重算每一关最少访词次数；手算喂给与阻止两种规则次序；测试同一阶段同时改写、重复查询不扣券、未见词独立评分及等价案不会被误判。上线前试玩玩家能否在两案间读懂判别依据。",
+    "conditions": "只用原创虚构音段与词表、ASCII 音标替代输入、2 个分支和 3–5 张规则卡；离线可玩、确定性回放。",
+    "value": "谜题把精力放在该向谁问哪一个词，玩家能够用自己取得的反例辩护；语言学推理通过选择样本而发生。",
+    "history": "主索引 Reed Lattice 训练分词器；本作不学习词界或拟合真实语言。相比普通文字解密，玩家需让两条规则史作不同预测。",
+    "references": [
+      {
+        "name": "Lexurgy",
+        "url": "https://github.com/def-gthill/lexurgy/blob/master/README.md",
+        "capability": "给定规则和词表可正向推演历时音变。",
+        "gap": "本作把规则次序和证据遮住，玩家用有限提问来判别它们。"
+      },
+      {
+        "name": "Historical Sound Changes and Cognates",
+        "url": "https://linguistics.problems.cc/library/historical-sound-changes",
+        "capability": "通过虚构语言的词表练习有条件的音变对应和重建。",
+        "gap": "章内呈现现成数据；本作将下一条可取得的数据交由玩家选择，并验证信息不足的答案。"
+      },
+      {
+        "name": "Rosetta: The Lost Language",
+        "url": "https://frogames.it/en/products/rosetta-the-lost-language",
+        "capability": "玩家主动向作者提供词、观察其虚构文字的译写，迭代缩小假说。",
+        "gap": "这里以有上下文的语音规则组合替代自由图符，确定性裁判能为未见词逐步给出证据。"
+      }
+    ]
+  },
+  {
+    "slug": "punchfold",
+    "title": "孔痕工坊",
+    "type": "折纸工序逻辑谜题",
+    "goal": "玩家查看展开后正背两面的孔洞、墨印与被要求留白的格子，复原一条可亲手照做的折印工序。",
+    "operation": "在 4×4 或 4×6 方格纸上选网格线向左、右、上或下翻折整个侧面的纸层；在折好的局部打穿一孔或给最上面那一面压一个章。逐步展开，叠看与证物不同的格子，再改步骤。",
+    "mechanism": "每一格保存原坐标、层序和当前朝上面。折动时镜像位置、翻转局部层序和每层朝向；每次打穿会影响全部对应纸层，印章只影响当时朝上的第一层。双面墨印区别可能产生相同通孔的不同折法。搜索把各步骤执行到观察目标以校验步数和支持等价路径。",
+    "input": "纸张网格、目标双面印迹、通孔与必须保留的空白、折印动作数和玩家操作。",
+    "output": "每次折后的层厚与面向、展开的双面证物、具体冲突格、可复验解序列和可打印的格纸复作图。",
+    "difficulties": [
+      "折叠只移动折线一侧的纸层；多次覆盖和上下翻面后仍须把墨迹映回原格原面。",
+      "对称路线、相同成品及冗余动作形成多条等价解，应按成品和预算判分，给提示时不得冒称某一步唯一。"
+    ],
+    "uncertainty": "小屏叠层阅读可能使玩法变成试错。首例固定两次折动、一次打孔、一次盖章；若玩家无从区分候选，增加体现盖章时机的正背观测格。",
+    "verification": "用编号实纸复作两道含非对称折线的题并逐格对比；另以每枚原格的坐标变换单独验证层栈引擎。小盘穷举核验最少步骤，改变盖章时刻应改变指定一面而保持孔位。",
+    "conditions": "仅沿格线、成叠全折、零厚度模型，明确哪些叠放合法；可在纯文本执行完整游戏。无需第三方图片，关卡与图案原创。",
+    "value": "同一物理动作对通孔和印面产生不同证据，玩家既能在终端逐层思考，也能把解带到实际纸上验证。",
+    "history": "Crease Census 检查折痕顶点可折性；Crease Parliament 对一维票堆折叠按接缝计分；Punch Desk 是指卡流水核对，Punch Tape 是音乐盒打孔。此作要求重建二维带层序的局部盖印与全层穿孔步骤。",
+    "references": [
+      {
+        "name": "Folding and Punching Paper",
+        "url": "https://dspace.mit.edu/entities/publication/3cace2c7-f61c-4c7f-81b2-ef5aa79565f4",
+        "capability": "研究给定孔点集合，如何用折纸把它们叠到一个穿孔位置。",
+        "gap": "本作约束整数格上的简单操作，并用上表面墨印和预算引入时间与层序线索。"
+      },
+      {
+        "name": "Paper Folding Reasoning Videogame",
+        "url": "https://doi.org/10.3389/feduc.2024.1303932",
+        "capability": "交互式折纸穿孔练习，训练理解折叠以及展开后孔洞的结果。",
+        "gap": "本作让玩家交付可重放的制作顺序，可用只落在一面的墨印区分同孔异解。"
+      },
+      {
+        "name": "Manifold 2",
+        "url": "https://gamewright.com/product/manifold-2",
+        "capability": "让玩家把印有黑白块的纸折成表里两面分别为纯色的方块。",
+        "gap": "本作在折动之间主动打孔和压印，检验重新展开后的两面。"
+      }
+    ]
+  },
+  {
+    "slug": "harris-contexts",
+    "name": "考古层位卡矛盾见证",
+    "role": "正式",
+    "person": "发掘后核对现场记录与剖面图的地层分析员",
+    "goal": "将不同现场卡记下的同一层和上下关系整合成可追到每张卡的矛盾复核单。",
+    "mechanism": "读入层位和关系 CSV，只对明确的 same_context 做并查集合并，保留同一性链；为 above/below 建方向边并找自矛盾或闭环，按原卡号还原解释。无矛盾时可给出传递约简和 DOT。",
+    "input": "context_id 登记表及 (card_id,subject,relation,object) 行表，关系限定为 above、below、same_context",
+    "output": "按矛盾分组的 JSON 与 Markdown，每个箭头标注原卡，合法有向无环图另输出 DOT",
+    "hard": [
+      "合并后才出现的自环须附同一性证据链，否则无法知道是顺序卡还是关联卡出了问题。",
+      "above 与反向 below 可能来自两张独立卡；约简时保留全部原观测和支持路径，不能把无关系或未知当作先后。"
+    ],
+    "uncertainty": "记录者常把同时期和同一物理堆积混用；仅接受明示同一，模糊关系单列。",
+    "validation": "构造无环菱形、原生三环和 only-after-equivalence 冲突。把诊断列出的卡单独重播，应仍冲突；删去关键卡后应解除测试中的矛盾。",
+    "conditions": "输入只需表格与稳定编号，现场考古判断由分析员作出；输出不自动纠正地层。",
+    "value": "复核人可以带着最少几张相关现场卡查疑，不必从几百个节点的总图里反推录入问题。",
+    "evidence": [
+      {
+        "url": "https://www.archaeologists.net/work/toolkits/ag2gp/strat-overview",
+        "observed": "CIfA 明确将现场记录、平面与剖面的交叉核验列为工作环节，并指出不同原始记录会出现不一致。",
+        "inferred": "用原卡链解释冲突可帮助这一复核，需由真实团队验证效率。"
+      }
+    ],
+    "refs": [
+      [
+        "stratigraphr",
+        "https://stratigraphr.joeroe.io/articles/stratigraphr.html",
+        "R 包支持构建、验证和可视化地层图；本题增加每个矛盾经过哪些原始同一性卡和顺序卡的独立交付。"
+      ],
+      [
+        "Matrix 项目数据验证原型",
+        "https://intarch.ac.uk/journal/issue61/2/appendix.html",
+        "列出上下、关联、分期等多条验证规则；本题只处理可给出卡片级路径证明的明确同一和先后。"
+      ],
+      [
+        "Harris Matrix Composer",
+        "https://www.cg.tuwien.ac.at/research/projects/LEOPOLD/hmc.html",
+        "用交互工具建立和管理 Harris 顺序图；本题把 CSV 原卡作为输入且直接产出可重复运行的矛盾表。"
+      ]
+    ]
+  },
+  {
+    "slug": "leafcast-dose",
+    "name": "纸浆补洞试铸配料单",
+    "role": "P07 新备选",
+    "person": "以纸浆补洞机修补残损书叶的纸本文物修复师",
+    "goal": "把按片划定的真缺损区和当天纸浆试铸结果换成同槽可执行的浆量。",
+    "mechanism": "读同尺寸的三张 PBM（拟还原纸边、现存纸、保留不补区域），只在拟还原域内计量实际缺损。按独立横纵比例从像素换算面积，用目标克重得到所需干纤维质量，用本浆批已知体积试铸的留存干纤维质量计算有效收率（克/毫升）。按同槽分组汇总用量和实际量具分度后的差额。",
+    "input": "每张纸的三张人工确认掩模、横纵像素标尺、目标克重、试片取浆量和净干重、同槽批次 CSV",
+    "output": "逐件/同槽 CSV，附可肉眼复核的缺损 PBM、未取整用量、量取刻度和剩余差额 JSON",
+    "hard": [
+      "破损纸边、文字墨迹与夹框空白都可能被普通图像阈值误认，三张人工掩模使外部背景、已存纸和保留区域分别参与集合运算。",
+      "以同批浆的实测试铸留存量折算，不混用原浆固含量与成纸留存率；先汇总再按量具刻度取整，区分批量误差和单片分摊。"
+    ],
+    "uncertainty": "掩模和目标克重由修复师判读；实际成纸厚度还受纤维、压榨和干燥影响，工具只能核算在该试铸条件下的配料。",
+    "validation": "10×10 厘米图内 25 cm² 缺损、目标 80 g/m² 需 0.20 g 留存纤维；以 20 mL 试铸获 0.40 g，得 10 mL。再用贴边缺口、保留窗、不同像素长宽、同批多片和总量取整检验。",
+    "conditions": "提供可靠尺度、可比试片和经专业人员核定的补损区域；只读取文件，绝不直接操作机器或决定原件处理适宜性。",
+    "value": "修复师可复查每一片纸真正需要补的区域，并把当日浆料的试片结果实际用到同槽配料。",
+    "evidence": [
+      {
+        "url": "https://folgerpedia.folger.edu/Leafcasting",
+        "observed": "Folger 自述其修复室用图像测量纸页面积，再算补平孔洞所需纸浆。",
+        "inferred": "分离目标纸边和保留区域、给同槽多片留痕属于本项目设计。"
+      },
+      {
+        "url": "https://cool.culturalheritage.org/coolaic/sg/bpg/annual/v15/bp15-16.html",
+        "observed": "修复也门手稿的记录说明先试铸评定浆料浓度，再逐叶扫描并修正用量。",
+        "inferred": "可用当天试片的取浆量与净干重将配料校准到每个浆批。"
+      }
+    ],
+    "refs": [
+      [
+        "Folger Video Digitizer",
+        "https://cool.culturalheritage.org/coolaic/sg/bpg/annual/v05/bp05-08.html",
+        "量缺口并换算用浆，证明该步骤在真实机构使用；本题读可复核的三张二值掩模并处理同批试片与同槽多片。"
+      ],
+      [
+        "MSC PageSizer",
+        "https://museumservicescorporation.com/products/900-series-msc-book-and-document-leafcaster",
+        "可选软件量缺口并计算浆料混合；本题显式导出每个掩模的集合结果、试片收益和取整差。"
+      ],
+      [
+        "JEZET PUCAL-080603",
+        "https://www.jezet-restoration-machines.com/comblage.html",
+        "厂家描述其消失表面计算器可量文书缺失部分；本题进而按本地试铸净干重核算量具实际读数。"
+      ]
+    ],
+    "history": "最新共享登记和主目录对 leaf cast、leafcasting、pulp slurry、纸浆修复/补洞等关键词无命中。已知版画和印刷项目的主操作不是纸纤维湿法补洞。"
+  },
+  {
+    "slug": "ssd-batchwater",
+    "name": "混凝土骨料含水换仓配料单",
+    "role": "P08 新备选",
+    "person": "按已批准配合比连续投多盘料的预拌混凝土生产质控员",
+    "goal": "换用不同湿度料仓或取得新烘干样本时，依据每一盘实际投料时刻选取当时有效的数据，给出湿料秤量和应加水量，并区分抽样修订影响了哪些盘。",
+    "mechanism": "从配方中每种骨料的饱和面干质量 SSD 和以烘干质量 OD 为分母的吸水率 A 得固体干重 D=SSD/(1+A)；依每仓在投料时刻生效的实测总含水率 M 算湿秤量 D(1+M)、相对 SSD 的净带水 D(M-A)。设计拌合水减净带水，按盘列出源样本和独立固体及水质量残差。",
+    "input": "既定配方 CSV、按时间标注的料仓烘干实测 CSV、计划或已投批次及对应仓号；全程 kg、体积放大系数及 OD 质量百分比",
+    "output": "每盘每仓秤量、应加水、引用的样本号和守恒误差 CSV；缺样、同刻冲突或需负加水的待核清单",
+    "hard": [
+      "干料不足 SSD 时净带水为负，必须返加缺额；同一批次多个仓可一干一湿，计算必须区分 OD、SSD、湿重。",
+      "每仓样本按生效时间选择且不能预用后来抽样；一仓换料/同刻冲突时不得用另一仓样本补齐。"
+    ],
+    "uncertainty": "现场取样代表性和骨料实际吸水速度无法从质量表推断；配方本身的设计、合规和混凝土强度不在计算范围。",
+    "validation": "SSD=102、A=2%、M=5% 得干料100、湿重105、净带水+3；另一仓 SSD=101、A=1%、M=0% 带水−1；设计水30 得另加28。基准 M=A 应得 SSD，含水率切换前后不同盘逐盘核对，截断日期不得读未来样本。",
+    "conditions": "使用已批准配方及实测、可追溯且分母为 OD 的吸水和总含水数据；对现场已量值做算术复核，不自动控制设备。",
+    "value": "同日多批次换仓时可重算受影响的秤量与水量，并向质控员说明哪次抽样改变了哪一盘。",
+    "evidence": [
+      {
+        "url": "https://www.tdot.tn.gov/PublicDocuments/MT-Training/ConcretePlantQualityControlBook-V-17-1-7-20-2017.pdf#page=48",
+        "observed": "Tennessee DOT 生产质控教材列有工作表，将 SSD 投料和设计水量分别按骨料带水修正。",
+        "inferred": "把按时生效的料仓样本与连续投料记录关联是本项目的班次复核需求判断，非教材强制流程。"
+      }
+    ],
+    "refs": [
+      [
+        "Tennessee DOT Moisture Corrections worksheet",
+        "https://www.tdot.tn.gov/PublicDocuments/MT-Training/ConcretePlantQualityControlBook-V-17-1-7-20-2017.pdf#page=48",
+        "单次工作表示范实际骨料和实际加水核算；这里为多仓多盘挑选有效实测样本并留证。"
+      ],
+      [
+        "CivilInfo SSD moisture correction calculator",
+        "https://civilinfo.net/tools/calculators/aggregate-moisture-correction-calculator/",
+        "按两类骨料干基含水率与吸水率换算湿装料和带水量；本题关联任意登记仓及班次中实际生效的样本。"
+      ],
+      [
+        "Design Mix Concrete proportioning calculator",
+        "https://designmixconcrete.com/us/calculator",
+        "从规格材料推算试配并含水分修正；本题以已批准配方为输入，独立重算各盘加水及固体、水的守恒。"
+      ]
+    ],
+    "history": "最新共享登记和主目录对 saturated surface dry、aggregate moisture、混凝土配合比、骨料和含水率修正无命中。"
+  }
+]

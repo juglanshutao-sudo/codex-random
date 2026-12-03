@@ -1,0 +1,11 @@
+{
+  "axiom": "A[B]C",
+  "ignore": "+-",
+  "rules": [
+    {"id": "on-trunk", "from": "A", "right": "C", "to": "X"},
+    {"id": "tip-leak", "from": "B", "right": "C", "to": "!"},
+    {"id": "read-new-X", "left": "X", "from": "C", "to": "!"},
+    {"id": "read-old-A", "left": "A", "from": "C", "to": "Y"},
+    {"id": "fallback-C", "from": "C", "to": "Z"}
+  ]
+}

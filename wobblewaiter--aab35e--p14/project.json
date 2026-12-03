@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P14",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P14",
+  "category": "B",
+  "name": "会晃的夜宵",
+  "title": "会晃的夜宵",
+  "path": "wobblewaiter--aab35e--p14",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "乐手只在休止时接盘。侍者要在另一只盘子将倾时作决定，再从同一拍接手重演。",
+  "run": "python3 -m http.server 8000 --bind 127.0.0.1",
+  "demo": "artifacts/comparison.png",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "回合游戏",
+    "转盘平衡",
+    "节拍窗口",
+    "分岔回演"
+  ],
+  "owner": "/root/p14",
+  "evidence": [
+    "artifacts/mobile-replay.png",
+    "docs/delivery.md"
+  ]
+}

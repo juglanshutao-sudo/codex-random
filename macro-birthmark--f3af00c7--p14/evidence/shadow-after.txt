@@ -1,0 +1,17 @@
+hygienic  结果 15
+核心树 ["+", ["int", 9], ["+", ["int", 5], ["int", 1]]]
+  定义 #1 outer @1:9 macro scopes=[1]
+  定义 #2 inner @2:11 macro scopes=[1, 2, 3]
+  引用 outer @5:4 → #1 scopes=[1] 路径=[] 栈=[]
+  引用 inner @4:11 → #2 scopes=[1, 2, 3] 路径=['1:template'] 栈=[1]
+  调用 1 outer 定义@1:9 使用@5:4 引入作用域=2 栈=[1]
+  调用 2 inner 定义@2:11 使用@4:11 引入作用域=4 栈=[1, 2]
+
+naive  结果 15
+核心树 ["+", ["int", 9], ["+", ["int", 5], ["int", 1]]]
+  定义 #1 outer @1:9 macro scopes=[1]
+  定义 #2 inner @2:11 macro scopes=[1, 2, 3]
+  引用 outer @5:4 → #1 scopes=[1] 路径=[] 栈=[]
+  引用 inner @4:11 → #2 scopes=[1, 2, 3] 路径=['1:template'] 栈=[1]
+  调用 1 outer 定义@1:9 使用@5:4 引入作用域=2 栈=[1]
+  调用 2 inner 定义@2:11 使用@4:11 引入作用域=4 栈=[1, 2]

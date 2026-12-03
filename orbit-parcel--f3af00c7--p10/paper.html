@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星核分野 · 题纸与解答</title><link rel="stylesheet" href="style.css">
+<style>
+body{padding:18px}.sheet{max-width:640px;margin:20px auto 40px;border-top:3px solid;padding-top:16px;break-after:page}.sheet:last-child{break-after:auto}.sheet p{margin:10px 0}.sheet .chart{margin:35px auto;width:min(86%,410px)}nav{max-width:640px;margin:auto;display:flex;justify-content:space-between;align-items:center}.sheet h1{font-size:32px}.sheet h2{font-size:23px}.print-legend{font:14px var(--mono)}@page{size:A4;margin:20mm}@media print{body{background:white;padding:0}.sheet{margin:0;padding-top:10mm;break-inside:avoid}.chart{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}}
+</style>
+<nav><a href="index.html">返回星图</a><button onclick="window.print()">打印两页</button></nav>
+<section class="sheet"><h1>星核分野 ／ 题纸</h1><p class="name"></p><p>从各核接触格向外划区。每区含一核，沿边连通，并绕核半转对称。</p><div id="blank" class="chart"></div><p class="print-legend">◎ 圆心表示星核在格心、格边或交点的位置。</p></section>
+<section class="sheet"><h1>星核分野 ／ 解答</h1><p class="name"></p><p>相同字母表示同一片领地。</p><div id="solved" class="chart"></div></section>
+<script src="engine.js"></script><script src="levels.js"></script><script src="view.js"></script><script>
+const p=Levels.find(p=>p.id===new URLSearchParams(location.search).get('id'))||Levels[0];
+document.querySelectorAll('.name').forEach(x=>x.textContent=p.name+' · '+p.w+' × '+p.h+' · '+p.cores.length+' 核');
+drawChart(blank,p,Array(p.w*p.h).fill(-1));drawChart(solved,p,Orbit.solve(p,Orbit.base(p),1)[0]);
+</script></html>

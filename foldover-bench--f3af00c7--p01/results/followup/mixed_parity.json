@@ -1,0 +1,96 @@
+{
+  "factors": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "focus": [
+    "A",
+    "BD",
+    "CE"
+  ],
+  "stages": [
+    {
+      "block": "0-original",
+      "new_runs": 8,
+      "total_runs": 8,
+      "rank": 8,
+      "working_terms": 16,
+      "block_contrast": {
+        "A": 1.5,
+        "BD": 1.5,
+        "CE": 1.5
+      },
+      "cumulative_ols": {
+        "A": null,
+        "BD": null,
+        "CE": null
+      },
+      "rank_after_removing": {
+        "A": 8,
+        "BD": 8,
+        "CE": 8
+      },
+      "aliases_touching_focus": [
+        [
+          "+A",
+          "+BD",
+          "+CE"
+        ]
+      ]
+    },
+    {
+      "block": "1-A",
+      "new_runs": 4,
+      "total_runs": 12,
+      "rank": 12,
+      "working_terms": 16,
+      "block_contrast": {
+        "A": -1.5,
+        "BD": 1.5,
+        "CE": 1.5
+      },
+      "cumulative_ols": {
+        "A": null,
+        "BD": null,
+        "CE": null
+      },
+      "rank_after_removing": {
+        "A": 12,
+        "BD": 12,
+        "CE": 12
+      },
+      "aliases_touching_focus": [
+        [
+          "+BD",
+          "+CE"
+        ]
+      ]
+    },
+    {
+      "block": "2-B",
+      "new_runs": 4,
+      "total_runs": 16,
+      "rank": 15,
+      "working_terms": 16,
+      "block_contrast": {
+        "A": -2.5,
+        "BD": 2.5,
+        "CE": -2.5
+      },
+      "cumulative_ols": {
+        "A": null,
+        "BD": 2.0,
+        "CE": null
+      },
+      "rank_after_removing": {
+        "A": 15,
+        "BD": 14,
+        "CE": 15
+      },
+      "aliases_touching_focus": []
+    }
+  ]
+}

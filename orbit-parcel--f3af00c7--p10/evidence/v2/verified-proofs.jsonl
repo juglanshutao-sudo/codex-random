@@ -1,0 +1,6 @@
+{"puzzle":"tidal-lock","step":3,"exclude":"D","coordinate":"A1","leaves":[{"steps":["假设 A1、E5 属 D。"],"end":"即使走过空格，D 的 A1 也到不了核接触格 C3。从它可到 A1、A2；四邻出口遇棋盘边界或被 B1(E)、B2(E)、A3(F) 占住。"}]}
+{"puzzle":"tidal-lock","step":3,"exclude":"E","coordinate":"A1","leaves":[{"steps":["假设 A1、D2 属 E。","B4 只可选 F（A 的对应格 D5 已属 C；B 越界；C 越界；D 的对应格 D2 已属 E；E 越界）。试 F，配对 B4、A2。"],"end":"E4 没有可用星核：A 的对应格 A5 已属 B；B 越界；C 的对应格 D2 已属 E；D 的对应格 A2 已属 F；E 越界；F 越界。"}]}
+{"puzzle":"tidal-lock","step":5,"exclude":"D","coordinate":"A2","leaves":[{"steps":["假设 A2、E4 属 D。"],"end":"即使走过空格，D 的 A2 也到不了核接触格 C3。从它可到 A2；四邻出口遇棋盘边界或被 B2(E)、A1(F)、A3(F) 占住。"}]}
+{"puzzle":"libration","step":6,"exclude":"A","coordinate":"A1","leaves":[{"steps":["假设 A1、F1 属 A。","A3 只可选 C（A 越界；B 越界；D 越界；E 越界；F 越界；G 的对应格 A1 已属 A）。试 C，配对 A3、E5。","B3 只可选 F（A 越界；B 越界；C 的对应格 D5 已属 B；D 的对应格 F1 已属 A；E 越界；G 越界）。试 F，配对 B3、F3。"],"end":"即使走过空格，F 的 F3 也到不了核接触格 D3。从它可到 F3；四邻出口遇棋盘边界或被 E3(C)、F2(D)、F4(E) 占住。"}]}
+{"puzzle":"libration","step":9,"exclude":"F","coordinate":"B1","leaves":[{"steps":["假设 B1、F5 属 F。"],"end":"即使走过空格，F 的 B1 也到不了核接触格 D3。从它可到 B1；四邻出口遇棋盘边界或被 A1(G)、C1(A)、B2(D) 占住。"}]}
+{"puzzle":"occultation","step":8,"exclude":"H","coordinate":"F1","leaves":[{"steps":["假设 F1、D5 属 H。"],"end":"即使走过空格，H 的 F1 也到不了核接触格 E3。从它可到 F1；四邻出口遇棋盘边界或被 E1(E)、F2(E) 占住。"}]}

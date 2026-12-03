@@ -1,0 +1,22 @@
+{
+  "title": "折线邮车 · Switchback Post",
+  "summary": "在三张原创纸笔邮路上控制惯性，按箭头盖戳，挑战 7、17、19 笔的最短行程。",
+  "core_mechanism": "每轴加速度限一格。分数区间计算整段是否留在道路、按方向和相交顺序过门，状态图搜索生成最少笔数回放。",
+  "category": "B",
+  "project_id": "20261202-f3af00c7-P09",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "惯性竞速",
+    "方格纸",
+    "向量",
+    "分数几何",
+    "最短路径"
+  ],
+  "demo": "index.html",
+  "run": "python3 -m http.server 43109 --bind 127.0.0.1",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "9448c180cf43e0c5ca57b33d68673c627cea8084"
+}

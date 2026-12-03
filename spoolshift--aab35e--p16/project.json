@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-aab35e60dc-P16",
+  "batch_id": "20261202-aab35e60dc",
+  "slot": "P16",
+  "category": "B",
+  "name": "磁带库的夜班",
+  "title": "磁带库的夜班",
+  "path": "spoolshift--aab35e--p16",
+  "version": "V3",
+  "status": "V3 独立复验通过",
+  "core_mechanism": "两台驱动器共用一只机械臂。改派一次即可逐读者比较两条班次，并带着分歧在终端和网页间接班。",
+  "run": "node cli.js --replay examples/experiment.json",
+  "demo": "docs/comparison-390.webp",
+  "review": "docs/delivery.md",
+  "keywords": [
+    "离散事件",
+    "磁带调度",
+    "反事实重放",
+    "双线存档"
+  ],
+  "owner": "/root/p16",
+  "evidence": [
+    "examples/experiment.json",
+    "docs/delivery.md"
+  ]
+}

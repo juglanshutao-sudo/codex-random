@@ -1,0 +1,23 @@
+{
+  "title": "毡落下以前 · Felt Intermezzo",
+  "category": "A",
+  "core_mechanism": "Local contact integrates position-weighted modal loss through static or linearly sliding preparations. Metal secondary resonances start with a strike at its actual contact coordinate. Original performances include three returns of a six-note theme and a sustained-note study with fixed-node and open controls.",
+  "keywords": [
+    "prepared piano",
+    "预置钢琴",
+    "局部阻尼",
+    "毡",
+    "虚拟准备谱"
+  ],
+  "project_id": "20261202-b92052a88a-P11",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python intermezzo.py scores/intermezzo.json out/intermezzo.wav --chart out/preparations.svg",
+  "demo": "demo/intermezzo.wav",
+  "review": "REVIEW.md",
+  "reviewed_commit": "3c6decfd4970434fe5ce201d29412327c29990f6",
+  "independent_reviewers": [
+    "/root"
+  ]
+}

@@ -1,0 +1,23 @@
+voice  id   pitch   form  [on,off)   length  rule / reason
+A      1    D4      s     [0,2)      2       plain / P=2; [1,2] first short sign keeps its value
+A      2    F4      s     [2,6)      4       alteration / [1,2] two s under ternary b; second = 2*2
+A      3    A4      b     [6,12)     6       plain / T*P=3*2
+A      4    G4      m     [12,13)    1       plain / shared minima=1
+A      5    F4      s     [13,15)    2       plain / P=2; [5,6] binary s; no imperfection
+A      6    E4      m     [15,16)    1       plain / shared minima=1; [5,6] short companion keeps its value
+A      7    D4      s     [16,18)    2       plain / P=2
+A      8    C4      b     [18,22)    4       imperfection / [8,9] ternary b with s; 6-2
+A      9    D4      s     [22,24)    2       plain / P=2; [8,9] short companion keeps its value
+A      10   A3      m     [24,25)    1       plain / shared minima=1
+A      11   D4      b     [25,31)    6       plain / T*P=3*2
+B      1    G3      s     [0,3)      3       plain / P=3; [1,2] first short sign keeps its value
+B      2    A#3     s     [3,6)      3       plain / P=3; [1,2] binary b; no alteration
+B      3    D4      b     [6,12)     6       plain / T*P=2*3
+B      4    C4      m     [12,13)    1       plain / shared minima=1
+B      5    A#3     s     [13,15)    2       imperfection / [5,6] ternary s with m; 3-1
+B      6    A3      m     [15,16)    1       plain / shared minima=1; [5,6] short companion keeps its value
+B      7    G3      s     [16,19)    3       plain / P=3
+B      8    F3      b     [19,25)    6       plain / T*P=2*3; [8,9] binary b; no imperfection
+B      9    G3      s     [25,28)    3       plain / P=3; [8,9] short companion keeps its value
+B      10   D3      m     [28,29)    1       plain / shared minima=1
+B      11   G3      b     [29,35)    6       plain / T*P=2*3

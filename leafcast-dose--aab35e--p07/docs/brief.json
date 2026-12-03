@@ -1,0 +1,49 @@
+{
+  "batch_id": "20261202-aab35e60dc",
+  "project_id": "20261202-aab35e60dc-P07",
+  "slot": "P07",
+  "writer": "/root/p07",
+  "path": "leafcast-dose--aab35e--p07",
+  "category": "C",
+  "selection": {
+    "slug": "leafcast-dose",
+    "name": "补纸槽的浆量单",
+    "goal": "纸本文献修复师为一槽纸叶估算浆液，复核缺损掩模与试铸干重，再签出按叶分摊的用量单。",
+    "operation": "输入有物理尺度的工作框、逐页缺损掩模、目标纸厚和同批试铸记录，核对缺损面积与用量，导出分叶明细和合槽汇总。",
+    "mechanism": "从工作框内的物理面积量化缺损，以同批试片的受压干体积/干重标定成形比体积，再将目标缺损的体积换算成干纤维和浆液体积。各叶算量之和形成同槽投料量。",
+    "input_output": "物理标尺、布尔掩模、试铸尺寸/干重/浆浓度、目标纸厚 → 每叶缺损面积、干纤维克数、浆液毫升与合槽配料单",
+    "hard": [
+      "从工作框内正确量化边界和尺度，识别异常标定。",
+      "区分裁取试片的比体积与整槽留着率，跨页混浆分摊只适用于兼容条件。"
+    ],
+    "uncertainty": "原作现场未做实物补纸。树脂、纤维、压干方式和浆料条件必须与试铸相容，合槽分摊只代表计量依据。判断墨迹是否属于缺损需要修复师审核。",
+    "validation": "6×6图中央4×4工作框面积16cm²，两张缺损各2格和3格，框外全黑。试片100cm²、厚0.10mm、干重0.80g，目标同厚，0.002g/mL。预期缺损2和3 cm²，浆量8和12mL，合计20mL。",
+    "evidence": [
+      "Folger Shakespeare Library 实务",
+      "https://cool.culturalheritage.org/coolaic/sg/bpg/annual/v05/bp05-08.html",
+      "作者记录格数估算的不便，采用已知面积图框和相机黑像素测量，可在同一槽框中定一页或多页。"
+    ],
+    "references": [
+      [
+        "Folger Shakespeare Library 实务",
+        "https://cool.culturalheritage.org/coolaic/sg/bpg/annual/v05/bp05-08.html",
+        "作者记录格数估算的不便，采用已知面积图框和相机黑像素测量，可在同一槽框中定一页或多页。"
+      ],
+      [
+        "Futernick, Leaf Casting on the Suction Table §4.3",
+        "https://cool.culturalheritage.org/jaic/articles/jaic22-02-004.html",
+        "试铸、压干后测长宽厚与干重，用每克可成纸的体积反推纸浆。实录20×25 cm、厚0.0125 cm、重4 g。"
+      ],
+      [
+        "AIC Paper Conservation Catalog §26.4.6B",
+        "https://cool.culturalheritage.org/coolaic/sg/bpg/pcc/26_filling-losses.pdf#page=14",
+        "损区测量可用网格、笔、相机或称重对照，过量和不足会影响补纸厚度。"
+      ]
+    ],
+    "conditions": "原作现场未做实物补纸。树脂、纤维、压干方式和浆料条件必须与试铸相容，合槽分摊只代表计量依据。判断墨迹是否属于缺损需要修复师审核。",
+    "value": "纸本文献修复师为一槽纸叶估算浆液，复核缺损掩模与试铸干重，再签出按叶分摊的用量单。",
+    "read_at": "2026-12-03",
+    "first_hand_scope": "公开工作流、方法与机构算例。合成验收夹具已在 V8 检验。"
+  },
+  "distinct_from_related_projects": "Curl Allowance 以卷径和纸厚安排裁条长度；Strip Break 比较纸条断裂力学。本项测量图框内孔洞并以实测试铸产率核定补浆分摊。"
+}

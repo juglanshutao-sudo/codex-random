@@ -1,0 +1,1 @@
+{"roots": ["a", "b"], "rules": [{"id": "ra", "if": ["a"], "then": "z"}, {"id": "rb", "if": ["b"], "then": "z"}, {"id": "last", "if": ["z"], "then": "q"}], "events": [["withdraw", "a"]]}

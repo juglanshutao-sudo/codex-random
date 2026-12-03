@@ -1,0 +1,114 @@
+SEMISPACE CROSSING  |  20 words per space
+
+L02  alloc tail 0 0
+  => "@0"
+  A [3/20]  tail=@0
+
+L03  write $tail 1 $tail
+  A [3/20]  tail=@0
+
+L04  alloc left $tail
+  => "@3"
+  A [5/20]  left=@3  tail=@0
+
+L05  alloc right $tail
+  => "@5"
+  A [7/20]  left=@3  right=@5  tail=@0
+
+L06  alloc diamond $left $right
+  => "@7"
+  A [10/20]  diamond=@7  left=@3  right=@5  tail=@0
+
+L07  bind other $diamond
+  => "@7"
+  A [10/20]  diamond=@7  left=@3  other=@7  right=@5  tail=@0
+
+L08  drop left
+  A [10/20]  diamond=@7  other=@7  right=@5  tail=@0
+
+L09  drop right
+  A [10/20]  diamond=@7  other=@7  tail=@0
+
+L10  drop tail
+  A [10/20]  diamond=@7  other=@7
+
+L11  alloc trash 0
+  => "@10"
+  A [12/20]  diamond=@7  other=@7  trash=@10
+
+L12  write $trash 0 $trash
+  A [12/20]  diamond=@7  other=@7  trash=@10
+
+L13  drop trash
+  A [12/20]  diamond=@7  other=@7
+
+L14  gc
+  GC (explicit)  base 0 -> 20  |  12 occupied -> 10 live words
+    scan= 20 free= 20  start
+    scan= 20 free= 23  copy     root diamond  @7 -> @20
+    scan= 20 free= 23  reuse    root other  @7 -> @20
+    scan= 20 free= 25  copy     @20.0  @3 -> @23
+    scan= 20 free= 27  copy     @20.1  @5 -> @25
+    scan= 23 free= 27  scanned  @20
+    scan= 23 free= 30  copy     @23.0  @0 -> @27
+    scan= 25 free= 30  scanned  @23
+    scan= 25 free= 30  reuse    @25.0  @0 -> @27
+    scan= 27 free= 30  scanned  @25
+    scan= 27 free= 30  reuse    @27.1  @0 -> @27
+    scan= 30 free= 30  scanned  @27
+  B [10/20]  diamond=@20  other=@20
+
+L15  alias $diamond $other
+  => true
+  B [10/20]  diamond=@20  other=@20
+
+L16  alias $diamond.0.0 $other.1.0
+  => true
+  B [10/20]  diamond=@20  other=@20
+
+L17  alias $diamond.0.0 $diamond.0.0.1
+  => true
+  B [10/20]  diamond=@20  other=@20
+
+L18  read $other.1.0.0
+  => 0
+  B [10/20]  diamond=@20  other=@20
+
+L19  write $diamond.0.0 0 73
+  B [10/20]  diamond=@20  other=@20
+
+L20  read $other.1.0.0
+  => 73
+  B [10/20]  diamond=@20  other=@20
+
+L21  gc
+  GC (explicit)  base 20 -> 0  |  10 occupied -> 10 live words
+    scan=  0 free=  0  start
+    scan=  0 free=  3  copy     root diamond  @20 -> @0
+    scan=  0 free=  3  reuse    root other  @20 -> @0
+    scan=  0 free=  5  copy     @0.0  @23 -> @3
+    scan=  0 free=  7  copy     @0.1  @25 -> @5
+    scan=  3 free=  7  scanned  @0
+    scan=  3 free= 10  copy     @3.0  @27 -> @7
+    scan=  5 free= 10  scanned  @3
+    scan=  5 free= 10  reuse    @5.0  @27 -> @7
+    scan=  7 free= 10  scanned  @5
+    scan=  7 free= 10  reuse    @7.1  @27 -> @7
+    scan= 10 free= 10  scanned  @7
+  A [10/20]  diamond=@0  other=@0
+
+L22  alloc wrapper $other
+  => "@10"
+  A [12/20]  diamond=@0  other=@0  wrapper=@10
+
+L23  read $wrapper.0.1.0.0
+  => 73
+  A [12/20]  diamond=@0  other=@0  wrapper=@10
+
+L24  graph
+  => {"roots": {"diamond": {"ref": 0}, "other": {"ref": 0}, "wrapper": {"ref": 1}}, "objects": [[{"ref": 2}, {"ref": 3}], [{"ref": 0}], [{"ref": 4}], [{"ref": 4}], [{"int": 73}, {"ref": 4}]]}
+  A [12/20]  diamond=@0  other=@0  wrapper=@10
+
+Reachable graph (BFS labels, field order preserved)
+{"roots": {"diamond": {"ref": 0}, "other": {"ref": 0}, "wrapper": {"ref": 1}}, "objects": [[{"ref": 2}, {"ref": 3}], [{"ref": 0}], [{"ref": 4}], [{"ref": 4}], [{"int": 73}, {"ref": 4}]]}
+Stable-ID cross-check passed for 23 instructions. Audited 2 collections and 24 events.

@@ -1,0 +1,22 @@
+{
+  "title": "索引页码校样 · Locator Galley",
+  "summary": "把 LaTeX 原始索引变成逐词条的编辑校样，解释显式范围、连续页合并、异体与冲突。",
+  "core_mechanism": "以本机 MakeIndex 得到实际页段，借逐行封装账本反查层级、起止标记与各输入记录。",
+  "category": "C",
+  "project_id": "20261202-f3af00c7-P06",
+  "batch_id": "20261202-f3af00c7",
+  "status": "已通过独立复验",
+  "keywords": [
+    "书籍编辑",
+    "MakeIndex",
+    "LaTeX",
+    "页码范围",
+    "校样"
+  ],
+  "demo": "examples/proof.txt",
+  "run": "python3 galley.py examples/book.idx",
+  "version": "V3",
+  "review": "REVIEW.md",
+  "stage": "V3",
+  "reviewed_commit": "9b716985a86255990cdd8065d4ce638e9fca5580"
+}

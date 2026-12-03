@@ -1,0 +1,177 @@
+[
+  {
+    "mode": "hygienic",
+    "result": 12,
+    "position": "4:17",
+    "matches": [
+      {
+        "reference": {
+          "name": "t",
+          "at": "4:17",
+          "scopes": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "trail": [
+            "1:argument/e",
+            "2:argument/e"
+          ],
+          "binding": 1,
+          "stack": [
+            1,
+            2
+          ]
+        },
+        "definition": {
+          "name": "t",
+          "at": "1:6",
+          "scopes": [
+            1
+          ],
+          "trail": []
+        },
+        "calls": [
+          {
+            "id": 1,
+            "name": "wrap",
+            "binding": 2,
+            "definition": "2:11",
+            "use": "4:6",
+            "intro": 3,
+            "stack": [
+              1
+            ]
+          },
+          {
+            "id": 2,
+            "name": "wrap",
+            "binding": 2,
+            "definition": "2:11",
+            "use": "4:12",
+            "intro": 5,
+            "stack": [
+              1,
+              2
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "binding": 1,
+            "at": "1:6",
+            "reason": "selected",
+            "missing": []
+          },
+          {
+            "binding": 3,
+            "at": "3:10",
+            "reason": "missing-scopes",
+            "missing": [
+              3
+            ]
+          },
+          {
+            "binding": 4,
+            "at": "3:10",
+            "reason": "missing-scopes",
+            "missing": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "naive",
+    "result": 3,
+    "position": "4:17",
+    "matches": [
+      {
+        "reference": {
+          "name": "t",
+          "at": "4:17",
+          "scopes": [
+            1,
+            2,
+            4,
+            6
+          ],
+          "trail": [
+            "1:argument/e",
+            "2:argument/e"
+          ],
+          "binding": 4,
+          "stack": [
+            1,
+            2
+          ]
+        },
+        "definition": {
+          "name": "t",
+          "at": "3:10",
+          "scopes": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "trail": [
+            "2:template"
+          ]
+        },
+        "calls": [
+          {
+            "id": 1,
+            "name": "wrap",
+            "binding": 2,
+            "definition": "2:11",
+            "use": "4:6",
+            "intro": 3,
+            "stack": [
+              1
+            ]
+          },
+          {
+            "id": 2,
+            "name": "wrap",
+            "binding": 2,
+            "definition": "2:11",
+            "use": "4:12",
+            "intro": 5,
+            "stack": [
+              1,
+              2
+            ]
+          }
+        ],
+        "candidates": [
+          {
+            "binding": 1,
+            "at": "1:6",
+            "reason": "shadowed-by-name",
+            "missing": []
+          },
+          {
+            "binding": 3,
+            "at": "3:10",
+            "reason": "shadowed-by-name",
+            "missing": [
+              3
+            ]
+          },
+          {
+            "binding": 4,
+            "at": "3:10",
+            "reason": "selected",
+            "missing": [
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+# P03 文献与假设终验 · 通过（预登记的固定模拟条件、观测关联及新增残差诊断）
+
+本人 /root/research_literature，独立快照 81b4d8723cb5ed3e5ad82b196e68d6cf99c4aecd，旧版 fc6fa873b563610df78db56185bc071ca42860d1。Linux，CPython 3.12.14、NumPy 2.3.5、SciPy 1.17.0。检查了实测与研究的两张实际 PNG；研究图保留同一条件下的配对恢复率与区间，实测图新增输入作为诊断对象的十个滞后。
+
+1. 原 README 对噪声方差的范围已修正。重跑旧报告的 100000 个 AR(1) 数，a=r=.9 的方差比 .19034201495804196（理论 .19）。正文现区分已知滤波系数、对完整输入条件化的拟合系数，以及一阶相关 r 的输出噪声，白噪声专有倍数未再外推到流量数据。
+2. 重跑旧报告两份合法配置（seed=79、ρ=−.65、时滞 0/3、N=128、L=8），各用 `python echo_lags.py study --config cond.json --out fresh`。b1、b2、noise=(1,−.65,.4) 与同乘 1e−180 均正常输出：原始/已知系数/拟合分别命中 13/24、24/24、24/24，两份所有归档总体 CCF 的最大差为 0。旧版同条件报除零，现已闭环。
+3. 从正式入口 `python echo_lags.py inspect --csv examples/delaware.csv --max-lag 8 --out river` 重算得到 91 对观测、82 个公共锚点、输入拟合系数 .8535876，原始/滤后最强两格都是 [0,1]。V1 在线逐项复核过的 182 个 USGS 数值，其 CSV SHA-256 在新快照仍为 6d20d1d0ad73ad27e907e3a43da36df20f017b27805ebab771d37fd50b8adcc2。诊断纳入 10 个滞后，卡方自由度 9，Q=16.5544514、p=.0561679。图上 Q(9) 括号表示参考自由度；复现时 R 的设置应为 lag=10、fitdf=1。正文保留了大 p 值不能确认输入已白化、观测关联不能确定传播时延的限定。[R Box.test 文档](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/box.test.html)
+4. 新挑战使用 scipy.signal.lfilter([1.],[1.,−.15,−.8],rng.normal(size=200))[50:] 构造输入，以同一 default_rng(313) 下一批独立正态数作为响应，运行 inspect --max-lag 4。用 np.polyfit 重新估计输入系数，再按残差中心积独立求前 10 阶 ACF。手算 Q=230.81093797895377、p=1.1103135504855603e−44；CLI 报 230.81093797895372、1.1103135504855926e−44，并发出模型失配标记。项目自有 400 条确定条件的原始记录中，AR(1) 5/200、AR(2) 196/200 次触发，独立重跑核对通过。新增诊断只使用输入，符合 SAS 先确定输入滤波器的语境。Minitab 所用分别去相关流程和 R 的滞后方向均仍有明确说明。[SAS](https://support.sas.com/documentation/cdl/en/etsug/66840/HTML/default/etsug_arima_details08.htm) · [R ccf](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/acf.html) · [Minitab](https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/time-series/supporting-topics/basics/pre-whitening-data-for-cross-correlation/)
+
+`python3 verify.py` 实跑通过，覆盖 13,185 条原始试验行、15 个阈值、5 个原场景、400 条诊断、新旧单位反例与实测归档。原主要假设仍以固定条件的配对区间判定；新增两模型的诊断率是条件性基准。其方案与数据一同进入 V3 提交，可核查的版本历史没有为该次补充实验提供单独的先行时间戳。

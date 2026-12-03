@@ -1,0 +1,154 @@
+diff --git a/switchback-post--f3af00c7--p09/app.js b/switchback-post--f3af00c7--p09/app.js
+index f31123eb..8ce4bf82 100644
+--- a/switchback-post--f3af00c7--p09/app.js
++++ b/switchback-post--f3af00c7--p09/app.js
+@@ -2,13 +2,13 @@
+ const $=id=>document.getElementById(id);
+ const e=PostEngine, key='switchback-post.1.';
+ const keymap='qweasdzxc', symbols=['↖','↑','↗','←','•','→','↙','↓','↘'];
+-let c,actions=[],frames=[],review=null,cursor=0,best=null,storageOK=true;
++let c,actions=[],frames=[],review=null,cursor=0,best=null,storageOK=true,pending=null;
+ function read(k){try{return localStorage.getItem(key+k);}catch{storageOK=false;return null;}}
+ function write(k,v){try{localStorage.setItem(key+k,v);}catch{storageOK=false;}}
+ function storeGame(){write(c.id,JSON.stringify({actions,best}));}
+ function positionText(p){return '('+p.join(', ')+')';}
+ function selectCourse(id){
+-  c=courses.find(x=>x.id===id)||courses[0];actions=[];best=null;review=null;
++  c=courses.find(x=>x.id===id)||courses[0];actions=[];best=null;review=null;pending=null;
+   try{
+     const data=JSON.parse(read(c.id)||'null');
+     if(data){const loaded=e.replay(c,data.actions);actions=data.actions;frames=loaded;best=Number.isSafeInteger(data.best)&&data.best>0?data.best:null;}
+@@ -19,11 +19,12 @@ function selectCourse(id){
+ function markBest(){if(frames.at(-1).status==='won')best=best===null?actions.length:Math.min(best,actions.length);}
+ function advance(a){
+   if(review||frames.at(-1).status!=='running')return;
++  pending=null;
+   frames.push(e.step(c,frames.at(-1),a));actions.push(a);
+   markBest();storeGame();render();
+ }
+ function activeFrames(){return review?review.frames.slice(0,cursor+1):frames;}
+-function draw(a=null){
++function draw(a=pending){
+   const shown=activeFrames(),last=shown.at(-1);
+   const future=a&&last.status==='running'&&!review?last.p.map((v,k)=>v+last.v[k]+a[k]):null;
+   $('board').innerHTML=PostMap.chart(c,shown,'play',future);
+@@ -45,10 +46,20 @@ function render(){
+   $('next').disabled=!review||cursor===review.frames.length-1;
+   $('scrubmark').textContent=review?cursor+' / '+(review.frames.length-1)+' 笔':'';
+   $('own').disabled=actions.length===0;$('reset').disabled=Boolean(review)||!actions.length;
++  $('forecast').hidden=!pending;
++  for(const [i,btn] of Array.from($('pad').children).entries()){
++    btn.classList.toggle('selected',pending===e.moves[i]);
++  }
++  if(pending){
++    const next=e.step(c,f,pending);
++    $('forecastText').textContent='预览落点 '+positionText(next.p)+' · 新速度 '+positionText(next.v)+(next.status==='crash'?' · 将越界':'');
++  }
+   draw();
+ }
++$('confirm').onclick=()=>{if(pending)advance(pending);};
++$('cancel').onclick=()=>{pending=null;render();};
+ function startReview(title,list){
+-  review={title,frames:e.replay(c,list)};cursor=0;render();
++  pending=null;review={title,frames:e.replay(c,list)};cursor=0;render();
+ }
+ for(const course of courses)$('course').add(new Option(course.code+' '+course.name,course.id));
+ $('course').onchange=ev=>selectCourse(ev.target.value);
+@@ -56,14 +67,21 @@ e.moves.forEach((a,i)=>{
+   const b=document.createElement('button');b.type='button';b.textContent=symbols[i];
+   const label='加速度 '+positionText(a);
+   b.setAttribute('aria-label',label);b.title=label+' · '+keymap[i].toUpperCase();
+-  b.onclick=()=>advance(a);b.onpointerenter=b.onfocus=()=>draw(a);
++  let pointerType='';
++  b.onpointerdown=ev=>{pointerType=ev.pointerType;};
++  b.onclick=ev=>{
++    if(ev.detail>0&&(ev.pointerType||pointerType)==='touch'){pending=a;render();}
++    else advance(a);
++  };
++  b.onpointerenter=ev=>{if(!pending&&ev.pointerType!=='touch')draw(a);};
++  b.onfocus=()=>{if(!pending)draw(a);};
+   b.onpointerleave=b.onblur=()=>draw();$('pad').append(b);
+ });
+ document.addEventListener('keydown',ev=>{
+   if(ev.repeat||ev.metaKey||ev.ctrlKey||ev.altKey||ev.key.length!==1||['INPUT','TEXTAREA','SELECT','SUMMARY'].includes(ev.target.tagName))return;
+   const i=keymap.indexOf(ev.key.toLowerCase());if(i>=0){ev.preventDefault();advance(e.moves[i]);}
+ });
+-$('reset').onclick=()=>{actions=[];frames=[e.initial(c)];storeGame();render();};
++$('reset').onclick=()=>{pending=null;actions=[];frames=[e.initial(c)];storeGame();render();};
+ $('show').onclick=()=>startReview('最短回放',optimal[c.id]);$('own').onclick=()=>startReview('我的回放',actions);
+ $('prev').onclick=()=>{if(cursor>0){cursor--;render();}};
+ $('next').onclick=()=>{if(cursor<review.frames.length-1){cursor++;render();}};
+@@ -82,7 +100,7 @@ $('load').onclick=()=>{
+       return [Number(m[1]),Number(m[2])];
+     });
+     const list=e.fromPoints(c,points),loaded=e.replay(c,list);
+-    actions=list;frames=loaded;review=null;markBest();storeGame();render();
++    actions=list;frames=loaded;review=null;pending=null;markBest();storeGame();render();
+     $('inputMsg').textContent='已载入 '+list.length+' 笔。';
+   }catch(err){$('inputMsg').textContent='录入失败：'+err.message+'。原行程已保留。';}
+ };
+diff --git a/switchback-post--f3af00c7--p09/index.html b/switchback-post--f3af00c7--p09/index.html
+index 26b3d8a2..100f4c91 100644
+--- a/switchback-post--f3af00c7--p09/index.html
++++ b/switchback-post--f3af00c7--p09/index.html
+@@ -6,7 +6,8 @@
+ <div class="legend"><span><i class="startKey"></i> 起点</span><span><i class="gateKey">⇢</i> 定向邮门</span><span><i class="trailKey"></i> 行车线</span><span>右 +x · 下 +y</span></div></section>
+ <aside><div class="metrics"><div><small>行车笔数</small><strong id="count">0</strong></div><div><small>已过邮门</small><strong id="progress"></strong></div><div><small>当前速度</small><strong id="velocity"></strong></div></div>
+ <div id="message" role="status"></div>
+-<div class="drive"><div class="padbox"><b>点按加速度</b><div class="pad" id="pad" aria-label="加速度指令"></div></div><div class="guide"><p>每轴可调一格。居中保持速度。</p><p>下一落点 ＝ 当前格点 ＋ 新速度。</p><small>键盘 QWE / ASD / ZXC</small></div></div>
++<div class="drive"><div class="padbox"><b>点按加速度</b><div class="pad" id="pad" aria-label="加速度指令"></div></div><div class="guide"><p>每轴可调一格。居中保持速度。</p><p>下一落点 ＝ 当前格点 ＋ 新速度。</p><small>键盘 QWE / ASD / ZXC</small><small>触屏先预览，再确认落笔。</small></div></div>
++<div class="forecast" id="forecast" hidden><strong id="forecastText" role="status"></strong><div><button id="confirm">确认落笔</button><button id="cancel">取消预览</button></div></div>
+ <div class="actions"><button id="reset">重新发车</button><button id="show">复盘最短路线</button></div>
+ <div class="scrub" hidden><button id="prev" aria-label="上一笔">←</button><span id="scrubmark"></span><button id="next" aria-label="下一笔">→</button><button id="return">返回驾驶</button></div></aside></div>
+ <section class="ledger"><div><h2>行车簿</h2><p id="record"></p></div><div class="ledgerBtns"><button id="own">复盘我的路线</button><button id="copy">导出坐标</button></div></section>
+diff --git a/switchback-post--f3af00c7--p09/style.css b/switchback-post--f3af00c7--p09/style.css
+index 6388f7d7..174aea34 100644
+--- a/switchback-post--f3af00c7--p09/style.css
++++ b/switchback-post--f3af00c7--p09/style.css
+@@ -4,3 +4,5 @@
+ aside{border-top:2px solid var(--ink);padding-top:12px}.metrics{display:grid;grid-template-columns:.85fr 1fr 1.3fr;gap:4px}.metrics small,.metrics strong{display:block}.metrics strong{font:600 clamp(20px,2.15vw,34px) var(--mono);margin-top:4px}.metrics small{font-size:13px}#message{margin:16px 0 13px;border-block:1px solid var(--rule);padding:10px 0;min-height:44px;color:var(--teal);font-weight:600}#message[data-kind=crash]{color:#a03520}button{font:inherit;cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--rule);min-height:40px;padding:5px 10px;border-radius:3px}button:hover{background:#e3e7db}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a03c20;outline-offset:2px}button:disabled{opacity:.45;cursor:default}.drive{gap:18px;align-items:center}.padbox{flex:none}.padbox b{font-size:13px}.pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:7px}.pad button{font:21px var(--mono);width:44px;height:44px;min-height:44px;background:var(--road);border-color:#81958c;padding:0}.pad button:hover,.pad button:focus-visible{background:#cbdccc}.guide{color:var(--muted);font-size:13px}.guide p+p{margin-top:9px}.guide small{font-size:10px;display:block;margin-top:8px}.actions,.scrub,.ledgerBtns{flex-wrap:wrap;gap:7px}.actions,.scrub{margin-top:15px}#show{background:var(--teal);color:var(--road);border-color:var(--teal)}[hidden]{display:none!important}.ledger{gap:15px;border-block:1px solid var(--rule);margin:22px 0 0;padding:15px 0}.ledger h2{font:700 22px var(--serif);margin:0 0 3px}.ledger p,.ledgerBtns,.actions,.scrub{font-size:13px}details{border-bottom:1px solid var(--rule);padding:11px 0}summary{cursor:pointer;font-weight:bold;min-height:23px}details label{display:block;margin-top:10px}textarea{display:block;max-width:100%;width:32em;background:var(--road);border:1px solid var(--rule);margin:7px 0;padding:8px;font:14px var(--mono)}li{margin:5px 0}footer{font-size:11px;padding:18px 0 25px}ol{padding-left:22px}
+ @media(max-width:810px){main{padding:0 17px}.work{grid-template-columns:1fr;gap:14px}.top{padding:18px 0 14px}.top p{font-size:13px}.brand span{display:none}header{min-height:54px}.brand b{font-size:19px}aside{padding-top:8px}.metrics{grid-template-columns:1fr 1fr 1.3fr}.drive{gap:16px}.guide{max-width:260px}#message{margin:8px 0}.maphead{padding:5px 10px}.legend{padding:3px 8px 5px;gap:9px}.ledger{align-items:flex-start}.ledgerBtns{justify-content:flex-end}.top{align-items:flex-start}.select select{max-width:118px}.top h1{font-size:31px}.top p{line-height:1.45}.eyebrow{font-size:10px;letter-spacing:.07em}.scrub button{min-width:44px}header a{font-size:13px}}
+ @media(max-width:440px){.ledger{display:block}.ledgerBtns{margin-top:9px;justify-content:flex-start}.top{position:relative;display:block;padding-top:16px}.top .select{position:absolute;top:14px;right:0;font-size:0}.select select{font-size:12px;margin:0;padding:5px 2px}.top h1{margin:9px 0 6px}.top p{max-width:96%}.legend{font-size:10px}.legend span{gap:2px}}
++
++.forecast{border-left:3px solid var(--orange);padding:3px 0 3px 10px;margin:12px 0;color:var(--ink)}.forecast strong{font-size:14px}.forecast button{font-size:13px;min-height:44px;margin:5px 5px 0 0}#confirm{background:var(--teal);color:var(--road);border-color:var(--teal)}.pad button.selected{outline:2px solid var(--orange);outline-offset:-3px;background:#f4dfca}.guide small+small{margin-top:4px}
+diff --git a/switchback-post--f3af00c7--p09/tests/browser.py b/switchback-post--f3af00c7--p09/tests/browser.py
+index 8d7eb6cb..08788c25 100644
+--- a/switchback-post--f3af00c7--p09/tests/browser.py
++++ b/switchback-post--f3af00c7--p09/tests/browser.py
+@@ -29,7 +29,7 @@ try:
+     keymap='qweasdzxc'
+     for i,(ax,ay) in enumerate(optimal('salt')['actions']):
+         page.keyboard.press(keymap[(ay+1)*3+ax+1])
+-        if i==3 and opts.capture:page.screenshot(path=root/'evidence'/'desktop.png')
++        if i==3 and opts.capture:page.screenshot(path=root/'evidence'/'desktop-play.png')
+     assert '已投递' in page.locator('#message').inner_text()
+     page.reload();assert '已投递' in page.locator('#message').inner_text()
+     page.locator('#own').click();page.locator('#next').click()
+@@ -47,12 +47,23 @@ try:
+     page.locator('#return').click();assert page.locator('#count').inner_text()=='0'
+     phone=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion='reduce').new_page()
+     phone.goto(url);phone.locator('#pad button').nth(5).tap()
+-    assert phone.locator('#count').inner_text()=='1'
++    assert phone.locator('#count').inner_text()=='0'
++    assert '(3, 9)' in phone.locator('#forecastText').inner_text()
++    phone.locator('#cancel').tap()
++    assert not phone.locator('#forecast').is_visible() and phone.locator('#count').inner_text()=='0'
++    for ax,ay in optimal('salt')['actions']:
++        before=int(phone.locator('#count').inner_text())
++        phone.locator('#pad button').nth((ay+1)*3+ax+1).tap()
++        assert int(phone.locator('#count').inner_text())==before
++        if before==2 and opts.capture:phone.screenshot(path=root/'evidence'/'mobile-preview.png',full_page=True)
++        phone.locator('#confirm').tap()
++        assert int(phone.locator('#count').inner_text())==before+1
++    assert '已投递' in phone.locator('#message').inner_text()
+     assert phone.evaluate('document.documentElement.scrollWidth <= innerWidth')
+-    if opts.capture:phone.screenshot(path=root/'evidence'/'mobile.png')
++
+     page.goto(url+'print.html');assert page.locator('.paper').count()==6
+-    if opts.capture:page.pdf(path=root/'examples'/'route-book.pdf',prefer_css_page_size=True,print_background=True)
++
+     assert not errors,errors
+-    print('Browser: keyboard winning route, reload, replay, failed input, crash, download, 19-step playback, mobile touch, six print sheets. PASS')
++    print('Browser: keyboard winning route, reload, replay, failed input, crash, download, 19-step playback, touch preview/cancel/confirm and 7-step mobile finish, six print sheets. PASS')
+     browser.close()
+ finally:server.shutdown()

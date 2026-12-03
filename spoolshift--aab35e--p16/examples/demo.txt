@@ -1,0 +1,80 @@
+t=0  值班   架旁多等一拍
+臂  空闲
+D1  空槽  磁头=0  idle
+D2  空槽  磁头=0  idle
+已到未交付  J1@B[2,4) 到0 限17 候读
+  1. mount D1 B
+  2. mount D2 B
+  3. wait
+
+> auto fifo
+首次逾期 t=22。可用 points / rewind 改判。
+t=22  值班   架旁多等一拍
+臂  空闲
+D1  C  磁头=0  seek J5，至 23
+D2  A  磁头=0  read J3，至 23
+已到未交付  J3@A[0,3) 到10 限27 读取 | J5@C[2,5) 到8 限21 寻位 ⚑
+  1. wait
+
+> points
+#0 t=0 mount D1 B  可改 mount D2 B / wait
+#3 t=3 read D1 J1  可改 read D1 J2 / unload D1 / mount D2 C / mount D2 A / wait
+#4 t=3 mount D2 C  可改 mount D2 A / wait
+#7 t=6 read D2 J4  可改 unload D2 / wait
+#9 t=7 read D1 J2  可改 unload D1 / wait
+#14 t=11 unload D2  可改 read D2 J5 / wait
+#17 t=13 mount D2 A  可改 unload D1 / mount D2 C / wait
+#19 t=16 read D2 J6  可改 unload D1 / read D2 J3 / unload D2 / wait
+#20 t=16 unload D1  可改 wait
+#23 t=18 mount D1 C  可改 read D2 J3 / unload D2 / wait
+#24 t=18 read D2 J3  可改 wait
+#27 t=21 read D1 J5  可改 unload D1 / wait
+
+> rewind 14 fifo
+等待改判 #14，原决定 unload D2。
+t=11  值班   架旁多等一拍
+臂  空闲
+D1  B  磁头=1  read J2，至 12
+D2  C  磁头=5  idle
+已到未交付  J2@B[1,3) 到3 限20 读取 | J3@A[0,3) 到10 限27 候读 | J5@C[2,5) 到8 限21 候读 | J6@A[1,2) 到3 限24 候读
+  1. read D2 J5
+  2. wait
+
+> wait
+t=12  值班   架旁多等一拍
+臂  空闲
+D1  B  磁头=3  idle
+D2  C  磁头=5  idle
+已到未交付  J3@A[0,3) 到10 限27 候读 | J5@C[2,5) 到8 限21 候读 | J6@A[1,2) 到3 限24 候读
+  1. unload D1
+  2. read D2 J5
+  3. unload D2
+  4. wait
+
+> finish fifo
+t=24  交班   架旁多等一拍
+臂  空闲
+D1  A  磁头=3  idle
+D2  C  磁头=5  idle
+已到未交付  无
+输入 score 或 chart 查看本班结果。
+
+> compare
+分歧 #14  原 t=11 unload D2 → 改 t=11 wait
+原班 交班 26，挂/卸 4/2，最长等待 15，逾期 1
+改班 交班 24，挂/卸 3/1，最长等待 15，逾期 0
+请求  首读(原→改) 完成(原→改) 逾期刻(原→改) 等待差 完成差
+J1  5→5  7→7  ·→·  0  0
+J2  10→10  12→12  ·→·  0  0
+J3  20→21  23→24  ·→·  +1  +1
+J4  9→9  11→11  ·→·  0  0
+J5  23→15  26→18  22→·  -8  -8
+J6  17→18  18→19  ·→·  +1  +1
+原班 资源时间图 [11, 26)，区间右端不占用设备
+ARM  [11,13) unload C/D2 | [13,16) mount A/D2 | [16,18) unload B/D1 | [18,21) mount C/D1 | [21,26) idle
+D1  [11,12) read J2 | [12,16) idle | [16,18) unload B | [18,21) mount C | [21,23) seek J5 | [23,26) read J5
+D2  [11,13) unload C | [13,16) mount A | [16,17) seek J6 | [17,18) read J6 | [18,20) seek J3 | [20,23) read J3 | [23,26) idle
+改班 资源时间图 [11, 24)，区间右端不占用设备
+ARM  [11,12) idle | [12,14) unload B/D1 | [14,17) mount A/D1 | [17,24) idle
+D1  [11,12) read J2 | [12,14) unload B | [14,17) mount A | [17,18) seek J6 | [18,19) read J6 | [19,21) seek J3 | [21,24) read J3
+D2  [11,12) idle | [12,15) seek J5 | [15,18) read J5 | [18,24) idle

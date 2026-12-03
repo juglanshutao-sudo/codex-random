@@ -1,0 +1,780 @@
+{
+  "config": {
+    "A": [
+      [
+        51,
+        35,
+        14,
+        2
+      ],
+      [
+        49,
+        30,
+        14,
+        2
+      ],
+      [
+        47,
+        32,
+        13,
+        2
+      ]
+    ],
+    "B": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "rowOffsets": [
+      0,
+      1,
+      0
+    ],
+    "colOffsets": [
+      0,
+      0
+    ]
+  },
+  "start": 0,
+  "end": 6,
+  "frames": [
+    {
+      "t": 0,
+      "cells": [
+        [
+          {
+            "a": {
+              "i": 0,
+              "k": 0,
+              "value": 51
+            },
+            "b": {
+              "k": 0,
+              "j": 0,
+              "value": 1
+            },
+            "expectedK": 0,
+            "kind": "matched",
+            "product": 51,
+            "before": 0,
+            "acc": 51
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ],
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ],
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "cells": [
+        [
+          {
+            "a": {
+              "i": 0,
+              "k": 1,
+              "value": 35
+            },
+            "b": {
+              "k": 1,
+              "j": 0,
+              "value": 0
+            },
+            "expectedK": 1,
+            "kind": "matched",
+            "product": 0,
+            "before": 51,
+            "acc": 51
+          },
+          {
+            "a": {
+              "i": 0,
+              "k": 0,
+              "value": 51
+            },
+            "b": {
+              "k": 0,
+              "j": 1,
+              "value": 0
+            },
+            "expectedK": 0,
+            "kind": "matched",
+            "product": 0,
+            "before": 0,
+            "acc": 0
+          }
+        ],
+        [
+          {
+            "a": null,
+            "b": {
+              "k": 0,
+              "j": 0,
+              "value": 1
+            },
+            "expectedK": 0,
+            "kind": "single",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ],
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "cells": [
+        [
+          {
+            "a": {
+              "i": 0,
+              "k": 2,
+              "value": 14
+            },
+            "b": {
+              "k": 2,
+              "j": 0,
+              "value": -1
+            },
+            "expectedK": 2,
+            "kind": "matched",
+            "product": -14,
+            "before": 51,
+            "acc": 37
+          },
+          {
+            "a": {
+              "i": 0,
+              "k": 1,
+              "value": 35
+            },
+            "b": {
+              "k": 1,
+              "j": 1,
+              "value": 1
+            },
+            "expectedK": 1,
+            "kind": "matched",
+            "product": 35,
+            "before": 0,
+            "acc": 35
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 1,
+              "k": 0,
+              "value": 49
+            },
+            "b": {
+              "k": 1,
+              "j": 0,
+              "value": 0
+            },
+            "expectedK": 1,
+            "kind": "cross",
+            "product": 0,
+            "before": 0,
+            "acc": 0
+          },
+          {
+            "a": null,
+            "b": {
+              "k": 0,
+              "j": 1,
+              "value": 0
+            },
+            "expectedK": 0,
+            "kind": "single",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 2,
+              "k": 0,
+              "value": 47
+            },
+            "b": {
+              "k": 0,
+              "j": 0,
+              "value": 1
+            },
+            "expectedK": 0,
+            "kind": "matched",
+            "product": 47,
+            "before": 0,
+            "acc": 47
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 0,
+            "acc": 0
+          }
+        ]
+      ]
+    },
+    {
+      "t": 3,
+      "cells": [
+        [
+          {
+            "a": {
+              "i": 0,
+              "k": 3,
+              "value": 2
+            },
+            "b": {
+              "k": 3,
+              "j": 0,
+              "value": 0
+            },
+            "expectedK": 3,
+            "kind": "matched",
+            "product": 0,
+            "before": 37,
+            "acc": 37
+          },
+          {
+            "a": {
+              "i": 0,
+              "k": 2,
+              "value": 14
+            },
+            "b": {
+              "k": 2,
+              "j": 1,
+              "value": 0
+            },
+            "expectedK": 2,
+            "kind": "matched",
+            "product": 0,
+            "before": 35,
+            "acc": 35
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 1,
+              "k": 1,
+              "value": 30
+            },
+            "b": {
+              "k": 2,
+              "j": 0,
+              "value": -1
+            },
+            "expectedK": 2,
+            "kind": "cross",
+            "product": -30,
+            "before": 0,
+            "acc": -30
+          },
+          {
+            "a": {
+              "i": 1,
+              "k": 0,
+              "value": 49
+            },
+            "b": {
+              "k": 1,
+              "j": 1,
+              "value": 1
+            },
+            "expectedK": 1,
+            "kind": "cross",
+            "product": 49,
+            "before": 0,
+            "acc": 49
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 2,
+              "k": 1,
+              "value": 32
+            },
+            "b": {
+              "k": 1,
+              "j": 0,
+              "value": 0
+            },
+            "expectedK": 1,
+            "kind": "matched",
+            "product": 0,
+            "before": 47,
+            "acc": 47
+          },
+          {
+            "a": {
+              "i": 2,
+              "k": 0,
+              "value": 47
+            },
+            "b": {
+              "k": 0,
+              "j": 1,
+              "value": 0
+            },
+            "expectedK": 0,
+            "kind": "matched",
+            "product": 0,
+            "before": 0,
+            "acc": 0
+          }
+        ]
+      ]
+    },
+    {
+      "t": 4,
+      "cells": [
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 37,
+            "acc": 37
+          },
+          {
+            "a": {
+              "i": 0,
+              "k": 3,
+              "value": 2
+            },
+            "b": {
+              "k": 3,
+              "j": 1,
+              "value": -1
+            },
+            "expectedK": 3,
+            "kind": "matched",
+            "product": -2,
+            "before": 35,
+            "acc": 33
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 1,
+              "k": 2,
+              "value": 14
+            },
+            "b": {
+              "k": 3,
+              "j": 0,
+              "value": 0
+            },
+            "expectedK": 3,
+            "kind": "cross",
+            "product": 0,
+            "before": -30,
+            "acc": -30
+          },
+          {
+            "a": {
+              "i": 1,
+              "k": 1,
+              "value": 30
+            },
+            "b": {
+              "k": 2,
+              "j": 1,
+              "value": 0
+            },
+            "expectedK": 2,
+            "kind": "cross",
+            "product": 0,
+            "before": 49,
+            "acc": 49
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 2,
+              "k": 2,
+              "value": 13
+            },
+            "b": {
+              "k": 2,
+              "j": 0,
+              "value": -1
+            },
+            "expectedK": 2,
+            "kind": "matched",
+            "product": -13,
+            "before": 47,
+            "acc": 34
+          },
+          {
+            "a": {
+              "i": 2,
+              "k": 1,
+              "value": 32
+            },
+            "b": {
+              "k": 1,
+              "j": 1,
+              "value": 1
+            },
+            "expectedK": 1,
+            "kind": "matched",
+            "product": 32,
+            "before": 0,
+            "acc": 32
+          }
+        ]
+      ]
+    },
+    {
+      "t": 5,
+      "cells": [
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 37,
+            "acc": 37
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 33,
+            "acc": 33
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 1,
+              "k": 3,
+              "value": 2
+            },
+            "b": null,
+            "expectedK": null,
+            "kind": "single",
+            "product": null,
+            "before": -30,
+            "acc": -30
+          },
+          {
+            "a": {
+              "i": 1,
+              "k": 2,
+              "value": 14
+            },
+            "b": {
+              "k": 3,
+              "j": 1,
+              "value": -1
+            },
+            "expectedK": 3,
+            "kind": "cross",
+            "product": -14,
+            "before": 49,
+            "acc": 35
+          }
+        ],
+        [
+          {
+            "a": {
+              "i": 2,
+              "k": 3,
+              "value": 2
+            },
+            "b": {
+              "k": 3,
+              "j": 0,
+              "value": 0
+            },
+            "expectedK": 3,
+            "kind": "matched",
+            "product": 0,
+            "before": 34,
+            "acc": 34
+          },
+          {
+            "a": {
+              "i": 2,
+              "k": 2,
+              "value": 13
+            },
+            "b": {
+              "k": 2,
+              "j": 1,
+              "value": 0
+            },
+            "expectedK": 2,
+            "kind": "matched",
+            "product": 0,
+            "before": 32,
+            "acc": 32
+          }
+        ]
+      ]
+    },
+    {
+      "t": 6,
+      "cells": [
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 37,
+            "acc": 37
+          },
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 33,
+            "acc": 33
+          }
+        ],
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": -30,
+            "acc": -30
+          },
+          {
+            "a": {
+              "i": 1,
+              "k": 3,
+              "value": 2
+            },
+            "b": null,
+            "expectedK": null,
+            "kind": "single",
+            "product": null,
+            "before": 35,
+            "acc": 35
+          }
+        ],
+        [
+          {
+            "a": null,
+            "b": null,
+            "expectedK": null,
+            "kind": "idle",
+            "product": null,
+            "before": 34,
+            "acc": 34
+          },
+          {
+            "a": {
+              "i": 2,
+              "k": 3,
+              "value": 2
+            },
+            "b": {
+              "k": 3,
+              "j": 1,
+              "value": -1
+            },
+            "expectedK": 3,
+            "kind": "matched",
+            "product": -2,
+            "before": 32,
+            "acc": 30
+          }
+        ]
+      ]
+    }
+  ],
+  "expected": [
+    [
+      37,
+      33
+    ],
+    [
+      35,
+      28
+    ],
+    [
+      34,
+      30
+    ]
+  ],
+  "actual": [
+    [
+      37,
+      33
+    ],
+    [
+      -30,
+      35
+    ],
+    [
+      34,
+      30
+    ]
+  ],
+  "missing": [
+    [
+      [],
+      []
+    ],
+    [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    [
+      [],
+      []
+    ]
+  ],
+  "masked": [
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ]
+  ],
+  "firstDeviation": {
+    "t": 1,
+    "i": 1,
+    "j": 0,
+    "kind": "single"
+  },
+  "firstCross": {
+    "t": 2,
+    "i": 1,
+    "j": 0,
+    "kind": "cross"
+  }
+}

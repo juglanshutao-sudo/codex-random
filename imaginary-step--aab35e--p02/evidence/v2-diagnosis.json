@@ -1,0 +1,39 @@
+{
+  "underflow_boundaries": [
+    {
+      "x": 1e-20,
+      "first": 26,
+      "truth": 1.999999936531045e-20,
+      "terms": {
+        "left_unrounded": 9.999999569921252e-47,
+        "right_unrounded": 9.999999569921252e-47,
+        "left": 0,
+        "right": 0
+      }
+    },
+    {
+      "x": 1e-17,
+      "first": 29,
+      "truth": 1.999999967550318e-17,
+      "terms": {
+        "left_unrounded": 9.999999869462358e-47,
+        "right_unrounded": 9.999999869462358e-47,
+        "left": 0,
+        "right": 0
+      }
+    },
+    {
+      "x": 1e-16,
+      "first": 30,
+      "truth": 2.000000033724767e-16,
+      "terms": {
+        "left_unrounded": 1.0000000200334604e-46,
+        "right_unrounded": 1.0000000200334604e-46,
+        "left": 0,
+        "right": 0
+      }
+    }
+  ],
+  "small_exp_truth": 5.06566621963767e-14,
+  "small_exp_relative_B": 1
+}

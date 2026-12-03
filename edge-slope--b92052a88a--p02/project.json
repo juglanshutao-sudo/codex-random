@@ -1,0 +1,25 @@
+{
+  "title": "曲线走到边缘还能看出斜率吗？",
+  "category": "F",
+  "core_mechanism": "On fixed irregular designs, compare centered tricube local-linear and local-quadratic derivative weights with a two-site secant, decompose finite-sample bias and variance, and check Gaussian sign risk by direct response refits.",
+  "keywords": [
+    "LOESS",
+    "local polynomial derivative",
+    "boundary variance",
+    "equivalent weights",
+    "conditional sign risk"
+  ],
+  "project_id": "20261202-b92052a88a-P02",
+  "batch_id": "20261202-b92052a88a",
+  "status": "已通过独立验收",
+  "version": "V3",
+  "run": "python edge_slope.py fit examples/crc-latency.csv --target 1024 --radius 600 --noise-from-replicates",
+  "demo": "evidence/edge-risk.png",
+  "review": "REVIEW.md",
+  "reviewed_commit": "127b05a27d8055327efba6e7e27d534433c959f5",
+  "independent_reviewers": [
+    "/root/research_literature",
+    "/root/research_method",
+    "/root/research_reproduce"
+  ]
+}
