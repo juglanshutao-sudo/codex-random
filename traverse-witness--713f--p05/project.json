@@ -10,8 +10,8 @@
   "inputs_outputs": "Survex中心线子集→带源行重测工单",
   "project_path": "traverse-witness--713f--p05",
   "title": "重测哪一段 · Traverse Witness",
-  "version": "V1",
-  "status": "端到端实现，待独立审查",
+  "version": "V3",
+  "status": "V2 审查修正与 V3 环系深化完成，待独立复验",
   "accepted": false,
   "exploratory": false,
   "run": "python3 witness.py examples/lantern.svx",
@@ -20,7 +20,17 @@
     "evidence/probe_v0.py",
     "evidence/v0.txt",
     "evidence/v1-tests.txt",
-    "evidence/field-order.json"
+    "evidence/field-order.json",
+    "evidence/v2-counterchecks.txt",
+    "evidence/v2-junction.md",
+    "evidence/junction-order.md",
+    "evidence/v3-tests.txt",
+    "evidence/v3-counterchecks.txt"
   ],
-  "demand_evidence": "https://www.fountainware.com/compass/Documents/BlunderDetection/Blunder_Detection.htm"
+  "demand_evidence": "https://www.fountainware.com/compass/Documents/BlunderDetection/Blunder_Detection.htm",
+  "v1_commit": "a349e083cb447a7aee410908182463374a3ed9fd",
+  "independent_reviewers": [
+    "/root/p03"
+  ],
+  "review": "../_lab/batches/20261202-713f199d/reviews/P05/review.md"
 }

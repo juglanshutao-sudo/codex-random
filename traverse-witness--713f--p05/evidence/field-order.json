@@ -1,5 +1,5 @@
 {
-  "schema": "traverse-witness/1",
+  "schema": "traverse-witness/2",
   "source": "lantern.svx",
   "sha256": "39b2c43cada866f19119ea4234a4f27480bba0d941c9e5a9c5fcdd80aaa4e794",
   "threshold_m": 0.01,
@@ -15,7 +15,25 @@
       ],
       "legs": 6,
       "independent_cycles": 2,
+      "systems": [
+        {
+          "id": "S1",
+          "cycles": [
+            "C1",
+            "C2"
+          ],
+          "legs": 5,
+          "sse_m2": 128.0000000000001,
+          "rms_m": 8.000000000000004,
+          "status": "review",
+          "peak_explained_m": 11.313708498984766,
+          "first_group_lines": [
+            6
+          ]
+        }
+      ],
       "status": "review",
+      "peak_explained_m": 11.313708498984766,
       "rms_m": 8.000000000000004,
       "sse_m2": 128.0000000000001,
       "cycles": [
@@ -32,7 +50,8 @@
             0.0
           ],
           "length_m": 24.0,
-          "misclosure_m": 16.000000000000007
+          "misclosure_m": 16.000000000000007,
+          "system": "S1"
         },
         {
           "id": "C2",
@@ -47,7 +66,8 @@
             0.0
           ],
           "length_m": 24.0,
-          "misclosure_m": 16.000000000000004
+          "misclosure_m": 16.000000000000004,
+          "system": "S1"
         }
       ],
       "candidates": [
@@ -67,12 +87,17 @@
             -0.0
           ],
           "after_sse_m2": 3.155443620884048e-30,
+          "explained_m": 11.313708498984766,
           "explained_fraction": 1.0,
           "cycle_signature": [
             1,
             -2
           ],
-          "rank": 1
+          "rank": 1,
+          "system": "S1",
+          "system_rank": 1,
+          "system_after_sse_m2": 3.155443620884048e-30,
+          "system_explained_fraction": 1.0
         },
         {
           "line": 7,
@@ -90,11 +115,16 @@
             -0.0
           ],
           "after_sse_m2": 85.3333333333334,
-          "explained_fraction": 0.33333333333333337,
+          "explained_m": 6.531972647421812,
+          "explained_fraction": 0.3333333333333334,
           "cycle_signature": [
             1
           ],
-          "rank": 2
+          "rank": 2,
+          "system": "S1",
+          "system_rank": 2,
+          "system_after_sse_m2": 85.3333333333334,
+          "system_explained_fraction": 0.33333333333333337
         },
         {
           "line": 8,
@@ -112,11 +142,16 @@
             -0.0
           ],
           "after_sse_m2": 85.3333333333334,
-          "explained_fraction": 0.33333333333333337,
+          "explained_m": 6.531972647421812,
+          "explained_fraction": 0.3333333333333334,
           "cycle_signature": [
             1
           ],
-          "rank": 2
+          "rank": 2,
+          "system": "S1",
+          "system_rank": 2,
+          "system_after_sse_m2": 85.3333333333334,
+          "system_explained_fraction": 0.33333333333333337
         },
         {
           "line": 9,
@@ -134,11 +169,16 @@
             -0.0
           ],
           "after_sse_m2": 85.33333333333343,
-          "explained_fraction": 0.33333333333333315,
+          "explained_m": 6.531972647421808,
+          "explained_fraction": 0.33333333333333304,
           "cycle_signature": [
             2
           ],
-          "rank": 2
+          "rank": 2,
+          "system": "S1",
+          "system_rank": 2,
+          "system_after_sse_m2": 85.33333333333343,
+          "system_explained_fraction": 0.33333333333333315
         },
         {
           "line": 10,
@@ -156,11 +196,16 @@
             -0.0
           ],
           "after_sse_m2": 85.33333333333343,
-          "explained_fraction": 0.33333333333333315,
+          "explained_m": 6.531972647421808,
+          "explained_fraction": 0.33333333333333304,
           "cycle_signature": [
             2
           ],
-          "rank": 2
+          "rank": 2,
+          "system": "S1",
+          "system_rank": 2,
+          "system_after_sse_m2": 85.33333333333343,
+          "system_explained_fraction": 0.33333333333333315
         }
       ],
       "bridges": [
@@ -186,7 +231,26 @@
       ],
       "legs": 3,
       "independent_cycles": 1,
+      "systems": [
+        {
+          "id": "S1",
+          "cycles": [
+            "C1"
+          ],
+          "legs": 3,
+          "sse_m2": 0.33333333333333337,
+          "rms_m": 0.5773502691896258,
+          "status": "review",
+          "peak_explained_m": 0.5773502691896257,
+          "first_group_lines": [
+            14,
+            15,
+            16
+          ]
+        }
+      ],
       "status": "review",
+      "peak_explained_m": 0.5773502691896257,
       "rms_m": 0.5773502691896258,
       "sse_m2": 0.33333333333333337,
       "cycles": [
@@ -203,7 +267,8 @@
             0.7999999999999989
           ],
           "length_m": 11.0,
-          "misclosure_m": 1.0
+          "misclosure_m": 1.0,
+          "system": "S1"
         }
       ],
       "candidates": [
@@ -223,11 +288,16 @@
             -0.7999999999999989
           ],
           "after_sse_m2": 3.0814879110195774e-33,
-          "explained_fraction": 1.0,
+          "explained_m": 0.5773502691896257,
+          "explained_fraction": 0.9999999999999999,
           "cycle_signature": [
             1
           ],
-          "rank": 1
+          "rank": 1,
+          "system": "S1",
+          "system_rank": 1,
+          "system_after_sse_m2": 3.0814879110195774e-33,
+          "system_explained_fraction": 1.0
         },
         {
           "line": 15,
@@ -245,11 +315,16 @@
             -0.7999999999999989
           ],
           "after_sse_m2": 3.0814879110195774e-33,
-          "explained_fraction": 1.0,
+          "explained_m": 0.5773502691896257,
+          "explained_fraction": 0.9999999999999999,
           "cycle_signature": [
             1
           ],
-          "rank": 1
+          "rank": 1,
+          "system": "S1",
+          "system_rank": 1,
+          "system_after_sse_m2": 3.0814879110195774e-33,
+          "system_explained_fraction": 1.0
         },
         {
           "line": 16,
@@ -267,11 +342,16 @@
             -0.7999999999999989
           ],
           "after_sse_m2": 3.0814879110195774e-33,
-          "explained_fraction": 1.0,
+          "explained_m": 0.5773502691896257,
+          "explained_fraction": 0.9999999999999999,
           "cycle_signature": [
             1
           ],
-          "rank": 1
+          "rank": 1,
+          "system": "S1",
+          "system_rank": 1,
+          "system_after_sse_m2": 3.0814879110195774e-33,
+          "system_explained_fraction": 1.0
         }
       ],
       "bridges": []

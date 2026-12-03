@@ -72,12 +72,59 @@ class FieldTest(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaisesRegex(SurveyError,'行 2'):
                 check('a b 1 0 0\n'+bad)
 
+    def test_reject_non_svx_tokens_before_normalizing(self):
+        for token in ('1_2','1e1','１２'):
+            with self.subTest(token=token), self.assertRaisesRegex(SurveyError,'行 2'):
+                check('a b 2 90 0\nb a '+token+' 270 0')
+        with self.assertRaisesRegex(SurveyError,'行 2'):
+            check('a k 2 90 0\nK a 2 270 0')
+        self.assertAlmostEqual(parse('a b +.5 +90. +.0')[0].length,.5)
+
+    def test_local_error_survives_127_clean_rings(self):
+        rows = ['a b 1 0 0','a b 1.1 0 0']
+        for i in range(127):
+            rows.extend([f'a c{i} 2 90 0']*2)
+        g=check('\n'.join(rows))[0]
+        self.assertLess(g['rms_m'],.01)
+        self.assertEqual(g['status'],'review')
+        self.assertAlmostEqual(g['peak_explained_m'],.1/math.sqrt(2))
+        self.assertEqual([c['line'] for c in g['candidates'] if c['rank']==1],[1,2])
+        rows[1]=rows[0]
+        self.assertEqual(check('\n'.join(rows))[0]['status'],'below_threshold')
+
     def test_parallel_legs_and_no_loop(self):
         a,c=check('A B 2 90 0\nb a 2 270 0\nc d 3 0 12')
         self.assertEqual(a['status'],'below_threshold')
         self.assertEqual(c['status'],'no_loop')
         self.assertEqual(len(c['bridges']),1)
         self.assertEqual(len(a['cycles']),1)
+
+    def test_two_systems_one_station_and_source_order(self):
+        source = (ROOT/'examples'/'junction.svx').read_text()
+        g=check(source)[0]
+        self.assertEqual([s['first_group_lines'] for s in g['systems']],[[3],[9,10,11]])
+        self.assertEqual([s['status'] for s in g['systems']],['review','review'])
+        self.assertEqual([s['cycles'] for s in g['systems']],[['C1','C2'],['C3']])
+        by_line={c['line']:c for c in g['candidates']}
+        self.assertAlmostEqual(by_line[3]['after_sse_m2'],1/3)
+        self.assertAlmostEqual(by_line[9]['after_sse_m2'],128)
+        self.assertAlmostEqual(by_line[9]['system_after_sse_m2'],0)
+        self.assertEqual(by_line[9]['cycle_signature'],[3])
+        rows=[s.raw for s in parse(source)]
+        other=check('\n'.join(rows[::-1]))[0]
+        for v in other['candidates']:
+            old=next(k for k in g['candidates'] if k['raw']==v['raw'])
+            self.assertEqual(old['system_rank'],v['system_rank'])
+            self.assertAlmostEqual(old['system_after_sse_m2'],v['system_after_sse_m2'])
+
+    def test_system_limit_applies_locally(self):
+        rows=['a b 2 0 0']*130
+        with self.assertRaisesRegex(SurveyError,'环系超过 128'):
+            check('\n'.join(rows))
+        rows = [f'a c{i} 2 90 0' for i in range(260) for _ in range(2)]
+        g=check('\n'.join(rows))[0]
+        self.assertEqual((len(g['systems']),g['independent_cycles']),(260,260))
+        self.assertEqual(g['status'],'below_threshold')
 
     def test_cli_output_and_source_digest(self):
         p=subprocess.run([sys.executable,str(ROOT/'witness.py'),str(BOOK),'--format','json'],
