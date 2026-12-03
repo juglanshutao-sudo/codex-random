@@ -1,0 +1,8 @@
+PASS B5 sprint hits B3 at second tile and cancels even the first tile
+PASS opposite facing and blocked loan at flower lane opening
+PASS forced arrival ends immediately; no extra choice may be appended
+PASS own arrival suppresses an otherwise winning forced reply
+PASS a borrowed move is applied before the player's chosen move
+PASS equal walking distance at final bell gives draw; unused card expires
+PASS out-of-range, non-integer choices and overlong transcript fail
+PASS replaying three fixed wins reproduces the CPU's replies
