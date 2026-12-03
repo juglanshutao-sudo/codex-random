@@ -1,0 +1,21 @@
+{
+  "archive": "B0329+54.npy",
+  "archive_shape": [
+    19,
+    1,
+    256,
+    1024
+  ],
+  "archive_to_ours_shift_bins": 61,
+  "full_pearson": 0.9551788636651304,
+  "first_half_vs_aligned_full_archive": 0.9529082110403942,
+  "second_half_vs_aligned_full_archive": 0.9530181189664237,
+  "first_vs_second_half": 0.9906281246037392,
+  "peak_bins": [
+    77,
+    77,
+    77,
+    77
+  ],
+  "method": "One circular phase shift fitted on full profile. Both halves use that unchanged archive shift; Pearson measures shape only."
+}

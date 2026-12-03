@@ -1,0 +1,14 @@
+{
+  "invalid_bad_channel": {
+    "exit": 2,
+    "response": "pulsefold: Bad channel index outside input axis (zero-based)"
+  },
+  "retry": {
+    "exit": 0,
+    "portable_excerpt_reproduced": true
+  },
+  "nonempty_output": {
+    "exit": 2,
+    "response": "pulsefold: Output exists and is nonempty; choose a fresh --out"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "header_tests": "8/16 bit, signed/unsigned, positive frequency step and incomplete payload",
+  "injection": {
+    "boundary_pulse_sum": 3.0,
+    "edge_probe_lag": 37,
+    "target_bin": 18,
+    "recovered_bins": [
+      21,
+      18,
+      16
+    ],
+    "bins": 48,
+    "injected_dm": 5.0,
+    "trial_dms": [
+      0.0,
+      5.0,
+      9.0
+    ],
+    "blocks_compared": [
+      31,
+      3113
+    ],
+    "reverse_chunk": 43,
+    "oracle_max_abs_sum_error": 2.2737367544323206e-13,
+    "valid_counts": [
+      27775,
+      27775,
+      27775
+    ],
+    "masked": [
+      0,
+      4,
+      7
+    ]
+  },
+  "gaussian_controls": {
+    "realizations": 24,
+    "noise_shape": [
+      8192,
+      24
+    ],
+    "bins": 64,
+    "seed_range": [
+      41200,
+      41223
+    ],
+    "minimum": 1.0361112825311618,
+    "maximum": 4.332920514534436
+  },
+  "reversed_real": {
+    "spectra": 396680,
+    "channels": 256,
+    "ascending_first_mhz": 406.53671875,
+    "descending_first_mhz": 441.4,
+    "reverse_chunk": 7321,
+    "max_abs_errors": {
+      "band_sum": 2.9103830456733704e-11,
+      "half_sum": 2.9103830456733704e-11,
+      "time_sum": 7.275957614183426e-12,
+      "band_count": 0.0,
+      "half_count": 0.0,
+      "time_count": 0.0
+    }
+  }
+}
