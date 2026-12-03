@@ -19,8 +19,8 @@ const tag=(i)=>i===c.home?"机场":i===c.marks[0]?"A 标":i===c.marks[1]?"B 标"
 function line(a,b,style){const [x,y]=position(a),[u,v]=position(b);return '<path d="M'+x+' '+y+'L'+u+' '+v+'" '+style+'/>';}
 function marker(x,y,label,active){
   const color=active?"#a74425":"#344f40";
-  const shift=label==="H"?-20:-23;
-  return '<g transform="translate('+x+' '+(y+shift)+')"><rect x="-10" y="-10" width="20" height="18" rx="3" fill="'+color+'" stroke="#fbf8e8" stroke-width="1.5"/><text text-anchor="middle" y="4" font-family="monospace" font-size="13" font-weight="800" fill="#fffbe5">'+label+'</text></g>';
+  const shift=label==="H"?-24:-26;
+  return '<g transform="translate('+x+' '+(y+shift)+')"><rect x="-12" y="-12" width="24" height="21" rx="3" fill="'+color+'" stroke="#fbf8e8" stroke-width="1.5"/><text text-anchor="middle" y="4" font-family="monospace" font-size="15" font-weight="800" fill="#fffbe5">'+label+'</text></g>';
 }
 function drawMap(s){
   const therm=G.thermals(c,s.turn),future=G.thermals(c,s.turn+1), flying=s.outcome==="flying" && replayAt===null;
@@ -35,13 +35,13 @@ function drawMap(s){
       const r=11+therm[i]*3;
       img+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#77b693" fill-opacity=".58" stroke="#407c59" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="'+(r-4)+'" fill="none" stroke="#e9f4d7" stroke-width="1.2"/>';
     }
-    if(showForecast && future[i])img+='<circle cx="'+x+'" cy="'+y+'" r="'+(23+future[i])+'" fill="none" stroke="#356a4c" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    if(showForecast && future[i])img+='<circle cx="'+x+'" cy="'+y+'" r="'+(23+future[i])+'" fill="none" class="prediction" stroke="#315d47" stroke-width="2.6" stroke-dasharray="5 3"/>';
   }
   const track=states.slice(0,s.turn+1).map(k=>position(k.cell).join(",")).join(" ");
   img+='<polyline points="'+track+'" fill="none" stroke="#fcf4d7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="'+track+'" fill="none" stroke="#ac4a26" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
   for(let i=0;i<35;i++){
     const [x,y]=position(i),d=neighbors.get(i);
-    const r=d===undefined?2.5:6;
+    const r=d===undefined?2.5:7.5;
     img+='<circle class="node" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(d===undefined?"#607a58":"#fff9e6")+'" stroke="'+(d===undefined?"none":"#2c5240")+'" stroke-width="2"/>';
     if(tag(i))img+=marker(x,y,i===c.home?"H":i===c.marks[0]?"A":"B",i===target);
   }
@@ -50,8 +50,11 @@ function drawMap(s){
   img+='<g transform="translate(633 30)" fill="#3f5944" text-anchor="middle" font-family="monospace" font-size="11"><text y="0">N</text><path d="M0 4-4 16 0 13 4 16Z"/></g><g transform="translate(22 416)" stroke="#456047" stroke-width="1.5"><path d="M0 -4v4h42v-4"/></g><text x="69" y="419" fill="#37503b" font-family="monospace" font-size="9">1/2 格</text>';
   for(const [cell,d] of neighbors){
     const [a,b]=position(cell);
-    const title=G.directions[d]+'滑翔'+(tag(cell)?'至'+tag(cell):'')+'，消耗 100 米';
-    img+='<g class="gridkey" tabindex="0" role="button" data-action="'+d+'" aria-label="'+title+'"><title>'+title+'</title><circle cx="'+a+'" cy="'+b+'" r="29" fill="transparent"/><circle class="reach" cx="'+a+'" cy="'+b+'" r="10" fill="none" opacity="0" pointer-events="none"/></g>';
+    const expected = future[cell] ? "抵达后盘升可获 "+Math.min(future[cell],G.ALT_MAX-s.alt+1)*100+" 米" : "抵达后静空，盘旋将损失 100 米";
+    const projected=G.action(c,s,d);
+    const after=projected.outcome!=="flying" ? {finished:"抵达即完赛",landed:"高度用尽，将迫降",sunset:"日落封场"}[projected.outcome] : showForecast ? "下拍预报："+expected : "下拍预报已关闭";
+    const title=G.directions[d]+'滑翔'+(tag(cell)?'至'+tag(cell):'')+'，消耗 100 米。'+after;
+    img+='<g class="gridkey" tabindex="0" role="button" data-action="'+d+'" aria-label="'+title+'"><title>'+title+'</title><circle cx="'+a+'" cy="'+b+'" r="35" fill="transparent"/><circle class="reach" cx="'+a+'" cy="'+b+'" r="10" fill="none" opacity="0" pointer-events="none"/></g>';
   }
   $("map").innerHTML=img;
 }
@@ -71,6 +74,7 @@ function profile(s) {
   $("profile").innerHTML='<path d="M0 4H240M0 26H240M0 49H240" stroke="#b8c7ac" stroke-width=".7" stroke-dasharray="3 3"/><polygon points="3,51 '+p+' '+last[0]+',51" fill="#b4cab0"/><polyline points="'+p+'" fill="none" stroke="#4a7356" stroke-width="2"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="3" fill="#ad542d"/>';
 }
 function render(){
+  const focusedDirection=document.activeElement?.closest("[data-action]")?.dataset.action;
   const s=state(),flying=s.outcome==="flying",lift=G.thermals(c,s.turn)[s.cell];
   const outcome={flying:"飞行中",finished:"完赛",landed:"迫降",sunset:"日落封场"}[s.outcome];
   $("number").textContent="№ "+String(c.seed).padStart(3,"0");
@@ -88,7 +92,15 @@ function render(){
   $("routebar").innerHTML="<small>打卡顺序</small>"+["A · 北坡","B · 东坪","H · 机场"].map((label,i)=>'<span class="stamp '+(s.mark>i?"done":s.mark===i?"on":"")+'">'+(s.mark>i?"✓ ":"")+label+'</span>').join('<span class="sep">→</span>');
   $("replay").textContent=replayAt===null?"航迹回放":"退出回放";$("replay").disabled=!actions.length;
   $("reset").textContent=replayAt===null?"重新起飞":"← 上一拍";$("reset").disabled=replayAt===0;
+  $("maphint").textContent=replayAt!==null?"回放 · 查看逐拍航迹":flying?"点亮白圈，滑翔一格":"本次航线已结束";
+  $("circle").classList.toggle("quiet",flying && !lift && replayAt===null);
   drawMap(s);profile(s);
+  if(focusedDirection!==undefined){
+    const choices=[...$("map").querySelectorAll("[data-action]")];
+    const angularDistance=el=>Math.min((+el.dataset.action-focusedDirection+6)%6,(focusedDirection-el.dataset.action+6)%6);
+    choices.sort((a,b)=>angularDistance(a)-angularDistance(b));
+    (choices[0] || $("circle")).focus({preventScroll:true});
+  }
 }
 function fly(a){
   if(replayAt!==null)return;
@@ -100,7 +112,17 @@ function fly(a){
 }
 function replayToggle(){if(actions.length){replayAt=replayAt===null?0:null;render();}}
 function start(seed){c=G.course(seed);actions=[];states=[G.initial(c)];replayAt=null;save();render();$("dialog").close();$("narrate").textContent="新赛程已起飞，前往 A 标。";}
-function modal(body){$("dialogbody").innerHTML=body;$("dialog").showModal();}
+let dialogOpener=null;
+function modal(body){
+  dialogOpener=document.activeElement;
+  $("dialogbody").innerHTML=body;
+  $("dialogbody").querySelector("h2").id="dialogtitle";
+  $("dialog").showModal();
+}
+$("dialog").addEventListener("close",()=>{
+  const target=dialogOpener?.isConnected && !dialogOpener.disabled ? dialogOpener : $("courses");
+  target.focus({preventScroll:true});
+});
 $("map").addEventListener("click",e=>{const b=e.target.closest("[data-action]");if(b)fly(+b.dataset.action);});
 $("map").addEventListener("keydown",e=>{const b=e.target.closest("[data-action]");if(b && (e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();fly(+b.dataset.action);}});
 document.addEventListener("keydown",e=>{
