@@ -4,9 +4,9 @@
   "core_mechanism": "带来源的文档代数；平铺探测沿待输出后缀扫描，保留首个溢出或硬换行见证，用独立枚举器核对。",
   "project_id": "20261202-c42c47b00d5e-P14",
   "batch_id": "20261202-c42c47b00d5e",
-  "version": "V1",
-  "status": "awaiting_review",
-  "run": "python3 doclayout.py examples/closing-suffix.json -w 6,7",
-  "demo": "examples/worked-session.txt",
+  "version": "V3",
+  "status": "awaiting_independent_retest",
+  "run": "python3 doclayout.py examples/closing-suffix.json -w 1..8 -f table",
+  "demo": "examples/field-guide.txt",
   "review": "reviews/README.md"
 }

@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from layout import parse, render
+from layout import LayoutPlan, parse, render
 
 
 def widths(value):
@@ -33,10 +33,16 @@ def transitions(results):
         for g in result["groups"]:
             current = state(g)
             label = g["source"]
-            if previous.get(label) != current:
-                changes.append(dict(width=result["width"], source=label,
-                                    before=previous.get(label), after=current, witness=g["witness"]))
-            previous[label] = current
+            prior = previous.get(label)
+            width = result["width"]
+            if prior is None or prior[1] != current:
+                old_width, old_mode, old_witness = prior or (None, None, None)
+                interval = ("initial" if prior is None else
+                            "adjacent" if width == old_width + 1 else "sampled")
+                changes.append(dict(width=width, source=label, before=old_mode, after=current,
+                                    witness=g["witness"], previous_width=old_width,
+                                    previous_witness=old_witness, interval=interval))
+            previous[label] = (width, current, g["witness"])
     return changes
 
 
@@ -82,12 +88,20 @@ def write_report(results, group, mode):
                 print(f'  OVERFLOW {s["source"]}  {s["kind"]}{qualifier}'
                       f'  L{s["line"]}:C{s["first_over"]}..{s["end_column"]}')
             print()
-    print("WIDTH   GROUP   FROM -> TO   FIRST-LINE EVIDENCE")
+    print("SAMPLED WIDTHS  GROUP  MODE  |  FIRST-LINE EVIDENCE")
     if not changes:
         print("(no groups)")
     for c in changes:
-        print(f'{c["width"]:>5}   {c["source"]}   {c["before"] or "."} -> {c["after"]}'
-              f'   {explain(c["witness"])}')
+        current_width = c["width"]
+        if c["interval"] == "initial":
+            print(f'{current_width}  {c["source"]}  {c["after"]}  [initial]')
+        else:
+            old = c["previous_width"]
+            qualifier = "adjacent" if c["interval"] == "adjacent" else "sampled interval"
+            print(f'{old} -> {current_width}  {c["source"]}  {c["before"]} -> {c["after"]}'
+                  f'  [{qualifier}]')
+            print(f'  {old:>4} | {explain(c["previous_witness"])}')
+        print(f'  {current_width:>4} | {explain(c["witness"])}')
 
 
 def main():
@@ -101,7 +115,7 @@ def main():
         ap.error("text output requires exactly one width")
     try:
         data = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
-        doc = parse(json.loads(data))
+        doc = LayoutPlan(parse(json.loads(data)))
         write_report([render(doc, w) for w in args.widths], args.group, args.format)
     except (OSError, ValueError, RecursionError) as err:
         ap.exit(2, f"doclayout: {err}\n")

@@ -1,0 +1,61 @@
+折在哪里 · 带标签的宽度诊断
+
+输入是一棵生成 (aa bb) 的树。args 可以把 aa 与 bb 之间的空格改为换行。
+下方是实跑输出；第 6 列宽时，组外右括号 close 成为入组后遇到的首个障碍。
+宽度 7 可以容纳整行。列号从 1 起，offset 是源标记内从 0 起的字节位置。
+
+逐列寻找切换点
+$ python3 doclayout.py examples/closing-suffix.json -w 1..8 -f table
+SAMPLED WIDTHS  GROUP  MODE  |  FIRST-LINE EVIDENCE
+1  args  break  [initial]
+     1 | overflow / group / left @ column 2 (offset 0)
+6 -> 7  args  break -> flat  [adjacent]
+     6 | overflow / suffix / close @ column 7 (offset 0)
+     7 | end @ column 8
+
+只测两个相隔较远的宽度
+$ python3 doclayout.py examples/closing-suffix.json -w 1,7 -f table
+SAMPLED WIDTHS  GROUP  MODE  |  FIRST-LINE EVIDENCE
+1  args  break  [initial]
+     1 | overflow / group / left @ column 2 (offset 0)
+1 -> 7  args  break -> flat  [sampled interval]
+     1 | overflow / group / left @ column 2 (offset 0)
+     7 | end @ column 8
+
+查看真实序列化调用在临界点两侧的换行与继承
+$ python3 doclayout.py examples/report-call.json -w 48,49,53,54 -g json-args
+WIDTH 48
+  1 |print(
+  2 |  json.dumps(
+  3 |    report,
+  4 |    indent=2,
+  5 |    ensure_ascii=True
+  6 |  )
+  7 |)
+  json-args  break  L2:C13  free=36  overflow / group / json-args/close @ column 49 (offset 0)
+
+WIDTH 49
+  1 |print(
+  2 |  json.dumps(report, indent=2, ensure_ascii=True)
+  3 |)
+  json-args  flat  L2:C13  free=37  newline / suffix / print-call/before-close @ column 50
+
+WIDTH 53
+  1 |print(
+  2 |  json.dumps(report, indent=2, ensure_ascii=True)
+  3 |)
+  json-args  flat  L2:C13  free=41  newline / suffix / print-call/before-close @ column 50
+
+WIDTH 54
+  1 |print(json.dumps(report, indent=2, ensure_ascii=True))
+  json-args  flat*  L1:C17  free=38  inherited from flat parent
+
+SAMPLED WIDTHS  GROUP  MODE  |  FIRST-LINE EVIDENCE
+48  json-args  break  [initial]
+    48 | overflow / group / json-args/close @ column 49 (offset 0)
+48 -> 49  json-args  break -> flat  [adjacent]
+    48 | overflow / group / json-args/close @ column 49 (offset 0)
+    49 | newline / suffix / print-call/before-close @ column 50
+53 -> 54  json-args  flat -> flat*  [adjacent]
+    53 | newline / suffix / print-call/before-close @ column 50
+    54 | inherited from flat parent

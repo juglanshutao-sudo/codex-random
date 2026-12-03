@@ -2,7 +2,7 @@
 
 宽度从 6 改成 7，为什么一对参数从两行变成了一行？这个命令行工具接收带标签的文档树，同时给出排版结果和每个组作出选择时看到的第一个障碍。格式器作者可以用单列差异建立回归样例。
 
-直接打开 [三组实际命令的输出](examples/worked-session.txt)。第一例在第 2 列进入参数组，余 5 列。参数 `aa bb` 正好占五列，但组外的 `)` 将占第 7 列；当页宽为 6，它迫使组内的空格变成换行。
+直接打开 [临界宽度诊断实例](examples/field-guide.txt) 或 [实际输出截图](examples/width-transition.png)。第一例在第 2 列进入参数组，余 5 列。参数 `aa bb` 正好占五列，但组外的 `)` 将占第 7 列；当页宽为 6，它迫使组内的空格变成换行。
 
 ## 自己运行
 
@@ -21,10 +21,10 @@ python3 doclayout.py - -w 12 -f json < examples/nested-list.json
 ```sh
 out=$(mktemp -d)
 python3 doclayout.py examples/nested-list.json -w 1..60 -f json > "$out/layouts.json"
-python3 -m json.tool "$out/layouts.json" | head -40
+python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["changes"][-1])' "$out/layouts.json"
 ```
 
-Python 调用方可直接使用 `from layout import parse, render`，把解析好的 JSON 值传入 `parse`，再用 `render(doc, width)` 获取单宽度字典。
+Python 调用方可直接使用 `from layout import parse, render`，把解析好的 JSON 值传入 `parse`，再用 `render(doc, width)` 获取单宽度字典。反复试宽时可先构建 `plan = LayoutPlan(doc)`，再多次调用 `render(plan, width)`。
 
 ## 写一棵树
 
@@ -44,7 +44,7 @@ Python 调用方可直接使用 `from layout import parse, render`，把解析�
 
 ## 读见证
 
-组的 `line,column` 是当前光标的位置，行列从 1 起；`remaining` 是该行还可容纳的字符数。`witness` 只记录独立尝试；继承模式时为 null。试排先展开当前组，再沿尚未输出的后缀扫描到首个换行、越界字符或文末。候选内部的子组随之平铺，尚未决定的后缀组可在其首个断点终止测量。
+组的 `line,column` 是当前光标的位置，行列从 1 起；`remaining` 是该行还可容纳的字符数。`witness` 只记录独立尝试；继承模式时为 null。试排的观察范围是当前平铺组及其尚未输出的后缀，直到首个换行、越界字符或文末。候选内部的子组随之平铺，尚未决定的后缀组可在其首个断点终止测量。
 
 | 见证 reason | 可以据此定位的事实 |
 | --- | --- |
@@ -81,4 +81,33 @@ cmp "$out/v0.json" evidence/v0.json
 cmp "$out/v1.json" evidence/v1.json
 ```
 
-当前边界是可打印 ASCII 与文档树。大量重叠组可能重复扫描同一后缀，运行时间可随节点数呈二次增长；未对生产级大型文档做吞吐基准。预言机的布局枚举仅适合小树。
+**V2。** 复现初审的宽度 1–8 反例。V1 的切换行只呈现宽度 7 的成功见证。V2 在切换行记录前一采样的 `previous_width`、`previous_witness`，并保留当前 `width` 和 `witness`。宽 6 的 `close` 现在与宽 7 的 `end` 成对出现。`interval=adjacent` 表示相邻整数；`sampled` 只确定转折位于两端之间；`initial` 表示首个样本。评审中的离散采样、父模式继承、硬换行，以及原有字节级结果均已重跑。[V2 逐项原始记录](evidence/v2.json)
+
+**V3。** V1 的栈扫描在同一行相邻的独立组上反复检查相同后缀。V3 将树一次展开成叶序列，缓存原子前缀宽度、每个组的范围、下一硬换行和下一可断点。一次独立尝试的组处于断行父环境，因此后缀的首个可断点就是观察边界。若前缀宽度超过预算，二分定位首个越界原子，保留标记和字节偏移。初始化需 O(N) 时间及空间；每次成功尝试为 O(1)，定位越界原子为 O(log N)。生成文本仍按树的组、缩进和继承规则执行。该界线描述拟合计算，输出长字符串本身也需要相应的时间与空间。
+
+**最坏输入实测。** 并排放置 N 个可独立决策的单字组，行末之前无断点，分别测宽 N 与 N−1。前者让每次旧扫描走到文末，后者让每次走到最后一个字符才失败。剖析器实数旧扫描在 N=64、128 时分别访问 2080、8256 个原子，符合 N(N+1)/2。CPython 3.12.14、Linux、三次中位数如下，单位毫秒。冷启动列包含建索引，所有计时排除 JSON 解析与终端输出。每个规模均逐字段比对旧扫描，另比较 1760 次随机决策的完整见证与实际溢出。
+
+| 组数与列宽 | V1 栈扫描 | V3 已建索引 | V3 建索引并排版 |
+| --- | ---: | ---: | ---: |
+| 128，127 | 3.1643 | 0.1389 | 0.2072 |
+| 512，511 | 46.9724 | 0.8381 | 0.9442 |
+| 1024，1023 | 185.5159 | 1.3905 | 1.8794 |
+| 1024，1024 | 191.0722 | 1.2643 | 2.5562 |
+
+小反例每次冷启动、连续运行 500 次，旧扫描中位数 2.5082 毫秒，建索引并排版为 3.7754 毫秒。索引在小输入上的一次性成本可测；数据来自构造的重叠后缀与一个真实调用，尚未统计大型代码库的典型收益。[三次原始计时、负对照和所有比较](evidence/v3.json)
+
+**真实调用的替代布局。** 对实际 `print(json.dumps(...))` 的三个合法分组布局，枚举计算字典序代价（超宽字符总数，行数），再审查 Wadler 式局部选择。宽 48 的无溢出结果是七行，若强行一行将超六列；宽 49 的无溢出最少行数降至三行；宽 54 可用一行。宽 53 还可看到 SML/NJ 所描述的块内偏移在嵌套参数上的作用。六个采样宽度恰好都得到这个代价下的最优值；本实验没有一般最优性结论。Pretty Expressive 的代价选择在这里用作离线比较，CLI 对组仍采用局部首行规则。[候选文本与代价记录](evidence/v3.json)
+
+复验修订、查看现场实例并重新计时：
+
+```sh
+out=$(mktemp -d)
+PYTHONDONTWRITEBYTECODE=1 python3 tests/revision.py > "$out/v2.json"
+cmp "$out/v2.json" evidence/v2.json
+PYTHONDONTWRITEBYTECODE=1 python3 tests/performance.py > "$out/v3.json"
+python3 doclayout.py examples/closing-suffix.json -w 1..8 -f table
+python3 doclayout.py examples/closing-suffix.json -w 1,7 -f table
+python3 doclayout.py examples/report-call.json -w 48,49,53,54 -g json-args
+```
+
+`tests/performance.py` 对等价性作断言，时间会随机器负载变化。V1 的原始字节记录与 [当时的命令输出](examples/worked-session.txt) 保留以供阶段对照。独立预言机的布局枚举仅适合小树。

@@ -1,6 +1,7 @@
 """Source-labelled pretty printing for printable ASCII. Columns in events are 1-based."""
 from __future__ import annotations
 
+from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Any
 
@@ -71,31 +72,65 @@ def flat_text(node):
     return node.value if node.op == "text" else " " if node.op == "line" else ""
 
 
-def probe(body, indent, pending, used, width):
-    """Scan a flattened body followed by the still-pending command sequence."""
-    if used > width:
-        return dict(fits=False, reason="already_overfull", column=used + 1, scope="prefix")
-    for scope, roots in (("group", [(body, indent, True)]), ("suffix", reversed(pending))):
-        for root in roots:
-            scan = [root]
-            while scan:
-                node, pad, flat = scan.pop()
-                if node.op in {"concat", "nest", "group"}:
-                    expand(scan, node, pad, flat)
-                elif node.op == "hardline" or (not flat and node.op in {"line", "softline"}):
-                    forced = node.op == "hardline" and flat
-                    return dict(fits=not forced, reason="hardline" if forced else "newline",
-                                source=node.source, scope=scope, column=used + 1)
-                else:
-                    size = len(flat_text(node))
-                    if used + size > width:
-                        return dict(fits=False, reason="overflow", source=node.source, scope=scope,
-                                    column=width + 1, token_offset=width - used, token_start=used + 1)
-                    used += size
-    return dict(fits=True, reason="end", column=used + 1)
+class LayoutPlan:
+    """Index source-order leaves once; flat length and break positions are width-independent."""
+
+    def __init__(self, doc: Doc):
+        self.doc = doc
+        self.leaves = []
+        self.prefix = [0]
+        self.spans = {}
+
+        def collect(node):
+            start = len(self.leaves)
+            if node.op in {"group", "concat", "nest"}:
+                for child in node.children:
+                    collect(child)
+                if node.op == "group":
+                    self.spans[node.source] = (start, len(self.leaves))
+            else:
+                self.leaves.append(node)
+                self.prefix.append(self.prefix[-1] + len(flat_text(node)))
+
+        collect(doc)
+        total = len(self.leaves)
+        self.next_hard = [total] * (total + 1)
+        self.next_break = [total] * (total + 1)
+        for i in range(total - 1, -1, -1):
+            op = self.leaves[i].op
+            self.next_hard[i] = i if op == "hardline" else self.next_hard[i + 1]
+            self.next_break[i] = i if op != "text" else self.next_break[i + 1]
+
+    def probe(self, group, indent, pending, used, width):
+        if used > width:
+            return dict(fits=False, reason="already_overfull", column=used + 1, scope="prefix")
+        start, end = self.spans[group.source]
+        # A group is independently tried only in break mode. All its pending
+        # ancestors are therefore in break mode too. The first suffix separator
+        # terminates the minimal continuation, exactly as in the stack scanner.
+        forced = self.next_hard[start] < end
+        stop = self.next_hard[start] if forced else self.next_break[end]
+        base = self.prefix[start]
+        limit = base + width - used
+        if self.prefix[stop] > limit:
+            # Equal prefix sums come from empty text, softline or an empty span.
+            i = bisect_right(self.prefix, limit, start + 1, stop + 1) - 1
+            return dict(fits=False, reason="overflow", source=self.leaves[i].source,
+                        scope="group" if i < end else "suffix", column=width + 1,
+                        token_offset=limit - self.prefix[i], token_start=used + self.prefix[i] - base + 1)
+        column = used + self.prefix[stop] - base + 1
+        if stop == len(self.leaves):
+            return dict(fits=True, reason="end", column=column)
+        return dict(fits=not forced, reason="hardline" if forced else "newline",
+                    source=self.leaves[stop].source, scope="group" if forced else "suffix", column=column)
 
 
-def render(doc: Doc, width: int) -> dict:
+def render(doc: Doc | LayoutPlan, width: int) -> dict:
+    plan = doc if isinstance(doc, LayoutPlan) else LayoutPlan(doc)
+    return _render(plan.doc, width, plan.probe)
+
+
+def _render(doc, width, probe):
     if type(width) is not int or width < 1:
         raise ValueError("width must be a positive integer")
     stack = [(doc, 0, False)]
@@ -115,7 +150,7 @@ def render(doc: Doc, width: int) -> dict:
     while stack:
         node, indent, flat = stack.pop()
         if node.op == "group":
-            witness = None if flat else probe(node.children[0], indent, stack, used, width)
+            witness = None if flat else probe(node, indent, stack, used, width)
             chosen = flat or witness["fits"]
             groups.append(dict(source=node.source, path=node.path, mode="flat" if chosen else "break",
                                inherited=flat, line=row, column=used + 1, remaining=width - used,
