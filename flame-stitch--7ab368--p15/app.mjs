@@ -19,6 +19,16 @@ function render(p,fill){
   $('counts').innerHTML=data.counts.map((c,i)=>`<tr><td><span class="chip" style="background:${d.colors[i]}"></span>T${i+1}　${threadMark(i)}</td><td>${c.stitches}</td><td>${c.front}</td><td>${c.clipped}</td></tr>`).join('');
   $('needle').max=data.stitches.length;selectNeedle(1);
 }
+$('zoom').onclick=()=>{
+  const on=$('chart').classList.toggle('zoomed');
+  $('zoom').setAttribute('aria-pressed',String(on));$('zoom').textContent=on?'全图':'放大';
+  if(on){
+    const group=$('chart').querySelector(`[data-id="${active}"]`);
+    const origin=$('chart').getBoundingClientRect(),next=group.getBoundingClientRect();
+    $('chart').scrollLeft+=next.left-origin.left-origin.width/2;
+    $('chart').scrollTop+=next.top-origin.top-origin.height/2;
+  }
+};
 function chooseSymbols(on){symbol=on;$('symbol').setAttribute('aria-pressed',String(on));$('thread').setAttribute('aria-pressed',String(!on));selectNeedle(active)}
 $('thread').onclick=()=>chooseSymbols(false);$('symbol').onclick=()=>chooseSymbols(true);
 $('chart').addEventListener('click',e=>{const s=e.target.closest('[data-id]');if(s)selectNeedle(+s.dataset.id)});

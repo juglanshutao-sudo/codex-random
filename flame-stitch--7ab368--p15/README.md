@@ -31,3 +31,5 @@ V&A 的刺绣分类和 Florentine/Bargello 作品描述提供计数绣与垂直�
 莱顿纺织研究中心列出四线单元和变体。此处把默认跨四做成可改变的长度，并在布边逐针记下实际跨距。[TRC Leiden](https://trc-leiden.org/trc-needles/regional-traditions/europe-and-north-america/embroideries/florentine-work)
 
 图样、配色、针线绘制、代码和实测截图均在项目内制作，按 [MIT](LICENSE) 许可。参考资料仅作研究。
+
+「放大」局部查看细针，再按「全图」还原。导出的窄幅图纸会为标题与线色表保留独立页边；2–12 色的图例各自有符号。

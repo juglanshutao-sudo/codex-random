@@ -45,6 +45,21 @@ def run(args):
             assert page.locator('#shape').inner_text()==before;assert not faults
             assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
             results.append(dict(viewport=name,selected=selected,downloaded_stitches=count,reopened=doc['pattern']['name'],invalid_kept=True))
+            # Inspect rendered printable text extents on an extreme legal four-column sheet.
+            tiny={"format":"flame-stitch/1","pattern":dict(doc["pattern"],width=4,height=4,name="针"*50,
+                  colors=["#888888"]*12)}
+            page.set_input_files('#file',{'name':'narrow.json','mimeType':'application/json','buffer':json.dumps(tiny).encode()})
+            page.wait_for_function("document.querySelector('#title').textContent.length===50")
+            page.click('#zoom');assert page.locator('#chart').evaluate('el=>el.scrollWidth>el.clientWidth')
+            page.click('#zoom')
+            with page.expect_download() as event: page.click('#svg')
+            narrow=Path(tmp)/f'narrow-{name}.svg';event.value.save_as(narrow)
+            proof=browser.new_page()
+            proof.set_content(narrow.read_text())
+            fits=proof.locator('svg').evaluate("""svg=>{const b=svg.viewBox.baseVal;return [...svg.querySelectorAll('text')].every(t=>{
+              const r=t.getBBox();return r.x>=0&&r.y>=0&&r.x+r.width<=b.width&&r.y+r.height<=b.height})}""")
+            assert fits;proof.close()
+            results[-1]['four_columns_12_colors_50char_title_in_bounds']=fits
             page.close()
         browser.close()
     server.shutdown()

@@ -13,7 +13,7 @@ const whole=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
 export function normalize(input){
   fail(input && typeof input==='object' && !Array.isArray(input),'工程必须是一个对象');
   const {name,width,height,span,origin,steps,colors}=input;
-  fail(typeof name==='string'&&name.trim().length>0&&name.length<=50,'图名需为 1–50 字');
+  fail(typeof name==='string'&&name.trim().length>0&&name.length<=50&&!/[\x00-\x1f\x7f]/.test(name),'图名需为 1–50 个可打印字符');
   fail(whole(width,4,96)&&whole(height,4,96),'布边范围为 4–96 格');
   fail(whole(span,2,12)&&whole(origin,-96,96),'跨距为 2–12 格，母行孔位为 −96–96');
   fail(Array.isArray(steps)&&steps.length>=1&&steps.length<=48&&steps.every(n=>whole(n,-12,12)),'阶差需为 1–48 个 −12 至 12 的整数');
@@ -43,8 +43,17 @@ export function ledger(d){
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
 const marks=['●','+','×','◆','▲','■','○','/','☆','◇','□','・'];
 export function drawing(d,{symbol=false,active=-1,print=false}={}){
-  const {pattern:p,stitches}=d,cell=12,margin=30,dx=margin+3,dy=23;
-  const w=dx+p.width*cell+13,h=dy+p.height*cell+(print?98:23);
+  const {pattern:p,stitches}=d,cell=12,dy=23;
+  const baseW=46+p.width*cell,w=print?Math.max(340,baseW):baseW;
+  const dx=33+(w-baseW)/2;
+  const columns=Math.min(6,Math.floor((w-36)/52));
+  const title=[...p.name];
+  const charLimit=Math.max(8,Math.floor((w-36)/13));
+  const titleLines=[];
+  for(let i=0;i<title.length;i+=charLimit)titleLines.push(title.slice(i,i+charLimit).join(''));
+  const titleY=dy+p.height*cell+22;
+  const legendY=titleY+16*titleLines.length+21;
+  const h=print?legendY+18*Math.ceil(p.colors.length/columns)+8:dy+p.height*cell+23;
   const result=[`<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escape(p.name)} 针谱" viewBox="0 0 ${w} ${h}"><title>${escape(p.name)}</title><defs><pattern id="weft" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eee7d3"/><path d="M0 .5H12M.5 0V12" stroke="#ccc2a8" stroke-width="1"/><circle cx="6" cy="0" r="1.4" fill="#796e59"/></pattern></defs><rect width="100%" height="100%" fill="#f8f4e9"/><rect x="${dx}" y="${dy}" width="${p.width*cell}" height="${p.height*cell}" fill="url(#weft)"/>`];
   for(let x=0;x<p.width;x+=5)result.push(`<text x="${dx+(x+.5)*cell}" y="14" text-anchor="middle" font-family="monospace" font-size="9" fill="#635c49">${x}</text>`);
   for(let y=0;y<=p.height;y+=4)result.push(`<text x="${dx-7}" y="${dy+y*cell+3}" text-anchor="end" font-family="monospace" font-size="9" fill="#635c49">${y}</text>`);
@@ -58,10 +67,10 @@ export function drawing(d,{symbol=false,active=-1,print=false}={}){
     result.push('</g>');
   }
   if(print){
-    const bottom=dy+p.height*cell+21;
-    result.push(`<text x="18" y="${bottom}" font-family="sans-serif" font-size="12">${escape(p.name)}　·　${p.width} × ${p.height}　·　${stitches.length} 针</text>`);
+    titleLines.forEach((line,i)=>result.push(`<text x="18" y="${titleY+16*i}" font-family="sans-serif" font-size="12">${escape(line)}</text>`));
+    result.push(`<text x="18" y="${titleY+16*titleLines.length}" font-family="sans-serif" font-size="10">${p.width} 列 × ${p.height} 格 · ${stitches.length} 针 · 列和孔从 0 开始</text>`);
     p.colors.forEach((c,i)=>{
-      const x=18+(i%6)*Math.max(30,Math.floor((w-34)/Math.min(6,p.colors.length))), y=bottom+15+18*Math.floor(i/6);
+      const x=18+(i%columns)*Math.floor((w-36)/columns),y=legendY+18*Math.floor(i/columns);
       result.push(`<rect x="${x}" y="${y-8}" width="8" height="8" fill="${c}"/><text x="${x+11}" y="${y}" font-size="8">T${i+1} ${marks[i]}</text>`);
     });
   }
