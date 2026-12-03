@@ -1,0 +1,19 @@
+{
+  "project_id": "20261202-05fda3b412-P16",
+  "batch_id": "20261202-05fda3b412",
+  "slot": "P16",
+  "category": "G",
+  "purpose": "离散系统与机械谜题设计者验证共享拉杆耦合的多排连环状态空间",
+  "core_mechanism": "以各排九连环的合法翻转为前置条件，一根拉杆原子同步多排；以单排格雷秩作下界搜索联合状态，并独立校验最短性与不可达证书",
+  "main_user_action": "编写单闩跨排接线、求最短通路或不可达证明，将动作或闭包提交独立检查",
+  "inputs_outputs": "排长、各拉杆布线及起终位→合法逐步见证、最短性或不可达证书及相邻机构对照",
+  "project_path": "linked-ring-latches--05fda3--p16",
+  "title": "共闩九连环",
+  "version": "V1",
+  "status": "独立初审中",
+  "owner": "/root/p16",
+  "demo": "demo/three.json",
+  "run": "python src/solve.py examples/three.json --out /tmp/three-rings-proof.json",
+  "verified_code_commit": "1807944994fda99f485adc201c9da19e4df1a730",
+  "claim_event": "20261202-05fda3b412/P16/2"
+}

@@ -9,11 +9,12 @@
   "inputs_outputs": "实测或标准纵断面→按段 IRI、里程覆盖和可审计算记录",
   "project_path": "profile-quartercar--05fda3--p09",
   "title": "里程平整度",
-  "version": "V1",
-  "status": "初审后修订中",
+  "version": "V4",
+  "status": "已通过独立复验",
   "owner": "/root/p09",
   "demo": "examples/report.json",
   "run": "python roadiri.py examples/job.json examples/survey-a.csv examples/survey-b.csv --output /tmp/iri.json --audit /tmp/iri.csv",
-  "verified_code_commit": "1011b620683f89dc4de790e626884ac46cc96e3c",
-  "claim_event": "20261202-05fda3b412/P09/1"
+  "verified_code_commit": "bdaf0c286c1de9af158e23ffb038692a4efbb66d",
+  "claim_event": "20261202-05fda3b412/P09/1",
+  "review": "reviews/README.md"
 }

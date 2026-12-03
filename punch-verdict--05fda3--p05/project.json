@@ -10,10 +10,11 @@
   "project_path": "punch-verdict--05fda3--p05",
   "title": "错打复核台",
   "version": "V3",
-  "status": "独立复验中",
+  "status": "已通过独立复验",
   "owner": "/root/p05",
   "demo": "examples/decision-certainty.txt",
   "run": "python verdict.py examples/event.json examples/punches.csv --run DOUBLE --route 环线 --certainty",
   "verified_code_commit": "7e11db406b284c70119e561bed7213c7007acccc",
-  "claim_event": "20261202-05fda3b412/P05/1"
+  "claim_event": "20261202-05fda3b412/P05/1",
+  "review": "reviews/README.md"
 }
