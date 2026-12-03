@@ -157,6 +157,26 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(Invalid,"namespace prefixes"):
             project([self.file],PALLET,END)
 
+    def test_review_ordinary_instance_urls(self):
+        ids = ["https://warehouse.example/assets/00/part-A", "https://warehouse.example/assets/01/part-B"]
+        report = self.replay([dict(event(8, "ADD", PALLET, ids), eventID="urn:test:pack")])
+        self.assertEqual(report["status"], "replayed")
+        self.assertEqual(self.serials(report), ids)
+        self.assertEqual([r["packing_events"] for r in report["manifest"]], [["urn:test:pack"]] * 2)
+
+    def test_sscc_digit_length_check_digit_and_urn(self):
+        valid = "https://warehouse.example/resolver/00/106141412345678908"
+        bad_check = valid[:-1] + "9"
+        short = valid[:-1]
+        urn = "urn:epc:id:sscc:0614141.1234567891"
+        report = self.replay([event(8, "ADD", PALLET, [valid, bad_check, short, urn])])
+        self.assertCountEqual(self.serials(report), [bad_check, short])
+        self.assertCountEqual([d["parent"] for d in report["diagnostics"]], [valid, urn])
+
+    def test_explicit_gs1_resolver_rejects_bad_sscc(self):
+        with self.assertRaisesRegex(Invalid, "invalid SSCC"):
+            self.replay([event(8, "ADD", PALLET, ["https://id.gs1.org/00/106141412345678909"])])
+
     def test_csv_process_output(self):
         p = subprocess.run([sys.executable, str(ROOT/"replay.py"), "examples/five-steps.jsonld","--at",at(11),
                             "--pallet",PALLET,"--format","csv"],cwd=ROOT,capture_output=True,text=True,check=True)

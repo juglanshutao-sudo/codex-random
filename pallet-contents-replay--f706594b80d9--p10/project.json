@@ -3,10 +3,10 @@
   "project_id": "20261202-f706594b80d9-P10",
   "title": "Pallet Contents Replay",
   "category": "C",
-  "core_mechanism": "Replay timestamped EPCIS aggregation edges and flatten the pallet at an inclusive cutoff with packing-event provenance for every link.",
-  "version": "V1",
+  "core_mechanism": "Reconstruct EPCIS parent-child edges at event-time cutoffs and compare serialized pallet paths, tracing every visible membership change to recorded events.",
+  "version": "V3",
   "status": "ready_for_independent_review",
-  "run": "python3 replay.py examples/five-steps.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --at 2024-01-02T11:00:00Z --format tree",
-  "demo": "examples/partial-unpack.csv",
-  "review": null
+  "run": "python3 -B compare.py examples/repack-shift.jsonld --pallet urn:epc:id:sscc:0614141.1234567890 --from 2024-01-02T08:00:00Z --to 2024-01-02T14:00:00Z --format csv",
+  "demo": "examples/repack-difference.json",
+  "review": "reviews/product.md"
 }

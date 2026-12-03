@@ -1,0 +1,136 @@
+{
+  "@context": "https://ref.gs1.org/standards/epcis/2.0.0/epcis-context.jsonld",
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2024-01-02T20:00:00Z",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/fill-a",
+        "eventTime": "2024-01-02T07:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "https://warehouse.example/assets/case-A",
+        "childEPCs": [
+          "https://warehouse.example/assets/moved"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/fill-b",
+        "eventTime": "2024-01-02T07:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "https://warehouse.example/assets/case-B",
+        "childEPCs": [
+          "https://warehouse.example/assets/stable"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/load",
+        "eventTime": "2024-01-02T08:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "https://warehouse.example/assets/case-A",
+          "https://warehouse.example/assets/case-B",
+          "https://warehouse.example/assets/going-out",
+          "https://warehouse.example/assets/returns",
+          "https://warehouse.example/assets/later-container"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/unload",
+        "eventTime": "2024-01-02T09:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "DELETE",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "https://warehouse.example/assets/going-out"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/from-a",
+        "eventTime": "2024-01-02T10:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "DELETE",
+        "parentID": "https://warehouse.example/assets/case-A",
+        "childEPCs": [
+          "https://warehouse.example/assets/moved"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/into-b",
+        "eventTime": "2024-01-02T10:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "https://warehouse.example/assets/case-B",
+        "childEPCs": [
+          "https://warehouse.example/assets/moved"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/incoming",
+        "eventTime": "2024-01-02T10:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "https://warehouse.example/assets/new"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/remove-for-check",
+        "eventTime": "2024-01-02T11:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "DELETE",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "https://warehouse.example/assets/returns"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/reload",
+        "eventTime": "2024-01-02T12:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "https://warehouse.example/assets/returns",
+          "https://warehouse.example/assets/temporary"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/temporary-off",
+        "eventTime": "2024-01-02T13:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "DELETE",
+        "parentID": "urn:epc:id:sscc:0614141.1234567890",
+        "childEPCs": [
+          "https://warehouse.example/assets/temporary"
+        ]
+      },
+      {
+        "type": "AggregationEvent",
+        "eventID": "https://warehouse.example/repack/reveal-inner",
+        "eventTime": "2024-01-02T14:00:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "action": "ADD",
+        "parentID": "https://warehouse.example/assets/later-container",
+        "childEPCs": [
+          "https://warehouse.example/assets/inner"
+        ]
+      }
+    ]
+  }
+}

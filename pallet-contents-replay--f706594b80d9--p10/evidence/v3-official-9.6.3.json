@@ -1,0 +1,120 @@
+{
+  "root": "urn:epc:id:sscc:0614141.1234567890",
+  "start": {
+    "cutoff": "2013-06-08T14:58:55.000000000Z",
+    "status": "qualified",
+    "leaf_count": 0,
+    "diagnostics": [
+      {
+        "code": "root_without_packing_history",
+        "parent": "urn:epc:id:sscc:0614141.1234567890"
+      }
+    ]
+  },
+  "end": {
+    "cutoff": "2013-06-08T14:58:57.000000000Z",
+    "status": "qualified",
+    "leaf_count": 0,
+    "diagnostics": [
+      {
+        "code": "class_quantities_excluded",
+        "event": "ni:///sha-256;87b5f18a69993f0052046d4687dfacdf48f7c988cfabda2819688c86b4066a49?ver=CBV2.0",
+        "parent": "urn:epc:id:sscc:0614141.1234567890",
+        "entries": [
+          {
+            "epcClass": "urn:epc:idpat:sgtin:4012345.098765.*",
+            "quantity": 10
+          },
+          {
+            "epcClass": "urn:epc:class:lgtin:4012345.012345.998877",
+            "quantity": 200.5,
+            "uom": "KGM"
+          }
+        ]
+      },
+      {
+        "code": "observed_without_pack",
+        "event": "ni:///sha-256;87b5f18a69993f0052046d4687dfacdf48f7c988cfabda2819688c86b4066a49?ver=CBV2.0",
+        "parent": "urn:epc:id:sscc:0614141.1234567890",
+        "children": [
+          "urn:epc:id:sgtin:0614141.107346.2017",
+          "urn:epc:id:sgtin:0614141.107346.2018"
+        ]
+      },
+      {
+        "code": "root_without_packing_history",
+        "parent": "urn:epc:id:sscc:0614141.1234567890"
+      }
+    ]
+  },
+  "coverage": {
+    "input_records": 1,
+    "after_cutoff": 0,
+    "duplicate_copies": 0,
+    "unique_through_cutoff": 1,
+    "first": "2013-06-08T14:58:56.591000000Z",
+    "last": "2013-06-08T14:58:56.591000000Z"
+  },
+  "first_block": null,
+  "status": "qualified",
+  "interval_diagnostics": [
+    {
+      "first_seen": "2013-06-08T14:58:55.000000000Z",
+      "issue": {
+        "code": "root_without_packing_history",
+        "parent": "urn:epc:id:sscc:0614141.1234567890"
+      }
+    },
+    {
+      "first_seen": "2013-06-08T14:58:56.591000000Z",
+      "issue": {
+        "code": "class_quantities_excluded",
+        "event": "ni:///sha-256;87b5f18a69993f0052046d4687dfacdf48f7c988cfabda2819688c86b4066a49?ver=CBV2.0",
+        "parent": "urn:epc:id:sscc:0614141.1234567890",
+        "entries": [
+          {
+            "epcClass": "urn:epc:idpat:sgtin:4012345.098765.*",
+            "quantity": 10
+          },
+          {
+            "epcClass": "urn:epc:class:lgtin:4012345.012345.998877",
+            "quantity": 200.5,
+            "uom": "KGM"
+          }
+        ]
+      }
+    },
+    {
+      "first_seen": "2013-06-08T14:58:56.591000000Z",
+      "issue": {
+        "code": "observed_without_pack",
+        "event": "ni:///sha-256;87b5f18a69993f0052046d4687dfacdf48f7c988cfabda2819688c86b4066a49?ver=CBV2.0",
+        "parent": "urn:epc:id:sscc:0614141.1234567890",
+        "children": [
+          "urn:epc:id:sgtin:0614141.107346.2017",
+          "urn:epc:id:sgtin:0614141.107346.2018"
+        ]
+      }
+    }
+  ],
+  "counts": {},
+  "items": [],
+  "evidence": {
+    "ni:///sha-256;87b5f18a69993f0052046d4687dfacdf48f7c988cfabda2819688c86b4066a49?ver=CBV2.0": {
+      "event": "ni:///sha-256;87b5f18a69993f0052046d4687dfacdf48f7c988cfabda2819688c86b4066a49?ver=CBV2.0",
+      "time": "2013-06-08T14:58:56.591000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "../../source-probes/P10/example_9.6.3-aggregation_event.jsonld#/epcisBody/eventList/0"
+      ],
+      "biz_step": "receiving",
+      "action": "OBSERVE",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "urn:epc:id:sgtin:0614141.107346.2017",
+        "urn:epc:id:sgtin:0614141.107346.2018"
+      ],
+      "effect": "observed"
+    }
+  }
+}

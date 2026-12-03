@@ -1,0 +1,639 @@
+{
+  "root": "urn:epc:id:sscc:0614141.1234567890",
+  "start": {
+    "cutoff": "2024-01-02T08:00:00.000000000Z",
+    "status": "replayed",
+    "leaf_count": 5,
+    "diagnostics": []
+  },
+  "end": {
+    "cutoff": "2024-01-02T14:00:00.000000000Z",
+    "status": "replayed",
+    "leaf_count": 5,
+    "diagnostics": []
+  },
+  "coverage": {
+    "input_records": 11,
+    "after_cutoff": 0,
+    "duplicate_copies": 0,
+    "unique_through_cutoff": 11,
+    "first": "2024-01-02T07:00:00.000000000Z",
+    "last": "2024-01-02T14:00:00.000000000Z"
+  },
+  "first_block": null,
+  "status": "replayed",
+  "interval_diagnostics": [],
+  "counts": {
+    "end_only": 2,
+    "interval_only": 1,
+    "left_and_returned": 1,
+    "path_changed": 1,
+    "start_only": 2,
+    "unchanged": 1
+  },
+  "items": [
+    {
+      "serial": "https://warehouse.example/assets/going-out",
+      "kind": "start_only",
+      "before": {
+        "serial": "https://warehouse.example/assets/going-out",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/going-out"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load"
+        ]
+      },
+      "after": null,
+      "transitions": [
+        {
+          "time": "2024-01-02T09:00:00.000000000Z",
+          "change": "left_manifest",
+          "basis": "previous_path_edge_removed",
+          "before": {
+            "serial": "https://warehouse.example/assets/going-out",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/going-out"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/load"
+            ]
+          },
+          "after": null,
+          "changed_edges": [
+            {
+              "parent": "urn:epc:id:sscc:0614141.1234567890",
+              "child": "https://warehouse.example/assets/going-out",
+              "effect": "removed",
+              "event": "https://warehouse.example/repack/unload"
+            }
+          ],
+          "parent_events": []
+        }
+      ]
+    },
+    {
+      "serial": "https://warehouse.example/assets/inner",
+      "kind": "end_only",
+      "before": null,
+      "after": {
+        "serial": "https://warehouse.example/assets/inner",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/later-container",
+          "https://warehouse.example/assets/inner"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load",
+          "https://warehouse.example/repack/reveal-inner"
+        ]
+      },
+      "transitions": [
+        {
+          "time": "2024-01-02T14:00:00.000000000Z",
+          "change": "entered_manifest",
+          "basis": "new_path_edge_added",
+          "before": null,
+          "after": {
+            "serial": "https://warehouse.example/assets/inner",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/later-container",
+              "https://warehouse.example/assets/inner"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/load",
+              "https://warehouse.example/repack/reveal-inner"
+            ]
+          },
+          "changed_edges": [
+            {
+              "parent": "https://warehouse.example/assets/later-container",
+              "child": "https://warehouse.example/assets/inner",
+              "effect": "added",
+              "event": "https://warehouse.example/repack/reveal-inner"
+            }
+          ],
+          "parent_events": []
+        }
+      ]
+    },
+    {
+      "serial": "https://warehouse.example/assets/later-container",
+      "kind": "start_only",
+      "before": {
+        "serial": "https://warehouse.example/assets/later-container",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/later-container"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load"
+        ]
+      },
+      "after": null,
+      "transitions": [
+        {
+          "time": "2024-01-02T14:00:00.000000000Z",
+          "change": "left_manifest",
+          "basis": "leaf_role_changed",
+          "before": {
+            "serial": "https://warehouse.example/assets/later-container",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/later-container"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/load"
+            ]
+          },
+          "after": null,
+          "changed_edges": [],
+          "parent_events": [
+            "https://warehouse.example/repack/reveal-inner"
+          ]
+        }
+      ]
+    },
+    {
+      "serial": "https://warehouse.example/assets/moved",
+      "kind": "path_changed",
+      "before": {
+        "serial": "https://warehouse.example/assets/moved",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/case-A",
+          "https://warehouse.example/assets/moved"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load",
+          "https://warehouse.example/repack/fill-a"
+        ]
+      },
+      "after": {
+        "serial": "https://warehouse.example/assets/moved",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/case-B",
+          "https://warehouse.example/assets/moved"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load",
+          "https://warehouse.example/repack/into-b"
+        ]
+      },
+      "transitions": [
+        {
+          "time": "2024-01-02T10:00:00.000000000Z",
+          "change": "path_changed",
+          "basis": "endpoint_paths",
+          "before": {
+            "serial": "https://warehouse.example/assets/moved",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/case-A",
+              "https://warehouse.example/assets/moved"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/load",
+              "https://warehouse.example/repack/fill-a"
+            ]
+          },
+          "after": {
+            "serial": "https://warehouse.example/assets/moved",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/case-B",
+              "https://warehouse.example/assets/moved"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/load",
+              "https://warehouse.example/repack/into-b"
+            ]
+          },
+          "changed_edges": [
+            {
+              "parent": "https://warehouse.example/assets/case-A",
+              "child": "https://warehouse.example/assets/moved",
+              "effect": "removed",
+              "event": "https://warehouse.example/repack/from-a"
+            },
+            {
+              "parent": "https://warehouse.example/assets/case-B",
+              "child": "https://warehouse.example/assets/moved",
+              "effect": "added",
+              "event": "https://warehouse.example/repack/into-b"
+            }
+          ],
+          "parent_events": []
+        }
+      ]
+    },
+    {
+      "serial": "https://warehouse.example/assets/new",
+      "kind": "end_only",
+      "before": null,
+      "after": {
+        "serial": "https://warehouse.example/assets/new",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/new"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/incoming"
+        ]
+      },
+      "transitions": [
+        {
+          "time": "2024-01-02T10:00:00.000000000Z",
+          "change": "entered_manifest",
+          "basis": "new_path_edge_added",
+          "before": null,
+          "after": {
+            "serial": "https://warehouse.example/assets/new",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/new"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/incoming"
+            ]
+          },
+          "changed_edges": [
+            {
+              "parent": "urn:epc:id:sscc:0614141.1234567890",
+              "child": "https://warehouse.example/assets/new",
+              "effect": "added",
+              "event": "https://warehouse.example/repack/incoming"
+            }
+          ],
+          "parent_events": []
+        }
+      ]
+    },
+    {
+      "serial": "https://warehouse.example/assets/returns",
+      "kind": "left_and_returned",
+      "before": {
+        "serial": "https://warehouse.example/assets/returns",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/returns"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load"
+        ]
+      },
+      "after": {
+        "serial": "https://warehouse.example/assets/returns",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/returns"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/reload"
+        ]
+      },
+      "transitions": [
+        {
+          "time": "2024-01-02T11:00:00.000000000Z",
+          "change": "left_manifest",
+          "basis": "previous_path_edge_removed",
+          "before": {
+            "serial": "https://warehouse.example/assets/returns",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/returns"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/load"
+            ]
+          },
+          "after": null,
+          "changed_edges": [
+            {
+              "parent": "urn:epc:id:sscc:0614141.1234567890",
+              "child": "https://warehouse.example/assets/returns",
+              "effect": "removed",
+              "event": "https://warehouse.example/repack/remove-for-check"
+            }
+          ],
+          "parent_events": []
+        },
+        {
+          "time": "2024-01-02T12:00:00.000000000Z",
+          "change": "entered_manifest",
+          "basis": "new_path_edge_added",
+          "before": null,
+          "after": {
+            "serial": "https://warehouse.example/assets/returns",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/returns"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/reload"
+            ]
+          },
+          "changed_edges": [
+            {
+              "parent": "urn:epc:id:sscc:0614141.1234567890",
+              "child": "https://warehouse.example/assets/returns",
+              "effect": "added",
+              "event": "https://warehouse.example/repack/reload"
+            }
+          ],
+          "parent_events": []
+        }
+      ]
+    },
+    {
+      "serial": "https://warehouse.example/assets/stable",
+      "kind": "unchanged",
+      "before": {
+        "serial": "https://warehouse.example/assets/stable",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/case-B",
+          "https://warehouse.example/assets/stable"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load",
+          "https://warehouse.example/repack/fill-b"
+        ]
+      },
+      "after": {
+        "serial": "https://warehouse.example/assets/stable",
+        "path": [
+          "urn:epc:id:sscc:0614141.1234567890",
+          "https://warehouse.example/assets/case-B",
+          "https://warehouse.example/assets/stable"
+        ],
+        "packing_events": [
+          "https://warehouse.example/repack/load",
+          "https://warehouse.example/repack/fill-b"
+        ]
+      },
+      "transitions": []
+    },
+    {
+      "serial": "https://warehouse.example/assets/temporary",
+      "kind": "interval_only",
+      "before": null,
+      "after": null,
+      "transitions": [
+        {
+          "time": "2024-01-02T12:00:00.000000000Z",
+          "change": "entered_manifest",
+          "basis": "new_path_edge_added",
+          "before": null,
+          "after": {
+            "serial": "https://warehouse.example/assets/temporary",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/temporary"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/reload"
+            ]
+          },
+          "changed_edges": [
+            {
+              "parent": "urn:epc:id:sscc:0614141.1234567890",
+              "child": "https://warehouse.example/assets/temporary",
+              "effect": "added",
+              "event": "https://warehouse.example/repack/reload"
+            }
+          ],
+          "parent_events": []
+        },
+        {
+          "time": "2024-01-02T13:00:00.000000000Z",
+          "change": "left_manifest",
+          "basis": "previous_path_edge_removed",
+          "before": {
+            "serial": "https://warehouse.example/assets/temporary",
+            "path": [
+              "urn:epc:id:sscc:0614141.1234567890",
+              "https://warehouse.example/assets/temporary"
+            ],
+            "packing_events": [
+              "https://warehouse.example/repack/reload"
+            ]
+          },
+          "after": null,
+          "changed_edges": [
+            {
+              "parent": "urn:epc:id:sscc:0614141.1234567890",
+              "child": "https://warehouse.example/assets/temporary",
+              "effect": "removed",
+              "event": "https://warehouse.example/repack/temporary-off"
+            }
+          ],
+          "parent_events": []
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "https://warehouse.example/repack/fill-a": {
+      "event": "https://warehouse.example/repack/fill-a",
+      "time": "2024-01-02T07:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/0"
+      ],
+      "action": "ADD",
+      "parent": "https://warehouse.example/assets/case-A",
+      "children": [
+        "https://warehouse.example/assets/moved"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/moved"
+      ]
+    },
+    "https://warehouse.example/repack/fill-b": {
+      "event": "https://warehouse.example/repack/fill-b",
+      "time": "2024-01-02T07:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/1"
+      ],
+      "action": "ADD",
+      "parent": "https://warehouse.example/assets/case-B",
+      "children": [
+        "https://warehouse.example/assets/stable"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/stable"
+      ]
+    },
+    "https://warehouse.example/repack/load": {
+      "event": "https://warehouse.example/repack/load",
+      "time": "2024-01-02T08:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/2"
+      ],
+      "action": "ADD",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "https://warehouse.example/assets/case-A",
+        "https://warehouse.example/assets/case-B",
+        "https://warehouse.example/assets/going-out",
+        "https://warehouse.example/assets/later-container",
+        "https://warehouse.example/assets/returns"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/case-A",
+        "https://warehouse.example/assets/case-B",
+        "https://warehouse.example/assets/going-out",
+        "https://warehouse.example/assets/later-container",
+        "https://warehouse.example/assets/returns"
+      ]
+    },
+    "https://warehouse.example/repack/unload": {
+      "event": "https://warehouse.example/repack/unload",
+      "time": "2024-01-02T09:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/3"
+      ],
+      "action": "DELETE",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "https://warehouse.example/assets/going-out"
+      ],
+      "effect": "removed",
+      "changed": [
+        "https://warehouse.example/assets/going-out"
+      ]
+    },
+    "https://warehouse.example/repack/from-a": {
+      "event": "https://warehouse.example/repack/from-a",
+      "time": "2024-01-02T10:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/4"
+      ],
+      "action": "DELETE",
+      "parent": "https://warehouse.example/assets/case-A",
+      "children": [
+        "https://warehouse.example/assets/moved"
+      ],
+      "effect": "removed",
+      "changed": [
+        "https://warehouse.example/assets/moved"
+      ]
+    },
+    "https://warehouse.example/repack/incoming": {
+      "event": "https://warehouse.example/repack/incoming",
+      "time": "2024-01-02T10:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/6"
+      ],
+      "action": "ADD",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "https://warehouse.example/assets/new"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/new"
+      ]
+    },
+    "https://warehouse.example/repack/into-b": {
+      "event": "https://warehouse.example/repack/into-b",
+      "time": "2024-01-02T10:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/5"
+      ],
+      "action": "ADD",
+      "parent": "https://warehouse.example/assets/case-B",
+      "children": [
+        "https://warehouse.example/assets/moved"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/moved"
+      ]
+    },
+    "https://warehouse.example/repack/remove-for-check": {
+      "event": "https://warehouse.example/repack/remove-for-check",
+      "time": "2024-01-02T11:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/7"
+      ],
+      "action": "DELETE",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "https://warehouse.example/assets/returns"
+      ],
+      "effect": "removed",
+      "changed": [
+        "https://warehouse.example/assets/returns"
+      ]
+    },
+    "https://warehouse.example/repack/reload": {
+      "event": "https://warehouse.example/repack/reload",
+      "time": "2024-01-02T12:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/8"
+      ],
+      "action": "ADD",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "https://warehouse.example/assets/returns",
+        "https://warehouse.example/assets/temporary"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/returns",
+        "https://warehouse.example/assets/temporary"
+      ]
+    },
+    "https://warehouse.example/repack/temporary-off": {
+      "event": "https://warehouse.example/repack/temporary-off",
+      "time": "2024-01-02T13:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/9"
+      ],
+      "action": "DELETE",
+      "parent": "urn:epc:id:sscc:0614141.1234567890",
+      "children": [
+        "https://warehouse.example/assets/temporary"
+      ],
+      "effect": "removed",
+      "changed": [
+        "https://warehouse.example/assets/temporary"
+      ]
+    },
+    "https://warehouse.example/repack/reveal-inner": {
+      "event": "https://warehouse.example/repack/reveal-inner",
+      "time": "2024-01-02T14:00:00.000000000Z",
+      "type": "AggregationEvent",
+      "sources": [
+        "examples/repack-shift.jsonld#/epcisBody/eventList/10"
+      ],
+      "action": "ADD",
+      "parent": "https://warehouse.example/assets/later-container",
+      "children": [
+        "https://warehouse.example/assets/inner"
+      ],
+      "effect": "added",
+      "changed": [
+        "https://warehouse.example/assets/inner"
+      ]
+    }
+  }
+}

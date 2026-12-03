@@ -7,6 +7,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from itertools import groupby
 from pathlib import Path
@@ -35,6 +36,14 @@ def instant(value):
     return utc.isoformat(timespec="seconds")[:19] + "." + (fraction or "").ljust(9, "0") + "Z"
 
 
+def valid_sscc_digits(digits):
+    if not re.fullmatch(r"[0-9]{18}", digits):
+        return False
+    # GS1 modulo-10: the rightmost data digit has weight 3.
+    weighted = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(digits[:-1]))
+    return (-weighted) % 10 == int(digits[-1])
+
+
 def instance(value):
     if not isinstance(value, str) or not value or re.search(r"[\s\x00-\x1f*]", value):
         raise Invalid(f"expected an absolute instance URI, got {value!r}")
@@ -47,6 +56,9 @@ def instance(value):
         # A GS1 Digital Link product instance needs GTIN and serial. A GTIN
         # on its own, or a GTIN+lot, identifies a class.
         segments = uri.path.strip("/").split("/")
+        if uri.hostname == "id.gs1.org" and segments[0] == "00":
+            if len(segments) != 2 or not valid_sscc_digits(segments[1]):
+                raise Invalid(f"invalid SSCC on GS1 resolver: {value!r}")
         for i in range(len(segments)-1):
             if segments[i] == "01" and re.fullmatch(r"\d{14}", segments[i+1]):
                 qualifiers = dict(zip(segments[i+2::2], segments[i+3::2]))
@@ -143,28 +155,42 @@ def decode(event):
 
 
 def is_sscc(identifier):
-    path = urlsplit(identifier).path.strip("/").split("/")
-    return identifier.startswith("urn:epc:id:sscc:") or (len(path) >= 2 and path[-2] == "00")
+    if identifier.startswith("urn:epc:id:sscc:"):
+        return True
+    uri = urlsplit(identifier)
+    path = uri.path.strip("/").split("/")
+    if uri.scheme not in {"http", "https"} or len(path) < 2 or path[-2] != "00":
+        return False
+    return valid_sscc_digits(path[-1])
 
 
-def project(paths, root, cutoff):
-    root, cutoff = instance(root), instant(cutoff)
-    events, coverage = collect(paths, cutoff)
-    edges = defaultdict(dict)
-    containers = set()
-    introduced = set()
-    cleared = set()
-    journal, diagnostics = [], []
-    blocked = False
 
+@dataclass
+class ReplayState:
+    edges: dict = field(default_factory=lambda: defaultdict(dict))
+    containers: set = field(default_factory=set)
+    introduced: set = field(default_factory=set)
+    cleared: set = field(default_factory=set)
+    journal: list = field(default_factory=list)
+    diagnostics: list = field(default_factory=list)
+    blocked: bool = False
+
+
+def replay_groups(events):
+    """Yield one mutable state per simultaneous event group, including the empty prefix."""
+    state = ReplayState()
+    yield None, state
+    edges, containers = state.edges, state.containers
+    introduced, cleared = state.introduced, state.cleared
+    journal, diagnostics = state.journal, state.diagnostics
     def problem(code, **facts):
         diagnostics.append(dict(code=code, **facts))
 
-    for _, group in groupby(events, key=lambda e: e["time"]):
+    for when, group in groupby(events, key=lambda e: e["time"]):
         changes = []
         # Check all mutations at this instant before applying any. UTC order can tie.
         adds, deletes, clears = defaultdict(set), defaultdict(set), set()
-        prior_block = blocked
+        prior_block = state.blocked
         for event in group:
             key, data = event["id"], event["data"]
             entry = dict(event=key, time=event["time"], type=data["type"], sources=sorted(event["locations"]))
@@ -176,7 +202,7 @@ def project(paths, root, cutoff):
                 continue
             if "errorDeclaration" in data:
                 problem("correction_requires_reconciliation", event=key)
-                blocked = True
+                state.blocked = True
             try:
                 action, parent, children, quantities = decode(event)
             except (ValueError, TypeError) as exc:
@@ -198,10 +224,11 @@ def project(paths, root, cutoff):
             if conflict:
                 problem("equal_time_order_unknown", parent=parent, children=sorted(conflict),
                         events=[row["event"] for row, action, p, _, _ in changes if p == parent and action != "OBSERVE"])
-                blocked = True
-        if blocked:
+                state.blocked = True
+        if state.blocked:
             for row, *_ in changes:
                 row["effect"] = "withheld after blocking issue" if prior_block else "withheld at blocking instant"
+            yield when, state
             continue
         # At a tied instant observations describe co-presence; use only strictly prior
         # edges and concurrent additions as evidence, independent of input order.
@@ -241,6 +268,18 @@ def project(paths, root, cutoff):
                     del edges[parent][child]
                 row.update(effect="cleared" if all_children else "removed", changed=changed)
 
+        yield when, state
+
+
+def snapshot(state, root):
+    edges, containers = state.edges, state.containers
+    introduced, cleared = state.introduced, state.cleared
+    blocked = state.blocked
+    diagnostics = list(state.diagnostics)
+
+    def problem(code, **facts):
+        diagnostics.append(dict(code=code, **facts))
+
     tree, leaves = [], []
     parents = defaultdict(set)
     for parent, children in edges.items():
@@ -255,10 +294,11 @@ def project(paths, root, cutoff):
         while stack:
             node, path, sources, incoming = stack.pop()
             if len(parents[node]) > 1:
-                problem("multiple_live_parents", child=node, parents=sorted(parents[node]))
+                problem("multiple_live_parents", child=node, parents=sorted(parents[node]),
+                        events=[edges[parent][node] for parent in sorted(parents[node])])
                 blocked = True
             if node in path[:-1]:
-                problem("cycle", path=path)
+                problem("cycle", path=path, events=sources)
                 blocked = True
                 continue
             if node in visited:
@@ -273,9 +313,18 @@ def project(paths, root, cutoff):
                 problem("container_without_packing_history", parent=node)
             for child, event in sorted(edges.get(node, {}).items(), reverse=True):
                 stack.append((child, path+[child], sources+[event], event))
-    return dict(root=root, cutoff=cutoff, status="blocked" if blocked else ("qualified" if diagnostics else "replayed"),
-                coverage=coverage, tree=[] if blocked else tree, manifest=[] if blocked else leaves,
-                diagnostics=diagnostics, journal=journal)
+    return dict(root=root, status="blocked" if blocked else ("qualified" if diagnostics else "replayed"),
+                tree=[] if blocked else tree, manifest=[] if blocked else leaves, diagnostics=diagnostics)
+
+
+def project(paths, root, cutoff):
+    root, cutoff = instance(root), instant(cutoff)
+    events, coverage = collect(paths, cutoff)
+    for _, state in replay_groups(events):
+        pass
+    report = snapshot(state, root)
+    report.update(cutoff=cutoff, coverage=coverage, journal=state.journal)
+    return report
 
 
 def main(argv=None):
