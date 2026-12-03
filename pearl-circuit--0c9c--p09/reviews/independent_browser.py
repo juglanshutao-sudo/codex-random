@@ -42,4 +42,28 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as se
     count = page.locator('.edge').count()
     print(f"Black neighbor fault, undo/reload/redo, level restore passed. Keyboard reach {len(reached)}/{count}.")
     assert len(reached) == count
+    # Independent exhaustive enumeration through A1 gave this 16-edge simple loop.
+    route = "A1 B1 C1 C2 D2 E2 E3 D3 C3 B3 B4 B5 A5 A4 A3 A2 A1".split()
+    for touch in (False, True):
+        ctx = b.new_context(viewport={"width":390 if touch else 1300, "height":844 if touch else 900},
+                            has_touch=touch, is_mobile=touch)
+        page = ctx.new_page()
+        page.goto(f"http://127.0.0.1:{server.server_port}/")
+        def hit(a, z):
+            pair = sorted((a,z), key=lambda cell: (int(cell[1:]),cell[0]))
+            target = edge(*pair)
+            target.tap() if touch else target.click()
+        for a, z in zip("D4 E4 E5 D5 D4".split(), "E4 E5 D5 D4".split()):
+            hit(a,z)
+        hit('A1','A2')
+        assert 'closes too early' in page.locator('#feedback').inner_text()
+        page.locator('#restart').click()
+        page.locator('#clear').click()
+        for a,z in zip(route, route[1:]):
+            hit(a,z)
+        assert 'Loop complete' in page.locator('#feedback').inner_text()
+        page.reload()
+        assert '1 / 6' in page.locator('#progress').inner_text()
+        print('Closed component plus open segment detected; first puzzle solved and restored.', 'touch' if touch else 'mouse')
+        ctx.close()
     b.close()

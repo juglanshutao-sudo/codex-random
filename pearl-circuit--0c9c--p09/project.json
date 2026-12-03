@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "project_id": "20261202-0c9c263bc407-P09",
+  "slot": "P09",
+  "batch_id": "20261202-0c9c263bc407",
+  "owner": "/root/p09",
+  "title": "Pearl Circuit",
+  "project_path": "pearl-circuit--0c9c--p09",
+  "category": "B",
+  "version": "V3",
+  "status": "待独立终验",
+  "purpose": "单人逻辑谜题玩家",
+  "main_user_action": "在格心之间画边、标禁行，依黑白珠约束推导闭环",
+  "core_mechanism": "六道唯一解 Masyu 原创棋盘，结合局部相邻转弯与全局环连通验证",
+  "keywords": [
+    "Masyu",
+    "单环",
+    "逻辑谜题",
+    "撤销",
+    "唯一解"
+  ],
+  "demo": "index.html",
+  "entry": "README.md",
+  "run": "python -m http.server 8000",
+  "review": "reviews/",
+  "evidence": [
+    "evidence/uniqueness.json",
+    "evidence/final-flow.jsonl",
+    "evidence/final-desktop.png",
+    "evidence/final-mobile.png",
+    "docs/stages.md"
+  ],
+  "technology": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ]
+}

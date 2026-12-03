@@ -98,6 +98,61 @@
     g.edges.forEach(([a,b,i],k)=>{if(marks[k]===1){m[a]|=dirs[i];m[b]|=opposite[i];}});
     return m;
   }
+  function sealedPart(g,masks){
+    const active=masks.filter(Boolean).length,seen=new Set();
+    for(let start=0;start<g.count;start++){
+      if(!masks[start]||seen.has(start))continue;
+      const members=[], stack=[start];seen.add(start);
+      while(stack.length){
+        const a=stack.pop();members.push(a);
+        g.neighbors[a].forEach((b,i)=>{
+          if(masks[a]&dirs[i]&&!seen.has(b)){seen.add(b);stack.push(b);}
+        });
+      }
+      if(!members.every(a=>shapes.includes(masks[a])))continue;
+      const pearls=members.filter(a=>g.clues[a]!=='.').length;
+      if(members.length<active||pearls<g.patterns.length)return start;
+    }
+    return -1;
+  }
+  // The coach reasons about marks and neighboring rules without searching for a solution.
+  function coach(g,marks,state,previous=-1){
+    const d=g.base.slice();
+    g.edges.forEach(([a,b,i],k)=>{
+      if(!marks[k])return;
+      for(const [v,side] of [[a,i],[b,(i+2)%4]]){
+        d[v]&=marks[k]===1?withSide[side]:~withSide[side];
+      }
+    });
+    const empty=d.indexOf(0);
+    if(empty>=0)return {v:empty,text:'These lines and X marks leave no legal shape here. Recheck its incident edges.'};
+    const candidates=[];
+    for(const {involved,options} of g.patterns){
+      const v=involved[0];
+      if(state.pearls.includes(v))continue;
+      const possible=new Set();
+      for(const option of options){
+        const center=Math.log2(option[0]);
+        const works=involved.every((u,k)=>{
+          if(k===0)return !!(d[u]&option[k]);
+          const direction=g.neighbors[v].indexOf(u);
+          const matchingPort=withSide[(direction+2)%4];
+          return !!(d[u]&option[k]&(center&dirs[direction]?matchingPort:~matchingPort));
+        });
+        if(works)possible.add(center);
+      }
+      if(!possible.size)return {v,text:'No route through this pearl fits its neighbors. Recheck the nearby lines and X marks.'};
+      const count=possible.size;
+      const text=g.clues[v]==='B'?
+        count===1?'Only one bend leaves both arms room to extend through the next dot. Which is it?':'Try each possible bend. Can both arms keep going for a second edge?':
+        count===1?'Only one straight axis still fits. Which adjacent dot can turn?':'Compare the two straight axes. Each needs a turn just before or after the pearl.';
+      candidates.push({v,count,text});
+    }
+    candidates.sort((a,b)=>a.count-b.count||a.v-b.v);
+    if(!candidates.length)return {v:-1,text:'Trace the open ends. Which pair can meet without sealing off another path?'};
+    const next=(candidates.findIndex(c=>c.v===previous)+1)%candidates.length;
+    return candidates[next];
+  }
   function inspect(g,marks){
     const m=masksFor(g,marks), problems=[], pearls=[];
     for(let v=0;v<g.count;v++){
@@ -121,9 +176,9 @@
     const closed=m.some(Boolean)&&m.every(x=>shapes.includes(x));
     const total=g.patterns.length;
     const solved=!problems.length&&pearls.length===total&&closed&&connected(g,m);
-    return {m,pearls,problems,closed,solved,total};
+    return {m,pearls,problems,closed,solved,total,sealed:solved?-1:sealedPart(g,m)};
   }
-  const API={model,propagate,solve,connected,masksFor,inspect,dirs,opposite,shapes,withSide};
+  const API={model,propagate,solve,connected,masksFor,inspect,coach,dirs,opposite,shapes,withSide};
   if(typeof module!=='undefined')module.exports=API;
   else root.PearlEngine=API;
 })(globalThis);

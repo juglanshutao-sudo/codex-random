@@ -19,6 +19,17 @@ assert(check(5,'..W'+'.'.repeat(22),wide).problems.some(p=>p[1]==='white-neighbo
 assert(check(5,'.W'+'.'.repeat(23),wide).solved);
 assert.equal(E.solve(E.model(3,'.........')).solutions.length,2);
 assert.equal(E.solve(E.model(3,'W........')).solutions.length,0);
+const mixed=check(4,'.'.repeat(16),[...square,[10,11]]);
+assert(mixed.sealed>=0&&!mixed.closed);
+const outside=check(4,'.'.repeat(14)+'W.',square);
+assert(outside.sealed>=0);
+const g0=E.model(5,PEARL_LEVELS[0].clues), blank=g0.edges.map(()=>0);
+const atA1=g0.edges.findIndex(([a,b])=>a===0&&b===1);
+const contrad=blank.slice();contrad[atA1]=-1;
+assert.equal(E.coach(g0,contrad,E.inspect(g0,contrad)).v,0);
+assert.match(E.coach(g0,contrad,E.inspect(g0,contrad)).text,/no legal shape/);
+const local=E.coach(g0,blank,E.inspect(g0,blank));
+assert.match(local.text,/Only one/);
 const report=PEARL_LEVELS.map(p=>{
   const g=E.model(p.n,p.clues), {solutions,branches}=E.solve(g);
   assert.equal(solutions.length,1,p.title);

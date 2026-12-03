@@ -45,7 +45,7 @@ function openLevel(index){
   $('platesize').textContent=p.n+' × '+p.n;
   $('platelevel').textContent=p.title;
   $('pips').replaceChildren(...[0,1,2].map(i=>{const b=document.createElement('b');if(i<1+['Gentle','Moderate','Deep'].indexOf(p.tier))b.className='on';return b;}));
-  buildTargets();render();save();
+  buildTargets();save();render();
 }
 function buildTargets(){
   const midpoints=g.edges.map(([a,b])=>{
@@ -88,7 +88,7 @@ function commit(next){
   game.undo.push(game.marks);if(game.undo.length>maxHistory)game.undo.shift();
   game.marks=next;game.redo=[];afterEdit();
 }
-function afterEdit(){note='';focusPearl=-1;render();save();}
+function afterEdit(){note='';focusPearl=-1;render();save();if(!storageOK)render();}
 function edit(i,value){const next=game.marks.slice();next[i]=next[i]===value?0:value;commit(next);}
 function history(from,to){
   if(!game[from].length)return;
@@ -118,7 +118,7 @@ function render(){
   });
   for(let v=0;v<g.count;v++){
     const [x,y]=where(v),c=g.clues[v];
-    if(v===focusPearl||v===state.problems[0]?.[0])add('circle',{cx:x,cy:y,r:7.5,fill:'none',stroke:'#a95a31','stroke-width':.85,'stroke-dasharray':'2 1'});
+    if(v===focusPearl||v===(state.problems[0]?.[0]??state.sealed))add('circle',{cx:x,cy:y,r:7.5,fill:'none',stroke:'#a95a31','stroke-width':.85,'stroke-dasharray':'2 1'});
     if(c==='.')continue;
     add('circle',{cx:x,cy:y,r:4.6,fill:c==='W'?'#fbfcf0':'#234639',stroke:'#264437','stroke-width':.9});
     if(c==='B')add('circle',{cx:x-1.4,cy:y-1.4,r:.8,fill:'#92a791'});
@@ -128,24 +128,21 @@ function render(){
   const fault=state.problems[0];let message=note;
   if(state.solved)message='Loop complete. Every pearl is connected.';
   else if(fault)message=coord(fault[0])+' · '+issues[fault[1]];
-  else if(!message&&state.closed)message='A loop is closed. All pearls and lines must belong to one loop.';
+  else if(state.sealed>=0)message=coord(state.sealed)+' · This loop closes too early. Reopen it to reach the remaining pearls or lines.';
   if(!message)message=state.pearls.length+' of '+state.total+' pearls satisfy their rules.';
-  $('feedback').className='feedback'+(state.solved?' win':fault||state.closed?' warn':'');
+  $('feedback').className='feedback'+(state.solved?' win':fault||state.sealed>=0?' warn':'');
   $('feedback').textContent=message;$('undo').disabled=!game.undo.length;$('redo').disabled=!game.redo.length;
   $('restart').disabled=!game.marks.some(Boolean);
   $('progress').textContent=Object.values(book).filter(x=>x.won).length+' / '+levels.length+' puzzles solved'+(storageOK?'':' · Progress in this tab only');
   syncTab();
 }
 function hint(){
+  requestAnimationFrame(()=>$('feedback').scrollIntoView({block:'nearest'}));
   const state=E.inspect(g,game.marks);
-  if(state.solved||state.problems.length){render();return;}
-  const unfinished=g.patterns.map(p=>p.involved[0]).filter(v=>!state.pearls.includes(v));
-  const border=v=>v<g.n||v>=g.count-g.n||v%g.n===0||v%g.n===g.n-1;
-  unfinished.sort((a,b)=>Number(border(b))-Number(border(a)));
-  if(unfinished.length){
-    const at=(unfinished.indexOf(focusPearl)+1)%unfinished.length;focusPearl=unfinished[at];
-    note=coord(focusPearl)+' · '+(g.clues[focusPearl]==='B'?'Which turn leaves two clear steps in each direction?':'Which straight route leaves a neighboring dot free to turn?');
-  } else note='Trace the endpoints. Can they meet without sealing off another path?';
+  if(state.solved||state.problems.length||state.sealed>=0){render();return;}
+  const clue=E.coach(g,game.marks,state,focusPearl);
+  focusPearl=clue.v;
+  note=(clue.v>=0?coord(clue.v)+' · ':'')+clue.text;
   render();
 }
 $('draw').onclick=()=>setMode(1);$('cross').onclick=()=>setMode(-1);

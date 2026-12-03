@@ -38,7 +38,8 @@ with sync_playwright() as pw:
         assert edges.nth(solution[0]).get_attribute('aria-label').endswith('line')
         page.locator('#hint').click()
         assert '·' in page.locator('#feedback').inner_text()
-        if mobile:page.evaluate('window.scrollTo(0,0)')
+        if mobile:
+            page.wait_for_function("document.getElementById('feedback').getBoundingClientRect().bottom<=innerHeight+1")
         capture(page,'mobile' if mobile else 'desktop')
         page.locator('#cross').click()
         non=next(i for i in range(edges.count()) if i not in solution)
