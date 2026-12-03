@@ -45,6 +45,13 @@ def check(doc):
     if kind == "max-recovery":
         require(frames[-1]["legal"] and all(not row["legal"] for row in frames[:-1]),
                 "恢复见证须恰在最后一帧首次合法")
+        # The document claims a global upper bound. Verify this independently
+        # by repeated elimination of states that still admit an illegal step.
+        require(k ** n <= 32768, "最长恢复声明超过独立穷举上限 32768")
+        from v0_probe import probe
+        upper = probe(n, k)["worst"]
+        require(upper is not None and len(moves) == upper,
+                f"全局最坏步数为 {upper if upper is not None else '无有限上界'}，轨迹仅 {len(moves)} 步")
     return len(moves)
 
 
@@ -67,7 +74,9 @@ if __name__ == "__main__":
             document = json.load(stream)
         steps = check(document)
         print_tape(document)
-        print(f"逐帧核验通过，共 {steps} 步 · {document['kind']}")
+        label = {"walk": "逐帧局部转移", "illegal-cycle": "可重复的非法闭环",
+                 "max-recovery": "逐帧轨迹与全局最长界"}[document["kind"]]
+        print(f"{label}核验通过，共 {steps} 步")
     except (ValueError, OSError) as err:
         print(f"回放失败 · {err}", file=sys.stderr)
         sys.exit(2)

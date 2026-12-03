@@ -43,7 +43,7 @@ def trace(start, k, moves, kind="walk"):
                 moves=list(moves), frames=rows)
 
 
-def analyze(n, k):
+def analyze(n, k, start=None):
     dimensions(n, k)
     size = k ** n
     if size > MAX_STATES:
@@ -105,9 +105,52 @@ def analyze(n, k):
             node, s = next((node, t) for node, t in graph[s] if rank[t] == rank[s] - 1)
             moves.append(node)
         witness = trace(start, k, moves, "max-recovery")
+    selected = None
+    if start is not None:
+        if len(start) != n:
+            raise ValueError("指定初态的节点数须等于 n")
+        trace(start, k, [])
+        origin = sum(v * w for v, w in zip(start, weights))
+        # Breadth first search finds a fastest legal exit from this start.
+        incoming = {origin: None}
+        pending = deque([origin])
+        while pending:
+            target = pending.popleft()
+            if legal[target]:
+                break
+            for node, child in graph[target]:
+                if child not in incoming:
+                    incoming[child] = (target, node)
+                    pending.append(child)
+        fastest = None
+        if legal[target]:
+            schedule = []
+            while target != origin:
+                target, node = incoming[target]
+                schedule.append(node)
+            fastest = trace(start, k, list(reversed(schedule)))
+        s = origin
+        moves = []
+        if outstanding[s]:
+            seen = {}
+            while s not in seen:
+                seen[s] = len(moves)
+                node, s = next((i, t) for i, t in graph[s] if outstanding[t])
+                moves.append(node)
+            join = seen[s]
+            prefix = trace(start, k, moves[:join])
+            cycle = trace(unpack(s), k, moves[join:], "illegal-cycle")
+            selected = dict(start=start, fastest=fastest, worst_steps=None,
+                            prefix=prefix, cycle=cycle)
+        else:
+            while rank[s]:
+                node, s = next((i, t) for i, t in graph[s] if rank[t] == rank[s] - 1)
+                moves.append(node)
+            selected = dict(start=start, fastest=fastest, worst_steps=len(moves),
+                            slowest=trace(start, k, moves))
     counts = Counter(r for s, r in enumerate(rank) if not outstanding[s])
     return dict(n=n, k=k, states=size, transitions=sum(map(len, graph)),
                 legal_states=sum(legal), illegal_states=size-sum(legal),
                 illegal_to_illegal=bad_edges, closure_violations=closure_violations,
                 unbounded_starts=unbounded, worst_steps=None if unbounded else max(rank),
-                finite_rank_counts=dict(sorted(counts.items())), witness=witness)
+                finite_rank_counts=dict(sorted(counts.items())), witness=witness, selected=selected)

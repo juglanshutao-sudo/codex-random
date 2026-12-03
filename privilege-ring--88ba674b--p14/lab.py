@@ -64,6 +64,7 @@ def main():
     a = sub.add_parser("analyze", help="枚举所有起点和可执行边")
     a.add_argument("--n", required=True, type=int, help="节点总数")
     a.add_argument("--k", required=True, type=int, help="每节点可取的值数")
+    a.add_argument("--from-state", type=integers, help="从给定初态比较最快与最慢调度，JSON 带回放轨迹")
     a.add_argument("--save", metavar="FILE", help="保存一个可独立回放的见证")
     a.add_argument("--json", action="store_true", help="输出完整机器可读报告")
     args = parser.parse_args()
@@ -71,7 +72,7 @@ def main():
         doc = play(args.state, args.k, args.moves, args.live)
         save(doc, args.save)
         return
-    result = analyze(args.n, args.k)
+    result = analyze(args.n, args.k, args.from_state)
     witness = result["witness"]
     save(witness, args.save)
     if args.json:
@@ -85,6 +86,15 @@ def main():
     else:
         print(f"每种调度都将在至多 {result['worst_steps']} 步首次合法。以下轨迹取到此界。")
     print_tape(witness)
+    comparison = result["selected"]
+    if comparison:
+        print("指定起点", comparison["start"])
+        fastest = comparison["fastest"]
+        print("最快首次合法", fastest["moves"] if fastest else "无合法出口")
+        if comparison["worst_steps"] is None:
+            print("可无限拖延；先走", comparison["prefix"]["moves"], "再一直重复", comparison["cycle"]["moves"])
+        else:
+            print("最慢首次合法", comparison["slowest"]["moves"], "共", comparison["worst_steps"], "步")
 
 
 if __name__ == "__main__":
