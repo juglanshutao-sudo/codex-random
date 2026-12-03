@@ -127,6 +127,27 @@ _bar
         for k, central in zip(AXES, oracle['central_derivatives']):
             self.assertAlmostEqual(d[k],central,places=7)
 
+    def test_publication_blocks_and_incomplete_structures(self):
+        journal = ('data_article\n_journal_year 2024\nloop_\n'
+                   '_publ_author_name\n"Test Author"\n')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'deposition.cif'
+            path.write_text(journal+CUBE)
+            mixed = cli('review',path,'--json')
+            self.assertEqual(mixed.returncode,0)
+            rows = json.loads(mixed.stdout)['blocks']
+            self.assertEqual([r['status'] for r in rows],['publication_metadata','calculated'])
+            self.assertEqual(rows[0]['tags'],['_journal_year','_publ_author_name'])
+            path.write_text(journal)
+            self.assertEqual(cli('review',path,'--json').returncode,1)
+            for partial in ['data_other\n_private_value 1\n',
+                            'data_other\n_journal_year 2024\n_cell_length_a 7\n',
+                            'data_other\n_journal_year 2024\n_atom_site_label C1\n']:
+                path.write_text(CUBE+journal+partial)
+                mixed = cli('review',path,'--json')
+                self.assertEqual(mixed.returncode,1)
+                self.assertEqual(json.loads(mixed.stdout)['blocks'][-1]['status'],'incomplete')
+
     def test_cli_and_recovery(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)/'review.cif'

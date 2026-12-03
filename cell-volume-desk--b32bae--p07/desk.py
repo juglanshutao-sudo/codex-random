@@ -8,6 +8,7 @@ import tempfile
 
 from cif_input import TAGS, number, parse
 from volume import review
+from sensitivity import vary_pair
 
 
 def json_text(obj):
@@ -15,8 +16,15 @@ def json_text(obj):
 
 
 def snapshot(text, blocks, model):
+    rows = []
+    for name, block in blocks.items():
+        if block.publication_only:
+            rows.append(dict(block=name, status="publication_metadata", tags=sorted(block.tags),
+                             message="仅含出版、期刊或引文标签，已跳过晶胞计算。"))
+        else:
+            rows.append(review(name, block, model))
     return {"schema": "cell-volume-desk/1", "sha256": hashlib.sha256(text.encode()).hexdigest(),
-            "blocks": [review(k, b, model) for k, b in blocks.items()]}
+            "blocks": rows}
 
 
 def show(report):
@@ -45,6 +53,25 @@ def show(report):
         for cross in r['covariance_terms']:
             a, b = cross["parameters"]
             print(f"  {a} × {b}    ρ {cross['rho']}    交叉方差 {fmt(cross['covariance_term_A6'])} Å⁶")
+        if "pair_sensitivity" in r:
+            j = r["pair_sensitivity"]
+            pair = ", ".join(j["pair"])
+            lo, hi = j["rho_interval"]
+            print(f"相关系数敏感性  ρ({pair}) 可取 [{fmt(lo)}, {fmt(hi)}]。{j['condition']}")
+            if j["su_interval_A3"] is not None:
+                print("  传播 s.u. 范围  [" + ", ".join(map(fmt,j["su_interval_A3"])) + "] Å³")
+            if j["declared_within"] is not None:
+                label = "可达到" if j["declared_within"] else "超出范围"
+                print(f"  申报 s.u.  {label}")
+            if j["required_rho"] is not None:
+                print(f"  精确复现所印 s.u. 所需 ρ  {j['required_rho']}")
+            if "rounding" in j:
+                match = j["rounding"]["rho_interval"]
+                label = "无可行值" if match is None else "[" + ", ".join(map(fmt,match)) + "]"
+                baseline = "相容" if j["rounding"]["baseline_matches"] else "超出"
+                print(f"  按所印末位就近舍入  可行 ρ {label}；当前模型{baseline}舍入范围")
+            if "message" in j:
+                print("  " + j["message"])
         c1, c2 = r['CELLV01'], r['CELLV02']
         print(f"CELLV01  {c1['level']}   申报/计算 {fmt(c1['ratio'])}")
         print(f"CELLV02  {c2['level']}   独立项参照 {fmt(c2['independent_su_A3'])} Å³    "
@@ -105,6 +132,8 @@ def main():
         p.add_argument("--block", required=cmd == "correct", help="data_ 后面的块名")
         p.add_argument("--model", type=Path, help="单块约束模型 JSON，需同时给出 --block")
         if cmd == "review":
+            p.add_argument("--vary", nargs=2, metavar=("X","Y"),
+                           help="选定一块，仅改变一对自由参数的相关系数，求可行 s.u. 范围")
             p.add_argument("--json", action="store_true", help="在标准输出写出完整 JSON")
         else:
             p.add_argument("--set", required=True, help="例如 'volume=1267.74(10)'")
@@ -128,11 +157,18 @@ def main():
             correct(args, source, blocks, model)
             return 0
         report = snapshot(source, blocks, model)
+        if args.vary:
+            if len(blocks) != 1:
+                raise ValueError("相关敏感性分析需要单一数据块，请指定 --block")
+            row = report["blocks"][0]
+            if row["status"] == "calculated":
+                row["pair_sensitivity"] = vary_pair(row, args.vary)
         if args.json:
             print(json_text(report), end="")
         else:
             show(report)
-        return 0 if all(r["status"] == "calculated" for r in report["blocks"]) else 1
+        states = {r["status"] for r in report["blocks"]}
+        return 0 if "calculated" in states and states <= {"calculated", "publication_metadata"} else 1
     except (ValueError, OSError) as exc:
         print(f"复核未完成：{exc}", file=sys.stderr)
         return 2

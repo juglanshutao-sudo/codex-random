@@ -47,6 +47,20 @@ python desk.py review examples/cube.cif --block cube --model examples/correlated
 
 CELLV01 将申报/计算之比与闭区间 [0.999, 1.001] 比较。CELLV02 独立参照使用公开公式中的**申报体积**，长度项随其正比、角度项随其反比。用明确声明固定的参数作零项，其余参数各作为独立的一项。申报 s.u. 与此参照的绝对差超过 2、4、8 Å³ 时分为 C、B、A，取最高等级。另列的 `declared_su_minus_model_A3` 是与用户约束模型的有符号差。此实现只复核这两则公开检验的数值核心，期刊完整 checkCIF、精修协方差估计和提交业务另由相应工具完成。
 
+## 申报 s.u. 与哪些相关系数相容？
+
+如果作者没有提供协方差，可选一个自由参数对做条件敏感性分析。以下三次运行仅改变 ρ(a,b)，其余相关系数和边际 s.u. 沿用各自模型。
+
+```sh
+python desk.py review examples/compound_2.cif --vary a b
+python desk.py review examples/transcription.cif --vary a b
+python desk.py review examples/coupled.cif --block cube --model examples/coupled.json --vary a b
+```
+
+发表数据中，模型允许的 u(V) 范围为 0.055318–0.131124 Å³。申报的 0.10 Å³ 在区间内，按其两位小数就近舍入，ρ(a,b) 从 −0.155919 到 0.127097 都相容，包括零。抄录练习中将括号误改为 1000 后，任何可行的 ρ(a,b) 都无法给出申报的 10.00 Å³。合成三边对照中，两个背景相关系数 0.8 将 ρ(a,b) 约束到 [0.28,1]，相应体积 s.u. 至少为 5.2 Å³；这仍能按整数精度印成 5。论文和修订副本可分别检查，范围只回答指定配对的条件问题。
+
+JSON 报告的 `pair_sensitivity` 保留自由量顺序、背景矩阵、允许范围和方差斜率。启用 `--json` 可保存复核件。程序同时给出精确匹配与假设按印刷末位舍入时的结果；体积 s.u. 无法单独识别作者的实际协方差。缺少自由参数的 s.u. 时仍列出可行 ρ，体积 s.u. 范围标为未知。[算法、三个案例和外部验算](evidence/v3/STAGE.md)
+
 ## 三种实现参照与数据出处
 
 | 已查阅的参照 | 对照层次和采用的能力 | 本项目验证 |
@@ -57,7 +71,7 @@ CELLV01 将申报/计算之比与闭区间 [0.999, 1.001] 比较。CELLV02 独�
 
 **发表数据。** Brendan F. Abrahams、Christopher J. Commons、Timothy A. Hudson、Robin Sanchez-Arlt，*Supramolecular hydrogen-bonded networks formed from copper(II) carboxylate dimers*，Acta Cryst. C **80** (2024), 239–253。期刊按 CC BY 开放发表。样例按 compound 2 的 Crystal data 节重排七个测量字段，并已逐词元与补充文件原件核对。练习副本包含人工标注的改动。复核使用该文件 12,052,612 字节的版本，SHA-256 见 [原始文件对照](evidence/deposit-comparison.json)，本目录只收录晶胞数值和输出。原件中七个值位于第 20906–20912 行。[论文及作者](https://doi.org/10.1107/S2053229624004534) · [原始 CIF](https://doi.org/10.1107/S2053229624004534/jx3083sup1.cif)
 
-**运行范围。** Python 标准库承担逐词元定位、十进制读数、几何与报告，投稿草稿可以完全离线复核。支持 UTF-8/ASCII、CIF 1 标量 Core 字段，常见的无关循环表、注释、引号、分号文本可以保留。范围外包括 CIF 2、字典 save frame、循环中的晶胞值、mmCIF 点分字段、独立 s.u. 标签和单位后缀。指数使用 IUCr 示例的 E 先于括号语法。修正需要目标字段已存在；若整个字段缺失，先在副本用文本编辑器补入。结构性词法错误需先修复文档，数字或度量错误可以按块报告。多块文件省略 `--block` 可一次检阅全文件。`review` 对全部成功算出名义体积返回 0，含 invalid/incomplete 块返回 1，读取、用法或结构错误返回 2。警告级别与可计算状态分别记录。`--json` 供复查或下游处理。
+**运行范围。** Python 标准库承担逐词元定位、十进制读数、几何与报告，投稿草稿可以完全离线复核。支持 UTF-8/ASCII、CIF 1 标量 Core 字段，常见的无关循环表、注释、引号、分号文本可以保留。范围外包括 CIF 2、字典 save frame、循环中的晶胞值、mmCIF 点分字段、独立 s.u. 标签和单位后缀。指数使用 IUCr 示例的 E 先于括号语法。修正需要目标字段已存在；若整个字段缺失，先在副本用文本编辑器补入。结构性词法错误需先修复文档，数字或度量错误可以按块报告。多块文件省略 `--block` 可一次检阅全文件。`review` 在至少一个晶胞成功算出，且每块均为已计算晶胞或纯出版元数据时返回 0。名称无关，只有标签全部属于 _publ_、_journal_ 或 _citation_ 才能按出版元数据跳过。纯元数据文件、身份不明的块及含 invalid/incomplete 晶胞的文件返回 1，读取、用法或结构错误返回 2。警告级别与可计算状态分别记录。`--json` 供复查或下游处理。
 
 ## 验收与复现
 
@@ -80,6 +94,10 @@ curl -fL https://journals.iucr.org/c/issues/2024/06/00/jx3083/jx3083sup1.cif -o 
 | 阶段 | 目标与实际变化 | 实际验证 | 当时剩余范围 |
 |---|---|---|---|
 | V0 | 独立探针，先核斜晶胞体积、六个中心差分导数与立方约束 | Gemmi 与公式同得 498.258251684 Å³。共享与独立三边得到 6 和 3.464102 Å³。[原始结果](evidence/v0-probe.json) | 词法、原位更正和完整文件仍待实现 |
-| V1 | 加入按块定位、数字解析、显式协方差、两项检验、修订包与重开 | 12 个回归测试通过。发表补充 CIF 中 12 个有晶胞的结构块与 Gemmi 最大体积差 4.55×10⁻¹³ Å³。示例修复后两项均通过。[测试记录](evidence/v1-tests.txt) · [完整原件选块报告](evidence/deposit-compound-2.json) | 一阶模型和上述 CIF 子集；独立评审另行安排 |
+| V1 | 加入按块定位、数字解析、显式协方差、两项检验、修订包与重开 | 12 个回归测试通过。发表补充 CIF 中 12 个有晶胞的结构块与 Gemmi 最大体积差 4.55×10⁻¹³ Å³。示例修复后两项均通过。[测试记录](evidence/v1-tests.txt) · [完整原件选块报告](evidence/deposit-compound-2.json) | 一阶模型和上述 CIF 子集；当时待全文件产品复核 |
+| V2 | 逐块判断是否仅含出版字段，保留期刊元数据及跳过依据 | 12 个结构和 1 个出版块成功；移除一个角仍报告失败。[复验](evidence/v2/STAGE.md) | 完整文件复核通过，缺失协方差时只能手动试取相关系数 |
+| V3 | 给定其他相关项，解析求出单一配对的条件可行域；由印刷精度检验体积 s.u. 的相容性 | 19 个测试通过；3 个场景与特征值及 Gemmi 差分基准的最大 s.u. 端点差为 1.36×10⁻¹⁰ Å³。[验证](evidence/v3/STAGE.md) | 限于一阶、单对相关性变化；待独立复验 |
+
+重跑 V3 数值基准可在 Python 3.12 虚拟环境使用 `.venv/bin/python -m pip install numpy==2.3.5`，随后执行 `.venv/bin/python tests/pair_oracle.py`。普通 CLI 和单元测试均只用标准库。
 
 实现与合成夹具作者为 Codex（批次 20261202-b32bae84e856，P07）。外部期刊文字、Gemmi 源码及完整数据集均未随项目分发。

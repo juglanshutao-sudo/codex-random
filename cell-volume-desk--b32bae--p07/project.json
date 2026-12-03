@@ -6,9 +6,17 @@
   "title": "晶胞体积复核台",
   "category": "C",
   "core_mechanism": "保留 CIF 数字的精度和原位地址，由度量行列式与显式协方差模型传播体积标准不确定度，分别核查体积比和独立项标准不确定度差",
-  "status": "v1_ready",
-  "version": "V1",
+  "status": "v3_pending_independent_review",
+  "version": "V3",
   "demo": "examples/transcription.cif",
-  "run": "python desk.py review examples/transcription.cif",
-  "keywords": ["晶胞", "CIF", "不确定度传播", "CELLV01", "CELLV02", "约束模型", "科学计算"]
+  "run": "python desk.py review examples/transcription.cif --vary a b",
+  "keywords": [
+    "晶胞",
+    "CIF",
+    "不确定度传播",
+    "CELLV01",
+    "CELLV02",
+    "约束模型",
+    "科学计算"
+  ]
 }

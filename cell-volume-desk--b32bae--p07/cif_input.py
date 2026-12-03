@@ -71,6 +71,19 @@ def tokens(source):
             column += len(span)
 
 
+class CellBlock(dict):
+    """Scalar cell tokens plus the tag inventory used to identify publication blocks."""
+
+    def __init__(self):
+        super().__init__()
+        self.tags = set()
+
+    @property
+    def publication_only(self):
+        return bool(self.tags) and all(tag.startswith(("_publ_", "_journal_", "_citation_"))
+                                       for tag in self.tags)
+
+
 def parse(source):
     if source.startswith("#\\#CIF_2"):
         raise ValueError("仅支持 CIF 1 标量晶胞字段")
@@ -89,8 +102,8 @@ def parse(source):
             if len(key) == 5 or key in seen_blocks:
                 raise ValueError(f"L{t.line}: 数据块名称缺失或重复 ({t.text})")
             seen_blocks.add(key)
-            block = {}
-            seen = set()
+            block = CellBlock()
+            seen = block.tags
             blocks[t.text[5:]] = block
         elif block is None:
             raise ValueError(f"L{t.line}: 需要 data_ 数据块")
