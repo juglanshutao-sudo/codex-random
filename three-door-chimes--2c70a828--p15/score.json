@@ -1,0 +1,24 @@
+{
+  "title": "三道门的余响",
+  "parts": [
+    {"at": 0.0, "name": "01-palm", "room": "porch"},
+    {"at": 12.0, "name": "02-corridor", "room": "passage"},
+    {"at": 30.5, "name": "03-vacancy", "room": "vacancy"}
+  ],
+  "end_s": 50.6,
+  "voices": {
+    "K": {"midi": 55, "beater": "wood", "accent": 0.90},
+    "k": {"midi": 55, "beater": "wood", "accent": 0.57},
+    "L": {"midi": 62, "beater": "brass", "accent": 0.78},
+    "C": {"midi": 58, "beater": "clay", "accent": 0.85}
+  },
+  "figures": {
+    "knock": [[0,"K"],[0.19,"k"],[0.72,"L"],[1.46,"C"]],
+    "ask": [[0,"K"],[0.19,"k"],[0.72,"L"]],
+    "answer": [[0,"C"],[0.72,"L"]],
+    "hinge": [[0,"L"],[0.19,"k"],[0.72,"L"],[1.46,"C"]],
+    "heel": [[0,"K"],[0.19,"k"]],
+    "bolt": [[0,"L"]],
+    "cup": [[0,"C"]]
+  }
+}
