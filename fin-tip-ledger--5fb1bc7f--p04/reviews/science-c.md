@@ -16,3 +16,18 @@ OPENBLAS_NUM_THREADS=1 python reviews/science-c-evidence/probe.py /tmp/fin-revie
 V3 可输出给定 mL、Bi 下修正更优和绝对误差 1% 的系数区间，返回临界值及区间两侧的热流。以上 0.9、0.988494385 和 1.3 提供网格外验收锚点。签署范围为系数已知的一维模型，未核验实际翅片或二维边界。
 
 [独立系统及复算输出](science-c-evidence/v1-probe.txt) · [代码](science-c-evidence/probe.py) · [CLI 运行及自检](science-c-evidence/v1-run.txt) · [哈希](science-c-evidence/v1-hashes.txt)
+
+## V3　最终冻结版本独立复验
+
+**判定：通过。** 完整冻结提交 `49f707c9e3828c4d473888c24d01df0ab17a34b1`。独立归档后重做全量 CLI 及 15 项自检，再核 V1 的全部 60 个物理条件和 240 个网格；五个原始/判定文件与 V1 字节相同。既有冷基底、Bi=0.035、mL=0.3 反例在 ρ=0.9、0.988494385、1.3 处重现，修正法误差分别为 +3.1274%、约零、−9.4675%。
+
+对新增公开命令 `band`，自拟有量纲二阶边界系统直接求热流，与输出的端点及每组 301 个独立 ρ 比较，覆盖两种近似与零、1%、12%、150% 容差。冷基底的等精度交点为 0.481283215988；1% 时修正合格区间 [0.9595126890, 1.0181513647]，绝热合格区间 [0,0.0172032684]。零容差得到单点，150% 得到无有限上界。各包均通过重开，对有限端点的直接误差绝对差小于 3×10⁻¹³。V1 所述连续区间能力已实现。
+
+在独立归档副本的项目根目录执行（Python 3.12.14）：
+
+```sh
+sh reproduce.sh /tmp/fin-v3-retest && python -B -m unittest -v test_ledger test_boundary test_band
+python reviews/science-c-evidence/v3-independent.py
+```
+
+[项目复验](science-c-evidence/v3-run.txt) · [独立输出](science-c-evidence/v3-independent.txt) · [原始数值哈希](science-c-evidence/v3-hashes.txt)

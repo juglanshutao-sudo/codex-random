@@ -17,3 +17,18 @@ OPENBLAS_NUM_THREADS=1 python reviews/science-c-evidence/probe.py /tmp/abel-revi
 验收时对上述五种宽度独立核对连续积分。任何受支持宽度应给出有精度依据的中心弦观测；若实现限定最小宽度，超界应在写出之前明确说明范围。签署范围为合成、反演及协议内结果，未涉及真实仪器数据。
 
 [原始检验及连续积分输出](science-c-evidence/v1-probe.txt) · [可执行独立积分](science-c-evidence/probe.py) · [重跑和自检](science-c-evidence/v1-run.txt) · [哈希](science-c-evidence/v1-hashes.txt)
+
+## V3　最终冻结版本独立复验
+
+**判定：通过。** 完整冻结提交 `65b2d1e79a074bc9c7a95bbf8e51911f43ba3830`。重新归档 V3 后重跑全部 46,080 条观测和 4,800 条试验，V1 的四个原始/汇总文件逐字节一致，新增 3,600 行峰形诊断也与冻结 V3 相同。
+
+用 V1 自拟连续视线积分重新取得中心弦真值。宽度 0.01、0.005、0.001 格分别输出 0.03870800249、0.02736771878、0.01223815240，相对偏差绝对值均小于 0.00211%，V1 的严重漏采已修正。32 格公开入口接受宽度 0.001 与 32，0.00099 和 32.00001 均在生成文件之前拒绝。独立于生成数据构造两峰，谷值 0.7999999、0.8、0.8000001 的结果依次为通过、通过、浅谷；20% 临界点包含在可辨侧。重建观测独立判定程序核对全部 3,600 行，包括 32 格强正则下产生浅谷的五个种子。签署限于合成模型。
+
+在独立归档副本的项目根目录执行（Python 3.12.14）：
+
+```sh
+OPENBLAS_NUM_THREADS=1 python rim.py study /tmp/abel-v3-retest && OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests -v && OPENBLAS_NUM_THREADS=1 python evidence/verify_diagnostics.py /tmp/abel-v3-retest
+python reviews/science-c-evidence/v3-independent.py
+```
+
+[项目复验](science-c-evidence/v3-run.txt) · [独立输出](science-c-evidence/v3-independent.txt) · [原始数值哈希](science-c-evidence/v3-hashes.txt) · [原窄壳独立积分对照](science-c-evidence/v3-original-counterexample.txt)

@@ -18,3 +18,18 @@ python reviews/science-c-evidence/probe.py /tmp
 另在桌面端，3→1 收缩与 1→1 等面积均保留向右扩张的三级管道图，图的可访问描述也固定写“三级扩张”，会误导选择管道形状。可依输入反映扩张 / 缩小 / 等截面，或以形状中性的示意识别各段。验证时对三个方向重开输入并核对图示。签署范围为理想模型数值与真实界面，不含声学台架验证。
 
 [盲看记录](science-c-evidence/v1-blind.txt) · [反例实图](science-c-evidence/threshold-reversal.png) · [独立浏览器数据](science-c-evidence/v1-probe.txt) · [运行](science-c-evidence/v1-run.txt) · [哈希](science-c-evidence/v1-hashes.txt)
+
+## V3　最终冻结版本独立复验
+
+**判定：通过。** 完整冻结提交 `19479f602d45c85667343874fd589178c9951ff3`。从该树独立重跑 60 工况、180 方法行，两份登记产物与 V1 逐字节相同。一次 3,601 点独立密扫覆盖 189 条曲线，最低反射的最大绝对差 1.36×10⁻⁷。设计点失配后，另有窗内可用频带的登记工况数为几何级 8、算术级 4、直连 0。
+
+用真实 Chromium 156 独立填入 1→3、3→1、1→1、4→1，下载每个输入的 361 行频谱，并保存和重开 3→1。25% 阈值下正反两方向直连均显示 ≥1,800 Hz；反向 CSV 的原始浮点 0.2500000000000001 得到正确的等号判决。观察实际截图及对应可访问描述，反向管道左宽右窄，等截面和扩张图也与输入相符。另在 1→16、段长 +10%、中段面积误差 0 的移动实屏上，设计点反射 7.922% 超限，同时独立读得最低点 909.09 Hz 和匹配带 838.1–980.08 Hz。V1 两个问题均关闭。
+
+在独立归档副本的项目根目录执行（Python 3.12.14）：
+
+```sh
+python duct.py study /tmp/duct-v3-retest && python verify.py && python verify_boundaries.py && python verify_detuning.py && python verify_ui.py
+python reviews/science-c-evidence/probe.py /tmp
+```
+
+[项目复验](science-c-evidence/v3-run.txt) · [独立输出](science-c-evidence/v3-independent.txt) · [原始数值哈希](science-c-evidence/v3-hashes.txt) · [反向管道实屏](science-c-evidence/v3-threshold-reversal.png) · [移动端失谐实屏](science-c-evidence/v3-mobile-retest.png)
