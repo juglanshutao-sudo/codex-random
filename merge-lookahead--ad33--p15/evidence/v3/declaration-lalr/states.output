@@ -1,0 +1,220 @@
+State 1 conflicts: 1 reduce/reduce
+
+
+Grammar
+
+    0 $accept: def $end
+
+    1 def: param_spec return_spec comma
+
+    2 param_spec: type
+    3           | name_list colon type
+
+    4 return_spec: type
+    5            | name colon type
+
+    6 type: id
+
+    7 name: id
+
+    8 name_list: name
+    9          | name comma name_list
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    error (256)
+    id (258) 6 7
+    colon (259) 3 5
+    comma (260) 1 9
+
+
+Nonterminals, with rules where they appear
+
+    $accept (6)
+        on left: 0
+    def (7)
+        on left: 1
+        on right: 0
+    param_spec (8)
+        on left: 2 3
+        on right: 1
+    return_spec (9)
+        on left: 4 5
+        on right: 1
+    type (10)
+        on left: 6
+        on right: 2 3 4 5
+    name (11)
+        on left: 7
+        on right: 5 8 9
+    name_list (12)
+        on left: 8 9
+        on right: 3 9
+
+
+State 0
+
+    0 $accept: . def $end
+
+    id  shift, and go to state 1
+
+    def         go to state 2
+    param_spec  go to state 3
+    type        go to state 4
+    name        go to state 5
+    name_list   go to state 6
+
+
+State 1
+
+    6 type: id .  [id, comma]
+    7 name: id .  [colon, comma]
+
+    id     reduce using rule 6 (type)
+    colon  reduce using rule 7 (name)
+    comma  reduce using rule 6 (type)
+    comma  [reduce using rule 7 (name)]
+
+
+State 2
+
+    0 $accept: def . $end
+
+    $end  shift, and go to state 7
+
+
+State 3
+
+    1 def: param_spec . return_spec comma
+
+    id  shift, and go to state 1
+
+    return_spec  go to state 8
+    type         go to state 9
+    name         go to state 10
+
+
+State 4
+
+    2 param_spec: type .  [id]
+
+    id  reduce using rule 2 (param_spec)
+
+
+State 5
+
+    8 name_list: name .  [colon]
+    9          | name . comma name_list
+
+    comma  shift, and go to state 11
+
+    colon  reduce using rule 8 (name_list)
+
+
+State 6
+
+    3 param_spec: name_list . colon type
+
+    colon  shift, and go to state 12
+
+
+State 7
+
+    0 $accept: def $end .
+
+    $default  accept
+
+
+State 8
+
+    1 def: param_spec return_spec . comma
+
+    comma  shift, and go to state 13
+
+
+State 9
+
+    4 return_spec: type .  [comma]
+
+    comma  reduce using rule 4 (return_spec)
+
+
+State 10
+
+    5 return_spec: name . colon type
+
+    colon  shift, and go to state 14
+
+
+State 11
+
+    9 name_list: name comma . name_list
+
+    id  shift, and go to state 15
+
+    name       go to state 5
+    name_list  go to state 16
+
+
+State 12
+
+    3 param_spec: name_list colon . type
+
+    id  shift, and go to state 17
+
+    type  go to state 18
+
+
+State 13
+
+    1 def: param_spec return_spec comma .  [$end]
+
+    $end  reduce using rule 1 (def)
+
+
+State 14
+
+    5 return_spec: name colon . type
+
+    id  shift, and go to state 17
+
+    type  go to state 19
+
+
+State 15
+
+    7 name: id .  [colon, comma]
+
+    colon  reduce using rule 7 (name)
+    comma  reduce using rule 7 (name)
+
+
+State 16
+
+    9 name_list: name comma name_list .  [colon]
+
+    colon  reduce using rule 9 (name_list)
+
+
+State 17
+
+    6 type: id .  [id, comma]
+
+    id     reduce using rule 6 (type)
+    comma  reduce using rule 6 (type)
+
+
+State 18
+
+    3 param_spec: name_list colon type .  [id]
+
+    id  reduce using rule 3 (param_spec)
+
+
+State 19
+
+    5 return_spec: name colon type .  [comma]
+
+    comma  reduce using rule 5 (return_spec)

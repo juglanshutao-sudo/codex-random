@@ -94,7 +94,8 @@ def verify(path, mode, dest, tmp):
     (out/"warnings.txt").write_text(run.stderr)
     xml = ET.parse(out/"states.xml")
     ref, got = bison_rows(xml), mirror_rows(machine, mode)
-    assert ref == got, (path.name, mode, ref-got, got-ref)
+    if ref != got:
+        raise ValueError((path.name, mode, ref-got, got-ref))
     conflicts = machine.conflicts(mode)
     nstreams = positives = 0
     if not conflicts:
@@ -104,13 +105,15 @@ def verify(path, mode, dest, tmp):
         streams = [s for n in range(5) for s in itertools.product(data["tokens"], repeat=n)]
         lines = [" ".join(ids[t] for t in s) for s in streams]
         verdicts = subprocess.check_output([str(exe)], text=True, input="\n".join(lines)+"\n").splitlines()
-        assert len(verdicts) == len(streams)
+        if len(verdicts) != len(streams):
+            raise ValueError("incomplete Bison C trace")
         with (out/"streams.tsv").open("w") as f:
             print("tokens\tbison\tmirror", file=f)
             for stream, raw in zip(streams, verdicts):
                 actual = int(machine.parse(stream, mode)["accepted"])
                 print(" ".join(stream), raw, actual, sep="\t", file=f)
-                assert actual == int(raw), (path.name, mode, stream)
+                if actual != int(raw):
+                    raise ValueError((path.name, mode, stream))
                 nstreams += 1
                 positives += actual
     return dict(grammar=path.stem, mode=engine, normalized_states=sum(ref.values()),

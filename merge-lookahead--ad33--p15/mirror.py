@@ -227,12 +227,118 @@ class Machine:
                 trace.append(value)
         raise BudgetError("incomplete parse: action step limit exceeded")
 
-    def report(self, detailed=False):
+    def replay_prefix(self, source, tokens, lookahead, step_limit=1024, expected_stack=None):
+        """Stop immediately before consulting ACTION at the requested source."""
+        if source < 0 or source >= len(self.states):
+            raise InputError("unknown canonical source state")
+        if lookahead not in self.g.tokens and lookahead != END:
+            raise InputError("undeclared lookahead")
+        if set(tokens) - self.g.tokens:
+            raise InputError("undeclared token in replay prefix")
+        if step_limit < 0:
+            raise InputError("step budget must be nonnegative")
+        stack, pos, steps = [0], 0, []
+        while True:
+            state = stack[-1]
+            current = tokens[pos] if pos < len(tokens) else lookahead
+            if pos == len(tokens) and state == source and (expected_stack is None or stack == expected_stack):
+                status = "verified"
+                break
+            cell = self.canonical[state].get(current, {})
+            if not cell:
+                status = "no_action"
+                break
+            if len(cell) > 1:
+                status = "earlier_conflict"
+                break
+            (act, v), = cell
+            if act == "accept" or (act == "shift" and pos == len(tokens)):
+                status = "target_missed"
+                break
+            if len(steps) == step_limit:
+                status = "step_budget"
+                break
+            steps.append(dict(state=state, position=pos, lookahead=current, kind=act, value=v))
+            if act == "shift":
+                stack.append(v)
+                pos += 1
+            else:
+                lhs, rhs = self.g.rules[v]
+                if rhs:
+                    del stack[-len(rhs):]
+                stack.append(self.edges[stack[-1]][lhs])
+        return dict(status=status, source=source, prefix=list(tokens), lookahead=lookahead,
+                    position=pos, stack=stack, steps=steps,
+                    endpoint_actions=[dict(kind=k, value=v) for k,v in sorted(self.canonical[state].get(current, {}))])
+
+    def bounded_yields(self, limit):
+        # Missing = unproductive. Saturated cost = productive but too long.
+        costs = {t:1 for t in self.g.tokens}
+        words = {t:(t,) for t in self.g.tokens}
+        changed = True
+        while changed:
+            changed = False
+            for lhs, rhs in self.g.rules[1:]:
+                if any(s not in costs for s in rhs):
+                    continue
+                cost = min(limit + 1, sum(costs[s] for s in rhs))
+                if lhs in costs and costs[lhs] <= cost:
+                    continue
+                costs[lhs] = cost
+                if cost <= limit:
+                    words[lhs] = tuple(t for s in rhs for t in words[s])
+                changed = True
+        return costs, words
+
+    def attach_contexts(self, conflicts, token_limit, step_limit):
+        if min(token_limit, step_limit) < 0:
+            raise InputError("witness budgets must be nonnegative")
+        if not any(conflicts.values()):
+            return
+        # Canonical states are numbered by BFS with sorted outgoing symbols.
+        parent = {0:None}
+        for sid, row in enumerate(self.edges):
+            for sym, dest in row.items():
+                parent.setdefault(dest, (sid, sym))
+        costs, words = self.bounded_yields(token_limit)
+        cache = {}
+        for cells in conflicts.values():
+            for c in cells:
+                contexts = []
+                action_ids = defaultdict(set)
+                for i, action in enumerate(c["actions"]):
+                    for sid, *_ in action["sources"]:
+                        action_ids[sid].add(i)
+                for sid in sorted(action_ids):
+                    key = (sid, c["token"])
+                    if key not in cache:
+                        states, symbols = [sid], []
+                        while parent[states[-1]] is not None:
+                            prev, sym = parent[states[-1]]
+                            states.append(prev)
+                            symbols.append(sym)
+                        states.reverse()
+                        symbols.reverse()
+                        dead = sorted(set(symbols) - costs.keys())
+                        if dead:
+                            replay = dict(status="unproductive_path", symbols=dead)
+                        elif sum(costs[s] for s in symbols) > token_limit:
+                            replay = dict(status="token_budget", limit=token_limit)
+                        else:
+                            candidate = [t for s in symbols for t in words[s]]
+                            replay = self.replay_prefix(sid, candidate, c["token"], step_limit, states)
+                        cache[key] = dict(source=sid, symbols=symbols, canonical_states=states,
+                                          lalr_states=[self.merge[s] for s in states], replay=replay)
+                    contexts.append(dict(cache[key], actions=sorted(action_ids[sid])))
+                c["contexts"] = contexts
+
+    def report(self, detailed=False, token_limit=64, step_limit=1024):
         report = dict(rules=self.g.rules, nullable=sorted(self.g.nullable),
                     first={s:sorted(self.g.first[s]) for s in sorted(self.g.by_lhs)},
                     canonical_states=len(self.states), lalr_states=len(self.members), items=self.total_items,
                     groups=[dict(state=i, members=ids, kernel=kernel(self.states[ids[0]])) for i,ids in enumerate(self.members)],
                     conflicts={mode:self.conflicts(mode) for mode in ("canonical", "lalr")})
+        self.attach_contexts(report["conflicts"], token_limit, step_limit)
         if detailed:
             report["states"] = {}
             for mode, table, edges in (("canonical", self.canonical, self.edges),
@@ -271,6 +377,23 @@ def display(doc):
                     print(f"      canonical {s}: {item_text(doc['rules'], r, d)}, {t}")
             for pair in c['pairs']:
                 print(f"    pair {pair['actions']} → {pair['cause']}; common canonical states {pair['shared']}")
+            for ctx in c["contexts"]:
+                print(f"    actions {ctx['actions']} from canonical {ctx['source']}")
+                print("      grammar-symbol path:", " ".join(ctx["symbols"]) or "ε")
+                print("      canonical states:", ctx["canonical_states"], "| lalr states:", ctx["lalr_states"])
+                replay = ctx["replay"]
+                if replay["status"] == "verified":
+                    print("      verified token prefix:", " ".join(replay["prefix"]) or "ε",
+                          "| next (unconsumed):", c["token"])
+                else:
+                    status = replay["status"]
+                    if status == "unproductive_path":
+                        detail = "symbols: " + ", ".join(replay["symbols"])
+                    elif status == "token_budget":
+                        detail = f"limit {replay['limit']}"
+                    else:
+                        detail = f"position {replay['position']}, canonical state {replay['stack'][-1]}"
+                    print(f"      token prefix unverified: {status} ({detail})")
     if 'parse' in doc:
         p = doc['parse']
         print("accepted" if p['accepted'] else f"rejected at {p['position']} on {p['found']} (state {p['state']}); expected {p['expected']}")
@@ -288,10 +411,28 @@ def main():
     ap.add_argument("--tokens", nargs=argparse.REMAINDER, help="parse a token stream; supply no tokens for the empty word")
     ap.add_argument("--max-states", type=int, default=1000)
     ap.add_argument("--max-items", type=int, default=100000)
+    ap.add_argument("--max-witness-tokens", type=int, default=64)
+    ap.add_argument("--max-witness-steps", type=int, default=1024)
+    ap.add_argument("--replay-source", type=int, help="replay a prefix to a canonical state")
+    ap.add_argument("--lookahead", help="unconsumed next token for --replay-source")
     args = ap.parse_args()
     try:
         m = Machine(Grammar(json.loads(args.grammar.read_text(encoding='utf-8'))), args.max_states, args.max_items)
-        doc = m.report(detailed=args.json)
+        if min(args.max_witness_tokens, args.max_witness_steps) < 0:
+            raise InputError("witness budgets must be nonnegative")
+        if args.replay_source is not None:
+            if args.lookahead is None or args.tokens is None:
+                raise InputError("--replay-source requires --lookahead and --tokens")
+            if len(args.tokens) > args.max_witness_tokens:
+                raise BudgetError("incomplete replay: token budget exceeded")
+            replay = m.replay_prefix(args.replay_source, args.tokens, args.lookahead, args.max_witness_steps)
+            print(json.dumps(replay, ensure_ascii=False, indent=2))
+            if replay["status"] == "step_budget":
+                return 3
+            return 0 if replay["status"] == "verified" else 1
+        if args.lookahead is not None:
+            raise InputError("--lookahead requires --replay-source")
+        doc = m.report(detailed=args.json, token_limit=args.max_witness_tokens, step_limit=args.max_witness_steps)
         if args.tokens is not None:
             doc['parse'] = m.parse(args.tokens, args.mode)
         if args.json:

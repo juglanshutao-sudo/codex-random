@@ -1,0 +1,16 @@
+arithmetic optimize False canonical {'reached': 30, 'edges': 63, 'ours_nodes': 30, 'bison_nodes_minus_final_eof': 30}
+arithmetic optimize False lalr {'reached': 16, 'edges': 35, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+arithmetic optimize True canonical {'reached': 30, 'edges': 63, 'ours_nodes': 30, 'bison_nodes_minus_final_eof': 30}
+arithmetic optimize True lalr {'reached': 16, 'edges': 35, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+classic optimize False canonical {'reached': 14, 'edges': 13, 'ours_nodes': 14, 'bison_nodes_minus_final_eof': 14}
+classic optimize False lalr {'reached': 13, 'edges': 13, 'ours_nodes': 13, 'bison_nodes_minus_final_eof': 13}
+classic optimize True canonical {'reached': 14, 'edges': 13, 'ours_nodes': 14, 'bison_nodes_minus_final_eof': 14}
+classic optimize True lalr {'reached': 13, 'edges': 13, 'ours_nodes': 13, 'bison_nodes_minus_final_eof': 13}
+dangling optimize False canonical {'reached': 16, 'edges': 21, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+dangling optimize False lalr {'reached': 9, 'edges': 12, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+dangling optimize True canonical {'reached': 16, 'edges': 21, 'ours_nodes': 16, 'bison_nodes_minus_final_eof': 16}
+dangling optimize True lalr {'reached': 9, 'edges': 12, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize False canonical {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize False lalr {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize True canonical {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
+nullable optimize True lalr {'reached': 9, 'edges': 8, 'ours_nodes': 9, 'bison_nodes_minus_final_eof': 9}
