@@ -66,21 +66,34 @@
     bits = Math.imul(bits ^ (bits >>> 13), 1274126177);
     return ((bits >>> 24) - 128) * 0.048;
   }
-  function renderRows(ops, width, height, pixels, from, to) {
+  // The same paper grain is applied after averaging pigment coverage. Subsamples
+  // only resolve color boundaries; they do not blur the texture of the sheet.
+  function renderRows(ops, width, height, pixels, from, to, samplesPerAxis=1) {
     const sx = WIDTH/width, sy = HEIGHT/height;
+    const count = samplesPerAxis*samplesPerAxis;
     for (let row=from; row<to; row++) {
-      const y=(row+0.5)*sy;
       for (let col=0; col<width; col++) {
-        const x=(col+0.5)*sx, rgb=pigment(ops,x,y), grain=grainAt(x*2,y*2);
+        let red=0, green=0, blue=0;
+        for (let gy=0; gy<samplesPerAxis; gy++) {
+          const y=(row+(gy+0.5)/samplesPerAxis)*sy;
+          for (let gx=0; gx<samplesPerAxis; gx++) {
+            const x=(col+(gx+0.5)/samplesPerAxis)*sx;
+            const rgb=pigment(ops,x,y);
+            red += rgb>>>16;
+            green += (rgb>>>8)&255;
+            blue += rgb&255;
+          }
+        }
+        const grain=grainAt((col+0.5)*sx*2,(row+0.5)*sy*2);
         const i=4*(row*width+col);
-        pixels[i]=(rgb>>>16)+grain;
-        pixels[i+1]=((rgb>>>8)&255)+grain;
-        pixels[i+2]=(rgb&255)+grain;
+        pixels[i]=red/count+grain;
+        pixels[i+1]=green/count+grain;
+        pixels[i+2]=blue/count+grain;
         pixels[i+3]=255;
       }
     }
   }
-  const api={WIDTH,HEIGHT,PAPER,PALETTE,parseRecipe,prepare,rakeShift,pigment,renderRows};
+  const api={WIDTH,HEIGHT,PAPER,PALETTE,parseRecipe,prepare,rakeShift,pigment,grainAt,renderRows};
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else scope.Ink=api;
 })(globalThis);

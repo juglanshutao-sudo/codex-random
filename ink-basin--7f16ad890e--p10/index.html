@@ -3,12 +3,12 @@
 <body>
 <header class="mast">
   <div class="brand"><span class="seal" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>浮墨水盘</h1><span class="latin">Ink Basin</span></div></div>
-  <nav aria-label="工序文件"><button id="load">打开工序</button><button id="save">保存工序</button><button id="print" class="primary">拓印 PNG <span aria-hidden="true">↗</span></button></nav>
+  <nav aria-label="工序文件"><button id="load">打开工序</button><button id="save">下载工序 JSON<small id="saveScope"></small></button><button id="print" class="primary">拓印 PNG <span aria-hidden="true">↗</span><small id="printScope"></small></button></nav>
   <input type="file" id="file" accept=".json,application/json" hidden>
 </header>
 <main>
   <div class="board">
-    <div class="surfaceheading"><div class="plateTitle"><label for="title">版样</label><input id="title" maxlength="60" autocomplete="off" aria-label="版样名称"></div><span id="position" class="measure">900 × 600</span></div>
+    <div class="surfaceheading"><div class="plateTitle"><label for="title">版样</label><input id="title" maxlength="60" autocomplete="off" aria-label="版样名称"></div><output id="position" class="measure" aria-label="当前画面位置"></output></div>
     <div class="tray"><div class="paper">
       <canvas id="art" width="720" height="480" role="img" aria-label="水盘画面" tabindex="0" aria-describedby="keyhint"></canvas>
       <svg id="guide" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -29,6 +29,6 @@
     <details><summary>键盘操作</summary><p id="keyhint">Tab 聚焦水盘，方向键移动，按住 Shift 加快。Enter 落墨；拖梳时按两次 Enter 定起点、终点。Esc 取消起笔。</p></details>
   </aside>
 </main>
-<footer><p id="status" role="status"></p><span>PNG · 1350 × 900</span></footer>
-<dialog id="inspect"><form method="dialog"><div class="row"><h2 id="dialogTitle">编辑工序</h2><button aria-label="关闭">×</button></div><div id="fields"></div><div class="pair"><button type="button" id="earlier">前移一步</button><button type="button" id="later">后移一步</button></div><div class="row actions"><button type="button" id="remove">删除此步</button><button type="button" id="apply" class="primary">应用修改</button></div></form></dialog>
+<footer><p id="status" role="status"></p><span>PNG · 1350 × 900 · 每像素 4 点</span></footer>
+<dialog id="inspect"><form id="editForm"><div class="row"><h2 id="dialogTitle">编辑工序</h2><button type="button" id="closeEdit" aria-label="关闭并取消修改">×</button></div><div id="fields"></div><div class="pair"><button type="button" id="earlier">前移一步</button><button type="button" id="later">后移一步</button></div><div class="row actions"><button type="button" id="remove">删除此步</button><button type="submit" id="apply" class="primary">应用修改</button></div></form></dialog>
 <script src="engine.js"></script><script src="plates.js"></script><script src="studio.js"></script></body></html>

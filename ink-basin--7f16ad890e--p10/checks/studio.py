@@ -21,7 +21,7 @@ server=ThreadingHTTPServer(("127.0.0.1", 3710),partial(QuietFiles,directory=str(
 Thread(target=server.serve_forever,daemon=True).start()
 URL="http://127.0.0.1:3710/index.html"
 parser = argparse.ArgumentParser()
-parser.add_argument("--output", type=Path, default=ROOT / "evidence")
+parser.add_argument("--output", type=Path, default=ROOT / "evidence" / "current")
 args = parser.parse_args()
 OUT = args.output.resolve()
 OUT.mkdir(parents=True, exist_ok=True)
@@ -56,6 +56,9 @@ with sync_playwright() as p:
     page.goto(URL)
     ready(page)
     assert page.locator("#stepCount").inner_text()=="24 / 24"
+    page.locator("#file").set_input_files(ROOT/"evidence"/"tide.ink.json")
+    ready(page)
+    assert page.locator("#stepCount").inner_text()=="24 / 24"
     sample=download(page,"#save")
     sample_png=download(page,"#print")
     (OUT/"tide.ink.json").write_bytes(sample)
@@ -68,7 +71,7 @@ with sync_playwright() as p:
     page.mouse.up();ready(page)
     page.locator("#title").fill("工序复验")
     page.locator("#title").press("Enter")
-    page.locator("#title").press("Tab")
+    assert page.locator("#title").evaluate("el => document.activeElement!==el")
     ready(page)
     finished=image_hash(page)
     exported=download(page,"#save")
@@ -90,12 +93,19 @@ with sync_playwright() as p:
     assert image_hash(page)==finished
     b=summary_png(download(page,"#print"))
     assert a==b
-    page.locator("#edit").click();page.locator("#editPitch").fill("111");page.locator("#apply").click();ready(page)
+    page.locator("#edit").click();page.locator("#editPitch").fill("111");page.locator("#editPitch").press("Enter");ready(page)
+    assert not page.locator("#inspect").is_visible()
+    assert json.loads(download(page,"#save"))["steps"][-1]["pitch"]==111
+    page.locator("#edit").click();page.locator("#editPitch").fill("99");page.keyboard.press("Escape")
+    assert json.loads(download(page,"#save"))["steps"][-1]["pitch"]==111
     assert image_hash(page)!=finished
     page.locator("#undo").click();ready(page);assert image_hash(page)==finished
     page.locator("#redo").click();ready(page);assert image_hash(page)!=finished
     page.locator("#edit").click();page.locator("#earlier").click();ready(page)
     assert page.locator("#stepCount").inner_text()=="25 / 26"
+    assert "第 25 / 26 步" in page.locator("#position").inner_text()
+    assert "全部 26 步" in page.locator("#saveScope").inner_text() and "当前第 25 步" in page.locator("#printScope").inner_text()
+    page.screenshot(path=OUT/"history.png",full_page=True)
     page.locator("#edit").click();page.locator("#remove").click();ready(page)
     assert page.locator("#stepCount").inner_text()=="24 / 25"
     page.locator("#end").click()
@@ -113,12 +123,11 @@ with sync_playwright() as p:
     def touch(kind,points):cdp.send("Input.dispatchTouchEvent",{"type":kind,"touchPoints":[{"x":x,"y":y} for x,y in points]})
     touch("touchStart",[start]);touch("touchMove",[end]);touch("touchEnd",[]);ready(phone)
     assert phone.locator("#stepCount").inner_text()=="26 / 26"
-    phone.wait_for_timeout(400)  # separate the next tap from the browser's post-drag click suppression
     phone.locator("#drop").tap();phone.wait_for_function("document.querySelector('#drop').getAttribute('aria-pressed') === 'true'");phone.evaluate("window.scrollTo(0,0)")
     assert phone.evaluate("document.documentElement.scrollWidth===innerWidth")
     phone.screenshot(path=OUT/"mobile.png",full_page=True)
     assert not errors,errors
-    result={"chromium":browser.version,"desktop":[1360,960],"phone":[390,844],"originalSampleSteps":24,"editedReopenedSteps":26,"reopenedPngDimensions":[1350,900],"reopenedPngRgbaSHA256":a,"beforeAfterPngEqual":a==b,"originalSampleRgbaSHA256":summary_png(sample_png),"desktopPageErrors":errors,"phoneTouchDropAndComb":True,"invalidJsonAndInvalidTeethRejected":True}
-    (OUT/"v1.json").write_text(json.dumps(result,indent=2)+"\n")
+    result={"chromium":browser.version,"desktop":[1360,960],"phone":[390,844],"originalSampleSteps":24,"editedReopenedSteps":26,"reopenedPngDimensions":[1350,900],"reopenedPngRgbaSHA256":a,"beforeAfterPngEqual":a==b,"originalSampleRgbaSHA256":summary_png(sample_png),"frozenV1RecipeOpened":True,"editEnterAppliedAndEscapeCancelled":True,"firstTapAfterTouchDrag":True,"historyLabelsMatch":True,"desktopPageErrors":errors,"phoneTouchDropAndComb":True,"invalidJsonAndInvalidTeethRejected":True}
+    (OUT/"result.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result))
     browser.close()

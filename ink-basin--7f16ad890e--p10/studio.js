@@ -9,8 +9,8 @@ let revision=0, exporting=false, before=[], after=[];
 const status=(message,error=false)=>{$("status").textContent=message;$("status").className=error?"error":"";};
 function frame(){return new Promise(resolve=>requestAnimationFrame(resolve));}
 function persist() {
-  try {localStorage.setItem(localKey,JSON.stringify({recipe,cursor}));$("stored").textContent="本机已存";}
-  catch {$("stored").textContent="请保存工序文件";}
+  try {localStorage.setItem(localKey,JSON.stringify({recipe,cursor}));$("stored").textContent="本机草稿已存";}
+  catch {$("stored").textContent="本机草稿未存，请下载工序";}
 }
 function snapshot(){return {recipe:copy(recipe), cursor};}
 function checkpoint(){before.push(snapshot());if(before.length>40)before.shift();after=[];}
@@ -31,6 +31,10 @@ async function paint() {
 function update() {
   $("title").value=recipe.title;$("stage").max=recipe.steps.length;$("stage").value=cursor;
   $("stage").disabled=recipe.steps.length===0;$("stepCount").value=cursor+" / "+recipe.steps.length;
+  $("saveScope").textContent="全部 "+recipe.steps.length+" 步 · 可续作";
+  $("printScope").textContent="当前第 "+cursor+" 步 · 图像";
+  $("position").textContent=(cursor<recipe.steps.length?"回看":"末步")+" · 第 "+cursor+" / "+recipe.steps.length+" 步";
+  $("position").classList.toggle("history",cursor<recipe.steps.length);
   $("edit").disabled=cursor===0;$("end").disabled=cursor===recipe.steps.length;
   $("undo").disabled=!before.length;$("redo").disabled=!after.length;
   $("hint").textContent=cursor<recipe.steps.length?"正在回看第 "+cursor+" 步。新手势将插在这一步之后。":tool==="drop"?"在水盘上轻点一次，落下一滴墨。":"按住水盘并拖动，松手时整排梳齿沿笔势移墨。";
@@ -89,6 +93,9 @@ function commitGesture(p) {
   else status("拖梳需要两个不同的位置。",true);
   cancelGesture();
 }
+// Pointer Events process the art gesture. Prevent the synthetic touch click
+// from consuming the next tap on a button after a drag ends.
+art.addEventListener("touchstart", e=>e.preventDefault(), {passive:false});
 art.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
   pen=xy(e);pointer=e.pointerId;anchor={...pen};art.setPointerCapture(e.pointerId);overlay();
@@ -119,6 +126,7 @@ $("title").onchange=()=>{
   const t=$("title").value.trim();if(!t){$("title").value=recipe.title;status("版样名称不能为空。",true);return;}
   if(t!==recipe.title){checkpoint();recipe.title=t;status("已修改版样名称。");update();}
 };
+$("title").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$("title").blur();}};
 $("load").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
@@ -136,9 +144,9 @@ $("print").onclick=async()=>{
   try{
     const canvas=document.createElement("canvas");canvas.width=1350;canvas.height=900;
     const ctx=canvas.getContext("2d"), img=ctx.createImageData(canvas.width,canvas.height);
-    for(let y=0;y<canvas.height;y+=60){
-      status("拓印第 "+printCursor+" 步 · "+Math.round(y/canvas.height*100)+"%");await frame();
-      Ink.renderRows(ops,canvas.width,canvas.height,img.data,y,Math.min(y+60,canvas.height));
+    for(let y=0;y<canvas.height;y+=24){
+      status("四点精拓第 "+printCursor+" 步 · "+Math.round(y/canvas.height*100)+"%");await frame();
+      Ink.renderRows(ops,canvas.width,canvas.height,img.data,y,Math.min(y+24,canvas.height),2);
     }
     ctx.putImageData(img,0,0);const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
     if(!blob)throw Error("PNG 编码失败");download(blob,"-"+printCursor+".png",title);status("已拓印第 "+printCursor+" 步 · 1350 × 900 PNG。");
@@ -160,7 +168,9 @@ $("edit").onclick=()=>{
   else {addField("梳齿数","editTeeth","select",step.teeth,{values:[1,3,5,7,9]});addField("梳齿间距","editPitch","number",step.pitch,{min:16,max:150,required:true,step:"any"});}
   $("earlier").disabled=cursor<2;$("later").disabled=cursor>=recipe.steps.length;$("inspect").showModal();
 };
-$("apply").onclick=()=>{
+$("closeEdit").onclick=()=>$("inspect").close();
+$("editForm").onsubmit=e=>{
+  e.preventDefault();
   if(!$("inspect").querySelector("form").reportValidity())return;const step=recipe.steps[cursor-1];checkpoint();
   if(step.type==="drop"){step.radius=+$("editRadius").value;step.color=$("editColor").value;}
   else {step.pitch=+$("editPitch").value;step.teeth=+$("editTeeth").value;}
