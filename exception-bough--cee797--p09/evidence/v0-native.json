@@ -1,0 +1,155 @@
+{
+  "python": "3.12.14",
+  "implementation": "CPython",
+  "input": {
+    "group": "batch",
+    "children": [
+      {
+        "id": "a",
+        "type": "ValueError",
+        "message": "same"
+      },
+      {
+        "group": "peer",
+        "children": [
+          {
+            "id": "b",
+            "type": "KeyError",
+            "message": "same"
+          },
+          {
+            "group": "inner",
+            "children": [
+              {
+                "id": "c",
+                "type": "ValueError",
+                "message": "same"
+              },
+              {
+                "id": "d",
+                "type": "TypeError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e",
+        "type": "OSError",
+        "message": "same"
+      }
+    ]
+  },
+  "executed": [
+    [
+      "value",
+      {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "lookup",
+      {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "id": "b",
+                "type": "KeyError",
+                "message": "same"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "type",
+      {
+        "group": "batch",
+        "children": [
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "d",
+                    "type": "TypeError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ],
+  "output": {
+    "group": "",
+    "children": [
+      {
+        "id": "fresh",
+        "type": "RuntimeError",
+        "message": "same"
+      },
+      {
+        "group": "batch",
+        "children": [
+          {
+            "id": "a",
+            "type": "ValueError",
+            "message": "same"
+          },
+          {
+            "group": "peer",
+            "children": [
+              {
+                "group": "inner",
+                "children": [
+                  {
+                    "id": "c",
+                    "type": "ValueError",
+                    "message": "same"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "type": "OSError",
+            "message": "same"
+          }
+        ]
+      }
+    ]
+  }
+}
