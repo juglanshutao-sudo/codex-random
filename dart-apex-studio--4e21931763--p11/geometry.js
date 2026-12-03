@@ -102,7 +102,13 @@ const Dart = (() => {
     requireValue(Number.isFinite(m.backoff)&&m.backoff>=0&&m.backoff<depth-0.5,'退省尖必须位于胸点和新省口之间，距省口至少 0.5 mm。');
     const tip=mix(o,mid,m.backoff/depth);
     requireValue(simple([...points(fixed),tip,...points(moved).slice(0,-1)]),'新省缝线与边界相交，请更换位置或退量。');
-    return {curves,fixed,moving,moved,final,o,a,b,t,t2,tip,mid,depth,rot,width:dist(t,t2),border};
+    const r={curves,fixed,moving,moved,final,o,a,b,t,t2,tip,mid,depth,rot,width:dist(t,t2),border};
+    if(m.fold!==undefined && m.fold!=='straight'){
+      const truing=typeof DartTruing==='undefined'?require('./truing.js'):DartTruing;
+      r.fold=truing.trueDart({angle,rotate,flatten,split,points,simple},r,m.fold);
+      r.final=r.fold.final;r.border=r.fold.border;
+    }
+    return r;
   }
   const sample = {format:'dart-apex/1',unit:'mm',name:'基础前身 · 单腰省',apex:[105,204],start:[77,405],
     seams:[{name:'前腰线',points:[[0,401]]},{name:'前中线',points:[[0,80]]},

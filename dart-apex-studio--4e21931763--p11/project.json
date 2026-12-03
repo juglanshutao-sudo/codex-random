@@ -3,10 +3,15 @@
   "project_id": "20261202-4e21931763-P11",
   "title": "省道搬家",
   "category": "D",
-  "core_mechanism": "围绕胸点闭合旧省并将目标曲线切口旋转成新省，校验轮廓、退省尖及毫米输出。",
-  "status": "v1_ready_for_independent_review",
-  "version": "V1",
-  "keywords": ["纸样", "省道转移", "贝塞尔曲线", "实尺寸打印"],
+  "core_mechanism": "围绕胸点转省；绕缝止点合省后修顺净边，按折向展开真实省口，核验两腿重合及实尺寸输出。",
+  "status": "v3_ready_for_independent_recheck",
+  "version": "V3",
+  "keywords": [
+    "纸样",
+    "省道转移",
+    "贝塞尔曲线",
+    "实尺寸打印"
+  ],
   "run": "python -m http.server 8011",
   "demo": "index.html",
   "review": "evidence/review.md"

@@ -7,12 +7,13 @@
 <aside><section class="controls"><div class="sectionhead"><span class="eyebrow">TRANSFER</span><h2>转省设置</h2></div>
 <label for="edge">新省位置</label><select id="edge"></select><div class="pair"><label for="fraction">段内位置</label><output id="fractionVal"></output></div><input id="fraction" type="range" min="1" max="99" step="1">
 <div class="pair"><label for="offset">退省尖</label><div class="number"><input id="offset" type="number" step="0.1" min="0" aria-label="退省尖毫米"><span>mm</span></div></div>
+<label for="fold">省口修顺</label><select id="fold"><option value="straight">直口草样</option><option value="fixed">省量折向固定片</option><option value="moving">省量折向转动片</option></select>
 <button id="edit" class="edit">编辑基础净样 <span>↗</span></button>
 </section><section class="outcome"><div class="sectionhead"><span class="eyebrow">TRANSFER REPORT</span><h2>省量测记</h2></div>
 <div class="metrics"><div>开角<strong id="angle"></strong></div><div>新省口宽<strong id="width"></strong></div></div>
-<div class="status"><i></i><span id="status">已核对旧省闭合</span></div></section>
+<div id="foldproof" hidden><div id="proof-caption"></div><svg id="foldzoom" role="img" aria-label="合省后接缝。虚线表示两层省口边折合到接缝的位置。"></svg><div id="foldmetrics"></div></div><div class="status"><i></i><span id="status">已核对旧省闭合</span></div></section>
 <div class="exports"><button class="primary" id="print">打印 A4 / 存 PDF <span>↗</span></button><button id="svg">导出实尺寸 SVG ↓</button></div></aside></div>
 <div id="notice" role="status" aria-live="polite">点选纸样实线或虚线上的原边缘，更改切口。</div><footer><b>DA /</b> <span id="footname"></span><span>净样 · 无缝份</span></footer></main>
 <dialog id="editor"><form method="dialog"><div class="sectionhead"><span class="eyebrow">BASE PATTERN</span><h2>编辑基础净样</h2></div><p>以毫米输入胸点和省量。移动胸点会沿旧省口方向平移省脚，保持两腿等长。</p><label for="name">样片名</label><input id="name" maxlength="60"><div class="three"><label>胸点 X<input id="px" type="number" step="any"></label><label>胸点 Y<input id="py" type="number" step="any"></label><label>旧省口宽<input id="intake" type="number" step="any"></label></div><details><summary>编辑轮廓与省脚坐标</summary><p>JSON 包含起点及依次连接的边线。每段可给一个终点，或两个贝塞尔控制点及终点。应用时保留此处的两端作为旧省脚。</p><textarea id="outline" spellcheck="false" aria-label="基础边线 JSON"></textarea></details><div id="editerror" role="alert"></div><div class="actions"><button value="cancel">取消</button><button type="button" id="apply" class="primary">应用净样</button></div></form></dialog>
 <div id="sheets"></div>
-<script src="geometry.js"></script><script src="output.js"></script><script src="app.js"></script></body></html>
+<script src="truing.js"></script><script src="geometry.js"></script><script src="output.js"></script><script src="app.js"></script></body></html>
