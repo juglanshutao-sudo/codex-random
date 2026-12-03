@@ -69,6 +69,7 @@ python3 check_upstream.py /tmp/p12-apple.json /tmp/p12-serial.js
 ```sh
 python3 -B verify_publish.py
 python3 plate.py examples/four-sheet.json --pitch 20 --hole 14 16 --out four-pages
+# PDF 像素验证所用的固定版本 Pillow 需要 Python 3.11 或更高版本。
 python3 -m pip install -r requirements-verify.txt
 python3 -B verify_seams.py
 ```

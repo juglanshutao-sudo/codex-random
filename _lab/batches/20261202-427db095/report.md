@@ -1,26 +1,42 @@
-# 20261202-427db095 · 批次进展
+# 20261202-427db095 · 交付报告
 
-本批按 v4.1 新创作，第 0.1 节。共同登记 1301–1316 已回读。可从最后一次保存的批次分支检出后按各项目说明运行。
+16 项均完成 V0 至 V3，重要评审意见均已独立复验。探索项目 4 项，具有公开需求依据的项目 6 项。
 
-[登记事务](https://github.com/juglanshutao-sudo/codex-random/commit/ef85938d85c2b9fccd3386838b4ea1807bcfb0bf) · [候选与立项目标](candidates.json) · [环境及写入归属](session.md)
+[作品展示与逐项运行命令](gallery.md) · [作者、评审与提交](versions.md) · [全仓索引](../../catalog/README.md) · [批次复跑原始记录](verification.json)
 
-| 槽位 | 项目 | 类别 | 机制 | 已保存的研发基线 |
-|---|---|---|---|---|
-| P01 | [晶格和的截断账](../../../ewald-split--427db095--p01/) | F | 对电中性的周期 NaCl 型晶胞做 Ewald 实空间和倒空间拆分，显式加回自作用修正，按访问项数扫描分裂参数。 | V3 · d255614f |
-| P02 | [差一格的空圆](../../../incircle-filter--427db095--p02/) | F | 在有方向的二维四点判定中比较普通双精度行列式和保守误差过滤器。过滤器无法认证符号时精确计算输入二进制有理数的行列式，并记录回退比例。 | V3 · d255614f |
-| P03 | [过期队长与二选一](../../../stale-supermarket--427db095--p03/) | F | 在共享同一到达、候选服务器对、服务时长的离散事件模拟中，调度器按最近一次全局快照分派，服务台按真实队列工作；对比随机、一对候选择短和即时队长预言基准。 | V3 · d255614f |
-| P04 | [恒温采样偏向哪一维](../../../thermostat-moments--427db095--p04/) | F | 把谐振子 Langevin 动力学的 BAOAB 与 ABOBA 两种对称分裂写成离散仿射随机映射，同时由轨迹和离散 Lyapunov 协方程求位置、动量的平衡二阶矩。 | V3 · d255614f |
-| P05 | [线盘余量簿](../../../spool-burn--427db095--p05/) | C | 解释 Marlin 挤出坐标模式、归零与退丝，逐段以回撤欠量抵扣重新送丝。按线材截面与密度折算新料克数。 | V3 · 6df544ac |
-| P06 | [拉伸边线校样](../../../ninepatch-proof--427db095--p06/) | C | 按 Android 9-patch 源图四边像素重建可伸缩区及内容区；保留固定段，按长度给伸缩段分配整像素。 | V3 · 70f6026e |
-| P07 | [词形落点表](../../../surface-span--427db095--p07/) | C | 按 CoNLL-U 范围行、整数词行和小数空节点恢复表层 token，再按 SpaceAfter=No 生成字符/UTF-8 字节半开区间，与 # text 逐字符对照。 | V3 · 93b4b9c4 |
-| P08 | [分信规则试排](../../../mail-rule-rehearsal--427db095--p08/) | C | 用小型 Sieve 语法树解释条件链、邮件头匹配、stop 与隐式 keep。对同一组邮件分别执行两版规则并比较文件夹去向。 | V3 · 9be889e1 |
-| P09 | [潮退后的环衬](../../../tide-endpapers--427db095--p09/) | A | 对每个纸面样点按相反顺序撤销梳齿剪切和圆滴排挤，命中最后覆盖该处的颜料。用两张联页安排落潮、回浪与露沙的动势。 | V3 · f80e01d1 |
-| P10 | [需量时段复算](../../../demand-blocks--427db095--p10/) | C | 跟随 Atom 资源链接选定 Green Button 增量 Wh 序列，按 ReadingType 的十进倍率换算；严格按既定计量边界并块，计算每个完整窗口的平均 kW。 | V3 · 4be0b1c0 |
-| P11 | [夹板里的雪](../../../clamp-indigo-atlas--427db095--p11/) | A | 用坐标折叠、层序和夹板遮罩构造折叠状态，在受压/露边条件下传播有限染深，再按折向镜像展开。 | V3 · b12eb36e |
-| P12 | [定位板纸样](../../../switchplate-paper--427db095--p12/) | D | 重放 KLE 行游标、键宽和旋转组原点，将轴心与开口多边形变换到毫米坐标；生成一比一纸样。 | V3 · a0122672 |
-| P13 | [质数信使](../../../fraction-courier--427db095--p13/) | G | 将增一、减一后分支和停机的双计数器指令编译成有序 FRACTRAN 分数表。数据质数的指数编码寄存器，互异控制质数和临时跳转质数保护标签、自环及零分支；另以纯整数除法执行生成的表。 | V3 · 3ed29165 |
-| P14 | [半步枝园](../../../dyadic-grove--427db095--p14/) | B | 双人轮流切自己颜色的边，删除失去地面支撑的部分；以左右可选局面的最简二进有理数求有限红蓝小图的值，用值的符号为连局和断开分量选着。 | V1 · b640456c |
-| P15 | [陪集排字台](../../../coset-press--427db095--p15/) | G | 以生成元、逆元和关系词驱动 Todd–Coxeter 枚举，定义新行、扫描关系词并合并重合行，压缩成可查询的右陪集表和带标签的 Schreier 图。 | V3 · 9bfea248 |
-| P16 | [等候写回](../../../tagged-broadcast--427db095--p16/) | G | 用生产者标签、保留站、定长算术单元和公共数据总线模拟无访存直线整数指令的乱序执行；一拍一个阶段快照，仲裁选择最老的就绪结果广播。 | V1 · a4c59bbe |
+| 槽位 | 作品 | 已测结果 | 核查 |
+|---|---|---|---|
+| P01 | [晶格和的截断账](../../../ewald-split--427db095--p01/README.md) | 比较 900 种配置。预算 300、容差 10⁻⁸ 时，推荐配置的截断上界为 3.4451×10⁻⁹。最大误差抵消为 9.9341 倍，低于预设十倍。 | [证据](../../../ewald-split--427db095--p01/evidence/audit.txt) · [终审](../../../ewald-split--427db095--p01/reviews/README.md) |
+| P02 | [差一格的空圆](../../../incircle-filter--427db095--p02/README.md) | 局部翻边可逐步查看。513 个相邻浮点位置上，普通法误判 4 次，过滤法与解析圆判定全部一致。 | [证据](../../../incircle-filter--427db095--p02/evidence/demo-v3.json) · [终审](../../../incircle-filter--427db095--p02/reviews/README.md) |
+| P03 | [过期队长与二选一](../../../stale-supermarket--427db095--p03/README.md) | 负载 0.8 的单件到达模型中，刷新周期从 8 增至 32 后，旧快照二选一从优于随机分派变为劣于随机分派。 | [证据](../../../stale-supermarket--427db095--p03/evidence/RESULTS.md) · [终审](../../../stale-supermarket--427db095--p03/reviews/README.md) |
+| P04 | [恒温采样偏向哪一维](../../../thermostat-moments--427db095--p04/README.md) | 用 1,536 条独立链验证抽样误差。在 γ=2、hω=1.99 时，512 帧的位置平方和动量平方分别相当于约 509 个与 11 个独立观测。 | [证据](../../../thermostat-moments--427db095--p04/evidence/scan.txt) · [终审](../../../thermostat-moments--427db095--p04/reviews/README.md) |
+| P05 | [线盘余量簿](../../../spool-burn--427db095--p05/README.md) | 真实 70 层切片预计用料 11.133443 g。输入两次称量的误差范围，可追到最早可能或必定缺料的源行。 | [证据](../../../spool-burn--427db095--p05/evidence/v3-weighing.txt) · [终审](../../../spool-burn--427db095--p05/reviews/workflow-final.md) |
+| P06 | [拉伸边线校样](../../../ninepatch-proof--427db095--p06/README.md) | 真实 AOSP 按钮的伸缩切点和内距与 AAPT2 编译产物吻合；127 分区可编译，128 和 169 分区被拒绝。 | [证据](../../../ninepatch-proof--427db095--p06/evidence/compiler-plate.png) · [终审](../../../ninepatch-proof--427db095--p06/reviews/workflow-final.md) |
+| P07 | [词形落点表](../../../surface-span--427db095--p07/README.md) | 逐词给出字符、UTF-8 字节与源行。两份固定树库共 773 句复核，447 个显式空白逐一追溯。 | [证据](../../../surface-span--427db095--p07/evidence/french-table.txt) · [终审](../../../surface-span--427db095--p07/reviews/workflow-final.md) |
+| P08 | [分信规则试排](../../../mail-rule-rehearsal--427db095--p08/README.md) | 逐封比较两份 Sieve 规则，定位规则行和邮件原行。60 个编码对照样本全部符合预期。 | [证据](../../../mail-rule-rehearsal--427db095--p08/evidence/v3-repeat.txt) · [终审](../../../mail-rule-rehearsal--427db095--p08/reviews/workflow-final.md) |
+| P09 | [潮退后的环衬](../../../tide-endpapers--427db095--p09/README.md) | 从可编辑水拓配方重印两张 A4。裁切区域与相应 PNG 逐像素一致，出血 3 mm，校准尺 50 mm。 | [证据](../../../tide-endpapers--427db095--p09/demo/desktop.jpg) · [终审](../../../tide-endpapers--427db095--p09/reviews/product-final.md) |
+| P10 | [需量时段复算](../../../demand-blocks--427db095--p10/README.md) | 从商业楼区间电量复算需量。六月 1,440 个半小时窗口完整，峰值 6,064.54 kW；一月缺一个窗口，核账报告指出覆盖不足。 | [证据](../../../demand-blocks--427db095--p10/evidence/v3-offline.json) · [终审](../../../demand-blocks--427db095--p10/reviews/product-final.md) |
+| P11 | [夹板里的雪](../../../clamp-indigo-atlas--427db095--p11/README.md) | 五页作品册、A4 夹板和九张布样。折层与布面可双向定位，47,104 个像素通过独立翻转对照。 | [证据](../../../clamp-indigo-atlas--427db095--p11/edition/folio.pdf) · [终审](../../../clamp-indigo-atlas--427db095--p11/reviews/product-final.md) |
+| P12 | [定位板纸样](../../../switchplate-paper--427db095--p12/README.md) | 四页拼版上一枚旋转 30° 的孔，242 个几何采样位置全部吻合。人为错移第 4 页 1 mm 后，该页命中从 108 降至 1。 | [证据](../../../switchplate-paper--427db095--p12/demo-seams/proof.pdf) · [终审](../../../switchplate-paper--427db095--p12/reviews/product-final.md) |
+| P13 | [质数信使](../../../fraction-courier--427db095--p13/README.md) | 双计数器程序编成分数表，可重放、定位首个分歧，还能为入口走不到的相位构造整数反例。 | [证据](../../../fraction-courier--427db095--p13/evidence/transfer.jsonl) · [终审](../../../fraction-courier--427db095--p13/reviews/product-final.md) |
+| P14 | [半步枝园](../../../dyadic-grove--427db095--p14/README.md) | 限料题有 4 边和 5 边两种精确零局。可自行造题、保存，再任选先手对弈。 | [证据](../../../dyadic-grove--427db095--p14/evidence/puzzle-v3.txt) · [终审](../../../dyadic-grove--427db095--p14/reviews/systems-final.md) |
+| P15 | [陪集排字台](../../../coset-press--427db095--p15/README.md) | 从群呈示生成陪集表，追查合并所依赖的原始定义与逆向箭头。四份归档的 66 次合并均有证据。 | [证据](../../../coset-press--427db095--p15/evidence/walkthrough.txt) · [终审](../../../coset-press--427db095--p15/reviews/systems-final.md) |
+| P16 | [等候写回](../../../tagged-broadcast--427db095--p16/README.md) | 重开指定周期，核对寄存器与结果总线。故意对调广播时戳后，审计器定位到第 4 拍的仲裁错误。 | [证据](../../../tagged-broadcast--427db095--p16/evidence/same-register.json) · [终审](../../../tagged-broadcast--427db095--p16/reviews/systems-final.md) |
 
-候审源码与最终交付分别计数。恢复时先回读工作分支与各项目 reviews 记录，保留原有项目身份和作者；V2 修正、V3 深化及相应版本的独立复验须留有实际证据。
+## 团队与配额
+
+16 名项目负责人各负责一个槽位；含主智能体的实际并发上限为 7。P01–P04 各有三名独立评审，分别负责文献、方法与复现。P05–P16 各有一名独立评审实操、提出问题并复验。24 个项目级独立评审任务由 6 名评审承担，专项选题、设计研究与整合另计。
+
+六项需求工作覆盖余料估算、Android 资源交接、树库标注、邮件规则演练、电表核账及键盘制板纸样。各项目说明保留具体公开工作流、参照、样本和适用边界。四项研究的假设、基线、阴性结果与原始数据见 P01–P04。
+
+## 保存与复现
+
+规范登记提交 [ef85938d](https://github.com/juglanshutao-sudo/codex-random/commit/ef85938d85c2b9fccd3386838b4ea1807bcfb0bf)，登记序号 1301–1316。工作分支 lab/20261202-427db095。批次验证脚本从 Git 修订逐项提取干净源码，所需环境见各项目 README。
+
+    python -B _lab/batches/20261202-427db095/check_release.py 46a96c78 --browser --out replay.json
+
+## 验证范围
+
+印刷品检查了数字输出、像素和版面尺寸，未实体彩印、染布或开板。余料按输入材料参数估算，未实机打印称量。Android 校样经实际编译器核对，未验证手机实机显示。邮件工具实测范围为本地规则子集。实验结论仅覆盖声明的模型与参数。
+
+[环境及登记经过](session.md) · [立项与备选比较](candidates.json)

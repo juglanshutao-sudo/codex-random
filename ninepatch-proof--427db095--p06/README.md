@@ -6,7 +6,7 @@
 
 ## 在自己的图上试
 
-依赖 Python 3.10+、Pillow。实测 Python 3.12.14、Pillow 13.0.0。下载本目录后，在此执行：
+依赖 Python 3.11+、Pillow。实测 Python 3.12.14、Pillow 13.0.0。下载本目录后，在此执行：
 
 ```sh
 python -m pip install -r requirements.txt

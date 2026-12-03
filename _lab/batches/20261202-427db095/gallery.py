@@ -11,7 +11,7 @@ SECTIONS = [
     ('编译、枚举与逐拍执行', ['P13', 'P15', 'P16']),
 ]
 PREVIEWS = {'P09': 'demo/desktop.jpg', 'P11': 'evidence/folio-proof.jpg',
-            'P14': 'evidence/desktop.png', 'P12': 'evidence/numpad.png',
+            'P14': 'evidence/desktop-v3.png', 'P12': 'evidence/numpad.png',
             'P06': 'evidence/compiler-plate.png'}
 def build():
     choices = json.loads((HERE / 'candidates.json').read_text())['selected']

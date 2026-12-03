@@ -10,9 +10,9 @@
 
 从纸面逐点逆向撤销周期梳齿剪切与累积圆滴排挤，编排一对可重放的水拓环衬。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../tide-endpapers--427db095--p09/README.md) · [演示](../../../tide-endpapers--427db095--p09/demo/desktop.jpg) · [独立审查](../../../tide-endpapers--427db095--p09/reviews/)
+[运行说明](../../../tide-endpapers--427db095--p09/README.md) · [演示](../../../tide-endpapers--427db095--p09/demo/desktop.jpg) · [独立审查](../../../tide-endpapers--427db095--p09/reviews/product-final.md)
 
 ```sh
 python -m http.server 4173 --bind 127.0.0.1
@@ -24,9 +24,9 @@ python -m http.server 4173 --bind 127.0.0.1
 
 双轴手风琴折叠、蛇形层序、夹板与有限染程形成逐层镜像的可追溯蓝白布面。
 
-V3候终审 · V3
+已通过独立终审 · V3
 
-[运行说明](../../../clamp-indigo-atlas--427db095--p11/README.md) · [演示](../../../clamp-indigo-atlas--427db095--p11/edition/folio.pdf) · [独立审查](../../../clamp-indigo-atlas--427db095--p11/reviews/)
+[运行说明](../../../clamp-indigo-atlas--427db095--p11/README.md) · [演示](../../../clamp-indigo-atlas--427db095--p11/edition/folio.pdf) · [独立审查](../../../clamp-indigo-atlas--427db095--p11/reviews/product-final.md)
 
 ```sh
 python -B studio.py
@@ -36,25 +36,25 @@ python -B studio.py
 
 ### P14　半步枝园
 
-有限红蓝接地多重图的精确二进局值、目标值逆向造茎、独立合成与两盘补差，存档逐刀复算。
+红蓝接地图的精确二进局值，按目标逆向造茎、合成与补差；限料调平谜题比较最省边解，封存后可对弈及逐刀回放。
 
-awaiting_independent_review · V1
+已通过独立终审 · V3
 
-[运行说明](../../../dyadic-grove--427db095--p14/README.md) · [演示](../../../dyadic-grove--427db095--p14/evidence/match-v1.txt) · [独立审查](../../../dyadic-grove--427db095--p14/REVIEW.md)
+[运行说明](../../../dyadic-grove--427db095--p14/README.md) · [演示](../../../dyadic-grove--427db095--p14/evidence/puzzle-v3.txt) · [独立审查](../../../dyadic-grove--427db095--p14/reviews/systems-final.md)
 
 ```sh
-python -B cli.py play
+python -B cli.py puzzle
 ```
 
-![半步枝园](../../../dyadic-grove--427db095--p14/evidence/desktop.png)
+![半步枝园](../../../dyadic-grove--427db095--p14/evidence/desktop-v3.png)
 
 ### P12　定位板纸样
 
 重放 KLE 行游标与旋转组，将毫米矩形孔经分离轴检测后输出可校准纸样。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../switchplate-paper--427db095--p12/README.md) · [演示](../../../switchplate-paper--427db095--p12/demo-seams/proof.pdf) · [独立审查](../../../switchplate-paper--427db095--p12/reviews/)
+[运行说明](../../../switchplate-paper--427db095--p12/README.md) · [演示](../../../switchplate-paper--427db095--p12/demo-seams/proof.pdf) · [独立审查](../../../switchplate-paper--427db095--p12/reviews/product-final.md)
 
 ```sh
 python3 plate.py examples/four-sheet.json --pitch 20 --hole 14 16 --out demo-seams
@@ -68,9 +68,9 @@ python3 plate.py examples/four-sheet.json --pitch 20 --hole 14 16 --out demo-sea
 
 重放 Marlin 单挤出机坐标与回撤欠量，按物理新料边界和材料参数核算余量并定位源行。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../spool-burn--427db095--p05/README.md) · [演示](../../../spool-burn--427db095--p05/evidence/v3-weighing.txt) · [独立审查](../../../spool-burn--427db095--p05/reviews/)
+[运行说明](../../../spool-burn--427db095--p05/README.md) · [演示](../../../spool-burn--427db095--p05/evidence/v3-weighing.txt) · [独立审查](../../../spool-burn--427db095--p05/reviews/workflow-final.md)
 
 ```sh
 python spool.py examples/bp_case.gcode.gz --diameter 2.85 --density 1.24 --available 10
@@ -80,9 +80,9 @@ python spool.py examples/bp_case.gcode.gz --diameter 2.85 --density 1.24 --avail
 
 按源图四边像素解析独立伸缩段与固定内边距，将目标像素按最大余数分配给伸缩区，导出两轴分段、实际 PNG 和可用内容框。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../ninepatch-proof--427db095--p06/README.md) · [演示](../../../ninepatch-proof--427db095--p06/evidence/compiler-plate.png) · [独立审查](../../../ninepatch-proof--427db095--p06/reviews/)
+[运行说明](../../../ninepatch-proof--427db095--p06/README.md) · [演示](../../../ninepatch-proof--427db095--p06/evidence/compiler-plate.png) · [独立审查](../../../ninepatch-proof--427db095--p06/reviews/workflow-final.md)
 
 ```sh
 python -B nineproof.py samples/btn_default_normal.9.png 24x48 120x56 --out my-proofs
@@ -94,9 +94,9 @@ python -B nineproof.py samples/btn_default_normal.9.png 24x48 120x56 --out my-pr
 
 从 CoNLL-U 范围、整数与空节点还原表层词形，并把源行与句内字符和 UTF-8 字节半开区间对应，定位与原句的首处分歧。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../surface-span--427db095--p07/README.md) · [演示](../../../surface-span--427db095--p07/evidence/french-table.txt) · [独立审查](../../../surface-span--427db095--p07/reviews/)
+[运行说明](../../../surface-span--427db095--p07/README.md) · [演示](../../../surface-span--427db095--p07/evidence/french-table.txt) · [独立审查](../../../surface-span--427db095--p07/reviews/workflow-final.md)
 
 ```sh
 python surface_span.py examples/french-gsd.conllu --sent-id fr-ud-test_00002
@@ -106,9 +106,9 @@ python surface_span.py examples/french-gsd.conllu --sent-id fr-ud-test_00002
 
 解释带源行的 Sieve 子集，对同一批本地邮件计算两版文件夹集合与命中证据。
 
-候独立终审 · V3
+已通过独立终审 · V3
 
-[运行说明](../../../mail-rule-rehearsal--427db095--p08/README.md) · [演示](../../../mail-rule-rehearsal--427db095--p08/evidence/v3-repeat.txt) · [独立审查](../../../mail-rule-rehearsal--427db095--p08/reviews/)
+[运行说明](../../../mail-rule-rehearsal--427db095--p08/README.md) · [演示](../../../mail-rule-rehearsal--427db095--p08/evidence/v3-repeat.txt) · [独立审查](../../../mail-rule-rehearsal--427db095--p08/reviews/workflow-final.md)
 
 ```sh
 python -B rehearse.py examples/before.sieve examples/after.sieve examples/mail
@@ -118,9 +118,9 @@ python -B rehearse.py examples/before.sieve examples/after.sieve examples/mail
 
 跟随 Atom 资源关联复核增量 Wh，经倍率换算后严格检验固定 UTC 需量块的完整覆盖并追溯峰值来源。
 
-V3待独立终审 · V3
+已通过独立终审 · V3
 
-[运行说明](../../../demand-blocks--427db095--p10/README.md) · [演示](../../../demand-blocks--427db095--p10/evidence/v3-offline.json) · [独立审查](../../../demand-blocks--427db095--p10/reviews/)
+[运行说明](../../../demand-blocks--427db095--p10/README.md) · [演示](../../../demand-blocks--427db095--p10/evidence/v3-offline.json) · [独立审查](../../../demand-blocks--427db095--p10/reviews/product-final.md)
 
 ```sh
 python3 -B demand.py examples/green-button-nine-days.xml statement --origin 2014-01-01T05:00:00Z --minutes 120 --from 2014-01-01T09:00:00Z --until 2014-01-01T13:00:00Z --billed-kw 1.37
@@ -182,9 +182,9 @@ python thermostat.py
 
 以分离的寄存器、标签与中转质数，将双计数器条件分支和自环编译为有序 FRACTRAN，独立原始整数机器逐步重放并与源解释器对照。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../fraction-courier--427db095--p13/README.md) · [演示](../../../fraction-courier--427db095--p13/evidence/transfer.jsonl) · [独立审查](../../../fraction-courier--427db095--p13/reviews/)
+[运行说明](../../../fraction-courier--427db095--p13/README.md) · [演示](../../../fraction-courier--427db095--p13/evidence/transfer.jsonl) · [独立审查](../../../fraction-courier--427db095--p13/reviews/product-final.md)
 
 ```sh
 python -B courier.py compare examples/transfer.ctr examples/transfer.frac
@@ -194,9 +194,9 @@ python -B courier.py compare examples/transfer.ctr examples/transfer.frac
 
 Todd–Coxeter 前向关系扫描、逆向边和重合队列构造右陪集表，独立显式分区校验定义与合并历史。
 
-awaiting_final_review · V3
+已通过独立终审 · V3
 
-[运行说明](../../../coset-press--427db095--p15/README.md) · [演示](../../../coset-press--427db095--p15/evidence/walkthrough.txt) · [独立审查](../../../coset-press--427db095--p15/reviews/)
+[运行说明](../../../coset-press--427db095--p15/README.md) · [演示](../../../coset-press--427db095--p15/evidence/walkthrough.txt) · [独立审查](../../../coset-press--427db095--p15/reviews/systems-final.md)
 
 ```sh
 python -B demo.py my-demo
@@ -206,9 +206,9 @@ python -B demo.py my-demo
 
 生产者标签重命名、每类独立保留站与非流水执行单元、最老优先的可变宽度写回总线，逐拍回放并与独立顺序解释器对照。
 
-awaiting_independent_review · V1
+已通过独立终审 · V3
 
-[运行说明](../../../tagged-broadcast--427db095--p16/README.md) · [演示](../../../tagged-broadcast--427db095--p16/evidence/same-register.json) · [独立审查](../../../tagged-broadcast--427db095--p16/REVIEW.md)
+[运行说明](../../../tagged-broadcast--427db095--p16/README.md) · [演示](../../../tagged-broadcast--427db095--p16/evidence/same-register.json) · [独立审查](../../../tagged-broadcast--427db095--p16/reviews/systems-final.md)
 
 ```sh
 python3 -B replay.py examples/same-register.asm
