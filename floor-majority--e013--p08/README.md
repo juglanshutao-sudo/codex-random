@@ -64,3 +64,16 @@ JSON 的 `judges` 给出 `marks` 每个序位数组的列顺序。每个 `column
 | V1 | 加入双 CSV 输入、完整性校验、规则 5–8、中文报告、JSON 账本及完整样例。 | 12 项测试通过，含 36 种双裁判组合、10 类票表错误。实际重开文本与 JSON 对照公开答案。首次读报告发现无人过半时多出空比较，加入回归测试并修正。[测试输出](evidence/v1-tests.txt) · [错误输出](evidence/invalid-duplicate.txt) | 适用于一场单舞的复算。现场录入、身份核验与多舞汇总需由其他流程提供。 |
 
 [计算与命令行实现](skating.py) · [验收测试](tests/test_skating.py) · [示范输入](examples/) · [来源、许可证与适用边界](SOURCES.md)
+
+## V2 · 追溯更正
+
+计分员收到第二份票表后，可用同一份名册核对两次录入。两份票表各自通过完整性检查后才出具报告。更正复核按背号和裁判标识配对，保存原票、新票及名册的路径和内容指纹，列出改票人与背号、旧新席位、涉及阈值，以及首次计数变化和首次实际裁决变化。
+
+```sh
+python3 -B skating.py examples/dme117-roster.csv examples/dme117-marks.csv --compare examples/dme117-training-revision.csv
+python3 -B skating.py examples/dme117-roster.csv examples/dme117-marks.csv --compare examples/dme117-marks.csv --format json
+```
+
+**评审意见 R1 的复算。** 练习副本按评审指定互换 B 裁判给 222、237 号的相邻序位。原始成绩仍以主办方公布为准。V1 需要逐行人工比对两份报告。V2 首次差异出现在前两名票，237 号从 5 票增至 6 票，达到了多数。237 与 366 的第二、三席互换，其中 366 的原票没有改动。相同票表得到零差异。不同文件即使行列顺序有所调整，也会保留各自的文件指纹。[更正报告](evidence/v2-correction.txt) · [零差异报告](evidence/v2-identical.json)
+
+V2 新增 4 项验证，包括两张有效表、纯计数变化、同义重排和无效更正票；与原有测试共 16 项通过。文件指纹可用于确认复查时拿到的文件版本。哪一份票具有赛事效力仍由计分员依留存裁判卡判断。[测试输出](evidence/v2-tests.txt) · [代码指纹](evidence/v2-code.sha256)

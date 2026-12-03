@@ -1,6 +1,8 @@
 """单舞决赛 Skating System 记分。Python 3.9+，仅用标准库。"""
 import argparse
 import csv
+import io
+from dataclasses import dataclass
 import json
 import sys
 import unicodedata
@@ -12,20 +14,34 @@ class CardError(ValueError):
     """An input file cannot describe a complete final."""
 
 
+@dataclass(frozen=True)
+class CsvSource:
+    path: Path
+    data: bytes
+
+    @classmethod
+    def load(cls, path):
+        try:
+            return cls(Path(path), Path(path).read_bytes())
+        except OSError as error:
+            raise CardError(f"不能读取 {path} ({error})") from error
+
+
 def records(path):
+    snapshot = path if isinstance(path, CsvSource) else CsvSource.load(path)
     try:
-        with Path(path).open(encoding="utf-8-sig", newline="") as stream:
-            reader = csv.reader(stream, strict=True)
-            for row in reader:
-                if not row:
-                    continue
-                cells = [cell.strip() for cell in row]
-                for cell in cells:
-                    if any(unicodedata.category(c) in ("Cc", "Cf") for c in cell):
-                        raise CardError(f"{path} 第 {reader.line_num} 行含控制字符")
-                yield reader.line_num, cells
-    except (OSError, UnicodeError, csv.Error) as error:
-        raise CardError(f"不能读取 {path} ({error})") from error
+        stream = io.StringIO(snapshot.data.decode("utf-8-sig"), newline="")
+        reader = csv.reader(stream, strict=True)
+        for row in reader:
+            if not row:
+                continue
+            cells = [cell.strip() for cell in row]
+            for cell in cells:
+                if any(unicodedata.category(c) in ("Cc", "Cf") for c in cell):
+                    raise CardError(f"{snapshot.path} 第 {reader.line_num} 行含控制字符")
+            yield reader.line_num, cells
+    except (UnicodeError, csv.Error) as error:
+        raise CardError(f"不能读取 {snapshot.path} ({error})") from error
 
 
 def unique_ids(items, label):
@@ -188,14 +204,24 @@ def main(argv=None):
     parser.add_argument("roster", help="场次名册 CSV")
     parser.add_argument("marks", help="选手 × 裁判序位 CSV")
     parser.add_argument("--format", choices=("text", "json"), default="text", help="输出格式")
+    parser.add_argument("--compare", metavar="NEW_MARKS", help="在同一名册下复核更正后的另一张有效票表")
     args = parser.parse_args(argv)
     try:
-        result = score(*read_cards(args.roster, args.marks))
+        roster = CsvSource.load(args.roster)
+        original = CsvSource.load(args.marks)
+        result = score(*read_cards(roster, original))
+        if args.compare:
+            from corrections import compare, text_comparison
+            revised = CsvSource.load(args.compare)
+            other = score(*read_cards(roster, revised))
+            result = compare(result, other, roster, original, revised)
     except CardError as error:
         print(f"输入错误：{error}", file=sys.stderr)
         return 2
     if args.format == "json":
         print(json.dumps(result, ensure_ascii=False, indent=2))
+    elif args.compare:
+        text_comparison(result)
     else:
         text_report(result)
     return 0
