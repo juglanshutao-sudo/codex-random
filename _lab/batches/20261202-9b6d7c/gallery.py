@@ -54,7 +54,7 @@ def main():
     lines.extend(['', '## 从源码运行', '', '在仓库根目录打开终端。每条命令在对应项目目录中执行，依赖条件见该行的项目说明。', ''])
     for slot, title, folder, command in commands:
         lines.extend([f'**{slot} {title}**', '', '```sh', f'cd {folder}', command, '```', ''])
-    lines.extend(['', '[终验版本及报告指纹](release.json) · [选题及并发避重记录](selection.json) · [启动基线](START.md)', ''])
+    lines.extend(['', '[交付说明、配额及未验证条件](DELIVERY.md) · [终验版本及报告指纹](release.json) · [选题及并发避重记录](selection.json) · [启动基线](START.md)', ''])
     (HERE / 'README.md').write_text('\n'.join(lines))
 
 

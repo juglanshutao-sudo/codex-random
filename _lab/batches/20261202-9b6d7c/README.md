@@ -138,4 +138,4 @@ python3 voyage.py --serve 7416
 ```
 
 
-[终验版本及报告指纹](release.json) · [选题及并发避重记录](selection.json) · [启动基线](START.md)
+[交付说明、配额及未验证条件](DELIVERY.md) · [终验版本及报告指纹](release.json) · [选题及并发避重记录](selection.json) · [启动基线](START.md)
