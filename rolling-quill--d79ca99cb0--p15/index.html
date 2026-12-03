@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d32"><title>Rolling Quill · 滚线制版室</title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="presets.js"></script><script defer src="studio.js"></script></head>
+<body>
+<header><div class="mast"><div class="identity"><svg viewBox="0 0 52 52" width="48" height="48" aria-hidden="true"><path d="M4 39h44M12 32l1-16 14-8 14 11-6 15-14 6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 31Q18 4 34 20T47 30" stroke="#c45f36" stroke-width="2.5" fill="none"/><circle cx="21" cy="40" r="3" fill="#c45f36"/></svg><div><h1>Rolling Quill</h1><span>滚线制版室</span></div></div><div class="files"><button id="open">打开稿件</button><input id="file" type="file" accept=".json,application/json" hidden><button id="save">保存稿件</button><button class="primary" id="export">导出 SVG <span aria-hidden="true">↗</span></button></div></div></header>
+<main><div class="work"><section class="paper-area" aria-label="滚线印样">
+<div class="sheetbar"><div><div class="kicker">ROLLING PROOF</div><h2 id="workName"></h2></div><div class="seg" role="group" aria-label="预览模式"><button id="motion" aria-pressed="true">运动校样</button><button id="art" aria-pressed="false">净稿</button></div></div>
+<div class="plate"><div class="platecap"><span id="plateName"></span><span id="plateMetric"></span></div>
+<svg id="stage" role="img" aria-label="全部绘笔的滚线与当前轮廓"></svg>
+<div class="footplate"><span id="legend">● 当前支点　━ 所选绘笔</span><span>1 unit = 1 mm</span></div></div>
+<div class="transport"><button id="play" class="primary">▶ 播放</button><label class="timeline"><span>滚动进度 <output id="percent"></output></span><input id="scrub" aria-label="滚动进度" type="range" min="0" max="1000" value="285"></label><button id="next">下一支点 →</button></div>
+<div class="readings"><div><small>正在绕行的顶点</small><strong id="pivot"></strong></div><div><small>本段转角</small><strong id="angle"></strong></div><div><small>一圈前进</small><strong id="perimeter"></strong></div></div>
+<details id="contacts"><summary>接触记录 <span id="totalEvents"></span></summary><div class="scrolltable"><table><thead><tr><th>圈</th><th>顶点</th><th>支点 x / mm</th><th>转角 / °</th><th>累计角 / °</th></tr></thead><tbody id="rows"></tbody></table></div><button id="csv">下载接触表 CSV</button></details></section>
+<aside><div class="asidehead"><div class="kicker">PEN CARRIAGE</div><h2>笔架</h2></div><div class="bodybox"><svg id="rig" viewBox="0 0 296 174" aria-label="笔架局部坐标，拖动绘笔或在下方输入坐标"></svg></div>
+<div class="hint">点选色号，或拖动图中的圆点移笔。</div>
+<div id="nibs" role="group" aria-label="选取绘笔"></div>
+<div class="numeric"><label>X <span>mm</span><input id="px" type="number" min="-100" max="100" step="any"></label><label>Y <span>mm</span><input id="py" type="number" min="-100" max="100" step="any"></label><label>墨色<input type="color" id="ink"></label></div>
+<div class="penactions"><button id="add">＋ 加一支笔</button><button id="remove">移除所选笔</button></div>
+<details id="shape"><summary>编辑轮廓与圈数</summary><p>顶点按逆时针排列，每行一组 x, y（mm）。第一条边起始贴地。</p><label>顶点坐标<textarea id="verts" rows="5" spellcheck="false"></textarea></label><label>滚动圈数<input id="cycles" type="number" min="1" max="6" step="1"></label><button id="apply" class="primary">应用轮廓</button></details>
+<details id="editions"><summary>稿名与示例</summary><label>稿名<input id="title" maxlength="60"></label><label>载入原创示例<select id="preset"><option value="">选择示例…</option></select></label></details>
+<p id="status" role="status" aria-live="polite"></p></aside></div></main>
+</body></html>
