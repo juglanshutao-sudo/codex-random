@@ -1,30 +1,20 @@
 {
-  "revision": 3,
+  "label": "Freeze P02 and P03 experiments; replay their interfaces and the tape shift",
   "tasks": [
     {
-      "directory": "group-overbook--aab35e--p01",
+      "directory": "imaginary-step--aab35e--p02",
       "commands": [
         [
           "python3",
           "verify.py"
         ],
         [
-          "python3",
-          "verify.py",
-          "--reference"
+          "node",
+          "check-model.js"
         ],
         [
           "python3",
-          "booking.py",
-          "scan",
-          "--rho",
-          ".85",
-          "--inspect",
-          "41"
-        ],
-        [
-          "python3",
-          "research/browser_smoke.py",
+          "browser_check.py",
           "--out",
           "evidence/screens"
         ]
@@ -32,48 +22,52 @@
       "capture": [
         "evidence/screens/desktop.png",
         "evidence/screens/mobile.png",
-        "evidence/screens/high-rho.png"
+        "evidence/screens/cusp.png"
       ]
     },
     {
-      "directory": "heirloom-lexicon--aab35e--p10",
-      "port": 8120,
+      "directory": "matching-sensitivity--aab35e--p03",
       "commands": [
         [
-          "node",
-          "tests/selftest.cjs"
+          "python3",
+          "verify.py"
         ],
         [
-          "node",
-          "tests/materials.cjs"
+          "python3",
+          "matching.py",
+          "examples/shift.json",
+          "--edge",
+          "0",
+          "0"
         ],
         [
-          "node",
-          "scripts/browser-check.mjs",
-          "http://127.0.0.1:8120/",
-          "evidence/browser"
+          "python3",
+          "browser_check.py",
+          "--out",
+          "evidence/screens",
+          "--chromium",
+          "/usr/bin/google-chrome"
         ]
       ],
       "capture": [
-        "evidence/browser/desktop-six-signs.png",
-        "evidence/browser/mobile-delivery.png",
-        "evidence/browser/reed-print-preview.png"
+        "evidence/screens/board-1280.png",
+        "evidence/screens/board-390.png",
+        "evidence/screens/loss-1280.png"
       ]
     },
     {
-      "directory": "tabletop-pas--aab35e--p11",
+      "directory": "spoolshift--aab35e--p16",
+      "port": 8116,
       "commands": [
         [
-          "node",
-          "scripts/browser-check.cjs",
-          "evidence/ci"
+          "python3",
+          "../_lab/batches/20261202-aab35e60dc/verify-spool-browser.py"
         ]
       ],
       "capture": [
-        "evidence/ci/desktop.png",
-        "evidence/ci/mobile.png",
-        "evidence/ci/overlap.png",
-        "evidence/ci/browser-result.json"
+        "evidence/screens/desktop.png",
+        "evidence/screens/mobile.png",
+        "evidence/screens/comparison.png"
       ]
     }
   ]
