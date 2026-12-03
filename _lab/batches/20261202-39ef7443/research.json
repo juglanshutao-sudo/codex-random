@@ -1,0 +1,166 @@
+[
+  {
+    "title": "When does a reassuring importance-sampling diagnostic miss an entire mode?",
+    "slug": "importance-sampling-unseen-mode",
+    "question": "How often do finite-sample importance weights pass conventional diagnostics when a separated target mode receives essentially no samples, and can a small defensive sampling allocation lower that rate at the same total cost?",
+    "hypothesis": "For well-separated modes and expected secondary-mode hits below one, a large fraction of apparently healthy runs will badly underestimate a regional probability. Apparent reliability should improve with overlap or accepted visits. A broader defensive component may reduce silent failures at the expense of precision on a well-matched unimodal problem; report counterexamples.",
+    "experiment": "Use analytic univariate Gaussian-mixture targets and proposals with nonzero support everywhere. Give the proposal main component a mild mean or scale mismatch so that observed weights are not constant before a rare visit. Cross separation 2, 5, 9 SD, target secondary mass 0.1 or 0.35, and proposal secondary probability from 10⁻⁴ to 0.1 with sample sizes 256, 1024, 4096. Include matched-mixture, unimodal shifted, and scale-mismatch controls. Evaluate integral h(x)=1{x>d/2} and a smooth bounded observable against analytic CDF or quadrature; log latent visits separately from observed x>d/2. Compare raw self-normalized IS, Ionides' truncation and PSIS on identical draws, then change the proposal by mixing in 5% broad Gaussian under fixed density-evaluation accounting. Use published sample-size-specific k threshold, raw ESS fraction, and classify nonfinite or undefined k as indeterminate. Predeclare a substantial absolute probability error, then report warning sensitivity and joint silent-failure probability with binomial intervals, including undefineds. Compare with an independent direct-target MC control and report event probabilities both marginal and conditional on no visit.",
+    "hard": "The posterior mass observable can fail while a smooth expectation succeeds. Weight stabilization cannot invent an unseen region. Separate the theoretical latent no-hit probability (1-q)ᴺ from the observable indicator's tails and the bias of a diagnostic conditional on passing. Tied or near-constant tails and depleted event counts require explicit treatment.",
+    "scope": "CPU with SciPy and a validated PSIS implementation. Start with 100–200 replications per cell. Calibrate cuts on separate seeds, retain all predeclared regimes and report binomial uncertainty. All targets and observables are synthetic.",
+    "refs": [
+      [
+        "Vehtari et al., Pareto Smoothed Importance Sampling",
+        "https://www.jmlr.org/papers/volume25/19-556/19-556.pdf",
+        "§3 gives sample-size-sensitive k diagnostics and distinguishes weight-only and integrand-specific tail shapes."
+      ],
+      [
+        "Ionides, Truncated Importance Sampling",
+        "https://ionides.github.io/pubs/ionides08-jcgs.pdf",
+        "§§2–3 show consistency and the bias-variance tradeoff from clipping large weights; the square-root sample-size scaling supplies a comparator."
+      ],
+      [
+        "Chatterjee & Diaconis, The Sample Size Required in Importance Sampling",
+        "https://arxiv.org/pdf/1511.01437",
+        "The concentration argument around exp(D(target||proposal)) and §2’s empirical variance caution motivate tracking rare-region support alongside plug-in diagnostics."
+      ]
+    ],
+    "status": "primary"
+  },
+  {
+    "title": "When does shrinking Sinkhorn regularization make the transport answer worse?",
+    "slug": "sinkhorn-transport-solver-bias",
+    "question": "Can a solver report plausible transport costs at a tiny regularization while its marginal constraints are inaccurate, and does a larger, well-resolved regularization give a better estimate within a fixed work budget?",
+    "hypothesis": "In separated or uneven-weight cases, median absolute error relative to exact Wasserstein cost can have an interior minimum with respect to ε at a fixed budget. Continuation with log-domain scaling should move that minimum toward smaller ε in some regimes; within the same cost budget it can be slower on easy cases.",
+    "experiment": "Construct equal-size weighted 1-D and 2-D point clouds with overlapping unimodal, translated, bifurcating mixtures and highly unequal masses. Include identical clouds and equal-shape translations with analytical squared-Wasserstein separation. Use exact monotone transport in 1-D and audited SciPy/HiGHS transportation LPs for small 2-D cases. Test direct kernel scaling, log-sum-exp scaling, and geometric ε-continuation with warm dual potentials. Compare methods at equal dense kernel-entry passes, charging all continuation stages and all self terms; report wall-time separately. Scale ε against a declared shared cost scale with safeguards for identical zero support. Log achieved marginal L1 error, nonfinite kernels, exact unregularized cost, objective with ε KL(π||a⊗b), unregularized cost of a feasible rounded plan, and the debiased Sinkhorn divergence. All three outputs represent different mathematical quantities. At selected checkpoints compare to a converged reference at the same ε and compute primal-dual certificates after feasibility restoration; a small residual alone does not certify objective accuracy.",
+    "hard": "Separate numerical underflow, termination error and regularization bias. Debiasing requires two additional self solves. A nonfeasible intermediate plan can spuriously beat the exact unregularized optimum and must be reported separately. Freeze and document units, exponent conventions, and cost scaling.",
+    "scope": "CPU, clouds of 24–64 points per side; budgets 32, 128 and 512 scaling sweeps, ε-to-cost ratios from 1 down to 10⁻³. Solve exact LPs once per case. Use a bounded high-accuracy reference run and mark uncertified cells as such.",
+    "refs": [
+      [
+        "Cuturi, Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances",
+        "https://arxiv.org/pdf/1306.0895",
+        "Algorithm 1 gives factorized matrix scaling; §5.2 measures the linear transport-cost gap to unregularized EMD."
+      ],
+      [
+        "Schmitzer, Stabilized Sparse Scaling Algorithms for Entropy Regularized Transport Problems",
+        "https://arxiv.org/pdf/1610.06519",
+        "§§1 and 5 describe diverging scalings and slow convergence at small ε, distinguishing log-domain stabilization from staged ε reduction."
+      ],
+      [
+        "Feydy et al., Interpolating between Optimal Transport and MMD Using Sinkhorn Divergences",
+        "https://proceedings.mlr.press/v89/feydy19a/feydy19a.pdf",
+        "Eq. (3) subtracts two self-costs; the discussion and Fig. 1 show how entropic bias affects fitted measures."
+      ]
+    ],
+    "status": "primary"
+  },
+  {
+    "title": "How quiet can the bridge between two sounds become before their relative sign is lost?",
+    "slug": "phase-retrieval-quiet-bridge",
+    "question": "For a magnitude-only short-time Fourier transform, can the best possible sign test predict where iterative reconstruction loses the relative sign of two signal bursts, even while the magnitude fit looks excellent?",
+    "hypothesis": "With a compact window spanning neither burst simultaneously and no bridge, reversing a burst leaves the data identical. For weak bridges, two-candidate magnitude separation divided by measurement noise should explain much of the sign-error curve, with a remaining algorithmic gap between the known-template oracle and phase reconstruction.",
+    "experiment": "Generate real-valued two-packet signals (sinusoidal, chirped, and band-limited random bursts) with balanced random relative signs, random carrier phases and fixed geometry. Compare two hypotheses in which the right half including its part of the bridge is sign-flipped; at exact disconnection both give identical measurements. Cross gap/window ratio, bridge attenuation (including exactly zero), FFT hop, compact Hann versus truncated Gaussian window, clean and noisy observations. Define the observation model explicitly, for example additive iid Gaussian noise on real-valued magnitude measurements, retaining signed observations for the oracle and declaring any projection to nonnegative inputs for reconstruction. With known templates, the two-hypothesis normal model gives oracle error Φ(-‖μ₊−μ₋‖/(2σ)); verify that prediction by simulation. Compare random-start Griffin–Lim, fast Griffin–Lim, and PGHI-initialized fast Griffin–Lim at matched transform counts, also reporting PGHI initialization time. Compare whole-waveform error modulo one global sign to per-burst aligned error, relative-sign accuracy, and STFT magnitude residual. Flag trial pairs whose oracle distance is numerically zero and break ties randomly.",
+    "hard": "Padding or periodic wraparound can leak evidence around a gap, and a one-sided FFT has different noise and weighting conventions than a two-sided FFT. Lock down the transform and test perfect analysis/synthesis plus equal-magnitude sign-flips. Implement heap integration or port the published algorithm, checking its window convention; mask boundary samples when scoring the two bursts.",
+    "scope": "CPU-only signals of 1,024–2,048 samples, fixed 128/256-sample windows with two hops; 8–16 restarts or independent seeds per signal family and checkpoint at 8, 32, 128 iterations. Reserve a small matched close-frequency or altered bridge-shape family for an extrapolation check.",
+    "refs": [
+      [
+        "Jaganathan, Eldar & Hassibi, STFT Phase Retrieval: Uniqueness Guarantees and Recovery Algorithms",
+        "https://arxiv.org/pdf/1508.02820",
+        "§III gives the explicit x₁+x₂ versus x₁−x₂ ambiguity when the nonzero support blocks are separated by more than the window width."
+      ],
+      [
+        "Perraudin, Balazs & Søndergaard, A Fast Griffin–Lim Algorithm",
+        "https://perraudin.info/publications/perraudin-note-002.pdf",
+        "Algorithms 1–2 define alternating consistency/magnitude projection and its accelerated update for a fair iterative baseline."
+      ],
+      [
+        "Průša, Balazs & Søndergaard, A Non-iterative Method for (Re)Construction of Phase from STFT Magnitude",
+        "https://arxiv.org/pdf/1609.00291",
+        "§IV explains heap integration, weak-coefficient thresholding, and local magnitude islands receiving their own phase references."
+      ]
+    ],
+    "status": "primary"
+  },
+  {
+    "title": "Which covariance shrinkage estimates survive a change of loss function?",
+    "slug": "covariance-shrinkage-loss-rankings",
+    "question": "Do shrinkage weights optimized to recover a covariance matrix also give the best density predictions for fresh observations, especially near the sample-size boundary where the sample covariance becomes singular?",
+    "hypothesis": "The intensity that minimizes expected held-out Gaussian log loss can differ materially from the Frobenius-optimal intensity in a spiked or wide spectrum. Report paired rank reversals by aspect ratio and a negligible-gap spherical control. A held-out log-score selector is predicted to help selectively near singularity but can lose from the sampling noise of selection.",
+    "experiment": "Compare sample covariance, scaled identity, Ledoit–Wolf, OAS, and K-fold training-only log-loss selection along Σhat(α)=(1−α)S+α tr(S)I/p at 21 predeclared α values before refitting on all training observations. Use true zero mean and state divisor consistently. Include p=16,32,64; p/n = 0.25,0.75,1,2; isotropic, weak/strong spike, block-correlated, and geometrically decaying population spectra. Use common seeded samples for methods. Measure normalized Frobenius loss and expected predictive log score from logdet(Σhat)+tr(Σhat⁻¹Σ), evaluated by eigendecomposition or Cholesky solves. Independently validate log score via fresh test samples and evaluate bootstrap or Monte Carlo uncertainty across independent datasets. For each draw add a separate oracle curve using true Σ, with limits at α=0 reported as singular where appropriate. A heavy-tailed, finite-fourth-moment elliptical t control with rescaled covariance tests the Gaussian OAS assumption; call its metric a Gaussian quasi-score.",
+    "hard": "Both losses depend differently on small sample eigenvalues. Prevent leakage from population covariance or test samples into model selection; count tuning overhead, within-fold statistics, exact singulars and infinite scores explicitly. Show per-regime reversal rates, ties and uncertainty even when a simple model wins.",
+    "scope": "NumPy/SciPy CPU with 100–200 independent sample matrices per cell; small matrices, analytical oracles, and population-risk curves avoid large datasets. Test formulas on a diagonal matrix and compare LW/OAS to a documented reference implementation.",
+    "nearest": "sqrt-observer propagates posterior covariance using different finite-precision algorithms; this experiment estimates an unknown population covariance from samples and compares two losses.",
+    "refs": [
+      [
+        "Ledoit & Wolf, A Well-conditioned Estimator for Large-Dimensional Covariance Matrices",
+        "https://perso.ens-lyon.fr/patrick.flandrin/LedoitWolf_JMA2004.pdf",
+        "§2 formulates optimal linear shrinkage toward scaled identity using normalized squared Frobenius loss."
+      ],
+      [
+        "Chen, Wiesel, Eldar & Hero, Shrinkage Algorithms for MMSE Covariance Estimation",
+        "https://arxiv.org/pdf/0907.4698",
+        "Derives Gaussian Rao–Blackwell improvements and a closed-form oracle-approximating shrinkage rule, a strong small-n baseline."
+      ],
+      [
+        "Donoho, Gavish & Johnstone, Optimal Shrinkage of Eigenvalues in the Spiked Covariance Model",
+        "https://arxiv.org/pdf/1311.0851",
+        "Derives different eigenvalue shrinkers for different covariance/precision losses in its spiked asymptotic model, motivating a finite-sample loss comparison."
+      ]
+    ],
+    "status": "primary"
+  },
+  {
+    "title": "When sharper chirp ridges stop helping",
+    "slug": "chirp-ridges-two-mode-recovery",
+    "question": "Test whether reduced time–frequency spread predicts the ability to recover two instantaneous frequencies near a close pass. Compare a plain Gaussian-window spectrogram, time-and-frequency reassigned spectrogram, first-order Fourier synchrosqueezing and vertical second-order Fourier synchrosqueezing; pair with a common two-ridge detector.",
+    "hypothesis": "For single fast linear chirps at SNR ≥10 dB, second-order SST will cut median off-ridge spread by at least 25% relative to first-order SST. Below a window bandwidth of separation for unequal-amplitude pairs, a narrower distribution will often fail to improve framewise recovery of both analytic frequencies. Predefine recovery and report all regimes, including cells that contradict either prediction.",
+    "experiment": "Complex one-second, 1024-sample signals with stationary tones, linear sweeps, curved sweeps, parallel close pairs, noncrossing approaches, true crossings; random initial phases, weak/strong amplitude ratios 1 and 0.25, AWGN SNR 0, 10, 20 dB and noiseless. Parametrize gap in measured main-lobe widths, include half/one/two widths. Use 12 prespecified seeds per eligible cell. For isolation and pairs, include Gaussian window widths 32, 64, 128; fixed hop/FFT bins across methods. Test pure on-bin/off-bin tones, analytic chirp direction, finite mapping, coefficient conservation before thresholding, and label-invariant estimates across crossings. Share grids, padding, trim max-window edges, use the same ridge-extraction algorithm and tune its parameters on separate seeds. Report pair-set frequency error in Hz, rate of distinct valid ridge hits, off-ridge distribution spread with separate normalization per representation, retained input coefficient fraction and runtime. Include a known-trajectory mask for oracle diagnostic, never using truth in blind extraction. Verify SST analytic two-window formulas against a finite-difference reference on noiseless samples. Curvature and low-SNR denominator instabilities merit a disclosed fallback-to-first-order count. Derive physical units and scaling before comparing transforms; concentration alone is an incomplete score.",
+    "hard": "Separating concentration from genuinely resolving both modes requires matching support, normalization, and ground truth across incompatible output types.",
+    "scope": "Process 1024-sample arrays one at a time using CPU FFTs and dynamic programming with bounded transition bands. Cap at 2,500 seeded signal instances, at most 3 window settings each, 512 or 1024 Fourier bins, <=128 frames per example, single workstation. Complete grid before optional robustness variants. Deliver a paired summary/crossover figure with predetermined representative success and failure examples, recipe for reproducing every table cell.",
+    "refs": [
+      [
+        "Auger & Flandrin (1995), Improving the Readability of Time-Frequency and Time-Scale Representations by the Reassignment Method",
+        "https://www.acousticslab.org/learnmoresra/files/augerflandrin1995ieee43.pdf",
+        "The paper reassigns nonnegative spectrogram mass in both coordinates and describes two additional Fourier transforms. The conclusion notes that tighter localization can leave interference, motivating separate recovery and spread metrics."
+      ],
+      [
+        "Oberlin, Meignen & Perrier (2014), The Fourier-based Synchrosqueezing Transform",
+        "https://membres-ljk.imag.fr/Valerie.Perrier/PUBLI/icassp2014.pdf",
+        "Sections 2–3 derive local frequency from STFT phase (Eq. 7), vertical reconstruction (Eq. 8) and frequency-only transport of complex coefficients (Eq. 9); the separation assumption depends on the spectrum of the window."
+      ],
+      [
+        "Oberlin, Meignen & Perrier (2015), Second-order synchrosqueezing transform or invertible reassignment?",
+        "https://membres-ljk.imag.fr/Valerie.Perrier/PUBLI/sst2-TSP2014.pdf",
+        "The authors distinguish vertical and oblique second-order transport and quantify concentration and reconstruction for quasi-linear and more strongly curved chirps. Section III-D fixes the number of modes and smoothness terms for ridge estimation. Use the vertical variant and explicitly vary departures from the local linear-chirp model."
+      ]
+    ],
+    "status": "backup"
+  },
+  {
+    "title": "Can two couplings that agree on every one-step meeting probability have different costs?",
+    "slug": "coupled-chain-meeting-cost",
+    "question": "Holding an entire marginal Markov transition matrix fixed, compare paired transitions that maximize immediate meeting. Does the distance left between the chains after a failed meeting change time-to-meeting or the usefulness of an L-lag mixing diagnostic?",
+    "hypothesis": "On spatially structured chains there will be at least one predeclared regime where two one-step-maximal couplings differ by 20% in expected meeting time over common initial pairs even though every conditional immediate meeting probability is identical. Differences can be small or reverse in homogeneous or well-mixed controls.",
+    "experiment": "Generate lazy nearest-neighbor chains on paths, rings and double wells with uniform or graded Metropolis targets, plus an IID reset control. Compare independent chains with sticky meeting, maximal common diagonal mass plus independent residuals, and exactly the same diagonal plus residual coupling minimizing squared graph distance between next states. Resolve ties by a declared deterministic rule. Verify marginals at every state pair and P(meet in one step)=sum_z min(P(x,z),P(y,z)) for both maximal designs. Build the joint transition matrix on unequal pairs and solve the absorbing-chain Poisson equation for mean meeting time; inspect singular or nonabsorbing classes explicitly. Compare exact tails by propagating the pair distribution, then validate against independently simulated coupled paths. As a second test derive L-lag bounds for L=1,4,16 using the same initial marginal and compare with exact finite-time total variation from single-chain matrix powers. Report expected kernel-cost, tail quantiles and bound looseness, distinguishing a population upper bound from its sample estimate.",
+    "hard": "Coupling changes only the joint trajectory, so all methods must preserve the same one-chain law. Charging all updates, faithfully staying together after equality, handling disconnected residual supports, graph-distance ties and censoring long runs are essential. No additional sampling or thinning can be hidden between methods.",
+    "scope": "Path or ring size 7–21; up to 420 nonmeeting ordered pairs. Small local support for residual transport permits exact tiny LPs or enumeration; cache pair kernels. Use a 1000-run simulation cross-check on a subset and a numerical survival-tail certificate for large quantiles. Report any truncation of simulations as censored.",
+    "nearest": "doorway-chain and spin-window study marginal mixing. Here one transition matrix is fixed across all comparisons and only the joint coupling changes; the oracle is the absorbing pair chain.",
+    "refs": [
+      [
+        "Jacob, O’Leary & Atchadé, Unbiased Markov Chain Monte Carlo with Couplings",
+        "https://arxiv.org/pdf/1708.03625",
+        "The telescoping construction assumes faithful meetings; the paper counts joint-kernel calls up to the meeting time."
+      ],
+      [
+        "O’Leary, Wang & Jacob, Maximal Couplings of the Metropolis–Hastings Algorithm",
+        "https://proceedings.mlr.press/v130/wang21d/wang21d.pdf",
+        "The authors distinguish maximal immediate meeting probability from how nonmeeting residual draws are coupled, contrasting independent and reflected residuals."
+      ],
+      [
+        "Biswas, Jacob & Vanetti, Estimating Convergence of Markov Chains with L-Lag Couplings",
+        "https://arxiv.org/pdf/1905.09971",
+        "§2 derives computable distance-bound expectations from lagged meeting times; the reported empirical bounds vary with the number of independent coupled runs."
+      ]
+    ],
+    "status": "backup"
+  }
+]

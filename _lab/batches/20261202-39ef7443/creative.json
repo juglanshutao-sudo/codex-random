@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-02",
+  "catalog_commit": "1ae619a2ca54a976ea9fa0d289d1cafdba5eaf9b",
+  "catalog_entries": 1183,
+  "review": "Read reference documents and abstracts or exhibition records only. Candidate validation is planned, not yet performed.",
+  "candidates": [
+    {
+      "id": "P13",
+      "title": "Heatwork Relay · 火候换班",
+      "slug": "heatwork-relay",
+      "category": "B",
+      "value": "Original finite-horizon solo strategy campaign",
+      "experience": "Swap adjacent racks, fire every occupied position, dispatch ware inside its quality window, and finish dated commissions before the kiln shifts end. A visible FIFO queue makes the next decision calculable.",
+      "mechanism": "Every beat requires one adjacent rack swap. Dose simultaneously by resulting zone (3, 2, 1 game units). Over-window wares fail. Within the beat permit only a bounded dispatch of a ready order, then refill vacancies in a declared deterministic order from the visible FIFO queue. Orders carry distinct ware types, acceptable heat bands and deadlines. Transit determines both the next piece admitted and the remaining firing time.",
+      "history": "Registry 20261202-7f16ad890e/P09 conducts heat between glass positions, controls insulation and cooling phases to manage stress. Here the zones are fixed, no heat conduction, stress or barrier simulation occurs; the decision is to permute racks and schedule irreversible FIFO deliveries before overexposure. 20261201-cedar9ac7/P15 rotates double-sided clay tiles to link runes. kiln-profile revolves a vessel silhouette. None of these uses cyclic dose windows tied to a finite delivery queue.",
+      "hard": [
+        "Define simultaneous zone exposures, overfiring, dispatch, deadlines and replenishment unambiguously; each completed ware must appear exactly once in the ledger.",
+        "Craft puzzle contracts with meaningful shelf and dispatch choices; an apparently attractive immediate sale should jeopardize another attainable order. Provide honest hints and an explanation of loss in a finite state graph."
+      ],
+      "uncertainty": "Compulsory adjacent swaps may make lightly populated levels equivalent; enumerate changed optimal outcomes, branching and nontrivial losses, then choose original levels accordingly.",
+      "validation": "Verify three-zone hand trace and thresholds; prove a pair of locally plausible choices diverges in feasibility. Independently enumerate small boards for reachability/optimality; replay a full campaign, a deadline miss, an overfire, undo, restart and end-state consistency. Do not imply safety or operational guidance from abstract swaps of hot shelves.",
+      "conditions": "Offline standard-library game or browser, original levels and text. Heat is a unitless game mechanic, not a physical prediction.",
+      "refs": [
+        {
+          "url": "https://www.ortonceramic.com/pyrometric-cones-resources",
+          "read": "Orton technical resource, guide/firing/guard cones; heating rate and duration change the deformation endpoint.",
+          "benchmark": "Represent the accumulated exposure and give the player an explicit under/in/over state; do not present integer doses as real kiln temperatures."
+        },
+        {
+          "url": "https://skutt.com/images/TESTING-1-2-3-Gamble.pdf",
+          "read": "David Gamble, Testing 1-2-3, pages 1–2: compares labelled glaze test tiles, logged heat work and position across shelves.",
+          "benchmark": "Expose shelf-specific contributions per batch and include a legible result for each individual piece."
+        },
+        {
+          "url": "https://www.zachtronics.com/opus-magnum/",
+          "read": "Developer product description of open-ended machine-building and competing optimization criteria; did not play the game.",
+          "benchmark": "Show an exact replay and a turn-count target after contract success; permit alternate winning sequences."
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "title": "Spine Margin · 词脊页",
+      "slug": "spine-margin",
+      "category": "D",
+      "value": "Poetry composition and typographic proof",
+      "experience": "Supply a short source and a vertical phrase. Compose a mesostic by selecting ordered source words, fix chosen letters, compare alternative valid lines, and print an aligned poem with a source-position register.",
+      "mechanism": "Find a path through ordered token/character positions subject to 50% or 100% exclusion between successive displayed spine letters. Track exact source indices through selection. A fresh pass over the rendered text identifies the specific forbidden character when proofs fail.",
+      "history": "refrain-press--a27f--p10 propagates whole repeated lines in a pantoum. Mesostic exclusions operate between individually selected characters and prohibit certain wing letters.",
+      "hard": [
+        "Handle repeated characters within words, duplicate spine letters, and the suffix/prefix at each transition without dropping letters from validation.",
+        "Find a completion honoring edits/locks and provide a failure witness or attainable prefix for infeasible passages rather than an apparently valid incomplete poem."
+      ],
+      "uncertainty": "A short corpus may produce legal but dull near-identical readings; design original contrasting seed passages and compare alternative paths.",
+      "validation": "Compare a short enumerated corpus with an independent exhaustive path oracle. Supply examples accepted at 50% and rejected at 100%, repeated letters, forced unsatisfiability and changed manual locks. Re-read aligned print output against displayed text and source offsets.",
+      "conditions": "Original English source passages, documented treatment of ASCII letters and punctuation; tool can run offline. Historical poems remain reading references.",
+      "refs": [
+        {
+          "url": "https://mesostics.sas.upenn.edu/about.html",
+          "read": "Generator documentation, wing words and worked 50%/100% example.",
+          "benchmark": "Offer both exclusions with source-backed proof and a clear printable spine."
+        },
+        {
+          "url": "https://www.writing.upenn.edu/~afilreis/88v/cage-quotes.html",
+          "read": "Cage’s own explanation of Mesolist, wing editing, coordinates and source-reading variants.",
+          "benchmark": "Preserve source offsets and enable editorial choice instead of only random output."
+        },
+        {
+          "url": "https://writing.upenn.edu/epc/authors/perloff/cage.html",
+          "read": "Perloff’s reading of Cage’s visual and spoken language in individual mesostics.",
+          "benchmark": "Use original example poems and readable horizontal wings, preserving the vertical reading."
+        }
+      ],
+      "decision": "Withdrawn due to a current mesostic registry claim. Batch lead handles replacement."
+    },
+    {
+      "id": "P15",
+      "title": "Fold Alley · 折城街",
+      "slug": "fold-alley",
+      "category": "D",
+      "value": "Printable paper architecture tool",
+      "experience": "Compose a street from parallel box pleats with distinct depths. Print a full-scale cut/score sheet, inspect its elevations and preview the page opening from closed through 90 degrees.",
+      "mechanism": "Rectangular cuts cross a common page fold. Distinct x-intervals reserve material for reversibly inverted two-panel tabs. Rigid parallelogram linkage coordinates give each panel position at every opening angle. Produce sheet and preview from one design.",
+      "history": "sliceform-theatre--18dc73--p10 intersects independent cardboard slices using slots. hinge-lantern--7ef6--p14 unfolds polygon nets. Neither produces one-sheet reverse folds with a common book spine.",
+      "hard": [
+        "Keep scores, cuts, uncut spine segments and printable scale consistent when nearby tabs meet or violate width/edge margin.",
+        "Model continuous open-close motion with constant panel lengths and exact shared endpoints, including coincident layers at closure."
+      ],
+      "uncertainty": "Numerical agreement cannot establish stiffness or stock tolerances. Offer a 1:1 calibration line and state which evidence is digital vs. physical.",
+      "validation": "Parse the emitted sheet coordinates independently. Check cut count, score styles, one connected sheet, nominal lengths and open-pose step dimensions. Sweep angles checking hinge continuity, length invariance and exact endpoints. Show one invalid overlapping input and one changed building decoded from the output.",
+      "conditions": "Python/SVG or offline app with millimetre units. Numerical buildability claims only absent a physical prototype. Original architectural elevations.",
+      "refs": [
+        {
+          "url": "https://nmwa.org/wp-content/uploads/2020/03/Paper-Folding-Techniques_Pop-ups.pdf",
+          "read": "National Museum of Women in the Arts illustrated box-fold sequence, pages 2–4.",
+          "benchmark": "Include a usable straight-cut/press/invert instruction and distinguish print markings."
+        },
+        {
+          "url": "https://people.csail.mit.edu/edemaine/papers/Popups_STACS2013/paper.pdf",
+          "read": "Demaine et al., formulation of flat closure, folds parallel to the spine and geometric feasibility.",
+          "benchmark": "Make closure and constant edge lengths explicit for a small documented family."
+        },
+        {
+          "url": "https://cg.cs.tsinghua.edu.cn/people/~xianying/Papers/Popup/index.html",
+          "read": "Li et al., rigid paper architectures from a planar layout using two sets of parallel patches.",
+          "benchmark": "Produce matching flat and erected geometry from one set of dimensional parameters."
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "title": "Pinlight Matinée · 针幕晨场",
+      "slug": "pinlight-matinee",
+      "category": "A",
+      "value": "Original short animated artwork",
+      "experience": "Watch a quiet three-act performance in which a folded morning newspaper becomes a flock and finally windowpanes of dawn. Scrub the acts, change the raking light and compare an impression with its resulting shadow.",
+      "mechanism": "Time-scored pressure tools raise or depress a discrete field of pins. Pin heights cast finite directional shadows, so identical relief reads differently when the lamp reverses. Render a finished loop/short with light cues plus a contact sheet and selectable frozen impressions.",
+      "history": "carbon-rubbing--f33702--p13 deposits graphite by pressure and slope; umbra-score--7ef6--p15 projects flat silhouettes by ray-plane intersection. This work derives image tone and motion from changing discrete relief under directional light.",
+      "hard": [
+        "Cast genuine finite shadows while handling overlap, clipping and subpixel coverage without turning the height map into a flat grayscale lookup.",
+        "Choreograph three distinguishable scenes with held poses and readable transitions at the actual available resolution."
+      ],
+      "uncertainty": "At low resolution pin shadows can form flat mush or flicker. Evaluate both key-frame silhouettes and frame-to-frame behavior.",
+      "validation": "Use single-pin tests under reversed light to measure shadow side and length, overlap bounds, and a zero-height reference. Decode the final animation for frame count/timing/scene changes. Have an independent viewer describe each act from rendered frames before showing the score.",
+      "conditions": "Deterministic renderer with SVG/PNG and GIF/APNG or video. Originals only; NFB film descriptions serve as artistic references and no footage is embedded.",
+      "refs": [
+        {
+          "url": "https://blog.nfb.ca/blog/2018/07/25/animation-techniques-pinscreen/",
+          "read": "NFB technical account of adjustable pins and oblique light generating black-to-white tones.",
+          "benchmark": "Render shadow length and directional response from relief rather than colouring pixels directly."
+        },
+        {
+          "url": "https://www.nfb.ca/film/mindscape/",
+          "read": "Read the official film description of a wordless movement across an imagined picture; film not screened.",
+          "benchmark": "Build a legible metamorphosis across three original compositions without borrowing the film’s imagery."
+        },
+        {
+          "url": "https://www.nfb.ca/film/imprints/",
+          "read": "Read the official film description of rotated pinscreen and camera/light revealing relief; film not screened.",
+          "benchmark": "Use an intentional light reversal on an unchanged impression as a dramatic beat."
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Rounds Returning · 钟序归位",
+      "slug": "rounds-returning",
+      "category": "D",
+      "value": "Playable method-ringing composition folio",
+      "experience": "Enter place notation, follow a selected bell’s blue line and hear a touch. A proof marks the first repeated row or the return to rounds.",
+      "mechanism": "Expand changes as adjacent swaps preserving made places. Compose leads and alternate lead-end calls; derive score, audible striking rows and falseness witness from identical permutations.",
+      "history": "sundial-choir--c792--p10 layers three prime-period bell melodies; method ringing derives melodies from adjacent permutations.",
+      "hard": [
+        "Expand shorthand and implied external places under a stated notation subset.",
+        "Distinguish legal final rounds from an earlier repeated row."
+      ],
+      "uncertainty": "Cross notation on odd stages and irregular calls complicate a general parser; bound and state supported stage and syntax.",
+      "validation": "Match published Plain Bob Minimus, verify permutation and adjacent-change invariants, create false and true touches and independently decode event order.",
+      "conditions": "Standard-library WAV and SVG renderer; original synthesized strikes.",
+      "refs": [
+        {
+          "url": "https://methods.cccbr.org.uk/text/CCCBR_Plain4.html",
+          "read": "CCCBR table, Plain Bob Minimus notation, lead length and lead head.",
+          "benchmark": "Use as a first independently known course."
+        },
+        {
+          "url": "https://framework.cccbr.org.uk/edition2/classification.html",
+          "read": "CCCBR’s examples of patterns and plain-course closure, including classifications.",
+          "benchmark": "Show bell paths and exact return semantics."
+        },
+        {
+          "url": "https://odg.org.uk/wordpress/wp-content/uploads/2021/01/leaflet_13.pdf",
+          "read": "Oxford Guild guide describes lead order, blue lines and bob lead-end places.",
+          "benchmark": "Display audible and visual evidence for the change induced by a call."
+        }
+      ],
+      "decision": "Not proposed due to 20261202-8fd9f3ac07/P09 and 20261202-386df166/P15."
+    },
+    {
+      "id": "R06",
+      "title": "Mirror Reel · 镜鼓画带",
+      "slug": "mirror-reel",
+      "category": "D",
+      "value": "Optical toy film strip atelier",
+      "experience": "Make a cyclic line animation, print its inward-facing drum strip, and inspect which mirror presents each frame to a fixed observer as it turns.",
+      "mechanism": "Place frame cells and faceted central mirrors at consistent pitches; trace rays through the visible facet to the strip to show orientation and seam continuity.",
+      "history": "lenticular-proof--2791--p16 interlaces source images by column and phase for a lens sheet. The proposed output instead uses discrete rotating mirror facets and a circular strip.",
+      "hard": [
+        "Correct reflections and facet ownership near angular boundaries.",
+        "Preserve print length, assembly seam and frame order including wrap."
+      ],
+      "uncertainty": "Real mirror and viewing alignment alter stability; simulation requires a stated point-observer assumption.",
+      "validation": "Mark numbered calibration frames, check transition ordering and widths over one turn, test reflected asymmetry, and reread exported physical strip length.",
+      "conditions": "Original drawn loops, 2D ray geometry, printable SVG; no claimed physical verification.",
+      "refs": [
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8210894/le-praxinoscope",
+          "read": "Museum mechanism and optical stabilization description; six film bands.",
+          "benchmark": "Show a ray from an inward-facing frame to its corresponding mirror."
+        },
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8233514/coloured-backdrop-card-for-praxinoscope",
+          "read": "Museum’s stationary backdrop card record and separate reflected moving image.",
+          "benchmark": "Permit a static backdrop separate from authored frame movement."
+        },
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co18316/praxinoscope-with-seven-coloured-advertisements",
+          "read": "Museum object record for a praxinoscope with seven coloured advertisements.",
+          "benchmark": "Make the picture material replaceable and printable as separate sheets."
+        }
+      ]
+    }
+  ],
+  "superseded": [
+    {
+      "id": "P13",
+      "title": "Dry Channel · 退水棋",
+      "slug": "dry-channel",
+      "category": "B",
+      "value": "Playable solo abstract strategy game",
+      "experience": "Salvage stranded colored cargo before the channel breaks. Choose a compulsory jump when available, otherwise cut one exposed empty water gate. Original hand-authored contracts rank solutions by actions.",
+      "mechanism": "A fixed harbour anchors a finite axial hex graph. A stone leaps over a neighboring stone into an empty hex and banks the jumped cargo. If no leap exists, cut an exposed empty hex; stones on components disconnected from the harbour drift to a distinct salvage ledger. Contracts can require delivery by specific routes, creating tradeoffs.",
+      "history": "terrace-herd--ef739a--p10 uses a static asymmetric Bagh-Chal graph; reedline--fadabdc2--p09 removes a line of enemy stones in Fanorona. Neither changes the graph or distinguishes rescued cargo from jumped cargo.",
+      "hard": [
+        "Resolve all components detached by a cut independent of traversal ordering, including pieces with multiple local routes to harbour.",
+        "Create campaign contracts with genuine wrong moves and guarantee recoverability through undo and a replayable shortest-path hint."
+      ],
+      "uncertainty": "Small boards could have forced jumps that eliminate meaningful choices; measure branching and distinct winning paths on every chosen level.",
+      "validation": "Show a tide-cut that detaches two islands, a loop that remains connected, illegal jump/cut rejection, and a dead-end with undo. Compare BFS minima on small levels against an independent brute enumerator; replay all authored solutions with deterministically recomputed ledgers.",
+      "conditions": "Python standard library or offline browser; no accounts or assets. Use original boards, rules text, colour symbolism and UI.",
+      "refs": [
+        {
+          "url": "https://www.gipf.com/zertz/rules/rules.html",
+          "read": "Designer’s illustrated rules, including compulsory multi-jumps and isolation conditions.",
+          "benchmark": "Make phase priority as legible while introducing a fixed harbour and separate jump/island delivery targets."
+        },
+        {
+          "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/pegs.html",
+          "read": "Author’s Pegs instructions and keyboard operation.",
+          "benchmark": "Give legal cell moves a visible identity and support repeatable play from the keyboard/CLI."
+        },
+        {
+          "url": "https://www.redblobgames.com/grids/hexagons/",
+          "read": "Amit Patel’s axial hex guide, axial range inequalities and neighbor coordinates.",
+          "benchmark": "Express all six jump directions as one coordinate rule; verify edge cases uniformly."
+        }
+      ],
+      "decision": "Withdrawn due to Cairn Drift registry overlap"
+    }
+  ]
+}
