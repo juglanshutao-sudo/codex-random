@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from io import BytesIO
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -42,6 +43,18 @@ def sources(font):
     return by_glyph
 
 
+def variation_reference_status(store, outer, inner):
+    if (outer, inner) == (0xFFFF, 0xFFFF):
+        return 'no-variation'
+    if store is None:
+        return 'missing-store'
+    if outer >= len(store.VarData) or store.VarData[outer] is None:
+        return 'outer-out-of-range'
+    if inner >= len(store.VarData[outer].Item):
+        return 'inner-out-of-range'
+    return 'valid'
+
+
 def read_caret(value, name, font):
     fmt = value.Format
     result = {'format': fmt}
@@ -62,7 +75,10 @@ def read_caret(value, name, font):
         if d is None:
             result['adjustment'] = {'kind': 'none'}
         elif d.DeltaFormat == 0x8000:
-            result['adjustment'] = {'kind': 'variation-index', 'outer': d.StartSize, 'inner': d.EndSize}
+            store = getattr(font['GDEF'].table, 'VarStore', None)
+            status = variation_reference_status(store, d.StartSize, d.EndSize)
+            result['adjustment'] = {'kind': 'variation-index', 'outer': d.StartSize,
+                                    'inner': d.EndSize, 'status': status}
         elif d.DeltaFormat in (1, 2, 3):
             result['adjustment'] = {'kind': 'device', 'ppem_start': d.StartSize, 'ppem_end': d.EndSize,
                                     'pixel_deltas': list(d.DeltaValue)}
@@ -89,6 +105,9 @@ def classify(coverage_index, values, rules):
         issues.append('count-mismatch')
     if any(v.get('outline_status') == 'invalid-index' for v in values):
         issues.append('invalid-point')
+    if any(v.get('adjustment', {}).get('status') in
+           {'missing-store', 'outer-out-of-range', 'inner-out-of-range'} for v in values):
+        issues.append('invalid-variation-reference')
     if all(v['format'] == 1 for v in values):
         coords = [v['design_coordinate'] for v in values]
         if any(a >= b for a, b in zip(coords, coords[1:])):
@@ -150,6 +169,9 @@ def render(data):
              f"SHA-256 {meta['sha256']}   face {meta['face']}",
              f"GDEF coverage {summary['GDEF_coverage']}   direct GSUB outputs {summary['type4_outputs']}   "
              f"{summary['scope']} scope {summary['scope_rows']}   shown {len(data['rows'])}"]
+    if 'harfbuzz' in data:
+        hb = data['harfbuzz']
+        lines.append(f"HarfBuzz {hb['version']}   {hb['direction']}   scale {hb['scale']}   axes {hb['axes']}")
     for r in data['rows']:
         issues = ', '.join(r['findings']) or 'aligned'
         lines.extend(['', f"{r['glyph']}  gid {r['gid']}  [{issues}]",
@@ -161,6 +183,9 @@ def render(data):
             path = f"L{s['lookup']}/S{s['subtable']}/R{s['rule_in_set']}"
             ext = ' ext7→4' if s['extension'] else ' type4'
             lines.append(f"  GSUB      {path}{ext} {tags}  |  " + ' + '.join(s['components']))
+        if 'harfbuzz' in r:
+            result = r['harfbuzz']
+            lines.append(f"  HarfBuzz  {result['positions']} du  |  {result['comparison']}")
         if not r['sources']:
             lines.append('  GSUB      no direct type4 source')
     return '\n'.join(lines) + '\n'
@@ -182,6 +207,25 @@ def write_output(text, target, source):
             temp.unlink(missing_ok=True)
 
 
+def design_axes(font, entries):
+    axes = {axis.axisTag: axis for axis in font['fvar'].axes} if 'fvar' in font else {}
+    values = {tag: axis.defaultValue for tag, axis in axes.items()}
+    seen = set()
+    for entry in entries:
+        tag, sep, raw = entry.partition('=')
+        if not sep or tag not in axes:
+            raise ValueError(f'unknown axis or invalid TAG=value: {entry!r}; available: {list(axes)}')
+        if tag in seen:
+            raise ValueError(f'repeated axis: {tag!r}')
+        value = float(raw)
+        axis = axes[tag]
+        if not math.isfinite(value) or not axis.minValue <= value <= axis.maxValue:
+            raise ValueError(f'{tag} outside [{axis.minValue}, {axis.maxValue}]')
+        values[tag] = value
+        seen.add(tag)
+    return values
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('font', type=Path)
@@ -190,15 +234,24 @@ def main():
                    help='all also includes type 4 compositions without a ligature feature or GDEF evidence')
     p.add_argument('--glyph', help='exact glyph name in the selected scope')
     p.add_argument('--findings-only', action='store_true', help='only records with one or more findings')
+    p.add_argument('--harfbuzz', choices=['ltr', 'rtl', 'ttb', 'btt'],
+                   help='ask the local HarfBuzz library for unshaped carets in this direction')
+    p.add_argument('--axis', action='append', default=[], metavar='TAG=VALUE',
+                   help='HarfBuzz user-space variation coordinate; repeatable (other axes use defaults)')
     p.add_argument('--format', choices=['text', 'json'], default='text')
     p.add_argument('-o', '--output', type=Path, help='save a UTF-8 report (default stdout)')
     args = p.parse_args()
     try:
+        if args.axis and not args.harfbuzz:
+            raise ValueError('--axis requires --harfbuzz DIRECTION')
         blob = args.font.read_bytes()
         if args.face < 0 or (blob[:4] != b'ttcf' and args.face != 0):
             raise ValueError('face index out of range')
         with TTFont(BytesIO(blob), fontNumber=args.face) as font:
             rows, summary = inspect(font, scope=args.scope)
+            if args.harfbuzz:
+                axes = design_axes(font, args.axis)
+                glyph_count = len(font.getGlyphOrder())
             meta = {'file': args.font.name, 'face': args.face, 'sha256': sha256(blob).hexdigest(),
                     'name': (font['name'].getBestFullName() if 'name' in font else None) or args.font.name,
                     'units_per_em': font['head'].unitsPerEm}
@@ -206,10 +259,16 @@ def main():
             rows = [r for r in rows if r['glyph'] == args.glyph]
             if not rows:
                 raise ValueError(f'glyph {args.glyph!r} absent from scope {args.scope!r}')
+        runtime = None
+        if args.harfbuzz:
+            from hb_carets import compare
+            runtime = compare(rows, blob, args.face, glyph_count, meta['units_per_em'], args.harfbuzz, axes)
         if args.findings_only:
             rows = [r for r in rows if r['findings']]
         summary['shown_findings'] = dict(sorted(Counter(f for r in rows for f in r['findings']).items()))
         data = {'schema': 1, 'font': meta, 'summary': summary, 'rows': rows}
+        if runtime is not None:
+            data['harfbuzz'] = runtime
         out = json.dumps(data, ensure_ascii=False, indent=2) + '\n' if args.format == 'json' else render(data)
         write_output(out, args.output, args.font)
     except Exception as exc:

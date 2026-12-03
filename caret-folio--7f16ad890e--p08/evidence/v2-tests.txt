@@ -1,0 +1,8 @@
+GDEF 0x10002, 4/17: missing-store; findings=['invalid-variation-reference']
+GDEF 0x10002, 65535/65535: no-variation; findings=[]
+GDEF 0x10003, 1/0: outer-out-of-range; findings=['invalid-variation-reference']
+GDEF 0x10003, 0/1: inner-out-of-range; findings=['invalid-variation-reference']
+GDEF 0x10003, 65535/0: outer-out-of-range; findings=['invalid-variation-reference']
+GDEF 0x10003, 0/65535: inner-out-of-range; findings=['invalid-variation-reference']
+GDEF 0x10003, 0/0: valid; findings=[]
+GDEF 0x10003, 65535/65535: no-variation; findings=[]

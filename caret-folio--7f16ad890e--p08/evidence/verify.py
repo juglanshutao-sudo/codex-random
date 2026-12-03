@@ -69,7 +69,7 @@ with TemporaryDirectory() as tmp:
     points[0].CaretValuePoint = 65535
     font.save(derived)
     row = report(derived, '--glyph', 'f_f_i')['rows'][0]
-    assert row['carets'][1]['adjustment'] == {'kind': 'variation-index', 'outer': 2, 'inner': 3}
+    assert row['carets'][1]['adjustment'] == {'kind': 'variation-index', 'outer': 2, 'inner': 3, 'status': 'missing-store'}
     assert 'invalid-point' in row['findings']
     del font['GDEF']
     font.save(derived)
