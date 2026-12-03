@@ -51,3 +51,9 @@ python lab.py trace --threshold 1 --slope 1.2 --fit-slope 0.6 --guess 0.45 --lap
 - [V0 核验](evidence/v0.txt)、[CLI 核验](evidence/cli-check.txt)、[导出重建](evidence/audit.txt) 和 [阶段记录](evidence/iterations.md) 可分别复跑 `python verify.py`、`python check_cli.py`、`python audit.py`。这些是项目内验证，独立评审另行记录。
 
 负责人为 P02。源码和自生成数据采用 [MIT 许可](LICENSE)。NumPy 采用 BSD-3-Clause，Matplotlib 使用其 PSF 派生许可证；依赖由各自发行源提供。项目不包含参考文献正文或 PsychoPy 代码。
+
+## 独立审查后的修正与追加分析
+
+V2 修正接近水平但仍单调的似然曲线在 1e−12 容差下被报为并列的问题，按实际网格最大值判定并列。种子 17、斜率 1e−12、一次正确反应现在返回下界 0。[回归记录](evidence/v2/tiny-slope.json)
+
+V3 将刺激范围和分析时允许的阈值范围分离。运行 `python fit_window.py --threshold 7.5 --repeats 300`。相同的 300 条轨迹保持呈现在 0–8，分析窗从 [0,8] 扩到 [−4,12] 后，命中上界从 70 次降至 0，RMSE 却从 0.932 上升至 1.081。这量化了本模拟中有限搜索窗所带来的部分优势。该对照是追加分析。[逐窗数据](evidence/v3/search-window.csv)

@@ -41,3 +41,9 @@ python verify.py
 - [先验协议](research/protocol.md)、[参照阅读](research/references.md)、[开发与验证记录](evidence/stages.md) 说明研究设计及实际边界。全部数据为确定性模型计算，单位为摩尔分数及 ΔG/(RT)。
 
 原创程序与本项目的图表采用 [MIT 许可](LICENSE)。NumPy、SciPy 使用 BSD 许可证，Matplotlib 使用 Matplotlib 许可证；仅调用其公开接口。
+
+## 独立审查后的修正与追加分析
+
+独立评审实测发现连续共切端点附近能量相减可得到负收益，三点共线网格也会被误判为已分辨。V2 用 74 位十进制精度复核近端点组成与自由能差，共线网格标记 unresolved_tie。用 1,113 项独立弦枚举校验，最大能量误差 1.78×10⁻¹⁵。
+
+V3 沿固定总体成分扫描 χ，输出相含量、两条转变线及网格判定。运行 `python path_scan.py --bulk 0.2 > path.csv`。x=0.2 的共存起点约 2.31049，局部失稳要到 3.125；两者之间，扫描逐行给出富 B 相份额。模型采用无量纲的对称正规溶液，不能直接给出实际材料温度。[路径数据](evidence/v3/path.csv)

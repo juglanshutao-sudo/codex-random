@@ -1,11 +1,23 @@
 {
-  "batch_id":"20261202-856be5fa6d","project_id":"20261202-856be5fa6d-P01",
-  "title":"共存线与失稳线之间","category":"F",
-  "core_mechanism":"对称正规溶液的离散自由能下凸包和杠杆混合，与连续共切端点及局部曲率判据对照",
-  "keywords":["相平衡","共切线","正规溶液","杠杆定则","spinodal","亚稳区","convex hull"],
-  "version":"V1","status":"awaiting_independent_review",
-  "run":"python phase.py query --chi 2.5 --nodes 51 --bulk 0.2",
-  "demo":"demo/phase-map.png","review":null,
-  "conclusion":"χ=2.1、2.5、3.5 时，负曲率判据漏掉连续共存区宽度的 41.13%、37.05%、29.17%。",
-  "scope":"对称二元平均场正规溶液、连续成分均匀测度、等温无界面能平衡。"
+  "batch_id": "20261202-856be5fa6d",
+  "project_id": "20261202-856be5fa6d-P01",
+  "title": "共存线与失稳线之间",
+  "category": "F",
+  "core_mechanism": "对称正规溶液的离散自由能下凸包和杠杆混合，与连续共切端点及局部曲率判据对照",
+  "keywords": [
+    "相平衡",
+    "共切线",
+    "正规溶液",
+    "杠杆定则",
+    "spinodal",
+    "亚稳区",
+    "convex hull"
+  ],
+  "version": "3.0-rc1",
+  "status": "V2 修正与 V3 深化已实施，独立终验中",
+  "run": "python phase.py query --chi 2.5 --nodes 51 --bulk 0.2",
+  "demo": "demo/phase-map.png",
+  "review": null,
+  "conclusion": "χ=2.1、2.5、3.5 时，负曲率判据漏掉连续共存区宽度的 41.13%、37.05%、29.17%。",
+  "scope": "对称二元平均场正规溶液、连续成分均匀测度、等温无界面能平衡。"
 }
