@@ -15,4 +15,4 @@
 | examples/w3c-diamond.nt | test020-in.nq | fdc56ad22cbe5f590da7b7bd537d57b3bbc072f0aebb35c04a9d620344062cfb |
 | examples/w3c-diamond-relabeled.nt | test020-rdfc10.nq | c8136cd87e6ef2a278f2f3e017f5aabff154ab5d6a4793b4564bafb1728e71fb |
 
-仓库的文档使用 W3C Software and Document License。测试目录有单独的许可声明，这两个文件采用其提供的 W3C 3-clause BSD 选项。另两个环样本为本项目生成。运行环境为 Python 标准库，无新增第三方运行依赖。RDFLib 仅作方法参照，无源码复制。[上游测试许可](examples/W3C-TEST-LICENCE.md) · [BSD 许可全文](examples/W3C-BSD.txt)
+仓库的文档使用 W3C Software and Document License。测试目录有单独的许可声明，这两个文件采用其提供的 W3C 3-clause BSD 选项。环样本由本项目生成。三棱柱和 K₃,₃ 样本根据仓内独立评审的图定义重建。运行环境为 Python 标准库，无新增第三方运行依赖。RDFLib 仅作方法参照，无源码复制。[上游测试许可](examples/W3C-TEST-LICENCE.md) · [BSD 许可全文](examples/W3C-BSD.txt)
