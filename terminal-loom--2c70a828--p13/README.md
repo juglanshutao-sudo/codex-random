@@ -38,3 +38,16 @@ python -B verify.py
 * 阅读 TCell v2 的 TParm 和 TPuts 接口。前者运行 cup/setaf 参数程序，后者负责设备延时；此处专注前者。未运行 Go 项目。[TCell terminfo](https://pkg.go.dev/github.com/gdamore/tcell/v2/terminfo#Terminfo.TParm)
 
 Python 采用 PSF License；系统 ncurses 采用其开源宽松许可证；没有打包第三方库和整个 terminfo 数据库。近邻 stack-contours 研究求值顺序，reverse-leaf 恢复执行状态，本作使用可以直接与系统终端工具逐字节对照的领域程序。负责人 /root/p13，项目为批次 20261202-2c70a828 的 P13。阶段实测与剩余问题见 [研发记录](STAGES.md)。
+
+## 找出哪条分支改变了输出
+
+先比较两个真实颜色模式，再反查输出字节。现成轨迹足以离线运行这两条命令。
+
+```sh
+python -B inspect_trace.py examples/color7.jsonl --compare evidence/color16.jsonl
+python -B inspect_trace.py evidence/color16.jsonl --byte 3
+```
+
+颜色 7 和 16 的第一次路径分歧发生在程序偏移 13 的 %t，分别走向 15 和 23。第一个不相同的**输出**在下标 3。颜色 7 的这个字节源于偏移 19 的数字输出，颜色 16 的同一位置来自另一条指令。单个查询给出产生该字节的指令、进出栈、该指令占据的输出范围与此前走过的分支。查询器检查事件间的偏移连续性，给出损坏行号；独立 JSONL 没有原程序和终点签名，无法认证来源或证明未截去完整的末尾事件。[差异报告](evidence/v3/color-fork.json) · [反查示例](evidence/v3/output-byte3.json)
+
+`python -B verify_terminals.py` 在各自独立进程中装入 vt100、linux、screen-256color 和 xterm-256color，分别捕获系统 tparm 与 tput 的字节。vt100 / cup(2,9) 的参数结果有 11 字节，含 $<5>；本机 tput 输出 7 字节。程序没有向终端硬件发包。验证覆盖 6 个样例中全部 50 个输出位置。[实机记录](evidence/v3/terminals.json)
