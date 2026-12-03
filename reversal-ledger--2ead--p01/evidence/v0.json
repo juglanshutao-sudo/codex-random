@@ -1,0 +1,67 @@
+{
+  "grid": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "continuation_length": 3,
+  "units": [
+    {
+      "unit": [
+        0,
+        1
+      ],
+      "paths": 64,
+      "weight_l1": 0,
+      "max_path_error": 0
+    },
+    {
+      "unit": [
+        0,
+        2
+      ],
+      "paths": 64,
+      "weight_l1": 0,
+      "max_path_error": 0
+    },
+    {
+      "unit": [
+        0,
+        3
+      ],
+      "paths": 64,
+      "weight_l1": 0,
+      "max_path_error": 0
+    },
+    {
+      "unit": [
+        1,
+        2
+      ],
+      "paths": 64,
+      "weight_l1": 0,
+      "max_path_error": 0
+    },
+    {
+      "unit": [
+        1,
+        3
+      ],
+      "paths": 64,
+      "weight_l1": 0,
+      "max_path_error": 0
+    },
+    {
+      "unit": [
+        2,
+        3
+      ],
+      "paths": 64,
+      "weight_l1": 0,
+      "max_path_error": 0
+    }
+  ],
+  "total_sequences": 384,
+  "total_predictions": 1152
+}

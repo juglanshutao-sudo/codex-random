@@ -1,0 +1,106 @@
+{
+  "qubits": 1,
+  "pauli_order": "q0 first",
+  "initial": [
+    "+Z"
+  ],
+  "steps": [
+    {
+      "line": 3,
+      "op": "H",
+      "qubits": [
+        0
+      ],
+      "joint": "1",
+      "generators": [
+        "+X"
+      ]
+    },
+    {
+      "line": 4,
+      "op": "S",
+      "qubits": [
+        0
+      ],
+      "joint": "1",
+      "generators": [
+        "+Y"
+      ]
+    },
+    {
+      "line": 5,
+      "op": "H",
+      "qubits": [
+        0
+      ],
+      "joint": "1",
+      "generators": [
+        "-Y"
+      ]
+    },
+    {
+      "line": 6,
+      "op": "M",
+      "qubits": [
+        0
+      ],
+      "conditional": {
+        "0": "1/2",
+        "1": "1/2"
+      },
+      "outcome": 1,
+      "joint": "1/2",
+      "generators": [
+        "-Z"
+      ]
+    },
+    {
+      "line": 7,
+      "op": "M",
+      "qubits": [
+        0
+      ],
+      "conditional": {
+        "1": "1"
+      },
+      "outcome": 1,
+      "joint": "1/2",
+      "generators": [
+        "-Z"
+      ]
+    },
+    {
+      "line": 8,
+      "op": "H",
+      "qubits": [
+        0
+      ],
+      "joint": "1/2",
+      "generators": [
+        "-X"
+      ]
+    },
+    {
+      "line": 9,
+      "op": "M",
+      "qubits": [
+        0
+      ],
+      "conditional": {
+        "0": "1/2",
+        "1": "1/2"
+      },
+      "outcome": 0,
+      "joint": "1/4",
+      "generators": [
+        "+Z"
+      ]
+    }
+  ],
+  "status": "complete",
+  "path": "10",
+  "joint": "1/4",
+  "generators": [
+    "+Z"
+  ]
+}

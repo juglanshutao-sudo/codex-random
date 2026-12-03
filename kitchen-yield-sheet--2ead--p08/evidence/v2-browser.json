@@ -1,0 +1,41 @@
+{
+  "desktop": {
+    "viewport": [
+      1280,
+      850
+    ],
+    "export_rows": 11,
+    "restored_factor_source": "教学称量表 T-07",
+    "tested": [
+      "portion validation",
+      "pack size",
+      "custom yield",
+      "reload",
+      "reopen",
+      "CSV parse",
+      "JSON import and invalid rollback",
+      "keyboard dialog",
+      "own two-ingredient recipe",
+      "same name and incompatible unit rejection",
+      "catalogue migration",
+      "merge across recipes",
+      "edit and restore custom recipe",
+      "CSV includes scaled quantities"
+    ]
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "tested": [
+      "touch menu jump",
+      "mobile recipe editor",
+      "deselect",
+      "empty order",
+      "can purchase",
+      "no horizontal overflow"
+    ]
+  },
+  "page_errors_or_failed_requests": []
+}

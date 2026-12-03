@@ -1,0 +1,20 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tone.py examples/baseline.csv --target examples/target.csv --reprint examples/reprint.csv --out /tmp/tmph2pj03i3/v3-example
+SIM-B01  |  7 nodes  |  /tmp/tmph2pj03i3/v3-example/lut.csv
+Paired interior 5/5 • max error 11.300 → 0.774 pp (improved)
+Leave-one-sheet-out • largest full-grid plate shift -0.237 pp at 75% without S1.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verify_lut.py /tmp/tmph2pj03i3/v3-example
+7 exported nodes checked | max forward residual 0 pp
+Matched 6 archived files.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tone.py examples/gracol/reference.csv --out /tmp/tmph2pj03i3/v3-reference
+TR006-reference  |  21 nodes  |  /tmp/tmph2pj03i3/v3-reference/lut.csv
+No paired reprint interior measurements; predicted_pct is model output.
+No comparable full-grid sheet omission; see sensitivity.csv for coverage.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verify_lut.py /tmp/tmph2pj03i3/v3-reference
+21 exported nodes checked | max forward residual 1.42e-14 pp
+Matched 6 archived files.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python tone.py examples/baseline.csv --target examples/near-nodes.csv --out /tmp/tmph2pj03i3/near
+SIM-B01  |  4 nodes  |  /tmp/tmph2pj03i3/near/lut.csv
+No paired reprint interior measurements; predicted_pct is model output.
+Leave-one-sheet-out • largest full-grid plate shift +0.075 pp at 50% without S3.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verify_lut.py /tmp/tmph2pj03i3/near
+4 exported nodes checked | max forward residual 0 pp

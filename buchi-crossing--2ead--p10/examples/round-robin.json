@@ -1,0 +1,13 @@
+{
+  "alphabet": ["tick"],
+  "left": {
+    "states": ["start","turn-L","turn-R"],
+    "initial": ["start"], "accepting": ["turn-L"],
+    "transitions": [["start","tick","turn-L"], ["turn-L","tick","turn-R"], ["turn-R","tick","start"]]
+  },
+  "right": {
+    "states": ["start","turn-L","turn-R"],
+    "initial": ["start"], "accepting": ["turn-R"],
+    "transitions": [["start","tick","turn-L"], ["turn-L","tick","turn-R"], ["turn-R","tick","start"]]
+  }
+}

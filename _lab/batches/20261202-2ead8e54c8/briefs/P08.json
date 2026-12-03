@@ -1,0 +1,51 @@
+{
+  "slug": "kitchen-yield-sheet",
+  "title": "净料采购单",
+  "purpose": "学校食堂备餐人员把多道菜的净料需要量换算为同一采购形态的批量采购单。",
+  "action": "选菜单与餐数，匹配每道菜的净料形态和供货形态，审查逐行换算后按供应品合并，选择购买增量并导出备料单。",
+  "mechanism": "按配方份数缩放，以含方向和单位的出成率反算采购品；用有理数保留逐行未舍入数量，跨菜式按采购料号合并后按包装进位，反算余量。",
+  "io": "输入固定配方、分餐数、商品规格和净料出成表；输出逐菜净料、逐行采购当量、合并包装数量、结余与每行采用的出成来源。",
+  "differences": "binround 根据库存上下限补货；这里先由不同备餐形态、配方人数和采购形态建立可追溯换算，再合并取整。",
+  "risk": "同种蔬菜有多种净料形态，容量与重量之间缺乏品种专属换算。",
+  "validation": "复算 USDA 西瓜 2 磅÷0.61、按半磅进位至 3.5 磅及茄子 10÷0.81 示例；两道菜合并产生不同采购量，区分同名不同形态、容量重量不匹配及重复因子。",
+  "conditions": "须提供配方原始人数、采购包装、人工选择或明确给定的商品出成率；附教学用数据及原出处。",
+  "difficulties": [
+    "匹配实际备料形态与采购规格，防止已经是净料的食材再扣一次损耗",
+    "精确区分逐菜数量和合并后的订货增量，保留包装产生的剩余量"
+  ],
+  "requirements": [
+    "支持声明的重量、数量、包装和特定食品换算",
+    "离线保存、重新运行和导出菜单采购单，仅处理数量，无营养合规推断"
+  ],
+  "refs": [
+    {
+      "name": "USDA Food Buying Guide Appendix B",
+      "url": "https://foodbuyingguide.fns.usda.gov/Appendix/ResourceAppendixB",
+      "comparison": "检查西瓜、苹果和西兰花的采购反算实例。软件须复现西瓜的未舍入 2/0.61 与 3.5 磅订购量。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    },
+    {
+      "name": "USDA Recipe Analysis Workbook / Appendix A",
+      "url": "https://foodbuyingguide.fns.usda.gov/Appendix/ResourceAppendixA",
+      "comparison": "查阅茄子及罐装豆类示例，工作表仅在备料形态需转换时用出成率，采购单位和备料形态应可复核。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    },
+    {
+      "name": "California DSS Food Buying Guide and In-House Yield",
+      "url": "https://cdss.ca.gov/cacfp/resources/fbg-yield-tables-and-in-house-yield",
+      "comparison": "查阅采购估算和厨房实测出成率的程序，允许将有出处的本地记录与表列记录区别保存。",
+      "access": "官方资料正文或 PDF 已阅读，未运行参考软件。"
+    }
+  ],
+  "demand": {
+    "source": "California DSS 实务需求",
+    "url": "https://cdss.ca.gov/cacfp/resources/fbg-yield-tables-and-in-house-yield",
+    "evidence": "其生产规划明确需要依据实测或表列出成率估计订货量、控制成本、减少浪费，并备足份数。"
+  },
+  "category": "C",
+  "value": "实际需求",
+  "selection": "selected",
+  "group": "needs",
+  "slot": "P08",
+  "directory": "kitchen-yield-sheet--2ead--p08"
+}

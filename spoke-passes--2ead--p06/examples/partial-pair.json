@@ -1,0 +1,135 @@
+{
+  "format": "spoke-passes/1",
+  "name": "交错缺测 · 配对演练",
+  "band": 10,
+  "targets": {
+    "L": null,
+    "R": 110
+  },
+  "tables": [
+    {
+      "id": "DEMO-01",
+      "instrument": "练习张力计 A",
+      "material": "圆钢丝",
+      "diameter": "2.0 mm",
+      "source": "本项目自建演练表，不能用于实体车轮",
+      "version": "1.0",
+      "points": [
+        [
+          10,
+          40
+        ],
+        [
+          15,
+          65
+        ],
+        [
+          20,
+          90
+        ],
+        [
+          25,
+          115
+        ],
+        [
+          30,
+          140
+        ]
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "name": "初测",
+      "basis": {
+        "wheel": "演练 8H / B",
+        "origin": "气嘴后第一孔",
+        "view": "传动侧观察",
+        "direction": "顺时针",
+        "sides": "LRLRLRLR"
+      },
+      "setup": {
+        "L": {
+          "instrument": "练习张力计 A",
+          "material": "圆钢丝",
+          "diameter": "2.0 mm",
+          "table": "DEMO-01"
+        },
+        "R": {
+          "instrument": "练习张力计 A",
+          "material": "圆钢丝",
+          "diameter": "2.0 mm",
+          "table": "DEMO-01"
+        }
+      },
+      "readings": [
+        {
+          "pos": 1,
+          "raw": 10
+        },
+        {
+          "pos": 2,
+          "raw": 18
+        },
+        {
+          "pos": 3,
+          "raw": 20
+        },
+        {
+          "pos": 4,
+          "raw": 22
+        },
+        {
+          "pos": 5,
+          "raw": 30
+        }
+      ]
+    },
+    {
+      "name": "调整后",
+      "basis": {
+        "wheel": "演练 8H / B",
+        "origin": "气嘴后第一孔",
+        "view": "传动侧观察",
+        "direction": "顺时针",
+        "sides": "LRLRLRLR"
+      },
+      "setup": {
+        "L": {
+          "instrument": "练习张力计 A",
+          "material": "圆钢丝",
+          "diameter": "2.0 mm",
+          "table": "DEMO-01"
+        },
+        "R": {
+          "instrument": "练习张力计 A",
+          "material": "圆钢丝",
+          "diameter": "2.0 mm",
+          "table": "DEMO-01"
+        }
+      },
+      "readings": [
+        {
+          "pos": 3,
+          "raw": 20
+        },
+        {
+          "pos": 5,
+          "raw": 30
+        },
+        {
+          "pos": 6,
+          "raw": 19
+        },
+        {
+          "pos": 7,
+          "raw": 30
+        },
+        {
+          "pos": 8,
+          "raw": 23
+        }
+      ]
+    }
+  ]
+}

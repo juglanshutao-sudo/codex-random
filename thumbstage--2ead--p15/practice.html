@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="stage.css"><link rel="stylesheet" href="practice.css"><title>试握书口 · 第三个拇指印</title>
+<script src="leaves.js" defer></script><script src="geometry.js" defer></script><script src="practice.js" defer></script></head>
+<body><header><div class="mast wrap"><a href="index.html" class="wordmark">← Thumbstage</a><nav><a href="index.html">回到舞台</a><a class="printLink" href="print.html">裁切纸样 ↗</a></nav></div></header>
+<main class="wrap lesson"><section class="intro"><div><p class="kicker">翻叶练习</p><h1>试握书口</h1></div><p class="deck">右手固定一个高度，左手向左翻。<br>看看哪几张一起走，哪一张留下。</p></section>
+<div class="lessonMode"><label for="mode">桌上的书</label><select id="mode"><option value="full">全册 · 25 叶</option><option value="sample">原大试片 · 7 叶</option><option value="swapped">错装试片 · 01 与 02 反序</option></select><a href="sample.html">打印一张七叶试片 ↗</a></div><div class="practiceBar"><fieldset class="choose"><legend>右书口握点</legend><div><button data-choice="0">上 · 水脊</button><button data-choice="1">中 · 队列</button><button data-choice="2">下 · 月光</button></div></fieldset><span id="round" aria-live="polite"></span></div>
+<section class="tray"><h2 id="heading">手指碰到哪一叶？</h2><p id="hint"></p><div class="packet" id="packet"></div></section>
+<section class="response" aria-labelledby="prompt"><div><h2 id="prompt">这叠向左翻后，右侧露出哪张正面？</h2><p id="feedback" role="status"></p></div><div id="answers"></div></section>
+<section id="repair" hidden><p id="diagnosis"></p><button id="restore">重新排成 00 至 06</button></section>
+</main></body></html>

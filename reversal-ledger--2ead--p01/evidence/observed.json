@@ -1,0 +1,136 @@
+{
+  "grid": [
+    0,
+    1,
+    2
+  ],
+  "saturation": 4,
+  "observations": [
+    [
+      0,
+      0,
+      -4
+    ],
+    [
+      0,
+      1,
+      -2
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      4
+    ]
+  ],
+  "cells": [
+    {
+      "lo": 0,
+      "hi": 1,
+      "estimate": 1,
+      "truth": null,
+      "error": null,
+      "needs": []
+    },
+    {
+      "lo": 0,
+      "hi": 2,
+      "estimate": 2,
+      "truth": null,
+      "error": null,
+      "needs": []
+    },
+    {
+      "lo": 1,
+      "hi": 2,
+      "estimate": 1,
+      "truth": null,
+      "error": null,
+      "needs": []
+    }
+  ],
+  "steps": [
+    {
+      "path": "loop",
+      "step": 0,
+      "field": 0,
+      "truth": null,
+      "predicted": -4,
+      "baseline": -4,
+      "error": null,
+      "baseline_error": null,
+      "needs": []
+    },
+    {
+      "path": "loop",
+      "step": 1,
+      "field": 1,
+      "truth": null,
+      "predicted": -2,
+      "baseline": 0,
+      "error": null,
+      "baseline_error": null,
+      "needs": []
+    },
+    {
+      "path": "loop",
+      "step": 2,
+      "field": 1,
+      "truth": null,
+      "predicted": -2,
+      "baseline": 0,
+      "error": null,
+      "baseline_error": null,
+      "needs": []
+    },
+    {
+      "path": "loop",
+      "step": 3,
+      "field": 2,
+      "truth": null,
+      "predicted": 4,
+      "baseline": 4,
+      "error": null,
+      "baseline_error": null,
+      "needs": []
+    },
+    {
+      "path": "loop",
+      "step": 4,
+      "field": 1,
+      "truth": null,
+      "predicted": 2,
+      "baseline": 0,
+      "error": null,
+      "baseline_error": null,
+      "needs": []
+    }
+  ],
+  "metrics": {
+    "known_cells": 3,
+    "total_cells": 3,
+    "known_weight_l1": null,
+    "full_weight_l1": null,
+    "known_negative_mass": 0,
+    "full_negative_mass": 0,
+    "predicted_steps": 5,
+    "total_steps": 5,
+    "paired_steps": 0,
+    "paired_max_error": null,
+    "paired_baseline_max_error": null
+  }
+}

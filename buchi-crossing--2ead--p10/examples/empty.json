@@ -1,0 +1,11 @@
+{
+  "alphabet": ["a", "b"],
+  "left": {
+    "states": ["A", "B", "dead"], "initial": ["A"], "accepting": ["A", "dead"],
+    "transitions": [["A","a","A"], ["A","b","B"], ["B","b","B"], ["B","a","dead"]]
+  },
+  "right": {
+    "states": ["start", "A", "B", "dead"], "initial": ["start"], "accepting": ["B", "dead"],
+    "transitions": [["start","a","A"], ["A","a","A"], ["start","b","B"], ["B","b","B"], ["B","a","dead"]]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "edge_changed": true,
+  "before": {
+    "schema": 1,
+    "kind": "2+2",
+    "chains": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ]
+  },
+  "after": {
+    "schema": 1,
+    "kind": "intervals",
+    "intervals": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        1,
+        1
+      ],
+      "C": [
+        2,
+        2
+      ],
+      "D": [
+        3,
+        3
+      ]
+    }
+  },
+  "reachability_added": [
+    [
+      "A",
+      "C"
+    ],
+    [
+      "A",
+      "D"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "B",
+      "D"
+    ]
+  ],
+  "reachability_removed": []
+}

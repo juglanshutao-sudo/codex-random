@@ -1,0 +1,18 @@
+test_all_three_vertex_edits (test_edit_delta.EditDeltaTests.test_all_three_vertex_edits) ... ok
+test_external_certificate_cli (test_explain.ExplainTests.test_external_certificate_cli) ... ok
+test_obstruction_original_paths (test_explain.ExplainTests.test_obstruction_original_paths) ... ok
+test_other_certificates (test_explain.ExplainTests.test_other_certificates) ... ok
+test_shortest_then_declaration_order (test_explain.ExplainTests.test_shortest_then_declaration_order) ... ok
+test_closed_touching_and_duplicates (test_studio.StudioTests.test_closed_touching_and_duplicates) ... ok
+test_edit_closure_deltas (test_studio.StudioTests.test_edit_closure_deltas) ... ok
+test_exhaustive_five (test_studio.StudioTests.test_exhaustive_five) ... ok
+test_exhaustive_three_directed (test_studio.StudioTests.test_exhaustive_three_directed) ... ok
+test_original_record (test_studio.StudioTests.test_original_record) ... ok
+test_tampering (test_studio.StudioTests.test_tampering) ... ok
+test_validation_and_process_boundary (test_studio.StudioTests.test_validation_and_process_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.564s
+
+OK
+5 点枚举：1024 个候选，357 个不同闭包，{'2+2': 131, 'intervals': 893}

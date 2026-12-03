@@ -1,0 +1,21 @@
+test_bell_replay (tests.test_cli.UserJourney.test_bell_replay) ... ok
+test_header_only_and_little_endian (tests.test_cli.UserJourney.test_header_only_and_little_endian) ... ok
+test_input_errors (tests.test_cli.UserJourney.test_input_errors) ... ok
+test_no_tree_expansion (tests.test_cli.UserJourney.test_no_tree_expansion) ... ok
+test_all_branches_and_generators (tests.test_oracle.Oracle.test_all_branches_and_generators) ... statevector audit (seed 902891): {'circuits': 101, 'leaves': 440, 'step_checks': 10929}
+ok
+test_bell (tests.test_pauli.SignChecks.test_bell) ... ok
+test_full_pauli_products_on_basis (tests.test_pauli.SignChecks.test_full_pauli_products_on_basis) ... ok
+test_single_qubit_conjugation (tests.test_pauli.SignChecks.test_single_qubit_conjugation) ... ok
+test_all_reachable_prefixes (tests.test_verify.IndependentReplay.test_all_reachable_prefixes) ... independent letter replay verified 779 traces
+ok
+test_cli_checks (tests.test_verify.IndependentReplay.test_cli_checks) ... ok
+test_tampering (tests.test_verify.IndependentReplay.test_tampering) ... rejected 16 targeted trace alterations
+ok
+test_four_qubit_both_histories (tests.test_witness.Witness.test_four_qubit_both_histories) ... ok
+test_y_witness_before_fork (tests.test_witness.Witness.test_y_witness_before_fork) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.032s
+
+OK

@@ -1,0 +1,61 @@
+{
+  "four": {
+    "global_cost_histogram": {
+      "0": 1248,
+      "1": 48
+    },
+    "fixed_cost_histogram": {
+      "0": 1398,
+      "1": 1332,
+      "2": 858,
+      "3": 252,
+      "4": 48
+    },
+    "comparisons": 5184,
+    "mismatches": 0
+  },
+  "larger": {
+    "6/uniform": {
+      "cost_histogram": {
+        "0": 59,
+        "1": 5
+      },
+      "maximum_branch_calls": 149
+    },
+    "6/mutual_01": {
+      "cost_histogram": {
+        "0": 61,
+        "1": 3
+      },
+      "maximum_branch_calls": 45
+    },
+    "8/uniform": {
+      "cost_histogram": {
+        "0": 59,
+        "1": 5
+      },
+      "maximum_branch_calls": 982
+    },
+    "8/mutual_01": {
+      "cost_histogram": {
+        "0": 60,
+        "1": 4
+      },
+      "maximum_branch_calls": 343
+    },
+    "10/uniform": {
+      "cost_histogram": {
+        "0": 14,
+        "1": 2
+      },
+      "maximum_branch_calls": 7182
+    },
+    "10/mutual_01": {
+      "cost_histogram": {
+        "0": 15,
+        "1": 1
+      },
+      "maximum_branch_calls": 3531
+    }
+  }
+}

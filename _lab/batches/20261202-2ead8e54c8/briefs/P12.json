@@ -1,0 +1,43 @@
+{
+  "slug": "elimination-bags",
+  "title": "消元序与树分解检验台",
+  "category": "G",
+  "value": "图算法教学。PACE 挑战定义了真实图与可互操作的分解格式和有效性验证流程。",
+  "purpose": "图算法学习者找出一张小图的最小树宽，比较一个自选消元顺序造成的填边，并检查树分解证书。",
+  "action": "输入小图或 PACE .gr，试排消元序，显示每步新增边、袋集合与当前宽度，再求精确最优顺序并导出可校验的 .td。",
+  "mechanism": "消去顶点会在邻居间补齐团；精确模式按已消除顶点集合做子集动态规划，恢复最优顺序，再构造每个顶点消去时的袋和父袋。独立证书检查器验证图覆盖和 running intersection。",
+  "io": "无向小图与可选顶点顺序 → 填边回放、给定顺序上界、精确树宽、最优次序和 PACE 树分解。",
+  "differences": [
+    "20261201-a91b87-P13 Live Range 的图上目标是分配寄存器着色，本题用填充消元及树分解最小化袋宽。",
+    "20261201-891262b57f-P14 Forest Witness 的树是语法推导森林，本题输出原图顶点的袋树并验证连通出现性质。"
+  ],
+  "difficulties": [
+    "对子集动态规划，要正确重建经已消除集合连通的残余邻居，避免误把某一条历史消元序当作唯一状态。",
+    "断开图和孤立点的分解仍要连接成一棵树；覆盖全部顶点、边并保证每个顶点出现的袋形成连通子树。"
+  ],
+  "risk": "精确算法的时间空间随顶点数指数增长，必须依据试跑实测固定可行上限并清楚标出启发式上界。",
+  "validation": "对小图用全排列消元作独立精确值，对路径、环、团、孤点和断开图做已知答案测试；向证书注入漏边、断开的同名顶点袋、错误宽度，必须逐条拒绝；min-fill 是上界基准。",
+  "dependencies": "Python 3 标准库，小图子集预算；外部验证可选用 PACE td-validate。",
+  "refs": [
+    {
+      "name": "PACE 2017 Treewidth",
+      "url": "https://pacechallenge.org/2017/treewidth/",
+      "insight": "读取 .gr/.td 示例及树宽、边覆盖、袋连通定义，用于互操作验收。"
+    },
+    {
+      "name": "NetworkX treewidth_min_fill_in",
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.approximation.treewidth.treewidth_min_fill_in.html",
+      "insight": "读取最少填边选择准则，设作可比较的启发式基线。"
+    },
+    {
+      "name": "td-validate",
+      "url": "https://github.com/holgerdell/td-validate",
+      "insight": "读取 .gr 与 .td 独立验证器的入口和小图自动测试用途；分解有效性与最优性分别验证。"
+    }
+  ],
+  "reserve": false,
+  "novelty": "已比较共享登记及历史主目录的用途、核心机制与输入输出，此处的新意限于实验室历史。",
+  "group": "systems",
+  "slot": "P12",
+  "directory": "elimination-bags--2ead--p12"
+}

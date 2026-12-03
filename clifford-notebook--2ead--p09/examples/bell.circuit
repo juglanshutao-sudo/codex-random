@@ -1,0 +1,7 @@
+# Entangle two spins, measure one, repeat it, then ask the other.
+QUBITS 2
+H 0
+CNOT 0 1
+M 1
+M 1
+M 0
