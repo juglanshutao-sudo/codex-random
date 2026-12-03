@@ -1,11 +1,13 @@
 """Exact, one-dimensional station equations. One tick is 10^-6 of the route unit."""
 import json
+from collections import defaultdict
 import re
 from dataclasses import dataclass
 
 SCALE = 1_000_000
 NUMBER = re.compile(r"-?[0-9]{1,15}(?:\.[0-9]{1,6})?\Z")
-LABEL = re.compile(r"(-?)([0-9]{1,12})\+([0-9]{1,3}(?:\.[0-9]{1,6})?)\Z")
+MAX_BLOCK = 10**16 - 1
+LABEL = re.compile(r"(-?)([0-9]{1,16})\+([0-9]{1,3}(?:\.[0-9]{1,6})?)\Z")
 
 
 class InputError(ValueError):
@@ -119,6 +121,13 @@ class Alignment:
             lo, start, sign = hi, ahead, next_sign
         self.sections.append(Section(f"S{len(self.sections) + 1:02}", lo, self.length,
                                      start, sign, lo == 0, True))
+        # A monotone section reaches its greatest magnitude at an endpoint.
+        # Check both sides so every admitted forward label fits the inverse grammar.
+        for segment in self.sections:
+            limit = (MAX_BLOCK + 1) * self.interval * SCALE
+            if max(abs(segment.start), abs(segment.at(segment.hi))) >= limit:
+                raise InputError(f"{segment.id} exceeds the supported 16-digit station block")
+
 
     def selected(self, section):
         if not section:
@@ -176,6 +185,69 @@ class Alignment:
                  "end_side": "|".join(w["side"] for w in bw),
                  "signed": decimal(b - a), "distance": decimal(abs(b - a))}
                 for a, aw in starts.items() for b, bw in ends.items()]
+
+    def coverage(self):
+        """Sweep all closed label intervals; distinguish two sides from two physical places."""
+        starts, ends = defaultdict(list), defaultdict(list)
+        for i, segment in enumerate(self.sections):
+            left, right = sorted((segment.start, segment.at(segment.hi)))
+            starts[left].append(i)
+            ends[right].append(i)
+        events = sorted(starts.keys() | ends.keys())
+        active = set()
+        pieces = []
+        boundary = {}
+
+        def raw_for(i, marker):
+            segment = self.sections[i]
+            return segment.lo + segment.sign * (marker - segment.start)
+
+        def add(lo, hi, left_closed, right_closed, groups):
+            # The input domain has micro-unit resolution. Adjacent sections of
+            # the partition can share a result even across a one-tick open span.
+            if pieces and pieces[-1][4] == groups:
+                pieces[-1][1] = hi
+                pieces[-1][3] = right_closed
+            else:
+                pieces.append([lo, hi, left_closed, right_closed, groups])
+
+        for n, marker in enumerate(events):
+            active.update(starts.get(marker, ()))
+            colocated = defaultdict(list)
+            for i in sorted(active):
+                colocated[raw_for(i, marker)].append(i)
+            groups = tuple(tuple(sides) for sides in colocated.values())
+            boundary[marker] = groups
+            add(marker, marker, True, True, groups)
+            active.difference_update(ends.get(marker, ()))
+            if n + 1 < len(events) and events[n + 1] - marker > 1:
+                add(marker, events[n + 1], False, False,
+                    tuple((i,) for i in sorted(active)))
+
+        def edge(marker):
+            records = []
+            for group in boundary[marker]:
+                raw = raw_for(group[0], marker)
+                records.append({"raw": decimal(raw),
+                                "sides": [self.witness(self.sections[i], raw) for i in group]})
+            return records
+
+        ranges = []
+        for lo, hi, left_closed, right_closed, groups in pieces:
+            count = len(groups)
+            row = {"from_station": label(lo, self.interval), "from_included": left_closed,
+                   "to_station": label(hi, self.interval), "to_included": right_closed,
+                   "status": "gap" if count == 0 else "unique" if count == 1 else "ambiguous",
+                   "position_count": count, "witnesses": []}
+            for group in groups:
+                i = group[0]
+                row["witnesses"].append({"sections": [self.sections[j].id for j in group],
+                                         "raw_at_from": decimal(raw_for(i, lo)),
+                                         "raw_at_to": decimal(raw_for(i, hi))})
+            if not groups:
+                row["boundary_matches"] = {"from": edge(lo), "to": edge(hi)}
+            ranges.append(row)
+        return ranges
 
     def describe(self):
         return [{"section": s.id, "from_raw": decimal(s.lo), "to_raw": decimal(s.hi),

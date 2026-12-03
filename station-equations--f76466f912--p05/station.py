@@ -48,6 +48,7 @@ def main():
     parser.add_argument("route", help="alignment JSON file")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("inspect", help="check equations and print section table")
+    commands.add_parser("coverage", help="survey all gaps and repeated labels across the alignment")
     forward = commands.add_parser("forward", help="find every station label at one raw distance")
     forward.add_argument("value", help="physical distance from route start")
     inverse = commands.add_parser("inverse", help="find every raw occurrence of a station")
@@ -68,6 +69,8 @@ def main():
             return 0
         if args.command == "inspect":
             result = {"sections": route.describe()}
+        elif args.command == "coverage":
+            result = {"resolution": "0.000001", "ranges": route.coverage()}
         else:
             result = {"kind": args.command, "value": args.value,
                       "results": route.run(args.command, args.value, getattr(args, "end", ""),

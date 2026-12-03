@@ -6,6 +6,7 @@
 
 ```sh
 python3 station.py examples/missouri.json inspect
+python3 station.py examples/missouri.json coverage
 python3 station.py examples/missouri.json forward 60.3
 python3 station.py examples/missouri.json inverse 185+40
 python3 station.py examples/missouri.json distance 185+40 185+50 --section S02 --end-section S01
@@ -27,7 +28,20 @@ python3 station.py examples/missouri.json batch examples/work-order.csv > field-
 |`equations`|按严格递增的实距给出方程，可为空|
 |`raw`, `back`, `ahead`, `direction`|方程距起点的实际距离、上一段到达的桩号 BK、下一段起步的桩号 AH、下一段的方向|
 
-桩号可写成 185+40.25 或 18540.25。负号作用于整个桩号，例如每整桩 100 单位时 −1+02 表示 −102。文件及命令使用 ASCII 的 `-`。向命令行传入以减号开头的带加号桩号时，把选项放在两个横线前，例如 `python3 station.py examples/metric.json inverse -- -0+001`。每个方程必须处于路线内部；把起点或终点信息写在路线参数。程序会检查上段能否抵达声明的 BK。
+桩号可写成 185+40.25 或 18540.25。负号作用于整个桩号，例如每整桩 100 单位时 −1+02 表示 −102。文件及命令使用 ASCII 的 `-`。向命令行传入以减号开头的带加号桩号时，把选项放在两个横线前，例如 `python3 station.py examples/metric.json inverse -- -0+001`。无加号十进制最多 15 位整数，带加号的整桩部分最多 16 位。若沿路线的推算使整桩超过 16 位，读取路线时会指出区段。每个方程必须处于路线内部；把起点或终点信息写在路线参数。程序会检查上段能否抵达声明的 BK。
+
+## 通查全线缺号和重号
+
+运行 `python3 station.py examples/missouri.json coverage` 可一次检查最小至最大桩号间的每个可表示标签。范围表按桩号从小到大排列。`from_included` 和 `to_included` 标出两端是否属于本行；分辨率同输入，为百万分之一个路线单位。[完整范围表](evidence/coverage.json)
+
+|例中的桩号范围|现场含义|
+|---|---|
+|[185+24.7, 185+60.3]|两端及内部均重号。S01 实距 24.7 至 60.3 ft，S02 实距 60.3 至 95.9 ft。|
+|(186+14.7, 189+50)|内部为缺号。两端均有实地点，可从 `boundary_matches` 查看边界的实距、区段及侧别。|
+|[189+50, 189+50]|这是同址折返点。S03 的 BK 与 S04 的 AH 同在 200.3 ft，仅算一个位置。|
+|(189+50, 190+00]|内部与上端再次重号。S03 编号递减，S04 递增。|
+
+`position_count` 是区间内每个桩号对应的实地点数；`witnesses` 每组对应一个实地点。两端的 `raw_at_from` 和 `raw_at_to` 给出区段上与桩号边界相配的实距。开端点的读数表示接近该界限时的实距，它本身的归属由相邻行给出。全线外侧的桩号不在表中。只有相隔至少两个微单位的两桩之间才有可输入的内部桩号。
 
 ## 使用工单
 
@@ -51,4 +65,4 @@ python3 -B -m unittest discover -s tests -v
 python3 station.py examples/missouri.json batch examples/work-order.csv
 ```
 
-V0 原始结果与 V1 的公开方程、回程距离、负向微单位、错号、给定区段无解和批量失败用例随项目提供。[阶段实录](docs/iterations.md)
+公开方程、回程距离、大数回读和整线范围扫描均有可复算用例。[阶段实录](docs/iterations.md)
