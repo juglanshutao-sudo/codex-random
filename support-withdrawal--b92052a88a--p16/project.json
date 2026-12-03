@@ -11,9 +11,13 @@
   ],
   "project_id": "20261202-b92052a88a-P16",
   "batch_id": "20261202-b92052a88a",
-  "status": "awaiting_independent_reverification",
+  "status": "已通过独立验收",
   "version": "V3",
   "run": "python3 -B withdraw.py replay examples/eligibility.json --watch eligible",
   "demo": "evidence/eligibility-trace.json",
-  "review": "pending"
+  "review": "REVIEW.md",
+  "reviewed_commit": "d7d22624cf49e289ffc0a6b96cd443f9c7f9c252",
+  "independent_reviewers": [
+    "/root"
+  ]
 }

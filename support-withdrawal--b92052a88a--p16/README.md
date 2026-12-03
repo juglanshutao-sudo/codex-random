@@ -100,3 +100,5 @@ Clara 文档把退货后自动收回会员资格及后续结论列为实际规�
 | V1 外部样本 | `python3 -B withdraw.py replay examples/manifests.json --watch certifi` | 撤回 httpx 后，httpcore 的直接断言仍保住 certifi；再撤掉 httpcore 后，两者和 h11 均消失。[完整轨迹](evidence/manifests-trace.json)。采样只投影两个发行包的无条件依赖。 |
 
 `evidence/eligibility-trace.json` 是 README 首例对应的整段回放。每个正向规则检查计作一次访问；同一规则可在不同波次重复考察。对照的索引重推与局部算法共用索引结构和正向传播实现；正确性另由遍历全部规则的同步固定点实现核对。
+
+[独立初审、修正记录与冻结版本复验](REVIEW.md)
