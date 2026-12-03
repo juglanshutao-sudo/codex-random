@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from rkm import completion, estimate, staircase
+from subgroup import low_limit_arm
 
 
 def load(path, floor):
@@ -76,6 +77,9 @@ def run(args):
     report = dict(n=len(rows), nondetects=int(sum(~detected)), p=args.p, floor=args.floor,
                   rkm=fit, sample_completion=completion(vals, detected, args.p, args.floor),
                   threshold_audit=[r for r in rows if r['status'] == 'lt'])
+    if args.independent_low_limit is not None:
+        report['prespecified_low_limit_arm']=low_limit_arm(
+            vals,detected,[r['limit'] for r in rows],args.independent_low_limit,args.p,args.floor)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out/'report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False,
                                                  allow_nan=False)+'\n')
@@ -92,6 +96,8 @@ if __name__ == '__main__':
     parser.add_argument('csv', type=Path)
     parser.add_argument('--p', type=float, default=.1)
     parser.add_argument('--floor', type=float, default=0.)
+    parser.add_argument('--independent-low-limit',type=float,
+                        help='prespecified reporting limit with exogenous assignment; estimate a separate arm')
     parser.add_argument('--out', type=Path, required=True)
     try:
         run(parser.parse_args())

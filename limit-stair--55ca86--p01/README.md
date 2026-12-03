@@ -37,6 +37,32 @@ CSV 包含唯一 `id`、`batch`、`value`、`limit`、`status`。严格未检出
 
 六月的 24 个报告给出样本第 3 小值的相容范围 [0,0.01)。总体秩界恰好也为 [0,0.01)，采用秩 0 和 7，适用独立同分布抽样时的二项覆盖下界为 99.25%。真实资料没有总体真值，覆盖率由下述模拟衡量。[六月逐阶梯结果](demo/v2/groundwater/steps.csv)
 
+## 低限样本能把区间缩短多少？
+
+若实验室在分析前已指定低限档、且分配该档与潜在浓度独立，进入该档的样本仍抽自目标总体。给定档内样本数，在该档独立构造秩完成界，可以减少高报告限引入的宽度。CLI 仅在给出 `--independent-low-limit` 时附上该档结果。没有匹配行时返回 `no_matching_samples`，只有整个物理支持时标为 `whole_support`。全样本秩界始终单列。若用实测浓度挑限、挑档，或者从多个已算出的区间中选最窄的一个，单个预指定区间的保证不再适用。
+
+```sh
+python3 src/analyze.py evidence/v3/study/paired_sample.csv --independent-low-limit .25 --out /tmp/paired-interval
+python3 src/width_study.py evidence/study/settings.json --out /tmp/paired-width
+python3 tests/width_audit.py /tmp/paired-width
+python3 src/width_figure.py /tmp/paired-width/width_summary.csv /tmp/paired-width.png
+```
+
+在两个独立限 0.25、1.10 各占一半的对数正态情景，真 p10 是 0.40776。每个样本量的 2,000 轮，两方法均发出了有限区间。
+
+| n | 全样本秩界：覆盖 / 平均宽 | 低限档秩界：覆盖 / 平均宽 | 配对宽度减少 ± MCSE |
+|---:|---:|---:|---:|
+| 100 | 100.00% / 0.7510 | 97.50% / 0.4420 | 0.3091 ± 0.0037 |
+| 300 | 100.00% / 0.6640 | 95.90% / 0.1756 | 0.4883 ± 0.0016 |
+
+两格满足运行前记录的判据。n=100 的首轮有 45 条分配到低限档，全样本秩界为 [0,0.86684]，低限档秩界为 [0,0.57653]。输入中的 latent 列仅用于研究回放，分析器计算只用实际报告。[试验协议](evidence/v3/protocol.md) · [首轮真实 CLI 输出](demo/v3/paired_sample/report.json) · [配对标准误](evidence/v3/study/width_paired.csv)
+
+![三种限值机制中发出且涵盖的比例、有限区间的条件平均宽与有限宽比例](demo/v3/coverage-width.png)
+
+低限分配随浓度变化时，低限档估计不同的样本分布。n=300 时该档覆盖跌到 1.25%，全样本秩界仍在这 2,000 轮全部涵盖，平均宽约 1.10。只给 1% 样本灵敏方法的 U(0,1) 压力格中，2,000 轮有 734 轮没有低限样本、755 轮只能给整个物理支持、511 轮有有限上端。低限档以所有轮次为分母的“发出且涵盖”为 63.15%，剔除整条支持后的“发出有信息的集合且涵盖”为 25.40%；仅在已发出的 1,266 轮中计算则是 99.76%。这种条件覆盖不能代表实验室在所有批次上的报告能力。[76 行覆盖和宽度结果](evidence/v3/study/width_summary.csv)
+
+完整试验在原 18 格外增加上述压力格，共 152,000 条逐轮方法记录，同时保留旧 Greenwood 和可见真值的秩法对照。均值与中位宽度使用有限区间，分母逐格列明；配对宽差仅在同轮双方均有限时计算。按原始记录独立重算了拒发、端点开闭、覆盖及宽度。R 另用二项质量求和与排序核验 15 套秩、端点、开闭及保证概率。[原始比较](evidence/v3/study/width_replicates.csv.gz) · [审计输出](evidence/v3/audit.txt) · [R 次序复核](evidence/v3/r_rank_reference.txt)
+
 ## 研究与回放
 
 预先指定的 V1 主场景取独立等概率的两限 0.25、1.10，log(X)~N(0,0.7²)，p=.10。原方法三格覆盖率分别为 97.85%、95.10%、95.20%；n=100 时 L/2 法为 53.95%，完整值对照为 95.65%。这些数字描述对应阈值分配，并未涵盖仅 1% 低限的失效场景。原始研究共 18 个情景，每格 2,000 轮，108,000 条配对方法记录。包括两种潜在分布、三种报告限分配、三个 n，带真值、失效样本和配对 MCSE。[原假设、输入与完整研究记录](V1-REPORT.md) · [54 行汇总](evidence/study/summary.csv) · [完全相同观察分布与不同 p10 的反例](evidence/nonidentifiability.json)
@@ -48,12 +74,16 @@ python3 tests/review_scenarios.py --out /tmp/limit-review
 python3 tests/audit_study.py
 python3 src/study.py --out /tmp/limit-stair-v1
 python3 src/replay.py evidence/study/settings.json --law lognormal --mode independent2 --n 30 --rep 11 --out /tmp/limit-miss.csv
+python3 tests/width_controls.py
 Rscript tests/r_reference.R .
+Rscript tests/r_rank_reference.R .
 ```
 
 R survival 在 V1 独立核对 33 个风险集/阶梯点、32 个内点置信带和 18 个分位数。该对照只验证所比较的估计和带公式。现行总体区间的覆盖结论另有二项概率证明与反例复跑。[R 实际输出](evidence/r_survival.txt) · [迭代记录](ITERATIONS.md)
 
 ## 参照与适用范围
+
+EnvStats 的 eqnpar 手册给出上下次序统计量可直接指定、由二项概率计算覆盖的分位区间。本研究将其完整样本秩原理用于每行报告所允许的包络，并处理严格限值产生的开端。[EnvStats 数学说明](https://search.r-project.org/CRAN/refmans/EnvStats/html/eqnpar.html)
 
 - Gillespie 等用 NHANES、UMDES 数据比较分位点与 L/2、L/√2。本研究保留替代法对照并在已知真值下直接测量覆盖；不处理复杂抽样权重。[Gillespie 2010](https://hero.epa.gov/reference/2163556/)
 - NADA2 的 cfit 区分原始 KM 下的 NA 与限值领域内的 “< DL”，并支持不同绘图位置。本研究固定原轴广义逆，增加严格报告限完成界和稀疏风险集披露。[NADA2 cfit](https://rdrr.io/cran/NADA2/man/cfit.html)
