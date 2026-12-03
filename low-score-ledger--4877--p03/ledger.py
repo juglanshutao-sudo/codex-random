@@ -129,6 +129,20 @@ def run():
     return report, raw, prefixes, counts
 
 
+def fitted_prefixes(size, insets):
+    by_inset = {eps: [] for eps in insets}
+    for rep in range(REPLICATES):
+        counts = [[0]*4 for _ in FIXTURES]
+        for t, i, home, away in stream("stable", rep, "train"):
+            if home < 2 and away < 2:
+                counts[i][2*home + away] += 1
+            if t+1 == size:
+                break
+        for eps in by_inset:
+            by_inset[eps].append(fit(counts, eps))
+    return by_inset
+
+
 def display(report):
     print("Exact-score gains (nats/match); positive favors Dixon-Coles.")
     print("regime     baseline NLL    fitted NLL      gain      paired 95% CI        exact E[gain]")
@@ -180,7 +194,19 @@ def main(argv=None):
     replay.add_argument("replicate", type=int)
     replay.add_argument("phase", choices=("train", "test"))
     replay.add_argument("--count", type=int, help="number of rows (default: entire phase)")
+    boundaries = commands.add_parser("boundary", help="refit four nested histories at three boundary insets")
     args = p.parse_args(argv)
+    if args.command == "boundary":
+        writer = csv.writer(sys.stdout)
+        writer.writerow(("train", "inset", "mean_expected_gain_at_minus_016", "fitted_boundary_count"))
+        lo, hi = feasible_interval()
+        for size in SIZES:
+            for eps, fits in fitted_prefixes(size, (1e-14, 1e-10, 1e-6)).items():
+                lines = [expected_gain_line(rho) for rho in fits]
+                gain = statistics.mean(a - 0.16*b for a, b in lines)
+                n = sum(rho in (lo+eps, hi-eps) for rho in fits)
+                writer.writerow((size, eps, gain, n))
+        return
     if args.command == "replay":
         if not 0 <= args.replicate < REPLICATES:
             p.error("replicate must be 0 through 39")
@@ -205,6 +231,8 @@ def main(argv=None):
         except (ValueError, OSError) as exc:
             p.error(str(exc))
     display(report)
+    if not all(report["gates"].values()):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -89,7 +89,7 @@ def feasible_interval():
     return max(-1/c for c in coefficients if c > 0), min(-1/c for c in coefficients if c < 0)
 
 
-def fit(low_counts):
+def fit(low_counts, inset=1e-10):
     """Maximize the concave low-cell log likelihood using its monotone score."""
     terms = [(n, c) for counts, fixture in zip(low_counts, FIXTURES)
              for n, c in zip(counts, fixture.coefficients) if n]
@@ -97,8 +97,10 @@ def fit(low_counts):
         return 0.0  # All rho tie when no low pair occurs.
     lower, upper = feasible_interval()
     # Keep all possible held-out probabilities positive, including at constrained optima.
-    lower += 1e-10
-    upper -= 1e-10
+    if not math.isfinite(inset) or not (lower < lower+inset < upper-inset < upper):
+        raise ValueError("inset must give a nonempty representable interior interval")
+    lower += inset
+    upper -= inset
     def derivative(rho):
         return math.fsum(n*c/(1+c*rho) for n,c in terms)
     if derivative(lower) <= 0:
