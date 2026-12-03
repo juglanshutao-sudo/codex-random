@@ -12,9 +12,10 @@
     "重传计时器",
     "累计确认"
   ],
-  "status": "待独立终验",
+  "status": "研发与独立复验通过",
   "version": "V3",
   "run": "python timer.py examples/ledger.json",
   "demo": "evidence/contrast.json",
-  "review": "reviews/"
+  "review": "reviews/README.md",
+  "validated_source_commit": "40e24a965bdadbe1608f49c8a6a0c1e81fe2c627"
 }
