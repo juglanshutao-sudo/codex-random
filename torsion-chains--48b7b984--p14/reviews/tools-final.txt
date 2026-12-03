@@ -1,0 +1,25 @@
+circle free 1 torsion [] order None ops 0
+disk free 0 torsion [] order 1 ops 0
+torus free 2 torsion [] order None ops 0
+projective-plane free 0 torsion [2] order 2 ops 0
+mixed-4-6 free 0 torsion [2, 12] order 12 ops 6
+order tamper rejected: rejected: incorrect least positive order
+filling tamper rejected: rejected: filling boundary mismatch at edge a
+operations tamper rejected: rejected: invalid operation 6 indices
+Hatcher Klein bottle b free 1 torsion [2] order 2 ops 1
+Hatcher Klein bottle a free 1 torsion [2] order None ops 1
+matrix 2x3 free 0 torsion [2] order 1 ops 8
+matrix 4x3 free 1 torsion [4] order None ops 13
+matrix 4x4 free 0 torsion [17] order 17 ops 19
+matrix 5x7 free 0 torsion [3] order 3 ops 45
+matrix 6x4 free 2 torsion [] order None ops 34
+dense input seed 1416 dimension 8 walk steps 133 exit 0 max invariant bits 18 message 
+dense input seed 1416 dimension 10 walk steps 192 exit 0 max invariant bits 22 message 
+dense input seed 1416 dimension 12 walk steps 268 exit 0 max invariant bits 25 message 
+dense input seed 1416 dimension 14 walk steps 365 exit 0 max invariant bits 34 message 
+dense input seed 1416 dimension 16 walk steps 466 exit 0 max invariant bits 37 message 
+dense input seed 1416 dimension 18 walk steps 592 exit 0 max invariant bits 43 message 
+same 18x18 reordered faces [17, 16, 15] exit 0
+permuted successful certificate reopens: {'free_rank': 0, 'torsion': [6562638113490]}
+dense input seed 1416 dimension 20 walk steps 724 exit 0 max invariant bits 52 message 
+dense input seed 1416 dimension 22 walk steps 866 exit 2 max invariant bits 59 message input or reduction error: descending diagonalization: intermediate integer exceeds 768 bits (920 observed) | ascending diagonalization: intermediate integer exceeds 768 bits (1142 observed) | light_pivot diagonalization: intermediate integer exceeds 768 bits (781 observed)

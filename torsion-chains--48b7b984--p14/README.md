@@ -63,3 +63,5 @@ python3 -B evidence/test_v1.py
 用 `python3 -B chains.py --stats examples/dense18-order.json > proof.json` 可在标准错误流查看逐次尝试的策略、操作数、受检峰值位数、停止阶段与原因。再用 `python3 -B check.py examples/dense18-order.json proof.json` 重放。种子 1416 的 18 阶稠密原例与面置换均成功，其 [转置输入](examples/dense18-transpose-limit.json) 在三种策略下触及限额，退出 2。转置改变附着关系和具体查询。[定标表](evidence/V3.md) 给出七种维数及稀疏、稠密、转置的实测差异。工具只计算有限二维胞腔描述的一维整数同调。
 
 源码、测试、教学 JSON 与说明为本项目原创，按 [MIT 许可](LICENSE) 提供。示例为构造的数学教学样本。参考工具与教材的实际对照、实现取舍和差距见 [资料阅读记录](evidence/sources.md)。
+
+[当前版本独立复验、冻结源码与初审记录](reviews/DELIVERY.md)

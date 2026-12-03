@@ -5,10 +5,10 @@
   "project_id": "20261202-48b7b984-P14",
   "batch_id": "20261202-48b7b984",
   "version": "V3",
-  "status": "awaiting_independent_recheck",
+  "status": "研发通过独立复验",
   "run": "python3 -B chains.py examples/mixed-4-6.json",
   "demo": "evidence/mixed-certificate.json",
-  "review": "evidence/V3.md",
+  "review": "reviews/DELIVERY.md",
   "keywords": [
     "integer homology",
     "cellular homology",
@@ -17,5 +17,6 @@
     "循环基",
     "扭元",
     "填充证书"
-  ]
+  ],
+  "verified_commit": "5a5ff83cc57f0618caa06149a927abf4848731c7"
 }
