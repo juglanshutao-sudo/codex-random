@@ -315,7 +315,16 @@ def omitted_calibrations(raw,cal):
     return trials,singletons
 
 
-def hole_influence(q,scenarios,singletons):
+IMPACT_STEP = D("1e-12")  # kg/m³, fixed in SI across input unit systems
+
+
+def rounded_impact(delta):
+    with localcontext() as ctx:
+        ctx.prec = max(ctx.prec,delta.adjusted()-IMPACT_STEP.as_tuple().exponent+2)
+        return delta.quantize(IMPACT_STEP,rounding=ROUND_HALF_UP) + D(0)
+
+
+def hole_influence(q,scenarios,singletons,archive_version):
     baseline = q["dry_kg_m3"]
     dry_soil = q["soil_wet_kg"]/(1+q["moisture_dry_pct"]/100)
     results = []
@@ -330,7 +339,10 @@ def hole_influence(q,scenarios,singletons):
             result["error"] = "nonpositive_hole_sand"
             continue
         dry = (s["sand_density_kg_m3"]/net)*dry_soil
-        result.update(dry_kg_m3=dry,delta_kg_m3=dry-baseline)
+        delta = dry-baseline
+        if archive_version>=3:
+            delta = rounded_impact(delta)
+        result.update(dry_kg_m3=dry,delta_kg_m3=delta)
         if "observed_hole_sand_kg" in q:
             gap = net-q["observed_hole_sand_kg"]
             result["closure_residual_kg"] = gap
@@ -355,7 +367,7 @@ def add_calibration_review(raw,cal):
         issue(cal,exc)
 
 
-def add_hole_review(h,cal_by_sha):
+def add_hole_review(h,cal_by_sha,archive_version):
     cal = cal_by_sha.get(h.get("calibration_sha256"))
     if cal is not None:
         h["dispersion"] = cal["dispersion"]
@@ -364,10 +376,10 @@ def add_hole_review(h,cal_by_sha):
     elif "reported_calibration" in cal["notes"]:
         h["influence"] = {"state":"reported_only"}
     else:
-        h["influence"] = hole_influence(h["quantities"],cal["omissions"],cal["singleton_groups"])
+        h["influence"] = hole_influence(h["quantities"],cal["omissions"],cal["singleton_groups"],archive_version)
 
 
-def audit(data, *, archive_version=2):
+def audit(data, *, archive_version=3):
     obj(data,"批次")
     require(data.get("schema")=="sandcone/1","schema","需要 sandcone/1 批次")
     raw = seq(data.get("calibrations"),"calibrations")
@@ -377,16 +389,16 @@ def audit(data, *, archive_version=2):
     for r in cals:
         if isinstance(r["id"],str) and count[r["id"]]>1:
             issue(r,Issue("duplicate_calibration_id","校准编号重复"))
-    if archive_version==2:
+    if archive_version>=2:
         for row,cal in zip(raw,cals):
             add_calibration_review(row,cal)
     counts = Counter(r["id"] for r in holes if isinstance(r,dict) and isinstance(r.get("id"),str))
     duplicates = {k for k,v in counts.items() if v>1}
     reports = [hole(h,raw,cals,duplicates) for h in holes]
-    if archive_version==2:
+    if archive_version>=2:
         by_sha = {c["sha256"]:c for c in cals if not c["errors"]}
         for h in reports:
-            add_hole_review(h,by_sha)
+            add_hole_review(h,by_sha,archive_version)
     return serialize({"calibrations":cals,"holes":reports})
 
 def read(path):
@@ -401,7 +413,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=no_duplicates,parse_constant=bad_constant)
 
 def write_archive(path,data,report):
-    packed = {"schema":"sandcone-archive/2","input_sha256":digest(data),"input":data,"report":report}
+    packed = {"schema":"sandcone-archive/3","input_sha256":digest(data),"input":data,"report":report}
     blank = None
     try:
         with tempfile.NamedTemporaryFile(mode="w",dir=path.parent,encoding="utf-8",delete=False) as f:
@@ -477,7 +489,7 @@ def main(argv=None):
                 write_archive(args.output,data,rep)
         else:
             obj(data,"档案")
-            version = {"sandcone-archive/1":1,"sandcone-archive/2":2}.get(str(data.get("schema")))
+            version = {"sandcone-archive/1":1,"sandcone-archive/2":2,"sandcone-archive/3":3}.get(str(data.get("schema")))
             require(version is not None,"archive_schema","无法识别归档格式")
             require("input" in data and data.get("input_sha256")==digest(data["input"]),"input_changed","归档输入摘要不符")
             rep = audit(data["input"],archive_version=version)

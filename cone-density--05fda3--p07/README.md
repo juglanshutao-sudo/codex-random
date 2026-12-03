@@ -54,6 +54,6 @@ python cone.py reopen dispersion-audit.json
 
 每个数值均表示假设少一笔原始称量时的敏感性。若这改变了独立孔砂闭合，假设行会标记 `closure_within_tolerance=false`。净砂非正的假设单列错误，`partial` 的最大值仅涵盖可以计算的情形；任何一组只有一次称量时，会列入 `singleton_groups`。仅有发布值的工作单报告 `reported_only`。实际工作单的称量和基准干密度始终保存在同一档案中。
 
-新版档案使用 `sandcone-archive/2`。历史档案 `/1` 按建档时算法回读，对原报告逐栏校验。若要给历史数据做新版分析，可以把档案的 `input` 对象另存为批次 JSON，再用 `audit` 写入新文件。
+新版档案使用 `sandcone-archive/3`。每一条带符号的干密度变化按统一 SI 单位四舍五入至 0.000000000001 kg/m³，再取绝对值并比较最大来源。这个分辨率仅用于变化值和归因，现场数据的精度取决于实际器具。历史档案 `/1`、`/2` 按建档时算法回读，对原报告逐栏校验。若要给历史数据做新版分析，可以把档案的 `input` 对象另存为批次 JSON，再用 `audit` 写入新文件。
 
 立项假设与三个产品参照见 [DESIGN](DESIGN.md)。环境、独立基线与命令回读见[验证记录](docs/evidence/README.md)。

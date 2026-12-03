@@ -23,6 +23,26 @@ class InfluenceTests(unittest.TestCase):
             self.assertEqual(tuple(trials[k]["dry_kg_m3"] for k in s["max_sources"]),expected)
         self.assertEqual(rep["holes"][1]["influence"]["max_abs_delta_kg_m3"],"700")
 
+    def test_symmetric_sources_with_recurring_dry_mass(self):
+        h = self.batch["holes"][0]
+        h["soil"] = {"net":"1.87"}
+        h["moisture"]["wet_gross"] = 130
+        expected = ["vessel[1]","vessel[3]"]
+        def sources():
+            inf = audit(self.batch)["holes"][0]["influence"]
+            return inf["max_sources"]
+        self.assertEqual(sources(),expected)
+        # Convert the field masses to pounds; moisture uses its own unit.
+        for record in (h["soil"],h["sand"],h["observed_hole_sand"]):
+            for k,v in record.items():
+                record[k] = str(D(str(v))/D(".45359237"))
+        h["mass_unit"] = "lb"
+        self.assertEqual(sources(),expected)
+        self.cal["vessel"][2]["after"]="1.79999999999"
+        self.assertEqual(sources(),["vessel[3]"])
+        self.cal["vessel"][2]["after"]="1.80000000001"
+        self.assertEqual(sources(),["vessel[1]"])
+
     def test_against_physical_row_removal(self):
         # Independently edit the input and repeat the complete legacy-mode
         # measurement chain for every published scenario.
