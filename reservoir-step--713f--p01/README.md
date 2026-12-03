@@ -70,3 +70,5 @@ V3 对照原始事件峰与端点采样峰。恒定入流段内流量单调趋�
 python3 -B reservoir.py --ratios 1.99999999999999999,2,2.00000000000000001 --until 1 --rain 0:1:1 --out adjacent
 python3 -B reservoir.py --ratios 4 --until 4 --rain 0.1:0.2:1 --out offgrid
 ```
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P01/README.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

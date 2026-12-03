@@ -5,7 +5,7 @@
   "directory": "discriminant-desk--713f--p06",
   "owner": "P06",
   "version": "V3",
-  "status": "frozen_for_reverification",
+  "status": "V3 已通过独立复验",
   "form": "Python 标准库 CLI",
   "purpose": "二元正定整型真等价约化及本原类枚举",
   "interaction": "reduce 生成证书，verify 验算，classes 列出代表",
@@ -39,5 +39,9 @@
   "project_path": "discriminant-desk--713f--p06",
   "category": "G",
   "core_mechanism": "用SL2整数基变换规范约化，回放变换并枚举负判别式的本原约化类",
-  "title": "判别式约化台"
+  "title": "判别式约化台",
+  "reviewed_implementation": "39f04455033fa71f2c882e2bce4d55e737346efb",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P06/final.md",
+  "run": "python3 desk.py reduce 33 139 147",
+  "demo": "examples/reduction.json"
 }

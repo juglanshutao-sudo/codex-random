@@ -62,3 +62,5 @@ python verify.py --out replay --evidence replay-check
 - **V3**　在同一船盘上改变速度及曝光，按 24 个相位检测局部每像素的时间波动。零、四分之一圈和整圈开窗分别测得 34.41、19.54、0.00 个 sRGB 码值的均方根。8 转/秒、125 ms 与 4 转/秒、250 ms 的 24 组原图局部逐像素相同。此整圈结果对应等间距试样和离散编码。把速度减半且曝光加倍，窗口扫过相同的转角；纸盘的几何拖影仍可在照片状的原始试样中看到。[原始比较图](output/shutter-study.png) · [机器读数](output/shutter-study.json) · [成片相位接触表](evidence/film-contact.jpg)
 
 [逐项验收记录](evidence/v3-readback.json)　[播放器记录](evidence/player.json)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P12/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

@@ -51,3 +51,5 @@ python3 -B compare.py
 `python3 -B compare.py` 在同一进程交替执行 V1 实际的双循环与当前算法，每轮逐项检查有序类表相等。日志包括原始用时、类数、类表 SHA-256 和环境。在 x86-64 Linux、Python 3.12.14 上，D = −10,000,003 的 706 项类表耗时中位数由 175.38 ms 降至 5.09 ms；D = −10,000,000 的 1,000 项由 171.95 ms 降至 5.10 ms。D = −23 的 3 项由 0.0013 ms 增至 0.0038 ms，小表的筛选准备成本可见。[对照程序](compare.py) · [原始计时](evidence/v3-compare.jsonl)
 
 证书输入回归可运行 `python3 -B -m unittest test_cli.CLITests.test_strict_json_file_and_pipe -v`。独立评审额外用 Dirichlet 类数公式和阶类数乘子校验了 25 组类数，并核验了 121 位整剪切。[独立评审与复验入口](../_lab/batches/20261202-713f199d/reviews/P06/review.md)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P06/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

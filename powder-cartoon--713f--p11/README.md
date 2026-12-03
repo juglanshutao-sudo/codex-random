@@ -66,3 +66,5 @@ node check.cjs
 | [《骑士之梦》的技术目录像与底稿](https://www.nationalgallery.org.uk/paintings/catalogues/plazzotta-and-henry-2022/the-dream-of-a-knight) | 核对目录中红外拼接图（图 4）与大英博物馆扎孔稿（图 5）的对应；本作同尺度导出母版和留粉印样 | 馆藏成品还用液态材料勾画。本作止于留粉阶段，三张蛾稿和双版配色皆为独立创作 |
 
 数字复验记录于 2026-12-03。原创笔路与输出均在本目录。
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P11/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

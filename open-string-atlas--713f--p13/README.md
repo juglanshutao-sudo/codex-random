@@ -74,3 +74,5 @@ python3 -B studies/browser.py .
 [三项参照、需求与差距](studies/research.md) · [四种界面结构及 V0 预案](studies/design.md) · [阶段和独立反馈](ITERATIONS.md) · [桌面实机](evidence/desktop.png) · [手机实机](evidence/mobile.png)
 
 项目路径 open-string-atlas--713f--p13，负责人 /root/p13。批次 20261202-713f199d，类别 D。
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P13/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

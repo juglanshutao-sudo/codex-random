@@ -9,13 +9,14 @@
   "summary": "组合研究者从禁止的相对次序生成排列类，并定位首次违例",
   "core_mechanism": "增量插入时裁剪新发生的经典模式，用索引子序列作可独立核验的包含证书",
   "version": "V3",
-  "status": "V2独立复验通过，V3实测及回归通过",
+  "status": "V3 已通过独立复验",
   "run": "python3 orders.py demo",
   "demo": "evidence/demo.json",
   "test": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v",
   "readme": "README.md",
   "entry": "orders.py",
   "research": "evidence/research.md",
-  "review": "review.md",
-  "benchmark": "python3 -B evidence/benchmark.py"
+  "review": "../_lab/batches/20261202-713f199d/reviews/P15/final.md",
+  "benchmark": "python3 -B evidence/benchmark.py",
+  "reviewed_implementation": "af1d2895e537b4dc572624c866f8473f840d939a"
 }

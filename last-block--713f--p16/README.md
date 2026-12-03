@@ -63,3 +63,5 @@ python3 -B build.py fit examples/target.png --inks-json examples/inks.json --isl
 verify.py 另用 SVG XML 读回新刻矩形、逆镜像并逐刀重印。1,453,632 格中重复刻除与停印图重建差异均为零。独立重建每道纸色与逐次 JPEG 的通道平均绝对误差介于 1.8033 到 2.5581 个 8 位级，差异包含 JPEG 编码损失。单位用例覆盖极限偏移不回卷、全纸白与满版、80 个随机深度图、5 墨序强制范围与指定格冲突。
 
 浏览器复测需 Playwright、Chromium 与本机回环权限，运行 `python3 -B check_viewer.py`。桌面实际点击跳墨证据、切镜像、用键盘移动十格和检查本刀下载指向。手机实际选择第三印并点击画面；390 px 宽下无水平溢出。[桌面](evidence/desktop.jpg) · [桌面镜像试版](evidence/stage.jpg) · [手机](evidence/mobile.jpg)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P16/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

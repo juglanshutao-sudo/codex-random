@@ -9,7 +9,7 @@
   "summary": "观者追踪一幅原创构图从针扎底稿到扑粉成像的变化",
   "core_mechanism": "曲线等弧长刺孔、纸面偏移与粉末扩散叠印，形成逐工序图版三联",
   "version": "V3",
-  "status": "frozen_for_review",
+  "status": "V3 已通过独立复验",
   "name": "夜蛾图谱 · Nocturnes",
   "id": "P11",
   "directory": "powder-cartoon--713f--p11",
@@ -55,5 +55,7 @@
     "V1": "0e3a4159 / evidence/v1.sha256",
     "V2": "evidence/v2-review.patch / evidence/v2.sha256",
     "V3": "evidence/v3.sha256"
-  }
+  },
+  "reviewed_implementation": "f7bc419c9d166c084e6096869642feff6d19afed",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P11/final.md"
 }

@@ -47,3 +47,5 @@ python3 -m unittest -v
 V1 的复现实验用 40 个随机图、468 次逐段删除，对照从测站坐标直接作最小二乘拟合。V2 修复两处独立审查问题。含下划线、指数、全角数字或 Unicode 站名的记录会在原行被拒绝。0.10 m 的闭合误差连上 127 个干净环后，分量平均值降至 0.00625 m，单段解释量仍为 0.07071 m，工单继续要求核对。[V2 反例复跑](evidence/v2-counterchecks.txt)
 
 V3 将同一分量中的独立环系各自出单。两环系共用测站 d 的例子里，V2 的首组只有第 3 行，V3 同时列出另一环系等价的第 9、10、11 行。可运行 `python3 witness.py examples/junction.svx` 比较 [V2 工单](evidence/v2-junction.md) 和 [V3 工单](evidence/junction-order.md)。[最终自动化验证](evidence/v3-tests.txt) · [独立审查](../_lab/batches/20261202-713f199d/reviews/P05/review.md)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P05/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

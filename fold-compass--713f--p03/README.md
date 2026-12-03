@@ -67,3 +67,5 @@ python figure.py replay replay.png --compound-output rotation.png
 ## 版本与证据
 
 V0 校准旋转符号与两翼解析解，V1 完成六组情景、独立剖面、整站重抽、极性与退化对照、外部 CSV 扫描和研究图。V2 根据复核修正重复表头、列数及退化端点平局，移动等面积网的图例。V3 增加双轴转动实验、同转与已知回转对照，另存 1,800 条实验记录及 399 行反例重抽。最终阶段结论由批次独立评审另行记录。[预定协议](PROTOCOL.md) · [V1 测试](evidence/test-v1.txt) · [V2 测试](evidence/test-v2.txt) · [V3 测试](evidence/test-v3.txt)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P03/README.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

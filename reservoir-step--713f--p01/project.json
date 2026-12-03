@@ -9,7 +9,7 @@
   "summary": "水文建模者改变暴雨和时间步，对照流量和库容",
   "core_mechanism": "比较端点梯形与分段常值精确解的段均出流、体积残差、非物理振荡阈值",
   "version": "V3",
-  "status": "作者验证完成，待独立复验",
+  "status": "V3 已通过独立复验",
   "schema_version": "1.0",
   "name": "退水步长",
   "purpose": "水文建模者改变暴雨和时间步，对照流量和库容",
@@ -19,7 +19,7 @@
   "need_driven": false,
   "demo": "evidence/default/hydrograph.svg",
   "run": "python3 -B reservoir.py --out run",
-  "review": "../_lab/batches/20261202-713f199d/reviews/P01/method.md",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P01/README.md",
   "independent_reviews": [
     {
       "task": "/root/demand",
@@ -47,5 +47,6 @@
       "-v"
     ]
   ],
-  "v1_source_commit": "a349e083cb447a7aee410908182463374a3ed9fd"
+  "v1_source_commit": "a349e083cb447a7aee410908182463374a3ed9fd",
+  "reviewed_implementation": "2c25922eb260121f5c63bf366cc531eaaaa9eaad"
 }

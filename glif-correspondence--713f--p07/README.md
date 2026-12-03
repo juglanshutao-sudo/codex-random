@@ -77,3 +77,5 @@ V3 增加可试排的图形复核台与两组不重叠的对称轮廓。浏览�
 Wish 设计比较考虑了四种结构。叠色灯箱能在单一大画布检查细小形变，但同处的双起点容易混淆。连接矩阵适合迅速审核几十条对应，却需要另设图形窗口。逐轮廓翻页卡使触屏单项操作较大，但隐藏了两个轮廓抢占同一目标的情形。最终采用三联印样，将 A、插值、B 保持在同一坐标框内，下方用行内选择逐项修正。纸色衬底、轮廓专色和起点编号均用于识别路径。桌面盲审确认状态与命令清楚，手机盲审发现三联概览缩小时起点编号难读；终版为每一面增加全宽检查并设定最小屏幕字号。[设计方法](https://github.com/juglanshutao-sudo/codex-designer/tree/feat/codex-wish-native) · [桌面截图](evidence/ambiguity-review.png) · [手机概览](evidence/ambiguity-review-mobile.png) · [手机全宽检查](evidence/ambiguity-review-detail.png)
 
 浏览器验收脚本需要 Playwright 与本机 Chromium，可用 `python verify_review.py --screenshot proof.png` 重现。运行主程序及 HTML 成品只需前述 Python 包和普通浏览器。研发时实际使用 Python 3.12、fontTools 4.61.1、NumPy 2.3.5、SciPy 1.17.0，依照 Superpowers 的测试先行与完成前复核方法运行回归，按 Wish 的设计与盲审方法检查真实截图。
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P07/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

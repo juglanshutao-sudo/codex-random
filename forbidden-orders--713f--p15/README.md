@@ -71,3 +71,5 @@ python3 orders.py inspect 1,2,3 --avoid 3,1,2 | python3 orders.py verify -
 | 12345 | 261,808 | 2.579 秒 | 1.102 秒 | 2.34× |
 
 用 `python3 -B evidence/benchmark.py` 可复跑，每组各三轮、交替先后并清空缓存。三组全部逐字段得到相同报告。表中耗时来自本机 Python 3.12.14，会随机器和负载变化。[逐轮数据](evidence/v3-benchmark.json) · [V3 回归](evidence/v3-tests.txt) · [独立评审及复验](review.md)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P15/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

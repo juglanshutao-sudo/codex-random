@@ -52,3 +52,5 @@ python3 proof.py deck examples/deck.json --edge long --profile my-printer.json -
 - 纸张受湿度、缩放、材料伸缩和进纸漂移影响。实物精度、最小可读刻度与打印机可印边距须在用户的纸张上另行验收。0.05 mm 仅是数字台架的通过阈值。本次没有实物试印或独立打印机读数。
 
 [纸面方案比较](docs/design.md) · [需求与参照取舍](docs/research.md)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P09/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md) · [示例牌面来源与复生成](docs/art-source/README.md)

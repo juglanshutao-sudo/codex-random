@@ -54,3 +54,5 @@ python3 tests/browser.py
 - 浏览器脚本需要 Python Playwright 与本机 `/usr/bin/chromium`，启动仅绑定回环地址的临时服务。实测了选子、电脑应手、完整对局、导出后重新导入、错误文件、步进回放、刷新和残局分支。390 × 844 触摸模拟器载入后切到离线再玩。此托管 Chromium 的管理员策略禁止 file:// 导航，因此此环境内直接从磁盘双击的路径未实测；本地 HTTP 入口实测通过。[V1 操作日志](evidence/v1-browser.txt)
 - 全树推演与独立 Python 对照了残局起点之后所有 **80 个不同局面**的胜方及最优手数。浏览器回归覆盖来回切换现场、推演到终局、另一分支的不同结果，以及未完棋谱的只读回放与显式续弈。[V3 全树交叉核查](evidence/v3-oracle.txt) · [V3 实机操作](evidence/v3-browser.txt) · [手机推演界面](evidence/v3-mobile-analysis.png)
 - [桌面首局](evidence/v1-desktop.png) · [手机首局](evidence/v1-mobile.png) · [残局落点选择](evidence/v1-study.png) · [V1 源码哈希](evidence/v1-source.sha256)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P10/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md) · [棋子和木纹生成程序](assets/generate.py)

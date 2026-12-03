@@ -67,3 +67,5 @@ stable 的一次上升为 1.39×10⁻¹⁷。直接法在主网格最坏工况�
 - 查阅 Python 数学库和十进制算术手册，核对小自变量的指数差与输入精确转换行为。项目另外检验指数差传播到整个换热器分式的效果。[math.expm1](https://docs.python.org/3/library/math.html#math.expm1) · [Decimal.from_float](https://docs.python.org/3/library/decimal.html#decimal.Decimal.from_float)
 
 代码、生成数据和图均在本项目中制作。未复制外部数据或图。负责人为本批 P04，独立审查由批次负责人协调。
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P04/README.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

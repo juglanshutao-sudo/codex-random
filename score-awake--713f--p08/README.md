@@ -63,3 +63,5 @@ python3 score_awake.py examples/ds-coda.mxl --start-at 2:2 --count 3 --json
 | V3 | 增加指定出现次的排练片段。对明确写有「al Coda / al Fine」的回返，实际路线需触发相应动作。去掉整条 To Coda 指令会在原 D.S. 处指出缺失，错误的 Fine 会指出冲突位置。多声部提供的跳转保留原始声部名。此外用直接拼接的预期路线独立核对 100 组两层嵌套反复。 | [28 项测试](evidence/v3-tests.txt) · [代码 SHA-256](evidence/v3-sha256.txt) |
 
 实际使用范围仍以整小节为单位。一般散文、语言变体或未按上述办法编码的演奏习惯需要指挥判断。测试包含官方文档的索引案例和原创小谱，尚未经过真实乐团合排验证。
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P08/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

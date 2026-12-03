@@ -48,3 +48,5 @@ python3 -B -m unittest -v
 [三个参照及设计取舍](research.md) · [V0 固定反例](evidence/v0.py) · [V0 实测](evidence/v0.txt) · [V1 测试原始输出](evidence/v1-tests.txt) · [独立 SymPy 对照](evidence/sympy.txt)
 
 V2 按独立试用反馈修复无效步骤的输出，V3 优化了初等矩阵回放。14×20 固定题上的完整核验中位时间从 23.086 ms 降至 2.395 ms，含 28 次变换。[独立评审与两轮复核](review.md)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P14/final.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)

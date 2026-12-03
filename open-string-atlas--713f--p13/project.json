@@ -9,7 +9,7 @@
   "summary": "弦乐编配者比较替代定弦对同一乐句的演奏可能性",
   "core_mechanism": "把实音和弦与指距、同弦互斥、跨指位换把代价联立分配并解释可达性",
   "version": "V3",
-  "status": "研发完成，待独立复验",
+  "status": "V3 已通过独立复验",
   "run": "python3 -B atlas.py examples/crosswind.json --out output",
   "demo": "examples/folio/index.html",
   "test": "python3 -B studies/compare.py && python3 -B studies/readback.py examples/crosswind.json examples/folio && python3 -B studies/rebuild.py && python3 -B studies/constraints.py",
@@ -33,5 +33,7 @@
     "ITERATIONS.md"
   ],
   "inputs_outputs": "调弦、实音乐句、可选指定弦 → 路线比较、可逆指法谱、实音谱和试听录音",
-  "user_action": "选择同一事件，对照各调弦的弦指、书写音和整句换把，带走分谱与音频"
+  "user_action": "选择同一事件，对照各调弦的弦指、书写音和整句换把，带走分谱与音频",
+  "reviewed_implementation": "39f04455033fa71f2c882e2bce4d55e737346efb",
+  "review": "../_lab/batches/20261202-713f199d/reviews/P13/final.md"
 }

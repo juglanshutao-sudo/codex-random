@@ -65,3 +65,5 @@ SciKit-GStat 文档以 2γ 表示 CH 公式。GSTools 论文式 15、16 直接�
 
 
 V2 依据方法与复现评审修复了整体平移丢梯度和跨界点对误报。V3 依据文献评审实现了双目标比较、解析真值及按剖面复算数据，七组回归测试通过。独立评审记录单独维护。[V2 回归](evidence/tests-v2.txt) · [V3 回归](evidence/tests-v3.txt) · [批次评审](../_lab/batches/20261202-713f199d/reviews/P02/)
+
+[独立终验](../_lab/batches/20261202-713f199d/reviews/P02/README.md) · [需求与参照](../_lab/batches/20261202-713f199d/references.md) · [批次集成测试](../_lab/batches/20261202-713f199d/integration-tests.md)
