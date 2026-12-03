@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "batch_id": "20261202-55ca865826",
+  "project_id": "20261202-55ca865826-P12",
+  "slot": "P12",
+  "owner": "/root/p12",
+  "title": "正午还没到站",
+  "category": "B",
+  "purpose": "历史校时推理玩家",
+  "main_user_action": "用地方平太阳时、视太阳时及铁路钟线索还原可行时刻表",
+  "core_mechanism": "把经度偏移、均时差、民用日期与换乘不等式组合成可查验的时间证书",
+  "inputs_outputs": "站点、钟面线索、历日→时刻表、纸钟盘和解题回放",
+  "distinct_from_related_projects": [
+    "sunset-chaser计算追日，本项用多种钟制及日期约束解旅行谜题"
+  ],
+  "project_path": "noon-transfer--55ca86--p12",
+  "work_branch": "batch/20261202-55ca865826",
+  "transaction_id": "55ca865826-intake",
+  "attempt_id": "6af8d8e2998c46559cea3a9c72f40194",
+  "claim_event_id": "55ca865826-intake-P12",
+  "claim_sequence": 1331,
+  "based_on_coordination_commit": "b1598fd69b46627fd515f08ef9d96d306fc3c70c",
+  "status": "v1_ready_for_review",
+  "last_material_progress_at": "2026-12-02T18:40:43.892768+00:00",
+  "replaces_claim_event": null,
+  "blocker_or_next_action": "独立评审并根据实测改善",
+  "run": "python3 src/rail.py night N5 M23",
+  "demo": "demo/index.html",
+  "review": "V1 pending independent review",
+  "version": "V1"
+}
