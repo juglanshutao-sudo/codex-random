@@ -1,0 +1,62 @@
+test_effect_annotations (__main__.Reels.test_effect_annotations) ... 
+  test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['* * FREEZE FRAME']) ... FAIL
+  test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['* FROM CLIP NAME: closeup.mov', '* * FREEZE FRAME']) ... FAIL
+  test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['* * FREEZE FRAME', 'M2 CAM_B 0.00 00:00:00:10']) ... FAIL
+  test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['M2 CAM_B 0.00 00:00:00:10', '* * FREEZE FRAME']) ... FAIL
+
+======================================================================
+FAIL: test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['* * FREEZE FRAME'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/verify.py", line 87, in test_effect_annotations
+    self.assertEqual(result.returncode, 1, result.stdout)
+AssertionError: 0 != 1 : ready: 3 pulls / 15 frames; saved 0; warnings=0 errors=0
+
+
+======================================================================
+FAIL: test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['* FROM CLIP NAME: closeup.mov', '* * FREEZE FRAME'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/verify.py", line 87, in test_effect_annotations
+    self.assertEqual(result.returncode, 1, result.stdout)
+AssertionError: 0 != 1 : ready: 3 pulls / 15 frames; saved 0; warnings=0 errors=0
+
+
+======================================================================
+FAIL: test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['* * FREEZE FRAME', 'M2 CAM_B 0.00 00:00:00:10'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/verify.py", line 89, in test_effect_annotations
+    self.assertEqual([r["code"] for r in issues], codes)
+AssertionError: Lists differ: ['MOTION'] != ['FREEZE_FRAME', 'MOTION']
+
+First differing element 0:
+'MOTION'
+'FREEZE_FRAME'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'MOTION'
+
+- ['MOTION']
++ ['FREEZE_FRAME', 'MOTION']
+
+======================================================================
+FAIL: test_effect_annotations (__main__.Reels.test_effect_annotations) (annotations=['M2 CAM_B 0.00 00:00:00:10', '* * FREEZE FRAME'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lab-source/projects/source-reel-pulls--513aa26c7a--p06/verify.py", line 89, in test_effect_annotations
+    self.assertEqual([r["code"] for r in issues], codes)
+AssertionError: Lists differ: ['MOTION'] != ['MOTION', 'FREEZE_FRAME']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'FREEZE_FRAME'
+
+- ['MOTION']
++ ['MOTION', 'FREEZE_FRAME']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.176s
+
+FAILED (failures=4)

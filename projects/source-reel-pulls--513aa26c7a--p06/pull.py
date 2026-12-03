@@ -57,12 +57,18 @@ def notice(level, code, line, event, reel, detail):
 
 
 def read_edl(path, rate):
-    edits, issues = [], []
-    last = None
+    edits, issues = {}, []
+    parent_line, parent_number, parent_reel = None, "", ""
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     for line, raw in enumerate(lines, 1):
         body = raw.strip()
-        if not body or body.startswith("*") or body.upper().startswith("TITLE:"):
+        if not body:
+            continue
+        freeze = re.fullmatch(r"(?:\*\s*)+FREEZE\s+FRAME", body, re.IGNORECASE)
+        if body.startswith("*") and not freeze:
+            continue
+        if body.upper().startswith("TITLE:"):
+            parent_line, parent_number, parent_reel = None, "", ""
             continue
         if body.upper().startswith("FCM:"):
             mode = "DROP FRAME" if rate == "29.97df" else "NON-DROP FRAME"
@@ -70,16 +76,21 @@ def read_edl(path, rate):
                 raise ValueError(f"EDL line {line}: FCM conflicts with --rate {rate}")
             continue
         parts = body.split()
-        if parts[0].upper() == "M2":
-            if last is not None:
-                edits.pop()
-            issues.append(notice("error", "MOTION", line, last.number if last else "",
-                                 last.reel if last else "", f"unsupported motion effect: {body}"))
-            last = None
+        if freeze or parts[0].upper() == "M2":
+            # Multiple annotations may refer to the same physical event row.
+            # Retain its identity even after removing its straight-cut mapping.
+            edits.pop(parent_line, None)
+            code = "FREEZE_FRAME" if freeze else "MOTION"
+            location = f"event line {parent_line}" if parent_line else "no preceding event"
+            issues.append(notice("error", code, line, parent_number, parent_reel,
+                                 f"unsupported timing effect ({location}): {body}"))
             continue
-        last = None
         number = parts[0]
         reel = parts[1] if len(parts) > 1 else ""
+        if re.fullmatch(r"[0-9]+", number):
+            parent_line, parent_number, parent_reel = line, number, reel
+        else:
+            parent_line, parent_number, parent_reel = None, "", ""
         try:
             if not re.fullmatch(r"[0-9]+", number):
                 raise ValueError("unsupported EDL directive")
@@ -92,13 +103,12 @@ def read_edl(path, rate):
             interval(record, record_end)
             if end - start != record_end - record:
                 raise ValueError("unequal source and record durations")
-            last = Edit(line, number, reel, start, end, record, record_end)
-            edits.append(last)
+            edits[line] = Edit(line, number, reel, start, end, record, record_end)
         except ValueError as exc:
             issues.append(notice("error", "UNSUPPORTED_ROW", line, number, reel, f"{exc}: {body}"))
     if not edits and not issues:
         issues.append(notice("error", "EMPTY_EDL", "", "", "", "no video events"))
-    return edits, issues
+    return list(edits.values()), issues
 
 
 def overlap(a, b, low, high):

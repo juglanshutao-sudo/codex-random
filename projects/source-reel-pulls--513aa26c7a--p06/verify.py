@@ -62,6 +62,40 @@ class Reels(unittest.TestCase):
             self.assertEqual(maps[2]["pull_id"], "")
             self.assertEqual(json.loads((out/"summary.json").read_text())["status"], "incomplete")
 
+    def test_effect_annotations(self):
+        # Event IDs may repeat, so the physical event line owns every modifier.
+        first = "007 CAM_A V C 00:00:00:10 00:00:00:15 01:00:00:00 01:00:00:05"
+        effect = "007 CAM_B V C 00:00:00:10 00:00:00:15 01:00:00:05 01:00:00:10"
+        last = "008 CAM_B V C 00:00:00:20 00:00:01:00 01:00:00:10 01:00:00:15"
+        freeze = "* * FREEZE FRAME"
+        motion = "M2 CAM_B 0.00 00:00:00:10"
+        cases = [
+            ([freeze], ["FREEZE_FRAME"]),
+            (["* FROM CLIP NAME: closeup.mov", freeze], ["FREEZE_FRAME"]),
+            ([freeze, motion], ["FREEZE_FRAME", "MOTION"]),
+            ([motion, freeze], ["MOTION", "FREEZE_FRAME"]),
+        ]
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for index, (annotations, codes) in enumerate(cases):
+                with self.subTest(annotations=annotations):
+                    edl = folder / "cut.edl"
+                    edl.write_text("\n".join([first, effect, *annotations, last,
+                                              "* FROM CLIP NAME: FREEZE FRAME.mov"]))
+                    out = folder / str(index)
+                    result = command(edl, ROOT/"samples/reels.csv", out)
+                    self.assertEqual(result.returncode, 1, result.stdout)
+                    issues = rows(out, "diagnostics.csv")
+                    self.assertEqual([r["code"] for r in issues], codes)
+                    self.assertEqual([int(r["line"]) for r in issues],
+                                     [i for i, text in enumerate(annotations, 3) if text in (freeze, motion)])
+                    self.assertTrue(all((r["event"], r["reel"]) == ("007", "CAM_B") for r in issues))
+                    maps = rows(out, "recut.csv")
+                    self.assertEqual([r["line"] for r in maps], ["1", str(3+len(annotations))])
+                    self.assertEqual([r["status"] for r in maps], ["full", "full"])
+                    self.assertEqual(json.loads((out/"summary.json").read_text())["status"], "incomplete")
+                    self.assertEqual(sum(int(p["frames"]) for p in rows(out, "pulls.csv")), 10)
+
     def test_fatal_and_empty_inputs(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
