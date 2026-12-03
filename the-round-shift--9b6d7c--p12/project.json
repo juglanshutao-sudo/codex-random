@@ -6,11 +6,18 @@
   "category": "A",
   "core_mechanism": "原创二维城市劳动短片用三个硬切同时延续圆心轨迹、半径和非对称标记的角速度，结尾连续拉远使四位劳动者同框；从编码后原帧再制竖屏剪辑观察册。",
   "version": "V3",
-  "status": "待终验",
-  "keywords": ["动作接切", "图形匹配", "城市劳动", "原创动画", "逐帧色痕测量", "小屏分镜"],
+  "status": "研发与独立终验通过",
+  "keywords": [
+    "动作接切",
+    "图形匹配",
+    "城市劳动",
+    "原创动画",
+    "逐帧色痕测量",
+    "小屏分镜"
+  ],
   "run": "python3 src/verify.py && python3 src/compare.py && python3 src/verify_study.py",
   "demo": "output/the-round-shift-v2.mp4",
-  "review": "reviews/",
+  "review": "reviews/arts-final.md",
   "portrait_demo": "output/motion-study.mp4",
   "code_evidence": {
     "src/drawing.py": "evidence/v2/before-after.png",
@@ -19,6 +26,9 @@
     "src/compare.py": "evidence/v2/before-after.json",
     "src/study.py": "evidence/v3/frame-map.csv",
     "src/verify_study.py": "evidence/v3/source-check.json",
-    "src/playback.py": ["evidence/v2/playback.json", "evidence/v3/playback.json"]
+    "src/playback.py": [
+      "evidence/v2/playback.json",
+      "evidence/v3/playback.json"
+    ]
   }
 }

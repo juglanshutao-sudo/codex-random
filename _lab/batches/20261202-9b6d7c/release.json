@@ -213,6 +213,21 @@
     ]
   },
   {
+    "slot": "P12",
+    "project_id": "20261202-9b6d7c-P12",
+    "owner": "/root/p12",
+    "research": false,
+    "demand": false,
+    "final_reviews": [
+      {
+        "agent": "/root/review_arts",
+        "path": "reviews/arts-final.md",
+        "sha256": "e30e2f981665abd14676f53bcf7a8433efcaaad7c6f16bdcc147996b0964f6c8",
+        "code_commit": "762a7350e47431347104116c5ed7b4c442909f05"
+      }
+    ]
+  },
+  {
     "slot": "P13",
     "project_id": "20261202-9b6d7c-P13",
     "owner": "/root/p13",
@@ -239,6 +254,33 @@
         "path": "reviews/systems-final.md",
         "sha256": "8d573806a56d59d63df9907c241434ee83788c926f944c7263169725ea81255d",
         "code_commit": "63cb9073f361c1beb93e2216acfcd4f1f1d466b2"
+      }
+    ]
+  },
+  {
+    "slot": "P15",
+    "project_id": "20261202-9b6d7c-P15",
+    "owner": "/root/p15",
+    "research": false,
+    "demand": false,
+    "final_reviews": [
+      {
+        "agent": "/root/review_theory",
+        "path": "reviews/theory-final.md",
+        "sha256": "9cc341990a848467d6fb3efcec3348e631c68212e26710bc2766750baac9ad0f",
+        "code_commit": "18e89b0cefd40a99f14346e6a7d6b970e8667be8"
+      },
+      {
+        "agent": "/root/review_method",
+        "path": "reviews/method-final.md",
+        "sha256": "e807694eb2c747ff8c3f0cdf2ca538055bba36b30db6147cec3acb5a638d6546",
+        "code_commit": "18e89b0cefd40a99f14346e6a7d6b970e8667be8"
+      },
+      {
+        "agent": "/root/review_systems",
+        "path": "reviews/systems-final.md",
+        "sha256": "29dbe8b2366398c726399b778cbfc91f29f085948061b0369d56c3d42c829eb4",
+        "code_commit": "18e89b0cefd40a99f14346e6a7d6b970e8667be8"
       }
     ]
   }
