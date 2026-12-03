@@ -56,4 +56,24 @@ function advance(s,id){
 const canRewind=s=>s.left>0&&s.mark<s.trail.length-1;
 function rewind(s){if(!canRewind(s))throw Error('此处不能撤回');return {...s,trail:s.trail.slice(0,s.mark+1),left:s.left-1};}
 function bookmark(s){if(scenes[s.trail.at(-1)].end)throw Error('已结卷');return {...s,mark:s.trail.length-1};}
-if(typeof module!=='undefined')module.exports={scenes,facts,newCase,options,advance,canRewind,rewind,bookmark};
+// Enumerate real reader actions, including moving the bookmark. A save may only
+// restore a state produced by one of these actions, in this exact discovery order.
+const stateKey=s=>JSON.stringify([s.trail,s.mark,s.left,s.learned]);
+let reachable;
+function validSave(o){
+ if(!o||o.version!==1||!Array.isArray(o.trail)||o.trail.length>8||!Array.isArray(o.learned)||o.learned.length>Object.keys(facts).length)return false;
+ if(!reachable){
+   reachable=new Set();
+   const queue=[newCase()];
+   for(let i=0;i<queue.length;i++){
+     const state=queue[i],key=stateKey(state);
+     if(reachable.has(key))continue;
+     reachable.add(key);
+     for(const [next] of options(state))queue.push(advance(state,next));
+     if(canRewind(state))queue.push(rewind(state));
+     if(state.mark<state.trail.length-1&&!scenes[state.trail.at(-1)].end)queue.push(bookmark(state));
+   }
+ }
+ return reachable.has(stateKey(o));
+}
+if(typeof module!=='undefined')module.exports={scenes,facts,newCase,options,advance,canRewind,rewind,bookmark,validSave};

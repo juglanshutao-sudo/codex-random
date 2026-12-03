@@ -1,7 +1,7 @@
 """Open the standalone reader locally. Capture the real reader."""
 from pathlib import Path
 import json, sys
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 class Quiet(SimpleHTTPRequestHandler):
@@ -28,7 +28,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Quiet) as server, sync_playwright() as 
     assert page.locator('#counter').inner_text()=='0 / 2 联'
     page.screenshot(path=out/f'{version}-ending.png')
     page.locator('#restart').click();page.locator('#accept').click()
-    assert page.locator('#chapter').inner_text()=='那一栏，写着零。'
+    expect(page.locator('#chapter')).to_have_text('那一栏，写着零。')
     assert not errors
     print(json.dumps({'version':version,'chromium':b.version,'route':['ledger','rewind','shop','rewind','teacher','correct'],'reopenedInNewTab':True,'restart':True,'mobileOverflow':False,'pageErrors':errors},ensure_ascii=False,indent=2))
     b.close()
