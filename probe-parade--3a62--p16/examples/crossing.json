@@ -1,0 +1,22 @@
+{
+  "title": "Crossing zero",
+  "capacity": 5,
+  "ops": [
+    {"op":"put","key":4,"value":"copper"},
+    {"op":"put","key":0,"value":"linen"},
+    {"op":"put","key":9,"value":"violet"},
+    {"op":"get","key":14},
+    {"op":"del","key":4},
+    {"op":"get","key":14},
+    {"op":"get","key":9},
+    {"op":"put","key":-1,"value":"amber"},
+    {"op":"put","key":2,"value":"paper"},
+    {"op":"put","key":3,"value":"ivory"},
+    {"op":"put","key":14,"value":"excess"},
+    {"op":"put","key":9,"value":"indigo"},
+    {"op":"del","key":42},
+    {"op":"get","key":9},
+    {"op":"del","key":0},
+    {"op":"put","key":14,"value":"new"}
+  ]
+}
