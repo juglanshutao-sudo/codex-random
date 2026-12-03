@@ -1,18 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>分耳织谱 · Ear Loom</title><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><script>if (new URLSearchParams(location.search).get('listen')==='1') document.documentElement.classList.add('listen-first');</script><title>分耳织谱 · Ear Loom</title><link rel="stylesheet" href="style.css"></head><body>
 <main>
 <header><div class="brand"><svg aria-hidden="true" viewBox="0 0 47 27"><path d="M1 4h9l12 19h6L41 4h5M1 23h9L22 4h6l13 19h5"/></svg> EAR LOOM</div><div class="headnote">双声道听觉工作台</div><div class="serial">24 kHz <i></i> 16 bit</div></header>
 <div class="mast"><div><h1>分耳织谱<span>。</span></h1><p>同一拍，两条旋律。戴上立体声耳机，听听你会怎样分组。</p></div>
 <button id="play" class="primary"><span aria-hidden="true" id="playIcon">▶</span><span id="playLabel">循环试听</span></button></div>
 <section class="score" aria-labelledby="scoreTitle">
-<div class="scorehead"><div><div class="eyebrow">ROUTING SCORE</div><h2 id="scoreTitle">声道织谱</h2></div><div class="legend"><span id="legendLeft"><b class="lkey" aria-hidden="true">●</b> 左耳<span class="mute"></span></span><span id="legendRight"><b class="rkey" aria-hidden="true">◆</b> 右耳<span class="mute"></span></span></div></div>
-<div class="chartwrap"><svg id="chart" role="img" aria-label="八拍左右声道音高图"></svg></div>
+<div class="scorehead"><div><div class="eyebrow">ROUTING SCORE</div><h2 id="scoreTitle">声道织谱</h2></div><div class="scoretools"><div class="legend"><span id="legendLeft"><b class="lkey" aria-hidden="true">●</b> 左耳<span class="mute"></span></span><span id="legendRight"><b class="rkey" aria-hidden="true">◆</b> 右耳<span class="mute"></span></span></div><button id="toggleScore" aria-controls="scoreData editControls" aria-expanded="true">收起谱面</button></div></div>
+<div class="listeningPrompt"><strong>先听，再展开谱面</strong><p>循环试听，在下方分别记下左右耳的听感，再对照实际声道。</p></div>
+<div id="scoreData"><div class="chartwrap"><svg id="chart" role="img" aria-label="八拍左右声道音高图"></svg></div>
 <div class="beatstrip"><b>拍</b><div id="beatButtons"></div></div>
-<div class="underplot"><span id="chartCaption">双耳合听</span><span>每拍 250 ms · 一轮 2 s</span></div>
+<div class="underplot"><span id="chartCaption">双耳合听</span><span>每拍 250 ms · 一轮 2 s</span></div></div>
 </section>
-<div class="editband"><div class="editname"><div class="eyebrow">BEAT EDITOR</div><h2>编辑第 <output id="beatNo">01</output> 拍</h2></div>
+<div class="editband" id="editControls"><div class="editname"><div class="eyebrow">BEAT EDITOR</div><h2>编辑第 <output id="beatNo">01</output> 拍</h2></div>
 <div class="notecontrol"><label for="a">声部 A</label><select id="a"></select></div><div class="notecontrol"><label for="b">声部 B</label><select id="b"></select></div>
 <div class="routing"><label for="route">双耳基础路由</label><select id="route"><option value="false">A → 左　 B → 右</option><option value="true">A → 右　 B → 左</option></select></div></div>
 <section class="listen" aria-labelledby="modeTitle"><div><div class="eyebrow">MONITOR</div><h2 id="modeTitle">切换听法</h2></div><div id="modes" class="segments" role="group" aria-label="听法"></div></section>
+<details class="earcheck" id="checkPanel"><summary>核对耳机左右声道</summary><div><p>从低音量播放。先左耳响 0.75 秒，短暂停顿，再右耳响 0.75 秒。若两段都在中央，请检查耳机连接和系统单声道设置。</p><audio id="checkAudio" controls preload="none" src="demo/headphone-check.wav" aria-label="左耳后右耳核对音"></audio></div></details>
 <section class="log" aria-labelledby="logTitle"><div><div class="eyebrow">LISTENING NOTES</div><h2 id="logTitle">听感手记</h2><p>写下两耳听到的走向或分组。手记会随这份谱面和听法一同保存。</p></div><div class="fields"><label>左耳听感<textarea id="leftNote" maxlength="2000" placeholder="左侧听到什么？" rows="2"></textarea></label><label>右耳听感<textarea id="rightNote" maxlength="2000" placeholder="右侧听到什么？" rows="2"></textarea></label></div><div id="historyBox" hidden><label for="history">重开已有手记</label> <select id="history"></select><button id="recall">重开</button></div></section>
 <footer><div class="files"><button id="downloadWav">导出当前听法 WAV ↓</button><button id="save">下载织谱 JSON</button><button id="open">打开织谱</button><input id="file" type="file" accept=".json,application/json" hidden></div><small id="status" role="status">本地自动保存</small></footer>
 </main><script src="core.js"></script><script src="app.js"></script></body></html>

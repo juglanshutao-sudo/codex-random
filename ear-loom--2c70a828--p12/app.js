@@ -53,6 +53,7 @@ function cursor() {
 }
 async function play() {
   stop();
+  $('checkAudio').pause();
   const request = ticket;
   try {
     audio ??= new AudioContext();
@@ -71,8 +72,31 @@ async function play() {
   } catch (error) { stop(); report('试听启动失败：'+error.message); }
 }
 $('play').onclick = () => playing ? stop() : play();
+const scoreIsHidden = () => document.documentElement.classList.contains('listen-first');
+function showScoreState() {
+  $('toggleScore').setAttribute('aria-expanded',String(!scoreIsHidden()));
+  $('toggleScore').textContent=scoreIsHidden() ? '展开谱面' : '收起谱面';
+}
+$('toggleScore').onclick=()=>{
+  document.documentElement.classList.toggle('listen-first');
+  showScoreState();
+  const url=new URL(location.href);
+  if(scoreIsHidden()) url.searchParams.set('listen','1');
+  else url.searchParams.delete('listen');
+  history.replaceState(null,'',url);
+  if(!scoreIsHidden()) draw();
+};
+$('checkAudio').onplay=stop;
+$('checkPanel').ontoggle=()=>{
+  if(!$('checkPanel').open) {
+    $('checkAudio').pause();
+    $('checkAudio').currentTime=0;
+  }
+};
+showScoreState();
 window.addEventListener('pagehide',stop);
 function draw() {
+  if (scoreIsHidden()) return;
   const svg = $('chart');
   const w = Math.max(240,svg.clientWidth), h=svg.clientHeight;
   const left = window.matchMedia('(max-width:650px)').matches ? 30 : 43;
