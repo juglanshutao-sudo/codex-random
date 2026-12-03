@@ -1,0 +1,6 @@
+precedence (0, 1) => catalogued > archival
+precedence (1, 0) => archival > catalogued
+around next False False => outer
+around next False True => outer
+around next True False => outer inner
+around next True True => outer inner before:child before:base primary after:base after:child

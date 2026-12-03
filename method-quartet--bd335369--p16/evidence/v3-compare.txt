@@ -1,0 +1,11 @@
+make-caption(Vessel, Paper)
+
+原次序 object > medium · returned "校样〈馆藏【器物［纸签］】〉"
+  实际进入 proof → typeset → check-mark → check-metadata → vessel-caption → paper-caption → archive → log-print
+
+新次序 medium > object · returned "校样〈馆藏【纸签】〉"
+  实际进入 proof → typeset → check-mark → check-metadata → paper-caption → archive → log-print
+
+primary 第 1 位 · 具体者先执行
+  原次序 vessel-caption 在前。首个不同参数 object (vessel-caption=0, paper-caption=1)
+  新次序 paper-caption 在前。首个不同参数 medium (vessel-caption=1, paper-caption=0)

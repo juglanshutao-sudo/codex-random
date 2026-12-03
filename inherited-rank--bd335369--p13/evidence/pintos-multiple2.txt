@@ -1,0 +1,21 @@
+Pintos multiple2 的锁顺序及优先级差
+PI off: complete at 8; finish={'c': 3, 'a': 6, 'main': 7, 'b': 8}
+  a waits for A [1,5)
+  b waits for B [3,7)
+  t=1 a-[A]->main  actual={'main': 31, 'a': 34, 'c': 32, 'b': 36}
+  t=3 b-[B]->main  actual={'main': 31, 'a': 34, 'c': 32, 'b': 36}
+PI on: complete at 8; finish={'main': 5, 'b': 6, 'a': 7, 'c': 8}
+  a waits for A [1,4)
+  b waits for B [3,5)
+  t=1 a-[A]->main  actual={'main': 34, 'a': 34, 'c': 32, 'b': 36}
+  t=3 b-[B]->main  actual={'main': 36, 'a': 34, 'c': 32, 'b': 36}
+base {'main': 31, 'a': 34, 'c': 32, 'b': 36}
+tick    off      on
+   0    main     main
+   1    main     main
+   2    c        main
+   3    main     main
+   4    main     main
+   5    a        b
+   6    main     a
+   7    b        c

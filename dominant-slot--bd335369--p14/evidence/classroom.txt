@@ -1,0 +1,90 @@
+DOMINANT SLOT  ·  tail=9 ticks
+Physical tick is absolute; logical 0=SOF, 1..11=ID10..ID0, 12=RTR.
+STUFF consumes one tick. A dot means the sender already withdrew.
+  poll @ scope  arrival=0  ID=0x000  remote
+  sample @ sensor  arrival=0  ID=0x000  data
+  delta @ meter  arrival=0  ID=0x001  data
+  late @ clock  arrival=16  ID=0x002  data
+
+Round 1  ·  start=0  candidates=poll, sample, delta
+  tick logical field   poll sample delta  | bus  withdraw
+     0       0 SOF        0      0     0  |  0
+     1       1 ID10       0      0     0  |  0
+     2       2 ID9        0      0     0  |  0
+     3       3 ID8        0      0     0  |  0
+     4       4 ID7        0      0     0  |  0
+     5       - STUFF      1      1     1  |  1
+     6       5 ID6        0      0     0  |  0
+     7       6 ID5        0      0     0  |  0
+     8       7 ID4        0      0     0  |  0
+     9       8 ID3        0      0     0  |  0
+    10       9 ID2        0      0     0  |  0
+    11       - STUFF      1      1     1  |  1
+    12      10 ID1        0      0     0  |  0
+    13      11 ID0        0      0     1  |  0   delta
+    14      12 RTR        1      0     .  |  0   poll
+  WON: sample. Reserved tail [15, 24).
+  Retry @ 24: delta, poll
+
+Round 2  ·  start=24  candidates=poll, delta, late
+  tick logical field   poll delta late  | bus  withdraw
+    24       0 SOF        0     0    0  |  0
+    25       1 ID10       0     0    0  |  0
+    26       2 ID9        0     0    0  |  0
+    27       3 ID8        0     0    0  |  0
+    28       4 ID7        0     0    0  |  0
+    29       - STUFF      1     1    1  |  1
+    30       5 ID6        0     0    0  |  0
+    31       6 ID5        0     0    0  |  0
+    32       7 ID4        0     0    0  |  0
+    33       8 ID3        0     0    0  |  0
+    34       9 ID2        0     0    0  |  0
+    35       - STUFF      1     1    1  |  1
+    36      10 ID1        0     0    1  |  0   late
+    37      11 ID0        0     1    .  |  0   delta
+    38      12 RTR        1     .    .  |  1
+  WON: poll. Reserved tail [39, 48).
+  Retry @ 48: late, delta
+
+Round 3  ·  start=48  candidates=delta, late
+  tick logical field   delta late  | bus  withdraw
+    48       0 SOF         0    0  |  0
+    49       1 ID10        0    0  |  0
+    50       2 ID9         0    0  |  0
+    51       3 ID8         0    0  |  0
+    52       4 ID7         0    0  |  0
+    53       - STUFF       1    1  |  1
+    54       5 ID6         0    0  |  0
+    55       6 ID5         0    0  |  0
+    56       7 ID4         0    0  |  0
+    57       8 ID3         0    0  |  0
+    58       9 ID2         0    0  |  0
+    59       - STUFF       1    1  |  1
+    60      10 ID1         0    1  |  0   late
+    61      11 ID0         1    .  |  1
+    62      12 RTR         0    .  |  0
+  WON: delta. Reserved tail [63, 72).
+  Retry @ 72: late
+
+Round 4  ·  start=72  candidates=late
+  tick logical field   late  | bus  withdraw
+    72       0 SOF        0  |  0
+    73       1 ID10       0  |  0
+    74       2 ID9        0  |  0
+    75       3 ID8        0  |  0
+    76       4 ID7        0  |  0
+    77       - STUFF      1  |  1
+    78       5 ID6        0  |  0
+    79       6 ID5        0  |  0
+    80       7 ID4        0  |  0
+    81       8 ID3        0  |  0
+    82       9 ID2        0  |  0
+    83       - STUFF      1  |  1
+    84      10 ID1        1  |  1
+    85      11 ID0        0  |  0
+    86      12 RTR        0  |  0
+  WON: late. Reserved tail [87, 96).
+
+Status: drained
+Arbitration wins: sample, poll, delta, late
+Pending: (none)

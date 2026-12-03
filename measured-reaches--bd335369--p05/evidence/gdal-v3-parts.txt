@@ -1,0 +1,30 @@
+INFO: Open of `demo/route-parts.geojson'
+      using driver `GeoJSON' successful.
+
+Layer name: route-parts
+Geometry: Line String
+Feature Count: 11
+Extent: (-80.838679, 40.428351) - (-80.050369, 41.260253)
+Layer SRS WKT:
+GEOGCRS["WGS 84",
+    DATUM["World Geodetic System 1984",
+        ELLIPSOID["WGS 84",6378137,298.257223563,
+            LENGTHUNIT["metre",1]]],
+    PRIMEM["Greenwich",0,
+        ANGLEUNIT["degree",0.0174532925199433]],
+    CS[ellipsoidal,2],
+        AXIS["geodetic latitude (Lat)",north,
+            ORDER[1],
+            ANGLEUNIT["degree",0.0174532925199433]],
+        AXIS["geodetic longitude (Lon)",east,
+            ORDER[2],
+            ANGLEUNIT["degree",0.0174532925199433]],
+    ID["EPSG",4326]]
+Data axis to CRS axis mapping: 2,1
+route: String (0.0)
+part: String (0.0)
+min_m: String (0.0)
+max_m: String (0.0)
+first_seq: Integer (0.0)
+last_seq: Integer (0.0)
+vertices: Integer (0.0)

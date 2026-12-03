@@ -1,0 +1,303 @@
+$ python3 -B bench.py judge samples/initial.json 31 26 21 --json
+{
+  "path": [
+    31,
+    26,
+    21
+  ],
+  "maximum": 0,
+  "nodes": 20,
+  "status": "rejected",
+  "reason": "after_quiet_move",
+  "witness": {
+    "path": [
+      31,
+      26
+    ],
+    "victims": []
+  },
+  "prefixes": [
+    {
+      "prefix": [
+        31
+      ],
+      "completions": 2,
+      "complete": false,
+      "next_landings": [
+        26,
+        27
+      ],
+      "witness": {
+        "path": [
+          31,
+          26
+        ],
+        "victims": []
+      }
+    },
+    {
+      "prefix": [
+        31,
+        26
+      ],
+      "completions": 1,
+      "complete": true,
+      "next_landings": [],
+      "witness": {
+        "path": [
+          31,
+          26
+        ],
+        "victims": []
+      }
+    },
+    {
+      "prefix": [
+        31,
+        26,
+        21
+      ],
+      "completions": 0,
+      "complete": false,
+      "next_landings": [],
+      "witness": null
+    }
+  ],
+  "step": 2,
+  "captured": 0
+}
+exit 1
+$ python3 -B bench.py judge samples/initial.json 32 28 23 --json
+{
+  "path": [
+    32,
+    28,
+    23
+  ],
+  "maximum": 0,
+  "nodes": 20,
+  "status": "rejected",
+  "reason": "after_quiet_move",
+  "witness": {
+    "path": [
+      32,
+      28
+    ],
+    "victims": []
+  },
+  "prefixes": [
+    {
+      "prefix": [
+        32
+      ],
+      "completions": 2,
+      "complete": false,
+      "next_landings": [
+        27,
+        28
+      ],
+      "witness": {
+        "path": [
+          32,
+          27
+        ],
+        "victims": []
+      }
+    },
+    {
+      "prefix": [
+        32,
+        28
+      ],
+      "completions": 1,
+      "complete": true,
+      "next_landings": [],
+      "witness": {
+        "path": [
+          32,
+          28
+        ],
+        "victims": []
+      }
+    },
+    {
+      "prefix": [
+        32,
+        28,
+        23
+      ],
+      "completions": 0,
+      "complete": false,
+      "next_landings": [],
+      "witness": null
+    }
+  ],
+  "step": 2,
+  "captured": 0
+}
+exit 1
+$ python3 -B bench.py judge samples/short.json 32 23 11 --json
+{
+  "path": [
+    32,
+    23,
+    11
+  ],
+  "maximum": 2,
+  "nodes": 4,
+  "status": "rejected",
+  "reason": "illegal_hop",
+  "witness": {
+    "path": [
+      32,
+      23,
+      12
+    ],
+    "victims": [
+      28,
+      18
+    ]
+  },
+  "prefixes": [
+    {
+      "prefix": [
+        32
+      ],
+      "completions": 1,
+      "complete": false,
+      "next_landings": [
+        23
+      ],
+      "witness": {
+        "path": [
+          32,
+          23,
+          12
+        ],
+        "victims": [
+          28,
+          18
+        ]
+      }
+    },
+    {
+      "prefix": [
+        32,
+        23
+      ],
+      "completions": 1,
+      "complete": false,
+      "next_landings": [
+        12
+      ],
+      "witness": {
+        "path": [
+          32,
+          23,
+          12
+        ],
+        "victims": [
+          28,
+          18
+        ]
+      }
+    },
+    {
+      "prefix": [
+        32,
+        23,
+        11
+      ],
+      "completions": 0,
+      "complete": false,
+      "next_landings": [],
+      "witness": null
+    }
+  ],
+  "step": 2,
+  "captured": 1,
+  "legal_jump_landings": [
+    12
+  ]
+}
+exit 1
+$ python3 -B bench.py judge samples/blocker.json 28 17 39 --json
+{
+  "path": [
+    28,
+    17,
+    39
+  ],
+  "maximum": 1,
+  "nodes": 7,
+  "status": "rejected",
+  "reason": "illegal_hop",
+  "witness": {
+    "path": [
+      28,
+      17
+    ],
+    "victims": [
+      22
+    ]
+  },
+  "prefixes": [
+    {
+      "prefix": [
+        28
+      ],
+      "completions": 6,
+      "complete": false,
+      "next_landings": [
+        6,
+        11,
+        17,
+        39,
+        44,
+        50
+      ],
+      "witness": {
+        "path": [
+          28,
+          6
+        ],
+        "victims": [
+          22
+        ]
+      }
+    },
+    {
+      "prefix": [
+        28,
+        17
+      ],
+      "completions": 1,
+      "complete": true,
+      "next_landings": [],
+      "witness": {
+        "path": [
+          28,
+          17
+        ],
+        "victims": [
+          22
+        ]
+      }
+    },
+    {
+      "prefix": [
+        28,
+        17,
+        39
+      ],
+      "completions": 0,
+      "complete": false,
+      "next_landings": [],
+      "witness": null
+    }
+  ],
+  "step": 2,
+  "captured": 1,
+  "legal_jump_landings": []
+}
+exit 1

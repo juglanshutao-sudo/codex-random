@@ -1,0 +1,434 @@
+{
+  "format": "method-quartet/1",
+  "input": {
+    "generic": "make-caption",
+    "parameters": [
+      {
+        "name": "object",
+        "classes": {
+          "CollectionObject": null,
+          "Vessel": "CollectionObject",
+          "Painting": "CollectionObject"
+        }
+      },
+      {
+        "name": "medium",
+        "classes": {
+          "Medium": null,
+          "Paper": "Medium",
+          "Audio": "Medium"
+        }
+      }
+    ],
+    "order": [
+      "object",
+      "medium"
+    ],
+    "args": [
+      "Vessel",
+      "Medium"
+    ],
+    "methods": [
+      {
+        "id": "typeset",
+        "group": "around",
+        "on": [
+          "CollectionObject",
+          "Medium"
+        ],
+        "body": [
+          {
+            "record": "开始排版"
+          },
+          {
+            "next": true
+          },
+          {
+            "wrap": [
+              "馆藏【",
+              "】"
+            ]
+          },
+          {
+            "record": "结束排版"
+          }
+        ]
+      },
+      {
+        "id": "proof",
+        "group": "around",
+        "on": [
+          "Vessel",
+          "Paper"
+        ],
+        "body": [
+          {
+            "record": "开始校对"
+          },
+          {
+            "next": true
+          },
+          {
+            "wrap": [
+              "校样〈",
+              "〉"
+            ]
+          },
+          {
+            "record": "签发送印"
+          }
+        ]
+      },
+      {
+        "id": "check-metadata",
+        "group": "before",
+        "on": [
+          "CollectionObject",
+          "Medium"
+        ],
+        "body": [
+          {
+            "record": "检查通用字段"
+          },
+          {
+            "value": "checked"
+          }
+        ]
+      },
+      {
+        "id": "check-mark",
+        "group": "before",
+        "on": [
+          "Vessel",
+          "Paper"
+        ],
+        "body": [
+          {
+            "record": "核对底款"
+          }
+        ]
+      },
+      {
+        "id": "paper-caption",
+        "group": "primary",
+        "on": [
+          "CollectionObject",
+          "Paper"
+        ],
+        "body": [
+          {
+            "record": "生成纸签"
+          },
+          {
+            "value": "纸签"
+          }
+        ]
+      },
+      {
+        "id": "vessel-caption",
+        "group": "primary",
+        "on": [
+          "Vessel",
+          "Medium"
+        ],
+        "body": [
+          {
+            "record": "加入器物信息"
+          },
+          {
+            "next": true
+          },
+          {
+            "wrap": [
+              "器物［",
+              "］"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "audio-caption",
+        "group": "primary",
+        "on": [
+          "CollectionObject",
+          "Audio"
+        ],
+        "body": [
+          {
+            "record": "生成口述题签"
+          },
+          {
+            "value": "口述"
+          }
+        ]
+      },
+      {
+        "id": "log-print",
+        "group": "after",
+        "on": [
+          "Vessel",
+          "Paper"
+        ],
+        "body": [
+          {
+            "record": "登记送印"
+          },
+          {
+            "value": "logged"
+          }
+        ]
+      },
+      {
+        "id": "archive",
+        "group": "after",
+        "on": [
+          "CollectionObject",
+          "Medium"
+        ],
+        "body": [
+          {
+            "record": "存档版式"
+          },
+          {
+            "value": "archived"
+          }
+        ]
+      }
+    ]
+  },
+  "report": {
+    "generic": "make-caption",
+    "parameters": [
+      "object",
+      "medium"
+    ],
+    "args": [
+      "Vessel",
+      "Medium"
+    ],
+    "order": [
+      "object",
+      "medium"
+    ],
+    "candidates": [
+      {
+        "id": "typeset",
+        "group": "around",
+        "on": [
+          "CollectionObject",
+          "Medium"
+        ],
+        "distances": [
+          1,
+          0
+        ],
+        "rank": [
+          1,
+          0
+        ],
+        "rejected": []
+      },
+      {
+        "id": "proof",
+        "group": "around",
+        "on": [
+          "Vessel",
+          "Paper"
+        ],
+        "distances": [
+          0,
+          null
+        ],
+        "rank": null,
+        "rejected": [
+          "medium: Medium is not a subtype of Paper"
+        ]
+      },
+      {
+        "id": "check-metadata",
+        "group": "before",
+        "on": [
+          "CollectionObject",
+          "Medium"
+        ],
+        "distances": [
+          1,
+          0
+        ],
+        "rank": [
+          1,
+          0
+        ],
+        "rejected": []
+      },
+      {
+        "id": "check-mark",
+        "group": "before",
+        "on": [
+          "Vessel",
+          "Paper"
+        ],
+        "distances": [
+          0,
+          null
+        ],
+        "rank": null,
+        "rejected": [
+          "medium: Medium is not a subtype of Paper"
+        ]
+      },
+      {
+        "id": "paper-caption",
+        "group": "primary",
+        "on": [
+          "CollectionObject",
+          "Paper"
+        ],
+        "distances": [
+          1,
+          null
+        ],
+        "rank": null,
+        "rejected": [
+          "medium: Medium is not a subtype of Paper"
+        ]
+      },
+      {
+        "id": "vessel-caption",
+        "group": "primary",
+        "on": [
+          "Vessel",
+          "Medium"
+        ],
+        "distances": [
+          0,
+          0
+        ],
+        "rank": [
+          0,
+          0
+        ],
+        "rejected": []
+      },
+      {
+        "id": "audio-caption",
+        "group": "primary",
+        "on": [
+          "CollectionObject",
+          "Audio"
+        ],
+        "distances": [
+          1,
+          null
+        ],
+        "rank": null,
+        "rejected": [
+          "medium: Medium is not a subtype of Audio"
+        ]
+      },
+      {
+        "id": "log-print",
+        "group": "after",
+        "on": [
+          "Vessel",
+          "Paper"
+        ],
+        "distances": [
+          0,
+          null
+        ],
+        "rank": null,
+        "rejected": [
+          "medium: Medium is not a subtype of Paper"
+        ]
+      },
+      {
+        "id": "archive",
+        "group": "after",
+        "on": [
+          "CollectionObject",
+          "Medium"
+        ],
+        "distances": [
+          1,
+          0
+        ],
+        "rank": [
+          1,
+          0
+        ],
+        "rejected": []
+      }
+    ],
+    "groups": {
+      "around": [
+        "typeset"
+      ],
+      "before": [
+        "check-metadata"
+      ],
+      "primary": [
+        "vessel-caption"
+      ],
+      "after": [
+        "archive"
+      ]
+    },
+    "events": [
+      {
+        "event": "enter",
+        "method": "typeset",
+        "depth": 0
+      },
+      {
+        "event": "record",
+        "method": "typeset",
+        "depth": 0,
+        "text": "开始排版"
+      },
+      {
+        "event": "next",
+        "method": "typeset",
+        "depth": 0
+      },
+      {
+        "event": "enter",
+        "method": "check-metadata",
+        "depth": 1
+      },
+      {
+        "event": "record",
+        "method": "check-metadata",
+        "depth": 1,
+        "text": "检查通用字段"
+      },
+      {
+        "event": "return",
+        "method": "check-metadata",
+        "depth": 1,
+        "value": "checked"
+      },
+      {
+        "event": "enter",
+        "method": "vessel-caption",
+        "depth": 1
+      },
+      {
+        "event": "record",
+        "method": "vessel-caption",
+        "depth": 1,
+        "text": "加入器物信息"
+      },
+      {
+        "event": "next",
+        "method": "vessel-caption",
+        "depth": 1
+      }
+    ],
+    "status": "error",
+    "error": {
+      "code": "no-next-method",
+      "detail": "vessel-caption: reached the last applicable primary"
+    }
+  }
+}

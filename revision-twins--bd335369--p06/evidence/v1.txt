@@ -1,0 +1,13 @@
+test_atomic_failure (__main__.Exports.test_atomic_failure) ... ok
+test_ferry_delivery (__main__.Exports.test_ferry_delivery) ... ok
+test_structural_errors_have_location (__main__.Exports.test_structural_errors_have_location) ... ok
+test_writer_and_no_changes (__main__.Exports.test_writer_and_no_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.013s
+
+OK
+atomic: failure after first DOCX cleaned; retry succeeded; prior 3 file hashes unchanged
+ferry: 9 revisions, 3 edited parts, stable image, same relationships; Pandoc and python-docx agree
+unsupported: paragraph mark, table row, property change, movement, non-story revision; no outputs
+writer: original RTF via LibreOffice, 2 decisions; python-docx distribution template: 0 decisions
