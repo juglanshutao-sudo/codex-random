@@ -37,7 +37,7 @@ def field(node, name, default=None):
     if child is None:
         return default
     value = (child.text or "").strip()
-    if not value and default is not None:
+    if not value and name == "AnnotationText" and default is not None:
         return default
     if not value:
         raise CardError(f"Empty {name}")
@@ -230,6 +230,7 @@ def text_card(card):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cpl", type=Path)
+    parser.add_argument("--previous", type=Path, help="Compare the previous CPL with the positional (revised) CPL")
     parser.add_argument("--start", default="", help="HH:MM:SS or YYYY-MM-DDTHH:MM:SS")
     parser.add_argument("--legacy-marker-trim", action="store_true")
     parser.add_argument("--format", choices=["text", "json", "html"], default="text")
@@ -237,7 +238,19 @@ def main():
     try:
         with args.cpl.open("rb") as f:
             card = parse(f.read(LIMIT + 1), args.start, args.legacy_marker_trim)
-        if args.format == "html":
+        if args.previous:
+            from revision import compare, text_comparison
+            with args.previous.open("rb") as f:
+                previous = parse(f.read(LIMIT + 1), args.start, args.legacy_marker_trim)
+            report = compare(previous, card)
+            if args.format == "json":
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+            elif args.format == "html":
+                from booth import comparison_page
+                print(comparison_page(report))
+            else:
+                print(text_comparison(report))
+        elif args.format == "html":
             from booth import report_page
             print(report_page(card))
         elif args.format == "json":

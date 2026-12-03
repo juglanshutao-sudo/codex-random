@@ -42,6 +42,26 @@ try:
             page.get_by_text("Use HH:MM:SS",exact=False).wait_for()
             assert not page.locator("article").is_visible()
             print(f"{name} {w}x{h}: file → build → midnight cue → JSON → print layout → invalid input; PASS")
+            page.locator("#start").fill("23:59:53")
+            page.locator("#cpl").set_input_files(str(ROOT/"examples/midnight-revised.xml"))
+            page.get_by_text("Compare a previous CPL",exact=True).click()
+            page.locator("#previous").set_input_files(str(ROOT/"examples/midnight.xml"))
+            page.get_by_role("button",name="Compare versions").press("Enter")
+            page.get_by_text("Compared midnight.xml → midnight-revised.xml",exact=True).wait_for()
+            assert page.locator("tr").filter(has_text="FFEC").get_by_text("Clock 00:00:07 (+1d)", exact=True).is_visible()
+            assert page.get_by_text("Ambiguous",exact=True).is_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.screenshot(path=str(out/f"revision-{name}.png"),full_page=True)
+            with page.expect_download() as event:
+                page.get_by_text("JSON",exact=True).click()
+            event.value.save_as(downloaded)
+            diff=json.loads(downloaded.read_text())
+            assert diff["counts"]=={"removed":1,"added":1,"moved":2,"unchanged":1,"ambiguous":1}
+            page.emulate_media(media="print")
+            assert page.get_by_role("columnheader",name="Evidence",exact=True).is_visible()
+            if name=="desktop":
+                page.pdf(path=str(out/"revision-print.pdf"),format="A4")
+            print(f"{name}: compare two uploaded CPLs → moved FFEC +2 s → repeated FFMC → JSON → print evidence; PASS")
             page.close()
         browser.close()
 finally:
