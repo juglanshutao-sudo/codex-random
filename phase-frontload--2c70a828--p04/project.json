@@ -4,8 +4,15 @@
   "core_mechanism": "FIR 因子反射与增益补偿、逐前缀能量、仅幅度的实倒谱重建和独立根因子基准",
   "project_id": "20261202-2c70a828-P04",
   "batch_id": "20261202-2c70a828",
-  "version": "V1",
-  "status": "frozen-for-review",
+  "version": "V2",
+  "status": "revised",
   "run": "python -B experiment.py --out results",
-  "demo": "results/phase-atlas.png"
+  "demo": "results/phase-atlas.png",
+  "keywords": [
+    "最小相位",
+    "倒谱",
+    "FIR",
+    "谱因子",
+    "可辨识性"
+  ]
 }

@@ -20,7 +20,7 @@ def draw(out, members, prefixes, sweep, mask):
     fig.subplots_adjust(left=.085, right=.972, bottom=.105, top=.80, hspace=.48, wspace=.25)
     fig.patch.set_facecolor(PAPER)
     fig.text(.085,.936,"Where does the impulse energy arrive?",size=25,color=INK,weight="bold")
-    fig.text(.086,.886,"Zero reflections preserve the amplitude spectrum. A finite grid can still miss the minimum-phase coefficients.",
+    fig.text(.086,.886,"Zero reflections preserve the amplitude spectrum. Finite-grid cepstral estimates can miss the minimum-phase coefficients.",
              size=12,color=MUTED)
     for ax in axes.flat:
         ax.set_facecolor(PAPER)

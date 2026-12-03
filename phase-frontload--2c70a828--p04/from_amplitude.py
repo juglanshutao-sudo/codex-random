@@ -3,7 +3,7 @@ import argparse
 import csv
 import sys
 from pathlib import Path
-from fir import reconstruct
+from fir import reconstruct, root_metrics
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -19,6 +19,9 @@ def main():
         if not 0 < args.length <= len(samples):
             raise ValueError("tap count must be between 1 and grid length")
         taps = reconstruct([float(row['amplitude']) for row in samples],args.floor)
+        diagnostics = root_metrics(taps[:args.length])
+        print(f"truncated FIR: max root radius {diagnostics['max_root_radius']:.12g} "
+              f"({diagnostics['root_status']})", file=sys.stderr)
         writer = csv.writer(sys.stdout)
         writer.writerow(["k","recovered"])
         writer.writerows(enumerate(taps[:args.length]))

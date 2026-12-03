@@ -32,6 +32,30 @@ def direct_magnitude(h, turns):
     return np.abs(np.polynomial.polynomial.polyval(np.exp(-2j * np.pi * turns), h))
 
 
+def factor_magnitude(groups, turns):
+    """Stable root distances. Reflection with the correct gain preserves each distance."""
+    turns = np.asarray(turns)
+    result = np.ones_like(turns, dtype=float)
+    for group in groups:
+        radius = abs(group[0])
+        angles = ([0. if group[0] > 0 else .5] if len(group) == 1
+                  else [group[1], -group[1]])
+        for angle in angles:
+            # hypot(1-r, 2 sqrt(r) sin(pi delta)) avoids polynomial cancellation.
+            delta = turns-angle
+            delta = delta - np.rint(delta)
+            result *= np.hypot(1-radius, 2*np.sqrt(radius)*np.sin(np.pi*delta))
+    return result
+
+
+def root_metrics(taps):
+    roots = np.roots(taps)
+    radius = float(np.max(np.abs(roots), initial=0.))
+    status = ("outside" if radius > 1+1e-10 else
+              "inside" if radius < 1-1e-10 else "near-boundary")
+    return {"max_root_radius": radius, "root_status": status}
+
+
 def reconstruct(magnitude, floor=0.):
     """Full periodic, positive-leading homomorphic estimate. Input is N amplitudes."""
     mag = np.asarray(magnitude, dtype=float)
