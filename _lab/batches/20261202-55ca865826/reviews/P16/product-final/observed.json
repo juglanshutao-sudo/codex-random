@@ -1,0 +1,58 @@
+{
+  "mutated_returned_deltas": {
+    "time0": [
+      [
+        "reach",
+        [
+          "app",
+          "core"
+        ]
+      ]
+    ],
+    "time1": [
+      [
+        "reach",
+        [
+          "a",
+          "b"
+        ]
+      ]
+    ]
+  },
+  "duplicate_signed_count": "folio: events line 2: duplicate field signed_count",
+  "duplicate_time": "folio: events line 2: duplicate field time",
+  "duplicate_frontier": "folio: events line 2: duplicate field frontier",
+  "replacement_proofs": {
+    "checks": {
+      "certificates": 3,
+      "nodes": 8,
+      "closed_times_checked": 3,
+      "valid": true
+    },
+    "leaves": [
+      [
+        [
+          "app",
+          "left"
+        ],
+        [
+          "left",
+          "core"
+        ]
+      ],
+      [
+        [
+          "app",
+          "right"
+        ],
+        [
+          "right",
+          "core"
+        ]
+      ],
+      []
+    ]
+  },
+  "stale_leaf": "invalid export: leaf is not an active input",
+  "wrong_time_absence": "invalid export: membership claim disagrees with reference"
+}
