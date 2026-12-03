@@ -13,7 +13,7 @@
   "claim_event_id": "20261202-0c9c263bc407/P16/1",
   "claim_sequence": 1175,
   "version": "V3",
-  "status": "final_review",
+  "status": "研发及独立复验通过",
   "summary": "把精确度数转成简单二部图或可复算矛盾，再用换边或嵌套邻域检验唯一性。",
   "keywords": [
     "简单二部图",
@@ -23,11 +23,11 @@
     "唯一性"
   ],
   "entrypoint": "witness.py",
-  "run": "python3 -B witness.py examples/loom.json",
-  "demo": "examples/loom.html",
+  "run": "python -B witness.py examples/loom.json -o my-proof.json --sheet my-sheet.html",
+  "demo": "evidence/loom.png",
   "review": "reviews/acceptance.md",
   "independent_reviewers": [
-    "p11"
+    "/root/p11"
   ],
   "reviewed_v1": "fab2138c",
   "evidence": [
@@ -39,5 +39,12 @@
     "evidence/bottleneck.png",
     "evidence/forced.png"
   ],
-  "verification_evidence": "evidence/v3.txt"
+  "verification_evidence": "evidence/v3.txt",
+  "verified_code_commit": "2de09a29ac55c80b7ff850b52f9d774e9505c3e2",
+  "review_evidence": [
+    "reviews/acceptance.md"
+  ],
+  "entry": "README.md",
+  "exploratory": false,
+  "demand_driven": false
 }

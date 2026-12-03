@@ -53,7 +53,16 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as se
             pair = sorted((a,z), key=lambda cell: (int(cell[1:]),cell[0]))
             target = edge(*pair)
             target.tap() if touch else target.click()
-        for a, z in zip("D4 E4 E5 D5 D4".split(), "E4 E5 D5 D4".split()):
+        page.locator('#cross').click()
+        hit('A1','B1')
+        marks = page.locator('.edge').evaluate_all("(es) => es.map(e=>e.getAttribute('aria-label'))")
+        page.locator('#hint').click()
+        msg = page.locator('#feedback').inner_text()
+        assert msg.startswith('A1') and 'no legal shape' in msg, msg
+        assert marks == page.locator('.edge').evaluate_all("(es) => es.map(e=>e.getAttribute('aria-label'))")
+        page.locator('#undo').click()
+        page.locator('#draw').click()
+        for a, z in zip("D4 E4 E5 D5".split(), "E4 E5 D5 D4".split()):
             hit(a,z)
         hit('A1','A2')
         assert 'closes too early' in page.locator('#feedback').inner_text()
@@ -64,6 +73,6 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=root)) as se
         assert 'Loop complete' in page.locator('#feedback').inner_text()
         page.reload()
         assert '1 / 6' in page.locator('#progress').inner_text()
-        print('Closed component plus open segment detected; first puzzle solved and restored.', 'touch' if touch else 'mouse')
+        print('Blocked clue hint preserves marks; closed component plus open segment detected; first puzzle solved and restored.', 'touch' if touch else 'mouse')
         ctx.close()
     b.close()
