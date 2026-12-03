@@ -5,7 +5,7 @@
   "title": "漏掉几圈？双间隔余角测速",
   "category": "F",
   "core_mechanism": "三次绝对余角观测的时刻最大公约数决定匀速别名周期，通过共同初相的圆周剖面似然穷举全部速度峰。",
-  "status": "V4待复验",
+  "status": "独立验收通过",
   "version": "V4",
   "demo": "evidence/rates.png",
   "run": "python tach.py examples/equal.json",
@@ -16,5 +16,7 @@
     "速度等价类",
     "同分拒判",
     "von Mises"
-  ]
+  ],
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P02/README.md",
+  "tested_commit": "4c3a701b05e6c34086091728d19a6c74a6da3fa6"
 }

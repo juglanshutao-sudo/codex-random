@@ -94,3 +94,7 @@ V2 修复自选盲听种子的重开及损坏音频的报错。V3 新增单孔�
 python evidence/check_reopen.py
 python evidence/check_pair.py --play
 ```
+
+## 独立验收
+
+独立重开自选种子的全部八个文件一致；一孔移动半度后重复时间从 12.5 ms 变为 100 ms，两段 PCM 的最强峰同为 560 Hz。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P14/README.md)

@@ -17,8 +17,8 @@ def cell(value):
 def gallery():
     rows = ["# 批次作品与复现入口", "",
             "从题目进入源码与运行说明。阶段以保存的评审记录为准。", "",
-            "| 项目 | 类别 | 操作或研究问题 | 体验与证据 | 阶段 |",
-            "|---|---|---|---|---|"]
+            "| 项目 | 类别 | 操作或研究问题 | 体验与证据 | 独立复验结果 | 阶段 |",
+            "|---|---|---|---|---|---|"]
     reviews_file = HERE / "acceptance.json"
     reviews = json.loads(reviews_file.read_text()) if reviews_file.exists() else {}
     for claim in REGISTRATION["slots"]:
@@ -27,7 +27,7 @@ def gallery():
         record = project / "project.json"
         if not record.is_file():
             rows.append(f"| [{slot} 立项约定](briefs/{slot}.md) | "
-                        f"{CATEGORIES[claim['category']]} | 见立项约定 | — | 已登记 |")
+                        f"{CATEGORIES[claim['category']]} | 见立项约定 | — | — | 已登记 |")
             continue
         data = json.loads(record.read_text())
         if data.get("project_id") != claim["project_id"]:
@@ -49,7 +49,7 @@ def gallery():
                 links.append(f"[{label}]({quote(value)})")
         stage = cell(state.get("status") or data.get("status") or "在研")
         rows.append(f"| {entry} | {CATEGORIES[claim['category']]} | {mechanism} | "
-                    f"{' · '.join(links) or '见运行说明'} | {stage} |")
+                    f"{' · '.join(links) or '见运行说明'} | {cell(state.get('conclusion') or '待复验')} | {stage} |")
     return "\n".join(rows) + "\n"
 
 

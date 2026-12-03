@@ -20,6 +20,27 @@
     "tested_tree": "e2c8ae229e2a447031b07edf95c6a219c8d13a14",
     "conclusion": "修正冷端边界后，独立矩阵指数复算与仿真吻合。按采集单位给重复读数加权，指定噪声模型下的覆盖率达到 955/1000。"
   },
+  "P02": {
+    "accepted": true,
+    "exploration": true,
+    "demand_evidence": "",
+    "owner": "/root/p02",
+    "reviewers": [
+      "/root/science_sources",
+      "/root/science_method",
+      "/root/science_repro"
+    ],
+    "reports": [
+      "reviews/P02/sources-final.md",
+      "reviews/P02/method-final.md",
+      "reviews/P02/repro-final.md"
+    ],
+    "review": "reviews/P02/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "4c3a701b05e6c34086091728d19a6c74a6da3fa6",
+    "tested_tree": "adfb872157c7ab1ac1adf82397baba25faf9465e",
+    "conclusion": "截断窗 [0.05, 0.075) 唯一可取的速度是 0.05。独立闭式对照、24,507 对分圆比较和 5,760 条试次重建支持该范围内的判断；一般隐式驻峰仍可报告未决。"
+  },
   "P03": {
     "accepted": true,
     "exploration": true,
@@ -112,5 +133,22 @@
     "tested_commit": "d369c71cb182d9a6fbe5cf4cda8698f04cdb96c4",
     "tested_tree": "6a35d86663b5217ce84f9902fb0e99aca1663d99",
     "conclusion": "论文完整附件得到 12 个结构和一块出版元数据。独立数值基准验证了可行相关区间，演示中的 0.10 Å³ 与一段连续相关系数相容。"
+  },
+  "P14": {
+    "accepted": true,
+    "exploration": false,
+    "demand_evidence": "",
+    "owner": "/root/p14",
+    "reviewers": [
+      "/root/review_audio"
+    ],
+    "reports": [
+      "reviews/P14/product-final.md"
+    ],
+    "review": "reviews/P14/README.md",
+    "status": "独立验收通过",
+    "tested_commit": "98f21f729f6291d87e55a71e3f2f9cdcced14be6",
+    "tested_tree": "ee0341e50f4bf07cae15bee93cbcc6312cf6744c",
+    "conclusion": "独立重开自选种子的全部八个文件一致；一孔移动半度后重复时间从 12.5 ms 变为 100 ms，两段 PCM 的最强峰同为 560 Hz。"
   }
 }

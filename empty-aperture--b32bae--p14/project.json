@@ -6,7 +6,7 @@
   "title": "留一个空孔",
   "category": "A",
   "core_mechanism": "共用连续积分的转速相位扫过七圈圆周孔掩模，独立气门把几何重复、孔宽和错位写成三段复调声盘小品。",
-  "status": "v3_pending_independent_review",
+  "status": "独立验收通过",
   "version": "V3",
   "demo": "demo/triptych.wav",
   "run": "python aperture.py render examples/triptych.json my-edition",
@@ -22,5 +22,7 @@
     "WAV",
     "SVG"
   ],
-  "comparison_demo": "examples/one-tick/pair.wav"
+  "comparison_demo": "examples/one-tick/pair.wav",
+  "review": "../_lab/batches/20261202-b32bae84e856/reviews/P14/README.md",
+  "tested_commit": "98f21f729f6291d87e55a71e3f2f9cdcced14be6"
 }

@@ -2,7 +2,7 @@
 
 [作品目录与逐项运行入口](gallery.md) · [可交互展厅](index.html)
 
-工作模式为 `create_batch`。本页是本批立项与接续入口。项目的研发、审查和交付进展按实际证据更新。
+工作模式为 `create_batch`。本页列出立项依据、运行入口与审查分工。每个项目的审查结论及冻结版本可从作品目录进入。
 
 [16 项远端登记](https://github.com/juglanshutao-sudo/codex-random/tree/982521b32825875880d17788c7abe5a343ff5924/registry/20261202-b32bae84e856) · [逐项回读记录](registration.json) · [六项备选](alternatives.md)
 
@@ -43,3 +43,18 @@ P01–P04 按探索标准核对假设、基线、复现与三名独立评审。P
 在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，打开 <http://localhost:3000/_lab/batches/20261202-b32bae84e856/>。目录支持按项目名称、机制和类别查找。用结尾的 `#P13` 可直达《借还街区》，用 `#P15` 可直达《蜂巢纸吊灯》。网页版 GitHub 可直接打开[表格目录](gallery.md)，逐项查看源码、图片、数据与运行命令。
 
 静态展厅由 `render_html.py` 根据项目元数据和批次审查记录生成。[桌面和手机浏览器检查](showcase/checks.json)覆盖搜索、筛选、无结果、切换项目和打开实际演示。安装 Python Playwright 并提供 Chromium 后可运行 `python check_showcase.py` 复验。
+
+
+## 开发与审查分工
+
+每个槽位有独立负责人，实际任务名从 `/root/p01` 至 `/root/p16`。各负责人只写自己的项目。批次主代理负责选题登记、冻结源码、实测、修订协助、展厅及 Git 整合。主代理参与过的项目均由其他评审签署。
+
+| 项目 | 独立评审任务 | 检查范围 |
+|---|---|---|
+| P01–P04 | `/root/science_sources`、`/root/science_method`、`/root/science_repro` | 问题与文献、方法和实现、独立复现与反例。每项三人。 |
+| P05–P07 | `/root/review_cli` | Debian 实际 ELF、实际忙闲交换文件、IUCr 原始附件与独立数值基准 |
+| P08、P09、P13、P15 | `/root/review_ui_a` | 首轮截图盲看后实际操作校样、针谱、四关游戏和打印纸样 |
+| P10、P11、P12、P16 | `/root/review_ui_b` | 首轮截图盲看后实际运行排练、录键、球面位置和局部账目反例 |
+| P14 | `/root/review_audio` | 图版盲评、实际播放路径、波形/谱峰复算、编谱保存与重开 |
+
+各审查在冻结子树的隔离副本上进行。[逐项报告](reviews)保留初审缺陷、能改变结论的输入，以及新版本的复验记录。可在具有该批次 Git 历史的仓库运行 `python _lab/batches/20261202-b32bae84e856/verify_delivery.py --strict`，检查 16 项登记身份、配额、演示文件、受审 Git 子树和签署报告。归档后的 README 及元数据补充了验收链接。

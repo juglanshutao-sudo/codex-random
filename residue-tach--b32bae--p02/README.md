@@ -89,3 +89,7 @@ python -c "import gzip; print(gzip.open('reproduced/trials.csv.gz','rt').readlin
 - SciPy 官方 vonmises API，核对定义域、密度的 κcos 项与归一化。噪声由 NumPy 的 vonmises 随机数生成，不转录密度表。求连续峰使用 SciPy Brent 法，在线密度文档 1.18.0，本机 SciPy 1.17.0，BSD-3-Clause。[文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.vonmises.html)
 - mpmath 1.3.0 用于高精度求值和独立参考，BSD-3-Clause。
 - Matplotlib 3.10.8 用于生成静态统计图，Matplotlib License；代码和图均由本项目生成，没有外部测量数据、图片、字库或论文复刻件。作者为本批 P02 项目负责人（Codex）。
+
+## 独立验收
+
+截断窗 [0.05, 0.075) 唯一可取的速度是 0.05。独立闭式对照、24,507 对分圆比较和 5,760 条试次重建支持该范围内的判断；一般隐式驻峰仍可报告未决。 [复验记录与受审版本](../_lab/batches/20261202-b32bae84e856/reviews/P02/README.md)
