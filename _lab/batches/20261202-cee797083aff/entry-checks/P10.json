@@ -1,0 +1,31 @@
+{
+  "source_commit": "7bcc3af8c289c42d771bba3148fa1b4a9b167708",
+  "slot": "P10",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "replay.py",
+        "samples/shadow.json",
+        "--probe-step",
+        "6",
+        "--probe-step",
+        "7",
+        "--probe-step",
+        "11",
+        "--probe-step",
+        "14"
+      ],
+      "status": 0,
+      "stdout_bytes": 33592,
+      "stdout_sha256": "52aca33c009046c249ff5d3e3149809ca6480568ad3d48287ba9dccc4074674b",
+      "excerpt": "{\n  \"first_failure\": {\n    \"step\": 8,\n    \"operation\": {\n      \"op\": \"rollback_to\",\n      \"name\": \"tail\"\n    },\n    \"code\": \"unknown_savepoint\",\n    \"boundary\": \"transaction_control\"\n  },\n  \"steps\": [\n    {\n      \"step\": 1,\n      \"operation\": {\n        \"op\": \"savepoint\",\n        \"name\": \"Edit\"\n      },\n      \"ok\": true,\n      \"error\": null,\n      \"in_transaction\": true,\n      \"transaction_origin\": \"savepoint\",\n      \"can_continue_in_transaction\": true,\n      \"savepoints\": [\n        \"Edit\"\n      ],\n      \"parents\": [],\n      \"children\": [],\n      \"violations\": []\n    },\n    {\n      \"step\": 2,\n      \"operation\": {\n        \"op\": \"insert_child\",\n",
+      "stderr": ""
+    }
+  ],
+  "demo": "evidence/v3-shadow-probes.json",
+  "demo_size": 33592,
+  "demo_sha256": "52aca33c009046c249ff5d3e3149809ca6480568ad3d48287ba9dccc4074674b"
+}

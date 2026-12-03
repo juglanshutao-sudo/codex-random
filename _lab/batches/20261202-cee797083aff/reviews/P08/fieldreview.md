@@ -13,3 +13,13 @@
 `kam.py:59–67` 对重复相声明报错，但会用后一个重复头字段覆盖之前的冲突值。将 examples/check.ang 第一处 `# Symmetry 43` 替换为连续两行 `# Symmetry 22`、`# Symmetry 43`，执行 `python3 -B kam.py inspect BAD.ang --at 0 0`，返回 0 且输出 KAM 0.5000000000000063°。将 `# GRID: SqrGrid` 替换为 HexGrid、SqrGrid 两行，或把 XSTEP 替换为先 2 后 1，均成功。冲突的相对称性或网格会实质改变取向差归约或拓扑，应有诊断以避免生成貌似可信的材料数据。责任作者 /root/p08。复验要求相内相互矛盾的 SYMMETRY 和全局 GRID/XSTEP 返回 2，说明字段及行号，map 不留下结果目录。正常同名字段出现在不同的 Phase 段，仍须全部读取。
 
 结论为实测全图、逐边科学结果和交付重现通过，输入元数据冲突处理需复验。
+
+## V3 独立复验
+
+冻结提交 `bfd98e673375e3211e852eba7ebe8ddc05901eb6`。
+
+独立评审 /root/fieldreview 重新执行 `python3 -B test_headers.py`。同相 SYMMETRY 冲突报第 3、4 行，全局 GRID 冲突报第 7、8 行，XSTEP 报第 8、9 行。三者退出 2，均无结果目录；两个正常相段及 1/1.0 等价步长通过。初审元数据冲突项关闭。`python3 -B -m unittest -v` 共 10 项全过。
+
+按 README 用 `python3 -B compare.py data/sdss.ang --thresholds 1 5 --out NEW` 重建两个阈值的配对图数据，逐文件比较 pixels.csv、by_phase.csv、summary.json，与随包成品逐字节相同。又用 `python3 -B plot_compare.py NEW NEW.png` 重绘并打开三联成图，检查共同 KAM 角度色标与独立的支持变化图例，RGB 像素与样例 1937×759 PNG 完全一致。1° 和 5° 下分别有 11,675 和 11,690 个像素可估，15 个首次可估、10 个仍缺失，290 个像素多出合格邻边。全图共增加 374 条有向边。
+
+重新运行 `python3 -B verify_compare.py`，SciPy 1.17 独立重读原始钢材 ANG，在 21,315 条同相无向边上核对 23,400 个像素阈值结果及新增方向，支持数相符，KAM 与新增边角度最大绝对误差分别为 7.47e−14°、6.78e−14°。README 的数值和配对范围与这次运行一致。V3 在该真实双相方格图、两种角阈值和四邻域范围通过。

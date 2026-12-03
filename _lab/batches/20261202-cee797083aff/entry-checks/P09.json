@@ -1,0 +1,23 @@
+{
+  "source_commit": "c68cb7d583548ab5f3fef77edae53fc76fc412c2",
+  "slot": "P09",
+  "mode": "fresh copy of frozen project, local entry command",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "bough.py",
+        "--explain",
+        "examples/branch-origins.json"
+      ],
+      "status": 0,
+      "stdout_bytes": 6739,
+      "stdout_sha256": "aef6ea7404ed289d5bacb6b629d3eb54896abb27a1758275653249550871966d",
+      "excerpt": "{\n  \"steps\": [\n    {\n      \"handler\": \"translate\",\n      \"action\": \"raise_new\",\n      \"executed\": true,\n      \"matched\": {\n        \"group\": \"batch\",\n        \"children\": [\n          {\n            \"id\": \"a\",\n            \"type\": \"ValueError\",\n            \"message\": \"same\"\n          },\n          {\n            \"group\": \"peer\",\n            \"children\": [\n              {\n                \"group\": \"inner\",\n                \"children\": [\n                  {\n                    \"id\": \"c\",\n                    \"type\": \"ValueError\",\n                    \"message\": \"same\"\n                  }\n                ]\n              }\n            ]\n          }\n        ]",
+      "stderr": ""
+    }
+  ],
+  "demo": "examples/branch-origins.trace.json",
+  "demo_size": 6739,
+  "demo_sha256": "aef6ea7404ed289d5bacb6b629d3eb54896abb27a1758275653249550871966d"
+}

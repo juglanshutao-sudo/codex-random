@@ -14,3 +14,13 @@
 2. `witness.py:78–90` 检查六个 FEN 字段数量后交给底层，底层会把非法全回合 0 自动改为 1。`[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 0"]` 后接换行和 `*`，路径与 stdin 均返回 0，并推导标准起始手号。提供来源手号是本工具的重要功能。作者应在接受来源 FEN 前检查全回合数至少 1。复验要求 0 被拒，1 及真实示例的 34 保持正确。
 
 结论为标准实战与拟走取证通过。两个输入完整性问题需修订复验。
+
+## V3 独立复验
+
+冻结提交 `bfd98e673375e3211e852eba7ebe8ddc05901eb6`。
+
+独立评审 /root/fieldreview 重跑 `python3 -B checks/input_paths.py`。含 0xff 的标签、注释分别通过文件及管道送入，均退出 2、stdout 为零字节；合法带 BOM 输入两端均输出可读取的 UTF-8 JSON。FEN 全回合数 0 在两端均以 2 拒绝，合法 1 和 34 分别保留全谱半回合 0 和 66。12 项均满足预期，初审两项关闭。
+
+执行 `python3 -B witness.py examples/lindores-window.pgn --at 9 --candidates`。18 个合法着中只有 38...Rb5，先例为 66、72。以两份教学谱独立比较有无 --candidates 的 JSON，删除新字段后原实战对象逐项一致。two-claims 中 20 个合法着只命中 9.Nc3、9.Nf3，先例分别为 [5,13]、[1,9]；knight-cycle 的已见五次终点没有候选，检查着数为 0 并显示终局原因。阅读枚举中 push/pop 的恢复逻辑，重跑 checks/test_witness.py 与 checks/test_candidates.py，分别通过 8 组和 5 组。
+
+`PYTHONPATH=/tmp/formats-chesslib python3 -B checks/candidate_corpus.py /tmp/formats-twic.pgn` 经另外安装的棋库重放原语料，232 局的 464 个终盘或倒数第二位置共检查 10,445 着，75 着达标，候选 SAN 集合及检查数的 differences=[]。结果与 README 的样例和原始 evidence 相符。V3 在标准棋有记录的主线范围通过，对照仍与产品共享 python-chess 走子核心。
