@@ -21,8 +21,9 @@
   "distinct_from_related_projects": "Asset Turn 按固定套件成员计算借用空档。这里依据逐次发生的 EPCIS 聚合边，复原动态嵌套内容与包装单。",
   "project_path": "pallet-contents-replay--f706594b80d9--p10",
   "work_branch": "batch/20261202-f706594b80d9",
-  "status": "registered",
-  "last_material_progress_at": "2026-12-02T18:50:01.752075+00:00",
+  "status": "core_validated",
+  "last_material_progress_at": "2026-12-03T10:38:01.186765+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "Core validation and end-to-end implementation"
+  "blocker_or_next_action": "V1 documented and independently testable; V2/V3 and final review pending",
+  "source_commit": "31a07935b199c90dbfdcc86daf55d48542a9ba42"
 }
