@@ -137,6 +137,43 @@ def run(out):
         click('[data-line="D04"]');page.locator('#copy').fill('明天见。');assert get('selected().text')=='明天见。'
         page.locator('#width').focus();old=get('selected().w');page.keyboard.press('ArrowRight');assert get('selected().w')==old+1
         raw['mobile']={'viewport':390,'overflow':get('document.documentElement.scrollWidth>innerWidth'),'keyboardWidth':get('selected().w'),'selected':get('active')}
+        load()
+        page.locator('#zoom').select_option('3')
+        click('#panels [data-panel="P3"]');click('[data-line="D12"]')
+        def in_view():
+            return get("""(()=>{const v=document.querySelector('.drawing').getBoundingClientRect(),
+                b=document.querySelector('#page #' + active + ' text').getBoundingClientRect();
+                return {id:active,visible:b.left>=v.left-1 && b.right<=v.right+1 &&
+                  b.top>=v.top-1 && b.bottom<=v.bottom+1,
+                  x:Math.round(b.x-v.x),y:Math.round(b.y-v.y),width:Math.round(v.width)}})()""")
+        assert in_view()['visible'],in_view()
+        raw['zoomSelection']=in_view()
+        click('#preview')
+        for _ in range(11):
+            assert in_view()['visible'],in_view()
+            click('#next')
+        assert in_view()['visible'] and get('active')=='D12'
+        page.locator('.drawing').scroll_into_view_if_needed()
+        page.screenshot(path=ev/'mobile-follow.png')
+        load();click('#source')
+        page.locator('#raw').fill('D01 | P1 | 阿舟 | 第一句。\nD02 | P1 | 阿舟 | 第二句。')
+        click('#apply');click('[data-line="D02"]');click('summary')
+        populate('[data-num="x"]',134);populate('[data-num="y"]',59)
+        hidden=lambda:get('issues.filter(w=>w.kind==="遮字")')
+        assert len(hidden())==1 and 'D01' in hidden()[0]['msg'] and 'D02' in hidden()[0]['msg']
+        raw['inkCover']=hidden()[0]
+        click('#exports');click('#svgout')
+        assert '遮字' in page.locator('#exportstatus').inner_text() or '覆盖' in page.locator('#exportstatus').inner_text()
+        click('.close');click('#review')
+        row=page.locator('.warnRow',has_text='遮字')
+        row.get_by_role('button',name='定位对白').click()
+        assert get('active')=='D01'
+        click('#review');page.locator('.warnRow',has_text='遮字').get_by_role('button',name='保留此安排').click();click('.close')
+        click('#exports');download('#svgout',tmp/'accepted-overlap.svg')
+        click('[data-line="D02"]');populate('[data-num="x"]',int(get('doc.lines[0].x+selected().w/2')))
+        assert hidden(), 'an edge through the text must be detected'
+        populate('[data-num="x"]',int(get('doc.lines[0].x+doc.lines[0].w/2+selected().w/2')))
+        assert not hidden(), 'touching balloon rims do not cover ink'
         assert not errors,errors;raw['pageErrors']=errors;browser.close()
     server.shutdown();(ev/'checks.json').write_text(json.dumps(raw,ensure_ascii=False,indent=2)+'\n')
     print('PASS: mouse, keyboard, 3 warnings and repairs, import, save/reopen, RTL/LTR, SVG, Inkscape, PNG, mobile.')

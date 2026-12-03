@@ -77,6 +77,8 @@ $('exports').onclick=()=>{
   sheet('导出当前页','<p>透明 SVG 保留台词编号、可编辑文本及分行。PNG 将字层叠在原尺寸页图上。</p><p>内嵌 Noto Sans CJK SC 常用字子集，字号单位为页图像素。生僻字使用设备字体。</p><div class="row"><button class="primary" id="svgout">透明 SVG 字层</button><button id="pngout">PNG 合成校样</button></div><p id="exportstatus" class="notice" role="status"></p>');
   for(const id of ['svgout','pngout'])$(id).onclick=async()=>{
     try{check(!issues.some(w=>w.kind==='溢出'),'有未排入的文字，请在检查提示中定位并调整');
+      const hidden=issues.find(w=>w.kind==='遮字' && !doc.waivers.includes(w.token));
+      check(!hidden,hidden?.msg+' 请先在检查中定位或确认保留。');
       const svg=await layer(),blob=new Blob([svg],{type:'image/svg+xml'});
       if(id==='svgout')download(blob,doc.title+'-对白.svg');
       else{

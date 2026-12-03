@@ -29,6 +29,23 @@ function review(){
     const p=doc.panels.find(p=>p.id===b.panel);
     if(b.x-b.w/2<p.x||b.x+b.w/2>p.x+p.w||b.y-b.h/2<p.y||b.y+b.h/2>p.y+p.h)add('跨格',b,'气泡轮廓越过所属分格边界。');
   }
+  // An opaque balloon can erase an earlier line in export order. Measure
+  // the actual shaped text on each baseline, including its ink ascenders.
+  const stack=readingOrder();
+  for(const [i,b] of stack.entries()){
+    const ink=box(b).rows.filter(r=>r.text).map(r=>{
+      ctx.font=b.size+'px '+font;
+      ctx.textAlign='center';
+      const m=ctx.measureText(r.text);
+      const baseline=b.y+r.dy+b.size*.34;
+      return {x:b.x-m.actualBoundingBoxLeft,y:baseline-m.actualBoundingBoxAscent,
+        w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent};
+    });
+    for(const cover of stack.slice(i+1)){
+      if(ink.some(r=>r.w>0 && r.h>0 && Letter.covers(cover,r)))
+        add('遮字',b,cover.id+' 的气泡覆盖 '+b.id+' 的文字范围。请移动气泡，或核对后保留。',cover.id);
+    }
+  }
   doc.lines.forEach((b,i)=>{
     for(const c of doc.lines.slice(i+1)){
       if(Letter.crosses(Letter.tail(b,tip(b)),Letter.tail(c,tip(c))))add('穿尾',b,'尾线与 '+c.id+' 交叉。',c.id);
@@ -48,7 +65,7 @@ function balloon(b, editing=false){
 function paint(){
   const svg=$('page'),s=selected(),all=readingOrder();
   svg.setAttribute('viewBox','0 0 '+doc.width+' '+doc.height);svg.style.aspectRatio=doc.width+'/'+doc.height;
-  const visible=reading?all.slice(0,step+1):doc.lines;
+  const visible=reading?all.slice(0,step+1):all;
   let content='<image href="'+esc(doc.image)+'" width="'+doc.width+'" height="'+doc.height+'" preserveAspectRatio="none"/>';
   if(reading){
     const seen=new Set(visible.map(b=>b.panel));
@@ -88,17 +105,28 @@ function render(full=true){
   }
   document.body.classList.toggle('marking',Boolean(tool));paint();
 }
-function choose(b){active=b?.id||'';if(b)currentPanel=b.panel;if(reading&&b)step=readingOrder().indexOf(b);render()}
+function focusBalloon(b){
+  const holder=document.querySelector('.drawing');
+  if(!b || Number($('zoom').value)<=1)return;
+  const at=new DOMPoint(b.x,b.y).matrixTransform($('page').getScreenCTM());
+  const bounds=holder.getBoundingClientRect();
+  holder.scrollLeft+=at.x-bounds.left-holder.clientWidth/2;
+  holder.scrollTop+=at.y-bounds.top-holder.clientHeight/2;
+}
+function choose(b,follow=true){
+  active=b?.id||'';
+  if(b)currentPanel=b.panel;
+  if(reading&&b)step=readingOrder().indexOf(b);
+  render();
+  if(follow)focusBalloon(b);
+}
 $('panels').onclick=e=>{const v=e.target.closest('[data-panel]');if(v){currentPanel=v.dataset.panel;choose(doc.lines.find(b=>b.panel===currentPanel))}};
 $('script').onclick=e=>{const v=e.target.closest('[data-line]');if(v)choose(doc.lines.find(b=>b.id===v.dataset.line))};
 $('guides').oninput=paint;
 $('zoom').onchange=()=>{
   const holder=document.querySelector('.drawing'),z=Number($('zoom').value);
   holder.classList.toggle('zoomed',z>1);holder.style.setProperty('--zoom',z);
-  const b=selected();if(z>1 && b){
-    const at=new DOMPoint(b.x,b.y).matrixTransform($('page').getScreenCTM()),r=holder.getBoundingClientRect();
-    holder.scrollLeft+=at.x-r.left-holder.clientWidth*.5;holder.scrollTop+=at.y-r.top-holder.clientHeight*.5;
-  }
+  focusBalloon(selected());
 };
 
 $('direction').onchange=e=>{doc.direction=e.target.value;if(reading)choose(readingOrder()[0]);else render()};
@@ -116,7 +144,7 @@ $('page').onpointerdown=e=>{
   if(reading||e.button!==0)return;const pos=pointer(e);
   if(tool){drag={mark:true,start:pos,end:pos}}
   else{const hit=e.target.closest('[data-balloon],[data-tip]');if(!hit)return;
-    if(hit.dataset.balloon)choose(doc.lines.find(b=>b.id===hit.dataset.balloon));
+    if(hit.dataset.balloon)choose(doc.lines.find(b=>b.id===hit.dataset.balloon),false);
     const b=selected(),isTip=!!hit.dataset.tip;drag={start:pos,origin:isTip?tip(b):{x:b.x,y:b.y},isTip};
   }
   $('page').setPointerCapture(e.pointerId);e.preventDefault();
@@ -150,7 +178,7 @@ $('mark').onclick=()=>{
   $('sheet').onclick=e=>{if(e.target.dataset.remove){doc.zones=doc.zones.filter(z=>z.id!==e.target.dataset.remove);render();$('mark').click()}}
 };
 $('review').onclick=()=>{
-  sheet('落位检查',issues.length?issues.map((w,n)=>'<div class="warnRow"><strong>'+esc(w.kind+' · '+w.id)+'</strong><p>'+esc(w.msg)+'</p><button data-locate="'+n+'">定位对白</button>'+(w.kind==='溢出'?'':'<button data-waive="'+n+'">'+(doc.waivers.includes(w.token)?'恢复提示':'保留此安排')+'</button>')+'</div>').join(''):'<p>当前页通过尾线、保护区、气泡边界、排字容量与同格读向检查。</p>');
+  sheet('落位检查',issues.length?issues.map((w,n)=>'<div class="warnRow"><strong>'+esc(w.kind+' · '+w.id)+'</strong><p>'+esc(w.msg)+'</p><button data-locate="'+n+'">定位对白</button>'+(w.kind==='溢出'?'':'<button data-waive="'+n+'">'+(doc.waivers.includes(w.token)?'恢复提示':'保留此安排')+'</button>')+'</div>').join(''):'<p>当前页通过尾线、保护区、气泡边界、对白互遮、排字容量与同格读向检查。</p>');
   $('sheet').onclick=e=>{if(e.target.hasAttribute('data-locate')){const w=issues[+e.target.dataset.locate];reading=false;$('guides').checked=true;choose(doc.lines.find(l=>l.id===w.id));$('modal').close();msg(w.msg)}
     if(e.target.hasAttribute('data-waive')){const k=issues[+e.target.dataset.waive].token;doc.waivers=doc.waivers.includes(k)?doc.waivers.filter(x=>x!==k):[...doc.waivers,k];render();$('review').click()}}
 };
