@@ -35,8 +35,9 @@ def write_svg(path, report, top):
            '<rect width="850" height="580" fill="#fbfaf6"/>']
     def label(x,y,words,size=13,color=dark,style=""):
         svg.append(f'<text x="{x:.1f}" y="{y:.1f}" fill="{color}" font-size="{size}" {style}>{escape(str(words))}</text>')
-    def line(x1,y1,x2,y2,color,width):
-        svg.append(f'<path d="M{x1:.2f},{y1:.2f} L{x2:.2f},{y2:.2f}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round"/>')
+    def line(x1,y1,x2,y2,color,width, dashed=False):
+        dash = ' stroke-dasharray="4 2"' if dashed else ''
+        svg.append(f'<path d="M{x1:.2f},{y1:.2f} L{x2:.2f},{y2:.2f}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round"{dash}/>')
     h = report["hour"]
     utc = f"{h:02d} UTC" if h != 99 else "hour unknown"
     label(31,36,"UPPER-AIR OBSERVATIONS     /     IGRA 2.2",12,teal,'font-weight="700" letter-spacing="2"')
@@ -56,10 +57,15 @@ def write_svg(path, report, top):
     label((left+right)/2,lower+44,"Air temperature (°C)",15,dark,'text-anchor="middle"')
     gaps = {g["line"] for g in report["gaps"]}
     rising = {n for layer in report["layers"] for n in range(layer["first_line"]+1,layer["last_line"]+1)}
+    included = {n for layer in report["layers"] for bridge in layer.get("interlayers", [])
+                for n in range(bridge["first_line"]+1, bridge["last_line"]+1)}
     for p,q in zip(points, points[1:]):
         if q["line"] == p["line"]+1 and q["line"] not in gaps:
             active = q["line"] in rising
-            line(*xy(p),*xy(q),orange if active else teal,3.4 if active else 1.8)
+            if q["line"] in included:
+                line(*xy(p), *xy(q), "#6548a3", 3.4, dashed=True)
+            else:
+                line(*xy(p),*xy(q),orange if active else teal,3.4 if active else 1.8)
     for p in points:
         x,y=xy(p)
         svg.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="2.8" fill="{dark}" stroke="#fbfaf6" stroke-width=".8"><title>Line {p["line"]}: {p["z_m"]} m, {p["t10"]/10:.1f} °C</title></circle>')
@@ -78,6 +84,11 @@ def write_svg(path, report, top):
     pars = report["parameters"]
     label(605,506,f"Rise ≥ {pars['min_rise_c']:g} °C   ·   depth ≥ {pars['min_depth_m']:g} m",13)
     label(605,525,f"Adjacent step ≤ {pars['max_gap_m']:g} m",13)
-    label(32,563,"Points are reported levels. Breaks preserve missing records and vertical discontinuities.",13,faint)
+    if "interlayer_review" in report:
+        limits = report["interlayer_review"]
+        line(32,558,60,558,"#6548a3",3.4,dashed=True)
+        label(70,563,f"Included observed interlayer: depth < {limits['depth_exclusive_m']:g} m, drop ≤ {limits['drop_inclusive_c']:g} °C. Gaps stay open.",13,faint)
+    else:
+        label(32,563,"Points are reported levels. Breaks preserve missing records and vertical discontinuities.",13,faint)
     svg.append("</svg>")
     Path(path).write_text("\n".join(svg)+"\n",encoding="utf-8")

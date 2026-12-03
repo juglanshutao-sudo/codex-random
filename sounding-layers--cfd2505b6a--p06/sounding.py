@@ -10,6 +10,7 @@ import io
 import json
 import math
 from pathlib import Path
+from interlayers import merge_runs
 import re
 import shutil
 import sys
@@ -112,7 +113,7 @@ def profiles(stream, args):
 
 
 def analyze(info, points, args):
-    layers, gaps = [], []
+    runs, gaps = [], []
     previous = base = None
     max_step = 0
 
@@ -121,8 +122,7 @@ def analyze(info, points, args):
         if base is not None:
             rise = (previous["t10"] - base["t10"]) / 10
             depth = previous["z_m"] - base["z_m"]
-            if rise >= args.min_rise and depth >= args.min_depth:
-                layers.append(dict(first_line=base["line"], last_line=previous["line"],
+            runs.append(dict(first_line=base["line"], last_line=previous["line"],
                                    base_m=base["z_m"], top_m=previous["z_m"], depth_m=depth,
                                    base_c=base["t10"]/10, top_c=previous["t10"]/10,
                                    rise_c=rise, max_step_m=max_step, surface=base["surface"],
@@ -158,7 +158,18 @@ def analyze(info, points, args):
                 finish("isothermal" if current["t10"] == previous["t10"] else "cooling", n)
         previous = current
     finish("end_of_profile", None)
-    return dict(**info, observations=points, layers=layers, gaps=gaps,
+    def accepted(layer):
+        return layer["rise_c"] >= args.min_rise and layer["depth_m"] >= args.min_depth
+
+    layers = [run for run in runs if accepted(run)]
+    comparison = {}
+    if args.merge_thin:
+        groups, decisions = merge_runs(runs, points, gaps, args.interlayer_depth, args.interlayer_drop)
+        comparison["interlayer_review"] = dict(strict_count=len(layers), decisions=decisions,
+                                               depth_exclusive_m=args.interlayer_depth,
+                                               drop_inclusive_c=args.interlayer_drop)
+        layers = [group for group in groups if accepted(group)]
+    return dict(**info, **comparison, observations=points, layers=layers, gaps=gaps,
                 usable_levels=sum(not p["issues"] for p in points),
                 parameters=dict(min_rise_c=args.min_rise, min_depth_m=args.min_depth, max_gap_m=args.max_gap))
 
@@ -168,6 +179,10 @@ def display(report, output):
     clock = "时次未知" if h == 99 else f"{h:02d} UTC"
     print(f"{report['station']}  {report['date']}  {clock}  ·  头行 {report['header_line']}", file=output)
     print(f"有效高度温度 {report['usable_levels']}/{report['numlev']}  ·  逆温 {len(report['layers'])} 层  ·  中断记录 {len(report['gaps'])} 条", file=output)
+    if "interlayer_review" in report:
+        audit = report["interlayer_review"]
+        print(f"薄夹层复核  严格 {audit['strict_count']} 层 → 合并后 {len(report['layers'])} 层  "
+              f"夹层 < {audit['depth_exclusive_m']:g} m，回落 ≤ {audit['drop_inclusive_c']:g} °C", file=output)
     if report["layers"]:
         print("原始行       层底→层顶 (m)    厚度 (m)  升温 (°C)  地表标记  结束依据", file=output)
     for layer in report["layers"]:
@@ -175,6 +190,9 @@ def display(report, output):
         marker = "有" if e["surface"] else "无"
         end = e["end_reason"] + (f"@{e['end_line']}" if e["end_line"] else "")
         print(f"{e['first_line']:4d}–{e['last_line']:<4d} {e['base_m']:6d}→{e['top_m']:<6d} {e['depth_m']:8d} {e['rise_c']:10.1f}  {marker}         {end}", file=output)
+        for bridge in e.get("interlayers", []):
+            print(f"        纳入夹层 L{bridge['first_line']}–{bridge['last_line']}  "
+                  f"{bridge['depth_m']} m，回落 {bridge['drop_c']:.1f} °C", file=output)
     counts = Counter(r for g in report["gaps"] for r in g["reasons"])
     if counts:
         print("中断原因 " + "  ".join(f"{k} ×{v}" for k,v in counts.items()), file=output)
@@ -190,6 +208,9 @@ def arguments():
     p.add_argument("--min-rise", type=float, default=0.5, help="最小整段升温 °C（含，默认 0.5）")
     p.add_argument("--min-depth", type=float, default=25, help="最小整段厚度 m（含，默认 25）")
     p.add_argument("--max-gap", type=float, default=500, help="最大相邻高度差 m（含，默认 500）")
+    p.add_argument("--merge-thin", action="store_true", help="合并两个升温段之间有观测支持的薄夹层，并输出复核证据")
+    p.add_argument("--interlayer-depth", type=float, help="夹层厚度须严格小于此值（m，合并模式默认 100）")
+    p.add_argument("--interlayer-drop", type=float, help="夹层允许回落上限（°C，含，合并模式默认 0.5）")
     p.add_argument("--format", choices=["table","json","csv"], default="table", help="stdout 输出格式")
     p.add_argument("--plot", type=Path, help="为所选的单个测次输出独立 SVG 剖面")
     p.add_argument("--plot-top", type=float, help="绘图高度上限 m（海平面以上位势高度）")
@@ -204,7 +225,13 @@ def main():
             args.date = date.fromisoformat(args.date).isoformat()
         except ValueError:
             parser.error("日期应为有效的 YYYY-MM-DD")
-    for val in (args.min_rise, args.min_depth, args.max_gap):
+    if not args.merge_thin and (args.interlayer_depth is not None or args.interlayer_drop is not None):
+        parser.error("夹层界限需要 --merge-thin")
+    if args.interlayer_depth is None:
+        args.interlayer_depth = 100
+    if args.interlayer_drop is None:
+        args.interlayer_drop = 0.5
+    for val in (args.min_rise, args.min_depth, args.max_gap, args.interlayer_depth, args.interlayer_drop):
         if not math.isfinite(val) or val < 0:
             parser.error("阈值须为非负有限数值")
     if args.max_gap == 0:
@@ -218,6 +245,8 @@ def main():
             parser.error("--plot 与输入指向同一个文件")
         with records(args.file) as stream, tempfile.TemporaryFile(mode="w+", encoding="utf-8", newline="") as buffer:
             fields = ["station","date","hour","header_line",*LAYER_FIELDS]
+            if args.merge_thin:
+                fields.extend(["components", "interlayers"])
             writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
             if args.format == "json":
                 buffer.write("[\n")
@@ -237,7 +266,11 @@ def main():
                     json.dump(report, buffer, ensure_ascii=False, separators=(",", ":"))
                 else:
                     for item in report["layers"]:
-                        writer.writerow({**info, **item})
+                        row = {**info, **item}
+                        if args.merge_thin:
+                            for key in ("components", "interlayers"):
+                                row[key] = json.dumps(item[key], separators=(",", ":"))
+                        writer.writerow(row)
             if not count:
                 raise FormatError("没有符合选择的探空测次")
             if args.format == "json":

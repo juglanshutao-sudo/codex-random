@@ -143,5 +143,70 @@ class Check(unittest.TestCase):
         self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), digest)
         self.assertFalse(list(output.parent.glob(".sounding-*")))
 
+    def test_10_layer_bounds_and_recovery(self):
+        rows = [record(10,-50,"21"),record(40,-40),record(70,-42),record(90,-44),record(160,-30)]
+        source = sounding(rows)
+        def merged(depth, drop):
+            return self.analyze(source,"--merge-thin","--interlayer-depth",depth,"--interlayer-drop",drop)[0]
+        report = merged(51,.4)
+        layer, = report["layers"]
+        self.assertEqual((layer["components"],layer["depth_m"],layer["rise_c"],layer["max_step_m"]),
+                         ([[2,3],[5,6]],150,2.0,70))
+        self.assertEqual(layer["interlayers"],[dict(first_line=3,last_line=5,depth_m=50,drop_c=.4)])
+        for depth,drop,why in [(50,.4,"depth_limit"), (51,.3,"drop_limit")]:
+            rejected = merged(depth,drop)
+            self.assertEqual(len(rejected["layers"]),2)
+            self.assertEqual(rejected["interlayer_review"]["decisions"][0]["reasons"],[why])
+        source = sounding(rows[:-1]+[record(160,-41)])
+        self.assertEqual(merged(51,.4)["interlayer_review"]["decisions"][0]["reasons"],["peak_not_recovered"])
+        source = sounding(rows[:-1]+[record(160,-40)])
+        self.assertTrue(merged(51,.4)["interlayer_review"]["decisions"][0]["merged"])
+
+    def test_11_never_bridge_an_observation_break(self):
+        for middle, reason in [(record(90,-9999),"TEMP.missing_at_source"),(record(90,-8888),"TEMP.removed_by_igra"),
+                    (record(90,9,zf="X"),"GPH.unknown_flag[X]"),(record(-9999,9),"GPH.missing_at_source"),
+                    (record(90,-9999,typ="30"),"TEMP.missing_at_source"),
+                    (record(82,9),"height_gap"),(record(30,9),"height_not_increasing")]:
+            source=sounding([record(0,0),record(30,10),middle,record(110,8),record(130,20)])
+            report,=self.analyze(source,"--merge-thin","--max-gap",50,"--min-depth",0)
+            decision,=report["interlayer_review"]["decisions"]
+            self.assertEqual(len(report["layers"]),2)
+            self.assertEqual(decision["reasons"],["observation_break"])
+            self.assertIn(reason,decision["blocked_at"][0]["reasons"])
+            self.assertNotIn("drop_c",decision)
+            self.assertTrue(all(not layer["interlayers"] for layer in report["layers"]))
+
+    def test_12_merge_order_thresholds_no_cross_time(self):
+        # Each 0.4-degree subrun fails a 0.5 threshold; together they qualify.
+        rows=[record(0,0),record(25,4),record(75,3),record(100,7),record(120,6),record(140,10)]
+        a,b=self.analyze(sounding(rows)+sounding([record(0,10),record(100,12)],12),"--merge-thin")
+        self.assertEqual(a["interlayer_review"]["strict_count"],0)
+        self.assertEqual(a["layers"][0]["components"],[[2,3],[4,5],[6,7]])
+        self.assertEqual(a["layers"][0]["max_step_m"],50)
+        self.assertEqual(a["layers"][0]["rise_c"],1)
+        self.assertEqual(b["layers"],[])
+        self.assertEqual(b["interlayer_review"]["decisions"],[])
+        for flags in [["--interlayer-depth",100], ["--merge-thin","--interlayer-depth","nan"],
+                      ["--merge-thin","--interlayer-drop",-1]]:
+            self.assertEqual(run(*flags).returncode,2)
+
+    def test_13_real_comparison_csv_and_plot(self):
+        self.assertEqual(run("--format","csv").stdout,(ROOT/"examples/layers.csv").read_text())
+        flags=["--merge-thin","--hour",0]
+        report,=json.loads(run(*flags,"--format","json").stdout)
+        self.assertEqual(report["interlayer_review"]["strict_count"],12)
+        self.assertEqual(len(report["layers"]),11)
+        first=report["layers"][0]
+        self.assertEqual((first["components"],first["rise_c"],first["depth_m"]),([[2,8],[9,16]],26.4,1223))
+        rows=list(csv.DictReader(io.StringIO(run(*flags,"--format","csv").stdout)))
+        self.assertEqual(json.loads(rows[0]["interlayers"]),first["interlayers"])
+        img=self.path.with_suffix(".svg")
+        result=run(*flags,"--plot",img,"--plot-top",3000)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(img.read_text().count('stroke-dasharray="4 2"'),3)
+        self.assertIn("纳入夹层 L8–9",result.stdout)
+        b,=json.loads(run("--merge-thin","--hour",12,"--format","json").stdout)
+        self.assertEqual((len(b["layers"]),b["layers"][0]["last_line"]),(8,162))
+
 if __name__=="__main__":
     unittest.main(verbosity=2)

@@ -22,3 +22,16 @@
 ## V2 · 源观测与已有图的保全
 
 批次负责人作为专项实现助手，复核独立报告提供的硬链接写坏原档路径。现在先核对文件身份，再在目标目录完成临时 SVG 并原子替换。新增端到端测试将观测副本与 .svg 名称硬链接，检查拒绝及 SHA-256 不变；独立旧图在无数据可画时也保持内容，随后正常制图成功。9 项检查均通过。结果见 evidence/v2-tests.txt。V3 将比较薄夹层对分段结论的影响。
+
+## V3 · 在原始观测中复核薄夹层
+
+2026-12-03。收到已冻结的 V2 后先重跑 9 组测试，包括硬链接源文件、失败时既有 SVG、成功替换与临时文件清理，9 组均通过。依据 Gilson 等（2018）处理小于 100 m 非逆温夹层的方法，在同一原始站档中建立严格基线与受限合并两种计算。可调回落上限及恢复前峰的要求是本工具的自设变量。JSON 保留所有相邻升温段之间的决定和来源，CSV／终端说明实际纳入的夹层，图上用紫色虚线指示这些观测。小于门槛的严格段也参与候选生成，然后对组合层作最终筛选。[论文](https://doi.org/10.1029/2018JD028886)
+
+| 命令（项目根） | 实际结果 |
+| --- | --- |
+| `python3 examples/sensitivity.py` | 8 组设置 × 2 次实测。00 UTC 原严格地表层止于 572 m；放宽夹层深度界限由 85 m 至 86 m，L8–9 得以纳入，层顶升至 1358 m。12 UTC 的 176 m 等温段只有在第八组 180 m 方案中连通。[原始敏感性表](examples/sensitivity.csv) |
+| `python3 sounding.py examples/edge-cases.txt --merge-thin --interlayer-depth 101 --interlayer-drop 0 --format json` | 首测次 L2–5 包含 L3–4 的等温夹层；所有六条中断记录可回查。第二测次独立。[审计](evidence/edge-thin-audit.json) |
+| `python3 sounding.py --merge-thin --hour 0 --plot /tmp/fairbanks.svg --plot-top 3000` | 00 UTC 全测次得 11 层，3 km 窗内 2 个完整层。经 Inkscape 栅格化并打开核对，图例标明 100 m／0.5 °C，两处夹层区分于橙色升温边。[成图](examples/fairbanks-merged-00.svg) |
+| `python3 tests/test_sounding.py` | 13 组通过，覆盖多步总回落、等号、恢复前峰、连续多个夹层、两侧小段合并后达标、硬中断阻断、CSV 可解析的来源和绘图。默认严格 CSV、00 UTC 表与原图逐字节相同。[记录](evidence/v3-tests.txt) |
+
+该实验只涉及一站一天。两套端点的差值描述算法选择带来的敏感性，真实边界的位置仍受垂直采样限制。版本已交主管安排独立复验。
