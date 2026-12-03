@@ -1,0 +1,37 @@
++ python -B /workspace/lab-dec02/_lab/batches/20261202-ad336fbe1d/reviews/methods/p01_check.py /tmp/ad33-methods-final/miss-tree--ad33--p01
+100 independent five-key weighted cases, all 120 insertion orders per case: matched
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 3 key:1 200000005 key:0 100000006
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 7 key:3 300000017 key:0 100000021
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 31 key:15 500000129 key:0 100000155
+n, hit_root, actual_cost_of_hit_tree, joint_root, joint_cost: 127 key:63 700000769 key:0 100000889
+exit 0 stderr []
+exit 0 stderr []
++ python -B -m unittest discover -v
+test_computed_integer_growth (test_boundaries.CliBoundaries.test_computed_integer_growth) ... ok
+test_escaped_surrogates_and_multilingual_keys_roundtrip (test_boundaries.CliBoundaries.test_escaped_surrogates_and_multilingual_keys_roundtrip) ... ok
+test_long_fraction_and_input_beyond_default_limit (test_boundaries.CliBoundaries.test_long_fraction_and_input_beyond_default_limit) ... ok
+test_cli (test_obst.TreeTests.test_cli) ... ok
+test_empty_and_zero (test_obst.TreeTests.test_empty_and_zero) ... ok
+test_exhaustive_oracle (test_obst.TreeTests.test_exhaustive_oracle) ... ok
+test_large_exact_integers (test_obst.TreeTests.test_large_exact_integers) ... ok
+test_two_cost_conventions (test_obst.TreeTests.test_two_cost_conventions) ... ok
+test_validation (test_obst.TreeTests.test_validation) ... ok
+test_boundary_ties_and_empty_tree (test_sensitivity.SensitivityTests.test_boundary_ties_and_empty_tree) ... ok
+test_hit_only_costs_replayed_on_same_workload (test_sensitivity.SensitivityTests.test_hit_only_costs_replayed_on_same_workload) ... ok
+test_root_stays_fixed_while_path_changes (test_sensitivity.SensitivityTests.test_root_stays_fixed_while_path_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.633s
+
+OK
++ python -B sensitivity.py /tmp/ad33-methods-final/sensitivity.json
+internal shapes 429 verified points 42 segments [('0', '4', 172, 4), ('4', '17', 176, 3), ('17', None, 193, 2)]
+edge shapes 5 verified points 12 segments [('0', '1', 5, 2), ('1', None, 6, 1)]
+zero shapes 14 verified points 5 segments [('0', None, 0, 2)]
++ cmp evidence/sensitivity.json /tmp/ad33-methods-final/sensitivity.json
++ python -B obst.py examples/left-gap.json
++ cmp evidence/demo.json /tmp/ad33-methods-final/demo1.json
++ python -B research.py /tmp/ad33-methods-final/obst-study
+682 exhaustive instances; 32 family/size pairs
++ cmp evidence/exhaustive.csv /tmp/ad33-methods-final/obst-study/exhaustive.csv
+archive equality: evidence/timings.csv: 448 rows; ignored timing columns ['elapsed_ns']; remaining rows and fields equal = True
