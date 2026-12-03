@@ -22,6 +22,7 @@
     $('#title').textContent=edition.name; $('#english').textContent=edition.english;
     $('#description').textContent=edition.text;
     $('#plateNo').textContent='PLATE '+edition.no+' / 03';
+    $('#workLink').href='workbook.html#'+edition.id;
     $('#svgLink').href='plates/'+edition.id+'.svg';
     document.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.e===e)));
     document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.dir===d)));

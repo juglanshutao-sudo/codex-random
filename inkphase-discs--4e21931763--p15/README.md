@@ -2,7 +2,7 @@
 
 《开》《回》《错拍》是一套可裁切的黑白圆盘作品。每张盘有六个声部，读者把指针留在十二点，只移动纸盘一格，读出这一圈经过指针的墨与留白。三版依次使用伸长的单弧、相向的双弧与交错的长短三弧。
 
-[打开读谱器](index.html) · [下载三张 A4 折页](plates/folio.pdf) · [观看印张](evidence/sheets.png)
+[打开读谱器](index.html) · [录入纸上测读](workbook.html) · [下载三张 A4 折页](plates/folio.pdf) · [观看印张](evidence/sheets.png)
 
 ## 屏上与纸上
 
@@ -14,6 +14,14 @@
 4. 盘用分脚钉松装，读尺固定，纸盘外边黑三角对齐十二点即零位。每次拨动一小刻并停下，从尺边的环号所在点读黑白。可以记录所见、方向和光照；本批没有实物打印或真人观察记录。
 
 单版原尺寸 SVG 可直接供矢量编辑器使用。[《开》](plates/opening.svg) · [《回》](plates/return.svg) · [《错拍》](plates/offbeat.svg)
+
+## 纸盘校读实验
+
+把 A4 横向印张放在桌面上，独立量取校准线，记下毫米数。裁下读尺，把“轴”线对齐盘心。遮住印张右侧的理论谱，在纸面右下“遮谱读墨”框完成两次五格测读。每行重置零位，沿行首方向拨到第一格，再逐格推进，黑涂实、白画圈、未读留空。三版各自选择可用读尺分辨的墨边，《开》用环 1、《回》用环 6、《错拍》用环 5。
+
+在[纸盘校读页](workbook.html)选择对应折页、填入实量长度和所见黑白。核对时可展开逐格实记与印谱对照。校准线给出横向倍率和估计盘宽，如实量 49 mm 则为 98%、117.60 mm。角度对照计算五种共同对位偏差（−2 到 +2 格）分别会产生多少相异，列出全部最少相异候选。同一材料角的正偏移总是沿原版顺时针。未读格忽略，稀疏读数可有多个同分候选。该有限候选模型没有估计纸张纵向伸缩、转轴偏心或观看者感知。各版的录入保存在当前浏览器，也可导出逐格的 CSV。
+
+[纸盘版与空白记录栏](evidence/print.png) · [数字纸样的校读示例](evidence/v3-workbook.png) · [示例 CSV](evidence/v3-pdf-offset-plus1.csv)
 
 ## 角度怎样落到纸上
 
@@ -46,6 +54,8 @@
 node probe.cjs
 node build.cjs
 python verify.py
+PYTHONDONTWRITEBYTECODE=1 python phone_check.py after
+PYTHONDONTWRITEBYTECODE=1 python paper_check.py
 ```
 
 复建 PDF 和留存截图使用 `python verify.py --capture`。核对环境为 Debian 13、Node 24、Python 3.12、Chromium 156、Playwright、PyMuPDF、Pillow 与系统 Noto CJK 字体。验证脚本临时绑定回环端口，为受管 Chromium 加载本地成品。作品没有外链字体或第三方图片。原创源码与图版使用 MIT 授权，参考文献归原作者。PDF 内嵌的 Noto CJK 子集沿用 SIL Open Font License 1.1；系统西文字体信息见授权说明。

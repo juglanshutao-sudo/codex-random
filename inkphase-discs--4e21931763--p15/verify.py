@@ -139,7 +139,7 @@ def main(capture, base):
             assert d.value.suggested_filename==name+'.svg'
             assert d.value.path().read_bytes()==(PLATES/(name+'.svg')).read_bytes()
         with page.expect_download() as d:
-            page.locator(".paper a").click()
+            page.locator("#wholeFolio").click()
         assert d.value.path().read_bytes()==(PLATES/'folio.pdf').read_bytes()
         page.goto(base+"/index.html"+"#e=bad&r=-6&p=999&d=4")
         assert page.locator("#title").inner_text()=="开" and "00 格" in page.locator("#phase").inner_text()
@@ -148,7 +148,7 @@ def main(capture, base):
         page.get_by_role("button",name="02 / 回").click()
         page.locator('[data-r="5"]').click()
         page.locator("#next").click()
-        if capture: page.screenshot(path=str(EVIDENCE/"phone.png"),full_page=True)
+        if capture: page.screenshot(path=str(EVIDENCE/"phone.png"))
         assert not errors,errors
         print("Chromium",browser.version,"desktop + 390px: edition/ring/direction, ±wrap, keyboard, reverse, reload, bad hash, downloads and reopen passed.")
         browser.close()
