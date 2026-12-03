@@ -72,3 +72,5 @@ python3 -B tests/browser_flow.py --evidence /tmp/rebound-screens
 - [桌面接力回放](evidence/desktop-relay.png) 与 [390 像素手机布局](evidence/mobile-route.png) 展示同一应用的真实操作状态。
 - [设计与来源](DESIGN.md) 列出 Claude Leroy 的 Gygès、出版方示例与 Boardspace 实现的逐项参照。[阶段记录](STAGES.md) 保留试验范围及结论。图形、界面、样本和双面结算规则为本项目制作，未采用参照游戏的图片、程序或棋谱。
 - [V1 独立评审](reviews/product.md) 指出的末手路线和终局标签已修复。V3 完成作者自测，独立复验待协调者记录。标准对局电脑使用有限搜索，精确解覆盖战术教室所用的小盘集合。
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。

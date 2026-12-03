@@ -38,3 +38,5 @@ python3 -B tools/leaf_oracle.py
 资料在 `atlas.json`，亲属计算在 `kin.py`。重建 HTML 运行 `python3 -B tools/paper.py`。重建 PDF 与抓图还需 Python Playwright、Chromium 及中文字体，在安装这些制作工具的环境运行 `python3 -B tools/capture.py`，可用 `CHROMIUM` 指定浏览器路径。
 
 [V1 独立盲玩及纸本评审](reviews/product.md) · [V0 至 V3 阶段记录](STAGES.md) · [终章全部候选与删证结果](evidence/v3-oracle.json) · [实际终端重放](evidence/v3-cli-run.txt) · [九项测试输出](evidence/v3-tests.txt) · [终章窄屏图](evidence/v3-mobile.png)
+
+[独立终验记录](reviews/README.md)列有评审者、修订前后的实测、所验提交及适用边界。
