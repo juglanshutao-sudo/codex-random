@@ -2,7 +2,7 @@
 import argparse
 import csv
 import json
-import math
+from decimal import Decimal, InvalidOperation, localcontext
 import platform
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -44,12 +44,35 @@ def peak(family):
     return m.mpf(1)
 
 
+REGISTERED_BUDGETS = (64, 128, 256)
+TRAIN_DELAYS = (Decimal(".25"), Decimal("1"))
+
+
+def split_for(family, delay):
+    if delay == 0:
+        return "control"
+    if delay == 4:
+        return "joint_holdout" if family == "diffusion" else "delay_holdout"
+    if delay in TRAIN_DELAYS:
+        return "family_holdout" if family == "diffusion" else "development"
+    return "exploratory"
+
+
+def valid_time(delay, offset):
+    a, u = Decimal(delay), Decimal(offset)
+    return a > u.copy_negate() or a == u == 0
+
+
 def sample(spec):
     family, delay, offset, budget, method, path = spec
     # Preserve decimal inputs and reference values beyond the automatic work precision.
-    m.mp.dps = max(100, 2*budget + 40)
+    reference_dps = max(100, 2*budget + 40, len(Decimal(delay).as_tuple().digits)+30)
+    m.mp.dps = reference_dps
     a, u = m.mpf(delay), m.mpf(offset)
-    t = a + u
+    with localcontext() as ctx:
+        ctx.prec = reference_dps
+        decimal_time = Decimal(delay) + Decimal(offset)
+    t = m.mpf(str(decimal_time))
     exact, scale = truth(family, u), peak(family)
     degree = {"talbot": budget, "dehoog": (budget-1)//2, "stehfest": (budget//2)*2}[method]
     calls, precision = 0, 0
@@ -76,26 +99,27 @@ def sample(spec):
         except (ArithmeticError, ValueError) as exc:
             estimate, status = m.nan, "failure_" + type(exc).__name__
         finally:
-            m.mp.dps = max(100, 2*budget + 40)
+            m.mp.dps = reference_dps
     elapsed = time.perf_counter() - started
     err = abs(estimate-exact)/scale
-    split = ("control" if a == 0 else
-             "joint_holdout" if family == "diffusion" and a == 4 else
-             "family_holdout" if family == "diffusion" else
-             "delay_holdout" if a == 4 else "development")
-    fmt = lambda x: m.nstr(x, 16)
-    return dict(zip(FIELDS, (family, delay, offset, fmt(t), "pre" if u < 0 else
+    split = split_for(family, Decimal(delay))
+    def archived(x):
+        return m.nstr(x, reference_dps+10)
+
+    def fmt(x):
+        return m.nstr(x, 20)
+    return dict(zip(FIELDS, (family, delay, offset, str(decimal_time), "pre" if u < 0 else
             "post" if u > 0 else "front", split, budget, path, method, degree, calls,
-            precision, f"{elapsed:.8g}", fmt(exact), fmt(estimate), fmt(scale), fmt(err),
+            precision, f"{elapsed:.8g}", archived(exact), archived(estimate), archived(scale), fmt(err),
             fmt(m.log10(err)) if err else "-inf", fmt(err) if u < 0 else "", status)))
 
 
 def decimal_param(value):
     try:
-        n = m.mpf(value)
-        if n < 0 or not m.isfinite(n):
+        n = Decimal(value)
+        if not n.is_finite() or n < 0:
             raise ValueError
-    except ValueError:
+    except (ValueError, InvalidOperation):
         raise argparse.ArgumentTypeError("enter a finite nonnegative delay")
     return value
 
@@ -110,19 +134,19 @@ def main():
     args = p.parse_args()
     if any(not 8 <= b <= 512 for b in args.budgets) or not 1 <= args.jobs <= 32:
         p.error("budgets must be in 8..512 and jobs in 1..32")
-    if any(len(set(group)) != len(group) for group in [args.families, args.budgets, list(map(m.mpf, args.delays))]):
+    if any(len(set(group)) != len(group) for group in [args.families, args.budgets, list(map(Decimal, args.delays))]):
         p.error("duplicate family, budget or delay")
     args.out.mkdir(parents=True, exist_ok=True)
     specs = [(f, a, d, n, alg, path)
              for n in args.budgets for a in args.delays for f in args.families
              for d in [*("-"+x for x in reversed(OFFSETS)), "0", *OFFSETS]
-             if m.mpf(a)+m.mpf(d) > 0 or m.mpf(a) == m.mpf(d) == 0
+             if valid_time(a, d)
              for alg in METHODS for path in ("raw", "shift")]
     data_path = args.out / "samples.csv"
     tmp_path = args.out / "samples.csv.partial"
     started = time.perf_counter()
     with tmp_path.open("w", newline="") as stream, ProcessPoolExecutor(args.jobs) as pool:
-        writer = csv.DictWriter(stream, FIELDS)
+        writer = csv.DictWriter(stream, FIELDS, lineterminator="\n")
         writer.writeheader()
         for row in pool.map(sample, specs, chunksize=4):
             writer.writerow(row)

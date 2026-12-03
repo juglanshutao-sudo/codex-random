@@ -3,11 +3,13 @@ import argparse
 import csv
 import math
 import statistics
+from decimal import Decimal
+from itertools import product
 from pathlib import Path
 
 import mpmath as m
 
-from study import METHODS
+from study import METHODS, OFFSETS, REGISTERED_BUDGETS, TRAIN_DELAYS
 
 
 def q90(xs):
@@ -30,20 +32,31 @@ def ratio(p, q):
     return p/q if q else m.inf
 
 
+def complete(rows, families, delays):
+    expected=set(product(families, delays, OFFSETS, METHODS, ("raw","shift")))
+    observed={(r["family"],Decimal(r["delay"]),r["offset"],r["method"],r["path"]) for r in rows}
+    return len(rows)==len(expected) and observed==expected
+
+
 def scores(rows):
     result = []
     for budget in sorted({int(r["budget"]) for r in rows}):
         numeric = [r for r in rows if int(r["budget"]) == budget and r["zone"]=="post"]
-        dev = [r for r in numeric if r["split"]=="development" and r["path"]=="raw"]
-        if dev:
+        training = [r for r in numeric if r["split"]=="development"]
+        dev = [r for r in training if r["path"]=="raw"]
+        if (budget in REGISTERED_BUDGETS and complete(training, ("decay","ring"), TRAIN_DELAYS)
+                and all(r["status"]=="numeric" for r in dev)):
             fastest = min(METHODS,key=lambda alg: statistics.median(
                 float(r["seconds"]) for r in dev if r["method"]==alg))
         else:
             fastest = ""
-        for split in ("development","family_holdout","delay_holdout","joint_holdout","control"):
+        for split in ("development","family_holdout","delay_holdout","joint_holdout","control","exploratory"):
             part = [r for r in numeric if r["split"] == split]
             if not part:
                 continue
+            target_families = ("diffusion",) if split=="joint_holdout" else ("decay","ring")
+            registered = bool(fastest and split in ("joint_holdout","delay_holdout")
+                              and complete(part, target_families, (Decimal("4"),)))
             for alg in METHODS:
                 raw = [r for r in part if r["method"]==alg and r["path"]=="raw"]
                 shifted = [r for r in part if r["method"]==alg and r["path"]=="shift"]
@@ -53,7 +66,7 @@ def scores(rows):
                 er, es = q90([err(r) for r in raw]),q90([err(r) for r in shifted])
                 result.append(dict(budget=budget,split=split,method=alg,n=len(raw),
                     raw_p90=m.nstr(er,10),shift_p90=m.nstr(es,10),ratio=m.nstr(ratio(er,es),10),
-                    raw_wins=wins,fastest_development_method=fastest))
+                    raw_wins=wins,fastest_development_method=fastest,registered_test=registered))
     return result
 
 
@@ -73,7 +86,7 @@ def plot(rows, summary, out):
     head.text(0,.16,"Inverse Laplace reconstruction  /  peak-normalized absolute error",fontsize=12,color="#374d58")
     ax=fig.add_subplot(grid[1])
     selected_family="decay" if any(r["family"]=="decay" for r in rows) else rows[0]["family"]
-    delay=max((r["delay"] for r in rows),key=float)
+    delay=max((r["delay"] for r in rows),key=Decimal)
     budget=min(int(r["budget"]) for r in rows)
     pocket=[r for r in rows if r["family"]==selected_family and r["delay"]==delay and
             int(r["budget"])==budget]
@@ -92,7 +105,7 @@ def plot(rows, summary, out):
             elif not math.isfinite(z):
                 label="0" if z==-math.inf else "!"
             elif z>1:
-                label=f"+{math.floor(z)}"
+                label=f"+{math.floor(z)}" if z<10000 else f"{z:.0e}"
             else:
                 label=""
             line.append(label)
@@ -115,7 +128,7 @@ def plot(rows, summary, out):
     color=fig.colorbar(im,ax=ax,shrink=.8,pad=.015,ticks=[-16,-12,-8,-4,0,1])
     color.set_label("log₁₀ error, clipped")
     ax2=fig.add_subplot(grid[2])
-    splits=[s for s in ["joint_holdout","delay_holdout","family_holdout","development","control"]
+    splits=[s for s in ["joint_holdout","delay_holdout","family_holdout","development","control","exploratory"]
             if any(r["split"]==s for r in summary)]
     block=[r for r in summary if r["split"]==splits[0]]
     budgets=sorted({r["budget"] for r in block})
@@ -142,14 +155,14 @@ def main():
     rows=read(args.folder/"samples.csv")
     results=scores(rows)
     with (args.folder/"scores.csv").open("w",newline="") as f:
-        w=csv.DictWriter(f,results[0].keys());w.writeheader();w.writerows(results)
+        w=csv.DictWriter(f,results[0].keys(),lineterminator="\n");w.writeheader();w.writerows(results)
     with (args.folder/"holdout.csv").open("w",newline="") as f:
         fields = ("budget","split","speed_baseline","baseline_p90","shift_method","shift_p90",
                   "improvement","tenfold","most_accurate_raw","best_raw_p90")
-        w=csv.writer(f)
+        w=csv.writer(f,lineterminator="\n")
         w.writerow(fields)
         for r in results:
-            if r["split"] not in ("delay_holdout","joint_holdout") or r["method"]!=r["fastest_development_method"]:
+            if not r["registered_test"] or r["method"]!=r["fastest_development_method"]:
                 continue
             peers=[k for k in results if k["budget"]==r["budget"] and k["split"]==r["split"]]
             best=min(peers,key=lambda k:m.mpf(k["raw_p90"]))
