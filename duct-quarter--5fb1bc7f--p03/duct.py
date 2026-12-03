@@ -56,16 +56,47 @@ def interfaces(q,x):
     phase=cmath.exp(-4j*math.pi*x*f_over_c*length)
     return (r12+r23*phase)/(1+r12*r23*phase)
 
-def band(q,limit):
+def power_extrema(q):
+    """Power at the half-wave and quarter-wave phases."""
+    z1,zm,z3,_,_=q
+    full=((z1-z3)/(z1+z3))**2
+    quarter=((z1*z3-zm**2)/(z1*z3+zm**2))**2
+    return full,quarter
+
+def equal_power(a,b):
+    # Covers rounding in a product and a subtraction of nearly equal impedances.
+    return abs(a-b)<=16*math.ulp(1.)*max(math.sqrt(max(a,b)),1e-12)
+
+def interval(lo=None,hi=None,lc=False,rc=False):
+    return dict(status='outside' if lo is None else ('censored' if lc or rc else 'bounded'),
+                low=lo,high=hi,width=0. if lo is None else hi-lo,left_censored=lc,right_censored=rc)
+
+def band(q,limit,anchor=1.):
     """Bracket on every turning point, so even a narrow stopband is detected."""
+    half,quarter=power_extrema(q)
+    phase=q[3]*q[4]
+    if not phase:
+        quarter=half
+    low,high=sorted((half,quarter))
+    if limit>high or equal_power(limit,high):
+        return interval(LOW,HIGH,True,True)
+    if equal_power(limit,low):
+        # A minimum merely touching the threshold is a singleton.
+        quarter_turns=4*phase*anchor
+        n=round(quarter_turns)
+        if n%2==(quarter<half) and abs(n-quarter_turns)<=8*math.ulp(1.):
+            return interval(anchor,anchor)
+        return interval()
+    if limit<low:
+        return interval()
     inside=lambda x: scatter(q,x)[1]<=limit
-    if not inside(1.):
-        return dict(status='outside',low=None,high=None,width=0.,left_censored=False,right_censored=False)
+    if not inside(anchor) and not equal_power(scatter(q,anchor)[1],limit):
+        return interval()
     def locate(boundary):
         phase=q[3]*q[4]
-        turn=[n/(4*phase) for n in range(1,8) if min(1,boundary)<n/(4*phase)<max(1,boundary)] if phase else []
-        a=1.
-        for b in sorted(turn,key=lambda v:abs(v-1))+[boundary]:
+        turn=[n/(4*phase) for n in range(1,8) if min(anchor,boundary)<n/(4*phase)<max(anchor,boundary)] if phase else []
+        a=anchor
+        for b in sorted(turn,key=lambda v:abs(v-anchor))+[boundary]:
             if not inside(b):
                 for _ in range(56):
                     m=(a+b)/2
@@ -78,8 +109,24 @@ def band(q,limit):
         return boundary,True
     lo,lc=locate(LOW)
     hi,rc=locate(HIGH)
-    return dict(status='censored' if lc or rc else 'bounded',low=lo,high=hi,width=hi-lo,
-                left_censored=lc,right_censored=rc)
+    return interval(lo,hi,lc,rc)
+
+def best_band(q,limit):
+    """Finite-window optimum, including off-design minima and window edges."""
+    half,quarter=power_extrema(q)
+    phase=q[3]*q[4]
+    if not phase or equal_power(half,quarter):
+        return dict(kind='flat',frequency=None,min_r=scatter(q,1.)[1],band=band(q,limit))
+    # R/(1-R) interpolates between its two extrema with cos²(theta).
+    # Include both ends since the preferred extremum may lie outside the window.
+    turns=range(math.ceil(LOW*4*phase),math.floor(HIGH*4*phase)+1)
+    nodes=[n/(4*phase) for n in turns if n%2==(quarter<half)]
+    if nodes:
+        anchor=min(nodes,key=lambda x:(abs(x-1.),x))
+    else:
+        anchor=min((LOW,HIGH),key=lambda x:scatter(q,x)[1])
+    kind='window_edge' if anchor in (LOW,HIGH) else 'interior'
+    return dict(kind=kind,frequency=anchor,min_r=scatter(q,anchor)[1],band=band(q,limit,anchor))
 
 def evaluate(raw):
     p=validate(raw)
@@ -93,7 +140,7 @@ def evaluate(raw):
             middle_cm2=p['density_kg_m3']*p['speed_m_s']/q[1]*1e4 if method!='direct' else None,
             energy_error=max(abs(r+t-1) for _,r,t in values),
             interface_error=max(abs(v[0]-interfaces(q,x)) for x,v in zip(xs,values)),
-            band=band(q,p['threshold_pct']/100))
+            band=band(q,p['threshold_pct']/100),best=best_band(q,p['threshold_pct']/100))
     return dict(input=p,x=xs,series=series)
 
 def curve_rows(result):

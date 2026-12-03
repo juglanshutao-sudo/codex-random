@@ -12,6 +12,19 @@
       "width": 0.0,
       "left_censored": false,
       "right_censored": false
+    },
+    "best": {
+      "kind": "interior",
+      "frequency": 0.9090909090909091,
+      "min_r": 0.009029299154398993,
+      "band": {
+        "status": "bounded",
+        "low": 0.8444813704830669,
+        "high": 0.9737004476987509,
+        "width": 0.12921907721568393,
+        "left_censored": false,
+        "right_censored": false
+      }
     }
   },
   "arithmetic": {
@@ -27,6 +40,19 @@
       "width": 0.0,
       "left_censored": false,
       "right_censored": false
+    },
+    "best": {
+      "kind": "interior",
+      "frequency": 0.9090909090909091,
+      "min_r": 0.47691395681932575,
+      "band": {
+        "status": "outside",
+        "low": null,
+        "high": null,
+        "width": 0.0,
+        "left_censored": false,
+        "right_censored": false
+      }
     }
   },
   "direct": {
@@ -42,6 +68,19 @@
       "width": 0.0,
       "left_censored": false,
       "right_censored": false
+    },
+    "best": {
+      "kind": "flat",
+      "frequency": null,
+      "min_r": 0.7785467128027681,
+      "band": {
+        "status": "outside",
+        "low": null,
+        "high": null,
+        "width": 0.0,
+        "left_censored": false,
+        "right_censored": false
+      }
     }
   }
 }
