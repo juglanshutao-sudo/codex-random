@@ -1,0 +1,32 @@
+{
+  "start": "2026-12-03T09:00:00Z",
+  "end": "2026-12-03T11:00:00Z",
+  "minutes": 20,
+  "people": {
+    "A": [
+      {
+        "file": "s1.ics",
+        "complete": true
+      },
+      {
+        "file": "s2.ics",
+        "complete": true
+      },
+      {
+        "file": "s3.ics",
+        "complete": true,
+        "external_coverage": {
+          "start": "2026-12-03T10:40:00Z",
+          "end": "2026-12-03T11:00:00Z",
+          "reference": "R17"
+        }
+      }
+    ],
+    "B": [
+      {
+        "file": "s4.ics",
+        "complete": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "batch_id": "20261202-b32bae84e856",
+  "project_id": "20261202-b32bae84e856-P06",
+  "slot": "P06",
+  "title": "会前合时 · Quorum Window",
+  "category": "C",
+  "core_mechanism": "完整忙时快照覆盖、原始期间端点扫描与逐人阻挡证据",
+  "status": "v1_ready",
+  "version": "V1",
+  "demo": "evidence/fragments.txt",
+  "run": "python3 -B quorum.py plan examples/fragments.json",
+  "keywords": ["VFREEBUSY", "iCalendar", "会议排期", "覆盖未知", "暂定忙时", "离线证据报告"]
+}
