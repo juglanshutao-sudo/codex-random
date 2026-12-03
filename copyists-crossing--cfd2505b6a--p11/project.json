@@ -12,9 +12,11 @@
     "校勘",
     "有向图"
   ],
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "version": "V3",
   "run": "python -m http.server 8011 --bind 127.0.0.1",
   "demo": "index.html",
-  "license": "MIT"
+  "license": "MIT",
+  "review": "reviews/README.md",
+  "verified_code_commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1"
 }

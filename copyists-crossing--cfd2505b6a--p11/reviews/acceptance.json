@@ -1,0 +1,28 @@
+{
+  "batch_id": "20261202-cfd2505b6a",
+  "project_id": "20261202-cfd2505b6a-P11",
+  "project_owner": "/root/p11",
+  "versions": [
+    {
+      "stage": "V1",
+      "commit": "a0843d4c0b35bec6d4812d25e2617c0c16b30feb"
+    },
+    {
+      "stage": "V2",
+      "commit": "f719c7f9a22538ddb077b79f317037f063ef496d"
+    },
+    {
+      "stage": "V3",
+      "commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/review_works",
+      "role": "作品体验与可复验性",
+      "evidence": "reviews/works-final.md",
+      "commit": "df4024fe5d41c1c3fa5a1fbc5bb4c0d03dcffec1",
+      "result": "pass"
+    }
+  ]
+}

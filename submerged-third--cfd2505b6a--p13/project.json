@@ -13,12 +13,14 @@
     "分轨试听"
   ],
   "version": "V3",
-  "status": "review_ready",
+  "status": "已通过独立复验",
   "run": "ffplay -nodisp -autoexit release/concert.m4a",
   "demo": "release/concert.m4a",
   "entry": "README.md",
   "artifact": "release/five-listenings.m4a",
   "license": "MIT（源码）；CC BY 4.0（作品、图表及文档）",
   "comparison": "release/five-listenings.m4a",
-  "stems": "release/listening-room.mka"
+  "stems": "release/listening-room.mka",
+  "review": "reviews/README.md",
+  "verified_code_commit": "4a6754b5cf6f91b66e09d870cdb73c036011f54b"
 }
