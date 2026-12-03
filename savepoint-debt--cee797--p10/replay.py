@@ -21,6 +21,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scenario", help="JSON file, or - for stdin")
     parser.add_argument("--check", action="store_true", help="include real SQLite differential observations")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--probe-step", type=int, action="append", default=[], metavar="N",
+                       help="also reconstruct the savepoint stack after step N; repeatable, implies --check")
+    group.add_argument("--probe-all", action="store_true", help="probe the savepoint stack after every step")
     args = parser.parse_args(argv)
     try:
         data = sys.stdin.read() if args.scenario == "-" else Path(args.scenario).read_text(encoding="utf-8")
@@ -29,9 +33,13 @@ def main(argv=None):
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     result = replay(schema, ops)
-    if args.check:
+    if any(n < 1 or n > len(ops) for n in args.probe_step):
+        parser.error("--probe-step must identify a 1-based step in this input")
+    if args.check or args.probe_step or args.probe_all:
         from sqlite_oracle import compare
-        result["verification"] = compare(schema, ops, result["steps"])
+        selected = range(1, len(ops) + 1) if args.probe_all else args.probe_step
+        result["verification"] = compare(schema, ops, result["steps"], first_failure=result["first_failure"],
+                                         probe_steps=selected)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return int(bool(result.get("verification", {}).get("differences")))
 

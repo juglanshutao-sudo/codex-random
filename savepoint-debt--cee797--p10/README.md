@@ -9,8 +9,9 @@
 ```sh
 python3 -B replay.py samples/repair.json
 python3 -B replay.py samples/repair.json --check
-python3 -B replay.py samples/shadow.json --check
+python3 -B replay.py samples/shadow.json --probe-step 7 --probe-step 11
 python3 -B verify.py
+python3 -B verify_probes.py
 ```
 
 也可用 `python3 -B replay.py - --check < samples/repair.json` 从标准输入读取。标准输出为 UTF-8 JSON。退出码 0 表示已生成轨迹，允许轨迹中有预期的迁移错误。退出码 1 表示模型与 SQLite 有差异，2 表示命令或输入有误。
@@ -57,13 +58,21 @@ python3 -B verify.py
 - `steps[].parents` 为排序后的父键，`children` 每项是 `[子键, 父键]`。每次查看的是语句执行后当前连接可见的行，包含尚未提交的修改。`violations` 逐子行保留 `child_id` 和 `missing_parent`。一条被拒绝且已撤销的写入不会在当前行中产生新欠账。
 - `savepoints` 从外向内列出建立时的拼写。`transaction_origin` 为 `begin`、`savepoint` 或 `null`。`can_continue_in_transaction` 表示这条操作之后同一个事务还开着。
 - 外键错误的 `boundary` 分为父键动作当场的 `parent_action`、即时声明的 `statement_end`、延迟声明在隐式事务中的 `autocommit_end`、显式 `commit` 和事务保存点的 `outer_release`。另用 `row` 标主键冲突，`transaction_control` 标事务控制错误。
-- 开启 `--check` 后，`verification.sqlite_steps` 包含实际 SQL、绑定参数、SQLite 原始错误、两表行、`in_transaction` 及 `foreign_key_check` 四列。任何不一致会列入 `verification.differences`。
+- 开启 `--check` 后，`verification.sqlite_steps` 包含实际 SQL、绑定参数、SQLite 原始错误、两表行、`in_transaction` 及 `foreign_key_check` 四列。该次核验范围记录在 `verification.coverage`，范围内的差异会列入 `verification.differences`。
 
 ## 方法与适用范围
 
 `ledger.py` 独立维护父键集合、子行映射、事务起点和各保存点的行快照。它先检查主键冲突和父键动作，再结算适用的外键边界。失败写入丢弃语句候选状态，失败提交保留当前状态。`sqlite_oracle.py` 则把相同的动作翻译成参数化 SQL，为每个场景新开 `:memory:` 数据库，显式开启外键，然后独立读取每条执行结果。
 
-SQLite 没有公开的栈列表查询。栈的具体名称和次序通过手算标注，以及后续同名回滚、释放和缺失名字错误交叉核对。数据库直接提供执行结果和事务状态；具体 FK 错误边界由失败的 SQL、扩展错误码和已声明的约束时机解释。这里的父表动作均限于单行，区分立即动作与语句结束依靠扩展错误码及文档，不能测出一条 SQL 内部的时间差。
+普通 `--check` 直接读取行、操作成败和事务状态。它用实际连接状态核对能否继续事务，从连接由关闭转为开启的真实语句获得事务起因，将第一条 SQLite 错误与模型的首错摘要比较。具体 FK 错误边界依照扩展错误名、失败的 SQL 及约束声明解释。单行程序能观察拒绝指令及其状态，不能测量一条 SQL 内部的时间差。普通模式在机器报告中将保存点栈标记为未独立检验。
+
+### 用后续 SQL 还原栈
+
+传入可重复的 `--probe-step N` 来核验第 N 步之后的保存点栈，它同时开启 `--check`。`--probe-all` 可核验短场景的每一步。检查某一步时，程序按历史上出现过的保存点名字分别建立独立内存连接，重放这一步及以前的所有语句。在每次建保存点之前更新临时表中的步号，作为该保存点将来回滚时恢复的标记。每次带标记重放都逐步核对未加标记时的原始 SQL、错误、事务状态、用户行及外键检查结果。
+
+在每个副本上以大小写变体执行 `ROLLBACK TO` 并读取标记，再 `RELEASE` 目标，反复操作至 SQLite 返回名字不存在。按建点步号排序能恢复当前各层的次序，包括相邻同名层。步号和回滚后的行来自真实 SQLite，显示的原始大小写取自对应的输入语句。探针在单独副本中回滚，主轨迹继续按原始迁移操作演进。每个前缀需要为每个历史名字重新执行该前缀，长迁移可只选择要诊断的步号。
+
+同名样例第 6 步后，查询 `EDIT` 第一次回到建点步 3，恢复子行 `[-4,77]`，第二次回到建点步 1，子表为空。第 11 步尝试外层释放失败后，实测仍有第 1 步的 `Edit` 和第 10 步的 `repair`。第 14 步已无可回滚的命名保存点。输出保留每次 SQL、错误、子行和标记。[四个前缀的完整探针记录](evidence/v3-shadow-probes.json)
 
 覆盖单连接、两张行号表、每条一行、非空整数主键及可空整数外键。子表主键作为曲目标识固定，更新子行只修改其引用。通用 SQL、外部库文件、初始脏库、多行语句、级联、触发器、外部并发、复合键和事务中调整 PRAGMA 超出输入语言。快照实现适合解释迁移片段，长轨迹会保留每步全部可见行。
 
@@ -75,10 +84,14 @@ SQLite 没有公开的栈列表查询。栈的具体名称和次序通过手算�
 
 ```sh
 python3 -B deferred_pilot.py | cmp - evidence/deferred-pilot.json
-python3 -B replay.py samples/repair.json --check | cmp - evidence/repair-trace.json
-python3 -B replay.py samples/shadow.json --check | cmp - evidence/shadow-trace.json
+python3 -B review_regression.py | cmp - evidence/v2-review-regression.json
+python3 -B review_regression.py --probe | cmp - evidence/v3-review-regression.json
+python3 -B replay.py samples/shadow.json --probe-step 6 --probe-step 7 --probe-step 11 --probe-step 14 | cmp - evidence/v3-shadow-probes.json
+python3 -B verify_probes.py | cmp - evidence/v3-verification.json
 python3 -B verify.py | cmp - evidence/verification.json
 ```
+
+独审注入的三个错误字段曾使 V1 给出空差异。V2 在普通核验中检出事务起因和可继续标志，V3 在指定步的真实探针中额外检出假栈。64 个生成场景中核验了 320 个前缀，544 个独立重放分支实际执行 900 次后续回滚、356 次释放。SQLite 3.53.1 和 3.46.1 的正常轨迹均一致，额外的重排、同名层遗漏、错误拼写和虚构栈层四种变异均被检出。[原始问题](evidence/v1-review-reproduction.json) · [V2 回归](evidence/v2-review-regression.json) · [V3 三字段回归](evidence/v3-review-regression.json) · [另一 SQLite 版本的探针计数](evidence/v3-verification-sqlite346.json)
 
 不同 SQLite 版本会改变版本字段，也可能改变扩展错误名或英文错误描述。跨版本请查看 `--check` 的差异数组，逐项核对。
 

@@ -84,16 +84,30 @@ def expected_error(raw, op, schema):
     return error
 
 
-def compare(schema, operations, model_steps):
+OMITTED = object()
+
+
+def compare(schema, operations, model_steps, *, first_failure=OMITTED, probe_steps=()):
+    """Compare the projection of a trace that the real connection can independently support."""
     db = Oracle(schema)
     records, differences = [], []
+    origin = None
+    observed_failure = None
     try:
         for number, (op, model) in enumerate(zip(operations, model_steps, strict=True), 1):
+            was_open = db.db.in_transaction
             raw = db.step(op, number)
+            if not raw["in_transaction"]:
+                origin = None
+            elif not was_open:
+                origin = op["op"]
             records.append(raw)
-            for key in ("ok", "in_transaction", "parents", "children"):
-                if model[key] != raw[key]:
-                    differences.append({"step": number, "field": key, "model": model[key], "sqlite": raw[key]})
+            expected_fields = {key: raw[key] for key in ("ok", "in_transaction", "parents", "children")}
+            expected_fields.update(step=number, operation=op, can_continue_in_transaction=raw["in_transaction"],
+                                   transaction_origin=origin)
+            for key, expected in expected_fields.items():
+                if model[key] != expected:
+                    differences.append({"step": number, "field": key, "model": model[key], "expected": expected})
             # Keep all four PRAGMA columns. Attach the missing parent key from SQLite's child rows.
             child_keys = dict(raw["children"])
             actual = [[*r, child_keys[r[1]]] for r in raw["foreign_key_check"]]
@@ -102,9 +116,48 @@ def compare(schema, operations, model_steps):
             if actual != predicted:
                 differences.append({"step": number, "field": "violations", "model": predicted, "sqlite": actual})
             expected = expected_error(raw, op, schema)
+            if expected is not None and observed_failure is None:
+                observed_failure = {"step": number, "operation": op, **expected}
             if expected != model["error"]:
                 differences.append({"step": number, "field": "error", "model": model["error"], "sqlite": expected})
     finally:
         db.db.close()
-    return {"sqlite_version": sqlite3.sqlite_version, "steps_compared": len(records),
-            "differences": differences, "sqlite_steps": records}
+    derived = {
+        "violations": "PRAGMA foreign_key_check with child keys from SELECT",
+        "can_continue_in_transaction": "connection.in_transaction after the operation",
+        "transaction_origin": "actual false-to-true in_transaction transition and opening SQL",
+        "error": "SQLite extended error name, failed SQL, message and declared timing",
+    }
+    if first_failure is not OMITTED:
+        derived["first_failure"] = "earliest normalized SQLite error in this run"
+        if first_failure != observed_failure:
+            differences.append({"field": "first_failure", "model": first_failure, "expected": observed_failure})
+    coverage = {"direct": ["ok", "in_transaction", "parents", "children"], "derived": derived,
+                "input_alignment": ["step", "operation"],
+                "unverified": {"savepoints": "SQLite has no direct API to list the stack"}}
+    result = {"coverage": coverage, "sqlite_version": sqlite3.sqlite_version, "steps_compared": len(records),
+              "differences": differences, "sqlite_steps": records}
+    selected = sorted(set(probe_steps))
+    if selected:
+        from stack_probe import inspect_prefix
+        if selected[0] < 1 or selected[-1] > len(records):
+            raise ValueError("probe steps must be within the scenario")
+        coverage["unverified"].pop("savepoints")
+        coverage["savepoint_scope"] = {
+            "field": "savepoints", "probed_steps": selected,
+            "other_steps": "no independent savepoint stack check",
+            "method": "per historical name, replay prefix on a fresh connection, repeatedly ROLLBACK TO and RELEASE",
+            "identity": "transactional TEMP stamp identifies creation step; name spelling comes from that input step",
+        }
+        probes = []
+        for n in selected:
+            probe = inspect_prefix(schema, operations[:n], records[:n])
+            probes.append(probe)
+            actual_names = [f["name"] for f in probe["frames"]]
+            if probe["probe_errors"]:
+                differences.append({"step": n, "field": "savepoints", "probe_errors": probe["probe_errors"]})
+            elif model_steps[n-1]["savepoints"] != actual_names:
+                differences.append({"step": n, "field": "savepoints", "model": model_steps[n-1]["savepoints"],
+                                    "expected": actual_names})
+        result["savepoint_probes"] = probes
+    return result

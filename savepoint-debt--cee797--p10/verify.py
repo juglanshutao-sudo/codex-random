@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 def observed(document):
     schema, operations = parse(document)
     model = replay(schema, operations)
-    raw = compare(schema, operations, model["steps"])
+    raw = compare(schema, operations, model["steps"], first_failure=model["first_failure"])
     if raw["differences"]:
         raise AssertionError(json.dumps({"scenario": document, "differences": raw["differences"]}))
     return model, raw

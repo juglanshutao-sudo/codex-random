@@ -120,7 +120,7 @@ class Ledger:
         except Rejected as e:
             error = {"code": e.code, "boundary": e.boundary}
         return {
-            "step": number, "operation": op, "ok": error is None, "error": error,
+            "step": number, "operation": dict(op), "ok": error is None, "error": error,
             "in_transaction": self.start is not None, "transaction_origin": self.origin,
             "can_continue_in_transaction": self.start is not None,
             "savepoints": [frame.name for frame in self.frames],
@@ -133,6 +133,6 @@ class Ledger:
 def replay(schema, operations):
     model = Ledger(schema)
     steps = [model.step(op, i) for i, op in enumerate(operations, 1)]
-    first = next(({"step": s["step"], "operation": s["operation"], **s["error"]}
+    first = next(({"step": s["step"], "operation": dict(s["operation"]), **s["error"]}
                   for s in steps if not s["ok"]), None)
     return {"first_failure": first, "steps": steps}
