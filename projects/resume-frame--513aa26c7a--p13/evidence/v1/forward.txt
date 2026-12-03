@@ -1,0 +1,9 @@
+  1  perform ask(1) at /handle/body/handle/body/add/0 → handler #1, k1 [#1:handler #2:handler #3:add-left]
+  2  resume k1(4) at /handle/ops/ask/2 [#1 #2 #3]
+  3  perform tick(2) at /handle/body/handle/body/add/1 → handler #2, k2 [#2:handler #7:add-right]
+  4  resume k2(2) at /handle/body/handle/ops/tick/2 [#2 #7]
+  5  return 6 to handler #2 at /handle/body
+  6  resume-return k2 → 7 at /handle/body/handle/ops/tick/2
+  7  return 7 to handler #1 at <root>
+  8  resume-return k1 → 107 at /handle/ops/ask/2
+{"value": 107, "steps": 32}
