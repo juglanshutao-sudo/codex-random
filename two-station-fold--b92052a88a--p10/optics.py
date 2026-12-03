@@ -89,6 +89,18 @@ def source_pixels(image, frame, u, v):
     result = sample(image,x,y)
     return np.where(((x>=0)&(x<=1)&(y>=0)&(y<=1))[...,None],result,PAPER)
 
+def ink_owners(left_seen, right_seen, face_number):
+    code = left_seen.astype('uint8') + 2*right_seen.astype('uint8')
+    owner = np.where(code==1, 0, np.where(code==2, 1, face_number % 2))
+    return code, owner.astype('uint8')
+
+def pixel_size(frame, longest=800):
+    return (max(4, round(longest*min(1,frame.aspect))),
+            max(4, round(longest*min(1,1/frame.aspect))))
+
+def strip_x(faces, frac, cols, count):
+    return (np.maximum(faces,0)*cols+np.clip(frac*cols,0.5,cols-0.5))/(cols*count)
+
 def design(config, images):
     vertices = edges(config)
     cameras = [Camera(config[k]) for k in ('left','right')]
@@ -105,9 +117,8 @@ def design(config, images):
         for cam,(u,_) in zip(cameras,projections):
             _, faces, _, front = cam.hit(u,vertices)
             visible.append((faces==i)&front)
-        code = visible[0].astype(int)+2*visible[1].astype(int)
+        code, owner = ink_owners(visible[0],visible[1],i)
         # Where both stations can see the ink, the tilt of the panel breaks the tie.
-        owner = np.where(code==1,0,np.where(code==2,1,i%2)).astype('uint8')
         target = strip[:,i*cols:(i+1)*cols]
         for k,(u,depth) in enumerate(projections):
             selected = owner==k
@@ -117,20 +128,18 @@ def design(config, images):
         owners.extend(owner)
     return strip,np.array(visibility),np.array(owners),cameras,frames
 
-def view(config, strip, owners, cam, frame, station, delta=0):
+def view(config, strip, owners, cam, frame, station, delta=0, longest=800):
     # Maintain square pixels and the same field of view across the error sweep.
-    width = max(4, round(800*min(1,frame.aspect)))
-    height = max(4, round(800*min(1,1/frame.aspect)))
+    width,height = pixel_size(frame,longest)
     u = frame.u0+centers(width)*(frame.u1-frame.u0)
     v = (1-2*centers(height))[:,None]*frame.vmax
     depth,faces,frac,front = cam.hit(u,edges(config,delta))
     with np.errstate(invalid='ignore'):
         y = np.where(np.isfinite(depth),depth,0)*v
     valid = (faces>=0)&(abs(y)<=config['height_mm']/2)
-    x = (np.maximum(faces,0)+frac)/config['faces']
     # Sample from the hit facet only. Interpolation across a crease leaks foreign ink.
     cols = strip.shape[1]//config['faces']
-    x = (np.maximum(faces,0)*cols+np.clip(frac*cols,0.5,cols-0.5))/strip.shape[1]
+    x = strip_x(faces,frac,cols,config['faces'])
     yn = 0.5-y/config['height_mm']
     pixels = sample(strip,x,yn)
     pixels = np.where(front[None,:,None],pixels,BACK)

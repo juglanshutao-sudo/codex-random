@@ -14,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageOps
 from optics import design, view, source_pixels, PIXELS_PER_MM
 from printkit import kit, PAPERS
+from placement import study, LONGEST, OFFSETS
 
 ROOT=Path(__file__).resolve().parent
 DEFAULT=ROOT/'examples/coast.json'
@@ -58,7 +59,8 @@ def digest(path):
 def write_job(cfg,paths,dest):
     images=[read_image(path) for path in paths]
     strip,codes,owners,cameras,frames=design(cfg,images)
-    kit(dest/'print.pdf',cfg,strip)
+    worst=study(cfg,strip,owners,frames,images,dest)
+    kit(dest/'print.pdf',cfg,strip,worst)
     Image.fromarray(strip).save(dest/'ink.png')
     (dest/'job.json').write_text(json.dumps(cfg,indent=2)+'\n')
     for p,n in zip(paths,SOURCE_NAMES):shutil.copyfile(p,dest/n)
@@ -67,7 +69,9 @@ def write_job(cfg,paths,dest):
             'texels_per_face':len(codes)//cfg['faces'],'nominal_pixels_per_mm':PIXELS_PER_MM,
             'flat_area_pct':dict(zip(('neither','left_only','right_only','both'),(100*counts/len(codes)).tolist())),
             'source_sha256':{n:digest(dest/n) for n in SOURCE_NAMES},
-            'apertures':{},'views':[]}
+            'apertures':{},'views':[],
+            'eye_placement':{'offsets_mm_each_axis':OFFSETS,'longest_pixels':LONGEST,
+                             'worst_by_mean_abs_rgb_error':worst}}
     labels=('neither','left_only','right_only','both')
     cols=len(codes)//cfg['faces']
     with (dest/'segments.csv').open('w',newline='') as fp:
@@ -105,7 +109,7 @@ def main(argv=None):
             dest=Path(staging)/'job';dest.mkdir()
             write_job(cfg,(args.left,args.right),dest)
             os.rename(dest,args.out)
-        print('Saved print.pdf, six station proofs, job inputs, segments.csv and report.json in',args.out)
+        print('Saved print.pdf, six fold proofs, placement.pdf and eye-grid.csv, job inputs, segments.csv and report.json in',args.out)
     except (ValueError,OSError,TypeError,Image.DecompressionBombError) as exc:
         parser.exit(2,f'fold: {exc}\n')
 

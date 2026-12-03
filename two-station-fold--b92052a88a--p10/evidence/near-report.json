@@ -79,5 +79,39 @@
       "outside_sheet_pct": 10.5,
       "mean_abs_rgb_error_0_255": 25.515191273779983
     }
-  ]
+  ],
+  "eye_placement": {
+    "offsets_mm_each_axis": [
+      -10,
+      -5,
+      0,
+      5,
+      10
+    ],
+    "longest_pixels": 800,
+    "worst_by_mean_abs_rgb_error": {
+      "left": {
+        "station": "left",
+        "dx_mm": -10,
+        "dz_mm": 10,
+        "eye_x_mm": -101,
+        "eye_z_mm": 170,
+        "wrong_source_pct": 14.249999999999998,
+        "paper_back_pct": 0.0,
+        "outside_sheet_pct": 8.408268733850129,
+        "mean_abs_rgb_error_0_255": 24.279217269595176
+      },
+      "right": {
+        "station": "right",
+        "dx_mm": 10,
+        "dz_mm": 10,
+        "eye_x_mm": 125,
+        "eye_z_mm": 184,
+        "wrong_source_pct": 10.375,
+        "paper_back_pct": 0.0,
+        "outside_sheet_pct": 7.4916253101736965,
+        "mean_abs_rgb_error_0_255": 31.68964536807279
+      }
+    }
+  }
 }

@@ -12,7 +12,7 @@ python fold.py --out my-print
 python verify.py
 ```
 
-打开 `my-print/print.pdf`。两页均选横向、单面、实际大小（100%）。用尺量 50 mm 校准线。第一页先从上下标记之间压出每条折痕，再沿四角裁切标裁下画面。印面朝自己，M 揑成向自己的山脊，V 压成背离自己的谷底。第二页裁下底座和纸耳，将画立在底座的折线路径上，纸耳折成直角，在纸背固定各处及两端。默认眼高为底座以上 34.5 mm，可把作品放在台面边沿，或把整个底座垫高至眼平。以底座的 0 标记为原点，向前量 245 mm，再向左或右量 275 mm。站位图只是按比例缩小的平面示意，底座、纸耳和画面均为实寸。
+打开 `my-print/print.pdf`。两页均选横向、单面、实际大小（100%）。用尺量 50 mm 校准线。第一页先从上下标记之间压出每条折痕，再沿四角裁切标裁下画面。印面朝自己，M 捏成向自己的山脊，V 压成背离自己的谷底。第二页裁下底座和纸耳，将画立在底座的折线路径上，纸耳折成直角，在纸背固定各处及两端。默认眼高为底座以上 34.5 mm，可把作品放在台面边沿，或把整个底座垫高至眼平。以底座的 0 标记为原点，向前量 245 mm，再向左或右量 275 mm。站位图只是按比例缩小的平面示意，底座、纸耳和画面均为实寸。
 
 ## 替换画稿和几何条件
 
@@ -35,6 +35,38 @@ python fold.py --left near-print/left.png --right near-print/right.png --job nea
 | `report.json` | 展开面覆盖率、两个站位下的串图/纸背/脱离画面比例、RGB 平均绝对误差和输入 SHA-256 |
 | `job.json`、`left.png`、`right.png` | 完整复现所需的输入，原始 PNG 原样复制 |
 
+## 反求合适的站位
+
+近场示例在原站位出现竖向串图。双眼站位的前距保持不动，分别沿左、右向外寻找能同时达到目标的最近组合。下面的命令离线运行，搜索阶段只需要几何参数。选定后可用任意两幅 PNG 生成与新站位对应的墨稿，并重新打印。
+
+```sh
+python stations.py --job examples/near.json --max-move-mm 125 --step-mm 5 --target-pct 1 --out station-search
+python fold.py --job station-search/selected.json --out new-letter-print
+```
+
+搜索对左右两个横移量独立枚举，包含原位、网格点和上限，排除超过模型站位范围的点。每对站位都重新分配共同可见墨段，以标称视框像素为分母计算两边各自的串图。合格方案先取总移动距离最短，再按两站中较高的串图率、较大的单边移动、左侧移动量排序。结果的最优性限于给定离散网格。范围内无解时输出 `status: infeasible`、原始席位、完整候选表与最低串图诊断；只有成功时才生成 `selected.json`。
+
+| Letter 图版 | 左站 (x, z) mm | 右站 (x, z) mm | 两站合计移动 | 左／右串图 |
+| --- | --- | --- | ---: | ---: |
+| 原站位 | (−91, 160) | (+115, 174) | 0 mm | 17% / 12% |
+| 原评审的横移加倍实验 | (−182, 160) | (+230, 174) | 206 mm | 0% / 0.125% |
+| 各站串图 ≤1% 的最短网格解 | (−171, 160) | (+180, 174) | 145 mm | 0.625% / 0.625% |
+| 网格内零串图的最短解 | (−186, 160) | (+195, 174) | 175 mm | 0% / 0% |
+
+两边各有 26 个候选位置，676 个组合中 139 个达到 1% 目标。如果每侧仅可移动 5 mm 且要求零串图，4 个组合均无解。默认 A4 示例已经达标，两侧推荐移动均为零。可打开[新旧图版](evidence/movement-comparison.jpg)、[推荐站位的可打印 Letter 图版](evidence/repositioned/print.pdf)、[完整网格](evidence/near-search/candidates.csv)、[无解诊断](evidence/limited-search/search.json)和[三个原始实测结果](evidence/v2-reproduction.json)。
+
+![原始站位及最短网格解的两组纸画对比](evidence/movement-comparison.jpg)
+
+## 眼睛放偏时会看到什么
+
+`fold.py` 同时输出 `placement.pdf`、`eye-grid.csv` 及两侧误差最大的 `*-misplaced.png`。底座印张标出了观察位置最敏感的方向。测量时保留同一张实际墨稿、标称褶角、眼高、画框和焦点，在左右横移和前后移动两个方向分别取 −10、−5、0、+5、+10 mm。每侧有 25 个位置，正 dx 统一向右，正 dz 从底座向前远离画面，改变位置后重新瞄准作品原点。报告沿用标称校样的 800 像素最长边，中心格与标称报告逐项对齐。
+
+热图第一行是来自另一幅图的画框面积占比，第二行是与原画的 RGB 平均绝对误差（0–255）。后者也能发现零串图时的错位、变形和纸边。CSV 另外记录纸背、画框落到纸外的比例及实际眼位。两处输出中的“最敏感”指在这 25 个样点里 RGB 误差最大的位置；目标 1% 只约束反求时的精确站位。印张上的眼位偏移仍需在实物前复核。[推荐位置的误差地图](evidence/repositioned/placement.pdf) · [每个偏移的原始读数](evidence/repositioned/eye-grid.csv) · [默认 A4 图版的误差地图](demo/placement.pdf)
+
+推荐站位偏差到达 10 mm 时，两种误差会指向不同方向。若两侧分别向作品中线靠近 10 mm，同时向前远离纸面 10 mm，实测串图率上升到左 3.0%、右 3.125%。反向再向外横移 10 mm 并向前 10 mm，取景框分别有 6.04% 和 5.79% 落在纸外，整体 RGB 误差达到各自的最大值 17.91 与 24.31。
+
+![推荐位置在 25 个眼位上的串图与色差](evidence/selected-placement.png)
+
 ## 为什么需要有限视点
 
 艺术课堂可直接从双图交错、折叠和观察开始。公开制作器展示了两图上传、折角预览、打印比例和山谷折线的实际工作流。我们从中推断，展桌上固定人眼与作品的相对位置后，提前测算串图可以帮助决定如何布展。暂时没有访谈、现场客流测量或实物折叠测试。[MBSD Agamograph Maker](https://www.mbsd.studio/tools/agamograph-maker)
@@ -45,9 +77,9 @@ python fold.py --left near-print/left.png --right near-print/right.png --job nea
 
 | 参照与实际读到的内容 | 实现能力 | 剩余差距 |
 | --- | --- | --- |
-| [MBSD Agamograph Maker](https://www.mbsd.studio/tools/agamograph-maker) 提供双图交错、折角预览、纸幅选择、按原尺寸打印与四步制作法 | 提供纸样、A4/Letter、山谷折与数值站位，还可回读实际墨稿 | 该站支持交互拖拽预览及 A3，本作入口为本地 CLI |
-| [Guggenheim 的 Yaacov Agam 艺术家资料](https://www.guggenheim.org/artwork/artist/yaacov-agam) 检索展示的馆方段落介绍两侧不同图案的条栅随观看者移动融合变化；馆方页面正文在直读时需 JavaScript | 两端使用同一海岸线地形、舟和地平线，光源与主体随移动改变 | 当前校样采样两个固定点与折角偏差，中间移动过程没有连续成片 |
-| [英国国家肖像馆《Edward VI》NPG 1299](https://www.npg.org.uk/collections/search/portrait/mw02032/King-Edward-VI) 馆藏说明写到原画框有凹口，原有可伸出的铁制定位装置提示角度和距离 | 毫米位移、瞄准原点、眼高及底座示意定位两个视点 | 纸样通过测距定位，未制作刚性取景器或进行现场观感校验 |
+| [MBSD Agamograph Maker](https://www.mbsd.studio/tools/agamograph-maker) 提供双图交错、折角预览、纸幅选择、按原尺寸打印与四步制作法 | 提供纸样、A4/Letter、山谷折与数值站位，还可反求站位和回读实际墨稿 | 该站支持交互拖拽预览及 A3，本作入口为本地 CLI |
+| [Guggenheim 的 Yaacov Agam 艺术家资料](https://www.guggenheim.org/artwork/artist/yaacov-agam) 检索展示的馆方段落介绍两侧不同图案的条栅随观看者移动融合变化；馆方页面正文在直读时需 JavaScript | 两端使用同一海岸线地形、舟和地平线，光源与主体随移动改变 | 校样覆盖两组眼位误差网格与折角偏差，两站之间的连续移动尚未拍成动态短片 |
+| [英国国家肖像馆《Edward VI》NPG 1299](https://www.npg.org.uk/collections/search/portrait/mw02032/King-Edward-VI) 馆藏说明写到原画框有凹口，原有可伸出的铁制定位装置提示角度和距离 | 毫米位移、瞄准原点、眼高及底座示意定位两个视点 | 纸样报告横移与前距容差；刚性取景器与现场观感仍待制作和检验 |
 
 ## 阶段与检查
 
@@ -58,6 +90,9 @@ python fold.py --left near-print/left.png --right near-print/right.png --job nea
 - **视觉自验。** 打开 PDF 的两页实际光栅化图，检查边缘裁切、山谷标记、校准线、底座、纸耳与站位排布，并打开左右模拟图核对灯塔、穹顶、船与地平线。首次渲染发现 PDF 基础字体在本机替代后字距失常，成品改为嵌入 Vera 子集并重新检查。此处记录制作者操作，独立审查由批次统筹另行登记。[印张第一页](evidence/print-page-1.png) · [底座第二页](evidence/print-page-2.png) · [近场串图图像](evidence/near-stations.jpg)
 
 ![近场位置看到的混图](evidence/near-stations.jpg)
+
+- **V2 / 几何诊断变成位置解。** 针对独立 V1 审查 32b5f2d93e1c10e1958bd2dc93ae7fa8ce580c8e 的手工迭代反例，新增 `stations.py`。先重做原站和横移加倍，再以 125 mm 上限执行 5 mm 网格搜索，随后生成完整新图版重新测量。V2 实测三组串图见上表；新解与独立的完整墨稿回读一致。搜索保留原始参数、所有分数与无解状态。
+- **V3 / 同一印张的错位风险。** 原先只能考察褶角变化；现在增加实距眼位试验和每张印张的风险地图。运行 `python verify.py` 会重做 A4、近场 Letter 和反求后的 Letter，验证 50 个偏移的完整性、中心格和原报告一致、离轴抽样射线及裁边比例。用标量求交交叉计算每种图版 6 个位置的水平射线；核对两页印张、印张内实际墨像素和热图 PDF。位移地图与最新底座已实际打开目验。可用 `python research/movement_plate.py near-print new-letter-print comparison.jpg` 从自己的两次输出制作同规格对照版。
 
 纸张建模为零厚度、刚性平面，视点为单眼针孔，墨色不含照明、透印、表面反射、双眼视差及观者实际高度变化。PDF 已测量物理坐标，仍需用打印机、纸张、尺和观者复核真实效果。
 

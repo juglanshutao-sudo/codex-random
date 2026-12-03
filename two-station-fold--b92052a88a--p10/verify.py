@@ -16,6 +16,7 @@ from pypdf import PdfReader
 from optics import Camera
 from research.probe import nearest
 from fold import read_config
+from research.check_revision import check_eye, check_search
 
 ROOT=Path(__file__).resolve().parent
 
@@ -100,6 +101,7 @@ def main():
             job=tmp/geom
             run('--job',ROOT/f'examples/{geom}.json','--out',job)
             check_pdf(job,cfg)
+            check_eye(job,cfg)
             report=json.loads((job/'report.json').read_text())
             flat=report['flat_area_pct']
             assert abs(sum(flat.values())-100)<1e-8
@@ -123,6 +125,8 @@ def main():
             else:
                 assert flat['both']>50 and all(v['wrong_source_pct']>10 for v in nominal)
             print(f'{geom}: physical calibration 50 mm, embedded ink equals PNG, two correct page sizes, six proofs')
+        check_search(ROOT,tmp,run)
+        print("Grid minimum, infeasible bounds, doubled stations, 50 eye positions/job and independent displaced rays passed.")
         check_bands(tmp)
         invalid=tmp/'bad.json';invalid.write_text(json.dumps({**cfg,'faces':5}))
         run('--job',invalid,'--out',tmp/'failed',okay=False)

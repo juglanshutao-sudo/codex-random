@@ -2,11 +2,17 @@
   "title": "走廊的两端 · Two Station Fold",
   "category": "D",
   "core_mechanism": "Finite-station nearest-ray visibility, inverse pinhole texturing on accordion faces, and reprojection of the embedded printable ink.",
-  "keywords": ["agamograph", "tabula scalata", "双向折画", "风琴褶", "视点反投影"],
+  "keywords": [
+    "agamograph",
+    "tabula scalata",
+    "双向折画",
+    "风琴褶",
+    "视点反投影"
+  ],
   "project_id": "20261202-b92052a88a-P10",
   "batch_id": "20261202-b92052a88a",
-  "status": "v1-ready",
-  "version": "V1",
+  "status": "awaiting-independent-retest",
+  "version": "V3",
   "run": "python fold.py --out my-print",
   "demo": "demo/print.pdf",
   "review": {}

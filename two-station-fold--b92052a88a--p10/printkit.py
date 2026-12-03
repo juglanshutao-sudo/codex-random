@@ -48,7 +48,7 @@ class Page:
     def image(self,img,x,y,w,h):
         self.c.drawImage(ImageReader(Image.fromarray(img)),x*mm,(self.h-y-h)*mm,w*mm,h*mm)
 
-def kit(path,cfg,strip):
+def kit(path,cfg,strip,worst):
     p=Page(path,cfg['paper'])
     p.title('01','The folded print','Score each crease between its matching ticks before trimming the four corners.')
     w=cfg['faces']*cfg['face_mm'];h=cfg['height_mm']
@@ -107,4 +107,10 @@ def kit(path,cfg,strip):
         eye=loc(np.array(cfg[key]));p.line(*origin,*eye,GRAY,.23,[1,1])
         p.text(eye[0]-1.2,eye[1]+3,key[0].upper(),8,'Helvetica-Bold',ACCENT)
     for a,b in zip(pts,pts[1:]):p.line(*loc(a),*loc(b),INK,.5)
+    p.text(13,p.h-33,'Eye placement sensitivity',10,'Helvetica-Bold')
+    shifts=[]
+    for key in ('left','right'):
+        r=worst[key]
+        shifts.append(f"{key[0].upper()}: dx {r['dx_mm']:+d} / dz {r['dz_mm']:+d} mm")
+    p.text(13,p.h-27,'Largest sampled image error: '+'     '.join(shifts)+'.   See placement.pdf for the two maps.',8)
     p.calibration();p.c.showPage();p.c.save()
