@@ -67,10 +67,15 @@ def offline():
         p = run_cli(compressed, '--json')
         p.check_returncode()
         assert json.loads(p.stdout)['structural_rank'] == 2
-        compressed.write_bytes(compressed.read_bytes()[:-4])
+        original = compressed.read_bytes()
+        compressed.write_bytes(original[:10] + b'\xff' + original[11:])
+        corrupt = run_cli(compressed, '--json')
+        assert corrupt.returncode == 2 and not corrupt.stdout
+        assert b'DEFLATE' in corrupt.stderr and b'Traceback' not in corrupt.stderr
+        compressed.write_bytes(original[:-4])
         bad = run_cli(compressed, '--json')
         assert bad.returncode == 2 and not bad.stdout
-    print(f"{len(errors)} invalid Matrix Market streams and a truncated gzip rejected; gzip round trip passed")
+    print(f"{len(errors)} invalid Matrix Market streams and truncated/corrupt gzip rejected; gzip round trip passed")
 
 
 def public_benchmark(path):

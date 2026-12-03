@@ -4,6 +4,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import gzip
 import re
+import zlib
 
 INTEGER = re.compile(r'[+-]?[0-9]+\Z')
 REAL = re.compile(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eEdD][+-]?[0-9]+)?\Z')
@@ -115,5 +116,8 @@ def read_market(stream, policy='nonzero'):
 
 def load_market(path, policy):
     opener = gzip.open if path.suffix.lower() == '.gz' else open
-    with opener(path, 'rt', encoding='ascii') as stream:
-        return read_market(stream, policy)
+    try:
+        with opener(path, 'rt', encoding='ascii') as stream:
+            return read_market(stream, policy)
+    except zlib.error as exc:
+        raise ValueError(f'{path.name}: gzip 压缩数据损坏，无法解码 DEFLATE 流') from exc

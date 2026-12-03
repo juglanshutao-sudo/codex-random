@@ -97,9 +97,9 @@ python -B cli.py examples/nested.scm --budget 5
 ```sh
 python -B v0.py
 python -B check_all.py
-sha256sum -c evidence/v3-source.sha256
+sha256sum -c evidence/v3-final.sha256
 ```
 
-五个例子各有一份手工去糖的 JSON 程序，由另写的解释器执行；另生成 64 组调用方和私有名字，逐一检查一致改名及朴素捕获。报告还检查并行 let、局部宏名遮蔽、两次独立模板身份、错误位置和预算。所有实验无需网络。[手写去糖对照](examples/manual.json) · [全量验证实录](evidence/v3-verify.txt) · [版本与冻结](versions.md) · [参照、用途依据与差距](references.md) · [开发前验收承诺](plan.md)
+五个例子各有一份手工去糖的 JSON 程序，由另写的解释器执行；另生成 64 组调用方和私有名字，逐一检查一致改名及朴素捕获。报告还检查并行 let、局部宏名遮蔽、两次独立模板身份、错误位置和预算。所有实验无需网络。[手写去糖对照](examples/manual.json) · [全量验证实录](evidence/v3-final-verify.txt) · [版本与冻结](versions.md) · [参照、用途依据与差距](references.md) · [开发前验收承诺](plan.md)
 
 适合教学与最小复现。完整 Scheme/Racket 的省略号、递归宏定义、阶段、多模块、赋值、过程及主动打破卫生均超出此核心。项目代码、例程和输出为本批原创，未打包第三方软件或文献原文。

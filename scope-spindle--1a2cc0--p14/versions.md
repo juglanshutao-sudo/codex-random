@@ -19,3 +19,7 @@ V2 整体保存在 [离线快照](evidence/v2-replay.tar.gz)。解至空目录�
 以 Racket 的语法来源与词法绑定浏览为参照，V2 的 6:19 查询只列 e2.x、e1.a；V3 对同一程序输出两条转交各自的声明、模板使用与实参坐标，给出卫生和朴素两条路径。选 3:47 的形参使用能反查两个调用的真实参数和最终读取，选宏调用能直接定位定义，选宏声明可列实际使用它的调用。整数运算失败保留运行节点的宏调用链；未绑定变量的整个名字都可查询。默认输出和原有两种语义保持兼容。[V2 对照](evidence/v2-capture.txt) · [V3 同一坐标](evidence/v3-routes.txt) · [嵌套异常](evidence/v3-overflow.txt)
 
 `python -B check_all.py` 除核心语义、64 对改名和 V2 回归，逐项核对 e2.x 两种不同声明的源位、两次 e1/e3 私有绑定、直接和复合实参、定义反查 2 次与 0 次、词内列和 report → amplify 的执行期溢出。作者测试全部通过，[实测记录](evidence/v3-verify.txt) 与 [冻结清单](evidence/v3-source.sha256) 可重跑。当前查询只覆盖实际走访的语法，未展开子树仅接受表面文法验证；参数或算术未执行就没有运行值。独立终验记录由评审者提供。
+
+## 独立终验修订
+
+当两种模式读到同一绑定、但展开经不同宏定义时，位置摘要现显示 `different`。复现 `python -B cli.py examples/route-shadow.scm --explain 4:26`。[实际输出](evidence/route-shadow.txt) · [修订后校验清单](evidence/v3-final.sha256)。原 V3 清单对应提交 1cfa0d39。
