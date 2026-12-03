@@ -18,10 +18,18 @@
   "distinct_from_related_projects": "Deadline Glass 对独立周期任务比较 EDF 与固定优先级。锁主借位处理由锁所有权和等待边引起的阻塞、继承及撤销。；此前公开宣告候选与 20261202-39ef7443/P09 同机制，故转选可传递的锁等待优先级。",
   "project_path": "inherited-rank--bd335369--p13",
   "work_branch": "batch/20261202-bd335369",
-  "status": "review_passed",
-  "last_material_progress_at": "2026-12-03T11:11:36.955218+00:00",
+  "status": "completed",
+  "last_material_progress_at": "2026-12-03T11:15:55.141368+00:00",
   "replaces_claim_event": null,
-  "blocker_or_next_action": "独立终验已通过。批次分支上的报告已保存；主分支整合与远端回读进行中。",
+  "blocker_or_next_action": "交付闭环。默认分支已核对项目目录、元数据、运行与展示入口、24 份独立终验报告和公共索引。",
   "source_checkpoint": "0466d197d9367e1cf9f3448a8fadcba36fda568f",
-  "progress_event": "independent-acceptance"
+  "progress_event": "delivered-main-376db8ca",
+  "delivery": {
+    "merged_commit": "376db8ca8432457f87bcbf10026c2342e86f2e89",
+    "remote_main_read": "376db8ca8432457f87bcbf10026c2342e86f2e89",
+    "source": "ecb7333262aa2825e7e565a30ccffeb50304f748",
+    "pull_request": "https://github.com/juglanshutao-sudo/codex-random/pull/29",
+    "catalog_batch": 16,
+    "catalog_total": 1375
+  }
 }
