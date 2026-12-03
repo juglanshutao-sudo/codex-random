@@ -56,7 +56,7 @@ python3 cut_scope.py examples/failure.pl 'pick(X)' --trace
 
 ## 输入与停止条件
 
-支持 ASCII 小写字母开头的谓词名与常量、大写或下划线开头的变量、零元与多元谓词、事实、`:-` 规则、逗号、cut 和行尾 `%` 注释。标识符的后续字符可包括 ASCII 字母、数字、下划线。程序子句以句号终止；查询可加 `?-` 前缀及末尾句号。程序中的每个普通谓词引用及查询均须按元数有定义。复合项、数字、引号、列表、析取和内建谓词不在支持范围，语法或未定义调用以退出码 2 报错。打印调用名时同名变量沿用源码拼写；查看调用号可区分多次进入同一规则。
+支持 ASCII 小写字母开头的谓词名与常量、大写或下划线开头的变量、零元与多元谓词、事实、`:-` 规则、逗号、cut 和行尾 `%` 注释。标识符的后续字符可包括 ASCII 字母、数字、下划线。程序子句以句号终止；查询可加 `?-` 前缀及末尾句号。程序中的每个普通谓词引用及查询均须按元数有定义。支持有界复合项，如 `box(red)`、`pair(X,node(X))`。数字、引号、列表语法、析取和内建谓词超出范围，语法或未定义调用以退出码 2 报错。打印调用名时同名变量沿用源码拼写；查看调用号可区分多次进入同一规则。
 
 ```sh
 python3 cut_scope.py examples/recursive.pl 'path(a,Target)'
@@ -90,7 +90,7 @@ python3 tests/compare.py swi
 - *Learn Prolog Now!* 第 10.1 节先运行无 cut 的多子句 `p(X)`，再把 cut 插在 b、c 与 d、e 之间。右侧失败使原本可能成功的选项消失。这里的 `failure.pl` 将同一现象缩成单个后置条件，并保留一个外层备选，使“规则体失败”和“整个查询失败”可分别观察。[Learn Prolog Now! · The Cut](https://lpn.swi-prolog.org/lpnpage.php?pagetype=html&pageid=lpn-htmlse43)
 - *Simply Logical* 第 3.1 节以 `brother_of` 的无限 SLD 子树展示按深度遍历可能永远到不了后面的成功叶。本例 `truncated.pl` 把一个外层 gold 放在递归之后，用预算返回部分答案，有限的无 cut 对照则在边表上逐枝枚举。[Simply Logical · SLD-resolution](https://book.simply-logical.space/src/text/1_part_i/3.1.html)
 
-源码按职责分为[语法与项](horn.py)、[合一与搜索](solver.py)、[终端入口](cut_scope.py)。V0 仅检验栈边界；V1 加入解析、求解、交互逐解、轨迹和外部比对。此轮验证覆盖所列有限输入和显式截断，独立评审尚待进行。
+V0 检验栈边界，V1 加入解析、求解、交互逐解、轨迹和外部比对。源码按职责分为[语法](horn.py)、[有限树合一](terms.py)、[搜索与证明](solver.py)、[终端入口](cut_scope.py)。
 
 ## V2 · 同一个绑定为什么出现两次
 
@@ -105,3 +105,24 @@ python3 tests/proofs.py
 第 2、3 解都是 `X=a, Y=b`，各自证明的最后一步分别选中第 2、3 行。第 4 解 `c,c` 的证明只有外层事实。加入查询层 cut 后，内部 cut 先保留外层，外层 cut 再删除外层备用子句与右侧的两个 shade 候选，只剩第 1 解。两项专门测试检查同值标记、复原的证明链和两个 cut 各自删除的候选号。[逐解证明](evidence/proofs.txt) · [双 cut 回放](evidence/two-cuts.txt) · [首轮独立评审](reviews/systems-v1.md)
 
 证明列记录成功分支；失败尝试及已移除的可能性仍在 `--trace` 的调用和剪枝事件里。V2 保持 V1 的平坦项输入范围。
+
+## V3 · 有 cut 的子句能否进得去
+
+```sh
+python3 cut_scope.py examples/trees.pl 'pick(T)' --trace --proofs
+python3 cut_scope.py examples/trees.pl 'route(V,V,T)' --trace --proofs
+python3 tests/trees.py
+```
+
+V1/V2 的输入只接受平坦常量与变量。现在头部和实参可含有限复合项。第一条命令依次得到 `box(red)`、`tag(gold)`。第 3 行的 `item(bag(blue))` 不能与 `item(box(X))` 合一，根本没有成为待试候选。因此 cut 清单只删除 `item(box(blue))` 和 `first(bag(other))`。[带结构的完整剪枝轨迹](evidence/tree-cut.txt)
+
+第二条命令区别两种 Prolog 语义。要进入 `route(X,node(X),loop) :- !.`，查询中的同一个 V 必须既等于 X，又等于 node(X)。引擎沿当前替换追踪变量，检测到新绑定会构成环，指出被排除的 K10 与来源。其 cut 没有执行，下一子句给出 `T=escape`。SWI-Prolog 9.2.9 设 `occurs_check=true` 得到 escape，设为 false 时允许循环项，执行 cut 并得到 loop。8 条有序输出均与有限树模式相符，其中 3 条在两种 SWI 设置下给出不同结果。可用 `python3 tests/compare_trees.py` 或加 `--swipl PATH` 复核。[循环项例子的实际轨迹](evidence/cycle-cut.txt) · [两种 SWI 设置的原始表](evidence/tree-swi.csv) · [SWI 的 occurs-check 示例与头部合一选项](https://www.swi-prolog.org/pldoc/man?predicate=unify_with_occurs_check/2)
+
+书写单个项最多 24 层复合结构、512 个节点，超出时报输入错误。搜索过程中可能由浅项递归合成深树，每次展开一个调用实参或答案绑定时应用相同额度。超出时保留已经发出的答案，并以退出码 3 和 `truncated` 说明触发的额度。节点以展开后的树计数，共享子项的两次出现计两个位置。以下两个可复跑边界分别发出 25 和 9 个答案。
+
+```sh
+python3 cut_scope.py examples/grow.pl 'chain(T)'
+python3 cut_scope.py examples/grow.pl 'tree(T)'
+```
+
+V3 的 7 项测试覆盖剪枝前头部合一失败、直接与间接成环、函子名称与元数不匹配、结构内共享变量、深度和大小各自的边界。所有外部比对均使用小型程序。当前提供有限树、普通调用和固定从左到右的搜索；元调用、析取、内建约束与 SWI 的循环项仍在范围之外。独立终验待进行。

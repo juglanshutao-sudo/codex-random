@@ -1,4 +1,4 @@
-"""A flat-term Horn grammar. Variables are local to a query or clause invocation."""
+"""A bounded first-order Horn grammar. Variables are local to a query or clause invocation."""
 from dataclasses import dataclass
 import re
 
@@ -8,7 +8,14 @@ class Var:
     scope: int
     anonymous: int = 0
 
-Term = str | Var
+@dataclass(frozen=True)
+class Compound:
+    name: str
+    args: tuple["Term", ...]
+
+Term = str | Var | Compound
+MAX_DEPTH = 24
+MAX_NODES = 512
 
 @dataclass(frozen=True)
 class Goal:
@@ -72,13 +79,26 @@ class Parser:
         if not self.accept(expected):
             self.error(f"需要 {expected!r}")
 
-    def term(self):
+    def term(self, depth=0):
+        if depth == 0:
+            self.term_nodes = 0
+        self.term_nodes += 1
+        if self.term_nodes > MAX_NODES:
+            self.error(f"单项最多允许 {MAX_NODES} 个节点")
         value = self.token[0]
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value):
             self.error("需要常量或变量")
         self.advance()
         if value[0].islower():
-            return value
+            if not self.accept("("):
+                return value
+            if depth >= MAX_DEPTH:
+                self.error(f"复合项最多允许 {MAX_DEPTH} 层")
+            args = [self.term(depth + 1)]
+            while self.accept(","):
+                args.append(self.term(depth + 1))
+            self.expect(")")
+            return Compound(value, tuple(args))
         if value == "_":
             self.anonymous += 1
             return Var("_", 0, self.anonymous)
@@ -127,7 +147,10 @@ def query(source):
         parser.error("查询含多余内容")
     return goals, parser.variables
 
-def display(goal):
-    def label(term):
-        return term.name if isinstance(term, Var) else term
-    return goal.name + ("(" + ",".join(map(label, goal.args)) + ")" if goal.args else "")
+def source_term(term):
+    if isinstance(term, Compound):
+        return term.name + "(" + ",".join(map(source_term, term.args)) + ")"
+    return term.name if isinstance(term, Var) else term
+
+def display(goal, render=source_term):
+    return goal.name + ("(" + ",".join(map(render, goal.args)) + ")" if goal.args else "")

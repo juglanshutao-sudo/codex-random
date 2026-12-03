@@ -73,7 +73,7 @@ class Semantics(unittest.TestCase):
         self.assertEqual(events[-1]["status"], "truncated")
 
     def test_invalid_inputs(self):
-        for source, goal in [("p(f(a)).","p(X)"),("p(a)","p(X)"),("p(a).","p(X). extra"),
+        for source, goal in [("p(f(a)b).","p(X)"),("p(a)","p(X)"),("p(a).","p(X). extra"),
                              ("p(a).","p(X,Y)"),("p :- bad.","p"),("p(a).","X"),
                              ("p(2).","p(X)"),("p(a); q.","p")]:
             with self.subTest(source=source, goal=goal), self.assertRaises(ValueError):
@@ -95,7 +95,7 @@ class Cli(unittest.TestCase):
         proc = self.cli("examples/truncated.pl","p(X)","--json","--limit","3")
         self.assertEqual(proc.returncode, 3)
         self.assertEqual(json.loads(proc.stdout)[-1]["status"], "truncated")
-        bad = self.cli("examples/none.pl", "pick(f(X))")
+        bad = self.cli("examples/none.pl", "pick(f(X),)")
         self.assertEqual(bad.returncode, 2)
         self.assertIn("查询:1:", bad.stderr)
 

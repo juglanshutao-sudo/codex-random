@@ -10,13 +10,18 @@ from solver import walk
 def describe(event):
     kind = event["kind"]
     if kind == "end":
-        return f'{event["status"]} · {event["answers"]} 个答案 · {event["steps"]} 步'
+        summary = f'{event["status"]} · {event["answers"]} 个答案 · {event["steps"]} 步'
+        return summary + (" · " + event["reason"] if "reason" in event else "")
     prefix = f'[{event["step"]:03}] '
     if kind == "call":
         selected = event["selected"] or "无匹配，失败"
         pending = " | ".join(event["pending"]) or "无"
-        return (prefix + f'C{event["call"]} ← C{event["parent"]} 调用 {event["goal"]} '
+        output = (prefix + f'C{event["call"]} ← C{event["parent"]} 调用 {event["goal"]} '
                 + f'栈底界={event["boundary"]} 取 {selected}；待试 {pending}')
+        for rejection in event.get("occurs_check", []):
+            output += (f'\n      occurs-check 排除 K{rejection["clause"]}@{rejection["line"]}:'
+                       f'{rejection["column"]}，变量 {rejection["variable"]}（C{rejection["scope"]}）将含自身')
+        return output
     if kind == "cut":
         removed = " | ".join(event["removed"]) or "无"
         kept = " | ".join(event["kept"]) or "无"

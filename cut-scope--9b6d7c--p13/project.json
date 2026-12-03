@@ -1,0 +1,19 @@
+{
+  "project_id": "20261202-9b6d7c-P13",
+  "batch_id": "20261202-9b6d7c",
+  "slot": "P13",
+  "title": "剪枝的归属",
+  "category": "G",
+  "core_mechanism": "源码顺序深度优先 SLD、按调用刷新变量、带 occurs-check 的有限树合一、调用边界剪枝与分支证明恢复",
+  "version": "V3",
+  "status": "待终验",
+  "keywords": ["Prolog", "SLD", "Horn 子句", "cut", "回溯", "选择点", "一阶合一", "occurs-check"],
+  "run": "python3 cut_scope.py examples/proofs.pl 'out(X,Y)' --trace --proofs --next",
+  "demo": "evidence/proofs.txt",
+  "review": "reviews/",
+  "evidence_map": [
+    {"source": "tests/v0.py", "mechanism": "整栈与调用边界的反例", "evidence": ["evidence/v0.csv"]},
+    {"source": "solver.py", "mechanism": "SLD、cut 作用域、恢复不同证明", "evidence": ["evidence/after.txt", "evidence/failure.json", "evidence/proofs.txt", "evidence/two-cuts.txt", "evidence/finite.csv", "evidence/swi.csv"]},
+    {"source": "terms.py", "mechanism": "有限树结构合一、循环检查、资源界限", "evidence": ["evidence/tree-cut.txt", "evidence/cycle-cut.txt", "evidence/tree-swi.csv", "tests/trees.py"]}
+  ]
+}

@@ -1,28 +1,10 @@
 """Ordered SLD with a stack of untried, head-unifiable alternatives."""
 from dataclasses import dataclass
-from horn import Goal, Var, display
-
-def deref(term, env):
-    while isinstance(term, Var) and term in env:
-        term = env[term]
-    return term
-
-def match(left_args, right_args, original):
-    env = original.copy()
-    for left, right in zip(left_args, right_args, strict=True):
-        left, right = deref(left, env), deref(right, env)
-        if left == right:
-            continue
-        if isinstance(left, Var):
-            env[left] = right
-        elif isinstance(right, Var):
-            env[right] = left
-        else:
-            return None
-    return env
+from horn import Goal, display
+from terms import TermLimit, fresh_term, match, render_term
 
 def fresh(goal, scope):
-    args = tuple(Var(t.name, scope, t.anonymous) if isinstance(t, Var) else t for t in goal.args)
+    args = tuple(fresh_term(term, scope) for term in goal.args)
     return Goal(goal.name, args, goal.line, goal.column)
 
 @dataclass(frozen=True)
@@ -62,13 +44,9 @@ class Candidate:
 
 def reify(variables, env):
     aliases = {}
-    result = {}
-    for name, var in variables.items():
-        term = deref(var, env)
-        if isinstance(term, Var):
-            term = aliases.setdefault(term, f"_G{len(aliases)+1}")
-        result[name] = term
-    return result
+    def alias(var):
+        return aliases.setdefault(var, f"_G{len(aliases)+1}")
+    return {name: render_term(var, env, alias) for name, var in variables.items()}
 
 def verify_program(db, goals):
     for body in [goals] + [c.body for group in db.values() for c in group]:
@@ -77,6 +55,17 @@ def verify_program(db, goals):
                 raise ValueError(f"第 {g.line} 行第 {g.column} 列的谓词 {g.name}/{len(g.args)} 未定义")
 
 def walk(db, goals, variables, limit=2000, proofs=False):
+    step = answers = 0
+    try:
+        for event in search(db, goals, variables, limit, proofs):
+            step = event.get("step", step)
+            if event["kind"] == "answer":
+                answers += 1
+            yield event
+    except TermLimit as exc:
+        yield dict(kind="end", status="truncated", reason=str(exc), steps=step+1, answers=answers)
+
+def search(db, goals, variables, limit, proofs):
     if limit < 1:
         raise ValueError("步数上限必须为正整数")
     verify_program(db, goals)
@@ -121,20 +110,27 @@ def walk(db, goals, variables, limit=2000, proofs=False):
             continue
         calls += 1
         frame = Frame(calls, len(stack))
+        goal_label = display(goal, lambda arg: render_term(arg, env))
         candidates = []
+        cycles = []
         for clause in db[goal.key]:
             head = fresh(clause.head, calls)
-            matched = match(goal.args, head.args, env)
+            matched, cycle = match(goal.args, head.args, env)
+            if cycle is not None:
+                cycles.append(dict(clause=clause.number, line=head.line, column=head.column,
+                                   variable=cycle.name, scope=cycle.scope))
             if matched is not None:
                 body = [fresh(g, calls) for g in clause.body]
                 label = f"C{calls}/K{clause.number} {display(clause.head)}@{head.line}:{head.column}"
                 branch_proof = Proof(label, proof) if proofs else None
                 candidates.append(Candidate(label, prepend(body, frame, tail), matched, branch_proof))
-        resolved = Goal(goal.name, tuple(deref(a, env) for a in goal.args), goal.line, goal.column)
-        yield dict(kind="call", step=steps, call=calls, parent=owner.number,
-                   goal=display(resolved), boundary=frame.boundary,
+        event = dict(kind="call", step=steps, call=calls, parent=owner.number,
+                   goal=goal_label, boundary=frame.boundary,
                    selected=candidates[0].label if candidates else None,
                    pending=[c.label for c in candidates[1:]])
+        if cycles:
+            event["occurs_check"] = cycles
+        yield event
         if candidates:
             first, *others = candidates
             stack.extend(reversed(others))
