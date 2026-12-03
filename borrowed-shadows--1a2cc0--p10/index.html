@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#251e2b"><title>灯下少一色 · Borrowed Shadows</title>
+<link rel="stylesheet" href="theatre.css">
+</head>
+<body>
+<header><div class="mast"><span class="brand"><i class="emblem" aria-hidden="true"></i>夜班影戏社</span><div class="headerActions"><button id="help">玩法说明</button><button id="album">留影夹 <span id="count">0</span></button></div></div></header>
+<main>
+<div class="opening"><div><small>BORROWED SHADOWS</small><h1>灯下少一色<span>。</span></h1></div><p>三盏灯，两层纸偶。<br>为夜班售票亭的每一幕留下自己的光。</p></div>
+<div class="desk">
+<section class="stage" aria-label="影戏舞台">
+<nav id="acts" aria-label="选择剧章"></nav>
+<div class="frame"><div class="paper"><canvas id="screen" tabindex="0" aria-label="可操作的彩影舞台"></canvas><i id="cross" aria-hidden="true" hidden></i></div></div>
+<div class="caption"><div><small id="time"></small><h2 id="sceneTitle"></h2><p id="line"></p></div><button id="capture" class="cream">留住剧照 <b>＋</b></button></div>
+</section>
+<aside><div class="controlHead"><small>LIGHTING DESK</small><h2>幕后调度</h2></div>
+<div id="modes" role="group" aria-label="调度工具"><button data-mode="lamps">灯位</button><button data-mode="paper">景片</button><button data-mode="probe">取色</button></div>
+<section id="lampPanel"><p>左右挪灯，看影边向哪侧分开。</p><div id="lampSliders"></div></section>
+<section id="paperPanel" hidden><p>选一层景片，直接在幕上拖动。也可用滑轨微调。</p><div id="layerChoices"></div><div id="paperSliders"></div></section>
+<section id="probePanel" hidden><p>点一下影边，查看这一点收到哪几盏灯的光。</p><div id="sampleColor"></div><div id="probeResult"></div><div id="probeSliders"></div></section>
+<div class="reset"><button id="reset">↶ 恢复本幕初始灯景</button></div>
+</aside></div><div id="notice" role="status" aria-live="polite"></div>
+</main>
+<dialog id="box"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+<script src="optics.js"></script><script src="scenery.js"></script><script src="screen.js"></script><script src="theatre.js"></script>
+</body></html>

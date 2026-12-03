@@ -42,6 +42,18 @@ if __name__=="__main__":
         for row,expected in zip(result,[[0,0,1],[0,1,0],[0,1,0],[1,0,0],[0,0,0]]):
             assert row["blocked"]==expected,row
         print("Duplicate opaque layers: ray masks agree at all five independently chosen points.",result)
+        combined=page.evaluate("""() => {
+          const screen=Screen.make(document.querySelector("canvas"));
+          const path=new Path2D();path.rect(390,130,150,160);
+          const item={z:50,pieces:[{path}]};
+          screen.paint([item,item],[-50,0,50],[]);
+          return [300,370,410,460,510,560].map(x=>screen.sample(x,210));
+        }""")
+        expected=[[0,0,0],[0,0,1],[0,1,1],[1,1,1],[1,1,0],[1,0,0]]
+        colors=[[241,228,227],[236,215,110],[224,75,71],[29,22,36],[66,89,208],[108,219,221]]
+        assert [row["blocked"] for row in combined]==expected
+        assert [row["rgb"] for row in combined]==colors
+        print("Wide opaque double layer: clear, one, two and all three blocked match six calibrated sRGB values.")
         if args.sheet:
             sheet=Image.new("RGB",(880,645))
             for i in range(3):
