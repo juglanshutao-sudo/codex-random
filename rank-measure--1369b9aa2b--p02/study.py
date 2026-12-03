@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from rank_measure import save, simulate
 
@@ -28,7 +29,7 @@ def main():
             equal = report["ratios"]["equal_measure"]
             budget = report["ratios"]["equal_budget"]
             theory = report["theoretical_equal_measure"]
-            z = None if theory is None else __import__("math").log(equal["estimate"]/theory) / equal["log_se"]
+            z = None if theory is None else math.log(equal["estimate"]/theory) / equal["log_se"]
             writer.writerow([key, report["counts"]["rss_measured"], report["counts"]["srs_budget_measured"],
                              equal["estimate"], *equal["ci95"], budget["estimate"], *budget["ci95"], theory, z])
             if z is not None and abs(z) > 4:

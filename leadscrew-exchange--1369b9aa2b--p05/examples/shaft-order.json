@@ -1,0 +1,99 @@
+{
+  "format": "leadscrew-exchange/3",
+  "job": {
+    "name": "13 TPI · 假设挂架的轴位与中心距",
+    "leadscrew": {
+      "unit": "tpi",
+      "value": "16"
+    },
+    "target": {
+      "unit": "tpi",
+      "value": "13"
+    },
+    "length_mm": "50.8",
+    "gears": [
+      {
+        "teeth": 30,
+        "count": 1
+      },
+      {
+        "teeth": 40,
+        "count": 1
+      },
+      {
+        "teeth": 60,
+        "count": 1
+      },
+      {
+        "teeth": 65,
+        "count": 1
+      }
+    ],
+    "machine": {
+      "slots": {
+        "A": [
+          60
+        ]
+      },
+      "module_mm": "1",
+      "centers_mm": {
+        "AB": [
+          "45",
+          "45"
+        ],
+        "CD": [
+          "52.5",
+          "52.5"
+        ]
+      }
+    }
+  },
+  "mode": "compound",
+  "limit": 8,
+  "selected": 1,
+  "rows": [
+    {
+      "gears": [
+        60,
+        30,
+        40,
+        65
+      ],
+      "ratio": "16/13",
+      "pitch_mm": "127/65",
+      "tpi": "13",
+      "error_ppm": "0",
+      "drift_mm": "0",
+      "layouts": [
+        [
+          60,
+          30,
+          40,
+          65
+        ]
+      ]
+    },
+    {
+      "gears": [
+        60,
+        30,
+        65,
+        40
+      ],
+      "ratio": "13/4",
+      "pitch_mm": "1651/320",
+      "tpi": "64/13",
+      "error_ppm": "1640625",
+      "drift_mm": "2667/32",
+      "layouts": [
+        [
+          60,
+          30,
+          65,
+          40
+        ]
+      ]
+    }
+  ],
+  "layout": 1
+}

@@ -1,0 +1,93 @@
+{
+  "config": {
+    "population": {
+      "kind": "paired_csv",
+      "csv": "abalone_pairs.csv",
+      "target": "rings",
+      "proxy": "whole_weight"
+    },
+    "k": 5,
+    "shuffle_probability": 0,
+    "budget": "156.25",
+    "assay_cost": 5,
+    "screen_cost": "0.25",
+    "repeats": 12000,
+    "seed": 136911
+  },
+  "origin_fraction": "1",
+  "centered_truth_mean": 8.933684462532918,
+  "truth_mean": 9.933684462532918,
+  "truth_variance": 10.39277725547561,
+  "counts": {
+    "cycles": 5,
+    "rss_measured": 25,
+    "rss_screened": 125,
+    "rss_spend": 156.25,
+    "srs_equal_measured": 25,
+    "srs_equal_spend": 125.0,
+    "srs_budget_measured": 31,
+    "srs_budget_spend": 155.0,
+    "srs_screened": 0
+  },
+  "methods": {
+    "rss": {
+      "bias": -0.007094462532918162,
+      "bias_mcse": 0.005138247973333329,
+      "mse": 0.31684303663196434
+    },
+    "srs_equal": {
+      "bias": 0.0026322041337484984,
+      "bias_mcse": 0.005879765240222198,
+      "mse": 0.414832028220824
+    },
+    "srs_budget": {
+      "bias": -3.930124259554694e-05,
+      "bias_mcse": 0.005267992203546267,
+      "mse": 0.332993152082222
+    }
+  },
+  "ratios": {
+    "equal_measure": {
+      "estimate": 0.7637863401986454,
+      "ci95": [
+        0.7363862603876962,
+        0.7922059452425222
+      ],
+      "log_se": 0.018639438395507912
+    },
+    "equal_budget": {
+      "estimate": 0.9515001574378624,
+      "ci95": [
+        0.9177278536697914,
+        0.986515278994717
+      ],
+      "log_se": 0.018438245524275875
+    }
+  },
+  "theoretical_equal_measure": 0.7863075287520818,
+  "theoretical_equal_budget": 0.9750213356525813,
+  "finite_frame_diagnostics": {
+    "frame_rows": 4177,
+    "distinct_ranking_levels": 2429,
+    "pair_tie_probability": 0.0005435215900382231,
+    "centered_rank_means": [
+      6.482270458820027,
+      8.184041675501497,
+      9.254926736515989,
+      9.997404317853178,
+      10.7497791239739
+    ]
+  },
+  "integer_budget_boundary": {
+    "status": "strict_advantage",
+    "min_cycles": 5,
+    "favorable_prices": {
+      "min": 0,
+      "max": 0.25,
+      "max_fraction": "1/4",
+      "min_inclusive": true,
+      "max_inclusive": true
+    }
+  },
+  "continuous_screen_crossover_estimate": 0.3092666723260855
+}

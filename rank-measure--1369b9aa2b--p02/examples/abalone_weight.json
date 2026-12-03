@@ -1,0 +1,5 @@
+{
+  "population": {"kind":"paired_csv", "csv":"abalone_pairs.csv", "target":"viscera_weight","proxy":"whole_weight"},
+  "k":5, "shuffle_probability":0, "budget":156.25, "assay_cost":5, "screen_cost":0.25,
+  "repeats":12000, "seed":136910
+}

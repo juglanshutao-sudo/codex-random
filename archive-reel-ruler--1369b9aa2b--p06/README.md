@@ -41,3 +41,30 @@ python3 -m unittest -v
 ```
 
 错误样例应返回 2，说明片包比卷芯小。V0 的 [16 组逐层圆周求和](evidence/v0.csv) 检查直径与层厚极值。V1 检查公英制等价、单调性、片规、空卷、速率、无效输入和目录替换行为。[迭代记录](ITERATIONS.md) · [测试输出](evidence/v1-tests.txt)。代码、文档及编写的示例按 [MIT 许可](LICENSE) 发布，外部资料归各自权利人。
+
+## 交接时复核
+
+```sh
+python3 ruler.py --verify examples/catalog.csv
+python3 ruler.py --verify examples/catalog.csv --against examples/bench.csv
+```
+
+第一条从清单里携带的测量值和速度列表独立重算，可发现少了一种速度、同卷输入矛盾、重复情景及派生值被改。第二条以交接前保留的原始测量表为基准，也能发现整卷被删，或整卷依据一起被改。两种方式均允许换行排序与移动列，按卷号和情景速度对齐。比较保留的文本及小数位，表格软件改写小数位时也会报告差异。退出码 0 表示通过，2 表示有差异或无效输入。
+
+## 有已计长样卷时校准层厚
+
+从 [已计长样卷底稿](examples/known-reels.csv) 开始。每行写入独立计长的参考卷号、材质及绕法分组、片包与芯直径范围、长度上下限和长度单位（m 或 ft）。source 记录计量卡、仪器或交接来源，scope 写明可转用的库存、收卷方式和限制。厚度边界由计长和两个直径的边界一起决定。
+
+```sh
+python3 ruler.py --calibrate examples/known-reels.csv
+python3 ruler.py examples/linked-bench.csv --references examples/known-reels.csv -o linked-catalog.csv
+python3 ruler.py --verify linked-catalog.csv --against examples/linked-bench.csv --references examples/known-reels.csv
+```
+
+[关联卷底稿](examples/linked-bench.csv) 用 reference_id 和 stock_group 替换手填层厚的两列。程序检查分组能否对应，将样卷原始读数、计长单位、依据和适用条件一并写入目标卷的 basis。适用条件的物理核实由现场编目员完成。
+
+教学示例给参考卷 199.5–200.5 ft、片包 118.6–119.2 mm、芯 50.6–51.0 mm。[校准表](examples/calibration.csv) 得到有效层厚 147.344213–150.450565 µm。[接收卷清单](examples/linked-catalog.csv) 应用两端厚度计算出 301.8–315.5 ft，在 24 fps 下为 503–526 秒。这里的计长单和读数均为模拟。输出层厚保留六位小数用于保守传递界限；现场精度由测量跨度决定。
+
+设单位为 mm 的环面积 A = π(D²−d²)/4，样卷长度 L 为 m，层厚（µm）= A/L。其下限用最小外径、最大芯径及最大长度；上限反向。参考卷的最小外径必须大于最大芯径，已知片长下限必须为正。样片的整卷计长应含计入直径的片头及片尾。不同张力、片基或修复拼接的卷须重新判断分组。
+
+[独立 V1 评审](../_lab/batches/20261202-1369b9aa2b/reviews/P06/root-v1.md) · [V3 验收记录](evidence/v3-tests.txt)
