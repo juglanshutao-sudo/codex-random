@@ -12,15 +12,41 @@
   "core_mechanism": "在 GEDCOM 人物家庭二分图中阻断隐私节点，有限代数多源遍历，再按白名单重建双向指针",
   "inputs_outputs": "UTF-8 GEDCOM 7.0.x 和裁剪策略 → 单独的共享 GEDCOM 与本地 JSON 审计",
   "technology": "Python 标准库，POSIX CLI",
-  "keywords": ["GEDCOM", "家谱", "隐私", "子树", "亲属分享", "关系图"],
+  "keywords": [
+    "GEDCOM",
+    "家谱",
+    "隐私",
+    "子树",
+    "亲属分享",
+    "关系图"
+  ],
   "demand_driven": true,
   "exploratory": false,
   "references": "docs/design.md",
-  "demand_evidence": ["https://gramps.discourse.group/t/separate-gedcom-exports/5017", "https://gramps.discourse.group/t/gedcom-export-of-confidential-people/7993"],
+  "demand_evidence": [
+    "https://gramps.discourse.group/t/separate-gedcom-exports/5017",
+    "https://gramps.discourse.group/t/gedcom-export-of-confidential-people/7993"
+  ],
   "entrypoint": "python3 kinparcel.py --help",
-  "demo": "python3 demo.py",
+  "demo": "evidence/v3-sample/share/tree.ged",
   "test": "python3 -m unittest discover -s tests -v",
-  "status": "v1_frozen_awaiting_independent_review",
-  "version": "V1",
-  "evidence": ["evidence/v0-result.json", "evidence/v1-tests.txt", "evidence/v1-demo.txt", "evidence/sample/share/tree.ged", "evidence/v1-sha256.txt"]
+  "status": "v3_frozen_awaiting_independent_retest",
+  "version": "V3",
+  "evidence": [
+    "evidence/v0-result.json",
+    "evidence/v1-tests.txt",
+    "evidence/v1-demo.txt",
+    "evidence/sample/share/tree.ged",
+    "evidence/v1-sha256.txt",
+    "evidence/v2-tests.txt",
+    "evidence/v2-external.txt",
+    "evidence/v2-sha256.txt",
+    "evidence/v3-tests.txt",
+    "evidence/v3-demo.txt",
+    "evidence/v3-sha256.txt",
+    "evidence/v3-masked-external.json",
+    "evidence/v3-external.txt"
+  ],
+  "run": "python3 demo.py",
+  "summary": "为亲属按代数裁剪家谱，隐去指定姓名，分开生成可导入 GEDCOM 和可回放的私有审计。"
 }

@@ -7,6 +7,7 @@ from collections import defaultdict, deque
 import hashlib
 import json
 import os
+from itertools import islice
 from pathlib import Path
 import sys
 import tempfile
@@ -150,24 +151,82 @@ def load_bundle(root, side=None):
     return scopes, data
 
 
-def routes(graph, seeds):
+COUNT_LIMIT = 10**18
+
+
+def reverse_edges(graph):
     reverse = defaultdict(list)
-    for index, edge in enumerate(graph["edges"]):
-        reverse[edge["to"]].append(index)
-    paths = {}
-    for seed in seeds:
-        if seed not in graph["definitions"]:
+    for i, edge in enumerate(graph["edges"]):
+        reverse[edge["to"]].append(i)
+    return reverse
+
+
+def shortest(graph, reverse, seed, *, alternatives=False):
+    """BFS layers supply both the canonical witness and optional shortest-path DAG."""
+    first = {seed: None}
+    depth = {seed: 0}
+    choices = {seed: []} if alternatives else {}
+    counts = {seed: 1} if alternatives else {}
+    queue = deque([seed])
+    while queue:
+        target = queue.popleft()
+        step = depth[target] + 1
+        for index in reverse[target]:
+            caller = graph["edges"][index]["from"]
+            if caller not in first:
+                first[caller] = index
+                depth[caller] = step
+                queue.append(caller)
+                if alternatives:
+                    choices[caller] = []
+                    counts[caller] = 0
+            if alternatives and depth[caller] == step:
+                choices[caller].append(index)
+                counts[caller] = min(COUNT_LIMIT + 1, counts[caller] + counts[target])
+    return first, choices, counts
+
+
+def routes(graph, seeds):
+    reverse = reverse_edges(graph)
+    return {seed: shortest(graph, reverse, seed)[0] for seed in seeds if seed in graph["definitions"]}
+
+
+def witnesses(edges, choices, start, seed):
+    """Lazily enumerate edge-index paths. Each step moves one layer towards the source."""
+    if start == seed:
+        yield ()
+        return
+    path = []
+    stack = [iter(choices[start])]
+    while stack:
+        index = next(stack[-1], None)
+        if index is None:
+            stack.pop()
+            if path:
+                path.pop()
             continue
-        # A predecessor edge per reachable field avoids copying whole paths during BFS.
-        tree, queue = {seed: None}, deque([seed])
-        while queue:
-            for index in reverse[queue.popleft()]:
-                caller = graph["edges"][index]["from"]
-                if caller not in tree:
-                    tree[caller] = index
-                    queue.append(caller)
-        paths[seed] = tree
-    return paths
+        path.append(index)
+        target = edges[index]["to"]
+        if target == seed:
+            yield tuple(path)
+            path.pop()
+        else:
+            stack.append(iter(choices[target]))
+
+
+def chain_text(graph, indices):
+    steps = []
+    for index in indices:
+        edge = graph["edges"][index]
+        steps.append(f" --[{edge['scope']} @ {location_text(edge['site'])}]--> {edge['to']}")
+    return "".join(steps)
+
+
+def primary_witness(graph, tree, field, seed):
+    while field != seed:
+        index = tree[field]
+        yield index
+        field = graph["edges"][index]["to"]
 
 
 def compare(before, after):
@@ -221,7 +280,7 @@ def open_report(path):
     return report
 
 
-def display(report, *, source=None, message=None, side=None):
+def display(report, *, source=None, message=None, side=None, paths=None):
     changes = report["changes"]
     sides = (side,) if side else SIDES
     if source and source not in changes:
@@ -237,6 +296,7 @@ def display(report, *, source=None, message=None, side=None):
         for index in graph["unresolved"]:
             edge = graph["edges"][index]
             lines.append(f"  ! unresolved {edge['to']} in {edge['from']} @ {location_text(edge['site'])}")
+    reverse = {s: reverse_edges(report["graphs"][s]) for s in sides} if paths else {}
     matches = 0
     for seed in sorted(changes):
         if source and seed != source:
@@ -250,14 +310,20 @@ def display(report, *, source=None, message=None, side=None):
                 continue
             public = sorted(key for key in tree if not key.startswith("-") and (not message or key == message))
             section.append(f"  {name} | {len(public)} public field(s)")
+            if paths:
+                _, choices, counts = shortest(graph, reverse[name], seed, alternatives=True)
             for key in public:
-                steps, cursor = [], key
-                while cursor != seed:
-                    edge = graph["edges"][tree[cursor]]
-                    steps.append(f" --[{edge['scope']} @ {location_text(edge['site'])}]--> {edge['to']}")
-                    cursor = edge["to"]
                 definition = location_text(graph["definitions"][key])
-                section.append(f"    {key} @ {definition}" + "".join(steps))
+                header = f"    {key} @ {definition}"
+                if paths is None:
+                    indices = primary_witness(graph, tree, key, seed)
+                    section.append(header + chain_text(graph, indices))
+                    continue
+                count = counts[key]
+                total = f">{COUNT_LIMIT}" if count > COUNT_LIMIT else str(count)
+                section.append(f"{header} | {total} shortest site path(s) | showing {min(paths, count)}")
+                for n, indices in enumerate(islice(witnesses(graph["edges"], choices, key, seed), paths), 1):
+                    section.append(f"      #{n} {key}" + chain_text(graph, indices))
         if not section:
             continue
         matches += 1
@@ -274,6 +340,13 @@ def display(report, *, source=None, message=None, side=None):
     return "\n".join(lines)
 
 
+def path_limit(value):
+    limit = int(value)
+    if not 1 <= limit <= 50:
+        raise argparse.ArgumentTypeError("expected a path limit from 1 to 50")
+    return limit
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="cmd", required=True)
@@ -284,13 +357,15 @@ def main(argv=None):
     show_cmd = commands.add_parser("show", help="reopen a saved report without its source files")
     show_cmd.add_argument("report")
     for cmd in (compare_cmd, show_cmd):
+        cmd.add_argument("--paths", type=path_limit, metavar="K",
+                         help="count shortest paths by reference site and show up to K per field (1-50)")
         cmd.add_argument("--side", choices=SIDES)
         cmd.add_argument("--source", help="changed field, e.g. --source=-brand")
         cmd.add_argument("--message", help="affected public message field, e.g. panel.title")
     args = parser.parse_args(argv)
     try:
         report = compare(args.before, args.after) if args.cmd == "compare" else open_report(args.report)
-        output = display(report, source=args.source, message=args.message, side=args.side)
+        output = display(report, source=args.source, message=args.message, side=args.side, paths=args.paths)
         if args.cmd == "compare" and args.save:
             save_report(args.save, report)
         print(output)

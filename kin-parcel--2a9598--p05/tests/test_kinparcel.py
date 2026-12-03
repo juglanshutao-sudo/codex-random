@@ -133,6 +133,23 @@ class Publication(unittest.TestCase):
         self.assertEqual(self.export().returncode, 2)
         self.assertFalse(self.out.exists())
 
+    def test_name_mask_preflight_and_roundtrip(self):
+        options = [*OPT, "--mask-name", "@DRIFT@"]
+        preview = json.loads(call("preview", SOURCE, *options).stdout)
+        self.assertEqual(preview["selected"][1]["name"], "Person I2")
+        self.assertEqual(preview["recipient_families"][0]["members"][1],
+                         {"id": "@I2@", "role": "CHIL", "qualifiers": {"PEDI": "ADOPTED", "STAT": "PROVEN"}})
+        result = call("export", SOURCE, *options, "--out", self.out, "--audit", self.audit)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("浮简", self.out.read_text())
+        self.assertNotIn("MASK", self.out.read_text())
+        self.assertNotIn("@DRIFT@", self.out.read_text())
+        ledger = json.loads(self.audit.read_bytes())
+        self.assertEqual(ledger["mask_names"], ["@DRIFT@"])
+        self.assertEqual(gedkin.verify(self.out.read_bytes())["membership_edges"], 4)
+        wrong = call("preview", SOURCE, *OPT, "--mask-name", "@TYPO@")
+        self.assertEqual(wrong.returncode, 2)
+
     def test_digest_and_link_rejection(self):
         self.assertEqual(self.export().returncode, 0)
         self.out.write_bytes(self.out.read_bytes().replace(b"Unnamed", b"Anonymous") + b"\r")

@@ -1,0 +1,276 @@
+→ preview
+{
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d"
+  },
+  "selected": [
+    {
+      "original": "@LANTERN@",
+      "shared": "@I1@",
+      "generation": 0,
+      "name": "雾灯 /榆/"
+    },
+    {
+      "original": "@DRIFT@",
+      "shared": "@I2@",
+      "generation": 1,
+      "name": "Person I2"
+    },
+    {
+      "original": "@LEAF@",
+      "shared": "@I3@",
+      "generation": 2,
+      "name": "芦尺 /榆/"
+    }
+  ],
+  "recipient_families": [
+    {
+      "id": "@F1@",
+      "members": [
+        {
+          "id": "@I1@",
+          "role": "HUSB",
+          "qualifiers": {}
+        },
+        {
+          "id": "@I2@",
+          "role": "CHIL",
+          "qualifiers": {
+            "PEDI": "ADOPTED",
+            "STAT": "PROVEN"
+          }
+        }
+      ]
+    },
+    {
+      "id": "@F2@",
+      "members": [
+        {
+          "id": "@I2@",
+          "role": "WIFE",
+          "qualifiers": {}
+        },
+        {
+          "id": "@I3@",
+          "role": "CHIL",
+          "qualifiers": {
+            "PEDI": "FOSTER"
+          }
+        }
+      ]
+    }
+  ],
+  "explicit_private": [
+    "@POCKET@"
+  ],
+  "record_restrictions": {
+    "people": [
+      "@SEALED@"
+    ],
+    "families": []
+  },
+  "omitted": {
+    "other_records": 1
+  }
+}
+→ export
+{
+  "share": "/workspace/lab-dec02/kin-parcel--2a9598--p05/evidence/v3-sample/share/tree.ged",
+  "private_audit": "/workspace/lab-dec02/kin-parcel--2a9598--p05/evidence/v3-sample/private/audit.json",
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d"
+  }
+}
+→ verify
+{
+  "people": 3,
+  "families": 2,
+  "membership_edges": 4,
+  "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d",
+  "audit_digest_matches": true
+}
+→ replay
+{
+  "source_sha256": "0c9cca70c9f519c5bfcc1fe9464df78e83d92d6989037f86b07186b752f0af5d",
+  "reopen": {
+    "people": 3,
+    "families": 2,
+    "membership_edges": 4,
+    "sha256": "7f5c97538288612e985957311b828233ba7250f3b4ea7822120d2a7c4f7f472d"
+  },
+  "audit_replayed": true,
+  "private_review": {
+    "people": [
+      {
+        "person": "@LANTERN@",
+        "shared": "@I1@",
+        "reason": "included"
+      },
+      {
+        "person": "@TIDE@",
+        "shared": null,
+        "reason": "no_directional_path"
+      },
+      {
+        "person": "@DRIFT@",
+        "shared": "@I2@",
+        "reason": "included"
+      },
+      {
+        "person": "@POCKET@",
+        "shared": null,
+        "reason": "explicit_private"
+      },
+      {
+        "person": "@SEALED@",
+        "shared": null,
+        "reason": "restricted_person"
+      },
+      {
+        "person": "@MIST@",
+        "shared": null,
+        "reason": "privacy_barrier"
+      },
+      {
+        "person": "@LEAF@",
+        "shared": "@I3@",
+        "reason": "included"
+      },
+      {
+        "person": "@PAPER@",
+        "shared": null,
+        "reason": "no_directional_path"
+      }
+    ],
+    "families": [
+      {
+        "family": "@QUAY@",
+        "shared": "@F1@",
+        "members": [
+          {
+            "person": "@LANTERN@",
+            "role": "HUSB",
+            "reason": "included"
+          },
+          {
+            "person": "@TIDE@",
+            "role": "WIFE",
+            "reason": "no_directional_path"
+          },
+          {
+            "person": "@DRIFT@",
+            "role": "CHIL",
+            "reason": "included"
+          },
+          {
+            "person": "@POCKET@",
+            "role": "CHIL",
+            "reason": "explicit_private"
+          },
+          {
+            "person": "@SEALED@",
+            "role": "CHIL",
+            "reason": "restricted_person"
+          }
+        ]
+      },
+      {
+        "family": "@REED@",
+        "shared": "@F2@",
+        "members": [
+          {
+            "person": "@DRIFT@",
+            "role": "WIFE",
+            "reason": "included"
+          },
+          {
+            "person": "@PAPER@",
+            "role": "HUSB",
+            "reason": "no_directional_path"
+          },
+          {
+            "person": "@LEAF@",
+            "role": "CHIL",
+            "reason": "included"
+          }
+        ]
+      },
+      {
+        "family": "@VEIL@",
+        "shared": null,
+        "members": [
+          {
+            "person": "@POCKET@",
+            "role": "HUSB",
+            "reason": "explicit_private"
+          },
+          {
+            "person": "@MIST@",
+            "role": "CHIL",
+            "reason": "privacy_barrier"
+          }
+        ]
+      }
+    ],
+    "reason_key": {
+      "included": "此人员或成员关系出现在分享件",
+      "explicit_private": "操作者显式排除此人",
+      "restricted_person": "源人物记录有 RESN",
+      "privacy_barrier": "若放开人物及家庭隐私可沿有效方向关系到达，当前无公开路径",
+      "no_directional_path": "沿指定方向的有效成员关系无法从种子到达"
+    },
+    "omitted_path_counts": {
+      "HEAD.NOTE": 1,
+      "INDI.BIRT": 1,
+      "INDI.BIRT.DATE": 1,
+      "INDI.BIRT.PLAC": 1,
+      "INDI.NOTE": 1,
+      "INDI.OBJE": 1,
+      "INDI.RESN": 1,
+      "OBJE": 1,
+      "OBJE.FILE": 1,
+      "OBJE.FILE.FORM": 1
+    },
+    "public_path_counts": {
+      "FAM": 2,
+      "FAM.CHIL": 2,
+      "FAM.HUSB": 1,
+      "FAM.WIFE": 1,
+      "HEAD": 1,
+      "HEAD.GEDC": 1,
+      "HEAD.GEDC.VERS": 1,
+      "INDI": 3,
+      "INDI.FAMC": 2,
+      "INDI.FAMC.PEDI": 2,
+      "INDI.FAMC.STAT": 1,
+      "INDI.FAMS": 2,
+      "INDI.NAME": 3,
+      "TRLR": 1
+    }
+  }
+}
+→ list
+[
+  {
+    "id": "@I1@",
+    "name": "雾灯 /榆/",
+    "restricted": false
+  },
+  {
+    "id": "@I2@",
+    "name": "Person I2",
+    "restricted": false
+  },
+  {
+    "id": "@I3@",
+    "name": "芦尺 /榆/",
+    "restricted": false
+  }
+]
+亲属只接收 /workspace/lab-dec02/kin-parcel--2a9598--p05/evidence/v3-sample/share/tree.ged

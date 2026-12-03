@@ -83,6 +83,7 @@ class Tree:
     restricted_people: set
     restricted_families: set
     dropped: Counter
+    source_members: dict
 
 
 def model(roots):
@@ -144,6 +145,7 @@ def model(roots):
                 ends[key] = n
 
     edges, parents_of, children_of = {}, defaultdict(list), defaultdict(list)
+    source_members = {fid: [] for fid in families}
     for key, (n, flags) in starts.items():
         fid, person = key
         if fid not in families:
@@ -151,6 +153,7 @@ def model(roots):
         if key not in ends:
             if n.tag == "FAMC" and flags.get("STAT") in {"DISPROVEN", "CHALLENGED"}:
                 dropped["uncertain_links"] += 1
+                source_members[fid].append((person, "FAMC", "uncertain_link"))
                 continue
             reject(n, f"家庭 {fid} 缺少反向成员指针")
     for key, n in ends.items():
@@ -161,15 +164,18 @@ def model(roots):
         if inverse.tag != ("FAMC" if n.tag == "CHIL" else "FAMS"):
             reject(n, f"人员 {person} 的反向角色不匹配")
         if flags.get("STAT") in {"DISPROVEN", "CHALLENGED"}:
+            source_members[fid].append((person, n.tag, "uncertain_link"))
             dropped["uncertain_links"] += 1
             continue
         if n.fields("RESN") or inverse.fields("RESN"):
+            source_members[fid].append((person, n.tag, "restricted_link"))
             dropped["restricted_links"] += 1
             continue
+        source_members[fid].append((person, n.tag, None))
         edges[key] = (n.tag, flags)
         families[fid].append(person)
         (parents_of if n.tag == "CHIL" else children_of)[person].append(fid)
-    return Tree(people, families, edges, parents_of, children_of, private_p, private_f, dropped)
+    return Tree(people, families, edges, parents_of, children_of, private_p, private_f, dropped, source_members)
 
 
 def select(tree, seeds, private, direction, generations):
@@ -181,6 +187,10 @@ def select(tree, seeds, private, direction, generations):
     blocked = set(private) | tree.restricted_people
     if blocked.intersection(seeds):
         raise ParcelError("种子被标为隐私，请更换种子或检查排除名单")
+    return walk(tree, seeds, direction, generations, blocked, tree.restricted_families)
+
+
+def walk(tree, seeds, direction, generations, blocked, blocked_families):
     asc = direction == "ancestors"
     index = tree.parents_of if asc else tree.children_of
     distance = dict.fromkeys(seeds, 0)
@@ -191,7 +201,7 @@ def select(tree, seeds, private, direction, generations):
         if depth >= generations:
             continue
         for fid in index.get(person, ()):
-            if fid in scanned or fid in tree.restricted_families:
+            if fid in scanned or fid in blocked_families:
                 continue
             scanned.add(fid)
             for other in tree.families[fid]:
@@ -205,7 +215,11 @@ def select(tree, seeds, private, direction, generations):
     return distance, used
 
 
-def render(tree, seeds, private, direction, generations, source_digest):
+def render(tree, seeds, private, direction, generations, source_digest, mask_names=()):
+    masked = set(mask_names)
+    unknown = masked.difference(tree.people)
+    if unknown:
+        raise ParcelError(f"待隐去姓名的人员不存在：{', '.join(sorted(unknown))}")
     depth, active = select(tree, seeds, private, direction, generations)
     ids = {old: f"@I{i}@" for i, old in enumerate((r for r in tree.people if r in depth), 1)}
     fids = {old: f"@F{i}@" for i, old in enumerate((r for r in tree.families if r in active), 1)}
@@ -222,7 +236,8 @@ def render(tree, seeds, private, direction, generations, source_digest):
             links[p].extend(f"2 {tag} {value}" for tag, value in flags.items())
     lines = ["0 HEAD", "1 GEDC", "2 VERS 7.0"]
     for p, new_p in ids.items():
-        lines.extend([f"0 {new_p} INDI", f"1 NAME {tree.people[p] or 'Unnamed'}"])
+        name = f"Person {new_p.strip('@')}" if p in masked else tree.people[p] or "Unnamed"
+        lines.extend([f"0 {new_p} INDI", f"1 NAME {name}"])
         lines.extend(links[p])
     data = ("\n".join(lines + family_lines + ["0 TRLR"]) + "\n").encode()
     ledger = {"profile": "kin-parcel/1", "source_sha256": source_digest,
@@ -232,6 +247,9 @@ def render(tree, seeds, private, direction, generations, source_digest):
               "included": [{"original": p, "shared": new, "generation": depth[p]} for p, new in ids.items()],
               "family_map": fids, "source_counts": {"people": len(tree.people), "families": len(tree.families)},
               "omitted": dict(sorted(tree.dropped.items()))}
+    if masked:
+        ledger["profile"] = "kin-parcel/2"
+        ledger["mask_names"] = sorted(masked)
     return data, ledger
 
 

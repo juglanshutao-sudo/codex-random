@@ -11,11 +11,35 @@
   "main_user_action": "比较同一 Fluent 资源包的两个快照，按源或受影响的字段重放引用链",
   "core_mechanism": "从旧新 Fluent AST 提取术语、属性和分支位置，按变更字段在各自版本的反向图中寻找最短跨文件引用链",
   "technical_form": "离线 Python CLI，内置固定版本 fluent.syntax 解析器",
-  "keywords": ["Fluent", "FTL", "本地化", "变更影响", "反向引用", "最短路径"],
-  "version": "V1",
-  "status": "完整实现已自测，待独立审查",
-  "run": "python3 -B ripples.py compare examples/before examples/after",
-  "demo": "evidence/demo.txt",
+  "keywords": [
+    "Fluent",
+    "FTL",
+    "本地化",
+    "变更影响",
+    "反向引用",
+    "最短路径"
+  ],
+  "version": "V3",
+  "status": "V2 独立问题已修正，V3 已自测，待独立复验",
+  "run": "python3 -ISB evidence/firefox_probe.py",
+  "demo": "evidence/firefox-paths.txt",
   "test": "python3 -ISB -m unittest discover -s tests -v",
-  "evidence": {"V0": "evidence/v0.txt", "V1": ["evidence/demo.json", "evidence/v1-tests.txt"]}
+  "evidence": {
+    "V0": "evidence/v0.txt",
+    "V1": [
+      "evidence/demo.json",
+      "evidence/v1-tests.txt"
+    ],
+    "V2": [
+      "evidence/v2-encoding.txt",
+      "tests/test_paths.py"
+    ],
+    "V3": [
+      "examples/firefox/ORIGIN.md",
+      "evidence/firefox_probe.py",
+      "evidence/firefox-paths.txt",
+      "evidence/v3-tests.txt"
+    ]
+  },
+  "review": "../_lab/batches/20261202-2a9598eba2c8/reviews/replay/P06.md"
 }
