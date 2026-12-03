@@ -160,14 +160,19 @@ def gap_label(node):
         amount = '≈' + amount
     name = 'char' if unit == 'character' else 'line'
     kind = 'lost' if a['reason'] == 'lost' else 'illeg.'
-    return f'⟨{kind} {amount} {name}⟩'
+    cert = a.get('cert', 'high')
+    if cert not in ('high', 'medium', 'low', 'unknown'):
+        raise InputError('unrecognized gap certainty')
+    annotation = '' if cert == 'high' else f' | cert={cert}'
+    return f'⟨{kind} {amount} {name}{annotation}⟩'
 
 
 class Proof:
     def __init__(self, edition):
         self.rows = []
         self.diagnostics = []
-        self.part = edition.attrs.get('n') or edition.attrs.get(XML_ID) or 'edition'
+        self.part = (edition.attrs.get('n') or edition.attrs.get(XML_ID)
+                     or edition.attrs.get('subtype') or 'edition')
         self.origin = edition
         self.row = None
         self.walk_parts(edition, State())
@@ -246,7 +251,12 @@ class Proof:
         elif tag in ('unclear', 'ex'):
             prop = {'trace': True} if tag == 'unclear' else {'expansion': True}
             self.walk_parts(node, replace(self.mark(node, state), **prop))
-        elif tag in ('w', 'name', 'persName', 'placeName', 'num', 'seg', 'foreign', 'expan', 'abbr'):
+        elif tag == 'g':
+            if all(isinstance(p, str) for p in node.parts) and ''.join(node.parts).strip():
+                self.walk_parts(node, self.mark(node, state))
+            else:
+                self.unsupported(node, state, 'glyph has no plain literal transcription')
+        elif tag in ('w', 'name', 'persName', 'placeName', 'roleName', 'num', 'seg', 'foreign', 'expan', 'abbr'):
             self.walk_parts(node, state)
         elif tag == 'choice':
             parts = list(children(node))
@@ -382,15 +392,36 @@ def publish(dest, files):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('xml', help='UTF-8 or XML-declared input encoding')
-    ap.add_argument('--out', required=True, type=Path, help='new bundle directory')
-    ap.add_argument('--edition', help='select div type="edition" by xml:id')
+    ap.add_argument('--out', type=Path, help='new bundle directory')
+    select = ap.add_mutually_exclusive_group()
+    select.add_argument('--edition', help='select div type="edition" by xml:id')
+    select.add_argument('--edition-number', type=int, help='select edition by its listed number')
+    select.add_argument('--list-editions', action='store_true', help='list edition addresses and responsible editors')
     args = ap.parse_args(argv)
+    if args.list_editions and args.out:
+        ap.error('--list-editions writes to standard output')
+    if not args.list_editions and not args.out:
+        ap.error('--out is required for a proof sheet')
     try:
         editions = edition_nodes(read_xml(args.xml))
+        if not editions:
+            raise InputError('no edition found in TEI/text/body')
+        if args.list_editions:
+            rows = [(i, n.attrs.get(XML_ID, ''), n.attrs.get('subtype', ''),
+                     n.attrs.get('http://www.w3.org/XML/1998/namespace}lang', ''),
+                     n.attrs.get('resp', ''), n.line, n.path)
+                    for i, n in enumerate(editions, 1)]
+            sys.stdout.write(tsv(('number','xml_id','subtype','xml_lang','resp','xml_line','path'), rows))
+            return 0
         if args.edition:
             editions = [n for n in editions if n.attrs.get(XML_ID) == args.edition]
+        if args.edition_number is not None:
+            if not 1 <= args.edition_number <= len(editions):
+                raise InputError(f'edition number must be in 1..{len(editions)}')
+            editions = [editions[args.edition_number - 1]]
         if len(editions) != 1:
-            raise InputError(f'found {len(editions)} matching editions; select exactly one with --edition ID')
+            raise InputError(f'found {len(editions)} matching editions; inspect --list-editions '
+                             'and select --edition-number N or --edition ID')
         proof = Proof(editions[0])
         files = outputs(proof)
         publish(args.out, files)
