@@ -1,6 +1,7 @@
 """Black-box regression of placement.py. No shared numeric implementation."""
 import csv
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -101,6 +102,48 @@ class PlacementAudit(unittest.TestCase):
                 writer.writerow(row)
         result,_=self.check_run(O/'ftp-top.pos',cpl,O/'profile.json',0)
         self.assertEqual(result['counts'],{'ok':83})
+
+    def test_exported_direction_geometry_and_unknowns(self):
+        _,rows=self.check_run(D/'cad.csv',D/'cpl.csv',D/'profile.json',1)
+        svg=ET.parse(self.base/'report/overlay.svg')
+        panels={g.get('data-ref'):g for g in svg.iter() if g.get('data-role')=='orientation-review'}
+        self.assertEqual(set(panels),{'D3','J7','U1'})
+
+        def bearings(panel):
+            result={}
+            for line in panel:
+                role=line.get('data-role','')
+                if role.endswith('-heading'):
+                    dx=float(line.get('x2'))-float(line.get('x1'))
+                    dy=float(line.get('y1'))-float(line.get('y2'))
+                    result[role]=math.degrees(math.atan2(dy,dx)) % 360
+            return result
+
+        d3=bearings(panels['D3'])
+        self.assertAlmostEqual(d3['expected-heading'],135)
+        self.assertAlmostEqual(d3['actual-heading'],225)
+        self.assertEqual(set(bearings(panels['J7'])),{'actual-heading'})
+        self.assertEqual(rows['J7']['angle_missing'],'package zero evidence')
+        self.assertAlmostEqual(float(rows['U1']['transformed_ccw_deg']),90)
+        self.assertAlmostEqual(bearings(panels['U1'])['expected-heading'],120)
+        self.assertAlmostEqual(bearings(panels['U1'])['actual-heading'],120)
+
+        cfg=json.loads((D/'profile.json').read_text())
+        cfg['angles']['bottom']['cpl']=None
+        cfgpath=self.base/'no-cpl-angle.json';cfgpath.write_text(json.dumps(cfg))
+        _,rows=self.check_run(D/'cad.csv',D/'cpl.csv',cfgpath,1,'unknown')
+        self.assertEqual(rows['D3']['angle_missing'],'CPL angle convention')
+        self.assertEqual(rows['D3']['delta_deg'],'')
+        svg=ET.parse(self.base/'unknown/overlay.svg')
+        d3panel=next(g for g in svg.iter() if g.get('data-ref')=='D3')
+        self.assertEqual(set(bearings(d3panel)),{'expected-heading'})
+
+    def test_wraparound_delta(self):
+        cpl=self.base/'cpl.csv'
+        cpl.write_text((D/'cpl.csv').read_text().replace('C1,30.95,30.16,Top,360','C1,30.95,30.16,Top,359'))
+        _,rows=self.check_run(D/'cad.csv',cpl,D/'profile.json',1)
+        self.assertEqual(rows['C1']['status'],'ok')
+        self.assertAlmostEqual(float(rows['C1']['delta_deg']),-1)
 
     def test_unit_mismatch_and_duplicate(self):
         config=json.loads((O/'profile.json').read_text()); config['cad_unit']='in'
