@@ -15,6 +15,9 @@
     pins:[{name:'左针',start:1,ops:'CT'},{name:'右针',start:3,ops:'CTC'}],
     confirmed:2,checks:[{step:3,mode:'topColor',slot:1},{step:4,mode:'direction',slot:2}],
     observations:[{step:5,mode:'id',slot:4,value:'F'}]};
-  const samples={double:base,mono,cloth,six};
+  const lastCross={step:5,mode:'direction',slot:1};
+  const conflicting={...base,title:'两人记下的交叉',checks:[...checks,lastCross],
+    observations:[...base.observations,{...checks[0],value:'B'},{...lastCross,value:'无交叉'}]};
+  const samples={double:base,mono,cloth,six,conflicting};
   if(typeof module!=='undefined' && module.exports) module.exports=samples; else root.Samples=samples;
 })(globalThis);

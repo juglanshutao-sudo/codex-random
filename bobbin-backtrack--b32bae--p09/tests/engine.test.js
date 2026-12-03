@@ -57,7 +57,7 @@ for(const c of Object.values(S)){
     const vals=r.candidates.map(h=>L.observe(c,h,q));
     const counts=[...new Set(vals)].map(v=>vals.filter(x=>x===v).length);
     const score=Math.max(...counts);
-    if(score<r.candidates.length) scores.push(score);
+    if(counts.length && score<r.candidates.length) scores.push(score);
     partitions++;
   }
   assert.equal(r.next?.worst??Infinity,Math.min(...scores));

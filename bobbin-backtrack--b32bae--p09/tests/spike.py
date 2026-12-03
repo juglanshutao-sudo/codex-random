@@ -1,5 +1,4 @@
 """Four distinct paper-strip labels. Independent permutation oracle for V0."""
-from itertools import chain
 import json
 
 def trace(word, skip):

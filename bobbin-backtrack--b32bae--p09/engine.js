@@ -93,6 +93,26 @@
     }
     return {plan,correct,all,candidates,next};
   }
+  // Each observation and the user's confirmed prefix are separately checkable claims.
+  // Group histories by which claims would require a new look, including every tied set.
+  function conflicts(c,result) {
+    if(result.candidates.length) return null;
+    const alternatives=result.all.slice();
+    for(let skip=1;skip<=c.confirmed;skip++) alternatives.push(history(c,result.plan,skip));
+    let minimum=Infinity;
+    const groups=new Map();
+    for(const h of alternatives){
+      const prefix=h.skip>0 && h.skip<=c.confirmed;
+      const mismatches=c.observations.filter(o=>observe(c,h,o)!==o.value);
+      const score=mismatches.length+Number(prefix);
+      if(score>minimum) continue;
+      if(score<minimum){minimum=score;groups.clear();}
+      const signature=JSON.stringify([prefix,mismatches.map(key)]);
+      if(!groups.has(signature)) groups.set(signature,{prefix,mismatches,histories:[]});
+      groups.get(signature).histories.push(h);
+    }
+    return {minimum,groups:[...groups.values()]};
+  }
   function reverseCards(c,h) {
     const plan=flatten(c), out=[];
     for(let step=plan.length;step>c.confirmed;step--) {
@@ -105,7 +125,7 @@
     }
     return out;
   }
-  const api={palette,modes,key,identity,flatten,validate,history,observe,options,solve,reverseCards};
+  const api={palette,modes,key,identity,flatten,validate,history,observe,options,solve,conflicts,reverseCards};
   if(typeof module!=='undefined' && module.exports) module.exports=api;
   else root.Lace=api;
 })(globalThis);

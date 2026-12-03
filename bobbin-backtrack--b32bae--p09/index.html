@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>拆到哪一针 · 梭芯工作坊</title><link rel="stylesheet" href="style.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ee"><link rel="icon" href="data:,"><title>拆到哪一针 · 梭芯工作坊</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="mast"><div class="mast-inner"><div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#284d43"/><g fill="none" stroke="#f6e8ce" stroke-width="2.3" stroke-linecap="round"><path d="M9 9 C9 17 29 21 29 29 M29 9 C29 17 9 21 9 29 M17 9 C17 17 23 21 23 29 M21 9 C21 17 15 21 15 29"/></g></svg>梭芯工作坊</div><button id="library" class="quiet"><span aria-hidden="true">▤</span> 教学样本</button></div></header>
 <main><section class="intro"><div><h1>拆到哪一针</h1><p>从看得清的线尾，找出可能漏掉的一步。</p></div><div class="case-pill"><span class="small">当前小样</span><b id="caseName"></b></div></section>
 <section class="desk" aria-label="诊断工作台">
 <article class="board"><div class="panel-head"><div><p class="eyebrow">线稿</p><h2 id="chartTitle">计划走线图</h2></div><button id="setup" class="light">编辑针谱</button></div><div class="chart-meta" id="chartMeta"></div><div id="chart"></div><div id="legend"></div><p class="key"><b>C</b> 中间两根左压右 <span>·</span> <b>T</b> 两对各自右压左</p></article>
 <div class="work"><section class="pane"><div class="panel-head"><div><p class="eyebrow">实物记录</p><h2>线尾观测</h2></div><span class="tag" id="end-step"></span></div><p class="hint">从左到右记录线轴编号或颜色。看不清的位置留空。</p><div id="ends"></div></section>
-<section class="pane result" aria-live="polite"><div class="panel-head"><div><p class="eyebrow">按现有证据筛选</p><h2 id="resultTitle"></h2></div><span class="result-icon" aria-hidden="true">⌁</span></div><div id="candidates"></div><div id="advice"></div></section>
+<section class="pane result" aria-live="polite"><div class="panel-head"><div><p class="eyebrow">按现有证据筛选</p><h2 id="resultTitle"></h2></div><span class="result-icon" aria-hidden="true">⌁</span></div><p class="hint" id="candidateHelp">选择候选可查看叠图和反向动作卡。</p><div id="candidates"></div><div id="advice"></div></section>
 <section class="pane extra"><div class="panel-head"><h2>针位记录</h2><button id="manual" class="light">＋ 录入检查</button></div><div id="evidence"></div></section></div></section>
 <section class="undo" id="undo" hidden><div class="panel-head"><div><p class="eyebrow">从线尾向起线回退</p><h2 id="undoTitle">反向动作卡</h2></div><button id="print" class="light">打印线图和动作卡</button></div><div id="undoBody"></div></section>
 <footer><span id="foot-meta"></span><div class="foot-actions"><button id="save">保存本机</button><button id="recall">打开存档</button><button id="download">导出题目</button><button id="upload">导入题目</button></div></footer><p id="status" role="status"></p>
-</main>
+</main><div id="printBook"></div>
 <dialog id="modal"><div class="modal-top"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭对话框">×</button></div><div id="modalBody"></div></dialog>
 <input type="file" accept="application/json,.json" id="file" hidden>
 <script src="engine.js"></script><script src="samples.js"></script><script src="app.js"></script></body></html>

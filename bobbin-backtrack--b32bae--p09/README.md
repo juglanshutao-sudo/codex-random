@@ -15,7 +15,19 @@ python -m http.server 48109 --bind 127.0.0.1
 3. 点候选看叠图。虚线是原计划，实线显示候选的越线方向，交叉间隙所在是下层。反向卡按线尾至最后确认点逐项列出，包括略过的漏步和每次退回后的编号。点击「打印线图和动作卡」可保存 PDF。[默认 B 分支的实际输出](evidence/reverse-card.pdf)
 4. 由「教学样本」切换到「亚麻色的线尾」。四线色相同且针位全遮，保留全对和五条漏步历史，界面提示无法继续区分。选择「三对线的交接」可检查多个针位的不同相遇窗口。
 5. 「编辑针谱」可指定 4–12 根偶数起线、各轴颜色、每针最左位置和 C/T 串。每次相遇取连续的两对（从奇数位置起）。颜色、动作或位置变动会重置旧观测、可见项与确认点。仅修改题名和针名可保留记录。
-6. 「保存本机」创建一个存档快照，同名多次保存可按时间打开。浏览器存档依赖当前站点和浏览器。用「导出题目」生成可转交的 JSON，「导入题目」会校验版本和位置，非法文件会保留桌面当前题目。四个可导入起点在 [examples](examples/)。
+6. 「保存本机」创建一个存档快照，同名多次保存可按时间打开。浏览器存档依赖当前站点和浏览器。用「导出题目」生成可转交的 JSON，「导入题目」会校验版本和位置，非法文件会保留桌面当前题目。可导入的教学与分页样本在 [examples](examples/)。
+
+## 两人记下的交叉
+
+教师打开「教学样本 → 两人记下的交叉」。两人都录下线尾 DCBA；一人记下第一动作后第二位是 B，另一人记下最后一处没有交叉。两条历史各有一项与现有记录冲突。
+
+点「比较复核位置」。回看末步，若认出中间两根左压右，修改这一项即可得到漏第 1 步 C。若先回看首步且第二位确为 C，则得到漏第 5 步 C。看不清可以将该观测改回未知。保留原记录会保留冲突。弹窗内用高亮位置帮助在实物上定位，导出后其他学员可以接着复核。[初始案例](examples/conflicting.json) · [实际复核后导出并重开的题目](evidence/rechecked-case.json) · [复核后的动作卡](evidence/rechecked-card.pdf)
+
+在零候选时，工作台为原计划和每个单漏位置计算哪些已录观测不吻合，并将覆盖漏步的已确认前缀算入一次复核。按需要复核的记录项数取最小值，列出所有并列的复核位置组合。在同一组合下保留可能的历史和每项要求的可观察值。多项的预测由各条历史约束，重新录入后会再次筛选。这个数字是固定模型下的记录数，不代表抄错的概率。若记录都已确认，需考虑多漏或错针位等模型外错误。
+
+## 打印反向卡
+
+长谱按页生成局部 SVG。选中候选后按反拆顺序印，首页从最后一步开始；直接打印未选择候选的计划图则按正向顺序印。每页标注页码、全谱步号、针名、段首与段末线序、各步上层越线与已录证据。一个区段最多八步，长针名和密集观测会缩短区段。小样的五步叠图与卡表占一页 A4。[64 步输入](examples/long64.json) · [64 步实际 PDF](evidence/long64.pdf) · [八页逐页缩略图](evidence/long64-pages.png)
 
 ## 判定的依据
 
@@ -45,14 +57,19 @@ python -m http.server 48109 --bind 127.0.0.1
 ```sh
 python tests/spike.py
 node tests/engine.test.js
+node tests/conflicts.test.js
 python tests/browser.py
+python tests/conflict_flow.py
+python tests/print_pages.py
 ```
 
-第三项需 Python Playwright 和 Chromium，使用本机 48109 端口。运行测试前关闭同端口的预览服务。输出实际截图、打印 PDF 与交互记录。原始终端摘要可用 `python tests/browser.py > evidence/browser-run.json` 写入。
+三个浏览器测试需 Python Playwright 和 Chromium，逐项使用本机 48109 端口。分页检查另需 PyMuPDF 和 Pillow。运行测试前关闭同端口的预览服务。输出实际截图、打印 PDF 与交互记录。原始终端摘要可用 `python tests/browser.py > evidence/browser-run.json` 写入。
 
-- [V0 / V1 记录](evidence/stages.md) 与 [独立四线穷举](evidence/v0-traces.json)。
-- [引擎验证](evidence/engine-run.json) 覆盖十条历史、47 次逆向越线、同色检查、错输入和九个可用分组。
+- [V0 至 V3 阶段记录](evidence/stages.md) 与 [独立四线穷举](evidence/v0-traces.json)。
+- [引擎验证](evidence/engine-run.json) 覆盖十条历史、47 次逆向越线、同色检查、错输入和十二项检查对照。
 - [Chromium 流程](evidence/browser-run.json)、[桌面截图](evidence/desktop.png)、[390px 截图](evidence/narrow.png)。
+- [冲突组合穷举对照](evidence/conflicts-run.json)、[两分支与确认点复核](evidence/conflict-browser.json)、[复核方案桌面截图](evidence/v3-conflicts-desktop.png)、[复核位置窄屏截图](evidence/v3-recheck-mobile.png)。
+- [PDF 逐页动作、线序和像素检查](evidence/print-pages.json)。64 步长题、未选候选的计划图与 12 轴密集观测均核对了每一步。
 - [四色纸带操作单](examples/paper-strip-sheet.html) 可打印剪裁。已逐行读图并核对 CTC 的上层线与尾序。本次未做实体纸带试织。
 
 作者为 20261202-b32bae84e856 / P09。
