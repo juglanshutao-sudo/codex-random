@@ -4,6 +4,10 @@
 
 **[打开工作台](index.html) · [播放原片 MP4](examples/the-last-window.mp4) · [看六帧接触印样](evidence/original-contact.png) · [下载可编辑原片](examples/the-last-window.json)**
 
+**V3 重拍交付** · [改稿完整动画 GIF](evidence/v3/edited-film.gif) · [单镜头 GIF](evidence/v3/shutter-take.gif) · [对应可编辑工程](evidence/v3/workprint-scene.json) · [桌面对照](evidence/v3/v3-desktop.png) · [手机对照](evidence/v3/v3-mobile.png) · [解码实测](evidence/v3/v3-result.json)
+
+在 **The shutters** 首帧展开 **Compare two frames** → **Hold this frame**，拖至第 72 帧。在 **Recorded lamps** 下窗条两侧的影子不同。切到 **Use current lamp on both**，二者会在相同光照下严丝合缝。让参考留在左边，在右半画布压针便可查看改动数量。**Split position** 调整分界，**Clear** 或收起对照栏返回全幅。对照只用于本次观察。**Animation export** 可选择全片或当前镜头，再按 **Export animated GIF** 将当前改稿下载成可分发动画。输出使用工程帧率并按累计时间取整到百分之一秒，播放一遍，保留原片的静止时长。针高检查图和分屏标线均不会进入输出。
+
 ![开头的屋顶与针幕工具](evidence/desktop-opening.png)
 
 ## 体验
@@ -23,18 +27,20 @@ python3 -m http.server 8010 --bind 127.0.0.1
 
 原片为 192 × 108 根针、每秒 12 帧、共 144 帧。9 个针高关键帧分别指定保持或线性插值，8 个灯位分开插值。第一镜缓移月轮，第二镜整整 48 帧保持针高，第三镜每八帧更换鸟的位置和翅形。视频以最近邻放大至 576 × 324。
 
-每根针取 0–255 的高度，换算成最多 8 格的物理高度。在接收点上，核函数取上游各针减去沿光线的衰减后所余的最大高度。沿光束的采样包含纵向错行、排除自身、边缘截断。印相按针头和针床承影的比例调色。它采用固定纵向斜率和理想化针格；实物的透光缝隙、背面的反向高度和摩擦不在模型中。浏览器保存工程与印样，改稿 MP4 可使用下方命令渲染。
+每根针取 0–255 的高度，换算成最多 8 格的物理高度。在接收点上，核函数取上游各针减去沿光线的衰减后所余的最大高度。沿光束的采样包含纵向错行、排除自身、边缘截断。印相按针头和针床承影的比例调色。它采用固定纵向斜率和理想化针格；实物的透光缝隙、背面的反向高度和摩擦不在模型中。浏览器可保存工程、印样与 192 × 108 的 GIF。GIF 使用纸色到墨色的 256 色调色板。需要无 GIF 调色的 RGB 帧流或 H.264 放大版时，可用下方 Node 和 FFmpeg 命令。
 
 ## 复现
 
-浏览器本身无需安装依赖。复验需要 Node.js 18+、Python 3.10+、Pillow、Playwright 及 Chromium。渲染视频需 FFmpeg 含 libx264。Python 脚本从 PATH 查找系统 Chromium，也可在没有系统安装时用 Playwright 安装 Chromium。
+浏览器本身无需安装依赖。复验需要 Node.js 18+、Python 3.10+、Pillow、NumPy、Playwright 及 Chromium。视频渲染和全帧复验需 FFmpeg、FFprobe，MP4 编码需要 libx264。Python 脚本从 PATH 查找系统 Chromium，也可在没有系统安装时用 Playwright 安装 Chromium。
 
 ```sh
-python3 -m pip install pillow playwright
+python3 -m pip install pillow numpy playwright
 python3 -m playwright install chromium
 python3 v0/probe.py
 node tools/check.cjs
 python3 tools/browser_check.py /tmp/dusk-pins-check
+python3 tools/replay_check.py /tmp/dusk-pins-replay.json
+python3 tools/workprint_check.py /tmp/dusk-pins-workprint
 ```
 
 从原始绘图再制所有针高、原片与离线压缩场景，或把 JSON 路径替换为你保存的场景。此命令以原片的 12 fps 写出；用自定义 JSON 制作其他帧率时，须令 `-framerate` 与 JSON 中的 fps 一致。

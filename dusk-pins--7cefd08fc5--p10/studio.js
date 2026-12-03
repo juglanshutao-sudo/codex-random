@@ -2,17 +2,43 @@
 const P=PinFilm, $=id=>document.getElementById(id);
 const plate=$('plate'), ctx=plate.getContext('2d');
 let scene, frame=0, playing=false, epoch=0, request=0;
-let mode='exposure', tool='raise', active=false, last=null, key=null;
+let mode='exposure', tool='raise', active=false, last=null;
 let cursorX=96,cursorY=54;
+let reference=null;
 const fmt=n=>String(n).padStart(3,'0');
 function setStatus(message){$('status').textContent=message;}
 function pixelsAt(f,view='exposure'){
   const {pins,tilt}=P.sample(scene,f);
   return new ImageData(P.render(pins,tilt,view),P.WIDTH,P.HEIGHT);
 }
+function referenceWidth(){
+  return reference ? Math.round(Number($('wipe').value)*P.WIDTH/100) : 0;
+}
+function displayComparison(pins,tilt){
+  $('divider').hidden=!reference;
+  if(!reference)return;
+  const matched=$('match').value==='matched';
+  const image=new ImageData(P.render(reference.pins,matched?tilt:reference.tilt,mode),P.WIDTH,P.HEIGHT);
+  const cut=referenceWidth();
+  ctx.putImageData(image,0,0,0,0,cut,P.HEIGHT);
+  $('divider').style.left=(100*cut/P.WIDTH)+'%';
+  let changed=0;
+  for(let i=0;i<pins.length;i++)if(pins[i]!==reference.pins[i])changed++;
+  const degrees=v=>(v>0?'+':'')+Math.round(v)+'°';
+  const left=degrees(matched?tilt:reference.tilt);
+  $('comparison').value='Left '+fmt(reference.frame+1)+' · right '+fmt(frame+1)+' · '+
+    changed.toLocaleString('en-US')+' changed pins · lamps '+left+' / '+degrees(tilt);
+}
+function setReference(value){
+  reference=value;
+  for(const id of ['clear','match','wipe'])$(id).disabled=!value;
+  if(!value)$('comparison').value='No frame held.';
+  redraw();
+}
 function redraw(){
   const {tilt,shot,pins}=P.sample(scene,frame);
   ctx.putImageData(new ImageData(P.render(pins,tilt,mode),P.WIDTH,P.HEIGHT),0,0);
+  displayComparison(pins,tilt);
   $('scrub').value=frame;
   $('lamp').value=Math.round(tilt);
   $('degrees').value=(tilt>0?'+':'')+Math.round(tilt)+'°';
@@ -29,14 +55,14 @@ function pauseFilm(){
 function seek(f){pauseFilm();frame=Math.max(0,Math.min(scene.frames-1,Math.round(f)));redraw();}
 function tick(now){
   if(!playing)return;
-  const elapsed=Math.floor((now-epoch)*scene.fps/1000);
+  const elapsed=Math.max(0,Math.floor((now-epoch)*scene.fps/1000));
   if(elapsed>=scene.frames){seek(scene.frames-1);return;}
   if(frame!==elapsed){frame=elapsed;redraw();}
   request=requestAnimationFrame(tick);
 }
 function toggle(){
   if(playing){pauseFilm();return;}
-  if(frame===scene.frames-1) frame=0;
+  if(frame===scene.frames-1) seek(0);
   playing=true;epoch=performance.now()-frame*1000/scene.fps;$('play').textContent='Ⅱ Pause';
   $('play').setAttribute('aria-pressed','true');request=requestAnimationFrame(tick);
 }
@@ -48,7 +74,7 @@ function install(newScene){
     const b=document.createElement('button');b.textContent=(i+1)+'  '+shot.title;
     b.onclick=()=>seek(shot.frame);return b;
   }));
-  redraw();setStatus('Scene open · '+scene.relief.length+' relief keys');
+  setReference(null);setStatus('Scene open · '+scene.relief.length+' relief keys');
 }
 function setMode(value){
   mode=value;
@@ -68,9 +94,14 @@ function point(event){
     Math.max(0,Math.min(P.HEIGHT-1,Math.floor((event.clientY-b.top)/b.height*P.HEIGHT)))];
 }
 function apply(x,y,previous){
-  const [a,b]=previous||[x,y],steps=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/Math.max(1,Number($('size').value)/2)));
+  if(reference && x<referenceWidth()){
+    setStatus('Left side holds the reference. Edit on the right.');
+    return;
+  }
+  const [a,b]=previous && previous[0]>=referenceWidth()?previous:[x,y],steps=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/Math.max(1,Number($('size').value)/2)));
+  const key=reliefKey();
   for(let i=1;i<=steps;i++)P.stroke(key.pins,Math.round(a+(x-a)*i/steps),Math.round(b+(y-b)*i/steps),+$('size').value,tool);
-  redraw();
+  redraw();setStatus('Relief key set · frame '+fmt(frame+1));
 }
 function positionCursor(){
   const b=plate.getBoundingClientRect(),p=plate.parentElement.getBoundingClientRect();
@@ -114,20 +145,48 @@ async function start(){
     tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));
   });
   plate.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;pauseFilm();active=true;plate.setPointerCapture(e.pointerId);
-    key=reliefKey();last=point(e);[cursorX,cursorY]=last;apply(...last,null);setStatus('Relief key set · frame '+fmt(frame+1));};
+    last=point(e);[cursorX,cursorY]=last;apply(...last,null);};
   plate.onpointermove=e=>{if(!active||!e.isPrimary)return;const pt=point(e);apply(...pt,last);last=pt;[cursorX,cursorY]=pt;};
   plate.onpointercancel=plate.onlostpointercapture=plate.onpointerup=()=>{active=false;last=null;};
   plate.onfocus=positionCursor;
   plate.onkeydown=e=>{
     const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if(arrows[e.key]){e.preventDefault();const [x,y]=arrows[e.key];cursorX=Math.max(0,Math.min(191,cursorX+x));cursorY=Math.max(0,Math.min(107,cursorY+y));positionCursor();}
-    if(e.key==='Enter'){e.preventDefault();pauseFilm();key=reliefKey();apply(cursorX,cursorY,null);positionCursor();setStatus('Relief key set · frame '+fmt(frame+1));}
+    if(e.key==='Enter'){e.preventDefault();pauseFilm();apply(cursorX,cursorY,null);positionCursor();}
   };
   $('save').onclick=()=>{saveBlob(new Blob([P.saveScene(scene)],{type:'application/json'}),'dusk-pins-scene.json');setStatus('Saved editable scene.');};
   $('open').onclick=()=>$('file').click();
   $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
     try{if(f.size>32*1024*1024)throw Error('Scene exceeds 32 MiB.');install(P.loadScene(JSON.parse(await f.text())));}
     catch(err){setStatus('Open failed · '+err.message);}finally{e.target.value='';}
+  };
+  document.querySelector('.compare').ontoggle=e=>{
+    if(!e.target.open && reference)setReference(null);
+  };
+  $('hold').onclick=()=>{
+    pauseFilm();
+    const {pins,tilt}=P.sample(scene,frame);
+    setReference({frame,tilt,pins:pins.slice()});
+  };
+  $('clear').onclick=()=>setReference(null);
+  $('match').onchange=redraw;$('wipe').oninput=redraw;
+  $('gif').onclick=async()=>{
+    const button=$('gif');
+    button.disabled=true;
+    try{
+      const snapshot=structuredClone(scene);
+      const index=P.interval(snapshot.shots,frame)[0].frame;
+      const shotOnly=$('range').value==='shot';
+      const first=shotOnly?index:0;
+      const next=snapshot.shots.find(s=>s.frame>first);
+      const end=shotOnly && next?next.frame:snapshot.frames;
+      const blob=await Workprint.encode(snapshot,first,end,(count,total)=>{
+        setStatus('Rendering animation · '+count+' / '+total);
+      });
+      saveBlob(blob,'dusk-pins-'+fmt(first+1)+'-'+fmt(end)+'.gif');
+      setStatus('Exported '+(end-first)+' frames · '+(end-first)/snapshot.fps+' s.');
+    }catch(error){setStatus('Export failed · '+error.message);}
+    finally{button.disabled=false;}
   };
   $('sheet').onclick=exportSheet;
 }

@@ -4,15 +4,23 @@
 <header><div class="brand"><i aria-hidden="true">▥</i> Dusk Pins</div><span>PINSCREEN ANIMATION STUDIO</span></header>
 <main><div class="headline"><div><p class="rubric">SCREENING &amp; EDITING ROOM</p><h1 id="filmTitle">The Last Window</h1></div><span id="format">Silent film · 12 fps</span></div>
 <div class="workbench"><section class="screen" aria-label="Film and transport">
-<div class="frame"><canvas id="plate" width="192" height="108" tabindex="0" aria-label="Editable pin bed. Arrow keys move. Enter applies the selected brush."></canvas><i id="cursor" hidden></i></div>
+<div class="frame"><div class="view"><canvas id="plate" width="192" height="108" tabindex="0" aria-label="Editable pin bed. Arrow keys move. Enter applies the selected brush."></canvas><i id="cursor" hidden></i><i aria-hidden="true" id="divider" hidden></i></div></div>
 <div class="transport"><button id="play" class="accent">▶ Play</button><button id="prev" aria-label="Previous frame">‹</button><button id="next" aria-label="Next frame">›</button><label class="scrubber"><span class="sr">Playhead</span><input id="scrub" type="range" min="0" max="143" value="0"></label><output id="time">001 / 144</output></div>
 <div class="caption"><span id="shotCount" class="rubric"></span><div><h2 id="shotName"></h2><p id="shotNote"></p></div></div><div class="shotlist" aria-label="Jump to shot" id="shots"></div>
+<details class="compare"><summary>Compare two frames</summary>
+<p>Hold a reference, then scrub to another frame. The reference stays on the left.</p>
+<div class="compare-actions"><button id="hold">Hold this frame</button><button id="clear" disabled>Clear</button>
+<label>Light comparison <select id="match" disabled><option value="recorded">Recorded lamps</option><option value="matched">Use current lamp on both</option></select></label></div>
+<label class="wipe">Split position <input id="wipe" type="range" min="5" max="95" value="50" disabled></label>
+<output id="comparison">No frame held.</output></details>
 </section><aside aria-label="Pin bed controls"><div class="cardtitle"><span class="rubric">WORKING PLATE</span><span>192 × 108</span></div><h2>Pin &amp; light</h2>
 <fieldset><legend>Inspection</legend><div class="group"><button id="exposure" aria-pressed="true">Exposure</button><button id="height" aria-pressed="false">Pin height</button></div></fieldset>
 <label class="lightlabel" for="lamp">Lamp tilt <output id="degrees">+33°</output></label><input id="lamp" type="range" min="-70" max="70" value="33"><div class="ends"><span>Left cast</span><span>Right cast</span></div>
 <fieldset><legend>Pin tool</legend><div class="group"><button data-tool="raise" aria-pressed="true">Raise</button><button data-tool="lower" aria-pressed="false">Lower</button><button data-tool="rake" aria-pressed="false">Rake</button></div></fieldset>
 <label class="lightlabel" for="size">Brush radius <output id="radius">5 pins</output></label><input id="size" type="range" min="1" max="14" value="5">
 <p class="hint">Drag across the plate to set a relief key at this frame. Lamp changes set a separate light cue.</p>
-<div class="filetools"><button id="save">Save scene ↓</button><button id="open">Open scene ↑</button><input id="file" type="file" accept=".json,application/json" hidden><button id="sheet">Export contact sheet ↓</button></div><p id="status" role="status">Loading the working plate…</p>
+<div class="filetools"><button id="save">Save scene ↓</button><button id="open">Open scene ↑</button><input id="file" type="file" accept=".json,application/json" hidden><button id="sheet">Export contact sheet ↓</button></div>
+<div class="workprint"><label for="range">Animation export</label><select id="range"><option value="film">Full film</option><option value="shot">Current shot</option></select>
+<button id="gif">Export animated GIF ↓</button></div><p id="status" role="status">Loading the working plate…</p>
 </aside></div><footer><span>Dusk Pins · Original silent short</span><a href="examples/the-last-window.mp4" download>Download original film ↗</a></footer></main>
-<script src="original.js"></script><script src="core.js"></script><script src="studio.js"></script></body></html>
+<script src="original.js"></script><script src="core.js"></script><script src="animation.js"></script><script src="studio.js"></script></body></html>
