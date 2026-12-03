@@ -62,3 +62,5 @@ python3 checks/browser.py
 ```
 
 物理假设、基线、变量、原始证据和局限见 [阶段记录](STAGES.md)。[V3 浏览器操作记录](evidence/v3/browser.json) · [手机运行截图](evidence/v3/mobile.png) · [送达后对比](evidence/v3/comparison.png)。V1 原始截图和操作记录保留在 evidence/ 顶层。
+
+[V4 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

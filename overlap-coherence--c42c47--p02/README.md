@@ -77,3 +77,5 @@ python -B verify.py
 - SciPy 文档给出交叉谱与自谱之比和去趋势参数（2026-12-02 查阅）；实际运行本机 1.17.0，以相同显式周期窗与 detrend=False，对偶数与奇数段长、3 种窗和不同重叠逐频核对。SciPy 作为估计量数值对照，阈值另行检验。[官方方法文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.coherence.html)
 
 原始信号、程序生成的试验数据、图表和示例均由本项目生成，项目所生成的数据与图表按 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。参照材料仅引用链接，NumPy/SciPy 与 Matplotlib 依赖保留各自许可。[阶段与验证](evidence/stages.md)
+
+[V5 独立复验 · 三份初审与三份终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

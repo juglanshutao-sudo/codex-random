@@ -80,3 +80,5 @@ python experiment.py replay
 | [Fukuchi 数据 v6](https://doi.org/10.6084/m9.figshare.5722711.v6)，2026-12-02/03 核对 API、模型和 C3D | 骨盆跟踪组为双侧 ASIS 与 PSIS | 两个真实试次可重放原始真值，无跨人群验证 |
 
 [样本来源、许可和更改声明](samples/SOURCE.md)。原创代码 V3 采用 MIT 许可。近邻 pinjoint-score 通过二维约束编排纸偶动作，本项目使用已有三维测量恢复缺帧。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

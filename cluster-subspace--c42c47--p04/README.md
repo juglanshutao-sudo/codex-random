@@ -85,3 +85,5 @@ V3 的预修正数据保存在 [V3 汇总](results/v3/scan/summary.json)，涉�
 | [SciPy，subspace_angles 参考手册](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.subspace_angles.html) | 核对列空间、降序弧度以及同空间零角示例。 | 与投影谱范数、闭式旋角交叉验证，并保留求解器环境版本。[环境与汇总](results/v4/scan/summary.json) |
 
 历史近邻中的 sqrt-observer 检查 Kalman 协方差更新误差，flux-depth 检查热流反演截断，demag-window 检查天然剩磁方向的拟合窗口。这里可以独立调节簇内和簇外谱隙，直接观察特征排序穿越时的平面变化。登记明细见 [brief.json](brief.json)。原创代码按 MIT 许可，生成矩阵、结果和图按 CC0 1.0 提供，详情见 [许可](LICENSE.md)。
+
+[V4 独立复验 · 三份初审与三份终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

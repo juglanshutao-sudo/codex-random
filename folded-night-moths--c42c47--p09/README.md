@@ -49,3 +49,5 @@ python src/check.py "$out/check"
 V2 的[折角反例和实测修正](evidence/V2.md)、V3 的[个人版印样和验收](evidence/V3.md)与[初审原文](reviews/product-initial.md)均保留。
 
 版本 V3 · 登记 bf19e9e7。数字样张已实测，实体纸张上的网点和墨色未打样。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

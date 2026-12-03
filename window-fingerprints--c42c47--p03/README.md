@@ -72,3 +72,5 @@ t=k+w−1 个连续相同词元恰好含有一个完整的相同散列窗。固�
 * Zheng 等研究局部最小值方案的密度界并提出 Miniception。这里按文章区分窗口、长度和次序，测量经典 winnowing；专门优化词组次序的方案属于后续比较范围。[Improved design and analysis of practical minimizers](https://pmc.ncbi.nlm.nih.gov/articles/PMC8248892/)
 
 示例文本与合成数据由本项目编写或生成，示例和数据以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 提供。论文只作方法参照，未分发论文或第三方语料。原始协议及 BLAKE2 个性化串为 text-anchor-v1，现有账本文件格式为 text-anchor-ledger-v3。[V1 冻结演示](evidence/injection.json)保留最初的输出。阶段记录见 [研发记录](STAGES.md)。
+
+[V3 独立复验 · 三份初审与三份终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

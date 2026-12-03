@@ -50,3 +50,5 @@ PYTHONPATH=. python evidence/revision_check.py
 ```
 
 最后一项需要 Playwright 和本机 Chromium，重新生成 V3 截图。见[实测结果](evidence/v3.txt)、[桌面](evidence/v3-desktop.png)、[窄屏](evidence/v3-mobile.png)。几何核心与生成交付件只需 Python 标准库。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

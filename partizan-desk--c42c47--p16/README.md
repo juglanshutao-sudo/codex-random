@@ -126,3 +126,5 @@ python3 -B demo.py
 真实规则样本采用 [Red-Blue Hackenbush 规则说明](https://webdocs.cs.ualberta.ca/~hayward/cgt/asn/hackenbush.pdf) 中的砍边/脱地机制。本册的一蓝、双蓝、一红是按规则独立列举合法后继所得。单根绿色允许双方砍除。[公开研究资料中的背景规则](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/5c9e873e-f734-4373-ab7c-ef66bbef1a2f/content#page=167)
 
 代码、原创棋谱、实验集及报告 V3 采用 [MIT 许可](LICENSE)。外部书籍、软件和讲义仅供查阅，没有分发其文本、代码或图。相邻作品中的无偏 Kayles 使用异或，固定切堆游戏求单局胜着；此处的输入可让两侧具有不同的选项，裁判目标是跨独立和的可替换性。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

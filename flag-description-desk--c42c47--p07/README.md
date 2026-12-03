@@ -71,3 +71,5 @@ python3 tools/verify.py "$p07_tmp/result" --sample "$p07_tmp/sample.ppen"
 ## 素材和版本
 
 `assets/symbols.js` 从 Purple Pen 的 [symbols.xml](https://github.com/petergolde/PurplePen/blob/bcd20c43c15a1f7746c68fa1ea9c881228ea5aee/src/PurplePenCore/symbols.xml) 转换。上游修订 `bcd20c43c15a1f7746c68fa1ea9c881228ea5aee`，文件 SHA-256 为 `84b51153333961675cf2de5555e540d2e6360f3735a2ac3e61cdf248b724ad05`。使用 `python3 tools/symbols.py symbols.xml 新文件.js` 可重建，保留 [三条款 BSD 告示](assets/PURPLE-PEN-LICENSE.txt)。测试只使用上游样例赛事的符号和序列，不分发地图或官方说明 PDF。北岭赛事、测试反例、版式、实现和文档为本项目原创，按 [MIT 许可](LICENSE) 提供。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

@@ -111,3 +111,5 @@ python3 doclayout.py examples/report-call.json -w 48,49,53,54 -g json-args
 ```
 
 `tests/performance.py` 对等价性作断言，时间会随机器负载变化。V1 的原始字节记录与 [当时的命令输出](examples/worked-session.txt) 保留以供阶段对照。独立预言机的布局枚举仅适合小树。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

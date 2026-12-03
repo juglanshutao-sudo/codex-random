@@ -86,3 +86,5 @@ python3 tests/field_browser.py "$run_dir/field"
 ```
 
 工程输入示例为 [无源混音器](examples/mixer.json)、[三处错接](examples/three-faults.json)、[真实板型选段](examples/mega-segment.json)。取样、裁剪与数据生成均可通过 make_examples.py 重建。测试不写入原始样本。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

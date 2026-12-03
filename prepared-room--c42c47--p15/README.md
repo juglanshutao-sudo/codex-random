@@ -106,3 +106,5 @@ python3 -B check.py --mutant
 | [PostgreSQL 18，Two-Phase Transactions](https://www.postgresql.org/docs/18/two-phase.html) | 文档列出 PREPARE TRANSACTION、COMMIT PREPARED、ROLLBACK PREPARED，说明准备事务可跨原会话完成 | `vote P YES` 与 `apply P` 模拟学习者可见的准备和结束边界。真实 SQL、WAL、锁及外部事务管理器不在模拟范围 |
 
 教材和 PostgreSQL 文档直接展示了学习需要区分的操作边界。关于学习者易混淆“本地承诺”和“全局决定”的判断是教学设计推断。场景与轨迹都是项目原创的合成实验数据，未使用生产日志、私有数据或访谈。与同批说明中列出的 Journal Kiln（单节点帧恢复）、Quorum Map（静态法定集合）相比，本实验输出多个节点的观测前缀和消息调度。源码、场景和本项目生成的数据采用 [MIT 许可](LICENSE)。外部参考保持原许可，未随项目分发。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

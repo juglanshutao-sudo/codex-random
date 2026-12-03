@@ -92,3 +92,5 @@ Gemmi 0.7.3 从晶胞计算倒易晶格并处理空间群消光，将特殊位�
 ## V4 · 样品长标识
 
 多个晶相批号可能没有空格。叠图现在为超过轨名宽度的标识保留轨号、前缀及后缀，生成的 `phase-key.csv` 可按轨号还原完整名称，即使两个名称首尾相同也可分辨。用同一方解石实测数据导入两种长标识，逐项匹配数仍为 12、2、0。复验脚本另覆盖首尾完全相同的第三个标识。[实测导出](evidence/long-identifiers/overlay.png) · [完整名称对照](evidence/long-identifiers/phase-key.csv)
+
+[V4 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)

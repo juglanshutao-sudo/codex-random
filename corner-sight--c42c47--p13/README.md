@@ -101,3 +101,5 @@ python3 sight.py run examples/libtcod-gallery.json
 ## 阶段与许可
 
 [V0–V3 阶段记录](evidence/stages.md) 记载研究基线、体验核查和当前边界。原创程序、文档与示例按 [MIT](LICENSE) 提供，外部地图另见 [来源和版本](SOURCES.md)。
+
+[V3 独立复验 · 初审与终验](reviews/acceptance.md) · [本批作品目录](../_lab/batches/20261202-c42c47b00d5e/report.md)
