@@ -1,0 +1,106 @@
+{
+  "format": "flagdesk/1",
+  "standard": "2018",
+  "title": "北岭森林定向日",
+  "controls": [
+    {
+      "id": "s",
+      "kind": "start",
+      "code": "",
+      "box": {
+        "D": "1.12"
+      }
+    },
+    {
+      "id": "a",
+      "kind": "normal",
+      "code": "31",
+      "box": {
+        "D": "2.6",
+        "G": "11.1NW"
+      }
+    },
+    {
+      "id": "b",
+      "kind": "normal",
+      "code": "34",
+      "box": {
+        "D": "2.4",
+        "size": "2.5",
+        "G": "11.1S"
+      }
+    },
+    {
+      "id": "c",
+      "kind": "normal",
+      "code": "38",
+      "box": {
+        "D": "5.2",
+        "E": "5.2",
+        "F": "10.2"
+      }
+    },
+    {
+      "id": "d",
+      "kind": "normal",
+      "code": "42",
+      "box": {
+        "D": "3.7",
+        "G": "11.1SE"
+      }
+    },
+    {
+      "id": "e",
+      "kind": "normal",
+      "code": "47",
+      "box": {
+        "D": "5.8",
+        "G": "11.1N"
+      }
+    },
+    {
+      "id": "z",
+      "kind": "finish",
+      "code": "",
+      "box": {
+        "all": "14.3"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "id": "r1",
+      "name": "山脊线",
+      "scale": 10000,
+      "visits": [
+        "s",
+        "a",
+        "b",
+        "c",
+        "d",
+        "a",
+        "e",
+        "z"
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "溪谷线",
+      "scale": 7500,
+      "visits": [
+        "s",
+        "d",
+        "c",
+        "a",
+        "z"
+      ]
+    }
+  ],
+  "layout": {
+    "mm": 6,
+    "bind": "left",
+    "paper": "A4",
+    "lang": "zh"
+  },
+  "words": {}
+}
