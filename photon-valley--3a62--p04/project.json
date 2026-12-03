@@ -8,10 +8,11 @@
   "main_user_action": "在严格校准误报率下比较两脉冲最小可分间距",
   "inputs_outputs": "模拟单/双脉冲、计数、间距→校准阈值、功效曲线、难例账",
   "title": "两峰之间的谷",
-  "status": "awaiting independent review",
-  "version": "V1",
+  "status": "V3 awaiting independent recheck",
+  "version": "V3",
   "demo": "demo/pulses.json",
   "review": "REVIEW.md",
   "run": "python -B valley.py demo/pulses.json",
-  "results": "results/rates.csv"
+  "results": "results/rates.csv",
+  "extension": "EXTENSION.md"
 }
