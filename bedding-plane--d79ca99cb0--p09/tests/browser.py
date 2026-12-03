@@ -54,6 +54,20 @@ with sync_playwright() as pw:
     p.reload(); assert 'unreadable' in p.locator('#saved').inner_text()
     assert p.locator('#budget').inner_text()=='7'
     print("archive: code entry, random code, and corrupted journal fallback confirmed")
+    p.locator('#change').click()
+    p.locator('#seed-input').fill('CORE-24')
+    p.locator('#seed-form .commit').click()
+    p.locator('#cells button').nth(14).click()
+    p.locator('#act').click()
+    p.locator('[data-tool=vertical]').click()
+    p.locator('#act').click()
+    assert p.locator('#budget').inner_text()=='4'
+    p.reload()
+    assert p.locator('#budget').inner_text()=='4' and p.locator('#act').is_enabled()
+    assert 'lifted' not in p.locator('#forecast').inner_text().lower()
+    p.locator('#act').click()
+    assert int(p.locator('#budget').inner_text()) < 4
+    print('CORE-24: C3 probe and C/D cut replayed; remaining four shifts reopen with a legal action')
     touch=b.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=1)
     m=touch.new_page();m.on("pageerror",lambda e:errors.append(str(e)));m.goto(URL)
     assert m.evaluate("document.documentElement.scrollWidth===innerWidth")

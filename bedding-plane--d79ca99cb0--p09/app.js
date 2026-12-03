@@ -6,7 +6,17 @@
   let storageNote='Survey saved locally';
   try {
     const saved=localStorage.getItem(storeKey);
-    if(saved) state=E.restore(saved);
+    if (saved) {
+      state=E.restore(saved);
+      // A replayed cut may have removed the opening cursor's section.
+      // Choose an actionable position using only the same public preview as the player.
+      if (!state.ending && !state.parts.some(part=>E.inside(part,cell))) {
+        for (const mode of ['probe','vertical','horizontal']) {
+          const point=Array.from({length:36},(_,i)=>i).find(i=>!E.preview(state,mode,i).error);
+          if (point!==undefined) {tool=mode;cell=point;break;}
+        }
+      }
+    }
   } catch {storageNote='Previous journal unreadable · fresh survey opened';}
   const surface=$('surface'), context=surface.getContext('2d');
   const buttons=[];
